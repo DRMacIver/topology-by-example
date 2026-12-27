@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
+public import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
+import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
+import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 
 /-!
 # The proper forcing axiom for a Souslin tree implies the open colouring axiom
@@ -34,12 +37,26 @@ theorem ProperTreeAxiomIn.ocaIn {N : CTM.{u}} {W : ZFSet.{u}}
   intro X hX hXs B hB _ hBs
   by_cases hσ : OCASigmaK1HomIn N.carrier X B
   · exact Or.inr hσ
-  obtain ⟨Q, E, hE, hEn, hQ⟩ :=
-    collapsePoset_exists_keeping_poset N hX hXs hB hBs hσ h.1 h.2.1
-  have hP := isProperIn_of_isSigmaClosed (collapsePoset N.carrier) collapsePoset_isSigmaClosed
-  exact Or.inl (exists_homogeneous_of_hasFiltersIn N hX hE hEn Q (fun G hG ↦ (hQ G hG).1)
-    (h.hasFiltersIn _ (twoStep_isProper N _ Q hP fun G hG ↦ (hQ G hG).1.1) fun H hH ↦
-      twoStep_isBinarySouslinTreeIn h.1 hP (fun G hG ↦ (hQ G hG).1.1)
-        (fun G hG ↦ (hQ G hG).2) hH))
+  obtain ⟨hW, hT, hF⟩ := h
+  let P := collapsePoset N.carrier
+  have hc : IsSigmaClosed N.carrier P := collapsePoset_isSigmaClosed
+  have hs {G} (hG : IsGeneric P G) : N.carrier ⊆ (N.extend P hG).carrier :=
+    subset_genericExtension P hG.one_mem
+  obtain ⟨Q, E, hE, hEn, hQ⟩ := collapsePoset_exists_pointPoset (φ := souslinF) hX hXs hB hBs hσ hW
+    fun G hG Q hQ H hH ↦ by
+      have hT' : IsBinarySouslinTreeIn (N.extend P hG).carrier W :=
+        (holds_souslinF_iff (N := (N.extend P hG).carrier) (hs hG hW)).mp
+          (keeps_souslinF_of_isCountablyClosedIn N P W hW ((holds_souslinF_iff hW).mpr hT)
+            ((isCountablyClosedIn_iff_isSigmaClosed _).mpr hc) G hG)
+      exact (holds_souslinF_iff (N := ((N.extend P hG).extend Q hH).carrier)
+        (subset_genericExtension Q hH.one_mem (hs hG hW))).mpr
+          (hQ.isBinarySouslinTreeIn (hs hG hX) (hs hG hW) hT' hH)
+  have hP := isProperIn_of_isSigmaClosed P hc
+  have hQp G (hG : IsGeneric P G) := (hQ G hG).1.proper
+  refine .inl (exists_homogeneous_of_hasFiltersIn N hX hE hEn Q (fun G hG ↦ (hQ G hG).1)
+    (ProperTreeAxiomIn.hasFiltersIn ⟨hW, hT, hF⟩ _ (twoStep_isProper N _ Q hP hQp) fun H hH ↦
+      twoStep_isBinarySouslinTreeIn hW hP hQp (fun G hG H hH ↦ ?_) hH))
+  exact (holds_souslinF_iff (N := ((N.extend P hG).extend _ hH).carrier)
+    (subset_genericExtension _ hH.one_mem (hs hG hW))).mp ((hQ G hG).2 H hH)
 
 end TopologyByExample.Forcing

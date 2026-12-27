@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.OCAZFC.Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!

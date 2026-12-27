@@ -6,37 +6,40 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.Cardinals.SmallSubsets
 public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Iteration.SequenceNames
 public import TopologyByExample.Forcing.Iteration.SmallFamilies
+public import TopologyByExample.Forcing.Proper.AlephTwoChain
 public import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!
-# Model 11: The Laver Model (Pure `Con(ZFC)`)
+# The Laver model
 
-This file builds **Model 11 (the Laver model)** as a length-`ω₂^L` countable-support iteration of
-Laver forcing over a countable transitive model `M_L ⊨ ZFC + V = L` (pure `Con(ZFC)`), using the
-general countable-support iteration framework in `CountableSupportIteration.lean` and the properness
-of Laver forcing in `LaverProper.lean`.
+The countable support iteration of Laver forcing of length `ω₂` over a transitive model of
+ZFC + GCH. The iteration is proper and has the `ℵ₂`-chain condition. Every set of `ℵ₁` reals of
+the extension is in the extension by an initial stage, and the Laver real which is added there
+dominates all of them. So the continuum of the extension is `ℵ₂` and equals the bounding number.
 
 ## Main definitions
 
-- `laverRealName M`: canonical `laverPoset M`-name for the generic Laver real `ω → ω`.
-- `laverNiceB M P le`: nice antichain `P`-names for subsets of `ω^{<ω}`.
-- `laverIterSpec M`: countable-support iteration specification of length `ω₂^M` with Laver forcing
-  at every stage.
-- `laverIterPoset M`: the length-`ω₂^M` countable-support Laver iteration poset.
+- `laverRealName M`: the name of the generic real of Laver forcing.
+- `laverIterSpec M`, `laverIterPoset M`: the iteration of length `ω₂` and its poset.
+- `stageLaverReal M hα hG`: the real which is added at the stage `α`.
 
 ## Main theorems
 
-- `laverReal_dominates_ground`: a single Laver real eventually dominates every ground-model
-  function `f ∈ ω^ω`.
-- `laverIterPoset_isProper`: `laverIterPoset M` is proper (by Shelah's preservation theorem).
-- `laverIterPoset_hasAleph2CC`: under `CH`, `laverIterPoset M` has the `ℵ₂`-chain condition
-  (by Shelah's `ℵ₂`-p.i.c. theorem).
-- `laverIter_catch_aleph1_set` captures the whole family of at most ℵ₁ reals at one stage.
-- `exists_ctm_model11_laver`: existence of a countable transitive model `M₁₁` of ZFC satisfying
-  `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `¬ CH`, `¬ (𝔟 = ℵ₁)` (hence `𝔟 = 𝔠 = ℵ₂`), and `¬ (2^𝔠 ≥ ℵ_ω)`.
+- `laverReal_dominates_ground`: the Laver real eventually dominates every function of the ground
+  model.
+- `laverIterPoset_isProper`, `laverIterPoset_hasAleph2CC`: the two properties of the iteration.
+- `laverIter_cardinal_upper_bounds`: `2^ℵ₁ ≤ ℵ₂` and `2^ℵ₂ ≤ ℵ₃` in the extension.
+- `laverIter_catch_aleph1_set`, `laverIter_catch_aleph1_family`: every family of `ℵ₁` reals is in
+  the extension by an initial stage.
+- `exists_ctm_model11_laver`: a countable transitive model of `𝔟 = 𝔠 = 2^ℵ₁ = ℵ₂` and
+  `2^𝔠 < ℵ_ω`.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -48,26 +51,9 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-/-! ## Section 1: Single-Step Laver Real and Ground-Model Domination -/
+/-! ## The Laver real dominates the ground model -/
 
 section SingleStepLaverReal
-
-/-- `PureDelta0` predicate for `r = restrict t m` (indices `tIdx, mIdx, rIdx`). -/
-private theorem lm_pureDelta0_isRestrict (tIdx mIdx rIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ρ rIdx = restrict (ρ tIdx) (ρ mIdx)) := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ pr ∈ ρ rIdx, pr ∈ ρ tIdx ∧ ∃ a b, pr = ZFSet.pair a b ∧ a ∈ ρ mIdx) ∧
-      (∀ pr ∈ ρ tIdx, ∀ a b, pr = ZFSet.pair a b → a ∈ ρ mIdx → pr ∈ ρ rIdx)) :=
-    (PureDelta0.ball rIdx ((PureDelta0.mem 0 (tIdx + 1)).and
-      (PureDelta0.bex_pair 0 (PureDelta0.mem 1 (mIdx + 3))))).and
-    (PureDelta0.ball tIdx (PureDelta0.ball_pair 0
-      ((PureDelta0.mem 1 (mIdx + 3)).imp (PureDelta0.mem 2 (rIdx + 3)))))
-  refine h.of_iff fun ρ => ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun pr => ?_, fun heq => heq ▸ ⟨?_, ?_⟩⟩
-  · rw [mem_restrict]
-    exact ⟨fun hpr => let ⟨hprt, a, b, hEq, ham⟩ := h1 pr hpr; ⟨hprt, a, ham, b, hEq⟩,
-      fun ⟨hprt, a, ham, b, hEq⟩ => h2 pr hprt a b hEq ham⟩
-  · intro pr hpr; obtain ⟨hprt, a, ham, b, hEq⟩ := mem_restrict.mp hpr; exact ⟨hprt, a, b, hEq, ham⟩
-  · intro pr hprt a b hEq ham; exact mem_restrict.mpr ⟨hprt, a, ham, b, hEq⟩
 
 /-- Helper: `opairName one (check one n) (check one k)` mapped over `ω × ω` inside `M`. -/
 theorem exists_omegaOpairNameMap {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -572,70 +558,9 @@ theorem laverReal_not_mem_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
 
 end SingleStepLaverReal
 
-/-! ## Section 2: Countable-Support Laver Iteration `laverIterSpec`, Properness & `ℵ₂`-cc -/
+/-! ## The iteration -/
 
 section LaverIterationSpec
-
-/-- Precomputed map `s ↦ check ∅ s` on `finSeqs ω` inside `M`. -/
-theorem exists_finSeqsCkMap (M : Set ZFSet.{u}) [TransitiveModel M] :
-    ∃ Φ ∈ M, ZFSet.IsFunc (finSeqs ZFSet.omega.{u}) (ran Φ) Φ ∧
-      ∀ s ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair s (check (∅ : ZFSet.{u}) s) ∈ Φ := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-  have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem TransitiveModel.omega_mem
-  have hCk := definable2_check (M := M) h0M
-  obtain ⟨S, hSM, hSMem⟩ := TransitiveModel.replacement_of_definable hCk hFS fun s hs =>
-    ⟨check ∅ s, ⟨check_mem h0M (hTrans hFS hs), rfl⟩, fun _ ⟨_, h⟩ => h⟩
-  let Φ := ZFSet.sep (fun z => ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ c ∈ S,
-    z = ZFSet.pair s c ∧ c = check (∅ : ZFSet.{u}) s) (ZFSet.prod (finSeqs ZFSet.omega.{u}) S)
-  have hΦM : Φ ∈ M := TransitiveModel.sep_mem_of_definable
-    ((DefinablePred.bex_const hTrans hFS (DefinablePred.bex_const hTrans hSM
-      ((Delta0Pred.isPair hTrans hNe 1 0 2).toDefinable.and
-        (hCk.reindex (fun | 0 => 1 | _ => 0))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ])
-    (TransitiveModel.prod_mem hFS hSM)
-  refine ⟨Φ, hΦM, ⟨fun z hz => by
-      obtain ⟨_, s, hs, _, _, rfl, _⟩ := ZFSet.mem_sep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hz⟩⟩,
-    fun s hs => by
-      have hcS : check ∅ s ∈ S := (hSMem _).mpr ⟨check_mem h0M (hTrans hFS hs), s, hs, rfl⟩
-      refine ⟨check ∅ s, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hcS⟩,
-        s, hs, check ∅ s, hcS, rfl, rfl⟩, fun c' hc' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, hc'Eq⟩ := ZFSet.mem_sep.mp hc'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq; exact hc'Eq⟩,
-    fun s hs => by
-      have hcS : check ∅ s ∈ S := (hSMem _).mpr ⟨check_mem h0M (hTrans hFS hs), s, hs, rfl⟩
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hcS⟩, s, hs, check ∅ s, hcS, rfl, rfl⟩⟩
-
-/-- Lookup map `s ↦ check ∅ s` on `finSeqs ω`. -/
-noncomputable def finSeqsCkMap (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  (exists_finSeqsCkMap M).choose
-
-/-- Image `{ check ∅ s | s ∈ finSeqs ω }`. -/
-noncomputable def finSeqsCkImg (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  ran (finSeqsCkMap M)
-
-theorem finSeqsCkMap_mem (M : Set ZFSet.{u}) [TransitiveModel M] : finSeqsCkMap M ∈ M :=
-  (exists_finSeqsCkMap M).choose_spec.1
-
-theorem finSeqsCkImg_mem (M : Set ZFSet.{u}) [TransitiveModel M] : finSeqsCkImg M ∈ M :=
-  ran_mem (finSeqsCkMap_mem M)
-
-theorem finSeqsCkMap_isFunc (M : Set ZFSet.{u}) [TransitiveModel M] :
-    ZFSet.IsFunc (finSeqs ZFSet.omega.{u}) (finSeqsCkImg M) (finSeqsCkMap M) :=
-  (exists_finSeqsCkMap M).choose_spec.2.1
-
-theorem pair_mem_finSeqsCkMap {M : Set ZFSet.{u}} [TransitiveModel M] {s c : ZFSet.{u}} :
-    ZFSet.pair s c ∈ finSeqsCkMap M ↔ s ∈ finSeqs ZFSet.omega.{u} ∧ c = check (∅ : ZFSet.{u}) s :=
-  ⟨fun h => let hs := (ZFSet.pair_mem_prod.mp ((finSeqsCkMap_isFunc M).1 h)).1
-      ⟨hs, (isFunction_of_isFunc (finSeqsCkMap_isFunc M)).2 s c _ h
-        ((exists_finSeqsCkMap M).choose_spec.2.2 s hs)⟩,
-    fun ⟨hs, hc⟩ => hc ▸ (exists_finSeqsCkMap M).choose_spec.2.2 s hs⟩
-
-theorem mem_finSeqsCkImg {M : Set ZFSet.{u}} [TransitiveModel M] {c : ZFSet.{u}} :
-    c ∈ finSeqsCkImg M ↔ ∃ s ∈ finSeqs ZFSet.omega.{u}, c = check (∅ : ZFSet.{u}) s := by
-  simp only [finSeqsCkImg, mem_ran, pair_mem_finSeqsCkMap]
 
 /-- Precomputed map `(t, m) ↦ check ∅ (restrict t m)` for `t ∈ finSeqs ω, m ∈ dom t`. -/
 noncomputable def finSeqsRestrCkMap (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
@@ -659,7 +584,7 @@ theorem finSeqsRestrCkMap_mem (M : Set ZFSet.{u}) [TransitiveModel M] :
     PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 5 (PureDelta0.bex 7 ((PureDelta0.isPair 1 0 3).and
         ((PureDelta0.mem_dom 0 1).and (PureDelta0.bex 7
-          ((lm_pureDelta0_isRestrict 2 1 0).and (PureDelta0.pair_mem 0 3 10)))))))))
+          ((pureDelta0_isRestrict 0 2 1).and (PureDelta0.pair_mem 0 3 10)))))))))
   have hD1 := hRaw.toDefinable1 (M := M) [ZFSet.prod (finSeqs ZFSet.omega.{u}) ZFSet.omega.{u},
     finSeqsCkImg M, finSeqs ZFSet.omega.{u}, ZFSet.omega.{u}, finSeqsCkMap M] fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -751,80 +676,6 @@ theorem pair_mem_finSeqsSnocCkMap {M : Set ZFSet.{u}} [TransitiveModel M]
       mem_finSeqsCkImg.mpr ⟨_, huFS, rfl⟩
     exact ⟨⟨⟨ht, hk⟩, hcImg⟩, ZFSet.pair t k, ZFSet.pair_mem_prod.mpr ⟨ht, hk⟩, _, hcImg, rfl,
       t, ht, k, hk, rfl, snoc t k, huFS, rfl, pair_mem_finSeqsCkMap.mpr ⟨huFS, rfl⟩⟩
-
-/-- **Nice Antichain `P`-Names for Subsets of `finSeqs ω`**: subsets `τ ⊆ finSeqsCkImg M × P`
-whose fibers `{ q ∈ P | (c, q) ∈ τ }` are antichains with respect to `(P, le)`. -/
-noncomputable def laverNiceB (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) :
-    ZFSet.{u} :=
-  ZFSet.sep (fun τ => ∀ c ∈ finSeqsCkImg M, ∀ p₁ ∈ P, ∀ p₂ ∈ P,
-    ZFSet.pair c p₁ ∈ τ → ZFSet.pair c p₂ ∈ τ → p₁ ≠ p₂ →
-      ¬ ∃ r ∈ P, ZFSet.pair r p₁ ∈ le ∧ ZFSet.pair r p₂ ∈ le)
-    (TransitiveModel.powersetIn M (ZFSet.prod (finSeqsCkImg M) P))
-
-theorem laverNiceB_mem {M : Set ZFSet.{u}} [TransitiveModel M] {P le : ZFSet.{u}}
-    (hPM : P ∈ M) (hleM : le ∈ M) : laverNiceB M P le ∈ M := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ c ∈ ρ 1, ∀ p₁ ∈ ρ 2, ∀ p₂ ∈ ρ 2,
-        ZFSet.pair c p₁ ∈ ρ 0 → ZFSet.pair c p₂ ∈ ρ 0 → p₁ ≠ p₂ →
-          ¬ ∃ r ∈ ρ 2, ZFSet.pair r p₁ ∈ ρ 3 ∧ ZFSet.pair r p₂ ∈ ρ 3) :=
-    PureDelta0.ball 1 (PureDelta0.ball 3 (PureDelta0.ball 4
-      ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp
-        ((PureDelta0.eq 1 0).not.imp
-          (PureDelta0.bex 5 ((PureDelta0.pair_mem 0 2 7).and (PureDelta0.pair_mem 0 1 7))).not)))))
-  have hD1 := hRaw.toDefinable1 (M := M) [finSeqsCkImg M, P, le] fun z hz => by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl
-    · exact finSeqsCkImg_mem M
-    · exact hPM
-    · exact hleM
-  exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-    (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem (finSeqsCkImg_mem M) hPM))
-
-theorem mem_laverNiceB {M : Set ZFSet.{u}} [TransitiveModel M] {P le τ : ZFSet.{u}}
-    (hPM : P ∈ M) :
-    τ ∈ laverNiceB M P le ↔
-      τ ∈ M ∧ τ ⊆ ZFSet.prod (finSeqsCkImg M) P ∧
-      ∀ c ∈ finSeqsCkImg M, ∀ p₁ ∈ P, ∀ p₂ ∈ P,
-        ZFSet.pair c p₁ ∈ τ → ZFSet.pair c p₂ ∈ τ → p₁ ≠ p₂ →
-          ¬ ∃ r ∈ P, ZFSet.pair r p₁ ∈ le ∧ ZFSet.pair r p₂ ∈ le := by
-  unfold laverNiceB
-  rw [ZFSet.mem_sep,
-    TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem (finSeqsCkImg_mem M) hPM)]
-  exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
-
-theorem definable_laverNiceB (M : Set ZFSet.{u}) [TransitiveModel M] :
-    DefinablePred M (fun ρ => ρ 2 = laverNiceB M (ρ 0) (ρ 1)) := by
-  have hCkImgM : finSeqsCkImg M ∈ M := finSeqsCkImg_mem M
-  have hSubRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      -- `0=τ, 1=P, 2=le, 3=CkImg`
-      (∀ z ∈ ρ 0, ∃ c ∈ ρ 3, ∃ p ∈ ρ 1, z = ZFSet.pair c p) ∧
-      (∀ c ∈ ρ 3, ∀ p₁ ∈ ρ 1, ∀ p₂ ∈ ρ 1,
-        ZFSet.pair c p₁ ∈ ρ 0 → ZFSet.pair c p₂ ∈ ρ 0 → p₁ ≠ p₂ →
-          ¬ ∃ r ∈ ρ 1, ZFSet.pair r p₁ ∈ ρ 2 ∧ ZFSet.pair r p₂ ∈ ρ 2)) :=
-    (PureDelta0.ball 0 (PureDelta0.bex 4 (PureDelta0.bex 3 (PureDelta0.isPair 1 0 2)))).and
-    (PureDelta0.ball 3 (PureDelta0.ball 2 (PureDelta0.ball 3
-      ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp
-        ((PureDelta0.eq 1 0).not.imp
-          (PureDelta0.bex 4 ((PureDelta0.pair_mem 0 2 6).and (PureDelta0.pair_mem 0 1 6))).not))))))
-  have hMemB : DefinablePred M (fun ρ => ρ 0 ∈ laverNiceB M (ρ 1) (ρ 2)) :=
-    ((hSubRaw.toDefinablePred.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec hCkImgM
-      |>.of_iff fun ρ hρ => by
-        simp only [Function.comp_apply, envCons_zero, envCons_succ]
-        rw [mem_laverNiceB (hρ 1), and_iff_right (hρ 0)]
-        refine and_congr ⟨fun h z hz => let ⟨c, hc, p, hp, hEq⟩ := h z hz
-            hEq ▸ ZFSet.pair_mem_prod.mpr ⟨hc, hp⟩,
-          fun h z hz => let ⟨c, hc, p, hp, hEq⟩ := ZFSet.mem_prod.mp (h hz)
-            ⟨c, hc, p, hp, hEq⟩⟩ Iff.rfl)
-  refine (DefinablePred.all ((PureDelta0.mem 0 3).toPureFormula.toDefinablePred.iff
-    (hMemB.reindex (fun | 0 => 0 | 1 => 1 | _ => 2)))).of_iff fun ρ hρ => ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  constructor
-  · intro hAll
-    ext τ; constructor
-    · intro hτ; exact (hAll τ (TransitiveModel.trans (hρ 2) hτ)).mp hτ
-    · intro hτ; exact (hAll τ (TransitiveModel.trans (laverNiceB_mem (hρ 0) (hρ 1)) hτ)).mpr hτ
-  · rintro hEq τ _; rw [hEq]
 
 /-- `LaverForcedIn P le p τ c`: `p` forces `c ∈ τ` for a nice name `τ ⊆ finSeqsCkImg × P`. -/
 def LaverForcedIn (P le p τ c : ZFSet.{u}) : Prop :=
@@ -1003,54 +854,6 @@ private theorem definable_laverForcesSub (M : Set ZFSet.{u}) [TransitiveModel M]
   exact (hRaw.toDefinablePred.spec (finSeqsCkImg_mem M)).of_iff fun _ _ => by
     simp only [LaverForcesSub, envCons_zero, envCons_succ]
 
-/-- `PureDelta0` predicate for `z = opairName ∅ a b` (indices `zIdx, aIdx, bIdx, zeroIdx`). -/
-theorem lm_pureDelta0_isOpairName0 (zIdx aIdx bIdx zeroIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ρ zIdx = opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx)) := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ u₁ ∈ ρ zIdx, ∃ u₂ ∈ ρ zIdx, (∀ x ∈ ρ zIdx, x = u₁ ∨ x = u₂) ∧
-        ∃ s₁ ∈ dom (ρ zIdx), u₁ = ZFSet.pair s₁ (ρ zeroIdx) ∧
-          (∀ y ∈ s₁, y = ZFSet.pair (ρ aIdx) (ρ zeroIdx)) ∧
-          ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∈ s₁ ∧
-        ∃ s₂ ∈ dom (ρ zIdx), u₂ = ZFSet.pair s₂ (ρ zeroIdx) ∧
-          (∀ y ∈ s₂, y = ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∨ y = ZFSet.pair (ρ bIdx) (ρ zeroIdx)) ∧
-          ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∈ s₂ ∧ ZFSet.pair (ρ bIdx) (ρ zeroIdx) ∈ s₂) :=
-    PureDelta0.bex zIdx (PureDelta0.bex (zIdx + 1)
-      ((PureDelta0.ball (zIdx + 2) ((PureDelta0.eq 0 2).or (PureDelta0.eq 0 1))).and
-        (PureDelta0.bex_dom (zIdx + 2)
-          ((PureDelta0.isPair 0 (zeroIdx + 3) 2).and
-            ((PureDelta0.ball 0 (PureDelta0.isPair (aIdx + 4) (zeroIdx + 4) 0)).and
-              ((PureDelta0.pair_mem (aIdx + 3) (zeroIdx + 3) 0).and
-                (PureDelta0.bex_dom (zIdx + 3)
-                  ((PureDelta0.isPair 0 (zeroIdx + 4) 2).and
-                    ((PureDelta0.ball 0 ((PureDelta0.isPair (aIdx + 5) (zeroIdx + 5) 0).or
-                        (PureDelta0.isPair (bIdx + 5) (zeroIdx + 5) 0))).and
-                      ((PureDelta0.pair_mem (aIdx + 4) (zeroIdx + 4) 0).and
-                        (PureDelta0.pair_mem (bIdx + 4) (zeroIdx + 4) 0)))))))))))
-  refine hRaw.of_iff fun ρ => ⟨?_, ?_⟩
-  · rintro ⟨u₁, hu₁, u₂, hu₂, hAll, s₁, _, rfl, hs₁All, hs₁a, s₂, _, rfl, hs₂All, hs₂a, hs₂b⟩
-    have hs₁Eq : s₁ = upairName (ρ zeroIdx) (ρ aIdx) (ρ aIdx) := ZFSet.ext fun y => by
-      rw [upairName, ZFSet.mem_pair]
-      exact ⟨fun hy => Or.inl (hs₁All y hy), fun h => h.elim (· ▸ hs₁a) (· ▸ hs₁a)⟩
-    have hs₂Eq : s₂ = upairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) := ZFSet.ext fun y => by
-      rw [upairName, ZFSet.mem_pair]
-      exact ⟨hs₂All y, fun h => h.elim (· ▸ hs₂a) (· ▸ hs₂b)⟩
-    ext x; rw [opairName, upairName, ZFSet.mem_pair, ← hs₁Eq, ← hs₂Eq]
-    exact ⟨hAll x, fun h => h.elim (· ▸ hu₁) (· ▸ hu₂)⟩
-  · intro hEq; rw [hEq]
-    let s₁ := upairName (ρ zeroIdx) (ρ aIdx) (ρ aIdx)
-    let s₂ := upairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx)
-    have h1 : ZFSet.pair s₁ (ρ zeroIdx) ∈ opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) :=
-      ZFSet.mem_pair.mpr (Or.inl rfl)
-    have h2 : ZFSet.pair s₂ (ρ zeroIdx) ∈ opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) :=
-      ZFSet.mem_pair.mpr (Or.inr rfl)
-    refine ⟨_, h1, _, h2, fun x hx => ZFSet.mem_pair.mp hx,
-      s₁, mem_dom.mpr ⟨_, h1⟩, rfl,
-      fun y hy => (ZFSet.mem_pair.mp hy).elim id id, ZFSet.mem_pair.mpr (Or.inl rfl),
-      s₂, mem_dom.mpr ⟨_, h2⟩, rfl,
-      fun y hy => ZFSet.mem_pair.mp hy, ZFSet.mem_pair.mpr (Or.inl rfl),
-      ZFSet.mem_pair.mpr (Or.inr rfl)⟩
-
 /-- Stage `Q_P` name for Laver forcing over `(P, le)` (with top element `∅`). -/
 noncomputable def laverStageQP (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) :
     ZFSet.{u} :=
@@ -1131,7 +934,7 @@ theorem laverStageQle_mem {M : Set ZFSet.{u}} [TransitiveModel M] {P le : ZFSet.
   have hAmbM := opairNameAmbient_mem hBM
   have hFT := ((definable_laverForcesTree M).spec hPM).spec hleM
   have hFS := ((definable_laverForcesSub M).spec hPM).spec hleM
-  have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+  have hOp := ((pureDelta0_isOpairName 3 1 2 0).toDefinablePred.reindex
     (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
   have hD1 : Definable1 M (fun z => ∃ τ₁ ∈ laverNiceB M P le, ∃ τ₂ ∈ laverNiceB M P le, ∃ p ∈ P,
       (∃ o ∈ opairNameAmbient M (laverNiceB M P le),
@@ -1189,7 +992,7 @@ theorem definable_laverStageQle (M : Set ZFSet.{u}) [TransitiveModel M] :
   have hBDef := definable_laverNiceB M
   have hFT := definable_laverForcesTree M
   have hFS := definable_laverForcesSub M
-  have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+  have hOp := ((pureDelta0_isOpairName 3 1 2 0).toDefinablePred.reindex
     (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
   have hMemQle : DefinablePred M (fun ρ => ρ 0 ∈ laverStageQle M (ρ 1) (ρ 2)) :=
     (DefinablePred.ex ((hBDef.reindex (fun | 0 => 2 | 1 => 3 | _ => 0)).and
@@ -1597,7 +1400,7 @@ private theorem exists_niceName_laverForcesTree (M : CTM.{u}) (P : ForcingPoset 
   have hτName := isName_of_mem_laverNiceB P hOne hτB
   obtain ⟨φTr, _, hφTr⟩ := (PureDelta0.subset 0 1).and
     ((PureDelta0.ball 0 (PureDelta0.ball_dom 0
-        (PureDelta0.bex 2 (lm_pureDelta0_isRestrict 2 1 0)))).and
+        (PureDelta0.bex 2 (pureDelta0_isRestrict 0 2 1)))).and
       (PureDelta0.bex 0 (pureDelta0_isLaverStem 3 1 0)))
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => τ | 1 => check ∅ (finSeqs ZFSet.omega.{u}) | _ => check ∅ ZFSet.omega.{u}
@@ -1814,7 +1617,7 @@ theorem laverIterStageQ_eval (M : CTM.{u}) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2
     by rw [Qγ.eval_le hK, hQle]; exact val_laverStageQle M Pγ rfl hK,
     by rw [Qγ.eval_one hK, hQone]; exact val_check h0K (finSeqs ZFSet.omega.{u})⟩
 
-/-- Every iterand of `laverIterSpec M` is forced to be proper! -/
+/-- Every iterand of `laverIterSpec M` is forced to be proper. -/
 theorem laverIterSpec_allProper (M : CTM.{u}) : CSIterAllProper M (laverIterSpec M) := by
   intro γ hγ K hK
   let Pγ := csIterPoset M (laverIterSpec M) (ZFSet.mem_insert_of_mem _ hγ)
@@ -1829,252 +1632,12 @@ theorem laverIterSpec_allProper (M : CTM.{u}) : CSIterAllProper M (laverIterSpec
   rw [hEq]
   exact laverPoset_isProper
 
-/-- Helper: in any `N ≺ H(θ)^M` (`ω ∈ θ`), `check ∅ (finSeqs ω) ∈ N` and every `s ∈ finSeqs ω`
-satisfies `check ∅ s ∈ N`. -/
-theorem elemSubmodel_check_finSeqs {M : Set ZFSet.{u}} [TransitiveModel M]
-    {θ N : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
-    (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ)) (hNNe : ∃ x, x ∈ N) :
-    check (∅ : ZFSet.{u}) (finSeqs ZFSet.omega.{u}) ∈ N ∧
-    ∀ s ∈ finSeqs ZFSet.omega.{u}, check (∅ : ZFSet.{u}) s ∈ N := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hHTrans := heredCardLtIn_isTransitive hθM hθReg.1
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
-  have h0N : (∅ : ZFSet.{u}) ∈ N := elemSubmodel_empty_mem hθM hθReg hWθ hEl.2.2 hNNe
-  have h0H : (∅ : ZFSet.{u}) ∈ heredCardLtIn M θ := hEl.2.2.1 h0N
-  have hWH : ZFSet.omega.{u} ∈ heredCardLtIn M θ := omega_mem_heredCardLtIn hθM hθReg.1 hWθ
-  have hWN : ZFSet.omega.{u} ∈ N := elemSubmodel_omega_mem hθM hθReg hWθ hEl.2.2 hNNe
-  -- `finSeqs ω ∈ H(θ)^M` and `finSeqs ω ∈ N`.
-  have hFSH : finSeqs ZFSet.omega.{u} ∈ heredCardLtIn M θ := by
-    refine mem_heredCardLtIn_of_subset hθM hθReg hWθ hFS (fun s hs => ?_)
-      ⟨ZFSet.omega.{u}, hWθ, isCountableIn_finSeqs_omega⟩
-    have hsM := hTrans hFS hs
-    have hsSub : s ⊆ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u} := fun z hz => by
-      obtain ⟨n, hn, hF⟩ := mem_finSeqs.mp hs
-      obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hn ha, hb⟩
-    refine mem_heredCardLtIn_of_subset hθM hθReg hWθ hsM (fun z hz => ?_)
-      ⟨ZFSet.omega.{u}, hWθ, hasInjectionIn_trans hsM (TransitiveModel.prod_mem hW hW) hW
-        (hasInjectionIn_of_subset hsM hsSub) hasInjectionIn_omega_prod_omega⟩
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hsSub hz)
-    exact pair_mem_heredCardLtIn hθM hθReg hWθ (hHTrans _ hWH ha) (hHTrans _ hWH hb)
-  have hFSN : finSeqs ZFSet.omega.{u} ∈ N := by
-    have hIsFnRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        -- `0=t, 1=ω`
-        ∃ n ∈ ρ 1, (∀ pr ∈ ρ 0, ∃ a ∈ n, ∃ b ∈ ρ 1, pr = ZFSet.pair a b) ∧
-          (∀ a ∈ n, ∃ b ∈ ρ 1, ZFSet.pair a b ∈ ρ 0 ∧
-            ∀ b' ∈ ρ 1, ZFSet.pair a b' ∈ ρ 0 → b' = b)) :=
-      PureDelta0.bex 1 ((PureDelta0.ball 1 (PureDelta0.bex 1 (PureDelta0.bex 4
-          (PureDelta0.isPair 1 0 2)))).and
-        (PureDelta0.ball 0 (PureDelta0.bex 3 ((PureDelta0.pair_mem 1 0 3).and
-          (PureDelta0.ball 4 ((PureDelta0.pair_mem 2 0 4).imp (PureDelta0.eq 0 1)))))))
-    obtain ⟨φFS, hφFS⟩ := PureFormula.all ((PureDelta0.mem 0 1).toPureFormula.iff
-      (hIsFnRaw.toPureFormula.reindex (fun | 0 => 0 | _ => 2)))
-    refine elemSubmodel_mem_of_unique_def hEl.2.2 (φ := φFS) (ρ := fun _ => ZFSet.omega.{u})
-      (fun _ => hWN) hFSH fun F hFH => ?_
-    rw [hφFS { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-      fun i => by cases i <;> [exact hFH; exact hWH]]
-    simp only [Function.comp_apply, envCons_zero, envCons_succ]
-    have hIffT : ∀ t, (∃ n ∈ ZFSet.omega.{u},
-        (∀ pr ∈ t, ∃ a ∈ n, ∃ b ∈ ZFSet.omega.{u}, pr = ZFSet.pair a b) ∧
-        (∀ a ∈ n, ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair a b ∈ t ∧
-          ∀ b' ∈ ZFSet.omega.{u}, ZFSet.pair a b' ∈ t → b' = b)) ↔ t ∈ finSeqs ZFSet.omega.{u} :=
-      fun t => by
-        rw [mem_finSeqs]; refine exists_congr fun n => and_congr_right fun _ => ?_
-        constructor
-        · rintro ⟨h1, h2⟩
-          refine ⟨fun pr hpr => let ⟨a, ha, b, hb, hEq⟩ := h1 pr hpr
-              hEq ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩, fun a ha => ?_⟩
-          obtain ⟨b, _, hab, huniq⟩ := h2 a ha
-          exact ⟨b, hab, fun b' hb' =>
-            let ⟨_, _, _, hb'W, hEq⟩ := h1 _ hb'
-            huniq b' ((ZFSet.pair_inj.mp hEq).2 ▸ hb'W) hb'⟩
-        · rintro ⟨h1, h2⟩
-          refine ⟨fun pr hpr => ZFSet.mem_prod.mp (h1 hpr), fun a ha => ?_⟩
-          obtain ⟨b, hab, huniq⟩ := h2 a ha
-          exact ⟨b, (ZFSet.pair_mem_prod.mp (h1 hab)).2, hab, fun b' _ hb' => huniq b' hb'⟩
-    constructor
-    · intro hAll; ext t; constructor
-      · intro htF; exact (hIffT t).mp ((hAll t (hHTrans _ hFH htF)).mp htF)
-      · intro htFS; exact (hAll t (hHTrans _ hFSH htFS)).mpr ((hIffT t).mpr htFS)
-    · rintro rfl t _; exact (hIffT t).symm
-  -- Helper: `x ∈ N → check ∅ x ∈ N` (via `pureFormula_isCheck`).
-  have hCkOf : ∀ x ∈ N, check (∅ : ZFSet.{u}) x ∈ N := fun x hxN => by
-    have hCkH := check_mem_heredCardLtIn hθM hθReg hWθ h0H (hEl.2.2.1 hxN)
-    obtain ⟨φCk, hφCk⟩ := pureFormula_isCheck.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)
-    refine elemSubmodel_mem_of_unique_def hEl.2.2 (φ := φCk)
-      (ρ := fun | 0 => ∅ | _ => x) (fun i => by cases i <;> [exact h0N; exact hxN]) hCkH
-      fun c hcH => ?_
-    rw [hφCk { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-      fun i => by rcases i with _ | _ | _ <;> [exact hcH; exact h0H; exact hEl.2.2.1 hxN]]
-    simp only [Function.comp_apply, envCons_zero, envCons_succ]
-    exact ⟨fun ⟨f, _, hfA, hxd, hxc⟩ => (apply_eq_of_mem hfA.1 hxc).symm.trans (hfA.apply_eq hxd),
-      fun hEq => hEq ▸ exists_checkApprox_mem_heredCardLtIn hθM hθReg hWθ h0H (hEl.2.2.1 hxN)⟩
-  -- Every `s ∈ finSeqs ω` belongs to `N` since `finSeqs ω ∈ N` is countable!
-  have hSubN : finSeqs ZFSet.omega.{u} ⊆ N := by
-    have h1M : aleph1In M ∈ M := aleph1In_mem
-    have hInj := isCountableIn_finSeqs_omega (M := M)
-    obtain ⟨e, heM, heFunc, heSurj⟩ :=
-      hasSurjectionIn_of_hasInjectionIn hFS hW empty_mem_finSeqs_omega hInj
-    have heH : e ∈ heredCardLtIn M θ := by
-      refine mem_heredCardLtIn_of_subset hθM hθReg hWθ heM (fun z hz => ?_)
-        ⟨ZFSet.omega.{u}, hWθ, hasInjectionIn_trans heM (TransitiveModel.prod_mem hW hFS) hW
-          (hasInjectionIn_of_subset heM heFunc.1)
-          (hasInjectionIn_trans (TransitiveModel.prod_mem hW hFS)
-            (TransitiveModel.prod_mem hW hW) hW
-            (hasInjectionIn_prod_map hW hFS hW hW (hasInjectionIn_refl hW) hInj)
-            hasInjectionIn_omega_prod_omega)⟩
-      obtain ⟨n, hn, s, hs, rfl⟩ := ZFSet.mem_prod.mp (heFunc.1 hz)
-      exact pair_mem_heredCardLtIn hθM hθReg hWθ (hHTrans _ hWH hn) (hHTrans _ hFSH hs)
-    have hSurjRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        -- `0=e, 1=ω, 2=FS`
-        (∀ pr ∈ ρ 0, ∃ n ∈ ρ 1, ∃ s ∈ ρ 2, pr = ZFSet.pair n s) ∧
-        (∀ n ∈ ρ 1, ∃ s ∈ ρ 2, ZFSet.pair n s ∈ ρ 0 ∧
-          ∀ s' ∈ ρ 2, ZFSet.pair n s' ∈ ρ 0 → s' = s) ∧
-        ∀ s ∈ ρ 2, ∃ n ∈ ρ 1, ZFSet.pair n s ∈ ρ 0) :=
-      (PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.bex 4 (PureDelta0.isPair 1 0 2)))).and
-        ((PureDelta0.ball 1 (PureDelta0.bex 3 ((PureDelta0.pair_mem 1 0 2).and
-            (PureDelta0.ball 4 ((PureDelta0.pair_mem 2 0 3).imp (PureDelta0.eq 0 1)))))).and
-          (PureDelta0.ball 2 (PureDelta0.bex 2 (PureDelta0.pair_mem 0 1 2))))
-    obtain ⟨φSurj, _, hφSurj⟩ := hSurjRaw
-    have hExH : ∃ e' ∈ heredCardLtIn M θ,
-        Realize { z | z ∈ heredCardLtIn M θ } φSurj
-          (envCons e' (fun | 0 => ZFSet.omega.{u} | _ => finSeqs ZFSet.omega.{u})) := by
-      refine ⟨e, heH, ?_⟩
-      rw [hφSurj { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-        fun i => by rcases i with _ | _ | _ <;> [exact heH; exact hWH; exact hFSH]]
-      simp only [envCons_zero, envCons_succ]
-      exact ⟨fun pr hpr => ZFSet.mem_prod.mp (heFunc.1 hpr),
-        fun n hn => let ⟨s, hns, hu⟩ := heFunc.2 n hn
-          ⟨s, (ZFSet.pair_mem_prod.mp (heFunc.1 hns)).2, hns, fun s' _ hns' => hu s' hns'⟩,
-        fun s hs => let ⟨n, hn, hns⟩ := heSurj s hs; ⟨n, hn, hns⟩⟩
-    obtain ⟨e', he'N, he'R⟩ := elemSubmodel_witness hEl.2.2
-      (fun i => by cases i <;> [exact hWN; exact hFSN]) hExH
-    rw [hφSurj { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-      fun i => by rcases i with _ | _ | _ <;> [exact hEl.2.2.1 he'N; exact hWH; exact hFSH]] at he'R
-    simp only [envCons_zero, envCons_succ] at he'R
-    have he'Fn : IsFunction e' :=
-      ⟨fun pr hpr => let ⟨n, _, s, _, hE⟩ := he'R.1 pr hpr; ⟨n, s, hE⟩,
-      fun n s₁ s₂ h1 h2 => by
-        obtain ⟨n', hn', s', hs', hE1⟩ := he'R.1 _ h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-        obtain ⟨_, _, s'', hs'', hE2⟩ := he'R.1 _ h2; obtain ⟨_, rfl⟩ := ZFSet.pair_inj.mp hE2
-        obtain ⟨_, _, _, hu⟩ := he'R.2.1 n hn'
-        exact (hu s₁ hs' h1).trans (hu s₂ hs'' h2).symm⟩
-    have hNatN : ∀ n : ℕ, zfNat.{u} n ∈ N := fun n => by
-      induction n with
-      | zero => exact h0N
-      | succ m ih =>
-        obtain ⟨φS, _, hφS⟩ := (PureDelta0.ball 0 ((PureDelta0.eq 0 2).or (PureDelta0.mem 0 2))).and
-          ((PureDelta0.mem 1 0).and (PureDelta0.subset 1 0))
-        refine elemSubmodel_mem_of_unique_def hEl.2.2 (φ := φS) (ρ := fun _ => zfNat.{u} m)
-          (fun _ => ih) (hHTrans _ hWH (zfNat_mem_omega (m + 1))) fun u huH => ?_
-        rw [hφS { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-          fun i => by cases i <;> [exact huH; exact hEl.2.2.1 ih]]
-        simp only [envCons_zero, envCons_succ]
-        exact ⟨fun ⟨h1, h2, h3⟩ => ZFSet.ext fun z => by
-            change z ∈ u ↔ z ∈ insert (zfNat m) (zfNat m)
-            rw [ZFSet.mem_insert_iff]; exact ⟨h1 z, fun h => h.elim (· ▸ h2) (fun hz => h3 hz)⟩,
-          fun hEq => hEq ▸ ⟨fun z hz => ZFSet.mem_insert_iff.mp hz, ZFSet.mem_insert _ _,
-            fun _ hz => ZFSet.mem_insert_of_mem _ hz⟩⟩
-    intro s hs
-    obtain ⟨n, hnW, hns⟩ := he'R.2.2 s hs
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hnW
-    obtain ⟨φApp, _, hφApp⟩ := PureDelta0.pair_mem.{u} 1 0 2
-    refine elemSubmodel_mem_of_unique_def hEl.2.2 (φ := φApp)
-      (ρ := fun | 0 => zfNat.{u} m | _ => e')
-      (fun i => by cases i <;> [exact hNatN m; exact he'N]) (hHTrans _ hFSH hs) fun v hvH => ?_
-    rw [hφApp { z | z ∈ heredCardLtIn M θ } (fun _ _ ha hb => hHTrans _ ha hb) _
-      fun i => by rcases i with _ | _ | _ <;>
-        [exact hvH; exact hEl.2.2.1 (hNatN m); exact hEl.2.2.1 he'N]]
-    simp only [envCons_zero, envCons_succ]
-    exact ⟨fun hv => he'Fn.2 _ v s hv hns, fun hEq => hEq ▸ hns⟩
-  exact ⟨hCkOf _ hFSN, fun s hs => hCkOf s (hSubN hs)⟩
-
-/-- `laverIterSpec M` satisfies Shelah's `CSIterStageIsoFixed`! -/
-theorem laverIterSpec_isoFixed (M : CTM.{u}) : CSIterStageIsoFixed M (laverIterSpec M) := by
-  intro γ hγ K hK θ N₁ N₂ h hθM hθReg hWθ hPowH hEl₁ hEl₂ hIso hFix hPγN₁ hLeγN₁ hhP hhLe
-    ⟨r, hrK, hrGen₁, hrGen₂⟩ hAgree τ hτN₁ hτName hτQP
-  let Pγ := csIterPoset M (laverIterSpec M) (ZFSet.mem_insert_of_mem _ hγ)
-  let MK := (M.extend Pγ hK).carrier
-  have : TransitiveModel M.carrier := M.model
-  have : TransitiveModel MK := (M.extend Pγ hK).model
-  have h0K : (∅ : ZFSet.{u}) ∈ K := hK.one_mem
-  have hAppMem : ∀ x ∈ N₁, apply h x ∈ N₂ := fun x hx => apply_mem_codomain hIso.1.1.1 hx
-  have hPγN₂ : Pγ.P ∈ N₂ := by
-    change csIterP M (laverIterSpec M) γ ∈ N₂; rw [← hhP]; exact hAppMem _ hPγN₁
-  have hLeγN₂ : Pγ.le ∈ N₂ := by
-    change csIterLe M (laverIterSpec M) γ ∈ N₂; rw [← hhLe]; exact hAppMem _ hLeγN₁
-  obtain ⟨hCkFSN₁, hCkSN₁⟩ := elemSubmodel_check_finSeqs hθM hθReg hWθ hEl₁ ⟨_, hPγN₁⟩
-  obtain ⟨hCkFSN₂, hCkSN₂⟩ := elemSubmodel_check_finSeqs hθM hθReg hWθ hEl₂ ⟨_, hPγN₂⟩
-  obtain ⟨hPresName, hIsoVal⟩ := genericSubmodel_iso_eq_and_mem M Pγ hθM hθReg hWθ hPowH
-    hEl₁ hEl₂ hIso hPγN₁ hLeγN₁ hhP hhLe hrGen₁ hrGen₂ hK hrK hAgree
-  have hSub1 : val K τ ⊆ finSeqs ZFSet.omega.{u} := by
-    rw [(laverIterStageQ_eval M hγ hK).1, mem_laverP] at hτQP
-    exact hτQP.2.1
-  -- Show `val K (apply h τ) ⊆ finSeqs ω` using `N₁[K] ≺ H(θ)^{M[K]}` and `N₂[K] ≺ H(θ)^{M[K]}`!
-  have hSub2 : val K (apply h τ) ⊆ finSeqs ZFSet.omega.{u} := by
-    have hElG₂ := elemSubmodel_generic_extension M Pγ hθM hθReg hWθ hPowH hEl₂ hPγN₂ hLeγN₂ hrGen₂
-      hK hrK
-    have hθMK : θ ∈ MK := subset_genericExtension Pγ hK.one_mem hθM
-    have hθRegMK : IsRegularCardinalIn MK θ :=
-      isRegularCardinalIn_of_mem_heredCardLtIn M Pγ hθM hθReg hWθ (hEl₁.2.2.1 hPγN₁) hK
-    have hHTransMK := heredCardLtIn_isTransitive hθMK hθRegMK.1
-    have hValτ₂NG : val K (apply h τ) ∈ genericSubmodel Pγ N₂ K :=
-      (mem_genericSubmodel_iff Pγ hK.one_mem).mpr
-        ⟨apply h τ, hAppMem τ hτN₁, hPresName τ hτN₁ hτName, rfl⟩
-    have hFSNG₂ : finSeqs ZFSet.omega.{u} ∈ genericSubmodel Pγ N₂ K :=
-      (mem_genericSubmodel_iff Pγ hK.one_mem).mpr
-        ⟨check ∅ (finSeqs ZFSet.omega.{u}), hCkFSN₂, isName_check Pγ.one_mem_P _, val_check h0K _⟩
-    let φSub : ZFFormula := .not (.ex (.and (.mem 0 1) (.not (.mem 0 2))))
-    have hRealN₂ : Realize { z | z ∈ genericSubmodel Pγ N₂ K } φSub
-        (fun | 0 => val K (apply h τ) | _ => finSeqs ZFSet.omega.{u}) := by
-      simp only [φSub, realize_not, realize_ex, realize_and, realize_mem, envCons_zero,
-        envCons_succ, Set.mem_ofPred_eq, not_exists, not_and, not_not]
-      intro z hzNG hzMem
-      obtain ⟨σ₂, hσ₂N₂, hσ₂Name, rfl⟩ := (mem_genericSubmodel_iff Pγ hK.one_mem).mp hzNG
-      obtain ⟨σ₁, hσ₁N₁, hσ₁Eq⟩ := hIso.1.2.2 σ₂ hσ₂N₂
-      have hhσ₁ : apply h σ₁ = σ₂ := apply_eq_of_mem (isFunction_of_isFunc hIso.1.1.1) hσ₁Eq
-      have hσ₁Name : IsName Pγ.P σ₁ := by
-        obtain ⟨φNm, hφNm⟩ := exists_formula_isName_heredCardLtIn (M := M.carrier)
-        let ρ₁ : ℕ → ZFSet.{u} := fun | 0 => Pγ.P | _ => σ₁
-        have hρ₁ : ∀ i, ρ₁ i ∈ N₁ := fun i => by cases i <;> [exact hPγN₁; exact hσ₁N₁]
-        have hR2H : Realize { z | z ∈ heredCardLtIn M.carrier θ } φNm
-            (fun i => apply h (ρ₁ i)) :=
-          (hφNm hθM hθReg hWθ (hEl₂.2.2.1 hPγN₂) (hEl₂.2.2.1 hσ₂N₂) _ hhP hhσ₁
-            fun i => hEl₂.2.2.1 (hAppMem _ (hρ₁ i))).mpr hσ₂Name
-        have hR1H : Realize { z | z ∈ heredCardLtIn M.carrier θ } φNm ρ₁ :=
-          (hEl₁.2.2.2 φNm ρ₁ hρ₁).mp ((hIso.realize_iff φNm ρ₁ hρ₁).mpr
-            ((hEl₂.2.2.2 φNm _ fun i => hAppMem _ (hρ₁ i)).mpr hR2H))
-        exact (hφNm hθM hθReg hWθ (hEl₁.2.2.1 hPγN₁) (hEl₁.2.2.1 hσ₁N₁) _ rfl rfl
-          fun i => hEl₁.2.2.1 (hρ₁ i)).mp hR1H
-      have hMem1 : val K σ₁ ∈ val K τ :=
-        (hIsoVal σ₁ hσ₁N₁ τ hτN₁ hσ₁Name hτName).2.mpr (hhσ₁.symm ▸ hzMem)
-      have hMemFS1 : val K σ₁ ∈ val K (check ∅ (finSeqs ZFSet.omega.{u})) := by
-        rw [val_check h0K]; exact hSub1 hMem1
-      have hMemFS2 := (hIsoVal σ₁ hσ₁N₁ (check ∅ (finSeqs ZFSet.omega.{u})) hCkFSN₁ hσ₁Name
-        (isName_check Pγ.one_mem_P _)).2.mp hMemFS1
-      rw [hhσ₁, hFix _ hCkFSN₁ hCkFSN₂, val_check h0K] at hMemFS2
-      exact hMemFS2
-    have hRealH₂ : Realize { z | z ∈ heredCardLtIn MK θ } φSub
-        (fun | 0 => val K (apply h τ) | _ => finSeqs ZFSet.omega.{u}) :=
-      (hElG₂.2.2.2 φSub _ fun i => by cases i <;> [exact hValτ₂NG; exact hFSNG₂]).mp hRealN₂
-    simp only [φSub, realize_not, realize_ex, realize_and, realize_mem, envCons_zero,
-      envCons_succ, Set.mem_ofPred_eq, not_exists, not_and, not_not] at hRealH₂
-    intro z hz
-    exact hRealH₂ z (hHTransMK _ (hElG₂.2.2.1 hValτ₂NG) hz) hz
-  ext s; constructor
-  · intro hs
-    have hsFS : s ∈ finSeqs ZFSet.omega.{u} := hSub2 hs
-    have hFixS : apply h (check ∅ s) = check ∅ s := hFix _ (hCkSN₁ s hsFS) (hCkSN₂ s hsFS)
-    have hMem := (hIsoVal (check ∅ s) (hCkSN₁ s hsFS) τ hτN₁ (isName_check Pγ.one_mem_P s)
-      hτName).2.mpr (by rw [hFixS, val_check h0K s]; exact hs)
-    rwa [val_check h0K s] at hMem
-  · intro hs
-    have hsFS : s ∈ finSeqs ZFSet.omega.{u} := hSub1 hs
-    have hFixS : apply h (check ∅ s) = check ∅ s := hFix _ (hCkSN₁ s hsFS) (hCkSN₂ s hsFS)
-    have hMem := (hIsoVal (check ∅ s) (hCkSN₁ s hsFS) τ hτN₁ (isName_check Pγ.one_mem_P s)
-      hτName).2.mp (by rw [val_check h0K s]; exact hs)
-    rwa [hFixS, val_check h0K s] at hMem
+/-- The iteration of Laver forcing satisfies the isomorphism condition of the theorem on the
+`ℵ₂`-chain condition. -/
+theorem laverIterSpec_isoFixed (M : CTM.{u}) : CSIterStageIsoFixed M (laverIterSpec M) :=
+  csIterStageIsoFixed_of_finSeqs M _ fun γ hγ K hK T hT => by
+    rw [(laverIterStageQ_eval M hγ hK).1, mem_laverP] at hT
+    exact hT.2.1
 
 /-- **Properness of the Laver Iteration**: `laverIterPoset M` is proper in `M`. -/
 theorem laverIterPoset_isProper (M : CTM.{u}) : IsProperIn M.carrier (laverIterPoset M) :=
@@ -2089,585 +1652,6 @@ theorem laverIterPoset_hasAleph2CC (M : CTM.{u}) (hCH : CHIn M.carrier) :
 
 end LaverIterationSpec
 
-/-! ## Section 3: Cardinal Preservation, `|P_α| ≤ ℵ₂` Under `GCH`, and Nice-Name Counting -/
-
-section CardinalsAndSize
-
-/-- Proper + `ℵ₂`-cc forcing preserves `cardSuccIn M κ` for any cardinal `κ ≥ ℵ₁^M`. -/
-theorem aleph2CC_preserves_cardSuccIn_ge_aleph1 (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hcc : HasAleph2CC M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
-    {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hκCard : IsCardinalIn M.carrier κ)
-    (h1Sub : aleph1In M.carrier ⊆ κ) :
-    cardSuccIn (M.extend poset hG).carrier κ = cardSuccIn M.carrier κ := by
-  let MG := (M.extend poset hG).carrier
-  have : TransitiveModel M.carrier := M.model
-  have : TransitiveModel MG := (M.extend poset hG).model
-  have hκMG : κ ∈ MG := subset_genericExtension poset hG.one_mem hκM
-  have h2Sub : aleph2In M.carrier ⊆ cardSuccIn M.carrier κ := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_cardSuccIn (M := M.carrier) aleph1In_mem)
-        (isOrdinal_cardSuccIn (M := M.carrier) hκM) with hlt | heq | hgt
-    · exact (isOrdinal_cardSuccIn hκM).isTransitive _ hlt
-    · change cardSuccIn M.carrier (aleph1In M.carrier) ⊆ cardSuccIn M.carrier κ; rw [heq]
-    · exfalso
-      have hInj := hasInjectionIn_of_mem_cardSuccIn (M := M.carrier) aleph1In_mem hgt
-      exact not_hasInjectionIn_cardSuccIn (M := M.carrier) hκM
-        (hasInjectionIn_trans (cardSuccIn_mem hκM) aleph1In_mem hκM hInj
-          (hasInjectionIn_of_subset aleph1In_mem h1Sub))
-  have hSuccCard := aleph2CC_preserves_cardinals_ge_aleph2 M poset hcc hG (cardSuccIn_mem hκM)
-    (isCardinalIn_cardSuccIn hκM) h2Sub
-  rcases ZFSet.IsOrdinal.mem_trichotomous
-      (isOrdinal_cardSuccIn (M := MG) hκMG) (isOrdinal_cardSuccIn (M := M.carrier) hκM) with
-    hlt | heq | hgt
-  · exfalso
-    obtain ⟨f, hfM, hfI⟩ := hasInjectionIn_of_mem_cardSuccIn (M := M.carrier) hκM hlt
-    exact not_hasInjectionIn_cardSuccIn (M := MG) hκMG
-      ⟨f, subset_genericExtension poset hG.one_mem hfM, hfI⟩
-  · exact heq
-  · exact (hSuccCard.2 κ (mem_cardSuccIn_of_isOrdinal hκM hκCard.1)
-      (hasInjectionIn_of_mem_cardSuccIn (M := MG) hκMG hgt)).elim
-
-/-- Proper + `ℵ₂`-cc forcing preserves `alephNatIn M n` for every `n : ℕ`. -/
-theorem proper_and_aleph2CC_preserves_alephNat (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hProp : IsProperIn M.carrier poset) (hcc : HasAleph2CC M.carrier poset)
-    {G : Set ZFSet.{u}} (hG : IsGeneric poset G) (n : ℕ) :
-    alephNatIn (M.extend poset hG).carrier n = alephNatIn M.carrier n := by
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    cases k with
-    | zero => exact proper_preserves_aleph1 M poset hProp hG
-    | succ m =>
-      have : TransitiveModel M.carrier := M.model
-      change cardSuccIn (M.extend poset hG).carrier
-          (alephNatIn (M.extend poset hG).carrier (m + 1)) =
-        cardSuccIn M.carrier (alephNatIn M.carrier (m + 1))
-      rw [ih]
-      have h1Sub : aleph1In M.carrier ⊆ alephNatIn M.carrier (m + 1) := by
-        clear ih
-        induction m with
-        | zero => exact fun _ h => h
-        | succ r ihr =>
-          exact fun z hz => (isOrdinal_alephNatIn (M := M.carrier) (r + 2)).isTransitive _
-            (mem_cardSuccIn_of_isOrdinal (alephNatIn_mem (M := M.carrier) (r + 1))
-              (isOrdinal_alephNatIn (M := M.carrier) (r + 1))) (ihr hz)
-      exact aleph2CC_preserves_cardSuccIn_ge_aleph1 M poset hcc hG
-        (alephNatIn_mem (m + 1)) (isCardinalIn_alephNatIn (m + 1)) h1Sub
-
-/-- Proper + `ℵ₂`-cc forcing preserves `alephOmegaIn M`. -/
-theorem proper_and_aleph2CC_preserves_alephOmega (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hProp : IsProperIn M.carrier poset) (hcc : HasAleph2CC M.carrier poset)
-    {G : Set ZFSet.{u}} (hG : IsGeneric poset G) :
-    alephOmegaIn (M.extend poset hG).carrier = alephOmegaIn M.carrier := by
-  have : TransitiveModel M.carrier := M.model
-  have : TransitiveModel (M.extend poset hG).carrier := (M.extend poset hG).model
-  ext x; rw [mem_alephOmegaIn_iff, mem_alephOmegaIn_iff]
-  exact exists_congr fun n => by
-    rw [proper_and_aleph2CC_preserves_alephNat M poset hProp hcc hG n]
-
-/-- Under `GCH`, any set `S ∈ M` of subsets of `X` (`|X| ≤ ℵ₂`) each of size `≤ ℵ₁` has size
-`|S| ≤ ℵ₂`. (Universal engine for `|antichains| ≤ ℵ₂`, `|ω₁ → ω₂| ≤ ℵ₂`, `|B_γ| ≤ ℵ₂`, and
-`|P_α| ≤ ℵ₂`!) -/
-theorem hasInjectionIn_aleph2_of_small_subsets_of_gch {M : Set ZFSet.{u}} [TransitiveModel M]
-    (hGCH : GCHIn M) {S X : ZFSet.{u}} (hSM : S ∈ M) (hXM : X ∈ M)
-    (hX2 : HasInjectionIn M X (aleph2In M))
-    (hSub : S ⊆ TransitiveModel.powersetIn M X)
-    (hSmall : ∀ A ∈ S, HasInjectionIn M A (aleph1In M)) :
-    HasInjectionIn M S (aleph2In M) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  have h2M : aleph2In M ∈ M := aleph2In_mem
-  have hW2 : ZFSet.omega.{u} ∈ aleph2In M :=
-    isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
-      (mem_cardSuccIn_of_isOrdinal hW isOrdinal_omega)
-  have h2Reg : IsRegularCardinalIn M (aleph2In M) :=
-    (isRegularCardinalIn_cardSuccIn h1M isCardinalIn_aleph1In (omega_subset_alephNatIn 1)).1
-  obtain ⟨e, heM, heInj⟩ := hX2
-  -- Build the family `F_pow : β ↦ powersetIn M β` for `β ∈ ω₂`, whose union `U` has size `≤ ℵ₂`.
-  have hPowDef : Definable2 M (fun β P => P = TransitiveModel.powersetIn M β) := by
-    refine (DefinablePred.all ((PureDelta0.mem 0 2).toPureFormula.toDefinablePred.iff
-      (PureDelta0.subset 0 1).toPureFormula.toDefinablePred)).of_iff fun ρ hρ => ?_
-    simp only [envCons_zero, envCons_succ]
-    constructor
-    · intro hAll; ext A; rw [TransitiveModel.mem_powersetIn (hρ 0)]
-      exact ⟨fun hA => ⟨hTrans (hρ 1) hA, (hAll A (hTrans (hρ 1) hA)).mp hA⟩,
-        fun ⟨hAM, hASub⟩ => (hAll A hAM).mpr hASub⟩
-    · intro hEq A hAM; rw [hEq, TransitiveModel.mem_powersetIn (hρ 0), and_iff_right hAM]
-  obtain ⟨SPow, hSPowM, hSPowMem⟩ := TransitiveModel.replacement_of_definable hPowDef h2M
-    fun β hβ => ⟨TransitiveModel.powersetIn M β,
-      ⟨TransitiveModel.powersetIn_mem (hTrans h2M hβ), rfl⟩, fun _ ⟨_, h⟩ => h⟩
-  let FPow := ZFSet.sep (fun pr => ∃ β ∈ aleph2In M, ∃ P ∈ SPow,
-    pr = ZFSet.pair β P ∧ P = TransitiveModel.powersetIn M β) (ZFSet.prod (aleph2In M) SPow)
-  have hFPowM : FPow ∈ M := TransitiveModel.sep_mem_of_definable
-    ((DefinablePred.bex_const hTrans h2M (DefinablePred.bex_const hTrans hSPowM
-      ((Delta0Pred.isPair hTrans hNe 1 0 2).toDefinable.and
-        (hPowDef.reindex (fun | 0 => 1 | _ => 0))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ])
-    (TransitiveModel.prod_mem h2M hSPowM)
-  have hFPowFunc : ZFSet.IsFunc (aleph2In M) SPow FPow := by
-    refine ⟨ZFSet.sep_subset, fun β hβ => ?_⟩
-    have hPM := TransitiveModel.powersetIn_mem (hTrans h2M hβ)
-    have hPS : TransitiveModel.powersetIn M β ∈ SPow := (hSPowMem _).mpr ⟨hPM, β, hβ, rfl⟩
-    refine ⟨TransitiveModel.powersetIn M β, ZFSet.mem_sep.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hβ, hPS⟩, β, hβ, _, hPS, rfl, rfl⟩, fun P' hP' => ?_⟩
-    obtain ⟨_, _, _, _, _, hEq, hP'Eq⟩ := ZFSet.mem_sep.mp hP'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq; exact hP'Eq
-  let U := ZFSet.sUnion (ran FPow)
-  have hUM : U ∈ M := TransitiveModel.sUnion_mem (ran_mem hFPowM)
-  have hUInj2 : HasInjectionIn M U (aleph2In M) := by
-    refine hasInjectionIn_sUnion_of_indexed_card h2M isCardinalIn_aleph2In
-      (omega_subset_alephNatIn 2) h2M (hasInjectionIn_refl h2M) hFPowM
-      (isFunction_of_isFunc hFPowFunc) (dom_eq_of_isFunc hFPowFunc) fun β hβ => ?_
-    have hApp : apply FPow β = TransitiveModel.powersetIn M β := apply_eq_of_mem
-      (isFunction_of_isFunc hFPowFunc) (ZFSet.mem_sep.mpr
-        ⟨ZFSet.pair_mem_prod.mpr ⟨hβ, (hSPowMem _).mpr
-          ⟨TransitiveModel.powersetIn_mem (hTrans h2M hβ), β, hβ, rfl⟩⟩,
-          β, hβ, _, (hSPowMem _).mpr ⟨TransitiveModel.powersetIn_mem (hTrans h2M hβ), β, hβ, rfl⟩,
-          rfl, rfl⟩)
-    rw [hApp]
-    exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hTrans h2M hβ))
-      (TransitiveModel.powersetIn_mem h1M) h2M
-      (hasInjectionIn_powersetIn_of_hasInjectionIn (hTrans h2M hβ) h1M
-        (hasInjectionIn_of_mem_cardSuccIn h1M hβ))
-      (hGCH (aleph1In M) h1M isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
-  -- Map `A ∈ S` injectively into `U` via `A ↦ e[A]`!
-  let Φ := ZFSet.sep (fun pr => ∃ A ∈ S, ∃ B ∈ U, pr = ZFSet.pair A B ∧
-    (∀ y ∈ B, ∃ x ∈ A, ZFSet.pair x y ∈ e) ∧ ∀ x ∈ A, ∀ y ∈ aleph2In M, ZFSet.pair x y ∈ e → y ∈ B)
-    (ZFSet.prod S U)
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        -- `0=pr, 1=S, 2=U, 3=e, 4=ω₂`
-        ∃ A ∈ ρ 1, ∃ B ∈ ρ 2, ρ 0 = ZFSet.pair A B ∧
-          (∀ y ∈ B, ∃ x ∈ A, ZFSet.pair x y ∈ ρ 3) ∧
-          ∀ x ∈ A, ∀ y ∈ ρ 4, ZFSet.pair x y ∈ ρ 3 → y ∈ B) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.pair_mem 0 1 7))).and
-          (PureDelta0.ball 1 (PureDelta0.ball 7 ((PureDelta0.pair_mem 1 0 7).imp
-            (PureDelta0.mem 0 2)))))))
-    exact TransitiveModel.sep_mem_of_definable ((hRaw.toDefinable1 (M := M)
-      [S, U, e, aleph2In M] fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl <;> assumption).of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem hSM hUM)
-  have hSInjU : HasInjectionIn M S U := by
-    refine ⟨Φ, hΦM, ⟨ZFSet.sep_subset, fun A hAS => ?_⟩, fun A₁ hA₁ A₂ hA₂ B _ h1 h2 => ?_⟩
-    · have hAX := (TransitiveModel.mem_powersetIn hXM).mp (hSub hAS)
-      let B := ran (restrict e A)
-      have hBM : B ∈ M := ran_mem (restrict_mem heM hAX.1)
-      have hBMem : ∀ y, y ∈ B ↔ ∃ x ∈ A, ZFSet.pair x y ∈ e := fun y => by
-        simp only [B, mem_ran, mem_restrict]
-        exact ⟨fun ⟨x, hxe, x', hx'A, y', hEq⟩ =>
-            let ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq; ⟨x, hx'A, hxe⟩,
-          fun ⟨x, hxA, hxe⟩ => ⟨x, hxe, x, hxA, y, rfl⟩⟩
-      have hBSub2 : B ⊆ aleph2In M := fun y hy =>
-        let ⟨_, _, hxe⟩ := (hBMem y).mp hy; (ZFSet.pair_mem_prod.mp (heInj.1.1 hxe)).2
-      have hBInj1 : HasInjectionIn M B (aleph1In M) := by
-        refine hasInjectionIn_trans hBM hAX.1 h1M (hasInjectionIn_of_hasSurjectionIn hBM hAX.1
-          ⟨restrict e A, restrict_mem heM hAX.1, ⟨fun z hz => by
-              obtain ⟨hze, x, hxA, y, rfl⟩ := mem_restrict.mp hz
-              exact ZFSet.pair_mem_prod.mpr ⟨hxA, (hBMem y).mpr ⟨x, hxA, hze⟩⟩,
-            fun x hxA => let ⟨y, hxy, hu⟩ := heInj.1.2 x (hAX.2 hxA)
-              ⟨y, pair_mem_restrict.mpr ⟨hxy, hxA⟩, fun y' hy' => hu y' (mem_restrict.mp hy').1⟩⟩,
-            fun y hy => let ⟨x, hxA, hxe⟩ := (hBMem y).mp hy
-              ⟨x, hxA, pair_mem_restrict.mpr ⟨hxe, hxA⟩⟩⟩) (hSmall A hAS)
-      obtain ⟨β, hβ2, hβBnd⟩ := exists_bound_lt_of_regular h2M h2Reg hW2 hBM hBSub2
-        ⟨aleph1In M, aleph1In_mem_aleph2In, hBInj1⟩
-      have hBU : B ∈ U := ZFSet.mem_sUnion.mpr ⟨TransitiveModel.powersetIn M β,
-        mem_ran.mpr ⟨β, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
-          ⟨hβ2, (hSPowMem _).mpr ⟨TransitiveModel.powersetIn_mem (hTrans h2M hβ2), β, hβ2, rfl⟩⟩,
-          β, hβ2, _, (hSPowMem _).mpr
-            ⟨TransitiveModel.powersetIn_mem (hTrans h2M hβ2), β, hβ2, rfl⟩,
-          rfl, rfl⟩⟩,
-        (TransitiveModel.mem_powersetIn (hTrans h2M hβ2)).mpr ⟨hBM, hβBnd⟩⟩
-      refine ⟨B, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hAS, hBU⟩, A, hAS, B, hBU, rfl,
-        fun y hy => (hBMem y).mp hy, fun x hxA y _ hxy => (hBMem y).mpr ⟨x, hxA, hxy⟩⟩,
-        fun B' hB' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, hB'1, hB'2⟩ := ZFSet.mem_sep.mp hB'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-      ext y; rw [hBMem y]
-      exact ⟨hB'1 y, fun ⟨x, hxA, hxy⟩ =>
-        hB'2 x hxA y (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2 hxy⟩
-    · obtain ⟨_, _, _, _, _, hEq1, h1a, h1b⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq1
-      obtain ⟨_, _, _, _, _, hEq2, h2a, h2b⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
-      have hX1 := ((TransitiveModel.mem_powersetIn hXM).mp (hSub hA₁)).2
-      have hX2' := ((TransitiveModel.mem_powersetIn hXM).mp (hSub hA₂)).2
-      ext x; constructor
-      · intro hx1
-        obtain ⟨y, hxy, _⟩ := heInj.1.2 x (hX1 hx1)
-        have hy2 := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-        obtain ⟨x', hx'2, hx'y⟩ := h2a y (h1b x hx1 y hy2 hxy)
-        exact (heInj.2 x (hX1 hx1) x' (hX2' hx'2) y hy2 hxy hx'y) ▸ hx'2
-      · intro hx2
-        obtain ⟨y, hxy, _⟩ := heInj.1.2 x (hX2' hx2)
-        have hy2 := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-        obtain ⟨x', hx'1, hx'y⟩ := h1a y (h2b x hx2 y hy2 hxy)
-        exact (heInj.2 x (hX2' hx2) x' (hX1 hx'1) y hy2 hxy hx'y) ▸ hx'1
-  exact hasInjectionIn_trans hSM hUM h2M hSInjU hUInj2
-
-/-- Under `GCH`, `|funsIn M ω₂ ω₂| ≤ ℵ₃`. -/
-theorem hasInjectionIn_funsIn_aleph2_aleph2_of_gch {M : Set ZFSet.{u}} [TransitiveModel M]
-    (hGCH : GCHIn M) :
-    HasInjectionIn M (TransitiveModel.funsIn M (aleph2In M) (aleph2In M)) (aleph3In M) := by
-  have h2M : aleph2In M ∈ M := aleph2In_mem
-  have h3M : aleph3In M ∈ M := aleph3In_mem
-  have hProdM := TransitiveModel.prod_mem h2M h2M
-  exact hasInjectionIn_trans (TransitiveModel.funsIn_mem h2M h2M)
-    (TransitiveModel.powersetIn_mem hProdM) h3M
-    (hasInjectionIn_of_subset (TransitiveModel.funsIn_mem h2M h2M) fun f hf =>
-      let ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn h2M h2M).mp hf
-      (TransitiveModel.mem_powersetIn hProdM).mpr ⟨hfM, hfFunc.1⟩)
-    (hasInjectionIn_trans (TransitiveModel.powersetIn_mem hProdM)
-      (TransitiveModel.powersetIn_mem h2M) h3M
-      (hasInjectionIn_powersetIn_of_hasInjectionIn hProdM h2M
-        (hasInjectionIn_card_prod_self h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
-      (hGCH (aleph2In M) h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
-
-/-- Every initial stage `P_γ` (`γ ≤ ω₂^M`) inherits `HasAleph2CC` from `laverIterPoset M`. -/
-theorem laverIter_stage_hasAleph2CC (M : CTM.{u}) (hCH : CHIn M.carrier)
-    {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
-    HasAleph2CC M.carrier (csIterPoset M (laverIterSpec M) hγ) := by
-  have : TransitiveModel M.carrier := M.model
-  have h2In : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  have hγSub : γ ⊆ aleph2In M.carrier := csIter_subset_kappa (laverIterSpec M) hγ
-  have hγM := csIter_mem_M (laverIterSpec M) hγ
-  have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  intro A hAM hAAnti
-  refine laverIterPoset_hasAleph2CC M hCH A hAM ⟨fun p hp =>
-      csIterP_mono (laverIterSpec M) hγM h2M hγSub (hAAnti.1 hp),
-    fun p hp q hq hne ⟨u, huP, hup, huq⟩ => ?_⟩
-  have hrP := csIterP_restrict_mem (laverIterSpec M) (csIter_isOrdinal (laverIterSpec M) hγ)
-    hγM h2M huP
-  have hRestrSelf : ∀ {x}, x ∈ (csIterPoset M (laverIterSpec M) hγ).P → restrict x γ = x := by
-    intro x hx
-    have hxS := (mem_csIterP (laverIterSpec M) hγ).mp hx
-    ext z; rw [mem_restrict]
-    exact ⟨fun h => h.1, fun hz => let ⟨δ, v, hE⟩ := hxS.2.1.1 z hz
-      ⟨hz, δ, hxS.2.2.1 (mem_dom.mpr ⟨v, hE ▸ hz⟩), v, hE⟩⟩
-  have hRestrP : restrict p γ = p := hRestrSelf (hAAnti.1 hp)
-  have hRestrQ : restrict q γ = q := hRestrSelf (hAAnti.1 hq)
-  exact hAAnti.2 p hp q hq hne ⟨restrict u γ, hrP,
-    hRestrP ▸ csIter_le_restrict (laverIterSpec M) hγ h2In hup,
-    hRestrQ ▸ csIter_le_restrict (laverIterSpec M) hγ h2In huq⟩
-
-private theorem lm_isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (a : ZFSet.{u}) :
-    IsFunction (wfRecGraph G a) := by
-  refine ⟨fun z hz => let ⟨x, _, hEq⟩ := mem_wfRecGraph.mp hz; ⟨x, wfRec G x, hEq⟩,
-    fun x y₁ y₂ h1 h2 => ?_⟩
-  obtain ⟨x₁, _, hE1⟩ := mem_wfRecGraph.mp h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-  obtain ⟨x₂, _, hE2⟩ := mem_wfRecGraph.mp h2; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
-  rfl
-
-/-- Helper for `hasInjectionIn_laverIterP_aleph2`: under `GCH`, if stage `P_γ` has size `≤ ℵ₂`
-and `HasAleph2CC`, then `laverNiceB M P_γ le_γ` has size `≤ ℵ₂`. -/
-private theorem hasInjectionIn_laverNiceB_aleph2 (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {γ : ZFSet.{u}} (hγ2 : γ ∈ aleph2In M.carrier)
-    (hPγ2 : HasInjectionIn M.carrier (csIterP M (laverIterSpec M) γ) (aleph2In M.carrier)) :
-    HasInjectionIn M.carrier
-      (laverNiceB M.carrier (csIterP M (laverIterSpec M) γ) (csIterLe M (laverIterSpec M) γ))
-      (aleph2In M.carrier) := by
-  have : TransitiveModel M.carrier := M.model
-  have hTrans := TransitiveModel.trans (M := M.carrier)
-  have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
-  have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hCH : CHIn M.carrier := gchIn_implies_chIn hGCH
-  have hγIn : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) := ZFSet.mem_insert_of_mem _ hγ2
-  let Pγ := csIterPoset M (laverIterSpec M) hγIn
-  have hccγ : HasAleph2CC M.carrier Pγ := laverIter_stage_hasAleph2CC M hCH hγIn
-  have hCkImgCnt : IsCountableIn M.carrier (finSeqsCkImg M.carrier) :=
-    isCountableIn_of_hasSurjectionIn (finSeqsCkImg_mem M.carrier)
-      (finSeqs_mem_of_mem hW) ⟨finSeqsCkMap M.carrier, finSeqsCkMap_mem M.carrier,
-        finSeqsCkMap_isFunc M.carrier, fun c hc => let ⟨s, hs, hcs⟩ := mem_finSeqsCkImg.mp hc
-          ⟨s, hs, pair_mem_finSeqsCkMap.mpr ⟨hs, hcs⟩⟩⟩ isCountableIn_finSeqs_omega
-  have hProdM := TransitiveModel.prod_mem (finSeqsCkImg_mem M.carrier) Pγ.P_mem
-  have hProd2 : HasInjectionIn M.carrier (ZFSet.prod (finSeqsCkImg M.carrier) Pγ.P)
-      (aleph2In M.carrier) :=
-    hasInjectionIn_trans hProdM (TransitiveModel.prod_mem h2M h2M) h2M
-      (hasInjectionIn_prod_map (finSeqsCkImg_mem M.carrier) Pγ.P_mem h2M h2M
-        (hasInjectionIn_trans (finSeqsCkImg_mem M.carrier) hW h2M hCkImgCnt
-          (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 2))) hPγ2)
-      (hasInjectionIn_card_prod_self h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-  refine hasInjectionIn_aleph2_of_small_subsets_of_gch hGCH
-    (laverNiceB_mem Pγ.P_mem Pγ.le_mem) hProdM hProd2
-    (fun τ hτ => let ⟨hτM, hτSub, _⟩ := (mem_laverNiceB Pγ.P_mem).mp hτ
-      (TransitiveModel.mem_powersetIn hProdM).mpr ⟨hτM, hτSub⟩)
-    fun τ hτ => ?_
-  obtain ⟨hτM, hτSub, hτAnti⟩ := (mem_laverNiceB Pγ.P_mem).mp hτ
-  let Fib := ZFSet.sep (fun pr => ∃ c ∈ finSeqsCkImg M.carrier,
-    ∃ B ∈ TransitiveModel.powersetIn M.carrier τ, pr = ZFSet.pair c B ∧
-      (∀ z ∈ B, z ∈ τ ∧ ∃ q ∈ Pγ.P, z = ZFSet.pair c q) ∧
-      ∀ q ∈ Pγ.P, ZFSet.pair c q ∈ τ → ZFSet.pair c q ∈ B)
-    (ZFSet.prod (finSeqsCkImg M.carrier) (TransitiveModel.powersetIn M.carrier τ))
-  have hFibM : Fib ∈ M.carrier := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ c ∈ ρ 1, ∃ B ∈ ρ 2, ρ 0 = ZFSet.pair c B ∧
-          (∀ z ∈ B, z ∈ ρ 3 ∧ ∃ q ∈ ρ 4, z = ZFSet.pair c q) ∧
-          ∀ q ∈ ρ 4, ZFSet.pair c q ∈ ρ 3 → ZFSet.pair c q ∈ B) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 ((PureDelta0.mem 0 6).and
-          (PureDelta0.bex 7 (PureDelta0.isPair 3 0 1)))).and
-          (PureDelta0.ball 6 ((PureDelta0.pair_mem 2 0 6).imp (PureDelta0.pair_mem 2 0 1))))))
-    exact TransitiveModel.sep_mem_of_definable ((hRaw.toDefinable1 (M := M.carrier)
-      [finSeqsCkImg M.carrier, TransitiveModel.powersetIn M.carrier τ, τ, Pγ.P] fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl
-        · exact finSeqsCkImg_mem M.carrier
-        · exact TransitiveModel.powersetIn_mem hτM
-        · exact hτM
-        · exact Pγ.P_mem).of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ])
-      (TransitiveModel.prod_mem (finSeqsCkImg_mem M.carrier)
-        (TransitiveModel.powersetIn_mem hτM))
-  have hFibFunc : ZFSet.IsFunc (finSeqsCkImg M.carrier)
-      (TransitiveModel.powersetIn M.carrier τ) Fib := by
-    refine ⟨ZFSet.sep_subset, fun c hc => ?_⟩
-    let Bc := ZFSet.sep (fun z => ∃ q ∈ Pγ.P, z = ZFSet.pair c q) τ
-    have hBcM : Bc ∈ M.carrier := TransitiveModel.sep_mem_of_definable
-      (((PureDelta0.bex 1 (PureDelta0.isPair 3 0 1)).toDefinable1 [Pγ.P, c] fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl
-          · exact Pγ.P_mem
-          · exact hTrans (finSeqsCkImg_mem M.carrier) hc).of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]) hτM
-    have hBcP : Bc ∈ TransitiveModel.powersetIn M.carrier τ :=
-      (TransitiveModel.mem_powersetIn hτM).mpr ⟨hBcM, ZFSet.sep_subset⟩
-    refine ⟨Bc, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hc, hBcP⟩, c, hc, Bc, hBcP, rfl,
-      fun z hz => ZFSet.mem_sep.mp hz,
-      fun q hq hcq => ZFSet.mem_sep.mpr ⟨hcq, q, hq, rfl⟩⟩, fun B' hB' => ?_⟩
-    obtain ⟨_, _, _, _, _, hEq, hB'1, hB'2⟩ := ZFSet.mem_sep.mp hB'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-    ext z; rw [ZFSet.mem_sep]
-    exact ⟨hB'1 z, fun ⟨hzτ, q, hq, hE⟩ => hE ▸ hB'2 q hq (hE ▸ hzτ)⟩
-  have hτSubU : τ ⊆ ZFSet.sUnion (ran Fib) := fun z hz => by
-    obtain ⟨c, hc, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hτSub hz)
-    have hApp := pair_apply_mem (isFunction_of_isFunc hFibFunc)
-      (dom_eq_of_isFunc hFibFunc ▸ hc)
-    obtain ⟨_, _, _, _, _, hEq, _, hB2⟩ := ZFSet.mem_sep.mp hApp
-    obtain ⟨rfl, hBEq⟩ := ZFSet.pair_inj.mp hEq
-    exact ZFSet.mem_sUnion.mpr ⟨apply Fib c, mem_ran.mpr ⟨c, hApp⟩, hBEq ▸ hB2 q hq hz⟩
-  refine hasInjectionIn_trans hτM (TransitiveModel.sUnion_mem (ran_mem hFibM)) h1M
-    (hasInjectionIn_of_subset hτM hτSubU)
-    (hasInjectionIn_sUnion_of_indexed_card h1M isCardinalIn_aleph1In
-      (omega_subset_alephNatIn 1) (finSeqsCkImg_mem M.carrier)
-      (hasInjectionIn_trans (finSeqsCkImg_mem M.carrier) hW h1M hCkImgCnt
-        (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 1)))
-      hFibM (isFunction_of_isFunc hFibFunc) (dom_eq_of_isFunc hFibFunc) fun c hc => ?_)
-  have hApp := pair_apply_mem (isFunction_of_isFunc hFibFunc) (dom_eq_of_isFunc hFibFunc ▸ hc)
-  obtain ⟨_, _, _, B, hBP, hEq, hB1, _⟩ := ZFSet.mem_sep.mp hApp
-  obtain ⟨rfl, hBEq⟩ := ZFSet.pair_inj.mp hEq
-  have hBM := ((TransitiveModel.mem_powersetIn hτM).mp hBP).1
-  rw [hBEq]
-  have hRanAnti : Pγ.IsAntichain (ran B) := by
-    refine ⟨fun q hq => by
-        obtain ⟨c', hc'q⟩ := mem_ran.mp hq
-        obtain ⟨_, q', hq'P, hE⟩ := hB1 _ hc'q
-        exact (ZFSet.pair_inj.mp hE).2 ▸ hq'P,
-      fun p₁ hp₁ p₂ hp₂ hne => ?_⟩
-    obtain ⟨c₁, hc₁⟩ := mem_ran.mp hp₁; obtain ⟨hc₁τ, q₁, hq₁, hE1⟩ := hB1 _ hc₁
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1.symm
-    obtain ⟨c₂, hc₂⟩ := mem_ran.mp hp₂; obtain ⟨hc₂τ, q₂, hq₂, hE2⟩ := hB1 _ hc₂
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2.symm
-    exact hτAnti c hc q₁ hq₁ q₂ hq₂ hc₁τ hc₂τ hne
-  have hBInjRan : HasInjectionIn M.carrier B (ran B) := by
-    let g := ZFSet.sep (fun pr => ∃ z ∈ B, ∃ q ∈ ran B, pr = ZFSet.pair z q ∧
-      z = ZFSet.pair c q) (ZFSet.prod B (ran B))
-    have hgM : g ∈ M.carrier := TransitiveModel.sep_mem_of_definable
-      (((PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          (PureDelta0.isPair 5 0 1)))).toDefinable1 [B, ran B, c] fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl | rfl
-          · exact hBM
-          · exact ran_mem hBM
-          · exact hTrans (finSeqsCkImg_mem M.carrier) hc).of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]) (TransitiveModel.prod_mem hBM (ran_mem hBM))
-    refine ⟨g, hgM, ⟨ZFSet.sep_subset, fun z hz => ?_⟩, fun z₁ _ z₂ _ q _ h1 h2 => ?_⟩
-    · obtain ⟨_, q, hq, rfl⟩ := hB1 z hz
-      have hqR : q ∈ ran B := mem_ran.mpr ⟨c, hz⟩
-      refine ⟨q, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hz, hqR⟩,
-        _, hz, q, hqR, rfl, rfl⟩, fun q' hq' => ?_⟩
-      obtain ⟨_, _, _, _, _, hE1, hE2⟩ := ZFSet.mem_sep.mp hq'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-      exact (ZFSet.pair_inj.mp hE2).2.symm
-    · obtain ⟨_, _, _, _, _, hE1, hz1⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-      obtain ⟨_, _, _, _, _, hE2, hz2⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
-      exact hz1.trans hz2.symm
-  exact hasInjectionIn_trans hBM (ran_mem hBM) h1M hBInjRan
-    (hccγ (ran B) (ran_mem hBM) hRanAnti)
-
-/-- Under `GCH`, every stage `csIterP M (laverIterSpec M) α` (`α ≤ ω₂^M`) has size `≤ ℵ₂`. -/
-theorem hasInjectionIn_laverIterP_aleph2 (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {α : ZFSet.{u}} (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
-    HasInjectionIn M.carrier (csIterP M (laverIterSpec M) α) (aleph2In M.carrier) := by
-  have : TransitiveModel M.carrier := M.model
-  have hTrans := TransitiveModel.trans (M := M.carrier)
-  have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
-  have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    have hαM := csIter_mem_M (laverIterSpec M) hα
-    have hαSub2 := csIter_subset_kappa (laverIterSpec M) hα
-    have hPαM := csIterP_mem (laverIterSpec M) hαM
-    have hStageB2 : ∀ γ ∈ α,
-        HasInjectionIn M.carrier
-          (laverNiceB M.carrier (csIterP M (laverIterSpec M) γ) (csIterLe M (laverIterSpec M) γ))
-          (aleph2In M.carrier) := fun γ hγα =>
-      hasInjectionIn_laverNiceB_aleph2 M hGCH (hαSub2 hγα)
-        (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hγα) (ZFSet.mem_insert_of_mem _ (hαSub2 hγα)) rfl)
-    -- Now `Uα := ⋃_{γ ∈ α} laverNiceB M P_γ le_γ` has size `≤ ℵ₂`, and `P_α` is small subsets!
-    let rα := wfRecGraph (csIterStep M (laverIterSpec M)) α
-    have hrαM : rα ∈ M.carrier := wfRecGraph_mem
-      (fun _ hx _ hr => csIterStep_mem (laverIterSpec M) hx hr)
-      (definable3_csIterStep (laverIterSpec M)) hαM
-    obtain ⟨Uα, hUαM, hUαMem⟩ := exists_csIterStepU (laverIterSpec M) hαM hrαM
-    -- Map `γ ∈ α` to `laverNiceB M P_γ le_γ`!
-    let BMap := ZFSet.sep (fun pr => ∃ γ ∈ α, ∃ B ∈ TransitiveModel.powersetIn M.carrier Uα,
-      pr = ZFSet.pair γ B ∧ ∃ Pγ leγ, ZFSet.pair γ (ZFSet.pair Pγ leγ) ∈ rα ∧
-        B = laverNiceB M.carrier Pγ leγ)
-      (ZFSet.prod α (TransitiveModel.powersetIn M.carrier Uα))
-    have hBMapM : BMap ∈ M.carrier := by
-      have hBDef := definable_laverNiceB M.carrier
-      have hD1 : Definable1 M.carrier (fun pr => ∃ γ ∈ α,
-          ∃ B ∈ TransitiveModel.powersetIn M.carrier Uα, pr = ZFSet.pair γ B ∧
-            ∃ pairPL ∈ ran rα, ZFSet.pair γ pairPL ∈ rα ∧
-              ∃ Pγ ∈ M.carrier, ∃ leγ ∈ M.carrier,
-                pairPL = ZFSet.pair Pγ leγ ∧ B = laverNiceB M.carrier Pγ leγ) :=
-        (DefinablePred.bex_const hTrans hαM
-          (DefinablePred.bex_const hTrans (TransitiveModel.powersetIn_mem hUαM)
-            ((Delta0Pred.isPair hTrans TransitiveModel.nonempty 1 0 2).toDefinable.and
-              (DefinablePred.bex_const hTrans (ran_mem hrαM)
-                ((Delta0Pred.pair_mem_const hTrans TransitiveModel.nonempty hrαM
-                  2 0).toDefinable.and
-                  (DefinablePred.ex (DefinablePred.ex
-                    ((Delta0Pred.isPair hTrans TransitiveModel.nonempty 1 0 2).toDefinable.and
-                      (hBDef.reindex (fun | 0 => 1 | 1 => 0 | _ => 3)))))))))).of_iff fun _ _ => by
-          simp only [Function.comp_apply, envCons_zero, envCons_succ]
-      refine TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => ?_)
-        (TransitiveModel.prod_mem hαM (TransitiveModel.powersetIn_mem hUαM))
-      refine exists_congr fun γ => and_congr_right fun hγα => exists_congr fun B =>
-        and_congr_right fun _ => and_congr_right fun _ =>
-        ⟨fun ⟨pr, _, hγpr, Pγ, _, leγ, _, hEq, hB⟩ => ⟨Pγ, leγ, hEq ▸ hγpr, hB⟩,
-          fun ⟨Pγ, leγ, hγpr, hB⟩ => by
-            obtain ⟨_, rfl, rfl⟩ := (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mp hγpr
-            exact ⟨ZFSet.pair _ _, mem_ran.mpr ⟨γ, hγpr⟩, hγpr,
-              _, csIterP_mem (laverIterSpec M) (hTrans hαM hγα),
-              _, csIterLe_mem (laverIterSpec M) (hTrans hαM hγα), rfl, hB⟩⟩
-    have hrαFn : IsFunction rα := lm_isFunction_wfRecGraph (csIterStep M (laverIterSpec M)) α
-    have hBMapFunc : ZFSet.IsFunc α (TransitiveModel.powersetIn M.carrier Uα) BMap := by
-      refine ⟨ZFSet.sep_subset, fun γ hγα => ?_⟩
-      have hγPair : ZFSet.pair γ (ZFSet.pair (csIterP M (laverIterSpec M) γ)
-          (csIterLe M (laverIterSpec M) γ)) ∈ rα :=
-        (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mpr ⟨hγα, rfl, rfl⟩
-      let Bγ := laverNiceB M.carrier (csIterP M (laverIterSpec M) γ)
-        (csIterLe M (laverIterSpec M) γ)
-      have hBγM : Bγ ∈ M.carrier := laverNiceB_mem
-        (csIterP_mem (laverIterSpec M) (hTrans hαM hγα))
-        (csIterLe_mem (laverIterSpec M) (hTrans hαM hγα))
-      have hBγP : Bγ ∈ TransitiveModel.powersetIn M.carrier Uα :=
-        (TransitiveModel.mem_powersetIn hUαM).mpr ⟨hBγM, fun x hx =>
-          (hUαMem x).mpr ⟨hrαFn, γ, hγα, _, _, hγPair, hx⟩⟩
-      refine ⟨Bγ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hγα, hBγP⟩, γ, hγα, Bγ, hBγP, rfl,
-        _, _, hγPair, rfl⟩, fun B' hB' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, P', le', hγP', hB'Eq⟩ := ZFSet.mem_sep.mp hB'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hrαFn.2 γ _ _ hγP' hγPair)
-      exact hB'Eq
-    have hUαSub : Uα ⊆ ZFSet.sUnion (ran BMap) := fun x hx => by
-      obtain ⟨_, γ, hγα, Pγ, leγ, hγP, hxB⟩ := (hUαMem x).mp hx
-      have hγPair : ZFSet.pair γ (ZFSet.pair (csIterP M (laverIterSpec M) γ)
-          (csIterLe M (laverIterSpec M) γ)) ∈ rα :=
-        (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mpr ⟨hγα, rfl, rfl⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hrαFn.2 γ _ _ hγP hγPair)
-      have hApp := pair_apply_mem (isFunction_of_isFunc hBMapFunc)
-        (dom_eq_of_isFunc hBMapFunc ▸ hγα)
-      obtain ⟨_, _, _, _, _, hEq, P', le', hγP', hBEq⟩ := ZFSet.mem_sep.mp hApp
-      obtain ⟨rfl, hAEq⟩ := ZFSet.pair_inj.mp hEq
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hrαFn.2 γ _ _ hγP' hγPair)
-      exact ZFSet.mem_sUnion.mpr ⟨apply BMap γ, mem_ran.mpr ⟨γ, hApp⟩, hAEq ▸ hBEq.symm ▸ hxB⟩
-    have hUα2 : HasInjectionIn M.carrier Uα (aleph2In M.carrier) := by
-      refine hasInjectionIn_trans hUαM (TransitiveModel.sUnion_mem (ran_mem hBMapM)) h2M
-        (hasInjectionIn_of_subset hUαM hUαSub)
-        (hasInjectionIn_sUnion_of_indexed_card h2M isCardinalIn_aleph2In
-          (omega_subset_alephNatIn 2) hαM (hasInjectionIn_of_subset hαM hαSub2)
-          hBMapM (isFunction_of_isFunc hBMapFunc) (dom_eq_of_isFunc hBMapFunc) fun γ hγα => ?_)
-      have hApp := pair_apply_mem (isFunction_of_isFunc hBMapFunc)
-        (dom_eq_of_isFunc hBMapFunc ▸ hγα)
-      obtain ⟨_, _, _, _, _, hEq, P', le', hγP', hBEq⟩ := ZFSet.mem_sep.mp hApp
-      obtain ⟨rfl, hAEq⟩ := ZFSet.pair_inj.mp hEq
-      have hγPair : ZFSet.pair γ (ZFSet.pair (csIterP M (laverIterSpec M) γ)
-          (csIterLe M (laverIterSpec M) γ)) ∈ rα :=
-        (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mpr ⟨hγα, rfl, rfl⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hrαFn.2 γ _ _ hγP' hγPair)
-      rw [hAEq, hBEq]; exact hStageB2 γ hγα
-    -- Finally, `P_α ⊆ powersetIn M (α × Uα)` and every `p ∈ P_α` has size `≤ ℵ₀ ≤ ℵ₁`!
-    have hProdM := TransitiveModel.prod_mem hαM hUαM
-    have hProd2 : HasInjectionIn M.carrier (ZFSet.prod α Uα) (aleph2In M.carrier) :=
-      hasInjectionIn_trans hProdM (TransitiveModel.prod_mem h2M h2M) h2M
-        (hasInjectionIn_prod_map hαM hUαM h2M h2M (hasInjectionIn_of_subset hαM hαSub2) hUα2)
-        (hasInjectionIn_card_prod_self h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-    refine hasInjectionIn_aleph2_of_small_subsets_of_gch hGCH hPαM hProdM hProd2 (fun p hp => ?_)
-      fun p hp => ?_
-    · have hpS := (mem_csIterP (laverIterSpec M) hα).mp hp
-      refine (TransitiveModel.mem_powersetIn hProdM).mpr ⟨hpS.1, fun z hz => ?_⟩
-      obtain ⟨γ, v, rfl⟩ := hpS.2.1.1 z hz
-      have hγd : γ ∈ dom p := mem_dom.mpr ⟨v, hz⟩
-      have hγα : γ ∈ α := hpS.2.2.1 hγd
-      have hvEq : v = apply p γ := (apply_eq_of_mem hpS.2.1 hz).symm
-      have hvB : v ∈ (laverIterSpec M).stageB γ (csIterP M (laverIterSpec M) γ)
-          (csIterLe M (laverIterSpec M) γ) :=
-        (csIterStageQ_B (laverIterSpec M) (hαSub2 hγα)) ▸ (hvEq ▸ (hpS.2.2.2.2 γ hγα hγd).1)
-      exact ZFSet.pair_mem_prod.mpr ⟨hγα, (hUαMem v).mpr ⟨hrαFn, γ, hγα, _, _,
-        (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mpr ⟨hγα, rfl, rfl⟩, hvB⟩⟩
-    · have hpS := (mem_csIterP (laverIterSpec M) hα).mp hp
-      -- `p` bijects with `dom p`, which is countable, hence injects into `ω₁`!
-      let π := ZFSet.sep (fun pr => ∃ z ∈ p, ∃ γ ∈ dom p, ∃ v ∈ Uα,
-        z = ZFSet.pair γ v ∧ pr = ZFSet.pair z γ) (ZFSet.prod p (dom p))
-      have hπM : π ∈ M.carrier := TransitiveModel.sep_mem_of_definable
-        (((PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 5
-            ((PureDelta0.isPair 1 0 2).and (PureDelta0.isPair 2 1 3))))).toDefinable1
-          [p, dom p, Uα] fun z hz => by
-            simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-            rcases hz with rfl | rfl | rfl
-            · exact hpS.1
-            · exact dom_mem hpS.1
-            · exact hUαM).of_iff fun _ _ => by
-          simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-            List.getD_cons_succ]) (TransitiveModel.prod_mem hpS.1 (dom_mem hpS.1))
-      have hpInjDom : HasInjectionIn M.carrier p (dom p) := by
-        refine ⟨π, hπM, ⟨ZFSet.sep_subset, fun z hz => ?_⟩, fun z₁ hz₁ z₂ hz₂ γ _ h1 h2 => ?_⟩
-        · obtain ⟨γ, v, rfl⟩ := hpS.2.1.1 z hz
-          have hγd : γ ∈ dom p := mem_dom.mpr ⟨v, hz⟩
-          have hγα : γ ∈ α := hpS.2.2.1 hγd
-          have hvB : v ∈ (laverIterSpec M).stageB γ (csIterP M (laverIterSpec M) γ)
-              (csIterLe M (laverIterSpec M) γ) :=
-            (csIterStageQ_B (laverIterSpec M) (hαSub2 hγα)) ▸
-              ((apply_eq_of_mem hpS.2.1 hz).symm ▸ (hpS.2.2.2.2 γ hγα hγd).1)
-          have hvU : v ∈ Uα := (hUαMem v).mpr ⟨hrαFn, γ, hγα, _, _,
-            (pair_mem_wfRecGraph_csIter (laverIterSpec M)).mpr ⟨hγα, rfl, rfl⟩, hvB⟩
-          refine ⟨γ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hz, hγd⟩,
-            _, hz, γ, hγd, v, hvU, rfl, rfl⟩, fun γ' hγ' => ?_⟩
-          obtain ⟨_, _, _, γ'', _, v'', _, hzEq, hEq⟩ := ZFSet.mem_sep.mp hγ'
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-          exact (ZFSet.pair_inj.mp hzEq).1.symm
-        · obtain ⟨_, _, _, _, _, v₁, _, hz1, hE1⟩ := ZFSet.mem_sep.mp h1
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-          obtain ⟨_, _, _, _, _, v₂, _, hz2, hE2⟩ := ZFSet.mem_sep.mp h2
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
-          rw [hz1, hz2, hpS.2.1.2 γ v₁ v₂ (hz1 ▸ hz₁) (hz2 ▸ hz₂)]
-      exact hasInjectionIn_trans hpS.1 (dom_mem hpS.1) h1M hpInjDom
-        (hasInjectionIn_trans (dom_mem hpS.1) hW h1M hpS.2.2.2.1
-          (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 1)))
-
 /-- Cardinal upper bounds in `M[G]` for `G` generic for `laverIterPoset M` under `GCH`:
 `𝒫^{M[G]}(ω₁) ↪ ω₂`, `𝒫^{M[G]}(ω) ↪ ω₂`, and `𝒫^{M[G]}(ω₂) ↪ ω₃`. -/
 theorem laverIter_cardinal_upper_bounds (M : CTM.{u}) (hGCH : GCHIn M.carrier)
@@ -2676,65 +1660,12 @@ theorem laverIter_cardinal_upper_bounds (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     haveI : TransitiveModel MG := (M.extend (laverIterPoset M) hG).model
     HasInjectionIn MG (TransitiveModel.powersetIn MG (aleph1In MG)) (aleph2In MG) ∧
     HasInjectionIn MG (TransitiveModel.powersetIn MG ZFSet.omega.{u}) (aleph2In MG) ∧
-    HasInjectionIn MG (TransitiveModel.powersetIn MG (aleph2In MG)) (aleph3In MG) := by
-  have : TransitiveModel M.carrier := M.model
-  let P2 := laverIterPoset M
-  let MG := (M.extend P2 hG).carrier
-  have : TransitiveModel MG := (M.extend P2 hG).model
-  have hCH : CHIn M.carrier := gchIn_implies_chIn hGCH
-  have hProp := laverIterPoset_isProper M
-  have hcc := laverIterPoset_hasAleph2CC M hCH
-  have h1Eq : aleph1In MG = aleph1In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P2 hProp hcc hG 1
-  have h2Eq : aleph2In MG = aleph2In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P2 hProp hcc hG 2
-  have h3Eq : aleph3In MG = aleph3In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P2 hProp hcc hG 3
-  have hP2Size : HasInjectionIn M.carrier P2.P (aleph2In M.carrier) :=
-    hasInjectionIn_laverIterP_aleph2 M hGCH (ZFSet.mem_insert _ _)
-  have hAnt2 : HasInjectionIn M.carrier (antichainsIn M.carrier P2) (aleph2In M.carrier) :=
-    hasInjectionIn_aleph2_of_small_subsets_of_gch hGCH (antichainsIn_mem P2) P2.P_mem hP2Size
-      (fun A hA => let ⟨hAM, hAAnti⟩ := (mem_antichainsIn P2).mp hA
-        (TransitiveModel.mem_powersetIn P2.P_mem).mpr ⟨hAM, hAAnti.1⟩)
-      fun A hA => let ⟨hAM, hAAnti⟩ := (mem_antichainsIn P2).mp hA; hcc A hAM hAAnti
-  have hLift : ∀ {A B}, HasInjectionIn M.carrier A B → HasInjectionIn MG A B :=
-    fun ⟨f, hfM, hfI⟩ => ⟨f, subset_genericExtension P2 hG.one_mem hfM, hfI⟩
-  have hPow1 : HasInjectionIn MG (TransitiveModel.powersetIn MG (aleph1In MG)) (aleph2In MG) := by
-    rw [h1Eq, h2Eq]
-    have hF1Ant := ccc_powersetIn_injects_funsIn_antichains M P2 hG aleph1In_mem
-    have hAntTo2 := hasInjectionIn_funsIn_of_codomain aleph1In_mem (antichainsIn_mem P2)
-      aleph2In_mem hAnt2
-    exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (h1Eq ▸ aleph1In_mem))
-      (subset_genericExtension P2 hG.one_mem
-        (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem P2)))
-      (subset_genericExtension P2 hG.one_mem aleph2In_mem) hF1Ant
-      (hLift (hasInjectionIn_trans
-        (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem P2))
-        (TransitiveModel.funsIn_mem aleph1In_mem aleph2In_mem) aleph2In_mem hAntTo2
-        (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH)))
-  have hPowW : HasInjectionIn MG (TransitiveModel.powersetIn MG ZFSet.omega.{u}) (aleph2In MG) :=
-    hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
-      (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
-      (hasInjectionIn_powersetIn_of_hasInjectionIn TransitiveModel.omega_mem aleph1In_mem
-        (hasInjectionIn_of_subset TransitiveModel.omega_mem (omega_subset_alephNatIn 1))) hPow1
-  have hPow2 : HasInjectionIn MG (TransitiveModel.powersetIn MG (aleph2In MG)) (aleph3In MG) := by
-    rw [h2Eq, h3Eq]
-    have hF2Ant := ccc_powersetIn_injects_funsIn_antichains M P2 hG aleph2In_mem
-    have hAntTo2 := hasInjectionIn_funsIn_of_codomain aleph2In_mem (antichainsIn_mem P2)
-      aleph2In_mem hAnt2
-    exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (h2Eq ▸ aleph2In_mem))
-      (subset_genericExtension P2 hG.one_mem
-        (TransitiveModel.funsIn_mem aleph2In_mem (antichainsIn_mem P2)))
-      (subset_genericExtension P2 hG.one_mem aleph3In_mem) hF2Ant
-      (hLift (hasInjectionIn_trans
-        (TransitiveModel.funsIn_mem aleph2In_mem (antichainsIn_mem P2))
-        (TransitiveModel.funsIn_mem aleph2In_mem aleph2In_mem) aleph3In_mem hAntTo2
-        (hasInjectionIn_funsIn_aleph2_aleph2_of_gch hGCH)))
-  exact ⟨hPow1, hPowW, hPow2⟩
+    HasInjectionIn MG (TransitiveModel.powersetIn MG (aleph2In MG)) (aleph3In MG) :=
+  csIter_cardinal_upper_bounds (laverIterSpec M)
+    (laverIterPoset_hasAleph2CC M (gchIn_implies_chIn hGCH)) (fun _ _ _ => rfl)
+    (laverIterPoset_isProper M) hGCH hG
 
-end CardinalsAndSize
-
-/-! ## Section 4: Stage-`α` Laver Reals, Catching Lemma, and Model 11 -/
+/-! ## The reals of the stages, and the model -/
 
 section Model11Laver
 
@@ -2804,7 +1735,7 @@ private theorem stageLaverFilter_decideSet_mem (M : CTM.{u}) {α D_dot : ZFSet.{
   have hFM_Qle : Definable3 M.carrier (fun r τ₁ τ₂ =>
       ForcesMem Pα r (opairName ∅ τ₁ τ₂) Qα.qLe) := by
     have h0M : (∅ : ZFSet.{u}) ∈ M.carrier := TransitiveModel.empty_mem M.carrier
-    have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+    have hOp := ((pureDelta0_isOpairName 3 1 2 0).toDefinablePred.reindex
       (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
     have hQle2 : Definable2 M.carrier (fun r o => ForcesMem Pα r o Qα.qLe) :=
       ((hFM.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).spec Qα.Q_le_mem).of_iff fun _ _ => by
@@ -2815,7 +1746,7 @@ private theorem stageLaverFilter_decideSet_mem (M : CTM.{u}) {α D_dot : ZFSet.{
         exact ⟨fun ⟨o, _, hEq, hF⟩ => hEq ▸ hF,
           fun hF => ⟨opairName ∅ (ρ 1) (ρ 2), opairName_mem h0M (hρ 1) (hρ 2), rfl, hF⟩⟩
   have hRestrDef : Definable2 M.carrier (fun q w => w = restrict q α) :=
-    (((lm_pureDelta0_isRestrict 0 1 2).toDefinablePred.reindex
+    (((pureDelta0_isRestrict 2 0 1).toDefinablePred.reindex
       (fun | 0 => 1 | 1 => 0 | _ => 2)).spec hαM |>.reindex (fun | 0 => 0 | _ => 1)).of_iff
       fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
   have hPart1 : Definable1 M.carrier (fun q =>
@@ -3131,7 +2062,7 @@ theorem exists_laverTriplesNameMap (M : CTM.{u}) :
   have hDomM := TransitiveModel.prod_mem h2M hWW
   obtain ⟨Φ, hΦM, hΦFunc, hΦApp⟩ := exists_omegaOpairNameMap (M := M.carrier) h0M
   have hCk := definable2_check (M := M.carrier) h0M
-  have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+  have hOp := ((pureDelta0_isOpairName 3 1 2 0).toDefinablePred.reindex
     (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
   let P (t y : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph2In M.carrier, ∃ nk ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u},
@@ -3230,7 +2161,7 @@ theorem laverAllRealsName_mem (M : CTM.{u}) : laverAllRealsName M ∈ M.carrier 
   have hr2M : r2 ∈ M.carrier := wfRecGraph_mem
     (fun _ hx _ hr => csIterStep_mem (laverIterSpec M) hx hr)
     (definable3_csIterStep (laverIterSpec M)) h2M
-  have hr2Fn := lm_isFunction_wfRecGraph (csIterStep M (laverIterSpec M)) (aleph2In M.carrier)
+  have hr2Fn := isFunction_wfRecGraph (csIterStep M (laverIterSpec M)) (aleph2In M.carrier)
   have hLFS := definable_laverForcesStem M.carrier
   -- `LaverForcesStem M Pα leα w τ s` for `(α, (Pα, leα)) ∈ r2`, `w = restrict p α`, `(α, τ) ∈ p`!
   have hD1 : Definable1 M.carrier (fun z =>
@@ -3259,7 +2190,7 @@ theorem laverAllRealsName_mem (M : CTM.{u}) : laverAllRealsName M ∈ M.carrier 
                   (DefinablePred.ex (DefinablePred.ex
                     ((Delta0Pred.isPair hTrans hNe 1 0 2).toDefinable.and
                       (DefinablePred.bex hTrans 1
-                        (((lm_pureDelta0_isRestrict 5 8 0).toDefinablePred).and
+                        (((pureDelta0_isRestrict 0 5 8).toDefinablePred).and
                           (DefinablePred.ex
                             ((Delta0Pred.pair_mem hTrans hNe 9 0 6).toDefinable.and
                               (DefinablePred.bex_const hTrans hFS
@@ -3318,7 +2249,7 @@ noncomputable def stageLaverReal (M : CTM.{u}) {α : ZFSet.{u}} (hα : α ∈ al
       (laverStageGeneric_isGeneric M (ZFSet.mem_insert_of_mem _ hα) hG)).carrier)
 
 /-- Each slice `{ (n, k) | (α, (n, k)) ∈ val G (laverAllRealsName M) }` equals
-`stageLaverReal M hα hG`! -/
+`stageLaverReal M hα hG`. -/
 theorem mem_val_laverAllRealsName (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (laverIterPoset M) G) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
     {z : ZFSet.{u}} :
@@ -3973,46 +2904,39 @@ theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
   exact ⟨α, hα, fun _ hf ↦ mem_omegaFunsIn.mpr
     ⟨TransitiveModel.trans hF hf, (mem_omegaFunsIn.mp (hFSub hf)).2⟩⟩
 
-/-- **Model 11 (The Laver Model, Pure `Con(ZFC)`)**:
-forcing over a countable transitive model `M_L ⊨ ZFC + V = L` with the length-`ω₂^L`
-countable-support iteration of Laver forcing produces a countable transitive model `M₁₁` of ZFC
-satisfying:
-- `𝔠 = ℵ₂` (`ContinuumEqAleph2In`),
-- `2^{ℵ₁} = 𝔠` (`PowerAleph1EqContinuumIn`),
-- `¬ CH` (`¬ CHIn`),
-- `𝔟 > ℵ₁` (`¬ BoundingNumberEqAleph1In`, hence `𝔟 = 𝔠 = ℵ₂`), and
-- `¬ (2^𝔠 ≥ ℵ_ω)` (`¬ PowerContinuumGeAlephOmegaIn`, in fact `2^𝔠 = ℵ₃ < ℵ_ω`). -/
+/-- A countable transitive model of ZFC in which the continuum, the bounding number and `2^ℵ₁` are
+`ℵ₂` and `2^𝔠` is below `ℵ_ω`. -/
 theorem exists_ctm_model11_laver :
-    ∃ M₁₁ : CTM.{u},
-      ContinuumEqAleph2In M₁₁.carrier ∧
-      PowerAleph1EqContinuumIn M₁₁.carrier ∧
-      ¬ CHIn M₁₁.carrier ∧
-      ¬ BoundingNumberEqAleph1In M₁₁.carrier ∧
-      ¬ PowerContinuumGeAlephOmegaIn M₁₁.carrier := by
+    ∃ N : CTM.{u},
+      ContinuumEqAleph2In N.carrier ∧
+      PowerAleph1EqContinuumIn N.carrier ∧
+      ¬ CHIn N.carrier ∧
+      ¬ BoundingNumberEqAleph1In N.carrier ∧
+      ¬ PowerContinuumGeAlephOmegaIn N.carrier := by
   obtain ⟨M, _, hGCH, _, _⟩ := exists_ctm_constructible.{u}
   have : TransitiveModel M.carrier := M.model
   have hCH : CHIn M.carrier := gchIn_implies_chIn hGCH
   let P2 := laverIterPoset M
   obtain ⟨G, hG, _⟩ := exists_generic M P2 P2.one_mem_P
-  let M₁₁ := M.extend P2 hG
-  have : TransitiveModel M₁₁.carrier := M₁₁.model
+  let N := M.extend P2 hG
+  have : TransitiveModel N.carrier := N.model
   have hProp := laverIterPoset_isProper M
   have hcc := laverIterPoset_hasAleph2CC M hCH
   obtain ⟨hPow1, hPowW, hPow2⟩ := laverIter_cardinal_upper_bounds M hGCH hG
   have h2ToPowW := laverIter_aleph2_injects_powerset_omega M hCH hG
-  -- 1. `ContinuumEqAleph2In M₁₁.carrier`
-  have hCont : ContinuumEqAleph2In M₁₁.carrier := ⟨h2ToPowW, hPowW⟩
-  -- 2. `PowerAleph1EqContinuumIn M₁₁.carrier`
-  have hPow1Eq : PowerAleph1EqContinuumIn M₁₁.carrier :=
+  -- 1. `ContinuumEqAleph2In N.carrier`
+  have hCont : ContinuumEqAleph2In N.carrier := ⟨h2ToPowW, hPowW⟩
+  -- 2. `PowerAleph1EqContinuumIn N.carrier`
+  have hPow1Eq : PowerAleph1EqContinuumIn N.carrier :=
     hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
       (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hPow1 h2ToPowW
-  -- 3. `¬ CHIn M₁₁.carrier`
-  have hNotCH : ¬ CHIn M₁₁.carrier := fun hCH11 =>
-    not_hasInjectionIn_cardSuccIn (M := M₁₁.carrier) aleph1In_mem
+  -- 3. `¬ CHIn N.carrier`
+  have hNotCH : ¬ CHIn N.carrier := fun hCH11 =>
+    not_hasInjectionIn_cardSuccIn (M := N.carrier) aleph1In_mem
       (hasInjectionIn_trans aleph2In_mem (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
         aleph1In_mem h2ToPowW hCH11)
-  -- 4. `¬ BoundingNumberEqAleph1In M₁₁.carrier`
-  have hNotB : ¬ BoundingNumberEqAleph1In M₁₁.carrier := by
+  -- 4. `¬ BoundingNumberEqAleph1In N.carrier`
+  have hNotB : ¬ BoundingNumberEqAleph1In N.carrier := by
     rintro ⟨F, hFM, hFInj1, hFSub, hFUnb⟩
     obtain ⟨α, hα2, hFCatch⟩ := laverIter_catch_aleph1_family M hCH hG hFM hFSub hFInj1
     have hαIn := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα2
@@ -4021,16 +2945,16 @@ theorem exists_ctm_model11_laver :
     have : TransitiveModel Mα.carrier := Mα.model
     have hHα := stageLaverFilter_isGeneric M hα2 hG
     let ℓ := stageLaverReal M hα2 hG
-    -- `ℓ ∈ omegaFunsIn M₁₁.carrier` (via `val G (laverAllRealsName M)` slice at `α`!)
+    -- `ℓ ∈ omegaFunsIn N.carrier` (via `val G (laverAllRealsName M)` slice at `α`)
     have hℓFunc : ZFSet.IsFunc ZFSet.omega.{u} ZFSet.omega.{u} ℓ :=
       (mem_omegaFunsIn.mp (laverReal_mem_omegaFunsIn Mα hHα)).2
-    have hℓMG : ℓ ∈ M₁₁.carrier := by
+    have hℓMG : ℓ ∈ N.carrier := by
       let R := val G (laverAllRealsName M)
-      have hRMG : R ∈ M₁₁.carrier := ⟨laverAllRealsName M, laverAllRealsName_mem M,
+      have hRMG : R ∈ N.carrier := ⟨laverAllRealsName M, laverAllRealsName_mem M,
         isName_laverAllRealsName M, rfl⟩
-      have hαMG : α ∈ M₁₁.carrier :=
+      have hαMG : α ∈ N.carrier :=
         subset_genericExtension P2 hG.one_mem (TransitiveModel.trans aleph2In_mem hα2)
-      have hWW := TransitiveModel.prod_mem (M := M₁₁.carrier)
+      have hWW := TransitiveModel.prod_mem (M := N.carrier)
         TransitiveModel.omega_mem TransitiveModel.omega_mem
       have hEq : ℓ = ZFSet.sep (fun z => ZFSet.pair α z ∈ R)
           (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) := by
@@ -4045,23 +2969,23 @@ theorem exists_ctm_model11_laver :
             List.getD_cons_succ]) hWW
     obtain ⟨f, hfF, hNotDom⟩ := hFUnb ℓ (mem_omegaFunsIn.mpr ⟨hℓMG, hℓFunc⟩)
     exact hNotDom (laverReal_dominates_ground Mα hHα (hFCatch hfF))
-  -- 5. `¬ PowerContinuumGeAlephOmegaIn M₁₁.carrier`
-  have hNotPow : ¬ PowerContinuumGeAlephOmegaIn M₁₁.carrier := by
+  -- 5. `¬ PowerContinuumGeAlephOmegaIn N.carrier`
+  have hNotPow : ¬ PowerContinuumGeAlephOmegaIn N.carrier := by
     intro hGe
-    have hPowContTo3 : HasInjectionIn M₁₁.carrier
-        (TransitiveModel.powersetIn M₁₁.carrier
-          (TransitiveModel.powersetIn M₁₁.carrier ZFSet.omega.{u})) (aleph3In M₁₁.carrier) :=
+    have hPowContTo3 : HasInjectionIn N.carrier
+        (TransitiveModel.powersetIn N.carrier
+          (TransitiveModel.powersetIn N.carrier ZFSet.omega.{u})) (aleph3In N.carrier) :=
       hasInjectionIn_trans
         (TransitiveModel.powersetIn_mem (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem))
         (TransitiveModel.powersetIn_mem aleph2In_mem) aleph3In_mem
         (hasInjectionIn_powersetIn_of_hasInjectionIn
           (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph2In_mem hPowW) hPow2
-    exact (isCardinalIn_alephOmegaIn (M := M₁₁.carrier)).2 (aleph3In M₁₁.carrier)
+    exact (isCardinalIn_alephOmegaIn (M := N.carrier)).2 (aleph3In N.carrier)
       (alephNatIn_mem_alephOmegaIn 3)
       (hasInjectionIn_trans alephOmegaIn_mem
         (TransitiveModel.powersetIn_mem (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem))
         aleph3In_mem hGe hPowContTo3)
-  exact ⟨M₁₁, hCont, hPow1Eq, hNotCH, hNotB, hNotPow⟩
+  exact ⟨N, hCont, hPow1Eq, hNotCH, hNotB, hNotPow⟩
 
 end Model11Laver
 

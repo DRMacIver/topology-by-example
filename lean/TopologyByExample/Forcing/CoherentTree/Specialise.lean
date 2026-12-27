@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.CoherentTree.Skeleton
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 
 /-!
 # A Souslin tree in the extension by a coherent Souslin tree

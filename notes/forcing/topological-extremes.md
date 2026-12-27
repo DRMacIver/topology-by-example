@@ -230,7 +230,7 @@ for O. This route needs no large cardinal.
 **Why pick PFA?** Seven answers leave a great deal undecided. In Model 6,
 even with the same seven successes, the [Nyikos–Soukup–Veličković compactum](../../content/spaces/nsv-gamma-n-compact/index.md)
 is separable and completely normal and fails countable tightness. Model 8
-already rules out [the tower used to build it](../../lean/TopologyByExample/Forcing/Examples/OCAModel.lean#L10195).
+already rules out [the tower used to build it](../../lean/TopologyByExample/Forcing/OCAZFC/Independence.lean#L36).
 PFA gives much broader theorems. It rules out S-spaces and makes every
 countably tight compact Hausdorff space sequential, as reviewed in
 [Dow, pp. 1–2](https://webpages.charlotte.edu/~adow/pfaSMoore.pdf).

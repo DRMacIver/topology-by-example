@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Internal.NamePools
 import TopologyByExample.Forcing.Iteration.MixName
 import TopologyByExample.Forcing.QSetIteration.Truth
 
@@ -17,6 +18,7 @@ such sets in all generic extensions. If the sets are posets, then the name is pa
 two-step iteration.
 
 * `PureFormula.exists_name_of_forall`: the maximum principle without a bound for the sets.
+* `PureFormula.exists_name_cons`: the maximum principle for sequences of names.
 * `ForcedPosetData.exists_of_names`: names for a poset as the data of the second step.
 * `exists_forcedPoset`: the case of posets with largest condition `∅`.
 
@@ -82,6 +84,27 @@ theorem PureFormula.exists_name_of_forall {R : Set ZFSet.{u} → (ℕ → ZFSet.
   have hσn := (ZFSet.mem_sep.mp hσ).2
   rw [(truth_eq hG hτ hσM hτn hσn).mpr ⟨a, haG, hτσ⟩]
   exact (key hG hσM hσn).mpr ⟨a, haG, hf⟩
+
+/-- Some set has the property, which is given to the first variable. -/
+@[expose] def SomeSet (R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (T : Set ZFSet.{u})
+    (ρ : ℕ → ZFSet.{u}) : Prop :=
+  ∃ x ∈ T, R T (envCons x ρ)
+
+/-- **The maximum principle, for sequences of names.** A name for a witness is added to a sequence
+of names. -/
+theorem PureFormula.exists_name_cons {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
+    (hR : PureFormula R) {P : ForcingPoset M.carrier} {c : ℕ → ZFSet.{u}}
+    (hc : ∀ i, c i ∈ M.carrier) (hcn : ∀ i, IsName P.P (c i))
+    (h : ∀ G (hG : IsGeneric P G), SomeSet R (M.extend P hG).carrier (val G ∘ c)) :
+    ∃ A, (∀ j, envCons A c j ∈ M.carrier) ∧ (∀ j, IsName P.P (envCons A c j)) ∧
+      ∀ G (hG : IsGeneric P G), R (M.extend P hG).carrier (val G ∘ envCons A c) := by
+  obtain ⟨A, hA, hAn, h⟩ := hR.exists_name_of_forall P hc hcn h
+  refine ⟨A, fun j ↦ ?_, fun j ↦ ?_, fun G hG ↦ ?_⟩
+  · cases j <;> [exact hA; exact hc _]
+  · cases j <;> [exact hAn; exact hcn _]
+  · convert h G hG using 1
+    funext j
+    cases j <;> rfl
 
 /-- Names for a poset, with all names of its conditions, give the data for a two-step iteration. -/
 theorem ForcedPosetData.exists_of_names {P : ForcingPoset M.carrier} {A L o : ZFSet.{u}}

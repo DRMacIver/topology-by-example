@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
+import TopologyByExample.Forcing.OpenColouring.Avoiding
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.Laver
 
@@ -103,31 +105,28 @@ private theorem exists_late_enumeration (hCH : CHIn K) {Y : ZFSet.{u}} (hY : Y �
 
 end Enumerate
 
-/-- **The clique poset.** There are distinct points `y α` of `X` such that the poset of finite sets
-of ordinals with all pairs of points of the first colour is ccc, and has a ccc product with each
-ccc poset of size at most `ℵ₁` with countable traces. -/
-theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B : ZFSet.{u}}
+/-- **The clique poset.** There are distinct points `y α` of `X` and a clique poset for them whose
+conditions can be extended by points with arbitrarily large index, such that the product of the
+poset with each ccc poset of size at most `ℵ₁` with countable traces is ccc. -/
+theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B idx : ZFSet.{u}}
     (hX : X ∈ K.carrier) (hB : B ∈ K.carrier) (hXs : X ⊆ omegaFunsIn K.carrier)
-    (hXi : HasInjectionIn K.carrier X (aleph1In K.carrier)) (hsymm : OCABasisSymm B)
+    (hi : idx ∈ K.carrier) (hii : IsInjection X (aleph1In K.carrier) idx) (hsymm : OCABasisSymm B)
     (hnot : ¬ OCASigmaK1HomIn K.carrier X B) :
-    ∃ y ∈ K.carrier, IsInjection (aleph1In K.carrier) X y ∧ ∃ Q : ForcingPoset K.carrier,
-      Q.P = ZFSet.sep (fun F ↦ ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
-        (nsvFinSubsetsIn K.carrier (aleph1In K.carrier)) ∧
-      Q.le = ZFSet.sep (fun p ↦ ∃ q ∈ Q.P, ∃ r ∈ Q.P, p = ZFSet.pair q r ∧ r ⊆ q)
-        (ZFSet.prod Q.P Q.P) ∧ HasCCC K.carrier Q ∧
+    ∃ y ∈ K.carrier, IsInjection (aleph1In K.carrier) X y ∧ ∃ r, ∃ Q : ForcingPoset K.carrier,
+      IsCliquePoset (aleph1In K.carrier) B y r Q ∧
+      (∀ F ∈ Q.P, ∀ γ ∈ aleph1In K.carrier, ∃ F' ∈ Q.P, F ⊆ F' ∧
+        ∃ δ ∈ F', γ ∈ apply idx (apply y δ)) ∧
       ∀ T : ForcingPoset K.carrier, HasInjectionIn K.carrier T.P (aleph1In K.carrier) →
         HasCCC K.carrier T → HasCountableTraces K.carrier T →
           HasCCC K.carrier (b3ProdPoset Q T) := by
+  have hXi : HasInjectionIn K.carrier X (aleph1In K.carrier) := ⟨idx, hi, hii⟩
   have hO := aleph1In_mem (M := K.carrier)
   have hF : finSeqs X ∈ K.carrier := finSeqs_mem_of_mem hX
   obtain ⟨e, he, hef, hes⟩ := oca_ch_enum_cntFinSeqs hCH hX hXi
-  obtain ⟨y, hy, hyi, hya⟩ := oca_build_y_seq hX hB hXi he hef hnot
-  obtain ⟨Q, hQP, hQl, hQc⟩ := oca_ch_Qbase_poset hX hB hy hXs hsymm hyi hes hya
-  have hQl₀ : Q.le = ZFSet.sep (fun p ↦ ∃ q ∈ Q.P, ∃ r ∈ Q.P, p = ZFSet.pair q r ∧ r ⊆ q)
-      (ZFSet.prod Q.P Q.P) := by
-    rw [hQP]
-    exact hQl
-  refine ⟨y, hy, hyi, Q, hQP, hQl₀, hQc, fun T hTi hTc hTt ↦ ?_⟩
+  obtain ⟨y, hy, hyi, hya⟩ := oca_build_y_seq hX hB he hef hnot
+  obtain ⟨Q₀, hQ₀, hQc⟩ := exists_isCliquePoset hX hB hy hXs hsymm hyi hes hya
+  obtain ⟨r, Q, hQ, -, hQu⟩ := hQ₀.exists_unbounded hQc hy hyi hi hii
+  refine ⟨y, hy, hyi, r, Q, hQ, hQu, fun T hTi hTc hTt ↦ ?_⟩
   refine prod_hasCCC_of_thinIn hTc fun H hH ↦ ?_
   let N := (K.extend T hH).carrier
   have hNT : TransitiveModel N := (K.extend T hH).model
@@ -251,7 +250,7 @@ theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B : ZFSet.{u
     have hVK := trans (finSeqs_mem_of_mem (M := K.carrier)
       (finSeqs_mem_of_mem omega_mem)) hV
     obtain ⟨p, hp, hbad⟩ := exists_bad_shadow hH hX hB (trans hX hyX) (hrC hδO).1 (hval hδO) hn hk
-      hVK hzK hVf hzX hbad
+      hVK hzK hbad
     rcases hrOk δ hδO with h | h
     · obtain ⟨u, hu, -⟩ := hbad.1 ∅ empty_mem_finSeqs_omega (ZFSet.empty_subset _)
       obtain ⟨-, a, -, ha, -⟩ := ZFSet.mem_sep.mp hu
@@ -263,18 +262,8 @@ theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B : ZFSet.{u
   have hXN : X ⊆ omegaFunsIn N := fun x hx ↦ by
     obtain ⟨h2, h3⟩ := (mem_omegaFunsIn (M := K.carrier)).mp (hXs hx)
     exact (mem_omegaFunsIn (M := N)).mpr ⟨hs h2, h3⟩
-  obtain ⟨Q', hQP', hQl', hQc'⟩ := oca_ch_Qbase_poset (M := N) (eW := e') (hs hX) (hs hB) (hs hy)
+  obtain ⟨Q', hQ', hQc'⟩ := exists_isCliquePoset (M := N) (eW := e') (hs hX) (hs hB) (hs hy)
     hXN hsymm (h1.symm ▸ hyi) hsurj havoid
-  -- a set without uncountable antichains for one order has none for the other
-  intro A hA hAQ hanti
-  have hPe : Q'.P = Q.P := by
-    rw [hQP', hQP, oca_nsvFinSubsetsIn_eq (fun _ h ↦ hs h) h1]
-  have hle : Q'.le = Q.le := by
-    rw [hQl₀, ← hPe, hQP']
-    exact hQl'
-  refine hQc' A hA ⟨hPe.symm ▸ hAQ, fun p hp q hq hne ⟨t, ht, h2, h3⟩ ↦
-    hanti p hp q hq hne ⟨t, hPe ▸ ht, ?_, ?_⟩⟩
-  · exact hle.subset h2
-  · exact hle.subset h3
+  exact hQ.thinIn (h1 ▸ hQ') (ZFSet.empty_subset _) hQc'
 
 end TopologyByExample.Forcing.KeptPair

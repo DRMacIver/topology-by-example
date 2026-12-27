@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
 public import TopologyByExample.Forcing.Boolean.Name
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Nice names and their ground relations

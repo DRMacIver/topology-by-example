@@ -114,7 +114,7 @@ theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier
     simpa only [eq] using hΦ.reindex fun | 0 => 10 | 1 => 12 | _ => 9
   have h₃ := pureFormula_isSouslinOrder.{u} 12 11
   have h₄ := pure_goodList.{u}
-  have h := (cccForm_def.{u} 12 10 1).and ((h₃.imp h₁).and
+  have h := (Book.cccForm_def.{u} 12 10 1).and ((h₃.imp h₁).and
     ((h₄.imp (PureDelta0.eq 10 11).toPureFormula).and (h₃.not.imp (h₄.not.imp h₂))))
   refine ⟨_, .bex_pair 3 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 h)))),
     fun T _ hs R S ↦ ?_⟩
@@ -130,11 +130,11 @@ theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e3
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e4
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e5
-    obtain ⟨ha, ha'⟩ := cccForm_iff.mp ha
+    obtain ⟨ha, ha'⟩ := Book.cccForm_iff.mp ha
     exact ⟨ha, ha', hb, fun h ↦ hc (hn.mpr h), fun h h' ↦ hp.mp (hd h (mt hn.mp h'))⟩
   · intro h
     exact ⟨_, _, rfl, _, _, rfl, _, _, rfl, _, _, rfl, _, _, rfl,
-      cccForm_iff.mpr ⟨h.subset, h.ccc⟩, h.destroy, fun h' ↦ h.use (hn.mp h'),
+      Book.cccForm_iff.mpr ⟨h.subset, h.ccc⟩, h.destroy, fun h' ↦ h.use (hn.mp h'),
       fun hs' hn' ↦ hp.mpr (h.add hs' (mt hn.mpr hn'))⟩
 
 end TopologyByExample.Forcing.CanjarQSet

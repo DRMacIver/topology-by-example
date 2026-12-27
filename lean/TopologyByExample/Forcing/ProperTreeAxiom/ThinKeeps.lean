@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
-public import TopologyByExample.Forcing.Examples.PFAModelOCA
+public import TopologyByExample.Forcing.OpenColouring.PointPoset
 
 /-!
 # Posets which are thin in larger models keep Souslin trees

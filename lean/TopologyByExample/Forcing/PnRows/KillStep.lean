@@ -73,19 +73,6 @@ structure IsKiller (M : CTM.{u}) (Nice : CTM.{u} → Prop) (P : ForcingPoset M.c
 
 variable {M : CTM.{u}} {Nice : CTM.{u} → Prop} {P : ForcingPoset M.carrier} {U₀ p₀ p : ZFSet.{u}}
 
-/-- The full relation has the countable chain condition. -/
-theorem isCccOrder_full {N : Set ZFSet.{u}} [TransitiveModel N] :
-    Book.IsCccOrder N (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) := by
-  have h0 : ∅ ∈ aleph1In N := omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
-  refine ⟨fun ξ h ↦ ZFSet.pair_mem_prod.mpr ⟨h, h⟩, fun ξ h ↦ ZFSet.pair_mem_prod.mpr ⟨h, h0⟩,
-    fun ξ η ζ h1 h2 ↦ ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp h1).1,
-      (ZFSet.pair_mem_prod.mp h2).2⟩, fun A hA hAO ha ↦ ?_⟩
-  refine SouslinPair.countable_of_relation hA omega_mem isCountableIn_omega (R := fun _ n ↦ n = ∅)
-    (by zfdef) (fun _ _ ↦ ⟨∅, ZFSet.omega_zero, rfl⟩) fun x hx y hy _ _ _ _ ↦ ?_
-  by_contra hne
-  exact ha x hx y hy hne ⟨∅, h0, ZFSet.pair_mem_prod.mpr ⟨h0, hAO hx⟩,
-    ZFSet.pair_mem_prod.mpr ⟨h0, hAO hy⟩⟩
-
 /-- Forcing a statement about an element of `Z`, the generic filter and parameters. -/
 private theorem exists_pairs (P : ForcingPoset M.carrier)
     {T : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hT : PureFormula T) {Z : ZFSet.{u}}
@@ -141,7 +128,7 @@ private theorem isKiller_full (hccc : HasCCC M.carrier P)
     ⟨hr.mem_left, (ZFSet.pair_mem_prod.mp hq).2⟩, fun K hK ↦ ?_, fun K hK hpK c ↦
       ⟨?_, fun h' ↦ (h K hK hpK h').elim⟩, fun q hq hqf s hs hsf I _ hIO hIu h' ↦ ?_⟩
   · rw [hfull K hK, ← ccc_aleph1In_eq M P hccc hK]
-    exact isCccOrder_full
+    exact Book.isCccOrder_full
   · change CountableTraces _ (valRel _ _ K)
     rw [hfull K hK]
     exact countableTraces_full
@@ -317,7 +304,7 @@ private theorem exists_killer_branch (hccc : HasCCC M.carrier P) (hU₀ : U₀ �
       exact isCccOrder_branch hS hR hRO
     · rw [valRel_eq_full fun x hx y hy ↦ (mem_valRel.mp ((hUK hK hx hy).mpr
         fun h ↦ (hpK h).elim)).2.2, ← h1]
-      exact isCccOrder_full
+      exact Book.isCccOrder_full
   · have h1 := ccc_aleph1In_eq M P hccc hK
     have hS := h K hK hpK
     have hR ξ hξ η hη := (hUK hK (ξ := ξ) (η := η) hξ hη).trans (forall_prop_of_true hpK)
@@ -680,7 +667,7 @@ private theorem exists_killer_special (hccc : HasCCC M.carrier P) (hU₀ : U₀ 
         (subset_genericExtension _ hK.one_mem hρ) hl' hR hRO).1
     · rw [valRel_eq_full fun x hx y hy ↦ (mem_valRel.mp ((hUK hK hx hy).mpr
         fun h ↦ (hpK h).elim)).2.2, ← h1]
-      exact isCccOrder_full
+      exact Book.isCccOrder_full
   · have h1 := ccc_aleph1In_eq M P hccc hK
     have hS := h K hK (hp₀K hK hpK)
     have hR ξ hξ η hη := (hUK hK (ξ := ξ) (η := η) hξ hη).trans (forall_prop_of_true hpK)

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.OCAZFC.Reflect
+import TopologyByExample.Forcing.OpenColouring.Covers
 
 /-!
 # A model of the full Open Colouring Axiom with `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`
@@ -134,11 +136,12 @@ theorem exists_iteration_ocaIn (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   exact apply_mem_codomain hxEf (hen hξ)
 
 /-- **The full Open Colouring Axiom with Martin's axiom.** A countable transitive model of ZFC
-satisfies the full Open Colouring Axiom, `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`, and has no NSV tower. -/
+satisfies the full Open Colouring Axiom, `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`, satisfies `2^𝔠 < ℵ_ω`, and
+has no NSV tower. -/
 theorem exists_ctm_oca_ma_aleph1 :
     ∃ N : CTM.{u}, OCAIn N.carrier ∧ MartinAxiomAleph1In N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
-      ¬ ExistsNSVTowerIn N.carrier := by
+      ¬ PowerContinuumGeAlephOmegaIn N.carrier ∧ ¬ ExistsNSVTowerIn N.carrier := by
   obtain ⟨M, hL, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨book, hBookM, hBookFunc, hhit, hoca⟩ :=
     exists_iteration_ocaIn M hGCH (diamondStatIn_of_satisfies_axL hL)
@@ -155,11 +158,11 @@ theorem exists_ctm_oca_ma_aleph1 :
   have h2c : HasInjectionIn N.carrier (aleph2In N.carrier)
       (TransitiveModel.powersetIn N.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨hc2, hp2, -⟩ := ccc_aleph2_poset_cardinal_bounds M P₂ hccc
+  obtain ⟨hc2, hp2, hpc⟩ := ccc_aleph2_poset_cardinal_bounds M P₂ hccc
     (hasInjectionIn_fsDomain_aleph2 (M := M.carrier)) hGCH hG
   exact ⟨N, hoca G hG, hMA, ⟨h2c, hc2⟩,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      hp2 h2c,
+      hp2 h2c, hpc,
     ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
       (ocaIn_implies_ocaAleph1In (hoca G hG)) hMA⟩
 

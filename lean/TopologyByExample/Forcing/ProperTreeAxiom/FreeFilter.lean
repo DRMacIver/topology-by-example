@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.PFADefs
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 

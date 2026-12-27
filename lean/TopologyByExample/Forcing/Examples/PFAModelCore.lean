@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.KappaCCPreservation
 public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Internal.ForcingFormula
+public import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.Examples.CountablyClosedPart1
@@ -15,7 +17,8 @@ import TopologyByExample.Forcing.Examples.OCADefs
 /-!
 # Laver-Guided Countable-Support Iteration and Ultrapower Reflection for `PFA`
 
-Extracted from `PFAModel` Sections 3–5 to compile in parallel with `PFAModelOCA` and `OCAModel`.
+The countable support iteration of length `κ` which follows a Laver function of the supercompact
+cardinal `κ`, and the reflection of proper posets by the elementary embedding.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -14,7 +14,7 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 The forcing library formalizes Todorčević's Open Coloring Axiom on subsets of Baire space `ω^ω` of
 cardinality at most `ℵ₁` by the closed first-order sentence `ocaAleph1Sentence`, equivalent in
 every transitive model `M` of ZFC to `OCAAleph1In M`
-(`TopologyByExample.Forcing.Examples.OCAModel`).
+(`TopologyByExample.Forcing.OCAZFC.Independence`).
 
 This file introduces the matching Lean-level proposition `TopologyByExample.SetTheory.OCAAleph1`
 (and proves that full `SetTheory.OCA` implies `SetTheory.OCAAleph1`), establishes faithfulness at

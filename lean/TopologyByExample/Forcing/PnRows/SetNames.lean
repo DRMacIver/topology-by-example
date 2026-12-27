@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.StageBook
+public import TopologyByExample.Forcing.MixedIteration.CccOrder
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -156,41 +157,8 @@ theorem exists_forcingSet (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M
   exact exists_congr fun q ↦ and_congr_right fun hq ↦
     ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨hK.subset hq, hα, h⟩, fun h ↦ (ZFSet.mem_sep.mp h).2.2⟩
 
-/-- The relation `R` is a preorder on `O` with greatest element `∅`, and it satisfies the countable
-chain condition in `N`. -/
-structure IsCccOrder (N : Set ZFSet.{u}) [TransitiveModel N] (O R : ZFSet.{u}) : Prop where
-  /-- The relation is reflexive. -/
-  refl : ∀ ξ ∈ O, ZFSet.pair ξ ξ ∈ R
-  /-- The empty set is the greatest element. -/
-  top : ∀ ξ ∈ O, ZFSet.pair ξ ∅ ∈ R
-  /-- The relation is transitive. -/
-  trans : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R
-  /-- Sets of pairwise incompatible elements are countable. -/
-  ccc : ∀ A ∈ N, A ⊆ O → (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ ∃ z ∈ O, ZFSet.pair z x ∈ R ∧
-    ZFSet.pair z y ∈ R) → IsCountableIn N A
-
-/-- The iteration uses its relation at a stage if and only if this is always a preorder with the
-countable chain condition. -/
-theorem good_iff (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
-    B.Good α ↔ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-      IsCccOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) := by
-  have hi := B.index_lt hα
-  have hF := name_mem (B := B) hα
-  have hpre := fsIter_isPreorder_iff M B.mem B.func hi hF
-  constructor
-  · rintro ⟨h1, h2⟩ K hK
-    obtain ⟨a, b, c⟩ := hpre.mp h1 K hK
-    exact ⟨a, b, c, fun A hA hAO h ↦ (fsIter_isCCC_iff M B.mem B.func hi hF h1
-      (fsIter_hasCCC M B.mem B.func _ hi)).mp h2 K hK A hA ⟨hAO, h⟩⟩
-  · intro h
-    have h1 := hpre.mpr fun K hK ↦ ⟨(h K hK).refl, (h K hK).top, (h K hK).trans⟩
-    exact ⟨h1, (fsIter_isCCC_iff M B.mem B.func hi hF h1
-      (fsIter_hasCCC M B.mem B.func _ hi)).mpr fun K hK A hA hAa ↦
-        (h K hK).ccc A hA hAa.1 hAa.2⟩
-
 assert_standard_axioms exists_setName
 assert_standard_axioms exists_forcingSet
-assert_standard_axioms good_iff
 assert_standard_axioms exists_lower
 
 end TopologyByExample.Forcing.Book

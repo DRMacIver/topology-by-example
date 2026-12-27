@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Iteration.SequenceNames
 
 /-!
 # The chain condition for iterations of posets of sets of finite sequences

@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Maximum
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
+public import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.Iteration.UniformForces
-public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Maximum
 
 /-!
 # Uniformly specified iterands with existentially chosen parameters

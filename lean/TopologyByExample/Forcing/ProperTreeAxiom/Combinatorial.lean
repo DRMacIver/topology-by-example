@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.Unpredictable.NameRelation

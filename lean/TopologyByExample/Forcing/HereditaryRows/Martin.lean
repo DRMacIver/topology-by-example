@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 
 /-!
 # Free and bounded sets after forcing with a coherent Souslin tree

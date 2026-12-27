@@ -9,9 +9,10 @@ public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
-# Internal NSV Theorem 1.1 (`OCA(ℵ₁) ∧ MA(ℵ₁) → ¬ ExistsNSVTower`)
+# There is no NSV tower under `OCA(ℵ₁)` and `MA(ℵ₁)`
 
-Extracted from `OCAModel` so `PFA → ¬ ExistsNSVTower` runs in parallel with Model 8.
+`ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn` proves this theorem of Nyikos, Soukup and
+Veličković inside a transitive model of ZFC.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -24,7 +25,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open ZFFormula
-/-! ## Part 2: Internal NSV Theorem 1.1 (`OCA(ℵ₁) ∧ MA(ℵ₁) → ¬ ExistsNSVTower`) -/
 
 section Part2InternalNSV
 

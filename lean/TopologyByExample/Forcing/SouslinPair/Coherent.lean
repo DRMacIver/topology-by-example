@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
+public import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Combinatorics.DiamondStar
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
@@ -162,18 +163,6 @@ theorem mem_binSeqsIn : x ∈ binSeqsIn M ↔ x ∈ M ∧ ∃ α ∈ aleph1In M,
   refine ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun ⟨h, α, hα, hx⟩ ↦ ⟨⟨h, fun z hz ↦ ?_⟩, α, hα, hx⟩⟩
   obtain ⟨ξ, hξ, b, hb, rfl⟩ := hx.cases hz
   exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_aleph1In.isTransitive.mem_trans hξ hα, hb⟩
-
-/-- A definable injective total relation into a countable set shows countability. -/
-theorem countable_of_relation {P Q : ZFSet.{u}} (hP : P ∈ M) (hQ : Q ∈ M)
-    (hc : IsCountableIn M Q) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
-    (ht : ∀ p ∈ P, ∃ q ∈ Q, R p q) (hi : ∀ p ∈ P, ∀ p' ∈ P, ∀ q ∈ Q, R p q → R p' q → p = p') :
-    IsCountableIn M P := by
-  obtain ⟨F, hF, hf, hs⟩ := exists_selector_of_definable hP hQ hR ht
-  refine isCountableIn_of_hasInjectionIn hP hQ ⟨F, hF, hf, ?_⟩ hc
-  intro p hp p' hp' q hq h h'
-  have e := apply_eq_of_mem (isFunction_of_isFunc hf) h
-  have e' := apply_eq_of_mem (isFunction_of_isFunc hf) h'
-  exact hi p hp p' hp' q hq (e ▸ hs p hp) (e' ▸ hs p' hp')
 
 /-! ### Splicing -/
 

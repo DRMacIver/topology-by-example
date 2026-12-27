@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Internal.ForcingFormula
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!

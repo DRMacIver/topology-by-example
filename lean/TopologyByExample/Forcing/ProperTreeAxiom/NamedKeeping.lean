@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Iteration.NamedPoset
 
 /-!
 # Names for posets with a property
 
-* `PureFormula.exists_name_cons`: the maximum principle for sequences of names.
 * `exists_forcedPosetData_keeping`: if every extension by `P` has a proper poset which keeps a
   property, then there is a name for such a poset.
 * `twoStep_keeps`: a two-step iteration keeps a property if the second step does.
@@ -32,27 +31,6 @@ open TransitiveModel ZFFormula
 variable {M : CTM.{u}}
 
 variable {P : ForcingPoset M.carrier}
-
-/-- Some set has the property, which is given to the first variable. -/
-@[expose] def SomeSet (R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (T : Set ZFSet.{u})
-    (ρ : ℕ → ZFSet.{u}) : Prop :=
-  ∃ x ∈ T, R T (envCons x ρ)
-
-/-- **The maximum principle, for sequences of names.** A name for a witness is added to a sequence
-of names. -/
-theorem PureFormula.exists_name_cons {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hR : PureFormula R) {c : ℕ → ZFSet.{u}} (hc : ∀ i, c i ∈ M.carrier)
-    (hcn : ∀ i, IsName P.P (c i))
-    (h : ∀ G (hG : IsGeneric P G), SomeSet R (M.extend P hG).carrier (val G ∘ c)) :
-    ∃ A, (∀ j, envCons A c j ∈ M.carrier) ∧ (∀ j, IsName P.P (envCons A c j)) ∧
-      ∀ G (hG : IsGeneric P G), R (M.extend P hG).carrier (val G ∘ envCons A c) := by
-  obtain ⟨A, hA, hAn, h⟩ := hR.exists_name_of_forall P hc hcn h
-  refine ⟨A, fun j ↦ ?_, fun j ↦ ?_, fun G hG ↦ ?_⟩
-  · cases j <;> [exact hA; exact hc _]
-  · cases j <;> [exact hAn; exact hcn _]
-  · convert h G hG using 1
-    funext j
-    cases j <;> rfl
 
 /-- The variables `2`, `1`, `0` give a proper poset which keeps `φ` at variable `3`. The variable
 `4` is the empty set. -/
