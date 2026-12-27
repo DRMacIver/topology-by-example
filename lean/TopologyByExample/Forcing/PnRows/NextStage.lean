@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.PnRows.SetNames
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.FiniteSupport
