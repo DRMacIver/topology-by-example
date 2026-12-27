@@ -17178,7 +17178,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 4, p. 270",
       "axioms_or_forcing_note": "ZFC open; Young (1946) constructed a non-planar uniquely arcwise connected continuum without FPP",
-      "status_notes": "Open in ZFC; every dendroid has FPP (Borsuk 1954), but uniquely arcwise connected plane continua need not be hereditarily unicoherent. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. L. Hagopian, Uniquely arcwise connected plane continua have the fixed-point property, Trans. Amer. Math. Soc. 248 (1979), no. 1, 85-104, DOI 10.1090/S0002-9947-1979-0521694-X (JSTOR 10.2307/1998738; zbMATH 0407.54028); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Yes in ZFC. Hagopian, Uniquely arcwise connected plane continua have the fixed-point property, Trans. Amer. Math. Soc. 248 (1979), no. 1, 85–104, DOI 10.1090/S0002-9947-1979-0521694-X. The abstract confirms the result. The original proof was unavailable. The independent Lean proof lifts self-maps to a graph closure and uses winding numbers to exclude indecomposable subcontinua there.",
       "rank": 489,
       "id": "TBE-OP-0489"
     },

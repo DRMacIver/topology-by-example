@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0489
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.uniquelyArcwiseConnectedPlaneContinuumFPP
+side: proved
+points: 180
+notes: >-
+  Every compact Hausdorff path-connected space embedded in the plane
+  with unique arcs has the fixed-point property. The graph closure
+  construction gives a hereditarily unicoherent continuum, rules out
+  nondegenerate indecomposable subcontinua by a winding argument and
+  lifts each self-map. This proves the result of Hagopian, Trans. Amer.
+  Math. Soc. 248 (1979), 85–104. The abstract was checked. The original
+  proof was inaccessible and this proof was developed independently.
