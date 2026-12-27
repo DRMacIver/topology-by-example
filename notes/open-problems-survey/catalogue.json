@@ -11019,7 +11019,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 17, p. 44; Ch. 3, Question B2, p. 25",
       "axioms_or_forcing_note": "Reported independent of ZFC: true under V = L (Watson 1982) and under MA_σ-centered(ω₁) (Gruenhage–Koszmider 1996), with a consistent counterexample by Gruenhage–Koszmider (1996). The Lean is the plain ZFC statement.",
-      "status_notes": "The positive direction is verified from diamond for stationary systems. The proof applies to normal locally compact Hausdorff meta-Lindelöf spaces and uses the existing consistency certificate. Watson (1982) proved a positive answer under V = L. Issue #46 also cites Main Result (d) of Gruenhage and Koszmider, Fund. Math. 149 (1996), 275–285, for a positive answer under MA for σ-centred orders at ω₁. Their consistent counterexample in Fund. Math. 149 (1996), 143–166, is reported in the literature and still lacks a formal proof here. The two papers were not rechecked for this proof.",
+      "status_notes": "Half solved: the positive answer is consistent. It is proved here from diamond for stationary systems, for all normal locally compact Hausdorff meta-Lindelöf spaces. It also follows from MA(ℵ₁) by TBE-OP-3691, proved earlier by Lucas Wiman (#347) after Gruenhage and Koszmider, Fund. Math. 149 (1996), 275–285. Watson (1982) proved it under V = L. Issue #46 also cites Main Result (d) of the 1996 paper, which needs only MA for σ-centred orders at ω₁. The consistent counterexample of Gruenhage and Koszmider, Fund. Math. 149 (1996), 143–166, is reported in the literature and still lacks a formal proof here, so the negative direction remains open in this catalogue.",
       "rank": 273,
       "id": "TBE-OP-0273"
     },
@@ -59871,7 +59871,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 2.10, p. 494",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Resolved in ZFC. The integers satisfy the strong dichotomy for every continuous action on a Polish space. On their one-point compactification, translation has a dense open orbit and a fixed point. This refutes the implication with the transitivity requirement printed by Solecki and recorded here. See issue #46. Hjorth’s original definition has not been verified, and this proof concerns only the stated version. Solecki’s examples of locally compact groups conflict with the printed condition.",
+      "status_notes": "Resolved in ZFC as stated. Every continuous action of a σ-compact Polish group, in particular of the integers, on a Polish space satisfies the strong dichotomy. For locally compact groups this is classical (Effros 1965; see Solecki, Theorem 2.8 and p. 494) and is proved here directly. Translation of the integers on their one-point compactification has a dense open orbit and a fixed point. This refutes the implication with the transitivity requirement printed by Solecki and recorded here. In issue #46 Lucas Wiman suggested this example and proved in Lean that the additive group of the reals fails the same requirement, leaving the dichotomy unproved. No published answer to the question was found. Solecki counts locally compact groups among the Glimm–Effros groups, so the printed definition probably differs from the one intended. Hjorth's original definition has not been checked, and this proof concerns only the stated version.",
       "rank": 1997,
       "id": "TBE-OP-1997"
     },
@@ -72194,7 +72194,7 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Problem 7.49, p. 304",
-      "axioms_or_forcing_note": "ZFC conjecture; proved in the abelian case as Theorem 7.48.",
+      "axioms_or_forcing_note": "ZFC; answered positively by Xi, Dikranjan, He and Xiao (2019). The abelian case is Theorem 7.48.",
       "status_notes": "Proved in ZFC in the stated no-small-subgroups formulation. The positive answer is also stated in the abstract of W. Xi, D. Dikranjan, W. He and Z. Xiao, Locally compact groups and locally minimal group topologies, Fund. Math. 244 (2019), 109–124, DOI 10.4064/fm468-3-2018. The formal proof was developed independently. See notes/deferred-proofs/hereditary-nss.md.",
       "rank": 2436,
       "id": "TBE-OP-2436"
@@ -107039,7 +107039,7 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 2.6, p. 169",
-      "axioms_or_forcing_note": "Reed (1974b) proved this equivalence for developable T_2 spaces; keeping regularity (Moore space extension) is open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Reed (1974b) proved this equivalence for extensions that are developable T₂ spaces. For Moore space extensions a σ-discrete π-base does not suffice (Fearnley 1999).",
       "status_notes": "Resolved in ZFC. A Moore space with a σ-discrete π-base need not embed densely in a Baire Moore space. See D. L. Fearnley, Proc. Amer. Math. Soc. 127 (1999), 3095–3100, DOI 10.1090/S0002-9939-99-04876-5. The proof uses a direct construction with eventually zero binary sequences, guided by the abstract and the account of D. L. and L. Fearnley (2011).",
       "rank": 3678,
       "id": "TBE-OP-3678"
@@ -107449,8 +107449,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 19, p. 43",
-      "axioms_or_forcing_note": "Holds under V = L (Balogh); Watson (1986) built a counterexample using a compact L-space (ruled out by MA + not-CH). Open under MA(aleph_1).",
-      "status_notes": "Open conditional problem. Literature check 2026-12-09: reported resolved (yes, in ZFC) by G. Gruenhage and P. Koszmider, The Arkhangel'skii-Tall problem under Martin's Axiom, Fund. Math. 149 (1996), no. 3, 275-285, DOI 10.4064/fm-149-3-275-285; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Yes under MA(ℵ₁) (Gruenhage and Koszmider 1996). Watson (1986) built a consistent counterexample from a compact L-space, which MA(ℵ₁) excludes.",
+      "status_notes": "Proved: MA(ℵ₁) implies the statement, by G. Gruenhage and P. Koszmider, The Arkhangel'skiĭ–Tall problem under Martin's Axiom, Fund. Math. 149 (1996), 275–285. Formalised by Lucas Wiman (#347).",
       "rank": 3691,
       "id": "TBE-OP-3691"
     },
@@ -108691,7 +108691,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems S3, p. 53",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "ZFC; answered negatively by Zelenyuk (2022).",
       "status_notes": "Pearl (2003), Contributed Problems S3, p. 53. Equivalent to TBE-OP-2114 as observed in issue #46, with credit retained for the equivalence. The negative answer in ZFC is now also proved directly in ShiftIdeals.no_chain_pearl. See Y. Zelenyuk, Fund. Math. 258 (2022), 225–235, DOI 10.4064/fm17-8-2021 (publisher abstract checked) and Hart–van Mill, arXiv:2205.11204v5, p. 8.",
       "rank": 3735,
       "id": "TBE-OP-3735"
@@ -118255,7 +118255,7 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 44, p. 52",
-      "axioms_or_forcing_note": "Bing (1951) built a non-normal screenable space; para-Lindelof screenable regular spaces are strongly CWH, and normality remains open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Bing (1951) built a non-normal screenable space. Para-Lindelöf regular spaces are strongly collectionwise Hausdorff, but para-Lindelöf screenable regular spaces need not be normal (Kurosaki 2025).",
       "status_notes": "Resolved in ZFC. A regular T₁ para-Lindelöf screenable space can fail to be normal. See M. Kurosaki, Topology Proceedings 65 (2025), 155–160. The proof here develops the sketch in P. Nyikos, Some screenable anti-Dowker spaces, Example 2, pp. 2–3, with explicit finite tests. Kurosaki’s full proof was unavailable.",
       "rank": 4075,
       "id": "TBE-OP-4081"

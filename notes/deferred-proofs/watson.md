@@ -14,6 +14,8 @@ This needs no separation axiom. The existing character reduction,
 regular and singular cardinal arguments then apply unchanged to any
 locally compact normal Hausdorff meta-Lindelöf space. In particular
 metacompactness suffices for Watson's question. The principle is supported
-by an existing certificate. No countermodel is claimed here.
+by an existing certificate. The positive direction
+also follows from MA(ℵ₁), by Lucas Wiman's earlier proof of TBE-OP-3691
+(#347). No countermodel is claimed here.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

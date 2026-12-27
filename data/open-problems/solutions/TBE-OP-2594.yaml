@@ -9,6 +9,8 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.ShiftIdeals.no_outsid
 side: disproved
 points: 60
 notes: >-
-  Every free ultrafilter on ℤ lies in a maximal shift orbit closure. Otherwise one can
-  choose a strictly increasing sequence of orbit closures containing it, contrary to the
-  ascending chain theorem of Zelenyuk. This answers Problem 31 of Hart and van Mill.
+  Every free ultrafilter on ℤ lies in a maximal shift orbit closure.
+  Otherwise one can choose a strictly increasing sequence of orbit closures
+  containing it, contrary to the ascending chain theorem of Zelenyuk. This
+  answers Problem 31 of Hart and van Mill. Lucas Wiman reported this answer
+  from the literature in issue #46.

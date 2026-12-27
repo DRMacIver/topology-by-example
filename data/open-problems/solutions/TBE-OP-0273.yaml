@@ -10,4 +10,12 @@ side: consistent
 forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
 points: 90
 notes: >-
-  Diamond for stationary systems suffices for the stronger meta-Lindelöf result. Compact neighbourhoods remove the countable-tightness hypothesis from the regular-cardinal separation step. This establishes the positive consistency direction only. The countermodel of Gruenhage and Koszmider remains to be formalized.
+  Diamond for stationary systems implies that every normal locally compact
+  Hausdorff meta-Lindelöf space is paracompact, which is stronger than the
+  statement asked. Compact neighbourhoods remove the countable-tightness
+  hypothesis from the regular-cardinal separation step. The same direction
+  also follows from Lucas Wiman's earlier proof of TBE-OP-3691 (pull request
+  #347, 10 December 2026), which derives the meta-Lindelöf statement from
+  MA(ℵ₁), together with the certificate for MA(ℵ₁). This establishes the
+  positive consistency direction only. The countermodel of Gruenhage and
+  Koszmider remains to be formalized.
