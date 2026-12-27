@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2491
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphProduct.op2491
+notes: >-
+  No. The second symmetric product of the complete graph with ten vertices does not embed
+  in four-dimensional Euclidean space. The graph contains two disjoint copies of K₅, so
+  its second symmetric product contains K₅ × K₅, and K₅ × K₅ does not embed in ℝ⁴ (B.
+  Ummel, The product of nonplanar complexes does not imbed in 4-space, 1978; M. Skopenkov,
+  Embedding products of graphs into Euclidean spaces, 2003). The proof uses mod 2 chains
+  of quadruples of cells of K₅ and the combinatorial lemma of Ky Fan, applied to the signs
+  of the coordinates of f(x,x′) − f(y,y′).
+points: 60

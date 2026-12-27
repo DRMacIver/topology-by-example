@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11654
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TamePieces.op11654
+notes: >-
+  Start with the punctured Cantor group with a coarse T₁ topology whose proper closed sets
+  are, up to finitely many accumulation points, covered by finitely many translates of
+  generic sequences chosen by a transfinite recursion. Its homeomorphisms are exactly the
+  piecewise translations with finitely many translation values; they are periodic, and they
+  are the identity near 0. The example is the sum of two disjoint copies of this space,
+  whose components obstruct double transitivity.
+points: 60

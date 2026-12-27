@@ -1,6 +1,6 @@
 ---
 name: Weakly locally contractible
-role: secondary
+role: main
 cross_ids:
   pi-base: P000224
 lean: TopologyByExample.LocalHomotopy.WeakLocalContractible (X)

@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3705
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RClosedProduct.op3705
+notes: >-
+  For R-closed spaces X and Y, the product X × Y embeds as a closed subspace in an
+  R-closed space. The larger space consists of X × Y and of the open subspace βD × Y × O,
+  where D is the set X with the discrete topology and O is the well-ordered set of a large
+  successor cardinal; the neighbourhoods of a point (x,y) contain the triples (p,v,α) with
+  p in the closure of a neighbourhood of x, v near y and α large. A regular filter without
+  an adherent point in this space would give regular filters without adherent points in βD
+  × Y or in X. The catalogue follows Pearl's printed definition of RC-regular, which does
+  not ask for a dense embedding. With that definition the answer is immediate from a
+  theorem of A. Dow and J. Porter (Embeddings in R-closed spaces, Topology Appl. 15
+  (1983), 45-58): every regular T₁ space is a closed subspace of an R-closed space. In the
+  survey of L. Friedler, M. Girou, D. Pettey and J. Porter (Topology Proc. 17 (1992),
+  Question 30, attributed to D. Harris) RC-regular means densely embeddable in an R-closed
+  space; the question in that sense is not settled here.
+points: 60

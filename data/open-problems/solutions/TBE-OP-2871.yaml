@@ -1,0 +1,36 @@
+problem_id: TBE-OP-2871
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.InitiallyCompactParatop.op2871_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis a free ultrafilter on the natural numbers has at most ℵ₁
+      members, so in an initially ℵ₁-compact T₁ paratopological group every sequence has a limit
+      along it. These limits are multiplicative, and it follows that inversion is continuous.
+      The question is Problem 3.7 of M. Tkachenko's survey in Recent Progress in General
+      Topology III.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.InitiallyCompactCone.op2871_of_ma
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+    notes: >-
+      Under Martin's axiom for ℵ₁ dense sets and 𝔠 = ℵ₂ the free abelian group of rank continuum
+      has a Hausdorff initially ℵ₁-compact paratopological group topology in which inversion is
+      not continuous. The basis is well ordered, and characters are chosen so that each function
+      from a set of size ℵ₁ into the group has a cluster point that comes after all basis
+      elements it uses. The topology can then be refined by the cone of the elements with
+      negative leading coefficient. The question is Problem 3.7 of M. Tkachenko's survey in
+      Recent Progress in General Topology III.
+    points: 30

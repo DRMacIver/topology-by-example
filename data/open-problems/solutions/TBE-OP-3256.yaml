@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3256
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocallyCompactUnion.op3256
+notes: >-
+  Let H be a zero-dimensional subgroup of a union of countably many locally compact
+  subgroups. A clopen set between two disjoint zero sets of H is built in countably many
+  steps, one for each of the locally compact subgroups. The proof uses length functions in
+  the manner of Birkhoff and Kakutani, and the main part of Tkachenko's theorem: a
+  continuous function on a subgroup of a σ-compact group is continuous for a left invariant
+  continuous pseudometric.
+points: 60

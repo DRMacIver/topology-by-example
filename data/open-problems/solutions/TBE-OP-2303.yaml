@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2303
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleArrowCp.op2303
+notes: >-
+  Let K be the split interval (the double arrow space), a compact zero-dimensional space.
+  C_p(K) has a network that is a countable union of discrete families of closed sets with
+  point-finite open expansions. So C_p(K) is a σ-space, and all its subspaces are
+  subparacompact, metacompact, submetacompact and orthocompact. On the other hand the
+  characteristic functions of the initial segments that end at a jump form an uncountable
+  closed discrete set in C_p(K), so C_p(K) is not Lindelöf. A related paper is H. Junnila,
+  Hereditarily σ-metacompact function spaces, Topology Proc. 67 (2025). The question is from
+  V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

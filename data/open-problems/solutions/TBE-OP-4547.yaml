@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4547
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QuasiUniform.op4547
+notes: >-
+  On the pairs of finite sequences of natural numbers of the same length there are a
+  quasi-uniformity and a preorder T that does not belong to it, but belongs to every
+  anti-atom containing it. A maximal quasi-uniformity among those that contain the given one
+  and not T is maximal among all that omit T, and it is not an anti-atom. The question is
+  Question 4 of de Jager and Künzi, Chapter 64 of Open Problems in Topology II.
+points: 20

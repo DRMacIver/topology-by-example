@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11417
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledFort.op11417
+notes: >-
+  An uncountable discrete set with two points whose neighbourhoods are co-countable. Compact
+  sets are finite, the two points have no disjoint neighbourhoods, mapping one to the other
+  is a retraction onto a non-closed set, and the covering dimension is at most one. The
+  example is T1.
+points: 10

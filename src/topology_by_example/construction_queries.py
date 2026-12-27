@@ -9,15 +9,17 @@ runs here.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import re
 from pathlib import Path
 from typing import Any
 
+from .catalogue_recipes import solution_id, solution_ids, with_carriers
 from .construction_knowledge import lean_only_content
 from .content import Content, Expr, axiom_closure, evaluate, expr_str
 from .frontier import _expr_size
+from .profile_seeds import witness_values
 from .recipe_validation import validate_recipe
 
 
@@ -81,7 +83,14 @@ def parse_recipe(text: str) -> Expr:
         if position == len(tokens) or tokens[position] != ')':
             raise invalid()
         position += 1
-        return name, tuple(args)
+        expr = name, tuple(args)
+        if name == 'solution':
+            # A proved existential is a leaf, including inside a compound.
+            # Its public spelling also round-trips through search checkpoints.
+            label = expr_str(expr)
+            solution_id(label)  # validate the complete argument
+            return label
+        return expr
 
     expression = parse()
     if position != len(tokens):
@@ -112,35 +121,71 @@ def load_recipe_file(path: str | Path) -> tuple[str, ...]:
 
 def load_study_inventory(content: Content, path: str | Path, *, assume=()) -> StudyInventoryQueries:
     """Replay an inventory in a fresh isolated Lean-only knowledge view."""
-    return _load_study_inventory(lean_only_content(content), path, assume=assume)
+    view = with_solution_seeds(content, requested_solutions((), path))
+    return _load_study_inventory(lean_only_content(view), path, assume=assume)
 
 
-def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> StudyInventoryQueries:
-    """Convert an existing inventory into current queries and canonical recipe seeds.
+def requested_solutions(recipes, inventory_path=None) -> tuple[str, ...]:
+    """Collect proof leaves from actual recipe fields, never from saved evidence."""
+    ids = set()
+    if inventory_path is not None:
+        *_, requests = _inventory_inputs(inventory_path)
+        recipes = (*recipes, *requests)
+    for text in recipes:
+        if 'solution' in text:
+            try:
+                ids.update(solution_ids(expr_str(parse_recipe(text))))
+            except ValueError:
+                # The inventory reader reports individual malformed suggestions.
+                continue
+    return tuple(sorted(ids))
 
-    Row duplicates and overlap with ``source_refuted_rows`` merge by pattern,
-    preserving first occurrence order. All candidate property assignments are
-    validated; stored counts, frontier claims and missing-property lists never
-    establish a fact. Candidate recipes come from saved ``witness_recipes``,
-    row witness lists and ``incomplete_witnesses`` keys. Invalid, unavailable or
-    conditional recipes are reported and skipped using ``validate_recipe``.
 
-    Every valid normalized recipe is retained as a seed: equal study patterns
-    can differ on useful intermediate properties and side conditions. The
-    cheapest recipe by expression size, normalized length and text is selected
-    only for current coverage reporting. The search independently evaluates and
-    prunes seeds by their full states when loading them.
+def fresh_catalogue(content):
+    """Recheck statement and award files even when a caller reuses its Content."""
+    from .reconstruction import catalogue_rows
+
+    # The per-Content memo uses directory mtimes, unchanged by in-place edits.
+    return catalogue_rows(replace(content))
+
+
+def with_solution_seeds(content, ids, *, catalogue=None):
+    """Give the search private carriers for just the requested proved statements.
+
+    Unavailable proofs stay unknown to ordinary recipe validation. In particular,
+    a partial award, a refutation or a saved pattern supplies no carrier.
     """
-    path = Path(path)
-    data = json.loads(path.read_text(encoding='utf-8'))
+    if not ids:
+        return content
+    if catalogue is None:
+        catalogue = fresh_catalogue(content)
+    rows, records = catalogue
+    proved = [pid for pid in ids if pid in rows and pid in records and records[pid].side == 'proved']
+    return with_carriers(content, catalogue, proved, key_for=lambda pid: f'solution({pid.lower()})')
+
+
+def study_values(content, expression, row, required, assume=()):
+    """Match the replay rules for a standalone proof and for a construction."""
+    if not assume and isinstance(expression, str) and solution_id(expression):
+        from .reconstruction import reconstructed_values
+
+        # Bare proofs use exactly check_solution's unguarded calculus. A compound
+        # can also exploit the carrier's independently established conditions.
+        facts = content.spaces[expression].values
+        return reconstructed_values(content, [(p, v.bool_value) for p, v in facts.items()])
+    return witness_values(content, expression, row, required)
+
+
+def _inventory_inputs(path):
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
     if not isinstance(data, dict):
         raise ValueError('study inventory must be a JSON object')
     properties = _strings(data.get('properties'), 'properties')
     if not properties or len(set(properties)) != len(properties):
         raise ValueError('study properties must be nonempty and distinct')
-    unknown = [prop for prop in properties if prop not in content.properties]
-    if unknown:
-        raise ValueError(f'unknown study properties: {unknown}')
+    ambient = _strings(data.get('ambient', []), 'ambient')
+    if len(set(ambient)) != len(ambient):
+        raise ValueError('ambient properties must be distinct')
     rows = data.get('rows')
     if not isinstance(rows, list):
         raise ValueError('rows must be a list of objects')
@@ -176,6 +221,34 @@ def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> S
         _strings(missing, f'incomplete_witnesses[{recipe!r}]')
         request(recipe, 'incomplete_witnesses')
 
+    return properties, ambient, rows, patterns, source_refuted, claims, requests
+
+
+def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> StudyInventoryQueries:
+    """Convert an existing inventory into current queries and canonical recipe seeds.
+
+    Row duplicates and overlap with ``source_refuted_rows`` merge by pattern,
+    preserving first occurrence order. All candidate property assignments are
+    validated; stored counts, frontier claims and missing-property lists never
+    establish a fact. Candidate recipes come from saved ``witness_recipes``,
+    row witness lists and ``incomplete_witnesses`` keys. Invalid, unavailable or
+    conditional recipes are reported and skipped using ``validate_recipe``.
+
+    Every valid normalized recipe is retained as a seed: equal study patterns
+    can differ on useful intermediate properties and side conditions. The
+    cheapest recipe by expression size, normalized length and text is selected
+    only for current coverage reporting. The search independently evaluates and
+    prunes seeds by their full states when loading them.
+    """
+    properties, ambient, rows, patterns, source_refuted, claims, requests = _inventory_inputs(path)
+    background = [p for p in ambient if p not in properties]
+    required = properties + background
+    unknown = [prop for prop in required if prop not in content.properties]
+    if unknown:
+        raise ValueError(f'unknown study properties: {unknown}')
+    if any(bit == '0' and p in ambient for pattern in patterns for p, bit in zip(properties, pattern)):
+        raise ValueError('inventory pattern contradicts ambient properties')
+
     assume = tuple(assume)
     for literal in assume:
         if not isinstance(literal, str) or literal.removeprefix('~') not in content.axioms:
@@ -201,8 +274,7 @@ def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> S
         row = evaluate(view, expression, assumptions)
         if row.contradictions:
             raise ValueError(f'contradictory inventory recipe: {name}: {row.contradictions}')
-        values = {p: d.value for p, d in row.derivations.items()
-                  if p in properties and d.status == 'lean'}
+        values = study_values(view, expression, row, required, assumptions)
         candidates[name] = (expression, values)
 
     stale: list[dict[str, Any]] = []
@@ -212,9 +284,10 @@ def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> S
             stale.append({'pattern': pattern, 'recipe': text, 'reason': 'recipe unavailable'})
             continue
         values = candidates[name][1]
-        missing = [p for p in properties if p not in values]
+        missing = [p for p in required if p not in values]
         conflicts = [('' if bit == '1' else '~') + p for p, bit in zip(properties, pattern)
                      if p in values and values[p] != (bit == '1')]
+        conflicts.extend(p for p in background if values.get(p) is False)
         if missing or conflicts:
             stale.append({'pattern': pattern, 'recipe': name, 'missing': missing,
                           'conflicts': conflicts})
@@ -225,15 +298,16 @@ def _load_study_inventory(content: Content, path: str | Path, *, assume=()) -> S
     seeds = set(candidates)
     best: dict[str, str] = {}
     for name, (_, values) in candidates.items():
-        if any(p not in values for p in properties):
+        if any(p not in values for p in required) or any(not values[p] for p in ambient):
             continue
         pattern = ''.join('1' if values[p] else '0' for p in properties)
         if pattern not in best or cost(name) < cost(best[pattern]):
             best[pattern] = name
     witnesses = {pattern: best[pattern] for pattern in patterns if pattern in best}
     remaining = tuple(pattern for pattern in patterns if pattern not in witnesses)
-    queries = tuple(','.join(('' if bit == '1' else '~') + p
-                            for p, bit in zip(properties, pattern)) for pattern in remaining)
+    queries = tuple(','.join([*(('' if bit == '1' else '~') + p
+                                for p, bit in zip(properties, pattern)), *background])
+                    for pattern in remaining)
     return StudyInventoryQueries(
         properties=tuple(properties), patterns=remaining, queries=queries,
         recipes=tuple(sorted(seeds, key=cost)), witnesses=witnesses,

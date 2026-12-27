@@ -1,7 +1,7 @@
 ---
 name: Hereditarily separable
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000180
 lean: TopologyByExample.HereditarilySeparableSpace X

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11466
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExtensionPoints.op11466
+notes: >-
+  Add to Bing's Example H a point whose only neighbourhood is the whole space. This open
+  extension is contractible and completely normal, and it contains Example H as an open
+  subspace that is not collectionwise normal. Its disjoint sum with the figure eight has
+  Euler characteristic zero.
+points: 10

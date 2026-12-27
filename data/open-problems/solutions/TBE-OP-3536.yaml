@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3536
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpProjective.op3536
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, A Cp-Theory Problem Book, vol. 1,
+  Problem 4.2.9, p. 449. A. V. Arhangel'skii, Some problems and lines
+  of investigation in general topology, Problem 14,
+  https://dml.cz/dmlcz/106678. The square embeds in the real product
+  over two copies of the domain. Full countable projections are
+  preserved by splitting the prescribed coordinates into these two
+  copies. Open continuous images into second-countable Tychonoff
+  spaces factor through countable subproducts and are Čech complete.

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1022
+resolution: equivalent
+equivalent_to: TBE-OP-0400
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KunenUniversal.universal_iff_kunen
+points: 60
+notes: >-
+  Given a weight bound, form a product P of countably many copies of every
+  eligible compactum up to homeomorphism. Apply Kunen's assertion once to P.
+  By the component quotient reduction for TBE-OP-0790 the cofactor Z can be
+  taken zero-dimensional. P absorbs every eligible factor, so P × Z is still
+  homogeneous after multiplying by any of them. The coding and coordinate
+  shift reuse Deklan Webster's AbsorbingHomogeneousFactor. Conversely choose
+  the weight bound after fixing the space. No weight restriction on the
+  universal factor itself is asserted. TBE-OP-0400 remains open.

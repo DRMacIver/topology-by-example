@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0895
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MinimalParatop.op0895
+notes: >-
+  The group is the affine group of the additive group of Laurent series over the field with
+  three elements, with a compact-open type topology on the automorphisms. Automorphisms near
+  the identity can move any point outside a large compact subgroup to a fixed point. This
+  makes inversion discontinuous, and it shows that the topology is minimal among the
+  Hausdorff paratopological group topologies. The question is attributed to I. Guran.
+points: 180

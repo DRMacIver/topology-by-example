@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4379
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnSequences.op4379
+notes: >-
+  The limit points are the sequences b of points of the Cantor set, the other points are
+  triples (n, a, d) with d a finite binary sequence, and (n, b n, d) converges to b as d
+  runs through the initial segments of the code of b. The space is Hausdorff and is a
+  sequentially quotient s-image of a locally separable metric space; a diagonal choice of b
+  excludes a pseudo-sequence-covering s-map from such a space. Question 4.5 in the survey of
+  Lin and Zhang on point-countable covers.
+points: 60

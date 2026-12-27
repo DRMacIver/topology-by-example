@@ -31,7 +31,7 @@ variable {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
 
 /-- Extend a partition of a compact totally disconnected subspace to disjoint open
 sets, still subordinate to the prescribed cover. -/
-private theorem split_fibre {F : Set A} (hF : IsClosed F) (hd : IsTotallyDisconnected F)
+theorem split_fibre {F : Set A} (hF : IsClosed F) (hd : IsTotallyDisconnected F)
     {m : ℕ} (U : Fin m → Set A) (ho : ∀ i, IsOpen (U i)) (hc : (⋃ i, U i) = univ) :
     ∃ O : Fin m → Set A, (∀ i, IsOpen (O i)) ∧ (∀ i, O i ⊆ U i) ∧
       Pairwise (Disjoint on O) ∧ F ⊆ ⋃ i, O i := by
@@ -73,6 +73,43 @@ private theorem split_fibre {F : Set A} (hF : IsClosed F) (hd : IsTotallyDisconn
     obtain ⟨i, hi⟩ := mem_iUnion.mp (show (⟨x, hx⟩ : F) ∈ ⋃ i, P i by rw [hPc]; trivial)
     exact mem_iUnion.mpr ⟨i, (hD i).2 ⟨_, hi, rfl⟩, hPU i hi⟩
 
+omit [CompactSpace A] [T2Space A] [T2Space B] in
+/-- An order bound on a finite open cover of the target pulls back along a
+continuous map if each inverse image splits into disjoint open pieces
+subordinate to the prescribed cover of the domain. -/
+theorem shrink_of_split {n k m : ℕ} (f : C(A, B)) (hB : CoveringDimLe B n)
+    (U : Fin m → Set A) (V : Fin k → Set B) (hVo : ∀ j, IsOpen (V j))
+    (hVc : (⋃ j, V j) = univ) (O : Fin k → Fin m → Set A) (hOo : ∀ j i, IsOpen (O j i))
+    (hOU : ∀ j i, O j i ⊆ U i) (hOd : ∀ j, Pairwise (Disjoint on O j))
+    (hOc : ∀ j, f ⁻¹' V j ⊆ ⋃ i, O j i) :
+    ∃ T : Fin m → Set A, (∀ i, IsOpen (T i)) ∧ (∀ i, T i ⊆ U i) ∧ (⋃ i, T i) = univ ∧
+      ∀ x, {i | x ∈ T i}.ncard ≤ n + 1 := by
+  obtain ⟨W, hWo, hWV, hWc, hWn⟩ := hB _ _ hVo hVc
+  let T (i : Fin m) := ⋃ j, f ⁻¹' W j ∩ O j i
+  refine ⟨T, fun i ↦ isOpen_iUnion fun j ↦ ((hWo j).preimage f.continuous).inter (hOo _ i),
+    fun i ↦ iUnion_subset fun j ↦ inter_subset_right.trans (hOU _ i), ?_, ?_⟩
+  · apply eq_univ_of_forall
+    intro x
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (show f x ∈ ⋃ j, W j by rw [hWc]; trivial)
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hOc j (hWV j hj))
+    exact mem_iUnion.mpr ⟨i, mem_iUnion.mpr ⟨j, hj, hi⟩⟩
+  -- At a point, distinct sets of the shrinking require distinct base sets.
+  · intro x
+    let I := {i | x ∈ T i}
+    let J := {j | f x ∈ W j}
+    have hp (i : I) : ∃ j : J, x ∈ O j i := by
+      obtain ⟨j, hj, hi⟩ := mem_iUnion.mp i.property
+      exact ⟨⟨j, hj⟩, hi⟩
+    choose g hg using hp
+    have hinj : Injective g := by
+      intro i k he
+      apply Subtype.ext
+      by_contra h
+      exact disjoint_left.mp (hOd _ h) (hg i) (he.symm ▸ hg k)
+    refine le_trans (show I.ncard ≤ J.ncard from ?_) (hWn (f x))
+    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
+    exact Nat.card_le_card_of_injective g hinj
+
 /-- The covering dimension of the compact Hausdorff domain of a light map to a
 Hausdorff space is at most the covering dimension of the codomain. -/
 theorem coveringDimLe_of_light {n : ℕ} (f : C(A, B))
@@ -107,33 +144,10 @@ theorem coveringDimLe_of_light {n : ℕ} (f : C(A, B))
       exact mem_iUnion₂.mpr ⟨c, hcs, fun h ↦ hr (image_subset_range _ _ h)⟩
     obtain ⟨c, hcs, hc⟩ := mem_iUnion₂.mp hb
     exact mem_iUnion.mpr ⟨e.symm ⟨c, hcs⟩, by simpa using hc⟩
-  obtain ⟨W, hWo, hWV, hWc, hWn⟩ := hB _ _ (fun j ↦ hVo (e j)) hcov
-  let T (i : Fin m) := ⋃ j, f ⁻¹' W j ∩ O (e j) i
-  refine ⟨T, fun i ↦ isOpen_iUnion fun j ↦ ((hWo j).preimage f.continuous).inter (hOo _ i),
-    fun i ↦ iUnion_subset fun j ↦ inter_subset_right.trans (hOU _ i), ?_, ?_⟩
-  · apply eq_univ_of_forall
-    intro x
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (show f x ∈ ⋃ j, W j by rw [hWc]; trivial)
-    have hx : x ∈ ⋃ i, O (e j) i := by
-      by_contra h
-      exact hWV j hj ⟨x, h, rfl⟩
-    obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-    exact mem_iUnion.mpr ⟨i, mem_iUnion.mpr ⟨j, hj, hi⟩⟩
-  -- At a point, distinct sets of the shrinking require distinct base sets.
-  · intro x
-    let I := {i | x ∈ T i}
-    let J := {j | f x ∈ W j}
-    have hp (i : I) : ∃ j : J, x ∈ O (e j) i := by
-      obtain ⟨j, hj, hi⟩ := mem_iUnion.mp i.property
-      exact ⟨⟨j, hj⟩, hi⟩
-    choose g hg using hp
-    have hinj : Injective g := by
-      intro i k he
-      apply Subtype.ext
-      by_contra h
-      exact disjoint_left.mp (hOd _ h) (hg i) (he.symm ▸ hg k)
-    refine le_trans (show I.ncard ≤ J.ncard from ?_) (hWn (f x))
-    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
-    exact Nat.card_le_card_of_injective g hinj
+  refine shrink_of_split f hB U _ (fun j ↦ hVo (e j)) hcov (fun j ↦ O (e j))
+    (fun j ↦ hOo _) (fun j ↦ hOU _) (fun j ↦ hOd _) ?_
+  intro j x hx
+  by_contra h
+  exact hx ⟨x, h, rfl⟩
 
 end TopologyByExample.MonotoneLight

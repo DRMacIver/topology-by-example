@@ -1,0 +1,31 @@
+problem_id: TBE-OP-11385
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteCross.triple570
+points: 10
+notes: >-
+  Yes. There is a space in ZFC that is strategically k-Rothberger and weakly first countable
+  but is not a k_{ω,1}-space. It is the space used for TBE-OP-11308.
+
+  Take the set of pairs (x,n) with x real and n a natural number. Call a set open if it
+  meets each row and each column in the empty set or in all but finitely many points of that
+  line. A set is compact exactly when finitely many rows and columns cover it.
+
+  Winning strategy: on every turn the second player chooses a member of the offered k-cover
+  containing a fixed column. That member misses finitely many points of each row, and there
+  are countably many rows, so it fails to contain only countably many columns. The player
+  lists them. On turn n the answer also contains the first n rows and the first n columns
+  from the list of each earlier answer. Every row and every column lies in all sufficiently
+  late answers, and hence so does every compact set.
+
+  Weakly first countable: the space is symmetrizable. Each cofinite factor has decreasing
+  symmetric balls that test openness, and the union of a ball along the row and a ball along
+  the column tests openness in the whole space.
+
+  Not a k_{ω,1}-space: such a space has a sequence of compact sets such that each compact
+  set lies in one of them. Countably many compact sets use only countably many columns in
+  their finite covers, and an unused column is a compact set contained in none of them.

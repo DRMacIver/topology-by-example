@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11459
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakCompactTests.retract
+points: 10
+notes: >-
+  The repeated ultrafilter attachment is core-compact and k₂-Hausdorff.
+  Folding all copies onto the first and fixing the isolated natural
+  numbers gives a retraction with proper dense image.

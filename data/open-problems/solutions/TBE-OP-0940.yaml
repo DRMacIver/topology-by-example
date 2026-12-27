@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0940
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.PearlTopologyProceedings2.charatonikBaconChainableWithMeanIsArc
+points: 180
+notes: >-
+  Every nondegenerate chainable metric continuum admitting a continuous
+  symmetric idempotent binary operation is an arc. This is Theorem 2
+  of M. Sobolewski, Means on chainable continua, Proc. Amer. Math. Soc.
+  136 (2008), 3701–3707. The proof uses a finite parity argument for the
+  obstruction to a mean and selects successive folds by a compactness argument.

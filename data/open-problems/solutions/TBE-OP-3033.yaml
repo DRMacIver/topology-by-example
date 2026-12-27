@@ -1,0 +1,29 @@
+problem_id: TBE-OP-3033
+resolution: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Polarized.not_equiv
+points: 60
+notes: >-
+  The closed unit interval satisfies the polarized partition relation
+  and fails S₁(Ω, Ω). For a pair of ω-covers take ultrafilters on their
+  members containing every cone through a finite subset of the space.
+  The two iterated limits of the coloring give the two desired colors.
+  Restrict each side to the corresponding large family and impose the
+  required color against finitely many members from the other side.
+  Apply the ω-Menger property to intersections from two successive
+  finite windows, then split the resulting sequence of finite blocks
+  to get the row and column selections. A winning finite-response
+  strategy in the ω-cover game gives both requirements and exists
+  on every σ-compact space.
+  Single selections on the interval would imply the Rothberger
+  property, contrary to the length bound. This refutes the equivalence
+  in Problem 14.2 as asked in the catalogue.
+  The printed problem also asks whether, if the equivalence fails, the
+  critical cardinality of the relation is cov(ℳ). The catalogue statement
+  omits this part. The companion theorem PolarizedCovers.critical computes
+  the critical cardinality as min(𝔡, 𝔲), so what remains is whether
+  cov(ℳ) = min(𝔡, 𝔲), which is not settled here.

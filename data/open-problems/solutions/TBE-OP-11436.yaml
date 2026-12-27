@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11436
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableCoarsening.op11436
+notes: >-
+  Take three-space without a point, and let the countable closed sets be the proper closed
+  sets of a new topology. A map from a first countable space is continuous for the new
+  topology if and only if it is continuous for the old one, so the homotopy groups do not
+  change and the space is not aspherical. Continuous real functions are constant, so the
+  space is strongly zero-dimensional, and it is strongly locally homogeneous.
+points: 10

@@ -1,0 +1,41 @@
+problem_id: TBE-OP-3753
+resolution: equivalent
+equivalent_to: TBE-OP-3442
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelPowers.finite_omega_iff_gamma_powers
+points: 60
+notes: >-
+  This question has the same answer as TBE-OP-3442, which asks whether every finite power
+  of a set X of reals with S_fin(B_Ω, B_Ω) satisfies S₁(B_Γ, B). A counterexample to one
+  is a counterexample to the other, so what is left here is what is left there.
+
+  All covers are countable, consist of Borel sets and omit the whole space. An ω-cover has
+  a member around every finite set of points. A γ-cover is infinite, and each point lies
+  in all but finitely many of its members. S_fin(B_Ω, B_Ω) says that from a sequence of
+  ω-covers one can pick finitely many members of each so that all the chosen sets form an
+  ω-cover. S₁(B_Γ, B) picks one member from each γ-cover so that the chosen sets cover the
+  space.
+
+  On any space the first property implies the second. List each γ-cover without repetition
+  as U₀, U₁, … and let Tₘ be the intersection of all Uⱼ with j ≥ m. The sets Tₘ increase
+  and form an ω-cover. Finitely many of them all lie in a single Uⱼ, so a finite selection
+  of the sets Tₘ can be replaced by one member of the original cover.
+
+  Conversely, suppose every finite power of X satisfies S₁(B_Γ, B), and take a sequence of
+  ω-covers of one power Y. Split it into blocks numbered by the positive integers m. In
+  block m, replace each set by its mth power, the set of m-tuples of its points. This
+  gives ordinary covers of the mth power of Y, which is again a finite power of X.
+
+  List each of these covers and take the unions of its initial segments. If one such union
+  is the whole space, finitely many sets already suffice. Otherwise the unions form
+  γ-covers, and choosing one union from each amounts to choosing finitely many sets from
+  each cover. Every m-tuple is covered, so every set of m points of Y lies in one of the
+  original sets chosen in block m.
+
+  Scheepers and Tsaban proved the second direction in "The combinatorics of Borel covers"
+  (Theorem 20). Tsaban's survey "Selection principles in mathematics: A milestone of open
+  problems" (Section 8.2) records that the two questions translate into each other.

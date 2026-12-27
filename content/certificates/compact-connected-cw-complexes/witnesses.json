@@ -1280,6 +1280,222 @@
     {
       "pattern": "0000000000011000001",
       "recipe": "four-square-projective-oscillating-wedge"
+    },
+    {
+      "recipe": "cw-zero-double-suspension-oscillating",
+      "pattern": "0000000001011000001"
+    },
+    {
+      "recipe": "cw-zero-double-suspension",
+      "pattern": "0000000001011000011"
+    },
+    {
+      "recipe": "cw-zero-double-oscillating",
+      "pattern": "0000000001111000001"
+    },
+    {
+      "recipe": "cw-zero-double",
+      "pattern": "0000000001111000011"
+    },
+    {
+      "recipe": "cw-zero-klein-oscillating",
+      "pattern": "0000100000011000001"
+    },
+    {
+      "recipe": "cw-zero-klein",
+      "pattern": "0000100000011000011"
+    },
+    {
+      "recipe": "cw-zero-higman-suspension-oscillating",
+      "pattern": "0000100001011000001"
+    },
+    {
+      "recipe": "cw-zero-higman-suspension",
+      "pattern": "0000100001011000011"
+    },
+    {
+      "recipe": "cw-zero-higman-oscillating",
+      "pattern": "0000100001111000001"
+    },
+    {
+      "recipe": "cw-zero-higman",
+      "pattern": "0000100001111000011"
+    },
+    {
+      "recipe": "cw-zero-dihedral-oscillating",
+      "pattern": "0001000000011000001"
+    },
+    {
+      "recipe": "cw-zero-dihedral",
+      "pattern": "0001000000011000011"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-suspension-oscillating",
+      "pattern": "0001000001011000001"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-suspension",
+      "pattern": "0001000001011000011"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-oscillating",
+      "pattern": "0001000001111000001"
+    },
+    {
+      "recipe": "cw-zero-icosahedral",
+      "pattern": "0001000001111000011"
+    },
+    {
+      "recipe": "cw-zero-plane-oscillating",
+      "pattern": "0011000000011000001"
+    },
+    {
+      "recipe": "cw-zero-plane",
+      "pattern": "0011000000011000011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum",
+      "pattern": "0010100000100001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-dihedral-projective-bundle",
+      "pattern": "0000000000000001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-real-projective-plane",
+      "pattern": "0010000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum-cross-dihedral-projective-bundle",
+      "pattern": "0001000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum-cross-real-projective-plane",
+      "pattern": "0011000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum",
+      "pattern": "0111100001100001011"
+    },
+    {
+      "recipe": "complex-projective-plane-cross-real-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000000000001001011"
+    },
+    {
+      "recipe": "real-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000000010001001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-rationally-acyclic-small-cover",
+      "pattern": "0000100000000001011"
+    },
+    {
+      "recipe": "complex-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000100000001001011"
+    },
+    {
+      "recipe": "pentagon-small-cover",
+      "pattern": "0000110000000001011"
+    },
+    {
+      "recipe": "rationally-acyclic-small-cover",
+      "pattern": "0000110010001001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-double",
+      "pattern": "0000000001001001011"
+    },
+    {
+      "recipe": "order-blow-up-double",
+      "pattern": "0000000001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-higman",
+      "pattern": "0000100001001001011"
+    },
+    {
+      "recipe": "order-blow-up-higman",
+      "pattern": "0000100001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-icosahedral",
+      "pattern": "0001000001001001011"
+    },
+    {
+      "recipe": "order-blow-up-icosahedral",
+      "pattern": "0001000001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension",
+      "pattern": "0111100001001001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-double",
+      "pattern": "0000000001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-double",
+      "pattern": "0000000001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-higman",
+      "pattern": "0000100001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-higman",
+      "pattern": "0000100001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-icosahedral",
+      "pattern": "0001000001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-icosahedral",
+      "pattern": "0001000001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension",
+      "pattern": "0111100001000001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-icosahedral",
+      "pattern": "0000000000100001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-higman",
+      "pattern": "0000100000100001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-suspension",
+      "pattern": "0010100000000001011"
+    },
+    {
+      "recipe": "small-cover-suspension-sum",
+      "pattern": "0000100010001001011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-plane-oscillating",
+      "pattern": "0000110000011000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-plane",
+      "pattern": "0000110000011000011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-suspended-plane-oscillating",
+      "pattern": "0000110001011000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-suspended-plane",
+      "pattern": "0000110001011000011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-oscillating",
+      "pattern": "0000110001111000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge",
+      "pattern": "0000110001111000011"
     }
   ]
 }

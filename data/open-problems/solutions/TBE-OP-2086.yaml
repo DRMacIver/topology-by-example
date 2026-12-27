@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2086
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.rudinG8UniversalHereditarilyIndecomposableContinuum
+points: 60
+notes: >-
+  Yes. A countable inverse system over the Hilbert cube lifts maps
+  from every hereditarily indecomposable metric continuum. Its limit
+  is itself hereditarily indecomposable. This gives a direct proof of
+  the result announced in Maćkowiak's 1985 abstract, without relying
+  on the paper's argument.

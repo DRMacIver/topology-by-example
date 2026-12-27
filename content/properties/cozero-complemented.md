@@ -1,7 +1,7 @@
 ---
 name: Cozero complemented
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000061
 lean: TopologyByExample.CozeroComplementedSpace X

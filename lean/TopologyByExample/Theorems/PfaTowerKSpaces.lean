@@ -42,7 +42,7 @@ theorem sequential_of_pfa_tower_kThree [h : CompactTests.KThree X] [CountablyTig
   exact (hA.preimage continuous_subtypeVal.seqContinuous).isClosed
 
 /-- Compact generation descends to the Kolmogorov quotient. -/
-private theorem compactlyGenerated_separationQuotient [CompactlyGeneratedSpace X] :
+theorem compactlyGenerated_separationQuotient [CompactlyGeneratedSpace X] :
     CompactlyGeneratedSpace (SeparationQuotient X) := by
   refine compactlyGeneratedSpace_of_isClosed fun A hA ↦ ?_
   rw [← SeparationQuotient.isQuotientMap_mk.isClosed_preimage]

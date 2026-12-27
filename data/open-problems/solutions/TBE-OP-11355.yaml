@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11355
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinSpread.op11355
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.LuzinSpread.hypothesisConsistent
+notes: >-
+  If there is a Luzin set, which is consistent with ZFC, take the union of a countable dense
+  set and a Luzin set in the Baire space and make the points of the Luzin set isolated.
+  Every open set that contains the countable dense set has a countable complement, so the
+  space is Rothberger and hence Menger. The diagonal is a G_δ set, and there is an
+  uncountable discrete subspace. This does not decide whether such a space exists in ZFC
+  alone.
+points: 5

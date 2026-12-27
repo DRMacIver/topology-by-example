@@ -1,0 +1,147 @@
+\chapter{Twenty questions}\label{questions}
+
+Suppose every compact set in a space is finite. Can the second
+player win a game in which every compact set must eventually lie
+in a single chosen open set? The answer depends on the space. It
+can even depend on whether one choice or finitely many are allowed
+on a turn. The two spaces of words in \cref{games} show this
+distinction while agreeing on all the other questions below.
+
+We also ask how well real functions distinguish parts of a space.
+Two disjoint sets on which functions are nonzero might have disjoint
+closures without fitting inside disjoint zero sets. This distinction
+survives even on a connected space of dimension at most one. In
+\cref{functions} we build such a space from an interval and copies of
+a single ultrafilter space.
+
+Here is the full count. We work with arbitrary topological spaces
+and write $\mathfrak c=|\mathbb R|$. The two groups of ten questions
+can be answered independently of one another.
+
+\begin{theorem}\label{main-count}
+The first ten questions admit 128 joint answers and the last ten
+admit 162. Every pairing occurs, giving
+\[
+                 128\cdot162=\text{\TotalProfiles}
+\]
+joint answers in ZFC. Each can be realised with at most nine
+summands from the lists in \cref{atlas}.
+\end{theorem}
+
+The proof has two parts. We give the restrictions and count the
+answers they permit. Then we realise all these answers by disjoint
+sums. Letters stand for positive answers throughout, and juxtaposed
+letters on the left of an implication mean conjunction.
+The linked pages and the space catalogue~\cite{catalogue} supply
+details of individual examples and of the disjoint sum laws.
+
+\section{Sequences, covers and size}\label{first}
+A countably infinite set converges to $x$ if each neighbourhood
+of $x$ contains all but finitely many of its points. For each
+sequence $(S_n)$ of such sets converging to the same $x$, ask for
+a countably infinite subset of $\bigcup_n S_n$ converging to $x$.
+The first three questions specify its intersections with the $S_n$.
+
+\begin{description}[leftmargin=2.5em,style=multiline]
+\item[$A$] $\alpha_2$. The intersection is infinite for every $n$.
+\item[$B$] $\alpha_3$. The intersection is infinite for infinitely many $n$.
+\item[$C$] $\alpha_4$. The intersection is nonempty for infinitely many $n$.
+\end{description}
+
+A $k$-cover is a family of proper open sets such that each compact
+set lies in some member. In each of countably many rounds the first
+player gives a $k$-cover. The second player selects one set in the
+$k$-Rothberger game, finitely many in the $k$-Menger game. The goal
+is that all the selected sets together form a $k$-cover.
+A Markov strategy can use the current cover and the round number.
+An unrestricted strategy may also use the entire preceding play.
+
+\begin{description}[leftmargin=2.5em,style=multiline]
+\item[$D$] The second player has a winning Markov strategy in the
+$k$-Rothberger game.
+\item[$E$] The second player can win the $k$-Menger game.
+\item[$F$] The second player can win the $k$-Rothberger game.
+\item[$G$] Hemicompactness. Some sequence of compact sets is cofinal
+among all compact subsets under inclusion.
+\item[$H$] The cardinality is at most $2^{\mathfrak c}$.
+\item[$I$] There is a dense set of size at most $\mathfrak c$.
+\item[$J$] The space is Baire. Every countable intersection of
+dense open sets is dense.
+\end{description}
+
+The restrictions are
+\[
+       A\Rightarrow B\Rightarrow C,\qquad
+       D\Longleftrightarrow G\Rightarrow F\Rightarrow E.
+\]
+The equivalence is proved in \cref{games}. The other implications
+follow directly from the definitions. There are four possibilities
+for each chain and two for each of $H,I,J$, giving $4^2\cdot2^3=128$.
+
+\section{Dimension and real functions}\label{second}
+For covering dimension at most $n$, every finite open cover
+$(U_i)$ must admit an open cover $(V_i)$ with $V_i\subseteq U_i$
+and no point in more than $n+1$ of the $V_i$.
+
+\begin{description}[leftmargin=2.5em,style=multiline]
+\item[$K$] Covering dimension at most one.
+\item[$L$] Finite covering dimension.
+\item[$M$] Countable dimension. The space is a countable union of
+subspaces each having a base of clopen sets.
+\item[$N$] Weak infinite dimensionality. Given a sequence of pairs
+of disjoint closed sets, choose disjoint open neighbourhoods of
+the two sets in each pair so that all the neighbourhoods together
+cover the space.
+\end{description}
+
+
+A zero set is the inverse image of $\{0\}$ under a continuous
+real function. Its complement is a cozero set.
+
+\begin{description}[leftmargin=2.5em,style=multiline]
+\item[$O$] F-space. Disjoint cozero sets have disjoint closures.
+\item[$P$] F-space in the zero-set sense. Disjoint cozero sets have
+disjoint zero-set supersets.
+\item[$Q$] Cozero complementation. Each cozero set has a disjoint
+cozero set with which its union is dense.
+\item[$R$] Local connectedness. Each point has a base of connected
+neighbourhoods.
+\item[$S$] The connected components are open.
+\item[$T$] Strong zero-dimensionality. A clopen set separates any
+two disjoint zero sets.
+\end{description}
+
+Here are the restrictions on these ten answers.
+\begin{equation}\label{mix}
+\begin{gathered}
+ K\Rightarrow L,\quad P\Rightarrow O,\quad R\Rightarrow S,\\
+ NO\Rightarrow P,\quad NT\Rightarrow K,\quad OQ\Rightarrow P,\\
+ OR\Rightarrow T,\quad PQ\Rightarrow T,\quad ST\Rightarrow P,Q.
+\end{gathered}
+\end{equation}
+The first line follows from the definitions. For the second and
+third lines we give the arguments in \cref{functions}. We can now
+count without enumerating the full list.
+
+\begin{center}
+\begin{tabular}{ccclrrr}
+\toprule
+$N$ & $T$ & \# $KLM$ & $OPQ$ when $RS=00$ &
+\multicolumn{3}{c}{Totals by $RS$}\\
+\cmidrule(lr){5-7}
+&&&& 00 & 01 & 11\\
+\midrule
+0&0&6&000, 001, 100, 110      &24&24&12\\
+0&1&6&000, 001, 100, 110, 111 &30& 6& 6\\
+1&0&6&000, 001, 110           &18&18&12\\
+1&1&2&000, 001, 110, 111      & 8& 2& 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three possibilities for $KL$ are $00,01,11$. Only $11$ survives
+when $N=T=1$. The letter $M$ is free. For each pair $NT$, start
+with the displayed list for $OPQ$. If $S=T=1$, only $111$ survives.
+If $R=1$ and $T=0$, remove the triples with $O=1$. These are all
+the changes. Summing the last three columns gives $162$.
+By \cref{atlas}, all the possibilities counted here occur.

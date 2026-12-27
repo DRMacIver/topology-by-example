@@ -21,44 +21,41 @@ changed no count.
 
 | | |
 | --- | ---: |
-| Candidates allowed by the ZFC theorems | 8,278 |
-| Realised in ZFC, with a replayed recipe | 3,819 |
-| Without an example in ZFC | 4,459 |
-| of these, realised under CH | 747 |
-| realised under ◇ only | 699 |
+| Candidates allowed by the ZFC theorems | 8,272 |
+| Realised in ZFC, with a replayed recipe | 4,311 |
+| Without an example in ZFC | 3,961 |
+| of these, realised under CH | 793 |
+| realised under ◇ only | 664 |
 | failing under the Miller principles | 1,320 |
-| of these, realised under CH or ◇, hence independent | 658 |
-| Gap | 1.12 bits |
+| of these, realised under CH or ◇, hence independent | 763 |
+| Gap | 0.94 bits |
 
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
 soon gives nothing more. With the original 27 properties the count grew from 1,978 to 10,014 through new values and spaces, then through transfer laws for the
 isolated-point extensions and the Alexandroff duplicate, and lastly through two binary operators,
-`cocountable-extension` and `bernstein-extension`. `private-cocountable-extension` has laws but is not used in a recipe yet.
+`cocountable-extension` and `bernstein-extension`. The recipes now also use `private-cocountable-extension`.
 
 ## Obligations
 
 `obligations.py` lists short combinations that no recorded space or finite sum realises. Each asks for
 a theorem or an example, and nothing here says which. The first count excludes candidates covered by
-an earlier line, the second does not. The list below is for the 3,819 realised candidates.
+an earlier line, the second does not. The list below is for the 4,311 realised candidates on 26 December.
 
 ```text
   1194   1194  k1-space, k-menger, not sigma-compact
    615    840  rothberger, omega-menger, not omega-choose-groupable
    525    600  rothberger, omega-choose-groupable, not omega-rothberger
-   372   1044  k1-space, k-menger, not k-rothberger
    360    480  menger, k-lindelof, not omega-menger
    288    288  core-compact, k-lindelof, not k1-space
-   216    216  lindelof, core-compact, not k-lindelof
-   132    292  closed-retracts, core-compact, not strongly-choquet
+   196    292  closed-retracts, core-compact, not strongly-choquet
    120    480  menger, omega-choose-groupable, not omega-menger
-    81    171  kc-space, k1-space, not k2-space
-    56    432  core-compact, k-menger, not strategically-k-menger
+   112    432  core-compact, k-menger, not strategically-k-menger
+    84    108  sigma-compact, core-compact, not k-lindelof
     45    240  k-rothberger, not omega-choose-groupable
-    35    287  closed-retracts, core-compact, not k2-space
-    26    252  core-compact, rothberger, not sigma-compact
+    43    287  closed-retracts, core-compact, not k2-space
     18    240  closed-retracts, k-menger, not omega-choose-groupable
     10     15  well-filtered, locally-compact, not k2-space
-366 without any unrealised pair or triple left
+351 without any unrealised pair or triple left
 ```
 
 ## First batch of examples, formalised
@@ -98,7 +95,7 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has eight Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
 `tower-fan`, `ladder-fan-plus-cell-fan`, `luzin-ladder-set`, `coloured-ladder-fan`, `single-selection-fan`,
 `labelled-ladders` and `escaping-strip`. The first four are Hausdorff, and the first three zero-dimensional. So the 1,194 candidates of the longest obligation cannot all be excluded by
-one theorem. These spaces and sums with them realise 428 under ◇. The other 766 have no recorded example, even
+one theorem. These spaces and sums with them realise 590 under ◇. The other 604 have no recorded example, even
 under ◇. Some may follow from unknown values: ten for `labelled-ladders`, coherent and $k_2$ for `escaping-strip`,
 and k-Rothberger for `coloured-ladder-fan`. The rest need further examples.
 
@@ -117,14 +114,14 @@ A construction in ZFC would have to work where the dichotomy holds.
 
 The [Miller principles](../../content/axioms/miller-principles.md) exclude 1,320 candidates, so none of these has an example in
 ZFC. An example under CH or ◇ makes such a candidate independent. The
-condensed Luzin sets do this for most of those without groupable ω-subcovers, and 658 of the 1,320 are now
-independent. The other 662 have no example under any axiom here. They contain one of these.
+condensed Luzin sets do this for most of those without groupable ω-subcovers, and 763 of the 1,320 are now
+independent. The other 557 have no example under any axiom here. Several cases are listed below.
 
 | Combination | Candidates |
 | --- | ---: |
 | Menger, not ω-Menger, with groupable ω-subcovers | 480 |
-| $k_2$, k-Menger, not strategically Menger | 38 |
-| $k_1$, k-Menger, not k-Rothberger | 75 |
+| $k_2$, k-Menger, not strategically Menger | 5 |
+| $k_1$, k-Menger, not k-Rothberger | 3 |
 
 The counts overlap, and the table is not a complete cover. For the first line, `special-luzin-set` and
 `condensed-special-luzin-set` have only the groupable value unknown among the properties of the study (and Baire for the former). The argument for
@@ -138,7 +135,8 @@ uv run python -m topology_by_example.rows gaps compactness-selection-games --sta
 ## Rothberger spaces that are not ω-Rothberger
 
 These were 741 undecided candidates: no example under any axiom here, and not excluded by the Miller principles. Under CH `sum-luzin-set` and `sum-luzin-deletion` realise 231 of them, all without
-groupable ω-subcovers. 510 remain: 360 with groupable ω-subcovers and 150 without.
+groupable ω-subcovers. Sums of `sum-luzin-set` with the compactification with ranked labels give four further examples under CH.
+Of the candidates not excluded by the Miller principles, 504 still have no example: 360 with groupable ω-subcovers, all ω-Menger, and 144 without, of which 125 are ω-Menger.
 
 - σ-compact and, more generally, strategically Menger examples are excluded by the recorded theorems.
 - *With groupable ω-subcovers.* A sketch, not checked in Lean, suggests that a zero-dimensional Lindelöf Rothberger space with groupable
@@ -146,7 +144,7 @@ groupable ω-subcovers. 510 remain: 360 with groupable ω-subcovers and 150 with
   select on one factor first, grouped into blocks. The refinement to partitions is what fails for a space that is not regular. An example must then
   be non-regular. One place to look is the $T_0$ space of a filter on $\mathbb N$ with the topology generated by the sets
   $\{x:n\in x\}$: the square of a Rothberger filter is Rothberger, but the product of two filters need not behave as well.
-- *Without groupable ω-subcovers.* The 150 left need other properties, such as $k_1$, strongly Choquet or k-Menger, in combinations that sums
+- *Without groupable ω-subcovers.* The 144 left need other properties, such as $k_1$, strongly Choquet or k-Menger, in combinations that sums
   and products with the two spaces do not give.
 
 Countable deletions preserve the Rothberger, ω-Menger and ω-Rothberger properties of second countable $T_1$ spaces, so every new
@@ -170,7 +168,6 @@ Open directions, with the number of combinations that each space would settle to
   that are Rothberger and groupable but not ω-Rothberger are not ω-Menger, and fail under the Miller principles.)
   Up to 599. A zero-dimensional example seems impossible by an informal argument that has not been written out or
   checked. A Hausdorff example would then have to be nonregular.
-- k-Menger and σ-compact but not k-Rothberger, with a winning strategy: up to 294.
 - Groupable and k-Rothberger but not strategically Menger, Hausdorff and compactly generated: up to 236. The difficulty is to find
   ladders converging to a point through labels that all grow fast enough from the same place on.
 - The sum of `luzin-ladder-set` and `cell-fan` would need one recursion for both. Whether the present sum is k-Menger is
@@ -178,19 +175,52 @@ Open directions, with the number of combinations that each space would settle to
 
 ## Core-compact Lindelöf spaces outside $k_1$
 
-There are 360 candidates that are core-compact and Lindelöf but not $k_1$, and none has an example. `lift-hull` has these three
-properties in ZFC. It is also neither σ-compact nor Rothberger. Its values for `closed-retracts` and `k-lindelof` are
-unknown. In a simulation, recording any choice of these two values realised 7 candidates, and recording only the
-σ-compact and Rothberger values realised none. So this space settles little of the group.
+Among 360 candidates, 10 have examples in ZFC, another 20 under CH and 330 still have no example.
+All three new spaces are hyperconnected $T_1$ spaces. In each, the origin is nonisolated but becomes
+isolated on every compact subspace containing it.
 
-- A σ-compact or Rothberger example has to be a different space. In `lift-hull` the hull of a
-  first-kind generator is closed and maps onto the Cantor space, so changing the maximal family does not help.
-- `countable-branch-space` is countable and core-compact. Its $k_1$ value is unknown, and may
-  depend on the choice of branches. A sequence of points at one height, with odd last coordinates, meets each branch in a finite set, so
-  it converges to every point above that height.
-- The proof that strategically k-Menger $k_1$-spaces are σ-compact does not directly give hemicompactness. With compact
-  sets $K_\alpha$ in place of the points $x_\alpha$, a compact set still contains only finitely many $K_\alpha$, but the $k_1$ property
-  no longer gives closed unions. The 150 candidates that are $k_1$ and strategically k-Menger but not k-Rothberger remain open.
+- In ZFC, the [rational height lines](../../content/spaces/rational-height-lines/index.md)
+  have cardinality continuum and only countable compact sets. The second player can win the Rothberger
+  game, yet some $k$-cover has no countable $k$-subcover.
+- Under CH, [split branches](../../content/spaces/split-rationals/index.md) give this failure of the
+  $k$-Lindelöf property even on a countable space. By preserving countably many tests at each stage
+  one obtains [another topology on the rationals](../../content/spaces/serving-rationals/index.md)
+  in which single choices suffice for every sequence of $k$-covers.
+
+The earlier [countable branch space](../../content/spaces/countable-branch-space/index.md)
+is Fréchet–Urysohn for every admissible choice of branches, hence $k_1$.
+The space `lift-hull` is core-compact and Lindelöf, fails $k_1$ and is neither σ-compact nor
+Rothberger. Its values for `closed-retracts` and `k-lindelof` are unknown.
+
+## Compact covers on $k_1$-spaces, 26 December 2026
+
+At `ea9e684ce` there were 150 candidates with the $k_1$ property and a
+winning strategy for finite choices from $k$-covers but no single selections.
+The [Hausdorff theorem](../../content/theorems/k1-t2-strategic-k-menger-strategic-k-rothberger.md)
+excludes the six Hausdorff cases. All 144 others have ZFC witnesses.
+The test `test_single_choices_on_strategically_k_menger_k1_spaces`
+checks this against the study, including the absence of Hausdorff cases.
+
+The [fan of Bernstein cells](../../content/spaces/bernstein-cell-fan/index.md)
+uses a copy of a compact cell in each position of a growing finite row, with
+columns distinguished by leaves. Its compact sets are closed. The
+separation by finite and single choices is related to Deklan Webster's
+cofinite-row solutions of TBE-OP-11274 and TBE-OP-11277 and to the
+[cell fan](../../content/spaces/cell-fan/index.md). The
+[compactification with ranked labels](../../content/spaces/ranked-block-compactification/index.md)
+lets the compact Hausdorff tests fail while retaining scatteredness.
+The argument for failure of semiregularity works for the original
+[compactification with injective labels](../../content/spaces/compact-injective-mad/semiregular.md)
+as well.
+
+With finite sums these examples supply 482 further ZFC profiles,
+including 203 previously witnessed only under diamond. There are also
+26 additional CH witnesses and 168 additional diamond witnesses.
+Of the new conditional witnesses, 105 match exclusions under the Miller
+principles. The number of profiles with neither a witness nor a
+conditional exclusion falls from 2,351 to 1,977. The 3,208 profiles
+still open in ZFC include 674 with a conditional witness alone and
+557 with a conditional exclusion alone.
 
 ## Pruning, 22 December 2026
 
@@ -208,9 +238,9 @@ every selection property and the joint study of the two kinds of game. The proje
 | the four $k$-cover properties, coherent (point games) | 22 | 5,576 | 2,912 | 2,664 |
 | the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
 
-If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain. This
-is no longer possible in ZFC, since CH or ◇ realises 1,446 of the undecided candidates. At least 5,265 candidates
-(3,819 + 1,446) stay whatever theorems of ZFC are found.
+For the original list of obligations at that point, excluding every combination would have left 4,185
+candidates. Already 5,265 candidates had witnesses in ZFC or under CH or ◇, so this was impossible assuming
+the consistency of ZFC.
 
 ## Order of work
 
@@ -229,4 +259,4 @@ uv run tools/study_update.py --spec notes/compactness-selection-games-study/stud
   --output-dir work/study-update/csg --limit 40000 --search-steps 1 --seconds 120
 ```
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -1,7 +1,7 @@
 ---
 name: Well-filtered
 aliases: []
-role: secondary
+role: main
 lean: TopologyByExample.WellFilteredSpace X
 lean_invariant: TopologyByExample.Homeomorph.wellFilteredSpace_iff
 forms:

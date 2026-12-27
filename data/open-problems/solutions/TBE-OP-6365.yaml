@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6365
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TorsionAction.op6365
+points: 120
+notes: >-
+  Give the projective line over the algebraic closure of the field with three elements a
+  connected Hausdorff topology whose full homeomorphism group is the doubly transitive
+  projective group. Every transformation is periodic because its matrix has coefficients in a
+  finite subalgebra. Every transformation fixes a point by algebraic closure. A compact
+  convergent sequence with its limit detects the identity in a single compact-open
+  neighbourhood, making the group discrete.

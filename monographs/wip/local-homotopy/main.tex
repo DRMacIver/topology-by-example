@@ -1,0 +1,84 @@
+\documentclass[10pt,oneside,openany]{memoir}
+\input{generated/meta}
+\input{../../preamble}
+% Expand the rows directly inside tabular, before the following booktabs rule.
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\fail}[1]{\hyperlink{g:#1}{X_{#1}}}
+\newcommand{\smallhead}[1]{\textsf{\small\bfseries\color{linknavy}#1}}
+\newcommand{\orderpair}[2]{%
+  \foreach \x in {0,1} \foreach \y in {0,1}
+    \draw[thick,boxrule] (\x,#1) -- (\y,#2);}
+\newcommand{\orderlevel}[2]{%
+  \foreach \x in {0,1} \fill[#2] (\x,#1) circle (3.5pt);}
+
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.6cm}
+{\large\sffamily\color{accentteal} Topology by Example \quad / \quad Work in Progress\par}
+\vspace{1.8cm}
+{\Huge\bfseries \MonographTitle\par}
+\vspace{.65cm}
+{\Large\itshape \MonographSubtitle\par}
+\vspace{2.3cm}
+
+\begin{tikzpicture}[x=2.9cm,y=1.9cm]
+  \begin{scope}
+    \orderpair{0}{1}
+    \orderlevel{0}{amber}
+    \orderlevel{1}{linknavy}
+    \node[text=accentteal] at (.5,-.48) {\sffamily Four-point circle};
+  \end{scope}
+  \begin{scope}[xshift=6.7cm]
+    \orderpair{0}{1}
+    \orderpair{1}{2}
+    \orderlevel{0}{amber}
+    \orderlevel{1}{accentteal}
+    \orderlevel{2}{linknavy}
+    \node[text=accentteal] at (.5,-.48) {\sffamily Six-point two-sphere};
+  \end{scope}
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large Twenty properties of arbitrary topological spaces\par}
+\vspace{.3cm}
+{\sffamily\color{accentteal} \TotalProfiles\ combinations realised in ZFC\par}
+\vfill
+Version \MonographVersion\quad\textbullet\quad\MonographDate
+\end{center}
+\end{titlingpage}
+\hypersetup{pageanchor=true}
+
+\settocdepth{section}
+\tableofcontents*
+\vfill
+\begingroup\small
+\noindent This unnumbered draft was written by Codex (OpenAI's AI model)
+under the direction of David R.\ MacIver. The project uses Lean~4 to check
+the mathematical claims underlying the constructions and implications.
+The tables are computed separately from these claims. The prose and
+the code have not been reviewed line by line by a human.
+
+\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+Prose licensed under CC BY 4.0. Code licensed under Apache 2.0.
+Material derived from $\pi$-Base is credited under CC BY 4.0.
+\par\endgroup
+
+\mainmatter
+\input{chapters/questions}
+\input{chapters/retracts}
+\input{chapters/examples}
+\appendix
+\input{chapters/atlas}
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+\end{document}

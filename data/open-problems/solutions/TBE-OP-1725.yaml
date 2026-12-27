@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1725
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JakovlevSpaces.op1725_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a Jakovlev space with continuum many points: a
+  regular T₁ space with a partition into layers in which each point has a compact countable
+  open neighbourhood whose other points lie in earlier layers, and each infinite subset of a
+  layer has an accumulation point. It is built by a recursion of length ω₁. This is known,
+  and it is recorded in the survey of Juhász and Weiss in Open Problems in Topology II.
+points: 30

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3144
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpTag.op3144
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions Answers Gen.
+  Topology 41 (2023), Problem 67, p. 117. In the closure of any discrete
+  set, pull its Gδ-diagonal back along the map x ↦ (x,y) for each y.
+  All singletons there are Gδ. The compact-domain theorem for Problem
+  64 (TBE-OP-1081) now gives countable pseudocharacter of Cp(X).

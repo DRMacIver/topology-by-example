@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2413
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LeastExtension.op2413
+notes: >-
+  The integers act by translations on the integers with the 2-adic topology. The 2-adic
+  integers are the least equivariant compactification, since every closed invariant set in a
+  compactification meets the integers, but the space is not locally compact.
+points: 60

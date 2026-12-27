@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3005
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscreteNotT.not_op3005_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  No, under CH. Under the Continuum Hypothesis there is a free ultrafilter on the natural
+  numbers such that, for every member and every k, infinitely many blocks of some fixed
+  size contain at least k points of the member, and such that every injective function to
+  the real line maps some member onto a discrete set. So the ultrafilter is discrete, but
+  it is not a T-point. The question is recorded by T. Banakh and I. Protasov
+  (Set-theoretical problems in asymptology), who credit O. Petrenko and I. Protasov
+  (Balleans and G-spaces, 2012); whether a positive answer is consistent is not treated
+  here.
+points: 30

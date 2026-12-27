@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4120
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableMonotoneD.op4120
+notes: >-
+  There is a counterexample in ZFC, by cases. If the Continuum Hypothesis holds, there is a
+  Lindelöf space of size continuum that is not a D-space (after Tsaban, arXiv:2609.08039),
+  and it is monotonically dually countable. If CH fails, a countable space built from an
+  almost disjoint family of size 𝔠, with a point at infinity whose neighbourhoods omit
+  finitely many members of the family, is not a countably monotonically D-space, although
+  countable spaces are monotonically dually countable.
+points: 60

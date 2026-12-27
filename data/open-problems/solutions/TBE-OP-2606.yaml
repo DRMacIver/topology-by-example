@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2606
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchSums.op2606_of_souslinTree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+notes: >-
+  Yes, if there is a Souslin tree, which is consistent with ZFC: the sum of two copies of
+  the branch space of a normal binary Souslin tree is a Hausdorff space with a base of
+  clopen sets that satisfies S₁(𝒟_open, 𝒟_open) but not S₁(𝒟_Ω, 𝒟_Ω). The first holds
+  because a dense and upwards closed set of nodes contains a whole countable level. For
+  the second, consider finite unions of cones in which no node used in the first copy is
+  comparable with a node used in the second copy. The question of M. Scheepers asks for
+  the consistency of such a space. This answers the printed question, which asks only for
+  consistency.
+points: 30

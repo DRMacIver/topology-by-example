@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1431
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MovingOffBaire.op1431
+notes: >-
+  There is a zero-dimensional Hausdorff space with the Moving-Off Property whose space of
+  continuous functions with the compact-open topology is not a Baire space, since the first
+  player wins the Banach-Mazur game. The space consists of fans whose rays are one-point
+  compactifications of a discrete set of size aleph_1. This refutes a conjecture of
+  Gruenhage and Ma.
+points: 60

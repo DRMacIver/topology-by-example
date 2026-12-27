@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11327
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiagonalPoint.op11327
+notes: >-
+  Refine the topology of the line by removing arbitrary countable sets from the
+  neighbourhoods and by isolating the points of a Bernstein-type set of cardinality
+  continuum, and add one point whose neighbourhoods are given by a diagonal filter that
+  forces a large weight. Compact sets are finite. The space is k-Lindelöf, and its diagonal
+  is a G_δ set.
+points: 10

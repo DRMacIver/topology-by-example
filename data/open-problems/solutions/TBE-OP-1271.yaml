@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1271
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PosetsInReals.op1271_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Yes, under the Continuum Hypothesis: every partially ordered set with 𝔠⁺ elements is
+  realized by different sets of reals, ordered by embeddability. The proof uses coherent
+  countable-to-one functions on ω₂ and sets of reals that are generic for all partial
+  continuous functions. That a positive answer is consistent, even for partial orders of
+  size 2^𝔠, was announced by A. McCluskey and D. Shakhmatov, as reported by R. W. Knight
+  and A. McCluskey (Topology Appl. 156 (2009), 1943–1945). This does not settle whether
+  ZFC proves the statement.
+points: 30

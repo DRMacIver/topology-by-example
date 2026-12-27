@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11632
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphCurve.op11632
+notes: >-
+  The space is the sum of a circle and a Menger-type curve, the limit of explicit finite
+  graphs. The strong local homogeneity of the curve is shown by a back-and-forth argument
+  between matched partitions, and the sum is countable dense homogeneous. It is not
+  homogeneous, since the circle has a countable dispersion set and the curve has none. For
+  the Menger curve these properties go back to Anderson.
+points: 240

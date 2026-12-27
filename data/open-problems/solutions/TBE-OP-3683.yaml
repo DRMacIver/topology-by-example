@@ -1,0 +1,40 @@
+problem_id: TBE-OP-3683
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoSidedGapSolution.op3683
+forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+notes: >-
+  Yes, if the tower number 𝔱 is ℵ₁, which is consistent with ZFC. Whether ZFC alone gives
+  such a space is not settled by this award.
+
+  The space consists of the natural numbers, all isolated, and two copies of ω₁. It is built
+  from sets A_α and B_α of natural numbers for α < ω₁. These are disjoint for each α, and
+  both families increase modulo finite sets. They form a Hausdorff gap: no single set
+  contains every A_α up to finitely many points and meets every B_α in a finite set. A
+  neighbourhood of the point α on the first side contains the points of that side in some
+  interval (β, α] and all but finitely many elements of A_α \ A_β. The second side uses B in
+  the same way. The space is zero-dimensional, T₁, separable and first countable.
+
+  It is not normal. The two sides are disjoint closed sets, and disjoint open sets around
+  them would give a set of natural numbers separating the gap.
+
+  For countable compactness, take a tower of length ω₁, which exists as 𝔱 = ℵ₁. The gap can
+  be chosen with A_0 and B_0 empty and with A_α ∪ B_α equal to the complement of the tower
+  set with index α + 1 for each α > 0. No infinite set is almost contained in every tower
+  set. So every infinite set of natural numbers has infinitely many points in some A_α or
+  B_α, and these lie in a compact part of the space.
+
+  The Stone–Čech remainder is nonempty because the space is not compact. Every neighbourhood
+  of a remainder point contains a tail of one of the two sides. Two tails of the same side
+  meet. Open sets containing tails of opposite sides also meet, again because of the gap.
+  Two remainder points would have disjoint neighbourhoods, so there is only one.
+
+  The topology is that of Bardyla, Nyikos and Zdomskyy (2025, preprint Lemma 6.1), who
+  follow Nyikos and Vaughan (1983, doi:10.1090/S0002-9947-1983-0709563-4). Within this
+  family of spaces the hypothesis 𝔱 = ℵ₁ is also necessary.

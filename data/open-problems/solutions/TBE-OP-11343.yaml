@@ -1,0 +1,28 @@
+problem_id: TBE-OP-11343
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.rothberger
+points: 10
+notes: >-
+  Yes. Let L be Moore's L-space, an uncountable regular hereditarily Lindelöf space
+  constructed in ZFC. Take three copies of L, two outer sheets and a middle sheet. A basic
+  neighbourhood of a point over y consists of the points over an open set U containing y on
+  its own sheet, together with the points over U other than y on the middle sheet.
+
+  Points are Gδ in L, because L is T₁ and perfectly normal, and it follows that points are
+  Gδ in the new space. Moore's space is Rothberger, because its points have only countably
+  many different restrictions to any countable set of coordinates. The new space is a union
+  of three continuous images of L, so it is Rothberger too.
+
+  It is not subparacompact. Each outer sheet together with the middle sheet is open, and
+  these two sets cover the space. Take any open refinement of this cover. Since L is
+  Lindelöf, for all but countably many y some member contains both the middle point over y
+  and the point over y on the first outer sheet. The same holds for the second outer sheet.
+  The two members are different, since no member meets both outer sheets. Given a sequence
+  of refinements, there is still a y outside all the countable exceptional sets, because L
+  is uncountable. The middle point over this y lies in at least two members of every
+  refinement.

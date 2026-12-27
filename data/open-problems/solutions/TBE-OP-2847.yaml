@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2847
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DugundjiCosets.op2847
+notes: >-
+  Let a compact group H act by right translations on a compact set K with a Dugundji orbit
+  space; then K is a Dugundji compactum. Continuous functions on K separate the orbits of
+  closed normal subgroups of H and give open metric coordinates over the orbit space.
+  Liftings from zero-dimensional compacta are extended one coordinate at a time by Zorn's
+  lemma and Michael's selection theorem for zero-dimensional spaces. The Peter-Weyl theorem
+  is not used.
+points: 60

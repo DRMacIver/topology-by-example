@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4672
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidCarpet.op4672
+notes: >-
+  Yes. This is Houston Problem 17 (Cook). X is a square without the interiors of small
+  disjoint diamonds which come close to every point of X, a Sierpiński carpet. A homotopy
+  of the identity of X cannot move any point, because there are arbitrarily small holes
+  near it. Y is the product of the space of 1-Lipschitz paths [0,1] → X with [0,1], and
+  f(c,t) = c(t). The map f is open since any two points of X are joined by a path of
+  length at most a constant times their distance, and it is not stable since t can be
+  moved. The Houston Problem Book records a negative answer by T. Maćkowiak and E. D.
+  Tymchatyn (1981) to Problem 18, whether every open map of a continuum onto the
+  Sierpiński curve or the Menger curve is strongly homotopically stable. An example onto
+  the Sierpiński curve would also answer Problem 17.
+points: 20

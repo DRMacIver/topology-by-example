@@ -28,3 +28,8 @@ All three answers are negative, even for T₁ spaces. The
 single choice condition](../spaces/ultrafilter-levels/results/separation.md).
 A Markov strategy is a winning strategy with a restriction on memory,
 and a winning strategy gives selections for any given sequence of covers.
+
+There are also [Hausdorff](../families/level-refinements/values/t2.md) examples.
+For splitting heights, a [level refinement of $\beta\mathbb N$](../families/level-refinements/index.md)
+is [Markov $k$-Menger](../families/level-refinements/values/markov-k-menger.md)
+but [not $k$-Rothberger](../families/level-refinements/values/not-k-rothberger.md).

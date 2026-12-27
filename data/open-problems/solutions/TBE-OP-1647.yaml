@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1647
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCurve.op1647
+notes: >-
+  No, already for k = 0 and dim X = 1. There is an open map f from a one-dimensional
+  compact metrizable space X onto the square Y with zero-dimensional fibres. The question
+  asks for a map g from Y to a space Z of covering dimension at most 1 such that g ∘ f has
+  zero-dimensional fibres. Every such g has a fibre containing a nondegenerate continuum
+  C. Since f is open, the preimage of C under f is not totally disconnected, so the
+  corresponding fibre of g ∘ f is not zero-dimensional.
+points: 60

@@ -5,8 +5,6 @@ literature_search: "We have not found a complete published profile of all separa
 status: open
 properties: [injectively-path-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-injectively-path-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, weakly-locally-compact]
 cells:
-  - {space: countable-branch-space, property: frechet-urysohn}
-  - {space: countable-branch-space, property: sequential}
   - {space: he-dcpo, property: injectively-path-connected}
   - {space: he-dcpo, property: countable-tightness}
   - {space: he-dcpo, property: frechet-urysohn}
@@ -62,4 +60,4 @@ cells:
 ---
 ## Statement
 
-Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo and the countable branch space?
+Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space and Chen's dcpo?

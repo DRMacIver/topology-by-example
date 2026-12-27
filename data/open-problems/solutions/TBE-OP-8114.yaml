@@ -1,13 +1,42 @@
 problem_id: TBE-OP-8114
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op8114
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. Both factors have a clopen basis. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op8114
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. Both factors have a clopen basis. Consistency of nonexistence remains open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op8114_iff_op7156
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      A regular Lindelöf space is normal, so a zero-dimensional space that is not normal is
+      not Lindelöf.
+
+      Conversely, such a space has an uncountable zero-dimensional subspace X in which every
+      point x has a countable clopen neighbourhood D(x). Send y to the function on X that is
+      1 at x exactly when y ∈ D(x), and add the zero function to the image. Every
+      neighbourhood of zero misses only countably many points of the image, so the resulting
+      space Y is Lindelöf and zero is not a Gδ point of Y. Y is also zero-dimensional,
+      Hausdorff and hereditarily separable.
+
+      Multiply Y by a convergent sequence with its limit, and delete the point (zero,
+      limit). The result is still zero-dimensional and hereditarily separable. It is not
+      normal, because the two edges left by the deleted point are disjoint closed sets that
+      cannot be separated.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1837
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevOmegaOne.op1837
+notes: >-
+  No. The domain is a sequence of copies of ω₁ converging to a point ∞, a collectionwise
+  normal Hausdorff space. At the point x of the n-th copy the value is the closed convex
+  hull in ℓ¹ of 0 and the vectors e + δ_y/(n+1) with y ≥ x, where e is a further unit
+  vector. A continuous selection gives, on each copy, a common point of the values there,
+  and every such point has e-coordinate zero; so no continuous selection takes the value e
+  at ∞. The value at ∞ is {e}, the only value that omits 0, and it is compact.
+points: 60

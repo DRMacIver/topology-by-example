@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3914
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AlephZeroSpaces.op3914
+notes: >-
+  No. Two countable spaces with one nonisolated point are built from the tree of finite
+  sequences of zeros and ones, where a set of nodes is thin if its chains have a bounded
+  number of elements. They are u-equivalent by a uniform homeomorphism made from Lagrange
+  interpolation and a Lipschitz retraction onto sparse vectors. In one space every compact
+  set is finite; in the other one every branch of the tree converges, and there is no
+  countable k-network. So the first space is an ℵ₀-space and the second is not. The
+  uniform homeomorphism is defined between the full powers ℝ^X and ℝ^Y and carries C_p(X)
+  onto C_p(Y), so the spaces are also at-equivalent.
+points: 60

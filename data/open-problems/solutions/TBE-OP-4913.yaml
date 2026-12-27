@@ -1,12 +1,33 @@
 problem_id: TBE-OP-4913
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4913"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `one-point-todorcevic-strong-s`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4913"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `one-point-todorcevic-strong-s`)."
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.op4913
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
+    notes: >-
+      A countable support iteration over the constructible universe alternates Mathias
+      forcing with forcings for P-ideals on stationary domains and for names of spaces, and
+      is followed by forcing with a coherent Souslin tree. The two steps use the promise
+      method of Eisworth, Nyikos and Shelah and the selection argument of Dow and Tall in
+      Hereditarily normal manifolds, §§3–4. An Erdős–Rado bound on compact traces removes
+      the need for square at singular cardinals. In this model every countably tight
+      completely normal compact Hausdorff space is hereditarily paracompact. Dow and Tall
+      (Normality versus paracompactness in locally compact spaces) obtained the same
+      conclusion from a supercompact cardinal. No large cardinal is used here.
+    points: 330

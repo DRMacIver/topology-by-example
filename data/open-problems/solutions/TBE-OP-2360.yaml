@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2360
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoSheets.op2360
+notes: >-
+  Take two sheets over the binary tree with its branches, exchanged by the group of order
+  two. Along each branch the sheets are crossed according to a sequence of signs, chosen by
+  diagonalisation against the countable families of two-valued functions on the tree. The
+  orbit space has a coarser compact metrizable topology, but the space itself has no
+  continuous injection into a second-countable Hausdorff space.
+points: 60

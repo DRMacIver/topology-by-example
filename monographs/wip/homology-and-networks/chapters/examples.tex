@@ -1,0 +1,116 @@
+\chapter{Twenty-five examples}\label{examples}
+
+\section{The algebraic list}\label{alglist}
+
+The last column gives \emph{all} the false conditions among the
+twenty. The index gives one condition the space was chosen to
+falsify. Its subscript, when present, distinguishes different ways
+of doing so. We use the individual space results of the catalogue
+\cite{catalogue}. In the printed names below, $B_3$ and $D$ in
+$F_2$ are the two factors of the
+\href{https://topologybyexample.com/families/perfect-prisms.html\#m-perfect-prism-three-degree-arc}{prism construction}.
+The complex $A_3$ is \spacepage{five-sheet-presentation}{Lucas Wiman's construction}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{False}\\
+\midrule
+\inputrows generated/algebra-examples.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Compare \spacepage{antipodal-sequences}{$B_1$} and
+\spacepage{antipodal-sign-triples}{$B_2$}. The former identifies
+each nonzero real sequence with its negative. It has a contractible
+double cover and fundamental group of order two. Asphericity holds,
+so finite generation of total homology is out of the question.
+Passing instead to antipodal pairs of nonzero sign triples gives
+a finite space with finitely generated total homology. This time
+asphericity fails.
+
+\clearpage
+\section{The countability list}\label{netlist}
+
+Write $c(X)$ for the closed extension. Adjoin a point $p$ and
+take as nonempty opens the sets $\{p\}\cup U$ for $U$ open in $X$,
+including $U=\varnothing$. In particular $\{\{p\}\}$ is a $\pi$-base.
+The space contracts to $p$ by sending every point there at all
+positive times.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{False}\\
+\midrule
+\inputrows generated/networks-examples.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Here $\mathcal T$ is the interval with its right endpoint doubled
+(the telophase space). Write $\R_{\mathrm{cc}}$ for the reals with
+the cocountable topology and $\R_{\mathrm{Scott}}$ for the reals
+with the Scott topology. The space $\omega_1^\uparrow$ is the one
+in entry $R$. The space $V$ has two incomparable minimal points
+below every member of a countably infinite antichain, with the
+upper-set topology.
+
+Compare $J$ with $Q$. The
+\spacepage{countable-star}{countable star} is a wedge of countably
+many intervals, open sets being tested separately on each spoke.
+At the common origin take $A_n$ to consist of spoke $n$ with
+the origin removed. Each $A_n$ accumulates at the origin. Finite
+selections can all be missed by taking a sufficiently short initial
+interval separately on each spoke. The star fails $Q$ alone,
+whereas the group construction retains $Q$ at the cost of both
+$\pi$-base conditions.
+
+\clearpage
+\section{Why the lists suffice}
+
+Each condition holds in a finite disjoint sum if and only if
+it holds in each summand. Homotopy groups are computed in the
+summand of the basepoint, and homology is the direct sum of the
+homologies. The components are those of the summands.
+
+For the local countability properties restrict to the summand of the
+given point, which is open. Local $\pi$-bases from the whole space
+can be restricted by retaining the members contained in that summand.
+For the global families take unions in one direction and restrict in
+the other. In the case of $k$-networks a compact set meets each
+summand in a compact subset since the summands are also closed.
+For spread, extent and the chain condition, an uncountable obstruction
+in the sum gives one on some summand, and conversely. For $S$ and
+$T$, split each subspace into its intersections with the summands.
+
+\begin{proof}[Proof of \cref{main}]
+Take a word passing all the implications. For each letter required
+to be false, change as many zeros as possible to ones, keeping
+that letter false and obeying all the implications. Here maximality
+is by inclusion, so any choice to which no further ones can be
+added will do.
+
+For example, suppose $A$ is false. If $C$ is also false, we may
+keep every other letter true, giving $A_1$. If $C$ is true then
+$B$ must be false. We can give up $E$ and keep everything else,
+giving $A_3$. To retain $E$, we must lose both $F$ and $H$,
+giving $A_2$. These are exactly the three maximal choices.
+
+For each letter the same finite check can be made on the lists in
+\cref{atlas}. Keep only the words having a zero at that letter
+and discard any whose set of zeros strictly contains that of another
+such word. This gives precisely the failures displayed
+in \cref{alglist,netlist}, with duplicates removed. For instance
+$A_2$ and $A_3$ are also maximal choices for losing $B$.
+
+Take a disjoint sum of the examples chosen in this way. Every
+required positive survives in every summand. Each required negative
+occurs in at least one summand. For the word with no zeros take
+a one-point space. This proves realisability in all cases.
+\end{proof}

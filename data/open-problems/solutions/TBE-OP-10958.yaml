@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10958
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompletelyNormalCoreCompact.op10958
+notes: >-
+  No such space exists: every completely normal core-compact space is locally compact. T₁
+  is not assumed. The sobrification is locally compact, and in its specialization order
+  the points below a given point form a chain. Take compact neighbourhoods C₀ and C₁ of a
+  point with C₀ in the interior of C₁. Of the minimal points of C₁ that lie below minimal
+  points of C₀, only finitely many are outside the original space. Replace these by
+  smaller points of the space that lie in a given open set containing C₁. The points of
+  the space above the points obtained in this way form a compact neighbourhood in the
+  space itself.
+points: 10

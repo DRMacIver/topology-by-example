@@ -24,3 +24,9 @@ The extension preserves and reflects
 [core-compactness](../theorems/cofinite-point-core-compact.md),
 [local compactness](../theorems/cofinite-point-locally-compact.md)
 and the [Baire property](../theorems/cofinite-point-baire.md).
+
+The extension is always
+[strategically Rothberger](../theorems/cofinite-point-strategically-rothberger.md),
+and it is a [$k_3$-space](../theorems/cofinite-point-k3-space.md) exactly when
+$X$ is. If $X$ is Hausdorff, the extension has
+[dimension at most one](../theorems/cofinite-point-dim-at-most-one.md).

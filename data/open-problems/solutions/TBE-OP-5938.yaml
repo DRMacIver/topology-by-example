@@ -1,18 +1,63 @@
 problem_id: TBE-OP-5938
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5938"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5938"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5938_of_cohen_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
+    points: 60
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space has countable tightness if every point in the closure of a set A is in the
+      closure of a countable subset of A. It is completely normal if every subspace is
+      normal, and hereditarily separable if every subspace is separable.
+
+      The space is made of two zero-dimensional compacta joined at a point. The first, X, is
+      Deklan Webster's compactum for TBE-OP-5935, a space of branches of a binary tree. It
+      is completely normal and hereditarily separable, has size at most 𝔠, and is not
+      sequentially compact.
+
+      The second, Y, starts from a compact interval of a Suslin line, a nonseparable linear
+      order in which every disjoint family of open intervals is countable. Splitting ℵ₁ of
+      its points in two gives a zero-dimensional compact space K that is still not separable
+      and has a base of size ℵ₁. By a theorem of Parovičenko, there is a compact Hausdorff
+      space Y = ℕ ∪ K in which ℕ is discrete, open and dense. This Y is also
+      zero-dimensional.
+
+      As in TBE-OP-5937, both exist after adding ℵ₂ Cohen reals to the constructible
+      universe. The Cohen reals give X, and a Souslin tree of the constructible universe
+      survives and gives the Suslin line.
+
+      Y is separable because ℕ is dense in it, but it contains the nonseparable space K.
+      Every subspace of K is Lindelöf, so the same is true of Y. A compact Hausdorff space
+      with this property is completely normal and first countable. So Y has countable
+      tightness, has size at most 𝔠, and contains a nontrivial convergent sequence.
+
+      The wedge contains X and Y as closed subspaces. It is therefore not sequentially
+      compact, because X is not, and not hereditarily separable, because Y is not. It also
+      contains the convergent sequence from Y. The size bound, separability,
+      zero-dimensionality, countable tightness and complete normality hold in both summands
+      and pass to the wedge.

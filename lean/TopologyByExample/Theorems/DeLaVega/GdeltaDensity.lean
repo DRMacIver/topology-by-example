@@ -60,7 +60,7 @@ end Zero
 
 section Recursion
 
-variable {X : Type} [TopologicalSpace X] [Nonempty X]
+variable {X : Type u} [TopologicalSpace X] [Nonempty X]
 
 open Classical in
 /-- One step of the recursion: a point together with a closed `G_δ` set containing it, inside `F`
@@ -79,7 +79,7 @@ theorem nextPair_spec {F S : Set X} (h : ∃ p : X × Set X, p.1 ∈ p.2 ∧ p.2
   exact h.choose_spec
 
 /-- The recursively chosen pairs `(x α, H α)`, `α < ω₁`. -/
-def freePairs (X : Type) [TopologicalSpace X] [Nonempty X] : OmegaOne → X × Set X :=
+def freePairs (X : Type u) [TopologicalSpace X] [Nonempty X] : OmegaOne → X × Set X :=
   wellFounded_lt.fix fun a rec ↦
     nextPair (⋂ b : Iio a, (rec b.val b.prop).2) (range fun b : Iio a ↦ (rec b.val b.prop).1)
 

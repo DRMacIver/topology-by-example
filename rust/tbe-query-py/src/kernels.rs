@@ -1247,6 +1247,17 @@ impl PyProjector {
         }
     }
 
+    /// Indices of inconsistent rows per context, or None to fall back to individual solves.
+    fn inconsistent_rows(
+        &self,
+        py: Python<'_>,
+        rows: Vec<Vec<i32>>,
+        contexts: Vec<Vec<i32>>,
+        budget: u64,
+    ) -> Option<Vec<Vec<usize>>> {
+        py.detach(|| self.inner.inconsistent_rows(&rows, &contexts, budget))
+    }
+
     /// Run multiple ``(coords, units, limit, budget)`` projections in parallel across threads.
     fn project_many<'py>(
         &self,

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11644
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlowUp.op11644
+notes: >-
+  Let M be a closed manifold with the integral homology of a sphere whose fundamental group
+  is the binary icosahedral group, built around an acyclic complex with this group. The
+  space is the connected sum of M with a complex projective space of even complex dimension.
+  It is homogeneous, its first homology vanishes, and it is not simply connected because M
+  is not. A homeomorphism acts by signs on the rational homology groups, which have
+  dimension at most one, so its Lefschetz number is odd and it has a fixed point.
+points: 120

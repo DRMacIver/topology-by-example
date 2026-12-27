@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4692
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Coincidences.op4692
+notes: >-
+  Yes. Let f be a weakly arc-preserving map onto a dendroid Y and let g be another map to
+  Y. If f and g had no coincidence, one could follow arcs along which g(x) lies in the
+  direction of an end point of Y from f(x), and pass to another branch where the direction
+  changes; a maximal branch point obtained in this way gives a contradiction. For the
+  identity map f this is Borsuk's theorem (1954) that dendroids have the fixed point
+  property. The question is due to J. J. Charatonik and W. J. Charatonik.
+points: 20

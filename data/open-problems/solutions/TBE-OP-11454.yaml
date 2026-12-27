@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11454
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ChainsTop.op11454
+notes: >-
+  Uncountably many chains of type omega with a common top element, with the Scott topology.
+  Singletons form a sigma-locally finite network; only countably many members of a
+  sigma-locally finite k-network are infinite on a chain, and a diagonal neighbourhood
+  defeats them.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3612
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MengerPartition.op3612
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  No, under the Continuum Hypothesis. Under the Continuum Hypothesis there is a partition
+  of the real line into two dense sets whose traces on [0,1] are Menger, built by a
+  recursion of length ω₁. The sum of the two traces is a zero-dimensional Menger space
+  whose topology refines that of the unit interval, which refutes the statement under this
+  hypothesis. Whether the statement can be refuted in ZFC alone is not decided here.
+points: 30

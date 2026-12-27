@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1472
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RestrictionSpread.op1472
+notes: >-
+  The space X is a union of ω₂ copies of the plane in a product of planes. It is built from
+  a colouring of the pairs of ordinals below ω₂ in the manner of Shelah, such that the
+  hereditary Lindelöf degree of C_p(X) is at most ℵ₁. The subspace Y consists of three
+  points on each copy, the images of the vertices of a triangle. Functions on Y can be
+  prescribed near the vertices of one triangle, which gives ℵ₂ functions that form a
+  discrete set in C_p(Y), while the space of restrictions of functions on X has spread at
+  most ℵ₁. The question is due to A. V. Arhangel'skii.
+points: 60

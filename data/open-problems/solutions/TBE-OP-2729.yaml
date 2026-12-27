@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2729
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpUnitInterval.op2729
+notes: >-
+  Let D be a discrete space of the cardinality of the continuum. Then C_p(D,[0,1]) is a
+  compact cube, while C_p(D) contains the corresponding power of the natural numbers as a
+  closed subspace, and this power is not metacompact. The question is due to V. V. Tkachuk
+  (Open Problems in Topology II).
+points: 60

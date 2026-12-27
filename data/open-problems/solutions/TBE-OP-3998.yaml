@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3998
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneExterior.op3998
+notes: >-
+  Yes. The set X is the exterior of the open unit disc, and every continuous injection of
+  X into the plane is an embedding. The proof uses winding numbers, that is, lifts through
+  the exponential map, and Borsuk's argument for odd maps, in place of planar invariance
+  of domain and the Jordan curve theorem. The question is Problem 40 of the Houston
+  Problem Book, due to Lelek.
+points: 60

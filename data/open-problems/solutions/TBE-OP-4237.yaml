@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4237
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EfdClass.op4237
+notes: >-
+  Yes. The class efd-C consists of the ANR-compacta L for which finite dimension modulo L
+  implies finite covering dimension for compact metrizable spaces. It is closed under
+  joins: if K*L is an absolute extensor for X, then partial maps to K extend off closed
+  sets for which L is an absolute extensor, and an enlargement theorem together with the
+  countable sum theorem bounds the dimension of X. The suspension is the join with the
+  two-point space, so the class is closed under suspensions.
+points: 60

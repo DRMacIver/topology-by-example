@@ -1,6 +1,6 @@
 ---
 name: strategically k-Rothberger
-role: secondary
+role: main
 cross_ids:
   pi-base: P000157
 lean: TopologyByExample.CoverGames.Wins .compact .one .history X

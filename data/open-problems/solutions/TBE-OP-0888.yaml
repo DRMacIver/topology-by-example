@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0888
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LieGroups.op0888
+notes: >-
+  The universal covering group of SL₂(ℝ) is not a quotient of a locally compact minimal
+  group. The identity component of such a group would still map onto the covering group. By
+  the structure theory of connected locally compact groups, Levi's theorem and compactness,
+  the fourth power of the Weyl element has a lift that is killed by all continuous
+  representations in Banach algebras. This lift is central, and in a locally compact minimal
+  group it would generate a relatively compact subgroup, which is false for its image in the
+  covering group. The question is due to M. Megrelishvili and D. Dikranjan.
+points: 180

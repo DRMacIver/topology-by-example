@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4182
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalForms.op4182
+notes: >-
+  Every infinite group G is a union of countably many disjoint sets none of which is left
+  |G|-large. The partition is given by normal forms for an ordinal-valued ultrametric length
+  on the group, together with a colouring of the lengths that is unbounded below every
+  uncountable cardinal. The question comes from Protasov and Slobodianiuk.
+points: 60

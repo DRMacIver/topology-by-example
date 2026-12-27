@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10287
+resolution: equivalent
+equivalent_to: TBE-OP-8961
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.biconnectedCoreCompact_iff_locallyCompact_nonpseudocompact
+points: 10
+notes: >-
+  Equivalent to TBE-OP-8961, which remains open. Every biconnected space is well-filtered,
+  and a well-filtered core-compact space is locally compact. Every locally compact space is
+  core-compact. So the same spaces answer both questions.

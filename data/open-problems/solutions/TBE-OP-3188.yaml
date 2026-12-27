@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3188
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSelect.op3188
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 36, p. 101,
+  https://doi.org/10.82665/qagt.41.2_75. The basic open sets to be met
+  together use a countable set C of coordinates. If every interval
+  prescription on countably many points outside C extended, Lindelöfness
+  would give interpolation on the whole complement. After removing another
+  countable set, one can then interpolate unbounded positive integer data
+  on countable subsets. Lindelöfness would yield an uncountable uniformly
+  separated subset of the real line. Thus some countable prescription
+  fails. Realizing its growing finite parts while meeting the given opens
+  produces a closed discrete selection.

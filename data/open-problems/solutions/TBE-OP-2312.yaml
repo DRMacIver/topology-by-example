@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2312
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KappaFrechet.op2312
+notes: >-
+  The space X is the unit interval. In a product of metrizable spaces every point of the
+  closure of an open set is the limit of a sequence in the open set, and continuous open
+  surjections preserve this property. C_p([0,1]) does not have it, by Baire's theorem
+  applied to functions that are large on pairwise disjoint, more and more dense finite sets.
+  That C_p(X) fails this property for compact X that are not scattered is known
+  (Gabriyelyan, Grebík, Kąkol, Zdomskyy). The question is from V. V. Tkachuk's Cp-Theory
+  Problem Book.
+points: 60

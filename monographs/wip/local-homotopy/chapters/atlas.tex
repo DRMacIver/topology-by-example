@@ -1,0 +1,122 @@
+\chapter{Finding an example}
+\label{atlas}
+
+Read the properties in order, with 1 for yes and 0 for no. Find the
+first twelve digits in \cref{localtable} and the last eight in
+\cref{othertable}. If either part is absent, it violates an
+implication of \cref{questions}. Otherwise take the disjoint sum
+of the indicated spaces in \cref{localexamples,otherexamples}.
+The letters link back to those spaces. A dash contributes no summand.
+For two dashes use a one-point space.
+
+\section{How many summands are needed?}
+
+We use only the 22 examples of \cref{localexamples,otherexamples}
+and the one-point space. As far as our questions are concerned there
+is no gain in repeating a summand. List the subsets of the first
+twelve examples in increasing order of size, recording the union
+of their failures. Each union gives a string of twelve digits by
+putting a zero in exactly those places. Keep the first occurrence of
+each string. Repeat for the remaining ten examples and their eight
+digits. Every summand leaves the other part of the string unchanged,
+so these two shortest lists together give a shortest sum.
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+\smallhead{Summands} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+\inputrows generated/lengths.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection*{A combination requiring nine}
+
+Consider \texttt{0000\,0001\,1101\,0000\,0000}. Only $H,I,J,L$ are true.
+To lose $D$ while keeping these four, we need $X_D$. The other
+examples failing $D$ lose at least one of $H,I,J,L$. Likewise we
+must use $X_F$, $X_G$ and $X_K$ to lose $F,G,K$ respectively.
+These four suffice for the first twelve digits.
+
+The remaining eight digits require loss of $N,P,Q,R,T$. No example
+on the list loses two of these five. We need at least five further
+summands, and $X_N,X_P,X_Q,X_{S_R},X_T$ do the job. All nine together
+give precisely the prescribed combination.
+
+\clearpage
+\section{Local properties}
+\label{localtable}
+
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+$A$ Contractible basis & $B$ $LC$ & $C$ Simply connected basis & $D$ $LC^1$\\
+$E$ Contractible nbhd. & $F$ Simply connected nbhd. & $G$ Semilocal contractibility & $H$ Semilocal simple conn.\\
+$I$ Local connectedness & $J$ Local path connectedness & $K$ Local injective paths & $L$ Open path components\\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+\footnotesize $E$ and $F$ ask for one such neighbourhood at each point.
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ll@{\hspace{12mm}}ll@{}}
+\toprule
+\multicolumn{2}{c}{\smallhead{Without $LC^1$}}&
+\multicolumn{2}{c}{\smallhead{With $LC^1$}}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+\texttt{ABCD EFGH IJKL} & Summands & \texttt{ABCD EFGH IJKL} & Summands\\
+\midrule
+\inputrows generated/local.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\smallskip
+For example, \texttt{0001\,0001\,1101} asks for $LC^1$ with neither
+$LC$ nor a basis of simply connected opens. The first entry on the
+right gives $X_F\sqcup X_G\sqcup X_K$. In particular $K$ fails
+because the two-point Sierpi\'nski summand is present.
+
+\clearpage
+\section{The last eight properties}
+\label{othertable}
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+$M$ Compact & $N$ Locally compact & $O$ First countable & $P$ $T_0$\\
+$Q$ Separable & $R$ Paracompact & $S$ $\sigma$-compact & $T$ Sequential\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}
+\toprule
+\multicolumn{2}{c}{\smallhead{Nonsequential}}&
+\multicolumn{2}{c}{\smallhead{Sequential, failing $O$}}&
+\multicolumn{2}{c}{\smallhead{First countable}}\\
+\cmidrule(r){1-2}\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\texttt{MNOP QRST} & Summands & \texttt{MNOP QRST} & Summands &
+\texttt{MNOP QRST} & Summands\\
+\midrule
+\inputrows generated/other.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+To add the pattern \texttt{0111\,1001} to the preceding example,
+take one further summand $X_{S_R}$, the everywhere doubled line. This
+loses compactness, paracompactness and $\sigma$-compactness while
+retaining all the chosen local properties.

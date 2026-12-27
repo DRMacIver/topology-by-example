@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6270
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.op6270
+notes: >-
+  Use affine maps on the countable direct sum over the algebraic closure
+  of the field of three elements. Require a finite set of displacement
+  vectors on the basis and eventual fixation of the even basis directions
+  by the linear part. The group is uncountable, periodic and doubly transitive.
+  A coloring on shifts by even directions realizes the full group, since
+  intersections of closures always contain points moved by any prescribed
+  nonidentity element.
+  With no compact test sequence the orbit of the selected ultrafilter
+  is isolated pointwise by the markers, so every compact subset is finite.
+  Compact-open continuity of both group operations would turn the countably
+  infinite connected Hausdorff space into a topological group via translations.
+points: 120

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1189
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.cookWidelyConnectedCompleteMetricSpace
+points: 60
+notes: >-
+  Yes. Adapt the jump construction of Lipham, arXiv:1608.00292,
+  Theorem 4, to the suspension of the binary odometer. Deleting
+  countably many closed endpoint graphs gives a connected Polish
+  space. A nondense connected subset lies on a single leaf and is
+  zero-dimensional. A compatible complete metric suffices. TBE-OP-1662
+  was already identified with this question.

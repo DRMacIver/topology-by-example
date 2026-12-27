@@ -660,7 +660,8 @@ def _check_front_page_lists(built, content):
         assert counts["unresolved"] == len(re.findall(rf'<li id="o-{sid}-[01]+"', page))
         assert sum(counts.values()) == len(s.sparse.candidates)
         assert ("Incomplete classification" in block) == (counts["unresolved"] > 0)
-        if sid in (SPARSE_STUDY, "weak-separation"):
+        if sid in (SPARSE_STUDY, "weak-separation", "local-homotopy", "homology-and-networks",
+                   "covers-and-domains", "sequences-and-k-covers"):
             # These studies are completely classified; a regression would reopen candidates.
             assert counts["unresolved"] == 0
         assert counts["zfc"] == s.sparse.manifest["witness_count"]
@@ -1277,14 +1278,27 @@ def test_cardinal_functions(built, _parallel_site_checks):
 def _check_cardinal_functions(built):
     site = built.site
     t = site.cardinals
-    assert len(t.functions) == 15
+    assert len(t.functions) == 33
+    assert len(t.unfloored_functions) == 15
+    assert t.unfloored_functions.keys() < t.functions.keys()
     assert set(t.profiles) == set(site.c.spaces)
     for sid in ("sierpinski-space", "real-line", "finite-discrete", "sorgenfrey-line"):
         html = space_html(built, sid)
         for key in t.functions:
             assert html.count(f'id="cardinal-{key}"') == 1
     assert t.profiles["sierpinski-space"].values["size"].exact == "2"
-    assert "Undefined outside T₁" in space_html(built, "sierpinski-space")
+    sierpinski = space_html(built, "sierpinski-space")
+    for key, function in t.functions.items():
+        row = sierpinski.split(f'id="cardinal-{key}"', 1)[1].split("</tr>", 1)[0]
+        if function.domain:
+            assert "Undefined outside " in row
+            assert f'href="#p-{function.domain}">Fails {t.domain_labels[function.domain]}</a>' in row
+        else:
+            assert ">Fails " not in row
+    for key in ("iWeight", "diagonalDegree", "regularDiagonalDegree", "closedPseudocharacter",
+                "kLindelofDegree", "weakExtent", "kNetworkWeight"):
+        assert t.profiles["real-line"].values[key].exact == "aleph0"
+    assert t.profiles["real-line"].values["regularOpenCount"].exact == "c"
     assert ("finite-discrete", "size") in t.witness
     line = t.profiles["sorgenfrey-line"]
     assert line.values["networkWeight"].exact == line.values["weight"].exact == "c"
@@ -1294,9 +1308,10 @@ def _check_cardinal_functions(built):
     assert grid.count("data-order=") == len(t.profiles) + len(t.unfloored)
     assert set(t.unfloored) == t.finite
     assert len(t.unfloored) >= 26
-    assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
+    assert t.unfloored["empty-space"].values == dict.fromkeys(t.unfloored_functions, 0)
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["triangle-incidence"].parameters == (9, 9, 3, 6, 6, 6)
     assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
     assert t.unfloored["eight-point-single-beat"].parameters == (8, 8, 2, 3, 3, 3)
     assert t.unfloored["rigid-nine-point-order"].parameters == (9, 9, 3, 2, 3, 2)
@@ -1311,8 +1326,8 @@ def _check_cardinal_functions(built):
     assert t.unfloored["pointed-higman-order"].parameters == (233289, 483, 322, 32, 322, 1)
     assert t.unfloored["odd-higman-order"].parameters == (234255, 483, 322, 32, 322, 0)
     for sid, raw in t.unfloored.items():
-        assert set(raw.values) == set(t.functions)
-        assert len(raw.comparisons()) == len(t.functions) ** 2
+        assert set(raw.values) == set(t.unfloored_functions)
+        assert len(raw.comparisons()) == len(t.unfloored_functions) ** 2
         assert 'href="../cardinals/index.html#finite-comparison"' in space_html(built, sid)
         if site.lean_modules:
             assert f'title="{raw.theorem}"' in space_html(built, sid)
@@ -1373,10 +1388,14 @@ def _check_cardinal_examples(built):
     assert len(tables.keys) == len(set(tables.keys))
     for key in ("uniformWeight", "logPower", "dominatingOne", "dominatingReal", "powerOne"):
         assert key in tables.keys
-    # New families may begin with only partial information.
-    assert sum(all(v.exact or v.domain == "Undefined outside T₁" for v in p.values.values())
-               for sid, p in tables.profiles.items() if built.site.c.spaces[sid].family) >= 51
+    # Count complete profiles, allowing proved failures of a domain condition but
+    # excluding unknown separation status and values known only up to bounds.
+    assert sum(all(v.exact or v.domain.startswith("Undefined outside ") for v in p.values.values())
+               for sid, p in tables.profiles.items() if built.site.c.spaces[sid].family) >= 200
     for sid, key, expected in (
+        ("finite-orientations", "weight", "power"),
+        ("finite-orientations", "density", "power"),
+        ("sigma-cantor-trace", "weight", "power"),
         ("appert-space", "character", "densityZeroCof"),
         ("ordinal-fan", "weight", "ordinalFanCof"),
         ("novak-space", "tightness", "c"),

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.NovakCones
 public import TopologyByExample.Spaces.TinyBundle012
+import TopologyByExample.Theorems.InjectiveChoice
 import TopologyByExample.Theorems.SparseTwin023
 import TopologyByExample.Theorems.UniformConeCovering
 import TopologyByExample.Theorems.TinyBundle033
@@ -535,25 +536,8 @@ instance : Nonempty allMarks.ι := ⟨(codeOf_surjective (⟨univ, infinite_univ
 
 /-- Points can be chosen from countably many infinite sets without repetition. -/
 theorem exists_injective_choice {ι X : Type*} [Countable ι] (A : ι → Set X)
-    (hA : ∀ i, (A i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ A i := by
-  obtain ⟨e, he⟩ := exists_injective_nat ι
-  have h (i : ι) (g : ∀ j, e j < e i → X) : ∃ x ∈ A i, ∀ j hj, x ≠ g j hj := by
-    have hf : {j | e j < e i}.Finite := (finite_Iio (e i)).preimage he.injOn
-    have := hf.to_subtype
-    obtain ⟨x, hx, hxg⟩ := (hA i).exists_notMem_finite
-      (finite_range fun j : {j | e j < e i} ↦ g j.val j.property)
-    exact ⟨x, hx, fun j hj h ↦ hxg ⟨⟨j, hj⟩, h.symm⟩⟩
-  have hw : WellFounded fun j i ↦ e j < e i := InvImage.wf e wellFounded_lt
-  let f : ι → X := hw.fix fun i g ↦ (h i g).choose
-  have hf (i : ι) : f i ∈ A i ∧ ∀ j, e j < e i → f i ≠ f j := by
-    have h' : f i = (h i fun j _ ↦ f j).choose := hw.fix_eq _ i
-    rw [h']
-    exact (h i fun j _ ↦ f j).choose_spec
-  refine ⟨f, fun i j hij ↦ ?_, fun i ↦ (hf i).1⟩
-  rcases lt_trichotomy (e i) (e j) with hl | hl | hl
-  · exact ((hf j).2 i hl hij.symm).elim
-  · exact he hl
-  · exact ((hf i).2 j hl hij).elim
+    (hA : ∀ i, (A i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ A i :=
+  TopologyByExample.exists_injective_choice_of_countable A hA
 
 /-- A map from the free ultrafilters onto the interval. -/
 theorem exists_surjective_interval : ∃ φ : Ultrafilter ℕ → unitInterval, Continuous φ ∧

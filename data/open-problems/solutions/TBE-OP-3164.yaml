@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3164
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpIdeal.op3164
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 94, p. 128,
+  https://doi.org/10.82665/qagt.41.2_75. This is also D. Guerrero Sánchez
+  and V. V. Tkachuk, J. Math. Anal. Appl. 454 (2017), Question 4.3.
+  Take the one-point Lindelöfization of the discrete reals. Its interval
+  function space is covered by compact cubes indexed monotonically by
+  the countable subsets of the reals. A Bernstein set of size continuum
+  codes these subsets and all its compact subsets are countable, giving
+  the required second-countable index. The function space fails to be
+  Lindelöf since assigning zero at the added point and one at all other
+  points works for every countable set of constraints but not globally.
+  Under CH the space of J. C. Ferrando and M. López-Pellicer, Filomat 34
+  (2020), no. 11, Example 7.13, credited there to V. V. Tkachuk, Acta Math.
+  Hungar. 107 (2005), Example 2.10, also gives a negative answer.
+  The construction here needs no extra axiom.

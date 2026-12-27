@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3541
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpPerfect.hereditary_cover
+notes: >-
+  Yes in ZFC. Casarrubias-Segura's question in Tkachuk, Vol. 2, Problem 4.7.5,
+  p. 553. In each uniformly dense piece remove the part of a thickened trace
+  on a prescribed rational evaluation level. This leaves a uniformly dense
+  normal subspace. The level and the new thickened trace are now disjoint
+  closed sets, so countably many coordinates separate them. Every function
+  can be moved by an arbitrarily small constant onto a rational level, where
+  the tests for one piece apply. The criterion of TBE-OP-2763 gives perfect
+  normality. If one piece fails uniform density, the other contains a copy
+  of the full space, to which the argument applies with two identical pieces.

@@ -1,0 +1,39 @@
+problem_id: TBE-OP-0661
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeBooleanSelective.op0661_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis there is a selective ultrafilter on the natural numbers.
+      The free Boolean topological group of the space with one non-isolated point whose
+      neighbourhoods are given by the members of such an ultrafilter is extremally
+      disconnected. This is known and goes back to a construction of S. Sirota (see O.
+      Sipacheva, arXiv:1612.04878, Theorem 8.2).
+    points: 90
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeBooleanMiller.op0661_not_of_miller
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.MillerNoUniverse.millerNoUniverseConsistentWithZFC
+    notes: >-
+      If the free Boolean topological group of a non-discrete Tychonoff space is extremally
+      disconnected, then there is a sparse ultrafilter on the natural numbers or a measurable
+      cardinal. In a Miller model without Grothendieck universes there is neither: no free
+      ultrafilter is sparse, by an argument of Blass on near coherence, and there is no
+      measurable cardinal. So in this model there is no such space. The consistency of the
+      negative answer is known: O. Sipacheva proves that a space whose free Boolean
+      topological group is extremally disconnected is a P-space, or there is a selective
+      ultrafilter on the natural numbers, and concludes that it is consistent that no such
+      non-discrete group exists (arXiv:1612.04878, Theorem 6.3 and Corollary 6.2). The
+      question is Open Problem 7.1.6 of Arhangel'skii and Tkachenko.
+    points: 90
