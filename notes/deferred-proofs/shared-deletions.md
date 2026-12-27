@@ -5,7 +5,11 @@ each choose one of the two [candidate requirements](candidate-deletions.md).
 A label may name a single point of any given space or be absent
 from it. Present labels name pairwise distinct points. Suppose
 every small set of labels in a countable positive target can be
-deleted with the chosen consequences in all the spaces.
+deleted with the chosen consequences in all the spaces. Then one
+positive set of labels inside the target can be deleted with the chosen
+consequence in every space at once. Positivity refers to the set of
+labels. In a particular space the labels present in it may form a small
+set, or there may be none.
 
 ## Applying the one-space theorem
 

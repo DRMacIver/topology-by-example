@@ -7,6 +7,12 @@ point in a Polish biconnected space. Biconnectedness passes to
 connected subspaces. We use the equivalent condition that removing
 a finite set never leaves a totally disconnected space.
 
+Fix a positive target A. If X \ D is a candidate for every small D ⊆ A,
+then X \ B is a candidate for some countable positive B ⊆ A. If A is
+countable and X \ D contains a candidate for every small D ⊆ A, possibly
+depending on D, then X \ B contains a candidate for some positive B ⊆ A.
+Nothing here says that a candidate exists.
+
 ## Keeping the entire complement
 
 Reserve a positive part of the target and apply connected deletion

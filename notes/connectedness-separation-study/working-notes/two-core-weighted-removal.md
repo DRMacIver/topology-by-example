@@ -5,6 +5,8 @@ Both assertions are now proved in
 [CandidateWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/CandidateWeight.lean),
 and the countable family version in
 [UniformWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/UniformWeight.lean).
+The versions for general ideals are in the same directory, in `Candidate`,
+`Survival` and `Uniform`.
 The [connected deletion proof](../../deferred-proofs/positive-deletions.md)
 uses two prescribed open sides to simplify the argument below.
 A candidate is a nontrivial Polish biconnected space without a dispersion point.
@@ -134,7 +136,7 @@ Under the first assertion's hypothesis take a positive $B_0$
 leaving a connected complement $Y$. If $Y$ has a dispersion
 point $p$, apply the connected deletion argument in
 $X\setminus\{p\}$ on $B_0$. Every small deletion there leaves
-a connected space by [finite removal](../../../lean/TopologyByExample/Theorems/CompactBiconnectedObstructions.lean#L508)
+a connected space by [finite removal](../../../lean/TopologyByExample/Theorems/BiconnectedFiniteRemoval.lean#L357)
 in the corresponding candidate. The resulting positive
 $B\subseteq B_0$ leaves $X\setminus B$ connected by density
 of $Y$. Any dispersion point would have to be the

@@ -9,7 +9,7 @@ disconnected.
 
 ## What survives deletion (Lean)
 
-[InfiniteRemoval](../../../lean/TopologyByExample/Theorems/InfiniteRemoval.lean)
+[LeafBundle014](../../../lean/TopologyByExample/Theorems/LeafBundle014.lean)
 proves that **every infinite subset of a candidate contains a countably
 infinite subset whose complement is a candidate**. No closedness or
 discreteness assumption on the prescribed set is needed. This controls
