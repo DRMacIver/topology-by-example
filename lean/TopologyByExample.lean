@@ -2020,6 +2020,7 @@ public import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 public import TopologyByExample.Forcing.JointProfiles.QSetMeasured
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
+public import TopologyByExample.Forcing.JointProfiles.RandomValues
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
@@ -2367,6 +2368,7 @@ public import TopologyByExample.Forcing.OCAZFC.Model
 public import TopologyByExample.Forcing.OCAZFC.Reflect
 public import TopologyByExample.Forcing.OCAZFC.Stages
 public import TopologyByExample.Forcing.OCAZFC.TreeCode
+public import TopologyByExample.Forcing.OmegaOneRandom.Bounding
 public import TopologyByExample.Forcing.OmegaOneRandom.Common
 public import TopologyByExample.Forcing.OmegaOneRandom.Evaluation
 public import TopologyByExample.Forcing.OmegaOneRandom.FanIterate

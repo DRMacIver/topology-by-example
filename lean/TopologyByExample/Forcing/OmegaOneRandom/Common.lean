@@ -26,8 +26,8 @@ no functions on `ω₁` and gives the same with `2^ℵ₁ = 𝔠`. So the cardin
 extension determine the full profile of the last model. After adding `ℵ₂` random reals there are
 also `𝔠` splitting reals with countable supports.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -42,51 +42,13 @@ open TransitiveModel UniverseProfile SplittingCompacta RandomTrees
 noncomputable abbrev randomAleph1 (W : CTM.{u}) : ForcingPoset W.carrier :=
   randomPoset W.carrier (aleph1In W.carrier) aleph1In_mem omega_subset_aleph1In
 
-/-- If `𝔠 ≤ ℵ₂`, then the poset adding `ℵ₁` random reals has size at most `ℵ₂`. -/
-private theorem randomAleph1_card_le {W : CTM.{u}}
-    (hc : HasInjectionIn W.carrier (powersetIn W.carrier ZFSet.omega) (aleph2In W.carrier)) :
-    HasInjectionIn W.carrier (randomAleph1 W).P (aleph2In W.carrier) := by
-  have hW : ZFSet.omega.{u} ∈ W.carrier := omega_mem
-  have h1 : aleph1In W.carrier ∈ W.carrier := aleph1In_mem
-  have h2 : aleph2In W.carrier ∈ W.carrier := aleph2In_mem
-  have hB := rndBinSeqs_mem (M := W.carrier)
-  have hE := funsIn_mem hW h1
-  have hT := powersetIn_mem hB
-  have hs : (randomAleph1 W).P ⊆ ZFSet.prod (funsIn W.carrier ZFSet.omega (aleph1In W.carrier))
-      (powersetIn W.carrier rndBinSeqs.{u}) := by
-    change rndPosetP W.carrier (aleph1In W.carrier) ⊆ _
-    unfold rndPosetP
-    exact ZFSet.sep_subset
-  have hEi : HasInjectionIn W.carrier (funsIn W.carrier ZFSet.omega (aleph1In W.carrier))
-      (aleph2In W.carrier) :=
-    hasInjectionIn_trans hE (funsIn_mem hW h2) h2
-      (hasInjectionIn_funsIn_of_codomain hW h1 h2 (hasInjectionIn_of_subset h1
-        (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)))
-      (hasInjectionIn_omega_aleph2 hc)
-  exact hasInjectionIn_trans (ForcingPoset.P_mem _) (prod_mem hE hT) h2
-    (hasInjectionIn_of_subset (ForcingPoset.P_mem _) hs)
-    (hasInjectionIn_trans (prod_mem hE hT) (prod_mem h2 h2) h2
-      (hasInjectionIn_prod_map hE hT h2 h2 hEi (hasInjectionIn_trans hT (powersetIn_mem hW) h2
-        (hasInjectionIn_powersetIn_of_hasInjectionIn hB hW isCountableIn_rndBinSeqs) hc))
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
-
 /-- Adding `ℵ₁` random reals keeps `𝔠 = ℵ₂`. -/
 theorem randomAleph1_continuum (W : CTM.{u}) (hc : ContinuumEqAleph2In W.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (randomAleph1 W) G) :
-    ContinuumEqAleph2In (W.extend _ hG).carrier := by
-  have hccc : HasCCC W.carrier (randomAleph1 W) := randomPoset_hasCCC _ _
-  have h2 := ccc_aleph2In_eq W _ hccc hG
-  have hs : W.carrier ⊆ (W.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hw : ZFSet.omega.{u} ∈ W.carrier := omega_mem
-  have hP := powersetIn_mem hw
-  refine ⟨?_, ?_⟩ <;> rw [h2]
-  · obtain ⟨f, hf, hfi⟩ := hc.1
-    refine hasInjectionIn_trans (hs aleph2In_mem) (hs hP) (powersetIn_mem omega_mem)
-      ⟨f, hs hf, hfi⟩ (hasInjectionIn_of_subset (hs hP) fun x hx ↦ ?_)
-    obtain ⟨hx, hxω⟩ := (mem_powersetIn hw).mp hx
-    exact (mem_powersetIn omega_mem).mpr ⟨hs hx, hxω⟩
-  · exact ch_ccc_powerset_omega_bound W _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (hasInjectionIn_omega_aleph2 hc.2) (randomAleph1_card_le hc.2) hG
+    ContinuumEqAleph2In (W.extend _ hG).carrier :=
+  randomPoset_continuum_of_le_aleph2 W hc
+    (hasInjectionIn_of_subset aleph1In_mem
+      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)) hG
 
 /-- Adding `ℵ₁` random reals keeps `𝔠 = ℵ₂ < 2^ℵ₁`. -/
 theorem randomAleph1_not_powerAleph1EqContinuumIn (W : CTM.{u})

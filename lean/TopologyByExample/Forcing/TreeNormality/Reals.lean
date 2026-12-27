@@ -27,8 +27,8 @@ theorem gives them together with the full profile, with `𝔠 = ℵ₂`, and wit
 which are known in the model. Where there is a parameter `power`, it says whether `2^ℵ₁ > 𝔠`; the
 other models satisfy `2^ℵ₁ = 𝔠`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -188,19 +188,31 @@ theorem exists_random_cohen_separation (power : Bool) :
   exact exists_of_random V hW hc.2 (hp.trans (not_congr (power_iff_of_continuum hc).symm))
     (by simp [hb]) (by simp [hd]) (by simp) (by simp) (by simp)
 
-/-- **Random reals over a model of Martin's axiom for σ-centred posets, followed by a Souslin
-tree.** `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`, Borel's conjecture fails, and there are splitting reals with supports
-and the separation and unpredictability principles, with `2^ℵ₁ = 𝔠 = ℵ₂`. -/
+/-- With either power of `ℵ₁`, one can have `𝔰 = cov(ℳ) = ℵ₁ < 𝔟 = 𝔠 = ℵ₂`, a Souslin
+tree, splitting reals with supports, separation and unpredictability. -/
+theorem exists_random_bounding_separation (power : Bool) :
+    ∃ N : CTM.{u}, (withTree power true true true false true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SupportedSplittingIn N.carrier ∧
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} power
+  obtain ⟨P, G, hG, hccc, hP, hc, -, hb, hC, -, hT⟩ := exists_hechler_extension M hM.ch
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension _ hG.one_mem
+  have hW := (pairCode_of_diamond hM.diamond).mono hs (ccc_aleph1In_eq M P hccc hG) hT
+  have hp := power_of_ccc hM hccc hP hG hc
+  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
+  exact exists_of_random (M.extend _ hG) hW hc.2
+    (hp.trans (not_congr (power_iff_of_continuum hc).symm))
+    (iff_of_true rfl hb) (iff_of_true rfl hd)
+    (fun _ ↦ not_borelIn_of_not_meagreCoveringEqAleph1In hC)
+    (fun h ↦ (Bool.false_ne_true h).elim) (fun _ ↦ rfl)
+
+/-- The case `2^ℵ₁ = 𝔠` of separation after Hechler forcing and random reals. -/
 theorem realised_random_bounding_separation :
     ∃ N : CTM.{u}, (withTree false true true true false true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SupportedSplittingIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧
-      UnpredictabilityPrincipleIn N.carrier := by
-  obtain ⟨V, hW, hc, hp, hMA, hCH, -, hb⟩ := exists_ctm_sigmaCentred_pairCode.{u}
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact exists_of_random V hW hc.2 (by simp [(power_iff_of_continuum hc).mpr hp]) (by simp [hb])
-    (by simp [hd]) (fun _ ↦ not_borelIn_of_not_meagreCoveringEqAleph1In
-      (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH)) (by simp) (by simp)
+      UnpredictabilityPrincipleIn N.carrier :=
+  exists_random_bounding_separation false
 
 /-- **The finite support iteration of random forcing, followed by a Souslin tree.** `𝔰 = 𝔟 = ℵ₁` and
 `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, splitting reals with supports and the separation and unpredictability
