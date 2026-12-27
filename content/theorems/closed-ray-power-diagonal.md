@@ -1,5 +1,5 @@
 ---
-name: 'Coding a space with a Gδ-diagonal by closed rays'
+name: 'Coding a space with a $G_\delta$-diagonal by closed rays'
 kind: general
 concerns:
   properties: [gdelta-diagonal]

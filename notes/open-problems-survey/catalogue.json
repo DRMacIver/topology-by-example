@@ -111408,7 +111408,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §1.3, p. 123",
       "axioms_or_forcing_note": "ZFC (studied by Arhangel'skii and Gerlits-Nagy)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every Moore space admits an alpha-left linear ordering.",
+      "status_notes": "Answered yes in ZFC. Gerlits and Nagy (Russian Math. Surveys 35:3 (1980), 201–207, p. 202 and Theorem 2) show that every space with a semi-G_delta diagonal, in particular every Moore space, admits an alpha-left linear ordering. The question is printed without a solution in Pearl's 2003 list, which cites that paper.",
       "rank": 3831,
       "id": "TBE-OP-3837"
     },

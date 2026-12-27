@@ -2,7 +2,7 @@
 name: 'Realising permutations by reindexing a power'
 kind: general
 concerns:
-  properties: [nondegenerate, countable-homeomorphism-group, abelian-homeomorphism-group, torsion-homeomorphism-group]
+  properties: [nondegenerate]
 status: lean
 lean: TopologyByExample.FullPermutationActions.power
 ---

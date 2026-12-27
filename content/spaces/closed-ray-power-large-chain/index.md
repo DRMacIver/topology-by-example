@@ -36,3 +36,5 @@ and [sober](../../families/closed-ray-powers/values/sober.md), with the
 [fixed-point property](../../families/closed-ray-powers/values/fixed-point-property.md).
 It has [cardinality $2^{\mathfrak c}$](../../families/closed-ray-powers/values/cardinality-2-to-c.md)
 and [uncountable tightness](../../families/closed-ray-powers/values/not-countable-tightness.md).
+For the two-element chain the product is the
+[continuum power of the Sierpiński space](../sierpinski-continuum-power/index.md).

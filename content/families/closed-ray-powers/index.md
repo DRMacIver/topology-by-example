@@ -96,9 +96,10 @@ both [hyperconnected](values/hyperconnected.md) and
 The [fixed-point property](results/fixed.md) is equivalent to
 completeness of $A$ as a lattice.
 
-For countable $I$, lexicographic comparison makes $X$
-[$\alpha$-expanded](results/left-order.md). The same comparison works
-on any space continuously injected into such a power.
+For countable $I$, lexicographic comparison gives $X$ an
+[$\alpha$-left ordering](results/left-order.md). The same comparison works on
+[any space continuously injected](../../theorems/closed-ray-power-injection.md)
+into such a power.
 [Spaces with a $G_\delta$-diagonal](../../theorems/closed-ray-power-diagonal.md)
 admit such injections, giving an
 [$\alpha$-left ordering of every Moore space](../../theorems/closed-ray-power-moore.md).

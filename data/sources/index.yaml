@@ -3850,3 +3850,14 @@
   notes: >-
     The abstract states the finite closure-intersection condition for Hausdorff
     spaces. We use the same condition on arbitrary spaces for nonempty finite families.
+
+- id: gerlits-nagy-1980-alpha-left
+  kind: reference
+  authors: [J. Gerlits, Zs. Nagy]
+  title: α-left and α-extended spaces
+  year: 1980
+  journal: Russian Mathematical Surveys
+  volume: 35
+  number: 3
+  pages: 201–207
+  url: https://www.mathnet.ru/eng/rm3526

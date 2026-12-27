@@ -1,10 +1,14 @@
 ---
-name: 'An α-left ordering from a Gδ-diagonal'
+name: 'An $\alpha$-left ordering from a $G_\delta$-diagonal'
 kind: general
 concerns:
   properties: [gdelta-diagonal]
 status: lean
 lean: TopologyByExample.RayPowers.diagonal_left_order
+references:
+  - source: gerlits-nagy-1980-alpha-left
+    locator: 'Section 2 and Theorem 2, p. 202'
+    note: 'The theorem for spaces with a semi-$G_\delta$ diagonal, and a more general form.'
 ---
 ## Statement
 

@@ -10,8 +10,10 @@ Given a Gδ diagonal, well order the members of each cover
 and use the first member containing the point. With the orders
 reversed, these choices define a continuous injection into a
 countable product of closed-ray spaces. This makes the original
-space α-left. Every Moore space has such a diagonal, proving
-TBE-OP-3837 in ZFC.
+space α-expanded. Every Moore space has such a diagonal, proving
+TBE-OP-3837 in ZFC. The theorem on Gδ diagonals is due to Gerlits
+and Nagy (Russian Math. Surveys 35:3 (1980), 201–207, p. 202), with
+the same lexicographic idea.
 
 There are also exact tests for compactness, the Lindelöf and
 Baire properties, tightness and π-character, as well as nine

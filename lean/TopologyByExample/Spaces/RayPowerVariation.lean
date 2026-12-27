@@ -14,8 +14,8 @@ public import Mathlib.Topology.Spectral.Prespectral
 # Free coordinates in infinite closed-ray powers
 
 Varying an unrestricted coordinate shows failure of isolation
-and of the P-space property. The compact open bases have an exact
-order-theoretic criterion.
+and of the P-space property. A least element gives a base of
+compact open sets.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

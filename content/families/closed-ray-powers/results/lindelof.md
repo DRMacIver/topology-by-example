@@ -26,8 +26,10 @@ Its endpoints are coinitial.
 
 *Necessity of countably many indices without a least element.*
 Suppose $I$ is uncountable. Take an uncountable subset $J\subseteq I$
-of size at most $\mathfrak c$. By the [binary sequence argument](pair-thresholds.md),
-there is a cover of $X$ by open sets
+of size at most $\mathfrak c$. Since $A$ has a
+countable coinitial subset by the previous step, the
+[binary sequence argument](pair-thresholds.md)
+gives a cover of $X$ by open sets
 $$
 U_{ij}=\{x\mid x_i\ge t_{ij},\ x_j\ge t_{ij}\}\qquad(i,j\in J,\ i\ne j).
 $$
