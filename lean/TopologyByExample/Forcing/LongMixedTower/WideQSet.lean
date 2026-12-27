@@ -261,7 +261,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     ⟨hξ, hξ, hA.refl _ (ret_mem h0)⟩⟩
   obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
     ZFSet.sep_subset (ZFSet.mem_sep.mpr ⟨h0, ξ₀, hξ₀, (hpad h0).mpr ⟨hHs hξ₀,
-      hA.top _ (ret_mem h0) _ h0 rfl⟩⟩) (fun a ha b hb ↦ by
+      hA.top _ (ret_mem h0)⟩⟩) (fun a ha b hb ↦ by
         obtain ⟨ha, ξ, hξ, hξa⟩ := ZFSet.mem_sep.mp ha
         obtain ⟨hb, η, hη, hηb⟩ := ZFSet.mem_sep.mp hb
         obtain ⟨ζ, hζ, h1, h2⟩ := hHd ξ hξ η hη

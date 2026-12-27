@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Book
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
+public import TopologyByExample.Forcing.MixedIteration.NamedBook
 
 /-!
 # Iterations of Hechler forcing and admissible orders
@@ -32,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.HechlerSouslin
 
-open TransitiveModel CoherentTree Hechler Filling
+open TransitiveModel CoherentTree Hechler
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
@@ -85,24 +84,12 @@ theorem stage_souslin (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carri
   prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hT
     (stage_prod_hasCCC hb hbf hbook α hα) hG
 
+omit hbook in
 /-- A name for an admissible order gives a ccc poset. -/
-theorem stageGood_of_always (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S)
-    {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hF : F ∈ fsNicePreorders M.carrier)
-    (h : FSBook.Always M hb hbf Adm S F hα) :
-    FSStageGood M.carrier α (fsIterLe M.carrier book α) F := by
-  have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-  have hpre : FSIsPreorder M.carrier α (fsIterLe M.carrier book α) F := by
-    refine (fsIter_isPreorder_iff M hb hbf hα' hF).mpr fun K hK ↦ ?_
-    have hA : Admissible _ S (aleph1In M.carrier) (fsEvalRel M.carrier F _) := h K hK
-    refine ⟨hA.refl, fun ξ hξ ↦ hA.top ξ hξ ∅ h0 rfl, fun ξ η ζ h1 h2 ↦ ?_⟩
-    obtain ⟨hξ, hη, -⟩ := mem_fsEvalRel.mp h1
-    exact hA.trans ξ hξ η hη ζ (mem_fsEvalRel.mp h2).2.1 h1 h2
-  refine ⟨hpre, (fsIter_isCCC_iff M hb hbf hα' hF hpre (fsIter_hasCCC M hb hbf α hα')).mpr
-    fun K hK ↦ ?_⟩
-  exact hasCCC_of_prod (T := (souslinTreePoset S hS hT).lift
-    (subset_genericExtension _ hK.one_mem)) (prodAt hb hbf hα (.inl h)
-      (stage_prod_hasCCC hb hbf hbook α hα') K hK (fsStagePoset M hb hbf hα' hF hpre hK) rfl rfl)
+theorem stageGood_of_always {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+    (hF : F ∈ fsNicePreorders M.carrier) (h : FSBook.Always M hb hbf Adm S F hα) :
+    FSStageGood M.carrier α (fsIterLe M.carrier book α) F :=
+  FSBook.stageGood_of_always hb hbf (fun _ _ h ↦ Admissible.toBoundedPreorder h) hα hF h
 
 /-- **Martin's axiom for posets with countable traces.** Suppose that the book uses each name for an
 admissible order. In the final model a poset of size at most `ℵ₁` with countable traces and a ccc
@@ -126,28 +113,14 @@ theorem exists_filter
     ∃ H ∈ (M.extend _ hG).carrier, H ⊆ Q.P ∧ Q.one ∈ H ∧
       (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧
-      ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ _) hG
-  have hw := aleph1In_mem (M := M.carrier)
-  rw [h1] at hQ h𝒟i
-  refine FilteredBook.exists_filter hb hbf
-    (A := fun α _ F ↦ ∀ hα : α ∈ aleph2In M.carrier, FSBook.Always M hb hbf Adm S F hα)
-    (fun F hF α₀ hα₀ h ↦ hhit F hF α₀ hα₀ fun α hα h0 ↦ h α hα h0 hα) hG Q hQ
-    (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ ?_) h𝒟 h𝒟i h𝒟d
-  rw [← h1] at hπf hπs hlπ
-  have hadm := admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ
-  rw [h1] at hadm
-  obtain ⟨F, hF, α₀, hα₀, hFα⟩ := FilteredBook.exists_name hb hbf (Φ := Adm)
-    (σ := envCons (aleph1In M.carrier) fun _ ↦ S) pureFormula_adm
-    (fun | 0 => hw | _ + 1 => hS) (fun N N' hN X _ h ↦ Admissible.anti hN h)
-    (fun α hα K hK ↦ by
-      have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
+      ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D :=
+  FSBook.exists_filter_always hb hbf pureFormula_adm hS
+    (fun _ _ h ↦ Admissible.toBoundedPreorder h) (fun _ _ hN _ h ↦ Admissible.anti hN h)
+    (fun α hα _ hK h1 ↦ by
       have h := admissible_full (N := (M.extend _ hK).carrier)
-        (subset_genericExtension _ hK.one_mem hS) (stage_souslin hb hbf hbook hS hT hα' hK)
-      rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ hα') hK] at h
-      exact h) hG hl hls hadm
-  exact ⟨F, hF, α₀, hα₀, fun α hα h0 ↦ ⟨fun _ ↦ (hFα α hα h0).1,
-    stageGood_of_always hb hbf hbook hS hT hα hF (hFα α hα h0).1, (hFα α hα h0).2⟩⟩
+        (subset_genericExtension _ hK.one_mem hS)
+        (stage_souslin hb hbf hbook hS hT (ZFSet.mem_insert_of_mem _ hα) hK)
+      rwa [h1] at h) hhit hG hQ
+    (fun _ _ hπ _ _ hπf hπ0 hπs hlπ ↦ admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ) h𝒟 h𝒟i h𝒟d
 
 end TopologyByExample.Forcing.HechlerSouslin

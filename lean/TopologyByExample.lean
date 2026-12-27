@@ -2269,6 +2269,7 @@ public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.MixedIteration.CccOrder
 public import TopologyByExample.Forcing.MixedIteration.Model
+public import TopologyByExample.Forcing.MixedIteration.NamedBook
 public import TopologyByExample.Forcing.MixedIteration.Posets
 public import TopologyByExample.Forcing.MixedIteration.Rule
 public import TopologyByExample.Forcing.MixedIteration.Souslin
@@ -3430,7 +3431,6 @@ public import TopologyByExample.Forcing.UniformisingRows.CodedStep
 public import TopologyByExample.Forcing.UniformisingRows.CodedTower
 public import TopologyByExample.Forcing.UniformisingRows.CohenFilling
 public import TopologyByExample.Forcing.UniformisingRows.LargeTower
-public import TopologyByExample.Forcing.UniformisingRows.NamedBook
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass
 public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin

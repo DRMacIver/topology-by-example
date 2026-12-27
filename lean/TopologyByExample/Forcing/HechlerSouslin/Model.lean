@@ -123,7 +123,7 @@ theorem exists_ctm_martinAxiomTraces :
   have hsplit := eventuallySplits_mixed M hb hbf hA hs (fun β hβ ↦ by
     have hF := apply_mem_codomain hbf hβ
     rcases hbook β hβ with h | h
-    · exact ⟨stageGood_of_always hb hbf hbook hS hT hβ hF h, fun K hK ↦
+    · exact ⟨stageGood_of_always hb hbf hβ hF h, fun K hK ↦
         .inr (Admissible.traces (h K hK))⟩
     · exact ⟨(h.stageGood M hb hbf hF).1, fun K hK ↦ .inl (h K hK)⟩) _ hκ G hG
   rw [← ccc_aleph1In_eq M P hccc hG] at hsplit

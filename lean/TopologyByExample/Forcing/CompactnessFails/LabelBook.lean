@@ -139,7 +139,7 @@ theorem preorder (h : Settled N o t d Fn S) (hW : d.W = o) (h0 : ∅ ∈ o) :
       ∀ ξ ∈ o, ∀ η ∈ o, ∀ ζ ∈ o, ZFSet.pair ξ η ∈ S → ZFSet.pair η ζ ∈ S → ZFSet.pair ξ ζ ∈ S := by
   subst hW
   rcases h with h | ⟨c, -, e, -, h, -⟩
-  · exact ⟨h.refl, fun ξ hξ ↦ h.top ξ hξ _ h0 rfl, h.trans⟩
+  · exact ⟨h.refl, h.top, h.trans⟩
   · exact ⟨h.refl, h.top, h.trans⟩
 
 end Settled

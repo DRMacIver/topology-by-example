@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.UniformisingRows.CodedCatch
-import TopologyByExample.Forcing.UniformisingRows.NamedBook
+import TopologyByExample.Forcing.MixedIteration.NamedBook
 
 /-!
 # An iteration of coded posets and posets of sequences that avoid narrow sets

@@ -107,7 +107,7 @@ theorem preorder {o : ZFSet.{u}} (h : Mixed N o B t S O R) (h0 : ∅ ∈ o) (h0O
   rcases h with ⟨-, e, -, hc⟩ | ⟨-, hA, rfl⟩ | ⟨-, -, e, -, hc⟩
   · exact ⟨fun ξ ↦ hc.refl, fun ξ ↦ hc.le_zero h0O, fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ⟩
   · refine ⟨fun ξ hξ ↦ (pair_mem_pad h0).mpr ⟨hξ, hξ, hA.refl _ (ret_mem h0)⟩, fun ξ hξ ↦
-      (pair_mem_pad h0).mpr ⟨hξ, h0O, hA.top _ (ret_mem h0) _ (ret_mem h0) (ret_of_mem h0)⟩,
+      (pair_mem_pad h0).mpr ⟨hξ, h0O, (ret_of_mem h0).symm ▸ hA.top _ (ret_mem h0)⟩,
       fun ξ hξ η hη ζ hζ h1 h2 ↦ (pair_mem_pad h0).mpr ⟨hξ, hζ, ?_⟩⟩
     exact hA.trans _ (ret_mem h0) _ (ret_mem h0) _ (ret_mem h0) ((pair_mem_pad h0).mp h1).2.2
       ((pair_mem_pad h0).mp h2).2.2

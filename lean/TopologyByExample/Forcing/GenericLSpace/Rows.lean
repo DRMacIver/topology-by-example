@@ -78,7 +78,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega FS (levels j)
         (B.rel hβ K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
-  refine ⟨B, fun β hβ K hK ↦ (hB β hβ).imp (fun h ↦ h.keepingOrder hJ hY hK) fun h ↦ ?_,
+  refine ⟨B, fun β hβ K hK ↦ (hB β hβ).imp (fun h ↦ h.keepingOrder hK) fun h ↦ ?_,
     fun I β hβ _ K hK ↦ ?_, hhit, fun G hG ↦ ?_⟩
   · obtain ⟨c, hc, hcl, hf⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
     refine ⟨c, hc, hcl.func, fun n _ ξ _ η _ h1 h2 ↦ ?_⟩
@@ -87,7 +87,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
       exacts [h1, h2])
     exact ⟨ρ, hρ, h ξ (.inl rfl), h η (.inr rfl)⟩
   · rcases hB β hβ with h | h
-    · exact .inr (.inl (h.keepingOrder hJ hY hK).traces)
+    · exact .inr (.inl (h.keepingOrder hK).traces)
     · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       exact .inl ⟨c, hc, hcl⟩
   · refine not_meagreUniformity_and_not_meagreCovering hj hji hL (fun γ hγ ↦ ?_) hG
