@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.TightnessKept.Stems
 public import TopologyByExample.Forcing.TowerQSet.Narrow
 import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.FilterLaver.Step
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.TowerQSet.Model
@@ -62,8 +63,7 @@ theorem AlwaysFits.robust {M : CTM.{u}} {book A F₀ F α : ZFSet.{u}} (hb : boo
   rw [← h1] at hN hc hRO hO h0 ⊢
   rcases hc with ⟨hs, e, he, hc⟩ | ⟨-, e, he, hc⟩
   · exact robust_null hc hs hO hS ⟨_, h0⟩ he (hsub hA) hN hRO
-  · exact hN.robust_of_test (hsub hA) fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦
-      Hechler.exists_test_sets hc hO he hn hnm hpm hnp hRO hex
+  · exact hc.robust hO he hRO (hsub hA) hN
 
 /-- The iteration, with or without the ccc posets with countable traces, whose final model fills all
 sequential families and has an uncountable `Q`-set and `𝔱 = ℵ₁ < 𝔰, 𝔟, cov(ℳ)`. The iterands are

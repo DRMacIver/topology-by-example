@@ -32,13 +32,6 @@ open TransitiveModel CoherentTree
 
 variable {K : Set ZFSet.{u}} [TransitiveModel K]
 
-/-- For each countable set `A` of conditions there are countably many conditions which represent
-all the traces on `A`, that is all sets of the members of `A` compatible with some condition. -/
-@[expose] def HasCountableTraces (K : Set ZFSet.{u}) [TransitiveModel K] (Q : ForcingPoset K) :
-    Prop :=
-  ∀ A ∈ K, A ⊆ Q.P → IsCountableIn K A → ∃ L ∈ K, L ⊆ Q.P ∧ IsCountableIn K L ∧
-    ∀ p ∈ Q.P, ∃ q ∈ L, ∀ k ∈ A, Q.Compat k p ↔ Q.Compat k q
-
 /-- The order induced on `ω₁` by a map onto a poset with countable traces has countable traces. -/
 theorem HasCountableTraces.pullback {Q : ForcingPoset K} (h : HasCountableTraces K Q)
     {π l : ZFSet.{u}} (hπ : π ∈ K) (hπf : ZFSet.IsFunc (aleph1In K) Q.P π)

@@ -32,7 +32,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SummableLaver
 
-open TransitiveModel PartitionTight Hechler RandomGuess Encodable CreatureQSet
+open TransitiveModel PartitionTight RandomGuess Encodable CreatureQSet
 
 /-- For each name of a set of measures with members on all final segments, from some index on the
 named set densely often contains a measure which almost balances the member of the sequence. -/

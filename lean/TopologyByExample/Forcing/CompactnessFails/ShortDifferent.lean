@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.CompactnessFails.DifferentPoset
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStrings
 public import TopologyByExample.Forcing.CompactnessFails.LongFamily
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
-public import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 
@@ -78,10 +77,9 @@ theorem exists_short_different (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier
         (omega_subset_alephNatIn 2)).in_larger_model hsub) h (hsub hB) (hbound _ hP K hK) hinc hKu
       hdown
   have hccc := h.ccc hLi
-  have hub := FSFrame.IsDifferentBook.unbounded I hb hbf h hB
-    (omega_subset_alephNatIn 1 ZFSet.omega_zero)
-    (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 isOrdinal_aleph2In
-    (fun α hα G hG ↦ hbound _ (h.ccc hα) G hG) hinc hu
+  have hub (α) (hα) (G) (hG : IsGeneric (I.poset book hb hbf α hα) G) :=
+    h.unbounded hB (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 isOrdinal_aleph2In hinc hu hα hG
+      (hbound _ (h.ccc hα) G hG)
   obtain ⟨G, hG, -⟩ := exists_generic M (I.poset book hb hbf I.L hLi) (ForcingPoset.one_mem_P _)
   have hreal {β : ZFSet.{u}} (hβ : β ∈ I.L) :
       (∃ x ∈ (M.extend _ hG).carrier, x ⊆ rndBinSeqs ∧ Avoids (I.level G β) x) ∧

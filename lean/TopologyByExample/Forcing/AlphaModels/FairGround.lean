@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Arithmetic.Choice
 import TopologyByExample.Forcing.Definability.Choice
 

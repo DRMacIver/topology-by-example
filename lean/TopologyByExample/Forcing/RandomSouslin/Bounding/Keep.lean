@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Codes
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CanjarIteration Codes
+open TransitiveModel CanjarIteration
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 

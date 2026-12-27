@@ -243,18 +243,19 @@ theorem exists_succ_table (hgood : I.Good β (I.le book β) (apply book β))
 
 variable {X E T O : ZFSet.{u}}
 
-/-- A successor stage keeps a sequence if the last iterand satisfies `HitsBelow`. -/
+/-- A successor stage keeps a sequence if the last iterand satisfies `HitsBelow`. If the name at
+this stage is not used, then the sequence has to be kept by the previous stage. -/
 theorem eventuallyHits_succ (hX : X ∈ M.carrier) (hE : E ∈ M.carrier) (hT : T ∈ M.carrier)
     (hG : IsGeneric (I.poset book hb hbf (insert β β) hα) G)
     (hK : IsGeneric (I.before hb hbf hβ) (I.res G β))
-    (h : EventuallyHits (M.extend _ hK).carrier X E T O)
+    (h : ¬ I.Good β (I.le book β) (apply book β) → EventuallyHits (M.extend _ hK).carrier X E T O)
     (hstep : I.Good β (I.le book β) (apply book β) → HitsBelow (M.extend _ hK).carrier I.W
       (I.eval (apply book β) (genericSet (I.before hb hbf hβ) (I.res G β))) X E T O) :
     EventuallyHits (M.extend _ hG).carrier X E T O := by
   intro D hD hDX hl
   by_cases hgood : I.Good β (I.le book β) (apply book β)
   swap
-  · exact h D (I.no_new_bad hgood hG hK hX hD hDX) hDX hl
+  · exact h hgood D (I.no_new_bad hgood hG hK hX hD hDX) hDX hl
   have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hF := apply_mem_codomain hbf hβ
   let Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ) hF hgood hK
@@ -332,11 +333,8 @@ theorem eventuallyHits_limit (hα : α ∈ insert I.L I.L)
     rcases (hOo.mem hξ₀).subset_total (hOo.mem hξ₁) with h | h
     exacts [⟨ξ₁, hξ₁, h, subset_rfl⟩, ⟨ξ₀, hξ₀, subset_rfl, h⟩]
   refine ⟨ξ, hξ, fun η hη hξη a ha ↦ ?_⟩
-  have hlt {ξ' : ZFSet.{u}} (hξ' : ξ' ∈ O) (hs : ξ' ⊆ ξ) : ξ' ∈ η := by
-    rcases (hOo.mem hξ').mem_trichotomous (hOo.mem hη) with h | rfl | h
-    · exact h
-    · exact (ZFSet.mem_irrefl _ (hs hξη)).elim
-    · exact (ZFSet.mem_irrefl _ (hs ((hOo.mem hξ').isTransitive _ h hξη))).elim
+  have hlt {ξ' : ZFSet.{u}} (hξ' : ξ' ∈ O) (hs : ξ' ⊆ ξ) : ξ' ∈ η :=
+    (hOo.mem hξ').mem_of_subset_of_mem (hOo.mem hη) hs hξη
   -- A condition which forces `D` to miss `a`.
   by_contra hno
   have haM := trans (ran_mem hT) (mem_ran.mpr ⟨η, ha⟩)
@@ -374,31 +372,32 @@ theorem eventuallyHits_limit (hα : α ∈ insert I.L I.L)
     exact hinc hδ hδα hi hiX hq ((mem_genericSet hG.subset).mp hqG) fun δ hδ ↦
       hm δ (ZFSet.mem_inter.mp hδ).1 (hFS i hiX q hq (ZFSet.mem_inter.mp hδ).2)
 
-/-- **What finite support iterations preserve.** Suppose that the ground model keeps `T`, and that
-each iterand satisfies `HitsBelow` in the extension by the earlier stages if this extension keeps
-`T`. Then the extension by every stage keeps `T`. Countable subsets of the ordinal `O` have to be
-bounded in this extension. -/
-theorem eventuallyHits (hα : α ∈ insert I.L I.L)
+/-- **What finite support iterations preserve.** Suppose that the ground model keeps the sequences
+`T i`, and that each iterand satisfies `HitsBelow` for each `T i` in the extension by the earlier
+stages if this extension keeps all of them. Then the extension by every stage keeps them. Countable
+subsets of the ordinal `O` have to be bounded in this extension. -/
+theorem eventuallyHits {ι : Type*} {E T : ι → ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     (hccc : ∀ γ (hγ : γ ∈ insert I.L I.L), γ ⊆ α → HasCCC M.carrier (I.poset book hb hbf γ hγ))
     {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf α hα) G) (hX : X ∈ M.carrier)
-    (hXc : IsCountableIn M.carrier X) (hE : E ∈ M.carrier) (hT : T ∈ M.carrier)
+    (hXc : IsCountableIn M.carrier X) (hE : ∀ i, E i ∈ M.carrier) (hT : ∀ i, T i ∈ M.carrier)
     (hO : O ∈ M.carrier) (hOo : ZFSet.IsOrdinal O) (hOb : ∀ K ∈ (M.extend _ hG).carrier,
       IsCountableIn (M.extend _ hG).carrier K → K ⊆ O → ∃ ξ ∈ O, K ⊆ ξ)
-    (h0 : EventuallyHits M.carrier X E T O)
+    (h0 : ∀ i, EventuallyHits M.carrier X (E i) (T i) O)
     (hstep : ∀ β, ∀ hβ : β ∈ I.L, β ∈ α → I.Good β (I.le book β) (apply book β) →
       ∀ hK : IsGeneric (I.before hb hbf hβ) (I.res G β),
-        EventuallyHits (M.extend _ hK).carrier X E T O → HitsBelow (M.extend _ hK).carrier I.W
-          (I.eval (apply book β) (genericSet (I.before hb hbf hβ) (I.res G β))) X E T O) :
-    EventuallyHits (M.extend _ hG).carrier X E T O := by
+        (∀ i, EventuallyHits (M.extend _ hK).carrier X (E i) (T i) O) →
+          ∀ i, HitsBelow (M.extend _ hK).carrier I.W (I.eval (apply book β)
+            (genericSet (I.before hb hbf hβ) (I.res G β))) X (E i) (T i) O) (i : ι) :
+    EventuallyHits (M.extend _ hG).carrier X (E i) (T i) O := by
   have key (γ : ZFSet.{u}) : ∀ (hγ : γ ∈ insert I.L I.L), γ ⊆ α →
       ∀ hK : IsGeneric (I.poset book hb hbf γ hγ) (I.res G γ),
-        EventuallyHits (M.extend _ hK).carrier X E T O := by
+        ∀ i, EventuallyHits (M.extend _ hK).carrier X (E i) (T i) O := by
     induction γ using ZFSet.inductionOn with
     | h γ ih =>
-    intro hγ hγα hK
+    intro hγ hγα hK i
     have hsub := I.extension_res_subset hb hbf hα hγ hG hK
-    refine I.eventuallyHits_limit hγ (hccc γ hγ hγα) hK hX hXc hT hO hOo
-      (fun K hKM ⟨e, he, hi⟩ ↦ hOb K (hsub hKM) ⟨e, hsub he, hi⟩) h0 fun β hβγ hδ hL ↦ ?_
+    refine I.eventuallyHits_limit hγ (hccc γ hγ hγα) hK hX hXc (hT i) hO hOo
+      (fun K hKM ⟨e, he, hi⟩ ↦ hOb K (hsub hKM) ⟨e, hsub he, hi⟩) (h0 i) fun β hβγ hδ hL ↦ ?_
     have hβ := I.stage_subset hγ hβγ
     have hβ' := ZFSet.mem_insert_of_mem I.L hβ
     have hs : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
@@ -407,15 +406,15 @@ theorem eventuallyHits (hα : α ∈ insert I.L I.L)
       rw [I.res_res hβ' hδ hs, I.res_res hβ' hγ (hs.trans hδγ)]
     have hL' : IsGeneric (I.before hb hbf hβ) (I.res (I.res (I.res G γ) (insert β β)) β) :=
       I.iter_generic_restrict hb hbf hδ hβ' hs hL
-    refine I.eventuallyHits_succ hX hE hT hL hL' ?_ ?_
+    refine I.eventuallyHits_succ hX (hE i) (hT i) hL hL' ?_ ?_
     all_goals revert hL'; rw [hr]; intro hL'
-    · exact ih β hβγ hβ' ((hs.trans hδγ).trans hγα) hL'
+    · exact fun _ ↦ ih β hβγ hβ' ((hs.trans hδγ).trans hγα) hL' i
     · exact fun hgood ↦ hstep β hβ (hγα hβγ) hgood hL'
-        (ih β hβγ hβ' ((hs.trans hδγ).trans hγα) hL')
+        (ih β hβγ hβ' ((hs.trans hδγ).trans hγα) hL') i
   have hr : I.res G α = G := Set.ext fun p ↦ ⟨fun h ↦ h.1, fun h ↦ ⟨h, hG.subset h⟩⟩
   have := key α hα subset_rfl
   rw [hr] at this
-  exact this hG
+  exact this hG i
 
 end Limit
 

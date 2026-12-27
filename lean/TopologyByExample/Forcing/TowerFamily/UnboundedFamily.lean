@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Codes
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.CompactnessFails.LongFamily

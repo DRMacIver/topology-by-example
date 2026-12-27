@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AlphaModels.Catching
+public import TopologyByExample.Forcing.AlphaModels.Definable
 public import TopologyByExample.Forcing.AlphaModels.RealBook
 public import TopologyByExample.Forcing.AlphaModels.SummableStems
+public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
 public import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.FSRandom.Cichon

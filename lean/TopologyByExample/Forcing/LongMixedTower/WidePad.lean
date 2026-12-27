@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.CountableTraces
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration
@@ -19,6 +19,7 @@ outside `o` becomes equivalent to `∅`. In this way an order on `ω₁` becomes
 iteration whose iterands are orders on a larger set.
 
 * `pad`: the extended order.
+* `CountableTraces.hasCountableTraces_pad`: it has countable traces if the first order has.
 * `Linked.pad_prod_hasCCC`: its product with a poset `T` is ccc if the first order is linked to `T`.
 * `FSFrame.stageCCC_of_prod`: an iterand whose product with `T` is ccc is ccc in the extension by
   `T`.
@@ -78,6 +79,45 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 theorem pad_mem {o R O : ZFSet.{u}} (ho : o ∈ N) (hR : R ∈ N) (hO : O ∈ N) : pad o R O ∈ N := by
   have h0 := empty_mem N
   exact sep_mem_of_definable (by zfdef) (prod_mem hO hO)
+
+/-- The extension of an order with countable traces has countable traces. -/
+theorem _root_.TopologyByExample.Forcing.CountableTraces.hasCountableTraces_pad {O R : ZFSet.{u}}
+    (h : CountableTraces (aleph1In N) R) (hO : aleph1In N ⊆ O) {Q : ForcingPoset N}
+    (hQP : Q.P = O) (hQl : Q.le = pad (aleph1In N) R O) : HasCountableTraces N Q := by
+  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
+  have hm {k p : ZFSet.{u}} (hk : k ∈ O) (hp : p ∈ O) : Q.Compat k p ↔
+      Meets (aleph1In N) R (ret (aleph1In N) k) (ret (aleph1In N) p) := by
+    have hle {a b : ZFSet.{u}} : Q.Le a b ↔ a ∈ O ∧ b ∈ O ∧
+        ZFSet.pair (ret (aleph1In N) a) (ret (aleph1In N) b) ∈ R := by
+      rw [ForcingPoset.Le, hQl, pair_mem_pad h0]
+    constructor
+    · rintro ⟨ρ, -, h1, h2⟩
+      exact ⟨_, ret_mem h0, (hle.mp h1).2.2, (hle.mp h2).2.2⟩
+    · rintro ⟨ρ, hρ, h1, h2⟩
+      rw [← ret_of_mem hρ] at h1 h2
+      exact ⟨ρ, hQP ▸ hO hρ, hle.mpr ⟨hO hρ, hk, h1⟩, hle.mpr ⟨hO hρ, hp, h2⟩⟩
+  intro A hA hAO hAc
+  have hA' : A ∩ aleph1In N ∈ N := inter_mem hA aleph1In_mem
+  obtain ⟨δ, hδ, hs⟩ := exists_bound_of_isCountableIn_aleph1 (M := N)
+    (A := insert ∅ (A ∩ aleph1In N)) (insert_mem (empty_mem N) hA') (fun x hx ↦ by
+      rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+      exacts [h0, (ZFSet.mem_inter.mp hx).2])
+    (isCountableIn_insert (empty_mem N) hA' (isCountableIn_of_subset hA' hA
+      (fun _ h ↦ (ZFSet.mem_inter.mp h).1) hAc))
+  obtain ⟨δ', hδ', ht⟩ := h δ hδ
+  have hs' := isOrdinal_aleph1In.isTransitive _ hδ'
+  refine ⟨δ', trans aleph1In_mem hδ', fun x hx ↦ hQP ▸ hO (hs' hx),
+    isCountableIn_of_mem_aleph1In hδ', fun p hp ↦ ?_⟩
+  obtain ⟨q, hq, hpq⟩ := ht _ (ret_mem (a := p) h0)
+  refine ⟨q, hq, fun k hk ↦ ?_⟩
+  have hkO := hQP ▸ hAO hk
+  rw [hm hkO (hQP ▸ hp), hm hkO (hO (hs' hq)), ret_of_mem (hs' hq)]
+  refine hpq _ (hs _ ?_)
+  by_cases h : k ∈ aleph1In N
+  · rw [ret_of_mem h]
+    exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_inter.mpr ⟨hk, h⟩)
+  · rw [ret, ite_eq_right h]
+    exact ZFSet.mem_insert _ _
 
 /-- The property of being a padded order is expressed by a bounded formula. -/
 theorem pureDelta0_pad (P o R O : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
