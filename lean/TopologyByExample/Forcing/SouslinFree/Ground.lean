@@ -142,6 +142,12 @@ theorem exists_catches_cones (hCH : CHIn N) :
   obtain ⟨ξ, hξ, hβξ⟩ := hu β hβ
   exact ZFSet.mem_asymm hβξ (hb ξ hξ)
 
+/-- The stages do not change the first uncountable cardinal. -/
+theorem Book.aleph1_stage {M : CTM.{u}} (B : Book M) {α : ZFSet.{u}} (hα : B.Index α)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset hα) K) :
+    aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
+  ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hK
+
 /-- The continuum hypothesis holds in the extensions by all stages before `ω₂`. -/
 theorem Book.chIn_stage {M : CTM.{u}} (B : Book M) (hCH : CHIn M.carrier) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}

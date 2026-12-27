@@ -2995,6 +2995,7 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.RandomTreeIteration.QSet
 public import TopologyByExample.Forcing.RandomTreeIteration.Reals
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
+public import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.RandomTrees.AlternatingIdeals
 public import TopologyByExample.Forcing.RandomTrees.Definable

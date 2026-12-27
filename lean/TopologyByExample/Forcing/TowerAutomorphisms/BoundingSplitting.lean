@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.TowerAutomorphisms.Catching
 
@@ -42,7 +43,6 @@ theorem catches_tower (ok : D.Ok M.carrier) (hD : D.Full M.carrier) (ht : IsTowe
     (hG : IsGeneric (B.poset hα) G) :
     Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h0 {y : ZFSet.{u}} (hy : y ∈ ({∅} : ZFSet.{u})) : y = ∅ := ZFSet.mem_singleton.mp hy
   refine (catchesLabelled_tower ok hD ht (Z := {∅}) (F := ZFSet.omega)
     (singleton_mem (empty_mem _)) hω (fun O hO ↦ ⟨O, hO, fun _ h ↦ h⟩) (fun y hy k hk ↦ ?_) hI
@@ -72,25 +72,11 @@ theorem bounding_splitting_eq_aleph1 (hCH : CHIn M.carrier) (ok : D.Ok M.carrier
     BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG
-  obtain ⟨x, hx, hxf, hc⟩ := exists_catches_cones hCH
-  have hxf' : ZFSet.IsFunc (aleph1In (M.extend _ hG).carrier)
-      (cantorRealsIn (M.extend _ hG).carrier) x := by
-    rw [h1]
-    refine ⟨fun z hz ↦ ?_, hxf.2⟩
-    obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hxf.1 hz)
-    obtain ⟨hyM, hyf⟩ := mem_cantorRealsIn.mp hy
-    exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨hMG hyM, hyf⟩⟩
-  have hr : HasRuns (M.extend _ hG).carrier x :=
-    hasRuns_of_catches (N₀ := M.carrier) fun k hk b hb ↦ by
-      have hbM := trans (trans hω (zfNat_mem_omega 2)) hb
-      rw [h1]
-      exact catches_tower ok hD ht (prod_mem hω hω)
-        (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega) (runs_mem hW hx hbM)
-        (starts_mem hk) (fun e he ↦ subset_of_mem_starts he) spined_runs (hc.runs hk hb) hα hG
-  exact ⟨hr.boundingNumberEqAleph1In (hMG hx) hxf', hr.splittingNumberEqAleph1In (hMG hx) hxf'⟩
+  refine KeepsSpined.boundingNumber_and_splittingNumber (fun r hr E hE hEI hs h ↦ ?_) hCH hMG h1
+  exact catches_tower ok hD ht (prod_mem hω hω)
+    (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega) hr hE hEI hs h hα hG
 
 end TopologyByExample.Forcing.Tower

@@ -236,11 +236,6 @@ variable {M : CTM.{u}}
   ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
     Companion (M.extend _ hK).carrier I L (B.rel hα K) (B.listed (B.index_lt hα) F K)
 
-/-- The stages do not change the first uncountable cardinal. -/
-theorem aleph1_stage (B : Book M) {α : ZFSet.{u}} (hα : B.Index α) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (B.poset hα) K) : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-  ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hK
-
 /-- **The iteration.** Each stage uses the companion of some relation, and the companion of each
 relation is used at arbitrarily late stages. -/
 theorem exists_companion_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {I L : ZFSet.{u}}
