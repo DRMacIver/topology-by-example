@@ -74587,7 +74587,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Rogers), Question 2, p. 160",
       "axioms_or_forcing_note": "ZFC (rigid 1-dimensional HI continua exist, e.g., Cook's continuum)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether there exists a rigid finite-dimensional HI continuum of dimension > 1. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Reńska, Rigid hereditarily indecomposable continua, Topology Appl. 126 (2002) 145-152, DOI 10.1016/S0166-8641(02)00075-5 (Zbl 1017.54018); full text audited; not yet formalised here.",
+      "status_notes": "Resolved positively in ZFC. The construction over the pseudo-arc gives a rigid hereditarily indecomposable metric continuum of covering dimension exactly two. Krzempek and Pol (2007), §§2–3, arXiv:1704.06782, discuss condensation and attribute the higher-dimensional result to M. Reńska (2002). The proof here distinguishes finite groups of exceptional fibres by their sizes.",
       "rank": 2522,
       "id": "TBE-OP-2522"
     },
