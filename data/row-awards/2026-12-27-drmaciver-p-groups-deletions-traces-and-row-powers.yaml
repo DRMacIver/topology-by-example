@@ -1,0 +1,18 @@
+id: 2026-12-27-drmaciver-p-groups-deletions-traces-and-row-powers
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-1548-a670ae760
+head_snapshot: 2026-12-27-1705-1e17f1ccc
+delta_bits_mature: 0.007581
+points: 22
+commit: "1e17f1ccc"
+notes: >-
+  David R. MacIver directed all the spaces and theorems added between the
+  two measurements (Codex), merged in #2124. They are from #2063, #2066 to
+  #2068, #2084, #2085, #2087 to #2090 and #2111 to #2121: twin incidence
+  spaces, Boolean P-groups, nowhere dense deletions, analytic traces, row
+  powers, gamma towers and Michael scale powers.

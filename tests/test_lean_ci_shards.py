@@ -956,6 +956,53 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
+def test_shared_plane_inputs_have_one_owner_and_are_built_before_use():
+    shards = _load_shards_module()
+    base = "TauCeti.Foundation"
+    shared = "TauCeti.Homology"
+    plane = "TauCetiPlane.Disc"
+    hs = {f"HSFormal.Part{i}" for i in range(21)}
+    deps = {base: set(), shared: {base}, plane: {shared}}
+    deps.update({m: {shared} for m in hs})
+    deps.update({f"MLC.Part{i}": {plane} for i in range(12)})
+    mods = set(deps)
+    rdeps = {m: {n for n in mods if m in deps[n]} for m in mods}
+    cpu = dict.fromkeys(mods, 1.0)
+    groups, merge = shards._compute_silo_groups(mods, set(), deps, rdeps, cpu, 17)
+    assert groups == [hs]
+    assert not merge
+    for w0 in (set(), {base}, {base, shared}):
+        rec = shards._make_silo_record("00", hs, 1.0, deps, rdeps, cpu, w0)
+        assert set(rec["upload_modules"]) == hs
+        assert set(rec["shared_inputs"]) == {base, shared} - w0
+        assert rec["build_count"] == len(hs) + 2 - len(w0)
+        assert set(rec["targets"]) == hs
+        plan = {
+            "num_waves": 2,
+            "waves": [["w0"], ["w1"]],
+            "shards": {
+                "w0": {"wave_index": 0, "upload_modules": sorted(w0), "lint_modules": []},
+                "w1": {
+                    "wave_index": 1,
+                    "upload_modules": sorted(mods - hs - w0),
+                    "lint_modules": [],
+                },
+                rec["id"]: rec,
+            },
+            "silos": [{"shard_id": rec["id"]}],
+            "wave_lint": {},
+            "merge": {"modules": [], "lint_modules": []},
+        }
+        shards.verify_plan(plan, mods, deps)
+        rec["shared_inputs"].append(plane)
+        with pytest.raises(AssertionError, match="Invalid shared inputs"):
+            shards.verify_plan(plan, mods, deps)
+        if shared not in w0:
+            rec["shared_inputs"] = []
+            with pytest.raises(AssertionError, match="depends outside"):
+                shards.verify_plan(plan, mods, deps)
+
+
 def test_fallback_rejoins_finished_silo(monkeypatch):
     """Force the grid to run out of waves even on a small graph, in both planners."""
     shards = _load_shards_module()

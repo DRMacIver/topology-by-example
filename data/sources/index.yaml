@@ -37,6 +37,50 @@
     The Borel intersection condition is given on p. 58. Item 5 on
     pp. 60–61 discusses density, category and connectedness.
 
+- id: jaswal-mandelbrot-locally-connected
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: The Mandelbrot set is locally connected
+  edition: Preprint, version 3
+  year: 2026
+  doi: 10.5281/zenodo.25506929
+  url: https://doi.org/10.5281/zenodo.25506929
+
+- id: jaswal-primitive-copies
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: The size of primitive copies of the Mandelbrot set and local connectivity
+  edition: Preprint, version 3
+  year: 2026
+  doi: 10.5281/zenodo.25506930
+  url: https://doi.org/10.5281/zenodo.25506930
+
+- id: jaswal-satellite-parameters
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators
+  edition: Preprint, version 2
+  year: 2026
+  doi: 10.5281/zenodo.25506943
+  url: https://doi.org/10.5281/zenodo.25506943
+
+- id: mlc-audit
+  kind: reference
+  authors: [MLC audit project]
+  title: Audit of Jaswal’s Mandelbrot papers
+  edition: Private edition 1.0.0
+  year: 2026
+  url: https://github.com/elliotglazer/mlc-audit/tree/audit-v1.0.0
+  notes: >-
+    AI-assisted audit. The repository names no individual author.
+
+- id: kurik-mandelbrot
+  kind: reference
+  authors: [Kaarel Kurik]
+  title: The Mandelbrot set is locally connected, in Lean 4
+  year: 2026
+  url: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]

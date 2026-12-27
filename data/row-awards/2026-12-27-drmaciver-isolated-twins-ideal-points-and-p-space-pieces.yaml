@@ -1,0 +1,18 @@
+id: 2026-12-27-drmaciver-isolated-twins-ideal-points-and-p-space-pieces
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-1454-3727cb474
+head_snapshot: 2026-12-27-1548-a670ae760
+delta_bits_mature: 0.022188
+points: 66
+commit: "a670ae760"
+notes: >-
+  David R. MacIver directed all the spaces and theorems added between the
+  two measurements (Codex), merged in #2122. They are from #2058, #2059,
+  #2061 and #2062: one-point spaces of ideals, pieces of ranked P-spaces
+  and isolated twin pairs. The one pull request in that batch by another
+  contributor, #2100, changed no input to the bounds.

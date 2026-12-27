@@ -71,6 +71,211 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Quadratic dynamics and plane continua
+
+* [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
+  parameter space, its boundary, interior and exterior. The
+  [local connectivity proof](TopologyByExample/Spaces/Mandelbrot/LocalConnectivity.lean)
+  ends with a statement in terms of the bounded critical orbit alone.
+  [Proof guide, source revisions and checks](ComplexDynamics/README.md) relates
+  the imported estimates to the audit of Jaswal's papers.
+* In `Spaces/Mandelbrot/`, `Hyperbolicity` identifies the interior with the
+  attracting locus and proves density of hyperbolicity. `JordanRegions`,
+  `Retractions`, `Access`, `RealCantor` and `BoundaryGroups` apply the
+  local connectivity theorem. `RegionGroups` computes homotopy and
+  homology invariants of the two open parts of the parameter plane.
+* The two Julia set entries are [QuadraticJuliaSets](TopologyByExample/Spaces/QuadraticJuliaSets.lean)
+  and [FilledQuadraticJuliaSets](TopologyByExample/Spaces/FilledQuadraticJuliaSets.lean).
+  Their [theory](TopologyByExample/Theorems/ComplexDynamics/) includes the
+  shift conjugacy for escaping parameters, local connectivity for finite
+  critical orbits, the quarter-disc theorem and the partition by the number
+  of bounded complementary domains.
+* [CremerBoundaries](TopologyByExample/Spaces/Mandelbrot/CremerBoundaries.lean)
+  extends the multiplier coordinate to each component boundary and locates
+  a residual set of Cremer parameters there.
+  [CremerAccumulation](TopologyByExample/Spaces/Mandelbrot/CremerAccumulation.lean)
+  identifies the closure of this locus with the Mandelbrot boundary.
+  [QuadraticPathImages](TopologyByExample/Theorems/ComplexDynamics/QuadraticPathImages.lean)
+  shows that a countable family of paths in a Julia set which fails to
+  be locally connected misses a dense subset.
+* [PlaneTopology](TopologyByExample/Theorems/PlaneTopology/) develops
+  conformal boundary extension, Torhorst's theorem, monotone retractions
+  and the relation between external accesses and components after deletion.
+  The unlinked sets of external angles prove a finite bound on disjoint
+  large subcontinua of a locally connected full continuum’s boundary.
+  [BoundarySubsets](TopologyByExample/Spaces/Mandelbrot/BoundarySubsets.lean)
+  and [QuadraticHereditary](TopologyByExample/Theorems/ComplexDynamics/QuadraticHereditary.lean)
+  deduce local connectedness of every connected subset and hereditary
+  decomposability in the parameter and dynamical planes.
+  `Theorems.CurveGroups` detects semilocal simple connectivity by
+  countability of rational first homology and applies to the Hawaiian
+  earring as well as the parameter and dynamical planes.
+* [JordanContacts](TopologyByExample/Theorems/PlaneTopology/JordanContacts.lean)
+  and [NullInteriorComponents](TopologyByExample/Theorems/PlaneTopology/NullInteriorComponents.lean)
+  bound the intersection and diameter of interior components.
+  [SmallLoops](TopologyByExample/Spaces/Mandelbrot/SmallLoops.lean)
+  and [QuadraticSmallLoops](TopologyByExample/Theorems/ComplexDynamics/QuadraticSmallLoops.lean)
+  use the small components to construct a continuum of loops in each
+  neighbourhood, distinguishable by integer-valued characters.
+* [WildPoints](TopologyByExample/Theorems/WildPoints.lean) identifies the
+  failure of semilocal simple connectivity at a point of a locally path
+  connected curve. [FiniteOpenCircles](TopologyByExample/Theorems/FiniteOpenCircles.lean)
+  lifts small circles through maps with finite fibres, including at branch
+  points. [QuadraticHomotopy](TopologyByExample/Theorems/ComplexDynamics/QuadraticHomotopy.lean)
+  compares the homotopy types of Julia sets. See
+  [BoundaryHomotopy](TopologyByExample/Spaces/Mandelbrot/BoundaryHomotopy.lean)
+  for the parameter boundary and [QuadraticComparisons](TopologyByExample/Theorems/ComplexDynamics/QuadraticComparisons.lean)
+  for the Menger curve and Hawaiian earring.
+* [ResidualFibres](TopologyByExample/Theorems/ResidualFibres.lean)
+  commutes fibrewise closure with taking a fibre at generic parameters.
+  [DenseCriticalOrbits](TopologyByExample/Spaces/Mandelbrot/DenseCriticalOrbits.lean)
+  and [CriticalOmegaLimit](TopologyByExample/Spaces/Mandelbrot/CriticalOmegaLimit.lean)
+  apply this to the Mandelbrot boundary. [CantorParameters](TopologyByExample/Spaces/Mandelbrot/CantorParameters.lean)
+  constructs Cantor sets of transcendental examples in each open patch.
+* [MovingFrontiers](TopologyByExample/Theorems/MovingFrontiers.lean),
+  [InteriorStability](TopologyByExample/Theorems/InteriorStability.lean)
+  and [IncreasingCompactFamilies](TopologyByExample/Theorems/IncreasingCompactFamilies.lean)
+  give general results about the Vietoris topology.
+  [JuliaContinuity](TopologyByExample/Spaces/Mandelbrot/JuliaContinuity.lean)
+  classifies the points of Hausdorff continuity of the Julia set and
+  [QuadraticApproximation](TopologyByExample/Theorems/ComplexDynamics/QuadraticApproximation.lean)
+  gives uniform convergence of the finite backward orbits of fixed points
+  on compact sets of parameters with empty filled interior.
+* [SpecialisedResultants](TopologyByExample/Theorems/SpecialisedResultants.lean)
+  detects common zeros after specialisation, as used in
+  [QuadraticMultiplierFibres](TopologyByExample/Theorems/ComplexDynamics/QuadraticMultiplierFibres.lean).
+  [UnicriticalOrbits](TopologyByExample/Theorems/UnicriticalOrbits.lean)
+  relates integrality of a preperiodic point to integrality of the parameter.
+  [RationalParameters](TopologyByExample/Theorems/ComplexDynamics/RationalParameters.lean)
+  classifies the rational parameters with finite critical orbit.
+* [OrbitShadowing](TopologyByExample/Theorems/OrbitShadowing.lean)
+  and [ExpandingMatches](TopologyByExample/Theorems/ExpandingMatches.lean)
+  match expanding dynamics on nearby compact sets by following orbits.
+  [JuliaStability](TopologyByExample/Spaces/Mandelbrot/JuliaStability.lean)
+  characterises stability by the existence of conjugacies near the identity.
+  [HolomorphicSemiconjugacy](TopologyByExample/Theorems/ComplexDynamics/HolomorphicSemiconjugacy.lean)
+  proves holomorphic dependence from continuity and a dense set of finite orbits.
+  [JuliaPlaneMotion](TopologyByExample/Spaces/Mandelbrot/JuliaPlaneMotion.lean)
+  extends the local motion to the plane and transports the filled sets too.
+* [RingQuasiconformal](TopologyByExample/Theorems/PlaneTopology/RingQuasiconformal.lean)
+  and [QuasicircleGeometry](TopologyByExample/Theorems/PlaneTopology/QuasicircleGeometry.lean)
+  develop bounded turning estimates.
+  [CardioidCusp](TopologyByExample/Theorems/ComplexDynamics/CardioidCusp.lean)
+  applies them in the parameter plane. The
+  [parabolic directions](TopologyByExample/Theorems/ComplexDynamics/ParabolicDirections.lean)
+  of an inverse orbit detect the cusp in the dynamical plane.
+  [JuliaQuasicircles](TopologyByExample/Spaces/Mandelbrot/JuliaQuasicircles.lean)
+  separates the Jordan and quasicircle loci.
+* [JuliaGraphs](TopologyByExample/Theorems/ComplexDynamics/JuliaGraphs.lean)
+  studies pairs consisting of a parameter and a point in its Julia or filled
+  Julia set. [JuliaGraphFrontier](TopologyByExample/Spaces/Mandelbrot/JuliaGraphFrontier.lean)
+  identifies the frontier of the closed graph of bounded orbits.
+  [JuliaGraphCategory](TopologyByExample/Spaces/Mandelbrot/JuliaGraphCategory.lean)
+  and [JuliaGraphLocalConnectivity](TopologyByExample/Spaces/Mandelbrot/JuliaGraphLocalConnectivity.lean)
+  locate the failures of local compactness and local connectedness.
+  [BoundaryGraphGroups](TopologyByExample/Spaces/Mandelbrot/BoundaryGraphGroups.lean)
+  uses sections to obtain split injections on homotopy and homology groups.
+* [ContinuousRoots](TopologyByExample/Theorems/PlaneTopology/ContinuousRoots.lean)
+  lifts paths through power maps even at zero. This yields
+  [quadratic path lifting](TopologyByExample/Theorems/ComplexDynamics/QuadraticPathLifts.lean).
+  [RealJuliaCoding](TopologyByExample/Theorems/ComplexDynamics/RealJuliaCoding.lean)
+  tracks the full shift up to the limiting interval at parameter `-2`.
+  [JuliaDensePaths](TopologyByExample/Spaces/Mandelbrot/JuliaDensePaths.lean)
+  uses both results to exhibit dense path components.
+  [JuliaSelectionObstruction](TopologyByExample/Theorems/ComplexDynamics/JuliaSelectionObstruction.lean)
+  rules out continuous selections over large parameter circles.
+* [MappingCylinder](TopologyByExample/Theorems/MappingCylinder.lean)
+  gives a deformation fixing the base. For totally disconnected labels
+  [CylinderFixedPoints](TopologyByExample/Theorems/CylinderFixedPoints.lean)
+  transfers the fixed point property in both directions. Applications include
+  [Cantor cube cones](TopologyByExample/Spaces/CantorFanCylinder.lean)
+  and the [real Julia strip](TopologyByExample/Spaces/QuadraticJuliaStrip.lean).
+  [CylinderPaths](TopologyByExample/Theorems/CylinderPaths.lean)
+  and [CylinderNoncuts](TopologyByExample/Theorems/CylinderNoncuts.lean)
+  distinguish the effects of puncturing the strip on connectedness and
+  path connectedness.
+* [CountablePerfectClosure](TopologyByExample/Theorems/CountablePerfectClosure.lean)
+  identifies copies of the rationals among
+  [parameters](TopologyByExample/Spaces/Mandelbrot/CountableParameters.lean),
+  [backward orbits](TopologyByExample/Theorems/ComplexDynamics/JuliaBackwardTopology.lean)
+  and [cut points](TopologyByExample/Theorems/ComplexDynamics/RealJuliaStripCutLocus.lean).
+* [MarkedMandelbrotSets](TopologyByExample/Spaces/MarkedMandelbrotSets.lean)
+  treats the starting point as a second parameter.
+  [MarkedConnectivity](TopologyByExample/Spaces/Mandelbrot/MarkedConnectivity.lean)
+  characterises both connectedness and local connectedness of the sets and
+  their boundaries. It uses
+  [holomorphic motions of totally disconnected sets](TopologyByExample/Theorems/PlaneTopology/PlaneMotionSections.lean)
+  to exclude nontrivial components outside the ordinary Mandelbrot set.
+  [MarkedReal](TopologyByExample/Spaces/Mandelbrot/MarkedReal.lean)
+  gives the exact transition to Cantor space for real marks.
+* [MarkedSections](TopologyByExample/Theorems/ComplexDynamics/MarkedSections.lean)
+  and [MarkedRecurrence](TopologyByExample/Theorems/ComplexDynamics/MarkedRecurrence.lean)
+  allow an entire starting point depending on the parameter. On the
+  boundary, short repelling landings are dense and the generic orbit
+  accumulates on the whole Julia set.
+* [LemniscateBounds](TopologyByExample/Theorems/PlaneTopology/LemniscateBounds.lean)
+  controls leading coefficients by values on monic lemniscates.
+  [UnicriticalRigidity](TopologyByExample/Theorems/ComplexDynamics/UnicriticalRigidity.lean)
+  applies this to pairs of polynomial families in every degree greater
+  than one. Even inclusion of a boundary in the other locus determines
+  the family under the stated degree and monicity hypotheses.
+* [CompactFibreRecovery](TopologyByExample/Theorems/CompactFibreRecovery.lean)
+  recovers continuous functions of a parameter from intermediate compact
+  sets. [QuadraticRecovery](TopologyByExample/Theorems/ComplexDynamics/QuadraticRecovery.lean)
+  applies this to the Julia parameter and the squared starting point.
+  [QuadraticSeparation](TopologyByExample/Theorems/ComplexDynamics/QuadraticSeparation.lean)
+  gives a uniform Hausdorff gap between the two families.
+* [FrontierComponents](TopologyByExample/Theorems/PlaneTopology/FrontierComponents.lean)
+  preserves the space of components and their diameters on passing to
+  the boundary of a full plane compactum.
+  [CantorPatchActions](TopologyByExample/Theorems/CantorPatchActions.lean)
+  realises countable groups in the pointwise stabiliser of any finite
+  set using a single open Cantor patch.
+  [MarkedActions](TopologyByExample/Spaces/Mandelbrot/MarkedActions.lean)
+  applies this to every noncritical mark.
+* [JordanFilling](TopologyByExample/Theorems/PlaneTopology/JordanFilling.lean)
+  asks whether each Jordan curve in a plane set encloses only points of
+  the set. [PeanoHulls](TopologyByExample/Theorems/PlaneTopology/PeanoHulls.lean)
+  gives extensions and based contractions with control of the image.
+  [JordanDetection](TopologyByExample/Theorems/PlaneTopology/JordanDetection.lean)
+  tests the condition by vanishing of first homology over any nonzero
+  commutative ring.
+  [JordanPaths](TopologyByExample/Theorems/PlaneTopology/JordanPaths.lean)
+  applies the test locally. [ThinHomology](TopologyByExample/Theorems/PlaneTopology/ThinHomology.lean)
+  applies the compact factorisation tests to arbitrary subsets of the
+  plane with empty interior.
+* [EntireFamilyBounds](TopologyByExample/Theorems/PlaneTopology/EntireFamilyBounds.lean)
+  applies the maximum principle to the pointwise bounded locus of a
+  family with a continuous majorant there.
+  [UnicriticalFilling](TopologyByExample/Theorems/ComplexDynamics/UnicriticalFilling.lean)
+  handles simultaneous bounded orbits on entire sections.
+  [QuadraticFilling](TopologyByExample/Theorems/ComplexDynamics/QuadraticFilling.lean)
+  proves that positive homotopy and singular homology vanish on both
+  kinds of filled fibre, even in the absence of local connectedness.
+  [ComponentCardinality](TopologyByExample/Theorems/ComponentCardinality.lean)
+  calculates degree-zero rank, with applications to
+  [Julia sets](TopologyByExample/Theorems/ComplexDynamics/QuadraticHomology.lean)
+  and [marked loci](TopologyByExample/Spaces/Mandelbrot/MarkedHomology.lean).
+* [The twice-punctured plane](TopologyByExample/Spaces/TwicePuncturedPlane.lean)
+  [deforms onto two tangent circles](TopologyByExample/Theorems/PlaneTopology/TwoPunctureHomotopy.lean).
+  Together with the circle it models
+  [ordered triples](TopologyByExample/Spaces/OrderedPlaneTriples.lean) up to homotopy.
+  [Rotating inverse branches](TopologyByExample/Theorems/ComplexDynamics/RotatingBranch.lean)
+  realise the two factors as [coordinates of escaping orbits](TopologyByExample/Theorems/ComplexDynamics/EscapeTriangleSections.lean).
+  [EscapeConfigurations](TopologyByExample/Theorems/ComplexDynamics/EscapeConfigurations.lean)
+  splits the pure braid group on three strands off their fundamental group.
+* [Independent loops](TopologyByExample/Theorems/IndependentLoops.lean)
+  and [independent homology classes](TopologyByExample/Theorems/IndependentHomology.lean)
+  give lower bounds for the [groups of escaping pairs](TopologyByExample/Spaces/QuadraticEscapeGroups.lean).
+  [CountableHomology](TopologyByExample/Theorems/CountableHomology.lean)
+  bounds homology in locally contractible hereditarily Lindelöf spaces.
+  [EuclideanDetection](TopologyByExample/Theorems/EuclideanDetection.lean)
+  tests classes on open subsets by punctures.
+  [FieldTests](TopologyByExample/Theorems/FieldTests.lean)
+  passes from fields to integral homology. In particular
+  [homology above degree two vanishes for escaping pairs](TopologyByExample/Spaces/QuadraticEscapeHigher.lean),
+  obstructing a homotopy section for four or more points.
+
 ### Covering properties, local bases and cardinal functions
 
 The [module index](../notes/property-expansion/modules.md) links to the individual proofs.

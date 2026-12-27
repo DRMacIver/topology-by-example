@@ -34,3 +34,5 @@ neighbourhoods are the parts of the earring to the left of a vertical line $x = 
 union of whole small circles and arcs of the large ones; away from $o$, since
 [inversion carries each circle onto a straight line](results/inversion.md), small neighbourhoods
 are arcs of a single circle.
+The origin is [the unique wild point](results/wild-point.md).
+Every map homotopic to the identity [fixes it](results/fixed-origin.md).
