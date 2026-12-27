@@ -141,7 +141,6 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
     refine sep_mem_of_definable ?_ (powersetIn_mem hPP)
     unfold IsFarOn IsSplittingFarOn
     zfdef
-    exact DefTerm.union (.var _) (.var _)
   let X := ZFSet.prod {o} F
   have hX : X ∈ N.carrier := prod_mem (singleton_mem ho) hF
   -- the name for the second step
