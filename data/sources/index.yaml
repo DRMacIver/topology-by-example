@@ -2005,6 +2005,31 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
+- id: tsaban-2026-d-space-v3
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v3
+  notes: >-
+    Version 3 of 27 September 2026. Theorem 4.1 announces the hereditary
+    Lindelöf countable power example under CH. Theorem 4.4 states the
+    stronger pattern conclusion under diamond.
+- id: gruenhage-szeptycki-2011-game
+  kind: reference
+  authors: [Gary Gruenhage, Paul J. Szeptycki]
+  title: A game and its relation to netweight and D-spaces
+  year: 2011
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 52
+  pages: '561–568'
+  url: https://cmuc.karlin.mff.cuni.cz/cmuc1104/abs/gruesze.htm
+  notes: >-
+    The games are defined on page 561. Theorem 2 uses the strategy
+    of offering the uncovered points. Questions 3 and 4 concern spaces
+    satisfying hereditary Lindelöf conditions on powers.
+
 - id: tsaban-2026-d-space-v2
   kind: reference
   authors: [Boaz Tsaban]
