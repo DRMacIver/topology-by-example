@@ -15,8 +15,9 @@ public import TopologyByExample.Forcing.Preservation.PowerBounds
 /-!
 # The length of a tower has uncountable cofinality
 
-A tower whose length has size at most `ℵ₁` has a subsequence of length `ω₁` which is a tower. So if
-the tower number is not `ℵ₁` and `𝔠 ≤ ℵ₂`, then `𝔱 = 𝔠`.
+No countable set is cofinal in the length of a tower. If there is a tower whose length has size at
+most `ℵ₁`, then there is a tower of length `ω₁`. So if there is no tower of length `ω₁` and
+`𝔠 ≤ ℵ₂`, then `𝔱 = 𝔠`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

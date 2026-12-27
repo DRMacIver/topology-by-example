@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RothbergerAndCH
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -532,6 +532,6 @@ theorem chIn_implies_existsSierpinskiSetIn (hCH : CHIn M) : ExistsSierpinskiSetI
     ext x; simp only [ZFSet.mem_sep, hAvIff x c hcIn, not_not]
   exact hEq ▸ hSMeet c hcIn
 
-end RothbergerAndCH
+end
 
 end TopologyByExample.Forcing

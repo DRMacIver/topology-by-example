@@ -13,8 +13,9 @@ public import TopologyByExample.Forcing.Submodels.Elementary
 /-!
 # Deciding values inside a submodel
 
-Let `N` be an elementary submodel of `H(θ)` which contains the poset and a name. The dense sets of
-conditions which decide a value of the name lie in `N`, and decided values are witnessed in `N`.
+Let `N` be an elementary submodel of `H(θ)` which contains the poset and a name, where `θ > ω₁` is
+regular and the power set of the poset lies in `H(θ)`. The set of conditions which decide a value of
+the name lies in `N`, and values decided by conditions in `N` are witnessed in `N`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

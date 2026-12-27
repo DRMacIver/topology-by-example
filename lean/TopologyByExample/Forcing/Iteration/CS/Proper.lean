@@ -657,8 +657,8 @@ theorem csIter_shelah_limit_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSp
     rwa [hSetEq] at hRes
   exact ⟨r, hrP, hrRestrβ, hrGen, hrCL0⟩
 
-/-- If every iterand `Q_γ` (`γ ∈ κ`) of a countable-support iteration is forced to be proper, then
-`CSIterShelahIH M spec hα` holds for EVERY `α ∈ insert κ κ`. -/
+/-- If every iterand `Q_γ` (`γ ∈ κ`) of a countable support iteration is forced to be proper, then
+the extension property `CSIterShelahIH M spec hα` holds for every `α ∈ insert κ κ`. -/
 theorem csIter_shelah_extension {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     (hAllProp : CSIterAllProper M spec) :
     ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), CSIterShelahIH M spec hα := by

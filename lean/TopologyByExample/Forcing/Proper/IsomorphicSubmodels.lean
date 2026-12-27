@@ -17,8 +17,10 @@ public import TopologyByExample.Forcing.Proper.SkolemHullFamily
 /-!
 # Isomorphic elementary submodels
 
-Under CH, for every countable set there are two countable elementary submodels which contain it,
-contain different ordinals below `ω₂`, and are isomorphic by a map which fixes their common part.
+Assume CH and let `S₀` be a countable nonempty subset of `H(θ)`, where `ω₂ ⊆ H(θ)`. There are
+`i < j < ω₂` and two countable elementary submodels of `H(θ)` which contain `S₀`, the first with `i`
+and the second with `j` as a member, and an isomorphism which maps `i` to `j` and fixes their common
+part.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -77,7 +79,9 @@ private theorem pureDelta0_isoWitness :
         (((PureDelta0.pair_mem 3 2 8).iff (PureDelta0.mem 1 0)).and
          ((PureDelta0.pair_mem 3 2 9).iff (PureDelta0.eq 1 0))))))))))))))))
 
-/-- One-step closure condition for `exists_isomorphic_submodels_of_ch`. -/
+/-- The ordinal `β` is closed over `α`: `α ∈ β`, `β` contains the ordinals below `ω₂` in `Nmap(ξ)`
+for `ξ ∈ α`, and each diagram `(e_C, D, E)` with `ran e_C ⊆ α ∪ ⋃_{ξ ∈ α} Nmap(ξ)` which is realized
+above `α` is realized above `α` by some `ξ' ∈ β`. -/
 private def IsoStepCond (w2 Nmap H PH W3 PW3Sq BSp ESp α β : ZFSet.{u}) : Prop :=
   α ∈ β ∧
   (∀ ξ ∈ α, ∀ N ∈ PH, ZFSet.pair ξ N ∈ Nmap → ∀ x ∈ N, x ∈ w2 → x ∈ β) ∧

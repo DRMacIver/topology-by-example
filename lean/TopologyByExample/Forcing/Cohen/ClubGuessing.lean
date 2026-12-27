@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1APowersetAndCohen
+section
 
 /-- Any countable forcing poset preserves `GCHIn`. -/
 theorem countable_forcing_preserves_gchIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
@@ -112,7 +112,9 @@ private theorem b3_exists_disjoint_of_finite {M : Set ZFSet.{u}} [TransitiveMode
       (let ⟨g, hgM, hgInj, _⟩ := hasBijectionIn_symm hnM hTM ⟨e, heM, heBij⟩; ⟨g, hgM, hgInj⟩)
   exact hKInf (isFiniteIn_of_hasInjectionIn_zfNat hKM hKToN)
 
-/-- `D_ok ∈ M`. -/
+/-- The following set of conditions belongs to `M`: those `r` for which there is a club `C` of limit
+ordinals `α` such that, for all `β ∈ α` and `t ≤ r`, some `u ≤ t` lies below a member of `F(ξ)` for
+a point `ξ > β` of the ladder at `α`. -/
 private theorem b3_cohen_clubStar_dok_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {L F : ZFSet.{u}} (hLM : L ∈ M)
     (hLLad : ∀ α ∈ aleph1In M, IsLimitOrdinal α → IsLadder α (apply L α))
@@ -229,7 +231,8 @@ private theorem b3_cohen_clubStar_dok_mem {M : Set ZFSet.{u}} [TransitiveModel M
         apply F (apply (apply L α) n), apply_mem hFM (hTrans h1M hξ1), rfl, q, hq, huq⟩)
     poset.P_mem
 
-/-- Construct selection function `sel`. -/
+/-- In `M` there is a function which sends every `γ ∈ ω₁` to a pair `(r, ξ)` such that `γ ∈ ξ`,
+`r ≤ p` and `r` lies below a member of `F(ξ)`. -/
 private theorem b3_cohen_clubStar_sel {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {F p : ZFSet.{u}} (hFM : F ∈ M)
     (hFFunc : ZFSet.IsFunc (aleph1In M) (antichainsIn M poset) F) (hpM : p ∈ M)
@@ -340,7 +343,7 @@ private theorem b3_cohen_clubStar_sel {M : Set ZFSet.{u}} [TransitiveModel M]
   have hSApp : S = apply F ξ := (apply_eq_of_mem (isFunction_of_isFunc hFFunc) hFS).symm
   exact ⟨hrp, hγξ, q, hSApp ▸ hqS, hrq⟩
 
-/-- Project `sel` to `pMap` and `ξMap`. -/
+/-- The two coordinates `pMap` and `ξMap` of `sel` belong to `M`. -/
 private theorem b3_cohen_clubStar_extract_maps {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {F p sel : ZFSet.{u}}
     (hSelM : sel ∈ M)
@@ -438,7 +441,9 @@ private theorem b3_cohen_clubStar_extract_maps {M : Set ZFSet.{u}} [TransitiveMo
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hγ, hξ1⟩, γ, hγ, ξ, hξ1, rfl, r, hrP, hγpr⟩)
   rw [hp1, hξ2]; exact hSelSpec γ hγ r hrP ξ hξ1 hγpr
 
-/-- Thin to `B₀`, `pOf`, `domOf`. -/
+/-- There are an uncountable `B₀ ⊆ ω₁` and a function `pOf` on `B₀` which sends `ξ` to a condition
+below `p` and below a member of `F(ξ)`. The function `domOf`, which sends `ξ` to the domain of this
+condition, also belongs to `M`. -/
 private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ F p pMap ξMap : ZFSet.{u}} (hκM : κ ∈ M)
     (hpMapM : pMap ∈ M) (hξMapM : ξMap ∈ M)
@@ -584,7 +589,9 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
   exact ⟨B₀, hB₀M, hB₀Sub, hB₀Unc, pOf, hpOfM, hpOfFunc, hpOfSpec, domOf, hDomOfM, hDomOfFunc,
     hDomOfApp⟩
 
-/-- Δ-system + pigeonhole root. -/
+/-- There is an uncountable `J ⊆ B₀` such that the domains of the conditions `pOf ξ` with `ξ ∈ J`
+form a `Δ`-system with root `R` and all these conditions have the same restriction `r₀` to `R`. The
+union `p ∪ r₀` is a condition below `p`. -/
 private theorem b3_cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ F p B₀ pOf domOf : ZFSet.{u}} (hκM : κ ∈ M)
     (hpP : p ∈ (cohenPoset M κ hκM).P) (hB₀M : B₀ ∈ M) (hB₀Sub : B₀ ⊆ aleph1In M)
@@ -758,7 +765,8 @@ private theorem b3_cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveMode
   exact ⟨I, hIM, hISub, R, hRM, hDelta, r₀, TransitiveModel.trans hFR2M hr₀In,
     J, hJM, fun _ hx => (ZFSet.mem_sep.mp hx).1, hJSub, hJUnc, hr₀SubOf, hrP, hrLeP⟩
 
-/-- Ladder tail `K` is infinite. -/
+/-- If the points of the ladder at `α` which lie in `J` are cofinal in `α`, then infinitely many of
+them lie above `β`. -/
 private theorem b3_cohen_clubStar_k_inf {M : Set ZFSet.{u}} [TransitiveModel M]
     {L α β J : ZFSet.{u}} (hLM : L ∈ M) (hα1 : α ∈ aleph1In M) (hαLim : IsLimitOrdinal α)
     (hLad : IsLadder α (apply L α)) (hβα : β ∈ α) (hJM : J ∈ M)
@@ -874,7 +882,9 @@ private theorem b3_cohen_clubStar_k_inf {M : Set ZFSet.{u}} [TransitiveModel M]
     · exact ZFSet.mem_irrefl γ (heq ▸ hγln)
   exact ⟨hKM, hKInf⟩
 
-/-- Pick `ξ ∈ K` disjoint from `dom t \ R`. -/
+/-- Every condition `t ≤ p ∪ r₀` has an extension below a member of `F(ξ)` for some point `ξ` of the
+ladder at `α` above `β`. The proof takes `ξ ∈ J` such that `dom (pOf ξ)` is disjoint from
+`dom t \ R`. -/
 private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ L F p B₀ I R pOf domOf r₀ J α β t : ZFSet.{u}} (hκM : κ ∈ M)
     (hISub : I ⊆ B₀) (hRM : R ∈ M)
@@ -1183,6 +1193,6 @@ theorem cohenPoset_preserves_clubGuessingStarIn (M : CTM.{u}) {κ : ZFSet.{u}}
     rw [← hAeq]; exact (hFIff ξ hξ1 G hG).mpr ⟨q, hSEq ▸ hqS, hqG⟩
   exact ⟨n, hnW, hξEq.symm ▸ hβξ, hξEq.symm ▸ hξA⟩
 
-end Part1APowersetAndCohen
+end
 
 end TopologyByExample.Forcing

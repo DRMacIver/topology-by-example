@@ -28,7 +28,7 @@ open ZFFormula
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section CCCAndCountablyClosed
+section
 
 /-- Every ccc forcing poset in `M` is proper (every `p ∈ poset.P ∩ N` is already `(N,
 poset)`-generic). -/
@@ -243,6 +243,6 @@ theorem isProperIn_of_isSigmaClosed (poset : ForcingPoset M) (hClosed : IsSigmaC
     IsProperIn M poset :=
   isProperIn_of_isCountablyClosed poset ((isCountablyClosedIn_iff_isSigmaClosed poset).mpr hClosed)
 
-end CCCAndCountablyClosed
+end
 
 end TopologyByExample.Forcing

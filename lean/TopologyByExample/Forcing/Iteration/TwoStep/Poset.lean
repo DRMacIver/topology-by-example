@@ -30,8 +30,9 @@ open ZFFormula
 
 section TwoStepProper
 
-/-- Data for a `P`-name of a forcing poset `(qP, qLe, qOne)` together with a full ambient set
-`B ∈ M` of `P`-names. -/
+/-- Names `qP`, `qLe`, `qOne` for a forcing poset in the extension by `P`, together with a set
+`B ∈ M` of `P`-names such that every name forced by `r ∈ P` into `qP` is forced by `r` to be equal
+to a member of `B`. -/
 structure ForcedPosetData (M : CTM.{u}) (P : ForcingPoset M.carrier) where
   /-- Ambient set in `M` of `P`-names covering all forced elements of `qP`. -/
   B : ZFSet.{u}

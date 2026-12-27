@@ -16,8 +16,8 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Conditions with a prescribed point
 
-Every condition extends to one whose domain contains a given ordinal. The new points form a copy
-of the finite sequences of natural numbers.
+Every condition extends to one whose domain contains a given ordinal below `ω₂`. The new points form
+a copy of the finite sequences of natural numbers.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -713,10 +713,8 @@ private lemma fresh_leftSep_closed {ι B2 : ZFSet.{u}}
           (isFunction_of_isFunc (hDomFin w hw).2).2 (dom s) k _ hLk (htw _ hPT)
         exact hβNot ((hMemB2 s hs n hn _).mpr (Or.inr ⟨t, ht, rfl, hst, k, hk, hnk, hkEq ▸ hPT⟩))
 
-/-- Build a fresh countable left-separated base on a domain `D2 ⊆ ω₂^M` containing `γ`, disjoint
-from `Dp`, with every element of `D2 \ {γ}` a successor ordinal (hence outside `limitOrdsOmega2
-M`). Therefore the same `(D2, B2)` satisfies `IsLeftSepBase M E D2 B2` for BOTH `E = ∅` and `E =
-limitOrdsOmega2 M`. -/
+/-- Each `γ ∈ ω₂^M` outside a countable `Dp` lies in a countable set `D2 ⊆ ω₂^M` disjoint from `Dp`
+with a base `B2` which is left-separated both for `E = ∅` and for `E = limitOrdsOmega2 M`. -/
 private lemma exists_fresh_leftSepBase {Dp γ : ZFSet.{u}}
     (hDp : Dp ∈ cntSubsetsIn M (aleph2In M)) (hγ : γ ∈ aleph2In M) (hγNot : γ ∉ Dp) :
     ∃ D2 ∈ cntSubsetsIn M (aleph2In M), ∃ B2 ∈ M,
@@ -882,6 +880,6 @@ lemma exists_bucketD_extend_domain {p γ : ZFSet.{u}}
     rw [le_bucketDPoset_iff]
     exact ⟨hCondP, hCondQ, hLe1, hLe2⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

@@ -27,7 +27,7 @@ open ZFFormula
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section ProperAndAxiomADefs
+section
 
 /-- A set `A` is predense below `q` in `poset` if every `r ≤ q` is compatible with some `a ∈ A`.
 -/
@@ -76,6 +76,6 @@ def IsAxiomAWitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPo
 def IsAxiomAIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
   ∃ leSeq ∈ M, IsAxiomAWitnessIn M poset leSeq
 
-end ProperAndAxiomADefs
+end
 
 end TopologyByExample.Forcing

@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RothbergerAndCH
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -339,7 +339,8 @@ theorem exists_avoidPrefixCode {y : ZFSet.{u}} (hy : y ∈ cantorRealsIn M) :
   · exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 i ∅ (zfNat 1) (mem_restrict.mp
     h0r).1 h1y)
 
-/-- Finite-level cardinality bridge for `k * 2 ^ n ≤ (k + 1) * |cantorLevelSet T n|`. -/
+/-- In `M` the product of `k` and level `n` of `2^{<ω}` injects into the product of `k + 1` and
+level `n` of `T` iff `k * 2 ^ n ≤ (k + 1) * |cantorLevelSet T n|`. -/
 private theorem hasRatioInj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
     HasInjectionIn M (ZFSet.prod (zfNat.{u} k) (rndLevel (zfNat.{u} n)))
       (ZFSet.prod (zfNat.{u} (k + 1)) (T ∩ rndLevel (zfNat.{u} n))) ↔
@@ -621,6 +622,6 @@ theorem nullCodesIn_mem : nullCodesIn M ∈ M := by
   rw [hEq]
   exact hSepM
 
-end RothbergerAndCH
+end
 
 end TopologyByExample.Forcing

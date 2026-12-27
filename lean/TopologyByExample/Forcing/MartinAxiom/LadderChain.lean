@@ -115,9 +115,10 @@ private theorem ladderAvoid_thin_above_ord {W r δ : ZFSet.{u}}
     · exact Or.inl ⟨hp, h⟩
   exact hWEq ▸ isCountableIn_union hW'M hHitM hW'Cnt hHitCnt
 
-/-- Step 1–2 of `ladderAvoid_ccc_delta_step`: bound `FStar` by `δ₀ ∈ ω₁`, thin `W₂` to an
-uncountable `W₃' ⊆ W₂` whose petals `a \ aStar` are nonempty and avoid `δ₀`, pick an injection
-`h : ω₁ ↪ W₃'`, and bound `⋃_{n ∈ ω} (a_n ∪ F_n)` by `δ ∈ ω₁`. -/
+/-- For an uncountable `Δ`-system `W₂` of conditions there are `δ₀ ∈ ω₁` above `FStar`, an
+uncountable `W₃' ⊆ W₂` whose petals `a \ aStar` are nonempty and avoid `δ₀`, an injection
+`h : ω₁ ↪ W₃'`, and a `δ ∈ ω₁` which bounds the members of the first `ω` conditions `(a_n, F_n)`
+listed by `h`. -/
 private theorem ladderAvoid_delta_thin_and_bound {L W₂ aStar FStar : ZFSet.{u}}
     (hLM : L ∈ M)
     (hLFunc : ZFSet.IsFunc (limAleph1In M)
@@ -288,8 +289,8 @@ private theorem ladderAvoid_delta_thin_and_bound {L W₂ aStar FStar : ZFSet.{u}
   exact hx.elim (fun h1 => ((mem_finSubsetsIn h1M).mp ha).2.1 h1)
     (fun h2 => ZFSet.sep_subset (((mem_finSubsetsIn limAleph1In_mem).mp hF).2.1 h2))
 
-/-- Step 3 of `ladderAvoid_ccc_delta_step`: pick `(aη, Fη) ∈ W₃'` whose petals `aη \ aStar` and
-`Fη \ FStar` both avoid a given countable ordinal `δ' ∈ ω₁`. -/
+/-- For each `δ' ∈ ω₁` an uncountable `Δ`-system `W₃'` of conditions has a member `(aη, Fη)` whose
+petals `aη \ aStar` and `Fη \ FStar` both avoid `δ'`. -/
 private theorem ladderAvoid_delta_pick_above {L W₃' aStar FStar δ' : ZFSet.{u}}
     (hLM : L ∈ M)
     (hLFunc : ZFSet.IsFunc (limAleph1In M)
@@ -381,10 +382,10 @@ private theorem ladderAvoid_delta_pick_above {L W₃' aStar FStar δ' : ZFSet.{u
     fun β hβFη hβNot hβδ' => hpηNotHitF (ZFSet.mem_sep.mpr
       ⟨hpηW₄, aη, Fη, rfl, β, hβFη, hβNot, hβδ'⟩)⟩
 
-/-- Unified `Δ`-system step for `ladderAvoidPoset_hasCCC`: given an uncountable `W₂ ⊆ P(L)` whose
-first coordinates form a `Δ`-system with root `aStar` (all distinct) and whose second coordinates
-satisfy `F₁ ∩ F₂ = FStar` for distinct elements (covering both constant `F = FStar` and a
-`Δ`-system of `F`'s), produces two distinct compatible conditions in `W₂`. -/
+/-- An uncountable set `W₂` of conditions has two distinct compatible members if its first
+coordinates are distinct and form a `Δ`-system with root `aStar`, and `F₁ ∩ F₂ = FStar` for the
+second coordinates of any two members. The second coordinates may all be equal or form a
+`Δ`-system. -/
 private theorem ladderAvoid_ccc_delta_step {L W₂ aStar FStar : ZFSet.{u}}
     (hLM : L ∈ M)
     (hLFunc : ZFSet.IsFunc (limAleph1In M)
@@ -571,8 +572,9 @@ private theorem ladderAvoid_ccc_delta_step {L W₂ aStar FStar : ZFSet.{u}}
           (Or.inl hξan)
         exact ZFSet.mem_asymm hξδ hδξ
 
-/-- Given an uncountable `W ∈ M`, `W ⊆ P(L)`, and a subset `A₁ ⊆ fst(W)` (`A₁ ∈ M`) that is
-uncountable, pick one `F_a` per `a ∈ A₁` with `(a, F_a) ∈ W` via `TransitiveModel.choice`. -/
+/-- Let `W ∈ M` contain for each `a` in an uncountable set `A₁ ∈ M` some pair `(a, F)`. Then some
+uncountable `W₁ ⊆ W` in `M` contains at most one such pair for each `a`, and only pairs with
+`a ∈ A₁`. -/
 private theorem ladderAvoid_pick_section {W A₁ : ZFSet.{u}}
     (hWM : W ∈ M) (hA₁M : A₁ ∈ M) (hA₁Unc : ¬ IsCountableIn M A₁)
     (hEx : ∀ a ∈ A₁, ∃ F, ZFSet.pair a F ∈ W) :
@@ -662,8 +664,8 @@ private theorem ladderAvoid_pick_section {W A₁ : ZFSet.{u}}
     fun hCnt => hA₁Unc (isCountableIn_of_hasInjectionIn hA₁M hW₁M hA₁InjW₁ hCnt), hUniq,
     fun p hp => let ⟨_, a, ha, F, hpEq, _⟩ := ZFSet.mem_sep.mp hp; ⟨a, ha, F, hpEq⟩⟩
 
-/-- Uncountable-`FSet` branch of `ladderAvoidPoset_hasCCC`: apply the `Δ`-system lemma to `FSet`,
-pick a section `W₂Swap`, swap back to `W₂ ⊆ W₁`, and invoke `ladderAvoid_ccc_delta_step`. -/
+/-- If `A₁` is a `Δ`-system and the second coordinates of `W₁`, a set of conditions with at most one
+`F` for each `a ∈ A₁`, form an uncountable set, then `W₁` has two distinct compatible members. -/
 private theorem ladderAvoid_ccc_uncountable_F {L W₁ A₁ aStar sndW₁ FSet : ZFSet.{u}}
     (hLM : L ∈ M)
     (hLFunc : ZFSet.IsFunc (limAleph1In M)

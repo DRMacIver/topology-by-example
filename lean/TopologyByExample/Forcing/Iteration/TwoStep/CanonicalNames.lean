@@ -15,8 +15,9 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 /-!
 # Canonical names for the second poset
 
-The second poset, its order and its dense sets have names in `H(θ)` which are defined from the
-data of the iteration.
+If a countable elementary submodel of `H(θ)` contains the two-step iteration, then it contains names
+for the second poset and its order. If the power set of the iteration is in `H(θ)` and `θ` stays
+regular, then the power set of the second poset in the extension is in `H(θ)` of the extension.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

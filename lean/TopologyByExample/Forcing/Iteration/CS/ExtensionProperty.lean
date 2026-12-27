@@ -59,9 +59,9 @@ def CSIterCoordLe (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
         ((csIterStageQ M spec hγκ).eval hK).Le
           (val K (apply r γ)) (val K (apply (val Kβ p_dot) γ))
 
-/-- Key lifting lemma (no induction needed!): if `r ∈ P_α` has `r|_β ⊩ (p_dot ∈ P_α ∧ p_dot|_β ∈
-G_β)` and `CSIterCoordLe M spec hβ hα r p_dot`, then for every `P_α`-generic `G_α ∋ r`, `val (G_α
-∩ P_β) p_dot ∈ G_α`. -/
+/-- Suppose that `r ∈ P_α`, that `r|_β` forces `p_dot ∈ P_α` and `p_dot|_β ∈ G_β`, and that
+`CSIterCoordLe M spec hβ hα r p_dot` holds. Then `val (G_α ∩ P_β) p_dot ∈ G_α` for every
+`P_α`-generic `G_α ∋ r`. -/
 theorem csIter_forces_mem_G_of_coord_le {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {β α r p_dot : ZFSet.{u}} (hβ : β ∈ insert κ κ) (hα : α ∈ insert κ κ) (hβα : β ⊆ α)
     (hr : r ∈ (csIterPoset M spec hα).P)
@@ -390,8 +390,11 @@ theorem eval_mem_submodel_of_generic (M : CTM.{u}) (P : ForcingPoset M.carrier)
         (isName_check huTopP s)).mpr ⟨u, huG, huEq⟩).trans (val_check huTopG s)
     rwa [hVal]
 
-/-- The inductive hypothesis of Shelah's Fundamental Properness Preservation Theorem at stage
-`α ∈ insert κ κ`. -/
+/-- The extension property at the stage `α`. Let `N` be a countable elementary submodel of a large
+enough `H(θ)^M` which contains `P_α`, its order and `β ≤ α`, let `q` be `(N, P_β)`-generic, and let
+`p_dot ∈ N` be a `P_β`-name which `q` forces to be a condition of `P_α` with restriction to `β` in
+`G_β`. Then there is an `(N, P_α)`-generic condition `r` with `r|_β = q` which lies below `p_dot` on
+`[β, α)`. -/
 def CSIterShelahIH (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : Prop :=
   ∀ {θ N β q p_dot : ZFSet.{u}},
@@ -408,7 +411,7 @@ def CSIterShelahIH (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
       IsNGenericIn M.carrier (csIterPoset M spec hα) N r ∧
       CSIterCoordLe M spec hβ hα r p_dot
 
-/-- `CSIterShelahIH M spec hα` immediately implies full unadorned properness of `P_α`. -/
+/-- The extension property `CSIterShelahIH M spec hα` implies that `P_α` is proper. -/
 theorem csIter_isProper_of_shelahIH {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α : ZFSet.{u}} (hα : α ∈ insert κ κ) (hIH : CSIterShelahIH M spec hα) :
     IsProperIn M.carrier (csIterPoset M spec hα) := by

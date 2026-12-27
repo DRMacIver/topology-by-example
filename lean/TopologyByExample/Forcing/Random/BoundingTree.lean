@@ -345,8 +345,10 @@ private theorem rnd_build_jFun {S₀ UMap : ZFSet.{u}} {K : ℕ}
   refine ⟨jn, hjeq, N₀, fun N hN => ?_⟩
   simpa only [c, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one] using hN₀ N hN
 
-/-- Build the intersection tree `Q₀ := ⋂_{n ∈ ω} UMap(n, jFun(n))` in `M` with measure
-`≥ 1 / (2 * (K + 1))`. -/
+/-- Let `S₀` have measure at least `1 / (K + 1)`, and for each `n` let the measures of the subtrees
+`UMap(n, j)` come arbitrarily close to the measure of `S₀`. Then some `jFun : ω → ω` in `M` and some
+tree `Q₀ ⊆ S₀` in `M` of measure at least `1 / (2 * (K + 1))` satisfy `Q₀ ⊆ UMap(n, jFun(n))` for
+every `n`. -/
 theorem rnd_build_bounding_tree {S₀ UMap : ZFSet.{u}} {K : ℕ}
     (hS₀M : S₀ ∈ M) (hS₀Tree : rndIsTree S₀)
     (hS₀Meas : (1 : ℝ) / ((K : ℝ) + 1) ≤ rndMeas S₀)
@@ -532,8 +534,8 @@ theorem rnd_build_bounding_tree {S₀ UMap : ZFSet.{u}} {K : ℕ}
     linarith
   exact ⟨jFun, hjFunO, Q₀, hQ₀M, hQ₀Tree, ZFSet.sep_subset, hQ₀Meas, hQ₀SubU⟩
 
-/-- Build the finite-union tree map `UMap : (ω × ω) → 𝒫^M(rndBinSeqs)` in `M` for
-`rnd_omega_omega_bounding_dense`. -/
+/-- Some function `UMap : (ω × ω) → 𝒫^M(rndBinSeqs)` in `M` assigns to `(n, j)` the set of the
+`s ∈ S₀` which lie in `pullMap(t)` for some `t ∈ F(n, m)` with `m < j` and `g(t) < j`. -/
 theorem rnd_build_UMap {κ F S₀ g pullMap : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hFFuns : F ∈ TransitiveModel.funsIn M (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})
@@ -672,8 +674,10 @@ theorem rnd_build_UMap {κ F S₀ g pullMap : ZFSet.{u}}
     exact ⟨m, hmj, _, hqIn, rfl, _, mem_ran.mpr ⟨_, hqF⟩, hqF, t, htF,
       apply g t, hgtj, htg, _, apply_mem_codomain hPullMapFunc htAll, htPull, hsP⟩
 
-/-- Approximation step for `rnd_omega_omega_bounding_dense`: at each coordinate `n : ℕ`, the
-increasing chain `j ↦ UMap(n, j)` exhausts `S₀` in measure. -/
+/-- Let `S₀` be the pullback of the tree of `p₀ = (e₀, T₀)`, and let `UMap(n, j)` be the part of
+`S₀` covered by the pullbacks of the conditions `t ∈ F(n, m)` with `m < j` and `g(t) < j`. If every
+extension of `p₀` is, for each `n`, compatible with a member of some `F(n, m)`, then for each `n`
+the measures of the `UMap(n, j)` come arbitrarily close to that of `S₀`. -/
 theorem rnd_um_approx {κ F e₀ T₀ e g pullMap UMap : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hp₀ : ZFSet.pair e₀ T₀ ∈ (randomPoset M κ hκM hωκ).P)

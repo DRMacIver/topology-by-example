@@ -13,8 +13,9 @@ public import TopologyByExample.Forcing.Random.MeasureAlgebra
 /-!
 # Independent coordinates
 
-The measure of the intersection of two trees with disjoint sets of coordinates is the product of
-their measures.
+A cylinder tree restricts finitely many coordinates to a set of patterns. If these coordinates lie
+outside the support of a tree, then the measure of the intersection is the product of the measure of
+the tree and the proportion of allowed patterns.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -26,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RandomRealAndMeasure
+section
 
 section MeasureAlgebra
 
@@ -305,6 +306,6 @@ theorem rndMeas_pullback_inter_cyl {κ e_I e R : ZFSet.{u}} {m : ℕ}
 
 end MeasureAlgebra
 
-end RandomRealAndMeasure
+end
 
 end TopologyByExample.Forcing

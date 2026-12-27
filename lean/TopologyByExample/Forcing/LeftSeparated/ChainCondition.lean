@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -179,6 +179,6 @@ theorem bucketDPoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (bucketDPoset M)
       ⟨hBaseIn hCQ.2.1 hCQ.2.2.2.1.1, hBaseIn hCQ.2.2.1 hCQ.2.2.2.2.1⟩⟩
   exact hasInjectionIn_trans hAM hSmallPM h1M (hasInjectionIn_of_subset hAM hASubSmall) hSmallP1
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

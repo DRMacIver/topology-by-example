@@ -115,8 +115,8 @@ private theorem zeroTailTree_isNowhereDense {m : ZFSet.{u}} (hmW : m ∈ ZFSet.o
   exact (ZFSet.mem_sep.mp htZ).2 _ hjDom hjSub (hFill _ hjDom hjNotS)
 
 /-- Next-one gap tree for a function `f ∈ omegaFunsIn M` and threshold `N ∈ ω`:
-`s ∈ nextOneTree f N` iff for all `n ≥ N` and `k = f(n)`, if `k ∈ dom s` and `n ⊆ k`, then
-some `j ∈ dom s` with `n ⊆ j ⊆ k` has `(j, 1) ∈ s`. -/
+`s ∈ nextOneTree f N` iff for all `n ≥ N` such that `k = f(n)` lies in `dom s`, some `j ∈ dom s`
+with `n ⊆ j ⊆ k` has `(j, 1) ∈ s`. -/
 private def nextOneTree (f N : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s => ∀ n ∈ ZFSet.omega.{u}, N ⊆ n →
     ∀ k ∈ dom s, ZFSet.pair n k ∈ f →

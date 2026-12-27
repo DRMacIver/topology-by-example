@@ -23,7 +23,8 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Disjoint families of generic basic sets
 
-In both generic systems every disjoint family of basic sets has size at most `ℵ₁`.
+If the ground model satisfies GCH, then in both generic systems every disjoint family of basic sets
+has size at most `ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -39,8 +40,9 @@ open ZFFormula
 
 section GenericBases
 
-/-- In Case 2 (every `(α, n)` is forced below a bound `b ∈ ω₂^M`), computes a uniform bound `B ∈
-ω₂^M` over `γStar × ω`. -/
+/-- Suppose that for all `α ∈ ω₂^M` and `n ∈ ω` some `b ∈ ω₂^M` bounds the `ξ` for which a condition
+below `s` forces `(ξ, (α, n)) ∈ τ`. Then for each `γStar ∈ ω₂^M` some `B ∈ ω₂^M` is such that no
+condition below `s` forces `(B + 1, (α, n)) ∈ τ` for any `α ∈ γStar` and `n ∈ ω`. -/
 private lemma genericBucketDBase_cellularity_bound (M : CTM.{u})
     {τ s γStar : ZFSet.{u}} (hτM : τ ∈ M.carrier) (hsP : s ∈ (bucketDPoset M.carrier).P)
     (hγStar2 : γStar ∈ aleph2In M.carrier)
@@ -174,7 +176,9 @@ private lemma genericBucketDBase_cellularity_bound (M : CTM.{u})
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hPr
   exact hbAll (zfSucc B) hξ22 (hBE ▸ hbLtξ2) ⟨q, hqP, hqs, hqF⟩
 
-/-- Case 1 where some `(α*, n*)` occurs for unboundedly many `ξ ∈ ω₂^M` below `s`. -/
+/-- If for one pair `(αs, ns)` conditions below `s` force `(ξ, (αs, ns)) ∈ τ` for unboundedly many
+`ξ ∈ ω₂^M`, then one condition below `s` forces `τ` to contain `(ξ1, (α1, n1))` and `(ξ2, (α2, n2))`
+with `ξ1 ≠ ξ2`, and its basic sets at `(α1, n1)` and `(α2, n2)` meet. -/
 private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (useB1 : Bool) {τ s αs ns : ZFSet.{u}} (hτM : τ ∈ M.carrier)
     (hsP : s ∈ (bucketDPoset M.carrier).P)
@@ -280,8 +284,9 @@ private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M
     αs, hαsDr, ns, hnsW, αs, hαsDr, ns, hnsW,
     ForcesMem.mono hPrP.2.1 hrLeP, ForcesMem.mono hq2F hrLeQ, αs, hαsDr, hαsInU, hαsInU⟩
 
-/-- Proves density of `Dhit` below `p₀` by splitting into Case 1 (repeated pair `(α*, n*)`) and
-Case 2 (bounded pairs, targeted amalgamation). -/
+/-- Let `p₀` force `τ` to be a function from `ω₂` to `ω₂ × ω`. Below each `s ≤ p₀` some condition
+forces `τ` to contain `(ξ1, (α1, n1))` and `(ξ2, (α2, n2))` with `ξ1 ≠ ξ2`, and its basic sets at
+`(α1, n1)` and `(α2, n2)` meet. -/
 private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (useB1 : Bool) {τ p₀ s : ZFSet.{u}} (hτM : τ ∈ M.carrier)
     (hτName : IsName (bucketDPoset M.carrier).P τ)
@@ -479,8 +484,8 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
         apply φ β0, ZFSet.mem_union.mpr (Or.inr hφβ0Dq),
         hInc2 α1 hα1Dp hα1NDq n2 hn2W hU2Ne hSub0 (hCQ.2.2.2.2.2.1 _ hφβ0Dq m0 hm0W), hzIn2⟩
 
-/-- Cellularity `≤ ℵ₁` for BOTH generic bases `B1G` (`useB1 = true`) and `B2G`
-  (`useB1 = false`). -/
+/-- Under GCH in `M`, disjoint families of basic sets of the first generic base (`useB1 = true`) and
+of the second (`useB1 = false`) have size at most `ℵ₁`. -/
 lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (bucketDPoset M.carrier) G) (useB1 : Bool)
     {BG : ZFSet.{u}}

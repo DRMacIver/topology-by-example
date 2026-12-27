@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -348,7 +348,7 @@ private lemma leftSep_union_mk {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM
     exact hB' z (hSubD k hkW hzDk) ⟨k, hkW, apply Bseq k, mem_ran.mpr ⟨k, hPairBk⟩, hPairBk,
       apply (apply Bseq k) (ZFSet.pair α n), mem_ran.mpr ⟨_, hpUk⟩, hpUk, hzUk⟩
 
-/-- Union of a Descending `ω`-Chain of Left-Separated Bases: given `D_k, B_k` (`k ∈ ω`) in `M`
+/-- The union of a descending sequence of left-separated bases: given `D_k, B_k` (`k ∈ ω`) in `M`
 with `IsLeftSepBase M E D_k B_k` and `LeftSepLe D_k B_k D_{k+1} B_{k+1}`, their union `(D, B)`
 satisfies `IsLeftSepBase M E D B` and `LeftSepLe D_k B_k D B` for all `k ∈ ω`. -/
 private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : Bseq ∈ M)
@@ -511,7 +511,7 @@ private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : 
     obtain ⟨k, hkW, hαk, hβk⟩ := (hMemB α hα n hn β).mp hβU
     exact (hBase k hkW).2.2.2.2.2.2.2 α hαk n hn β hβk hβE
 
-/-- `bucketDPoset M` is Countably Closed. -/
+/-- The poset `bucketDPoset M` is countably closed. -/
 theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -649,6 +649,6 @@ theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) :=
   rw [(hAppEq k hk).1, le_bucketDPoset_iff]
   exact ⟨(hAppEq k hk).2, hCondU, hB1Le k hk, hB2Le k hk⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

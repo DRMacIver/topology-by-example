@@ -19,7 +19,7 @@ lower-bound lemma applies at every stage. No condition bounding the
 entire chain is needed.
 
 The recursion adapts the one for `exists_strict_kappa_chain` in
-`HigherSouslinGCH`, written by Gemini (Google's AI model).
+`HigherSouslin.Distributive`, written by Gemini (Google's AI model).
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,8 +31,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-- Inside the model, meet a definable sequence of dense requirements
-below `r` by a descending sequence of length ω₂. -/
+/-- Under GCH, for every uncountable regular `κ`, a definable sequence of ω₂ dense requirements
+below `r` is met by a descending sequence of length ω₂ in the model. -/
 theorem exists_aleph2_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     (hGCH : GCHIn M) {κ r : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (hWκLt : ZFSet.omega.{u} ∈ κ)

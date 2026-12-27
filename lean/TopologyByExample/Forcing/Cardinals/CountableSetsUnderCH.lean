@@ -18,8 +18,8 @@ public import TopologyByExample.Forcing.Preservation.NiceNames
 /-!
 # Countable subsets of `ω₂` under CH
 
-Under CH there are `ℵ₂` countable subsets of `ω₂` and `ℵ₂` sequences in `ω₂`. So `ℵ₂` Cohen reals
-over a model of CH make the continuum `ℵ₂`.
+Under CH there are at most `ℵ₂` countable subsets of `ω₂` and at most `ℵ₂` functions from `ω` to
+`ω₂`. So `ℵ₂` Cohen reals over a model of CH make the continuum `ℵ₂`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -320,7 +320,7 @@ theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
     (hasInjectionIn_trans hCW2M hC2M h2M ⟨push, hPushM, hPushInj⟩
       (b2_hasInjectionIn_cntSubsets_aleph2_of_ch hCH))
 
-/-- Over ANY `M ⊨ CH` (without requiring `GCH`), forcing with `Add(ω, ω₂)` yields `𝔠 = ℵ₂`. -/
+/-- If `M ⊨ CH`, then forcing with `Add(ω, ω₂)` over `M` gives `𝔠 = ℵ₂`. GCH is not needed. -/
 theorem cohenPoset_aleph2_continuumEqAleph2_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G) :

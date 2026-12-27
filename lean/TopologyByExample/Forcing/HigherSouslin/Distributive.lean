@@ -19,7 +19,8 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # The poset of trees is distributive
 
-The poset adds no functions from `κ` to a set of the ground model.
+Under GCH, for regular uncountable `κ`, the poset of trees adds no new functions from `κ` to a set
+of the ground model, and so no new subsets of `κ`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -35,10 +36,12 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-! ### `(κ, ∞)`-Distributivity, Cardinal Preservation, `GCH` Preservation, and Height Density -/
+/-! ### Distributivity -/
 
-/-- General builder for a strictly-increasing-height decreasing `κ`-chain in `higherSouslinPoset`
-below `r ∈ P` satisfying a definable step property `Good ξ c q` at every `ξ ∈ κ`. -/
+/-- Let `Good ξ c q` be a definable property such that every common extension `p ≤ r` of a
+decreasing chain `c` of length `ξ ∈ κ` below `r` has an extension `q` with `Good ξ c q`. Then there
+is a decreasing chain of length `κ` below `r` with strictly increasing heights whose terms satisfy
+`Good` over the preceding ones. -/
 lemma exists_strict_kappa_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     (hGCH : GCHIn M) {κ r : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (hWκLt : ZFSet.omega.{u} ∈ κ)
@@ -201,8 +204,7 @@ lemma exists_strict_kappa_chain {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hEqs.symm.trans hqEq)
   exact hlt
 
-/-- `(κ, ∞)`-Distributivity: `higherSouslinPoset M κ` adds no new functions `κ → A` for any
-ground-model set `A ∈ M`. -/
+/-- `higherSouslinPoset M κ` adds no new functions `κ → A` for any ground-model set `A ∈ M`. -/
 theorem higherSouslinPoset_no_new_funs_kappa (M : CTM.{u})
     (hGCH : GCHIn M.carrier) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (hκReg : IsRegularCardinalIn M.carrier κ) (hWκLt : ZFSet.omega.{u} ∈ κ)

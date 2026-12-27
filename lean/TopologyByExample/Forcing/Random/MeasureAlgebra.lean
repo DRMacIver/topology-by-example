@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RandomRealAndMeasure
+section
 
 section MeasureAlgebra
 
@@ -235,6 +235,6 @@ theorem rndMeas_iInter_ge {S₀ Q : ZFSet.{u}} {G : ℕ → ZFSet.{u}} {c : ℝ}
 
 end MeasureAlgebra
 
-end RandomRealAndMeasure
+end
 
 end TopologyByExample.Forcing

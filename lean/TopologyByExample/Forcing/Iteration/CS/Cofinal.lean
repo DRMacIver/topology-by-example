@@ -19,8 +19,9 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 /-!
 # A cofinal sequence of a limit stage
 
-The relations in the extension property are definable in the model. For a limit stage `α` in a
-countable submodel `N` there is an increasing sequence which is cofinal in `N ∩ α`.
+The relations in the extension property are equivalent to statements which quantify only over the
+model. For a limit stage `α` and a countable elementary submodel `N` there is in the model an
+increasing sequence in `N ∩ α` which is cofinal in `N ∩ α`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -393,8 +394,8 @@ theorem csIterForcesDenseLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}}
         (val_check (show (∅ : ZFSet.{u}) ∈ Gβ from hGβ.one_mem) s₂)
     dsimp only; rw [hs₁Eq, hs₂Eq]; exact ⟨hs₁D, hLe12⟩
 
-/-- For a limit ordinal `α` and `β ∈ N ∩ α`, builds a weakly increasing `ω`-sequence `β_seq ∈ M`
-in `N ∩ α` starting at `β` that is cofinal in `N ∩ α`. -/
+/-- For a limit ordinal `α` and `β ∈ N ∩ α` there is a strictly increasing `ω`-sequence `β_seq ∈ M`
+in `N ∩ α` which starts at `β` and is cofinal in `N ∩ α`. -/
 theorem csIter_limit_cofinal_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N α β : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ))

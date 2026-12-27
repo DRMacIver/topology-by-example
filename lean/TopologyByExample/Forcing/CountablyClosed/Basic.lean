@@ -16,8 +16,8 @@ public import TopologyByExample.Forcing.Preservation.NiceNames
 /-!
 # Countably closed forcing
 
-A countably closed forcing adds no sequences of length `ω`. So it preserves `ω₁`, the subsets of
-`ω`, and CH.
+A countably closed forcing adds no new functions from `ω` to a set of the ground model. So it
+preserves `ω₁`, the subsets of `ω`, and CH.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -40,7 +40,8 @@ def IsCountablyClosedIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : Forcing
     (∀ n ∈ ZFSet.omega, poset.Le (apply f (insert n n)) (apply f n)) →
     ∃ q ∈ poset.P, ∀ n ∈ ZFSet.omega, poset.Le q (apply f n)
 
-/-- `IsCountablyClosedIn` is equivalent to `IsSigmaClosed` from `Preservation.lean`. -/
+/-- `IsCountablyClosedIn` is equivalent to `IsSigmaClosed`, where the descending sequence is indexed
+by natural numbers. -/
 theorem isCountablyClosedIn_iff_isSigmaClosed (poset : ForcingPoset M) :
     IsCountablyClosedIn M poset ↔ IsSigmaClosed M poset := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

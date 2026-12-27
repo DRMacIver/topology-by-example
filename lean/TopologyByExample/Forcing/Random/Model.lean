@@ -19,7 +19,7 @@ public import TopologyByExample.Forcing.Random.Reals
 /-!
 # The model with `ℵ₂` random reals
 
-Adding `ℵ₂` random reals to the constructible universe gives a model of `𝔡 = ℵ₁ < 𝔠`.
+Adding `ℵ₂` random reals to a model of GCH gives a countable transitive model of `𝔡 = ℵ₁ < 𝔠 = ℵ₂`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,14 +31,11 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-! ### Model 9: Random-Real Extension `L[Random(ω₂)]` -/
+/-! ### The model with `ℵ₂` random reals -/
 
-/-- Forcing with `randomPoset` of length `ω₂` over `L ⊨ GCH` yields
-a countable transitive model of ZFC separating `𝔡 = ℵ₁ < 𝔠 = ℵ₂` from both `L` (where `CH` holds)
-and Cohen Model 2 `L[Add(ω, ω₂)]` (where `𝔟 = 𝔰 = ℵ₁ < 𝔡 = ℵ₂`):
-- True: `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `𝔡 = ℵ₁`, `𝔟 = ℵ₁`, `𝔰 = ℵ₁`, `𝔱 = ℵ₁`.
-- False: `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠`, `𝔭 = 𝔠`, `MA(σ-centred)`, `MA(ℵ₁)`,
-  `♢`. -/
+/-- Some countable transitive model of ZFC satisfies `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠` and
+`𝔡 = 𝔟 = 𝔰 = 𝔱 = ℵ₁`. In it the statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠`, `𝔭 = 𝔠`,
+`MA(σ-centred)`, `MA(ℵ₁)` and `♢` fail. -/
 theorem exists_ctm_model9_random_aleph2 :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧

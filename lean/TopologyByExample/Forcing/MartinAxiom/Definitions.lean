@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Part1DefsAndHelpers
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -80,7 +80,7 @@ def MartinAxiomSigmaCentredIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
         (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, poset.Le r p ∧ poset.Le r q) ∧
         (∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D)
 
-/-! ### Elementary Helpers for Finite Sets, `ω`, and `σ`-Centredness -/
+/-! ### Finite sets, `ω` and `σ`-centred posets -/
 
 theorem isFiniteIn_sUnion_of_isFiniteIn {E : ZFSet.{u}} (hEM : E ∈ M)
     (hEFin : IsFiniteIn M E) (hMemFin : ∀ F ∈ E, IsFiniteIn M F) :
@@ -459,6 +459,6 @@ theorem exists_split_of_isInfiniteSubOmega {A : ZFSet.{u}}
     simp only [hMod, ↓reduceIte] at hPar0
     exact h1ne0 hPar0
 
-end Part1DefsAndHelpers
+end
 
 end TopologyByExample.Forcing

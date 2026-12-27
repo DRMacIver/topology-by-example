@@ -20,8 +20,9 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # Sealing maximal antichains
 
-For a name of a maximal antichain of the generic tree, the conditions whose top level lies above
-the antichain are dense.
+Let GCH hold in the ground model and let `κ` be regular and uncountable. Let `p₀` force that `τ`
+names a maximal antichain of the generic tree. Then below `p₀` the conditions are dense in which
+every node of the top level extends a node forced into the antichain.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -37,7 +38,8 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-- Extract `p₀ ∈ G` forcing that `val G' τ` is a maximal antichain in `genericHigherTree`. -/
+/-- Suppose that the value of `τ` for `G` is a set of nodes of the generic tree such that every node
+is comparable with one of them. Then some `p₀ ∈ G` forces this. -/
 lemma exists_p0_forces_max_antichain (M : CTM.{u})
     {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hκCard : IsCardinalIn M.carrier κ)
     (hWκ : ZFSet.omega.{u} ⊆ κ)
@@ -155,10 +157,10 @@ lemma exists_p0_forces_max_antichain (M : CTM.{u})
   rw [hValEq hG'] at hEval'
   exact (hReal hG').mp hEval'
 
-/-- Auxiliary helper for `higherSouslinPoset_dseal_dense`: given `r ≤ p₀` where `p₀` forces `τ` to
-be a maximal antichain in the generic tree, construct a strictly increasing `κ`-chain `c` below `r`
-such that every node `u` in `chainTree M κ c` has a cofinal branch `b` sealed by some `c(ξ) ⊩ a ∈ τ`
-with `a ⊆ b`. -/
+/-- Let `p₀` force that `τ` names a set of nodes of the generic tree such that every node is
+comparable with one of them, and let `r ≤ p₀`. Then below `r` there is a decreasing chain `c` of
+length `κ` with strictly increasing heights such that every node of `chainTree M κ c` lies on a
+cofinal branch which extends some `a` forced into the set by some `c(ξ)`. -/
 private lemma higherSouslinPoset_seal_chain (M : CTM.{u})
     (hGCH : GCHIn M.carrier) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (hκReg : IsRegularCardinalIn M.carrier κ) (hWκLt : ZFSet.omega.{u} ∈ κ)
@@ -347,8 +349,10 @@ private lemma higherSouslinPoset_seal_chain (M : CTM.{u})
   exact ⟨b, hbBall, fun z hz => hwb (huw hz), ξ, hξκ, a, haT,
     fun z hz => hwb (haw hz), hForce⟩
 
-/-- Auxiliary helper for `higherSouslinPoset_generic_isSouslin`: density of the sealing set for a
-name `τ` forced by `p₀` to be a maximal antichain in the generic tree. -/
+/-- Let `p₀` force that `τ` names a set of nodes of the generic tree such that every node is
+comparable with one of them. The conditions incompatible with `p₀`, together with the conditions
+below `p₀` in which every node of the top level extends some `a` forced into this set, form a dense
+set. -/
 lemma higherSouslinPoset_dseal_dense (M : CTM.{u})
     (hGCH : GCHIn M.carrier) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (hκReg : IsRegularCardinalIn M.carrier κ) (hWκLt : ZFSet.omega.{u} ∈ κ)

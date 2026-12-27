@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RothbergerAndCH
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -409,6 +409,6 @@ theorem chIn_implies_existsLuzinSetIn (hCH : CHIn M) : ExistsLuzinSetIn M := by
     ext x; simp only [ZFSet.mem_sep, not_not]
   exact hEq ▸ hLMeet T ((hMem𝒩 T).mpr ⟨hTM, hTNwd⟩)
 
-end RothbergerAndCH
+end
 
 end TopologyByExample.Forcing

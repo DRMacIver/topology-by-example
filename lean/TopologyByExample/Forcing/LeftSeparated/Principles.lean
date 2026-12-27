@@ -13,9 +13,10 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Small neighbourhood bases on `ω₂`
 
-A system of countable neighbourhood bases of clopen sets on `ω₂`, all inside a model. We define
-what it means that disjoint families and minimal covers of basic sets have size at most `ℵ₁`,
-and that some closed discrete set has size `ℵ₂`. These give the two principles of this directory.
+We consider systems of countable neighbourhood bases of clopen sets on `ω₂` inside a model. We
+define what it means that disjoint families of basic sets have size at most `ℵ₁`, that covers by
+basic sets have subcovers of size at most `ℵ₁`, and that some closed discrete set has size `ℵ₂`.
+These give the two principles of this directory.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -69,23 +70,25 @@ def HasClosedDiscreteAleph2In (M : Set ZFSet.{u}) [TransitiveModel M]
   ∃ E ∈ M, E ⊆ aleph2In M ∧ HasInjectionIn M (aleph2In M) E ∧
     ∀ α ∈ aleph2In M, ∃ n ∈ ZFSet.omega, ∀ β ∈ E, β ∈ apply B (ZFSet.pair α n) → β = α
 
-/-- Internal witness to Bucket D Profile 1 (`(1, 2, 2, 1, 0, 2)` under `CH`). -/
+/-- `B` is a first-countable clopen base on `ω₂^M` whose disjoint families of basic sets have size
+at most `ℵ₁^M` and whose basic covers have subcovers of size at most `ℵ₁^M`. -/
 def IsBucketD1WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
   IsFirstCountableOmegaTwoBaseIn M B ∧
   HasBasicCellularityAleph1In M B ∧
   HasBasicLindelofAleph1In M B
 
-/-- Internal existence of a Bucket D Profile 1 witness. -/
+/-- The first principle: some `B ∈ M` satisfies `IsBucketD1WitnessIn M B`. -/
 def ExistsBucketD1WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ B ∈ M, IsBucketD1WitnessIn M B
 
-/-- Internal witness to Bucket D Profile 2 (`(1, 2, 2, 2, 0, 2)` under `CH`). -/
+/-- `B` is a first-countable clopen base on `ω₂^M` whose disjoint families of basic sets have size
+at most `ℵ₁^M` and which has a closed discrete set of size `ℵ₂^M`. -/
 def IsBucketD2WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
   IsFirstCountableOmegaTwoBaseIn M B ∧
   HasBasicCellularityAleph1In M B ∧
   HasClosedDiscreteAleph2In M B
 
-/-- Internal existence of a Bucket D Profile 2 witness. -/
+/-- The second principle: some `B ∈ M` satisfies `IsBucketD2WitnessIn M B`. -/
 def ExistsBucketD2WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ B ∈ M, IsBucketD2WitnessIn M B
 

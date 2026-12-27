@@ -94,7 +94,7 @@ def ExistsSierpinskiSetIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
     ∀ c ∈ M, IsNullCodeIn M c →
       IsCountableIn M (ZFSet.sep (fun x => InNullCode x c) S)
 
-/-! ### Basic `cantorRealsIn` and `InTreeBody` helpers -/
+/-! ### Elements of Cantor space and bodies of trees -/
 
 theorem mem_cantorRealsIn {x : ZFSet.{u}} :
     x ∈ cantorRealsIn M ↔ x ∈ M ∧ ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x :=
@@ -168,8 +168,7 @@ theorem eq_restrict_of_subset_cantor {x s : ZFSet.{u}}
     have heq : b = b' := (isFunction_of_isFunc hx).2 a b b' hprx (hsub hab')
     exact heq ▸ hab'
 
-/-- For a prefix-closed tree `T`, `InTreeBody x T` is equivalent to `restrict x (zfNat n) ∈ T`
-for all `n : ℕ`. -/
+/-- For `x ∈ 2^ω`, `InTreeBody x T` holds iff `restrict x (zfNat n) ∈ T` for all `n : ℕ`. -/
 theorem inTreeBody_iff_restrict {x T : ZFSet.{u}}
     (hx : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x) :
     InTreeBody x T ↔ ∀ n : ℕ, restrict x (zfNat.{u} n) ∈ T := by
@@ -234,8 +233,7 @@ theorem sep_inNullCode_mem {S c : ZFSet.{u}} (hSM : S ∈ M) (hcM : c ∈ M)
     push Not at hnot
     exact hnot
 
-/-- Cantor space `2^ω` has the same cardinality as `𝒫(ω)` inside `M` (bijection via indicator
-functions). -/
+/-- In `M`, Cantor space `2^ω` injects into `𝒫(ω)`. -/
 theorem hasInjectionIn_cantorRealsIn_powerset_omega :
     HasInjectionIn M (cantorRealsIn M) (TransitiveModel.powersetIn M ZFSet.omega.{u}) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RothbergerAndCH
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -198,7 +198,8 @@ private theorem xorRothTree_isPrunedTree {π y k : ZFSet.{u}}
         · exact (hNotS a (hdomS.symm ▸ han) hπa).elim
       exact ⟨j, hj, n, haEq ▸ haIns, haEq ▸ hπa, hDiffN⟩
 
-/-- Extending `s ∈ rndBinSeqs` to length `M ≥ |dom s|` by copying `y` on `dom s ≤ a < M`. -/
+/-- Every `s ∈ rndBinSeqs` extends to some `t ∈ rndBinSeqs` of length at least `M_len` which agrees
+with `y` outside `dom s`. -/
 private theorem extend_agree_with_y {s y : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
     (hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y) (M_len : ℕ) :
     ∃ t ∈ rndBinSeqs.{u}, s ⊆ t ∧ zfNat.{u} M_len ⊆ dom t ∧
@@ -316,7 +317,7 @@ theorem xorRothTree_isNowhereDense {π y k : ZFSet.{u}}
   · have h1t := hAgreeY a haDomT haNotS (zfNat 1) (zfNat_mem_iff.mpr (by omega)) h1y
     exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc htF).2 a ∅ (zfNat 1) h0t h1t)
 
-/-- `∑ i ∈ range r, 2 ^ i < 2 ^ r`. -/
+/-- `∑ i ∈ range r, 2 ^ i ≤ 2 ^ r`. -/
 private theorem sum_range_two_pow_le (r : ℕ) :
     ∑ i ∈ Finset.range r, (2 : ℕ) ^ i ≤ 2 ^ r := by
   induction r with
@@ -532,8 +533,7 @@ private theorem xorRothTree_density {π y : ZFSet.{u}}
     omega
   nlinarith
 
-/-- Symmetry of `InTreeBody` for `xorRothTree`:
-`x ∈ [xorRothTree π y k] ↔ y ∈ [xorRothTree π x k]`. -/
+/-- If `x ∈ [xorRothTree π y k]`, then `y ∈ [xorRothTree π x k]`. -/
 theorem xorRothTree_inTreeBody_symm {π x y k : ZFSet.{u}}
     (hxF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x)
     (hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y) :
@@ -827,6 +827,6 @@ theorem existsSierpinskiSetIn_implies_meagreCoveringEqAleph1In
     exact ⟨xorRothTree π y (zfNat k), (hMemℱ _).mpr ⟨y, hyX, zfNat k, zfNat_mem_omega k, rfl⟩,
       xorRothTree_inTreeBody_symm hyF hxF hyIn⟩
 
-end RothbergerAndCH
+end
 
 end TopologyByExample.Forcing

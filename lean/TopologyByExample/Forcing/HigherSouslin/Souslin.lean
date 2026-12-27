@@ -20,8 +20,8 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # The generic tree is a Souslin tree
 
-Under GCH, for a regular cardinal `κ`, the union of the generic trees is a normal binary
-`κ⁺`-Souslin tree.
+Under GCH, for a regular uncountable cardinal `κ`, the union of the trees in a generic filter is a
+normal binary `κ⁺`-Souslin tree.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -37,8 +37,7 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-- Auxiliary helper for `higherSouslinPoset_generic_isSouslin`: a generic filter `G` contains
-conditions of arbitrarily large height below `κ⁺`. -/
+/-- For every `β` below `κ⁺` a generic filter `G` contains a condition of height above `β`. -/
 private lemma higherSouslinPoset_generic_reach (M : CTM.{u})
     (hGCH : GCHIn M.carrier) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (hκReg : IsRegularCardinalIn M.carrier κ) (hWκLt : ZFSet.omega.{u} ∈ κ)
@@ -89,9 +88,9 @@ private lemma higherSouslinPoset_generic_reach (M : CTM.{u})
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpEq
   exact ⟨α, t, hpG, hC, hβα⟩
 
-/-- Main Bucket B Forcing Theorem (Single Step): For any CTM `M` satisfying `GCHIn M`, any regular
-uncountable cardinal `κ ∈ M`, and any generic `G` for `higherSouslinPoset M κ`, the generic tree
-`genericHigherTree M κ G` is a normal binary `κ⁺`-Souslin tree in `M[G]`. -/
+/-- Let `M` be a countable transitive model of GCH, `κ ∈ M` a regular uncountable cardinal and `G` a
+generic filter for `higherSouslinPoset M κ`. Then the generic tree `genericHigherTree M κ G` is a
+normal binary `κ⁺`-Souslin tree in `M[G]`. -/
 theorem higherSouslinPoset_generic_isSouslin (M : CTM.{u})
     (hGCH : GCHIn M.carrier) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (hκReg : IsRegularCardinalIn M.carrier κ) (hWκLt : ZFSet.omega.{u} ∈ κ)

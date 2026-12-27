@@ -305,9 +305,8 @@ private lemma hasInjectionIn_funsIn_w1w1_aleph2 {M : Set ZFSet.{u}} [TransitiveM
   exact hasInjectionIn_trans hCodesM hFW11M h2M hStep1
     (hasInjectionIn_trans hFW11M hF1M h2M hStep2 hF12)
 
-/-- Auxiliary helper for `aleph2CC_exists_code_for_subset_aleph1`: given an `ℵ₂`-cc poset and a
-subset `Sα ⊆ poset.P`, produces `g : ω₁ → insert P P` whose range intersected with `P` is a maximal
-antichain of `Sα`. -/
+/-- For an `ℵ₂`-cc poset and a subset `Sα ⊆ poset.P` in `M` there is a `g : ω₁ → insert P P` in `M`
+such that `ran g ∩ P ⊆ Sα` and every member of `Sα` is compatible with a member of `ran g ∩ P`. -/
 private lemma aleph2CC_exists_antichain_enum {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (hcc : HasAleph2CC M poset) {Sα : ZFSet.{u}}
     (hSαM : Sα ∈ M) (hSαSub : Sα ⊆ poset.P) :
@@ -782,8 +781,8 @@ private lemma aleph2CC_small_powerset_aleph1 (M : CTM.{u}) (poset : ForcingPoset
   obtain ⟨f, hfM, hfInj⟩ := hCodesInj2
   exact hasInjectionIn_trans hPow1MG (hSub hCodesM) h2MG hPowInjCodes ⟨f, hSub hfM, hfInj⟩
 
-/-- Main Part 2 Theorem: Any countably closed, `ℵ₂`-cc forcing poset of size `≤ ℵ₂^M` over a CTM
-`M` satisfying `GCHIn M` preserves `GCHIn`. -/
+/-- A countably closed forcing with the `ℵ₂`-cc and of size at most `ℵ₂^M` over a countable
+transitive model `M` of GCH preserves GCH. -/
 theorem countablyClosed_aleph2CC_small_preserves_gchIn (M : CTM.{u})
     (poset : ForcingPoset M.carrier) (hGCH : GCHIn M.carrier)
     (hClosed : IsCountablyClosedIn M.carrier poset) (hcc : HasAleph2CC M.carrier poset)

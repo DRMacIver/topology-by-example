@@ -12,8 +12,9 @@ public import TopologyByExample.Forcing.Examples.CichonCohen
 /-!
 # Random forcing keeps Souslin trees
 
-Uncountably many conditions have measure above some fixed bound, and so there are no large sets of
-pairwise incompatible ones among them. Hence random forcing preserves Souslin trees.
+For every sequence of `ω₁` conditions some fixed bound is exceeded by the measures of uncountably
+many of them, and among these the number of pairwise incompatible conditions is bounded. Hence
+random forcing preserves normal binary Souslin trees.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -68,9 +69,9 @@ private theorem rndHasK_implies_meas {κ p : ZFSet.{u}} {k : ℕ}
     exact_mod_cast hCard
   push_cast at hR; linarith
 
-/-- General choice-selection helper for Souslin preservation under any forcing poset `poset`:
-given `hExPick : ∀ α ∈ ω₁, ∃ p ∈ P, ∃ t ∈ T, p ≤ p₀ ∧ ∃ q ∈ F(α, t), p ≤ q`, extracts
-functions `f : ω₁ → P` and `h : ω₁ → T` in `M` realizing this relation. -/
+/-- Let `poset` be any forcing poset and `F : ω₁ × T → antichainsIn M poset` a function in `M`. If
+for each `α ∈ ω₁` there are `p ≤ p₀` and `t ∈ T` with `p` below a member of `F(α, t)`, then some
+functions `f : ω₁ → P` and `h : ω₁ → T` in `M` choose such `p` and `t`. -/
 private theorem souslin_pick_general (poset : ForcingPoset M) {T F p₀ : ZFSet.{u}}
     (hTM : T ∈ M) (hFM : F ∈ M) (hp₀M : p₀ ∈ M)
     (hFFunc : ZFSet.IsFunc (ZFSet.prod (aleph1In M) T) (antichainsIn M poset) F)
@@ -409,8 +410,8 @@ private theorem randomPoset_exists_uncountable_slice {κ f : ZFSet.{u}}
   obtain ⟨hSM, hSSub⟩ := (TransitiveModel.mem_powersetIn (ran_mem hfM)).mp hSPow
   exact ⟨k, S, hSM, hSSub, hSK, hPreM S hSF, hAUnc⟩
 
-/-- Given `f : ω₁ → P` and `h : ω₁ → T` in `M` such that compatible conditions force incomparable
-tree nodes, no `B` can contradict the Souslin property of `T` under `randomPoset`. -/
+/-- If every antichain `A ⊆ T` in `M` is countable in `M`, then there are no `f : ω₁ → P` and
+`h : ω₁ → T` in `M` such that `h α ⊄ h β` whenever `α ≠ β` and `f α`, `f β` are compatible. -/
 private theorem randomPoset_souslin_contradiction {κ T f h : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hNoUnc : ∀ A ∈ M, A ⊆ T → (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ (x ⊆ y)) → IsCountableIn M A)

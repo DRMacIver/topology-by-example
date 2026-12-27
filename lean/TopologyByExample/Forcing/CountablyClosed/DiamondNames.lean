@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1BDiamondAndModels56
+section
 
 /-- In `Add(ω₁, κ)`, any condition `q₀` can be extended to decide `check β ∈ σ` for every `β ∈ α`
 (for a given countable ordinal `α ∈ ω₁`). -/
@@ -162,7 +162,8 @@ theorem b3_addOmega1_decide_below (M : CTM.{u}) {κ σ q₀ α : ZFSet.{u}}
   · exact Or.inl (hPos.mono hqS)
   · exact Or.inr fun r hrP hrq => hNeg r hrP (poset.le_trans hrq hqS)
 
-/-- Build the `♢`-sequence `D` in `MG`. -/
+/-- The sequence of guesses `D` belongs to `M[G]`. For `β ∈ α` we have `β ∈ D(α)` iff the union of
+the generic filter has the value `1` at `(0, ψ(α, β))`. -/
 theorem b3_addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega1Poset M.carrier κ hκM) G)
@@ -329,7 +330,8 @@ theorem b3_addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
       exact h2 β hβα ⟨apply ψ (ZFSet.pair α β), hξ1, hψp, hGU⟩
   exact ⟨D, hDMG, hDFunc, hDMem⟩
 
-/-- Formula expressing `IsClubIn` for `τ`. -/
+/-- A formula, with names as parameters, which holds in the extension iff the value of `τ` is a
+closed unbounded subset of `ω₁`. -/
 theorem b3_addOmega1_diamond_club_formula (M : CTM.{u}) {κ τ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hτM : τ ∈ M.carrier)
     (hτName : IsName (addOmega1Poset M.carrier κ hκM).P τ) :
@@ -387,7 +389,9 @@ theorem b3_addOmega1_diamond_club_formula (M : CTM.{u}) {κ τ : ZFSet.{u}}
       simp only [envCons_zero, envCons_succ, Function.comp_apply, realize_and, realize_mem]
   exact ⟨φClub, ρC, hρCM, hρCN, hRealC⟩
 
-/-- `D_hit ∈ M`. -/
+/-- The following set of conditions belongs to `M`: those `r` for which there is `α ∈ ω₁` such that
+`r` forces `α` into the set named by `τ` and makes the guess at `α` equal to the part below `α` of
+the set named by `σ`. -/
 theorem b3_addOmega1_diamond_dhit_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ) (hψM : ψ ∈ M) (hσM : σ ∈ M)
       (hτM : τ ∈ M)
@@ -495,7 +499,8 @@ theorem b3_addOmega1_diamond_dhit_mem {M : Set ZFSet.{u}} [TransitiveModel M]
         ⟨fun ⟨ξ, _, h1, h2⟩ => (apply_eq_of_mem (isFunction_of_isFunc hψInj.1) h1) ▸ h2,
          fun h2 => ⟨apply ψ (ZFSet.pair α β), hξ1, hψp, h2⟩⟩)) poset.P_mem
 
-/-- Bound `α''` appearing in `dom q`. -/
+/-- For every condition `q` there is a countable ordinal above all `α''` such that
+`(0, ψ(α'', β''))` is in the domain of `q` for some `β''`. -/
 theorem b3_addOmega1_diamond_dom_bound {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ q : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M) (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ)
@@ -636,6 +641,6 @@ theorem b3_addOmega1_diamond_dom_bound {M : Set ZFSet.{u}} [TransitiveModel M]
   exact hμU α'' (ZFSet.mem_sep.mpr ⟨hα''1, β'', hβ''1, apply ψ (ZFSet.pair α'' β''),
     (ZFSet.pair_mem_prod.mp (hψInj.1.1 hψp)).2, hψp, hDom⟩)
 
-end Part1BDiamondAndModels56
+end
 
 end TopologyByExample.Forcing

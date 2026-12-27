@@ -29,13 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-/-!
-## Part 3: Forcing a Normal Binary `κ⁺`-Souslin Tree Preserving Cardinals and `GCH`
-
-Given a regular uncountable cardinal `κ ∈ M` in a model of `GCH`, we define the forcing poset
-`higherSouslinPoset M κ` whose conditions are normal binary trees of height `α + 1 < κ⁺`, size
-`≤ κ`, and closed under cofinal branches of cofinality `< κ` at every limit level `γ ≤ α`.
--/
+/-! ### Binary sequences -/
 
 section HigherSouslinPoset
 

@@ -41,8 +41,11 @@ open ZFFormula
 
 section ShelahPreservation
 
-/-- Internal step relation for the `ω`-recursion inside `M` in the limit case of Shelah's
-Fundamental Properness Preservation Theorem. -/
+/-- The relation between consecutive terms `(r, p)` and `(r', p')` of the recursion at a limit stage
+`α`. With `β₀ = β_seq(k)`, `β₁ = β_seq(k + 1)` and `D = D_seq(k)` it says that `r'` is an
+`(N, P_{β₁})`-generic condition with restriction `r` to `β₀` which lies below `p` on `[β₀, β₁)`.
+Also `p' ∈ N` is a `P_{β₁}`-name which `r'` forces to be a condition of `P_α` with restriction to
+`β₁` in the generic filter, to lie in `D` and to extend `p`. -/
 def CSIterLimitStep (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     (α N β_seq D_seq k st st' : ZFSet.{u}) : Prop :=
   ∃ r p r' p', st = ZFSet.pair r p ∧ st' = ZFSet.pair r' p' ∧
@@ -507,8 +510,10 @@ theorem csIter_limit_build_seq {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec
   exact ⟨seq, hSeqM, hSeqFunc, (hSeqApp 0).trans ((hStage 0).2.1 rfl),
     fun m => by rw [hSeqApp m, hSeqApp (m + 1)]; exact (hStage (m + 1)).2.2 m rfl⟩
 
-/-- Given a valid stage-`m` state `(r₀, p₀)` and the IH at `β₁ = β_seq(m+1) ∈ α`, produces a
-stage-`(m+1)` state `(r₁, p₁)` satisfying `CSIterLimitStep`. -/
+/-- Let `r₀` be `(N, P_{β₀})`-generic for `β₀ = β_seq(m)`, and let `p₀ ∈ N` be a `P_{β₀}`-name which
+`r₀` forces to be a condition of `P_α` with restriction to `β₀` in the generic filter. If the
+extension property holds at the stage `β_seq(m + 1)`, then `(r₀, p₀)` has a successor for
+`CSIterLimitStep` at `m`. -/
 theorem csIter_limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N α β_seq D_seq r₀ p₀ : ZFSet.{u}} {m : ℕ}
     (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ) (h1θ : aleph1In M.carrier ∈ θ)
@@ -654,8 +659,10 @@ theorem csIter_limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSp
   · exact (csIterForcesDenseLe_iff_uniform spec hβ₀In hβ₁In hα hβ₀β₁ hDM hr₁P hp₀M hp₀Name
       hp₁M hp₁Name (hr₁R.symm ▸ hFM₀)).mp hFD
 
-/-- Unpacks a `CSIterLimitStep` at stage `m` back into semantic properties (`IsNGenericIn`,
-`CSIterForcesMemP`, coordinatewise dominance, and `CSIterForcesDenseLe`). -/
+/-- What `CSIterLimitStep` at `m` says about generic filters: the new condition is
+`(N, P_{β₁})`-generic, it forces the new name to be a condition of `P_α` with restriction to `β₁` in
+the generic filter (`CSIterForcesMemP`), to lie in the dense set and to extend the old name
+(`CSIterForcesDenseLe`), and it lies below the old name on `[β₀, β₁)`. -/
 theorem csIter_limit_unpack_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α N β_seq D_seq r₀ p₀ r₁ p₁ : ZFSet.{u}} {m : ℕ}
     (hα : α ∈ insert κ κ) (hNM : N ∈ M.carrier)

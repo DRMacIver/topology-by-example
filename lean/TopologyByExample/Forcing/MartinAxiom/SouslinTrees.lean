@@ -12,8 +12,8 @@ public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 /-!
 # Martin's axiom and Souslin trees
 
-A Souslin tree is a ccc poset, and a filter which meets `ℵ₁` dense sets gives an uncountable branch.
-So under Martin's axiom for `ℵ₁` dense sets there is no Souslin tree.
+A normal binary Souslin tree is a ccc poset, and a filter which meets `ℵ₁` dense sets gives a
+cofinal branch. So under Martin's axiom for `ℵ₁` dense sets there is no such tree.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,7 +31,7 @@ section Consequences
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! #### Consequence 3: `MA(ℵ₁) → ¬ ExistsBinarySouslinTreeIn` (Souslin's Hypothesis) -/
+/-! #### `MA(ℵ₁)` implies that there are no Souslin trees -/
 
 /-- Reversed-inclusion forcing poset `(T, ⊇, ∅)` on a normal binary Souslin tree `T ∈ M`. -/
 def souslinTreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
@@ -209,8 +209,8 @@ theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
   exact hasInjectionIn_trans hLM TransitiveModel.omega_mem hω1M hLCnt
     (hasInjectionIn_of_subset TransitiveModel.omega_mem (omega_subset_alephNatIn 1))
 
-/-- The dense family `𝒟 = { D_β | β ∈ ω₁^M }` for forcing a cofinal branch through a normal binary
-Souslin tree `T`. -/
+/-- For a normal binary Souslin tree `T` some family `𝒟 ∈ M` of at most `ℵ₁` dense sets contains the
+set of `s ∈ T` with `β ∈ dom s` for each `β ∈ ω₁^M`. -/
 theorem souslinTree_dense_family {T : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hEmptyT : ∅ ∈ T) :
     let poset := souslinTreePoset M hTM hEmptyT
@@ -321,8 +321,8 @@ theorem souslinTree_dense_family {T : ZFSet.{u}}
       exact ZFSet.mem_insert_of_mem _ (hEq.symm ▸ hgt)
   exact ⟨s, h2 s hsT (hsDom.symm ▸ hβγ), (hLeIff s t).mpr ⟨hsT, htT, hts⟩⟩
 
-/-- A cofinal branch `B : ω₁^M → 2` through a normal binary Souslin tree `T` produces an
-uncountable off-branch antichain, yielding a contradiction. -/
+/-- A normal binary Souslin tree `T` has no cofinal branch `B : ω₁^M → 2` in `M`, since the nodes
+which leave `B` would give an uncountable antichain. -/
 theorem souslinTree_no_cofinal_branch {T B : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hBM : B ∈ M)
     (hBFunc : ZFSet.IsFunc (aleph1In M) (zfNat.{u} 2) B)
@@ -524,8 +524,8 @@ theorem souslinTree_no_cofinal_branch {T B : ZFSet.{u}}
           Eq.symm (fun h' => (ZFSet.mem_asymm h h').elim)
   exact not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn hω1M hAM hInj hACnt)
 
-/-- Consequence 3 of `MA(ℵ₁)` (Souslin's Hypothesis): Martin's Axiom at `ℵ₁` implies there is no
-normal binary Souslin tree of height `ω₁^M`. -/
+/-- Martin's axiom for `ℵ₁` dense sets implies that there is no normal binary Souslin tree of height
+`ω₁^M`. -/
 theorem martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn
     (hMA : MartinAxiomAleph1In M) : ¬ ExistsBinarySouslinTreeIn M := by
   rintro ⟨T, hTM, hT⟩

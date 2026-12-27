@@ -15,8 +15,10 @@ public import TopologyByExample.Forcing.Random.Predense
 /-!
 # Sequences of finite antichains
 
-In the model there is a sequence of finite antichains on a fixed support whose union of trees has
-measure closer and closer to one.
+Let a name for a sequence of sets of binary sequences have its support in a fixed set, and fix an
+index `k`. The model contains a sequence of finite antichains on this support such that the `n`-th
+one decides the name at `k` and all binary sequences of length `n`, and its trees cover measure at
+least `1 - 1 / (8 * m₀ * 2^n)`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
@@ -329,9 +331,9 @@ private theorem rnd_dedup_fin_seq {m : ℕ} (Rraw : Fin m → ZFSet.{u}) :
   obtain ⟨j', R', hSub, hInj, hCov⟩ := hStep m le_rfl
   exact ⟨j', R', fun i => let ⟨a, ha, _⟩ := hSub i; ⟨a, ha⟩, hInj, fun a => hCov a a.isLt⟩
 
-/-- Build inside `M` a sequence `FFun : ω → 𝒫^M(poset.P)` choosing for each level `n` a finite
-pairwise-incompatible family `F_n` of conditions `(e_I, R)` deciding `apply Φ (k, s)` for all
-`s ∈ rndLevel n`, whose union tree `U_n` has measure `≥ 1 - 1 / (8 * m₀ * 2^n)`. -/
+/-- There is a sequence `FFun : ω → 𝒫^M(poset.P)` in `M` such that `F_n` is a finite antichain of
+conditions `(e_I, R)`, each of which decides `apply Φ (k, s)` for all `s ∈ rndLevel n`, and the
+union of their trees has measure `≥ 1 - 1 / (8 * m₀ * 2^n)`. -/
 theorem rnd_build_exhaustion_fun {κ e_I Φ : ZFSet.{u}} {k m₀ : ℕ}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) (hm₀Pos : 0 < m₀)
     (he_IF : e_I ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ)

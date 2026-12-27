@@ -33,7 +33,7 @@ section Consequences
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! #### Consequence 1: `MA(ℵ₁) → ¬ (𝔱 = ℵ₁)` via Mathias–Prikry forcing -/
+/-! #### `MA(ℵ₁)` implies `𝔱 > ℵ₁` -/
 
 /-- Mathias–Prikry forcing poset `M(T)` for a tower `T : ω₁^M → 𝒫^M(ω)`. -/
 def mathiasTowerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
@@ -151,7 +151,8 @@ theorem mathiasTowerPoset_le_iff {T s' F' s F : ZFSet.{u}}
       ⟨ZFSet.pair_mem_prod.mpr ⟨hs', hF'⟩, ZFSet.pair_mem_prod.mpr ⟨hs, hF⟩⟩,
       s', hs', F', hF', s, hs, F, hF, rfl, hss, hFF, hNew⟩
 
-/-- Construct the two parts `𝒟₁` and `𝒟₂` of the Mathias–Prikry dense family in `M`. -/
+/-- Two families `𝒟₁, 𝒟₂ ∈ M` of size at most `ℵ₁`: the sets of conditions `(s, F)` with `α ∈ F`,
+for `α ∈ ω₁^M`, and the sets of conditions `(s, F)` with a member of `s` above `k`, for `k ∈ ω`. -/
 theorem mathiasTower_dense_parts {T : ZFSet.{u}}
     (hTM : T ∈ M)
     (hTFunc : ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M ZFSet.omega) T) :
@@ -348,8 +349,9 @@ theorem mathiasTower_dense_parts {T : ZFSet.{u}}
     fun D hD => let ⟨_, α, hα, _, h2⟩ := ZFSet.mem_sep.mp hD; ⟨α, hα, h2⟩,
     fun D hD => let ⟨_, k, hk, _, h2⟩ := ZFSet.mem_sep.mp hD; ⟨k, hk, h2⟩⟩
 
-/-- The Mathias–Prikry dense family `𝒟` (`D_α` for `α ∈ ω₁^M` and `E_k` for `k ∈ ω`) lies in `M`,
-injects into `ω₁^M`, and consists of dense subsets of `mathiasTowerPoset`. -/
+/-- A family `𝒟 ∈ M` of at most `ℵ₁` dense sets of `mathiasTowerPoset`. It contains the set of
+`(s, F)` with `α ∈ F` for each `α ∈ ω₁^M` and the set of `(s, F)` with a member of `s` above `k` for
+each `k ∈ ω`. -/
 theorem mathiasTower_dense_family {T : ZFSet.{u}}
     (hTM : T ∈ M) (hTower : IsTowerIn M (aleph1In M) T) :
     let poset := mathiasTowerPoset M hTM hTower.2.1
@@ -429,7 +431,7 @@ theorem mathiasTower_dense_family {T : ZFSet.{u}}
           fun m hm hmNot α hαF => (ZFSet.mem_insert_iff.mp hm).elim
             (fun h => h ▸ hnT α hαF) (fun h => (hmNot h).elim)⟩⟩
 
-/-- Consequence 1 of `MA(ℵ₁)`: Martin's Axiom at `ℵ₁` implies `¬ (𝔱 = ℵ₁)` (i.e., `𝔱 > ℵ₁`). -/
+/-- Martin's axiom for `ℵ₁` dense sets implies `¬ (𝔱 = ℵ₁)`, that is, `𝔱 > ℵ₁`. -/
 theorem martinAxiomAleph1In_implies_not_towerNumberEqAleph1In
     (hMA : MartinAxiomAleph1In M) : ¬ TowerNumberEqAleph1In M := by
   rintro ⟨T, hTM, hTower⟩

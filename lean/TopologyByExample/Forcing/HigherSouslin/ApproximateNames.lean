@@ -14,9 +14,10 @@ public import TopologyByExample.Forcing.HigherSouslin.DenseChains
 /-!
 # Approximating an ω₂-sequence along the higher Souslin forcing
 
-For a name for a function on ω₂, a ground-model function can agree with
-the name on every bounded prefix, allowing a different generic filter
-for each prefix. We do not require a bound for the whole sequence.
+Let GCH hold in the ground model and let `κ` be regular and uncountable. For a name for a function
+on `ω₂` there is a ground-model function which agrees with the name on every bounded prefix, where
+the generic filter may depend on the prefix. We do not claim a condition which decides the whole
+sequence.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

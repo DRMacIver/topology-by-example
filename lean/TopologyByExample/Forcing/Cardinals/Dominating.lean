@@ -137,7 +137,8 @@ private def rndIterPrefix (f k s : ZFSet.{u}) : Prop :=
     ∀ c ∈ ZFSet.omega.{u}, ZFSet.pair i' c ∈ s →
       a ∈ c ∧ b ∈ c ∧ ∀ d ∈ c, d ⊆ a ∨ d ⊆ b
 
-/-- Meta-level iterate `iterNat f n : ℕ` corresponding to `rndIterPrefix`. -/
+/-- The iterates of `f : ω → ω` as natural numbers: `0` at `0`, and `max a b + 1` at `n + 1`, where
+`a` is the value at `n` and `b = f(a)`. -/
 def rndIterNat (f : ZFSet.{u}) : ℕ → ℕ
   | 0 => 0
   | n + 1 =>

@@ -12,8 +12,9 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # Predicates defined by formulas without parameters
 
-A formula which has the same meaning in all transitive models defines a predicate in each of them,
-and so does the statement that it is forced.
+A predicate which is given by one formula without parameters in all transitive classes is definable
+in every transitive model. For the forcing of equality and of membership there are formulas which
+work for all posets of all transitive models.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

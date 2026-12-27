@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RandomRealAndMeasure
+section
 
 /-- The `α`-th generic random real in `2^ω` added by `randomPoset M κ` along a pairing injection
 `π : κ × ω ↪ κ` in `M`: bit `n` is `1` iff some condition `(e, T) ∈ G` forces bit `1` (forbids `0`)
@@ -510,6 +510,6 @@ theorem randomPoset_support_card_le {M : Set ZFSet.{u}} [TransitiveModel M]
       hLamM (hasInjectionIn_prod_map hUM hW hLamM hW hUInj (hasInjectionIn_refl hW))
       (hasInjectionIn_infinite_ord_prod_omega hLamM hLamOrd hWSub))
 
-end RandomRealAndMeasure
+end
 
 end TopologyByExample.Forcing

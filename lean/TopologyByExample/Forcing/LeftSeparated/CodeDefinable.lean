@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -497,6 +497,6 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
          fun x hx hxE z _ hxz => (hEc z).mpr ⟨x, hx, hxE,
           (apply_eq_of_mem (isFunction_of_isFunc hBij.1.1) hxz).symm⟩⟩⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

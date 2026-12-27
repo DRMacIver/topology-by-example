@@ -13,8 +13,10 @@ public import TopologyByExample.Forcing.Proper.HThetaExtension
 /-!
 # The truth lemma for `H(θ)`
 
-We define forcing for formulas over `H(θ)` of the extension by recursion on the formula. It is
-expressed by a formula over `H(θ)` of the ground model, and the truth lemma holds for it.
+We define forcing for formulas over `H(θ)` of the extension by recursion on the formula. Let `θ` be
+a regular uncountable cardinal such that the power set of the poset lies in `H(θ)`. Then this
+relation is expressed by a formula over `H(θ)` of the ground model, and the truth lemma holds for
+it.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -365,7 +367,7 @@ theorem definable1_forcesInHTheta {M : Set ZFSet.{u}} [TransitiveModel M]
   rw [hcomp]
   exact hψ (envCons (η 0) ρ) (fun i => by cases i <;> [exact hη 0; exact hρ _])
 
-/-- `H(θ)^{M[G]} ⊨ φ(val G ∘ ρ)` iff some `p ∈ G` forces `ForcesInHTheta poset θ φ p ρ`. -/
+/-- `H(θ)^{M[G]} ⊨ φ(val G ∘ ρ)` iff `ForcesInHTheta poset θ φ p ρ` holds for some `p ∈ G`. -/
 theorem truth_lemma_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {θ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ)

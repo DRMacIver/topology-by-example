@@ -15,8 +15,11 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Amalgamation of isomorphic conditions
 
-Two conditions which are isomorphic over their common part have a common extension. We can also
-arrange that a basic set of the first contains a basic set of the second.
+Let the common part of two conditions be an initial segment of both, let the rest of the first lie
+below the rest of the second, and let the conditions be isomorphic over the common part. Then they
+have a common extension. We can also arrange that in the extension a given basic set of the first
+condition at a point outside the common part contains the corresponding basic set of the second. In
+the second base this basic set must not contain limit ordinals.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -30,7 +33,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -130,8 +133,9 @@ private lemma leftSep_amalgamate_mem {Dp Bp Dq Bq U0 V0 : ZFSet.{u}}
     ⟨fun ⟨p, _, hp, h0, hBody⟩ => ⟨hp ▸ h0, hp ▸ hBody⟩,
      fun ⟨h0, hBody⟩ => ⟨ZFSet.pair α n, ZFSet.pair_mem_prod.mpr ⟨hα, hn⟩, rfl, h0, hBody⟩⟩
 
-/-- Constructs the amalgamated base function `Br ∈ M` on `Dr := Dp ∪ Dq` given `U₀, V₀ ∈ M`
-(either both `∅` or a targeted pair). -/
+/-- There is a function `Br ∈ M` on `(Dp ∪ Dq) × ω` with `Br(α, n) = Bp(α, n) ∪ Bq(α, n)` for
+`α ∈ Dp ∩ Dq` and `Br(α, n) = Bq(α, n)` for `α ∈ Dq \ Dp`. For `α ∈ Dp \ Dq` the set `Br(α, n)` is
+`Bp(α, n) ∪ V0` if `∅ ≠ U0 ⊆ Bp(α, n)`, and `Bp(α, n)` otherwise. -/
 private lemma leftSep_amalgamate_mk {E Dp Bp Dq Bq U0 V0 : ZFSet.{u}}
     (hDp : Dp ∈ cntSubsetsIn M (aleph2In M)) (hDq : Dq ∈ cntSubsetsIn M (aleph2In M))
     (hBpM : Bp ∈ M) (hBqM : Bq ∈ M) (hU0M : U0 ∈ M) (hV0M : V0 ∈ M)
@@ -415,7 +419,7 @@ private lemma leftSep_amalgamate_pres {Dp Bp Dq Bq Br φ U0 V0 : ZFSet.{u}}
         obtain ⟨u, hu⟩ := hEx
         exact hDpt u (hSub1 hu) (hSub2 hu)
 
-/-- Closedness of basic neighborhoods in `Br`. -/
+/-- Every point outside a basic set of `Br` has a basic set disjoint from it. -/
 private lemma leftSep_amalgamate_closed {E Dp Bp Dq Bq Br φ U0 V0 : ZFSet.{u}}
     (hBaseP : IsLeftSepBase M E Dp Bp) (hBaseQ : IsLeftSepBase M E Dq Bq)
     (hSubP : ∀ α ∈ Dp, ∀ n ∈ ZFSet.omega, apply Bp (ZFSet.pair α n) ⊆ Dp)
@@ -510,7 +514,8 @@ private lemma leftSep_amalgamate_closed {E Dp Bp Dq Bq Br φ U0 V0 : ZFSet.{u}}
       · exact hAv ⟨hNe, hSub⟩
   · exact ((ZFSet.mem_union.mp hα).elim hαP hαQ).elim
 
-/-- Hausdorff separation and openness of `Br`. -/
+/-- For two distinct points some basic set of `Br` at the first does not contain the second, and
+every point of a basic set of `Br` has a basic set inside it. -/
 private lemma leftSep_amalgamate_open_t2 {E Dp Bp Dq Bq Br φ U0 V0 : ZFSet.{u}}
     (hBaseP : IsLeftSepBase M E Dp Bp) (hBaseQ : IsLeftSepBase M E Dq Bq)
     (hSubP : ∀ α ∈ Dp, ∀ n ∈ ZFSet.omega, apply Bp (ZFSet.pair α n) ⊆ Dp)
@@ -690,12 +695,11 @@ private lemma leftSep_amalgamate_le {E Dp Bp Dq Bq Br φ U0 V0 : ZFSet.{u}}
         · exact ZFSet.notMem_empty z (hDisj ▸ ZFSet.mem_inter.mpr ⟨h2, hz2⟩)
       · rw [hBrQ β hβQ hβP m hm, hBrQ α hαQ hαP n hn]; exact hDisj
 
-/-- Unified Simple and Targeted Amalgamation for a single left-separated base. Given isomorphic
-bases `(Dp, Bp)` and `(Dq, Bq)` with root `R = Dp ∩ Dq` an initial segment of both (`R < Dp \ R <
-Dq \ R`), and either `(U0, V0) = (∅, ∅)` (simple) or `(U0, V0) = (Bp(β₀, m₀), Bq(φ(β₀), m₀))` with
-`β₀ ∈ Dp \ R` and `U0 ∩ E = ∅` (targeted), constructs `Br ∈ M` on `Dp ∪ Dq` satisfying
-`IsLeftSepBase M E (Dp ∪ Dq) Br`, `LeftSepLe Dp Bp (Dp ∪ Dq) Br`, and `LeftSepLe Dq Bq (Dp ∪ Dq)
-Br`. -/
+/-- Amalgamation of two left-separated bases. Let `(Dp, Bp)` and `(Dq, Bq)` be isomorphic bases
+whose common part `R = Dp ∩ Dq` is an initial segment of both, with `R < Dp \ R < Dq \ R`. Let
+`U0 = V0 = ∅`, or let `U0 = Bp(β₀, m₀)` and `V0 = Bq(φ(β₀), m₀)` with `β₀ ∈ Dp \ R` and
+`U0 ∩ E = ∅`. Then there is a left-separated base `Br ∈ M` on `Dp ∪ Dq` which extends `Bp` and `Bq`,
+such that `V0 ⊆ Br(α, n)` whenever `α ∈ Dp \ R` and `∅ ≠ U0 ⊆ Bp(α, n)`. -/
 private lemma leftSep_amalgamate {E Dp Bp Dq Bq φ U0 V0 : ZFSet.{u}}
     (hDp : Dp ∈ cntSubsetsIn M (aleph2In M)) (hDq : Dq ∈ cntSubsetsIn M (aleph2In M))
     (hBpM : Bp ∈ M) (hBqM : Bq ∈ M) (hU0M : U0 ∈ M) (hV0M : V0 ∈ M)
@@ -881,9 +885,9 @@ private lemma leftSep_amalgamate {E Dp Bp Dq Bq φ U0 V0 : ZFSet.{u}}
   · intro α hαP hαQ n hn hNe hSub z hzV
     exact (hBrP α hαP hαQ n hn z).mpr (Or.inr ⟨hNe, hSub, hzV⟩)
 
-/-- Two-coordinate amalgamation for `bucketDPoset M`. Amalgamates isomorphic conditions `p = (Dp,
-(Bp1, Bp2))` and `q = (Dq, (Bq1, Bq2))` with independent simple/targeted parameters `(U1, V1)` on
-coordinate 1 and `(U2, V2)` on coordinate 2. -/
+/-- Isomorphic conditions `(Dp, (Bp1, Bp2))` and `(Dq, (Bq1, Bq2))` of `bucketDPoset M` have a
+common extension with domain `Dp ∪ Dq`. The sets `(U1, V1)` for the first base and `(U2, V2)` for
+the second are chosen independently, as in `leftSep_amalgamate`. -/
 lemma bucketD_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
     (hCondP : IsBucketDCond M Dp Bp1 Bp2) (hCondQ : IsBucketDCond M Dq Bq1 Bq2)
     (hU1M : U1 ∈ M) (hV1M : V1 ∈ M) (hU2M : U2 ∈ M) (hV2M : V2 ∈ M)
@@ -939,6 +943,6 @@ lemma bucketD_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
   · rw [le_bucketDPoset_iff]; exact ⟨hCondP, hCondR, hLe1P, hLe2P⟩
   · rw [le_bucketDPoset_iff]; exact ⟨hCondQ, hCondR, hLe1Q, hLe2Q⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

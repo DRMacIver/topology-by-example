@@ -20,8 +20,9 @@ public import TopologyByExample.Forcing.Preservation.PowerBounds
 /-!
 # Four basic models
 
-The values of twelve statements in the constructible universe, in its extensions by `ℵ₂` and by
-`ℵ_ω` Cohen reals, and in a model of Martin's axiom.
+The values of twelve statements in the constructible universe and in a model of Martin's axiom. In
+the extensions of the constructible universe by `ℵ₂` and by `ℵ_ω` Cohen reals we have the values of
+eleven of them, all but `♣*`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -33,12 +34,11 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section BundledModelProfiles
+section
 
-/-- There exists a countable transitive model
-`M ⊨ ZFC + V = L + GCH + ♢*` in which every one of the 12 tracked set-theoretic axioms is decided:
-- True (7): `CH`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `𝔱 = 𝔠`, `♢`, binary Souslin tree, `♣*`.
-- False (5): `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `2^{ℵ₁} = 𝔠`. -/
+/-- A model of `V = L`. It satisfies GCH, `♢*`, `CH`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `𝔱 = 𝔠`, `♢` and `♣*`, and
+it has a binary Souslin tree. The statements `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠` and
+`2^{ℵ₁} = 𝔠` fail. -/
 theorem exists_ctm_model1_L_profile :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
@@ -71,10 +71,9 @@ theorem exists_ctm_model1_L_profile :
     diamondStarIn_implies_clubGuessingStarIn hDS,
     hGCH, hDS⟩
 
-/-- Forcing with `Add(ω, ω₂)` over `L`
-yields a countable transitive model deciding 11 of the 12 tracked axioms (leaving only `♣*` open):
-- True (5): `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, binary Souslin tree.
-- False (6): `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠`, `♢`. -/
+/-- Forcing with `Add(ω, ω₂)` over a model of `V = L` gives a model of `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`,
+`𝔟 = ℵ₁` and `𝔱 = ℵ₁` with a binary Souslin tree. The statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`,
+`ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠` and `♢` fail. The value of `♣*` is not stated. -/
 theorem exists_ctm_model2_cohen_aleph2_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -113,11 +112,9 @@ theorem exists_ctm_model2_cohen_aleph2_profile :
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hNotCH hT1,
     hNotD, hST⟩
 
-/-- Forcing with `Add(ω, ℵ_ω)` over `L`
-yields a countable transitive model (where `𝔠 = 2^{ℵ₁} = ℵ_{ω+1}` by König's theorem) deciding
-11 of the 12 tracked axioms (leaving only `♣*` open):
-- True (7): `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `2^{ℵ₁} = 𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, binary Souslin tree.
-- False (4): `CH`, `𝔠 = ℵ₂`, `𝔱 = 𝔠`, `♢`. -/
+/-- Forcing with `Add(ω, ℵ_ω)` over a model of `V = L` gives a model of `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`,
+`ℵ_ω ≤ 2^𝔠`, `2^{ℵ₁} = 𝔠`, `𝔟 = ℵ₁` and `𝔱 = ℵ₁` with a binary Souslin tree. The statements `CH`,
+`𝔠 = ℵ₂`, `𝔱 = 𝔠` and `♢` fail. The value of `♣*` is not stated. -/
 theorem exists_ctm_model3_cohen_alephOmega_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -152,12 +149,9 @@ theorem exists_ctm_model3_cohen_alephOmega_profile :
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hNotCH hT1,
     fun hD' => hNotCH (diamondIn_implies_chIn hD'), hST⟩
 
-/-- Forcing over `L` with
-the length-`ω₂` finite-support ccc iteration yields a countable transitive model satisfying
-`MA(ℵ₁)` in which every one of the 12 tracked set-theoretic axioms is decided:
-- True (3): `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `𝔱 = 𝔠`.
-- False (9): `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `♢`, binary Souslin
-  tree, `♣*`. -/
+/-- A finite support iteration of length `ω₂` of ccc posets over a model of `V = L` gives a model of
+`MA(ℵ₁)`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠` and `𝔱 = 𝔠`. In it `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`,
+`𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `♢` and `♣*` fail, and there is no binary Souslin tree. -/
 theorem exists_ctm_model4_ma_aleph1_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -210,6 +204,6 @@ theorem exists_ctm_model4_ma_aleph1_profile :
     hNotPowGe, hP1, hNotB1, hNotT1, hTC,
     fun hD => hNotCH (diamondIn_implies_chIn hD), hNotST, hNotClub, hMA⟩
 
-end BundledModelProfiles
+end
 
 end TopologyByExample.Forcing

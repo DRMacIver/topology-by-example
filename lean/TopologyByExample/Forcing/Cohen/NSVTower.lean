@@ -15,8 +15,10 @@ public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 /-!
 # Cohen reals and a tower
 
-After adding one Cohen real, the poset of the tower for each club of the ground model is ccc. So
-there is a model of `𝔠 = ℵ₂` with the principle `♣*` and such a tower.
+Let `B` be an increasing `ω₁`-tower in the ground model, and intersect its members with a Cohen real
+`c`. Then for each club `C` of the ground model the poset `P(A, C)` of the new sequence `A` is ccc
+in the extension by `c`. So there is a model of `𝔠 = ℵ₂` with the principle `♣*` and an increasing
+`ω₁`-tower whose posets for all clubs are ccc.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -30,9 +32,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1APowersetAndCohen
+section
 
-/-- Singleton embedding into `nsvProdPoset`. -/
+/-- For every condition `p` of `nsvPoset M₁ A C₀` the singleton `{((C₀, 0), p)}` is a condition of
+`nsvProdPoset`. -/
 private theorem b3_cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
     {B : ZFSet.{u}} (hBM₀ : B ∈ M₀.carrier)
     {Gc : Set ZFSet.{u}}
@@ -440,6 +443,6 @@ theorem exists_ctm_model2_clubGuessingStar :
     fun hMA => martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA hS1,
     hNSV⟩
 
-end Part1APowersetAndCohen
+end
 
 end TopologyByExample.Forcing

@@ -116,7 +116,8 @@ theorem csIter_subset_kappa {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M 
   · exact fun _ h => h
   · exact spec.κ_ord.isTransitive α hακ
 
-/-- Clean characterization of `p ∈ (csIterPoset M spec hα).P` using `ForcesMem`. -/
+/-- `p ∈ P_α` iff `p ∈ M` is a function with countable domain included in `α` such that, for every
+`β ∈ dom p`, `p(β)` is a name in the set `B` of the stage `β` and `p|_β` forces `p(β) ∈ Q_β`. -/
 theorem mem_csIterP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α p : ZFSet.{u}} (hα : α ∈ insert κ κ) :
     p ∈ (csIterPoset M spec hα).P ↔
@@ -157,7 +158,8 @@ theorem mem_csIterP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     rw [← csIterStageQ_QP spec hβκ]
     exact (uniformForcesMem_iff_forcesMem Pβ (restrict_mem hpM hβM) hvM Qβ.Q_P_mem).mpr hFM
 
-/-- Clean characterization of `(csIterPoset M spec hα).Le p' p` using `ForcesMem`. -/
+/-- `p' ≤ p` in `P_α` iff both are conditions, `dom p ⊆ dom p'`, and `p'|_β` forces `p'(β) ≤ p(β)`
+in `Q_β` for every `β ∈ dom p`. -/
 theorem csIterPoset_le_iff {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α p' p : ZFSet.{u}} (hα : α ∈ insert κ κ) :
     (csIterPoset M spec hα).Le p' p ↔

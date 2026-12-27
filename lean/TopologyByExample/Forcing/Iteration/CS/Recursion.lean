@@ -14,8 +14,9 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # The recursion for countable support iterations
 
-An iteration is specified by names for the iterands. Its conditions are functions with
-countable support, and the order is defined by recursion on the length.
+An iteration is specified by definable operations which give at each stage names for the next poset.
+Its conditions are functions with countable support. The set of conditions and its order are defined
+together by recursion on the length.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -615,7 +616,7 @@ theorem definable3_csIterStep {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec 
       unfold csIterStepLe
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp', hp⟩, p', p, rfl, hSub, hAll⟩
 
-/-- The full recursion graph `α ↦ (P_α, le_α)` for `α ∈ insert κ κ` (i.e. `α ≤ κ`). -/
+/-- The function `α ↦ (P_α, le_α)` for `α ∈ insert κ κ` (i.e. `α ≤ κ`). -/
 def csIterGraph (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ) : ZFSet.{u} :=
   wfRecGraph (csIterStep M spec) (insert κ κ)
 
@@ -773,8 +774,8 @@ theorem csIterP_restrict_mem {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M
   rw [restrict_restrict_of_subset hγSub, hAppEq]
   exact hAll γ (hDomSubP hγ)
 
-/-- Simultaneous inductive proof that `(csIterP M spec α, csIterLe M spec α, ∅)` is a
-`ForcingPoset M.carrier` for every `α ∈ insert κ κ` (i.e. `α ≤ κ`). -/
+/-- For every stage `α ≤ κ` the order `csIterLe M spec α` is reflexive on `csIterP M spec α` and
+transitive. -/
 theorem csIter_isPreorder_all {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ) :
     ∀ α ∈ insert κ κ,
       (∀ p ∈ csIterP M spec α, ZFSet.pair p p ∈ csIterLe M spec α) ∧

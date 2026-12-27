@@ -14,8 +14,9 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 /-!
 # Extensions of isomorphic submodels
 
-An isomorphism of two countable elementary submodels which respects the generic filter extends to
-the submodels which they generate in the extension.
+Let `h` be an isomorphism of two countable elementary submodels of `H(θ)` which fixes the poset, and
+let the filter contain a condition generic for both submodels. If `h` respects membership of
+conditions in the filter, then it preserves equality and membership of the values of names.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -75,9 +76,9 @@ theorem IsMemIso.realize_iff {N₁ N₂ h : ZFSet.{u}} (hIso : IsMemIso N₁ N�
           envCons (apply h x) (fun i => apply h (ρ i)) := by funext i; cases i <;> rfl
       rwa [hComp]
 
-/-- If `h : N₁ ≅ N₂` fixes `poset.P, poset.le`, and `q ∈ G` is both `(N₁, poset)`- and `(N₂,
-poset)`-generic and forces `u ∈ G ↔ h(u) ∈ G` for all `u ∈ poset.P ∩ N₁`, then `val G τ ↦ val G (h
-τ)` preserves `=` and `∈` on all `poset`-names in `N₁`. -/
+/-- Let `h : N₁ ≅ N₂` fix `poset.P` and `poset.le`, and let `q ∈ G` be both `(N₁, poset)`- and
+`(N₂, poset)`-generic. If `u ∈ G ↔ h(u) ∈ G` for all `u ∈ poset.P ∩ N₁`, then `h` maps `poset`-names
+in `N₁` to `poset`-names, and `val G τ ↦ val G (h τ)` preserves `=` and `∈` on their values. -/
 theorem genericSubmodel_iso_eq_and_mem (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {θ N₁ N₂ h q : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ)

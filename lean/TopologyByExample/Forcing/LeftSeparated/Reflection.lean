@@ -19,9 +19,9 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Reflecting conditions below an ordinal
 
-Under GCH there are only `ℵ₁` codes over each ordinal below `ω₂`. So there is an ordinal of
-cofinality `ω₁` below which every condition with a given definable property has an isomorphic
-copy with the same property.
+Under GCH there are at most `ℵ₁` codes over each ordinal below `ω₂`. So for each definable property
+there is an ordinal `γ < ω₂` such that every condition with the property and with a chosen point not
+below `γ` has an isomorphic copy with the same property whose domain is contained in `γ`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -211,10 +211,10 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
           ⟨hnEq.symm, bucketDIsomOver_symm hIso⟩).elim
   exact hasInjectionIn_trans hRepsM hCSM' h1M ⟨codeMap, hCodeMapM, hCodeInj⟩ hCSInj
 
-/-- Single-step representative bound under `GCHIn M`: given any `Definable3 M Pred` and `d ∈
-ω₂^M`, there exists `y ∈ ω₂^M` with `d ∈ y` such that every `(q, β, n)` with `q ∈ P`, `β ∈ Dom(q)
-\ d`, `n ∈ ω`, `Pred q β n` is `BucketDIsomOver M d`-isomorphic to some `(p, α, n)` with `Pred p α
-n` and `Dom(p) ⊆ y`. -/
+/-- One step of the reflection, under `GCHIn M`: given `Definable3 M Pred` and `d ∈ ω₂^M`, there
+exists `y ∈ ω₂^M` with `d ∈ y` such that every `(q, β, n)` with `q ∈ P`, `β ∈ Dom(q) \ d`, `n ∈ ω`,
+`Pred q β n` is `BucketDIsomOver M d`-isomorphic to some `(p, α, n)` with `Pred p α n` and
+`Dom(p) ⊆ y`. -/
 private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
     {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hPred : Definable3 M Pred)
     {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
@@ -758,11 +758,12 @@ private lemma reflection_chain_bound_root {γ Rstar : ZFSet.{u}}
     exact (isOrdinal_aleph2In.mem (apply_mem_codomain hγFunc hi1)).isTransitive.mem_trans
       hInGam (hγMono (apply idxF z) hj1 i hi1 hjLt)
 
-/-- General Canonical-Code Reflection Theorem under `GCHIn M`: For any `Definable3 M Pred`, there
-exists a reflecting bound `γStar ∈ ω₂^M` such that EVERY `(q, β, n)` with `q = (Dq, (Bq1, Bq2)) ∈
-P`, `β ∈ Dq \ γStar`, `n ∈ ω`, and `Pred q β n` reflects to an isomorphic `(p, α, n)` with `p =
-(Dp, (Bp1, Bp2)) ∈ P`, `Dp ⊆ γStar`, `Pred p α n`, and an isomorphism `φ ∈ M` satisfying ALL
-hypotheses of `bucketD_amalgamate` plus `apply φ α = β` and `α ∈ Dp \ Dq`. -/
+/-- Reflection under `GCHIn M`: for each `Definable3 M Pred` there is a `γStar ∈ ω₂^M` such that
+every `(q, β, n)` with `q = (Dq, (Bq1, Bq2)) ∈ P`, `β ∈ Dq \ γStar`, `n ∈ ω` and `Pred q β n` has an
+isomorphic copy `(p, α, n)` with `p = (Dp, (Bp1, Bp2)) ∈ P`, `Dp ⊆ γStar` and `Pred p α n`. The
+isomorphism `φ ∈ M` fixes the common points of the domains, which lie below all other points of
+both, preserves limit ordinals and both bases, and maps `α ∈ Dp \ Dq` to `β`. These are the
+hypotheses of `bucketD_amalgamate`. -/
 lemma exists_bucketD_reflection_chain (hGCH : GCHIn M)
     {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hPred : Definable3 M Pred) :
     ∃ γStar ∈ aleph2In M,
@@ -886,6 +887,6 @@ lemma exists_bucketD_reflection_chain (hGCH : GCHIn M)
     fun r hrP hrQ => (hFix1 r hrP ((hInterEq r).mp ⟨hrP, hrQ⟩).2).2,
     hφE, hφB1, hφB2, hαApp⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

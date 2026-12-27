@@ -37,7 +37,7 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 /-!
-## Part 4: Three-Step Iteration over `L` for Simultaneous `ℵ₂`, `ℵ₃`, `ℵ₄`-Souslin Trees + `GCH`
+## Three steps of forcing
 
 Starting from a countable transitive model `M₀` of `V = L` (which satisfies `GCH`), we perform
 three successive forcing extensions:
@@ -51,8 +51,8 @@ three successive forcing extensions:
 
 section ThreeStepIteration
 
-/-- Main Bucket B Consistency Theorem (CTM level): There exists a countable transitive model `M`
-of `ZFC + GCH` containing normal binary `ℵ₂`-, `ℵ₃`-, and `ℵ₄`-Souslin trees simultaneously. -/
+/-- There is a countable transitive model of ZFC and GCH with normal binary `ℵ₂`-, `ℵ₃`- and
+`ℵ₄`-Souslin trees. -/
 theorem exists_ctm_gch_higherSouslinTrees123 :
     ∃ M : CTM.{u}, GCHIn M.carrier ∧ ExistsHigherSouslinTrees123In M.carrier := by
   obtain ⟨M₀, _, hGCH₀, _, _⟩ := exists_ctm_constructible.{u}
@@ -166,8 +166,8 @@ theorem exists_ctm_gch_higherSouslinTrees123 :
   exact ⟨M₃, hGCH₃, ⟨T₁, hT₁M₃, hT₁_3⟩, ⟨T₂, hSub₂₃ hT₂M₂, hT₂_3⟩,
     ⟨T₃, hSub₂₃ (hSub₁₂ hT₃M₁), hT₃_3⟩⟩
 
-/-- Main Bucket B Consistency Theorem (Closed Sentence Form): There exists a CTM satisfying both
-`gchSentence` and `existsHigherSouslinTrees123Sentence`. -/
+/-- There is a countable transitive model which satisfies the sentences `gchSentence` and
+`existsHigherSouslinTrees123Sentence`. -/
 theorem exists_ctm_satisfies_gch_and_higherSouslinTrees123 :
     ∃ M : CTM.{u}, Satisfies M.carrier gchSentence ∧
       Satisfies M.carrier existsHigherSouslinTrees123Sentence := by

@@ -21,7 +21,9 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # Cardinals after forcing with trees
 
-The poset preserves all cardinals and GCH, and it adds trees of every height below `κ⁺`.
+Let GCH hold in the ground model and let `κ` be regular and uncountable. The poset of trees
+preserves all cardinals and GCH. For every `β` in `κ⁺` the conditions whose top level is at `β` or
+above are dense.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -14,9 +14,9 @@ public import TopologyByExample.Forcing.Examples.MartinAxiom
 /-!
 # Powers of small cardinals in ccc extensions
 
-A ccc forcing of size at most `ℵ₂` over a model of GCH makes `2 ^ ω` and `2 ^ ℵ₁` at most `ℵ₂`. For
-`ℵ_ω` Cohen reals we compute both powers. By König's theorem `ℵ_ω` is not the size of the
-continuum.
+A ccc forcing of size at most `ℵ₂` over a model of GCH makes `2 ^ ω` and `2 ^ ℵ₁` at most `ℵ₂` and
+`2 ^ 𝔠` less than `ℵ_ω`. Adding `ℵ_ω` Cohen reals to a model of GCH gives `2 ^ ℵ₁ = 𝔠`. By König's
+theorem `ℵ_ω` is not the size of the continuum.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section ZFCAndCardinals
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -761,7 +761,7 @@ private theorem hasInjectionIn_funsIn_aleph1_antichains_alephOmega (hGCH : GCHIn
           (TransitiveModel.powersetIn_mem hAωM) (cardSuccIn_mem hAωM)
           (hasInjectionIn_powersetIn_of_hasInjectionIn h1WB hAωM h1WBToAω) hGCH_Aω)))
 
-/-- In Model 3 (`L[Add(ω, ℵ_ω)]`, over `M ⊨ GCH`), `2^{ℵ₁} = 𝔠` holds (both equal `ℵ_{ω+1}`). -/
+/-- If `M` satisfies GCH, then `2 ^ ℵ₁ = 𝔠` in the extension of `M` by `Add(ω, ℵ_ω)`. -/
 theorem cohenPoset_alephOmega_powerAleph1EqContinuum (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier (alephOmegaIn M.carrier) alephOmegaIn_mem) G) :
@@ -806,6 +806,6 @@ theorem cohenPoset_alephOmega_powerAleph1EqContinuum (M : CTM.{u}) (hGCH : GCHIn
     (cardSuccIn_mem alephOmegaIn_mem) (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
     hPow1ToSucc hSuccToPowW
 
-end ZFCAndCardinals
+end
 
 end TopologyByExample.Forcing

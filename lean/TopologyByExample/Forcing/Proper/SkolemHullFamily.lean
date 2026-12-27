@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # A family of Skolem hulls
 
-The function which assigns to each ordinal `ξ` below a cardinal the Skolem hull of a fixed set
+The function which assigns to each member `ξ` of a set `κ ⊆ H` the Skolem hull in `H` of a fixed set
 together with `ξ` lies in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -178,9 +178,8 @@ private theorem skolemHullChar_iff {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [skolemRecStep_wfRec_succ k]
       simp only [skolemStep, ZFSet.mem_union, ZFSet.mem_sep, hxH, true_and]; rfl
 
-/-- Given `H, R, S₀, κ ∈ M` with `R` a strict well-order on `H`, `S₀ ⊆ H`, and `κ ⊆ H`, builds
-`Nmap ∈ M` with `ZFSet.IsFunc κ (𝒫^M(H)) Nmap` such that `apply Nmap ξ = skolemHull H R (insert ξ
-S₀)` for every `ξ ∈ κ`. -/
+/-- Given `H, R, S₀, κ ∈ M` with `S₀ ⊆ H` and `κ ⊆ H`, there is a function `Nmap : κ → 𝒫^M(H)` in
+`M` with `apply Nmap ξ = skolemHull H R (insert ξ S₀)` for every `ξ ∈ κ`. -/
 theorem exists_skolemHull_map {M : Set ZFSet.{u}} [TransitiveModel M]
     {H R S₀ κ : ZFSet.{u}} (hHM : H ∈ M) (hRM : R ∈ M) (hS₀M : S₀ ∈ M) (hκM : κ ∈ M)
     (hS₀H : S₀ ⊆ H) (hκH : κ ⊆ H) :

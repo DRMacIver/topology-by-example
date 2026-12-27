@@ -22,7 +22,8 @@ public import TopologyByExample.Forcing.Random.TreeMeasure
 # Random forcing has the countable chain condition
 
 Among conditions of measure at least `1 / (k + 1)` there are at most `k + 1` which are pairwise
-incompatible. Under GCH the poset for `ω₂` random reals has size `ℵ₂`.
+incompatible, so random forcing satisfies the ccc. Under GCH the poset for `ω₂` random reals has
+size at most `ℵ₂`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

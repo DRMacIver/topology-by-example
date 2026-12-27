@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1BDiamondAndModels56
+section
 
 /-- In any forcing extension `M[G]` where `poset.P` injects into `κ` (`κ` an infinite cardinal in
 `M`), `𝒫^{M[G]}(κ)` injects into `𝒫^M(κ)`. -/
@@ -79,7 +79,7 @@ theorem b3_not_powerContinuumGeAlephOmega_of_alephNat {M : Set ZFSet.{u}}
           (TransitiveModel.powersetIn_mem aleph2In_mem) (alephNatIn_mem k) hPPWToPow2 hPow2ToK))
   exact not_hasInjectionIn_cardSuccIn (alephNatIn_mem k) hSuccToK
 
-/-- In `M₀ ⊨ GCH`, `Add(ω₁, ℵ₃)` has `|𝒫^{M₁}(ℵ₂)| ≤ ℵ₅`. -/
+/-- If `M₀` satisfies GCH, then `2 ^ ℵ₂ ≤ ℵ₅` in the extension of `M₀` by `Add(ω₁, ℵ₃)`. -/
 theorem b3_addOmega1_aleph3_pow2_le_aleph5 (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier)
     {G₁ : Set ZFSet.{u}}
     (hG₁ : IsGeneric (addOmega1Poset M₀.carrier (aleph3In M₀.carrier)
@@ -168,6 +168,6 @@ theorem b3_addOmega1_aleph3_pow2_le_aleph5 (M₀ : CTM.{u}) (hGCH₀ : GCHIn M�
     (hSub (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem pos1.P_mem h2M))) (hSub h5M)
     (forcing_powersetIn_bound M₀ pos1 hG₁ h2M) ⟨e, hSub heM, heInj⟩
 
-end Part1BDiamondAndModels56
+end
 
 end TopologyByExample.Forcing

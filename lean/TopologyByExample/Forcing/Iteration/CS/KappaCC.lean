@@ -283,7 +283,10 @@ theorem csIter_disjoint_merge {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec 
   rw [huκ, hp₁κ, hp₂κ] at hRes
   exact ⟨u, hRes.1, hRes.2.1, hRes.2.2⟩
 
-/-- One-step closure condition for `csIter_kappaCC_closing_chain`. -/
+/-- The condition on consecutive terms of the chain in `csIter_kappaCC_closing_chain`: `α ∈ β`, the
+domains of the members `e(ξ)` of the antichain with `ξ ∈ α` are included in `β`, and every
+restriction of a member of the antichain to `α` which is a condition is also the restriction of some
+`e(ξ')` with `ξ' ∈ β`. -/
 private def KappaCCStepCond (κ A e Pκ α β : ZFSet.{u}) : Prop :=
   α ∈ β ∧
   (∀ ξ ∈ α, ∀ p ∈ A, ZFSet.pair ξ p ∈ e → ∀ z ∈ p, ∃ x y, z = ZFSet.pair x y ∧ x ∈ β) ∧
@@ -632,10 +635,8 @@ private theorem csIter_kappaCC_closing_chain {M : CTM.{u}} {κ A e : ZFSet.{u}}
     · rintro ⟨hzp', x, hx, y, rfl⟩; exact h2 _ hzp' ⟨x, y, rfl, hx⟩
     · intro hz; obtain ⟨hzp', x, y, hE, hx⟩ := h1 z hz; exact ⟨hzp', x, hx, y, hE⟩
 
-/-- If `κ ∈ M` is a regular cardinal with `ω₁^M ∈ κ` and every stage `P_α` (`α ∈ κ`) has size `<
-κ` in `M`, then `csIterPoset M spec (mem_insert κ κ)` satisfies the `κ`-chain condition. (In
-particular, this applies directly to Baumgartner's `PFA` iteration of strongly inaccessible /
-supercompact length `κ`.) -/
+/-- If `κ ∈ M` is a regular cardinal with `ω₁^M ∈ κ` and every stage `P_α` (`α ∈ κ`) has size `< κ`
+in `M`, then `csIterPoset M spec (mem_insert κ κ)` satisfies the `κ`-chain condition. -/
 theorem csIter_hasKappaCC_of_inaccessible {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     (hκReg : IsRegularCardinalIn M.carrier κ) (h1κ : aleph1In M.carrier ∈ κ)
     (hSmallStage : ∀ α ∈ κ, ∃ μ ∈ κ, HasInjectionIn M.carrier (csIterP M spec α) μ) :

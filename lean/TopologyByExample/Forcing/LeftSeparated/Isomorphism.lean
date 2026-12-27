@@ -15,9 +15,12 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Isomorphic conditions
 
-Two conditions, each with a chosen point, are isomorphic over an ordinal `d` if they agree below
-`d` and an order isomorphism of their domains carries one to the other. This is a definable
-equivalence relation.
+Two conditions, each with a chosen point, are isomorphic over an ordinal `d` if their domains have
+the same points below `d` and some bijection of the domains, which fixes these points, carries one
+condition and its point to the other. This is a definable equivalence relation.
+
+We also define the code of a condition with a chosen point not below `d`. Under GCH there is a set
+of size at most `ℵ₁` which contains all codes for a given `d < ω₂`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,12 +34,12 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Uniqueness of an `∈`-order-preserving bijection from a set of ordinals `T` onto an
-ordinal `θ`. -/
+/-- A set of ordinals `T` has at most one order isomorphism onto an ordinal: two such maps have the
+same range `θ` and the same values. -/
 lemma ordIso_unique {T θ1 θ2 g1 g2 : ZFSet.{u}}
     (_hTOrd : ∀ x ∈ T, ZFSet.IsOrdinal x)
     (hθ1 : ZFSet.IsOrdinal θ1) (hθ2 : ZFSet.IsOrdinal θ2)
@@ -579,6 +582,6 @@ def BucketDHasCode (M : Set ZFSet.{u}) [TransitiveModel M]
       (∀ x ∈ D, ∀ k ∈ ZFSet.omega, ∀ z ∈ D,
         z ∈ apply B2 (ZFSet.pair x k) ↔ apply ψ z ∈ apply B2c (ZFSet.pair (apply ψ x) k))
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

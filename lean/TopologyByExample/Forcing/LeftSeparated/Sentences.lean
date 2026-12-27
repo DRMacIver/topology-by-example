@@ -32,7 +32,7 @@ section InternalPredicates
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### Closed First-Order Formulas for Bucket D1 and Bucket D2 -/
+/-! ### Closed sentences for the two principles -/
 
 /-- If `x ∈ M` and `∀ n, ρ n ∈ M`, then `∀ n, envCons x ρ n ∈ M`. -/
 private lemma envCons_mem_M {M : Set ZFSet.{u}} {x : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}}

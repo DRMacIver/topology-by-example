@@ -13,8 +13,7 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Limit ordinals below `ω₂`
 
-The limit ordinals below `ω₂` form a set of size `ℵ₂` in the model. It will be closed and
-discrete.
+The limit ordinals below `ω₂` form an unbounded set of size `ℵ₂` in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -28,11 +27,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### Limit Ordinals in `ω₂^M` (the Closed Discrete Set `E` for Bucket D2) -/
+/-! ### Limit ordinals in `ω₂^M` -/
 
 /-- The set of limit ordinals below `ω₂^M`. Every successor ordinal `zfSucc α` lies outside
 `limitOrdsOmega2 M`, while `limitOrdsOmega2 M` is unbounded in `ω₂^M` (hence has size `ℵ₂^M`). -/
@@ -226,6 +225,6 @@ lemma hasInjectionIn_aleph2_limitOrdsOmega2 :
     exact ZFSet.mem_irrefl δ ((isOrdinal_aleph2In.mem hδ2).isTransitive _ (hδB hlamE) hδlam)
   exact hasInjectionIn_cardSuccIn_of_not_hasInjectionIn limitOrdsOmega2_mem aleph1In_mem hNotInj1
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

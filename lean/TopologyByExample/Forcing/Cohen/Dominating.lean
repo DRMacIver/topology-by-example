@@ -546,7 +546,7 @@ theorem cohenPoset_not_dominatingNumberEqAleph1In (M : CTM.{u}) {κ : ZFSet.{u}}
     exact hNo m hmW (apply Φ (ZFSet.pair α (ZFSet.pair n m))) (mem_ran.mpr ⟨_, huPairΦ⟩)
       ⟨_, huDom, rfl, huPairΦ⟩ t htΦ ⟨r, hG.subset hrG, hrq, hrt⟩
 
-/-- Specialized Cohen separation for Model 2 (`Add(ω, ω₂)`). -/
+/-- After forcing with `Add(ω, ω₂)`, `𝔡 = ℵ₁` fails. -/
 theorem cohenPoset_aleph2_not_dominatingNumberEqAleph1In (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
     ¬ DominatingNumberEqAleph1In
@@ -554,7 +554,7 @@ theorem cohenPoset_aleph2_not_dominatingNumberEqAleph1In (M : CTM.{u}) {G : Set 
   cohenPoset_not_dominatingNumberEqAleph1In M aleph2In_mem
     (not_hasInjectionIn_aleph2In_aleph1In (M := M.carrier)) hG
 
-/-- Specialized Cohen separation for Model 3 (`Add(ω, ℵ_ω)`). -/
+/-- After forcing with `Add(ω, ℵ_ω)`, `𝔡 = ℵ₁` fails. -/
 theorem cohenPoset_alephOmega_not_dominatingNumberEqAleph1In (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier (alephOmegaIn M.carrier) alephOmegaIn_mem) G) :
     ¬ DominatingNumberEqAleph1In
@@ -566,7 +566,8 @@ theorem cohenPoset_alephOmega_not_dominatingNumberEqAleph1In (M : CTM.{u}) {G : 
     (hasInjectionIn_trans aleph2In_mem alephOmegaIn_mem aleph1In_mem
       (hasInjectionIn_of_subset aleph2In_mem (alephNatIn_subset_alephOmegaIn 2)) hInj)
 
-/-- Model 2 (`L[Add(ω, ω₂)]`) satisfies `𝔠 = ℵ₂`, `𝔟 = ℵ₁`, `𝔰 = ℵ₁`, and `¬ (𝔡 = ℵ₁)`. -/
+/-- There is a model of `𝔠 = ℵ₂`, `𝔟 = ℵ₁` and `𝔰 = ℵ₁` in which `𝔡 = ℵ₁` fails. It is an extension
+of a model of `V = L` by `Add(ω, ω₂)`. -/
 theorem exists_ctm_cohen_aleph2_separates_b_s_from_d :
     ∃ M : CTM.{u},
       ContinuumEqAleph2In M.carrier ∧

@@ -21,8 +21,8 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # Covers by generic basic sets
 
-In the first generic system every cover by basic neighbourhoods, one for each point, has a
-subcover of size `ℵ₁`.
+If the ground model satisfies GCH, then in the first generic system every cover by basic
+neighbourhoods, one for each point, has a subcover of size at most `ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -38,7 +38,8 @@ open ZFFormula
 
 section GenericBases
 
-/-- Lindelöf number `≤ ℵ₁` for the first generic base `B1G`. -/
+/-- Under GCH in `M`, every cover by basic sets of the first generic base, one for each point, has a
+subcover of size at most `ℵ₁`. -/
 lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (bucketDPoset M.carrier) G)
     {B1G : ZFSet.{u}}

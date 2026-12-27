@@ -14,8 +14,9 @@ public import TopologyByExample.Forcing.MartinAxiom.Definitions
 /-!
 # Small subposets
 
-Every ccc poset with `ℵ₁` dense sets has a subposet of size `ℵ₁` in which these sets are still
-dense. If `𝔠 = ℵ₂`, then Martin's axiom for `ℵ₁` dense sets implies the one for `σ`-centred posets.
+For at most `ℵ₁` dense sets in a poset there is a subposet of size at most `ℵ₁` in which these sets
+are still dense and compatible conditions are still compatible. So, if `𝔠 = ℵ₂`, Martin's axiom for
+`ℵ₁` dense sets implies the one for `σ`-centred posets.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -27,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Part1DefsAndHelpers
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -288,8 +289,9 @@ private theorem b2_closure_W2_inj (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
       (hasInjectionIn_prod_map hQkM hQkM h1M h1M hQkInj hQkInj)
       (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))
 
-/-- Close `{poset.one}` under `≤ ℵ₁`-many dense witnesses and common lower bounds to obtain a
-subposet `P' ⊆ poset.P` of size `≤ ℵ₁^M`. -/
+/-- For a family `𝒟 ∈ M` of at most `ℵ₁^M` dense sets there is a `P' ⊆ poset.P` in `M` of size at
+most `ℵ₁^M` which contains `poset.one`, in which each `D ∈ 𝒟` is dense, and in which any two members
+compatible in `poset` have a common lower bound. -/
 private theorem b2_subposet_of_aleph1_dense (poset : ForcingPoset M) {𝒟 : ZFSet.{u}}
     (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D) :
@@ -479,8 +481,8 @@ private theorem b2_subposet_of_aleph1_dense (poset : ForcingPoset M) {𝒟 : ZFS
             ⟨η, hθOrd.isTransitive _ hξθ hη, rfl, z', hz', hηz', hGood⟩
             (hξr ▸ ZFSet.rank_lt_of_mem hη)⟩⟩, hrp, hrq⟩
 
-/-- `MA(ℵ₁) ∧ 𝔠 = ℵ₂` implies `MA(σ-centred)` (in fact full `MA` for arbitrary ccc posets, by
-closing `{poset.one}` under `≤ ℵ₁`-many dense witnesses and common lower bounds). -/
+/-- If `𝔠 = ℵ₂`, then Martin's axiom for `ℵ₁` dense sets implies Martin's axiom for `σ`-centred
+posets. -/
 theorem martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCentredIn
     (hMA1 : MartinAxiomAleph1In M) (hC2 : ContinuumEqAleph2In M) :
     MartinAxiomSigmaCentredIn M := by
@@ -605,6 +607,6 @@ theorem martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCent
     exact ⟨p, ZFSet.mem_sep.mpr ⟨hP'SubP (hH'Sub hpH'), p, hpH',
       poset.le_refl _ (hP'SubP (hH'Sub hpH'))⟩, (h1 p (hD'Eq ▸ hpD')).1⟩
 
-end Part1DefsAndHelpers
+end
 
 end TopologyByExample.Forcing

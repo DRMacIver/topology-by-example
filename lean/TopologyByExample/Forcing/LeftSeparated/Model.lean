@@ -22,8 +22,10 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # A model of GCH with small neighbourhood bases
 
-Forcing over a model of GCH gives a countable transitive model of GCH which satisfies both
-principles.
+Some countable transitive model of GCH has two systems of countable clopen neighbourhood bases on
+`ω₂` in which disjoint families of basic sets have size at most `ℵ₁`. In the first every basic cover
+has a subcover of size at most `ℵ₁`; in the second some closed discrete set has size `ℵ₂`. The model
+is a forcing extension of a model of GCH.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -38,13 +40,14 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 /-!
-## Part 4: Single-CTM Relative Consistency of `ZFC + GCH + Bucket D Witnesses`
+## A model of GCH with both principles
 -/
 
-section BucketDConsistency
+section
 
-/-- Main Bucket D Consistency Theorem (CTM level): There exists a countable transitive model `M`
-of `ZFC + GCH` simultaneously containing both a `BucketD1Witness` and a `BucketD2Witness`. -/
+/-- There is a countable transitive model of GCH with two first-countable clopen bases on `ω₂` in
+which disjoint families of basic sets have size at most `ℵ₁`: in the first every basic cover has a
+subcover of size at most `ℵ₁`, in the second some closed discrete set has size `ℵ₂`. -/
 theorem exists_ctm_gch_bucketD :
     ∃ M : CTM.{u}, GCHIn M.carrier ∧ ExistsBucketD1WitnessIn M.carrier ∧
       ExistsBucketD2WitnessIn M.carrier := by
@@ -70,8 +73,8 @@ theorem exists_ctm_gch_bucketD :
   exact ⟨M₁, hGCH₁, ⟨B1G, hB1M, hB1Base, hB1Cell, hB1Lind⟩,
     ⟨B2G, hB2M, hB2Base, hB2Cell, hB2CD rfl⟩⟩
 
-/-- First-order sentence form: there exists a countable transitive model `M` of `ZFC` satisfying
-the closed sentence `gchSentence ∧ (existsBucketD1Sentence ∧ existsBucketD2Sentence)`. -/
+/-- The same with sentences: some countable transitive model satisfies the sentence
+`gchSentence ∧ (existsBucketD1Sentence ∧ existsBucketD2Sentence)`. -/
 theorem exists_ctm_satisfies_gch_and_bucketD :
     ∃ M : CTM.{u}, Satisfies M.carrier
       (gchSentence.and (existsBucketD1Sentence.and existsBucketD2Sentence)) := by
@@ -83,6 +86,6 @@ theorem exists_ctm_satisfies_gch_and_bucketD :
     (satisfies_existsBucketD1Sentence_iff (M := M.carrier)).mpr hD1,
     (satisfies_existsBucketD2Sentence_iff (M := M.carrier)).mpr hD2⟩
 
-end BucketDConsistency
+end
 
 end TopologyByExample.Forcing

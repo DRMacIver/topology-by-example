@@ -27,9 +27,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1APowersetAndCohen
+section
 
-/-- Formula characterizing an uncountable antichain in `Q`. -/
+/-- A formula, with names as parameters, which holds in the extension iff the value of `σ` relates
+every `α ∈ ω₁` to some `q ∈ Q.P` and conditions related to different `α` are incompatible. -/
 private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (Q : ForcingPoset M.carrier) (hσM : σ ∈ M.carrier)
     (hσName : IsName (cohenPoset M.carrier κ hκM).P σ) :
@@ -139,7 +140,8 @@ private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : �
         ForcingPoset.Le, not_and]
   exact ⟨φAnti, ρ, hρM, hρN, hReal⟩
 
-/-- Construct selection function `sel : ω₁ → P × Q`. -/
+/-- In `M` there is a function which sends every `α ∈ ω₁` to a pair `(r, q)` such that `r ≤ p₀` lies
+below a member of `F(α, q)`. -/
 private theorem b3_cohen_ccc_build_sel (M : CTM.{u}) {κ σ p₀ F : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (Q : ForcingPoset M.carrier) (hp₀P : p₀ ∈ (cohenPoset M.carrier κ hκM).P)
     (hFFuns : F ∈ TransitiveModel.funsIn M.carrier (ZFSet.prod (aleph1In M.carrier) Q.P)
@@ -267,7 +269,7 @@ private theorem b3_cohen_ccc_build_sel (M : CTM.{u}) {κ σ p₀ F : ZFSet.{u}} 
     (apply_eq_of_mem (isFunction_of_isFunc hFFunc) hFS).symm
   exact ⟨hrp₀, t, hSEq ▸ htS, hrt⟩
 
-/-- Project `sel` to `f : ω₁ → P` and `h : ω₁ → Q`. -/
+/-- The two coordinates `f : ω₁ → P` and `h : ω₁ → Q` of `sel` belong to `M`. -/
 private theorem b3_cohen_ccc_extract_fh {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset Q : ForcingPoset M) {p₀ F sel : ZFSet.{u}}
     (hSelM : sel ∈ M)
@@ -364,7 +366,8 @@ private theorem b3_cohen_ccc_extract_fh {M : Set ZFSet.{u}} [TransitiveModel M]
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hα, hqP⟩, α, hα, q, hqP, rfl, r, hrP, hαpr⟩)
   rw [hfEq, hhEq]; exact hSelSpec α hα r hrP q hqP hαpr
 
-/-- Cohen forcing preserves `HasCCC` of any ground-model ccc poset `Q`, via `precaliber ℵ₁`. -/
+/-- A ccc poset `Q` of the ground model is ccc after forcing with `Add(ω, κ)`. The proof uses that
+among `ℵ₁` conditions of `Add(ω, κ)` there are uncountably many which are pairwise compatible. -/
 theorem cohenPoset_preserves_hasCCC (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (cohenPoset M.carrier κ hκM) G)
     (Q : ForcingPoset M.carrier) (hQCCC : HasCCC M.carrier Q) :
@@ -476,6 +479,6 @@ theorem cohenPoset_preserves_hasCCC (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ �
       (h1Eq.trans h2Eq.symm) ▸ Q.le_refl _ hqP⟩
   exact hUUnc (isCountableIn_of_hasInjectionIn hUM hBM hUInjB (hQCCC B hBM hBAnti))
 
-end Part1APowersetAndCohen
+end
 
 end TopologyByExample.Forcing

@@ -13,8 +13,8 @@ public import TopologyByExample.Forcing.Examples.RandomCichonBase
 /-!
 # Trees with small complement
 
-The statement that the complement of a tree has small measure is expressed by bounded formulas about
-injections.
+The statement that a tree contains all but a small proportion of the nodes on a level is expressed
+by a bounded formula about injections.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
@@ -186,7 +186,7 @@ private theorem rndComplInj_iff {FacBound Fac U : ZFSet.{u}} {c L : ℕ}
       exact ⟨eCod.symm v, by simp only [Equiv.apply_symm_apply]⟩
     · rintro ⟨j, rfl⟩; exact rndOfFinBool_mem_rndLevel _
 
-/-- Special case 1 of `rndComplInj`: `Fac = zfNat (k + 1)` encodes
+/-- For `Fac = zfNat (k + 1)` the predicate `rndComplInj` holds at level `n` iff
 `k * 2^n ≤ (k + 1) * |S ∩ L_n|`. -/
 theorem rndComplInj_null_iff {FacBound S : ZFSet.{u}} {k n : ℕ}
     (hFBM : FacBound ∈ M) (hSub : zfNat.{u} (k + 1) ⊆ FacBound) (hSM : S ∈ M) :
@@ -213,7 +213,7 @@ theorem rndComplInj_null_iff {FacBound S : ZFSet.{u}} {k n : ℕ}
     rw [← Nat.mul_add, Nat.sub_add_cancel hCardLe, Nat.add_mul, one_mul]
   omega
 
-/-- Special case 2 of `rndComplInj`: `Fac = zfNat m × rndLevel n` encodes
+/-- For `Fac = zfNat m × rndLevel n` with `m > 0` the predicate `rndComplInj` holds at level `L` iff
 `1 - 1 / (m * 2^n) ≤ rndDensity U L`. -/
 theorem rndComplInj_exhaust_iff {U : ZFSet.{u}} {m n L : ℕ}
     (hmPos : 0 < m) (hUM : U ∈ M) :

@@ -16,8 +16,9 @@ public import TopologyByExample.Forcing.Random.NullAvoidance
 /-!
 # Avoiding a null set is dense
 
-The conditions which decide a member of the null set's complement for the random point are dense, if
-the block is disjoint from the support of the name.
+Let the code of a null set have a name whose support is disjoint from the block of coordinates of a
+random real. The conditions which force the random real to avoid the null set, or which refute that
+the name gives a code of a null set, are dense.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
@@ -211,7 +212,9 @@ private theorem rnd_avoid_nullCode_common_enum {κ π α e₀ e_I : ZFSet.{u}}
     exact zfNat_injective (ZFSet.pair_inj.mp h2).2
   exact ⟨e, heF, heInj, hRan0, hRanI, idxOf, hIdxInjAll, hIdxSpec⟩
 
-/-- Verify the `rndNullAvoidB1` compatibility condition for a pruned tree `Q ⊆ ⋂_n G n`. -/
+/-- If a tree `Q` lies in the union of the trees `G m i` for each `m`, then the condition `(e, Q)`
+satisfies `rndNullAvoidB1`. Here `G m i` is the part of the pullback of `R m i` on which the first
+`m` bits along `J_α` form a sequence that `(e_I, R m i)` puts into the tree with index `k`. -/
 private theorem rnd_avoid_nullCode_b1_step {κ π α e_I e Φ Q : ZFSet.{u}} {k : ℕ}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hπInj : IsInjection (ZFSet.prod κ ZFSet.omega.{u}) κ π) (_hακ : α ∈ κ)
@@ -554,7 +557,8 @@ private theorem rnd_avoid_nullCode_Q0_mem_and_char {κ π α e_I e Φ FFun S₀ 
     refine (pair_mem_rndOfFinBool_iff w _ _).mpr ⟨⟨rv, hrv⟩, rfl, ?_⟩
     cases w ⟨rv, hrv⟩ <;> rfl
 
-/-- Density of `rndNullAvoidB1 ∨ rndNullAvoidB2` whenever `J_α` is disjoint from `ran e_I`. -/
+/-- If `Φ` is supported on `ran e_I` and `J_α = {π(α, n) | n ∈ ω}` is disjoint from `ran e_I`, then
+the set of conditions which satisfy `rndNullAvoidB1` or `rndNullAvoidB2` is dense. -/
 theorem rnd_avoid_nullCode_dense {κ π α e_I Φ : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hπM : π ∈ M) (hπInj : IsInjection (ZFSet.prod κ ZFSet.omega.{u}) κ π) (hακ : α ∈ κ)

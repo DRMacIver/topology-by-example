@@ -33,7 +33,7 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-! ### Generic Union Tree `T = ⋃_{(α, t) ∈ G} t` and Maximal-Antichain Sealing -/
+/-! ### The generic tree `T = ⋃_{(α, t) ∈ G} t` -/
 
 /-- The generic tree `T = ⋃_{(α, t) ∈ G} t` in `M[G]`. -/
 def genericHigherTree {M : Set ZFSet.{u}} [TransitiveModel M]

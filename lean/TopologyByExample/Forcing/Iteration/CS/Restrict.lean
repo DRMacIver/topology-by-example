@@ -17,8 +17,9 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 # Restriction and concatenation of conditions
 
 A stage of a countable support iteration embeds completely in the later ones. A condition can be
-changed below a stage, generic filters restrict to earlier stages, and a descending sequence of
-conditions which agree on longer and longer parts has their union as a lower bound.
+made stronger below a stage, and generic filters restrict to earlier stages. If each member of a
+countable set of conditions is an initial part of their union, then the union is a condition and a
+lower bound.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

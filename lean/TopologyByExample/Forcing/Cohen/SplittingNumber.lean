@@ -26,9 +26,9 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-! ### Cohen Preservation of `𝔰 = ℵ₁` and Models 1–4 Evaluations -/
+/-! ### Cohen forcing and splitting families -/
 
-section CohenSplittingAndModels
+section
 
 theorem b2_cohenPoset_restrict_coord_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ I q : ZFSet.{u}} (hκM : κ ∈ M) (hIM : I ∈ M) (hqP : q ∈ (cohenPoset M κ hκM).P) :
@@ -550,6 +550,6 @@ theorem cohenPoset_preserves_splitting_aleph1 (M : CTM.{u}) (hCH : CHIn M.carrie
       exact ⟨b, ZFSet.mem_sdiff.mpr ⟨hbW, hbNS⟩, hKb, u, huF, huC⟩) K hKW
     exact ⟨n, ZFSet.mem_sdiff.mpr ⟨hnG, (ZFSet.mem_sdiff.mp hnD).2⟩, hKn⟩
 
-end CohenSplittingAndModels
+end
 
 end TopologyByExample.Forcing

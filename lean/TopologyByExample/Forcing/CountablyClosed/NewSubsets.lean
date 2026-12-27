@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section AddOmega1AndAleph2CC
+section
 
 section AddOmega1Aleph2CC
 
@@ -353,6 +353,6 @@ theorem addOmega1Poset_adds_kappa_subsets (M : CTM.{u}) {κ : ZFSet.{u}} (hκM :
 
 end AddOmega1Aleph2CC
 
-end AddOmega1AndAleph2CC
+end
 
 end TopologyByExample.Forcing

@@ -24,8 +24,8 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 /-!
 # The extension property at successors
 
-If the extension property holds up to a stage and the next iterand is proper, then it holds up to
-the next stage.
+If the extension property holds at a stage and the iterands are proper, then it holds at the next
+stage.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

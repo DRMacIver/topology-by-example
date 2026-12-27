@@ -29,11 +29,11 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Batch2SentencesAndIndependence
+section
 
 open ZFFormula
 
-/-! ### The Four Closed Sentences and Realization Equivalences -/
+/-! ### The four closed sentences -/
 
 /-- Closed first-order sentence for `𝔰 = ℵ₁`. -/
 def splittingNumberEqAleph1Sentence : ZFFormula :=
@@ -338,7 +338,7 @@ theorem satisfies_martinAxiomAleph1Sentence_iff {M : Set ZFSet.{u}} [TransitiveM
     obtain ⟨p, hpH, hpD⟩ := hHMeet D hD
     exact ⟨p, hpH, by simpa using hpD⟩
 
-/-! ### Full Syntactic ZFC Independence for All Four Axioms -/
+/-! ### Independence of ZFC -/
 
 -- 13. `𝔰 = ℵ₁`
 theorem not_provable_zfc_splittingNumberEqAleph1 :
@@ -417,6 +417,6 @@ theorem martinAxiomAleph1_independent_of_zfc :
     ¬ Provable zfcTheory (.not martinAxiomAleph1Sentence) :=
   ⟨not_provable_zfc_martinAxiomAleph1, not_provable_zfc_not_martinAxiomAleph1⟩
 
-end Batch2SentencesAndIndependence
+end
 
 end TopologyByExample.Forcing

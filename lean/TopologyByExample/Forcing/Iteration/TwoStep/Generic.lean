@@ -255,8 +255,8 @@ theorem twoStep_swapDense_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
       (isName_opairName P.one_mem_P (Q.B_names τ' hτ'B) (Q.B_names τ_u hτ_uB)) Q.Q_le_name).mpr
       ⟨p'', hp''G, (twoStepPoset_le_iff.mp hLe1).2.2.2⟩
 
-/-- Given `η ∈ N` (a `P`-name) with `val G η ∈ val G D_dot` and `(N, P)`-generic `q ∈ G`, find `u
-∈ G ∩ N` and `(a, b) ∈ D ∩ N` with `u ≤ a` and `val G b = val G η`. -/
+/-- Given `η ∈ N` (a `P`-name) with `val G η ∈ val G D_dot` and `(N, P)`-generic `q ∈ G`, there are
+`u ∈ G` and `(a, b) ∈ D ∩ N` with `u ≤ a` and `val G b = val G η`. -/
 theorem twoStep_witness_pair_in_submodel (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ N D D_dot q η : ZFSet.{u}}
     (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)

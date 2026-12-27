@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Batch2SentencesAndIndependence
+section
 
 open ZFFormula
 
@@ -361,6 +361,6 @@ theorem realize_isSigmaCentredF {w P le : ℕ} {ρ : ℕ → ZFSet.{u}}
 
 end FormulaBlocks
 
-end Batch2SentencesAndIndependence
+end
 
 end TopologyByExample.Forcing

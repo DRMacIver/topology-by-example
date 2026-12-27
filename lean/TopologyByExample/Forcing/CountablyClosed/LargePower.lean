@@ -15,7 +15,7 @@ public import TopologyByExample.Forcing.Sentences.BlocksReals
 # A model of CH with a large power of the continuum
 
 Adding many subsets of `ω₁` to the constructible universe gives a model of CH in which the power set
-of the continuum has more than `ℵ_ω` elements.
+of the continuum has at least `ℵ_ω` elements.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Model5a
+section
 
 /-- A countable transitive model of ZFC satisfying `CH`, `¬ (ℵ_ω ≤ 𝔠)`, `ℵ_ω ≤ 2^𝔠` (separating
 `2^𝔠` from `𝔠`), a normal binary Souslin tree, `𝔰 = ℵ₁`, `𝔭 = 𝔠`, `MA(σ-centred)`, `¬ (2^{ℵ₁} =
@@ -92,6 +92,6 @@ theorem exists_ctm_model5a_ch_large_power :
     chIn_implies_not_powerAleph1EqContinuumIn hCH,
     chIn_implies_not_martinAxiomAleph1In hCH⟩
 
-end Model5a
+end
 
 end TopologyByExample.Forcing

@@ -17,8 +17,10 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # Lower bounds of chains of trees
 
-Chains of length less than `κ` have lower bounds, whose top level consists of all cofinal
-branches. A chain of length `κ` has a lower bound for a suitable choice of at most `κ` branches.
+Let `κ` be regular and uncountable. Under GCH every decreasing chain of length less than `κ` has a
+lower bound; if the heights have no maximum, its top level consists of all cofinal branches. A
+decreasing chain of length `κ` with strictly increasing heights also has a lower bound. Here any
+family of at most `κ` cofinal branches which covers all nodes can be the top level.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -34,8 +36,10 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-- Unified condition-construction lemma for a cofinal decreasing chain `c : δ → P` (`δ ⊆ κ`
-limit ordinal) topped by a branch family `B` in `cofinalBranchesIn`. -/
+/-- Let `c : δ → P` be a decreasing chain of limit length `δ ⊆ κ` with cofinal heights, and `B` a
+set of at most `κ` cofinal branches such that every node lies on one of them. If the height has
+cofinality `< κ`, let `B` be the set of all cofinal branches. Then the union of the chain with top
+level `B` is a condition and a lower bound of `c`. -/
 lemma isHigherSouslinCond_of_chain_top {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ δ c B : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
     (hδM : δ ∈ M) (hδLim : IsLimitOrd δ) (hδSub : δ ⊆ κ)
@@ -329,9 +333,8 @@ private lemma hasInjectionIn_cofinalBranchesIn_lt {M : Set ZFSet.{u}} [Transitiv
   exact hasInjectionIn_trans hBM hFδTM hκM ⟨g, hgM, hgInj⟩
     (hasInjectionIn_funsIn_of_gch_regular hGCH hκM hκReg hWκLt hδ hTM hTInj)
 
-/-- Case A (`< κ`-Closure): Every decreasing chain `c : δ → P` of length `δ ∈ κ` in
-`higherSouslinPoset M κ` (under `GCHIn M` and regular uncountable `κ`) has a lower bound in `P`.
--/
+/-- Under GCH, for regular uncountable `κ`, every decreasing chain `c : δ → P` of length `δ ∈ κ` in
+`higherSouslinPoset M κ` has a lower bound in `P`. -/
 lemma exists_lt_kappa_lower_bound {M : Set ZFSet.{u}} [TransitiveModel M]
     (hGCH : GCHIn M) {κ δ c : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (hWκLt : ZFSet.omega.{u} ∈ κ) (hδ : δ ∈ κ)
@@ -416,8 +419,9 @@ lemma exists_lt_kappa_lower_bound {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [hEq₀, hEqξ, hαEq', htEq']
       exact poset.le_refl _ (hEq₀ ▸ apply_mem_codomain hc.2.1 hξ₀δ)
 
-/-- A strictly increasing `κ`-chain of heights in `higherSouslinPoset M κ` (for regular `κ`) has
-limit height `α` of cofinality `κ` (so `¬ HasSmallCofinalityIn M κ α`). -/
+/-- For regular `κ`, the heights of a decreasing chain of length `κ` with strictly increasing
+heights lie below the height of its union, and the height of the union does not have cofinality
+`< κ`. -/
 lemma not_hasSmallCofinalityIn_of_strict_kappa_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ c : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
     (hc : IsDecreasingChain hκM hκReg.1 hWκ κ c)
@@ -535,9 +539,9 @@ lemma not_hasSmallCofinalityIn_of_strict_kappa_chain {M : Set ZFSet.{u}} [Transi
     (hκpCard.1.mem hLe.2.1.1).isTransitive _ (hδ'Eq ▸ hδ'α') hαβf
   exact ZFSet.mem_irrefl αβ (hLe.2.2.1 hαβIn)
 
-/-- Case B (`κ`-Chain Lower Bound with Chosen Branches): Given a decreasing chain `c : κ → P` with
-strictly increasing heights and any branch family `B ⊆ cofinalBranchesIn M κ α T` of size `≤ κ`
-covering `T`, `(α, T ∪ B)` is a valid lower bound of `c` in `P`. -/
+/-- Let `c : κ → P` be a decreasing chain with strictly increasing heights, `α` and `T` the height
+and the tree of its union, and `B ⊆ cofinalBranchesIn M κ α T` a set of size `≤ κ` such that every
+node of `T` lies on a branch in `B`. Then `(α, T ∪ B)` is a condition and a lower bound of `c`. -/
 lemma isHigherSouslinCond_of_kappa_branches {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ c B : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (hWκ : ZFSet.omega.{u} ⊆ κ) (hc : IsDecreasingChain hκM hκReg.1 hWκ κ c)

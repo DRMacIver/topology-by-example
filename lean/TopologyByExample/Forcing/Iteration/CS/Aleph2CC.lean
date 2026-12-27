@@ -23,8 +23,8 @@ public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
 /-!
 # The `ℵ₂`-chain condition under CH
 
-Let CH hold, and let every iterand of a countable support iteration of length `ω₂` satisfy the
-isomorphism condition for countable elementary submodels. Then the iteration has the
+Let CH hold, and let every iterand of a countable support iteration of length `ω₂` be proper and
+satisfy the isomorphism condition for countable elementary submodels. Then the iteration has the
 `ℵ₂`-chain condition.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -43,13 +43,12 @@ section ChainConditions
 
 /-! ### `ℵ₂`-Chain Condition Under `CH` via `ℵ₂`-p.i.c. (`csIter_hasAleph2CC_of_ch`) -/
 
-/-- Whenever `h : N₁ ≅ N₂` is an `∈`-isomorphism between countable elementary submodels of
-`H(θ)^M` fixing `N₁ ∩ N₂` pointwise and fixing `P_γ, le_γ`, and `K` is `P_γ`-generic containing a
-condition both `(N₁, P_γ)`- and `(N₂, P_γ)`-generic with `u ∈ K ↔ h(u) ∈ K` on `N₁ ∩ P_γ`, every
-`P_γ`-name `τ ∈ N₁` whose valuation lies in `(Q_γ.eval hK).P` is fixed by the lifted isomorphism:
-`val K (apply h τ) = val K τ`. (For `laverPoset`, this holds in ~20 lines because every Laver tree
-is a subset of `finSeqs ω`, and every element of `finSeqs ω` lies in `N₁ ∩ N₂` and is fixed by
-`h`!) -/
+/-- The isomorphism condition on the iterands. Let `h : N₁ ≅ N₂` be an `∈`-isomorphism between
+countable elementary submodels of `H(θ)^M` which fixes `N₁ ∩ N₂` pointwise and maps `P_γ` and `le_γ`
+to themselves. Let `K` be `P_γ`-generic, contain a condition which is both `(N₁, P_γ)`- and
+`(N₂, P_γ)`-generic, and satisfy `u ∈ K ↔ h(u) ∈ K` on `N₁ ∩ P_γ`. Then
+`val K (apply h τ) = val K τ` for every `P_γ`-name `τ ∈ N₁` whose value lies in `(Q_γ.eval hK).P`.
+-/
 def CSIterStageIsoFixed (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ) : Prop :=
   ∀ (γ : ZFSet.{u}) (hγκ : γ ∈ κ) (K : Set ZFSet.{u})
     (hK : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem κ hγκ)) K)
@@ -264,10 +263,10 @@ theorem csIter_pic_dom_and_app {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.ca
     rwa [hFix δ hδN₁ hδN₂] at this
   exact ⟨hδN₁, hδγ, hvN₁, hAppEq, hR₁, hREq⟩
 
-/-- Along `γ ∈ N₁ ∩ i` (where `N₁ ∩ i = N₂ ∩ j` and `h : N₁ ≅ N₂` fixes `N₁ ∩ N₂` pointwise), if
-`r ∈ P_i` is `(N₁, P_i)`-generic, then for every `γ ∈ N₁ ∩ i` and every `P_γ`-generic `K ∋ r|_γ`:
-1. `a ∈ K ↔ apply h a ∈ K` for every `a ∈ N₁ ∩ P_γ`, 2. `r|_γ` is `(N₂, P_γ)`-generic, and 3. `val
-K (apply h τ) = val K τ` for every `P_γ`-name `τ ∈ N₁` with `val K τ ∈ (Q_γ.eval hK).P`. -/
+/-- Let `h : N₁ ≅ N₂` fix `N₁ ∩ N₂` pointwise, let `N₁ ∩ i = N₂ ∩ j`, and let `r ∈ P_i` be
+`(N₁, P_i)`-generic. Then for every `γ ∈ N₁ ∩ i` the condition `r|_γ` is `(N₂, P_γ)`-generic, and
+for every `P_γ`-generic `K ∋ r|_γ`: `a ∈ K ↔ apply h a ∈ K` for every `a ∈ N₁ ∩ P_γ`, and
+`val K (apply h τ) = val K τ` for every `P_γ`-name `τ ∈ N₁` with `val K τ ∈ (Q_γ.eval hK).P`. -/
 theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
     (hIsoFixed : CSIterStageIsoFixed M spec)
     {θ N₁ N₂ h i j r : ZFSet.{u}} (hθM : θ ∈ M.carrier)
@@ -456,10 +455,9 @@ theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carri
         hPγFix hLeγFix ⟨restrict r γ, hrγK, hrγGen₁, hrγGen₂⟩
         (fun u huP huN₁ => hAgree K hK hrγK u huN₁ huP) τ hτN₁ hτName hτQP⟩⟩
 
-/-- If `CHIn M.carrier`, every iterand of `spec : CSIterSpec M (aleph2In M.carrier)` is forced to
-be proper (`CSIterAllProper`), and satisfies `CSIterStageIsoFixed` (e.g. `laverPoset`, whose
-conditions are subsets of `finSeqs ω`), then `csIterPoset M spec (mem_insert _ _)` satisfies the
-`ℵ₂`-chain condition (`HasKappaCC M.carrier _ (aleph2In M.carrier)`). -/
+/-- Let `CH` hold in `M`, and let every iterand of a countable support iteration of length `ω₂` be
+forced to be proper (`CSIterAllProper`) and satisfy `CSIterStageIsoFixed`. Then
+`csIterPoset M spec (mem_insert _ _)` has the `ℵ₂`-chain condition. -/
 theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
     (hCH : CHIn M.carrier) (hAllProp : CSIterAllProper M spec)
     (hIsoFixed : CSIterStageIsoFixed M spec) :

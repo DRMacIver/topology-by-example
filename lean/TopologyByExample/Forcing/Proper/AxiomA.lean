@@ -12,8 +12,9 @@ public import TopologyByExample.Forcing.Submodels.Elementary
 /-!
 # Axiom A implies proper
 
-A poset which satisfies Axiom A is proper: the fusion of a sequence of conditions meets every
-antichain of the submodel inside the submodel.
+A poset which satisfies Axiom A is proper. For a dense set in the submodel we take a maximal
+antichain inside it. The fusion of a sequence of conditions is compatible with only countably many
+members of this antichain, and these lie in the submodel.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -234,8 +235,8 @@ private theorem exists_formula_isAxiomAWitness :
         B, hBH, ⟨ZFSet.sep_subset, fun a haA => by rw [ZFSet.mem_sep]; exact and_iff_right haA⟩,
         (hCntAbs B hBH).mpr hBCnt⟩
 
-/-- Given an Axiom A witness `leSeq ∈ N` and a maximal antichain `A ∈ N` and `p ∈ P ∩ N`, there
-exists `q ∈ N` with `q ≤_n p` such that `{a ∈ A | poset.Compat q a}` is countable in `M`. -/
+/-- Given an Axiom A witness `leSeq ∈ N`, an antichain `A ∈ N` and `p ∈ P ∩ N`, there exists `q ∈ N`
+with `q ≤_n p` such that `{a ∈ A | poset.Compat q a}` is countable in `M`. -/
 private theorem axiomA_step_witness_in_N {θ N : ZFSet.{u}} (hθM : θ ∈ M)
     (hθReg : IsRegularCardinalIn M θ) (h1θ : aleph1In M ∈ θ)
     (poset : ForcingPoset M) (hEl : IsElemSubmodel (heredCardLtIn M θ) N)

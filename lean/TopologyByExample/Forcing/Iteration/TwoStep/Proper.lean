@@ -35,10 +35,9 @@ open ZFFormula
 
 section TwoStepProper
 
-/-- Given `(N, P)`-generic `q ∈ P.P` and `τ₀ ∈ Q.B ∩ N` with `q ⊩ τ₀ ∈ Q_P`, if `Q` is forced to
-be proper over `P` (below `q`), then there exists `τ ∈ Q.B` such that `(q, τ) ∈ twoStepP`, `q ⊩ τ
-≤ τ₀`, and `q` forces `τ` to be `(N[G], Q_G)`-generic (and hence `(q, τ)` is `(N, twoStepPoset M P
-Q)`-generic). -/
+/-- Let `q ∈ P.P` be `(N, P)`-generic, and let `τ₀ ∈ Q.B` be such that `q` forces `τ₀ ∈ Q_P` and
+`τ₀ ∈ N[G]`. If `q` forces `Q` to be proper, then there is `τ ∈ Q.B` such that `q` forces `τ ≤ τ₀`
+and `τ` to be `(N[G], Q_G)`-generic, and `(q, τ)` is `(N, twoStepPoset M P Q)`-generic. -/
 theorem twoStep_exists_generic_coord (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P)
     {θ N q τ₀ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)

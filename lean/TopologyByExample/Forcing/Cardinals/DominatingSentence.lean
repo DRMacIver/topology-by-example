@@ -100,7 +100,7 @@ theorem not_provable_zfc_not_dominatingNumberEqAleph1 :
     ⟨M, satisfies_dominatingNumberEqAleph1Sentence_iff.mpr
       (chIn_implies_dominatingNumberEqAleph1In hCH)⟩
 
-/-- Full syntactic ZFC independence of `𝔡 = ℵ₁`. -/
+/-- `𝔡 = ℵ₁` is independent of ZFC: ZFC proves neither this sentence nor its negation. -/
 theorem dominatingNumberEqAleph1_independent_of_zfc :
     ¬ Provable zfcTheory dominatingNumberEqAleph1Sentence ∧
     ¬ Provable zfcTheory (.not dominatingNumberEqAleph1Sentence) :=

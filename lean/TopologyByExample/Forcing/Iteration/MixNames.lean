@@ -12,8 +12,9 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # Mixing names along an antichain
 
-Given a name for each member of an antichain, there is one name which has below each member the
-same value as the name given there.
+Suppose that densely many conditions below `q` have a name with a given definable property. Then
+there are an antichain which is predense below `q` and one name which each member of the antichain
+forces to be equal to a name with this property.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -29,11 +30,10 @@ open ZFFormula
 
 section TwoStepProper
 
-/-- Given a forcing poset `P`, a condition `q ∈ P.P`, a set `B ∈ M` of `P`-names, and a definable
-predicate `Φ(r, σ)` (`Definable2`) that is downward closed in `r` and dense below `q` (every `r ≤
-q` has `r' ≤ r` and `σ ∈ B` with `Φ r' σ`), there exists a single `P`-name `τ_mix ∈ M` and an
-antichain `A ⊆ P.P` predense below `q` such that for every `a ∈ A`, there is `σ_a ∈ B` with `Φ a
-σ_a` and `ForcesEq P a τ_mix σ_a`. -/
+/-- Let `P` be a forcing poset, `q ∈ P.P`, `B ∈ M` a set of `P`-names and `Φ(r, σ)` a definable
+predicate (`Definable2`) such that every `r ≤ q` has `r' ≤ r` and `σ ∈ B` with `Φ r' σ`. Then there
+are a `P`-name `τ_mix ∈ M` and an antichain `A ⊆ P.P` below `q` and predense below `q` such that
+every `a ∈ A` has some `σ ∈ B` with `Φ a σ` and `ForcesEq P a τ_mix σ`. -/
 theorem mixName_exists (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {q B : ZFSet.{u}} (hqP : q ∈ poset.P) (hBM : B ∈ M.carrier)
     (hBNames : ∀ σ ∈ B, IsName poset.P σ)

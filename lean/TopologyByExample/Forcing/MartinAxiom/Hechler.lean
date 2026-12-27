@@ -14,8 +14,8 @@ public import TopologyByExample.Forcing.MartinAxiom.Unions
 /-!
 # Martin's axiom and unbounded families
 
-Hechler's poset adds a function above every member of a family. So Martin's axiom for `ℵ₁` dense
-sets implies `𝔟 > ℵ₁`.
+Hechler's poset adds a function eventually above every member of a family. So Martin's axiom for
+`ℵ₁` dense sets implies `𝔟 > ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -33,7 +33,7 @@ section Consequences
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! #### Consequence 2: `MA(ℵ₁) → ¬ (𝔟 = ℵ₁)` via Hechler forcing -/
+/-! #### `MA(ℵ₁)` implies `𝔟 > ℵ₁` -/
 
 /-- Hechler forcing poset `H(ℱ)` for a family `ℱ ⊆ ω^ω` in `M`. -/
 private def hechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.{u}}
@@ -160,8 +160,8 @@ private theorem hechlerPoset_le_iff {ℱ s' A' s A : ZFSet.{u}}
       ⟨ZFSet.pair_mem_prod.mpr ⟨hs', hA'⟩, ZFSet.pair_mem_prod.mpr ⟨hs, hA⟩⟩,
       s', hs', A', hA', s, hs, A, hA, rfl, hss, hAA, hNew⟩
 
-/-- Extending a finite sequence `s : m → ω` to length `insert n n` above every `f ∈ A` on new
-coordinates `j ∈ insert n n \ m`. -/
+/-- Every finite sequence `s` extends to a finite sequence `s'` with `n ∈ dom s'` which is above
+each `f ∈ A` at the new coordinates. -/
 private theorem hechler_extend_seq {ℱ s A n : ZFSet.{u}}
     (hℱM : ℱ ∈ M) (hℱSub : ℱ ⊆ omegaFunsIn M)
     (hs : s ∈ finSeqs ZFSet.omega) (hA : A ∈ finSubsetsIn M ℱ) (hnW : n ∈ ZFSet.omega) :
@@ -295,7 +295,8 @@ private theorem hechler_extend_seq {ℱ s A n : ZFSet.{u}}
         have hfvW : apply f k ∈ ZFSet.omega := (ZFSet.pair_mem_prod.mp (hfF.1 hfk)).2
         exact hEq ▸ h2 f hfA (apply f k) hfvW hfk
 
-/-- Construct the two parts `𝒟₁` and `𝒟₂` of the Hechler dense family in `M`. -/
+/-- Two families `𝒟₁, 𝒟₂ ∈ M` of size at most `ℵ₁`: the sets of conditions `(s, A)` with `f ∈ A`,
+for `f ∈ ℱ`, and the sets of conditions `(s, A)` with `n ∈ dom s`, for `n ∈ ω`. -/
 private theorem hechler_dense_parts {ℱ : ZFSet.{u}}
     (hℱM : ℱ ∈ M) (hℱInj : HasInjectionIn M ℱ (aleph1In M)) (hℱSub : ℱ ⊆ omegaFunsIn M) :
     let poset := hechlerPoset M hℱM hℱSub
@@ -490,7 +491,8 @@ private theorem hechler_dense_parts {ℱ : ZFSet.{u}}
     fun D hD => let ⟨_, f, hf, _, h2⟩ := ZFSet.mem_sep.mp hD; ⟨f, hf, h2⟩,
     fun D hD => let ⟨_, n, hn, _, h2⟩ := ZFSet.mem_sep.mp hD; ⟨n, hn, h2⟩⟩
 
-/-- The Hechler dense family `𝒟` (`D_f` for `f ∈ ℱ` and `E_n` for `n ∈ ω`). -/
+/-- A family `𝒟 ∈ M` of at most `ℵ₁` dense sets which contains the set of `(s, A)` with `f ∈ A` for
+each `f ∈ ℱ` and the set of `(s, A)` with `n ∈ dom s` for each `n ∈ ω`. -/
 private theorem hechler_dense_family {ℱ : ZFSet.{u}}
     (hℱM : ℱ ∈ M) (hℱInj : HasInjectionIn M ℱ (aleph1In M)) (hℱSub : ℱ ⊆ omegaFunsIn M) :
     let poset := hechlerPoset M hℱM hℱSub
@@ -527,7 +529,7 @@ private theorem hechler_dense_family {ℱ : ZFSet.{u}}
       h2 _ (ZFSet.pair_mem_prod.mpr ⟨hs', hA⟩) ⟨s', hs', A, hA, rfl, hns'⟩,
       (hechlerPoset_le_iff hℱM hℱSub hs' hA hs hA).mpr ⟨hss', fun _ h => h, hDom⟩⟩
 
-/-- Consequence 2 of `MA(ℵ₁)`: Martin's Axiom at `ℵ₁` implies `¬ (𝔟 = ℵ₁)` (i.e., `𝔟 > ℵ₁`). -/
+/-- Martin's axiom for `ℵ₁` dense sets implies `¬ (𝔟 = ℵ₁)`, that is, `𝔟 > ℵ₁`. -/
 theorem martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In
     (hMA : MartinAxiomAleph1In M) : ¬ BoundingNumberEqAleph1In M := by
   rintro ⟨ℱ, hℱM, hℱInj, hℱSub, hℱUnb⟩

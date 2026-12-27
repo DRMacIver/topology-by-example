@@ -35,7 +35,7 @@ section RandomForcingTrees
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### `ω^ω`-Bounding of Random-Real Forcing -/
+/-! ### Counting on the levels of a tree -/
 
 /-- The finite set of length-`L'` binary strings whose length-`L` prefix belongs to `A`
 but which themselves do not belong to `A`. -/
@@ -44,7 +44,8 @@ def rndExtDiffSet (A : ZFSet.{u}) (L L' : ℕ) : Finset (Fin L' → Bool) :=
   Finset.univ.filter fun v =>
     restrict (rndOfFinBool.{u} v) (zfNat.{u} L) ∈ A ∧ rndOfFinBool.{u} v ∉ A
 
-/-- Exact identity relating `(rndExtDiffSet A L L').card` to `rndDensity A L - rndDensity A L'`. -/
+/-- For a tree `A` and `L ≤ L'`,
+`(rndExtDiffSet A L L').card / 2^L' = rndDensity A L - rndDensity A L'`. -/
 theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' : ℕ}
     (hLL' : L ≤ L') :
     ((rndExtDiffSet A L L').card : ℝ) / (2 : ℝ) ^ L' = rndDensity A L - rndDensity A L' := by

@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Part1DefsAndHelpers
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -132,7 +132,8 @@ theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
   · rintro ⟨hs₁, hF₁, hs₂, hF₂, h1, h2, h3⟩
     exact ⟨⟨⟨hs₁, hF₁⟩, ⟨hs₂, hF₂⟩⟩, s₁, hs₁, F₁, hF₁, s₂, hs₂, F₂, hF₂, rfl, h1, h2, h3⟩
 
-/-- `b2MathiasPrikryPoset M ℱ hℱM` is `σ`-centred via pieces `C_s = { (s, F) | F ∈ FinF }`. -/
+/-- The poset `b2MathiasPrikryPoset M ℱ hℱM` is `σ`-centred: for each finite `s ⊆ ω` the conditions
+`(s, F)` form a centred set. -/
 theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
     IsSigmaCentredIn M (b2MathiasPrikryPoset M ℱ hℱM) := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -579,6 +580,6 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
       ZFSet.mem_irrefl N₀ (ZFSet.mem_sUnion.mpr ⟨n, hns₀, hN₀n⟩)
     exact hLe0.2.2.2.2.2.2 n (hLe1.2.2.2.2.1 hns₁) hnNotS₀ X hXF₀
 
-end Part1DefsAndHelpers
+end
 
 end TopologyByExample.Forcing

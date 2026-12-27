@@ -14,9 +14,9 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # Chains of length `ω₁` closed under a relation
 
-Suppose that for every `α` below a regular cardinal `κ > ω₁` some `β` between `α` and `κ` satisfies
-a definable relation. Then there is a continuous increasing chain of length `ω₁` in `κ` whose
-consecutive terms satisfy it.
+Let `κ > ω₁` be a regular cardinal and `R` a definable relation such that every `α` in `κ` has some
+`β > α` in `κ` with `R α β`. Then there is a strictly increasing chain of length `ω₁` in `κ` such
+that `R` holds between each term and the next one.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -32,7 +32,9 @@ open ZFFormula
 
 section ChainConditions
 
-/-- The `wfRec` step function is definable and in `M`. -/
+/-- The step function of the recursion is definable and maps `M` into `M`. It sends `0` to `0`. At a
+successor it takes the least `β` related to the last value, and at a limit the supremum of the
+values. -/
 private theorem closingChainStep_def_and_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ : ZFSet.{u}} (hκM : κ ∈ M) {SC : ZFSet.{u} → ZFSet.{u} → Prop}
     (hSCDef : Definable2 M SC) :
@@ -120,10 +122,10 @@ private theorem closingChainStep_def_and_mem {M : Set ZFSet.{u}} [TransitiveMode
       exact TransitiveModel.sUnion_mem (TransitiveModel.sep_mem_of_definable hD1 hκM)
     · exact TransitiveModel.sUnion_mem (ran_mem hrM)
 
-/-- Given a regular cardinal `κ ∈ M` with `ω₁^M ∈ κ` and a definable relation `StepCond` in `M`
-such that every `α ∈ κ` has some `β ∈ κ` with `α ∈ β ∧ StepCond α β`, constructs a strictly
-increasing continuous sequence `γ : ω₁^M → κ` in `M` satisfying `StepCond (apply γ δ) (apply γ
-(insert δ δ))` for every `δ ∈ ω₁^M`. -/
+/-- Let `κ ∈ M` be a regular cardinal with `ω₁^M ∈ κ` and `StepCond` a definable relation in `M`
+such that every `α ∈ κ` has some `β ∈ κ` with `α ∈ β` and `StepCond α β`. Then there is a strictly
+increasing `γ : ω₁^M → κ` in `M` with `StepCond (apply γ δ) (apply γ (insert δ δ))` for every
+`δ ∈ ω₁^M`. -/
 theorem exists_closing_omega1_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (h1κ : aleph1In M ∈ κ) {StepCond : ZFSet.{u} → ZFSet.{u} → Prop}

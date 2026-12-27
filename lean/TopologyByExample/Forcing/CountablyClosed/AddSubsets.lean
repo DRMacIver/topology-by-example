@@ -29,9 +29,9 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section AddOmega1AndAleph2CC
+section
 
-section AddOmega1Defs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -256,8 +256,8 @@ theorem addOmega1Poset_isCountablyClosed {κ : ZFSet.{u}} (hκM : κ ∈ M) :
       ZFSet.mem_sUnion.mpr ⟨apply s (zfNat.{u} n),
         mem_ran.mpr ⟨zfNat.{u} n, pair_apply_mem hsFn (hsDom ▸ zfNat_mem_omega n)⟩, hz⟩⟩⟩
 
-end AddOmega1Defs
+end
 
-end AddOmega1AndAleph2CC
+end
 
 end TopologyByExample.Forcing

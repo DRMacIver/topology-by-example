@@ -130,8 +130,8 @@ private theorem exists_short_cofinal {δ κ : ZFSet.{u}} (hδM : δ ∈ M) (hδ 
     obtain ⟨x, hx, hzx⟩ := hcof z hz
     exact ⟨_, mem_ordType.mpr ⟨x, hx, rfl⟩, (happ x hx).symm ▸ hzx⟩
 
-/-- A descending sequence of length below ω₂ with strictly increasing
-tree heights has a common extension at every uncountable regular `κ`. -/
+/-- Under GCH, for every uncountable regular `κ`, a descending sequence of length below ω₂ with
+strictly increasing tree heights has a common extension. -/
 theorem exists_lt_aleph2_lower_bound (hGCH : GCHIn M) {κ δ c : ZFSet.{u}}
     (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ) (hWκLt : ZFSet.omega.{u} ∈ κ)
     (hδ : δ ∈ aleph2In M)

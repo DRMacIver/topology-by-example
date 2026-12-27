@@ -13,10 +13,10 @@ public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
-# Cohen forcing has precaliber `ℵ₁`
+# The Knaster property of Cohen forcing
 
-Every uncountable family of conditions of Cohen forcing has an uncountable subfamily in which any
-two members are compatible. Hence Cohen forcing preserves Souslin trees.
+Among `ℵ₁` conditions of Cohen forcing there are uncountably many of which any two are compatible.
+Hence Cohen forcing preserves Souslin trees.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -286,7 +286,8 @@ theorem isCountableIn_funsIn_two_of_isFiniteIn {d : ZFSet.{u}}
   exact isCountableIn_of_hasInjectionIn hFdM posD.P_mem hInj
     (isCountableIn_cohenPoset_of_isCountableIn hdM (isCountableIn_of_isFiniteIn hdM hdFin))
 
-/-- Uncountable-domain `Δ`-system branch of `cohenPoset_precaliber_aleph1`. -/
+/-- The case of `cohenPoset_precaliber_aleph1` in which the conditions have uncountably many
+different domains. It uses a `Δ`-system of domains. -/
 private theorem cohenPoset_precaliber_delta_case {κ f domMap : ZFSet.{u}}
     (hκM : κ ∈ M) (hfM : f ∈ M)
     (hfFunc : ZFSet.IsFunc (aleph1In M) (cohenPoset M κ hκM).P f)
@@ -593,10 +594,10 @@ theorem cohenPoset_precaliber_aleph1 {κ f : ZFSet.{u}} (hκM : κ ∈ M) (hfM :
         rw [apply_eq_of_mem (isFunction_of_isFunc hfFunc) hαp]
         exact ZFSet.ext fun x => ⟨h1 x, h2 x⟩) hDCnt hDFin
 
-/-- Ground-model choice helper for Cohen preservation of Souslin trees: given `F_ant : (ω₁ × T) →
-antichainsIn M poset` and `p₀ ∈ poset.P` such that every `α ∈ ω₁` has some `t ∈ T`,
-`q ∈ apply F_ant (α, t)`, and `p ≤ p₀, q`, constructs `f : ω₁ → poset.P` and `h : ω₁ → T` in `M`
-picking such `(p, t)` for every `α ∈ ω₁`. -/
+/-- Choice in the ground model. Suppose that `F : ω₁ × T → antichainsIn M (Add(ω, κ))` and that for
+every `α ∈ ω₁` some condition `p ≤ p₀` lies below a member of `F(α, t)` for some `t ∈ T`. Then there
+are `f : ω₁ → Add(ω, κ)` and `h : ω₁ → T` in `M` which choose such `p` and `t` for every `α ∈ ω₁`.
+-/
 private theorem cohenPoset_souslin_pick {κ T F p₀ : ZFSet.{u}}
     (hκM : κ ∈ M) (hTM : T ∈ M) (hFM : F ∈ M) (hp₀M : p₀ ∈ M)
     (hFFunc : ZFSet.IsFunc (ZFSet.prod (aleph1In M) T)

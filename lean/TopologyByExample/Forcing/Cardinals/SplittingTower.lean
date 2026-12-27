@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Part1DefsAndHelpers
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -303,6 +303,6 @@ theorem martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In
   fun hS => martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hS)
 
-end Part1DefsAndHelpers
+end
 
 end TopologyByExample.Forcing

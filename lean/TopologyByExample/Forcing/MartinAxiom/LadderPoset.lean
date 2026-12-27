@@ -15,8 +15,9 @@ public import TopologyByExample.Forcing.Preservation.PowerBounds
 /-!
 # A poset which avoids a ladder system
 
-The conditions are pairs of a finite set of countable ordinals and a finite set of ladders. The
-generic set is uncountable and contains no ladder of the given system.
+For a ladder system on `ω₁` a condition is a pair `(a, F)` of a finite set of countable ordinals and
+a finite set of countable limit ordinals. A stronger condition adds to `a` no member of a ladder at
+a point of `F`. The poset has size at most `ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -200,8 +201,8 @@ theorem limAleph1In_mem : limAleph1In M ∈ M := by
   exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
     simp only [envCons_zero]) aleph1In_mem
 
-/-- Normalize any `L ∈ M` witnessing `ClubGuessingStarIn M` to a genuine function
-`L' : limAleph1In M → funsIn M ω ω₁^M` with `apply L' α = apply L α` on `limAleph1In M`. -/
+/-- If `L ∈ M` gives a ladder `apply L α` at each limit ordinal `α < ω₁^M`, then some function
+`L' : limAleph1In M → funsIn M ω ω₁^M` in `M` has the same ladders. -/
 theorem normalize_ladder_system {L : ZFSet.{u}} (hLM : L ∈ M)
     (hL : ∀ α ∈ aleph1In M, IsLimitOrdinal α → IsLadder α (apply L α)) :
     ∃ L' ∈ M, ZFSet.IsFunc (limAleph1In M)

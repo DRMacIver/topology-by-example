@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section InternalDefsAndSentences
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -346,6 +346,6 @@ theorem satisfies_existsHigherSouslinTrees123Sentence_iff :
             (envCons ZFSet.omega (fun _ => ∅))))))))
         aleph3In_mem rfl rfl rfl hT3M).mpr hT3
 
-end InternalDefsAndSentences
+end
 
 end TopologyByExample.Forcing

@@ -12,8 +12,8 @@ public import TopologyByExample.Forcing.Submodels.Elementary
 /-!
 # Forcing atomic statements over `H(θ)`
 
-If the power set of the poset lies in `H(θ)`, then forcing of `a = b` and of `a ∈ b` is expressed by
-formulas over `H(θ)`.
+Let `θ` be a regular uncountable cardinal such that the power set of the poset lies in `H(θ)`. Then
+forcing of `a = b` and of `a ∈ b` is expressed by formulas over `H(θ)`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

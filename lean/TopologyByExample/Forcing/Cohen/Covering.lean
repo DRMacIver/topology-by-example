@@ -111,8 +111,10 @@ private theorem cohenPoset_lift_fin {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨rfl, hu2⟩ := ZFSet.pair_inj.mp h2'
   exact (ZFSet.pair_inj.mp (hu1.symm.trans hu2)).2
 
-/-- Key dense set for avoiding a nowhere-dense tree name `Φ : 2^{<ω} → antichainsIn M (Add(ω, κ))`
-at a fresh Cohen coordinate `ξ₀ ∈ κ` outside the support of `Φ`. -/
+/-- Let `Φ : 2^{<ω} → antichainsIn M (Add(ω, κ))` be a name of a set `T` of finite sequences and
+`ξ₀ ∈ κ` a coordinate outside its support. The conditions which force some initial part of the Cohen
+real at `ξ₀` to be outside `T`, or force all extensions of some `s₀` into `T`, form a dense set in
+`M`. -/
 private theorem cohenPoset_nwd_avoid_dense {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ξ₀ Φ : ZFSet.{u}} (hκM : κ ∈ M) (hξ₀κ : ξ₀ ∈ κ)
     (hΦFuns : Φ ∈ TransitiveModel.funsIn M rndBinSeqs.{u} (antichainsIn M (cohenPoset M κ hκM)))

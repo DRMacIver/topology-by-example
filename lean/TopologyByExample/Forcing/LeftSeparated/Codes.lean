@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -672,6 +672,6 @@ lemma bucketDIsomOver_of_same_code {d p1 α1 n1 p2 α2 n2 c : ZFSet.{u}}
       hα2 ▸ pair_apply_mem (isFunction_of_isFunc hBij2.1.1) (dom_eq_of_isFunc hBij2.1.1 ▸ hα2D),
         rfl⟩⟩
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

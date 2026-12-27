@@ -688,7 +688,10 @@ private theorem b2_souslin_chain_bound (poset : ForcingPoset M)
   exact ⟨y, hyT, fun z hz => hst' (hys hz),
     ForcesMem.mono hyF (hqLe (zfNat (k + 1)) (zfNat_mem_omega (k + 1)))⟩
 
-/-- Kunen V.7.12 density step inside `M`. -/
+/-- Suppose that, by conditions below `p₀`, every node of `T` has an extension above some `y ∈ T`
+which is forced into the set named by `τ`. Then every `p ≤ p₀` has an extension `q` for which there
+is a level `α ∈ ω₁` such that every node of level `α` extends some `y` which `q` forces into this
+set. -/
 private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
     (hClosed : IsCountablyClosedIn M poset) {T τ p₀ p : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hτM : τ ∈ M)

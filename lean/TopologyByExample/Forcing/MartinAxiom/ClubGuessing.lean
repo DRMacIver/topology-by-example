@@ -17,7 +17,9 @@ public import TopologyByExample.Forcing.Preservation.PowerBounds
 /-!
 # Martin's axiom refutes club guessing
 
-Under Martin's axiom for `ℵ₁` dense sets, every ladder system on `ω₁` misses some uncountable set.
+Martin's axiom for `ℵ₁` dense sets refutes the club guessing principle `♣*`: no ladder system on
+`ω₁` meets every uncountable set cofinally on a club. So `♣*` fails in some countable transitive
+model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -33,7 +35,9 @@ section MAClubGuessing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Dense family `𝒟 = { D_γ | γ ∈ ω₁^M } ∪ { E_α | α ∈ limAleph1In M }` for `ladderAvoidPoset`. -/
+/-- A family `𝒟 ∈ M` of at most `ℵ₁` dense sets of `ladderAvoidPoset`. It contains, for each
+`γ ∈ ω₁^M`, the set of `(a, F)` with a member of `a` above `γ`, and for each `α ∈ limAleph1In M` the
+set of `(a, F)` with `α ∈ F`. -/
 private theorem ladderAvoid_dense_family {L : ZFSet.{u}} (hLM : L ∈ M)
     (hLFunc : ZFSet.IsFunc (limAleph1In M)
       (TransitiveModel.funsIn M ZFSet.omega.{u} (aleph1In M)) L)
@@ -318,8 +322,7 @@ theorem martinAxiomAleph1In_implies_not_clubGuessingStarIn
     exact hLe0.2.2 ξ (hLe1.1 hξa₁) hNot α hαF₀ n hnW hPair
   exact ZFSet.mem_asymm hβLn (hβAll ξ hξa₀ hξα)
 
-/-- Model 4 Corollary 4 (`∃ M : CTM, ¬ ClubGuessingStarIn M`): There exists a countable transitive
-model of ZFC in which `♣*` fails (upgrading `♣*` to full ZFC independence!). -/
+/-- The principle `♣*` fails in some countable transitive model of ZFC. -/
 theorem exists_ctm_not_clubGuessingStar :
     ∃ M : CTM.{u}, ¬ ClubGuessingStarIn M.carrier := by
   obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}

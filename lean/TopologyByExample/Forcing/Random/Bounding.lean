@@ -38,10 +38,9 @@ section RandomForcingTrees
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Core density lemma for `ω^ω`-bounding of `randomPoset M κ`: for any antichain map
-`F : (ω × ω) → antichainsIn M poset` and any condition `p₀ ∈ P`, either some `q ≤ p₀` forces
-some `n` to have no value, or some `q ≤ p₀` and `f ∈ omegaFunsIn M` force `g(n) < f(n)` for all
-`n ∈ ω`. -/
+/-- For any antichain map `F : (ω × ω) → antichainsIn M poset` and any condition `p₀ ∈ P`, either
+some `q ≤ p₀` forces some `n` to have no value, or some `q ≤ p₀` and `f ∈ omegaFunsIn M` force
+`g(n) < f(n)` for all `n ∈ ω`. -/
 theorem rnd_omega_omega_bounding_dense {κ F p₀ : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hp₀ : p₀ ∈ (randomPoset M κ hκM hωκ).P)

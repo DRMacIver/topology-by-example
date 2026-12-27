@@ -14,7 +14,8 @@ public import TopologyByExample.Forcing.Examples.MartinAxiom
 /-!
 # Statements on the size of the continuum
 
-Which of the statements `CH`, `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠` and `2 ^ ℵ₁ = 𝔠` exclude each other.
+Each of the statements `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠` and `2 ^ ℵ₁ = 𝔠` refutes CH, and `𝔠 = ℵ₂`
+refutes `ℵ₂ < 𝔠` and `ℵ_ω ≤ 𝔠`. If CH fails and `𝔱 = ℵ₁`, then `𝔱 = 𝔠` fails.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -26,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section ZFCAndCardinals
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -73,6 +74,6 @@ theorem not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn
     (hNotCH : ¬ CHIn M) (hT : TowerNumberEqAleph1In M) : ¬ TowerNumberEqContinuumIn M :=
   fun hTC => hNotCH (hTC (aleph1In M) aleph1In_mem isOrdinal_aleph1In hT)
 
-end ZFCAndCardinals
+end
 
 end TopologyByExample.Forcing

@@ -15,9 +15,9 @@ public import TopologyByExample.Forcing.Sequence.Binary
 # A poset of countable left-separated bases
 
 A condition consists of a countable subset of `ω₂` with two decreasing systems of clopen
-neighbourhoods of its points, such that each point has a neighbourhood with no smaller points.
-The second system is discrete on the limit ordinals. A stronger condition has more points and
-keeps the traces, inclusions and disjointness of the old basic sets.
+neighbourhoods of its points, such that no neighbourhood of a point contains a smaller point. The
+second system is discrete on the limit ordinals. A stronger condition has more points and keeps the
+traces, inclusions and disjointness of the old basic sets.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -88,7 +88,7 @@ lemma leftSepLe_trans {D1 B1 D2 B2 D3 B3 : ZFSet.{u}}
     ZFSet.mem_inter]
   exact ⟨fun ⟨h3, h1⟩ => ⟨⟨h3, h21.1 h1⟩, h1⟩, fun ⟨⟨h3, _⟩, h1⟩ => ⟨h3, h1⟩⟩
 
-/-- Antitone monotonicity along `n ∈ ω` for `IsLeftSepBase`. -/
+/-- For `m ≤ n` the basic set of `α` at `n` is contained in the basic set of `α` at `m`. -/
 lemma isLeftSepBase_antitone_le {E D B : ZFSet.{u}} (hB : IsLeftSepBase M E D B)
     {α : ZFSet.{u}} (hα : α ∈ D) {m n : ℕ} (hmn : m ≤ n) :
     apply B (ZFSet.pair α (zfNat.{u} n)) ⊆ apply B (ZFSet.pair α (zfNat.{u} m)) := by
@@ -595,9 +595,9 @@ lemma isBucketDCond_empty : IsBucketDCond M ∅ ∅ ∅ := by
       fun _ h => (ZFSet.notMem_empty _ h).elim⟩
   exact ⟨h0Cnt, h0M, h0M, hEmptyBase ∅, hEmptyBase (limitOrdsOmega2 M)⟩
 
-/-- The Unified Bucket D Forcing Poset `bucketDPoset M`: conditions are `(D, (B₁, B₂))` where `D ⊆
-ω₂^M` is countable, `B₁` is a left-separated clopen base on `D`, and `B₂` is a left-separated
-clopen base on `D` discrete on `limitOrdsOmega2 M`. -/
+/-- The poset of countable left-separated bases: conditions are `(D, (B₁, B₂))` where `D ⊆ ω₂^M` is
+countable, `B₁` is a left-separated clopen base on `D`, and `B₂` is a left-separated clopen base on
+`D` discrete on `limitOrdsOmega2 M`. -/
 def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
   P := ZFSet.sep (fun p => ∃ D ∈ cntSubsetsIn M (aleph2In M),
       ∃ B₁ ∈ bucketDBaseSpace M, ∃ B₂ ∈ bucketDBaseSpace M,
@@ -822,6 +822,6 @@ lemma bucketDPoset_P_size (hGCH : GCHIn M) :
     h2M (hasInjectionIn_of_subset (bucketDPoset M).P_mem
       (by unfold bucketDPoset; dsimp only; exact ZFSet.sep_subset)) hAmbInj2
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

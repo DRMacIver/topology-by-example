@@ -191,8 +191,8 @@ private theorem rnd_xorRoth_build_psi {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hp1.trans hp2)
   exact hA ▸ hMG
 
-/-- If `p ∈ G` decides all bits of `Φx` on `dom s` to match `y`, then `y` agrees with `x` on `dom
-s` and `s ∈ xorRothTree π₀ y k ↔ s ∈ xorRothTree π₀ x k`. -/
+/-- If `p ∈ G` decides all bits of `Φx` on `dom s` to match `y`, and `Φx` represents `x`, then
+`s ∈ xorRothTree π₀ y k ↔ s ∈ xorRothTree π₀ x k`. -/
 private theorem rnd_xorRoth_dec_agree (M : CTM.{u}) {κ π₀ Φx x k s p y : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hΦxFuns : Φx ∈ TransitiveModel.funsIn M.carrier ZFSet.omega.{u}

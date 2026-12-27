@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section AddOmega1AndAleph2CC
+section
 
 section AddOmega1Aleph2CC
 
@@ -826,7 +826,7 @@ private theorem b2_addOmega1_cc_reindex_to_aleph2 {κ A e : ZFSet.{u}}
   exact ⟨u, hu2, b₁, hb₁2, b₂, hb₂2, hGEq1 ▸ hBwd1 x hxU u hu2 b₁ hb₁2 hxu h1,
     hGEq2 ▸ hBwd2 x hxU u hu2 b₂ hb₂2 hxu h2, hbNe⟩
 
-/-- Every antichain `A ∈ M` of `Add(ω₁, κ)` has size `≤ ℵ₁^M`. -/
+/-- Under `CH`, every antichain `A ∈ M` of `Add(ω₁, κ)` has size `≤ ℵ₁^M`. -/
 theorem addOmega1Poset_aleph2_cc_of_ch (hCH : CHIn M) {κ : ZFSet.{u}} (hκM : κ ∈ M) :
     HasAleph2CC M (addOmega1Poset M κ hκM) := by
   intro A hAM hAAnti
@@ -990,6 +990,6 @@ theorem addOmega1Poset_aleph2_cc_of_ch (hCH : CHIn M) {κ : ZFSet.{u}} (hκM : �
 
 end AddOmega1Aleph2CC
 
-end AddOmega1AndAleph2CC
+end
 
 end TopologyByExample.Forcing

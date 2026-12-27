@@ -13,7 +13,8 @@ public import TopologyByExample.Forcing.Preservation.CCC
 /-!
 # Unions of sets of size `ℵ₁`
 
-A union of `ℵ₁` sets of size `ℵ₁` has size `ℵ₁`, and subsets of `ω₂` of size `ℵ₁` are bounded.
+A union of at most `ℵ₁` sets of size at most `ℵ₁` has size at most `ℵ₁`, and subsets of `ω₂` of size
+at most `ℵ₁` are bounded.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -19,8 +19,9 @@ public import TopologyByExample.Forcing.Sequence.Binary
 /-!
 # The generic neighbourhood bases
 
-A generic filter gives two systems of neighbourhood bases on `ω₂` in the extension. In the second
-the limit ordinals form a closed discrete set.
+Over a model of GCH a generic filter gives two systems of neighbourhood bases on `ω₂` in the
+extension. In the second some closed discrete set has size `ℵ₂`; the proof takes the set of limit
+ordinals.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -35,14 +36,13 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 /-!
-## Part 3D: Generic Bases `B₁, B₂` in `M[G]` and Bucket D Witness Verification
+## The generic bases in `M[G]`
 -/
 
 section GenericBases
 
-/-- Given a condition `p₀ ∈ G` forcing `val G τ` to be a function `A → B` (with `A, B ∈ M`),
-find `p₀ ∈ G` such that for EVERY `M`-generic `G'` containing `p₀`,
-  `ZFSet.IsFunc A B (val G' τ)`. -/
+/-- If `val G τ` is a function from `A` to `B`, with `A, B ∈ M`, then some `p₀ ∈ G` forces this:
+`val G' τ` is a function from `A` to `B` for every `M`-generic `G'` which contains `p₀`. -/
 lemma exists_cond_forcing_isFunc (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
     {A B τ : ZFSet.{u}} (hAM : A ∈ M.carrier) (hBM : B ∈ M.carrier)
@@ -82,7 +82,8 @@ lemma exists_cond_forcing_isFunc (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     (subset_genericExtension poset hG'.one_mem hBM)
     ⟨τ, hτM, hτName, rfl⟩).mp hEval'
 
-/-- Generic filter meets any dense set below `p₀ ∈ G`. -/
+/-- A generic filter which contains `p₀` meets every set of the ground model which is dense below
+`p₀`. -/
 lemma generic_meets_dense_below {M : CTM.{u}} {poset : ForcingPoset M.carrier}
     {G : Set ZFSet.{u}} (hG : IsGeneric poset G) {p₀ D : ZFSet.{u}}
     (hp₀G : p₀ ∈ G) (hDM : D ∈ M.carrier) (hDSub : D ⊆ poset.P)
@@ -427,11 +428,11 @@ private lemma genericBucketDBase_mk (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (dom_eq_of_isFunc hBase.1 ▸ ZFSet.pair_mem_prod.mpr ⟨hαD, hn⟩)
     exact hB _ ((mem_genericSet hG.subset).mpr hpG) D B1 B2 rfl _ (mem_ran.mpr ⟨_, hqV⟩) hqV z hzV
 
-/-- Construct the generic base `B1G` (when `useB1 = true`) or `B2G`
-  (when `useB1 = false`) in `M[G]`,
-and prove `IsFirstCountableOmegaTwoBaseIn MG BkG` plus the exact
-  restriction/monotonicity/disjointness
-bridges to conditions in `G` (and `HasClosedDiscreteAleph2In MG B2G` when `useB1 = false`). -/
+/-- Under GCH in `M`, there is a base `BG` in `M[G]` on `ω₂` with
+`IsFirstCountableOmegaTwoBaseIn MG BG` whose basic set at `(α, n)` is the union of the sets at
+`(α, n)` of the conditions in `G` with `α` in the domain. We use the first base of each condition if
+`useB1 = true` and the second if `useB1 = false`; in the second case `BG` has a closed discrete set
+of size `ℵ₂`. -/
 lemma genericBucketDBase_spec (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (bucketDPoset M.carrier) G) (useB1 : Bool) :
     let MG := (M.extend (bucketDPoset M.carrier) hG).carrier

@@ -17,8 +17,9 @@ public import TopologyByExample.Forcing.Proper.HThetaExtension
 /-!
 # Stages of an iteration in a submodel
 
-The stages, posets and restrictions with indices in an elementary submodel are again in the
-submodel. This file also defines iterations of proper posets.
+Let the poset of a stage `α` and its order belong to a countable elementary submodel. Then `α`
+belongs to the submodel, and so do the posets of the stages `β ≤ α` with index in the submodel and
+their two-step iterations with the next iterand. This file also defines iterations of proper posets.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -244,8 +245,8 @@ theorem csIter_reflect_succ_ord {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpe
         fun z hz => ZFSet.mem_insert_of_mem _ hz⟩
   exact ⟨hγ1In, hγ1N⟩
 
-/-- Reflection of `twoStepP M P_γ Q_γ ∈ N` and `𝒫^M(twoStepP M P_γ Q_γ) ∈ H(θ)^M`
-for `γ ∈ N ∩ κ`. -/
+/-- `twoStepP M P_γ Q_γ ∈ N` and `𝒫^M(twoStepP M P_γ Q_γ) ∈ H(θ)^M` for `γ ∈ N ∩ α`, where
+`P_α, le_α ∈ N`. -/
 private theorem csIter_reflect_twoStepP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N α γ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hα : α ∈ insert κ κ)
@@ -393,8 +394,8 @@ private theorem csIter_reflect_twoStepP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : C
           restrict p γ, τ, rfl, rfl, rfl⟩⟩
   exact ⟨h2PN, hPow2H⟩
 
-/-- Reflection of two-step poset data `twoStepP M P_γ Q_γ, twoStepLe M P_γ Q_γ ∈ N` and
-`𝒫^M(twoStepP M P_γ Q_γ) ∈ H(θ)^M` for every `γ ∈ N ∩ κ`. -/
+/-- `twoStepP M P_γ Q_γ` and `twoStepLe M P_γ Q_γ` belong to `N` and
+`𝒫^M(twoStepP M P_γ Q_γ) ∈ H(θ)^M` for every `γ ∈ N ∩ α`, where `P_α, le_α ∈ N`. -/
 theorem csIter_reflect_twoStep {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N α γ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hα : α ∈ insert κ κ)

@@ -12,9 +12,9 @@ public import TopologyByExample.Forcing.Proper.Basic
 /-!
 # Small sets in a generic extension
 
-If a regular uncountable cardinal `θ` is larger than the poset, then `θ` stays regular in the
-extension, and the sets of the extension which are hereditarily smaller than `θ` are the
-values of names in `H(θ)` of the ground model.
+Let `θ` be a regular uncountable cardinal such that the set of conditions lies in `H(θ)`. Then `θ`
+stays regular in the extension, and the sets of the extension which are hereditarily smaller than
+`θ` are the values of names in `H(θ)` of the ground model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -30,7 +30,7 @@ open ZFFormula
 
 section GenericHTheta
 
-/-- If `poset.P ∈ H(θ)^M` (`θ` regular uncountable in `M`), then `|poset.P|^M < θ`. -/
+/-- If `θ` is a cardinal of `M` and `x ∈ H(θ)^M`, then `|x|^M < θ`. -/
 theorem exists_mem_hasInjectionIn_of_mem_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ x : ZFSet.{u}} (hθM : θ ∈ M) (hθCard : IsCardinalIn M θ) (hx : x ∈ heredCardLtIn M θ) :
     ∃ κ ∈ θ, HasInjectionIn M x κ := by
@@ -387,7 +387,8 @@ theorem mem_tc_val_exists_mem_tc {P : ZFSet.{u}} {G : Set ZFSet.{u}} {σ : ZFSet
           (isTransitive_tc σ) hττ₀, hτN, hτVal⟩
   exact hAux σ.rank σ rfl hσN
 
-/-- Every `poset`-name `σ ∈ H(θ)^M` evaluates to an element of `H(θ)^{M[G]}`. -/
+/-- If `θ` is regular uncountable and `poset.P ∈ H(θ)^M`, then every `poset`-name `σ ∈ H(θ)^M`
+evaluates to an element of `H(θ)^{M[G]}`. -/
 theorem val_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {θ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hPH : poset.P ∈ heredCardLtIn M.carrier θ)

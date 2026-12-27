@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section GCHArithmeticAndSmallPoset
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -578,6 +578,6 @@ theorem small_poset_preserves_higherSouslinTree (M : CTM.{u}) (poset : ForcingPo
   exact not_hasInjectionIn_cardSuccIn hlamM
     (hasInjectionIn_trans hlampM hRanM hlamM ⟨h, hhM, hhInj⟩ hRanLam)
 
-end GCHArithmeticAndSmallPoset
+end
 
 end TopologyByExample.Forcing

@@ -32,8 +32,8 @@ namespace TopologyByExample.Forcing
 
 section FourUniverses
 
-/-- In Gödel's `L`, `CH` and `♢` hold, so all five Cichoń/Luzin/Sierpiński principles and a binary
-Souslin tree hold simultaneously. -/
+/-- A model of `V = L`. `CH` and `♢` hold, there are a binary Souslin tree, a Luzin set and a
+Sierpiński set, and `𝔟`, `𝔡`, `cov(ℳ)` and `non(ℳ)` are all `ℵ₁`. -/
 theorem exists_ctm_model1_L_cichon_profile :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
@@ -54,8 +54,8 @@ theorem exists_ctm_model1_L_cichon_profile :
     existsLuzinSetIn_implies_meagreUniformityEqAleph1In (chIn_implies_existsLuzinSetIn hCH),
     chIn_implies_existsLuzinSetIn hCH, chIn_implies_existsSierpinskiSetIn hCH⟩
 
-/-- Cohen forcing over `L` yields `¬ CH`, `𝔠 = ℵ₂`, a binary Souslin tree, `𝔟 = non(ℳ) = ℵ₁`, a
-Luzin set, and `𝔡 > ℵ₁`, `cov(ℳ) > ℵ₁`, no Sierpiński set. -/
+/-- Adding `ℵ₂` Cohen reals to a model of `V = L` gives a model of `𝔠 = ℵ₂` with `𝔟 = non(ℳ) = ℵ₁`,
+`𝔡 > ℵ₁` and `cov(ℳ) > ℵ₁`. It has a binary Souslin tree and a Luzin set, but no Sierpiński set. -/
 theorem exists_ctm_model2_cohen_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -96,8 +96,9 @@ theorem exists_ctm_model2_cohen_cichon_profile :
     cohenPoset_not_existsSierpinskiSetIn M₀ aleph2In_mem
       (not_hasInjectionIn_aleph2In_aleph1In (M := M₀.carrier)) hG⟩
 
-/-- Random forcing over `L` yields `¬ CH`, `𝔠 = ℵ₂`, a binary Souslin tree, `𝔟 = 𝔡 = cov(ℳ) = ℵ₁`,
-a Sierpiński set, and `non(ℳ) > ℵ₁`, no Luzin set. -/
+/-- Adding `ℵ₂` random reals to a model of `V = L` gives a model of `𝔠 = ℵ₂` with
+`𝔟 = 𝔡 = cov(ℳ) = ℵ₁` and `non(ℳ) > ℵ₁`. It has a binary Souslin tree and a Sierpiński set, but no
+Luzin set. -/
 theorem exists_ctm_model9_random_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -150,9 +151,8 @@ theorem exists_ctm_model9_random_cichon_profile :
     randomPoset_not_existsLuzinSetIn M₀ hκM hωκ (fun _ h => h) hProdInj hG,
     randomPoset_existsSierpinskiSetIn M₀ hκM hωκ h1Sub hProdInj hG⟩
 
-/-- Under `MA(ℵ₁)` (and hence also under `PFA`), `¬ CH`, `𝔠 = ℵ₂`, and all six `ℵ₁`-combinatorial
-principles (`ST`, `𝔟 = ℵ₁`, `𝔡 = ℵ₁`, `cov(ℳ) = ℵ₁`, `non(ℳ) = ℵ₁`, Luzin, Sierpiński) fail
-simultaneously. -/
+/-- There is a model of `MA(ℵ₁)` and `𝔠 = ℵ₂`. In it `𝔟`, `𝔡`, `cov(ℳ)` and `non(ℳ)` are larger than
+`ℵ₁`, and there are no binary Souslin trees, no Luzin sets and no Sierpiński sets. -/
 theorem exists_ctm_model4_ma_aleph1_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -176,9 +176,9 @@ theorem exists_ctm_model4_ma_aleph1_cichon_profile :
     fun h => hNotNon (existsLuzinSetIn_implies_meagreUniformityEqAleph1In h),
     fun h => hNotCov (existsSierpinskiSetIn_implies_meagreCoveringEqAleph1In h)⟩
 
-/-- The four canonical universes `L`, Cohen
-`L[Add(ω, ω₂)]`, Random `L[Random(ω₂)]`, and `MA(ℵ₁)` realize all four Boolean combinations of
-`(cov(ℳ) = ℵ₁, non(ℳ) = ℵ₁)` and `(ExistsSierpinskiSet, ExistsLuzinSet)` inside ZFC:
+/-- Four models realise all four combinations of truth values of `cov(ℳ) = ℵ₁` and `non(ℳ) = ℵ₁`.
+In each of them there is a Sierpiński set iff `cov(ℳ) = ℵ₁`, and a Luzin set iff `non(ℳ) = ℵ₁`. The
+truth values of `cov(ℳ) = ℵ₁` and `non(ℳ) = ℵ₁` are:
 * `L`: `(true, true)`
 * Cohen: `(false, true)`
 * Random: `(true, false)`

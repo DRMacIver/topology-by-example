@@ -20,8 +20,8 @@ public import TopologyByExample.Forcing.Random.TreeMeasure
 /-!
 # Random reals at different coordinates
 
-The random reals of two different coordinates are different, so the poset for `κ` coordinates adds
-`κ` reals.
+The random reals of two different coordinates are different. So the poset for `κ` coordinates adds
+`κ` reals if `κ × ω` injects into `κ` in the ground model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -14,7 +14,8 @@ public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 # Bounds for finite sets
 
 The union of a finite set of natural numbers, bounds for finite families, and a criterion for the
-countable chain condition: conditions with the same first coordinate are compatible.
+countable chain condition: there are countably many first coordinates, and any two conditions with
+the same first coordinate are compatible.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -32,9 +33,9 @@ section Consequences
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Every `σ`-centered forcing poset (whose conditions are pairs `(s, F) ∈ C × B` with `C`
-countable in `M`, and any two conditions with the same first coordinate `s` are compatible) has
-the countable chain condition in `M`. -/
+/-- If the conditions of a poset are pairs `(s, F) ∈ C × B` with `C` countable in `M`, and any two
+conditions with the same first coordinate are compatible, then the poset has the countable chain
+condition in `M`. -/
 theorem hasCCC_of_first_coord_compat (poset : ForcingPoset M) {C B : ZFSet.{u}}
     (hCM : C ∈ M) (hBM : B ∈ M) (hCCnt : IsCountableIn M C)
     (hPSub : poset.P ⊆ ZFSet.prod C B)

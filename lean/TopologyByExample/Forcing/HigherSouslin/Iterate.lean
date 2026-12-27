@@ -12,10 +12,10 @@ public import TopologyByExample.Forcing.HigherSouslin.CofinalChains
 /-!
 # Adding higher Souslin trees while preserving a model property
 
-Over any countable transitive model of GCH we add trees of heights ℵ₄, ℵ₃
-and ℵ₂, in that order. Any property preserved by each of the three
-forcings survives the iteration. The size of each later forcing ensures
-that the earlier trees remain Souslin.
+Over any countable transitive model of GCH we add trees of heights ℵ₄, ℵ₃ and ℵ₂, in that order. Any
+property which these forcings preserve, for every regular uncountable `κ` and over every model of
+GCH, survives the iteration. The size of each later forcing ensures that the earlier trees remain
+Souslin.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -27,7 +27,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-- A model property preserved by the forcing that adds a higher Souslin tree. -/
+/-- A property of models which is preserved by the forcing that adds a higher Souslin tree, for
+every model of GCH and every regular uncountable `κ`. -/
 def PreservedByHigherSouslin (Q : CTM.{u} → Prop) : Prop :=
   ∀ (M : CTM.{u}), GCHIn M.carrier → ∀ {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
       (hκReg : IsRegularCardinalIn M.carrier κ) (hω : ZFSet.omega ∈ κ) {G : Set ZFSet.{u}},

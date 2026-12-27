@@ -12,8 +12,9 @@ public import TopologyByExample.Forcing.Examples.RandomModel
 /-!
 # The poset of finite binary sequences
 
-If `ℵ₁` dense sets of the countable poset of finite binary sequences always have a common filter,
-then `cov(ℳ)` is larger than `ℵ₁`. In particular this follows from Martin's axiom.
+Suppose that for every countable poset and every family of `ℵ₁` dense sets some filter meets all of
+them. Then `cov(ℳ)` is larger than `ℵ₁`; the proof uses the poset of finite binary sequences. In
+particular this follows from Martin's axiom for `ℵ₁` dense sets.
 
 This file was written by Gemini (Google's AI model) working under the direction
 of David R. MacIver.

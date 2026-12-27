@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.Submodels.Elementary
 /-!
 # Check names in `H(θ)`
 
-Transitive closures and canonical names of sets in `H(θ)` lie in `H(θ)`, and being the canonical
-name of a set is expressed by a formula over `H(θ)`.
+For a regular uncountable cardinal `θ`, transitive closures and canonical names of sets in `H(θ)`
+lie in `H(θ)`, and being the canonical name of a set is expressed by a formula over `H(θ)`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

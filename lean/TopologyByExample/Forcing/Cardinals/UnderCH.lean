@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section Part1DefsAndHelpers
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -411,8 +411,8 @@ theorem exists_filter_of_isCountableIn (poset : ForcingPoset M) {𝒟 : ZFSet.{u
       ZFSet.mem_sep.mpr ⟨hpP, apply f (zfNat (n + 1)), hpRan, poset.le_refl _ hpP⟩,
       hDEq ▸ hfn1D'⟩
 
-/-- `CH` implies `MA(σ-centred)` (in fact, `MA(countable)` holds in ZFC, and under `CH` every
-family of size `< 𝔠 = ℵ₁` is countable). -/
+/-- `CH` implies `MA(σ-centred)`: a family of fewer than `𝔠 = ℵ₁` dense sets is countable, and in
+every poset some filter meets all members of a countable family of dense sets. -/
 theorem chIn_implies_martinAxiomSigmaCentredIn (hCH : CHIn M) : MartinAxiomSigmaCentredIn M := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPW := TransitiveModel.powersetIn_mem hW
@@ -527,6 +527,6 @@ theorem pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
   exact hNotAS (hPAS (apply T α) (mem_ran.mpr ⟨α,
     pair_apply_mem (isFunction_of_isFunc hT.2.1) hαDom⟩))
 
-end Part1DefsAndHelpers
+end
 
 end TopologyByExample.Forcing

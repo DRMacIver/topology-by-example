@@ -17,8 +17,9 @@ public import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 /-!
 # Models with many subsets of `ω₁`
 
-A model of CH and diamond with a large power of the continuum, a model with a Souslin tree, `𝔠 = ℵ₂`
-and `2 ^ ℵ₁ ≠ 𝔠`, and a model of Martin's axiom with a tower.
+We construct three models: a model of CH and diamond in which `ℵ_ω ≤ 2^𝔠`, a model of `𝔠 = ℵ₂` and
+`2 ^ ℵ₁ ≠ 𝔠` with a Souslin tree, and a model of Martin's axiom for `ℵ₁` dense sets. The last two
+have an increasing `ω₁`-tower whose posets for all clubs are ccc.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -32,10 +33,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1BDiamondAndModels56
+section
 
-/-- Model 5a Full Profile (`L[Add(ω₁, ℵ_{ω+1})]` with `♢`): extends Model 5a with Jensen's `♢`
-(`DiamondIn`), deciding 15 of the 16 original axioms. -/
+/-- Forcing with `Add(ω₁, ℵ_{ω+1})` over a model of `V = L` gives a model of `CH`, `♢`, `ℵ_ω ≤ 2^𝔠`,
+`𝔟 = 𝔰 = 𝔱 = ℵ₁`, `𝔭 = 𝔱 = 𝔠` and `MA(σ-centred)` with a binary Souslin tree. The statements
+`𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `2^{ℵ₁} = 𝔠` and `MA(ℵ₁)` fail. -/
 theorem exists_ctm_model5a_full :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
@@ -331,9 +333,9 @@ theorem exists_ctm_model5b_full :
     fun hMA => martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA hS1,
     hNSV⟩
 
-/-- Model 6 Full Profile (17/17 axioms): extends `exists_ctm_model6_nsv_ma_aleph1` with `¬ (ℵ_ω ≤
-2^𝔠)` (since all three ccc forcing steps have size `≤ ℵ₂`, keeping `2^{ℵ₂} ≤ ℵ₃ < ℵ_ω`) and the
-remaining batch-2 axioms. -/
+/-- A model of `MA(ℵ₁)` with an NSV tower. It satisfies `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `𝔭 = 𝔱 = 𝔠` and
+`MA(σ-centred)`. The statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`,
+`𝔰 = ℵ₁`, `♢` and `♣*` fail, and there is no binary Souslin tree. -/
 theorem exists_ctm_model6_full :
     ∃ M₆ : CTM.{u},
       ¬ CHIn M₆.carrier ∧
@@ -490,6 +492,6 @@ theorem exists_ctm_model6_full :
     martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMASC,
     hMASC, hMA, hNSV⟩
 
-end Part1BDiamondAndModels56
+end
 
 end TopologyByExample.Forcing

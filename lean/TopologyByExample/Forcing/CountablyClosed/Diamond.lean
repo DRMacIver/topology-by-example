@@ -29,9 +29,12 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1BDiamondAndModels56
+section
 
-/-- `GoodStep ∈ M`. -/
+/-- The relation used in the recursion belongs to `M`. It relates `(q, α)` to `(q', α')` if
+`q' ≤ q`, `α < α'`, `q'` decides which `β < α` are in the set named by `σ`, `q'` forces some `γ`
+with `α < γ < α'` into the set named by `τ`, and every `α''` which `ψ` codes in the domain of `q` is
+below `α'`. -/
 private theorem b3_addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ) (hψM : ψ ∈ M) (hσM : σ ∈ M)
       (hτM : τ ∈ M) :
@@ -148,7 +151,8 @@ private theorem b3_addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [Transitiv
              fun h _ _ hE1 h1 _ _ hE2 h2 => h (hE1 ▸ h1) (hE2 ▸ h2)⟩))))))
     (TransitiveModel.prod_mem hP1M hP1M)
 
-/-- Build the `ω`-chain `(qSeq, αSeq)` in `M`. -/
+/-- In `M` there is a sequence of pairs `(q_n, α_n)` with `q_0 = q₀` such that consecutive pairs are
+related by `GoodStep`. The conditions `q_n` are descending and lie below `p₀`. -/
 private theorem b3_addOmega1_diamond_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ p₀ q₀ GoodStep : ZFSet.{u}} (hκM : κ ∈ M)
     (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ)
@@ -341,7 +345,9 @@ private theorem b3_addOmega1_diamond_chain {M : Set ZFSet.{u}} [TransitiveModel 
   exact ⟨ch, hChM, qSeq, hqSeqM, αSeq, hαSeqM, hqSeqFunc, hαSeqFunc, hChPair, hq0Eq, hChainGood,
     hDesc⟩
 
-/-- Take the limit `q_ω = ⋃ qSeq`, `α = ⋃ αSeq`. -/
+/-- The union `q_ω` of a descending sequence of conditions `q_n` is a condition below all `q_n`, and
+the union `α` of a sequence of countable ordinals `α_n` is a countable ordinal which contains all
+`α_n`. -/
 private theorem b3_addOmega1_diamond_limit_cond {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ q₀ qSeq αSeq : ZFSet.{u}} (hκM : κ ∈ M)
     (hqSeqM : qSeq ∈ M) (hαSeqM : αSeq ∈ M)
@@ -531,7 +537,9 @@ private theorem b3_addOmega1_diamond_limit_cond {M : Set ZFSet.{u}} [TransitiveM
       ((dom_eq_of_isFunc hαSeqFunc).symm ▸ hn)⟩, hβ⟩
   exact ⟨hq_ωM, hαM, hq_ωP, hq_ωLe, hq_ωLe0, hα1, hαSeqSub⟩
 
-/-- Extend `q_ω` along `Y` into `D_hit`. -/
+/-- Suppose that `q_ω` forces `α` into the set named by `τ`, decides which `β < α` are in the set
+named by `σ`, and says nothing about the guess at `α`. Then some `r ≤ q₀` forces `α` into the set
+named by `τ` and makes the guess at `α` equal to the part below `α` of the set named by `σ`. -/
 private theorem b3_addOmega1_diamond_extend_y {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ q₀ q_ω α : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M) (hσM : σ ∈ M)
@@ -724,7 +732,8 @@ private theorem b3_addOmega1_diamond_extend_y {M : Set ZFSet.{u}} [TransitiveMod
         β, hβ, apply ψ (ZFSet.pair α β), hξ1, hψp,
         Or.inr ⟨fun hY => hNeg q_ω hq_ωP (poset.le_refl _ hq_ωP) (ZFSet.mem_sep.mp hY).2, rfl⟩⟩)⟩
 
-/-- One successor step `(q, α) ↦ (q', α')`. -/
+/-- If `p₀` forces `τ` to name an unbounded subset of `ω₁`, then for every condition `q ≤ p₀` and
+`α ∈ ω₁` some pair `(q', α')` is related to `(q, α)` as in `b3_addOmega1_diamond_goodstep_mem`. -/
 private theorem b3_addOmega1_diamond_onestep (M : CTM.{u}) {κ ψ σ τ p₀ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M.carrier) (hσM : σ ∈ M.carrier) (hτM : τ ∈ M.carrier)
@@ -993,6 +1002,6 @@ theorem addOmega1Poset_forces_diamondIn (M : CTM.{u}) {κ : ZFSet.{u}}
       obtain ⟨u, huG, hup, hur⟩ := hG.directed hpG hrG
       exact (hNeg u (hG.subset huG) hur (hpF.mono hup)).elim
 
-end Part1BDiamondAndModels56
+end
 
 end TopologyByExample.Forcing

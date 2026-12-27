@@ -14,9 +14,9 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 /-!
 # The extension of an elementary submodel
 
-The values of the names in a countable elementary submodel `N` of `H(θ)` form the set `N[G]`. If
-`G` contains an `N`-generic condition, then `N[G]` is an elementary submodel of `H(θ)` of the
-extension.
+Let `θ` be a regular uncountable cardinal such that the power set of the poset lies in `H(θ)`. The
+values of the names in a countable elementary submodel `N` of `H(θ)` form the set `N[G]`. If `G`
+contains an `N`-generic condition, then `N[G]` is an elementary submodel of `H(θ)` of the extension.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

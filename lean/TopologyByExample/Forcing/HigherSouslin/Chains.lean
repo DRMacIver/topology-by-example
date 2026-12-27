@@ -16,8 +16,9 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 /-!
 # Decreasing chains of trees
 
-The union of a decreasing chain of trees, and its cofinal branches. Every node lies on a cofinal
-branch.
+The union of a decreasing chain of trees and its cofinal branches. If the length of the chain is a
+limit ordinal at most `κ` and its heights have no maximum, then every node of the union lies on a
+cofinal branch.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -33,7 +34,7 @@ open ZFFormula
 
 section HigherSouslinPoset
 
-/-! ### Chain Limits, Branch Extension, `< κ`-Closure, and `κ`-Chain Lower Bounds -/
+/-! ### Unions of chains and their cofinal branches -/
 
 /-- The union of heights of a chain `c` of conditions in `higherSouslinPoset M κ`. -/
 def chainHeight (M : Set ZFSet.{u}) [TransitiveModel M] (κ c : ZFSet.{u}) : ZFSet.{u} :=
@@ -107,8 +108,9 @@ def IsDecreasingChain {M : Set ZFSet.{u}} [TransitiveModel M]
   ∀ ξ₁ ∈ δ, ∀ ξ₂ ∈ δ, ξ₁ ∈ ξ₂ →
     (higherSouslinPoset M hκM hκCard hWκ).Le (apply c ξ₂) (apply c ξ₁)
 
-/-- Basic structural properties of `chainHeight` and `chainTree` for a decreasing chain `c : δ → P`
-of ordinal length `δ ⊆ κ`. -/
+/-- For a decreasing chain `c : δ → P` of ordinal length `δ ⊆ κ`, the height of the union is below
+`κ⁺`, the union has size at most `κ`, and each tree of the chain consists of the nodes of the union
+up to its own height. -/
 lemma chain_basic_props {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ δ c : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
     (hδM : δ ∈ M) (hδOrd : ZFSet.IsOrdinal δ) (hδSub : δ ⊆ κ)
@@ -276,8 +278,8 @@ lemma chain_basic_props {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [hEq, hAppη, le_higherSouslinPoset_iff] at hLe
     exact hLe.2.2.2.1 hut'
 
-/-- Union of a pairwise-compatible family of binary sequences in `M` with domains `⊆ α` is a
-binary sequence on the union of their domains. -/
+/-- The union of an increasing sequence of binary sequences in `M` is a binary sequence whose length
+is the supremum of their lengths. -/
 private lemma isFunc_sUnion_bin_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     {κp γ r : ZFSet.{u}} (hκpM : κp ∈ M) (hκpOrd : ZFSet.IsOrdinal κp)
     (hγOrd : ZFSet.IsOrdinal γ)
@@ -333,8 +335,8 @@ private lemma isFunc_sUnion_bin_chain {M : Set ZFSet.{u}} [TransitiveModel M]
   have hResSub : restrict (apply r η) ζ ⊆ w := fun z hz => hSub η hηγ (restrict_subset_self hz)
   exact restrict_eq_of_subset_isFunc hRes1 hwFunc hResSub
 
-/-- Limit-stage helper for `exists_cofinal_branch_extending`: the union `ZFSet.sUnion (ran r)` of
-a compatible chain `r : ξ → T` (`ξ ∈ δ ⊆ κ` limit ordinal) belongs to `tξ`. -/
+/-- Let `0 ≠ ξ ∈ δ ⊆ κ`, and let `r` be an increasing sequence of nodes on `ξ` such that `r(η)` lies
+on the top level of the tree `c(η)`. Then the union of the `r(η)` belongs to the tree of `c(ξ)`. -/
 private lemma sUnion_branch_mem_tree_at_limit {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ δ c ξ r αξ tξ : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ)
     (hWκ : ZFSet.omega.{u} ⊆ κ) (hδM : δ ∈ M) (hδLim : IsLimitOrd δ) (hδSub : δ ⊆ κ)
@@ -471,7 +473,8 @@ private lemma sUnion_branch_mem_tree_at_limit {M : Set ZFSet.{u}} [TransitiveMod
     rw [hResEq]
     exact hLe.2.2.2.1 (hLe.2.1.2.2.2.2.2.2.1 (apply r η) hrtη ζ hζd)
 
-/-- Auxiliary recursion-step existence lemma for `exists_cofinal_branch_extending`. -/
+/-- One step of the recursion for `exists_cofinal_branch_extending`: above the nodes chosen before
+`ξ` there is a node on the top level of the tree `c(ξ)` which is comparable with `u₀`. -/
 private lemma cofinal_branch_step_exists {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ δ c u₀ ξ r : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ)
     (hWκ : ZFSet.omega.{u} ⊆ κ) (hδM : δ ∈ M) (hδLim : IsLimitOrd δ) (hδSub : δ ⊆ κ)
@@ -635,9 +638,9 @@ private lemma cofinal_branch_step_exists {M : Set ZFSet.{u}} [TransitiveModel M]
         have hw'Eq : w' = apply r η := (apply_eq_of_mem (isFunction_of_isFunc hrFunc) hηw').symm
         exact hw'Eq ▸ fun z hz => hu1v (hwu1 (hUnion.2.1 η hη hz))
 
-/-- Branch Extension Lemma: For any decreasing chain `c : δ → P` of limit length `δ ⊆ κ` with
-cofinal heights (`∀ ξ ∈ δ, α_ξ ∈ chainHeight M κ c`), every node `u₀ ∈ chainTree M κ c` extends to
-a cofinal binary branch `b ∈ cofinalBranchesIn M κ (chainHeight M κ c) (chainTree M κ c)`. -/
+/-- Let `c : δ → P` be a decreasing chain of limit length `δ ⊆ κ` whose heights all lie below
+`chainHeight M κ c`. Then every node `u₀ ∈ chainTree M κ c` extends to a cofinal branch
+`b ∈ cofinalBranchesIn M κ (chainHeight M κ c) (chainTree M κ c)`. -/
 lemma exists_cofinal_branch_extending {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ δ c u₀ : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
     (hδM : δ ∈ M) (hδLim : IsLimitOrd δ) (hδSub : δ ⊆ κ)

@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section RandomRealAndMeasure
+section
 
 /-! ### Finite Pairwise-Incompatible Exhaustion on a Fixed Support `e_I` -/
 
@@ -236,6 +236,6 @@ theorem rnd_exhaustion_on_eI {M : Set ZFSet.{u}} [TransitiveModel M]
   rwa [rndPullbackTree_self he_IInj (hia ▸ hRseqPr ia),
     rndPullbackTree_self he_IInj (hib ▸ hRseqPr ib)]
 
-end RandomRealAndMeasure
+end
 
 end TopologyByExample.Forcing

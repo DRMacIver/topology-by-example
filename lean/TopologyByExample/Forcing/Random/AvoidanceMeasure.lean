@@ -16,8 +16,9 @@ public import TopologyByExample.Forcing.Random.Predense
 /-!
 # The measure left by a null set
 
-The estimates which show that a condition contains a tree of positive measure that avoids a null set
-with coordinates outside the block.
+Estimates for the proof that a random real avoids a null set whose code does not depend on its
+block. If no extension of a condition `(e₀, T₀)` refutes the code, then the finite intersections of
+the approximating trees have at least half the measure of `T₀`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
@@ -479,9 +480,8 @@ private theorem rnd_pullback_prune_disj {κ e_I e A B : ZFSet.{u}}
   · have hE : ∀ X, X ∩ (∅ : ZFSet.{u}) = ∅ := fun _ => ZFSet.ext fun _ => by simp
     rw [hE, rndMeas_empty]
 
-/-- Core finite-intersection measure lower bound for null-code avoidance: if no extension of
-`p₀ = (e₀, T₀)` lies in `rndNullAvoidB2`, then every finite intersection `rndFinInter S₀ G N`
-has measure `≥ rndMeas T₀ / 2`. -/
+/-- If no extension of `p₀ = (e₀, T₀)` satisfies `rndNullAvoidB2`, then every finite intersection
+`rndFinInter S₀ G N` has measure at least `rndMeas T₀ / 2`. -/
 theorem rnd_avoid_nullCode_level_meas {κ e₀ T₀ e_I e Φ : ZFSet.{u}} {k m₀ : ℕ}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) (hm₀Pos : 0 < m₀)
     (hp₀ : ZFSet.pair e₀ T₀ ∈ (randomPoset M κ hκM hωκ).P)

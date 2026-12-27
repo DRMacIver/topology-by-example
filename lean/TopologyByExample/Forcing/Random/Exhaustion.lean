@@ -19,8 +19,10 @@ public import TopologyByExample.Forcing.Random.TreeMeasure
 /-!
 # Exhausting a tree by an increasing sequence
 
-If no tree of positive measure in the model avoids all members of an increasing sequence of trees,
-then the measures of the members approach the measure of the whole tree.
+Let `S₀` be a pruned tree in the model. Let an increasing sequence of trees in the model be given
+such that every tree of positive measure in the model inside `S₀` meets some member in a set of
+positive measure. Then the measures of the members come arbitrarily close to the measure of `S₀` or
+exceed it.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -199,8 +201,8 @@ private theorem rnd_exhaustion_good_iff {U : ZFSet.{u}}
     obtain ⟨L', rfl⟩ := mem_omega_iff.mp hL'W
     exact (hInnerIff L' ((hSubNat L L').mp hSub)).mpr (hAll L' ((hSubNat L L').mp hSub))
 
-/-- Helper constructing the definable level sequence `L : ω → ω` in `M` for
-`rnd_tree_exhaustion_approx`. -/
+/-- For a sequence `U` of trees in `M` and `M₀ > 0` some `L : ω → ω` in `M` satisfies `j ≤ L j` and
+`rndDensity (U j) (L j) - rndDensity (U j) L' ≤ 1 / (4 * M₀ * 2^j)` for all `L' ≥ L j`. -/
 private theorem rnd_exhaustion_levels {U : ZFSet.{u}}
     (hUFuns : U ∈ TransitiveModel.funsIn M ZFSet.omega.{u}
       (TransitiveModel.powersetIn M rndBinSeqs.{u}))
@@ -570,9 +572,9 @@ private theorem rnd_exhaustion_compl_density {S₀ U LFun : ZFSet.{u}} {M₀ : �
     change ε / 2 ≤ rndDensity R₀ N
     linarith only [rndMeas_le_density S₀ N, hD, hU0, hNo0, hεPos]
 
-/-- If `U : ω → 𝒫^M(rndBinSeqs)` is an increasing sequence of subtrees of a pruned tree `S₀ ∈ M`
-meeting every positive-measure pruned subtree `R ⊆ S₀` in `M`, then `sup_j rndMeas (U j) = rndMeas
-S₀`. -/
+/-- Let `U : ω → 𝒫^M(rndBinSeqs)` be an increasing sequence of trees in `M` such that every pruned
+tree `R ⊆ S₀` of positive measure in `M` meets some `U j` in positive measure. Then for every
+`ε > 0` there is some `j` with `rndMeas S₀ - ε < rndMeas (U j)`. -/
 theorem rnd_tree_exhaustion_approx {S₀ U : ZFSet.{u}}
     (hS₀M : S₀ ∈ M) (hS₀Pr : rndIsPrunedTree S₀)
     (hUFuns : U ∈ TransitiveModel.funsIn M ZFSet.omega.{u}

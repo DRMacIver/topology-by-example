@@ -14,8 +14,9 @@ public import TopologyByExample.Forcing.Random.Complement
 /-!
 # Conditions about a null set
 
-For a name of a null set and a block of coordinates, the conditions which decide that the random
-point of the block avoids the set.
+For a name of the code of a null set and a block of coordinates we define the conditions which force
+the random real of the block to avoid the set, and the conditions which refute that the name gives a
+code of a null set. The set of all these conditions lies in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
@@ -86,7 +87,8 @@ theorem rndForcesSeq_mono {κ π α w₁ w₂ s : ZFSet.{u}}
       (zfNat_mem_iff.mpr (Nat.lt_succ_self iv)) x (mem_ran.mpr ⟨zfNat iv, hix⟩) hjx hix
       (zfNat 1) (zfNat_mem_iff.mpr (by omega)) hjt1)
 
-/-- Branch 1 of the null-code avoidance dense set: `q` forces `InTreeBody (rndReal α) (c k)`. -/
+/-- For some `k` the condition `q` forces the random real of block `α` to be a branch of the tree
+`c k`, where `Φ` names the sequence `c` of trees. -/
 def rndNullAvoidB1 (M : Set ZFSet.{u}) [TransitiveModel M]
     (κ : ZFSet.{u}) (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (π α Φ q : ZFSet.{u}) : Prop :=
@@ -96,8 +98,8 @@ def rndNullAvoidB1 (M : Set ZFSet.{u}) [TransitiveModel M]
     ∃ A ∈ ran Φ, ∃ ks ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}, ks = ZFSet.pair k s ∧
       ZFSet.pair ks A ∈ Φ ∧ ∃ u ∈ A, poset.Compat w u
 
-/-- Branch 2 of the null-code avoidance dense set: `q` refutes either downward closure or the
-level-`n` density bound `k * 2^n ≤ (k + 1) * |level_n(c k)|`. -/
+/-- For some `k` the condition `q` refutes that `c k` is closed under initial segments, or refutes
+the bound `k * 2^n ≤ (k + 1) * |level_n(c k)|` for some `n`, where `Φ` names the sequence `c`. -/
 def rndNullAvoidB2 (M : Set ZFSet.{u}) [TransitiveModel M]
     (κ : ZFSet.{u}) (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (Φ q : ZFSet.{u}) : Prop :=
@@ -118,8 +120,7 @@ def rndNullAvoidB2 (M : Set ZFSet.{u}) [TransitiveModel M]
           ∀ u ∈ A, ¬ poset.Compat q u)) ∧
       ¬ rndComplInj M ZFSet.omega.{u} (insert k k) n S)
 
-/-- `PureDelta0` helper for `∃ A ∈ ran Φ, ∃ ks ∈ Dom, ks = pair k s ∧ pair ks A ∈ Φ ∧ ...` with `u
-∈ A` deciding `poset.Le q u` vs `poset.Compat q u`. -/
+/-- The set of conditions which satisfy `rndNullAvoidB1` or `rndNullAvoidB2` lies in `M`. -/
 theorem rndNullAvoid_dense_mem {κ π α Φ : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) (hπM : π ∈ M) (hαM : α ∈ M) (hΦM : Φ ∈ M) :
     ZFSet.sep (fun q => rndNullAvoidB1 M κ hκM hωκ π α Φ q ∨

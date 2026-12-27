@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section BucketDPosetDefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -373,6 +373,6 @@ lemma exists_succ_blocks_above {S : ZFSet.{u}}
     exact (hBStep L2 hL2).2.2.2 L1 h12 _ (mem_ran.mpr ⟨L1, hRes⟩) hRes
       k1 hk1 _ (mem_ran.mpr ⟨k1, hP1⟩) hP1 k2 hk2 _ (mem_ran.mpr ⟨k2, hP2⟩) hP2
 
-end BucketDPosetDefs
+end
 
 end TopologyByExample.Forcing

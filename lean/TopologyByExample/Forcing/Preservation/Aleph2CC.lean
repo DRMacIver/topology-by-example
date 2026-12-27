@@ -30,9 +30,9 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section AddOmega1AndAleph2CC
+section
 
-section AddOmega1Defs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -41,7 +41,7 @@ M` of `poset` has size `≤ ℵ₁^M` (`HasInjectionIn M A (aleph1In M)`). -/
 def HasAleph2CC (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
   ∀ A ∈ M, poset.IsAntichain A → HasInjectionIn M A (aleph1In M)
 
-end AddOmega1Defs
+end
 
 /-! ### `ℵ₂`-cc Approximations and Preservation of Cardinals `≥ ℵ₂` -/
 
@@ -260,7 +260,8 @@ private theorem aleph2CC_approx (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     obtain ⟨q, hqG, hqp₀, hqq₁⟩ := hG.directed hp₀G hq₁G
     exact ZFSet.mem_sep.mpr ⟨hyb, q, hG.subset hqG, hqp₀, ForcesMem.mono hq₁F hqq₁⟩
 
-/-- Indexed union of `μ`-many sets of size `≤ ℵ₁` injects into `μ × ω₁` inside `M`. -/
+/-- If `F` is a function on `I` whose values have size at most `ℵ₁`, then the union of the values
+injects into `I × ω₁` inside `M`. -/
 theorem hasInjectionIn_sUnion_of_indexed_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M]
     {I F : ZFSet.{u}} (hIM : I ∈ M) (hFM : F ∈ M) (hFFn : IsFunction F) (hFdom : dom F = I)
     (hEach : ∀ i ∈ I, HasInjectionIn M (apply F i) (aleph1In M)) :
@@ -605,6 +606,6 @@ theorem aleph2CC_and_countablyClosed_preserves_alephOmega (M : CTM.{u})
 
 end Aleph2CCPreservation
 
-end AddOmega1AndAleph2CC
+end
 
 end TopologyByExample.Forcing

@@ -15,9 +15,12 @@ public import TopologyByExample.Forcing.HigherSouslin.ApproximateNames
 /-!
 # Preservation of the two first-countable witnesses under higher Souslin forcing
 
-A long disjoint family or a basic cover without a small subcover gives a function
-on ω₂. A condition forcing the obstruction allows us to reflect it to the ground
-model, since every pair of indices and every small subcover is bounded in ω₂.
+Over a model of GCH the forcing which adds a higher Souslin tree preserves the two principles about
+small neighbourhood bases on `ω₂`.
+
+A long disjoint family or a basic cover without a small subcover gives a function on `ω₂`. A
+condition forcing the obstruction allows us to reflect it to the ground model, since every pair of
+indices and every small subcover is bounded in `ω₂`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -330,8 +333,8 @@ private theorem preserves_lindelof {B : ZFSet.{u}} (hBM : B ∈ M.carrier)
   obtain ⟨i, hi, hβi⟩ := hCov β hβ
   exact ⟨i, hSδ hi, by rw [hEq i (hSδ hi)]; exact hβi⟩
 
-/-- Both first-countable witnesses survive the forcing that adds the higher Souslin tree.
-We use the original bases on the unchanged ordinal ω₂. -/
+/-- Over a model of GCH, both principles about first-countable bases on `ω₂` survive the forcing
+that adds the higher Souslin tree. We use the original bases on the unchanged ordinal `ω₂`. -/
 theorem higherSouslinPoset_preserves_bucketD
     (hD₁ : ExistsBucketD1WitnessIn M.carrier) (hD₂ : ExistsBucketD2WitnessIn M.carrier) :
     ExistsBucketD1WitnessIn (M.extend (higherSouslinPoset M.carrier hκM hκReg.1
