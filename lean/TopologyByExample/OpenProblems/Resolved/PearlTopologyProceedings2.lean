@@ -7,6 +7,7 @@ module
 
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.SuccPred
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Spaces.DowVanMillEDDowker
@@ -1228,6 +1229,7 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Filter Topology TopologyByExample TopologyByExample.OpenProblems
 
 open TopologyByExample.OpenProblems.PearlTopologyProceedings2
+open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp4036
 

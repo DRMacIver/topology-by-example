@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.Filter.Basic
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
 import Mathlib.Order.Filter.Finite
 
 /-!
@@ -25,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 universe u
 
-open TransitiveModel PartitionForcing
+open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 

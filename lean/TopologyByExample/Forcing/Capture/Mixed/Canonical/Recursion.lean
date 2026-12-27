@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.CheckTerm
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Truth
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 
 /-!
@@ -25,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureCanonical
 
-open TransitiveModel TreePoset CaptureFormula
+open TransitiveModel TreePoset CaptureFormula CaptureIteration
 open FormulaMeta (term_ran term_restrict u_isFunction)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}

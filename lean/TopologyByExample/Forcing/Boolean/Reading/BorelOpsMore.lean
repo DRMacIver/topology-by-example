@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.BorelOps
+import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
 # Countable and binary operations on deterministic Borel codes

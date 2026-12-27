@@ -5,14 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.MeasuredQSet.Instances
+public import TopologyByExample.Forcing.MeasuredQSet.Params
+public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.InModel
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets of trees for families of larger models

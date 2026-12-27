@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recipe
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Decode
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Detection
 
 /-!
 # Successors of the vertical chain
@@ -24,9 +26,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStages
 
-open TransitiveModel TreePoset CaptureIteration
+open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-open CaptureCuts CaptureThreads
+open CaptureCanonical CaptureCuts CaptureThreads
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}

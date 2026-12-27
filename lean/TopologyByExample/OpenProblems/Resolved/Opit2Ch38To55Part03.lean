@@ -7,6 +7,7 @@ module
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
@@ -1556,6 +1557,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology Filter TopologyByExample.OpenProblems.Opit2Ch38To55
+open scoped Pointwise
 
 namespace TopologyByExample.Glasner
 

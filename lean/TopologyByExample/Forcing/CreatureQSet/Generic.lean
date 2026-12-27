@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureTower.QSet
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The generic branch

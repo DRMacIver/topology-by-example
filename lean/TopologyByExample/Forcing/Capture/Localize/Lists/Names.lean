@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Lists
 
 /-!
 # Names of Borel words on a finite power
@@ -27,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureLists
 
-open TransitiveModel CaptureVertices CaptureTraces
+open TransitiveModel CaptureVertices CaptureTraces CaptureFrame
 open PartitionForcing CaptureEvents
 open Capture.Trace (Alphabet Budget Numbering Large)
 open Filter (atTop)

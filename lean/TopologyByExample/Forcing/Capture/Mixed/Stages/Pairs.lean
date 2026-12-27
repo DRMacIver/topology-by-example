@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
 
 /-!
 # A uniform description of the actual pairs and their comparison
@@ -24,7 +25,7 @@ namespace TopologyByExample.Forcing.CaptureStages
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-open CaptureCanonical
+open CaptureCanonical CaptureCuts CaptureThreads
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}

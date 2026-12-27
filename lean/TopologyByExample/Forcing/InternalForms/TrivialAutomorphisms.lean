@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Theorems.TrivialAutomorphisms.Towers
+import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!
@@ -72,6 +73,7 @@ end TrivialAutomorphisms
 
 namespace Forcing
 
+open TransitiveModel
 
 /-- The function `F` from `p`, the power set of `w = ω`, to itself lifts an automorphism of the
 Boolean algebra of the members of `p` modulo finite sets. -/
@@ -106,6 +108,7 @@ relation with finite rows. -/
 
 section Syntax
 
+open PureDelta0
 
 theorem liftsAut_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     LiftsAut (ρ 3) (ρ 4) (ρ 0)) :=
@@ -151,7 +154,7 @@ end Syntax
 
 section Universe
 
-open TrivialAutomorphisms OpenProblems.Solutions.OcaTrivial
+open UniverseCode TrivialAutomorphisms OpenProblems.Solutions.OcaTrivial
 
 private noncomputable abbrev R := nat.pow
 

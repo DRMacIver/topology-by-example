@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
@@ -32,7 +33,7 @@ namespace Trace
 
 variable {S B A x y : ZFSet.{u}}
 
-open PartitionForcing
+open PartitionForcing CreatureQSet
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]

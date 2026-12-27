@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Arity
 public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
 
 /-!
 # Countable sets of constants for variable names
@@ -33,7 +34,7 @@ namespace Germ
 
 omit [TransitiveModel V]
 
-open Partition
+open CaptureVertices Partition
 
 variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
 

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 
 /-!
 # Positive pieces of countable covers
@@ -25,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureTraces
 
-open TransitiveModel CaptureTraces CaptureVertices Filter
+open TransitiveModel CaptureTraces CaptureStart CaptureVertices Filter
 
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X n A I : ZFSet.{u}}

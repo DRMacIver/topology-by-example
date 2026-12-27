@@ -5,11 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.Forcing.Mathias.Real
+public import TopologyByExample.Forcing.Mathias.Slalom
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Infinite
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
+import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!

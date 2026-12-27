@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Later
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Orders
 public import TopologyByExample.Forcing.CohenSymmetry.Rows
 

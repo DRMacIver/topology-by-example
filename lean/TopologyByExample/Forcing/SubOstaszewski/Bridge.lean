@@ -48,7 +48,7 @@ theorem ExistsDenseSystem.existsSubOstaszewskiSpace (h : ExistsDenseSystem) :
 
 namespace Forcing.SubOstaszewski
 
-open NeighbourhoodSystem
+open NeighbourhoodSystem TransitiveModel
 
 /-- The universe as a transitive model. -/
 abbrev U : Set ZFSet.{0} := Set.univ

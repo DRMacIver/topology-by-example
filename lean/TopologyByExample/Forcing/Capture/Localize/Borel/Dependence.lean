@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Splice
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Limit
+public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Solution
 
 /-!
 # Dependence on an initial segment
@@ -28,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureBorel
 
 open TransitiveModel CaptureTraces
 
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
+open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}

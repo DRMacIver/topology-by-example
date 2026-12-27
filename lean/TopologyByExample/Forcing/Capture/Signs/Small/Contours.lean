@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Capture.Signs.Small.PointwiseLists
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.Capture.Frame.Base.Finite
@@ -35,7 +37,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Origin
 
-open CaptureVertices
+open CaptureVertices CaptureFrame
 
 variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
 

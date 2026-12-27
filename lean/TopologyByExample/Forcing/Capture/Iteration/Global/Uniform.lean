@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
+public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 
 /-!
 # A common bound for lists chosen on a ccc order
@@ -26,8 +27,8 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureWords
 
-open TransitiveModel CaptureTraces
-open CaptureEvents CapturePatterns
+open TransitiveModel CaptureTraces CaptureStart CaptureBorel CaptureLists
+open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Product.Filters
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Return
 import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
@@ -24,7 +25,7 @@ namespace TopologyByExample.Forcing.CaptureLocate
 
 open TransitiveModel
 
-open CaptureEvents CaptureTraces
+open CaptureEvents CaptureStart CapturePatterns CaptureTraces
 open CaptureVertices (def_app app_mem graph countable_range)
 
 variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}

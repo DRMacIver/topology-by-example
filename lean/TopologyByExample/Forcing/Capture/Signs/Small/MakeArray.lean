@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
 
 /-!
 # Coding a measurable list of configurations
@@ -29,7 +30,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Germ
 
-open Partition
+open CaptureVertices Partition
 
 variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
 

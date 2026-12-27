@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Quotient.Poset
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
 public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Generic
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!
 # Quotients of complete suborders
@@ -24,9 +26,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureMixed
 
-open TransitiveModel PPointLimit TreePoset
+open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 
-open CaptureCuts
+open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}

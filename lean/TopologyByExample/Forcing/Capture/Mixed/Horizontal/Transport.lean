@@ -7,9 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Generic
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
 public import TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Relabelling pattern systems and splitting preparations

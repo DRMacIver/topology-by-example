@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LeafBundle012
-import all TopologyByExample.Spaces.LeafBundle012
-import TopologyByExample.Theorems.SparseTwin007
-import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.ClosedRetracts
 import Mathlib.Analysis.Normed.Group.Uniform
+import TopologyByExample.Theorems.ForcingBaseTwin092
+import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # A dense marked line at the evaluation double
@@ -207,6 +206,7 @@ inductive Carrier (D : Pattern)
   /-- A point in the attached space. -/
   | tip (y : D.Y)
 
+open Carrier
 
 variable (D : Pattern)
 

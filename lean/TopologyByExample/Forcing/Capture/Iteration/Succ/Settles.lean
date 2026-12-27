@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Product.Generic
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Successor
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.TreeValue
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Prefix
 
 /-!
 # Dependence of events on a remaining pattern
@@ -27,7 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSucc
 
 open TransitiveModel CaptureTraces CaptureIteration CapturePatterns
-open CaptureEvents
+open CaptureStart CaptureEvents
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {G H K : Set ZFSet.{u}}
   {X i j b w x y z v m n A B D S T E F Y L f g α β a p q r s t u U R : ZFSet.{u}}
