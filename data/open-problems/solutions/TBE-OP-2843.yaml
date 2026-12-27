@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2843
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BasicHomogeneity.op2843
+notes: >-
+  Deklan Webster's proof of TBE-OP-2193 gives a basis any two members of
+  which are exchanged by a homeomorphism of the space. TBE-OP-2843 asks this
+  only for nonempty members, so it follows at once for every Hausdorff real
+  topological vector space.

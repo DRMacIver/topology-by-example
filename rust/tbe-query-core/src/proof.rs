@@ -9,7 +9,7 @@ use crate::ast::{
 };
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
-use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex, TransferExchange};
+use crate::kb::{property_guard, CardinalRuleDef, ImplicationDef, KbIndex, TransferExchange};
 use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
@@ -280,6 +280,9 @@ impl<'a> CardinalSteps<'a> {
             CardReason::BuiltinOrder { desc, lean } => {
                 if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
                     imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                }
+                if lean.contains("pseudoIntersectionNumber_eq_towerNumber") {
+                    imports.insert("TopologyByExample.Axioms.PseudoIntersectionTower".to_string());
                 }
                 if let Some(module) = standard_bound_module(lean) {
                     imports.insert(format!("TopologyByExample.Cardinals.{module}"));
@@ -1018,6 +1021,31 @@ pub fn proof_from_contradiction(
                     space_id: Some(space_id.clone()),
                 });
             }
+            ClauseLabel::ProductSum { comparison, product, sum, factors } => {
+                let law = &kb.kb.product_sum_comparisons[*comparison];
+                cited_theorems.insert(law.id.clone());
+                imports.extend(law.lean_modules.iter().cloned());
+                let [x, y] = factors.map(|i| render_space_lean(&c.space_exprs[i], kb));
+                let [p, s] = [*product, *sum].map(|i| {
+                    let expr = &c.space_exprs[i];
+                    collect_space_imports(expr, kb, &mut imports);
+                    prop_lean_at(kb, &law.property, &render_space_lean(expr, kb), true)
+                });
+                steps.push(ProofStep {
+                    english: format!(
+                        "For nonempty factors, the product and disjoint sum agree on {}.",
+                        law.property
+                    ),
+                    lean_lines: vec![
+                        format!("have _ps{step_counter} : Nonempty ({x}) → Nonempty ({y}) → (({p}) ↔ ({s})) := by"),
+                        "  intro hx hy".to_string(),
+                        format!("  exact {} (X := {x}) (Y := {y})", law.lean),
+                    ],
+                    theorem_id: Some(law.id.clone()),
+                    space_id: None,
+                });
+                step_counter += 1;
+            }
             ClauseLabel::OperatorNonempty { result_expr, arg_exprs, product } => {
                 collect_space_imports(result_expr, kb, &mut imports);
                 let args = arg_exprs.each_ref().map(|a| {
@@ -1068,11 +1096,18 @@ pub fn proof_from_contradiction(
                             cond_lean_at(kb, cond_id, &sp_lean)
                         ));
                     } else if let Some(ref pterm) = cond.implied_by_proof {
+                        // Prove the condition on an arbitrary space before specialising.
+                        // On a function space instance search can otherwise try to
+                        // establish emptiness or subsingletonness of a factor.
+                        if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                        }
                         lean_lines.push(format!(
-                            "have _cimp{k} : ({}) → ({}) := by",
-                            prop_lean_at(kb, prop_id, &sp_lean, *positive),
-                            cond_lean_at(kb, cond_id, &sp_lean)
+                            "have _cgen{k} : ∀ (X : Type _) [TopologicalSpace X], ({}) → ({}) := by",
+                            prop_lean_at(kb, prop_id, "X", *positive),
+                            cond_lean_at(kb, cond_id, "X")
                         ));
+                        lean_lines.push("  intro X t".to_string());
                         if pterm.trim_start().starts_with("fun ") {
                             lean_lines.push(format!("  exact ({pterm})"));
                         } else {
@@ -1082,6 +1117,8 @@ pub fn proof_from_contradiction(
                             }
                             lean_lines.push(format!("  exact ({pterm})"));
                         }
+                        lean_lines.push(format!("have _cimp{k} := @_cgen{k} ({sp_lean}) inferInstance"));
+                        lean_lines.push(format!("clear _cgen{k}"));
                     }
                     steps.push(ProofStep {
                         english: format!(
@@ -1698,6 +1735,17 @@ fn collect_nat_imports(expr: &NatExpr, kb: &KbIndex, imports: &mut BTreeSet<Stri
     }
 }
 
+// The module that proves the infinite lower bound also exports the function.
+// Use the same metadata for bare query terms and for intermediate proof terms.
+fn collect_func_imports(func: &str, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    if func != "size" {
+        imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+        if let Some(rule) = kb.kb.cardinal_rules.iter().find(|r| r.left == "aleph0" && r.right == func) {
+            imports.extend(rule.lean_modules.iter().cloned());
+        }
+    }
+}
+
 fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<String>) {
     match expr {
         CardExpr::Const { id } => {
@@ -1711,9 +1759,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
         CardExpr::Func { func, space } => {
             collect_space_imports(space, kb, imports);
-            if func != "size" {
-                imports.insert("TopologyByExample.Cardinals.Basic".to_string());
-            }
+            collect_func_imports(func, kb, imports);
         }
         CardExpr::Succ { inner } => collect_card_imports(inner, kb, imports),
         CardExpr::Pow { base, exp }
@@ -1962,26 +2008,20 @@ fn cardinal_bridge_lean_lines(
                 out.push(format!("have _cb{k2} : 0 ≤ Cardinal.mk ({sp_lean}) := by simp"));
             }
         }
-        "TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff" => {
-            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
-            *step_counter += 1;
-            out.push(format!(
-                "have _cb{k} := fun (h : T1Space ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
-            ));
-            let k2 = *step_counter;
-            *step_counter += 1;
-            out.push(format!(
-                "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_pseudocharacter ({sp_lean})"
-            ));
-        }
         _ if lean.starts_with("TopologyByExample.Cardinals.") => {
             imports.insert("TopologyByExample.Cardinals.Basic".to_string());
             *step_counter += 1;
-            out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
-            if let Some(func) = lean
+            let func = lean
                 .strip_prefix("TopologyByExample.Cardinals.")
-                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"))
-            {
+                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"));
+            if let Some(class) = func.and_then(crate::cardinal::domain_class) {
+                out.push(format!(
+                    "have _cb{k} := fun (h : {class} ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
+                ));
+            } else {
+                out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
+            }
+            if let Some(func) = func {
                 let k2 = *step_counter;
                 *step_counter += 1;
                 out.push(format!(
@@ -2052,6 +2092,7 @@ fn card_term_lean(
         CardTerm::Func(sid, func) => {
             let space = space_exprs.get(*sid)?;
             collect_space_imports(space, kb, imports);
+            collect_func_imports(func, kb, imports);
             let sp = render_space_lean(space, kb);
             if func == "size" {
                 format!("Cardinal.mk ({sp})")
@@ -2083,6 +2124,11 @@ fn arithmetic_lean_lines(law: ArithLaw, t: &[String], k: usize) -> Vec<String> {
             format!("{0} < (2 : Cardinal.{{0}}) ^ {0}", t[0]),
             "Cardinal.cantor _",
         ),
+        ArithLaw::CardFloor => (
+            vec![],
+            format!("{} = max Cardinal.aleph0 {}", t[0], t[1]),
+            "rfl",
+        ),
         ArithLaw::MkPower => (
             vec![],
             format!("{} = {} ^ {}", t[0], t[1], t[2]),
@@ -2092,6 +2138,20 @@ fn arithmetic_lean_lines(law: ArithLaw, t: &[String], k: usize) -> Vec<String> {
             vec![format!("{} ≤ {}", t[0], t[1])],
             format!("{} ≤ {}", t[2], t[3]),
             "fun h ↦ by simpa only [Cardinal.two_power_aleph0] using Cardinal.power_le_power_left (two_ne_zero : (2 : Cardinal.{0}) ≠ 0) h",
+        ),
+        ArithLaw::PowerBaseMono => (
+            vec![format!("{} ≤ {}", t[0], t[1])],
+            format!("{} ≤ {}", t[4], t[5]),
+            "fun h ↦ Cardinal.power_le_power_right h",
+        ),
+        ArithLaw::PowerBothMono => (
+            vec![
+                format!("{} ≤ {}", t[0], t[1]),
+                format!("{} ≤ {}", t[2], t[3]),
+                format!("(0 : Cardinal.{{0}}) < {}", t[1]),
+            ],
+            format!("{} ≤ {}", t[4], t[5]),
+            "fun h k p ↦ (Cardinal.power_le_power_right h).trans (Cardinal.power_le_power_left p.ne' k)",
         ),
         ArithLaw::LtAlephOne => (
             vec![format!("{} < Cardinal.aleph 1", t[0])],
@@ -2187,8 +2247,18 @@ fn symbol_lean(
     kb: &KbIndex,
     imports: &mut BTreeSet<String>,
 ) -> Option<String> {
-    let term = if CARD_FUNCS.contains(&sym) {
-        CardTerm::Func(0, sym.to_string())
+    fn as_term(sym: crate::cardinal::CardSym) -> Option<CardTerm> {
+        use crate::cardinal::CardSym;
+        let func = |i: u8| Box::new(CardTerm::Func(0, CARD_FUNCS[i as usize].to_string()));
+        Some(match sym {
+            CardSym::Max(a, b) => CardTerm::Max(func(a), func(b)),
+            CardSym::Func(fi) => *func(fi),
+            CardSym::TwoPow(exp) => CardTerm::Pow(Box::new(CardTerm::Nat(2)), Box::new(as_term(*exp)?)),
+            _ => return None,
+        })
+    }
+    let term = if let Some(symbol) = crate::cardinal::function_symbol(sym) {
+        as_term(symbol)?
     } else {
         CardTerm::Const(sym.to_string())
     };
@@ -2230,7 +2300,10 @@ pub fn cardinal_rule_examples(kb: &KbIndex) -> String {
             continue;
         };
         let mut hyps: Vec<String> =
-            rule.guards.iter().map(|g| prop_lean_at(kb, g, "X", true)).collect();
+            rule.guards.iter().map(|g| {
+                let (prop, positive) = property_guard(g);
+                prop_lean_at(kb, prop, "X", positive)
+            }).collect();
         for (a, b) in &rule.needs {
             let (Some(a), Some(b)) = (symbol(a), symbol(b)) else { continue };
             hyps.push(format!("{a} ≤ {b}"));
@@ -2393,6 +2466,9 @@ fn cardinal_general_rule_lean_lines(
     }
     let Some(rule) = rule else {
         // The bounds every space gets when it is interned.
+        if let Some(func) = lean.strip_prefix("TopologyByExample.Cardinals.aleph0_le_") {
+            collect_func_imports(func, kb, imports);
+        }
         imports.insert("TopologyByExample.Cardinals.Basic".to_string());
         imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
         let k = *step_counter;
@@ -2436,12 +2512,13 @@ fn cardinal_general_rule_lean_lines(
     let mut instances = Vec::new();
     let mut discharge = String::new();
     for (i, guard) in rule.guards.iter().enumerate() {
+        let (guard, positive) = property_guard(guard);
         if let Some(&pi) = kb.prop_idx.get(guard) {
             imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
         }
-        signature.push_str(&format!("({}) → ", prop_lean_at(kb, guard, "X", true)));
+        signature.push_str(&format!("({}) → ", prop_lean_at(kb, guard, "X", positive)));
         names.push_str(&format!(" hg{i}"));
-        if is_prop_class(kb, guard, true) {
+        if is_prop_class(kb, guard, positive) {
             instances.push(format!("  let := hg{i}"));
             discharge.push_str(" (by first | infer_instance | grind | tauto)");
         } else {
@@ -2976,6 +3053,10 @@ pub fn render_proof(
         lean.push_str(&format!("import {imp}\n"));
     }
     lean.push_str("\nopen Set Filter Topology Cardinal\n\n");
+    // Lean charges every branch of a compound query to one declaration. Even two
+    // equalities can need several independent refutations and repeated class guards.
+    // Scope the larger, finite budget to this theorem so it cannot affect later proofs.
+    lean.push_str("set_option maxHeartbeats 800000 in\n");
     lean.push_str(&format!(
         "theorem query_result{axiom_binders} :\n    {stmt} := by\n"
     ));

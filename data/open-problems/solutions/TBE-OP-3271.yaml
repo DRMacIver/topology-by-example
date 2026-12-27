@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3271
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericIsometry.minimallyAlmostPeriodic
+points: 60
+notes: >-
+  Yes. A compact group acts on itself by translations. The generic
+  fixed point theorem of TBE-OP-2837 therefore forces each continuous
+  character of the closed cyclic subgroup to be trivial. This applies
+  the one-generator case of Melleray and Tsankov, arXiv:1107.1698v2,
+  Theorem 6.3.

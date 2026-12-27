@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.FoldLift
+public import TopologyByExample.Theorems.FoldLift
 import Mathlib.Tactic
 
 /-!

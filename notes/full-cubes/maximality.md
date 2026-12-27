@@ -12,6 +12,25 @@ of properties. The global upper bound remains 42.
 Together these 72 cubes have 20,016 pairs of a cube and an additional property, giving
 19,740 distinct sets of 35 properties.
 
+## Additional coordinates
+
+The original scope is the [initial scoring list](../../data/bounds-history/properties.yaml)
+together with the [39 retired coordinates](../../data/bounds-history/retired.txt).
+Implications may pass through any property.
+
+A separate [supplement](../property-expansion/cube-exclusions.json) tests
+$K$-analyticity and the [81 additions](../property-expansion/properties.txt).
+It rules out 75 of these 82 properties as extra coordinates for **each**
+of the 72 cubes, giving 5,400 exclusions. These exclusions use only
+unconditional implications. The [replay](../../tests/test_maximal_cubes.py)
+checks the listed clauses for every forbidden sign pattern.
+
+The same seven properties remain undecided by the supplement for each cube.
+They are the almost P-space property, countability of all compact subsets,
+containing a Cantor set, countable type, pointwise countable type,
+quasiregularity and the small diagonal property. A missing exclusion
+does not establish that the enlarged cube is full.
+
 ## The argument
 
 A set of properties is full if every assignment on it has a ZFC witness. Each cube has 34 of the
@@ -130,4 +149,6 @@ uv run pytest -n 0 tests/test_torsion_faces.py   # the cubes are full
 
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver. The weight extension was written by Codex (OpenAI's GPT-6)
-working under the direction of Evgenii Pavlov.
+working under the direction of Evgenii Pavlov. The additional coordinates were
+checked and described by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.

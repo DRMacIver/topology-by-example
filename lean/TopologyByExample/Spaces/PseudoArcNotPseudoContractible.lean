@@ -34,6 +34,7 @@ the proof adapts the obstruction of Illanes, *Pseudo-homotopies of the pseudo-ar
   twice their width at each fold, which the choice of chart allows.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
+The fold and its estimates were generalized by Codex under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -158,7 +159,7 @@ private theorem avoid {L K : Set Space} (hL : IsClosed L) (x : L)
   · rintro _ hy ⟨z, hz, rfl⟩
     exact disjoint_left.mp hI hy hz
 
-private theorem opposite_pieces {L R : Set Space} (hL : IsClosed L) (hR : IsClosed R)
+private theorem opposite_pieces {p q : Space} {L R : Set Space} (hL : IsClosed L) (hR : IsClosed R)
     (hp : p ∈ L) (hq : q ∈ R) (hpr : p ∉ R) (hql : q ∉ L) :
     ∃ A B : Set Space, IsClosed A ∧ IsClosed B ∧ p ∈ A ∧ q ∈ B ∧ A ⊆ L ∧ B ⊆ R ∧
       frontier A ⊆ frontier L ∧ frontier B ⊆ frontier R ∧ Disjoint A B := by
@@ -182,7 +183,7 @@ private theorem opposite_pieces {L R : Set Space} (hL : IsClosed L) (hR : IsClos
 
 /-- The outer arms of the fold are increasing, the middle arm decreasing.
 The formulas meet along the two specified levels. -/
-theorem fold (u : Space → ℝ) (hu : Continuous u) (hp : u p = 0) (hq : u q = 1)
+theorem fold {p q : Space} (u : Space → ℝ) (hu : Continuous u) (hp : u p = 0) (hq : u q = 1)
     (a : ℝ) (ha : 0 < a) (ha' : a < 1 - a) :
     ∃ v : Space → ℝ, Continuous v ∧ v p = 0 ∧ v q = 3 - 4 * a ∧
       ∀ x, (v x = u x ∧ u x ≤ 1 - a) ∨ v x = 2 - 2 * a - u x ∨
@@ -193,7 +194,7 @@ theorem fold (u : Space → ℝ) (hu : Continuous u) (hp : u p = 0) (hq : u q = 
   have hl : IsClosed L := isClosed_le hu continuous_const
   have hr : IsClosed R := isClosed_le continuous_const hu
   obtain ⟨A, B, hA, hB, hpa, hqb, hal, hbr, hfa, hfb, hab⟩ :=
-    opposite_pieces hl hr (by change u p ≤ 1 - a; linarith)
+    opposite_pieces (p := p) (q := q) hl hr (by change u p ≤ 1 - a; linarith)
       (by change a ≤ u q; linarith) (by change ¬ a ≤ u p; linarith)
       (by change ¬ u q ≤ 1 - a; linarith)
   let w := B.piecewise (fun x => 2 - 4 * a + u x) (fun x => 2 - 2 * a - u x)
@@ -316,7 +317,8 @@ theorem square (F : (Fin 2 → Space) → Fin 2 → ℝ) (hF : Continuous F) (hn
   rw [Real.norm_eq_abs, abs_lt]
   constructor <;> linarith [(abs_lt.mp (hclose i y hy')).1, (abs_lt.mp (hclose i z hz')).2]
 
-private def Arm (a t z : ℝ) : Prop :=
+/-- The three possible branches of the fold at chart value `t`. -/
+def Arm (a t z : ℝ) : Prop :=
   (z = t ∧ t ≤ 1 - a) ∨ z = 2 - 2 * a - t ∨ (z = 2 - 4 * a + t ∧ a ≤ t)
 
 private theorem first_arm {a t z : ℝ} (ha : 0 < a) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -343,7 +345,8 @@ private theorem second_arm {a t z : ℝ} (ha : 0 < a) (ht : t ∈ Icc (0 : ℝ) 
     first | rw [abs_of_nonneg he] | rw [abs_of_nonpos he]
     constructor <;> linarith
 
-private theorem diamond {a : ℝ} {u v : Space → ℝ} (ha : 0 < a)
+/-- On the boundary diamond, the two chart values differ by at most four end widths. -/
+theorem diamond {a : ℝ} {u v : Space → ℝ} (ha : 0 < a)
     (hu : ∀ x, u x ∈ Icc (0 : ℝ) 1) (hv : ∀ x, Arm a (u x) (v x)) (x y : Space)
     (h : |v x - (1 - a)| + |v y - (2 - 3 * a)| = 1 - 2 * a) :
     |u x - u y| ≤ 4 * a := by
@@ -354,7 +357,8 @@ private theorem diamond {a : ℝ} {u v : Space → ℝ} (ha : 0 < a)
   rw [abs_le]
   constructor <;> linarith
 
-private theorem center {a : ℝ} {u v : Space → ℝ} (ha : a < 1 - a)
+/-- The centre of the diamond forces the two chart values to be the two turning levels. -/
+theorem center {a : ℝ} {u v : Space → ℝ} (ha : a < 1 - a)
     (hv : ∀ x, Arm a (u x) (v x)) {x y : Space} (hx : v x = 1 - a)
     (hy : v y = 2 - 3 * a) : u x = 1 - a ∧ u y = a := by
   constructor

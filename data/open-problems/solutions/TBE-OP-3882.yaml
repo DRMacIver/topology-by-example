@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3882
+resolution: disproved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.prueferFunction3882
+points: 60
+notes: >-
+  The Prüfer half-plane X with all boundary lines is Tychonoff, has
+  cardinality continuum and has a Gδ diagonal. All finite coincidence
+  diagonals are therefore Gδ, so off-diagonal sets concentrated on them
+  are countable. Yet each continuous real function separates slopes 0
+  and 1 at only countably many centres, by crossing of rays from nearby
+  centres. Assigning distinct centres to basic open sets of Cp(X) and
+  imposing injectivity on the associated finite sets gives a
+  point-countable π-base. This disproves necessity for general
+  Tychonoff domains. The finite injectivity criterion also gives a
+  characterisation for arbitrary infinite Tychonoff domains.

@@ -1,8 +1,8 @@
 ---
 name: Regular strongly Choquet Menger spaces are Alster
-kind: general
-concerns:
-  properties: [regular, strongly-choquet, menger]
+kind: implication
+hypotheses: [regular, strongly-choquet, menger]
+conclusion: alster
 status: lean
 lean: TopologyByExample.StronglyChoquetSpace.alster_of_menger
 ---

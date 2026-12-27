@@ -1,6 +1,6 @@
 """The finite sum counters count outputs, even when summands are only partly known."""
 
-from itertools import combinations
+from itertools import combinations, product
 from random import Random
 from shutil import which
 from types import SimpleNamespace
@@ -82,6 +82,18 @@ def test_backbone_requires_all_completions():
     assert row == {"a": True}
     with pytest.raises(ValueError, match="inconsistent sum input"):
         list(sums.forced_rows(th, [dict(a=True, b=False)]))
+
+
+def test_backbone_cache_preserves_partial_rows_and_first_occurrence():
+    props = ("a", "b", "c", "hidden")
+    th = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    rows = [{p: v for p, v in zip(props, signs, strict=True) if v is not None}
+            for signs in product((None, False, True), repeat=len(props))]
+    reordered = [dict(reversed(row.items())) for row in reversed(rows)]
+    result = list(sums.forced_rows(th, rows + reordered))
+    assert result == rows
+    result[-1].clear()
+    assert list(sums.forced_rows(th, reordered)) == list(reversed(rows))
 
 
 def test_marker_guard_and_prior_projection(monkeypatch):

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1546
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactAction.op1546
+notes: >-
+  A discrete group acts by orthogonal operators on a weak Hilbert ball. A
+  compact equivariant factor encodes continuous functions on a common
+  segment by limits of translates. A weak-star continuous representation on
+  an Asplund space gives that segment a norm-separable image. A continuous
+  staircase chosen for this image then forces two separated points to
+  coincide. This excludes even Asplund representations, hence in particular
+  reflexive ones.

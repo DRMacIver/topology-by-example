@@ -802,6 +802,19 @@ pub fn generate_space_candidates(
                 _ => false,
             };
             if can_match && !q.is_bare() {
+                // Prefer endpoints for which every requested embedding is recorded.
+                // Each requirement may have its own map. This ordering must never
+                // combine the qualifiers of two maps into a single embedding.
+                let companions: Vec<_> = rel_hints
+                    .iter()
+                    .filter_map(|h| match (hint, h) {
+                        (RelHint::EmbedsIn(..), RelHint::EmbedsIn(o, r))
+                        | (RelHint::Contains(..), RelHint::Contains(o, r))
+                            if o == other && r != q && !r.is_bare() => Some(*r),
+                        _ => None,
+                    })
+                    .collect();
+                let mut deferred = Vec::new();
                 for cr in &kb.kb.concrete_relations {
                     let Some((s, t)) = cr.embedding_endpoints(kb, &env.axioms) else {
                         continue;
@@ -829,8 +842,22 @@ pub fn generate_space_candidates(
                     }
                     if bits_match(&kb.space_pos_bits[si], &kb.space_neg_bits[si], &req_pos, &req_neg, false)
                     {
-                        push_cand(&mut candidates, &mut seen, SpaceExpr::Named { id: id.clone() });
+                        let candidate = SpaceExpr::Named { id: id.clone() };
+                        if companions.iter().all(|&r| {
+                            qualified.entails(r)
+                                || kb.kb.concrete_relations.iter().any(|map| {
+                                    map.embedding_endpoints(kb, &env.axioms) == Some((s, t))
+                                        && map.embed_quals.entails(r)
+                                })
+                        }) {
+                            push_cand(&mut candidates, &mut seen, candidate);
+                        } else {
+                            deferred.push(candidate);
+                        }
                     }
+                }
+                for candidate in deferred {
+                    push_cand(&mut candidates, &mut seen, candidate);
                 }
             }
         }

@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 /// Schema version for compiled KB snapshots.
-pub const KB_VERSION: u32 = 1;
+pub const KB_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct PropForms {
@@ -353,6 +353,7 @@ pub struct CardinalRuleDef {
     #[serde(default)]
     pub lean_modules: Vec<String>,
     #[serde(default)]
+    /// Signed property ids. A leading tilde requires a proof of the negation.
     pub guards: Vec<String>,
     /// Additional weak inequalities `(a, b)` meaning `a <= b` required to fire this rule.
     #[serde(default)]
@@ -365,11 +366,20 @@ pub struct CardinalRuleDef {
 pub enum CardTermSpec {
     ResultFunc { func: String },
     ArgFunc { arg: usize, func: String },
+    /// Another registered construction on the same ordered tuple of spaces.
+    /// Only use an existing term, to keep the set of expressions finite.
+    ParallelFunc { operator: String, func: String },
     Exp,
     Const { id: String },
     Max {
         left: Box<CardTermSpec>,
         right: Box<CardTermSpec>,
+    },
+    /// Bounds for products can use the cardinal function of one factor
+    /// raised to a cardinal function of the other.
+    Pow {
+        base: Box<CardTermSpec>,
+        exp: Box<CardTermSpec>,
     },
 }
 
@@ -387,6 +397,9 @@ pub struct ConstructionCardinalLaw {
     pub guards: Vec<(String, String, bool)>,
     #[serde(default)]
     pub exp_gt_zero: bool,
+    /// The two arguments of this binary construction must be identical.
+    #[serde(default)]
+    pub same_args: bool,
     pub desc: String,
     #[serde(default)]
     pub lean_lines: Vec<String>,
@@ -630,6 +643,15 @@ pub struct ProblemLinkDef {
     pub proof: String,
 }
 
+/// A property agrees on the product and disjoint sum of two nonempty spaces.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProductSumComparison {
+    pub id: String,
+    pub property: String,
+    pub lean: String,
+    pub lean_modules: Vec<String>,
+}
+
 /// The complete compiled Knowledge Base.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KnowledgeBase {
@@ -654,6 +676,8 @@ pub struct KnowledgeBase {
     pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
     #[serde(default)]
     pub operator_relations: Vec<OperatorRelationDef>,
+    #[serde(default)]
+    pub product_sum_comparisons: Vec<ProductSumComparison>,
     #[serde(default)]
     pub universal_relations: Vec<UniversalRelationLaw>,
     pub relational_transfers: Vec<RelationalPropTransfer>,
@@ -828,12 +852,16 @@ pub struct CompiledCardinalBridge {
     pub op: crate::ast::CmpOp,
 }
 
+/// Preserve negative guards all the way to the proof of the bound.
+pub(crate) fn property_guard(g: &str) -> (&str, bool) {
+    g.strip_prefix('~').map_or((g, true), |name| (name, false))
+}
+
 /// Pre-compiled cardinal rule for zero-allocation evaluation in `CardinalGraph::propagate_space_rules_bits`.
 #[derive(Clone)]
 pub struct CompiledCardinalRule {
     pub valid: bool,
-    pub needs_t1: bool,
-    pub guard_pis: Vec<usize>,
+    pub guard_pis: Vec<(usize, bool)>,
     pub needs: Vec<(crate::cardinal::CardSym, crate::cardinal::CardSym)>,
     pub left: crate::cardinal::CardSym,
     pub right: crate::cardinal::CardSym,
@@ -978,6 +1006,15 @@ pub(crate) fn norm_key(s: &str) -> String {
         .replace('_', "-")
 }
 
+// The Δ property of decreasing sequences differs from the Gerlits–Nagy δ property.
+fn property_key(s: &str) -> String {
+    if s.contains('Δ') {
+        norm_key(&s.replace('Δ', "capital-delta"))
+    } else {
+        norm_key(s)
+    }
+}
+
 impl KbIndex {
     /// These structural maps may appear only after endpoint properties have propagated.
     pub(crate) fn has_guarded_maps(&self, op: &str) -> bool {
@@ -997,10 +1034,10 @@ impl KbIndex {
         let mut prop_aliases: HashMap<String, (String, bool)> = HashMap::new();
         for (i, p) in kb.properties.iter().enumerate() {
             prop_idx.insert(p.id.clone(), i);
-            prop_aliases.insert(norm_key(&p.id), (p.id.clone(), true));
-            prop_aliases.insert(norm_key(&p.name), (p.id.clone(), true));
+            prop_aliases.insert(property_key(&p.id), (p.id.clone(), true));
+            prop_aliases.insert(property_key(&p.name), (p.id.clone(), true));
             for a in &p.aliases {
-                prop_aliases.entry(norm_key(a)).or_insert((p.id.clone(), true));
+                prop_aliases.entry(property_key(a)).or_insert((p.id.clone(), true));
             }
         }
         // Standard convenient negative/math aliases.
@@ -1020,7 +1057,7 @@ impl KbIndex {
             ("empty", "empty-space-property", true),
         ] {
             if prop_idx.contains_key(target) {
-                prop_aliases.insert(norm_key(alias), (target.to_string(), pos));
+                prop_aliases.insert(property_key(alias), (target.to_string(), pos));
             }
         }
 
@@ -1209,7 +1246,7 @@ impl KbIndex {
         }
         for r in &kb.cardinal_rules {
             for g in &r.guards {
-                if let Some(&pi) = prop_idx.get(g) {
+                if let Some(&pi) = prop_idx.get(property_guard(g).0) {
                     trigger_set.insert(pi);
                 }
             }
@@ -1843,8 +1880,8 @@ impl KbIndex {
 
         let zfc_cardinal_graph = crate::cardinal::CardinalGraph::new_zfc();
         let compile_sym = |sym: &str| -> crate::cardinal::CardSym {
-            if let Some(fi) = crate::cardinal::card_func_id(sym) {
-                crate::cardinal::CardSym::Func(fi)
+            if let Some(func) = crate::cardinal::function_symbol(sym) {
+                func
             } else if let Some(cid) = zfc_cardinal_graph.lookup_const(sym) {
                 crate::cardinal::CardSym::Const(cid)
             } else {
@@ -1890,8 +1927,9 @@ impl KbIndex {
                 let mut valid = true;
                 let mut guard_pis = Vec::with_capacity(r.guards.len());
                 for g in &r.guards {
-                    if let Some(&pi) = prop_idx.get(g) {
-                        guard_pis.push(pi);
+                    let (prop, positive) = property_guard(g);
+                    if let Some(&pi) = prop_idx.get(prop) {
+                        guard_pis.push((pi, positive));
                     } else {
                         valid = false;
                         break;
@@ -1904,7 +1942,6 @@ impl KbIndex {
                     .collect();
                 CompiledCardinalRule {
                     valid,
-                    needs_t1: r.left == "pseudocharacter" || r.right == "pseudocharacter",
                     guard_pis,
                     needs,
                     left: compile_sym(&r.left),
@@ -2108,7 +2145,7 @@ impl KbIndex {
     }
 
     pub fn resolve_property(&self, raw: &str) -> Option<(String, bool)> {
-        self.prop_aliases.get(&norm_key(raw)).cloned()
+        self.prop_aliases.get(&property_key(raw)).cloned()
     }
 
     pub fn resolve_condition(&self, raw: &str) -> Option<String> {
@@ -2148,12 +2185,42 @@ impl KbIndex {
             "piw" | "pi-w" | "πw" | "piweight" | "pi-weight" => Some("piWeight"),
             "nw" | "network-weight" | "networkweight" => Some("networkWeight"),
             "pichi" | "pi-chi" | "πχ" | "picharacter" | "pi-character" => Some("piCharacter"),
+            "iw" | "i-weight" | "iweight" => Some("iWeight"),
+            "delta" | "δ" | "diagonal-degree" | "diagonaldegree" => Some("diagonalDegree"),
+            "rdelta" | "rδ" | "regular-diagonal-degree" | "regulardiagonaldegree" => {
+                Some("regularDiagonalDegree")
+            }
+            "ldelta" | "lδ" | "gdelta-lindelof-degree" | "gdeltalindelofdegree" => {
+                Some("gdeltaLindelofDegree")
+            }
             "psi" | "ψ" | "pseudocharacter" => Some("pseudocharacter"),
+            "psic" | "psi-c" | "ψc" | "ψ-c" | "closed-pseudocharacter" | "closedpseudocharacter" => {
+                Some("closedPseudocharacter")
+            }
+            "ahl" | "almost-hereditary-lindelof" | "almosthereditarylindelof" => {
+                Some("almostHereditaryLindelof")
+            }
             "t" | "tightness" => Some("tightness"),
             "s" | "spread" => Some("spread"),
             "e" | "extent" => Some("extent"),
             "hd" | "hereditary-density" | "hereditarydensity" => Some("hereditaryDensity"),
             "hl" | "hereditary-lindelof" | "hereditarylindelof" => Some("hereditaryLindelof"),
+            "covk" | "cov-k" | "compact-covering-number" | "compactcoveringnumber" => {
+                Some("compactCoveringNumber")
+            }
+            "cofk" | "cof-k" | "compact-cofinality" | "compactcofinality" => Some("compactCofinality"),
+            "ωl" | "omegal" | "omega-l" | "omega-lindelof-degree" | "omegalindelofdegree" => {
+                Some("omegaLindelofDegree")
+            }
+            "kl" | "k-lindelof-degree" | "klindelofdegree" => Some("kLindelofDegree"),
+            "knw" | "k-network-weight" | "knetworkweight" => Some("kNetworkWeight"),
+            "o" | "open-set-count" | "opensetcount" => Some("openSetCount"),
+            "ro" | "regular-open-count" | "regularopencount" => Some("regularOpenCount"),
+            "we" | "weak-extent" | "weakextent" => Some("weakExtent"),
+            "stl" | "star-lindelof-degree" | "starlindelofdegree" => Some("starLindelofDegree"),
+            "clop" | "clopen-count" | "clopencount" => Some("clopenCount"),
+            "wl" | "weak-lindelof-degree" | "weaklindelofdegree" => Some("weakLindelofDegree"),
+            "al" | "almost-lindelof-degree" | "almostlindelofdegree" => Some("almostLindelofDegree"),
             _ => None,
         }
     }

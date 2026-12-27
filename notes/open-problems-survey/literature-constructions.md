@@ -7,7 +7,9 @@ is a countable power of a countably infinite group. Counting the remaining facto
 continuum, settling 3268 in ZFC. Its regular representation gives a subgroup of a full symmetric
 group, where the Markov and Zariski topologies agree. The subgroup retains its unconditionally
 closed nonalgebraic subset, settling 2012 negatively. The same cardinal calculation gives an
-example of size ℵ₁ under CH. Problem 2395 asks for one in ZFC.
+example of size ℵ₁ under CH. For 2395 the [ordered grid](../deferred-proofs/markov.md)
+uses ω₁ columns and countably many rows. Tests of bounded initial segments suffice because
+every countable subset of ω₁ is bounded. This gives a group of size ℵ₁ in ZFC.
 
 ## A countable Hausdorff space without a T₁-complement
 
@@ -49,12 +51,17 @@ a uniform lower bound of this kind [passes to the limit](../../content/theorems/
 if, at arbitrarily late stages, every continuous map to the triod composed
 with the stage projection satisfies the bound.
 
-To settle 3324 one still needs bonding maps, the arc description of nondegenerate proper
-subcontinua, and a proof that arbitrarily fine triod approximations would induce a forbidden
-cover after expansion. Once 3324 is proved, 2035 follows because a continuum whose proper
-nondegenerate subcontinua are arcs is atriodic. A separate implication specializes 2048 at n = 3
-by identifying the planar and coordinate models of each od. The full hierarchy in 2048 needs
-all n ≥ 2. [Atriodicity](../../lean/TopologyByExample/OpenProblems/Resolved/Opit1GeneralContinuaAlgCpPart02.lean) · [Planar models](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer055.lean)
+The [stationary construction](../deferred-proofs/ods.md) now proves 3324,
+2035 and the full hierarchy 2048. Each proper nondegenerate subcontinuum
+projects injectively to a single arm from some stage onwards. A parity
+argument contracts combinatorial covers through every subdivision for
+all n ≥ 2, without finite enumeration. Pushing open covers down through
+the projections gives a fixed obstruction for maps to the smaller star.
+The [three applications](../../lean/TopologyByExample/OpenProblems/Resolved/OdHierarchy.lean)
+use the proper-triod and planar-model lemmas below. The equivalence with
+3324 also settles 4227.
+
+[Atriodicity](../../lean/TopologyByExample/OpenProblems/Resolved/Opit1GeneralContinuaAlgCpPart02.lean) · [Planar models](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer055.lean)
 
 ## Countable dense homogeneity
 

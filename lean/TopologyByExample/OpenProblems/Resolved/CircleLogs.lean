@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.OpenProblems.Resolved.CrookedCover
+public import TopologyByExample.Theorems.CrookedCover
 import Mathlib.Analysis.Complex.Tietze
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Convex.PartitionOfUnity

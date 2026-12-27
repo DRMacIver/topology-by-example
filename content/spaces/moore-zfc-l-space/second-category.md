@@ -1,5 +1,7 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: true
+status: lean
+lean: TopologyByExample.CountableDeletion.Moore.second_category
 ---
-Whether this space satisfies [Second category](../../properties/second-category.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+No nowhere dense set contains the [isolated least ordinal](has-isolated-point.md).
+A countable union of nowhere dense sets therefore misses it. $\blacksquare$

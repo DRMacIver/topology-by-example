@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2947
+resolution: equivalent
+equivalent_to: TBE-OP-0098
+points: 60
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op2947_iff_op0098
+notes: >-
+  An additional bipartite matrix records the terms of sequences converging to
+  a point that lie outside a neighbourhood. Under collectionwise Hausdorff
+  reflection its simultaneous cutoffs give countable character when the space
+  is countably tight and all small subspaces are metrizable. The strong
+  development argument then gives a metric. Conversely, a failure of the
+  separation principle already transfers to a Moore graph space, which is
+  regular and countably tight. The equivalence is in ZFC and leaves positive
+  consistency open.
