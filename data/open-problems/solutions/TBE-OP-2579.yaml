@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2579
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinearProducts.op2579
+notes: >-
+  Kunen's locally compact, linearly Lindelöf space that is not Lindelöf is a p-space, since
+  it is open in its Čech–Stone compactification. Its product with a one-point space is a
+  product of two linearly Lindelöf p-spaces that is not Lindelöf. This settles the question
+  as worded here. It does not decide whether the product of two linearly Lindelöf p-spaces
+  is linearly Lindelöf.
+points: 60

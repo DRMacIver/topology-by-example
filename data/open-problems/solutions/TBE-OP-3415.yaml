@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3415
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoArcs.op3415
+notes: >-
+  The Čech–Stone remainder of the half-line is a connected compact F-space, so its dense
+  cozero sets are C*-embedded. It maps continuously onto the unit interval. This map does
+  not lift to the disjoint union of the two halves of the interval, which maps onto the
+  interval by an irreducible perfect map. This settles the question as worded here, where
+  the map to be lifted is an arbitrary continuous map. The version in which that map is also
+  required to be irreducible and perfect is not addressed.
+points: 60

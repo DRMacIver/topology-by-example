@@ -1,15 +1,31 @@
 problem_id: TBE-OP-2549
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.manifold
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required condition 𝔠 > ℵ₁. This proves consistency of the negation.
-  It remains to establish consistency of the full conjunction, including this cardinal
-  requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.manifold
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required condition 𝔠 > ℵ₁. This proves consistency of the negation.
+      It remains to establish consistency of the full conjunction, including this cardinal
+      requirement.
+  - resolution: disproved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CollaredPruefer.op2549
+    notes: >-
+      Glue a closed lower half plane to the open upper half plane along the Prüfer line at each
+      point of a set of ℵ₁ reals. If ℵ₁ < 𝔠, this classical surface is connected and has weight
+      less than 𝔠. It is not metrizable, since the closure of the upper half plane is separable
+      with an uncountable closed discrete subset, and it contains no copy of ω₁, since a map of
+      ω₁ to the plane is constant on a tail. This refutes the question as worded here. The
+      version for countably compact or otherwise restricted manifolds is not addressed.
+    points: 30
