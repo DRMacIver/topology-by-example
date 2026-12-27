@@ -25565,7 +25565,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 21, p. 577",
       "axioms_or_forcing_note": "Consistency question; topological counterpart of Question 20 on non-primariness of C(omega*).",
-      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Saharon Shelah, More on tie-points and homeomorphism in N*, Fund. Math. 203 (2009), no. 3, 191-210, DOI 10.4064/fm203-3-1, arXiv:0711.3038, Theorem 1.2 (proved as Theorem 3.1, Section 3); full text audited; not yet formalised here.",
+      "status_notes": "CH rules out this split. In the formalised argument, the closure of each wing is homeomorphic to the full remainder. The existence direction remains to be formalised. Alan Dow and Saharon Shelah, More on tie-points and homeomorphism in N*, Fund. Math. 203 (2009), no. 3, 191–210, DOI 10.4064/fm203-3-1, arXiv:0711.3038, Theorem 1.2 (proved as Theorem 3.1, Section 3), give a model with such a split.",
       "rank": 785,
       "id": "TBE-OP-0785"
     },
