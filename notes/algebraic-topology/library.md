@@ -23,7 +23,7 @@ Here are the distinctions that matter when looking for a theorem.
   [finitely generated](../../content/properties/finitely-generated-fundamental-group.md)
   and [torsion-free](../../content/properties/torsion-free-fundamental-group.md), apply at
   **all** basepoints, even without path connectedness.
-* An [H-space](../../content/properties/h-space.md) has a chosen point $e$ and multiplication
+* An [H-space](../../content/properties/h-space.md) has a chosen point $e$ and continuous multiplication
   with $ee=e$. Both unit homotopies fix $e$. Neither associativity
   nor inverses enter the definition. [Path connectedness makes the
   fundamental groups abelian](../../content/theorems/path-connected-h-space-implies-abelian-fundamental-group.md).
@@ -57,7 +57,7 @@ definitions. For each $x$, compare the following conditions.
 In particular Mathlib's `LocallyContractibleSpace` is the second
 entry in the middle column, called $LC$ here. For behaviour under
 [products](../../lean/TopologyByExample/Theorems/LocalHomotopyProduct.lean), [sums](../../lean/TopologyByExample/Theorems/LocalHomotopySum.lean) and
-[quotients](../../lean/TopologyByExample/Theorems/QuotientLocalHomotopy.lean) check the particular row.
+[Kolmogorov quotients](../../lean/TopologyByExample/Theorems/QuotientLocalHomotopy.lean) check the particular row.
 For examples separating the conditions use the
 [local homotopy study](../../content/slices/local-homotopy.md).
 
@@ -108,7 +108,8 @@ before choosing generators.
    with specified inclusions. The [many-set version](../../lean/TopologyByExample/Theorems/VanKampen/Free.lean)
    has an additional compatibility requirement on paths.
 3. [Attaching a cell of dimension at least three](../../lean/TopologyByExample/Theorems/CellFundamentalGroup.lean)
-   preserves the fundamental group on the old space. Puncture the
+   to a nonempty path connected subspace preserves its fundamental
+   group when the total space is Hausdorff. Puncture the
    cell at its centre, apply the open-cover calculation and retract
    the puncture. The dimension threshold is where the boundary sphere
    is simply connected.
@@ -130,9 +131,14 @@ uses a different feature of a covering. Two distinct points of a
 fibre would have disjoint open neighbourhoods, impossible in a
 preconnected extremally disconnected cover.
 
-A global covering can be far too much to ask. A finite list of
-relations can be studied on [compact supports](../../lean/TopologyByExample/Theorems/FundamentalGroupSupports.lean)
-using [partial lifts](../../lean/TopologyByExample/Theorems/FundamentalGroupLifts.lean). Alternatively
+A global covering can be far too much to ask. Finite multiplication
+tables of loops have [compact supports](../../lean/TopologyByExample/Theorems/FundamentalGroupSupports.lean).
+Suppose paths with the same endpoints in sufficiently small
+neighbourhoods are homotopic in the space relative to their
+endpoints, and open covers have finite open refinements of
+multiplicity at most two over every compact support. Then these
+tables admit [partial lifts](../../lean/TopologyByExample/Theorems/FundamentalGroupLifts.lean) to a free group.
+Alternatively
 [mark a singular simplex by a path](../../lean/TopologyByExample/Theorems/MarkedSingularChains.lean) from
 a chosen basepoint to its initial vertex, up to endpoint homotopy.
 In the aspherical case this gives the chain resolution needed for
@@ -153,8 +159,8 @@ chain operations. There are three common uses of this presentation.
   $H_0$. Finite generation over a nonzero commutative ring therefore
   bounds the number of path components. The [degree-zero arguments](../../lean/TopologyByExample/Theorems/DegreeZeroHomology.lean)
   turn this into bounds on families of disjoint open sets in
-  extremally disconnected spaces and on ranges of real functions in
-  locally countable spaces. In degree one
+  extremally disconnected spaces and on ranges of continuous
+  real-valued functions in locally countable spaces. In degree one
   [Hurewicz](../../content/theorems/degree-one-hurewicz.md) identifies integral homology
   with the abelianisation of the fundamental group for a path
   connected space. The [chain proof](../../lean/TopologyByExample/Theorems/SingularHomologyHurewicz.lean)
@@ -175,7 +181,8 @@ chain operations. There are three common uses of this presentation.
   to follow a particular map, [comparison](../../lean/TopologyByExample/Theorems/MayerVietorisComparison.lean)
   to test injectivity and surjectivity separately, and
   [splitting](../../lean/TopologyByExample/Theorems/MayerVietorisSplitting.lean) for a direct sum. In degree
-  one the correction at $H_0$ matters even for a contractible overlap.
+  one check injectivity of the map from $H_0(U\cap V)$ to
+  $H_0(U)\oplus H_0(V)$. This holds for a contractible overlap.
 
 For coefficient changes distinguish [integral acyclicity and general
 coefficients](../../lean/TopologyByExample/Theorems/AcyclicCoefficients.lean), [localisation at the positive
@@ -184,9 +191,10 @@ In the last calculation a class one degree lower can contribute
 torsion. Rational ranks alone cannot distinguish the two torsion
 questions about $\pi_1$ and integral homology.
 
-There are dedicated product calculations. The
-[unit circle](../../lean/TopologyByExample/Theorems/SingularHomologyMayerVietoris.lean) and
-[higher spheres](../../lean/TopologyByExample/Theorems/SparseTwin033.lean) give Künneth splittings.
+For products with the [unit circle](../../lean/TopologyByExample/Theorems/SingularHomologyMayerVietoris.lean) the Künneth splitting
+in positive degrees allows an arbitrary second factor. For
+[higher spheres](../../lean/TopologyByExample/Theorems/SparseTwin033.lean) the splitting in every degree assumes
+a nonempty path connected second factor.
 For [projection away from an acyclic factor](../../lean/TopologyByExample/Theorems/AcyclicFactor.lean),
 the section at a point is inverse on homology. The proof uses
 [natural fillings](../../lean/TopologyByExample/Theorems/AcyclicModels.lean). For infinite powers do not
@@ -207,7 +215,7 @@ the current files, including sections which used to be separate imports.
   illustrate two kinds of reduction. Removing a beat point gives a
   deformation retraction. Passing from the order complex to the
   finite space computes [homotopy groups](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart04.lean)
-  and [homology](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart02.lean). One cannot infer
+  and [homology](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart03.lean). One cannot infer
   homotopy equivalence from the group comparison.
 * The [fundamental groupoid of a preorder](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart05.lean)
   and the [two presentation constructions](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart04.lean)
@@ -216,7 +224,7 @@ the current files, including sections which used to be separate imports.
   rigidity for a minimal finite space and covering constructions via
   transition functions.
 * The [Euler and trace calculations](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart02.lean)
-  use chains in the order, and give a fixed-point theorem for
+  use chains in the order, and give a [fixed-point theorem](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart03.lean) for
   rationally acyclic finite orders. For particular orders use the
   [fundamental group](../../lean/TopologyByExample/Slices/FiniteT0/Pi1CertificatesPart01.lean) and
   [homology](../../lean/TopologyByExample/Slices/FiniteT0/HomologyCertificatesPart01.lean) certificates.
@@ -258,8 +266,10 @@ the full cohomology ring.
   have rank one, [the traces are powers of one scalar](../../lean/TopologyByExample/Theorems/CupPowerTrace.lean).
   The [comparison lemma](../../content/theorems/cup-power-comparison.md) transports the test
   even when the spaces have different fundamental groups.
-* In characteristic two there is a [cup-one square from degree three
-  to degree five](../../lean/TopologyByExample/Spaces/CWPowerCup.lean). [Detection](../../lean/TopologyByExample/Theorems/CupOneDetection.lean) uses
+* Over $\mathbb F_2$ there is a [cup-one square from degree three
+  to degree five](../../lean/TopologyByExample/Spaces/CWPowerCup.lean). [Detection](../../lean/TopologyByExample/Theorems/CupOneDetection.lean) transfers
+  the property of detecting every nonzero degree-three class
+  from target to source. This uses
   injectivity on third homology and surjectivity on fifth homology
   modulo two. The input maps need only have the required behaviour
   in the relevant degrees.
@@ -271,7 +281,8 @@ the full cohomology ring.
   uses prime coefficients. On a [compact connected CW-complex](../../content/theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md)
   noncontractibility already suffices for the Euler conclusion.
 
-For manifolds, [top homology modulo two](../../content/theorems/compact-manifold-mod-two-top-homology.md)
+For nonempty compact Hausdorff manifolds without boundary,
+[top homology modulo two](../../content/theorems/compact-manifold-mod-two-top-homology.md)
 in dimensions at least two avoids a choice of orientation.
 [Puncturing a chart](../../lean/TopologyByExample/Theorems/ManifoldCellHomology.lean) compares the global
 top group with a local line. For connected Hausdorff $d$-manifolds
@@ -328,8 +339,8 @@ because compactness has to be proved or assumed separately.
   (0078 and 0079) includes [constrained homotopies](../../lean/Farhangi/Katznelson/Deform.lean)
   and [based circle maps](../../lean/Farhangi/Katznelson/Pinch.lean).
   The [nonexpansive fixed-point theorem](../../lean/TopologyByExample/OpenProblems/Resolved/ExternalOAI.lean) (0074)
-  belongs to Banach space theory. Its metric contractions should
-  not be counted as homotopies on the strength of the word alone.
+  belongs to Banach space theory. A nonexpansive map need only
+  satisfy a Lipschitz bound of one. No deformation is required.
   The [Vaught port](../../lean/Vaught/README.md) concerns logic.
   The separate [textbooks](../../lean/Textbooks/) are a source of
   leads subject to the [bridge policy](../../docs/textbook-imports.md).
