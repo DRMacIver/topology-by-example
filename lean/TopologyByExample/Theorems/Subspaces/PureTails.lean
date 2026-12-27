@@ -12,13 +12,14 @@ public import Mathlib.Order.Filter.Ultrafilter.Defs
 import Mathlib.Order.Zorn
 
 /-!
-# Failure of normality for subspaces of pure tails
+# Failure of normality in the presence of pure tails
 
 A pure tail in a countable product of one-point compactifications of
 discrete spaces starts with a finite string of points at infinity. All
 subsequent coordinates are ordinary labels. Sufficiently many choices
 of finite initial strings at height zero, together with compatible tails
-at arbitrarily large heights, preclude normality.
+at arbitrarily large heights, preclude normality in any subspace
+omitting the constant point at infinity.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -34,10 +35,6 @@ variable {X : ℕ → Type*}
 /-- The point of height `j` obtained by leaving the first `j` coordinates blank. -/
 def point (j : ℕ) (p : ∀ i, X i) : ∀ i, OnePoint (X i) :=
   fun i ↦ if i < j then OnePoint.infty else (p i : OnePoint (X i))
-
-/-- Every member has a finite initial sequence of blanks followed entirely by labels. -/
-def Pure (Y : Set (∀ i, OnePoint (X i))) : Prop :=
-  ∀ y ∈ Y, ∃ j p, y = point j p
 
 private theorem zero_apply (p : ∀ i, X i) (i : ℕ) :
     point 0 p i = (p i : OnePoint (X i)) :=
@@ -88,24 +85,24 @@ section Topological
 
 variable [∀ i, TopologicalSpace (X i)] [∀ i, DiscreteTopology (X i)]
 
-private theorem closed_paths (hp : Pure Y) {D : Set (∀ i, X i)}
+private theorem closed_paths (hp : (fun _ ↦ OnePoint.infty) ∉ Y) {D : Set (∀ i, X i)}
     (hi : ∀ i, InjOn (fun p ↦ p i) D) :
     IsClosed {y : Y | y.val ∈ point 0 '' D} := by
   apply isClosed_of_closure_subset
   intro x hx
-  obtain ⟨j, p, he⟩ := hp x x.property
-  let U := {y : Y | y.val j = (p j : OnePoint (X j))}
+  have hne : x.val ≠ fun _ ↦ OnePoint.infty := fun h ↦ hp (h ▸ x.property)
+  obtain ⟨j, hj⟩ := not_forall.mp (fun h ↦ hne (funext h))
+  obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp hj
+  let U := {y : Y | y.val j = (a : OnePoint (X j))}
   let A := {y : Y | y.val ∈ point 0 '' D}
   have hu : IsOpen U := by
-    have h : IsOpen ({(p j : OnePoint (X j))} : Set (OnePoint (X j))) := by
+    have h : IsOpen ({(a : OnePoint (X j))} : Set (OnePoint (X j))) := by
       rw [← image_singleton]
       exact OnePoint.isOpen_image_coe.mpr (isOpen_discrete _)
     have hcont : Continuous (fun y : Y ↦ y.val j) :=
       (continuous_apply j).comp continuous_subtypeVal
     exact h.preimage hcont
-  have hxu : x ∈ U := by
-    change x.val j = _
-    rw [he, point, ite_eq_right (lt_irrefl _)]
+  have hxu : x ∈ U := ha.symm
   have hsub : (U ∩ A).Subsingleton := by
     rintro y ⟨hy, q, hq, hqy⟩ w ⟨hw, r, hr, hrw⟩
     have hqr : point 0 q j = point 0 r j := by rw [hqy, hrw]; exact hy.trans hw.symm
@@ -118,7 +115,8 @@ private theorem closed_paths (hp : Pure Y) {D : Set (∀ i, X i)}
     exact ⟨y, hyv, hyu, hya⟩
   exact (hsub.finite.isClosed.closure_eq.subset hx').2
 
-private theorem separation [NormalSpace ↥Y] (hp : Pure Y) {D : Set (∀ i, X i)}
+private theorem separation [NormalSpace ↥Y] (hp : (fun _ ↦ OnePoint.infty) ∉ Y)
+    {D : Set (∀ i, X i)}
     (hd : ∀ p ∈ D, point 0 p ∈ Y) (hi : ∀ i, InjOn (fun p ↦ p i) D) :
     ∃ U V : Set (∀ i, OnePoint (X i)), IsOpen U ∧ IsOpen V ∧
       (∀ p ∈ D, point 0 p ∈ U) ∧ (∀ y ∈ Y, y 0 = OnePoint.infty → y ∈ V) ∧
@@ -179,11 +177,11 @@ private theorem avoid_exclusions {T : Set (∀ i, X i)} (ht : T.Infinite)
   exact ⟨q, hq, fun i hi hij ↦ of_not_not fun h' ↦
     h (mem_iUnion₂.mpr ⟨i, ⟨hi, hij⟩, hq, h'⟩)⟩
 
-/-- A pure-tail subspace is nonnormal if it realizes all finite prefixes
+/-- A subspace of the punctured product is nonnormal if it realizes all finite prefixes
 from a family of label sets, has height-zero members there avoiding any
 countably many labels per coordinate, and has compatible members at
 arbitrarily large heights. -/
-theorem not_normalSpace_of_prefixes (hp : Pure Y) (hr : RealizesPrefixes Y B)
+theorem not_normalSpace_of_prefixes (hp : (fun _ ↦ OnePoint.infty) ∉ Y) (hr : RealizesPrefixes Y B)
     (hf : ∀ A : ∀ i, Set (X i), (∀ i, (A i).Countable) →
       ∃ p, point 0 p ∈ Y ∧ ∀ i, p i ∈ B i ∧ p i ∉ A i)
     (hh : ∀ k : ℕ, ∃ j ≥ k, ∃ p, point j p ∈ Y ∧ ∀ i ≥ j, p i ∈ B i) :
@@ -328,12 +326,12 @@ private theorem avoids_countable {α : Type*} (u : Ultrafilter α)
 
 /-- Suppose each discrete factor carries a countably complete free
 ultrafilter, also closed under intersections indexed by all earlier
-prefixes. If a pure-tail space meets all ultrafilter boxes at height
-zero and at arbitrarily large heights, it cannot be normal. -/
+prefixes. If a subspace of the punctured product meets all ultrafilter
+boxes at height zero and at arbitrarily large heights, it cannot be normal. -/
 theorem not_normalSpace_of_boxes [∀ i, TopologicalSpace (X i)] [∀ i, DiscreteTopology (X i)]
     (U : ∀ i, Ultrafilter (X i)) [∀ i, CountableInterFilter (U i : Filter (X i))]
     (hf : ∀ i, (U i : Filter (X i)) ≤ cofinite) (h : CompleteForPrefixes U)
-    (hp : Pure Y) (h0 : MeetsBoxes Y U 0)
+    (hp : (fun _ ↦ OnePoint.infty) ∉ Y) (h0 : MeetsBoxes Y U 0)
     (hh : ∀ k : ℕ, ∃ j ≥ k, MeetsBoxes Y U j) : ¬NormalSpace ↥Y := by
   obtain ⟨B, hB, hr⟩ := prefix_sets h h0
   refine not_normalSpace_of_prefixes hp hr ?_ ?_
