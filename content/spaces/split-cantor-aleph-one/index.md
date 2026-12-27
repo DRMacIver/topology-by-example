@@ -30,3 +30,5 @@ Three cardinal comparisons determine whether it is
 [contains $\beta\mathbb N$](contains-beta-nat.md) and whether its
 [cardinality is the continuum](cardinality-c.md). Under CH it
 [fails countable dense homogeneity](../../families/split-cantor-powers/results/first-no-cdh.md).
+Under [Martin's axiom at $\aleph_1$](../../families/split-cantor-powers/results/first-cdh.md)
+it is countable dense homogeneous.
