@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Columns
 
-open TransitiveModel StageReflection CohenSymmetry
+open TransitiveModel StageReflection
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {κ T B C : ZFSet.{u}}
 
@@ -73,7 +73,8 @@ theorem definable_avoid (hk : κ ∈ V) (ht : T ∈ V) :
   refine hd.of_iff fun ρ hρ ↦ ⟨fun h i hi ↦ ?_, fun h i hi ↦ ?_⟩
   · obtain ⟨F, -, hf, hu⟩ := h i hi
     exact (IsFiniteIn.finite hf).subset fun j hj ↦ hu j hj.1 hj.2
-  obtain ⟨F, hm, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (h i hi) fun _ hj ↦ trans (hρ 0) hj.1
+  obtain ⟨F, hm, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (h i hi)
+    fun _ hj ↦ trans (hρ 0) hj.1
   exact ⟨F, hm, hf, fun j hj hji ↦ (he _).mpr ⟨hj, hji⟩⟩
 
 /-- A sequence of ordinals enumerates a specified set. -/

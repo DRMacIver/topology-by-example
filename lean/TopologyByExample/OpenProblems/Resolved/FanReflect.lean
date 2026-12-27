@@ -109,7 +109,8 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
   -- finite sections for all the ground model small sets at once
   obtain ⟨Φ, hΦ, hΦf, hΦs⟩ := exists_sections (hsub hI) (hsub hl) hT (hsub hnM) (hsub hW)
     (fun F hF hf ↦ by
-      obtain ⟨v, hv, hvf, hvF⟩ := exists_isFiniteIn_of_finite (M := M.carrier) (s := {x | x ∈ F ∧ x ∈ lam})
+      obtain ⟨v, hv, hvf, hvF⟩ :=
+        exists_isFiniteIn_of_finite (M := M.carrier) (K := {x | x ∈ F ∧ x ∈ lam})
         ((IsFiniteIn.finite hf).subset fun x hx ↦ hx.1) fun x hx ↦ ht hl hx.2
       exact ⟨v, (mem_finSets hl).mpr ⟨hv, fun x hx ↦ ((hvF x).mp hx).2, hvf⟩,
         fun x hx hxF ↦ (hvF x).mpr ⟨hxF, hx⟩⟩)
@@ -260,7 +261,8 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
       · exact hr j)
   have hgs' {q : ZFSet.{u}} (hq : q ∈ insert p₀ (Set.range a ∪ Set.range r)) : q ⊆ g :=
     (hle.mp (hgs q hq)).2.2
-  obtain ⟨X, _, hXf, hX⟩ := exists_isFiniteIn_of_finite (M := M.carrier) ((Set.finite_range x).insert i) (by
+  obtain ⟨X, _, hXf, hX⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
+    ((Set.finite_range x).insert i) (by
     rintro q (rfl | ⟨j, rfl⟩)
     · exact ht hl hi
     · exact ht hl (hx j))

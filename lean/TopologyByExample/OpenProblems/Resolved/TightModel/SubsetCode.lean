@@ -28,7 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.StationaryIdeal
 
 
-open Set Cardinal TightReflection CohenSymmetry
+open Set Cardinal TightReflection
 
 /-- The universe in the faithfulness interpretation. -/
 abbrev U := (Set.univ : Set ZFSet.{0})

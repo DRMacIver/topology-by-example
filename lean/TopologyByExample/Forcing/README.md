@@ -8,11 +8,23 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 
 ### `Iteration/`
 
-- `FiniteSupport`, `Support`, `Splice`: iterations with finite support, bounds on domains and supports, and splicing.
+- `FiniteSupport/`: iterations with finite support, of any length `L`, whose iterands are preorders on a fixed set `W`.
+  A frame (`FSFrame`, in `Frame`) consists of `L`, `W`, the set of names and the class of the names which are used.
+  `ChainCondition` has the countable chain condition, also for the product with a ccc poset of the ground model, `Bookkeeping`
+  and `Recursion` have sequences of names, and `ForcingAxiom` has the forcing axiom for a class of names in the last model.
+  `SigmaCentred` and `SouslinTree` treat $\sigma$-centred iterands. The module `FiniteSupport` is the case
+  `FSFrame.cccPreorders` with $W=\omega_1$ and $L=\omega_2$. A poset given in another way is brought into this form with
+  `Transfer`.
 - `TwoStep/`: the iteration of two posets, with names for the second.
 - `CS/`: iterations with countable support. `Recursion`, `Poset` and `Restrict` define them and compare the stages;
   `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and
   `Aleph2CC` have the chain conditions. A file which only defines or reads an iteration needs no more than `Restrict`.
+- `Iterand/`: the iterands of iterations with countable support. `Iterand` (in `Basic`) consists of a set of names for the
+  conditions, a definable relation which says when a condition forces one name below another, and the poset itself in
+  each extension. The iteration is `Iterand.spec`, and `Iterand.supplies_spec` says that each iterand has the
+  properties which the poset has in all extensions. `Described` is the case to start from, see below.
+- `Support`, `Splice`: bounds on supports, and replacement of an initial part of a condition.
+- `LabelledFusion/`: limits of fusion sequences in which finitely many labels are treated at each step.
 - `Capture`, `CaptureFamilies`: small subsets, and small families of subsets, of a ground set are read in an earlier
   extension. The size of the ground set does not matter. The argument is Theorem 16.4.10 of Vinicius de Oliveira
   Rodrigues, *Teoria dos Conjuntos*: bound one function in the last extension.
@@ -21,6 +33,13 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 - `CH`, `CHIso`, `CHRows`, `Continuum`, `PowerBounds`, `SmallFamilies`, `ValuationGraph`: the continuum hypothesis at
   the stages, and bounds on powers.
 - `Mix*`, `Succ*`: mixing of conditions, functions and names, and the successor stages.
+
+**To iterate a new poset with countable support**, define a term of `Iterand.Described`: a set of the ground model which
+includes all conditions, the poset in every larger transitive model, one formula for its order which is the same in all
+these models, and the proof that it defines the order. The tactics below usually find the formula. This gives the names,
+the iteration `Described.spec` with a bookkeeping function, and its properties. `ProperIteration.mix` and `alternate` (in
+`Iterand/Mix`) combine several iterands, and `ForcingPoset.guarded` (in `Poset/OnePoint`) is a poset used only under a
+condition.
 
 **For a countable support iteration of length $\omega_2$ over a model of the continuum hypothesis**, prove
 `ProperIteration.CHStages`: the iterands are proper, the iteration has the $\aleph_2$-chain condition, and the
@@ -48,21 +67,36 @@ parts are general theory without a client.
   combine finitely many forcings into one.
 - `ChangeGround/` compares truth values over two ground models.
 
-### `FormulaMeta/` and `InternalForms/`
+### `FormulaMeta/` and `Definability/`
 
 Tactics which find first-order definitions, in the namespace `TopologyByExample.Forcing.FormulaMeta`. `pure_delta0`,
 `pure_formula`, `uform_auto` and `zf_sentence` prove that a predicate is given by a bounded formula, a formula, a
 uniform formula or a sentence. `elem_sep_mem`, `elem_witness` and `elem_unique_mem` find definable sets in elementary
-submodels. The attributes `zf_formula` and `zf_term` register lemmas for them. `InternalForms/` has the forms inside a
-model of several principles and cardinal characteristics.
+submodels. The attributes `zf_formula` and `zf_term` register lemmas for them. `zfdef` proves that a relation is
+definable in a model with parameters.
+
+`Definability/` has the notions behind these tactics. `Choice` is the usual way to obtain a function in a model: if each
+member of `A` is related to some member of `B` by a definable relation, a function in the model chooses one
+(`exists_selector_of_definable`). `ChoiceTables` and `InductiveClosure` have families of such choices and inductive
+definitions.
+
+### `Principles/`, `Sentences/` and `Certificates/`
+
+From a statement inside a model to a theorem on consistency. `Principles/` has one file for each of the principles
+defined for this library, for example `Meagre`, `SmallHitting` or `TowerTree`: its form inside a model, the closed sentence
+which expresses it, and its meaning in the universe. `Coding` and `Sentences` have the tools for writing a further one.
+`Sentences/` has the sentences for the axioms and cardinal characteristics, and `Certificates/` has the notions
+`ConsistentWithZFC` and `IndependentOfZFC` with their scope (`Basic`).
 
 ### The basic theory
 
 - `Logic/`, `Model/`, `Satisfaction/`: formulas and provability, transitive models of ZFC, and satisfaction inside a model.
-- `Poset/`, `Names/`, `Forces/`, `Extension/`: posets and generic filters, names and their values, the forcing relation with
+- `Poset/`, `Names/`, `Forces/`, `Extension/`: posets and generic filters (`Poset/Inclusion` makes a poset of any set
+  ordered by inclusion, by extension or by a definable relation, and `Poset/Product` has products), names and their values, the forcing relation with
   the truth lemma, and the extension as a model of ZFC.
-- `Cardinals/`, `Combinatorics/`, `Submodels/`, `Definability/`, `Internal/`: cardinal arithmetic, clubs, diamonds and
-  Souslin trees, elementary submodels and definable sets, all inside a model.
+- `Cardinals/`, `Combinatorics/`, `Souslin/`, `Submodels/`, `Sequence/`: cardinal arithmetic, clubs and diamonds, Souslin
+  trees, elementary submodels, and finite and binary sequences, all inside a model. `Ambient/` compares cardinals,
+  orders, trees and posets inside a model with those of the universe.
 - `Preservation/`: chain conditions, closed forcing and bounds on powers in an extension.
 - `Proper/`: proper forcing. `Definition` has the definitions; `Closed` and `AxiomA` show that posets with the ccc,
   countably closed posets and posets with Axiom A are proper; `HTheta*` and `GenericSubmodel*` treat $H(\theta)$ of an
@@ -77,9 +111,11 @@ model of several principles and cardinal characteristics.
 - `MartinAxiom/`: Martin's axiom inside a model, for all ccc posets and for $\sigma$-centred ones, and its consequences.
 - `HigherSouslin/`, `LeftSeparated/`: models of GCH with Souslin trees of larger heights, and with small neighbourhood
   bases on $\omega_2$.
-- `Bridge/`, `Sentences/`, `Certificates/`: statements inside a model as closed sentences, their meaning in the universe,
-  and the resulting consistency and independence theorems.
-- `Examples/`: longer constructions of single models, among them those for Martin's axiom and the proper forcing axiom.
+- `BorelConjecture/`, `PsiCohen/`, `NSVTower/`, `OpenColouring/`, `ProperForcingAxiom/`: the principles in their names, with
+  the posets and models which belong to them.
+- `Examples/`: longer constructions of single models. `Examples/StemForcing/` iterates products of Mathias and
+  Hechler forcing with finite supports and gives a model with a Souslin tree in which $\aleph_1<\mathfrak s$ and
+  $\aleph_1<\mathfrak b$.
 
 ## The thirteen properties of a universe
 

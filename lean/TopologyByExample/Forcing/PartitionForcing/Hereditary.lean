@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Names.Check
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Submodels.HTheta
 import TopologyByExample.Forcing.Cardinals.SmallSubsets

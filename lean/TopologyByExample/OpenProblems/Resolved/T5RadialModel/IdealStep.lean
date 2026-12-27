@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Columns
 
-open TransitiveModel StageReflection ProperIteration CohenSymmetry
+open TransitiveModel StageReflection ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {κ T R B i : ZFSet.{u}}
 

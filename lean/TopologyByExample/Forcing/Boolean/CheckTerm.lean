@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Names.Check
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!

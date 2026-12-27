@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TreePromises
 
-open TransitiveModel CohenSymmetry StationaryIdeal
+open TransitiveModel StationaryIdeal
 
 namespace IdealRead
 
@@ -47,7 +47,8 @@ theorem almost_iff (ha : A ∈ V) (hb : B ∈ V) :
     exact (IsFiniteIn.finite ((finite_iff _ _).mp hf)).subset fun _ hi ↦ h _ hi.1 hi.2
   intro h
   have hm : ZFSet.sep (fun i ↦ i ∉ B) A ∈ V := sep_mem_of_definable (by zfdef) ha
-  exact ⟨_, hm, (finite_iff _ _).mpr (isFiniteIn_of_finite hm (h.subset fun _ hi ↦ ZFSet.mem_sep.mp hi)),
+  exact ⟨_, hm, (finite_iff _ _).mpr (isFiniteIn_of_finite hm
+    (h.subset fun _ hi ↦ ZFSet.mem_sep.mp hi)),
     fun _ hi hn ↦ ZFSet.mem_sep.mpr ⟨hi, hn⟩⟩
 
 /-- Almost inclusion is first order for internal parameters. -/

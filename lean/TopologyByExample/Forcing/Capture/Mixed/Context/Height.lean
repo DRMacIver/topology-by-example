@@ -31,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
 /-- A finite list of parameters can be covered by an internal countable set. -/
 theorem parameters (l : List ZFSet.{u}) (h : ∀ x ∈ l, x ∈ V) :
     ∃ X ∈ V, IsCountableIn V X ∧ ∀ x ∈ l, x ∈ X := by
-  obtain ⟨X, hx, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (s := {x | x ∈ l})
+  obtain ⟨X, hx, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (K := {x | x ∈ l})
     (List.finite_toSet l) h
   exact ⟨X, hx, isCountableIn_of_isFiniteIn hx hf, fun _ hv ↦ (he _).mpr hv⟩
 

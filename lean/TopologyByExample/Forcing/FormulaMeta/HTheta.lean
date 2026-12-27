@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Rank
+public import TopologyByExample.Forcing.Names.Basic
+public import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.Submodels.HTheta
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 

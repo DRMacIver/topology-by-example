@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomEscape
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e d σ R p q : ZFSet.{u}}
 

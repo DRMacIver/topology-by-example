@@ -327,7 +327,7 @@ theorem hasInjectionIn_zfNat_iff {S : ZFSet.{u}} (hS : S ∈ M) (hf : {x | x ∈
     have hginj (k l : ℕ) (hk : k < n) (hl : l < n) (h : g k hk = g l hl) : k = l := by
       simpa using e.symm.injective (Subtype.ext h)
     obtain ⟨f, hfM, -, hfm⟩ := exists_isFiniteIn_of_finite (M := M)
-      (s := Set.range fun k : Fin n ↦ ZFSet.pair (zfNat.{u} k) (g k k.isLt))
+      (K := Set.range fun k : Fin n ↦ ZFSet.pair (zfNat.{u} k) (g k k.isLt))
       (Set.finite_range _) (by
         rintro _ ⟨k, rfl⟩
         exact pair_mem (trans omega_mem (zfNat_mem_omega k)) (trans hS (hg k k.isLt)))

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.CheckNames
 public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 
 /-!

@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
-open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open Forcing Forcing.TransitiveModel
 open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ lam U W : ZFSet.{u}}
@@ -425,7 +425,7 @@ theorem Selects.finite (h : Setting M κ lam U) {On : ZFSet.{u} → ZFSet.{u} �
   obtain ⟨n, hnω, hn'⟩ := h.integer dInj (by
     refine h.mono hS (DefinablePred.bex_const ht hw (dInj.reindex (fun | 0 => 1 | _ => 0))) ?_
     rintro S _ ⟨z, hz, hf, ho', hr⟩
-    exact ⟨_, zfNat_mem_omega _, z, hz, (hasInjectionIn_zfNat hz).mpr ⟨IsFiniteIn.finite hf, le_rfl⟩,
+    exact ⟨_, zfNat_mem_omega _, z, hz, (hasInjectionIn_zfNat hz).mpr ⟨hf.finite, le_rfl⟩,
       ho', hr⟩)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hnω
   exact main k R hR hn'

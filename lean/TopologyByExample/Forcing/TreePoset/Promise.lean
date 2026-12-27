@@ -56,7 +56,7 @@ theorem dom_subset_height (h : Model V θ K) (hT : IsBinarySouslinTreeIn V T) (h
 /-- The set of parameters used in most reflection arguments is countable. -/
 theorem exists_model_list (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
     ∃ θ K, Model V θ K ∧ ∀ x ∈ l, x ∈ K := by
-  obtain ⟨a, ha, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (s := {x | x ∈ l})
+  obtain ⟨a, ha, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (K := {x | x ∈ l})
     (List.finite_toSet l) hl
   obtain ⟨θ, K, hK, hs⟩ := exists_model ha (isCountableIn_of_isFiniteIn ha hf)
   exact ⟨θ, K, hK, fun x hx ↦ hs ((he x).mpr hx)⟩

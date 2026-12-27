@@ -380,7 +380,7 @@ theorem exists_chainIn {I p₀ S y p : ZFSet.{u}} (hD : Deciding M hl D I p₀) 
   classical
   obtain ⟨r, _, V, hc⟩ := exists_chain (offBits lam S) (decides hl hD hS hI hy hp) (growth n) n 0
     ⟨p, hpP, hon, fun _ h ↦ h⟩
-  obtain ⟨v, hv, hf, hvV⟩ := exists_isFiniteIn_of_finite (M := M) (s := {x | x ∈ V ∧ x ∈ S})
+  obtain ⟨v, hv, hf, hvV⟩ := exists_isFiniteIn_of_finite (M := M) (K := {x | x ∈ V ∧ x ∈ S})
     (V.finite_toSet.subset fun x hx ↦ hx.1) (fun x hx ↦ trans hl (hSl hx.2))
   refine ⟨r.val, r.mem, r.le, r.on, v, hv, hf, fun x hx ↦ ((hvV x).mp hx).2,
     (chainIn_iff hl).mpr (hc.mono ?_)⟩

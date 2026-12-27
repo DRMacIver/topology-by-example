@@ -52,7 +52,7 @@ private def Adj : Vert → Vert → Prop
 private def fan : Graph Vert where
   adj := Adj
   asymm u v h h' := by cases u <;> cases v <;> simp_all [Adj]
-  isFiniteIn_of_finite v := by
+  finite_in v := by
     cases v with
     | x => exact finite_empty.subset fun u hu ↦ by cases u <;> exact hu
     | y j =>

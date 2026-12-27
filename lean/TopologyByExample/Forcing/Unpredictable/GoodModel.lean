@@ -123,7 +123,7 @@ theorem exists_good_heights (hcc : HasAleph2CC M.carrier P) (hG : IsGeneric P G)
   have hwM : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hwo := isOrdinal_aleph1In (M := M.carrier)
   obtain ⟨a, ha, haf, hae⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
-    (s := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: aleph1In M.carrier :: xs})
+    (K := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: aleph1In M.carrier :: xs})
     (List.finite_toSet _) fun y hy ↦ by
       simp only [Set.mem_ofPred_eq, List.mem_cons] at hy
       rcases hy with rfl | rfl | rfl | rfl | hy

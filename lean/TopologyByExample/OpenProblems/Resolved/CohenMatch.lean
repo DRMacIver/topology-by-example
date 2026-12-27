@@ -111,7 +111,8 @@ theorem exists_condition {j n : ZFSet.{u}} (hj : IsInjection ZFSet.omega κ j)
       (apply_mem_codomain hj.1 (zfNat_mem_omega k)) (graph hj.1 (zfNat_mem_omega k))
       (h ▸ graph hj.1 (zfNat_mem_omega l)))
   refine ⟨e, (mem_cohenPoset_P hκ).mpr ⟨he, fun x hx ↦ ?_, ⟨fun x hx ↦ ?_, fun x y z hy hz ↦ ?_⟩,
-    isFiniteIn_of_finite (dom_mem he) (finite_dom (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩, ?_, ?_, ?_⟩
+    isFiniteIn_of_finite (dom_mem he) (finite_dom (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
+    ?_, ?_, ?_⟩
   · obtain ⟨k, _, rfl⟩ := (hmem x).mp hx
     exact hF k
   · obtain ⟨k, _, rfl⟩ := (hmem x).mp hx

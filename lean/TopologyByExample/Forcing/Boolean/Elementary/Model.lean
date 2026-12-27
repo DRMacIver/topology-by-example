@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Submodels.Elementary
 public import TopologyByExample.Forcing.Boolean.Elementary.Size
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 

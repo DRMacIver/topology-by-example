@@ -214,7 +214,7 @@ theorem exists_model_of_dense (hG : IsGeneric P G) {xs : List ZFSet.{u}}
   have hPM := P.P_mem
   have hLM := P.le_mem
   obtain ⟨a, ha, haf, hae⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
-    (s := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: xs})
+    (K := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: xs})
     (List.finite_toSet _) fun y hy ↦ by
       simp only [Set.mem_ofPred_eq, List.mem_cons] at hy
       rcases hy with rfl | rfl | rfl | hy

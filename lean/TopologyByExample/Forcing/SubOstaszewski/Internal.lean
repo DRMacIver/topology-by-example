@@ -175,7 +175,7 @@ theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
     ⟨Ordinal.toZFSet_mem_toZFSet_iff.mpr (hs p hp),
       Ordinal.toZFSet_mem_toZFSet_iff.mpr ((hs p hp).trans_le hd)⟩
   obtain ⟨z, hz, hzf, hzm⟩ := exists_isFiniteIn_of_finite (M := M)
-    (s := (fun p : Ordinal.{u} × ℕ ↦ ZFSet.pair p.1.toZFSet (zfNat p.2)) '' s)
+    (K := (fun p : Ordinal.{u} × ℕ ↦ ZFSet.pair p.1.toZFSet (zfNat p.2)) '' s)
     (s.finite_toSet.image _) (by
       rintro _ ⟨p, hp, rfl⟩
       exact pair_mem (trans ho (hm hp).2) (trans hw (zfNat_mem_omega _)))

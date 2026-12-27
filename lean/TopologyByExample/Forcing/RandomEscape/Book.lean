@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomEscape
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 /-- A presentation of the finite-support random iteration. -/
 structure Book (M : CTM.{u}) where

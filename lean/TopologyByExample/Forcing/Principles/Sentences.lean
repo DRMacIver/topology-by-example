@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Satisfaction.Basic
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Definability.PureNotions

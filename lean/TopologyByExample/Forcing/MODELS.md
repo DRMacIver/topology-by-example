@@ -11,7 +11,7 @@ topological propositions, and `UniverseProfile.Realised` says that some countabl
 model gives them prescribed truth values. `Universe/Realised` proves this for the models of
 the library. The implications used there are in `Universe/QSet` (𝔱 > ℵ₁ gives an uncountable
 Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (closed partitions of
-Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
+Cantor space, CH and 𝔡), `BorelConjecture` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
 `Capture` proves the [eight assignments](../../../notes/forcing/eight-models/lean.md) with an
@@ -203,8 +203,8 @@ form for models of ZFC, expressed by a closed sentence, and the models are in ``
   `TowerAutomorphisms`, `FilledTowers`, `OCAZFC`, `OpenColouringRow`.
 
 `JointProfiles` proves several of these principles in one model with a given assignment to the
-thirteen exact properties. `InternalForms` and `GoodnessModels/Bounded` contain the tools for the
-closed sentences. A note lists the [unfinished models](../../../notes/forcing/universe-unfinished.md)
+thirteen exact properties. `Principles` has the closed sentences of these principles, and
+`GoodnessModels/Bounded` further tools for them. A note lists the [unfinished models](../../../notes/forcing/universe-unfinished.md)
 and where their files are.
 
 ## Models with a large power of ℵ₁
@@ -216,101 +216,67 @@ Over GCH, `Iteration/PowerBounds` proves 2^ℵ₁ ≤ ℵ₂.
 
 ## Miller and Laver forcing
 
-### Fusion in countable support iterations
+### Preservation theorems for countable support iterations
 
-`TreeIteration/Basic` gives a common interface for the Laver and
-Miller iterations. At each coordinate we need fusion, a uniform test of
-the fusion order and a finite bound on the number of colours needed to
-refine a predense antichain. The instances in `Laver` and `Miller` are
-local, so that the two iterations can be used in the same library.
+`ProperIteration` and `ProperPreservation` prove once for all iterations what the models below need from
+each poset separately.
 
-`Fusion` assembles the coordinatewise lower bounds, `Local` preserves
-a finite set of coordinates while reducing the possible decisions and
-`Prefix` handles requirements over an initial segment. `MixRange`
-allows an arbitrary antichain of prefixes provided only countably
-many distinct continuations are needed. `Schedule` meets a sequence
-of requirements while eventually protecting every active coordinate.
+* `ProperIteration/Pic` has the isomorphism condition for elementary submodels. Over a model of CH it gives
+  the ℵ₂-chain condition (`ChainCondition`), CH at the stages before the last (`CH`) and 𝔠 ≤ ℵ₂
+  (`Continuum`). `Alternate` and `Souslin` add steps which destroy all Souslin trees.
+* `ProperPreservation/Iterate` preserves the Laver property. A function of the last extension with a bound
+  in an earlier one is captured there by a slalom of prescribed width. `Category` and `SparseAgreement`
+  draw the conclusions for cov(ℳ) and for Borel's conjecture.
+* `ProperPreservation/ClosedFamily` preserves families of closed sets, among them splitting families
+  (`Splitting`) and sets of reals which are not meagre.
+* `ProperPreservation/TreeFusion` describes tree forcings with fusion orders, and `OneStep` and `TreeSouslin`
+  prove for them the Laver property and that Souslin trees survive. `Laver/TreeFusion` and
+  `Miller/TreeFusion` check the assumptions.
+* `Iteration/LabelledFusion` has the limit step which many of these proofs share: a sequence of master
+  conditions for countably many labels of which finitely many are treated at a time.
+* `PPoint/Iteration` preserves P-points. `PPoint/CH` constructs a P-point under CH.
 
-`Souslin` proves that these iterations keep Souslin trees, provided the iterand decides
-dense sets of pairs consisting of a condition and a node of the tree. `SouslinDistributive`
-chooses a node meeting countably many requirements. `Laver/Souslin` and `Miller/Souslin` check
-the condition on the iterand.
+`ProperIteration/Iterands` gives Laver, Miller, Sacks and Mathias forcing as iterands, and
+`ProperModels/TreeReals` describes the reals which they add.
 
 ### Miller forcing
 
-`Miller/Tree` defines Miller trees on finite sequences of natural
-numbers. The fusion orders in `Le` retain the first split above each
-bounded prefix and finitely many of its children. `Fusion`, `Antichain`
-and `Proper` prove Axiom A and properness. `Real` constructs the generic
-branch and proves that no function in the ground model eventually bounds
-it. `Narrow` gives a finite bound on colours compatible with a refinement
-at a fixed fusion level.
+`Miller/Tree` defines Miller trees on finite sequences of natural numbers. `Fusion` has the fusion orders,
+which keep the splitting nodes reached through a bounded prefix and finitely many of their successors.
+`Real` constructs the generic branch and proves that no function in the ground model eventually bounds it.
+`Spec` defines the countable support iteration of length ω₂, and `Proper` proves that it is proper and has
+the ℵ₂-chain condition over CH.
 
-`Spec` defines the countable support iteration of length ω₂.
-`ChainCondition` proves the ℵ₂ chain condition over CH. The general
-argument in `Iteration/CH` and its application in
-`Miller/CH` give CH in every strictly earlier extension.
+Miller forcing preserves P-points (`PPoint`), so a P-point of the ground model generates a reaping family
+of size ℵ₁ in the last extension (`Reaping`). It keeps the reals of the ground model from being meagre
+(`Uniformity`) and preserves Souslin trees (`Souslin`). `Grouping` uses the record values of the generic
+branch. `Predict` treats a real `x` which is approximated along the generic branch by finite families of the
+ground model. There is a sequence `a` of sets in the ground model such that, for each function `b` of the
+ground model, `x` and `a n` agree below `b n` for some `n` with `b n < d n`. Here `d` is one function of
+the extension.
 
-The `PPoint` modules construct a P-point under CH and prove
-preservation at limits of countable support iterations. The argument
-uses `Iteration/Mix` to mix countably many possible continuations
-along an antichain of initial conditions. `Iteration/Succ` identifies
-the extension at a successor stage with the two successive extensions.
-
-`Miller/PPoint` proves preservation at one Miller step. Thus the
-ultrafilter generated by a ground-model P-point survives the entire
-iteration. In particular `Miller/IterationReaping` supplies a reaping
-family of size at most ℵ₁ in the final extension.
-
-The `Miller/Reflect` modules find initial stages closed under given
-families of tests. `Grouping` uses the strict record values of the next
-generic branch. For `Approximation`, use `StagePredictor` to approximate
-a final real by a sequence in the earlier extension. The fusion proof
-is in `Step` and `Schedule`, with the interpretation of the names in
-`ApproximationSound` and `Read`.
-
-`Miller/Model` puts all three principles in a single extension. It
-also gives 𝔟 = ℵ₁ < 𝔡 and rules out CH and MA(ℵ₁) there.
-`Bridge/MillerPrinciplesSentence` gives their joint first-order
-sentence. `Axioms/Independence/MillerPrinciples` proves its independence
-using a model of CH for the negative side. The topological applications
-use implications from the certified hypotheses. Four pairs of such
-implications are in `OpenProblems/Resolved/MillerSolutionsSplit`.
+`Miller/Model` puts the three resulting principles in a single extension, in which also 𝔟 = ℵ₁ < 𝔡 and
+MA(ℵ₁) fails. `Principles/Miller` gives their joint sentence, and `Axioms/Independence/MillerPrinciples`
+proves its independence with a model of CH for the negative side. The topological applications use
+implications from these hypotheses. Four pairs of such implications are in
+`OpenProblems/Resolved/MillerSolutionsSplit`.
 
 ### Laver forcing
 
-`Proper/CountableCover` proves countable covering for proper forcing.
-Every countable subset of a ground-model set in the extension is covered by
-a countable set in the ground model. `Examples/LaverCountable` applies this
-at each stage of the Laver iteration. The catching lemma in
-`Examples/LaverModel` captures a family of at most ℵ₁ reals as a set in an
-intermediate extension. `Laver/Decision`, `Laver/PureFusion`
-and `Laver/SlalomSequence` give pure decision, simultaneous pruning
-at all nodes and localization of sequences of finite choices for one step
-of Laver forcing.
+`Laver/Trees` defines Laver trees and `Iteration` the countable support iteration of length ω₂.
+`Decision`, `PureFusion` and `SlalomSequence` give pure decision, simultaneous pruning at all nodes and
+localization of sequences of finite choices for one step. `Localization` has the Laver property of the
+iteration over every earlier stage. `DominatingReal` and `Model` compute 𝔟 = 𝔠 = ℵ₂ in the last extension, and
+`Splitting` proves 𝔰 = ℵ₁ there.
 
-`Laver/TailLocalization` proves the Laver property relative to
-any intermediate stage of the countable support iteration. For a real
-of the final extension and a bound in the earlier extension, an earlier
-sequence of finite sets captures every value below or equal to its bound.
-One real in the original ground model bounds the sizes of these sets.
-The proof combines fusion on countably many coordinates with a finite
-list of possibilities at each protected level. `TreeIteration/Prefix` keeps these
-possibilities available densely below the earlier restriction, and
-`TreeIteration/Extract` makes the sequence of choices in that extension.
+In `Laver/SparseAgreement` the Laver real added after a family has been captured witnesses sparse
+agreement. The proof combines localization with avoidance of finite lists at a single step.
+`Theorems/BorelSequencesEquiv` identifies this form with Borel's conjecture for sets of reals.
+`Principles/SparseAgreement` and `Principles/BorelConjecture` express it in set theory. The certificates in
+`Axioms/Independence` are `sparseAgreementConsistent` and `borelConjectureConsistent`.
 
-In `Laver/SparseAgreement` the next Laver real after a family
-has been captured witnesses sparse agreement. The proof combines
-localization with avoidance of finite lists at a single Laver step.
-`Theorems/BorelSequencesEquiv` identifies the nested partition formulation
-with Borel’s conjecture for sets of reals. The `BorelIn` modules in
-`Bridge` express this formulation in set theory. The resulting
-certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
-`borelConjectureConsistent`.
-
-`Theorems/BorelWords` transfers the countability conclusion to the
-prefix metric on sequences over any countable alphabet. The applications
-to integer sequences and to ordinal-length Rothberger games are in
+`Theorems/BorelWords` transfers the countability conclusion to the prefix metric on sequences over any
+countable alphabet. The applications to integer sequences and to ordinal-length Rothberger games are in
 `OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
 
 ### Convergent sets in the Laver model
@@ -336,7 +302,7 @@ coherent prefixes. The comparison at a coordinate uses
 `LaverHitting/Model` combines reflection and preservation with the
 calculation of the bounding number in the same extension.
 
-`Bridge/LaverPrinciplesSentence` gives the joint sentence and
+`Principles/SmallHitting` gives the joint sentence and
 `Axioms/Independence/LaverPrinciples` certifies both it and its negation.
 `OpenProblems/Resolved/AlphaImplicationsLaver` combines these results
 with the CH counterexample for the two universal implications.
@@ -381,15 +347,15 @@ cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
 𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
 implication to stationary escape for tables.
 
-`Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
-internal cover of Cantor space by nowhere dense trees to the usual
-covering number on Baire space and give its first-order expression.
+`Principles/Meagre` relates the internal cover of Cantor space by
+nowhere dense trees to the usual covering number on Baire space and
+gives its first-order expression.
 `Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
 `Axioms/Independence/CohenEscape` gives the joint certificate. Its
 `escapeIndependent` separates escape itself in two models with
 cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
-As in `Bridge/Basic`, the consistency claims concern the hypotheses.
+As in `Certificates/Basic`, the consistency claims concern the hypotheses.
 
 ## Random reals
 
@@ -423,7 +389,6 @@ no independence result by itself.
 This uses the symmetry of the previous section. `RandomEscape/Induction` proves density for invariant relations,
 `Extension` applies it to the finite observation principle of
 `CohenEscape/Statement`, and `Model` assembles the result with all the
-conclusions about Model A. `Bridge/MeagreUniformity` and its
-syntax companion supply the uniformity part of the joint certificate in
+conclusions about Model A. `Principles/Meagre` also supplies the uniformity part of the joint certificate in
 `Axioms/Independence/RandomEscape`. Both comparison models satisfy
 cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
