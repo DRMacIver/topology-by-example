@@ -6,7 +6,7 @@ cannot supply the missing space.
 
 The arguments below rule out all thirteen saved samples, nine of them only under the assumption that PFA
 is consistent. The bound itself is still 42. The 21 properties common to all
-42-sets [form a full cube in ZFC](core-cube.md), on paper. So a useful exclusion must involve other properties, and
+42-sets [form a full cube in ZFC](core-cube.md). So a useful exclusion must involve other properties, and
 different 42-sets may need different exclusions.
 
 The [twelve sets under `selections`](bounds/projection42.json) fall into two families.

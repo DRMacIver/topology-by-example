@@ -73,7 +73,9 @@ informal proof and re-checked by the coordinator (`lake env lean`, then `lake bu
   the library's Hahn–Mazurkiewicz theorem.
 - `BabelCubeUniversal.lean`: every second-countable space of size at most $\mathfrak c$ embeds in
   $\mathcal C$ (Sierpiński coordinates from a countable base, indiscrete coordinates for
-  injectivity, absorbed by $\mathcal C$). The converse is easy but is not formalised.
+  injectivity, absorbed by $\mathcal C$). The
+  [full embedding equivalences](../deferred-proofs/universal-embedding.md) for both products
+  over all finite spaces are now formalised, alongside the T₀ versions below.
 - `BabelCubeHomotopy.lean`: $\pi_1$ of any product is the product of the $\pi_1$; for products of
   finite (Alexandrov) spaces the images of the local fundamental groups intersect trivially; each
   contains the subgroup trivial on a finite set $E$ of coordinates, which is the direct factor

@@ -50,6 +50,17 @@ The [research account](research-account.md) explains their mathematical role.
   proper compact Cantor subset meeting every nonempty clopen in the actual
   totally disconnected Polish completed-jump strip. The binary factorization
   and explicit continuous section are proved, not assumed.
+* [Permutation amalgam](../../../lean/TopologyByExample/Theorems/ConnectedGluing/PermutationAmalgam.lean)
+  proves connectedness and failure of biconnectedness for the gluing
+  indexed by the finitely supported permutations of the transversal.
+* [Deletion of two dense halves of a row](../../../lean/TopologyByExample/Theorems/ConnectedGluing/NonIdeal.lean)
+  shows that the subsets of a countable closed discrete dispersion set
+  with connected complement can fail to be closed under finite unions.
+  This example uses CH and is nonseparable.
+* [Countable carriers](../../../lean/TopologyByExample/Theorems/ConnectedGluing/Resolution.lean)
+  gives a connected Polish light resolution for each nontrivial countable
+  first-countable connected $T_1$ carrier and exhibits two disjoint
+  nondegenerate connected subspaces of the resolution.
 * [Dispersion-point double](../../../lean/TopologyByExample/Spaces/DispersionDouble.lean):
   two closed copies of the complete Erdős dispersion space, joined at their
   apex and one other point, form a Polish dispersion-point space.

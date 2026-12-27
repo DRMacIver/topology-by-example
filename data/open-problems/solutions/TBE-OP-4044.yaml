@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4044
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.lewis71PseudoArcComposantPreservingSubgroupDense
+side: proved
+points: 60
+notes: >-
+  The graph approximation preserves the individual parts of a continuous Whitney partition. Each point and its image therefore share a proper subcontinuum. Both directions of the map are approximated uniformly. Codenotti and Lupini, Two generators for the homeomorphism group of the pseudo-arc, DOI 10.5281/zenodo.24425262, report the positive answer. The Lean proof is a direct fibre interpolation argument developed from the abstracts and local survey, without assuming the preprints or proving the stronger generation result.

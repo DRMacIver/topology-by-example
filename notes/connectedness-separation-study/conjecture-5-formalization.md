@@ -126,7 +126,8 @@ sets are disjoint; the permutation groups intersect only at the identity,
 where H₀ and H₁ are disjoint. Hence the two subspaces are disjoint and
 nontrivial. This argument needs only continuity of the slice inclusions and
 also applies when these slices occur in a larger parameterized construction.
-It received an independent mathematical check; it is not yet a Lean theorem.
+The [permutation construction](../../lean/TopologyByExample/Theorems/ConnectedGluing/PermutationAmalgam.lean)
+and its obstruction are formalized in `ConnectedGluing.Permutation.profile`.
 
 The nonseparable example also excludes an attempted ideal argument without
 the separability hypothesis. In one bulk piece, take the midpoint set S of
@@ -140,9 +141,10 @@ is disconnected although both separate deletions preserve connectedness.
 Adding S to the original core gives a countable closed discrete dispersion
 set K containing A and B. Hence even for a complete biconnected space without
 a dispersion point, the subsets of K with connected complement need not form
-an ideal. This argument received an independent mathematical check and is
-not yet Lean-formalized; it uses the nonseparable CH example and does not
-settle the corresponding Polish question.
+an ideal. The [formal proof](../../lean/TopologyByExample/Theorems/ConnectedGluing/NonIdeal.lean)
+uses a retraction onto the exterior of the chosen piece.
+`ConnectedGluing.Complete.fails_union` treats the nonseparable CH example.
+The corresponding Polish question remains open.
 
 ### Countable compact transversals
 
@@ -342,9 +344,10 @@ resolution always has two disjoint nondegenerate connected subspaces, so
 biconnectedness does not transfer by this construction. A separate compact
 Cantor section of the unthinned seed is a proper compact clopen transversal;
 thus countability cannot be dropped from the compact-countable transversal
-theorem, even for a Polish ambient space. These are independently reviewed
-paper proofs; no additional Lean claims or resolution of the separable
-question is asserted.
+theorem, even for a Polish ambient space. See the proofs of the
+[light resolution](../../lean/TopologyByExample/Theorems/ConnectedGluing/Resolution.lean)
+and the [Cantor transversal](../../lean/TopologyByExample/Spaces/ClopenTransversalSeed.lean).
+The separable existence question remains open.
 
 The owner redirected the active separable work toward a universal impossibility
 proof on 5 December. The [impossibility-route note](conjecture-5-impossibility-route.md)
