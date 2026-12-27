@@ -28,7 +28,8 @@ open CoverGames SelectionPrinciples Cardinal
 
 private theorem transport_game {m : Memory} (h : Wins .point .fin m (CountableDeletion ℝ)) :
     Wins .point .fin m (Line countable) :=
-  SumMenger.finite_countable_images (fun (_ : ℕ) (x : CountableDeletion ℝ) ↦ (⟨x.out⟩ : Line countable))
+  SumMenger.finite_countable_images
+    (fun (_ : ℕ) (x : CountableDeletion ℝ) ↦ (⟨x.out⟩ : Line countable))
     (fun _ ↦ from_countable) (fun x ↦ ⟨0, CountableDeletion.mk x.val, rfl⟩) (fun _ ↦ h)
 
 theorem two_markov (h : Cardinal.continuum.{0} = aleph 1) :
