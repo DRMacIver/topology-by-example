@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.OstaszewskiFull.Miller
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -46,13 +45,13 @@ variable {M : CTM.{u}}
 
 /-- Posets which meet dense sets keep full systems. -/
 theorem SubOstaszewski.keepsFull_of_meetsDense {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (hQ : MeetsDense N.carrier Q) (hp : IsProperIn N.carrier Q) : KeepsFull N Q :=
-  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense hQ hT h hf hH (proper_preserves_aleph1 N Q hp hH)
+    (hQ : Meeting N.carrier Q) : KeepsFull N Q :=
+  fun _ hT h hf _ hH ↦
+    isFullIn_of_meetsDense hQ hT h hf hH (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- The iterands of the Miller iteration keep full systems. -/
 theorem SubOstaszewski.supplies_miller_keepsFull : Supplies (millerIterSpec M) KeepsFull :=
-  supplies_miller.mono fun _ _ h ↦ h ▸
-    keepsFull_of_meetsDense meetsDense_miller millerPoset_isProper
+  supplies_miller.mono fun _ _ h ↦ h ▸ keepsFull_of_meetsDense meetsTraces_miller.meeting
 
 /-- The iterands of the Silver iteration keep full systems. -/
 theorem SubOstaszewski.supplies_silver_keepsFull : Supplies (silverSpec M) KeepsFull :=

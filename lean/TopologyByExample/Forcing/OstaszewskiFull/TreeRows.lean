@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.OstaszewskiFull.WideRows
 import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionTight.SacksRows
+import TopologyByExample.Forcing.Sacks.ThinTrees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.Universe.Borel
@@ -44,52 +44,10 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ProperIteration ProperPreservation UniverseProfile SubOstaszewski
 open PartitionForcing PartitionForcing.Different PartitionPromise RowHitting
 
-/-- Posets which meet countably many traces on countable elementary submodels meet dense sets. -/
-theorem SubOstaszewski.meetsDense_of_meetsTraces {V : Set ZFSet.{u}} [TransitiveModel V]
-    {Q : ForcingPoset V} (hQ : MeetsTraces V Q) : MeetsDense V Q := by
-  intro θ N hN hP hL D hD hDN hd p hpN hp
-  have hω := omega_mem (M := V)
-  have hPV := Q.P_mem
-  let c (n : ZFSet.{u}) := ZFSet.sep (fun a ↦ ZFSet.pair n a ∈ D) Q.P
-  let F := ZFSet.pairSep (fun n X ↦ ∀ a ∈ Q.P, a ∈ X ↔ ZFSet.pair n a ∈ D) ZFSet.omega
-    (powersetIn V Q.P)
-  have hF : F ∈ V := pairSep_mem (by zfdef) hω (powersetIn_mem hPV)
-  have hFi {n X : ZFSet.{u}} : ZFSet.pair n X ∈ F ↔ n ∈ ZFSet.omega ∧ X = c n := by
-    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨fun ⟨hX, h⟩ ↦ ?_, ?_⟩)
-    · refine ZFSet.ext fun a ↦ ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
-      · have := ((mem_powersetIn hPV).mp hX).2 ha
-        exact ZFSet.mem_sep.mpr ⟨this, (h a this).1 ha⟩
-      · exact (h a (ZFSet.mem_sep.mp ha).1).2 (ZFSet.mem_sep.mp ha).2
-    · rintro rfl
-      have hcV : c n ∈ V := sep_mem_of_definable (by
-        have := TransitiveModel.trans hω ‹n ∈ ZFSet.omega›
-        zfdef) hPV
-      exact ⟨(mem_powersetIn hPV).mpr ⟨hcV, ZFSet.sep_subset⟩, fun a ha ↦
-        ZFSet.mem_sep.trans (and_iff_right ha)⟩
-  have hfun : ZFSet.IsFunc ZFSet.omega (ran F) F := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨c n, hFi.mpr ⟨hn, rfl⟩, fun X hX ↦ (hFi.mp hX).2⟩⟩
-    obtain ⟨n, hn, X, -, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hz⟩⟩
-  have hA : ran F ∈ V := ran_mem hF
-  have hAc : IsCountableIn V (ran F) := (isCountableIn_iff_empty_or_surj hA).mpr
-    (.inr ⟨F, hF, hfun, fun X hX ↦ by
-      obtain ⟨n, hn⟩ := mem_ran.mp hX
-      exact ⟨n, (hFi.mp hn).1, hn⟩⟩)
-  obtain ⟨S, hS, h⟩ := hQ hN.mem hN.regular hN.omega hN.elem hP hL hA hAc (fun E hE W hW hWP ↦ by
-    obtain ⟨n, hn⟩ := mem_ran.mp hE
-    obtain ⟨hnω, rfl⟩ := hFi.mp hn
-    obtain ⟨a, ha, haW⟩ := hd n hnω W hW hWP
-    exact ⟨a, (hDN n a ha).1, ZFSet.mem_sep.mpr ⟨haW.mem_left, ha⟩, haW⟩) hpN hp
-  refine ⟨S, hS, fun n r hr ↦ ?_⟩
-  obtain ⟨a, ha, har⟩ := h _ (mem_ran.mpr ⟨_, hFi.mpr ⟨zfNat_mem_omega n, rfl⟩⟩) r hr
-  exact ⟨a, (ZFSet.mem_sep.mp ha).2, har⟩
-
 /-- The iterands of the Sacks iteration keep full systems. -/
 theorem SubOstaszewski.supplies_sacks_keepsFull {M : CTM.{u}} :
     Supplies (sacksIterSpec M) KeepsFull :=
-  supplies_sacks.mono fun N _ h ↦ h ▸ keepsFull_of_meetsDense
-    (meetsDense_of_meetsTraces PartitionTight.meetsTraces_sacks)
-    (isPicIn_sacks (V := N.carrier)).proper
+  supplies_sacks.mono fun _ _ h ↦ h ▸ keepsFull_of_finitelyDecisive finitelyDecisive_sacksPoset
 
 /-- **The Sacks model without Souslin trees and with a countably compact dense system.** The model
 has the profile of the Sacks model, with a partition of the Cantor space into `ℵ₁` closed sets, no

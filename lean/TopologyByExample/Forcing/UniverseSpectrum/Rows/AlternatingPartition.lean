@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Alternating
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.Wide

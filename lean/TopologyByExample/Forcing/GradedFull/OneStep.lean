@@ -50,7 +50,7 @@ theorem generic_guard {Q : ForcingPoset M.carrier} (h : Ctx M.carrier θ N I J e
     exact ⟨v, hv.mem_left, hv, a, hva.mem_right, hva, h⟩
 
 /-- **Posets which meet dense sets.** -/
-theorem oneStep_of_meetsDense {Q : ForcingPoset M.carrier} (hQ : MeetsDense M.carrier Q) :
+theorem oneStep_of_meetsDense {Q : ForcingPoset M.carrier} (hQ : Meeting M.carrier Q) :
     OneStep M.carrier Q θ N I J e H := by
   intro h hP hL _ hhit p hpN hp
   have hm := h.model
@@ -202,8 +202,8 @@ theorem oneStep_mix {B A c g x T L : ZFSet.{u}} {hB : B ∈ M.carrier} {hA : A �
     by_cases ht : IsCode c ∧ IsTower M.carrier I' B A
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact oneStep_code ⟨hB, hA, hc, target_mem hI hx hg, ht.1, ht.2⟩ hT hAN hBN hcN hSN
-    · exact oneStep_of_meetsDense (meetsDense_of_finitelyDecisive (codePoset_single ht))
+    · exact oneStep_of_meetsDense (codePoset_single ht).meeting
   · rw [mixPoset_thin h]
-    exact oneStep_of_meetsDense (meetsDense_of_finitelyDecisive (thinPoset_finitelyDecisive _ _))
+    exact oneStep_of_meetsDense (thinPoset_finitelyDecisive _ _).meeting
 
 end TopologyByExample.Forcing.GradedFull

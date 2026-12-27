@@ -5,21 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-
-
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
-public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
-# Posets which meet dense subsets of countable elementary submodels
+# Posets which meet dense subsets of countable elementary submodels keep full systems
 
-Let `N` be a countable elementary submodel. A poset meets dense sets if countably many sets of
-conditions in `N`, each of them dense in the part of the poset in `N`, are predense below one
-condition. The sets need not belong to `N`. Such posets keep full systems of neighbourhoods: the
-conditions which put a member of a family into a neighbourhood of a point outside `N` are dense in
-`N`, and countably many neighbourhoods suffice for all late points. Finitely decisive posets meet
-dense sets.
+Let `N` be a countable elementary submodel, and suppose that countably many sets of conditions in
+`N`, each of them dense in the part of the poset in `N`, are predense below one condition, even if
+the sequence of these sets does not belong to `N`. Such posets keep full systems of neighbourhoods:
+the conditions which put a member of a family into a neighbourhood of a point outside `N` are dense
+in `N`, and countably many neighbourhoods suffice for all late points.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -33,27 +30,9 @@ namespace TopologyByExample.Forcing.SubOstaszewski
 
 open TransitiveModel PPointLimit PartitionForcing TreePoset
 
-/-- Countably many sets of conditions which are dense in the part of the poset in a countable
-elementary submodel are predense below one condition. -/
-@[expose] def MeetsDense (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V,
-    (∀ n a, ZFSet.pair n a ∈ D → a ∈ N ∧ a ∈ Q.P) →
-    (∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ N, r ∈ Q.P → ∃ a, ZFSet.pair n a ∈ D ∧ Q.Le a r) →
-    ∀ p ∈ N, p ∈ Q.P → ∃ q, Q.Le q p ∧ ∀ (n : ℕ) (r), Q.Le r q →
-      ∃ a, ZFSet.pair (zfNat n) a ∈ D ∧ Q.Compat r a
-
-/-- Finitely decisive posets meet dense sets. -/
-theorem meetsDense_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (hQ : FinitelyDecisive V Q) : MeetsDense V Q := by
-  intro θ N hN hP hL D hD hDN hd p hpN hp
-  obtain ⟨q, hq, A, -, hAD, hA⟩ := hQ θ N hN hP hL D hD hDN hd p hpN hp
-  refine ⟨q, hq, fun n r hr ↦ ?_⟩
-  obtain ⟨a, ha, h⟩ := (hA n).2 r hr
-  exact ⟨a, hAD ha, h⟩
-
 /-- **Posets which meet dense sets keep full systems.** -/
 theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
-    {G : Set ZFSet.{u}} {T : ZFSet.{u}} (hP : MeetsDense M.carrier P) (hT : T ∈ M.carrier)
+    {G : Set ZFSet.{u}} {T : ZFSet.{u}} (hP : Meeting M.carrier P) (hT : T ∈ M.carrier)
     (h : IsDenseSystemIn M.carrier T) (hf : IsFullIn M.carrier T) (hG : IsGeneric P G)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     IsFullIn (M.extend P hG).carrier T := by

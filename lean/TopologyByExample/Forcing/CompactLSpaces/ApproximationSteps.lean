@@ -13,7 +13,8 @@ public import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.CompactLSpaces.ApproximationLimit
 import TopologyByExample.Forcing.CompactLSpaces.ApproximationWide
 import TopologyByExample.Forcing.NoNewReals.Successor
-import TopologyByExample.Forcing.OstaszewskiFull.Miller
+import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!
@@ -74,7 +75,7 @@ theorem supplies_promise_keepsTight (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdin
 /-- The iterands of the Miller iteration keep tight systems tight. -/
 theorem supplies_miller_keepsTight : Supplies (millerIterSpec M) KeepsTight :=
   supplies_miller.mono fun _ _ h ↦ h ▸
-    keepsTight_of_meetsDense millerPoset_isProper SubOstaszewski.meetsDense_miller
+    keepsTight_of_meetsDense RowHitting.meetsTraces_miller.meeting
 
 /-- The iterands with wide trees keep tight systems tight. -/
 theorem supplies_wide_keepsTight (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :

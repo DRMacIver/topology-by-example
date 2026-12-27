@@ -53,9 +53,9 @@ def Reflecting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Pr
       ∀ n : ℕ, {a | ZFSet.pair (zfNat n) a ∈ A}.Finite ∧
         ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ A ∧ Q.Compat r a
 
-/-- Finitely decisive posets are reflecting. -/
-theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.reflecting
-    (hQ : FinitelyDecisive V Q) : Reflecting V Q := by
+/-- Finitely meeting posets are reflecting. -/
+theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyMeeting.reflecting
+    (hQ : FinitelyMeeting V Q) : Reflecting V Q := by
   intro θ N hm hP hL D hD hDN hDP _ hdense p hpN hp
   have hNV := hm.elem.1
   let D' := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ a ∈ N, z = ZFSet.pair n a) D
@@ -70,9 +70,11 @@ theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.refle
           obtain ⟨a, ha, h⟩ := hdense n r hr
           exact ⟨a, mem_sec.mpr ha, h⟩) hr hrN
       exact ⟨a, ZFSet.mem_sep.mpr ⟨mem_sec.mp ha, _, hn, a, haN, rfl⟩, har⟩) p hpN hp
-  refine ⟨q, hqp, A, hA, fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).1, fun n a h ↦ hDi (hAD h),
-    fun n ↦ ⟨Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top ?_ (h n).1), (h n).2⟩⟩
-  exact_mod_cast ENat.natCast_ne_top (2 ^ n)
+  exact ⟨q, hqp, A, hA, fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).1, fun n a h ↦ hDi (hAD h), h⟩
+
+/-- Finitely decisive posets are reflecting. -/
+theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.reflecting
+    (hQ : FinitelyDecisive V Q) : Reflecting V Q := hQ.finitelyMeeting.reflecting
 
 /-- Reflecting posets are proper. -/
 theorem Reflecting.isProper (hQ : Reflecting V Q) : IsProperIn V Q := by

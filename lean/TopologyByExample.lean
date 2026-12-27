@@ -2322,7 +2322,6 @@ public import TopologyByExample.Forcing.OstaszewskiFull.Ground
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.OstaszewskiFull.Linked
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
-public import TopologyByExample.Forcing.OstaszewskiFull.Miller
 public import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 public import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 public import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
@@ -2442,6 +2441,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.PartitionForcing.Model
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
