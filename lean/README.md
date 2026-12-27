@@ -193,6 +193,40 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   [parameters](TopologyByExample/Spaces/Mandelbrot/CountableParameters.lean),
   [backward orbits](TopologyByExample/Theorems/ComplexDynamics/JuliaBackwardTopology.lean)
   and [cut points](TopologyByExample/Theorems/ComplexDynamics/RealJuliaStripCutLocus.lean).
+* [MarkedMandelbrotSets](TopologyByExample/Spaces/MarkedMandelbrotSets.lean)
+  treats the starting point as a second parameter.
+  [MarkedConnectivity](TopologyByExample/Spaces/Mandelbrot/MarkedConnectivity.lean)
+  characterises both connectedness and local connectedness of the sets and
+  their boundaries. It uses
+  [holomorphic motions of totally disconnected sets](TopologyByExample/Theorems/PlaneTopology/PlaneMotionSections.lean)
+  to exclude nontrivial components outside the ordinary Mandelbrot set.
+  [MarkedReal](TopologyByExample/Spaces/Mandelbrot/MarkedReal.lean)
+  gives the exact transition to Cantor space for real marks.
+* [MarkedSections](TopologyByExample/Theorems/ComplexDynamics/MarkedSections.lean)
+  and [MarkedRecurrence](TopologyByExample/Theorems/ComplexDynamics/MarkedRecurrence.lean)
+  allow an entire starting point depending on the parameter. On the
+  boundary, short repelling landings are dense and the generic orbit
+  accumulates on the whole Julia set.
+* [LemniscateBounds](TopologyByExample/Theorems/PlaneTopology/LemniscateBounds.lean)
+  controls leading coefficients by values on monic lemniscates.
+  [UnicriticalRigidity](TopologyByExample/Theorems/ComplexDynamics/UnicriticalRigidity.lean)
+  applies this to pairs of polynomial families in every degree greater
+  than one. Even inclusion of a boundary in the other locus determines
+  the family under the stated degree and monicity hypotheses.
+* [CompactFibreRecovery](TopologyByExample/Theorems/CompactFibreRecovery.lean)
+  recovers continuous functions of a parameter from intermediate compact
+  sets. [QuadraticRecovery](TopologyByExample/Theorems/ComplexDynamics/QuadraticRecovery.lean)
+  applies this to the Julia parameter and the squared starting point.
+  [QuadraticSeparation](TopologyByExample/Theorems/ComplexDynamics/QuadraticSeparation.lean)
+  gives a uniform Hausdorff gap between the two families.
+* [FrontierComponents](TopologyByExample/Theorems/PlaneTopology/FrontierComponents.lean)
+  preserves the space of components and their diameters on passing to
+  the boundary of a full plane compactum.
+  [CantorPatchActions](TopologyByExample/Theorems/CantorPatchActions.lean)
+  realises countable groups in the pointwise stabiliser of any finite
+  set using a single open Cantor patch.
+  [MarkedActions](TopologyByExample/Spaces/Mandelbrot/MarkedActions.lean)
+  applies this to every noncritical mark.
 
 ### Partition topologies
 

@@ -5923,6 +5923,9 @@ public import TopologyByExample.Theorems.BoundedFunctionRFactorizable
 public import TopologyByExample.Spaces.FilledQuadraticJuliaSets
 public import TopologyByExample.Spaces.QuadraticJuliaSets
 public import TopologyByExample.Theorems.ComplexDynamics.JuliaSections
+public import TopologyByExample.Spaces.MarkedMandelbrotSets
+public import TopologyByExample.Theorems.ComplexDynamics.LateCoincidences
+public import TopologyByExample.Theorems.PlaneTopology.EntireCoincidences
 public import TopologyByExample.Spaces.CantorFanCylinder
 public import TopologyByExample.Spaces.QuadraticJuliaStrip
 public import TopologyByExample.Theorems.ComplexDynamics.RealQuadraticBranches
