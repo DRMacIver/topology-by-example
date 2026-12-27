@@ -1,0 +1,83 @@
+---
+name: Quadratic Julia sets
+parameters: 'a complex number $c$'
+conditions:
+  - id: bounded
+    statement: '$c\in M$'
+    lean: 'c ∈ TopologyByExample.mandelbrotSet'
+  - id: escaping
+    statement: '$c\notin M$'
+    lean: 'c ∉ TopologyByExample.mandelbrotSet'
+    implies: [empty-interior]
+    implies_proof: 'TopologyByExample.interior_filledJuliaSet_of_notMem h_escaping'
+  - id: locally-connected
+    statement: '$J_c$ is locally connected'
+    lean: 'LocallyConnectedSpace (TopologyByExample.juliaSet c)'
+    property: locally-connected
+    implies: [bounded]
+    implies_proof: '@TopologyByExample.mem_mandelbrotSet_of_locallyConnectedSpace_juliaSet c h_locally_connected'
+  - id: empty-interior
+    statement: '$K_c$ has empty interior'
+    lean: 'interior (TopologyByExample.filledJuliaSet c) = ∅'
+  - id: has-interior
+    statement: '$K_c$ has nonempty interior'
+    lean: '(interior (TopologyByExample.filledJuliaSet c)).Nonempty'
+    implies: [noninterval]
+    implies_proof: 'TopologyByExample.ne_neg_two_of_interior_nonempty h_has_interior'
+  - id: one-component
+    statement: 'the interior of $K_c$ is nonempty and connected'
+    lean: 'IsConnected (interior (TopologyByExample.filledJuliaSet c))'
+    implies: [has-interior]
+    implies_proof: 'h_one_component.nonempty'
+  - id: many-components
+    statement: 'the interior of $K_c$ is disconnected'
+    lean: '¬ IsPreconnected (interior (TopologyByExample.filledJuliaSet c))'
+    implies: [has-interior]
+    implies_proof: 'TopologyByExample.interior_nonempty_of_not_isPreconnected h_many_components'
+  - id: interval
+    statement: '$c=-2$'
+    lean: 'c = -2'
+    implies: [locally-connected, empty-interior]
+    implies_proof: 'by subst c; first | exact TopologyByExample.locallyConnectedSpace_juliaSet_neg_two | exact TopologyByExample.interior_filledJuliaSet_neg_two'
+  - id: noninterval
+    statement: '$c\ne-2$'
+    lean: 'c ≠ -2'
+  - id: finite-orbit
+    statement: 'the orbit of $0$ is finite'
+    lean: '(TopologyByExample.quadraticPostcriticalSet c).Finite'
+  - id: strictly-preperiodic
+    statement: 'the orbit of $0$ is finite and never returns to $0$'
+    lean: 'c ∈ TopologyByExample.quadraticMisiurewiczSet'
+  - id: attracting
+    statement: '$f_c$ has an attracting cycle'
+    lean: 'c ∈ TopologyByExample.quadraticAttractors'
+  - id: quarter-disc
+    statement: '$|c|\le 1/4$'
+    lean: '‖c‖ ≤ 1 / 4'
+lean:
+  binders: '(c : ℂ)'
+  space: '↥(TopologyByExample.juliaSet c)'
+  module: TopologyByExample.Spaces.QuadraticJuliaSets
+forms:
+  subject: a quadratic Julia set
+---
+## Definition
+
+Fix $c\in\mathbb C$. Put $f_c(z)=z^2+c$ and let $f_c^n$ denote its $n$-fold
+iterate, with $f_c^0$ the identity. The *filled Julia set* is
+$K_c=\{z\in\mathbb C:\sup_{n\ge0}|f_c^n(z)|<\infty\}$.
+The **quadratic Julia set** $J_c=\partial K_c$ has the plane subspace topology.
+Write $M$ for the [Mandelbrot set](../../spaces/mandelbrot-set/index.md),
+the parameters for which $0\in K_c$.
+
+## Description
+
+These [compact sets](values/compact.md) are
+[connected exactly for $c\in M$](results/connectedness.md).
+Outside $M$ they are [Cantor sets](results/cantor.md).
+Local connectedness agrees with that of the
+[filled set](../filled-quadratic-julia-sets/results/local-connectedness.md).
+In the locally connected case $J_c$ is a [dendrite](results/dendrite.md) when
+the interior of $K_c$ is empty and a [circle](results/circle.md) when that interior
+is nonempty and connected. For a locally connected $J_c$, a disconnected interior gives
+[uncountable first homology](results/groups.md), even with rational coefficients.
