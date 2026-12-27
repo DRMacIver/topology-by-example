@@ -1,8 +1,8 @@
 # Countable carriers and light Polish resolutions
 
 The existence of a nontrivial Polish biconnected space without a dispersion
-point remains unresolved. The informal constructions below settle two
-auxiliary questions. A countable first-countable connected T1 carrier has a
+point remains unresolved. The constructions below settle two
+auxiliary questions. A nontrivial countable first-countable connected T1 carrier has a
 connected Polish resolution with totally disconnected fibers. The particular
 resolution constructed here always contains two disjoint nondegenerate
 connected subsets, so it cannot answer the main question. Also, a proper
@@ -10,8 +10,13 @@ compact clopen transversal can exist in a totally disconnected Polish space;
 the countability hypothesis in the compact-transversal theorem cannot simply
 be dropped.
 
-These are paper proofs, independently checked, and are not additional
-Lean-verified claims.
+The [formal resolution theorem](../../lean/TopologyByExample/Theorems/ConnectedGluing/Resolution.lean)
+is `ConnectedGluing.exists_resolution`. It gives a continuous surjection
+with closed totally disconnected fibres, and a countable closed discrete
+set meeting each fibre once whose complement is totally disconnected.
+For a Hausdorff carrier the kernel relation is closed. The representatives
+need not form a continuous section. The [Cantor transversal](../../lean/TopologyByExample/Spaces/ClopenTransversalSeed.lean)
+is covered by `exists_compact_cantor_transversal`.
 
 ## 1. Seed data
 

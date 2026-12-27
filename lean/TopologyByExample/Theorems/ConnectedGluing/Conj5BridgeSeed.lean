@@ -16,7 +16,8 @@ through which the binary colorings of the thin seed factor. This refinement
 of Cantor space is Polish and nowhere locally compact.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-Lucas Wiman.
+Lucas Wiman. The split reflection interface was exposed by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -27,19 +28,30 @@ namespace TopologyByExample.Conj5Bridge
 
 open Conj5ThinSeed
 
-private abbrev d : StripData := actualStripData
-private abbrev b (k : ℕ) : Horizontal := d.coordinate (0, k)
-private abbrev Carrier := Horizontal × (ℕ → Bool)
+namespace Split
 
-private def cuts (c : Horizontal) (k : ℕ) : Bool := decide (c ≤ b k)
-private def rightCuts (c : Horizontal) (k : ℕ) : Bool := decide (c < b k)
-private def carrier : Set Carrier := {p | p.2 = cuts p.1}
-private abbrev Reflection := ↥carrier
+/-- The strip data of the thin seed. -/
+abbrev d : StripData := actualStripData
+/-- Boundary coordinates. -/
+abbrev b (k : ℕ) : Horizontal := d.coordinate (0, k)
+/-- The split Cantor reflection is realized as a graph in this product. -/
+abbrev Carrier := Horizontal × (ℕ → Bool)
 
-private def lift (c : Horizontal) : Reflection := ⟨(c, cuts c), rfl⟩
-private def reflect (x : d.Space) : Reflection := lift (d.projection x)
+/-- Membership in each closed left interval. -/
+def cuts (c : Horizontal) (k : ℕ) : Bool := decide (c ≤ b k)
+/-- The cut pattern approached from the right. -/
+def rightCuts (c : Horizontal) (k : ℕ) : Bool := decide (c < b k)
+/-- Graph of the boundary cut pattern. -/
+def carrier : Set Carrier := {p | p.2 = cuts p.1}
+/-- The split Cantor reflection of the thin seed. -/
+abbrev Reflection := ↥carrier
 
-private theorem isGδ_carrier : IsGδ carrier := by
+/-- A coordinate together with its cut pattern. -/
+def lift (c : Horizontal) : Reflection := ⟨(c, cuts c), rfl⟩
+/-- Record the horizontal coordinate and its cut pattern. -/
+def reflect (x : d.Space) : Reflection := lift (d.projection x)
+
+theorem isGδ_carrier : IsGδ carrier := by
   let A (k : ℕ) : Set Carrier := {p | p.2 k = true}
   let L (k : ℕ) : Set Carrier := Prod.fst ⁻¹' Iic (b k)
   have hA (k : ℕ) : IsClopen (A k) :=
@@ -56,17 +68,17 @@ private theorem isGδ_carrier : IsGδ carrier := by
   exact IsGδ.iInter fun k ↦ ((hA k).isClosed.inter (hL k)).isGδ.union
     (((hA k).isOpen.isClosed_compl).isGδ.inter (hL k).isOpen_compl.isGδ)
 
-private instance : PolishSpace Reflection := by
+instance : PolishSpace Reflection := by
   have : PolishSpace Horizontal := isClosed_cantorSet.polishSpace
   have : PolishSpace (ℕ → Bool) := {}
   exact isGδ_carrier.polishSpace
 
-private instance : ZeroDimensionalSpace Reflection := by
+instance : ZeroDimensionalSpace Reflection := by
   have : ZeroDimensionalSpace Horizontal :=
     (Homeomorph.zeroDimensionalSpace_iff cantorSetHomeomorphNatToBool).mpr inferInstance
   exact zeroDimensionalSpace_of_isInducing IsInducing.subtypeVal
 
-private theorem reflect_surjective : Function.Surjective reflect := by
+theorem reflect_surjective : Function.Surjective reflect := by
   rintro ⟨⟨c, z⟩, hz⟩
   obtain ⟨x, hx⟩ := d.projection_surjective c
   exact ⟨x, Subtype.ext (Prod.ext (by exact hx) (by
@@ -74,7 +86,7 @@ private theorem reflect_surjective : Function.Surjective reflect := by
     rw [hx]
     exact hz.symm))⟩
 
-private theorem thin_lower (x : d.Space) : d.lower 0 (d.projection x) ≤ x.val.2 := by
+theorem thin_lower (x : d.Space) : d.lower 0 (d.projection x) ≤ x.val.2 := by
   rcases x.property with ⟨k, hk⟩ | hx
   · change d.port (0, k) = x.val at hk
     change d.lower 0 x.val.1 ≤ x.val.2
@@ -82,7 +94,7 @@ private theorem thin_lower (x : d.Space) : d.lower 0 (d.projection x) ≤ x.val.
     exact (d.lower_lt_midpoint (0, k)).le
   · exact (d.lower_le_upper 0 (d.projection x)).trans hx.1.2.le
 
-private theorem isClopen_seed_cut (k : ℕ) :
+theorem isClopen_seed_cut (k : ℕ) :
     IsClopen (d.projection ⁻¹' Iic (b k)) := by
   refine ⟨isClosed_Iic.preimage d.continuous_projection, ?_⟩
   apply isOpen_iff_mem_nhds.mpr
@@ -106,7 +118,7 @@ private theorem isClopen_seed_cut (k : ℕ) :
   intro hygt
   exact (not_lt_of_ge ((thin_lower y).trans hy.2.le)) (hcut ⟨hy.1, hygt⟩)
 
-private theorem continuous_reflect : Continuous reflect := by
+theorem continuous_reflect : Continuous reflect := by
   refine (d.continuous_projection.prodMk ?_).subtype_mk _
   apply continuous_pi
   intro k
@@ -118,7 +130,7 @@ private theorem continuous_reflect : Continuous reflect := by
   rw [he]
   exact isClopen_seed_cut k
 
-private theorem open_window {W : Set Carrier} (hW : IsOpen W) {c : Horizontal}
+theorem open_window {W : Set Carrier} (hW : IsOpen W) {c : Horizontal}
     (hc : (c, cuts c) ∈ W) :
     ∃ H : Set Horizontal, IsOpen H ∧ H.Nonempty ∧
       ∀ a ∈ H, (a, cuts a) ∈ W := by
@@ -163,7 +175,7 @@ private theorem open_window {W : Set Carrier} (hW : IsOpen W) {c : Horizontal}
   rw [hcut i hi]
   exact (hs i hi).2
 
-private theorem dense_ports : Dense (range (fun k ↦ lift (b k))) := by
+theorem dense_ports : Dense (range (fun k ↦ lift (b k))) := by
   refine dense_iff_inter_open.mpr fun V hV hne ↦ ?_
   obtain ⟨W, hW, rfl⟩ := isOpen_induced_iff.mp hV
   obtain ⟨⟨⟨c, z⟩, hz⟩, hc⟩ := hne
@@ -173,7 +185,7 @@ private theorem dense_ports : Dense (range (fun k ↦ lift (b k))) := by
   obtain ⟨k, ha⟩ := (d.dense_coordinate 0).exists_mem_open hH hHne
   exact ⟨lift (b k), hHW _ ha, ⟨k, rfl⟩⟩
 
-private theorem tendsto_right (k : ℕ) :
+theorem tendsto_right (k : ℕ) :
     Tendsto (fun c ↦ (c, cuts c)) (𝓝[Ioi (b k)] (b k)) (𝓝 (b k, rightCuts (b k))) := by
   refine (tendsto_id'.mpr nhdsWithin_le_nhds).prodMk_nhds (tendsto_pi_nhds.mpr ?_)
   intro i
@@ -187,7 +199,7 @@ private theorem tendsto_right (k : ℕ) :
       simp [cuts, rightCuts, not_lt_of_ge hge, not_le_of_gt hgt]
   exact tendsto_const_nhds.congr' (he.mono fun _ h ↦ h.symm)
 
-private instance : NowhereLocallyCompactSpace Reflection where
+instance : NowhereLocallyCompactSpace Reflection where
   out K hK := by
     apply eq_empty_iff_forall_notMem.mpr
     intro x hx
@@ -215,7 +227,7 @@ private instance : NowhereLocallyCompactSpace Reflection where
     have hn := congrFun hmem k
     simp [rightCuts, cuts] at hn
 
-private theorem local_port_color (f : d.Space → Bool) (hf : Continuous f) (x : d.Space) :
+theorem local_port_color (f : d.Space → Bool) (hf : Continuous f) (x : d.Space) :
     ∃ V : Set Reflection, IsOpen V ∧ reflect x ∈ V ∧
       ∀ k, lift (b k) ∈ V → f (d.boundaryPort k) = f x := by
   rcases x.property with ⟨k, hk⟩ | hx
@@ -243,7 +255,7 @@ private theorem local_port_color (f : d.Space → Bool) (hf : Continuous f) (x :
       hU.preimage (continuous_fst.comp continuous_subtypeVal), hxU, ?_⟩
     exact fun k hk ↦ hcol (d.boundaryPort k) hk
 
-private theorem binary_factor (f : d.Space → Bool) (hf : Continuous f) :
+theorem binary_factor (f : d.Space → Bool) (hf : Continuous f) :
     ∃ g : Reflection → Bool, Continuous g ∧ f = g ∘ reflect := by
   classical
   let s (y : Reflection) := (reflect_surjective y).choose
@@ -272,6 +284,10 @@ private theorem binary_factor (f : d.Space → Bool) (hf : Continuous f) :
   change f (s z) ∈ B
   rw [hc (s z) (by rw [hs]; exact hz)]
   exact hy
+
+end Split
+
+open Split
 
 /-- A Polish totally disconnected seed whose binary colorings reflect through the given space.
 The marked countable dense set has singleton fibers, which form a closed discrete set in
