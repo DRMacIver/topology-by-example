@@ -1096,11 +1096,18 @@ pub fn proof_from_contradiction(
                             cond_lean_at(kb, cond_id, &sp_lean)
                         ));
                     } else if let Some(ref pterm) = cond.implied_by_proof {
+                        // Prove the condition on an arbitrary space before specialising.
+                        // On a function space instance search can otherwise try to
+                        // establish emptiness or subsingletonness of a factor.
+                        if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                        }
                         lean_lines.push(format!(
-                            "have _cimp{k} : ({}) → ({}) := by",
-                            prop_lean_at(kb, prop_id, &sp_lean, *positive),
-                            cond_lean_at(kb, cond_id, &sp_lean)
+                            "have _cgen{k} : ∀ (X : Type _) [TopologicalSpace X], ({}) → ({}) := by",
+                            prop_lean_at(kb, prop_id, "X", *positive),
+                            cond_lean_at(kb, cond_id, "X")
                         ));
+                        lean_lines.push("  intro X t".to_string());
                         if pterm.trim_start().starts_with("fun ") {
                             lean_lines.push(format!("  exact ({pterm})"));
                         } else {
@@ -1110,6 +1117,8 @@ pub fn proof_from_contradiction(
                             }
                             lean_lines.push(format!("  exact ({pterm})"));
                         }
+                        lean_lines.push(format!("have _cimp{k} := @_cgen{k} ({sp_lean}) inferInstance"));
+                        lean_lines.push(format!("clear _cgen{k}"));
                     }
                     steps.push(ProofStep {
                         english: format!(

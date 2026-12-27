@@ -367,6 +367,15 @@ fn cardinal_rules_lean_compiles() {
     verify_lean(&source, "cardinal rules");
 }
 
+/// Here the discrete topology of an empty function space follows from
+/// emptiness of the whole power. No empty factor is given.
+#[test]
+fn nonempty_literal_on_a_countable_power_compiles() {
+    let query = "forall(x, dense-isolated-points(countable-power(x)) -> dense-isolated-points(x))";
+    let proof = positive_proof(load_engine(), query);
+    verify_lean(&proof.lean, query);
+}
+
 /// Compare the same two terms in either introduction order and retain
 /// the nonemptiness hypotheses in the proof, even for nested factors.
 #[test]
