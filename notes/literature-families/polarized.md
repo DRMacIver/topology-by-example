@@ -16,5 +16,12 @@ the Cantor set gives the critical cardinal $\min(\mathfrak d,
 \mathfrak u)$ for subsets of the real line. This calculation gives
 no forcing separation from the covering number of the meagre ideal.
 
+The survey records that single selections imply the relation, that the
+relation implies $S_{fin}(\Omega,\Omega)$ and $Split(\Omega,\Omega)$, and
+that its critical cardinality lies between $cov(\mathcal M)$ and
+$\min(\mathfrak d,\mathfrak u)$. Scheepers (arXiv:1912.03796, §9,
+Conjecture 1) later conjectured that the relation implies
+$S_1(\Omega,\Omega)$. The interval is a counterexample.
+
 This note was written by Codex (OpenAI’s AI model) working under the
 direction of David R. MacIver.

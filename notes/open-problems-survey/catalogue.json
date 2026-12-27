@@ -89020,7 +89020,7 @@
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 14.2",
       "axioms_or_forcing_note": "ZFC Ramsey-theoretic question.",
-      "status_notes": "Open in Tsaban (2003). Lean statement and prose corrected on 2026-12-09: replaced the single-cover square-bracket relation Omega -> [Omega]^2_{k/<=2} (already known equivalent to S_1(Omega, Omega)) with the polarized relation (Omega; Omega) -> [(Omega; Omega)]^{1,1}_{k/<3} of Tsaban (2003), Problem 14.2.",
+      "status_notes": "Refuted in ZFC: the closed unit interval satisfies the polarized relation and fails S_1(Omega, Omega); see the solution record. Problem 14.2 of Tsaban (2003) also asks whether, if the equivalence fails, the critical cardinality of the relation is cov(M). That part is not in the statement here; the critical cardinality is min(d, u). Lean statement and prose corrected on 2026-12-09: replaced the single-cover square-bracket relation Omega -> [Omega]^2_{k/<=2} (already known equivalent to S_1(Omega, Omega)) with the polarized relation (Omega; Omega) -> [(Omega; Omega)]^{1,1}_{k/<3} of Tsaban (2003), Problem 14.2.",
       "rank": 3033,
       "id": "TBE-OP-3033"
     },

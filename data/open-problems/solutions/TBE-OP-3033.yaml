@@ -22,3 +22,8 @@ notes: >-
   Single selections on the interval would imply the Rothberger
   property, contrary to the length bound. This refutes the equivalence
   in Problem 14.2 as asked in the catalogue.
+  The printed problem also asks whether, if the equivalence fails, the
+  critical cardinality of the relation is cov(ℳ). The catalogue statement
+  omits this part. The companion theorem PolarizedCovers.critical computes
+  the critical cardinality as min(𝔡, 𝔲), so what remains is whether
+  cov(ℳ) = min(𝔡, 𝔲), which is not settled here.
