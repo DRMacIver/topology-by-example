@@ -1778,6 +1778,18 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
+- id: tsaban-2026-d-space-v2
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v2
+  notes: >-
+    Version 2 of 14 September 2026. Section 4 defines the two pattern
+    properties and announces Theorem 4.1 under diamond. The argument
+    for the simultaneous patterns is supplied separately here.
+
 - id: tsaban-2026-d-space
   kind: reference
   authors: [Boaz Tsaban]
