@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 namespace TopologyByExample.WeaklyUniformL
 
 open Set
-open SpecialAronszajn DiamondMetaLindelof
+open SpecialAronszajn CountableStages
 
 /-- The queries visible below a given stage. -/
 def queries (a : Stage) : Set Query := {q | fits q (below a) ∧ q.2 < a}

@@ -28,7 +28,7 @@ theorem op3725 (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) :
   rintro ⟨X, t, hr, ht, hl, hn, B, hb, hw⟩
   exact hn (PointCountable.separable_of_ma hMA hb (PointCountable.pairs_iff.mpr hw))
 
-open Cardinal SpecialAronszajn DiamondMetaLindelof
+open Cardinal SpecialAronszajn CountableStages
 
 /-- The opposite consistency direction. Apply the stationary system
 principle to the constant stationary set consisting of all stages. -/
@@ -36,7 +36,8 @@ theorem op3725_of_diamond (h : OrdinalCombinatorics.DiamondForStationarySystems)
     PearlTopologyProceedings2.OxfordPeregudov2LSpaceWithWeaklyUniformBase := by
   have : Infinite Stage := aleph0_le_mk_iff.mp (stages.symm ▸ aleph0_lt_aleph_one.le)
   obtain ⟨t, hr, ht, hl, hn, hb⟩ :=
-    WeaklyUniformL.exists_space (DiamondCovers.guesses_of_stat h _ IsStationary.univ)
+    WeaklyUniformL.exists_space (diamondOn_of_diamondStat
+      (h _ aleph0_lt_aleph_one isRegular_aleph_one) _ IsStationary.univ)
   exact ⟨_, t, hr, ht, hl, hn, hb⟩
 
 end TopologyByExample.OpenProblems.Solutions.WeaklyUniformLSpaces

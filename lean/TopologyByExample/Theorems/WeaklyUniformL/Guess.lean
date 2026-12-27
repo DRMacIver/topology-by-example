@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 namespace TopologyByExample.WeaklyUniformL
 
 open Set
-open SpecialAronszajn DiamondMetaLindelof
+open SpecialAronszajn CountableStages
 open Cardinal Order
 
 /-- Two finite sets followed by a bound on heights. -/
@@ -81,7 +81,7 @@ theorem guess (h : DiamondOn (Set.univ : Set Stage)) :
   have hb (i) : (B i).Countable :=
     (fits_countable (through_countable i) (countable_Iic i)).biUnion
       fun q _ ↦ ((F q).property.image _).countable.insert _
-  obtain ⟨C, hc, he⟩ := DiamondCovers.Cover.closed_club B hb
+  obtain ⟨C, hc, he⟩ := CountableStages.closed_club B hb
   have hn : ℵ₀ < cof Stage := by rw [cof_stage]; exact aleph0_lt_aleph_one
   let b : Stage := Classical.arbitrary _
   let f (i : Stage) := v (F (Function.invFun e i))

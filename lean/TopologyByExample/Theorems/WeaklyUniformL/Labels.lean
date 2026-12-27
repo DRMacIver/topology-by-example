@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DiamondCovers.Levels
+public import TopologyByExample.Theorems.CountableStages
 
 /-!
 # Finite sets of neighbourhood labels on the first uncountable ordinal
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 namespace TopologyByExample.WeaklyUniformL
 
 open Set
-open SpecialAronszajn DiamondMetaLindelof
+open SpecialAronszajn CountableStages
 
 /-- A neighbourhood label. -/
 abbrev Label := Stage × ℕ

@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 namespace TopologyByExample.WeaklyUniformL
 
 open Set
-open SpecialAronszajn DiamondMetaLindelof
+open SpecialAronszajn CountableStages
 
 namespace Rules
 

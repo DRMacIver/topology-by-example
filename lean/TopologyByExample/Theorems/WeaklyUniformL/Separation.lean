@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 namespace TopologyByExample.WeaklyUniformL
 
 open Set
-open SpecialAronszajn DiamondMetaLindelof
+open SpecialAronszajn CountableStages
 
 namespace Rules
 
@@ -71,7 +71,7 @@ theorem nonseparable : ¬@SeparableSpace Stage u.space := by
   let _ := u.space
   intro h
   obtain ⟨D, hc, hd⟩ := exists_countable_dense Stage
-  obtain ⟨b, hb⟩ := DiamondCovers.bounded hc
+  obtain ⟨b, hb⟩ := CountableStages.bounded hc
   obtain ⟨i, hi', hi⟩ := hd.inter_open_nonempty _ (u.open_U (b, 0)) ⟨b, u.mem_U b 0⟩
   exact (show i < b from hb hi).not_ge (u.row_bound i hi')
 
