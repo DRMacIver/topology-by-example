@@ -112,4 +112,21 @@ of rooted dendrites by monotone surjections in the reverse direction.
 The construction also realises a suitably separated embedded order by
 passing to the quotient identifying points that pass the same cut tests.
 
+## Finite branching
+
+The [finite direction](../../lean/TopologyByExample/Theorems/DendriteIsolation/Finite.lean)
+of Problem 3617 holds even when a vertex has infinitely many directions.
+A monotone surjection takes the arc between two points onto the arc
+between their images and so preserves medians. Choose three directions
+at a branch point and lift them. Their median gives a branch point in
+its fibre. Thus mutual monotone surjections with one branch set finite
+give bijections of branch sets. Iterating their composite aligns these
+finite bijections. At each branch point, lift the directions. Two
+different directions downstairs cannot lift into one direction upstairs,
+since their median with the branch point would give a second branch
+point in the same fibre. After aligning the branches these injections
+preserve incidence. Cantor–Bernstein gives the required matching of
+edges, and reassembly gives the homeomorphism. The case without
+branching follows from the singleton and arc cases.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
