@@ -861,6 +861,35 @@ def test_github_api_json_waits_for_a_spent_quota_to_reset(monkeypatch):
     assert now[0] < 1010
 
 
+def test_github_api_json_outlasts_a_short_network_outage(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    now = [1000.0]
+    monkeypatch.setattr(shards.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(shards.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    end = 1240
+
+    class _Resp(io.BytesIO):
+        headers: dict[str, str] = {}
+
+    def fake_open(req, timeout=30):
+        if now[0] >= end:
+            return _Resp(b"{}")
+        now[0] += timeout
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
+    assert shards._github_api_json("https://api.github.com/x", "tok")[0] == {}
+
+    # A longer outage still ends in an error.
+    now[0], end = 1000.0, 9000
+    with pytest.raises(RuntimeError, match="timed out"):
+        shards._github_api_json("https://api.github.com/x", "tok")
+    assert 1300 <= now[0] < 1600
+
+
 def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):
     shards = _load_shards_module()
     monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")

@@ -2530,15 +2530,19 @@ def _github_api_json(
     retries: int = 5,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
     quota_wait_s: float = 1200.0,
+    network_wait_s: float = 300.0,
 ) -> tuple[dict, int | None]:
     """GET JSON from GitHub REST API with ETag (304 = 0 quota) and rate-limit backoff.
 
     All runs of the repository share one hourly quota. Once it is spent, wait for
-    it to reset, for up to ``quota_wait_s``, without using up the retries.
+    it to reset, for up to ``quota_wait_s``, without using up the retries. Connection
+    failures and timeouts are retried for up to ``network_wait_s`` in the same way, since
+    one worker giving up fails the whole build.
     """
     last_err: Exception | None = None
     attempt = 0
     quota_deadline = time.monotonic() + quota_wait_s
+    network_deadline = time.monotonic() + network_wait_s
     while attempt < retries:
         headers = _api_headers(token)
         if etag_cache is not None and url in etag_cache:
@@ -2583,6 +2587,10 @@ def _github_api_json(
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
         except Exception as exc:
             last_err = exc
+            if isinstance(exc, OSError) and time.monotonic() < network_deadline:
+                print(f"::warning::GitHub API request failed for {url}: {exc}; retrying", flush=True)
+                time.sleep(random.uniform(2.0, 5.0))
+                continue
             if attempt + 1 < retries:
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
         attempt += 1
