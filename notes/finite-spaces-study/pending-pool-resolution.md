@@ -57,7 +57,13 @@ and [Nice efficient presentations for all small simple groups and their covers](
 - The alternative 27-point candidate `749cf4fa210b` collapses to a two-dimensional
   simplicial complex with a small-cancellation presentation. Asphericity completes row
   `00000011000001000000100100100101`. The candidate has 101 comparable pairs, compared
-  with 103 for the previous 27-point witness.
+  with 103 for the previous 27-point witness. For the exact order,
+  `PresentationModel.Case749cf4fa.aspherical` checks this coordinate by deleting four
+  comparisons. The inclusion has contractible lower fibres. The smaller order
+  has 97 comparable pairs and 70 triangles, so its Euler characteristic is zero.
+  The two relators say that one generator commutes with each of the other two.
+  They satisfy C(4) and T(4), and `Case749cf4fa.product` identifies the original
+  fundamental group with the direct product of the integers and a free group of rank two.
 - A second 27-point candidate `2e5e1768c625` also collapses to dimension two. Its
   simplified presentation has relators `abAB` and `AbaBcBC`, with uppercase letters
   denoting inverses. After attaching the first relation, the second attaching loop is
@@ -150,12 +156,13 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Second group homology | `Theorems.PresentationHomology` constructs the first two maps of a free resolution directly from a presentation. After taking coinvariants the exponent matrix has cokernel H₁ and its kernel surjects onto H₂. The resulting asphericity obstructions for finite T₀ spaces include the Betti bound over fields and the generator bound over ℤ, including torsion. |
 | Fox derivatives | `Theorems.PresentationAsphericity` proves stable finiteness of the integral group ring by an integer trace argument. Injectivity of the Fox boundary implies torsion-freeness. For a path-connected finite T₀ space of dimension at most two with the given fundamental group and Euler characteristic equal to that of the presentation, `Presents.aspherical` deduces asphericity by comparison with the universal cover. |
 | One-relator presentations | `Theorems.OneRelator` proves the Freiheitssatz, the order of a root, and injectivity of the Fox boundary for a nonpower relator. For a nontrivial relator the finite proper-power test decides torsion-freeness. It also decides asphericity for a connected finite T₀ space of dimension at most two with that group and the matching Euler characteristic. The exact word `BBAABabaa` and seven other single-word tests are checked. The example applies to any matching space, as the test supplies no poset code. |
-| Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality and its uniform face and vertex degree form. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
+| Weight test | `Theorems.PresentationIdentities` passes from a nonzero kernel element of the Fox boundary to a reduced diagram. `Theorems.PresentationWeights` applies the corner-weight inequality of `FiniteT0ReductionWeightCurvature` and derives the asphericity criterion. |
+| Small cancellation | `Theorems.SmallCancellation` checks indexed cyclic readings and proves the C(p) and T(q) criterion for 2p + 2q ≤ pq, including the C′(1/6) case. It applies to the two commutators used for `749cf4fa210b`. |
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 
-The next proof work includes small-cancellation asphericity, geometric
-presentation changes, and the links from replay evidence to specific Lean declarations.
+The next proof work includes geometric presentation changes and the links
+from replay evidence to specific Lean declarations.
 Computationally resolved rows remain distinct from kernel-checked row certificates.
 
 [hatcher]: https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html
