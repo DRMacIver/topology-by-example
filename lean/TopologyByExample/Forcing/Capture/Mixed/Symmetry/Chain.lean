@@ -280,7 +280,7 @@ theorem anchors_sub_prep {hD : D ∈ M.carrier} {hE : E ∈ M.carrier} (hED : E 
     refine ⟨mem_anchors_of_coherent (assignments_mono hE hD hED hre) fun u hu ↦ ?_, hre⟩
     exact ((generic_system hG).coh s hs u hu).mono (fun _ h ↦ (mem_restrict.mp h).1) (fun _ h ↦ h)
 
-/-- Helper: `prep` generic projection equals intersection with the smaller poset. -/
+/-- `prep` generic projection equals intersection with the smaller poset. -/
 theorem prep_project_eq_inter {hD : D ∈ M.carrier} {hE : E ∈ M.carrier}
     (_hED : E ⊆ D) (_hG : IsGeneric (prep hD false) G) :
     prep_project hE G false = G ∩ (prep hE false).P := by

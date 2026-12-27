@@ -31,7 +31,7 @@ open TransitiveModel FormulaMeta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- Helper: every evaluated node of `IsCodeEval` belongs to `finSeqs ω`. -/
+/-- Every evaluated node of `IsCodeEval` belongs to `finSeqs ω`. -/
 theorem dom_eval_sub_finSeqs {U l C E α r s : ZFSet.{u}}
     (hC : C ⊆ codeBase l) (he : IsCodeEval U l C E α r) (hs : s ∈ dom E) :
     s ∈ finSeqs ZFSet.omega.{u} := by
@@ -41,7 +41,7 @@ theorem dom_eval_sub_finSeqs {U l C E α r s : ZFSet.{u}}
   · exact (ZFSet.pair_mem_prod.mp (hC hc)).1
 
 omit [TransitiveModel V] in
-/-- Helper: the value of `HasEval` is a subset of the ambient space `U`. -/
+/-- The value of `HasEval` is a subset of the ambient space `U`. -/
 theorem HasEval.subset_ambient {U l C A : ZFSet.{u}} (h : HasEval V U l C A) : A ⊆ U := by
   obtain ⟨-, -, _, -, _, -, _, -, he, h0, ha⟩ := h
   rw [← ha]
@@ -152,7 +152,7 @@ theorem shiftCode_sub_codeBase {k C l : ZFSet.{u}}
   obtain ⟨_, hs', _, _, rfl, _, -, rfl, hm⟩ := ZFSet.mem_pairSep.mp hz
   exact ZFSet.pair_mem_prod.mpr ⟨hs', (ZFSet.pair_mem_prod.mp (hC hm)).2⟩
 
-/-! ### 2. Shifted valuation graph helper -/
+/-! ### 2. The shifted valuation graph -/
 
 /-- Shifted graph `{ (∅, v) } ∪ { (consSeq k s, apply X s) | s ∈ dom X }`. -/
 def shiftGraph (k X v : ZFSet.{u}) : ZFSet.{u} :=

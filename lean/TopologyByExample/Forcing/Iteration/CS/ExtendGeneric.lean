@@ -643,7 +643,7 @@ theorem csIter_extend_tail_generic {N : CTM.{u}} {κ' β : ZFSet.{u}}
     · exact fun _ h => h
     · exact spec.κ_ord.isTransitive β hβκ'
   -- Key step: given `r ∈ Pfull.P` with `restrict r β ∈ G_β` and dense `D ∈ N.carrier`,
-  -- find `s ∈ D` with `s ≤ r` and `restrict s β ∈ G_β`!
+  -- find `s ∈ D` with `s ≤ r` and `restrict s β ∈ G_β`.
   have hStep : ∀ r, r ∈ Pfull.P → restrict r β ∈ G_β → ∀ D ∈ N.carrier, Pfull.IsDense D →
       ∃ s ∈ D, s ∈ Pfull.P ∧ Pfull.Le s r ∧ restrict s β ∈ G_β := by
     intro r hrP hrG D hDN hDDense
@@ -689,7 +689,7 @@ theorem csIter_extend_tail_generic {N : CTM.{u}} {κ' β : ZFSet.{u}}
     · exact ⟨s, hsD, hsP, hsr, hqG⟩
     · obtain ⟨w, hwG, hwq, hwr⟩ := hG_β.directed hqG hrG
       exact (hInc ⟨w, hG_β.subset hwG, hwq, hwr⟩).elim
-  -- Enumerate all sets in `N.carrier` using `N.countable` and build a descending chain!
+  -- Enumerate all sets in `N.carrier` using `N.countable` and build a descending chain.
   have : Nonempty N.carrier := ⟨⟨∅, TransitiveModel.empty_mem N.carrier⟩⟩
   have : Countable N.carrier := N.countable.to_subtype
   obtain ⟨enum, henum⟩ := exists_surjective_nat N.carrier

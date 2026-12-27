@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 /-!
 # Uniqueness invariance, `vStageIn`, and Montague–Lévy reflection
 
-Model-independent reflection helpers on `Elementary.PaneBridge` and `vStageIn`:
+A set which is unique with a definable property is fixed by the bridge between two panes, and each
+formula reflects to some stage `vStageIn` of the cumulative hierarchy:
 - `bridge_fix_of_unique`, `pane_mem_of_unique`, `bridge_fix_sep_domain`,
 - `bridge_fixes_vStageIn`,
 - `subformulas`, `self_mem_subformulas`, `mem_subformulas_of_{and,not,ex}`,

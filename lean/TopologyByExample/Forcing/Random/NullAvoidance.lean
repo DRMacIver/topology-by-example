@@ -207,7 +207,7 @@ theorem rndNullAvoid_dense_mem {κ π α Φ : ZFSet.{u}}
     -- Part B under `bex 1 (k), bex 2 (n), bex 9 (S)` (depth 3: `S=0, n=1, k=2, q=3, ω=4, B=5,
     -- Φ=6, Dom=7, le=8, P=9, TSet=10, FSet=11`):
     -- For `¬ rndComplInj M ω (insert k k) n S`, bind `k1 ∈ ω` with `k1 = insert k k`
-    -- (`PureDelta0.isSucc`)!
+    -- (`PureDelta0.isSucc`).
     let shCompl : ℕ → ℕ := fun i => match i with
       | 0 => 12 | 1 => 8 | 2 => 6 | 3 => 0 | 4 => 2 | _ => 1
     let partB := PureDelta0.bex 2 (PureDelta0.bex 9 ((PureDelta0.ball 5

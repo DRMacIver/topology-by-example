@@ -629,7 +629,7 @@ theorem meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In
           ⟨x, (ZFSet.pair_mem_prod.mp (hΦFunc.1 hxg)).1, hxg⟩⟩) hXInj
   refine ⟨B, hBM, hBInj, hBSub, fun h hh => ?_⟩
   -- Suppose for contradiction that `h ∈ omegaFunsIn M` eventually bounds every `g ∈ B`.
-  -- Then `X` is covered by the countable family `{zeroTailTree m} ∪ {nextOneTree h N}`!
+  -- Then `X` is covered by the countable family `{zeroTailTree m} ∪ {nextOneTree h N}`.
   by_contra hAllLe
   push Not at hAllLe
   have hhM := (mem_omegaFunsIn.mp hh).1
@@ -800,7 +800,7 @@ theorem existsLuzinSetIn_implies_meagreUniformityEqAleph1In
   refine ⟨X, hXM, hXInj, fun x hx => hLSub (hXSubL hx), fun ℱ hℱM hℱCnt hℱNwd => ?_⟩
   by_contra hAll
   push Not at hAll
-  -- For each `T ∈ ℱ`, `X ∩ [T]` is countable; hence `X = ⋃_{T ∈ ℱ} (X ∩ [T])` is countable!
+  -- For each `T ∈ ℱ`, `X ∩ [T]` is countable; hence `X = ⋃_{T ∈ ℱ} (X ∩ [T])` is countable.
   let Fam := ZFSet.sep (fun S => ∃ T ∈ ℱ,
       (∀ x ∈ S, InTreeBody x T) ∧ (∀ x ∈ X, InTreeBody x T → x ∈ S))
     (TransitiveModel.powersetIn M X)

@@ -34,7 +34,7 @@ relation of being far has a free sequence of length `ω₁`, for each of the fol
 In all of them `𝔠 = 2^ℵ₁ = ℵ₂`. We use the iterations of the library which code the subsets of an
 uncountable set of reals. At the stages without a task we use the iterands which add free sequences,
 the small poset which destroys Souslin trees, and the iterand which makes the invariants large. The
-values `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡` are treated in `UniverseProperties/FreeCodingRow.lean`.
+values `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡` are treated in `UnseparatedSteps/FreeCodingRow`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

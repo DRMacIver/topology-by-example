@@ -151,7 +151,7 @@ lemma mem_leftSepBaseSpace_of_isLeftSepBase {E D B : ZFSet.{u}}
       (mem_cntSubsetsIn h2M).mpr ⟨hUM, fun x hx => hDSub (hUSub hx),
         isCountableIn_of_subset hUM hDM hUSub hDC⟩
     exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hDSub hαD, hnW⟩, hUCnt⟩
-  · -- `B` is countable since `dom B = D × ω` is countable and `B` is a function!
+  · -- `B` is countable since `dom B = D × ω` is countable and `B` is a function.
     have hDWCnt : IsCountableIn M (ZFSet.prod D ZFSet.omega) := by
       refine hasInjectionIn_trans (TransitiveModel.prod_mem hDM hW)
         (TransitiveModel.prod_mem hW hW) hW

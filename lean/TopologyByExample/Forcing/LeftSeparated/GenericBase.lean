@@ -496,7 +496,7 @@ lemma genericLeftSepBase_spec (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     cases useB1 <;> dsimp only [Sel]
     · exact hLe.2.2.2
     · exact hLe.2.2.1
-  -- Helper: restriction, inclusion, and disjointness lift from any `p ∈ G` to `BG'`!
+  -- Restriction, inclusion, and disjointness lift from any `p ∈ G` to `BG'`.
   have hRestr : ∀ D B1 B2, ZFSet.pair D (ZFSet.pair B1 B2) ∈ G → ∀ α ∈ D, ∀ n ∈ ZFSet.omega,
       ∀ z ∈ D, z ∈ apply BG' (ZFSet.pair α n) ↔ z ∈ apply (Sel B1 B2) (ZFSet.pair α n) := by
     intro D B1 B2 hpG α hαD n hn z hzD
@@ -551,7 +551,7 @@ lemma genericLeftSepBase_spec (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (ZFSet.mem_inter.mp ((hL2.2.1 α hα2 n hn).symm ▸ hzn)).1
     exact ZFSet.notMem_empty z (hLp.2.2.2 α hαD n hn β hβD m hm hDisj ▸ ZFSet.mem_inter.mpr ⟨h1r,
       h2r⟩)
-  -- Helper: given any two points `α, β ∈ ω₂^MG`, find a single `p ∈ G` with `α, β ∈ D_p`!
+  -- Given any two points `α, β ∈ ω₂^MG`, find a single `p ∈ G` with `α, β ∈ D_p`.
   have hPairInG : ∀ α ∈ aleph2In MG, ∀ β ∈ aleph2In MG,
       ∃ D B1 B2, ZFSet.pair D (ZFSet.pair B1 B2) ∈ G ∧ IsLeftSepBaseCond M.carrier D B1 B2 ∧ α ∈ D ∧
         β ∈ D := by
@@ -599,7 +599,7 @@ lemma genericLeftSepBase_spec (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     have hα2 : α ∈ aleph2In MG := hAleph2Eq.symm ▸
       ((mem_cntSubsetsIn aleph2In_mem).mp (hCondOfG D B1 B2 hpG).1).2.1 hαD
     exact (hMemBG α hα2 n hn z).mpr ⟨D, B1, B2, hpG, hαD, hz⟩
-  · -- `HasClosedDiscreteAleph2In MG BG'` when `useB1 = false`!
+  · -- `HasClosedDiscreteAleph2In MG BG'` when `useB1 = false`.
     intro hFalse; subst hFalse
     refine ⟨limitOrdsOmega2 M.carrier, hSub limitOrdsOmega2_mem,
       fun x hx => hAleph2Eq.symm ▸ (ZFSet.mem_sep.mp hx).1, ?_, ?_⟩

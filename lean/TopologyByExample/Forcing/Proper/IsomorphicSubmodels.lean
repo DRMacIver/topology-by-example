@@ -458,7 +458,7 @@ private theorem isoStep_exists {M : Set ZFSet.{u}} [TransitiveModel M] (hCH : CH
         exists_congr fun E => and_congr_right fun hE => and_congr
         ⟨fun ⟨u, _, h1, h2⟩ => h2 ▸ h1,
           fun h => ⟨ZFSet.pair D E, ZFSet.pair_mem_prod.mpr ⟨hD, hE⟩, h, rfl⟩⟩ Iff.rfl
-    -- `g` is a partial function from `Triples` surjecting onto `W₂`, so `W₂ ↪ Triples ↪ ω₁`!
+    -- `g` is a partial function from `Triples` surjecting onto `W₂`, so `W₂ ↪ Triples ↪ ω₁`.
     let domG := dom g
     have hDomGM : domG ∈ M := dom_mem hgM
     have hgFn : IsFunction g := by

@@ -648,7 +648,7 @@ theorem rnd_avoid_nullCode_dense {κ π α e_I Φ : ZFSet.{u}}
     obtain ⟨Q₀, hQ₀M, hQ₀Char⟩ := rnd_avoid_nullCode_Q0_mem_and_char (k := k) hκM hωκ hπM hπInj
       hακ he_IM heM heInj hΦFuns hFFunM hFFunFunc hS₀M hS₀Pr idxOf hIdxSpec jSeq RSeq
       (fun m i => (hRSeqSpec m).1 i) (fun m => (hRSeqSpec m).2.2.1)
-    -- `Q₀` is a tree of measure `≥ rndMeas T₀ / 2 > 0`!
+    -- `Q₀` is a tree of measure `≥ rndMeas T₀ / 2 > 0`.
     have hQ₀Tree : rndIsTree Q₀ :=
       ⟨fun s h => hS₀Pr.1.1 ((hQ₀Char s).mp h).1, fun s hs l hl hsub => by
         obtain ⟨hsS₀, hAll⟩ := (hQ₀Char s).mp hs
@@ -690,7 +690,7 @@ theorem rnd_avoid_nullCode_dense {κ π α e_I Φ : ZFSet.{u}}
     have hQLe : poset.Le (ZFSet.pair e Q) (ZFSet.pair e₀ T₀) :=
       (randomPoset_le_iff hκM hωκ).mpr ⟨hQP, hp₀, hRan0, fun s hs =>
         ((hQ₀Char s).mp (ZFSet.sep_subset hs)).1⟩
-    -- Prove `(e, Q)` satisfies `rndNullAvoidB1` with witness `zfNat k`!
+    -- Prove `(e, Q)` satisfies `rndNullAvoidB1` with witness `zfNat k`.
     exact ⟨ZFSet.pair e Q, ZFSet.mem_sep.mpr ⟨hQP, Or.inl (rnd_avoid_nullCode_b1_step hκM hωκ hπInj
       hακ he_IInj heInj hRanI hΦFuns idxOf hIdxSpec jSeq RSeq (fun m i => (hRSeqSpec m).1 i |>.2)
       (fun m i => (hFFunSpec m).1 ((hRSeqSpec m).2.2.1 _ |>.mpr ⟨i, rfl⟩))

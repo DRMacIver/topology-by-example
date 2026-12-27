@@ -85,7 +85,7 @@ theorem pfaIter_stage_mem_vStageIn (M : CTM.{u}) {κ f : ZFSet.{u}}
          rw [hEqY, hEqX]⟩
     obtain ⟨U, hUM, hUSpec⟩ := exists_csIterStepU spec hαM hgrM
     -- Build `Fam := { stageB β P_β le_β | β ∈ α } ⊆ V_κ^M`, show `|Fam| ≤ |α| < κ`, hence
-    -- `Fam ∈ V_κ^M`, hence `U = ⋃ Fam ∈ V_κ^M`!
+    -- `Fam ∈ V_κ^M`, hence `U = ⋃ Fam ∈ V_κ^M`.
     have hNe := TransitiveModel.nonempty (M := M.carrier)
     have hStageBAtDef : Definable2 M.carrier (fun β B =>
         ∃ Pβ ∈ M.carrier, ∃ leβ ∈ M.carrier,

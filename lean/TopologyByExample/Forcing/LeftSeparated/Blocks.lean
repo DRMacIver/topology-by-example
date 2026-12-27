@@ -251,7 +251,7 @@ lemma exists_succ_blocks_above {S : ZFSet.{u}}
       (∀ L' ∈ L, StepB L' (restrict r L') (apply r L')) →
       ∃ b ∈ TransitiveModel.funsIn M ZFSet.omega (aleph2In M), StepB L r b := by
     intro L hLW r hrM hrFunc _
-    -- `U := S ∪ ⋃_{b' ∈ ran r} ran b'` is a countable subset of `ω₂^M`!
+    -- `U := S ∪ ⋃_{b' ∈ ran r} ran b'` is a countable subset of `ω₂^M`.
     let Rels := ZFSet.sep (fun z => ∃ b' ∈ ran r, z ∈ ran b') (aleph2In M)
     have hRelsM : Rels ∈ M := by
       have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -270,7 +270,7 @@ lemma exists_succ_blocks_above {S : ZFSet.{u}}
         ((TransitiveModel.mem_funsIn hW h2M).mp (ZFSet.pair_mem_prod.mp (hrFunc.1 hL')).2).2
       exact ⟨k, (ZFSet.pair_mem_prod.mp (hb'F.1 hkb)).1, hkb⟩
     have hRelsCnt : IsCountableIn M Rels := by
-      -- Map `(L', k) ∈ L × ω` to `apply (apply r L') k`, surjecting onto `Rels`!
+      -- Map `(L', k) ∈ L × ω` to `apply (apply r L') k`, surjecting onto `Rels`.
       have hLM : L ∈ M := hT hW hLW
       have hLWM : ZFSet.prod L ZFSet.omega ∈ M := TransitiveModel.prod_mem hLM hW
       have hLWCnt : IsCountableIn M (ZFSet.prod L ZFSet.omega) :=

@@ -70,7 +70,7 @@ private theorem splittingColumnsIn_of_holds {v : UniverseProfile} {W N : CTM.{u}
   hN.splittingColumnsIn hc hW <| not_not.mp fun h' ↦
     Bool.false_ne_true (hv.symm.trans (h.largePower.mpr h'))
 
-/-- **Model 13, the Miller model, with the splitting columns condition.** -/
+/-- **The Miller model with the splitting columns condition.** -/
 theorem exists_ctm_miller_splittingColumns :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ ¬ CHIn N.carrier ∧

@@ -12,10 +12,10 @@ public import TopologyByExample.Forcing.FormulaMeta.HTheta
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
-# Product-ccc dichotomy
+# The countable chain condition of a product
 
-Uses the common ground order lift, `NameReading.lean`, `HasCCC.of_relation`,
-and `FormulaMeta.u_hasCCCRel`:
+Let `P` have the countable chain condition. If `Q` has it in every generic extension by `P`, then
+the product `P × Q` has it. Otherwise a condition of `P` forces that `Q` does not have it.
 
 - `prodPoset_le_iff_mem` and `prodPoset_ccc_symm`.
 - `pieces_of_ccc` and `possible_of_ccc`.

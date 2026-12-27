@@ -62,7 +62,7 @@ lemma isCountableIn_sUnion_omega {F : ZFSet.{u}} (hFM : F ∈ M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hUM : ZFSet.sUnion (ran F) ∈ M := TransitiveModel.sUnion_mem (ran_mem hFM)
-  -- For each `n ∈ ω`, pick an injection `e_n : apply F n ↪ ω` using `TransitiveModel.choice`!
+  -- For each `n ∈ ω`, pick an injection `e_n : apply F n ↪ ω` using `TransitiveModel.choice`.
   let InjSet := ZFSet.sep (fun e => ∃ a ∈ ran F, IsInjection a ZFSet.omega e)
     (TransitiveModel.powersetIn M (ZFSet.prod (ZFSet.sUnion (ran F)) ZFSet.omega))
   have hInjSetM : InjSet ∈ M := by
@@ -113,7 +113,7 @@ lemma isCountableIn_sUnion_omega {F : ZFSet.{u}} (hFM : F ∈ M)
       exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sUnion.mpr ⟨apply F n, haRan, hx⟩, hy⟩
     exact ⟨e, ZFSet.mem_sep.mpr ⟨(TransitiveModel.mem_powersetIn
       (TransitiveModel.prod_mem hUM hW)).mpr ⟨heM, heSub⟩, apply F n, haRan, heInj⟩, heInj⟩
-  -- Map `x ∈ ⋃ ran F` to `(n, e_n(x)) ∈ ω × ω` where `n` is least with `x ∈ apply F n`!
+  -- Map `x ∈ ⋃ ran F` to `(n, e_n(x)) ∈ ω × ω` where `n` is least with `x ∈ apply F n`.
   let Φ := ZFSet.sep (fun pr => ∃ x ∈ ZFSet.sUnion (ran F),
       ∃ n ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega, pr = ZFSet.pair x (ZFSet.pair n k) ∧
         (∃ a ∈ ran F, ZFSet.pair n a ∈ F ∧ x ∈ a ∧
@@ -422,7 +422,7 @@ private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : 
   have hSubD : ∀ k ∈ ZFSet.omega, apply Dseq k ⊆ D := fun k hk x hx =>
     ZFSet.mem_sUnion.mpr ⟨apply Dseq k, mem_ran.mpr ⟨k, pair_apply_mem hDFn (hDdom ▸ hk)⟩, hx⟩
   obtain ⟨B, hBMem, hBFunc, hMemB⟩ := leftSep_union_mk hDM hBM hDFn hDdom hBFn hBdom hDCnt hBase
-  -- Helper: given `k1, k2 ∈ ω`, there is `m ∈ ω` with `k1 ≤ m` and `k2 ≤ m`!
+  -- Given `k1, k2 ∈ ω`, there is `m ∈ ω` with `k1 ≤ m` and `k2 ≤ m`.
   have hMaxW : ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega,
       ∃ m ∈ ZFSet.omega, (j = m ∨ j ∈ m) ∧ (k = m ∨ k ∈ m) := by
     intro j hj k hk
@@ -431,7 +431,7 @@ private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : 
     · exact ⟨k, hk, Or.inr hlt, Or.inl rfl⟩
     · exact ⟨j, hj, Or.inl rfl, Or.inl rfl⟩
     · exact ⟨j, hj, Or.inl rfl, Or.inr hgt⟩
-  -- Prove `LeftSepLe D_k B_k D B` for all `k ∈ ω` first (it makes `IsLeftSepBase` 1-liners)!
+  -- Prove `LeftSepLe D_k B_k D B` for all `k ∈ ω` first.
   have hLeAll : ∀ k ∈ ZFSet.omega, LeftSepLe (apply Dseq k) (apply Bseq k) D B := by
     intro k hkW
     refine ⟨hSubD k hkW, fun α hαk n hnW => ?_, fun α hαk n hnW β hβk m hmW hInc => ?_,
@@ -538,7 +538,7 @@ theorem leftSepBasePoset_countablyClosed : IsCountablyClosedIn M (leftSepBasePos
   have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   intro f hfFuns hDesc
   obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn hW (leftSepBasePoset M).P_mem).mp hfFuns
-  -- Extract the 3 coordinate `ω`-sequences `Dseq, B1seq, B2seq ∈ M`!
+  -- Extract the 3 coordinate `ω`-sequences `Dseq, B1seq, B2seq ∈ M`.
   let Dseq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ D ∈ cntSubsetsIn M (aleph2In M),
       pr = ZFSet.pair k D ∧ ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
         ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f)

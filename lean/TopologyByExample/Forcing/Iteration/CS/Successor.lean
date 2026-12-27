@@ -216,7 +216,7 @@ theorem csIter_succ_coord_name {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec
   have hpM := ((mem_heredCardLtIn hθM hθReg.1).mp (hEl.2.2.1 hpN)).1
   obtain ⟨τ_top, hτtN, hτtB, hτtMem⟩ := csIter_reflect_tau_top spec hθM hθReg hWθ hγ hEl h2PN
   have hτtM := hTrans Qγ.B_mem hτtB
-  -- Mix over `Pγ` below `r₀`!
+  -- Mix over `Pγ` below `r₀`.
   let Φ (w σ : ZFSet.{u}) : Prop :=
     ∃ s ∈ Pγ1.P, ForcesEq Pβ (restrict w β) p_dot (check ∅ s) ∧
       ((ZFSet.pair γ σ ∈ s ∧ ForcesMem Pγ w σ Qγ.qP) ∨
@@ -317,7 +317,7 @@ theorem csIter_succ_coord_name {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec
     intro G hG hr₀G
     rw [(truth_eq hG hτ₀M hτmM (Qγ.B_names τ₀ hτ₀B) hτmName).mpr ⟨r₀, hr₀G, hr₀Eq⟩]
     exact (truth_mem hG hτmM Qγ.Q_P_mem hτmName Qγ.Q_P_name).mpr ⟨r₀, hr₀G, hr₀MixMem⟩
-  -- Helper: evaluate `τ₀` in any `G ∋ r₀`!
+  -- Evaluate `τ₀` in any `G ∋ r₀`.
   have hEvalτ₀ : ∀ (G : Set ZFSet.{u}) (hG : IsGeneric Pγ G), r₀ ∈ G →
       let Gβ := { p | p ∈ Pβ.P ∧ p ∈ G }
       (γ ∈ dom (val Gβ p_dot) → val G τ₀ = val G (apply (val Gβ p_dot) γ)) ∧

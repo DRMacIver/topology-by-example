@@ -270,7 +270,7 @@ lemma exists_leftSepBase_code {d D B1 B2 α n : ZFSet.{u}} (hd2 : d ∈ aleph2In
   let αc := ordCollapse T α
   have hαcθ : αc ∈ θ := mem_ordType.mpr ⟨α, hαT, rfl⟩
   have hαc1 : αc ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hαcθ hθ1
-  -- Build `C := (R × {0}) ∪ (θ × {1}) ⊆ S := (d ∪ ω₁) × 2` and `ψ : D ↔ C` in `M`!
+  -- Build `C := (R × {0}) ∪ (θ × {1}) ⊆ S := (d ∪ ω₁) × 2` and `ψ : D ↔ C` in `M`.
   let S := ZFSet.prod (d ∪ aleph1In M) (zfNat.{u} 2)
   have hSM : S ∈ M := TransitiveModel.prod_mem (TransitiveModel.union_mem hdM h1M) h2NatM
   let C := ZFSet.prod R {zfNat.{u} 0} ∪ ZFSet.prod θ {zfNat.{u} 1}
@@ -448,7 +448,7 @@ lemma leftSepBaseHasCode_unique {d p α n c1 c2 : ZFSet.{u}}
   have hTOrd : ∀ x ∈ T, ZFSet.IsOrdinal x := fun x hx =>
     isOrdinal_aleph2In.mem (hDSub (ZFSet.mem_sep.mp hx).1)
   have h01Ne : zfNat.{u} 0 ≠ zfNat.{u} 1 := fun h => by have := zfNat_injective h; omega
-  -- Extract the order-isomorphisms `g1 : T ↔ θ1` and `g2 : T ↔ θ2` from `ψ1, ψ2`!
+  -- Extract the order-isomorphisms `g1 : T ↔ θ1` and `g2 : T ↔ θ2` from `ψ1, ψ2`.
   let g1 := ZFSet.sep (fun pr => ∃ x ∈ T, ∃ ξ ∈ θ1,
       ZFSet.pair x (ZFSet.pair ξ (zfNat.{u} 1)) ∈ ψ1 ∧ pr = ZFSet.pair x ξ) (ZFSet.prod T θ1)
   let g2 := ZFSet.sep (fun pr => ∃ x ∈ T, ∃ ξ ∈ θ2,

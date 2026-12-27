@@ -126,7 +126,7 @@ theorem twoStep_exists_generic_coord (M : CTM.{u}) (P : ForcingPoset M.carrier)
       exact (truth_mem hG hτ₀M Q.Q_P_mem (Q.B_names τ₀ hτ₀B) Q.Q_P_name).mpr ⟨q, hqG, hqτ₀⟩
     have hPowQHG := twoStep_powerset_Q_mem_heredCardLtIn M P Q hθM hθReg hWθ hPowH
       hQP_NM hQP_NName hQP_NInj2 hQP_NMem hG hθRegG (hNGEl.2.2.1 hQP_in_NG) (hQP_NVal G hG)
-    -- Apply properness of `Q.eval hG` in `MG`!
+    -- Apply properness of `Q.eval hG` in `MG`.
     obtain ⟨y, hyP, hyLe, hyGen⟩ :=
       hQProp G hG hqG θ hθMG hθRegG h1θG hPowQHG (genericSubmodel P N G) hNGEl
         hQP_in_NG hQle_in_NG (val G τ₀) hτ₀_in_QP hτ₀_in_NG
@@ -169,10 +169,10 @@ theorem twoStep_exists_generic_coord (M : CTM.{u}) (P : ForcingPoset M.carrier)
       exact (truth_mem hK hσ₀M Q.Q_P_mem hσ₀Name Q.Q_P_name).mpr ⟨r₁, hr₁K, hr₁Mem⟩
     exact ⟨r', hr'P, (hr'5.trans hr₅4).trans hr₄r, σ, hσB,
       hr'Mem, hr₂Le.mono (hr'5.trans hr₅2), hr₃NG.mono hr'3⟩
-  -- Mix!
+  -- Mix.
   obtain ⟨A, τ_mix, hAM, hAAnti, hASpec, hAPred, hτmM, hτmName⟩ :=
     mixName_exists M P hqP Q.B_mem Q.B_names hΦDef hΦDense
-  -- Every `G ∋ q` meets `A`!
+  -- Every `G ∋ q` meets `A`.
   have hGMeetsA : ∀ (G : Set ZFSet.{u}) (hG : IsGeneric P G), q ∈ G → ∃ a ∈ A, a ∈ G := by
     intro G hG hqG
     let E := ZFSet.sep (fun w => ∃ a ∈ A, P.Le w a) P.P
@@ -256,7 +256,7 @@ theorem twoStep_isProper (M : CTM.{u}) (P : ForcingPoset M.carrier) (Q : ForcedP
   have hHTrans := heredCardLtIn_isTransitive hθM hθReg.1
   have h2PH : twoStepP M P Q ∈ heredCardLtIn M.carrier θ := hEl.2.2.1 h2PN
   have h2LeH : twoStepLe M P Q ∈ heredCardLtIn M.carrier θ := hEl.2.2.1 h2LeN
-  -- Reflect `P.P ∈ N` (as `dom (twoStepP M P Q)`), `P.le ∈ N`, and `𝒫^M(P.P) ∈ H(θ)^M`!
+  -- Reflect `P.P ∈ N` (as `dom (twoStepP M P Q)`), `P.le ∈ N`, and `𝒫^M(P.P) ∈ H(θ)^M`.
   have hPN : P.P ∈ N := by
     have hDomP : P.P = dom (twoStepP M P Q) := by
       ext p; rw [mem_dom]

@@ -276,7 +276,7 @@ private lemma exists_leftSepBase_reps_bound (hGCH : GCHIn M)
              (Delta0Pred.mem_const hdM 4).not.toDefinable)))))))))
     exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
       simp only [Function.comp_apply, envCons_zero, envCons_succ]) hAmbM
-  -- 2. Well-order `S` via `TransitiveModel.choice hSM` → surjection `W : θS ↠ S`!
+  -- 2. Well-order `S` via `TransitiveModel.choice hSM` → surjection `W : θS ↠ S`.
   obtain ⟨θS, hθSM, hθSOrd, W, hWM, hWFunc, hWSurj⟩ := TransitiveModel.choice hSM
   have hUnpackS : ∀ x ∈ S, ∃ q β n, x = ZFSet.pair q (ZFSet.pair β n) ∧
       q ∈ (leftSepBasePoset M).P ∧ β ∈ aleph2In M ∧ n ∈ ZFSet.omega ∧ Pred q β n ∧
@@ -285,7 +285,7 @@ private lemma exists_leftSepBase_reps_bound (hGCH : GCHIn M)
     obtain ⟨_, q, hq, β, hβ, n, hn, rfl, hPr, Dq, _, B1, _, B2, _, hqE, hβD, hβNd⟩ :=
       ZFSet.mem_sep.mp hx
     exact ⟨q, β, n, rfl, hq, hβ, hn, hPr, Dq, B1, B2, hqE, hβD, hβNd⟩
-  -- 3. Define `RepsIdx := { ξ ∈ θS | ∀ ξ' ∈ ξ, ¬ SameIso (W ξ') (W ξ) }`!
+  -- 3. Define `RepsIdx := { ξ ∈ θS | ∀ ξ' ∈ ξ, ¬ SameIso (W ξ') (W ξ) }`.
   have hIsoDef := definable_leftSepBaseIsomOver (M := M)
   let RepsIdx := ZFSet.sep (fun ξ => ∀ ξ' ∈ ξ, ∀ x' ∈ S, ZFSet.pair ξ' x' ∈ W →
       ∀ x ∈ S, ZFSet.pair ξ x ∈ W →
@@ -319,7 +319,7 @@ private lemma exists_leftSepBase_reps_bound (hGCH : GCHIn M)
         obtain ⟨q, β, n, h1, h2, h3, h4, _, h6⟩ := hUnpackS x hx
         exact ⟨q, β, n, h1, h2, h3, h4, h6⟩)
       (fun _ h => (ZFSet.mem_sep.mp h).1) (fun _ h => (ZFSet.mem_sep.mp h).2)
-  -- 5. Bound `U := {d} ∪ ⋃_{ξ ∈ RepsIdx} Dom(W ξ)` below some `y ∈ ω₂^M`!
+  -- 5. Bound `U := {d} ∪ ⋃_{ξ ∈ RepsIdx} Dom(W ξ)` below some `y ∈ ω₂^M`.
   -- Map `ξ ∈ RepsIdx` to `Dom(W ξ)` (`F : RepsIdx → cntSubsetsIn M ω₂^M`):
   let F := ZFSet.sep (fun pr => ∃ ξ ∈ RepsIdx, ∃ D ∈ cntSubsetsIn M (aleph2In M),
       pr = ZFSet.pair ξ D ∧ ∃ x ∈ S, ZFSet.pair ξ x ∈ W ∧
@@ -379,7 +379,7 @@ private lemma exists_leftSepBase_reps_bound (hGCH : GCHIn M)
         (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 1))) hU0Inj1
   obtain ⟨y, hy2, hyBound⟩ := exists_bound_of_aleph1_subset_aleph2 hUM hUSub hUInj1
   refine ⟨y, hy2, hyBound d (ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_singleton.mpr rfl))), ?_⟩
-  -- 6. Given any `(q, β, n)` in `S`, pick the least `ξ0 ∈ θS` equivalent to `(q, β, n)`!
+  -- 6. Given any `(q, β, n)` in `S`, pick the least `ξ0 ∈ θS` equivalent to `(q, β, n)`.
   intro q hqP β hβ2 n hnW hPr ⟨Dq, B1q, B2q, hqEq, hβDq, hβNd⟩
   have hCondQ : IsLeftSepBaseCond M Dq B1q B2q := by
     obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hqP
@@ -806,13 +806,13 @@ lemma exists_leftSepBase_reflection_chain (hGCH : GCHIn M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   obtain ⟨γ, hγM, hγFunc, hγStep⟩ := exists_leftSepBase_reflection_seq hGCH hPred
-  -- `γ` is strictly increasing on `ω₁^M`!
+  -- `γ` is strictly increasing on `ω₁^M`.
   have hγMono : ∀ i1 ∈ aleph1In M, ∀ i2 ∈ aleph1In M, i1 ∈ i2 → apply γ i1 ∈ apply γ i2 := by
     intro i1 hi1 i2 hi2 h12
     have hP := pair_apply_mem (isFunction_of_isFunc hγFunc) (dom_eq_of_isFunc hγFunc ▸ hi1)
     have hRes : ZFSet.pair i1 (apply γ i1) ∈ restrict γ i2 := pair_mem_restrict.mpr ⟨hP, h12⟩
     exact (hγStep i2 hi2 i1 h12 (apply γ i1) (mem_ran.mpr ⟨i1, hRes⟩) hRes).1
-  -- `γStar := sUnion (ran γ) ∈ ω₂^M`!
+  -- `γStar := sUnion (ran γ) ∈ ω₂^M`.
   let γStar := ZFSet.sUnion (ran γ)
   have hReg2 := isRegularCardinalIn_cardSuccIn (M := M) h1M isCardinalIn_aleph1In
     (omega_subset_alephNatIn 1)
@@ -839,9 +839,9 @@ lemma exists_leftSepBase_reflection_chain (hGCH : GCHIn M)
     exact ZFSet.mem_sUnion.mpr ⟨apply γ (zfSucc i), mem_ran.mpr ⟨zfSucc i,
       pair_apply_mem (isFunction_of_isFunc hγFunc) (dom_eq_of_isFunc hγFunc ▸ hsi)⟩,
       hγMono i hi (zfSucc i) hsi (mem_zfSucc_self i)⟩
-  -- Prove reflection at `γStar`!
+  -- Prove reflection at `γStar`.
   refine ⟨γStar, hγStar2, fun Dq Bq1 Bq2 β n hCondQ hβDq hβNStar hnW hPrQ => ?_⟩
-  -- `Dq ∩ γStar` is countable, so `∃ i ∈ ω₁^M, Dq ∩ γStar ⊆ apply γ i`!
+  -- `Dq ∩ γStar` is countable, so `∃ i ∈ ω₁^M, Dq ∩ γStar ⊆ apply γ i`.
   obtain ⟨hDqM, hDqSub, hDqCnt⟩ := (mem_cntSubsetsIn h2M).mp hCondQ.1
   have hγStarM : γStar ∈ M := hT h2M hγStar2
   let Rstar := Dq ∩ γStar

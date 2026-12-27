@@ -125,7 +125,7 @@ theorem isProperIn_of_isCountablyClosed (poset : ForcingPoset M)
           ∃ ξ ∈ γ, ZFSet.pair ξ q ∈ e ∧
             ∀ η ∈ ξ, ∀ q' ∈ poset.P, ZFSet.pair η q' ∈ e →
               ¬ (q' ∈ N ∧ q' ∈ D ∧ poset.Le q' prev))) poset.P
-    -- Define `step(n, r) = ⋃₀ (G n r)` so each stage is a single condition in `poset.P ∩ N`!
+    -- Define `step(n, r) = ⋃₀ (G n r)` so each stage is a single condition in `poset.P ∩ N`.
     let H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun n r => ZFSet.sUnion (G n r)
     have hHM : ∀ n ∈ M, ∀ r ∈ M, H n r ∈ M := fun n hn r hr =>
       TransitiveModel.sUnion_mem (hGM n hn r hr)

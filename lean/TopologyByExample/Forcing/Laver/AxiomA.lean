@@ -417,7 +417,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
     · exact (hMemS _).mpr (Or.inl ⟨hT.2.2.1 v hvT m hm, fun x hx => hvt (ZFSet.sep_subset hx)⟩)
     · have hFTree := mem_laverP.mp (hFWit u huI).1
       exact (hMemS _).mpr (Or.inr ⟨u, huI, hFTree.2.2.1 v hvF m hm⟩)
-  -- Show `{a ∈ A | Compat S a} ⊆ {a ∈ A | ∃ u ∈ I, Compat (F u) a}`!
+  -- Show `{a ∈ A | Compat S a} ⊆ {a ∈ A | ∃ u ∈ I, Compat (F u) a}`.
   have hCompatSub : ZFSet.sep (fun a => (laverPoset M).Compat S a) A ⊆
       ZFSet.sep (fun a => ∃ u ∈ I, (laverPoset M).Compat (apply F u) a) A := by
     intro a ha
@@ -442,7 +442,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
     have ⟨hdomt, hsnSubV⟩ := exists_snoc_subset_of_ssubset htFin (hWT.2.1 hvW) htv hvne.symm
     let k₀ := apply v (dom t)
     have hk₀W : k₀ ∈ ZFSet.omega.{u} := finSeqs_apply_mem_omega (hWT.2.1 hvW) hdomt
-    -- Show `v ∈ apply F (snoc t k₀)` with `snoc t k₀ ∈ I`!
+    -- Show `v ∈ apply F (snoc t k₀)` with `snoc t k₀ ∈ I`.
     have hvNotLe : ¬ v ⊆ t := fun hvt => hvne (ZFSet.ext fun x => ⟨fun h => hvt h, fun h => htv h⟩)
     obtain ⟨u, huI, hvFu⟩ : ∃ u ∈ I, v ∈ apply F u :=
       ((hMemS v).mp (hWSSub hvW)).resolve_left fun h => hvNotLe h.2
@@ -456,7 +456,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
       · exact (apply_eq_of_mem (finSeqs_isFunction (hWT.2.1 hvW))
           (hge (mem_snoc.mpr (Or.inl rfl)))).symm
     subst hk₁Eq
-    -- Now `laverSubtree W v ⊆ apply F (snoc t k₀) ∩ a`!
+    -- Now `laverSubtree W v ⊆ apply F (snoc t k₀) ∩ a`.
     have hSubW : IsLaverTree M (laverSubtree W v) :=
       (isLaverTree_laverSubtree hWT hwSt hvW hwv).1
     have hSubF : laverSubtree W v ⊆ apply F (snoc t k₀) := by
@@ -626,7 +626,7 @@ private theorem laver_axiomA_zero {T s A : ZFSet.{u}} (hT : IsLaverTree M T)
       · have heq : t = s := ZFSet.ext fun x => ⟨fun h => hts h, fun h => hst h⟩
         exact heq ▸ hNotGood
       · exact (ZFSet.mem_sep.mp htBad).2
-    -- Yet `W` witnesses `LaverGood M T A t`!
+    -- Yet `W` witnesses `LaverGood M T A t`.
     have hWSubTree : W ⊆ laverSubtree T t := fun u hu =>
       ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp (hWSubBad hu)).1, htSt.2.1 u hu⟩
     have hOnlyA : ZFSet.sep (fun a' => (laverPoset M).Compat W a') A ⊆ ({a} : ZFSet.{u}) := by
@@ -644,7 +644,7 @@ private theorem laver_axiomA_zero {T s A : ZFSet.{u}} (hT : IsLaverTree M T)
       isCountableIn_of_subset hSepM (TransitiveModel.singleton_mem (hTrans hAM haA))
         hOnlyA (isCountableIn_singleton (hTrans hAM haA))
     exact htNotGood ⟨W, hWP, hWSubTree, htSt, hWCnt⟩
-  · -- Empty compatible set -> `Tbad` witnesses `LaverGood M T A s`!
+  · -- Empty compatible set -> `Tbad` witnesses `LaverGood M T A s`.
     have hEmpty : ZFSet.sep (fun a => (laverPoset M).Compat Tbad a) A = ∅ := by
       ext a; simp only [ZFSet.mem_sep, ZFSet.notMem_empty, iff_false, not_and]
       intro haA hComp; exact hEx ⟨a, haA, hComp⟩

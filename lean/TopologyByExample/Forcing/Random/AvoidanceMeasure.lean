@@ -606,7 +606,7 @@ theorem rnd_avoid_nullCode_level_meas {κ e₀ T₀ e_I e Φ : ZFSet.{u}} {k m�
           mem_rndFinUnion.mpr ⟨eProd a ⟨m, hm⟩, hWSubR (eProd a) ⟨m, hm⟩ ha⟩⟩
     have hUallGe : 1 - 1 / (4 * (m₀ : ℝ)) ≤ rndMeas Uall :=
       rnd_avoid_nullCode_uall_meas hm₀Pos j R hRPr hUMeas (n + 1)
-    -- Prune each positive-measure `W σ` to preserve measure under pullback!
+    -- Prune each positive-measure `W σ` to preserve measure under pullback.
     let Wp (a : Fin jProd) : ZFSet.{u} := rndPrune (W (eProd a))
     have hWpMeas : ∀ a, rndMeas (Wp a) = rndMeas (W (eProd a)) :=
       fun a => rndMeas_rndPrune (hWTree (eProd a))
@@ -627,7 +627,7 @@ theorem rnd_avoid_nullCode_level_meas {κ e₀ T₀ e_I e Φ : ZFSet.{u}} {k m�
       fun a b hab => rnd_pullback_prune_disj hκM hωκ he_IF he_IInj hCovI heF heInj hRanI
         (hWM (eProd a)) (hWTree (eProd a)) (hWM (eProd b)) (hWTree (eProd b))
         (hWDisj (eProd a) (eProd b) fun h => hab (eProd.injective h))
-    -- Now bound each term `rndMeas (S₀ ∩ PullW a)` against `rndFinInter S₀ G (n + 1)`!
+    -- Now bound each term `rndMeas (S₀ ∩ PullW a)` against `rndFinInter S₀ G (n + 1)`.
     let FinG := rndFinInter S₀ G (n + 1)
     have hFinGTree : rndIsTree FinG := rndFinInter_isTree hS₀Pr.1 hGTree (n + 1)
     have hTermLe : ∀ a : Fin jProd,
@@ -636,7 +636,7 @@ theorem rnd_avoid_nullCode_level_meas {κ e₀ T₀ e_I e Φ : ZFSet.{u}} {k m�
       fun a => rnd_avoid_nullCode_term_le hκM hωκ hp₀ he_IF he_IInj hCovI heF heInj hRan0 hRanI
         hΦFuns hNoB2 idx hIdxInj hIdxDisj hIdxCompat j R hRM hRPr hRPos hRDec (eProd a)
         (hWM (eProd a)) (hWTree (eProd a)) (hWSubR (eProd a)) rfl
-    -- Sum `hTermLe` over all `a : Fin jProd`!
+    -- Sum `hTermLe` over all `a : Fin jProd`.
     let PU := rndFinUnion PullW
     have hPUMeas : rndMeas PU = rndMeas Uall := by
       rw [rndMeas_rndFinUnion_eq_sum hPullWTree hPullWDisj, hUallEq,

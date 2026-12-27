@@ -11,10 +11,10 @@ import TopologyByExample.Forcing.FormulaMeta.Lib
 /-!
 # Countable and binary operations on deterministic Borel codes
 
-Completes `BorelOps.lean` with:
+The countable operations on codes, and the binary ones as a special case:
 
 1. **Countable union**: `hasEval_unionCode`, `evalCodeOn_unionCode`.
-2. **Countable intersection**: `interCode` via De Morgan's law, with `*_mem`,
+2. **Countable intersection**: `interCode`, by De Morgan's law, with `*_mem`,
    `*_sub_codeBase`, `hasEval_interCode`, `evalCodeOn_interCode`.
 3. **Binary operations & constants**: `pairUnionCode`, `pairInterCode`,
    `emptyCode`, and `topCode`, each with `*_mem`, `*_sub_codeBase`,
@@ -34,7 +34,7 @@ open TransitiveModel FormulaMeta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-! ### 1. Definability helpers -/
+/-! ### 1. Definability -/
 
 private theorem pair_lr_mem {a b : ZFSet.{u}} (hm : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V :=
   have hT := TransitiveModel.trans (M := V)
@@ -164,7 +164,7 @@ private theorem def_eq_negCode_apply {F : ZFSet.{u}} (hF : F ∈ V) :
 
 /-! ### 2. Countable union (`hasEval_unionCode`, `evalCodeOn_unionCode`) -/
 
-/-- Helper selecting a family of evaluations, a uniform rank bound, and union membership. -/
+/-- A family of evaluations, a uniform rank bound, and union membership. -/
 private theorem exists_union_witness {U F : ZFSet.{u}} {n : ℕ} {A : ZFSet.{u} → ZFSet.{u}}
     (hU : U ∈ V) (hF : F ∈ V)
     (hev : ∀ k ∈ ZFSet.omega.{u}, HasEval V U (zfNat n) (apply F k) (A k)) :

@@ -192,7 +192,7 @@ private theorem rndPrune_pruned {A : ZFSet.{u}} (hA : rndIsTree A) :
   have hDomS : dom s = zfNat.{u} n := dom_eq_of_isFunc hsF
   rw [hDomS]
   by_contra hNo; push Not at hNo
-  -- Neither `s^0` nor `s^1` has arbitrarily long extensions in `A`, so `s` stops at finite height!
+  -- Neither `s^0` nor `s^1` has arbitrarily long extensions in `A`, so `s` stops at finite height.
   have hStop : ∀ b : Fin 2, ∃ M_b : ℕ, ∀ t ∈ A, zfNat.{u} M_b ⊆ dom t →
       ¬ (insert (ZFSet.pair (zfNat.{u} n) (zfNat.{u} b.val)) s ⊆ t) := by
     intro b

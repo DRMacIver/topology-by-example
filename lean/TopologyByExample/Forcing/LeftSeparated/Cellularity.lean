@@ -386,7 +386,7 @@ private lemma genericLeftSepBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
     let ξ2 := zfSucc B
     have hξ22 : ξ2 ∈ aleph2In M.carrier :=
       zfSucc_mem_of_isCard h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hB2
-    -- Decide `τ(ξ2̌) = (α2̌, n2̌)` below `s`!
+    -- Decide `τ(ξ2̌) = (α2̌, n2̌)` below `s`.
     obtain ⟨q0, hq0P, hq0s, α2, hα22, n2, hn2W, hq0F⟩ :
         ∃ q ∈ poset.P, poset.Le q s ∧ ∃ α ∈ aleph2In M.carrier, ∃ n ∈ ZFSet.omega, FVal q ξ2 α n :=
           by
@@ -560,7 +560,7 @@ lemma genericLeftSepBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       simp only [envCons_zero, envCons_succ]
       exact ⟨fun ⟨pr, _, hpr, hq⟩ => hpr ▸ hq,
         fun h => ⟨ZFSet.pair (ρ 2) (ρ 3), TransitiveModel.pair_mem (hρ 2) (hρ 3), rfl, h⟩⟩
-  -- Helper: `ForcesVal q ξ α n := ForcesMem poset q (check poset.one (pair ξ (pair α n))) τ`!
+  -- `ForcesVal q ξ α n := ForcesMem poset q (check poset.one (pair ξ (pair α n))) τ`.
   let FVal : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun q ξ α n =>
     ForcesMem poset q (check poset.one (ZFSet.pair ξ (ZFSet.pair α n))) τ
   have hFValDef : DefinablePred M.carrier (fun ρ => FVal (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=
@@ -634,7 +634,7 @@ lemma genericLeftSepBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
            (hInBase.reindex (fun | 0 => 6 | 1 => 3 | 2 => 2 | 3 => 1 | 4 => 0 | n => n))))))))))
     exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
       simp only [Function.comp_apply, envCons_zero, envCons_succ]) hPM
-  -- Helper to pack `r ∈ Dhit` from concrete witnesses!
+  -- Helper to pack `r ∈ Dhit` from concrete witnesses.
   have hMkDhit : ∀ Dr Br1 Br2, IsLeftSepBaseCond M.carrier Dr Br1 Br2 →
       ∀ ξ1 ∈ aleph2In M.carrier, ∀ ξ2 ∈ aleph2In M.carrier, ξ1 ≠ ξ2 →
       ∀ α1 ∈ Dr, ∀ n1 ∈ ZFSet.omega, ∀ α2 ∈ Dr, ∀ n2 ∈ ZFSet.omega,
@@ -669,7 +669,7 @@ lemma genericLeftSepBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       genericLeftSepBase_cellularity_dense M hGCH useB1 hτM hτName hp₀P hp₀Spec hsP hsp₀
     exact ⟨_, hMkDhit Dr Br1 Br2 hCR ξ1 hξ1 ξ2 hξ2 hne α1 hα1D n1 hn1 α2 hα2D n2 hn2
       hF1 hF2 z hzD hz1 hz2, hrLe⟩
-  -- Meet `Dhit` below `p₀ ∈ G`!
+  -- Meet `Dhit` below `p₀ ∈ G`.
   obtain ⟨r, hrG, hrDhit⟩ := generic_meets_dense_below hG hp₀G hDhitM ZFSet.sep_subset hDense
   obtain ⟨hrP, ξ1, hξ1, ξ2, hξ2, hne, α1, hα1, n1, hn1, α2, hα2, n2, hn2, hF1, hF2,
     Dr, _, Br1, _, Br2, _, rfl, hα1D, hα2D, z, hzD, ⟨U1, _, hU1M, hzU1⟩, ⟨U2, _, hU2M, hzU2⟩⟩ :=

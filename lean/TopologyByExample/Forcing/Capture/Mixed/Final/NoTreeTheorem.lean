@@ -59,7 +59,7 @@ open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
 variable {M : CTM.{u}}
 
-/-- Step 4: an uncountable pair antichain has an uncountable subset whose patterns are all
+/-- An uncountable pair antichain has an uncountable subset whose patterns are all
 supported in one set `C` of the ground model of size at most `ℵ₁`. -/
 private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceData hP)
     {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G)
@@ -150,7 +150,7 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
           ⟨apply_mem hFU (TransitiveModel.trans P_a.P_mem ht), x, hxS, by rw [hgt]⟩,
           by rw [hgt]⟩⟩, hα⟩)⟩
 
-/-- Step 1: a binary Souslin tree `T` of the last model has a name `τ_T` at a cut `i₁ < ω₂`, and
+/-- A binary Souslin tree `T` of the last model has a name `τ_T` at a cut `i₁ < ω₂`, and
 below the same cut there are `p₀ ∈ H` and `r₀ ∈ J` such that `p₀` forces that `r₀` forces `τ_T` to
 be a binary Souslin tree. The names `η_T`, `η_r₀` in the first extension and `ρ_T`, `ρ_r₀`, `ρ_p₀`
 in the ground model evaluate to `τ_T`, `r₀` and `p₀`. -/
@@ -279,7 +279,7 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
       ((congrArg (fun S ↦ val S η_r₀) hpart_s_1).trans hηr_vs), hηr_nκ, hηr_vκ,
     hρT_M, hρT_N, hρT_v, hρr_M, hρr_N, hρr_v, hρp_M, hρp_N, hρp_v, hF_unb⟩
 
-/-- Step 5: if the patterns supported in `C` embed in the horizontal order between `a` and `ω₂`
+/-- If the patterns supported in `C` embed in the horizontal order between `a` and `ω₂`
 of `G'`, then the filters `H_a`, `J_a` at the cut `a` extend to filters at the cut `ω₂` of `G'`
 such that `T` has an uncountable antichain in `M[G'][H'][J']`. -/
 private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
@@ -518,7 +518,7 @@ private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
   exact haux hN_eq (sd.toSource.layout hg') ((sd.recipe_eq hg).trans (sd.recipe_eq hg').symm)
     hmapE hmapT
 
-/-- Step 7: if `p₀` forces the image of the name of `T` to be a binary Souslin tree, and this
+/-- If `p₀` forces the image of the name of `T` to be a binary Souslin tree, and this
 image has the value `T` in `M[G'][H'][J']`, then `T` has no uncountable antichain there. -/
 private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
@@ -779,7 +779,7 @@ private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
       (sd.recipe_eq hg) (sd.recipe_eq hg') hi h1 h2 g1 g2)
     (fun hi ↦ (sd.chainAt hg').hor_ccc hi) hmapE hmapT hprev_c hprev_p hL₂_hor_fits hi₁δ' hH_i₁_gen₂
 
-/-- Step 6: the image of the name of `T` under the bridge has the value `T` in `M[G'][H'][J']`, and
+/-- The image of the name of `T` under the bridge has the value `T` in `M[G'][H'][J']`, and
 the image of `r₀` belongs to `J'`. -/
 private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}

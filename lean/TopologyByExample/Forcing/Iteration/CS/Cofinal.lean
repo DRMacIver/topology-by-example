@@ -419,7 +419,7 @@ theorem csIter_limit_cofinal_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     isCountableIn_of_subset hIM hEl.1 (fun _ hx => (ZFSet.mem_inter.mp hx).1) hEl.2.1
   obtain ⟨e, heM, heSurj⟩ :=
     hasSurjectionIn_of_hasInjectionIn hIM hW (ZFSet.mem_inter.mpr ⟨hβN, hβ⟩) hICnt
-  -- Step function `H(n, r) = if n = ∅ then β else insert (r(k) ∪ e(k)) (r(k) ∪ e(k))`!
+  -- Step function `H(n, r) = if n = ∅ then β else insert (r(k) ∪ e(k)) (r(k) ∪ e(k))`.
   let H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun n r =>
     ZFSet.sUnion (ZFSet.sep (fun y =>
       (n = ∅ ∧ y = β) ∨

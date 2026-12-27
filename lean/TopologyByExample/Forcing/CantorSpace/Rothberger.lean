@@ -151,7 +151,7 @@ private theorem xorRothTree_isPrunedTree {π y k : ZFSet.{u}}
     obtain ⟨a, haDom, _⟩ := hAll m (ZFSet.mem_insert_iff.mpr (Or.inr (ZFSet.mem_insert m m)))
     obtain ⟨b, hab⟩ := mem_dom.mp haDom
     exact (ZFSet.notMem_empty _ hab).elim
-  · -- Pruned: extend `s` at `d = dom s` with `b ≠ y(d)`!
+  · -- Pruned: extend `s` at `d = dom s` with `b ≠ y(d)`.
     classical
     have hsB := (ZFSet.mem_sep.mp hs).1
     obtain ⟨n, hnW, hsF⟩ := mem_finSeqs.mp hsB

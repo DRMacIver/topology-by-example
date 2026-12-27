@@ -89,7 +89,7 @@ theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ �
     rw [realize_ball_of_transitive hTransN (hLiftMem _ ha)] at hR; exact hR
   have hω₁N : aleph1In MG ∈ N_ext.carrier := hLiftω₁ ▸ hLiftMem _ aleph1In_mem
   have hμN : μ ∈ N_ext.carrier := hLiftμ ▸ hLiftMem _ hμMG
-  -- `g := ⋃₀ H' ∈ N_ext` is a partial function `ω₁ ⇀ μ` whose range covers `μ`!
+  -- `g := ⋃₀ H' ∈ N_ext` is a partial function `ω₁ ⇀ μ` whose range covers `μ`.
   let g := ZFSet.sUnion H'
   have hgN : g ∈ N_ext.carrier := TransitiveModel.sUnion_mem hH'N
   have hLiftQFunc : ∀ q ∈ H, IsFunction (liftEmb q) ∧
@@ -149,7 +149,7 @@ theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ �
         (hTransMG Q.P_mem (hH.subset hqH))).mpr hαyq
       rwa [hLiftPair α hαMG y hyMG, hLiftα, hLifty] at h1
     exact ⟨α, hα1, ZFSet.mem_sUnion.mpr ⟨liftEmb q, (hH'Iff _).mpr ⟨q, hqH, rfl⟩, hInLift⟩⟩
-  -- Extend `g` to a total surjection `gTot : ω₁ ↠ μ` in `N_ext`!
+  -- Extend `g` to a total surjection `gTot : ω₁ ↠ μ` in `N_ext`.
   let pad := ZFSet.sep (fun pr => ∃ α ∈ aleph1In MG,
       (¬ ∃ y ∈ μ, ZFSet.pair α y ∈ g) ∧ pr = ZFSet.pair α y₀) (ZFSet.prod (aleph1In MG) μ)
   have hpadN : pad ∈ N_ext.carrier := by
@@ -189,7 +189,7 @@ theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ �
   have hInjN : HasInjectionIn N_ext.carrier μ (aleph1In MG) :=
     hasInjectionIn_of_hasSurjectionIn hμN hω₁N ⟨gTot, hgTotN, hgTotFunc,
       fun y hy => let ⟨α, hα, hαy⟩ := hgSurj y hy; ⟨α, hα, ZFSet.mem_union.mpr (Or.inl hαy)⟩⟩
-  -- Reflect `∃ e, IsInjection μ ω₁ e` back to `MG` via `hLiftElem`!
+  -- Reflect `∃ e, IsInjection μ ω₁ e` back to `MG` via `hLiftElem`.
   obtain ⟨eN, heNN, heNInj⟩ := hInjN
   have hRealN : Realize N_ext.carrier (.ex (ZFFormula.isInjectionF 1 2 0))
       (liftEmb ∘ envCons μ (envCons (aleph1In MG) (fun _ => ∅))) := by
