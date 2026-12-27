@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0923
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.polCellLikeMapSixCubeOntoInfiniteDim
+points: 180
+notes: >-
+  Embed the two-dimensional source in the six-cube by Menger–Nöbeling.
+  Collapse its original fibres and leave the other points alone.
+  The quotient is compact metrizable and contains a closed copy of
+  the infinite-dimensional image. The map has cell-like fibres.
