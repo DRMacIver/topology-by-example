@@ -73,7 +73,7 @@ theorem bounded_hits (hc : HasAleph2CC V Q) (hr : R ∈ V) (ha : a ∈ aleph2In 
   obtain ⟨E, he, heu, hem⟩ := exists_max_antichain_in_subset Q hu ZFSet.sep_subset
   obtain ⟨hm, hac⟩ := (mem_antichainsIn Q).mp he
   have hd : Definable2 V (Hit Q R a) := by zfdef [hit_def Q hr]
-  obtain ⟨b, hb, hh⟩ := MillerReflect.regular_bound hk (regular (regular_two V))
+  obtain ⟨b, hb, hh⟩ := MillerReflect.regular_bound hk (regular_two V).1
     aleph1In_mem_aleph2In hm (hc _ hm hac) hd (fun _ h ↦ (ZFSet.mem_sep.mp (heu h)).2)
   refine ⟨b, hb, fun p hp h ↦ ?_⟩
   obtain ⟨d, hd, q, hq, hqp, hqd⟩ := hem _ (ZFSet.mem_sep.mpr ⟨hp, h⟩)
