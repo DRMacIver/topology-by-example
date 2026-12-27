@@ -15,4 +15,5 @@ notes: >-
   point at every other parameter. Extending the central segment below
   height zero leaves an open neighbourhood of the chosen point unchanged,
   but now every sufficiently small perturbation hits it. Both spaces
-  are contractible metric continua.
+  are contractible metric continua. The examples are not polyhedra. The
+  source also mentions polyhedra, and that case is not treated here.

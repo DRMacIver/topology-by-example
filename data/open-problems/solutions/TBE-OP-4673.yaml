@@ -13,5 +13,5 @@ notes: >-
   would preserve the parameters of the lower tips up to a crossing,
   by winding numbers on small circles. The resulting family of weights
   is excluded by a cubical parity argument. This refutes the homotopy
-  criterion and, by the equivalence recorded for TBE-OP-4674, also
-  the retraction criterion.
+  criterion. The retraction criterion of TBE-OP-4674 is equivalent to
+  it and fails at the same point.

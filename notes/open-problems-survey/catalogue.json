@@ -37581,7 +37581,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 22, p. 308",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open as of 2026. Equivalent to TBE-OP-3372. Either C(P, P) is connected or every nonconstant self-map is a one-point component. Illanes (2012) lists the question as open, together with its version for compact connected sets.",
       "rank": 1212,
       "id": "TBE-OP-1212"
     },
@@ -49447,7 +49447,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 20, p. 308",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes. Every continuous idempotent binary operation on the pseudo-arc is a coordinate projection, so the two coordinate retractions are the only ones.",
       "rank": 1630,
       "id": "TBE-OP-1630"
     },
@@ -60778,7 +60778,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 43 (part 1), p. 374",
       "axioms_or_forcing_note": "ZFC open problem on unstable points of contractible curves.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes. Every contractible curve is a dendroid, and maps arbitrarily close to the identity miss all endpoints of a dendroid at once. This concerns ordinary instability, as in the source, and gives no small homotopy. The parts of Problem 43 on pseudo-contractible and pseudo-deformable curves are separate questions.",
       "rank": 2030,
       "id": "TBE-OP-2030"
     },
@@ -98467,7 +98467,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 66, p. 172",
       "axioms_or_forcing_note": "ZFC (analogous result holds for the Menger universal curve)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every connected subset of C(P, P) containing a homeomorphism is a singleton.",
+      "status_notes": "Equivalent to TBE-OP-1212, which remains open. A nondegenerate connected family of self-maps containing any nonconstant map forces the whole space C(P, P) to be connected.",
       "rank": 3372,
       "id": "TBE-OP-3372"
     },
@@ -128471,7 +128471,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 30, p. 373",
       "axioms_or_forcing_note": "ZFC open problem; asked even when X and Y are finite polyhedra.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No for metric continua, even contractible ones. The counterexample is not a polyhedron. The source also mentions polyhedra, and the recorded solution does not treat that case.",
       "rank": 4438,
       "id": "TBE-OP-4444"
     },
@@ -134336,7 +134336,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 26 (part 1), p. 372",
       "axioms_or_forcing_note": "ZFC open problem; known to hold for all locally compact metric spaces.",
-      "status_notes": "Open in ZFC for general metric spaces.",
+      "status_notes": "No. The apex of the gate space, a contractible Polish space, can be missed by the final maps of arbitrarily small homotopies, but not by any homotopy from the identity at all positive times. The criterion holds for locally compact metric spaces.",
       "rank": 4648,
       "id": "TBE-OP-4673"
     },
@@ -134363,7 +134363,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 26 (part 2), p. 372",
       "axioms_or_forcing_note": "ZFC open problem; equivalent to homotopic unstability on locally compact metric spaces.",
-      "status_notes": "Open in ZFC for general metric spaces.",
+      "status_notes": "No. This criterion is equivalent to that of TBE-OP-4673, and the gate space refutes both.",
       "rank": 4649,
       "id": "TBE-OP-4674"
     },

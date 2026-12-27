@@ -11,8 +11,8 @@ satisfying the hypotheses.
 ## Answers and equivalences
 
 The fifteen entries in the [solution ledger](../../data/open-problems/solutions/)
-added relative to `1e7f54333` comprise five proofs, eight refutations
-and two equivalences. Some have a common example. The award records
+added relative to `1e7f54333` comprise five proofs, nine refutations
+and one equivalence. Some have a common example. The award records
 give the declarations and credit. The links below go to the arguments.
 
 ### Low dimension and separation
@@ -78,17 +78,16 @@ give the declarations and credit. The links below go to the arguments.
   avoids it away from the initial parameter in one space. Every
   sufficiently small perturbation in the other hits the point.
 
-### What happened to the two equivalent questions?
+### Two pairs of equivalent questions
 
-**4674 → 4673, both false.** For a homotopy starting at the identity,
+**4673 and 4674, both false.** For a homotopy starting at the identity,
 missing a given point at every positive time means precisely that
 its fibre under the associated cylinder retraction consists of the
-single initial point. The [equivalence](../../lean/TopologyByExample/OpenProblems/Resolved/UnstablePoint.lean) was recorded
-first. The [gate space](../../content/spaces/gate-space/index.md) subsequently gave
+single initial point. The [equivalence](../../lean/TopologyByExample/OpenProblems/Resolved/UnstablePoint.lean) reduces one
+to the other, and the [gate space](../../content/spaces/gate-space/index.md) gives
 [refutations of both statements](../../lean/TopologyByExample/OpenProblems/Resolved/GatePoint.lean). Its apex can be
 pushed off at the end of arbitrarily small deformations. An
 instantaneous push would contradict a cubical parity computation.
-The description in the award for 4674 records the intervening stage.
 
 **3372 → 1212, still open.** In any nondegenerate connected set of
 self-maps of the pseudo-arc, must all the maps be constant?
@@ -222,7 +221,7 @@ is recorded as solved elsewhere.
 ## A subject index to the remaining matches
 
 The [inventory](verification.md) assigns a core topic to 675 catalogue
-entries. The ledger marks 600 solved and seven merged into other
+entries. The ledger marks 601 solved and six merged into other
 questions. Here are the 68 still marked open, grouped once each
 for lookup. For the original hypotheses, look up the identifier
 in `questions.csv` and follow its file and line number. A question
