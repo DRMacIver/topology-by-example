@@ -684,6 +684,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
+public import TopologyByExample.Forcing.Capture.Models.Joint
 public import TopologyByExample.Forcing.Capture.Models.Result
 public import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 public import TopologyByExample.Forcing.Capture.Models.Trees

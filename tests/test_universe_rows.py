@@ -360,6 +360,21 @@ def test_joint_families(tables):
     assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 52
     assert all(m["UL"] and not m["F"] for m in ladders)
     assert sum(not m["O"] and not m["Hp"] for m in ladders) == 26
+    for check in checks.values():
+        if "UnpredictabilityPrincipleIn" in check["target"]:
+            assert "¬ TopologyByExample.Forcing.CoherentNormality.UnpredictabilityPrincipleIn" not in check["target"]
+            assert not lean.realised[check["label"]]["UC"]
+
+
+@pytest.mark.integration
+def test_continuum_two_covers_every_non_ch_row(tables):
+    lean = Universe("lean", tables)
+    for _, values in tables.realised():
+        row = lean.assignment(values)
+        assert bool(lean.witnesses([*row.items(), ("C2", True)])) == (not row["BN"])
+    # Two cardinal choices for the same random profile, without Souslin trees.
+    row = lean.assignment(lean.realised["realised_random_martin_power"])
+    assert all(lean.witness([*row.items(), ("C2", sign)]) for sign in (False, True))
 
 
 @pytest.mark.integration

@@ -326,8 +326,11 @@ class Universe:
                 add(item["id"], dict(self.literals(item["values"])))
         for item in self.tables.joint:
             # The model of this theorem has the profile of another theorem and further values.
-            add(f"{item['theorem']} ({item['profile']})",
-                found[item["profile"]] | dict(self.literals(item["also"])))
+            values = dict(found[item["profile"]])
+            for code, sign in self.literals(item["also"]):
+                if values.setdefault(code, sign) != sign:
+                    raise ValueError(f"{item['theorem']} reverses {code} in {item['profile']}")
+            add(f"{item['theorem']} ({item['profile']})", values)
         return found
 
     @cached_property
@@ -562,6 +565,9 @@ def joint_claims(_content: Any = None) -> Iterator[dict]:
         name, profile = item["theorem"], item["profile"]
         target = (f"∃ N : {root}.CTM.{{u}}, {root}.UniverseProfile.Holds {records[profile]} N.carrier")
         for code, sign in lean.literals(item["also"]):
+            # A few predicates name the negative property, e.g. unpredictability for ~UC.
+            if f"~{code}" in lean.tables.predicates:
+                code, sign = f"~{code}", not sign
             target += f" ∧ {'' if sign else '¬ '}{root}.{lean.tables.predicates[code]} N.carrier"
         yield claim(f"{name} ({profile})", [], target, " ".join([name, *item["args"]]))
 

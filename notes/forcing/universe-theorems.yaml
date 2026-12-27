@@ -329,7 +329,34 @@ predicates:
   US: UnseparatedStepsIn
   UL: LadderUniformisationIn
   SP: SlalomPropertyIn
+  LB: OneBoundLocalizationIn
+  SE: CoherentNormality.SeparationPrincipleIn
+  "~UC": CoherentNormality.UnpredictabilityPrincipleIn
+  LS: SplittingCompacta.SupportedSplittingIn
+  DP: SplittingDiamondIn
+  NE: NullCoveringEqContinuumIn
+  MG: MillerGroupingIn
+  MB: MillerApproximationIn
+  SH: SmallHittingIn
+  WB: BorelGuessesMissedIn
 families:
+- rows: [plain, power]
+  trees: [true]
+  args: [power]
+  cases:
+  - {cell: '2', theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_separation, also: 'C2, LB, SE, ~UC'}
+  - {cell: '6', theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_separation, also: 'C2, LS, SE, ~UC'}
+- rows: [plain, power]
+  trees: [false]
+  args: [power]
+  cases:
+  - {cell: '2', theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_noTree_localization, also: 'C2, LB'}
+  - {cell: '6', theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_noTree_supportedSplitting, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- rows: [qset]
+  trees: [true, false]
+  args: [tree]
+  cases:
+  - {cell: '2', theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_qset_localization, also: 'C2, LB'}
 - rows: [plain, power]
   trees: [false]
   args:
@@ -371,6 +398,8 @@ families:
 # Theorems which give one countable transitive model with the full profile of a named theorem and
 # further principles.
 joint:
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_signed_qset_localization, profile: realised_signed_qset_noTree, also: 'C2, LB', args: []}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_random_qset_continuum, profile: realised_capture_random_qset, also: C2, args: []}
 - {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'C2, CV, TC'}
 - {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_tower_qset, profile: realised_tower_qset_noTree, also: 'C2, CV'}
 - {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_splitting_qset, profile: realised_hechler_qset_noTree, also: 'C2, CV'}
@@ -554,7 +583,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_canjar_separation, profile: 'realised_canjar_power', also: 'C2, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_separation, profile: 'realised_hechler', also: 'C2, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_separation, profile: 'realised_hechler_power', also: 'C2, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_separation, profile: 'realised_random_bounding', also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_separation, profile: 'realised_all_large', also: 'C2, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_noTree_separation, profile: 'realised_all_large_noTree', also: 'C2, MG, GK, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_aleph2_splittingColumns, profile: '2', also: 'SC'}
