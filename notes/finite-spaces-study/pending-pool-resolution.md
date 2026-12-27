@@ -64,6 +64,12 @@ and [Nice efficient presentations for all small simple groups and their covers](
   The two relators say that one generator commutes with each of the other two.
   They satisfy C(4) and T(4), and `Case749cf4fa.product` identifies the original
   fundamental group with the direct product of the integers and a free group of rank two.
+  In fact `Case749cf4fa.row` and `row_aux` prove the same 32 coordinates for both
+  orders. Principal ideal and filter sizes, followed by comparisons with the points
+  already distinguished, force every automorphism to be the identity. Both orders
+  admit the same fixed-point-free map onto a four-point crown. Each relator has
+  zero exponent sums, so the presentation calculation gives free integral homology
+  of ranks three and two in degrees one and two. Higher homology vanishes.
 - A second 27-point candidate `2e5e1768c625` also collapses to dimension two. Its
   simplified presentation has relators `abAB` and `AbaBcBC`, with uppercase letters
   denoting inverses. After attaching the first relation, the second attaching loop is
