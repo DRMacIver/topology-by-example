@@ -98,3 +98,9 @@ union of paths [misses a dense set](results/paths.md).
 The points with arbitrarily small circles are [all of $J_c$ or none](results/small-circle-dichotomy.md).
 Among locally connected Julia sets [homotopy type](results/homotopy-types.md)
 distinguishes homeomorphism types except among dendrites.
+As the parameter varies, $J_c$ is [lower semicontinuous](results/lower-semicontinuity.md).
+The [points of discontinuity](results/continuity.md) are the Mandelbrot
+boundary points with $\operatorname{int} K_c\ne\varnothing$.
+On compact sets of parameters with $K_c=J_c$ one has
+[uniform approximation](results/approximation.md) by finite stages of
+the backward orbits of the fixed points.

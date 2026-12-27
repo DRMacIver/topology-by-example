@@ -34,3 +34,11 @@ Every neighbourhood contains [small circles](results/small-circles.md)
 and [a continuum of distinguishable loops](results/small-loops.md).
 A homotopy equivalence to any quadratic Julia set
 [must be a homeomorphism](results/julia-equivalences.md).
+For a residual set of boundary parameters [every cycle repels](results/repelling.md)
+and the [critical orbit](results/dense-critical-orbit.md) is dense in the common
+[Julia and filled Julia set](results/empty-interior.md).
+Every relatively open nonempty subset contains
+[a Cantor set of such parameters](results/cantor-repelling.md).
+Cremer parameters are [dense](results/cremer.md) and
+[meagre](results/meagre-cremer.md) on $B$, while they are
+[residual on the boundary of each component of $\operatorname{int}M$](../mandelbrot-interior/results/cremer.md).

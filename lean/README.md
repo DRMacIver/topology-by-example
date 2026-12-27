@@ -120,6 +120,28 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   [BoundaryHomotopy](TopologyByExample/Spaces/Mandelbrot/BoundaryHomotopy.lean)
   for the parameter boundary and [QuadraticComparisons](TopologyByExample/Theorems/ComplexDynamics/QuadraticComparisons.lean)
   for the Menger curve and Hawaiian earring.
+* [ResidualFibres](TopologyByExample/Theorems/ResidualFibres.lean)
+  commutes fibrewise closure with taking a fibre at generic parameters.
+  [DenseCriticalOrbits](TopologyByExample/Spaces/Mandelbrot/DenseCriticalOrbits.lean)
+  and [CriticalOmegaLimit](TopologyByExample/Spaces/Mandelbrot/CriticalOmegaLimit.lean)
+  apply this to the Mandelbrot boundary. [CantorParameters](TopologyByExample/Spaces/Mandelbrot/CantorParameters.lean)
+  constructs Cantor sets of transcendental examples in each open patch.
+* [MovingFrontiers](TopologyByExample/Theorems/MovingFrontiers.lean),
+  [InteriorStability](TopologyByExample/Theorems/InteriorStability.lean)
+  and [IncreasingCompactFamilies](TopologyByExample/Theorems/IncreasingCompactFamilies.lean)
+  give general results about the Vietoris topology.
+  [JuliaContinuity](TopologyByExample/Spaces/Mandelbrot/JuliaContinuity.lean)
+  classifies the points of Hausdorff continuity of the Julia set and
+  [QuadraticApproximation](TopologyByExample/Theorems/ComplexDynamics/QuadraticApproximation.lean)
+  gives uniform convergence of the finite backward orbits of fixed points
+  on compact sets of parameters with empty filled interior.
+* [SpecialisedResultants](TopologyByExample/Theorems/SpecialisedResultants.lean)
+  detects common zeros after specialisation, as used in
+  [QuadraticMultiplierFibres](TopologyByExample/Theorems/ComplexDynamics/QuadraticMultiplierFibres.lean).
+  [UnicriticalOrbits](TopologyByExample/Theorems/UnicriticalOrbits.lean)
+  relates integrality of a preperiodic point to integrality of the parameter.
+  [RationalParameters](TopologyByExample/Theorems/ComplexDynamics/RationalParameters.lean)
+  classifies the rational parameters with finite critical orbit.
 
 ### Partition topologies
 

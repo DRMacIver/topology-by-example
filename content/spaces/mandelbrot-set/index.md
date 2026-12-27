@@ -38,3 +38,5 @@ along [external rays](../mandelbrot-boundary/results/rays.md) detects precisely
 [which boundary points disconnect $M$](../mandelbrot-boundary/results/accesses.md).
 The parameters giving a locally connected Julia set have
 [closure exactly $M$](results/julia-connectivity.md).
+The only [rational parameters with finite critical orbit](results/rational-parameters.md)
+are $-2,-1,0$.

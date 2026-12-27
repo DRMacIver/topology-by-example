@@ -86,3 +86,7 @@ When the interior is disconnected, every plane neighbourhood of a Julia
 point meets [infinitely many components](results/many-nearby.md).
 If $J_c$ is also locally connected, each such neighbourhood contains
 [the closures of infinitely many components](results/small-domains.md).
+The map $c\mapsto K_c$ is [upper semicontinuous](results/upper-semicontinuity.md)
+and [continuous wherever $c\mapsto J_c$ is continuous](results/continuity.md).
+For any starting point $z$, the parameters with $z\in K_c$ satisfy a
+[bound depending only on $|z|$](results/parameter-bound.md).

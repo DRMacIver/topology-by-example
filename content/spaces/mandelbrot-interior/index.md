@@ -33,3 +33,5 @@ On each component boundary [return multipliers](results/multipliers.md)
 give a circle coordinate, and the [Cremer parameters](results/cremer.md) are residual.
 The component closures [meet at most once in pairs](results/contact.md).
 Only [finitely many](results/diameters.md) exceed any prescribed positive diameter.
+On each component boundary the [parabolic parameters are dense](results/parabolic.md),
+and every open arc contains a [Cantor set of transcendental Cremer parameters](results/cantor-cremer.md).
