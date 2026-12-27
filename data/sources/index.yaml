@@ -365,6 +365,21 @@
     every normal first countable countably compact separable space is compact,
     as reported there).
 
+- id: njastad-1965-nearly-open
+  kind: reference
+  authors: [Olav Njåstad]
+  title: On some classes of nearly open sets
+  year: 1965
+  journal: Pacific Journal of Mathematics
+  volume: '15'
+  pages: 961–970
+  doi: 10.2140/pjm.1965.15.961
+  url: https://msp.org/pjm/1965/15-3/p20.xhtml
+  notes: >-
+    Propositions 4–6 and 8–10 describe the α-topology obtained by
+    deleting nowhere dense sets from open sets and properties shared
+    by topologies in the same α-class.
+
 - id: njamcul-pavlovic-2023-ideal-expansion
   kind: reference
   authors: [Anika Njamcul, Aleksandar Pavlović]
