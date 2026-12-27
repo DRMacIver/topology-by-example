@@ -7,16 +7,18 @@ module
 
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.LadderRows.General
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.BoundedQSet.Iterate
+import TopologyByExample.Forcing.FilterMiller.Souslin
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Localize
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.LadderRows.General
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionQSet.Partition
@@ -24,24 +26,25 @@ import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Wide
+import TopologyByExample.Forcing.Sacks.Souslin
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
-# Ladder uniformisation in models without Souslin trees
+# Ladder uniformisation and partitions of Cantor space
 
-Models of `𝔠 = ℵ₂` without Souslin trees in which ladder uniformisation holds, with their profiles
-and with both values of `2^ℵ₁ > 𝔠`:
+Each construction gives models of `𝔠 = ℵ₂` with ladder uniformisation for both values
+of Souslin's hypothesis and both values of `2^ℵ₁ > 𝔠`.
 
-* `exists_sacks_ladder`: Sacks forcing, `𝔡 = non(ℳ) = ℵ₁`, with a partition of Cantor space into
-  `ℵ₁` closed sets, and with the slalom property;
-* `exists_promise_ladder`: `𝔡 = non(ℳ) = ℵ₁`, without such partitions, and with the slalom property;
-* `exists_wide_ladder`: wide trees, `𝔡 = ℵ₁ < non(ℳ)`, with such a partition;
-* `exists_cohen_ladder`: Cohen forcing, `non(ℳ) = ℵ₁ < cov(ℳ)`;
-* `exists_bigFamilies_ladder`: filter Miller forcing, `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`.
+* Sacks forcing gives `𝔡 = non(ℳ) = ℵ₁`, a partition of Cantor space into `ℵ₁` nonempty
+  closed sets and the slalom property.
+* Forcing with promises gives `𝔡 = non(ℳ) = ℵ₁` and the slalom property without such partitions.
+* Wide trees give `𝔡 = ℵ₁ < non(ℳ)` with such a partition.
+* Cohen forcing gives `non(ℳ) = ℵ₁ < cov(ℳ)`.
+* Filter Miller forcing gives `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -53,15 +56,17 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing RowHitting UniverseProfile
   PartitionPromise PartitionForcing.Different LadderPoset
 
-/-- **Sacks forcing with ladder uniformisation**, without Souslin trees and with the slalom
+/-- **Sacks forcing with ladder uniformisation**, with the slalom
 property. -/
-theorem exists_sacks_ladder (power : Bool) :
-    ∃ N : CTM.{u}, (withoutTree power true false false false false false true).Holds N.carrier ∧
+theorem exists_sacks_ladder (power tree : Bool) :
+    ∃ N : CTM.{u},
+      (withoutQSet power tree true false false false false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
       SlalomPropertyIn N.carrier := by
-  obtain ⟨M, E, L, S, G, hG, N, hCH, hAll, hN, h, hc, hU⟩ := LadderPoset.exists_noTree.{u}
+  obtain ⟨M, E, L, S, G, hG, N, hCH, hAll, hN, h, hc, hU⟩ := LadderPoset.exists_ladder.{u} tree
     sacksIterSpec (fun M ↦ supplies_sacks.mono fun _ _ h ↦ h ▸ isPicIn_sacks)
     (fun M ↦ supplies_sacks.mono fun _ _ h ↦ h ▸ addsReal_sacks _)
+    (fun _ ↦ supplies_sacks.mono fun N _ h ↦ h ▸ preservesSouslin_sacks N)
     (fun M E L S hCH hAll G hG ↦ by
       obtain ⟨C, B, A, e, X, h⟩ := PartitionQSet.exists_lines hCH
       refine .of_sacks ?_ (h.closedPartitionIn hAll.proper (fun _ hγ _ hK ↦ S.mixed_stage
@@ -81,15 +86,18 @@ theorem exists_sacks_ladder (power : Bool) :
     S.mixed_stage (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_sacks_hasLaverProperty
       (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll hG hd)⟩
 
-/-- **Forcing with promises and ladder uniformisation**, without Souslin trees and with the slalom
+/-- **Forcing with promises and ladder uniformisation**, with the slalom
 property. -/
-theorem exists_promise_ladder (power : Bool) :
-    ∃ N : CTM.{u}, (withoutTree power true false false false false false false).Holds N.carrier ∧
+theorem exists_promise_ladder (power tree : Bool) :
+    ∃ N : CTM.{u},
+      (withoutQSet power tree true false false false false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
       SlalomPropertyIn N.carrier := by
-  obtain ⟨M, E, L, S, G, hG, N, hCH, hAll, hN, h, hc, hU⟩ := LadderPoset.exists_noTree.{u}
+  obtain ⟨M, E, L, S, G, hG, N, hCH, hAll, hN, h, hc, hU⟩ := LadderPoset.exists_ladder.{u} tree
     (fun M ↦ promiseSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_promise_isPicIn M _ _) (fun M ↦ supplies_promise_addsReal M _ _)
+    (fun M ↦ (supplies_promise_finitelyDecisive M _ _).mono fun _ _ ↦
+      preservesSouslin_of_finitelyDecisive)
     (fun M E L S hCH hAll G hG ↦ .of_dominating
       ((bounding_iteration hAll.proper (fun _ hγ _ hK _ hH ↦ S.mixed_stage (Φ := GivesBounding)
         (supplies_promise_givesBounding M _ _) (fun _ _ h ↦ givesBounding_of_totallyProper h)
@@ -111,14 +119,16 @@ theorem exists_promise_ladder (power : Bool) :
     ((supplies_promise_finitelyDecisive M _ _).mono fun _ _ h _ hH ↦ h.slalom hH)
     (fun _ _ h _ hH ↦ slalom_of_totallyProper h hH) hγ hK H hH) _ (ZFSet.mem_insert _ _) G hG
 
-/-- **Wide trees with ladder uniformisation**, without Souslin trees. -/
-theorem exists_wide_ladder (power : Bool) :
-    ∃ N : CTM.{u}, (withoutTree power true false false false true false true).Holds N.carrier ∧
+/-- **Wide trees with ladder uniformisation**. -/
+theorem exists_wide_ladder (power tree : Bool) :
+    ∃ N : CTM.{u},
+      (withoutQSet power tree true false false false true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
-  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_noTree.{u}
+  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder.{u} tree
     (fun M ↦ wideSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_wide_isPicIn M _ _)
     (fun M ↦ (supplies_wide_makesMeagre M _ _).mono fun _ _ ↦ addsReal_of_makesMeagre)
+    (fun M ↦ supplies_wide_preservesSouslin M _ _)
     (fun M E L S hCH hAll G hG ↦ by
       obtain ⟨C, B, A, e, X, h⟩ := PartitionQSet.exists_lines hCH
       obtain ⟨Y, hY, hYJ⟩ := h.withParam (nodeCode_mem M)
@@ -133,13 +143,15 @@ theorem exists_wide_ladder (power : Bool) :
           (supplies_wide_makesMeagre M _ _).cofinally_limit)) (iff_of_true rfl hP)) power
   exact ⟨N, h⟩
 
-/-- **Cohen forcing with ladder uniformisation**, without Souslin trees. -/
-theorem exists_cohen_ladder (power : Bool) :
-    ∃ N : CTM.{u}, (withoutTree power true false true true false false false).Holds N.carrier ∧
+/-- **Cohen forcing with ladder uniformisation**. -/
+theorem exists_cohen_ladder (power tree : Bool) :
+    ∃ N : CTM.{u},
+      (withoutQSet power tree true false true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
-  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_noTree.{u}
+  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder.{u} tree
     (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_cohen_isPicIn M _ _) (fun M ↦ supplies_cohen_addsReal M _ _)
+    (fun M ↦ supplies_cohen_preservesSouslin M _ _)
     (fun M E L S hCH hAll G hG ↦ by
       have hn := csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
         (fun γ hγ K hK ↦ S.mixed_stage (Φ := fun N Q ↦ RowPreserving N.carrier Q)
@@ -155,13 +167,16 @@ theorem exists_cohen_ladder (power : Bool) :
         (not_borelIn_of_boundingNumberEqAleph1In hb)) power
   exact ⟨N, h⟩
 
-/-- **Filter Miller forcing with ladder uniformisation**, without Souslin trees. -/
-theorem exists_bigFamilies_ladder (power : Bool) :
-    ∃ N : CTM.{u}, (withoutTree power false false true false true false false).Holds N.carrier ∧
+/-- **Filter Miller forcing with ladder uniformisation**. -/
+theorem exists_bigFamilies_ladder (power tree : Bool) :
+    ∃ N : CTM.{u},
+      (withoutQSet power tree false false true false true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
-  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_noTree.{u}
+  obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder.{u} tree
     FilterMiller.iterSpec (fun _ ↦ FilterMiller.supplies_isPicIn)
     (fun _ ↦ FilterMiller.supplies_addsUnsplit.mono fun _ _ h ↦ h.addsReal)
+    (fun _ ↦ FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ fun _ hH _ hT hTS ↦
+      FilterMiller.fmPoset_souslin N hT hTS hH)
     (fun M E L S hCH hAll G hG ↦ by
       have hs := hAll.not_splitting hG FilterMiller.supplies_addsUnsplit.cofinally_limit
       obtain ⟨U, hu⟩ := exists_pPoint_of_ch hCH

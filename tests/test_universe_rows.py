@@ -356,6 +356,10 @@ def test_joint_families(tables):
         assert "hasJointIterands_splittingFar" in check["proof"]
         assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
         assert check["target"].count("∃") == 1
+    ladders = [lean.realised[key] for key in checks if "_ladder (" in key]
+    assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 52
+    assert all(m["UL"] and not m["F"] for m in ladders)
+    assert sum(not m["O"] and not m["Hp"] for m in ladders) == 26
 
 
 @pytest.mark.integration
@@ -410,7 +414,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15459, "ordinary": 12, "checked": 1477, "paper": 153,
+        "lean": 15498, "ordinary": 12, "checked": 1438, "paper": 153,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]

@@ -2012,6 +2012,7 @@ public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 public import TopologyByExample.Forcing.JointProfiles.OneBoundTower
 public import TopologyByExample.Forcing.JointProfiles.OpenColouringModel
+public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 public import TopologyByExample.Forcing.JointProfiles.QSetMeasured
@@ -2047,6 +2048,7 @@ public import TopologyByExample.Forcing.LadderRows.Poset
 public import TopologyByExample.Forcing.LadderRows.Principle
 public import TopologyByExample.Forcing.LadderRows.Rows
 public import TopologyByExample.Forcing.LadderRows.RowsTwo
+public import TopologyByExample.Forcing.LadderRows.Souslin
 public import TopologyByExample.Forcing.LadderRows.Stationary
 public import TopologyByExample.Forcing.LadderRows.Step
 public import TopologyByExample.Forcing.LadderRows.Supplies
@@ -2533,6 +2535,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
+public import TopologyByExample.Forcing.PartitionForcing.LowerBound
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.PartitionForcing.Model
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint

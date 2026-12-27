@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
+public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
@@ -74,21 +75,6 @@ theorem SubOstaszewski.existsFullSystemIn_iteration (hD : DiamondIn M.carrier)
     hS γ hγ K hK T (hsub hK hT) (h.mono_full (hsub hK) (h1 _ hK) hfK) hfK H hH) _
       (ZFSet.mem_insert _ _) G hG
   exact ⟨T, hsub hG hT, h.mono_full (hsub hG) (h1 _ hG) hW, hW⟩
-
-/-- A model of `𝔠 = ℵ₂` with a Souslin tree and `2^ℵ₁ > 𝔠` has the profile of its cell, with either
-value of `2^ℵ₁ > 𝔠`, after a last step which adds no sequences of length `ω₁`. -/
-theorem exists_withTree_noNewAleph1Sequences {s b d c n B P : Bool} (power : Bool)
-    (W : CTM.{u}) (h : (withTree true s b d c n B P).Cell W.carrier)
-    (hT : ExistsBinarySouslinTreeIn W.carrier) (hc : ContinuumEqAleph2In W.carrier) :
-    ∃ N, LastStep W N ∧ NoNewAleph1Sequences W.carrier N.carrier ∧
-      (withTree power s b d c n B P).Holds N.carrier := by
-  have h := holds_of_power h hT
-  cases power
-  swap
-  · exact ⟨W, .refl, ⟨subset_rfl, fun _ _ _ hf _ ↦ hf⟩, h⟩
-  obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
-  exact ⟨W.extend _ hG, .collapse hG, collapseAleph2_noNewAleph1Sequences W _ hG,
-    h.powerCollapse rfl hc hG⟩
 
 /-- **`𝔡 = non(ℳ) = ℵ₁` without partitions and with a Souslin tree, with a countably compact dense
 system.** The model has no partition of the Cantor space into `ℵ₁` closed sets, a Souslin tree and

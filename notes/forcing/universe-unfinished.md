@@ -44,12 +44,11 @@ construction is in the library, it is linked.
 | Tr in cell 9 Q | `TrivialMillerQ` | blocks of random reals and the family of sets built from them | a coding poset which keeps points random, the assembly ([notebook](universe-principles/notebooks/trivial-miller-q.md), and [below](#trivial-automorphisms-with-a-q-set)) |
 | $\mathfrak c=\aleph_2$ from the axiom for the proper posets which keep a Souslin tree | `ProperTreeAxiom` (finished part: [`Forcing/ProperTreeAxiom`](../../lean/TopologyByExample/Forcing/ProperTreeAxiom)) | a closed chain | fusion, properness, the bound on the continuum ([section 5 of the notebook](universe-principles/notebooks/pfa-tree.md)) |
 
-**A and B in the rows without Souslin trees and $Q$-sets.** One poset adds free sequences for all splitting
-relations of being far in a model of CH
-([`exists_stagePoset`](../../lean/TopologyByExample/Forcing/JointFar/Stage.lean)). The values for the rows are
-[proved](../../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean) under the hypothesis
-`HasJointIterands`, that names of such posets for the stages of a countable-support iteration are given in the
-ground model. What is missing is this iteration.
+**A and B in the rows without Souslin trees and $Q$-sets.** The
+[joint iteration](../../lean/TopologyByExample/Forcing/JointFar/Iteration.lean) now supplies
+free sequences for all splitting relations of being far in 26 profiles.
+This gives SA, hence B using J. For A the missing step is sequentiality,
+which is stronger than sequential compactness.
 
 ## Constructions without Lean files
 
@@ -186,9 +185,10 @@ sequence $y$ of coded reals. This needs a limit theorem with $y$ as a further pa
 
 ### Uniformising ladders with a Souslin tree
 
-The principle UL is known in many S rows ([`Forcing/LadderRows`](../../lean/TopologyByExample/Forcing/LadderRows)).
-In the T rows one needs that the uniformising poset keeps Souslin trees, which is
-[Lemma 10 (iii)](universe-principles/normality.md). In cells 1, 3 and 11 two iterands have to be placed at the same
-stages, so another choice of the sets of stages is needed.
+The [preservation proof](../../lean/TopologyByExample/Forcing/LadderRows/Souslin.lean)
+now gives UL in the 26 T companions of the known S profiles. The
+[common schedule](../../lean/TopologyByExample/Forcing/LadderRows/TwoIterands.lean)
+also covers two companion iterands. The capture profiles require separate arguments.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

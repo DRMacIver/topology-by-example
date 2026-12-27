@@ -5,25 +5,26 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LadderRows.Last
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
+public import TopologyByExample.Forcing.JointProfiles.Power
+public import TopologyByExample.Forcing.LadderRows.Souslin
+public import TopologyByExample.Forcing.LadderRows.TwoIterands
 import TopologyByExample.Forcing.LadderRows.Collapse
 import TopologyByExample.Forcing.LadderRows.Ground
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+import TopologyByExample.Forcing.LadderRows.Stationary
+import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 
 /-!
-# Models with ladder uniformisation and without Souslin trees
+# Models with ladder uniformisation
 
-Let `A` be an iterand which adds reals and satisfies the isomorphism condition. Over a model of the
-diamond principle with `2^ℵ₁ > ℵ₂` we fix a ladder system with a stationary set of indices disjoint
-from another stationary set. The countable support iteration of length `ω₂` which uses `A`, the
-poset uniformising the ladder system and the poset destroying Souslin trees gives a model of
-`𝔠 = ℵ₂ < 2^ℵ₁` without Souslin trees in which ladder uniformisation holds. The collapse of `2^ℵ₁`
-gives a model with `2^ℵ₁ = 𝔠` and the same invariants.
+Over a model of the diamond principle with `2^ℵ₁ > ℵ₂`, fix a ladder system on a stationary
+set of indices disjoint from another stationary set. The countable support iteration of length
+`ω₂` mixes uniformisation with one or two posets satisfying the isomorphism condition. These
+posets preserve Souslin trees and the first adds reals. One can either retain a Souslin tree
+of the ground model or destroy all Souslin trees at cofinally many stages. Finally an optional
+collapse of `2^ℵ₁` adds no sequences of length `ω₁`, so uniformisation persists.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -33,53 +34,85 @@ universe u
 namespace TopologyByExample.Forcing.LadderPoset
 
 open TransitiveModel ProperIteration ProperPreservation RowHitting UniverseProfile
+  PartitionForcing.Different
 
-variable {M : CTM.{u}} {E L : ZFSet.{u}} {A : CSIterSpec M (aleph2In M.carrier)}
+variable {M : CTM.{u}} {E L T : ZFSet.{u}} {A B : CSIterSpec M (aleph2In M.carrier)}
+  {tree : Bool}
 
-/-- What the three iterands supply holds at every stage of the mixed iteration. -/
-theorem System.mixed_stage (S : System M.carrier E L)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ)
-    (h : ∀ N (Q : ForcingPoset N.carrier), TotallyProper N.carrier Q → Φ N Q) {γ : ZFSet.{u}}
-    (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (csIterPoset M (S.mixed A) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (S.mixed A) hγ).eval hK) :=
-  PartitionPromise.alternate_stage
-    (supplies_limitMix hA ((S.supplies_totallyProper _ _).mono h))
-    ((supplies_treePoset_totallyProper _ _).mono h) hγ hK
+/-- The choice of the remaining odd stages decides Souslin's hypothesis. -/
+theorem System.mixedTwo_tree (S : System M.carrier E L) (hM : DiamondIn M.carrier)
+    (hA : Supplies A PreservesSouslin) (hB : Supplies B PreservesSouslin)
+    (hTM : T ∈ M.carrier) (hT : IsStationaryIn M.carrier T) (hd : ∀ δ ∈ T, δ ∉ E)
+    (hAll : CHStages (S.mixedTwo tree A B)) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (csIterPoset M (S.mixedTwo tree A B) (ZFSet.mem_insert _ _)) G) :
+    tree ↔ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
+  cases tree
+  · refine iff_of_false Bool.false_ne_true (hAll.not_existsBinarySouslinTreeIn hG ?_)
+    intro α hα
+    obtain ⟨β, hβ, hαβ, h⟩ := (supplies_treePoset_destroys A.κ_mem A.κ_ord).cofinally_not_limitSucc
+      (A := S.spec A.κ_mem A.κ_ord) (C := limitMix A B) α hα
+    exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ h hβ _ hK
+      (iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩
+  · obtain ⟨W, hW, hWS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM
+    refine iff_of_true rfl ⟨W, subset_genericExtension _ hG.one_mem hW,
+      souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦ ?_) hW hWS _
+        (ZFSet.mem_insert _ _) G hG⟩
+    have hS := S.supplies_preservesSouslin A.κ_mem A.κ_ord hd
+    exact PartitionPromise.alternate_stage
+      (Φ := fun N Q ↦ aleph1In N.carrier = aleph1In M.carrier →
+        IsStationaryIn N.carrier T → PreservesSouslin N Q)
+      ((supplies_limitMix hA hB).mono fun _ _ h _ _ ↦ h) (supplies_limitSuccMix hS hS) hγ hK
+      (iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hγ) hK)
+      (hT.extend hTM (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hγ)) hK)
+      H hH W (subset_genericExtension _ hK.one_mem hW)
 
-/-- **Ladder uniformisation in models without Souslin trees.** Mix the iterands `A M` with the
-posets uniformising a ladder system and destroying Souslin trees. The invariants of the last models
-over models of CH give a model with the corresponding profile, in which ladder uniformisation
-holds. -/
-theorem exists_noTree {s b d c n B P : Bool}
-    (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
-    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAr : ∀ M, Supplies (A M) AddsReal)
+/-- **Ladder uniformisation with two companion forcings.** The invariant calculation works
+uniformly for the two choices of Souslin's hypothesis and the two sizes of `2^ℵ₁`. -/
+theorem exists_ladder_two {s b d c n P Q : Bool} (tree : Bool)
+    (A B : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
+    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hAr : ∀ M, Supplies (A M) AddsReal)
+    (hAs : ∀ M, Supplies (A M) PreservesSouslin) (hBs : ∀ M, Supplies (B M) PreservesSouslin)
     (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
-      CHStages (S.mixed (A M)) → ∀ (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixed (A M)) (ZFSet.mem_insert _ _)) G),
-      InvariantValues (M.extend _ hG).carrier s b d c n B P) (power : Bool) :
+      CHStages (S.mixedTwo tree (A M) (B M)) → ∀ (G : Set ZFSet.{u})
+      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (B M)) (ZFSet.mem_insert _ _)) G),
+      InvariantValues (M.extend _ hG).carrier s b d c n P Q) (power : Bool) :
     ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixed (A M)) (ZFSet.mem_insert _ _)) G) (N : CTM.{u}),
-      CHIn M.carrier ∧ CHStages (S.mixed (A M)) ∧ LastStep (M.extend _ hG) N ∧
-      (withoutTree power s b d c n B P).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (B M)) (ZFSet.mem_insert _ _)) G)
+      (N : CTM.{u}), CHIn M.carrier ∧ CHStages (S.mixedTwo tree (A M) (B M)) ∧
+      LastStep (M.extend _ hG) N ∧
+      (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       LadderUniformisationIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} true
   obtain ⟨E, L, l, T, S, hL, hl, hE, hTM, hT, hd⟩ := exists_ground hM.diamond
-  have hAll := S.mixed_tame hM.ch (hA M) hTM hT hd
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (S.mixed (A M))
+  have hAll := S.mixedTwo_tame tree hM.ch (hA M) (hB M) hTM hT hd
+  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (S.mixedTwo tree (A M) (B M))
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hc := hAll.continuumEqAleph2In hG (hAr M).cofinally_limit
-  have hS := hAll.not_existsBinarySouslinTreeIn hG fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, h⟩ := (supplies_treePoset_destroys (A M).κ_mem
-      (A M).κ_ord).cofinally_right (A := limitMix (A M) (S.spec (A M).κ_mem (A M).κ_ord)) α hα
-    exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ h hβ _ hK
-      (iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩
-  obtain ⟨N, hN, hh⟩ := exists_withoutTree_of_power power _
-    ((h M E L S hM.ch hAll G hG).cell_withoutTree true hc
-      (iff_of_true rfl (hAll.not_powerAleph1EqContinuumIn hG (hM.large rfl)))) hS hc
+  have ht := S.mixedTwo_tree hM.diamond (hAs M) (hBs M) hTM hT hd hAll hG
+  obtain ⟨N, hN, hWN, hh⟩ := (h M E L S hM.ch hAll G hG).exists_withoutQSet hc
+    (hAll.not_powerAleph1EqContinuumIn hG (hM.large rfl)) ht power
   have := (M.extend _ hG).model
   exact ⟨M, E, L, S, G, hG, N, hM.ch, hAll, hN, hh, hN.continuumEqAleph2In hc,
-    (hN.noNewAleph1Sequences hS).ladderUniformisationIn (ladderUniformisationIn_last hAll
-      (S.supplies_uniformisesStep _ _).cofinally_nonlimit S.index_mem hl hE hL hG)⟩
+    hWN.ladderUniformisationIn (ladderUniformisationIn_last hAll
+      (S.supplies_uniformisesStep _ _).cofinally_limitSucc S.index_mem hl hE hL hG)⟩
+
+/-- **Ladder uniformisation with one companion forcing** at every even stage. -/
+theorem exists_ladder {s b d c n B P : Bool} (tree : Bool)
+    (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
+    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAr : ∀ M, Supplies (A M) AddsReal)
+    (hAs : ∀ M, Supplies (A M) PreservesSouslin)
+    (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
+      CHStages (S.mixedTwo tree (A M) (A M)) → ∀ (G : Set ZFSet.{u})
+      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (A M)) (ZFSet.mem_insert _ _)) G),
+      InvariantValues (M.extend _ hG).carrier s b d c n B P) (power : Bool) :
+    ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
+      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (A M)) (ZFSet.mem_insert _ _)) G)
+      (N : CTM.{u}), CHIn M.carrier ∧ CHStages (S.mixedTwo tree (A M) (A M)) ∧
+      LastStep (M.extend _ hG) N ∧
+      (withoutQSet power tree s b d c n B P).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+      LadderUniformisationIn N.carrier :=
+  exists_ladder_two tree A A hA hA hAr hAs hAs h power
 
 end TopologyByExample.Forcing.LadderPoset
