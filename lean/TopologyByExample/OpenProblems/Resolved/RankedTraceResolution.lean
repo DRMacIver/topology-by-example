@@ -1,0 +1,32 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
+public import TopologyByExample.Spaces.RankedTraceAscending
+
+/-!
+# A countable dense homogeneous hereditarily separable non-Lindelöf space
+
+Cofinal countable grades on the Cantor trace answer TBE-OP-9558 affirmatively in ZFC.
+
+This file was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.
+-/
+
+@[expose] public section
+
+open Set Function
+
+namespace TopologyByExample.OpenProblems.Resolved.RankedTraces
+
+open RankedTrace
+
+theorem op9558 : FrontierMined.Curated100Frontier9558 := by
+  obtain ⟨cdh, hs, hn⟩ := ascending onto
+  exact ⟨Space (Graded.forget grading), inferInstance, cdh, hs, fun _ ↦ hn inferInstance⟩
+
+end TopologyByExample.OpenProblems.Resolved.RankedTraces

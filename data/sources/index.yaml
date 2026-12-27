@@ -529,6 +529,17 @@
     in the comments. Gives T₀ separation for biconnected spaces with at least
     four points; used here for the infinite-space consequence.
 
+- id: gauthier-2019-order-isomorphisms
+  kind: reference
+  authors: [P. M. Gauthier]
+  title: Universal Entire Functions That Define Order Isomorphisms of Countable Real Sets
+  year: 2019
+  journal: Canadian Mathematical Bulletin
+  volume: '62'
+  pages: 767–779
+  doi: 10.4153/S0008439519000158
+  url: https://doi.org/10.4153/S0008439519000158
+
 - id: gao-path-dispersion
   kind: reference
   authors: [David Gao]
