@@ -23,6 +23,21 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: mlc-audit
+  kind: reference
+  authors: [MLC audit project]
+  title: Audit of Jaswal’s Mandelbrot papers
+  edition: Private edition 1.0.0
+  year: 2026
+  url: https://github.com/elliotglazer/mlc-audit/tree/audit-v1.0.0
+
+- id: kurik-mandelbrot
+  kind: reference
+  authors: [Kaarel Kurik]
+  title: The Mandelbrot set is locally connected, in Lean 4
+  year: 2026
+  url: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]
