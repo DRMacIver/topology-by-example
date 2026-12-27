@@ -73,8 +73,7 @@ theorem demands_def : Definable3 V (S.Demands I₀) := by
     | with_reducible apply Definable3.app D.def_limit
     | with_reducible apply Definable3.app (def_projects (V := V))
     | with_reducible apply DefTerm.app2 (def_subst (V := V))
-    | with_reducible apply DefTerm.app2 (Deck.def_apply (V := V))
-  all_goals try zfdef
+  all_goals try zfdef [D.def_view ht, D.def_level]
   all_goals first
     | exact fun _ ha ↦ S.tables_mem ha
     | exact fun _ ha ↦ D.blocks_mem ha
@@ -82,15 +81,7 @@ theorem demands_def : Definable3 V (S.Demands I₀) := by
     | exact fun _ ha ↦ I₀.cut_mem ha
     | exact fun _ ha ↦ funsIn_mem omega_mem (D.rows_at ha)
     | exact fun _ ha _ hb ↦ subst_mem ha hb
-    | exact fun _ ha _ hb ↦ apply_mem ha hb
-    | with_reducible apply DefTerm.app2 (Deck.def_apply (V := V))
-  all_goals first
-    | exact fun _ ha _ hb ↦ apply_mem ha hb
-    | exact DefTerm.const hc
-    | (zfdef [D.def_view ht, D.def_level]
-       all_goals first
-         | exact fun _ ha _ hb ↦ D.view_mem ht ha hb
-         | exact fun _ ha ↦ D.level_at ha)
+    | exact fun _ ha _ hb ↦ D.view_mem ht ha hb
 
 end Filters
 

@@ -21,7 +21,7 @@ of the Cantor space outside the nowhere dense trees of the earlier stage.
 
 * `Hechler.exists_isCopy_of_power`: copies of Hechler forcing on large sets.
 * `FSFrame.exists_hechler_book`: the iteration.
-* `FSFrame.exists_hechler_reals`: the reals added at a successor stage.
+* `FSFrame.IsHechlerBook.exists_reals`: the reals added at a successor stage.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerIteration`.
 

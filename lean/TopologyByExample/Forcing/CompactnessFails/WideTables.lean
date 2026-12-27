@@ -19,8 +19,7 @@ previous extension: a relation between the conditions of the iterand and the mem
 
 * `FSFrame.exists_tables`: the filter and the tables.
 
-The proof is adapted from `TopologyByExample.Forcing.SouslinFree.Preserve` and
-`TopologyByExample.Forcing.CompactnessFails.WideCond`.
+The proof is adapted from `TopologyByExample.Forcing.SouslinFree.Preserve`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
