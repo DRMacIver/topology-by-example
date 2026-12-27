@@ -1,14 +1,13 @@
 # Removing a set of infinite weight
 
-This is an informal extension of [infinite removal](two-core-infinite-removal.md).
-The connected deletion for any Fσ P-ideal, including the finite-weight
-case, is formalized in `Theorems/WeightedRemoval` by the argument in the
-[proof guide](../../deferred-proofs/positive-deletions.md). The versions
-that retain a candidate, or let the surviving subcandidate vary, are
-treated in the [guide to candidates](../../deferred-proofs/candidate-deletions.md).
-The simultaneous version for countably many spaces has not been formalized.
-A candidate is a nontrivial Polish
-biconnected space without a dispersion point.
+This extends [infinite removal](two-core-infinite-removal.md).
+Both assertions are now proved in
+[CandidateWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/CandidateWeight.lean),
+and the countable family version in
+[UniformWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/UniformWeight.lean).
+The [connected deletion proof](../../deferred-proofs/positive-deletions.md)
+uses two prescribed open sides to simplify the argument below.
+A candidate is a nontrivial Polish biconnected space without a dispersion point.
 
 Let $A$ be a countably infinite subset of a candidate $X$. Give
 its points finite nonnegative weights of infinite total sum.
