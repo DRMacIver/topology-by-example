@@ -1704,6 +1704,17 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
+- id: uzcategui-aylwin-2019-ideals
+  kind: reference
+  authors: [Carlos Uzcátegui Aylwin]
+  title: 'Ideals on countable sets: a survey with questions'
+  year: 2019
+  publisher: arXiv
+  url: https://arxiv.org/abs/1902.08677v1
+  notes: >-
+    Page references use the preprint dated 22 February 2019. The
+    journal publication has DOI 10.18273/revint.v37n1-2019009.
+
 - id: tsaban-2026-d-space-v4
   kind: reference
   authors: [Boaz Tsaban]
