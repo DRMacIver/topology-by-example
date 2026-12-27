@@ -11,7 +11,11 @@ about all towers, and the original type defined using a particular
 choice. The formal models give opposite answers to the existence
 question for the initial part and exhibit both types of tower in
 one model. They also strengthen an obstruction for every choice of
-tower. No additional award is claimed on TBE-OP-4878 or TBE-OP-4879.
+tower. The failure for every tower under a consistent hypothesis also
+refutes TBE-OP-4878 and TBE-OP-4879 there, which is the easy half of
+each. That half already followed from CH, so no award is claimed for it.
+The positive example concerns a suitable choice of tower and says nothing
+about the fixed tower used in those two statements.
 
 A separate pass checked the forcing bridge, declarations, 96 content
 records and 391 links. All 109 original claims passed the targeted check.

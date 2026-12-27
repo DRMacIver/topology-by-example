@@ -35,3 +35,5 @@ The [continuum hypothesis](../../families/nowhere-dense-deletions/results/aleph-
 [countable tightness](countable-tightness.md),
 [the nodec property](nodec.md), [the $G_\delta$ property](gdelta-space.md)
 and [the existence of a closed discrete set of size continuum](closed-discrete-continuum.md).
+When it holds this is the [$\alpha$-topology on the plane](../nd-full-plane/index.md),
+by the [comparison at the size of the space](../../families/nowhere-dense-deletions/results/comparison.md).

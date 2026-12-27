@@ -4,6 +4,10 @@ kind: general
 status: lean
 lean: TopologyByExample.TaggedRows.first_two
 concerns: {properties: [admits-topological-group-structure, p-space, t2]}
+references:
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Theorem 8.6.12, pp. 555–556'
+    note: 'The countable case.'
 ---
 ## Statement
 

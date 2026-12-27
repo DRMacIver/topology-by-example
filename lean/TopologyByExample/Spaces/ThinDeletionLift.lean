@@ -60,4 +60,12 @@ noncomputable def descend [RegularSpace X] [RegularSpace Y] (e : Space X κ ≃�
   continuous_invFun := codense.continuous_of_regularSpace
     (continuous_toBase.comp e.symm.continuous)
 
+/-- Homeomorphisms lift to the refinements, and descend between regular spaces,
+with the same underlying function. -/
+theorem lift_and_descend :
+    (∀ e : X ≃ₜ Y, ∃ f : Space X κ ≃ₜ Space Y κ, ∀ x, toBase (f x) = e (toBase x)) ∧
+      (RegularSpace X → RegularSpace Y → ∀ f : Space X κ ≃ₜ Space Y κ,
+        ∃ e : X ≃ₜ Y, ∀ x, toBase (f x) = e (toBase x)) :=
+  ⟨fun e ↦ ⟨lift κ e, fun _ ↦ rfl⟩, fun _ _ f ↦ ⟨descend f, fun _ ↦ rfl⟩⟩
+
 end TopologyByExample.ThinDeletion

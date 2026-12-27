@@ -4,6 +4,10 @@ kind: general
 status: lean
 lean: TopologyByExample.TaggedRows.Factor.countable
 concerns: {properties: [admits-topological-group-structure, p-space, t2]}
+references:
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Lemma 8.6.1, p. 551'
+    note: 'A closely related property of locally finite families of open sets.'
 ---
 ## Statement
 

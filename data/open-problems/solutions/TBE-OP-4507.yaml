@@ -11,7 +11,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteTests.op4507
 forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
 notes: >-
   Under GCH, fewer than 2^ℵ₁ witnesses means at most ℵ₁. Tall's
-  Theorem D.1(a), as formalized in TallWitnesses.separated for
-  D4, then gives disjoint open expansions. This is the negative
+  Theorem D.1(a), as formalized by Evgenii Pavlov in
+  TallWitnesses.separated for D4, then gives disjoint open expansions. This is the negative
   consistency half only. The existence model asked for in D3
   remains open.

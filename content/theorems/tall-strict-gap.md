@@ -8,6 +8,7 @@ lean: TopologyByExample.FiniteTests.no_strong
 references:
   - source: van-mill-reed-1990-open-problems
     locator: 'Tall, Tall’s Questions, ch. 3, §D, p. 27, Theorem D.1(c)'
+    note: 'The theorem with the same cardinal hypothesis. The proof here counts the cuts read by countable-valued tests.'
 ---
 ## Statement
 

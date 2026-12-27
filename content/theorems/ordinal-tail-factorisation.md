@@ -8,6 +8,9 @@ references:
   - source: pearl-2003-topology-proceedings-problems
     locator: 'Contributed Problems L20 and L24, p. 35 (PDF p. 41)'
     note: 'For the definition and the second question of L24.'
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Lemma 8.6.15 and Example 8.6.16, pp. 557–558'
+    note: 'For another real-factorizable P-group which is not weakly Lindelöf, given by the even supports in a σ-product of two-point groups.'
 ---
 ## Statement
 

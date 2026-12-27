@@ -49,4 +49,15 @@ theorem at_full (h : #X ≤ κ) {A : Set X} :
       IsOpen (NowhereDenseRefinement.forget ⁻¹' A) :=
   (full_iff h).trans NowhereDenseRefinement.isOpen_iff.symm
 
+/-- The refinements increase with the bound, from the original topology to the α-topology. -/
+theorem order (A : Set X) :
+    (IsOpen A → IsOpen (toBase (J := ideal X κ) ⁻¹' A)) ∧
+      (κ ≤ μ → IsOpen (toBase (J := ideal X κ) ⁻¹' A) →
+        IsOpen (toBase (J := ideal X μ) ⁻¹' A)) ∧
+      (IsOpen (toBase (J := ideal X κ) ⁻¹' A) →
+        IsOpen (NowhereDenseRefinement.forget ⁻¹' A)) ∧
+      (#X ≤ κ → (IsOpen (toBase (J := ideal X κ) ⁻¹' A) ↔
+        IsOpen (NowhereDenseRefinement.forget ⁻¹' A))) :=
+  ⟨fun h ↦ h.preimage continuous_toBase, monotone, into_alpha, fun h ↦ at_full h⟩
+
 end TopologyByExample.ThinDeletion

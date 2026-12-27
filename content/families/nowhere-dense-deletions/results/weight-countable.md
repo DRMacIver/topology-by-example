@@ -2,7 +2,7 @@
 name: 'Weight and character for countable deletions'
 order: 23
 status: lean
-lean: TopologyByExample.ThinDeletion.character_countable
+lean: TopologyByExample.ThinDeletion.weight_character_countable
 when: [polish, uncountable, countable-bound]
 ---
 ## Statement

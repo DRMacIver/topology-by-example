@@ -17,3 +17,9 @@ notes: >-
   the real target it is therefore normal and contains I as the closed
   subspace of binary functions vanishing at the added point. This
   refutes the normal version in ZFC with the same X as TBE-OP-0430.
+  The negative answer also follows from facts in the literature. For the
+  one-point Lindelöfication X of the discrete space of size ℵ₁, C_p(X) is
+  normal with countable extent and not Lindelöf (Hrušák, Szeptycki and
+  Tamariz-Mascarúa, Topology Appl. 148 (2005), 239–252, introduction),
+  while a D-space of countable extent is Lindelöf. The proof here uses a
+  different space, whose function space is moreover Lindelöf.

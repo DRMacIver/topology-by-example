@@ -16,7 +16,8 @@ The ZFC answer to the general question remains unsettled.
 
 The product arguments in the same study cover TBE-OP-3970 when the
 second factor is weakly Lindelöf or a P-group. They leave its general
-case open. No award is attached to these special cases.
+case open. Both product cases are in Arhangel'skii and Tkachenko (2008):
+Theorem 8.6.18, p. 558, and Exercise 8.6.D, p. 561. No award is attached to these special cases.
 
 This note was written by Codex (OpenAI’s AI model) working under the
 direction of David R. MacIver.

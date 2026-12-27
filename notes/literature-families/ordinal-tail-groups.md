@@ -7,7 +7,9 @@ endpoint makes an open cover depend on cofinality. Bounded initial
 groups are Lindelöf and admit continuous retractions, which lets us
 localise the factorisation of real functions.
 
-The group at ω₂ is a ZFC counterexample to TBE-OP-1156. Locally
+The group at ω₂ is a ZFC counterexample to TBE-OP-1156. Example 8.6.16
+of Arhangel'skii and Tkachenko (2008), pp. 557–558, already gives such
+a group. Locally
 finite families of nonempty open sets in this example are countable.
 This leaves the first question in L24 in general. The argument and
 bounty apply to the literal implication in the catalogue.

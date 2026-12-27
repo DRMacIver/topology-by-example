@@ -2,7 +2,7 @@
 name: 'Dense sets and open pieces'
 order: 2
 status: lean
-lean: TopologyByExample.ThinDeletion.dense_iff
+lean: TopologyByExample.ThinDeletion.dense_and_inside
 ---
 ## Statement
 

@@ -47,6 +47,12 @@ theorem alpha_class {A : Set X} :
   rw [closure_interior, codense.interior_eq isClosed_closure]
   exact ⟨fun h y hy ↦ h (a := toBase.symm y) hy, preimage_mono⟩
 
+/-- The closure of the interior and the class of α-open sets are unchanged. -/
+theorem closure_interior_alpha (A : Set X) :
+    closure (interior (toBase (J := ideal X κ) ⁻¹' A)) = toBase ⁻¹' closure (interior A) ∧
+      (AlphaOpen (toBase (J := ideal X κ) ⁻¹' A) ↔ AlphaOpen A) :=
+  ⟨closure_interior, alpha_class⟩
+
 /-- Around each point, every neighbourhood of its image receives
 an open piece of every neighbourhood of the point. -/
 def Quasicontinuous (f : X → Y) : Prop :=

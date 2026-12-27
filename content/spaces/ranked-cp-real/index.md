@@ -32,5 +32,6 @@ The [vector space structure](../../families/ranked-ideal-functions/values/real-t
 allows a straight-line contraction. The space is
 [Lindelöf](../../families/ranked-ideal-functions/values/lindelof.md) and regular, hence normal, yet
 [not a D-space](../../families/ranked-ideal-functions/values/not-van-douwen-d-space.md).
-In particular both implications fail even for real-valued functions
-on a [Tychonoff domain](../ranked-ideal-point/index.md).
+In particular, for real-valued functions on a
+[Tychonoff domain](../ranked-ideal-point/index.md), neither normality nor
+Lindelöfness of the function space implies the D property.

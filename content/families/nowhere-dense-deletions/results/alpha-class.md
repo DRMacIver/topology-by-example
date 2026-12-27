@@ -2,7 +2,7 @@
 name: 'The closure of the interior'
 order: 5
 status: lean
-lean: TopologyByExample.ThinDeletion.alpha_class
+lean: TopologyByExample.ThinDeletion.closure_interior_alpha
 references:
   - source: njastad-1965-nearly-open
     locator: 'Proposition 10, pp. 966–967'

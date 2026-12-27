@@ -1,8 +1,9 @@
 # Finite neighbourhood tests
 
-Tall's questions D3–D7 in §D of chapter 3 of *Open Problems in Topology*
-ask when prescribed neighbourhoods at separated points can be made
-disjoint. Finite test spaces put the incompatibilities in a matrix.
+Tall's questions D3–D5 in §D of chapter 3 of *Open Problems in Topology*
+ask when a closed discrete set whose normality is witnessed by few
+neighbourhood functions can be separated by disjoint open sets. D7 asks
+for a small family dominating all functions from ω₁ to ω. Finite test spaces put the incompatibilities in a matrix.
 There are eight examples, including equality tests and binary tests
 on sets of several different sizes. Basic neighbourhoods at the tips
 have an explicit disjointness criterion.

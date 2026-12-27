@@ -1,5 +1,5 @@
 problem_id: TBE-OP-1156
-resolution: disproved
+resolution: literature_resolution
 date: '2026-12-27'
 contributor: David R. MacIver
 github: DRMacIver
@@ -22,4 +22,10 @@ notes: >-
   This is Pearl L24's second question on printed page 35 (PDF page 41).
   For this family real factorisability does imply countability of locally
   finite families of nonempty open sets. The argument does not decide
-  the first question in general.
+  the first question in general. The negative answer is already in the
+  literature. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Example 8.6.16, pp. 557–558, give for every cardinal
+  τ > ℵ₁ an ℝ-factorizable P-group of size τ which is not weakly Lindelöf,
+  namely the elements of even support in a σ-product of two-point groups
+  with countable tests. The group and the argument formalised here are
+  different.

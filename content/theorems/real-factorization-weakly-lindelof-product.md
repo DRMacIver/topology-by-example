@@ -4,6 +4,10 @@ kind: general
 status: lean
 lean: TopologyByExample.TaggedRows.Factor.weak_product
 concerns: {properties: [admits-topological-group-structure, p-space, lindelof, weakly-lindelof]}
+references:
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Exercise 8.6.D, p. 561'
+    note: 'A stronger form, in which the first factor is any real-factorizable P-group.'
 ---
 ## Statement
 

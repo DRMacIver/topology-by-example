@@ -15,7 +15,9 @@ Let a locally compact Hausdorff space consist of a dense
 set of isolated points indexed by $\mathbb N$ and a specified
 copy of $\omega_1$ as remainder. It admits a
 [presentation $X(C)$ by a chain](../families/gamma-towers/index.md),
-with a homeomorphism respecting both sets of labels.
+with a homeomorphism respecting both sets of labels. This refines the
+[representation of a $\gamma\mathbb N$-space by a tower](gamma-n-tower-representation.md)
+by keeping track of the labels.
 
 ## Proof
 

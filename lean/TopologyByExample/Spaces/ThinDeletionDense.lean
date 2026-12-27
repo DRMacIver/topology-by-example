@@ -47,6 +47,13 @@ theorem dense_iff {D : Set (Space X κ)} : Dense D ↔ Dense (toBase '' D) := by
   obtain ⟨_, hx, x, hxd, rfl⟩ := hd.inter_open_nonempty V hv hnv
   exact ⟨x, hs hx, hxd⟩
 
+/-- The dense sets agree, and nonempty refined open sets contain nonempty original ones. -/
+theorem dense_and_inside :
+    (∀ D : Set (Space X κ), Dense D ↔ Dense (toBase '' D)) ∧
+      ∀ W : Set (Space X κ), IsOpen W → W.Nonempty →
+        ∃ V : Set X, IsOpen V ∧ V.Nonempty ∧ toBase ⁻¹' V ⊆ W :=
+  ⟨fun _ ↦ dense_iff, fun _ ↦ inside⟩
+
 theorem dense_preimage {D : Set X} :
     Dense (toBase (J := ideal X κ) ⁻¹' D) ↔ Dense D := by
   rw [dense_iff, image_preimage_eq _ toBase.surjective]

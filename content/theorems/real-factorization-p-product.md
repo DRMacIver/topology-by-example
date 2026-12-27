@@ -4,6 +4,10 @@ kind: general
 status: lean
 lean: TopologyByExample.TaggedRows.Factor.p_product
 concerns: {properties: [admits-topological-group-structure, p-space, lindelof]}
+references:
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Theorem 8.6.18, p. 558'
+    note: 'Arbitrary products of real-factorizable P-groups are real-factorizable.'
 ---
 ## Statement
 

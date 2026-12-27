@@ -76,6 +76,11 @@ theorem weight_countable : weight (Space X ℵ₀) = 𝔠 :=
   have h := (polish_size X).le
   (weight_upper h (control_small h)).antisymm weight_lower
 
+/-- Countable deletions of an uncountable Polish space give weight and character continuum. -/
+theorem weight_character_countable :
+    weight (Space X ℵ₀) = 𝔠 ∧ character (Space X ℵ₀) = 𝔠 :=
+  ⟨weight_countable, character_countable⟩
+
 theorem weight_full (hk : 𝔠 ≤ κ) : weight (Space X κ) = 𝔠 :=
   have h := (polish_size X).le
   (weight_upper h (control_full h (h.trans hk))).antisymm weight_lower

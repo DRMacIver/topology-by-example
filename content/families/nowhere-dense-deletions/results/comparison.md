@@ -2,7 +2,7 @@
 name: 'Order of the refinements'
 order: 1
 status: lean
-lean: TopologyByExample.ThinDeletion.at_full
+lean: TopologyByExample.ThinDeletion.order
 references:
   - source: njastad-1965-nearly-open
     locator: 'Proposition 4, pp. 963–964'

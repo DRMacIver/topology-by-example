@@ -2,7 +2,7 @@
 name: 'Homeomorphisms lift and descend'
 order: 9
 status: lean
-lean: TopologyByExample.ThinDeletion.descend
+lean: TopologyByExample.ThinDeletion.lift_and_descend
 ---
 ## Statement
 

@@ -34,7 +34,7 @@ references:
     locator: '§1, pp. 1–2, and §6, Theorem 6.1, pp. 10–11'
     note: 'Ultrafilter selection, the Scheepers property and implications for products of general spaces.'
   - source: szewczak-tsaban-2017-general-menger
-    locator: '§§2–3, especially Theorems 3.10 and 3.13'
+    locator: '§§2–3, especially Proposition 3.12 and Theorem 3.13'
     note: 'Michael modifications of families of infinite subsets and product tests using selection principles.'
 ---
 ## Definition
