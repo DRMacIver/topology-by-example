@@ -142,6 +142,42 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   relates integrality of a preperiodic point to integrality of the parameter.
   [RationalParameters](TopologyByExample/Theorems/ComplexDynamics/RationalParameters.lean)
   classifies the rational parameters with finite critical orbit.
+* [OrbitShadowing](TopologyByExample/Theorems/OrbitShadowing.lean)
+  and [ExpandingMatches](TopologyByExample/Theorems/ExpandingMatches.lean)
+  match expanding dynamics on nearby compact sets by following orbits.
+  [JuliaStability](TopologyByExample/Spaces/Mandelbrot/JuliaStability.lean)
+  characterises stability by the existence of conjugacies near the identity.
+  [HolomorphicSemiconjugacy](TopologyByExample/Theorems/ComplexDynamics/HolomorphicSemiconjugacy.lean)
+  proves holomorphic dependence from continuity and a dense set of finite orbits.
+  [JuliaPlaneMotion](TopologyByExample/Spaces/Mandelbrot/JuliaPlaneMotion.lean)
+  extends the local motion to the plane and transports the filled sets too.
+* [RingQuasiconformal](TopologyByExample/Theorems/PlaneTopology/RingQuasiconformal.lean)
+  and [QuasicircleGeometry](TopologyByExample/Theorems/PlaneTopology/QuasicircleGeometry.lean)
+  develop bounded turning estimates.
+  [CardioidCusp](TopologyByExample/Theorems/ComplexDynamics/CardioidCusp.lean)
+  applies them in the parameter plane. The
+  [parabolic directions](TopologyByExample/Theorems/ComplexDynamics/ParabolicDirections.lean)
+  of an inverse orbit detect the cusp in the dynamical plane.
+  [JuliaQuasicircles](TopologyByExample/Spaces/Mandelbrot/JuliaQuasicircles.lean)
+  separates the Jordan and quasicircle loci.
+* [JuliaGraphs](TopologyByExample/Theorems/ComplexDynamics/JuliaGraphs.lean)
+  studies pairs consisting of a parameter and a point in its Julia or filled
+  Julia set. [JuliaGraphFrontier](TopologyByExample/Spaces/Mandelbrot/JuliaGraphFrontier.lean)
+  identifies the frontier of the closed graph of bounded orbits.
+  [JuliaGraphCategory](TopologyByExample/Spaces/Mandelbrot/JuliaGraphCategory.lean)
+  and [JuliaGraphLocalConnectivity](TopologyByExample/Spaces/Mandelbrot/JuliaGraphLocalConnectivity.lean)
+  locate the failures of local compactness and local connectedness.
+  [BoundaryGraphGroups](TopologyByExample/Spaces/Mandelbrot/BoundaryGraphGroups.lean)
+  uses sections to obtain split injections on homotopy and homology groups.
+* [ContinuousRoots](TopologyByExample/Theorems/PlaneTopology/ContinuousRoots.lean)
+  lifts paths through power maps even at zero. This yields
+  [quadratic path lifting](TopologyByExample/Theorems/ComplexDynamics/QuadraticPathLifts.lean).
+  [RealJuliaCoding](TopologyByExample/Theorems/ComplexDynamics/RealJuliaCoding.lean)
+  tracks the full shift up to the limiting interval at parameter `-2`.
+  [JuliaDensePaths](TopologyByExample/Spaces/Mandelbrot/JuliaDensePaths.lean)
+  uses both results to exhibit dense path components.
+  [JuliaSelectionObstruction](TopologyByExample/Theorems/ComplexDynamics/JuliaSelectionObstruction.lean)
+  rules out continuous selections over large parameter circles.
 
 ### Partition topologies
 
