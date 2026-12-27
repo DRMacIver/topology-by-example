@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BackwardSaturation
+public import TopologyByExample.Theorems.OpenIterates
 public import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.LocalAtTarget
 
@@ -61,14 +61,8 @@ theorem locallyConnectedSpace_of_backwardSaturation
     {V : Set K} [LocallyConnectedSpace V] (hv : IsOpen V) {a : K} (ha : a ∈ V)
     (hb : ∀ y ∈ K, a.val ∈ closure (backwardSaturation f {y})) :
     LocallyConnectedSpace K := by
-  have hi (n : ℕ) : f^[n] ⁻¹' K = K := by
-    induction n with
-    | zero => rfl
-    | succ n ih => rw [iterate_succ, preimage_comp, ih, he]
-  have hop (n : ℕ) : IsOpenMap f^[n] := by
-    induction n with
-    | zero => exact IsOpenMap.id
-    | succ n ih => exact ih.comp ho
+  have hi := preimage_iterate_of_preimage_eq he
+  have hop := isOpenMap_iterate ho
   have hm (n : ℕ) : MapsTo f^[n] K K := mapsTo_iff_subset_preimage.mpr (hi n).ge
   let g (n : ℕ) := (hm n).restrict _ _ _
   refine locallyConnectedSpace_of_cover_openMaps (fun n ↦ V.domRestrict (g n)) (fun n ↦ ?_)
