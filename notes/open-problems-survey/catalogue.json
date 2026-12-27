@@ -94796,7 +94796,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.2, p. 561",
       "axioms_or_forcing_note": "ZFC (P-groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively in ZFC. A Hausdorff ω-narrow P-group admits no continuous injection from a crowded strongly Choquet space, while there are crowded strongly Choquet regular P-spaces, such as the countable subsets of an uncountable set with the topology of agreement on countable sets. Every ℝ-factorizable group is ω-narrow. The wording was checked against p. 561 of the source.",
       "rank": 3240,
       "id": "TBE-OP-3240"
     },

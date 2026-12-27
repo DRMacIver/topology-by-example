@@ -7,6 +7,7 @@ lean: TopologyByExample.NarrowP.narrow_of_factor
 references:
   - source: reznichenko-sipacheva-2025-weird
     locator: 'p. 1 and Definition 1.2 with the following sentence, p. 6'
+    note: 'The definition of real factorization, and the statement that every such group is ω-narrow.'
 ---
 ## Statement
 

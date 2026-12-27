@@ -10,13 +10,12 @@ a single tag. A continuous injection into a Hausdorff ω-narrow P-group
 forces every strongly Choquet space to be scattered. A crowded
 subspace would give a binary tree of plays whose branches have
 pairwise separated images at a common identity neighbourhood.
-Real factorization implies narrowness. This gives a ZFC counterexample
-under the catalogue hypotheses, independently of the conditional
+Real factorization implies narrowness. This gives a ZFC counterexample, independently of the conditional
 covering properties of the new fourth rule.
 
 The source on real factorization was checked on pages 1 and 6. The
-statement checked for 3240 is the catalogue formulation. I could not
-verify the wording in the 2008 monograph.
+catalogue statement was compared with Open Problem 8.6.2 on p. 561 of the
+2008 monograph and agrees with it.
 
 This note was written by Codex (OpenAI’s AI model) working under the
 direction of David R. MacIver.

@@ -3,6 +3,10 @@ name: 'An obstruction to embeddings in P-groups'
 order: 26
 status: lean
 lean: TopologyByExample.RankedSigma.not_inject
+references:
+  - source: arhangelskii-tkachenko-2008-topological-groups
+    locator: 'Open Problem 8.6.2, p. 561'
+    note: 'The question whether every regular P-space is homeomorphic to a closed subspace of an ℝ-factorizable P-group.'
 ---
 ## Statement
 
