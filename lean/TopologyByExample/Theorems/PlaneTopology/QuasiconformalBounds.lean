@@ -90,4 +90,12 @@ theorem IsPlaneMotion.isRingQuasiconformal {H : ℂ → ℂ ≃ₜ ℂ} {c b : �
       fun_prop
   · exact fun w _ ↦ (H (a w)).surjective
 
+
+/-- The constant plane motion gives dilatation one for the identity. -/
+theorem IsRingQuasiconformal.refl : IsRingQuasiconformal 1 (Homeomorph.refl ℂ) := by
+  have hm : IsPlaneMotion (ball 0 1) 0 (fun _ ↦ Homeomorph.refl ℂ) :=
+    ⟨mem_ball_self one_pos, fun _ ↦ rfl, fun _ ↦ differentiableOn_const _,
+      continuous_snd.continuousOn, continuous_snd.continuousOn⟩
+  simpa using hm.isRingQuasiconformal hm.mem
+
 end TopologyByExample
