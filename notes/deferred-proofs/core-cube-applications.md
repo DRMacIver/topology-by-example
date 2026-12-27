@@ -25,7 +25,8 @@ Hurewicz restriction on possible partners.
   infinite covering dimension in 1236.
 * [Deformations of tree-like continua](tree-deformations.md) give the
   affirmative answer to 2074. [Uniform path connectedness](uniform-paths.md)
-  need not imply g-contractibility in 2464.
+  need not imply g-contractibility in 2464. The award is attached to
+  the independent spoked-circle proof in the December integration.
 * [The stretched inverse limit](snake-dg.md) refutes the proposed
   bound on Brouwer dimension for snake-like compacta in 2913.
 * [Labelled orders](better-quasi-order.md), [pruning arms](dendrite-arms.md),
