@@ -5,16 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Mixture
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
+public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.PartitionTight.Extension
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
-# One step of the fusion
+# Labels with tables
 
-In one step of the fusion for limit stages each label is refined so that its condition belongs to a
-given dense set and its table is a join of the old table with a given positive table. All
-requirements on the next state are definable over the ground model.
+In the fusion for limit stages each label consists of a condition, a table and a node. Below a
+condition which forces that the tree of the table meets the line, a label can be refined so that its
+condition belongs to a given dense set and its table is a join of the old table with a given
+positive table. The set of labels and the refinement are definable over the ground model.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -28,9 +29,92 @@ namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit PPointLimit.Setup CreatureQSet Encodable PartitionForcing
 
-variable {M : CTM.{u}} {κ β k l p q q' r s u v a x x' y O D U T T' C Ω B X F H n t e W :
-  ZFSet.{u}} {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
-  {hl : l ∈ insert κ κ} {θ N : ZFSet.{u}} {ℓ : Line.{u}} {w w' w₀ : Node}
+variable {M : CTM.{u}} {κ β k r s a x x' O D U T C Ω B N t θ q : ZFSet.{u}} {S : CSIterSpec M κ}
+  {hβ : β ∈ insert κ κ} {ℓ : Line.{u}} {w w₀ : Node}
+
+/-- A label: a condition, a table and a node. -/
+def lab (s T : ZFSet.{u}) (w : Node) : ZFSet.{u} := ZFSet.pair s (ZFSet.pair T (nd w))
+
+/-- Labels determine their components. -/
+theorem lab_inj {s' T' : ZFSet.{u}} {w' : Node} (h : lab s T w = lab s' T' w') :
+    s = s' ∧ T = T' ∧ w = w' := by
+  obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h
+  obtain ⟨h2, h3⟩ := ZFSet.pair_inj.mp h2
+  exact ⟨h1, h2, nd_injective h3⟩
+
+/-- The labels in the submodel whose table is positive below the condition and above the node. -/
+def labs (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ) (C Ω N : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun x ↦ ∃ s ∈ (P S hβ).P, ∃ T ∈ N, ∃ w : Node, x = lab s T w ∧
+    PosTable C Ω (P S hβ).P (P S hβ).le T s w) N
+
+namespace Ctx
+
+variable (E : Ctx S hβ C Ω θ N)
+
+include E
+
+/-- The labels of the submodel. -/
+theorem mem_labs : lab s T w ∈ labs S hβ C Ω N ↔ s ∈ (P S hβ).P ∧ s ∈ N ∧ T ∈ N ∧
+    PosTable C Ω (P S hβ).P (P S hβ).le T s w := by
+  have hm := E.arith.model
+  rw [labs, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨h, s', hs, T', hT, w', he, hp⟩
+    obtain ⟨rfl, rfl, rfl⟩ := lab_inj he
+    exact ⟨hs, (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h).1, hT, hp⟩
+  · rintro ⟨hs, hsN, hT, hp⟩
+    exact ⟨elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hsN
+      (elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hT (E.arith.nat _)),
+      s, hs, T, hT, w, rfl, hp⟩
+
+omit E in
+/-- Members of the set of labels are labels. -/
+theorem exists_lab (hx : x ∈ labs S hβ C Ω N) : ∃ s T w, x = lab s T w := by
+  obtain ⟨-, s, -, T, -, w, h, -⟩ := ZFSet.mem_sep.mp hx
+  exact ⟨s, T, w, h⟩
+
+/-- The parameters of the formula for positivity belong to the model. -/
+theorem definable_pos : Definable3 M.carrier (PosF (stepSet C Ω) oneStep initial
+    (ZFSet.prod Ω ZFSet.omega) (P S hβ).P (P S hβ).le) :=
+  definable_posF E.stepSet_mem (E.trans E.arith.oneStep_mem) (E.trans E.arith.initial_mem)
+    (prod_mem (E.trans E.index) omega_mem) (P S hβ).P_mem (P S hβ).le_mem
+
+/-- The set of labels belongs to the model. -/
+theorem labs_mem : labs S hβ C Ω N ∈ M.carrier := by
+  have hN := E.arith.model.elem.1
+  have hP := (P S hβ).P_mem
+  have hd := E.definable_pos
+  have h : Definable1 M.carrier (fun x ↦ ∃ s ∈ (P S hβ).P, ∃ T ∈ N, ∃ w ∈ ZFSet.omega.{u},
+      x = ZFSet.pair s (ZFSet.pair T w) ∧ PosF (stepSet C Ω) oneStep initial
+        (ZFSet.prod Ω ZFSet.omega) (P S hβ).P (P S hβ).le T s w) := by zfdef [hd]
+  have := sep_mem_of_definable h hN
+  simp only [exists_node, posF_iff] at this
+  exact this
+
+/-- The set of tables belongs to the model. -/
+theorem tabs_mem : tabs S hβ C Ω N ∈ M.carrier := by
+  have hN := E.arith.model.elem.1
+  have hP := (P S hβ).P_mem
+  have hd := E.definable_pos
+  have hL := definable_le (P S hβ)
+  have h0 := (P S hβ).one_mem
+  have h1 : nd ([] : Node) ∈ M.carrier := nat_mem _
+  have h : Definable1 M.carrier (fun T ↦ PosF (stepSet C Ω) oneStep initial
+      (ZFSet.prod Ω ZFSet.omega) (P S hβ).P (P S hβ).le T (P S hβ).one (nd []) ∧
+      ∀ r ∈ (P S hβ).P, ∃ r' ∈ (P S hβ).P, (P S hβ).Le r' r ∧ ZFSet.pair r' (nd []) ∈ T) := by
+    zfdef [hd, hL]
+  convert sep_mem_of_definable h hN using 1
+  ext T
+  rw [tabs, ZFSet.mem_sep, ZFSet.mem_sep, posF_iff]
+  refine and_congr_right fun _ ↦ ⟨fun h ↦ ⟨h.table, fun r hr ↦ ?_⟩, fun h ↦ ⟨h.1, fun r hr ↦ ?_⟩⟩
+  · obtain ⟨r', h1, h2⟩ := h.root r hr
+    exact ⟨r', h1.mem_left, h1, h2⟩
+  · obtain ⟨r', -, h1⟩ := h.2 r hr
+    exact ⟨r', h1⟩
+
+end Ctx
+
+/-! ### Refinements -/
 
 /-- Each node attached by `T'` to a condition and lying on the line above `w'` gives a node attached
 by `T` to this condition, at least as long and lying on the line above `w`. -/
@@ -123,8 +207,6 @@ theorem exists_finer (E : Ctx S hβ C Ω θ N) (hℓ : IsLine M.carrier C Ω B N
     mem_joined.mpr ⟨hrP, (P S hβ).le_refl r hrP, w, s₁, .root hsl, hrT, hrU⟩, hfin.1, _,
     nd_mem_omega s₁, hfin.2⟩
 
-/-! ### Definability -/
-
 /-- The relation is definable over the model. -/
 theorem definable_fulfils (hN : N ∈ M.carrier) (hO : O ∈ M.carrier) :
     Definable3 M.carrier (Fulfils S hβ O N) := by
@@ -134,71 +216,18 @@ theorem definable_fulfils (hN : N ∈ M.carrier) (hO : O ∈ M.carrier) :
   unfold Fulfils Finer
   zfdef [hL]
 
-/-- The relation is definable over the model. -/
-theorem definable_marked {L : ZFSet.{u}} (hO : O ∈ M.carrier) (hL : L ∈ M.carrier) :
-    DefinablePred M.carrier (fun ρ ↦ Marked S hβ O L (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
-  have hP := (P S hβ).P_mem
-  have hle := definable_le (P S hβ)
-  have hlong : longRel ∈ M.carrier := longRel_mem
-  have h1 : DefinablePred M.carrier (fun ρ ↦
-      PrefixDense (P S hβ) (ρ 0) (ρ 1) fun t ↦ ∃ x ∈ L, ZFSet.pair t x ∈ ρ 3) := by
-    unfold PrefixDense
-    zfdef [hle]
-  have h2 : DefinablePred M.carrier (fun ρ ↦ ∀ t ∈ (P S hβ).P, ∀ s ∈ (P S hβ).P,
-      ∀ T ∈ M.carrier, ∀ w ∈ ZFSet.omega.{u},
-        ZFSet.pair t (ZFSet.pair s (ZFSet.pair T w)) ∈ ρ 3 →
-          ZFSet.pair t s ∈ ρ 2 ∧ MeetP S hβ O (ρ 0) T s w t) := by
-    unfold MeetP Wit
-    zfdef [hle]
-  have h3 : DefinablePred M.carrier (fun ρ ↦ ∀ t ∈ (P S hβ).P, ∀ x ∈ L, ZFSet.pair t x ∈ ρ 3 →
-      ∀ t' ∈ (P S hβ).P, ∀ x' ∈ L, ZFSet.pair t' x' ∈ ρ 3 →
-        (∃ u ∈ (P S hβ).P, (P S hβ).Le u t ∧ (P S hβ).Le u t') → x = x') := by zfdef [hle]
-  exact (h1.and (h2.and h3)).of_iff fun ρ _ ↦
-    ⟨fun h ↦ ⟨h.1, h.2.1, h.2.2⟩, fun h ↦ ⟨h.dense, h.label, h.agree⟩⟩
-
-/-- The relation is definable over the model. -/
-theorem definable_fastP {𝒯 : ZFSet.{u}} (hO : O ∈ M.carrier) (h𝒯 : 𝒯 ∈ M.carrier) :
-    Definable2 M.carrier (FastP S hβ O 𝒯) := by
-  have hP := (P S hβ).P_mem
-  have hle := definable_le (P S hβ)
-  have hlong : longRel ∈ M.carrier := longRel_mem
-  unfold FastP MeetP Wit
-  zfdef [hle]
-
-/-- The labels in `H'` refine labels in `H` and fulfil the task `t`. -/
-def Linked (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ) (O N L t H H' : ZFSet.{u}) : Prop :=
-  ∀ a ∈ (P S hβ).P, ∀ x' ∈ L, ZFSet.pair a x' ∈ H' → ∃ b ∈ (P S hβ).P, ∃ x ∈ L,
-    (P S hβ).Le a b ∧ ZFSet.pair b x ∈ H ∧ Fulfils S hβ O N t x' x
-
-/-- A transition of the fusion: the next prefix keeps all trees, and the labels are refined
-according to the current task. The sequences `W` and `e` give the stages and the tasks. -/
-def Moves (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ) (O 𝒯 L N W e n q z q' z' : ZFSet.{u}) : Prop :=
-  ∃ F ∈ Pool S hβ, ∃ F' ∈ Pool S hβ, ∃ H ∈ LabPool S hβ L, ∃ H' ∈ LabPool S hβ L,
-    z = ZFSet.pair F H ∧ z' = ZFSet.pair F' H' ∧ Advance S hβ ∅ ∅ N ∅ W n q F q' F' ∧
-    (∃ l ∈ β, ZFSet.pair (insert n n) l ∈ W ∧ FastP S hβ O 𝒯 l q' ∧ Marked S hβ O L l q' F' H') ∧
-    ∃ t ∈ M.carrier, ZFSet.pair n t ∈ e ∧ Linked S hβ O N L t H H'
-
-/-- The relation is definable over the model. -/
-theorem definable_moves {𝒯 L : ZFSet.{u}} (hO : O ∈ M.carrier) (h𝒯 : 𝒯 ∈ M.carrier)
-    (hL : L ∈ M.carrier) (hN : N ∈ M.carrier) (hW : W ∈ M.carrier) (he : e ∈ M.carrier) :
-    DefinablePred M.carrier
-      (fun ρ ↦ Moves S hβ O 𝒯 L N W e (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) := by
-  have hP := (P S hβ).P_mem
-  have hle := definable_le (P S hβ)
-  have h0 := empty_mem M.carrier
-  have hβM := csIter_mem_M S hβ
-  have h1 : Pool S hβ ∈ M.carrier := pool_mem S hβ
-  have h2 : LabPool S hβ L ∈ M.carrier := powersetIn_mem (prod_mem hP hL)
-  have h3 := definable_fulfils (S := S) (hβ := hβ) hN hO
-  have h4 := definable_fastP (S := S) (hβ := hβ) hO h𝒯
-  have h5 := (def_advance S hβ h0 h0 hN h0 hW).reindex
-    (fun | 0 => 4 | 1 => 5 | 2 => 3 | 3 => 7 | 4 => 2 | m => m)
-  have h6 := (definable_marked (S := S) (hβ := hβ) hO hL).reindex
-    (fun | 0 => 0 | 1 => 8 | 2 => 3 | 3 => 1 | m => m)
-  refine .bex' (.const h1) (.bex' (.const h1) (.bex' (.const h2) (.bex' (.const h2)
-    (.and (by zfdef) (.and (by zfdef) (.and (h5.of_iff fun _ _ ↦ Iff.rfl) (.and ?_ ?_)))))))
-  · exact .bex' (.const hβM) (.and (by zfdef) (.and (by zfdef [h4]) (h6.of_iff fun _ _ ↦ Iff.rfl)))
-  · unfold Linked
-    zfdef [h3, hle]
+/-- The components of a label which refines another one. -/
+theorem Fulfils.unpack {O : ZFSet.{u}} (h : Fulfils S hβ O N t x' x) :
+    ∃ U D y s T w s' T' w', t = ZFSet.pair U (ZFSet.pair D (nd y)) ∧ x = lab s T w ∧
+      x' = lab s' T' w' ∧ (P S hβ).Le s' s ∧ s' ∈ D ∧ y.length ≤ w'.length ∧
+      ZFSet.pair s' (nd w') ∈ T' ∧
+      Finer S hβ O T' (nd w') T (nd w) ∧ ∃ v : Node, Finer S hβ O T' (nd w') U (nd v) := by
+  obtain ⟨U, -, D, -, y, hy, rfl, s, -, T, -, w, hw, rfl, s', -, T', -, w', hw', rfl, h1, h2, h3,
+    h0, h4, v, hv, h5⟩ := h
+  obtain ⟨y, rfl⟩ := exists_node.mp ⟨y, hy, rfl⟩
+  obtain ⟨w, rfl⟩ := exists_node.mp ⟨w, hw, rfl⟩
+  obtain ⟨w', rfl⟩ := exists_node.mp ⟨w', hw', rfl⟩
+  obtain ⟨v, rfl⟩ := exists_node.mp ⟨v, hv, rfl⟩
+  exact ⟨U, D, y, s, T, w, s', T', w', rfl, rfl, rfl, h1, h2, mem_nodeRel.mp h3, h0, h4, v, h5⟩
 
 end TopologyByExample.Forcing.PartitionTight

@@ -1780,6 +1780,8 @@ public import TopologyByExample.Forcing.Iteration.CaptureFamilies
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Rules
 public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.Iteration.Maximum
 public import TopologyByExample.Forcing.Iteration.Mix
@@ -2539,12 +2541,11 @@ public import TopologyByExample.Forcing.PartitionTight.Iterate
 public import TopologyByExample.Forcing.PartitionTight.Join
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.PartitionTight.Limit
-public import TopologyByExample.Forcing.PartitionTight.Mixture
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.PartitionTight.Pieces
-public import TopologyByExample.Forcing.PartitionTight.Plan
 public import TopologyByExample.Forcing.PartitionTight.Quotient
 public import TopologyByExample.Forcing.PartitionTight.Reading
+public import TopologyByExample.Forcing.PartitionTight.Refinement
 public import TopologyByExample.Forcing.PartitionTight.Relations
 public import TopologyByExample.Forcing.PartitionTight.Reorder
 public import TopologyByExample.Forcing.PartitionTight.Row
@@ -2561,7 +2562,6 @@ public import TopologyByExample.Forcing.PartitionTight.Switch
 public import TopologyByExample.Forcing.PartitionTight.System
 public import TopologyByExample.Forcing.PartitionTight.Tail
 public import TopologyByExample.Forcing.PartitionTight.TotallyProper
-public import TopologyByExample.Forcing.PartitionTight.Transition
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.PartitionTight.Wide
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
@@ -2819,7 +2819,6 @@ public import TopologyByExample.Forcing.RandomGuess.Coordinate
 public import TopologyByExample.Forcing.RandomGuess.Extension
 public import TopologyByExample.Forcing.RandomGuess.Fatou
 public import TopologyByExample.Forcing.RandomGuess.Final
-public import TopologyByExample.Forcing.RandomGuess.Fusion
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Heavy
 public import TopologyByExample.Forcing.RandomGuess.Join

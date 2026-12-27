@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Rows
-public import TopologyByExample.Forcing.RandomGuess.Fusion
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Iteration.CountableSupport
 

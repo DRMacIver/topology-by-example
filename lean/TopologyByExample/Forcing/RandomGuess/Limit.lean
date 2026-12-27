@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Labels
 import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import Mathlib.Order.Filter.Cofinite
 
 /-!
@@ -117,10 +118,8 @@ variable {M : CTM.{u}} {κ β : ZFSet.{u}} {S : CSIterSpec M κ} {hβ : β ∈ i
 
 /-- **The rules of the fusion** hold for the labels. -/
 theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier)
-    (hBd : BadName S h₀ O Bd) (h0 : β₀ ⊆ stage w 0) (hw : w ∈ M.carrier)
-    (hwf : ZFSet.IsFunc ZFSet.omega (N ∩ β) w) (hinc : ∀ i : ℕ, stage w i ∈ stage w (i + 1))
-    (hcof : ∀ γ ∈ N, γ ∈ β → ∃ i : ℕ, γ ∈ stage w i) (he : e ∈ M.carrier)
-    (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e)
+    (hBd : BadName S h₀ O Bd) (Q : StageSequence S hβ θ N w) (h0 : β₀ ⊆ stage w 0)
+    (he : e ∈ M.carrier) (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e)
     (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S T β₀ Bd R O J z hl) :
     Rules S hβ θ N w (labels S hβ T R N)
       (GoodS S T (BadAt β₀ Bd) (wides M.carrier T.A R) N w)
@@ -128,26 +127,19 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier)
   have hm := H.model
   have hN := hm.elem.1
   have hRM := hm.trans H.rates
-  have info (i : ℕ) : stage w i ∈ N ∧ stage w i ∈ β :=
-    ZFSet.mem_inter.mp (apply_mem_codomain hwf (zfNat_mem_omega i))
-  have sub (i : ℕ) : stage w i ⊆ β := (csIter_isOrdinal S hβ).isTransitive _ (info i).2
-  have grow (i : ℕ) : stage w i ⊆ stage w (i + 1) :=
-    ((csIter_isOrdinal S hβ).mem (info (i + 1)).2).isTransitive _ (hinc i)
   have hB := hBd.definable
-  have base (i : ℕ) : β₀ ⊆ stage w i := by
-    induction i with
-    | zero => exact h0
-    | succ i ih => exact ih.trans (grow i)
+  have base (i : ℕ) : β₀ ⊆ stage w i := h0.trans (Q.first_subset i)
+  have hwf := Q.func
   have inM {s c W D Z F E : ZFSet.{u}} {n : ℕ} (h1 : s ∈ N) (h2 : W ∈ N) (h3 : D ∈ N) (h4 : Z ∈ N)
       (h5 : F ∈ N) (h6 : E ∈ N) (hc : c = zfNat n) : InM M s c W D Z F E :=
     ⟨hm.trans h1, hc ▸ trans omega_mem (zfNat_mem_omega n), hm.trans h2, hm.trans h3, hm.trans h4,
       hm.trans h5, hm.trans h6⟩
   refine
-    { model := hm, mem := hw, func := hwf, inc := hinc, cof := hcof
+    { Q with
       labels := labels_mem hI hRM hN, labels_sub := ZFSet.sep_subset
       label := fun x hx ↦ ?_
-      goodDef := definable_goodS hI hB (wides_mem hI.A hRM) hN hw
-      supDef := definable_sup hI hB hw, preDef := definable_pre hI hB hw
+      goodDef := definable_goodS hI hB (wides_mem hI.A hRM) hN Q.mem
+      supDef := definable_sup hI hB Q.mem, preDef := definable_pre hI hB Q.mem
       refDef := definable_ref hI hRM hN he
       preMono := ?_, supMono := ?_, mixed := ?_, refine_ := ?_, extend := ?_ }
   · obtain ⟨s, hs, c, W, hW, D, hD, Z, hZ, F, hF, E, hE, rfl, hsP, -⟩ :=
@@ -164,31 +156,30 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier)
     obtain ⟨v', e, h1, h2, h3⟩ := h v hv
     exact ⟨v', e, h1, h2, (goodS_iff hI.A hRM hwf hi).mp h3⟩
   · intro i hi q s y a hq hG hx haq has hsup
-    have hi' : stage w (i + 1) ∈ insert κ κ :=
-      ZFSet.mem_insert_of_mem κ (csIter_subset_kappa S hβ (info (i + 1)).2)
+    have hi' := Q.index (i + 1)
     obtain ⟨s, hsN, c, W, hWN, D, hDN, Z, hZN, F, hFN, E, hEN, heq, hsP, hRW, hDt, hZd⟩ :=
       exists_of_mem_labels hN hx
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
     change Sup S hβ T (BadAt β₀ Bd) w (zfNat i) (labelSet s (zfNat c) W D Z F E) a at hsup
     obtain ⟨h1, h2, h3⟩ := (sup_iff hwf hi (inM hsN hWN hDN hZN hFN hEN rfl)).mp hsup
-    have H1 := H.stage hi (sub i) (info i).1
-    have H2 := H.stage hi' (sub (i + 1)) (info (i + 1)).1
+    have H1 := H.stage hi (Q.sub i) (Q.info i).1
+    have H2 := H.stage hi' (Q.sub (i + 1)) (Q.info (i + 1)).1
     obtain ⟨t, htN, j, hj, htj⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hen.1 (zfNat_mem_omega i))
     have hte : ZFSet.pair (zfNat i) (ZFSet.pair t j) ∈ e := htj ▸
       pair_apply_mem (isFunction_of_isFunc hen.1)
         ((dom_eq_of_isFunc hen.1).symm ▸ zfNat_mem_omega i)
     obtain ⟨a', ha', p', hp', W', hW', D', hD', E', hE', Z', hZ', h4, h5, h6, h7, h8, h9, h10, h11,
-      h12, h13, h14, h15⟩ := select hm H1.has H.has (info i).1 (proj_stage S hi hβ (sub i)) H.sys
-        H.rates hq ((goodS_iff hI.A hRM hwf hi).mp hG) hRW hWN hDt hDN h1 hEN hZN hZd hsP hsN
-        (hm.restrict_mem hsN (info i).1) h2 haq has
-        ((freeOn_iff hi (sub i) h1 haq.mem_left).mp h3) htN i
-    obtain ⟨E₁, hE₁, h16, h17, h18⟩ := exists_divide_mem hm H1.has H2.has H.has (info i).1
-      (info (i + 1)).1 (grow i) (proj_stage S hi hi' (grow i)) (proj_stage S hi' hβ (sub (i + 1)))
-      H.sys.A hW' h6 hD' h7 hE' h4.mem_left hp' (hm.restrict_mem hp' (info i).1)
-      (hm.restrict_mem hp' (info (i + 1)).1) h9
+      h12, h13, h14, h15⟩ := select hm H1.has H.has (Q.info i).1 (proj_stage S hi hβ (Q.sub i))
+        H.sys H.rates hq ((goodS_iff hI.A hRM hwf hi).mp hG) hRW hWN hDt hDN h1 hEN hZN hZd hsP hsN
+        (hm.restrict_mem hsN (Q.info i).1) h2 haq has
+        ((freeOn_iff hi (Q.sub i) h1 haq.mem_left).mp h3) htN i
+    obtain ⟨E₁, hE₁, h16, h17, h18⟩ := exists_divide_mem hm H1.has H2.has H.has (Q.info i).1
+      (Q.info (i + 1)).1 (Q.grow i) (proj_stage S hi hi' (Q.grow i))
+      (proj_stage S hi' hβ (Q.sub (i + 1))) H.sys.A hW' h6 hD' h7 hE' h4.mem_left hp'
+      (hm.restrict_mem hp' (Q.info i).1) (hm.restrict_mem hp' (Q.info (i + 1)).1) h9
     refine ⟨a', p', _, ha', mem_labels hm hp' h4.mem_left hW' h5 hD' h6 hZ' h8 hE' hE₁, h4, h10,
       (preAt_iff hwf hi hi' (inM hp' hW' hD' hZ' hE' hE₁ rfl)).mpr ⟨h7, h16, h17, h18,
-        (freeOn_iff hi (sub i) h7 ha'.mem_left).mpr h11⟩,
+        (freeOn_iff hi (Q.sub i) h7 ha'.mem_left).mpr h11⟩,
       (ref_iff hN (inM hsN hWN hDN hZN hFN hEN rfl) (inM hp' hW' hD' hZ' hE' hE₁ rfl)).mpr
         ⟨rfl, h12, h13, h14, t, htN, ⟨j, hj, hte⟩, h15⟩⟩
   · intro i hi hi' q s y a hq hG hx hpre
@@ -199,29 +190,30 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier)
     change PreAt S hβ T (BadAt β₀ Bd) w (zfNat i) (labelSet s (zfNat c) W D Z F E) a at hpre
     obtain ⟨h1, h2, h3, h4, -⟩ := (preAt_iff hwf hi hi' hin).mp hpre
     have hrr : restrict (restrict s (stage w (i + 1))) (stage w i) = restrict s (stage w i) :=
-      restrict_restrict_of_subset (grow i)
-    obtain ⟨r, hr, hrG, hrf⟩ := ih _ hi' (info (i + 1)).2
-      (H.stage hi' (sub (i + 1)) (info (i + 1)).1) hi (base i) (grow i) (info i).1 hq
+      restrict_restrict_of_subset (Q.grow i)
+    obtain ⟨r, hr, hrG, hrf⟩ := ih _ hi' (Q.info (i + 1)).2
+      (H.stage hi' (Q.sub (i + 1)) (Q.info (i + 1)).1) hi (base i) (Q.grow i) (Q.info i).1 hq
       ((goodS_iff hI.A hRM hwf hi).mp hG) (p := restrict s (stage w (i + 1)))
-      ⟨res_mem hi' hsP, hm.restrict_mem hsN (info (i + 1)).1, hRW, hWN, h2, hEN, h1, hFN, hZd, hZN,
-        hrr.symm ▸ h4⟩
+      ⟨res_mem hi' hsP, hm.restrict_mem hsN (Q.info (i + 1)).1, hRW, hWN, h2, hEN, h1, hFN, hZd,
+        hZN, hrr.symm ▸ h4⟩
     refine ⟨r, hr, (goodS_iff hI.A hRM hwf hi').mpr hrG, fun v hv hvr hvs hvp ↦
       (sup_iff hwf hi' hin).mpr ⟨h2, h3, ?_⟩⟩
     obtain ⟨-, -, -, -, h5⟩ := (preAt_iff hwf hi hi' hin).mp hvp
-    refine (freeOn_iff hi' (sub (i + 1)) h2 hv).mpr (hrf v hvr (hrr.symm ▸ hvs) ?_)
-    exact (freeOn_iff hi (sub i) h1 hvs.mem_left).mp h5
+    refine (freeOn_iff hi' (Q.sub (i + 1)) h2 hv).mpr (hrf v hvr (hrr.symm ▸ hvs) ?_)
+    exact (freeOn_iff hi (Q.sub i) h1 hvs.mem_left).mp h5
 
 /-- A sequence of labels each of which refines its predecessor. -/
-theorem exists_thread {G : Set ZFSet.{u}} {x : ℕ → ZFSet.{u}} (hN : N ∈ M.carrier)
-    (hBd : BadName S h₀ O Bd) (hwf : ZFSet.IsFunc ZFSet.omega (N ∩ β) w)
-    (hi : ∀ i, stage w i ∈ insert κ κ) (hb : ∀ i, β₀ ⊆ stage w i) (hkβ : ∀ i, stage w i ⊆ β)
-    (hGg : IsGeneric (P S hβ) G)
-    (hsup : ∀ i, ∃ u ∈ G, u ∈ (P S (hi i)).P ∧ Sup S hβ T (BadAt β₀ Bd) w (zfNat i) (x i) u)
+theorem exists_thread {G : Set ZFSet.{u}} {x : ℕ → ZFSet.{u}} (hBd : BadName S h₀ O Bd)
+    (Q : StageSequence S hβ θ N w) (h0 : β₀ ⊆ stage w 0) (hGg : IsGeneric (P S hβ) G)
+    (hsup : ∀ i, ∃ u ∈ G, u ∈ (P S (Q.index i)).P ∧ Sup S hβ T (BadAt β₀ Bd) w (zfNat i) (x i) u)
     (hx : ∀ i, x i ∈ labels S hβ T R N) (hG : ∀ i s y, x i = ZFSet.pair s y → s ∈ G)
     (hr : ∀ i, Ref S hβ T R N e (zfNat i) (x (i + 1)) (x i)) :
     ∃ s W D Z F E t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ, Thread T (BadAt β₀ Bd) R (P S hβ) G s W D Z t d ∧
       (∀ i, s i ∈ N) ∧ (∀ i, x i = labelSet (s i) (zfNat (d i)) (W i) (D i) (Z i) (F i) (E i)) ∧
       ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
+  have hN := Q.model.elem.1
+  have hwf := Q.func
+  have hi := Q.index
   choose s hs d W hW D hD Z hZ F hF E hE hl h1 h2 h3 h4 using
     fun i ↦ exists_of_mem_labels hN (hx i)
   have hin (i : ℕ) : InM M (s i) (zfNat (d i)) (W i) (D i) (Z i) (F i) (E i) :=
@@ -246,9 +238,9 @@ theorem exists_thread {G : Set ZFSet.{u}} {x : ℕ → ZFSet.{u}} (hN : N ∈ M.
     obtain ⟨b, -, h20, h21⟩ := h19 _ (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_left _ _))) _
       (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_right _ _)))
     obtain rfl := (h3 (l + 1)).unique ((h3 (l + 1)).down h17 ha) h21
-    exact hfree _ (lift_le hβ (hkβ (l + 1)) (h18.trans (proj_le (hi (l + 1)) (h14.trans h13) huP)))
-      _ (h7 l hz) _ h20 (hBd.mono h18 ((badAt_restrict (hb (l + 1))).mpr
-        (hBd.mono (h14.trans h12) hbad)))
+    exact hfree _ (lift_le hβ (Q.sub (l + 1)) (h18.trans (proj_le (hi (l + 1))
+      (h14.trans h13) huP))) _ (h7 l hz) _ h20 (hBd.mono h18
+        ((badAt_restrict (h0.trans (Q.first_subset (l + 1)))).mpr (hBd.mono (h14.trans h12) hbad)))
   have h : zfNat.{u} (d (i + 1)) = zfNat (d i + 1) := h6 i
   rcases lt_trichotomy (d (i + 1)) (d i + 1) with h' | h' | h'
   · exact (ZFSet.mem_irrefl _ (h ▸ zfNat_mem_iff.mpr h')).elim
@@ -267,18 +259,12 @@ theorem extendsAt_limit (hI : T.IsIn M.carrier) (hBd : BadName S h₀ O Bd)
   have hRM := hm.trans H.rates
   have hb := csIter_isOrdinal S hβ
   rcases (csIter_isOrdinal S hk).mem_trichotomous hb with hlt | rfl | hgt
-  · obtain ⟨w, hw, hwf, hz, hi, hc⟩ := csIter_limit_cofinal_seq hm.mem hm.regular hm.omega hm.elem
-      (csIter_mem_M S hβ) hb hlim hlt hkN
+  · obtain ⟨w, Q, rfl⟩ := StageSequence.exists_start S hβ hm hlim hlt hkN
     obtain ⟨e, he, hen⟩ := hasSurjectionIn_of_hasInjectionIn (prod_mem hN omega_mem) omega_mem
       (ZFSet.pair_mem_prod.mpr ⟨hkN, zfNat_mem_omega 0⟩)
       (isCountableIn_prod hN omega_mem hm.elem.2.1 isCountableIn_omega)
-    have hz' : stage w 0 = k := hz
-    subst k
-    have L := rules H hI hBd hbk hw hwf hi hc he hen ih
-    have base (i : ℕ) : β₀ ⊆ stage w i := by
-      induction i with
-      | zero => exact hbk
-      | succ i ih => exact ih.trans (L.grow i)
+    have L := rules H hI hBd Q hbk he hen ih
+    have hwf := Q.func
     have hPN := (H.stage hk hkb hkN).has
     have h0 : (∅ : ZFSet.{u}) ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
       hm.elem.2.2 ⟨_, hkN⟩ (zfNat_mem_omega 0)
@@ -312,7 +298,7 @@ theorem extendsAt_limit (hI : T.IsIn M.carrier) (hBd : BadName S h₀ O Bd)
             D' 0 = D ∧ Z' 0 = Z := by
       obtain ⟨x, h1, h2, h3, hsu, h4⟩ := hr G hGg hrG
       obtain ⟨s, W', D', Z', F', E', t, d, h5, h6, h7, h8⟩ :=
-        exists_thread hN hBd hwf L.index base L.sub hGg hsu h1 h2 h3
+        exists_thread hBd Q hbk hGg hsu h1 h2 h3
       refine ⟨s, W', D', Z', t, d, h5, h6, fun K hK k ↦ ?_, fun a ha hap hf ↦ ?_⟩
       · obtain ⟨i, hi, j, -, hj⟩ := exists_task hen hK k
         obtain ⟨j', -, hj'⟩ := h8 i
@@ -359,30 +345,11 @@ theorem extendsAt_of_succ (hI : T.IsIn M.carrier) (hBd : BadName S h₀ O Bd)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hsucc : ∀ γ (hγ : γ ∈ κ), ExtendsAt S T β₀ Bd R O J z (ZFSet.mem_insert_of_mem _ hγ) →
       ExtendsAt S T β₀ Bd R O J z (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt S T β₀ Bd R O J z hα := by
-  intro α
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    intro hα
-    have ha := csIter_isOrdinal S hα
-    change ExtendsAt S T β₀ Bd R O J z hα
-    rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
-    · refine extendsAt_limit hI hBd hJ h fun δ hδ hd ↦ ?_
-      exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ
-    push Not at h
-    obtain ⟨γ, hg, hnot⟩ := h
-    have heq : α = insert γ γ := by
-      rcases (ZFSet.isOrdinal_succ (ha.mem hg)).mem_trichotomous ha with h | h | h
-      · exact (hnot h).elim
-      · exact h.symm
-      rcases ZFSet.mem_insert_iff.mp h with hEq | hlt
-      · exact (ZFSet.mem_irrefl α (hEq ▸ hg)).elim
-      exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
-    subst α
-    have hγ := csIter_subset_kappa S hα hg
-    change ExtendsAt S T β₀ Bd R O J z (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
-    exact hsucc γ hγ (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
-      (ZFSet.mem_insert_of_mem _ hγ))
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt S T β₀ Bd R O J z hα :=
+  fun {α} hα ↦ PartitionForcing.stage_induction (C := fun _ h ↦ ExtendsAt S T β₀ Bd R O J z h)
+    (fun _ ↦ extendsAt_limit hI hBd hJ (fun _ h ↦ (ZFSet.notMem_empty _ h).elim)
+      fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim) (fun γ hγ _ ↦ hsucc γ hγ)
+    (fun _ _ _ hl ih ↦ extendsAt_limit hI hBd hJ hl fun k hk hd ↦ ih k hd hk) S α hα
 
 end Limit
 
