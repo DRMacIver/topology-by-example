@@ -23,21 +23,22 @@ open Set Filter Topology TopologicalSpace
 open PolishSpaces PseudoArcChains OpenProblems.Solutions.PseudoArcExtension
 
 variable {X B : Type*} [MetricSpace X] [MetricSpace B] [CompactSpace X] [ConnectedSpace X]
-  {d : Projection X B} {R : Set (X × X)} {ε : ℝ}
+  {d e : Projection X B} {H R : Set (X × X)} {ε : ℝ}
 
 /-- Choose an ordered cover, with one local relation on each piece and a common
 transition over each adjacent intersection. -/
-theorem choose_chain [CompactSpace B] (hn : HasNestedSubcontinua X) (hf : FineChains X)
-    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) R) (hε : 0 < ε) :
+theorem choose_chain [CompactSpace B] (hH : Prescribed d e H) (hp : H ⊆ R)
+    (hf : FineChains X)
+    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) (e.part b) R) (hε : 0 < ε) :
     ∃ (A : ℕ → Set B) (m : ℕ) (T : ℕ → Set (X × X)),
       (∀ i, IsClosed (A i)) ∧ (∀ b, ∃ i ≤ m, b ∈ A i) ∧
       (∀ i j, i + 1 < j → Disjoint (A i) (A j)) ∧
-      (∀ i, Thin R ε (T i)) ∧ (∀ i, ∀ b ∈ A i, Admits (d.part b) (T i)) ∧
+      (∀ i, Thin H R ε (T i)) ∧ (∀ i, ∀ b ∈ A i, Admits (d.part b) (e.part b) (T i)) ∧
       ∀ i, ∃ W O, IsOpen W ∧ IsOpen O ∧ A i ∩ A (i + 1) ⊆ W ∧
-        ∀ b ∈ W, Switchable (d.part b) O (T i) (T (i + 1)) := by
+        ∀ b ∈ W, Switchable (d.part b) (e.part b) O (T i) (T (i + 1)) := by
   have : Nonempty B := Nonempty.map d.q inferInstance
-  obtain ⟨s, V, T, ht⟩ := finite_choices hr ha hε
-  choose j U ho hu hs hh using ht.prepare hn
+  obtain ⟨s, V, T, ht⟩ := finite_choices hH hp hr ha hε
+  choose j U ho hu hs hh using ht.prepare
   obtain ⟨A, m, hc, ha, hd, hsub⟩ := d.closed_chain hf U ho hu
   choose b hb using hsub
   have hv (i) : A i ⊆ V (j (b i)) := (hb i).trans (hs _)
@@ -50,12 +51,13 @@ theorem choose_chain [CompactSpace B] (hn : HasNestedSubcontinua X) (hf : FineCh
   exact ⟨U (b i), O, ho _, hO, fun _ h ↦ hb i h.1, hsw⟩
 
 /-- Refine on all fibres, with a prescribed bound on vertical width. -/
-theorem narrow_refinement [CompactSpace B] (hn : HasNestedSubcontinua X) (hf : FineChains X)
-    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) R) (hε : 0 < ε) :
-    ∃ U, Thin R ε U ∧ ∀ b, Admits (d.part b) U := by
-  obtain ⟨A, m, T, hc, ha, hd, ht, hv, hs⟩ := choose_chain hn hf hr ha hε
+theorem narrow_refinement [CompactSpace B] (hH : Prescribed d e H) (hp : H ⊆ R)
+    (hf : FineChains X)
+    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) (e.part b) R) (hε : 0 < ε) :
+    ∃ U, Thin H R ε U ∧ ∀ b, Admits (d.part b) (e.part b) U := by
+  obtain ⟨A, m, T, hc, ha, hd, ht, hv, hs⟩ := choose_chain hH hp hf hr ha hε
   let P (i : ℕ) := ⋃ j ≤ i, A j
-  have extend (i : ℕ) : ∃ U, Thin R ε U ∧ (∀ b ∈ P i, Admits (d.part b) U) ∧
+  have extend (i : ℕ) : ∃ U, Thin H R ε U ∧ (∀ b ∈ P i, Admits (d.part b) (e.part b) U) ∧
       Ahead d U (T i) (A (i + 1)) := by
     induction i with
     | zero =>
@@ -82,7 +84,7 @@ theorem narrow_refinement [CompactSpace B] (hn : HasNestedSubcontinua X) (hf : F
         obtain ⟨j, hj, hx⟩ := mem_iUnion₂.mp hb
         exact disjoint_left.mp (hd j (i + 2) (by omega)) hx hb'
       rw [he]
-      refine extend_one hn hp (hc _) (hc _) hdis hu hv' hf' (ht _) (hv _) ?_
+      refine extend_one hp (hc _) (hc _) hdis hu hv' hf' (ht _) (hv _) ?_
       obtain ⟨W, O, hw, ho, hsub, hsw⟩ := hs i
       refine ⟨W, O, hw, ho, ?_, hsw⟩
       rintro b ⟨hb, hb'⟩
