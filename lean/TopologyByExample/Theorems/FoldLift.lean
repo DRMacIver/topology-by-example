@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CrookedCover
+public import TopologyByExample.Theorems.CrookedCover
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.LocallyFinite

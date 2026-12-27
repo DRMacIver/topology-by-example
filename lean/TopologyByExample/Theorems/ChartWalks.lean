@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Walks
+public import TopologyByExample.Theorems.Walks
 import Mathlib.Tactic
 
 /-!
