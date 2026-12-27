@@ -2914,7 +2914,6 @@ public import TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Realised
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Residual
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Thin
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Tree
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Uniform
 public import TopologyByExample.Forcing.RandomSouslin.Compare

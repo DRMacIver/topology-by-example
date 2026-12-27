@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomTrees.Principle
 public import TopologyByExample.Forcing.RandomTrees.TreeOrthogonal
 public import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.RandomSouslin.Bounding.Tree
+import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.HechlerIteration.Poset
