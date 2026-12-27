@@ -1042,6 +1042,62 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: medini-milovich-2012-ultrafilters
+  kind: reference
+  authors: [Andrea Medini, David Milovich]
+  title: The topology of ultrafilters as subspaces of 2^ω
+  journal: Topology and its Applications
+  year: 2012
+  volume: '159'
+  number: '5'
+  pages: 1318–1333
+  doi: 10.1016/j.topol.2011.12.009
+  url: https://arxiv.org/abs/1108.2533
+  notes: >-
+    Locators refer to arXiv:1108.2533v2. The claim in Theorem 41 is corrected
+    by Kunen, Medini and Zdomskyy, Seven characterizations of non-meager P-filters,
+    arXiv:1311.1677v2, p. 2 and Theorem 10.
+- id: kunen-medini-zdomskyy-2015-p-filters
+  kind: reference
+  authors: [Kenneth Kunen, Andrea Medini, Lyubomyr Zdomskyy]
+  title: Seven characterizations of non-meager P-filters
+  journal: Fundamenta Mathematicae
+  year: 2015
+  volume: '231'
+  number: '2'
+  pages: 189–208
+  doi: 10.4064/fm231-2-5
+  url: https://arxiv.org/abs/1311.1677
+  notes: 'Locators refer to arXiv:1311.1677v2.'
+- id: chodounsky-repovs-zdomskyy-2015-mathias
+  kind: reference
+  authors: [David Chodounský, Dušan Repovš, Lyubomyr Zdomskyy]
+  title: Mathias forcing and combinatorial covering properties of filters
+  journal: The Journal of Symbolic Logic
+  year: 2015
+  volume: '80'
+  number: '4'
+  pages: 1398–1410
+  doi: 10.1017/jsl.2014.73
+  url: https://arxiv.org/abs/1401.2283
+  notes: 'Locators refer to arXiv:1401.2283v2.'
+- id: haberl-szewczak-zdomskyy-2025-menger
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: Menger and consonant sets in the Sacks model
+  journal: The Journal of Symbolic Logic
+  year: 2025
+  doi: 10.1017/jsl.2025.21
+  url: https://arxiv.org/abs/2406.05457
+  notes: 'Locators refer to arXiv:2406.05457v3.'
+- id: flaskova-2012-rapid
+  kind: reference
+  authors: [Jana Flašková]
+  title: Rapid ultrafilters and summable ideals
+  year: 2012
+  url: https://arxiv.org/abs/1208.3690
+  notes: 'Preprint, arXiv:1208.3690v1.'
+
 - id: balogh-1996-dowker
   kind: reference
   authors: [Zoltán T. Balogh]
