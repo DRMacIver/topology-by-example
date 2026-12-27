@@ -98,7 +98,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Continuum Hypothesis",
         group="A: Cardinal arithmetic",
         forcing_sentence="chSentence",
-        forcing_module="TopologyByExample.Forcing.Soundness",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="Cardinal.continuum.{0} = Cardinal.aleph 1",
         patterns=(
             r"\bCH\b",
@@ -116,7 +116,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Continuum equals ℵ₂",
         group="A: Cardinal arithmetic",
         forcing_sentence="continuumEqAleph2Sentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="Cardinal.continuum.{0} = Cardinal.aleph 2",
         patterns=(
             r"\bc\s*=\s*aleph_2\b",
@@ -131,7 +131,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Continuum exceeds ℵ₂",
         group="A: Cardinal arithmetic",
         forcing_sentence="continuumGtAleph2Sentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="(Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum",
         patterns=(
             r"aleph_2\s*<\s*c\b",
@@ -146,7 +146,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Continuum at least ℵ_ω",
         group="A: Cardinal arithmetic",
         forcing_sentence="continuumGeAlephOmegaSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum",
         patterns=(r"aleph_omega\s*<=\s*c\b", r"ℵ_ω\s*≤\s*𝔠", r"continuum.*aleph_omega"),
     ),
@@ -156,7 +156,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Power set of continuum at least ℵ_ω",
         group="A: Cardinal arithmetic",
         forcing_sentence="powerContinuumGeAlephOmegaSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum",
         patterns=(r"aleph_omega\s*<=\s*2\^c", r"ℵ_ω\s*≤\s*2\^𝔠"),
     ),
@@ -166,7 +166,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="2^{ℵ₁} equals the continuum",
         group="A: Cardinal arithmetic",
         forcing_sentence="powerAleph1EqContinuumSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Cardinals",
         lean_prop="2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum",
         patterns=(
             r"2\^\{?(?:\\?aleph_1|ℵ[₁1]|ω[₁1])\}?\s*=\s*(?:c\b|𝔠|2\^\{?(?:\\?aleph_0|ℵ[₀0]|ω)\}?)",
@@ -180,7 +180,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Bounding number equals ℵ₁",
         group="B: Cardinal characteristics",
         forcing_sentence="boundingNumberEqAleph1Sentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1",
         patterns=(
             r"\bb\s*[=<>≤≥]+\s*(?:aleph_1|omega_1|ℵ[₁1]|ω[₁1]|c\b|d\b|𝔠|𝔡)",
@@ -196,7 +196,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Tower number equals ℵ₁",
         group="B: Cardinal characteristics",
         forcing_sentence="towerNumberEqAleph1Sentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.towerNumber = Cardinal.aleph 1",
         patterns=(
             r"\bt\s*[=<>≤≥]+\s*(?:aleph_1|omega_1|ℵ[₁1]|ω[₁1])",
@@ -212,7 +212,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Tower number equals the continuum",
         group="B: Cardinal characteristics",
         forcing_sentence="towerNumberEqContinuumSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.towerNumber = Cardinal.continuum",
         patterns=(
             r"\bt\s*[=<>≤≥]+\s*(?:c\b|𝔠)",
@@ -324,7 +324,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Jensen's Diamond",
         group="D: Combinatorial principles",
         forcing_sentence="diamondSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.OrdinalCombinatorics.Diamond",
         patterns=(r"\bdiamond\b", r"◊", r"◇", r"\\diamondsuit", r"Jensen'?s diamond"),
     ),
@@ -334,7 +334,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Diamond for stationary systems",
         group="D: Combinatorial principles",
         forcing_sentence="diamondStatSentence",
-        forcing_module="TopologyByExample.Forcing.Constructible.DiamondStat",
+        forcing_module="TopologyByExample.Forcing.Constructible.DiamondStat.Sentence",
         lean_prop="TopologyByExample.OrdinalCombinatorics.DiamondForStationarySystems",
         zfc_independent_in_forcing=False,
         patterns=(
@@ -350,7 +350,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Normal binary Souslin tree",
         group="D: Combinatorial principles",
         forcing_sentence="existsBinarySouslinTreeSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.SuslinLine.ExistsBinarySouslinTree",
         patterns=(
             r"\bSouslin\b",
@@ -365,7 +365,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Club guessing with cofinal intersections",
         group="D: Combinatorial principles",
         forcing_sentence="clubGuessingStarSentence",
-        forcing_module="TopologyByExample.Forcing.AxiomConsistency",
+        forcing_module="TopologyByExample.Forcing.Sentences.Reals",
         lean_prop="TopologyByExample.OrdinalCombinatorics.ClubGuessingStar",
         patterns=(
             r"club[- ]guessing",

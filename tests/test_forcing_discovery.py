@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -16,6 +17,16 @@ from topology_by_example.forcing_discovery import (
     run_discovery,
     scan_axiom_bridges,
 )
+
+
+def test_forcing_modules_exist():
+    lean = Path(__file__).resolve().parents[1] / "lean"
+    missing = [
+        a.forcing_module
+        for a in FORCING_AXIOMS
+        if not (lean / (a.forcing_module.replace(".", "/") + ".lean")).is_file()
+    ]
+    assert missing == []
 
 
 @pytest.mark.integration
