@@ -1242,6 +1242,11 @@ def test_network_and_local_queries(real_kb_engine: QueryEngine) -> None:
 @pytest.mark.integration
 def test_closure_and_selection_transfers(real_kb_engine: QueryEngine) -> None:
     for query in (
+        "forall(x, frechet-urysohn(x * rationals) -> strongly-frechet-urysohn(x))",
+        "forall(x, strongly-frechet-urysohn(x) -> frechet-urysohn(x * rationals))",
+        "strongly-frechet-urysohn(moore-zfc-l-space) & strongly-frechet-urysohn(moore-rationals)",
+        "~countable-strong-fan-tightness(collapsed-bernstein-set)",
+        "p-space(countable-subsets-omega-one) & ~countably-compact(countable-subsets-omega-one)",
         "forall(x, y, embeds(x, y) & t-half(y) -> t-half(x))",
         "forall(x, y, embeds(x, y) & nodec(y) -> nodec(x))",
         "forall(x, y, embeds(x, y) & submaximal(y) -> submaximal(x))",

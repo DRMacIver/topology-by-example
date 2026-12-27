@@ -2475,6 +2475,7 @@ public import TopologyByExample.Spaces.CountableFullyNormalWave2
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.ProductFactorProfiles
 public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CpDiscreteReals
@@ -3825,6 +3826,7 @@ public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Spaces.MooreRationalFan
+public import TopologyByExample.Spaces.MooreStrongFrechet
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
