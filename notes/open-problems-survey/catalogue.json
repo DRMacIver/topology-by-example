@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-22",
+  "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11689,
-  "total_modules": 75,
+  "total_problems": 11690,
+  "total_modules": 76,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 968,
-      "B": 5553,
+      "B": 5554,
       "C": 5072
     },
     "by_logical_type": {
       "Type C (Consistency)": 892,
-      "Type A (ZFC)": 10682,
+      "Type A (ZFC)": 10683,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4848,
+      "literature": 4849,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,12 +29,12 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1173,
       "Wave 3 (Monographs)": 1026,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1382
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1383
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1135
+        "count": 1136
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -447,6 +447,11 @@
       "IdealPreservation": {
         "wave": "Wave 3 (Monographs)",
         "lean_module": "TopologyByExample.OpenProblems.IdealPreservation",
+        "count": 1
+      },
+      "StrictExtent": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.StrictExtent",
         "count": 1
       }
     }
@@ -87911,7 +87916,7 @@
       "source_id": "spm-bulletin-18",
       "locator": "Section 2.10",
       "axioms_or_forcing_note": "ZFC question on resolvability of regular spaces.",
-      "status_notes": "Open in SPM Bulletin Issue 18.",
+      "status_notes": "The catalogue asks for the non-strict comparison with extent. A countable crowded regular irresolvable space refutes it. The question in SPM Bulletin 18, §2.10 uses the least successor cardinal omitted by closed discrete sets. Its strict extent comparison is recorded separately as TBE-OP-11740.",
       "rank": 2993,
       "id": "TBE-OP-2993"
     },
@@ -335547,6 +335552,41 @@
       "literature_search": "We checked Zapletal’s Forcing Idealized, §§2.1, 2.3, 3.4 and 4.4, and his Preserving P-points in definable forcing (2009), Proposition 5.2 and pp. 152–153, https://doi.org/10.4064/fm204-2-4. The paper describes the separation under CH using a Ramsey capacity. Mejía and Ramos-García, Preserving Ramsey ultrafilters with tree forcings (2026), https://arxiv.org/abs/2611.23713, Theorem A, Corollary 4.8 and Remark 4.9, prove preservation of Ramsey ultrafilters for classes of tree forcings, and note that some of these need not preserve P-points under CH.",
       "difficulty": "D2",
       "difficulty_reason": "The literature gives the forcing argument. The remaining work includes verifying definability of a concrete example and translating the preservation and destruction arguments to the Borel tests.",
+      "bounty": 30
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.StrictExtent.omegaResolvableAboveExtent",
+      "lean_module": "TopologyByExample.OpenProblems.StrictExtent",
+      "lean_file": "lean/TopologyByExample/OpenProblems/StrictExtent.lean",
+      "lean_line": 34,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Countable resolvability above the extent",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is every regular Hausdorff space in which every nonempty open set has cardinality strictly greater than the extent ω-resolvable?",
+      "standing_assumptions": [
+        "Regular Hausdorff spaces",
+        "Extent has the infinite floor."
+      ],
+      "origin_authors": [
+        "István Juhász",
+        "Lajos Soukup",
+        "Zoltán Szentmiklóssy"
+      ],
+      "source_id": "spm-bulletin-18",
+      "locator": "Section 2.10, the proposed weakening of the second inequality.",
+      "axioms_or_forcing_note": "An infinite cardinal must bound the size of every closed discrete subset and be strictly smaller than the size of every nonempty open subset.",
+      "status_notes": "A formalisation target with a published affirmative answer. Juhász, Soukup and Szentmiklóssy give the implication in Theorem 3.1 of Regular spaces of small extent are ω-resolvable. The strict inequality excludes the countable example for TBE-OP-2993.",
+      "rank": 11693,
+      "id": "TBE-OP-11740",
+      "follow_up_to": "TBE-OP-2993",
+      "literature_search": "We checked SPM Bulletin 18, §2.10 (https://arxiv.org/abs/math/0609401), the definition of the first omitted successor in Resolvability of spaces having small spread or extent (https://arxiv.org/abs/math/0609091), and Theorem 3.1 in https://arxiv.org/abs/1311.1719.",
+      "difficulty": "D2",
+      "difficulty_reason": "The published proof proceeds by cardinal induction and passes from finite families of disjoint dense sets to a countable family. Formalising the inductive construction remains substantial.",
       "bounty": 30
     }
   ],

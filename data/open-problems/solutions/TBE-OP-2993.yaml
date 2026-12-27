@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2993
+resolution: disproved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallExtent.not_op2993
+points: 60
+notes: >-
+  Extend the clopen algebra of the rationals to a maximal Boolean algebra
+  with no nonempty finite member. The resulting regular Hausdorff space
+  has no two disjoint dense subsets. Every nonempty open set is countably
+  infinite, so it is at least as large as every closed discrete subset.
+  This refutes the non-strict comparison in the catalogue. The source
+  uses the first omitted successor cardinal, which requires the dispersion
+  character to exceed the extent. The strict version has a published
+  affirmative answer and is recorded separately as TBE-OP-11740.

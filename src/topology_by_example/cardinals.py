@@ -67,6 +67,11 @@ UNFLOORED = {
 }
 FUNCTIONS = {
     **UNFLOORED,
+    "iWeight": Function(
+        "i-weight", "iw", "separable-compression",
+        "The least size of a family of continuous real-valued functions separating the points. "
+        "Evaluating these functions gives a continuous injection into a power of the line.",
+        "functionally-hausdorff"),
     "diagonalDegree": Function(
         "Diagonal degree", "Δ", "gdelta-diagonal",
         "The least size of a family of open sets in the square whose intersection is the diagonal.", "t1"),
@@ -171,8 +176,12 @@ POWERS = (("aleph0", "c"), ("aleph1", "powerOne"), ("c", "power"),
 SYMBOLS = {**CONSTANTS, **{k: f.symbol for k, f in FUNCTIONS.items()}, "card": "max(ℵ₀, |X|)"}
 FLOORED = ("card", *list(FUNCTIONS)[1:])
 DOMAINS = {k: f.domain for k, f in FUNCTIONS.items() if f.domain}
-DOMAIN_LABELS = {"t1": "T₁", "t2": "T₂", "urysohn": "Urysohn"}
+DOMAIN_LABELS = {
+    "t1": "T₁", "t2": "T₂", "urysohn": "Urysohn",
+    "functionally-hausdorff": "functionally Hausdorff spaces",
+}
 _DOMAIN_PROOFS = {
+    "separable-compression": NS + "functionallyHausdorff_of_separableCompression",
     "gdelta-diagonal": "TopologyByExample.Cardinals.t1Space_of_gdeltaDiagonal",
     "regular-gdelta-diagonal": "TopologyByExample.RegularGDeltaDiagonal.urysohn",
     "gdelta-points": "TopologyByExample.t1Space_of_gdeltaPoints",
@@ -258,6 +267,9 @@ ORDERS = (
     ("closedPseudocharacter", "character", "t2"),
     ("pseudocharacter", "diagonalDegree", "t1"), ("diagonalDegree", "card", "t1"),
     ("diagonalDegree", "regularDiagonalDegree", "urysohn"),
+    ("regularDiagonalDegree", "networkWeight", "urysohn"),
+    ("regularDiagonalDegree", "iWeight", "functionally-hausdorff"),
+    ("iWeight", "networkWeight", "functionally-hausdorff"),
     ("closedPseudocharacter", "regularDiagonalDegree", "urysohn"),
     ("lindelofDegree", "gdeltaLindelofDegree"), ("gdeltaLindelofDegree", "lindelofDegree", "p-space"),
     ("gdeltaLindelofDegree", "card"), ("card", "gdeltaLindelofDegree", "gdelta-points"),
@@ -304,6 +316,7 @@ ORDERS = (
 )
 RULES = (
     *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
+    Rule("weight", "diagonalDegree", "weight_le_diagonalDegree", ("compact", "t2")),
     Rule("lindelofDegree", "clopenCount", "lindelofDegree_le_clopenCount",
          ("locally-lindelof", "para-lindelof")),
     Rule("closedPseudocharacter", "pseudocharacter",
@@ -536,6 +549,7 @@ def _maximum_product_laws():
         ("closedPseudocharacter", "t2", "T2Space", ""),
         ("diagonalDegree", "t1", "T1Space", ""),
         ("regularDiagonalDegree", "urysohn", "T25Space", ""),
+        ("iWeight", "functionally-hausdorff", "TopologyByExample.FunctionallyHausdorffSpace", ""),
         ("networkWeight", "", "", ""),
         ("kNetworkWeight", "regular", "RegularSpace", ""),
         ("kNetworkWeight", "k1-hausdorff", "TopologyByExample.CompactTests.KOneHausdorff", "_of_k1"),
@@ -550,6 +564,9 @@ def _maximum_product_laws():
             sums = "DiagonalSums" if func in diagonals else "PseudocharacterConstructions"
             products = "DiagonalProducts" if func in diagonals else "PseudocharacterConstructions"
             powers = "DiagonalPowers"
+            if func == "iWeight":
+                sums = products = "IWeightConstructions"
+                powers = "IWeightPowers"
             yield ConstructionCardinalLaw(
                 id=f"{func}-sum", operator="sum", left=_res_fn(func), op="=",
                 right=_max_term(_arg_fn(0, func), _arg_fn(1, func)), guards=guards,
@@ -643,6 +660,87 @@ def _clopen_laws():
                     "rw [Cardinal.mk_out, Cardinal.lift_id] at _cb"),
         lean_module=module,
     )
+
+
+def _modified_product_laws():
+    """Projections and the two upper bounds with hypotheses on one factor."""
+    func = "gdeltaLindelofDegree"
+    module = NS + "GDeltaProductDegree"
+    for a, b, side in ((0, 1, "left"), (1, 0, "right")):
+        x, y = f"({{arg{a}}})", f"({{arg{b}}})"
+        yield ConstructionCardinalLaw(
+            id=f"{func}-le-prod-{side}", operator="product", left=_arg_fn(a, func),
+            op="<=", right=_res_fn(func), guards=(_NONEMPTY_PAIR[b],),
+            desc=f"The {side} projection gives a lower bound on Lδ when the other factor is nonempty",
+            lean_lines=(_NONEMPTY_INSTANCES[b], f"have _cb := {NS}{func}_le_prod_{side} "
+                        "(X := ({arg0})) (Y := ({arg1}))"),
+            lean_module=module,
+        )
+        comm = "(Homeomorph.prodComm ({arg0}) ({arg1}))"
+        proof = f"{NS}{func}_prod_le (X := {x}) (Y := {y}) (by first | assumption | grind)"
+        if a:
+            proof = f"({NS}{func}_homeomorph {comm}).le.trans ({proof})"
+        yield ConstructionCardinalLaw(
+            id=f"{func}-prod-le-{side}", operator="product", left=_res_fn(func),
+            op="<=", right=_arg_fn(b, func), guards=((f"arg{a}", "lindelof-gdelta-modification", True),),
+            desc=f"A Lindelöf Gδ modification on the {side} leaves the other factor as an upper bound",
+            lean_lines=(f"have _cb := {proof}",), lean_module=module,
+        )
+        proof = (f"{NS}{func}_prod_of_gdeltaPoints (X := {x}) (Y := {y}) "
+                 "(by first | assumption | grind)")
+        if a:
+            proof = f"(({NS}{func}_homeomorph {comm}).trans ({proof})).trans (max_comm _ _)"
+        yield ConstructionCardinalLaw(
+            id=f"{func}-prod-points-{side}", operator="product", left=_res_fn(func), op="=",
+            right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
+            guards=(*_NONEMPTY_PAIR, (f"arg{a}", "gdelta-points", True)),
+            desc=f"Lδ of a nonempty product is the maximum if the {side} factor has Gδ points",
+            lean_lines=(*_NONEMPTY_INSTANCES, f"have _cb := {proof}"), lean_module=module,
+        )
+        proof = f"{NS}lindelofDegree_prod_le_of_pSpace {x} {y}"
+        if a:
+            proof = f"({NS}lindelofDegree_homeomorph {comm}).le.trans ({proof})"
+        yield ConstructionCardinalLaw(
+            id=f"lindelofDegree-prod-p-{side}", operator="product",
+            left=_res_fn("lindelofDegree"), op="<=", right=_arg_fn(b, "lindelofDegree"),
+            guards=((f"arg{a}", "lindelof", True), (f"arg{b}", "p-space", True)),
+            desc="A Lindelöf factor does not raise the Lindelöf degree of a P-space",
+            lean_lines=(f"haveI : LindelofSpace {x} := by first | infer_instance | assumption | grind",
+                        f"haveI : TopologyByExample.PSpace {y} := by first | infer_instance | assumption | grind",
+                        f"have _cb := {proof}"),
+            lean_module=NS + "ClosedLindelofDegree",
+        )
+
+
+def _knaster_bouquet_laws():
+    """Count petals for the covering invariants and keep the base weight for w."""
+    lemmas = {
+        "KnasterBouquet": {
+            "networkWeight": "network", "cellularity": "cellularity", "density": "density",
+            "extent": "extent", "spread": "spread", "lindelofDegree": "lindelof",
+            "hereditaryDensity": "hereditaryDensity", "hereditaryLindelof": "hereditaryLindelof",
+        },
+        "KnasterBouquetBases": {"piWeight": "piWeight", "weight": "weight"},
+        "KnasterBouquetStars": {
+            "starLindelofDegree": "star", "weakExtent": "weakExtent",
+            "weakLindelofDegree": "weakLindelof", "almostLindelofDegree": "almostLindelof",
+            "almostHereditaryLindelof": "almostHereditaryLindelof",
+        },
+    }
+    for module, functions in lemmas.items():
+        for func, lemma in functions.items():
+            if func == "weight":
+                right = _max_term(_arg_fn(0, "size"), _arg_fn(0, func))
+                bound = "max(|X|, w(X))"
+            else:
+                right, bound = _arg_fn(0, "card"), "max(ℵ₀, |X|)"
+            yield ConstructionCardinalLaw(
+                id=f"{func}-knaster-bouquet", operator="knaster-bouquet",
+                left=_res_fn(func), op="=", right=right,
+                desc=f"{FUNCTIONS[func].symbol}(B_K(X)) = {bound}",
+                lean_lines=(f"have _cb := TopologyByExample.KnasterDowkerBouquet.{lemma}_eq ({{arg0}})",),
+                lean_module=NS + module,
+            )
 
 
 def _marked_extent_laws():
@@ -874,6 +972,8 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         )
     ),
     *_refinement_laws(),
+    *_knaster_bouquet_laws(),
+    *_modified_product_laws(),
     *_marked_extent_laws(),
     *_star_duplication_laws(),
     *_mixed_product_laws(),
@@ -1165,10 +1265,11 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             f"embed-{func}", "embeds", func, "source_le_target",
             f"Subspaces inherit bounds on {FUNCTIONS[func].name.lower()}",
             NS + f"{func}_le_of_injective hf.continuous hf.injective",
-            lean_module=NS + "DiagonalBounds", embed_quals=_eq_quals(),
+            lean_module=NS + ("IWeight" if func == "iWeight" else "DiagonalBounds"),
+            embed_quals=_eq_quals(),
             guards=(("target", DOMAINS[func], True),),
         )
-        for func in ("diagonalDegree", "regularDiagonalDegree")
+        for func in ("diagonalDegree", "regularDiagonalDegree", "iWeight")
     ),
     RelationalCardinalLaw("embed-closedPseudocharacter-t2", "embeds", "closedPseudocharacter",
                           "source_le_target", "Closed pseudocharacter is hereditary in Hausdorff spaces",

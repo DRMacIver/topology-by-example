@@ -809,6 +809,35 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_iweight_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, functionally-hausdorff(x) -> rdelta(x) <= iw(x) & i-weight(x) <= nw(x))",
+        "forall(x, compact(x) & t2(x) -> w(x) = delta(x) & iw(x) = w(x))",
+        "forall(x, functionally-hausdorff(x) & iw(x) = aleph0 -> separable-compression(x))",
+        "forall(x, separable-compression(x) -> iw(x) = aleph0)",
+        "forall(x, y, embeds(x, y) & functionally-hausdorff(y) -> iw(x) <= iw(y))",
+        "forall(x, y, functionally-hausdorff(x) & functionally-hausdorff(y) -> iw(x + y) = max(iw(x), iw(y)))",
+        "forall(x, y, functionally-hausdorff(x) & functionally-hausdorff(y) & |x| > 0 & |y| > 0 -> iw(x * y) = max(iw(x), iw(y)))",
+        "forall(x, functionally-hausdorff(x) -> iw(countable-power(x)) = iw(x))",
+        "forall(x, k : card, functionally-hausdorff(x) -> iw(x^k) <= max(k, iw(x)))",
+        "forall(x, alster(x) & rothberger(x) -> lindelof-gdelta-modification(x))",
+        "forall(x, omega-resolvable(x) -> resolvable(x))",
+        "forall(x, y, |y| > 0 -> Ldelta(x) <= Ldelta(x * y))",
+        "forall(x, y, |x| > 0 -> Ldelta(y) <= Ldelta(x * y))",
+        "forall(x, y, lindelof-gdelta-modification(x) -> Ldelta(x * y) <= Ldelta(y))",
+        "forall(x, y, lindelof-gdelta-modification(y) -> Ldelta(x * y) <= Ldelta(x))",
+        "forall(x, y, gdelta-points(y) & |x| > 0 & |y| > 0 -> Ldelta(x * y) = max(Ldelta(x), Ldelta(y)))",
+        "forall(x, y, p-space(x) & lindelof(y) -> L(x * y) <= L(x))",
+        "forall(x, y, p-space(y) & lindelof(x) -> L(x * y) <= L(y))",
+        "forall(x, we(knaster-bouquet(x)) = max(aleph0, |x|))",
+        "forall(x, nw(knaster-bouquet(x)) = max(aleph0, |x|))",
+        "forall(x, w(knaster-bouquet(x)) = max(w(x), |x|))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_diagonal_degree_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, t1(x) -> psi(x) <= delta(x) & delta(x) <= max(aleph0, |x|))",

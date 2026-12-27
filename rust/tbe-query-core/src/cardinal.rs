@@ -263,6 +263,7 @@ pub const CARD_FUNCS: &[&str] = &[
     "regularDiagonalDegree",
     "gdeltaLindelofDegree",
     "almostHereditaryLindelof",
+    "iWeight",
 ];
 
 /// Functions on separated spaces enter the graph with guarded floor rules.
@@ -271,6 +272,7 @@ pub(crate) fn domain_class(func: &str) -> Option<&'static str> {
     match func {
         "pseudocharacter" | "diagonalDegree" => Some("T1Space"),
         "regularDiagonalDegree" => Some("T25Space"),
+        "iWeight" => Some("TopologyByExample.FunctionallyHausdorffSpace"),
         "closedPseudocharacter" => Some("T2Space"),
         _ => None,
     }

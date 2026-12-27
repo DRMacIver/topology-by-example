@@ -39,6 +39,7 @@ locally-sigma-compact
 no-infinite-discrete-subspace
 nodec
 omega-hurewicz
+omega-resolvable
 point-countable-base
 point-finite-base
 pointwise-countable-type

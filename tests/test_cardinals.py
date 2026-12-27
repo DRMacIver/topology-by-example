@@ -186,6 +186,13 @@ def test_separation_domains():
     for infer in (deduce, deduce_reference):
         with pytest.raises(ValueError, match="T₂"):
             infer(frozenset({"t1"}), (("closedPseudocharacter", "=", "aleph0", "Example.psic"),))
+        with pytest.raises(ValueError, match="functionally Hausdorff"):
+            infer(frozenset({"t1", "t2", "urysohn"}), (("iWeight", "=", "aleph0", "Example.iw"),))
+        compact = infer(frozenset({"t1", "t2", "urysohn", "functionally-hausdorff",
+                                   "compact", "gdelta-diagonal"}))
+        for key in ("weight", "networkWeight", "iWeight", "regularDiagonalDegree", "diagonalDegree"):
+            assert compact.values[key].exact == "aleph0"
+        assert compact.order.binary("separable-compression")
         p = infer(frozenset({"t1", "~t2", "first-countable"}))
         assert p.values["pseudocharacter"].exact == "aleph0"
         assert p.values["closedPseudocharacter"].domain == "Undefined outside T₂"

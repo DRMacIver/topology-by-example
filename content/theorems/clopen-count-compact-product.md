@@ -2,7 +2,7 @@
 name: 'The number of clopen sets in a compact product'
 kind: general
 concerns:
-  properties: [compact, nonempty, countably-many-clopen-sets]
+  properties: [compact, countably-many-clopen-sets]
 status: lean
 lean: TopologyByExample.Cardinals.clopenCount_prod
 ---

@@ -2174,6 +2174,7 @@ impl KbIndex {
             "piw" | "pi-w" | "πw" | "piweight" | "pi-weight" => Some("piWeight"),
             "nw" | "network-weight" | "networkweight" => Some("networkWeight"),
             "pichi" | "pi-chi" | "πχ" | "picharacter" | "pi-character" => Some("piCharacter"),
+            "iw" | "i-weight" | "iweight" => Some("iWeight"),
             "delta" | "δ" | "diagonal-degree" | "diagonaldegree" => Some("diagonalDegree"),
             "rdelta" | "rδ" | "regular-diagonal-degree" | "regulardiagonaldegree" => {
                 Some("regularDiagonalDegree")
