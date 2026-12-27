@@ -5,7 +5,7 @@ family of distinct points. Replace each marked point by a copy
 of a fixed metric continuum C. The method is motivated by
 J. Krzempek and E. Pol, [The non-existence of common models for
 some classes of higher-dimensional hereditarily indecomposable
-continua](https://arxiv.org/abs/1704.06782), §§2–3.
+continua](https://arxiv.org/abs/1704.06782), Theorem 2.5 and the proof of Lemma 5.1.
 
 ## The projection
 

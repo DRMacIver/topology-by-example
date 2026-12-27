@@ -88570,7 +88570,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 5, p. 207",
       "axioms_or_forcing_note": "Consistency question; relates Borel-order hierarchies on special sets of reals to analytic separation.",
-      "status_notes": "A. W. Miller, On relatively analytic and Borel subsets, J. Symbolic Logic 70 (2005), 346–352, arXiv:math/0305036, Theorem 8, proves relative consistency of a positive answer. The descriptive-set argument is formalised in MauldinTraces.mauldin_aleph_one, conditional on an analytic trace with no coanalytic representative on a set of size ℵ₁ and the approximation of a fixed universal Π⁰₃ set by Σ⁰₃ sets on every set of size at most ℵ₁. The construction of a model satisfying both hypotheses remains outside that implication.",
+      "status_notes": "A. W. Miller, On relatively analytic and Borel subsets, J. Symbolic Logic 70 (2005), 346–352, arXiv:math/0305036, Theorem 8, proves relative consistency of a positive answer. The descriptive-set argument is formalised in MauldinTraces.mauldin_aleph_one, conditional on an analytic trace with no coanalytic representative on a set of size ℵ₁ and the approximation of a fixed universal Π⁰₃ set by Σ⁰₃ sets on every set of size at most ℵ₁. No model satisfying both hypotheses is formalised here, so neither consistency direction is certified and no award is recorded. The negation is also reported consistent, by secondary accounts of A. W. Miller, On the length of Borel hierarchies, Ann. Math. Logic 16 (1979), 233–267, which has a model where every uncountable set of reals has Borel order ω₁.",
       "rank": 3016,
       "id": "TBE-OP-3016"
     },
