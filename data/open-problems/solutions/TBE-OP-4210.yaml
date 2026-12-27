@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4210
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DendriteC2Example.unique_c2
+points: 60
+notes: >-
+  Two dendrites with closed endpoint sets and homeomorphic hyperspaces of closed nonempty
+  subsets with at most two connected components are homeomorphic. This includes the singleton.
+  See A. Illanes, Topology Proc. 34 (2009), 77–96, Theorem 3.1, p. 84, citing Herrera-Carrasco,
+  Illanes, López and Macías-Romero, Topology Appl. 156 (2009), Theorem 13. The formal proof uses
+  a local five-dimensional cube test and recovers incidence of the edges. It treats the exact
+  dendrite-to-dendrite question, leaving the stronger arbitrary-continuum target aside.

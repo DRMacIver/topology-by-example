@@ -121848,7 +121848,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 38, p. 285",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes, Dendrites with unique hyperspace C_2(X), II, Topology Proc. 34 (2009) 77-96, Theorem 3.1 (p. 84); full text audited; not yet formalised here. A sentence of the earlier record was cut in an edit; it named D. Herrera-Carrasco, A. Illanes, M. de J. Lopez and F. Macias-Romero in connection with the dendrite-to-dendrite case.",
+      "status_notes": "Yes in ZFC. See A. Illanes, Dendrites with unique hyperspace C₂(X), II, Topology Proc. 34 (2009), 77–96, Theorem 3.1 (p. 84, full text checked), citing Herrera-Carrasco, Illanes, López and Macías-Romero, Topology Appl. 156 (2009), Theorem 13 for the dendrite case. The direct proof in DendriteC2Example.unique_c2 treats the catalogue hypothesis that both spaces are dendrites with closed endpoint sets.",
       "rank": 4204,
       "id": "TBE-OP-4210"
     },
