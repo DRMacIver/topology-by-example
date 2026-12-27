@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.Satisfaction.Basic
 import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
-public import TopologyByExample.Forcing.Satisfaction.Basic
 
 /-!
 # The product of Mathias forcing with an ultrafilter and Hechler forcing
