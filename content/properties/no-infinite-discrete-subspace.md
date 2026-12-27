@@ -19,7 +19,8 @@ subset, every $x\in D$ has an open neighbourhood meeting $D$ only at $x$.
 
 ## Motivation
 
-This strengthens [countable spread](countable-spread.md). In a
+This strengthens
+[countable spread](../theorems/no-infinite-discrete-subspace-implies-countable-spread.md). In a
 [T₁ space](t1.md) it is equivalent to being Noetherian. Every
 [Noetherian space has the property](../theorems/noetherian-implies-no-infinite-discrete-subspace.md)
 and an increasing sequence of open sets with no repetitions in a T₁ space

@@ -28,6 +28,10 @@ The existence of a measurable cardinal is an extra hypothesis with no
 relative consistency certificate here. Opposite conditional answers alone
 do not establish independence. The status `missing` describes a gap in this
 calculation. It need not be an open problem in the literature.
+Many of these directions have short answers that have not been entered. For
+example, the [convergence criterion](../../content/theorems/small-diagonal-cocountable-limits.md)
+shows that the uncountable Fort space and ω₁ + 1 have no small diagonal, which
+refutes most of the 64 directions ending in a small diagonal.
 
 For 44 of the additions every direction has at least some evidence.
 The largest group still lacking evidence concerns

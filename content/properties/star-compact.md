@@ -21,6 +21,13 @@ A space $X$ is **star-compact** if every open cover $\mathcal U$ of $X$
 admits a finite subfamily $\mathcal V\subseteq\mathcal U$ with
 $\operatorname{St}(\bigcup\mathcal V,\mathcal U)=X$.
 
+## Conventions
+
+Star-compact spaces are also called *1-starcompact*. Some authors call a space
+star-compact when a finite set of points suffices, which is
+[strong star-compactness](strongly-star-compact.md), and others when some compact
+set $K$ satisfies $\operatorname{St}(K,\mathcal U)=X$.
+
 ## Motivation
 
 A [quasi-H-closed](../theorems/quasi-h-closed-implies-star-compact.md)

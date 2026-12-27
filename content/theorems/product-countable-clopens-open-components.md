@@ -15,6 +15,7 @@ lean_proof: >-
 If $X$ and $Y$ have [countably many clopen sets](../properties/countably-many-clopen-sets.md)
 and the components of $Y$ are [open](../properties/open-components.md),
 then $X\times Y$ has countably many clopen sets.
+The same holds with the factors exchanged.
 
 ## Proof
 

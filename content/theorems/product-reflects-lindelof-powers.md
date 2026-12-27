@@ -22,6 +22,7 @@ lean: TopologyByExample.ProductivelyLindelof.image
 If $Y$ is nonempty, each of the following conditions on the
 [product](../operators/product.md) $X\times Y$ passes to $X$.
 The product may be [Alster](../properties/alster.md), [productively Lindelöf](../properties/productively-lindelof.md), [powerfully Lindelöf](../properties/powerfully-lindelof.md) or have a [Lindelöf square](../properties/lindelof-square.md).
+The same holds with the factors exchanged.
 
 ## Proof
 

@@ -129,6 +129,18 @@ theorem countable_disagreement [Nonempty N] {Z : Type*} [MetricSpace Z]
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (dist_pos.mpr hy)
   exact mem_iUnion.mpr ⟨n, y, hn.le.not_gt⟩
 
+omit [LindelofSpace X] [Nonempty X] in
+/-- A Hausdorff image is constant on the base. If the base is Lindelöf, a metrizable image takes
+the same value on all but countably many copies. -/
+theorem exceptional_copies [Nonempty N] :
+    (∀ (Z : Type*) [TopologicalSpace Z] [T2Space Z] (f : CocountableExtension X N → Z),
+      Continuous f → ∀ x y : X, f (base x) = f (base y)) ∧
+    ([LindelofSpace X] → ∀ (Z : Type*) [MetricSpace Z] (f : CocountableExtension X N → Z),
+      Continuous f → ∀ x : X, {j | ∃ n, f (copy j n) ≠ f (base x)}.Countable) :=
+  ⟨fun _ _ _ _ hf x y ↦ constant_on_base hf x y, fun _ _ _ hf x ↦
+    have : Nonempty X := ⟨x⟩
+    countable_disagreement hf x⟩
+
 end CocountableExtension
 
 end TopologyByExample

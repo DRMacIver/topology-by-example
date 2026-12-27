@@ -15,6 +15,7 @@ lean: TopologyByExample.ContainsCantorSet.prod
 
 If $X$ [contains a Cantor set](../properties/contains-cantor-set.md) and $Y$ is nonempty, the
 [product](../operators/product.md) $X\times Y$ contains a Cantor set.
+The same holds with the factors exchanged.
 
 ## Proof
 

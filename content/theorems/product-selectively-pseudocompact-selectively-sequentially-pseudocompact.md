@@ -13,6 +13,7 @@ lean: TopologyByExample.SelectivelyPseudocompactSpace.prod_selectivelySequential
 If $X$ is [selectively pseudocompact](../properties/selectively-pseudocompact.md)
 and $Y$ is [selectively sequentially pseudocompact](../properties/selectively-sequentially-pseudocompact.md),
 then $X\times Y$ is selectively pseudocompact.
+The same holds with the factors exchanged.
 
 ## Proof
 

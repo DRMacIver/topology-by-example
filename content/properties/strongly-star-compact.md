@@ -21,6 +21,12 @@ A space $X$ is **strongly star-compact** if every open cover $\mathcal U$ of $X$
 admits a finite set $A\subseteq X$ with
 $\operatorname{St}(A,\mathcal U)=X$.
 
+## Conventions
+
+Some authors call this property *star-compact*. Here
+[star-compact](star-compact.md) means the weaker condition with a finite
+subfamily of the cover.
+
 ## Motivation
 
 Choosing one point in each member of a finite subcover gives the

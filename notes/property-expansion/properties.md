@@ -1,6 +1,6 @@
 # The 81 additional properties
 
-Follow a property name for its definition and references. The
+Follow a property name for its definition. The
 [coverage calculation](coverage.md) at `f5b1a893e` tests 786 implications
 per property, one in each direction with each of the other 393 properties.
 An implication appears twice here when both properties are on this list.

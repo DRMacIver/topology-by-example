@@ -19,6 +19,7 @@ $X\times Y$ has a Lindelöf deleted square.
 Conversely, if $X\times Y$ has a Lindelöf deleted square and $Y$
 [has a closed point](../properties/has-closed-point.md), then $X$ has a
 Lindelöf deleted square.
+The same holds with the factors exchanged.
 
 ## Proof
 

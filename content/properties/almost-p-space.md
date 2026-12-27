@@ -5,7 +5,7 @@ counted: false
 lean: (TopologyByExample.AlmostPSpace X)
 lean_invariant: TopologyByExample.AlmostPSpace.invariant
 forms:
-  adjective: almost P-space
+  adjective: an almost P-space
   predicate: is an almost P-space
   negation: is not an almost P-space
   plural: are almost P-spaces

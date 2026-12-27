@@ -13,6 +13,7 @@ lean_proof: "by intro h hy; have := hy; exact TopologyByExample.AlmostHereditari
 ## Statement
 
 If $X$ is [almost hereditarily Lindelöf](../properties/almost-hereditarily-lindelof.md) and $Y$ has [a countable network](../properties/countable-network.md), their [product](../operators/product.md) is almost hereditarily Lindelöf.
+The same holds with the factors exchanged.
 
 ## Proof
 

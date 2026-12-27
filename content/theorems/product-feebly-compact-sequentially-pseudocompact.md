@@ -13,6 +13,7 @@ lean: TopologyByExample.FeeblyCompactSpace.prod_sequentiallyPseudocompact
 If $X$ is [feebly compact](../properties/feebly-compact.md)
 and $Y$ is [sequentially pseudocompact](../properties/sequentially-pseudocompact.md),
 then $X\times Y$ is feebly compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

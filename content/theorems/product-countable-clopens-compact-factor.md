@@ -15,6 +15,7 @@ lean_proof: "fun _ _ _ ↦ TopologyByExample.Cardinals.countable_clopens_prod"
 Suppose $X$ and $Y$ have [countably many clopen sets](../properties/countably-many-clopen-sets.md).
 If $Y$ is [compact](../properties/compact.md), then $X\times Y$ has
 countably many clopen sets.
+The same holds with the factors exchanged.
 
 ## Proof
 

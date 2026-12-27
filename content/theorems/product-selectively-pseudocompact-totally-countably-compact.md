@@ -13,6 +13,7 @@ lean: TopologyByExample.SelectivelyPseudocompactSpace.prod_totally
 If $X$ is [selectively pseudocompact](../properties/selectively-pseudocompact.md)
 and $Y$ is [totally countably compact](../properties/totally-countably-compact.md),
 then $X\times Y$ is selectively pseudocompact.
+The same holds with the factors exchanged.
 
 ## Proof
 

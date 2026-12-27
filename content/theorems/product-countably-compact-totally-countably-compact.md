@@ -13,6 +13,7 @@ lean: TopologyByExample.TotallyCountablyCompactSpace.prod_countablyCompact
 If $X$ is [countably compact](../properties/countably-compact.md) and
 $Y$ is [totally countably compact](../properties/totally-countably-compact.md),
 then $X\times Y$ is countably compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

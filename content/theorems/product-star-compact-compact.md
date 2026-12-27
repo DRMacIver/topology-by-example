@@ -14,6 +14,7 @@ lean_proof: "by intro h hy; have := hy; exact TopologyByExample.StarCover.Family
 If $X$ is [star-compact](../properties/star-compact.md)
 and $Y$ is [compact](../properties/compact.md),
 then $X\times Y$ is star-compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

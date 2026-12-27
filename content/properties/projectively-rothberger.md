@@ -24,5 +24,7 @@ On a completely regular Lindelöf space, the image condition
 [gives the Rothberger property](../theorems/projectively-rothberger-completely-regular-lindelof-implies-rothberger.md).
 In the presence of [projective σ-compactness](../theorems/projectively-sigma-compact-projectively-rothberger-implies-functionally-countable.md)
 it says exactly that continuous real functions have countable range.
+The converse holds because
+[functionally countable spaces are projectively γ](../theorems/functionally-countable-implies-projectively-gamma.md).
 Under [Borel’s conjecture](../theorems/borel-conjecture-projectively-rothberger-implies-functionally-countable.md)
 the latter conclusion holds without the σ-compactness assumption.

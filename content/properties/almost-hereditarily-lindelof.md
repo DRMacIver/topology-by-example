@@ -22,5 +22,7 @@ The closures are taken in $X$.
 
 The family may cover just part of the space. Taking open covers of the
 whole space gives [almost Lindelöfness](almost-lindelof.md). Allowing
-arbitrary unions also controls the size of disjoint open families and,
-in a Hausdorff space, the number of neighbourhoods needed to isolate a point.
+arbitrary unions also gives the
+[countable chain condition](../theorems/almost-hereditarily-lindelof-implies-countable-chain-condition.md)
+and, in a Hausdorff space, makes
+[every point a $G_\delta$](../theorems/almost-hereditarily-lindelof-t2-imply-gdelta-points.md).

@@ -17,6 +17,7 @@ lean: TopologyByExample.LindelofSquare.sum_iff
 The [disjoint sum](../operators/sum.md) $X\sqcup Y$ has a [Lindelöf square](../properties/lindelof-square.md) if and
 only if $X^2$, $Y^2$ and $X\times Y$ are all [Lindelöf](../properties/lindelof.md). In particular, it
 suffices for $X$ to be [productively Lindelöf](../properties/productively-lindelof.md) and for $Y$ to have a Lindelöf square.
+The same holds with the summands exchanged.
 
 ## Proof
 

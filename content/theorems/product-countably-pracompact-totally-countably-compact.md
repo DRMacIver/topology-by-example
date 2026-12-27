@@ -13,6 +13,7 @@ lean: TopologyByExample.CountablyPracompactSpace.prod_totally
 If $X$ is [countably pracompact](../properties/countably-pracompact.md)
 and $Y$ is [totally countably compact](../properties/totally-countably-compact.md),
 then $X\times Y$ is countably pracompact.
+The same holds with the factors exchanged.
 
 ## Proof
 

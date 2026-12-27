@@ -24,7 +24,7 @@ and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
 {% endfor %}
 </tbody></table>
 <p>The last column lists individual inequalities. For example, c ≤ d ≤ πw ≤ w.
-Two further bounds use a maximum.
+Other bounds use a maximum. For example,
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
 <p>The diagonal degree Δ and regular diagonal degree rΔ measure how many open

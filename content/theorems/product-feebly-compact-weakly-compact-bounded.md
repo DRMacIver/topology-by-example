@@ -13,6 +13,7 @@ lean: TopologyByExample.WeaklyCompactBoundedSpace.prod_feeblyCompact
 If $X$ is [feebly compact](../properties/feebly-compact.md) and $Y$ is
 [weakly compact-bounded](../properties/weakly-compact-bounded.md),
 then $X\times Y$ is feebly compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

@@ -24,6 +24,6 @@ This is the single-family version of a
 The blocks of a [partition topology](../theorems/partition-topology-implies-locally-finite-base.md)
 give such a base, even when the blocks are infinite. In a
 [$T_0$ space](../theorems/locally-finite-base-t0-imply-locally-finite.md)
-the condition forces the neighbourhoods themselves to be finite
-after shrinking, since their points have distinct membership patterns
+the condition forces the neighbourhoods themselves to be finite,
+since their points have distinct membership patterns
 among the finitely many basic open sets they meet.

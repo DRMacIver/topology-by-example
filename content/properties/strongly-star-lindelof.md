@@ -5,6 +5,8 @@ role: secondary
 counted: false
 lean: (TopologyByExample.StarCover.StronglyStarLindelof X)
 lean_invariant: TopologyByExample.StarCover.StronglyStarLindelof.invariant
+references:
+  - {source: encyclopedia-general-topology, locator: "p. 41", note: "uses star-Lindelöf for the condition with a countable set of points"}
 forms:
   adjective: strongly star-Lindelöf
   predicate: is strongly star-Lindelöf
@@ -21,6 +23,12 @@ $\mathcal U$ meeting $A$.
 A space $X$ is **strongly star-Lindelöf** if every open cover $\mathcal U$ of $X$
 admits a countable set $A\subseteq X$ with
 $\operatorname{St}(A,\mathcal U)=X$.
+
+## Conventions
+
+Many authors call this property *star-Lindelöf*. Here
+[star-Lindelöf](star-lindelof.md) means the weaker condition with a countable
+subfamily of the cover.
 
 ## Motivation
 

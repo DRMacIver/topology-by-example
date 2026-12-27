@@ -14,6 +14,7 @@ lean_proof: "by intro h hy; have := hy; exact TopologyByExample.StarCover.Family
 If $X$ is [star-Lindelöf](../properties/star-lindelof.md)
 and $Y$ is [compact](../properties/compact.md),
 then $X\times Y$ is star-Lindelöf.
+The same holds with the factors exchanged.
 
 ## Proof
 

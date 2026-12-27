@@ -2,6 +2,7 @@
 name: A closed copy of every Tychonoff space in an H-closed space
 kind: general
 concerns:
+  operators: [h-closed-envelope]
   properties: [tychonoff-space, h-closed]
 status: lean
 lean: TopologyByExample.HClosedEnvelope.closed_base

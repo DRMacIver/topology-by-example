@@ -14,6 +14,7 @@ lean_proof: "fun _ h ↦ TopologyByExample.CountablyManyOpenSets.prod_finite h"
 If $X$ has [countably many open sets](../properties/countably-many-open-sets.md)
 and $Y$ has [finitely many open sets](../properties/finitely-many-open-sets.md),
 then $X\times Y$ has countably many open sets.
+The same holds with the factors exchanged.
 
 ## Proof
 

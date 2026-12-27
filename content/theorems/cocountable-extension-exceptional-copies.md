@@ -3,7 +3,7 @@ name: Free copies and continuous maps into metrizable spaces
 kind: general
 concerns: {properties: [metrizable, lindelof]}
 status: lean
-lean: TopologyByExample.CocountableExtension.countable_disagreement
+lean: TopologyByExample.CocountableExtension.exceptional_copies
 ---
 ## Statement
 

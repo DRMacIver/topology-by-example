@@ -2,6 +2,7 @@
 name: 'Lindelöf subspaces in cocountable refinements'
 kind: general
 concerns:
+  operators: [cocountable-refinement]
   properties: [lindelof]
 status: lean
 lean: TopologyByExample.CocountableRefinement.isLindelof_iff

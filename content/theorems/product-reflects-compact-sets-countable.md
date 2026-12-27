@@ -15,6 +15,7 @@ lean: TopologyByExample.CompactSetsCountable.of_prod
 
 If $Y$ is nonempty and the [product](../operators/product.md)
 $X\times Y$ has [only countable compact subsets](../properties/compact-sets-countable.md), then so does $X$.
+The same holds with the factors exchanged.
 
 ## Proof
 

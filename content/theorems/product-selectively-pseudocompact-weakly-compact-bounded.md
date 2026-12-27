@@ -13,6 +13,7 @@ lean: TopologyByExample.WeaklyCompactBoundedSpace.prod_selectivelyPseudocompact
 If $X$ is [selectively pseudocompact](../properties/selectively-pseudocompact.md)
 and $Y$ is [weakly compact-bounded](../properties/weakly-compact-bounded.md),
 then $X\times Y$ is selectively pseudocompact.
+The same holds with the factors exchanged.
 
 ## Proof
 

@@ -2,6 +2,7 @@
 name: 'Countable pseudocharacter of the added point'
 kind: general
 concerns:
+  operators: [one-point-lindelof-extension]
   properties: [gdelta-points, countable]
 status: lean
 lean: TopologyByExample.LindelofExtension.countable_of_top_gδ

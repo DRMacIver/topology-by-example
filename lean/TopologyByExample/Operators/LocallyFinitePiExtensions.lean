@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.SigmaLocallyFinitePiBase
 public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Theorems.SumPiWeight
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -26,22 +27,6 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- Open subspaces inherit countable π-weight. -/
-theorem CountablePiWeight.of_isOpenEmbedding {f : X → Y} (hf : IsOpenEmbedding f)
-    (h : CountablePiWeight Y) : CountablePiWeight X := by
-  obtain ⟨B, hb, hc⟩ := h.out
-  let D := {V ∈ B | V ⊆ range f}
-  have hd : D.Countable := hc.mono fun _ hv ↦ hv.1
-  refine ⟨_, ⟨?_, ?_⟩, hd.image (preimage f)⟩
-  · rintro _ ⟨V, ⟨hv, hs⟩, rfl⟩
-    obtain ⟨y, hy⟩ := (hb.1 _ hv).2
-    obtain ⟨x, rfl⟩ := hs hy
-    exact ⟨(hb.1 _ hv).1.preimage hf.continuous, x, hy⟩
-  intro U ho hn
-  obtain ⟨V, hv, hs⟩ := hb.2 _ (hf.isOpenMap _ ho) (hn.image f)
-  exact ⟨_, mem_image_of_mem _ (show V ∈ D from ⟨hv, hs.trans (image_subset_range _ _)⟩),
-    (preimage_mono hs).trans (preimage_image_eq U hf.injective).subset⟩
 
 namespace SigmaLocallyFinitePiBase
 

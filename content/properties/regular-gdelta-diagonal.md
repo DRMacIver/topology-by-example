@@ -22,4 +22,5 @@ $$\Delta_X=\bigcap_{U\in\mathcal U}\overline U.$$
 
 The closures allow an off-diagonal pair to be separated from a whole
 neighbourhood of the diagonal by an open rectangle. Taking sections at
-individual points also gives [countable closed pseudocharacter](countable-closed-pseudocharacter.md).
+individual points also gives
+[countable closed pseudocharacter](../theorems/regular-gdelta-diagonal-implies-countable-closed-pseudocharacter.md).

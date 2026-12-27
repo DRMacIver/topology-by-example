@@ -13,6 +13,7 @@ lean: TopologyByExample.ProductivelyLindelof.prod_square
 ## Statement
 
 If $X$ is [productively Lindelöf](../properties/productively-lindelof.md) and $Y$ has a [Lindelöf square](../properties/lindelof-square.md), then $X\times Y$ has a Lindelöf square.
+The same holds with the factors exchanged.
 
 ## Proof
 

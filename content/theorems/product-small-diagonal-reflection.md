@@ -15,6 +15,7 @@ lean: TopologyByExample.SmallDiagonal.of_prod
 
 If the [product](../operators/product.md) $X\times Y$ has a [small diagonal](../properties/small-diagonal.md)
 and $Y$ is nonempty, then $X$ has a small diagonal.
+The same holds with the factors exchanged.
 
 ## Proof
 

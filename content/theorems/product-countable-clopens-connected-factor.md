@@ -14,6 +14,7 @@ lean_proof: "fun _ _ ↦ TopologyByExample.CountablyManyClopenSets.prod_connecte
 If $X$ has [countably many clopen sets](../properties/countably-many-clopen-sets.md)
 and $Y$ is [connected](../properties/connected.md), then $X\times Y$
 has countably many clopen sets.
+The same holds with the factors exchanged.
 
 ## Proof
 

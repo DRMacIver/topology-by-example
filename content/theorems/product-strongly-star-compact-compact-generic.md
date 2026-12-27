@@ -15,6 +15,7 @@ If $X$ is [strongly star-compact](../properties/strongly-star-compact.md)
 and $Y$ is [compact](../properties/compact.md) with a
 [generic point](../properties/has-generic-point.md), then $X\times Y$
 is strongly star-compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

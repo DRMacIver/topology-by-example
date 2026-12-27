@@ -93,6 +93,14 @@ theorem mem_closure_iff_envelope (h : ¬HasIsolatedPoint X) (ho : IsOpen W)
   intro V hv hxv
   exact inter_of_envelope h (mem_closure_iff.mp hx _ (isOpen_envelope V) (mem_envelope hv hxv))
 
+/-- The envelope contains the refined open set, has the same closure, and meets another envelope
+exactly when the refined open sets meet. -/
+theorem open_supports (h : ¬HasIsolatedPoint X) (hw : IsOpen W) (hv : IsOpen V) :
+    (∀ x ∈ W, x.val ∈ envelope W) ∧ closure W = toOrig ⁻¹' closure (envelope W) ∧
+      ((W ∩ V).Nonempty ↔ (envelope W ∩ envelope V).Nonempty) :=
+  ⟨fun _ hx ↦ mem_envelope hw hx, Set.ext (mem_closure_iff_envelope h hw),
+    fun ⟨x, hx⟩ ↦ ⟨x.val, mem_envelope hw hx.1, mem_envelope hv hx.2⟩, inter_of_envelope h⟩
+
 /-- The refinement does not isolate any point under the category hypothesis. -/
 theorem not_hasIsolatedPoint (h : ¬HasIsolatedPoint X) :
     ¬HasIsolatedPoint (CocountableRefinement X) := by

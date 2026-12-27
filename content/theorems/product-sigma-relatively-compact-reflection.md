@@ -15,6 +15,7 @@ lean: TopologyByExample.CoverGames.SigmaRelative.image
 
 If $Y$ is nonempty and the [product](../operators/product.md)
 $X\times Y$ is [σ-relatively compact](../properties/sigma-relatively-compact.md), then $X$ is σ-relatively compact.
+The same holds with the factors exchanged.
 
 ## Proof
 

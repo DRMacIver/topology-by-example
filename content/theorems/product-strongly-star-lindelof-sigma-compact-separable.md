@@ -14,6 +14,7 @@ lean_proof: "by intro h hy hz; have := hy; have := hz; exact TopologyByExample.S
 If $X$ is [strongly star-Lindelöf](../properties/strongly-star-lindelof.md)
 and $Y$ is [separable](../properties/separable.md) and [σ-compact](../properties/sigma-compact.md),
 then $X\times Y$ is strongly star-Lindelöf.
+The same holds with the factors exchanged.
 
 ## Proof
 

@@ -2,9 +2,10 @@
 name: 'Closures of open sets in cocountable refinements'
 kind: general
 concerns:
+  operators: [cocountable-refinement]
   properties: [baire, t1, has-isolated-point]
 status: lean
-lean: TopologyByExample.CocountableRefinement.mem_closure_iff_envelope
+lean: TopologyByExample.CocountableRefinement.open_supports
 ---
 ## Statement
 

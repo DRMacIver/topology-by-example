@@ -23,5 +23,5 @@ $$\{x\}=\bigcap_{U\in\mathcal U_x}\overline U.$$
 
 A point outside one of the closures has a neighbourhood disjoint from
 the corresponding neighbourhood of $x$. Thus the condition includes
-[Hausdorff separation](t2.md). Dropping the closures gives the weaker
-requirement of [Gδ points](gdelta-points.md).
+[Hausdorff separation](../theorems/countable-closed-pseudocharacter-implies-t2.md). Dropping the closures gives the weaker
+requirement of [Gδ points](../theorems/countable-closed-pseudocharacter-implies-gdelta-points.md).

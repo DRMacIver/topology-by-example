@@ -14,6 +14,7 @@ lean: TopologyByExample.Alster.prod_omegaHurewicz
 
 If $X$ is [Alster](../properties/alster.md) and $Y$ is [Hurewicz in all finite powers](../properties/omega-hurewicz.md),
 then $X\times Y$ is Hurewicz in all finite powers.
+The same holds with the factors exchanged.
 
 ## Proof
 

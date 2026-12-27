@@ -2,6 +2,7 @@
 name: 'A compactness test for one-point Lindelöf extensions'
 kind: general
 concerns:
+  operators: [one-point-lindelof-extension]
   properties: [compact, countable]
 status: lean
 lean: TopologyByExample.LindelofExtension.compact_iff

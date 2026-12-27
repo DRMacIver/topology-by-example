@@ -1,5 +1,6 @@
 problem_id: TBE-OP-2993
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-27"
 contributor: David R. MacIver
 github: DRMacIver
@@ -9,10 +10,13 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallExtent.not_op2993
 points: 60
 notes: >-
   Extend the clopen algebra of the rationals to a maximal Boolean algebra
-  with no nonempty finite member. The resulting regular Hausdorff space
-  has no two disjoint dense subsets. Every nonempty open set is countably
-  infinite, so it is at least as large as every closed discrete subset.
-  This refutes the non-strict comparison in the catalogue. The source
-  uses the first omitted successor cardinal, which requires the dispersion
-  character to exceed the extent. The strict version has a published
-  affirmative answer and is recorded separately as TBE-OP-11743.
+  with no nonempty finite member. The resulting regular Hausdorff space has
+  no two disjoint dense subsets. Every nonempty open set is countably
+  infinite, so it is at least as large as every closed discrete subset. This
+  refutes the non-strict comparison in the catalogue. The source uses the
+  first omitted successor cardinal, which requires the dispersion character
+  to exceed the extent. The strict version has a published affirmative
+  answer and is recorded separately as TBE-OP-11743. The existence of a
+  countable crowded regular irresolvable space is usually credited to E.
+  Hewitt, A problem of set-theoretic topology, Duke Math. J. 10 (1943),
+  309–333. We have not checked that paper.

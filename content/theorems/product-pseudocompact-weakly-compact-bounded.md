@@ -13,6 +13,7 @@ lean: TopologyByExample.WeaklyCompactBoundedSpace.prod_pseudocompact
 If $X$ is [pseudocompact](../properties/pseudocompact.md) and $Y$ is
 [weakly compact-bounded](../properties/weakly-compact-bounded.md),
 then $X\times Y$ is pseudocompact.
+The same holds with the factors exchanged.
 
 ## Proof
 

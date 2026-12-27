@@ -19,5 +19,5 @@ then their [product](../operators/product.md) [locally has a countable $k$-netwo
 
 Take neighbourhoods of both coordinates with countable $k$-networks.
 They inherit the [$k_1$-Hausdorff property](subspace-k1-hausdorff.md). The product of the neighbourhoods
-therefore has a [countable $k$-network](product-k1-hausdorff-countable-k-network.md)
+therefore has a [countable $k$-network](product-countable-k-network-k1-hausdorff.md)
 and is a neighbourhood of the pair. $\blacksquare$

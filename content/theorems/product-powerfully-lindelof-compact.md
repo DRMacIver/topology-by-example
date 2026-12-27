@@ -14,6 +14,7 @@ lean: TopologyByExample.PowerfullyLindelof.prod_compact
 
 If $X$ is [powerfully Lindelöf](../properties/powerfully-lindelof.md) and $Y$ is [compact](../properties/compact.md),
 then $X\times Y$ is powerfully Lindelöf.
+The same holds with the factors exchanged.
 
 ## Proof
 

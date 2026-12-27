@@ -14,6 +14,7 @@ lean: TopologyByExample.Alster.prod_hurewicz
 
 If $X$ is [Alster](../properties/alster.md) and $Y$ is [Hurewicz](../properties/hurewicz.md),
 then their [product](../operators/product.md) is Hurewicz.
+The same holds with the factors exchanged.
 
 ## Proof
 
