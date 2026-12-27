@@ -1048,8 +1048,9 @@ def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: 
             s_rv = str(rv)
             out.append(f"<td>{e(s_rv) if ('&' in s_rv or '<' in s_rv) else s_rv}</td>")
     out.append("      <td>\n")
-    if v.domain and (sid, "t1") in ct.used:
-        out.append(f'<a href="#{ea}p-t1">Fails T₁</a>')
+    if v.domain and (sid, ct.functions[k].domain) in ct.used:
+        domain = ct.functions[k].domain
+        out.append(f'<a href="#{ea}p-{domain}">Fails {ct.domain_labels[domain]}</a>')
     trail = v.proof
     axioms, facts, results = trail.axioms, trail.facts, trail.results
     if axioms:
@@ -1146,11 +1147,10 @@ def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> di
     table = site.view_strings
     get, add = table.numbers.get, table.add
     raw = ct.unfloored.get(sid)
-    t1 = (sid, "t1") in ct.used
     ids = []
     for k, value in ct.profiles[sid].values.items():
         key = ("cardinal", a, root, k, value, raw is not None, raw.values.get(k, "—") if raw else None, (sid, k) in ct.ch,
-               (sid, k) in ct.witness, bool(value.domain) and t1)
+               (sid, k) in ct.witness, bool(value.domain) and (sid, ct.functions[k].domain) in ct.used)
         n = get(key)
         if n is None:
             if CARDINAL_ROWS:

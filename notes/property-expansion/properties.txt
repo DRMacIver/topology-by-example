@@ -1,7 +1,13 @@
+almost-hereditarily-lindelof
 almost-lindelof
 almost-p-space
 alster
+anti-urysohn
 compact-bounded
+compact-sets-countable
+completely-baire
+contains-cantor-set
+countable-closed-pseudocharacter
 countable-type
 countably-many-clopen-sets
 countably-many-open-sets
@@ -43,6 +49,7 @@ projectively-rothberger
 projectively-sigma-compact
 quasi-h-closed
 quasi-regular
+regular-gdelta-diagonal
 resolvable
 selectively-pseudocompact
 selectively-sequentially-pseudocompact
@@ -62,8 +69,10 @@ strongly-frechet-urysohn
 strongly-star-compact
 strongly-star-lindelof
 submaximal
+superconnected
 t-half
 totally-countably-compact
 volterra
 weakly-compact-bounded
+weakly-sigma-discrete
 weakly-volterra

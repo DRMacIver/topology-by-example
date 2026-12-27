@@ -178,6 +178,27 @@ def test_vacuous_and_contradictory_values_are_rejected():
     assert unknown.values["density"].label("density") == "Currently unknown"
 
 
+def test_separation_domains():
+    from topology_by_example.cardinals import Rule, deduce_reference
+
+    rule = Rule("weight", "2^max(aleph0,closedPseudocharacter)", "Test", needs=(("pseudocharacter", "c"),))
+    assert set(rule.required_properties) == {"t1", "t2"}
+    for infer in (deduce, deduce_reference):
+        with pytest.raises(ValueError, match="T₂"):
+            infer(frozenset({"t1"}), (("closedPseudocharacter", "=", "aleph0", "Example.psic"),))
+        p = infer(frozenset({"t1", "~t2", "first-countable"}))
+        assert p.values["pseudocharacter"].exact == "aleph0"
+        assert p.values["closedPseudocharacter"].domain == "Undefined outside T₂"
+        assert p.order.binary("countable-closed-pseudocharacter") is None
+        q = infer(frozenset({"t1", "t2", "lindelof", "gdelta-points"}))
+        assert q.order.binary("countable-closed-pseudocharacter")
+        assert NS + "closedPseudocharacter_le_of_bounds" in q.values["closedPseudocharacter"].proof.results
+        assert "t2" in q.values["closedPseudocharacter"].proof.facts
+        a = infer(frozenset({"regular", "almost-hereditarily-lindelof"}))
+        assert a.values["hereditaryLindelof"].exact == "aleph0"
+        assert a.order.binary("countable-chain-condition")
+
+
 def test_bad_computation(tmp_path):
     (tmp_path / "cardinals.yaml").write_text("- [missing, size, '=', aleph1, X.size]")
     with pytest.raises(ValueError, match="missing"):

@@ -2820,14 +2820,14 @@ def compile_kb(
 
     cardinal_rules = []
     for r in card_mod.QUERY_RULES:
-        if any(g.removeprefix("~") not in content.properties for g in r.guards):
+        if any(g.removeprefix("~") not in content.properties for g in r.required_properties):
             continue
         cardinal_rules.append({
             "left": r.left,
             "right": r.right,
             "lean": card_mod.NS + r.theorem,
             "lean_modules": _mods_for(card_mod.NS + r.theorem),
-            "guards": list(r.guards),
+            "guards": list(r.required_properties),
             "needs": [[a, b] for a, b in r.needs],
         })
 

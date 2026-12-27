@@ -809,6 +809,42 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_closure_point_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "psic(finite-orientations) = power",
+        "aHL(finite-orientations) = aleph0",
+        "completely-baire(bernstein-set) & ~projectively-menger(bernstein-set)",
+        "forall(x, ordinal-space(x) -> functionally-countable(x))",
+        "forall(x, scattered(x) & compact-bounded(x) -> functionally-countable(x))",
+        "forall(x, completely-baire(x) & t-d(x) & locally-countable(x) -> scattered(x))",
+        "forall(x, sigma-closed-discrete(x) -> gdelta-diagonal(x))",
+        "forall(x, sigma-discrete(countable-power(x)) -> subsingleton(x))",
+        "forall(x, y, sigma-discrete(x) & sigma-discrete(y) -> sigma-discrete(x * y))",
+        "forall(x, y, completely-baire(x) & completely-baire(y) -> completely-baire(x + y))",
+        "forall(x, t2(x) -> psi(x) <= psic(x) & psic(x) <= chi(x))",
+        "forall(x, t2(x) -> closed-pseudocharacter(x) <= max(L(x), psi(x)))",
+        "forall(x, regular(x) & t1(x) -> psic(x) = psi(x))",
+        "forall(x, t2(x) -> psi(x) <= aHL(x))",
+        "forall(x, urysohn(x) -> psic(x) <= aHL(x))",
+        "forall(x, aL(x) <= aHL(x) & aHL(x) <= hL(x))",
+        "forall(x, regular(x) -> almost-hereditary-lindelof(x) = hL(x))",
+        "forall(x, y, surjects(x, y) -> aHL(y) <= aHL(x))",
+        "forall(x, y, embeds(open, x, y) -> aHL(x) <= aHL(y))",
+        "forall(x, y, embeds(x, y) & t2(y) -> psic(x) <= psic(y))",
+        "forall(x, y, aHL(x + y) = max(aHL(x), aHL(y)))",
+        "forall(x, y, aHL(x * y) <= max(aHL(x), nw(y)))",
+        "forall(x, y, aHL(x * y) <= max(aHL(y), nw(x)))",
+        "forall(x, superconnected(x) & urysohn(x) -> subsingleton(x))",
+        "forall(x, anti-urysohn(x) & quasi-regular(x) -> hyperconnected(x))",
+        "forall(x, urysohn(x) & lindelof-deleted-square(x) -> regular-gdelta-diagonal(x))",
+        "forall(x, weakly-sigma-discrete(x) & normal(x) -> ultranormal(x))",
+        "forall(x, compact-sets-countable(x) -> ~contains-cantor-set(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_star_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, e(private-extension(x)) = e(x))",

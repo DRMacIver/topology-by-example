@@ -1971,26 +1971,20 @@ fn cardinal_bridge_lean_lines(
                 out.push(format!("have _cb{k2} : 0 ≤ Cardinal.mk ({sp_lean}) := by simp"));
             }
         }
-        "TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff" => {
-            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
-            *step_counter += 1;
-            out.push(format!(
-                "have _cb{k} := fun (h : T1Space ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
-            ));
-            let k2 = *step_counter;
-            *step_counter += 1;
-            out.push(format!(
-                "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_pseudocharacter ({sp_lean})"
-            ));
-        }
         _ if lean.starts_with("TopologyByExample.Cardinals.") => {
             imports.insert("TopologyByExample.Cardinals.Basic".to_string());
             *step_counter += 1;
-            out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
-            if let Some(func) = lean
+            let func = lean
                 .strip_prefix("TopologyByExample.Cardinals.")
-                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"))
-            {
+                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"));
+            if let Some(class) = func.and_then(crate::cardinal::domain_class) {
+                out.push(format!(
+                    "have _cb{k} := fun (h : {class} ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
+                ));
+            } else {
+                out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
+            }
+            if let Some(func) = func {
                 let k2 = *step_counter;
                 *step_counter += 1;
                 out.push(format!(

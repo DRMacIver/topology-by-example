@@ -850,7 +850,6 @@ pub(crate) fn property_guard(g: &str) -> (&str, bool) {
 #[derive(Clone)]
 pub struct CompiledCardinalRule {
     pub valid: bool,
-    pub needs_t1: bool,
     pub guard_pis: Vec<(usize, bool)>,
     pub needs: Vec<(crate::cardinal::CardSym, crate::cardinal::CardSym)>,
     pub left: crate::cardinal::CardSym,
@@ -1923,7 +1922,6 @@ impl KbIndex {
                     .collect();
                 CompiledCardinalRule {
                     valid,
-                    needs_t1: r.left == "pseudocharacter" || r.right == "pseudocharacter",
                     guard_pis,
                     needs,
                     left: compile_sym(&r.left),
@@ -2168,6 +2166,12 @@ impl KbIndex {
             "nw" | "network-weight" | "networkweight" => Some("networkWeight"),
             "pichi" | "pi-chi" | "πχ" | "picharacter" | "pi-character" => Some("piCharacter"),
             "psi" | "ψ" | "pseudocharacter" => Some("pseudocharacter"),
+            "psic" | "psi-c" | "ψc" | "ψ-c" | "closed-pseudocharacter" | "closedpseudocharacter" => {
+                Some("closedPseudocharacter")
+            }
+            "ahl" | "almost-hereditary-lindelof" | "almosthereditarylindelof" => {
+                Some("almostHereditaryLindelof")
+            }
             "t" | "tightness" => Some("tightness"),
             "s" | "spread" => Some("spread"),
             "e" | "extent" => Some("extent"),

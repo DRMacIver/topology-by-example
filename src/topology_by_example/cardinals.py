@@ -67,6 +67,14 @@ UNFLOORED = {
 }
 FUNCTIONS = {
     **UNFLOORED,
+    "closedPseudocharacter": Function(
+        "Closed pseudocharacter", "ψc", "countable-closed-pseudocharacter",
+        "At each point take the least size of a family of open neighbourhoods whose closures have "
+        "just that point in common. Take the supremum over points.", "t2"),
+    "almostHereditaryLindelof": Function(
+        "Almost hereditary Lindelöf degree", "aHL", "almost-hereditarily-lindelof",
+        "The least κ such that from each family of open sets one can select at most κ members "
+        "whose closures cover the union of the family."),
     "weakLindelofDegree": Function(
         "Weak Lindelöf degree", "wL", "weakly-lindelof",
         "The least bound on the size of a subfamily with dense union one can select from each open cover."),
@@ -152,6 +160,12 @@ POWERS = (("aleph0", "c"), ("aleph1", "powerOne"), ("c", "power"),
           ("powerOne", "doublePowerOne"), ("power", "doublePower"))
 SYMBOLS = {**CONSTANTS, **{k: f.symbol for k, f in FUNCTIONS.items()}, "card": "max(ℵ₀, |X|)"}
 FLOORED = ("card", *list(FUNCTIONS)[1:])
+DOMAINS = {k: f.domain for k, f in FUNCTIONS.items() if f.domain}
+DOMAIN_LABELS = {"t1": "T₁", "t2": "T₂"}
+_DOMAIN_PROOFS = {
+    "gdelta-points": "TopologyByExample.t1Space_of_gdeltaPoints",
+    "countable-closed-pseudocharacter": "TopologyByExample.CountableClosedPseudocharacter.t2",
+}
 
 
 @dataclass(frozen=True)
@@ -204,6 +218,17 @@ class Rule:
             return (self.guard,) if self.guard else ()
         return self.guard
 
+    @property
+    def required_properties(self) -> tuple[str, ...]:
+        """Include the domains of every function, even in powers and maxima."""
+        guards = dict.fromkeys(self.guards)
+        for pair in ((self.left, self.right), *self.needs):
+            for expr in pair:
+                for name in re.findall(r"[a-zA-Z][a-zA-Z0-9]*", expr):
+                    if name in DOMAINS:
+                        guards[DOMAINS[name]] = None
+        return tuple(guards)
+
 
 ORDERS = (
     ("cellularity", "density"), ("density", "piWeight"), ("piWeight", "weight"),
@@ -217,6 +242,14 @@ ORDERS = (
     ("hereditaryLindelof", "networkWeight"), ("tightness", "networkWeight"),
     ("tightness", "hereditaryDensity"),
     ("pseudocharacter", "hereditaryLindelof", "t2"),
+    ("pseudocharacter", "closedPseudocharacter", "t2"),
+    ("closedPseudocharacter", "character", "t2"),
+    ("cellularity", "almostHereditaryLindelof"),
+    ("almostLindelofDegree", "almostHereditaryLindelof"),
+    ("almostHereditaryLindelof", "hereditaryLindelof"),
+    ("hereditaryLindelof", "almostHereditaryLindelof", "regular"),
+    ("pseudocharacter", "almostHereditaryLindelof", "t2"),
+    ("closedPseudocharacter", "almostHereditaryLindelof", "urysohn"),
     ("compactCoveringNumber", "card"), ("compactCoveringNumber", "compactCofinality"),
     ("lindelofDegree", "compactCoveringNumber"),
     ("compactCofinality", "lindelofDegree", "weakly-locally-compact"),
@@ -253,6 +286,8 @@ ORDERS = (
 )
 RULES = (
     *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
+    Rule("closedPseudocharacter", "pseudocharacter",
+         "closedPseudocharacter_le_pseudocharacter", ("regular", "t1")),
     *(Rule("aleph0", k, "aleph0_le_" + k) for k in FLOORED),
     Rule("card", "cellularity", "Standard.card_le_cellularity_of_almostDiscrete", "almost-discrete"),
     Rule("lindelofDegree", "extent", "Standard.lindelofDegree_le_extent_of_almostDiscrete", "almost-discrete"),
@@ -314,6 +349,8 @@ RULES = (
 # instantiates them on named symbols. The query graph can use the maximum
 # itself, so the same theorem works for arbitrary expressions and variables.
 _COMMON_BOUNDS = (
+    ("closedPseudocharacter", "lindelofDegree", "pseudocharacter",
+     "closedPseudocharacter_le_of_bounds", ("t2",)),
     ("piWeight", "density", "piCharacter", "piWeight_le_of_density_piCharacter", ()),
     ("weight", "card", "character", "weight_le_of_card_character", ()),
     ("spread", "cellularity", "extent", "spread_le_of_nodec", ("nodec",)),
@@ -345,7 +382,7 @@ POWER_RULES = (
 )
 QUERY_RULES = RULES + MAX_RULES + POWER_RULES
 RULES += _common_bounds(maxima=False)
-INPUTS = frozenset(BRIDGES) | {g.removeprefix("~") for r in RULES for g in r.guards}
+INPUTS = frozenset(BRIDGES) | {g.removeprefix("~") for r in RULES for g in r.required_properties}
 
 
 @dataclass(frozen=True)
@@ -384,6 +421,7 @@ _COVER_DEGREES = ("omegaLindelofDegree", "kLindelofDegree")
 _CLOSURE_DEGREES = ("weakLindelofDegree", "almostLindelofDegree")
 _STAR_DEGREES = ("weakExtent", "starLindelofDegree")
 _SUM_MODULES = {
+    "almostHereditaryLindelof": "AlmostHereditaryMaps",
     **dict.fromkeys(_STAR_DEGREES, "StarMaps"),
     **dict.fromkeys(("openSetCount", "clopenCount", "regularOpenCount"), "OpenFamilySums"),
     **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
@@ -400,18 +438,22 @@ _NONEMPTY_INSTANCES = tuple(
 
 
 def _mixed_product_laws():
-    """Either factor can furnish the cover by compact sets."""
+    """Either order of the factors in asymmetric product estimates."""
     for func, bound in (
         ("lindelofDegree", "compactCoveringNumber"),
         *((f, "compactCoveringNumber") for f in _CLOSURE_DEGREES),
         ("omegaLindelofDegree", "compactCoveringNumber"),
         ("kLindelofDegree", "compactCofinality"),
         ("starLindelofDegree", "compactCoveringNumber"),
+        ("almostHereditaryLindelof", "networkWeight"),
     ):
         module = "WeakCoverProducts" if func in _CLOSURE_DEGREES else "MixedCoverProducts"
         if func in _STAR_DEGREES:
             module = "StarProducts"
         lemma = f"{NS}{func}_prod_le_{bound}"
+        if func == "almostHereditaryLindelof":
+            module = "AlmostHereditaryProduct"
+            lemma = f"{NS}{func}_prod_le"
         for first, second in ((0, 1), (1, 0)):
             proof = f"{lemma} ({{arg{first}}}) ({{arg{second}}})"
             if first == 1:
@@ -986,6 +1028,19 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           "Open sets of a subspace are traces of open sets",
                           NS + "openSetCount_le_of_inducing hf.isInducing",
                           lean_module=NS + "OpenSetCount", embed_quals=_eq_quals()),
+    RelationalCardinalLaw("open-embed-almostHereditaryLindelof", "embeds", "almostHereditaryLindelof",
+                          "source_le_target", "Open subspaces cannot raise almost hereditary Lindelöf degree",
+                          NS + "almostHereditaryLindelof_le_of_openEmbedding hf",
+                          lean_module=NS + "AlmostHereditaryMaps", embed_quals=_eq_quals(open_=True)),
+    RelationalCardinalLaw("surj-almostHereditaryLindelof", "surjects", "almostHereditaryLindelof",
+                          "target_le_source", "Continuous images cannot raise almost hereditary Lindelöf degree",
+                          NS + "almostHereditaryLindelof_le_of_surjective hf hsurj",
+                          lean_module=NS + "AlmostHereditaryMaps", map_quals=_mq_quals()),
+    RelationalCardinalLaw("embed-closedPseudocharacter-t2", "embeds", "closedPseudocharacter",
+                          "source_le_target", "Closed pseudocharacter is hereditary in Hausdorff spaces",
+                          NS + "closedPseudocharacter_le_of_injective hf.continuous hf.injective",
+                          lean_module=NS + "ClosedPseudocharacterBounds",
+                          embed_quals=_eq_quals(), guards=(("target", "t2", True),)),
     RelationalCardinalLaw("open-embed-regularOpenCount", "embeds", "regularOpenCount", "source_le_target",
                           "An open subspace has at most as many regular open sets",
                           NS + "regularOpenCount_le_of_openEmbedding hf",
@@ -1807,19 +1862,17 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
             else:
                 add(b, a, no_trail, no_strict)
     for a, op, b, name in direct:
-        if "pseudocharacter" in (a, b) and "t1" not in facts:
-            raise ValueError("a pseudocharacter computation requires verified T₁")
+        for k in (a, b):
+            if k in DOMAINS and DOMAINS[k] not in facts:
+                raise ValueError(f"a {k} computation requires verified {DOMAIN_LABELS[DOMAINS[k]]}")
         tr = Trail(results=(name,))
         add(a, b, tr, op == "<")
         if op == "=":
             add(b, a, tr, False)
     todo = []
-    t1 = "t1" in facts
     issuperset = facts.issuperset
-    for rule, guards, pseudocharacter, proof in _RULE_TABLE:
+    for rule, guards, proof in _RULE_TABLE:
         if guards and not issuperset(guards):
-            continue
-        if pseudocharacter and not t1:
             continue
         if rule.needs:
             todo.append((rule, proof))
@@ -1850,20 +1903,18 @@ def _premise_edges_idx(facts: frozenset[str], direct: tuple[tuple[str, str, str,
                 add_idx(bi, ai, no_trail, no_strict)
     idx_of = _INDEX
     for a, op, b, name in direct:
-        if "pseudocharacter" in (a, b) and "t1" not in facts:
-            raise ValueError("a pseudocharacter computation requires verified T₁")
+        for k in (a, b):
+            if k in DOMAINS and DOMAINS[k] not in facts:
+                raise ValueError(f"a {k} computation requires verified {DOMAIN_LABELS[DOMAINS[k]]}")
         tr = Trail(results=(name,))
         ai, bi = idx_of[a], idx_of[b]
         add_idx(ai, bi, tr, op == "<")
         if op == "=":
             add_idx(bi, ai, tr, False)
     todo = []
-    t1 = "t1" in facts
     issuperset = facts.issuperset
-    for li, ri, r_bit, guards, pseudocharacter, proof, needs_idx in _REF_RULE_TABLE:
+    for li, ri, r_bit, guards, proof, needs_idx in _REF_RULE_TABLE:
         if guards and not issuperset(guards):
-            continue
-        if pseudocharacter and not t1:
             continue
         if needs_idx:
             todo.append((li, ri, r_bit, proof, needs_idx))
@@ -1890,9 +1941,9 @@ _BRIDGE_TABLE = tuple(
     for pid, bridge in BRIDGES.items()
 )
 
-#: Each rule with its guards, whether it mentions the pseudocharacter, and its own trail.
-_RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.right),
-                     Trail(rule.guards, (NS + rule.theorem,))) for rule in RULES)
+#: Include the domains in proof trails even when a theorem holds without them.
+_RULE_TABLE = tuple((rule, guards, Trail(guards, (NS + rule.theorem,)))
+                    for rule in RULES for guards in (rule.required_properties,))
 
 #: The consecutive small sizes between which a strict bound on the size moves one step.
 _SMALL_STEPS = tuple(zip(SMALL[:4], SMALL[1:5]))
@@ -1926,11 +1977,10 @@ _REF_RULE_TABLE = tuple(
         _INDEX[rule.right],
         _BITS[_INDEX[rule.right]],
         guards,
-        pseudocharacter,
         proof,
         tuple((_INDEX[a], _BITS[_INDEX[b]], _OFFSETS[_INDEX[a]] + _INDEX[b]) for a, b in rule.needs),
     )
-    for rule, guards, pseudocharacter, proof in _RULE_TABLE
+    for rule, guards, proof in _RULE_TABLE
 )
 _POWERS_IDX = tuple((_INDEX[a], _INDEX[p], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[p]]) for a, p in POWERS)
 _SUCCESSORS_IDX = tuple((_INDEX[a], _INDEX[b], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[b]]) for a, b in SUCCESSORS)
@@ -2044,8 +2094,11 @@ def _close(g: Order, unequal: list, todo: list) -> None:
 
 
 def _domain_values(facts: frozenset[str], values: dict[str, Value]) -> dict[str, Value]:
-    if "t1" not in facts:
-        values["pseudocharacter"] = Value(domain="Undefined outside T₁" if "~t1" in facts else "T₁ status unknown")
+    for name, domain in DOMAINS.items():
+        if domain not in facts:
+            label = DOMAIN_LABELS[domain]
+            values[name] = Value(domain=f"Undefined outside {label}" if "~" + domain in facts
+                                 else f"{label} status unknown")
     return values
 
 
@@ -2229,12 +2282,11 @@ _NATIVE_BRIDGE_TABLE = tuple(
 _NATIVE_RULE_TABLE = tuple(
     (
         guards,
-        pseudocharacter,
         None if rule.needs else (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), False),
         (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), [(_INDEX[a], _INDEX[b]) for a, b in rule.needs])
         if rule.needs else None,
     )
-    for rule, guards, pseudocharacter, proof in _RULE_TABLE
+    for rule, guards, proof in _RULE_TABLE
 )
 
 
@@ -2264,9 +2316,8 @@ def _prepare_native_job(
                 e_add(no_edge)
     if direct:
         index = _INDEX
-        t1 = "t1" in facts
         for a, op, b, name in direct:
-            if (a == "pseudocharacter" or b == "pseudocharacter") and not t1:
+            if any(k in DOMAINS and DOMAINS[k] not in facts for k in (a, b)):
                 return None
             ia, ib = index[a], index[b]
             packed = ((), (name,), ())
@@ -2275,12 +2326,9 @@ def _prepare_native_job(
                 e_add((ib, ia, packed, False))
     todo: list = []
     t_add = todo.append
-    t1 = "t1" in facts
     issuperset = facts.issuperset
-    for guards, pseudocharacter, edge, todo_item in _NATIVE_RULE_TABLE:
+    for guards, edge, todo_item in _NATIVE_RULE_TABLE:
         if guards and not issuperset(guards):
-            continue
-        if pseudocharacter and not t1:
             continue
         if todo_item is not None:
             t_add(todo_item)
@@ -2508,8 +2556,8 @@ def direct_values(c) -> None:
                 if pid in family and family[pid].status == "lean" and family[pid].value == relation:
                     continue
                 bridge = BRIDGES[pid]
-                if bridge.domain == "t1" and not relation:
-                    proof = ("fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; "
+                if bridge.domain and not relation:
+                    proof = (f"fun h ↦ by have := {_DOMAIN_PROOFS[pid]} h; "
                              f"exact ({proof}) ({bridge.proof}.mpr h)")
                 elif bridge.proof != "Iff.rfl":
                     convert = f"{bridge.proof}.mp" if relation else f"mt {bridge.proof}.mpr"

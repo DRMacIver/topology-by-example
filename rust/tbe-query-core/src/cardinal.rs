@@ -258,7 +258,19 @@ pub const CARD_FUNCS: &[&str] = &[
     "clopenCount",
     "weakExtent",
     "starLindelofDegree",
+    "closedPseudocharacter",
+    "almostHereditaryLindelof",
 ];
+
+/// Functions on separated spaces enter the graph with guarded floor rules.
+/// The corresponding countability equivalences have the indicated class argument.
+pub(crate) fn domain_class(func: &str) -> Option<&'static str> {
+    match func {
+        "pseudocharacter" => Some("T1Space"),
+        "closedPseudocharacter" => Some("T2Space"),
+        _ => None,
+    }
+}
 
 /// The index is resolved once when compiling symbols or interning a new key.
 #[inline]
@@ -1633,6 +1645,9 @@ impl CardinalGraph {
             },
         );
         for &f in &CARD_FUNCS[1..] {
+            if domain_class(f).is_some() {
+                continue;
+            }
             let fn_node = self.intern(CardKey::Func(sid, f.to_string()));
             let _ = self.add_edge(
                 aleph0,
@@ -1716,14 +1731,13 @@ impl CardinalGraph {
             (bits[pi / 64] >> (pi % 64)) & 1 != 0
         }
         let mut any = false;
-        let is_t1 = kb.prop_t1.is_some_and(|pi| has_bit(known_true_bits, pi));
         let a0 = self.id_aleph0;
         let card = self.resolve_sym(sid, &CardSym::Func(1));
         let size = self.resolve_sym(sid, &CardSym::Func(0));
         loop {
             let mut changed = false;
             for (ri, cr) in kb.compiled_cardinal_rules.iter().enumerate() {
-                if !cr.valid || (cr.needs_t1 && !is_t1) {
+                if !cr.valid {
                     continue;
                 }
                 if !cr.guard_pis.iter().all(|&(pi, positive)| {
@@ -1832,13 +1846,9 @@ impl CardinalGraph {
         known_true_props: &HashSet<String>,
     ) -> Result<bool, CardConflict> {
         let mut any = false;
-        let is_t1 = known_true_props.contains("t1");
         loop {
             let mut changed = false;
             for (ri, rule) in kb.kb.cardinal_rules.iter().enumerate() {
-                if (rule.left == "pseudocharacter" || rule.right == "pseudocharacter") && !is_t1 {
-                    continue;
-                }
                 if !rule.guards.iter().all(|g| known_true_props.contains(g)) {
                     continue;
                 }

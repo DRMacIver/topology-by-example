@@ -26,7 +26,8 @@
       <td>{{ result(rid, k, v) }}{% if (rid, k) in ct.ch %}<br>Under {{ site.axiom_literal_html("ch", root) }} the value is ℵ₁{% if (rid, k) in ct.witness %} for this example{% endif %}.{% endif %}</td>
       {% if raw %}<td>{% if raw.values.get(k, "—") is none %}{{ v.label(k) }}{% else %}{{ raw.values.get(k, "—") }}{% endif %}</td>{% endif %}
       <td>
-        {% if v.domain and (rid, "t1") in ct.used %}<a href="#{{ at }}p-t1">Fails T₁</a>{% endif %}
+        {% set domain = ct.functions[k].domain %}
+        {% if v.domain and (rid, domain) in ct.used %}<a href="#{{ at }}p-{{ domain }}">Fails {{ ct.domain_labels[domain] }}</a>{% endif %}
         {% set trail = v.proof %}
         {% for a in trail.axioms %}{{ site.axiom_literal_html(a, root) }}{% if trail.facts or not loop.last %}, {% endif %}{% endfor %}
         {% for lit in trail.facts %}
