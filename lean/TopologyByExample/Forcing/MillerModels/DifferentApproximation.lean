@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Eventually different functions refute Miller approximation

@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.StemForcing.Admissible
 public import TopologyByExample.Forcing.StemForcing.State
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomGuess.RealChoice
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Arithmetical descriptions of states

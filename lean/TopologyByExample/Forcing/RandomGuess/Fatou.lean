@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Distributions.Uniform
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Fatou's lemma for the systems of tests
@@ -35,97 +36,10 @@ universe u
 namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PartitionForcing PartitionTight CreatureQSet PPointLimit Encodable
-open MeasureTheory
+open MeasureTheory FairBits
 open scoped ENNReal
 
 variable {𝒩 : Set (Set ℕ)} {T : Set Str} {C : ℕ → Set Str}
-
-/-! ### Weight and measure -/
-
-private theorem coins_eq (s : Str) : coins {x | seg x s.length = s} = 2⁻¹ ^ s.length := by
-  refine le_antisymm (coins_le s) ?_
-  have he : Set.pi (Finset.range s.length : Finset ℕ) (fun i ↦ {s.getD i false}) ⊆
-      {x : ℕ → Bool | seg x s.length = s} := by
-    intro x hx
-    refine List.ext_getElem? fun i ↦ ?_
-    by_cases hi : i < s.length
-    · have := hx i (by simpa using hi)
-      simp only [Set.mem_singleton_iff] at this
-      simp [seg, this, hi]
-    · rw [List.getElem?_eq_none (by simpa using hi), List.getElem?_eq_none (by omega)]
-  refine le_trans (le_of_eq ?_) (measure_mono he)
-  rw [coins, Measure.infinitePi_pi _ fun _ _ ↦ (Set.toFinite _).measurableSet]
-  have h1 (b : Bool) : coin {b} = 2⁻¹ := by
-    rw [coin, Measure.uniformOfFinset_apply_singleton]
-    simp
-  simp [h1]
-
-private theorem measurable_level (R : Str → Prop) (k : ℕ) :
-    MeasurableSet {x : ℕ → Bool | R (seg x k)} := by
-  have h1 (s : Str) : MeasurableSet {x : ℕ → Bool | seg x k = s} := by
-    have : {x : ℕ → Bool | seg x k = s} = ⋂ i : ℕ, {x | (seg x k)[i]? = s[i]?} := by
-      ext x
-      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-      exact ⟨fun h i ↦ by rw [h], List.ext_getElem?⟩
-    rw [this]
-    refine MeasurableSet.iInter fun i ↦ ?_
-    by_cases hi : i < k
-    · have : {x : ℕ → Bool | (seg x k)[i]? = s[i]?} = (fun x ↦ x i) ⁻¹' {b | some b = s[i]?} := by
-        ext x
-        simp [seg, List.getElem?_range hi]
-      rw [this]
-      exact measurable_pi_apply i (Set.toFinite _).measurableSet
-    · have (x : ℕ → Bool) : (seg x k)[i]? = none := List.getElem?_eq_none (by simp; omega)
-      simp [this]
-  have : {x : ℕ → Bool | R (seg x k)} = ⋃ s : {s : Str // R s}, {x | seg x k = s} := by
-    ext x
-    simp
-  rw [this]
-  exact MeasurableSet.iUnion fun s ↦ h1 s
-
-/-- The points with an initial segment in the set. -/
-private def hits (T : Set Str) : Set (ℕ → Bool) := {x | ∃ k, seg x k ∈ T}
-
-private theorem measurable_hits (T : Set Str) : MeasurableSet (hits T) := by
-  have : hits T = ⋃ k, {x | seg x k ∈ T} := by
-    ext x
-    simp [hits]
-  rw [this]
-  exact MeasurableSet.iUnion fun k ↦ measurable_level (· ∈ T) k
-
-private theorem coins_hits_le (T : Set Str) : coins (hits T) ≤ weight T := by
-  have h1 : hits T ⊆ ⋃ s : Str, {x | s ∈ T ∧ seg x s.length = s} := by
-    rintro x ⟨k, hk⟩
-    exact Set.mem_iUnion.mpr ⟨_, hk, by simp⟩
-  refine (measure_mono h1).trans ((measure_iUnion_le _).trans (tsum_le_tsum fun s ↦ ?_))
-  by_cases hs : s ∈ T
-  · rw [Set.indicator_of_mem hs]
-    exact (measure_mono (Set.ofPred_subset_ofPred.mpr fun x hx ↦ hx.2)).trans (coins_le s)
-  · rw [Set.indicator_of_notMem hs]
-    simp [hs]
-
-/-- The weight of a set of pairwise incomparable strings. -/
-private theorem weight_eq (h : ∀ s ∈ T, ∀ t ∈ T, s <+: t → s = t) : weight T = coins (hits T) := by
-  have h1 : hits T = ⋃ s : Str, {x | s ∈ T ∧ seg x s.length = s} := by
-    ext x
-    simp only [hits, Set.mem_ofPred_eq, Set.mem_iUnion]
-    exact ⟨fun ⟨k, hk⟩ ↦ ⟨_, hk, by simp⟩, fun ⟨s, hs, h⟩ ↦ ⟨s.length, h.symm ▸ hs⟩⟩
-  rw [h1, measure_iUnion]
-  · unfold weight
-    refine tsum_congr fun s ↦ ?_
-    by_cases hs : s ∈ T
-    · rw [Set.indicator_of_mem hs, ← coins_eq s]
-      simp [hs]
-    · rw [Set.indicator_of_notMem hs]
-      simp [hs]
-  · intro s t hst
-    refine Set.disjoint_left.mpr fun x ⟨hs, hx⟩ ⟨ht, hx'⟩ ↦ hst ?_
-    rcases le_total s.length t.length with hl | hl
-    · exact h s hs t ht (hx ▸ hx' ▸ seg_prefix x (by simpa [hx, hx'] using hl))
-    · exact (h t ht s hs (hx ▸ hx' ▸ seg_prefix x (by simpa [hx, hx'] using hl))).symm
-  · exact fun s ↦ (measurable_level (fun t ↦ s ∈ T ∧ t = s) s.length)
-
-/-! ### Intersections -/
 
 /-- The strings with initial segments in `C l` for all `l` with `j ≤ l ≤ L`. -/
 def Meets (C : ℕ → Set Str) (j L : ℕ) (s : Str) : Prop :=
@@ -158,7 +72,7 @@ private theorem measurable_D (j L : ℕ) : MeasurableSet (D C j L) := by
     simp [D]
   rw [this]
   exact MeasurableSet.iInter fun l ↦ MeasurableSet.iInter fun _ ↦ MeasurableSet.iInter fun _ ↦
-    measurable_hits _
+    measurableSet_hits _
 
 private theorem meets_seg {j L : ℕ} {B : ℕ} (hB : ∀ l ≤ L, ∀ s ∈ C l, s.length ≤ B)
     (x : ℕ → Bool) {M : ℕ} (hM : B ≤ M) : Meets C j L (seg x M) ↔ x ∈ D C j L := by
@@ -169,7 +83,7 @@ private theorem meets_seg {j L : ℕ} {B : ℕ} (hB : ∀ l ≤ L, ∀ s ∈ C l
     exact ⟨_, seg_prefix x (by simpa using (hB l h2 _ hk).trans hM), hk⟩
 
 private theorem close_iff {n j L : ℕ} (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.length ≤ B) :
-    Close C n j L ↔ ∀ L', coins (D C j L \ D C j L') ≤ 2⁻¹ ^ n := by
+    Close C n j L ↔ ∀ L', bits (D C j L \ D C j L') ≤ 2⁻¹ ^ n := by
   choose B hB using hC
   refine forall_congr' fun L' ↦ ?_
   have hb (K : ℕ) (hK : K ≤ L + L') : ∀ l ≤ K, ∀ s ∈ C l,
@@ -178,8 +92,8 @@ private theorem close_iff {n j L : ℕ} (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.len
       (Finset.mem_range.mpr (by omega)))
   have key (M : ℕ) (hM : ∑ l ∈ Finset.range (L + L' + 1), B l ≤ M) :
       weight {s | s.length = M ∧ Meets C j L s ∧ ¬ Meets C j L' s} =
-        coins (D C j L \ D C j L') := by
-    rw [weight_eq (by
+        bits (D C j L \ D C j L') := by
+    rw [weight_eq_bits (by
       rintro s ⟨h1, -⟩ t ⟨h2, -⟩ hst
       exact hst.eq_of_length (h1.trans h2.symm))]
     congr 1
@@ -200,7 +114,7 @@ private theorem close_iff {n j L : ℕ} (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.len
 private theorem exists_close (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.length ≤ B) (n j : ℕ) :
     ∃ L, Close C n j L := by
   have ha : Antitone (D C j) := fun L L' h x hx l h1 h2 ↦ hx l h1 (h2.trans h)
-  have ht := tendsto_measure_iInter_atTop (μ := coins) (s := fun L ↦ D C j L \ ⋂ L', D C j L')
+  have ht := tendsto_measure_iInter_atTop (μ := bits) (s := fun L ↦ D C j L \ ⋂ L', D C j L')
     (fun L ↦ ((measurable_D j L).diff (MeasurableSet.iInter fun L' ↦
       measurable_D j L')).nullMeasurableSet)
     (fun L L' h ↦ Set.sdiff_subset_sdiff_left (ha h)) ⟨0, measure_ne_top _ _⟩
@@ -216,7 +130,7 @@ private theorem exists_close (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.length ≤ B) 
 /-- **The cover is light.** -/
 private theorem weight_cover_le (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.length ≤ B) {e : ℝ≥0∞}
     (he : ∀ l, weight (C l) ≤ e) (n : ℕ) : weight (cover C (n + 1)) ≤ e + 2⁻¹ ^ n := by
-  rw [weight_eq (by
+  rw [weight_eq_bits (by
     rintro s ⟨h1, -⟩ t ⟨-, h2⟩ hst
     exact h2 s hst h1)]
   let G (j : ℕ) := ⋂ L, D C j L
@@ -232,7 +146,7 @@ private theorem weight_cover_le (hC : ∀ l, ∃ B, ∀ s ∈ C l, s.length ≤ 
       exact ⟨t.length, eq_seg ht ▸ hC⟩
   refine (measure_mono h1).trans ((measure_union_le _ _).trans (add_le_add ?_ ?_))
   · rw [hG.measure_iUnion]
-    refine iSup_le fun j ↦ (measure_mono fun x hx ↦ ?_).trans ((coins_hits_le (C j)).trans (he j))
+    refine iSup_le fun j ↦ (measure_mono fun x hx ↦ ?_).trans ((bits_hits_le (C j)).trans (he j))
     exact Set.mem_iInter.mp hx j j le_rfl le_rfl
   · refine (measure_iUnion_le _).trans ((tsum_le_tsum fun j ↦ ?_).trans (tsum_pow_add n).le)
     by_cases h : ∃ L, Close C (n + 1 + j) j L ∧ ∀ L' : ℕ, L' < L → ¬ Close C (n + 1 + j) j L'

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.PartitionTight.Uniform
-public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.StringMeasure.Points
 public import TopologyByExample.Forcing.RandomGuess.Recursion
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -236,12 +237,6 @@ theorem image_mem {T : Set Str} (h : Ar (reals V) fun s ↦ s ∈ T) :
   have : Ar (reals V) fun n : ℕ ↦ ∃ s : Str, encode s = n ∧ s ∈ T := by arith hA [h]
   unfold Ar at this
   simpa using this
-
-omit [TransitiveModel V] in
-/-- A set of natural numbers in the model is arithmetical. -/
-theorem ar_mem {S : Set ℕ} (hS : S ∈ reals V) : Ar (reals V) fun n : ℕ ↦ n ∈ S := by
-  unfold Ar
-  simpa using hS
 
 /-- **There is a stage for all data in the model.** -/
 theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, IsStage G U := by

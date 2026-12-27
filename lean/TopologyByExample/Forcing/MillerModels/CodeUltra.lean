@@ -164,7 +164,7 @@ private theorem exists_value_mem (h : IsGround V ι r U) (hc : Catching V W U) (
   obtain ⟨B₀, hB₀, hB₀C⟩ := hT.pseudo hC hCT hCc
   -- from some number on the interpretations have the value `c` on `B₀`
   obtain ⟨S₀, rfl⟩ := exists_natSet (hT.subset hB₀)
-  have hS₀ := ar_mem (hT.mem_model hB₀ : S₀ ∈ reals W)
+  have hS₀ := ar_mem (𝒩 := reals W) (hT.mem_model hB₀)
   obtain ⟨φ, hφ, hφO⟩ := exists_fun hAr (R := fun n k : ℕ ↦ Ok n → ∀ m : ℕ, k ≤ m → m ∈ S₀ →
       val n m = c) (by
       have : Ar (reals W) fun p : ℕ × ℕ ↦ Ok p.1 → ∀ m : ℕ, p.2 ≤ m → m ∈ S₀ →

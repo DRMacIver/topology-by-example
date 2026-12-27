@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+public import TopologyByExample.Forcing.StringMeasure.Guesses
 
 /-!
 # Trees whose exceptions lie in a light set

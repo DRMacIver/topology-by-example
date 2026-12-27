@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.RandomSouslin.Destroy
 import TopologyByExample.Forcing.RandomSouslin.Points
 import Mathlib.Algebra.Order.Field.GeomSum
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Random reals and partitions into closed sets

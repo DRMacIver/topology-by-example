@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Reading of names for random forcing

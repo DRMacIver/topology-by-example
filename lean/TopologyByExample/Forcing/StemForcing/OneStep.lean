@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.MeasuredModel.Ground
 import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.TestSystems.Stages
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # The one-step property of forcings with stems for tests with values
@@ -99,7 +100,7 @@ private theorem exists_first_state {V : Set ZFSet.{u}} [TransitiveModel V]
     obtain rfl := hrn.2 _ _ _ hY (hri i)
     exact h3
   -- the interpreted tests
-  obtain ⟨b, hb, hbA⟩ := MeasuredModel.exists_double_values h.arith hg hI.value
+  obtain ⟨b, hb, hbA⟩ := exists_double_values h.arith hg hI.value
   choose hb hbt using hb
   choose t' ht' using hbt
   obtain ⟨B, hB, hBi⟩ : ∃ B : (ℕ × ℕ) × ℕ → Prop, Ar (reals N) B ∧ ∀ i m k,

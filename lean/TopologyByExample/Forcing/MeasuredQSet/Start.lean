@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.StageArith
 public import TopologyByExample.Forcing.MeasuredQSet.Fuse
-import TopologyByExample.Forcing.RandomGuess.Heavy
-import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+import TopologyByExample.Forcing.StringMeasure.Weight
+import TopologyByExample.Forcing.StringMeasure.Guesses
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List

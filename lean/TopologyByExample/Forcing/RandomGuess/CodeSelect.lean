@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
-public import TopologyByExample.Forcing.RandomGuess.Heavy
+public import TopologyByExample.Forcing.StringMeasure.Weight
 import TopologyByExample.Forcing.RandomGuess.CodeCatch
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Conditions whose names avoid a point

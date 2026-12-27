@@ -19,6 +19,8 @@ import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.TreePoset.Model
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # The ground model for the measured poset
@@ -264,39 +266,6 @@ theorem isIn (h : IsBase V ι r U) (hδ : δ ∈ aleph1In V) : (baseSystem V U �
   simp only [Bad, h1, h2]
 
 end IsBase
-
-/-- Double sequences of codes in a submodel are arithmetical. -/
-theorem exists_double_values (hm : ArithModel V θ N) {A : Set ℕ} {g : ZFSet.{u}} (hg : g ∈ N)
-    (hgf : ZFSet.IsFunc grid (natSet A) g) : ∃ c : ℕ → ℕ → ℕ,
-      (∀ i m : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat (c i m) ∧ c i m ∈ A) ∧
-        Ar (reals N) fun p : (ℕ × ℕ) × ℕ ↦ c p.1.1 p.1.2 = p.2 := by
-  have h𝒩 := hm.arithClosed
-  have hval (i m : ℕ) : ∃ a : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat a ∧ a ∈ A := by
-    have h1 := apply_mem_codomain hgf (ZFSet.pair_mem_prod.mpr
-      ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
-    obtain ⟨a, ha⟩ := mem_omega_iff.mp (natSet_subset _ h1)
-    exact ⟨a, ha, zfNat_mem_natSet.mp (ha ▸ h1)⟩
-  choose c hc hcA using hval
-  refine ⟨c, fun i m ↦ ⟨hc i m, hcA i m⟩, ?_⟩
-  have hgn := isFunction_of_isFunc hgf
-  have hgm (i m b : ℕ) : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) (zfNat b) ∈ g ↔
-      c i m = b := by
-    have hp := pair_apply_mem hgn (a := ZFSet.pair (zfNat i) (zfNat m)) (by
-      rw [dom_eq_of_isFunc hgf]
-      exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
-    rw [hc i m] at hp
-    exact ⟨fun h ↦ zfNat_injective (hgn.2 _ _ _ hp h), fun h ↦ h ▸ hp⟩
-  have hne := hm.nonempty
-  have h1 := ar_of_bdef hm (R := fun i m b _ _ ↦ ∃ v ∈ g, ∃ c ∈ v, ∃ p ∈ c,
-    v = ZFSet.pair p b ∧ p = ZFSet.pair i m) (by bdef hne)
-  refine (h1.comp h𝒩 (f := fun p : (ℕ × ℕ) × ℕ ↦ (p.1.1, p.1.2, p.2, 0, 0))
-    (by arith h𝒩)).of_iff fun p ↦ ?_
-  rw [← hgm]
-  constructor
-  · rintro ⟨_, hv, c, -, _, -, rfl, rfl⟩
-    exact hv
-  · exact fun h ↦ ⟨_, h, {ZFSet.pair (zfNat p.1.1) (zfNat p.1.2)}, by simp [ZFSet.pair], _,
-      by simp, rfl, rfl⟩
 
 private theorem tsum_two_pow : ∑' i : ℕ, (2⁻¹ : ℝ≥0∞) ^ i = 2 := by
   rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]

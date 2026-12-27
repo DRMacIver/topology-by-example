@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Adjoin
 public import TopologyByExample.Forcing.StemForcing.Values
-import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+import TopologyByExample.Forcing.StringMeasure.Guesses
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Catching sequences which are defined from a random point

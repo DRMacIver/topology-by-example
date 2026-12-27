@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.RealChoice
 public import TopologyByExample.Forcing.RandomGuess.Walk
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Sequences of stronger conditions in a submodel

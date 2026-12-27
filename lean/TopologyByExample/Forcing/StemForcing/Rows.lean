@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Reading
 public import TopologyByExample.Forcing.StemForcing.Tab
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Densities of states

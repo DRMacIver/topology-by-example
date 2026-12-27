@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.RandomGuess.Stage
+public import TopologyByExample.Forcing.MeasuredQSet.Tests
 import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.RandomGuess.RealChoice
-public import TopologyByExample.Forcing.MeasuredQSet.Tests
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # One stage in the construction of a random real, a slalom and a function

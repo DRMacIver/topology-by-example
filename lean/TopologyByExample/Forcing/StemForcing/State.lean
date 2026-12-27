@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+public import TopologyByExample.Forcing.StringMeasure.Guesses
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Canonical continuations of finite sequences of values

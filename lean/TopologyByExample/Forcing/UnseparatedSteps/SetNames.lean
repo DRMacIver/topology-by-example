@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Names of sets which meet all rows of a relation

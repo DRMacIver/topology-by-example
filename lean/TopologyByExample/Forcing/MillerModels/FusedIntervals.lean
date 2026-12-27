@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.SeqPlan
 public import TopologyByExample.Forcing.RandomGuess.RealChoice
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Fusions whose levels lie in alternate intervals

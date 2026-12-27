@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.TrivialMiller.Counting
 import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.RandomGuess.Bits
 import TopologyByExample.Forcing.TrivialGluing.Embedding
 import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import TopologyByExample.Forcing.RandomSouslin.Compare
@@ -40,6 +39,22 @@ open MeasureTheory PartitionTight FairBits TrivialGluing TransitiveModel RandomC
 
 /-- The strings which correspond to the members of `T`. -/
 @[expose] def strs (T : ZFSet.{u}) : Set Str := {s | toSet s ∈ T}
+
+/-- The coin tosses indexed by the natural numbers are independent fair bits. -/
+private theorem map_coinMeasure : coinMeasure.{u}.map (fun x i ↦ x (zfNat i)) = bits := by
+  classical
+  have hm : Measurable fun (x : ZFSet.{u} → Bool) (i : ℕ) ↦ x (zfNat i) :=
+    measurable_pi_iff.mpr fun i ↦ measurable_pi_apply _
+  refine Measure.eq_infinitePi _ fun s t ht ↦ ?_
+  rw [Measure.map_apply hm (.pi s.countable_toSet fun i _ ↦ ht i)]
+  have h : (fun (x : ZFSet.{u} → Bool) (i : ℕ) ↦ x (zfNat i)) ⁻¹' Set.pi s t =
+      Set.pi (s.image zfNat : Finset ZFSet.{u}) fun z ↦ t (Function.invFun zfNat z) := by
+    ext x
+    simp [Set.mem_pi, Function.leftInverse_invFun zfNat_injective _]
+  rw [h, coinMeasure, Measure.infinitePi_pi _ fun _ _ ↦ (Set.toFinite _).measurableSet,
+    Finset.prod_image fun i _ j _ h ↦ zfNat_injective h]
+  simp only [Function.leftInverse_invFun zfNat_injective _]
+  rfl
 
 private theorem bit_eq (b : Bool) : PartitionTight.bit.{u} b = RandomColumns.bit b := by
   cases b <;> simp [PartitionTight.bit, RandomColumns.bit, zfNat]
