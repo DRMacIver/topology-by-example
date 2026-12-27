@@ -1,7 +1,7 @@
 # Additive Bernstein groups
 
 Conjecture 4.2 of Agostini, Medini and Zdomskyy,
-arXiv:2501.09455v1, asks whether every crowded Baire CDH
+arXiv:2501.09455v1, states that every crowded Baire CDH
 topological group in the separable metrizable setting contains
 a copy of Cantor space. The construction on the line gives a
 counterexample under CH. The homeomorphisms matching the dense

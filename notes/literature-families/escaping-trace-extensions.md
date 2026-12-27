@@ -1,8 +1,10 @@
 # Escaping ultrafilters in trace extensions
 
-The starting point is the integer trace construction in the preprint
-by Bardyla, Nyikos and Zdomskyy, arXiv:2404.09004v2, pp. 9–10.
-Here the original space controls the integer traces through ultrafilters.
+The starting point is the extension built from sequences of clopen sets
+in the preprint by Bardyla, Nyikos and Zdomskyy, arXiv:2404.09004v2,
+pp. 9–10 (Proposition 4.10 is credited there to Bell). Here it is combined
+with the integer traces of van Douwen and Przymusiński, and the original
+space controls the traces through ultrafilters.
 Use isolated integers, and attach a limit for each trace whose ultrafilter
 does not converge in the original space. In addition to the small
 examples this yields a general test for developments via covers avoiding
