@@ -10,7 +10,9 @@ side: consistent
 forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
 points: 30
 notes: >-
-  The positive consistency direction of Reed's question. In the
+  The positive consistency direction of Reed's question. The result is due to
+  Balogh, Davis, Just, Shelah and Szeptycki, Strongly almost disjoint sets and
+  weakly uniform bases, Theorem 7 and Corollary 10. In the
   constructible universe, a pairwise almost disjoint family can be made
   point-finite by deleting countably many entries from each member.
   The isolated stars of a weakly uniform base satisfy this hypothesis.

@@ -87098,8 +87098,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 6.1, p. 174",
-      "axioms_or_forcing_note": "Davis, Reed, and Wage (1976) proved yes for density <= aleph_1 and gave a counterexample under MA + aleph_2 < c; consistency of yes is open.",
-      "status_notes": "Positive consistency formalised using constructibility. The argument proves the conclusion for first-countable T₁ spaces, and more generally when every nonisolated point accumulates a countable set of other points. See Z. T. Balogh, S. W. Davis, W. Just, S. Shelah and P. J. Szeptycki, Strongly almost disjoint sets and weakly uniform bases, arXiv:math/9803167, Corollary 5 and Theorem 7. The opposing consistency result under MA and continuum greater than ℵ₂ remains to be formalised.",
+      "axioms_or_forcing_note": "Constructibility gives the positive answer. Davis, Reed and Wage (1976) proved it in ZFC for density at most ℵ₁ and gave a counterexample under MA with continuum greater than ℵ₂.",
+      "status_notes": "Positive consistency formalised using constructibility. The argument proves the conclusion for first-countable T₁ spaces, and more generally when every nonisolated point accumulates a countable set of other points. See Z. T. Balogh, S. W. Davis, W. Just, S. Shelah and P. J. Szeptycki, Strongly almost disjoint sets and weakly uniform bases, arXiv:math/9803167, Corollaries 5 and 10 and Theorem 7. The opposing consistency result under MA and continuum greater than ℵ₂ remains to be formalised.",
       "rank": 2964,
       "id": "TBE-OP-2964"
     },
@@ -108420,7 +108420,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Peregudov), Problem 2, p. 160",
       "axioms_or_forcing_note": "Existence under diamond on ω₁ and nonexistence under MA(ℵ₁)",
-      "status_notes": "Independent. Functional diamond on ω₁ gives a regular T₁ nonseparable space with a clopen weakly uniform base. Guessing finite neighbourhood witnesses makes every subspace Lindelöf. Under MA(ℵ₁) the punctured stars give a point-countable base, and Szentmiklóssy's theorem gives separability.",
+      "status_notes": "Independent. Functional diamond on ω₁ gives a regular T₁ nonseparable space with a clopen weakly uniform base. Guessing finite neighbourhood witnesses makes every subspace Lindelöf. Under MA(ℵ₁) the punctured stars give a point-countable base, and Szentmiklóssy's theorem gives separability. The negative direction under MA and the failure of CH is credited to Peregudov, Topology Proc. 24 (1999), 407–419, in the source.",
       "rank": 3725,
       "id": "TBE-OP-3725"
     },
