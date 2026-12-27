@@ -280,7 +280,7 @@ is proved **true (`T`)**, proved **false (`F`)**, or **currently open in our Lea
 
 ### Complete ZFC Independence Table (12 / 12 Axioms)
 
-Every row below corresponds to a Lean theorem `<axiom>_independent_of_zfc : ¬ Provable zfcTheory φ ∧ ¬ Provable zfcTheory (.not φ)` in [`AxiomConsistency.lean`](../../lean/TopologyByExample/Forcing/AxiomConsistency.lean):
+Every row below corresponds to a Lean theorem `<axiom>_independent_of_zfc : ¬ Provable zfcTheory φ ∧ ¬ Provable zfcTheory (.not φ)` in [`Certificates/`](../../lean/TopologyByExample/Forcing/Certificates/Axioms.lean):
 
 | # | Axiom $\varphi$ | Witness for $\mathrm{ZFC} \nvdash \neg\varphi$ | Witness for $\mathrm{ZFC} \nvdash \varphi$ | Lean Independence Theorem |
 |---|---|---|---|---|
@@ -303,10 +303,10 @@ Every row below corresponds to a Lean theorem `<axiom>_independent_of_zfc : ¬ P
 
 Before the four flagship models, the library also includes two standalone warm-up forcings that test
 and exercise the core engine:
-- **Basic Cohen forcing** ([`cohenPoset`](../../lean/TopologyByExample/Forcing/Layer017.lean)):
+- **Basic Cohen forcing** ([`cohenPoset`](../../lean/TopologyByExample/Forcing/Cohen/Poset.lean)):
   $\mathrm{Add}(\omega, \omega_2)$ over an arbitrary `CTM`, giving Cohen's original proof of
   $\mathrm{ZFC} \nvdash \mathrm{CH}$.
-- **Collapse of the continuum** ([`collapsePoset`](../../lean/TopologyByExample/Forcing/Layer017.lean)):
+- **Collapse of the continuum** ([`collapsePoset`](../../lean/TopologyByExample/Forcing/Collapse/CH.lean)):
   the $\sigma$-closed poset of countable partial functions from $\omega_1^M$ to
   $\mathcal P^M(\omega)$. It adds no reals and forces $\mathrm{CH}$.
 
@@ -320,7 +320,7 @@ We now walk through the four flagship models in detail.
 hierarchy $L_\alpha$ inside $M$ by transfinite recursion: $L_0 = \emptyset$, $L_{\alpha+1} =
 \operatorname{Def}(L_\alpha)$ (all first-order definable subsets of $L_\alpha$ with parameters), and
 $L_\lambda = \bigcup_{\alpha < \lambda} L_\alpha$ at limits
-([`Layer007.lean`](../../lean/TopologyByExample/Forcing/Layer007.lean)). The
+([`Constructible/CountableModel.lean`](../../lean/TopologyByExample/Forcing/Constructible/CountableModel.lean)). The
 class $L^M = \bigcup_{\alpha \in \mathrm{Ord}^M} L_\alpha$ is itself a countable transitive model of
 $\mathrm{ZFC} + V = L$ (`exists_ctm_axL`).
 
@@ -330,7 +330,7 @@ if $X \prec L_\beta$ is an elementary submodel of a limit level $L_\beta$, then 
 collapse of $X$ is literally $L_\gamma$ for some ordinal $\gamma \le \beta$.
 
 **Why each axiom holds or fails in $L$**
-([`Constructible/Axioms.lean`](../../lean/TopologyByExample/Forcing/Constructible/Axioms.lean),
+([`Constructible/Consequences.lean`](../../lean/TopologyByExample/Forcing/Constructible/Consequences.lean),
 [`exists_ctm_model1_L_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\mathrm{GCH}$ (hence $\mathrm{CH}$ is T, and $\mathfrak{c} = \aleph_2$, $\aleph_2 < \mathfrak{c}$,
@@ -357,12 +357,12 @@ collapse of $X$ is literally $L_\gamma$ for some ordinal $\gamma \le \beta$.
   2^{<\omega_1}$ level by level, using $D_\alpha$ at each limit level $\alpha$ to seal every
   maximal antichain of $T \upharpoonright \alpha$ so that it remains maximal in all of $T$
   (`diamondIn_implies_existsBinarySouslinTreeIn` in
-  [`Layer012.lean`](../../lean/TopologyByExample/Forcing/Layer012.lean)).
+  [`Combinatorics/SouslinTree/Diamond.lean`](../../lean/TopologyByExample/Forcing/Combinatorics/SouslinTree/Diamond.lean)).
 - **$\clubsuit^*$ (T):**
   From $\diamondsuit^*$, we code countable families of countable subsets of $\alpha$ into a single
   ladder $L_\alpha$ cofinal in $\alpha$ so that any uncountable $A \subseteq \omega_1$ is caught
   cofinally on a club (`diamondStarIn_implies_clubGuessingStarIn` in
-  [`Layer010.lean`](../../lean/TopologyByExample/Forcing/Layer010.lean)).
+  [`Combinatorics/ClubGuessing.lean`](../../lean/TopologyByExample/Forcing/Combinatorics/ClubGuessing.lean)).
 
 ---
 
@@ -375,7 +375,7 @@ ordered by reverse inclusion ($q \le p \iff p \subseteq q$). A generic filter $G
 $\omega_2^{M_0}$ mutually generic Cohen reals $c_\alpha : \omega \to 2$ ($\alpha < \omega_2^{M_0}$).
 
 **Why $\mathbb{P}$ preserves cardinals.** By the **$\Delta$-system lemma**
-([`delta_system_lemma`](../../lean/TopologyByExample/Forcing/Layer008.lean)), any
+([`delta_system_lemma`](../../lean/TopologyByExample/Forcing/Combinatorics/DeltaSystem.lean)), any
 uncountable family of finite partial functions can be thinned to an uncountable subfamily whose
 domains form a $\Delta$-system with a finite root $r$; since there are only finitely many functions
 $r \to 2$, infinitely many conditions agree on $r$ and are pairwise compatible. Thus $\mathbb{P}$
@@ -385,7 +385,7 @@ subset of $\mathbb{P}$ contains an uncountable *centered* (pairwise compatible) 
 forcing preserves all cardinals and cofinalities (`ccc_preserves_cardinals`).
 
 **Why each axiom holds or fails in $L[\mathrm{Add}(\omega, \omega_2)]$**
-([`Layer018.lean`](../../lean/TopologyByExample/Forcing/Layer018.lean),
+([`Cohen/AlephTwo.lean`](../../lean/TopologyByExample/Forcing/Cohen/AlephTwo.lean),
 [`exists_ctm_model2_cohen_aleph2_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\mathfrak{c} = \aleph_2$ (T), $\mathrm{CH}$ (F), $\aleph_2 < \mathfrak{c}$ (F),
@@ -446,7 +446,7 @@ actually forces $\mathfrak{c} \ge \aleph_{\omega+1}$, and nice-name counting cap
 $\mathfrak{c}$ and $2^{\aleph_1}$ at $\aleph_{\omega+1}$!
 
 **Why each axiom holds or fails in $L[\mathrm{Add}(\omega, \aleph_\omega)]$**
-([`Layer018.lean`](../../lean/TopologyByExample/Forcing/Layer018.lean),
+([`Cohen/AlephOmega.lean`](../../lean/TopologyByExample/Forcing/Cohen/AlephOmega.lean),
 [`exists_ctm_model3_cohen_alephOmega_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\aleph_\omega \le \mathfrak{c}$ (T), $\aleph_2 < \mathfrak{c}$ (T),
@@ -618,14 +618,14 @@ models to formalize:
 
 | Topic | Lean Module | Key Theorems |
 |---|---|---|
-| Core forcing engine & CTMs | `Forcing/Layer{001,004,008,009,011,013,014}.lean` | `exists_ctm`, `exists_generic`, `truth_lemma`, `CTM.extend` |
-| Soundness & ZFC deduction | [`Forcing/Soundness.lean`](../../lean/TopologyByExample/Forcing/Soundness.lean) | `Provable.satisfies_of_sentences`, `ch_independent_of_zfc` |
-| Internal ZFC combinatorics | `Forcing/Layer{006,008,009,010,012}.lean` | `delta_system_lemma`, `diamondIn_implies_existsBinarySouslinTreeIn`, `diamondStarIn_implies_clubGuessingStarIn` |
-| Model 1 ($L$) | `Forcing/Layer007.lean`, `Forcing/Constructible/{Condensation,Axioms}.lean` | `exists_ctm_constructible`, `gchIn_of_satisfies_axL`, `diamondStarIn_of_satisfies_axL` |
-| Models 2 & 3 (Cohen) | [`Forcing/Layer018.lean`](../../lean/TopologyByExample/Forcing/Layer018.lean) | `cohenPoset_aleph2_cardinal_axioms`, `cohenPoset_alephOmega_axioms`, `cohenPoset_preserves_omega1_tower` |
+| Core forcing engine & CTMs | `Forcing/{Model,Poset,Names,Forces,Extension,Preservation}/` | `exists_ctm`, `exists_generic`, `truth_lemma`, `CTM.extend` |
+| Soundness & ZFC deduction | [`Forcing/Logic/Provable.lean`](../../lean/TopologyByExample/Forcing/Logic/Provable.lean), [`Forcing/Certificates/CH.lean`](../../lean/TopologyByExample/Forcing/Certificates/CH.lean) | `Provable.satisfies_of_sentences`, `ch_independent_of_zfc` |
+| Internal ZFC combinatorics | `Forcing/{Cardinals,Combinatorics}/` | `delta_system_lemma`, `diamondIn_implies_existsBinarySouslinTreeIn`, `diamondStarIn_implies_clubGuessingStarIn` |
+| Model 1 ($L$) | `Forcing/Constructible/{CountableModel,Condensation,GCH,DiamondStar,Consequences}.lean` | `exists_ctm_constructible`, `gchIn_of_satisfies_axL`, `diamondStarIn_of_satisfies_axL` |
+| Models 2 & 3 (Cohen) | `Forcing/Cohen/{AlephTwo,AlephOmega,Tower}.lean` | `cohenPoset_aleph2_cardinal_axioms`, `cohenPoset_alephOmega_axioms`, `cohenPoset_preserves_omega1_tower` |
 | Model 4 ($\mathrm{MA}(\aleph_1)$) | [`Forcing/Iteration/FiniteSupport.lean`](../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport.lean), [`Forcing/Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean) | `fsIter_hasCCC`, `fsIter_satisfies_MA_aleph1`, `martinAxiomAleph1In_implies_not_{boundingNumberEqAleph1In,towerNumberEqAleph1In,existsBinarySouslinTreeIn}` |
 | Full model profiles & extended theorems | [`Forcing/Examples/ModelProfiles.lean`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) | `konig_not_hasInjectionIn_powersetIn_omega_alephOmegaIn`, `ccc_aleph2_poset_cardinal_bounds`, `cohenPoset_preserves_{binarySouslinTree,boundingNumberEqAleph1}`, `towerNumberEqContinuumIn_of_not_aleph1_and_le_aleph2`, `martinAxiomAleph1In_implies_not_clubGuessingStarIn`, `exists_ctm_model{1_L,2_cohen_aleph2,3_cohen_alephOmega,4_ma_aleph1}_profile` |
-| 12 / 12 syntactic independence | [`Forcing/AxiomConsistency.lean`](../../lean/TopologyByExample/Forcing/AxiomConsistency.lean) | All 12 `<axiom>_independent_of_zfc` theorems (24 unprovability theorems) |
+| 12 / 12 syntactic independence | [`Forcing/Certificates/Axioms.lean`](../../lean/TopologyByExample/Forcing/Certificates/Axioms.lean) | All 12 `<axiom>_independent_of_zfc` theorems (24 unprovability theorems) |
 | Faithfulness to the Lean propositions | `Forcing/Bridge/{Universe,Order,Tree,Poset,Basic}.lean`, `Axioms/MartinsAxiomSmallPosets.lean`, `Axioms/Independence/{CH,Club,Diamond,ClubGuessingStar,BinarySouslinTree,MartinAxiomAleph1,Joint}.lean` | `chIn_univ_iff`, `diamondIn_univ_iff`, `clubGuessingStarIn_univ_iff`, `existsBinarySouslinTreeIn_univ_iff`, `martinAxiomAleph1In_univ_iff`, `martinsAxiomKappa_iff_small_orderBot`, `chIndependentOfZFC`, `diamondIndependentOfZFC`, `clubGuessingStarIndependentOfZFC`, `binarySouslinTreeIndependentOfZFC`, `martinAxiomAleph1IndependentOfZFC` |
 | Splits by ◊ and $\mathrm{MA}(\aleph_1)$ (not independence proofs) | `Axioms/PseudoIntersectionAlephOne.lean`, `Theorems/{WeissCountablyCompact,CompactPerfectlyNormalSeparable}.lean`, `OpenProblems/Conditional/{UnderDiamond,UnderMartinsAxiom,Splits}.lean` | `aleph_one_lt_pseudoIntersectionNumber_of_maAlephOne`, `compactSpace_of_countablyCompact_regular_perfect`, `hereditarilySeparableSpace_of_compact_perfectlyNormal_of_maAlephOne`, `frontier{08,…,14,18,…,21,23}Split` |
 

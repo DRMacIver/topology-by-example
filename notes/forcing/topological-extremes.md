@@ -711,7 +711,7 @@ and C. E was checked above.
 
 For T in both Miller and Laver use $2^{\aleph_1}=\mathfrak c=\aleph_2$.
 Over GCH, all stages have the $\aleph_2$ chain condition
-([Miller](../../lean/TopologyByExample/Forcing/Miller/ChainCondition.lean),
+([Miller](../../lean/TopologyByExample/Forcing/ProperIteration/Iterands.lean),
 [Laver](../../lean/TopologyByExample/Forcing/Examples/LaverModel.lean)).
 Inductively each stage has a dense presentation of size at most $\aleph_2$.
 Names for trees on a countable set need at most $\aleph_1$ conditions each,

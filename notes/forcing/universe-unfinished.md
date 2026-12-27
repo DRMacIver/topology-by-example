@@ -155,7 +155,7 @@ finished. The files are in the history of the repository, at commit `b44d3cecc`,
    $Z\cap F(B_\xi)=^*F(X_\xi\cap B_\xi)$ for all $\xi$. The functions
    $\{(n,2n+\chi_{F(X_\xi\cap B_\xi)}(n)):n\in F(B_\xi)\}$ form a tower which is unfilled in $W[H]$, so also in the
    last model, but the image of the generic set under $F$ would fill it.
-3. The [diamond principle](../../lean/TopologyByExample/Forcing/Constructible/DiamondStat.lean) for stationary
+3. The [diamond principle](../../lean/TopologyByExample/Forcing/Constructible/DiamondStat/Model.lean) for stationary
    systems in the model with $\aleph_1$ Cohen reals added, which the row with a Souslin tree needs.
 
 A stage which uses the poset of the tower $(B_\xi,X_\xi\cap B_\xi)$ adds a filler for a tower which had none. The

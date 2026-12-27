@@ -303,7 +303,7 @@ Variant used for 2B, Q rows: it suffices that the capture holds at infinitely ma
 **Remark.** (a) and (b) give a third proof that CH refutes OCA(aleph1). The rules: **MF => ~O1**, **BN => MF**, and MF is kept by the forcings listed in (c) and (d).
 
 ### 2.10 Other implications
-- diamond => CH: LEAN (`ch_of_diamond`, `Axioms/SetTheoryFoundation.lean`). diamond => Souslin tree: LEAN (`diamondIn_implies_existsBinarySouslinTreeIn`, `Forcing/Layer012.lean`).
+- diamond => CH: LEAN (`ch_of_diamond`, `Axioms/SetTheoryFoundation.lean`). diamond => Souslin tree: LEAN (`diamondIn_implies_existsBinarySouslinTreeIn`, `Forcing/Combinatorics/SouslinTree/Diamond.lean`).
 - PFA => OCA and not NSV: LEAN (`oca_of_pfa`, `not_existsNSVTower_of_pfa`, `Axioms/PFAConsequences.lean`). PFA => MA(aleph1): LEAN (`martinsAxiomKappa_alephOne_of_pfa`). PFA => c = aleph2: PUBLISHED (not read).
 - **OCA => b = aleph2**: Todorcevic, quoted in Moore's 2021 paper on OCA, PUBLISHED (read there; original not read). Moore treats OCA => c = aleph2 as open, and proves it from OCA together with OCA[ARS]. For sets of size aleph1 there is no such bound: Neeman ("OCA for spaces smaller than the continuum", introduction read) reports an unpublished result of Farah that OCA(aleph1) with MA(aleph1) is consistent with a large c.
 - **CH => ~OCA(aleph1).** Three proofs, each PROVED HERE, CHECKED: (i) under CH, OCA(aleph1) is OCA for all subsets of Baire space (`ocaBaire_iff_oca`), OCA gives Tr (LEAN, `trivial_autohomeo_of_oca`) and CH refutes Tr (LEAN); (ii) 2.8; (iii) 2.9 (a), (b).

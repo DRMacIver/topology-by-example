@@ -139,7 +139,7 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 * If the guess at delta is right and the coin is right, `Good` holds: this is file 4, from Good+(M[G_nu],x). The requirements of the earlier steps are given by members of M and labels, since the guessed data at xi < delta are in M and the countably many proposals of step xi belong to M[G_nu].
 
 **What this needs in Lean:** the sequences (c), (b), (e) in V (two uses of choice, 150 lines); M with its numbering (LEAN, `exists_filtration`); Claim A (300 lines, with `ccc` maximal antichains as in `IsGenExt.table`); the formula (in file 11).
-`CoinGuess` itself is not used. `diamondIn_of_satisfies_axL` and `exists_ctm_diamond` (Forcing/Constructible/Axioms, NAMES) give the diamond.
+`CoinGuess` itself is not used. `diamondIn_of_satisfies_axL` and `exists_ctm_diamond` (`Forcing/Constructible/`) give the diamond.
 
 ## 8. Finite patterns instead of traces: second reading (reader of section 7, for the author of `Internal`)
 

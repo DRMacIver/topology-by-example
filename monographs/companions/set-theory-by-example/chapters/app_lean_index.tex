@@ -41,28 +41,28 @@ Properness game, combinatorial $\PFA \Rightarrow \MA(\aleph_1)$, and $\ZFC$ topo
 \multicolumn{3}{@{}l}{\textbf{Part 2: Countable Transitive Model ($M[G]$) Forcing Library (Chapters~\ref{ch:overview}--\ref{ch:independence})}} \\
 \midrule
 Core syntax, semantics, absoluteness, and CTM existence
-  & \texttt{Forcing/\{Syntax, Semantics, Absoluteness, Mostowski\}.lean}
+  & \texttt{Forcing/\{Logic, Model, Satisfaction\}/}
   & \texttt{ZFFormula}, \texttt{Realize}, \texttt{TransitiveModel}, \texttt{CTM}, \texttt{exists\_ctm} \\
 Generic filters, names, forcing relation, and $M[G] \models \ZFC$
-  & \texttt{Forcing/\{Generic, Names, Relation, Theorem, ExtensionZFC, Preservation, Embeddings\}.lean}
+  & \texttt{Forcing/\{Poset, Names, Forces, Extension, Preservation\}/}
   & \texttt{exists\_generic}, \texttt{truth\_lemma}, \texttt{CTM.extend}, \texttt{ccc\_preserves\_cardinals} \\
 First-order Hilbert calculus and Soundness
-  & \texttt{Forcing/Soundness.lean}
+  & \texttt{Forcing/Logic/Provable.lean}, \texttt{Forcing/Certificates/CH.lean}
   & \texttt{Provable}, \texttt{zfcTheory}, \texttt{Provable.satisfies\_of\_sentences}, \texttt{ch\_independent\_of\_zfc} \\
 Internal $\ZFC$ combinatorics
-  & \texttt{Forcing/Internal/\{Basic, Ordinals, Cardinals, Poset, DeltaSystem, Axioms, Combinatorics, SouslinTree\}.lean}
+  & \texttt{Forcing/\{Cardinals, Combinatorics\}/}
   & \texttt{delta\_system\_lemma}, \texttt{diamondIn\_implies\_existsBinarySouslinTreeIn}, \texttt{diamondStarIn\_implies\_clubGuessingStarIn} \\
 Internal $H(\theta)$, regular cardinals, and Downward L\"owenheim--Skolem
-  & \texttt{Forcing/Internal/\allowbreak HTheta.lean}
+  & \texttt{Forcing/Submodels/\{HTheta, Elementary\}.lean}
   & \texttt{cardIn}, \texttt{IsRegularCardinalIn}, \texttt{heredCardLtIn}, \texttt{mem\_heredCardLtIn}, \texttt{IsElemSubmodel}, \texttt{exists\_countable\_elemSubmodel}, \texttt{elemSubmodel\_mem\_of\_unique\_def}, \texttt{elemSubmodel\_sep\_mem} \\
 Model~1: Constructible universe $L$ and $\DiamStat$
-  & \texttt{Forcing/Constructible/\{Basic, Condensation, Axioms, DiamondStat\}.lean}
+  & \texttt{Forcing/Constructible/}
   & \texttt{exists\_ctm\_axL}, \texttt{exists\_ctm\_constructible}, \texttt{gchIn\_of\_satisfies\_axL}, \texttt{diamondStarIn\_of\_satisfies\_axL}, \texttt{IsStationarySystemIn}, \texttt{DiamondStatInAt}, \texttt{DiamondStatIn}, \texttt{diamondStatSentence}, \texttt{isSentence\_diamondStatSentence}, \texttt{satisfies\_diamondStatSentence\_iff}, \texttt{diamondStatIn\_of\_satisfies\_axL}, \texttt{satisfies\_diamondStatSentence\_of\_satisfies\_axL}, \texttt{exists\_ctm\_diamondStat} \\
 Warm-up forcings (Cohen $\neg\CH$ and $\sigma$-closed $\CH$ collapse)
-  & \texttt{Forcing/Examples/\{Cohen, Collapse\}.lean}
+  & \texttt{Forcing/Cohen/NotCH.lean}, \texttt{Forcing/Collapse/CH.lean}
   & \texttt{cohenPoset\_not\_CH}, \texttt{exists\_ctm\_not\_CH}, \texttt{collapsePoset\_isSigmaClosed}, \texttt{collapsePoset\_CH}, \texttt{exists\_ctm\_CH} \\
 Models~2 \& 3: Cohen cardinal arithmetic and tower preservation
-  & \texttt{Forcing/\allowbreak Examples/\allowbreak CohenCardinals.lean}
+  & \texttt{Forcing/Cohen/\{AlephTwo, AlephOmega, Tower\}.lean}
   & \texttt{cohenPoset\_aleph2\_cardinal\_axioms}, \texttt{cohenPoset\_alephOmega\_axioms}, \texttt{cohenPoset\_preserves\_omega1\_tower} \\
 Model~4: Solovay--Tennenbaum iteration and $\MA(\aleph_1)$
   & \texttt{Forcing/\allowbreak Iteration/\allowbreak FiniteSupport.lean}, \texttt{Forcing/\allowbreak Examples/\allowbreak MartinAxiom.lean}
@@ -71,7 +71,7 @@ K\"onig's theorem, CCC bounds, Cohen preservation, $\MA(\aleph_1) \Rightarrow \n
   & \texttt{Forcing/Examples/ModelProfiles.lean}
   & \texttt{konig\_not\_hasInjectionIn\_powersetIn\_omega\_alephOmegaIn}, \texttt{ccc\_aleph2\_poset\_cardinal\_bounds}, \texttt{cohenPoset\_preserves\_\{binarySouslinTree, boundingNumberEqAleph1\}}, \texttt{towerNumberEqContinuumIn\_of\_not\_aleph1\_and\_le\_aleph2}, \texttt{martinAxiomAleph1In\_implies\_not\_clubGuessingStarIn}, \texttt{exists\_ctm\_model\{1\_L, 2\_cohen\_aleph2, 3\_cohen\_alephOmega, 4\_ma\_aleph1\}\_profile} \\
 First 12 axiom sentences and 24 unprovability theorems
-  & \texttt{Forcing/AxiomConsistency.lean} (importing \texttt{ch\_independent\_of\_zfc} from \texttt{Forcing/Soundness.lean})
+  & \texttt{Forcing/Certificates/\{CH, Axioms\}.lean}
   & \texttt{ch\_independent\_of\_zfc} through \texttt{clubGuessingStar\_independent\_of\_zfc} (12 axioms) \\
 Four additional axioms ($\mathfrak{s}=\aleph_1$, $\mathfrak{p}=\cont$, $\MA(\sigma\text{-centred})$, $\MA(\aleph_1)$), countably closed forcing $\Add(\omega_1, \kappa)$, and Models~5a \& 5b
   & \texttt{Forcing/Examples/\allowbreak CountablyClosedAndCardinals.lean}
