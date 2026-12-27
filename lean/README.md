@@ -65,6 +65,32 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Quadratic dynamics and plane continua
+
+* [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
+  parameter space, its boundary, interior and exterior. The
+  [local connectivity proof](TopologyByExample/Spaces/Mandelbrot/LocalConnectivity.lean)
+  ends with a statement in terms of the bounded critical orbit alone.
+  [Proof guide, source revisions and checks](ComplexDynamics/README.md) relates
+  the imported estimates to the audit of Jaswal's papers.
+* In `Spaces/Mandelbrot/`, `Hyperbolicity` identifies the interior with the
+  attracting locus and proves density of hyperbolicity. `JordanRegions`,
+  `Retractions`, `Access`, `RealCantor` and `BoundaryGroups` apply the
+  local connectivity theorem. `RegionGroups` computes homotopy and
+  homology invariants of the two open parts of the parameter plane.
+* The two Julia set entries are [QuadraticJuliaSets](TopologyByExample/Spaces/QuadraticJuliaSets.lean)
+  and [FilledQuadraticJuliaSets](TopologyByExample/Spaces/FilledQuadraticJuliaSets.lean).
+  Their [theory](TopologyByExample/Theorems/ComplexDynamics/) includes the
+  shift conjugacy for escaping parameters, local connectivity for finite
+  critical orbits, the quarter-disc theorem and the partition by the number
+  of bounded complementary domains.
+* [PlaneTopology](TopologyByExample/Theorems/PlaneTopology/) develops
+  conformal boundary extension, Torhorst's theorem, monotone retractions
+  and the relation between external accesses and components after deletion.
+  `Theorems.CurveGroups` detects semilocal simple connectivity by
+  countability of rational first homology and applies to the Hawaiian
+  earring as well as the parameter and dynamical planes.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
