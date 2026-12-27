@@ -35,24 +35,6 @@ open TransitiveModel PPointLimit PartitionTight
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V} {T : TestSystem.{u}}
   {θ N R A W ρ D D' E F H X Z k p q r s u v w x y z a b : ZFSet.{u}}
 
-/-- Below `u` no value of the table at a place in `Z` is bad. -/
-def FreeOn (P : ForcingPoset V) (bad E Z u : ZFSet.{u}) : Prop :=
-  ∀ w, P.Le w u → ∀ z ∈ Z, ∀ a, ZFSet.pair w (ZFSet.pair z a) ∈ E → a ∉ bad
-
-/-- Freeness passes to stronger conditions. -/
-theorem FreeOn.mono {bad : ZFSet.{u}} (h : FreeOn P bad E Z u) (hv : P.Le v u) :
-    FreeOn P bad E Z v := fun w hw ↦ h w (hw.trans hv)
-
-/-- Below `q` the names of double sequences in `N` avoid the bad tests, and the names of sequences
-are caught. -/
-structure GoodAt (T : TestSystem.{u}) (R : ZFSet.{u}) (P : ForcingPoset V) (N q : ZFSet.{u}) :
-    Prop where
-  avoid : ∀ ρ ∈ R, ∀ H ∈ N, Table P grid T.A (wide T.A ρ) H → ∀ u, P.Le u q → ∃ u', P.Le u' u ∧
-    ∃ k : ℕ, ∀ i ≥ k, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ a,
-      ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a) ∈ H → a ∉ T.bad
-  catch_ : ∀ t ∈ N, Table P ZFSet.omega T.B T.U t → ∀ u, P.Le u q → ∀ k : ℕ, ∃ u', P.Le u' u ∧
-    ∃ n ≥ k, ∃ b ∈ T.hit, ZFSet.pair u' (ZFSet.pair (zfNat n) b) ∈ t
-
 /-- The set `Z` consists of the places in the first `c` rows from given thresholds on. -/
 structure Demand (c Z : ZFSet.{u}) : Prop where
   sub : Z ⊆ grid
@@ -650,6 +632,15 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
 
 end Relative
 
+/-- Below `u` no value of the table at a place in `Z` belongs to `bad`. -/
+abbrev FreeOn (P : ForcingPoset V) (bad E Z u : ZFSet.{u}) : Prop :=
+  Relative.FreeOn P (fun _ a ↦ a ∈ bad) E Z u
+
+/-- Below `q` the names of double sequences in `N` avoid the bad tests of the system, and the names
+of sequences are caught. -/
+abbrev GoodAt (T : TestSystem.{u}) (R : ZFSet.{u}) (P : ForcingPoset V) (N q : ZFSet.{u}) : Prop :=
+  Relative.GoodAt T (fun _ a ↦ a ∈ T.bad) R P N q
+
 /-- **Selection in the submodel**, for a set of bad tests in the model. -/
 theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
     (h : Proj P Q k) (hT : T.Mem N) (hRN : R ∈ N) (hq : IsNGenericIn V P N q)
@@ -666,7 +657,7 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
       Safe T.bad D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
   obtain ⟨a', h1, p', h2, W', h3, D', h4, E', h5, Z', h6, h7, h8, h9, h10, h11, h12, h13, h14, h15,
     h16, h17, h18⟩ := Relative.select (B := fun _ a ↦ a ∈ T.bad) hm hPN hQN hk h hT hRN hq
-      ⟨hG.avoid, hG.catch_⟩ hW hWN hD hDN hE hEN hZN hZ hp hpN hsN hr haq has hfree hx j
+      hG hW hWN hD hDN hE hEN hZN hZ hp hpN hsN hr haq has hfree hx j
   refine ⟨a', h1, p', h2, W', h3, D', h4, E', h5, Z', h6, h7, h8, h9, h10, h11, h12, h13, h14, h15,
     h16, fun e he m hm' hz ↦ ?_, h18⟩
   -- The value is read at the condition `a'`, where the demands are met.

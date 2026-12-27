@@ -113,58 +113,6 @@ end Thread
 
 end Relative
 
-/-- A sequence of conditions `s i` in the generic set `G`, tables `D i` and demands `Z i` on their
-first `d i` rows, in which the step `i` fulfils the task `t i`. -/
-structure Thread {M : CTM.{u}} (T : TestSystem.{u}) (R : ZFSet.{u}) (Q : ForcingPoset M.carrier)
-    (G : Set ZFSet.{u}) (s W D Z t : ℕ → ZFSet.{u}) (d : ℕ → ℕ) : Prop where
-  mem : ∀ i, s i ∈ G
-  table : ∀ i, Table Q grid T.A (W i) (D i)
-  demand : ∀ i, Demand (zfNat (d i)) (Z i)
-  succ : ∀ i, d (i + 1) = d i + 1
-  sub : ∀ i, Z i ⊆ Z (i + 1)
-  rows : ∀ i, SameRows (zfNat (d i)) (D i) (D (i + 1))
-  safe : ∀ i, Safe T.bad (D (i + 1)) (Z i) (zfNat i) (s (i + 1))
-  done : ∀ i, Done T R Q (t i) (zfNat i) (zfNat (d i)) (D (i + 1)) (s (i + 1))
-
-namespace Thread
-
-variable {M : CTM.{u}} {T : TestSystem.{u}} {Q : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {s W D Z t : ℕ → ZFSet.{u}} {d : ℕ → ℕ} {R K ρ w a z : ZFSet.{u}}
-  (H : Thread T R Q G s W D Z t d)
-
-include H
-
-/-- A sequence for a set of bad tests in the model is a special case. -/
-theorem relative : Relative.Thread T (fun _ a ↦ a ∈ T.bad) R Q G s W D Z t d where
-  mem := H.mem
-  table := H.table
-  demand := H.demand
-  succ := H.succ
-  sub := H.sub
-  rows := H.rows
-  safe i e he m hm hz := by
-    obtain ⟨a, ha, h⟩ := H.safe i _ (zfNat_mem_iff.mpr he) _ (zfNat_mem_iff.mpr hm) hz
-    exact ⟨a, h, fun _ _ ↦ ha⟩
-  done := H.done
-
-/-- The demands are met in the generic extension. -/
-theorem free (hG : IsGeneric Q G) (i : ℕ) (hz : z ∈ Z i) (hw : w ∈ G)
-    (ha : ZFSet.pair w (ZFSet.pair z a) ∈ D i) : a ∉ T.bad :=
-  H.relative.free hG i hz hw ha
-
-/-- Names of sequences which occur as tasks are avoided. -/
-theorem avoid (hG : IsGeneric Q G) {i : ℕ} (hi : t i = K) (hρ : ρ ∈ R)
-    (hK : Table Q ZFSet.omega T.A ρ K) : ∃ k : ℕ, ∀ m ≥ k, ∀ w ∈ G, ∀ a,
-      ZFSet.pair w (ZFSet.pair (zfNat m) a) ∈ K → a ∉ T.bad :=
-  H.relative.avoid hG hi hρ hK
-
-/-- Names of sequences which occur as tasks are caught. -/
-theorem catch_ {i k : ℕ} (hi : t i = K) (hik : k ≤ i) (hK : Table Q ZFSet.omega T.B T.U K) :
-    ∃ n ≥ k, ∃ b ∈ T.hit, ∃ w ∈ G, ZFSet.pair w (ZFSet.pair (zfNat n) b) ∈ K :=
-  H.relative.catch_ hi hik hK
-
-end Thread
-
 /-- A condition is generic over the submodel if in every generic extension given by it each dense
 set of the submodel has a member above a condition which lies in the submodel and in the generic
 set. -/

@@ -378,7 +378,7 @@ theorem exists_good_join {β₀ Bd O' : ZFSet.{u}} {h₀ : β₀ ∈ insert κ �
       exact ⟨k, fun _ m ↦ (h1 _ (zfNat_mem_omega m)).trans zfNat_notMem⟩
     · exact ⟨0, fun h' ↦ (h h').elim⟩
   choose n hn using hex
-  have hG₁ : GoodR (systemAt T β₀ Bd K) R N₁ := Relative.goodR_of_goodAt hm Eγ.power Eγ.has h0
+  have hG₁ : GoodR (systemAt T β₀ Bd K) R N₁ := Relative.goodR_of_goodAt hm Eγ.power Eγ.has
     E'.sys hI E'.rates E'.trace hBd.definable (fun _ _ _ ↦ hBd.mono) he hgood hK heK
     fun _ ↦ (mem_systemAt_bad (T := T)).mp
   obtain ⟨y, hy, hyg, hyk⟩ := hstep m₁.mem m₁.regular (hal.symm ▸ m₁.large) hpowQ m₁.elem

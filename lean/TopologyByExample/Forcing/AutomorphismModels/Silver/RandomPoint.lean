@@ -116,9 +116,9 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     (hRN : rates.{u} k ∈ N) (hO : inclusions.{u} ∈ N) (hJN : codedIndices.{u} ∈ N)
     (hG : GoodR (pointSystem.{u} y) (rates k) N) (q : ZFSet.{u}) :
     GoodAt (pointSystem.{u} y) (rates k) (randomTrees W.carrier) N q := by
-  refine goodAt_iff.mpr (Relative.goodAt_of_rows hm.model hPN hTN hRN hO hJN mergesR_pointSystem
+  refine Relative.goodAt_of_rows hm.model hPN hTN hRN hO hJN mergesR_pointSystem
     (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ notMem_bad_of_inclusion h h2 h1)
-    (fun _ _ _ _ h ↦ h) ?_ ?_)
+    (fun _ _ _ _ h ↦ h) ?_ ?_
   · intro ρ hρ K hK hKt p hp
     obtain ⟨c, v, hR, h⟩ := exists_small hm hPN hTN hRN hG hρ hK hKt
     have hA := hm.arithClosed

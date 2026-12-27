@@ -321,7 +321,7 @@ private theorem badName_base (S : CSIterSpec M κ) (hI : T.IsIn M.carrier)
 private theorem extendsAt_iff {α : ZFSet.{u}} {hα : α ∈ insert κ κ} :
     ExtendsAt S T R O J z hα ↔ Relative.ExtendsAt S T ∅ (base T) R O J z hα := by
   unfold ExtendsAt Relative.ExtendsAt
-  simp only [goodAt_iff, badAt_base]
+  simp only [badAt_base]
   exact ⟨fun h _ _ _ _ _ _ _ _ _ _ A hβ _ ↦ h A hβ,
     fun h _ _ _ _ _ _ _ _ _ _ A hβ ↦ h A hβ (ZFSet.empty_subset _)⟩
 

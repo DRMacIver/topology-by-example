@@ -149,22 +149,6 @@ theorem Relative.goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
       obtain ⟨u', hu', n, hn, h1⟩ := h.catch_ t ht (tableR_iff.mp h') u hu k
       exact ⟨u', hu'.mem_left, hu', _, zfNat_mem_omega n, zfNat_notMem.mpr hn, h1⟩
 
-/-- Being a good condition, for a poset given by its carrier and its order. Here `Ω` is the set of
-sets of small pairs. -/
-def GoodAtR (T : TestSystem.{u}) (Ω N A L q : ZFSet.{u}) : Prop :=
-  (∀ W ∈ Ω, ∀ H ∈ N, TableR A L grid T.A W H → ∀ u ∈ A, ZFSet.pair u q ∈ L →
-    ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
-      ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ A, ZFSet.pair w u' ∈ L → ∀ a ∈ T.A,
-        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → a ∉ T.bad) ∧
-  ∀ t ∈ N, TableR A L ZFSet.omega T.B T.U t → ∀ u ∈ A, ZFSet.pair u q ∈ L →
-    ∀ k ∈ ZFSet.omega, ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ n ∈ ZFSet.omega, n ∉ k ∧ ∃ b ∈ T.hit,
-      ZFSet.pair u' (ZFSet.pair n b) ∈ t
-
-/-- The formula describes good conditions. -/
-theorem goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
-    GoodAtR T (wides V T.A R) N P.P P.le q ↔ GoodAt T R P N q :=
-  (Relative.goodAtR_iff hA hR).trans goodAt_iff.symm
-
 /-- A condition is good if good conditions are dense below it. -/
 theorem Relative.GoodAt.of_dense (hq : ∀ v, P.Le v q → ∃ v' e, P.Le v' v ∧ P.Le v' e ∧
     Relative.GoodAt T bad R P N e) : Relative.GoodAt T bad R P N q := by

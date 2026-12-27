@@ -64,9 +64,8 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
   have hsr : P.Le s (apply r (zfNat j)) := hle.mpr ⟨hs, hrC j, hsr⟩
   have hPN : Has N P := ⟨h.env.C, le_mem_model h⟩
   have hgood : GoodAt (valueTests V.carrier y W δ) rates P N q := by
-    refine goodAt_iff.mpr (Relative.goodAt_of_rows h.model.model hPN hTN hRN hON hJN hJ.relative
-      (fun _ a b hab ha ↦ by_contra fun hb ↦ hJ.up a b hab hb ha) (fun _ _ _ _ h ↦ h)
-      (fun ρ hρ K hK hKt u hu ↦ ?_) fun t _ ht u hu k ↦ ?_)
+    refine goodAt_of_rows h.model.model hPN hTN hRN hON hJN hJ
+      (fun ρ hρ K hK hKt u hu ↦ ?_) fun t _ ht u hu k ↦ ?_
     · obtain ⟨e, rfl⟩ := mem_rates.mp hρ
       obtain ⟨k, hk⟩ := hrow K hK e hKt
       refine ⟨u, .refl hu.mem_left, k, fun m hm w hw a ha ↦ ?_⟩

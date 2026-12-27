@@ -408,8 +408,9 @@ private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ �
     (hs : ∀ k, s k ∈ stateSet M.carrier T N ∧ (∃ v C z, s k = state v C z ∧ C ∈ G) ∧
       Next M.carrier T N e (zfNat k) (s k) (s (k + 1))) (_ : q ∈ G) :
     ∃ C W' D' Z' t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ,
-      Thread T {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧ (∀ i, C i ∈ N) ∧ D' 0 = D ∧
-        Z' 0 = Z ∧ ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
+      Relative.Thread T (fun _ a ↦ a ∈ T.bad) {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧
+        (∀ i, C i ∈ N) ∧ D' 0 = D ∧ Z' 0 = Z ∧
+          ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
   choose h1 h2 h3 using hs
   choose v C x hx hC using h2
   have h4 (k : ℕ) := (mem_stateSet hN).mp (hx k ▸ h1 k)
@@ -424,8 +425,10 @@ private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ �
   obtain ⟨-, h12⟩ := ZFSet.pair_inj.mp h12
   obtain ⟨-, -, hD, hZ, -⟩ := dat_inj.mp (ZFSet.pair_inj.mp h12).2
   refine ⟨C, W', D', Z', t, d, ⟨hC, fun i ↦ (hst i).table, fun i ↦ (hst i).demand, fun i ↦ ?_, h7,
-    h8, h9, h11⟩, fun i ↦ (hst i).C_mem, hD, hZ, h10⟩
-  exact zfNat_injective (h6 i : zfNat.{u} (d (i + 1)) = zfNat (d i + 1))
+    h8, fun i e he m hm hz ↦ ?_, h11⟩, fun i ↦ (hst i).C_mem, hD, hZ, h10⟩
+  · exact zfNat_injective (h6 i : zfNat.{u} (d (i + 1)) = zfNat (d i + 1))
+  · obtain ⟨a, ha, h⟩ := h9 i _ (zfNat_mem_iff.mpr he) _ (zfNat_mem_iff.mpr hm) hz
+    exact ⟨a, h, fun _ _ ↦ ha⟩
 
 /-- **Miller forcing has the one-step property** for systems of tests which can be merged, if each
 good submodel which contains the parameter satisfies Fatou's lemma. -/
@@ -491,8 +494,8 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
     ((mem_stateSet hN).mpr ⟨_, _, _, _, _, rfl, hst⟩)
   have hthread (G) (hGg : IsGeneric (millerPoset M.carrier) G) (hqG : q ∈ G) :
       ∃ C W' D' Z' t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ,
-        Thread T {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧ (∀ i, C i ∈ N) ∧ D' 0 = D₀ ∧
-          Z' 0 = Z ∧ ∀ K ∈ N, ∀ k : ℕ, ∃ i ≥ k, t i = K := by
+        Relative.Thread T (fun _ a ↦ a ∈ T.bad) {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧
+          (∀ i, C i ∈ N) ∧ D' 0 = D₀ ∧ Z' 0 = Z ∧ ∀ K ∈ N, ∀ k : ℕ, ∃ i ≥ k, t i = K := by
     obtain ⟨s, h5, h6⟩ := hrun G hGg hqG
     obtain ⟨C, W', D', Z', t, d, h7, h8, h9, h10, h11⟩ := exists_run hN h5 h6 hqG
     refine ⟨C, W', D', Z', t, d, h7, h8, h9, h10, fun K hK k ↦ ?_⟩

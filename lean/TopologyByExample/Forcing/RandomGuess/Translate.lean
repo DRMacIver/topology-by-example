@@ -91,7 +91,7 @@ theorem goodAt_of_generic (hm : Model M.carrier θ N) (hPN : Has N P) (hT : T.Me
       ∃ n ≥ k, ∃ b ∈ T.hit, ∃ w ∈ G, ZFSet.pair w (ZFSet.pair (zfNat n) b) ∈ t) :
     GoodAt T R P N q := by
   have hbad := hI.bad
-  exact goodAt_iff.mpr (Relative.goodAt_of_generic hm hPN hT hI (by zfdef) hRN hON hJN hJ.relative
-    (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ hJ.up a b h h2 h1) (fun _ _ _ _ h ↦ h) h h')
+  exact Relative.goodAt_of_generic hm hPN hT hI (by zfdef) hRN hON hJN hJ.relative
+    (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ hJ.up a b h h2 h1) (fun _ _ _ _ h ↦ h) h h'
 
 end TopologyByExample.Forcing.RandomGuess

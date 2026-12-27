@@ -488,9 +488,8 @@ private theorem oneStep_of_param (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
     obtain ⟨F', rfl⟩ := exists_natSet (hP.omega d (hXP hdX))
     exact ⟨F', hdN, hdX, fun s hs ↦ subset_of_natSet (fun n hn ↦ hFd n hn) (h4 hs)⟩
   have hgood : GoodAt (sys V U δ) {(sys V U δ).W} Q N (natSet G) := by
-    refine goodAt_iff.mpr (Relative.goodAt_of_rows hm.model hQN hT hR hO hJN hJ.relative
-      (fun _ a b hab hb ↦ by_contra fun hb' ↦ hJ.up a b hab hb' hb) (fun _ _ _ _ h ↦ h)
-      (fun ρ hρ K hK hKt u hu ↦ ?_) fun X hX hXt u hu k ↦ ?_)
+    refine goodAt_of_rows hm.model hQN hT hR hO hJN hJ
+      (fun ρ hρ K hK hKt u hu ↦ ?_) fun X hX hXt u hu k ↦ ?_
     · obtain rfl := ZFSet.mem_singleton.mp hρ
       obtain ⟨R, rfl, hRP, hRG⟩ := hbel hu
       obtain ⟨m, h3⟩ := hrow K hK hKt

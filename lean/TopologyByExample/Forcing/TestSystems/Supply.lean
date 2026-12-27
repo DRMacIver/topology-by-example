@@ -164,14 +164,15 @@ private theorem exists_good (hβ : β ∈ insert κ κ) (hE : ExtendsAt S T R O 
 /-- The formula describes a good generic condition for some system of the family. -/
 private def Hits (M : CTM.{u}) (T₀ : TestSystem.{u}) (F Ω A L N r : ZFSet.{u}) : Prop :=
   ∃ b ∈ M.carrier, ∃ s ∈ M.carrier, ∃ k ∈ M.carrier, ZFSet.pair b (ZFSet.pair s k) ∈ F ∧
-    (∀ x ∈ T₀.X, x ∈ N ↔ x ∈ k) ∧ GoodAtR { T₀ with bad := b, hit := s, K := k } Ω N A L r
+    (∀ x ∈ T₀.X, x ∈ N ↔ x ∈ k) ∧ 
+      Relative.GoodAtR { T₀ with hit := s } (fun _ a ↦ a ∈ b) Ω N A L r
 
 private theorem definable_hits {T₀ : TestSystem.{u}} {Ω A L : ZFSet.{u}} (hT : T₀.IsIn M.carrier)
     (hF : F ∈ M.carrier) (hΩ : Ω ∈ M.carrier) (hA : A ∈ M.carrier) (hL : L ∈ M.carrier) :
     Definable2 M.carrier (Hits M T₀ F Ω A L) := by
   obtain ⟨h1, -, -, h2, h3, -, h4, -⟩ := hT
   have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
-  unfold Hits GoodAtR TableR
+  unfold Hits Relative.GoodAtR TableR
   dsimp only
   zfdef
 
@@ -211,7 +212,7 @@ private theorem supplied_of_extendsAt {T₀ : TestSystem.{u}} (hF : Family M �
             param := (hN _ (by simp [xs])).1
             trace := hTG.trace } (hA₀ T hT) (hN _ (by simp [xs])).1 hF.test_small hTG hp hpN
         have hI := hF.isIn T hT
-        have h := (goodAtR_iff hI.A hF.rates_mem).mpr hgood
+        have h := (Relative.goodAtR_iff hI.A hF.rates_mem).mpr hgood
         have htr := hTG.trace
         rw [hF.eq T hT] at h htr
         exact ⟨r, hr, hgen, T.bad, hI.bad, T.hit, hI.hit, T.K, hI.K,
@@ -219,7 +220,7 @@ private theorem supplied_of_extendsAt {T₀ : TestSystem.{u}} (hF : Family M �
   obtain ⟨T, hT, rfl, rfl, rfl⟩ := (hF.coded ..).mp hc
   have hI := hF.isIn T hT
   replace hgood : GoodAt T R (P S hβ) N r := by
-    refine (goodAtR_iff hI.A hF.rates_mem).mp ?_
+    refine (Relative.goodAtR_iff hI.A hF.rates_mem).mp ?_
     rw [hF.eq T hT]
     exact hgood
   replace htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K := by

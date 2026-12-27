@@ -273,22 +273,22 @@ theorem exists_rate (hm : Model M.carrier θ N)
 
 /-- Good conditions make the extension of a submodel good which contains the given largest
 condition. -/
-private theorem goodR_of_goodAt_one (hm : Model M.carrier θ N)
-    (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ) (hPN : Has N P) (ho : P.one ∈ N)
-    (hT : T.Mem N) (hTI : T.IsIn M.carrier) (hR : R ∈ N) (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K)
-    (hq : IsNGenericIn M.carrier P N q) (hgood : GoodAt T R P N q) (hG : IsGeneric P G)
-    (hqG : q ∈ G) : GoodR T R (genericSubmodel P N G) := by
+private theorem Relative.goodR_of_goodAt_one {bad : ZFSet.{u} → ZFSet.{u} → Prop} {C : ZFSet.{u}}
+    (hm : Model M.carrier θ N) (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ)
+    (hPN : Has N P) (ho : P.one ∈ N) (hT : T.Mem N) (hTI : T.IsIn M.carrier) (hR : R ∈ N)
+    (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K) (hb : Definable2 M.carrier bad)
+    (hdown : ∀ w w' a, P.Le w' w → bad w a → bad w' a) (hq : IsNGenericIn M.carrier P N q)
+    (hgood : Relative.GoodAt T bad R P N q) (hG : IsGeneric P G) (hqG : q ∈ G)
+    (hC : ∀ a ∈ C, ∃ t ∈ G, bad t a) : GoodR { T with bad := C } R (genericSubmodel P N G) := by
   have hω := omega_in hm hPN
   have hgr := grid_in hm hPN
   have hgA := prod_in hm hgr hT.A
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hPM := P.P_mem
   have hlM := P.le_mem
-  have hbad := hTI.bad
   have hhit := hTI.hit
   have hAM := hTI.A
   have hωM := hm.trans hω
-  have hgM := hm.trans hgr
   refine ⟨fun ρ hρ g hg hgf hgρ ↦ ?_, fun t ht hs k ↦ ?_, fun x hx ↦ ?_⟩
   · obtain ⟨σ, hσR, hσN, hgσ⟩ := exists_rate hm hpow hPN ho hq hG hqG hT.A hR hg hgf hρ hgρ
     have hA := hT.A
@@ -303,9 +303,9 @@ private theorem goodR_of_goodAt_one (hm : Model M.carrier θ N)
     have hHM := hm.trans hH
     let K (u : ZFSet.{u}) : Prop := ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
       ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ P.P, ZFSet.pair w u ∈ P.le → ∀ a ∈ T.A,
-        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → a ∉ T.bad
+        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → ¬ bad w a
     obtain ⟨u, huG, hu, -⟩ := hG.meets_denseBelow hqG (D := ZFSet.sep K P.P)
-      (sep_mem_of_definable (by unfold K; zfdef) hPM) fun v _ hv ↦ by
+      (sep_mem_of_definable (by unfold K; zfdef [hb]) hPM) fun v _ hv ↦ by
         obtain ⟨u, h1, k, hk⟩ := hgood.avoid σ hσR H hH hHt v hv
         refine ⟨u, ZFSet.mem_sep.mpr ⟨h1.mem_left, zfNat k, zfNat_mem_omega k,
           fun i hi hik m hm' hmi w _ hw a _ h ↦ ?_⟩, h1⟩
@@ -315,13 +315,15 @@ private theorem goodR_of_goodAt_one (hm : Model M.carrier θ N)
           (not_lt.mp fun h ↦ hmi (zfNat_mem_iff.mpr h)) w hw a h
     obtain ⟨-, k, hk, hu⟩ := ZFSet.mem_sep.mp hu
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    refine ⟨k, fun i hi m hm' ↦ ?_⟩
+    refine ⟨k, fun i hi m hm' hbad ↦ ?_⟩
+    obtain ⟨t, ht, hta⟩ := hC _ hbad
     obtain ⟨w, hw, h1⟩ := hHv (ZFSet.pair (zfNat i) (zfNat m))
       (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
-    obtain ⟨v, hv, h2, h3⟩ := hG.directed huG hw
+    obtain ⟨v₀, hv₀, h2, h3⟩ := hG.directed huG hw
+    obtain ⟨v, hv, h4, h5⟩ := hG.directed hv₀ ht
     exact hu _ (zfNat_mem_omega i) (fun h ↦ (zfNat_mem_iff.mp h).not_ge hi) _ (zfNat_mem_omega m)
-      (fun h ↦ (zfNat_mem_iff.mp h).not_ge hm') v (hG.subset hv) h2 _ (hHt.mem h1).2.2
-      (hHt.down h3 h1)
+      (fun h ↦ (zfNat_mem_iff.mp h).not_ge hm') v (hG.subset hv) (h4.trans h2) _ (hHt.mem h1).2.2
+      (hHt.down (h4.trans h3) h1) (hdown _ _ _ h5 hta)
   · obtain ⟨D, hD, hDt, hDv⟩ := exists_table_of_name hm hpow hPN ho hG hω hT.B hT.U ht hs.func
       fun x hx ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
@@ -342,17 +344,30 @@ private theorem goodR_of_goodAt_one (hm : Model M.carrier θ N)
     exact hDt.unique (hDt.down h2 hu) (hDt.down h3 h1) ▸ hb
   · rw [← htr x hx, mem_genericSubmodel_iff_mem hm hpow hPN hq hG hqG hT.X hx]
 
+/-- **Good conditions make the extension of the submodel good**, for bad tests given by names. Here
+each member of `C` is made bad by some condition in the generic set. -/
+theorem Relative.goodR_of_goodAt {bad : ZFSet.{u} → ZFSet.{u} → Prop} {C : ZFSet.{u}}
+    (hm : Model M.carrier θ N) (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ)
+    (hPN : Has N P) (hT : T.Mem N) (hTI : T.IsIn M.carrier) (hR : R ∈ N)
+    (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K) (hb : Definable2 M.carrier bad)
+    (hdown : ∀ w w' a, P.Le w' w → bad w a → bad w' a) (hq : IsNGenericIn M.carrier P N q)
+    (hgood : Relative.GoodAt T bad R P N q) (hG : IsGeneric P G) (hqG : q ∈ G)
+    (hC : ∀ a ∈ C, ∃ t ∈ G, bad t a) : GoodR { T with bad := C } R (genericSubmodel P N G) := by
+  obtain ⟨o, h1, h2, h3⟩ := exists_largest hm hPN
+  rw [← genericSubmodel_posetWithOne (ho := h2) (h := h3) hG]
+  exact Relative.goodR_of_goodAt_one hm hpow ⟨hPN.carrier, hPN.order⟩ h1 hT hTI hR htr hb hdown hq
+    ⟨fun ρ hρ H hH h ↦ hgood.avoid ρ hρ H hH ⟨h.sub, h.down, h.unique, h.small, h.dense⟩,
+      fun t ht h ↦ hgood.catch_ t ht ⟨h.sub, h.down, h.unique, h.small, h.dense⟩⟩
+    (isGeneric_posetWithOne hG) hqG hC
+
 /-- **Good conditions make the extension of the submodel good.** -/
 theorem goodR_of_goodAt (hm : Model M.carrier θ N)
     (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ) (hPN : Has N P) (hT : T.Mem N)
     (hTI : T.IsIn M.carrier) (hR : R ∈ N) (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K)
     (hq : IsNGenericIn M.carrier P N q) (hgood : GoodAt T R P N q) (hG : IsGeneric P G)
     (hqG : q ∈ G) : GoodR T R (genericSubmodel P N G) := by
-  obtain ⟨o, h1, h2, h3⟩ := exists_largest hm hPN
-  rw [← genericSubmodel_posetWithOne (ho := h2) (h := h3) hG]
-  exact goodR_of_goodAt_one hm hpow ⟨hPN.carrier, hPN.order⟩ h1 hT hTI hR htr hq
-    ⟨fun ρ hρ H hH h ↦ hgood.avoid ρ hρ H hH ⟨h.sub, h.down, h.unique, h.small, h.dense⟩,
-      fun t ht h ↦ hgood.catch_ t ht ⟨h.sub, h.down, h.unique, h.small, h.dense⟩⟩
-    (isGeneric_posetWithOne hG) hqG
+  have hbad := hTI.bad
+  exact Relative.goodR_of_goodAt (C := T.bad) hm hpow hPN hT hTI hR htr (by zfdef)
+    (fun _ _ _ _ h ↦ h) hq hgood hG hqG fun _ h ↦ ⟨q, hqG, h⟩
 
 end TopologyByExample.Forcing.RandomGuess

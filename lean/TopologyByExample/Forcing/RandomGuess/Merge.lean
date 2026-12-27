@@ -166,8 +166,15 @@ theorem MergesR.relative (h : MergesR T R O J) : Relative.MergesR T R O J where
     obtain ⟨ρ', hρ', h1⟩ := h.merge ρ hρ
     exact ⟨ρ', hρ', 0, fun _ h ↦ (Nat.not_lt_zero _ h).elim, fun m _ ↦ h1 m⟩
 
-/-- The absolute and the relative notion of a good condition agree. -/
-theorem goodAt_iff : GoodAt T R P N q ↔ Relative.GoodAt T (fun _ a ↦ a ∈ T.bad) R P N q :=
-  ⟨fun h ↦ ⟨h.avoid, h.catch_⟩, fun h ↦ ⟨h.avoid, h.catch_⟩⟩
+/-- A condition is good if names of single sequences avoid the bad tests of the system. -/
+theorem goodAt_of_rows (hm : Model V θ N) (hPN : Has N P) (hT : T.Mem N) (hRN : R ∈ N) (hON : O ∈ N)
+    (hJN : J ∈ N) (hJ : MergesR T R O J)
+    (h : ∀ ρ ∈ R, ∀ K ∈ N, Table P ZFSet.omega T.A ρ K → ∀ u, P.Le u q → ∃ u', P.Le u' u ∧
+      ∃ k : ℕ, ∀ m ≥ k, ∀ w, P.Le w u' → ∀ a, ZFSet.pair w (ZFSet.pair (zfNat m) a) ∈ K →
+        a ∉ T.bad)
+    (h' : ∀ t ∈ N, Table P ZFSet.omega T.B T.U t → ∀ u, P.Le u q → ∀ k : ℕ, ∃ u', P.Le u' u ∧
+      ∃ n ≥ k, ∃ b ∈ T.hit, ZFSet.pair u' (ZFSet.pair (zfNat n) b) ∈ t) : GoodAt T R P N q :=
+  Relative.goodAt_of_rows hm hPN hT hRN hON hJN hJ.relative
+    (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ hJ.up a b h h2 h1) (fun _ _ _ _ h ↦ h) h h'
 
 end TopologyByExample.Forcing.RandomGuess

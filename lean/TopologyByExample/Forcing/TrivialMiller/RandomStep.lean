@@ -182,8 +182,7 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     have := elemSubmodel_upair_mem hm.model.mem hm.model.regular hm.model.omega hm.model.elem.2.2
       hTN.W hTN.W
     simpa using this
-  refine goodAt_iff.mpr (Relative.goodAt_of_rows hm.model hPN hTN hRN hO hJN hJ.relative
-    (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ hJ.up a b h h2 h1) (fun _ _ _ _ h ↦ h) ?_ ?_)
+  refine goodAt_of_rows hm.model hPN hTN hRN hO hJN hJ ?_ ?_
   · intro ρ hρ K hK hKt p hp
     obtain rfl := ZFSet.mem_singleton.mp hρ
     obtain ⟨c, v, hR, h⟩ := exists_small hm hPN hTN hG hK hKt
