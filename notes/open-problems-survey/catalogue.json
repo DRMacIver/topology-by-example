@@ -105947,7 +105947,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 105, p. 176",
       "axioms_or_forcing_note": "ZFC (the Sierpinski curve has two homeomorphism orbits: boundary circles and interior points)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether continuous open surjections act transitively on the Sierpinski universal plane curve. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. R. Prajs, Continuous decompositions of Peano plane continua into pseudo-arcs, Fund. Math. 158 (1998) 23-40, Theorem 23 and Corollary 24 (p. 38); full text audited; not yet formalised here.",
+      "status_notes": "Resolved positively in ZFC. J. R. Prajs, Continuous decompositions of Peano plane continua into pseudo-arcs, Fund. Math. 158 (1998), 23–40, Theorem 23 and Corollary 24, pp. 37–38, attributes the stronger monotone open homogeneity to C. R. Seaquist. The formal proof constructs continuous open surjections directly on the ternary carpet.",
       "rank": 3639,
       "id": "TBE-OP-3639"
     },
