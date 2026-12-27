@@ -30,9 +30,9 @@ universe u
 namespace TopologyByExample.Forcing.IndexedRows
 
 variable {M : CTM.{u}} {J κ : ZFSet.{u}} {S : CSIterSpec M κ}
-  {β k l r s t p q₀ e τ E X : ZFSet.{u}}
+  {β k l r s t p q₀ e c τ E X : ZFSet.{u}}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
-  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Plan J S hβ θ N w e τ E X}
+  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Plan J S hβ θ N w e c τ E X}
 
 open PPointLimit PPointLimit.Setup TransitiveModel
 open LaverHitting (reflect_relation)

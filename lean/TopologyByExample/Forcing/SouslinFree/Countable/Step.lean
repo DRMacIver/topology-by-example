@@ -50,7 +50,7 @@ theorem def_recorded (Q : ForcingPoset V) (hj : J ∈ V) (hE : E ∈ V) (hx : X 
     ((Delta0Pred.pair_mem ht nonempty 1 0 3).toDefinable.imp
       ((def_useful Q hj hE hx).reindex (fun | 0 => 2 | 1 => 1 | _ => 0))))
 
-variable {M : CTM.{u}} {κ β θ τ k₀ : ZFSet.{u}} {S : CSIterSpec M κ}
+variable {M : CTM.{u}} {κ β θ τ c k₀ : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ}
 
 /-- A transition keeping the next guard and recording the current table. -/
@@ -84,11 +84,12 @@ theorem def_advance_hit (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ)
 
 /-- All parameters of one fusion, including the enumeration of requirements. -/
 structure Plan (J : ZFSet.{u}) (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ)
-    (θ N w e τ E X : ZFSet.{u}) : Prop where
+    (θ N w e c τ E X : ZFSet.{u}) : Prop where
   model : Model M.carrier θ N
   power : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ
   carrier : (P S hβ).P ∈ N
   order : (P S hβ).le ∈ N
+  param : c ∈ N
   mem : w ∈ M.carrier
   func : ZFSet.IsFunc ZFSet.omega (N ∩ β) w
   inc : ∀ i : ℕ, stage w i ∈ stage w (i+1)
@@ -100,11 +101,11 @@ structure Plan (J : ZFSet.{u}) (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β 
   names : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → IsName (P S hk).P τ
   rows : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → Rows J S hk N E
   reads : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → Reads (P S hk) X τ
-  earlier : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ConditionalExtension J M S E hl
+  earlier : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt J M S E c τ hl
 
 namespace Plan
 
-variable (H : Plan J S hβ θ N w e τ E X)
+variable (H : Plan J S hβ θ N w e c τ E X)
 
 include H
 
@@ -155,7 +156,7 @@ theorem step (i : ℕ) (hq : IsNGenericIn M.carrier (P S (H.index i)) N q)
   have hh := hg.hitAt H.model hpow hK hKl rfl hE.index hE.mem hE.full hE.sub H.table_mem
     (H.reads _ (H.index i) (H.mono (Nat.zero_le _)))
   obtain ⟨u, he, hg', heq, hb⟩ := mix_guard (H.earlier _ (H.index (i+1)) (H.info (i+1)).2)
-    H.model H.power H.carrier H.order (H.grow i) (H.sub (i+1)) (H.info i).1 (H.info (i+1)).1
+    H.model H.power H.carrier H.order H.param (H.grow i) (H.sub (i+1)) (H.info i).1 (H.info (i+1)).1
     hq H.name_mem (H.names _ (H.index i) (H.mono (Nat.zero_le _))) hE hh H.table_mem
     (H.reads _ (H.index (i+1)) (H.mono (Nat.zero_le _))) hA ha hden hlow hf hF
     (fun a h ↦ (hn a h).1.2.2.1) (fun a h ↦ (hn a h).1.2.1)

@@ -13,7 +13,8 @@ import TopologyByExample.Forcing.ProperPreservation.Stages
 
 The master condition extension property passes to limit stages by labelled
 fusion. A fixed table from the initial prefix reads the hitting set along
-the entire construction.
+the entire construction. The proof concerns one name for a hitting set, so
+the property may be required for this name only.
 
 The argument adapts the proof for the hitting sets of the Laver model written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
@@ -31,14 +32,14 @@ namespace TopologyByExample.Forcing.IndexedRows
 open PPointLimit PPointLimit.Setup TransitiveModel
 open LaverHitting (positive positive_mem name_later reads_later)
 
-variable {M : CTM.{u}} {J κ β E : ZFSet.{u}} {S : CSIterSpec M κ}
+variable {M : CTM.{u}} {J κ β E c τ : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ}
 
 /-- The limit step, including the empty iteration. -/
 theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
-    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ConditionalExtension J M S E hl) :
-    ConditionalExtension J M S E hβ := by
-  intro θ N k q τ p hθ hr h1 hpow hel hP hL hk hkb hkn hE hq hg ht hn hhit hpn hp
+    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt J M S E c τ hl) :
+    ExtendsAt J M S E c τ hβ := by
+  intro θ N k q p hθ hr h1 hpow hel hP hL hcN hk hkb hkn hE hq hg ht hn hhit hpn hp
   have hm : Model M.carrier θ N := ⟨hθ, hr, h1, hel⟩
   have hb := csIter_isOrdinal S hβ
   rcases (csIter_isOrdinal S hk).mem_trichotomous hb with hlt | rfl | hgt
@@ -49,8 +50,8 @@ theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
     subst k
     let X := positive (P S hk) τ
     have hx : X ∈ M.carrier := positive_mem _ ht
-    have H : Plan J S hβ θ N w e τ E X :=
-      ⟨hm, hpow, hP, hL, hw, hwf, hi, hc, he, hen, ht, hx,
+    have H : Plan J S hβ θ N w e c τ E X :=
+      ⟨hm, hpow, hP, hL, hcN, hw, hwf, hi, hc, he, hen, ht, hx,
         fun _ _ h ↦ name_later h hn, fun _ hl h ↦ hE.later hl h,
         fun _ _ h ↦ reads_later h ht hn, ih⟩
     obtain ⟨hK, -, -⟩ := csIter_reflect_stage S hθ hr hβ hpow hel hP hL hk hkb hkn
@@ -65,12 +66,21 @@ theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
 
 /-- For an iteration of limit length it suffices to prove the successor
 step of conditional extension. -/
+theorem extendsAt_of_succ (S : CSIterSpec M κ) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
+    (hsucc : ∀ γ (hγ : γ ∈ κ), ExtendsAt J M S E c τ (ZFSet.mem_insert_of_mem _ hγ) →
+      ExtendsAt J M S E c τ (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt J M S E c τ hα := fun hα ↦
+  PartitionForcing.stage_induction_of_limit (C := fun _ h ↦ ExtendsAt J M S E c τ h)
+    (fun γ hγ _ ↦ hsucc γ hγ) (fun _ _ hl ih ↦ extension_limit hl fun k hk h ↦ ih k h hk) S _ hα
+
+/-- The theorem on iterations of limit length for all names. -/
 theorem extension_of_succ (S : CSIterSpec M κ) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hsucc : ∀ γ (hγ : γ ∈ κ),
       ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ hγ) →
       ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
     ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ConditionalExtension J M S E hα := fun hα ↦
   PartitionForcing.stage_induction_of_limit (C := fun _ h ↦ ConditionalExtension J M S E h)
-    (fun γ hγ _ ↦ hsucc γ hγ) (fun _ _ hl ih ↦ extension_limit hl fun k hk h ↦ ih k h hk) S _ hα
+    (fun γ hγ _ ↦ hsucc γ hγ) (fun _ _ hl ih ↦ conditionalExtension_iff.mpr fun τ ↦
+      extension_limit hl fun k hk h ↦ conditionalExtension_iff.mp (ih k h hk) τ) S _ hα
 
 end TopologyByExample.Forcing.IndexedRows

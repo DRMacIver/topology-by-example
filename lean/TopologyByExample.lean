@@ -2692,8 +2692,6 @@ public import TopologyByExample.Forcing.ProperPreservation.Covering.Reflection
 public import TopologyByExample.Forcing.ProperPreservation.Covering.Sizes
 public import TopologyByExample.Forcing.ProperPreservation.Covering.Step
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
-public import TopologyByExample.Forcing.ProperPreservation.FixedName
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.ProperPreservation.HitName
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
