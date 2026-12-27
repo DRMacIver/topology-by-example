@@ -34,7 +34,9 @@ open CubicalParity
 
 /-- One level test and a sequence of label tests. -/
 structure Tests where
+  /-- Binary level test at a vertex. -/
   level : Vertex → ZMod 2
+  /-- Binary test for the presence of each label at a vertex. -/
   flag : ℕ → Vertex → ZMod 2
 
 namespace Tests

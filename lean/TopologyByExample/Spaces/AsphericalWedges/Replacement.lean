@@ -59,7 +59,7 @@ def replace [PathConnectedSpace X] (hf : FixedPointProperty (KanThurston.Space P
 
 /-- A rationally acyclic summand changes neither the Euler characteristic nor
 the fixed-point property of the wedge. -/
-def of_rational (hr : RationallyAcyclicSpace X) (ha : TrivialFirstHomologySpace X ↔ a)
+def ofRational (hr : RationallyAcyclicSpace X) (ha : TrivialFirstHomologySpace X ↔ a)
     (ht : TorsionFreeHomologySpace X ↔ t) : Piece 1 a t := by
   have := hr.pathConnected
   have := KanThurston.cw P

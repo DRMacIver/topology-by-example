@@ -43,6 +43,7 @@ def hull (G : Subgroup (P ≃o P)) (A : Face P) : Set (Face P) :=
 
 /-- A face orbit is specified by the lower set of all subfaces of its translates. -/
 @[ext] structure Orbit (G : Subgroup (P ≃o P)) where
+  /-- All subfaces of faces belonging to the orbit. -/
   ideal : Set (Face P)
   exists_eq : ∃ A, hull G A = ideal
 

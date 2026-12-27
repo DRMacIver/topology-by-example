@@ -43,7 +43,7 @@ theorem dim : 4 * (index P r + 1) = 2 * (m P r + 1) := by unfold m index; omega
 
 /-- The power of the marked cube has the dimension of the pair manifold. -/
 def disk : {b : Ball (Base P r) (m P r + 1) // Nonempty (Outside b)} :=
-  (small_marked.power (index P r)).ball (dim P r)
+  (smallMarked.power (index P r)).ball (dim P r)
 
 /-- Use the product cell decomposition outside the chosen disk. -/
 def outside : Outside (disk P r).val := (disk P r).property.some

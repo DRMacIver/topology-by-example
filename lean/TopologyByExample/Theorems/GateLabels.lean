@@ -42,7 +42,9 @@ namespace TopologyByExample.Gate
 /-- A level separating the ends of the cylinder, with locally continuous
 weights at each crossing. Label `j` refers to parameter `j+1`. -/
 structure Labels where
+  /-- Height separating the two ends of the cylinder. -/
   z : Parameters × I → ℝ
+  /-- Weight assigned to each label. -/
   p : ℕ → Parameters × I → ℝ
   cont : Continuous z
   start : ∀ x, z (x, 0) = 0

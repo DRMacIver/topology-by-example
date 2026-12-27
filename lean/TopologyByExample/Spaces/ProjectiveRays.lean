@@ -35,6 +35,7 @@ namespace ProjectiveRays
 
 attribute [local instance] SignTriples.finite SignTriples.t0
 
+/-- Use the specialization order on the finite space underlying the rays. -/
 local instance : PartialOrder SignTriples.Space := specializationOrder _
 local instance : Topology.IsUpperSet SignTriples.Space :=
   FiniteT0.isUpperSet_specializationOrder _

@@ -26,7 +26,9 @@ namespace TopologyByExample.McCord
 
 /-- A signed coordinate axis. -/
 structure Signed (ι : Type*) where
+  /-- The underlying coordinate. -/
   axis : ι
+  /-- Which of the two rays on this axis to take. -/
   sign : Bool
 
 namespace Signed

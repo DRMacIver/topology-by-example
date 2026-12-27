@@ -34,7 +34,7 @@ theorem clique_bound (s : Finset Vert)
   of_checkCliques graph (fun t ↦ t.card ≤ 4) (List.finRange 11) (by decide) (by decide +kernel) s h
 
 /-- Choose the all-positive cube on a maximal clique of size four. -/
-def small_marked : Marked Small 4 :=
+def smallMarked : Marked Small 4 :=
   marked group_free (by decide) {1, 2, 5, 6} (by decide) (by decide) clique_bound
 
 namespace Power
@@ -46,7 +46,7 @@ variable (n : ℕ)
 
 attribute [local instance] small_connected small_cw small_aspherical small_rational
 
-theorem cw : CWComplexSpace (Space n) := (small_marked.power n).cells.cw
+theorem cw : CWComplexSpace (Space n) := (smallMarked.power n).cells.cw
 
 theorem path : PathConnectedSpace (Space n) := inferInstance
 

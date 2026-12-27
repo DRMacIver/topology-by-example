@@ -64,13 +64,13 @@ def negative : Piece (-1) true true := by
 
 /-- A rationally acyclic aspherical summand with torsion in first homology. -/
 def plane : Piece 1 false false :=
-  of_rational realHomeomorph realProjectivePlane_rationallyAcyclic
+  ofRational realHomeomorph realProjectivePlane_rationallyAcyclic
     (iff_of_false realProjectivePlane_not_trivialFirstHomology (by decide))
     (iff_of_false realProjectivePlane_not_torsionFreeHomology (by decide))
 
 /-- A rationally acyclic aspherical summand with torsion but trivial first homology. -/
 def suspension : Piece 1 true false :=
-  of_rational (Suspend.homeomorph realHomeomorph) SuspendedPlane.rational
+  ofRational (Suspend.homeomorph realHomeomorph) SuspendedPlane.rational
     (iff_of_true SuspendedPlane.trivialFirst rfl) (iff_of_false SuspendedPlane.torsion (by decide))
 
 end TopologyByExample.AsphericalWedges

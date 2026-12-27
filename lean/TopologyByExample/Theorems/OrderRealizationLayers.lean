@@ -30,6 +30,7 @@ namespace TopologyByExample.McCord.Realization
 
 /-- A nonempty face of the order complex, ordered by inclusion. -/
 @[ext] structure Face (P : Type*) [PartialOrder P] where
+  /-- The vertices of the face, forming a nonempty chain. -/
   vertices : Set P
   nonempty : vertices.Nonempty
   comparable : ∀ ⦃i j⦄, i ∈ vertices → j ∈ vertices → i ≤ j ∨ j ≤ i

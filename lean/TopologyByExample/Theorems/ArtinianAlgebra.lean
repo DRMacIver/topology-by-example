@@ -206,7 +206,7 @@ theorem of_quotient (r : C(X, Y)) (hr : Topology.IsQuotientMap r)
 
 /-- A retract preserving path components, homotopy groups and singular homology
 preserves and reflects the corresponding algebraic properties. -/
-theorem of_retraction [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y]
+theorem of_retraction
     (r : C(X, Y)) (i : C(Y, X)) (hr : ∀ y, r (i y) = y)
     (hj : ∀ x, Joined x (i (r x)))
     (hp : ∀ x n, Function.Bijective (homotopyGroupMapHom (N := Fin (n + 1)) r x))
