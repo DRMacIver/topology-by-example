@@ -8,6 +8,7 @@ lean: TopologyByExample.UrysohnSeparators.weak_of_zero
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
     locator: 'Gruenhage, Generalized metrizable spaces, §4 before Theorem 4.1, author copy p. 7'
+    note: 'The implication and the quotient that gives the separator.'
 ---
 ## Statement
 

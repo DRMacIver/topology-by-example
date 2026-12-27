@@ -55548,9 +55548,9 @@
         "P. Zenor"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 4.3, p. 477",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 4.3, p. 475",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Known to hold for separable wcU spaces (which are submetrizable) and protometrizable spaces; open in general.",
+      "status_notes": "Refuted in ZFC. Over a Cantor patch space with continuum many isolated twin pairs, attach two isolated points to each edge of the complete graph on the codes of the pairs. The resulting ultranormal space has a zero-set diagonal, so it is weakly continuously Urysohn, but it is not continuously Urysohn. The implication does hold for separable spaces, where weak continuous Urysohn separation gives submetrizability (Gruenhage and Zenor), and protometrizable spaces are continuously Urysohn (Guldurdek).",
       "rank": 1845,
       "id": "TBE-OP-1845",
       "difficulty": "D3",
