@@ -28,14 +28,16 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X] {x : X}
   {ι : Type*} {H : ι → Type*} [∀ i, Group (H i)]
 
-/-- A family of group-valued tests distinguishes continuum many elements
-when it vanishes locally one test at a time but not simultaneously. -/
-theorem exists_injective_loop_codes [FirstCountableTopology X]
+/-- Prescribe an arbitrarily small neighbourhood for all the loops
+distinguished by a family of tests. -/
+theorem exists_injective_loop_codes_in [FirstCountableTopology X]
     (χ : ∀ i, FundamentalGroup X x →* H i)
     (hl : ∀ i, ∃ U ∈ 𝓝 x, TrivialOnLoops (χ i) U)
-    (hn : ¬∃ U ∈ 𝓝 x, ∀ i, TrivialOnLoops (χ i) U) :
-    ∃ f : (ℕ → Bool) → FundamentalGroup X x, Injective (fun b i ↦ χ i (f b)) := by
-  obtain ⟨p, d, V, hs, hd, hv, ht⟩ := exists_shrinking_detected_loops χ hl hn
+    (hn : ¬∃ U ∈ 𝓝 x, ∀ i, TrivialOnLoops (χ i) U)
+    {W : Set X} (hw : W ∈ 𝓝 x) :
+    ∃ f : (ℕ → Bool) → Path x x, (∀ b t, f b t ∈ W) ∧
+      Injective (fun b i ↦ χ i (loopClass (f b))) := by
+  obtain ⟨p, d, V, hp, hs, hd, hv, ht⟩ := exists_shrinking_detected_loops_in χ hl hn hw
   let a (b : ℕ → Bool) (n : ℕ) : Path x x := if b n then p n else Path.refl x
   have ha (b : ℕ → Bool) (n : ℕ) {U : Set X} (hu : ∀ t, p n t ∈ U) :
       ∀ t, a b n t ∈ U := by
@@ -58,7 +60,7 @@ theorem exists_injective_loop_codes [FirstCountableTopology X]
       (hq b (n + 1) (V n) (fun k hk ↦ ha b k (ht n k hk)))
     rw [value, h, one_mul]
     cases hb : b n <;> simp [a, hb, hd n, loopClass_refl]
-  refine ⟨fun b ↦ loopClass (q b 0), fun b c h ↦ ?_⟩
+  refine ⟨fun b ↦ q b 0, fun b ↦ hq b 0 W (fun k _ ↦ ha b k (hp k)), fun b c h ↦ ?_⟩
   have bit (n : ℕ) (h : ∀ i, χ i (loopClass (q b n)) = χ i (loopClass (q c n))) :
       b n = c n := by
     have e : b n = false ↔ c n = false := by rw [← readBit, ← readBit, h (d n)]
@@ -73,6 +75,16 @@ theorem exists_injective_loop_codes [FirstCountableTopology X]
       rw [value, value c, heq] at e
       exact mul_right_cancel e
   exact funext fun n ↦ bit n (step n)
+
+/-- A family of group-valued tests distinguishes continuum many elements
+when it vanishes locally one test at a time but not simultaneously. -/
+theorem exists_injective_loop_codes [FirstCountableTopology X]
+    (χ : ∀ i, FundamentalGroup X x →* H i)
+    (hl : ∀ i, ∃ U ∈ 𝓝 x, TrivialOnLoops (χ i) U)
+    (hn : ¬∃ U ∈ 𝓝 x, ∀ i, TrivialOnLoops (χ i) U) :
+    ∃ f : (ℕ → Bool) → FundamentalGroup X x, Injective (fun b i ↦ χ i (f b)) := by
+  obtain ⟨p, -, hi⟩ := exists_injective_loop_codes_in χ hl hn univ_mem
+  exact ⟨fun b ↦ loopClass (p b), hi⟩
 
 /-- Under the same hypotheses, the fundamental group itself contains
 at least continuum many elements. -/
