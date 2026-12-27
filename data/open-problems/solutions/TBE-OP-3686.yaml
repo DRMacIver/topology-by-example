@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3686
+resolution: consistent
+side: consistent
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VerticalSections.op3686
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the same Bernstein construction as for TBE-OP-2190 gives
+  the affirmative consistency direction for Watson's Problem 65.
+  The ambient space is metrizable. The question appears on printed p. 59
+  of the chapter copy checked here, numbered 133 in the margin. The
+  catalogue locator gives p. 57. The ZFC question remains open here.
