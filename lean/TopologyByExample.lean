@@ -52,6 +52,7 @@ public import TopologyByExample.Cardinals.AlmostHereditaryProduct
 public import TopologyByExample.Cardinals.AlmostHereditaryRegularOpens
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.BasisMultiplicity
+public import TopologyByExample.Cardinals.BooleanAntichains
 public import TopologyByExample.Cardinals.BranchCube
 public import TopologyByExample.Cardinals.BranchSums
 public import TopologyByExample.Cardinals.ChainOpenSets

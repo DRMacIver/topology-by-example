@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.BooleanAntichains
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.RegularOpenMaps
 public import TopologyByExample.Theorems.RegularOpenFiniteness
 public import TopologyByExample.Theorems.NoInfiniteDiscreteSubspace
+import TopologyByExample.Theorems.SparseTwin005
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -16,8 +18,8 @@ import Mathlib.Tactic.TypeStar
 
 In the classical bounds on cardinality, products of two infinite
 invariants can be replaced by their maximum. We also record the
-continuum thresholds that follow from a discrete subspace or a
-cellular sequence.
+continuum thresholds that follow from a discrete subspace or an
+infinite regular open algebra.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -92,17 +94,8 @@ theorem continuum_le_openSetCount_of_infinite_discrete (h : ¬NoInfiniteDiscrete
 /-- An infinite regular open algebra has at least continuum many members. -/
 theorem continuum_le_regularOpenCount (h : ¬CountablyManyRegularOpenSets X) :
     𝔠 ≤ regularOpenCount X := by
-  by_contra hn
-  apply h
-  apply NoCellularSequence.countablyManyRegularOpenSets
-  intro U ho hne hd
-  obtain ⟨e⟩ := exists_regularOpen_injection U ho hne hd
-  apply hn
-  let g : Set (ULift.{u} ℕ) → Set ℕ := fun S ↦ ULift.up ⁻¹' S
-  have hg : Function.Injective g := Set.preimage_injective.mpr ULift.up_surjective
-  have hl := mk_le_of_injective (e.injective.comp hg)
-  rw [Cardinal.mk_set, Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0,
-    Cardinal.two_power_aleph0] at hl
-  exact hl.trans (le_max_right _ _)
+  have : Infinite (RegOpen X) :=
+    ⟨fun _ ↦ h (show Countable (RegOpen X) from inferInstance)⟩
+  exact (continuum_le_mk_boolean (RegOpen X)).trans (le_max_right _ _)
 
 end TopologyByExample.Cardinals

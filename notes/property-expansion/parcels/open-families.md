@@ -3,10 +3,11 @@
 The literature questions TBE-OP-0033 and TBE-OP-0254 ask about the
 number of open sets. The exact value there uses the cardinality of the
 collection. In the cardinal calculus we also take the maximum with ℵ₀.
-Prove the connection to the raw value. Do not extrapolate results for
-special classes of spaces to either question.
+The [open set count](../../../lean/TopologyByExample/Cardinals/OpenSetCount.lean)
+agrees with the raw value on infinite $T_0$ spaces. Results for special
+classes of spaces need not apply to the spaces in either question.
 
-## Proof plan
+## Arguments
 
 * The whole topology is a base. The family of network members inside
   each open set recovers that open set by union. In a T₀ space distinct
@@ -35,6 +36,24 @@ special classes of spaces to either question.
   a discrete subset, the bounds on the number of open sets coincide.
   In particular its number of open sets is unchanged by raising it to
   the countable power.
+
+## Disjoint elements in a Boolean algebra
+
+Start at the top of an infinite Boolean algebra. Whenever the interval
+below $x$ is infinite, choose $0 < y < x$. At least one of the two
+intervals below $y$ and $x \wedge \neg y$ is infinite. Indeed, an element
+below $x$ is the join of its parts in those intervals. Repeating the
+choice gives a strictly decreasing sequence. The successive differences
+are pairwise disjoint and nonzero. In a complete algebra, a subfamily
+is recovered from its join by testing which differences lie below it.
+This yields an injection from the power set of the natural numbers.
+
+The [Boolean algebra argument](../../../lean/TopologyByExample/Cardinals/BooleanAntichains.lean)
+gives the [continuum lower bound](../../../lean/TopologyByExample/Cardinals/TwoPowerBounds.lean)
+for regular open sets. The [cellular family proof](../../../lean/TopologyByExample/Theorems/RegularOpenFiniteness.lean)
+also identifies the spaces for which there are only finitely many.
+The [power calculation](../../../lean/TopologyByExample/Cardinals/OpenSetPowers.lean)
+uses the open sets traced on a discrete subspace.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
