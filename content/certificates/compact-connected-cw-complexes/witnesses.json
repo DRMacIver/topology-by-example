@@ -1472,6 +1472,30 @@
     {
       "recipe": "small-cover-suspension-sum",
       "pattern": "0000100010001001011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-plane-oscillating",
+      "pattern": "0000110000011000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-plane",
+      "pattern": "0000110000011000011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-suspended-plane-oscillating",
+      "pattern": "0000110001011000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-suspended-plane",
+      "pattern": "0000110001011000011"
+    },
+    {
+      "recipe": "aspherical-zero-wedge-oscillating",
+      "pattern": "0000110001111000001"
+    },
+    {
+      "recipe": "aspherical-zero-wedge",
+      "pattern": "0000110001111000011"
     }
   ]
 }
