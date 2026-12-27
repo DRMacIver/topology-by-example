@@ -20,7 +20,7 @@ example: 'the real line'
 example_name: 'an adapted extension of the real line'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.EscapingTraceWitnesses
+  module: TopologyByExample.Spaces.EscapingMoreWitnesses
 forms:
   subject: an adapted extension of a locally compact space with a nontrivial connected subspace
 ---

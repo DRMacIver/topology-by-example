@@ -20,7 +20,7 @@ example: 'the rational line'
 example_name: 'an adapted extension of the rational line'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.EscapingTraceWitnesses
+  module: TopologyByExample.Spaces.EscapingMoreWitnesses
 forms:
   subject: an adapted extension of a developable space with no complete development
 ---

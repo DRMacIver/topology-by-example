@@ -20,7 +20,7 @@ example: 'the countably infinite discrete space'
 example_name: 'an adapted extension of the discrete natural numbers'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.EscapingTraceWitnesses
+  module: TopologyByExample.Spaces.EscapingMoreWitnesses
 forms:
   subject: an adapted extension of a scattered locally compact space
 ---

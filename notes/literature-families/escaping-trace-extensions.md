@@ -14,6 +14,11 @@ family and code the relevant base on the integers. The construction
 gives a closed embedding into a separable pseudocompact Moore space.
 It proves one consistency direction. No ZFC answer is claimed.
 
+The further study gives criteria for Čech completeness and compact-open
+inversion, and uses a binary tree to find a closed discrete continuum
+in the extension of the rationals. The proofs for dense isolated points
+and ultrafilter clustering apply to other spaces as well.
+
 The definitions, statements, mathematical arguments, links and solution
 adapter received a separate review. The linked account of splitting
 families also needs the splitter to depend on the infinite set being

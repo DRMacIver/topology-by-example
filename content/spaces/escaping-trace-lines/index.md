@@ -22,7 +22,7 @@ example: 'the disjoint sum of continuum many lines'
 example_name: 'an adapted extension of the disjoint sum of continuum many lines'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.EscapingTraceWitnesses
+  module: TopologyByExample.Spaces.EscapingMoreWitnesses
 forms:
   subject: an adapted extension with a large closed discrete set and a nontrivial connected subspace
 ---

@@ -75,7 +75,7 @@ conditions:
 lean:
   binders: '(X : Type) [TopologicalSpace X] (M : TopologyByExample.EscapingTraces.Data X)'
   space: TopologyByExample.EscapingTraces.Data.Space M
-  module: TopologyByExample.Spaces.EscapingTraceWitnesses
+  module: TopologyByExample.Spaces.EscapingMoreWitnesses
 forms:
   subject: a trace extension with escaping ultrafilters
 references:
