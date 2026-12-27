@@ -20,9 +20,11 @@ combinations:
   - [~countable-homeomorphism-group, torsion-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, t1, ~compact, connected]
   - [torsion-homeomorphism-group, compact-open-homeo-group, ~uniquely-homogeneous, open-orbits, compact, connected]
   - [open-orbits, homeomorphism-fixed-point-property, ~t2, compact, connected]
-  - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous, ~compact]
+  - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous, ~compact, ~metrizable]
+  - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous, ~connected]
+  - [strongly-2-homogeneous, ~strongly-locally-homogeneous, countable-dense-homogeneous, connected]
   - [torsion-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~compact, connected, ~metrizable]
-  - [strongly-2-homogeneous, ~strongly-locally-homogeneous, admits-topological-group-structure, connected]
+  - [compact-open-homeo-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, admits-topological-group-structure]
   - [~countable-homeomorphism-group, ~compact-open-homeo-group, strongly-locally-homogeneous, compact]
   - [~abelian-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, ~uniquely-homogeneous, finitely-many-orbits, ~homeomorphism-fixed-point-property, countable-dense-homogeneous, t1, ~compact, connected]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, t2]
@@ -102,8 +104,8 @@ Can any of the following occur?
   compact-open topology fails to make $\operatorname{Homeo}(X)$ a topological group.
 * Every homeomorphism is periodic, $X$ is countable dense homogeneous, and $X$
   fails strong $2$-homogeneity.
-* $X$ is connected and strongly $2$-homogeneous without being strongly locally
-  homogeneous.
+* $X$ is strongly $2$-homogeneous and has continuous compact-open group
+  operations, yet fails strong local homogeneity.
 * $X$ is noncompact, connected and nonmetrizable, has a homeomorphism of
   infinite order and continuous compact-open group operations, and fails
   strong local homogeneity.
@@ -114,6 +116,16 @@ answers a related question. It is a noncompact connected metrizable group with
 Every [nonzero translation has infinite order](../families/bernstein-colors/values/torsion-homeomorphism-group.md),
 yet the space [fails strong local homogeneity](../families/bernstein-colors/values/strongly-locally-homogeneous.md).
 
+The [additive Jones graph](../spaces/additive-jones-graph/index.md) gives a
+[connected](../families/jones-graphs/values/connected.md) group which is
+[strongly $2$-homogeneous](../families/jones-graphs/values/strongly-2-homogeneous.md)
+and fails both [strong local homogeneity](../families/jones-graphs/values/strongly-locally-homogeneous.md)
+and [countable dense homogeneity](../families/jones-graphs/values/not-cdh-linear.md).
+Translation by $v\ne0$ has infinite order since its $n$th iterate sends $0$
+to $nv\ne0$ for every $n>0$. Here
+[inversion is discontinuous](../families/jones-graphs/values/not-compact-open-homeo-group.md)
+in the compact-open topology on the homeomorphism group.
+
 ### Double transitivity and interchanges
 
 Can any of the following occur?
@@ -123,8 +135,14 @@ Can any of the following occur?
 * $X$ is connected and strongly $2$-homogeneous with uncountably many
   homeomorphisms, no strong local homogeneity, and no compatible topological
   group structure.
-* $X$ is noncompact and strongly $2$-homogeneous with a homeomorphism of infinite
-  order while failing both strong local homogeneity and countable dense homogeneity.
+* $X$ is noncompact, nonmetrizable and strongly $2$-homogeneous with a
+  homeomorphism of infinite order, yet fails both strong local homogeneity
+  and countable dense homogeneity.
+* $X$ is disconnected and strongly $2$-homogeneous with a homeomorphism of
+  infinite order, yet fails both strong local homogeneity and countable
+  dense homogeneity.
+* $X$ is connected, strongly $2$-homogeneous and countable dense
+  homogeneous, yet fails strong local homogeneity.
 * $X$ is Hausdorff and strongly $2$-homogeneous with a homeomorphism of infinite
   order and the homeomorphism fixed-point property, without being strongly locally
   homogeneous.

@@ -23,6 +23,20 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: baron-2017-big-graphs
+  kind: reference
+  authors: [Karol Baron]
+  title: On orthogonally additive functions with big graphs
+  year: 2017
+  journal: Annales Mathematicae Silesianae
+  volume: 31
+  pages: 57–62
+  doi: 10.1515/amsil-2016-0016
+  url: https://doi.org/10.1515/amsil-2016-0016
+  notes: >-
+    The Borel intersection condition is given on p. 58. Item 5 on
+    pp. 60–61 discusses density, category and connectedness.
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]
