@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.SymmetricQuotients
 import all TopologyByExample.Theorems.CutPointExamples
+import TopologyByExample.Theorems.AttachedLineStructure
 
 /-!
 # Symmetric systems and sequential order of attached lines
@@ -129,41 +130,6 @@ theorem seqClosure_seqClosure [FrechetUrysohnSpace X] (S : Set (AttachedLines X)
     obtain ⟨u, hu, hut⟩ := mem_closure_iff_seq_limit.mp hx
     exact ⟨zeroSection ∘ u, fun n ↦ hl (u n) (hu n),
       (continuous_zeroSection.tendsto _).comp hut⟩
-
-/-- At a nonisolated point of a T₁ base, points off the zero section
-on the other lines witness the failure of the Fréchet–Urysohn property. -/
-theorem discrete_of_frechet [T1Space X] [FrechetUrysohnSpace (AttachedLines X)] :
-    DiscreteTopology X := by
-  refine discreteTopology_iff_isOpen_singleton.mpr fun x ↦ ?_
-  rw [← isClosed_compl_iff, ← closure_subset_iff_isClosed]
-  rintro y hy rfl
-  let S := {p : AttachedLines X | p.base ≠ y ∧ p.height ≠ 0}
-  have hc : zeroSection y ∈ closure S := by
-    refine mem_closure_iff_line.mpr (Or.inr ⟨rfl, closure_mono ?_ hy⟩)
-    intro z hz
-    exact closure_mono (s := ({0} : Set ℝ)ᶜ) (t := line z ⁻¹' S)
-      (fun _ ht ↦ ⟨hz, ht⟩) (dense_compl_singleton (0 : ℝ) 0)
-  obtain ⟨u, hu, hut⟩ := mem_closure_iff_seq_limit.mp hc
-  have hr : IsClosed (range u) := by
-    refine closed_iff.mpr ⟨?_, fun z ↦ ?_⟩
-    · have he : zeroSection ⁻¹' range u = ∅ := by
-        refine eq_empty_iff_forall_notMem.mpr ?_
-        rintro w ⟨n, hn⟩
-        exact (hu n).2 (congrArg height hn)
-      rw [he]
-      exact isClosed_empty
-    · have hf : {n | (u n).base = z}.Finite := by
-        rw [← compl_compl {n | (u n).base = z}, ← mem_cofinite, Nat.cofinite_eq_atTop]
-        by_cases h : y = z
-        · subst z
-          exact Eventually.of_forall fun n ↦ (hu n).1
-        exact ((continuous_base.tendsto _).comp hut).eventually
-          (isClosed_singleton.isOpen_compl.mem_nhds h)
-      refine ((hf.image (height ∘ u)).subset ?_).isClosed
-      rintro t ⟨n, hn⟩
-      exact ⟨n, congrArg base hn, congrArg height hn⟩
-  obtain ⟨n, hn⟩ := hr.mem_of_tendsto hut (Eventually.of_forall fun n ↦ mem_range_self n)
-  exact (hu n).2 (congrArg height hn)
 
 /-- Over a discrete base each line is an open copy of the real line. -/
 theorem firstCountable_of_discrete [DiscreteTopology X] :
