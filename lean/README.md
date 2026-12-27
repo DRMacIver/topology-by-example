@@ -71,6 +71,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Implications for the additional properties
+
+* `Theorems/DeletedSquareExtensions`, `ArtinianTopologyCount` and
+  `CantorCopiesSequences` treat open extensions, cardinal bounds on an
+  Artinian topology and subspace obstructions from Cantor space and βℕ.
+* `Theorems/SmallDiagonalCountability` and `DiagonalCoding` give
+  countability tests and a small diagonal in every Q-space.
+  `Spaces/SmallDiagonalExamples` and `SmallDiagonalOrdinals` cover cubes,
+  the fibre line, ordinals and long rays.
+* `Theorems/DiscreteCoversCompactSets`, `CountablyCompactQSpaces` and
+  `DeltaSetPaths` bound the size of compact subspaces and path images.
+  `WeaklySigmaDiscreteKernels` constructs closed discrete kernels.
+  `Spaces/PsiDiscreteCovers` includes local countability criteria.
+* `Theorems/CompletelyBaireCriteria` treats closed subspaces using
+  well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
+  separates two dense Gδ sets by the sign of the last nonzero coordinate.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
