@@ -55,7 +55,7 @@ lean:
 forms:
   subject: an uncountable power of a noncompact separable metrizable space
 references:
-  - {source: qagt-v35n1-p1-tkachuk, locator: 'Problem 44, p. 24'}
+  - {source: qagt-v35n1-p1-tkachuk, locator: 'Problem 44, p. 24', note: 'The question whether the first uncountable power of the real line is a D-space.'}
 ---
 ## Definition
 
@@ -80,9 +80,8 @@ For $|I|\ge\mathfrak c$ it contains
 [a copy of $\beta\mathbb N$](values/contains-beta-nat.md) and
 [a closed discrete set of size $\mathfrak c$](values/closed-discrete-continuum.md).
 It also [fails the D-property](values/not-van-douwen-d-space.md).
-In particular the [continuum hypothesis](../../axioms/ch.md)
-gives a [negative answer](results/under-ch.md) for
-$\mathbb R^{\omega_1}$.
+In particular, under the [continuum hypothesis](../../axioms/ch.md),
+[$\mathbb R^{\omega_1}$ is not a D-space](results/under-ch.md).
 
 For every locally compact factor the power is
 [strongly Choquet](values/strongly-choquet.md).

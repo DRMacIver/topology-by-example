@@ -5,7 +5,7 @@ status: lean
 lean: TopologyByExample.WideDiscrete.ch_no_kernel
 axioms: [ch]
 references:
-  - {source: qagt-v35n1-p1-tkachuk, locator: 'Problem 44, p. 24'}
+  - {source: qagt-v35n1-p1-tkachuk, locator: 'Problem 44, p. 24', note: 'The question whether the first uncountable power of the real line is a D-space.'}
 ---
 ## Statement
 

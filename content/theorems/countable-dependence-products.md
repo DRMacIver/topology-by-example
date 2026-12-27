@@ -16,8 +16,8 @@ $J$ forces equality of the images.
 
 ## Proof
 
-The product satisfies the countable chain condition. For each
-open set $U$ there is a countable family of basic cylinders in
+The product [satisfies the countable chain condition](products-separable-spaces-countable-chain-condition.md).
+For each open set $U$ there is a countable family of basic cylinders in
 $U$ with union dense in $U$. Indeed, choose a maximal pairwise
 disjoint family of nonempty such cylinders. Its union must meet
 every nonempty open subset of $U$.
