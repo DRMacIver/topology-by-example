@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0914
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.HoustonAndNadlerContinua.mengerUniversalCurve_hasCiph
+side: proved
+points: 180
+notes: >-
+  Every closed subset, even the empty set, is the fixed set of a homeomorphism whose square is the identity. The positive answer follows from Iwamoto, Structure of Menger manifolds and transformation groups (1996), Theorem 6.1.1. The Lean proof uses a direct construction by finite graph projections and ternary boxes on the Menger curve.
