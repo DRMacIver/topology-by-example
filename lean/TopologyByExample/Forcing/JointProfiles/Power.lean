@@ -66,8 +66,7 @@ theorem InvariantValues.exists_withoutQSet {tree : Bool} {W : CTM.{u}}
   have hQ : ¬ ExistsQSetIn W.carrier := fun hQ ↦ hp hQ.powerAleph1EqContinuumIn
   have hW : (withoutQSet true tree s b d c n B P).Holds W.carrier := by
     refine holds_of_cell ?_ ?_ (iff_of_true rfl hQ) (tower hQ) rfl rfl
-    · obtain ⟨a, b, c, d, e, f, g, i, j⟩ := h.cell_withTree true hc (iff_of_true rfl hp)
-      exact ⟨a, b, c, d, e, f, g, i, j⟩
+    · exact { h.cell_withTree true hc (iff_of_true rfl hp) with }
     · simp [withoutQSet, ← ht]
   exact hW.choosePower rfl hc power
 

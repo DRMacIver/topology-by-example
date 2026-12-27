@@ -43,6 +43,8 @@ theorem HorProfile.of_omegaCovers {V W : Set ZFSet.{u}} [TransitiveModel V] [Tra
   covering := h.meagreCoveringEqAleph1In_iff.mpr hV.covering
   not_bounding := mt h.boundingNumberEqAleph1In_iff.mp hV.not_bounding
   not_splitting := mt h.splittingNumberEqAleph1In_iff.mp hV.not_splitting
+  localization := SameReals.oneBoundLocalizationIn
+    ⟨h.subset, h.omegaFunsIn_eq, h.aleph1⟩ hV.localization
   continuum := by
     rw [ContinuumEqAleph2In, h.powersetIn_omega_eq, h.aleph2]
     exact ⟨h.hasInjectionIn_up hV.continuum.1, h.hasInjectionIn_up hV.continuum.2⟩

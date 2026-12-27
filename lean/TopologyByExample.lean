@@ -554,6 +554,7 @@ public import TopologyByExample.Forcing.Boolean.Retraction
 public import TopologyByExample.Forcing.Boolean.Semantics
 public import TopologyByExample.Forcing.Boolean.SetOrder
 public import TopologyByExample.Forcing.Boolean.Small
+public import TopologyByExample.Forcing.Boolean.Statement
 public import TopologyByExample.Forcing.Boolean.Steps
 public import TopologyByExample.Forcing.Boolean.Strict
 public import TopologyByExample.Forcing.Boolean.Subalgebra
@@ -2116,6 +2117,7 @@ public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.Logic.Formula
 public import TopologyByExample.Forcing.Logic.Provable
 public import TopologyByExample.Forcing.Logic.Realize
+public import TopologyByExample.Forcing.Logic.Relativize
 public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
