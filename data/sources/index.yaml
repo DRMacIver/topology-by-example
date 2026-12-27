@@ -1843,6 +1843,18 @@
     rational and irrational x-axis points and adjoining a point at infinity;
     every closed set is a G-delta set and every singleton is a zero-set.
 
+- id: medini-2014-products-cdh
+  kind: reference
+  authors: [Andrea Medini]
+  title: Products and countable dense homogeneity
+  year: 2014
+  edition: arXiv:1307.0184v3
+  url: https://arxiv.org/abs/1307.0184v3
+  notes: >-
+    Section 2 gives a corrected matching argument for the Cantor space
+    under Martin’s axiom for σ-centred partial orders. Section 3 uses
+    growing orbits to build a countable dense homogeneous space.
+
 - id: agostini-medini-zdomskyy-2025-cdh-groups
   kind: reference
   authors: [Claudio Agostini, Andrea Medini, Lyubomyr Zdomskyy]
@@ -1856,9 +1868,10 @@
     Preprint dated January 2025. Theorem 3.3 constructs in ZFC a dense subgroup
     of Z^ω of size b that is a λ-set (hence meager, non-Polish, and not locally
     precompact), yielding via Medvedev's theorems the first ZFC non-Polish
-    countable dense homogeneous topological group (Corollary 3.4). Lemma 4.2
-    shows every crowded Baire CDH group admits a homeomorphism h with
-    (h - id)[X] uncountable.
+    countable dense homogeneous topological group (Corollary 3.4).
+    Conjecture 4.2 on p. 5 concerns Cantor subsets of crowded Baire CDH
+    groups. Lemma 4.3 on p. 6 gives a homeomorphism h of every such group
+    for which (h - id)[X] is uncountable.
 
 # --- Catalogue & core project references ---
 
