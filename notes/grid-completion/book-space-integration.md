@@ -307,6 +307,15 @@ normality, and the coordinate swap before Katětov. The expanded generated
 scratch check passed warning-free (19,256 jobs); temporary check modules were
 removed.
 
+## The specific nonnormal subspace
+
+The separate example cited in Appendix note 109 is now
+[proved directly](../deferred-proofs/box-normality.md). The embedding
+uses the whole subspace of irrationals in the first coordinate and the
+prescribed reciprocal sequence with its limit in each of the remaining
+coordinates. The closed projection argument gives further restrictions
+on products with completely metrizable spaces.
+
 ## Box product: eventual-equality quotient
 
 `Wip/BoxRealNabla.lean` defines eventual equality of real sequences and the
