@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Submodel
-public import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Generic
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.PPoint.LimitReflect

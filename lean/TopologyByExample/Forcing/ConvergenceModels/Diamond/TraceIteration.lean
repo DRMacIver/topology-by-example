@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.Iteration.CountableSupport
 

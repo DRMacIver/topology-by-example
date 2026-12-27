@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.TrivialMiller.RandomStep
 import TopologyByExample.Forcing.RandomGuess.Fatou
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.MillerStep
-import TopologyByExample.Forcing.RandomGuess.Supply
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.SilverModels.DecisiveStep
+import TopologyByExample.Forcing.TestSystems.Supply
 
 /-!
 # Points which stay random through an iteration
@@ -42,7 +42,7 @@ universe u
 namespace TopologyByExample.Forcing.TrivialMiller
 
 open TransitiveModel PartitionForcing PartitionTight PPointLimit RandomGuess RandomGuess.IsGround
-open ProperIteration TrivialGluing
+open ProperIteration TrivialGluing Encodable
 open RowHitting (TotallyProper)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
@@ -139,7 +139,7 @@ theorem pointSteps_finitelyDecisive (hm : ∀ T ∈ pointSystems V U, T.Merges O
 theorem pointSteps_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : PointSteps V U O J N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_powersets hQ (isIn_of_subset (isIn_points h hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (isIn_of_subset (isIn_points h hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
@@ -151,13 +151,13 @@ end Steps
 /-- The systems of the points form a family given by sets of the ground model. -/
 theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ M.carrier)
     (hJ : J ∈ M.carrier) (hm : ∀ T ∈ pointSystems M.carrier U, T.Merges O J) :
-    ∃ F g z₁, Family M (pointSystems M.carrier U) (pointSys M.carrier U ∅) F O J g z₁ := by
+    ∃ F a₀ z₁, SuppliedRates.Family M (pointSystems M.carrier U) (pointSys M.carrier U ∅)
+      {(pointSys M.carrier U ∅).W} F O J a₀ z₁ := by
   have hω := omega_mem (M := M.carrier)
   have hR := powersetIn_mem hω
   have hRR := powersetIn_mem hR
   have ha := aleph1In_mem (M := M.carrier)
   obtain ⟨F, hF, hFc⟩ := h.exists_systemCodes
-  obtain ⟨g, hg, hgd⟩ := exists_double_systems M.carrier U
   obtain ⟨z₁, hz₁, hzg⟩ := h.exists_param ∅ (empty_mem _)
   have h0 : ∅ ∈ aleph1In M.carrier := isOrdinal_aleph1In.isTransitive.mem_trans ZFSet.omega_zero
     omega_mem_aleph1In
@@ -166,17 +166,21 @@ theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ 
     ∃ s ∈ powersetIn M.carrier P, ZFSet.pair b (ZFSet.pair s k) ∈ F) P
     (ZFSet.prod {P} (aleph1In M.carrier))
   have hF' : F' ∈ M.carrier := pairSep_mem (by zfdef) hR (prod_mem (singleton_mem hR) ha)
-  refine ⟨F', g, z₁,
+  have hI := isIn_points h ⟨∅, h0, rfl⟩
+  refine ⟨F', zfNat (encode ([] : List Str)), z₁,
     { set_mem := hF'
       coded := fun b s k ↦ ?_
       eq := by rintro _ ⟨δ, hδ, rfl⟩; rfl
       isIn := fun _ hT ↦ isIn_points h hT
-      isIn' := isIn_points h ⟨∅, h0, rfl⟩
+      isIn' := hI
+      rates_mem := singleton_mem hI.W
       up_mem := hO
       index_mem := hJ
-      merges := hm
-      double_mem := hg
-      double := ?_
+      merges := by
+        rintro _ ⟨δ, hδ, rfl⟩
+        exact hm _ ⟨δ, hδ, rfl⟩
+      test_mem := nil_mem_sys M.carrier U ∅
+      test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light M.carrier U ∅⟩
       param_mem := hz₁
       good := fun θ N hN hzN ↦ ?_ }⟩
   · refine pair_mem_pairSep.trans ⟨?_, ?_⟩
@@ -195,11 +199,9 @@ theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ 
       exact ⟨(mem_powersetIn hω).mpr ⟨hi.bad, natSet_subset _⟩,
         ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hδ⟩, k, hδ, rfl, _,
         (mem_powersetIn hR).mpr ⟨hi.hit, hs⟩, (hFc _ _ _).mpr ⟨_, ⟨k, hδ, rfl⟩, rfl, rfl, rfl⟩⟩
-  · rintro _ ⟨δ, hδ, rfl⟩
-    have := hgd _ ⟨δ, hδ, rfl⟩
-    exact ⟨this.func, this.small⟩
   · obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN
-    exact ⟨_, ⟨_, hN.height_mem, rfl⟩, ⟨h1.A, h1.W, h1.B, h1.U, h1.X⟩, good_univ h2⟩
+    exact ⟨_, ⟨_, hN.height_mem, rfl⟩, ⟨h1.A, h1.W, h1.B, h1.U, h1.X⟩,
+      good_univ h2⟩
 
 /-- **Some point of the ground model stays random over suitable submodels.** In a countable support
 iteration whose iterands are proper and have the one-step property, each element of the extension
@@ -214,7 +216,7 @@ theorem supplied_points {M : CTM.{u}} {κ β : ZFSet.{u}} {S : CSIterSpec M κ}
     Supplied (M.extend _ hG).carrier (pointSystems M.carrier U) := by
   obtain ⟨z₀, hz₀, C, hC, hz⟩ := exists_suits (p₀ := ∅) h hO hJ (empty_mem _)
   obtain ⟨F, g, z₁, hF⟩ := exists_family h hO hJ hm
-  refine supplied_iterate hF hprop hz₀ hC (fun γ hγ K hK _ T hT ↦ ?_) hβ hG
+  refine SuppliedRates.supplied_iterate hF hprop hz₀ hC (fun γ hγ K hK _ T hT ↦ ?_) hβ hG
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   intro θ N D r g c n
   exact hstep γ hγ K hK hsub T hT _ (hz _ hsub)

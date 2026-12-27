@@ -16,12 +16,12 @@ import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-import TopologyByExample.Forcing.RandomKept.Base
 import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.StemForcing.Laver.OneStep
 import TopologyByExample.Forcing.SuppliedRates.Base
 import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.SuppliedRates.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.CreatureModel.Instance
 
@@ -157,7 +157,7 @@ theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBase M.car
   · rw [poset_eq hF hMN hd hg] at hp ⊢
     exact oneStepR_mono (hv N hMN h1 δ hδ l hl hreg h1' hd hg hp) fst_mem
   · exact SuppliedRates.oneStepR_pair_souslinTree hT hTS hI' (hMN hl) hreg h1' hA hB'
-  · exact SuppliedRates.oneStepR_pair_onePoset hI' (hMN hl) hreg h1' hA hB'
+  · exact oneStepR_of_trivial (fun p hp ↦ ZFSet.mem_singleton.mp hp) hI' _
 
 /-- All iterands have the one-step property for all points. -/
 theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}

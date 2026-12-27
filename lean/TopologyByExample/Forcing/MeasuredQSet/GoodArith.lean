@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Supply
-import TopologyByExample.Forcing.RandomGuess.Merge
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.System
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.CreatureQSet.Primitive

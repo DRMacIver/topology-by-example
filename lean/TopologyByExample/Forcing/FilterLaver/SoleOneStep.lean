@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Base
 public import TopologyByExample.Forcing.FilterLaver.CoidealRun
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
-public import TopologyByExample.Forcing.FilterLaver.StemOneStep
+public import TopologyByExample.Forcing.StemForcing.GroundSystems
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 
 /-!
 # The one-step property of the forcings which fill families
@@ -129,32 +127,18 @@ theorem exists_oneStepR_solePoset (hB : IsBase M.carrier ι r U) (hJ : J ∈ M.c
     (ZFSet.pair J (ZFSet.pair (finSeqs ZFSet.omega) (code ∅ ZFSet.omega))),
     pair_mem (pair_mem primSet_mem (pair_mem hO hJ')) (pair_mem hJ (pair_mem hF hc)),
     fun N hMN h1 δ hδ l hl hr h1' o v ho hne hv ↦ ?_⟩
-  have he : baseSystem M.carrier U δ = valueTests N.carrier (ptY (U δ)) (slalom (U δ)) δ := by
-    rw [baseSystem, valueTests, valueTests, h1]
-  have hI := hB.isIn hδ
-  have hI' : (baseSystem M.carrier U δ).IsIn N.carrier := ⟨hMN hI.A, hMN hI.W, hMN hI.bad,
-    hMN hI.B, hMN hI.U, hMN hI.hit, hMN hI.X, hMN hI.K⟩
-  have hU := pointCode_mem arithClosed_reals (hB.real δ hδ).1
-  have hJ₁ : MergesR (baseSystem M.carrier U δ) rates O J' := hOJ _ _ _
-  rw [he] at hI' hJ₁ ⊢
   have hfam := family_soleFam ho hne hv
-  refine oneStepR_stemmed (stemmed_copy (copy_codedPoset hfam (hMN hJ) hJc)
-    (hasSequences_soleFam ho hne hv)) (fun _ _ ↦ mem_stemRel hfam (hMN hJ) hJc) hI' (hMN hU) hJ₁
+  refine oneStepR_baseSystem hB hMN h1 hδ (stemmed_copy (copy_codedPoset hfam (hMN hJ) hJc)
+    (hasSequences_soleFam ho hne hv)) (fun _ _ ↦ mem_stemRel hfam (hMN hJ) hJc) (hOJ _ _ _)
       fun {θ K} hm hz hP _ ↦ ?_
   have hp {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ K) : x ∈ K ∧ y ∈ K :=
     elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
-  obtain ⟨hz, hH⟩ := hp hz
-  obtain ⟨h2, h3⟩ := hp hz
+  obtain ⟨h2, h3⟩ := hp (hp hz).1
   obtain ⟨h4, h5⟩ := hp h2
   obtain ⟨h6, h7⟩ := hp h3
   obtain ⟨h8, h9⟩ := hp h7
   have hω : ZFSet.omega.{u} ∈ K :=
     elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, h6⟩
-  have hωl : ZFSet.omega ∈ l := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1'
-  have hωH := omega_mem_heredCardLtIn hl hr.1 hωl
-  exact ⟨⟨h4, hp h5⟩, h9, stemRel_mem_submodel hm h6 hP h8 h9 hω,
-    RandomGuess.powerset_mem hm hl hr hH hω hωH,
-    RandomGuess.powerset_mem hm hl hr hH (prod_in hm hω hω)
-      (prod_mem_heredCardLtIn hl hr hωl hωH hωH)⟩
+  exact ⟨⟨h4, hp h5⟩, stemRel_mem_submodel hm h6 hP h8 h9 hω⟩
 
 end TopologyByExample.Forcing.FilterLaver.Iteration

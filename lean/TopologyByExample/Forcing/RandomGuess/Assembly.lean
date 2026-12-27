@@ -10,14 +10,14 @@ public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
-public import TopologyByExample.Forcing.RandomGuess.Supply
+public import TopologyByExample.Forcing.TestSystems.Supply
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Fatou
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.BoundedQSet.Tasks
 
@@ -44,6 +44,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open PartitionTight PPointLimit Encodable IsGround
+open SuppliedRates (Family supplied_iterate)
 open RowHitting (TotallyProper)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ι r O J p₀ : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
@@ -126,7 +127,7 @@ theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merg
 theorem steps_totallyProper (h : IsGround V ι r U) {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : SystemSteps V U O J p₀ N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
@@ -227,21 +228,24 @@ theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.
     Supplied (M.extend _ hG).carrier (systems M.carrier U) := by
   obtain ⟨z₀, hz₀, C, hC, hz⟩ := exists_suits h hO hJ hp
   obtain ⟨F, hF, hFc⟩ := h.exists_systemCodes
-  obtain ⟨g, hg, hgd⟩ := exists_double_systems M.carrier U
   obtain ⟨z₁, hz₁, hzg⟩ := h.exists_param ∅ (empty_mem _)
   have h0 : ∅ ∈ aleph1In M.carrier := isOrdinal_aleph1In.isTransitive.mem_trans ZFSet.omega_zero
     omega_mem_aleph1In
-  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) F O J g z₁ :=
+  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) {(sys M.carrier U ∅).W} F O J
+      (zfNat (encode ([] : List PartitionTight.Str))) z₁ :=
     { set_mem := hF
       coded := hFc
       eq := by rintro _ ⟨δ, hδ, rfl⟩; rfl
       isIn := fun _ hT ↦ h.isIn hT
       isIn' := h.isIn ⟨∅, h0, rfl⟩
+      rates_mem := singleton_mem (h.isIn ⟨∅, h0, rfl⟩).W
       up_mem := hO
       index_mem := hJ
-      merges := hm
-      double_mem := hg
-      double := hgd
+      merges := by
+        rintro _ ⟨δ, hδ, rfl⟩
+        exact hm _ ⟨δ, hδ, rfl⟩
+      test_mem := nil_mem_sys _ _ _
+      test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light _ _ _⟩
       param_mem := hz₁
       good := fun θ N hN hzN ↦ by
         obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN

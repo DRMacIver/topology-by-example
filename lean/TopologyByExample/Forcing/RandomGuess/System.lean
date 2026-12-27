@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.RandomGuess.Stage
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Internal.Naturals

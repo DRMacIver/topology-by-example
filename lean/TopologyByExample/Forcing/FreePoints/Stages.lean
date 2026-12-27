@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Universe.Partition
 

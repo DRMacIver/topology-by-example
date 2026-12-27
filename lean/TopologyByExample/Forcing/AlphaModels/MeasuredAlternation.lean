@@ -20,7 +20,7 @@ import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.SuppliedRates.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Laver forcing, posets with measured creatures and totally proper posets

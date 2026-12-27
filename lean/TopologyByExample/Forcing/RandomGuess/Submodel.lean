@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomGuess.System
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.NormNum
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -463,7 +463,7 @@ theorem good_of (hm : ArithModel W θ N)
     (h2 : ∀ τ : ℕ → Set ℕ, (Ar (reals N) fun p : ℕ × ℕ ↦ p.2 ∈ τ p.1) → (∀ n, τ n ∈ reals V) →
       (∀ n c, weight (valueAt (τ n) c) ≤ 2⁻¹ ^ n) → ∀ k : ℕ, ∃ n ≥ k, value (τ n) y ⊆ S)
     (h3 : ∀ x ∈ aleph1In V, x ∈ N ↔ x ∈ d) : (tests V y S d).Good N := by
-  refine ⟨fun g hg hD ↦ ?_, fun t ht hS k ↦ ?_, h3⟩
+  refine .of_double (fun g hg hD ↦ ?_) (fun t ht hS k ↦ ?_) h3
   · obtain ⟨a, ha, haA⟩ := exists_ar_double hm hg hD
     have hA := hm.arithClosed
     obtain ⟨k, hk⟩ := h1 {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ listSet (a i m)} (by

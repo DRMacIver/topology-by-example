@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
-import TopologyByExample.Forcing.RandomGuess.Merge
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
@@ -139,25 +139,14 @@ theorem exists_systemCodes (h : IsGround V ι r U) : ∃ F ∈ V, ∀ b s k,
     exact ⟨(mem_powersetIn hω).mpr ⟨hI.bad, h2⟩, ZFSet.pair_mem_prod.mpr ⟨h4, hk⟩, k, hk, _,
       hP.mpr (h.real k hk).1, hur hk, _, h4, rfl, (hb hk h2).mpr rfl, (hs hk h3).mpr rfl⟩
 
-/-- **All systems have a common double sequence of light tests.** -/
-theorem exists_double_systems (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) :
-    ∃ g ∈ V, ∀ T ∈ systems V U, T.Double g := by
-  have hω := omega_mem (M := V)
-  let a : ZFSet.{u} := zfNat (encode ([] : List Str))
-  have ha : a ∈ V := nat_mem _
-  have hf {A : ZFSet.{u}} (hA : a ∈ A) : ZFSet.IsFunc (ZFSet.prod ZFSet.omega ZFSet.omega) A
-      (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) {a}) := by
-    refine ⟨fun z hz ↦ ?_, fun x hx ↦ ⟨a, ZFSet.pair_mem_prod.mpr
-      ⟨hx, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
-        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hA⟩
-  refine ⟨_, prod_mem (prod_mem hω hω) (singleton_mem ha), ?_⟩
-  rintro _ ⟨δ, -, rfl⟩
-  have hfT := hf (A := (sys V U δ).A) (zfNat_mem_natSet.mpr ⟨[], rfl⟩)
-  refine ⟨hfT, fun i m ↦ ?_⟩
-  rw [apply_eq_of_mem (isFunction_of_isFunc hfT) (ZFSet.pair_mem_prod.mpr
-    ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩, ZFSet.mem_singleton.mpr rfl⟩)]
+/-- The code of the empty list is a test in all systems. -/
+theorem nil_mem_sys (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ)
+    (δ : ZFSet.{u}) : zfNat (encode ([] : List Str)) ∈ (sys V U δ).A :=
+  zfNat_mem_natSet.mpr ⟨[], rfl⟩
+
+/-- The empty list is light of all orders. -/
+theorem nil_light (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) (δ : ZFSet.{u})
+    (m : ℕ) : ZFSet.pair (zfNat m) (zfNat (encode ([] : List Str))) ∈ (sys V U δ).W := by
   refine mem_testsW.mpr ⟨⟨[], rfl⟩, ?_⟩
   have : listSet (encode ([] : List Str)) = ∅ :=
     Set.eq_empty_of_forall_notMem fun s ⟨l, hl, hs⟩ ↦ by

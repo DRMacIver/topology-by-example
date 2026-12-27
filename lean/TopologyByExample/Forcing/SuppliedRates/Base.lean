@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SuppliedRates.Supply
+public import TopologyByExample.Forcing.TestSystems.Supply
 public import TopologyByExample.Forcing.MeasuredModel.Ground
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Uniform
@@ -39,6 +39,17 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {κ β l r ι z�
 /-- The systems of tests with values given by the points and slaloms of the countable stages. -/
 @[expose] def baseSystems (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) :
     Set TestSystem.{u} := {T | ∃ δ ∈ aleph1In V, T = baseSystem V U δ}
+
+/-- The sets of tests with values have hereditarily small size. -/
+theorem baseSystem_mem_hered {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    {U : ZFSet.{u} → Set ℕ} {δ : ZFSet.{u}} (hA : (MeasuredModel.baseSystem V U δ).A ∈ W)
+    (hl : l ∈ W) (hr : IsRegularCardinalIn W l) (h1 : aleph1In W ∈ l) :
+    (MeasuredModel.baseSystem V U δ).A ∈ heredCardLtIn W l ∧
+      (MeasuredModel.baseSystem V U δ).B ∈ heredCardLtIn W l := by
+  have hωl : ZFSet.omega ∈ l := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  have hω := omega_mem_heredCardLtIn hl hr.1 hωl
+  exact ⟨subset_mem_heredCardLtIn_of_mem hl hr.1 hA hω (natSet_subset _),
+    subset_mem_heredCardLtIn_of_mem hl hr.1 (empty_mem W) hω (ZFSet.empty_subset _)⟩
 
 /-- The sets of bad tests are uniformly arithmetical in the codes of the stages. -/
 private theorem uar_bad : UAr V fun _ U (n : ℕ) ↦

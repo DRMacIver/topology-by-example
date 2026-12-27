@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.OneStep
 import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Totally proper posets which keep full systems

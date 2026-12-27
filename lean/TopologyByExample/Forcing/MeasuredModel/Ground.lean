@@ -15,7 +15,8 @@ import TopologyByExample.Forcing.PointKept.Cover
 import TopologyByExample.Forcing.PPoint.LimitCofinal
 import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.Submodels
+import TopologyByExample.Forcing.TreePoset.Model
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Internal.Naturals
 

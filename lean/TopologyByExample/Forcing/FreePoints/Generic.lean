@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Uncountable free sets in the extension by the poset for point families

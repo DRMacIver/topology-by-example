@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Assembly
-import TopologyByExample.Forcing.RandomKept.OneStep
+import TopologyByExample.Forcing.TestSystems.Submodels
+import TopologyByExample.Forcing.StemForcing.Laver.OneStep
 import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 import TopologyByExample.Forcing.MeasuredQSet.Tests
 import TopologyByExample.Forcing.PointKept.System
@@ -221,21 +222,6 @@ private theorem isIn_valueTests (hy : {i | y i = true} ∈ reals V) (hd : d ∈ 
   refine this.of_iff fun n ↦ exists_congr fun t ↦ and_congr_right fun _ ↦ ?_
   simp only [Bad, ← hPi, Set.mem_univ, not_true, and_false, exists_false, or_false]
 
-private theorem pointCode_mem' (hy : {i | y i = true} ∈ reals V) :
-    pointCode y (fun _ ↦ Set.univ) ∈ reals V := by
-  have hA := arithClosed_reals (V := V)
-  obtain ⟨P, hP, hPi⟩ : ∃ P : Str → Prop, Ar (reals V) P ∧ ∀ s, s = seg y s.length ↔ P s :=
-    ⟨_, ar_initial hy, fun _ ↦ Iff.rfl⟩
-  have : Ar (reals V) fun c : ℕ ↦ (∃ s : Str, P s ∧ encode (0, encode s) = c) ∨
-      ∃ q v : ℕ, encode (1, encode (q, v)) = c := by arith hA [hP]
-  refine mem_of_ar (this.of_iff fun c ↦ ?_)
-  simp only [pointCode, Set.mem_ofPred_eq, Set.mem_univ, true_and, ← hPi]
-  refine or_congr ⟨?_, ?_⟩ Iff.rfl
-  · rintro ⟨s, hs, h⟩
-    exact ⟨s.length, hs ▸ h⟩
-  · rintro ⟨l, h⟩
-    exact ⟨_, by simp, h⟩
-
 private theorem oneStepR_plainValues (hy : {i | y i = true} ∈ reals M.carrier)
     (hJ : ∀ d, RandomGuess.MergesR (valueTests M.carrier y (fun _ ↦ Set.univ) d)
       MeasuredQSet.rates O J)
@@ -244,12 +230,14 @@ private theorem oneStepR_plainValues (hy : {i | y i = true} ∈ reals M.carrier)
     OneStepR M (plainValues y) MeasuredQSet.rates (laverPoset M.carrier) z := by
   intro θ N Y D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hR hG hD hY hTab hRt hr hg hI hfree
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hNe⟩
+  have hA := arithClosed_reals (V := M.carrier)
   obtain ⟨h1, h2, h3, h4, h5⟩ := hz θ N hm hzN
   let d := ZFSet.sep (fun x ↦ x ∈ N) (aleph1In M.carrier)
   have hNM := hNe.1
   have hd : d ∈ M.carrier := sep_mem_of_definable (by zfdef) aleph1In_mem
-  obtain ⟨q, hq, hqN, hqG⟩ := oneStepR_laver (z := z) (isIn_valueTests hy hd) (pointCode_mem' hy)
-    (hJ d) (fun {θ N} hm hz' ↦ let ⟨h1, h2, h3, _⟩ := hz θ N hm hz'; ⟨h1, h2, h3⟩) hθ hθr hθ1 hpow
+  obtain ⟨q, hq, hqN, hqG⟩ := oneStepR_laver (z := z) (isIn_valueTests hy hd)
+    (pointCode_mem hA (ar_initial hy) (.prim hA ⟨fun _ ↦ .isTrue trivial, .const true⟩)) (hJ d)
+    (fun {θ N} hm hz' ↦ let ⟨h1, h2, h3, _⟩ := hz θ N hm hz'; ⟨h1, h2, h3⟩) hθ hθr hθ1 hpow
     hNe hP hl hzN ⟨hT.A, h5, hT.B, hT.U, h4⟩ hR ⟨hG.avoid, fun t _ ht ↦
       (MeasuredQSet.not_single ht).elim, fun x hx ↦ ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨hx, h⟩,
         fun h ↦ (ZFSet.mem_sep.mp h).2⟩⟩ hD hY hTab hRt hr hg
@@ -348,63 +336,17 @@ theorem exists_oneStep_laver (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ z₁ 
         have h0 : ∅ ∈ K := h _ (by simp [xs])
         exact ⟨hzK, h _ (by simp [xs]), h _ (by simp [xs]),
           ⟨h (plainValues fun _ ↦ false).A (by simp [xs]), h0, h0, h0, h0⟩, h _ (by simp [xs])⟩
-  intro θ K D r g c n hθ hθr hθ1 hpow hKe hP hl hzK hT hG hD hTab hr hg hI hfree
+  intro θ K W D r g c n hθ hθr hθ1 hpow hKe hP hl hzK hT hR hG hD hW hTab hRat hr hg hI hfree
   have hm : Model N.carrier θ K := ⟨hθ, hθr, hθ1, hKe⟩
-  have h := hp θ K hm hzK
-  have h0K : ∅ ∈ K := h _ (by simp [xs])
-  have hω : ZFSet.omega.{u} ∈ K := h _ (by simp [xs])
-  have hne : ∃ a, a ∈ K := ⟨_, h0K⟩
-  have hgr : grid ∈ K := ProperIteration.prod_mem_submodel hm hω hω
-  have hgA := ProperIteration.prod_mem_submodel hm hgr hT.A
-  have hTA := hT.A
-  have hTW := hT.W
-  let Y := ZFSet.sep (fun w ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ grid,
-    ∃ a ∈ (tests V y Set.univ d).A, x = ZFSet.pair e m ∧ w = ZFSet.pair x a ∧
-      ZFSet.pair m a ∈ (tests V y Set.univ d).W) (ZFSet.prod grid (tests V y Set.univ d).A)
-  have hY : Y ∈ K := sep_mem_model hm hgA (by bdef hne)
-  have hTab' : Table (laverPoset N.carrier) grid (plainLists y).A Y D := by
-    refine ⟨hTab.sub, hTab.down, hTab.unique, fun {p x a} hp ↦ ?_, fun p hp x hx ↦ ?_⟩
-    · obtain ⟨-, h2⟩ := ZFSet.pair_mem_prod.mp (hTab.sub hp)
-      obtain ⟨hx, ha⟩ := ZFSet.pair_mem_prod.mp h2
-      obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
-      obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
-      exact ZFSet.mem_sep.mpr ⟨h2, _, he, _, hm', _, hx, _, ha, rfl, rfl, hTab.small hp⟩
-    · obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
-      obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
-      exact hTab.dense p hp e m
-  have hR : Rated {light} Y := by
-    refine fun e _ ↦ ⟨_, ZFSet.mem_singleton.mpr rfl, fun m a ha ↦ ?_⟩
-    obtain ⟨-, e', -, m', -, x, -, a', -, rfl, h2, h3⟩ := ZFSet.mem_sep.mp ha
-    obtain ⟨h4, rfl⟩ := ZFSet.pair_inj.mp h2
-    obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp h4
-    exact h3
-  have havoid : ∀ ρ ∈ ({light} : ZFSet.{u}), ∀ g ∈ K, ZFSet.IsFunc grid (plainLists y).A g →
-      (∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ) →
-        ∃ k : ℕ, ∀ i ≥ k, (plainLists y).Free g i i := by
-    intro ρ hρ g hg hgf hgρ
-    obtain rfl := ZFSet.mem_singleton.mp hρ
-    exact hG.avoid g hg ⟨hgf, hgρ⟩
-  obtain ⟨q, hq, hqN, hqG⟩ := hstep' hθ hθr hθ1 hpow hKe hP hl hzK ⟨hT.A, h0K, h0K, h0K, h0K⟩
-    (h _ (by simp [xs])) ⟨havoid, fun t _ ht ↦
-      (ZFSet.notMem_empty _ (ht.small 0)).elim, fun x hx ↦ (ZFSet.notMem_empty _ hx).elim⟩ hD hY
-    hTab' hR hr hg ⟨hI.func, hI.below, hI.double.func, fun e ↦ ⟨_, ZFSet.mem_singleton.mpr rfl,
-      fun m ↦ hI.double.small e m⟩, hI.decides⟩ hfree
+  have h0K : ∅ ∈ K := hp θ K hm hzK _ (by simp [xs])
+  obtain ⟨q, hq, hqN, hqG⟩ := hstep' hθ hθr hθ1 hpow hKe hP hl hzK ⟨hT.A, h0K, h0K, h0K, h0K⟩ hR
+    ⟨hG.avoid, fun t _ ht ↦ (ZFSet.notMem_empty _ (ht.small 0)).elim,
+      fun x hx ↦ (ZFSet.notMem_empty _ hx).elim⟩ hD hW
+    ⟨hTab.sub, hTab.down, hTab.unique, hTab.small, hTab.dense⟩ hRat hr hg
+    ⟨hI.func, hI.below, hI.value, hI.rate, hI.decides⟩ hfree
   refine ⟨q, hq, hqN, fun G hGg hqm ↦ ?_⟩
   obtain ⟨h6, h7⟩ := hqG G hGg hqm
-  refine ⟨⟨fun g hg hd ↦ h6.avoid _ (ZFSet.mem_singleton.mpr rfl) g hg hd.func
-    hd.small, fun t _ ht k ↦ ⟨k, le_rfl, single_hit ht k⟩, fun x hx ↦ ?_⟩, h7⟩
-  have hQ : Has K (laverPoset N.carrier) := ⟨hP, hl⟩
-  have ho := RandomKept.one_mem hm hQ
-  rw [← hG.trace x hx]
-  constructor
-  · intro hxN
-    obtain ⟨τ, hτ, hn, rfl⟩ := (mem_genericSubmodel_iff _ hGg.one_mem).mp hxN
-    exact genericSubmodel_val_mem_ground N _ hm.mem hm.regular hm.omega hpow hm.elem hP hl ho
-      hT.X hτ hn hqN hGg hqm hx
-  · exact fun hxN ↦ (mem_genericSubmodel_iff _ hGg.one_mem).mpr
-      ⟨_, hm.check_mem ho hxN, isName_check (laverPoset N.carrier).one_mem_P _,
-        val_check hGg.one_mem x⟩
+  refine ⟨⟨h6.avoid, fun t _ ht k ↦ ⟨k, le_rfl, single_hit ht k⟩, fun x hx ↦ ?_⟩, h7⟩
+  rw [← hG.trace x hx, mem_genericSubmodel_iff_mem hm hpow ⟨hP, hl⟩ hqN hGg hqm hT.X hx]
 
 end TopologyByExample.Forcing.RandomPoint

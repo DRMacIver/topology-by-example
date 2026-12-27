@@ -9,9 +9,8 @@ public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.MeasuredModel.LaverPoint
-import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.MeasuredModel.Later
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.PartitionForcing.Avoid

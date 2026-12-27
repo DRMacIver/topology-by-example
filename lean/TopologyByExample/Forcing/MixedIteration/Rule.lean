@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Iteration.Listing
-import TopologyByExample.Forcing.RandomGuess.Tables
+import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
 # Iterations which follow rules

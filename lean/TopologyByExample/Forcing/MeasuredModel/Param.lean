@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.MeasuredModel.Bounded
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Point
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Parameters of the one-step property

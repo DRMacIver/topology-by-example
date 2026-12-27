@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.System
-public import TopologyByExample.Forcing.RandomGuess.Rates
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.Internal.ElementarySeparation

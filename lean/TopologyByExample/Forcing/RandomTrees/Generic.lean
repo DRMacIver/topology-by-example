@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomTrees.Proper
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

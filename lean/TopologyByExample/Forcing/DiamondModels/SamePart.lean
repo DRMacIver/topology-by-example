@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Twin
-public import TopologyByExample.Forcing.RandomGuess.TablesInModel
+public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.NoNewReals.Reflect
 import TopologyByExample.Forcing.PartitionForcing.Iterate

@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.RandomGuess.Tree
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Data.Nat.Nth

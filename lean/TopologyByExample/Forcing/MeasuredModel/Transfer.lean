@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Rates
-public import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import TopologyByExample.Forcing.RandomGuess.Names
+public import TopologyByExample.Forcing.TestSystems.Basic
+public import TopologyByExample.Forcing.TestSystems.Tables
+import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.MeasuredModel.Largest
+import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Translation between systems of tests

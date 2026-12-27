@@ -10,9 +10,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.RandomGuess.MillerStep
-import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Tables
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # The one-step property of finitely decisive posets
@@ -308,15 +308,18 @@ section Step
 variable {M : CTM.{u}} {T : TestSystem.{u}} {Q : ForcingPoset M.carrier}
   {θ N D r g O J z : ZFSet.{u}} {c : ℕ} {n : ℕ → ℕ}
 
-/-- The step when the largest condition belongs to the submodel. -/
-private theorem step (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
-    (hJ : T.Merges O J) (hm : Model M.carrier θ N)
-    (hpow : powersetIn M.carrier Q.P ∈ heredCardLtIn M.carrier θ) (hQN : Has N Q)
-    (ho : Q.one ∈ N) (hO : O ∈ N) (hJN : J ∈ N)
-    (hB : powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N) (hT : T.Mem N) (hg : T.Good N)
-    (hDN : D ∈ N) (hD : NameTable T Q D) (hrN : r ∈ N) (hi : Interprets T Q D c r g)
-    (hf : ∀ e < c, T.Free g e (n e)) :
-    ∃ q, Q.Le q (apply r (zfNat 0)) ∧ IsNGenericIn M.carrier Q N q ∧ KeepsAt M T Q N D c n q := by
+/-- **Finitely decisive posets have the one-step property** for systems of tests which can be
+merged, if each good submodel which contains the parameter contains the sets which describe the
+merging, and the set of all double sequences of tests. -/
+theorem oneStep_of_finitelyDecisive (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
+    (hJ : T.Merges O J) (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → O ∈ N ∧ J ∈ N ∧
+      powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N) : OneStep M T Q z := by
+  intro θ N W D r g c n hθ hθr hθ1 hpow hN hPN hLN hzN hT hR hg hDN _ hD hW hrN _ hi hf
+  have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hN⟩
+  have hQN : Has N Q := ⟨hPN, hLN⟩
+  obtain ⟨hO, hJN, hB⟩ := hz hm hzN
+  replace hg : T.Good N := hg
+  have hDt := hD.widen hW
   have hω := omega_in hm hQN
   have hgr := grid_in hm hQN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
@@ -327,19 +330,6 @@ private theorem step (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
   have hNV := hm.elem.1
   have hs : ZFSet.omega.{u} ⊆ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
     hm.elem.2.2 hne
-  have hDt : Table Q grid T.A (wide T.A T.W) D := by
-    refine ⟨hD.sub, hD.down, hD.unique, fun {p x a} h ↦ ?_, fun p hp x hx ↦ ?_⟩
-    · obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (hD.sub h)
-      obtain ⟨hx, ha⟩ := ZFSet.pair_mem_prod.mp h1
-      obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
-      obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
-      exact mem_wide.mpr ⟨he, hm', ha, hD.small h⟩
-    · obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
-      obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
-      obtain ⟨q, a, h1, h2⟩ := hD.dense p hp e m
-      exact ⟨q, a, h1, h2⟩
   obtain ⟨L, hLN, hLt, hL⟩ := exists_reach_mem hm hQN hJN hJ
   -- Choose a condition which keeps the promises.
   obtain ⟨H, hHN, hHd, hH⟩ := exists_rows hQ hm hQN hT hO hJN hJ hLN hLt hL hDN hDt hrN hi.func
@@ -360,7 +350,7 @@ private theorem step (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
   have hkeep {q : ZFSet.{u}} (hq : Q.Le q p) {e m : ℕ} (he : e < c) (hm' : n e ≤ m) {a : ZFSet.{u}}
       (ha : ZFSet.pair q (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ D) : a ∉ T.bad := by
     rcases Nat.lt_or_ge m k with h | h
-    · rw [hD.unique ha (hD.down (hq.trans hpv) (hi.decides k e he m h))]
+    · rw [hDt.unique ha (hDt.down (hq.trans hpv) (hi.decides k e he m h))]
       exact hf e he m hm'
     · exact Follows.notMem_bad hJ hHd hpH hDt hlk hfree h
         (((he.le.trans (le_max_right _ _)).trans hkl).trans h) hq ha
@@ -425,9 +415,6 @@ private theorem step (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
   have hNgen : IsNGenericIn M.carrier Q N q := ⟨hqp.mem_left, fun x hx hxP hxd u hu ↦ by
     obtain ⟨d, hd, hdN, hc⟩ := hgen hx hxP hxd hu
     exact ⟨d, ZFSet.mem_inter.mpr ⟨hd, hdN⟩, hc⟩⟩
-  have hR : ({T.W} : ZFSet.{u}) ∈ N := by
-    have := elemSubmodel_upair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hT.W hT.W
-    simpa using this
   have hgood : GoodAt T {T.W} Q N q := by
     refine ⟨fun ρ hρ K hK hKt u hu ↦ ?_, fun t ht htt u hu k ↦ ?_⟩
     · obtain rfl := ZFSet.mem_singleton.mp hρ
@@ -457,40 +444,10 @@ private theorem step (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨w, hwu, n, not_lt.mp fun h ↦ hnk (zfNat_mem_iff.mpr h), b, hb, htt.down hwa h⟩
   refine ⟨q, hqp.trans (ForcingPoset.Le.trans hpv (hi.below k)), hNgen, fun G hG hqG ↦
-    ⟨goodR_singleton.mp (goodR_of_goodAt hm hpow hQN ho hT hI hR hg.trace hNgen hgood hG hqG),
+    ⟨goodR_of_goodAt hm hpow hQN hT hI hR hg.trace hNgen hgood hG hqG,
       fun e he m hm' u hu a ha ↦ ?_⟩⟩
   obtain ⟨w, -, h1, h2⟩ := hG.directed hu hqG
-  exact hkeep (h2.trans hqp) he hm' (hD.down h1 ha)
-
-/-- The poset with another largest condition. -/
-private def withOne (Q : ForcingPoset M.carrier) (o : ZFSet.{u}) (ho : o ∈ Q.P)
-    (h : ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le) : ForcingPoset M.carrier :=
-  { Q with one := o, one_mem := trans Q.P_mem ho, one_mem_P := ho, le_one := h }
-
-/-- **Finitely decisive posets have the one-step property** for systems of tests which can be
-merged, if each good submodel which contains the parameter contains the sets which describe the
-merging, and the set of all double sequences of tests. -/
-theorem oneStep_of_finitelyDecisive (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
-    (hJ : T.Merges O J) (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → O ∈ N ∧ J ∈ N ∧
-      powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N) : OneStep M T Q z := by
-  intro θ N D r g c n hθ hθr hθ1 hpow hN hPN hLN hzN hTN hg hDN hD hrN _ hi hf
-  have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hN⟩
-  obtain ⟨hO, hJN, hB⟩ := hz hm hzN
-  have hne : ∃ a, a ∈ N := ⟨_, hPN⟩
-  obtain ⟨o, hoN, ho⟩ := hm.pick (sep_mem_model hm hPN
-    (R := fun o ↦ ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le) (by bdef hne))
-    ⟨Q.one, ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Q.le_one⟩⟩
-  obtain ⟨hoP, ho⟩ := ZFSet.mem_sep.mp ho
-  let Q' := withOne Q o hoP ho
-  obtain ⟨q, hq, hqg, hk⟩ := step (Q := Q') hQ hI hJ hm hpow ⟨hPN, hLN⟩ hoN hO hJN hB hTN hg hDN
-    ⟨hD.sub, hD.down, hD.unique, hD.small, hD.dense⟩ hrN
-    ⟨hi.func, hi.below, hi.double, hi.decides⟩ hf
-  refine ⟨q, hq, hqg, fun G hG hqG ↦ ?_⟩
-  have hG' : IsGeneric Q' G := ⟨⟨hG.subset,
-    hG.upward hG.one_mem hoP (ho _ Q.one_mem_P), hG.upward, hG.directed⟩, hG.meets_dense⟩
-  have he : genericSubmodel Q' N G = genericSubmodel Q N G := ZFSet.ext fun x ↦
-    (mem_genericSubmodel_iff Q' hG'.one_mem).trans (mem_genericSubmodel_iff Q hG.one_mem).symm
-  exact he ▸ hk G hG' hqG
+  exact hkeep (h2.trans hqp) he hm' (hDt.down h1 ha)
 
 end Step
 

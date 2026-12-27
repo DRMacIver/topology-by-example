@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.MeasuredModel.Largest
+public import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Submodels
 import Mathlib.Computability.Primrec.Basic
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
@@ -585,7 +584,7 @@ theorem oneStepR_of_mem {z : ZFSet.{u}} (hL : HasLaverProperty P) (hprop : IsPro
     rwa [apply_eq_of_mem (isFunction_of_isFunc hsf) (ZFSet.mem_sep.mp ht).2]
   obtain ⟨q, -, hqs, hq⟩ := hprop θ hθ hreg h1 hpow N hN hPc hPo _ (apply_mem_codomain hsf hkω) hskN
   refine ⟨q, hqs.trans ((hsr k).trans (hi.below k)), hq, fun G hG hqG ↦
-    ⟨goodR_of_goodAt' hm hpow hPN hTN hT hRN hg.trace hq ⟨fun ρ hρ H hHN hH u hu ↦
+    ⟨goodR_of_goodAt hm hpow hPN hTN hT hRN hg.trace hq ⟨fun ρ hρ H hHN hH u hu ↦
       avoid_of_isNGenericIn hL hm hPN hTN.A hF hRN hON hup hg hq hρ (hb ρ hρ) hHN hH hu,
       fun t _ ht u hu j ↦ ?_⟩ hG hqG, fun e he m hmn p hpG a ha ↦ ?_⟩⟩
   · obtain ⟨_, _, -, h⟩ := ht.dense u hu.mem_left _ (zfNat_mem_omega j)

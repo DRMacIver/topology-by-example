@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Unpredictable.Extend
 import TopologyByExample.Forcing.Unpredictable.Choose
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.Mix
+import TopologyByExample.Forcing.TestSystems.LastValue
 
 /-!
 # Membership in a generic filter at a limit stage

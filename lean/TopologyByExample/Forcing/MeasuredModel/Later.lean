@@ -7,16 +7,14 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.PointKept.Cover
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.RandomGuess.Coordinate
-import TopologyByExample.Forcing.RandomGuess.Mix
-import TopologyByExample.Forcing.RandomGuess.Translate
+import TopologyByExample.Forcing.TestSystems.Quotient
+import TopologyByExample.Forcing.TestSystems.LastValue
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
 import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
@@ -304,13 +302,12 @@ theorem exists_later_generic (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ
   have hm' := hmodel hκ C hG' hrG' hrN
   refine ⟨G', hG', hG'.upward hrG' hpP hrp', hG'.upward hrG' hsle.mem_right hsle, hm',
     fun f hf ↦ ?_⟩
-  have ho : (P S hκ).one ∈ N := h0N
   obtain ⟨e, he⟩ := exists_values_stage hκ h₀κ hG' hEM hE
   have hle := ar_lenF hm'.arithClosed (ar_values hG' hm hPN hm' hEN he)
   rw [← lenF_congr hf he hDE] at hle
   refine (goodR_coded_iff hm' hle).mp ?_
-  exact Relative.goodR_of_goodAt (C := (codedSystem.{u} (lenF f) (ptF f)).bad) hm hpow hPN ho hT hI
-    hRN C.trace hBd.definable (fun _ _ _ ↦ hBd.mono) hrN hrgood hG' hrG' fun a ha ↦ by
+  exact Relative.goodR_of_goodAt (C := (codedSystem.{u} (lenF f) (ptF f)).bad) hm hpow hPN hT hI hRN
+    C.trace hBd.definable (fun _ _ _ ↦ hBd.mono) hrN hrgood hG' hrG' fun a ha ↦ by
       rw [← systemAt_badName (l := fun _ ↦ 0) (x := fun _ ↦ false) hκ h₀κ hG' hD hf] at ha
       exact mem_systemAt_bad.mp ha
 

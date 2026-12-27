@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.Proper.Laver
-public import TopologyByExample.Forcing.RandomGuess.PowerName
+public import TopologyByExample.Forcing.TestSystems.Submodels
 public import TopologyByExample.Forcing.Layer008
 public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.Internal.Selector

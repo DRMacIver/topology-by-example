@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.PointKept.Sequence
 import TopologyByExample.Forcing.MeasuredQSet.OneStep
-import TopologyByExample.Forcing.MeasuredQSet.Trivial
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.PointKept.Keeps
 import TopologyByExample.Forcing.PointKept.OneStep
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -133,7 +133,7 @@ theorem keepsValues (hD : IsMeasured M U D) : KeepsValues M U D := by
   by_cases hv : D.Valid V.carrier
   swap
   · exact oneStepR_of_trivial (fun p hp ↦ eq_full_of_not_valid hMV hv hp)
-      (isIn_baseSystem hb hMV hδ) rfl _
+      (isIn_baseSystem hb hMV hδ) _
   have hpk {θ N} (hm : PPointLimit.Model V.carrier θ N)
       (hz : ZFSet.pair (pack [params D, O, J]) (heredCardLtIn V.carrier κ) ∈ N) :
       params D ∈ N ∧ O ∈ N ∧ J ∈ N := by

@@ -9,10 +9,10 @@ public import TopologyByExample.Forcing.MeasuredModel.Coded
 public import TopologyByExample.Forcing.PointKept.OneStep
 public import TopologyByExample.Forcing.TrivialInPowerRows.Ground
 public import TopologyByExample.Forcing.TrivialMiller.Generic
-import TopologyByExample.Forcing.MeasuredModel.Largest
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.RandomGuess.Merge
-import TopologyByExample.Forcing.RandomGuess.Names
+import TopologyByExample.Forcing.TestSystems.Merge
+import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomLists
@@ -116,9 +116,9 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     (hRN : rates.{u} k ∈ N) (hO : inclusions.{u} ∈ N) (hJN : codedIndices.{u} ∈ N)
     (hG : GoodR (pointSystem.{u} y) (rates k) N) (q : ZFSet.{u}) :
     GoodAt (pointSystem.{u} y) (rates k) (randomTrees W.carrier) N q := by
-  refine goodAt_iff.mpr (Relative.goodAt_of_rows hm.model hPN hTN hRN hO hJN mergesR_pointSystem
+  refine Relative.goodAt_of_rows hm.model hPN hTN hRN hO hJN mergesR_pointSystem
     (fun _ a b h h1 ↦ not_not.mp fun h2 ↦ notMem_bad_of_inclusion h h2 h1)
-    (fun _ _ _ _ h ↦ h) ?_ ?_)
+    (fun _ _ _ _ h ↦ h) ?_ ?_
   · intro ρ hρ K hK hKt p hp
     obtain ⟨c, v, hR, h⟩ := exists_small hm hPN hTN hRN hG hρ hK hKt
     have hA := hm.arithClosed
@@ -237,7 +237,7 @@ theorem oneStepR_randomTrees (hy : {i | y i = true} ∈ reals W.carrier)
     have hAN := hm₀.countable_subset hA (hccc A (hm₀.trans hA) hAm.1)
     obtain ⟨a, ha, hc⟩ := hAm.2 s hs.mem_left
     exact ⟨a, ZFSet.mem_inter.mpr ⟨hAX ha, hAN ha⟩, hc⟩
-  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt' hm₀ hpow hPN hTN hI
+  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm₀ hpow hPN hTN hI
     hRN hG.trace hgen (goodAt hm hPN hTN hI hRN hO hJN hG q) hGg hqG,
       fun e he m hmn p hp a ha hab ↦ ?_⟩⟩
   obtain ⟨w, -, hwp, hwq⟩ := hGg.directed hp hqG

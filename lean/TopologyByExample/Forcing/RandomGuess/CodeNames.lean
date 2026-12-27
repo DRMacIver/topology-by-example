@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeGood
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
-public import TopologyByExample.Forcing.RandomGuess.Names
+public import TopologyByExample.Forcing.TestSystems.Names
 
 /-!
 # The names of a submodel
