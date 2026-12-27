@@ -2842,6 +2842,20 @@ def compile_kb(
     ]
     rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
 
+    # These compare two results on the same factors. An ordinary transfer
+    # record has only one result, so keep the two-result laws separate.
+    product_sum_comparisons = []
+    for prop in ("delta-space", "gamma-space", "omega-hurewicz", "powerfully-lindelof"):
+        th = content.theorems.get(f"{prop}-product-iff-sum")
+        if (prop in prop_index and th and th.kind == "general" and th.status == "lean"
+                and th.lean and not th.axioms and th.concerns.get("properties") == (prop,)):
+            product_sum_comparisons.append({
+                "id": th.id,
+                "property": prop,
+                "lean": th.lean,
+                "lean_modules": _mods_for(th.lean),
+            })
+
     operator_relations = _discover_operator_relations(content, decl_to_mods)
     universal_relations = _universal_relations(content)
 
@@ -2910,6 +2924,7 @@ def compile_kb(
         "cardinal_rules": cardinal_rules,
         "construction_cardinal_laws": construction_cardinal_laws,
         "relational_cardinal_laws": relational_cardinal_laws,
+        "product_sum_comparisons": product_sum_comparisons,
         "operator_relations": operator_relations,
         "universal_relations": universal_relations,
         "relational_transfers": rel_transfers,

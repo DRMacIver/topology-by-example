@@ -931,6 +931,56 @@ def test_closure_point_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_selection_product_sum_comparisons(real_kb_engine: QueryEngine) -> None:
+    for p in ("delta-space", "gamma-space", "omega-hurewicz", "powerfully-lindelof"):
+        for left, right in (("x * y", "x + y"), ("x + y", "x * y")):
+            query = f"forall(x, y, ~empty(x) & ~empty(y) & {p}({left}) -> {p}({right}))"
+            result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+            assert result["status"] == "yes", (query, result["status"])
+            assert f"{p}-product-iff-sum" in result["proof"]["cited_theorems"]
+        # Omitting either guard would give a false implication. The product
+        # is empty while the sum is an uncountable discrete space.
+        for x, y in (("discrete-reals", "empty-space"), ("empty-space", "discrete-reals")):
+            query = f"{p}({x} * {y}) -> {p}({x} + {y})"
+            result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+            assert result["status"] == "no", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_transfers_by_maps_and_implications(real_kb_engine: QueryEngine) -> None:
+    # These deductions need no dedicated transfer record for the operator.
+    for query in (
+        "forall(x, y, ~empty(y) & no-infinite-discrete-subspace(x * y) -> no-infinite-discrete-subspace(x))",
+        "forall(x, y, ~empty(y) & powerfully-lindelof(x + y) -> powerfully-lindelof(x))",
+        "forall(x, y, ~empty(x) & ~empty(y) -> ~anti-urysohn(x + y))",
+        "forall(x, y, ~empty(x) & ~empty(y) -> ~superconnected(x + y))",
+        *(f"forall(x, {p}(countable-power(x)) -> {p}(x))" for p in (
+            "dense-isolated-points", "productively-lindelof", "alster", "hurewicz",
+            "omega-hurewicz", "submaximal", "t-half", "point-finite-base",
+            "locally-countable-base", "locally-finite-base", "almost-hereditarily-lindelof",
+        )),
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_cardinal_consequences_on_space_profiles(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, t1(x) & countable-extent(x) -> strongly-star-lindelof(x))",
+        "forall(x, semiregular(x) & countably-many-regular-open-sets(x) -> second-countable(x))",
+        "forall(x, point-countable-base(x) & density-at-most-c(x) -> weight-at-most-c(x))",
+        "|triangle-incidence| = 9",
+        "w(sigma-cantor-trace) = power",
+        "w(finite-orientations) = power",
+        "d(finite-orientations) = power",
+        "|countable-deletion-toronto| <= power",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_star_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, e(private-extension(x)) = e(x))",

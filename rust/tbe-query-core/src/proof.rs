@@ -1021,6 +1021,31 @@ pub fn proof_from_contradiction(
                     space_id: Some(space_id.clone()),
                 });
             }
+            ClauseLabel::ProductSum { comparison, product, sum, factors } => {
+                let law = &kb.kb.product_sum_comparisons[*comparison];
+                cited_theorems.insert(law.id.clone());
+                imports.extend(law.lean_modules.iter().cloned());
+                let [x, y] = factors.map(|i| render_space_lean(&c.space_exprs[i], kb));
+                let [p, s] = [*product, *sum].map(|i| {
+                    let expr = &c.space_exprs[i];
+                    collect_space_imports(expr, kb, &mut imports);
+                    prop_lean_at(kb, &law.property, &render_space_lean(expr, kb), true)
+                });
+                steps.push(ProofStep {
+                    english: format!(
+                        "For nonempty factors, the product and disjoint sum agree on {}.",
+                        law.property
+                    ),
+                    lean_lines: vec![
+                        format!("have _ps{step_counter} : Nonempty ({x}) → Nonempty ({y}) → (({p}) ↔ ({s})) := by"),
+                        "  intro hx hy".to_string(),
+                        format!("  exact {} (X := {x}) (Y := {y})", law.lean),
+                    ],
+                    theorem_id: Some(law.id.clone()),
+                    space_id: None,
+                });
+                step_counter += 1;
+            }
             ClauseLabel::OperatorNonempty { result_expr, arg_exprs, product } => {
                 collect_space_imports(result_expr, kb, &mut imports);
                 let args = arg_exprs.each_ref().map(|a| {

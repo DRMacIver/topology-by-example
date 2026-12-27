@@ -114,6 +114,12 @@ pub enum ClauseLabel {
         arg_exprs: [SpaceExpr; 2],
         product: bool,
     },
+    ProductSum {
+        comparison: usize,
+        product: usize,
+        sum: usize,
+        factors: [usize; 2],
+    },
     RelationalTransfer {
         source: usize,
         target: usize,
@@ -840,6 +846,30 @@ impl DpllEnv {
         }
     }
 
+    /// The second expression to be interned installs both directions. No
+    /// auxiliary terms are generated and named constructions stay distinct.
+    fn wire_product_sum(&mut self, sid: usize, factors: [usize; 2], nonempty: usize, kb: &KbIndex) {
+        let SpaceExpr::Op { op, args } = &self.spaces[sid].expr else { return };
+        let other = SpaceExpr::Op {
+            op: if op == "product" { "sum" } else { "product" }.to_string(),
+            args: args.clone(),
+        };
+        let Some(&oid) = self.space_by_expr.get(&other) else { return };
+        let (product, sum) = if op == "product" { (sid, oid) } else { (oid, sid) };
+        let [a, b] = factors.map(|id| Lit::neg(self.cond_var(id, nonempty)));
+        for (comparison, law) in kb.kb.product_sum_comparisons.iter().enumerate() {
+            let Some(&pi) = kb.prop_idx.get(&law.property) else { continue };
+            let p = self.prop_var(product, pi);
+            let s = self.prop_var(sum, pi);
+            for (from, to) in [(p, s), (s, p)] {
+                self.add_labelled(
+                    vec![a, b, Lit::neg(from), Lit::pos(to)],
+                    ClauseLabel::ProductSum { comparison, product, sum, factors },
+                );
+            }
+        }
+    }
+
     fn wire_operator(
         &mut self,
         sid: usize,
@@ -940,6 +970,8 @@ impl DpllEnv {
                     };
                     self.add_labelled(clause, label);
                 }
+
+                self.wire_product_sum(sid, [arg_ids[0], arg_ids[1]], nonempty_ci, kb);
             }
         }
 
@@ -2446,6 +2478,7 @@ impl DpllEnv {
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::OperatorNonempty { .. })
+                | Some(ClauseLabel::ProductSum { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
                 | Some(ClauseLabel::ImageConflict { .. })
                 | Some(ClauseLabel::HomeoInvariance { .. })

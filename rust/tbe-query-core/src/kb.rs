@@ -643,6 +643,15 @@ pub struct ProblemLinkDef {
     pub proof: String,
 }
 
+/// A property agrees on the product and disjoint sum of two nonempty spaces.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProductSumComparison {
+    pub id: String,
+    pub property: String,
+    pub lean: String,
+    pub lean_modules: Vec<String>,
+}
+
 /// The complete compiled Knowledge Base.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KnowledgeBase {
@@ -667,6 +676,8 @@ pub struct KnowledgeBase {
     pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
     #[serde(default)]
     pub operator_relations: Vec<OperatorRelationDef>,
+    #[serde(default)]
+    pub product_sum_comparisons: Vec<ProductSumComparison>,
     #[serde(default)]
     pub universal_relations: Vec<UniversalRelationLaw>,
     pub relational_transfers: Vec<RelationalPropTransfer>,

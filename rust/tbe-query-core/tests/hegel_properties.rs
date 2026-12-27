@@ -367,6 +367,22 @@ fn cardinal_rules_lean_compiles() {
     verify_lean(&source, "cardinal rules");
 }
 
+/// Compare the same two terms in either introduction order and retain
+/// the nonemptiness hypotheses in the proof, even for nested factors.
+#[test]
+fn selection_product_sum_comparisons_compile() {
+    for query in [
+        "forall(x, y, ~empty(x) & ~empty(y) & omega-hurewicz(x * y) -> omega-hurewicz(x + y))",
+        "forall(x, y, ~empty(x) & ~empty(y) & powerfully-lindelof(x + y) -> powerfully-lindelof(x * y))",
+        "forall(x, y, ~empty(x) & ~empty(y) & delta-space(x + y) -> delta-space(x * y))",
+        "forall(x, ~empty(x) & gamma-space(x * (x + x)) -> gamma-space(x + (x + x)))",
+    ] {
+        let proof = positive_proof(load_engine(), query);
+        assert!(proof.lean.contains("prod_iff_sum"), "{query}: {}", proof.lean);
+        verify_lean(&proof.lean, query);
+    }
+}
+
 /// Both equalities must elaborate together, including their different separation guards.
 #[test]
 fn compact_diagonal_and_iweight_compile_together() {
@@ -1634,7 +1650,9 @@ fn upgraded_maps_keep_their_own_qualifiers() {
         format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))")
     };
     let light = "open_surjects(x, y) & surjects(light, x, y)";
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    // This negative check can exhaust the entire witness search. Keep the
+    // default search limits and allow time for debug builds on shared runners.
+    let budget = SearchBudget { timeout_ms: 20000, ..Default::default() };
     let unprovable = query(light, "surjects(open light, x, y)");
     let result = load_engine().run(&unprovable, budget, false).unwrap();
     assert!(!matches!(result, QueryResult::Yes { .. }), "{unprovable}\n{result:?}");
