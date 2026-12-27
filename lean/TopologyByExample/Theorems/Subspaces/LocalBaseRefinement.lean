@@ -12,11 +12,11 @@ import all TopologyByExample.Theorems.Subspaces.DiamondStar
 /-!
 # Locally countable refinements on a closed subspace under diamond-star
 
-Given one open cover and a decreasing sequence of closed sets with empty
-intersection, we find a closed subspace on which the cover has a locally
-countable open refinement. The complement is covered by a sequence of
+Given countably many open covers and a decreasing sequence of closed sets with
+empty intersection, we find a closed subspace on which each cover has a
+locally countable open refinement. The complement is covered by a sequence of
 closed sets missing the corresponding terms of the decreasing sequence.
-The closed subspace can depend on both the cover and the sequence.
+The closed subspace can depend on both the covers and the sequence.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -203,5 +203,47 @@ public theorem exists_locallyCountableRefinement_of_diamondStar_corson
   have hsub : IsEmbedding (Subtype.val : closure S → Y) := IsEmbedding.subtypeVal
   have := (metrizable_of_corson_separable (hf.comp hsub)).2
   exact IsLindelof.of_coe
+
+/-- The same closed subspace works for a prescribed sequence of covers.
+Intersect the individual closed subspaces and take a diagonal shrinking
+on the union of their complements. -/
+public theorem exists_locallyCountableRefinements_of_diamondStar_corson
+    {X : Type*} [TopologicalSpace X] [CorsonCompactSpace X] [T4Space Y]
+    (hd : DiamondStar) (hb : IsTopologicalBasis (range B)) {f : Y → X} (hf : IsEmbedding f)
+    {A : ℕ → Set (Set Y)} (ho : ∀ i, ∀ T ∈ A i, IsOpen T) (hcov : ∀ i, ⋃₀ A i = univ)
+    (hc : ∀ n, IsClosed (F n)) (ha : Antitone F) (he : ⋂ n, F n = ∅) :
+    ∃ H : Set Y, IsClosed H ∧
+      (∃ K : ℕ → Set Y, (∀ n, IsClosed (K n)) ∧ (∀ n, K n ⊆ (F n)ᶜ) ∧ Hᶜ ⊆ ⋃ n, K n) ∧
+      ∀ i, ∃ R : Set (Set H), OpenRefinement ((Set.preimage (Subtype.val : H → Y)) '' A i) R ∧
+        ∀ x : H, ∃ N ∈ 𝓝 x, {T ∈ R | (T ∩ N).Nonempty}.Countable := by
+  choose H hH hK hR using fun i ↦
+    exists_locallyCountableRefinement_of_diamondStar_corson hd hb hf (ho i) (hcov i) hc ha he
+  refine ⟨⋂ i, H i, isClosed_iInter hH, ?_, fun i ↦ ?_⟩
+  · choose K hk hs hcover using hK
+    refine ⟨fun n ↦ ⋃ i ∈ Iic n, ⋃ j ∈ Iic n, K i j, fun n ↦
+      (finite_Iic n).isClosed_biUnion fun i _ ↦ (finite_Iic n).isClosed_biUnion (fun j _ ↦ hk i j),
+      fun n ↦ iUnion₂_subset fun i _ ↦ iUnion₂_subset fun j hj ↦
+        (hs i j).trans (compl_subset_compl.mpr (ha hj)), ?_⟩
+    rw [compl_iInter]
+    refine iUnion_subset fun i ↦ (hcover i).trans (iUnion_subset fun j ↦ ?_)
+    refine subset_iUnion_of_subset (max i j) ?_
+    exact subset_iUnion₂_of_subset i (mem_Iic.mpr (le_max_left i j))
+      (subset_iUnion₂_of_subset j (mem_Iic.mpr (le_max_right i j)) (Subset.refl _))
+  · let g := Set.inclusion (iInter_subset H i)
+    have hg : Continuous g := continuous_inclusion _
+    obtain ⟨R, hr, hcount⟩ := hR i
+    refine ⟨Set.preimage g '' R, ⟨?_, ?_, ?_⟩, fun x ↦ ?_⟩
+    · rintro _ ⟨T, ht, rfl⟩
+      exact (hr.isOpen T ht).preimage hg
+    · refine eq_univ_of_forall fun x ↦ ?_
+      obtain ⟨T, ht, hx⟩ := mem_sUnion.mp (hr.cover.symm.subset (mem_univ (g x)))
+      exact mem_sUnion.mpr ⟨_, mem_image_of_mem _ ht, hx⟩
+    · rintro _ ⟨T, ht, rfl⟩
+      obtain ⟨_, ⟨U, hu, rfl⟩, htu⟩ := hr.refines T ht
+      exact ⟨_, mem_image_of_mem _ hu, preimage_mono (f := g) htu⟩
+    · obtain ⟨N, hn, hnc⟩ := hcount (g x)
+      refine ⟨g ⁻¹' N, hg.continuousAt.preimage_mem_nhds hn, (hnc.image (Set.preimage g)).mono ?_⟩
+      rintro _ ⟨⟨T, ht, rfl⟩, y, hy, hyn⟩
+      exact mem_image_of_mem _ ⟨ht, g y, hy, hyn⟩
 
 end TopologyByExample.Subspaces

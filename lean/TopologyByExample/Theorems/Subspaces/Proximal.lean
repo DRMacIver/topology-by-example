@@ -324,8 +324,8 @@ private theorem large_range_accPt (hu : ℵ₀ ≤ κ)
   exact (hm _ Sum.inr_injective).ge.not_gt hlt
 
 /-- In a T₁ subspace of a proximal space, fix a regular uncountable cardinal
-`κ`. If any two closed sets of size at least `κ` meet, then every countable
-family of such closed sets has nonempty intersection. -/
+`κ`. If any two closed sets of size at least `κ` meet, then every sequence
+of such closed sets has nonempty intersection. -/
 theorem large_closed_inter_of_proximal (hg : IsEmbedding g) (hr : κ.IsRegular) (hu : ℵ₀ < κ)
     (hd : ∀ A B : Set Z, IsClosed A → IsClosed B → Disjoint A B → κ ≤ #A → #B < κ)
     {F : ℕ → Set Z} (hc : ∀ m, IsClosed (F m)) (hl : ∀ m, κ ≤ #(F m)) :
