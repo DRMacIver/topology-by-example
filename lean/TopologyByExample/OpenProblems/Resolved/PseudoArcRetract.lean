@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.ChartWalks
+public import TopologyByExample.Theorems.ChartWalks
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37

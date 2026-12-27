@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11259
+resolution: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.lipham_unique
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.chConsistent
+points: 20
+notes: >-
+  Assuming cov(ℳ) = 𝔠, a separable Hausdorff Boolean group of
+  cardinality continuum is biconnected, has no dispersion point and
+  admits only translations as continuous injective self-maps. The proof
+  uses a separator in a measure algebra, Webster’s sign requests and a
+  coordinatewise diagonal argument. CH suffices, so this gives the
+  consistent positive side. The unconditional question remains open here.

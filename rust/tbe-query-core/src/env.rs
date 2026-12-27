@@ -16,6 +16,23 @@ use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+/// Preservation by arbitrary powers, including the zeroth power. The constant-family
+/// search and proof-producing solver must use the same laws.
+pub(crate) const POWER_PRESERVED: &[(&str, &str, &str)] = &[
+    ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
+    ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
+    ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
+    ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
+    ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
+    ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
+    ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
+    ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
+    ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
+    ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
+    ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
+    ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
+];
+
 fn structural_map(orel: &OperatorRelationDef, guards: Vec<SpaceGuard>) -> RelProvenance {
     let proof = if orel.relation == "embeds" {
         orel.embed_proof(orel.embed_quals)
@@ -96,6 +113,12 @@ pub enum ClauseLabel {
         result_expr: SpaceExpr,
         arg_exprs: [SpaceExpr; 2],
         product: bool,
+    },
+    ProductSum {
+        comparison: usize,
+        product: usize,
+        sum: usize,
+        factors: [usize; 2],
     },
     RelationalTransfer {
         source: usize,
@@ -823,6 +846,30 @@ impl DpllEnv {
         }
     }
 
+    /// The second expression to be interned installs both directions. No
+    /// auxiliary terms are generated and named constructions stay distinct.
+    fn wire_product_sum(&mut self, sid: usize, factors: [usize; 2], nonempty: usize, kb: &KbIndex) {
+        let SpaceExpr::Op { op, args } = &self.spaces[sid].expr else { return };
+        let other = SpaceExpr::Op {
+            op: if op == "product" { "sum" } else { "product" }.to_string(),
+            args: args.clone(),
+        };
+        let Some(&oid) = self.space_by_expr.get(&other) else { return };
+        let (product, sum) = if op == "product" { (sid, oid) } else { (oid, sid) };
+        let [a, b] = factors.map(|id| Lit::neg(self.cond_var(id, nonempty)));
+        for (comparison, law) in kb.kb.product_sum_comparisons.iter().enumerate() {
+            let Some(&pi) = kb.prop_idx.get(&law.property) else { continue };
+            let p = self.prop_var(product, pi);
+            let s = self.prop_var(sum, pi);
+            for (from, to) in [(p, s), (s, p)] {
+                self.add_labelled(
+                    vec![a, b, Lit::neg(from), Lit::pos(to)],
+                    ClauseLabel::ProductSum { comparison, product, sum, factors },
+                );
+            }
+        }
+    }
+
     fn wire_operator(
         &mut self,
         sid: usize,
@@ -923,6 +970,8 @@ impl DpllEnv {
                     };
                     self.add_labelled(clause, label);
                 }
+
+                self.wire_product_sum(sid, [arg_ids[0], arg_ids[1]], nonempty_ci, kb);
             }
         }
 
@@ -978,20 +1027,6 @@ impl DpllEnv {
                 }
 
                 // 1. Arbitrary-product preservation laws valid for EVERY cardinal `exp` (including 0!).
-                const POWER_PRESERVED: &[(&str, &str, &str)] = &[
-                    ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
-                    ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
-                    ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
-                    ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
-                    ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
-                    ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
-                    ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
-                    ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
-                    ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
-                    ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
-                    ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
-                    ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
-                ];
                 for &(prop_id, tactic, eng) in POWER_PRESERVED {
                     if let Some(&pi) = kb.prop_idx.get(prop_id) {
                         self.add_labelled(
@@ -1110,8 +1145,19 @@ impl DpllEnv {
             CardTermSpec::ArgFunc { arg, func } => arg_ids
                 .get(*arg)
                 .map(|&aid| self.cards.intern(CardKey::Func(aid, func.clone()))),
+            CardTermSpec::ParallelFunc { operator, func } => {
+                let other = self.spaces.iter().position(|s| {
+                    s.op.as_ref().is_some_and(|(op, args)| op == operator && args == arg_ids)
+                })?;
+                Some(self.cards.intern(CardKey::Func(other, func.clone())))
+            }
             CardTermSpec::Exp => exp_node,
             CardTermSpec::Const { id } => Some(self.cards.intern(CardKey::Const(id.clone()))),
+            CardTermSpec::Pow { base, exp } => {
+                let b = self.eval_card_term_spec(base, sid, arg_ids, exp_node)?;
+                let e = self.eval_card_term_spec(exp, sid, arg_ids, exp_node)?;
+                Some(self.cards.intern(CardKey::Pow(b, e)))
+            }
             CardTermSpec::Max { left, right } => {
                 let l = self.eval_card_term_spec(left, sid, arg_ids, exp_node)?;
                 let r = self.eval_card_term_spec(right, sid, arg_ids, exp_node)?;
@@ -1136,7 +1182,10 @@ impl DpllEnv {
         let mut exp_lean_cache: Option<Option<String>> = None;
 
         for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
-            if law.operator != op_id || self.applied_construction_laws.contains(&(sid, law_idx)) {
+            if law.operator != op_id
+                || (law.same_args && !matches!(arg_ids, [a, b] if a == b))
+                || self.applied_construction_laws.contains(&(sid, law_idx))
+            {
                 continue;
             }
             let mut guards: Vec<(usize, String, bool)> = Vec::new();
@@ -1776,6 +1825,7 @@ impl DpllEnv {
             if let Some((ref op_id, ref arg_ids)) = self.spaces[sid].op {
                 for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
                     if law.operator != *op_id
+                        || (law.same_args && !matches!(arg_ids.as_slice(), [a, b] if a == b))
                         || self.applied_construction_laws.contains(&(sid, law_idx))
                     {
                         continue;
@@ -1807,7 +1857,7 @@ impl DpllEnv {
         for _ in 0..8 {
             let mut c_changed = false;
             for sid in 0..n_spaces {
-                match cards.propagate_space_rules_bits(sid, kb, &m_true[sid]) {
+                match cards.propagate_space_rules_bits(sid, kb, &m_true[sid], &m_false[sid]) {
                     Ok(true) => c_changed = true,
                     Ok(false) => {}
                     Err(_) => return None,
@@ -2172,7 +2222,9 @@ impl DpllEnv {
                         changed = true;
                     }
                 }
-                match self.cards.propagate_space_rules_bits(sid, kb, &known_true[sid]) {
+                match self.cards.propagate_space_rules_bits(
+                    sid, kb, &known_true[sid], &known_false[sid],
+                ) {
                     Ok(true) => changed = true,
                     Ok(false) => {}
                     Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
@@ -2393,17 +2445,21 @@ impl DpllEnv {
         Ok(out)
     }
 
-    /// In space order, a product proof can finish before the projection rule is enabled.
-    /// Deleting steps from its core cannot find that shortcut. For large conflicts try
-    /// the same selectors with transfers and givens before one-space implications.
+    /// A contradiction on a product may be found before the projection rule is
+    /// activated. Try establishing the factors' own properties before applying
+    /// the transfers, leaving implications on the result until last.
     fn try_transfer_shortcut(&mut self, core: Vec<Lit>) -> Vec<Lit> {
-        // Spare short proofs the cost of another solve.
         if core.len() <= 24 || self.spaces.len() == 1 {
             return core;
         }
         let mut ordered = self.selectors.clone();
-        ordered.sort_by_key(|sel| {
-            matches!(self.stored_label_for(*sel), Some(StoredLabel::Implication { .. }))
+        ordered.sort_by_key(|&sel| match self.stored_label_for(sel) {
+            Some(StoredLabel::Implication { space, .. }) => match self.spaces[*space].expr {
+                SpaceExpr::Op { .. } => 3,
+                _ => 1,
+            },
+            Some(StoredLabel::Other(label)) if matches!(label.as_ref(), ClauseLabel::Transfer { .. }) => 2,
+            _ => 0,
         });
         match self.sat.solve(&ordered) {
             SolveResult::Unsat(other) if other.len() < core.len() => other,
@@ -2422,6 +2478,7 @@ impl DpllEnv {
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::OperatorNonempty { .. })
+                | Some(ClauseLabel::ProductSum { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
                 | Some(ClauseLabel::ImageConflict { .. })
                 | Some(ClauseLabel::HomeoInvariance { .. })

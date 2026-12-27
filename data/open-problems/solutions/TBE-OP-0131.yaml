@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0131
+resolution: equivalent
+equivalent_to: TBE-OP-0098
+points: 180
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0131_iff_op0098
+notes: >-
+  The reflection principles are equivalent in ZFC. A matrix of local
+  neighbourhood intersections transfers failure of collectionwise Hausdorff
+  reflection to a nonmetrizable Moore space with all small subspaces
+  metrizable. Conversely, a bipartite matrix records failures of proposed
+  cover members to fit inside local neighbourhoods. A reflected solution gives
+  a strong development and hence a metric. The square example refutes both
+  principles consistently. Their positive consistency is unanswered.
+  Shelah (Remarks on ℵ₁-metrizable not metrizable first countable spaces and CWH,
+  arXiv:math/9408202, Theorem 4.8, (A)⇔(B)) states an equivalence of this
+  kind for first countable Hausdorff spaces, with a brief proof. The argument
+  formalised here uses bipartite matrices and a strong development.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1630
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.lysko
+points: 60
+notes: >-
+  Every continuous idempotent binary operation on the pseudo-arc is a
+  projection. A product logarithm and a local folded chart obstruct an
+  operation with both a nonconstant row and a nonconstant column through
+  the same diagonal point. This uses the fold from Deklan Webster’s
+  formalization of Illanes’ theorem.

@@ -1,7 +1,8 @@
 ---
 name: Testing the gamma property on separable metrizable images
-kind: general
-concerns: {properties: [completely-regular, omega-lindelof, separable, metrizable]}
+kind: implication
+hypotheses: [completely-regular, omega-lindelof, projectively-gamma]
+conclusion: gamma-space
 status: lean
 lean: TopologyByExample.SelectionPrinciples.omegaGamma_of_projective
 ---

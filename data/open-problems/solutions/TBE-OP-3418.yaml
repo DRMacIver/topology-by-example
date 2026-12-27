@@ -1,0 +1,41 @@
+problem_id: TBE-OP-3418
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    points: 30
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.isomorphic_of_maAleph1_continuumEqAleph2
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+    notes: >-
+      Published: Theorem 1.1(a) of F. Cabello Sánchez, J. M. F. Castillo, W.
+      Marciszewski, G. Plebanek and A. Salguero-Alarcón, Sailing over three
+      problems of Koszmider, J. Funct. Anal. 279 (2020), 108571, proves the
+      statement under Martin's axiom, which answers the question as printed.
+      The formal proof covers every size below the continuum, and the
+      certificate is a model of Martin's axiom in which the continuum is ℵ₂.
+      Under CH both families are countable and both spaces of continuous
+      functions are isomorphic to c₀.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    points: 30
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.not_isomorphic_of_large_power
+    forcing_declaration: TopologyByExample.Forcing.smallPowerAboveContinuumIndependentOfZFC
+    notes: >-
+      Suppose κ is below the continuum and 2^κ is larger than the continuum.
+      Among the 2^κ subfamilies of size κ constructed inside one almost
+      disjoint family, at most continuum many can give any fixed isomorphism
+      type. This gives the opposite model for the catalogue statement. It
+      does not contradict the positive result under Martin's axiom in the
+      original question. The count is the one in Theorem 5.1 of Sailing over
+      three problems of Koszmider, used there for families of size
+      continuum. The case of κ below the continuum follows quickly, but we
+      have not found it stated.

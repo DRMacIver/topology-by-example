@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0674
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PathAmenability.proved
+points: 180
+notes: >-
+  Yes. Finite random walks give a left-invariant mean for path groups
+  of compact metric groups with bi-invariant distance and small Lipschitz
+  arcs. A direct construction supplies those arcs in the orthogonal group
+  and its identity component. The proof applies to the exact presentation
+  of the path group of SO(3) in the question. See Pestov, arXiv:2008.00344v4,
+  Corollary 6, for the result via Malliavin and Malliavin.

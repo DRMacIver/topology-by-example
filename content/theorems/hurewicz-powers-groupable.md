@@ -1,8 +1,8 @@
 ---
 name: Groupable ω-subcovers from Hurewicz finite powers
-kind: general
-concerns:
-  properties: [omega-choose-groupable, omega-lindelof]
+kind: implication
+hypotheses: [omega-lindelof, omega-hurewicz]
+conclusion: omega-choose-groupable
 status: lean
 lean: TopologyByExample.SelectionPrinciples.OmegaChooseGroupable.of_hurewicz_powers
 ---

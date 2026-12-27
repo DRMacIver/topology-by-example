@@ -232,7 +232,7 @@ _TEX_SYMBOLS: dict[str, str] = {
     "to": "→", "mapsto": "↦", "colon": ":", "mid": "∣", "neg": "¬", "dots": "…", "ldots": "…",
     "cdots": "⋯", "prec": "≺", "preceq": "≼", "{": "{", "}": "}", ",": " ", ";": " ", " ": " ",
     "!": "", "lbrace": "{", "rbrace": "}", "langle": "⟨", "rangle": "⟩", "|": "‖",
-    "diamondsuit": "♢", "clubsuit": "♣",
+    "diamondsuit": "♢", "clubsuit": "♣", "#": "#",
 }
 _ALPHABETS = {
     "mathbb": {**{c: chr(0x1D538 + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
@@ -308,9 +308,16 @@ def tex_to_text(latex: str, where: str = "math") -> str:
         if ch == "\\":
             cmd, i = _tex_group(latex, i)
             name = cmd[1:]
-            if name in _ALPHABETS:
+            if name == "binom":
+                top, i = _tex_group(latex, i)
+                bottom, i = _tex_group(latex, i)
+                out.append(f"({tex_to_text(top, where)} choose {tex_to_text(bottom, where)})")
+            elif name in _ALPHABETS:
                 arg, i = _tex_group(latex, i)
                 out.append("".join(_ALPHABETS[name].get(c, c) for c in arg))
+            elif name == "mathbin":
+                arg, i = _tex_group(latex, i)
+                out.extend((" ", tex_to_text(arg, where), " "))
             elif name in _PASS_THROUGH:
                 if name in ("left", "right", "bigl", "bigr", "Bigl", "Bigr"):
                     continue  # the delimiter that follows is copied as itself
