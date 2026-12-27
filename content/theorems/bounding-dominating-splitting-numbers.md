@@ -13,7 +13,7 @@ references:
 
 For $f, g \in \mathbb{N}^{\mathbb{N}}$, write $f \le^* g$ if $f(n) \le g(n)$ for all but finitely many $n \in \mathbb{N}$. A family of functions in $\mathbb{N}^{\mathbb{N}}$ is *bounded* if it has a common upper bound for $\le^*$, and *unbounded* otherwise; it is *dominating* if every $h \in \mathbb{N}^{\mathbb{N}}$ satisfies $h \le^* f$ for some member $f$ of the family. The *bounding number* $\mathfrak{b}$ is the least cardinality of an unbounded family, and the *dominating number* $\mathfrak{d}$ is the least cardinality of a dominating family.
 
-A set $S \subseteq \mathbb{N}$ *splits* an infinite set $A \subseteq \mathbb{N}$ if both $A \cap S$ and $A \setminus S$ are infinite. A *splitting family* is a family of subsets of $\mathbb{N}$ containing a member that splits every infinite subset of $\mathbb{N}$, and the *splitting number* $\mathfrak{s}$ is the least cardinality of a splitting family. With $\mathfrak{c} = 2^{\aleph_0}$,
+A set $S \subseteq \mathbb{N}$ *splits* an infinite set $A \subseteq \mathbb{N}$ if both $A \cap S$ and $A \setminus S$ are infinite. A *splitting family* is a family of subsets of $\mathbb{N}$ such that each infinite subset of $\mathbb{N}$ is split by some member of the family, and the *splitting number* $\mathfrak{s}$ is the least cardinality of a splitting family. With $\mathfrak{c} = 2^{\aleph_0}$,
 $$
 \aleph_1 \le \mathfrak{b} \le \mathfrak{d} \le \mathfrak{c},
 \qquad \aleph_1 \le \mathfrak{s} \le \mathfrak{c}.

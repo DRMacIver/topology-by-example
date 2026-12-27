@@ -69,7 +69,7 @@ theorem projection_of_level (hn : HasNestedSubcontinua X) (hf : FineChains X)
     obtain ⟨_, x, rfl⟩ := b
     exact (hl x).2
   refine ⟨⟨Set.rangeFactorization q, Subtype.val, hq.rangeFactorization,
-    continuous_subtypeVal, ?_, ?_⟩, fun _ ↦ rfl⟩
+    continuous_subtypeVal, ?_, ?_, ?_⟩, fun _ ↦ rfl⟩
   · intro x b
     constructor
     · intro hx
@@ -78,5 +78,6 @@ theorem projection_of_level (hn : HasNestedSubcontinua X) (hf : FineChains X)
     · rintro rfl
       exact (hl x).1
   · exact fun b ↦ fibre_of_positive hn hf hz (h b).1 (ht.trans_eq (h b).2.symm)
+  · exact fun b K hk hc ↦ hn K _ hk hc b.val.isCompact (h b).1.2
 
 end TopologyByExample.FibreInterpolation

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3856
+resolution: disproved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwinPatchSolution.op3856
+notes: >-
+  A ZFC counterexample to the first countable case of Question 2.4(2)
+  in Gruenhage, Generalized Metrizable Spaces, p. 473. The paired
+  Cantor patch space is Tychonoff, locally compact, first countable
+  and countably paracompact, with countable extent and a G-delta
+  diagonal. Paired limits force every continuous map to a second
+  countable Hausdorff space to identify two points. Countable extent
+  then rules out any coarser metrizable topology. The same construction
+  refutes TBE-OP-2261, TBE-OP-3856 and TBE-OP-3857.

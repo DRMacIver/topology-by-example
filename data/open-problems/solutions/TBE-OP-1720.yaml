@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1720
+resolution: proved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransversalFanSolution.op1720
+notes: >-
+  For the transversal fan on real branches, choose maximal level families with
+  pairwise countable intersections. In the resulting basis each pair of
+  distinct points lies in only countably many members, so a first-countability
+  argument gives strong monotonic monolithicity. A diagonal branch argument
+  supplies an uncountable transversal of low cutoffs, obstructing every point-
+  countable basis. The construction is in ZFC.

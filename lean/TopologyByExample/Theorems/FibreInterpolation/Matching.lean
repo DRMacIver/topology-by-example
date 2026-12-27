@@ -67,17 +67,40 @@ theorem Links.marks (h : Links F L) (hf : Fibre F) :
     ((isOpen_tip L (n - 1)).preimage continuous_subtypeVal) ⟨⟨b, hb⟩, hb'⟩
   exact ⟨⟨a, ha⟩, z, hz' _ rfl, ha', hz⟩
 
-/-- The graph of an autohomeomorphism can be carried by corresponding open links. -/
-theorem Fibre.matching (hf : Fibre F) (hn : 2 ≤ n) (hL : Links F L) (hD : Links F D) :
-    ∃ u : F ≃ₜ F, ∀ x : F, ∃ i, x.val ∈ L i ∧ (u x).val ∈ D i := by
+variable {G : Set X}
+
+theorem Fibre.match_point (hf : Fibre F) (hg : Fibre G) (x : F) (y : G) :
+    ∃ u : F ≃ₜ G, u x = y := by
   let := isCompact_iff_compactSpace.mp hf.compact
   let := isConnected_iff_connectedSpace.mp hf.connected
   let := hf.plural
+  let := isCompact_iff_compactSpace.mp hg.compact
+  let := isConnected_iff_connectedSpace.mp hg.connected
+  let := hg.plural
+  obtain ⟨x', hx⟩ := (ne_univ_iff_exists_notMem _).mp
+    ((indecomposable_of_nested hf.nested).composant_ne_univ x)
+  obtain ⟨y', hy⟩ := (ne_univ_iff_exists_notMem _).mp
+    ((indecomposable_of_nested hg.nested).composant_ne_univ y)
+  obtain ⟨u, hu, -⟩ := homeomorph_of_nested hf.nested (taut_chains hf.fine)
+    hg.nested (taut_chains hg.fine) hx hy
+  exact ⟨u, hu⟩
+
+/-- A homeomorphism between two fibres can be carried by corresponding open links. -/
+theorem Fibre.matching (hf : Fibre F) (hg : Fibre G) (hn : 2 ≤ n)
+    (hL : Links F L) (hD : Links G D) :
+    ∃ u : F ≃ₜ G, ∀ x : F, ∃ i, x.val ∈ L i ∧ (u x).val ∈ D i := by
+  let := isCompact_iff_compactSpace.mp hf.compact
+  let := isConnected_iff_connectedSpace.mp hf.connected
+  let := hf.plural
+  let := isCompact_iff_compactSpace.mp hg.compact
+  let := isConnected_iff_connectedSpace.mp hg.connected
+  let := hg.plural
   obtain ⟨C, ec, hc⟩ := hL.induced hn hf.connected.2
-  obtain ⟨E, ee, he⟩ := hD.induced hn hf.connected.2
+  obtain ⟨E, ee, he⟩ := hD.induced hn hg.connected.2
   obtain ⟨a, b, hab, ha, hb⟩ := hL.marks hf
-  obtain ⟨c, d, hcd, hc', hd⟩ := hD.marks hf
-  obtain ⟨u, -, -, hu⟩ := homeomorph_matching_chains hf.nested (taut_chains hf.fine) hab hcd
+  obtain ⟨c, d, hcd, hc', hd⟩ := hD.marks hg
+  obtain ⟨u, -, -, hu⟩ := matching_chains_between hf.nested (taut_chains hf.fine)
+    hg.nested (taut_chains hg.fine) hab hcd
     C E (by omega) (ec.trans ee.symm)
     (fun i hi ↦ ha (finCongr ec i) (subset_closure (by rw [hc] at hi; exact hi)))
     (fun i hi ↦ (hb (finCongr ec i)

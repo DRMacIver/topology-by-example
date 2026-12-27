@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import heapq
@@ -2679,22 +2679,15 @@ def _list_run_artifacts(
     return out, min_rem
 
 
-# How long a worker waits in all for siblings which have not got a runner yet.
-QUEUE_LIMIT_S = 2700
-
-
 def _check_worker_failures(
     repo: str,
     run_id: str,
     token: str,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
-) -> int:
-    """Abort fast if any persistent Lean worker job has failed/cancelled.
-
-    Return the number of worker jobs which are still queued for a runner."""
+) -> None:
+    """Abort fast if any persistent Lean worker job has failed/cancelled."""
     page = 1
     failed: list[str] = []
-    queued = 0
     while True:
         url = (
             f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
@@ -2705,13 +2698,6 @@ def _check_worker_failures(
         for j in jobs:
             name = str(j.get("name", ""))
             concl = j.get("conclusion")
-            if name.startswith("Lean worker ") and j.get("status") in (
-                "queued",
-                "waiting",
-                "pending",
-                "requested",
-            ):
-                queued += 1
             if name.startswith("Lean worker ") and concl in (
                 "failure",
                 "cancelled",
@@ -2723,14 +2709,107 @@ def _check_worker_failures(
         page += 1
     if failed:
         raise RuntimeError(f"Sibling worker job(s) failed: {', '.join(failed)}")
-    return queued
 
 
-def _next_deadline(deadline: float, t0: float, now: float, timeout_s: float, queued: int) -> float:
-    """The deadline of a wait: while siblings are queued, the timeout has not begun to run."""
-    if not queued:
-        return deadline
-    return max(deadline, min(now + timeout_s, t0 + QUEUE_LIMIT_S))
+# Jobs of this account that GitHub runs at once, as observed, and the jobs a cold build needs together.
+RUNNER_LIMIT = 40
+COLD_BUILD_JOBS = 19
+
+
+def _run_order(run: dict) -> tuple[int, int]:
+    """Pushes to main go first, then the order in which the runs were created."""
+    main = run.get("event") == "push" and run.get("head_branch") == "main"
+    return (0 if main else 1, int(run["id"]))
+
+
+def _runner_demand(jobs: list[dict]) -> tuple[bool, int]:
+    """Whether a run has passed its plan, and how many runners it still needs."""
+    plan = next((j for j in jobs if j.get("name") == "Lean plan"), None)
+    if plan is None or plan.get("status") != "completed":
+        return False, COLD_BUILD_JOBS
+    if plan.get("conclusion") == "success" and not any(
+        str(j.get("name", "")).startswith("Lean worker") for j in jobs
+    ):
+        # GitHub has not yet created the jobs that follow the plan.
+        return True, COLD_BUILD_JOBS
+    return True, sum(j.get("status") != "completed" for j in jobs)
+
+
+def may_start_build(
+    run_id: int,
+    runs: list[dict],
+    jobs_of: Callable[[int], list[dict]],
+    limit: int = RUNNER_LIMIT,
+) -> bool:
+    """Whether the runners can hold this cold build beside those with an earlier turn.
+
+    ``runs`` are the unfinished runs of the workflow. ``jobs_of`` costs a request,
+    so it is asked only until the answer is known.
+    """
+    me = next((r for r in runs if int(r["id"]) == run_id), None)
+    if me is None:
+        return True
+    others = sorted((r for r in runs if int(r["id"]) != run_id), key=_run_order)
+    # Every other run may hold a runner for its plan or its Python tests.
+    room = limit - COLD_BUILD_JOBS - len(others)
+    needed = 0
+    for run in others:
+        ahead = _run_order(run) < _run_order(me)
+        if not ahead and _run_order(me)[0] != 0:
+            break
+        started, demand = _runner_demand(jobs_of(int(run["id"])))
+        if not ahead and not started:
+            continue  # it will wait for this build of main
+        needed += demand
+        if needed > max(room, 0):
+            return False
+    return True
+
+
+def wait_turn(*, timeout_s: float = 18000.0, poll_s: float = 60.0) -> float:
+    """Hold a cold build back until there are runners for all its workers.
+
+    A worker keeps its runner while it waits for its siblings, so several cold
+    builds that each have a few runners block one another until they time out.
+    Never fails: on an error or after ``timeout_s`` the build goes ahead.
+    """
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run_id = int(os.environ["GITHUB_RUN_ID"])
+    token = os.environ["GH_TOKEN"]
+    api = f"https://api.github.com/repos/{repo}/actions"
+    etag_cache: dict[str, tuple[str, dict]] = {}
+
+    def jobs_of(other: int) -> list[dict]:
+        data, _ = _github_api_json(
+            f"{api}/runs/{other}/jobs?per_page=100", token, etag_cache=etag_cache
+        )
+        return data.get("jobs", [])
+
+    t0 = time.monotonic()
+    while True:
+        try:
+            data, remaining = _github_api_json(
+                f"{api}/workflows/checks.yml/runs?per_page=100", token, etag_cache=etag_cache
+            )
+            runs = [r for r in data.get("workflow_runs", []) if r.get("status") != "completed"]
+            ready = may_start_build(run_id, runs, jobs_of)
+        except Exception as exc:  # noqa: BLE001
+            print(f"Could not read the build queue ({exc}); going ahead.", flush=True)
+            break
+        waited = time.monotonic() - t0
+        if ready or waited >= timeout_s:
+            break
+        me = next(r for r in runs if int(r["id"]) == run_id)
+        ahead = sum(_run_order(r) < _run_order(me) for r in runs)
+        print(f"Waiting for runners after {waited:.0f}s; {ahead} earlier runs.", flush=True)
+        # All waiting builds share one hourly quota, and those far back have longest to wait.
+        delay = poll_s * min(1 + ahead, 5)
+        if remaining is not None and remaining < 300:
+            delay = max(delay, 300.0)
+        time.sleep(delay + random.uniform(0.0, 5.0))
+    waited = time.monotonic() - t0
+    print(f"Starting the build after waiting {waited:.0f}s.", flush=True)
+    return waited
 
 
 def _expected_artifacts(
@@ -2793,8 +2872,7 @@ def wait_wave(
                 f"Timed out waiting for {label} artifacts: {missing[:5]}"
             )
         if now - last_job_check >= job_check_s:
-            queued = _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
-            deadline = _next_deadline(deadline, t0, now, timeout_s, queued)
+            _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
         time.sleep(min(deadline - now, poll.next_delay(
             len(found), min_rem, len(expected) - len(found))))
@@ -3044,8 +3122,7 @@ def sync_wave(
                     f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
                 )
             if now - last_job_check >= 60.0:
-                queued = _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
-                deadline = _next_deadline(deadline, t0, now, timeout_s, queued)
+                _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
                 last_job_check = now
             time.sleep(min(deadline - now, poll.next_delay(
                 len(found), min_rem, len(expected) - len(found))))
@@ -3228,6 +3305,9 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--silo", action="store_true")
     p_wait.add_argument("--timeout", type=int, default=1500)
     p_wait.add_argument("--poll", type=float, default=2.5)
+
+    p_turn = sub.add_parser("wait-turn", help="Wait until there are runners for a cold build")
+    p_turn.add_argument("--timeout", type=float, default=18000.0)
 
     p_unpack = sub.add_parser(
         "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"
@@ -3422,6 +3502,10 @@ def main(argv: list[str] | None = None) -> int:
             timeout_s=args.timeout,
             poll_s=args.poll,
         )
+        return 0
+
+    if args.cmd == "wait-turn":
+        wait_turn(timeout_s=args.timeout)
         return 0
 
     if args.cmd == "unpack-wave":

@@ -75,9 +75,10 @@ theorem coincidence_of_fine {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
   have hjk := (C.inter_nonempty j k).mp ⟨v x, hj, hk⟩
   exact sep x i k hi hk (by omega)
 
-theorem Fibre.coincidence (hf : Fibre F) (u v : F ≃ₜ F) : ∃ x, u x = v x := by
+theorem Fibre.coincidence {G : Set X} (hf : Fibre F) (hg : Fibre G) (u v : F ≃ₜ G) :
+    ∃ x, u x = v x := by
   let := isCompact_iff_compactSpace.mp hf.compact
   let := isConnected_iff_connectedSpace.mp hf.connected
-  exact coincidence_of_fine hf.fine u.continuous v.continuous u.surjective
+  exact coincidence_of_fine hg.fine u.continuous v.continuous u.surjective
 
 end TopologyByExample.FibreInterpolation

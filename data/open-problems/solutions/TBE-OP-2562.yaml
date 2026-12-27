@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2562
+resolution: literature_resolution
+side: consistent
+points: 30
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreTraceSolution.op2562
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Van Douwen and Przymusiński, Fundamenta Mathematicae 105 (1980),
+  147–158, Theorems 1.3 and 2.3 and §4. Represent all finite membership
+  patterns on a base of size at most ℵ₁ by traces on a dense set of
+  isolated integers. Trimming the traces to fit the first containing
+  members of earlier covers gives a direct proof of developability.
+  Under CH this gives a closed embedding into a separable Moore space
+  without assuming normality. The question in ZFC remains open
+  here.

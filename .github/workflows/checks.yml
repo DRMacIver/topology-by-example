@@ -124,7 +124,8 @@ jobs:
   lean-plan:
     name: Lean plan
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Mostly waiting for a turn, in the last step.
+    timeout-minutes: 345
     permissions:
       contents: read
       actions: read
@@ -325,12 +326,20 @@ jobs:
           retention-days: 1
           overwrite: true
 
+      # Workers hold their runners while they wait for one another, so a cold build starts only when
+      # there is room for all of them.
+      - name: Wait for enough free runners
+        if: steps.mode.outputs.cold == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-turn
+
   lean-worker:
     name: Lean worker ${{ matrix.worker }}
     needs: [lean-plan]
     if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.workers_matrix != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 80  # includes up to 45 minutes until every sibling has a runner
+    timeout-minutes: 50
     permissions:
       contents: read
       actions: read
