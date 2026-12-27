@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4647
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ChainTopologies.op4647
+notes: >-
+  The chain has length ω₁. An ultrafilter 𝓤 on ω₁ containing all final segments, points z_E
+  for the sets E not in 𝓤, isolated points (ξ,E,k) and one further point x₀ give a union
+  with two Hausdorff topologies that differ only at x₀, where one requires the members of 𝓤
+  themselves in the neighbourhoods and the other only almost all isolated points above them.
+  The two topologies agree on the members of the chain. In any other compatible Hausdorff
+  topology a point with unbounded traces of all neighbourhoods would determine 𝓤, by the
+  points z_E, and therefore be x₀. The members of the chain are Hausdorff but not regular.
+points: 20

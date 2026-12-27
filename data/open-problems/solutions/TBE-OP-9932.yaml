@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9932
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op9932
+notes: >-
+  Successive coordinates make every closed set a zero set and every open set’s closure open.
+  A countable code puts one point in infinitely many members of any proposed open refinement
+  of a cover isolating an uncountable closed discrete set.
+points: 20

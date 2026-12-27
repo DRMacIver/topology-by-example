@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4635
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TotallyInitially.op4635
+notes: >-
+  Let κ = ℶ_ω, a singular cardinal, and let X be the complement of a suitable point p in the
+  space of ultrafilters on a discrete set S of size κ. The space X is regular, T₁ and
+  totally initially κ-compact, but its power with all functions from the finite subsets of κ
+  to S as exponent is not totally initially κ-compact. The finite subsets t of κ give points
+  of the power by evaluation. For a filter with a base of κ sets that contains all sets of
+  points with a given element of κ in t there is a coordinate in which every member of the
+  base has all points of S among its values, so that some finer ultrafilter projects to the
+  ultrafilter p, which does not converge in X.
+points: 20

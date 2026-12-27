@@ -1,15 +1,37 @@
 problem_id: TBE-OP-4316
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.diagonal
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 30
-notes: >-
-  MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
-  separable via the caliber of open sets. This rules out Souslin lines. A model with a
-  Souslin line hereditarily paracompact off the diagonal remains to be found.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.diagonal
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
+      separable via the caliber of open sets. This rules out Souslin lines. A model with a
+      Souslin line hereditarily paracompact off the diagonal remains to be found.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeTree.op4316
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TwistedPlane.diamondConsistent
+    notes: >-
+      Assume the diamond principle. A tree of functions from countable ordinals to the integers
+      is built by recursion so that every set of pairs of its nodes is reflected at some level;
+      such free Souslin trees are due to R. B. Jensen. The maximal branches, ordered
+      lexicographically, form a Souslin line in which the cones of nodes are a base. Off the
+      diagonal, the square splits into open pieces according to the level at which two branches
+      separate, and freeness makes every piece hereditarily Lindelöf. So every subspace of the
+      complement of the diagonal is a topological sum of regular Lindelöf spaces, hence
+      paracompact. This gives the existence half of the question of H. R. Bennett and D. J.
+      Lutzer. Together with the result that there are no Souslin lines under Martin's axiom for
+      ℵ₁, the statement is independent of ZFC.
+    points: 30

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4721
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TotallyInitially.op4721
+notes: >-
+  Let κ = ℶ_ω, a singular cardinal. There is a locally compact Hausdorff space which is
+  totally initially κ-compact but not κ-total. It is the complement of a point p in the
+  space of ultrafilters on a discrete set S of size κ, so S is a set of size κ which is not
+  total. For every family of κ members U_j of p there are members V_f of p, for the
+  functions f from κ to 2, such that V_f ∩ V_g is contained in U_j up to a small set when j
+  is the least argument at which f and g differ; p is constructed by a recursion of length
+  2^κ which uses up an independent family, as in K. Kunen's construction of weak P-points. A
+  diagonal argument then shows that no filter with a base of κ sets on the space converges
+  to p.
+points: 20

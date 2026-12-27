@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1390
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IrresolvableBaire.op1390
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+notes: >-
+  If V = L, there is no infinite Tychonoff connected pseudocompact irresolvable space, since
+  completely regular pseudocompact spaces are Baire spaces. If V = L, every nonempty Baire
+  space X without isolated points is resolvable; this is a consequence of work of K. Kunen,
+  A. Szymański and F. Tall (Baire irresolvable spaces and ideal theory, 1986). Otherwise X
+  has a nonempty open subset in which every set with empty interior is nowhere dense, and
+  the generic ultrapowers for the ideal of nowhere dense sets are well founded. The least
+  ordinal moved by such an embedding of L into itself is definable, hence not moved. The
+  formal proof uses no generic extensions: it compares two countable elementary subsets of a
+  level of the constructible hierarchy, namely the values at a suitable point of countably
+  many functions on X, and the values of those among them which are locally constant on a
+  dense open set. Only the consistency of the negation is shown; whether the existence of
+  such a space is consistent relative to large cardinals is not addressed.
+points: 30
