@@ -1,5 +1,5 @@
 ---
-name: 'Recognizing two points in the same orbit'
+name: 'Recognising two points in the same orbit'
 order: 13
 status: lean
 lean: TopologyByExample.WeakProduct.Switch.orbit_iff

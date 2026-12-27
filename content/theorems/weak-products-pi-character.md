@@ -8,7 +8,7 @@ lean: TopologyByExample.WeakProduct.not_countable_pi_character
 ## Statement
 
 A [weak product](weak-products-normality.md) of uncountably
-many nontrivial T₁ spaces cannot have
+many [$T_1$](../properties/t1.md) spaces with at least two points each cannot have
 [countable $\pi$-character](../properties/countable-pi-character.md).
 
 ## Proof

@@ -9,7 +9,7 @@ lean: TopologyByExample.WeakProduct.Switch.strong_deformation
 Suppose $G$ is contractible and fix $x\in M(G,I,L)$. Put
 $a_i=x_i$ if $x_i\in G$ and $a_i=1$ otherwise. The subspace
 of tuples with entries in $\{a_i,\star\}$ is a strong deformation
-retract, with one point in each [component](components.md).
+retract.
 
 ## Proof
 
@@ -28,4 +28,6 @@ $$
 This fixes $a_i$ throughout and ends at $a_i$. The support of the
 result is contained in $S(x)\cup S(y)$, and each coordinate is
 continuous in $t$ and $y$ since the two summands are clopen.
-Hence this is the required deformation. $\blacksquare$
+Hence this is the required deformation. By the
+[component criterion](components.md) the retract has exactly one point in
+each component. $\blacksquare$

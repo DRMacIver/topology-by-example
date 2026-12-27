@@ -17,7 +17,7 @@ if and only if every finite subproduct is weakly infinite-dimensional.
 *From finite subproducts to the weak product.* We first handle
 countable sets of coordinates. The corresponding weak subproduct is
 metrizable, hence completely normal. Its countably many finite faces
-are closed and cover it. The [closed cover theorem](weak-dimension-closed-cover.md)
+are closed and cover it. The [closed cover theorem](weakly-infinite-dimensional-closed-cover.md)
 therefore gives weak infinite-dimensionality.
 
 Now take any sequence of disjoint closed pairs $A_n,B_n$ in

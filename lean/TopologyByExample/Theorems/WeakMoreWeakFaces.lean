@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.WeakMoreWeakProjection
-public import TopologyByExample.Theorems.WeakMoreWeakUnion
+public import TopologyByExample.Theorems.WeakDimensionUnion
 public import TopologyByExample.Theorems.WeakProductLindelof
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
@@ -62,10 +62,17 @@ theorem weak_part (b : ∀ i, X i)
     have : ∀ j : J, (uniformity (X j.val)).IsCountablyGenerated :=
       fun j ↦ pseudoMetrizableSpaceUniformity_countably_generated (X j.val)
     exact IsEmbedding.subtypeVal.metrizableSpace
-  refine weak_of_cover (fun F : Finset J ↦ fill c F.finite_toSet)
-    (fun F ↦ Covers.closed_fill c F.finite_toSet) (fun F ↦ ?_) covered
-  exact restricted_face h (u := fun i : F ↦ i.val.val)
-    (fun _ _ he ↦ Subtype.ext (Subtype.ext he))
+  obtain ⟨g, hg⟩ := exists_surjective_nat (Finset J)
+  refine PolishSpaces.weaklyInfiniteDimensional_of_countable_union
+    (F := fun n ↦ range (fill c (g n).finite_toSet)) (eq_univ_of_forall fun x ↦ ?_) fun n ↦ ?_
+  · obtain ⟨F, hF⟩ := covered x
+    obtain ⟨n, rfl⟩ := hg F
+    exact mem_iUnion.mpr ⟨n, hF⟩
+  have : WeaklyInfiniteDimensionalSpace (Face (fun j : J ↦ X j.val) (g n : Set J)) :=
+    restricted_face h (u := fun i : g n ↦ i.val.val)
+      (fun _ _ he ↦ Subtype.ext (Subtype.ext he))
+  exact PolishSpaces.weaklyInfiniteDimensionalSpace_of_isClosedEmbedding
+    (Covers.closed_fill c (g n).finite_toSet).isEmbedding.toHomeomorph.symm.isClosedEmbedding
 
 end Dimension
 
