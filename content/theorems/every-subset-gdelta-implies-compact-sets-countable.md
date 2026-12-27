@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [every-subset-gdelta]
 conclusion: compact-sets-countable
 status: lean
-lean: TopologyByExample.EverySubsetGDelta.compactSetsCountable
+lean: TopologyByExample.EverySubsetGDelta.all_compact_sets_countable
 ---
 ## Statement
 

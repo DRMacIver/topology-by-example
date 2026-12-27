@@ -36,5 +36,41 @@ the pinned library and supply the corresponding theorem or example pages.
 Use the [working method](../../../docs/agents/working-method.md) for staged
 proofs, review and integration. Return persistent gaps after a bounded search.
 
+## First integration
+
+The comparison fixes the space and construction inventory at the same
+72,544 profiles on both sides. A proof excludes the assignment with true
+premises and false conclusion in the joint unconditional theory used by
+[the pair audit](../../../src/topology_by_example/pair_coverage.py).
+A refutation requires one profile with all these signs. The rows with two
+premises count each unordered pair once and omit the premises themselves
+from the conclusions. Impossible premises are counted separately.
+
+| Question | At `100bf0cf6f` | After the first integration |
+| --- | ---: | ---: |
+| Single premise, proved | 3,018 | 3,060 |
+| Single premise, counterexample | 53,842 | 53,887 |
+| Single premise, neither in ZFC | 326 | 239 |
+| Incompatible positive pairs | 6 | 10 |
+| Two premises, positive conclusion, proved | 94,322 | 96,092 |
+| Two premises, positive conclusion, counterexample | 1,143,791 | 1,145,565 |
+| Two premises, positive conclusion, neither in ZFC | 29,615 | 24,503 |
+| Two premises, negative conclusion, proved | 9,974 | 10,830 |
+| Two premises, negative conclusion, counterexample | 1,250,986 | 1,251,105 |
+| Two premises, negative conclusion, neither in ZFC | 6,768 | 4,225 |
+
+Among the main reductions, a Q-space has a small diagonal and its compact
+subsets are countable. A continuous map from a completely Baire second
+countable space into a Δ-space has countable range. The paired Moore
+space refutes the implication from the Rothberger property to a Lindelöf
+square. Complete Baireness follows from local compactness and
+well-filteredness together. The real direct sum is not weakly Volterra.
+
+The individual proofs and the prose were checked separately, followed by
+the compiled catalogue check. Comparing the signed problem search
+(`tools/forcing_discovery.py frontier-crossjoin --leads-only --format json`)
+before and after this integration found no additional problem IDs or
+directions. The award check found no orphaned solution declarations.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

@@ -5,6 +5,7 @@ hypotheses: [contains-beta-nat]
 conclusion: ~compact-sets-countable
 status: lean
 lean: TopologyByExample.ContainsBetaNat.not_compactSetsCountable
+lean_proof: 'TopologyByExample.ContainsBetaNat.not_compactSetsCountable (X := X) inferInstance'
 ---
 ## Statement
 

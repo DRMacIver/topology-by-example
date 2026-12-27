@@ -98,7 +98,7 @@ theorem countable_of_countablyCompact [CountablyCompactSpace X] (h : EverySubset
     exact (disjoint_left.mp (hd _) hv hu).elim
 
 /-- The Q-space property passes to compact subspaces. -/
-theorem compactSetsCountable (h : EverySubsetGDelta X) : CompactSetsCountable X := by
+theorem all_compact_sets_countable (h : EverySubsetGDelta X) : CompactSetsCountable X := by
   intro K hk
   have := isCompact_iff_compactSpace.mp hk
   exact countable_of_countablyCompact (h.of_injective continuous_subtypeVal Subtype.val_injective)
