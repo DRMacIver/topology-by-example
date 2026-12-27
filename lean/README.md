@@ -250,6 +250,25 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   calculates degree-zero rank, with applications to
   [Julia sets](TopologyByExample/Theorems/ComplexDynamics/QuadraticHomology.lean)
   and [marked loci](TopologyByExample/Spaces/Mandelbrot/MarkedHomology.lean).
+* [The twice-punctured plane](TopologyByExample/Spaces/TwicePuncturedPlane.lean)
+  [deforms onto two tangent circles](TopologyByExample/Theorems/PlaneTopology/TwoPunctureHomotopy.lean).
+  Together with the circle it models
+  [ordered triples](TopologyByExample/Spaces/OrderedPlaneTriples.lean) up to homotopy.
+  [Rotating inverse branches](TopologyByExample/Theorems/ComplexDynamics/RotatingBranch.lean)
+  realise the two factors as [coordinates of escaping orbits](TopologyByExample/Theorems/ComplexDynamics/EscapeTriangleSections.lean).
+  [EscapeConfigurations](TopologyByExample/Theorems/ComplexDynamics/EscapeConfigurations.lean)
+  splits the pure braid group on three strands off their fundamental group.
+* [Independent loops](TopologyByExample/Theorems/IndependentLoops.lean)
+  and [independent homology classes](TopologyByExample/Theorems/IndependentHomology.lean)
+  give lower bounds for the [groups of escaping pairs](TopologyByExample/Spaces/QuadraticEscapeGroups.lean).
+  [CountableHomology](TopologyByExample/Theorems/CountableHomology.lean)
+  bounds homology in locally contractible hereditarily Lindelöf spaces.
+  [EuclideanDetection](TopologyByExample/Theorems/EuclideanDetection.lean)
+  tests classes on open subsets by punctures.
+  [FieldTests](TopologyByExample/Theorems/FieldTests.lean)
+  passes from fields to integral homology. In particular
+  [homology above degree two vanishes for escaping pairs](TopologyByExample/Spaces/QuadraticEscapeHigher.lean),
+  obstructing a homotopy section for four or more points.
 
 ### Partition topologies
 
