@@ -674,6 +674,25 @@
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
 
+- id: spadaro-noetherian-2012
+  kind: reference
+  authors: [Santi Spadaro]
+  title: On two topological cardinal invariants of an order-theoretic flavour
+  year: 2012
+  url: https://arxiv.org/abs/1212.5725v1
+- id: wu-kurepa-2025
+  kind: reference
+  authors: [Fanxin Wu]
+  title: Two-cardinal Kurepa Hypotheses
+  year: 2025
+  url: https://arxiv.org/abs/2510.08860v2
+- id: basak-et-al-kurepa-2026
+  kind: reference
+  authors: [Dianthe Basak, Matteo Casarosa, Chris Lambie-Hanson, Pedro Marun, Boban Veličković, Alessandro Vignati]
+  title: Higher derived limits, Kurepa families and Chang’s Conjecture
+  year: 2026
+  url: https://arxiv.org/abs/2611.18011v1
+
 - id: galindo-recoder-tkachenko-2010
   kind: reference
   authors: [Jorge Galindo, Luis Recoder-Núñez, Mikhail Tkachenko]
