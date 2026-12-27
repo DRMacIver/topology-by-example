@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Cohen.Tower
-public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 

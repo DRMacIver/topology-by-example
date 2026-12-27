@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.ProperTreeAxiom.SmallForcing
 import TopologyByExample.Forcing.Cohen.ChainCondition
 import TopologyByExample.Forcing.Cohen.ClubGuessing

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Set.Card
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Cardinals.Finite
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Powerset

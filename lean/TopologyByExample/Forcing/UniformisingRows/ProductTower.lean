@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.UniformisingRows.ProductParts
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.NSVTower.Extension
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
-import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 
 /-!
 # A tower with Martin's axiom from a ccc product
@@ -79,13 +79,13 @@ private theorem value_mem_nsvPosetP (hA : ∀ α ∈ aleph1In V₀, apply A α =
 
 namespace ProductMartin
 
-/-- **The posets of the tower are `σ`-centred.** -/
+/-- The posets of the tower are `σ`-centred. -/
 theorem isSigmaCentredIn_nsvPoset
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hcω : c ⊆ ZFSet.omega)
     (hA : ∀ α ∈ aleph1In V₀, apply A α = apply B α ∩ c) (hAV : A ∈ V) {C : ZFSet.{u}}
     (hC : C ∈ clubsIn V₀) (hAN : A ∈ N) (hCN : C ∈ N) :
-    nsvIsSigmaCentredIn N (nsvPoset N A C hAN hCN) := by
+    IsSigmaCentredIn N (nsvPoset N A C hAN hCN) := by
   have hVN := hM.subset
   have hC₀ : C ∈ V₀ := (mem_clubsIn.mp hC).1
   have hCV := hV hC₀
@@ -136,7 +136,7 @@ theorem isSigmaCentredIn_nsvPoset
         (by simp [hH, hCN])).of_iff fun _ _ ↦ Iff.rfl) fun x hx ↦ by
           obtain ⟨q, hq, n, hn, h⟩ := hm x hx
           exact ⟨n, hn, q, hq, h⟩
-  refine ⟨f, hf, hP ▸ hff, fun n hn F hF hFn ↦ ?_⟩
+  refine isSigmaCentredIn_iff_exists_colouring.mpr ⟨f, hf, hP ▸ hff, fun n hn F hF hFn ↦ ?_⟩
   rw [mem_finSubsetsIn_iff (nsvPoset N A C hAN hCN).P_mem] at hF
   obtain ⟨r, hr, hrF⟩ := exists_mem_filter_forall (Q := nsvProdPoset V₀ V hV hB hc) hH1 hd
     (K := K n) (fun x q r h hrq ↦ hKle h hrq) hF.2 fun x hx ↦ by
@@ -160,7 +160,7 @@ theorem isSigmaCentredIn_nsvPoset
 /-- Martin's axiom for the restricted posets of a club which contains a club of `V`. -/
 theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{u}}
     (hA : A ∈ V) (hC₀ : C₀ ∈ V) (hC : C ∈ N) (hCC : C₀ ⊆ C)
-    (hc : nsvIsSigmaCentredIn N (nsvPoset N A C₀ (h.subset hA) (h.subset hC₀))) :
+    (hc : IsSigmaCentredIn N (nsvPoset N A C₀ (h.subset hA) (h.subset hC₀))) :
     MartinForRestrictedNSVIn N A C := by
   intro S₀ h₀ S₁ h₁ D hD hdense
   have hAN := h.subset hA
@@ -204,7 +204,7 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
   · obtain ⟨_, hq, F₀, hF₀, F₁, hF₁, rfl, hD⟩ := hGm ξ hξ
     exact ⟨F₀, hFN hF₀, F₁, hFN hF₁, hP.mp (hGP hq), hq, hD⟩
 
-/-- **The tower.** The tower `A` has `σ`-centred posets in `N`, and all restrictions of its posets
+/-- The tower `A` has `σ`-centred posets in `N`, and all restrictions of its posets
 satisfy Martin's axiom for `ℵ₁` dense sets. -/
 theorem existsMartinNSVTowerIn
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
@@ -217,10 +217,10 @@ theorem existsMartinNSVTowerIn
   obtain ⟨C₀, hC₀, hC₀c, hC₀C⟩ := hclub C hC hCc
   have h := hM.isSigmaCentredIn_nsvPoset h1 hcω hA hAV (mem_clubsIn.mpr ⟨hC₀, hC₀c⟩)
     (hM.subset hAV) (hM.subset (hV hC₀))
-  exact ⟨h.mono (fun _ h ↦ h) rfl _ _ _ hC hC₀C,
+  exact ⟨(isReduct_nsvPoset (fun _ h ↦ h) rfl _ _ _ hC hC₀C).isSigmaCentredIn (fun _ h ↦ h) h,
     hM.martinForRestrictedNSVIn hAV (hV hC₀) hC hC₀C h⟩
 
-/-- **Products with Souslin trees.** If `U` is trivial, then the product of `U × Π` with a Souslin
+/-- If `U` is trivial, then the product of `U × Π` with a Souslin
 tree of `N` is ccc in `N`. -/
 theorem hasCCC_souslinTree_prod
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
@@ -276,7 +276,7 @@ theorem hasCCC_souslinTree_prod
           (PureDelta0.isPair 0 3 5))))))).toDefinable2 (M := N) [S, R.P, U.P, hP.poset.P]
             (by simp [hS, R.P_mem, hUP, hVN hP.poset.P_mem])).of_iff fun _ _ ↦ Iff.rfl
     refine HasCCC.of_relation (prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
-      hsc.isSigmaCentredIn (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
+      hsc (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
     · obtain ⟨t, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨x', hx', p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ht⟩, t, ht, _, hb, x', hx', p, hp, rfl, rfl, rfl⟩

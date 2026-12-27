@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 
 /-!
 # A forcing axiom in the last model

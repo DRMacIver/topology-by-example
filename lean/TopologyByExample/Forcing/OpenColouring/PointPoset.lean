@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.Cardinals.Finite

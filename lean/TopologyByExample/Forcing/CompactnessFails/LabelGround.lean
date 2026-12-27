@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Models
 public import TopologyByExample.Forcing.CompactnessFails.Ground
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler

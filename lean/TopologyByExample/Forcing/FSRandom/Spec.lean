@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TopologyByExample.Forcing.Cardinals.CountablePowers

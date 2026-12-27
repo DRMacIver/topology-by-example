@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Names.Decisions
 public import TopologyByExample.Forcing.Souslin.Levels
+public import TopologyByExample.Forcing.Souslin.Poset
 
 /-!
 # Forcing with a Souslin tree

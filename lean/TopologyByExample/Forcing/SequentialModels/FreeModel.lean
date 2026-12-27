@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 public import TopologyByExample.Forcing.SequentialModels.FreeIteration

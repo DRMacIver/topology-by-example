@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!

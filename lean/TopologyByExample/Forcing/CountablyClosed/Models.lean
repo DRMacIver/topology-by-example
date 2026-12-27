@@ -17,16 +17,13 @@ public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.CountablyClosed.Diamond
 public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
-public import TopologyByExample.Forcing.NSVTower.Amalgamation
 public import TopologyByExample.Forcing.NSVTower.ChainCondition
 public import TopologyByExample.Forcing.NSVTower.CohenTower
 public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Model
 public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.CCCClubs
@@ -497,7 +494,7 @@ theorem exists_ctm_martin_nsvTower_profile :
     have hPEq : nsvPosetP M₆.carrier A C₀ = nsvPosetP M₁.carrier A C₀ :=
       nsvPosetP_eq_of_aleph1_eq hSub16 h1Eq16 hC₀M₁
     have hCCC₀ : HasCCC M₆.carrier (nsvPoset M₆.carrier A C₀ hAM₆ hC₀M₆) :=
-      nsvIsSigmaCentredIn_implies_hasCCC
+      isSigmaCentredIn_implies_hasCCC _
         (nsvPoset_isSigmaCentredIn_of_separating_seq hAM₆ hC₀M₆ (hSub26 hXSeqM₂)
           fun F₀ F₁ hF => hSep F₀ F₁ (hPEq ▸ hF))
     exact nsvPoset_hasCCC_of_subset hAM₆ hC₀M₆ hCM₆

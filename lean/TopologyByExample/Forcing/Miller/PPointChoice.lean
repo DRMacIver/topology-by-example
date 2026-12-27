@@ -16,8 +16,6 @@ public import TopologyByExample.Forcing.Sequence.Finite
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-import TopologyByExample.Forcing.MartinAxiom.Towers
-import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # Approximations to a colour along steps of Miller forcing

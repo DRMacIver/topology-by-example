@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ColumnModels.RandomSuccessor
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity

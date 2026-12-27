@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
@@ -145,7 +146,7 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
   have hVc : IsCountableIn N (finSubsetsIn N (ZFSet.prod r₀ ZFSet.omega)) :=
     hasInjectionIn_finSubsetsIn hV hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hr₀ hω hr₀c isCountableIn_omega)
-  obtain ⟨a, haV, hau⟩ := CoherentTree.exists_uncountable_class hK₁ hVF hVc hK₁u
+  obtain ⟨a, haV, hau⟩ := exists_uncountable_class hK₁ hVF hVc hK₁u
     (R := fun k a ↦ ∀ x ∈ r₀, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ a ↔ Tr g k x n)
     (by zfdef [hgd]) fun k hk ↦ by
       have hkN := trans hK₁ hk

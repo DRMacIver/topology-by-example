@@ -311,49 +311,14 @@ theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ 
   have hprod : HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) :=
     prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC S hS hT) fun H hH ↦
       (hthin H hH).thinIn (subset_genericExtension _ hH.one_mem)
-  -- the dense sets of conditions which colour a given element
-  let F := ZFSet.sep (fun A ↦ ∃ x ∈ X, (∀ p ∈ A, p ∈ Q.P ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) ∧
-    ∀ p ∈ Q.P, (∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) → p ∈ A) (powersetIn N.carrier Q.P)
-  have hin (x p : ℕ) : DefinablePred N.carrier (fun ρ ↦ ∃ n ∈ ZFSet.omega,
-      ZFSet.pair (ρ x) n ∈ ρ p) := (Delta0Pred.bex_const trans omega_mem
-    (Delta0Pred.pair_mem trans nonempty (x + 1) 0 (p + 1))).toDefinable
-  have hF : F ∈ N.carrier := sep_mem_of_definable ((DefinablePred.bex_const trans hX
-    ((DefinablePred.ball trans 1 ((DefinablePred.mem_const Q.P_mem 0).and (hin 1 0))).and
-      (DefinablePred.ball_const trans Q.P_mem ((hin 1 0).imp
-        (DefinablePred.mem nonempty 0 2))))).of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem Q.P_mem)
-  have hFm {A} (h : A ∈ F) : ∃ x ∈ X, A = coloured N.carrier X D x := by
-    obtain ⟨-, x, hx, h₁, h₂⟩ := ZFSet.mem_sep.mp h
-    exact ⟨x, hx, ZFSet.ext fun p ↦ ⟨fun hp ↦ ZFSet.mem_sep.mpr (h₁ p hp), fun hp ↦
-      h₂ p (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hp).2⟩⟩
-  have hFx {x} (hx : x ∈ X) : coloured N.carrier X D x ∈ F :=
-    ZFSet.mem_sep.mpr ⟨(mem_powersetIn Q.P_mem).mpr ⟨coloured_mem hX hD (trans hX hx),
-      ZFSet.sep_subset⟩, x, hx, fun p hp ↦ ZFSet.mem_sep.mp hp, fun p hp h ↦
-        ZFSet.mem_sep.mpr ⟨hp, h⟩⟩
-  have hFi : HasInjectionIn N.carrier F (aleph1In N.carrier) := by
-    refine hasInjectionIn_trans hF hX h1 (hasInjectionIn_of_hasSurjectionIn hF hX ?_) hXi
-    let R (x A : ZFSet.{u}) := (∀ p ∈ A, p ∈ Q.P ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) ∧
-      ∀ p ∈ Q.P, (∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) → p ∈ A
-    have hR : Definable2 N.carrier R :=
-      ((DefinablePred.ball trans 1 ((DefinablePred.mem_const Q.P_mem 0).and (hin 1 0))).and
-        (DefinablePred.ball_const trans Q.P_mem ((hin 1 0).imp
-          (DefinablePred.mem nonempty 0 2)))).of_iff fun _ _ ↦ Iff.rfl
-    have he {x A} (h : R x A) : A = coloured N.carrier X D x :=
-      ZFSet.ext fun p ↦ ⟨fun hp ↦ ZFSet.mem_sep.mpr (h.1 p hp), fun hp ↦
-        h.2 p (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hp).2⟩
-    obtain ⟨g, hg, hgf, hgs⟩ := Singular.select_rel hX hF hR fun x hx ↦
-      ⟨_, hFx hx, fun p hp ↦ ZFSet.mem_sep.mp hp, fun p hp h ↦ ZFSet.mem_sep.mpr ⟨hp, h⟩⟩
-    refine ⟨g, hg, hgf, fun A hA ↦ ?_⟩
-    obtain ⟨x, hx, rfl⟩ := hFm hA
-    obtain ⟨A, hA, -⟩ := hgf.2 x hx
-    exact ⟨x, hx, he (hgs x A hA) ▸ hA⟩
   have hirr (x) : ZFSet.pair x x ∉ D := (hthin b hb).irrefl x
-  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := hMA Q hprod (hasInjectionIn_colourPoset hXi) F hF hFi
-    fun A hA ↦ by
-      obtain ⟨x, hx, rfl⟩ := hFm hA
-      exact coloured_dense hx (hirr x)
+  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := HasFiltersFor.exists_filter (hMA Q hprod
+    (hasInjectionIn_colourPoset hXi)) h1 hX hXi
+    (R := fun x p ↦ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) (by zfdef) fun x hx p hp ↦
+      have ⟨q, hq, hle⟩ := coloured_dense hx (hirr x) p hp
+      ⟨q, hle, (ZFSet.mem_sep.mp hq).2⟩
   obtain ⟨x, hx, y, hy, n, hn, hxc, hyc, hxy⟩ := hcol _ (sUnion_mem hH) fun x hx ↦ by
-    obtain ⟨p, hp, h⟩ := hmeet _ (hFx hx)
-    obtain ⟨-, n, hn, h⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨p, hp, n, hn, h⟩ := hmeet x hx
     exact ⟨n, hn, ZFSet.mem_sUnion.mpr ⟨p, hp, h⟩⟩
   obtain ⟨p, hp, hxp⟩ := ZFSet.mem_sUnion.mp hxc
   obtain ⟨q, hq, hyq⟩ := ZFSet.mem_sUnion.mp hyc

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
+public import TopologyByExample.Forcing.MartinAxiom.Centred
 import TopologyByExample.Forcing.Cardinals.CountableCovers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

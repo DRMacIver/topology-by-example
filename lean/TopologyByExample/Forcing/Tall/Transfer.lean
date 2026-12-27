@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tall.Filters
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 
 /-!
 # Meeting dense requirements in small posets
@@ -14,7 +15,8 @@ import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 Pull an order of size at most ℵ₂ back to ω₂, and push the resulting directed set forward.
 Dense requirements may be given by a definable relation indexed by a set of size at most ℵ₂.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -26,44 +28,6 @@ namespace TopologyByExample.Forcing.Tall
 open TransitiveModel
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
-
-/-- A surjection taking zero to the top of the order. -/
-theorem onto (Q : ForcingPoset N) (hW : W ∈ N) (h0 : ∅ ∈ W)
-    (hi : HasInjectionIn N Q.P W) :
-    ∃ π ∈ N, ZFSet.IsFunc W Q.P π ∧ apply π ∅ = Q.one ∧
-      ∀ p ∈ Q.P, ∃ x ∈ W, apply π x = p := by
-  obtain ⟨s, hs, hsf, hss⟩ := hasSurjectionIn_of_hasInjectionIn Q.P_mem hW Q.one_mem_P hi
-  obtain ⟨a, ha, hat⟩ := hss _ Q.one_mem_P
-  have haN := trans hW ha
-  let U (x p : ZFSet.{u}) := (x = ∅ ∧ ZFSet.pair a p ∈ s) ∨
-    (x = a ∧ ZFSet.pair ∅ p ∈ s) ∨ (x ≠ ∅ ∧ x ≠ a ∧ ZFSet.pair x p ∈ s)
-  have hu : Definable2 N U := by zfdef
-  have hsi := isFunction_of_isFunc hsf
-  have hsp {x : ZFSet.{u}} (hx : x ∈ W) : ZFSet.pair x (apply s x) ∈ s :=
-    pair_apply_mem hsi ((dom_eq_of_isFunc hsf).symm ▸ hx)
-  obtain ⟨π, hπ, hπf, hπs⟩ := exists_selector_of_definable hW Q.P_mem hu fun x hx ↦ by
-    by_cases h : x = ∅
-    · exact ⟨_, Q.one_mem_P, Or.inl ⟨h, hat⟩⟩
-    by_cases h' : x = a
-    · exact ⟨_, apply_mem_codomain hsf h0, Or.inr (Or.inl ⟨h', hsp h0⟩)⟩
-    exact ⟨_, apply_mem_codomain hsf hx, Or.inr (Or.inr ⟨h, h', hsp hx⟩)⟩
-  have hz : apply π ∅ = Q.one := by
-    rcases hπs ∅ h0 with ⟨-, h⟩ | ⟨he, h⟩ | ⟨he, -⟩
-    · exact hsi.2 _ _ _ h hat
-    · exact hsi.2 _ _ _ (he ▸ h : ZFSet.pair a (apply π ∅) ∈ s) hat
-    · exact (he rfl).elim
-  refine ⟨π, hπ, hπf, hz, fun p hp ↦ ?_⟩
-  obtain ⟨x, hx, hxp⟩ := hss p hp
-  by_cases h : x = a
-  · exact ⟨_, h0, hz.trans (hsi.2 _ _ _ hat (h ▸ hxp))⟩
-  by_cases h' : x = ∅
-  · subst x
-    refine ⟨a, ha, ?_⟩
-    rcases hπs a ha with ⟨he, -⟩ | ⟨-, h⟩ | ⟨-, he, -⟩
-    exacts [(h he.symm).elim, hsi.2 _ _ _ h hxp, (he rfl).elim]
-  refine ⟨x, hx, ?_⟩
-  rcases hπs x hx with ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, -, hs⟩
-  exacts [(h' he).elim, (h he).elim, hsi.2 _ _ _ hs hxp]
 
 private theorem accept_of_pullback {Q : ForcingPoset N} (hc : HasCCC N Q)
     {R π : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc W Q.P π) (hπ0 : apply π ∅ = Q.one)
@@ -131,7 +95,7 @@ theorem RowsFor.meetAt {A : ZFSet.{u} → Prop} {C : ForcingPoset N → Prop}
   intro Q hc hQ A hA hi D hD hd
   have hP := Q.P_mem
   have hL := Q.le_mem
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := onto Q hW h0 hQ
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_surjection_map_empty Q hW h0 hQ
   have hpf := isFunction_of_isFunc hπf
   have hpp {x} (hx : x ∈ W) : ZFSet.pair x (apply π x) ∈ π :=
     pair_apply_mem hpf ((dom_eq_of_isFunc hπf).symm ▸ hx)
@@ -192,36 +156,16 @@ abbrev Meet (N : Set ZFSet.{u}) [TransitiveModel N] : Prop := MeetAt N (aleph2In
 theorem Rows.meet (h : Rows N (aleph1In N) (aleph2In N)) : Meet N :=
   h.meetAt aleph2In_mem (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
+/-- Definable dense requirements include the members of a family of dense sets in the model. -/
+theorem MeetFor.hasFiltersFor {C : ForcingPoset N → Prop} (h : MeetFor N W C) {Q : ForcingPoset N}
+    (hc : C Q) (hQ : HasInjectionIn N Q.P W) : HasFiltersFor N Q W := by
+  intro A hA hi hd
+  obtain ⟨H, hH, hHP, hdir, hm⟩ := h Q hc hQ A hA hi (fun a p ↦ p ∈ a) (by zfdef)
+    fun a ha p hp ↦ (hd a ha p hp).imp fun q hq ↦ ⟨hq.2.mem_left, hq⟩
+  exact Q.exists_filter_of_meets hH hHP hdir hm
+
 /-- The version for orders on ω₁ gives Martin's axiom at ℵ₁. -/
-theorem Rows.martin (h : Rows N (aleph1In N) (aleph1In N)) : MartinAxiomAleph1In N := by
-  intro Q hc hQ A hA hi hd
-  have hm := h.meetAt aleph1In_mem (omega_subset_aleph1In ZFSet.omega_zero)
-  have hp := Q.P_mem
-  have hl := Q.le_mem
-  obtain ⟨H, hH, hs, hdir, hit⟩ := hm Q hc hQ A hA hi (fun a p ↦ p ∈ a)
-    (by zfdef) fun a ha p hp ↦ by
-      obtain ⟨q, hq, hle⟩ := hd a ha p hp
-      exact ⟨q, (ZFSet.pair_mem_prod.mp (Q.le_subset hle)).1, hq, hle⟩
-  let B := ZFSet.sep (fun p ↦ ZFSet.pair Q.one p ∈ Q.le ∨ ∃ x ∈ H, ZFSet.pair x p ∈ Q.le) Q.P
-  have h1 := Q.one_mem
-  have hB : B ∈ N := sep_mem_of_definable (by zfdef) hp
-  have htop : Q.one ∈ B := ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Or.inl (Q.le_refl _ Q.one_mem_P)⟩
-  have sub {x} (hx : x ∈ H) : x ∈ B :=
-    ZFSet.mem_sep.mpr ⟨hs hx, Or.inr ⟨x, hx, Q.le_refl x (hs hx)⟩⟩
-  refine ⟨B, hB, ZFSet.sep_subset, htop, fun p hpb q hq hle ↦ ?_,
-    fun p hpb q hqb ↦ ?_, fun a ha ↦ ?_⟩
-  · refine ZFSet.mem_sep.mpr ⟨hq, ?_⟩
-    rcases (ZFSet.mem_sep.mp hpb).2 with h | ⟨x, hx, h⟩
-    · exact Or.inl (Q.le_trans h hle)
-    exact Or.inr ⟨x, hx, Q.le_trans h hle⟩
-  · rcases (ZFSet.mem_sep.mp hpb).2 with he | ⟨x, hx, hxp⟩
-    · exact ⟨q, hqb, Q.le_trans (Q.le_one _ (ZFSet.sep_subset hqb)) he,
-        Q.le_refl _ (ZFSet.sep_subset hqb)⟩
-    rcases (ZFSet.mem_sep.mp hqb).2 with he | ⟨y, hy, hyq⟩
-    · exact ⟨x, sub hx, hxp, Q.le_trans (Q.le_one x (hs hx)) he⟩
-    obtain ⟨z, hz, hzx, hzy⟩ := hdir x hx y hy
-    exact ⟨z, sub hz, Q.le_trans hzx hxp, Q.le_trans hzy hyq⟩
-  · obtain ⟨x, hx, he⟩ := hit a ha
-    exact ⟨x, sub hx, he⟩
+theorem Rows.martin (h : Rows N (aleph1In N) (aleph1In N)) : MartinAxiomAleph1In N :=
+  fun _ hc hQ ↦ (h.meetAt aleph1In_mem (omega_subset_aleph1In ZFSet.omega_zero)).hasFiltersFor hc hQ
 
 end TopologyByExample.Forcing.Tall

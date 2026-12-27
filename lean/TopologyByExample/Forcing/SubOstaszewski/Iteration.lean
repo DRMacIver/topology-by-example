@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.SubOstaszewski.Preserve
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 
 /-!
 # Dense systems of neighbourhoods in finite support iterations: the steps

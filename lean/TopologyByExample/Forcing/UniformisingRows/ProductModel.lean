@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.GenericLSpace.MixedBook
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
@@ -162,7 +163,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     obtain ⟨α, hα, hγα, h⟩ := hlate γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 
-/-- **The iteration.** Let `V` be a model of the generalised continuum hypothesis and let `T` be a
+/-- Let `V` be a model of the generalised continuum hypothesis and let `T` be a
 ccc poset of `V`. There is a larger model `N` with the same `ω₁` in which `T` is ccc, which
 satisfies the forcing axiom for coded posets whose product with `T` is ccc, and in which
 `𝔟 = 𝔰 = ℵ₁`, `non(ℳ), cov(ℳ) > ℵ₁` and `2^ℵ₁ ≤ ℵ₂`. -/

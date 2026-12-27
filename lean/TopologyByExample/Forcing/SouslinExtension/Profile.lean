@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Preservation.SouslinProduct
 public import TopologyByExample.Forcing.SouslinExtension.Borel
 public import TopologyByExample.Forcing.SouslinPair.Diamond
 

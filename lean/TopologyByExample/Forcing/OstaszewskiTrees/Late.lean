@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 

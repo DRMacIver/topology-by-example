@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 public import TopologyByExample.Forcing.Definability.PureNotions
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.OstaszewskiModels.Sentence

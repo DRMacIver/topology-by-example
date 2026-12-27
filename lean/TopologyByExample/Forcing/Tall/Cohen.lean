@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tall.Transfer
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 
@@ -43,7 +44,7 @@ private theorem countable_filter {A : ZFSet.{u} → Prop}
       ∀ D ∈ K, Q.IsDense D → ∃ p ∈ H, p ∈ D := by
   have hP := Q.P_mem
   have hL := Q.le_mem
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := onto Q hW (hw ZFSet.omega_zero)
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_surjection_map_empty Q hW (hw ZFSet.omega_zero)
     (hasInjectionIn_trans hP omega_mem hW hq (hasInjectionIn_of_subset omega_mem hw))
   have hpf := isFunction_of_isFunc hπf
   have hpp {x} (hx : x ∈ W) : ZFSet.pair x (apply π x) ∈ π :=
@@ -61,8 +62,7 @@ private theorem countable_filter {A : ZFSet.{u} → Prop}
     intro z hz
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  have hc := (isSigmaCentredIn_of_countable (Q.lift hs)
-    (HasInjectionIn.in_larger_model hq hs)).isSigmaCentredIn
+  have hc := isSigmaCentredIn_of_isCountableIn (Q.lift hs) (HasInjectionIn.in_larger_model hq hs)
   obtain ⟨H, hH, hHW, hdir, hmeet⟩ := h R (hs hR) hRs
     (ht _ hc R π (hs hπ) hπf hπ0 hπs hr)
   have hπN := hs hπ

@@ -5,21 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MartinAxiom.Reduct
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
 
 /-!
-# Reductions of posets of an inner model
+# Copies of reducts of posets of an inner model
 
-Let `Q₀` be a poset in an inner model `V`, and let `Q` be a poset in a larger model which consists
-of conditions of `Q₀`, such that each condition `r` of `Q₀` has a reduction in `Q`, which is
-below each condition of `Q` above `r`. Then conditions of `Q` are compatible in `Q` if and only if
-they are compatible in `Q₀`. If `Q₀` has size `ℵ₁` and is `σ`-centred in `V`, then `Q` is
-`σ`-centred, and its copy on `ω₁` is coded in `V`.
+Let `Q` be a reduct of a poset `Q₀` of an inner model `V`. If `Q₀` has size `ℵ₁` and is `σ`-centred
+in `V`, then the copy of `Q` on `ω₁` is coded in `V`.
 
-* `IsReduct`: the relation between `Q₀` and `Q`.
-* `IsReduct.hasCCC`: these posets are ccc.
 * `exists_codedNice`: the copies on `ω₁` of such posets, and of posets which settle all questions in
   a set, belong to the class `CodedNice`.
 
@@ -36,56 +32,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
-
-/-- The poset `Q` consists of conditions of `Q₀`, and each condition of `Q₀` has a reduction in `Q`.
--/
-structure IsReduct (Q₀ : ForcingPoset V) (Q : ForcingPoset N) : Prop where
-  subset : Q.P ⊆ Q₀.P
-  le : ∀ p q, Q.Le p q → Q₀.Le p q
-  reduce : ∀ r ∈ Q₀.P, ∃ r' ∈ Q.P, ∀ p ∈ Q.P, Q₀.Le r p → Q.Le r' p
-
-/-- A finite set of conditions with one colour has a lower bound in a reduct. -/
-theorem IsReduct.exists_le {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
-    {f n : ZFSet.{u}} (hc : ∀ F ∈ finSubsetsIn V Q₀.P, (∀ p ∈ F, ZFSet.pair p n ∈ f) →
-      ∃ r ∈ Q₀.P, ∀ p ∈ F, Q₀.Le r p) {S : Set ZFSet.{u}} (hS : S.Finite)
-    (hSQ : ∀ p ∈ S, p ∈ Q.P ∧ ZFSet.pair p n ∈ f) : ∃ r ∈ Q.P, ∀ p ∈ S, Q.Le r p := by
-  have hm (p : ZFSet.{u}) : p ∈ ZFSet.sep (· ∈ S) Q₀.P ↔ p ∈ S := by
-    rw [ZFSet.mem_sep]
-    exact ⟨fun h ↦ h.2, fun hp ↦ ⟨h.subset (hSQ p hp).1, hp⟩⟩
-  obtain ⟨r, hr, hrS⟩ := hc (ZFSet.sep (· ∈ S) Q₀.P) (by
-    rw [mem_finSubsetsIn_iff Q₀.P_mem]
-    exact ⟨ZFSet.sep_subset, hS.subset fun p hp ↦ (hm p).mp hp⟩)
-      fun p hp ↦ (hSQ p ((hm p).mp hp)).2
-  obtain ⟨r', hr', h'⟩ := h.reduce r hr
-  exact ⟨r', hr', fun p hp ↦ h' p (hSQ p hp).1 (hrS p ((hm p).mpr hp))⟩
-
-/-- Compatibility in a reduct is compatibility in the original poset. -/
-theorem IsReduct.compat_iff {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
-    {p q : ZFSet.{u}} (hp : p ∈ Q.P) (hq : q ∈ Q.P) : Q.Compat p q ↔ Q₀.Compat p q := by
-  constructor
-  · rintro ⟨r, hr, h1, h2⟩
-    exact ⟨r, h.subset hr, h.le _ _ h1, h.le _ _ h2⟩
-  · rintro ⟨r, hr, h1, h2⟩
-    obtain ⟨r', hr', h'⟩ := h.reduce r hr
-    exact ⟨r', hr', h' p hp h1, h' q hq h2⟩
-
-/-- A reduct of a `σ`-centred poset is ccc. -/
-theorem IsReduct.hasCCC (hVN : V ⊆ N) {Q₀ : ForcingPoset V} {Q : ForcingPoset N}
-    (h : IsReduct Q₀ Q) (hc : nsvIsSigmaCentredIn V Q₀) : HasCCC N Q := by
-  obtain ⟨f, hf, hff, hfc⟩ := hc
-  intro A hA hanti
-  have hAs : A ⊆ Q₀.P := fun p hp ↦ h.subset (hanti.1 hp)
-  refine ⟨restrict f A, restrict_mem (hVN hf) hA, ⟨fun z hz ↦ ?_, fun p hp ↦ ?_⟩,
-    fun p hp q hq n hn h1 h2 ↦ ?_⟩
-  · obtain ⟨hz, p, hp, y, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hp, (ZFSet.pair_mem_prod.mp (hff.1 hz)).2⟩
-  · obtain ⟨y, hy, hu⟩ := hff.2 p (hAs hp)
-    exact ⟨y, mem_restrict.mpr ⟨hy, p, hp, y, rfl⟩, fun y' hy' ↦ hu y' (mem_restrict.mp hy').1⟩
-  · by_contra hne
-    obtain ⟨r, hr, hrS⟩ := h.exists_le (hfc n hn) (Set.toFinite {p, q}) fun x hx ↦ by
-      rcases hx with rfl | rfl
-      exacts [⟨hanti.1 hp, (mem_restrict.mp h1).1⟩, ⟨hanti.1 hq, (mem_restrict.mp h2).1⟩]
-    exact hanti.2 p hp q hq hne ⟨r, hr, hrS p (.inl rfl), hrS q (.inr rfl)⟩
 
 /-- The code of compatibility of a poset of `V` under an injection into `ω₁`. -/
 theorem exists_code_of_injection {W ω f i : ZFSet.{u}} (Q₀ : ForcingPoset V) (hW : W ∈ V)
@@ -139,14 +85,14 @@ theorem exists_code_of_injection {W ω f i : ZFSet.{u}} (Q₀ : ForcingPoset V) 
       exact hn
     · exact ⟨∅, h0, hm.mpr ⟨ha, h0, fun p hp hpa ↦ (h ⟨p, hp, hpa⟩).elim⟩⟩
 
-/-- **Copies on `ω₁` belong to the class.** Let `π` be a map from `ω₁` onto a ccc poset `Q`. If `Q`
+/-- Let `π` be a map from `ω₁` onto a ccc poset `Q`. If `Q`
 is a reduct of a `σ`-centred poset of size `ℵ₁` in `V`, or if `Q` settles all questions in `I`, then
 the relation on `ω₁` induced by `π` belongs to the class `CodedNice`. -/
 theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
     (h1 : aleph1In N = aleph1In V) (hW : d.W = aleph1In N) {I : ZFSet.{u}} {s : Prop} (hI : I ∈ N)
     (Q : ForcingPoset N) (hccc : HasCCC N Q)
     (hQ : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V) ∧
-      nsvIsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q)) {π l : ZFSet.{u}}
+      IsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q)) {π l : ZFSet.{u}}
     (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In V) Q.P π) (hπ0 : apply π ∅ = Q.one)
     (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In V, apply π ξ = p)
     (hls : l ⊆ ZFSet.prod (aleph1In V) (aleph1In V))
@@ -172,8 +118,9 @@ theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
       obtain ⟨ξ, hξ, η, hη, rfl⟩ := ZFSet.mem_prod.mp (hls hz)
       exact (hRπ ξ hξ η hη).mpr ((hl ξ hξ η hη).mp hz)
   have hdW : d.W = aleph1In V := hW.trans h1
-  rcases hQ with ⟨Q₀, hred, ⟨i, hi, hii⟩, f, hf, hff, hfc⟩ | ⟨hs, hS⟩
-  · -- the preorder is bounded
+  rcases hQ with ⟨Q₀, hred, ⟨i, hi, hii⟩, hc⟩ | ⟨hs, hS⟩
+  · obtain ⟨f, hf, hff, hfc⟩ := isSigmaCentredIn_iff_exists_colouring.mp hc
+    -- the preorder is bounded
     obtain ⟨R, -, hRs, hR, c, -, -, e, -, -, hbd, -⟩ := exists_pullback (d := d)
       (Fn := finSubsetsIn V (aleph1In V)) (I := ∅) (s := True) hd hW
       (fun A hA ↦ hdW ▸ hfin A hA) (empty_mem N) Q hccc (.inr ⟨trivial, fun E _ _ p hp ↦

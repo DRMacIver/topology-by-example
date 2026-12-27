@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Cardinals.Cardinality
+public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 public import TopologyByExample.Forcing.Souslin.Levels
+public import TopologyByExample.Forcing.Souslin.Poset
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Cardinals.Finite

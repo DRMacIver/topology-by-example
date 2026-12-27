@@ -15,6 +15,7 @@ public import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
 public import TopologyByExample.Forcing.MartinAxiom.Formulas
 public import TopologyByExample.Forcing.MartinAxiom.Models
 public import TopologyByExample.Forcing.MartinAxiom.Sentences
+public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.Names.MixTwo
 public import TopologyByExample.Forcing.Names.PairFormula
 public import TopologyByExample.Forcing.ProperForcingAxiom.Collapses

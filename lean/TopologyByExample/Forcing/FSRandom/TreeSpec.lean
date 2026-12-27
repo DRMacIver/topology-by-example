@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Single-Real Random Tree Names and Forcing Semantics for FS-Iterated Random Forcing

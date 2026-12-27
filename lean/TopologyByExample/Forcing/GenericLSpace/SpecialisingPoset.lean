@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 

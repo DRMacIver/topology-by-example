@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.CanjarQSet.Book
 public import TopologyByExample.Forcing.PnRows.KindBook
 import TopologyByExample.Forcing.CanjarQSet.Coding
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.PnRows.CentredStep
 import TopologyByExample.Forcing.PnRows.Kill
 import TopologyByExample.Forcing.QSetIteration.Model

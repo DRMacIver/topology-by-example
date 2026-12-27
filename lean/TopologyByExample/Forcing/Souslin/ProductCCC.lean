@@ -5,18 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-public import TopologyByExample.Forcing.NSVTower.Amalgamation
-public import TopologyByExample.Forcing.NSVTower.ChainCondition
-public import TopologyByExample.Forcing.NSVTower.CohenTower
-public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Model
-public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.Preservation.CCCClubs
+public import TopologyByExample.Forcing.Preservation.SouslinProduct
 
 /-!
 # Products with a Souslin tree
@@ -38,85 +31,6 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 section
-
-/-- Any countable forcing poset in `M` is `σ`-centred in `M` (partition into singletons). -/
-theorem isSigmaCentredIn_of_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) (hCnt : IsCountableIn M poset.P) :
-    IsSigmaCentredIn M poset := by
-  let 𝒞 := ZFSet.sep (fun s => ∃ p ∈ poset.P, s = ({p} : ZFSet.{u}))
-    (TransitiveModel.powersetIn M poset.P)
-  have h𝒞M : 𝒞 ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ p ∈ ρ 1, p ∈ ρ 0 ∧ ∀ z ∈ ρ 0, z = p) :=
-      PureDelta0.bex 1 ((PureDelta0.mem 0 1).and (PureDelta0.ball 1 (PureDelta0.eq 0 1)))
-    have hD1 := hRaw.toDefinable1 (M := M) [poset.P] (fun z hz => by
-      simp only [List.mem_singleton] at hz; exact hz ▸ poset.P_mem)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-      exact ⟨fun ⟨p, hp, hpm, hall⟩ => ⟨p, hp, ZFSet.ext fun z =>
-          ⟨fun hz => ZFSet.mem_singleton.mpr (hall z hz),
-           fun hz => ZFSet.mem_singleton.mp hz ▸ hpm⟩⟩,
-        fun ⟨p, hp, hEq⟩ => ⟨p, hp, hEq ▸ ZFSet.mem_singleton.mpr rfl,
-          fun z hz => ZFSet.mem_singleton.mp (hEq ▸ hz)⟩⟩)
-      (TransitiveModel.powersetIn_mem poset.P_mem)
-  have h𝒞Cnt : IsCountableIn M 𝒞 := by
-    obtain ⟨f, hfM, hfFunc, hfInj⟩ := hCnt
-    let g := ZFSet.sep (fun pr => ∃ p ∈ poset.P, ∃ n ∈ ZFSet.omega,
-        ZFSet.pair p n ∈ f ∧ pr = ZFSet.pair ({p} : ZFSet.{u}) n)
-      (ZFSet.prod 𝒞 ZFSet.omega)
-    have hgM : g ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ p ∈ ρ 1, ∃ n ∈ ρ 2, ZFSet.pair p n ∈ ρ 3 ∧
-            ∃ s ∈ ρ 4, p ∈ s ∧ (∀ z ∈ s, z = p) ∧ ρ 0 = ZFSet.pair s n) :=
-        PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.pair_mem 1 0 5).and
-          (PureDelta0.bex 6 ((PureDelta0.mem 2 0).and
-            ((PureDelta0.ball 0 (PureDelta0.eq 0 3)).and (PureDelta0.isPair 0 1 3))))))
-      have hD1 := hRaw.toDefinable1 (M := M) [poset.P, ZFSet.omega, f, 𝒞] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl
-        · exact poset.P_mem
-        · exact TransitiveModel.omega_mem
-        · exact hfM
-        · exact h𝒞M)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]
-        constructor
-        · rintro ⟨p, hp, n, hn, hpn, s, _, hps, hall, hEq⟩
-          have hsEq : s = {p} := ZFSet.ext fun z =>
-            ⟨fun hz => ZFSet.mem_singleton.mpr (hall z hz),
-             fun hz => ZFSet.mem_singleton.mp hz ▸ hps⟩
-          exact ⟨p, hp, n, hn, hpn, hsEq ▸ hEq⟩
-        · rintro ⟨p, hp, n, hn, hpn, hEq⟩
-          have hsC : ({p} : ZFSet.{u}) ∈ 𝒞 := ZFSet.mem_sep.mpr
-            ⟨(TransitiveModel.mem_powersetIn poset.P_mem).mpr
-              ⟨TransitiveModel.singleton_mem (TransitiveModel.trans poset.P_mem hp),
-               fun z hz => ZFSet.mem_singleton.mp hz ▸ hp⟩, p, hp, rfl⟩
-          exact ⟨p, hp, n, hn, hpn, {p}, hsC, ZFSet.mem_singleton.mpr rfl,
-            fun z hz => ZFSet.mem_singleton.mp hz, hEq⟩)
-        (TransitiveModel.prod_mem h𝒞M TransitiveModel.omega_mem)
-    refine ⟨g, hgM, ⟨ZFSet.sep_subset, fun s hs => ?_⟩, fun s₁ _ s₂ _ n _ h1 h2 => ?_⟩
-    · obtain ⟨_, p, hp, rfl⟩ := ZFSet.mem_sep.mp hs
-      obtain ⟨n, hpn, hU⟩ := hfFunc.2 p hp
-      have hnW := (ZFSet.pair_mem_prod.mp (hfFunc.1 hpn)).2
-      refine ⟨n, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hnW⟩, p, hp, n, hnW, hpn, rfl⟩,
-        fun n' hn' => ?_⟩
-      obtain ⟨_, p', _, _, _, hp'n', hEq⟩ := ZFSet.mem_sep.mp hn'
-      obtain ⟨hSing, rfl⟩ := ZFSet.pair_inj.mp hEq
-      have hpp' : p' = p := ZFSet.mem_singleton.mp (hSing ▸ ZFSet.mem_singleton.mpr rfl)
-      exact hU n' (hpp' ▸ hp'n')
-    · obtain ⟨_, p₁, hp₁, _, hnW, hp₁n, hEq1⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨_, p₂, hp₂, _, _, hp₂n, hEq2⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
-      rw [hfInj p₁ hp₁ p₂ hp₂ n hnW hp₁n hp₂n]
-  refine ⟨𝒞, h𝒞M, h𝒞Cnt, fun s hs => ?_, fun p hp => ?_⟩
-  · obtain ⟨_, p, hp, rfl⟩ := ZFSet.mem_sep.mp hs
-    refine ⟨fun z hz => ZFSet.mem_singleton.mp hz ▸ hp, fun F _ hFSub _ =>
-      ⟨p, hp, fun q hq => (ZFSet.mem_singleton.mp (hFSub hq)) ▸ poset.le_refl p hp⟩⟩
-  · refine ⟨{p}, ZFSet.mem_sep.mpr ⟨(TransitiveModel.mem_powersetIn poset.P_mem).mpr
-      ⟨TransitiveModel.singleton_mem (TransitiveModel.trans poset.P_mem hp),
-       fun z hz => ZFSet.mem_singleton.mp hz ▸ hp⟩, p, hp, rfl⟩, ZFSet.mem_singleton.mpr rfl⟩
 
 /-- Adding a single Cohen real (`Add(ω, 1)`) preserves any normal binary Souslin tree. -/
 theorem cohenPoset_one_preserves_binarySouslinTree (M₀ : CTM.{u})

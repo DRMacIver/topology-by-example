@@ -5,30 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
-public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
-public import TopologyByExample.Forcing.MartinAxiom.Hechler
-public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Towers
-public import TopologyByExample.Forcing.MartinAxiom.Unions
 import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 
 /-!
-# A model of Martin's axiom at `ℵ₁`
+# The final model of a finite support iteration of length `ω₂`
 
-Suppose that the generalized continuum hypothesis holds in `M`, and iterate posets on `ω₁` with the
-countable chain condition with finite supports `ω₂` times such that each name for a poset is used
-at arbitrarily late stages. The final model satisfies Martin's axiom at `ℵ₁`. In it `𝔱 > ℵ₁`,
-`𝔟 > ℵ₁`, and there is no Souslin tree.
+Iterate posets on `ω₁` with the countable chain condition with finite supports `ω₂` times. We
+describe the filters which are added at the stages, and we show that the final model satisfies
+Martin's axiom at `ℵ₁` if each name for a poset is used at arbitrarily late stages.
 
 * `fsNicePreorder_support_bound`: the conditions occurring in a name belong to one stage.
-* `fsIter_stage_generic_filter`: the filter which is added at a stage.
+* `fsIter_extend_subset`: the extension by a stage is contained in the extensions by later stages.
+* `fsIter_stage_filter_basic`, `fsIter_stage_generic_filter`: the filter which is added at a stage.
 * `fsIter_satisfies_MA_aleph1`: Martin's axiom in the final model.
-* `exists_ctm_martinAxiomAleph1`: a model of Martin's axiom at `ℵ₁`.
-* `exists_ctm_not_towerNumberEqAleph1`, `exists_ctm_not_boundingNumberEqAleph1`,
-  `exists_ctm_not_existsBinarySouslinTree`: the consequences.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -140,31 +131,5 @@ theorem fsIter_satisfies_MA_aleph1 (M : CTM.{u})
       (ZFSet.mem_insert _ _)) hG).carrier :=
   FSFrame.cccPreorders_martinAxiomAleph1In hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc
     long_fsFrame hBookHit hG
-
-/-- There is a countable transitive model of ZFC which satisfies Martin's axiom at `ℵ₁`. -/
-theorem exists_ctm_martinAxiomAleph1 : ∃ M : CTM.{u}, MartinAxiomAleph1In M.carrier := by
-  obtain ⟨M, _, hGCH, _⟩ := exists_ctm_constructible.{u}
-  obtain ⟨book, hBookM, hBookFunc, hBookHit⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
-  let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) (ZFSet.mem_insert _ _)
-  obtain ⟨G, hG, _⟩ := exists_generic M P₂ P₂.one_mem_P
-  exact ⟨M.extend P₂ hG, fsIter_satisfies_MA_aleph1 M hBookM hBookFunc hBookHit hG⟩
-
-/-- There is a countable transitive model of ZFC with `𝔱 > ℵ₁`. -/
-theorem exists_ctm_not_towerNumberEqAleph1 :
-    ∃ M : CTM.{u}, ¬ TowerNumberEqAleph1In M.carrier := by
-  obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
-  exact ⟨M, martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA⟩
-
-/-- There is a countable transitive model of ZFC with `𝔟 > ℵ₁`. -/
-theorem exists_ctm_not_boundingNumberEqAleph1 :
-    ∃ M : CTM.{u}, ¬ BoundingNumberEqAleph1In M.carrier := by
-  obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
-  exact ⟨M, martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hMA⟩
-
-/-- There is a countable transitive model of ZFC without Souslin trees. -/
-theorem exists_ctm_not_existsBinarySouslinTree :
-    ∃ M : CTM.{u}, ¬ ExistsBinarySouslinTreeIn M.carrier := by
-  obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
-  exact ⟨M, martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA⟩
 
 end TopologyByExample.Forcing

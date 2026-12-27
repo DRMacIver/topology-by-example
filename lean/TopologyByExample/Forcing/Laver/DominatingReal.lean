@@ -47,8 +47,6 @@ import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-import TopologyByExample.Forcing.MartinAxiom.Towers
-import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # The Laver real dominates the ground model

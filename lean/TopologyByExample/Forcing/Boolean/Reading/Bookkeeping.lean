@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!

@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.DiamondStar
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PPoint.LimitRelations
 import TopologyByExample.Forcing.Square.ChainStep

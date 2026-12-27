@@ -47,27 +47,22 @@ private theorem finite_of_rel {S R : Set ZFSet.{u}} (hS : S.Finite)
 
 /-- The basic facts on conditions. -/
 private theorem cond_facts {p : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c) :
-    p ⊆ ZFSet.prod (nsvProdIdx V₀) (nsvAllConds V₀) ∧ IsFunction p ∧ Set.Finite {z | z ∈ p} ∧
-      ∀ C n F₀ F₁, ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F₀ F₁) ∈ p →
-        F₀ ⊆ nsvTriplesIn V₀ C ∧ F₁ ⊆ nsvTriplesIn V₀ C := by
-  obtain ⟨h, h'⟩ := mem_nsvProdRaw.mp (mem_nsvProdP.mp hp).1
-  obtain ⟨-, hs, hf, hd⟩ := (mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp h
-  refine ⟨hs, hf, finite_of_rel (IsFiniteIn.finite hd)
-    (fun i z ↦ z ∈ p ∧ ∃ v, z = ZFSet.pair i v) (fun z hz ↦ ?_) ?_, fun C n F₀ F₁ h ↦
-      h' _ (mem_dom.mpr ⟨_, h⟩) C n rfl F₀ F₁ h⟩
-  · obtain ⟨i, -, v, -, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
-    exact ⟨i, mem_dom.mpr ⟨v, hz⟩, hz, v, rfl⟩
-  · rintro i _ _ ⟨h, v, rfl⟩ ⟨h', v', rfl⟩
-    rw [hf.2 _ _ _ h h']
+    IsFunction p ∧ Set.Finite {z | z ∈ p} ∧ ∀ z ∈ p, ∃ C ∈ clubsIn V₀, ∃ n ∈ ZFSet.omega,
+      ∃ F₀ ∈ finSubsetsIn V₀ (nsvTriplesIn V₀ C), ∃ F₁ ∈ finSubsetsIn V₀ (nsvTriplesIn V₀ C),
+        z = ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F₀ F₁) :=
+  mem_nsvProdRaw_iff.mp (mem_nsvProdP.mp hp).1
 
 /-- The members of a condition. -/
 private theorem exists_of_mem_cond {p z : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c) (hz : z ∈ p) :
     ∃ C ∈ clubsIn V₀, ∃ n ∈ ZFSet.omega, ∃ F₀ F₁,
       z = ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F₀ F₁) := by
-  obtain ⟨i, hi, v, hv, rfl⟩ := ZFSet.mem_prod.mp ((cond_facts hp).1 hz)
-  obtain ⟨C, hC, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
-  obtain ⟨F₀, -, F₁, -, rfl⟩ := ZFSet.mem_prod.mp hv
-  exact ⟨C, hC, n, hn, F₀, F₁, rfl⟩
+  obtain ⟨C, hC, n, hn, F₀, -, F₁, -, h⟩ := (cond_facts hp).2.2 z hz
+  exact ⟨C, hC, n, hn, F₀, F₁, h⟩
+
+private theorem cond_subset {p : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c) :
+    p ⊆ ZFSet.prod (nsvProdIdx V₀) (nsvAllConds V₀) :=
+  ((mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp
+    (mem_nsvProdRaw.mp (mem_nsvProdP.mp hp).1).1).2.1
 
 /-- A finite function whose values are values of a condition at the same clubs is a condition. -/
 private theorem mem_of_shape {p q : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c)
@@ -76,30 +71,16 @@ private theorem mem_of_shape {p q : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c)
     (h : ∀ z ∈ q, ∃ C n k F₀ F₁, k ∈ ZFSet.omega ∧
       z = ZFSet.pair (ZFSet.pair C k) (ZFSet.pair F₀ F₁) ∧
         ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F₀ F₁) ∈ p) : q ∈ nsvProdP V₀ B c := by
-  obtain ⟨hps, hpf, -, hpt⟩ := cond_facts hp
-  have hX := prod_mem (nsvProdIdx_mem (M := V₀)) (nsvAllConds_mem (M := V₀))
-  have hsub : q ⊆ ZFSet.prod (nsvProdIdx V₀) (nsvAllConds V₀) := fun z hz ↦ by
-    obtain ⟨C, n, k, F₀, F₁, hk, rfl, h⟩ := h z hz
-    obtain ⟨hi, hv⟩ := ZFSet.pair_mem_prod.mp (hps h)
-    exact ZFSet.pair_mem_prod.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp hi).1, hk⟩, hv⟩
-  have hqV : q ∈ V₀ := trans (finSubsetsIn_mem hX) ((mem_finSubsetsIn_iff hX).mpr ⟨hsub, hqf⟩)
-  have hd : IsFiniteIn V₀ (dom q) := isFiniteIn_of_finite (dom_mem hqV) <|
-    finite_of_rel hqf (fun z i ↦ ∃ v, z = ZFSet.pair i v)
-      (fun i hi ↦ by
-        obtain ⟨v, hv⟩ := mem_dom.mp hi
-        exact ⟨_, hv, v, rfl⟩) fun z i i' ⟨v, h⟩ ⟨v', h'⟩ ↦ (ZFSet.pair_inj.mp (h.symm.trans h')).1
-  refine mem_nsvProdP.mpr ⟨mem_nsvProdRaw.mpr
-    ⟨(mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mpr ⟨hqV, hsub, ⟨fun z hz ↦ ?_, hq⟩, hd⟩,
-      ?_⟩, fun m hm ↦ ?_⟩
+  refine mem_nsvProdP.mpr ⟨mem_nsvProdRaw_iff.mpr ⟨⟨fun z hz ↦ ?_, hq⟩, hqf, fun z hz ↦ ?_⟩,
+    fun m hm ↦ ?_⟩
   · obtain ⟨C, n, k, F₀, F₁, -, rfl, -⟩ := h z hz
     exact ⟨_, _, rfl⟩
-  · rintro _ - C k rfl F₀ F₁ hz
-    obtain ⟨C', n, k', F₀', F₁', -, he, hz⟩ := h _ hz
+  · obtain ⟨C, n, k, F₀, F₁, hk, rfl, hzp⟩ := h z hz
+    obtain ⟨C', hC, _, -, _, h₀, _, h₁, he⟩ := (cond_facts hp).2.2 _ hzp
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
+    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h1
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
-    exact hpt _ _ _ _ hz
+    exact ⟨C, hC, k, hk, F₀, h₀, F₁, h₁, rfl⟩
   · obtain ⟨hmω, i, F₀, F₁, hz, hm⟩ := ZFSet.mem_sep.mp hm
     obtain ⟨C', n, k', F₀', F₁', -, he, hz⟩ := h _ hz
     obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp he
@@ -126,7 +107,7 @@ private theorem mem_moved {σ : ZFSet.{u} → ZFSet.{u} → Prop} {p C k F₀ F�
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
     exact ⟨hk, n, hσ, hz⟩
   · rintro ⟨hk, n, hσ, hz⟩
-    obtain ⟨hi, hv⟩ := ZFSet.pair_mem_prod.mp ((cond_facts hp).1 hz)
+    obtain ⟨hi, hv⟩ := ZFSet.pair_mem_prod.mp (cond_subset hp hz)
     have hi := (ZFSet.pair_mem_prod.mp hi).1
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hk⟩, hv⟩,
       C, n, k, F₀, F₁, hσ, hk, rfl, hz⟩
@@ -137,7 +118,7 @@ private theorem moved_mem {σ : ZFSet.{u} → ZFSet.{u} → Prop} {p : ZFSet.{u}
   have hsh : ∀ z ∈ moved V₀ σ p, ∃ C n k F₀ F₁, σ n k ∧ k ∈ ZFSet.omega ∧
       z = ZFSet.pair (ZFSet.pair C k) (ZFSet.pair F₀ F₁) ∧
         ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F₀ F₁) ∈ p := fun z hz ↦ (ZFSet.mem_sep.mp hz).2
-  refine mem_of_shape hp (finite_of_rel (cond_facts hp).2.2.1
+  refine mem_of_shape hp (finite_of_rel (cond_facts hp).2.1
     (fun a b ↦ ∃ C n k v, σ n k ∧ a = ZFSet.pair (ZFSet.pair C n) v ∧
       b = ZFSet.pair (ZFSet.pair C k) v) (fun z hz ↦ ?_) ?_) (fun i v v' hz hz' ↦ ?_)
         fun z hz ↦ ?_
@@ -153,7 +134,7 @@ private theorem moved_mem {σ : ZFSet.{u} → ZFSet.{u} → Prop} {p : ZFSet.{u}
     obtain ⟨he, rfl⟩ := ZFSet.pair_inj.mp he'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     obtain rfl := h2 _ _ _ hσ hσ'
-    exact (cond_facts hp).2.1.2 _ _ _ h h'
+    exact (cond_facts hp).1.2 _ _ _ h h'
   · obtain ⟨C, n, k, F₀, F₁, -, hk, rfl, h⟩ := hsh z hz
     exact ⟨C, n, k, F₀, F₁, hk, rfl, h⟩
 
@@ -266,7 +247,7 @@ private theorem exists_copies (hV : V₀ ⊆ V) (hB : B ∈ V₀) (hc : c ∈ V)
   · -- almost all copies of `p` have no index in common with `q`
     have hfin : Set.Finite {m | ∃ C n k v, ZFSet.pair (ZFSet.pair C k) v ∈ q ∧
         ZFSet.pair (ZFSet.pair m n) k ∈ j} :=
-      finite_of_rel (cond_facts hq).2.2.1 (fun z m ↦ ∃ C n k v, z = ZFSet.pair (ZFSet.pair C k) v ∧
+      finite_of_rel (cond_facts hq).2.1 (fun z m ↦ ∃ C n k v, z = ZFSet.pair (ZFSet.pair C k) v ∧
         ZFSet.pair (ZFSet.pair m n) k ∈ j) (fun m ⟨C, n, k, v, h, h'⟩ ↦
           ⟨_, h, C, n, k, v, rfl, h'⟩) fun z m m' ⟨C, n, k, v, h, h'⟩ ⟨C', n', k', v', h2, h2'⟩ ↦ by
             obtain ⟨h, -⟩ := ZFSet.pair_inj.mp (h.symm.trans h2)
@@ -308,7 +289,7 @@ theorem nsvPart_mem (hV : V₀ ⊆ V) (hB : B ∈ V₀) (hc : c ∈ V) {J : ZFSe
     (PureDelta0.mem 1 5))).toDefinable1 (M := V) [J] (by simp [hJ])).of_iff fun _ _ ↦ Iff.rfl)
       (nsvProdP_mem hV hB hc)
 
-/-- **The parts.** The poset has a system of copies, and all sets `nsvPart V₀ B c J` are parts. The
+/-- The poset has a system of copies, and all sets `nsvPart V₀ B c J` are parts. The
 restriction of a condition keeps its values at the clubs in `J`. -/
 theorem exists_copies_isPart (hV : V₀ ⊆ V) (hB : B ∈ V₀) (hc : c ∈ V) :
     ∃ e ∈ V, Copies (nsvProdPoset V₀ V hV hB hc) e ∧
@@ -325,8 +306,8 @@ theorem exists_copies_isPart (hV : V₀ ⊆ V) (hB : B ∈ V₀) (hc : c ∈ V) 
     intro r hr
     let r' := ZFSet.sep (fun z ↦ ∃ C ∈ J, ∃ n v, z = ZFSet.pair (ZFSet.pair C n) v) r
     have hrr : r' ⊆ r := ZFSet.sep_subset
-    have hr' : r' ∈ nsvProdP V₀ B c := mem_of_shape hr ((cond_facts hr).2.2.1.subset
-      fun z hz ↦ hrr hz) (fun i v v' h h' ↦ (cond_facts hr).2.1.2 _ _ _ (hrr h) (hrr h'))
+    have hr' : r' ∈ nsvProdP V₀ B c := mem_of_shape hr ((cond_facts hr).2.1.subset
+      fun z hz ↦ hrr hz) (fun i v v' h h' ↦ (cond_facts hr).1.2 _ _ _ (hrr h) (hrr h'))
         fun z hz ↦ by
           obtain ⟨C, -, n, hn, F₀, F₁, rfl⟩ := exists_of_mem_cond hr (hrr hz)
           exact ⟨C, n, n, F₀, F₁, hn, rfl, hrr hz⟩
@@ -383,10 +364,10 @@ theorem hasInjectionIn_nsvPart (hV : V₀ ⊆ V) (h1 : aleph1In V = aleph1In V�
     (hasInjectionIn_of_subset (nsvPart_mem hV hB hc hJ) fun p hp ↦ ?_)
       (hasInjectionIn_finSubsetsIn hX h1V h1c hω1 hXi)
   obtain ⟨hp, hpJ⟩ := ZFSet.mem_sep.mp hp
-  refine (mem_finSubsetsIn_iff hX).mpr ⟨fun z hz ↦ ?_, (cond_facts hp).2.2.1⟩
+  refine (mem_finSubsetsIn_iff hX).mpr ⟨fun z hz ↦ ?_, (cond_facts hp).2.1⟩
   obtain ⟨C, -, n, hn, F₀, F₁, rfl⟩ := exists_of_mem_cond hp hz
   exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hpJ _ _ hz C n rfl, hn⟩,
-    (ZFSet.pair_mem_prod.mp ((cond_facts hp).1 hz)).2⟩
+    (ZFSet.pair_mem_prod.mp (cond_subset hp hz)).2⟩
 
 /-- A set of `ℵ₁` conditions is contained in a part of `ℵ₁` clubs. -/
 theorem exists_nsvPart {X : ZFSet.{u}} (hX : X ∈ V) (hXi : HasInjectionIn V X (aleph1In V))
@@ -403,7 +384,7 @@ theorem exists_nsvPart {X : ZFSet.{u}} (hX : X ∈ V) (hXi : HasInjectionIn V X 
       hasInjectionIn_sUnion_of_aleph1 hX hXi fun p hp ↦ by
         have hpV := trans hX hp
         obtain ⟨n, hn, h⟩ := (isFiniteIn_iff_exists_hasInjectionIn_omega hpV).mp
-          (isFiniteIn_of_finite hpV (cond_facts (hXP hp)).2.2.1)
+          (isFiniteIn_of_finite hpV (cond_facts (hXP hp)).2.1)
         exact hasInjectionIn_trans hpV (trans hω hn) h1 h (hasInjectionIn_of_subset (trans hω hn)
           fun _ h ↦ hω1 (isOrdinal_omega.isTransitive _ hn h))
     have hJ := dom_mem (dom_mem hU)

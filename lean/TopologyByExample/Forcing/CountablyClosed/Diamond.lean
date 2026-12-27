@@ -15,16 +15,8 @@ public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.CountablyClosed.DiamondNames
 public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
-public import TopologyByExample.Forcing.NSVTower.Amalgamation
-public import TopologyByExample.Forcing.NSVTower.ChainCondition
-public import TopologyByExample.Forcing.NSVTower.CohenTower
-public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Model
-public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.CCCClubs

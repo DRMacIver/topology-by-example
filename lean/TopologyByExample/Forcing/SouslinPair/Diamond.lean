@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Poset.Product
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinPair.Doubling

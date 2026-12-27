@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-public import TopologyByExample.Forcing.NSVTower.Amalgamation
-public import TopologyByExample.Forcing.NSVTower.ChainCondition
-public import TopologyByExample.Forcing.NSVTower.CohenTower
-public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Model
-public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.Preservation.CCCClubs
 
 /-!

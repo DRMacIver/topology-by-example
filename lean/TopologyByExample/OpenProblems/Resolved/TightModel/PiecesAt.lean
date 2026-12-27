@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BoundsAt
 import TopologyByExample.OpenProblems.Resolved.TightModel.Widths
 
