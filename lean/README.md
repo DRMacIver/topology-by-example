@@ -2788,6 +2788,15 @@ and `CofinitePointNeighborhoods` the neighbourhood game.
 and the exchange of the added points. The remaining `Spaces.CofiniteLine*`
 modules prove the property values.
 
+## Homogeneous Σ-products
+
+`Spaces.HomogeneousSigma` takes countable changes of the first projection
+on a product with an uncountable index set. `HomogeneousSigmaExamples`
+collects the fixed-point, compactness, game and homotopy results and
+the examples with interval, comb, complete Erdős dispersion and
+Stone–Čech factors. `OpenProblems.Resolved.HomogeneousSigmaSolution`
+applies the dispersion example to TBE-OP-11114.
+
 ## Complete Erdős space
 
 `Spaces/CompleteErdos.lean` constructs the reciprocal-coordinate closed subspace of real ℓ² and proves completeness, total disconnectedness and separability. `ErdosClosure` identifies it with the original positive-reciprocal closure and proves absence of isolated points. `ErdosSquare` supplies the square homeomorphism through norm-bounded coordinate splitting and joining. `ErdosMonotone`, `ErdosBoundaryStep` and `ErdosBoundary` prove the recursive boundary obstruction to zero-dimensionality. `ErdosNormTopology` recovers norm convergence from coordinates and norms; `ErdosDimension` uses zero-dimensional spheres and ball frontiers to prove small inductive dimension one. `ErdosNonSigmaCompact` proves compact subsets have empty interior and rules out σ-compactness. `ErdosProfile` collects these modules, proves total separation and cardinality continuum, and supplies the complete property profile.
