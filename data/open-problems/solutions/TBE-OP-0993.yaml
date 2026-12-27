@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0993
+resolution: equivalent
+equivalent_to: TBE-OP-0716
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricQSpaces.op0993_iff_op0716
+points: 60
+notes: >-
+  In a metrizable space with every subset Gδ, the existence of a compatible
+  linear order is equivalent to covering dimension at most zero. The
+  equivalence applies to arbitrary metrizable spaces, with no separability
+  hypothesis. The common question remains open as TBE-OP-0716.

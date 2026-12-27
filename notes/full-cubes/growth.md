@@ -3190,21 +3190,24 @@ sets of changes and **6,920,896,512** outputs with both switches.
 
 Replaying the two doubled-star calculations gives the following totals.
 The overlap counts the outputs of the finer calculation after forgetting
-the extra cardinal bounds.
+the extra cardinal bounds. In the second calculation, applying the
+[strong Choquet theorem](../../content/theorems/regular-countably-compact-implies-strongly-choquet.md)
+to the open extension of Novák's space raises the fine count by 688,128
+without changing the overlap.
 
 | Coarse | Fine | Overlap | Combined |
 | ---: | ---: | ---: | ---: |
-| 12,376,358,912 | 13,975,033,856 | 12,320,079,872 | 14,031,312,896 |
-| 19,353,612,288 | 22,350,151,168 | 19,319,696,128 | 22,384,067,328 |
+| 12,376,358,912 | 13,976,344,576 | 12,320,079,872 | 14,032,623,616 |
+| 19,353,612,288 | 22,350,839,296 | 19,319,696,128 | 22,384,755,456 |
 
 The [cardinality of an open extension](../../content/theorems/open-extension-cardinality-2-to-c.md)
 settles the strict bound $|X| < 2^{\mathfrak c}$ for seven more inputs.
-This adds 341,037,056 outputs to the first calculation after subtracting
-the overlap. The second calculation omits the strict bound and is unchanged.
+This adds 342,347,776 outputs to the first calculation after subtracting
+the overlap. The second calculation omits the strict bound, so this particular theorem does not affect it.
 
 The [101-coordinate calculation](covers/orbit101.json) now compresses
-546 inputs to 515 distinct terms. In the split by the H-space property,
-the 1,187 inputs give 303 terms on the negative side and 592 on the
+546 inputs to 514 distinct terms. In the split by the H-space property,
+the 1,185 inputs give 303 terms on the negative side and 592 on the
 positive side.
 
 ### A consistent obstruction found by growing another family

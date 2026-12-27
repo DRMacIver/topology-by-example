@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4391
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op4391
+notes: >-
+  Use the semidirect product from TBE-OP-3270. It has only trivial
+  continuous linear isometric representations on Rosenthal spaces,
+  which include Asplund spaces. As a discrete group it has a
+  nontrivial rotation action on the real plane, a separable Asplund
+  space.

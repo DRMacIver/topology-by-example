@@ -1,5 +1,17 @@
 ---
-value: unknown
-problem: rudin-and-cardinal-power-cardinality-questions
+value: independent
+cases:
+  - axioms: [ch]
+    value: true
+    status: lean
+    lean: TopologyByExample.OrdinalCardinalities.continuum_of_ch
+    lean_proof: 'TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.CountableDeletion.Moore.cardinality'
+  - axioms: [~ch]
+    value: false
+    status: lean
+    lean: TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch
+    lean_proof: 'TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.CountableDeletion.Moore.cardinality'
 ---
-Whether this space satisfies [Cardinality equal to $\mathfrak{c}$](../../properties/cardinality-c.md) is recorded as an [open question](../../problems/rudin-and-cardinal-power-cardinality-questions.md).
+The space has [cardinality $\aleph_1$](cardinality-aleph-one.md). Thus
+its cardinality is $\mathfrak c$ exactly when the
+[continuum hypothesis](../../axioms/ch.md) holds. $\blacksquare$

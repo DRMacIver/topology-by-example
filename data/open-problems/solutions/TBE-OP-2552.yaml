@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2552
+resolution: equivalent
+equivalent_to: TBE-OP-0098
+negated: true
+points: 60
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op2552_iff_not_op0098
+notes: >-
+  Moore spaces are first countable and Hausdorff. Conversely a failure of the
+  separation principle yields a graph of finite neighbourhood intersection
+  matrices. Its vertices give a closed discrete set without disjoint open
+  expansions while all small closed discrete sets do expand. The graph is a
+  Moore space. Thus the existence assertion is exactly the negation of the
+  reflection principle in ZFC. The square example gives consistent existence,
+  leaving unconditional existence unanswered.

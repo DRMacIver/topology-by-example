@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11114
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.homogeneousSigma11114
+points: 10
+notes: >-
+  Use the Σ-product over the complete Erdős dispersion space X indexed
+  by X × ℝ, based at the first projection. Every fibre has size continuum,
+  giving homogeneity by coordinate permutations. A selfmap of X moving
+  the dispersion point is constant. This makes continuous maps of powers
+  monotone for the coordinate order with that point least. Iteration
+  from the least tuple produces a fixed point. Each selfmap of the
+  Σ-product preserves a countable subproduct by separability. Finally,
+  X is a noncompact metrizable continuous image, excluding pseudocompactness.

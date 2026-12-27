@@ -6,7 +6,7 @@
 //! bidirectional bridge exchange with the SAT solver.
 
 use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
-use crate::kb::KbIndex;
+use crate::kb::{property_guard, KbIndex};
 use crate::maps::MapDeriv;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Arc;
@@ -57,8 +57,14 @@ pub enum ArithLaw {
     Cantor,
     /// `[s, a, k]` with `s = |A^k|` and `a = |A|`: `s = a^k`.
     MkPower,
+    /// `[card A, |A|]`: the floored size is definitionally `max ℵ₀ |A|`.
+    CardFloor,
     /// `[a, b, p, q]` with `p = 2^a` and `q = 2^b`: `a ≤ b → p ≤ q`.
     PowerMono,
+    /// Monotonicity in the base at a fixed exponent, even at zero.
+    PowerBaseMono,
+    /// Joint weak monotonicity with a provably nonzero upper base.
+    PowerBothMono,
     /// `[a]`: `a < ℵ₁ → a ≤ ℵ₀`.
     LtAlephOne,
     /// `[a, s, b]` with `s = a⁺`: `a < b → s ≤ b`.
@@ -186,7 +192,10 @@ impl CardReason {
                     .collect()
             }
             CardReason::GeneralRule { space_id, guards, .. } => {
-                guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+                guards.iter().map(|g| {
+                    let (name, positive) = property_guard(g);
+                    (*space_id, name, positive)
+                }).collect()
             }
             CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
                 .iter()
@@ -218,8 +227,9 @@ pub struct CardConflict {
     pub summary: String,
 }
 
-/// Standard cardinal function names indexed 0..16 for O(1) per-space lookup.
-pub const CARD_FUNCS: [&str; 16] = [
+/// Canonical space functions in index order. Only the first (size) can be finite.
+/// The graph stores one dense row per space, including the internal floored card.
+pub const CARD_FUNCS: &[&str] = &[
     "size",
     "card",
     "weight",
@@ -236,30 +246,67 @@ pub const CARD_FUNCS: [&str; 16] = [
     "extent",
     "hereditaryDensity",
     "hereditaryLindelof",
+    "compactCoveringNumber",
+    "compactCofinality",
+    "omegaLindelofDegree",
+    "kLindelofDegree",
+    "kNetworkWeight",
+    "weakLindelofDegree",
+    "almostLindelofDegree",
+    "openSetCount",
+    "regularOpenCount",
+    "clopenCount",
+    "weakExtent",
+    "starLindelofDegree",
+    "closedPseudocharacter",
+    "diagonalDegree",
+    "regularDiagonalDegree",
+    "gdeltaLindelofDegree",
+    "almostHereditaryLindelof",
+    "iWeight",
 ];
 
-/// Map a cardinal function name to its 0..16 index, if standard.
-#[inline]
-pub fn card_func_id(sym: &str) -> Option<u8> {
-    match sym {
-        "size" => Some(0),
-        "card" => Some(1),
-        "weight" => Some(2),
-        "density" => Some(3),
-        "cellularity" => Some(4),
-        "lindelofDegree" => Some(5),
-        "character" => Some(6),
-        "piWeight" => Some(7),
-        "networkWeight" => Some(8),
-        "piCharacter" => Some(9),
-        "pseudocharacter" => Some(10),
-        "tightness" => Some(11),
-        "spread" => Some(12),
-        "extent" => Some(13),
-        "hereditaryDensity" => Some(14),
-        "hereditaryLindelof" => Some(15),
+/// Functions on separated spaces enter the graph with guarded floor rules.
+/// The corresponding countability equivalences have the indicated class argument.
+pub(crate) fn domain_class(func: &str) -> Option<&'static str> {
+    match func {
+        "pseudocharacter" | "diagonalDegree" => Some("T1Space"),
+        "regularDiagonalDegree" => Some("T25Space"),
+        "iWeight" => Some("TopologyByExample.FunctionallyHausdorffSpace"),
+        "closedPseudocharacter" => Some("T2Space"),
         _ => None,
     }
+}
+
+/// The index is resolved once when compiling symbols or interning a new key.
+#[inline]
+pub fn card_func_id(sym: &str) -> Option<u8> {
+    CARD_FUNCS.iter().position(|&name| name == sym).map(|i| i as u8)
+}
+
+/// A common upper bound in a rule is the maximum of two space functions.
+fn max_func_ids(sym: &str) -> Option<(u8, u8)> {
+    let (a, b) = sym.strip_prefix("max(")?.strip_suffix(')')?.split_once(',')?;
+    Some((card_func_id(a)?, card_func_id(b)?))
+}
+
+/// The variable part of a cardinal bound. Powers in the rule table are
+/// right-associative. Limit nesting even if handed an invalid external KB.
+pub(crate) fn function_symbol(sym: &str) -> Option<CardSym> {
+    let inner = sym.trim_start_matches("2^");
+    let powers = (sym.len() - inner.len()) / 2;
+    if powers > 2 {
+        return None;
+    }
+    let mut result = if let Some((a, b)) = max_func_ids(inner) {
+        CardSym::Max(a, b)
+    } else {
+        CardSym::Func(card_func_id(inner)?)
+    };
+    for _ in 0..powers {
+        result = CardSym::TwoPow(Box::new(result));
+    }
+    Some(result)
 }
 
 /// Pre-compiled symbol reference for cardinal bridges and rules.
@@ -267,6 +314,10 @@ pub fn card_func_id(sym: &str) -> Option<u8> {
 pub enum CardSym {
     /// Standard space function (index into `CARD_FUNCS`).
     Func(u8),
+    /// Maximum of two standard space functions.
+    Max(u8, u8),
+    /// Two raised to the value of an expression on the space.
+    TwoPow(Box<CardSym>),
     /// Pre-interned constant node ID in `KbIndex::zfc_cardinal_graph`.
     Const(usize),
     /// Non-standard symbol (rare synthetic KB fallback).
@@ -290,9 +341,13 @@ pub struct CardinalGraph {
     after: Vec<Vec<usize>>,
     unequals: Vec<(usize, usize, CardReason)>,
     /// Fast O(1) lookup of standard `CardKey::Func(sid, CARD_FUNCS[fi])` node IDs (`usize::MAX` if absent).
-    space_funcs: Vec<[usize; 16]>,
+    space_funcs: Vec<[usize; CARD_FUNCS.len()]>,
     /// Node IDs of `CardKey::Max` / `CardKey::Min` nodes so `close_powers_and_unequals` skips scanning all nodes.
     max_min_nodes: Vec<usize>,
+    /// Pairs (κ, 2^κ), including the named powers among the constants.
+    two_powers: Vec<(usize, usize)>,
+    /// Explicit powers (base, exponent, value). The named powers of two use two_powers.
+    powers: Vec<(usize, usize, usize)>,
     /// Pre-interned standard constant node IDs (populated by `seed_constants`).
     id_zero: usize,
     id_aleph0: usize,
@@ -350,6 +405,8 @@ impl CardinalGraph {
             unequals: Vec::new(),
             space_funcs: Vec::new(),
             max_min_nodes: Vec::new(),
+            two_powers: Vec::new(),
+            powers: Vec::new(),
             id_zero: 0,
             id_aleph0: 0,
             id_aleph1: 0,
@@ -392,6 +449,16 @@ impl CardinalGraph {
                 }
                 self.intern(CardKey::Func(sid, CARD_FUNCS[*fi as usize].to_string()))
             }
+            CardSym::Max(a, b) => {
+                let l = self.resolve_sym(sid, &CardSym::Func(*a));
+                let r = self.resolve_sym(sid, &CardSym::Func(*b));
+                self.intern(CardKey::Max(l, r))
+            }
+            CardSym::TwoPow(exp) => {
+                let e = self.resolve_sym(sid, exp);
+                let two = self.intern(CardKey::Nat(2));
+                self.intern(CardKey::Pow(two, e))
+            }
             CardSym::Other(s) => self.intern_space_symbol(sid, s),
         }
     }
@@ -405,6 +472,16 @@ impl CardinalGraph {
                 .get(sid)
                 .map(|row| row[*fi as usize])
                 .filter(|&id| id != usize::MAX),
+            CardSym::Max(a, b) => {
+                let l = self.lookup_sym(sid, &CardSym::Func(*a))?;
+                let r = self.lookup_sym(sid, &CardSym::Func(*b))?;
+                self.index.get(&CardKey::Max(l, r)).copied()
+            }
+            CardSym::TwoPow(exp) => {
+                let e = self.lookup_sym(sid, exp)?;
+                let two = *self.index.get(&CardKey::Nat(2))?;
+                self.index.get(&CardKey::Pow(two, e)).copied()
+            }
             CardSym::Other(s) => self.lookup_const(s),
         }
     }
@@ -430,7 +507,7 @@ impl CardinalGraph {
         if let CardKey::Func(sid, ref fname) = key {
             if let Some(fi) = card_func_id(fname) {
                 if sid >= self.space_funcs.len() {
-                    self.space_funcs.resize(sid + 1, [usize::MAX; 16]);
+                    self.space_funcs.resize(sid + 1, [usize::MAX; CARD_FUNCS.len()]);
                 }
                 self.space_funcs[sid][fi as usize] = id;
             }
@@ -554,8 +631,10 @@ impl CardinalGraph {
                 );
             }
             CardKey::Pow(base, exp) => {
+                self.powers.push((base, exp, id));
                 let two = self.intern(CardKey::Nat(2));
                 if base == two {
+                    self.two_powers.push((exp, id));
                     let _ = self.add_edge(
                         exp,
                         id,
@@ -788,6 +867,13 @@ impl CardinalGraph {
         self.id_power = self.intern(CardKey::Const("power".to_string()));
         self.id_double_power_one = self.intern(CardKey::Const("doublePowerOne".to_string()));
         self.id_double_power = self.intern(CardKey::Const("doublePower".to_string()));
+        self.two_powers.extend([
+            (self.id_aleph0, self.id_c),
+            (self.id_aleph1, self.id_power_one),
+            (self.id_c, self.id_power),
+            (self.id_power_one, self.id_double_power_one),
+            (self.id_power, self.id_double_power),
+        ]);
 
         // Axiom-induced cardinal relations.
         let _ = self.apply_axiom_edges(axioms);
@@ -1224,13 +1310,6 @@ impl CardinalGraph {
 
     pub fn close_powers_and_unequals(&mut self) -> Result<bool, CardConflict> {
         let mut any_changed = false;
-        let power_pairs = [
-            (self.id_aleph0, self.id_c, "aleph0"),
-            (self.id_aleph1, self.id_power_one, "aleph1"),
-            (self.id_c, self.id_power, "c"),
-            (self.id_power_one, self.id_double_power_one, "powerOne"),
-            (self.id_power, self.id_double_power, "power"),
-        ];
         let succs = [
             (self.id_aleph0, self.id_aleph1, "aleph0", "aleph1"),
             (self.id_aleph1, self.id_aleph2, "aleph1", "aleph2"),
@@ -1276,12 +1355,17 @@ impl CardinalGraph {
             }
 
             // Monotonicity of 2^x over known power pairs
-            for &(u1, v1, a1) in &power_pairs {
-                for &(u2, v2, a2) in &power_pairs {
-                    if u1 == u2 {
-                        continue;
-                    }
-                    if self.is_le(u1, u2) && !self.is_le(v1, v2) {
+            for i in 0..self.two_powers.len() {
+                let (u1, v1) = self.two_powers[i];
+                for j in 0..self.two_powers.len() {
+                    let (u2, v2) = self.two_powers[j];
+                    if v1 != v2 && self.is_le(u1, u2) && !self.is_le(v1, v2) {
+                        let label = |n| match &self.nodes[n] {
+                            CardKey::Const(name) => name.clone(),
+                            _ => self.display_node(n),
+                        };
+                        let a1 = label(u1);
+                        let a2 = label(u2);
                         if self.add_derived_edge(
                             v1,
                             v2,
@@ -1296,6 +1380,41 @@ impl CardinalGraph {
                             changed = true;
                         }
                     }
+                }
+            }
+
+            for i in 0..self.powers.len() {
+                let (a, k, p) = self.powers[i];
+                for j in 0..self.powers.len() {
+                    let (b, l, q) = self.powers[j];
+                    if self.is_le(p, q) || !self.is_le(a, b) || !self.is_le(k, l) {
+                        continue;
+                    }
+                    let mut premises = vec![Premise::Path(a, b, false)];
+                    let law = if k == l {
+                        ArithLaw::PowerBaseMono
+                    } else if self.is_lt(self.id_zero, b) {
+                        premises.push(Premise::Path(k, l, false));
+                        premises.push(Premise::Path(self.id_zero, b, true));
+                        ArithLaw::PowerBothMono
+                    } else {
+                        // In particular 0^0 = 1 but 0^1 = 0.
+                        continue;
+                    };
+                    changed |= self.add_derived_edge(
+                        p,
+                        q,
+                        false,
+                        CardReason::Arithmetic {
+                            desc: format!(
+                                "{} ≤ {} by monotonicity of cardinal powers",
+                                self.display_node(p), self.display_node(q),
+                            ),
+                            law,
+                            args: self.terms(&[a, b, k, l, p, q]),
+                        },
+                        premises,
+                    )?;
                 }
             }
 
@@ -1532,24 +1651,22 @@ impl CardinalGraph {
                 guards: Vec::new(),
             },
         );
-        let floored = [
-            "card",
-            "weight",
-            "density",
-            "cellularity",
-            "lindelofDegree",
-            "character",
-            "piWeight",
-            "networkWeight",
-            "piCharacter",
-            "pseudocharacter",
-            "tightness",
-            "spread",
-            "extent",
-            "hereditaryDensity",
-            "hereditaryLindelof",
-        ];
-        for f in floored {
+        // The other direction is already supplied by the two lower bounds.
+        let floor = self.intern(CardKey::Max(aleph0, size));
+        let _ = self.add_edge(
+            card,
+            floor,
+            false,
+            CardReason::Arithmetic {
+                desc: "card(X) = max(ℵ₀, |X|)".to_string(),
+                law: ArithLaw::CardFloor,
+                args: self.terms(&[card, size]),
+            },
+        );
+        for &f in &CARD_FUNCS[1..] {
+            if domain_class(f).is_some() {
+                continue;
+            }
             let fn_node = self.intern(CardKey::Func(sid, f.to_string()));
             let _ = self.add_edge(
                 aleph0,
@@ -1616,26 +1733,8 @@ impl CardinalGraph {
         if let Ok(n) = sym.parse::<u64>() {
             return self.intern(CardKey::Nat(n));
         }
-        if matches!(
-            sym,
-            "size"
-                | "card"
-                | "weight"
-                | "density"
-                | "cellularity"
-                | "lindelofDegree"
-                | "character"
-                | "piWeight"
-                | "networkWeight"
-                | "piCharacter"
-                | "pseudocharacter"
-                | "tightness"
-                | "spread"
-                | "extent"
-                | "hereditaryDensity"
-                | "hereditaryLindelof"
-        ) {
-            self.intern(CardKey::Func(sid, sym.to_string()))
+        if let Some(func) = function_symbol(sym) {
+            self.resolve_sym(sid, &func)
         } else {
             self.intern(CardKey::Const(sym.to_string()))
         }
@@ -1648,23 +1747,25 @@ impl CardinalGraph {
         sid: usize,
         kb: &KbIndex,
         known_true_bits: &[u64],
+        known_false_bits: &[u64],
     ) -> Result<bool, CardConflict> {
         #[inline]
         fn has_bit(bits: &[u64], pi: usize) -> bool {
             (bits[pi / 64] >> (pi % 64)) & 1 != 0
         }
         let mut any = false;
-        let is_t1 = kb.prop_t1.is_some_and(|pi| has_bit(known_true_bits, pi));
         let a0 = self.id_aleph0;
         let card = self.resolve_sym(sid, &CardSym::Func(1));
         let size = self.resolve_sym(sid, &CardSym::Func(0));
         loop {
             let mut changed = false;
             for (ri, cr) in kb.compiled_cardinal_rules.iter().enumerate() {
-                if !cr.valid || (cr.needs_t1 && !is_t1) {
+                if !cr.valid {
                     continue;
                 }
-                if !cr.guard_pis.iter().all(|&pi| has_bit(known_true_bits, pi)) {
+                if !cr.guard_pis.iter().all(|&(pi, positive)| {
+                    has_bit(if positive { known_true_bits } else { known_false_bits }, pi)
+                }) {
                     continue;
                 }
                 let nl = self.resolve_sym(sid, &cr.left);
@@ -1768,13 +1869,9 @@ impl CardinalGraph {
         known_true_props: &HashSet<String>,
     ) -> Result<bool, CardConflict> {
         let mut any = false;
-        let is_t1 = known_true_props.contains("t1");
         loop {
             let mut changed = false;
             for (ri, rule) in kb.kb.cardinal_rules.iter().enumerate() {
-                if (rule.left == "pseudocharacter" || rule.right == "pseudocharacter") && !is_t1 {
-                    continue;
-                }
                 if !rule.guards.iter().all(|g| known_true_props.contains(g)) {
                     continue;
                 }
@@ -2062,6 +2159,63 @@ mod tests {
         let CardReason::Arithmetic { law, args, .. } = &steps[mono] else { unreachable!() };
         assert_eq!(*law, ArithLaw::PowerMono);
         assert_eq!(args.len(), 4);
+    }
+
+    #[test]
+    fn powers_of_functions_use_weak_monotonicity_and_keep_the_exponent() {
+        let mut g = CardinalGraph::new_zfc();
+        let d = g.intern_space_symbol(0, "density");
+        let power = g.intern_space_symbol(0, "2^density");
+        let twice = g.intern_space_symbol(0, "2^2^density");
+        let k = g.intern(CardKey::Var("k".into()));
+        let two = g.intern(CardKey::Nat(2));
+        let upper = g.intern(CardKey::Pow(two, k));
+        g.add_edge(d, k, true, assume("d < k")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        assert!(g.is_le(power, upper));
+        assert!(!g.is_lt(power, upper));
+        assert!(!g.is_le(upper, power));
+        assert!(g.is_lt(power, twice));
+        assert_eq!(g.lookup_sym(0, &function_symbol("2^density").unwrap()), Some(power));
+        assert!(function_symbol("2^notAnInvariant").is_none());
+        let steps = g.add_edge(upper, power, true, assume("2^k < 2^d")).unwrap_err().steps;
+        assert!(steps.iter().any(|step| matches!(step,
+            CardReason::Arithmetic { law: ArithLaw::PowerMono, .. })));
+        assert!(steps.iter().any(|step| matches!(step,
+            CardReason::QueryAssumption { desc } if desc == "d < k")));
+    }
+
+    #[test]
+    fn positive_base_is_required_to_increase_an_exponent() {
+        let mut g = CardinalGraph::new_zfc();
+        let a = g.intern(CardKey::Var("a".into()));
+        let b = g.intern(CardKey::Var("b".into()));
+        let k = g.intern(CardKey::Var("k".into()));
+        let l = g.intern(CardKey::Var("l".into()));
+        let z = g.id_zero;
+        let one = g.intern(CardKey::Nat(1));
+        let zz = g.intern(CardKey::Pow(z, z));
+        let zo = g.intern(CardKey::Pow(z, one));
+        let ak = g.intern(CardKey::Pow(a, k));
+        let bk = g.intern(CardKey::Pow(b, k));
+        let bl = g.intern(CardKey::Pow(b, l));
+        g.add_edge(a, b, false, assume("a ≤ b")).unwrap();
+        g.add_edge(k, l, false, assume("k ≤ l")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        assert!(g.is_le(ak, bk));
+        assert!(!g.is_le(ak, bl));
+        assert!(!g.is_le(zz, zo));
+        g.add_edge(z, b, true, assume("0 < b")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        assert!(g.is_le(ak, bl));
+        assert!(!g.is_lt(ak, bl));
+        let steps = g.add_edge(bl, ak, true, assume("b^l < a^k")).unwrap_err().steps;
+        for fact in ["a ≤ b", "k ≤ l", "0 < b"] {
+            assert!(steps.iter().any(|step| matches!(step,
+                CardReason::QueryAssumption { desc } if desc == fact)));
+        }
+        assert!(steps.iter().any(|step| matches!(step,
+            CardReason::Arithmetic { law: ArithLaw::PowerBothMono, .. })));
     }
 
     #[test]

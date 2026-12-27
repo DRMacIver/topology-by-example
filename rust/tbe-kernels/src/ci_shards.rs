@@ -909,7 +909,7 @@ impl ShardGraph {
         Ok((wnodes_list, owned_list))
     }
 
-    /// Exact port of `_plan_remaining_waves` (evaluates the 6 budgets in parallel with rayon).
+    /// Exact port of `_plan_remaining_waves` (evaluates the budgets in parallel with rayon).
     #[allow(clippy::too_many_arguments)]
     pub fn plan_remaining_waves(
         &self,
@@ -970,7 +970,8 @@ impl ShardGraph {
         }
 
         let topo_rank0 = self.topo_rank(&rem0_mask)?;
-        let eval_budget = |budget: f64| -> Result<Option<(f64, PlanResult)>, String> {
+        // Keep the same clock and silo roster even if no tuned budget fits.
+        let eval_budget = |budget: f64, fallback: bool| -> Result<Option<(f64, PlanResult)>, String> {
             let (md1, md) = (24.0f64, 36.0f64);
             let mut rem_mask = rem0_mask.clone();
             let mut rem_count = rem0.len();
@@ -990,7 +991,7 @@ impl ShardGraph {
                 if rem_count == 0 {
                     break;
                 }
-                if rem_count <= 25 {
+                if !fallback && rem_count <= 25 {
                     let mut cand: Vec<u32> = base_merge.to_vec();
                     let mut seen_cand = vec![false; self.n];
                     for &u in base_merge {
@@ -1034,8 +1035,8 @@ impl ShardGraph {
                     &rem_mask,
                     &done_mask,
                     &cur_speeds,
-                    budget,
-                    if wi == 1 { md1 } else { md },
+                    if fallback && wi + 1 == max_waves { 1e9 } else { budget },
+                    if fallback { 80.0 } else if wi == 1 { md1 } else { md },
                     Some(&topo_rank0),
                     &mut sim_scratch,
                     &mut pack_scratch,
@@ -1066,7 +1067,10 @@ impl ShardGraph {
             }
 
             if rem_count > 0 {
-                return Ok(None);
+                if !fallback {
+                    return Ok(None);
+                }
+                extra_merge.extend((0..self.n as u32).filter(|&u| rem_mask[u as usize]));
             }
             let sync = waves_out.len() as f64 * SYNC_OVERHEAD_S;
             let mut merge_all: Vec<u32> = base_merge.to_vec();
@@ -1088,11 +1092,11 @@ impl ShardGraph {
                 PlanResult {
                     waves: waves_out,
                     extra_merge,
-                    mode: "cp_first_autotune",
+                    mode: if fallback { "cp_first_fallback" } else { "cp_first_autotune" },
                     budget_s: budget,
-                    md1,
-                    md,
-                    est_rem_score_s: Some((score * 10.0).round_ties_even() / 10.0),
+                    md1: if fallback { 0.0 } else { md1 },
+                    md: if fallback { 0.0 } else { md },
+                    est_rem_score_s: (!fallback).then(|| (score * 10.0).round_ties_even() / 10.0),
                     silo_rejoin: rejoin_map,
                     wave_rosters: if has_rejoin { wave_rosters } else { Vec::new() },
                 },
@@ -1100,7 +1104,7 @@ impl ShardGraph {
         };
 
         let results: Vec<Result<Option<(f64, PlanResult)>, String>> =
-            crate::par::map_indexed(budgets, 0, 1, |&b| eval_budget(b));
+            crate::par::map_indexed(budgets, 0, 1, |&b| eval_budget(b, false));
         let mut best: Option<(f64, PlanResult)> = None;
         for r in results {
             if let Some((score, plan)) = r? {
@@ -1113,53 +1117,9 @@ impl ShardGraph {
             return Ok(plan);
         }
 
-        // Fallback path
-        let mut rem_mask = rem0_mask;
-        let mut rem_count = rem0.len();
-        let mut done_mask = done0_mask;
-        let mut waves_out = Vec::new();
-        let mut sim_scratch = SimScratch::new(self.n);
-        let mut pack_scratch = PackScratch::new(self.n);
-        let mut visited_gen = vec![0u32; self.n];
-        let mut gen_id = 0u32;
-        for wi in start_wave..max_waves {
-            if rem_count == 0 {
-                break;
-            }
-            let b = if wi == max_waves - 1 { 1e9 } else { fallback_budget };
-            let (wn, wd) = self.pack_wave_cp_first_with(
-                &rem_mask,
-                &done_mask,
-                speeds,
-                b,
-                80.0,
-                Some(&topo_rank0),
-                &mut sim_scratch,
-                &mut pack_scratch,
-                &mut visited_gen,
-                &mut gen_id,
-            )?;
-            for &u in &wd {
-                done_mask[u as usize] = true;
-                if rem_mask[u as usize] {
-                    rem_mask[u as usize] = false;
-                    rem_count -= 1;
-                }
-            }
-            waves_out.push((wn, wd));
-        }
-        let leftover: Vec<u32> = (0..self.n as u32).filter(|&u| rem_mask[u as usize]).collect();
-        Ok(PlanResult {
-            waves: waves_out,
-            extra_merge: leftover,
-            mode: "cp_first_fallback",
-            budget_s: fallback_budget,
-            md1: 0.0,
-            md: 0.0,
-            est_rem_score_s: None,
-            silo_rejoin: Vec::new(),
-            wave_rosters: Vec::new(),
-        })
+        eval_budget(fallback_budget, true)?
+            .map(|(_, plan)| plan)
+            .ok_or_else(|| "fallback must send remaining modules to Merge".to_string())
     }
 }
 

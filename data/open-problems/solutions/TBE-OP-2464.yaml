@@ -1,15 +1,21 @@
 problem_id: TBE-OP-2464
 resolution: literature_resolution
-date: "2026-12-27"
-contributor: David R. MacIver
+side: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
 github: DRMacIver
 agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.bellamyUniformlyPathConnectedIsGContractible
-side: disproved
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_bellamyUniformlyPathConnected
 points: 60
 notes: >-
-  The negative answer of Krzemińska and Prajs (1999) follows here by an independent
-  construction. Compact families of parallel turns and labelled spokes give uniform
-  covering paths. A phase lift prevents a surjection from being null-homotopic.
-  The primary text was unavailable and no identification of the examples is assumed.
+  A negative answer was published by I. Krzemińska and J. R. Prajs, A
+  non-g-contractible uniformly path connected continuum, Topology Appl. 91
+  (1999), no. 2, 151–158, DOI 10.1016/S0166-8641(97)00194-6, whose abstract
+  reports a plane continuum as counterexample. The full text was not read.
+  In the proof given here, the spoked circle is a metric continuum admitting
+  a continuous surjection from the Cantor fan and uniformly pathwise
+  connected. The projection of any surjective continuous self-map onto its
+  circle coordinate cannot lift to the real line, whereas a null-homotopy
+  would give such a lift. This also disproves TBE-OP-4031.
+  The proof was developed independently of the published one.
