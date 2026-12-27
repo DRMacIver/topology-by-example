@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Continuum
-public import TopologyByExample.Forcing.Cardinals.TowerLength
-public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
-public import TopologyByExample.Forcing.Cohen.Profiles
-public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.Preservation.PowerBounds
+public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
+public import TopologyByExample.Forcing.Combinatorics.Splitting
+public import TopologyByExample.Forcing.MartinAxiom.Statement
+import TopologyByExample.Forcing.Cardinals.Continuum
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
 # A Souslin tree with `MA(σ-centred)` and `𝔠 = ℵ₂`
@@ -33,11 +32,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-/-- **Model 7a (`ST + MA(σ-centred) + 𝔠 = ℵ₂`):**
-Over `L ⊨ GCH + ⋄` (carrying a normal binary Souslin tree `T₀`), forcing with the length-`ω₂`
-finite-support iteration of `σ`-centred posets of size `≤ ℵ₁` yields a countable transitive model
-of ZFC satisfying all 13 bundled axioms (separating `MA(σ-centred)` from `MA(ℵ₁)` while preserving
-a binary Souslin tree by Kunen VII Exercise H10). -/
+/-- Some countable transitive model has a binary Souslin tree and satisfies `MA(σ-centred)` and
+`𝔠 = 2^ℵ₁ = ℵ₂`. Hence `𝔭 = 𝔱 = 𝔠` in it, while `𝔟`, `𝔱` and `𝔰` differ from `ℵ₁` and `MA(ℵ₁)`
+fails. The proof forces over a model of GCH and `◇` with the finite support iteration of length `ω₂`
+of `σ`-centred posets of size at most `ℵ₁`, which keeps the binary Souslin trees of the ground
+model. -/
 theorem exists_ctm_st_ma_sigma_centred :
     ∃ M : CTM.{u},
       ExistsBinarySouslinTreeIn M.carrier ∧

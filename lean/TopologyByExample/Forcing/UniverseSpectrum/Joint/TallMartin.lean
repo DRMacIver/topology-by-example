@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.NarrowColumns.Columns
 public import TopologyByExample.Forcing.NarrowSplitting.Family
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
+import TopologyByExample.Forcing.NSVTower.Extension
 import TopologyByExample.Forcing.NarrowColumns.Tree
 
 /-!

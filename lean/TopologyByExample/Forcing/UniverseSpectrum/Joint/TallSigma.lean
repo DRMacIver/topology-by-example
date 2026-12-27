@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Tall.Sigma
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
 import TopologyByExample.Forcing.CreatureTower.Covering
+import TopologyByExample.Forcing.NSVTower.Extension
 
 /-!
 # A σ-centred recipe preserving the tree and tower

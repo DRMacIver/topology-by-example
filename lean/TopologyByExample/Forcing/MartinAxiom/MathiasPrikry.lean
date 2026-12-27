@@ -41,7 +41,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 `F₂ ⊆ F₁`, and every `n ∈ s₁ \ s₂` lies in `⋂ F₂`. -/
 def mathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M] (ℱ : ZFSet.{u}) (hℱM : ℱ ∈ M) :
     ForcingPoset M :=
-  promisePoset (finSubsetsIn_mem omega_mem) ((mem_finSubsetsIn omega_mem).mpr
+  finitePromisePoset (finSubsetsIn_mem omega_mem) ((mem_finSubsetsIn omega_mem).mpr
     ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩) hℱM (E := fun n X ↦ n ∈ X) (by zfdef)
 
 theorem mathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) (s₁ F₁ s₂ F₂ : ZFSet.{u}) :
@@ -49,12 +49,12 @@ theorem mathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) (s₁ F�
       s₁ ∈ finSubsetsIn M ZFSet.omega ∧ F₁ ∈ finSubsetsIn M ℱ ∧
       s₂ ∈ finSubsetsIn M ZFSet.omega ∧ F₂ ∈ finSubsetsIn M ℱ ∧
       s₂ ⊆ s₁ ∧ F₂ ⊆ F₁ ∧ ∀ n ∈ s₁, n ∉ s₂ → ∀ X ∈ F₂, n ∈ X :=
-  promisePoset_le_iff
+  finitePromisePoset_le_iff
 
 /-- The Mathias–Prikry poset is `σ`-centred in `M`. -/
 theorem mathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
     IsSigmaCentredIn M (mathiasPrikryPoset M ℱ hℱM) :=
-  promisePoset_isSigmaCentred isCountableIn_finSubsetsIn_omega
+  finitePromisePoset_isSigmaCentred isCountableIn_finSubsetsIn_omega
 
 /-- If each family of dense sets of the Mathias–Prikry poset of `ℱ` which has the size of `ℱ × ω`
 is met by a filter and `ℱ` has the strong finite intersection property, then `ℱ` has an infinite
@@ -98,7 +98,7 @@ theorem exists_pseudointersection_of_sigmaCentred {κ ℱ : ZFSet.{u}} (hκ : κ
     (hℱ : ℱ ∈ M) (hi : HasInjectionIn M ℱ κ) (hs : HasSFIPIn M ℱ) :
     ∃ X ∈ powersetIn M ZFSet.omega, IsInfiniteSubOmega X ∧ ∀ A ∈ ℱ, AlmostSubset X A :=
   exists_pseudointersection_of_hasFiltersFor (hℱ := hℱ) (h _ (mathiasPrikryPoset_isSigmaCentred hℱ)
-    (hasInjectionIn_promisePoset hκ hκc hωκ isCountableIn_finSubsetsIn_omega hi)) hκ
+    (hasInjectionIn_finitePromisePoset hκ hκc hωκ isCountableIn_finSubsetsIn_omega hi)) hκ
     (hasInjectionIn_prod_of_bounds hκ hκc hωκ hℱ omega_mem hi
       (hasInjectionIn_of_subset omega_mem hωκ)) hs
 

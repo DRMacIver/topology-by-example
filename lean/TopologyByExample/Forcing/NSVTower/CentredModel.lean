@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Product.Extension
-public import TopologyByExample.Forcing.Extension.ProductComm
-public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-public import TopologyByExample.Forcing.NSVTower.Amalgamation
-public import TopologyByExample.Forcing.NSVTower.ChainCondition
+public import TopologyByExample.Forcing.Logic.ZFC
+public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.NSVTower.CohenTower
-public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Extension
 public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.NSVTower.Stabilise
-public import TopologyByExample.Forcing.Preservation.CCCClubs
-public import TopologyByExample.Forcing.Preservation.SouslinProduct
-public import TopologyByExample.Forcing.Souslin.ProductCCC
+public import TopologyByExample.Forcing.NSVTower.Sentence
+import TopologyByExample.Forcing.NSVTower.ChainCondition
+import TopologyByExample.Forcing.NSVTower.Extension
+import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # A model with a Souslin tree and an NSV tower
@@ -27,8 +22,8 @@ of the ground model. There is a countable transitive model of Martin's axiom for
 which has a binary Souslin tree and a tower whose posets are `σ`-centred, and in which the continuum
 and `2^ℵ₁` are `ℵ₂`. So ZFC does not refute the existence of such a tower.
 
-This file was written by Gemini (Google's AI model) and revised by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
+(Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -62,91 +57,39 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
           (M₀.extend (cohenPoset M₀.carrier (zfNat 1)
             (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 1))) hGc).carrier
           (subset_genericExtension _ hGc.one_mem) hBM (cohenReal1_mem M₀ hGc)) hH).carrier T₀ := by
-  have : TransitiveModel M₀.carrier := M₀.model
-  have h1NatM : zfNat.{u} 1 ∈ M₀.carrier :=
-    TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 1)
-  let poset_c := cohenPoset M₀.carrier (zfNat 1) h1NatM
-  let M₁ := M₀.extend poset_c hGc
-  have : TransitiveModel M₁.carrier := M₁.model
-  have hSub01 : M₀.carrier ⊆ M₁.carrier := subset_genericExtension poset_c hGc.one_mem
-  have hST₁ : IsBinarySouslinTreeIn M₁.carrier T₀ :=
+  have hn : zfNat.{u} 1 ∈ M₀.carrier := trans omega_mem (zfNat_mem_omega 1)
+  let P := cohenPoset M₀.carrier (zfNat 1) hn
+  let M₁ := M₀.extend P hGc
+  have hs : M₀.carrier ⊆ M₁.carrier := subset_genericExtension P hGc.one_mem
+  have hT₁ : IsBinarySouslinTreeIn M₁.carrier T₀ :=
     cohenPoset_one_preserves_binarySouslinTree M₀ hT₀M hST₀ hGc
-  have hT₀M₁ : T₀ ∈ M₁.carrier := hSub01 hT₀M
-  let c := cohenReal1 M₀ hGc
-  have hcM₁ : c ∈ M₁.carrier := cohenReal1_mem M₀ hGc
-  let Q := nsvProdPoset M₀.carrier M₁.carrier hSub01 hBM hcM₁
-  let Tpos₀ := souslinTreePoset T₀ hT₀M hST₀
-  let Tpos₁ := souslinTreePoset T₀ hT₀M₁ hST₁
-  have hProdCCC : HasCCC M₁.carrier (prodPoset Q Tpos₁) := by
-    refine prod_ccc_of_generic_ccc_for_souslin M₁ Q hT₀M₁ hST₁ fun G_T hG_T U hUM hUSub hUAnti => ?_
-    obtain ⟨hG_T₀, hComm⟩ := prod_generic_comm M₀ poset_c Tpos₀ hGc Tpos₁ rfl rfl rfl hG_T
-    let M₀' := M₀.extend Tpos₀ hG_T₀
-    have : TransitiveModel M₀'.carrier := M₀'.model
-    have hSub0' : M₀.carrier ⊆ M₀'.carrier := subset_genericExtension Tpos₀ hG_T₀.one_mem
-    have h1NatM' : zfNat.{u} 1 ∈ M₀'.carrier :=
-      TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 1)
-    let poset_c' := cohenPoset M₀'.carrier (zfNat 1) h1NatM'
-    obtain ⟨hPcP, hPcLe, hPcOne⟩ := cohenPoset_one_eq_of_subset hSub0'
-    obtain ⟨hGc', hExtEq⟩ := hComm poset_c' hPcP.symm hPcLe.symm hPcOne.symm
-    let M₂' := M₀'.extend poset_c' hGc'
-    have : TransitiveModel M₂'.carrier := M₂'.model
-    have hSub0'2' : M₀'.carrier ⊆ M₂'.carrier := subset_genericExtension poset_c' hGc'.one_mem
-    have h1Eq0' : aleph1In M₀'.carrier = aleph1In M₀.carrier :=
-      ccc_aleph1In_eq M₀ Tpos₀ (souslinTreePoset_hasCCC T₀ hT₀M hST₀) hG_T₀
-    have hBTower' : IsIncOmega1TowerIn M₀'.carrier B := hB.mono hSub0' h1Eq0'
-    have hcEq : cohenReal1 M₀' hGc' = c := by
-      ext n; rw [mem_cohenReal1_iff M₀' hGc', mem_cohenReal1_iff M₀ hGc]
-    let Q' := nsvProdPoset M₀'.carrier M₂'.carrier hSub0'2' (hSub0' hBM) (cohenReal1_mem M₀' hGc')
-    have hQ'CCC : HasCCC M₂'.carrier Q' :=
-      nsvProdPoset_hasCCC M₀' (hSub0' hBM) hBTower' hGc'
-    -- `Q.P ⊆ Q'.P` and compatibility matches!
-    have hPSub : Q.P ⊆ Q'.P := by
-      intro q hq
-      obtain ⟨hqRaw, hqBad⟩ := mem_nsvProdP.mp hq
-      refine mem_nsvProdP.mpr ⟨?_, hcEq.symm ▸ hqBad⟩
-      obtain ⟨hqFin, hqTr⟩ := mem_nsvProdRaw.mp hqRaw
-      have hClubsSub : clubsIn M₀.carrier ⊆ clubsIn M₀'.carrier := fun C hC => by
-        obtain ⟨hCM₀, hC1, hC2, hC3⟩ := mem_clubsIn.mp hC
-        exact mem_clubsIn.mpr ⟨hSub0' hCM₀, h1Eq0'.symm ▸ hC1,
-          fun α hα => hC2 α (h1Eq0' ▸ hα), fun α hα => hC3 α (h1Eq0' ▸ hα)⟩
-      have hIdxSub : nsvProdIdx M₀.carrier ⊆ nsvProdIdx M₀'.carrier := fun i hi => by
-        obtain ⟨C, hC, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
-        exact ZFSet.pair_mem_prod.mpr ⟨hClubsSub hC, hn⟩
-      have hAllTrEq : nsvAllTriples M₀.carrier = nsvAllTriples M₀'.carrier := by
-        unfold nsvAllTriples; rw [h1Eq0']
-      have hAllCondEq : nsvAllConds M₀.carrier = nsvAllConds M₀'.carrier := by
-        unfold nsvAllConds
-        rw [hAllTrEq, finSubsetsIn_eq_of_subset hSub0' (hAllTrEq.symm ▸ nsvAllTriples_mem)]
-      obtain ⟨hqM₀, hqSub, hqFn, hqDomFin⟩ :=
-        (mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp hqFin
-      have hqDomFin' : IsFiniteIn M₀'.carrier (dom q) := by
-        have hMem : dom q ∈ finSubsetsIn M₀.carrier (nsvProdIdx M₀.carrier) :=
-          (mem_finSubsetsIn nsvProdIdx_mem).mpr
-            ⟨dom_mem hqM₀, fun i hi => let ⟨y, hy⟩ := mem_dom.mp hi
-              (ZFSet.pair_mem_prod.mp (hqSub hy)).1, hqDomFin⟩
-        rw [← finSubsetsIn_eq_of_subset hSub0' nsvProdIdx_mem] at hMem
-        exact ((mem_finSubsetsIn (hSub0' nsvProdIdx_mem)).mp hMem).2.2
-      refine mem_nsvProdRaw.mpr ⟨(mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mpr
-        ⟨hSub0' hqM₀, fun pr hpr => by
-          obtain ⟨i, hi, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hqSub hpr)
-          exact ZFSet.pair_mem_prod.mpr ⟨hIdxSub hi, hAllCondEq ▸ hv⟩,
-         hqFn, hqDomFin'⟩, fun i hi C n hEq F₀ F₁ hpr => ?_⟩
-      have hTrEq : nsvTriplesIn M₀'.carrier C = nsvTriplesIn M₀.carrier C := by
-        unfold nsvTriplesIn; rw [h1Eq0']
-      rw [hTrEq]; exact hqTr i hi C n hEq F₀ F₁ hpr
-    have hUAnti' : Q'.IsAntichain U := by
-      refine ⟨fun q hq => hPSub (hUSub hq), fun q₁ hq₁ q₂ hq₂ hne hComp => ?_⟩
-      have hCross : ∀ n ∈ nsvCrossBad B q₁ q₂, n ∉ c := by
-        rw [← hcEq]
-        exact (nsvProdPoset_compat_iff hSub0'2' (hSub0' hBM) (cohenReal1_mem M₀' hGc')
-          (hPSub (hUSub hq₁)) (hPSub (hUSub hq₂))).mp hComp
-      exact hUAnti q₁ hq₁ q₂ hq₂ hne
-        ((nsvProdPoset_compat_iff hSub01 hBM hcM₁ (hUSub hq₁) (hUSub hq₂)).mpr hCross)
-    have hUCnt' : IsCountableIn M₂'.carrier U := hQ'CCC U (hExtEq ▸ hUM) hUAnti'
-    -- Transfer `IsCountableIn` across `hExtEq : (M₁.extend Tpos₁ hG_T).carrier = M₂'.carrier`!
-    obtain ⟨f, hfM₂', hfFunc, hfInj⟩ := hUCnt'
-    exact ⟨f, hExtEq.symm ▸ hfM₂', hfFunc, hfInj⟩
-  exact prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ Q hT₀M₁ hST₁ hProdCCC hH
+  have hc := cohenReal1_mem M₀ hGc
+  let S := souslinTreePoset T₀ hT₀M hST₀
+  let S₁ := souslinTreePoset T₀ (hs hT₀M) hT₁
+  refine prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ _ (hs hT₀M) hT₁
+    (prod_ccc_of_generic_ccc_for_souslin M₁ _ (hs hT₀M) hT₁ fun G hG U hU hUs hUa ↦ ?_) hH
+  -- the Cohen real is generic over the extension of the ground model by the tree
+  obtain ⟨hG₀, hcomm⟩ := prod_generic_comm M₀ P S hGc S₁ rfl rfl rfl hG
+  let N := M₀.extend S hG₀
+  have hs₀ : M₀.carrier ⊆ N.carrier := subset_genericExtension S hG₀.one_mem
+  have h1 : aleph1In N.carrier = aleph1In M₀.carrier :=
+    ccc_aleph1In_eq M₀ S (souslinTreePoset_hasCCC T₀ hT₀M hST₀) hG₀
+  let P' := cohenPoset N.carrier (zfNat 1) (hs₀ hn)
+  obtain ⟨e₁, e₂, e₃⟩ := cohenPoset_one_eq_of_subset hs₀
+  obtain ⟨hGc', e⟩ := hcomm P' e₁.symm e₂.symm e₃.symm
+  have hs' : N.carrier ⊆ (N.extend P' hGc').carrier := subset_genericExtension P' hGc'.one_mem
+  have hc' : cohenReal1 N hGc' = cohenReal1 M₀ hGc := by
+    ext n
+    rw [mem_cohenReal1_iff N hGc', mem_cohenReal1_iff M₀ hGc]
+  have hB' := hs₀ hBM
+  have hP {q : ZFSet.{u}} (hq : q ∈ U) : q ∈ nsvProdP N.carrier B (cohenReal1 N hGc') :=
+    have hq := mem_nsvProdP.mp (hUs hq)
+    mem_nsvProdP.mpr ⟨nsvProdRaw_subset hs₀ h1 hq.1, hc' ▸ hq.2⟩
+  obtain ⟨f, hf, hfi⟩ := nsvProdPoset_hasCCC N hB' (hB.mono hs₀ h1) hGc' U (e ▸ hU)
+    ⟨fun q ↦ hP, fun q hq r hr hne h ↦ hUa q hq r hr hne
+      ((nsvProdPoset_compat_iff hs hBM hc (hUs hq) (hUs hr)).mpr (hc' ▸
+        (nsvProdPoset_compat_iff hs' hB' (cohenReal1_mem N hGc') (hP hq) (hP hr)).mp h))⟩
+  exact ⟨f, e.symm ▸ hf, hfi⟩
 
 end
 

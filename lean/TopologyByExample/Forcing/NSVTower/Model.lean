@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.TowerLength
-public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
-public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.MartinAxiom.Hechler
-public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
-public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.NSVTower.CentredModel
+public import TopologyByExample.Forcing.Logic.ZFC
+public import TopologyByExample.Forcing.MartinAxiom.Statement
+public import TopologyByExample.Forcing.NSVTower.Sentence
+import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.Extension
 
 /-!
 # A model with an NSV tower

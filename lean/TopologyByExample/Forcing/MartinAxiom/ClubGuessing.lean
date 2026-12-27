@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.Cardinals.CountableUnions
 import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 
 /-!
 # Martin's axiom refutes club guessing
@@ -54,7 +55,7 @@ theorem limAleph1In_mem : limAleph1In M ∈ M :=
 ordinals. New elements of `a` are not values of the sequences `L α` for `α ∈ F`. -/
 def ladderAvoidPoset (M : Set ZFSet.{u}) [TransitiveModel M] {L : ZFSet.{u}} (hL : L ∈ M) :
     ForcingPoset M :=
-  promisePoset (finSubsetsIn_mem aleph1In_mem) ((mem_finSubsetsIn aleph1In_mem).mpr
+  finitePromisePoset (finSubsetsIn_mem aleph1In_mem) ((mem_finSubsetsIn aleph1In_mem).mpr
     ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩) limAleph1In_mem
     (E := fun ξ α ↦ ∀ n ∈ ZFSet.omega, ZFSet.pair n ξ ∉ apply L α) (by zfdef)
 
@@ -119,23 +120,12 @@ theorem ladderAvoidPoset_hasCCC {L : ZFSet.{u}} (hL : L ∈ M)
   have hthin {V β : ZFSet.{u}} (hV : V ∈ M) (hVW : V ⊆ W) (hVu : ¬ IsCountableIn M V)
       (hβ : β ∈ aleph1In M) : ∃ V' ∈ M, V' ⊆ V ∧ ¬ IsCountableIn M V' ∧
         ∀ p ∈ V', ∀ η ∈ apply s p, η ∈ β → η ∈ R := by
-    have hβM := trans h1 hβ
-    have hV' : ZFSet.sep (fun p ↦ ∀ η ∈ apply s p, η ∈ β → η ∈ R) V ∈ M :=
-      sep_mem_of_definable (by zfdef) hV
-    refine ⟨_, hV', ZFSet.sep_subset, fun hc ↦ hVu ?_, fun p hp ↦ (ZFSet.mem_sep.mp hp).2⟩
-    have hB : ZFSet.sep (fun p ↦ ∃ η ∈ β, η ∈ apply s p ∧ η ∉ R) V ∈ M :=
-      sep_mem_of_definable (by zfdef) hV
-    refine isCountableIn_of_subset hV (union_mem hV' hB) (fun p hp ↦ ?_)
-      (isCountableIn_union hV' hB hc (isCountableIn_of_hasInjectionIn hB hβM
-        (hasInjectionIn_of_selector (P := fun p η ↦ η ∈ apply s p ∧ η ∉ R) hB hβM (by zfdef)
-          (fun p hp ↦ (ZFSet.mem_sep.mp hp).2) fun p hp q hq η _ h h' ↦ by_contra fun hne ↦ h.2 ?_)
-        (isCountableIn_of_mem_aleph1In hβ)))
-    · by_cases h : ∃ η ∈ β, η ∈ apply s p ∧ η ∉ R
-      · exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hp, h⟩))
-      · exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_sep.mpr ⟨hp, fun η h1 h2 ↦
-          by_contra fun h3 ↦ h ⟨η, h2, h1, h3⟩⟩))
-    · exact hWR p (hVW (ZFSet.mem_sep.mp hp).1) q (hVW (ZFSet.mem_sep.mp hq).1) hne ▸
-        ZFSet.mem_inter.mpr ⟨h.1, h'.1⟩
+    obtain ⟨h, hu⟩ := not_isCountableIn_sep_above hV hR hβ hVu (E := apply s) (by zfdef)
+      (fun _ h ↦ apply_mem hs h)
+      (fun p hp ↦ ((mem_finSubsetsIn h1).mp (apply_mem_codomain hsf (hWA (hVW hp)))).2.1)
+      fun p hp q hq hne ↦ (hWR p (hVW hp) q (hVW hq) hne).subset
+    exact ⟨_, h, ZFSet.sep_subset, hu, fun p hp η hη hηβ ↦ by_contra fun hηR ↦
+      ZFSet.mem_asymm hηβ ((ZFSet.mem_sep.mp hp).2 η hη hηR)⟩
   obtain ⟨ρ, hρ, hRρ⟩ := exists_bound_of_isCountableIn_aleph1 hR hR1
     (isCountableIn_of_isFiniteIn hR hRf)
   have heM := trans hRF he
@@ -216,9 +206,9 @@ theorem ladderAvoidPoset_hasCCC {L : ZFSet.{u}} (hL : L ∈ M)
       (hbs ·), isFiniteIn_union haM hbM haf hbf⟩, (mem_finSubsetsIn hlim).mpr ⟨union_mem hFM hHM,
         fun x hx ↦ (ZFSet.mem_union.mp hx).elim (hFs ·) (hHs ·), isFiniteIn_union hFM hHM hFf hHf⟩⟩
   obtain ⟨hU1, hU2⟩ := ZFSet.pair_mem_prod.mp hU
-  refine hAa.2 _ (hWA hpW) q (hWA hqW) hiq ⟨_, hU, hpe ▸ promisePoset_le_iff.mpr ⟨hU1, hU2, ha, hF,
-    fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
-    fun ξ hξ hξa α hα n _ h ↦ ?_⟩, hqe ▸ promisePoset_le_iff.mpr ⟨hU1, hU2, hb, hH,
+  refine hAa.2 _ (hWA hpW) q (hWA hqW) hiq ⟨_, hU, hpe ▸ finitePromisePoset_le_iff.mpr ⟨hU1,
+    hU2, ha, hF, fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
+    fun ξ hξ hξa α hα n _ h ↦ ?_⟩, hqe ▸ finitePromisePoset_le_iff.mpr ⟨hU1, hU2, hb, hH,
     fun _ h ↦ ZFSet.mem_union.mpr (.inr h), fun _ h ↦ ZFSet.mem_union.mpr (.inr h),
     fun ξ hξ hξb α hα n hn h ↦ ?_⟩⟩
   · -- New elements from `q` are at least `δ`, and the limit ordinals of `f i` are below `δ`.

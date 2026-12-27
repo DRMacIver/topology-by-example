@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.Names.Pools
 
 /-!

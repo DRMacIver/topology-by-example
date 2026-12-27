@@ -174,7 +174,8 @@ theorem CodedMartin.existsMartinNSVTowerIn (h : CodedMartin V N I s)
   obtain ⟨A, hA, hAt, hAs⟩ := hV
   refine ⟨A, h.subset hA, hAt.mono h.subset h.aleph1, fun C hC hCc ↦ ?_⟩
   obtain ⟨C₀, hC₀, hC₀c, hC₀C⟩ := hclub C hC hCc
-  exact ⟨(hAs C₀ hC₀ hC₀c).mono h.subset h.aleph1 hA hC₀ (h.subset hA) hC hC₀C,
+  exact ⟨(isReduct_nsvPoset h.subset h.aleph1 hA hC₀ (h.subset hA) hC hC₀C).isSigmaCentredIn
+    h.subset (hAs C₀ hC₀ hC₀c),
     h.martinForRestrictedNSVIn hA hC₀ hC hC₀C (hAs C₀ hC₀ hC₀c)⟩
 
 end TopologyByExample.Forcing

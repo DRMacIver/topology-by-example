@@ -85,7 +85,7 @@ theorem exists_code_of_injection {W ω f i : ZFSet.{u}} (Q₀ : ForcingPoset V) 
       exact hn
     · exact ⟨∅, h0, hm.mpr ⟨ha, h0, fun p hp hpa ↦ (h ⟨p, hp, hpa⟩).elim⟩⟩
 
-/-- **Copies on `ω₁` belong to the class.** Let `π` be a map from `ω₁` onto a ccc poset `Q`. If `Q`
+/-- Let `π` be a map from `ω₁` onto a ccc poset `Q`. If `Q`
 is a reduct of a `σ`-centred poset of size `ℵ₁` in `V`, or if `Q` settles all questions in `I`, then
 the relation on `ω₁` induced by `π` belongs to the class `CodedNice`. -/
 theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)

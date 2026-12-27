@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.MixedIteration.Souslin
+import TopologyByExample.Forcing.NSVTower.Extension
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.UniformisingRows.CohenFilling
 

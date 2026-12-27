@@ -91,7 +91,7 @@ theorem IsPart.compat (h : IsPart Q e S) {p q : ZFSet.{u}} (hp : p ∈ S) (hq : 
   obtain ⟨r', hr', hle, -⟩ := h.reduce r hr
   exact ⟨r', hr', h.le_iff.mpr ⟨hr', hp, hle p hp h1⟩, h.le_iff.mpr ⟨hr', hq, hle q hq h2⟩⟩
 
-/-- **The chain condition.** If `U × Q` is ccc in `N`, then so is `S × (U × Q)`. -/
+/-- If `U × Q` is ccc in `N`, then so is `S × (U × Q)`. -/
 theorem Copies.hasCCC_prod (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S) (hVN : V ⊆ N)
     (hc : HasCCC N ((prodPoset U Q).lift hVN)) :
     HasCCC N (prodPoset (hS.poset.lift hVN) ((prodPoset U Q).lift hVN)) := by
@@ -149,7 +149,7 @@ theorem IsPart.exists_filter (hS : IsPart Q e S) (hM : ProductMartin V N T I s)
   obtain ⟨r, hr, h, h'⟩ := h3 p hp q hq
   exact ⟨r, hr, (hS.le_iff.mp h).2.2, (hS.le_iff.mp h').2.2⟩
 
-/-- **The parts are `σ`-centred.** -/
+/-- The parts are `σ`-centred. -/
 theorem Copies.isSigmaCentredIn (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S)
     (hM : ProductMartin V N T I s)
     (hc : HasCCC N (prodPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))

@@ -40,7 +40,7 @@ open TransitiveModel CoherentTree
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
-/-- **Copies on `ω₁` belong to the class.** Let `π` be a map from `ω₁` onto a poset `Q` whose
+/-- Let `π` be a map from `ω₁` onto a poset `Q` whose
 product with `T` is ccc. If `Q` is a reduct of a poset of size `ℵ₁` in `V`, or if `Q` settles all
 questions in `I`, then the relation on `ω₁` induced by `π` belongs to the class `ProductNice`. -/
 theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)

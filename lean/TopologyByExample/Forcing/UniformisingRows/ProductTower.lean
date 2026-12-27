@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.UniformisingRows.ProductParts
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.NSVTower.Extension
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
 
 /-!
@@ -78,7 +79,7 @@ private theorem value_mem_nsvPosetP (hA : ∀ α ∈ aleph1In V₀, apply A α =
 
 namespace ProductMartin
 
-/-- **The posets of the tower are `σ`-centred.** -/
+/-- The posets of the tower are `σ`-centred. -/
 theorem isSigmaCentredIn_nsvPoset
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hcω : c ⊆ ZFSet.omega)
@@ -203,7 +204,7 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
   · obtain ⟨_, hq, F₀, hF₀, F₁, hF₁, rfl, hD⟩ := hGm ξ hξ
     exact ⟨F₀, hFN hF₀, F₁, hFN hF₁, hP.mp (hGP hq), hq, hD⟩
 
-/-- **The tower.** The tower `A` has `σ`-centred posets in `N`, and all restrictions of its posets
+/-- The tower `A` has `σ`-centred posets in `N`, and all restrictions of its posets
 satisfy Martin's axiom for `ℵ₁` dense sets. -/
 theorem existsMartinNSVTowerIn
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
@@ -216,10 +217,10 @@ theorem existsMartinNSVTowerIn
   obtain ⟨C₀, hC₀, hC₀c, hC₀C⟩ := hclub C hC hCc
   have h := hM.isSigmaCentredIn_nsvPoset h1 hcω hA hAV (mem_clubsIn.mpr ⟨hC₀, hC₀c⟩)
     (hM.subset hAV) (hM.subset (hV hC₀))
-  exact ⟨h.mono (fun _ h ↦ h) rfl _ _ _ hC hC₀C,
+  exact ⟨(isReduct_nsvPoset (fun _ h ↦ h) rfl _ _ _ hC hC₀C).isSigmaCentredIn (fun _ h ↦ h) h,
     hM.martinForRestrictedNSVIn hAV (hV hC₀) hC hC₀C h⟩
 
-/-- **Products with Souslin trees.** If `U` is trivial, then the product of `U × Π` with a Souslin
+/-- If `U` is trivial, then the product of `U × Π` with a Souslin
 tree of `N` is ccc in `N`. -/
 theorem hasCCC_souslinTree_prod
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)

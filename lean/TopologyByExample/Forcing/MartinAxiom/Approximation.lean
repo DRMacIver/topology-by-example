@@ -21,7 +21,7 @@ approximation satisfies `E z f` for all `f ∈ F`.
 Mathias–Prikry forcing for a family `ℱ` of subsets of `ω` and Hechler forcing for a family `ℱ` of
 functions are of this form.
 
-* `promisePoset_isSigmaCentred`: the poset is σ-centred if `S` is countable.
+* `finitePromisePoset_isSigmaCentred`: the poset is σ-centred if `S` is countable.
 * `exists_promise_union`: a filter which meets the evident dense sets gives a union of
   approximations which satisfies each promise in `ℱ` outside of one approximation.
 
@@ -42,7 +42,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S ℱ : ZFSet.{u}}
 
 /-- Conditions `(s, F)` with `s ∈ S` and `F` a finite subset of `ℱ`. A condition `(s, F)` extends
 `(t, G)` if `t ⊆ s`, `G ⊆ F` and `E z f` for all `z ∈ s \ t` and `f ∈ G`. -/
-def promisePoset (hS : S ∈ M) (h0 : ∅ ∈ S) (hℱ : ℱ ∈ M) (hE : Definable2 M E) :
+def finitePromisePoset (hS : S ∈ M) (h0 : ∅ ∈ S) (hℱ : ℱ ∈ M) (hE : Definable2 M E) :
     ForcingPoset M :=
   .ofRelation (A := ZFSet.prod S (finSubsetsIn M ℱ)) (o := ZFSet.pair ∅ ∅)
     (R := fun p q ↦ ∀ s ∈ S, ∀ F ∈ finSubsetsIn M ℱ, ∀ t ∈ S, ∀ G ∈ finSubsetsIn M ℱ,
@@ -73,8 +73,8 @@ def promisePoset (hS : S ∈ M) (h0 : ∅ ∈ S) (hℱ : ℱ ∈ M) (hE : Defina
 
 variable {hS : S ∈ M} {h0 : ∅ ∈ S} {hℱ : ℱ ∈ M} {hE : Definable2 M E}
 
-theorem promisePoset_le_iff {s F t G : ZFSet.{u}} :
-    (promisePoset hS h0 hℱ hE).Le (ZFSet.pair s F) (ZFSet.pair t G) ↔
+theorem finitePromisePoset_le_iff {s F t G : ZFSet.{u}} :
+    (finitePromisePoset hS h0 hℱ hE).Le (ZFSet.pair s F) (ZFSet.pair t G) ↔
       s ∈ S ∧ F ∈ finSubsetsIn M ℱ ∧ t ∈ S ∧ G ∈ finSubsetsIn M ℱ ∧
         t ⊆ s ∧ G ⊆ F ∧ ∀ z ∈ s, z ∉ t → ∀ f ∈ G, E z f := by
   refine ForcingPoset.mem_relation.trans ?_
@@ -89,8 +89,8 @@ theorem promisePoset_le_iff {s F t G : ZFSet.{u}} :
     exact h
 
 /-- Conditions with the same approximation have a common extension with that approximation. -/
-theorem promisePoset_isSigmaCentred (hSc : IsCountableIn M S) :
-    IsSigmaCentredIn M (promisePoset hS h0 hℱ hE) := by
+theorem finitePromisePoset_isSigmaCentred (hSc : IsCountableIn M S) :
+    IsSigmaCentredIn M (finitePromisePoset hS h0 hℱ hE) := by
   have hFin := finSubsetsIn_mem hℱ
   refine isSigmaCentredIn_of_stems hS hSc
     (R := fun s p ↦ ∃ F ∈ finSubsetsIn M ℱ, p = ZFSet.pair s F) (by zfdef) (fun p hp ↦ ?_)
@@ -113,7 +113,7 @@ theorem promisePoset_isSigmaCentred (hSc : IsCountableIn M S) :
         exact Set.mem_biUnion hp ⟨F, rfl, hf⟩
     refine ⟨ZFSet.pair s U, ZFSet.pair_mem_prod.mpr ⟨hs, hUf⟩, fun p hp ↦ ?_⟩
     obtain ⟨F, hF, rfl⟩ := hAs p hp
-    exact promisePoset_le_iff.mpr ⟨hs, hUf, hs, hF, fun _ h ↦ h, fun f hf ↦ ZFSet.mem_sep.mpr
+    exact finitePromisePoset_le_iff.mpr ⟨hs, hUf, hs, hF, fun _ h ↦ h, fun f hf ↦ ZFSet.mem_sep.mpr
       ⟨((mem_finSubsetsIn hℱ).mp hF).2.1 hf, F, hF, hp, hf⟩, fun _ h h' ↦ (h' h).elim⟩
 
 /-- Suppose that each condition `(s, F)` and each `i ∈ I` have an approximation `t ⊇ s` with `R i t`
@@ -122,7 +122,7 @@ whose new elements satisfy the promises in `F`. Then a filter which meets the de
 `G`, there are approximations `s ⊆ G` with `R i s` for each `i ∈ I`, and for each `f ∈ ℱ` the
 elements `z` of `G` outside of some approximation satisfy `E z f`. -/
 theorem exists_promise_union {W I : ZFSet.{u}}
-    (hf : HasFiltersFor M (promisePoset hS h0 hℱ hE) W) (hW : W ∈ M) (hI : I ∈ M)
+    (hf : HasFiltersFor M (finitePromisePoset hS h0 hℱ hE) W) (hW : W ∈ M) (hI : I ∈ M)
     (hi : HasInjectionIn M (ZFSet.prod ℱ I) W) (hℱ0 : ∃ f, f ∈ ℱ) (hI0 : ∃ i, i ∈ I)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
     (hext : ∀ s ∈ S, ∀ F ∈ finSubsetsIn M ℱ, ∀ i ∈ I, ∃ t ∈ S, s ⊆ t ∧
@@ -140,7 +140,7 @@ theorem exists_promise_union {W I : ZFSet.{u}}
     have hfM := trans hℱ hf
     have hF' : insert f F ∈ finSubsetsIn M ℱ := (mem_finSubsetsIn hℱ).mpr ⟨insert_mem hfM hFM,
       fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (· ▸ hf) (hFs ·), isFiniteIn_insert hfM hFM hFf⟩
-    exact ⟨ZFSet.pair t (insert f F), promisePoset_le_iff.mpr ⟨ht, hF', hs, hF, hst,
+    exact ⟨ZFSet.pair t (insert f F), finitePromisePoset_le_iff.mpr ⟨ht, hF', hs, hF, hst,
       fun _ h ↦ ZFSet.mem_insert_of_mem _ h, htF⟩, f, hf, i, hi, t, ht, _, hF', rfl, rfl,
       ZFSet.mem_insert _ _, hit⟩
   let G := ZFSet.sep (fun z ↦ ∃ s ∈ S, ∃ F ∈ finSubsetsIn M ℱ, ZFSet.pair s F ∈ H ∧ z ∈ s)
@@ -154,8 +154,8 @@ theorem exists_promise_union {W I : ZFSet.{u}}
     obtain ⟨t, ht, F', hF', hq, hy⟩ := hG.mp hy
     obtain ⟨r, hr, hrp, hrq⟩ := hdir _ hp _ hq
     obtain ⟨u, hu, B, hB, rfl⟩ := ZFSet.mem_prod.mp (hHP hr)
-    exact ⟨u, hu, (promisePoset_le_iff.mp hrp).2.2.2.2.1 hx,
-      (promisePoset_le_iff.mp hrq).2.2.2.2.1 hy, fun z hz ↦ hG.mpr ⟨u, hu, B, hB, hr, hz⟩⟩
+    exact ⟨u, hu, (finitePromisePoset_le_iff.mp hrp).2.2.2.2.1 hx,
+      (finitePromisePoset_le_iff.mp hrq).2.2.2.2.1 hy, fun z hz ↦ hG.mpr ⟨u, hu, B, hB, hr, hz⟩⟩
   · obtain ⟨f, hf⟩ := hℱ0
     obtain ⟨p, hp, f', -, i', -, s, hs, F, hF, he, rfl, -, hR⟩ :=
       hm _ (ZFSet.pair_mem_prod.mpr ⟨hf, hi⟩)
@@ -169,14 +169,14 @@ theorem exists_promise_union {W I : ZFSet.{u}}
     obtain ⟨t, ht, F', hF', hq, hz⟩ := hG.mp hz
     obtain ⟨r, hr, hrp, hrq⟩ := hdir _ hp _ hq
     obtain ⟨u, hu, B, hB, rfl⟩ := ZFSet.mem_prod.mp (hHP hr)
-    exact (promisePoset_le_iff.mp hrp).2.2.2.2.2.2 z
-      ((promisePoset_le_iff.mp hrq).2.2.2.2.1 hz) hzs f hfF
+    exact (finitePromisePoset_le_iff.mp hrp).2.2.2.2.2.2 z
+      ((finitePromisePoset_le_iff.mp hrq).2.2.2.2.1 hz) hzs f hfF
 
 /-- The poset has size at most `κ` if `κ` is an infinite cardinal, `S` is countable and `ℱ` has size
 at most `κ`. -/
-theorem hasInjectionIn_promisePoset {κ : ZFSet.{u}} (hκ : κ ∈ M) (hκc : IsCardinalIn M κ)
+theorem hasInjectionIn_finitePromisePoset {κ : ZFSet.{u}} (hκ : κ ∈ M) (hκc : IsCardinalIn M κ)
     (hωκ : ZFSet.omega ⊆ κ) (hSc : IsCountableIn M S) (hi : HasInjectionIn M ℱ κ) :
-    HasInjectionIn M (promisePoset hS h0 hℱ hE).P κ :=
+    HasInjectionIn M (finitePromisePoset hS h0 hℱ hE).P κ :=
   hasInjectionIn_prod_of_bounds hκ hκc hωκ hS (finSubsetsIn_mem hℱ)
     (hasInjectionIn_trans hS omega_mem hκ hSc (hasInjectionIn_of_subset omega_mem hωκ))
     (hasInjectionIn_finSubsetsIn hℱ hκ hκc hωκ hi)

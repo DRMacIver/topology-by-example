@@ -65,8 +65,8 @@ theorem ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
   have hfun {f n : ZFSet.{u}} (hf : f ∈ ℱ) (hn : n ∈ ZFSet.omega) : apply f n ∈ ZFSet.omega :=
     apply_mem_codomain (mem_omegaFunsIn.mp (hℱs hf)).2 hn
   obtain ⟨G, hG, hGs, hGt, hGℱ⟩ := exists_promise_union (hS := hS) (h0 := h0) (hℱ := hℱ) (hE := hE)
-    (hMA _ (promisePoset_isSigmaCentred hSc) (hasInjectionIn_promisePoset h1 isCardinalIn_aleph1In
-      omega_subset_aleph1In hSc hi)) h1 hω
+    (hMA _ (finitePromisePoset_isSigmaCentred hSc) (hasInjectionIn_finitePromisePoset h1
+      isCardinalIn_aleph1In omega_subset_aleph1In hSc hi)) h1 hω
     (hasInjectionIn_prod_of_bounds h1 isCardinalIn_aleph1In omega_subset_aleph1In hℱ hω hi
       (hasInjectionIn_of_subset hω omega_subset_aleph1In))
     ((hunb _ (mem_omegaFunsIn.mpr ⟨idFunc_mem hω, (isBijection_idFunc _).2.1⟩)).imp fun _ h ↦ h.1)

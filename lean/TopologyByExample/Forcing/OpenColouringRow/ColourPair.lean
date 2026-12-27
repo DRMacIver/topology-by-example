@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OpenColouringRow.ColouringTraces
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 
