@@ -35,6 +35,13 @@ the dimension of the target. Here is a guide to the construction.
    persists through the extension steps. The calculations with
    classifiers, primitive operations and stable resolutions give
    exactly the filling and restriction properties used here.
+   The local fibres of the resolution are built from classifiers of
+   integral two-cocycles. Miller's argument for the cohomology of
+   infinite real projective space shows that the tower does not detect
+   the classifier of a group of order two in degree one. Successive
+   extensions extend this to the dyadic torsion group, and the sequence
+   from the integers through the dyadic rationals to that group extends
+   it to integral two-cocycles.
 2. Integral fillings of triangles and compatibility over tetrahedra
    produce two bonding maps. One acts on the full polyhedra and
    preserves the obstruction. The other acts on the two-skeleta.
