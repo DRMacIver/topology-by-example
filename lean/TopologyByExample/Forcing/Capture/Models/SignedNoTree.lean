@@ -57,8 +57,7 @@ forcing steps give the Q-set profile with small splitting number and no Souslin 
 theorem history_signed_qset_noTree {M : CTM.{u}} (hd : DiamondIn M.carrier)
     (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
       (aleph2In M.carrier)) :
-    ∃ N : CTM.{u}, (withQSet true true true false true false false true).Holds N.carrier ∧
-      Nonempty (CTM.History M N) := by
+    ∃ N : CTM.{u}, CaptureResult M N (withQSet true true true false true false false true) := by
   obtain ⟨c⟩ := ColumnSetup.prepare hd hp
   exact c.history c.splitCuts
 
@@ -66,8 +65,8 @@ theorem history_signed_qset_noTree {M : CTM.{u}} (hd : DiamondIn M.carrier)
 theorem realised_signed_qset_noTree :
     (withQSet true true true false true false false true).Realised.{u} := by
   obtain ⟨M, -, hg, -, hd⟩ := exists_ctm_constructible.{u}
-  obtain ⟨N, h, -⟩ := history_signed_qset_noTree hd
+  obtain ⟨N, h⟩ := history_signed_qset_noTree hd
     (hg _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
-  exact ⟨N, h⟩
+  exact ⟨N, h.profile⟩
 
 end TopologyByExample.Forcing.UniverseProfile

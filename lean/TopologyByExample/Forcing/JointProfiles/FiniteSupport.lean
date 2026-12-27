@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.Preservation.Continuum
 public import TopologyByExample.Forcing.RandomEscape.Decide
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
@@ -44,17 +45,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
-
-/-- A small ccc extension of a model of CH in which CH fails satisfies `𝔠 = ℵ₂`. -/
-theorem continuumEqAleph2In_of_ccc {M : CTM.{u}} (hCH : CHIn M.carrier)
-    {P : ForcingPoset M.carrier} (hccc : HasCCC M.carrier P)
-    (hP : HasInjectionIn M.carrier P.P (aleph2In M.carrier)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) (h : ¬ CHIn (M.extend P hG).carrier) :
-    ContinuumEqAleph2In (M.extend P hG).carrier :=
-  ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem h,
-    (ccc_aleph2In_eq M P hccc hG).symm ▸
-      ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-        (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
 
 /-! ### Random forcing -/
 

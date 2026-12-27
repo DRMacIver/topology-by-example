@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
+import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
+import TopologyByExample.Forcing.Preservation.Continuum
 
 /-!
 # The continuum and the power of the first uncountable cardinal
@@ -32,44 +34,17 @@ open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {G : Set ZFSet.{u}}
 
-/-- In the extension all subsets of a fixed ground set inject into the old catalog. -/
-theorem Iter.into_catalog (I : C.Iter f C.κ) (hc : HasCCC M.carrier I.poset)
-    (hG : IsGeneric I.poset G) (hT : T ∈ M.carrier) :
-    HasInjectionIn (M.extend _ hG).carrier (powersetIn (M.extend _ hG).carrier T)
-      (C.catalog T) := by
-  let V := (M.extend _ hG).carrier
-  have hm : M.carrier ⊆ V := subset_genericExtension _ hG.one_mem
-  have hg : genericSet I.poset G ∈ V := genericSet_mem_genericExtension _ hG.toIsFilter
-  let P (X a : ZFSet.{u}) := ∀ t ∈ T, t ∈ X ↔ ∃ p ∈ genericSet I.poset G, p ∈ apply a t
-  have ht := hm hT
-  have hp : Definable2 V P := by
-    unfold P
-    zfdef
-  have hex (X) (hx : X ∈ powersetIn V T) : ∃ a ∈ C.catalog T, P X a := by
-    obtain ⟨hx, hs⟩ := (mem_powersetIn ht).mp hx
-    obtain ⟨a, ha, rfl⟩ := I.catalog_read hc hG hT hx hs
-    refine ⟨a, ha, fun t ht ↦ ?_⟩
-    simp only [mem_decoded, ht, true_and, mem_genericSet hG.subset]
-  obtain ⟨b, hb, hf, hh⟩ := exists_selector_of_definable (powersetIn_mem ht)
-    (hm (C.catalog_mem hT)) hp hex
-  refine ⟨b, hb, isInjection_of_apply_inj hf ?_⟩
-  intro X hx Y hy he
-  ext t
-  by_cases h : t ∈ T
-  · rw [hh X hx _ h, hh Y hy _ h, he]
-  exact iff_of_false (fun h' ↦ h (((mem_powersetIn ht).mp hx).2 h'))
-    (fun h' ↦ h (((mem_powersetIn ht).mp hy).2 h'))
-
-/-- Size bound for the continuum by the number of old codes. -/
-theorem Iter.continuum_upper (I : C.Iter f C.κ) (hκ : C.κ = aleph2In M.carrier)
-    (hCH : CHIn M.carrier) (hc : HasCCC M.carrier I.poset) (hG : IsGeneric I.poset G) :
+/-- Both kinds of capture iteration have at most `ℵ₂` conditions at the full length.
+The ccc then bounds the continuum in the extension. -/
+theorem Iter.continuum_upper {wide : Bool} {C : Plan M.carrier wide} (I : C.Iter f C.κ)
+    (hκ : C.κ = aleph2In M.carrier) (hCH : CHIn M.carrier) (hc : HasCCC M.carrier I.poset)
+    (hG : IsGeneric I.poset G) :
     HasInjectionIn (M.extend _ hG).carrier (powersetIn (M.extend _ hG).carrier ZFSet.omega)
       (aleph2In (M.extend _ hG).carrier) := by
-  have hm : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨e, he, hi⟩ := (C.countable_room hκ hCH omega_mem isCountableIn_omega).size
-  rw [ccc_aleph2In_eq _ _ hc hG]
-  exact hasInjectionIn_trans (powersetIn_mem omega_mem) (hm (C.catalog_mem omega_mem))
-    (hm aleph2In_mem) (I.into_catalog hc hG omega_mem) ⟨e, hm he, hi⟩
+  apply continuum_le_aleph2_of_ccc hCH hc _ hG
+  change HasInjectionIn _ (C.pool C.κ) _
+  rw [hκ]
+  exact C.size_full hCH
 
 /-- The size bound is attained since no small family is unbounded. -/
 theorem Built.continuum (B : C.Built R Z d f C.κ)

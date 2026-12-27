@@ -684,6 +684,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
+public import TopologyByExample.Forcing.Capture.Models.Result
 public import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 public import TopologyByExample.Forcing.Capture.Models.Trees
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Run
@@ -2730,6 +2731,7 @@ public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.Preservation.Cardinals
 public import TopologyByExample.Forcing.Preservation.Closed
 public import TopologyByExample.Forcing.Preservation.ClosedCCC
+public import TopologyByExample.Forcing.Preservation.Continuum
 public import TopologyByExample.Forcing.Preservation.CountableDecision
 public import TopologyByExample.Forcing.Preservation.GCH
 public import TopologyByExample.Forcing.Preservation.GroundSubset

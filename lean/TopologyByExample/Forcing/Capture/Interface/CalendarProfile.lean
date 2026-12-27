@@ -37,9 +37,7 @@ theorem history (D : Data M.carrier S X A) (P : CreatureQSet.Params M.carrier)
     (hb : B ∈ M.carrier) (hz : Z ∈ M.carrier) (hx : X ∈ M.carrier)
     (hf : Full M.carrier X) (hl : Localizes M.carrier M.carrier X)
     (h : GroundCalendar M.carrier (domain M.carrier) true d) (hCH : CHIn M.carrier) :
-    ∃ N : CTM.{u}, (withQSet false true true false true false false true).Holds N.carrier ∧
-      Nonempty (CTM.History M N) := by
-  obtain ⟨N, hn, hr, hc, ht⟩ := r.model hb hx hf hl h hCH hz
-  exact ⟨N, FanRuns.holds_constant D P hr hc ht, hn⟩
+    ∃ N : CTM.{u}, CaptureResult M N (withQSet false true true false true false false true) :=
+  r.model hb hx hf hl h hCH hz rfl fun _ _ hr hc ht ↦ FanRuns.holds_constant D P hr hc ht
 
 end TopologyByExample.Forcing.CaptureWide.CalendarRules
