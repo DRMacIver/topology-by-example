@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.BoundingStep
+public import TopologyByExample.Forcing.RandomEscape.SuccessorCovers
 public import TopologyByExample.Forcing.RandomEscape.Order
 public import TopologyByExample.Forcing.Square.Poset
 
@@ -105,9 +105,9 @@ theorem succ_covers (hβ : β ∈ aleph2In M.carrier) (hd : c.atStage ∈ β)
     (hinv : ∀ k ∈ ZFSet.omega, ∀ r ∈ fsDomain M.carrier (insert β β), ∀ r',
       c.Links r r' → ZFSet.pair (ZFSet.pair m k) r ∈ U → ZFSet.pair (ZFSet.pair m k) r' ∈ U)
     (hK : K ∈ ZFSet.omega)
-    (h : fsRndSuccCoversAt M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
+    (h : SuccCovers M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
       c.e β U s m K w) :
-    fsRndSuccCoversAt M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
+    SuccCovers M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
       c.e β U s m K w' := by
   have ha : Stage M β := ZFSet.mem_insert_of_mem _ hβ
   have hb : Stage M (insert β β) := ZFSet.mem_insert_of_mem _ (zfSucc_mem_aleph2In hβ)

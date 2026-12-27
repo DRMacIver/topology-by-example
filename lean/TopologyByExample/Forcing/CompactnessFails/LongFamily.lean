@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Combinatorics.Scales
 public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
@@ -30,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CompactnessFails
 
-open TransitiveModel CanjarIteration
+open TransitiveModel CanjarIteration Scale
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 

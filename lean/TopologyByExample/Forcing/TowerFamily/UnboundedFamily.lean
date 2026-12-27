@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Combinatorics.Axioms
+import TopologyByExample.Forcing.Combinatorics.Scales
 import TopologyByExample.Forcing.CompactnessFails.LongFamily
 
 /-!
@@ -27,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CanjarIteration
 
-open TransitiveModel
+open TransitiveModel Scale
 open CompactnessFails (pair_apply)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]

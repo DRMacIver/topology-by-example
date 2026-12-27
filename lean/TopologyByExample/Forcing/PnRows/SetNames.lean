@@ -117,7 +117,7 @@ theorem exists_lower (B : Book M) {α ζ : ZFSet.{u}} (hα : α ∈ aleph2In M.c
   obtain ⟨u, hu, h⟩ := h
   refine ⟨insert (ZFSet.pair α ζ) u, ?_, fun c hc ↦ insert_le hα (hK.subset hu) hζ (hC c hc).1
     (h c hc).1 fun _ hd ↦ (h c hc).2 hd⟩
-  exact (fsIter_succ_extend_le (book := B.f) hα (hK.subset hu) hζ).1
+  exact (fsIter_insert_spec (book := B.f) hα (hK.subset hu) hζ).1
 
 /-- Two iterations with the same values of the bookkeeping function below a stage have the same
 stage. -/

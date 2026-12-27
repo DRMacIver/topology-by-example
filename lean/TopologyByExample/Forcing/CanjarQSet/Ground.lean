@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
 import TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.Combinatorics.Scales
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
@@ -29,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CanjarQSet
 
-open TransitiveModel CanjarIteration
+open TransitiveModel CanjarIteration Scale
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
