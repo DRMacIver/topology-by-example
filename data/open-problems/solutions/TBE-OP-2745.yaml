@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2745
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.op2745
+notes: >-
+  The additive group of c₀ from TBE-OP-1974 is Polish as a closed subgroup
+  of the space of convergent real sequences. Its Asplund representation
+  and the obstruction to a reflexive one also satisfy the strong operator
+  topology formulation used here.

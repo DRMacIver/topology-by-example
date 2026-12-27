@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2188
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.op2188
+notes: >-
+  Apply the Koszmider–Laustsen example already formalised by Deklan
+  Webster for TBE-OP-0752. The compactification has finite
+  Cantor–Bendixson rank and is uncountable, hence scattered and
+  nonmetrizable. The embedding of the convergent sequences is bounded
+  below, so the range inclusion for the remainder gives a bounded
+  linear factorization through that embedding.

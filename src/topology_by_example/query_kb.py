@@ -21,6 +21,7 @@ from .content import (
     CONSISTENCY_NOTE,
     NEGATION_CONSISTENCY_NOTE,
     Content,
+    Space,
     applicable_family_values,
     condition_closure,
     load_content,
@@ -2199,6 +2200,16 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
     return out
 
 
+def _space_imports(content: Content, sp: Space) -> tuple[str, ...]:
+    """Use the factor modules for a named product whose page points at the library root."""
+    module = (sp.lean or {}).get("module")
+    if module == "TopologyByExample" and sp.operator == "product" and len(sp.args) == 2:
+        factors = tuple((content.spaces[s].lean or {}).get("module", "") for s in sp.args)
+        if all(factors):
+            return factors
+    return (module,) if module else ()
+
+
 @one_module_listing()
 def compile_kb(
     content: Content | None = None,
@@ -2231,16 +2242,15 @@ def compile_kb(
             if lean_only and not sp.lean:
                 continue
             sp_lean = sp.lean
-            sp_mod = sp_lean.get("module", "") if sp_lean else ""
             if sp_lean:
                 lty = sp_lean.get("type")
                 if lty:
                     prewarm_pairs.append((lty, ()))
-            ex_t = (sp_mod,) if sp_mod else ()
-            if sp_mod:
+            ex_t = _space_imports(content, sp)
+            if ex_t:
                 if sp.family and sp.family in content.families and content.families[sp.family].lean:
                     fm = content.families[sp.family].lean.get("module")
-                    prewarm_pairs.append(("", (sp_mod, fm) if fm else ex_t))
+                    prewarm_pairs.append(("", (*ex_t, fm) if fm else ex_t))
                 else:
                     prewarm_pairs.append(("", ex_t))
             for val_rec in sp.values.values():
@@ -2453,7 +2463,7 @@ def compile_kb(
         lean_ty = sp.lean.get("type") if sp.lean else None
         if lean_ty:
             sp_mod_set.update(_mods_for(lean_ty))
-        sp_mod = sp.lean.get("module", "") if sp.lean else ""
+        sp_mod_t = _space_imports(content, sp)
 
         if row is not None:
             native = None if kb_reference() else row.__dict__.get("_native")
@@ -2488,7 +2498,6 @@ def compile_kb(
                             (pos_app if val else neg_app)(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
-        sp_mod_t = (sp_mod,) if sp_mod else ()
         for pid, val_rec in sp.values.items():
             raw_v = val_rec.value
             if (raw_v == "true" or raw_v == "false") and val_rec.status in allowed_statuses:
@@ -2513,7 +2522,7 @@ def compile_kb(
         if sp.family and sp.family in content.families:
             fam = content.families[sp.family]
             fam_mod = fam.lean.get("module", "") if fam.lean else ""
-            fam_sp_t = (fam_mod, sp_mod)
+            fam_sp_t = (fam_mod, *sp_mod_t)
             app_fvs = applicable_family_values(content, sid)
             for fv in app_fvs:
                 if fv.status not in allowed_statuses or not fv.property or fv.property in direct_prop_set:
@@ -2582,7 +2591,7 @@ def compile_kb(
             for (a, op, b, decl) in cardinal_computations.get(sid, ())
         ]
 
-        extra_mod = (sp_mod,) if sp_mod else ()
+        extra_mod = sp_mod_t
         if sp.family and sp.family in content.families and content.families[sp.family].lean:
             fm = content.families[sp.family].lean.get("module")
             if fm:
@@ -2617,7 +2626,7 @@ def compile_kb(
             "construction": {"operator": sp.operator, "args": list(sp.args)} if sp.operator else None,
             "requires": reqs,
             "lean_type": lean_ty,
-            "lean_module": sp.lean.get("module") if sp.lean else None,
+            "lean_module": sp_mod_t[0] if len(sp_mod_t) == 1 else None,
             "lean_modules": sp_modules,
             "needs_shrink": needs_shrink,
             "simplicity_rank": _space_simplicity_rank(sp, reqs),

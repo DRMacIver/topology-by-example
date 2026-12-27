@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2406
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactAction.op2406
+notes: >-
+  Consider the weak unit ball in a separable infinite-dimensional real
+  Hilbert space and collapse the weakly closed ball of radius 9/25 to a
+  point. The resulting compact metric factor has a nonconstant pointwise
+  limit of involutions whose square is constant. In a Hilbert representation
+  this would yield a self-adjoint limit operator with a nonzero vector sent
+  to zero by its square but not by the operator itself.

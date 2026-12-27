@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0875
+resolution: literature_resolution
+side: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HilbertSphereOscillation.op0875
+notes: >-
+  As reported in issue #46, the given statement fails by finite
+  oscillation stability of the real Hilbert sphere. The proof uses
+  concentration on products of compact orthogonal groups, in the
+  spirit of the Gromov–Milman fixed point theorem. This does not
+  answer Hjorth’s question about distortion in the left completion.

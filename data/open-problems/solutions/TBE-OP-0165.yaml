@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0165
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Solutions.KechrisUnitary.op0165
+notes: >-
+  Every Polish group is a continuous open homomorphic image of a closed
+  subgroup of the strong unitary group of a separable complex Hilbert space.
+  A sequence of free unitary dilations preserves earlier orbit estimates and
+  makes the images of small elements dense on identity neighborhoods.
+  Passing to the cyclic kernel representation and the closure of the joint
+  range gives the quotient. The existing equivalence with TBE-OP-0227
+  transfers this construction to the prescribed Hilbert space.

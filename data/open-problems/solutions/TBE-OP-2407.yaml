@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2407
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GridGroup.op2407
+notes: >-
+  Use the additive group of a separable reflexive space whose norm
+  is the supremum of the Euclidean norms along finite chains in the
+  product order on the natural number grid. The identity is a uniform
+  embedding. A permutation argument for commuting operators rules
+  out reflexive representability. This is a different counterexample
+  from the Tsirelson space example cited in the catalogue.

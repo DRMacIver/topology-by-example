@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3352
+resolution: equivalent
+equivalent_to: TBE-OP-2089
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op2089_iff_op3352
+notes: >-
+  On a metrizable C-space, split the open graph projection over
+  a lower semicontinuous map with perfect compact fibres and take
+  two disjoint compact sections. This proves the sufficient
+  direction. The converse is exactly TBE-OP-2089.

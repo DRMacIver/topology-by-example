@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2940
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Pixley.not_op2940
+notes: >-
+  A lower semicontinuous field of compact subsets of real ℓ¹ has no
+  continuous selection over the one-point compactification of a disjoint
+  union of finite cubes. The domain is strongly countable-dimensional and
+  has property C. A common estimate for the retractions gives uniform small
+  extensions. Each value is an absolute extensor for metric spaces.

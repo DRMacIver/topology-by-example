@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2620
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op2620
+notes: >-
+  Apply the c₀ selection test for property C from TBE-OP-0945 with the
+  convexity parameters in the order used by Repovš and Semenov. The
+  implication holds for every paracompact Hausdorff space, so in particular
+  it holds for compact Hausdorff spaces.

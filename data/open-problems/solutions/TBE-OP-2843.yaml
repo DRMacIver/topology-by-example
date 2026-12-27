@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2843
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BasicHomogeneity.op2843
+notes: >-
+  Removing the empty set from a basis preserves the basis property
+  and identifies the two formulations of basic homogeneity. Apply
+  Deklan Webster’s proof of TBE-OP-2193 to obtain the conclusion for
+  every Hausdorff real topological vector space.
