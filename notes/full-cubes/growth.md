@@ -3200,10 +3200,14 @@ without changing the overlap.
 | 12,376,358,912 | 12,631,166,976 | 11,317,250,048 | 13,690,275,840 |
 | 19,353,612,288 | 22,350,839,296 | 19,319,696,128 | 22,384,755,456 |
 
-The [101-coordinate calculation](covers/orbit101.json) now compresses
-546 inputs to 515 distinct terms. In the split by the H-space property,
-the 1,187 inputs give 303 terms on the negative side and 592 on the
-positive side.
+The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
+settles the signs of $\alpha_1$, $\alpha_{1.5}$, $\alpha_2$ and $\alpha_3$
+for $C_p([0,\omega_1])$ and several spaces built from it. In the
+[101-coordinate calculation](covers/orbit101.json) the four signs
+become neutral in three inputs, and the 546 inputs compress to
+513 distinct terms. In the split by the H-space property, seven inputs
+gain these signs. The 1,187 inputs give 301 terms on the negative side
+and 590 on the positive side.
 
 ### A consistent obstruction found by growing another family
 
