@@ -48,7 +48,12 @@ use the weak or almost covering test on the resulting open cover of the
 first factor. The closure of a rectangle contains the product of closures,
 and a finite union of closures is closed.
 
-All proposed calculations require checks in the library before publication.
+For compact families see [maps and constructions](../../../lean/TopologyByExample/Cardinals/CompactNumberMaps.lean),
+[the point at infinity](../../../lean/TopologyByExample/Cardinals/CompactAtInfinity.lean)
+and [the two computations](../../../lean/TopologyByExample/Cardinals/CompactExamples.lean).
+The covering estimates use the [weak degrees](../../../lean/TopologyByExample/Cardinals/WeakCoverDegrees.lean),
+[locally finite families](../../../lean/TopologyByExample/Cardinals/LocallyFiniteDegrees.lean)
+and [products](../../../lean/TopologyByExample/Cardinals/MixedCoverProducts.lean).
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

@@ -8,7 +8,10 @@ neighbourhood to be closed. In regular spaces these neighbourhoods can
 be chosen inside any prescribed open neighbourhood by shrinking once and
 using closed heredity.
 
-Here are the proposed proofs. Choose one neighbourhood at each point and
+The [local estimates](../../../lean/TopologyByExample/Cardinals/LocalDegrees.lean)
+and the [k-network bound](../../../lean/TopologyByExample/Cardinals/LocalKNetworks.lean)
+combine small families on neighbourhoods into a single family on the space.
+Choose one neighbourhood at each point and
 use the interiors as an open cover. Select at most the Lindelöf degree many
 for a subcover. Take the union of bases restricted to these interiors, of
 networks or of families of compact sets covering the neighbourhoods. This

@@ -1,13 +1,14 @@
 # Orientations and closed pseudocharacter
 
-## Question and intended tests
+## Question
 
 TBE-OP-2548 asks about the closed pseudocharacter of a Hausdorff space in
 which the union of every family of open sets lies in the union of the
 closures of countably many of them. The closures are taken in the ambient
-space. The following is the proposed counterexample and plan for checking
-it. Use the exact quantifiers in the question, in particular the choice of
-a subfamily of the original family.
+space. The [counterexample](../../../lean/TopologyByExample/OpenProblems/Resolved/OrientationPseudocharacter.lean)
+uses the [orientation space](../../../lean/TopologyByExample/Spaces/Orientations.lean).
+The [selection argument](../../../lean/TopologyByExample/Spaces/OrientationSelection.lean)
+chooses a subfamily of the original family.
 
 ## Construction
 

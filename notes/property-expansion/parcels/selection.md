@@ -1,12 +1,17 @@
 # Cover selection
 
-Investigate the Hurewicz property and the Gerlits–Nagy γ property. Start
-with the library's selection principles. Check the convention for covers,
-especially finite subcovers, and distinguish eventual coverage of points
-in a sequence from coverage by a family of sets. Look for transfers along
-maps, sums, products, powers, compact factors and existing extensions.
-Use the available examples to separate these properties from the other
-selection principles. Aim to decide every implication in either direction.
+The [indexed form of the Hurewicz property](../../../lean/TopologyByExample/Theorems/HurewiczSelection.lean)
+chooses finitely many members of each cover so that every point belongs
+to the chosen unions for all sufficiently large indices. It also gives
+preservation by continuous images, binary sums and products with a
+σ-compact space. In an ω-Lindelöf space, the Hurewicz property in all
+finite powers gives [groupable ω-subcovers](../../../content/theorems/hurewicz-powers-groupable.md).
+
+The [Gerlits–Nagy γ property](../../../content/properties/gamma-space.md)
+is stated for families of proper open sets. It is preserved under
+[products with Lindelöf P-spaces](../../../content/theorems/product-p-space-gamma-space.md).
+The [δ property](../../../lean/TopologyByExample/Theorems/DeltaSelection.lean)
+uses closure under lower limits.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

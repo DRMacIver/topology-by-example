@@ -15,5 +15,10 @@ The same argument works when a countable family of compact-bounded
 subspaces covers the space. This also suggests testing preservation under
 sums, powers, and compact-valued maps by lifting one compact set at a time.
 
+See the [dense image lemma](../../../lean/TopologyByExample/Theorems/CompactBoundedImages.lean),
+the [cover argument](../../../lean/TopologyByExample/Theorems/CompactBoundedImageCovers.lean),
+the results on [images and sums](../../../lean/TopologyByExample/Theorems/CompactBoundedMaps.lean)
+and the [product theorems](../../../lean/TopologyByExample/Theorems/CompactBoundedProducts.lean).
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

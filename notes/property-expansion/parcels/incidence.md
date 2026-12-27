@@ -26,5 +26,10 @@ same cover the closure of each member contains just its original
 vertices among the vertices. Thus there is no countable subfamily
 whose closures cover, and no countable subfamily with dense union.
 
+See the [finite Vietoris construction](../../../lean/TopologyByExample/Spaces/UpperVietorisFinite.lean),
+the [incidence topology](../../../lean/TopologyByExample/Spaces/FiniteIncidence.lean)
+and the arguments for [intersections of closures](../../../lean/TopologyByExample/Spaces/FiniteIncidenceIntersections.lean)
+and [open covers](../../../lean/TopologyByExample/Spaces/FiniteIncidenceCovers.lean).
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

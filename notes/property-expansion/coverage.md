@@ -1,13 +1,95 @@
-# Measuring pairs and triples
+# Pairs and triples involving the additional properties
 
-The baseline at `bc1c08a36` has 313 properties, including 273 counted ones.
-It leaves one single sign and 738 signed pairs without an unconditional example or exclusion.
-After conditional results there are eleven incomplete squares. An incomplete
-square is an unordered pair of properties with at least one sign pattern
-still to settle. In particular, a missing positive-positive pattern need not
-leave either directed implication unsettled.
+The [81 properties](properties.md) extend a vocabulary of 313.
+The audit at `ccbfec7ad` uses all 394, including the properties omitted
+from the bounds. The empty space is allowed.
 
-Run the following from the repository root after building the library.
+## Two properties
+
+For $P \Rightarrow Q$ the test is whether a space can have $P$ and fail $Q$.
+The implication is a theorem if this is impossible and is false if there is
+a witness. Count both directions on each pair of distinct properties.
+
+| Outcome | One additional property | Two additional properties | Total |
+| --- | ---: | ---: | ---: |
+| Counterexample in ZFC | 47,767 | 6,028 | 53,795 |
+| Implication in ZFC | 2,621 | 397 | 3,018 |
+| Opposite answers under further assumptions | 122 | 11 | 133 |
+| Conditional counterexample only | 16 | 7 | 23 |
+| Conditional implication only | 7 | 1 | 8 |
+| No answer recorded | 173 | 36 | 209 |
+| **Total** | **50,706** | **6,480** | **57,186** |
+
+Thus 56,813 directions have unconditional answers. The
+[other 373 directions](conditional-and-open.csv) include the assumptions,
+witnesses and exclusion rules wherever available. In 81 cases the
+conclusion is [having cardinality below every measurable cardinal](../../content/properties/below-measurable.md).
+The existence of a measurable cardinal is an extra hypothesis with no
+relative consistency certificate here. Opposite conditional answers alone
+do not establish independence. The status `missing` describes a gap in this
+calculation. It need not be an open problem in the literature.
+
+For 44 of the additions every direction has at least some evidence.
+The largest group still lacking evidence concerns
+[small diagonals](../../content/properties/small-diagonal.md), with 64 directions.
+
+Taking **all four** sign patterns on each pair involving an addition gives
+114,372 assignments. There are 110,532 witnesses and 3,332 exclusions in
+ZFC. Among the other 508 assignments, 212 have opposing conditional results,
+33 have only a conditional witness, 11 have only a conditional exclusion
+and 252 lack either kind of evidence.
+
+One sign pattern on the earlier vocabulary had only conditional witnesses at
+`bc1c08a36` and now has a witness in ZFC. A [Dowker space of countable
+π-character](parcels/neighbourhood-tests.md#a-dowker-space-of-countable-π-character)
+is obtained as `attached-lines(marked-balogh)`. Both signs in this pair are
+positive, so the gain does not enter the implication counts.
+
+## Three properties
+
+Each of the 5,054,508 sets of three distinct properties that meets the
+[additional list](properties.txt) has eight sign patterns. There are
+**39,728,340 answers in ZFC out of 40,436,064** (98.25%).
+The [breakdown by property](triple-summary.csv) counts a triple once
+under each addition it contains. Only the first row counts it once overall.
+
+| Outcome | Signed triples |
+| --- | ---: |
+| Witness | 35,650,183 |
+| A pair of signs is impossible | 3,543,611 |
+| All three signs are needed for the exclusion | 534,546 |
+| No answer for at least one pair | 338,644 |
+| All pairs realised but no answer for the triple | 369,080 |
+
+The direction $P \land Q \Rightarrow R$ corresponds to the sign pattern
+$P, Q, \neg R$. Count each choice of conclusion once. There are three
+such directions for each set of three properties. A witness refutes the
+implication. An exclusion proves it, possibly because the hypotheses
+are incompatible or a single hypothesis suffices.
+
+| Additions in the triple | Signed patterns answered | Directions answered | Directions still to settle |
+| ---: | ---: | ---: | ---: |
+| 1 | 31,116,864 of 31,640,544 | 11,562,650 of 11,865,204 | 302,554 |
+| 2 | 7,945,613 of 8,112,960 | 2,937,927 of 3,042,360 | 104,433 |
+| 3 | 665,863 of 682,560 | 244,991 of 255,960 | 10,969 |
+| **Total** | **39,728,340 of 40,436,064** | **14,745,568 of 15,163,524** | **417,956** |
+
+The calculation uses 72,234 unconditional profiles, including named
+spaces, existence theorems and consequences of construction laws.
+A witness must be common to all three signs. After testing pair
+exclusions, the program computes which signs follow from two fixed
+signs and checks whether they contradict the third. A profile satisfying
+all three signs and a proof of exclusion cannot both be correct.
+
+In `triple-gaps.csv` each tilde negates a property. The last column gives
+the smallest number of supporting profiles for any pair in the triple.
+Zero identifies a missing pair. To reproduce the last column of the
+table, keep the rows with exactly one tilde and count how many of the
+three property names are in the additional list.
+
+## Reproduction
+
+From the repository root with the library built, run
 
 ```sh
 uv run python -m topology_by_example.pair_coverage \
@@ -15,28 +97,16 @@ uv run python -m topology_by_example.pair_coverage \
     --triples-with notes/property-expansion/properties.txt
 ```
 
-The pair report covers **all** properties. The triple report covers every
-choice of three distinct properties with at least one in the given list.
-There are eight assignments for each choice. The triple computation uses
-only the unconditional stage of the pair calculation.
+The default calculation includes the [earlier construction expressions](../pair-completion/recipes.txt)
+and the [list of 2,102 expressions](recipes.txt) used in this audit. It writes the triple summary
+and gap list before adding any conditional evidence to the pair results.
 
-* A witness belongs to the intersection of the three sets of supporting
-  examples. These include verified existence results and consequences of
-  the construction laws on example spaces.
-* A pair exclusion rules out two of the three signs. Otherwise the two
-  leading signs are tested together in the implication theory. If they
-  force the opposite third sign, the exclusion uses all three signs.
-* A gap means the implication theory allows the assignment and we have
-  no example. The last column of the gap file is the smallest number
-  of examples for any of its three pairs. A zero singles out the gaps
-  that share an unresolved pair. Positive counts can help find missing
-  theorems and potential combinations of examples.
-
-These figures measure coverage of the formalised theory. They do not
-establish consistency, independence or an open problem. In particular a
-conditional example never enters a triple through this calculation.
-The list of properties affects the audit only. The separate counted
-vocabulary controls the bounds.
+In `all.csv`, keep the rows with a second property, different signs and at
+least one property in the additional list. Put the positive property in
+`premise` and the negative one in `conclusion`. Omitting the statuses
+`witness` and `impossible` and sorting by these two names gives the list
+of 373 directions. The [pair audit guide](../pair-completion/README.md)
+explains the evidence columns.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

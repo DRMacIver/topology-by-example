@@ -1,7 +1,11 @@
 # Points and diagonals
 
-Work plan following the finite orientation construction. The arguments below
-are proof targets until checked against the stated hypotheses.
+The [closed pseudocharacter bounds](../../../lean/TopologyByExample/Cardinals/ClosedPseudocharacterBounds.lean)
+apply to Hausdorff spaces. The [deleted square](../../../lean/TopologyByExample/Cardinals/DeletedSquareBounds.lean)
+and [i-weight](../../../lean/TopologyByExample/Cardinals/IWeight.lean) arguments give
+bounds on the diagonal degrees. For powers see
+[point and diagonal families](../../../lean/TopologyByExample/Cardinals/DiagonalPowers.lean)
+and [separating functions](../../../lean/TopologyByExample/Cardinals/IWeightPowers.lean).
 
 * Measure closed pseudocharacter by families of open neighbourhoods whose
   closures intersect in one point. Existence at each point gives Hausdorff

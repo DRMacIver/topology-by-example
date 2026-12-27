@@ -18,5 +18,10 @@ generally, when no infinite disjoint family of nonempty open sets exists,
 a maximal disjoint refinement has only finitely many members. Choosing
 one original open for each gives a cover by finitely many closures.
 
+The [modified degree](../../../lean/TopologyByExample/Cardinals/GDeltaLindelof.lean)
+and [transfer proofs](../../../lean/TopologyByExample/Cardinals/GDeltaCoverMaps.lean)
+treat $G_\delta$ covers. The [regular open estimate](../../../lean/TopologyByExample/Cardinals/AlmostHereditaryRegularOpens.lean)
+bounds the almost hereditary degree for arbitrary families.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

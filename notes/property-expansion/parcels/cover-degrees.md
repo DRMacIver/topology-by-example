@@ -1,6 +1,11 @@
 # Open covers of families of sets
 
-These are proposed proofs. Use the least infinite bound on the subfamilies
+See [the finite power formula](../../../lean/TopologyByExample/Cardinals/CoverPowers.lean),
+[images and embeddings](../../../lean/TopologyByExample/Cardinals/CoverDegreeMaps.lean),
+[sums and products](../../../lean/TopologyByExample/Cardinals/CoverDegreeProducts.lean)
+and [the k-network estimates](../../../lean/TopologyByExample/Cardinals/KNetworkMaps.lean).
+
+Use the least infinite bound on the subfamilies
 needed to preserve the covering test. Ordinary covers test points, ω-covers
 test all finite sets and k-covers test compact sets. Allowing covers containing
 the whole space makes no difference since a single member then suffices.

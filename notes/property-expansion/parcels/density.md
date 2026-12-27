@@ -1,12 +1,15 @@
 # Density and resolvability
 
-Investigate dense isolated points, resolvability, submaximal spaces and
-spaces whose nowhere dense subsets are closed. Check the statements about
-these notions in the problem catalogue. Relate them to scatteredness,
-separation, homogeneity and the Baire property, with transfers for sums,
-products and extensions. Aim to decide each directed implication by a proof
-or counterexample. Pay attention to the empty space and indistinguishable
-points.
+[Scatteredness forces the isolated points to be dense](../../../content/theorems/scattered-implies-dense-isolated-points.md).
+The [dense set arguments](../../../lean/TopologyByExample/Theorems/DenseSets.lean)
+and [separation results](../../../lean/TopologyByExample/Theorems/DenseSetStructure.lean)
+keep track of the role of indistinguishable points.
+
+A submaximal space is [nodec](../../../content/theorems/submaximal-implies-nodec.md).
+Its [integral homology](../../../content/theorems/submaximal-homology.md)
+is torsion-free and vanishes in degrees at least two.
+For a countable crowded space that cannot be partitioned into two dense
+sets, see the [refined rationals](../../../content/spaces/irresolvable-rationals/index.md).
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

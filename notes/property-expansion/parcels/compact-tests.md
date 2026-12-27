@@ -28,5 +28,12 @@ locally separable space has the local countable chain condition.
 A Lindelöf neighbourhood times a σ-compact one is Lindelöf by writing
 it as a countable union of products with a compact space.
 
+The [compact subspace tests](../../../lean/TopologyByExample/Theorems/KOneHausdorff.lean)
+give the separation hypothesis for the estimates for
+[products](../../../lean/TopologyByExample/Cardinals/KNetworkMaps.lean)
+and [powers](../../../lean/TopologyByExample/Cardinals/NetworkPowers.lean).
+The [local product theorems](../../../lean/TopologyByExample/Theorems/LocalCountabilityProducts.lean)
+use the corresponding neighbourhoods in the factors.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

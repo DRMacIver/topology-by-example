@@ -7,8 +7,11 @@ and the finite condition in Banakh and Stelmakh,
 The definitions in the abstracts were checked. Both papers assume
 Hausdorffness, the first also infinitude. Here the intersection tests
 apply to all spaces, including the empty space. Take nonempty finite
-families for the second. This isolates the hypotheses of the following
-arguments, which are proof targets pending verification.
+families for the second. The [intersection laws](../../../lean/TopologyByExample/Theorems/ClosureIntersections.lean)
+and [tests](../../../lean/TopologyByExample/Theorems/ClosureIntersectionTests.lean)
+give the exact hypotheses. For the example see the proofs of
+[the cardinality and weight bounds](../../../lean/TopologyByExample/Spaces/OrientationWeight.lean)
+and [the tightness and π-character calculations](../../../lean/TopologyByExample/Spaces/OrientationTightness.lean).
 
 * In a hyperconnected space every nonempty open set is dense so the
   finite condition holds. Conversely in a quasi-regular space shrink

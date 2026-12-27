@@ -9,7 +9,7 @@ The choice of a dense set also bounds weak extent by density.
 
 One cover member per chosen point converts a point selection to a
 subfamily selection. A subfamily with dense union suffices for the
-latter problem. The two star degrees should thus satisfy
+latter problem. The two star degrees therefore satisfy
 $\operatorname{stL}(X)\leq\min(\operatorname{we}(X),wL(X))$.
 
 For products cover the second factor by compact pieces. Fixing such
@@ -23,6 +23,10 @@ of intersection in the first factor they cover the whole vertical
 piece. Union over all the pieces. The resulting bounds use the compact
 covering number and, only for the point version, the density of the
 second factor.
+
+The [selection bounds](../../../lean/TopologyByExample/Cardinals/StarInequalities.lean)
+and [product estimates](../../../lean/TopologyByExample/Cardinals/StarProducts.lean)
+apply to arbitrary spaces except where the argument requires closed points.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
