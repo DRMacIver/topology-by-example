@@ -5,7 +5,8 @@ whether the first uncountable power of the real line is a D-space.
 It is not, in ZFC. Hirata and Yajima, *On the D-property of
 certain products*, Topology Appl. 195 (2015), 297–311, proved this for
 the discrete naturals, as reported by Barriga-Acosta and Gartside
-(arXiv:2111.10482, p. 8), whose proof we follow. An uncountable power
+(arXiv:2111.10482, p. 8). Our proof adapts their Proposition 17
+(pp. 8–9), an analogue for countable box topologies. An uncountable power
 of a T₁ space is D if and only if the factor is compact. A nonempty
 product of metrizable spaces is D if and only if at most countably many
 factors are noncompact.

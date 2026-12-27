@@ -33,3 +33,4 @@ precisely under the continuum hypothesis. Its
 [$\alpha$-properties](alpha-4.md) depend on the bounding number.
 It is [strongly zero-dimensional](../../families/noncompact-powers/values/strongly-zero-dimensional.md)
 and [strongly Choquet](../../families/noncompact-powers/values/strongly-choquet.md).
+It [fails the D-property](../../families/noncompact-powers/values/not-van-douwen-d-space.md).

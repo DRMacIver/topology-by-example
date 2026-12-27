@@ -7,7 +7,7 @@ concerns:
   properties: [van-douwen-d-space, t1, compact]
 references:
   - {source: hirata-yajima-2015-d-products, locator: 'The power of the discrete naturals, as reported in the next reference', note: 'The theorem for the discrete naturals. This paper was not read.'}
-  - {source: barriga-acosta-gartside-2021-d-products, locator: 'Proposition 17, p. 8', note: 'The proof followed here, stated there in a more general form.'}
+  - {source: barriga-acosta-gartside-2021-d-products, locator: 'Proposition 17, pp. 8–9', note: 'An analogous theorem for countable box topologies and exponents above the continuum. The proof here adapts its argument to the product topology and $\omega_1$ coordinates.'}
 ---
 ## Statement
 
@@ -17,8 +17,9 @@ if and only if $X$ is [compact](../properties/compact.md).
 
 ## Proof
 
-*Compactness suffices.* A compact power has the D-property by taking a finite subcover of
-any neighbourhood assignment.
+*Compactness suffices.* If $X$ is compact, then $X^I$ is compact and $T_1$.
+For any neighbourhood assignment, finitely many of the neighbourhoods cover $X^I$,
+and a finite subset of a $T_1$ space is closed and discrete.
 
 *Reducing necessity to the naturals.* Suppose $X^I$ is a
 D-space and $X$ is noncompact. A coordinate line is closed, so $X$
@@ -44,14 +45,19 @@ has an accumulation point in $F$, so it is not a closed discrete kernel.
 
 *Closing off.* For every finite partial function $p$ from $\omega_1$ to
 $\mathbb N$ that some member of $E$ extends, choose such a member and let
-$f(p)$ be the $\alpha$ with that member in $F_\alpha$. There are countably many $p$ with
-domain in a given countable ordinal. Iterating $\omega$ times gives
-$\delta<\omega_1$ with $f(p)<\delta$ whenever the domain of $p$ is
-contained in $\delta$. Take $x\in E\cap F_\alpha$ with $\alpha\ge\delta$, and let $z$
+$f(p)$ be the $\alpha$ for which it lies in $F_\alpha$. Only countably many $p$ have
+domain contained in a given countable ordinal. So there are countable ordinals
+$\delta_0<\delta_1<\cdots$ such that $f(p)<\delta_{n+1}$ whenever $f(p)$ is defined and
+the domain of $p$ is contained in $\delta_n$. Let $\delta=\sup_n\delta_n<\omega_1$. A finite
+subset of $\delta$ is contained in some $\delta_n$, so $f(p)<\delta$ whenever $f(p)$ is
+defined and the domain of $p$ is contained in $\delta$.
+Take $x\in E\cap F_\alpha$ with $\alpha\ge\delta$, and let $z$
 agree with $x$ below $\delta$ and vanish from $\delta$ on. Then $z\in F_\delta$.
 
 Consider a neighbourhood of $z$ given by its values on a finite set $C$. The
 restriction of $x$ to $C\cap\delta$ is extended by some
 $y\in E\cap F_\beta$ with $\beta<\delta$. This $y$ agrees with $z$ on $C\cap\delta$,
-and both vanish on $C\setminus\delta$. So $y$ is in the neighbourhood, and
-$y\ne z$ because $y(\beta)=0\ne z(\beta)$. $\blacksquare$
+and both vanish on $C\setminus\delta$. So $y$ is in the neighbourhood, and $y\ne z$ because $y(\beta)=0\ne z(\beta)$.
+Thus $z\in F$ is an accumulation point of $E$, and $E$ is not closed and discrete.
+Hence $F$ is not a D-space. Since $F$ is closed in $\mathbb N^{\omega_1}$, neither is
+$\mathbb N^{\omega_1}$, a contradiction. $\blacksquare$

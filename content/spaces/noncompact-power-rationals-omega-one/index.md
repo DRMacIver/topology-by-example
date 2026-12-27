@@ -34,3 +34,4 @@ precisely under the continuum hypothesis. Its
 [$\alpha$-properties](alpha-4.md) depend on the bounding number.
 It is [strongly zero-dimensional](../../families/noncompact-powers/values/strongly-zero-dimensional.md)
 and [fails the Baire property](../../families/noncompact-powers/values/not-baire.md).
+It [fails the D-property](../../families/noncompact-powers/values/not-van-douwen-d-space.md).
