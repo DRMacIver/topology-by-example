@@ -36366,7 +36366,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.4, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; compact Mal'tsev spaces are Dugundji compacta (Uspenskii), but whether every one is a retract of a compact group remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by R. Cauty, 'Espaces de Maltsev compacts qui ne sont pas des retractes de groupes compacts', Bull. Polish Acad. Sci. Math. 46 (1998), no. 1, 67-70 (primary; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Refuted in ZFC. A procyclic quotient of a countable power of the unit quaternions is a compact Hausdorff Mal'tsev space that is not a retract of any compact Hausdorff group. The negative resolution by R. Cauty (1998) is reported in Peter Flor's review Zbl 0893.22002. The proof here uses a different construction. The review was checked, the original paper was unavailable.",
       "rank": 1168,
       "id": "TBE-OP-1168"
     },
