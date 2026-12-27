@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2964
+resolution: consistent
+side: consistent_not
+points: 30
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransversalFanMartinSolution.op2964
+forcing_declaration: TopologyByExample.Forcing.maOneContinuumTwoConsistentWithZFC
+notes: >-
+  In a common model of MA(ℵ₁) and continuum ℵ₂, thin uncountable transversals
+  at each level to meet one another only finitely while capturing every
+  uncountable transversal. The resulting Moore space has a weakly uniform
+  basis, but the diagonal argument excludes any point-countable basis. This
+  proves the negative consistency direction of the catalogue assertion. The
+  positive consistency result of Balogh, Davis, Just, Shelah and Szeptycki,
+  Theorem 7 and Corollary 10, remains to be formalized.
