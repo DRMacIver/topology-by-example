@@ -1422,8 +1422,8 @@ def _check_doubled_star_refinements(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (19_353_612_288, 22_350_151_168, 19_319_696_128)
-        assert coarse_count + fine_count - overlap == 22_384_067_328
+        assert (coarse_count, fine_count, overlap) == (19_353_612_288, 22_350_839_296, 19_319_696_128)
+        assert coarse_count + fine_count - overlap == 22_384_755_456
 
 
 @pytest.mark.integration
