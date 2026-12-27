@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.Model.Sections
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
