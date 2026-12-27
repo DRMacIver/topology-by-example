@@ -102,8 +102,7 @@ EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 20.0
 WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
-# Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
-# for the smaller ones to finish within `max_waves`.
+# Baseline wave budgets. Scale the same grid for both planners as the library grows.
 TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
@@ -1556,6 +1555,16 @@ def _plan_remaining_waves(
     if not rem0:
         return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
 
+    # If no budget fits, the fallback puts the excess in the last wave and loses silo rejoin.
+    # Keep the search size fixed, with at least one budget allowing 50% above an even split
+    # for duplicated dependencies and uneven packing. The workers must agree across hash seeds.
+    workers = max(1, len(worker_ids))
+    rem_slots = max(1, max_waves - start_wave)
+    even_split = math.fsum(cpu[m] for m in rem0) / (EFF_CORES_PER_RUNNER * workers * rem_slots)
+    scale = max(1.0, 1.5 * even_split / TUNE_BUDGETS_S[-1]) * (sum(speeds) / workers)
+    budgets = [round(b * scale, 1) for b in TUNE_BUDGETS_S]
+    fallback_b = round(90.0 * scale, 1)
+
     if _NATIVE_PLAN_WAVES is not None:
         all_set = rem0 | done0 | base_merge_set
         if len(deps) >= len(all_set) and all_set <= deps.keys():
@@ -1571,10 +1580,6 @@ def _plan_remaining_waves(
         rem0_i = [idx_of[u] for u in rem0]
         done0_i = [idx_of[u] for u in done0]
         base_merge_i = [idx_of[u] for u in base_merge_set]
-        k = len(worker_ids)
-        avg_s = sum(speeds) / max(k, 1)
-        budgets = [round(b_base * avg_s, 1) for b_base in TUNE_BUDGETS_S]
-        fallback_b = round(90.0 * avg_s, 1)
         rejoin_cands = list(silo_rejoin_candidates or ())
         (
             raw_waves,
@@ -1619,10 +1624,7 @@ def _plan_remaining_waves(
             meta["_wave_rosters"] = wave_rosters
         return waves_out, extra_merge, meta
 
-    k = len(worker_ids)
-    avg_s = sum(speeds) / max(k, 1)
     _, _, base_mw = _sim_4cpu(base_merge_set, deps, cpu)
-    rem_slots = max(1, max_waves - start_wave)
 
     if len(rem0) <= 25 or rem_slots == 1:
         wn, wd = _pack_wave_cp_first(
@@ -1633,8 +1635,7 @@ def _plan_remaining_waves(
 
     # Fast auto-tune grid, one packing for each budget.
     best: tuple | None = None
-    for b_base in TUNE_BUDGETS_S:
-        budget = round(b_base * avg_s, 1)
+    for budget in budgets:
         for md1, md in ((24.0, 36.0),):
             rem = set(rem0)
             done = set(done0)
@@ -1730,14 +1731,14 @@ def _plan_remaining_waves(
     for wi in range(start_wave, max_waves):
         if not rem:
             break
-        b = 1e9 if wi == max_waves - 1 else round(90.0 * avg_s, 1)
+        b = 1e9 if wi == max_waves - 1 else fallback_b
         wn, wd = _pack_wave_cp_first(
             rem, done, speeds, deps, rdeps, cpu, rcp, budget=b, max_dup=80.0
         )
         waves_out.append((wn, wd))
         done |= wd
         rem -= wd
-    return waves_out, rem, {"mode": "cp_first_fallback", "budget_s": round(90.0 * avg_s, 1)}
+    return waves_out, rem, {"mode": "cp_first_fallback", "budget_s": fallback_b}
 
 
 def _assemble_plan(

@@ -927,6 +927,27 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
+@pytest.mark.parametrize("python_only", [False, True])
+def test_large_wave_pool_keeps_silo_rejoin(monkeypatch, python_only):
+    """Two workers cannot fit this load into eight 110s waves, even with a late helper."""
+    shards = _load_shards_module()
+    if python_only:
+        monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+        monkeypatch.setattr(shards, "_NATIVE_PACK_WAVE", None)
+    nodes = {f"M{i}" for i in range(900)}
+    deps = {m: set() for m in nodes}
+    cpu = dict.fromkeys(nodes, 8.0)
+    waves, merge, meta = shards._plan_remaining_waves(
+        nodes, set(), set(), ["00", "01"], [1.0, 1.0], deps, deps, cpu, cpu,
+        start_wave=1, max_waves=9, silo_rejoin_candidates=[("02", 1.0, 500.0)],
+    )
+    assert meta["mode"] == "cp_first_autotune"
+    assert meta["silo_rejoin"] == {"02": 6}
+    assert 6 <= len(waves) <= 8
+    assert len(waves[5][0]) == 3 and waves[5][0][2]
+    assert set.union(merge, *(done for _, done in waves)) == nodes
+
+
 @pytest.mark.parametrize("case", ["mixed", "fast"])
 def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys, case):
     shards = _load_shards_module()
