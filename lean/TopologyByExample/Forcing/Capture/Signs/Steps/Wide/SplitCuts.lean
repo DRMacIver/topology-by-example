@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.PointRows
+public import TopologyByExample.Forcing.Capture.Signs.Tests.PointRows
 public import TopologyByExample.Forcing.Capture.Interface.EarlierTask
 public import TopologyByExample.Forcing.Capture.Interface.LocalRules
 public import TopologyByExample.Forcing.Capture.Interface.RequestDomain

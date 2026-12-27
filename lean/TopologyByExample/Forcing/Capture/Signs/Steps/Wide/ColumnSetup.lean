@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnGround
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnTask
 public import TopologyByExample.Forcing.Capture.Interface.ServiceRules
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.CalendarColumns
-public import TopologyByExample.Forcing.Capture.Signs.Small.MarkerSchedule
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.MarkerSchedule
 
 /-!
 # Ground data for the signed calendar

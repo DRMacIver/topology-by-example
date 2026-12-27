@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Exams.ChangeBasis
-public import TopologyByExample.Forcing.Capture.Signs.Small.SelectedProjection
+public import TopologyByExample.Forcing.Capture.Signs.Projections.SelectedProjection
 
 /-!
 # Reading exams on a named basis

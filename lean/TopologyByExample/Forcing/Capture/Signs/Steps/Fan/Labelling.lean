@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
-public import TopologyByExample.Forcing.Capture.Signs.Small.Station
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Station
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.LabelRule
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
 

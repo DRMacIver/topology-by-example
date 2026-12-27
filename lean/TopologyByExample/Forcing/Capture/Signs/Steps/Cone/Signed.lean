@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.CountableLists
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointStamp
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.JointStamp
 
 /-!
 # Completing a positive scheme by a signed guide

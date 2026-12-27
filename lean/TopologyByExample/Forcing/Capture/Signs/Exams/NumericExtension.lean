@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Material
-public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.Material
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.Arithmetic
 
 /-!
 # Extending the arithmetic language

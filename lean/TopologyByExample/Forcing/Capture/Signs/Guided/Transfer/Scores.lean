@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ValueEvent
+public import TopologyByExample.Forcing.Capture.Signs.Tests.ValueEvent
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.AugmentedFamily
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BoundInduction
 

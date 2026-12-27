@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointStamp
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.JointStamp
 public import TopologyByExample.Forcing.Capture.Interface.ConeTest
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
 

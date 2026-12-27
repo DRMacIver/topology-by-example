@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Extra
-public import TopologyByExample.Forcing.Capture.Signs.Small.Run
+public import TopologyByExample.Forcing.Capture.Signs.Choices.Extra
+public import TopologyByExample.Forcing.Capture.Signs.Choices.Run
 public import TopologyByExample.Forcing.Capture.Interface.FanProfile
 
 /-!

@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
-public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
+public import TopologyByExample.Forcing.Capture.Signs.Projections.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Names.JointTables
+public import TopologyByExample.Forcing.Capture.Signs.Projections.VariableList
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Sections
 
 /-!

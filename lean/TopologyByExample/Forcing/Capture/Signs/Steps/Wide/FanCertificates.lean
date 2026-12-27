@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.RuleStamp
 public import TopologyByExample.Forcing.Capture.Interface.FanTest
 public import TopologyByExample.Forcing.Capture.Steps.Transfer.GuideRowsLift
 

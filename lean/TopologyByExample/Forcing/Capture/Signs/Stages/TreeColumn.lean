@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.StampLabel
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnGuides
 
 /-!

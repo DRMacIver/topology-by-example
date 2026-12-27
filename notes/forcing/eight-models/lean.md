@@ -24,19 +24,19 @@ then give the final universe and its thirteen values.
 ## From the written arguments to the modules
 
 Module names are relative to
-[`Forcing/Capture`](../../../lean/TopologyByExample/Forcing/Capture/).
+[`Forcing/Capture`](../../../lean/TopologyByExample/Forcing/Capture/), unless they begin with `Forcing`.
 
 | Written argument | Modules |
 |---|---|
 | [Supports](supports.md) | `Frame/Patterns`, `Iteration/Basic`, `Iteration/Pure`, `Localize` |
-| [Local orders and guides](guides.md) | `Frame/Base`, `Frame/Formula`, `Steps/Fan` |
+| [Local orders and guides](guides.md) | `Frame/Base`, `Frame/Formula`, `Interface/Guides`, `Steps/Fan`; the orders themselves are in `Forcing/FanOrder` |
 | [The points of $U$](vertices.md) | `Frame/Vertices`, `Frame/Start`, `Frame/Configurations` |
-| [Coding the subsets of a $Q$-set](coding.md) | `Frame/Base`, `Iteration/Schedule`, `Steps/Wide` |
-| [Handling one tree at a time](extensions.md) | `Steps/Branch`, `Steps/Cone`, `Iteration/Projection`, `Localize`, `Steps/Wide` |
+| [Coding the subsets of a $Q$-set](coding.md) | `Frame/Base`, `Iteration/Schedule`, `Iteration/Wide` |
+| [Handling one tree at a time](extensions.md) | `Steps/Branch`, `Steps/Cone`, `Iteration/Projection`, `Iteration/Wide`, `Localize`, `Interface` |
 | [Antichains in all trees at once](promises.md), [their iteration](towers.md), [alignment](alignment.md) | `Mixed` |
-| [One random real](one-random.md) | `Signs/Small/Model` |
-| [Polynomials](polynomials.md), [signs](signs.md) | `Signs/Small` |
-| [Labels](labels.md), [transfer](transfer.md) | `Signs/Germs`, `Signs/Letters`, `Signs/Models`, `Signs/Guided`, `Signs/Stages` |
+| [One random real](one-random.md) | `Forcing/OneRandomReal/Model` |
+| [Polynomials](polynomials.md), [signs](signs.md) | `Signs/Certificates`, `Signs/Polynomials`, `Signs/Projections`, `Signs/Choices`, `Signs/SignedGuides` |
+| [Labels](labels.md), [transfer](transfer.md) | `Signs/Germs`, `Signs/Letters`, `Signs/Exams`, `Signs/Guided`, `Signs/Stages` |
 
 ## How the last model keeps the splitting number small
 

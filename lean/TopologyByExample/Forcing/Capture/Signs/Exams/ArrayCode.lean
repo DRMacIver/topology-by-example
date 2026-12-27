@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Frame.Events.OpenVariables
-public import TopologyByExample.Forcing.Capture.Signs.Small.MakeArray
+public import TopologyByExample.Forcing.Capture.Signs.Names.MakeArray
 
 /-!
 # Variable arrays as families of names

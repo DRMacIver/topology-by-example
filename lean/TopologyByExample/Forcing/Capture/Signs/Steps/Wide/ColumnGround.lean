@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Parameters
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Fresh
-public import TopologyByExample.Forcing.Capture.Signs.Small.Origin
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Origin
 public import TopologyByExample.Forcing.Capture.Interface.RequestDomain
 
 /-!

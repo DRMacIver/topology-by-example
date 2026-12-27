@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ProjectScalar
+public import TopologyByExample.Forcing.Capture.Signs.Projections.ProjectScalar
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.EventFilter
 
 /-!

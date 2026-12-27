@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Decisions
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Panel
-public import TopologyByExample.Forcing.Capture.Signs.Small.Device
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Device
 
 /-!
 # An internal predicate for cone guides

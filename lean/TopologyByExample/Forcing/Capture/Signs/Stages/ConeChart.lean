@@ -8,11 +8,11 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
-public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
-public import TopologyByExample.Forcing.Capture.Signs.Small.Commute
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointField
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.ArithmeticMove
+public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Commute
+public import TopologyByExample.Forcing.Capture.Signs.Projections.JointField
+public import TopologyByExample.Forcing.Capture.Signs.Projections.JointPositions
+public import TopologyByExample.Forcing.Capture.Signs.Projections.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 
 /-!

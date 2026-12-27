@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointStamp
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.JointStamp
 
 /-!
 # Reading a signed guide on a positive cone

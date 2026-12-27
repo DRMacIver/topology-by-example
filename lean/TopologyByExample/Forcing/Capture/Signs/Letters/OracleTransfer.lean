@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationQuantifiers
-public import TopologyByExample.Forcing.Capture.Signs.Small.Arith
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.Arith
 
 /-!
 # Arithmetic truth at a generic point of a cone

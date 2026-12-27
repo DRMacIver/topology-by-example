@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RowHeights
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.RowHeights
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StageModel
 
 /-!

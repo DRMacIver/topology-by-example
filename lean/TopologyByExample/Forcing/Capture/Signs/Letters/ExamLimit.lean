@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.RationalLimit
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamReading
-public import TopologyByExample.Forcing.Capture.Signs.Small.SampleArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Certificates.SampleArithmetic
 
 /-!
 # Coefficient approximations for a generic array of probes

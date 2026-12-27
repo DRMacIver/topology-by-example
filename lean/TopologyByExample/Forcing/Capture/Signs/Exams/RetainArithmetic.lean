@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Selecting
-public import TopologyByExample.Forcing.Capture.Signs.Small.Uniform
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
+public import TopologyByExample.Forcing.Capture.Signs.Projections.Selecting
+public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Uniform
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.VariableCode
 
 /-!
 # Arithmetic of first occurrences

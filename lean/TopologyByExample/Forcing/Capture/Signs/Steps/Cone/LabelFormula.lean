@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.ElementReads
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.PureLabels
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Stamp
-public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.StampLabel
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!

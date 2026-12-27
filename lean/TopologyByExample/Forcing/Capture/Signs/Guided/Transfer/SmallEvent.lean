@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.FiniteAgreement
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
-public import TopologyByExample.Forcing.Capture.Signs.Small.SelectedProjection
+public import TopologyByExample.Forcing.Capture.Signs.Projections.SelectedProjection
 
 /-!
 # A represented event of small oscillation

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.SampleArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Certificates.SampleArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
 
 /-!

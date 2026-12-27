@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 public import TopologyByExample.Forcing.Capture.Signs.Exams.ArrayCode
 public import TopologyByExample.Forcing.Capture.Signs.Exams.ChangeCodes
-public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Projections.Basis
 
 /-!
 # Borel codes for an exam and a basis

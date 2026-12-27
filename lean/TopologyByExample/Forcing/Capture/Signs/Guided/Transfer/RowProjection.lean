@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowReading
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Intervals
-public import TopologyByExample.Forcing.Capture.Signs.Small.ReindexProjection
+public import TopologyByExample.Forcing.Capture.Signs.Projections.ReindexProjection
 
 /-!
 # Polynomial projections of a row at designated cuts

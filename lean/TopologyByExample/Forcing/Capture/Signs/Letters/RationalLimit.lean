@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RationalSeries
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.RationalSeries
 
 /-!
 # Detecting convergence by finite rational approximations

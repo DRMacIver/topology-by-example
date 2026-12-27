@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RationalSeries
-public import TopologyByExample.Forcing.Capture.Signs.Small.Oscillation
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.RationalSeries
+public import TopologyByExample.Forcing.Capture.Signs.Projections.Oscillation
 
 /-!
 # Comparing two readings with a common rational approximation

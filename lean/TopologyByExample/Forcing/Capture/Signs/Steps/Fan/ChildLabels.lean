@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.PartialArray
+public import TopologyByExample.Forcing.Capture.Signs.Names.PartialArray
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.DecidingLabels
 
 /-!

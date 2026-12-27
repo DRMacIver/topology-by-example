@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Covering
-public import TopologyByExample.Forcing.Capture.Signs.Small.Serve
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Serve
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.FanColumns
 public import TopologyByExample.Forcing.Capture.Interface.NodeTask
 public import TopologyByExample.Forcing.Capture.Interface.GuideOrders

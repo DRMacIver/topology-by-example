@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Grading
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.ProbeBound
 

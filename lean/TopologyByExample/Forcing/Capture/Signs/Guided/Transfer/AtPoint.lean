@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.LabelSeries
+public import TopologyByExample.Forcing.Capture.Signs.Projections.LabelSeries
 
 /-!
 # A polynomial projection at a principal point

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationReading
 public import TopologyByExample.Forcing.Capture.Signs.Letters.OracleTransfer
-public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Grading
 
 /-!
 # Reading arrays of probes on a positive cone

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.StationSigns
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.LabelInduction
 public import TopologyByExample.Forcing.Capture.Steps.Fan.StemFilter
 

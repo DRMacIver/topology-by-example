@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointMotive
+public import TopologyByExample.Forcing.Capture.Signs.Tests.JointMotive
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Signs
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.ConeBasis
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableMaps
+public import TopologyByExample.Forcing.Capture.Signs.Projections.VariableMaps
 
 /-!
 # A polynomial projection at one guide

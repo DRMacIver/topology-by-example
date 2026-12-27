@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Evaluation
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.Evaluation
 
 /-!
 # Prescribed bounds for a probe

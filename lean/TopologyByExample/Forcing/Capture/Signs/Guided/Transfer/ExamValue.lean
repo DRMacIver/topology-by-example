@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
-public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
-public import TopologyByExample.Forcing.Capture.Signs.Small.SampleArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Certificates.SampleArithmetic
 
 /-!
 # Boolean tests on a named exam

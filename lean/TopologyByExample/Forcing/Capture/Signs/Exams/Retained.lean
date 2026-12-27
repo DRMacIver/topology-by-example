@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Selecting
-public import TopologyByExample.Forcing.Capture.Signs.Small.PolynomialProjection
-public import TopologyByExample.Forcing.Capture.Signs.Small.ProjectScalar
+public import TopologyByExample.Forcing.Capture.Signs.Projections.Selecting
+public import TopologyByExample.Forcing.Capture.Signs.Projections.PolynomialProjection
+public import TopologyByExample.Forcing.Capture.Signs.Projections.ProjectScalar
 
 /-!
 # Projections by retaining first occurrences

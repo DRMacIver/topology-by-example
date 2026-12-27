@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.TruthFilter
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
-public import TopologyByExample.Forcing.Capture.Signs.Small.ReadingArray
+public import TopologyByExample.Forcing.Capture.Signs.Projections.ReadingArray
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
 
 /-!

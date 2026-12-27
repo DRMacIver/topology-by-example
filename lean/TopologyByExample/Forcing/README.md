@@ -124,8 +124,9 @@ about a new order (`CaptureWide.Guides`), and which theorems then give the final
   them.
 - `Localize/`: short lists of values for new bounded sequences.
 - `Steps/`: fans of filters, positive cones and trees, and their transfer to larger preparations.
-- `Signs/`: polynomials in signs, labels of names, and the preservation of a small splitting family. `Small/` has the
-  estimates for one step and `Steps/` applies them to the three orders.
+- `Signs/`: polynomials in signs, labels of names, and the preservation of a small splitting family. `Certificates/`,
+  `Polynomials/` and `Choices/` have the estimates for one step, `Arithmetic/` and `Names/` their formulas and names, and
+  `Tests/` and `SignedGuides/` the guides which respect the signs. `Steps/` applies them to the three orders.
 - `Mixed/`: the second iteration, which adds antichains to all trees at once and leaves $2^{\aleph_1}$ large.
 - `Models/`: the resulting universes. [lean.md](../../../notes/forcing/eight-models/lean.md) lists the theorems and
   matches the written arguments with modules.

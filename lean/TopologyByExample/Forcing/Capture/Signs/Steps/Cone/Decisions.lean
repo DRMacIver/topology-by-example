@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Signs
-public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
+public import TopologyByExample.Forcing.Capture.Signs.Projections.AlphabetLimits
 public import TopologyByExample.Forcing.Capture.Steps.Cone.GuideValues
 
 /-!

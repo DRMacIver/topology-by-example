@@ -619,9 +619,9 @@ public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 public import TopologyByExample.Forcing.Capture.Models.Trees
-public import TopologyByExample.Forcing.Capture.Signs.Small.Origin
-public import TopologyByExample.Forcing.Capture.Signs.Small.Point
-public import TopologyByExample.Forcing.Capture.Signs.Small.Run
+public import TopologyByExample.Forcing.Capture.Signs.Choices.Run
+public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Point
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Origin
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Alternative
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Words

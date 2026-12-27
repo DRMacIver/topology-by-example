@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedMarkers
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.SignedMarkers
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.LocalPresent
 public import TopologyByExample.Forcing.Capture.Interface.LocalizedSequence
 

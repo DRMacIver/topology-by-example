@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Uniform
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
+public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Uniform
+public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.VariableCode
 
 /-!
 # Arithmetic of the selected variables in an exam

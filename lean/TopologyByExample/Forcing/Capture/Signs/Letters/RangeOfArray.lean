@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Boolean.TruthFilter
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Occurs
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationQuantifiers
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
+public import TopologyByExample.Forcing.Capture.Signs.Names.JointTables
+public import TopologyByExample.Forcing.Capture.Signs.Projections.VariableList
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests
 
 /-!

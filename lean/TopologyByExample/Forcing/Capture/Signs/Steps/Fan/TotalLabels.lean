@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.CompareLabels
-public import TopologyByExample.Forcing.Capture.Signs.Small.SequenceArray
+public import TopologyByExample.Forcing.Capture.Signs.Names.SequenceArray
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
 
 /-!

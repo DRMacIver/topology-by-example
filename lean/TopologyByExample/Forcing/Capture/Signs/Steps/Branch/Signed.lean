@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStages
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStation
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.SignedStages
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.SignedStation
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Presented
 import TopologyByExample.Forcing.FormulaMeta.Parameters
 

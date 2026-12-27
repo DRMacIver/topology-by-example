@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Exams.RetainArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Grading
 
 /-!
 # An oracle for changing a basis

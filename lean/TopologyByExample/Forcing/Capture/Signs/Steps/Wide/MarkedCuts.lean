@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.MarkerSchedule
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.MarkerSchedule
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.SignedCuts
 
 /-!

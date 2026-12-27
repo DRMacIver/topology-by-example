@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Joint
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointRecord
+public import TopologyByExample.Forcing.Capture.Signs.Tests.Joint
+public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.JointRecord
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Preserves
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Station
 

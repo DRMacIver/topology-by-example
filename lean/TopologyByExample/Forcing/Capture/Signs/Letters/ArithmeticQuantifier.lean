@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationQuantifiers
-public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
+public import TopologyByExample.Forcing.Capture.Signs.Projections.AlphabetLimits
 
 /-!
 # Simultaneous arithmetic tests on cone letters
