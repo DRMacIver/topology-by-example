@@ -69,70 +69,70 @@ open PureDelta0
 
 /-- For each `a ∈ o`, arbitrarily large numbers with the property `P` belong to the row `a` of `v`.
 -/
-def PosAt (w o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
+def MeetsAllRows (w o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
   ∀ a ∈ o, ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ P n ∧ ZFSet.pair a n ∈ v
 
 /-- The rows of `v` are infinite, and the sets which meet all rows in infinite sets satisfy the
 partition, pseudo-intersection and selection conditions, with quantifiers over `T`. -/
-def SeqAt (T : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop :=
-  (PosAt w o v fun n ↦ n = n) ∧
-  (∀ A ∈ T, ∀ Y ∈ T, PosAt w o v (· ∈ A) →
-    PosAt w o v (fun n ↦ n ∈ A ∧ n ∈ Y) ∨ PosAt w o v fun n ↦ n ∈ A ∧ n ∉ Y) ∧
+def IsSequentialAt (T : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop :=
+  (MeetsAllRows w o v fun n ↦ n = n) ∧
+  (∀ A ∈ T, ∀ Y ∈ T, MeetsAllRows w o v (· ∈ A) →
+    MeetsAllRows w o v (fun n ↦ n ∈ A ∧ n ∈ Y) ∨ MeetsAllRows w o v fun n ↦ n ∈ A ∧ n ∉ Y) ∧
   (∀ A ∈ T, (∀ i ∈ w, ∀ j ∈ i, ∀ n ∈ w, ZFSet.pair i n ∈ A → ZFSet.pair j n ∈ A) →
-    (∀ i ∈ w, PosAt w o v fun n ↦ ZFSet.pair i n ∈ A) →
-    ∃ B ∈ T, PosAt w o v (· ∈ B) ∧
+    (∀ i ∈ w, MeetsAllRows w o v fun n ↦ ZFSet.pair i n ∈ A) →
+    ∃ B ∈ T, MeetsAllRows w o v (· ∈ B) ∧
       ∀ i ∈ w, ∃ k ∈ w, ∀ n ∈ w, k ∈ n → n ∈ B → ZFSet.pair i n ∈ A) ∧
-  ∀ B ∈ T, PosAt w o v (· ∈ B) → ∃ E ∈ T,
+  ∀ B ∈ T, MeetsAllRows w o v (· ∈ B) → ∃ E ∈ T,
     (∀ i ∈ w, (∀ n ∈ w, ZFSet.pair i n ∈ E → n ∈ B) ∧
       ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ ZFSet.pair i n ∈ E) ∧
     ∀ C ∈ T, (∀ n ∈ w, n ∈ C → n ∈ B) →
-      (∀ i ∈ w, ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ n ∈ C ∧ ZFSet.pair i n ∈ E) → PosAt w o v (· ∈ C)
+      (∀ i ∈ w, ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ n ∈ C ∧ ZFSet.pair i n ∈ E) → MeetsAllRows w o v (· ∈ C)
 
-private theorem posAt_mem (w o v A : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ PosAt (ρ w) (ρ o) (ρ v) (· ∈ ρ A)) :=
+private theorem meetsAllRows_mem (w o v A : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ MeetsAllRows (ρ w) (ρ o) (ρ v) (· ∈ ρ A)) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and ((mem 0 (A + 3)).and (pair_mem 2 0 (v + 3))))))
 
-private theorem posAt_true (w o v : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ PosAt (ρ w) (ρ o) (ρ v) fun n ↦ n = n) :=
+private theorem meetsAllRows_true (w o v : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ MeetsAllRows (ρ w) (ρ o) (ρ v) fun n ↦ n = n) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and ((eq 0 0).and (pair_mem 2 0 (v + 3))))))
 
-private theorem posAt_inter (w o v A Y : ℕ) :
+private theorem meetsAllRows_inter (w o v A Y : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      PosAt (ρ w) (ρ o) (ρ v) fun n ↦ n ∈ ρ A ∧ n ∈ ρ Y) :=
+      MeetsAllRows (ρ w) (ρ o) (ρ v) fun n ↦ n ∈ ρ A ∧ n ∈ ρ Y) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and (((mem 0 (A + 3)).and (mem 0 (Y + 3))).and
     (pair_mem 2 0 (v + 3))))))
 
-private theorem posAt_sdiff (w o v A Y : ℕ) :
+private theorem meetsAllRows_sdiff (w o v A Y : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      PosAt (ρ w) (ρ o) (ρ v) fun n ↦ n ∈ ρ A ∧ n ∉ ρ Y) :=
+      MeetsAllRows (ρ w) (ρ o) (ρ v) fun n ↦ n ∈ ρ A ∧ n ∉ ρ Y) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and
     (((mem 0 (A + 3)).and (mem 0 (Y + 3)).not).and (pair_mem 2 0 (v + 3))))))
 
-theorem posAt_pair (w o v i A : ℕ) :
+theorem meetsAllRows_pair (w o v i A : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      PosAt (ρ w) (ρ o) (ρ v) fun n ↦ ZFSet.pair (ρ i) n ∈ ρ A) :=
+      MeetsAllRows (ρ w) (ρ o) (ρ v) fun n ↦ ZFSet.pair (ρ i) n ∈ ρ A) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and
     ((pair_mem (i + 3) 0 (A + 3)).and (pair_mem 2 0 (v + 3))))))
 
-theorem seqAt_def (w o v : ℕ) :
-    PureFormula (fun (T : Set ZFSet.{u}) ρ ↦ SeqAt T (ρ w) (ρ o) (ρ v)) :=
-  (posAt_true w o v).toPureFormula.and
-    ((PureFormula.all (.all ((posAt_mem (w + 2) (o + 2) (v + 2) 1).imp
-      ((posAt_inter (w + 2) (o + 2) (v + 2) 1 0).or
-        (posAt_sdiff (w + 2) (o + 2) (v + 2) 1 0))).toPureFormula)).and
+theorem isSequentialAt_def (w o v : ℕ) :
+    PureFormula (fun (T : Set ZFSet.{u}) ρ ↦ IsSequentialAt T (ρ w) (ρ o) (ρ v)) :=
+  (meetsAllRows_true w o v).toPureFormula.and
+    ((PureFormula.all (.all ((meetsAllRows_mem (w + 2) (o + 2) (v + 2) 1).imp
+      ((meetsAllRows_inter (w + 2) (o + 2) (v + 2) 1 0).or
+        (meetsAllRows_sdiff (w + 2) (o + 2) (v + 2) 1 0))).toPureFormula)).and
     ((PureFormula.all ((ball (w + 1) (ball 0 (ball (w + 3)
         ((pair_mem 2 0 3).imp (pair_mem 1 0 3))))).toPureFormula.imp
-      ((ball (w + 1) (posAt_pair (w + 2) (o + 2) (v + 2) 0 1)).toPureFormula.imp
-        (.ex ((posAt_mem (w + 2) (o + 2) (v + 2) 0).and
+      ((ball (w + 1) (meetsAllRows_pair (w + 2) (o + 2) (v + 2) 0 1)).toPureFormula.imp
+        (.ex ((meetsAllRows_mem (w + 2) (o + 2) (v + 2) 0).and
           (ball (w + 2) (bex (w + 3) (ball (w + 4) ((mem 1 0).imp ((mem 0 3).imp
             (pair_mem 2 0 4))))))).toPureFormula)))).and
-    (PureFormula.all ((posAt_mem (w + 1) (o + 1) (v + 1) 0).toPureFormula.imp
+    (PureFormula.all ((meetsAllRows_mem (w + 1) (o + 1) (v + 1) 0).toPureFormula.imp
       (.ex ((ball (w + 2) ((ball (w + 3) ((pair_mem 1 0 2).imp (mem 0 3))).and
           (ball (w + 3) (bex (w + 4) ((mem 1 0).and (pair_mem 2 0 3)))))).toPureFormula.and
         (.all ((ball (w + 3) ((mem 0 1).imp (mem 0 3))).imp
           ((ball (w + 3) (ball (w + 4) (bex (w + 5) ((mem 1 0).and ((mem 0 3).and
             (pair_mem 2 0 4)))))).imp
-              (posAt_mem (w + 3) (o + 3) (v + 3) 0))).toPureFormula)))))))
+              (meetsAllRows_mem (w + 3) (o + 3) (v + 3) 0))).toPureFormula)))))))
 
 private def FillAt (T : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop :=
   ∃ B ∈ T, (∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ n ∈ B) ∧
@@ -145,16 +145,16 @@ private theorem fillAt_def (w o v : ℕ) :
       (pair_mem 2 0 (v + 4)))))))).toPureFormula
 
 private def Statement (T : Set ZFSet.{u}) (_ o _ w : ZFSet.{u}) : Prop :=
-  ∀ v ∈ T, SeqAt T w o v → FillAt T w o v
+  ∀ v ∈ T, IsSequentialAt T w o v → FillAt T w o v
 
 private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     Statement T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=
-  .all ((seqAt_def 4 2 0).imp (fillAt_def 4 2 0))
+  .all ((isSequentialAt_def 4 2 0).imp (fillAt_def 4 2 0))
 
-theorem seqAt_iff {T : Set ZFSet.{u}} {o v : ZFSet.{u}} :
-    SeqAt T ZFSet.omega o v ↔ IsSequentialIn T o v := by
-  have h : (PosAt ZFSet.omega o v fun n ↦ n = n) ↔ PositiveOn o v fun _ ↦ True := by
-    simp only [PosAt, PositiveOn]
+theorem isSequentialAt_iff {T : Set ZFSet.{u}} {o v : ZFSet.{u}} :
+    IsSequentialAt T ZFSet.omega o v ↔ IsSequentialIn T o v := by
+  have h : (MeetsAllRows ZFSet.omega o v fun n ↦ n = n) ↔ PositiveOn o v fun _ ↦ True := by
+    simp only [MeetsAllRows, PositiveOn]
   exact ⟨fun ⟨h1, h2, h3, h4⟩ ↦ ⟨h.mp h1, h2, h3, h4⟩,
     fun ⟨h1, h2, h3, h4⟩ ↦ ⟨h.mpr h1, h2, h3, h4⟩⟩
 
@@ -164,7 +164,7 @@ theorem SequentialFamiliesFilledIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSe
     ∀ (M : Set ZFSet.{0}) [TransitiveModel M],
       Satisfies M φ ↔ SequentialFamiliesFilledIn M := by
   obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph2 statement_def
-  exact ⟨φ, h, fun M _ ↦ (hφ M).trans (forall₂_congr fun _ _ ↦ imp_congr_left seqAt_iff)⟩
+  exact ⟨φ, h, fun M _ ↦ (hφ M).trans (forall₂_congr fun _ _ ↦ imp_congr_left isSequentialAt_iff)⟩
 
 end Syntax
 

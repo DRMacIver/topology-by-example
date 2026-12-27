@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HitSystems.Common
 public import TopologyByExample.Forcing.Mathias.Basic
-import TopologyByExample.Forcing.HitSystems.MathiasFusion
 import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 

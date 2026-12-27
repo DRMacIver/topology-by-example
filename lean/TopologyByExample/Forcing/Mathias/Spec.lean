@@ -9,14 +9,13 @@ public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Iteration.SequenceIterands
 public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Mathias.Pieces
-public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 
 /-!
 # The countable support iteration of Mathias forcing
 
 Conditions of Mathias forcing are coded by sets of finite sequences, so the iterands have names
-among the nice names for such sets. This gives the iteration of length `ω₂`, its chain condition
-over a model of CH, and its fusion orders.
+among the nice names for such sets. This gives the iteration of length `ω₂` and its chain condition
+over a model of CH.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -358,18 +357,5 @@ theorem mathiasIter_stage_hasAleph2CC (hCH : CHIn M.carrier)
     {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
     HasAleph2CC M.carrier (csIterPoset M (mathiasIterSpec M) hγ) :=
   csIter_stage_hasAleph2CC _ (mathiasIterPoset_hasAleph2CC M hCH) hγ
-
-/-- Mathias forcing with its fusion orders. -/
-@[instance_reducible] def mathiasTreeFusion : TreeFusion.{u} where
-  poset := mathiasPoset
-  leAt N _ := LeAt N
-  le h := h.le
-  test ρ := LeAtOn (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)
-  pure := delta0_leAtOn 0 1 2 3 4
-  test_iff {N} _ {_ _ _} hr ht := leAtOn_iff (trans (mathiasPoset N).P_mem hr)
-    (trans (mathiasPoset N).P_mem ht)
-  fusion hs hf hd := fusion_bound hs hf hd
-  width n := 2 ^ n
-  narrow := fun {_} [_] {_ _} hT n hA ha hd {_} [_] D ↦ Mathias.narrow hT n hA ha hd D
 
 end TopologyByExample.Forcing

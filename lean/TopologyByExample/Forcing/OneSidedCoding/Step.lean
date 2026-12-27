@@ -132,7 +132,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hD : D ∈ V)
     (by unfold Fits Keeps; zfdef [hh, hf]) fun K hK ↦ by
       obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK
       obtain ⟨r, hr, hrp, hrK, hrD⟩ := h K
-      obtain ⟨i, hi, hir⟩ := S.exists_free hr
+      obtain ⟨i, hi, hir⟩ := S.coding.exists_free hr
       obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp hir
       refine ⟨i, hi, _, zfNat_mem_omega z, r, hr, hrp, hrK, hrD, fun k hk hzk hkB ↦ ?_⟩
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -140,7 +140,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hD : D ∈ V)
   refine ⟨α, hα, fun K hK ↦ ?_⟩
   obtain ⟨i, hi, z, hz, r, hr, hrp, hrK, hrD, hir⟩ := hb K hK
   obtain ⟨z, rfl⟩ := mem_omega_iff.mp hz
-  obtain ⟨z', hz'⟩ := Filter.eventually_atTop.mp (S.index_mono (p := r) hα (.inr hi)
+  obtain ⟨z', hz'⟩ := Filter.eventually_atTop.mp (S.coding.index_mono (p := r) hα (.inr hi)
     (Filter.eventually_atTop.mpr ⟨z, fun k hk ↦ hir _ (zfNat_mem_omega k)
       (zfNat_subset_iff.mpr hk)⟩))
   refine ⟨_, zfNat_mem_omega z', r, hr, hrp, hrK, hrD, fun k hk hzk hkB ↦ ?_⟩
@@ -218,8 +218,10 @@ private theorem exists_follows (hr : r ∈ Cnd V B A e Y) (hl : l ∈ aleph1In V
       (zfNat (max m' (max m (K + 1)))) l s := by
   have hω := omega_mem (M := V)
   have hn (n : ℕ) : zfNat.{u} n ∈ V := trans hω (zfNat_mem_omega n)
-  obtain ⟨q, hq, hqr, hqf, hq0⟩ := S.exists_fill hr (hn (K + 1)) (empty_mem V) (max m (K + 1))
-  obtain ⟨s, hs, hsq, hsf, hsl⟩ := S.exists_decide hq (hn (max m' (max m (K + 1)))) hl fun _ h ↦ h
+  obtain ⟨q, hq, hqr, hqf, hq0⟩ := S.coding.exists_fill hr (hn (K + 1)) (empty_mem V)
+    (max m (K + 1))
+  obtain ⟨s, hs, hsq, hsf, hsl⟩ := S.coding.exists_decide hq
+    (hn (max m' (max m (K + 1)))) hl fun _ h ↦ h
   refine ⟨s, hs, fun _ h ↦ hqr (hsq h), fun k hk hkK hf ↦ ?_, fun k hk hKk hf ↦ ?_,
     fun k hk hmk hkl hf ↦ hsf k hk hkl (hqf k (.inr fun h ↦ ?_) hf hk), ev_iff.mpr hsl⟩
   · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -268,8 +270,8 @@ theorem exists_followed (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y
     (zfNat_mem_iff.mpr (by omega)) (zfNat_mem_iff.mpr hKk) hf, ev_iff.mp hsl,
     fun k hKk hkB h ↦ ?_, hfree⟩
   rcases lt_or_ge k (max m (K + 1)) with hk | hk
-  · exact S.single hs (zfNat_mem_omega k) (hs0 _ (zfNat_mem_iff.mpr hk) (zfNat_mem_iff.mpr hKk)
-      (hrK k hKk hkB)) h
+  · exact S.coding.single hs (zfNat_mem_omega k) (hs0 _ (zfNat_mem_iff.mpr hk)
+      (zfNat_mem_iff.mpr hKk) (hrK k hKk hkB)) h
   · exact hfree k hk hkB _ zfNat_one_mem_two h
 
 end Setting

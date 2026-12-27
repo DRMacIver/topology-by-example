@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
+public import TopologyByExample.Forcing.PartitionForcing.Different.PowerSet
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Model

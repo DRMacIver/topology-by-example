@@ -48,7 +48,7 @@ theorem omega_injects (S : Setting V B A e Y) :
     (P := fun m r ↦ ∀ k ∈ ZFSet.omega.{u}, k ∈ m ↔ ¬Free e r k) hω S.memC (by zfdef [hf])
     fun m hm ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-      obtain ⟨r, hr, -, h₁, h₂⟩ := S.exists_put (mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩)
+      obtain ⟨r, hr, -, h₁, h₂⟩ := S.coding.exists_put (mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩)
         (trans hω hm) hE (m := m) (fun _ h ↦ h) fun _ _ ↦ hfree
       refine ⟨r, hr, fun k hk ↦ ⟨fun hkm ↦ not_free.mpr (.inl ((h₂ k hkm).2
         (ZFSet.notMem_empty k))), fun h ↦ by_contra fun hkm ↦ h (h₁ k hk hkm hfree)⟩⟩
@@ -121,7 +121,7 @@ private theorem exists_hitting (S : Setting V B A e Y) (hsep : Separated (aleph1
   obtain ⟨n, hn, hnD⟩ := hν.2 D hDN
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   obtain ⟨F, hF, m, hFm, -, r, hrN, hr, hqr, hrF, hdec⟩ := hfus n
-  obtain ⟨s, hs, hsv, hst⟩ := S.exists_total hv m
+  obtain ⟨s, hs, hsv, hst⟩ := S.coding.exists_total hv m
   obtain ⟨i, hi, a, ha, hai, hsa⟩ := (hRi.mp (hdec s hs (fun _ h ↦ hqr (hvq (hsv h)))
     fun k hk ↦ hst k (hFm hk))).2.2 D hDN hnD ⟨hDs, hDt⟩
   obtain ⟨ha, haN⟩ := ZFSet.mem_inter.mp ha

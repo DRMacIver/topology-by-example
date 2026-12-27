@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HitSystems.Coding
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

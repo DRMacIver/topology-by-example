@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureTower.Assembly
 public import TopologyByExample.Forcing.FilterLaver.StepFormula
-public import TopologyByExample.Forcing.FilterLaver.StepAssembly
 
 /-!
 # The iterand which fills families and prolongs a tower
@@ -41,8 +41,7 @@ theorem supplies_fillSpec_isPicIn :
     Supplies (fillSpec hE ho hne hJ hJc hb) fun N Q ↦ IsPicIn N.carrier Q :=
   Described.supplies_spec _ _ fun N hN _ _ _ _ ↦
     fillStep_cases (Φ := fun Q ↦ IsPicIn N.carrier Q) (hN hJ) hJc (hN ho) hne _
-      (fun _ hH ↦ towerPoset_isPicIn hH) isPicIn_mathias fun _ hC ↦
-        codedPoset_isPicIn hC (hN hJ) hJc
+      (fun _ hH ↦ coidealPoset_isPicIn hH) fun _ hC ↦ codedPoset_isPicIn hC (hN hJ) hJc
 
 /-- The stages at which no name is given. -/
 @[expose] noncomputable def ordinaryStages (E b : ZFSet.{u}) : ZFSet.{u} :=
@@ -91,7 +90,7 @@ theorem usesSteps_mix {B : CSIterSpec M (aleph2In M.carrier)}
         (P (mix (fillSpec hE ho hne hJ hJc hb) B hE) (ZFSet.mem_insert_of_mem _ hβ)) K))
     · exact (he.trans (fillStep_pos _ _ _ _ _ hT hs)) ▸ prolongs_fillPoset _ _ _ _ _ _ _ _
     · exact (he.trans ((fillStep_neg _ _ _ _ _ fun h ↦ hs h.2).trans (stepPoset_pos hT))) ▸
-        prolongs_towerPoset _ hT
+        prolongs_coidealPoset _ hT
   ordinary β hβ hβO K hK := by
     obtain ⟨hβE, h0⟩ := ZFSet.mem_sep.mp hβO
     obtain ⟨hv, he⟩ := fillSpec_eval hE ho hne hJ hJc hb hβ hβE hK

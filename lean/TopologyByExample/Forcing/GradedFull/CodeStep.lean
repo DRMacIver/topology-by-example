@@ -106,15 +106,15 @@ private theorem serves_one (hT : CodeTable V T (Cnd V B A e Y) D) (hp : p ∈ Cn
       ∃ r ∈ Cnd V B A e Y, Serves V (Cnd V B A e Y) A B e D F l p (zfNat m) i z E w r := by
   have hFω {k} (hk : k ∈ F) : k ∈ ZFSet.omega :=
     isOrdinal_omega.isTransitive _ (zfNat_mem_omega m₀) (hFm hk)
-  obtain ⟨q₁, hq₁, hqp₁, hqF₁, hqw⟩ := S.exists_fill hp hF hw (m + 1)
+  obtain ⟨q₁, hq₁, hqp₁, hqF₁, hqw⟩ := S.coding.exists_fill hp hF hw (m + 1)
   have hf₁ : ∀ k ∈ F, Free e q₁ k := fun k hk ↦ hqF₁ k (.inl hk) (hf k hk) (hFω hk)
-  obtain ⟨q₂, hq₂, hqp₂, hqF₂, hql⟩ := S.exists_decide hq₁ hF hl hFm
-  have hf₂ : ∀ k ∈ F, Free e q₂ k := fun k hk ↦ hqF₂ k hk (hf₁ k hk)
+  obtain ⟨q₂, hq₂, hqp₂, hqF₂, hql⟩ := S.coding.exists_decide hq₁ hF hl hFm
+  have hf₂ : ∀ k ∈ F, Free e q₂ k := fun k hk ↦ hqF₂ k (hFω hk) (fun _ ↦ hk) (hf₁ k hk)
   let mc := ZFSet.pair (zfNat m) c
   have hmc : mc ∈ rows V := ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, hc⟩
   let σ := {Φ : Set (ZFSet.{u} × ZFSet.{u}) // Φ.Finite ∧ ∀ y ∈ Φ, y.1 ∈ Cnd V B A e Y ∧
     y.2 ∈ graded V ∧ ZFSet.pair mc y.2 ∈ rel V T ∧ ZFSet.pair y.1 y.2 ∈ D}
-  obtain ⟨Φ, -, r, hr, hrq, hrF, hΓ⟩ := S.exists_decided (σ := σ) (p := q₂)
+  obtain ⟨Φ, -, r, hr, hrq, hrF, hΓ⟩ := S.coding.exists_decided (σ := σ) (p := q₂)
     (Γ := fun Φ s ↦ ∃ y ∈ Φ.val, s ⊆ y.1) (fun Φ s hs _ ↦ by
       obtain ⟨u, hu, hue, a, ha, has, hau⟩ := hT s hs mc hmc
       refine ⟨⟨insert (a, u) Φ.val, Φ.property.1.insert _, ?_⟩,
@@ -145,7 +145,7 @@ private theorem serves_one (hT : CodeTable V T (Cnd V B A e Y) D) (hp : p ∈ Cn
       (Nat.lt_succ_of_le (zfNat_subset_iff.mp hkm))) hkF hkp
     exact ⟨fun h ↦ (g1 h).mono fun _ h ↦ hqp₂ (hrq h), fun h ↦ (g0 h).mono fun _ h ↦ hqp₂ (hrq h)⟩
   · have hvV := trans (b3FinSubsetsIn_mem omega_mem) hv
-    obtain ⟨q, hq, hqr, hqF, hmin⟩ := S.exists_corner hr hF hvV hFm hrF
+    obtain ⟨q, hq, hqr, hqF, hmin⟩ := S.coding.exists_corner hr hF hvV hFm hrF
     obtain ⟨y, hy, hqy⟩ := hΓ q hq hqr hqF
     obtain ⟨hy1, hy2, -, hyD⟩ := Φ.property.2 y hy
     obtain ⟨x', hx', i', hi', z', hz', E', hE', he⟩ := exists_tup hy2

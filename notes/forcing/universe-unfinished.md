@@ -87,9 +87,9 @@ small trees.
 1. *Selectivity at $\lambda+2$.* The tower is the same as at $\lambda$ and the iterands at $\lambda$ and
    $\lambda+1$ are totally proper, so there are no new sequences of reals. Hence `HasCountableBase` or `Decides`
    passes from the stage $\lambda$ to the stage $\lambda+2$.
-2. Restate the lemmas on `UsesTower` (`stage`, `cofinally`, `capturesTower`, `sparseAgreementIn_of_tower`,
+2. Restate the lemmas on `UsesSteps` (`stage`, `cofinally`, `capturesTower`, `sparseAgreementIn_of_tower`,
    `borelIn_of_tower`) with the hypothesis that `SelectiveAt` holds at all stages of the set of tower stages. They
-   use `Spaced` only through `selectiveAt`. `LocalizesBelow` must admit iterands which localize for all bounds.
+   use `SpacedBy` only through `selectiveAt`. `LocalizesBelow` must admit iterands which localize for all bounds.
 3. The same for the assembly of the model, with bookkeeping shifted by two stages.
 
 ### Failure of A in cells 6B and 2B with a Q-set

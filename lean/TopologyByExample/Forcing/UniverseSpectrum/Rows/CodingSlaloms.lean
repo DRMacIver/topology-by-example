@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 
 /-!
 # Coding with small slaloms and Miller forcing

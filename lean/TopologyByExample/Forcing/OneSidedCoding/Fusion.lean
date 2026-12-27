@@ -140,13 +140,6 @@ private theorem exists_bound (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B 
   exact hM c (Finset.mem_range.mpr (zfNat_mem_iff.mp hc)) n
     (Finset.mem_range.mpr (zfNat_mem_iff.mp hn)) p hp hcp hpp hs
 
-/-- The rows of the tower decrease. -/
-private theorem row_mono {i j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hij : i = j ∨ i ∈ j) :
-    ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair j (zfNat k) ∈ B → ZFSet.pair i (zfNat k) ∈ B := by
-  rcases hij with rfl | hij
-  · exact .of_forall fun _ h ↦ h
-  · exact ev_iff.mp (S.tower.1 j hj i hij)
-
 /-- The sequence of conditions of the construction. -/
 private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
     (hν : IsSurjection ZFSet.omega N ν) (hνV : ν ∈ V) (hR : R ∈ V)
@@ -237,7 +230,7 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
           ZFSet.pair l (zfNat x) ∈ σ
       · obtain ⟨l, hl, hδl, hlx⟩ := hex
         have hl1 : l ∈ aleph1In V := isOrdinal_aleph1In.isTransitive _ hj hl
-        obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp ((S.row_mono hl1 hδl).and
+        obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp ((S.coding.row_mono hl1 hδl).and
           (ev_iff.mp (S.tower.2.1 l hl1)))
         obtain ⟨k, hk, hak, hkA⟩ := S.tower.2.2.2.1 l hl1 _
           (zfNat_mem_omega (max z (max M (β i + 1))))
@@ -306,18 +299,6 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
     (hpts : ∀ l ∈ j, (δ = l ∨ δ ∈ l) → ∃ n : ℕ, ∀ i, n ≤ i →
       ∃ k, b i < k ∧ k ≤ b (i + 1) ∧ ZFSet.pair l (zfNat k) ∈ A ∧ Free e (a (i + 1)) (zfNat k)) :
     q ∈ Cnd V B A e Y := by
-  have ho := isOrdinal_aleph1In (M := V)
-  have hqa i : q ⊆ a i := fun s hs ↦ ((hq s).mp hs).2 i
-  have hhas {k c} (h : Has e q k c) : ∃ i, Has e (a i) k c := by
-    obtain ⟨s, hs, hse, hn⟩ := h
-    by_contra! h
-    exact hn ((hq s).mpr ⟨hs, fun i ↦ by_contra fun hi ↦ h i ⟨s, hs, hse, hi⟩⟩)
-  have hboth k (hk : k ∈ ZFSet.omega) : ¬(Has e q k ∅ ∧ Has e q k (zfNat 1)) := by
-    rintro ⟨h₀, h₁⟩
-    obtain ⟨i, h₀⟩ := hhas h₀
-    obtain ⟨i', h₁⟩ := hhas h₁
-    exact S.single (ha (max i i')) hk (h₀.mono (hanti (le_max_left _ _)))
-      (h₁.mono (hanti (le_max_right _ _)))
   -- free places up to `b i` remain free
   have hstay i (k : ℕ) (hk : k ≤ b i) (hf : Free e (a i) (zfNat k)) (i') (hi : i ≤ i') :
       Free e (a i') (zfNat k) := by
@@ -327,7 +308,7 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
       exact hkeep i' _ (zfNat_mem_omega k) (zfNat_subset_iff.mpr (hk.trans (hb.monotone hi))) ih
   have hqfree i (k : ℕ) (hk : k ≤ b i) (hf : Free e (a i) (zfNat k)) : Free e q (zfNat k) := by
     intro c hc h
-    obtain ⟨i', h⟩ := hhas h
+    obtain ⟨i', h⟩ := h.of_limit hq
     exact hstay i k hk hf _ (le_max_left i i') c hc (h.mono (hanti (le_max_right i i')))
   have hint (k : ℕ) (hk : b 0 < k) : ∃ i, b i < k ∧ k ≤ b (i + 1) := by
     have hex : ∃ i, k ≤ b i := ⟨k, hb.le_apply⟩
@@ -341,50 +322,25 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
       Free e q (zfNat k) := by
     obtain ⟨i, h₁, h₂⟩ := hint k hk
     exact hqfree (i + 1) k h₂ (hfree i k h₁ hkB)
-  have hqone (k : ℕ) (hk : b 0 < k) (hkB : ZFSet.pair δ (zfNat k) ∈ B) :
-      ¬Has e q (zfNat k) (zfNat 1) := by
-    intro h
-    obtain ⟨i, h₁, h₂⟩ := hint k hk
+  refine S.coding.mem_of_limit hqV hq ha hanti hj
+    (Filter.eventually_atTop.mpr ⟨b 0 + 1, fun k hk ↦ hjfree k hk⟩) hdec
+    fun hboth l hlj hlδ ↦ ⟨fun hy ↦ ev_iff.mpr ?_, fun hy ↦
+      fr_iff.mpr (Filter.frequently_atTop.mpr fun m ↦ ?_)⟩ <;>
+    have hl := isOrdinal_aleph1In.isTransitive _ hj hlj
+  · filter_upwards [S.coding.row_mono_of_notMem hl hδ hlδ, ev_iff.mp (S.tower.2.1 l hl),
+      Filter.eventually_gt_atTop (b 0)] with k h₁ h₂ hk hkA h
+    obtain ⟨i, h₃, h₄⟩ := hint k hk
     by_cases hf : Free e (a (i + 1)) (zfNat k)
-    · exact hqfree (i + 1) k h₂ hf _ zfNat_one_mem_two h
+    · exact hqfree (i + 1) k h₄ hf _ zfNat_one_mem_two h
     · exact hboth _ (zfNat_mem_omega k)
-        ⟨((not_free.mp hf).resolve_right (hone i k h₁ hkB)).mono (hqa _), h⟩
-  refine S.mem_iff.mpr ⟨hqV, fun s hs ↦ ((hq s).mp hs).1, fun s hs hn ↦ ?_, hboth,
-    ⟨j, hj, ev_iff.mpr (Filter.eventually_atTop.mpr ⟨b 0 + 1, fun k hk ↦ hjfree k hk⟩)⟩,
-    fun l hl ↦ ?_⟩
-  · obtain ⟨i, hi⟩ : ∃ i, s ∉ a i := by
-      by_contra! h
-      exact hn ((hq s).mpr ⟨hs, h⟩)
-    exact (S.mem_iff.mp (ha i)).2.2.1 s hs hi
-  rcases (ho.mem hl).mem_trichotomous (ho.mem hj) with hlj | hlj
-  · rcases (ho.mem hl).mem_trichotomous (ho.mem hδ) with hlδ | hlδ
-    · obtain ⟨i, hi⟩ := hdec l hlδ
-      refine ⟨fun hy ↦ ev_iff.mpr ?_, fun hy ↦ fr_iff.mpr ?_⟩
-      · filter_upwards [hi, S.no_ones (ha i) hl hy] with k h₁ h₂ hkA h
-        exact hboth _ (zfNat_mem_omega k)
-          ⟨((not_free.mp (h₁ hkA)).resolve_right (h₂ hkA)).mono (hqa i), h⟩
-      · refine ((S.not_zeros (ha i) hl hy).and_eventually hi).mono fun k ⟨⟨hkA, h₁⟩, h₂⟩ ↦
-          ⟨hkA, fun h ↦ ?_⟩
-        exact hboth _ (zfNat_mem_omega k)
-          ⟨h, ((not_free.mp (h₂ hkA)).resolve_left h₁).mono (hqa i)⟩
-    · replace hlδ : δ = l ∨ δ ∈ l := hlδ.imp_left Eq.symm
-      refine ⟨fun hy ↦ ev_iff.mpr ?_, fun hy ↦ fr_iff.mpr (Filter.frequently_atTop.mpr fun m ↦ ?_)⟩
-      · filter_upwards [S.row_mono hl hlδ, ev_iff.mp (S.tower.2.1 l hl),
-          Filter.eventually_gt_atTop (b 0)] with k h₁ h₂ hk hkA
-        exact hqone k hk (h₁ (h₂ hkA))
-      · obtain ⟨n, hn⟩ := hpts l hlj hlδ
-        obtain ⟨k, h₁, h₂, h₃, h₄⟩ := hn (max n m) (le_max_left _ _)
-        have := hb.le_apply (x := max n m)
-        exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ empty_mem_zfNat_two⟩
-  · replace hlj : j = l ∨ j ∈ l := hlj.imp_left Eq.symm
-    have key : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ A → Free e q (zfNat k) := by
-      filter_upwards [S.row_mono hl hlj, ev_iff.mp (S.tower.2.1 l hl),
-        Filter.eventually_gt_atTop (b 0)] with k h₁ h₂ hk hkA
-      exact hjfree k hk (h₁ (h₂ hkA))
-    refine ⟨fun _ ↦ ev_iff.mpr (key.mono fun k h hkA ↦ h hkA _ zfNat_one_mem_two), fun _ ↦
-    fr_iff.mpr
-      (((fr_iff (P := fun k ↦ ZFSet.pair l k ∈ A)).mp (S.tower.2.2.2.1 l hl)).and_eventually key
-        |>.mono fun k ⟨h, h'⟩ ↦ ⟨h, h' h _ empty_mem_zfNat_two⟩)⟩
+        ⟨((not_free.mp hf).resolve_right (hone i k h₃ (h₁ (h₂ hkA)))).mono
+          fun s hs ↦ ((hq s).mp hs).2 _, h⟩
+  · have ho := isOrdinal_aleph1In (M := V)
+    obtain ⟨n, hn⟩ := hpts l hlj (((ho.mem hl).mem_trichotomous (ho.mem hδ)).resolve_left hlδ
+      |>.imp_left Eq.symm)
+    obtain ⟨k, h₁, h₂, h₃, h₄⟩ := hn (max n m) (le_max_left _ _)
+    have := hb.le_apply (x := max n m)
+    exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ empty_mem_zfNat_two⟩
 
 /-- **Fusion.** Countably many requirements which can be met by means of relations in the submodel
 can be met by a single condition `q`: for each `n` there are a number `m` and a condition `r` of the

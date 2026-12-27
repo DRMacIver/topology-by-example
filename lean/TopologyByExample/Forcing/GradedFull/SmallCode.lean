@@ -205,30 +205,16 @@ theorem mem_codeConds : E ∈ codeConds V ↔ E ∈ V ∧ E ⊆ base V ∧ ∃ x
 
 variable (V) in
 /-- **The poset of codes of small conditions.** -/
-def codedPoset : ForcingPoset V where
-  P := codeConds V
-  le := ZFSet.pairSep (CodeLe V) (codeConds V) (codeConds V)
-  one := ∅
-  P_mem := codeConds_mem
-  le_mem := pairSep_mem definable_codeLe codeConds_mem codeConds_mem
-  one_mem := empty_mem V
-  one_mem_P := mem_codeConds.mpr ⟨empty_mem V, ZFSet.empty_subset _, _,
-    (smallPoset V).one_mem_P, codes_empty⟩
-  le_subset := fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun _ hp ↦ pair_mem_sep.mpr ⟨hp, hp, (ZFSet.mem_sep.mp hp).2⟩
-  le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, x, hx, y, hy, h₁, h₂, h₃⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, y', hy', z, hz, h₄, h₅, h₆⟩ := pair_mem_sep.mp h'
-    obtain rfl := h₂.unique h₄
-    exact pair_mem_sep.mpr ⟨hp, hr, x, hx, z, hz, h₁, h₅, h₃.trans h₆⟩
-  le_one := fun p hp ↦ by
-    obtain ⟨-, -, x, hx, h⟩ := mem_codeConds.mp hp
-    have h1 := (smallPoset V).le_one x hx
-    exact pair_mem_sep.mpr ⟨hp, mem_codeConds.mpr ⟨empty_mem V, ZFSet.empty_subset _, _,
-      (smallPoset V).one_mem_P, codes_empty⟩, x, hx, _, (smallPoset V).one_mem_P, h, codes_empty,
-      (small_le_iff.mp h1).2.2⟩
+def codedPoset : ForcingPoset V :=
+  .ofRelation (R := CodeLe V) codeConds_mem (mem_codeConds.mpr ⟨empty_mem V, ZFSet.empty_subset _,
+      _, (smallPoset V).one_mem_P, codes_empty⟩) definable_codeLe
+    (fun _ hp ↦ (ZFSet.mem_sep.mp hp).2)
+    (fun p q r _ _ _ ⟨x, hx, y, _, h₁, h₂, h₃⟩ ⟨y', _, z, hz, h₄, h₅, h₆⟩ ↦ by
+      obtain rfl := h₂.unique h₄
+      exact ⟨x, hx, z, hz, h₁, h₅, h₃.trans h₆⟩) fun p hp ↦ by
+      obtain ⟨-, -, x, hx, h⟩ := mem_codeConds.mp hp
+      exact ⟨x, hx, _, (smallPoset V).one_mem_P, h, codes_empty,
+        (small_le_iff.mp ((smallPoset V).le_one x hx)).2.2⟩
 
 /-- The order between codes is the order of the coded conditions. -/
 theorem coded_le_iff (hE : E ∈ codeConds V) (hE' : E' ∈ codeConds V) (h : Codes V E x)

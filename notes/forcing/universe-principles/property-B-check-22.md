@@ -38,7 +38,7 @@ This is `hExists_colour` for the two sets of conditions which force phi and not 
 * {A : almost all points of A at levels in T are in W} is F_sigma, so the traces are relative F_sigma sets. T may depend on Y: a Q-set needs nothing else (compare `existsQSetIn_of_splitsAlong`).
 * The field `localizes` of `SplittingAlong` asks exactly for the bounds with prod_{t<i} b(t) <= C_i for almost all i in the last set T; `Bounding.prod_le` gives this for all earlier sets of the tower. As l_m is in T, h|l_m has at most C_{l_m} values, late.
 * Between successive members of T there is no branching. For i the next member of T above j, the nodes of length i are as many as those of length j+1, and they decide h(j). Right.
-* The fields used by the last theorem: `borelIn_of_tower` uses pic and `CapturesTower`; `towerIter_not_bounding` and `towerIter_not_splitting` use pic only; `avoiding` uses localization. As claimed. The field `splits` is replaced by the one-sided coding.
+* The fields used by the last theorem: `borelIn_of_tower` uses pic and `CapturesTower`; `towerIter_not_bounding` and `towerIter_not_splitting` (now parts of `IsEvenPart.last_model`) use pic only; `avoiding` uses localization. As claimed. The field `splits` is replaced by the one-sided coding.
 
 ### 2.3 Theorem 2.5, selectivity at a+1: CORRECT
 `selectiveAt` asks `Spaced`: at each tower stage there is no earlier tower stage, a last one, or they are cofinal. This fails at a+1, where there are cofinally many tower stages below a. Directly:

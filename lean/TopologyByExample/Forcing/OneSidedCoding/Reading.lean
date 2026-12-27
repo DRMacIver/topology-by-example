@@ -159,7 +159,7 @@ include S
 /-- Every condition can be extended to be defined up to a given number. -/
 theorem exists_total_le (hs : s ∈ Cnd V B A e Y) (K : ℕ) :
     ∃ t ∈ Cnd V B A e Y, t ⊆ s ∧ Total e t (zfNat K) := by
-  obtain ⟨t, ht, hts, h⟩ := S.exists_total hs (K + 1)
+  obtain ⟨t, ht, hts, h⟩ := S.coding.exists_total hs (K + 1)
   refine ⟨t, ht, hts, fun k hk hkK ↦ ?_⟩
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   exact h _ (zfNat_mem_iff.mpr (Nat.lt_succ_iff.mpr (zfNat_subset_iff.mp hkK)))
@@ -174,7 +174,7 @@ theorem meets_open (hcl : DecideClosed V N (Cnd V B A e Y) e) (hE : Open (Cnd V 
     hcl [E] (.cons ⟨hEN, (mem_powersetIn hC).mpr ⟨hEV, hE.sub⟩⟩ .nil)
   refine ⟨_, hDN, ZFSet.sep_subset, fun K ↦ ?_, fun K r' _ hr' _ ↦ ⟨0, fun s hs hsr hsK _ ↦
     hR s ((pair_mem_sec.mp hr').2.2 s hs hsr hsK)⟩⟩
-  obtain ⟨-, -, t, ht, htr, htF, hdec⟩ := S.exists_decided (σ := Unit) (p := r)
+  obtain ⟨-, -, t, ht, htr, htF, hdec⟩ := S.coding.exists_decided (σ := Unit) (p := r)
     (Γ := fun _ s ↦ s ∈ E) (fun _ s hs hsr ↦ by
       obtain ⟨s', hs', h⟩ := hE.dense s hs fun _ h ↦ hrp (hsr h)
       exact ⟨(), le_rfl, s', hE.sub hs', h, hs'⟩)
@@ -250,7 +250,7 @@ theorem exists_reads (hw : w ∈ V) (hD : D ∈ V) (hT : Names (Cnd V B A e Y) w
   obtain ⟨m, hm⟩ := hread μ
   have hvV := ((mem_powersetIn hω).mp hv).1
   -- the weakest extension with values `v` up to `K` and zeros up to `m`
-  obtain ⟨c, hc, hcr, hcF, hmin⟩ := S.exists_corner hr (front_mem S.meme (trans hC hr) m)
+  obtain ⟨c, hc, hcr, hcF, hmin⟩ := S.coding.exists_corner hr (front_mem S.meme (trans hC hr) m)
     (v := v ∩ zfNat (K + 1)) (TransitiveModel.inter_mem hvV (trans hω (zfNat_mem_omega _)))
     front_subset fun k hk ↦ (ZFSet.mem_sep.mp hk).2
   obtain ⟨-, -, i, hi, hiw, a, ha, hca, haD⟩ := hEi.mp (hm c hc hcr (total_of_front hcr hcF))
@@ -264,7 +264,7 @@ theorem exists_reads (hw : w ∈ V) (hD : D ∈ V) (hT : Names (Cnd V B A e Y) w
     rw [hsv _ hkω (zfNat_subset_iff.mpr hkK) hf, ZFSet.mem_inter]
     exact and_iff_left (zfNat_mem_iff.mpr (by omega))
   · have h0 := hs0 _ (zfNat_mem_iff.mpr (by omega)) (zfNat_mem_iff.mpr hkK) hf
-    refine ⟨not_free.mpr (.inl h0), fun h ↦ ?_, fun h ↦ (S.single hs hkω h0 h).elim⟩
+    refine ⟨not_free.mpr (.inl h0), fun h ↦ ?_, fun h ↦ (S.coding.single hs hkω h0 h).elim⟩
     exact absurd (zfNat_mem_iff.mp (ZFSet.mem_inter.mp h).2) (by omega)
 
 /-- **Requirements given by names can be met.** If the set `H` meets all members of the submodel
@@ -312,8 +312,8 @@ theorem meets_table (hm : Model V θ N) (hcl : ReadClosed V N (Cnd V B A e Y) e 
         hs0 k (zfNat_subset_iff.mpr hm' hk)⟩
   obtain ⟨m, hm'⟩ := key.exists
   refine ⟨m, fun s hs hst hsK hs0 ↦ hR s hs ?_⟩
-  obtain ⟨i, hiH, h⟩ := hm' _ (mem_subsets (S.values_mem hs (trans hω (zfNat_mem_omega (K + 1))))
-    ZFSet.sep_subset)
+  obtain ⟨i, hiH, h⟩ := hm' _ (mem_subsets
+    (S.coding.values_mem hs (trans hω (zfNat_mem_omega (K + 1)))) ZFSet.sep_subset)
   refine (h s hs hst hsK (fun k hk hkK _ ↦ ?_) fun k hk hKk hf ↦ ?_).imp
     fun a ⟨ha, hsa, haD⟩ ↦ ⟨ha, hsa, i, hiH, haD⟩
   · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk

@@ -49,7 +49,7 @@ private theorem count_values {r : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hF : F 
   have key : ∀ x ∈ {x | ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧ K s x}, ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧
       (∀ k ∈ F, ¬Free e s k) ∧ K s x := by
     rintro x ⟨s, hs, hsr, hx⟩
-    obtain ⟨t, ht, hts, h⟩ := S.exists_total hs m
+    obtain ⟨t, ht, hts, h⟩ := S.coding.exists_total hs m
     exact ⟨t, ht, fun _ h ↦ hsr (hts h), fun k hk ↦ h k (hFm hk), hdown s t x hx ht hts⟩
   choose! s hs hsr hsF hsK using key
   have hfin : {k | k ∈ F}.Finite :=
@@ -57,7 +57,8 @@ private theorem count_values {r : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hF : F 
   refine (Set.encard_le_encard_of_injOn (t := 𝒫 {k | k ∈ F})
     (f := fun x ↦ {k | k ∈ F ∧ Has e (s x) k (zfNat 1)}) (fun x _ k hk ↦ hk.1) ?_).trans ?_
   · intro x hx y hy hxy
-    obtain ⟨c, hc, hcr, hcF, hmin⟩ := S.exists_corner hr hF (S.values_mem (hs x hx) hF) hFm hf
+    obtain ⟨c, hc, hcr, hcF, hmin⟩ := S.coding.exists_corner hr hF
+      (S.coding.values_mem (hs x hx) hF) hFm hf
     obtain ⟨z, hz⟩ := hdec c hc hcr hcF
     have hsx : s x ⊆ c := hmin _ (hs x hx) (hsr x hx) fun k hk ↦
       ⟨hsF x hx k hk, ZFSet.mem_sep.trans (and_iff_right hk)⟩
@@ -155,7 +156,7 @@ private theorem exists_hit {Q : ForcingPoset V}
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨F, hF, m, hFm, -, t, -, ht, hqt, -, hdec⟩ := hfus (r i)
     obtain ⟨hs, -, hsq⟩ := (hle _ _).mp hs
-    obtain ⟨v, hv, hvs, hvF⟩ := S.exists_total hs m
+    obtain ⟨v, hv, hvs, hvF⟩ := S.coding.exists_total hs m
     obtain ⟨x, hx, hxD⟩ := hdecide i (hdec v hv (fun _ h ↦ hqt (hsq (hvs h)))
       fun k hk ↦ hvF k (hFm hk))
     exact ⟨v, (hle _ _).mpr ⟨hv, hs, hvs⟩, x, hxD, hZi.mpr ⟨hi, hx, v, hv,

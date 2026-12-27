@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.CreatureTower.Final
+import TopologyByExample.Forcing.CreatureTower.Model
 import TopologyByExample.Forcing.MeasuredModel.Final
 
 /-!
@@ -41,6 +41,7 @@ theorem codes_borel_tower (sh : Bool) : (largeB false false true).Codes.{u} sh :
   obtain ⟨b, hb, hbf, hbs, hbe⟩ := exists_oddBook_empty hGCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   have hf := isFunction_of_isFunc hbf
+  have hA := isEvenPart_towerSpec (M := M)
   let T := if sh then withTrees hb hk (millerIterSpec M) else millerIterSpec M
   have hT : IsPartner T := by
     cases sh
@@ -48,33 +49,34 @@ theorem codes_borel_tower (sh : Bool) : (largeB false false true).Codes.{u} sh :
     · exact isPartner_trees hb hk
   refine CodeStep.of_small rfl
     (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _)) fun G hG ↦ ?_
-  obtain ⟨hQ, hB, -, -, hb', hs, -⟩ := hT.last_model hb hGCH hbf hbs hG
+  obtain ⟨hQ, hB, -, -, hb', hs, -⟩ := hA.last_model hb hT hGCH hbf hbs hG
   refine ⟨?_, hQ, fits_borel (iff_of_false Bool.false_ne_true hs) hb' hB⟩
   cases sh with
   | false =>
-    have hS := hT.preserves_souslin hb
+    have hS := hA.preserves_souslin hb hT
       (supplies_miller.mono fun N _ h ↦ h ▸ CreatureModel.preservesSouslin_miller N) hG hW hWT
     exact iff_of_false Bool.false_ne_true
       (not_not_intro ⟨W, subset_genericExtension _ hG.one_mem hW, hS⟩)
   | true =>
-    refine iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-      (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf (fun x hx α hα ↦ ?_) hG)
+    refine iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
+      (hA.allPic hb hT) hCH (hA.small_conditions hb hT hCH)
+      (fun β hβ c hc h0 K hK ↦ ?_) hbf (fun x hx α hα ↦ ?_) hG)
     · have he : β ∉ evens (aleph2In M.carrier) := fun he ↦
         ZFSet.notMem_empty _ (hbe β he c hc ▸ h0)
       have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
       have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
       refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
       · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [SplittingAlong.iter, towerIter, oddSpec, T, ite_true, withTrees, mix,
-            ite_eq_right he, ite_eq_right hs, ite_eq_left ht]
+          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
+            ite_eq_right hs, ite_eq_left ht]
           rfl)
       · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [SplittingAlong.iter, towerIter, oddSpec, T, ite_true, withTrees, mix,
-            ite_eq_right he, ite_eq_right hs, ite_eq_left ht]
+          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
+            ite_eq_right hs, ite_eq_left ht]
           rfl)
       · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [SplittingAlong.iter, towerIter, oddSpec, T, ite_true, withTrees, mix,
-            ite_eq_right he, ite_eq_right hs, ite_eq_left ht]
+          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
+            ite_eq_right hs, ite_eq_left ht]
           rfl)
     · obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
       exact ⟨β, hβ, hαβ, h⟩

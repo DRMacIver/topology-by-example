@@ -9,7 +9,6 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
-import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.CanjarQSet.Model
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.CanjarBook
@@ -17,9 +16,6 @@ import TopologyByExample.Forcing.FilledTowers.Keep
 import TopologyByExample.Forcing.FilledTowers.Unbounded
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # An uncountable `Q`-set, a large splitting number and a nontrivial automorphism
@@ -62,55 +58,31 @@ private theorem exists_canjar_automorphism_model (s : Prop) (M₀ : CTM.{u})
       (¬ s → ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
         IsBinarySouslinTreeIn N.carrier T) := by
   obtain ⟨M, d, hS, hTree₀⟩ := exists_cohenStart M₀ hGCH₀
-  have hsub₀ := hS.sub
-  have hd := hS.data
   have hW := hS.index
-  have hI := hS.questions_mem
   have hFc := hS.isCountableIn_questions
-  have h1 := aleph1In_mem (M := M.carrier)
   obtain ⟨j, hj, hJ⟩ := hS.join
-  obtain ⟨A, hA, hAu, hinc, hdown, hmono, T, hT, hTf, hAT⟩ := exists_labelled_family
-    (gchIn_implies_chIn hS.gch) hd hW (fun x hx ↦ by
-      rw [hS.points] at hx
-      exact isFunction_of_isFunc (mem_cantorRealsIn.mp hx).2) hS.escapes hS.isCountableIn_finite
+  obtain ⟨A, hA, hAu, T, hT, hTf, hAT⟩ := exists_input hS
   obtain ⟨D, hDT, ok, hD⟩ := MixedTower.exists_code (gchIn_implies_chIn hS.gch)
     MixedTower.limitStages_mem MixedTower.limitStages_subset
       (fun _ ↦ MixedTower.exists_limitStage_above) fun _ ↦ MixedTower.exists_prev
-  obtain ⟨B, ht, hB, hRet, hBl⟩ := MixedTower.exists_nice_canjar_book hsub₀ hS.gch ok hDT hd hW
-    hS.labels hS.finite hI s hA hinc hdown hmono
-  have hr := hS.ready hI hRet
+  obtain ⟨B, ht, hB, hRet, hBl⟩ :=
+    MixedTower.exists_nice_canjar_book hA hS.gch ok hDT hS.questions_mem s
+  have hr := hS.ready hS.questions_mem hRet
   -- the family stays unbounded at each stage, so that the stages are as desired
-  have hunb := MixedTower.unbounded_extend ok hD ht hd hW hj hJ hr.zero_finite
-    (fun _ ↦ hS.exists_bound) (fun y _ _ hk ↦ hS.sdiff_mem hk y) hFc hA hinc
-    (fun k _ ↦ MixedTower.spined_starts hdown) (fun β hβ hβT K hK ↦ by
-      rcases hB β hβ hβT with h | h
-      · obtain ⟨c, hc, e, he, -, h⟩ := h K hK
-        exact h.elim (fun h ↦ .inl ⟨c, hc, e, he, h.1⟩) fun h ↦ .inr (.inl (hW ▸ h.2))
-      · exact .inr (.inr fun hu ↦ (h K hK hu).keep)) hAu
+  have hunb := MixedTower.unbounded_extend ok hD ht hS.data hW hj hJ hr.zero_finite
+    (fun _ ↦ hS.exists_bound) (fun y _ _ hk ↦ hS.sdiff_mem hk y) hFc hA.mem hA.inc
+    (fun k _ ↦ MixedTower.spined_starts hA.down)
+    (fun β hβ hβT ↦ cases_of_nice_or_compatibleAt hW (hB β hβ hβT)) hAu
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
-  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   obtain ⟨hc, hp⟩ := hr.cardinals hS.gch hG
-  refine ⟨M.extend _ hG, hsub₀.trans hMN, hc, hp, hS.existsQSetIn hr hG,
-    hr.not_meagreCoveringEqAleph1In hG,
-    boundingNumberEqAleph1In hMN h1N
-      ((hunb _ B.index_top G hG).unbounded hS.zero_label hS.zero_finite) hT hTf hAT,
-    not_splitting (Q := {∅})
-      (A := ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega))
-        (fun γ hγ ↦ ?_) hG, MixedTower.nontrivialAutomorphismIn hG hDT ok hD ht,
-    fun hs ↦ hr.not_existsBinarySouslinTreeIn hs hFc hG, fun hs T hT hST ↦ ?_⟩
-  · obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
-    exact ⟨α, hα, hγα, fun K hK ↦ (h K hK (hunb _ (B.index_lt hα) K hK)).stage⟩
-  · refine MixedTower.keeps_souslin ok ht
-      (fun β hβ hβT hg K hK ↦ ?_) B.index_top (hsub₀ hT) (hTree₀ T hT hST) hG
-    rcases hB β hβ hβT with h | h
-    · obtain ⟨c, hc, e, he, -, h⟩ := h K hK
-      obtain ⟨hL, hC⟩ := h.resolve_right fun h ↦ hs h.1
-      have hcf := hL.colour
-      rw [hW] at hcf hC
-      exact isSigmaCentredIn_of_colours (M := M.carrier) _ h1 hc hcf hC
-    · exact (h K hK (hunb _ (B.index_lt hβ) K hK)).stage.isSigmaCentredIn rfl rfl
+  obtain ⟨hb, hs⟩ := bounding_and_not_splitting hS hT hTf hAT hunb hBl hG
+  exact ⟨M.extend _ hG, hS.sub.trans (subset_genericExtension _ hG.one_mem), hc, hp,
+    hS.existsQSetIn hr hG, hr.not_meagreCoveringEqAleph1In hG, hb, hs,
+    MixedTower.nontrivialAutomorphismIn hG hDT ok hD ht,
+    fun hs ↦ hr.not_existsBinarySouslinTreeIn hs hFc hG, fun hs T hT hST ↦
+      MixedTower.keeps_souslin ok ht (fun β hβ hβT _ K hK ↦
+        isSigmaCentredIn_of_nice_or_compatibleAt hW hs (hB β hβ hβT) K hK
+          (hunb _ (B.index_lt hβ) K hK) _ rfl rfl) B.index_top (hS.sub hT) (hTree₀ T hT hST) hG⟩
 
 /-- **Cell 3 with an uncountable `Q`-set.** Some countable transitive model of `𝔠 = ℵ₂` has this
 profile and a nontrivial automorphism of the subsets of `ω` modulo finite sets. The argument says
@@ -123,14 +95,7 @@ theorem exists_nontrivialAutomorphism_qset_largeSplitting (sh : Bool) : ∃ N : 
     exists_canjar_automorphism_model (sh = true) M₀ hGCH
   have hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier :=
     ⟨h1, fun h ↦ by_contra fun h' ↦ h ⟨T, hsub hT, h2 h' T hT hST⟩⟩
-  refine ⟨N, holds_withQSet ?_ hT hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb), hc, ha⟩
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hd := mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov
-  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  constructor <;> simp [withQSet, withTree, *]
+  exact ⟨N, holds_largeSplitting hc hQ hcov hb hs hT, hc, ha⟩
 
 assert_standard_axioms exists_nontrivialAutomorphism_qset_largeSplitting
 

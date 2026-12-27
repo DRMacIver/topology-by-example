@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.PartitionTight.Stage
-import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.ShortIteration.Guess
@@ -18,7 +17,9 @@ import TopologyByExample.Forcing.ShortIteration.Guess
 Under the continuum hypothesis we construct, by recursion on the countable ordinals, a sequence of
 stages. The data for the stage `α` consist of the closed sets given by the earlier stages and of the
 sets of natural numbers whose numbers in a fixed enumeration are less than `α`. The marks on the
-lines form a tower with large gaps.
+lines form a tower with large gaps. For a countable family of infinite sets the marks can be chosen
+such that the difference of any two successive rows of the tower meets each member of the family
+infinitely often.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -59,77 +60,6 @@ structure System (V : Set ZFSet.{u}) [TransitiveModel V] (E ι C B : ZFSet.{u})
     ∃ ξ, ZFSet.pair α (ZFSet.pair (zfNat n) ξ) ∈ E ∧ ∃ T, ZFSet.pair T ξ ∈ ι ∧ zfNat w ∈ T
   tower : ∀ α ∈ aleph1In V, ∀ k : ℕ, ZFSet.pair α (zfNat k) ∈ B ↔ k ∈ marks (U α)
 
-/-- A sequence of sets as in the construction of the tower gives a tower. -/
-private theorem exists_isTower_of_steps {T q φ : ZFSet.{u}} (hT : T ∈ V)
-    (hTf : ZFSet.IsFunc (aleph1In V) (powersetIn V ZFSet.omega) T)
-    (hφs : ∀ g ∈ omegaFunsIn V, ∃ α ∈ aleph1In V, ZFSet.pair α g ∈ φ)
-    (hqi : ∀ {α x w}, ZFSet.pair α (ZFSet.pair x w) ∈ q ↔ α ∈ aleph1In V ∧
-      ZFSet.pair x w ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧
-        ∃ g ∈ omegaFunsIn V, ZFSet.pair α g ∈ φ ∧ ZFSet.pair x w ∈ g)
-    (hstep : ∀ α ∈ aleph1In V,
-      Step (powersetIn V ZFSet.omega) q α (restrict T α) (apply T α)) :
-    ∃ B ∈ V, ∃ A ∈ V, IsTower V (aleph1In V) B A ∧
-      ∀ i ∈ aleph1In V, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ B ↔ k ∈ apply T i := by
-  have hω := omega_mem (M := V)
-  have h1 := aleph1In_mem (M := V)
-  have ho := isOrdinal_aleph1In (M := V)
-  have hP := powersetIn_mem hω
-  have hTV := hT
-  have hTn := isFunction_of_isFunc hTf
-  have hTa {i} (hi : i ∈ aleph1In V) : ZFSet.pair i (apply T i) ∈ T :=
-    pair_apply_mem hTn ((dom_eq_of_isFunc hTf).symm ▸ hi)
-  let B := ZFSet.pairSep (fun i k ↦ ∃ a ∈ powersetIn V ZFSet.omega.{u}, ZFSet.pair i a ∈ T ∧ k ∈ a)
-    (aleph1In V) ZFSet.omega
-  have hB : B ∈ V := pairSep_mem (by zfdef) h1 hω
-  have hBi {i k} (hi : i ∈ aleph1In V) (hk : k ∈ ZFSet.omega) :
-      ZFSet.pair i k ∈ B ↔ k ∈ apply T i := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, he, a, -, ha, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact (apply_eq_of_mem hTn ha).symm ▸ h
-    · exact fun h ↦ ZFSet.mem_pairSep.mpr ⟨_, hi, _, hk, rfl, _, apply_mem_codomain hTf hi,
-        hTa hi, h⟩
-  let A := ZFSet.pairSep (fun i k ↦ ZFSet.pair i k ∈ B ∧ ZFSet.pair (insert i i) k ∉ B)
-    (aleph1In V) ZFSet.omega
-  have hA : A ∈ V := pairSep_mem (by zfdef) h1 hω
-  have hAi {i k} (h : ZFSet.pair i k ∈ A) : i ∈ aleph1In V ∧ k ∈ ZFSet.omega ∧
-      ZFSet.pair i k ∈ B ∧ ZFSet.pair (insert i i) k ∉ B := by
-    obtain ⟨_, h₁, _, h₂, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨h₁, h₂, h⟩
-  have hsucc {i} (hi : i ∈ aleph1In V) : insert i i ∈ aleph1In V := isLimitOrdinal_aleph1In.2.2 i hi
-  have hω' {i} (hi : i ∈ aleph1In V) : apply T i ⊆ ZFSet.omega :=
-    ((mem_powersetIn hω).mp (apply_mem_codomain hTf hi)).2
-  have hprev {i j} (hi : i ∈ aleph1In V) (hj : j ∈ i) := (hstep i hi).2.2 j hj _
-    (apply_mem_codomain hTf (ho.isTransitive _ hi hj))
-    (mem_restrict.mpr ⟨hTa (ho.isTransitive _ hi hj), j, hj, _, rfl⟩)
-  have hdec : ∀ i ∈ aleph1In V, ∀ j ∈ i, Ev fun k ↦ ZFSet.pair i k ∈ B → ZFSet.pair j k ∈ B := by
-    intro i hi j hj
-    obtain ⟨⟨m, hm, h⟩, -⟩ := hprev hi hj
-    exact ⟨m, hm, fun k hk hmk hkB ↦ (hBi (ho.isTransitive _ hi hj) hk).mpr
-      (h k ((hBi hi hk).mp hkB) hmk)⟩
-  refine ⟨B, hB, A, hA, ⟨hdec, fun i hi ↦ ⟨∅, ZFSet.omega_zero, fun k _ _ h ↦ (hAi h).2.2.1⟩,
-    fun i hi j hj ↦ ?_, fun i hi m hm ↦ ?_, fun g hg hgf ↦ ?_⟩,
-    fun i hi k hk ↦ hBi hi hk⟩
-  · have hj1 := ho.isTransitive _ hi hj
-    rcases (ho.mem (hsucc hj1)).mem_trichotomous (ho.mem hi) with h | h | h
-    · obtain ⟨m, hm, h⟩ := hdec i hi _ h
-      exact ⟨m, hm, fun k hk hmk hkA hkB ↦ (hAi hkA).2.2.2 (h k hk hmk hkB)⟩
-    · exact ⟨∅, ZFSet.omega_zero, fun k _ _ hkA ↦ h ▸ (hAi hkA).2.2.2⟩
-    · rcases ZFSet.mem_insert_iff.mp h with rfl | h
-      · exact (ZFSet.mem_irrefl _ hj).elim
-      · exact (ZFSet.mem_asymm hj h).elim
-  · obtain ⟨k, hk, hmk, hkn⟩ := (hprev (hsucc hi) (ZFSet.mem_insert i i)).2 m hm
-    have hkω := hω' hi hk
-    exact ⟨k, hkω, hmk, ZFSet.mem_pairSep.mpr ⟨i, hi, k, hkω, rfl, (hBi hi hkω).mpr hk,
-      fun h ↦ hkn ((hBi (hsucc hi) hkω).mp h)⟩⟩
-  · have hgF : g ∈ omegaFunsIn V := mem_omegaFunsIn.mpr ⟨hg, hgf⟩
-    obtain ⟨i, hi, hig⟩ := hφs g hgF
-    refine ⟨i, hi, ∅, ZFSet.omega_zero, fun x hx _ hxB y hy hyB hxy z hz hxz ↦ ?_⟩
-    exact (hstep i hi).2.1 x ((hBi hi hx).mp hxB) y ((hBi hi hy).mp hyB) hxy z hz
-      (hqi.mpr ⟨hi, ZFSet.pair_mem_prod.mpr ⟨hx, hz⟩, g, hgF, hig, hxz⟩)
-
 /-- The functions used to take codes apart. -/
 @[expose] def part : ℕ → ℕ → ℕ
   | 0, n => n.unpair.1
@@ -169,15 +99,16 @@ theorem primrec_part (i : ℕ) : Nat.Primrec (part i) := by
     ZFSet.pair n (zfNat 0) ∉ φ 3 ∧ ZFSet.pair n m ∈ φ 5
 
 /-- The step of the recursion. -/
-private def Joint (P q W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (Φ : ZFSet.{u} → ZFSet.{u} → Prop)
+private def Joint (K P q W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (Φ : ZFSet.{u} → ZFSet.{u} → Prop)
     (α r v : ZFSet.{u}) : Prop :=
   ∃ y ∈ P, ∃ p ∈ P, v = ZFSet.pair y p ∧ (∃ g ∈ P, CodesAt P W E ι φ α r g ∧ Φ g p) ∧
-    MarksAt φ p y ∧ (∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ y, m ⊆ k) ∧
+    MarksAt φ p y ∧
+    (∀ c ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ y, m ⊆ k ∧ ZFSet.pair c k ∈ K) ∧
     (∀ x ∈ y, ∀ z ∈ y, x ∈ z → ∀ w ∈ ZFSet.omega.{u},
       ZFSet.pair α (ZFSet.pair x w) ∈ q → w ∈ z) ∧
     ∀ β ∈ α, ∀ a ∈ P, ∀ p' ∈ P, ZFSet.pair β (ZFSet.pair a p') ∈ r →
       (∃ m ∈ ZFSet.omega.{u}, ∀ k ∈ y, m ⊆ k → k ∈ a) ∧
-      ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ a, m ⊆ k ∧ k ∉ y
+      ∀ c ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ a, m ⊆ k ∧ k ∉ y ∧ ZFSet.pair c k ∈ K
 
 /-- The first components of the values of a function. -/
 @[expose] def Fst (P α r : ZFSet.{u}) : ZFSet.{u} :=
@@ -194,11 +125,11 @@ theorem mem_fst {P α r β y : ZFSet.{u}} : ZFSet.pair β y ∈ Fst P α r ↔
 
 /-- The first components form a function, and they satisfy the condition for the tower. -/
 private theorem fst_step {φ : ℕ → ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → Prop}
-    {P q W E ι α r : ZFSet.{u}}
+    {K P q W E ι α r : ZFSet.{u}}
     (hrf : ZFSet.IsFunc α (ZFSet.prod P P) r)
-    (h : ∀ β ∈ α, Joint P q W E ι φ Φ β (restrict r β) (apply r β)) :
+    (h : ∀ β ∈ α, Joint K P q W E ι φ Φ β (restrict r β) (apply r β)) :
     ZFSet.IsFunc α P (Fst P α r) ∧
-      ∀ β ∈ α, Step P q β (restrict (Fst P α r) β) (apply (Fst P α r) β) := by
+      ∀ β ∈ α, TowerStep K P q β (restrict (Fst P α r) β) (apply (Fst P α r) β) := by
   have hrn := isFunction_of_isFunc hrf
   have hra {β} (hβ : β ∈ α) : ZFSet.pair β (apply r β) ∈ r :=
     pair_apply_mem hrn ((dom_eq_of_isFunc hrf).symm ▸ hβ)
@@ -262,18 +193,18 @@ theorem marks_mem {U : Set ℕ} (hU : U ∈ reals V) : marks U ∈ reals V := by
   simpa [marks, InRow] using this
 
 /-- The step of the recursion is possible. -/
-private theorem exists_joint {q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
+private theorem exists_joint {K q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
     {Φ : ZFSet.{u} → ZFSet.{u} → Prop} (hφ : ∀ i, Width V (part i) (φ i))
     (hΦ : ∀ G U : Set ℕ, G ∈ reals V → U ∈ reals V → (Φ (natSet G) (natSet U) ↔ IsStage G U))
-    (hq : q ∈ V) (hE : E ∈ V) (hι : ι ∈ V)
+    (hK : K ∈ V) (hKi : InfiniteRows K) (hq : q ∈ V) (hE : E ∈ V) (hι : ι ∈ V)
     (hqf : ∀ x ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ∀ w ∈ ZFSet.omega.{u},
       ZFSet.pair α (ZFSet.pair x w) ∈ q → w = v)
     (hα : α ∈ aleph1In V) (hr : r ∈ V)
     (hrf : ZFSet.IsFunc α (ZFSet.prod (powersetIn V ZFSet.omega) (powersetIn V ZFSet.omega)) r)
-    (hprev : ∀ β ∈ α, Joint (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ β (restrict r β)
+    (hprev : ∀ β ∈ α, Joint K (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ β (restrict r β)
       (apply r β)) :
     ∃ v ∈ ZFSet.prod (powersetIn V ZFSet.omega) (powersetIn V ZFSet.omega),
-      Joint (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ α r v := by
+      Joint K (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ α r v := by
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
   have ho := isOrdinal_aleph1In (M := V)
@@ -282,14 +213,30 @@ private theorem exists_joint {q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
   have hreal {S : Set ℕ} (hS : S ∈ reals V) : natSet.{u} S ∈ powersetIn V ZFSet.omega :=
     (mem_powersetIn hω).mpr ⟨hS, natSet_subset S⟩
   obtain ⟨hf, hs⟩ := fst_step hrf hprev
-  obtain ⟨y, hy, hy₁, hy₂, hy₃⟩ := exists_step hq hqf (ho.mem hα) hαV
+  obtain ⟨y, hy, hy₁, hy₂, hy₃⟩ := exists_towerStep hK hKi hq hqf (ho.mem hα) hαV
     (isCountableIn_of_mem_aleph1In hα) (pairSep_mem (by zfdef) hαV hP) hf hs
   obtain ⟨hyV, hyω⟩ := (mem_powersetIn hω).mp hy
   obtain ⟨Y, rfl⟩ := exists_natSet hyω
-  have hY (m : ℕ) : ∃ k ∈ Y, m ≤ k := by
-    obtain ⟨k, hk, hmk⟩ := hy₁ _ (zfNat_mem_omega m)
+  -- At the step `j` the mark is taken from the row of `K` given by the first component of `j`.
+  obtain ⟨Z, hZ, hZi⟩ : ∃ Z ∈ reals V, ∀ j k : ℕ, Nat.pair j k ∈ Z ↔
+      k ∈ Y ∧ ZFSet.pair (zfNat j.unpair.1) (zfNat k) ∈ K := by
+    obtain ⟨ψ₀, hψ₀⟩ := CreatureQSet.exists_width_of_primrec (V := V)
+      (f := fun n ↦ n.unpair.1.unpair.1) (Primrec.nat_iff.mp
+        ((Primrec.fst.comp .unpair).comp (Primrec.fst.comp .unpair)))
+    obtain ⟨ψ₁, hψ₁⟩ := CreatureQSet.exists_width_of_primrec (V := V)
+      (f := fun n ↦ n.unpair.2) (Primrec.nat_iff.mp (Primrec.snd.comp .unpair))
+    have h₀ := hψ₀.mem
+    have h₁ := hψ₁.mem
+    refine ⟨{n | _}, mem_reals (P := fun n ↦ ∃ c ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
+      ZFSet.pair n c ∈ ψ₀ ∧ ZFSet.pair n k ∈ ψ₁ ∧ k ∈ natSet Y ∧ ZFSet.pair c k ∈ K) (by zfdef)
+      fun n ↦ Iff.rfl, fun j k ↦ ?_⟩
+    simp only [Set.mem_ofPred_eq, exists_mem_omega, CreatureQSet.Width.pair_iff hψ₀,
+      CreatureQSet.Width.pair_iff hψ₁, zfNat_mem_natSet]
+    simp
+  have hY (j m : ℕ) : ∃ k ∈ {k | Nat.pair j k ∈ Z}, m ≤ k := by
+    obtain ⟨k, hk, hmk, hkK⟩ := hy₁ _ (zfNat_mem_omega j.unpair.1) _ (zfNat_mem_omega m)
     obtain ⟨-, k, hkY, rfl⟩ := ZFSet.mem_sep.mp hk
-    exact ⟨k, hkY, zfNat_subset_iff.mp hmk⟩
+    exact ⟨k, (hZi j k).mpr ⟨hkY, hkK⟩, zfNat_subset_iff.mp hmk⟩
   have hφm (i) := (hφ i).mem
   have h0 := hφm 0; have h1' := hφm 1; have h2 := hφm 2; have h3 := hφm 3; have h4 := hφm 4
   obtain ⟨G, hG, hGc⟩ : ∃ G ∈ reals V, CodesAt (powersetIn V ZFSet.omega) (aleph1In V) E ι φ α r
@@ -309,21 +256,34 @@ private theorem exists_joint {q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
         zfdef) fun n ↦ Iff.rfl, fun n hn ↦ ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact zfNat_mem_natSet
-  obtain ⟨U, hU, hGU, hUY⟩ := exists_isStage hG hyV hY
+  obtain ⟨U, hU, hGU, hUY⟩ := exists_isStage hG hZ hY
   have hMY : natSet.{u} (marks U) ⊆ natSet Y := fun z hz ↦ by
     obtain ⟨-, m, ⟨j, v, hv, rfl⟩, rfl⟩ := ZFSet.mem_sep.mp hz
-    exact zfNat_mem_natSet.mpr (hUY j v hv)
+    exact zfNat_mem_natSet.mpr ((hZi _ _).mp (hUY j v hv)).1
+  have hdense {c} (hc : c ∈ ZFSet.omega.{u}) (m : ℕ) :
+      ∃ k ∈ marks U, m ≤ k ∧ ZFSet.pair c (zfNat k) ∈ K := by
+    obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
+    obtain ⟨num, bd, hU, h0, hs⟩ := hGU.exists_line
+    have hmono : StrictMono num := strictMono_nat_of_lt_succ fun j ↦ by
+      refine lt_trans ?_ (hs j).lt_mark
+      cases j with
+      | zero => exact h0.choose_spec.lt_bound
+      | succ j => exact (hs j).lt_bound
+    have hrow := (hU (Nat.pair c m) _).mpr rfl
+    have hK := ((hZi _ _).mp (hUY _ _ hrow)).2
+    simp only [Nat.unpair_pair] at hK
+    exact ⟨_, ⟨_, _, hrow, by simp⟩, (Nat.right_le_pair c m).trans hmono.le_apply, hK⟩
   refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hreal (marks_mem hU), hreal hU⟩, _, hreal (marks_mem hU), _,
     hreal hU, rfl, ⟨_, hreal hG, hGc, (hΦ G U hG hU).mpr hGU⟩,
-    (marksAt_iff hφ).mpr fun m ↦ zfNat_mem_natSet, fun m hm ↦ ?_,
+    (marksAt_iff hφ).mpr fun m ↦ zfNat_mem_natSet, fun c hc m hm ↦ ?_,
     fun x hx w hw ↦ hy₂ x (hMY hx) w (hMY hw), fun β hβ a ha p' hp' h ↦ ?_⟩
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨k, hk, hmk⟩ := hGU.exists_mark m
-    exact ⟨_, zfNat_mem_natSet.mpr hk, zfNat_subset_iff.mpr hmk⟩
+    obtain ⟨k, hk, hmk, hkK⟩ := hdense hc m
+    exact ⟨_, zfNat_mem_natSet.mpr hk, zfNat_subset_iff.mpr hmk, hkK⟩
   · obtain ⟨⟨m, hm, h₁⟩, h₂⟩ := hy₃ β hβ a ha (mem_fst.mpr ⟨hβ, ha, p', hp', h⟩)
-    refine ⟨⟨m, hm, fun k hk ↦ h₁ k (hMY hk)⟩, fun m hm ↦ ?_⟩
-    obtain ⟨k, hk, hmk, hky⟩ := h₂ m hm
-    exact ⟨k, hk, hmk, fun h ↦ hky (hMY h)⟩
+    refine ⟨⟨m, hm, fun k hk ↦ h₁ k (hMY hk)⟩, fun c hc m hm ↦ ?_⟩
+    obtain ⟨k, hk, hmk, hky, hkK⟩ := h₂ c hc m hm
+    exact ⟨k, hk, hmk, fun h ↦ hky (hMY h), hkK⟩
 
 omit [TransitiveModel V] in
 /-- The rows of the data in terms of natural numbers. -/
@@ -389,32 +349,19 @@ theorem exists_enumeration : ∃ E ∈ V,
     exact (apply_eq_of_mem hn ((hE hα h0).mp h)).symm.trans
       (apply_eq_of_mem hn ((hE hα h0).mp h'))
 
-/-- **Under the continuum hypothesis there is a system whose marks form a tower.** -/
-theorem exists_system (hCH : CHIn V) :
-    ∃ E ι C B A e G U, System V E ι C B G U ∧ Setting V B A e ∅ := by
+/-- Under the continuum hypothesis there is a system whose marks form a tower such that the
+differences meet each row of `K` infinitely often. -/
+theorem exists_denseSystem (hCH : CHIn V) {K : ZFSet.{u}} (hK : K ∈ V) (hKi : InfiniteRows K) :
+    ∃ E ι C B A e G U, System V E ι C B G U ∧ Setting V B A e ∅ ∧
+      ∀ i ∈ aleph1In V, ∀ c ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
+        ∃ k ∈ ZFSet.omega.{u}, m ⊆ k ∧ ZFSet.pair i k ∈ A ∧ ZFSet.pair c k ∈ K := by
   have hω := omega_mem (M := V)
   have hP := powersetIn_mem hω
   have h1 := aleph1In_mem (M := V)
   have ho := isOrdinal_aleph1In (M := V)
-  have hF := omegaFunsIn_mem (M := V)
   have hωω₁ := prod_mem hω h1
   have hPX := powersetIn_mem hωω₁
-  have hid : ZFSet.prod ZFSet.omega.{u} {∅} ∈ omegaFunsIn V := by
-    refine mem_omegaFunsIn.mpr ⟨prod_mem hω (singleton_mem (empty_mem V)), fun z hz ↦ ?_,
-      fun a ha ↦ ⟨∅, ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mpr rfl⟩,
-        fun b hb ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hb).2⟩⟩
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hb ▸ ZFSet.omega_zero⟩
-  obtain ⟨χ, hχ, hχf, hχs⟩ := hasSurjectionIn_of_hasInjectionIn hF h1 hid
-    (hasInjectionIn_trans hF hP h1 (rnd_hasInjectionIn_omegaFunsIn_powerset (M := V)) hCH)
-  let q := ZFSet.pairSep (fun α z ↦ ∃ g ∈ omegaFunsIn V, ZFSet.pair α g ∈ χ ∧ z ∈ g)
-    (aleph1In V) (ZFSet.prod ZFSet.omega ZFSet.omega)
-  have hq : q ∈ V := pairSep_mem (by zfdef) h1 (prod_mem hω hω)
-  have hqi {α x w} : ZFSet.pair α (ZFSet.pair x w) ∈ q ↔ α ∈ aleph1In V ∧
-      ZFSet.pair x w ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧
-        ∃ g ∈ omegaFunsIn V, ZFSet.pair α g ∈ χ ∧ ZFSet.pair x w ∈ g :=
-    pair_mem_pairSep_prod.trans (by rw [ZFSet.pair_mem_prod, and_assoc])
-  have hχn := isFunction_of_isFunc hχf
+  obtain ⟨q, hq, hqf, hqs⟩ := exists_function_sequence hCH
   obtain ⟨ι, hι, hιi⟩ := hCH
   obtain ⟨E, hE, hEe, hEu⟩ := exists_enumeration (V := V)
   choose φ hφ using fun i ↦ CreatureQSet.exists_width_of_primrec (V := V) (primrec_part i)
@@ -428,22 +375,17 @@ theorem exists_system (hCH : CHIn V) :
     (mem_powersetIn hω).mpr ⟨empty_mem V, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   obtain ⟨R, hR, hstep⟩ := exists_ord_seq_of_step h1 ho (prod_mem hP hP)
     (ZFSet.pair_mem_prod.mpr ⟨h0P, h0P⟩)
-    (Step := Joint (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ)
+    (Step := Joint K (powersetIn V ZFSet.omega) q (aleph1In V) E ι φ Φ)
     (by unfold Joint CodesAt MarksAt; zfdef [hΦd])
-    fun α hα r hr hrf hprev ↦ exists_joint hφ hΦ hq hE hι (fun x hx ↦ by
-      have hg := (mem_omegaFunsIn.mp (apply_mem_codomain hχf hα)).2
-      refine ⟨_, apply_mem_codomain hg hx, fun w _ hw ↦ ?_⟩
-      obtain ⟨-, -, g, -, hαg, hxw⟩ := hqi.mp hw
-      rw [apply_eq_of_mem hχn hαg]
-      rw [apply_eq_of_mem hχn hαg] at hg
-      exact (apply_eq_of_mem (isFunction_of_isFunc hg) hxw).symm) hα hr hrf hprev
+    fun α hα r hr hrf hprev ↦ exists_joint hφ hΦ hK hKi hq hE hι
+      (hqf α hα) hα hr hrf hprev
   obtain ⟨hRV, hRf⟩ := (mem_funsIn h1 (prod_mem hP hP)).mp hR
   have hRn := isFunction_of_isFunc hRf
   obtain ⟨hTf, hT⟩ := fst_step hRf hstep
   have hRa {α} (hα : α ∈ aleph1In V) : ZFSet.pair α (apply R α) ∈ R :=
     pair_apply_mem hRn ((dom_eq_of_isFunc hRf).symm ▸ hα)
-  obtain ⟨B, hB, A, hA, htower, hBT⟩ := exists_isTower_of_steps
-    (pairSep_mem (by zfdef) h1 hP) hTf hχs hqi hT
+  obtain ⟨B, hB, A, hA, htower, hdense, hBT⟩ := exists_isTower_of_steps
+    (pairSep_mem (by zfdef) h1 hP) hTf hqs hT
   have key : ∀ α ∈ aleph1In V, ∃ G U : Set ℕ, G ∈ reals V ∧ U ∈ reals V ∧ IsStage G U ∧
       CodesAt (powersetIn V ZFSet.omega) (aleph1In V) E ι φ α (restrict R α) (natSet G) ∧
       ∃ y ∈ powersetIn V ZFSet.omega, apply R α = ZFSet.pair y (natSet U) ∧
@@ -470,7 +412,7 @@ theorem exists_system (hCH : CHIn V) :
   obtain ⟨e, he, he'⟩ := exists_isCode (V := V)
   refine ⟨E, ι, C, B, A, e, G, U, ⟨hE, hι, hC, fun z hz ↦ ?_, hEe, hEu, hιi,
     fun α hα ↦ ⟨hG α hα, hU α hα, hGU α hα⟩, fun α hα i s ↦ ?_, fun α hα j s ↦ ?_,
-    fun α hα n w ↦ ?_, fun α hα k ↦ ?_⟩, ⟨hB, hA, he, empty_mem V, he', htower⟩⟩
+    fun α hα n w ↦ ?_, fun α hα k ↦ ?_⟩, ⟨hB, hA, he, empty_mem V, he', htower⟩, hdense⟩
   · obtain ⟨b, hb, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hb, hs⟩
   · refine pair_mem_pairSep_prod.trans ⟨?_, fun h ↦ ?_⟩
@@ -505,5 +447,12 @@ theorem exists_system (hCH : CHIn V) :
     change zfNat k ∈ apply (Fst (powersetIn V ZFSet.omega) (aleph1In V) R) α ↔ _
     rw [apply_eq_of_mem (isFunction_of_isFunc hTf)
       (mem_fst.mpr ⟨hα, hy α hα, _, hUP hα, hRy α hα ▸ hRa hα⟩)]
+
+/-- **Under the continuum hypothesis there is a system whose marks form a tower.** -/
+theorem exists_system (hCH : CHIn V) :
+    ∃ E ι C B A e G U, System V E ι C B G U ∧ Setting V B A e ∅ :=
+  let ⟨E, ι, C, B, A, e, G, U, h, hs, _⟩ := exists_denseSystem hCH (prod_mem omega_mem omega_mem)
+    infiniteRows_prod
+  ⟨E, ι, C, B, A, e, G, U, h, hs⟩
 
 end TopologyByExample.Forcing.PartitionTight

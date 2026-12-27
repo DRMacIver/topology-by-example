@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FreePoints.Iterand
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SilverModels.CodingQSets
 
 /-!

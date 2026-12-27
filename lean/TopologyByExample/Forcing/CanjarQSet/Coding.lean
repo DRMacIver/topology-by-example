@@ -119,8 +119,9 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
       exact hm'
 
 /-- In a model of the continuum hypothesis, a family which is unbounded with labels in a smaller
-model admits a stage. -/
-theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
+model stays so for some ultrafilter, and the order of pairs of a stem and a member of this
+ultrafilter is a stage. -/
+theorem exists_labelled_order {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
     (hN : N₀ ⊆ N) (hch : CHIn N) {B : ZFSet.{u}} (hB : B ∈ N)
     (hinc : Increasing (aleph1In N) B)
     (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
@@ -129,9 +130,11 @@ theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [Tr
       ZFSet.pair ξ (ZFSet.pair k v) ∈ B)
     (hu : LabelledUnbounded N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
       (b3FinSubsetsIn N₀ ZFSet.omega)) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
-      (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
-        (b3FinSubsetsIn N₀ ZFSet.omega) R := by
+    ∃ U e R, Preserving N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
+        (b3FinSubsetsIn N₀ ZFSet.omega) (b3FinSubsetsIn N₀ ZFSet.omega) U ∧
+      Order N (b3FinSubsetsIn N₀ ZFSet.omega) U e R ∧ LabelledStage N (aleph1In N)
+        (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
+          (b3FinSubsetsIn N₀ ZFSet.omega) R := by
   have hω₀ : ZFSet.omega.{u} ∈ N₀ := omega_mem
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
@@ -179,6 +182,24 @@ theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [Tr
       (hasInjectionIn_of_subset hZ fun x hx ↦ by
         obtain ⟨hx, hxω⟩ := (mem_powersetIn hω₀).mp hx
         exact (mem_powersetIn hω).mpr ⟨hN hx, hxω⟩)))
-  exact hU.exists_stage hch hinc hB hZ hF hF hFc hfin
+  obtain ⟨e, R, h⟩ := hU.exists_order hch hF hFc (empty_mem_finSubsetsIn hω₀)
+  exact ⟨U, e, R, hU, h, h.labelledStage hU hinc hB hZ hF hF hFc hfin⟩
+
+/-- In a model of the continuum hypothesis, a family which is unbounded with labels in a smaller
+model admits a stage. -/
+theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
+    (hN : N₀ ⊆ N) (hch : CHIn N) {B : ZFSet.{u}} (hB : B ∈ N)
+    (hinc : Increasing (aleph1In N) B)
+    (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ZFSet.pair ξ (ZFSet.pair n w) ∈ B)
+    (hmono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ZFSet.pair ξ (ZFSet.pair k v) ∈ B)
+    (hu : LabelledUnbounded N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
+      (b3FinSubsetsIn N₀ ZFSet.omega)) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
+      (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
+        (b3FinSubsetsIn N₀ ZFSet.omega) R := by
+  obtain ⟨_, _, R, -, h, hR⟩ := exists_labelled_order hN hch hB hinc hdown hmono hu
+  exact ⟨R, h.rel, h.sub, hR⟩
 
 end TopologyByExample.Forcing.CanjarQSet

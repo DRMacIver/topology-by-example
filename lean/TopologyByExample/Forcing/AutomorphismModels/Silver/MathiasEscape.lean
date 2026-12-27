@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Mathias.Basic
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.HitSystems.MathiasFusion
 import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.TreePoset.Model

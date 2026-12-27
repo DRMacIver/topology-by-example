@@ -6,19 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.CanjarQSet.Coding
-import TopologyByExample.Forcing.RandomTreeIteration.Book
-import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # An iteration that keeps a family unbounded with labels
 
-The iteration uses posets with linked colourings, posets without new reals, and the posets obtained
-from ultrafilters. An increasing family that is unbounded with labels stays so. For the first two
-classes and at limits this is known in an equivalent form. For the last class it follows from the
-corresponding property of a single stage.
+An increasing family of functions which is unbounded with labels stays so in a finite support
+iteration if it stays so at successor stages. At limits this is known in an equivalent form, where
+the rows of a relation catch a family of sets. The successor step holds for posets with linked
+colourings, for posets without new reals, and for posets which keep the family unbounded with
+labels, such as those obtained from ultrafilters.
+
+* `labelledUnbounded_of_succ`: the reduction to successor stages.
+* `unbounded_extend`: the result for the three classes of posets.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -124,6 +124,128 @@ theorem unbounded_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hA : A ∈
   · obtain ⟨v, -, -, hvW, hvq, hvp⟩ := hcommon hqG hqd hpG hpd
     exact (h2 ⟨_, hvW, hvq, hvp⟩).elim
 
+/-- If a family is unbounded with labels at a stage of the iteration, then its rows catch the
+labels. -/
+theorem LabelledUnbounded.catches_extend (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (h0 : ∅ ∈ F)
+    (hA : A ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) A) {α : ZFSet.{u}}
+    {hα : B.Index α} {hG : IsGeneric (B.poset hα) G}
+    (h : LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F)
+    {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega) :
+    CatchesLabelled (aleph1In M.carrier) Z F A (starts M.carrier k) (M.extend _ hG).carrier := by
+  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  exact h.catches hinc (hMG aleph1In_mem) (hMG hZ) (hMG hF) h0 (hMG hA) hk
+
+/-- A family whose rows catch the labels at a stage of the iteration is unbounded with labels
+there. -/
+theorem LabelledUnbounded.of_catches_extend (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
+    (hA : A ∈ M.carrier) {α : ZFSet.{u}} (hα : B.Index α) (hG : IsGeneric (B.poset hα) G)
+    (h : ∀ k ∈ ZFSet.omega.{u}, CatchesLabelled (aleph1In M.carrier) Z F A
+      (starts M.carrier k) (M.extend _ hG).carrier) :
+    LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F := by
+  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG
+  rw [← h1] at h ⊢
+  exact .of_catches (hMG hZ) (hMG hF) (hMG hA) h
+
+/-- A family stays unbounded with labels between two stages if no relation from pairs of natural
+numbers to neighbourhoods is added. -/
+theorem LabelledUnbounded.of_no_new_extend (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (h0 : ∅ ∈ F)
+    (hA : A ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) A) {α : ZFSet.{u}}
+    (hα : B.Index α) (hG : IsGeneric (B.poset hα) G) (hβ : β ∈ α)
+    {hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β)}
+    (h : LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A Z F)
+    (hn : ∀ C ∈ (M.extend _ hG).carrier,
+      C ⊆ ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F → C ∈ (M.extend _ hK).carrier) :
+    LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F := by
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  exact .of_catches_extend hZ hF hA hα hG fun k hk ↦
+    (h.catches_extend hZ hF h0 hA hinc hk).of_no_new
+      (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ) (B.subset_of_mem hα hβ) hK hG
+        rfl) (hMK aleph1In_mem) (hMK hZ) (hMK hF) (hMK (prod_mem omega_mem omega_mem)) (hMK hA)
+        (hMK (starts_mem hk)) (fun _ he ↦ subset_of_mem_starts he) hn
+
+/-- An increasing family which is unbounded with labels in the ground model is so at all stages of
+an iteration, if it stays so at the successors of good stages. -/
+theorem labelledUnbounded_of_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (h0 : ∅ ∈ F)
+    (hFc : IsCountableIn M.carrier (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F))
+    (hA : A ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) A)
+    (hB : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β →
+      (∀ γ, ∀ hγ : B.Index γ, γ ⊆ β → ∀ K, ∀ hK : IsGeneric (B.poset hγ) K,
+        LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A Z F) →
+      ∀ G, ∀ hG : IsGeneric (B.poset (B.index_succ hβ)) G,
+        LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F)
+    (h : LabelledUnbounded M.carrier (aleph1In M.carrier) A Z F) (α : ZFSet.{u}) :
+    ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
+      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F := by
+  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
+  have hW1 := aleph1In_mem (M := M.carrier)
+  have hI := prod_mem hω hω
+  have hIF := prod_mem hI hF
+  induction α using ZFSet.inductionOn with | _ α ih
+  intro hα G hG
+  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hEI {k : ZFSet.{u}} : ∀ e ∈ starts M.carrier k, e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega :=
+    fun e he ↦ subset_of_mem_starts he
+  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0', hlim⟩
+  · exact .of_catches_extend hZ hF hA hα hG fun k hk ↦
+      (h.catches hinc hW1 hZ hF h0 hA hk).of_no_new hMG hW1 hZ hF hI hA (starts_mem hk) hEI
+        fun C hC hCI ↦ Book.no_new_zero hG hIF hC hCI
+  · have hm := ZFSet.mem_insert β β
+    by_cases hgood : B.Good β
+    · refine hB β hβ hgood (fun γ hγ hγβ ↦ ih γ ?_ hγ) G hG
+      rcases (B.index_ordinal hγ).mem_trichotomous (B.index_ordinal (B.index_lt hβ)) with h | h | h
+      exacts [ZFSet.mem_insert_of_mem _ h, h ▸ hm, (ZFSet.mem_irrefl _ (hγβ h)).elim]
+    · have hK := Book.res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+      exact (ih β hm (B.index_lt hβ) _ hK).of_no_new_extend hZ hF h0 hA hinc hα hG hm
+        fun C hC hCI ↦ Book.no_new_bad hβ hgood hG hK hIF hC hCI
+  · refine .of_catches_extend hZ hF hA hα hG fun k hk ↦ ?_
+    by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
+    · intro Y hY hYs hu
+      obtain ⟨β, hβ, hK, hC⟩ := Book.no_new_limit hα h0' hlim omega_mem (fun _ h ↦ h) hno hG hIF
+        hFc (code_mem (hMG hW1) (hMG hZ) (hMG hF) (hMG hI) (hMG hA) hY) fun z hz ↦ by
+          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
+      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+      exact ((ih β hβ _ _ hK).catches_extend hZ hF h0 hA hinc hk).of_code (hMK hW1) (hMK hZ)
+        (hMK hF) (hMK hI) (hMK hA) (hMK (starts_mem hk)) hEI hC hYs hu
+    · push Not at hno
+      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
+      exact Book.catchesLabelled_limit hZ hα h0' hlim hK hKc hKα hcof hG
+        fun β hβ hK ↦ (ih β hβ _ _ hK).catches_extend hZ hF h0 hA hinc hk
+
+/-- A successor stage whose preorder has a linked colouring, adds no new reals or keeps the family
+unbounded with labels. -/
+theorem unbounded_succ_of_cases {d : EscapeData.{u}} (hd : d.In M.carrier)
+    (hW : d.W = aleph1In M.carrier) {j : ZFSet.{u}} (hj : j ∈ M.carrier) (hJ : IsJoin d j)
+    (h0 : ∅ ∈ d.F) (hA : A ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) A)
+    (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β) (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
+    (h : LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F)
+    (hB : (∃ c ∈ (M.extend _ hK).carrier, ∃ e ∈ (M.extend _ hK).carrier,
+          Linked d (B.rel hβ (B.res G β)) c e) ∨
+        Settles (M.extend _ hK).carrier (aleph1In M.carrier)
+          (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) (B.rel hβ (B.res G β)) ∨
+        (LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F →
+          Keep (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F (B.rel hβ (B.res G β)))) :
+    LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F := by
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  rcases hB with ⟨c, hc, e, he, hL⟩ | hS | hS
+  · have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
+      ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
+    have hR : B.rel hβ (B.res G β) ∈ (M.extend _ hK).carrier :=
+      fsEvalRel_mem_ext hMK (Book.name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
+    obtain ⟨hrefl, -, -⟩ :=
+      (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ) (Book.name_mem hβ)).mp hgood.1 _ hK
+    refine .of_catches_extend hd.Z hd.F hA _ hG fun k hk ↦ Book.catchesLabelled_succ hd.Z hd.F hβ
+      hgood hG hK (hMK hA) (hMK (starts_mem hk)) fun T hT hTd η hη ↦ ?_
+    have := hL.exists_covers_or_bounds (hd.mono hMK) (hW.trans h1.symm) (hMK hj) hJ hR hT hc he
+      (hW.symm ▸ hrefl) hTd (hW.symm ▸ h.catches_extend hd.Z hd.F h0 hA hinc hk) (hW.symm ▸ hη)
+    rwa [hW] at this
+  · exact h.of_no_new_extend hd.Z hd.F h0 hA hinc _ hG (ZFSet.mem_insert β β) fun C hC hCI ↦
+      Book.no_new_settles hβ hgood hG hK (prod_mem (prod_mem omega_mem omega_mem) hd.F) hS hC hCI
+  · exact unbounded_succ hd.Z hd.F hA hβ hgood hG hK (hS h)
+
 /-- An iteration of posets with linked colourings, posets without new reals and posets that keep the
 family unbounded with labels keeps the family unbounded with labels. -/
 theorem unbounded_extend {d : EscapeData.{u}} (hd : d.In M.carrier)
@@ -141,138 +263,11 @@ theorem unbounded_extend {d : EscapeData.{u}} (hd : d.In M.carrier)
           Keep (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F (B.rel hβ K)))
     (h : LabelledUnbounded M.carrier (aleph1In M.carrier) A d.Z d.F) (α : ZFSet.{u}) :
     ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
-      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F := by
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hW1 := aleph1In_mem (M := M.carrier)
-  have hI := prod_mem hω hω
-  have hIF := prod_mem hI hd.F
-  -- the two forms of the property are equivalent
-  have hto {α : ZFSet.{u}} (hα : B.Index α) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset hα) G)
-      (h : LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F)
-      {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega) : CatchesLabelled (aleph1In M.carrier) d.Z d.F A
-        (starts M.carrier k) (M.extend _ hG).carrier := by
-    have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-    exact h.catches hinc (hMG hW1) (hMG hd.Z) (hMG hd.F) h0 (hMG hA) hk
-  have hfrom {α : ZFSet.{u}} (hα : B.Index α) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset hα) G)
-      (h : ∀ k ∈ ZFSet.omega.{u}, CatchesLabelled (aleph1In M.carrier) d.Z d.F A
-        (starts M.carrier k) (M.extend _ hG).carrier) :
-      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F := by
-    have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-    have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-      ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG
-    rw [← h1] at h ⊢
-    exact .of_catches (hMG hd.Z) (hMG hd.F) (hMG hA) h
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hα G hG
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hEI {k : ZFSet.{u}} : ∀ e ∈ starts M.carrier k, e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega :=
-    fun e he ↦ subset_of_mem_starts he
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier,
-        C ⊆ ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F → C ∈ (M.extend _ hK).carrier) :
-      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact hfrom hα hG fun k hk ↦ (hto _ hK (ih β hβ _ _ hK) hk).of_no_new
-      (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ) (B.subset_of_mem hα hβ) hK hG
-        rfl) (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI) (hMK hA) (hMK (starts_mem hk)) hEI hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact hfrom hα hG fun k hk ↦ (h.catches hinc hW1 hd.Z hd.F h0 hA hk).of_no_new hMG hW1 hd.Z hd.F
-      hI hA (starts_mem hk) hEI fun C hC hCI ↦ Book.no_new_zero hG hIF hC hCI
-  · have hK := Book.res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-        ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
-      have hR : B.rel hβ (B.res G β) ∈ (M.extend _ hK).carrier :=
-        fsEvalRel_mem_ext hMK (Book.name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
-      obtain ⟨hrefl, -, htr⟩ :=
-        (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ) (Book.name_mem hβ)).mp hgood.1 _ hK
-      have hβc := ih β hm (B.index_lt hβ) _ hK
-      rcases hB β hβ _ hK with ⟨c, hc, e, he, hL⟩ | hS | hS
-      · refine hfrom hα hG fun k hk ↦ Book.catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hA)
-          (hMK (starts_mem hk)) fun T hT hTd η hη ↦ ?_
-        have := hL.exists_covers_or_bounds (hd.mono hMK) (hW.trans h1.symm) (hMK hj) hJ hR hT hc he
-          (hW.symm ▸ hrefl) hTd (hW.symm ▸ hto (B.index_lt hβ) hK hβc hk) (hW.symm ▸ hη)
-        rwa [hW] at this
-      · exact hnn β hm hK fun C hC hCI ↦ Book.no_new_settles hβ hgood hG hK hIF hS hC hCI
-      · exact unbounded_succ hd.Z hd.F hA hβ hgood hG hK (hS hβc)
-    · exact hnn β hm hK fun C hC hCI ↦ Book.no_new_bad hβ hgood hG hK hIF hC hCI
-  · refine hfrom hα hG fun k hk ↦ ?_
-    by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYs hu
-      obtain ⟨β, hβ, hK, hC⟩ := Book.no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hIF hFc
-        (code_mem (hMG hW1) (hMG hd.Z) (hMG hd.F) (hMG hI) (hMG hA) hY) fun z hz ↦ by
-          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      exact (hto _ hK (ih β hβ _ _ hK) hk).of_code (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI)
-        (hMK hA) (hMK (starts_mem hk)) hEI hC hYs hu
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact Book.catchesLabelled_limit hd.Z hα h0 hlim hK hKc hKα hcof hG
-        fun β hβ hK ↦ hto _ hK (ih β hβ _ _ hK) hk
-
-/-- There is an iteration whose stages are nice, or are labelled stages if the family is unbounded
-with labels. The second case occurs at arbitrarily late stages. -/
-theorem exists_iteration {M₀ : CTM.{u}} (hM : M₀.carrier ⊆ M.carrier) (hGCH : GCHIn M.carrier)
-    {d : EscapeData.{u}} (hd : d.In M.carrier) (hdW : d.W = aleph1In M.carrier)
-    (hdZ : d.Z = powersetIn M₀.carrier ZFSet.omega)
-    (hdF : d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega)
-    {I : ZFSet.{u}} (hI : I ∈ M.carrier) (s : Prop) (hA : A ∈ M.carrier)
-    (hinc : Increasing (aleph1In M.carrier) A)
-    (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-      ZFSet.pair ξ (ZFSet.pair n w) ∈ A)
-    (hmono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-      ZFSet.pair ξ (ZFSet.pair k v) ∈ A) :
-    ∃ B : Book M, B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
-      (∀ β, ∀ hβ : β ∈ aleph2In M.carrier,
-        (∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
-            (B.rel hβ K)) ∨
-        ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F →
-            LabelledStage (M.extend _ hK).carrier (aleph1In M.carrier)
-              (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) A d.Z d.F
-                (B.rel hβ K)) ∧
-      ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
-        ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-          LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F →
-            LabelledStage (M.extend _ hK).carrier (aleph1In M.carrier)
-              (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) A d.Z d.F
-                (B.rel hα K) := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hW := aleph1In_mem (M := M.carrier)
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hA' := prod_mem hW (prod_mem hω hω)
-  obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  have hiff {B : Book M} {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-      (hK : IsGeneric (B.poset (B.index_lt hα)) K) (R : ZFSet.{u}) :=
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    hspec (M.extend _ hK).carrier R (aleph1In M.carrier) _ A d.Z d.F (hMK hA') (hMK hA) (hMK hd.Z)
-      (hMK hd.F)
-  obtain ⟨B, hB, hBr, hBl⟩ := Book.exists_nice_or (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH s (by
-      simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem hW, hI, omega_mem, empty_mem _,
-        prod_mem hd.W hI⟩) hdW hΦ
-    (p := params (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) A d.Z d.F)
-    (pair_mem hω (pair_mem (singleton_mem (empty_mem _)) (pair_mem hA' (pair_mem hA
-      (pair_mem hd.Z hd.F))))) fun B α hα K hK ↦ by
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-        ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK
-      by_cases hu : LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F
-      · obtain ⟨R, hR, hRs, h⟩ := exists_labelledStage (hM.trans hMK) (B.chIn_stage hCH hα hK)
-          (hMK hA) (h1.symm ▸ hinc) hdown hmono (by rw [h1, ← hdZ, ← hdF]; exact hu)
-        rw [h1] at hRs h
-        rw [← hdZ, ← hdF] at h
-        exact ⟨R, hR, hRs, (hiff hα hK R).mpr fun _ ↦ h⟩
-      · exact ⟨∅, empty_mem _, ZFSet.empty_subset _, (hiff hα hK ∅).mpr fun h ↦ (hu h).elim⟩
-  refine ⟨B, hBr, fun β hβ ↦ (hB β hβ).imp_right fun h K hK ↦ (hiff hβ hK _).mp (h K hK),
-    fun γ hγ ↦ ?_⟩
-  obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
-  exact ⟨α, hα, hγα, fun K hK ↦ (hiff hα hK _).mp (h K hK)⟩
+      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A d.Z d.F :=
+  labelledUnbounded_of_succ hd.Z hd.F h0 hFc hA hinc (fun β hβ hgood hu _ hG ↦
+    have hK := Book.res_generic (B.index_succ hβ) (B.index_lt hβ)
+      (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+    unbounded_succ_of_cases hd hW hj hJ h0 hA hinc hβ hgood hG hK
+      (hu β _ (fun _ h ↦ h) _ hK) (hB β hβ _ hK)) h α
 
 end TopologyByExample.Forcing.CanjarQSet

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BranchingTower.DenseTower
+public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.BranchingTower.Separated
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.BoundedQSet.Ground
 
 /-!
 # The branching tower

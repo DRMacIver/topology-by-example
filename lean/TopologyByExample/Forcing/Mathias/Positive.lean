@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Coideal
+public import TopologyByExample.Forcing.Mathias.Coideal
 public import TopologyByExample.Forcing.PPoint.Chain
 
 /-!
@@ -26,9 +26,9 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias
+open TransitiveModel
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T A B S X Y f s k m : ZFSet.{u}}
 
@@ -46,7 +46,7 @@ def Diagonal (f m S : ZFSet.{u}) : Prop :=
   (∀ k ∈ S, m ∈ k → k ∈ apply f ∅) ∧ ∀ a ∈ S, m ∈ a → ∀ k ∈ S, a ∈ k → k ∈ apply f (insert a a)
 
 /-- A family of infinite sets directed downwards by almost containment. -/
-structure Directed (N : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop where
+structure AlmostDirected (N : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop where
   /-- The family belongs to the model. -/
   mem : T ∈ N
   /-- The set of all natural numbers is a member. -/
@@ -60,9 +60,24 @@ structure Directed (N : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop where
 def HasCountableBase (N : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
   ∃ s ∈ N, ZFSet.IsFunc ZFSet.omega T s ∧ ∀ S ∈ T, ∃ n : ℕ, AlmostSubset (apply s (zfNat n)) S
 
+/-- A smallest member gives a countable base. -/
+theorem hasCountableBase_of_min (hTN : T ∈ N) (hA : A ∈ T) (h : ∀ B ∈ T, AlmostSubset A B) :
+    HasCountableBase N T := by
+  have hAN := trans hTN hA
+  have hf : ZFSet.IsFunc ZFSet.omega T (ZFSet.prod ZFSet.omega {A}) := by
+    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨A, ZFSet.pair_mem_prod.mpr
+      ⟨hn, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
+        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
+    obtain ⟨n, hn, B, hB, rfl⟩ := ZFSet.mem_prod.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_singleton.mp hB ▸ hA⟩
+  refine ⟨_, prod_mem omega_mem (singleton_mem hAN), hf, fun B hB ↦ ⟨0, ?_⟩⟩
+  rw [apply_eq_of_mem (isFunction_of_isFunc hf) (ZFSet.pair_mem_prod.mpr
+    ⟨zfNat_mem_omega 0, ZFSet.mem_singleton.mpr rfl⟩)]
+  exact h B hB
+
 /-- For each sequence some member of `T` is a diagonal intersection, or almost disjoint from some
 member of the sequence. -/
-def Decides (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : Prop :=
+def DecidesSequences (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : Prop :=
   ∀ f ∈ N, ZFSet.IsFunc ZFSet.omega (powersetIn N ZFSet.omega) f →
     (∀ n : ℕ, apply f (zfNat (n + 1)) ⊆ apply f (zfNat n)) → ∃ S ∈ T,
       (∃ n : ℕ, ¬ IsInfiniteSubOmega (apply f (zfNat n) ∩ S)) ∨ ∃ m ∈ ZFSet.omega, Diagonal f m S
@@ -101,7 +116,7 @@ theorem inf_inter_almost (h : IsInfiniteSubOmega (A ∩ S)) (hA : A ⊆ ZFSet.om
   exact h.mono_almost ((AlmostSubset.of_subset hAS).inter
     ⟨m, hm, fun k hk hmk ↦ h' k (hSS hk) hmk⟩ h.1) fun _ h ↦ hA (ZFSet.mem_inter.mp h).1
 
-variable (hT : Directed N T)
+variable (hT : AlmostDirected N T)
 
 include hT
 
@@ -239,7 +254,7 @@ theorem diag_of_countableBase (h : HasCountableBase N T) (hf : f ∈ N)
     exact hmono (Nat.succ_le_succ (hGm.monotone (show i ≤ j by omega))) (hstep j).2.1
 
 /-- Diagonal intersections exist if members of `T` decide all decreasing sequences. -/
-theorem diag_of_decides (h : Decides N T) (hf : f ∈ N)
+theorem diag_of_decides (h : DecidesSequences N T) (hf : f ∈ N)
     (hff : ZFSet.IsFunc ZFSet.omega (positive N T) f)
     (hdec : ∀ n : ℕ, apply f (zfNat (n + 1)) ⊆ apply f (zfNat n)) :
     ∃ B ∈ positive N T, B ⊆ apply f ∅ ∧ ∀ n : ℕ, zfNat n ∈ B → ∀ k ∈ B, zfNat n ∈ k →
@@ -263,7 +278,7 @@ theorem diag_of_decides (h : Decides N T) (hf : f ∈ N)
 
 /-- **The positive sets of a tower form a selective coideal**, if the tower has a countable cofinal
 subfamily or if its members decide all decreasing sequences. -/
-theorem coideal_positive (h : HasCountableBase N T ∨ Decides N T) :
+theorem coideal_positive (h : HasCountableBase N T ∨ DecidesSequences N T) :
     Coideal N (positive N T) where
   mem := by
     have hTN := hT.mem
@@ -295,4 +310,4 @@ theorem coideal_positive (h : HasCountableBase N T ∨ Decides N T) :
   diag _ hf hff hdec := h.elim (fun h ↦ diag_of_countableBase hT h hf hff hdec)
     fun h ↦ diag_of_decides hT h hf hff hdec
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

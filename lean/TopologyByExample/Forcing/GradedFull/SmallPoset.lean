@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.SymmetricSystems.Operations
@@ -98,29 +99,16 @@ theorem pair_mem_conds' : ZFSet.pair a F ∈ conds' V ↔
 
 variable (V) in
 /-- **The small poset which destroys all Souslin trees.** -/
-def smallPoset : ForcingPoset V where
-  P := conds' V
-  le := ZFSet.pairSep CondLe (conds' V) (conds' V)
-  one := ZFSet.pair ∅ ∅
-  P_mem := conds'_mem
-  le_mem := pairSep_mem ((pureDelta0_condLe 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
-    conds'_mem conds'_mem
-  one_mem := trans conds_mem one_mem_conds
-  one_mem_P := pair_mem_conds'.mpr ⟨one_mem_conds, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  le_subset := fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ by
-    obtain ⟨a, F, rfl⟩ := exists_of_mem_conds (ZFSet.mem_inter.mp hp).1
-    exact pair_mem_sep.mpr ⟨hp, hp, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
-  le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, h₁.trans h₂⟩
-  le_one := fun p hp ↦ by
-    obtain ⟨a, F, rfl⟩ := exists_of_mem_conds (ZFSet.mem_inter.mp hp).1
-    exact pair_mem_sep.mpr ⟨hp, pair_mem_conds'.mpr ⟨one_mem_conds, fun _ h ↦
-      (ZFSet.notMem_empty _ h).elim⟩, condLe_pair.mpr ⟨ZFSet.empty_subset _, ZFSet.empty_subset _⟩⟩
+def smallPoset : ForcingPoset V :=
+  .ofRelation (R := CondLe) conds'_mem
+    (pair_mem_conds'.mpr ⟨one_mem_conds, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩)
+    ((pureDelta0_condLe 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
+    (fun p hp ↦ by
+      obtain ⟨a, F, rfl⟩ := exists_of_mem_conds (ZFSet.mem_inter.mp hp).1
+      exact condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩)
+    (fun _ _ _ _ _ _ h h' ↦ h.trans h') fun p hp ↦ by
+      obtain ⟨a, F, rfl⟩ := exists_of_mem_conds (ZFSet.mem_inter.mp hp).1
+      exact condLe_pair.mpr ⟨ZFSet.empty_subset _, ZFSet.empty_subset _⟩
 
 /-- The conditions of the poset. -/
 theorem smallPoset_P : (smallPoset V).P = conds' V := rfl

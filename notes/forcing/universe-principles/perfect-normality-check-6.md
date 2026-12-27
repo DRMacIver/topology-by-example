@@ -129,7 +129,7 @@ The files of `Forcing/OstaszewskiPreservation` have moved to `Forcing/Ostaszewsk
 
 **D. The S rows of 2.3 and 4.2.** 2.2(2)-(5): R as in A with finite sets; posets with `FinitelyDecisive` (`promisePoset_finitelyDecisive`); wide trees; the posets with narrow sets; then the big families of 4.1(1); property K (the ccc part follows the pattern of `IsBad.false`, `IsDenseSystemIn.extend_of_propertyK`). Then the table in section 4, and the models of `JointProfiles/SouslinFree` (`exists_*_noTree`), which give ground model, iteration, filter and last model together, so that the invariant can be added.
 
-**E. 2B and 6B Q.** 5.2 in the order Miller, Laver, `Coideal` Mathias at a stage with countable base, then at cofinality w1 (`CreatureTower/Tower`: `positive`, `Decides`), then (4) by `MeasuredQSet.exists_thin_tree`. 5.3 by `exists_measuredParams`, `treeFacts`, `TreeFacts.nonempty_splittingAlong`, first for T.
+**E. 2B and 6B Q.** 5.2 in the order Miller, Laver, `Coideal` Mathias at a stage with countable base, then at cofinality w1 (`Mathias/Positive`: `positive`, `DecidesSequences`), then (4) by `MeasuredQSet.exists_thin_tree`. 5.3 by `exists_measuredParams`, `treeFacts`, `TreeFacts.nonempty_splittingAlong`, first for T.
 
 **F. 3.2 and 3 Q S, last.** 4.1(4) for Q_Y; the weak guess; a ground model with lines and guess together (a version of `PartitionTight.exists_system` whose marks come from the guess, using the second conclusion of `exists_isStage`). For 3 Q S the iteration theorem is needed relative to submodels which the guess weakly escapes (check-5, E1). `Book.kept_extend`, `Tame` and `tame_of_clustered` are for finite supports; only the form of their statements (`Kept`, runs) can be reused.
 

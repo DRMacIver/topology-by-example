@@ -202,7 +202,7 @@ end IsAlmostDisjoint
 
 /-- The rows of the almost disjoint family below a tower are infinite and almost disjoint. -/
 theorem Setting.isAlmostDisjoint (S : Setting V B A e Y) : IsAlmostDisjoint V A := by
-  refine ⟨S.memA, fun i hi n ↦ ?_, fun i hi j hj ↦ S.disjoint hi hj⟩
+  refine ⟨S.memA, fun i hi n ↦ ?_, fun i hi j hj ↦ S.coding.disjoint hi hj⟩
   obtain ⟨k, hk, hnk, hkA⟩ := S.tower.2.2.2.1 i hi _ (zfNat_mem_omega n)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   exact ⟨k, zfNat_subset_iff.mp hnk, hkA⟩

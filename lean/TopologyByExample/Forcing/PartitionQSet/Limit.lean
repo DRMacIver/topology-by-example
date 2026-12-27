@@ -26,65 +26,18 @@ namespace TopologyByExample.Forcing.PartitionQSet
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {θ N C Ω B A e Y q p : ZFSet.{u}} {w : Node} {ℓ : Line.{u}}
-
-/-- The intersection of a decreasing sequence of conditions is a condition if almost all members of
-the row `δ` of `B` stay free, and the function is defined almost everywhere on earlier rows. -/
-theorem limit_mem (S : Setting V B A e Y) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V)
-    {r : ℕ → ZFSet.{u}} (hqV : q ∈ V) (hq : ∀ s, s ∈ q ↔ s ∈ rndBinSeqs.{u} ∧ ∀ n, s ∈ r n)
-    (hr : ∀ n, r n ∈ Cnd V B A e Y) (hanti : Antitone r)
-    (hfree : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair δ (zfNat k) ∈ B → ∀ n, Free e (r n) (zfNat k))
-    (hdec : ∀ l ∈ δ, ∃ n, Alm A e l (r n)) : q ∈ Cnd V B A e Y := by
-  have ho := isOrdinal_aleph1In (M := V)
-  have hqr n : q ⊆ r n := fun s hs ↦ ((hq s).mp hs).2 n
-  have hhas {k c} (h : Has e q k c) : ∃ n, Has e (r n) k c := by
-    obtain ⟨s, hs, hse, hn⟩ := h
-    by_contra! h
-    exact hn ((hq s).mpr ⟨hs, fun i ↦ by_contra fun hi ↦ h i ⟨s, hs, hse, hi⟩⟩)
-  have hboth k (hk : k ∈ ZFSet.omega) : ¬(Has e q k ∅ ∧ Has e q k (zfNat 1)) := by
-    rintro ⟨h₀, h₁⟩
-    obtain ⟨i, h₀⟩ := hhas h₀
-    obtain ⟨i', h₁⟩ := hhas h₁
-    exact S.single (hr (max i i')) hk (h₀.mono (hanti (le_max_left _ _)))
-      (h₁.mono (hanti (le_max_right _ _)))
-  have hqfree : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair δ (zfNat k) ∈ B → Free e q (zfNat k) := by
-    filter_upwards [hfree] with k hk hkB c hc h
-    obtain ⟨n, h⟩ := hhas h
-    exact hk hkB n c hc h
-  refine S.mem_iff.mpr ⟨hqV, fun s hs ↦ ((hq s).mp hs).1, fun s hs hn ↦ ?_, hboth,
-    ⟨δ, hδ, ev_iff.mpr hqfree⟩, fun l hl ↦ ev_iff.mpr ?_⟩
-  · obtain ⟨i, hi⟩ : ∃ i, s ∉ r i := by
-      by_contra! h
-      exact hn ((hq s).mpr ⟨hs, h⟩)
-    exact (S.mem_iff.mp (hr i)).2.2.1 s hs hi
-  rcases (ho.mem hl).mem_trichotomous (ho.mem hδ) with hlδ | hlδ
-  · obtain ⟨n, K, hK, hn⟩ := hdec l hlδ
-    obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK
-    filter_upwards [Filter.eventually_ge_atTop K,
-      ev_iff.mp ((S.mem_iff.mp (hr n)).2.2.2.2.2 l hl)] with k h₁ h₂ hkA
-    have hkω := zfNat_mem_omega.{u} k
-    have hv := not_free.mp (hn _ hkω (fun h ↦ absurd (zfNat_mem_iff.mp h) (by omega)) hkA)
-    exact ⟨fun hy h ↦ hboth _ hkω ⟨h, (hv.resolve_left ((h₂ hkA).1 hy)).mono (hqr n)⟩,
-      fun hy h ↦ hboth _ hkω ⟨(hv.resolve_right ((h₂ hkA).2 hy)).mono (hqr n), h⟩⟩
-  · have hrow : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ B →
-        ZFSet.pair δ (zfNat k) ∈ B := by
-      rcases hlδ with rfl | hlδ
-      · exact .of_forall fun _ h ↦ h
-      · exact ev_iff.mp (S.tower.1 l hl δ hlδ)
-    filter_upwards [hrow, ev_iff.mp (S.tower.2.1 l hl), hqfree] with k h₁ h₂ h₃ hkA
-    have hf := h₃ (h₁ (h₂ hkA))
-    exact ⟨fun _ ↦ hf _ empty_mem_zfNat_two, fun _ ↦ hf _ zfNat_one_mem_two⟩
+  {θ N C Ω B A e P le q p : ZFSet.{u}} {W : ZFSet.{u} → ZFSet.{u} → Prop} {w : Node} {ℓ : Line.{u}}
 
 /-- A sequence of stages with its limit. -/
-structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N : ZFSet.{u}) (ℓ : Line.{u})
+structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω P le A e N : ZFSet.{u}) (ℓ : Line.{u})
     (D T l r : ℕ → ZFSet.{u}) (v : ℕ → Node) (K a G : ℕ → ZFSet.{u}) (E : ℕ → List ℕ)
     (q : ZFSet.{u}) : Prop where
   /-- Each step has a task. -/
-  task : ∀ n, IsTask V C Ω B A e Y N (D n) (T n) (l n)
+  task : ∀ n, IsTask V C Ω P le N (D n) (T n) (l n)
   /-- Each step gives a stage of the fusion. -/
-  stage : ∀ n, Stage C Ω (Cnd V B A e Y) e N ℓ (r n) (v n) (K n) (a n) (famOf (G n))
+  stage : ∀ n, Stage C Ω P e N ℓ (r n) (v n) (K n) (a n) (famOf (G n))
   /-- Each stage treats the task of the preceding step. -/
-  next : ∀ n, Next C Ω (Cnd V B A e Y) A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n) (G n)
+  next : ∀ n, Next C Ω P A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n) (G n)
     (r (n + 1)) (v (n + 1)) (K (n + 1)) (a (n + 1)) (G (n + 1)) (E (n + 1))
   /-- The limit belongs to the model. -/
   mem : q ∈ V
@@ -94,7 +47,7 @@ structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N : ZFSet.{u
 namespace Run
 
 variable {D T l r : ℕ → ZFSet.{u}} {v : ℕ → Node} {K a G : ℕ → ZFSet.{u}} {E : ℕ → List ℕ}
-  {m n : ℕ} {s t : ZFSet.{u}} (R : Run V C Ω B A e Y N ℓ D T l r v K a G E q)
+  {m n : ℕ} {s t : ZFSet.{u}} (R : Run V C Ω P le A e N ℓ D T l r v K a G E q)
 
 include R
 
@@ -146,26 +99,29 @@ theorem free {j : ℕ} (hj : (v 1).length ≤ j) (n : ℕ) : Free e (r n) (zfNat
   exact ((R.next (max n j)).treat.off _ (R.marks _ j hj h1)).mono (R.anti (by omega))
 
 /-- The limit is a condition. -/
-theorem limit_mem (S : Setting V B A e Y) (h : ArithModel V θ N) (hℓ : IsLine V C Ω B N ℓ)
-    (hl : ∀ i ∈ N, i ∈ aleph1In V → ∃ n, l n = i) : q ∈ Cnd V B A e Y := by
-  refine PartitionQSet.limit_mem S h.model.height_mem R.mem R.limit (fun n ↦ (R.stage n).cnd)
-    R.anti ?_ fun i hi ↦ ?_
+theorem limit_mem (S : RowCoding V B A e P W) (h : ArithModel V θ N) (hℓ : IsLine V C Ω B N ℓ)
+    (hl : ∀ i ∈ N, i ∈ aleph1In V → ∃ n, l n = i) : q ∈ P := by
+  refine S.mem_of_rows R.mem R.limit (fun n ↦ (R.stage n).cnd) R.anti h.model.height_mem ?_
+    fun i hi ↦ ?_
   · filter_upwards [Filter.eventually_ge_atTop (ℓ.num (v 1).length)] with k hk hkB n
     obtain ⟨j, rfl⟩ := (hℓ.marks k).mp hkB
     exact R.free (hℓ.mono.le_iff_le.mp hk) n
   · obtain ⟨hiN, hi⟩ := ZFSet.mem_inter.mp hi
     obtain ⟨n, rfl⟩ := hl i hiN hi
-    exact ⟨n + 1, (R.next n).treat.alm⟩
+    obtain ⟨K, hK, hn⟩ := (R.next n).treat.alm
+    obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK
+    exact ⟨n + 1, (Filter.eventually_ge_atTop K).mono fun k hk hkA ↦ hn _ (zfNat_mem_omega k)
+      (fun h ↦ not_lt.mpr hk (zfNat_mem_iff.mp h)) hkA⟩
 
 /-- Extensions of the limit which are defined on the finite set have the node in the table. -/
-theorem pair_mem (hs : s ∈ Cnd V B A e Y) (hsq : s ⊆ q) (hf : Full e s (E (n + 1))) :
+theorem pair_mem (hs : s ∈ P) (hsq : s ⊆ q) (hf : Full e s (E (n + 1))) :
     ZFSet.pair s (nd (v (n + 1))) ∈ K (n + 1) :=
   (R.next n).treat.dcd s hs (fun _ h ↦ R.sub _ (hsq h)) hf
 
 /-- The limit is generic over the submodel. -/
-theorem generic (S : Setting V B A e Y) (h : ArithModel V θ N)
-    (hP : Params N (Cnd V B A e Y) A e) (hn : ∃ n, D n = t) (hs : s ∈ Cnd V B A e Y)
-    (hsq : s ⊆ q) : ∃ d ∈ t, d ∈ N ∧ ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ s' ⊆ d := by
+theorem generic (S : RowCoding V B A e P W) (h : ArithModel V θ N)
+    (hP : Params N P A e) (hn : ∃ n, D n = t) (hs : s ∈ P)
+    (hsq : s ⊆ q) : ∃ d ∈ t, d ∈ N ∧ ∃ s' ∈ P, s' ⊆ s ∧ s' ⊆ d := by
   obtain ⟨n, rfl⟩ := hn
   have hne := h.nonempty
   have hm := h.model
@@ -177,19 +133,19 @@ theorem generic (S : Setting V B A e Y) (h : ArithModel V θ N)
   have h4 := h.nat 2
   obtain ⟨m, hF⟩ := setOf_subset.{u} (E (n + 1))
   obtain ⟨s', hs', hss, hf⟩ := exists_full S hs (E (n + 1))
-  have hcl : ClosedSections N (Cnd V B A e Y) [Cnd V B A e Y, powersetIn V ZFSet.omega,
-      powersetIn V ZFSet.omega] fun ν ↦ Corner (Cnd V B A e Y) e (ν 1) (ν 2) (ν 3) (ν 0) := by
+  have hcl : ClosedSections N P [P, powersetIn V ZFSet.omega,
+      powersetIn V ZFSet.omega] fun ν ↦ Corner P e (ν 1) (ν 2) (ν 3) (ν 0) := by
     intro xs hxs
     obtain _ | ⟨⟨hx, -⟩, _ | ⟨⟨hy, -⟩, _ | ⟨⟨hz, -⟩, _ | _⟩⟩⟩ := hxs
     rename_i x y z
     have := sep_mem_model hm hC (R := fun q ↦ (∀ z ∈ q, z ∈ x) ∧ (∀ k ∈ y, ¬Free e q k) ∧
-      ∀ s ∈ Cnd V B A e Y, (∀ z ∈ s, z ∈ x) → (∀ k ∈ y, ¬Free e s k ∧ ((k ∈ z → Has e s k (zfNat 1))
+      ∀ s ∈ P, (∀ z ∈ s, z ∈ x) → (∀ k ∈ y, ¬Free e s k ∧ ((k ∈ z → Has e s k (zfNat 1))
         ∧ (Has e s k (zfNat 1) → k ∈ z))) → ∀ z ∈ s, z ∈ q) (by unfold Free Has; bdef hne)
     convert this using 1
     ext q
     rw [ZFSet.mem_sep, ZFSet.mem_sep]
     refine and_congr_right fun _ ↦ ?_
-    change Corner (Cnd V B A e Y) e x y z q ↔ _
+    change Corner P e x y z q ↔ _
     exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨fun _ h ↦ h1 h, h2, fun s hs hsx h _ h' ↦ h3 s hs (fun _ h ↦ hsx _ h)
       (fun k hk ↦ ⟨(h k hk).1, iff_def.mpr (h k hk).2⟩) h'⟩, fun ⟨h1, h2, h3⟩ ↦ ⟨fun _ h ↦ h1 _ h,
         h2, fun s hs hsx h _ h' ↦ h3 s hs (fun _ h ↦ hsx h)

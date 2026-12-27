@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Mathias.Fusion
+public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Mathias.Nodes
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -25,9 +26,9 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias
+open TransitiveModel
 
 /-- A selective coideal of a transitive model. -/
 structure Coideal (N : Set ZFSet.{u}) (H : ZFSet.{u}) : Prop where
@@ -251,7 +252,8 @@ a node depends on its last term, and the requirements need only be met by member
 for conditions with infinite part in `S`. -/
 theorem hFusion_within (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (hR : Definable3 N R) (hs : ∀ n, HHereditary N H s A (R n)) {S : ZFSet.{u}} (hSN : S ∈ N)
-    (hSH : S ⊆ H) (hAS : A ∈ S) (hSb : ∀ X ∈ S, ∀ n ∈ ZFSet.omega, beyond n X ∈ S)
+    (hSH : S ⊆ H) (hAS : A ∈ S)
+    (hSb : ∀ X ∈ S, ∀ n ∈ ZFSet.omega, ∃ Y ∈ S, Y ⊆ X ∧ ∀ k ∈ Y, n ∈ k)
     (hd : ∀ n : ℕ, ∀ t X, Node s A t → HCond N H t X → X ∈ S → X ⊆ A →
       ∃ Y ∈ S, Y ⊆ X ∧ R (zfNat n) t Y) :
     ∃ B, HCond N H s B ∧ B ⊆ A ∧ Fused s B R := by
@@ -267,8 +269,8 @@ theorem hFusion_within (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
         (R := fun _ ↦ R (zfNat n)) (fun _ _ _ _ _ _ h ↦ h) (fun _ ↦ hs _) n
         (fun X hX ↦ by
           obtain ⟨hXS, hXA⟩ := (hS X).mp hX
-          exact ⟨_, (hS _).mpr ⟨hSb X hXS _ (zfNat_mem_omega n), fun _ h ↦
-            hXA (beyond_subset h)⟩, beyond_subset, fun k hk ↦ (mem_beyond.mp hk).2⟩)
+          obtain ⟨Y, hY, hYX, h⟩ := hSb X hXS _ (zfNat_mem_omega n)
+          exact ⟨Y, (hS _).mpr ⟨hY, fun _ h ↦ hXA (hYX h)⟩, hYX, h⟩)
         (fun _ t X ht _ hX hXS hXA ↦ by
           obtain ⟨Y, hY, hYX, hYR⟩ := hd n t X ht hX ((hS X).mp hXS).1 hXA
           exact ⟨(), le_refl _, Y, (hS Y).mpr ⟨hY, fun _ h ↦ hXA (hYX h)⟩, hYX, hYR⟩)
@@ -279,6 +281,31 @@ theorem hFusion_within (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
     (fun X hX ↦ ⟨hSH ((hS X).mp hX).1, ((hS X).mp hX).2⟩) hfN hff hstep
   exact ⟨B, hB, hf0 ▸ hB0, hBR⟩
 
+/-- Fusion of open dense requirements on all sequences built from a condition. The requirements
+need only be met by members of a set `S`, for conditions with infinite part in `S`. -/
+theorem hFusion_in (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
+    (hs : HHereditary N H s A R) {S : ZFSet.{u}} (hSN : S ∈ N) (hSH : S ⊆ H) (hAS : A ∈ S)
+    (hSb : ∀ X ∈ S, ∀ n ∈ ZFSet.omega, ∃ Y ∈ S, Y ⊆ X ∧ ∀ k ∈ Y, n ∈ k)
+    (hd : ∀ t, ∀ X ∈ S, Node s A t → HCond N H t X → X ⊆ A → ∃ Y ∈ S, Y ⊆ X ∧ R t Y) :
+    ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∀ t, Node s B t → R t (tail t B) := by
+  obtain ⟨X, hXS, hXA, h0⟩ := hd s A hAS .base h fun _ h ↦ h
+  have hX := h.shrink hH (hSH hXS) hXA
+  obtain ⟨B, hB, hBX, hBR⟩ := hFusion_within hH hX (R := fun _ ↦ R)
+    ((hR.reindex (· + 1)).of_iff fun _ _ ↦ Iff.rfl)
+    (fun _ t Y Z ht hY hZ hYX ↦ hs t Y Z (ht.mono hXA) hY hZ fun _ h ↦ hXA (hYX h))
+    hSN hSH hXS hSb fun _ t Y ht hY hYS hYX ↦ hd t Y hYS (ht.mono hXA) hY fun _ h ↦ hXA (hYX h)
+  refine ⟨B, hB, fun _ h ↦ hXA (hBX h), fun t ht ↦ ?_⟩
+  cases ht with
+  | base =>
+    rw [hB.toCond.tail_eq]
+    exact hs s X B .base hX hB hXA hBX h0
+  | step ht hk ha => exact hBR.last hB.inf.1 ht hk ha
+
+/-- Large members of a member of the coideal form a member of the coideal. -/
+theorem exists_mem_beyond (hX : X ∈ H) (hm : m ∈ ZFSet.omega) :
+    ∃ Y ∈ H, Y ⊆ X ∧ ∀ k ∈ Y, m ∈ k :=
+  ⟨_, hH.beyond_mem hX hm, beyond_subset, fun _ hk ↦ (mem_beyond.mp hk).2⟩
+
 /-- Fusion of open dense requirements on all sequences built from a condition. The requirement at
 a node depends on its last term. -/
 theorem hFusion_indexed (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
@@ -286,27 +313,16 @@ theorem hFusion_indexed (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → ZFS
     (hd : ∀ n : ℕ, ∀ t X, Node s A t → HCond N H t X → X ⊆ A →
       ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R (zfNat n) t Y) :
     ∃ B, HCond N H s B ∧ B ⊆ A ∧ Fused s B R :=
-  hFusion_within hH h hR hs hH.mem (fun _ h ↦ h) h.part (fun _ hX _ hn ↦ hH.beyond_mem hX hn)
-    fun n t X ht hX _ hXA ↦
-      let ⟨Y, hY, hYX, hYR⟩ := hd n t X ht hX hXA
-      ⟨Y, hY.part, hYX, hYR⟩
+  hFusion_within hH h hR hs hH.mem (fun _ h ↦ h) h.part (fun _ hX _ hm ↦ exists_mem_beyond hH hX hm)
+    fun n t X ht hX _ hXA ↦ let ⟨Y, hY, h⟩ := hd n t X ht hX hXA; ⟨Y, hY.part, h⟩
 
 /-- Fusion of open dense requirements on all sequences built from a condition. -/
 theorem hFusion (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
     (hs : HHereditary N H s A R)
     (hd : ∀ t X, Node s A t → HCond N H t X → X ⊆ A → ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R t Y) :
-    ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∀ t, Node s B t → R t (tail t B) := by
-  obtain ⟨X, hX, hXA, h0⟩ := hd s A .base h fun _ h ↦ h
-  obtain ⟨B, hB, hBX, hBR⟩ := hFusion_indexed hH hX (R := fun _ ↦ R)
-    ((hR.reindex (· + 1)).of_iff fun _ _ ↦ Iff.rfl)
-    (fun _ t Y Z ht hY hZ hYX ↦ hs t Y Z (ht.mono hXA) hY hZ fun _ h ↦ hXA (hYX h))
-    fun _ t Y ht hY hYX ↦ hd t Y (ht.mono hXA) hY fun _ h ↦ hXA (hYX h)
-  refine ⟨B, hB, fun _ h ↦ hXA (hBX h), fun t ht ↦ ?_⟩
-  cases ht with
-  | base =>
-    rw [hB.toCond.tail_eq]
-    exact hs s X B .base hX hB hXA hBX h0
-  | step ht hk ha => exact hBR.last hB.inf.1 ht hk ha
+    ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∀ t, Node s B t → R t (tail t B) :=
+  hFusion_in hH h hR hs hH.mem (fun _ h ↦ h) h.part (fun _ hX _ hm ↦ exists_mem_beyond hH hX hm)
+    fun t X _ ht hX hXA ↦ let ⟨Y, hY, h⟩ := hd t X ht hX hXA; ⟨Y, hY.part, h⟩
 
 end Fusion
 
@@ -339,16 +355,12 @@ theorem hCodeOn_iff (hHo : ∀ A ∈ H, A ⊆ ZFSet.omega) (hp : p ∈ N) :
       fun k hk h' ↦ (snoc_mem_code h.seq h.inf.1 hk).mp h'⟩
 
 /-- The conditions of the poset. -/
-noncomputable def towerP (N : Set ZFSet.{u}) [TransitiveModel N] (H : ZFSet.{u}) : ZFSet.{u} :=
+noncomputable def coidealP (N : Set ZFSet.{u}) [TransitiveModel N] (H : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun p ↦ HCodeOn H p (finSeqs ZFSet.omega) ZFSet.omega) (mathiasP N)
-
-/-- The order of the poset. -/
-noncomputable def towerLe (N : Set ZFSet.{u}) [TransitiveModel N] (H : ZFSet.{u}) : ZFSet.{u} :=
-  mathiasLe N ∩ ZFSet.prod (towerP N H) (towerP N H)
 
 include hH in
 /-- The conditions are the codes of pairs of a stem and a member of the coideal. -/
-theorem mem_towerP : p ∈ towerP N H ↔ ∃ s A, HCond N H s A ∧ p = code s A := by
+theorem mem_coidealP : p ∈ coidealP N H ↔ ∃ s A, HCond N H s A ∧ p = code s A := by
   have ho A (hA : A ∈ H) := (hH.inf A hA).1
   refine ZFSet.mem_sep.trans ⟨fun ⟨hp, h⟩ ↦ (hCodeOn_iff ho (trans mathiasP_mem hp)).mp h, ?_⟩
   rintro ⟨s, A, h, rfl⟩
@@ -356,56 +368,53 @@ theorem mem_towerP : p ∈ towerP N H ↔ ∃ s A, HCond N H s A ∧ p = code s 
   exact ⟨hp, (hCodeOn_iff ho (trans mathiasP_mem hp)).mpr ⟨s, A, h, rfl⟩⟩
 
 /-- The set of conditions belongs to the model. -/
-theorem towerP_mem (hH : H ∈ N) : towerP N H ∈ N :=
+theorem coidealP_mem (hH : H ∈ N) : coidealP N H ∈ N :=
   sep_mem_of_definable ((((delta0_hCodeOn 0 3 1 2).toDefinablePred.spec hH).spec
     (finSeqs_mem_of_mem omega_mem)).spec omega_mem |>.of_iff fun _ _ ↦ by
       simp only [envCons_zero, envCons_succ]) mathiasP_mem
 
 /-- Mathias forcing relative to a selective coideal. -/
-noncomputable def towerPoset (hH : Coideal N H) : ForcingPoset N where
-  P := towerP N H
-  le := towerLe N H
-  one := code ∅ ZFSet.omega
-  P_mem := towerP_mem hH.mem
-  le_mem := inter_mem mathiasLe_mem (prod_mem (towerP_mem hH.mem) (towerP_mem hH.mem))
-  one_mem := code_mem (empty_mem _) omega_mem
-  one_mem_P := (mem_towerP hH).mpr ⟨_, _, ⟨cond_top, hH.top⟩, rfl⟩
-  le_subset := fun _ h ↦ (ZFSet.mem_inter.mp h).2
-  le_refl := fun p hp ↦ ZFSet.mem_inter.mpr
-    ⟨(mathiasPoset N).le_refl p (ZFSet.mem_sep.mp hp).1, ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩⟩
-  le_trans := fun p q r h h' ↦ by
-    obtain ⟨h1, h2⟩ := ZFSet.mem_inter.mp h
-    obtain ⟨h3, h4⟩ := ZFSet.mem_inter.mp h'
-    exact ZFSet.mem_inter.mpr ⟨(mathiasPoset N).le_trans h1 h3, ZFSet.pair_mem_prod.mpr
-      ⟨(ZFSet.pair_mem_prod.mp h2).1, (ZFSet.pair_mem_prod.mp h4).2⟩⟩
-  le_one := fun p hp ↦ ZFSet.mem_inter.mpr ⟨(mathiasPoset N).le_one p (ZFSet.mem_sep.mp hp).1,
-    ZFSet.pair_mem_prod.mpr ⟨hp, (mem_towerP hH).mpr ⟨_, _, ⟨cond_top, hH.top⟩, rfl⟩⟩⟩
+noncomputable def coidealPoset (hH : Coideal N H) : ForcingPoset N :=
+  (mathiasPoset N).restrictTo (coidealP N H) (coidealP_mem hH.mem) ZFSet.sep_subset
+    ((mem_coidealP hH).mpr ⟨_, _, ⟨cond_top, hH.top⟩, rfl⟩)
 
 /-- The order is that of Mathias forcing. -/
-theorem towerPoset_le : (towerPoset hH).Le q p ↔
-    q ∈ (towerPoset hH).P ∧ p ∈ (towerPoset hH).P ∧ (mathiasPoset N).Le q p := by
-  refine ZFSet.mem_inter.trans ?_
-  rw [ZFSet.pair_mem_prod]
-  exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h2, h3, h1⟩, fun ⟨h2, h3, h1⟩ ↦ ⟨h1, h2, h3⟩⟩
+theorem coidealPoset_le : (coidealPoset hH).Le q p ↔
+    q ∈ (coidealPoset hH).P ∧ p ∈ (coidealPoset hH).P ∧ (mathiasPoset N).Le q p :=
+  ForcingPoset.restrictTo_le_iff
 
 /-- The code of a condition belongs to the poset. -/
-theorem HCond.mem_P (h : HCond N H s A) : code s A ∈ (towerPoset hH).P :=
-  (mem_towerP hH).mpr ⟨s, A, h, rfl⟩
+theorem HCond.mem_P (h : HCond N H s A) : code s A ∈ (coidealPoset hH).P :=
+  (mem_coidealP hH).mpr ⟨s, A, h, rfl⟩
 
 /-- A node with a smaller infinite set gives a stronger condition. -/
 theorem HCond.le (h : HCond N H s A) (h' : HCond N H t X) (hn : Node s A t) (hs : X ⊆ A) :
-    (towerPoset hH).Le (code t X) (code s A) :=
-  (towerPoset_le hH).mpr ⟨h'.mem_P hH, h.mem_P hH, code_le_code h.toCond h'.toCond hn hs⟩
+    (coidealPoset hH).Le (code t X) (code s A) :=
+  (coidealPoset_le hH).mpr ⟨h'.mem_P hH, h.mem_P hH, code_le_code h.toCond h'.toCond hn hs⟩
 
 /-- The conditions below a given condition. -/
-theorem HCond.of_le (h : HCond N H s A) (hq : (towerPoset hH).Le q (code s A)) :
+theorem HCond.of_le (h : HCond N H s A) (hq : (coidealPoset hH).Le q (code s A)) :
     ∃ t X, HCond N H t X ∧ q = code t X ∧ Node s A t ∧ X ⊆ A := by
-  obtain ⟨hqP, -, hle⟩ := (towerPoset_le hH).mp hq
-  obtain ⟨t, X, hX, rfl⟩ := (mem_towerP hH).mp hqP
+  obtain ⟨hqP, -, hle⟩ := (coidealPoset_le hH).mp hq
+  obtain ⟨t, X, hX, rfl⟩ := (mem_coidealP hH).mp hqP
   exact ⟨t, X, hX, rfl, (code_le_code_iff h.toCond hX.toCond).mp hle⟩
+
+omit [TransitiveModel N] in
+include hH in
+/-- The code of a condition determines its stem and its infinite part. -/
+theorem HCond.eq_of_code (h : HCond N H s A) (ht : t ∈ finSeqs ZFSet.omega) (hB : B ∈ H)
+    (he : code t B = code s A) : s = t ∧ A = B := by
+  have hBo := (hH.inf B hB).1
+  have hA {k} (hk : k ∈ A) := (snoc_mem_code h.seq h.inf.1 (h.inf.1 hk)).mpr hk
+  obtain ⟨k, hk⟩ := nonempty_of_inf h.inf
+  obtain ⟨l, hl, hkl⟩ := (mem_code ht hBo).mp (he ▸ hA hk)
+  obtain rfl := snoc_stem_inj h.seq ht (h.inf.1 hk) (hBo hl) hkl
+  exact ⟨rfl, ZFSet.ext fun k ↦ ⟨fun hk ↦ (snoc_mem_code ht hBo (h.inf.1 hk)).mp (he ▸ hA hk),
+    fun hk ↦ (snoc_mem_code ht h.inf.1 (hBo hk)).mp
+      (he ▸ (snoc_mem_code ht hBo (hBo hk)).mpr hk)⟩⟩
 
 /-- Shrinking the infinite set gives a stronger condition. -/
 theorem HCond.le_shrink (h : HCond N H s A) (hB : HCond N H s B) (hs : B ⊆ A) :
-    (towerPoset hH).Le (code s B) (code s A) := h.le hH hB .base hs
+    (coidealPoset hH).Le (code s B) (code s A) := h.le hH hB .base hs
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

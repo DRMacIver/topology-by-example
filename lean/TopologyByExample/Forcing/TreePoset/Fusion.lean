@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.TreePoset.Main
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -14,11 +13,12 @@ import TopologyByExample.Forcing.Internal.DependentChoice
 /-!
 # The steps of the fusion
 
-A stage over a countable elementary submodel `K` of height `δ` is a condition `p ∈ K` together
-with a finite set of branches of length `δ`, of trees in `K`, which are free for `p`. The main
-lemma extends the condition into a given dense set. For an isomorphism `j` of `K` with another
-submodel and a promise `Z` of `p`, we can add branches which, moved along `j`, form a member of
-`j Z` of height `δ` disjoint from the images of the earlier branches.
+Let `P` be a poset of conditions which is closed under the operations below. A stage over a
+countable elementary submodel `K` of height `δ` is a condition `p ∈ K` in `P` together with a
+finite set of branches of length `δ`, of trees in `K`, which are free for `p`. The main lemma
+extends the condition into a given dense set. For an isomorphism `j` of `K` with another submodel
+and a promise `Z` of `p`, we can add branches which, moved along `j`, form a member of `j Z` of
+height `δ` disjoint from the images of the earlier branches.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -34,6 +34,7 @@ open TransitiveModel PPointLimit ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {θ K K₁ K₂ h j T S x y c d s a b α β γ δ F G p q z w v A B C D W Z : ZFSet.{u}}
+  {P : ForcingPoset V}
 
 /-- The node or branch `c` is obtained from `d` by moving the tree along `j`. -/
 def Lift (j d c : ZFSet.{u}) : Prop :=
@@ -87,11 +88,11 @@ theorem newLift_iff (H : IsoPair V θ K₁ K₂ h) : NewLift δ h Z B C ↔ Z �
   · rintro ⟨hZ, s, hz, hs⟩
     exact ⟨Z, _, H.pair_mem hZ, rfl, _, hz, δ, s, rfl, rfl, hs⟩
 
-variable (V) in
+variable (P) in
 /-- The stages of the fusion. -/
 def stages (K δ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun p B ↦ (∀ d ∈ B, IsBranch V δ d) ∧
-    ∃ a F, p = ZFSet.pair a F ∧ Free B a) (conds V ∩ K)
+    ∃ a F, p = ZFSet.pair a F ∧ Free B a) (P.P ∩ K)
       (b3FinSubsetsIn V (ZFSet.prod K (binPairs V)))
 
 /-- The branch condition is bounded, with the set of trees as a parameter. -/
@@ -103,8 +104,8 @@ theorem pureDelta0_isBranch (t δ c : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.
       ((pureDelta0_dom_eq 0 1).and (PureDelta0.subset 0 2)))))))
 
 /-- The defining property of the stages of the construction. -/
-theorem mem_stages (hK : K ∈ V) : ZFSet.pair (ZFSet.pair a F) B ∈ stages V K δ ↔
-    (ZFSet.pair a F ∈ conds V ∧ ZFSet.pair a F ∈ K) ∧
+theorem mem_stages (hK : K ∈ V) : ZFSet.pair (ZFSet.pair a F) B ∈ stages P K δ ↔
+    (ZFSet.pair a F ∈ P.P ∧ ZFSet.pair a F ∈ K) ∧
       (B ⊆ ZFSet.prod K (binPairs V) ∧ Set.Finite {x | x ∈ B}) ∧
       (∀ d ∈ B, IsBranch V δ d) ∧ Free B a := by
   rw [stages, pair_mem_sep, ZFSet.mem_inter, mem_finSubsetsIn_iff (prod_mem hK binPairs_mem)]
@@ -115,46 +116,46 @@ theorem mem_stages (hK : K ∈ V) : ZFSet.pair (ZFSet.pair a F) B ∈ stages V K
   exact h
 
 /-- A stage consists of a condition and a set of branches. -/
-theorem exists_of_mem_stages (hx : x ∈ stages V K δ) :
+theorem exists_of_mem_stages (hx : x ∈ stages P K δ) :
     ∃ a F B, x = ZFSet.pair (ZFSet.pair a F) B := by
   obtain ⟨_, -, B, -, rfl, -, a, F, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
   exact ⟨a, F, B, rfl⟩
 
 /-- The set of stages is in the model. -/
-theorem stages_mem (hK : K ∈ V) (hδ : δ ∈ V) : stages V K δ ∈ V := by
+theorem stages_mem (hK : K ∈ V) (hδ : δ ∈ V) : stages P K δ ∈ V := by
   have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ d ∈ ρ 1, ∃ T x, d = ZFSet.pair T x ∧ T ∈ ρ 2 ∧
       IsFunction x ∧ dom x = ρ 3 ∧ ∀ γ ∈ ρ 3, ∃ y ∈ T, dom y = γ ∧ y ⊆ x) ∧
       ∃ a F, ρ 0 = ZFSet.pair a F ∧ Free (ρ 1) a) :=
     (PureDelta0.ball 1 (pureDelta0_isBranch 3 4 0)).and (.bex_pair 0 (pureDelta0_free 3 1))
   refine pairSep_mem ((hR.toDefinable2 (M := V) [trees V, δ] (by
-    simp [trees_mem, hδ])).of_iff fun _ _ ↦ Iff.rfl) (inter_mem conds_mem hK)
+    simp [trees_mem, hδ])).of_iff fun _ _ ↦ Iff.rfl) (inter_mem P.P_mem hK)
       (b3FinSubsetsIn_mem (prod_mem hK binPairs_mem))
 
 /-- Extending the condition of a stage into a dense set. -/
-theorem exists_dense_step (hK : Model V θ K) (hP : conds V ∈ K)
-    (hs : ZFSet.pair (ZFSet.pair a F) B ∈ stages V K (Model.height V K)) (hD : D ∈ K)
-    (hDs : D ⊆ conds V) (hd : (treePoset V).IsDense D) :
-    ∃ b G, ZFSet.pair (ZFSet.pair b G) B ∈ stages V K (Model.height V K) ∧
+theorem Fusable.exists_dense_step (hfu : Fusable P) (hK : Model V θ K) (hP : nodes V ∈ K)
+    (hs : ZFSet.pair (ZFSet.pair a F) B ∈ stages P K (Model.height V K)) (hD : D ∈ K)
+    (hDs : D ⊆ P.P) (hd : P.IsDense D) :
+    ∃ b G, ZFSet.pair (ZFSet.pair b G) B ∈ stages P K (Model.height V K) ∧
       CondLe (ZFSet.pair b G) (ZFSet.pair a F) ∧ ZFSet.pair b G ∈ D := by
   obtain ⟨⟨hp, hpK⟩, ⟨hBs, hBf⟩, hB, hfr⟩ := (mem_stages hK.elem.1).mp hs
-  obtain ⟨q, hqD, hqK, hqp, hq⟩ := exists_free_extension hK hP hp hpK hD hDs hd hBf hB
+  obtain ⟨q, hqD, hqK, hqp, hq⟩ := hfu.exists_free_extension hK hP hp hpK hD hDs hd hBf hB
     (fun T x hx ↦ (ZFSet.pair_mem_prod.mp (hBs hx)).1) fun a' F' he ↦ by
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact hfr
-  obtain ⟨b, G, rfl⟩ := exists_of_mem_conds (hDs hqD)
+  obtain ⟨b, G, rfl⟩ := exists_of_mem_conds (hfu.subset (hDs hqD))
   exact ⟨b, G, (mem_stages hK.elem.1).mpr ⟨⟨hDs hqD, hqK⟩, ⟨hBs, hBf⟩, hB, hq b G rfl⟩,
-    (le_iff.mp hqp).2.2, hqD⟩
+    (hfu.le_iff.mp hqp).2.2, hqD⟩
 
 /-- A member of a promise at the height of the submodel which avoids finitely many functions and
 which refines a member in the submodel. -/
-private theorem exists_member (hK : Model V θ K) (hP : conds V ∈ K)
+private theorem exists_member (hK : Model V θ K) (hP : nodes V ∈ K)
     (hp : ZFSet.pair a F ∈ conds V) (hpK : ZFSet.pair a F ∈ K) (hZ : Z ∈ F) {E : ZFSet.{u}}
     (hE : Funs E) (hEf : Set.Finite {x | x ∈ E}) (hET : ∀ T x, ZFSet.pair T x ∈ E → T ∈ K) :
     ∃ s ∈ fins V, ZFSet.pair (Model.height V K) s ∈ Z ∧ (∀ c ∈ s, c ∉ E) ∧ Free s a ∧
       ∀ c ∈ s, ∃ e ∈ nodes V, e ∈ K ∧ NodeLe e c := by
   obtain ⟨haK, hFK⟩ := hK.unpair hpK
   have h1K := hK.aleph1 hP
-  have hfK := model_fins_mem hK hP
+  have hfK := model_finSubsets_mem hK hP
   obtain ⟨-, ⟨-, hFp, hFc⟩, -, -, hsp⟩ := pair_mem_conds.mp hp
   have hZK := hK.countable_subset hFK hFc hZ
   have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ c ∈ ρ 1, LevLe c (ρ 0)) ∧
@@ -183,16 +184,17 @@ private theorem exists_member (hK : Model V θ K) (hP : conds V ∈ K)
     exact ⟨e, hn he, fins_subset hK hs₀K hs₀ he, hec⟩
 
 /-- Adding branches whose images form a new member of the image of a promise. -/
-theorem exists_lift_step (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
-    (hh : apply h (conds V) = conds V)
-    (hs : ZFSet.pair (ZFSet.pair a F) B ∈ stages V K₁ (Model.height V K₁)) (hZ : Z ∈ F) :
-    ∃ C, ZFSet.pair (ZFSet.pair a F) C ∈ stages V K₁ (Model.height V K₁) ∧ B ⊆ C ∧
+theorem Fusable.exists_lift_step (hfu : Fusable P) (H : IsoPair V θ K₁ K₂ h) (hP : nodes V ∈ K₁)
+    (hh : apply h (nodes V) = nodes V)
+    (hs : ZFSet.pair (ZFSet.pair a F) B ∈ stages P K₁ (Model.height V K₁)) (hZ : Z ∈ F) :
+    ∃ C, ZFSet.pair (ZFSet.pair a F) C ∈ stages P K₁ (Model.height V K₁) ∧ B ⊆ C ∧
       NewLift (Model.height V K₁) h Z B C := by
   have hK := H.model₁
   have hK' := H.model₂
   have hKV := H.left.1
-  have hP' : conds V ∈ K₂ := hh ▸ H.image hP
-  obtain ⟨⟨hp, hpK⟩, ⟨hBs, hBf⟩, hB, hfr⟩ := (mem_stages hKV).mp hs
+  have hP' : nodes V ∈ K₂ := hh ▸ H.image hP
+  obtain ⟨⟨hpP, hpK⟩, ⟨hBs, hBf⟩, hB, hfr⟩ := (mem_stages hKV).mp hs
+  have hp := hfu.subset hpP
   obtain ⟨haK, hFK⟩ := hK.unpair hpK
   obtain ⟨⟨-, han, hac⟩, ⟨-, -, hFc⟩, -⟩ := pair_mem_conds.mp hp
   obtain ⟨-, hp', hpK'⟩ := map_cond H hP hh hp hpK
@@ -254,7 +256,7 @@ theorem exists_lift_step (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
       rw [H.inj hT hS he']
     · obtain ⟨-, c, hc, hdc⟩ := ZFSet.mem_sep.mp hd
       exact Set.mem_biUnion (show c ∈ {x | x ∈ s} from hc) hdc
-  refine ⟨B ∪ N, (mem_stages hKV).mpr ⟨⟨hp, hpK⟩, ⟨fun d hd ↦ ?_, ?_⟩, fun d hd ↦ ?_,
+  refine ⟨B ∪ N, (mem_stages hKV).mpr ⟨⟨hpP, hpK⟩, ⟨fun d hd ↦ ?_, ?_⟩, fun d hd ↦ ?_,
     fun d hd e he hed ↦ ?_⟩, fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
     (newLift_iff H).mpr ⟨hZK, s, hsZ, fun c hc ↦ ⟨?_, fun d hd hdc ↦ ?_⟩⟩⟩
   · rcases ZFSet.mem_union.mp hd with hd | hd

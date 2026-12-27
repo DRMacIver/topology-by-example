@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Coideal
+public import TopologyByExample.Forcing.Mathias.Coideal
 public import TopologyByExample.Forcing.Internal.AgreementThin
 
 /-!
@@ -22,7 +22,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias.Coideal
 
 open TransitiveModel Filter AgreementThin
 
@@ -31,7 +31,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {H X A S : ZFSet.{u}} (hH : Coi
 include hH
 
 /-- One of finitely many classes covering a member of the coideal contains a member. -/
-theorem Coideal.exists_class {α : Type*} [Finite α] (hS : S ∈ H) (c : ℕ → α)
+theorem exists_class {α : Type*} [Finite α] (hS : S ∈ H) (c : ℕ → α)
     (E : α → ZFSet.{u}) (hE : ∀ a, E a ∈ N) (hc : ∀ i, zfNat i ∈ S → zfNat i ∈ E (c i)) :
     ∃ a, S ∩ E a ∈ H := by
   by_contra hno
@@ -121,4 +121,4 @@ theorem thin {b : ZFSet.{u}} (hX : X ∈ N) (hsub : X ⊆ omegaFunsIn N)
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp (hTi.1 hm)
   exact hn i (zfNat_subset_iff.mp hnm) ⟨hm, hhit⟩
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias.Coideal

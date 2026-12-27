@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Avoid
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.PartitionPromise.Catch
-import TopologyByExample.Forcing.PartitionForcing.Rows
 
 /-!
 # Point-countable families omit points after the iteration
@@ -99,43 +98,8 @@ end Rows
 /-- If point-countable families omit points, then Cantor space has no partition into `ℵ₁` closed
 sets. -/
 theorem not_closedPartitionIn_of_avoiding {W : Set ZFSet.{u}} [TransitiveModel W]
-    (h : Avoiding W) : ¬ClosedPartitionIn W := by
-  intro hP
-  obtain ⟨R, T, hp⟩ := exists_partitions hP
-  have h1 := aleph1In_mem (M := W)
-  have hRm := hp.mem
-  -- Close the rows under initial segments.
-  let R' := ZFSet.pairSep (fun i t ↦ ∀ s ∈ rndBinSeqs.{u}, s ⊆ t → ZFSet.pair i s ∈ R)
-    (aleph1In W) rndBinSeqs.{u}
-  have hB := rndBinSeqs_mem (M := W)
-  have hR' : R' ∈ W := pairSep_mem (by zfdef) h1 hB
-  have hRi {i t} : ZFSet.pair i t ∈ R' ↔ i ∈ aleph1In W ∧ t ∈ rndBinSeqs.{u} ∧
-      ∀ s ∈ rndBinSeqs.{u}, s ⊆ t → ZFSet.pair i s ∈ R := by
-    constructor
-    · intro h
-      obtain ⟨_, hi, _, ht, he, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨hi, ht, h⟩
-    · exact fun ⟨hi, ht, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨i, hi, t, ht, rfl, h⟩
-  have hrow {i x} (h : RowBranch R' i x) : RowBranch R i x := fun t ht htx ↦
-    (hRi.mp (h t ht htx)).2.2 t ht fun _ h ↦ h
-  have hpc : PointCountable W (aleph1In W) R' := by
-    refine ⟨fun i hi t ht s hs hst hit ↦ ?_, fun x hx hxp ↦ ?_⟩
-    · exact hRi.mpr ⟨hi, hs, fun v hv hvs ↦ (hRi.mp hit).2.2 v hv fun _ hz ↦ hst (hvs hz)⟩
-    · obtain ⟨i, hi, h⟩ := hp.cover x hx hxp
-      refine ⟨ZFSet.prod ZFSet.omega {i}, prod_mem omega_mem (singleton_mem (trans h1 hi)),
-        ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨i, ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_singleton.mpr rfl⟩,
-          fun k hk ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hk).2⟩⟩, fun k _ hk ↦ ?_⟩
-      · obtain ⟨n, hn, k, hk, rfl⟩ := ZFSet.mem_prod.mp hz
-        exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_singleton.mp hk ▸ hi⟩
-      · obtain rfl := hp.uniq x hx hxp _ _ h (hrow hk)
-        exact ⟨∅, ZFSet.omega_zero, ZFSet.pair_mem_prod.mpr
-          ⟨ZFSet.omega_zero, ZFSet.mem_singleton.mpr rfl⟩⟩
-  obtain ⟨y, hy, hyp, hn⟩ := h R' hR' hpc ⟨T, hp.thin.1, fun i hi t ht ↦ by
-    obtain ⟨s, hs, hts, hn⟩ := hp.thin.2 i hi t ht
-    exact ⟨s, hs, hts, fun h ↦ hn ((hRi.mp h).2.2 s (hp.thin.1.2.1 hs) fun _ h ↦ h)⟩⟩
-  obtain ⟨i, hi, h⟩ := hp.cover y hy hyp
-  exact hn i hi fun t ht hty ↦ hRi.mpr ⟨hi, ht, fun s hs hst ↦ h s hs fun _ hz ↦ hty (hst hz)⟩
+    (h : Avoiding W) : ¬ClosedPartitionIn W :=
+  BoundedQSet.not_closedPartitionIn_of_avoiding h
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 

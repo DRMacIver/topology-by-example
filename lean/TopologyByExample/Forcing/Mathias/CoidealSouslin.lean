@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Proper
+public import TopologyByExample.Forcing.Mathias.CoidealProper
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.Mathias.SouslinChain
 
@@ -24,9 +24,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias PPointLimit PartitionForcing
+open TransitiveModel PPointLimit PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {H E T s t A B X Y f p q r x y z x₀ : ZFSet.{u}}
@@ -80,10 +80,10 @@ variable (hH : Coideal V H)
 
 /-- Some node above a given one is forced into the named set by a condition with the same stem. -/
 private theorem exists_pure_node (hT : T ∈ V) (hTS : IsBinarySouslinTreeIn V T)
-    (h : HCond V H s A) (hpA : (towerPoset hH).Le (code s A) p)
-    (hE : Marks (towerPoset hH) p T E) (hx : x₀ ∈ T) :
-    ∃ x ∈ T, x₀ ⊆ x ∧ ∃ B ∈ H, B ⊆ A ∧ Forces (towerPoset hH) E x (code s B) := by
-  let P := towerPoset hH
+    (h : HCond V H s A) (hpA : (coidealPoset hH).Le (code s A) p)
+    (hE : Marks (coidealPoset hH) p T E) (hx : x₀ ∈ T) :
+    ∃ x ∈ T, x₀ ⊆ x ∧ ∃ B ∈ H, B ⊆ A ∧ Forces (coidealPoset hH) E x (code s B) := by
+  let P := coidealPoset hH
   have hHV := hH.mem
   have hEV := hE.mem
   let ι := {x : ZFSet.{u} // x ∈ T}
@@ -193,10 +193,11 @@ private theorem exists_pure_node (hT : T ∈ V) (hTS : IsBinarySouslinTreeIn V T
 
 /-- Below each condition, a named dense upward closed set can be decided on a whole level. -/
 private theorem exists_bounded (M : CTM.{u}) (hH : Coideal M.carrier H) (hT : T ∈ M.carrier)
-    (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks (towerPoset hH) p T E)
-    (hp : p ∈ (towerPoset hH).P) :
-    ∃ q, (towerPoset hH).Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded (towerPoset hH) T E q γ := by
-  let P := towerPoset hH
+    (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks (coidealPoset hH) p T E)
+    (hp : p ∈ (coidealPoset hH).P) :
+    ∃ q, (coidealPoset hH).Le q p ∧ ∃ γ ∈ aleph1In M.carrier,
+      Bounded (coidealPoset hH) T E q γ := by
+  let P := coidealPoset hH
   have hF : finSeqs ZFSet.omega.{u} ∈ M.carrier := finSeqs_mem_of_mem omega_mem
   have hHV := hH.mem
   have hEV := hE.mem
@@ -219,7 +220,7 @@ private theorem exists_bounded (M : CTM.{u}) (hH : Coideal M.carrier H) (hT : T 
   have hcl := hclc θ K hm (hK c (by simp))
   obtain ⟨δ, e, hL⟩ := hnodes θ K hm (hK C (by simp))
   have he := hL.mem
-  obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hp
+  obtain ⟨s, A, h, rfl⟩ := (mem_coidealP hH).mp hp
   let R (n t X : ZFSet.{u}) := ∀ x ∈ T, ZFSet.pair n x ∈ e → Forces P E x (code t X)
   have hR : Definable3 M.carrier R :=
     DefinablePred.ball' (.const hT) (DefinablePred.imp (by zfdef)
@@ -258,11 +259,11 @@ private theorem exists_bounded (M : CTM.{u}) (hH : Coideal M.carrier H) (hT : T 
   exact ⟨w, hw.trans hXr, hwE⟩
 
 /-- **Souslin trees remain Souslin after Mathias forcing relative to a selective coideal.** -/
-theorem towerPoset_preserves_souslin (M : CTM.{u}) (hH : Coideal M.carrier H)
+theorem coidealPoset_preserves_souslin (M : CTM.{u}) (hH : Coideal M.carrier H)
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (towerPoset hH) G) :
-    IsBinarySouslinTreeIn (M.extend (towerPoset hH) hG).carrier T :=
-  souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ (towerPoset_isProper hH) hG)
+    (hG : IsGeneric (coidealPoset hH) G) :
+    IsBinarySouslinTreeIn (M.extend (coidealPoset hH) hG).carrier T :=
+  souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ (coidealPoset_isProper hH) hG)
     fun _ _ hE hp ↦ exists_bounded M hH hT hTS hE hp
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

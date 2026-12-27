@@ -12,10 +12,12 @@ import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 # The coideals of the tower are selective
 
 In a proper iteration a subset of a countable set of the ground model appears in the model of each
-stage above a certain countable set of stages. So at a stage of uncountable cofinality every
-sequence of sets of natural numbers comes from an earlier model, and a member of the tower decides
-it. At the other stages the tower has a countable base. Hence the coideal of the tower is
-selective at all stages.
+stage above a certain countable set of stages. Consider an iteration which prolongs a tower by
+different forcings, and suppose that the ordinary stages are cofinal in each limit of stages. At a
+stage of uncountable cofinality every sequence of sets of natural numbers comes from an earlier
+model, and the set added at an ordinary stage above decides it. At the other stages the tower has a
+countable base. So the coideal of the tower is selective at all stages, although the sets added at
+the stages which are not ordinary need not decide any sequence.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -29,7 +31,7 @@ namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PPointLimit
 
-variable {M : CTM.{u}} {κ E : ZFSet.{u}} {S : CSIterSpec M κ} {γ ξ : ZFSet.{u}}
+variable {M : CTM.{u}} {κ E O : ZFSet.{u}} {S : CSIterSpec M κ} {γ ξ : ZFSet.{u}}
   {hγ : γ ∈ insert κ κ} {G : Set ZFSet.{u}}
 
 /-- A subset of a countable set of the ground model belongs to the model of each stage which
@@ -123,9 +125,10 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
     ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨(mem_powersetIn hγM).mpr ⟨dom_mem hpM, hd⟩, p, hpB,
       rfl⟩, hdc⟩, hx⟩), hdc, fun β hβ hβd ↦ hall β (hδγ hβ) hβd⟩
 
-/-- Below each member of `E`, the set `E` is empty, or has a largest element, or is cofinal. -/
-@[expose] def Spaced (κ E : ZFSet.{u}) : Prop := ∀ γ ∈ κ, γ ∈ E → (∀ ξ ∈ γ, ξ ∉ E) ∨
-  (∃ ξ ∈ γ, ξ ∈ E ∧ ∀ ξ' ∈ γ, ξ' ∈ E → ξ' ⊆ ξ) ∨ ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ E ∧ c ∈ ξ
+/-- Below each member of `E`, the set `E` is empty, or has a largest element, or the set `O` is
+cofinal. -/
+@[expose] def SpacedBy (κ E O : ZFSet.{u}) : Prop := ∀ γ ∈ κ, γ ∈ E → (∀ ξ ∈ γ, ξ ∉ E) ∨
+  (∃ ξ ∈ γ, ξ ∈ E ∧ ∀ ξ' ∈ γ, ξ' ∈ E → ξ' ⊆ ξ) ∨ ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ O ∧ c ∈ ξ
 
 /-- The coideal of the tower at the stage `ξ` is selective in all models. -/
 @[expose] def SelectiveAt (S : CSIterSpec M κ) (E : ZFSet.{u}) (hξ : ξ ∈ κ) : Prop :=
@@ -133,14 +136,44 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
     Coideal (M.extend _ hK).carrier (positive (M.extend _ hK).carrier
       (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem κ hξ)) K)))
 
-section Tower
-
-variable (hS : UsesTower S E)
-
-private theorem mem_κ (S : CSIterSpec M κ) (hγ : γ ∈ insert κ κ) (hξγ : ξ ∈ γ) : ξ ∈ κ :=
-  csIter_subset_kappa S hγ hξγ
+variable (hS : UsesSteps S E O)
 
 include hS
+
+/-- The set decoded from the coordinate `ξ` is read from a generic filter of a forcing which
+prolongs the tower of the stage `ξ`. -/
+theorem exists_coord (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (hξE : ξ ∈ E) (hξγ : ξ ∈ γ)
+    (hH : SelectiveAt S E hξ) :
+    let hK := csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hξ) hγ
+      ((csIter_isOrdinal S hγ).isTransitive _ hξγ) hG
+    ∃ H, ∃ hH' : IsGeneric ((csIterStageQ M S hξ).eval hK) H,
+      Prolongs (M.extend _ hK) ((csIterStageQ M S hξ).eval hK)
+        (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem κ hξ))
+          {p | p ∈ (P S (ZFSet.mem_insert_of_mem κ hξ)).P ∧ p ∈ G})) ∧
+      ((M.extend _ hK).extend _ hH').carrier ⊆ (M.extend _ hG).carrier ∧
+      (∃ p ∈ G, ∃ σ, ZFSet.pair ξ σ ∈ p) ∧
+      coordSet (genericSet (P S hγ) G) ξ = readSet H :=
+  let ⟨H, hH', _, h⟩ := exists_coord_read hS hG hξ hξE hξγ
+  ⟨H, hH', hS.step ξ hξ hξE _ _ (hH _ _), h⟩
+
+/-- The set decoded from an ordinary coordinate `ξ` is added over the model of the stage `ξ` by
+the forcing for the tower of this stage, and this gives the model of the next stage. -/
+theorem exists_coord_ordinary (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (hξO : ξ ∈ O)
+    (hξγ : ξ ∈ γ) (hH : SelectiveAt S E hξ) :
+    let hK := csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hξ) hγ
+      ((csIter_isOrdinal S hγ).isTransitive _ hξγ) hG
+    ∃ H, ∃ hH' : IsGeneric (coidealPoset (hH _ hK)) H,
+      (∀ (hs : insert ξ ξ ∈ insert κ κ)
+        (hJ : IsGeneric (P S hs) {p | p ∈ (P S hs).P ∧ p ∈ G}),
+        (M.extend _ hJ).carrier = ((M.extend _ hK).extend _ hH').carrier) ∧
+      ((M.extend _ hK).extend _ hH').carrier ⊆ (M.extend _ hG).carrier ∧
+      coordSet (genericSet (P S hγ) G) ξ = towerSet (M.extend _ hK).carrier H := by
+  intro hK
+  have h := exists_coord_read hS hG hξ (hS.ordinary_subset hξO) hξγ
+  dsimp only at h
+  rw [(hS.ordinary ξ hξ hξO _ hK).trans (stepPoset_pos (hH _ hK))] at h
+  obtain ⟨H, hH', h1, h2, -, h3⟩ := h
+  exact ⟨H, hH', h1, h2, h3.trans (readSet_coidealPoset hH')⟩
 
 /-- The members of the tower are the decoded sets. -/
 theorem mem_tower_iff (hG : IsGeneric (P S hγ) G)
@@ -158,12 +191,12 @@ theorem mem_tower_iff (hG : IsGeneric (P S hγ) G)
       exact .inr ⟨ξ, hd, hξ, rfl⟩
   · rintro (rfl | ⟨ξ, hξγ, hξE, rfl⟩)
     · exact ⟨omega_mem, .inl rfl⟩
-    · have hξ := mem_κ S hγ hξγ
-      obtain ⟨H, hH, hsub, ⟨p, hp, σ, h⟩, he⟩ := exists_coord hS hG hξ hξE hξγ
+    · have hξ := csIter_subset_kappa S hγ hξγ
+      obtain ⟨H, hH, hP, hsub, ⟨p, hp, σ, h⟩, he⟩ := exists_coord hS hG hξ hξE hξγ
         (hsel ξ hξ hξE hξγ)
       refine ⟨?_, .inr ⟨ξ, hξE, ⟨p, hg.mpr hp, σ, h⟩, rfl⟩⟩
       rw [he]
-      exact hsub (towerSet_mem _ _ hH)
+      exact hsub (hP.mem _ hH)
 
 /-- The tower is decreasing modulo finite sets. -/
 theorem coordSet_almostSubset {ξ' : ZFSet.{u}}
@@ -172,18 +205,18 @@ theorem coordSet_almostSubset {ξ' : ZFSet.{u}}
     AlmostSubset (coordSet (genericSet (P S hγ) G) ξ) (coordSet (genericSet (P S hγ) G) ξ') := by
   have hγo := csIter_isOrdinal S hγ
   rcases (hγo.mem hξγ').mem_trichotomous (hγo.mem hξγ) with hlt | rfl | hlt
-  · have hξ := mem_κ S hγ hξγ
-    have hξ' := mem_κ S hγ hξγ'
+  · have hξ := csIter_subset_kappa S hγ hξγ
+    have hξ' := csIter_subset_kappa S hγ hξγ'
     have hsub := hγo.isTransitive _ hξγ
     have hsel' ξ₁ (hξ₁ : ξ₁ ∈ κ) (h : ξ₁ ∈ E) (h' : ξ₁ ∈ ξ) := hsel ξ₁ hξ₁ h (hsub h')
     have hK := csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hξ) hγ hsub hG
-    obtain ⟨H, hH, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (hsel ξ hξ hξE hξγ)
+    obtain ⟨H, hH, hP, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (hsel ξ hξ hξE hξγ)
     rw [he, ← coordSet_restrict hS (hδ := ZFSet.mem_insert_of_mem κ hξ) hsub hG hξ' hξE' hlt]
     have hT := (mem_tower_iff hS hK hsel').mpr (.inr ⟨ξ', hlt, hξE', rfl⟩)
     have hc := hsel ξ hξ hξE hξγ _ hK
     have hgN := genericSet_mem_genericExtension (P S (ZFSet.mem_insert_of_mem κ hξ))
       hK.toIsFilter
-    refine towerSet_almostSubset hH (mem_tower.mp hT).1 fun X hX ↦ ?_
+    refine hP.almost _ hH _ (mem_tower.mp hT).1 fun X hX ↦ ?_
     refine (hc.split X hX _ (mem_tower.mp hT).1).resolve_right fun h ↦ ?_
     obtain ⟨k, hk⟩ := nonempty_of_inf ((mem_positive.mp h).2.2 _ hT)
     exact (ZFSet.mem_sdiff.mp (ZFSet.mem_inter.mp hk).1).2 (ZFSet.mem_inter.mp hk).2
@@ -193,7 +226,7 @@ theorem coordSet_almostSubset {ξ' : ZFSet.{u}}
 /-- The tower is directed. -/
 theorem directed_tower
     (hsel : ∀ ξ (hξ : ξ ∈ κ), ξ ∈ E → ξ ∈ γ → SelectiveAt S E hξ) (hG : IsGeneric (P S hγ) G) :
-    Directed (M.extend _ hG).carrier
+    AlmostDirected (M.extend _ hG).carrier
       (tower (M.extend _ hG).carrier E (genericSet (P S hγ) G)) := by
   have hγo := csIter_isOrdinal S hγ
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
@@ -201,9 +234,9 @@ theorem directed_tower
       IsInfiniteSubOmega T := by
     rcases (mem_tower_iff hS hG hsel).mp hT with rfl | ⟨ξ, hξγ, hξE, rfl⟩
     · exact ⟨fun _ h ↦ h, fun n hn ↦ ⟨_, ZFSet.omega_succ hn, ZFSet.mem_insert _ _⟩⟩
-    · have hξ := mem_κ S hγ hξγ
-      obtain ⟨H, hH, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (hsel ξ hξ hξE hξγ)
-      exact he ▸ towerSet_inf hH
+    · have hξ := csIter_subset_kappa S hγ hξγ
+      obtain ⟨H, hH, hP, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (hsel ξ hξ hξE hξγ)
+      exact he ▸ hP.inf _ hH
   refine ⟨tower_mem (hMN hS.mem) (genericSet_mem_genericExtension _ hG.toIsFilter),
     mem_tower.mpr ⟨omega_mem, .inl rfl⟩, fun _ ↦ hinf, fun T hT T' hT' ↦ ?_⟩
   rcases (mem_tower_iff hS hG hsel).mp hT with rfl | ⟨ξ, hξγ, hξE, rfl⟩
@@ -216,22 +249,6 @@ theorem directed_tower
   · exact ⟨_, hT, .of_subset fun _ h ↦ h, .of_subset fun _ h ↦ h⟩
   · exact ⟨_, hT, .of_subset fun _ h ↦ h, coordSet_almostSubset hS hsel hG hξγ hξE hξγ' hξE'
       ((hγo.mem hξγ).isTransitive _ h)⟩
-
-omit hS in
-/-- A smallest member gives a countable base. -/
-theorem base_of_min {N : Set ZFSet.{u}} [TransitiveModel N] {T A : ZFSet.{u}}
-    (hTN : T ∈ N) (hA : A ∈ T) (h : ∀ B ∈ T, AlmostSubset A B) : HasCountableBase N T := by
-  have hAN := trans hTN hA
-  have hf : ZFSet.IsFunc ZFSet.omega T (ZFSet.prod ZFSet.omega {A}) := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨A, ZFSet.pair_mem_prod.mpr
-      ⟨hn, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
-        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
-    obtain ⟨n, hn, B, hB, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_singleton.mp hB ▸ hA⟩
-  refine ⟨_, prod_mem omega_mem (singleton_mem hAN), hf, fun B hB ↦ ⟨0, ?_⟩⟩
-  rw [apply_eq_of_mem (isFunction_of_isFunc hf) (ZFSet.pair_mem_prod.mpr
-    ⟨zfNat_mem_omega 0, ZFSet.mem_singleton.mpr rfl⟩)]
-  exact h B hB
 
 /-- A countable set of stages below which all members of `E` lie gives a countable base. -/
 private theorem base_of_countable
@@ -250,7 +267,7 @@ private theorem base_of_countable
   have hTN : tower N E g ∈ N := hdir.mem
   have hmem {T : ZFSet.{u}} : T ∈ tower N E g ↔ _ := mem_tower_iff hS hG hsel
   rcases (isCountableIn_iff_empty_or_surj hC).mp hCc with rfl | ⟨e, he, hef, hes⟩
-  · refine base_of_min hTN hdir.top fun B hB ↦ ?_
+  · refine hasCountableBase_of_min hTN hdir.top fun B hB ↦ ?_
     rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
     · exact .of_subset fun _ h ↦ h
     · obtain ⟨c, hc, -⟩ := h ξ hξ hξE
@@ -279,9 +296,10 @@ private theorem base_of_countable
 
 /-- If no countable set of stages is cofinal, the members of the tower decide all sequences. -/
 private theorem decides_of_not_countable
+    (hO : ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ O ∧ c ∈ ξ)
     (hsel : ∀ ξ (hξ : ξ ∈ κ), ξ ∈ E → ξ ∈ γ → SelectiveAt S E hξ) (hG : IsGeneric (P S hγ) G)
     (h : ¬ ∃ C ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier C ∧ C ⊆ γ ∧
-      ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c) : Decides (M.extend _ hG).carrier
+      ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c) : DecidesSequences (M.extend _ hG).carrier
         (tower (M.extend _ hG).carrier E (genericSet (P S hγ) G)) := by
   intro f hf hff hd
   let N := (M.extend _ hG).carrier
@@ -310,24 +328,28 @@ private theorem decides_of_not_countable
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hk⟩
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   obtain ⟨C, hC, hCc, hCγ, hCX⟩ := exists_countable_support hS.proper hG
-    (prod_mem hω hω) 
+    (prod_mem hω hω)
     (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega) hX hXs
   push Not at h
-  obtain ⟨ξ, hξγ, hξE, hξC⟩ := h C (hMN hC) (by
+  obtain ⟨ξ₀, hξγ₀, -, hξC₀⟩ := h C (hMN hC) (by
     obtain ⟨j, hj, h⟩ := hCc
     exact ⟨j, hMN hj, h⟩) hCγ
+  obtain ⟨ξ, hξγ, hξO, hξ₀⟩ := hO ξ₀ hξγ₀
+  have hξE := hS.ordinary_subset hξO
+  have hξC : ∀ c ∈ C, ¬ ξ ⊆ c := fun c hc h ↦
+    hξC₀ c hc (((hγo.mem hξγ).isTransitive _ hξ₀).trans h)
   have hCξ : C ⊆ ξ := fun c hc ↦ by
     rcases (hγo.mem (hCγ hc)).mem_trichotomous (hγo.mem hξγ) with h | rfl | h
     · exact h
     · exact (hξC _ hc fun _ h ↦ h).elim
     · exact (hξC _ hc ((hγo.mem (hCγ hc)).isTransitive _ h)).elim
-  have hξ := mem_κ S hγ hξγ
+  have hξ := csIter_subset_kappa S hγ hξγ
   have hsub := hγo.isTransitive _ hξγ
   have hK := csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hξ) hγ hsub hG
   let V := (M.extend _ hK).carrier
   have hVN : V ⊆ N := ProperPreservation.restrict_extension_subset hsub hG
   have hXV : X ∈ V := hCX ξ (ZFSet.mem_insert_of_mem κ hξ) hsub hCξ
-  obtain ⟨H, hH, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (hsel ξ hξ hξE hξγ)
+  obtain ⟨H, hH, -, -, he⟩ := exists_coord_ordinary hS hG hξ hξO hξγ (hsel ξ hξ hξE hξγ)
   have hsl (n : ℕ) : apply f (zfNat n) ∈ powersetIn V ZFSet.omega := by
     refine (mem_powersetIn omega_mem).mpr ⟨?_, hfo n⟩
     have : apply f (zfNat n) = ZFSet.sep (fun k ↦ ZFSet.pair (zfNat n) k ∈ X) ZFSet.omega :=
@@ -365,7 +387,7 @@ private theorem decides_of_not_countable
   exact ZFSet.pair_mem_prod.mpr ⟨hn, hsl n⟩
 
 /-- **Selectivity.** At all stages in `E` the coideal of the tower is selective. -/
-theorem selectiveAt (hE : Spaced κ E) : ∀ γ (hγ : γ ∈ κ), γ ∈ E → SelectiveAt S E hγ := by
+theorem selectiveAt (hE : SpacedBy κ E O) : ∀ γ (hγ : γ ∈ κ), γ ∈ E → SelectiveAt S E hγ := by
   intro γ
   induction γ using ZFSet.inductionOn with
   | _ γ ih =>
@@ -375,20 +397,20 @@ theorem selectiveAt (hE : Spaced κ E) : ∀ γ (hγ : γ ∈ κ), γ ∈ E → 
     refine coideal_positive hdir ?_
     have hmem {T : ZFSet.{u}} := mem_tower_iff (T := T) hS hG hsel
     rcases hE γ hγκ hγE with h | ⟨ξ, hξ, hξE, h⟩ | h
-    · refine .inl (base_of_min hdir.mem hdir.top fun B hB ↦ ?_)
+    · refine .inl (hasCountableBase_of_min hdir.mem hdir.top fun B hB ↦ ?_)
       rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
       · exact .of_subset fun _ h ↦ h
       · exact (h ξ hξ hξE).elim
-    · refine .inl (base_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩)) fun B hB ↦ ?_)
+    · refine .inl (hasCountableBase_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩))
+        fun B hB ↦ ?_)
       rcases hmem.mp hB with rfl | ⟨ξ', hξ', hξE', rfl⟩
       · exact .of_subset ZFSet.sep_subset
       · exact coordSet_almostSubset hS hsel hG hξ hξE hξ' hξE' (h ξ' hξ' hξE')
     · by_cases hc : ∃ C ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier C ∧
           C ⊆ γ ∧ ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c
       · obtain ⟨C, hC, hCc, hCγ, hcof⟩ := hc
-        exact .inl (base_of_countable hS hsel hG h hC hCc hCγ hcof)
-      · exact .inr (decides_of_not_countable hS hsel hG hc)
-
-end Tower
+        exact .inl (base_of_countable hS hsel hG (fun c hc ↦
+          let ⟨ξ, hξ, hξO, h⟩ := h c hc; ⟨ξ, hξ, hS.ordinary_subset hξO, h⟩) hC hCc hCγ hcof)
+      · exact .inr (decides_of_not_countable hS h hsel hG hc)
 
 end TopologyByExample.Forcing.CreatureTower

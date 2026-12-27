@@ -9,8 +9,8 @@ Section 2 of the paper was read by the first referee (`perfect-normality-check-1
 No statement is false and no gap was found. These places need a correction.
 
 1. **4.5, hypothesis on Σ too weak.** "A∩v_{a,n} contains, for each promise, members of 𝒯_k for infinitely many k" says nothing when 𝒫 is empty, for instance for (D,∅). Then F(v) and A_ζ need not generate a proper filter. Repair in 4.5 below.
-2. **3.1, use of 1.5.** Lemma 1.5 bounds |S(i)| by a function of i. In the library the bound depends on the earlier terms of the generic sequence (`CreatureTower/Avoid.lean`, `Sparse.lean`, read). Repair in section 3; the lemma is in fact not needed for 3.1.
-3. **3.1, "This is all the library uses", as a remark on Lean.** The mathematics is right, but the compiled theorems do not apply as they stand: `UsesTower` fixes the iterand at each stage of E, and `decides_of_not_countable` takes any stage of E. The new stage has to be admitted and the choice of stage changed (section 3).
+2. **3.1, use of 1.5.** Lemma 1.5 bounds |S(i)| by a function of i. In the library the bound depends on the earlier terms of the generic sequence (`Mathias/CoidealAvoid.lean`, `CreatureTower/Sparse.lean`, read). Repair in section 3; the lemma is in fact not needed for 3.1.
+3. **3.1, "This is all the library uses", as a remark on Lean.** The mathematics is right, but the compiled theorems do not apply as they stand: `UsesTower` (now `UsesSteps`) fixes the iterand at each stage of E, and `decides_of_not_countable` takes any stage of E. The new stage has to be admitted and the choice of stage changed (section 3).
 4. **3.2.** `LaverAlternation.IsIterand` is a closed list, as the paper says itself. The one-step theorem for the tests with values has to be proved again for the new poset; I checked that the argument carries over (section 4). It is not a corollary of the compiled theorem.
 5. **4.1.** The model does not decide E, and I could not decide it (section 6). So 4.1 realises N for no single row.
 
@@ -72,7 +72,7 @@ Dow and Tall: PFA(S)[S] gives compactness for countably compact regular spaces w
 *Borel conjecture, simpler than in the paper.* `sparseAgreementIn_of_tower` uses one tower stage above the stage where the set of reals appears. Take an ordinary one. Then neither 1.5 nor the growth of T_λ is needed, only localization along ordinary sets, which is the previous list.
 *Rest.* The Q-set: each Y is treated at late odd stages. b, s: ordinary tower stages. cov(M)=aleph1: the family x avoids slaloms of the last model. T: 1.2 and the library. Isomorphism condition: size aleph1. N: reflection as in 7.2 of part 9b, and {r(2i+1)} destroys the space. QED
 
-*For Lean:* replace the fixed iterand in `UsesTower` by "at each stage of E a poset with the Laver property and the isomorphism condition, which keeps Souslin trees and adds an infinite set almost contained in the earlier ones", ask for cofinally many ordinary stages, and use these in `decides_of_not_countable` and `sparseAgreementIn_of_tower`.
+*For Lean:* replace the fixed iterand in `UsesTower` (now `UsesSteps`) by "at each stage of E a poset with the Laver property and the isomorphism condition, which keeps Souslin trees and adds an infinite set almost contained in the earlier ones", ask for cofinally many ordinary stages, and use these in `decides_of_not_countable` and `sparseAgreementIn_of_tower`.
 
 ## 4. Theorem 3.2
 

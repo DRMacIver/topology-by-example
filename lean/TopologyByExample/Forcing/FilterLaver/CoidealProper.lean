@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoidealTree
 
-open TransitiveModel Mathias CreatureTower PPointLimit
+open TransitiveModel Mathias PPointLimit
 open LaverHitting (definable2_predense)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]

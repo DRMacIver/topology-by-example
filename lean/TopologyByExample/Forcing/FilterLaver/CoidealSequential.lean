@@ -208,10 +208,10 @@ theorem coideal_positives (hs : IsSequentialIn N o v) (ho : o ∈ N) (hv : v ∈
 
 /-- Mathias forcing relative to the positive sets of a sequential family adds an infinite
 pseudo-intersection of the family. -/
-theorem isFilledIn_towerPoset (M : CTM.{u}) (hs : IsSequentialIn M.carrier o v)
+theorem isFilledIn_coidealPoset (M : CTM.{u}) (hs : IsSequentialIn M.carrier o v)
     (ho : o ∈ M.carrier) (hv : v ∈ M.carrier) (hH : Coideal M.carrier (positives M.carrier o v))
-    {G : Set ZFSet.{u}} (hG : IsGeneric (towerPoset hH) G) :
-    IsFilledIn (M.extend (towerPoset hH) hG).carrier o v := by
+    {G : Set ZFSet.{u}} (hG : IsGeneric (coidealPoset hH) G) :
+    IsFilledIn (M.extend (coidealPoset hH) hG).carrier o v := by
   have hi := towerSet_inf hG
   refine ⟨towerSet M.carrier G, towerSet_mem M hH hG, fun k hk ↦ ?_, fun a ha ↦ ?_⟩
   · obtain ⟨n, hn, hkn⟩ := hi.2 k hk

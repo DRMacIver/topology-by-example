@@ -65,15 +65,15 @@ def CodeLeOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) (v H : ZFSet.{u}) : Pr
     CodeOn W ρ t G (ρ 0) ∧ CodeOn W ρ s F (ρ 1) ∧ StrongerOn ρ t G s F
 
 /-- The formula for sequential families. -/
-@[no_expose] def SeqOn (W : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop := SeqAt W w o v
+@[no_expose] def SeqOn (W : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop := IsSequentialAt W w o v
 
 /-- Sequential families are given by a formula. -/
 theorem pure_seqOn (w o v : ℕ) :
-    PureFormula (fun (W : Set ZFSet.{u}) ρ ↦ SeqOn W (ρ w) (ρ o) (ρ v)) := seqAt_def w o v
+    PureFormula (fun (W : Set ZFSet.{u}) ρ ↦ SeqOn W (ρ w) (ρ o) (ρ v)) := isSequentialAt_def w o v
 
 /-- The formula expresses that the family is sequential in the model. -/
 theorem seqOn_iff {N : Set ZFSet.{u}} {o v : ZFSet.{u}} :
-    SeqOn N ZFSet.omega o v ↔ IsSequentialIn N o v := seqAt_iff
+    SeqOn N ZFSet.omega o v ↔ IsSequentialIn N o v := isSequentialAt_iff
 
 /-- The formula for the order of the forcing of a stage. -/
 def FillOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
@@ -204,12 +204,12 @@ theorem fillStep_neg (h : ¬ (Coideal N (positive N T) ∧ IsSequentialIn N o v)
 
 /-- A property of the forcings of all kinds. -/
 theorem fillStep_cases {Φ : ForcingPoset N → Prop}
-    (h1 : ∀ H (h : Coideal N H), Φ (towerPoset h)) (h2 : Φ (mathiasPoset N))
-    (h3 : ∀ C (hC : Family N C), Φ (codedPoset hC hJ hJc)) :
+    (h1 : ∀ H (h : Coideal N H), Φ (coidealPoset h))
+    (h2 : ∀ C (hC : Family N C), Φ (codedPoset hC hJ hJc)) :
     Φ (fillStep N T hJ hJc ho hne hv) := by
   by_cases h : Coideal N (positive N T) ∧ IsSequentialIn N o v
-  · exact fillStep_pos hJ hJc ho hne hv h.1 h.2 ▸ h3 _ _
-  · exact fillStep_neg hJ hJc ho hne hv h ▸ stepPoset_cases h1 h2
+  · exact fillStep_pos hJ hJc ho hne hv h.1 h.2 ▸ h2 _ _
+  · exact fillStep_neg hJ hJc ho hne hv h ▸ stepPoset_cases h1
 
 end Step
 
@@ -334,13 +334,11 @@ def fillData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) (ho : o ∈ 
     fillStep N (CreatureTower.tower N E g) (hN hJ) hJc (hN ho) hne (famOf_mem (hN ho) hc hg)
   poset_one := fun N _ hN _ _ _ _ ↦
     fillStep_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) (hN hJ) hJc (hN ho) hne _
-      (fun _ _ ↦ rfl) rfl fun _ _ ↦ rfl
+      (fun _ _ ↦ rfl) fun _ _ ↦ rfl
   poset_subset := fun N _ hN _ _ _ _ ↦
     fillStep_cases (Φ := fun Q ↦ ∀ p ∈ Q.P, p ⊆ finSeqs ZFSet.omega) (hN hJ) hJc (hN ho) hne _
       (fun H h p hp ↦ by
-        obtain ⟨s, A, -, rfl⟩ := (mem_towerP h).mp hp
-        exact ZFSet.sep_subset) (fun p hp ↦ by
-        obtain ⟨s, A, -, rfl⟩ := mem_mathiasP.mp hp
+        obtain ⟨s, A, -, rfl⟩ := (mem_coidealP h).mp hp
         exact ZFSet.sep_subset) fun _ hC ↦ codedPoset_subset hC (hN hJ) hJc
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
     refine fillOn_iff (ρ := BoundedQSet.assign (fillConsts E o J) c g σ τ) (fun i ↦ ?_) (hN hJ)

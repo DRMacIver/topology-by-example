@@ -66,7 +66,7 @@ private theorem exists_level_one {Q : ForcingPoset M.carrier}
     { le := fun a b ↦ a.val ⊆ b.val
       le_refl := fun _ _ h ↦ h
       le_trans := fun _ _ _ h k _ hz ↦ k (h hz) }
-  obtain ⟨y, -, t, ht, htr, htF, hdec⟩ := S.exists_decided (σ := σ) (p := r)
+  obtain ⟨y, -, t, ht, htr, htF, hdec⟩ := S.coding.exists_decided (σ := σ) (p := r)
     (Γ := fun y s ↦ ZFSet.pair s y.val ∈ E) (fun y s hs hsr ↦ by
       obtain ⟨t, ht, z, hz, hyz, h⟩ := hE.dense s ((hle _ _).mpr ⟨hs, hp, fun _ h ↦ hrp (hsr h)⟩)
         y.val y.property.1

@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.SmallCode
-public import TopologyByExample.Forcing.GradedFull.SmallMaster
+public import TopologyByExample.Forcing.GradedFull.SmallMove
 public import TopologyByExample.Forcing.ProperIteration.Masters
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
+import TopologyByExample.Forcing.TreePoset.Properness
 
 /-!
 # The poset of codes for small conditions
@@ -269,37 +270,16 @@ private theorem mem_nodes_iff' {c : ZFSet.{u}} : c ∈ nodes V ↔ ∃ p ∈ con
 /-- A submodel containing the poset contains the set of nodes. -/
 theorem nodes_mem_model (hK : Model V θ K) (hP : codeConds V ∈ K) : nodes V ∈ K := by
   have hP' : conds' V ∈ K := hat_codeConds (V := V) ▸ hat_mem hK hP fun _ h ↦ h
-  let U (x : ZFSet.{u}) := ZFSet.sUnion x
-  have hU {x} (hx : x ∈ K) : U x ∈ K := hK.sUnion_mem hx
-  have hm := hK.sep (hU (hU (hU (hU (hU (hU (hU hP'))))))) (P := (· ∈ nodes V))
-    (pureDelta0_nodes 0 1) [conds' V] (by simpa using hP') fun _ _ ↦ mem_nodes_iff'.symm
-  convert hm using 1
-  ext c
-  rw [ZFSet.mem_sep]
-  refine ⟨fun h ↦ ⟨?_, h⟩, fun h ↦ h.2⟩
-  obtain ⟨p, hp, a, F, rfl, Z, hF, z, hz, β, s, rfl, hc⟩ := mem_nodes_iff'.mp h
-  have hr (a b : ZFSet.{u}) : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by
-    rw [ZFSet.pair]; exact ZFSet.mem_pair.mpr (.inr rfl)
-  have h2 (a b : ZFSet.{u}) : b ∈ ({a, b} : ZFSet.{u}) := ZFSet.mem_pair.mpr (.inr rfl)
-  exact ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_,
-    ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_,
-      ZFSet.mem_sUnion.mpr ⟨_, hp, hr _ _⟩, h2 _ _⟩, hF⟩, hz⟩, hr _ _⟩, h2 _ _⟩, hc⟩
+  exact model_nodes_mem_of_iff hK hP' fun _ ↦ mem_nodes_iff'
 
 /-- An isomorphism which fixes the poset fixes the set of nodes. -/
-theorem map_nodes (H : IsoPair V θ K₁ K₂ h) (hP : codeConds V ∈ K₁)
+theorem map_nodes_code (H : IsoPair V θ K₁ K₂ h) (hP : codeConds V ∈ K₁)
     (hh : apply h (codeConds V) = codeConds V) : apply h (nodes V) = nodes V := by
   have hP' : conds' V ∈ K₁ := hat_codeConds (V := V) ▸ hat_mem H.model₁ hP fun _ h ↦ h
   have hh' : apply h (conds' V) = conds' V := by
     have := map_hat H hP (fun _ h ↦ h) (hh.symm ▸ fun _ h ↦ h)
     rwa [hh, hat_codeConds] at this
-  have hn := nodes_mem_model H.model₁ hP
-  refine eq_of_model H.model₂ (H.image hn) (nodes_mem_model H.model₂ (hh ▸ H.image hP))
-    fun y hy ↦ ?_
-  obtain ⟨x, hx, rfl⟩ := H.preimage hy
-  rw [← H.mem_iff hx hn, mem_nodes_iff', mem_nodes_iff']
-  have ht := H.transfer_list (pureDelta0_nodes 0 1) [x, conds' V] (by simp [hx, hP']) hx
-  simp only [List.map_cons, List.map_nil, hh'] at ht
-  exact ht
+  exact map_nodes_of_iff H (fun _ ↦ mem_nodes_iff') hP' hh'
 
 /-! ### Genericity -/
 
@@ -310,8 +290,8 @@ theorem hasPairedMasters_codedPoset : HasPairedMasters V (codedPoset V) := by
   change apply h (codeConds V) = codeConds V at hh
   obtain ⟨-, -, x, hx, hEx⟩ := mem_codeConds.mp hE
   obtain ⟨hxK, -, -⟩ := map_codes H hP hh hE hEK hEx
-  obtain ⟨r, h0, hr, hD, q, hq⟩ := exists_master H (nodes_mem_model H.model₁ hP)
-    (map_nodes H hP hh) hx hxK
+  obtain ⟨r, h0, hr, hD, q, hq⟩ := fusable_smallPoset.exists_master H
+    (nodes_mem_model H.model₁ hP) (map_nodes_code H hP hh) hx hxK
   obtain ⟨q', hq'V, hq'b, hq'⟩ := exists_code_cond (hq 0).1.mem_left
   have hq'm : q' ∈ codeConds V := mem_codeConds.mpr ⟨hq'V, hq'b, q, (hq 0).1.mem_left, hq'⟩
   refine ⟨q', (coded_le_iff hq'm hE hq' hEx).mpr (h0 ▸ (hq 0).1), fun D hDK hDs hd ↦ ?_⟩

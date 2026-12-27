@@ -66,10 +66,10 @@ private theorem exists_level_one {Q : ForcingPoset M.carrier}
     { le := fun a b ↦ a.val ⊆ b.val
       le_refl := fun _ _ h ↦ h
       le_trans := fun _ _ _ h k _ hz ↦ k (h hz) }
-  obtain ⟨q, hq, hqr, hqF, hqw⟩ := S.exists_fill hr hF hw m
+  obtain ⟨q, hq, hqr, hqF, hqw⟩ := S.coding.exists_fill hr hF hw m
   have hFω {k} (hk : k ∈ F) : k ∈ ZFSet.omega :=
     isOrdinal_omega.isTransitive _ (zfNat_mem_omega m₀) (hFm hk)
-  obtain ⟨y, -, t, ht, htq, htF, hdec⟩ := S.exists_decided (σ := σ) (p := r)
+  obtain ⟨y, -, t, ht, htq, htF, hdec⟩ := S.coding.exists_decided (σ := σ) (p := r)
     (Γ := fun y s ↦ ZFSet.pair s y.val ∈ E) (fun y s hs hsr ↦ by
       obtain ⟨t, ht, z, hz, hyz, h⟩ := hE.dense s ((hle _ _).mpr ⟨hs, hp, fun _ h ↦ hrp (hsr h)⟩)
         y.val y.property.1
@@ -193,7 +193,7 @@ private theorem exists_bounded {Q : ForcingPoset M.carrier}
   refine ⟨q, (hle _ _).mpr ⟨hq, hp, hqp⟩, δ, hL.level, hL.bounded hE fun i s hs ↦ ?_⟩
   obtain ⟨F, -, m, hFm, -, r, -, -, hqr, -, hdec⟩ := hfus i
   obtain ⟨hs, -, hsq⟩ := (hle _ _).mp hs
-  obtain ⟨t, ht, hts, htF⟩ := S.exists_total hs m
+  obtain ⟨t, ht, hts, htF⟩ := S.coding.exists_total hs m
   obtain ⟨-, -, x, -, hx, h⟩ := hRi.mp (hdec t ht (fun _ h ↦ hqr (hsq (hts h)))
     fun k hk ↦ htF k (hFm hk))
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx

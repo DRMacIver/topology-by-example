@@ -180,11 +180,12 @@ theorem definable_isStage : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2
 
 /-! ### Existence -/
 
-/-- **There is a stage for all data in the model**, with marks from any given infinite set in the
-model. -/
+/-- **There is a stage for all data in the model**, such that the marks are taken from the rows of a
+given set in the model. -/
 theorem exists_isStage {G y : Set ℕ} (hG : G ∈ reals V) (hyV : y ∈ reals V)
-    (hy : ∀ m, ∃ k ∈ y, m ≤ k) :
-    ∃ U ∈ reals V, IsStage G U ∧ ∀ j v, InRow U 0 (j + 1) v → v.unpair.1 ∈ y := by
+    (hy : ∀ j m : ℕ, ∃ k ∈ {k | Nat.pair j k ∈ y}, m ≤ k) :
+    ∃ U ∈ reals V, IsStage G U ∧ ∀ j v, InRow U 0 (j + 1) v →
+      Nat.pair j v.unpair.1 ∈ y := by
   have hA := arithClosed_reals (V := V)
   have hyA : Ar (reals V) (fun n : ℕ ↦ n ∈ y) := by
     unfold Ar; simpa using hyV
@@ -192,9 +193,9 @@ theorem exists_isStage {G y : Set ℕ} (hG : G ∈ reals V) (hyV : y ∈ reals V
       (treesOf G) i m.unpair.2 x.unpair.1 x.unpair.2 ↔ Q (i, m, x) :=
     ⟨_, uar_advance.ar hG hG, fun _ _ _ ↦ Iff.rfl⟩
   obtain ⟨f, hf0, hf, hfA⟩ := Ar.exists_seq hA
-    (R := fun j v v' ↦ v'.unpair.1 ∈ y ∧ Q (j, v, v'))
-    (by arith hA [hQ, hyA, Primrec.unpair]) fun j v ↦ by
-      obtain ⟨z, B, hz, hs⟩ := exists_advance (setsOf G) (treesOf G) hy j v.unpair.2
+    (R := fun j v v' ↦ Nat.pair j v'.unpair.1 ∈ y ∧ Q (j, v, v'))
+    (by arith hA [hQ, hyA, Primrec₂.natPair, Primrec.unpair]) fun j v ↦ by
+      obtain ⟨z, B, hz, hs⟩ := exists_advance (setsOf G) (treesOf G) (hy j) j v.unpair.2
       exact ⟨Nat.pair z B, by simpa using hz, (h _ _ _).mp (by simpa using hs)⟩
   obtain ⟨F, hF, hFf⟩ : ∃ F : ℕ × ℕ → Prop, Ar (reals V) F ∧ ∀ j v, f j = v ↔ F (j, v) :=
     ⟨_, hfA, fun _ _ ↦ Iff.rfl⟩

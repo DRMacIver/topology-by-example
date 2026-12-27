@@ -26,8 +26,8 @@ namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N C Ω B A e Y P U T l p g g₀ i r : ZFSet.{u}}
-  {n₀ : ℕ} {F : List ℕ}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N C Ω B A e P U T l p g g₀ i r : ZFSet.{u}}
+  {W : ZFSet.{u} → ZFSet.{u} → Prop} {n₀ : ℕ} {F : List ℕ}
 
 /-- The system given by a sequence of conditions and a row of `B`. -/
 def sysOf (B e i g : ZFSet.{u}) : Sys where
@@ -141,9 +141,9 @@ theorem ar_entOf (hg : g ∈ N) (hgP : ∀ a, cond g a ∈ P) (hU : U ∈ N) (hT
 end Arithmetical
 
 /-- A row of the tower which almost avoids the domains of all members of a sequence. -/
-theorem exists_index (S : Setting V B A e Y) (h : ArithModel V θ N)
-    (hP : Params N (Cnd V B A e Y) A e) (hB : B ∈ N) (hg : g ∈ N)
-    (hgP : ∀ a, cond g a ∈ Cnd V B A e Y) :
+theorem exists_index (S : RowCoding V B A e P W) (h : ArithModel V θ N)
+    (hP : Params N P A e) (hB : B ∈ N) (hg : g ∈ N)
+    (hgP : ∀ a, cond g a ∈ P) :
     ∃ i ∈ N, i ∈ aleph1In V ∧ ∀ a, ∀ᶠ k : ℕ in Filter.atTop,
       ZFSet.pair i (zfNat k) ∈ B → Free e (cond g a) (zfNat k) := by
   have hne := h.nonempty
@@ -152,7 +152,7 @@ theorem exists_index (S : Setting V B A e Y) (h : ArithModel V θ N)
   have h1 : aleph1In V ∈ N :=
     elemSubmodel_aleph1In_mem hm.mem hm.regular hm.large hm.elem.2.2 hne
   have h2 := hP.carrier
-  let R i := ∀ a ∈ ZFSet.omega.{u}, ∃ r ∈ Cnd V B A e Y, IsCond g a r ∧ ∃ K ∈ ZFSet.omega.{u},
+  let R i := ∀ a ∈ ZFSet.omega.{u}, ∃ r ∈ P, IsCond g a r ∧ ∃ K ∈ ZFSet.omega.{u},
     ∀ k ∈ ZFSet.omega.{u}, k ∉ K → ZFSet.pair i k ∈ B → Free e r k
   have hRi (i) : R i ↔ ∀ a, ∀ᶠ k : ℕ in Filter.atTop,
       ZFSet.pair i (zfNat k) ∈ B → Free e (cond g a) (zfNat k) := by
@@ -179,7 +179,7 @@ theorem exists_index (S : Setting V B A e Y) (h : ArithModel V θ N)
     have hf := definable_free S.meme
     have hC := S.memC
     obtain ⟨α, hα, h4⟩ := exists_countable_bound (N := V) omega_mem isCountableIn_omega
-      (R := fun a i ↦ ∃ r ∈ Cnd V B A e Y, (∀ s ∈ rndBinSeqs.{u}, s ∈ r ↔ ZFSet.pair a s ∈ g) ∧
+      (R := fun a i ↦ ∃ r ∈ P, (∀ s ∈ rndBinSeqs.{u}, s ∈ r ↔ ZFSet.pair a s ∈ g) ∧
         Ev fun k ↦ ZFSet.pair i k ∈ B → Free e r k) (by unfold Ev; zfdef [hf]) fun a ha ↦ by
         obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
         obtain ⟨i, hi, h5⟩ := (S.mem_iff.mp (hgP a)).2.2.2.2.1
@@ -192,11 +192,12 @@ theorem exists_index (S : Setting V B A e Y) (h : ArithModel V θ N)
   exact ⟨i, hi, hi1, (hRi i).mp h3⟩
 
 /-- Conditions can be extended to be defined almost everywhere on a row of `A`. -/
-theorem exists_alm (S : Setting V B A e Y) (hr : r ∈ Cnd V B A e Y) (hf : Off e r F)
-    (hl : l ∈ aleph1In V) : ∃ t ∈ Cnd V B A e Y, t ⊆ r ∧ Off e t F ∧ Alm A e l t := by
+theorem exists_alm (S : RowCoding V B A e P W) (hr : r ∈ P) (hf : Off e r F)
+    (hl : l ∈ aleph1In V) : ∃ t ∈ P, t ⊆ r ∧ Off e t F ∧ Alm A e l t := by
   obtain ⟨m, hm⟩ := setOf_subset F
   obtain ⟨t, ht, htr, h1, h2⟩ := S.exists_decide hr (setOf_mem F) hl hm
-  refine ⟨t, ht, htr, fun k hk ↦ h1 _ (zfNat_mem_natSet.mpr hk) (hf k hk), ?_⟩
+  refine ⟨t, ht, htr, fun k hk ↦ h1 _ (zfNat_mem_omega k)
+    (fun _ ↦ zfNat_mem_natSet.mpr hk) (hf k hk), ?_⟩
   obtain ⟨K, hK⟩ := Filter.eventually_atTop.mp h2
   refine ⟨_, zfNat_mem_omega K, fun k hk hkK ↦ ?_⟩
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -217,13 +218,13 @@ theorem both_last {s : ZFSet.{u}} (h : Tab C Ω P U n₀ p) {w : Node} {n c x y 
   omega
 
 /-- The trees of walks through a closed sequence are positive. -/
-theorem rich_sysOf (S : Setting V B A e Y) (hg : Closed (Cnd V B A e Y) A e U T l g₀ g)
+theorem rich_sysOf (S : RowCoding V B A e P W) (hg : Closed P A e U T l g₀ g)
     (hi : ∀ a, ∀ᶠ k : ℕ in Filter.atTop,
       ZFSet.pair i (zfNat k) ∈ B → Free e (cond g a) (zfNat k))
-    (hl : l ∈ aleph1In V) (hU : Tab C Ω (Cnd V B A e Y) U n₀ p)
-    (hT : ∀ n c, Tab C Ω (Cnd V B A e Y) (shade (Cnd V B A e Y) T [] n c) n p) {n c : ℕ}
+    (hl : l ∈ aleph1In V) (hU : Tab C Ω P U n₀ p)
+    (hT : ∀ n c, Tab C Ω P (shade P T [] n c) n p) {n c : ℕ}
     (hn : n₀ ≤ n) :
-    Rich C Ω (sysOf B e i g) (decOf (Cnd V B A e Y) e U T p g n c) n := by
+    Rich C Ω (sysOf B e i g) (decOf P e U T p g n c) n := by
   have hb := hU.inter (hT n c) hn
   refine ⟨fun s u hu ⟨h1, h2⟩ hf F hF hFf b hbΩ m ↦ ?_, fun a ↦ ?_,
     fun s u x y hu hxy ⟨h1, h2⟩ ↦ ⟨h1, fun t ht hts hf ↦ ?_⟩⟩

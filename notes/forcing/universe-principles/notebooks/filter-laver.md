@@ -46,13 +46,13 @@ All files in `lean/TopologyByExample/Forcing/FilterLaver/`.
 - Properness and Souslin trees need no diagonal intersections; `diag` is used only for the Laver property.
 - `CoidealSequential.coideal_positives`: H(v) is a selective coideal: split from (0), diag from (P) and (R). (Q) is not used.
 - `CoidealMixed.exists_step`: coideal H(v) at even length, a given selective coideal at odd length.
-- Mathias forcing with H(v) fills v (`isFilledIn_towerPoset`) but cannot replace the poset: for 6B it adds an unsplit real at
+- Mathias forcing with H(v) fills v (`isFilledIn_coidealPoset`) but cannot replace the poset: for 6B it adds an unsplit real at
   each step, so s = aleph_1 fails; for 2B the tower and v need one common step at stages of cofinality aleph_1.
 
 ## 6. Cell 2B (`Step*.lean`)
-- `StepDecode`: `UsesSteps S E O` (changed `UsesTower`): at each stage of E something that `Prolongs` the tower; O = ordinary stages.
-  `StepSelective`: `SpacedBy`, `selectiveAt`. `StepSpec`: Laver, Souslin, Borel, Q-set tools for `UsesSteps`.
-- `StepAssembly`: `IsEvenPart A O`; with it `last_model`, `small_conditions`, `preserves_souslin`, as in `CreatureTower/Assembly`.
+- `CreatureTower/Decode`: `UsesSteps S E O`: at each stage of E something that `Prolongs` the tower; O = ordinary stages.
+  `CreatureTower/Selective`: `SpacedBy`, `selectiveAt`. `CreatureTower/Spec`: Laver, Souslin, Borel, Q-set tools for `UsesSteps`.
+- `CreatureTower/Assembly`: `IsEvenPart A O`; with it `last_model`, `small_conditions`, `preserves_souslin`.
 - `StepCode`, `StepPoset`: a copy of the coideal poset on small codes, so that names stay small. `StepFormula`, `StepIterand`:
   `fillSpec`: at beta fill the family `famOf o (entry b beta)` if it is sequential there, ordinary step otherwise.
 - `StepReflect`: `exists_closureTest(_sequential)` for countable supports. `StepFilled`: `exists_stationary_book` (GCH and
