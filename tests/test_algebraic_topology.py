@@ -31,8 +31,11 @@ spec.loader.exec_module(survey)
     ("IsCoveringMap", "covering"),
     ("evenly covered", "covering"),
     ("singular chains", "homology"),
+    ("a chain map", "homology"),
+    ("shape theory", "homotopy"),
     ("Künneth", "homology"),
     ("H₁(X)", "homology"),
+    ("H₁ (X)", "homology"),
     (r"H^{2}(X)", "cohomology"),
     ("CWHopf.cap", "cohomology"),
     ("cup product", "cohomology"),
@@ -56,6 +59,10 @@ def test_concepts_and_stem_shortcuts(text, topic):
     "π₁, π₂ ∈ S_ℕ",
     "(π₁ : L → Y₁) (π₂ : L → Y₂)",
     "IsClosedMap π₂ (S := V)",
+    "exists_antichain_map",
+    "the shape of a node",
+    "hself H₁ (ucl_one_mem hB hH₁) x",
+    "max H₁ (b ∧ γ)",
 ])
 def test_ambiguous_vocabulary(text):
     assert not survey.topics(text)

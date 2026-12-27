@@ -79,7 +79,7 @@ PATTERNS = {
         r"whitehead(?:product|theorem|equiv)|homotopy[- ]group|loop[- ]?space|"
         r"\bcofibration|\bfibration|eckmann[- ]?hilton|suspension|wedge[- ]?sum|"
         r"smash[- ]?product|mapping[- ]?(?:cone|cylinder|torus)|unstablepoint|"
-        r"homotopically[- ]?unstable|\bshape (?:theory|equiv|of a)|nullhomoto|"
+        r"homotopically[- ]?unstable|\bshape[- ](?:theor|equiv|dimension|morphism|group)|nullhomoto|"
         r"(?-i:\bLC(?:One|\^|¹|[ _-]one\b|\$))|CWPower|CWHopf|"
         r"pseudo[-_ ]?(?:deform|unstab)|deformation_retract|"
         r"loop[-_ ]?(?:class|space|group)|weak[- ]?equivalence|"
@@ -103,11 +103,11 @@ PATTERNS = {
     "homology": (
         r"(?<!co)homolog|acyclic|betti|euler[-_ ]?(?:characteristic|char|zero)|"
         r"haseuler|mayer[-_ ]?vietoris|k[üu]nneth|singular[-_ ]?(?:chain|complex|simplex|simplices)|"
-        r"chain[-_ ]?(?:complex|homotopy|equiv|map)|simplicial[-_ ]?(?:set|map)|"
+        r"(?<!anti)chain[-_ ]?(?:complex|homotopy|equiv|map)|simplicial[-_ ]?(?:set|map)|"
         r"eilenberg[-_ ]?zilber|alexander[-_ ]?whitney|\bexcision\b|"
         r"hurewicz[-_ ]?(?:map|hom|iso)|algebraic[-_ ]?topology|concretehsucc|"
         r"CWHopf|CWPower|singular[-_ ]?(?:boundary|subdivision)|chain[-_ ]?contraction|"
-        r"(?-i:\bH(?:[₀₁₂₃₄₅₆₇₈₉ₙ]|_\{?[0-9nk]\}?)\s*\()"
+        r"(?-i:\bH(?:[₀₁₂₃₄₅₆₇₈₉ₙ]|_\{?[0-9nk]\}?)(?:\(|\s+\([A-Z]))"
     ),
     "cohomology": (
         r"cohomolog|cochain|cup[-_ ]?(?:product|power|square)|cap[-_ ]?product|"
