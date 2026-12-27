@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.NamePools
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Names.Pools
 public import TopologyByExample.OpenProblems.Resolved.TightModel.LabelGraph
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomLarge
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 

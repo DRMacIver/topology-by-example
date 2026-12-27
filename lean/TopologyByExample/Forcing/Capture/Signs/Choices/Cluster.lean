@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Repeat
-import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Fintype.Pi
-import TopologyByExample.Forcing.Internal.Naturals
+import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Finite projections of a family of answers

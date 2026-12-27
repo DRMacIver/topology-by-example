@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 public import TopologyByExample.Forcing.Combinatorics.ClubRegular
-public import TopologyByExample.Forcing.Internal.BoundedClosure
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

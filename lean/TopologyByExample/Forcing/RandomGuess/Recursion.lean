@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Recursion on the countable ordinals for sets of natural numbers

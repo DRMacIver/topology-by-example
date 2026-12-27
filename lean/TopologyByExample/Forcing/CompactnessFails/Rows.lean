@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.Bit
 public import TopologyByExample.Forcing.CompactnessFails.Late
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Truth
 

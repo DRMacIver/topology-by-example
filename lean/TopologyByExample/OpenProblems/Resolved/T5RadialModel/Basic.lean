@@ -78,7 +78,7 @@ theorem noncompact (hb : Base (aleph1In V) Y U) (hY : aleph1In V ⊆ Y) :
     ∀ a ∈ finSubsetsIn V s.D, ∃ y ∈ aleph1In V, ∀ B ∈ a, y ∉ B := by
   intro a ha
   obtain ⟨_, hs, hf⟩ := (mem_finSubsetsIn s.mem).mp ha
-  obtain ⟨γ, hg, h⟩ := s.bounds hb _ (CohenSymmetry.finite_out hf) (fun _ h ↦ hs h)
+  obtain ⟨γ, hg, h⟩ := s.bounds hb _ (IsFiniteIn.finite hf) (fun _ h ↦ hs h)
   obtain ⟨x, hx, he⟩ := s.onto (hY hg)
   refine ⟨x, hx, fun B hB ht ↦ ?_⟩
   have hu := h B hB x ht (he.symm ▸ hg)

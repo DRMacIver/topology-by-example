@@ -9,16 +9,18 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Mathias.Model
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.ShortIteration.Model
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

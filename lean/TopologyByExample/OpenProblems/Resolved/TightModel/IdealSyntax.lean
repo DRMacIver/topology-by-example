@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Sentence
 public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A sentence for the stationary-domain P-ideal dichotomy

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

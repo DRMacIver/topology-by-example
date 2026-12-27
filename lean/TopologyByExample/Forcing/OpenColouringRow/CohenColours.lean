@@ -76,7 +76,7 @@ private theorem exists_fit (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ 
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hw, hn⟩, h⟩
     · by_contra hne
       exact h.2 (hΔ y hy y' hy' hne ▸ ZFSet.mem_inter.mpr ⟨h.1, h'.1⟩)
-  have hyf := CohenSymmetry.finite_out (hm (hBX hyB)).2.2
+  have hyf := IsFiniteIn.finite (hm (hBX hyB)).2.2
   have hyP := (hm (hBX hyB)).2.1
   -- the finitely many places with a small value
   let S : Set ZFSet.{u} := {a | ∃ v w n, ZFSet.pair v n ∈ y ∧ w ∈ v ∧ e v w < L ∧
@@ -273,11 +273,11 @@ private theorem hasCCC_colRel (M : CTM.{u}) {G : Set ZFSet.{u}}
   by_contra hu
   have hAm {p : ZFSet.{u}} (hp : p ∈ A) := (mem_colourConditions hON).mp (hanti.1 hp)
   obtain ⟨X, hX, hXA, hXu⟩ := exists_ground_subset M hG hA hF (fun p hp ↦
-    IndependentSplitting.fin_of_subset hP (CohenSymmetry.finite_out (hAm hp).2.2.1)
+    IndependentSplitting.fin_of_subset hP (IsFiniteIn.finite (hAm hp).2.2.1)
       (h1 ▸ (hAm hp).2.1)) hu
   have hXs : X ⊆ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) :=
     fun p hp ↦ IndependentSplitting.fin_of_subset hP
-      (CohenSymmetry.finite_out (hAm (hXA hp)).2.2.1) (h1 ▸ (hAm (hXA hp)).2.1)
+      (IsFiniteIn.finite (hAm (hXA hp)).2.2.1) (h1 ▸ (hAm (hXA hp)).2.1)
   have hbits {a b : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term M.carrier a)
       (hb : FilterMiller.Term M.carrier b) :
       DefinablePred M.carrier (fun ρ ↦ a ρ ∈ (↑(bits (b ρ)) : Set ℕ)) := mem_bits ha hb

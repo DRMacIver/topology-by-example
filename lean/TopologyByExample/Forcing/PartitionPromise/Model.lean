@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # No partition into `ℵ₁` closed sets with `2^ℵ₁ > 𝔠`

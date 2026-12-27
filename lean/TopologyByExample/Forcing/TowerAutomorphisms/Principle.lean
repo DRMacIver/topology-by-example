@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Sentence
-import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.InternalForms.Codes
+public import TopologyByExample.Forcing.Certificates.Sentence
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Nontrivial automorphisms of `P(ω)` modulo finite sets in transitive models

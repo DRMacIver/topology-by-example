@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.HereditaryRows.CopyLabels
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
@@ -14,7 +15,6 @@ import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Principles.Miller
+public import TopologyByExample.Forcing.Principles.SmallHitting
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Width

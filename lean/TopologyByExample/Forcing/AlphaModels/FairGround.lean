@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
 import TopologyByExample.Forcing.Arithmetic.Choice
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Fair sequences under the continuum hypothesis

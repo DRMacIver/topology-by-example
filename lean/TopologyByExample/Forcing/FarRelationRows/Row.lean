@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.FarRelationRows.CopyRows
 public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Theorems.QSetExtent
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

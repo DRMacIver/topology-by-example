@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinPair.Doubling
 

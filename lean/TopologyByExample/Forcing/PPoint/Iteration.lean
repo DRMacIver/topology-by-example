@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.PPoint.LimitPreservation
+public import TopologyByExample.Forcing.Principles.Miller
 import TopologyByExample.Forcing.PPoint.Proper
 import TopologyByExample.Forcing.ProperPreservation.Stages
 

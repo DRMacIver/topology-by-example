@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
@@ -155,7 +155,7 @@ theorem exists_thin_of_injective (hR : IsTreeOrder N R) (hRm : R ∈ N) (hρ : �
     have hYm {y n} (hy : ZFSet.pair y n ∈ f) := (ZFSet.pair_mem_prod.mp (hff.1 hy)).1
     let T : Set ZFSet.{u} := ⋃ x ∈ {x | ZFSet.pair (apply h δ) x ∈ ρ},
       {y | y ∈ δ ∧ ZFSet.pair y x ∈ R ∧ ∃ n ∈ F, ZFSet.pair y n ∈ f}
-    have hFf : {n | n ∈ F}.Finite := CohenSymmetry.finite_out (by
+    have hFf : {n | n ∈ F}.Finite := IsFiniteIn.finite (by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hF
       exact ⟨m, hasBijectionIn_refl hFN⟩)
     have hT : T.Finite := by

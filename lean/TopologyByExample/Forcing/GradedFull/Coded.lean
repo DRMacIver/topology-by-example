@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.GradedFull.SmallMove
 public import TopologyByExample.Forcing.ProperIteration.Masters
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 import TopologyByExample.Forcing.TreePoset.Properness
 
@@ -200,7 +200,7 @@ theorem map_codes (hE : E ∈ codeConds V) (hEK : E ∈ K₁) (hx : Codes V E x)
   have hsV := H.model₁.trans hsK
   have hsub : ({E} : ZFSet.{u}) ⊆ codeConds V := fun z hz ↦ ZFSet.mem_singleton.mp hz ▸ hE
   have him {z} : z ∈ apply h {E} ↔ z = apply h E := by
-    rw [H.mem_image hsK (isCountableIn_of_isFiniteIn hsV (CohenSymmetry.finite_in hsV hsf))]
+    rw [H.mem_image hsK (isCountableIn_of_isFiniteIn hsV (isFiniteIn_of_finite hsV hsf))]
     simp [eq_comm]
   have hsub' : apply h {E} ⊆ codeConds V := fun z hz ↦ him.mp hz ▸ hE'
   have hhK := hat_mem H.model₁ hsK hsub
@@ -254,7 +254,7 @@ private theorem mem_nodes_iff' {c : ZFSet.{u}} : c ∈ nodes V ↔ ∃ p ∈ con
       exact small_pair (ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In
         (ho.isTransitive _ aleph1In_mem_aleph2In hβ)) (hered_of_countable hsV
           (fun c hc ↦ node_small (hsf.1 hc))
-          (isCountableIn_of_isFiniteIn hsV (CohenSymmetry.finite_in hsV hsf.2)))
+          (isCountableIn_of_isFiniteIn hsV (isFiniteIn_of_finite hsV hsf.2)))
     · have hn := isFunction_of_isFunc hFf
       have h₁ := hFs z hz
       have h₂ := hFs z' hz'

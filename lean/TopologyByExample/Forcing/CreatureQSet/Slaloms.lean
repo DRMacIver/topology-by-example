@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Trees
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The slaloms of fixed values

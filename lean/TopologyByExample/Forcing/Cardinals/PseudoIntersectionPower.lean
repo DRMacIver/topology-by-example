@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Cardinals.CountableUnions
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

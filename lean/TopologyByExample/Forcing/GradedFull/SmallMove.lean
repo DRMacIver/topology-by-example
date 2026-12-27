@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallPoset
 public import TopologyByExample.Forcing.TreePoset.Main
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
@@ -75,7 +75,7 @@ theorem map_small (H : IsoPair V θ K₁ K₂ h) (hP : nodes V ∈ K₁)
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hβ)) ?_
   have hsV := trans fins_mem hs
   exact hered_of_countable hsV (fun c hc ↦ node_small ((mem_fins.mp hs).1 hc))
-    (isCountableIn_of_isFiniteIn hsV (CohenSymmetry.finite_in hsV (mem_fins.mp hs).2))
+    (isCountableIn_of_isFiniteIn hsV (isFiniteIn_of_finite hsV (mem_fins.mp hs).2))
 
 /-- The poset of small conditions is closed under the operations of the fusion for the poset of all
 conditions. -/

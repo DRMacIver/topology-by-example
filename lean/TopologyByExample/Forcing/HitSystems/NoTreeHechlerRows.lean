@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.HittingRows.QSetModels
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Hechler forcing, uncountable `Q`-sets and compact dense systems

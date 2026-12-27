@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!
@@ -289,7 +289,7 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
   have hFin (A : ZFSet.{u}) (hA : A ∈ finSubsetsIn M.carrier (aleph1In M.carrier)) :
       A ⊆ d.W ∧ Set.Finite {x | x ∈ A} := by
     obtain ⟨-, hA, hf⟩ := (mem_finSubsetsIn hW).mp hA
-    exact ⟨hr.index ▸ hA, CohenSymmetry.finite_out hf⟩
+    exact ⟨hr.index ▸ hA, IsFiniteIn.finite hf⟩
   obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQ1
   have hWN : d.W = aleph1In (M.extend _ hG).carrier := hr.index.trans h1.symm
   rw [← hWN] at hπf hπs

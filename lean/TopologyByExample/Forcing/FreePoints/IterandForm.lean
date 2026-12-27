@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A formula for orders which add free sets to all point families

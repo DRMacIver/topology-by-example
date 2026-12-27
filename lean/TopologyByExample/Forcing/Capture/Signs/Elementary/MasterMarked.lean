@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Distinguished
-public import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 
 /-!

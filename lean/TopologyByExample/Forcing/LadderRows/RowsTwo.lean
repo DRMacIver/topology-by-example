@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.LadderRows.TwoIterands
@@ -17,7 +19,6 @@ import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

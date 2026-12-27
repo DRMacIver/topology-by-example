@@ -6,7 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Model
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A sentence for the two-family trace principle

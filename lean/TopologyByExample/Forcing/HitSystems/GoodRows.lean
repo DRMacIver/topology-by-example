@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.HitSystems.Steps
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.FiniteNorm.AlternateModel
@@ -16,7 +17,6 @@ import TopologyByExample.Forcing.FiniteNorm.Real
 import TopologyByExample.Forcing.FiniteNorm.Souslin
 import TopologyByExample.Forcing.HitSystems.CreatureRows
 import TopologyByExample.Forcing.HitSystems.GoodFamilies
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

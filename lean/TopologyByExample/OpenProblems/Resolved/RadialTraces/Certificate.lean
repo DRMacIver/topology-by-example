@@ -5,10 +5,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Sentence
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Topology
-import TopologyByExample.Forcing.Bridge.SmallHittingBridge
+import TopologyByExample.Forcing.Principles.Coding
 
 /-!
 # Consistency of the two-family trace principle

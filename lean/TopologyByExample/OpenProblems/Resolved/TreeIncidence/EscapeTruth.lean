@@ -33,7 +33,7 @@ private theorem esc_def (o k t u z : ℕ) :
 /-- Finite sets of ground elements are in the ground, with internal finiteness. -/
 theorem ground_finite {M L : Set Z} [TransitiveModel M] {Y p : Z}
     (hy : Y ∈ M) (hp : p ⊆ Y) (hf : IsFiniteIn L p) : p ∈ finSubsetsIn M Y := by
-  obtain ⟨q, hq, hqf, he⟩ := CohenSymmetry.realise_finite (M := M) (CohenSymmetry.finite_out hf)
+  obtain ⟨q, hq, hqf, he⟩ := exists_isFiniteIn_of_finite (M := M) (IsFiniteIn.finite hf)
     (fun _ h ↦ trans hy (hp h))
   obtain rfl : q = p := ZFSet.ext he
   exact (mem_finSubsetsIn hy).mpr ⟨hq, hp, hqf⟩

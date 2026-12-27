@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

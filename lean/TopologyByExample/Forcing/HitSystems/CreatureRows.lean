@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureModel.Instance
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
@@ -15,7 +16,6 @@ import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HitSystems.Creature
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

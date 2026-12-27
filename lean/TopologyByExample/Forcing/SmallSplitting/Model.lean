@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Model
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
+public import TopologyByExample.Forcing.Principles.SmallSplitting
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Collapse.Poset
 import TopologyByExample.Forcing.SmallSplitting.Martin

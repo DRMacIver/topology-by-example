@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
-import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
 import TopologyByExample.Forcing.MeasuredModel.Later
 import TopologyByExample.Forcing.MeasuredModel.LaverPoint
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 

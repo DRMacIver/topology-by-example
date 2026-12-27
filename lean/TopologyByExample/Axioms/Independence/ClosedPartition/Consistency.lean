@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Interval
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Model
-import TopologyByExample.Forcing.Bridge.CantorTreeCoding
-import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.Principles.CantorTrees
+import TopologyByExample.Forcing.Principles.Meagre
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Small closed partitions are consistent with the failure of the continuum hypothesis
@@ -30,31 +31,13 @@ open Set Cardinal
 
 namespace TopologyByExample.Forcing.ClosedPartition
 
-open CantorTree CichonSyntax PureDelta0 TransitiveModel
-
-/-- The set-theoretic content of `PartitionIn` over a model with named parameters. -/
-private def Body : Set ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → Prop :=
-  fun M w κ C B ↦ ∃ a ∈ M, a = zfNat 2 ∧ ∃ F ∈ M, HasInjectionIn M F κ ∧
-    (∀ T ∈ F, T ⊆ B ∧ ∀ s ∈ T, ∀ t ∈ B, t ⊆ s → t ∈ T) ∧
-    (∀ S ∈ F, ∀ T ∈ F, S ≠ T → ∃ n ∈ w, ∀ s ∈ S, s ∈ T → ∃ j ∈ n, j ∉ dom s) ∧
-    (∀ s ∈ B, ∀ b ∈ a, ∃ T ∈ F, ∀ t ∈ B, t ∈ T ↔
-      ∀ p ∈ t, p ∈ s ∨ ∃ i ∈ w, p = ZFSet.pair i b ∧ i ∉ dom s) ∧
-    ∀ x ∈ C, ∃ T ∈ F, Branch B x T
-
-private theorem body_def : Expressible Body :=
-  PureFormula.ex ((isNat 2 0).toPureFormula.and (PureFormula.ex ((PureFormula.hasInjectionIn 0
-    5).and
-    ((ball 0 (isTree_def 3 0)).and
-      ((ball 0 (ball 1 ((PureDelta0.eq 1 0).not.imp (bex 8 (ball 2
-        ((mem 0 2).imp (bex 1 (PureDelta0.mem_dom 0 1).not))))))).and
-      ((ball 2 (ball 2 (bex 2 (ball 5 ((mem 0 1).iff (near_def 10 0 3 2)))))).and
-        (ball 3 (bex 1 (branch_def 4 1 0)))))).toPureFormula)))
+open CantorTree TransitiveModel
 
 /-- A closed sentence for the partition of the Cantor set. -/
 theorem exists_partition_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ PartitionIn M) :=
-  closed body_def PartitionIn fun _ ↦
-    ⟨fun ⟨_, _, h, h'⟩ ↦ by subst h; exact h', fun h ↦ ⟨_, alphabet_mem, rfl, h⟩⟩
+  HasSentence.of_uniform (by
+    unfold PartitionIn IsTree Apart Near InTreeBody cantorRealsIn; uform_auto)
 
 private theorem mem_dom_initial {x : ℕ → Bool} {n i : ℕ} :
     zfNat i ∈ dom (initial x n) ↔ i < n := by

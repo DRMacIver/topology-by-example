@@ -49,7 +49,8 @@ theorem conditions (ha : A ∈ M) (hc : IsCountableIn M A) :
   have hd : D ∈ M := prod_mem (prod_mem ha hw) h2
   have hdc : IsCountableIn M D :=
     isCountableIn_prod (prod_mem ha hw) h2 (isCountableIn_prod ha hw hc isCountableIn_omega)
-      (isCountableIn_of_isFiniteIn h2 (finite_in h2 (finite_integer (zfNat_mem_omega 2))))
+      (isCountableIn_of_isFiniteIn h2 (isFiniteIn_of_finite h2
+        (finite_integer (zfNat_mem_omega 2))))
   have hf := finSubsetsIn_mem hd
   have hfc : IsCountableIn M (finSubsetsIn M D) :=
     hasInjectionIn_finSubsetsIn hd hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hdc
@@ -62,7 +63,7 @@ theorem conditions (ha : A ∈ M) (hc : IsCountableIn M A) :
     exact ⟨hp, fun i m b h ↦ (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hs h)).1).1⟩
   rintro ⟨hp, hs⟩
   have hpm := trans (CohenSymmetry.Add M).P_mem hp
-  refine ⟨hp, hpm, ?_, finite_in hpm (finite_bits hk hp)⟩
+  refine ⟨hp, hpm, ?_, isFiniteIn_of_finite hpm (finite_bits hk hp)⟩
   intro x hx
   obtain ⟨i, m, b, rfl, h⟩ := exists_bit hk hp hx
   obtain ⟨⟨_, hw⟩, hb⟩ := bit_bounds hk hp h

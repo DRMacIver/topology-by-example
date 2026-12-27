@@ -70,7 +70,7 @@ theorem offers_iff {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
   rintro ⟨q, hq, s, hs, hsa, ⟨r, hr, hqr⟩, hbits⟩
   have up {t : ZFSet.{u}} (ht : P.Le q t) : t ∈ G := hG.upward hq ht.mem_right ht
   obtain ⟨_, hsub, hfin⟩ := (mem_finSubsetsIn aleph1In_mem).mp hs
-  refine ⟨s, CohenSymmetry.finite_out hfin, hsa, ?_,
+  refine ⟨s, IsFiniteIn.finite hfin, hsa, ?_,
     (hf _ (CohenEscape.record_mem ha hm hk hs)).mpr ⟨r, hr, up hqr⟩⟩
   intro i hi
   obtain ⟨t, ht, hqt⟩ := hbits i hi

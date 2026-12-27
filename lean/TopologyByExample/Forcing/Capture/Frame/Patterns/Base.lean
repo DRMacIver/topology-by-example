@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
@@ -224,7 +224,7 @@ theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D wide)
     have he : ∀ i ∈ clashes s t, i ∈ D := by
       rintro i ⟨j, k, h₁, -⟩
       exact (ZFSet.pair_mem_prod.mp (hs' h₁)).1
-    obtain ⟨E, -, -, hE⟩ := CohenSymmetry.realise_finite h fun _ hi ↦ trans hD (he _ hi)
+    obtain ⟨E, -, -, hE⟩ := exists_isFiniteIn_of_finite h fun _ hi ↦ trans hD (he _ hi)
     refine ⟨E, (mem_finSubsetsIn_iff hD).mpr ⟨fun i hi ↦ he _ ((hE i).mp hi),
       h.subset fun i hi ↦ (hE i).mp hi⟩, ?_⟩
     intro i _ hi j _ k _ h₁ h₂

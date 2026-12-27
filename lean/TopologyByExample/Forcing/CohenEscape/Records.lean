@@ -59,7 +59,8 @@ theorem records_small : Small M (records M) := by
 theorem observation_mem (ha : a ∈ aleph1In M) (hs : Set.Finite {i | i ∈ s}) (hsa : s ⊆ a) :
     s ∈ observations M := by
   have hsub : s ⊆ aleph1In M := fun i hi ↦ isOrdinal_aleph1In.isTransitive _ ha (hsa hi)
-  obtain ⟨t, ht, hf, he⟩ := realise_finite hs (M := M) (fun _ hi ↦ trans aleph1In_mem (hsub hi))
+  obtain ⟨t, ht, hf, he⟩ := exists_isFiniteIn_of_finite hs (M := M)
+    (fun _ hi ↦ trans aleph1In_mem (hsub hi))
   have heq : t = s := ZFSet.ext he
   subst t
   exact (mem_finSubsetsIn aleph1In_mem).mpr ⟨ht, hsub, hf⟩

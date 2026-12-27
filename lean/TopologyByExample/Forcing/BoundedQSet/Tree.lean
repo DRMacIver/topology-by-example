@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.BoundedQSet.Decide
-import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
-public import TopologyByExample.Forcing.ProperIteration.Guarded
-import TopologyByExample.Forcing.LindelofCones.Syntax
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.ProperIteration.Guarded
+import TopologyByExample.Forcing.BoundedQSet.Decide
+import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.TreePoset.Iso

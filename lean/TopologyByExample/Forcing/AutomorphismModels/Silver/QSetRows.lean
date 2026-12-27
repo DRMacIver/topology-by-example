@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 
 /-!

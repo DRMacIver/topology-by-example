@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Poset
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

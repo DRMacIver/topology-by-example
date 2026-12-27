@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.FarRelationRows.Uniformity
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
 import TopologyByExample.Forcing.FarRelationRows.TreePosets
 import TopologyByExample.Forcing.FarRelationRows.TreeRows
@@ -16,7 +17,6 @@ import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

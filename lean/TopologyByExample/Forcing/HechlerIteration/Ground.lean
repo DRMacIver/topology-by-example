@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

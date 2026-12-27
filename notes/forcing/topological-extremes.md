@@ -849,7 +849,7 @@ many points.
   and [uniformity number at $\aleph_1$ and the existence of a Luzin set](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean). The [joint consistency certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
   give opposite answers to T under hypotheses with the same two powers,
   and the four possible combinations of R and M with the same six failures.
-  The [bridge conventions](../../lean/TopologyByExample/Forcing/Bridge/Basic.lean)
+  The [bridge conventions](../../lean/TopologyByExample/Forcing/Certificates/Basic.lean)
   distinguish internal hypotheses from implications in the ambient theory.
 * The full table is a mathematical synthesis. The Dow–Tall and Judah–Shelah
   forcing constructions, the extra preservation and trace arguments above,

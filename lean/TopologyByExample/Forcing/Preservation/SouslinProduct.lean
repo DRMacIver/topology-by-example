@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Preservation.ProductCCC
 public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Preservation.NiceNames
 

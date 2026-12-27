@@ -116,7 +116,7 @@ theorem pattern (H : Model V θ K) (hp : B.poset.P ∈ K)
   choose F hF hd hsub using hx
   let : Finite {s : ZFSet.{u} // s ∈ w} := hf
   have hfin : (Set.range F).Finite := Set.finite_range F
-  obtain ⟨u, _, _, hu⟩ := CohenSymmetry.realise_finite (M := V) hfin
+  obtain ⟨u, _, _, hu⟩ := exists_isFiniteIn_of_finite (M := V) hfin
     (by rintro _ ⟨s, rfl⟩; exact trans B.tree (hF s))
   have hus : u ⊆ B.T := by
     intro v hv

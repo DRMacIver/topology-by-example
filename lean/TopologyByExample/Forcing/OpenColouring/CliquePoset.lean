@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.OpenColouring.FiniteCliques
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.Poset.Superset
 import TopologyByExample.Forcing.Preservation.NiceNames
 
@@ -66,8 +66,8 @@ theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M
   have hPm (F : ZFSet.{u}) : F ∈ P ↔ F ⊆ aleph1In M ∧ {x | x ∈ F}.Finite ∧
       ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b) := by
     refine ZFSet.mem_sep.trans ((and_congr_left' ((mem_finSubsetsIn hO).trans
-      ⟨fun h ↦ ⟨h.2.1, CohenSymmetry.finite_out h.2.2⟩, fun h ↦ ?_⟩)).trans and_assoc)
-    obtain ⟨F', hF', hfin, he⟩ := CohenSymmetry.realise_finite h.2 fun x hx ↦ trans hO (h.1 hx)
+      ⟨fun h ↦ ⟨h.2.1, IsFiniteIn.finite h.2.2⟩, fun h ↦ ?_⟩)).trans and_assoc)
+    obtain ⟨F', hF', hfin, he⟩ := exists_isFiniteIn_of_finite h.2 fun x hx ↦ trans hO (h.1 hx)
     obtain rfl : F' = F := ZFSet.ext he
     exact ⟨hF', h.1, hfin⟩
   have h0 : ∅ ∈ P := (hPm _).mpr ⟨ZFSet.empty_subset _, by simp, fun a ha ↦
@@ -83,7 +83,7 @@ theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M
   by_contra hu
   have hAm {F} (h : F ∈ A) := ((hQ.mem_iff F).mp (hanti.1 h)).2
   obtain ⟨F, hF, F', hF', hne, h⟩ := oca_finPoset_hasCCC hX hB hy hA hXs hsymm hyi hes hya
-    (fun F hF ↦ ⟨(hAm hF).1, CohenSymmetry.finite_in (trans hA hF) (hAm hF).2.1⟩)
+    (fun F hF ↦ ⟨(hAm hF).1, isFiniteIn_of_finite (trans hA hF) (hAm hF).2.1⟩)
     (fun F hF ↦ (hAm hF).2.2) hu
   have hFF : F ∪ F' ∈ Q.P := (hQ.mem_iff _).mpr ⟨ZFSet.empty_subset _, fun a ha ↦
     (ZFSet.mem_union.mp ha).elim (fun h ↦ (hAm hF).1 h) fun h ↦ (hAm hF').1 h,

@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

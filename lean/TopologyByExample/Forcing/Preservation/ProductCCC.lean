@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.Poset.OnePoint
 public import TopologyByExample.Forcing.Poset.Product
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Products and the countable chain condition

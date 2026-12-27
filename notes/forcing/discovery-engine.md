@@ -187,7 +187,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
      $\pi\chi(\beta\mathbb{N}) \le \aleph_0$, while `not_countablyTight_ultrafilter_nat` gives
      $\aleph_0 < t(\beta\mathbb{N})$.
 
-*(Following `TopologyByExample.Forcing.Bridge.Basic`, all `SplitByConsistentHypotheses`
+*(Following `TopologyByExample.Forcing.Certificates.Basic`, all `SplitByConsistentHypotheses`
 certificates honestly document that Lean-level implications from consistent hypotheses are not
 syntactic ZFC derivations, and therefore do not claim `resolution: independent` in
 `data/open-problems/solutions/`.)*

@@ -57,7 +57,7 @@ theorem map_support (hu : u ∈ T.supports) (huk : u ∈ K) : apply h u ∈ T.su
   have hi := (T.parameters H).2.1
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff T.labels).mp hu
   have hc := isCountableIn_of_isFiniteIn (H.iso.model₁.trans huk)
-    (CohenSymmetry.finite_in (H.iso.model₁.trans huk) hf)
+    (isFiniteIn_of_finite (H.iso.model₁.trans huk) hf)
   refine (mem_finSubsetsIn_iff T.labels).mpr ⟨?_, (hf.image (apply h)).subset ?_⟩
   · intro j hj
     obtain ⟨i, hiu, rfl⟩ := (H.iso.mem_image huk hc).mp hj

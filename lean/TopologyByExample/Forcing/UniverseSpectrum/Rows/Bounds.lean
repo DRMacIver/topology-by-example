@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Pattern
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

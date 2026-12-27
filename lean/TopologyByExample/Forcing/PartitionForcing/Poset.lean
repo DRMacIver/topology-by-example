@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Forcing with thin trees

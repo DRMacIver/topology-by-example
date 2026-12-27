@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

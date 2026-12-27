@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.TightnessKept.Steps
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.RandomTreeIteration.Book
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
@@ -16,7 +17,6 @@ import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.SouslinFree.Model
 import TopologyByExample.Forcing.TightnessKept.Stems
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

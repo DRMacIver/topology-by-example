@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.Cardinals.FiniteSequences
 import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 import TopologyByExample.Forcing.Cardinals.Regular
 import TopologyByExample.Forcing.Combinatorics.Club
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Definability.PureBridges
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

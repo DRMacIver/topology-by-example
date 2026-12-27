@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.LaverHitting.Model
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.Sequence.Binary
 

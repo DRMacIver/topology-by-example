@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomTrees.Principle
 public import TopologyByExample.Forcing.RandomTrees.TreeOrthogonal
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
@@ -73,7 +73,7 @@ theorem not_forall_finite {N : Set ZFSet.{u}} [TransitiveModel N]
   obtain ⟨n, hn, hnu⟩ := hXu.exists_fibre hX hXW hω (hasInjectionIn_refl hω) hK fun b hb ↦ by
     have hbN := trans hX hb
     have hFN : ZFSet.sep (fun a ↦ R a b) X ∈ N := sep_mem_of_definable (by zfdef [hRd]) hX
-    obtain ⟨n, hn⟩ := CohenSymmetry.finite_in hFN
+    obtain ⟨n, hn⟩ := isFiniteIn_of_finite hFN
       ((hfin b hb).subset fun a ha ↦ ZFSet.mem_sep.mp ha)
     exact ⟨zfNat n, zfNat_mem_omega n, _, (mem_powersetIn hX).mpr ⟨hFN, ZFSet.sep_subset⟩,
       fun a ha ↦ by rw [ZFSet.mem_sep, and_iff_right ha], hn⟩

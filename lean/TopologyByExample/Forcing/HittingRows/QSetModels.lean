@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.HittingRows.AvoidIteration
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.HittingRows.Models
 
 /-!

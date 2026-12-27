@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Recursion
 import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.Iteration.UniformForces

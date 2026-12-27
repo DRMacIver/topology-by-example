@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.CompactnessFails.DifferentPoset
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStrings
 public import TopologyByExample.Forcing.CompactnessFails.LongFamily

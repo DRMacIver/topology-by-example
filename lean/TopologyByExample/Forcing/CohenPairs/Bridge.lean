@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenPairs.Pairs
 public import TopologyByExample.Theorems.BanachCK.Pairs
-import all TopologyByExample.Forcing.Bridge.CantorTreeCoding
+import all TopologyByExample.Forcing.Principles.CantorTrees
 
 /-!
 # From dense relations on finite strings to a Luzin set on pairs

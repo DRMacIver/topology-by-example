@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # One node on every level of a Souslin tree

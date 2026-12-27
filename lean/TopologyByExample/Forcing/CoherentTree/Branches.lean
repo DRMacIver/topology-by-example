@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Branches of a coherent Souslin tree
@@ -56,7 +56,7 @@ theorem hasInjectionIn_omega_of_not_finite (hA : A ∈ K) (h : ¬ Set.Finite {x 
   have hs : ZFSet.omega ⊆ γ := by
     rcases ZFSet.IsOrdinal.mem_trichotomous ho isOrdinal_omega with h' | rfl | h'
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp h'
-      exact (h (CohenSymmetry.finite_out ⟨n, f, hf, hb⟩)).elim
+      exact (h (IsFiniteIn.finite ⟨n, f, hf, hb⟩)).elim
     · exact fun _ h ↦ h
     exact ho.isTransitive _ h'
   exact hasInjectionIn_trans omega_mem hγ hA (hasInjectionIn_of_subset omega_mem hs)
@@ -291,9 +291,9 @@ theorem IsBranch.sep_mem {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveM
   have hsub {a : Set ZFSet.{u}} (ha : IsBranch K S a) {z} (h : ∃ t ∈ a, z ∈ t) : z ∈ N' := by
     obtain ⟨t, ht, h⟩ := h
     exact trans (trans hS (ha.subset t ht)) h
-  obtain ⟨F, hF, -, hFm⟩ := CohenSymmetry.realise_finite (M := N')
+  obtain ⟨F, hF, -, hFm⟩ := exists_isFiniteIn_of_finite (M := N')
     (finite_diff hT hc h1 hb hb' hU hU' hB hB') fun z hz ↦ hsub hb ((hB z).mp hz.1)
-  obtain ⟨F', hF', -, hFm'⟩ := CohenSymmetry.realise_finite (M := N')
+  obtain ⟨F', hF', -, hFm'⟩ := exists_isFiniteIn_of_finite (M := N')
     (finite_diff hT hc h1 hb' hb hU' hU hB' hB) fun z hz ↦ hsub hb' ((hB' z).mp hz.1)
   have he : ZFSet.sUnion c = (ZFSet.sUnion c' \ F') ∪ F := by
     ext z

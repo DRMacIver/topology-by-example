@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Coding the ground classes of bounds and widths

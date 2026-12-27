@@ -34,7 +34,7 @@ theorem bound (hq : q ∈ (cohenPoset M κ hk).P) :
     ∃ k ∈ ZFSet.omega, ∀ i m b, Bit q i m b → m ∈ k := by
   let U : Set ℕ := {n | ∃ i b, Bit q i (zfNat n) b}
   have hu : U.Finite := by
-    refine finite_relation (finite_domain (finite_bits hk hq))
+    refine finite_of_relation (finite_dom (finite_bits hk hq))
       (fun z n ↦ ∃ i, z = ZFSet.pair i (zfNat n)) ?_ ?_
     · rintro _ _ _ _ ⟨_, rfl⟩ ⟨_, h⟩
       exact zfNat_injective (ZFSet.pair_inj.mp h).2
@@ -61,7 +61,7 @@ theorem assign (hq : q ∈ (cohenPoset M κ hk).P) (hi : i ∈ κ) (hb : b ∈ z
     · exact trans (trans (cohenPoset M κ hk).P_mem hq) hx
     exact pair_mem (pair_mem (trans hk hi) (trans hω (hw _ h)))
       (trans (trans hω (zfNat_mem_omega 2)) hb)
-  obtain ⟨r, hrm, hrf, hr⟩ := realise_finite ht hm
+  obtain ⟨r, hrm, hrf, hr⟩ := exists_isFiniteIn_of_finite ht hm
   have bit (j m c) : Bit r j m c ↔ Bit q j m c ∨ (j = i ∧ m ∈ U ∧ c = b) := by
     rw [Bit, hr]
     refine or_congr_right ?_
@@ -79,7 +79,7 @@ theorem assign (hq : q ∈ (cohenPoset M κ hk).P) (hi : i ∈ κ) (hb : b ∈ z
     exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hw _ h⟩, hb⟩
   have hr' : r ∈ (cohenPoset M κ hk).P := by
     refine (mem_cohenPoset_P hk).mpr ⟨hrm, sub, ⟨?_, ?_⟩,
-      finite_in (dom_mem hrm) (finite_domain (finite_out hrf))⟩
+      isFiniteIn_of_finite (dom_mem hrm) (finite_dom (IsFiniteIn.finite hrf))⟩
     · intro x hx
       obtain ⟨u, _, v, _, he⟩ := ZFSet.mem_prod.mp (sub hx)
       exact ⟨u, v, he⟩

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
@@ -17,7 +18,6 @@ import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideMartin
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Realised
 

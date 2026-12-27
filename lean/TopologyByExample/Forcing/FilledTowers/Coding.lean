@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Normal
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -245,7 +245,7 @@ theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
   have hXm {L : ZFSet.{u}} : L ∈ X ↔ L ∈ N ∧ L ⊆ promises N T ∧ IsFiniteIn N L :=
     mem_finSubsetsIn hP
   have hfin {L : ZFSet.{u}} (hL : L ∈ X) : {x | x ∈ L}.Finite :=
-    CohenSymmetry.finite_out (hXm.mp hL).2.2
+    IsFiniteIn.finite (hXm.mp hL).2.2
   refine ⟨D, rfl, ⟨hSN, hEN, hX, hT, hTs, fun β a x hx ↦ ((hEm β a x).mp hx).2.2.1,
     fun β hβ a ha ↦ ?_, fun β hβ a ha ↦ ?_, fun β hβ k f hf L hL hLβ ↦ ?_, fun β hβ ↦ ?_,
     fun L hL ↦ hfin hL, fun L hL x hx ↦ ?_, fun γ hγ L hL ζ hζ ν hx i t h ↦ ?_, h0X,
@@ -284,7 +284,7 @@ theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
       exact (ZFSet.pair_inj.mp he).2 ▸ trans hn hν
     have hlN : low L γ ∈ N := he ▸ sep_mem_of_definable (by zfdef) h3
     exact hXm.mpr ⟨hlN, fun x hx ↦ h4 (low_subset hx),
-      CohenSymmetry.finite_in hlN ((hfin hL).subset fun x hx ↦ low_subset hx)⟩
+      isFiniteIn_of_finite hlN ((hfin hL).subset fun x hx ↦ low_subset hx)⟩
   · have hγ2 := hTs hγ
     have hγN := trans h2 hγ2
     have hζ2 := hTs hζ.1
@@ -305,7 +305,7 @@ theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
         · rcases hζ.2.2 γ' hγ' h with h | rfl
           exacts [(ZFSet.mem_asymm h hζγ').elim, (ZFSet.mem_irrefl _ hζγ').elim]
     have hsN := singleton_mem (pair_mem (trans h2 hζ2) hν.1)
-    refine hXm.mpr ⟨hsN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hpr, CohenSymmetry.finite_in hsN
+    refine hXm.mpr ⟨hsN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hpr, isFiniteIn_of_finite hsN
       ((Set.finite_singleton (ZFSet.pair ζ ν)).subset fun x hx ↦ ZFSet.mem_singleton.mp hx)⟩
 
 end TopologyByExample.Forcing.MixedTower

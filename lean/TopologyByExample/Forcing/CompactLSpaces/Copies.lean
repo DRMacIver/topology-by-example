@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Boxes
 public import TopologyByExample.Forcing.CompactLSpaces.Families
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Two members of a wide family with a common point
@@ -437,7 +437,7 @@ theorem mem_of_below (hD : IsCopyData V S T R) (hK : Model V θ K) (hTK : T ∈ 
     {y : ZFSet.{u}} (hy : y ∈ T) (hyx : ZFSet.pair y x ∈ R) : y ∈ K := by
   obtain ⟨hρV, hρT⟩ := (mem_powersetIn hD.tree.mem).mp hρ
   have hxK := hK.countable_subset hρK
-    (isCountableIn_of_isFiniteIn hρV (CohenSymmetry.finite_in hρV hf)) hx
+    (isCountableIn_of_isFiniteIn hρV (isFiniteIn_of_finite hρV hf)) hx
   exact hK.countable_subset (hK.sep hTK (PureDelta0.pair_mem 0 1 2) [x, R]
     (by simp [hxK, hRK]) fun _ _ ↦ Iff.rfl) (hD.tree.below x (hρT hx))
       (ZFSet.mem_sep.mpr ⟨hy, hyx⟩)

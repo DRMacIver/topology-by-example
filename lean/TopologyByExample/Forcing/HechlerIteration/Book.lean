@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
 public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Preservation.ContinuumBound
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Finite support iterations of definable forcing

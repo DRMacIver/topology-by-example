@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.OpenColouring.Avoiding
 import TopologyByExample.Forcing.Poset.Superset
 
@@ -104,7 +104,7 @@ theorem exists_thinOver_poset_of_ch (hCH : CHIn M) {X eX B : ZFSet.{u}} (hXM : X
       have h' := trans Q.P_mem h
       exact sep_mem_of_definable (by zfdef) hXM
     refine ⟨_, (mem_finSubsetsIn hXM).mpr
-      ⟨hFM, ZFSet.sep_subset, CohenSymmetry.finite_in hFM ?_⟩, ZFSet.sep_subset,
+      ⟨hFM, ZFSet.sep_subset, isFiniteIn_of_finite hFM ?_⟩, ZFSet.sep_subset,
         fun x hx ↦ ZFSet.mem_sep.trans (and_iff_right hx)⟩
     refine (((hQ.mem_iff _).mp h).2.2.1.image (apply y)).subset fun x hx ↦ ?_
     obtain ⟨-, a, ha, hax⟩ := ZFSet.mem_sep.mp hx

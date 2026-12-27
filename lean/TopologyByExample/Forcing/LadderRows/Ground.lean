@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.Principle
-import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # Ladder systems under the diamond principle

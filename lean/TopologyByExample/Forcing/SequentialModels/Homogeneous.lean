@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Souslin trees closed under merging are homogeneous
@@ -67,9 +67,9 @@ theorem ClosedUnderMerging.mono {K L : Set ZFSet.{u}} [TransitiveModel K] [Trans
     rcases ZFSet.mem_union.mp (hz hc) with h | h
     · rwa [hxb.uniq hp h]
     · rwa [hyb.uniq hpy h]
-  obtain ⟨F, hF, -, hFm⟩ := CohenSymmetry.realise_finite (M := K) hf fun p hp ↦
+  obtain ⟨F, hF, -, hFm⟩ := exists_isFiniteIn_of_finite (M := K) hf fun p hp ↦
     (ZFSet.mem_union.mp (hz hp.1)).elim (trans hxK ·) (trans hyK ·)
-  obtain ⟨F', hF', -, hFm'⟩ := CohenSymmetry.realise_finite (M := K) hf' fun p hp ↦
+  obtain ⟨F', hF', -, hFm'⟩ := exists_isFiniteIn_of_finite (M := K) hf' fun p hp ↦
     trans hxK hp.1
   have : z = (x \ F') ∪ F := by
     ext p

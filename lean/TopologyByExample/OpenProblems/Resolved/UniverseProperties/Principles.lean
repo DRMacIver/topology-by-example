@@ -11,8 +11,6 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
-public import TopologyByExample.Forcing.InternalForms.MartinTower
-public import TopologyByExample.Forcing.InternalForms.TowerTree
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.TreeNormality.Unpredictable
 public import TopologyByExample.OpenProblems.Conditional.EfimovSplittingTower
@@ -28,8 +26,10 @@ public import TopologyByExample.Theorems.MillerProductPrinciples
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SplittingCompacta.Supports
 public import TopologyByExample.Theorems.UniverseProperties.ClubDominating
+public import TopologyByExample.Theorems.UniverseProperties.MartinTower
 public import TopologyByExample.Theorems.UniverseProperties.MonotoneFreeInjection
 public import TopologyByExample.Theorems.UniverseProperties.SplittingColumns
+public import TopologyByExample.Theorems.UniverseProperties.TowerTree
 public import TopologyByExample.Theorems.UniverseProperties.TowerlessCompactum
 
 /-!

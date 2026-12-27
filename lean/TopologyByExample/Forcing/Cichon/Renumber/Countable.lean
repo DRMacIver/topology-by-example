@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Cardinals.Powerset
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Counting families of small sets inside a transitive model

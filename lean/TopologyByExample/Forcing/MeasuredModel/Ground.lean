@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.MeasuredModel.Stage
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Arithmetic.Submodel
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PointKept.System
 import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.TreePoset.Model

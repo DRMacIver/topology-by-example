@@ -10,9 +10,9 @@ public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Closure of elementary submodels under bounded definitions

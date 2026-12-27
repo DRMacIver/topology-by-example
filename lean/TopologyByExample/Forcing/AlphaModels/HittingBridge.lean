@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Bridge.SmallHittingBridge
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Principles.SmallHitting
 
 /-!
 # A sentence for small hitting subfamilies
@@ -69,34 +68,12 @@ public theorem SmallHittingSubfamiliesIn.univ_iff :
     obtain ⟨G, hg, hc, ht⟩ := h H ((inf H).mp hi) (hitting_iff.mp hh)
     exact ⟨_, mem_univ _, subfamily_iff.mpr hg, P.small_iff.mpr hc, hittingIn_iff.mpr ht⟩
 
-namespace HittingSyntax
-
-open PureDelta0 MillerSyntax LaverHitting
-
-private def Hits (M : Set ZFSet.{0}) (w G : ZFSet.{0}) : Prop :=
-  ∀ A ∈ M, InfiniteAt w A → ∃ B ∈ G, ∀ m ∈ w, ∃ i ∈ w, m ∈ i ∧ i ∈ A ∧ i ∈ B
-
-private theorem hits_def (w G : ℕ) : PureFormula (fun M ρ ↦ Hits M (ρ w) (ρ G)) :=
-  PureFormula.all ((infinite_def (w + 1) 0).toPureFormula.imp
-    (bex (G + 1) (ball (w + 2) (bex (w + 3)
-      ((mem 1 0).and ((mem 0 3).and (mem 0 2)))))).toPureFormula)
-
-private def Subfamilies : Body.{0} := fun M w κ _ _ _ _ ↦
-  ∀ H ∈ M, (∀ B ∈ H, InfiniteAt w B) → HittingAt M w H →
-    ∃ G ∈ M, G ⊆ H ∧ HasInjectionIn M G κ ∧ Hits M w G
-
-private theorem subfamilies_def : Expressible Subfamilies :=
-  PureFormula.all ((ball 0 (infinite_def 7 0)).toPureFormula.imp
-    ((hitting_def 6 0).imp (PureFormula.ex ((subset 0 1).toPureFormula.and
-      ((PureFormula.hasInjectionIn 0 6).and (hits_def 7 0))))))
-
-end HittingSyntax
-
 /-- One sentence expresses in all transitive models that every `ω`-hitting family has a small
 hitting subfamily. -/
 public theorem SmallHittingSubfamiliesIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M],
       (Satisfies M φ ↔ SmallHittingSubfamiliesIn M) :=
-  MillerSyntax.closed HittingSyntax.subfamilies_def SmallHittingSubfamiliesIn fun _ ↦ Iff.rfl
+  HasSentence.of_uniform (by
+    unfold SmallHittingSubfamiliesIn OmegaHittingIn HittingIn; uform_auto)
 
 end TopologyByExample.Forcing

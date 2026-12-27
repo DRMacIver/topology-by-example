@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.PartitionTight.Stage
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ShortIteration.Guess
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyConstruction
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 public import TopologyByExample.Forcing.MillerModels.Models

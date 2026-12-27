@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Copies and parts of the product of the posets of a tower
@@ -52,7 +52,7 @@ private theorem cond_facts {p : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c) :
         F₀ ⊆ nsvTriplesIn V₀ C ∧ F₁ ⊆ nsvTriplesIn V₀ C := by
   obtain ⟨h, h'⟩ := mem_nsvProdRaw.mp (mem_nsvProdP.mp hp).1
   obtain ⟨-, hs, hf, hd⟩ := (mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp h
-  refine ⟨hs, hf, finite_of_rel (CohenSymmetry.finite_out hd)
+  refine ⟨hs, hf, finite_of_rel (IsFiniteIn.finite hd)
     (fun i z ↦ z ∈ p ∧ ∃ v, z = ZFSet.pair i v) (fun z hz ↦ ?_) ?_, fun C n F₀ F₁ h ↦
       h' _ (mem_dom.mpr ⟨_, h⟩) C n rfl F₀ F₁ h⟩
   · obtain ⟨i, -, v, -, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
@@ -84,7 +84,7 @@ private theorem mem_of_shape {p q : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c)
     exact ZFSet.pair_mem_prod.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp hi).1, hk⟩, hv⟩
   have hqV : q ∈ V₀ := trans (finSubsetsIn_mem hX) ((mem_finSubsetsIn_iff hX).mpr ⟨hsub, hqf⟩)
-  have hd : IsFiniteIn V₀ (dom q) := CohenSymmetry.finite_in (dom_mem hqV) <|
+  have hd : IsFiniteIn V₀ (dom q) := isFiniteIn_of_finite (dom_mem hqV) <|
     finite_of_rel hqf (fun z i ↦ ∃ v, z = ZFSet.pair i v)
       (fun i hi ↦ by
         obtain ⟨v, hv⟩ := mem_dom.mp hi
@@ -403,7 +403,7 @@ theorem exists_nsvPart {X : ZFSet.{u}} (hX : X ∈ V) (hXi : HasInjectionIn V X 
       hasInjectionIn_sUnion_of_aleph1 hX hXi fun p hp ↦ by
         have hpV := trans hX hp
         obtain ⟨n, hn, h⟩ := (isFiniteIn_iff_exists_hasInjectionIn_omega hpV).mp
-          (CohenSymmetry.finite_in hpV (cond_facts (hXP hp)).2.2.1)
+          (isFiniteIn_of_finite hpV (cond_facts (hXP hp)).2.2.1)
         exact hasInjectionIn_trans hpV (trans hω hn) h1 h (hasInjectionIn_of_subset (trans hω hn)
           fun _ h ↦ hω1 (isOrdinal_omega.isTransitive _ hn h))
     have hJ := dom_mem (dom_mem hU)

@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.Submodels.HTheta
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Examples.GchRegularBounds
-import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

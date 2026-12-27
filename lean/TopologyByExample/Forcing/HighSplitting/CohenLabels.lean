@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.HighSplitting.Codes
-public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.HighSplitting.Split
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Generic branches have high splits

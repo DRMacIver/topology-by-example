@@ -48,14 +48,14 @@ private theorem poset_iff {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M.carri
     have hB : ZFSet.prod (ZFSet.prod d ZFSet.omega) (zfNat 2) ∈ M.carrier :=
       prod_mem (prod_mem hd hω) h2
     have hsub : {x | x ∈ p} ⊆ M.carrier := fun x hx ↦ trans hB (h.2.1 hx)
-    obtain ⟨a, ha, -, hap⟩ := realise_finite (finite_bits (hMN hd) hp) hsub
+    obtain ⟨a, ha, -, hap⟩ := exists_isFiniteIn_of_finite (finite_bits (hMN hd) hp) hsub
     obtain rfl : a = p := ZFSet.ext hap
     exact (mem_cohenPoset_P hd).mpr ⟨ha, h.2.1, h.2.2.1,
-      finite_in (dom_mem ha) (finite_out h.2.2.2)⟩
+      isFiniteIn_of_finite (dom_mem ha) (IsFiniteIn.finite h.2.2.2)⟩
   · intro hp
     have h := (mem_cohenPoset_P hd).mp hp
     exact (mem_cohenPoset_P (hMN hd)).mpr ⟨hMN h.1, h.2.1, h.2.2.1,
-      finite_in (dom_mem (hMN h.1)) (finite_out h.2.2.2)⟩
+      isFiniteIn_of_finite (dom_mem (hMN h.1)) (IsFiniteIn.finite h.2.2.2)⟩
 
 /-- For disjoint sets of indices `d` and `e` the part of the generic filter given by `d` is generic
 over the submodel given by `e`. -/

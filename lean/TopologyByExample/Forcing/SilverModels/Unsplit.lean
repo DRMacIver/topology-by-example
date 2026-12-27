@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SilverModels.QSets
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.FiniteNorm.Instance
@@ -17,7 +18,6 @@ import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

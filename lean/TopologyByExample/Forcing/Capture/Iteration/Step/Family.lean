@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Code
-public import TopologyByExample.Forcing.Internal.Relations
+public import TopologyByExample.Forcing.Definability.ChoiceTables
 
 /-!
 # Collecting families of open names

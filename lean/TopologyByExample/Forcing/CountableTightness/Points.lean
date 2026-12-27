@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Poset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Adding points to a condition
@@ -230,7 +230,7 @@ theorem exists_add (hS : Safe V X U A) (hp : p ∈ conds V X U A) {u : ZFSet.{u}
     exact hw i hi x hx ((ZFSet.mem_union.mp h).resolve_left h') (ZFSet.notMem_empty _)
   obtain ⟨Φ, hΦ, hΦm⟩ := exists_countable_image hp1 hP hp3 (S.definable_restr hsV hs1)
     fun f hf ↦ hkeep hf
-  have htc : IsCountableIn V t := isCountableIn_of_isFiniteIn htV (CohenSymmetry.finite_in htV htf)
+  have htc : IsCountableIn V t := isCountableIn_of_isFiniteIn htV (isFiniteIn_of_finite htV htf)
   refine ⟨cond X U A (sup p ∪ t) (ht p) Φ, mk_mem.mpr ⟨(mem_ctbl hC).mpr ⟨hsV, fun e he ↦
     (ZFSet.mem_union.mp he).elim (fun h ↦ hs2 h) fun h ↦ htX h,
       isCountableIn_union hs1 htV hs3 htc⟩, hc2, hΦ, S.apart_union hc4 hct.1⟩, ⟨?_, ?_, ?_, ?_⟩,

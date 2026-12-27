@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Axioms.Independence.Club
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The weak diamond on all stationary sets in a transitive model

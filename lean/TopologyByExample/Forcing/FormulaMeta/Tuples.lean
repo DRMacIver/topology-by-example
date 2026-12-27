@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.FormulaMeta.Expresses
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Sentences for finite patterns of internal cardinals

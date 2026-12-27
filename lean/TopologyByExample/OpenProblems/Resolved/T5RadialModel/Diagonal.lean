@@ -67,7 +67,7 @@ private theorem bound_finite {s : Set ZFSet.{u}} (hs : s.Finite)
 private theorem finite_nat {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
     Set.Finite {i | i ∈ n} := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  exact finite_out (isFiniteIn_zfNat (M := Set.univ) k)
+  exact IsFiniteIn.finite (isFiniteIn_zfNat (M := Set.univ) k)
 
 private theorem column_bound (ht : T ∈ V) (hr : R ∈ V) (hγ : γ ∈ V)
     (hc : c ∈ V) (hf : ZFSet.IsFunc γ ZFSet.omega c)

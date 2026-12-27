@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
@@ -386,7 +386,7 @@ private theorem exists_number (hS : S ∈ N) (hE : E ∈ N) (hEO : E ⊆ aleph1I
     ⟨((hπs ξ hξ).1 h).1 a, fun h' ↦ ((hπs ξ hξ).1 h).2 a (hW' h') h'⟩
   refine ⟨π, hπ, hπf, fun p hp ↦ ?_, fun ξ hξ η hη ↦ ?_⟩
   · obtain ⟨hpN, hpE, hpf, -⟩ := (mem_colourConditions hE).mp hp
-    have hpf := CohenSymmetry.finite_out hpf
+    have hpf := IsFiniteIn.finite hpf
     obtain ⟨ξ, hξ, h⟩ := hl.surj hpf.toFinset fun a ha ↦ by
       obtain ⟨x, hx, n, hn, rfl⟩ := ZFSet.mem_prod.mp (hpE (hpf.mem_toFinset.mp ha))
       exact ZFSet.pair_mem_prod.mpr ⟨hEO hx, hn⟩
@@ -625,7 +625,7 @@ theorem exists_finiteListing (N : Set ZFSet.{u}) [TransitiveModel N] :
   · by_cases h : ∃ a, ZFSet.pair ξ a ∈ ρ
     · obtain ⟨a, ha⟩ := h
       obtain ⟨-, η, hη, h1, p, hp, hηp, -⟩ := hρ.mp ha
-      refine (CohenSymmetry.finite_out (hFm.mp hp).2.2).subset fun b hb ↦ ?_
+      refine (IsFiniteIn.finite (hFm.mp hp).2.2).subset fun b hb ↦ ?_
       obtain ⟨-, η', hη', h2, p', hp', hηp', hb⟩ := hρ.mp hb
       obtain rfl : η' = η := by
         rcases h1 η' hη' with h | h

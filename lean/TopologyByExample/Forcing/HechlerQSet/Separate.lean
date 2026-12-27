@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerQSet.Book
 public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Sequence.Binary

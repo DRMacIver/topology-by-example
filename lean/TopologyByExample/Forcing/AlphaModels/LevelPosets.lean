@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Totally proper and countable posets keep hitting sets

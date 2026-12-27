@@ -2787,7 +2787,7 @@ cardinal-characteristic sentence for `𝔡 = ℵ₁`, which in `ZFSet.{0}` is eq
 is independent of ZFC; and `iff_dominatingNumber_eq` is a theorem of Lean's type theory linking
 the topological statement to `𝔡 = ℵ₁`. No first-order encoding of the topological statement
 itself is given, and the equivalence is not a derivation in ZFC (see
-`TopologyByExample.Forcing.Bridge.Basic`).
+`TopologyByExample.Forcing.Certificates.Basic`).
 
 No published source recording this equivalence was found, and it is not claimed as new. The
 equivalence and its Lean proof were written by an AI model (OpenAI's Codex, GPT-6.2 Astra), and
@@ -3630,7 +3630,7 @@ cardinal-characteristic sentence for `𝔡 = ℵ₁`, which in `ZFSet.{0}` is eq
 is independent of ZFC; and `iff_dominatingNumber` is a theorem of Lean's type theory linking
 the topological statement to `𝔡 = ℵ₁`. No first-order encoding of the topological statement
 itself is given, and the equivalence is not a derivation in ZFC (see
-`TopologyByExample.Forcing.Bridge.Basic`).
+`TopologyByExample.Forcing.Certificates.Basic`).
 
 The related instance TBE-OP-4407 (locally compact summands) is likewise equivalent to `𝔡 = ℵ₁`
 (`TbeOp4407.iff_dominatingNumber_eq`); the two developments are independent. No published source

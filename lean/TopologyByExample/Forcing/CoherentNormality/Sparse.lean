@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentNormality.Decide
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Nodes
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentNormality.Dichotomy
 import TopologyByExample.Forcing.CoherentNormality.Finite
 import TopologyByExample.Forcing.CoherentNormality.Thread
+import TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Conflicts between nodes deciding the sections of a relation
@@ -317,7 +317,7 @@ theorem exists_sparse (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS h
     (fun a ha ↦ (ZFSet.mem_sep.mp (hA'₀ ha)).1) fun H hH hHA hHs ↦ ?_
   have hHf := (smallIn_iff hH).mp hHs
   have hHN : H ∈ N.carrier := by
-    obtain ⟨H', hH', -, he⟩ := CohenSymmetry.realise_finite (M := N.carrier) hHf fun a ha ↦
+    obtain ⟨H', hH', -, he⟩ := exists_isFiniteIn_of_finite (M := N.carrier) hHf fun a ha ↦
       trans aleph1In_mem (ZFSet.mem_sep.mp (hA'₀ (hHA ha))).1
     exact (show H' = H from ZFSet.ext he) ▸ hH'
   have hEN := r.mem

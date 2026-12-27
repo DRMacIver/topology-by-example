@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TightnessModels.ClubFamily
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # The uniformising tower given by the graphs of partial functions

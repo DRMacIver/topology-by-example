@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Theorems.SubOstaszewski.Stage
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Dense systems of neighbourhoods in a transitive model
@@ -174,7 +174,7 @@ theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
       p.1.toZFSet ∈ d.toZFSet ∧ p.1.toZFSet ∈ o.toZFSet :=
     ⟨Ordinal.toZFSet_mem_toZFSet_iff.mpr (hs p hp),
       Ordinal.toZFSet_mem_toZFSet_iff.mpr ((hs p hp).trans_le hd)⟩
-  obtain ⟨z, hz, hzf, hzm⟩ := CohenSymmetry.realise_finite (M := M)
+  obtain ⟨z, hz, hzf, hzm⟩ := exists_isFiniteIn_of_finite (M := M)
     (s := (fun p : Ordinal.{u} × ℕ ↦ ZFSet.pair p.1.toZFSet (zfNat p.2)) '' s)
     (s.finite_toSet.image _) (by
       rintro _ ⟨p, hp, rfl⟩
@@ -193,7 +193,7 @@ theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
 theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ finSubsetsIn M A) :
     ∃ s : Finset (Ordinal.{u} × ℕ), ∀ (a : Ordinal.{u}) (k : ℕ),
       ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s := by
-  have hf := CohenSymmetry.finite_out ((mem_finSubsetsIn hA).mp hz).2.2
+  have hf := IsFiniteIn.finite ((mem_finSubsetsIn hA).mp hz).2.2
   have hf' : Set.Finite {p : Ordinal.{u} × ℕ | ZFSet.pair p.1.toZFSet (zfNat p.2) ∈ z} := by
     refine Set.Finite.preimage (f := fun p : Ordinal.{u} × ℕ ↦
       ZFSet.pair p.1.toZFSet (zfNat p.2)) (fun p _ q _ he ↦ ?_) hf

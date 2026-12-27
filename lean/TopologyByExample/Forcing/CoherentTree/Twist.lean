@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Poset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 
@@ -109,7 +109,7 @@ theorem exists_bound (hp : p ∈ conds V X U A) (hDV : D ∈ V)
     refine (mem_ctbl hC).mpr ⟨union_mem hc4 hvy, fun e he ↦ ?_, isCountableIn_union hc4 hvy
       hc6 (isCountableIn_prod hvV (singleton_mem hyV)
         (isCountableIn_of_isFiniteIn hvV
-          (CohenSymmetry.finite_in hvV hvf)) (isCountableIn_singleton hyV))⟩
+          (isFiniteIn_of_finite hvV hvf)) (isCountableIn_singleton hyV))⟩
     rcases ZFSet.mem_union.mp he with he | he
     · exact hc5 he
     · obtain ⟨i, hi, y', hy', rfl⟩ := ZFSet.mem_prod.mp he

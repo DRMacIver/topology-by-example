@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenPairs.Pairs
-import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Cohen.Gaps
+import all TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.FormulaMeta.Lib
+import all TopologyByExample.Forcing.Principles.Meagre
 
 /-!
 # A closed sentence for the property of pairs of rows

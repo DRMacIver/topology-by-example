@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Interpreted
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Value
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
-public import TopologyByExample.Forcing.Internal.ProjectionSize
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Interpreted
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Value
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # The region order as a family of guides
@@ -54,7 +55,7 @@ theorem Tall.size (H : Tall V Ω π) (hc : CHIn V) : HasInjectionIn V H.poset.P 
     (uniform_toDefinablePred Formula.horizontal V).spec H.levels.mem
   refine hasInjectionIn_of_selector (P := fun p c ↦ p ∈ H.poset.P ∧
     Horizontal (aleph1In V) π p c) hp (ctbl_mem hn) (by zfdef [hh]) ?_
-      (fun _ _ _ a b ↦ Horizontal.unique H.levels a.1 b.1 a.2 b.2)
+      (fun _ _ _ _ _ _ a b ↦ Horizontal.unique H.levels a.1 b.1 a.2 b.2)
   intro p h
   obtain ⟨c, hm, hs⟩ := horizontal_exists H.levels h
   exact ⟨c, (mem_ctbl hn).mpr ⟨hm, hs.sub, hs.countable aleph1In_mem (trans hp h)⟩, h, hs⟩

@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Forcing.OstaszewskiModels.Sentence
 public import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.OstaszewskiModels.Limit
 import TopologyByExample.Forcing.OstaszewskiModels.TameCatches
 import TopologyByExample.Forcing.OstaszewskiModels.TreeBook
@@ -16,7 +17,6 @@ import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.RandomTreeIteration.Model
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

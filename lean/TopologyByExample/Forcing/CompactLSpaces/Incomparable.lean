@@ -81,7 +81,7 @@ private theorem countable_biUnion {Z : ZFSet.{u}} (hZ : Z ∈ V) {P : ZFSet.{u} 
     (hP : Definable2 V P) {A : Set ZFSet.{u}} (hA : A.Finite) (hAV : A ⊆ V)
     (h : ∀ a ∈ A, IsCountableIn V (ZFSet.sep (P a) Z)) :
     ∃ B ∈ V, IsCountableIn V B ∧ ∀ z ∈ Z, (∃ a ∈ A, P a z) → z ∈ B := by
-  obtain ⟨a, ha, haf, haA⟩ := CohenSymmetry.realise_finite hA hAV
+  obtain ⟨a, ha, haf, haA⟩ := exists_isFiniteIn_of_finite hA hAV
   refine ⟨_, sep_mem_of_definable (by zfdef [hP]) hZ, CccPrecaliber.isCountableIn_biUnion ha hZ
     (isCountableIn_of_isFiniteIn ha haf) hP fun x hx ↦ h x ((haA x).mp hx), fun z hz ⟨x, hx, hxz⟩ ↦
       ZFSet.mem_sep.mpr ⟨hz, x, (haA x).mpr hx, hxz⟩⟩

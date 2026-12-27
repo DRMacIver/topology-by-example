@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.OpenColouringRow.SquareChains
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -79,9 +79,9 @@ private theorem exists_splits (hX : X ∈ N) (hj : j ∈ N)
     unfold Codes
     rw [hi]
     zfdef
-  refine ⟨_, (mem_colourConditions hX).mpr ⟨hr, ZFSet.sep_subset, CohenSymmetry.finite_in hr
-    (((finite_part hji.1 (CohenSymmetry.finite_out hpf) ∅).union
-      (finite_part hji.1 (CohenSymmetry.finite_out hqf) i)).subset fun z hz ↦ ?_),
+  refine ⟨_, (mem_colourConditions hX).mpr ⟨hr, ZFSet.sep_subset, isFiniteIn_of_finite hr
+    (((finite_part hji.1 (IsFiniteIn.finite hpf) ∅).union
+      (finite_part hji.1 (IsFiniteIn.finite hqf) i)).subset fun z hz ↦ ?_),
         fun a ha b hb hab ↦ ?_⟩, fun z hz ↦ by simp [ZFSet.mem_sep, hz]⟩
   · obtain ⟨-, x, -, n, -, m, -, rfl, h | h⟩ := ZFSet.mem_sep.mp hz
     · exact .inl ⟨x, n, m, rfl, h⟩
@@ -126,8 +126,8 @@ private theorem exists_part (hX : X ∈ N) (hj : j ∈ N)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rw [(ZFSet.pair_inj.mp (hji.2 _ (ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩) _
       (ZFSet.pair_mem_prod.mpr ⟨hn', hi⟩) _ hm h h')).1]
-  refine ⟨s, (mem_colourConditions hX).mpr ⟨hs, ZFSet.sep_subset, CohenSymmetry.finite_in hs
-    ((Set.Finite.biUnion (CohenSymmetry.finite_out htf) fun w _ ↦ h1 w).subset fun z hz ↦ ?_),
+  refine ⟨s, (mem_colourConditions hX).mpr ⟨hs, ZFSet.sep_subset, isFiniteIn_of_finite hs
+    ((Set.Finite.biUnion (IsFiniteIn.finite htf) fun w _ ↦ h1 w).subset fun z hz ↦ ?_),
       fun a ha b hb hab ↦ ?_⟩, fun x hx n hn m hm h h' ↦ ZFSet.mem_sep.mpr
         ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩, x, hx, n, hn, m, hm, rfl, h, h'⟩⟩
   · obtain ⟨-, x, -, n, hn, m, hm, rfl, h, h'⟩ := ZFSet.mem_sep.mp hz

@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Internal.CountableRelation
-import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.OpenColouring.NamedPoset
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Combinatorics.Club
+import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

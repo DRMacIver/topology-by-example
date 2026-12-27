@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.HThetaTruth
 import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!

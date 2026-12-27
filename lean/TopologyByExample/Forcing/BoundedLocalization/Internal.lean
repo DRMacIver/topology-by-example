@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
-import TopologyByExample.Forcing.Bridge.AgreementInBridge
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Principles.SparseAgreement
 
 /-!
 # Bounded localisation in transitive models
@@ -37,106 +37,10 @@ sections at `n` have at most `w n` elements. -/
 
 namespace BoundedLocalizationIn
 
-/-! ### The sentence -/
-
-section Syntax
-
-open PureDelta0 SparseAgreementIn TransitiveModel
-
-/-- The section of `T` at each `n` has size at most the value of `w` at `n`. -/
-@[expose] public def NarrowAt (M : Set ZFSet.{u}) (o T w : ZFSet.{u}) : Prop :=
-  ∀ n ∈ o, ∀ a ∈ M, a ⊆ o → (∀ k ∈ a, ZFSet.pair n k ∈ T) →
-    ∀ v ∈ o, ZFSet.pair n v ∈ w → HasInjectionIn M a v
-
-public theorem narrow_def (o T w : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ NarrowAt M (ρ o) (ρ T) (ρ w)) :=
-  PureFormula.ball o (PureFormula.all ((subset 0 (o + 2)).toPureFormula.imp
-    ((ball 0 (pair_mem 2 0 (T + 3))).toPureFormula.imp
-      (PureFormula.ball (o + 2) ((pair_mem 2 0 (w + 3)).toPureFormula.imp
-        (PureFormula.hasInjectionIn 1 0))))))
-
-/-- The function `g` on `o` stays below the function `r`. -/
-@[expose] public def BelowAt (o g r : ZFSet.{u}) : Prop :=
-  ∀ n ∈ o, ∀ v ∈ o, ZFSet.pair n v ∈ g → ∀ s ∈ o, ZFSet.pair n s ∈ r → v ⊆ s
-
-public theorem below_def (o g r : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ BelowAt (ρ o) (ρ g) (ρ r)) :=
-  ball o (ball (o + 1) ((pair_mem 1 0 (g + 2)).imp (ball (o + 2)
-    ((pair_mem 2 0 (r + 3)).imp (subset 1 0)))))
-
-/-- Some member of the family `F` contains the graph of `g`. -/
-@[expose] public def CatchAt (o F g : ZFSet.{u}) : Prop :=
-  ∃ T ∈ F, ∀ n ∈ o, ∀ v ∈ o, ZFSet.pair n v ∈ g → ZFSet.pair n v ∈ T
-
-public theorem catch_def (o F g : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ CatchAt (ρ o) (ρ F) (ρ g)) :=
-  bex F (ball (o + 1) (ball (o + 2) ((pair_mem 1 0 (g + 3)).imp (pair_mem 1 0 2))))
-
-private def BodyAt' (M : Set ZFSet.{u}) (o a W : ZFSet.{u}) : Prop :=
-  ∃ w ∈ W, ∀ r ∈ W, ∃ F ∈ M, HasInjectionIn M F a ∧ (∀ T ∈ F, NarrowAt M o T w) ∧
-    ∀ g ∈ W, BelowAt o g r → CatchAt o F g
-
-private theorem body_def' (o a W : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ BodyAt' M (ρ o) (ρ a) (ρ W)) :=
-  PureFormula.bex W (PureFormula.ball (W + 1) (PureFormula.ex
-    ((PureFormula.hasInjectionIn 0 (a + 3)).and
-      ((PureFormula.ball 0 (narrow_def (o + 4) 0 3)).and
-        (ball (W + 3) ((below_def (o + 4) 0 2).imp (catch_def (o + 4) 1 0))).toPureFormula))))
-
-private def Expanded' (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T, FunsAt T w W ∧ BodyAt' T
-    w a W
-
-private theorem expanded_def' : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded' T) :=
-  PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
-      (body_def' 2 1 0))))))
-
-private theorem body_iff' (M : Set ZFSet.{u}) [TransitiveModel M] :
-    BodyAt' M ZFSet.omega (aleph1In M) (omegaFunsIn M) ↔ BoundedLocalizationIn M := by
-  refine exists_congr fun w ↦ and_congr_right fun hw ↦ forall_congr' fun r ↦
-    imp_congr_right fun hr ↦ exists_congr fun F ↦ and_congr_right fun _ ↦
-    and_congr_right fun _ ↦ and_congr ?_ ?_
-  · refine forall_congr' fun T ↦ imp_congr_right fun _ ↦ forall_congr' fun n ↦
-      imp_congr_right fun hn ↦ forall_congr' fun a ↦ imp_congr_right fun _ ↦
-      imp_congr_right fun _ ↦ imp_congr_right fun _ ↦ ?_
-    exact output_iff (mem_omegaFunsIn.mp hw).2 hn (fun v ↦ HasInjectionIn M a v)
-  · refine forall_congr' fun g ↦ imp_congr_right fun hg ↦ imp_congr ?_ ?_
-    · refine forall_congr' fun n ↦ imp_congr_right fun hn ↦ ?_
-      refine (output_iff (mem_omegaFunsIn.mp hg).2 hn
-        (fun v ↦ ∀ s ∈ ZFSet.omega, ZFSet.pair n s ∈ r → v ⊆ s)).trans ?_
-      exact output_iff (mem_omegaFunsIn.mp hr).2 hn (fun s ↦ apply g n ⊆ s)
-    · refine exists_congr fun T ↦ and_congr_right fun _ ↦ forall_congr' fun n ↦
-        imp_congr_right fun hn ↦ ?_
-      exact output_iff (mem_omegaFunsIn.mp hg).2 hn (fun v ↦ ZFSet.pair n v ∈ T)
-
-private theorem expanded_iff' (M : Set ZFSet.{u}) [TransitiveModel M] :
-    Expanded' M ↔ BoundedLocalizationIn M := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  rw [← body_iff']
-  constructor
-  · rintro ⟨_, _, rfl, a, _, ⟨ha, hn, hm⟩, W, hW, h, hb⟩
-    have ea : a = aleph1In M := eq_cardSuccIn_of_char hw ha hn hm
-    have eW : W = omegaFunsIn M := by
-      ext f
-      rw [mem_omegaFunsIn]
-      exact ⟨fun hf ↦ ⟨trans hW hf, (h f (trans hW hf)).mp hf⟩,
-        fun ⟨hf, hfunc⟩ ↦ (h f hf).mpr hfunc⟩
-    exact ea ▸ eW ▸ hb
-  · intro hb
-    exact ⟨_, hw, rfl, _, aleph1In_mem, ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
-      fun _ hb ↦ hasInjectionIn_of_mem_cardSuccIn hw hb⟩, _, omegaFunsIn_mem,
-      fun _ hf ↦ by rw [mem_omegaFunsIn, and_iff_right hf], hb⟩
-
 /-- A single closed sentence expresses bounded localisation in every transitive model. -/
 public theorem exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ BoundedLocalizationIn M) := by
-  obtain ⟨φ, hφ⟩ := expanded_def'.{0}.exists_formula
-  refine ⟨_, isSentence_closeAll φ, fun M _ ↦ ?_⟩
-  exact (realize_closeAll (nonempty (M := M)) φ.freeBound φ (Expanded' M)
-    (hφ M trans) (fun _ ↦ ∅) (fun _ ↦ empty_mem M)).trans (expanded_iff' M)
-
-end Syntax
+    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ BoundedLocalizationIn M) :=
+  HasSentence.of_uniform (by unfold BoundedLocalizationIn; uform_auto)
 
 /-! ### The interpretation in the universe -/
 

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OCAZFC.Books
 public import TopologyByExample.Forcing.OCAZFC.CliqueRule
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.OpenColouring.CliqueOrder
 import TopologyByExample.Forcing.QSetIteration.Hit
 

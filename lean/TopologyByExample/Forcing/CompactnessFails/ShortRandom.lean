@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.CompactnessFails.RandomLevels
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 

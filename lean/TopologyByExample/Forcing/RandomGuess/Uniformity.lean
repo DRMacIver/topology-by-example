@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.StringMeasure.Guesses
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The meagre ideal in extensions with good submodels

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
@@ -17,7 +18,6 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.Sacks.ThinTrees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # A criterion for free sequences
@@ -34,7 +34,7 @@ theorem finite_of_part {T : Set ZFSet.{u}} {s o : ZFSet.{u}}
     (h : s ⊆ o ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn T s n) : Set.Finite {x | x ∈ s} := by
   obtain ⟨-, n, hn, f, -, hf, hi⟩ := h
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
+  refine finite_of_relation ((Set.finite_lt_nat n).image zfNat.{u})
     (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
   · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
   · obtain ⟨y, hy, -⟩ := hf.2 x hx

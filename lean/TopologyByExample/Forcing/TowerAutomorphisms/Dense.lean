@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Merge
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Square.Closure
 import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 
@@ -92,7 +92,7 @@ private theorem step (ok : D.Ok N.carrier) (ht : IsTower D B) (hγ : γ ∈ alep
   obtain ⟨p₁, hp₁, hp₁p, hp₁u⟩ := hK.directed hpK huK
   have hEγ {ζ ν : ZFSet.{u}} (hx : ZFSet.pair ζ ν ∈ E) : ζ ∈ γ := (pair_mem_low.mp (hEl ▸ hx)).2
   obtain ⟨p₂, hp₂, hp₂₁, hd₂, hS⟩ := exists_larger (S := insert β {ζ | ζ ∈ dom E}) ht hi
-    (hK.subset hp₁) ((CohenSymmetry.finite_domain (ok.finite E hE)).insert β) (by
+    (hK.subset hp₁) ((finite_dom (ok.finite E hE)).insert β) (by
       rintro ζ (rfl | hζ)
       · exact hβ
       · obtain ⟨ν, hx⟩ := mem_dom.mp hζ

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Sentence
+public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
-public import TopologyByExample.Theorems.ConvergentCompacta.Traces
 public import TopologyByExample.Forcing.IndependentSplitting.Bridge
+public import TopologyByExample.Theorems.ConvergentCompacta.Traces
 
 /-!
 # Node systems without convergent sequences in the universe

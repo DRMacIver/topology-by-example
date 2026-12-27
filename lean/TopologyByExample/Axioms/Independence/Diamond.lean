@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Axioms.Independence.Club
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Cohen.AlephTwoModel
 public import TopologyByExample.Forcing.Sentences.Reals
 

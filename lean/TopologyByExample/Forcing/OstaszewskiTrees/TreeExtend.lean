@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.OstaszewskiTrees.Late
 public import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Forcing.TreePoset.Main
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Extending conditions into late neighbourhoods

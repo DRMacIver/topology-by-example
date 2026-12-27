@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BaseSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A sentence for the small-space discrete-subspace principle

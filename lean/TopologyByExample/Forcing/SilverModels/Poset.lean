@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
-import TopologyByExample.Forcing.Laver.Decision
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.SilverModels.Fusion
+import TopologyByExample.Forcing.Laver.Decision
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Silver forcing

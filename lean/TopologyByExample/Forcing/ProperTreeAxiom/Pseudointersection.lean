@@ -79,7 +79,7 @@ theorem CoherentTree.MartinAxiomFor.exists_pseudointersection {T' : ForcingPoset
     · obtain ⟨k, hk, h⟩ := hSpec2 D hD
       obtain ⟨hsM, hss, hsf⟩ := (mem_finSubsetsIn hW).mp hs
       obtain ⟨-, hFs, hFf⟩ := (mem_finSubsetsIn hω1M).mp hF
-      obtain ⟨n, hn, hkn, hnT⟩ := hfin {x | x ∈ F} (CohenSymmetry.finite_out hFf)
+      obtain ⟨n, hn, hkn, hnT⟩ := hfin {x | x ∈ F} (IsFiniteIn.finite hFf)
         (fun α hα ↦ hFs hα) k hk
       have hnM := trans hW hn
       have hs' : insert n s ∈ finSubsetsIn M ZFSet.omega := (mem_finSubsetsIn hW).mpr

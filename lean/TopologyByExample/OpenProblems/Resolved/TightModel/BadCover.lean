@@ -70,7 +70,7 @@ theorem finite_select (hy : Y ∈ V) (hf : Set.Finite {x | x ∈ F})
     ∃ D ∈ V, D ⊆ Y ∧ IsFiniteIn V D ∧ ∀ x ∈ F, ∃ y ∈ D, R x y := by
   classical
   choose! f hfy hfr using hr
-  obtain ⟨D, hd, hi, he⟩ := realise_finite (M := V) (hf.image f) (by
+  obtain ⟨D, hd, hi, he⟩ := exists_isFiniteIn_of_finite (M := V) (hf.image f) (by
     rintro _ ⟨x, hx, rfl⟩
     exact trans hy (hfy x hx))
   refine ⟨D, hd, fun y h ↦ ?_, hi, fun x hx ↦ ⟨_, (he _).mpr ⟨_, hx, rfl⟩, hfr x hx⟩⟩
@@ -110,7 +110,7 @@ theorem corefine (hb : B ∈ V) (hbase : BaseAt X B) (hr : RegularAt X B)
     obtain ⟨x, hx, g, hg, hg', hi, hc⟩ := hs f hf h
     exact ⟨_, hx, _, hg, hg', hi, fun _ hu ↦ hc _ (hh hu)⟩
   intro A _ had hi hcov
-  obtain ⟨C, hc, hcf, hfin, he⟩ := finite_select hf (finite_out hi)
+  obtain ⟨C, hc, hcf, hfin, he⟩ := finite_select hf (IsFiniteIn.finite hi)
     (R := fun U W ↦ U ⊆ W) (fun _ h ↦ (ZFSet.mem_sep.mp (had h)).2)
   apply hn C hc hcf ((StationaryIdeal.finite_iff _ _).mpr hfin)
   intro x hx

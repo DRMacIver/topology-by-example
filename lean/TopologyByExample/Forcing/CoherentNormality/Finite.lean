@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Finite sets in transitive models
@@ -42,7 +42,7 @@ theorem smallIn_iff {H : ZFSet.{u}} (hH : H ∈ M) :
     obtain ⟨k, hk⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hy)
     exact ⟨k, zfNat_mem_iff.mp (hk ▸ hy), hk.symm⟩
   · intro h
-    obtain ⟨n, hb⟩ := CohenSymmetry.finite_in hH h
+    obtain ⟨n, hb⟩ := isFiniteIn_of_finite hH h
     obtain ⟨f, hf, hi, -⟩ := hasBijectionIn_symm (trans omega_mem (zfNat_mem_omega n)) hH hb
     exact ⟨_, zfNat_mem_omega n, f, hf, hi⟩
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Splitting nodes
@@ -274,7 +274,7 @@ theorem exists_spread (hb : b ∈ aleph1In V) (N : ℕ) : ∃ e ∈ aleph1In V, 
   have hfin : (g '' (((Set.Iio N) ×ˢ (Set.Iio m)) ×ˢ ((Set.Iio N) ×ˢ (Set.Iio m)))).Finite :=
     ((((Set.finite_Iio N).prod (Set.finite_Iio m)).prod
       ((Set.finite_Iio N).prod (Set.finite_Iio m)))).image g
-  obtain ⟨g', hg', -, hgg⟩ := CohenSymmetry.realise_finite (M := V) hfin (by
+  obtain ⟨g', hg', -, hgg⟩ := exists_isFiniteIn_of_finite (M := V) hfin (by
     rintro _ ⟨q, -, rfl⟩
     exact TransitiveModel.trans aleph1In_mem (hg1 q))
   refine ⟨s, g', mem_finSets.mpr ⟨fun x hx ↦ ?_, hfin.subset fun x hx ↦ (hgg x).mp hx⟩,

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Cohen.Power
 public import TopologyByExample.Forcing.Cohen.Size
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.CountablyClosed.Basic
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
 public import TopologyByExample.Forcing.Preservation.NiceNames
@@ -18,10 +19,11 @@ public import TopologyByExample.Forcing.Preservation.NiceNames
 # The `ℵ₂`-chain condition
 
 A forcing with the `ℵ₂`-chain condition preserves the cardinals from `ℵ₂` on. If it is also
-countably closed, then it preserves all cardinals.
+countably closed, then it preserves all cardinals. If the elements of a set are determined up to
+compatibility by conditions, then the set has size at most `ℵ₁`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -605,6 +607,47 @@ theorem aleph2CC_and_countablyClosed_preserves_alephOmega (M : CTM.{u})
     rw [aleph2CC_and_countablyClosed_preserves_alephNat M poset hClosed hcc hG n]
 
 end Aleph2CCPreservation
+
+section Labels
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M]
+
+/-- Let each member of `X` be related to some condition, and let members of `X` related to
+compatible conditions be equal. If the poset has the `ℵ₂`-chain condition, then `X` has size at most
+`ℵ₁`. -/
+theorem Singular.bound_by_cc (poset : ForcingPoset M) (cc : HasAleph2CC M poset)
+    {X : ZFSet.{u}} (hx : X ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hr : Definable2 M R) (hex : ∀ x ∈ X, ∃ p ∈ poset.P, R x p)
+    (uniq : ∀ x ∈ X, ∀ y ∈ X, ∀ p ∈ poset.P, ∀ q ∈ poset.P,
+      R x p → R y q → poset.Compat p q → x = y) :
+    HasInjectionIn M X (aleph1In M) := by
+  obtain ⟨g, hg, hf, hs⟩ := Singular.select_rel hx poset.P_mem hr hex
+  have fn := isFunction_of_isFunc hf
+  have hcomp {x y p q} (h : ZFSet.pair x p ∈ g) (h' : ZFSet.pair y q ∈ g) :
+      poset.Compat p q → x = y := by
+    obtain ⟨hx, hp⟩ := ZFSet.pair_mem_prod.mp (hf.1 h)
+    obtain ⟨hy, hq⟩ := ZFSet.pair_mem_prod.mp (hf.1 h')
+    exact uniq x hx y hy p hp q hq (hs _ _ h) (hs _ _ h')
+  have hi : IsInjection X (ran g) g := by
+    refine ⟨?_, fun x _ y _ p _ h h' ↦ hcomp h h' ?_⟩
+    · rw [← dom_eq_of_isFunc hf]
+      exact fn.isFunc_dom_ran
+    · have hp := (ZFSet.pair_mem_prod.mp (hf.1 h)).2
+      exact ⟨p, hp, poset.le_refl _ hp, poset.le_refl _ hp⟩
+  have ha : poset.IsAntichain (ran g) := by
+    constructor
+    · intro p hp
+      obtain ⟨x, h⟩ := mem_ran.mp hp
+      exact (ZFSet.pair_mem_prod.mp (hf.1 h)).2
+    intro p hp q hq hne hc
+    obtain ⟨x, h⟩ := mem_ran.mp hp
+    obtain ⟨y, h'⟩ := mem_ran.mp hq
+    rw [← hcomp h h' hc] at h'
+    exact hne (fn.2 x p q h h')
+  exact hasInjectionIn_trans hx (ran_mem hg) aleph1In_mem ⟨g, hg, hi⟩
+    (cc (ran g) (ran_mem hg) ha)
+
+end Labels
 
 end
 

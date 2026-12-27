@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Chain
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Merging normal conditions
@@ -66,7 +66,7 @@ theorem exists_cond (hα : B.Index α) {S : Set ZFSet.{u}} (hS : S.Finite) (hSα
       fun γ hγ ↦ apply_eq_of_mem hf ((h _).mpr ⟨γ, hγ, rfl⟩)⟩
     · obtain ⟨γ, hγ, rfl⟩ := (h z).mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hSα hγ, ha γ hγ⟩
-    · refine CohenSymmetry.finite_in (dom_mem htM) (hS.subset fun x hx ↦ (hd x).mp hx)
+    · refine isFiniteIn_of_finite (dom_mem htM) (hS.subset fun x hx ↦ (hd x).mp hx)
   induction S, hS using Set.Finite.induction_on with
   | empty => exact ⟨∅, empty_mem _, by simp⟩
   | @insert x S _ _ ih =>

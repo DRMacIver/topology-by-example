@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
@@ -97,7 +97,7 @@ theorem IsCliquePoset.hasInjectionIn (hQ : IsCliquePoset (aleph1In M) B y r Q) :
         (hasInjectionIn_of_subset hO fun _ h ↦ h))
   have hFM := trans Q.P_mem hF
   obtain ⟨-, h1, h2, -⟩ := (hQ.mem_iff F).mp hF
-  exact (mem_finSubsetsIn hO).mpr ⟨hFM, h1, CohenSymmetry.finite_in hFM h2⟩
+  exact (mem_finSubsetsIn hO).mpr ⟨hFM, h1, isFiniteIn_of_finite hFM h2⟩
 
 /-- Let `idx` be an injection of `X` into `ω₁` which sends the pairs of the first colour to pairs in
 `A`, and suppose that each condition of the clique poset can be extended by points with arbitrarily

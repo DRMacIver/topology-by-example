@@ -112,7 +112,7 @@ theorem exists_hf (hv : X ∈ V) (hx : X ⊆ omegaFunsIn V) : ∃ S ∈ V, HF X 
   have hf {a} (ha : Small U a) : a ∈ U := by
     have hv := small_mem hu ha
     exact mem_heredCardLtIn_of_subset aleph1In_mem hr omega_mem_aleph1In hv ha.2
-      ⟨_, omega_mem_aleph1In, isCountableIn_of_isFiniteIn hv (CohenSymmetry.finite_in hv ha.1)⟩
+      ⟨_, omega_mem_aleph1In, isCountableIn_of_isFiniteIn hv (isFiniteIn_of_finite hv ha.1)⟩
   have hd : Definable2 V fun a y ↦ a = y := by zfdef
   have ho : Operation U Eq := fun a ha ↦ ⟨_, ⟨hf ha, rfl⟩, fun _ h ↦ h.2.symm⟩
   obtain ⟨S, hs, h, -⟩ := build hu hd ho hv (vertices_hc hx)

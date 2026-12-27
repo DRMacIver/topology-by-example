@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomSubmodels
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
@@ -54,7 +54,7 @@ theorem exists_hasInitialPairs (M : Set ZFSet.{u}) [TransitiveModel M] :
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have hsM : s ∈ M := mem_of_subset_zfNat hs
   refine ⟨hsM, fun i hi ↦ isOrdinal_omega.isTransitive _ hn (hs hi),
-    CohenSymmetry.finite_in hsM (((Set.finite_Iio n).image zfNat.{u}).subset fun i hi ↦ ?_)⟩
+    isFiniteIn_of_finite hsM (((Set.finite_Iio n).image zfNat.{u}).subset fun i hi ↦ ?_)⟩
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn (hs hi))
   exact ⟨i, zfNat_mem_iff.mp (hs hi), rfl⟩
 

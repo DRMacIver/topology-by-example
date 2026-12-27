@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!

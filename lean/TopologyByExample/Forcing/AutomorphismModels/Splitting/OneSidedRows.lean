@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.BoundedQSet.Ground

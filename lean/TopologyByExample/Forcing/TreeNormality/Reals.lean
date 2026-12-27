@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.TreeNormality.Extension
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CanjarIteration.Model
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentTree.Models

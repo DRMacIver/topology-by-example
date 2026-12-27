@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.Souslin.Submodel
 public import TopologyByExample.Forcing.TreePoset.Nodes
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Promises
@@ -56,7 +56,7 @@ theorem dom_subset_height (h : Model V θ K) (hT : IsBinarySouslinTreeIn V T) (h
 /-- The set of parameters used in most reflection arguments is countable. -/
 theorem exists_model_list (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
     ∃ θ K, Model V θ K ∧ ∀ x ∈ l, x ∈ K := by
-  obtain ⟨a, ha, hf, he⟩ := CohenSymmetry.realise_finite (M := V) (s := {x | x ∈ l})
+  obtain ⟨a, ha, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (s := {x | x ∈ l})
     (List.finite_toSet l) hl
   obtain ⟨θ, K, hK, hs⟩ := exists_model ha (isCountableIn_of_isFiniteIn ha hf)
   exact ⟨θ, K, hK, fun x hx ↦ hs ((he x).mpr hx)⟩
@@ -64,7 +64,7 @@ theorem exists_model_list (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
 /-- The elements of a finite set of nodes of the submodel belong to the submodel. -/
 theorem fins_subset (h : Model V θ K) (hs : s ∈ K) (hf : s ∈ fins V) : s ⊆ K :=
   h.countable_subset hs (isCountableIn_of_isFiniteIn (trans fins_mem hf)
-    (CohenSymmetry.finite_in (trans fins_mem hf) (mem_fins.mp hf).2))
+    (isFiniteIn_of_finite (trans fins_mem hf) (mem_fins.mp hf).2))
 
 /-- Every node of a Souslin tree has infinitely many extensions at some height. -/
 theorem exists_infinite_level (hT : T ∈ trees V) (hx : x ∈ T) (hβ : β ∈ aleph1In V) :

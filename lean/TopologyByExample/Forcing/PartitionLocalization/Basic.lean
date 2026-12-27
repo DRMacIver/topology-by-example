@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Fat trees

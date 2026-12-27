@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Conditions which decide sets of points

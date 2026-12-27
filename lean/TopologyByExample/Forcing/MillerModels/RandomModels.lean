@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.MillerModels.CollapseModels
+public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.MillerModels.DifferentApproximation

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.OpenColouring.BadSlices
 import TopologyByExample.Forcing.OpenColouring.Covers
 

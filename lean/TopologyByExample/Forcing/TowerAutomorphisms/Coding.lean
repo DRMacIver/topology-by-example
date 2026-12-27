@@ -371,7 +371,7 @@ theorem exists_code (hCH : CHIn N) : ∃ D : Code.{u}, D.Ok N ∧ D.Full N := by
   have hXm {L : ZFSet.{u}} : L ∈ X ↔ L ∈ N ∧ L ⊆ promises N ∧ IsFiniteIn N L :=
     mem_finSubsetsIn hP
   have hfin {L : ZFSet.{u}} (hL : L ∈ X) : {x | x ∈ L}.Finite :=
-    CohenSymmetry.finite_out (hXm.mp hL).2.2
+    IsFiniteIn.finite (hXm.mp hL).2.2
   refine ⟨D, ⟨hSN, hEN, hX, fun β a x hx ↦ ((hEm β a x).mp hx).2.2.1, fun β hβ a ha ↦ ?_,
     fun β hβ a ha ↦ ?_, fun β hβ k f hf L hL hLβ ↦ ?_, fun β hβ ↦ ?_, fun L hL ↦ hfin hL,
     fun L hL x hx ↦ ?_, h0X, fun L hL L' hL' ↦ ?_, fun L hL γ hγ ↦ ?_⟩, fun ζ hζ ν hν ↦ ?_⟩
@@ -407,7 +407,7 @@ theorem exists_code (hCH : CHIn N) : ∃ D : Code.{u}, D.Ok N ∧ D.Full N := by
       exact (ZFSet.pair_inj.mp he).2 ▸ trans hn hν
     have hlN : low L γ ∈ N := he ▸ sep_mem_of_definable (by zfdef) h3
     exact hXm.mpr ⟨hlN, fun x hx ↦ h4 (low_subset hx),
-      CohenSymmetry.finite_in hlN ((hfin hL).subset fun x hx ↦ low_subset hx)⟩
+      isFiniteIn_of_finite hlN ((hfin hL).subset fun x hx ↦ low_subset hx)⟩
   · have hζN := trans h2 hζ
     have hiN := insert_mem hζN hζN
     have hν := (mem_cntSubsetsIn (prod_mem hω (fsDomain_mem hiN))).mp hν
@@ -426,7 +426,7 @@ theorem exists_code (hCH : CHIn N) : ∃ D : Code.{u}, D.Ok N ∧ D.Full N := by
       · exact ZFSet.pair_mem_prod.mpr ⟨hi, ht'⟩
       · exact ⟨i, hi, t, ht', rfl, fun z hz ↦ ZFSet.mem_prod.mp (ht.2.1 hz)⟩
     have hsN := singleton_mem (pair_mem hζN hν.1)
-    refine hXm.mpr ⟨hsN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hpr, CohenSymmetry.finite_in hsN
+    refine hXm.mpr ⟨hsN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hpr, isFiniteIn_of_finite hsN
       ((Set.finite_singleton (ZFSet.pair ζ ν)).subset fun x hx ↦ ZFSet.mem_singleton.mp hx)⟩
 
 end TopologyByExample.Forcing.Tower

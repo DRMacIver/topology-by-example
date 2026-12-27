@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.NoNewReals.Codes
 public import TopologyByExample.Forcing.NoNewReals.Run
 public import TopologyByExample.Forcing.NoNewReals.Transfer
 import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Comparing codes in two generic extensions
@@ -116,7 +116,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
   have hsG : val G σ ∈ genericSubmodel P K G :=
     (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨σ, hσK, hσn, rfl⟩
   have hsub := hKG.countable_subset hsG (isCountableIn_of_isFiniteIn (hKG.trans hsG)
-    (CohenSymmetry.finite_in (hKG.trans hsG) (mem_fins.mp hsf).2))
+    (isFiniteIn_of_finite (hKG.trans hsG) (mem_fins.mp hsf).2))
   -- the codes of the elements of `t`
   have hcode (c : {c // c ∈ t}) : ∃ τ x y, τ ∈ names P K ∧ x ∈ binPairs M.carrier ∧
       c = ZFSet.pair (val G τ) x ∧ ZFSet.pair (val G τ) y ∈ val G σ ∧ y ∈ K ∧ y ⊆ x := by
@@ -127,7 +127,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
     exact ⟨τ, x, y, mem_names.mpr ⟨hτK, hτn⟩, hS.tree_mem hG hcn.1 hcn.2, hc, hd, hy, hyx⟩
   choose τ x y hτ hx hc hy hyK hyx using hcode
   have hfin : Finite {c // c ∈ t} := (mem_fins.mp ht).2.to_subtype
-  obtain ⟨B, hBM, -, hB⟩ := CohenSymmetry.realise_finite (M := M.carrier)
+  obtain ⟨B, hBM, -, hB⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
     (Set.finite_range fun c ↦ ZFSet.pair (τ c) (x c)) (by
       rintro _ ⟨c, rfl⟩
       exact pair_mem (TransitiveModel.trans hAM (hτ c)) (TransitiveModel.trans binPairs_mem (hx c)))
@@ -135,7 +135,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
     subset_genericExtension P hG'.one_mem hz
   have hx' (c) : x c ∈ (M.extend P hG').carrier :=
     hMV (TransitiveModel.trans binPairs_mem (hx c))
-  obtain ⟨t', ht'V, -, ht'⟩ := CohenSymmetry.realise_finite (M := (M.extend P hG').carrier)
+  obtain ⟨t', ht'V, -, ht'⟩ := exists_isFiniteIn_of_finite (M := (M.extend P hG').carrier)
     (Set.finite_range fun c ↦ ZFSet.pair (val G' (τ c)) (x c)) (by
       rintro _ ⟨c, rfl⟩
       exact pair_mem ⟨_, TransitiveModel.trans hAM (hτ c), (mem_names.mp (hτ c)).2, rfl⟩ (hx' c))

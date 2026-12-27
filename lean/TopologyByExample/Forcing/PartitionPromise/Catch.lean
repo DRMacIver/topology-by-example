@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.NewPoint
-import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.Iteration.Succ
+import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # Meeting all promises in an iteration

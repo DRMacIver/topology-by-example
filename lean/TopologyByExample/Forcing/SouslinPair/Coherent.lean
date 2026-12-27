@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
-public import TopologyByExample.Forcing.Internal.CountableRelation
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.DiamondStar
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.PairSelector
+import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PPoint.LimitRelations
 import TopologyByExample.Forcing.Square.ChainStep
 
@@ -122,7 +122,7 @@ private theorem Near.union (hx : Near x w) (hy : Near y w) (hz : z ⊆ x ∪ y) 
 private theorem near_left (hx : Bin α x) (hu : Bin β u) (hw : Bin γ w) (h : α ⊆ β)
     (hxw : Near x w) (huw : Near u w) : Near x u := by
   have hf : Set.Finite {z | z ∈ x ∧ z ∈ w ∧ z ∉ u} := by
-    refine CohenSymmetry.finite_relation huw
+    refine finite_of_relation huw
       (fun p q ↦ ∃ ξ b c, p = ZFSet.pair ξ b ∧ q = ZFSet.pair ξ c ∧ q ∈ x) ?_ ?_
     · rintro _ - _ _ ⟨ξ, b, c, rfl, rfl, hc⟩ ⟨η, b', c', he, rfl, hc'⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -144,9 +144,9 @@ private theorem near_iff (hx : x ∈ M) (hw : w ∈ M) : IsFiniteIn M (x \ w) �
     exact ZFSet.mem_sdiff
   constructor
   · intro h
-    have := CohenSymmetry.finite_out h
+    have := IsFiniteIn.finite h
     rwa [he] at this
-  exact fun h ↦ CohenSymmetry.finite_in (sdiff_mem hx hw) (he ▸ h)
+  exact fun h ↦ isFiniteIn_of_finite (sdiff_mem hx hw) (he ▸ h)
 
 private theorem near_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Near (ρ i) (ρ j)) :=
   (PPointLimit.def_sdiff (V := M) (R := fun ρ ↦ IsFiniteIn M (ρ 0))

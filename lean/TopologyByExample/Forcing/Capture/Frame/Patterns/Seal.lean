@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Dovetail
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Marked
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Sealing possible antichain members

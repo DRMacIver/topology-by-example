@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.NoPartition
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # A model in which Cantor space has no partition into `ℵ₁` closed sets

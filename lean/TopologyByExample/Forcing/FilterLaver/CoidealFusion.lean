@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealTree
-import TopologyByExample.Forcing.Internal.Reachability
+import TopologyByExample.Forcing.Model.Reachability
 
 /-!
 # Pure decisions and fusion for Laver forcing relative to coideals

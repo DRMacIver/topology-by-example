@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.DiamondModels.Colouring
 public import TopologyByExample.Forcing.DiamondModels.Flip
-public import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Unpredictable.Limit
 

@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
+public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionTight.Fusion
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The poset of fat trees allows fusion

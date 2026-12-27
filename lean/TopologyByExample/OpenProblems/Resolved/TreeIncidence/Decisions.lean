@@ -7,7 +7,7 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.SouslinExtension.QSet
 
 /-!

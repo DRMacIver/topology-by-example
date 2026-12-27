@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
 import Mathlib.Data.Finset.Sort
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.DeltaSystem
-import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -149,7 +149,7 @@ private theorem exists_uniform {B y A : ZFSet.{u}} (hB : B ∈ M) (hy : y ∈ M)
   have hRt (F) (hF : F ∈ A₁) : ∃ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), R F V := by
     obtain ⟨hFO, hFf⟩ := hAs F (hA₁s hF)
     obtain ⟨m, e, he, hes⟩ := exists_increasing (S := {x | x ∈ F ∧ x ∉ r})
-      ((CohenSymmetry.finite_out hFf).subset fun _ h ↦ h.1) fun x hx ↦
+      ((IsFiniteIn.finite hFf).subset fun _ h ↦ h.1) fun x hx ↦
         isOrdinal_aleph1In.mem (hFO hx.1)
     have heF (i) : e i ∈ F := ((hes _).mpr ⟨i, rfl⟩).1
     have heO (i) : e i ∈ aleph1In M := hFO (heF i)

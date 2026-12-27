@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 public import TopologyByExample.Forcing.Universe.Realised
 import Mathlib.Data.Fintype.Pi
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

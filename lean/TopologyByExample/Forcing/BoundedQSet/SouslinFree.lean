@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set, Souslin's hypothesis and no partition with small `𝔡`

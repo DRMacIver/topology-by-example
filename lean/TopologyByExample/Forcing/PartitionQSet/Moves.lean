@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionQSet.Formula
 public import TopologyByExample.Forcing.PartitionQSet.Stage
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!

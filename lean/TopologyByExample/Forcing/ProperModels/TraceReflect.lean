@@ -8,10 +8,11 @@ module
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # Properties of the traces of countable elementary submodels

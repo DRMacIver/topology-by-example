@@ -9,10 +9,11 @@ public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Forcing.Cardinals.CountableFunctions
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.Proper.CountableGeneric
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -121,7 +122,7 @@ theorem exists_good_heights (hcc : HasAleph2CC M.carrier P) (hG : IsGeneric P G)
   have hLM := P.le_mem
   have hwM : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hwo := isOrdinal_aleph1In (M := M.carrier)
-  obtain ⟨a, ha, haf, hae⟩ := CohenSymmetry.realise_finite (M := M.carrier)
+  obtain ⟨a, ha, haf, hae⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
     (s := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: aleph1In M.carrier :: xs})
     (List.finite_toSet _) fun y hy ↦ by
       simp only [Set.mem_ofPred_eq, List.mem_cons] at hy

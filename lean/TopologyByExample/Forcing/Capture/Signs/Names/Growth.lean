@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Names.Clubs
 public import TopologyByExample.Forcing.Capture.Signs.Names.Pool
 import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Countable approximations to a set of parameters
@@ -97,7 +97,7 @@ theorem finite (hf : Growth V F) : Growth V fun ξ ↦ pool (F ξ) := by
   · have hd : Definable2 V fun ξ z ↦ IsFiniteIn V z ∧ ∀ x ∈ z, x ∈ F ξ := by
       zfdef [definable1_isFiniteIn, hf.test]
     exact hd.of_iff fun ρ hρ ↦ (and_congr
-      ⟨CohenSymmetry.finite_out, CohenSymmetry.finite_in (hρ 1)⟩ Iff.rfl).trans mem_pool.symm
+      ⟨IsFiniteIn.finite, isFiniteIn_of_finite (hρ 1)⟩ Iff.rfl).trans mem_pool.symm
   · intro ξ η h z hz
     exact mem_pool.mpr ⟨(mem_pool.mp hz).1, fun _ hx ↦ hf.mono h ((mem_pool.mp hz).2 hx)⟩
   intro δ hδ z hz

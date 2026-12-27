@@ -33,7 +33,7 @@ variable {M : CTM.{u}} {β x y u u' w w' s S T U m K : ZFSet.{u}}
 private theorem finite_image {A : ZFSet.{u}} (hs : IsFiniteIn M.carrier S) (ha : A ∈ M.carrier)
     {f : ZFSet.{u} → ZFSet.{u}} (hf : ∀ x ∈ S, f x ∈ A) :
     ∃ V ∈ finSubsetsIn M.carrier A, ∀ y, y ∈ V ↔ ∃ x ∈ S, f x = y := by
-  obtain ⟨V, hV, hv, he⟩ := realise_finite ((finite_out hs).image f) (M := M.carrier) (by
+  obtain ⟨V, hV, hv, he⟩ := exists_isFiniteIn_of_finite (hs.finite.image f) (M := M.carrier) (by
     rintro _ ⟨x, hx, rfl⟩
     exact trans ha (hf x hx))
   refine ⟨V, (mem_finSubsetsIn ha).mpr ⟨hV, ?_, hv⟩, he⟩

@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionPromise.Fusion
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!

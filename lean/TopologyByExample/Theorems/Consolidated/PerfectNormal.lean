@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.PiLex
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
@@ -4096,7 +4096,7 @@ theorem model4_refutes_4864 :
 /-- The calculus of the forcing library cannot prove this existence sentence from ZFC. -/
 theorem not_provable_4864 : ¬ Provable zfcTheory sentence4864 := by
   obtain ⟨N, _, _, hn⟩ := model4_refutes_4864
-  exact not_provable_of_exists_ctm_not ⟨N, hn⟩
+  exact not_provable_zfc_of_ctm ⟨N, hn⟩
 
 end TopologyByExample.OpenProblems.Solutions.PerfectNormal
 

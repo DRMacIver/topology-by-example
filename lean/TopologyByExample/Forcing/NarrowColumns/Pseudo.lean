@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 public import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -61,7 +61,7 @@ theorem FreeFilterIn.exists_pseudointersection_aleph1 (hF : FreeFilterIn N F) (h
     ⟨∅, (hIm ∅).mpr ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩⟩ hZ
     (fun J hJ m hm ↦ by
       obtain ⟨-, hJD, hJf⟩ := (hIm J).mp hJ
-      obtain ⟨X, hX, h⟩ := finite_intersections hF hFN (CohenSymmetry.finite_out hJf)
+      obtain ⟨X, hX, h⟩ := finite_intersections hF hFN (IsFiniteIn.finite hJf)
         fun x hx ↦ hDF (hJD hx)
       obtain ⟨k, hk, hmk⟩ := (hF.2.1 X hX).2 m hm
       exact ⟨k, hF.sub hX hk, hmk, pair_mem_pairSep.mpr ⟨hJ, hF.sub hX hk, fun E hE ↦ h E hE hk⟩⟩)

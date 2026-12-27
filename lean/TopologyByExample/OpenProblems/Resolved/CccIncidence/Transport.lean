@@ -46,7 +46,7 @@ theorem support (H : IsoPair V θ K L h) (hi : I ∈ K) (hv : v ∈ finSubsetsIn
   let s := {i | i ∈ I ∧ i ∈ K ∧ (i ∈ v ∨ apply h i ∈ v)}
   have hf : s.Finite := (hvf.union hs).subset fun _ h ↦
     h.2.2.imp_right fun h' ↦ ⟨h.2.1, h'⟩
-  obtain ⟨u, -, -, he⟩ := CohenSymmetry.realise_finite (M := V) hf (fun _ h ↦ hm.trans h.2.1)
+  obtain ⟨u, -, -, he⟩ := exists_isFiniteIn_of_finite (M := V) hf (fun _ h ↦ hm.trans h.2.1)
   have huf : {x | x ∈ u}.Finite := hf.subset fun _ h ↦ (he _).mp h
   exact ⟨u, (mem_finSubsetsIn_iff (hm.trans hi)).mpr
     ⟨fun _ h ↦ ((he _).mp h).1, huf⟩, hm.finite_mem hi huf (fun _ h ↦ ((he _).mp h).2.1),

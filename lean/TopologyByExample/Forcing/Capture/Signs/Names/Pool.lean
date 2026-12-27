@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Families of finite sets in a transitive model
@@ -47,8 +47,8 @@ theorem pool_mem (ha : A ∈ V) : pool A ∈ V := by
     · intro h
       obtain ⟨s, hs, he⟩ := finite_mem (V := V) h.1 (fun _ hx ↦ trans ha (h.2 hx))
       have ht : t ∈ V := (show s = t from ZFSet.ext he) ▸ hs
-      exact ⟨⟨ht, h.2⟩, CohenSymmetry.finite_in ht h.1⟩
-    · exact fun h ↦ ⟨CohenSymmetry.finite_out h.2, h.1.2⟩
+      exact ⟨⟨ht, h.2⟩, isFiniteIn_of_finite ht h.1⟩
+    · exact fun h ↦ ⟨IsFiniteIn.finite h.2, h.1.2⟩
   rw [he]
   exact sep_mem_of_definable definable1_isFiniteIn (powersetIn_mem ha)
 
@@ -60,7 +60,7 @@ theorem pool_le (ha : A ∈ V) : HasInjectionIn V (pool A) (finSeqs A) := by
   have hp := pool_mem ha
   have he (t) (ht : t ∈ pool A) : ∃ s ∈ finSeqs A, R t s := by
     have h := mem_pool.mp ht
-    obtain ⟨n, s, _, _, hf, hs⟩ := CohenSymmetry.finite_in (trans hp ht) h.1
+    obtain ⟨n, s, _, _, hf, hs⟩ := isFiniteIn_of_finite (trans hp ht) h.1
     refine ⟨s, mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, ?_, hf.2⟩, fun x _ ↦ ?_⟩
     · intro z hz
       obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Resolved
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Words parametrized by finite tuples
@@ -110,7 +110,7 @@ theorem CountablyMany.of_alphabet (h : Capture.Trace.Alphabet V Y H) : Countably
   have hj := trans (omega_mem (M := V)) hj
   have hA : ZFSet.sep (fun y ↦ ZFSet.pair (zfNat k) y ∈ H) Y ∈ V :=
     sep_mem_of_definable (by zfdef) h.values
-  exact ⟨_, hA, isCountableIn_of_isFiniteIn hA (CohenSymmetry.finite_in hA
+  exact ⟨_, hA, isCountableIn_of_isFiniteIn hA (isFiniteIn_of_finite hA
     ((h.finite k).subset fun _ hy ↦ (ZFSet.mem_sep.mp hy).2)), ZFSet.sep_subset,
     fun _ hy h ↦ ZFSet.mem_sep.mpr ⟨hy, h⟩⟩
 

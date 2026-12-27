@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CompactnessFails.LabelModel
 import TopologyByExample.Forcing.LongMixedTower.WideMartin
 import TopologyByExample.Forcing.Universe.Partition

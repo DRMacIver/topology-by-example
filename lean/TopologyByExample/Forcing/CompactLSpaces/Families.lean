@@ -12,7 +12,7 @@ import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.EReal.Inv
 import Mathlib.Geometry.Convex.ConvexSpace.Defs
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sequence.Finite
@@ -184,7 +184,7 @@ theorem exists_choice_code (hF : F ∈ V) (hA : A ∈ V) {P : ℕ → ZFSet.{u} 
   · have := fun j : Fin N ↦ h.1 _ (zfNat_mem_iff.mpr j.isLt)
     choose e he using this
     exact ⟨e, key ho h e he⟩
-  · obtain ⟨G, hG, -, hGe⟩ := CohenSymmetry.realise_finite (M := V)
+  · obtain ⟨G, hG, -, hGe⟩ := exists_isFiniteIn_of_finite (M := V)
       (Set.finite_range fun j : Fin N ↦ ZFSet.pair (zfNat j) (e j)) (by
         rintro _ ⟨j, rfl⟩
         exact pair_mem (trans hNV (zfNat_mem_iff.mpr j.isLt)) (trans hF (h.1 j).1))
@@ -255,7 +255,7 @@ theorem exists_choices_code (hF : F ∈ V) (hA : A ∈ V) {P D : ZFSet.{u} → Z
   · have := fun j : Fin N ↦ h.1 _ (zfNat_mem_iff.mpr j.isLt)
     choose e he using this
     exact ⟨e, key h e he⟩
-  · obtain ⟨G, hG, -, hGe⟩ := CohenSymmetry.realise_finite (M := V)
+  · obtain ⟨G, hG, -, hGe⟩ := exists_isFiniteIn_of_finite (M := V)
       (Set.finite_range fun j : Fin N ↦ ZFSet.pair (zfNat j) (e j)) (by
         rintro _ ⟨j, rfl⟩
         exact pair_mem (trans hω (zfNat_mem_omega _)) (trans hF (h.1 j).1))

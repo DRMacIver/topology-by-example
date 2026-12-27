@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.SmallSplitting.NoTreeRow
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HereditaryRows.Martin
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.SmallSplitting.Model
 import TopologyByExample.Forcing.SmallSplitting.PairRow
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 

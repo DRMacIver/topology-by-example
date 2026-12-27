@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Forcing.InternalForms.MartinTower
 public import TopologyByExample.Theorems.CompletelyNormalTightness
+public import TopologyByExample.Theorems.UniverseProperties.MartinTower
 import all TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 import TopologyByExample.Theorems.TowerPerfectlyNormal
 import TopologyByExample.Theorems.UniverseProperties.SigmaCentredAxiom

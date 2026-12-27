@@ -127,7 +127,7 @@ theorem add (hx : X ∈ D.blocks α) (hy : y ∈ D.rows α)
       C.high C.path hpos C.test C.passes
   have hfin := ((mem_finSubsetsIn_iff (D.rows_mem hα)).mp hy').2
   have hsub := C.model.countable_subset hyk
-    (isCountableIn_of_isFiniteIn (C.model.trans hyk) (CohenSymmetry.finite_in
+    (isCountableIn_of_isFiniteIn (C.model.trans hyk) (isFiniteIn_of_finite
       (C.model.trans hyk) hfin))
   refine ⟨_, D.insert_block hα hy' hx', ?_, ?_, r, hrt, hrd, hbr, hrw,
     (D.mem_part hα hrt hx').mp hpx⟩

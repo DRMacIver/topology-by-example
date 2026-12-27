@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

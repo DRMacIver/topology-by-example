@@ -45,7 +45,7 @@ theorem of_almost (hj : J ∈ V) (h : IdealAt V ZFSet.omega S J) (ha : A ∈ V)
   let F := ZFSet.sep (fun i ↦ i ∉ B) A
   have hm : F ∈ V := sep_mem_of_definable (by zfdef) ha
   have hF := h.2.1 F hm (fun _ hi ↦ hs (ZFSet.mem_sep.mp hi).1)
-    ((finite_iff V F).mpr (CohenSymmetry.finite_in hm
+    ((finite_iff V F).mpr (isFiniteIn_of_finite hm
       (hf.subset fun _ hi ↦ ZFSet.mem_sep.mp hi)))
   obtain ⟨C, hC, hbc, hfc⟩ := h.2.2.2.1 _ hb _ hF
   apply h.2.2.1 _ hC _ ha

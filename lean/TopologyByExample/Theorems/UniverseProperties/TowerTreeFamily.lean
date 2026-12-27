@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
-public import TopologyByExample.Forcing.InternalForms.TowerTree
+public import TopologyByExample.Theorems.UniverseProperties.TowerTree
 
 /-!
 # Tower families from trees of towers

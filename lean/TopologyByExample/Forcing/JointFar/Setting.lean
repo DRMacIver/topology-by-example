@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.FarRelationRows.Promise
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Families of relations of being far

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
 public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
 
 /-!
 # Reading members of a named set inside the generic submodel

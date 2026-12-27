@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Miller forcing is row preserving

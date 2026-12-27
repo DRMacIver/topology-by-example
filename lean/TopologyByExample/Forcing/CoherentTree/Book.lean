@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

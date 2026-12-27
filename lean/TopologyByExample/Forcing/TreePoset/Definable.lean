@@ -26,25 +26,6 @@ namespace TopologyByExample.Forcing.TreePoset
 
 open TransitiveModel
 
-/-- Being a binary Souslin tree is uniformly definable. -/
-theorem uniform_tree : Uniform.{u} fun V _ ρ ↦ IsBinarySouslinTreeIn V (ρ 0) := by
-  have h : Uniform.{u} fun V _ ρ ↦ (ρ 0 = ZFSet.omega ∧ ρ 1 = aleph1In V ∧ ρ 2 = zfNat 2) ∧
-      IsBinarySouslinTreeIn V (ρ 3) := by
-    refine ⟨.and (.and (ZFFormula.isOmega 0) (.and (.and (ZFFormula.isOmega 0)
-      (ZFFormula.isCardSuccF 0 1)) (ZFFormula.isTwoF 2)))
-      (ZFFormula.isBinarySouslinTreeF 0 1 2 3), fun V _ ρ hρ ↦ ?_⟩
-    rw [realize_and, realize_and, realize_and, realize_and, realize_isOmega_iff trans (hρ 0),
-      realize_isTwoF (hρ 2)]
-    constructor
-    · rintro ⟨⟨h0, ⟨-, h1⟩, h2⟩, h⟩
-      have h1 := (realize_isCardSuccF_omega h0 (hρ 1)).mp h1
-      exact ⟨⟨h0, h1, h2⟩, (realize_isBinarySouslinTreeF h0 h1 h2 (hρ 3)).mp h⟩
-    · rintro ⟨⟨h0, h1, h2⟩, h⟩
-      exact ⟨⟨h0, ⟨h0, (realize_isCardSuccF_omega h0 (hρ 1)).mpr h1⟩, h2⟩,
-        (realize_isBinarySouslinTreeF h0 h1 h2 (hρ 3)).mpr h⟩
-  refine h.ex.ex.ex.of_iff fun V _ ρ _ ↦ ⟨fun ⟨_, _, _, _, _, _, _, h⟩ ↦ h, fun h ↦ ?_⟩
-  exact ⟨_, zfNat_mem 2, _, aleph1In_mem, _, omega_mem, ⟨rfl, rfl, rfl⟩, h⟩
-
 /-- The set of nodes is uniformly definable. -/
 theorem uniform_nodes : Uniform.{u} fun V _ ρ ↦ ρ 0 = nodes V := by
   refine .eq_value (fun _ ↦ nodes_mem) ((uniform_tree.and (.bounded (.bex 0
@@ -55,29 +36,6 @@ theorem uniform_nodes : Uniform.{u} fun V _ ρ ↦ ρ 0 = nodes V := by
     exact ⟨T, mem_trees.mpr ⟨hT, h⟩, x, hx, he⟩
   · rintro ⟨T, hT, x, hx, he⟩
     exact ⟨T, (mem_trees.mp hT).1, (mem_trees.mp hT).2, x, hx, he⟩
-
-/-- Countability is uniformly definable. -/
-theorem uniform_countable : Uniform.{u} fun V _ ρ ↦ IsCountableIn V (ρ 0) :=
-  (Uniform.subst (P := fun V _ ρ ↦ HasInjectionIn V (ρ 1) (ρ 0)) (fun _ ↦ omega_mem)
-    (.bounded (PureDelta0.isOmega 0))
-    ((Uniform.bounded (PureDelta0.isInjection 2 1 0)).ex.of_iff fun _ _ _ _ ↦
-    Iff.rfl)).of_iff
-      fun _ _ _ _ ↦ Iff.rfl
-
-/-- Finiteness is uniformly definable. -/
-theorem uniform_finite : Uniform.{u} fun V _ ρ ↦ IsFiniteIn V (ρ 0) := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ n ∈ ρ 1, IsBijection n (ρ 3) (ρ 2)) :=
-    .bex 1 (((PureDelta0.isInjection 0 4 3).and ((PureDelta0.isFunc 0 4 3).and
-      (PureDelta0.ball 4 (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 5))))).of_iff fun _ ↦ Iff.rfl)
-  have hw : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.omega := .bounded (PureDelta0.isOmega 0)
-  refine ((hw.and (Uniform.bounded (h.reindex
-    (fun | 0 => 3 | 1 => 0 | 2 => 1 | _ => 2)))).ex.ex).of_iff fun V _ ρ _ ↦ ?_
-  constructor
-  · rintro ⟨f, hf, w, _, (rfl : w = _), n, hn, h⟩
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    exact ⟨k, f, hf, h⟩
-  · rintro ⟨k, f, hf, h⟩
-    exact ⟨f, hf, _, omega_mem, rfl, _, zfNat_mem_omega k, h⟩
 
 /-- The set of finite sets of nodes is uniformly definable. -/
 theorem uniform_fins : Uniform.{u} fun V _ ρ ↦ ρ 0 = fins V := by

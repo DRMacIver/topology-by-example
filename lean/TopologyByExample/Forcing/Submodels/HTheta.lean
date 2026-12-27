@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
+public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.Model.Rank
 
@@ -16,9 +17,11 @@ public import TopologyByExample.Forcing.Model.Rank
 The levels `V_α` of the cumulative hierarchy in a transitive model `M` and the set `H(θ)` of the
 sets in `M` whose transitive closure has size less than `θ` in `M`. Both are elements of `M`. For
 regular `θ`, a subset of `H(θ)` of size less than `θ` belongs to `H(θ)`. Every set of the model lies
-in `H(θ)` for some regular `θ`.
+in `H(θ)` for some regular `θ`. If a member of `H(θ)` injects into a set with power set in `H(θ)`,
+then its own power set is in `H(θ)`.
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -597,5 +600,35 @@ theorem exists_regular_uncountable_cardinal_with {x : ZFSet.{u}} (hxM : x ∈ M)
     · exact (ZFSet.mem_irrefl _ (ZFSet.mem_union.mpr (Or.inr hgt))).elim
   exact ⟨θ, hθM, hθReg, h1θ,
     (mem_heredCardLtIn hθM hθReg.1).mpr ⟨hxM, α, hαθ, hasInjectionIn_cardIn (tc_mem hxM)⟩⟩
+
+open TransitiveModel in
+/-- If `A` injects into `B` and the power set of `B` is in `H(θ)`, then so is that of `A`. -/
+theorem powersetIn_mem_heredCardLtIn_of_injection {θ A B : ZFSet.{u}} (hθ : θ ∈ M)
+    (hreg : IsRegularCardinalIn M θ) (hω : ZFSet.omega.{u} ∈ θ) (hA : A ∈ heredCardLtIn M θ)
+    (hB : B ∈ M) (hi : HasInjectionIn M A B) (hp : powersetIn M B ∈ heredCardLtIn M θ) :
+    powersetIn M A ∈ heredCardLtIn M θ := by
+  have hAV := ((mem_heredCardLtIn hθ hreg.1).mp hA).1
+  obtain ⟨-, μ, hμ, hc⟩ := (mem_heredCardLtIn hθ hreg.1).mp hp
+  have hm := powersetIn_mem hAV
+  have hpB := powersetIn_mem hB
+  refine mem_heredCardLtIn_of_subset hθ hreg hω hm (fun x hx ↦ ?_) ⟨μ, hμ, ?_⟩
+  · obtain ⟨hx, hxA⟩ := (mem_powersetIn hAV).mp hx
+    exact subset_mem_heredCardLtIn_of_mem hθ hreg.1 hx hA hxA
+  · exact hasInjectionIn_trans hm (tc_mem hpB) (trans hθ hμ)
+      (hasInjectionIn_trans hm hpB (tc_mem hpB)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn hAV hB hi)
+        (hasInjectionIn_of_subset hpB (subset_tc _))) hc
+
+open TransitiveModel in
+/-- The ordinals in `H(θ)` are members of `θ`. -/
+theorem mem_of_isOrdinal_of_mem_heredCardLtIn {θ A : ZFSet.{u}} (hθ : θ ∈ M)
+    (hc : IsCardinalIn M θ) (hA : A.IsOrdinal) (h : A ∈ heredCardLtIn M θ) : A ∈ θ := by
+  obtain ⟨hAV, μ, hμ, hi⟩ := (mem_heredCardLtIn hθ hc).mp h
+  have hθA : ¬ θ ⊆ A := fun hs ↦ hc.2 μ hμ (hasInjectionIn_trans hθ (tc_mem hAV) (trans hθ hμ)
+    (hasInjectionIn_of_subset hθ (hs.trans (subset_tc A))) hi)
+  rcases hA.mem_trichotomous hc.1 with h | h | h
+  · exact h
+  · exact (hθA h.symm.subset).elim
+  · exact (hθA (hA.isTransitive _ h)).elim
 
 end TopologyByExample.Forcing

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
 import TopologyByExample.Forcing.CoherentTree.Antichains
@@ -122,7 +122,7 @@ theorem delta_deviations {B : Z} (ha : A ∈ K) (hu : ¬ IsCountableIn K A)
     rintro rfl
     exact ⟨fun z hz ↦ ZFSet.mem_sep.mp hz, fun z hz h ↦ ZFSet.mem_sep.mpr ⟨hz, h⟩⟩
   obtain ⟨C, hc, hca, hu', v, hv, hΔ⟩ := pull_delta ha hu hy (fun p hp ↦
-    ⟨hm p hp, ZFSet.sep_subset, CohenSymmetry.finite_in (hm p hp)
+    ⟨hm p hp, ZFSet.sep_subset, isFiniteIn_of_finite (hm p hp)
       ((hf p hp).subset fun _ h ↦ (ZFSet.mem_sep.mp h).2)⟩) he heq
   refine ⟨C, hc, hca, hu', v, hv, fun p hp q hq hne ↦ ?_⟩
   rw [← hΔ p hp q hq hne]

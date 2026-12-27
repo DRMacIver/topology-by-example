@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Theorems.QSetExtent
-import TopologyByExample.Forcing.Bridge.CantorTreeCoding
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Principles.CantorTrees
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Uncountable `Q`-sets in models and in the universe

@@ -125,8 +125,8 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
           simp only [G, not_forall] at h
           obtain ⟨s', hs', h1, c, hc, h⟩ := h
           exact ⟨s', hs', h1, c, hc, h⟩
-        have hsf := CohenSymmetry.finite_out ((mem_finSubsetsIn hθ).mp hs').2.2
-        have hFf := CohenSymmetry.finite_out ((mem_finSubsetsIn hC).mp hF').2.2
+        have hsf := IsFiniteIn.finite ((mem_finSubsetsIn hθ).mp hs').2.2
+        have hFf := IsFiniteIn.finite ((mem_finSubsetsIn hC).mp hF').2.2
         obtain ⟨p, hp, hpF, hpA⟩ := hlow ((s ∪ hsf.toFinset).filter (· ∈ α))
           (fun β hβ ↦ (Finset.mem_filter.mp hβ).2) (F ∪ hFf.toFinset) fun c hc ↦ by
             rcases Finset.mem_union.mp hc with h | h

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Souslin.Levels
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # Forcing with a Souslin tree

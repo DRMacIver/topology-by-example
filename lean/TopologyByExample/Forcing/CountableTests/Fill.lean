@@ -38,7 +38,7 @@ def RootBits (R p q : ZFSet.{u}) : Prop :=
 theorem fresh (h : Twins M D F J R S) (hq : q ∈ (CohenSymmetry.Add M).P) :
     ∃ i ∈ J, i ∉ dom (dom q) ∧ ∀ y ∈ dom (dom q), y ∈ support (row F D i) → y ∈ R := by
   have hk : aleph2In M ∈ M := aleph2In_mem
-  have hf := finite_domain (finite_domain (finite_bits hk hq))
+  have hf := finite_dom (finite_dom (finite_bits hk hq))
   obtain ⟨γ, hγ, hbound⟩ := finite_bound (M := M) hf (by
     intro x hx
     obtain ⟨m, hm⟩ := mem_dom.mp hx

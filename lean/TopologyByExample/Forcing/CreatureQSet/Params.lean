@@ -13,9 +13,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TopologyByExample.Forcing.CreatureQSet.Family
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MeasuredQSet.Instances
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The parameters in the ground model

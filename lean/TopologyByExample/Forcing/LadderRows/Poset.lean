@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.LadderRows.Extend
 public import TopologyByExample.Forcing.TreePoset.Definable
 import TopologyByExample.Forcing.Examples.OCADefs

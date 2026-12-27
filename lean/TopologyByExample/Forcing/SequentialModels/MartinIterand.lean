@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.CoherentTree.Twist
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!

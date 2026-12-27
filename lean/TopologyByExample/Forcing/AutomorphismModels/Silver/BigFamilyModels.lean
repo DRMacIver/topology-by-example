@@ -5,15 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.TrivialInPowerRows.BigFamilyEscape
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
+public import TopologyByExample.Forcing.Principles.NullCovering
 public import TopologyByExample.Forcing.RandomSplitting.Partition
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep

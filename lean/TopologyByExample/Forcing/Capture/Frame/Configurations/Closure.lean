@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.QPieces
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Closing a set under an operation on finite subsets
@@ -57,10 +57,10 @@ theorem def_step (hu : U ∈ V) (hr : Definable2 V R) : Definable2 V (Step U R) 
     refine or_congr Iff.rfl (and_congr Iff.rfl ?_)
     constructor
     · rintro ⟨E, -, hs, hf, h⟩
-      exact ⟨E, ⟨CohenSymmetry.finite_out hf, hs⟩, h⟩
+      exact ⟨E, ⟨IsFiniteIn.finite hf, hs⟩, h⟩
     rintro ⟨E, hs, h⟩
     have hev := small_mem (hρ 0) hs
-    exact ⟨E, hev, hs.2, CohenSymmetry.finite_in hev hs.1, h⟩
+    exact ⟨E, hev, hs.2, isFiniteIn_of_finite hev hs.1, h⟩
   refine ⟨fun h y ↦ ?_, fun h y _ ↦ (h y).trans (he y).symm⟩
   refine ⟨fun hy ↦ (he y).mp ((h _ (trans (hρ 1) hy)).mp hy), fun hy ↦ ?_⟩
   have hv : y ∈ V := hy.elim (fun h ↦ trans (hρ 0) h) (fun h ↦ trans hu h.1)

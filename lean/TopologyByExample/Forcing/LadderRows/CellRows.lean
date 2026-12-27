@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.LadderRows.General
@@ -16,7 +18,6 @@ import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Ladder uniformisation in the models of Miller, Laver, Mathias and Hechler

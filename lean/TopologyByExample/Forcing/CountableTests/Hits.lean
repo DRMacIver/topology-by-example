@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTests.Transfer
-public import TopologyByExample.Forcing.PsiCohenMatrix
-import all TopologyByExample.Forcing.PsiCohenHit
+public import TopologyByExample.Forcing.PsiCohen.Matrix
+import all TopologyByExample.Forcing.PsiCohen.Hit
 
 /-!
 # Meeting the test real on an omitted row

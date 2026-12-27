@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Universe.Properties
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Partitions of Cantor space into `ℵ₁` closed sets
@@ -42,32 +42,33 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-! ### Initial segments -/
 
 /-- The initial segment of `x` of length `n`. -/
-@[expose] noncomputable def str (x : ZFSet.{u}) (n : ℕ) : ZFSet.{u} := restrict x (zfNat n)
+@[expose] noncomputable def initSeg (x : ZFSet.{u}) (n : ℕ) : ZFSet.{u} := restrict x (zfNat n)
 
 section Strings
 
 variable {x y s t : ZFSet.{u}}
 
-theorem str_mem (hx : x ∈ cantorRealsIn M) (n : ℕ) : str x n ∈ rndBinSeqs :=
+theorem initSeg_mem (hx : x ∈ cantorRealsIn M) (n : ℕ) : initSeg x n ∈ rndBinSeqs :=
   restrict_mem_rndBinSeqs_of_cantor (mem_cantorRealsIn.mp hx).2 n
 
-theorem str_subset {n : ℕ} : str x n ⊆ x := fun _ h ↦ (mem_restrict.mp h).1
+theorem initSeg_subset {n : ℕ} : initSeg x n ⊆ x := fun _ h ↦ (mem_restrict.mp h).1
 
-theorem str_mono {m n : ℕ} (h : m ≤ n) : str x m ⊆ str x n := fun p hp ↦ by
+theorem initSeg_mono {m n : ℕ} (h : m ≤ n) : initSeg x m ⊆ initSeg x n := fun p hp ↦ by
   obtain ⟨hp, a, ha, b, rfl⟩ := mem_restrict.mp hp
   exact mem_restrict.mpr ⟨hp, a, zfNat_subset_iff.mpr h ha, b, rfl⟩
 
-theorem eq_str (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) :
-    ∃ n, s = str x n := by
+theorem eq_initSeg (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) :
+    ∃ n, s = initSeg x n := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   refine ⟨n, (eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h).trans ?_⟩
-  rw [dom_eq_of_isFunc hf, str]
+  rw [dom_eq_of_isFunc hf, initSeg]
 
-private theorem str_ne (hx : x ∈ cantorRealsIn M) {m n : ℕ} (h : m < n) : str x m ≠ str x n := by
+private theorem initSeg_ne (hx : x ∈ cantorRealsIn M) {m n : ℕ} (h : m < n) :
+    initSeg x m ≠ initSeg x n := by
   intro he
   obtain ⟨b, hb, -⟩ := (mem_cantorRealsIn.mp hx).2.2 _ (zfNat_mem_omega m)
-  have : ZFSet.pair (zfNat m) b ∈ str x n := pair_mem_restrict.mpr ⟨hb, zfNat_mem_iff.mpr h⟩
+  have : ZFSet.pair (zfNat m) b ∈ initSeg x n := pair_mem_restrict.mpr ⟨hb, zfNat_mem_iff.mpr h⟩
   rw [← he] at this
   exact lt_irrefl _ (zfNat_mem_iff.mp (pair_mem_restrict.mp this).2)
 
@@ -186,7 +187,7 @@ theorem closedPartitionIn_of_chIn (hCH : CHIn M) : ClosedPartitionIn M := by
     have hyx : y ⊆ x := fun p hp ↦ by
       obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hyf.1 hp)
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
-      exact (hs x hx _ (str_mem hy (n + 1))).mp (h _ (str_mem hy (n + 1)) str_subset)
+      exact (hs x hx _ (initSeg_mem hy (n + 1))).mp (h _ (initSeg_mem hy (n + 1)) initSeg_subset)
         (pair_mem_restrict.mpr ⟨hp, zfNat_mem_iff.mpr n.lt_succ_self⟩)
     refine ZFSet.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ hyx hp⟩
     obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hxf.1 hp)
@@ -380,32 +381,32 @@ private theorem exists_step (h𝒦 : 𝒦 ∈ M)
     have hy := apply_mem_codomain hpf hs
     obtain ⟨hsy, hyl⟩ := hps s hs
     obtain ⟨K, ⟨hK, hyK⟩, hKu⟩ := hu _ hy
-    obtain ⟨l, hl⟩ := eq_str hy (hNB hs) hsy
-    have h0 := str_mem hy (max l k)
-    obtain ⟨x, hx, hsx, hxK, hxl⟩ := exists_large_point h𝒦 hu (hyl _ h0 str_subset) hK
-    obtain ⟨m, hm⟩ := eq_str hx h0 hsx
+    obtain ⟨l, hl⟩ := eq_initSeg hy (hNB hs) hsy
+    have h0 := initSeg_mem hy (max l k)
+    obtain ⟨x, hx, hsx, hxK, hxl⟩ := exists_large_point h𝒦 hu (hyl _ h0 initSeg_subset) hK
+    obtain ⟨m, hm⟩ := eq_initSeg hx h0 hsx
     obtain ⟨u, huB, hux, huK⟩ : ∃ u ∈ rndBinSeqs, u ⊆ x ∧ u ∉ K := by
       simpa only [InTreeBody, not_forall, exists_prop] using hxK
-    obtain ⟨n, rfl⟩ := eq_str hx huB hux
-    have hss : s ⊆ str (apply p s) (max l k) := by
+    obtain ⟨n, rfl⟩ := eq_initSeg hx huB hux
+    have hss : s ⊆ initSeg (apply p s) (max l k) := by
       conv_lhs => rw [hl]
-      exact str_mono (le_max_left _ _)
-    obtain ⟨j, hj⟩ := eq_str hx (hNB hs) (fun _ h ↦ hsx (hss h))
+      exact initSeg_mono (le_max_left _ _)
+    obtain ⟨j, hj⟩ := eq_initSeg hx (hNB hs) (fun _ h ↦ hsx (hss h))
     let r := max (max m n) (j + 1)
     have hmr : m ≤ r := (le_max_left m n).trans (le_max_left _ _)
     have hnr : n ≤ r := (le_max_right m n).trans (le_max_left _ _)
-    have h0r : str (apply p s) (max l k) ⊆ str x r := by rw [hm]; exact str_mono hmr
-    refine ⟨str x r, hxl _ (str_mem hx r) str_subset, ?_⟩
+    have h0r : initSeg (apply p s) (max l k) ⊆ initSeg x r := by rw [hm]; exact initSeg_mono hmr
+    refine ⟨initSeg x r, hxl _ (initSeg_mem hx r) initSeg_subset, ?_⟩
     intro s' _ k' _ he y' _ hp'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     obtain rfl := hpe hp'
     refine ⟨fun _ h ↦ h0r (hss h), ?_, fun i hi b _ hib ↦ ?_, fun T hT hyT v _ hv hvT ↦ ?_⟩
     · intro h
       rw [hj] at h
-      exact str_ne hx (Nat.lt_of_succ_le (le_max_right _ _)) h
+      exact initSeg_ne hx (Nat.lt_of_succ_le (le_max_right _ _)) h
     · exact h0r (pair_mem_restrict.mpr ⟨hib, zfNat_subset_iff.mpr (le_max_right l k) hi⟩)
     · rw [hKu T ⟨hT, hyT⟩] at hvT
-      exact huK (hvT _ huB fun _ h ↦ hv (str_mono hnr h))
+      exact huK (hvT _ huB fun _ h ↦ hv (initSeg_mono hnr h))
   refine ⟨S, hS, hSf, fun s hs ↦ ?_⟩
   have hy := apply_mem_codomain hpf hs
   have hpy := pair_apply_mem (isFunction_of_isFunc hpf) ((dom_eq_of_isFunc hpf).symm ▸ hs)
@@ -416,7 +417,7 @@ private theorem exists_step (h𝒦 : 𝒦 ∈ M)
   · exact ⟨0, fun k x hx hSx hxT ↦ ((key k).2.2.2 T hT h x hx hSx hxT).elim⟩
   obtain ⟨u, huB, huy, huT⟩ : ∃ u ∈ rndBinSeqs, u ⊆ apply p s ∧ u ∉ T := by
     simpa only [InTreeBody, not_forall, exists_prop] using h
-  obtain ⟨g, rfl⟩ := eq_str hy huB huy
+  obtain ⟨g, rfl⟩ := eq_initSeg hy huB huy
   refine ⟨g, fun k x hx hSx hxT ↦ ?_⟩
   by_contra! hgk
   refine huT (hxT _ huB fun q hq ↦ hSx ?_)

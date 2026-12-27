@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Theorems.BoundedLocalization.OneBound
-import TopologyByExample.Forcing.Bridge.AgreementInBridge
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Principles.SparseAgreement
 
 /-!
 # Localisation below one bound in transitive models
@@ -86,159 +86,10 @@ end Size
 
 namespace OneBoundLocalizationIn
 
-/-! ### The sentence -/
-
-section Syntax
-
-open PureDelta0 SparseAgreementIn BoundedLocalizationIn
-
-private def ProdAt (k v P : ZFSet.{u}) : Prop :=
-  (∀ z ∈ P, ∃ x ∈ k, ∃ y ∈ v, z = ZFSet.pair x y) ∧ ∀ x ∈ k, ∀ y ∈ v, ∃ z ∈ P, z = ZFSet.pair x y
-
-private theorem prod_def (k v P : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ProdAt (ρ k) (ρ v) (ρ P)) :=
-  (ball P (bex (k + 1) (bex (v + 2) (isPair 1 0 2)))).and
-    (ball k (ball (v + 1) (bex (P + 2) (isPair 2 1 0))))
-
-private theorem prodAt_iff {k v P : ZFSet.{u}} : ProdAt k v P ↔ P = ZFSet.prod k v := by
-  constructor
-  · rintro ⟨h, h'⟩
-    ext z
-    rw [ZFSet.mem_prod]
-    refine ⟨h z, ?_⟩
-    rintro ⟨x, hx, y, hy, rfl⟩
-    obtain ⟨z, hz, rfl⟩ := h' x hx y hy
-    exact hz
-  · rintro rfl
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz,
-      fun x hx y hy ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩, rfl⟩⟩
-
-private def PowAt (M : Set ZFSet.{u}) (P Y : ZFSet.{u}) : Prop := ∀ A ∈ M, A ∈ Y ↔ A ⊆ P
-
-private theorem pow_def (P Y : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ PowAt M (ρ P) (ρ Y)) :=
-  PureFormula.all ((mem 0 (Y + 1)).iff (subset 0 (P + 1))).toPureFormula
-
-private theorem powAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {P Y : ZFSet.{u}} (hP : P ∈ M)
-    (hY : Y ∈ M) : PowAt M P Y ↔ Y = powersetIn M P := by
-  constructor
-  · intro h
-    ext A
-    rw [mem_powersetIn hP]
-    exact ⟨fun hA ↦ ⟨trans hY hA, (h A (trans hY hA)).mp hA⟩, fun hA ↦ (h A hA.1).mpr hA.2⟩
-  · rintro rfl A hA
-    rw [mem_powersetIn hP, and_iff_right hA]
-
-private def DoubleAt (M : Set ZFSet.{u}) (k v s : ZFSet.{u}) : Prop :=
-  ∃ P ∈ M, ProdAt k v P ∧ ∃ Y ∈ M, PowAt M P Y ∧ ∃ Z ∈ M, PowAt M Y Z ∧ HasInjectionIn M Z s
-
-private theorem double_def (k v s : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ DoubleAt M (ρ k) (ρ v) (ρ s)) :=
-  PureFormula.ex ((prod_def (k + 1) (v + 1) 0).toPureFormula.and (PureFormula.ex ((pow_def 1 0).and
-    (PureFormula.ex ((pow_def 1 0).and (PureFormula.hasInjectionIn 0 (s + 3)))))))
-
-private theorem doubleAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {k v s : ZFSet.{u}}
-    (hk : k ∈ M) (hv : v ∈ M) : DoubleAt M k v s ↔
-      HasInjectionIn M (powersetIn M (powersetIn M (ZFSet.prod k v))) s := by
-  have hP := prod_mem hk hv
-  constructor
-  · rintro ⟨P, hPM, h, Y, hY, h', Z, hZ, h'', hi⟩
-    obtain rfl := prodAt_iff.mp h
-    obtain rfl := (powAt_iff hPM hY).mp h'
-    obtain rfl := (powAt_iff hY hZ).mp h''
-    exact hi
-  · exact fun hi ↦ ⟨_, hP, prodAt_iff.mpr rfl, _, powersetIn_mem hP,
-      (powAt_iff hP (powersetIn_mem hP)).mpr rfl, _, powersetIn_mem (powersetIn_mem hP),
-      (powAt_iff (powersetIn_mem hP) (powersetIn_mem (powersetIn_mem hP))).mpr rfl, hi⟩
-
-private def OutgrowsAt (M : Set ZFSet.{u}) (o w b : ZFSet.{u}) : Prop :=
-  ∀ k ∈ o, ∃ m ∈ o, ∀ n ∈ o, m ⊆ n → ∀ v ∈ o, ZFSet.pair n v ∈ w →
-    ∀ s ∈ o, ZFSet.pair n s ∈ b → DoubleAt M k v s
-
-private theorem outgrows_def (o w b : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ OutgrowsAt M (ρ o) (ρ w) (ρ b)) :=
-  PureFormula.ball o (PureFormula.bex (o + 1) (PureFormula.ball (o + 2)
-    ((subset 1 0).toPureFormula.imp (PureFormula.ball (o + 3)
-      ((pair_mem 1 0 (w + 4)).toPureFormula.imp (PureFormula.ball (o + 4)
-        ((pair_mem 2 0 (b + 5)).toPureFormula.imp (double_def 4 1 0))))))))
-
-private theorem outgrowsAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {w b : ZFSet.{u}}
-    (hw : w ∈ omegaFunsIn M) (hb : b ∈ omegaFunsIn M) :
-    OutgrowsAt M ZFSet.omega w b ↔ OutgrowsIn M w b := by
-  refine forall_congr' fun k ↦ imp_congr_right fun hk ↦ exists_congr fun m ↦
-    and_congr_right fun _ ↦ forall_congr' fun n ↦ imp_congr_right fun hn ↦
-    imp_congr_right fun _ ↦ ?_
-  refine (output_iff (mem_omegaFunsIn.mp hw).2 hn (fun v ↦ ∀ s ∈ ZFSet.omega,
-    ZFSet.pair n s ∈ b → DoubleAt M k v s)).trans ?_
-  refine (output_iff (mem_omegaFunsIn.mp hb).2 hn (fun s ↦ DoubleAt M k (apply w n) s)).trans ?_
-  exact doubleAt_iff (trans omega_mem hk)
-    (trans omega_mem (apply_mem_codomain (mem_omegaFunsIn.mp hw).2 hn))
-
-private def BodyAt (M : Set ZFSet.{u}) (o a W : ZFSet.{u}) : Prop :=
-  ∃ w ∈ W, ∃ b ∈ W, OutgrowsAt M o w b ∧ ∃ F ∈ M, HasInjectionIn M F a ∧
-    (∀ T ∈ F, NarrowAt M o T w) ∧ ∀ g ∈ W, BelowAt o g b → CatchAt o F g
-
-private theorem body_def (o a W : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ BodyAt M (ρ o) (ρ a) (ρ W)) :=
-  PureFormula.bex W (PureFormula.bex (W + 1) ((outgrows_def (o + 2) 1 0).and (PureFormula.ex
-    ((PureFormula.hasInjectionIn 0 (a + 3)).and
-      ((PureFormula.ball 0 (narrow_def (o + 4) 0 3)).and
-        (ball (W + 3) ((below_def (o + 4) 0 2).imp (catch_def (o + 4) 1 0))).toPureFormula)))))
-
-private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T, FunsAt T w W ∧ BodyAt T
-    w a W
-
-private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
-  PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
-      (body_def 2 1 0))))))
-
-private theorem body_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    BodyAt M ZFSet.omega (aleph1In M) (omegaFunsIn M) ↔ OneBoundLocalizationIn M := by
-  refine exists_congr fun w ↦ and_congr_right fun hw ↦ exists_congr fun r ↦
-    and_congr_right fun hr ↦ and_congr (outgrowsAt_iff hw hr) <| exists_congr fun F ↦
-    and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr ?_ ?_
-  · refine forall_congr' fun T ↦ imp_congr_right fun _ ↦ forall_congr' fun n ↦
-      imp_congr_right fun hn ↦ forall_congr' fun a ↦ imp_congr_right fun _ ↦
-      imp_congr_right fun _ ↦ imp_congr_right fun _ ↦ ?_
-    exact output_iff (mem_omegaFunsIn.mp hw).2 hn (fun v ↦ HasInjectionIn M a v)
-  · refine forall_congr' fun g ↦ imp_congr_right fun hg ↦ imp_congr ?_ ?_
-    · refine forall_congr' fun n ↦ imp_congr_right fun hn ↦ ?_
-      refine (output_iff (mem_omegaFunsIn.mp hg).2 hn
-        (fun v ↦ ∀ s ∈ ZFSet.omega, ZFSet.pair n s ∈ r → v ⊆ s)).trans ?_
-      exact output_iff (mem_omegaFunsIn.mp hr).2 hn (fun s ↦ apply g n ⊆ s)
-    · refine exists_congr fun T ↦ and_congr_right fun _ ↦ forall_congr' fun n ↦
-        imp_congr_right fun hn ↦ ?_
-      exact output_iff (mem_omegaFunsIn.mp hg).2 hn (fun v ↦ ZFSet.pair n v ∈ T)
-
-private theorem expanded_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    Expanded M ↔ OneBoundLocalizationIn M := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  rw [← body_iff]
-  constructor
-  · rintro ⟨_, _, rfl, a, _, ⟨ha, hn, hm⟩, W, hW, h, hb⟩
-    have ea : a = aleph1In M := eq_cardSuccIn_of_char hw ha hn hm
-    have eW : W = omegaFunsIn M := by
-      ext f
-      rw [mem_omegaFunsIn]
-      exact ⟨fun hf ↦ ⟨trans hW hf, (h f (trans hW hf)).mp hf⟩,
-        fun ⟨hf, hfunc⟩ ↦ (h f hf).mpr hfunc⟩
-    exact ea ▸ eW ▸ hb
-  · intro hb
-    exact ⟨_, hw, rfl, _, aleph1In_mem, ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
-      fun _ hb ↦ hasInjectionIn_of_mem_cardSuccIn hw hb⟩, _, omegaFunsIn_mem,
-      fun _ hf ↦ by rw [mem_omegaFunsIn, and_iff_right hf], hb⟩
-
 /-- A single closed sentence expresses localisation below one bound in every transitive model. -/
 public theorem exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ OneBoundLocalizationIn M) := by
-  obtain ⟨φ, hφ⟩ := expanded_def.{0}.exists_formula
-  refine ⟨_, isSentence_closeAll φ, fun M _ ↦ ?_⟩
-  exact (realize_closeAll (nonempty (M := M)) φ.freeBound φ (Expanded M)
-    (hφ M trans) (fun _ ↦ ∅) (fun _ ↦ empty_mem M)).trans (expanded_iff M)
-
-end Syntax
+    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ OneBoundLocalizationIn M) :=
+  HasSentence.of_uniform (by unfold OneBoundLocalizationIn OutgrowsIn; uform_auto)
 
 /-! ### The interpretation in the universe -/
 

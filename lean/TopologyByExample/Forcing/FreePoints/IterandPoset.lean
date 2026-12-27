@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FreePoints.Generic
 public import TopologyByExample.Forcing.FreePoints.IterandCopy
+public import TopologyByExample.Forcing.LindelofCones.SlalomIn
 import TopologyByExample.Forcing.CompactPoints.Small
 import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.SymmetricSystems.Operations

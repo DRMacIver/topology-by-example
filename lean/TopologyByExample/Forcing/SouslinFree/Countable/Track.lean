@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.LimitFusion
 public import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.LimitFusion
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Following the continuations of a hitting master

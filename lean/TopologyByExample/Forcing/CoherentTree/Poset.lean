@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Destroying the Souslin trees of an extension
@@ -263,7 +263,7 @@ theorem coloured_dense (hx : x ∈ X) (hirr : ZFSet.pair x x ∉ D) :
     choose f hf using h
     refine Set.infinite_range_of_injective (f := fun n ↦ ZFSet.pair (f n) (zfNat.{u} n))
       (fun m n h ↦ zfNat_injective (ZFSet.pair_inj.mp h).2)
-        ((CohenSymmetry.finite_out hpf).subset ?_)
+        ((IsFiniteIn.finite hpf).subset ?_)
     rintro _ ⟨n, rfl⟩
     exact hf n
   have hnw := zfNat_mem_omega.{u} n

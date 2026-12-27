@@ -156,7 +156,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
     have hGf := finite_of_mem_fin h1 (h𝒜₂E (h𝒟₂ hG))
     refine (hGf.biUnion (t := fun β ↦
       {F | F ∈ 𝒟₀ ∧ ∃ α ∈ F, α ∉ ρ ∧ α ∈ β ∧ ev β α ≤ N}) fun β hβ ↦ ?_).subset ?_
-    · refine CohenSymmetry.finite_relation (Set.finite_le_nat N)
+    · refine finite_of_relation (Set.finite_le_nat N)
         (fun n F ↦ F ∈ 𝒟₀ ∧ ∃ α ∈ F, α ∉ ρ ∧ α ∈ β ∧ ev β α = n) ?_ ?_
       · rintro n - F F' ⟨hF, α, hα, hαρ, hαβ, hn⟩ ⟨hF', α', hα', -, hαβ', hn'⟩
         obtain rfl := hevi β (h𝒟₁ hG hβ) α hαβ α' hαβ' (hn.trans hn'.symm)

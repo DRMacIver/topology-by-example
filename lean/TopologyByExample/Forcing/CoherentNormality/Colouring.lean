@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentNormality.Finite
 import TopologyByExample.Forcing.CoherentNormality.Sparse
 import TopologyByExample.Forcing.CoherentNormality.Thin
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -112,7 +112,7 @@ private theorem exists_extension (r : ColourReading N hS hT E s₀ R) {a s n k p
   have hFf : Set.Finite {x | x ∈ F} := by
     choose! t _ m _ h using fun c (hc : c ∈ F) ↦ (ZFSet.mem_sep.mp hc).2.2
     exact Set.Finite.of_injOn (f := fun c ↦ ZFSet.pair (code c (t c) (m c)) n) (fun c hc ↦ h c hc)
-      (fun c _ c' _ h ↦ (code_inj (ZFSet.pair_inj.mp h).1).1) (CohenSymmetry.finite_out hpf)
+      (fun c _ c' _ h ↦ (code_inj (ZFSet.pair_inj.mp h).1).1) (IsFiniteIn.finite hpf)
   obtain ⟨b, hb, hbs⟩ := exists_branch hS hT hs
   have hsb := hbs s hs fun _ h ↦ h
   have hFK : F ∈ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem hF

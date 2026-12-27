@@ -90,7 +90,7 @@ theorem finite_deviations {p : Z} (hf : IsFiniteIn K p)
     obtain ⟨s, hss, a, -, rfl⟩ := ZFSet.mem_prod.mp (site_subset hx)
     exact ⟨_, hss, _, _, rfl⟩
   choose! s hS a n he using hex
-  apply ((CohenSymmetry.finite_out hf).biUnion (fun y hy ↦ h _ (hS y hy))).subset
+  apply ((IsFiniteIn.finite hf).biUnion (fun y hy ↦ h _ (hS y hy))).subset
   rintro z ⟨hz, y, hy, x, m, rfl, t, b, rfl, hzt⟩
   have eq := (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (he _ hy)).1).1
   exact Set.mem_iUnion₂.mpr ⟨_, hy, eq ▸ hzt, hz⟩

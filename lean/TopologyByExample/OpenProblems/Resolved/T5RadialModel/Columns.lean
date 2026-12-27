@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
 
@@ -72,8 +72,8 @@ theorem definable_avoid (hk : κ ∈ V) (ht : T ∈ V) :
     zfdef [definable1_isFiniteIn (M := V)]
   refine hd.of_iff fun ρ hρ ↦ ⟨fun h i hi ↦ ?_, fun h i hi ↦ ?_⟩
   · obtain ⟨F, -, hf, hu⟩ := h i hi
-    exact (finite_out hf).subset fun j hj ↦ hu j hj.1 hj.2
-  obtain ⟨F, hm, hf, he⟩ := realise_finite (M := V) (h i hi) fun _ hj ↦ trans (hρ 0) hj.1
+    exact (IsFiniteIn.finite hf).subset fun j hj ↦ hu j hj.1 hj.2
+  obtain ⟨F, hm, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (h i hi) fun _ hj ↦ trans (hρ 0) hj.1
   exact ⟨F, hm, hf, fun j hj hji ↦ (he _).mpr ⟨hj, hji⟩⟩
 
 /-- A sequence of ordinals enumerates a specified set. -/
@@ -115,9 +115,9 @@ theorem definable_test (hk : κ ∈ V) (ht : T ∈ V) : Definable2 V (Test κ T)
   · rintro ⟨B, _, C, hc, hs, hf, ha', hx, hy⟩
     unfold Test
     rw [hx.range_eq, hy.range_eq]
-    exact ⟨fun _ h ↦ hs _ h, fun h ↦ hf (finite_in hc h), ha', hx, hy⟩
+    exact ⟨fun _ h ↦ hs _ h, fun h ↦ hf (isFiniteIn_of_finite hc h), ha', hx, hy⟩
   rintro ⟨hs, hf, ha', hx, hy⟩
-  exact ⟨_, ran_mem (hρ 0), _, ran_mem (hρ 1), fun _ h ↦ hs h, fun h ↦ hf (finite_out h),
+  exact ⟨_, ran_mem (hρ 0), _, ran_mem (hρ 1), fun _ h ↦ hs h, fun h ↦ hf (IsFiniteIn.finite h),
     ha', hx, hy⟩
 
 end TopologyByExample.Forcing.Columns

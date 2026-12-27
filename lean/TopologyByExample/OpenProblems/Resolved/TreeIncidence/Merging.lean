@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Absolute merging for binary Souslin trees
@@ -53,8 +53,8 @@ theorem merging_of_internal (hS : S ∈ K) (hT : IsBinarySouslinTreeIn K S)
   have hadd : Set.Finite {p | p ∈ z ∧ p ∉ x} :=
     (hc y hy x hx he.symm).subset fun p hp ↦
       ⟨(ZFSet.mem_union.mp (hsub hp.1)).resolve_left hp.2, hp.2⟩
-  obtain ⟨D, hD, -, hd⟩ := CohenSymmetry.realise_finite (M := K) hdel fun _ h ↦ trans hxK h.1
-  obtain ⟨A, hA, -, ha⟩ := CohenSymmetry.realise_finite (M := K) hadd fun _ h ↦
+  obtain ⟨D, hD, -, hd⟩ := exists_isFiniteIn_of_finite (M := K) hdel fun _ h ↦ trans hxK h.1
+  obtain ⟨A, hA, -, ha⟩ := exists_isFiniteIn_of_finite (M := K) hadd fun _ h ↦
     trans hyK ((ZFSet.mem_union.mp (hsub h.1)).resolve_left h.2)
   have ez : z = (x \ D) ∪ A := by
     ext p

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomTrees.IdealCode
 public import TopologyByExample.Forcing.RandomTrees.Ideals
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

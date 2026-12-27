@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.SplittingTrees.Catching
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.Unpredictable.Twin
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 import TopologyByExample.Forcing.Unpredictable.Relation
 import TopologyByExample.Forcing.Unpredictable.Values
 

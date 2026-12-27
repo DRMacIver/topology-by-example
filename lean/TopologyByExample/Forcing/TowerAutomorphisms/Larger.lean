@@ -54,7 +54,7 @@ theorem domain_eq (hα : α ∈ M.carrier) : fsDomain N.carrier α = fsDomain M.
   rw [mem_fsDomain hα, mem_fsDomain (h.sub hα), h.one]
   constructor
   · rintro ⟨-, hs, hf, hfin⟩
-    have hd := CohenSymmetry.finite_out hfin
+    have hd := IsFiniteIn.finite hfin
     have hp : {x | x ∈ p}.Finite := by
       refine (hd.image fun x ↦ ZFSet.pair x (apply p x)).subset fun z hz ↦ ?_
       obtain ⟨x, y, rfl⟩ := hf.1 z hz
@@ -64,10 +64,10 @@ theorem domain_eq (hα : α ∈ M.carrier) : fsDomain N.carrier α = fsDomain M.
       hs (hp.mem_toFinset.mp hx)
     obtain rfl : F = p := ZFSet.ext fun x ↦ (he x).trans hp.mem_toFinset
     have hpM := ((mem_finSubsetsIn hA).mp hF).1
-    exact ⟨hpM, hs, hf, CohenSymmetry.finite_in (dom_mem hpM) hd⟩
+    exact ⟨hpM, hs, hf, isFiniteIn_of_finite (dom_mem hpM) hd⟩
   · rintro ⟨hp, hs, hf, hfin⟩
-    exact ⟨h.sub hp, hs, hf, CohenSymmetry.finite_in (dom_mem (h.sub hp))
-      (CohenSymmetry.finite_out hfin)⟩
+    exact ⟨h.sub hp, hs, hf, isFiniteIn_of_finite (dom_mem (h.sub hp))
+      (IsFiniteIn.finite hfin)⟩
 
 /-- The coding can be used in the larger model. -/
 theorem ok (ok : D.Ok M.carrier) : D.Ok N.carrier where

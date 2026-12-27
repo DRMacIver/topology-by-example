@@ -11,7 +11,7 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

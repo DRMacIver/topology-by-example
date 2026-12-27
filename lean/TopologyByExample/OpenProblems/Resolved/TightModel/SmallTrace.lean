@@ -41,7 +41,7 @@ theorem loss (hs : s ∈ B.T) (ht : t ∈ B.T) (hst : s ⊆ t) :
     ∃ f ∈ finSubsetsIn V (aleph1In V), ∀ i ∈ aleph1In V,
       ZFSet.pair s i ∈ B.A → i ∈ f ∨ ZFSet.pair t i ∈ B.A := by
   have hf := B.inc s hs t ht hst
-  obtain ⟨f, hv, -, he⟩ := CohenSymmetry.realise_finite (M := V) hf fun _ h ↦
+  obtain ⟨f, hv, -, he⟩ := exists_isFiniteIn_of_finite (M := V) hf fun _ h ↦
     trans aleph1In_mem h.1
   have hm : f ∈ finSubsetsIn V (aleph1In V) := (mem_finSubsetsIn_iff aleph1In_mem).mpr
     ⟨fun i hi ↦ ((he i).mp hi).1, hf.subset fun i hi ↦ (he i).mp hi⟩

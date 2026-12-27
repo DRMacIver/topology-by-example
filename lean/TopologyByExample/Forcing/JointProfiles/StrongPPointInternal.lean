@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
-public import TopologyByExample.Forcing.LindelofCones.Syntax
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Principles.Coding
 
 /-!
 # Strong P-points in transitive models
@@ -49,7 +48,7 @@ namespace NoStrongPPointIn
 
 /-- The defining properties of a strong P-point in a form given by a formula. -/
 @[expose] public def Strong (M : Set ZFSet.{u}) (w κ U : ZFSet.{u}) : Prop :=
-  ((∀ A ∈ U, MillerSyntax.InfiniteAt w A) ∧
+  ((∀ A ∈ U, PureDelta0.InfiniteAt w A) ∧
     ∀ A ∈ U, ∀ B ∈ U, ∃ C ∈ U, C ⊆ A ∧ C ⊆ B) ∧
   (∀ B ∈ M, B ⊆ w → ((∀ A ∈ U, A ⊆ B → B ∈ U) ∧ (B ∈ U ∨ ∃ A ∈ U, ∀ n ∈ A, n ∉ B))) ∧
   ∀ C ∈ M, C ⊆ U → HasInjectionIn M C κ →
@@ -81,7 +80,7 @@ public theorem strong_iff {M : Set ZFSet.{u}} [TransitiveModel M] {U : ZFSet.{u}
 
 section Syntax
 
-open PureDelta0 SparseAgreementIn MillerSyntax
+open PureDelta0 MillerSyntax
 
 public theorem strong_def (w κ U : ℕ) :
     PureFormula (fun (M : Set ZFSet.{u}) ρ ↦ Strong M (ρ w) (ρ κ) (ρ U)) :=

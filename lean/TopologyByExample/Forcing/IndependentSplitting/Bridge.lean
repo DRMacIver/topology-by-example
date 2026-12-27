@@ -151,7 +151,7 @@ private theorem image_val (A : Set OmegaOne) : val '' A = {x | x ∈ code A} :=
 private theorem code_mem_fin (F : Finset OmegaOne) :
     code F ∈ finSubsetsIn U (aleph1In U) := by
   refine (mem_finSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, code_subset _,
-    CohenSymmetry.finite_in (Set.mem_univ _) ?_⟩
+    isFiniteIn_of_finite (Set.mem_univ _) ?_⟩
   rw [← image_val]
   exact F.finite_toSet.image _
 

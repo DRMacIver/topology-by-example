@@ -27,7 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.SmallSplitting
 
 open TransitiveModel
-open CohenSymmetry (graph finite_in finite_out finite_bits realise_finite)
+open CohenSymmetry (graph finite_bits)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {θ W x A κ F : ZFSet.{u}}
 
@@ -71,7 +71,7 @@ def maps (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) (hk : κ ∈ M
 theorem covers_inputs (hk : κ ∈ M) {N : Set ZFSet.{u}} :
     Covers N ZFSet.omega κ (inputs M κ) := by
   intro f _ hfin hsub n hn
-  obtain ⟨s, hs, _, he⟩ := realise_finite (finite_out (finiteAt_iff.mp hfin))
+  obtain ⟨s, hs, _, he⟩ := exists_isFiniteIn_of_finite (IsFiniteIn.finite (finiteAt_iff.mp hfin))
     (fun _ hx ↦ trans hk (hsub hx))
   have eq : s = f := ZFSet.ext he
   exact ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn hk).mpr ⟨eq ▸ hs, hsub⟩, hn⟩
@@ -91,7 +91,7 @@ private theorem clean_of_elem (ht : θ ∈ M) (hr : IsRegularCardinalIn M θ)
   obtain ⟨ham, hac⟩ := (mem_antichainsIn P).mp (apply_mem_codomain hfun hxk)
   have hpw := elemSubmodel_countable_subset ht hr hwθ hw haw
     (cohenPoset_hasCCC hk _ ham hac) hp
-  have hcnt := isCountableIn_of_isFiniteIn (trans ham hp) (finite_in (trans ham hp)
+  have hcnt := isCountableIn_of_isFiniteIn (trans ham hp) (isFiniteIn_of_finite (trans ham hp)
     (finite_bits hk (hac.1 hp)))
   have hh := elemSubmodel_countable_subset ht hr hwθ hw hpw hcnt he
   have hin := (elemSubmodel_pair_proj_mem ht hr hw
@@ -162,7 +162,7 @@ theorem select_extension : Select (N.extend _ hG).carrier ZFSet.omega κ
     ⟨F, hf, fun x hx ↦ hfp x (hsub hx), fun _ ↦ clean_of_elem ht hr hwθ he.2.2 hk hfw hf⟩,
     ⟨J, hj, fun x hx ↦ hjq x (hsub hx), fun _ ↦ clean_of_elem ht hr hwθ he.2.2 hk hjw hj⟩⟩
   intro f hfm hfin hfl n hn i hi hv
-  have hfn := finite_out (finiteAt_iff.mp hfin)
+  have hfn := IsFiniteIn.finite (finiteAt_iff.mp hfin)
   obtain ⟨s, hsw, heq⟩ := finite_mem ht hr hwθ he.2.2 ⟨_, haw⟩ hfn
     (fun _ h ↦ (ZFSet.mem_inter.mp (hfl h)).1)
   have hfw' : f ∈ W := (show s = f from ZFSet.ext heq) ▸ hsw

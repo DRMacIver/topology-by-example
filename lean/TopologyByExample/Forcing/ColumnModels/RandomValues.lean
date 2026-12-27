@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 public import TopologyByExample.Forcing.RandomSouslin.Compare
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.QSet
 
@@ -242,7 +242,7 @@ theorem exists_value {R : ZFSet.{u}} (hR : R ∈ (model M hW hω hx).carrier) :
   have hH := ((mem_powersetIn (prod_mem hB hB)).mp hH).1
   have hHN := hs hH
   have hyN : y ∈ N := (mem_cantorRealsIn.mp hy.1).1
-  have hw (l : ℕ) : word (along x e) l = str y l :=
+  have hw (l : ℕ) : word (along x e) l = initSeg y l :=
     hy.eq_str (graph_isFunc x W) hei.1 (word_mem _ _) (follows_word hei x l) (dom_word _ l)
   -- The length at which the value at `n` is read.
   obtain ⟨a, ha, has⟩ := choose_fun (M := N) (P := fun n l ↦ ∃ s ∈ rndBinSeqs, s ⊆ y ∧
@@ -282,13 +282,13 @@ theorem exists_value {R : ZFSet.{u}} (hR : R ∈ (model M hW hω hx).carrier) :
       refine hcm.mpr ⟨zfNat_mem_omega n, word_mem _ _, by rw [dom_word]; exact pair_code.mpr rfl,
         s, hsB, ?_, t, ht, hst, ?_⟩
       · rw [hw, eq_str_dom hy.1 hsB hsy hsl]
-        exact str_mono (hab n)
+        exact initSeg_mono (hab n)
       · obtain ⟨d, hd⟩ := mem_dom.mp hnt
         have := hrd.2 s hsB hsy t ht hst hd
         rwa [(isFunction_of_isFunc hrf).2 _ _ _ hn this]
     · rintro ⟨l, hl⟩
       obtain ⟨-, -, -, s, hsB, hsl, t, ht, hst, hnt⟩ := hcm.mp hl
-      exact hrd.2 s hsB (fun p hp ↦ str_subset (hw l ▸ hsl hp)) t ht hst hnt
+      exact hrd.2 s hsB (fun p hp ↦ initSeg_subset (hw l ▸ hsl hp)) t ht hst hnt
 
 end Generic
 

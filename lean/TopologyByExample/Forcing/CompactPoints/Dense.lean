@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Poset
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
@@ -80,11 +80,9 @@ theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : 
   have hin := S.definable_inside
   have hle := S.definable_condLe
   have hSV := supps_mem (V := V)
-  have hE : cntSubsetsIn V (aleph1In V) = supps V := ZFSet.ext fun a ↦ by
-    rw [mem_cntSubsetsIn h1, mem_ctbl h1]
   obtain ⟨e, he, hes⟩ := hasSurjectionIn_of_hasInjectionIn hSV h1
     ((mem_ctbl h1).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩)
-    (hE ▸ oca_ch_cntSubsets_aleph1_inj hCH)
+    (oca_ch_cntSubsets_aleph1_inj hCH)
   have heF := isFunction_of_isFunc hes.1
   -- one condition for each possible set of new points
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable h1 hDV

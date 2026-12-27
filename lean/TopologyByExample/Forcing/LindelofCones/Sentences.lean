@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Alephs
+public import TopologyByExample.Forcing.Certificates.Sentence
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Lindelöf cones, slaloms and ladder uniformisation in models of set theory
@@ -25,12 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel PureDelta0
-
-/-- The set `s` is a finite subset of `a` in the sense of the class `T`: it injects into a natural
-number. -/
-@[expose] def FinitePartIn (T : Set ZFSet.{u}) (a s : ZFSet.{u}) : Prop :=
-  s ⊆ a ∧ ∃ n ∈ ZFSet.omega, HasInjectionIn T s n
+open TransitiveModel
 
 /-- The principle of Lindelöf cones in a transitive model. There is a closed set `Y` of countable
 subsets of `ω₁` such that each ordinal below `ω₁` is in a member of `Y`, different ordinals are in
@@ -60,194 +58,35 @@ in `E`. -/
         ∀ d ∈ E, ∃ N ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, N ⊆ n →
           apply u (apply (apply h d) n) = apply (apply F d) n
 
-/-- A term with a value in the class can be replaced by a bound variable. -/
-private theorem ex_eq_iff {M : Set ZFSet.{u}} {x : ZFSet.{u}} (hx : x ∈ M)
-    {P : ZFSet.{u} → Prop} : (∃ v ∈ M, v = x ∧ P v) ↔ P x := by
-  constructor
-  · rintro ⟨_, -, rfl, h⟩
-    exact h
-  · exact fun h ↦ ⟨x, hx, rfl, h⟩
-
-/-! ### The slalom property -/
-
-private def SlalomAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
-  ∃ D ∈ T, HasInjectionIn T D a ∧
-    (∀ S ∈ D, (∀ z ∈ S, ∃ n ∈ w, ∃ x ∈ w, z = ZFSet.pair n x) ∧
-      ∀ n ∈ w, ∃ s ∈ T, ∃ m ∈ T, (∀ x ∈ T, x ∈ s ↔ x ∈ w ∧ ZFSet.pair n x ∈ S) ∧
-        m = insert n n ∧ HasInjectionIn T s m) ∧
-    ∀ f ∈ T, ZFSet.IsFunc w w f → ∃ S ∈ D, ∃ N ∈ w, ∀ n ∈ w, N ⊆ n →
-      ∃ v ∈ T, v = apply f n ∧ ZFSet.pair n v ∈ S
-
-private theorem slalomAt_def :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SlalomAt T (ρ 0) (ρ 1)) :=
-  PureFormula.ex ((PureFormula.hasInjectionIn 0 1).and
-    ((PureFormula.ball 0 ((ball 0 (bex 4 (bex 5 (isPair 1 0 2)))).toPureFormula.and
-      (PureFormula.ball 3 (PureFormula.ex (PureFormula.ex
-        ((PureFormula.all ((mem 0 2).iff ((mem 0 7).and (pair_mem 3 0 4))).toPureFormula).and
-          ((isSucc 2 0).toPureFormula.and (PureFormula.hasInjectionIn 1 0)))))))).and
-    (PureFormula.all ((isFunc 3 3 0).toPureFormula.imp
-      (PureFormula.bex 1 (PureFormula.bex 4 (PureFormula.ball 5
-        ((subset 1 0).toPureFormula.imp (PureFormula.ex
-          ((PureFormula.isApply 4 1 0).and (pair_mem 1 0 3).toPureFormula))))))))))
-
-private theorem slalomAt_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    SlalomAt M (aleph1In M) ZFSet.omega ↔ SlalomPropertyIn M := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  refine exists_congr fun D ↦ and_congr_right fun hD ↦ and_congr_right fun _ ↦
-    and_congr (forall_congr' fun S ↦ imp_congr_right fun hS ↦ and_congr ?_ ?_)
-      (forall_congr' fun f ↦ ?_)
-  · exact forall_congr' fun z ↦ imp_congr_right fun _ ↦ ZFSet.mem_prod.symm
-  · refine forall_congr' fun n ↦ imp_congr_right fun hn ↦ ?_
-    have hnM : n ∈ M := trans hw hn
-    have hs : ZFSet.sep (fun x ↦ ZFSet.pair n x ∈ S) ZFSet.omega ∈ M := by
-      have hSM : S ∈ M := trans hD hS
-      exact sep_mem_of_definable (by zfdef) hw
-    constructor
-    · rintro ⟨s, hsM, _, -, hsx, rfl, hi⟩
-      obtain rfl : s = ZFSet.sep (fun x ↦ ZFSet.pair n x ∈ S) ZFSet.omega := by
-        ext x
-        rw [ZFSet.mem_sep]
-        exact ⟨fun hx ↦ (hsx x (trans hsM hx)).mp hx, fun hx ↦ (hsx x (trans hw hx.1)).mpr hx⟩
-      exact hi
-    · exact fun hi ↦ ⟨_, hs, _, insert_mem hnM hnM, fun x _ ↦ ZFSet.mem_sep, rfl, hi⟩
-  · rw [mem_omegaFunsIn, and_imp]
-    refine imp_congr_right fun hf ↦ imp_congr_right fun _ ↦ exists_congr fun S ↦
-      and_congr_right fun _ ↦ exists_congr fun N ↦ and_congr_right fun _ ↦
-      forall_congr' fun n ↦ imp_congr_right fun hn ↦ imp_congr_right fun _ ↦ ?_
-    exact ex_eq_iff (P := fun v ↦ ZFSet.pair n v ∈ S) (apply_mem hf (trans hw hn))
+/-- That the section of a set of pairs at `n` has at most `n + 1` elements is uniformly
+definable. -/
+private theorem uniform_section : TreePoset.Uniform.{u} fun K _ ρ ↦ HasInjectionIn K
+    (ZFSet.sep (fun x ↦ ZFSet.pair (ρ 0) x ∈ ρ 1) ZFSet.omega) (insert (ρ 0) (ρ 0)) := by
+  have h : TreePoset.Uniform.{u} fun K _ ρ ↦ ∃ s ∈ K, (∀ x ∈ K, x ∈ s ↔ x ∈ ZFSet.omega ∧
+      ZFSet.pair (ρ 0) x ∈ ρ 1) ∧ HasInjectionIn K s (insert (ρ 0) (ρ 0)) := by uform_auto
+  refine h.of_iff fun K _ ρ hρ ↦ ⟨fun ⟨s, hs, h, hi⟩ ↦ ?_, fun h ↦ ?_⟩
+  · have e : ZFSet.sep (fun x ↦ ZFSet.pair (ρ 0) x ∈ ρ 1) ZFSet.omega = s := by
+      ext x
+      rw [ZFSet.mem_sep]
+      exact ⟨fun hx ↦ (h x (trans omega_mem hx.1)).mpr hx, fun hx ↦ (h x (trans hs hx)).mp hx⟩
+    rwa [e]
+  · have h0 := hρ 0
+    have h1 := hρ 1
+    exact ⟨_, sep_mem_of_definable (by zfdef) omega_mem, fun _ _ ↦ ZFSet.mem_sep, h⟩
 
 /-- A closed sentence expresses the slalom property in each transitive model. -/
 theorem SlalomPropertyIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ SlalomPropertyIn M := by
-  obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph1 slalomAt_def
-  exact ⟨φ, h, fun M _ ↦ (hφ M).trans (slalomAt_iff M)⟩
-
-/-! ### Lindelöf cones -/
-
-private def ConesAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
-  ∃ Y ∈ T, (∀ y ∈ Y, y ⊆ a ∧ HasInjectionIn T y w) ∧
-    (∀ z ∈ T, z ⊆ a → (∀ s ∈ T, (s ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T s n) →
-      ∃ y ∈ Y, ∀ b ∈ s, b ∈ y ↔ b ∈ z) → z ∈ Y) ∧
-    (∀ b ∈ a, ∃ y ∈ Y, b ∈ y) ∧ (∀ b ∈ a, ∀ c ∈ a, b ≠ c → ∃ y ∈ Y, ¬(b ∈ y ↔ c ∈ y)) ∧
-    ∀ U ∈ T, (∀ x ∈ U, ∃ s ∈ T, ∃ t ∈ T, x = ZFSet.pair s t ∧
-      (s ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T s n) ∧ t ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T t n) →
-      ∃ V ∈ T, V ⊆ U ∧ HasInjectionIn T V w ∧ ∀ y ∈ Y, ∀ s ∈ T, ∀ t ∈ T, ZFSet.pair s t ∈ U →
-        s ⊆ y → (∀ b ∈ t, b ∉ y) →
-          ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y
-
-theorem lindelof_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
-    ∀ U ∈ T, (∀ x ∈ U, ∃ s ∈ T, ∃ t ∈ T, x = ZFSet.pair s t ∧
-      (s ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T s n) ∧ t ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T t n) →
-      ∃ V ∈ T, V ⊆ U ∧ HasInjectionIn T V (ρ 2) ∧ ∀ y ∈ ρ 0, ∀ s ∈ T, ∀ t ∈ T,
-        ZFSet.pair s t ∈ U → s ⊆ y → (∀ b ∈ t, b ∉ y) →
-          ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y) :=
-  PureFormula.all (.imp
-    (PureFormula.ball 0 (PureFormula.ex (PureFormula.ex ((isPair 1 0 2).toPureFormula.and
-      ((PureFormula.finitePart 1 5 6).and (PureFormula.finitePart 0 5 6))))))
-    (PureFormula.ex ((subset 0 1).toPureFormula.and ((PureFormula.hasInjectionIn 0 4).and
-      (PureFormula.ball 2 (PureFormula.all (PureFormula.all
-        ((pair_mem 1 0 4).toPureFormula.imp ((subset 1 2).toPureFormula.imp
-          ((ball 0 (mem 0 3).not).toPureFormula.imp (PureFormula.ex (PureFormula.ex
-            ((pair_mem 1 0 5).and ((subset 1 4).and
-              (ball 0 (mem 0 5).not))).toPureFormula))))))))))))
-
-private theorem conesAt_def :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ ConesAt T (ρ 0) (ρ 1)) :=
-  PureFormula.ex
-    ((PureFormula.ball 0 ((subset 0 2).toPureFormula.and (PureFormula.hasInjectionIn 0 3))).and
-    ((PureFormula.all ((subset 0 2).toPureFormula.imp (.imp
-      (PureFormula.all ((PureFormula.finitePart 0 3 4).imp
-        (bex 2 (ball 1 ((mem 0 1).iff (mem 0 3)))).toPureFormula)) (mem 0 1).toPureFormula))).and
-    ((ball 1 (bex 1 (mem 1 0))).toPureFormula.and
-    ((ball 1 (ball 2 ((eq 1 0).not.imp
-      (bex 2 ((mem 2 0).iff (mem 1 0)).not)))).toPureFormula.and lindelof_def))))
+    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ SlalomPropertyIn M :=
+  HasSentence.of_uniform (by unfold SlalomPropertyIn; uform_auto [uniform_section])
 
 /-- A closed sentence expresses the principle of Lindelöf cones in each transitive model. -/
 theorem LindelofConesIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ LindelofConesIn M := by
-  obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph1 conesAt_def
-  exact ⟨φ, h, fun M _ ↦ hφ M⟩
-
-/-! ### Ladder uniformisation -/
-
-private def LadderAt (T : Set ZFSet.{u}) (w d L : ZFSet.{u}) : Prop :=
-  IsLimitOrdinal d ∧ ZFSet.IsFunc w d L ∧
-    (∀ n ∈ w, ∃ x ∈ T, x = apply L n ∧ ∃ m ∈ T, m = insert n n ∧ ∃ y ∈ T, y = apply L m ∧ x ∈ y) ∧
-    ∀ β ∈ d, ∃ n ∈ w, ∃ x ∈ T, x = apply L n ∧ β ∈ x
-
-private theorem ladderAt_def (w d L : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ LadderAt T (ρ w) (ρ d) (ρ L)) :=
-  (isLimitOrdinal d).toPureFormula.and ((isFunc w d L).toPureFormula.and
-    ((PureFormula.ball w (PureFormula.ex ((PureFormula.isApply (L + 2) 1 0).and
-      (PureFormula.ex ((isSucc 2 0).toPureFormula.and (PureFormula.ex
-        ((PureFormula.isApply (L + 4) 1 0).and (mem 2 0).toPureFormula))))))).and
-    (PureFormula.ball d (PureFormula.bex (w + 1) (PureFormula.ex
-      ((PureFormula.isApply (L + 3) 1 0).and (mem 2 0).toPureFormula))))))
-
-private theorem ladderAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {d L : ZFSet.{u}}
-    (hL : L ∈ M) : LadderAt M ZFSet.omega d L ↔ IsLadder d L := by
-  have hw {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ M := trans omega_mem hn
-  refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr
-    (forall_congr' fun n ↦ imp_congr_right fun hn ↦ ?_)
-    (forall_congr' fun β ↦ imp_congr_right fun _ ↦ exists_congr fun n ↦ and_congr_right fun hn ↦ ?_)
-  · have hs := insert_mem (hw hn) (hw hn)
-    rw [ex_eq_iff (apply_mem hL (hw hn)), ex_eq_iff hs, ex_eq_iff (apply_mem hL hs)]
-  · rw [ex_eq_iff (apply_mem hL (hw hn))]
-
-private def AgreeAt (T : Set ZFSet.{u}) (w h F u d : ZFSet.{u}) : Prop :=
-  ∃ N ∈ w, ∀ n ∈ w, N ⊆ n → ∃ L ∈ T, L = apply h d ∧ ∃ x ∈ T, x = apply L n ∧
-    ∃ g ∈ T, g = apply F d ∧ ∃ v ∈ T, v = apply u x ∧ v = apply g n
-
-private theorem agreeAt_def (w h F u d : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
-    AgreeAt T (ρ w) (ρ h) (ρ F) (ρ u) (ρ d)) :=
-  PureFormula.bex w (PureFormula.ball (w + 1) ((subset 1 0).toPureFormula.imp
-    (PureFormula.ex ((PureFormula.isApply (h + 3) (d + 3) 0).and
-      (PureFormula.ex ((PureFormula.isApply 1 2 0).and
-        (PureFormula.ex ((PureFormula.isApply (F + 5) (d + 5) 0).and
-          (PureFormula.ex ((PureFormula.isApply (u + 6) 2 0).and
-            (PureFormula.isApply 1 4 0)))))))))))
-
-private def UniformAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
-  ∃ E ∈ T, ∃ h ∈ T, (E ⊆ a ∧ ∀ C ∈ T, PureDelta0.ClubAt a C → ∃ α ∈ E, α ∈ C) ∧
-    (∀ d ∈ E, ∃ L ∈ T, L = apply h d ∧ LadderAt T w d L) ∧
-    ∀ F ∈ T, (∀ d ∈ E, ∃ g ∈ T, g = apply F d ∧ ZFSet.IsFunc w w g) →
-      ∃ u ∈ T, ZFSet.IsFunc a w u ∧ ∀ d ∈ E, AgreeAt T w h F u d
-
-private theorem uniformAt_def :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ UniformAt T (ρ 0) (ρ 1)) :=
-  PureFormula.ex (PureFormula.ex
-    (((subset 1 2).toPureFormula.and
-      (PureFormula.all ((PureDelta0.clubAt 3 0).imp (bex 2 (mem 0 1))).toPureFormula)).and
-    ((PureFormula.ball 1 (PureFormula.ex ((PureFormula.isApply 2 1 0).and
-      (ladderAt_def 5 1 0)))).and
-    (PureFormula.all (.imp (PureFormula.ball 2 (PureFormula.ex ((PureFormula.isApply 2 1 0).and
-      (isFunc 6 6 0).toPureFormula))) (PureFormula.ex ((isFunc 4 5 0).toPureFormula.and
-        (PureFormula.ball 3 (agreeAt_def 6 3 2 1 0)))))))))
-
-private theorem uniformAt_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    UniformAt M (aleph1In M) ZFSet.omega ↔ LadderUniformisationIn M := by
-  have hw {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ M := trans omega_mem hn
-  refine exists_congr fun E ↦ and_congr_right fun hE ↦ exists_congr fun h ↦
-    and_congr_right fun hh ↦ and_congr Iff.rfl (and_congr
-      (forall_congr' fun d ↦ imp_congr_right fun hd ↦ ?_)
-      (forall_congr' fun F ↦ imp_congr_right fun hF ↦ imp_congr
-        (forall_congr' fun d ↦ imp_congr_right fun hd ↦ ?_)
-        (exists_congr fun u ↦ and_congr_right fun hu ↦ and_congr_right fun _ ↦
-          forall_congr' fun d ↦ imp_congr_right fun hd ↦ exists_congr fun N ↦
-          and_congr_right fun _ ↦ forall_congr' fun n ↦ imp_congr_right fun hn ↦
-          imp_congr_right fun _ ↦ ?_)))
-  · have hL := apply_mem hh (trans hE hd)
-    rw [ex_eq_iff hL, ladderAt_iff hL]
-  · rw [ex_eq_iff (apply_mem hF (trans hE hd))]
-  · have hL := apply_mem hh (trans hE hd)
-    have hx := apply_mem hL (hw hn)
-    rw [ex_eq_iff hL, ex_eq_iff hx, ex_eq_iff (apply_mem hF (trans hE hd)),
-      ex_eq_iff (apply_mem hu hx)]
+    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ LindelofConesIn M :=
+  HasSentence.of_uniform (by unfold LindelofConesIn; uform_auto)
 
 /-- A closed sentence expresses ladder uniformisation in each transitive model. -/
 theorem LadderUniformisationIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ LadderUniformisationIn M := by
-  obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph1 uniformAt_def
-  exact ⟨φ, h, fun M _ ↦ (hφ M).trans (uniformAt_iff M)⟩
+    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ LadderUniformisationIn M :=
+  HasSentence.of_uniform (by unfold LadderUniformisationIn IsLadder; uform_auto)
 
 end TopologyByExample.Forcing

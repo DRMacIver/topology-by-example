@@ -128,7 +128,7 @@ theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : �
       have hT : {ξ | ξ ∈ Ξ ∧ ∃ β ∈ F, ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}.Finite := by
         refine ((finite_of_mem_fin h1 hF).biUnion (t := fun β ↦
           {ξ | ξ ∈ Ξ ∧ ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}) fun β hβ ↦ ?_).subset ?_
-        · refine CohenSymmetry.finite_relation (Set.finite_le_nat i)
+        · refine finite_of_relation (Set.finite_le_nat i)
             (fun n ξ ↦ ξ ∈ Ξ ∧ ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ = n) ?_ ?_
           · rintro n - ξ ξ' ⟨hξ, ζ, hζ, hp, hn⟩ ⟨hξ', ζ', hζ', hp', hn'⟩
             obtain rfl := hevi β (hF₁ hβ) ζ hζ ζ' hζ' (hn.trans hn'.symm)

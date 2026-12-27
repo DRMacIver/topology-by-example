@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FarRelationRows.TotallyProper
-import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.ProperIteration.Guarded
 
 /-!

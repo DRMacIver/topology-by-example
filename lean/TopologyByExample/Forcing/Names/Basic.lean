@@ -13,7 +13,8 @@ public import TopologyByExample.Forcing.Model.Functions
 Names for a forcing poset, that is, sets of pairs of a name and a condition, and the definability of
 the class of names in a transitive model.
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -140,5 +141,12 @@ theorem definable1_isName {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}
     DefinablePred.ex ((DefinablePred.mem TransitiveModel.nonempty 1 0).and hNS)
   refine hEx.of_iff fun ρ hρ => ?_
   exact ⟨fun ⟨S, _, h0S, hS⟩ => hS.isName h0S, fun h => h.exists_nameSet_mem hPM (hρ 0)⟩
+
+/-- Names for a smaller set of conditions are names. -/
+theorem isName_of_subset {P Q τ : ZFSet.{u}} (h : P ⊆ Q) (hτ : IsName P τ) : IsName Q τ := by
+  induction hr : τ.rank using WellFoundedLT.induction generalizing τ with | _ o ih
+  refine isName_iff.mpr fun z hz ↦ ?_
+  obtain ⟨σ, p, rfl, hp, hσ⟩ := isName_iff.mp hτ z hz
+  exact ⟨σ, p, rfl, h hp, ih σ.rank (hr ▸ rank_lt_of_pair_mem_left hz) hσ rfl⟩
 
 end TopologyByExample.Forcing

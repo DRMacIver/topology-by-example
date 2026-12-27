@@ -59,7 +59,7 @@ theorem refine_mask (hδ : δ ∈ aleph1In V) (hu : u ∈ finSubsetsIn V B.T)
   let E := {i | i ∈ e} ∪ ⋃ v ∈ {v | v ∈ u}, loss v
   have hE : E.Finite := ((mem_finSubsetsIn_iff aleph1In_mem).mp he).2.union hc
   have hδv := trans aleph1In_mem hδ
-  obtain ⟨f, -, -, heq⟩ := CohenSymmetry.realise_finite (M := V)
+  obtain ⟨f, -, -, heq⟩ := exists_isFiniteIn_of_finite (M := V)
     (hE.inter_of_left {i | i ∈ δ}) fun _ h ↦ trans hδv h.2
   have hfin : f ∈ finSubsetsIn V δ := (mem_finSubsetsIn_iff hδv).mpr
     ⟨fun i hi ↦ ((heq i).mp hi).2, hE.subset fun i hi ↦ ((heq i).mp hi).1⟩

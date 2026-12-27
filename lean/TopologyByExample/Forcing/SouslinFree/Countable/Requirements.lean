@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.LaverHitting.Master
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Iterands which meet countably many dense sets of a submodel

@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.BorelCode
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.Internal.CountableSubsets
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Nice-name pools for Borel codes and Borel σ-algebra cardinality

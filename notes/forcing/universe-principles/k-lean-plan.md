@@ -42,7 +42,7 @@ Points of a space with a base (U_i), i<omega1, are coded by the sets {i: z in U_
 ## 4. What exists
 * Principle, rule, sentence, reflection for a related statement (N): `Theorems/PointFamilies`, `Forcing/PointFamilies`, and its models in `Forcing/FreePoints`. The poset there is close to 7.4: maximal filter, promises, ban, safe families. **The two posets should share these parts.**
 * Code of ultrafilters along CS iterations: `Forcing/FilterMiller`; Dow-Eisworth type promises: `Forcing/FarRelationRows` (`Promise`, `Ultra`, `Proper`), read by name only.
-* Iterations and collapse: `ProperIteration.Alternate`, `JointProfiles.SouslinFree`, `PowerCollapse`. Codes for the universe: `Forcing/InternalForms/Codes`.
+* Iterations and collapse: `ProperIteration.Alternate`, `JointProfiles.SouslinFree`, `PowerCollapse`. Codes for the universe: `Forcing/Principles/Coding`.
 * Not found: P-ideal dichotomy posets (searched by name only); Shapirovskii's theorem was not looked for in detail.
 
 ## 5. Parts and sizes

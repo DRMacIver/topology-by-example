@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.Real
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Column gaps from the first bits of iterated random reals
@@ -124,7 +124,7 @@ private theorem fresh_position {M : Set ZFSet.{u}} [TransitiveModel M]
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega i⟩⟩)
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega k⟩⟩) h
     exact zfNat_injective (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp he).2).2
-  have hf := finite_out ((mem_fsDomain aleph2In_mem).mp hp).2.2.2
+  have hf := IsFiniteIn.finite ((mem_fsDomain aleph2In_mem).mp hp).2.2.2
   obtain ⟨m, hm⟩ := (hf.preimage hinj.injOn).bddAbove
   exact ⟨_, zfNat_mem_omega (m + 1), fun h ↦ Nat.not_succ_le_self m
     (hm (show m + 1 ∈ f ⁻¹' {x | x ∈ dom p} from h))⟩

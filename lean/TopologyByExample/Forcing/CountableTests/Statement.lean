@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PsiCohenStatement
+public import TopologyByExample.Forcing.PsiCohen.Principle
 
 /-!
 # Countable tests inside a model of set theory

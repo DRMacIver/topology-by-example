@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Isomorphisms of submodels acting on nodes and conditions
@@ -248,7 +248,7 @@ theorem exists_node_preimage (hc : ZFSet.pair S x ∈ nodes V) (hcK : ZFSet.pair
 private theorem map_fin (hs : s ∈ fins V) (hsK : s ∈ K₁) : apply h s ∈ fins V := by
   obtain ⟨hn, hf⟩ := mem_fins.mp hs
   have hsc := isCountableIn_of_isFiniteIn (trans fins_mem hs)
-    (CohenSymmetry.finite_in (trans fins_mem hs) hf)
+    (isFiniteIn_of_finite (trans fins_mem hs) hf)
   have hsub := H.model₁.countable_subset hsK hsc
   refine mem_fins.mpr ⟨fun c hc ↦ ?_, (hf.image (apply h)).subset fun c hc ↦ ?_⟩ <;>
     obtain ⟨d, hd, rfl⟩ := (H.mem_image hsK hsc).mp hc

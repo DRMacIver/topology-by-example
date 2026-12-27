@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -156,7 +156,7 @@ theorem exists_undecided (hκ : κ ∈ M) (hp : p ∈ (cohenPoset M κ hκ).P) (
       ∀ n ∈ ZFSet.omega, k ∈ n → m ∈ n ∧ ZFSet.pair i n ∉ dom p := by
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have hf : {n : ℕ | ZFSet.pair i (zfNat n) ∈ dom p}.Finite :=
-    (finite_domain (finite_bits hκ hp)).preimage fun a _ b _ h ↦
+    (finite_dom (finite_bits hκ hp)).preimage fun a _ b _ h ↦
       zfNat_injective (ZFSet.pair_inj.mp h).2
   obtain ⟨b, hb⟩ := Set.Finite.bddAbove hf
   refine ⟨zfNat (max b m + 1), zfNat_mem_omega _, zfNat_mem_iff.mpr (by omega), fun n hn hkn ↦ ?_⟩

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Constructible.Hierarchy
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A formula for Shelah's isomorphism condition

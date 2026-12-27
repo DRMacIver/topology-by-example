@@ -11,21 +11,22 @@ public import TopologyByExample.Forcing.Poset.Generic
 public import TopologyByExample.Forcing.Satisfaction.Basic
 import TopologyByExample.Forcing.Cardinals.CountableUnions
 import TopologyByExample.Forcing.Cardinals.FiniteSequences
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The finite subsets of a set in a model
 
 A set of a model is finite in the model if and only if it is finite. The set of finite subsets of
-`A` in the model `M` is given by two names, `finSubsetsIn M A` and `finSubsetsIn M A`.
+`A` in the model `M` is `finSubsetsIn M A`.
 
 * `isFiniteIn_iff_exists_hasInjectionIn_omega`: finite sets inject into natural numbers.
-* `hasInjectionIn_finSubsetsIn`, `hasInjectionIn_finSubsetsIn`: if `A` injects into an
-  infinite cardinal `κ` then so does the set of its finite subsets.
+* `hasInjectionIn_finSubsetsIn`: if `A` injects into an infinite cardinal `κ` then so does the set
+  of its finite subsets.
 * `isCountableIn_funsIn_of_isFiniteIn`: there are countably many functions from a finite set to a
   countable set.
-* `finSubset_mem_ground`: the finite subsets of `A` in a larger model belong to `M`.
+* `finSubset_mem_ground`, `finSubsetsIn_eq_of_subset`: a larger model has the same finite subsets of
+  a set `A ∈ M`.
 * `filter_finite_lower_bound`: finitely many conditions of a filter have a lower bound.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
@@ -158,6 +159,16 @@ theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
     TransitiveModel.trans hAM (hFA hx)
   obtain rfl : b = F := ZFSet.ext hi
   exact (mem_finSubsetsIn hAM).mpr ⟨hb, hFA, hf⟩
+
+/-- The set of finite subsets of `A ∈ M` is the same in `M` and in a larger model. -/
+theorem finSubsetsIn_eq_of_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+    (hMN : M ⊆ N) {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn N A = finSubsetsIn M A := by
+  ext F
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · obtain ⟨hF, hs, hf⟩ := (mem_finSubsetsIn (hMN hA)).mp h
+    exact finSubset_mem_ground hA hF hs hf
+  · obtain ⟨hF, hs, hf⟩ := (mem_finSubsetsIn hA).mp h
+    exact (mem_finSubsetsIn (hMN hA)).mpr ⟨hMN hF, hs, isFiniteIn_of_finite (hMN hF) hf.finite⟩
 
 /-- Finitely many conditions of a filter have a lower bound in the filter. The conditions are given
 by a relation `P` with a finite set of indices. -/

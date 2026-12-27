@@ -10,9 +10,9 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Model
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # A model with `𝔡 = ℵ₁ < non(ℳ)` in which Cantor space has no partition into `ℵ₁` closed sets

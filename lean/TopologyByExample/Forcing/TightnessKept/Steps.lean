@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.TightnessKept.Internal
 import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.SouslinFree.Preserve

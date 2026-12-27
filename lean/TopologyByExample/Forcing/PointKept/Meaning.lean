@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.PointKept.Formula
 public import TopologyByExample.Forcing.PointKept.Seq
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The meaning of the formulas for steps

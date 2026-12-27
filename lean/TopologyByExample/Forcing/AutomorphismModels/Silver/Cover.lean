@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Conditions
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Trace
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Continuous reading of countably many names by Silver conditions

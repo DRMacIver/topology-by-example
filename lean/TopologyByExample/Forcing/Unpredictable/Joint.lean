@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.Unpredictable.Principle
 public import TopologyByExample.Forcing.Unpredictable.Swap
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

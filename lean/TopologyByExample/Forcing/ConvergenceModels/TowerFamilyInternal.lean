@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Large tower families in a transitive model
@@ -161,7 +160,7 @@ end Universe
 section Syntax
 
 open ZFFormula hiding ball bex mem subset eq
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private def DisjointAt (w a b : ZFSet.{u}) : Prop :=
   ∃ k ∈ w, ∀ n ∈ a, k ∈ n → n ∉ b

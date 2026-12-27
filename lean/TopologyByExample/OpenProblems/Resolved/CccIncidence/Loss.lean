@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ladder
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -53,7 +53,7 @@ theorem loss (hu : u ∈ T.supports) (ha : α ∈ aleph1In V) (hb : β ∈ aleph
       exact T.below i (hs hi) α ha x hx.1 hx.2.1
     exact hx.2
   have hv := trans aleph1In_mem ha
-  obtain ⟨f, _, _, hmem⟩ := CohenSymmetry.realise_finite (M := V) hw
+  obtain ⟨f, _, _, hmem⟩ := exists_isFiniteIn_of_finite (M := V) hw
     (fun x hx ↦ trans hv (hwα x hx))
   refine ⟨f, (mem_finSubsetsIn_iff hv).mpr ⟨fun x hx ↦ hwα _ ((hmem _).mp hx),
     hw.subset fun x hx ↦ (hmem _).mp hx⟩, fun t ht ↦ ?_⟩
@@ -72,7 +72,7 @@ theorem covered_iff :
     exact ((mem_finSubsetsIn_iff aleph1In_mem).mp he).2.subset fun x hx ↦
       (h x hx.1 hx.2.1).resolve_right hx.2.2
   intro hf
-  obtain ⟨e, -, -, he⟩ := CohenSymmetry.realise_finite (M := V) hf
+  obtain ⟨e, -, -, he⟩ := exists_isFiniteIn_of_finite (M := V) hf
     (fun _ hx ↦ trans aleph1In_mem hx.1)
   exact ⟨e, (mem_finSubsetsIn_iff aleph1In_mem).mpr ⟨fun _ h ↦ ((he _).mp h).1,
     hf.subset fun _ h ↦ (he _).mp h⟩, fun x hx hp ↦

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.PaddedMartin.Blocks
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.FarRelationRows.Promise
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!

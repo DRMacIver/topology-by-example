@@ -131,7 +131,7 @@ theorem close_maps (hsec : Sections V X) (hk : Maps V X S K) :
   · refine hb.ind (fun f ↦ Binary S (tests V X S) (row f)) hk.meas
       fun E he ih _ hf hB ↦ ?_
     have hv := small_mem ha he
-    exact h.bundle_meas hsec hv (isCountableIn_of_isFiniteIn hv (CohenSymmetry.finite_in hv he.1))
+    exact h.bundle_meas hsec hv (isCountableIn_of_isFiniteIn hv (isFiniteIn_of_finite hv he.1))
       (fun _ h ↦ hsub (he.2 h)) ih hf hB
   obtain ⟨f, hf, hB⟩ := (ho E ⟨he.1, fun _ h ↦ hsub (he.2 h)⟩).exists
   exact ⟨_, hb.closed.2.2 E he _ hf hB, hB⟩

@@ -42,7 +42,7 @@ structure Graph (V : Type) where
   /-- There are no opposite edges and no loops. -/
   asymm : ∀ u v, adj u v → ¬ adj v u
   /-- Only finitely many edges end at a vertex. -/
-  finite_in : ∀ v, {u | adj u v}.Finite
+  isFiniteIn_of_finite : ∀ v, {u | adj u v}.Finite
 
 variable {V : Type} (G : Graph V)
 

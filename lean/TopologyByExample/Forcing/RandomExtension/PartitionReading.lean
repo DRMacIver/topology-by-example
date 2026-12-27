@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.BorelConjecture.CodedFunctions
 public import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # New reals and old closed sets in extensions without unbounded reals
@@ -60,15 +60,15 @@ theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   exact ⟨n, dom_eq_of_isFunc hf, hf⟩
 
-theorem dom_str {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
-    (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (str x n) = zfNat n :=
+theorem dom_initSeg {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
+    (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (initSeg x n) = zfNat n :=
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp
     (restrict_mem_rndLevel_of_cantor (mem_cantorRealsIn.mp hx).2 n))
 
 theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n : ℕ}
     (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) (hd : dom s = zfNat n) :
-    s = str x n := by
-  rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h, hd, str]
+    s = initSeg x n := by
+  rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h, hd, initSeg]
 
 /-- A string is the restriction of each longer string. -/
 theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
@@ -95,7 +95,7 @@ theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
   exact mem_dom.mpr ⟨b, hst hb⟩
 
 theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
-    (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, str x n ∉ T := by
+    (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, initSeg x n ∉ T := by
   rw [inTreeBody_iff_restrict (mem_cantorRealsIn.mp hx).2, not_forall]
   exact Iff.rfl
 
@@ -169,7 +169,7 @@ theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h�
       obtain ⟨n, hn⟩ := (not_inTreeBody hx).mp (hxA A hA)
       refine ⟨n, fun A' hA' hk' ↦ ?_⟩
       rw [hri A' hA' A hA (((hr _ hA' _).mp hk').trans ((hr _ hA _).mp hk).symm)]
-      exact ⟨_, str_mem hx n, str_subset, dom_str hx n, hn⟩
+      exact ⟨_, initSeg_mem hx n, initSeg_subset, dom_initSeg hx n, hn⟩
     · exact ⟨0, fun A hA hk ↦ (h ⟨A, hA, hk⟩).elim⟩
   obtain ⟨b, hbM, hab⟩ := hb a ha
   let Q (t : ZFSet.{u}) := ∀ A ∈ 𝒜, ∀ k ∈ ZFSet.omega, ZFSet.pair A k ∈ e →
@@ -196,16 +196,16 @@ theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h�
   obtain ⟨s', hs', hsx', hd', hnA⟩ := has k A hA hAk
   refine hnA ((hd A hA).2 s hsA s' hs' ?_)
   rw [eq_str_dom hx hsB (fun p hp ↦ htx (hst hp)) hsl, eq_str_dom hx hs' hsx' hd']
-  exact str_mono (hab k)
+  exact initSeg_mono (hab k)
 
 /-- If the values of `x` are decided by the membership of `y` in countably many old closed sets,
 some old relation between strings reads `x` from `y`. -/
 theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn N) (hy : y ∈ cantorRealsIn N) (hZ : Z ∈ M)
     (h1 : ∀ n : ℕ, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (zfNat n) b ∈ x → ∃ k : ℕ, ∀ l : ℕ,
-      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l)) ∈ Z)
+      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l)) ∈ Z)
     (h2 : ∀ n : ℕ, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (zfNat n) b ∉ x → ∀ k : ℕ, ∃ l : ℕ, ∀ l' ≥ l,
-      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l')) ∉ Z) :
+      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l')) ∉ Z) :
     ∃ H ∈ powersetIn M (ZFSet.prod rndBinSeqs rndBinSeqs), Reads H y x := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
@@ -226,7 +226,7 @@ theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     obtain ⟨b, hbx, hbu⟩ := hxf.2 _ (zfNat_mem_omega n)
     obtain ⟨k, hk⟩ := h1 n b (ZFSet.pair_mem_prod.mp (hxf.1 hbx)).2 hbx
     refine ⟨k, fun b' _ hb' s hsB hsy ↦ ?_⟩
-    obtain ⟨l, rfl⟩ := eq_str hy hsB hsy
+    obtain ⟨l, rfl⟩ := eq_initSeg hy hsB hsy
     exact hbu b' hb' ▸ hk l
   obtain ⟨g, hg, hag⟩ := hb a ha
   let P' (n l : ZFSet.{u}) := ∀ b ∈ zfNat 2, ZFSet.pair n b ∉ x → ∀ k ∈ ZFSet.omega,
@@ -246,7 +246,8 @@ theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
       (by simp [hs h2M, hs hB, hxN, hyN, hs hZ, hs hW, hs hg])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨a', ha', has'⟩ := choose_fun hP' fun n ↦ by
     have h (b : ZFSet.{u}) : ∃ l : ℕ, b ∈ zfNat 2 → ZFSet.pair (zfNat n) b ∉ x → ∀ k ≤ g n,
-        ∀ l' ≥ l, ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l')) ∉ Z := by
+        ∀ l' ≥ l,
+          ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l')) ∉ Z := by
       by_cases hb : b ∈ zfNat 2 ∧ ZFSet.pair (zfNat n) b ∉ x
       · choose l hl using h2 n b hb.1 hb.2
         exact ⟨(Finset.range (g n + 1)).sup l, fun _ _ k hk l' hl' ↦ hl k l'
@@ -257,8 +258,8 @@ theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain rfl := pair_code.mp hnm
-    obtain ⟨l', rfl⟩ := eq_str hy hsB hsy
-    rw [dom_str hy, zfNat_subset_iff] at hls
+    obtain ⟨l', rfl⟩ := eq_initSeg hy hsB hsy
+    rw [dom_initSeg hy, zfNat_subset_iff] at hls
     refine hl b hb hbx k (zfNat_subset_iff.mp hkm) l' (le_trans ?_ hls)
     rcases eq_zero_or_one_of_mem_two hb with rfl | rfl
     · exact le_max_left _ _
@@ -291,14 +292,14 @@ theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
   · obtain ⟨s, hsB, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨hsB, ht⟩
   · let l := (Finset.range n).sup g'
-    refine ⟨str y l, str_mem hy l, str_subset, str x n, str_mem hx n, dom_str hx n,
-      hH.mpr ⟨str_mem hy l, str_mem hx n, fun i _ b hb hib ↦ ?_⟩⟩
+    refine ⟨initSeg y l, initSeg_mem hy l, initSeg_subset, initSeg x n, initSeg_mem hx n,
+      dom_initSeg hx n, hH.mpr ⟨initSeg_mem hy l, initSeg_mem hx n, fun i _ b hb hib ↦ ?_⟩⟩
     obtain ⟨hib, hin⟩ := pair_mem_restrict.mp hib
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hin)
     refine ⟨zfNat (a i), zfNat_mem_omega _, zfNat (g i), zfNat_mem_omega _, pair_code.mpr rfl,
       zfNat_subset_iff.mpr (hag i), zfNat (g' i), zfNat_mem_omega _, pair_code.mpr rfl, ?_,
-      has i b hb hib _ (str_mem hy l) str_subset⟩
-    rw [dom_str hy]
+      has i b hb hib _ (initSeg_mem hy l) initSeg_subset⟩
+    rw [dom_initSeg hy]
     exact zfNat_subset_iff.mpr
       (Finset.le_sup (f := g') (Finset.mem_range.mpr (zfNat_mem_iff.mp hin)))
   · intro s hsB hsy t htB hst p hp

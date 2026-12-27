@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.Homogeneous
 public import TopologyByExample.Forcing.SequentialModels.TreeStep
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 
@@ -35,7 +35,7 @@ private theorem finitePart_descend {K L : Set ZFSet.{u}} [TransitiveModel K] {o 
     s ∈ K ∧ s ⊆ o ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn K s n := by
   have hfin := finite_of_part h
   obtain ⟨hso, -⟩ := h
-  obtain ⟨F, hF, ⟨m, hm⟩, hFm⟩ := CohenSymmetry.realise_finite (M := K) hfin
+  obtain ⟨F, hF, ⟨m, hm⟩, hFm⟩ := exists_isFiniteIn_of_finite (M := K) hfin
     fun x hx ↦ trans ho (hso hx)
   obtain rfl : F = s := ZFSet.ext hFm
   obtain ⟨g, hg, hgi, -⟩ := hasBijectionIn_symm (trans omega_mem (zfNat_mem_omega m)) hF hm

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.HeightModel
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Frame
 import TopologyByExample.Forcing.TreePoset.Iso
 

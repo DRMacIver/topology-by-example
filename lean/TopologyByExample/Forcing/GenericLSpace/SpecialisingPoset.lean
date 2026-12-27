@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
@@ -144,7 +144,7 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
   have hwK := hK.omega_mem hTK
   have hωK : ZFSet.omega.{u} ⊆ K := hK.countable_subset hwK isCountableIn_omega
   obtain ⟨hrV, hrT, hrf, hrc⟩ := (mem_colourConditions hT).mp hr
-  have hrfin := CohenSymmetry.finite_out hrf
+  have hrfin := IsFiniteIn.finite hrf
   -- the part of the condition in the submodel
   let r₀ := ZFSet.sep (· ∈ K) r
   have hr₀ : r₀ ∈ K := hK.finite_mem hTK (hrfin.subset fun _ h ↦ (ZFSet.mem_sep.mp h).1)
@@ -185,14 +185,14 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨(x, n), hxn, rfl⟩
   have hρF : ρ ∈ Fin := (mem_finSubsetsIn hT).mpr
-    ⟨hρV, ZFSet.sep_subset, CohenSymmetry.finite_in hρV hρf⟩
+    ⟨hρV, ZFSet.sep_subset, isFiniteIn_of_finite hρV hρf⟩
   have hoF : ZFSet.pair o ρ ∈ F := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ho, hρF⟩, r, hr,
     fun _ h ↦ (ZFSet.mem_sep.mp h).1, o, ho, ρ, hρF, rfl, hro, fun x hx n hn hxn ↦
       or_iff_not_imp_left.mpr fun h ↦ ZFSet.mem_sep.mpr ⟨hx, n, hn, hxn, h⟩⟩
   obtain ⟨o', ρ', hcF, -, hfree⟩ := hcop θ K hK hlK F hF (fun z hz ↦ by
       obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hFinP hc⟩)
-    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
+    (fun o ρ hz ↦ IsFiniteIn.finite ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
     (fun x hx hxK ↦ by
       obtain ⟨-, n, hn, hxn, hxn'⟩ := ZFSet.mem_sep.mp hx
       exact hxn' (ZFSet.mem_sep.mpr ⟨hxn, hK.pair hxK (hωK hn)⟩)) t hoR (hρf.toFinset.card + 1)

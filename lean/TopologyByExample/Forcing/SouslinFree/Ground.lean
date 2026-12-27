@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Catching sequences under the continuum hypothesis

@@ -25,7 +25,7 @@ claims about completeness of its integration are intended.
 
 ## Exactly what is certified
 
-Forcing/Bridge/Basic.lean defines ConsistentWithZFC H with a closed sentence σ,
+Forcing/Certificates/Basic.lean defines ConsistentWithZFC H with a closed sentence σ,
 a proof that its interpretation in the *ambient* Set.univ : Set ZFSet.{0} is
 equivalent to H, and a countable transitive model M : CTM.{0} satisfying σ.
 Soundness entails ¬ Provable zfcTheory (.not σ). The model construction is in
@@ -63,7 +63,7 @@ as using a jointly certified premise.
 Even after a joint certificate, report an exact conditional classification
 under a jointly certified hypothesis. A Lean theorem H → P plus ConsistentWithZFC H
 does not by itself formally certify a first-order sentence for P in ZFC. The
-repository warns explicitly about this in Forcing/Bridge/Basic.lean. For instance
+repository warns explicitly about this in Forcing/Certificates/Basic.lean. For instance
 ClassicSixWitnesses.strict_independence_677_profiles proves implications under
 opposing hypotheses. Describe such results as splits under certified hypotheses
 unless there is also an appropriate sentence and a proof at the model or derivation

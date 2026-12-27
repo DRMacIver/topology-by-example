@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Regular
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+import TopologyByExample.Forcing.Cardinals.Powerset
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

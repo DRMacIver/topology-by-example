@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Exhaustion
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Models with an increasing sequence of submodels of length `ω₁`

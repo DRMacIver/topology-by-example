@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Density
 import TopologyByExample.Forcing.Cohen.Gaps
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # A sequence of Cohen gap functions

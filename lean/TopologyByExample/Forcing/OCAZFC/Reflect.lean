@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.OCAZFC.Bound
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Square.Density
 
 /-!
@@ -74,7 +74,7 @@ theorem exists_suppIn {D τ : ZFSet.{u}} (hDM : D ∈ M)
     obtain ⟨htM, hts, -, htf⟩ := (mem_fsDomain h2).mp ht
     obtain ⟨γ, hγ, h⟩ := exists_bound_finite isOrdinal_aleph2In h02
       (fun δ hδ ↦ ⟨_, isLimitOrdinal_aleph2In.2.2 δ hδ, ZFSet.mem_insert _ _⟩)
-      (CohenSymmetry.finite_out htf) fun x hx ↦ by
+      (IsFiniteIn.finite htf) fun x hx ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hx
         exact (ZFSet.pair_mem_prod.mp (hts hy)).1
     exact ⟨γ, hγ, h⟩

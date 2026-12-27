@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.IndependentSplitting.Centring
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A first-order criterion for adding an unsplit real

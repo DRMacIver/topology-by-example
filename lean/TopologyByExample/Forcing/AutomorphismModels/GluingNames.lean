@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 public import TopologyByExample.Forcing.TrivialGluing.Tail
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.Unpredictable.Relation
 
 /-!

@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.CanjarQSet.Book
 public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.CanjarQSet.Iteration
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.QSetIteration.Model

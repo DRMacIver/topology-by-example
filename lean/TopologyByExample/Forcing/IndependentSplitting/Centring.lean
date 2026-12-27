@@ -69,7 +69,7 @@ theorem isSigmaCentredIn (h : IsCentring N O R I W) {P : ForcingPoset N} (hP : P
     refine ⟨hXs, fun A _ hA hf ↦ ?_⟩
     suffices ∀ S : Set ZFSet.{u}, S.Finite → S ⊆ {x | x ∈ X} →
         ∃ q ∈ X, ∀ p ∈ S, ZFSet.pair q p ∈ P.le by
-      obtain ⟨q, hq, h1⟩ := this _ (CohenSymmetry.finite_out hf) fun _ h ↦ hA h
+      obtain ⟨q, hq, h1⟩ := this _ (IsFiniteIn.finite hf) fun _ h ↦ hA h
       exact ⟨q, hXs hq, h1⟩
     intro S hS
     induction S, hS using Set.Finite.induction_on with

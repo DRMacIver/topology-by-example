@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.HitSystems.Steps
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.HitSystems.BigFull
@@ -14,7 +15,6 @@ import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.ProperModels.Subgraphs
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

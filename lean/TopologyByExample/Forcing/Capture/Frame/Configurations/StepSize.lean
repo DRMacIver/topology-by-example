@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # The size of one step in the Borel hierarchy

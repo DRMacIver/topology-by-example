@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Terms
 
 /-!
@@ -89,7 +89,7 @@ theorem Term.func {r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFS
 /-- External infinitude of an internal set. -/
 theorem Term.infinite (ht : Term t) :
     Uniform fun V _ ρ ↦ Set.Infinite {x | x ∈ t V ρ} :=
-  ht.finite.not.of_iff fun V _ ρ hρ ↦ not_congr ⟨finite_out, finite_in (ht.mem V ρ hρ)⟩
+  ht.finite.not.of_iff fun V _ ρ hρ ↦ not_congr ⟨IsFiniteIn.finite, isFiniteIn_of_finite (ht.mem V ρ hρ)⟩
 
 /-- Finiteness of a definable subset can be expressed by an internal finite bound. -/
 theorem finiteSep (ht : Term t) (h : Uniform fun V _ ρ ↦ R V (ρ 0) (fun i ↦ ρ (i + 1))) :
@@ -101,8 +101,8 @@ theorem finiteSep (ht : Term t) (h : Uniform fun V _ ρ ↦ R V (ρ 0) (fun i �
     exact implication (h.reindex (fun | 0 => 0 | i + 1 => i + 2)) (.bounded (.mem 0 1))
   refine hu.of_iff fun V _ ρ hρ ↦ ⟨?_, fun hh ↦ ?_⟩
   · rintro ⟨_, _, he, hs⟩
-    exact (finite_out he).subset fun x hx ↦ hs x hx.1 hx.2
-  obtain ⟨E, hm, he, hs⟩ := realise_finite (M := V) hh fun _ hx ↦ trans (ht.mem V ρ hρ) hx.1
+    exact (IsFiniteIn.finite he).subset fun x hx ↦ hs x hx.1 hx.2
+  obtain ⟨E, hm, he, hs⟩ := exists_isFiniteIn_of_finite (M := V) hh fun _ hx ↦ trans (ht.mem V ρ hρ) hx.1
   exact ⟨E, hm, he, fun x hx hr ↦ (hs x).mpr ⟨hx, hr⟩⟩
 
 end TopologyByExample.Forcing.StageChoice

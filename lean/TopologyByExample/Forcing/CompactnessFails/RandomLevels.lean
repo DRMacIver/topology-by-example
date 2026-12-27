@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 public import TopologyByExample.Forcing.CompactnessFails.RandomGeneric
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Examples.RandomCichonBase
 

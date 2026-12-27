@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

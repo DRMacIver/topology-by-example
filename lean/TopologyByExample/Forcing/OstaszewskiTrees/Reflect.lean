@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Promise
 

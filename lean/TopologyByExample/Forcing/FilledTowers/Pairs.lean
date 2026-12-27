@@ -75,7 +75,7 @@ theorem exists_stem_code (ok : D.Ok N.carrier) (B : Book N) (hη : η ∈ aleph2
     zfdef
   have hsM := sep_mem_of_definable hP hωω
   refine ⟨_, (mem_finSubsetsIn hωω).mpr ⟨hsM, ZFSet.sep_subset,
-    CohenSymmetry.finite_in hsM ?_⟩, fun i hi j hj ↦ ?_⟩
+    isFiniteIn_of_finite hsM ?_⟩, fun i hi j hj ↦ ?_⟩
   · refine ((hn.stem η hηq hηT).finite.image fun x ↦ ZFSet.pair (zfNat x.1) (zfNat x.2)).subset ?_
     intro z hz
     obtain ⟨hz, hs⟩ := ZFSet.mem_sep.mp hz

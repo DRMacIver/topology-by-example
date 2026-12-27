@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.ConvergenceModels.Cohen
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

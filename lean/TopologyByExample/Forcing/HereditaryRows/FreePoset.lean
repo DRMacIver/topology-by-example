@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
 
@@ -131,7 +131,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {S s F A r E I : ZFSet.{u}}
 theorem mem_freeParts : s ∈ freeParts N S ↔ s ∈ N ∧ s ⊆ aleph1In N ∧ {x | x ∈ s}.Finite ∧
     ∀ α ∈ s, ∀ β ∈ s, α ∈ β → ZFSet.pair α β ∉ S := by
   rw [freeParts, ZFSet.mem_sep, mem_finSubsetsIn aleph1In_mem]
-  exact ⟨fun ⟨⟨h1, h2, h3⟩, h4⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3, h4⟩,
+  exact ⟨fun ⟨⟨h1, h2, h3⟩, h4⟩ ↦ ⟨h1, h2, IsFiniteIn.finite h3, h4⟩,
     fun ⟨h1, h2, h3, h4⟩ ↦ ⟨⟨h1, h2, isFiniteIn_of_finite h1 h3⟩, h4⟩⟩
 
 /-- Membership in the set of bounded sets. -/
@@ -146,7 +146,7 @@ theorem mem_boundedSets : A ∈ boundedSets N S ↔ A ∈ N ∧ A ⊆ aleph1In N
 theorem mem_promises (h : boundedSets N S ∈ N) : F ∈ promises N S ↔
     F ∈ N ∧ F ⊆ boundedSets N S ∧ {x | x ∈ F}.Finite := by
   rw [promises, mem_finSubsetsIn h]
-  exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3⟩,
+  exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, IsFiniteIn.finite h3⟩,
     fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, isFiniteIn_of_finite h1 h3⟩⟩
 
 /-- The set of finite free sets belongs to the model. -/

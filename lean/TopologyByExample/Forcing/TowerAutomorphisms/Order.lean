@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -84,7 +84,7 @@ theorem cond_spec (hp : p ∈ fsDomain N.carrier α) :
     IsFunction p ∧ {x | x ∈ dom p}.Finite ∧ dom p ⊆ α ∧
       ∀ γ ∈ dom p, apply p γ ∈ aleph1In N.carrier ∧ ZFSet.pair γ (apply p γ) ∈ p := by
   obtain ⟨-, hs, hf, hfin⟩ := (mem_fsDomain (B.index_mem hα)).mp hp
-  refine ⟨hf, CohenSymmetry.finite_out hfin, fun x hx ↦ ?_, fun γ hγ ↦ Book.dom_apply hα hp hγ⟩
+  refine ⟨hf, IsFiniteIn.finite hfin, fun x hx ↦ ?_, fun γ hγ ↦ Book.dom_apply hα hp hγ⟩
   obtain ⟨y, hy⟩ := mem_dom.mp hx
   exact (ZFSet.pair_mem_prod.mp (hs hy)).1
 

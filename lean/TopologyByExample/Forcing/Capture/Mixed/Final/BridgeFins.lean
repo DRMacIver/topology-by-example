@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Boolean.Elementary.Reflect
+public import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Invariance of `TreePoset.fins` under `PaneBridge`

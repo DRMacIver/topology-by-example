@@ -40,7 +40,7 @@ variable {U U' D' F Z m n w k s v : ZFSet.{u}} {K : Set ZFSet.{u}}
 /-- A finite set of ground labels is itself a ground set. -/
 theorem fin_mem (hi : X ∈ V) (hs : F ⊆ X) (hf : Set.Finite {x | x ∈ F}) :
     F ∈ finSubsetsIn V X := by
-  obtain ⟨B, hb, hfin, he⟩ := realise_finite (M := V) hf (fun _ h ↦ trans hi (hs h))
+  obtain ⟨B, hb, hfin, he⟩ := exists_isFiniteIn_of_finite (M := V) hf (fun _ h ↦ trans hi (hs h))
   obtain rfl : B = F := ZFSet.ext he
   exact (mem_finSubsetsIn hi).mpr ⟨hb, hs, hfin⟩
 
@@ -54,7 +54,7 @@ theorem uncovered_iff (E : Reading M.carrier) (hh : IsGeneric E.poset H) :
   constructor
   · intro h F hf
     obtain ⟨_, hs, hfin⟩ := (mem_finSubsetsIn E.opens).mp hf
-    obtain ⟨D, hd, hsub, hi, he⟩ := finite_select (basis_mem E hh) (finite_out hfin)
+    obtain ⟨D, hd, hsub, hi, he⟩ := finite_select (basis_mem E hh) (IsFiniteIn.finite hfin)
       (R := fun i U ↦ U = E.basic H i) (fun _ hi ↦ ⟨_, E.mem_basis (hs hi), rfl⟩)
     by_contra! hc
     refine h D hd hsub hi fun a ha ↦ ?_
@@ -62,7 +62,7 @@ theorem uncovered_iff (E : Reading M.carrier) (hh : IsGeneric E.poset H) :
     obtain ⟨U, hu, rfl⟩ := he _ hi
     exact ⟨_, hu, ZFSet.mem_sep.mpr ⟨ha, h⟩⟩
   intro h D _ hs hfin hcov
-  obtain ⟨F, hf, hsub, hi, he⟩ := finite_select E.opens (finite_out hfin)
+  obtain ⟨F, hf, hsub, hi, he⟩ := finite_select E.opens (IsFiniteIn.finite hfin)
     (R := fun U i ↦ U = E.basic H i) (fun _ hu ↦ E.basis_index (hs hu))
   obtain ⟨a, ha, ha'⟩ := h F ((mem_finSubsetsIn E.opens).mpr ⟨hf, hsub, hi⟩)
   obtain ⟨U, hu, hau⟩ := hcov a ha

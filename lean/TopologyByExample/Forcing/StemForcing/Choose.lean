@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.StemForcing.Reading
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 

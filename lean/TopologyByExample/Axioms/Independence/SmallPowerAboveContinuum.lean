@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.Sentences.Blocks
 import TopologyByExample.Forcing.Examples.StemForcing.Model
@@ -25,7 +25,7 @@ language of set theory, and in the universe `ZFSet.{0}` it is equivalent to the 
 `∃ κ : Cardinal.{0}, κ < 𝔠 ∧ 𝔠 < 2 ^ κ`.
 
 As for every bundle of this kind, what is certified is the independence of the set-theoretic
-sentence; see `TopologyByExample.Forcing.Bridge.Basic`.
+sentence; see `TopologyByExample.Forcing.Certificates.Basic`.
 
 ## Main results
 

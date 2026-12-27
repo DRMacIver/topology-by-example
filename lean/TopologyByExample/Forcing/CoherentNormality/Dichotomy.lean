@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Set.Card
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Antichains
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -196,7 +196,7 @@ theorem exists_sparse_or_common (hA : A ∈ K) (hAu : ¬ IsCountableIn K A) (hZ 
       ⟨a, ha, fun h ↦ (ZFSet.mem_sep.mp h).2 rfl⟩) hHf
   have hm := ih _ hlt H' hH' (fun x hx ↦ hHr (hsub hx)) (hHf.subset hsub) rfl
   have hst := (hfs (i a) (hi a ha)).2 H' hH' (fun x hx ↦ ?_)
-    (CohenSymmetry.finite_in hH' (hHf.subset hsub)) hm
+    (isFiniteIn_of_finite hH' (hHf.subset hsub)) hm
   · rw [apply_eq_of_mem hfn (hif a ha)] at hst
     intro P hP hPc
     obtain ⟨z, hz, hzP, haz, h⟩ := hst P hP hPc

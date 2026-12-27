@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.TreePoset.Model
 
 /-!

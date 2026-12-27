@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FilterLaver.SplittingModel
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Filled sequential families with a `Q`-set and `𝔰 = ℵ₁ < 𝔟`

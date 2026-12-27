@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperTreeAxiom.Names

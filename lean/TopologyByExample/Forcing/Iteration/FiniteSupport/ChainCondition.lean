@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Amalgamation
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # The countable chain condition of finite support iterations

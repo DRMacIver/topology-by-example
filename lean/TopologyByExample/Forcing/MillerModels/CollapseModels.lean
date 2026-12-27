@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.MillerModels.Collapse
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.MillerModels.Souslin
 import TopologyByExample.Forcing.MillerModels.SouslinHitting
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

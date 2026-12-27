@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.LaverHitting.Fusion
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Reflection of pure witnesses to countable elementary submodels

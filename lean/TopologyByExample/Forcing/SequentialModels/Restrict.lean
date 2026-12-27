@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!
@@ -118,7 +119,7 @@ theorem farSequencesOverTree_of_splitting (N : CTM.{u}) {S : ZFSet.{u}} (hS : S 
   have hinf {c : ZFSet.{u}} (hc : c ⊆ ZFSet.omega) (h : ∀ k ∈ ZFSet.omega, ∃ n ∈ c, k ∈ n) :
       ∀ k ∈ ZFSet.omega, ∃ n ∈ im j c, k ∈ n := by
     refine unbounded_of_not_finite ZFSet.sep_subset fun hf ↦ not_finite_of_unbounded hc h ?_
-    refine CohenSymmetry.finite_relation hf (fun n k ↦ ZFSet.pair k n ∈ j)
+    refine finite_of_relation hf (fun n k ↦ ZFSet.pair k n ∈ j)
       (fun n _ k k' h h' ↦ hjn h h') fun k hk ↦ ?_
     obtain ⟨n, hn, -⟩ := hjf.2 k (hc hk)
     exact ⟨n, ZFSet.mem_sep.mpr ⟨hbω (hjmem hn).2, k, hk, hn⟩, hn⟩
@@ -164,7 +165,7 @@ theorem farSequencesOverTree_of_splitting (N : CTM.{u}) {S : ZFSet.{u}} (hS : S 
         refine unbounded_of_not_finite (fun _ h ↦ hcω (ZFSet.mem_inter.mp h).1) fun hf ↦
           not_finite_of_unbounded
             (fun _ h ↦ ZFSet.sep_subset (ZFSet.mem_inter.mp h).1) hu ?_
-        refine CohenSymmetry.finite_relation hf (fun k n ↦ ZFSet.pair k n ∈ j)
+        refine finite_of_relation hf (fun k n ↦ ZFSet.pair k n ∈ j)
           (fun n _ k k' h h' ↦ hjk h h') fun n hn ↦ ?_
         obtain ⟨hn, hnA⟩ := ZFSet.mem_inter.mp hn
         obtain ⟨-, k, hk, hkn⟩ := ZFSet.mem_sep.mp hn

@@ -95,13 +95,13 @@ theorem charts_eq (ha : A ∈ V)
   constructor
   · intro hf
     exact (ZFSet.mem_sep.mp hf).2.2 _ ha (fun _ hg hs ↦ h.closed.1 (ZFSet.mem_sep.mpr ⟨hg, hs⟩))
-      (fun _ _ hs he ↦ h.closed.2.2 _ ⟨CohenSymmetry.finite_out he, hs⟩)
+      (fun _ _ hs he ↦ h.closed.2.2 _ ⟨IsFiniteIn.finite he, hs⟩)
   intro hf
   refine ZFSet.mem_sep.mpr ⟨h.closed.2.1 hf, h.closed.2.1 hf, fun C _ hs hc ↦ ?_⟩
   refine h.ind (fun f ↦ f ∈ C) (fun _ hg ↦ hs _ (ZFSet.mem_sep.mp hg).1
       (ZFSet.mem_sep.mp hg).2) (fun E he ih ↦ ?_) _ hf
   have hv := small_mem ha he
-  exact hc _ hv (fun _ h ↦ ih _ h) (CohenSymmetry.finite_in hv he.1)
+  exact hc _ hv (fun _ h ↦ ih _ h) (isFiniteIn_of_finite hv he.1)
 
 /-- Bundling finitely many maps is a total single-valued operation. -/
 theorem bundle_operation (d : Domain S) (hs : S ∈ V) (hp : P ∈ V) :

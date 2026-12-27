@@ -85,7 +85,7 @@ theorem colours_of_labels {G : Set Z} (hg : IsGeneric P G)
     obtain ⟨s, hs, _, hsa, rfl, hsn⟩ := hhd a n han
     exact ⟨_, ⟨hsa, hsn, (d.hits _ hg _ _ _ _ hsa htb htg _ hB).mpr
       ⟨hb.chain _ ((mem_genericSet hg.subset).mp hs) _ htg, ha⟩⟩, hpr _ _ _ rfl⟩
-  obtain ⟨D, hd, hdf, he⟩ := CohenSymmetry.realise_finite (M := K) hsmall
+  obtain ⟨D, hd, hdf, he⟩ := exists_isFiniteIn_of_finite (M := K) hsmall
     (fun a ha ↦ trans (hnk aleph1In_mem) (ZFSet.pair_mem_prod.mp (hhf.1 ha.2)).1)
   exact ⟨D, hd, (isFiniteIn_iff_exists_hasInjectionIn_omega hd).mp hdf,
     fun a ha h ↦ (he _).mpr ⟨ha, h⟩⟩

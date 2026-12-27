@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Iterations of definable forcing with large iterands

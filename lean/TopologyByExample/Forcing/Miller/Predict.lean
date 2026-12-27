@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Miller.Real
 public import TopologyByExample.Forcing.Sequence.Finite
 
@@ -237,7 +237,7 @@ theorem exists_bound (hb : ZFSet.IsFunc ZFSet.omega ZFSet.omega b)
       · exact ⟨n, hn, hs, hny, l, ZFSet.mem_union.mpr (.inr (ZFSet.mem_insert _ _)), hl⟩
       obtain ⟨i, hi, hs', hi', j, hj, hij⟩ := hprev x hx
       exact ⟨i, hi, hs', hi', j, ZFSet.mem_union.mpr (.inl hj), hij⟩
-  exact aux _ (CohenSymmetry.finite_out hY) (Set.Subset.refl _)
+  exact aux _ (IsFiniteIn.finite hY) (Set.Subset.refl _)
 
 variable {B m : ZFSet.{u}}
 

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Model
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.CohenSymmetry.Faithful
+public import TopologyByExample.Forcing.CohenSymmetry.Model
 public import TopologyByExample.Forcing.CohenSymmetry.Syntax
-public import TopologyByExample.Forcing.Bridge.Basic
 
 /-!
 # Consistency of the compact Hausdorff two-column hypothesis

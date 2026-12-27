@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Product-ccc dichotomy

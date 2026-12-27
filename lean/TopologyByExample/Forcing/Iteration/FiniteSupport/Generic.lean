@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ChainCondition
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.Internal.NameSubset
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # The generic filters of the iterands of a finite support iteration

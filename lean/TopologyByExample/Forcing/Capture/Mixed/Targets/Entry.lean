@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Obstruction
+public import TopologyByExample.Forcing.TreePoset.Definable
 
 /-!
 # Uniform formulas for the promises

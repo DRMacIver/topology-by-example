@@ -76,7 +76,7 @@ theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hK : K ∈ rea
   obtain ⟨s, hs, hsi, hsK, hsB⟩ := IndependentSplitting.exists_pseudointersection (K := K)
     (T := B) hδ S.seq_mem (mem_reals.mp hK).1 fun L hL hLδ m hm ↦ by
       obtain ⟨ζ, hζ, N, hN, hj⟩ := S.finite_seq (L := {x | x ∈ L})
-        (CohenSymmetry.finite_out ((mem_finSubsetsIn aleph1In_mem).mp hL).2.2) hδ h0
+        (IsFiniteIn.finite ((mem_finSubsetsIn aleph1In_mem).mp hL).2.2) hδ h0
           fun ξ hξ ↦ hLδ hξ
       obtain ⟨c, hc, hc'⟩ := omega_max hN hm
       obtain ⟨j, hjK, hcj⟩ := (h ζ hζ).2 c hc

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.ListThinning
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-public import TopologyByExample.Forcing.Internal.AgreementThin
 public import TopologyByExample.Forcing.Laver.Decision
 
 /-!

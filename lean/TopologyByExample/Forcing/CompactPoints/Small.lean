@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.CompactPoints.Poset
+public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # The conditions are small

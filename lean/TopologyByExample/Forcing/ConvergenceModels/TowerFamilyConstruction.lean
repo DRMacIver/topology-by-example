@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

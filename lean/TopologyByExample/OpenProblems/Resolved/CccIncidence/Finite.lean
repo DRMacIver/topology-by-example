@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Merge
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Uniform finite omissions
@@ -53,7 +53,7 @@ theorem fin_mono (hA : A ∈ V) (hB : B ∈ V) (hs : A ⊆ B)
 theorem fin_subset (H : Model V θ K) (hA : A ∈ V) (ha : a ∈ finSubsetsIn V A)
     (hk : a ∈ K) : a ⊆ K :=
   H.countable_subset hk (isCountableIn_of_isFiniteIn (H.trans hk)
-    (CohenSymmetry.finite_in (H.trans hk) ((mem_finSubsetsIn_iff hA).mp ha).2))
+    (isFiniteIn_of_finite (H.trans hk) ((mem_finSubsetsIn_iff hA).mp ha).2))
 
 /-- Any finite set of ordinals below the height belongs to the submodel. -/
 theorem fin_height (H : Model V θ K) (hx : a ∈ K) (hb : b ∈ finSubsetsIn V (Model.height V K)) :

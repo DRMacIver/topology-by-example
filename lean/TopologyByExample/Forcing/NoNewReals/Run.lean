@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.TreeChain
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Generic sequences for a family of valid sets of branches
@@ -74,7 +74,7 @@ theorem Valid.exists_free (h : Valid V K (Model.height V K) Z Y) (hK : Model V �
   · obtain ⟨d, hd, hdc⟩ := hts c hc
     refine hsE d hd (mem_cut.mpr ⟨hsn hd, hsl d hd, c, ZFSet.mem_sep.mpr ⟨hcB, ?_⟩, hdc⟩)
     have hdK := hK.countable_subset hsK (isCountableIn_of_isFiniteIn (hK.trans hsK)
-      (CohenSymmetry.finite_in (hK.trans hsK) (mem_fins.mp hsf).2)) hd
+      (isFiniteIn_of_finite (hK.trans hsK) (mem_fins.mp hsf).2)) hd
     obtain ⟨T, x, rfl, S, y, rfl, rfl, -⟩ := hdc
     exact ⟨_, _, rfl, (hK.unpair hdK).1⟩
 

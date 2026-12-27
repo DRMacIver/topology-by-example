@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Constructible.CountableModel
 public import TopologyByExample.Theorems.DescriptiveSetTheory.VidnyanszkyFromL
 

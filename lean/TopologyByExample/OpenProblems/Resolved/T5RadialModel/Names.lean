@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.Iteration.UniformForces
+public import TopologyByExample.Forcing.Names.Pools
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Maximum
 

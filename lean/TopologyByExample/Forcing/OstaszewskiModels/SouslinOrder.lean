@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.CoherentTree.Skeleton
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

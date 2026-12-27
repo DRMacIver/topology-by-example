@@ -134,7 +134,7 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
       by_contra! h
       exact hℬu (CccPrecaliber.isCountableIn_of_finite hℬ ((Set.finite_singleton d).subset
         fun x hx ↦ (h x hx).symm))
-    have hdf := CohenSymmetry.finite_out (hsub (hℬ𝒜 hd)).2
+    have hdf := IsFiniteIn.finite (hsub (hℬ𝒜 hd)).2
     refine Set.Finite.of_finite_image (f := ZFSet.pair ∅) (hdf.subset ?_) fun x _ y _ h ↦
       (ZFSet.pair_inj.mp h).2
     rintro _ ⟨x, hx, rfl⟩

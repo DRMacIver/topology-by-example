@@ -6,10 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Cell
-import TopologyByExample.Forcing.MartinAxiom.CentredModel
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SplittingCompacta.RandomModels

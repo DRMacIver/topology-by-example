@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.Predictive
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # The fan guessing principle after forcing with a Souslin tree

@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.FanGuessing.SouslinStep
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Square.Poset
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 
 /-!

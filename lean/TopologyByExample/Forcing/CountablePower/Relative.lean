@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.CountablePower.Sentence
-import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.HighSplitting.Model
 public import TopologyByExample.Forcing.HighSplitting.Rows
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Large countable powers of `ℵ_ω` with a high splitting family

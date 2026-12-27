@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Theorems.SequentialFamilies.Principle
-import TopologyByExample.Forcing.InternalForms.Codes
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The filling principle for sequential families in a transitive model

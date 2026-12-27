@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentTree.Truth
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
 
 /-!

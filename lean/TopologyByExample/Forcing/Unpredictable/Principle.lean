@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 public import TopologyByExample.Forcing.Unpredictable.Crossing
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.Unpredictable.GoodModel
 import TopologyByExample.Forcing.Unpredictable.Sequence
 import TopologyByExample.Forcing.Unpredictable.Trace

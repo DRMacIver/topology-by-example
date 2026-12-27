@@ -38,8 +38,8 @@ theorem definable_increasing (hk : κ ∈ V) : Definable1 V (Increasing κ) := b
   refine hd.of_iff fun ρ _ ↦ and_congr_right fun _ ↦ ⟨fun h a ha b hb hab ↦ ?_,
     fun h a ha b hb hab ↦ ?_⟩
   · obtain ⟨E, -, he, hsub⟩ := h a ha b hb hab
-    exact (finite_out he).subset fun _ hx ↦ hsub _ hx.1 hx.2.1 hx.2.2
-  obtain ⟨E, hE, he, hs⟩ := realise_finite (M := V) (h a ha b hb hab)
+    exact (IsFiniteIn.finite he).subset fun _ hx ↦ hsub _ hx.1 hx.2.1 hx.2.2
+  obtain ⟨E, hE, he, hs⟩ := exists_isFiniteIn_of_finite (M := V) (h a ha b hb hab)
     fun _ hx ↦ trans hk hx.1
   exact ⟨E, hE, he, fun x hx hax hbx ↦ (hs x).mpr ⟨hx, hax, hbx⟩⟩
 
@@ -91,7 +91,7 @@ theorem Full.idealStep {M : CTM.{u}} {D : ENS.Ladder M.carrier} (h : Full D) :
   have hB := inter_mem hb hγ'
   obtain ⟨α, ha, E, hE, hcov⟩ := ht _ hB (fun _ h ↦ (ZFSet.mem_inter.mp h).1)
     (isCountableIn_of_subset hB hγ' (fun _ h ↦ (ZFSet.mem_inter.mp h).2) ⟨f, hM hf, hfi⟩)
-  refine ⟨_, ha, (finite_out ((mem_finSubsetsIn aleph1In_mem).mp hE).2.2).subset fun x hx ↦ ?_⟩
+  refine ⟨_, ha, (IsFiniteIn.finite ((mem_finSubsetsIn aleph1In_mem).mp hE).2.2).subset fun x hx ↦ ?_⟩
   exact (hcov x (ZFSet.mem_inter.mpr ⟨hx.1, hx.2.1⟩)).resolve_right
     (fun h ↦ hx.2.2 ((he _ ha x (hb' hx.1)).mp h))
 

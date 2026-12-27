@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.NoNewReals.Eval
 import TopologyByExample.Forcing.NoNewReals.NameChain
@@ -58,7 +58,7 @@ private theorem exists_stage_above (hα : B.Index α) (h0 : α ≠ ∅) (hlim : 
   have hαo := B.index_ordinal hα
   have hf : {γ | γ ∈ dom r}.Finite := by
     obtain ⟨hr, -, -, h⟩ := (mem_fsDomain (B.index_mem hα)).mp hr
-    exact CohenSymmetry.finite_out h
+    exact IsFiniteIn.finite h
   suffices h : ∀ s : Set ZFSet.{u}, s.Finite → (∀ γ ∈ s, γ ∈ α) →
       ∃ k ∈ N, k ∈ α ∧ ∀ γ ∈ s, γ ∈ N → γ ∈ k from
     h _ hf fun γ hγ ↦ FSCond.mem_dom_or_lt hα hr hγ

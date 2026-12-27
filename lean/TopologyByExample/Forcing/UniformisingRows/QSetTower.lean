@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
+public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.UniformisingRows.CodedModel
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting

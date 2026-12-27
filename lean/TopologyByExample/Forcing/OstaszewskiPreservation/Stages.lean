@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
 public import TopologyByExample.Forcing.QSetIteration.Stage
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Cond
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SubOstaszewski.Iteration
 

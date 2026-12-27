@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Realised
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.RealisedRandom
 import TopologyByExample.Forcing.Universe.RealisedRandomMartin

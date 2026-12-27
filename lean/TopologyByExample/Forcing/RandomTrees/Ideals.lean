@@ -150,7 +150,7 @@ theorem _root_.TopologyByExample.Forcing.RandomTrees.Room.exists_remove (hr : Ro
   have hFV : finSubsetsIn V X ∈ V := finSubsetsIn_mem h.base_mem
   let l : List ZFSet.{u} := [I, Y, x, z, finSubsetsIn V X]
   have hl : ∀ a ∈ l, a ∈ V := by simp [l, h.mem, hY, hx, hzV, hFV]
-  obtain ⟨S, hS, -, hSl⟩ := CohenSymmetry.realise_finite (l.finite_toSet) hl
+  obtain ⟨S, hS, -, hSl⟩ := exists_isFiniteIn_of_finite (l.finite_toSet) hl
   obtain ⟨θ, N, hN, hSN⟩ := exists_model hS (CccPrecaliber.isCountableIn_of_finite hS
     (l.finite_toSet.subset fun a ha ↦ (hSl a).mp ha))
   have hlN (a) (ha : a ∈ l) : a ∈ N := hSN ((hSl a).mpr ha)

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Principles.Miller
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SequentialModels.DenseFamilies

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Cardinals.SmallSubsets

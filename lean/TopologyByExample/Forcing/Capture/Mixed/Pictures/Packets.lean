@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Ground
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Ground packets of paths
@@ -88,7 +88,7 @@ theorem decode (hg : Suits P K N g G) (hb : B ∈ codes P K) :
     obtain ⟨hn, hx⟩ := ZFSet.pair_mem_prod.mp (S.code_sub hb hc)
     exact pair_mem ((S.model hg).trans (value hg hn))
       ((S.quiet _ hg.generic).sub (trans binPairs_mem hx))
-  obtain ⟨s, -, -, he⟩ := CohenSymmetry.realise_finite hf hm
+  obtain ⟨s, -, -, he⟩ := exists_isFiniteIn_of_finite hf hm
   refine ⟨s, fun c ↦ ?_, hf.subset fun _ h ↦ (he _).mp h⟩
   rw [he]
   exact ⟨fun ⟨_, hc, τ, x, h, h'⟩ ↦ ⟨τ, x, h ▸ hc, h'⟩,
@@ -112,7 +112,7 @@ theorem encode (hg : Suits P K N g G) (hs : s ∈ fins (world hg))
     ZFSet.pair_mem_prod.mpr ⟨hτ d, hx d⟩
   have hv := prod_mem (S.outer.model.trans S.name_set) (binPairs_mem (V := M.carrier))
   have : Finite D := hf.to_subtype
-  obtain ⟨B, -, -, hb⟩ := CohenSymmetry.realise_finite (Set.finite_range f) fun z hz ↦ by
+  obtain ⟨B, -, -, hb⟩ := exists_isFiniteIn_of_finite (Set.finite_range f) fun z hz ↦ by
     obtain ⟨d, rfl⟩ := hz
     exact trans hv (hs' d)
   refine ⟨B, (mem_finSubsetsIn_iff hv).mpr ⟨?_,

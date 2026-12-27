@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Theorems.FreeOrBounded.Separable
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.SplittingCompacta.Bridge
@@ -78,7 +79,7 @@ theorem FreeOrBoundedIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
 theorem finitePartIn_iff {M : Set ZFSet.{u}} [TransitiveModel M] {A c : ZFSet.{u}} (hc : c ∈ M) :
     FinitePartIn M A c ↔ c ⊆ A ∧ {x | x ∈ c}.Finite := by
   refine and_congr_right fun _ ↦ (isFiniteIn_iff_exists_hasInjectionIn_omega hc).symm.trans
-    ⟨CohenSymmetry.finite_out, isFiniteIn_of_finite hc⟩
+    ⟨IsFiniteIn.finite, isFiniteIn_of_finite hc⟩
 
 /-- **The principle in the universe.** If the internal form holds in the universe of all sets, then
 the principle holds. -/

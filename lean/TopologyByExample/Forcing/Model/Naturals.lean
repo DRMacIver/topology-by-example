@@ -12,9 +12,11 @@ public import TopologyByExample.Forcing.Model.Ordinals
 # The finite ordinals
 
 The von Neumann numeral `zfNat n` is the ordinal `n`. Membership and inclusion of numerals are the
-order of the natural numbers, and `ω` is a limit ordinal.
+order of the natural numbers, and `ω` is a limit ordinal. A finite set of members of a limit ordinal
+is bounded in it.
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -80,5 +82,40 @@ theorem omega0_toZFSet_eq_omega : (Ordinal.omega0.{u}).toZFSet = ZFSet.omega.{u}
   ext x
   simp only [Ordinal.mem_toZFSet_iff, Ordinal.lt_omega0, mem_omega_iff, zfNat_eq_toZFSet]
   exact ⟨fun ⟨_, ⟨n, h⟩, hx⟩ => ⟨n, h ▸ hx.symm⟩, fun ⟨n, hx⟩ => ⟨_, ⟨n, rfl⟩, hx.symm⟩⟩
+
+/-- A quantifier over the elements of `ω` is a quantifier over the natural numbers. -/
+theorem forall_mem_omega {P : ZFSet.{u} → Prop} :
+    (∀ x ∈ ZFSet.omega, P x) ↔ ∀ n : ℕ, P (zfNat n) :=
+  ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h x hx ↦ by
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
+    exact h n⟩
+
+theorem exists_mem_omega {P : ZFSet.{u} → Prop} :
+    (∃ x ∈ ZFSet.omega, P x) ↔ ∃ n : ℕ, P (zfNat n) :=
+  ⟨fun ⟨x, hx, h⟩ ↦ by
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
+    exact ⟨n, h⟩, fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
+
+/-- Finite subsets of a limit ordinal are bounded. -/
+theorem exists_bound_finite {δ : ZFSet.{u}} (hδ : ZFSet.IsOrdinal δ) (h0 : ∅ ∈ δ)
+    (hl : ∀ γ ∈ δ, ∃ β ∈ δ, γ ∈ β) {T : Set ZFSet.{u}} (hT : T.Finite) (hTδ : ∀ y ∈ T, y ∈ δ) :
+    ∃ ξ ∈ δ, ∀ y ∈ T, y ∈ ξ := by
+  induction T, hT using Set.Finite.induction_on with
+  | empty => exact ⟨∅, h0, by simp⟩
+  | @insert y T _ _ ih =>
+    obtain ⟨ξ, hξ, h⟩ := ih fun y hy ↦ hTδ y (.inr hy)
+    obtain ⟨β, hβ, hyβ⟩ := hl y (hTδ y (.inl rfl))
+    rcases (hδ.mem hξ).mem_trichotomous (hδ.mem hβ) with h' | h' | h'
+    · exact ⟨β, hβ, fun z hz ↦ hz.elim (fun h ↦ h ▸ hyβ) fun hz ↦
+        (hδ.mem hβ).isTransitive.mem_trans (h z hz) h'⟩
+    · exact ⟨β, hβ, fun z hz ↦ hz.elim (fun h ↦ h ▸ hyβ) fun hz ↦ h' ▸ h z hz⟩
+    · exact ⟨ξ, hξ, fun z hz ↦ hz.elim (fun h ↦ h ▸
+        (hδ.mem hξ).isTransitive.mem_trans hyβ h') (h z)⟩
+
+/-- A finite set of natural numbers is bounded. -/
+theorem exists_omega_bound_finite {T : Set ZFSet.{u}} (hT : T.Finite)
+    (h : ∀ x ∈ T, x ∈ ZFSet.omega) : ∃ m ∈ ZFSet.omega, ∀ x ∈ T, x ∈ m :=
+  exists_bound_finite isOrdinal_omega ZFSet.omega_zero
+    (fun _ hγ ↦ ⟨_, ZFSet.omega_succ hγ, ZFSet.mem_insert _ _⟩) hT h
 
 end TopologyByExample.Forcing

@@ -9,13 +9,14 @@ import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.Cohen.Power
 public import TopologyByExample.Forcing.Cohen.Size
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 
 /-!
 # Making the continuum `ℵ_n`
 
 Adding `ℵ_(n+1)` Cohen reals to a model of the continuum hypothesis gives an extension with
-`𝔠 = ℵ_(n+1)`. The case of `ℵ₇` is stated separately.
+`𝔠 = ℵ_(n+1)`. The cases of `ℵ₂` and `ℵ₇` are stated separately.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -57,6 +58,14 @@ theorem cohenPoset_alephNat_continuumEqAlephNat_of_ch (M : CTM.{u}) (hCH : CHIn 
   exact ⟨hLower, hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
     (subset_genericExtension P hG.one_mem hNames) (subset_genericExtension P hG.one_mem hκM)
     hUpper ⟨f, subset_genericExtension P hG.one_mem hfM, hfInj⟩⟩
+
+/-- Over CH, adding `ℵ₂` Cohen reals makes the continuum `ℵ₂`. -/
+theorem cohenPoset_aleph2_continuumEqAleph2_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    ContinuumEqAleph2In
+      (M.extend (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) hG).carrier :=
+  cohenPoset_alephNat_continuumEqAlephNat_of_ch M hCH 1 hG
 
 /-- The ℵ₇ case used for the large power of the continuum. -/
 theorem cohenPoset_aleph7_continuumEqAleph7_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier)

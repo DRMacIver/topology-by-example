@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.Colouring
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # Free and bounded sets after forcing with a coherent Souslin tree
@@ -416,7 +416,7 @@ private theorem bounded_countable (hc : Coherent S)
       have hcκ : c ⊆ κ := fun α hα ↦ (ZFSet.mem_sep.mp (hcC hα)).1
       -- a pair in `C` whose node decides whether `c` has an upper bound
       obtain ⟨hcN, hcfin⟩ : c ∈ N.carrier ∧ IsFiniteIn N.carrier c := by
-        obtain ⟨a, ha, haf, hac⟩ := CohenSymmetry.realise_finite hcf fun x hx ↦
+        obtain ⟨a, ha, haf, hac⟩ := exists_isFiniteIn_of_finite hcf fun x hx ↦
           N.model.trans aleph1In_mem (hcκ hx)
         obtain rfl : a = c := ZFSet.ext hac
         exact ⟨ha, haf⟩

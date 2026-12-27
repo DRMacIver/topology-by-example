@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.CompactPoints.Internal
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # The list of points of a sequentially compact family

@@ -9,11 +9,11 @@ public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.RandomSplitting.Covering
 public import TopologyByExample.Forcing.RandomSplitting.Reals
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.IndependentSplitting.Rows
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

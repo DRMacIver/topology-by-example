@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Preserve
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Dense systems of neighbourhoods in finite support iterations: the steps

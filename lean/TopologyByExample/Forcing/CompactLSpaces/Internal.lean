@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.PartitionPromise.Fusion
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The nodes of a compact L-space in transitive models

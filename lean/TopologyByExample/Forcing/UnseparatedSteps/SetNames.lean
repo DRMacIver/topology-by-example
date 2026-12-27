@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
 import TopologyByExample.Forcing.Arithmetic.Submodel
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!

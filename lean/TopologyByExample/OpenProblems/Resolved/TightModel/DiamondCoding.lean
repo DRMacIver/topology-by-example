@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Bits
 public import TopologyByExample.Axioms.Independence.DiamondStat
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
+public import TopologyByExample.Forcing.Principles.Coding
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Bits
+public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
 
 /-!
 # Reading the higher diamond sentence in the universe

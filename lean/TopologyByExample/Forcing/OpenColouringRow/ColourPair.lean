@@ -107,7 +107,7 @@ theorem IsColourPair.not_martinAxiomAleph1In {D : Bool → ZFSet.{u}} (h : IsCol
   have hs {a : ZFSet.{u}} (ha : a ∈ A) : {ZFSet.pair a ∅} ∈ P := by
     have hz := ZFSet.pair_mem_prod.mpr ⟨hAs ha, h0w⟩
     refine (mem_colourConditions h1).mpr ⟨singleton_mem (pair_mem (trans hA ha) h0), fun z hz' ↦
-      ZFSet.mem_singleton.mp hz' ▸ hz, CohenSymmetry.finite_in
+      ZFSet.mem_singleton.mp hz' ▸ hz, isFiniteIn_of_finite
         (singleton_mem (pair_mem (trans hA ha) h0)) ((Set.finite_singleton _).subset fun z hz ↦
           ZFSet.mem_singleton.mp hz), fun x hx y hy hxy ↦ ?_⟩
     obtain ⟨b, -, c, -, n, -, rfl, rfl, hD⟩ := mem_colourOrder.mp hxy

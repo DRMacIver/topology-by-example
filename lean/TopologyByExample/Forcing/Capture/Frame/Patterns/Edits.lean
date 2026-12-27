@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Finite modifications of assignments
@@ -185,7 +185,7 @@ theorem exists_edit (hD : D ∈ V) (hs : s ∈ assignments V D) (ht : t ∈ assi
     rintro i ⟨j, _, h, -⟩
     exact mem_dom.mpr ⟨j, h⟩
   have hx : ∀ i ∈ clashes s t, i ∈ D := fun i hi ↦ dom_sub hD hs (hd i hi)
-  obtain ⟨E, hm, -, hE⟩ := CohenSymmetry.realise_finite hc (fun i hi ↦ trans hD (hx i hi))
+  obtain ⟨E, hm, -, hE⟩ := exists_isFiniteIn_of_finite hc (fun i hi ↦ trans hD (hx i hi))
   have hf := ((mem_assignments hD).mp ht).2.2.1
   have he := assignments_mono hm hD (fun i hi ↦ hx i ((hE i).mp hi))
     (restrict_assignment hD hm ht)

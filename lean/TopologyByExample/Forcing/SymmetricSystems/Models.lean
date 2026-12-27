@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SymmetricSystems.ModelSystem
 public import TopologyByExample.Forcing.SymmetricSystems.Sys
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # The models
@@ -78,13 +78,13 @@ theorem unpair (h : ZFSet.pair x y ∈ M) : x ∈ M ∧ y ∈ M := by
   have hf : {z | z ∈ ZFSet.pair x y}.Finite :=
     (Set.toFinite {({x} : ZFSet.{u}), {x, y}}).subset fun z hz ↦ by simpa [ZFSet.pair] using hz
   have hs := hM.subset_of_countable h (isCountableIn_of_isFiniteIn hV
-    (CohenSymmetry.finite_in hV hf))
+    (isFiniteIn_of_finite hV hf))
   have h₂ : ({x, y} : ZFSet.{u}) ∈ M := hs (by simp [ZFSet.pair])
   have hV := trans hM.mem h₂
   have hf : {z | z ∈ ({x, y} : ZFSet.{u})}.Finite :=
     (Set.toFinite {x, y}).subset fun z hz ↦ by simpa using hz
   have hs := hM.subset_of_countable h₂ (isCountableIn_of_isFiniteIn hV
-    (CohenSymmetry.finite_in hV hf))
+    (isFiniteIn_of_finite hV hf))
   exact ⟨hs (by simp), hs (by simp)⟩
 
 theorem ord_subset (hx : ξ ∈ M) (h1 : ξ ∈ aleph1In V) : ξ ⊆ M :=

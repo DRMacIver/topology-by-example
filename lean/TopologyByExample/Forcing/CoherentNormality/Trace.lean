@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
@@ -70,7 +70,7 @@ theorem exists_common_trace (hT : T ∈ K) (hu : ¬ IsCountableIn K T) (hB : B �
   have hF : F ∈ K := sep_mem_of_definable (by zfdef [hm]) (finSubsetsIn_mem hV)
   have hFt (t) (ht : t ∈ T) : ∃ f ∈ F, Marked B t f := by
     have hfin : Set.Finite (insert t {z | z ∈ t ∧ z ∉ B}) := (hf t ht).insert t
-    obtain ⟨f, hfK, hff, hfm⟩ := CohenSymmetry.realise_finite (M := K) hfin (by
+    obtain ⟨f, hfK, hff, hfm⟩ := exists_isFiniteIn_of_finite (M := K) hfin (by
       rintro z (rfl | ⟨hz, -⟩)
       exacts [trans hT ht, trans (trans hT ht) hz])
     have hmk : Marked B t f :=
@@ -95,7 +95,7 @@ theorem exists_common_trace (hT : T ∈ K) (hu : ¬ IsCountableIn K T) (hB : B �
   -- the root is contained in each member of the system
   have hrf (f) (hf : f ∈ D) : r ⊆ f := by
     by_contra hn
-    refine hDu (isCountableIn_of_isFiniteIn hD (CohenSymmetry.finite_in hD
+    refine hDu (isCountableIn_of_isFiniteIn hD (isFiniteIn_of_finite hD
       ((Set.finite_singleton f).subset fun f' hf' ↦ ?_)))
     by_contra hne
     exact hn (hDr f hf f' hf' (Ne.symm hne) ▸ fun z hz ↦ (ZFSet.mem_inter.mp hz).1)

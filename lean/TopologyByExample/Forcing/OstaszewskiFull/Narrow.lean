@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.RandomSouslin.Unbounded

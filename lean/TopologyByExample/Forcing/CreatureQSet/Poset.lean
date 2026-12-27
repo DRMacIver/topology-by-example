@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The poset of trees with big sets of labels

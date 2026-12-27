@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 public import TopologyByExample.Forcing.TrivialMiller.Systems
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BranchingTower.RandomReal
 import TopologyByExample.Forcing.CreatureModel.LocalTests
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.TrivialMiller.Covering
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Random reals together with unbounded reals

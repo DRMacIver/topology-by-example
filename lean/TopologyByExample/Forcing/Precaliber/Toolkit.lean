@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Lattice.Nat
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 import TopologyByExample.Forcing.Iteration.FiniteSupport
@@ -219,7 +219,7 @@ theorem exists_uncountable_piece {E : ZFSet.{u}} (hE : E ∈ M) (hEu : ¬ IsCoun
 /-- A set of the model with only finitely many members is countable in the model. -/
 theorem isCountableIn_of_finite {A : ZFSet.{u}} (hA : A ∈ M) (h : {x | x ∈ A}.Finite) :
     IsCountableIn M A :=
-  isCountableIn_of_isFiniteIn hA (CohenSymmetry.finite_in hA h)
+  isCountableIn_of_isFiniteIn hA (isFiniteIn_of_finite hA h)
 
 /-- An uncountable set of the model has infinitely many members. -/
 theorem infinite_of_uncountable {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCountableIn M A) :
@@ -298,7 +298,7 @@ theorem mem_fset {F x : ZFSet.{u}} (h : {x | x ∈ F}.Finite) : x ∈ fset F ↔
   exact h.mem_toFinset
 
 theorem finite_of_mem_fin {A F : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ finSubsetsIn M A) :
-    {x | x ∈ F}.Finite := CohenSymmetry.finite_out ((mem_finSubsetsIn hA).mp h).2.2
+    {x | x ∈ F}.Finite := IsFiniteIn.finite ((mem_finSubsetsIn hA).mp h).2.2
 
 theorem mem_fset_fin {A F x : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ finSubsetsIn M A) :
     x ∈ fset F ↔ x ∈ F := mem_fset (finite_of_mem_fin hA h)
@@ -326,7 +326,7 @@ theorem hasInjectionIn_zfNat_iff {S : ZFSet.{u}} (hS : S ∈ M) (hf : {x | x ∈
       (mem_fset hf).mp (e.symm ⟨k, hk.trans_le hn⟩).property
     have hginj (k l : ℕ) (hk : k < n) (hl : l < n) (h : g k hk = g l hl) : k = l := by
       simpa using e.symm.injective (Subtype.ext h)
-    obtain ⟨f, hfM, -, hfm⟩ := CohenSymmetry.realise_finite (M := M)
+    obtain ⟨f, hfM, -, hfm⟩ := exists_isFiniteIn_of_finite (M := M)
       (s := Set.range fun k : Fin n ↦ ZFSet.pair (zfNat.{u} k) (g k k.isLt))
       (Set.finite_range _) (by
         rintro _ ⟨k, rfl⟩

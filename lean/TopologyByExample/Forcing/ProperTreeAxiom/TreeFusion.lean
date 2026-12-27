@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
-import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.SymmetricSystems.Decide
 
 /-!

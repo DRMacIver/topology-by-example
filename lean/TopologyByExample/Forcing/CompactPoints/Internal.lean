@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Principle
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 
 /-!

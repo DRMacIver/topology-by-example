@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-public import TopologyByExample.Forcing.Internal.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
 
 /-!
 # Entries and guides in the coherent iteration

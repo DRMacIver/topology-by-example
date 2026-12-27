@@ -7,13 +7,12 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.InternalForms.NullCovering
+public import TopologyByExample.Forcing.Principles.NullCovering
 import Mathlib.Probability.Kernel.Representation
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The equation `non(𝒩) = ℵ₁` in a transitive model
@@ -95,30 +94,12 @@ sparse family is a code for a null set which contains the family. -/
   ∃ X ∈ M, X ⊆ powersetIn M ZFSet.omega ∧ HasInjectionIn M X (aleph1In M) ∧
     ∀ F ∈ M, IsSparseFamilyIn M F → ∃ x ∈ X, ¬IsHitBy F x
 
-section Syntax
-
-open PureDelta0 MillerSyntax
-
-private def UniformityStatement : Body.{0} := fun M w κ P _ _ _ ↦
-  ∃ X ∈ M, (X ⊆ P ∧ HasInjectionIn M X κ) ∧ ∀ F ∈ M, SparseAt M w P F →
-    ∃ x ∈ X, ∃ k ∈ w, ∀ n ∈ w, k ∈ n → ¬HitAt P F n x
-
-private theorem uniformityStatement_def : Expressible UniformityStatement :=
-  .ex (((subset 0 4).toPureFormula.and (PureFormula.hasInjectionIn 0 5)).and
-    (.all ((sparseAt_def 7 5 0).imp (bex 1 (bex 8 (ball 9
-      ((mem 1 0).imp (hitAt_def 8 3 0 2).not)))).toPureFormula)))
-
 /-- A closed sentence expressing `non(𝒩) = ℵ₁` in every transitive model. -/
 theorem NullUniformityEqAleph1In.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M],
-      (Satisfies M φ ↔ NullUniformityEqAleph1In M) := by
-  refine MillerSyntax.closed uniformityStatement_def NullUniformityEqAleph1In fun M _ ↦ ?_
-  refine exists_congr fun X ↦ and_congr_right fun _ ↦ and_assoc.trans <|
-    and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall₂_congr fun F _ ↦
-      imp_congr_ctx sparseAt_iff fun hF ↦ exists_congr fun x ↦ and_congr_right fun _ ↦ ?_
-  simp only [IsHitBy, not_forall, not_exists, not_and, exists_prop, hitAt_iff hF.1]
-
-end Syntax
+      (Satisfies M φ ↔ NullUniformityEqAleph1In M) :=
+  HasSentence.of_uniform (by
+    unfold NullUniformityEqAleph1In IsSparseFamilyIn IsHitBy; uform_auto)
 
 section Universe
 
@@ -134,7 +115,7 @@ theorem nullUniformityEqAleph1In_univ_iff :
       HasInjectionIn U (R.subsetCode X) (aleph1In U) ↔ #X ≤ ℵ₁ := by
     rw [hasInjectionIn_univ_iff, R.card_subsetCode, card_aleph1In_univ]
   have hh {X : Set (Set ℕ)} {F : Set (ℕ × Set ℕ)} :
-      (∃ x ∈ R.subsetCode X, ¬IsHitBy ((nat.prod R).subsetCode F) x) ↔ ∃ x ∈ X, ¬Hit F x :=
+      (∃ x ∈ R.subsetCode X, ¬IsHitBy ((nat.pairs R).subsetCode F) x) ↔ ∃ x ∈ X, ¬Hit F x :=
     R.ex_subset_iff.trans (exists_congr fun _ ↦ and_congr_right fun _ ↦ not_congr isHitBy_iff)
   constructor
   · rintro ⟨X, -, hX, h1, h⟩
@@ -143,7 +124,7 @@ theorem nullUniformityEqAleph1In_univ_iff :
   · rintro ⟨X, h1, h⟩
     refine ⟨R.subsetCode X, mem_univ _, mem_powersetIn_univ.mp (R.pow.mem X), hi.mpr h1,
       fun F _ hF ↦ ?_⟩
-    obtain ⟨F, rfl⟩ := ((nat.prod R).pow.mem_iff F).mp (mem_powersetIn_univ.mpr hF.1)
+    obtain ⟨F, rfl⟩ := ((nat.pairs R).pow.mem_iff F).mp (mem_powersetIn_univ.mpr hF.1)
     exact hh.mpr (h F (isSparseFamilyIn_iff.mp hF))
 
 end Universe

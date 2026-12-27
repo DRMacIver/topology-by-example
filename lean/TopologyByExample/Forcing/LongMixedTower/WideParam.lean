@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Iterations whose iterands depend on listed names

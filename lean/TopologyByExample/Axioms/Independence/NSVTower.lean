@@ -29,7 +29,7 @@ This file proves that the two agree in the ambient universe `Set.univ : Set ZFSe
 
 What these bundles certify is the consistency or independence of the set-theoretic sentences; they
 do not certify the independence of any statement merely proved in Lean from those propositions
-(see `TopologyByExample.Forcing.Bridge.Basic`).
+(see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CoveredNodes.Principle
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
@@ -198,7 +198,7 @@ private theorem covered_nodes {S : ZFSet.{0}} (h : IsCoveredNodes U (aleph1In U)
         exact mem_enc_finset.mpr (Finset.mem_union.mpr (hxy.imp mem_graph.mp mem_graph.mp))
   obtain ⟨ξ, hξI, rfl⟩ := mem_enc.mp hξ
   have hbf : {x | x ∈ b}.Finite :=
-    CohenSymmetry.finite_out ((isFiniteIn_iff_exists_hasInjectionIn_omega (mem_univ _)).mpr hb.2)
+    IsFiniteIn.finite ((isFiniteIn_iff_exists_hasInjectionIn_omega (mem_univ _)).mpr hb.2)
   have hB : {η | ov η ∈ b}.Finite := hbf.preimage val_injective.injOn
   have hBm {η : OmegaOne} : η ∈ hB.toFinset ↔ ov η ∈ b := hB.mem_toFinset.trans mem_ofPred_eq.to_iff
   have hBb {η : ZFSet.{0}} (hη : η ∈ b) : ∃ η' ∈ hB.toFinset, ov η' = η := by

@@ -218,11 +218,11 @@ theorem sub_condition {p q : ZFSet.{u}} (hp : p ∈ (cohenPoset M lam hl).P) (hq
 theorem exists_condition {S : ZFSet.{u}} {T : Finset ZFSet.{u}} (hT : Cond (OffBit lam S) flip T) :
     ∃ t ∈ (cohenPoset M lam hl).P, Same t T ∧ Off S t := by
   have hW : bits lam ∈ M := prod_mem (prod_mem hl omega_mem) (trans omega_mem (zfNat_mem_omega 2))
-  obtain ⟨t, ht, hf, he⟩ := realise_finite (M := M) T.finite_toSet
+  obtain ⟨t, ht, hf, he⟩ := exists_isFiniteIn_of_finite (M := M) T.finite_toSet
     (fun z hz ↦ trans hW (hT.1 z hz).1)
   have hs : Same t T := he
   refine ⟨t, (mem_cohenPoset_P hl).mpr ⟨ht, fun z hz ↦ (hT.1 z ((hs z).mp hz)).1, ⟨?_, ?_⟩,
-    finite_in (dom_mem ht) (finite_domain (finite_out hf))⟩, hs,
+    isFiniteIn_of_finite (dom_mem ht) (finite_dom (IsFiniteIn.finite hf))⟩, hs,
     fun z hz ↦ (hT.1 z ((hs z).mp hz)).2⟩
   · intro z hz
     obtain ⟨a, _, b, _, rfl⟩ := ZFSet.mem_prod.mp (hT.1 z ((hs z).mp hz)).1
@@ -359,7 +359,7 @@ theorem decides {I p₀ S y p : ZFSet.{u}} (hD : Deciding M hl D I p₀) (hS : S
       fun z hz ↦ (ZFSet.mem_sep.mp hz).2, fun z hz ↦ ZFSet.mem_sep.mpr
         ⟨hrq (ZFSet.mem_union.mpr (.inl (r.le hz))), r.on z (r.le hz)⟩⟩
     obtain ⟨T', hs', hT'⟩ := exists_finset hl hq₂ (S := S) (fun z hz ↦ (ZFSet.mem_sep.mp hz).2)
-    have hfv := finite_out hf
+    have hfv := IsFiniteIn.finite hf
     refine ⟨r', fun z hz ↦ ZFSet.mem_sep.mpr ⟨hrq (ZFSet.mem_union.mpr (.inl hz)), r.on z hz⟩,
       T', fun z hz ↦ (hs' z).mp (ZFSet.mem_sep.mpr
         ⟨hrq (ZFSet.mem_union.mpr (.inr ((hs z).mpr hz))), ho z ((hs z).mpr hz)⟩), hT',
@@ -380,7 +380,7 @@ theorem exists_chainIn {I p₀ S y p : ZFSet.{u}} (hD : Deciding M hl D I p₀) 
   classical
   obtain ⟨r, _, V, hc⟩ := exists_chain (offBits lam S) (decides hl hD hS hI hy hp) (growth n) n 0
     ⟨p, hpP, hon, fun _ h ↦ h⟩
-  obtain ⟨v, hv, hf, hvV⟩ := realise_finite (M := M) (s := {x | x ∈ V ∧ x ∈ S})
+  obtain ⟨v, hv, hf, hvV⟩ := exists_isFiniteIn_of_finite (M := M) (s := {x | x ∈ V ∧ x ∈ S})
     (V.finite_toSet.subset fun x hx ↦ hx.1) (fun x hx ↦ trans hl (hSl hx.2))
   refine ⟨r.val, r.mem, r.le, r.on, v, hv, hf, fun x hx ↦ ((hvV x).mp hx).2,
     (chainIn_iff hl).mpr (hc.mono ?_)⟩

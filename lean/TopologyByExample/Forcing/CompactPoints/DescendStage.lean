@@ -56,11 +56,9 @@ theorem closers_subset : closers V (aleph1In V) R k z ⊆ heredCardLtIn V (aleph
 theorem closers_small (hCH : CHIn V) (hz : z ∈ V) (S : PointList V R k) :
     HasInjectionIn V (closers V (aleph1In V) R k z) (aleph1In V) := by
   have h1 := aleph1In_mem (M := V)
-  have hE : cntSubsetsIn V (aleph1In V) = ctbl V (aleph1In V) := ZFSet.ext fun a ↦ by
-    rw [mem_cntSubsetsIn h1, mem_ctbl h1]
   exact hasInjectionIn_trans (S.closers_mem hz) (ctbl_mem h1) h1
     (hasInjectionIn_of_subset (S.closers_mem hz) ZFSet.sep_subset)
-    (hE ▸ oca_ch_cntSubsets_aleph1_inj hCH)
+    (oca_ch_cntSubsets_aleph1_inj hCH)
 
 /-- The poset is totally proper if there is no free sequence. -/
 theorem descend_totallyProper (hF : NoFree V R) :

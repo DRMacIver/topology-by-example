@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.PnRows.Blocks
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
@@ -259,7 +259,7 @@ theorem exists_amalgam (h : IsBlocks V I g m)
       (p := fun x' ↦ ∃ n', ZFSet.pair x n = ZFSet.pair x' n') ⟨x, n, rfl⟩
     exact (ZFSet.pair_inj.mp hn').1.symm
   have hρF : ρ ∈ Fin := (mem_finSubsetsIn hT).mpr
-    ⟨hρV, ZFSet.sep_subset, CohenSymmetry.finite_in hρV hρf⟩
+    ⟨hρV, ZFSet.sep_subset, isFiniteIn_of_finite hρV hρf⟩
   have hρm {k x n} (hk : k ∈ s) (hk' : k ∉ s₀) (hx : x ∈ T) (hn : n ∈ ZFSet.omega)
       (h : Tr g k x n) : x ∈ ρ := ZFSet.mem_sep.mpr ⟨hx, k, hk, fun h' ↦
     hk' (ZFSet.mem_sep.mpr ⟨hk, h'⟩), n, hn, h⟩
@@ -269,7 +269,7 @@ theorem exists_amalgam (h : IsBlocks V I g m)
   obtain ⟨o', ρ', hcF, -, hfree⟩ := hcop θ K hK hLK F hF (fun z hz ↦ by
       obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hFinP hc⟩)
-    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
+    (fun o ρ hz ↦ IsFiniteIn.finite ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
     (fun x hx hxK ↦ by
       obtain ⟨-, k, hk, hkK, n, hn, hxn⟩ := ZFSet.mem_sep.mp hx
       obtain ⟨k', hk'K, hk'I, n', -, hxn'⟩ := hK.witness hIK

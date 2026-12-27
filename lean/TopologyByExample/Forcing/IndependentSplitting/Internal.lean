@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The independent splitting principle in a transitive model
@@ -278,7 +278,7 @@ private theorem finiteAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {O F : ZFSe
   refine and_congr_right fun _ ↦ ⟨fun ⟨n, hn, h⟩ ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨f, hf, hff, hi⟩ := h
-    refine CohenSymmetry.finite_in hF (Set.Finite.of_injOn (f := fun x ↦ apply f x)
+    refine isFiniteIn_of_finite hF (Set.Finite.of_injOn (f := fun x ↦ apply f x)
       (t := (fun k ↦ zfNat.{u} k) '' {k | k < n}) (fun x hx ↦ ?_) (fun x hx y hy h ↦ ?_)
       ((Set.finite_lt_nat n).image _))
     · obtain ⟨k, hk, h⟩ := mem_zfNat_nat_iff.mp (apply_mem_codomain hff hx)

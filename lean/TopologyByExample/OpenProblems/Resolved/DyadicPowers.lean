@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import Mathlib.Topology.Separation.Hausdorff

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.AgreementIn
-public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.CreatureTower.Selective
 public import TopologyByExample.Forcing.CreatureTower.Sparse
+public import TopologyByExample.Forcing.Principles.BorelConjecture
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 import TopologyByExample.Forcing.Laver.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 

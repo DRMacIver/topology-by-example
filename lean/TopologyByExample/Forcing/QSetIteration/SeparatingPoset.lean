@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.Universe.Properties
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Universe.QSet
 
 /-!
@@ -43,10 +43,10 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 theorem mem_finSubsetsIn_iff {A a : ZFSet.{u}} (hA : A ∈ N) :
     a ∈ finSubsetsIn N A ↔ a ⊆ A ∧ Set.Finite {x | x ∈ a} := by
   rw [mem_finSubsetsIn hA]
-  refine ⟨fun h ↦ ⟨h.2.1, CohenSymmetry.finite_out h.2.2⟩, fun ⟨h, hf⟩ ↦ ?_⟩
-  obtain ⟨b, hb, -, hba⟩ := CohenSymmetry.realise_finite hf fun _ hx ↦ trans hA (h hx)
+  refine ⟨fun h ↦ ⟨h.2.1, IsFiniteIn.finite h.2.2⟩, fun ⟨h, hf⟩ ↦ ?_⟩
+  obtain ⟨b, hb, -, hba⟩ := exists_isFiniteIn_of_finite hf fun _ hx ↦ trans hA (h hx)
   obtain rfl : b = a := ZFSet.ext hba
-  exact ⟨hb, h, CohenSymmetry.finite_in hb hf⟩
+  exact ⟨hb, h, isFiniteIn_of_finite hb hf⟩
 
 /-- The union of two finite sets is finite. -/
 theorem finite_union {a b : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) (hb : Set.Finite {x | x ∈ b}) :

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.RandomGuess.LastModel
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
@@ -19,7 +20,6 @@ import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomGuess.Model
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

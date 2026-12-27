@@ -48,7 +48,7 @@ sets to a test in those rows. -/
 theorem choices_test (hf : IsInjection V J f) (ha : A ⊆ V) (hb : B ⊆ V)
     (hfa : IsFiniteIn N A) (hfb : IsFiniteIn N B) (hd : ∀ x ∈ A, x ∉ B) :
     Test J columns (choices f A B) := by
-  refine ⟨((finite_out hfa).image _).union ((finite_out hfb).image _), ?_, ?_⟩
+  refine ⟨((IsFiniteIn.finite hfa).image _).union ((IsFiniteIn.finite hfb).image _), ?_, ?_⟩
   · rintro _ (⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩)
     · exact ⟨apply_mem_codomain hf.1 (ha hx), ZFSet.mem_pair.mpr (.inl rfl)⟩
     exact ⟨apply_mem_codomain hf.1 (hb hx), ZFSet.mem_pair.mpr (.inr rfl)⟩

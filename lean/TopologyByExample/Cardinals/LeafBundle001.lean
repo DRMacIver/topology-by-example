@@ -189,7 +189,7 @@ theorem exists_ctm_satisfies_gchHigherSouslinBucketDSentence :
 /-- The ZFC calculus does not refute the conjunction of the four hypotheses. -/
 theorem not_provable_not_gchHigherSouslinBucketDSentence :
     ¬ Provable zfcTheory (.not gchHigherSouslinBucketDSentence) :=
-  not_provable_not_of_exists_ctm exists_ctm_satisfies_gchHigherSouslinBucketDSentence.{0}
+  not_provable_zfc_not_of_ctm exists_ctm_satisfies_gchHigherSouslinBucketDSentence.{0}
 
 assert_standard_axioms not_provable_not_gchHigherSouslinBucketDSentence
 assert_standard_axioms exists_ctm_gch_higherSouslinTrees123_bucketD

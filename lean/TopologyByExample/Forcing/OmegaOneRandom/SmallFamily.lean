@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
+public import TopologyByExample.Forcing.BorelConjecture.CodedFunctions
 public import TopologyByExample.Forcing.PartitionTight.Uniform
-public import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Small families of sets of natural numbers in transitive models

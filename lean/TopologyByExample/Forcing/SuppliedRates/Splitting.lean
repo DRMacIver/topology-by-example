@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.SuppliedRates.Base
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.RandomGuess.Tree

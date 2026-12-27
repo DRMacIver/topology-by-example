@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Ambient.Cardinals
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # External types and their codes in the universe
@@ -96,7 +96,7 @@ def fibre (U : ZFSet.{0}) (h : U ⊆ a) : Coding (e.pre U) U :=
 
 /-- Codes for finite sets are internally finite. -/
 theorem image_finite {S : Set α} (hs : S.Finite) : IsFiniteIn Set.univ (e.image S) := by
-  apply finite_in (Set.mem_univ _)
+  apply isFiniteIn_of_finite (Set.mem_univ _)
   apply (hs.image e.enc).subset
   intro z hz
   obtain ⟨x, rfl⟩ := ZFSet.mem_range.mp hz
@@ -104,7 +104,7 @@ theorem image_finite {S : Set α} (hs : S.Finite) : IsFiniteIn Set.univ (e.image
 
 /-- Internal finite sets determine ordinary finite sets. -/
 theorem pre_finite {U : ZFSet.{0}} (hu : IsFiniteIn Set.univ U) : (e.pre U).Finite :=
-  (finite_out hu).preimage e.inj.injOn
+  (IsFiniteIn.finite hu).preimage e.inj.injOn
 
 /-- The usual presentation of the finite ordinals. -/
 def naturals : Coding ℕ ZFSet.omega :=

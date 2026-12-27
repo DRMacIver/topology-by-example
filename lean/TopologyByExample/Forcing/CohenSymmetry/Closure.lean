@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
+public import TopologyByExample.Forcing.Combinatorics.Club
 
 /-!
 # Closure below ω₂ for functions of countable subsets

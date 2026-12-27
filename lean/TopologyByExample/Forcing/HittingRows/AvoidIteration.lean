@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
+public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.ProperModels.Stem

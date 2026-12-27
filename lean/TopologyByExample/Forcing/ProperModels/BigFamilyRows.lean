@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # The forcing with big families preserves closed sets

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cohen.NotCH
 public import TopologyByExample.Forcing.Collapse.CH
-public import TopologyByExample.Forcing.Logic.ZFC
+public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.Sentences.Cardinals
 
 /-!
@@ -24,20 +24,16 @@ This file was written by Gemini (Google's AI model) working under the direction 
 namespace TopologyByExample.Forcing
 
 /-- `ZFC` does not prove `CH` (by Cohen forcing + soundness). -/
-theorem not_provable_zfc_ch : ¬ Provable zfcTheory chSentence := by
-  intro hprov
-  obtain ⟨M, hnotCH⟩ := exists_ctm_not_CH.{0}
-  have hsat : Satisfies M.carrier chSentence :=
-    hprov.satisfies_of_sentences isSentence_zfcTheory satisfies_zfcTheory
-  exact hnotCH (satisfies_chSentence_iff.mp hsat)
+theorem not_provable_zfc_ch : ¬ Provable zfcTheory chSentence :=
+  not_provable_zfc_of_ctm <|
+    let ⟨M, h⟩ := exists_ctm_not_CH.{0}
+    ⟨M, fun hs ↦ h (satisfies_chSentence_iff.mp hs)⟩
 
 /-- `ZFC` does not prove `¬ CH` (by `σ`-closed collapse forcing + soundness). -/
-theorem not_provable_zfc_not_ch : ¬ Provable zfcTheory (.not chSentence) := by
-  intro hprov
-  obtain ⟨M, hCH⟩ := exists_ctm_CH.{0}
-  have hsat : Satisfies M.carrier (.not chSentence) :=
-    hprov.satisfies_of_sentences isSentence_zfcTheory satisfies_zfcTheory
-  exact hsat (satisfies_chSentence_iff.mpr hCH)
+theorem not_provable_zfc_not_ch : ¬ Provable zfcTheory (.not chSentence) :=
+  not_provable_zfc_not_of_ctm <|
+    let ⟨M, h⟩ := exists_ctm_CH.{0}
+    ⟨M, satisfies_chSentence_iff.mpr h⟩
 
 /-- **Independence of the Continuum Hypothesis from `ZFC`:** neither `CH` nor `¬ CH` is
 provable in first-order logic from `zfcTheory`. -/

@@ -429,11 +429,6 @@ theorem addOmega2Poset_hasKappaCC_of_power (hpower : PowerOneLeTwoIn M)
   exact not_hasInjectionIn_cardSuccIn h2 (hasInjectionIn_trans h3 hBM h2 ⟨f, hfM, hf'⟩
     (hasInjectionIn_trans hBM codes_mem h2 hBC (codes_bound hpower)))
 
-theorem addOmega2Poset_hasKappaCC (hGCH : GCHIn M) {κ : ZFSet.{u}} (hκM : κ ∈ M) :
-    HasKappaCC M (addOmega2Poset M κ hκM) (cardSuccIn M (aleph2In M)) :=
-  addOmega2Poset_hasKappaCC_of_power (powerOneLeTwoIn_of_gch hGCH) hκM
-
 assert_standard_axioms addOmega2Poset_hasKappaCC_of_power
-assert_standard_axioms addOmega2Poset_hasKappaCC
 
 end TopologyByExample.Forcing

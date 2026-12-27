@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Answer
 public import TopologyByExample.Forcing.FanOrder.Lists
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Lists of changes of pure answers

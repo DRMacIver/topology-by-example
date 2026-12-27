@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTests.Coding
-import all TopologyByExample.Forcing.PsiCohenBridge
 import TopologyByExample.Forcing.Ambient.Poset
+import all TopologyByExample.Forcing.PsiCohen.Principle
 
 /-!
 # Interpretation of countable tests in the universe

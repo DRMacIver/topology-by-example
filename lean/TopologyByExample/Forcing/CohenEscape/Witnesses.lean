@@ -68,7 +68,7 @@ theorem free_column (hp : p ∈ (CohenSymmetry.Add M).P)
   let R (x : ZFSet.{u}) (m : ℕ) :=
     ∃ k ∈ ZFSet.omega, x = ZFSet.pair ξ (apply π (ZFSet.pair (zfNat m) k))
   have hf : Set.Finite {m | ∃ x ∈ dom p, R x m} := by
-    refine finite_relation (finite_out ((mem_cohenPoset_P aleph2In_mem).mp hp).2.2.2) R ?_
+    refine finite_of_relation (IsFiniteIn.finite ((mem_cohenPoset_P aleph2In_mem).mp hp).2.2.2) R ?_
       (fun _ h ↦ h)
     rintro x _ m l ⟨k, hk, rfl⟩ ⟨r, hr, he⟩
     have h := hπ.apply_inj (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, hk⟩)

@@ -41,8 +41,8 @@ theorem definable_covers (V : Set ZFSet.{u}) [TransitiveModel V] :
       ∀ x ∈ U, x ∈ γ → x ∉ B → x ∈ E := by zfdef [definable1_isFiniteIn (M := V)]
   refine hd.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨E, _, hf, he⟩
-    exact (finite_out hf).subset fun _ hx ↦ he _ hx.1 hx.2.1 hx.2.2
-  obtain ⟨E, he, hf, hE⟩ := realise_finite (M := V) h fun _ hx ↦ trans (hρ 1) hx.1
+    exact (IsFiniteIn.finite hf).subset fun _ hx ↦ he _ hx.1 hx.2.1 hx.2.2
+  obtain ⟨E, he, hf, hE⟩ := exists_isFiniteIn_of_finite (M := V) h fun _ hx ↦ trans (hρ 1) hx.1
   exact ⟨E, he, hf, fun x hx hy hz ↦ (hE _).mpr ⟨hx, hy, hz⟩⟩
 
 /-- Bound the traces below γ of an arbitrary countable family in the column ideal. -/

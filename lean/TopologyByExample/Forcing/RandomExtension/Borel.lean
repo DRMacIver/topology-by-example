@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 public import TopologyByExample.Forcing.Examples.StemForcing.Model
 public import TopologyByExample.Forcing.RandomExtension.Model
-public import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.MartinAxiom.CentredModel
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomExtension.Bounding
 
 /-!

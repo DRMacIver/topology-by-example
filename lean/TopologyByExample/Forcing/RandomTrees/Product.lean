@@ -149,7 +149,7 @@ theorem exists_glue (hF : F ∈ V) (hf : Set.Finite {I | I ∈ F}) {g : ZFSet.{u
     (hg : ∀ I ∈ F, g I ∈ V ∧ g I ⊆ aleph1In V ∧ IsCountableIn V (g I)) :
     ∃ y ∈ V, y ⊆ ZFSet.prod F (aleph1In V) ∧ IsCountableIn V y ∧
       ∀ I a, ZFSet.pair I a ∈ y ↔ I ∈ F ∧ a ∈ g I := by
-  obtain ⟨C, hC, hCf, hCm⟩ := CohenSymmetry.realise_finite (M := V)
+  obtain ⟨C, hC, hCf, hCm⟩ := exists_isFiniteIn_of_finite (M := V)
     (hf.image fun I ↦ ZFSet.prod {I} (g I)) (by
       rintro _ ⟨I, hI, rfl⟩
       exact prod_mem (singleton_mem (trans hF hI)) (hg I hI).1)

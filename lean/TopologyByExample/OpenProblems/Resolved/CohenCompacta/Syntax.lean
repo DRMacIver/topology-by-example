@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Statement
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A sentence expressing simultaneous splitting

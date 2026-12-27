@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenPairs.Bridge
 import all TopologyByExample.Forcing.CohenPairs.Bridge
-import all TopologyByExample.Forcing.Bridge.CantorTreeCoding
+import all TopologyByExample.Forcing.Principles.CantorTrees
 
 /-!
 # Encoding a Luzin set on pairs as an array

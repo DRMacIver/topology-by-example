@@ -6,13 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
-public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-import TopologyByExample.Forcing.Preservation.ContinuumBound
+public import TopologyByExample.Forcing.Principles.NullCovering
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Partition
 
 /-!

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.DiamondModels.SamePart
 public import TopologyByExample.Forcing.Names.Relation
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # The colouring given by the coordinates of a generic filter

@@ -15,8 +15,8 @@ Finite sets of a transitive model: subsets, unions, images and one-point extensi
 on finite sets. A set of the model is finite in the model if and only if it is finite
 (`isFiniteIn_of_finite`, `IsFiniteIn.finite`).
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
--/
+This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
+(Anthropic's AI model) working under the direction of David R. MacIver. -/
 
 @[expose] public noncomputable section
 
@@ -167,7 +167,7 @@ theorem isFiniteIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
 
 omit [TransitiveModel M] in
 /-- An internally finite set is finite externally. -/
-theorem IsFiniteIn.finite {A : ZFSet.{u}} (ha : IsFiniteIn M A) : A.toSet.Finite := by
+theorem IsFiniteIn.finite {A : ZFSet.{u}} (ha : IsFiniteIn M A) : {x | x ∈ A}.Finite := by
   obtain ⟨n, f, -, hf⟩ := ha
   let g (i : Fin n) := apply f (zfNat i)
   refine (Set.finite_range g).subset fun x hx ↦ ?_
@@ -193,6 +193,24 @@ theorem isFiniteIn_of_finite {a : ZFSet.{u}} (ha : a ∈ M) (h : {x | x ∈ a}.F
     IsFiniteIn M a := by
   obtain ⟨b, -, hf, hi⟩ := exists_isFiniteIn_of_finite h fun x hx ↦ TransitiveModel.trans ha hx
   exact (ZFSet.ext fun x ↦ hi x : b = a) ▸ hf
+
+/-- The image of a finite set by a partial function is finite, formulated for
+relations so that no default value needs to be fixed. -/
+theorem finite_of_relation {α β : Type*} [Nonempty α] {s : Set α} {t : Set β} (hs : s.Finite)
+    (R : α → β → Prop) (h : ∀ x ∈ s, ∀ y z, R x y → R x z → y = z)
+    (ht : ∀ y ∈ t, ∃ x ∈ s, R x y) : t.Finite := by
+  choose! g hg hg' using ht
+  exact hs.of_injOn (f := g) (fun y hy ↦ hg y hy) fun y hy z hz he ↦
+    h _ (hg y hy) y z (hg' y hy) (he.symm ▸ hg' z hz)
+
+/-- Projection of the domain of a finite relation. -/
+theorem finite_dom {A : ZFSet.{u}} (h : Set.Finite {x | x ∈ A}) : Set.Finite {x | x ∈ dom A} := by
+  refine finite_of_relation h (fun z a ↦ ∃ b, z = ZFSet.pair a b) ?_ ?_
+  · rintro _ _ _ _ ⟨_, rfl⟩ ⟨_, he⟩
+    exact (ZFSet.pair_inj.mp he).1
+  intro a ha
+  obtain ⟨b, hb⟩ := mem_dom.mp ha
+  exact ⟨_, hb, b, rfl⟩
 
 theorem isFiniteIn_of_subset {a b : ZFSet.{u}} (ha : a ∈ M) (_ : b ∈ M)
     (hsub : a ⊆ b) (hfin : IsFiniteIn M b) : IsFiniteIn M a :=

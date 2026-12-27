@@ -63,7 +63,7 @@ theorem sequential (hk : κ ∈ V) (hx : X ∈ V) (hq : q ∈ V)
 /-- Any finite subcover on the labels would give one on the space. -/
 theorem uncovered (hb : B ∈ V) (h : Uncovered V X B) : Uncovered V κ C := by
   intro D _ hs hf hc
-  obtain ⟨F, hm, hfb, hfin, hF⟩ := finite_select hb (finite_out hf)
+  obtain ⟨F, hm, hfb, hfin, hF⟩ := finite_select hb (IsFiniteIn.finite hf)
     (R := fun U A ↦ ∀ a ∈ κ, a ∈ U ↔ apply q a ∈ A) (fun _ h ↦ d.source _ (hs h))
   apply h F hm hfb hfin
   intro x hx

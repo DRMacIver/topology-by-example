@@ -236,7 +236,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
         ((Set.finite_singleton (insert x F₀)).subset fun a ha ↦ (ZFSet.mem_sep.mp ha).2)
     · obtain ⟨-, x, hx, rfl⟩ := ZFSet.mem_sep.mp (hZA ha)
       exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, ha⟩, rfl⟩
-  · have hFf := CohenSymmetry.finite_out ((mem_finSubsetsIn hE).mp hF).2.2
+  · have hFf := IsFiniteIn.finite ((mem_finSubsetsIn hE).mp hF).2.2
     have key : ∀ T : Finset ZFSet.{u}, (∀ x ∈ T, x ∈ X) → ∃ h ∈ H, ∀ x ∈ T, x ∈ h := by
       classical
       intro T

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.RandomEscape.Book
 public import TopologyByExample.Forcing.RandomEscape.Names
 
@@ -68,8 +68,8 @@ theorem assemble (ha : Stage M α) (hp : p ∈ fsDomain M.carrier α)
   obtain ⟨hpm, hs, hfn, hfin⟩ := (mem_fsDomain ha.mem).mp hp
   have hsub : dom p ⊆ α := fun i hi ↦
     (ZFSet.pair_mem_prod.mp (hs (pair_apply_mem hfn hi))).1
-  obtain ⟨q, hqm, _, he⟩ := realise_finite
-    ((finite_out hfin).image (fun i ↦ ZFSet.pair i (f i))) (M := M.carrier) (by
+  obtain ⟨q, hqm, _, he⟩ := exists_isFiniteIn_of_finite
+    ((IsFiniteIn.finite hfin).image (fun i ↦ ZFSet.pair i (f i))) (M := M.carrier) (by
       rintro _ ⟨i, hi, rfl⟩
       exact pair_mem (trans ha.mem (hsub hi)) (trans aleph1In_mem (hf i hi).1))
   have hg : ∀ i ∈ dom p, ZFSet.pair i (f i) ∈ q := fun i hi ↦ (he _).mpr ⟨i, hi, rfl⟩

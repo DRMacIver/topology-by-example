@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.NoNewReals.Eval
 
 /-!
@@ -213,7 +213,7 @@ theorem exists_model_of_dense (hG : IsGeneric P G) {xs : List ZFSet.{u}}
       powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ ∧ ∃ q ∈ G, Φ N q := by
   have hPM := P.P_mem
   have hLM := P.le_mem
-  obtain ⟨a, ha, haf, hae⟩ := CohenSymmetry.realise_finite (M := M.carrier)
+  obtain ⟨a, ha, haf, hae⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
     (s := {x | x ∈ P.P :: P.le :: powersetIn M.carrier P.P :: xs})
     (List.finite_toSet _) fun y hy ↦ by
       simp only [Set.mem_ofPred_eq, List.mem_cons] at hy

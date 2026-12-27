@@ -3583,8 +3583,7 @@ to the terminal ordinal is discontinuous.
 `BorelSelection` give strong measure zero for metrizable images of
 δ-spaces and Rothberger spaces. Under Borel's conjecture the images
 are countable. `BorelAgreement` gives a sufficient condition on families
-in Baire space. `Forcing/Bridge/AgreementIn`, `AgreementInSyntax` and
-`AgreementInBridge` express this condition internally and verify its
+in Baire space. `Forcing/Principles/SparseAgreement` expresses this condition internally and verifies its
 interpretation in the ambient universe.
 
 `Theorems/GammaSelection.lean` gives the indexed selection theorem used by
@@ -3692,12 +3691,12 @@ its closed embedding transfers the covering and complete-normality obstructions.
 The surface is normal, arc connected and locally arc connected. Six direct facts
 in `GoodManifoldProperties.lean` determine its full 28-property study profile.
 
-`Forcing/Bridge/` and `Axioms/Independence/` connect the forcing library's internal axioms to the
-Lean propositions used by the axiom records. `Forcing/Bridge/Universe.lean` and `Order.lean`
+`Forcing/Ambient/`, `Forcing/Certificates/` and `Axioms/Independence/` connect the forcing library's internal axioms to the
+Lean propositions used by the axiom records. `Forcing/Ambient/Ordinals.lean` and `Order.lean`
 compute the library's relativised notions in the universe `Set.univ : Set ZFSet.{0}` and transfer
-between `o.ToType` and von Neumann ordinals; `Forcing/Bridge/Tree.lean` translates `ZFSet` binary
-sequences to integer codes; `Forcing/Bridge/Poset.lean` translates between the library's forcing
-posets in the universe and Lean preorders; `Forcing/Bridge/Basic.lean` defines the certificates
+between `o.ToType` and von Neumann ordinals; `Forcing/Ambient/Tree.lean` translates `ZFSet` binary
+sequences to integer codes; `Forcing/Ambient/Poset.lean` translates between the library's forcing
+posets in the universe and Lean preorders; `Forcing/Certificates/Basic.lean` defines the certificates
 `ConsistentWithZFC`, `IndependentOfZFC` and `SplitByConsistentHypotheses`. `Axioms/Independence/`
 proves, for the continuum hypothesis and the five cardinal-arithmetic axioms (`CH.lean`), clubs
 and stationary sets (`Club.lean`), diamond (`Diamond.lean`), club-guessing-star

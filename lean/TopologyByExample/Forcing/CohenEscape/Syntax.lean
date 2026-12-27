@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Statement
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A closed sentence for escape from finite positive observations
@@ -55,10 +55,10 @@ public theorem offer_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R X a n k : ZF
     (ha : a ∈ aleph1In T) : OfferAt T ZFSet.omega R X a n k ↔ Offers R X a n k := by
   constructor
   · rintro ⟨s, _, hf, h⟩
-    exact ⟨s, CohenSymmetry.finite_out ((CohenSymmetry.finite_iff T s).mp hf), h⟩
+    exact ⟨s, IsFiniteIn.finite ((CohenSymmetry.finite_iff T s).mp hf), h⟩
   rintro ⟨s, hf, hs, h⟩
   have ham := TransitiveModel.trans (M := T) aleph1In_mem ha
-  obtain ⟨z, hz, hzfin, he⟩ := CohenSymmetry.realise_finite hf
+  obtain ⟨z, hz, hzfin, he⟩ := exists_isFiniteIn_of_finite hf
     (fun _ hx ↦ TransitiveModel.trans ham (hs hx))
   obtain rfl : z = s := ZFSet.ext he
   exact ⟨z, hz, (CohenSymmetry.finite_iff T z).mpr hzfin, hs, h⟩

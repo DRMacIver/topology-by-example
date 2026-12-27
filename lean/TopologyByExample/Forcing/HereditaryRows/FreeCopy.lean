@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
-public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.HereditaryRows.FreeLimit

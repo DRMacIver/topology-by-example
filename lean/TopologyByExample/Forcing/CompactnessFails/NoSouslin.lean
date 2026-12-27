@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CompactnessFails.QSet
 import TopologyByExample.Forcing.CompactnessFails.Rows
 import TopologyByExample.Forcing.QSetIteration.Model

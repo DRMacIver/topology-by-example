@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Agree
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import Mathlib.Data.Set.Finite.Range
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # A lower bound for a sequence of names
@@ -230,7 +230,7 @@ private theorem exists_lower_bound {S : ZFSet.{u}} (hSM : S ∈ M.carrier) (hSK 
     have hfin : Finite {c // c ∈ E ∧ ∃ τ ∈ names P K, ∃ x, c = ZFSet.pair (val G τ) x} :=
       Set.Finite.to_subtype (s := {c | c ∈ E ∧ ∃ τ ∈ names P K, ∃ x, c = ZFSet.pair (val G τ) x})
         ((mem_fins.mp hE).2.subset fun _ h ↦ h.1)
-    obtain ⟨E', -, -, hE'⟩ := CohenSymmetry.realise_finite (M := (M.extend P hG₁).carrier)
+    obtain ⟨E', -, -, hE'⟩ := exists_isFiniteIn_of_finite (M := (M.extend P hG₁).carrier)
       (Set.finite_range fun c ↦ ZFSet.pair (val G' (τ c)) (x c)) (by
         rintro _ ⟨c, rfl⟩
         have hcn := pair_mem_nodes.mp (hx c ▸ (mem_fins.mp hE).1 c.property.1)

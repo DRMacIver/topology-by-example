@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallNonmeagre
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Arithmetic.Choice

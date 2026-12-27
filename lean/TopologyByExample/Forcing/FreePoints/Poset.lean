@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FreePoints.Boxes
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A poset which adds a set of points to each point family

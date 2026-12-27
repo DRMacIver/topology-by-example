@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.PFADefs
-public import TopologyByExample.Forcing.Internal.NamePools
+public import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.Iteration.MixName
 import TopologyByExample.Forcing.QSetIteration.Truth
 

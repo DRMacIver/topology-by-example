@@ -131,16 +131,8 @@ theorem satisfies_iterBoundSentence_univ_iff (n : ℕ) :
     rw [hasInjectionIn_univ_iff, card_funsIn_univ, card_omega, card_iter_cardSuccIn_univ]
     exact h _ (lt_of_not_ge hn)
 
-/-- The one-successor instance of the upper bound on countable sequences. -/
-abbrev upperF : ZFFormula := upperAtF 1
-
-/-- Restrict the one-successor bound to cardinals above the reals. -/
-abbrev aboveContinuumF : ZFFormula := aboveContinuumAtF 1
-
 /-- The sentence for the one-successor countable power bound. -/
 abbrev boundSentence : ZFFormula := iterBoundSentence 1
-
-theorem isSentence_boundSentence : boundSentence.IsSentence := rfl
 
 theorem satisfies_boundSentence_iff : Satisfies M boundSentence ↔ Bound M :=
   satisfies_iterBoundSentence_iff 1

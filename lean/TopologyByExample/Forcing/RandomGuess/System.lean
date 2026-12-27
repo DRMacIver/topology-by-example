@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.RandomGuess.Stage
 public import TopologyByExample.Forcing.TestSystems.Basic
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The system of tests given by a point and a set of strings

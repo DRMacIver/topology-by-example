@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PowerFunction.Plateau
 import TopologyByExample.Forcing.QSetIteration.Truth
 
@@ -89,14 +89,14 @@ private theorem mem_addOne {p : ZFSet.{u}} : p ∈ (addOne M).P ↔
   rw [mem_cohenPoset_P aleph1In_mem]
   constructor
   · rintro ⟨-, hs, hf, hd⟩
-    refine ⟨hs, hf, ((CohenSymmetry.finite_out hd).image fun x ↦ ZFSet.pair x (apply p x)).subset
+    refine ⟨hs, hf, ((IsFiniteIn.finite hd).image fun x ↦ ZFSet.pair x (apply p x)).subset
       fun z hz ↦ ?_⟩
     obtain ⟨x, -, y, -, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
     exact ⟨x, mem_dom.mpr ⟨y, hz⟩, by dsimp only; rw [apply_eq_of_mem hf hz]⟩
   · rintro ⟨hs, hf, hfin⟩
-    obtain ⟨q, hq, -, hqp⟩ := CohenSymmetry.realise_finite hfin fun _ hx ↦ trans hB (hs hx)
+    obtain ⟨q, hq, -, hqp⟩ := exists_isFiniteIn_of_finite hfin fun _ hx ↦ trans hB (hs hx)
     obtain rfl : q = p := ZFSet.ext hqp
-    refine ⟨hq, hs, hf, CohenSymmetry.finite_in (dom_mem hq) ((finite_fst hfin).subset ?_)⟩
+    refine ⟨hq, hs, hf, isFiniteIn_of_finite (dom_mem hq) ((finite_fst hfin).subset ?_)⟩
     exact fun x hx ↦ mem_dom.mp hx
 
 /-- A finite partial function from `ω` to `2` extends to a finite binary sequence. -/

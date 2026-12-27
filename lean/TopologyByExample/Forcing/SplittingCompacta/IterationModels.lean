@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.FSRandom.Model
 public import TopologyByExample.Forcing.RandomEscape.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

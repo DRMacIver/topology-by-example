@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Finite
+public import TopologyByExample.Forcing.Model.DependentChoice
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Definability.Tail
 
 /-!

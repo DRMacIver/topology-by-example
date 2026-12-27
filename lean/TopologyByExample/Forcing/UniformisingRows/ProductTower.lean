@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
+public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.UniformisingRows.ProductParts
 import TopologyByExample.Forcing.Boolean.ChainCondition
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
 import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 
