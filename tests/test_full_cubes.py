@@ -1389,8 +1389,8 @@ def _check_doubled_star_refinements(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (12_376_358_912, 12_631_166_976, 11_317_250_048)
-        assert coarse_count + fine_count - overlap == 13_690_275_840
+        assert (coarse_count, fine_count, overlap) == (12_378_374_144, 12_633_214_976, 11_318_970_368)
+        assert coarse_count + fine_count - overlap == 13_692_618_752
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -1422,8 +1422,8 @@ def _check_doubled_star_refinements(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (19_353_612_288, 22_350_839_296, 19_319_696_128)
-        assert coarse_count + fine_count - overlap == 22_384_755_456
+        assert (coarse_count, fine_count, overlap) == (19_355_627_520, 22_353_182_208, 19_321_711_360)
+        assert coarse_count + fine_count - overlap == 22_387_098_368
 
 
 @pytest.mark.integration

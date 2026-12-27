@@ -3197,12 +3197,13 @@ without changing the overlap.
 
 | Coarse | Fine | Overlap | Combined |
 | ---: | ---: | ---: | ---: |
-| 12,376,358,912 | 12,631,166,976 | 11,317,250,048 | 13,690,275,840 |
-| 19,353,612,288 | 22,350,839,296 | 19,319,696,128 | 22,384,755,456 |
+| 12,378,374,144 | 12,633,214,976 | 11,318,970,368 | 13,692,618,752 |
+| 19,355,627,520 | 22,353,182,208 | 19,321,711,360 | 22,387,098,368 |
 
 The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
 settles the signs of $\alpha_1$, $\alpha_{1.5}$, $\alpha_2$ and $\alpha_3$
-for $C_p([0,\omega_1])$ and several spaces built from it. In the
+for $C_p([0,\omega_1])$ and several spaces built from it. Including
+these signs adds 2,342,912 outputs to each combined count above. In the
 [101-coordinate calculation](covers/orbit101.json) the four signs
 become neutral in three inputs, and the 546 inputs compress to
 513 distinct terms. In the split by the H-space property, seven inputs
