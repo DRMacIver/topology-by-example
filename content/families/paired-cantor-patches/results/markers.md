@@ -6,10 +6,8 @@ lean: TopologyByExample.TwinPatches.Forest.Marked.large_core
 ---
 ## Statement
 
-In each construction there is a countable set of isolated
-points whose closure contains a discrete subspace of size
-$\mathfrak c$. Its closure is therefore a separable closed
-carrier of size $\mathfrak c$.
+In each construction the separable closed carrier contains a
+separable subspace with a discrete subset of size $\mathfrak c$.
 
 ## Proof
 

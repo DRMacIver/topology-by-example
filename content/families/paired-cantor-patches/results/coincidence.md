@@ -7,8 +7,8 @@ lean: TopologyByExample.TwinPatches.Carrier.no_injection
 ---
 ## Statement
 
-For a rich system every continuous map from $K$ to a second
-countable Hausdorff space identifies two twins.
+For a rich system no continuous map from $K$ to a second
+countable Hausdorff space is injective.
 
 ## Proof
 
@@ -19,6 +19,6 @@ If the two limiting images differed, choose disjoint open
 neighbourhoods of them and a basic $U_n$ inside the first
 containing the first image. The two sequences have eventually
 opposite bits at $n$, contradicting convergence to a common label.
-Apply this argument to $x\mapsto(f(x),p(x))$ in the second countable
+In fact two twins are identified. Apply this argument to $x\mapsto(f(x),p(x))$ in the second countable
 Hausdorff product with $C$. The two distinct points with equal images
 then have the same code, so they are twins. $\blacksquare$

@@ -112,7 +112,7 @@ Finally transport the conclusion to any space embedding in the plane.
 
 The affirmative fixed-point theorem is due to Charles L. Hagopian,
 Trans. Amer. Math. Soc. 248 (1979), 85–104. This proof uses the real
-argument graph and the fixed-point alternative.
+argument graph and Deklan Webster's fixed-point alternative (`SubcontinuumMaps`).
 -/
 
 section

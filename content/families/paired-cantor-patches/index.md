@@ -31,8 +31,8 @@ forms:
   subject: a space of paired Cantor patches
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(1) and Question 2.4(2), author copy p. 5'
-    note: 'The theorem reports a locally compact example of Buzyakova. The question adds countable paracompactness. The construction here is independent of that example.'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(1) and Question 2.4(2), p. 473'
+    note: 'The theorem reports a locally compact example of Buzyakova. The question adds countable paracompactness. The construction here adds countable paracompactness.'
 ---
 ## Definition
 

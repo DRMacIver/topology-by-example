@@ -1,6 +1,6 @@
 problem_id: TBE-OP-3725
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     date: "2026-12-27"
     contributor: David R. MacIver
     github: DRMacIver
@@ -15,7 +15,8 @@ awards:
       The resulting point-finite open family has only countably many nonempty
       members. The original base is point-countable, so Szentmiklóssy's theorem
       under MA(ℵ₁) gives separability. This settles the negative consistency
-      direction only.
+      direction only. Pearl's problem list records this direction, under MA and the
+      failure of CH, as Peregudov's (Topology Proc. 24 (1999), 407–419).
   - resolution: consistent
     date: "2026-12-27"
     contributor: David R. MacIver

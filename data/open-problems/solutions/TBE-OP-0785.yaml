@@ -14,4 +14,7 @@ notes: >-
   set by the complement of the opposite closure. Its frontier is a singleton,
   so the closure is homeomorphic to the full remainder by Parovičenko
   uniqueness. This establishes the negative side of the catalogue statement.
+  For a P-point the CH statement is already in the literature (Dow and Shelah,
+  Tie-points and fixed-points in N*, proof of Proposition 1.7). The argument here
+  allows any point and is not claimed as new.
   The existence model of Dow and Shelah remains to be formalised.

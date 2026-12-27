@@ -1,7 +1,8 @@
 # L-spaces with a weakly uniform base
 
 Peregudov's second Oxford question is TBE-OP-3725. Diamond gives such an L-space, while
-Martin's axiom at ℵ₁ excludes one. Both hypotheses have consistency
+Martin's axiom at ℵ₁ excludes one.
+Pearl's list credits the exclusion under MA and the failure of CH to Peregudov. Both hypotheses have consistency
 certificates in the library.
 
 ## Nonexistence

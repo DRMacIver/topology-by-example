@@ -8,7 +8,7 @@ lean: TopologyByExample.SplitSequences.Data.test_compact
 
 For a direction $d$, choose one point of $P(d,n)$ at
 each level $n$ and mark its copy in each cell of $d$ at this level.
-Together with $z_d$ these points form a countable compact set.
+Together with $z_d$ these points form a compact set.
 
 ## Proof
 

@@ -62,7 +62,8 @@ FPP of a given space. We have not searched the literature for them. Section 6 re
 computed. Section 4 gives explicit models with the FPP of S¹ × RP² and of the torus. Section 6
 gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points).
 Both examples have Lean proofs of the FPP and of the indicated weak homotopy type.
-The lower bounds still depend on the census. Barmak's
+The lower bounds are also proved in Lean by a [direct argument](../deferred-proofs/small-fixed.md), without the
+census. Barmak's
 general construction gives no small models. It uses iterated barycentric subdivisions and long chains of mapping
 cylinders, sized by a Lebesgue-number argument.
 
