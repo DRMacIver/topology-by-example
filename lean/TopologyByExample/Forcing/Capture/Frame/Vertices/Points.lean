@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Meeting
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The vertex set and its enumeration
@@ -33,7 +35,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {A T x α β ξ : ZFSet.{u}}
 theorem cantor_sub_omega : cantorRealsIn V ⊆ omegaFunsIn V := by
   intro x hx
   obtain ⟨hx, hf⟩ := mem_cantorRealsIn.mp hx
-  exact mem_omegaFunsIn.mpr ⟨hx, enlarge hf fun _ h ↦
+  exact mem_omegaFunsIn.mpr ⟨hx, isFunc_mono_right hf fun _ h ↦
     isOrdinal_omega.isTransitive.mem_trans h (zfNat_mem_omega 2)⟩
 
 namespace Construction
@@ -50,7 +52,7 @@ theorem indexed : ∃ u ∈ V, IsInjection (aleph1In V) (omegaFunsIn V) u ∧ ra
   have h₂ := trans (omega_mem (M := V)) (zfNat_mem_omega 2)
   have hd : Definable2 V fun ξ x ↦ x = point c.sequence ξ := by
     unfold point
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨u, hu, huf, he⟩ := exists_selector_of_definable aleph1In_mem omegaFunsIn_mem hd
     fun _ hξ ↦ ⟨_, c.reals (c.point_mem hξ), rfl⟩
   refine ⟨_, hu, isInjection_of_apply_inj huf ?_, ?_, he⟩
@@ -81,7 +83,7 @@ theorem bound (ha : A ∈ V) (hc : IsCountableIn V A) (hs : A ⊆ c.X) :
   have h₂ := trans (omega_mem (M := V)) (zfNat_mem_omega 2)
   have hd : Definable2 V fun x ξ ↦ point c.sequence ξ = x := by
     unfold point
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨β, hβ, h⟩ := bound_requests ha hc hd fun _ hx ↦ c.mem_X_iff.mp (hs hx)
   exact ⟨_, hβ, fun _ hx ↦ mem_gather.mpr (h _ hx)⟩
 
@@ -93,7 +95,7 @@ theorem point_late (hξ : ξ ∈ aleph1In V) (hα : α ∈ ξ) : point c.sequenc
 theorem unbounded (ht : T ∈ c.J) (hα : α ∈ aleph1In V) :
     ∃ ξ ∈ aleph1In V, α ∈ ξ ∧ InTreeBody (point c.sequence ξ) T := by
   obtain ⟨η, hη, ht'⟩ := c.all.occurs hα ht
-  obtain ⟨β, hβ, hαβ, hηβ⟩ := higher hα hη
+  obtain ⟨β, hβ, hαβ, hηβ⟩ := exists_mem_aleph1In_above hα hη
   obtain ⟨ξ, hξ, hβξ, h⟩ := c.plan.target.late sacksP_mem (c.forest.sub ht) hβ
   exact ⟨_, hξ, sub_stage hξ hβξ hαβ,
     (c.all.step _ hξ).hit _ (trees_prior (sub_stage hξ hβξ hηβ) ht') h⟩

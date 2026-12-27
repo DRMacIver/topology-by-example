@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Recursion
 public import TopologyByExample.Forcing.Capture.Frame.Base.Thick
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!

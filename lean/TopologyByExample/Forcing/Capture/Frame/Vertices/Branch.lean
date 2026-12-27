@@ -66,7 +66,7 @@ theorem common_branch (hf : f ∈ V) (ht : ∀ i ∈ ZFSet.omega.{u}, IsSacksTre
     ∃ x ∈ cantorRealsIn V, ∀ i ∈ ZFSet.omega.{u}, InTreeBody x (apply f i) := by
   let R (s : ZFSet.{u}) := ∀ i ∈ ZFSet.omega.{u}, s ∈ apply f i
   let A := ZFSet.sep R rndBinSeqs
-  have hd : Definable1 V R := by unfold R; zfdef [def_app, app_mem]
+  have hd : Definable1 V R := by unfold R; zfdef
   have ha : A ∈ V := sep_mem_of_definable hd rndBinSeqs_mem
   have h (s) : s ∈ A ↔ R s := by
     refine ⟨fun e ↦ (ZFSet.mem_sep.mp e).2, fun e ↦ ZFSet.mem_sep.mpr ⟨?_, e⟩⟩
@@ -106,7 +106,7 @@ theorem DenseTests.branch {R : ZFSet.{u} → ZFSet.{u} → Prop} (h : DenseTests
     ∃ x ∈ cantorRealsIn V, InTreeBody x T ∧ ∀ i ∈ I, ∃ S ∈ J, InTreeBody x S ∧ R i S := by
   obtain ⟨E, he, he'⟩ := hc
   let Step (n S U : ZFSet.{u}) := U ⊆ S ∧ ∀ i ∈ I, apply E i = n → R i U
-  have hd : Definable3 V Step := by unfold Step; zfdef [def_app, app_mem, h.defn]
+  have hd : Definable3 V Step := by unfold Step; zfdef [h.defn]
   obtain ⟨f, hf, hff, hf0, hstep⟩ := exists_sequence_of_definable hJ.mem ht hd
     fun n _ S hs ↦ by
       by_cases hex : ∃ i ∈ I, apply E i = n

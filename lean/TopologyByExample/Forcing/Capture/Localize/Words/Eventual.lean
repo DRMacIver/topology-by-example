@@ -31,7 +31,6 @@ open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H A U L E D F m n p q r z t y i j k s u w f : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -49,7 +48,7 @@ theorem def_captures (J : C.Iter f j) (hy : Y ∈ M.carrier) (hh : H ∈ M.carri
     (he : E ∈ M.carrier) : Definable3 M.carrier (Captures J Y H E) := by
   have hp := J.poset.P_mem
   unfold Captures
-  zfdef [def_at, def_app, app_mem, definable_le J.poset]
+  zfdef [def_at, definable_le J.poset]
 
 /-- Strengthening the condition preserves a bound. -/
 theorem Captures.below (h : Captures J Y H E t D p) (hle : J.poset.Le q p) :

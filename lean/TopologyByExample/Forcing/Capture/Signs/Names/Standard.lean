@@ -91,7 +91,7 @@ theorem standard (F : Frame V S X B) (hs : Stored V S B) (C : Classes V S B A E 
   have hg := hr.graph
   have hd : Definable2 V (First S B r E) := by
     unfold First
-    zfdef [h, def_app, app_mem]
+    zfdef [h]
   have he (i) (hi : i ∈ A) : ∃ d ∈ B, First S B r E i d := by
     obtain ⟨d, hd⟩ := Partition.transversal F (C.related hi) (C.meas F.alg hi hi)
     exact first_exists hr ⟨d, hd.mem, hd.hits, fun _ hx _ hy ↦ hd.unique hx hy⟩

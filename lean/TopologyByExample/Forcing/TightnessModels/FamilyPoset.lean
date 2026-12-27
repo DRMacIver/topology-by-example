@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureModel.Instance
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.ClubFamily
 public import TopologyByExample.Forcing.TightnessModels.FamilyParams
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
@@ -37,7 +38,6 @@ open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet Pro
 open CreatureTower hiding IndexOn MemOn
 open CreatureModel
 open CreatureQSet hiding Avoiding part part_mem
-open CoidealTree (pair_parts)
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {c g : ZFSet.{u}}
 
@@ -64,7 +64,7 @@ theorem isFamily (hMN : M ⊆ N) (h1 : aleph1In N = aleph1In M) (hc : c ∈ N) (
     IsFamily N Num.P (K.fam c g) :=
   K.tower.isFamily hMN h1 (target_mem (hMN aleph1In_mem) hc hg) ZFSet.sep_subset
     (TowerCoding.part_mem (hMN (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem)))
-      (TowerCoding.nat_mem 1) hc hg)
+      (zfNat_mem 1) hc hg)
 
 /-- The parameters for the described family. -/
 def famParams (hMN : M ⊆ N) (hc : c ∈ N) (hg : g ∈ N) (h : K.Good N c g) : Params N :=
@@ -184,11 +184,11 @@ private theorem constsOn_iff {U B f y σ o Z U' B' f' y' σ' o' Z' : ZFSet.{u}}
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₆
     exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   · rintro ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-    have h₁ := (pair_parts h).2
-    have h₂ := (pair_parts h₁).2
-    have h₃ := (pair_parts h₂).2
-    have h₄ := (pair_parts h₃).2
-    have h₅ := (pair_parts h₄).2
+    have h₁ := (of_pair_mem h).2
+    have h₂ := (of_pair_mem h₁).2
+    have h₃ := (of_pair_mem h₂).2
+    have h₄ := (of_pair_mem h₃).2
+    have h₅ := (of_pair_mem h₄).2
     exact ⟨_, h₁, rfl, _, h₂, rfl, _, h₃, rfl, _, h₄, rfl, _, h₅, rfl, rfl⟩
 
 /-- Two sets in the model with the same members in the model are equal. -/
@@ -276,7 +276,7 @@ theorem consts_mem {σ s : ZFSet.{u}} (hσ : σ ∈ M) (hs : s ∈ M) (i : ℕ) 
   unfold consts
   split
   · exact pair_mem K.U_mem (pair_mem K.tower.memB (pair_mem K.tower.memf (pair_mem
-      K.tower.family.mem (pair_mem hσ (pair_mem (TowerCoding.nat_mem 1)
+      K.tower.family.mem (pair_mem hσ (pair_mem (zfNat_mem 1)
         (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem)))))))
   · exact treeConsts_mem K.D hs i
 
@@ -291,7 +291,7 @@ theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num
     ClubOn N (Iterand.assign (K.consts σ s) c g p q) ↔ (K.clubPoset N hMN hc hg).Le p q := by
   have hI : aleph1In M ∈ N := hMN aleph1In_mem
   have hZ : triples M ∈ N := hMN (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem))
-  have h1 : zfNat.{u} 1 ∈ N := TowerCoding.nat_mem 1
+  have h1 : zfNat.{u} 1 ∈ N := zfNat_mem 1
   have hU := hMN K.U_mem
   have hB := hMN K.tower.memB
   have hf := hMN K.tower.memf

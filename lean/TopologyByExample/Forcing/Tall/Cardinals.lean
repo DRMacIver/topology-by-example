@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
@@ -109,8 +110,8 @@ theorem listing_of_card (I : FSFrame N) (hc : IsCardinalIn N I.L) (hw : ZFSet.om
   have hβN := trans hL hβ
   by_contra hn
   refine hc.2 _ ((isLimitOrdinal_of_isCardinalIn hL hc hw).2.2 _ hβ)
-    (hasInjectionIn_of_uniqueCode hL (insert_mem hβN hβN)
-      (R := fun δ α ↦ ZFSet.pair α (ZFSet.pair F δ) ∈ f) (by zfdef) ?_ ?_)
+    (hasInjectionIn_of_selector hL (insert_mem hβN hβN)
+      (P := fun δ α ↦ ZFSet.pair α (ZFSet.pair F δ) ∈ f) (by zfdef) ?_ ?_)
   · intro δ hδ
     obtain ⟨α, hα, h⟩ := hfs _ (ZFSet.pair_mem_prod.mpr ⟨hF, hδ⟩)
     refine ⟨α, ?_, h⟩

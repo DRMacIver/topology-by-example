@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.RandomTreeIteration.Runs

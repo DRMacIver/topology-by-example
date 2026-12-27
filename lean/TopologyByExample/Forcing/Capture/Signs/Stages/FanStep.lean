@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Fan.Trace
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanTransfer
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The fan step of the signed iteration
@@ -66,7 +67,7 @@ theorem inside : (p.labelling a.here hw he hin hi' hi).Inside θ N
     (stagePool c.S c.spec.w e i) Z := by
   have h := a.here
   have hm := a.model.toElemModel
-  have hold := FreshPool.anti (S := c.S) (w := c.spec.w) (e := e) (Plan.sub_succ i)
+  have hold := FreshPool.anti (S := c.S) (w := c.spec.w) (e := e) (subset_insert_self i)
   have hv : apply c.spec.w (apply e i) ∈ N :=
     hm.lookup a.number (hm.lookup a.stages a.current)
   refine ⟨h.base, h.sections, h.full.ccc, p.later h, a.forcing, a.space, a.algebra, a.stems, hv,

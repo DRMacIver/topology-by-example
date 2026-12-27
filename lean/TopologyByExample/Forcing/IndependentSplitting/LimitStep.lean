@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
@@ -90,8 +91,8 @@ theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : 
       η ∈ K) (by tvdef [hΦ]) fun γ hγ ↦ by
     obtain ⟨p, hp, h2⟩ := h γ hγ
     have hpd := hp.2
-    obtain ⟨K, hK, hKm⟩ := exists_fin (M := St hG hα') aleph1In_mem
-      (s := {η | η ∈ γ ∧ ∃ β ∈ dom p, ZFSet.pair β η ∈ i})
+    obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG hα') aleph1In_mem
+      (S := {η | η ∈ γ ∧ ∃ β ∈ dom p, ZFSet.pair β η ∈ i})
       (((dom_finite hα' hpd).image (apply i)).subset fun η ⟨_, β, hβ, h⟩ ↦
         ⟨β, hβ, apply_eq_of_mem hiF h⟩) fun η hη ↦ mem_aleph1_trans hη.1 (hSs.1 hγ)
     refine ⟨K, hK, fun η hη ↦ ((hKm η).mp hη).1, p, (mem_gs hG hα').mpr hp, h2,
@@ -99,7 +100,7 @@ theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : 
   obtain ⟨ξ, hξ, hζξ, hb⟩ := exists_bound_lim hα' hl hζ
     (A := {β | β ∈ α ∧ ∃ η ∈ K, ZFSet.pair β η ∈ i}) (by
       refine Set.Finite.of_finite_image (f := apply i)
-        ((finite_of_mem_fin aleph1In_mem hK).subset ?_) fun β ⟨hβ, _⟩ γ ⟨hγ, _⟩ he ↦ ?_
+        ((finite_of_mem_finSubsetsIn aleph1In_mem hK).subset ?_) fun β ⟨hβ, _⟩ γ ⟨hγ, _⟩ he ↦ ?_
       · rintro _ ⟨β, ⟨-, η, hη, h⟩, rfl⟩
         exact (apply_eq_of_mem hiF h).symm ▸ hη
       · have h2 {β : ZFSet.{u}} (hβ : β ∈ α) := pair_apply_mem hiF
@@ -161,16 +162,11 @@ theorem limit_stationaryCoveringIn (hα : α ∈ aleph2In M.carrier) (hl : IsLim
   exact ⟨F, h1.symm ▸ h2 ▸ fin_up (st_mono hG hα' hξ' hsub) aleph1In_mem hF,
     (works_iff ((h1.trans h2.symm).symm ▸ hi)).mp hw⟩
 
-theorem restrict_restrict (hs : ζ₀ ⊆ ζ) : restrict (restrict p ζ) ζ₀ = restrict p ζ₀ := by
-  ext z
-  simp only [mem_restrict]
-  exact ⟨fun ⟨⟨h, _⟩, h'⟩ ↦ ⟨h, h'⟩, fun ⟨h, β, hβ, ξ, he⟩ ↦ ⟨⟨h, β, hs hβ, ξ, he⟩, β, hβ, ξ, he⟩⟩
-
 include hG in
 theorem quot_anti (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B.Index ζ₀) (hs : ζ ⊆ α)
     (hs₀ : ζ₀ ⊆ ζ) (hp : p ∈ quot G hζ α) : p ∈ quot G hζ₀ α := by
   obtain ⟨hpd, hpG⟩ := (mem_quot hG hζ hα hs).mp hp
-  refine (mem_quot hG hζ₀ hα fun _ h ↦ hs (hs₀ h)).mpr ⟨hpd, restrict_restrict hs₀ ▸ ?_⟩
+  refine (mem_quot hG hζ₀ hα fun _ h ↦ hs (hs₀ h)).mpr ⟨hpd, restrict_restrict_of_subset hs₀ ▸ ?_⟩
   exact (restrict_mem_res hζ hζ₀ hs₀ (res_gen hG hζ)
     ⟨hpG, restrict_mem_domain hα hζ hs hpd⟩).1.1
 
@@ -201,10 +197,10 @@ theorem puts_mono (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B.Index ζ₀)
     obtain ⟨hsd, hsG⟩ := (mem_quot hG hζ₀ hζ hs₀).mp hsP
     obtain ⟨h1, h2, h3, h4⟩ := fsIter_compat_of_le_restrict (book := B.f) hα hζ hs hqd hsd hsq
     obtain ⟨r, hr, h5, h6⟩ := h _ ((mem_quot hG hζ₀ hα hs₁).mpr ⟨h1, by
-      rw [← restrict_restrict hs₀, h2]; exact hsG⟩) ((B.poset hα).le_trans h4 hqp)
+      rw [← restrict_restrict_of_subset hs₀, h2]; exact hsG⟩) ((B.poset hα).le_trans h4 hqp)
     obtain ⟨hrd, hrG⟩ := (mem_quot hG hζ₀ hα hs₁).mp hr
     refine ⟨restrict r ζ, (mem_quot hG hζ₀ hζ hs₀).mpr ⟨restrict_mem_domain hα hζ hs hrd,
-      (restrict_restrict hs₀).symm ▸ hrG⟩, ?_, r, hrd, fun z hz ↦ (mem_restrict.mp hz).1,
+      (restrict_restrict_of_subset hs₀).symm ▸ hrG⟩, ?_, r, hrd, fun z hz ↦ (mem_restrict.mp hz).1,
         fun β hβ ξ _ h ↦ mem_restrict.mpr ⟨h, β, hβ, ξ, rfl⟩, (B.poset hα).le_trans h5 h4, h6⟩
     have := fsIter_le_restrict (book := B.f) hα hζ hs h5
     rwa [h2] at this

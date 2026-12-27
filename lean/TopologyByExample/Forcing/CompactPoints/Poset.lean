@@ -163,15 +163,15 @@ def poset : ForcingPoset V where
   le_subset := fun z hz ↦ by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ pair_mem_sep.mpr ⟨hp, hp, .refl⟩
+  le_refl := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, .refl⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, hq, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, S.condLe_trans hr h₁ h₂⟩
-  le_one := fun p hp ↦ pair_mem_sep.mpr ⟨hp, S.one_mem, S.condLe_one hp⟩
+    obtain ⟨hp, hq, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, S.condLe_trans hr h₁ h₂⟩
+  le_one := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, S.one_mem, S.condLe_one hp⟩
 
 theorem le_iff : S.poset.Le q p ↔ q ∈ conds V R k I ∧ p ∈ conds V R k I ∧ CondLe k I q p :=
-  pair_mem_sep
+  pair_mem_pairSep
 
 end PointSetting
 

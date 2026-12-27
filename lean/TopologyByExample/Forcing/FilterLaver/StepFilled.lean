@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterLaver.Filled
 public import TopologyByExample.Forcing.FilterLaver.StepIterand
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
@@ -63,7 +64,7 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
         · exact ⟨∅, small_empty, .inr ⟨rfl, h⟩⟩
   have hbi := isFunction_of_isFunc hbf
   have hbe {α : ZFSet.{u}} (hα : α ∈ aleph2In M) : entry b α = apply b α :=
-    entry_eq hbi ((pair_mem_iff_apply hbf hα).mpr rfl)
+    entry_eq hbi ((pair_mem_iff_eq_apply hbf hα).mpr rfl)
   refine ⟨b, hb, fun β hβ ↦ ?_, fun F hF P hP ↦ ?_⟩
   · obtain ⟨z, hz⟩ : ∃ z, z ∈ entry b β := by
       by_contra h
@@ -88,13 +89,13 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
     rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem ZFSet.omega_zero) hl.1 with
       h | h | h
     exacts [h, (hl.2.1 h.symm).elim, (ZFSet.notMem_empty _ h).elim]
-  have hp : ZFSet.pair α (apply g α) ∈ g := (pair_mem_iff_apply hgf hα).mpr rfl
+  have hp : ZFSet.pair α (apply g α) ∈ g := (pair_mem_iff_eq_apply hgf hα).mpr rfl
   have hval : ZFSet.pair ∅ i ∈ apply g α := by
     rw [hgα]
     exact pair_mem_restrict.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_aleph2In.isTransitive _ hα h0α, ZFSet.mem_singleton.mpr rfl⟩, h0α⟩
   rcases hbs α hα with ⟨-, j, -, Γ, -, h1, h3, h4⟩ | ⟨-, h⟩
-  · obtain rfl := (pair_mem_iff_apply hgf hα).mp h1
+  · obtain rfl := (pair_mem_iff_eq_apply hgf hα).mp h1
     rw [hgα] at h3
     obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (pair_mem_restrict.mp h3).1).2
     exact (isFunction_of_isFunc hEf).2 _ _ _ h4 hiF

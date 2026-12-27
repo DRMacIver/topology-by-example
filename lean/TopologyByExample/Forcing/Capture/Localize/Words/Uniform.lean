@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A common bound for lists chosen on a ccc order
@@ -33,7 +35,6 @@ open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {R : Requirement.{u}} {Y A L D F n p q u w : ZFSet.{u}} {G W : Set ZFSet.{u}}
   {c : ℕ → ℕ}
@@ -60,11 +61,11 @@ theorem uniform_witness {Q : ForcingPoset M.carrier} {R : ZFSet.{u} → ZFSet.{u
     intro L hL
     obtain ⟨p, hp⟩ := mem_ran.mp hL
     exact (ZFSet.pair_mem_prod.mp (hff.1 hp)).2
-  obtain ⟨D, hd, hD⟩ := merge hy (ran_mem hf) (CaptureVertices.countable_range ha ha' hf hff)
+  obtain ⟨D, hd, hD⟩ := merge hy (ran_mem hf) (isCountableIn_ran ha ha' hf hff)
     hsub hγ hw.grows hw.one hl
   refine ⟨_, hd, fun G hG ↦ ?_⟩
   obtain ⟨p, hp, hpg⟩ := hA _ hG
-  have hL := mem_ran.mpr ⟨_, graph hff hp⟩
+  have hL := mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hp⟩
   exact ⟨_, (mem_slaloms hy).mp (hsub hL), hD _ hL, p, hpg, hf' _ hp⟩
 
 /-- Given a list along every generic, choose one slalom eventually

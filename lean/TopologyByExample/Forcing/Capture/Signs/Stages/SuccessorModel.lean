@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideLink
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
@@ -41,14 +42,14 @@ def last : Set ZFSet.{u} := (B.lastMap (I.prev_generic hy) hQ).dense.image y
 
 theorem last_generic : IsGeneric Q (B.last hy hQ) :=
   (B.lastMap (I.prev_generic hy) hQ).dense.image_generic
-    (I.quotient_generic I.prev (sub_succ j) hy)
+    (I.quotient_generic I.prev (subset_insert_self j) hy)
 
 /-- The extension by the successor stage is the iterated extension. -/
 theorem extension_eq : (M.extend _ hy).carrier =
     ((M.extend _ (I.prev_generic hy)).extend _ (B.last_generic hy hQ)).carrier :=
-  (I.quotient_extension I.prev (sub_succ j) hy).trans
+  (I.quotient_extension I.prev (subset_insert_self j) hy).trans
     ((B.lastMap (I.prev_generic hy) hQ).dense.extension
-      (I.quotient_generic I.prev (sub_succ j) hy))
+      (I.quotient_generic I.prev (subset_insert_self j) hy))
 
 include B in
 /-- A condition of the successor stage is in the generic filter if and only if both of
@@ -58,7 +59,7 @@ theorem mem_iff_parts {p : ZFSet.{u}} (hp : p ∈ I.poset.P) :
       ∀ e, ZFSet.pair j e ∈ p → val (C.project j y) (apply X e) ∈ B.last hy hQ := by
   let m := B.lastMap (I.prev_generic hy) hQ
   have hv := I.mem_iff.mp hp
-  have hi := m.dense.inverse_image (I.quotient_generic I.prev (sub_succ j) hy)
+  have hi := m.dense.inverse_image (I.quotient_generic I.prev (subset_insert_self j) hy)
   have h : p ∈ y ↔ restrict p j ∈ C.project j y ∧ m.read p ∈ B.last hy hQ := by
     constructor
     · intro h

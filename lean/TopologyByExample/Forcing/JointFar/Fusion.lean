@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
@@ -125,7 +126,8 @@ private theorem definable_marked (hK : K ∈ V) (h₁ : DefTerm V t₁) (h₂ : 
   unfold Marked Far
   exact .bex' (.const reals_mem) (.bex' (.const reals_mem) (.and
     (.mem' (.pair (.var 1) (.var 0)) h₃.shift.shift) (.and
-      (.bex' (.const h1) (definable2_almostSubset.app (defTerm_apply S.seq_mem (.var 0)) (.var 1)))
+      (.bex' (.const h1) (definable2_almostSubset.app (.apply (.const S.seq_mem) (.var 0))
+      (.var 1)))
       (.ball' (.const (inter_mem hK h1)) (.imp (definable_isPoint S.rels_mem hk S.seq_mem hK
         h₁.shift.shift.shift h₂.shift.shift.shift (.var 0))
           (.mem' (.pair (.var 0) (.var 2)) (.const hk)))))))
@@ -153,10 +155,10 @@ private theorem definable_step (hK : K ∈ V) (hh : h ∈ V) :
       (hle.app (defTerm_fst (.var 3)) (.var 1)) (.and
         (S.definable_kept hK (.var 1) (defTerm_fst (.var 4)) ho ht (defTerm_snd (.var 0)))
         (S.definable_kept hK (.var 1) (defTerm_fst (.var 4)) ho ht
-          (defTerm_snd (defTerm_apply hh (.var 0)))))))))
+          (defTerm_snd (.apply (.const hh) (.var 0)))))))))
     (.imp (.mem' (.var 0) (.const S.marks_mem)) (.and
       (S.definable_marked hK ho ht (defTerm_fst (.var 0)))
-      (S.definable_marked hK ho ht (defTerm_fst (defTerm_apply hh (.var 0))))))))
+      (S.definable_marked hK ho ht (defTerm_fst (.apply (.const hh) (.var 0))))))))
   · zfdef [hle, definable_fst]
     exact fun _ ↦ fst_mem
   · zfdef
@@ -299,7 +301,7 @@ private theorem exists_respected {s : ZFSet.{u}} (hp : p ∈ jconds V E Z k B) (
   rw [fst_pair] at h2 h5
   have T := (S.setting R hR).toFarRel
   have hi := inter_reals hb₁ hb₂
-  obtain ⟨γ, hγ, hγ1, hγ2⟩ := exists_max hγ₁ hγ₂
+  obtain ⟨γ, hγ, hγ1, hγ2⟩ := exists_aleph1In_upper hγ₁ hγ₂
   have hBγ := sub_omega (S.seq_reals hγ)
   refine ⟨γ, hγ, _, union_reals hW₁ hW₂, _, hi, ?_, fun ξ hξ hn ↦ ?_,
     ((S.seq_le hγ hγ1 hγ₁).trans h4 hBγ).inter ((S.seq_le hγ hγ2 hγ₂).trans h6 hBγ) hBγ⟩
@@ -323,9 +325,9 @@ private theorem exists_marksApart {s M δ : ZFSet.{u}} (hs : s ∈ V) (hM : M �
     exact .bex' (.const reals_mem) (.bex' (.const reals_mem) (.and (.mem' (.pair (.var 1) (.var 0))
       (defTerm_fst (.var 2))) (.and (.ball' (.const hs) (.imp (.not (.mem' (.var 0)
         (defTerm_fst (defTerm_snd (.var 3))))) (.mem' (.pair (.var 0) (.var 2))
-          (.const S.list_mem)))) (definable2_almostSubset.app (defTerm_apply S.seq_mem (.var 3))
+          (.const S.list_mem)))) (definable2_almostSubset.app (.apply (.const S.seq_mem) (.var 3))
             (.var 0)))))) h
-  obtain ⟨β, hβ, hδβ, hγβ⟩ := exists_max hδ hγ₀
+  obtain ⟨β, hβ, hδβ, hγβ⟩ := exists_aleph1In_upper hδ hγ₀
   refine ⟨β, hβ, hδβ, fun m hm ↦ ?_⟩
   obtain ⟨γ, hγ, W, hW, b, hb, h2, h3, h4⟩ := hγb m hm
   have hγ1 := isOrdinal_aleph1In.isTransitive _ hγ₀ hγ
@@ -457,7 +459,7 @@ theorem hasPairedMasters : HasPairedMasters V S.poset := by
     (marks V E Z)
   have hMd : Definable1 V fun m ↦ ∃ x ∈ ran F, ∃ m' ∈ mar (fst x), m = m' ∨ m = apply h m' :=
     .bex' (.const hFr) (.bex' (defTerm_mar (defTerm_fst (.var 0))) (.or (by zfdef)
-      ((definable_apply H.map_mem).app (.var 2) (.var 0))))
+      (.eq' (.var 2) (.apply (.const H.map_mem) (.var 0)))))
   have hMV : M ∈ V := sep_mem_of_definable hMd S.marks_mem
   have hM {m} : m ∈ M ↔ m ∈ marks V E Z ∧ ∃ n, ∃ m' ∈ mar (P n), m = m' ∨ m = apply h m' := by
     rw [ZFSet.mem_sep]

@@ -24,8 +24,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
 
-open CaptureVertices (def_app app_mem graph)
-
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {α k l n S p x y z f L A u : ZFSet.{u}}
 
@@ -38,7 +36,7 @@ def Numbers (S α f : ZFSet.{u}) : Prop :=
 /-- Suitable numbering tables are definable. -/
 theorem numbers_def (hs : S ∈ V) : Definable2 V (Numbers S) := by
   unfold Numbers
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Countably many copies of a nonempty countable set admit a numbering. -/
 theorem copies (ha : A ∈ V) (h : IsCountableIn V A) (hx : x ∈ A) :

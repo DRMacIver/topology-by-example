@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCrossTests
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.NoNewReals.Eval
 
 /-!
@@ -144,7 +145,7 @@ theorem Elementary.ElemModel.pool_mem {V : Set ZFSet.{u}} [TransitiveModel V]
     ZFSet.mem_pair.mpr (.inr rfl)
   exact ⟨o, ho, g, hg, {tag w e o g, v}, hv ▸ hp, v, ZFSet.mem_pair.mpr (.inr rfl), _,
     ZFSet.mem_pair.mpr (.inl rfl), _, hp, _, ZFSet.mem_pair.mpr (.inl rfl), _, hβ,
-    CaptureVertices.graph hef (hsub ho), CaptureVertices.graph hwf hβ, rfl, hv⟩
+    pair_apply_mem_of_isFunc hef (hsub ho), pair_apply_mem_of_isFunc hwf hβ, rfl, hv⟩
 
 namespace PositiveCone
 

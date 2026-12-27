@@ -54,7 +54,7 @@ theorem bound_iff {k : ℕ} (hb : Small (aleph1In V) b) :
 theorem restrict_early (hr : Ranked V B r) : Internal V (early B r) := by
   have h := hr.graph
   have hm (ξ) (hξ : ξ ∈ V) : early B r ξ ∈ V :=
-    sep_mem_of_definable (by zfdef [def_app, app_mem]) hr.mem
+    sep_mem_of_definable (by zfdef) hr.mem
   have hd : Definable2 V fun y ξ ↦ ∀ z ∈ V, z ∈ y ↔ z ∈ early B r ξ := by
     zfdef [hr.growth.test]
   refine ⟨hm, hd.of_iff fun ρ hρ ↦ ?_⟩

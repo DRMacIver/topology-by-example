@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Souslin.Levels
@@ -47,16 +50,6 @@ def Above (t s : ZFSet.{u}) : Prop := ∀ d ∈ t, ∃ c ∈ s, NodeLe c d
 
 /-- No node of `s` extends a node of `a`. -/
 def Free (s a : ZFSet.{u}) : Prop := ∀ c ∈ s, ∀ e ∈ a, ¬ NodeLe e c
-
-/-- Membership of a pair in a separated product. -/
-theorem pair_mem_sep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩
-  · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩
 
 section Basic
 
@@ -137,9 +130,6 @@ abbrev fins : ZFSet.{u} := finSubsetsIn V (nodes V)
 variable {V}
 variable {T S x y c d e s t r a α β γ δ X θ K : ZFSet.{u}}
 
-/-- Natural numbers are in the model. -/
-theorem zfNat_mem (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
-
 /-- The set of binary relations on `ω₁ × 2` is in the model. -/
 theorem binPairs_mem : binPairs V ∈ V := powersetIn_mem (prod_mem aleph1In_mem (zfNat_mem 2))
 
@@ -168,7 +158,7 @@ theorem trees_mem : trees V ∈ V :=
 
 /-- A pair is a node if its second component is in its first, a Souslin tree. -/
 theorem pair_mem_nodes : ZFSet.pair T x ∈ nodes V ↔ T ∈ trees V ∧ x ∈ T := by
-  rw [nodes, pair_mem_sep]
+  rw [nodes, pair_mem_pairSep]
   refine ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
   exact ((mem_powersetIn binPairs_mem).mp (ZFSet.mem_sep.mp h.1).1).2 h.2
 
@@ -199,19 +189,11 @@ theorem tree_isFunction (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) : IsFunc
   obtain ⟨α, -, hf⟩ := hT.1 x hx
   exact isFunction_of_isFunc hf
 
-/-- Two subsets of a function are comparable when their domains are. -/
-theorem subset_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x ⊆ dom y) :
-    x ⊆ y := by
-  intro p hp
-  obtain ⟨a, b, rfl⟩ := hf.1 p (hx hp)
-  obtain ⟨b', hb'⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨b, hp⟩))
-  exact hf.2 _ _ _ (hx hp) (hy hb') ▸ hb'
-
 /-- Two restrictions of a function with the same domain are equal. -/
 theorem eq_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x = dom y) :
     x = y :=
-  ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom hf hx hy (fun _ h ↦ hd ▸ h) h,
-    fun h ↦ subset_of_dom hf hy hx (fun _ h ↦ hd ▸ h) h⟩
+  ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom_subset hf hx hy (fun _ h ↦ hd ▸ h) h,
+    fun h ↦ subset_of_dom_subset hf hy hx (fun _ h ↦ hd ▸ h) h⟩
 
 /-- Every node has a predecessor at every lower height. -/
 theorem exists_restrict (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) (hγ : γ ∈ aleph1In V)
@@ -365,6 +347,7 @@ theorem nodeLe_of_level (hX : Funs X) (hd : d ∈ X) (he : NodeLe e d) (hc : Nod
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   obtain ⟨T₂, z, rfl, _, _, h, rfl, h₂⟩ := hc
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-  exact nodeLe_pair.mpr ⟨rfl, subset_of_dom hx h₁ h₂ ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)⟩
+  exact nodeLe_pair.mpr ⟨rfl,
+    subset_of_dom_subset hx h₁ h₂ ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)⟩
 
 end TopologyByExample.Forcing.TreePoset

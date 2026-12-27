@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
@@ -44,11 +45,6 @@ open TransitiveModel PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N A c : ZFSet.{u}}
 
-private theorem mem_of_pair {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h1 : ({a, b} : ZFSet.{u}) ∈ V := TransitiveModel.trans h (ZFSet.mem_pair.mpr (.inr rfl))
-  exact ⟨TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inl rfl)),
-    TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
 /-- The countable subsets of `A` closed under a suitable relation are traces of submodels. -/
 private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
     ∃ g ∈ V, g ⊆ ZFSet.prod (finSeqs A) A ∧
@@ -79,14 +75,14 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
       rw [ZFSet.mem_union, ZFSet.mem_singleton, mem_ran]
       constructor
       · intro hz
-        have hzV : z ∈ V := hz.elim (fun ⟨i, hi⟩ ↦ (mem_of_pair (trans (hρ 0) hi)).2)
+        have hzV : z ∈ V := hz.elim (fun ⟨i, hi⟩ ↦ (of_pair_mem (trans (hρ 0) hi)).2)
           fun h ↦ h ▸ hc
         exact (h z hzV).mpr (hz.imp_left fun ⟨i, hi⟩ ↦
-          ⟨i, (mem_of_pair (trans (hρ 0) hi)).1, hi⟩)
+          ⟨i, (of_pair_mem (trans (hρ 0) hi)).1, hi⟩)
       · intro hz
         exact ((h z (trans hU hz)).mp hz).imp_left fun ⟨i, _, hi⟩ ↦ ⟨i, hi⟩
     · rw [ZFSet.mem_union, ZFSet.mem_singleton, mem_ran]
-      exact or_congr_left ⟨fun ⟨i, hi⟩ ↦ ⟨i, (mem_of_pair (trans (hρ 0) hi)).1, hi⟩,
+      exact or_congr_left ⟨fun ⟨i, hi⟩ ↦ ⟨i, (of_pair_mem (trans (hρ 0) hi)).1, hi⟩,
         fun ⟨i, _, hi⟩ ↦ ⟨i, hi⟩⟩
   let g := ZFSet.pairSep (fun s y ↦ y ∈ skolemHull H R (ran s ∪ {c})) (finSeqs A) A
   have hg {s y : ZFSet.{u}} : ZFSet.pair s y ∈ g ↔ s ∈ finSeqs A ∧ y ∈ A ∧

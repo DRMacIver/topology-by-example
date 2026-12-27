@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Main
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -108,7 +109,7 @@ theorem mem_stages (hK : K ∈ V) : ZFSet.pair (ZFSet.pair a F) B ∈ stages P K
     (ZFSet.pair a F ∈ P.P ∧ ZFSet.pair a F ∈ K) ∧
       (B ⊆ ZFSet.prod K (binPairs V) ∧ Set.Finite {x | x ∈ B}) ∧
       (∀ d ∈ B, IsBranch V δ d) ∧ Free B a := by
-  rw [stages, pair_mem_sep, ZFSet.mem_inter, mem_finSubsetsIn_iff (prod_mem hK binPairs_mem)]
+  rw [stages, pair_mem_pairSep, ZFSet.mem_inter, mem_finSubsetsIn_iff (prod_mem hK binPairs_mem)]
   refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
     ⟨?_, fun h ↦ ⟨a, F, rfl, h⟩⟩
   rintro ⟨_, _, he, h⟩
@@ -237,7 +238,7 @@ theorem Fusable.exists_lift_step (hfu : Fusable P) (H : IsoPair V θ K₁ K₂ h
     have hn := pair_mem_nodes.mp (hsn hc)
     exact ⟨T, (pair_mem_nodes.mp hT).1, x, hn.2, (hK.unpair hTK).1, hn.1, rfl⟩
   have hbin (T x) (hT : T ∈ trees V) (hx : x ∈ T) : x ∈ binPairs V :=
-    (pair_mem_sep.mp (pair_mem_nodes.mpr ⟨hT, hx⟩)).2.1
+    (pair_mem_pairSep.mp (pair_mem_nodes.mpr ⟨hT, hx⟩)).2.1
   let N := ZFSet.sep (fun d ↦ ∃ c ∈ s, Lift h d c) (ZFSet.prod K₁ (binPairs V))
   have hNm {d} (hd : d ∈ N) : ∃ T ∈ trees V, ∃ x ∈ apply h T, T ∈ K₁ ∧ apply h T ∈ trees V ∧
       d = ZFSet.pair T x ∧ ZFSet.pair (apply h T) x ∈ s := by

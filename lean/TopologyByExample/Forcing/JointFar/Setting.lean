@@ -148,7 +148,7 @@ theorem definable_isPromise (hk : k ∈ V) (hB : B ∈ V) :
   refine .and (.ball' (.const h1) (.ball' (.const h2) (.imp ?_ (.bex' (.const h1) (.and ?_
     (definable_inside hk (.var 3) (.var 0) (.var 1))))))) ?_
   · exact .mem' (.pair (.var 1) (.var 0)) (.var 3)
-  · exact .mem' (.pair (.var 0) (defTerm_apply hB (.var 2))) (.const hk)
+  · exact .mem' (.pair (.var 0) (.apply (.const hB) (.var 2))) (.const hk)
   · zfdef
 
 end TopologyByExample.Forcing.FarRelationRows.Joint

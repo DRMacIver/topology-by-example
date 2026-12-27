@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Formula
 public import TopologyByExample.Forcing.FilledTowers.Normal
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TowerAutomorphisms.Meaning
 
 /-!
@@ -48,7 +49,7 @@ theorem prF_iff (h : Holds T D K G Q) (hζ : ζ ∈ T) (hν : ν ∈ T) :
     fun h ↦ ⟨_, pair_mem hζ hν, rfl, (ZFSet.mem_sep.mp h).2⟩⟩
 
 theorem mem_of_pr (h : Holds T D K G Q) (hx : ZFSet.pair ζ ν ∈ D.pr β a) : ζ ∈ T ∧ ν ∈ T :=
-  parts_mem trans (trans (sUnion_mem h.X_mem) (ZFSet.mem_sep.mp hx).1)
+  IsTransitiveClass.of_pair_mem trans (trans (sUnion_mem h.X_mem) (ZFSet.mem_sep.mp hx).1)
 
 theorem towF_iff (h : Holds T D K G Q) :
     TowF T G Q D.S ζ (zfNat i) (zfNat j) ↔ tow D K ζ i j := by
@@ -61,7 +62,7 @@ theorem towF_iff (h : Holds T D K G Q) :
   · rintro ⟨p, hp, hn, hd, hs⟩
     have hpa := pair_apply_mem (h.func p hp) hd
     exact ⟨p, (h.filter p).mpr hp, (h.normal p hp).mpr hn, _,
-      (parts_mem trans (trans (h.sub hp) hpa)).2, hpa, stF_iff.mpr hs⟩
+      (IsTransitiveClass.of_pair_mem trans (trans (h.sub hp) hpa)).2, hpa, stF_iff.mpr hs⟩
 
 omit [TransitiveModel T] in
 theorem evF_iff (h : Holds T D K G Q) : (∃ t ∈ G, ZFSet.pair (zfNat i) t ∈ ν) ↔ i ∈ ev K ν :=
@@ -95,7 +96,7 @@ theorem keepsF_iff (h : Holds T D K G Q) (hL : L ∈ T) :
     (CutF (TowF T G Q D.S β) (zfNat k) ∧ ∀ ζ ∈ T, ∀ ν ∈ T, ZFSet.pair ζ ν ∈ L →
       FollowsF T G Q D.S ZFSet.omega (TowF T G Q D.S β) (zfNat k) ζ ν) ↔ Keeps D K β L k := by
   refine and_congr (cutF_iff fun _ _ ↦ towF_iff h) ⟨fun h' ζ ν hx ↦ ?_, fun h' ζ _ ν _ hx ↦ ?_⟩
-  · have := parts_mem trans (trans hL hx)
+  · have := IsTransitiveClass.of_pair_mem trans (trans hL hx)
     exact (followsF_iff h fun _ _ ↦ towF_iff h).mp (h' ζ this.1 ν this.2 hx)
   · exact (followsF_iff h fun _ _ ↦ towF_iff h).mpr (h' ζ ν hx)
 

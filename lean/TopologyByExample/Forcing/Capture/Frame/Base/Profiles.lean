@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Arity
 public import TopologyByExample.Forcing.Capture.Frame.Base.Sparsify
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -60,7 +61,7 @@ private theorem profile_finite (he : Matrix S B b e D) (hd : Sparse S D e)
   let A j := {x | x ∈ ZFSet.omega ∧ entry e u l j x}
   let T j := (fun x ↦ ZFSet.pair u (ZFSet.pair j x)) '' A j
   have ht : (⋃ j ∈ {j | j ∈ zfNat k}, T j).Finite := by
-    refine (nat_finite (zfNat_mem_omega k)).biUnion fun j hj ↦ Set.Finite.image _ ?_
+    refine (finite_of_mem_omega (zfNat_mem_omega k)).biUnion fun j hj ↦ Set.Finite.image _ ?_
     have hj' := isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hj
     exact Set.Subsingleton.finite fun x hx y hy ↦
       he.unique u hu l hl _ hj' _ hx.1 _ hy.1 hx.2 hy.2

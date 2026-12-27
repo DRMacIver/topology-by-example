@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.ReflectionFormulas
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.Unpredictable.Relation
@@ -247,7 +248,7 @@ theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.car
       intro i a ha haω
       fin_cases i
       · have h1 := (mem_powersetIn omega_mem).mp (apply_mem_codomain hF (hap ha haω))
-        exact ⟨_, h1.1, h1.2, (OCAZFC.pair_mem_iff_apply hF (hap ha haω)).mpr rfl⟩
+        exact ⟨_, h1.1, h1.2, (pair_mem_iff_eq_apply hF (hap ha haω)).mpr rfl⟩
       · obtain ⟨b, hb, c, hc, h1, h2⟩ := hL.2.2.2 a (hap ha haω)
         have h3 := (mem_powersetIn omega_mem).mp hb
         exact ⟨b, h3.1, h3.2, c, ((mem_powersetIn omega_mem).mp hc).1, h1, h2⟩

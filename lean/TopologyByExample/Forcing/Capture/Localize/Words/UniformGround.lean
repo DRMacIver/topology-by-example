@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureWords
 open TransitiveModel CaptureTraces CaptureEvents CaptureLists CapturePatterns
 open CaptureIteration CaptureIteration.Plan PartitionForcing
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem)
 open Filter (atTop)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -52,7 +51,7 @@ theorem Captures.of_eventually (hg : IsGeneric J.poset G)
     have hh := ha.mem
     have hy := ha.values
     unfold R
-    zfdef [def_at, def_app, app_mem]
+    zfdef [def_at]
   obtain ⟨p, hp, hp'⟩ := eventually_below hg hr fun q hq n hn hkn y _ hy hat ↦ by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact hk _ (zfNat_subset_iff.mp hkn) _ hy ⟨_, hq, hat⟩

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Nice
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Names for conditions at a fixed stem
@@ -43,7 +44,7 @@ theorem name_intersection (ha : Name P a) (hb : Name P b) :
   obtain ⟨c, hc, hv⟩ := intersectionTest.maximum ha hb hb fun G hG ↦
     ⟨_, inter_mem (ha.value hG) (hb.value hG), fun _ _ ↦ ZFSet.mem_inter⟩
   refine ⟨c, hc, fun G hG ↦ ?_⟩
-  rw [internal_ext (hc.value hG) (inter_mem (ha.value hG) (hb.value hG))]
+  rw [eq_iff_forall_mem (hc.value hG) (inter_mem (ha.value hG) (hb.value hG))]
   exact fun x hx ↦ (hv G hG x hx).trans ZFSet.mem_inter.symm
 
 namespace FanName

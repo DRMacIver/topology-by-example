@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoveredNodes.Delta
@@ -144,7 +145,7 @@ private theorem exists_numbers (hρ : ρ ∈ N) (hρs : ρ ⊆ ZFSet.prod (aleph
       have hkN := trans hK hk
       have hs : ZFSet.sep (fun x ↦ ZFSet.pair k x ∈ ρ) (aleph1In N) ∈ N :=
         sep_mem_of_definable (by zfdef) hO
-      obtain ⟨f, hf, hff, hfi⟩ := CccPrecaliber.isCountableIn_of_finite hs
+      obtain ⟨f, hf, hff, hfi⟩ := isCountableIn_of_finite hs
         ((hfin k hk).subset fun x hx ↦ (ZFSet.mem_sep.mp hx).2)
       have hfm {x n} (h : ZFSet.pair x n ∈ f) :=
         ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (hff.1 h)).1
@@ -337,7 +338,7 @@ private theorem IsBlocks.exists_few_pair (h : IsBlocks N I g m) (hR : IsTreeOrde
     obtain ⟨ξ₀, hξ₀, hγξ₀⟩ := hJu γ hγ
     have hN := trans hJ hξ₀
     refine ⟨{ξ₀}, singleton_mem hN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ h.sub (hJI hξ₀),
-      CccPrecaliber.isCountableIn_of_finite (singleton_mem hN) ((Set.finite_singleton ξ₀).subset
+      isCountableIn_of_finite (singleton_mem hN) ((Set.finite_singleton ξ₀).subset
         fun x hx ↦ ZFSet.mem_singleton.mp hx), fun ξ hξ hγξ ↦ ⟨ξ₀, ZFSet.mem_singleton.mpr rfl,
           fun η hη hηγ ↦ iff_of_false (hJs η hη ξ hξ (hle (hJI hξ) hγ hγξ hηγ)) (hJs η hη ξ₀ hξ₀
             ((ho.mem (h.sub (hJI hξ₀))).isTransitive.mem_trans hηγ hγξ₀))⟩⟩

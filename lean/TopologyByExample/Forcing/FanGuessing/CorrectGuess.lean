@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.FanGuessing.GuessTable
 public import TopologyByExample.Forcing.FanGuessing.Late
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.FanGuessing.SlowWidth
 
 /-!

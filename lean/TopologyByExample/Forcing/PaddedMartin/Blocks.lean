@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -110,7 +111,7 @@ theorem exists_blocks : Nonempty (Blocks N) := by
   obtain ⟨L, hL, hmin⟩ := ZFSet.regularity _ hne
   obtain ⟨hL, hd⟩ := ZFSet.mem_sep.mp hL
   have hsub := ho.isTransitive L hL
-  have hf' := PPointConstruction.restrict_function hff hsub
+  have hf' := isFunc_restrict_of_subset hff hsub
   refine ⟨L, restrict f L, trans hκ hL, ho.mem hL,
     hasInjectionIn_of_mem_cardSuccIn hb hL, restrict_mem hf (trans hκ hL), hf',
     fun i hi j hj ↦ ?_, fun α hα β hβ i j k l hx hy hik ↦ ?_⟩

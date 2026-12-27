@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Resolved
 public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Words parametrized by finite tuples
@@ -67,7 +69,7 @@ theorem Words.pull (h : Words V X m Y H F) (hx : X ∈ V) (hm : m ∈ V) (hn : n
     (hy : Y ∈ V) (hσ : σ ∈ patterns m n D) (hf : f ∈ V) (he : Acts V X m n σ f) :
     ∃ G, Words V X n Y H G ∧ ∀ t ∈ tuples V X n, apply G t = apply F (apply f t) := by
   have hF := h.mem
-  have hd : Definable2 V fun t u ↦ u = apply F (apply f t) := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun t u ↦ u = apply F (apply f t) := by zfdef
   obtain ⟨G, hg, hgf, h'⟩ := exists_selector_of_definable (tuples_mem _ hx _ hn)
     (funsIn_mem omega_mem hy) hd fun _ ht ↦
       ⟨_, apply_mem_codomain h.func (apply_mem_codomain he.1 ht), rfl⟩
@@ -83,14 +85,14 @@ def fibre (P F j y : ZFSet.{u}) : ZFSet.{u} :=
 /-- Fibres are internal. -/
 theorem fibre_mem (hp : P ∈ V) (hf : F ∈ V) : ∀ j ∈ V, ∀ y ∈ V, fibre P F j y ∈ V := by
   intro j hj y hy
-  exact sep_mem_of_definable (by zfdef [def_app, app_mem]) hp
+  exact sep_mem_of_definable (by zfdef) hp
 
 /-- Forming a fibre is first-order. -/
 theorem def_fibre (hp : P ∈ V) (hf : F ∈ V) :
     Definable3 V fun A j y ↦ A = fibre P F j y := by
-  refine definable_op₂ _ (fibre_mem hp hf) ?_
+  refine definable3_operation _ (fibre_mem hp hf) ?_
   have h : Definable3 V fun t j y ↦ t ∈ P ∧ apply (apply F t) j = y := by
-    zfdef [def_app, app_mem]
+    zfdef
   exact h.of_iff fun _ _ ↦ by simp only [fibre, ZFSet.mem_sep]
 
 /-- At each coordinate the relation `H` allows only countably many letters. -/
@@ -134,7 +136,8 @@ theorem Words.decide (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega) (hy : Y 
       fun _ hq hle ↦ hno _ hq hle y (hAY hye)
   obtain ⟨t, ht, ho⟩ := late_rectangle c hm hp hβ
   have hf := h.value hy ht.1
-  obtain ⟨ξ, hξ, ha⟩ := hb _ (hAH _ (apply_mem_codomain hf hj) (h.allowed _ ht.1 (graph hf hj)))
+  obtain ⟨ξ, hξ, ha⟩ :=
+    hb _ (hAH _ (apply_mem_codomain hf hj) (h.allowed _ ht.1 (pair_apply_mem_of_isFunc hf hj)))
   exact (mem_neg.mp (ha.later (sub_stage hβ hξ) _ ht ho)).2 (ZFSet.mem_sep.mpr ⟨ht.1, rfl⟩)
 
 end TopologyByExample.Forcing.CaptureTraces

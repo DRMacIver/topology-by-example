@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Homogeneous
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Meagre
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -110,7 +112,7 @@ private theorem exists_block_assignment (hp : IsFat D V p) {b : ℕ → ℕ} {β
     rintro _ ⟨t, ht, hl, d, hd, -, rfl⟩
     exact Set.mem_iUnion₂.mpr ⟨t, Set.mem_iUnion₂.mpr ⟨lh t, hl, hpt.sub ht, rfl⟩, d, hd, rfl⟩
   obtain ⟨E, hEV, hE⟩ := PartitionForcing.finite_mem hfin fun z ⟨t, ht, _, d, _, _, hz⟩ ↦
-    hz ▸ pair_mem (trans hpV ht) (nat_mem d)
+    hz ▸ pair_mem (trans hpV ht) (zfNat_mem d)
   have hEi {t : ZFSet.{u}} (ht : t ∈ p) (h1 : β ≤ lh t) (h2 : lh t < β') {d : ℕ} :
       ZFSet.pair t (zfNat d) ∈ E ↔ d ∈ nums (O t) := by
     refine (hE _).trans ⟨?_, fun hx ↦ ?_⟩
@@ -153,7 +155,7 @@ theorem IsFat.exists_pass (hp : IsFat D V p) (hMV : M ⊆ V) (hXV : X ∈ V) (hU
   have hpV := hp.mem
   have hβV := hMV D.β_mem
   have hpt := hp.tree
-  have hsV : zfNat.{u} (s 0) ∈ V := nat_mem _
+  have hsV : zfNat.{u} (s 0) ∈ V := zfNat_mem _
   let 𝓔 := powersetIn V (ZFSet.prod p ZFSet.omega)
   have h𝓔V : 𝓔 ∈ V := powersetIn_mem (prod_mem hpV hω)
   let P (n E : ZFSet.{u}) : Prop :=

@@ -111,7 +111,7 @@ theorem descends_limit (K : C.Iter f δ) (h₀ : ∅ ∈ δ) (hl : ∀ i ∈ δ,
       hh _ htx hdis hav (h.read ht he.toCode htx (hH.subset hv) hr)⟩)
   have hgv := hg.mem
   have hd' : Definable2 M.carrier fun j x ↦ Realizes K E (apply g j) x := by
-    zfdef [def_realizes K, def_app, app_mem]
+    zfdef [def_realizes K]
   obtain ⟨D, hd, hdx, hc, hh⟩ := thin_union hx hmv hg.cuts hg.count hd' hg.good
   refine hpos ⟨_, hd, hdx, hc, fun _ ht hdis hav h ↦ hh _ ht hdis hav ?_⟩
   obtain ⟨p, hp, -, hf⟩ := h

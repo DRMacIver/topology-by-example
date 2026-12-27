@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideProjection
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A variable in the last forcing
@@ -72,7 +73,7 @@ theorem read_slice (hs : C.Pattern j s) (ht : T ∈ M.carrier) (he : Graph I.aug
   let D := (B.lastMap hg hQ).dense
   have hp := D.pull_code (hv ht) (hv (I.slice_code hy ht he.1).mem)
   obtain ⟨b, hb⟩ := (graph_iff ht).mp (I.graph_slice ht he hy hd)
-  have hG (x : Q.Generics) := I.from_quotient I.prev (sub_succ _) hg
+  have hG (x : Q.Generics) := I.from_quotient I.prev (subset_insert_self _) hg
     (D.inverse_generic x.property)
   have hr (x : Q.Generics) (t) :
       Happens (B.localGraph hg hQ T E y) x.val t ↔ b.eval ⟨_, hG x⟩ = t := by
@@ -83,7 +84,8 @@ theorem read_slice (hs : C.Pattern j s) (ht : T ∈ M.carrier) (he : Graph I.aug
   obtain ⟨a, ha⟩ := of_unique (hv ht) hp (fun x ↦
     ⟨_, (hr x _).mpr rfl, fun t hh ↦ ((hr x t).mp hh).symm⟩)
   refine ⟨a, ha, fun x t ↦ ?_⟩
-  have heq := I.happens_slice (hs.tail I.prev.mem I.mem (sub_succ _)) (hG x) ht he hy hys hd
+  have heq := I.happens_slice (hs.tail I.prev.mem I.mem (subset_insert_self _)) (hG x) ht he hy hys
+    hd
     (t := t)
   exact heq.symm.trans ((hb.iff ⟨_, hG x⟩ t).trans ((hr x t).symm.trans (ha.iff x t)))
 
@@ -105,7 +107,7 @@ theorem Reads.point_equal (ha : Answers I.prev I) (hc : C.Sound f (insert j j))
     {a b : I.augmented.ElementName T} {c d : Q.ElementName T}
     (ha' : a.Realizes E) (hb : b.Realizes F)
     (he : B.Reads hg hQ (System.total hh) E c) (hf : B.Reads hg hQ (System.total hh) F d) :
-    hx.point (ha.pureHom (sub_succ _) (a.name.equal b.name)) ↔
+    hx.point (ha.pureHom (subset_insert_self _) (a.name.equal b.name)) ↔
       ∃ p ∈ apply (W.eval hg) k, ∀ x : Q.Generics, p ∈ x.val → c.eval x = d.eval x := by
   obtain ⟨D, hd, hr⟩ := ha'.code.common_column hb.code ht
   have hv : a.name.equal b.name = hd.value (empty_mem _) := by

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.SilverModels.Poset
@@ -126,17 +127,13 @@ private theorem pair_mem_bump {F j i b : ZFSet.{u}} :
     exact ⟨h₁, h₂, h⟩
   · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, h₁, _, h₂, rfl, h⟩
 
-private theorem one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦ by
-  have := zfNat_injective.{u} (show zfNat.{u} 1 = zfNat 0 from h)
-  omega
-
 private theorem isFunc_bump (F j : ZFSet.{u}) : ZFSet.IsFunc F (zfNat.{u} 2) (bump F j) := by
   refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨i, hi, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩
   · by_cases h : i = j
     · refine ⟨zfNat 1, pair_mem_bump.mpr ⟨hi, mem_zfNat_two.mpr (.inr rfl),
-        iff_of_false one_ne_empty (not_not_intro h)⟩, fun b hb ↦ ?_⟩
+        iff_of_false zfNat_one_ne_empty (not_not_intro h)⟩, fun b hb ↦ ?_⟩
       obtain ⟨-, hb, h'⟩ := pair_mem_bump.mp hb
       exact (mem_zfNat_two.mp hb).resolve_left fun h0 ↦ h'.mp h0 h
     · refine ⟨∅, pair_mem_bump.mpr ⟨hi, mem_zfNat_two.mpr (.inl rfl), iff_of_true rfl h⟩,
@@ -179,7 +176,7 @@ private theorem exists_decides {V : Set ZFSet.{u}} [TransitiveModel V] {A f : ZF
       exact ⟨b, (pair_mem_bump.mp hb).2.1, ZFSet.mem_union.mpr (.inr hb)⟩
   have hone {j i} : ZFSet.pair i (zfNat 1) ∈ g j ↔ ZFSet.pair i (zfNat 1) ∈ f ∨ i ∈ F ∧ i = j := by
     refine ZFSet.mem_union.trans (or_congr_right (pair_mem_bump.trans (and_congr_right fun _ ↦ ?_)))
-    rw [and_iff_right h12, iff_false_left one_ne_empty, not_not]
+    rw [and_iff_right h12, iff_false_left zfNat_one_ne_empty, not_not]
   have hkV : zfNat.{u} k ∈ V := trans hω hk
   obtain ⟨c, hc, hcω, htc⟩ := exists_track (hg hω).1
   obtain ⟨d, hd, hdω, htd⟩ := exists_track (hg hkV).1

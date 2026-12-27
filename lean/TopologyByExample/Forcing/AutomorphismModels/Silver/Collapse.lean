@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 import TopologyByExample.Crosswalk.AssertDecl
@@ -58,7 +59,7 @@ private theorem exists_bound_of_mem (hA : A ∈ M) (hδ : δ ∈ aleph2In M) (hc
   · exact ⟨q, hq, fun _ h ↦ h, fun η hη ↦ (h0 ⟨η, hη⟩).elim⟩
   obtain ⟨η₀, hη₀⟩ := h0
   have hsub {η : ZFSet.{u}} (hη : η ∈ δ) : apply c η ⊆ ZFSet.sUnion (ran c) := fun x hx ↦
-    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply hcf hη⟩, hx⟩
+    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply_mem_of_isFunc hcf hη⟩, hx⟩
   have hinv {x : ZFSet.{u}} (hx : x ∈ ZFSet.sUnion (ran c)) : ∃ η ∈ δ, x ∈ apply c η := by
     obtain ⟨u, hu, hx⟩ := ZFSet.mem_sUnion.mp hx
     obtain ⟨η, hη⟩ := mem_ran.mp hu
@@ -108,7 +109,7 @@ private theorem exists_chain (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Pro
     refine ⟨fun η hη ↦ (hs η hη).1, fun η hη ζ hζ ↦ ?_⟩
     have hζδ := hδ.isTransitive _ hη hζ
     exact (hs η hη).2.1 ζ hζ _ (apply_mem_codomain hcf hζδ)
-      (pair_mem_restrict.mpr ⟨pair_apply hcf hζδ, hζ⟩)
+      (pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hcf hζδ, hζ⟩)
   obtain ⟨c, hc, hs⟩ := exists_ord_seq_of_step h2 ho hP hq hStep fun ξ hξ c hc hcf hs ↦ by
     obtain ⟨hqc, hcm⟩ := hprev hcf hs (ho.mem hξ)
     obtain ⟨p, hp, hqp, hcp⟩ := exists_bound_of_mem hA hξ hc hcf hq hqc hcm
@@ -122,7 +123,7 @@ private theorem exists_chain (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Pro
     exact ⟨η, (ZFSet.pair_mem_prod.mp (hcf.1 hη)).1,
       (apply_eq_of_mem (isFunction_of_isFunc hcf) hη).symm⟩
   refine ⟨ran c, ran_mem hc, fun p hp ↦ ?_, fun p hp ↦ ?_, fun p hp r hr ↦ ?_, fun ξ hξ ↦
-    ⟨_, mem_ran.mpr ⟨ξ, pair_apply hcf hξ⟩, (hs ξ hξ).2.2⟩⟩
+    ⟨_, mem_ran.mpr ⟨ξ, pair_apply_mem_of_isFunc hcf hξ⟩, (hs ξ hξ).2.2⟩⟩
   · obtain ⟨η, hη, rfl⟩ := hran hp
     exact apply_mem_codomain hcf hη
   · obtain ⟨η, hη, rfl⟩ := hran hp
@@ -239,9 +240,9 @@ theorem automorphismsInducedIn_collapse (hc : ContinuumEqAleph2In M.carrier)
       obtain ⟨s, hs, h1, h2⟩ := hK.directed hp hr
       exact ⟨s, hs, ((poset_le_iff hA).mp h1).2.2, ((poset_le_iff hA).mp h2).2.2⟩
     obtain ⟨t, htξ, ht⟩ := (show ∃ t, ZFSet.pair ξ t ∈ e ∧ t ∈ W from
-      ⟨_, pair_apply hef hξ, apply_mem_codomain hef hξ⟩)
+      ⟨_, pair_apply_mem_of_isFunc hef hξ, apply_mem_codomain hef hξ⟩)
     obtain ⟨u, huξ, hu⟩ := (show ∃ t, ZFSet.pair ξ t ∈ f ∧ t ∈ V from
-      ⟨_, pair_apply hff hξ, apply_mem_codomain hff hξ⟩)
+      ⟨_, pair_apply_mem_of_isFunc hff hξ, apply_mem_codomain hff hξ⟩)
     obtain ⟨y, hy, -⟩ := hKf.2 t ht
     obtain ⟨-, hyW, p₁, hp₁, h₁⟩ := hpair hy
     obtain ⟨x, hx, x', hx', hxx, hag⟩ := hKl.2.2.2 t ht

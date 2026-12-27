@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Substitutions preserving the last coordinate
@@ -55,13 +56,13 @@ theorem def_pass (hx : X ∈ V) (hm : m ∈ V) (hn : n ∈ V) :
   have hu := tuples_mem _ hx _ (insert_mem hm hm)
   have ht := tuples_mem _ hx _ (insert_mem hn hn)
   unfold Pass more
-  zfdef [def_fills hm, def_app, app_mem]
+  zfdef [def_fills hm]
 
 /-- Every pattern on a prefix can be extended across the last slot. -/
 theorem pass_exists (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega)
     (hh : H ∈ V) (hs : H ⊆ X) (hσ : σ ∈ patterns m n H) :
     ∃ f ∈ V, Pass V X m n σ f ∧ Readable V X (more m) (more n) f := by
-  have h' := enlarge (ZFSet.mem_funs.mp hσ)
+  have h' := isFunc_mono_right (ZFSet.mem_funs.mp hσ)
     (symbols_mono (old_index n) (show H ⊆ H from fun _ h ↦ h))
   have hi : slot n ∈ symbols (more n) H := slot_mem (ZFSet.mem_insert _ _)
   have ha := ZFSet.mem_funs.mpr (append_func h' hi)

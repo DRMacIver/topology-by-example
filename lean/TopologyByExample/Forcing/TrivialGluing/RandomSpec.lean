@@ -9,6 +9,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.RandomExtension.PartitionReading
+import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 
@@ -40,8 +41,7 @@ namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.ProperIteration
 open Forcing.TrivialInPowerRows
-open TopologyByExample.Forcing.RandomPartition (restrict_mem)
-open TopologyByExample.Forcing (pair_pair_mem)
+open TopologyByExample.Forcing (pair_pair_mem restrict_mem_rndBinSeqs)
 
 /-! ### The formula -/
 
@@ -176,8 +176,8 @@ private theorem treeOn_iff (N : Set ZFSet.{u}) [TransitiveModel N] {ρ : ℕ →
   constructor
   · rintro ⟨h1, ⟨t, ht, -⟩, h2, h3, k, hk, h4⟩
     have hres : ∀ s ∈ T, ∀ m ∈ ZFSet.omega.{u}, m ⊆ dom s → restrict s m ∈ T := fun s hs m hm h ↦
-      h2 s hs _ (restrict_mem (h1 s hs) hm h) (ZFSet.mem_pairSep.mpr
-        ⟨s, h1 s hs, _, restrict_mem (h1 s hs) hm h, rfl, m, hm, h, rfl⟩)
+      h2 s hs _ (restrict_mem_rndBinSeqs (h1 s hs) hm h) (ZFSet.mem_pairSep.mpr
+        ⟨s, h1 s hs, _, restrict_mem_rndBinSeqs (h1 s hs) hm h, rfl, m, hm, h, rfl⟩)
     refine ⟨⟨⟨fun s hs ↦ h1 s hs, hres⟩, ?_, fun s hs ↦ ?_⟩, ?_⟩
     · have h := hres t ht ∅ ZFSet.omega_zero (ZFSet.empty_subset _)
       rwa [show restrict t ∅ = ∅ from (ZFSet.eq_empty _).mpr fun x hx ↦ by

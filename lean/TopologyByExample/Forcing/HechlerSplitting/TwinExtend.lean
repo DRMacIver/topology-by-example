@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Twin
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Extending twins
@@ -38,7 +39,7 @@ theorem exists_twin_succ (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
       B.Twin C β (insert β β) G G' := by
   have hi := B.index_succ hβ
   have hil := B.index_lt hβ
-  have hK := res_generic hi hil (sub_succ β) hG
+  have hK := res_generic hi hil (subset_insert_self β) hG
   have := ext_model hil hK
   obtain ⟨e, -, hc⟩ := h.copy' hβ hK rfl
   obtain ⟨e', -, hc'⟩ := h.copy' hβ hK' he.symm
@@ -53,7 +54,7 @@ theorem exists_twin_succ (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
   have hg'' := hg'
   rw [he] at hg''
   obtain ⟨G', hG', hres, hco⟩ := exists_combine hβ (h.good β hβ) hK' hg''
-  refine ⟨G', hG', hres, twin_of_same h hi (sub_succ β) hil hG hG' (by rwa [hres])
+  refine ⟨G', hG', hres, twin_of_same h hi (subset_insert_self β) hil hG hG' (by rwa [hres])
     (fun δ hδ hs ↦ ?_) fun β' hβ' hs ↦ ?_⟩
   · obtain rfl : β = δ := by
       rcases ZFSet.mem_insert_iff.mp hδ with rfl | hδ
@@ -175,12 +176,13 @@ theorem exists_twin (h : B.IsCoded C) (hα : B.Index α) (hγ : B.Index γ) (hs 
         rcases ZFSet.mem_insert_iff.mp hγα with rfl | h
         exacts [fun _ h ↦ h, (hO.mem hβ).isTransitive _ h]
       obtain ⟨G, G', hG, hG', h1, h2, hpG, ht⟩ := ih β hβ hβi hγ hγβ hK hK' he
-        (restrict_mem_domain hα hβi (sub_succ β) hp) (by rwa [restrict_restrict hγβ])
-      obtain ⟨H, hH, hpH, hr⟩ := exists_extend hα hβi (sub_succ β) hG hp hpG
+        (restrict_mem_domain hα hβi (subset_insert_self β) hp)
+        (by rwa [restrict_restrict_of_subset hγβ])
+      obtain ⟨H, hH, hpH, hr⟩ := exists_extend hα hβi (subset_insert_self β) hG hp hpG
       have hee := ht.ext_eq β (ZFSet.mem_insert _ _) hγβ
       rw [res_self hβi hG, res_self hβi hG', ← hr] at hee
       obtain ⟨H', hH', hr', ht'⟩ := exists_twin_succ h hβ2 hH hG' hee
-      refine ⟨H, H', hH, hH', ?_, ?_, hpH, .glue hα hβi (sub_succ β) hH hH' ?_ ht'⟩
+      refine ⟨H, H', hH, hH', ?_, ?_, hpH, .glue hα hβi (subset_insert_self β) hH hH' ?_ ht'⟩
       · rw [← res_res hβi hγ hγβ, hr, h1]
       · rw [← res_res hβi hγ hγβ, hr', h2]
       · rwa [hr, hr']

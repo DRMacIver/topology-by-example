@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomAutomorphisms.CoinMaps
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.Boolean.Measure
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.PowerCollapse.Sequences
@@ -46,7 +48,7 @@ namespace TopologyByExample.RandomAutomorphisms
 
 open Forcing Forcing.TransitiveModel Forcing.RandomColumns Forcing.RandomPartition
 open Forcing.BorelIn MeasureTheory
-open TopologyByExample.Forcing (pair_apply zfNat_two_mem zfNat_zero_ne_zfNat_one)
+open TopologyByExample.Forcing (zfNat_two_mem zfNat_zero_ne_zfNat_one)
 
 /-! ### Conditions and sequences -/
 
@@ -323,7 +325,7 @@ private theorem graph_permute_mem {N : Set ZFSet.{u}} [TransitiveModel N] {π : 
       and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
     rw [permute_apply hξ]
     constructor
-    · exact fun h ↦ ⟨_, apply_mem_codomain hπ.1 hξ, pair_apply hπ.1 hξ,
+    · exact fun h ↦ ⟨_, apply_mem_codomain hπ.1 hξ, pair_apply_mem_of_isFunc hπ.1 hξ,
         pair_mem_graph.mpr ⟨apply_mem_codomain hπ.1 hξ, h⟩⟩
     · rintro ⟨η, -, h1, h2⟩
       rw [apply_eq_of_mem (isFunction_of_isFunc hπ.1) h1]
@@ -356,7 +358,7 @@ theorem isGeneric_permute {π : ZFSet.{u}} (hπM : π ∈ M.carrier) (hπ : IsIn
     · rintro ⟨hW, h⟩
       obtain ⟨y, rfl⟩ := exists_eq_graph hW
       refine graph_eq_iff.mpr fun ξ hξ ↦ ?_
-      have := (h ξ hξ _ (hm hξ) (pair_apply hπ.1 hξ) _ (bit_mem (y ξ))).mp
+      have := (h ξ hξ _ (hm hξ) (pair_apply_mem_of_isFunc hπ.1 hξ) _ (bit_mem (y ξ))).mp
         (pair_mem_graph.mpr ⟨hξ, rfl⟩)
       rw [permute_apply hξ]
       exact bit_injective (pair_mem_graph.mp this).2
@@ -481,7 +483,7 @@ private theorem flip_iff (he : IsInjection ZFSet.omega κ e) {ξ : ZFSet.{u}} :
   constructor
   · rintro ⟨n, hn, h1, t, ht, h2, h3⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨l, hl, -⟩ := exists_dom ht
+    obtain ⟨l, hl, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
     rw [(follows_iff he ht hl).mp h3] at h2
     exact ⟨n, ⟨l, h2⟩, h1⟩
   · rintro ⟨n, ⟨l, hl⟩, h⟩

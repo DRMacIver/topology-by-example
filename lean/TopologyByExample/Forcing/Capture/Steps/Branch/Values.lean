@@ -63,7 +63,7 @@ theorem values_high (ht : T ∈ M.carrier) (he : Code H.poset T E)
   have hP := H.poset.P_mem
   have hd : Definable1 M.carrier fun p ↦
       ∃ y ∈ Y, Same H.poset T E (ZFSet.prod H.poset.P y) p := by
-    zfdef [def_same H.poset ht, def_product, product_mem]
+    zfdef [def_same H.poset ht]
   obtain ⟨α, ha, hh⟩ := H.high hd (by
     intro p hp
     obtain ⟨G, hg, hp'⟩ := exists_generic M H.poset hp
@@ -94,7 +94,7 @@ theorem values (ht : T ∈ M.carrier) (he : Code H.poset T E)
     fun _ hb _ hk ↦ cone_mem ho hπ hb hk
   have hd : Definable2 M.carrier fun k y ↦
       Same H.poset T E (ZFSet.prod H.poset.P y) (cone Ω π β k) := by
-    zfdef [def_same H.poset ht, def_product, product_mem, def_cone ho hπ, hcone]
+    zfdef [def_same H.poset ht, def_cone ho hπ, hcone]
   obtain ⟨f, hf, hff, he'⟩ := exists_selector_of_definable omega_mem hy hd (hh _ hb hab)
   refine ⟨_, hf, hff, ?_⟩
   intro k hk G hg hn

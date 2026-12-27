@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.TrivialGluing.MeasureLines
 public import TopologyByExample.Forcing.TrivialGluing.RandomMeasure
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -76,9 +77,6 @@ private theorem pairs_mem : pairs.{u} ∈ M := prod_mem omega_mem omega_mem
 
 private theorem finSets_mem : finSets M ∈ M := finSubsetsIn_mem rndBinSeqs_mem
 
-private theorem definable_prod : Definable3 M (fun X a b ↦ X = ZFSet.prod a b) :=
-  (DefTerm.prod (.var 0) (.var 1)).graph.of_iff fun _ _ ↦ Iff.rfl
-
 private theorem definable_lvl : Definable3 M (fun X a b ↦ X = lvl a b) := by
   have h : Definable3 M (fun X a b ↦ (∀ z ∈ X, z ∈ a ∧ dom z = b) ∧
       ∀ z ∈ a, dom z = b → z ∈ X) := by zfdef
@@ -93,7 +91,7 @@ theorem measureParams_mem : measureParams M ∈ M := by
   have h2 := finSets_mem (M := M)
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
-  have hp := definable_prod (M := M)
+  have hp := definable_prod (V := M)
   have hl := definable_lvl (M := M)
   have hi := definable_hasInjectionIn (V := M)
   refine pair_mem (sep_mem_of_definable ?_ (prod_mem hω (prod_mem hω h1)))

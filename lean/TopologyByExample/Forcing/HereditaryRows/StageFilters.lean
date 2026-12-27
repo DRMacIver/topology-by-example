@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.CompanionBook
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.HereditaryRows.FreeReduction
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
@@ -35,7 +36,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel FreePoset
 open FilteredBook (exists_max)
-open ProperIteration (singleton_empty_mem)
 
 section Sets
 

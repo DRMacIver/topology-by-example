@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PsiCohen.Repeat
 
 /-!
@@ -41,7 +42,7 @@ theorem reads_iff (hf : ZFSet.IsFunc ZFSet.omega A H) (hn : n ∈ ZFSet.omega) :
   constructor
   · rintro ⟨A, _, hp, hb⟩
     rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hp]
-  have hg := graph hf hn
+  have hg := pair_apply_mem_of_isFunc hf hn
   exact fun hb ↦ ⟨_, mem_ran.mpr ⟨n, hg⟩, hg, hb⟩
 
 private theorem reads_def (hh : H ∈ M) : Definable2 M (Reads H) :=

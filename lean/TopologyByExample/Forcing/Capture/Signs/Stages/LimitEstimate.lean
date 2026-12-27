@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowStep
 public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameValues
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StageReady
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The estimate for a single step inside a good model
@@ -69,10 +70,11 @@ theorem pull_exam (h : ExamCodes I.poset X S T A F) (b : Base M.carrier X S)
   have hA := h.labels.code.mem
   have hF := h.table.toCode.mem
   let y (z : Q.Generics) : I.poset.Generics :=
-    ⟨_, I.from_quotient I.prev (sub_succ _) hg (m.dense.inverse_generic z.property)⟩
+    ⟨_, I.from_quotient I.prev (subset_insert_self _) hg (m.dense.inverse_generic z.property)⟩
   have hE (z : Q.Generics) : (M.extend _ (y z).property).carrier =
       ((M.extend _ hg).extend _ z.property).carrier :=
-    (I.from_quotient_extension I.prev (sub_succ _) hg (m.dense.inverse_generic z.property)).trans
+    (I.from_quotient_extension I.prev (subset_insert_self _) hg
+      (m.dense.inverse_generic z.property)).trans
       (m.dense.inverse_extension z.property)
   have ht (z : Q.Generics) : tests (M.extend _ (y z).property).carrier X S =
       tests ((M.extend _ hg).extend _ z.property).carrier X S := by
@@ -253,8 +255,8 @@ theorem BookModel.stepEstimate (b : BookModel hj s L a)
   have hfJ := b.stage hii he J
   have hfI := b.stage hi' hsub J.prev
   obtain ⟨g, hgK, hgt⟩ := hm.value hK.empty (a.ground_sub hi') hij
-  have hsound := (P.segment J.prev J hi hi₁ (sub_succ i) he).sound
-  have hpat := (P.segment J.prev J hi hi₁ (sub_succ i) he).pattern
+  have hsound := (P.segment J.prev J hi hi₁ (subset_insert_self i) he).sound
+  have hpat := (P.segment J.prev J hi hi₁ (subset_insert_self i) he).pattern
   have hgs := hts hgt
   have hgi : g ∈ (widePlan hg hjo).indices := by
     obtain ⟨n, hn, hns⟩ := hpat.value hij (ZFSet.mem_irrefl i)
@@ -289,10 +291,10 @@ theorem BookModel.stepEstimate (b : BookModel hj s L a)
   have ht₀ := hK.inside (hK.lookup b.alphabets (a.ground_sub hii))
   have hgp := hsel.guidedProjection hy hQ' hsound hpat ht₀ hgi hgs D' hlaw p
   have htend := B'.tendsto_assigned hy hQ' hsound hpat
-    (P.segment J.prev J hi hi₁ (sub_succ i) he).answers hgi hgs D'
+    (P.segment J.prev J hi hi₁ (subset_insert_self i) he).answers hgi hgs D'
   let q := B'.assignedPoint hy hQ' hsound hpat
-  have hq (z : Q.Generics) := hev s₁ (hpat.tail J.prev.mem J.mem (sub_succ _)) hts hsound
-    ⟨_, J.from_quotient J.prev (sub_succ _) hy
+  have hq (z : Q.Generics) := hev s₁ (hpat.tail J.prev.mem J.mem (subset_insert_self _)) hts hsound
+    ⟨_, J.from_quotient J.prev (subset_insert_self _) hy
       ((B'.lastMap hy hQ').dense.inverse_generic z.property)⟩
   have hvQ : v ∘ q = hcQ.list ht := by
     funext z

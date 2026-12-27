@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Pass
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reducing a section property to late, distinct parameters
@@ -32,12 +33,12 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- Inverse images belong to the model. -/
 theorem pre_mem (hp : P ∈ V) (hf : f ∈ V) (ha : A ∈ V) : pre P f A ∈ V := by
   unfold pre
-  exact sep_mem_of_definable (by zfdef [def_app, app_mem]) hp
+  exact sep_mem_of_definable (by zfdef) hp
 
 /-- Inverse images of a fixed set are definable in the map. -/
 theorem def_pre (hp : P ∈ V) (ha : A ∈ V) : Definable2 V fun Y f ↦ Y = pre P f A := by
   refine definable_op₁ (fun f ↦ pre P f A) (fun _ hf ↦ pre_mem hp hf ha) ?_
-  have h : Definable2 V fun t f ↦ t ∈ P ∧ apply f t ∈ A := by zfdef [def_app, app_mem]
+  have h : Definable2 V fun t f ↦ t ∈ P ∧ apply f t ∈ A := by zfdef
   exact h.of_iff fun _ _ ↦ by simp only [pre, ZFSet.mem_sep]
 
 /-- Collect supports for all shorter problems obtained by substituting
@@ -108,7 +109,7 @@ theorem sections_of_late (hx : X ∈ V)
     · exact mono (h t ht hgood.1 hgood.2) fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
     have ht' := borel_sub hx (trans omega_mem (ZFSet.omega_succ hm)) ha ht
     have htf := (mem_tuples hx (ZFSet.omega_succ hm)).mp ht'
-    have hf := restrict_func htf (old_index _)
+    have hf := isFunc_restrict_of_subset htf (old_index _)
     have hbad : ¬ (Distinct (zfNat (l + 1)) (restrict t (zfNat (l + 1))) ∧
         Avoids (zfNat (l + 1)) (restrict t (zfNat (l + 1))) H) := by
       have he : Same (zfNat (l + 1)) (restrict t (zfNat (l + 1))) t :=

@@ -35,13 +35,6 @@ open TransitiveModel Mathias PPointLimit PartitionForcing ProperPreservation Cre
   ProperIteration
 open Filling (pairSep_subset)
 
-private theorem pairSep_iff {p : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y : ZFSet.{u}} :
-    ZFSet.pair x y ∈ ZFSet.pairSep p a b ↔ x ∈ a ∧ y ∈ b ∧ p x y := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨hx, hy, h⟩ ↦ ⟨_, hx, _, hy, rfl, h⟩⟩
-  rintro ⟨_, hx, _, hy, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hx, hy, h⟩
-
 /-- Compositions of functions of a model belong to the model. -/
 private theorem exists_comp {V : Set ZFSet.{u}} [TransitiveModel V] {f g : ℕ → ℕ}
     {φ γ : ZFSet.{u}} (hf : Width V f φ) (hg : Width V g γ) :
@@ -90,7 +83,7 @@ private theorem exists_sparse {N : Set ZFSet.{u}} [TransitiveModel N] {H X : ZFS
   let f := ZFSet.pairSep (fun n Y ↦ ∀ m ∈ ZFSet.omega, m ∈ Y ↔ m ∈ X ∧ R n m) ZFSet.omega H
   have hf : f ∈ N := pairSep_mem (by unfold R; zfdef) hω hHm
   have hfi {n Y} : ZFSet.pair n Y ∈ f ↔ n ∈ ZFSet.omega ∧ Y = Z n := by
-    refine pairSep_iff.trans ⟨fun ⟨hn, hY, h⟩ ↦ ⟨hn, ?_⟩, ?_⟩
+    refine pair_mem_pairSep.trans ⟨fun ⟨hn, hY, h⟩ ↦ ⟨hn, ?_⟩, ?_⟩
     · have hYo := (hH.inf Y hY).1
       exact ZFSet.ext fun m ↦ ⟨fun hm ↦ ZFSet.mem_sep.mpr ((h m (hYo hm)).mp hm),
         fun hm ↦ (h m (hXo (ZFSet.mem_sep.mp hm).1)).mpr (ZFSet.mem_sep.mp hm)⟩
@@ -207,11 +200,11 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
     refine ⟨pairSep_subset, fun k hk ↦ ?_⟩
     by_cases h : ∃ v ∈ ZFSet.omega, Q k v
     · obtain ⟨v, hv, h⟩ := h
-      refine ⟨v, pairSep_iff.mpr ⟨hk, hv, .inl h⟩, fun v' hv' ↦ ?_⟩
-      obtain ⟨-, -, h' | ⟨-, h'⟩⟩ := pairSep_iff.mp hv'
+      refine ⟨v, pair_mem_pairSep.mpr ⟨hk, hv, .inl h⟩, fun v' hv' ↦ ?_⟩
+      obtain ⟨-, -, h' | ⟨-, h'⟩⟩ := pair_mem_pairSep.mp hv'
       exacts [hQu h h', (h' ⟨v, hv, h⟩).elim]
-    · refine ⟨∅, pairSep_iff.mpr ⟨hk, ZFSet.omega_zero, .inr ⟨rfl, h⟩⟩, fun v' hv' ↦ ?_⟩
-      obtain ⟨-, hv, h' | ⟨h', -⟩⟩ := pairSep_iff.mp hv'
+    · refine ⟨∅, pair_mem_pairSep.mpr ⟨hk, ZFSet.omega_zero, .inr ⟨rfl, h⟩⟩, fun v' hv' ↦ ?_⟩
+      obtain ⟨-, hv, h' | ⟨h', -⟩⟩ := pair_mem_pairSep.mp hv'
       exacts [(h ⟨v', hv, h'⟩).elim, h']
   let F := ZFSet.pairSep (fun k v ↦ v = ∅ ∨ ∃ n ∈ ZFSet.omega, ZFSet.pair n k ∈ ε ∧
     ∃ j ∈ ZFSet.omega, ZFSet.pair n j ∈ β ∧ v ⊆ j) ZFSet.omega ZFSet.omega
@@ -219,7 +212,7 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
     have he := empty_mem V
     exact pairSep_mem (by zfdef) hωV hωV
   obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_subset (fun k v hkv ↦ by
-    obtain ⟨hk, -, rfl | ⟨n, hn, hnk, j, -, hj, hvj⟩⟩ := pairSep_iff.mp hkv
+    obtain ⟨hk, -, rfl | ⟨n, hn, hnk, j, -, hj, hvj⟩⟩ := pair_mem_pairSep.mp hkv
     · obtain ⟨j, hj⟩ := exists_next (towerSet_inf hG) hk
       exact ⟨j, hj, ZFSet.empty_subset _⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
@@ -228,8 +221,8 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
       exact ⟨_, hnext _, hvj.trans (zfNat_subset_iff.mpr (hm _ (Nat.le_add_left m n)).le)⟩)
     f hf hff fun z hz ↦ by
     obtain ⟨k, hk, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
-    refine pairSep_iff.mpr ⟨hk, hv, ?_⟩
-    obtain ⟨-, -, ⟨n, hn, h1, h2⟩ | ⟨rfl, -⟩⟩ := pairSep_iff.mp hz
+    refine pair_mem_pairSep.mpr ⟨hk, hv, ?_⟩
+    obtain ⟨-, -, ⟨n, hn, h1, h2⟩ | ⟨rfl, -⟩⟩ := pair_mem_pairSep.mp hz
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨v, rfl⟩ := mem_omega_iff.mp hv
       exact .inr ⟨_, hn, h1, _, zfNat_mem_omega _, hβ.val n, zfNat_subset_iff.mpr (hgb n v h2)⟩
@@ -239,11 +232,11 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
     ZFSet.omega ZFSet.omega, ⟨pairSep_mem (by zfdef) hωV hωV, pairSep_subset, fun n ↦ ?_⟩,
     fun z hz ↦ ?_⟩
   · refine (Set.encard_le_encard fun v hv ↦ ?_).trans (hS.bound (ρ (n + m)))
-    obtain ⟨-, -, k, -, hk, hkv⟩ := pairSep_iff.mp hv
+    obtain ⟨-, -, k, -, hk, hkv⟩ := pair_mem_pairSep.mp hv
     rwa [hε.eq hk] at hkv
   · obtain ⟨n, hn, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hgf.1 hz)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    exact pairSep_iff.mpr ⟨hn, hv, _, zfNat_mem_omega _, hε.val n, hfS (pairSep_iff.mpr
+    exact pair_mem_pairSep.mpr ⟨hn, hv, _, zfNat_mem_omega _, hε.val n, hfS (pair_mem_pairSep.mpr
       ⟨zfNat_mem_omega _, hv, .inl ⟨_, hn, hε.val n, hz⟩⟩)⟩
 
 end Generic

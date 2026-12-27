@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Fusion
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Definability.Choice
@@ -51,7 +52,7 @@ theorem IsRow.unique {x y i : ZFSet.{u}} (hx : IsPoint x) (hy : IsPoint y) (h : 
     · rcases mem_zfNat_two_iff.mp hc2 with rfl | rfl
       · exact hc
       · have := (h k hk).mpr ((h' k hk).mp hc)
-        exact (one_ne_empty ((isFunction_of_isFunc hx).2 _ _ _ this hz)).elim
+        exact (zfNat_one_ne_empty ((isFunction_of_isFunc hx).2 _ _ _ this hz)).elim
     · exact (h' k hk).mpr ((h k hk).mp hz)
   exact ZFSet.ext fun _ ↦ ⟨fun hz ↦ key hx hy h h' hz, fun hz ↦ key hy hx h' h hz⟩
 
@@ -82,7 +83,7 @@ theorem exists_row_point {i : ZFSet.{u}} (hA : A ∈ V) (hiV : i ∈ V) :
   · refine ⟨fun h ↦ ?_, fun h ↦ hP.mpr ⟨hk, zfNat_one_mem_two, .inl ⟨h, rfl⟩⟩⟩
     rcases (hP.mp h).2.2 with h | h
     · exact h.1
-    · exact (one_ne_empty h.2).elim
+    · exact (zfNat_one_ne_empty h.2).elim
 
 /-- The set `P` almost contains exactly those rows with index in `I` whose index belongs to `Y`. -/
 def Codes (I A Y P : ZFSet.{u}) : Prop :=

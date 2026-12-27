@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Earlier
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # A tower without a last member

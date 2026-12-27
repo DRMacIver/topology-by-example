@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ProjectedRows
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 
 /-!
@@ -43,7 +44,7 @@ theorem Interprets.unique (hf : Interprets V A D T B f) (hg : Interprets V A D T
   obtain ⟨_, hu, hf, h⟩ := hf
   obtain ⟨_, hv, hg, h'⟩ := hg
   refine func_ext hf hg fun i hi ↦ ?_
-  exact (internal_ext (trans hu (apply_mem_codomain hf hi))
+  exact (eq_iff_forall_mem (trans hu (apply_mem_codomain hf hi))
     (trans hv (apply_mem_codomain hg hi))).mpr fun x hx ↦ (h i hi x hx).trans (h' i hi x hx).symm
 
 /-- The projected readings have exactly this first-order description. -/

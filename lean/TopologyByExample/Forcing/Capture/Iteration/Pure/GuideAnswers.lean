@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Pure.Answers
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideTag
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Pure decisions for a successor chosen in the prefix extension
@@ -57,7 +58,7 @@ theorem Answers.of_guides (hc : C.Sound f (insert j j))
   intro s hs G hg T E t hT ht hE
   obtain ⟨n, hn, hsn⟩ := hs.value I.last_mem (ZFSet.mem_irrefl _)
   obtain ⟨A, D⟩ := I.decision hE.mem (trans hT ht)
-  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (sub_succ _)).spans D hc
+  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (subset_insert_self _)).spans D hc
   obtain ⟨Q, π, L, hl⟩ := h G hg
   obtain ⟨_, hdec, htag⟩ := hl n hn
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
@@ -69,7 +70,7 @@ theorem Answers.of_guides (hc : C.Sound f (insert j j))
   refine .inr (witness_of_tag L hn hsn hT ht hN hy hys (htag p hp hr)
     ((CaptureEvents.forces_iff (M := M.extend _ hg) hNo (hv (trans hT ht))).mpr ?_))
   intro K hk hpk
-  have ha := I.from_quotient I.prev (sub_succ _) hg (L.inverse_generic hk)
+  have ha := I.from_quotient I.prev (subset_insert_self _) hg (L.inverse_generic hk)
   exact (L.happens_pull hk ht).mpr ((D.slices ha hy hd hT ht hE).resolve_left
     fun h ↦ hf.false hYes hk.toIsFilter hpk ((L.happens_pull hk ht).mpr h))
 

@@ -99,12 +99,12 @@ theorem project_relation (hsec : Sections V X) (hd : Definable2 V R)
   let W (n g t : ZFSet.{u}) := ∃ u ∈ tuples V X n, R (apply g u) (apply f t)
   have hd' : Definable2 V fun n t ↦ ∃ g ∈ charts V X S n, W n g t := by
     unfold W
-    zfdef [hd, def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_app, app_mem]
+    zfdef [hd, def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem]
   refine (Test.ex hx hv omega_mem isCountableIn_omega hd' fun n hn ↦ ?_).of_iff fun t _ ↦ ?_
   · have hn' := trans (omega_mem (M := V)) hn
     have hw : Definable2 V (W n) := by
       unfold W
-      zfdef [hd, def_tuples, tuples_mem, def_app, app_mem]
+      zfdef [hd, def_tuples, tuples_mem]
     refine Test.ex hx hv (charts_mem hx hs _ hn') (h.charts_count hn) hw fun g hg ↦ ?_
     refine project_product hx hsec hm hn (R := fun t u ↦ R (apply g u) (apply f t))
       fun a ha p q hp hq ↦ ?_

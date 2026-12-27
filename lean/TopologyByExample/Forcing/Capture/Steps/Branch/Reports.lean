@@ -56,7 +56,7 @@ theorem common_borel (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hY : Y ∈
     Same H.poset T (apply E a) (ZFSet.prod H.poset.P y) p
   have hd : Definable2 M.carrier P := by
     unfold P T
-    zfdef [def_same H.poset ht, def_product, product_mem, def_app, app_mem]
+    zfdef [def_same H.poset ht]
   obtain ⟨α, ha, hh⟩ := H.common hY hc hd (by
     intro a ha p hp
     obtain ⟨G, hg, hp'⟩ := exists_generic M H.poset hp
@@ -101,7 +101,7 @@ theorem reports (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (hr : ∀ a ∈ Y, H.Reads (tuples M.carrier X m) (apply E a) α) :
     Rows M.carrier X m Y (fun k a ↦ H.report α (apply E a) k) := by
   have hE := he.mem
-  refine ⟨by zfdef [H.def_report ha, def_app, app_mem],
+  refine ⟨by zfdef [H.def_report ha],
     fun _ hk _ hy ↦ H.report_test hx hm (he.borel _ hy) ha (hr _ hy) hk, ?_⟩
   intro k hk t ht j hj x y hx hy he₁ he₂
   obtain ⟨G, hg, hn⟩ := exists_generic M H.poset (mem_cones H.levels ha hk)

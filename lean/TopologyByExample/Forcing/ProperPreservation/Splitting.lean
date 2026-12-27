@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.HechlerIteration.Step
 
@@ -131,7 +132,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
     ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp ha).1).2
   refine ⟨𝒮, hVW h𝒮, fun a ha ↦ ⟨hsub ha, (ZFSet.mem_sep.mp ha).2.1⟩, ?_, fun A hA hAi ↦ ?_⟩
   · obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans h𝒮 hX aleph1In_mem
-      (hasInjectionIn_of_determined h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
+      (hasInjectionIn_of_selector h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
         fun a ha a' ha' x _ h h' ↦ ZFSet.ext fun j ↦ ⟨fun hj ↦
           (h' j (hsub ha hj)).mpr ((h j (hsub ha hj)).mp hj), fun hj ↦
           (h j (hsub ha' hj)).mpr ((h' j (hsub ha' hj)).mp hj)⟩) hXc

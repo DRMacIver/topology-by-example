@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.TrivialGluing.Tail
 import TopologyByExample.Forcing.Unpredictable.Relation
@@ -165,8 +166,8 @@ theorem exists_inducedOn_of_silver (hproper : CSIterAllProper M S)
               (mem_powersetIn omega_mem).mpr ⟨hx, st_subset _⟩
             constructor
             · rintro ⟨w, hw, hj⟩
-              rwa [mapOf, ← (OCAZFC.pair_mem_iff_apply hF hxp).mp hw]
-            · exact fun hj ↦ ⟨_, (OCAZFC.pair_mem_iff_apply hF hxp).mpr rfl, hj⟩
+              rwa [mapOf, ← (pair_mem_iff_eq_apply hF hxp).mp hw]
+            · exact fun hj ↦ ⟨_, (pair_mem_iff_eq_apply hF hxp).mpr rfl, hj⟩
           have h1 := (mapOf_spec hF hL).2.1 _ hx a (hWG ha)
           rw [hxa] at h1
           have h2 := almostEq_iff_eventually.mp h1

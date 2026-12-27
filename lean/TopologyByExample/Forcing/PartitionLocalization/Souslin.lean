@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Model
 
 /-!
@@ -68,7 +70,7 @@ private theorem definable_goodAt (hMV : M ⊆ V) (hE : E ∈ V) (hT : T ∈ V) (
     Definable2 V fun t x ↦ GoodAt D V E x T (zfNat k) t := by
   have hw := definable_isFat (D := D) hMV
   have hβ := hMV D.β_mem
-  have hkV : zfNat.{u} k ∈ V := nat_mem k
+  have hkV : zfNat.{u} k ∈ V := zfNat_mem k
   unfold GoodAt
   zfdef [hw, definable_snoc, DefTerm.cone (.var _) (.var _)]
   exact fun a ha b hb ↦ snoc_mem_model a ha b hb

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -79,11 +81,13 @@ theorem isStationaryIn_down (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) {T :
 
 theorem fin_up (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ finSubsetsIn N O) :
     A ∈ finSubsetsIn N' O :=
-  fin_of_subset (hN hO) (finite_of_mem_fin hO hA) (fin_subset hO hA)
+  mem_finSubsetsIn_of_finite (hN hO) (finite_of_mem_finSubsetsIn hO hA)
+    (subset_of_mem_finSubsetsIn hO hA)
 
 theorem fin_down (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ finSubsetsIn N' O) :
     A ∈ finSubsetsIn N O :=
-  fin_of_subset hO (finite_of_mem_fin (hN hO) hA) (fin_subset (hN hO) hA)
+  mem_finSubsetsIn_of_finite hO (finite_of_mem_finSubsetsIn (hN hO) hA)
+    (subset_of_mem_finSubsetsIn (hN hO) hA)
 
 namespace IsGenExt
 
@@ -360,18 +364,6 @@ structure Spread (N : Set ZFSet.{u}) [TransitiveModel N] (P σ T f : ZFSet.{u}) 
   above : ∀ γ ∈ T, ∀ η ∈ γ, ZFSet.pair (apply f γ) η ∉ σ
   below : ∀ γ ∈ T, ∀ δ ∈ T, γ ∈ δ → ∀ η, ZFSet.pair (apply f γ) η ∈ σ → η ∈ δ
 
-/-- A finite set of countable ordinals is bounded. -/
-theorem exists_finite_bound {s : Set ZFSet.{u}} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ aleph1In N) :
-    ∃ α ∈ aleph1In N, ∀ x ∈ s, x ∈ α := by
-  induction s, hs using Set.Finite.induction_on with
-  | empty => exact ⟨∅, zero_mem_aleph1, fun x hx ↦ hx.elim⟩
-  | @insert a s _ _ ih =>
-    obtain ⟨α, hα, hb⟩ := ih fun x hx ↦ h x (.inr hx)
-    refine ⟨_, union_mem_aleph1In (succ_mem_aleph1 (h a (.inl rfl))) hα, fun x hx ↦ ?_⟩
-    rcases hx with rfl | hx
-    · exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _))
-    · exact ZFSet.mem_union.mpr (.inr (hb x hx))
-
 namespace HasSupports
 
 variable {T f : ZFSet.{u}}
@@ -379,7 +371,7 @@ variable {T f : ZFSet.{u}}
 /-- Supports are bounded. -/
 theorem exists_bound (hs : HasSupports N P R σ) {p : ZFSet.{u}} (hp : p ∈ P) :
     ∃ α ∈ aleph1In N, ∀ η, ZFSet.pair p η ∈ σ → η ∈ α :=
-  exists_finite_bound (hs.fin p hp) (hs.sub p hp)
+  exists_aleph1In_above_finite (hs.fin p hp) (hs.sub p hp)
 
 /-- Conditions with a definable property whose supports begin late can be spread out. -/
 theorem exists_spread (hs : HasSupports N P R σ) (hP : P ∈ N)
@@ -476,7 +468,7 @@ theorem exists_late (hs : HasSupports N P R σ) (hX : IsGenExt N N' P R H)
   obtain ⟨q, hq, γ, hγ, hηγ, p, hp, h1, h2⟩ := hX.meets_dense (Φ := fun q ↦ ∃ γ ∈ T, η ∈ γ ∧
     ∃ p ∈ P, ZFSet.pair γ p ∈ f ∧ ZFSet.pair q p ∈ R) (by tvdef) fun q hq ↦ by
       obtain ⟨α, hα, hb⟩ := hs.exists_bound hq
-      obtain ⟨β, hβ, hβb⟩ := exists_finite_bound ((Set.finite_singleton α).insert η)
+      obtain ⟨β, hβ, hβb⟩ := exists_aleph1In_above_finite ((Set.finite_singleton α).insert η)
         fun x hx ↦ by rcases hx with rfl | rfl <;> assumption
       obtain ⟨h1, h2⟩ := isClubIn_above hβ
       obtain ⟨γ, hγ, h⟩ := hf.stat.2 _ h1 h2
@@ -530,18 +522,18 @@ theorem exists_works_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N 
   have hR := hX.R_mem
   obtain ⟨T, f, hf, hd⟩ := hs.exists_spread (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) hP (by tvdef) hS
   obtain ⟨F, hF, hw⟩ := hc.exists_tail hi he hh hf.mem hf.stat
-  have hFN := fin_mem hO hF
+  have hFN := mem_of_mem_finSubsetsIn hO hF
   have hcv := definable_covIn he hh
   obtain ⟨p, hp⟩ := hX.nonempty
   refine ⟨F, hF, hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hp
     (fun β hβ q hq _ ↦ ?_) fun β hβ r hr ⟨A, hA, h1, h2⟩ ↦ ⟨A, hA, fun γ hγ ↦
-      (hT.mem_iff γ (fin_subset hO hA hγ)).mpr ⟨r, hr, h1 γ hγ⟩,
-      (covIn_iff hi hO (fin_subset hO hA) hβ).mp h2⟩⟩
+      (hT.mem_iff γ (subset_of_mem_finSubsetsIn hO hA hγ)).mpr ⟨r, hr, h1 γ hγ⟩,
+      (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h2⟩⟩
   obtain ⟨α, hα, hb⟩ := hs.exists_bound hq
   obtain ⟨A, hA, hAT, h1⟩ := hw α hα β hβ
   have hAm {γ : ZFSet.{u}} (hγ : γ ∈ A) := ZFSet.mem_sep.mp (hAT hγ)
-  obtain ⟨r, hr, h2, h3⟩ := hs.exists_amalg hX hf hq (finite_of_mem_fin hO hA) fun γ hγ ↦
+  obtain ⟨r, hr, h2, h3⟩ := hs.exists_amalg hX hf hq (finite_of_mem_finSubsetsIn hO hA) fun γ hγ ↦
     ⟨(hAm hγ).1, fun η hη ↦ mem_aleph1In_trans (hf.stat.1 (hAm hγ).1) (hb η hη) (hAm hγ).2⟩
   exact ⟨r, hr, h2, A, hA, fun γ hγ ↦ hT.mono _ (hf.apply_mem γ (hAm hγ).1) r hr γ (h3 γ hγ)
     (hd γ (hAm hγ).1), h1⟩

@@ -63,7 +63,7 @@ theorem separators (h : Base V c.X S) (a : Algebra S (tests V c.X S))
   obtain ⟨e, hev, he⟩ := h.seeds_count
   let R U z := ∃ x ∈ S, z = ZFSet.pair (apply e U) x ∧ x ∈ U
   have hS := h.mem_S
-  have hd : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
+  have hd : Definable2 V R := by unfold R; zfdef
   have hr : ∀ U ∈ seeds V c.X S, Test S (tests V c.X S) (R U) := by
     intro U hu
     have hi := a.nat (apply_mem_codomain he.1 hu)

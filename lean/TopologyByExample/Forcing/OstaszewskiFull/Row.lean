@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiFull.Split
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.SubOstaszewski.Internal

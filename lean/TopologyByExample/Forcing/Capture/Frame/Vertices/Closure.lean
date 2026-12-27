@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Plan
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Closing a diamond guess under witnesses
@@ -47,8 +49,8 @@ theorem bound_requests (hi : I ∈ V) (hc : IsCountableIn V I) (hr : Definable2 
     obtain ⟨i, hi⟩ := mem_ran.mp hξ
     exact (ZFSet.pair_mem_prod.mp (hff.1 hi)).2
   obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hf) hs
-    (countable_range hi hc hf hff)
-  exact ⟨_, hβ, fun _ he ↦ ⟨_, hb _ (mem_ran.mpr ⟨_, graph hff he⟩), h _ he⟩⟩
+    (isCountableIn_ran hi hc hf hff)
+  exact ⟨_, hβ, fun _ he ↦ ⟨_, hb _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff he⟩), h _ he⟩⟩
 
 /-- Any total first-order relation on countable ordinals has a club of nonzero
 ordinals closed under taking some witness. -/
@@ -86,7 +88,7 @@ theorem closedGuess (ha : A ∈ V) (hs : A ⊆ finSeqs (sacksP V)) (hr : Definab
         d ∈ A ∧ apply b.code d ∈ δ := by
   have h1 := aleph1In_mem (M := V)
   have hv := b.code_mem
-  have hd : Definable1 V fun x ↦ ∃ d ∈ A, apply b.code d = x := by zfdef [def_app, app_mem]
+  have hd : Definable1 V fun x ↦ ∃ d ∈ A, apply b.code d = x := by zfdef
   have ha' := sep_mem_of_definable hd h1
   have ht := b.correct _ ((mem_powersetIn h1).mpr ⟨ha', ZFSet.sep_subset⟩)
   obtain ⟨C, hc, hc', h⟩ := closed_requests hr h

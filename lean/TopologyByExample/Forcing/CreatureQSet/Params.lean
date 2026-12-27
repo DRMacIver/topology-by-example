@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.System
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Computability.Primrec.List
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -205,7 +206,7 @@ private def RichIn (M : Set ZFSet.{u}) [TransitiveModel M] (A K X R O : ZFSet.{u
 private theorem exists_set (s : Set ℕ) (hs : s.Finite) :
     ∃ y ∈ M, y ⊆ ZFSet.omega ∧ ∀ a : ℕ, zfNat.{u} a ∈ y ↔ a ∈ s := by
   obtain ⟨y, hy, h⟩ := finite_mem (V := M) (hs.image zfNat.{u})
-    (Set.image_subset_iff.mpr fun n _ ↦ nat_mem n)
+    (Set.image_subset_iff.mpr fun n _ ↦ zfNat_mem n)
   refine ⟨y, hy, fun z hz ↦ ?_, fun a ↦ (h _).trans zfNat_injective.mem_set_image⟩
   obtain ⟨n, -, rfl⟩ := (h z).mp hz
   exact zfNat_mem_omega n
@@ -220,7 +221,7 @@ private theorem size_eq {y : ZFSet.{u}} (hy : y ⊆ ZFSet.omega) : size y = (num
 
 private theorem injection_iff {y : ZFSet.{u}} (hy : y ∈ M) (hyω : y ⊆ ZFSet.omega) (K : ℕ) :
     HasInjectionIn M y (zfNat K) ↔ (nums y).encard ≤ K := by
-  rw [hasInjectionIn_iff_size hy (nat_mem K) (size_zfNat K ▸ ENat.natCast_ne_top K), size_zfNat,
+  rw [hasInjectionIn_iff_size hy (zfNat_mem K) (size_zfNat K ▸ ENat.natCast_ne_top K), size_zfNat,
     size_eq hyω]
 
 private theorem richIn_iff {P K : ℕ} {X R O : ZFSet.{u}} {r : ℕ → ℕ → Prop}
@@ -300,7 +301,7 @@ private theorem exists_rich : ∃ ρ ∈ M, ∃ r : ℕ → ℕ → ℕ → Prop
           exact ⟨(d, a), ⟨hd, ha⟩, rfl⟩)
     obtain ⟨R, hR, hRi⟩ := finite_mem (V := M) hfin (by
       rintro _ ⟨d, -, a, -, rfl, -⟩
-      exact pair_mem (nat_mem d) (nat_mem a))
+      exact pair_mem (zfNat_mem d) (zfNat_mem a))
     refine ⟨R, (mem_powersetIn hp).mpr ⟨hR, fun z hz ↦ ?_⟩, (hQi j R).mpr fun s hs hsE hsc σ ↦ ?_⟩
     · obtain ⟨d, -, a, -, rfl, -⟩ := (hRi z).mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega d, zfNat_mem_omega a⟩
@@ -402,7 +403,8 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
       have hn : nums X = fixed (Num.P j) (r j) (nums O) := Set.ext hXi
       refine ⟨_, _, _, _, _, rfl, rfl, rfl, rfl, rfl, hON, zfNat_mem_iff.mpr (by omega), X,
         (mem_powersetIn hω).mpr ⟨hX, hXω⟩, fun a ha ↦ ?_, (injection_iff hX hXω _).mpr ?_,
-        part ρ (zfNat j), part_mem hρ (nat_mem j), fun z hz ↦ mem_part.trans (and_iff_right hz), ?_⟩
+        part ρ (zfNat j), part_mem hρ (zfNat_mem j), fun z hz ↦ mem_part.trans (and_iff_right hz),
+        ?_⟩
       · obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
         rw [hXi, Finset.mem_coe, mem_fixed, zfNat_mem_iff]
         refine and_congr_right fun _ ↦ ⟨fun h d hd d' hd' ↦ ?_, fun h d hd d' hd' ↦ ?_⟩

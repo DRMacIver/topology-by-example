@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Force
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.QSetIteration.Truth
@@ -136,7 +137,8 @@ theorem exists_good_name (Q : ForcedPosetData M P) (hN : N ∈ M.carrier)
     have hc {x : ZFSet.{u}} (hx : x ∈ M.carrier) := check_mem P.one_mem hx
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _
     exacts [Q.Q_P_mem, Q.Q_le_mem, genericSubmodelName_mem P hN, ht, hc hO, hc longRel_mem,
-      hc omega_mem, hT, hc (nat_mem _), hc hC, hc h1, hc (prod_mem hΩ omega_mem), hc (nat_mem _)]
+      hc omega_mem, hT, hc (zfNat_mem _), hc hC, hc h1, hc (prod_mem hΩ omega_mem),
+      hc (zfNat_mem _)]
   have hνn (i : ℕ) : IsName P.P (ν i) := by
     have hc (x : ZFSet.{u}) := isName_check P.one_mem_P x
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _

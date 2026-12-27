@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Admissible
 public import TopologyByExample.Forcing.Capture.Signs.Exams.ArrayCode
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The individual columns of a coded array
@@ -60,11 +61,11 @@ theorem def_column : Def4 M.carrier fun H j A u ↦ H = L.column j A u := by
   have hy := L.alphabets
   have h : Def4 M.carrier fun H j A u ↦ ∀ x ∈ M.carrier, x ∈ H ↔
       ∃ p ∈ C.augmentedP j, ∃ z ∈ apply Y j, x = ZFSet.pair p z ∧ At A p (ZFSet.pair u z) := by
-    bookdef [C.augmentedP_def, C.augmentedP_internal, def_app, app_mem, def_at]
+    bookdef [C.augmentedP_def, C.augmentedP_internal, def_at]
   unfold Def4 at h ⊢
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = L.column (ρ 1) (ρ 2) (ρ 3)
-  rw [internal_ext (hρ 0) (L.column_mem (hρ 1) (hρ 2) (hρ 3))]
+  rw [eq_iff_forall_mem (hρ 0) (L.column_mem (hρ 1) (hρ 2) (hρ 3))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 /-- The column is a realization of the specified entry. -/

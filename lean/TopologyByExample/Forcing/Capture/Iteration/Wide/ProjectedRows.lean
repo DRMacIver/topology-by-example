@@ -61,7 +61,7 @@ theorem readAt_def (ha : A ∈ V) (ht : T ∈ V) (hb : B ∈ V) :
     Definable2 V fun i y ↦ y = readAt A T B i := by
   have h : Definable2 V fun i y ↦ y ⊆ T ∧ ∀ x ∈ T,
       x ∈ y ↔ ∃ p ∈ A, (∀ t ∈ p, dom t ⊆ i) ∧ ZFSet.pair p x ∈ apply B i := by
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   refine h.of_iff fun _ _ ↦ ⟨fun ⟨hs, he⟩ ↦ ?_, fun e ↦ ?_⟩
   · ext x
     rw [readAt, ZFSet.mem_sep]

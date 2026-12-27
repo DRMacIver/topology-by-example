@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AllStages
 public import TopologyByExample.Forcing.Capture.Signs.Stages.LimitPasses
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The signs of a good model at a covered stage
@@ -84,7 +85,7 @@ theorem BookModel.covered (b : BookModel hj s L a)
   have hDii : D (insert i i) := .inr rfl
   have hle : ∀ l, D l → l ⊆ insert i i := by
     rintro l (rfl | rfl)
-    · exact sub_succ _
+    · exact subset_insert_self _
     exact fun _ h ↦ h
   have hDK : ∀ l, D l → l ∈ a.K₀ := by
     rintro l (rfl | rfl)
@@ -92,7 +93,7 @@ theorem BookModel.covered (b : BookModel hj s L a)
   have hge : ∀ l, D l → i ⊆ l := by
     rintro l (rfl | rfl)
     · exact fun _ h ↦ h
-    exact sub_succ _
+    exact subset_insert_self _
   have hsucc : ∀ l, D (insert l l) → i ⊆ l → l = i := fun l hl h ↦
     (ZFSet.mem_insert_iff.mp (hle _ hl (ZFSet.mem_insert l l))).resolve_right
       fun hli ↦ ZFSet.mem_irrefl l (h hli)
@@ -118,7 +119,8 @@ theorem BookModel.covered (b : BookModel hj s L a)
   obtain ⟨ξ, hξ, he⟩ := B'.table.tag hy' hn₂ hpn
   have hent := mem_entries.mpr ⟨hn₂, hξ⟩
   obtain ⟨p₀, hp₀, hle₀⟩ := g.push_refines
-    ((J.mem_quotient J.prev hy').mpr ⟨hpv, J.cut_mem_project J.prev (sub_succ _) hy hpy⟩) hent
+    ((J.mem_quotient J.prev hy').mpr ⟨hpv, J.cut_mem_project J.prev (subset_insert_self _) hy hpy⟩)
+    hent
     he.subset
   have hp₀' := J.prev.mem_iff.mp (hy'.subset hp₀)
   have hm' := hm.change (a.ground_sub hi') hi (a.ground_sub hnK) hn₂
@@ -144,12 +146,13 @@ theorem BookModel.covered (b : BookModel hj s L a)
     rintro i' l J' h₁ (rfl | rfl) hil - hlim
     · exact (ZFSet.mem_irrefl _ (hge _ h₁ hil)).elim
     exact (ZFSet.mem_irrefl _ (hlim _ (ZFSet.mem_insert _ _))).elim
-  have hpass' := b.row_passes hm' hts₁ R hR₁ hR₂ hbound ht hi' (sub_succ i) J.prev hpass
+  have hpass' := b.row_passes hm' hts₁ R hR₁ hR₂ hbound ht hi' (subset_insert_self i) J.prev hpass
     (hs₁.tail (empty_mem _) J.prev.mem (ZFSet.empty_subset _)) (L.plan.sound.cut hsub)
     ⟨_, hy'⟩
   obtain ⟨n', hk, hn'⟩ := frequently_atTop.mp (hpass' _ (neg_pos.mpr hq)) k
   rw [neg_neg] at hn'
-  refine hn'.not_ge (B.of_condition P (m := m) hstored hZ hstep hcover hDi hDii (sub_succ i) hin
+  refine hn'.not_ge (B.of_condition P (m :=
+    m) hstored hZ hstep hcover hDi hDii (subset_insert_self i) hin
     ⟨_, hy'⟩ (p := push i p₀ (ZFSet.pair n ξ)) hle₀.mem_left ?_
     (push_matches hp₀' hi hn₂ hξ hns₁) hw hws₁ n' (fraction q) fun x hx ↦ hh x ?_ n' hk)
   · rw [push_cut hp₀']

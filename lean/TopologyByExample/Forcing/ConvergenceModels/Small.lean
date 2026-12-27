@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.PartitionForcing.Width
@@ -255,7 +256,8 @@ theorem BoundedTestsIn.extend {κ : ZFSet.{u}} (h : BoundedTestsIn M.carrier κ)
     zfdef [hle]) hP
   have hcSdef : Definable2 M.carrier (fun s C ↦ ZFSet.pair s C ∈ c) := by zfdef
   obtain ⟨d, hd, hdf, hdc⟩ := exists_selector_of_definable hS hRR hcSdef fun s hs ↦
-    ⟨_, apply_mem_codomain hcf (ZFSet.mem_sep.mp hs).1, graph hcf (ZFSet.mem_sep.mp hs).1⟩
+    ⟨_, apply_mem_codomain hcf (ZFSet.mem_sep.mp hs).1,
+      pair_apply_mem_of_isFunc hcf (ZFSet.mem_sep.mp hs).1⟩
   have hdT {s : ZFSet.{u}} (hs : s ∈ S) : T s (apply d s) := by
     obtain ⟨hsP, hsp⟩ := ZFSet.mem_sep.mp hs
     rw [← apply_eq_of_mem (isFunction_of_isFunc hcf) (hdc s hs)]
@@ -303,7 +305,7 @@ theorem BoundedTestsIn.extend {κ : ZFSet.{u}} (h : BoundedTestsIn M.carrier κ)
     obtain ⟨X, hX, ⟨r, hr, hrt, hrX⟩, hXm⟩ := (hdT htS).2 A hAR
       ((hDi ht hAR hσ hσn).mpr fun H hH h ↦ (hqt hH h).1) B hBR fun E hE hBE ↦ by
         have hEC : E ∈ C := ZFSet.mem_sUnion.mpr
-          ⟨_, mem_ran.mpr ⟨t, graph hdf htS⟩, hE⟩
+          ⟨_, mem_ran.mpr ⟨t, pair_apply_mem_of_isFunc hdf htS⟩, hE⟩
         exact (hDi ht (hCR hEC) hσ hσn).mpr fun H hH h ↦
           (hqt hH h).2 E (ZFSet.mem_sep.mpr ⟨hEC, hBE⟩)
     exact ⟨r, hr, hrt, X, hX, hrX, hXm⟩

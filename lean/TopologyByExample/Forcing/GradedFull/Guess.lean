@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.GradedFull.Keep
 import TopologyByExample.Forcing.OstaszewskiFull.Families
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -39,15 +41,6 @@ private def Spreads (V : Set ZFSet.{u}) [TransitiveModel V] (T B c U r : ZFSet.{
     ∃ z ∈ ZFSet.omega.{u}, ∃ E ∈ finSets V, Tup x i z E ∈ U ∧ k ⊆ x ∧ Miss V T c E ∧
       Below B δ (insert x x) i z
 
-private theorem isCountableIn_ran {f X : ZFSet.{u}} (hf : f ∈ V)
-    (hfX : ZFSet.IsFunc ZFSet.omega X f) : IsCountableIn V (ran f) :=
-  hasInjectionIn_of_hasSurjectionIn (ran_mem hf) omega_mem ⟨f, hf,
-    ⟨fun p hp ↦ by
-      obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfX.1 hp)
-      exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hp⟩⟩, hfX.2⟩, fun x hx ↦ by
-      obtain ⟨n, h⟩ := mem_ran.mp hx
-      exact ⟨n, (ZFSet.pair_mem_prod.mp (hfX.1 h)).1, h⟩⟩
-
 /-- **The use of the tower.** A set which meets all rows has a countable subset with members below
 all late rows of the tower. -/
 private theorem exists_spreads (hB : B ∈ V) (hT : T ∈ V) (ht : IsTower V (aleph1In V) B A)
@@ -78,7 +71,7 @@ private theorem exists_spreads (hB : B ∈ V) (hT : T ∈ V) (ht : IsTower V (al
     exact ⟨i, hi, x, hx, z, hz, E, hE, he ▸ hφm hm⟩
   obtain ⟨γ, hγ, hγb⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hf) (fun i hi ↦ by
     obtain ⟨m, h⟩ := mem_ran.mp hi
-    exact (ZFSet.pair_mem_prod.mp (hff.1 h)).2) (isCountableIn_ran hf hff)
+    exact (ZFSet.pair_mem_prod.mp (hff.1 h)).2) (isCountableIn_ran_of_isFunc_omega hf hff)
   have hbd {m x i z E : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (he : apply φ m = Tup x i z E) :
       i ∈ γ := by
     obtain ⟨x', -, z', -, E', -, h⟩ := hfi m hm
@@ -104,7 +97,7 @@ private theorem exists_spreads (hB : B ∈ V) (hT : T ∈ V) (ht : IsTower V (al
   obtain ⟨s, hs, hγs, hrs⟩ : ∃ s ∈ aleph1In V, (γ = s ∨ γ ∈ s) ∧ (r = s ∨ r ∈ s) := by
     rcases (ho.mem hγ).mem_trichotomous (ho.mem hr) with h | h | h
     exacts [⟨r, hr, .inr h, .inl rfl⟩, ⟨r, hr, .inl h, .inl rfl⟩, ⟨γ, hγ, .inl rfl, .inr h⟩]
-  refine ⟨ran φ, ran_mem hφ, fun w hw ↦ ?_, isCountableIn_ran hφ hφf, s, hs,
+  refine ⟨ran φ, ran_mem hφ, fun w hw ↦ ?_, isCountableIn_ran_of_isFunc_omega hφ hφf, s, hs,
     fun δ hδ hsδ k hk ↦ ?_⟩
   · obtain ⟨m, h⟩ := mem_ran.mp hw
     exact (ZFSet.pair_mem_prod.mp (hφf.1 h)).2
@@ -397,7 +390,7 @@ theorem exists_guesses (hD : DiamondStarIn V) (hB : B ∈ V) (ht : IsTower V (al
         refine ⟨E, (hLm hδ hsP hk).mpr ⟨hE, ξ, ZFSet.mem_inter.mpr ⟨ZFSet.mem_sep.mpr
           ⟨hξ, _, hUZ hEU, hξh⟩, hδN.mpr ⟨hξN, hξ⟩⟩, x, hx, i, hi, z, hz, hξh, hkx, hb⟩,
           fun y hy ↦ hδN.mpr ⟨hm.countable_subset hE'
-            (CccPrecaliber.isCountableIn_of_finite (trans h4 hE) hEm.2) hy, hEm.1 hy⟩, hEc⟩)
+            (isCountableIn_of_finite (trans h4 hE) hEm.2) hy, hEm.1 hy⟩, hEc⟩)
       a ha hδa n hn
     obtain ⟨-, ξ, hξ, x, hx, i, hi, z, hz, hξh, hkx, hb⟩ := (hLm hδ hsP hk).mp hF
     obtain ⟨hξX, hξδ⟩ := ZFSet.mem_inter.mp hξ

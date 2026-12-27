@@ -67,7 +67,7 @@ theorem ElementReads.eventually (h : Base M.carrier X S)
   have hf := h.test_mem (ZFSet.mem_sep.mp hr.1).1
   have hd : Definable1 M.carrier fun q ↦ ∀ z ∈ q, atLetter f ∅ z = v x := by
     unfold atLetter
-    zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]
+    zfdef
   obtain ⟨q, hq, hh, -⟩ := x.property.meets_definable_denseBelow hp hd fun u hu hle ↦ by
     obtain ⟨r, h₁, h₂, h₃⟩ := hr.2.2 p (he.parts ha).1 _ hv' ha u hu (C.sets.subset hle)
     exact ⟨r, h₁, (C.le_iff h₁ hu).mpr h₂, h₃⟩

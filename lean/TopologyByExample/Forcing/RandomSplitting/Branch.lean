@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
 public import TopologyByExample.Forcing.RandomSplitting.New
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -65,7 +67,8 @@ theorem works_of_ready (hG : IsGeneric (B.poset B.index_top) G)
     pair_apply_mem hiF ((dom_eq_of_isFunc hif).symm ▸ hξ)
   obtain ⟨ξ, hξ, hζξ, hst⟩ := exists_reflect hG hα hl hζ hiM hif hii
     (definable_ready hN (hN (B.index_mem hα')) (hN hiM) (hN hE) (hN he) (hN hd.mem) (hN hc.mem)
-      (trans (hN (B.index_mem hα')) hζ) (hN (fin_mem aleph1In_mem hF))) hT' hT's hT'r
+      (trans (hN (B.index_mem hα')) hζ) (hN (mem_of_mem_finSubsetsIn aleph1In_mem hF))) hT' hT's
+      hT'r
   have hξ' := B.index_of_mem hα' hξ
   have hsub := B.subset_of_mem hα' hξ
   have hNξ := ground_subset hG hξ'
@@ -73,11 +76,11 @@ theorem works_of_ready (hG : IsGeneric (B.poset B.index_top) G)
   have hX := isGenExt_quot hG hξ' hα' hsub
   obtain ⟨p₀, hp₀⟩ := hX.nonempty
   refine (hX.works_of_dense (h2.symm ▸ hi) (definable_catches hNξ (hNξ (B.index_mem hα')) (hNξ hiM)
-      (hNξ hE) (hNξ he) (hNξ hd.mem) (hNξ hc.mem) (hNξ (fin_mem aleph1In_mem hF))
+      (hNξ hE) (hNξ he) (hNξ hd.mem) (hNξ hc.mem) (hNξ (mem_of_mem_finSubsetsIn aleph1In_mem hF))
         (hNξ (trans (two_mem M.carrier) hv))) hp₀ (fun β hβ q hq _ ↦ ?_)
           fun β hβ q hq hcat ↦ ?_)
   · have hqd := ((mem_quot hG hξ' hα' hsub).mp hq).1
-    obtain ⟨γ, hγ, hb⟩ := exists_finite_bound (N := St hG hξ')
+    obtain ⟨γ, hγ, hb⟩ := exists_aleph1In_above_finite (M := St hG hξ')
       ((((dom_finite hα' hqd).image (apply i)).insert (apply i ξ)).insert β) fun x hx ↦ by
         rcases hx with rfl | rfl | ⟨b, hb, rfl⟩
         exacts [hβ, h2.symm ▸ apply_mem_codomain hif hξ,
@@ -98,7 +101,7 @@ theorem works_of_ready (hG : IsGeneric (B.poset B.index_top) G)
     obtain rfl := hsup.unique hα' ha ha' hsup'
     have ha2 := B.index_subset hα' ha
     obtain ⟨hg, hCa⟩ := hC a ha2 ha hla.1
-    refine ⟨{δ}, fin_singleton aleph1In_mem (h2.symm ▸ hδ), fun x hx ↦
+    refine ⟨{δ}, singleton_mem_finSubsetsIn aleph1In_mem (h2.symm ▸ hδ), fun x hx ↦
       ZFSet.mem_singleton.mp hx ▸ hδS, coversBy_singleton hβδ fun η hη hle ↦ ?_⟩
     have hn := zfNat_mem_omega (idx e δ η)
     refine (hcat η hη _ hn ((hi.pair_mem_iff hδ hη).mpr rfl) fun m hm hmβ hlt ↦ ?_).imp_right

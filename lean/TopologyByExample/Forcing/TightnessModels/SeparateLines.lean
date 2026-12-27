@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
 
 /-!
@@ -72,7 +73,7 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
   have h1 := aleph1In_mem (M := M.carrier)
   have h2 := aleph2In_mem (M := M.carrier)
   have hω := omega_mem (M := M.carrier)
-  have h3 : zfNat.{u} 4 ∈ M.carrier := nat_mem 4
+  have h3 : zfNat.{u} 4 ∈ M.carrier := zfNat_mem 4
   let I := aleph1In M.carrier
   let K := ZFSet.prod I ZFSet.omega
   have hKM : K ∈ M.carrier := prod_mem h1 hω
@@ -83,9 +84,9 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
   have hsm {i} (hi : i ∈ I) : i ∈ PartitionForcing.Small M.carrier :=
     ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-  have hn1 : zfNat.{u} 1 ∈ W := nat_mem 1
-  have hn2 : zfNat.{u} 2 ∈ W := nat_mem 2
-  have hn3 : zfNat.{u} 3 ∈ W := nat_mem 3
+  have hn1 : zfNat.{u} 1 ∈ W := zfNat_mem 1
+  have hn2 : zfNat.{u} 2 ∈ W := zfNat_mem 2
+  have hn3 : zfNat.{u} 3 ∈ W := zfNat_mem 3
   let X := ZFSet.pairSep (fun z n ↦ (n = ∅ ∧ z ∈ Y) ∨ (n = zfNat 1 ∧ z ∈ B) ∨
     (n = zfNat 2 ∧ z ∈ A) ∨ (n = zfNat 3 ∧ z ∈ E₀)) (I ∪ K) (zfNat 4)
   have hX : X ∈ W := pairSep_mem (by zfdef) (hsub hL) (hsub h3)
@@ -180,14 +181,14 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
   obtain ⟨H, hH, hsubW⟩ := exists_step hG hβ
   have hcN : entry b β ∈ N := hen.symm ▸ hMN (trans small_mem hEs)
   have hgN : genericSet P U ∈ N := genericSet_mem_genericExtension _ hK.toIsFilter
-  have hBN := part_mem (n := zfNat.{u} 1) (hMN hKM) (nat_mem 1) hcN hgN
-  have hn3N : zfNat.{u} 3 ∈ N := nat_mem 3
+  have hBN := part_mem (n := zfNat.{u} 1) (hMN hKM) (zfNat_mem 1) hcN hgN
+  have hn3N : zfNat.{u} 3 ∈ N := zfNat_mem 3
   have h1N' : I ∈ N := hMN h1
   have hEN : E₀ ∈ N := hEd ▸ sep_mem_of_definable (by zfdef) h1N'
   have hgate : gate N I B₀ (part K (zfNat 1) (entry b β) (genericSet P U))
       (part K (zfNat 2) (entry b β) (genericSet P U)) = A :=
     (gate_eq (hBd.symm ▸ hag.imp_right fun h ↦ ⟨E₀, hEN, h⟩)).trans hAd
-  have hAN' := part_mem (n := zfNat.{u} 2) (hMN hKM) (nat_mem 2) hcN hgN
+  have hAN' := part_mem (n := zfNat.{u} 2) (hMN hKM) (zfNat_mem 2) hcN hgN
   have hAN := gate_mem (I := I) (B₀ := B₀) (B := part K (zfNat 1) (entry b β) (genericSet P U))
     hAN'
   have hYN := target_mem (hMN h1) hcN hgN

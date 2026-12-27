@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Mathias.Nodes
 public import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -70,7 +71,6 @@ namespace Coideal
 
 variable (hH : Coideal N H)
 
-
 include hH
 
 /-- Members belong to the model. -/
@@ -111,7 +111,6 @@ structure HCond (N : Set ZFSet.{u}) (H s A : ZFSet.{u}) : Prop extends Cond N s 
 
 variable (hH : Coideal N H)
 
-
 include hH in
 /-- Shrinking the infinite part of a condition inside the coideal. -/
 theorem HCond.shrink (h : HCond N H s A) (hX : X ∈ H) (hXA : X ⊆ A) : HCond N H s X :=
@@ -151,7 +150,7 @@ theorem HCond.of_low (h : HCond N H s A) (ht : Node s A t) {n : ZFSet.{u}}
     hX.part⟩
   rcases hn v hv with rfl | hv
   · exact hXn k hk
-  · exact mem_trans_omega (hX.inf.1 hk) hv (hXn k hk)
+  · exact mem_trans_of_mem_omega (hX.inf.1 hk) hv (hXn k hk)
 
 section Fusion
 

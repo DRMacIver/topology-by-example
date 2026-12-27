@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.StemForcing.Values
 public import TopologyByExample.Forcing.StringMeasure.Weight
 public import TopologyByExample.Forcing.TestSystems.Merge
@@ -216,7 +217,7 @@ theorem rates_mem (V : Set ZFSet.{u}) [TransitiveModel V] : rates ∈ V := by
   have hp := powersetIn_mem (prod_mem hω hω)
   have hr (e : ℕ) : rate e ∈ V := by
     have h1 := pairSep_mem (P := fun m n ↦ ZFSet.pair (zfNat e) (ZFSet.pair m n) ∈ ρ) (M := V)
-      (by have he : zfNat e ∈ V := nat_mem e; zfdef) hω hω
+      (by have he : zfNat e ∈ V := zfNat_mem e; zfdef) hω hω
     refine Eq.mp (congrArg (· ∈ V) (ZFSet.ext fun z ↦ ?_)) h1
     rw [rate, ZFSet.mem_pairSep, ZFSet.mem_pairSep]
     refine exists_congr fun m ↦ and_congr_right fun hm ↦ exists_congr fun n ↦

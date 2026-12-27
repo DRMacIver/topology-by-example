@@ -38,7 +38,7 @@ theorem CaptureIteration.Plan.Thread.complements {V : Set ZFSet.{u}} [Transitive
     have hx := h.cuts.mem
     unfold Definable2
     refine Def4.app (C.neg_def K.book) (.var 0) ?_ ?_ ?_ <;>
-      zfdef [apply_def (V := V), apply_internal (V := V), h.event_def, h.event_mem]
+      zfdef [h.event_def, h.event_mem]
   code := fun n hn ↦ by
     rw [(h.atCut hn).neg_eq]
     exact opposite_code _ ht (h.code n hn).mem

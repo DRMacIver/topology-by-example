@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Hull
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Localize
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Requests
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Separate
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Extending a forest while preserving seals
@@ -30,11 +32,6 @@ namespace TopologyByExample.Forcing.CaptureVertices
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J K J' l p D γ : ZFSet.{u}}
-
-/-- The range of a function on a countable domain is countable. -/
-theorem countable_range {I B f : ZFSet.{u}} (hi : I ∈ V) (hc : IsCountableIn V I)
-    (hf : f ∈ V) (h : ZFSet.IsFunc I B f) : IsCountableIn V (ran f) :=
-  hasInjectionIn_trans (ran_mem hf) hi omega_mem (hasInjectionIn_ran_of_func hi hf h) hc
 
 /-- A finite ordinal is countable. -/
 theorem countable_index (hl : l ∈ ZFSet.omega) : IsCountableIn V l :=
@@ -67,7 +64,7 @@ theorem Protected.seals (h : Protected V J K l p) (hJ : Forest V J) (hs : Seals 
   have hj : J ⊆ J' := fun _ ht ↦ hb (ZFSet.mem_union.mpr (.inl ht))
   intro z hz
   obtain ⟨m, hm, D, hd, rfl, hD⟩ := hs _ hz
-  refine ⟨m, hm, D, hd, rfl, fun d h ↦ enlarge (hD.1 d h) hj, fun s hsf ↦ ?_⟩
+  refine ⟨m, hm, D, hd, rfl, fun d h ↦ isFunc_mono_right (hD.1 d h) hj, fun s hsf ↦ ?_⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   choose y hy a ha T hT hsub hrest using fun i : Fin m ↦
     assign_tree hJ hJ' hl hp hb hc (apply_mem_codomain hsf (index_mem i))
@@ -82,7 +79,7 @@ theorem Protected.seals (h : Protected V J K l p) (hJ : Forest V J) (hs : Seals 
     exact fun _ hx ↦ (hrest i).2 hnew (e hx)
   obtain ⟨d, hd, hserv⟩ := h _ _ hz _ (tuple_func hy) _
     (mem_finSeqs.mpr ⟨_, hm, tuple_func ha⟩) _ hn _ (func_mem hm hJ'.mem hr)
-    (enlarge hr hJ'.sub) hfit
+    (isFunc_mono_right hr hJ'.sub) hfit
   refine ⟨d, hd, fun i hi ↦ ?_⟩
   obtain ⟨i, rfl⟩ := index_cases hi
   have e := hrT _ hi
@@ -105,7 +102,7 @@ theorem extend (hJ : Forest V J) (hc : IsCountableIn V J)
   obtain ⟨S, ht, hS⟩ := localization_demand hJ hl hγ hg hd h
   obtain ⟨r, hrf, hle, hh⟩ := (hr.and hJ ht).fusion hJ hl hp
   have hrv := func_mem hl sacksP_mem hrf
-  have hcr := countable_range (trans omega_mem hl) (countable_index hl) hrv hrf
+  have hcr := isCountableIn_ran (trans omega_mem hl) (countable_index hl) hrv hrf
   have hsub : J ∪ ran r ⊆ sacksP V := by
     intro T ht
     rcases ZFSet.mem_union.mp ht with ht | ht
@@ -117,7 +114,8 @@ theorem extend (hJ : Forest V J) (hc : IsCountableIn V J)
     (ZFSet.mem_union.mpr (.inl hJ.full))
   exact ⟨_, hJ', hc', fun _ ht ↦ hb (ZFSet.mem_union.mpr (.inl ht)),
     (hR _ fun _ hn ↦ (hh _ hn).1).seals hJ hs hl hrf hJ' hb hh', r,
-    codomain hrf (fun _ hi ↦ hb (ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, graph hrf hi⟩)))),
+    codomain hrf (fun _ hi ↦
+    hb (ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hrf hi⟩)))),
     hle, hS _ fun _ hn ↦ (hh _ hn).2⟩
 
 end TopologyByExample.Forcing.CaptureVertices

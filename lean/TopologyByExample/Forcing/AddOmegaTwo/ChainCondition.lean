@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
@@ -189,7 +190,7 @@ theorem exists_cutoff_small {A : ZFSet.{u}}
     DefinablePred.bex_const hT hA (DefinablePred.bex_const hT hA
       ((Delta0Pred.isPair hT hN 1 0 3).toDefinable.and (firstDifference_def 2 1 0)))
   have hDA : HasInjectionIn M D (ZFSet.prod A A) := by
-    refine hasInjectionIn_of_uniqueCode hD (TransitiveModel.prod_mem hA hA) hR ?_ ?_
+    refine hasInjectionIn_of_selector hD (TransitiveModel.prod_mem hA hA) hR ?_ ?_
     · intro β hβ
       obtain ⟨_, X, hX, Y, hY, hd⟩ := ZFSet.mem_sep.mp hβ
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hX, hY⟩, X, hX, Y, hY, rfl, hd⟩
@@ -349,7 +350,7 @@ private theorem exists_code {D e p : ZFSet.{u}} (heM : e ∈ M)
         (TransitiveModel.empty_mem M)).toDefinable.and
         (DefinablePred.reindex hR (fun | 0 => 1 | _ => 0)))
   have hEd : HasInjectionIn M E (dom p) := by
-    refine hasInjectionIn_of_uniqueCode hEM hd hR ?_ ?_
+    refine hasInjectionIn_of_selector hEM hd hR ?_ ?_
     · intro Z hZ
       obtain ⟨_, x, hx, _, hr⟩ := ZFSet.mem_sep.mp hZ
       exact ⟨x, hx, hr⟩
@@ -429,7 +430,7 @@ theorem addOmega2Poset_hasKappaCC_of_power (hpower : PowerOneLeTwoIn M)
     obtain ⟨b, hb⟩ := mem_dom.mp hx
     exact mem_dom.mpr ⟨b, ZFSet.mem_sUnion.mpr ⟨p, hp, hb⟩⟩
   have hBC : HasInjectionIn M B (Codes M) := by
-    refine hasInjectionIn_of_uniqueCode hBM codes_mem (encodes_def hDM heM) ?_ ?_
+    refine hasInjectionIn_of_selector hBM codes_mem (encodes_def hDM heM) ?_ ?_
     · intro p hp
       obtain ⟨hpM, _, hfn, hs⟩ := (mem_addOmega2Poset_P hκM).mp (hAnti.1 (hBA hp))
       exact exists_code heM he hpM (hsub p hp) hs hfn

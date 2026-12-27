@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.MeasuredModel.Stage
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.Model.Naturals
@@ -106,7 +107,7 @@ theorem functions_mem (h : IsBase V ι r U) : functions V U ∈ V := by
   have hPω := powersetIn_mem hω
   have hr := h.mem
   obtain ⟨π, hπ, hp⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
-  have h2 : zfNat.{u} 2 ∈ V := nat_mem 2
+  have h2 : zfNat.{u} 2 ∈ V := zfNat_mem 2
   have hS := sep_mem_of_definable (P := fun z ↦ ∃ α ∈ aleph1In V, ∃ q ∈ ZFSet.omega.{u},
     ∃ v ∈ ZFSet.omega.{u}, z = ZFSet.pair α (ZFSet.pair q v) ∧
       ∃ w ∈ powersetIn V ZFSet.omega, ZFSet.pair α w ∈ r ∧ ∃ i ∈ ZFSet.omega.{u},

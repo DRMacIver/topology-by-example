@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -127,15 +129,13 @@ theorem tr_rights (ho : ZFSet.pair d (ZFSet.pair f a) ∈ objects V S b) :
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
   exact ⟨hβ, ht, h⟩
 
-private theorem seqs_mem : (Seqs : ZFSet.{u}) ∈ V := finSeqs_mem_of_mem omega_mem
-
 /-- The set of objects belongs to the model. -/
 theorem objects_mem (hS : S ∈ V) (hb : b ∈ V) : objects V S b ∈ V := by
   have h := definable_tr hS
   have hW := aleph1In_mem (M := V)
   have hω := omega_mem (M := V)
   have hF := finSets_mem (N := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   exact sep_mem_of_definable (by unfold Apart Same; zfdef [h])
     (prod_mem hW (prod_mem hs hF))
 
@@ -147,7 +147,7 @@ theorem isApprox (hS : S ∈ V) (hb : b ∈ V) (hc : ∀ d ∈ aleph1In V, ∀ e
   have hW := aleph1In_mem (M := V)
   have hω := omega_mem (M := V)
   have hF := finSets_mem (N := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hO := objects_mem hS hb
   have ho := isOrdinal_aleph1In (M := V)
   have hC : listing V S b ∈ V := by
@@ -244,7 +244,7 @@ theorem isApprox (hS : S ∈ V) (hb : b ∈ V) (hc : ∀ d ∈ aleph1In V, ∀ e
 theorem objects_small (hS : S ∈ V) (hb : b ∈ V) :
     HasInjectionIn V (objects V S b) (aleph1In V) := by
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hF := finSets_mem (N := V)
   have hO := objects_mem hS hb
   have hc := isCardinalIn_aleph1In (M := V)

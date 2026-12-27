@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Build
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The hereditarily finite configurations over a set of reals
@@ -50,7 +51,7 @@ theorem infinite_real (h : ZFSet.IsFunc ZFSet.omega ZFSet.omega x) :
   have hi : Function.Injective g := fun _ _ h ↦ zfNat_injective (ZFSet.pair_inj.mp h).1
   exact (Set.infinite_range_of_injective hi) (hf.subset (by
     rintro _ ⟨n, rfl⟩
-    exact graph h (zfNat_mem_omega n)))
+    exact pair_apply_mem_of_isFunc h (zfNat_mem_omega n)))
 
 namespace HF
 

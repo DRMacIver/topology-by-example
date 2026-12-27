@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Homogeneous
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
@@ -295,7 +296,7 @@ private theorem exists_slim (hv : D.Valid V) (hMV : M ⊆ V) {hT : T ∈ V} {hY 
   let m := max k m₀
   obtain ⟨t₀, ht₀, -, htl⟩ := hq.tree.exists_above hq.ne (n := m) (by rw [lh_empty]; omega)
   have ht₀V := trans hqV ht₀
-  have hmV := nat_mem (V := V) m
+  have hmV := zfNat_mem (M := V) m
   let S := ZFSet.pairSep (fun i x ↦ ∃ t ∈ q, t₀ ⊆ t ∧
     ((i ∈ zfNat m ∧ dom t = zfNat m) ∨ (zfNat m ⊆ i ∧ dom t = insert i i)) ∧
       ZFSet.pair (cone q t) (ZFSet.pair i x) ∈ E) ZFSet.omega X

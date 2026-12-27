@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Templates
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Preserves
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Simultaneous rank bounds for sign requirements
@@ -57,7 +58,7 @@ theorem exists_bound (ξ) (hξ : ξ ∈ aleph1In V) (u) (hu : u ∈ templates (t
     let b := (Fintype.equivFin {x // x ∈ H}).symm
     obtain ⟨v, hv, hv', e, he, hex⟩ := C.motive_test h hs hf hcc hc (early_sub hw) hsu.1
       (binary_row (h.algebra hs) (early_sub hg)) (motive a b hsu.2.1 hH) d n (bits a c)
-    obtain ⟨η, hη, hvη, heη⟩ := higher (hr.rank hv) (hr.rank he)
+    obtain ⟨η, hη, hvη, heη⟩ := exists_mem_aleph1In_above (hr.rank hv) (hr.rank he)
     refine ⟨η, hη, fun _ U hu hu' t ht hready Z _ hgrade ↦ ?_⟩
     have hguide := (PositiveCone.guiding_iff (C := C) h hs hu).mp hu'
     have hh := decode a b hsu.2.1 hH hn hready

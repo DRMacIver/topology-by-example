@@ -70,12 +70,12 @@ theorem gives_prune (h : Code P (space V) Z) :
     Gives (prune P Z) p β t ↔ Gives Z p β t ∧
       ∀ γ ∈ aleph1In V, β ⊆ γ → Reaches P Z p t γ := by
   refine ⟨fun he ↦ ?_, fun ⟨he, hr⟩ ↦ ?_⟩
-  · obtain ⟨-, -, ha, _, _, _, _, eq, hr⟩ := pair_mem_sep.mp he
+  · obtain ⟨-, -, ha, _, _, _, _, eq, hr⟩ := pair_mem_pairSep.mp he
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp eq
     exact ⟨ha, hr⟩
   obtain ⟨hp, ha⟩ := h.parts he
   obtain ⟨hβ, ht⟩ := ZFSet.pair_mem_prod.mp ha
-  exact pair_mem_sep.mpr ⟨hp, ha, he, β, hβ, t, ht, rfl, hr⟩
+  exact pair_mem_pairSep.mpr ⟨hp, ha, he, β, hβ, t, ht, rfl, hr⟩
 
 /-- Characterization of the pruned collection at the generic. -/
 theorem prune_iff (h : Code P (space V) Z) (hg : IsGeneric P G) :

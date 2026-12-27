@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
@@ -101,7 +102,7 @@ theorem ext_succ_subset (hβ : β ∈ aleph2In M.carrier)
     (hV : B.ext β (B.res G β) ⊆ V) (hc : B.coord G β ∈ V) : B.ext (insert β β) G ⊆ V := by
   have hi := B.index_succ hβ
   have hil := B.index_lt hβ
-  have hK := res_generic hi hil (sub_succ β) hG
+  have hK := res_generic hi hil (subset_insert_self β) hG
   have hMV := (subset_ext hil hK).trans hV
   refine ext_subset hi hG hMV ?_
   obtain ⟨k, hk⟩ : ∃ k, k = B.gset β (B.res G β) := ⟨_, rfl⟩
@@ -115,7 +116,7 @@ theorem ext_succ_subset (hβ : β ∈ aleph2In M.carrier)
     ext p
     rw [mem_gset hi hG, ZFSet.mem_sep, hk, mem_gset hil hK]
     constructor
-    · exact fun hp ↦ ⟨hG.subset hp, restrict_mem_res hi hil (sub_succ β) hG hp,
+    · exact fun hp ↦ ⟨hG.subset hp, restrict_mem_res hi hil (subset_insert_self β) hG hp,
         fun ζ hζ h ↦ mem_coord.mpr ⟨hζ, p, hp, h⟩⟩
     · exact fun ⟨h1, h2, h3⟩ ↦ mem_of_top hβ hG h1 h2.1 fun ζ h ↦
         h3 ζ (pair_mem_condition hi h1 h).2.1 h
@@ -130,7 +131,7 @@ theorem exists_recolour (h : B.IsCoded C) (hn : IsFirst M C n) (hβ : β ∈ ale
       B.ext (insert β β) G = B.ext (insert β β) G' ∧ (n ∈ B.coord G' β ↔ col) := by
   have hi := B.index_succ hβ
   have hil := B.index_lt hβ
-  have hK := res_generic hi hil (sub_succ β) hG
+  have hK := res_generic hi hil (subset_insert_self β) hG
   have := ext_model hil hK
   obtain ⟨e, heN, he⟩ := h.copy' hβ hK rfl
   obtain ⟨g, hg, hc, hV⟩ := exists_exchanged he (subset_ext hil hK aleph1In_mem)
@@ -139,8 +140,8 @@ theorem exists_recolour (h : B.IsCoded C) (hn : IsFirst M C n) (hβ : β ∈ ale
   refine ⟨G', hG', hr, ?_, hc⟩
   have h1 := ext_model hi hG
   have h2 := ext_model hi hG'
-  have h3 := ext_res_subset hi hil (sub_succ β) hG
-  have h4 := ext_res_subset hi hil (sub_succ β) hG'
+  have h3 := ext_res_subset hi hil (subset_insert_self β) hG
+  have h4 := ext_res_subset hi hil (subset_insert_self β) hG'
   refine (ext_succ_subset hβ hG (hr ▸ h4) ?_).antisymm (ext_succ_subset hβ hG' (hr ▸ h3) ?_)
   · exact (hV _ h2 (hr ▸ h4)).mpr (coord_mem_ext hi hG' (ZFSet.mem_insert _ _))
   · exact (hV _ h1 h3).mp (coord_mem_ext hi hG (ZFSet.mem_insert _ _))
@@ -163,8 +164,9 @@ theorem exists_shift (h : B.IsCoded C) (hn : IsFirst M C n) (hα : B.Index α) (
   obtain ⟨H, H', hH, hH', h1, h2, hpH, ht⟩ := exists_twin h hα hi hsα hL hL' he (hG.subset hp)
     (restrict_mem_res hα hi hsα hG hp)
   refine ⟨H, H', hH, hH', ?_, hpH, ⟨?_, ht⟩, ?_⟩
-  · rw [← res_res hi hil (sub_succ β), h1, res_res hi hil (sub_succ β)]
-  · rw [← res_res hi hil (sub_succ β), h1, ← hr, ← h2, res_res hi hil (sub_succ β)]
+  · rw [← res_res hi hil (subset_insert_self β), h1, res_res hi hil (subset_insert_self β)]
+  · rw [← res_res hi hil (subset_insert_self β), h1, ← hr, ← h2,
+      res_res hi hil (subset_insert_self β)]
   · rwa [← coord_res hα hi hsα hH' (ZFSet.mem_insert _ _), h2]
 
 /-- The property of the earlier stages gives the property of a limit stage. -/

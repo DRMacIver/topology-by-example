@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 public import TopologyByExample.Forcing.Capture.Localize.Read.Names
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Localization from a ground bound on names
@@ -31,7 +32,6 @@ open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H S L E D F T m n z t x y i j k u v f : ZFSet.{u}} {G : Set ZFSet.{u}} {J : C.Iter f j}
@@ -50,7 +50,7 @@ theorem Global.ground (h : Global J X) (hc : HasCCC M.carrier J.poset)
   have ht' := ht
   rw [tuples_ext hv hx hm] at ht'
   refine (h _ hg _ ht').mono fun n hn ↦ ?_
-  have htj := graph (hf.value (hv ha.values) ht) (zfNat_mem_omega n)
+  have htj := pair_apply_mem_of_isFunc (hf.value (hv ha.values) ht) (zfNat_mem_omega n)
   have hj := hf.allowed _ ht htj
   exact hn _ hj ((he' _ hj _ ht').mpr htj)
 

@@ -86,7 +86,7 @@ theorem Valid.enlarge (hp : C.Valid i p) {hi : i ∈ V} (hg : g ∈ (C.sys.poset
   have hpm := hp.mem
   have hR : Definable2 V R := by
     unfold R
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   have H : ∀ j n, ZFSet.pair j n ∈ g → ∃ ξ ∈ aleph1In V, R j (ZFSet.pair n ξ) := by
     intro j n hn
     by_cases hj : j ∈ dom p

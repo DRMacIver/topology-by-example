@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.InternalNull.Levels
+public import TopologyByExample.Forcing.Sequence.Nodes
 
 /-!
 # Pruned trees from positive intersections with cylinders
@@ -34,18 +35,6 @@ structure Supports (T : ZFSet.{u}) (K : Set Bits) : Prop where
 
 variable {s m T : ZFSet.{u}} {K : Set Bits}
 
-private theorem restrict_binary (hs : s ∈ rndBinSeqs) (hm : m ∈ omega) (hl : m ⊆ dom s) :
-    restrict s m ∈ rndBinSeqs := by
-  obtain ⟨n, _, hf⟩ := mem_finSeqs.mp hs
-  rw [dom_eq_of_isFunc hf] at hl
-  refine mem_finSeqs.mpr ⟨m, hm, ?_, ?_⟩
-  · intro z hz
-    obtain ⟨hz, a, ha, b, rfl⟩ := mem_restrict.mp hz
-    exact pair_mem_prod.mpr ⟨ha, (pair_mem_prod.mp (hf.1 hz)).2⟩
-  · intro a ha
-    obtain ⟨b, hb, hu⟩ := hf.2 a (hl ha)
-    exact ⟨b, mem_restrict.mpr ⟨hb, a, ha, b, rfl⟩, fun _ h => hu _ (mem_restrict.mp h).1⟩
-
 private theorem child (hs : s ∈ rndBinSeqs) (hp : 0 < μ.real (K ∩ cylinder s)) :
     ∃ b ∈ zfNat 2, 0 < μ.real (K ∩ cylinder (insert (pair (dom s) b) s)) := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
@@ -70,7 +59,7 @@ private theorem child (hs : s ∈ rndBinSeqs) (hp : 0 < μ.real (K ∩ cylinder 
 
 theorem Supports.pruned (h : Supports T K) (hp : 0 < μ.real K) : rndIsPrunedTree T := by
   refine ⟨⟨h.subset, fun s hs m hm hl => ?_⟩, ?_, fun s hs => ?_⟩
-  · refine (h.test _ (restrict_binary (h.subset hs) hm hl)).mpr ?_
+  · refine (h.test _ (restrict_mem_rndBinSeqs (h.subset hs) hm hl)).mpr ?_
     refine ((h.test _ (h.subset hs)).mp hs).trans_le (measureReal_mono ?_)
     exact fun _ hx => ⟨hx.1, fun _ _ he => hx.2 _ _ (mem_restrict.mp he).1⟩
   · have he : (∅ : ZFSet.{u}) ∈ rndBinSeqs :=

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.PartitionTight.Closure
@@ -88,7 +89,7 @@ theorem exists_coherent (heV : e ∈ V) (hec : IsCountableIn V e) (he : ∀ d �
           obtain ⟨c, hc, h⟩ := exists_countable_bound heV hec
             (R := fun d β ↦ ZFSet.pair R (ZFSet.pair γ' β) ∈ d)
             (by have := trans h1 hγ'; zfdef) fun d hd ↦ he d hd R hR γ' hγ'
-          obtain ⟨m, hm, h4, h5⟩ := exists_max hc (isLimitOrdinal_aleph1In.2.2 γ' hγ')
+          obtain ⟨m, hm, h4, h5⟩ := exists_aleph1In_upper hc (isLimitOrdinal_aleph1In.2.2 γ' hγ')
           exact ⟨m, hm, γ', h5 (ZFSet.mem_insert _ _), h2, h3, fun d hd ↦
             let ⟨β, hβ, h⟩ := h d hd
             ⟨β, h4 hβ, h⟩⟩

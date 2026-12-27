@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.LadderRows.Extend
 public import TopologyByExample.Forcing.TreePoset.Definable
@@ -140,15 +141,16 @@ def ladderPoset : ForcingPoset V where
   le_subset := fun z hz ↦ by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ pair_mem_sep.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, fun _ h ↦ h₁ (h₂ h)⟩
-  le_one := fun p hp ↦ pair_mem_sep.mpr ⟨hp, empty_mem_conds, ZFSet.empty_subset _⟩
+    obtain ⟨hp, -, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ h ↦ h₁ (h₂ h)⟩
+  le_one := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, empty_mem_conds, ZFSet.empty_subset _⟩
 
 /-- The order of the poset is reverse inclusion. -/
-theorem le_iff : (ladderPoset V x).Le p q ↔ p ∈ conds V x ∧ q ∈ conds V x ∧ q ⊆ p := pair_mem_sep
+theorem le_iff : (ladderPoset V x).Le p q ↔ p ∈ conds V x ∧ q ∈ conds V x ∧ q ⊆ p :=
+  pair_mem_pairSep
 
 /-- **Uniform definability.** One formula defines the order in every transitive model. -/
 theorem uniform_le : Uniform.{u} fun V _ ρ ↦ (ladderPoset V (ρ 2)).Le (ρ 0) (ρ 1) := by
@@ -231,7 +233,7 @@ theorem System.exists_le (hp : p ∈ conds V (param (aleph1In V) E L)) (hΦ : Φ
   obtain ⟨hpV, hg, hc⟩ := S.mem_conds.mp hp
   obtain ⟨Ψ, hΨ, hΨc, hΨf, hm⟩ := S.exists_colours hp
   obtain ⟨γ, hγ, hh⟩ := S.exists_height hp
-  obtain ⟨δ, hδ, hγδ, hβδ⟩ := TreePoset.exists_max hγ hβ
+  obtain ⟨δ, hδ, hγδ, hβδ⟩ := exists_aleph1In_upper hγ hβ
   obtain ⟨q, hq, hqg, hqc, hpq, -, hd, -⟩ := exists_extend (g := ∅) S hpV hg hδ
     (fun f y k h ↦ hγδ (hh f y k h)) (union_mem hΦ hΨ) (isCountableIn_union hΦ hΨ hΦc hΨc)
     (fun f hf ↦ (ZFSet.mem_union.mp hf).elim (hΦf f) (hΨf f))

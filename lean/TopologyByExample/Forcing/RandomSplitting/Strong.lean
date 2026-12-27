@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -197,18 +199,19 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   have hkN := trans hKN hk
   have hαN := trans hO hα
   have hcv := definable_covIn he hh
-  have hFN := fin_mem hO hF
+  have hFN := mem_of_mem_finSubsetsIn hO hF
   refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
       CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
     (fun β hβ q hq _ ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,
-      (covIn_iff hi hO (fin_subset hO hA) hβ).mp h4⟩
+      (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h4⟩
   · obtain ⟨α', hα', hb⟩ := hs.exists_bound hq
-    obtain ⟨α₁, hα₁, hb₁⟩ := exists_finite_bound ((Set.finite_singleton α').insert α)
+    obtain ⟨α₁, hα₁, hb₁⟩ := exists_aleph1In_above_finite ((Set.finite_singleton α').insert α)
       fun x hx ↦ by rcases hx with rfl | rfl <;> assumption
     obtain ⟨A, hA, hAc, h3⟩ := hw k hk hkρ α₁ hα₁ β hβ
     have hAm {γ : ZFSet.{u}} (hγ : γ ∈ A) := mem_cell.mp (hAc hγ)
-    obtain ⟨s, hs', h4, h5⟩ := hs.exists_amalg hX hf hq (finite_of_mem_fin hO hA) fun γ hγ ↦ by
+    obtain ⟨s, hs', h4, h5⟩ :=
+      hs.exists_amalg hX hf hq (finite_of_mem_finSubsetsIn hO hA) fun γ hγ ↦ by
       obtain ⟨h5, h6, ρ', -, -, h7⟩ := hAm hγ
       exact ⟨(hgm h7).1, fun η hη ↦ mem_aleph1In_trans h5 (mem_aleph1In_trans hα₁ (hb η hη)
         (hb₁ α' (.inr rfl))) h6⟩
@@ -218,7 +221,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     exact ⟨mem_aleph1In_trans h6 (hb₁ α (.inl rfl)) h7, ρ', h8, h9,
       hT.mono _ (hf.apply_mem γ h11) s hs' _ (h5 γ hγ) h12⟩
   · obtain ⟨h5, ρ', h6, h7, h8⟩ := h3 γ hγ
-    have h9 := fin_subset hO hA hγ
+    have h9 := subset_of_mem_finSubsetsIn hO hA hγ
     exact mem_cell.mpr ⟨h9, h5, ρ', h6, h7, (hrT h9 h6).mpr ⟨q, hq, h8⟩⟩
 
 /-! ### Conditions with colours and labels -/

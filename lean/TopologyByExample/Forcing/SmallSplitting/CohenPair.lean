@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.SouslinExtension.Profile
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -116,7 +117,7 @@ private theorem exists_code (he : Definable3 N (fun n x y ↦ de ℕ n = e x y))
     | 1, _ => exact .inr ⟨β, ⟨hβ, h⟩, rfl⟩
   let g (x : ZFSet.{u} × ℕ) : ZFSet.{u} := ZFSet.pair x.1 (en (Nat.pair x.2
     (if ZFSet.pair x.1 (zfNat 1) ∈ w x.2 then 1 else 0)))
-  obtain ⟨σ, hσ, hσm⟩ := IndependentSplitting.exists_fin hP (hF.image g) (by
+  obtain ⟨σ, hσ, hσm⟩ := exists_mem_finSubsetsIn hP (hF.image g) (by
     rintro _ ⟨x, hx, rfl⟩
     exact ZFSet.pair_mem_prod.mpr ⟨hO.isTransitive _ hα hx.1, en_mem_omega _⟩)
   have hdec {β : ZFSet.{u}} {i v : ℕ} : Dec σ β i v ↔
@@ -171,7 +172,7 @@ theorem souslinPairIn_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
   have hpairs : pairs (M.extend _ hG).carrier ⊆ pairs M.carrier := fun x hx ↦ by
     obtain ⟨α, hα, σ, hσ, rfl, hp⟩ := ZFSet.mem_pairSep.mp hx
     refine mem_pairs.mpr ⟨h1 ▸ hα, ?_, hp⟩
-    exact IndependentSplitting.fin_of_subset hP (finite_of_mem_fin (prod_mem hOm omega_mem) hσ)
+    exact mem_finSubsetsIn_of_finite hP (finite_of_mem_finSubsetsIn (prod_mem hOm omega_mem) hσ)
       (h1 ▸ ((mem_finSubsetsIn (prod_mem hOm omega_mem)).mp hσ).2.1)
   let R (a x : ZFSet.{u}) : Prop := ∃ t ∈ tree (M.extend _ hG).carrier (real G) e 0,
     ∃ s ∈ tree (M.extend _ hG).carrier (real G) e 1, a = ZFSet.pair t s ∧

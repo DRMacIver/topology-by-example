@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 
@@ -83,8 +84,8 @@ private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (reals V) e)
   push Not at h2 h3
   obtain ⟨L, hL, hLα, X, hX, h2⟩ := h2 ⟨_, hA, hp, .inl rfl⟩
   obtain ⟨L', hL', hLα', X', hX', h3⟩ := h3 ⟨_, hA, hp, .inr rfl⟩
-  obtain ⟨M, hM, hMm⟩ := exists_fin h1 ((CccPrecaliber.finite_of_mem_fin h1 hL).union
-    (CccPrecaliber.finite_of_mem_fin h1 hL')) fun x hx ↦ hx.elim
+  obtain ⟨M, hM, hMm⟩ := exists_mem_finSubsetsIn h1 ((finite_of_mem_finSubsetsIn h1 hL).union
+    (finite_of_mem_finSubsetsIn h1 hL')) fun x hx ↦ hx.elim
       (((mem_finSubsetsIn h1).mp hL).2.1 ·) (((mem_finSubsetsIn h1).mp hL').2.1 ·)
   obtain ⟨n, hn, h4⟩ := h M hM (fun x hx ↦ ((hMm x).mp hx).elim (hLα ·) (hLα' ·)) _
     (hFi X hX X' hX')
@@ -109,13 +110,13 @@ theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
   obtain ⟨e, he, hef, hes⟩ := hasSurjectionIn_of_hasInjectionIn hP h1 hω hCH
   obtain ⟨f, hf, hstep⟩ := exists_ord_seq_of_step h1 hO hP hω (next_def he hF)
     fun α hα r _ hrf hprev ↦ next_exists hef hFs hFi hα fun L hL hLα X hX ↦ by
-      have hLf := CccPrecaliber.finite_of_mem_fin h1 hL
+      have hLf := finite_of_mem_finSubsetsIn h1 hL
       rcases Set.eq_empty_or_nonempty {x | x ∈ L} with h0 | hne
       · obtain ⟨n, hn⟩ := (ZFSet.eq_empty_or_nonempty X).resolve_left fun h ↦ hF0 (h ▸ hX)
         exact ⟨n, hn, fun ξ hξ ↦ (h0.le hξ).elim⟩
       obtain ⟨μ, hμ, hmax⟩ := Set.exists_max_image _ ZFSet.rank hLf hne
       have hLo {ξ} (hξ : ξ ∈ L) := ((mem_finSubsetsIn h1).mp hL).2.1 hξ
-      obtain ⟨L', hL', hm⟩ := exists_fin h1 (s := {x | x ∈ L ∧ x ≠ μ})
+      obtain ⟨L', hL', hm⟩ := exists_mem_finSubsetsIn h1 (S := {x | x ∈ L ∧ x ≠ μ})
         (hLf.subset fun x h ↦ h.1) fun x hx ↦ hLo hx.1
       have hlt {x} (hx : x ∈ L) (hxμ : x ≠ μ) : x ∈ μ := by
         rcases ZFSet.IsOrdinal.mem_trichotomous (hO.mem (hLo hx)) (hO.mem (hLo hμ)) with
@@ -136,7 +137,7 @@ theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
   -- finitely many of the sets and a member of `F` have a common element
   have hcon (s : Set ZFSet.{u}) (hs : s.Finite) (hso : ∀ x ∈ s, x ∈ aleph1In V) (X) (hX : X ∈ F) :
       ∃ n ∈ X, ∀ ξ ∈ s, n ∈ apply f ξ := by
-    obtain ⟨L, hL, hm⟩ := exists_fin h1 hs hso
+    obtain ⟨L, hL, hm⟩ := exists_mem_finSubsetsIn h1 hs hso
     obtain ⟨β, hβ, hb⟩ : ∃ β ∈ aleph1In V, ∀ x ∈ L, x ∈ β := by
       rcases s.eq_empty_or_nonempty with rfl | hne
       · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun x hx ↦ ((hm x).mp hx).elim⟩

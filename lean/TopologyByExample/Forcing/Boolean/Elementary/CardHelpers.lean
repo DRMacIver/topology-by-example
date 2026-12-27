@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Size
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -81,46 +82,11 @@ theorem isCardinalIn_omega {V : Set ZFSet.{u}} [TransitiveModel V] :
     have hle := Fintype.card_le_of_injective _ hfinj
     simp at hle⟩
 
-/-- Every externally finite set `s ∈ V` is countable in `V`. -/
-theorem finite_isCountableIn {V : Set ZFSet.{u}} [TransitiveModel V]
-    {s : ZFSet.{u}} (hsV : s ∈ V) (hfin : Set.Finite {x | x ∈ s}) :
-    IsCountableIn V s := by
-  classical
-  let l := hfin.toFinset.toList
-  let f := ZFSet.range fun i : Fin l.length ↦ ZFSet.pair l[i] (zfNat i.val)
-  have hfm : f ∈ V := by
-    have heq : (List.ofFn fun i : Fin l.length ↦ ZFSet.pair l[i] (zfNat i.val)).foldr
-        insert (∅ : ZFSet.{u}) = f := ZFSet.ext fun p ↦ by
-      rw [mem_list_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
-    exact heq ▸ list_foldr_insert_mem _ fun _ hp ↦ by
-      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
-      exact pair_mem (trans hsV ((Set.Finite.mem_toFinset hfin).mp
-        (Finset.mem_toList.mp (List.getElem_mem i.isLt))))
-        (trans omega_mem (zfNat_mem_omega i.val))
-  refine ⟨f, hfm, ⟨fun _ hp ↦ let ⟨i, he⟩ := ZFSet.mem_range.mp hp
-      he ▸ ZFSet.pair_mem_prod.mpr ⟨(Set.Finite.mem_toFinset hfin).mp
-        (Finset.mem_toList.mp (List.getElem_mem i.isLt)), zfNat_mem_omega i.val⟩,
-    fun x hx ↦ by
-      have hxl : x ∈ l := Finset.mem_toList.mpr ((Set.Finite.mem_toFinset hfin).mpr hx)
-      obtain ⟨i, hi, e⟩ := List.mem_iff_getElem.mp hxl
-      exact ⟨zfNat i, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, congrArg (fun a ↦ ZFSet.pair a _) e⟩,
-        fun _ hy ↦ by
-          obtain ⟨j, hj⟩ := ZFSet.mem_range.mp hy
-          obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hj
-          have hji : j = ⟨i, hi⟩ :=
-            (List.nodup_iff_injective_getElem.mp (Finset.nodup_toList hfin.toFinset))
-              (show l[j.val] = l[i] from h1.trans e.symm)
-          rw [← h2, hji]⟩⟩,
-    fun _ _ _ _ _ _ h1 h2 ↦ by
-      obtain ⟨i, hi⟩ := ZFSet.mem_range.mp h1; obtain ⟨j, hj⟩ := ZFSet.mem_range.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hi; obtain ⟨rfl, he⟩ := ZFSet.pair_inj.mp hj
-      exact congrArg (fun k : Fin l.length ↦ l[k]) (Fin.ext (zfNat_injective he).symm)⟩
-
 /-- Every externally finite set `s ∈ V` injects into `ω₁^V`. -/
 theorem finite_hasInjectionIn_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V]
     {s : ZFSet.{u}} (hsV : s ∈ V) (hfin : Set.Finite {x | x ∈ s}) :
     HasInjectionIn V s (aleph1In V) :=
-  hasInjectionIn_trans hsV omega_mem aleph1In_mem (finite_isCountableIn hsV hfin)
+  hasInjectionIn_trans hsV omega_mem aleph1In_mem (isCountableIn_of_finite hsV hfin)
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
 
 /-- Every binary Souslin tree in `V` injects into `ω₁^V`. -/

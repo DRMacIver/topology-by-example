@@ -179,9 +179,9 @@ theorem definable_isPoint (hE : E ∈ V) (hk : k ∈ V) (hB : B ∈ V) (hK : K �
   · exact .mem' (.pair (.var 3) (.var 2)) (.var 4)
   · exact .mem' (.var 0) (.const hK)
   · exact .ball' (.var 2) (.mem' (.pair h₃.shift.shift.shift.shift.shift.shift.shift.shift
-      (defTerm_apply hB (.var 0))) (.const hk))
+      (.apply (.const hB) (.var 0))) (.const hk))
   · exact definable_inside hk (.var 5) h₃.shift.shift.shift.shift.shift.shift.shift (.var 0)
-  · exact definable2_almostSubset.app (defTerm_inter (.var 0) (defTerm_apply hB (.var 1)))
+  · exact definable2_almostSubset.app (.inter (.var 0) (.apply (.const hB) (.var 1)))
       h₁.shift.shift.shift.shift.shift.shift.shift
 
 /-- It is definable to be usable. -/

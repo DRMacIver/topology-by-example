@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureStep
 
 open TransitiveModel CaptureTraces CaptureLists
 open CaptureIteration CaptureIteration.Plan CaptureEvents
-open CaptureVertices (def_app app_mem)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X H E T m i j f : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -45,7 +44,7 @@ theorem def_pull (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :
   have ht' := hv ht
   have hq := Q.P_mem
   have hd : Definable3 V fun a q t ↦ q ∈ Q.P ∧ t ∈ T ∧ D.PullAt (apply E a) q t := by
-    zfdef [def_app, app_mem, D.pullAt_def]
+    zfdef [D.pullAt_def]
   exact hd.of_iff fun _ _ ↦ D.at_pull.symm
 
 /-- The pulled family is a Borel name for words and has a single code in the prefix model. -/

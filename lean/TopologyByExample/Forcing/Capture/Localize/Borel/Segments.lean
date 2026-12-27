@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Successor
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Criterion
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Limit
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Borel projections on every segment
@@ -79,7 +80,7 @@ theorem below (B : C.Built R Z d f δ) : Below B.iter X := by
       have hij : i ⊆ j := (ZFSet.mem_insert_iff.mp h).elim
         (fun e ↦ e ▸ (fun _ h ↦ h : j ⊆ j)) (B.iter.prev.ord.isTransitive i)
       have b := ih _ hj (B.stage _ hj)
-      exact compose B I B.iter.prev hij (sub_succ _) o.ccc o.setup.mem hm (b _ I hij _ hm)
+      exact compose B I B.iter.prev hij (subset_insert_self _) o.ccc o.setup.mem hm (b _ I hij _ hm)
         (a.successor o B b hm)
     have hl : ∀ j ∈ δ, insert j j ∈ δ := by
       intro j hj

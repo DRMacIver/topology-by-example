@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Fusion
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Narrow
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Set.Finite.Range
@@ -57,7 +58,7 @@ theorem definable_covers (hl : l ∈ ZFSet.omega) : Definable2 V (Covers V l) :=
   have hs := sacksP_mem (M := V)
   have hd : Definable2 V fun p A ↦ ∀ r ∈ V, ZFSet.IsFunc l (sacksP V) r → Below l r p →
       ∃ d ∈ A, ∀ i ∈ l, Cuts (apply r i) (apply d i) := by
-    zfdef [definable_below, definable_cuts, def_app, app_mem]
+    zfdef [definable_below, definable_cuts]
   exact hd.of_iff fun _ _ ↦ ⟨fun h _ hr ↦ h _ (func_mem hl hs hr) hr, fun h _ _ hr ↦ h _ hr⟩
 
 /-- A cover remains a cover below every refinement. -/
@@ -67,7 +68,7 @@ theorem Covers.below (h : Covers V l p A) (hle : Below l q p) : Covers V l q A :
 /-- A cover is predense below the given tuple in every forest containing it. -/
 theorem Covers.predense (h : Covers V l p A) (hJ : Forest V J)
     (hr : ZFSet.IsFunc l J r) (hle : Below l r p) : ∃ d ∈ A, Compatible J l r d := by
-  obtain ⟨d, hd, h'⟩ := h r (enlarge hr hJ.sub) hle
+  obtain ⟨d, hd, h'⟩ := h r (isFunc_mono_right hr hJ.sub) hle
   exact ⟨d, hd, fun i hi ↦ (h' _ hi).common hJ (apply_mem_codomain hr hi)⟩
 
 private theorem covers_glue {f : Fin m → ZFSet.{u}} {B : Leaf m k → ZFSet.{u}}

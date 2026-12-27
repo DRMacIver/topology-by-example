@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Skeleton
@@ -31,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.PnRows
 
 open TransitiveModel
-open TreePoset (exists_max)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}}
 
@@ -74,7 +74,7 @@ private theorem exists_bound {R : ZFSet.{u}} (hR : R ∈ N)
       · exact .inr ⟨y, h, hyx⟩
       · exact .inr ⟨a, ha, hRt.trans a (hAO ha) y (ZFSet.sep_subset hy) x (ZFSet.sep_subset hx) h
           hyx⟩
-  obtain ⟨γ, hγ, h1, h2⟩ := exists_max hα hβ
+  obtain ⟨γ, hγ, h1, h2⟩ := exists_aleph1In_upper hα hβ
   refine ⟨γ, hγ, fun x hx h ↦ ?_⟩
   rcases hmin x (ZFSet.mem_sep.mpr ⟨hx, h⟩) with h | ⟨a, ha, h⟩
   · exact h2 (hβA x h)
@@ -110,7 +110,7 @@ theorem exists_souslinOrder (hT : T ∈ N) (hTS : IsBinarySouslinTreeIn N T) :
     have h1 : ZFSet.sep (fun x ↦ x ∉ γ) A ∈ N := sep_mem_of_definable (by zfdef) hA
     have h2 : ZFSet.sep (fun x ↦ x ∉ γ) A ⊆ aleph1In N := fun x hx ↦ hAO (ZFSet.sep_subset hx)
     refine ⟨h1, h2, SubOstaszewski.not_isCountableIn_of_unbounded h1 h2 fun β hβ ↦ ?_⟩
-    obtain ⟨δ, hδ, h3, h4⟩ := exists_max hβ hγ
+    obtain ⟨δ, hδ, h3, h4⟩ := exists_aleph1In_upper hβ hγ
     obtain ⟨x, hx, hδx⟩ := hu _ (hsucc hδ)
     have hxo := ho.mem (hAO hx)
     have hδx' : δ ∈ x := hxo.isTransitive _ hδx (ZFSet.mem_insert _ _)
@@ -143,7 +143,7 @@ theorem exists_souslinOrder (hT : T ∈ N) (hTS : IsBinarySouslinTreeIn N T) :
     · exact .inr h
     · exact (ZFSet.mem_asymm hxy (hlt h)).elim
   · by_cases h : x ∈ γ
-    · obtain ⟨δ, hδ, h1, h2⟩ := exists_max (hsucc hx) (hsucc hβ)
+    · obtain ⟨δ, hδ, h1, h2⟩ := exists_aleph1In_upper (hsucc hx) (hsucc hβ)
       have h3 := h1 (ZFSet.mem_insert _ _)
       exact ⟨δ, hδ, h2 (ZFSet.mem_insert _ _), (hm hx hδ).mpr ⟨h3, .inl h⟩⟩
     · have h' : ∀ δ ∈ aleph1In N, ∃ y ∈ aleph1In N, ZFSet.pair x y ∈ R ∧ y ∉ δ := by

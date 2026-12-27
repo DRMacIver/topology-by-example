@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 
@@ -145,7 +146,7 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
   have hV : V ∈ M.carrier := sep_mem_of_definable (by zfdef) hPM
   have hVm {B : ZFSet.{u}} : B ∈ V ↔ ∃ ξ ∈ aleph2In M.carrier, ZFSet.pair (apply c ξ) B ∈ F := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨ξ, hξ, hB⟩ ↦
-      ⟨(h.sub hB).2, ξ, hξ, _, hcP hξ, pair_apply hcf hξ, hB⟩⟩
+      ⟨(h.sub hB).2, ξ, hξ, _, hcP hξ, pair_apply_mem_of_isFunc hcf hξ, hB⟩⟩
     rintro ⟨-, ξ, hξ, r, -, hr, hB⟩
     exact ⟨ξ, hξ, (apply_eq_of_mem (isFunction_of_isFunc hcf) hr).symm ▸ hB⟩
   have hmono {ξ ζ B : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier) (hζ : ζ ∈ ξ)
@@ -166,7 +167,7 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
         ZFSet.pair ζ r ∈ c ∧ ZFSet.pair r B ∈ F) (by zfdef) fun B hB ↦ by
         obtain ⟨hBP, ζ, hζ, r, hr, hcr, hrB⟩ := ZFSet.mem_sep.mp (hCV hB)
         obtain ⟨γ, hγ, h1, h2⟩ := exists_above (apply_mem_codomain hif.1 hBP) hζ
-        exact ⟨γ, hγ, ⟨_, h1, pair_apply hif.1 hBP⟩, ζ, h2, r, hr, hcr, hrB⟩
+        exact ⟨γ, hγ, ⟨_, h1, pair_apply_mem_of_isFunc hif.1 hBP⟩, ζ, h2, r, hr, hcr, hrB⟩
     have hgr : ran g ⊆ aleph2In M.carrier := fun ξ hξ ↦ by
       obtain ⟨B, hB⟩ := mem_ran.mp hξ
       exact (ZFSet.pair_mem_prod.mp (hgf.1 hB)).2
@@ -174,7 +175,7 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
       (hasInjectionIn_trans (ran_mem hg) hC aleph1In_mem (hasInjectionIn_ran_of_func hC hg hgf) hC1)
     obtain ⟨-, Y, -, hY, hYB⟩ := hcR β hβ
     refine ⟨Y, hVm.mpr ⟨β, hβ, hY⟩, fun B hB ↦ ?_⟩
-    have hp := pair_apply hgf hB
+    have hp := pair_apply_mem_of_isFunc hgf hB
     have hgβ := hb (mem_ran.mpr ⟨B, hp⟩)
     have ho := isOrdinal_aleph2In.mem hβ
     obtain ⟨⟨η, hη, hBη⟩, ζ, hζ, r, -, hcr, hrB⟩ := hgs _ _ hp
@@ -201,7 +202,8 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
     exact (hstr hγ hK hKγ).1.inter (hval (hmono hγ h1 hBξ) hK hKγ) (hval (hmono hγ h2 hDζ) hK hKγ)
   · have hBP := (mem_powersetIn omega_mem).mpr ⟨hB, hBω⟩
     have hξ := apply_mem_codomain hif.1 hBP
-    refine ((hcR _ hξ).1 B hBP (pair_apply hif.1 hBP)).imp (fun h ↦ hVm.mpr ⟨_, hξ, h⟩) ?_
+    refine ((hcR _ hξ).1 B hBP (pair_apply_mem_of_isFunc hif.1 hBP)).imp (fun h ↦
+      hVm.mpr ⟨_, hξ, h⟩) ?_
     rintro ⟨D, hD, hDB, hBD, hF⟩
     obtain rfl : D = ZFSet.omega \ B := ZFSet.ext fun j ↦
       ⟨fun hj ↦ ZFSet.mem_sdiff.mpr ⟨((mem_powersetIn omega_mem).mp hD).2 hj, hDB j hj⟩,

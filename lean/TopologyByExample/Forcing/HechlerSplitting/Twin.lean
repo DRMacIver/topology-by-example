@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Combine
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -279,7 +280,7 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
             (ih β' hβ'β (ZFSet.mem_insert_of_mem _ (hβε hβ'β))),
           mem_relAt hF hβ' (hOd ▸ hζ) (hIO hn) (S := B.gset α G') (K := G')
             fun _ _ ↦ mem_gset hα hG']
-      rw [hEE, hE htα (htβ.trans (hβε.trans (sub_succ ε))) hε fun _ _ ↦ mem_gset hα hG']
+      rw [hEE, hE htα (htβ.trans (hβε.trans (subset_insert_self ε))) hε fun _ _ ↦ mem_gset hα hG']
   refine ext_subset hα hG' hMV ?_
   have he : B.gset α G' = ZFSet.sep (fun p ↦ ∃ ε ∈ α, ∃ S ∈ B.ext α G, Good S ε ∧
       dom p ⊆ insert ε ε ∧ E S p) P := by
@@ -296,8 +297,8 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
         · obtain ⟨β, hβ, hs⟩ := exists_bound_finite_subset_limit hO1
             (fun h ↦ ZFSet.notMem_empty _ (h ▸ hγ)) hlim hpd hpf
           rcases (hO1.mem hγ).subset_total (hO1.mem hβ) with h | h
-          · exact ⟨β, hβ, h, hs.trans (sub_succ β)⟩
-          · exact ⟨γ, hγ, fun _ h ↦ h, (hs.trans h).trans (sub_succ γ)⟩
+          · exact ⟨β, hβ, h, hs.trans (subset_insert_self β)⟩
+          · exact ⟨γ, hγ, fun _ h ↦ h, (hs.trans h).trans (subset_insert_self γ)⟩
         · push Not at hlim
           obtain ⟨β, hβ, hn⟩ := hlim
           obtain rfl : insert β β = α := by
@@ -316,7 +317,7 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
           ⟨And.left, fun h ↦ ⟨h, ht⟩⟩
       refine ⟨hpα, ε, hε, _, hsub hε hγε, fun q hq hqε ↦ ?_, hpε, (hE hpα hpε hε hS).mpr hp⟩
       have hqα : q ∈ fsDomain M.carrier α := hP ▸ hq
-      rw [hS q ((hdom hε).mpr ⟨hqα, hqε⟩), hE hqα (hqε.trans (sub_succ ε)) hε hS]
+      rw [hS q ((hdom hε).mpr ⟨hqα, hqε⟩), hE hqα (hqε.trans (subset_insert_self ε)) hε hS]
     · rintro ⟨hp, ε, hε, S, -, hS, hpε, hEp⟩
       exact (hE hp hpε hε (hgood hε hS ε (ZFSet.mem_insert _ _))).mp hEp
   rw [he]

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Names.PartialArray
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.DecidingLabels
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # The label graph at a successor rank
@@ -38,7 +39,7 @@ variable {M : CTM.{u}} {F : System M.carrier} {S X T : ZFSet.{u}}
 
 variable (r : Parameters p A v l)
 
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 /-- A set of cells on which the labelling is Borel, stem by stem. -/
 def Readable (V : Set ZFSet.{u}) [TransitiveModel V] (X S : ZFSet.{u})

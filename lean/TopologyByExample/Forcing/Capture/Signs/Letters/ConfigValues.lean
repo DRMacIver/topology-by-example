@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationReading
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.ElementReading
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countably many possible outputs in a cone reading
@@ -45,10 +47,10 @@ theorem ForcingPoset.ElementName.countable_range {P : ForcingPoset M.carrier}
       exact ⟨y, hy, (he y).mpr rfl⟩
   refine ⟨_, ran_mem hf, fun _ hd ↦
     (ZFSet.pair_mem_prod.mp (hv.1 (mem_ran.mp hd).choose_spec)).2,
-    CaptureVertices.countable_range ha hcnt hf hv, fun x ↦ ?_⟩
+    isCountableIn_ran ha hcnt hf hv, fun x ↦ ?_⟩
   obtain ⟨p, hp, hp'⟩ := hh _ x.property
   rw [(he.iff x _).mp ⟨p, hp', heq p hp⟩]
-  exact mem_ran.mpr ⟨p, graph hv hp⟩
+  exact mem_ran.mpr ⟨p, pair_apply_mem_of_isFunc hv hp⟩
 
 namespace PositiveCone
 

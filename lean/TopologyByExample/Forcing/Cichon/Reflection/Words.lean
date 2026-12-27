@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Category.Words
 public import TopologyByExample.Forcing.Cichon.Reflection.FiniteCharts
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Finite Baire words as graphs
@@ -48,7 +49,8 @@ theorem fixed (s : Word) : Fixed (graph.{u} s) :=
   Fixed.range fun _ => (Fixed.nat _).pair (Fixed.nat _)
 
 theorem graph_mem {N : Set ZFSet.{u}} [TransitiveModel N] (s : Word) : graph s ∈ N :=
-  TransitiveModel.finite_range_mem fun _ => TransitiveModel.pair_mem (nat_mem _) (nat_mem _)
+  TransitiveModel.finite_range_mem
+    fun _ => TransitiveModel.pair_mem (TransitiveModel.zfNat_mem _) (TransitiveModel.zfNat_mem _)
 
 theorem entry (s : Word) {i : ℕ} (hi : i < s.length) :
     pair (zfNat i) (zfNat s[i]) ∈ graph.{u} s :=

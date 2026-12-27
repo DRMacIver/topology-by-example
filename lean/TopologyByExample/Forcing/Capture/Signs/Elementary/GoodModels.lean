@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Elementary.StationaryHeight
 public import TopologyByExample.Forcing.Capture.Signs.Elementary.MasterMarked
 public import TopologyByExample.Forcing.Capture.Signs.Elementary.ThreadGeneric
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 import TopologyByExample.Forcing.Boolean.Elementary.Relations
 
@@ -97,7 +98,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
             | exact hMH | exact hMLH | exact hAH | exact hgdH
   have hBC : IsCountableIn M.carrier Bset := by
     classical
-    exact Elementary.finite_isCountableIn hBM (baseList.toFinset.finite_toSet.subset fun z hz ↦
+    exact isCountableIn_of_finite hBM (baseList.toFinset.finite_toSet.subset fun z hz ↦
       List.mem_toFinset.mpr ((Elementary.mem_list_foldr_insert baseList z).mp hz))
   let X₀ := X ∪ Bset
   have hX₀M : X₀ ∈ M.carrier := union_mem hXM hBM

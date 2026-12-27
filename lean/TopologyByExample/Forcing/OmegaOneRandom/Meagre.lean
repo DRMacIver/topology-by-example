@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 public import TopologyByExample.Forcing.JointProfiles.Values
@@ -279,7 +280,7 @@ private theorem exists_family (hκ1 : HasInjectionIn M.carrier κ (aleph1In M.ca
   have hE : E ∈ N := sep_mem_of_definable (by zfdef [hR]) (powersetIn_mem hωN)
   refine ⟨{S | natSet S ∈ E}, ⟨E, hE, ?_, ZFSet.sep_subset, fun _ ↦ Iff.rfl⟩, fun D hD ↦ ?_⟩
   · rw [h1N]
-    refine ProperPreservation.hasInjectionIn_of_determined hE h1N' hR
+    refine hasInjectionIn_of_selector hE h1N' hR
       (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun y hy y' hy' α hα h1 h2 ↦ ?_
     have hyω := ((mem_powersetIn hωN).mp (ZFSet.mem_sep.mp hy).1).2
     have hyω' := ((mem_powersetIn hωN).mp (ZFSet.mem_sep.mp hy').1).2
@@ -292,8 +293,8 @@ private theorem exists_family (hκ1 : HasInjectionIn M.carrier κ (aleph1In M.ca
     ZFSet.pair ξ ζ ∈ r) (aleph1In M.carrier)
   have hSM : S ∈ M.carrier := sep_mem_of_definable (by zfdef) h1M
   have hSi : IsCountableIn M.carrier S := by
-    refine ProperPreservation.hasInjectionIn_of_determined hSM hW
-      (R := fun ζ i ↦ ∃ ξ ∈ κ, ZFSet.pair i ξ ∈ e ∧ ZFSet.pair ξ ζ ∈ r) (by zfdef)
+    refine hasInjectionIn_of_selector hSM hW
+      (P := fun ζ i ↦ ∃ ξ ∈ κ, ZFSet.pair i ξ ∈ e ∧ ZFSet.pair ξ ζ ∈ r) (by zfdef)
       (fun ζ hζ ↦ (ZFSet.mem_sep.mp hζ).2) fun ζ _ ζ' _ i _ ↦ ?_
     rintro ⟨ξ, -, h1, h2⟩ ⟨ξ', -, h1', h2'⟩
     obtain rfl := (isFunction_of_isFunc hei.1).2 _ _ _ h1 h1'

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Poset
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.Model.Naturals
@@ -399,7 +401,7 @@ theorem Setting.exists_limits (S : Setting V X τ φ J) (F : Fixes V X τ φ J �
       have hwK := hK.finite_mem F.left.index hwf fun O hO ↦
         (ZFSet.mem_inter.mp (ZFSet.mem_sep.mp hO).1).2
       have hwV := hK.trans hwK
-      have hU := I.sUnion S₀ hwV (CccPrecaliber.isCountableIn_of_finite hwV hwf) fun O hO ↦
+      have hU := I.sUnion S₀ hwV (isCountableIn_of_finite hwV hwf) fun O hO ↦
         (ZFSet.mem_inter.mp (ZFSet.mem_sep.mp hO).1).1
       have hUK := hK.sUnion_mem hwK
       obtain ⟨x, hx, hxU⟩ := I.exists_avoid hU

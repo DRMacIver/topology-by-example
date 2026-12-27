@@ -46,7 +46,7 @@ theorem VariableFamily.events (hv : VariableFamily S v) (hs : S ∈ M.carrier)
     have hl := internal_left (V := M.carrier)
     have hg := internal_right (V := M.carrier)
     unfold R
-    zfdef [def_at, def_app, app_mem, hl.defn, hl.mem, hg.defn, hg.mem]
+    zfdef [def_at, hl.defn, hl.mem, hg.defn, hg.mem]
   have hc := Code.of_pred (P := P) hs hr fun _ _ _ _ h _ hu ↦
     (hA _ (hd.projections hu).1).code.down h
   refine ⟨_, hc, fun x u hu ↦ Iff.trans ?_ ((hA _ (hd.projections hu).1).iff x _)⟩

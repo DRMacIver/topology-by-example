@@ -7,6 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Changes
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Selecting slaloms throughout the tree
@@ -35,7 +38,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : CTM.{u}}
 
 variable {F : CaptureFan.System V.carrier}
 
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 /-- The list covers all changes at the given node for each tuple on a
 large set of children. -/
@@ -69,9 +72,9 @@ theorem Names.select (h : Names F.poset X m H E) (hmv : M ⊆ V.carrier)
       obtain ⟨B, hB, h₂⟩ := h.change_list hmv hb hs hm hc hl hs' (hf _ hs') hr ha
       exact ⟨_, (mem_slaloms hy).mpr hB, h₂⟩)
   obtain ⟨L, hL, hl⟩ := merge hy (ran_mem hfv)
-    (countable_range hv isCountableIn_finSeqs_omega hfv hff)
+    (isCountableIn_ran hv isCountableIn_finSeqs_omega hfv hff)
     (fun _ h ↦ (ZFSet.pair_mem_prod.mp (hff.1 (mem_ran.mp h).choose_spec)).2)
     (hρ.mono hmv) hr.grows hr.one hrc
-  exact ⟨L, hL, fun _ hs ↦ ⟨_, hh _ hs, hl _ (mem_ran.mpr ⟨_, graph hff hs⟩)⟩⟩
+  exact ⟨L, hL, fun _ hs ↦ ⟨_, hh _ hs, hl _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hs⟩)⟩⟩
 
 end TopologyByExample.Forcing.CaptureLists

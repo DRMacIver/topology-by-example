@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Patterns.Factor
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Meet
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The chain condition for an iteration with coherent guides
@@ -34,17 +35,6 @@ open CapturePatterns
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {D B E F X i f : ZFSet.{u}}
 
-/-- Union of two sets as a definable term. -/
-theorem union_def : Definable3 V (fun y a b ↦ y = a ∪ b) := by
-  have h : Definable3 V (fun y a b ↦ ∀ z ∈ V, z ∈ y ↔ z ∈ a ∨ z ∈ b) := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ?_
-  change _ ↔ ρ 0 = ρ 1 ∪ ρ 2
-  rw [internal_ext (hρ 0) (union_mem (hρ 1) (hρ 2))]
-  exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_union.symm
-
-/-- Union is internal, in the form used for definable terms. -/
-theorem union_internal : ∀ a ∈ V, ∀ b ∈ V, a ∪ b ∈ V := fun _ ha _ hb ↦ union_mem ha hb
-
 /-- Join patterns on disjoint domains. Reflection of compatibility persists if all
 three orders are considered in a larger model. -/
 theorem reflect_join (H : System V D B) (h : V ⊆ W) (he : E ∈ V) (hf : F ∈ V)
@@ -55,7 +45,7 @@ theorem reflect_join (H : System V D B) (h : V ⊆ W) (he : E ∈ V) (hf : F ∈
   refine ⟨?_, ?_, ?_⟩
   · have h₁ := h (H.poset he).P_mem
     have h₂ := h (H.poset hf).P_mem
-    zfdef [union_def (V := W), union_internal (V := W)]
+    zfdef
   · intro x hx'
     obtain ⟨s, hs, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx'
     exact ⟨s ∪ t, System.join (H := H) (hE := he) (hF := hf) hx hu hd hs ht, s, hs, t, ht, rfl, rfl⟩

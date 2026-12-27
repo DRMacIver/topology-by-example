@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 public import TopologyByExample.Forcing.Capture.Localize.Words.Hypotheses
 public import TopologyByExample.Forcing.Capture.Localize.Words.Pure
 public import TopologyByExample.Forcing.Capture.Localize.Words.Record
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Canonical names for individual letters
@@ -33,7 +34,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -56,7 +56,7 @@ theorem letter_mem (J : C.Iter f j) (hn : M.carrier ⊆ N) (hs : s ∈ N)
 theorem def_letter (J : C.Iter f j) (hn : M.carrier ⊆ N) (hs : s ∈ N)
     (ht : T ∈ M.carrier) (hh : H ∈ M.carrier) (he : E ∈ M.carrier) :
     Definable3 N fun F i a ↦ F = letter J s T H E i a := by
-  refine CaptureVertices.definable_op₂ _ (letter_mem J hn hs ht hh he) ?_
+  refine definable3_operation _ (letter_mem J hn hs ht hh he) ?_
   have hv := hn (prod_mem C.reservoir_mem ht)
   have h : Definable3 N fun z i a ↦ z ∈ ZFSet.prod C.reservoir T ∧ Read J s T H E i a z := by
     zfdef [def_read J hn hs ht hh he]

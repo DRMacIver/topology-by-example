@@ -142,12 +142,12 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     (aleph1In M.carrier) (aleph1In M.carrier)
   have hId : Definable2 (M.extend _ hG).carrier fun ξ α ↦
       Adh (M.extend _ hG).carrier R k (apply T α) (In k ξ) :=
-    S'.definable_adh.app (defTerm_apply hT (.var 1)) (.var 0)
+    S'.definable_adh.app (.apply (.const hT) (.var 1)) (.var 0)
   have hI : I ∈ (M.extend _ hG).carrier := pairSep_mem hId (hsub h1M) (hsub h1M)
   have hat {ξ α} : At I ξ α ↔ ξ ∈ aleph1In M.carrier ∧ α ∈ aleph1In M.carrier ∧
       Adh M.carrier R k (apply T α) (In k ξ) := by
     rw [← adh_iff hr]
-    exact pair_mem_sep
+    exact pair_mem_pairSep
   have hanti {ξ α β} (hα : α ∈ β) (h : At I ξ β) : At I ξ α := by
     obtain ⟨hξ, hβ, h⟩ := hat.mp h
     exact hat.mpr ⟨hξ, hO.isTransitive.mem_trans hα hβ,
@@ -182,7 +182,7 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     have hδs {v} (hv : v ∈ δ) := hO.isTransitive.mem_trans hv hδ'
     obtain ⟨ξ, hξ, h, hd⟩ := S'.exists_common hδ ⟨_, h0⟩
       (Y := fun v ξ ↦ Adh (M.extend _ hG).carrier R k (apply T v) (In k ξ))
-      (S'.definable_adh.app (defTerm_apply hT (.var 0)) (.var 1))
+      (S'.definable_adh.app (.apply (.const hT) (.var 0)) (.var 1))
       (fun w hw v hv ξ hξ h ↦ (adh_iff hr).mpr (hat.mp (hanti hv
         (hat.mpr ⟨h1 ▸ hξ, hδs hw, (adh_iff hr).mp h⟩))).2.2)
       (fun v _ c _ hc _ h ξ _ h' ↦ S'.adh_trans hc h h') (Z := (· = K))

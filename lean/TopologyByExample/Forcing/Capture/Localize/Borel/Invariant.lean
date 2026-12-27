@@ -77,8 +77,7 @@ theorem failures (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (ht : T ∈ M.car
     have hx := h.mem
     unfold Definable2 fails
     refine Def4.app (C.neg_def K.book) (.var 0) ?_ ?_ ?_ <;>
-      zfdef [apply_def (V := M.carrier), apply_internal (V := M.carrier),
-        (orders K h).def_layer ht, (orders K h).layer_mem ht]
+      zfdef [(orders K h).def_layer ht, (orders K h).layer_mem ht]
   code := by
     intro n hn
     rw [fails_eq _ _ hn]

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Computability.Primrec.Basic
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.Model.Naturals
@@ -30,14 +31,11 @@ open TransitiveModel PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- Natural numbers belong to the model. -/
-theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
-
 /-- A natural number has as many elements as a finite set if there are injections both ways. -/
 private theorem size_eq_iff {E : ZFSet.{u}} (hE : E ∈ V) {e : ℕ} (h : size E = e) (c : ℕ) :
     HasInjectionIn V E (zfNat c) ∧ HasInjectionIn V (zfNat c) E ↔ c = e := by
-  rw [hasInjectionIn_iff_size hE (nat_mem c) (size_zfNat c ▸ ENat.natCast_ne_top c),
-    hasInjectionIn_iff_size (nat_mem c) hE (h ▸ ENat.natCast_ne_top _), h, size_zfNat]
+  rw [hasInjectionIn_iff_size hE (zfNat_mem c) (size_zfNat c ▸ ENat.natCast_ne_top c),
+    hasInjectionIn_iff_size (zfNat_mem c) hE (h ▸ ENat.natCast_ne_top _), h, size_zfNat]
   norm_cast
   omega
 
@@ -73,13 +71,13 @@ theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
   let t (i : ℕ) : ZFSet.{u} := {zfNat i}
   have ht (i : ℕ) : t i ∈ V := by
     obtain ⟨A, hA, h⟩ := finite_mem (V := V) (Set.finite_singleton (zfNat.{u} i))
-      (Set.singleton_subset_iff.mpr (nat_mem i))
+      (Set.singleton_subset_iff.mpr (zfNat_mem i))
     convert hA
     exact ZFSet.ext fun x ↦ ZFSet.mem_singleton.trans (h x).symm
   have ht0 := ht 0
   have ht1 := ht 1
   have ht2 := ht 2
-  have h0 : zfNat.{u} 0 ∈ V := nat_mem 0
+  have h0 : zfNat.{u} 0 ∈ V := zfNat_mem 0
   have hi := definable_hasInjectionIn (V := V)
   let D (a q E : ZFSet.{u}) := ∃ b ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u}, q = ZFSet.pair b c ∧
     ∀ z ∈ V, z ∈ E ↔ z ∈ ZFSet.prod (t 0) (ZFSet.prod a a) ∨ z ∈ ZFSet.prod (t 1) b ∨
@@ -91,9 +89,9 @@ theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
   have hSd : Definable3 V S := by unfold S; zfdef [hD, hi]
   have hS (a b c e : ℕ) : S (zfNat a) (ZFSet.pair (zfNat b) (zfNat c)) (zfNat e) ↔
       e = a * a + b + c := by
-    have hp1 := prod_mem ht0 (prod_mem (nat_mem (V := V) a) (nat_mem a))
-    have hp2 := prod_mem ht1 (nat_mem (V := V) b)
-    have hp3 := prod_mem ht2 (nat_mem (V := V) c)
+    have hp1 := prod_mem ht0 (prod_mem (zfNat_mem (M := V) a) (zfNat_mem a))
+    have hp2 := prod_mem ht1 (zfNat_mem (M := V) b)
+    have hp3 := prod_mem ht2 (zfNat_mem (M := V) c)
     constructor
     · rintro ⟨E, hE, ⟨b', -, c', -, he, hD⟩, h⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -146,7 +144,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     ∃ φ : ZFSet.{u}, Width V f φ := by
   obtain ⟨π, hπ, hpi⟩ := exists_pairing (V := V)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hnat (n : ℕ) : zfNat.{u} n ∈ V := nat_mem n
+  have hnat (n : ℕ) : zfNat.{u} n ∈ V := zfNat_mem n
   have hn0 := hnat 0
   induction hf with
   | zero => exact exists_width (R := fun _ m ↦ m = zfNat 0) (by zfdef) fun n m ↦

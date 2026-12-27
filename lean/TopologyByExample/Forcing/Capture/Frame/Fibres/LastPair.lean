@@ -91,7 +91,7 @@ theorem BorelPair.last_sections (h : BorelPair V X (more m) n R) (hx : X ∈ V)
   have ho : a ∈ ZFSet.omega := zfNat_mem_omega _
   have hv := trans (omega_mem (M := V)) ho
   have hw := insert_mem hv hv
-  have hd : Definable2 V fun i t ↦ apply t a ≠ apply t i := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun i t ↦ apply t a ≠ apply t i := by zfdef
   have ht := Test.all hx hw hv (countable_index ho) hd fun _ hi ↦
     test_ne hx hr (ZFSet.omega_succ ho) (ZFSet.mem_insert _ _) (old_index _ hi)
   have hb := ht.and (h.swap _ (ZFSet.omega_succ ho) _ _ s.left s.right) hx hw

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Thin
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Simultaneous localization in every finite power
@@ -54,15 +56,15 @@ theorem thin_sequence (hm : m ∈ ZFSet.omega) (hd : D ∈ V)
   let C := cntSubsetsIn V (finSeqs (sacksP V))
   have hc : C ∈ V := cntSubsetsIn_mem hfs
   let R (j ξ : ZFSet.{u}) := ∃ A ∈ C, A ⊆ apply D j ∧ ZFSet.pair m A ∈ marks c.sequence ξ
-  have hr : Definable2 V R := by unfold R marks; zfdef [def_app, app_mem]
+  have hr : Definable2 V R := by unfold R marks; zfdef
   obtain ⟨β, hβ, h⟩ := bound_requests hω isCountableIn_omega hr fun j hj ↦ by
     have hp := hD j hj
     obtain ⟨δ, hδ, A, ha, hs, hca, he⟩ := c.thin hm (apply_mem hd (trans hω hj)) hp
     exact ⟨_, hδ, A, (mem_cntSubsetsIn hfs).mpr ⟨ha, fun _ h ↦
-      mem_finSeqs.mpr ⟨_, hm, enlarge (hp.1 _ (hs h)) c.forest.sub⟩, hca⟩, hs, he⟩
+      mem_finSeqs.mpr ⟨_, hm, isFunc_mono_right (hp.1 _ (hs h)) c.forest.sub⟩, hca⟩, hs, he⟩
   have hk := history_mem 1 (empty_mem V) _ (trans aleph1In_mem hβ) _ hseq
   have ht : Definable2 V fun j A ↦ A ⊆ apply D j ∧ ZFSet.pair m A ∈
-      history ∅ 1 β c.sequence := by zfdef [def_app, app_mem]
+      history ∅ 1 β c.sequence := by zfdef
   obtain ⟨E, he, hef, h⟩ := exists_selector_of_definable hω hc ht fun _ hj ↦ by
     obtain ⟨ξ, hξ, A, ha, hs, he⟩ := h _ hj
     exact ⟨A, ha, hs, marks_earlier hξ he⟩
@@ -76,10 +78,10 @@ theorem localize (hm : m ∈ ZFSet.omega) (hp : ZFSet.IsFunc m c.J p)
     ∃ r, ZFSet.IsFunc m c.J r ∧ Below m r p ∧ Localized V m γ D r := by
   obtain ⟨β, hβ, E, he, h⟩ := c.thin_sequence hm hd hD
   obtain ⟨η, hη, hp'⟩ := c.appears hm hp
-  obtain ⟨δ, hδ, hβδ, hηδ⟩ := higher hβ hη
+  obtain ⟨δ, hδ, hβδ, hηδ⟩ := exists_mem_aleph1In_above hβ hη
   have hjob : jobCode m p γ E ∈ jobs V :=
     ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr
-      ⟨hm, mem_finSeqs.mpr ⟨_, hm, enlarge hp c.forest.sub⟩⟩,
+      ⟨hm, mem_finSeqs.mpr ⟨_, hm, isFunc_mono_right hp c.forest.sub⟩⟩,
       ZFSet.pair_mem_prod.mpr ⟨(mem_funsIn omega_mem omega_mem).mpr ⟨hγ, hg.1⟩, he⟩⟩
   obtain ⟨α, hα, hδα, hat⟩ := c.plan.job.late jobs_mem hjob hδ
   have hβ' := sub_stage hα hδα hβδ
@@ -87,11 +89,11 @@ theorem localize (hm : m ∈ ZFSet.omega) (hp : ZFSet.IsFunc m c.J p)
   have hEv := trans (funsIn_mem omega_mem
     (cntSubsetsIn_mem (finSeqs_mem_of_mem sacksP_mem))) he
   have hdue : c.plan.Due α (c.before α) m p γ E := by
-    refine ⟨hat, enlarge hp' (trees_prior hη'), hg, fun _ hj ↦ ⟨hm, ?_⟩⟩
+    refine ⟨hat, isFunc_mono_right hp' (trees_prior hη'), hg, fun _ hj ↦ ⟨hm, ?_⟩⟩
     exact ((c.segment hα).seals.get (history_mono (sub_stage hα hβ') (h _ hj).2)).2.2
   obtain ⟨r, -, hr, hle, hloc⟩ := (c.all.step _ hα).acted m hm p
     (func_mem hm c.forest.mem hp) _ hγ E hEv hdue
-  exact ⟨r, enlarge hr (trees_prior hα), hle, hloc.mono fun _ hj ↦ (h _ hj).1⟩
+  exact ⟨r, isFunc_mono_right hr (trees_prior hα), hle, hloc.mono fun _ hj ↦ (h _ hj).1⟩
 
 end Construction
 

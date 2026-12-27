@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FreePoints.Points
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset

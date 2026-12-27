@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable rectangular representations
@@ -43,11 +45,11 @@ theorem witness_union (hi : I ∈ V) (hc : IsCountableIn V I) (hy : Y ∈ V)
     obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff hff).mp hd
     exact (mem_cntSubsetsIn hy).mp (apply_mem_codomain hff hi)
   refine ⟨_, sUnion_mem (ran_mem hf), fun y he ↦ ?_,
-    isCountableIn_sUnion_of_isCountableIn (ran_mem hf) (countable_range hi hc hf hff)
+    isCountableIn_sUnion_of_isCountableIn (ran_mem hf) (isCountableIn_ran hi hc hf hff)
       (fun _ hd ↦ (hv hd).2.2), fun i hi ↦ ?_⟩
   · obtain ⟨D, hd, h⟩ := ZFSet.mem_sUnion.mp he
     exact (hv hd).2.1 h
-  have hd := mem_ran.mpr ⟨_, graph hff hi⟩
+  have hd := mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hi⟩
   exact ⟨_, (hv hd).1, fun _ h ↦ ZFSet.mem_sUnion.mpr ⟨_, hd, h⟩, h i hi⟩
 
 /-- A family of rectangles representing a test on late tuples. -/
@@ -76,7 +78,7 @@ theorem represent (c : Construction V) (hm : m ∈ ZFSet.omega) (ha : A ∈ bore
     rcases (hd' _ hd).2 with ⟨ξ, hξ, h⟩ | ⟨ξ, hξ, h⟩
     · exact ⟨_, hξ, .inl h⟩
     exact ⟨_, hξ, .inr h⟩
-  obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   have hE : Definable1 V fun q ↦ Inside c (zfNat l) q A δ := by
     have hdv := trans aleph1In_mem hδ
     zfdef [def_inside c hv]

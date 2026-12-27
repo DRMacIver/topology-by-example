@@ -85,8 +85,7 @@ theorem indexes_def (wide : Bool := false) :
   have ho := letters_mem (V := V) (wide := wide)
   have hκ := aleph1In_mem (M := V)
   unfold Indexes
-  bookdef [nice_def (V := V), nice_internal (V := V), apply_def (V := V),
-    apply_internal (V := V), good_def (V := V)]
+  bookdef [nice_def (V := V), nice_internal (V := V), good_def (V := V)]
 
 /-- The table of names, together with the data for its interpretation. -/
 structure Table (P : ForcingPoset M.carrier) (m U X : ZFSet.{u})
@@ -118,7 +117,7 @@ theorem exists_table (ho : P.one = ∅) (hm : Numbering M.carrier m) (H : FanNam
   have hmem := hm.mem
   have hR : Definable2 M.carrier R := by
     unfold R
-    bookdef [apply_def (V := M.carrier), apply_internal (V := M.carrier), good_def (V := M.carrier)]
+    bookdef [good_def (V := M.carrier)]
   have h : ∀ e ∈ entries M.carrier wide, ∃ a ∈ B, R e a := by
     intro e he
     obtain ⟨n, -, ξ, hξ, rfl⟩ := ZFSet.mem_prod.mp he

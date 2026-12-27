@@ -118,7 +118,7 @@ theorem exists_subset (hD : D ∈ V) (hDs : D ⊆ I) (hDz : Adh V R k D (· ∈ 
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hc hcD
       (P := fun η c ↦ Adh V R k c (In k η)) (S.fam.definable_adh.app (.var 1) (.var 0))
       fun η hη ↦ (ZFSet.mem_sep.mp (hcE hη)).2
-    have hd : Definable2 V fun η y ↦ y ∈ apply g η := .mem' (.var 1) (defTerm_apply hg (.var 0))
+    have hd : Definable2 V fun η y ↦ y ∈ apply g η := .mem' (.var 1) (.apply (.const hg) (.var 0))
     have hu : Definable1 V fun y ↦ ∃ η ∈ c, y ∈ apply g η :=
       .bex' (.const hc) (hd.app (.var 0) (.var 1))
     refine ⟨ZFSet.sep (fun y ↦ ∃ η ∈ c, y ∈ apply g η) D, (mem_ctbl hD).mpr
@@ -167,7 +167,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
     (R := fun n x y ↦ CloserLe V R k y x ∧
       ∀ s ∈ y, ∃ q' ∈ C, CloserLe V R k q' (apply ν n) ∧ Φ q' s t)
     (.and (hL.app (.var 2) (.var 1)) (.ball' (.var 2) (.bex' (.const hC)
-      (.and (hL.app (.var 0) (defTerm_apply hν (.var 2)))
+      (.and (hL.app (.var 0) (.apply (.const hν) (.var 2)))
         (N.definable.app (.var 0) (.var 1) (.const htV))))))
     fun n hn x hx ↦ h _ (apply_mem_codomain hνf hn) x hx
   have ham (n : ℕ) : apply a (zfNat n) ∈ closers V I R k z :=
@@ -183,7 +183,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
   have hPd : Definable1 V P := by
     refine .bex' (.const hω) (.bex' (.const hr) (.and
       (.mem' (.pair (defTerm_co (.var 0)) (.var 2)) (.const S.fam.rel_mem))
-      (.ball' (defTerm_apply ha (.var 1)) (.not ?_))))
+      (.ball' (.apply (.const ha) (.var 1)) (.not ?_))))
     exact .mem' (.pair (.var 0) (.var 1)) (.const hk)
   let J := ZFSet.sep P (reals V)
   have he : (∅ : ZFSet.{u}) ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
@@ -219,10 +219,10 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
     (R := fun m x y ↦ CloserLe V R k (fst y) (fst x) ∧ ZFSet.pair (snd y) (apply o m) ∈ k ∧
       Φ (fst y) (snd y) t ∧ ∃ j ∈ ZFSet.omega, m ∈ insert j j ∧ snd y ∈ apply a (insert j j))
     (.and (hL.app (defTerm_fst (.var 2)) (defTerm_fst (.var 1))) (.and
-      (.mem' (.pair (defTerm_snd (.var 2)) (defTerm_apply ho (.var 0))) (.const hk)) (.and
+      (.mem' (.pair (defTerm_snd (.var 2)) (.apply (.const ho) (.var 0))) (.const hk)) (.and
       (N.definable.app (defTerm_fst (.var 2)) (defTerm_snd (.var 2)) (.const htV))
       (.bex' (.const hω) (.and (.mem' (.var 1) (.succ (.var 0)))
-        (.mem' (defTerm_snd (.var 3)) (defTerm_apply ha (.succ (.var 0)))))))))
+        (.mem' (defTerm_snd (.var 3)) (.apply (.const ha) (.succ (.var 0)))))))))
     fun m hm x hx ↦ by
       obtain ⟨q, hq, y, -, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
@@ -244,7 +244,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
     | base => exact S.fam.condLe_refl (S.sub (hpm (zfNat_mem_omega m)).1)
     | succ n _ ih => exact S.le_trans (hpm (zfNat_mem_omega n)).1 (hps _ (zfNat_mem_omega n)).1 ih
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hω S.conds_in
-    (P := fun n q ↦ q = fst (apply p n)) (.eq' (.var 1) (defTerm_fst (defTerm_apply hp (.var 0))))
+    (P := fun n q ↦ q = fst (apply p n)) (.eq' (.var 1) (defTerm_fst (.apply (.const hp) (.var 0))))
     fun n hn ↦ ⟨_, (hpm hn).1, rfl⟩
   obtain ⟨q, hq, hqg⟩ := S.closedOrder.lower_omega hg hgf fun m n hmn ↦ by
     rw [hgs _ (zfNat_mem_omega m), hgs _ (zfNat_mem_omega n)]
@@ -253,7 +253,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
     hgs _ (zfNat_mem_omega n) ▸ hqg n
   let F (m : ZFSet.{u}) := snd (apply p (insert m m))
   have hFd : Definable2 V fun y x ↦ y = F x :=
-    .eq' (.var 0) (defTerm_snd (defTerm_apply hp (.succ (.var 1))))
+    .eq' (.var 0) (defTerm_snd (.apply (.const hp) (.succ (.var 1))))
   obtain ⟨hcV, hcc⟩ := image_countable (Q := fun _ ↦ True) (.prop' _) hFd
     (fun x hx ↦ snd_mem (apply_mem hp (insert_mem hx hx))) hω (hasInjectionIn_refl hω) hI
   set c := ZFSet.sep (fun y ↦ ∃ x ∈ ZFSet.omega, True ∧ y = F x) I with hcd

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Existence of a label along a chart
@@ -35,20 +36,20 @@ def answersAt (S U b Q E : ZFSet.{u}) :=
 
 theorem answersAt_mem (hs : S ∈ V) (hu : U ∈ V) (hb : b ∈ V) :
     ∀ Q ∈ V, ∀ E ∈ V, answersAt S U b Q E ∈ V :=
-  fun _ hq _ he ↦ pairSep_mem (by zfdef [def_app, app_mem, def_at]) hq hu
+  fun _ hq _ he ↦ pairSep_mem (by zfdef [def_at]) hq hu
 
 theorem def_answersAt (hs : S ∈ V) (hu : U ∈ V) (hb : b ∈ V) :
     Definable3 V fun A Q E ↦ A = answersAt S U b Q E := by
-  refine definable_op₂ _ (answersAt_mem hs hu hb) ?_
+  refine definable3_operation _ (answersAt_mem hs hu hb) ?_
   have hd : Definable3 V fun a Q E ↦ ∃ p ∈ Q, ∃ u ∈ U, a = ZFSet.pair p u ∧
-      ∃ z ∈ S, At E p (ZFSet.pair (apply b u) z) := by zfdef [def_app, app_mem, def_at]
+      ∃ z ∈ S, At E p (ZFSet.pair (apply b u) z) := by zfdef [def_at]
   exact hd.of_iff fun _ _ ↦ ZFSet.mem_pairSep.symm
 
 /-- The domain is itself open. -/
 theorem Code.answersAt (he : Code P S E) (hs : S ∈ M.carrier) (hu : U ∈ M.carrier)
     (hb : b ∈ M.carrier) : Code P U (answersAt S U b P.P E) := by
   have hv := he.mem
-  exact .of_pred hu (by zfdef [def_app, app_mem, def_at])
+  exact .of_pred hu (by zfdef [def_at])
     fun _ _ _ _ h _ _ ⟨z, hz, ha⟩ ↦ ⟨z, hz, he.down h ha⟩
 
 /-- The interpretation works even on a joint filter without joint genericity. -/

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Ray
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -254,10 +255,10 @@ theorem Ray.exists_splits (hE : Pool V E D) (h : Ray V E D T F y) (hy : y ∈ V)
   have hray' : Ray V E D T₁ (F₁ ∪ F) y₁ := hray.congr
     (le_of_subset hray.cond hr ht (fun _ h ↦ h) fun _ h ↦ ZFSet.mem_union.mpr (.inl h))
     (le_iff.mpr ⟨⟨hr₁, ht₁⟩, ⟨hr, ht⟩, fun _ h ↦ h, fun S hS hS' ↦ hS'.union (hb S hS hS')⟩)
-  obtain ⟨m, hm, -⟩ := node_isFunc huB
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
   obtain ⟨s₁, -, -, -, a₁, ha₁, hL₁⟩ := hray'.trim hy₁ n 0
   obtain ⟨s₀, hs₀, hs₀y, hd₀, a₀, ha₀, hL₀⟩ := h.trim hy n m
-  obtain ⟨k, hk, -⟩ := node_isFunc hs₀
+  obtain ⟨k, hk, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs₀
   have hs₁ := (le_iff.mp hl₁).2.2.1
   refine ⟨_, a₀, _, _, y₁, a₁, ha₀, ha₁, ⟨ZFSet.sep_subset, fun _ h ↦ hs (ZFSet.mem_sep.mp h).1,
     fun _ h ↦ ZFSet.mem_union.mpr (.inr h), ?_, fun b hb hby ↦ ?_, zfNat k, zfNat_mem_omega k,

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
 public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionTight.Fusion
@@ -148,9 +150,6 @@ theorem splF_iff (hT : T ⊆ D.full) (ht : t ∈ T) :
     obtain ⟨-, d, hd, rfl⟩ := ZFSet.mem_sep.mp hv
     exact hOi hd
 
-private theorem mem_omega_of_mem (h : s ∈ zfNat.{u} n) : s ∈ ZFSet.omega :=
-  isOrdinal_omega.isTransitive.mem_trans h (zfNat_mem_omega n)
-
 /-- The formula for lengths. -/
 theorem forall_len (ht : t ∈ D.full) :
     (∀ i ∈ zfNat.{u} m, ZFSet.pair i t ∈ lenSet D) ↔ m ≤ lh t := by
@@ -159,7 +158,7 @@ theorem forall_len (ht : t ∈ D.full) :
     by_contra hc
     exact lt_irrefl _ ((mem_lenSet ht).mp (h _ (zfNat_mem_iff.mpr (not_le.mp hc))))
   · intro h i hi
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hi)
+    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hi)
     exact (mem_lenSet ht).mpr ((zfNat_mem_iff.mp hi).trans_le h)
 
 omit [TransitiveModel V] in
@@ -289,7 +288,7 @@ private theorem boundF_iff (hx : IsFat D V x) :
   · intro h
     refine ⟨_, zfNat_mem_omega (n + 1), zfNat_mem_iff.mpr (by omega), fun j hj ↦ ?_,
       (splF_iff hx.tree.sub ht).mpr h⟩
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hj)
+    obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hj)
     rw [zfNat_mem_iff, zfNat_injective.eq_iff]
     have := zfNat_mem_iff.mp hj
     omega
@@ -308,7 +307,7 @@ private theorem orderF_iff (hy : IsFat D V y) (hx : IsFat D V x) (hyx : y ⊆ x)
   · intro hF
     refine ⟨_, zfNat_mem_omega (level D n x), (boundF_iff hx).mpr (isBound_level hx n),
       fun j hj hb ↦ ?_, fun t ht hl ↦ ?_, fun t ht hl ↦ ?_⟩
-    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hj)
+    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hj)
       exact (zfNat_mem_iff.mp hj).not_ge (level_le ((boundF_iff hx).mp hb))
     · rw [mem_lenSet (hx.tree.sub ht)] at hl
       exact hF.low t ht (not_lt.mp hl)

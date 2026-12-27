@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PointFamilies.Internal
 import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
@@ -186,8 +188,6 @@ private noncomputable abbrev Pts (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet
 private noncomputable abbrev Sets (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   powersetIn M ZFSet.omega
 
-private theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ M := trans (M := M) omega_mem (zfNat_mem_omega n)
-
 private theorem z₂_mem : Z₂ ∈ M := prod_mem omega_mem omega_mem
 
 private theorem pts_mem : Pts M ∈ M := powersetIn_mem z₂_mem
@@ -309,11 +309,11 @@ private theorem req_le (hc : ContinuumEqAleph2In M) :
     (hun hP u2 cP (hun hQ u1 hc.2 (hun hS hS' cS cS')))
   have hd : Definable1 M (Req (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
       (funsIn M ZFSet.omega (Sets M))) := by
-    have n0 := nat_mem (M := M) 0
-    have n1 := nat_mem (M := M) 1
-    have n2 := nat_mem (M := M) 2
-    have n3 := nat_mem (M := M) 3
-    have n4 := nat_mem (M := M) 4
+    have n0 := zfNat_mem (M := M) 0
+    have n1 := zfNat_mem (M := M) 1
+    have n2 := zfNat_mem (M := M) 2
+    have n3 := zfNat_mem (M := M) 3
+    have n4 := zfNat_mem (M := M) 4
     unfold Req
     zfdef
   have hwU := prod_mem hw hU
@@ -342,11 +342,11 @@ private theorem good_def : Definable1 M (Good M) := by
   have hQ := sets_mem (M := M)
   have hPP := powersetIn_mem hP
   have hc := definable1_isCountableIn (M := M)
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
-  have n2 := nat_mem (M := M) 2
-  have n3 := nat_mem (M := M) 3
-  have n4 := nat_mem (M := M) 4
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
+  have n2 := zfNat_mem (M := M) 2
+  have n3 := zfNat_mem (M := M) 3
+  have n4 := zfNat_mem (M := M) 4
   unfold Good Contra IsFreeIn Sep NearIn Fine
   zfdef [hc]
 
@@ -354,11 +354,11 @@ private theorem settles_def {S S' : ZFSet.{u}} (hS : S ∈ M) (hS' : S' ∈ M) :
     Definable2 M (SettlesReq (Pts M) (Sets M) S S') := by
   have hP := pts_mem (M := M)
   have hQ := sets_mem (M := M)
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
-  have n2 := nat_mem (M := M) 2
-  have n3 := nat_mem (M := M) 3
-  have n4 := nat_mem (M := M) 4
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
+  have n2 := zfNat_mem (M := M) 2
+  have n3 := zfNat_mem (M := M) 3
+  have n4 := zfNat_mem (M := M) 4
   unfold SettlesReq Clus Far NearIn
   zfdef
 
@@ -382,15 +382,15 @@ private theorem exists_good (h : PointFamiliesFreeIn M) {B : ZFSet.{u}} (hBM : B
       rwa [LawfulSingleton.insert_empty_eq] at this
   have hP := pts_mem (M := M)
   have hQ := sets_mem (M := M)
-  have n0 := nat_mem (M := M) 0
-  have n2 := nat_mem (M := M) 2
+  have n0 := zfNat_mem (M := M) 0
+  have n2 := zfNat_mem (M := M) 2
   obtain ⟨D, hD, hDT, hDc, hDf⟩ := h _ (sep_mem_of_definable (by zfdef) hP) _
     (sep_mem_of_definable (by zfdef) hQ) (isPointFamilyIn_of_settles hB hc)
   obtain ⟨e, he, hef, hei⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hD hDc
   have hR := ran_mem he
-  have hRD : ran e ⊆ D := ran_subset hef
+  have hRD : ran e ⊆ D := ran_subset_of_isFunc hef
   have hR1 := hasInjectionIn_ran_of_func h1 he hef
-  have h0 : ({zfNat 0} : ZFSet.{u}) ∈ M := singleton_mem (nat_mem 0)
+  have h0 : ({zfNat 0} : ZFSet.{u}) ∈ M := singleton_mem (zfNat_mem 0)
   have hKR := prod_mem h0 hR
   have hω1 : ZFSet.omega ⊆ aleph1In M := omega_subset_alephNatIn 1
   refine ⟨ZFSet.prod {zfNat 0} (ran e), hKR, fun z hz ↦ ?_,
@@ -401,7 +401,7 @@ private theorem exists_good (h : PointFamiliesFreeIn M) {B : ZFSet.{u}} (hBM : B
   · obtain ⟨a, ha, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
     rw [ZFSet.mem_singleton.mp ha]
     exact (ZFSet.mem_sep.mp (hDT (hRD ht))).2
-  · have := smallIn_insert (nat_mem 0) (empty_mem M) smallIn_empty
+  · have := smallIn_insert (zfNat_mem 0) (empty_mem M) smallIn_empty
     rwa [LawfulSingleton.insert_empty_eq] at this
   · refine not_isCountableIn_aleph1In (M := M) (hasInjectionIn_trans h1 hR omega_mem
       ⟨e, he, ⟨fun p hp ↦ ?_, hef.2⟩, fun x hx y hy z hz ↦ hei x hx y hy z (hRD hz)⟩ hRc)
@@ -444,11 +444,11 @@ theorem PointFamiliesFreeIn.collapseAleph2 (h : PointFamiliesFreeIn M.carrier)
   have hd : Definable1 N (Holds (Pts M.carrier) (Sets M.carrier) T F) := by
     have hP' := hN.subset hP
     have hQ' := hN.subset hQ
-    have n0 := nat_mem (M := N) 0
-    have n1 := nat_mem (M := N) 1
-    have n2 := nat_mem (M := N) 2
-    have n3 := nat_mem (M := N) 3
-    have n4 := nat_mem (M := N) 4
+    have n0 := zfNat_mem (M := N) 0
+    have n1 := zfNat_mem (M := N) 1
+    have n2 := zfNat_mem (M := N) 2
+    have n3 := zfNat_mem (M := N) 3
+    have n4 := zfNat_mem (M := N) 4
     unfold Holds Sep NearIn
     zfdef
   have hH := sep_mem_of_definable hd (hN.subset hZ)

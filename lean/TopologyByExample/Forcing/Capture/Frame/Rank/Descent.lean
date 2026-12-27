@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Substitute
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # From stabilisation modulo small sets to exact stabilisation
@@ -86,14 +88,14 @@ theorem stop_on (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
     have hv := tuples_mem _ hx _ hkv
     have hd' : Definable2 V P := by
       unfold P
-      zfdef [def_acts hx hkv' hkv, hr, def_app, app_mem]
+      zfdef [def_acts hx hkv' hkv, hr]
     obtain ⟨β, hβ, hb⟩ := bound_requests (patterns_mem hk' hk hd)
       (patterns_count hk' hk hd hc) hd' fun σ hσ ↦ by
         obtain ⟨g, hg, ha⟩ := acts_exists hx hk' hk hd hs hσ
         obtain ⟨a, ha', he⟩ := hf.comp (.of_acts hkv hs hσ hg ha) hx (trans omega_mem hm) hkv
         obtain ⟨ξ, hξ, h⟩ := ih a ha'
         exact ⟨_, hξ, _, hg, ha, fun _ hu ↦ by rw [← he _ hu]; exact h _ hu⟩
-    obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
+    obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
     refine ⟨_, hδ, fun t hu hh ↦ ?_⟩
     have ht' := apply_mem_codomain hf.func hu
     obtain ⟨σ, hσ, u, hv, he, -⟩ := compress hx hk hu
@@ -109,7 +111,7 @@ theorem stop (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
     ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ¬ R α t := by
   obtain ⟨α, hα, h⟩ := stop_on hx hm hr hp ht hm _ (.identity hx (trans omega_mem hm))
   refine ⟨_, hα, fun t hu ↦ ?_⟩
-  have e := (pair_mem_idFunc.mp (graph (isBijection_idFunc _).1.1 hu)).2
+  have e := (pair_mem_idFunc.mp (pair_apply_mem_of_isFunc (isBijection_idFunc _).1.1 hu)).2
   rw [e]
   exact h _ hu
 

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
@@ -167,7 +169,7 @@ private theorem definable_frontedOn (hMV : M ⊆ V) (hT : T ∈ V) (h𝒟 : 𝒟
     Definable2 V fun s r ↦ FrontedOn D T 𝒟 (zfNat n₀) s r := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hβ := hMV D.β_mem
-  have hn := nat_mem (V := V) n₀
+  have hn := zfNat_mem (M := V) n₀
   unfold FrontedOn
   zfdef
   all_goals first | exact .lab (.var _) (.var _) | exact .cone (.var _) (.var _)
@@ -315,7 +317,7 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (hO hd)).1
       have hdp := cone_sub (mem_nums_lab.mp (hO hd))
       refine hB.mpr ⟨hdp, fun hg ↦ (hB.mp htB).2 ?_⟩
-      have h1 : ({zfNat d} : ZFSet.{u}) ∈ V := singleton_mem (nat_mem d)
+      have h1 : ({zfNat d} : ZFSet.{u}) ∈ V := singleton_mem (zfNat_mem d)
       refine hpt.good_of_succs hv hMV hT hY hpV h𝒟 (cone_sub ht) h1 (fun x hx ↦ ?_)
         ⟨_, ZFSet.mem_singleton.mpr rfl⟩ (fun h ↦ (hjT h).elim) fun k hk ↦ ?_
       · exact ZFSet.mem_singleton.mp hx ▸ ZFSet.mem_sep.mpr ⟨zfNat_mem_omega d, hdp⟩
@@ -410,7 +412,7 @@ theorem IsCond.exists_decide_of_good (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ t ∈ p, lh t ≤ l → t ∈ q) ∧
       (∀ t ∈ q, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n₀ (nums (lab q t))) ∧
       ∃ L ≥ l, ∀ v ∈ q, lh v = L → cone q v ∈ 𝒟 := by
-  have hlV := nat_mem (V := V) l
+  have hlV := zfNat_mem (M := V) l
   let A := ZFSet.sep (fun s ↦ dom s = zfNat l) p
   have hAV : A ∈ V := sep_mem_of_definable (by zfdef) hpV
   have hA {s : ZFSet.{u}} : s ∈ A ↔ s ∈ p ∧ lh s = l :=

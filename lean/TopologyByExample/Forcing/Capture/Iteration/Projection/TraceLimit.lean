@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Projection.Suffix
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Limit
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.PatternBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The trace chain condition at limits of wide guided iterations
@@ -70,7 +71,7 @@ theorem eventually_thin (hi : i ⊆ δ) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet
     hb _ (plain_borel _ hx hm (ha.test _ hα))
   have hd : Definable2 M.carrier fun α E ↦
       E = projected K i (tuples M.carrier X m) (apply g α) := by
-    zfdef [def_lower K hT, projected_mem K hT, def_app, app_mem]
+    zfdef [def_lower K hT, projected_mem K hT]
   have hf := hs.prepared.fixed hH
   have hm' := Map.identity (hf.sub hx) (trans omega_mem hm)
   obtain ⟨β, hβ, hthin⟩ := possible_disjoint_portions hH hf (hs.stays hH)
@@ -78,7 +79,7 @@ theorem eventually_thin (hi : i ⊆ δ) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet
   refine ⟨_, hβ, fun α hα hle ↦ ?_⟩
   obtain ⟨D, hd, hdx, hc, hh⟩ := hthin _ hα hle
   refine ⟨_, hd, hdx, hc, fun t ht hdis hav h ↦ hh _ ht hdis hav ?_⟩
-  simpa only [← (pair_mem_idFunc.mp (graph hm'.func ht)).2] using h
+  simpa only [← (pair_mem_idFunc.mp (pair_apply_mem_of_isFunc hm'.func ht)).2] using h
 
 /-- In a limit extension the trace chain condition follows by choosing one old
 pattern per positive test. There is no chain condition assumption on the full
@@ -96,7 +97,7 @@ theorem traceCCC_limit (K : C.Iter f δ) (h₀ : ∅ ∈ δ) (hl : ∀ i ∈ δ,
   have hgv := hg.mem
   have hpos := def_positiveOn K hx (trans omega_mem hm)
   have hdef : Definable2 M.carrier fun α u ↦ PositiveOn K X m (apply g α) u := by
-    zfdef [hpos, def_app, app_mem]
+    zfdef [hpos]
   obtain ⟨u, hu, hu', hp⟩ := exists_selector_of_definable aleph1In_mem
     (C.sys.poset K.mem).P_mem hdef (by
       intro α hα

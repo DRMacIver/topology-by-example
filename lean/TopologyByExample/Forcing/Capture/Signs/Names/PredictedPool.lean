@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Names.StageCompression
 public import TopologyByExample.Forcing.Capture.Signs.Names.StagePools
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Computing a pool from a predicted interval
@@ -66,12 +67,12 @@ include hd hp
 theorem def_later : Definable3 V (later d p) := by
   have h₁ := trans (omega_mem (M := V)) (zfNat_mem_omega 1)
   unfold later entry DiamondTable.code
-  zfdef [def_app, app_mem]
+  zfdef
 
 theorem def_assigned (hb : b ∈ V) : Definable3 V (assigned d p b) := by
   have hn : Definable3 V (numbered d p b) := by
     unfold numbered entry DiamondTable.code
-    zfdef [def_later hd hp, def_app, app_mem]
+    zfdef [def_later hd hp]
   unfold assigned
   zfdef [hn]
 
@@ -82,12 +83,12 @@ theorem predictedPool.mem : ∀ δ ∈ V, ∀ α ∈ V, predictedPool S w d p δ
   intro δ hδ α hα
   have hω := omega_mem (M := V)
   unfold predictedPool
-  exact sep_mem_of_definable (by zfdef [def_later hd hp, def_hasTag, def_app, app_mem]) hs
+  exact sep_mem_of_definable (by zfdef [def_later hd hp, def_hasTag]) hs
 
 theorem predictedPool.defn : Definable3 V fun y δ α ↦ y = predictedPool S w d p δ α := by
   have hω := omega_mem (M := V)
-  apply definable_op₂ _ (predictedPool.mem hd hp hs hw)
+  apply definable3_operation _ (predictedPool.mem hd hp hs hw)
   simp only [predictedPool, ZFSet.mem_sep]
-  zfdef [def_later hd hp, def_hasTag, def_app, app_mem]
+  zfdef [def_later hd hp, def_hasTag]
 
 end TopologyByExample.Forcing.CaptureSmall

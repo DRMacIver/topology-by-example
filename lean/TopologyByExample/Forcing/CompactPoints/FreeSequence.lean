@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
@@ -64,15 +65,15 @@ theorem exists_extend (S : PointSetting V R k I) (hC : Close V R k I) (hP : Poin
   obtain ⟨α, hα, hαb⟩ := exists_countable_bound h8 h10 hd fun f hf ↦ by
     obtain ⟨hf, -, hfp⟩ := mem_proms.mp (h9 hf)
     exact S.exists_bound hC hf hfp
-  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_max hα h3
-  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_max hβ₁ hβ
+  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_aleph1In_upper hα h3
+  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_aleph1In_upper hβ₁ hβ
   obtain ⟨y, hy, hyB⟩ := S.exists_at hβ₂
   have hyl {γ} (hγ : γ ∈ aleph1In V) (h : γ ⊆ β₂) : At I y γ :=
     S.at_le h hγ hyB
   have hyp : At I y (ht p) := hyl h3 fun _ h ↦ h12 (hpβ h)
   have hyn : y ∉ sup p := fun h ↦ S.not_at_of_mem_sup hp h hyp
   obtain ⟨W', hW', hyi, b', hb', hWb', γ, hγ, hγb⟩ := hP y hy
-  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_max hβ₂ hγ
+  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_aleph1In_upper hβ₂ hγ
   have hyV := trans h1 hy
   have hsV := insert_mem hyV h5
   -- the restricted promises
@@ -204,7 +205,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
       hsup (hgm.mp hq) h
     obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
       (R := fun v γ ↦ ¬ ZFSet.pair (snd (apply r v)) γ ∈ I) (trans h1 hα) hαc
-      (.not (.mem' (.pair (defTerm_snd (defTerm_apply hrL (.var 0))) (.var 1))
+      (.not (.mem' (.pair (defTerm_snd (.apply (.const hrL) (.var 0))) (.var 1))
         (.const hB))) fun v h ↦ by
           obtain ⟨W, hW, hi, b, hb, hWb, γ, hγ, hγb⟩ := hP _ (hsnd h)
           exact ⟨γ, hω.symm ▸ hγ, fun h' ↦
@@ -213,10 +214,10 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
     obtain ⟨p, hp, hβp, -⟩ := hdense hβ
     obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
       (R := fun v γ ↦ γ = ht (fst (apply r v))) (trans h1 hα) hαc
-      (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
+      (.eq' (.var 1) (defTerm_ht (defTerm_fst (.apply (.const hrL) (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩
     rw [hω] at hβ'
-    obtain ⟨δ, hδ, hβδ, hpδ⟩ := exists_max hβ' (hht hp)
+    obtain ⟨δ, hδ, hβδ, hpδ⟩ := exists_aleph1In_upper hβ' (hht hp)
     obtain ⟨q, hq, -, y, hy, hyB⟩ := hdense hδ
     refine ⟨ZFSet.pair p y, ZFSet.pair_mem_prod.mpr ⟨hc hp, hsup hq hy⟩, ?_, fun v h z _ hz ↦ ?_⟩
     · rw [fst_pair, snd_pair]
@@ -243,7 +244,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
     (hstep η hη).2 ξ hξ _ (apply_mem_codomain hff hξ') (pair_mem_restrict.mpr ⟨hfp hξ', hξ⟩)
   -- the pairs of far sets
   have hft {n} : DefTerm (N.extend _ hG).carrier fun ρ : ℕ → ZFSet.{u} ↦ fst (apply f (ρ n)) :=
-    defTerm_fst (defTerm_apply hfL (.var n))
+    defTerm_fst (.apply (.const hfL) (.var n))
   obtain ⟨T, hT, hTf, hTs⟩ := exists_selector_of_definable (P := fun ξ t ↦
       ZFSet.pair (fst t) (snd t) ∈ R ∧ (∀ y ∈ sup (fst (apply f ξ)),
         ZFSet.pair y (fst t) ∈ k) ∧ ∀ y ∈ aleph1In N.carrier,
@@ -263,10 +264,10 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
     exact ⟨hW, hb⟩
   obtain ⟨F₁, hF₁, hFf₁, hFs₁⟩ := exists_selector_of_definable
     (P := fun ξ W ↦ W = fst (apply T ξ)) h1 hr
-    (.eq' (.var 1) (defTerm_fst (defTerm_apply hT (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).1, rfl⟩
+    (.eq' (.var 1) (defTerm_fst (.apply (.const hT) (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).1, rfl⟩
   obtain ⟨F₂, hF₂, hFf₂, hFs₂⟩ := exists_selector_of_definable
     (P := fun ξ W ↦ W = snd (apply T ξ)) h1 hr
-    (.eq' (.var 1) (defTerm_snd (defTerm_apply hT (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).2, rfl⟩
+    (.eq' (.var 1) (defTerm_snd (.apply (.const hT) (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).2, rfl⟩
   have hpt {η} (hη : η ∈ aleph1In N.carrier) : snd (apply f η) ∈ aleph1In N.carrier :=
     let ⟨q, hq, h⟩ := (hstep η hη).1.2.1
     hsup (hgm.mp hq) h

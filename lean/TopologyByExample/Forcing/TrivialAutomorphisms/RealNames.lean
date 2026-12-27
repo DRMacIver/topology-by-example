@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
 import TopologyByExample.Forcing.Square.Density
 
@@ -209,11 +210,11 @@ theorem RealNames.mem_realAt (hi : i ∈ aleph2In M) : n ∈ realAt E s i ↔ n 
   have hx := pair_empty_mem_codeIndex hn
   constructor
   · rintro ⟨t, ht, hs⟩
-    exact ⟨_, hr, (pair_mem_iff_apply hE.func hi).mpr rfl, _, apply_mem_codomain hrf hx,
-      (pair_mem_iff_apply hrf hx).mpr rfl, t, ht, hs⟩
+    exact ⟨_, hr, (pair_mem_iff_eq_apply hE.func hi).mpr rfl, _, apply_mem_codomain hrf hx,
+      (pair_mem_iff_eq_apply hrf hx).mpr rfl, t, ht, hs⟩
   · rintro ⟨r, -, h1, v, -, h2, t, ht, hs⟩
-    obtain rfl := (pair_mem_iff_apply hE.func hi).mp h1
-    obtain rfl := (pair_mem_iff_apply hrf hx).mp h2
+    obtain rfl := (pair_mem_iff_eq_apply hE.func hi).mp h1
+    obtain rfl := (pair_mem_iff_eq_apply hrf hx).mp h2
     exact ⟨t, ht, hs⟩
 
 /-- Membership in the subset with a given number is definable in all models which contain the
@@ -265,7 +266,7 @@ theorem RealNames.closureTest (hCH : CHIn M) : ClosureTest M (RealClosed M E) wh
     obtain ⟨β₁, hβ₁, hb₁⟩ := regular_bound h2 aleph2_regular aleph1In_mem_aleph2In hAM hAi
       (P := fun r i ↦ ZFSet.pair i r ∈ E) (by zfdef) fun r hr ↦ by
         obtain ⟨i, hi, h⟩ := hE.surj r (ZFSet.mem_sep.mp hr).1
-        exact ⟨i, hi, (pair_mem_iff_apply hE.func hi).mpr h.symm⟩
+        exact ⟨i, hi, (pair_mem_iff_eq_apply hE.func hi).mpr h.symm⟩
     obtain ⟨β₂, hβ₂, hb₂⟩ := regular_bound h2 aleph2_regular aleph1In_mem_aleph2In
       (trans h2 hx) (hasInjectionIn_of_mem_cardSuccIn h1 hx)
       (P := fun i y ↦ ∀ r ∈ ocaNamesT M, ZFSet.pair i r ∈ E → SuppIn M r y)
@@ -274,7 +275,7 @@ theorem RealNames.closureTest (hCH : CHIn M) : ClosureTest M (RealClosed M E) wh
         obtain ⟨β, hβ, h⟩ := exists_suppIn codeIndex_mem (hasInjectionIn_trans codeIndex_mem hW h1
           isCountableIn_codeIndex (hasInjectionIn_of_subset hW omega_subset_aleph1In))
           (hE.name_mem hi)
-        exact ⟨β, hβ, fun r _ hr ↦ (pair_mem_iff_apply hE.func hi).mp hr ▸ h⟩
+        exact ⟨β, hβ, fun r _ hr ↦ (pair_mem_iff_eq_apply hE.func hi).mp hr ▸ h⟩
     have hu := union_mem_of_isOrdinal h2o hβ₁ (union_mem_of_isOrdinal h2o hβ₂ hx)
     have hle (z) (h : z ∈ β₁ ∪ (β₂ ∪ x)) := ZFSet.mem_insert_of_mem (β₁ ∪ (β₂ ∪ x)) h
     simp only [ZFSet.mem_union] at hle
@@ -342,15 +343,15 @@ theorem RealNames.exists_code {h : ZFSet.{u}} (hh : h ∈ St hG B.index_top)
       · obtain ⟨n, hn, rfl⟩ := hx
         refine ⟨_, apply_mem_codomain hτf (hin hn), fun m _ he ↦ ?_⟩
         obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp he
-        exact (pair_mem_iff_apply hτf (hin hn)).mpr rfl
+        exact (pair_mem_iff_eq_apply hτf (hin hn)).mpr rfl
       · exact ⟨_, apply_mem_codomain hτf (hin ZFSet.omega_zero), fun n hn he ↦
           (hx ⟨n, hn, he⟩).elim⟩
     have hrT := (mem_ocaNames hc).mpr ⟨hr, hrf⟩
     obtain ⟨η, hη, he⟩ := hE.surj r hrT
-    refine ⟨η, hη, r, hrT, (pair_mem_iff_apply hE.func hη).mpr he.symm, fun n hn v _ ↦ ?_⟩
+    refine ⟨η, hη, r, hrT, (pair_mem_iff_eq_apply hE.func hη).mpr he.symm, fun n hn v _ ↦ ?_⟩
     have hx := pair_empty_mem_codeIndex hn
-    rw [pair_mem_iff_apply hrf hx, pair_mem_iff_apply hτf (hin hn),
-      (pair_mem_iff_apply hτf (hin hn)).mp (hrs _ hx n hn rfl)]
+    rw [pair_mem_iff_eq_apply hrf hx, pair_mem_iff_eq_apply hτf (hin hn),
+      (pair_mem_iff_eq_apply hτf (hin hn)).mp (hrs _ hx n hn rfl)]
   refine ⟨f, hfM, hff, fun i hi ↦ ZFSet.ext fun n ↦ ?_⟩
   have hη := apply_mem_codomain hff hi
   obtain ⟨r, hr, hηr, hrs⟩ := hfs i hi
@@ -360,24 +361,25 @@ theorem RealNames.exists_code {h : ZFSet.{u}} (hh : h ∈ St hG B.index_top)
       t ∈ gs (G := G) B.index_top := by
     have h1 := ZFSet.ext_iff.mp hτv (ZFSet.pair i n)
     rw [mem_ocaVal, ZFSet.mem_sep, and_congr_right_iff] at h1
-    refine Iff.trans ⟨fun h3 ↦ ⟨i, hi, n, hn, rfl, _, hX, (pair_mem_iff_apply hf hi).mpr rfl, h3⟩,
+    refine Iff.trans ⟨fun h3 ↦ ⟨i, hi, n, hn, rfl, _, hX, (pair_mem_iff_eq_apply hf hi).mpr rfl,
+      h3⟩,
       ?_⟩ (h1 (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩)).symm
     rintro ⟨i', -, n', -, he, X, -, h3, h4⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact (pair_mem_iff_apply hf hi).mp h3 ▸ h4
+    exact (pair_mem_iff_eq_apply hf hi).mp h3 ▸ h4
   rw [hE.mem_realAt hη]
   constructor
   · rintro ⟨hn, r', -, h1, v, hv, h3, t, ht, hs⟩
     obtain rfl := (isFunction_of_isFunc hE.func).2 _ _ _ h1 hηr
     refine (key hn).mpr ⟨t, ?_, hs⟩
-    exact (pair_mem_iff_apply hτf (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩)).mp
+    exact (pair_mem_iff_eq_apply hτf (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩)).mp
       ((hrs n hn v hv).mp h3) ▸ ht
   · intro hn'
     have hn := hXs hn'
     obtain ⟨t, ht, hs⟩ := (key hn).mp hn'
     have hin := ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩
     have hv := apply_mem_codomain hτf hin
-    exact ⟨hn, r, hr, hηr, _, hv, (hrs n hn _ hv).mpr ((pair_mem_iff_apply hτf hin).mpr rfl),
+    exact ⟨hn, r, hr, hηr, _, hv, (hrs n hn _ hv).mpr ((pair_mem_iff_eq_apply hτf hin).mpr rfl),
       t, ht, hs⟩
 
 include hG in
@@ -389,7 +391,7 @@ theorem RealNames.realAt_stage (hα : α ∈ aleph2In M.carrier)
   have hi2 := isOrdinal_aleph2In.isTransitive _ hα hi
   obtain ⟨γ, -, hiγ, h⟩ := hcl i hi
   have hr := hE.name_mem hi2
-  have hs := h.2 i hiγ _ hr ((pair_mem_iff_apply hE.func hi2).mpr rfl)
+  have hs := h.2 i hiγ _ hr ((pair_mem_iff_eq_apply hE.func hi2).mpr rfl)
   ext n
   simp only [realAt, ZFSet.mem_sep]
   refine and_congr_right fun hn ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
@@ -415,7 +417,7 @@ theorem RealNames.exists_realAt_stage (hα : α ∈ aleph2In M.carrier)
   have hγo := isOrdinal_aleph2In.mem (hαs hγ)
   obtain ⟨i, hi, hir⟩ := h.1 r hr (hs.mono (hγo.isTransitive _ hβγ))
   refine ⟨i, hi, ZFSet.ext fun n ↦ ?_⟩
-  obtain rfl := (pair_mem_iff_apply hE.func (hαs hi)).mp hir
+  obtain rfl := (pair_mem_iff_eq_apply hE.func (hαs hi)).mp hir
   rw [realAt, ZFSet.mem_sep]
   have key (hn : n ∈ ZFSet.omega) := ZFSet.ext_iff.mp hrv (ZFSet.pair n ∅)
   simp only [mem_ocaVal, ZFSet.mem_sep] at key

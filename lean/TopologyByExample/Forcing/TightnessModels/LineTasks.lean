@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.ProperIteration.Iterands
@@ -44,10 +45,6 @@ theorem part_mem {W : Set ZFSet.{u}} [TransitiveModel W] {K n c g : ZFSet.{u}} (
     (hn : n ∈ W) (hc : c ∈ W) (hg : g ∈ W) : part K n c g ∈ W :=
   sep_mem_of_definable (by zfdef) hK
 
-/-- The natural numbers belong to every transitive model. -/
-theorem nat_mem {W : Set ZFSet.{u}} [TransitiveModel W] (n : ℕ) : zfNat.{u} n ∈ W :=
-  trans omega_mem (zfNat_mem_omega n)
-
 /-- The relation `B₀` is empty, or `B` has the same rows as `B₀` at all indices in a closed
 unbounded set. So the empty relation gives no condition. -/
 def Fits (W : Set ZFSet.{u}) (I B₀ B : ZFSet.{u}) : Prop := B₀ = ∅ ∨ Agrees W I B₀ B
@@ -84,8 +81,8 @@ theorem fits_of_isTower {W : Set ZFSet.{u}} [TransitiveModel W] {I B₀ B A : ZF
 tower fits `B₀`. -/
 def linePoset (W : Set ZFSet.{u}) [TransitiveModel W] {I K e c g : ZFSet.{u}} (B₀ : ZFSet.{u})
     (hI : I ∈ W) (hK : K ∈ W) (he : e ∈ W) (hc : c ∈ W) (hg : g ∈ W) : ForcingPoset W :=
-  mixPoset W hI (part_mem hK (nat_mem 1) hc hg)
-    (gate_mem (I := I) (B₀ := B₀) (B := part K (zfNat 1) c g) (part_mem hK (nat_mem 2) hc hg)) he
+  mixPoset W hI (part_mem hK (zfNat_mem 1) hc hg)
+    (gate_mem (I := I) (B₀ := B₀) (B := part K (zfNat 1) c g) (part_mem hK (zfNat_mem 2) hc hg)) he
     hc hg
 
 /-! ### The formula -/
@@ -168,9 +165,9 @@ def lineData {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) : Iterand.
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
     let K := ZFSet.prod (aleph1In M) ZFSet.omega
     have hK : K ∈ N := hN (prod_mem aleph1In_mem omega_mem)
-    have hB := part_mem (n := zfNat 1) hK (nat_mem 1) hc hg
+    have hB := part_mem (n := zfNat 1) hK (zfNat_mem 1) hc hg
     have hA := gate_mem (I := aleph1In M) (B₀ := B₀) (B := part K (zfNat 1) c g)
-      (part_mem (n := zfNat 2) hK (nat_mem 2) hc hg)
+      (part_mem (n := zfNat 2) hK (zfNat_mem 2) hc hg)
     let ρ := change (Iterand.assign (lineConsts M e B₀) c g σ τ) (part K (zfNat 1) c g)
       (gate N (aleph1In M) B₀ (part K (zfNat 1) c g) (part K (zfNat 2) c g))
     have hρ (i) : ρ i ∈ N := by

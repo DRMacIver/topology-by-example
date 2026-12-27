@@ -68,7 +68,4 @@ theorem finiteCodes_onto (h : Function.Injective e) (hz : size z ≠ ⊤)
     obtain ⟨i, rfl⟩ := hs x hx
     exact ⟨i, hf.mem_toFinset.mpr hx, rfl⟩
 
-theorem nat_mem {N : Set ZFSet.{u}} [TransitiveModel N] (n : ℕ) : zfNat n ∈ N :=
-  TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega n)
-
 end TopologyByExample.Forcing.Reflection

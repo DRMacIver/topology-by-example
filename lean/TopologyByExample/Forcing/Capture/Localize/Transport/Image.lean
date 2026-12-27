@@ -81,10 +81,10 @@ theorem def_image (ht : T ∈ M.carrier) (hg : g ∈ M.carrier) :
     Definable2 M.carrier fun Y α ↦ Y = image P Q D T (apply g α) := by
   have hp := P.P_mem
   have hq := Q.P_mem
-  refine definable_op₁ _ (fun _ hα ↦ (h.image_code ht (app_mem _ hg _ hα)).mem) ?_
+  refine definable_op₁ _ (fun _ hα ↦ (h.image_code ht (apply_mem hg hα)).mem) ?_
   have hd : Definable2 M.carrier fun y α ↦ ∃ q ∈ Q.P, ∃ t ∈ T, y = ZFSet.pair q t ∧
       ∃ p ∈ P.P, CaptureEvents.Forces P (apply g α) p t ∧ D p q := by
-    zfdef [def_forces P, def_app, app_mem, h.definable]
+    zfdef [def_forces P, h.definable]
   exact hd.of_iff fun _ _ ↦ ZFSet.mem_pairSep.symm
 
 /-- Disjoint Borel events project to disjoint events in every pattern extension. -/

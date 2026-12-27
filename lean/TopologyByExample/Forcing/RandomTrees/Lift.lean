@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.RandomTrees.Step
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -211,7 +212,7 @@ include H hP hh
 theorem map_finite (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) (hFK : F ∈ K₁) :
     F ⊆ K₁ ∧ (∀ J, J ∈ apply h F ↔ ∃ I ∈ F, apply h I = J) ∧ apply h F ⊆ goods V ∧
       Set.Finite {I | I ∈ apply h F} := by
-  have hc := CccPrecaliber.isCountableIn_of_finite (mem_of_finite hF hf) hf
+  have hc := isCountableIn_of_finite (mem_of_finite hF hf) hf
   have hs := H.model₁.countable_subset hFK hc
   have hm (J) : J ∈ apply h F ↔ ∃ I ∈ F, apply h I = J := H.mem_image hFK hc
   refine ⟨hs, hm, fun J hJ ↦ ?_, (hf.image (apply h)).subset fun J hJ ↦ (hm J).mp hJ⟩

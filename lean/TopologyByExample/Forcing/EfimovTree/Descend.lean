@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.EfimovTree.Reflect
 public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -73,8 +74,8 @@ theorem exists_reflects_limit (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) 
     obtain ⟨t, h₁, h₂⟩ := hFA u hu
     obtain ⟨p, hp, h₃⟩ := (hYm _ (hFs h₁)).mp h₁
     have hpd := hp.2
-    obtain ⟨K, hK, hKm⟩ := exists_fin (M := St hG ht) aleph1In_mem
-      (s := {η | η ∈ u ∧ ∃ β ∈ dom p, ZFSet.pair β η ∈ i})
+    obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG ht) aleph1In_mem
+      (S := {η | η ∈ u ∧ ∃ β ∈ dom p, ZFSet.pair β η ∈ i})
       (((dom_finite hα' hpd).image (apply i)).subset fun η ⟨_, β, hβ, h⟩ ↦
         ⟨β, hβ, apply_eq_of_mem hiF h⟩) fun η hη ↦ mem_aleph1_trans hη.1 (hAs.1 hu)
     exact ⟨K, hK, fun η hη ↦ ((hKm η).mp hη).1, p, (mem_gs hG hα').mpr hp,
@@ -83,7 +84,7 @@ theorem exists_reflects_limit (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) 
   obtain ⟨ξ, hξ, hζξ, hb⟩ := exists_bound_lim hα' hl hζ
     (A := {β | β ∈ α ∧ ∃ η ∈ K, ZFSet.pair β η ∈ i}) (by
       refine Set.Finite.of_finite_image (f := apply i)
-        ((finite_of_mem_fin aleph1In_mem hK).subset ?_) fun β ⟨hβ, _⟩ γ ⟨hγ, _⟩ he ↦ ?_
+        ((finite_of_mem_finSubsetsIn aleph1In_mem hK).subset ?_) fun β ⟨hβ, _⟩ γ ⟨hγ, _⟩ he ↦ ?_
       · rintro _ ⟨β, ⟨-, η, hη, h⟩, rfl⟩
         exact (apply_eq_of_mem hiF h).symm ▸ hη
       · have h2 {β : ZFSet.{u}} (hβ : β ∈ α) := pair_apply_mem hiF

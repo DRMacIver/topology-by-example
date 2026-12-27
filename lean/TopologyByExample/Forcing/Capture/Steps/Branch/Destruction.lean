@@ -24,7 +24,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 open TransitiveModel
 
 open CaptureGuides
-open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {π α β γ k l a b n S p x y z m L A u v : ZFSet.{u}}
@@ -64,7 +63,7 @@ theorem destroys (hg : IsGeneric (order J) G) (hf : genericSet (order J) G ∈ V
     have hl := H.mem
     have ho' := aleph1In_mem (M := V)
     have hf' : F ∈ V := hf
-    exact sep_mem_of_definable (by unfold nameOf; zfdef [def_cone ho' hp, def_app, app_mem])
+    exact sep_mem_of_definable (by unfold nameOf; zfdef [def_cone ho' hp])
       H.tree
   have hl (α) (ha : α ∈ aleph1In V) : ∃ x ∈ A, dom x = α := by
     obtain ⟨k, hk, h⟩ := generic_cone J hg ha

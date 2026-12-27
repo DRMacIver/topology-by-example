@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!

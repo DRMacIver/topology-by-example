@@ -259,14 +259,14 @@ private theorem exists_settled_of_late (h : IsDenseSystemIn V T) (hf : IsHitIn 1
     IsLaverStem S t) (laverP V) (finSeqs ZFSet.omega)
   have hE : E ∈ V := pairSep_mem (by zfdef [hst]) hP hsq
   have hEm (S t) : ZFSet.pair S t ∈ E ↔ S ∈ laverP V ∧ IsLaverStem S t := by
-    refine pair_mem_sep.trans ⟨fun h ↦ ⟨h.1, h.2.2.2⟩, fun h ↦ ⟨h.1, ?_, hle1 h.1, h.2⟩⟩
+    refine pair_mem_pairSep.trans ⟨fun h ↦ ⟨h.1, h.2.2.2⟩, fun h ↦ ⟨h.1, ?_, hle1 h.1, h.2⟩⟩
     exact (mem_laverP.mp h.1).2.1 h.2.1
   let C := ZFSet.pairSep (fun S z ↦ ∃ x ∈ aleph1In V, ∃ n ∈ ZFSet.omega.{u},
     z = ZFSet.pair x n ∧ Put V T A D x n S) (laverP V) (ZFSet.prod (aleph1In V) ZFSet.omega)
   have hC : C ∈ V := pairSep_mem (by zfdef [hpu]) hP (prod_mem hW hw)
   have hCm (S x n) : ZFSet.pair S (ZFSet.pair x n) ∈ C ↔ S ∈ laverP V ∧ x ∈ aleph1In V ∧
       n ∈ ZFSet.omega.{u} ∧ Put V T A D x n S := by
-    refine pair_mem_sep.trans ⟨fun ⟨hS, _, x', hx, n', hn, he, h⟩ ↦ ?_,
+    refine pair_mem_pairSep.trans ⟨fun ⟨hS, _, x', hx, n', hn, he, h⟩ ↦ ?_,
       fun ⟨hS, hx, hn, h⟩ ↦ ⟨hS, ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩, x, hx, n, hn, rfl, h⟩⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hS, hx, hn, h⟩
@@ -277,7 +277,7 @@ private theorem exists_settled_of_late (h : IsDenseSystemIn V T) (hf : IsHitIn 1
   have hB : B ∈ V := pairSep_mem (by unfold Lim; zfdef [hpu]) (prod_mem hP hsq) hfs
   have hBm (U t G) : ZFSet.pair (ZFSet.pair U t) G ∈ B ↔ IsLaverTree V U ∧ t ∈ U ∧
       G ∈ finSets V ∧ ∃ x ∈ aleph1In V, (∀ y, y ∈ G ↔ y = x) ∧ PureLim V T A D U t x := by
-    refine pair_mem_sep.trans ⟨?_, ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, ?_⟩
     · rintro ⟨-, hG, U', hU, t', ht, he, x, hx, ⟨hxG, hGx⟩, h⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       refine ⟨mem_laverP.mp hU, ht, hG, x, hx, fun y ↦ ⟨hGx y, fun h ↦ h ▸ hxG⟩, fun n hn ↦ ?_⟩
@@ -309,7 +309,7 @@ private theorem exists_settled_of_late (h : IsDenseSystemIn V T) (hf : IsHitIn 1
         ⟨_, (hx j).1, _, zfNat_mem_omega _, (hxe j _).mpr rfl, h⟩⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((hxe j _).mp hj)
       exact h
-    refine pair_mem_sep.trans ⟨fun ⟨_, hX, h⟩ ↦ ZFSet.ext fun s ↦ ?_, ?_⟩
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, hX, h⟩ ↦ ZFSet.ext fun s ↦ ?_, ?_⟩
     · refine ⟨fun hs ↦ ?_, fun hs ↦ ?_⟩
       · have hs' := ((mem_powersetIn hP).mp hX).2 hs
         exact ZFSet.mem_sep.mpr ⟨hs', (hiff s).mp ((h s hs').mp hs)⟩
@@ -363,21 +363,21 @@ private theorem exists_settledFam_laver (h : IsDenseSystemIn V T) (hf : IsHitIn 
     refine ⟨pairSep_mem (by zfdef) hP hA, fun z hz ↦ ?_, fun {s t F} hs hts ↦ ?_⟩
     · obtain ⟨s, hs, F, hF, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hs, hF⟩
-    · obtain ⟨-, hF, h⟩ := pair_mem_sep.mp hs
-      exact pair_mem_sep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
+    · obtain ⟨-, hF, h⟩ := pair_mem_pairSep.mp hs
+      exact pair_mem_pairSep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
         fun h r hr hrt ↦ h r hr (ForcingPoset.Le.trans (poset := laverPoset V) hrt hts)⟩
   obtain ⟨q, hqp, β, hβ, hq⟩ := exists_settled_of_late h hf hT hA hAs hA1 hD'
     (fun _ _ r hr _ c hc ↦ by
       by_cases hrp : ∃ s ∈ laverP V, ZFSet.pair s r ∈ laverLe V ∧ ZFSet.pair s p ∈ laverLe V
       · obtain ⟨s, hs, hsr, hsp⟩ := hrp
         obtain ⟨t, ht, hts, F, hF, hcF, htF⟩ := hl s hs hsp c hc
-        exact ⟨t, ht, hts.trans hsr, F, hF, hcF, pair_mem_sep.mpr ⟨ht, hF, .inl htF⟩⟩
+        exact ⟨t, ht, hts.trans hsr, F, hF, hcF, pair_mem_pairSep.mpr ⟨ht, hF, .inl htF⟩⟩
       · push Not at hrp
         obtain ⟨-, -, -, F, hF, hcF, -⟩ := hl p hp (.refl hp) c hc
-        exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_sep.mpr ⟨hr, hF, .inr hrp⟩⟩) hp
+        exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_pairSep.mpr ⟨hr, hF, .inr hrp⟩⟩) hp
   refine ⟨q, hqp, β, hβ, fun a ha hβa n hn r hr hrq ↦ ?_⟩
   obtain ⟨s, hs, hsr, F, hF, haF, hsF⟩ := hq a ha hβa n hn r hr hrq
-  exact ⟨s, hs, hsr, F, hF, haF, (pair_mem_sep.mp hsF).2.2.resolve_right fun h ↦
+  exact ⟨s, hs, hsr, F, hF, haF, (pair_mem_pairSep.mp hsF).2.2.resolve_right fun h ↦
     h s hs ((laverPoset V).le_refl s hs) (hsr.trans (hrq.trans hqp))⟩
 
 /-- **Preservation.** Laver forcing keeps systems which are hit by single points. -/

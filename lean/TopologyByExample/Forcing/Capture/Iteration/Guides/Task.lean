@@ -99,7 +99,7 @@ theorem tasks : Tasks V (ZFSet.prod Ω (ZFSet.prod B B))
     unfold CanList
     zfdef [hD]
   unfold Task Decided Prepared Pull Decides Requires row down
-  zfdef [hL, hD, def_app (V := V), app_mem (V := V)]
+  zfdef [hL, hD]
 
 /-- Decide all instances of a task at a common higher level. -/
 theorem decide (hc : C ∈ states V S B Ω π P) (hα : α ∈ Ω) (hg : g ∈ B) :

@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -58,7 +57,7 @@ theorem def_phrase (J : C.Iter f j) (hn : M.carrier ⊆ N) (hs : s ∈ N)
     Definable2 N (Phrase J s T H E) := by
   have hH := hn hh
   unfold Phrase
-  zfdef [def_letter J hn hs ht hh he, letter_mem J hn hs ht hh he, def_app, app_mem]
+  zfdef [def_letter J hn hs ht hh he, letter_mem J hn hs ht hh he]
 
 /-- The ambient set of ground words is independent of the lower cut. -/
 def wordPool (C : Plan M.carrier wide) (T H : ZFSet.{u}) :=
@@ -131,7 +130,7 @@ theorem sequence (B : LocalizationHypotheses J b X) (I : C.Iter f i)
   have hx' := hn.sub h.mem
   have hd : Definable2 N fun n F ↦
       Phrase J s (tuples M.carrier X m) H E (apply x n) F := by
-    zfdef [def_phrase J hn.sub hs ht ha.mem he.mem, def_app, app_mem]
+    zfdef [def_phrase J hn.sub hs ht ha.mem he.mem]
   have hpat : ∀ n ∈ ZFSet.omega, C.Pattern (apply x n) s :=
     fun _ hn' ↦ hp.tail I.mem (trans J.mem (h.inside _ hn')) (h.lower hn')
   obtain ⟨W, hw, hf, h'⟩ := old_selector hn omega_mem isCountableIn_omega

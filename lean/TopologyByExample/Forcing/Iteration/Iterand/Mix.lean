@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.Iterand.Basic
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Alternating two kinds of iterands
@@ -116,9 +117,6 @@ is one, has the value `∅`, and `∅` otherwise. -/
 noncomputable def parityStep (x r : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun e ↦ ∀ y ∈ x, (∀ w ∈ x, w = y ∨ w ∈ y) → ZFSet.pair y e ∈ r) {∅}
 
-theorem singleton_empty_mem {V : Set ZFSet.{u}} [TransitiveModel V] :
-    ({∅} : ZFSet.{u}) ∈ V := singleton_mem (empty_mem V)
-
 private theorem pureDelta0_step : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     ∀ y ∈ ρ 1, (∀ w ∈ ρ 1, w = y ∨ w ∈ y) → ZFSet.pair y (ρ 0) ∈ ρ 2 :=
   .ball 1 ((PureDelta0.ball 2 ((PureDelta0.eq 0 1).or (PureDelta0.mem 0 1))).imp
@@ -139,7 +137,7 @@ private theorem definable_parityStep {V : Set ZFSet.{u}} [TransitiveModel V] :
     exact (PureDelta0.ball 2 ((PureDelta0.mem 0 4).and h)).and
       (PureDelta0.ball 3 (h.imp (PureDelta0.mem 0 3)))
   refine ((hR.toDefinablePred (M := V)).reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0) |>.spec
-    (singleton_empty_mem (V := V))).of_iff fun ρ _ ↦ ?_
+    (singleton_empty_mem (M := V))).of_iff fun ρ _ ↦ ?_
   simp only [Function.comp_apply, envCons_zero, envCons_succ]
   constructor
   · rintro ⟨h₁, h₂⟩

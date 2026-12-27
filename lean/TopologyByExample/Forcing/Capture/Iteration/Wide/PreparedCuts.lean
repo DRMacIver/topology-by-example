@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.PreparedRecursion
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Restricting a sequence of prepared rows
@@ -52,7 +53,7 @@ theorem PreparedSequence.stage (h : PreparedSequence hg ho α T Z f)
   have hs := ho.isTransitive _ hi
   have hg' := prep_project_generic hg (trans hd hi) hs
   have hf := (h.earlier i hi).1
-  have hr := restrict_func h.fn hs
+  have hr := isFunc_restrict_of_subset h.fn hs
   refine ⟨hf, ⟨?_, hr.2⟩, ?_⟩
   · intro z hz
     obtain ⟨j, hj, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hr.1 hz)

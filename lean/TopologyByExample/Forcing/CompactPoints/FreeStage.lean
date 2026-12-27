@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.CompactPoints.TwoStages
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Free sequences for the guessed families
@@ -31,14 +32,6 @@ open MillerReflect SymmetricSystems RowHitting
 
 variable {M : CTM.{u}} {B : FarRelationRows.Book M} {A : CSIterSpec M (aleph2In M.carrier)}
 
-private theorem sUnion_succ {x : ZFSet.{u}} (hx : ZFSet.IsOrdinal x) :
-    ZFSet.sUnion (insert x x) = x := by
-  ext y
-  refine ZFSet.mem_sUnion.trans ⟨?_, fun h ↦ ⟨x, ZFSet.mem_insert _ _, h⟩⟩
-  rintro ⟨z, hz, hy⟩
-  rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-  exacts [hy, hx.isTransitive.mem_trans hy hz]
-
 /-- **Free sequences for the guessed families.** If the relation guessed at a stage without a
 largest element describes a sequentially compact family which omits the point of an ultrafilter,
 then the relation of being far which it describes has a free sequence in the last model. -/
@@ -57,10 +50,10 @@ theorem hasFreeSequenceOver_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrie
   have hs4 := succ_mem hs3
   have ho {x : ZFSet.{u}} (h : x ∈ aleph2In M.carrier) :=
     (isOrdinal_aleph2In (M := M.carrier)).mem h
-  have hu1 := sUnion_succ (ho hα)
-  have hu2 := sUnion_succ (ho hs1)
-  have hu3 := sUnion_succ (ho hs2)
-  have hu4 := sUnion_succ (ho hs3)
+  have hu1 := sUnion_insert_self (ho hα)
+  have hu2 := sUnion_insert_self (ho hs1)
+  have hu3 := sUnion_insert_self (ho hs2)
+  have hu4 := sUnion_insert_self (ho hs3)
   generalize hβ : insert (insert α α) (insert α α) = β at *
   generalize hγ : insert β β = γ at *
   generalize hδ : insert γ γ = δ at *

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
@@ -245,7 +246,7 @@ theorem isFullIn_of_isCopy {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set Z
   obtain ⟨hEf, hS⟩ := ZFSet.mem_sep.mp hE
   obtain ⟨v, hv, hvs, F, hF, hFE, hu⟩ := hS Y ((mem_powersetIn hω).mpr ⟨hY, hYω⟩) hYw
   have hvK : v ∈ K := hK.countable_subset hFK isCountableIn_finSeqs_omega hv
-  have hEs : E ⊆ K := hK.countable_subset hEK (CccPrecaliber.isCountableIn_of_finite
+  have hEs : E ⊆ K := hK.countable_subset hEK (isCountableIn_of_finite
     (hK.trans hEK) (mem_finSets.mp hEf).2)
   have hFK' : F ∈ K := hK.finite_mem hTK (mem_finSets.mp hF).2 fun x hx ↦ hEs (hFE hx)
   have hpK : part B A v ∈ K := hK.sep hAK (PureDelta0.pair_mem 1 0 2) [v, B] (by simp [hvK, hBK])

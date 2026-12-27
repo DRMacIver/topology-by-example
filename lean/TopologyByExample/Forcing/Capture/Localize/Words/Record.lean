@@ -32,7 +32,6 @@ open TransitiveModel CaptureTraces
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -57,7 +56,7 @@ theorem event_mem (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier)
 theorem def_event (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :
     Definable3 M.carrier fun A i a ↦ A = event J T E i a := by
   unfold event
-  zfdef [CaptureProjection.def_lower J ht, def_app, app_mem]
+  zfdef [CaptureProjection.def_lower J ht]
 
 /-- The records are first-order over the ground model. -/
 theorem def_record (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :

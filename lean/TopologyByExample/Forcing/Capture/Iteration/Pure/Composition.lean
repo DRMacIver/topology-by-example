@@ -86,7 +86,7 @@ theorem Mixing.witness_compose {K₀ : C.Iter f k} (B : Mixing K₀) (I : C.Iter
   rintro ⟨p, hp, hg, hm, hf⟩
   obtain ⟨a, ha, he, hm', hf'⟩ := B.realize J hjk hc hT ht hE
     (hs.tail I.mem J.mem hij) hp hf
-  exact ⟨a, ha, by rw [← restrict_twice hij, he]; exact hg,
+  exact ⟨a, ha, by rw [← restrict_restrict_of_subset hij, he]; exact hg,
     Matches.join (he.symm ▸ hm) hm', hf'⟩
 
 /-- Decompose a product generic as a product of its two projections. -/

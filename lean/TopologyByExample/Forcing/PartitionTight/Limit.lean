@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Refinement
 import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
@@ -152,7 +153,7 @@ theorem rules (E : Ctx S hβ C Ω θ N) (hB : B ∈ N) (hX : X ∈ N) (hℓ : Is
       mixed := fun i hi q hq h ↦ ?_, refine_ := ?_, extend := ?_ }
   · obtain ⟨s, T, w, rfl⟩ := Ctx.exists_lab hx
     obtain ⟨hs, hsN, hT, -⟩ := E.mem_labs.mp hx
-    exact ⟨s, hs, hsN, _, pair_mem (E.trans hT) (nat_mem _), rfl⟩
+    exact ⟨s, hs, hsN, _, pair_mem (E.trans hT) (zfNat_mem _), rfl⟩
   · refine (fastAt_iff Q).mpr ((fastP_iff (Q.sub i) hq).mpr fun T hT v hv ↦ ?_)
     obtain ⟨v', e, h1, h2, h3⟩ := h v hv
     obtain ⟨u, hu, h⟩ := (fastP_iff (Q.sub i) h2.mem_right).mp ((fastAt_iff Q).mp h3) T hT v' h2

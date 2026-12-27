@@ -78,7 +78,7 @@ theorem replacement_limit (K : C.Iter f δ) (h₀ : ∅ ∈ δ) (hl : ∀ i ∈ 
       hr hp ha (hh _ ?_)⟩
     exact (K.stage i hi).mem_iff.mpr ((K.mem_iff.mp hp).cut (trans K.mem hi)))
   have hgv := hg.mem
-  have hd' : Definable2 M.carrier fun j D ↦ S (apply g j) D := by zfdef [hd, def_app, app_mem]
+  have hd' : Definable2 M.carrier fun j D ↦ S (apply g j) D := by zfdef [hd]
   obtain ⟨D, hd, hh⟩ := Replacement.common hx hg.cuts hg.count hd'
     (fun _ _ _ _ hsub h _ hp ha ↦ (h _ hp ha).mono hR hsub) hg.good
   refine ⟨D, hd, fun p hp ↦ ?_⟩

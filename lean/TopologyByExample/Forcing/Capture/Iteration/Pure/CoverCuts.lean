@@ -50,7 +50,7 @@ theorem exists_cuts (hδ : δ ∈ V) (ho : δ.IsOrdinal)
   let Step (n p q : ZFSet.{u}) := p ⊆ q ∧ apply e n ∈ q
   have hd : Definable3 V Step := by
     unfold Step
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   have hstep : ∀ n ∈ ZFSet.omega, ∀ p ∈ δ, ∃ y ∈ δ, Step n p y := by
     intro n hn p hp
     have hv := apply_mem_codomain hef hn

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Points
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -102,14 +104,11 @@ theorem tuples_mem (hX : X ∈ V) (hv : v ∈ V) : tuples V X v ∈ V := by
   have h := aleph1In_mem (M := V)
   exact sep_mem_of_definable (by zfdef) (boxes_mem hX)
 
-theorem mem_of_func {B C f : ZFSet.{u}} (hf : ZFSet.IsFunc B C f) (hx : x ∈ B) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
-
 theorem pair_mem_func {B C f : ZFSet.{u}} (hf : ZFSet.IsFunc B C f) :
     ZFSet.pair x y ∈ f ↔ x ∈ B ∧ y = apply f x :=
   ⟨fun h ↦ ⟨(ZFSet.pair_mem_prod.mp (hf.1 h)).1,
-    (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm⟩, fun ⟨h, he⟩ ↦ he ▸ mem_of_func hf h⟩
+    (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm⟩, fun ⟨h, he⟩ ↦
+    he ▸ pair_apply_mem_of_isFunc hf h⟩
 
 theorem pair_mem_tuple (hb : b ∈ tuples V X v) :
     ZFSet.pair i γ ∈ b ↔ i ∈ v ∧ γ = apply b i :=
@@ -117,12 +116,6 @@ theorem pair_mem_tuple (hb : b ∈ tuples V X v) :
 
 theorem tuple_apply_mem (hb : b ∈ tuples V X v) (hi : i ∈ v) : apply b i ∈ aleph1In V :=
   apply_mem_codomain (mem_tuples.mp hb).2 hi
-
-theorem fin_sub (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) : v ⊆ X :=
-  ((mem_finSubsetsIn_iff hX).mp hv).1
-
-theorem fin_mem (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) : v ∈ V :=
-  trans (finSubsetsIn_mem hX) hv
 
 /-- Tuples can be given by their values. -/
 theorem exists_tuple (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) {P : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -149,14 +142,14 @@ theorem exists_tuple (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) {P : ZFSet.{u}
     have hi := hvf.mem_toFinset.mp hi
     exact ZFSet.pair_mem_prod.mpr ⟨hi, hf i hi⟩
   refine ⟨b, mem_tuples.mpr ⟨hb, hbf⟩, fun i hi ↦ ?_⟩
-  rw [(hm'.mp (mem_of_func hbf hi)).2]
+  rw [(hm'.mp (pair_apply_mem_of_isFunc hbf hi)).2]
   exact hP i hi
 
 theorem within_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hw : w ⊆ v)
     (ht : t ∈ tuples V X v) (hb : b ∈ tuples V X w) :
     Within V X U t ∅ b ↔ ∀ i ∈ w, At U i (apply b i) (apply t i) := by
   constructor
-  · exact fun h i hi ↦ h i (fin_sub hX hv (hw hi)) _ (tuple_apply_mem ht (hw hi))
+  · exact fun h i hi ↦ h i (subset_of_mem_finSubsetsIn hX hv (hw hi)) _ (tuple_apply_mem ht (hw hi))
       ((pair_mem_tuple ht).mpr ⟨hw hi, rfl⟩) (ZFSet.notMem_empty _) _ (tuple_apply_mem hb hi)
       ((pair_mem_tuple hb).mpr ⟨hi, rfl⟩)
   · intro h i _ x _ hx _ γ _ hγ
@@ -168,7 +161,8 @@ theorem inside_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X)
     (hb : b ∈ tuples V X v) (he : e ∈ tuples V X v) :
     Inside V X U A b z e ↔ ∀ i ∈ v, InsideAt V U A i (apply b i) z (apply e i) := by
   constructor
-  · exact fun h i hi ↦ h i (fin_sub hX hv hi) _ (tuple_apply_mem hb hi) _ (tuple_apply_mem he hi)
+  · exact fun h i hi ↦ h i (subset_of_mem_finSubsetsIn hX hv hi) _ (tuple_apply_mem hb hi) _
+      (tuple_apply_mem he hi)
       ((pair_mem_tuple hb).mpr ⟨hi, rfl⟩) ((pair_mem_tuple he).mpr ⟨hi, rfl⟩)
   · intro h i _ β _ γ _ hβ hγ
     obtain ⟨hi, rfl⟩ := (pair_mem_tuple hb).mp hβ
@@ -178,7 +172,7 @@ theorem inside_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X)
 theorem meets_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hb : b ∈ tuples V X v) :
     Meets V X U A z b ↔ ∀ i ∈ v, ∃ x ∈ aleph1In V, At A i z x ∧ At U i (apply b i) x := by
   constructor
-  · exact fun h i hi ↦ h i (fin_sub hX hv hi) _ (tuple_apply_mem hb hi)
+  · exact fun h i hi ↦ h i (subset_of_mem_finSubsetsIn hX hv hi) _ (tuple_apply_mem hb hi)
       ((pair_mem_tuple hb).mpr ⟨hi, rfl⟩)
   · intro h i _ γ _ hγ
     obtain ⟨hi, rfl⟩ := (pair_mem_tuple hb).mp hγ

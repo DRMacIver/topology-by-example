@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterMiller.Conditions
 public import TopologyByExample.Forcing.Mathias.Basic
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Coding of conditions, and skeletons in a transitive model
@@ -94,19 +96,8 @@ structure RealP (N : Set ZFSet.{u}) (p : Pre) : Prop where
 
 variable [TransitiveModel N]
 
-/-- Adding a term to a sequence is definable. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.snoc
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm N t) (hs : DefTerm N s) :
-    DefTerm N (fun ρ ↦ snoc (t ρ) (s ρ)) := by
-  refine .app2 (((PureDelta0.isSnoc 0 1 2).toDefinablePred.reindex
-    (fun | 0 => 1 | 1 => 2 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl) (fun a ha b hb ↦ ?_) ht hs
-  exact insert_mem (pair_mem (dom_mem ha) hb) ha
-
-/-- The set of finite sequences belongs to each model. -/
-theorem finSeqs_omega_mem : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
-
 /-- The tag belongs to each model. -/
-theorem tag_mem_model : tag.{u} ∈ N := trans finSeqs_omega_mem tag_mem
+theorem tag_mem_model : tag.{u} ∈ N := trans natSeqs_mem tag_mem
 
 private theorem snoc_term {T : (ℕ → ZFSet.{u}) → ZFSet.{u}} (h : DefTerm N T) {a : ZFSet.{u}}
     (ha : a ∈ N) : STerm N (fun ρ ↦ {s : Finset ℕ | snoc a (en s) ∈ T ρ}) := by
@@ -145,7 +136,7 @@ theorem RealP.dp (h : x ∈ N) : RealP N (dp x) :=
 
 /-- The code of a pair in the model is in the model. -/
 theorem RealP.cd (h : RealP N p) : cd p ∈ N := by
-  refine sep_mem_of_definable ?_ finSeqs_omega_mem
+  refine sep_mem_of_definable ?_ natSeqs_mem
   have key {T : Set (Finset ℕ)} (hT : Real N T) {a : ZFSet.{u}} (ha : a ∈ N) :
       DefinablePred N (fun ρ ↦ ∃ s ∈ T, ρ 0 = snoc a (en s)) := by
     have hT' : st T ∈ N := hT
@@ -283,9 +274,9 @@ theorem exists_seq {𝒳 : Pre → Prop} (h𝒳 : DefP N 𝒳) {R : ℕ → Pre 
       PTerm N (fun ρ ↦ P (de ℕ (ρ 0))) := by
   let A : ZFSet.{u} := ZFSet.sep (fun x ↦ 𝒳 (dp x)) (powersetIn N (finSeqs ZFSet.omega))
   have hA : A ∈ N := sep_mem_of_definable (h𝒳.of_iff fun _ _ ↦ Iff.rfl)
-    (powersetIn_mem finSeqs_omega_mem)
+    (powersetIn_mem natSeqs_mem)
   have hmem {x : ZFSet.{u}} : x ∈ A ↔ x ∈ N ∧ x ⊆ finSeqs ZFSet.omega ∧ 𝒳 (dp x) := by
-    rw [ZFSet.mem_sep, mem_powersetIn finSeqs_omega_mem, and_assoc]
+    rw [ZFSet.mem_sep, mem_powersetIn natSeqs_mem, and_assoc]
   have hcd {p : Pre} (h : RealP N p) (h' : 𝒳 p) : cd p ∈ A :=
     hmem.mpr ⟨h.cd, cd_subset p, by rwa [dp_cd]⟩
   obtain ⟨f, hf, hF, h0, h1⟩ := exists_sequence_of_definable (M := N) hA (hcd ha ha')

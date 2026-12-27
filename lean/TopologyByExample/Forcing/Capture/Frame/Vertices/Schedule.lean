@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
@@ -31,16 +33,6 @@ open TransitiveModel PartitionForcing
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {l γ ρ : ZFSet.{u}} {m : ℕ}
   {c r : ℕ → ℕ}
 
-/-- Products are formed internally. -/
-theorem product_mem : ∀ a ∈ V, ∀ b ∈ V, ZFSet.prod a b ∈ V :=
-  fun _ ha _ hb ↦ prod_mem ha hb
-
-/-- The graph of the product operation is definable. -/
-theorem def_product : Definable3 V fun z a b ↦ z = ZFSet.prod a b := by
-  refine definable_op₂ ZFSet.prod product_mem ?_
-  have h : Definable3 V fun z a b ↦ ∃ x ∈ a, ∃ y ∈ b, z = ZFSet.pair x y := by zfdef
-  exact h.of_iff fun _ _ ↦ ZFSet.mem_prod.symm
-
 /-- The coordinate `j` is scheduled at level `k`. -/
 def Scheduled (V : Set ZFSet.{u}) (l ρ k j : ZFSet.{u}) : Prop :=
   HasInjectionIn V (ZFSet.prod k (insert l l)) (apply ρ j) ∧
@@ -49,7 +41,7 @@ def Scheduled (V : Set ZFSet.{u}) (l ρ k j : ZFSet.{u}) : Prop :=
 /-- The schedule belongs to the model. -/
 theorem definable_scheduled (hl : l ∈ V) (hρ : ρ ∈ V) : Definable2 V (Scheduled V l ρ) := by
   unfold Scheduled
-  zfdef [definable_hasInjectionIn, def_product, product_mem, def_app, app_mem]
+  zfdef [definable_hasInjectionIn]
 
 /-- The numerical form of the schedule. -/
 theorem scheduled_iff (hr : Width V r ρ) (m k j : ℕ) :
@@ -94,7 +86,7 @@ def Growing (γ : ZFSet.{u}) : Prop :=
 /-- The width condition is definable. -/
 theorem definable_growing : Definable1 V Growing := by
   unfold Growing
-  zfdef [def_app, app_mem]
+  zfdef
 
 omit [TransitiveModel V] in
 /-- The code of a positive growing width satisfies the internal test. -/
@@ -115,7 +107,8 @@ omit [TransitiveModel V] in
 theorem Growing.width (h : Growing γ) (hγ : γ ∈ V) :
     ∃ c, Width V c γ ∧ Grows c ∧ ∀ n, 1 ≤ c n := by
   choose c hc using fun n ↦ mem_omega_iff.mp (apply_mem_codomain h.1 (zfNat_mem_omega n))
-  refine ⟨c, ⟨hγ, h.1, fun n ↦ hc n ▸ graph h.1 (zfNat_mem_omega n)⟩, fun k ↦ ?_, fun n ↦ ?_⟩
+  refine ⟨c, ⟨hγ, h.1, fun n ↦ hc n ▸ pair_apply_mem_of_isFunc h.1 (zfNat_mem_omega n)⟩, fun k ↦
+    ?_, fun n ↦ ?_⟩
   · obtain ⟨b, hb, h'⟩ := h.2.2 _ (zfNat_mem_omega k)
     obtain ⟨b, rfl⟩ := mem_omega_iff.mp hb
     exact ⟨b, fun n hbn ↦ zfNat_subset_iff.mp

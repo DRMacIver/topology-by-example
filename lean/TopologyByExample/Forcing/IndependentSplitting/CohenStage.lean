@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.IndependentSplitting.Level
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -75,7 +76,7 @@ theorem exists_change (hα : B.Index α) (ha : a ∈ α) (hp : p ∈ fsDomain M.
   have has : a ⊆ insert a a := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have hpi := restrict_mem_domain hα hi hs hp
   have hr := restrict_mem_domain hα hl (B.subset_of_mem hα ha) hp
-  have hrr := restrict_restrict (p := p) has
+  have hrr := restrict_restrict_of_subset (p := p) has
   have hap : apply (restrict p (insert a a)) a = w := apply_eq hi hpi
     (mem_restrict.mpr ⟨hpw, a, ZFSet.mem_insert _ _, w, rfl⟩)
   have hle := insert_le (B := B) ha2 hr hw' hpi (by
@@ -83,7 +84,7 @@ theorem exists_change (hα : B.Index α) (ha : a ∈ α) (hp : p ∈ fsDomain M.
   have hu := (le_iff hi).mp hle |>.1
   obtain ⟨h1, h2, -, h4⟩ := fsIter_compat_of_le_restrict (book := B.f) hα hi hs hp hu hle
   refine ⟨_, h1, h4, ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _)), ?_⟩
-  rw [← restrict_restrict has, h2]
+  rw [← restrict_restrict_of_subset has, h2]
   exact Book.restrict_insert B ha2 hr hw' hu
 
 /-! ### Initial segments of ordinals -/
@@ -168,7 +169,7 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
           ∃ η ∈ β', ZFSet.pair b η ∈ i := by
     by_cases h : γ ∈ x
     · obtain ⟨q, hq, h2⟩ := (hT.mem_iff γ hγ).mp h
-      obtain ⟨β, hβ, hb⟩ := exists_finite_bound (N := M.carrier)
+      obtain ⟨β, hβ, hb⟩ := exists_aleph1In_above_finite (M := M.carrier)
         ((dom_finite hα' hq.2).image (apply i)) fun x ⟨b, hb, h⟩ ↦
           h ▸ apply_mem_codomain hif (dom_subset hα' hq.2 hb)
       refine ⟨β, hβ, fun β' hs _ ↦ ⟨q, (mem_gs hG hα').mpr hq, h2, fun b hbα w _ hbw ↦ ⟨apply i b,
@@ -193,7 +194,7 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
       · obtain ⟨ξ, hξ, hξγ⟩ := h
         obtain ⟨ν, hν, h5⟩ := hlarge ξ hξ
         have h6 := pair_apply_mem hiF ((dom_eq_of_isFunc hif).symm ▸ hl ξ hξ)
-        obtain ⟨β, hβ, hb⟩ := exists_finite_bound (N := M.carrier)
+        obtain ⟨β, hβ, hb⟩ := exists_aleph1In_above_finite (M := M.carrier)
           ((Set.finite_singleton (apply i (insert ξ ξ))).insert ν) fun x hx ↦ by
             rcases hx with rfl | rfl
             exacts [hν, (hio h6).2]

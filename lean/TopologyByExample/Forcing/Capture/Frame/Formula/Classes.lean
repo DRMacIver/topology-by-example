@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Model.Naturals
 
 /-!
@@ -77,7 +78,7 @@ theorem budgets (M : Set ZFSet.{u}) [TransitiveModel M] :
   obtain ⟨T, ht, hT⟩ := exists_graph_of_primrec (V := M) hpow
   obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M) Num.primrec_P
   have hm := hπ.mem
-  have h1 := nat_mem (V := M) 1
+  have h1 := zfNat_mem (M := M) 1
   let Q (γ : ZFSet.{u}) :=
     (∀ k ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n →
       ∃ l ∈ ZFSet.omega, ZFSet.pair n l ∈ γ ∧ k ⊆ l) ∧

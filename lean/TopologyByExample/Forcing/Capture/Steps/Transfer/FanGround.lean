@@ -62,7 +62,7 @@ theorem exists_lift (F : System V) (k : FixedCounts V W) :
   obtain ⟨f, hm, -, he⟩ := F.assignment
   have hm' := k.sub hm
   refine ⟨⟨apply f, fun _ h ↦ apply_mem hm' h, ?_, ?_⟩, he⟩
-  · zfdef [CaptureIteration.apply_def (V := W), CaptureIteration.apply_internal (V := W)]
+  · zfdef
   intro t ht
   rw [he t ht]
   exact (F.ultra _ ht).lift k

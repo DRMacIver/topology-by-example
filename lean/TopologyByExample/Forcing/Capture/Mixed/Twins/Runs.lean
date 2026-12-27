@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Move
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Simultaneous runs in two isomorphic models

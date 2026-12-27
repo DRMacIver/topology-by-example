@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Coding
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.TreePoset.Model
@@ -205,11 +206,11 @@ theorem exists_fill (hp : p ∈ P) (hF : F ∈ V) (hw : w ∈ V) (m : ℕ) :
       · rcases h₁ with h₁ | ⟨-, -, hf, -⟩
         · exact S.single hp hk h₀ h₁
         · exact hf _ empty_mem_zfNat_two h₀
-      · exact one_ne_empty h₀.symm
+      · exact zfNat_one_ne_empty h₀.symm
       · rcases h₁ with h₁ | ⟨-, -, -, ⟨h₁, -⟩ | ⟨-, h₁⟩⟩
         · exact hf _ zfNat_one_mem_two h₁
         · exact h₀ h₁
-        · exact one_ne_empty h₁
+        · exact zfNat_one_ne_empty h₁
     · filter_upwards [Filter.eventually_ge_atTop m] with k hk b _ hb
       refine hb.resolve_right fun hb ↦ ?_
       exact absurd (zfNat_mem_iff.mp hb.1) (not_lt.mpr hk)
@@ -254,7 +255,7 @@ theorem exists_decide (hp : p ∈ P) (hF : F ∈ V) (hl : l ∈ aleph1In V) {m :
       · exact S.single hp hk h₀ h₁
       · exact hf' _ empty_mem_zfNat_two h₀
       · exact hf _ zfNat_one_mem_two h₁
-      · exact one_ne_empty (h₁.trans h₀.symm)
+      · exact zfNat_one_ne_empty (h₁.trans h₀.symm)
     · filter_upwards [S.index_mono hj hij h3, ev_iff.mp (S.tower.2.2.1 j hj l hlj)]
         with k h₁ h₂ hkB b hb hhb
       rcases hhb with hhb | ⟨hA, -⟩

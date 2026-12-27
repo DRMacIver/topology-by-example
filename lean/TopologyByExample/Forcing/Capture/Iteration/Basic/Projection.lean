@@ -70,27 +70,27 @@ def inclusion (h : j ⊆ i) : CompleteEmbedding J.poset I.poset where
     refine ⟨fun x hx ↦ ?_, hf.2⟩
     obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hx)
     exact ZFSet.pair_mem_prod.mpr ⟨hp, I.mem_iff.mpr ((J.mem_iff.mp hq).mono h)⟩
-  map_one := eval_id J.poset.one_mem_P
+  map_one := apply_idFunc J.poset.one_mem_P
   mono := by
     intro p hp q hq hl
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact I.lift_le J h hl
   incompat := by
     intro p hp q hq hn
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact fun hc ↦ hn (I.compat_of_lift J (J.mem_iff.mp hp) (J.mem_iff.mp hq) hc)
   reduction := by
     intro p hp
     have hp' := I.mem_iff.mp hp
     refine ⟨_, J.mem_iff.mpr (hp'.cut J.mem), fun q hq hl ↦ ?_⟩
-    rw [eval_id hq]
+    rw [apply_idFunc hq]
     exact I.restriction_compat J h hp' hl
 
 /-- Projection is the preimage along the complete embedding. -/
 theorem project_eq (h : j ⊆ i) : C.project j G = (I.inclusion J h).preimage G := by
   ext p
   change p ∈ J.poset.P ∧ p ∈ G ↔ p ∈ J.poset.P ∧ apply (idFunc J.poset.P) p ∈ G
-  exact and_congr_right fun hp ↦ by rw [eval_id hp]
+  exact and_congr_right fun hp ↦ by rw [apply_idFunc hp]
 
 /-- The projected filter is generic for the prefix. -/
 theorem project_generic (h : j ⊆ i) (hG : IsGeneric I.poset G) :

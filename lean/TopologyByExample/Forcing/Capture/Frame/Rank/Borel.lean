@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Fan
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Borel pure truth at a successor
@@ -31,7 +32,7 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 open CaptureFan
 open Capture.Trace (Large)
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 variable {G : System V} {H s q p k : ZFSet.{u}}
   {E : ZFSet.{u} → ZFSet.{u} → Prop}

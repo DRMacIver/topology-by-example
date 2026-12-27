@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BoundLimit
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Transfinite induction of bounds at selected cuts
@@ -52,7 +53,7 @@ variable (P : TransferScope K s A)
 /-- The one-step estimates. -/
 def Steps (v : Values C f) :=
   ∀ {k} (J : C.Iter f (insert k k)) (hk : A k) (hj : A (insert k k)) (he : insert k k ⊆ δ),
-    ∀ b, (P.segment J.prev J hk hj (sub_succ k) he).Upper (v J.prev) (v J) b
+    ∀ b, (P.segment J.prev J hk hj (subset_insert_self k) he).Upper (v J.prev) (v J) b
 
 /-- At a limit the error estimate is required at just one cut per generic. -/
 def Settles (v : Values C f) :=
@@ -77,9 +78,9 @@ private theorem at_bound (hd : DenseBounds K v) (hs : P.Steps v) (hl : P.Settles
       have hik : i ⊆ k := (ZFSet.mem_insert_iff.mp hij).elim
         (fun e ↦ e ▸ (fun _ h ↦ h : k ⊆ k)) (J.prev.ord.isTransitive i)
       have hk := P.pred _ _ hi hj hik
-      have hke : k ⊆ δ := fun _ h ↦ he (sub_succ k h)
+      have hke : k ⊆ δ := fun _ h ↦ he (subset_insert_self k h)
       exact D.comp (P.segment I J hi hj h he) (P.segment I J.prev hi hk hik hke)
-        (P.segment J.prev J hk hj (sub_succ k) he) he
+        (P.segment J.prev J hk hj (subset_insert_self k) he) he
         (ih k (ZFSet.mem_insert _ _) hi hk hik hke D) (hs J hk hj he b)
     have hlim : ∀ k ∈ j, insert k k ∈ j := by
       intro k hk

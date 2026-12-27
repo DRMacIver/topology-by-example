@@ -122,8 +122,7 @@ theorem ClosedOver.after (h : ClosedOver M N) (hc : HasCCC M.carrier P)
   let E := ZFSet.pairSep (fun i j ↦ Q.Compat (apply f i) (apply f j)) α α
   have hd : Definable2 W.carrier Q.Compat := (Q.delta0_compat 0 1).toDefinable
   have he : E ∈ W.carrier := by
-    exact pairSep_mem (by zfdef [hd, CaptureVertices.def_app (V := W.carrier),
-      CaptureVertices.app_mem (V := W.carrier)]) ha ha
+    exact pairSep_mem (by zfdef [hd]) ha ha
   have hr {i j} (hu : i ∈ α) (hv : j ∈ α) :
       ZFSet.pair i j ∈ E ↔ Q.Compat (apply f i) (apply f j) :=
     pair_mem_pairSep.trans ((and_iff_right hu).trans (and_iff_right hv))

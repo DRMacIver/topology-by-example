@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Keep
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Pruning to force coverage of all discrepancies
@@ -34,7 +35,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : CTM.{u}}
 
 variable {P : ForcingPoset V.carrier} {F : CaptureFan.System V.carrier}
 
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 /-- Starting at any prescribed stem, prune so that all decisions at every
 coordinate either are listed or agree with the starting answer. -/

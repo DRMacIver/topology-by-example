@@ -37,7 +37,7 @@ def activate (P : ForcingPoset V) (p Z : ZFSet.{u}) :=
 theorem gives_activate :
     Gives (activate P p Z) q α t ↔ Gives Z q α t ∨
       q ∈ P.P ∧ α ∈ aleph1In V ∧ t = ∅ ∧ ¬ P.Compat q p := by
-  rw [Gives, At, activate, ZFSet.mem_union, pair_mem_sep, ZFSet.pair_mem_prod,
+  rw [Gives, At, activate, ZFSet.mem_union, pair_mem_pairSep, ZFSet.pair_mem_prod,
     ZFSet.mem_singleton, and_assoc]
   rfl
 
@@ -60,8 +60,8 @@ theorem activate_code (h : Code P (space V) Z) (hp : p ∈ P.P) :
     exact ZFSet.pair_mem_prod.mpr ⟨hq, ZFSet.pair_mem_prod.mpr ⟨hα, empty_mem_fins⟩⟩
   rcases ZFSet.mem_union.mp he with he | he
   · exact ZFSet.mem_union.mpr (.inl (h.down hrq he))
-  obtain ⟨-, ht, hh⟩ := pair_mem_sep.mp he
-  exact ZFSet.mem_union.mpr (.inr (pair_mem_sep.mpr ⟨hrq.mem_left, ht,
+  obtain ⟨-, ht, hh⟩ := pair_mem_pairSep.mp he
+  exact ZFSet.mem_union.mpr (.inr (pair_mem_pairSep.mpr ⟨hrq.mem_left, ht,
     fun ⟨u, hu, hur, hup⟩ ↦ hh ⟨_, hu, hur.trans hrq, hup⟩⟩))
 
 /-- The added entries are pruned by using the empty tuple again. -/

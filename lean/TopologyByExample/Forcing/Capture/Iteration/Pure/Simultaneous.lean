@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stable
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Simultaneous choice of suffix patterns
@@ -62,7 +64,7 @@ theorem Pattern.simultaneous (hs : C.Pattern i s) (hw : wide = true) (I : C.Iter
     (ZFSet.pair_mem_prod.mp (hgg.1 (mem_ran.mp hp).choose_spec)).2
   have hcnt' : IsCountableIn V (support (ran g)) := by
     refine hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      (ran_mem hgv) (values_countable hN hcnt hgv hgg) ?_
+      (ran_mem hgv) (isCountableIn_ran hN hcnt hgv hgg) ?_
     exact fun _ h ↦ C.sys.countable (mem_onSet.mp (hr' h)).1
   have hsub' : support (ran g) ⊆ C.κ \ i := by
     intro k hk
@@ -74,7 +76,7 @@ theorem Pattern.simultaneous (hs : C.Pattern i s) (hw : wide = true) (I : C.Iter
     (isCountableIn_union hx hu hxc hcnt')
   refine ⟨_, hy, hys, fun _ h ↦ hy' (ZFSet.mem_union.mpr (.inl h)), fun n hn ↦ ?_⟩
   have hgs := ((mem_genericSet hH.subset).mp (hh n hn).1).2
-  refine hm n hn _ y (sub_of_cover hs.fn hgs hys ?_)
+  refine hm n hn _ y (subset_of_dom_subset hs.fn hgs hys ?_)
     (pair_mem_pairSep.mp (hh n hn).2).2.2
   exact fun _ h ↦ hy' (ZFSet.mem_union.mpr (.inr (mem_support.mpr
     ⟨_, mem_ran.mpr ⟨n, pair_apply_mem (isFunction_of_isFunc hgg)

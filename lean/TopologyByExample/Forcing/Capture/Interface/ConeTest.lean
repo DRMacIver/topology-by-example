@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Cone.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.FinitePowers
 public import TopologyByExample.Forcing.Capture.Steps.Transfer.Alternative
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.StepChoice
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Recognizing the positive cone chosen for a tree request
@@ -74,7 +75,7 @@ theorem ConeTest.read (hv : M ⊆ V.carrier) (hb : Base V.carrier X S)
       ∀ G, ∀ hg : IsGeneric D.poset G, Q.FailsCCCIn (V.extend _ hg).carrier := by
   obtain ⟨n, hn, b, hb', hp, A, ha, he, hk, hw'⟩ := h
   let D : PositiveCone V.carrier X n := ⟨hb.mem_X, hn, b, mem_positives.mpr ⟨hb', hp⟩⟩
-  have ea := (CaptureIteration.internal_ext ha D.poset.P_mem).mpr
+  have ea := (eq_iff_forall_mem ha D.poset.P_mem).mpr
     fun p h ↦ (he p h).trans D.mem_iff.symm
   rw [ea] at hk hw'
   exact ⟨n, D, D.panel_of hv hb hf.sections hf.fresh hc hl hs hw aleph1In_mem hw',

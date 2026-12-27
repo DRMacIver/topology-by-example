@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealTree
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
@@ -196,7 +197,7 @@ theorem definable_isCode (hJ : J ∈ N) :
   · rintro ⟨s, -, F, -, h⟩
     exact ⟨s, F, h⟩
   · rintro ⟨s, F, h, h'⟩
-    obtain ⟨h1, h2⟩ := pair_parts (h ▸ hρ 0)
+    obtain ⟨h1, h2⟩ := of_pair_mem (h ▸ hρ 0)
     exact ⟨s, h1, F, h2, h, h'⟩
 
 /-- Codes belong to the model. -/

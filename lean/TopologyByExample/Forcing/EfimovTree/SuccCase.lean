@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.EfimovTree.Refine
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -127,15 +129,15 @@ theorem Reduct.exists_finite_part (hκ : κ ∈ aleph2In M.carrier)
     obtain ⟨h₂, h₃, h₄⟩ := hmO hm
     obtain ⟨t, hc, ht⟩ := hR.follows x hx s a D hm
     obtain ⟨p, hp, hpY⟩ := hYF _ ht
-    obtain ⟨K, hK, hKm⟩ := exists_fin (M := St hG B.index_top) aleph1In_mem
-      (s := {ξ | ξ ∈ x ∧ ∃ j, ZFSet.pair ξ j ∈ p}) ((finite_dom_cohen (hH p hp)).subset
+    obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG B.index_top) aleph1In_mem
+      (S := {ξ | ξ ∈ x ∧ ∃ j, ZFSet.pair ξ j ∈ p}) ((finite_dom_cohen (hH p hp)).subset
         fun _ h ↦ h.2) fun ξ hξ ↦ mem_aleph1_trans hξ.1 (hR.stationary.1 hx)
     exact ⟨K, hK, fun ξ hξ ↦ ((hKm ξ).mp hξ).1, p, (hHm p).mpr hp, t,
       (ZFSet.pair_mem_prod.mp (hR.subset ht)).2, s, h₄, a, h₂, D, h₃, hm, hc, hpY,
         fun ξ hξ j _ h ↦ (hKm ξ).mpr ⟨hξ, j, h⟩⟩
-  have hK₀f := finite_of_mem_fin aleph1In_mem hK₀
-  have hK₀O : K₀ ⊆ aleph1In M.carrier := hT ▸ fin_subset aleph1In_mem hK₀
-  have hK₀κ : K₀ ∈ St hG hκi := fin_mem hO (fin_of_subset hO hK₀f hK₀O)
+  have hK₀f := finite_of_mem_finSubsetsIn aleph1In_mem hK₀
+  have hK₀O : K₀ ⊆ aleph1In M.carrier := hT ▸ subset_of_mem_finSubsetsIn aleph1In_mem hK₀
+  have hK₀κ : K₀ ∈ St hG hκi := mem_of_mem_finSubsetsIn hO (mem_finSubsetsIn_of_finite hO hK₀f hK₀O)
   have hK₀T := hκT hK₀κ
   refine ⟨K₀, hK₀κ, hK₀O, hK₀f, _, sep_mem_of_definable ?_ hAT, ZFSet.sep_subset, hst,
     fun x hx s a D hm ↦ ?_⟩
@@ -238,7 +240,7 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
     by_cases h : ZFSet.pair w t ∈ F'
     · obtain ⟨-, -, -, -, p, hp, h⟩ := hFm.mp h
       have hpc := hX.subset p ((hHm p).mp hp)
-      obtain ⟨v, hv, hb⟩ := exists_finite_bound (N := M.carrier) (finite_dom_cohen hpc)
+      obtain ⟨v, hv, hb⟩ := exists_aleph1In_above_finite (M := M.carrier) (finite_dom_cohen hpc)
         fun ξ ⟨j, hj⟩ ↦ (hpO hpc hj).1
       exact ⟨v, hv, w, hw, t, ht, y, hy, rfl, fun _ ↦ ⟨p, hp, h, fun ξ _ j _ hj ↦ hb ξ ⟨j, hj⟩⟩⟩
     · exact ⟨∅, zero_mem_aleph1, w, hw, t, ht, y, hy, rfl, fun h' ↦ (h h').elim⟩

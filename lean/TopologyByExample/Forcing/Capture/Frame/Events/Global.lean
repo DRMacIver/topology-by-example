@@ -96,7 +96,7 @@ theorem Named.represent (he : Named P T K E) (hc : HasCCC M.carrier P)
   have hcone : ∀ p ∈ M.carrier, cone P p ∈ M.carrier :=
     fun _ hp ↦ sep_mem_of_definable (by zfdef [definable_le P]) P.P_mem
   have hd'' : Definable2 M.carrier fun F p ↦ F = mask (cone P p) T (apply f p) := by
-    zfdef [def_mask hb.domain, def_cone P, hcone, def_app, app_mem]
+    zfdef [def_mask hb.domain, def_cone P, hcone]
   obtain ⟨F, hF, hF'⟩ := h.indexed hb hd hcnt hd'' fun _ hp ↦
     h.masking hb (region_cone (hs hp)) (apply_mem_codomain hff hp)
   refine ⟨_, hF, (same_iff hb.domain he.toCode (h.code hb hF)).mpr fun G hg ↦ ?_⟩

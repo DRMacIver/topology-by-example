@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
@@ -205,7 +207,7 @@ private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p �
     rintro _ ⟨t, ht, hl, d, hd, -, rfl⟩
     exact Set.mem_iUnion₂.mpr ⟨t, Set.mem_iUnion₂.mpr ⟨lh t, hl, hpt.sub ht, rfl⟩, d, hd, rfl⟩
   obtain ⟨E, hEV, hE⟩ := PartitionForcing.finite_mem hfin fun z ⟨t, ht, _, d, _, _, hz⟩ ↦
-    hz ▸ pair_mem (trans hpV ht) (nat_mem d)
+    hz ▸ pair_mem (trans hpV ht) (zfNat_mem d)
   have hsec {t : ZFSet.{u}} (ht : t ∈ p) (h1 : β ≤ lh t) (h2 : lh t < β') : sec E t = O t := by
     refine ZFSet.ext fun x ↦ mem_sec.trans ((hE _).trans ⟨?_, fun hx ↦ ?_⟩)
     · rintro ⟨_, _, _, d, _, hd, he⟩

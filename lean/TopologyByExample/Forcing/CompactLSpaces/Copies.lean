@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Boxes
 public import TopologyByExample.Forcing.CompactLSpaces.Families
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
@@ -73,8 +74,6 @@ structure IsFamily (V : Set ZFSet.{u}) [TransitiveModel V] (S T b v F : ZFSet.{u
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S T R F G θ K b c d e h o t v x γ ρ : ZFSet.{u}}
   {m n N : ℕ} {r w z : ℕ → ℕ}
-
-theorem seqs_mem : (Seqs : ZFSet.{u}) ∈ V := finSeqs_mem_of_mem omega_mem
 
 /-- For each sequence of nodes at `d` after `e` which are separated up to `b`, and each finite set
 `a`, there are `N` triples whose sequences agree with the given one on `a` and up to `b` and have
@@ -142,7 +141,7 @@ private theorem definable_meets (hv : v ∈ V) : Definable2 V (Meets V S b v) :=
   have hL := definable_tr (hD.approx hb).left_mem
   have hR := definable_tr (hD.approx hb).right_mem
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have h0 := empty_mem V
   have hbV := TransitiveModel.trans hW hb
   unfold Meets Stem
@@ -168,7 +167,7 @@ theorem definable_partFits (m j : ℕ) : Definable2 V (PartFits V S T b m j) := 
   have hO := (hD.approx hb).obj_mem
   have hP := powersetIn_mem hD.tree.mem
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hF := finSets_mem (N := V)
   have hω := omega_mem (M := V)
   have ht : tup m (fun i ↦ j * m + i) ∈ V := TransitiveModel.trans hs (tup_mem _ _)
@@ -208,7 +207,7 @@ theorem exists_wide_code (hD : IsCopyData V S T R) (hFV : F ∈ V)
     ∃ B ∈ V, ∀ θ K, Model V θ K → B ∈ K → ∀ i ∈ K, i ∈ I → ∀ d q a,
       ZFSet.pair (ZFSet.pair d q) a ∈ F → P i (ZFSet.pair (ZFSet.pair d q) a) → d ∉ K →
         (∀ x ∈ a, x ∉ K) → WideFam V (ZFSet.sep (P i) F) :=
-  CompactLSpaces.exists_wide_code hI hD.base_mem (prod_mem seqs_mem finSets_mem) hFV
+  CompactLSpaces.exists_wide_code hI hD.base_mem (prod_mem natSeqs_mem finSets_mem) hFV
     (hD.sub_base hF) hP
 
 /-- Countable ordinals outside a submodel are not smaller than its height. -/
@@ -231,9 +230,9 @@ theorem exists_meets_code (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
               (MeetsFst V S T b (tup m w) (ZFSet.pair h (ZFSet.pair (tup m z) a))) F) := by
   have ho := isOrdinal_aleph1In (M := V)
   have hA := hD.approx hb
-  have hM := hD.definable_meetsFst hb (TransitiveModel.trans seqs_mem (tup_mem m w))
+  have hM := hD.definable_meetsFst hb (TransitiveModel.trans natSeqs_mem (tup_mem m w))
   obtain ⟨E, hE, hmE⟩ := exists_not_wide_set hA.obj_mem hD.base_mem
-    (prod_mem seqs_mem finSets_mem) hF.mem (hD.sub_base hF.sub) hM
+    (prod_mem natSeqs_mem finSets_mem) hF.mem (hD.sub_base hF.sub) hM
   obtain ⟨B, hB, hBw⟩ := hD.exists_wide_code hF.mem hF.sub hA.obj_mem hM
   refine ⟨[E, B, Seqs, objects V S b, listing V S b, lefts V S b, rights V S b], by
     simp [hE, hB, hA.label_mem, hA.obj_mem, hA.list_mem, hA.left_mem, hA.right_mem],
@@ -271,7 +270,7 @@ private theorem exists_members (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
       (∀ j, ZFSet.pair (o j) (ρ j) ∈ F ∧ Stem V S b (tup m w) H (tup m (z j)) ∧
         Tr (lefts V S b) (g j) H (tup m (z j)) ∧ Tr (lefts V S b) (o j) H (tup m (z j))) ∧
       ∀ i j, i ≠ j → Free R (ρ i) (ρ j) := by
-  have hM := hD.definable_meetsFst hb (TransitiveModel.trans seqs_mem (tup_mem m w)) (T := T)
+  have hM := hD.definable_meetsFst hb (TransitiveModel.trans natSeqs_mem (tup_mem m w)) (T := T)
   have hO := (hD.approx hb).obj_mem
   have hPT := powersetIn_mem hD.tree.mem
   have hFV := hF.mem
@@ -449,7 +448,7 @@ theorem exists_linked (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
     (hF : IsFamily V S T b (tup m w) F n) (hw : WideFam V F) :
     ∃ e ∈ F, WideFam V (ZFSet.sep (Linked V S T R b (tup m w) e) F) := by
   have ho := isOrdinal_aleph1In (M := V)
-  have hvV := TransitiveModel.trans (seqs_mem (V := V)) (tup_mem m w)
+  have hvV := TransitiveModel.trans (natSeqs_mem (V := V)) (tup_mem m w)
   obtain ⟨e, he, -, hsp⟩ := exists_raises hD.nodes hb (n + 1)
   have hA := hD.approx he
   obtain ⟨l, hl, hbox⟩ := hD.exists_meets_code hb hF

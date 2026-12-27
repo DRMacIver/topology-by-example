@@ -30,7 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureTraces
 
 open TransitiveModel CaptureEvents PartitionForcing
-open CaptureVertices (def_app app_mem Distinct)
+open CaptureVertices (Distinct)
 open Capture.Trace (Alphabet Budget)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
@@ -59,7 +59,7 @@ theorem TraceCCC.ground_list (hc : HasCCC M.carrier P) (hg : IsGeneric P G)
             ∃ S ∈ L, EventuallyIn (apply F t) S := by
     have hF := hf.mem
     have hd : Definable2 (M.extend _ hg).carrier fun t S ↦ EventuallyIn (apply F t) S := by
-      zfdef [def_app, app_mem, def_eventuallyIn]
+      zfdef [def_eventuallyIn]
     refine ht.countable_cover (hv hx) hm (hv hs) hd
       (fun _ hS ↦ hf.test_eventuallyIn (hv hx) hm hv ha (hv (trans hs hS))) ?_
     intro B hB hpos

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneSidedCoding.Extend
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Definability.Choice
@@ -30,7 +31,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  one_ne_empty not_free)
+  not_free)
 
 /-- The condition `r` has no new values up to `K`. -/
 def Keeps (e p r K : ZFSet.{u}) : Prop :=

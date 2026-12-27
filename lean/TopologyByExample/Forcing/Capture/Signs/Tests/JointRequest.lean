@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Tests.GradeRequest
 public import TopologyByExample.Forcing.Capture.Signs.Tests.Parameters
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Simultaneous choice for countably many tables
@@ -95,14 +97,14 @@ theorem duties (f : Frame V S X B) (hs : Stored V S B)
         exact ⟨_, hH, hh.1, fun _ ↦ hh⟩
       exact ⟨_, full_test f.alg, fun _ ht p hp' ↦ ⟨p, hp', fun _ he ↦ he,
         f.alg.pair ht (f.alg.sub hp hp')⟩, fun h' ↦ (hb h').elim⟩
-  refine ⟨_, ran_mem hF, countable_range (prod_mem he he)
+  refine ⟨_, ran_mem hF, isCountableIn_ran (prod_mem he he)
     (isCountableIn_prod he he hc hc) hF hff, ?_, ?_⟩
   · intro H hH
     obtain ⟨z, hz, rfl⟩ := (CohenSymmetry.range_iff hff).mp hH
     exact ⟨apply_mem_codomain hff hz, (hfr _ hz).1⟩
   intro v hv hb e he
   have hz := ZFSet.pair_mem_prod.mpr ⟨hv, he⟩
-  refine ⟨_, mem_ran.mpr ⟨_, graph hff hz⟩, ?_⟩
+  refine ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hz⟩, ?_⟩
   have hh := (hfr _ hz).2
   rw [unpack_pair] at hh
   exact hh hb

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Join
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -75,8 +76,8 @@ theorem nodeRel_mem (hE : Ar (reals V) (fun p : Node × Node ↦ E p.1 p.2)) :
   obtain ⟨c₂, h2⟩ := hf Prod.snd .snd
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hp : primSet.{u} ∈ V := primSet_mem
-  have hc₁ : zfNat.{u} c₁ ∈ V := nat_mem _
-  have hc₂ : zfNat.{u} c₂ ∈ V := nat_mem _
+  have hc₁ : zfNat.{u} c₁ ∈ V := zfNat_mem _
+  have hc₂ : zfNat.{u} c₂ ∈ V := zfNat_mem _
   have hA : natSet _ ∈ V := hE
   have h3 := pairSep_mem (P := fun a b ↦ ∃ q ∈ ZFSet.omega.{u}, q ∈ natSet {n | ∃ p : Node × Node,
       decode n = some p ∧ E p.1 p.2} ∧ ZFSet.pair (zfNat c₁) (ZFSet.pair q a) ∈ primSet ∧

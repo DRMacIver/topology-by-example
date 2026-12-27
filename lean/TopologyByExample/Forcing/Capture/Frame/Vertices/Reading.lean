@@ -39,7 +39,7 @@ theorem Localized.choose (h : Localized V m γ E r) (hj : Forest V J) (hm : m �
   have hrv := func_mem hm hj.mem hr
   have hd : Definable2 V fun j A ↦ A ⊆ apply E j ∧ HasInjectionIn V A (apply γ j) ∧
       Covers V m r A := by
-    zfdef [def_app, app_mem, definable_hasInjectionIn, definable_covers hm]
+    zfdef [definable_hasInjectionIn, definable_covers hm]
   have hf := funs_mem hm hj.mem
   obtain ⟨L, hl, -, h⟩ := exists_selector_of_definable omega_mem (powersetIn_mem hf) hd
     fun j hj ↦ by
@@ -56,7 +56,7 @@ theorem read_labels (hD : Table Q p X D) (hw : Width V w γ) (hl : L ∈ V)
   have hd := hD.mem
   let R (j x : ZFSet.{u}) := ∃ d ∈ apply L j, ZFSet.pair d (ZFSet.pair j x) ∈ D
   let S := ZFSet.pairSep R ZFSet.omega X
-  have hr : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
+  have hr : Definable2 V R := by unfold R; zfdef
   refine ⟨S, ⟨pairSep_mem hr omega_mem hD.set, Filling.pairSep_subset, fun n ↦ ?_⟩,
     fun _ hj _ hd _ he ↦ pair_mem_pairSep.mpr
       ⟨hj, (hD.sub _ _ _ he).2.2, _, hd, he⟩⟩

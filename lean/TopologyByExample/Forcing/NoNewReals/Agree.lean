@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.NoNewReals.Codes
 public import TopologyByExample.Forcing.NoNewReals.Run
 public import TopologyByExample.Forcing.NoNewReals.Transfer

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
@@ -50,18 +52,10 @@ private theorem isCountableIn_ran_of_func {f A X : ZFSet.{u}} (hf : f ∈ M) (hA
     (hff : ZFSet.IsFunc A X f) (hc : IsCountableIn M A) : IsCountableIn M (ran f) :=
   isCountableIn_of_hasInjectionIn (ran_mem hf) hA (hasInjectionIn_ran_of_func hA hf hff) hc
 
-private theorem restrict_func {f A B C : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hC : C ⊆ A) :
-    ZFSet.IsFunc C B (restrict f C) := by
-  refine ⟨fun p hp ↦ ?_, fun i hi ↦ ?_⟩
-  · obtain ⟨hp, i, hi, b, rfl⟩ := mem_restrict.mp hp
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (hf.1 hp)).2⟩
-  · obtain ⟨b, hb, hu⟩ := hf.2 i (hC hi)
-    exact ⟨b, pair_mem_restrict.mpr ⟨hb, hi⟩, fun c hc ↦ hu c (pair_mem_restrict.mp hc).1⟩
-
 private theorem exists_real {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ x ∈ cantorRealsIn M, s ⊆ x := by
   have hsM : s ∈ M := TransitiveModel.trans rndBinSeqs_mem hs
-  obtain ⟨n, -, hf⟩ := exists_dom hs
+  obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   let P (i b : ZFSet.{u}) := ZFSet.pair i b ∈ s ∨ i ∉ dom s ∧ b = ∅
   have hP : Definable2 M P := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2 ∨
@@ -319,7 +313,7 @@ private theorem reads_transfer {N : Set ZFSet.{u}} [TransitiveModel N]
       ((hy.follows m).apply hiξ hb)
   · obtain ⟨s, hs, hst, hc⟩ := (hH₂ s₂ hs₂ t ht).mp hst
     refine h.2 s hs (fun p hp ↦ ?_) t ht hst
-    obtain ⟨m, -, hf⟩ := exists_dom hs
+    obtain ⟨m, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
     obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     have hi := isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi
     obtain ⟨ξ, hξ, -⟩ := hef.2 i hi
@@ -461,7 +455,7 @@ private theorem exists_covering (hCH : CHIn M.carrier) :
   obtain ⟨g₁, y₁, x₁, h₁⟩ := hesc G₁ hG₁ hT₁
   have hrM : restrict F α ∈ M.carrier := Forcing.restrict_mem hF hαM
   have hrf : ZFSet.IsFunc α (powersetIn M.carrier rndBinSeqs) (restrict F α) :=
-    restrict_func hFf (isOrdinal_aleph1In.isTransitive _ hα)
+    isFunc_restrict_of_subset hFf (isOrdinal_aleph1In.isTransitive _ hα)
   obtain ⟨K, hK, hKt, hKm, hKa⟩ := exists_maps M hκ hω hG₁ (fun S hS ↦ (h𝒜 d T S hT).mpr hS) hT₁
     hHM hup (ran_mem hrM) (isCountableIn_ran_of_func hrM hαM hrf (isCountableIn_of_mem_aleph1In hα))
     (fun A hA ↦ by

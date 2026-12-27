@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Names for sets which are defined in every extension
@@ -29,7 +30,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
 open TransitiveModel TreePoset CaptureFormula CaptureHorizontal CaptureStages
-open CaptureIteration (internal_ext)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
@@ -46,7 +46,7 @@ theorem exists_name_of_members (ρ : ℕ → P.Name)
     all ((mem (.var 0) (.var 1)).iff (hA.reindex fun | 0 => 0 | i + 1 => i + 2))
   obtain ⟨τ, hτ⟩ := P.witness ρ (fun V _ x e ↦ ∀ z ∈ V, z ∈ x ↔ A V z e) hR
     fun G hG ↦ ⟨_, hx G hG, h G hG⟩
-  exact ⟨τ, fun G hG ↦ (internal_ext (V := (M.extend P hG).carrier) (τ.eval_mem hG)
+  exact ⟨τ, fun G hG ↦ (eq_iff_forall_mem (M := (M.extend P hG).carrier) (τ.eval_mem hG)
     (hx G hG)).mpr fun z hz ↦ (hτ G hG z hz).trans (h G hG z hz).symm⟩
 
 /-- Relabelling an assignment is uniformly definable. -/
@@ -136,8 +136,8 @@ theorem exists_table_name {δ : ZFSet.{u}} (hδ : δ ∈ M.carrier) (ρ : ℕ �
     · rintro ⟨i, hi, X, hX, L, hL, rfl, h₂', h₃'⟩
       obtain ⟨h₁, h₂, h₃⟩ := hQ i hi
       refine ⟨i, hi, ?_⟩
-      rw [record, h₁, (internal_ext hX (Q i hi).P_mem).mpr fun p hp ↦
+      rw [record, h₁, (eq_iff_forall_mem hX (Q i hi).P_mem).mpr fun p hp ↦
           (h₂' p hp).trans (h₂ p hp).symm,
-        (internal_ext hL (Q i hi).le_mem).mpr fun p hp ↦ (h₃' p hp).trans (h₃ p hp).symm]
+        (eq_iff_forall_mem hL (Q i hi).le_mem).mpr fun p hp ↦ (h₃' p hp).trans (h₃ p hp).symm]
 
 end TopologyByExample.Forcing.CaptureSymmetry

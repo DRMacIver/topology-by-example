@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 
@@ -185,7 +187,7 @@ theorem exists_bound_cov (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u},
     rw [dite_eq_left h]
     obtain ⟨n', hn'⟩ := h.choose_spec
     exact (ZFSet.pair_inj.mp hn').1.symm
-  obtain ⟨β, hβ, h⟩ := exists_finite_bound (N := N) hf fun a ⟨n, hn⟩ ↦
+  obtain ⟨β, hβ, h⟩ := exists_aleph1In_above_finite (M := N) hf fun a ⟨n, hn⟩ ↦
     (ZFSet.pair_mem_prod.mp (hcs hn)).1
   refine ⟨β, hβ, fun x ⟨a, ha, n, hn, han, hx⟩ ↦ ?_⟩
   rcases hle a ha n hn x hx with rfl | hxa
@@ -321,7 +323,8 @@ theorem IsDenseSystemIn.isCompactIn_of_hit (hw1 : 1 ≤ w) (h : IsDenseSystemIn 
           fun x hx ↦ ZFSet.mem_singleton.mp hx⟩, fun x hx ↦ ?_⟩
       · exact ZFSet.mem_singleton.mp hx ▸ hv _
       · exact ZFSet.mem_singleton.mp hx ▸ hk _ (Nat.lt_succ_self k)
-  obtain ⟨x, hx, hlt⟩ := exists_finite_bound (N := N) (F := {β, γ}) (by simp) (by simp [hβ, hγ])
+  obtain ⟨x, hx, hlt⟩ := exists_aleph1In_above_finite (M := N) (S :=
+    {β, γ}) (by simp) (by simp [hβ, hγ])
   have hxr (i : ℕ) : x ≠ apply f (zfNat i) := fun he ↦
     ZFSet.mem_asymm (hlt γ (by simp)) (he ▸ hγr _ (mem_ran.mpr ⟨_, hp i⟩))
   choose s hs using fun i ↦ h.nb_separate hx (hv i) (hxr i)

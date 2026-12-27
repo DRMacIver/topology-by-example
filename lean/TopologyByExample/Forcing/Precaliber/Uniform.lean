@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Complex
 public import TopologyByExample.Forcing.Precaliber.Core
 import TopologyByExample.Forcing.PartitionForcing.Width
@@ -116,7 +117,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
   have hGood : Definable1 M Good := by tvdef [hRm, definable_hasInjectionIn]
   have good_iff {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn M E) :
       Good F ↔ TraceGood R (fset F) := by
-    have hFf := finite_of_mem_fin hE hF
+    have hFf := finite_of_mem_finSubsetsIn hE hF
     have hFm := ((mem_finSubsetsIn hE).mp hF).1
     refine forall_congr' fun k ↦ forall_congr' fun i ↦ imp_congr ⟨?_, ?_⟩ ?_
     · rintro ⟨S, hS, hSF, hc, hs⟩
@@ -160,7 +161,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
       intro 𝒜 h𝒜 h𝒜E h𝒜g h𝒜u
       obtain ⟨N, hNM, hN⟩ := exists_uncountable_piece h𝒜 h𝒜u hQ (by
         intro F hF
-        have hFf := finite_of_mem_fin hE (h𝒜E hF)
+        have hFf := finite_of_mem_finSubsetsIn hE (h𝒜E hF)
         have hFm := trans h𝒜 hF
         choose v hv using hfin F (h𝒜E hF)
         let n := (Finset.range (2 * (fset F).card + 1)).sup (fun i ↦ Nat.pair i (v i)) + 1
@@ -192,10 +193,11 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
             ∃ v, Nat.pair i v < n ∧ ∀ β ∈ F, Nat.pair i v ∈ R β) :
           ∃ v, Nat.pair i v < n ∧ ∀ β ∈ fset F, Nat.pair i v ∈ R β := by
         obtain ⟨v, hv, hb⟩ := h _ (zfNat_mem_omega (fset F).card)
-          ((hasInjectionIn_zfNat_iff (trans h𝒜 hF) (finite_of_mem_fin hE (h𝒜E hF)) _).mpr le_rfl)
+          ((hasInjectionIn_zfNat_iff (trans h𝒜 hF) (finite_of_mem_finSubsetsIn hE (h𝒜E hF)) _).mpr
+          le_rfl)
           i (hi.trans_eq (congrArg (2 * ·) (nt_zfNat _).symm))
         exact ⟨v, hv, fun β hβ ↦ hb β ((mem_fset_fin hE (h𝒜E hF)).mp hβ)⟩
-      refine ⟨F, hF, G, hG, hne, (good_iff (union_mem_fin hE (h𝒜E hF) (h𝒜E hG))).mpr ?_⟩
+      refine ⟨F, hF, G, hG, hne, (good_iff (union_mem_finSubsetsIn hE (h𝒜E hF) (h𝒜E hG))).mpr ?_⟩
       have h := TraceGood.union (n := n) ((good_iff (h𝒜E hF)).mp (h𝒜g F hF))
         (fun i hi ↦ card hF i hi hF1) (fun i hi ↦ card hG i hi hG1)
         (fun β hβ ↦ by
@@ -216,7 +218,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
           exact h1.symm.trans h2)
       convert h
       ext x
-      rw [mem_fset_fin hE (union_mem_fin hE (h𝒜E hF) (h𝒜E hG)), Finset.mem_union, mF, mG,
+      rw [mem_fset_fin hE (union_mem_finSubsetsIn hE (h𝒜E hF) (h𝒜E hG)), Finset.mem_union, mF, mG,
         ZFSet.mem_union])
   refine ⟨X, hX, hXE, hXu, fun i ↦ ?_⟩
   have hrep (T : Finset ZFSet.{u}) (hT : (T : Set ZFSet.{u}) ⊆ {x | x ∈ X}) :

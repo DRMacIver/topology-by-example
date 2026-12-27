@@ -65,7 +65,7 @@ theorem streams (hy : Y ∈ V) (hs : H ⊆ ZFSet.prod ZFSet.omega Y)
   let R z i y := y ∈ S ∧ ZFSet.pair z (ZFSet.pair i y) ∈ A
   have hd : Definable2 V fun z f ↦ ∀ i ∈ ZFSet.omega.{u}, R z i (apply f i) := by
     unfold R
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨F, hf, hff, h'⟩ := exists_selector_of_definable hv (funsIn_mem omega_mem hy) hd
     fun z hz ↦ by
       have hzv := trans hv hz
@@ -109,7 +109,7 @@ theorem words (hy : Y ∈ V) (hF : Streams V X S Y H F)
   have hv := trans (omega_mem (M := V)) hm
   have hfv := trans (charts_mem h.mem_X h.mem_S _ hv) hf
   have hFv := hF.mem
-  have hd : Definable2 V fun t u ↦ u = apply F (apply f t) := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun t u ↦ u = apply F (apply f t) := by zfdef
   obtain ⟨g, hg, hgf, he⟩ := exists_selector_of_definable (tuples_mem _ h.mem_X _ hv)
     (funsIn_mem omega_mem hy) hd fun _ ht ↦
       ⟨_, apply_mem_codomain hF.func (h.value hv hf ht), rfl⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Cut
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
@@ -425,7 +426,7 @@ private theorem hasCountableTraces (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
   obtain ⟨δ, hδ, hb⟩ := exists_countable_bound hA hAc (R := fun a γ ↦ a ⊆ γ)
     (by unfold Definable2; zfdef) fun a ha ↦ by
       obtain ⟨haW, haf, -⟩ := mem_conds.mp (hAP ha)
-      exact SubOstaszewski.exists_finite_bound haf fun x hx ↦ haW hx
+      exact exists_aleph1In_above_finite haf fun x hx ↦ haW hx
   have hbδ {a x : ZFSet.{u}} (ha : a ∈ A) (hx : x ∈ a) : x ∈ δ := by
     obtain ⟨β, hβ, h⟩ := hb a ha
     exact (hWo.mem hδ).isTransitive.mem_trans (h hx) hβ

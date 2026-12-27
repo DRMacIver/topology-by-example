@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
 public import TopologyByExample.Forcing.RandomTrees.Ideals
 public import TopologyByExample.Forcing.RandomTrees.Small
@@ -63,19 +64,11 @@ theorem treeIdeal_mem (hp : p₀ ∈ M) (hE : E ∈ M) : treeIdeal P p₀ E ∈ 
 theorem FinBelow.of_finite {α : ZFSet.{u}} (hx : x ∈ finSubsetsIn M (aleph1In M)) :
     FinBelow P p₀ E x α := fun q hq _ ↦ ⟨q, hq, .refl hq, x, hx, fun _ h h' ↦ (h' h).elim⟩
 
-/-- Finite unions of finite sets are finite sets of the model. -/
-theorem finSubsets_union {X d e : ZFSet.{u}} (hX : X ∈ M) (hd : d ∈ finSubsetsIn M X)
-    (he : e ∈ finSubsetsIn M X) : d ∪ e ∈ finSubsetsIn M X := by
-  obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff hX).mp hd
-  obtain ⟨h3, h4⟩ := (mem_finSubsetsIn_iff hX).mp he
-  exact (mem_finSubsetsIn_iff hX).mpr ⟨fun a ha ↦ (ZFSet.mem_union.mp ha).elim (h1 ·) (h3 ·),
-    (h2.union h4).subset fun a ha ↦ ZFSet.mem_union.mp ha⟩
-
 theorem FinBelow.union {y α : ZFSet.{u}} (h : FinBelow P p₀ E x α) (h' : FinBelow P p₀ E y α) :
     FinBelow P p₀ E (x ∪ y) α := fun q hq hqp ↦ by
   obtain ⟨r, hr, hrq, d, hd, h1⟩ := h q hq hqp
   obtain ⟨s, hs, hsr, e, he, h2⟩ := h' r hr (hrq.trans hqp)
-  refine ⟨s, hs, hsr.trans hrq, d ∪ e, finSubsets_union aleph1In_mem hd he,
+  refine ⟨s, hs, hsr.trans hrq, d ∪ e, union_mem_finSubsetsIn aleph1In_mem hd he,
     fun β hβ hn t ht hts ↦ ?_⟩
   rcases ZFSet.mem_union.mp hβ with hβ | hβ
   · exact h1 β hβ (fun h ↦ hn (ZFSet.mem_union.mpr (.inl h))) t ht (hts.trans hsr)
@@ -138,7 +131,8 @@ theorem mem_treeIdeal_of_small (h₀ : IsForcedTransitive M P p₀ E) (hδ : δ 
     | succ j ih =>
       obtain ⟨s, hsr, d, hd, h1⟩ := ih
       obtain ⟨s', hs', hss, e, he, h2⟩ := hfin j α hα s hsr.mem_left (hsr.trans hr)
-      refine ⟨s', hss.trans hsr, d ∪ e, finSubsets_union hW hd he, fun n hn β hβ hne t ht hts ↦ ?_⟩
+      refine ⟨s', hss.trans hsr, d ∪ e, union_mem_finSubsetsIn hW hd he,
+        fun n hn β hβ hne t ht hts ↦ ?_⟩
       rcases Nat.lt_succ_iff_lt_or_eq.mp hn with hn | rfl
       · exact h1 n hn β hβ (fun h ↦ hne (ZFSet.mem_union.mpr (.inl h))) t ht (hts.trans hss)
       · exact h2 β hβ (fun h ↦ hne (ZFSet.mem_union.mpr (.inr h))) t ht hts
@@ -165,7 +159,7 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
   finite e he := by
     obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff aleph1In_mem).mp he
     have heM := trans (finSubsetsIn_mem aleph1In_mem) he
-    exact mem_treeIdeal.mpr ⟨heM, h1, CccPrecaliber.isCountableIn_of_finite heM h2,
+    exact mem_treeIdeal.mpr ⟨heM, h1, isCountableIn_of_finite heM h2,
       fun _ _ ↦ .of_finite he⟩
   down x hx y hy hyx := by
     obtain ⟨h1, h2, h3, h4⟩ := mem_treeIdeal.mp hx
@@ -218,7 +212,7 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
               (apply_mem_codomain hcf (zfNat_mem_omega j))
             obtain ⟨e, he, h2⟩ := (hxf _ hcj).exists_small (m := m) h₀.mem_P h₀.mem hx
               (trans hW hcj) n
-            refine ⟨d ∪ e, finSubsets_union hW hd he, fun k hk ↦ ?_⟩
+            refine ⟨d ∪ e, union_mem_finSubsetsIn hW hd he, fun k hk ↦ ?_⟩
             have hsub {d' : ZFSet.{u}} (h : d' ⊆ d ∪ e) :
                 apply f (zfNat n) \ (d ∪ e) ⊆ apply f (zfNat n) \ d' := fun a ha ↦ by
               obtain ⟨h1, h2⟩ := ZFSet.mem_sdiff.mp ha

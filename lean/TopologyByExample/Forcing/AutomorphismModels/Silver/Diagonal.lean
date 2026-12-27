@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Cube
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Books
 
 /-!
@@ -315,7 +316,7 @@ theorem exists_inducedOn_of_cover (hΦ : PartialAut Φ {A | Real N A})
       refine ⟨n, ?_⟩
       rwa [show X n = Y from apply_eq_of_mem (isFunction_of_isFunc hff) h3]
     · exact ⟨_, zfNat_mem_omega n, _, hX n,
-        (OCAZFC.pair_mem_iff_apply hff (zfNat_mem_omega n)).mpr rfl, h⟩
+        (pair_mem_iff_eq_apply hff (zfNat_mem_omega n)).mpr rfl, h⟩
   have hdB : d ⊆ B := by
     rintro l ⟨n, hn⟩
     have := hpR (Nat.zero_le n) hn

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.Definability.Choice
@@ -235,7 +236,7 @@ private theorem exists_bound (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R�
     (fun s hs t ht hst h ↦ ?_) fun s hs ↦ ?_
   · refine ⟨finSeqs_subset_dom_of_subset hst h.1, fun hct ↦ ?_⟩
     have hd := (isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.1
-    have hcs := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hct hst hd
+    have hcs := subset_of_dom_subset (TreePoset.tree_isFunction hT ht) hct hst hd
     exact ⟨(h.2 hcs).1.mono r₂.mono hs ht hst, (h.2 hcs).2.mono r₃.mono hs ht hst⟩
   obtain ⟨u, hu, hsu, hd⟩ := exists_long hT hs (succ_mem (hT.isOrdinal_dom hc))
   have hcu' := hd (ZFSet.mem_insert _ _)
@@ -299,7 +300,7 @@ private theorem exists_refutes (hb : IsGeneric (souslinTreePoset S hS hT) b)
     obtain ⟨s', hs', hd', hss⟩ := TreePoset.exists_restrict hT hs hγκ
       (hso.isTransitive _ (hso.isTransitive _ hes hγe))
     have hk := hhs a γ hγ s' hs' (hd' ▸ fun _ h ↦ h)
-    have hcs' : c ⊆ s' := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT hs) hcs hss
+    have hcs' : c ⊆ s' := subset_of_dom_subset (TreePoset.tree_isFunction hT hs) hcs hss
       ((ho.mem (hT.isOrdinal_dom hs')).isTransitive _ hk.1)
     have hde : dom s' ⊆ e := hd' ▸ (ho.mem he).isTransitive _ hγe
     exact ⟨let ⟨i, hi, h⟩ := (hk.2 hcs').1; ⟨i, hde hi, r₂.mono s' hs' s hs hss _ h⟩,

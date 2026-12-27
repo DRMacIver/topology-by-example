@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.PartitionForcing.Width
 
@@ -274,7 +275,8 @@ theorem isFullIn_of_tests (hT : T ∈ V) (h : ∀ i, ∀ Y ∈ V, Y ⊆ finSets 
       obtain ⟨F, hF, hFa⟩ := hl a ha hγa n hn
       obtain ⟨-, G, hG, hEG, hx⟩ := ZFSet.mem_sep.mp hF
       exact ⟨G, hG, hEG, fun x hxG ↦ (hx x hxG).imp_right (hFa x)⟩
-  obtain ⟨α, hα, hlt⟩ := exists_finite_bound (N := V) (F := {β, γ}) (by simp) (by simp [hβ, hγ])
+  obtain ⟨α, hα, hlt⟩ := exists_aleph1In_above_finite (M := V) (S :=
+    {β, γ}) (by simp) (by simp [hβ, hγ])
   refine ⟨α, hα, fun a ha hαa n hn ↦ ?_⟩
   have hao := (isOrdinal_aleph1In.mem ha).isTransitive
   obtain ⟨E, hE, hEa⟩ := hl a ha (hao.mem_trans (hlt β (by simp)) hαa) n hn
@@ -355,16 +357,16 @@ theorem isFullIn_extend_of_tests (hG : IsGeneric P G)
     refine ⟨pairSep_mem (by zfdef [hle]) hPM hA, fun z hz ↦ ?_, fun {s t F} hs hts ↦ ?_⟩
     · obtain ⟨s, hs, F, hF, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hs, hF⟩
-    · obtain ⟨-, hF, h⟩ := pair_mem_sep.mp hs
-      exact pair_mem_sep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
+    · obtain ⟨-, hF, h⟩ := pair_mem_pairSep.mp hs
+      exact pair_mem_pairSep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
         fun h ⟨r, hr, hrt, hrp⟩ ↦ h ⟨r, hr, hrt.trans hts, hrp⟩⟩
   have hF' : FarFam M.carrier T i P A D' := fun r hr t ht ↦ by
     by_cases hrp : ∃ s ∈ P.P, P.Le s r ∧ P.Le s p
     · obtain ⟨s, hs, hsr, hsp⟩ := hrp
       obtain ⟨s', hs', hss, F, hF, hcF, h⟩ := hl s hs hsp t ht
-      exact ⟨s', hs', hss.trans hsr, F, hF, hcF, pair_mem_sep.mpr ⟨hs', hF, .inl h⟩⟩
+      exact ⟨s', hs', hss.trans hsr, F, hF, hcF, pair_mem_pairSep.mpr ⟨hs', hF, .inl h⟩⟩
     · obtain ⟨-, -, -, F, hF, hcF, -⟩ := hl p hpP (.refl hpP) t ht
-      exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_sep.mpr ⟨hr, hF, .inr hrp⟩⟩
+      exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_pairSep.mpr ⟨hr, hF, .inr hrp⟩⟩
   have hnb := definable_near hT
   obtain ⟨q, hq, ⟨β, hβ, hset⟩, hqp⟩ := hG.meets_definable_denseBelow hp
     (Q := fun q ↦ ∃ β ∈ aleph1In M.carrier, SettledFam T P A D' q β)
@@ -379,7 +381,7 @@ theorem isFullIn_extend_of_tests (hG : IsGeneric P G)
     (Q := fun s ↦ ∃ F ∈ A, Near T a n F ∧ ZFSet.pair s F ∈ D') (by
       have := hD'.mem; zfdef [hnb]) fun r hr hrq ↦ hset a ha hβa n hn r hr hrq
   refine ⟨F, ?_, hFa⟩
-  rcases (pair_mem_sep.mp hsF).2.2 with h' | h'
+  rcases (pair_mem_pairSep.mp hsF).2.2 with h' | h'
   · exact (hDY F).mpr ⟨s, hs, h'⟩
   · obtain ⟨t, ht, hts, htp⟩ := hG.directed hs hp
     exact (h' ⟨t, hG.subset ht, hts, htp⟩).elim

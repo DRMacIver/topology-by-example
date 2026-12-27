@@ -51,7 +51,7 @@ theorem Words.compressed_cover (h : Words V X m Y H F) (hx : X ∈ V)
     ∀ u ∈ tuples V X n, ∃ S ∈ K, R (apply F (apply f u)) S
   have hp : Definable2 V P := by
     unfold P
-    zfdef [def_acts hx hmv hnv, def_app, app_mem, hr]
+    zfdef [def_acts hx hmv hnv, hr]
   obtain ⟨L, hl, hs', hc', h⟩ := witness_union (patterns_mem hm hn hd)
     (patterns_count hm hn hd hc) ha hp fun σ hσ ↦ by
       obtain ⟨f, hf, he⟩ := acts_exists hx hm hn hd hs hσ

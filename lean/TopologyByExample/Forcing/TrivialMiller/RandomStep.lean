@@ -307,7 +307,7 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
     (fun w hw ↦ by
       obtain ⟨-, e, he, m, hm', hmi, a, -, ha, hwa⟩ := ZFSet.mem_sep.mp hw
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
-      obtain ⟨e, he', rfl⟩ := mem_zfNat.mp he
+      obtain ⟨e, he', rfl⟩ := mem_zfNat_nat_iff.mp he
       filter_upwards [ae_err (hR e) (table_row hD e) (zfNat_notMem.mp hmi)
         ((mem_row hD.sub).mpr hwa) ha] with x hx hxw
       exact Set.mem_biUnion (Finset.mem_range.mpr he') (hx hxw)) (by

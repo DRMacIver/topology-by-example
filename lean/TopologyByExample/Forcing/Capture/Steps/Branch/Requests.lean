@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 open TransitiveModel
 
 open CaptureGuides
-open CaptureVertices (def_app app_mem graph)
 
 variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] [TransitiveModel U]
 variable {Ω π α β X S p q z t L A u : ZFSet.{u}}
@@ -37,7 +36,7 @@ def encode (Ω π : ZFSet.{u}) :=
 
 /-- The request is internal. -/
 theorem encode_mem (ho : Ω ∈ V) (hp : π ∈ V) : encode Ω π ∈ V :=
-  pairSep_mem (by zfdef [def_app, app_mem]) (prod_mem ho ho) square_mem
+  pairSep_mem (by zfdef) (prod_mem ho ho) square_mem
 
 /-- Every request uses only the specified slots. -/
 theorem encode_sub : encode Ω π ⊆ slots Ω := by

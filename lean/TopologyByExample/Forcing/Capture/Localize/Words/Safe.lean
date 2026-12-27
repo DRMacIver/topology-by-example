@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -75,7 +74,7 @@ theorem safe_code (I : C.Iter f i) (J : C.Iter f j)
   have hp := J.poset.P_mem
   have hi := I.mem
   unfold Safe
-  zfdef [definable_le J.poset, def_at, def_forces I.poset, def_app, app_mem]
+  zfdef [definable_le J.poset, def_at, def_forces I.poset]
 
 /-- When a suitable matching condition exists over every generic,
 one such condition can be taken with literally empty prefix. -/

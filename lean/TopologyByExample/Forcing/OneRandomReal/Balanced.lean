@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneRandomReal.Lists
 import Mathlib.Analysis.SpecificLimits.Normed
 import TopologyByExample.Forcing.CreatureQSet.Primitive
@@ -115,7 +116,7 @@ private def after (G : ZFSet.{u} → Set m.X) (k : ZFSet.{u}) : Set m.X :=
 
 private theorem isEvent_after (hG : IsEvent m G) : IsEvent m (after G) := by
   refine hG.unionOf (R := fun k i ↦ i ∈ ZFSet.omega ∧ k ⊆ i) (by zfdef) fun k _ r ↦ ?_
-  refine ⟨fun ⟨n, h, hg⟩ ↦ ⟨_, nat_mem n, ⟨zfNat_mem_omega n, h⟩, hg⟩, ?_⟩
+  refine ⟨fun ⟨n, h, hg⟩ ↦ ⟨_, zfNat_mem n, ⟨zfNat_mem_omega n, h⟩, hg⟩, ?_⟩
   rintro ⟨i, -, ⟨hi, h⟩, hg⟩
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
   exact ⟨n, h, hg⟩
@@ -128,7 +129,7 @@ private theorem isEvent_misses (hG : IsEvent m G) (hH : IsEvent m H) :
   have hu : IsEvent m (fun _ ↦ {r | ∃ N : ℕ, r ∉ after G (zfNat N)}) := by
     refine (isEvent_after hG).compl.unionOf (R := fun _ i ↦ i ∈ ZFSet.omega)
       (by zfdef) fun k _ r ↦ ?_
-    refine ⟨fun ⟨n, h⟩ ↦ ⟨_, nat_mem n, zfNat_mem_omega n, h⟩, ?_⟩
+    refine ⟨fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem n, zfNat_mem_omega n, h⟩, ?_⟩
     rintro ⟨i, -, hi, hg⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
     exact ⟨n, hg⟩
@@ -143,7 +144,7 @@ private theorem misses_null (hG : IsEvent m G) (hH : IsEvent m H)
   rw [← measureReal_eq_zero_iff]
   by_contra! hne
   have hpos : 0 < m.μ.real T := lt_of_le_of_ne measureReal_nonneg (Ne.symm hne)
-  obtain ⟨c, hc, hε⟩ := D.exists_approx (isEvent_misses hG hH) (nat_mem K)
+  obtain ⟨c, hc, hε⟩ := D.exists_approx (isEvent_misses hG hH) (zfNat_mem K)
     (ε := m.μ.real T / 10) (by positivity)
   obtain ⟨L, hL⟩ := eventually_atTop.mp (hbal c hc)
   have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2⁻¹ : ℝ))

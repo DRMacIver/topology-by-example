@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelGuesses.Model
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelGuesses.TreeStep
@@ -80,12 +81,6 @@ private theorem inj_prod {M : Set ZFSet.{u}} [TransitiveModel M] {a b : ZFSet.{u
     (hi : HasInjectionIn M a (aleph1In M)) (hj : HasInjectionIn M b (aleph1In M)) :
     HasInjectionIn M (ZFSet.prod a b) (aleph1In M) :=
   hasInjectionIn_prod_of_bounds aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In ha hb hi hj
-
-/-- The components of an ordered pair in a transitive model belong to it. -/
-private theorem mem_of_pair {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h₂ : ({a, b} : ZFSet.{u}) ∈ V := trans h (by unfold ZFSet.pair; simp)
-  exact ⟨trans h₂ (by simp), trans h₂ (by simp)⟩
 
 namespace NoNewAleph1Sequences
 
@@ -170,7 +165,7 @@ theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingI
   · rw [h.aleph1In_eq]
     intro A _ B _ C _ X _ L _ Y _ hA hB hC
     have hm {x y : ZFSet.{u}} (hxy : ZFSet.pair x y ∈ R) : x ∈ M ∧ y ∈ M :=
-      mem_of_pair (trans hR hxy)
+      of_pair_mem (trans hR hxy)
     exact hs A (hm hA).1 B (hm hB).1 C (hm hC).1 X (hm hA).2 L (hm hB).2 Y (hm hC).2 hA hB hC
   · rw [h.aleph1In_eq]
     intro Z hZ hZr

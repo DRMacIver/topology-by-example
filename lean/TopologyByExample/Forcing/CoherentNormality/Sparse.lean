@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentNormality.Decide
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentNormality.Dichotomy
 import TopologyByExample.Forcing.CoherentNormality.Finite
@@ -309,7 +310,7 @@ theorem exists_sparse (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS h
     obtain ⟨P, hP, hPc, h⟩ := hconv u hu
     obtain ⟨t, ht, htP⟩ := exists_mem_notMem hT₁ hT₁u hP hPc
     have hut : u ⊆ t := by_contra fun hn ↦ htP (h t ht hn)
-    exact hbr'.down u hu _ r.node (TreePoset.subset_of_dom
+    exact hbr'.down u hu _ r.node (subset_of_dom_subset
       (TreePoset.tree_isFunction hT (hT₁s ht).1) (hT₁s ht).2 hut hd)
   refine hA'u (show IsCountableIn (N.extend _ hb).carrier A' from ?_)
   rw [← hbb]

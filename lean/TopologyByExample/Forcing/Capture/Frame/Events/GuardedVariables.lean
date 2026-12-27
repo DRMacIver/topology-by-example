@@ -49,7 +49,7 @@ theorem VariableFamily.modify (hv : VariableFamily S v) (hs : S ∈ M.carrier)
     have hm := he.mem
     have hn : F ∈ M.carrier := hf.mem
     unfold R
-    zfdef [def_at, def_app, app_mem]
+    zfdef [def_at]
   have ho t (hu : t ∈ S) p (_ : p ∈ P.P) q (_ : q ∈ P.P) (h : P.Le q p)
       z (_ : z ∈ T) : R t p z → R t q z :=
     fun r ↦ r.imp (And.imp (he.down h) ((hA t hu).code.down h))

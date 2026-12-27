@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Tasks
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Recursion with requests depending on the current state
@@ -181,14 +182,14 @@ theorem schedule (hA : A ∈ V) (hc : C ∈ A) (hd : Definable3 V Add)
   have hnext {α} (hα : α ∈ aleph1In V) :=
     (hsteps _ (isLimitOrdinal_aleph1In.2.2 _ hα)).2 α (ZFSet.mem_insert _ _)
       _ (apply_mem_codomain hff hα) (mem_restrict.mpr
-        ⟨CaptureVertices.graph hff hα, _, ZFSet.mem_insert _ _, _, rfl⟩)
+        ⟨pair_apply_mem_of_isFunc hff hα, _, ZFSet.mem_insert _ _, _, rfl⟩)
   have hlast (α : ZFSet.{u}) : ∀ i ∈ insert α α, i ∈ α ∨ i = α :=
     fun _ h ↦ (ZFSet.mem_insert_iff.mp h).symm
   refine ⟨f, ⟨hf, hff, fun _ h ↦ (hsteps _ h).1.1, fun β hβ α hα ↦ ?_, ?_,
     fun α hα ↦ ((hnext hα).2 (hlast α)).1⟩, ?_⟩
   · have h := ho.isTransitive _ hβ hα
     exact ((hsteps β hβ).2 α hα _ (apply_mem_codomain hff h)
-      (mem_restrict.mpr ⟨CaptureVertices.graph hff h, _, hα, _, rfl⟩)).1
+      (mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hff h, _, hα, _, rfl⟩)).1
   · intro α hα hl z hz
     obtain ⟨β, hβ, p, -, hp, hz⟩ := (hsteps α hα).1.2 hl.2.2 hl.2.1 z hz
     have he := apply_eq_of_mem (isFunction_of_isFunc hff) (pair_mem_restrict.mp hp).1

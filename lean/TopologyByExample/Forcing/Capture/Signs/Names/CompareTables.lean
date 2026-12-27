@@ -68,8 +68,7 @@ theorem codes : ∃ E Q, Codes V S B Ω π D E Q := by
     row e x y ↔ Match Ω π D i j x y
   have hd : Definable2 V R := by
     unfold R Match read atLetter down height array Large row
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   have hr (a) (ha : a ∈ ZFSet.prod A A) : ∃ e ∈ B, R a e := by
     obtain ⟨i, hi, j, hj, rfl⟩ := ZFSet.mem_prod.mp ha
     have h := match_test K H hi hj
@@ -80,8 +79,7 @@ theorem codes : ∃ E Q, Codes V S B Ω π D E Q := by
   let T (i e) := ∀ x ∈ S, ∀ y ∈ S, row e x y ↔ Fixed D i x y
   have ht : Definable2 V T := by
     unfold T Fixed Principal height array atLetter Large row
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   have hf (i) (hi : i ∈ A) : ∃ e ∈ B, T i e := by
     have h := fixed_test K H hi
     exact ⟨_, h.test, fun _ hx _ hy ↦ row_code K.frame.alg.toDomain hx hy⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -233,7 +234,7 @@ private theorem countableRows_colRel (he : Definable3 M (fun n x y ↦ de ℕ n 
         obtain ⟨hc, h⟩ := ZFSet.mem_sep.mp hc
         refine ⟨hc, fun he ↦ h ?_⟩
         rw [hrow hx (hδx hc), hrow hδ hc, he]
-    have hF : F ∈ 𝓕 := ZFSet.mem_sep.mpr ⟨IndependentSplitting.fin_of_subset hδM hFf
+    have hF : F ∈ 𝓕 := ZFSet.mem_sep.mpr ⟨mem_finSubsetsIn_of_finite hδM hFf
       ZFSet.sep_subset, x, hx, fun c hc ↦ by simp [F, ZFSet.mem_sep, hc]⟩
     obtain ⟨y, hy, hFy⟩ := hb F hF
     refine ⟨y, hy, fun c hc ↦ ?_⟩
@@ -273,10 +274,10 @@ private theorem hasCCC_colRel (M : CTM.{u}) {G : Set ZFSet.{u}}
   by_contra hu
   have hAm {p : ZFSet.{u}} (hp : p ∈ A) := (mem_colourConditions hON).mp (hanti.1 hp)
   obtain ⟨X, hX, hXA, hXu⟩ := exists_ground_subset M hG hA hF (fun p hp ↦
-    IndependentSplitting.fin_of_subset hP (IsFiniteIn.finite (hAm hp).2.2.1)
+    mem_finSubsetsIn_of_finite hP (IsFiniteIn.finite (hAm hp).2.2.1)
       (h1 ▸ (hAm hp).2.1)) hu
   have hXs : X ⊆ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) :=
-    fun p hp ↦ IndependentSplitting.fin_of_subset hP
+    fun p hp ↦ mem_finSubsetsIn_of_finite hP
       (IsFiniteIn.finite (hAm (hXA hp)).2.2.1) (h1 ▸ (hAm (hXA hp)).2.1)
   have hbits {a b : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term M.carrier a)
       (hb : FilterMiller.Term M.carrier b) :
@@ -288,8 +289,8 @@ private theorem hasCCC_colRel (M : CTM.{u}) {G : Set ZFSet.{u}}
           (e v w < len q ∧ (e v w ∈ (↑(bits q) : Set ℕ) ↔ ¬ i = true)))
       (by tvdef [natFun₂ heM, term_len, hbits]) (zero_mem_nums hG) fun q _ ↦ by
         obtain ⟨x, hx, y, hy, hxy, h⟩ := exists_fit hinj hX hXs hXu (len q)
-        have hxf := finite_of_mem_fin hP (hXs hx)
-        have hyf := finite_of_mem_fin hP (hXs hy)
+        have hxf := finite_of_mem_finSubsetsIn hP (hXs hx)
+        have hyf := finite_of_mem_finSubsetsIn hP (hXs hy)
         -- the finitely many values
         have hV : {k | ∃ v w n, (ZFSet.pair v n ∈ x ∨ ZFSet.pair v n ∈ y) ∧
             (ZFSet.pair w n ∈ x ∨ ZFSet.pair w n ∈ y) ∧ k = e v w}.Finite := by

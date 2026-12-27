@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable coverage from positive refinements
@@ -53,7 +55,7 @@ theorem TraceCCC.countable_cover (hc : TraceCCC V X) (hx : X ∈ V)
       intro S hS
       obtain ⟨B, he⟩ := mem_ran.mp hS
       exact (ZFSet.pair_mem_prod.mp (hff.1 he)).2
-    have hL := countable_range hu' huc hf hff
+    have hL := isCountableIn_ran hu' huc hf hff
     refine ⟨_, ran_mem hf, sub, hL, ?_⟩
     let B := ZFSet.sep (fun t ↦ ¬ ∃ S ∈ ran f, R t S) (tuples V X m)
     have hB : B ∈ borel V X m :=
@@ -70,7 +72,7 @@ theorem TraceCCC.countable_cover (hc : TraceCCC V X) (hx : X ∈ V)
       obtain ⟨t, _, _, _, hboth⟩ := hpos' _ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
       obtain ⟨ht', htp⟩ := ZFSet.mem_inter.mp hboth
       exact (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp ht').2.1).2
-        ⟨_, mem_ran.mpr ⟨_, graph hff hp'⟩, hcov _ hp' _ htp⟩
+        ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hp'⟩, hcov _ hp' _ htp⟩
     unfold Positive at hsmall
     push Not at hsmall
     obtain ⟨D, hD, hsD, hcD, he⟩ := hsmall

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
@@ -110,7 +111,7 @@ private theorem gaps_of_hits {E : Set ZFSet.{u}} [TransitiveModel E]
   obtain ⟨g, hg, hgf, hgr⟩ := exists_selector_of_definable hl omegaFunsIn_mem hr hex
   refine ⟨g, (mem_funsIn hl omegaFunsIn_mem).mpr ⟨hg, hgf⟩, fun a ha n hn ↦ ?_⟩
   have hf := (mem_omegaFunsIn.mp (apply_mem_codomain hgf ha)).2
-  exact hgr a ha n hn _ (apply_mem_codomain hf hn) (graph hf hn)
+  exact hgr a ha n hn _ (apply_mem_codomain hf hn) (pair_apply_mem_of_isFunc hf hn)
 
 private theorem fresh_position {M : Set ZFSet.{u}} [TransitiveModel M]
     {p j a n : ZFSet.{u}} (hp : p ∈ fsDomain M (aleph2In M))
@@ -176,8 +177,8 @@ private theorem column_hit (M : CTM.{u}) {book bit j a n : ZFSet.{u}}
       ⟨zfNat_mem_omega 0, zfNat_mem_iff.mpr (show 1 < 2 from by decide)⟩⟩
     have hξ := apply_mem_codomain hbit hdb
     obtain ⟨hq, hqp, _⟩ := fsIter_insert_fresh_le M hbm hbf hgood hp hβ hξ hfree
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨hq, k, hk, _, hβ, graph hi.1 hdj, _, hξ,
-      graph hbit hdb, ZFSet.mem_insert _ _⟩, hqp⟩
+    exact ⟨_, ZFSet.mem_sep.mpr ⟨hq, k, hk, _, hβ, pair_apply_mem_of_isFunc hi.1 hdj, _, hξ,
+      pair_apply_mem_of_isFunc hbit hdb, ZFSet.mem_insert _ _⟩, hqp⟩
   obtain ⟨p, hpg, hps⟩ := hG.meets_dense _ (sep_mem_of_definable hd P.P_mem) dense
   obtain ⟨k, hk, β, hβ, hβj, ξ, hξ, hξb, hh⟩ := (ZFSet.mem_sep.mp hps).2
   exact ⟨k, hk, β, hβ, hβj, ξ, hξ, hξb,

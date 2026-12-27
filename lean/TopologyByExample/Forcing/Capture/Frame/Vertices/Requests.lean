@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Mixed
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Keeping countably many families predense
@@ -44,7 +45,7 @@ theorem early_finite (he : IsInjection I ZFSet.omega E) (hn : n ∈ ZFSet.omega)
   refine hf.of_injOn (f := apply E) (fun _ h ↦ h.2) ?_
   intro x hx y hy hxy
   exact he.2 x hx.1 y hy.1 _ (apply_mem_codomain he.1 hx.1)
-    (graph he.1 hx.1) (hxy.symm ▸ graph he.1 hy.1)
+    (pair_apply_mem_of_isFunc he.1 hx.1) (hxy.symm ▸ pair_apply_mem_of_isFunc he.1 hy.1)
 
 /-- The sealed families, each labelled by its arity. -/
 def Seals (V : Set ZFSet.{u}) (J K : ZFSet.{u}) : Prop :=
@@ -94,7 +95,7 @@ def Task (V : Set ZFSet.{u}) [TransitiveModel V] (J l z n p : ZFSet.{u}) : Prop 
 theorem definable_task (hj : J ∈ V) (hl : l ∈ V) : Definable3 V (Task V J l) := by
   have hv := sacksP_mem (M := V)
   unfold Task Handles Fits Serves
-  zfdef [def_app, app_mem, definable_apart, definable_cuts, definable_common]
+  zfdef [definable_apart, definable_cuts, definable_common]
 
 /-- Completing a task is preserved by refinement. -/
 theorem Task.below {z : ZFSet.{u}} (h : Task V J l z n p) (hle : Below l q p) :
@@ -152,7 +153,7 @@ theorem preservation_demand (hJ : Forest V J) (hc : IsCountableIn V J)
   have ht := definable_task hJ.mem (trans omega_mem hl)
   have hd : Definable2 V R := by
     unfold R
-    zfdef [ht, def_app, app_mem]
+    zfdef [ht]
   refine ⟨R, ⟨hd, fun _ _ _ _ _ h a z hz he ↦ (a z hz he).below h, ?_⟩, ?_⟩
   · intro n hn p hp
     obtain ⟨r, hr, hk, h⟩ := tasks_finite hJ hs hl hn (early_finite hei hn) (fun _ h ↦ h.1) hp

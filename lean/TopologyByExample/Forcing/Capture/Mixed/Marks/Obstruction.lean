@@ -89,7 +89,7 @@ def obstruction (P : ForcingPoset V) (D p α s : ZFSet.{u}) :=
 theorem gives_obstruction :
     Gives (obstruction P D p α s) q β t ↔ q ∈ P.P ∧ β ∈ aleph1In V ∧ t ∈ fins V ∧
       α ⊆ β ∧ Level t β ∧ Above t s ∧ Blocked P D p q β t := by
-  rw [Gives, At, obstruction, pair_mem_sep, space, ZFSet.pair_mem_prod]
+  rw [Gives, At, obstruction, pair_mem_pairSep, space, ZFSet.pair_mem_prod]
   refine ⟨fun ⟨hq, ⟨hβ, ht⟩, _, _, _, _, he, hh⟩ ↦ ?_,
     fun ⟨hq, hβ, ht, hh⟩ ↦ ⟨hq, ⟨hβ, ht⟩, _, hβ, _, ht, rfl, hh⟩⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

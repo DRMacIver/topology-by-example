@@ -107,7 +107,7 @@ theorem exists_generic_set {I : ZFSet.{u}} (hI : IsGoodIdeal M.carrier I) :
     have hDm {x S n : ZFSet.{u}} : ZFSet.pair (ZFSet.pair x S) n ∈ D ↔
         ZFSet.pair x S ∈ idealConds M.carrier ∧ n ∈ ZFSet.omega ∧
           ∃ a, ZFSet.pair I a ∈ x ∧ ZFSet.pair n a ∈ e := by
-      rw [pair_mem_sep]
+      rw [pair_mem_pairSep]
       refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨?_, ?_⟩
       · rintro ⟨_, _, he, _, ht, _, a, rfl, rfl, h⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

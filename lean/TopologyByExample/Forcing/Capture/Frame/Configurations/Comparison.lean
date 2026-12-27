@@ -42,12 +42,12 @@ theorem relation_test (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ V)
   let U x y t := R x y ∧ apply (v.get t) j = x ∧ apply (w.get t) j = y
   have hu : Definable2 V fun x t ↦ ∃ y ∈ ZFSet.omega.{u}, U x y t := by
     unfold U Variable.get
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   refine (Test.ex hx hm omega_mem isCountableIn_omega hu fun x hx' ↦ ?_).of_iff fun t ht ↦ ?_
   · have hv := trans (omega_mem (M := V)) hx'
     have hu' : Definable2 V (U x) := by
       unfold U Variable.get
-      zfdef [hd, def_app, app_mem]
+      zfdef [hd]
     exact Test.ex hx hm omega_mem isCountableIn_omega hu' fun _ hy ↦
       (Test.const hx hm (R _ _)).and ((v.coord _ hj _ hx').and (w.coord _ hj _ hy) hx hm) hx hm
   constructor
@@ -65,10 +65,10 @@ theorem before_test (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ V)
   have hd : Definable2 V fun j t ↦ Same j (v.get t) (w.get t) ∧
       apply (v.get t) j ∈ apply (w.get t) j := by
     unfold Variable.get
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   have hd' : Definable2 V fun i t ↦ apply (v.get t) i = apply (w.get t) i := by
     unfold Variable.get
-    zfdef [def_app, app_mem]
+    zfdef
   unfold Before
   refine (v.eq w hx hr hm).or (Test.ex hx hm omega_mem isCountableIn_omega hd
     fun j hj ↦ ?_) hx hm
@@ -97,7 +97,7 @@ theorem Base.le_test (h : Base V X S) (hm : m ∈ V) (a b : Family V X m) :
 /-- Comparison is a binary test on configurations. -/
 theorem Base.comp (h : Base V X S) : Capture.Trace.Binary S (tests V X S) (Le X) := by
   have hx := h.mem_X
-  exact h.binary (by unfold Le Before; zfdef [def_same, def_app, app_mem])
+  exact h.binary (by unfold Le Before; zfdef [def_same])
     fun _ hm ↦ h.le_test (trans omega_mem hm)
 
 end TopologyByExample.Forcing.CaptureFrame

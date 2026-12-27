@@ -74,7 +74,7 @@ theorem read_rows (hH : IsGeneric P H) (hi : I ∈ M.carrier) (ht : T ∈ M.carr
     ∃ J, Code P (ZFSet.prod I T) J ∧ ∀ α ∈ I, eval T (row P T J α) H = apply f α := by
   have hmw : M.carrier ⊆ (M.extend _ hH).carrier := subset_genericExtension _ hH.one_mem
   have hd : Definable2 (M.extend _ hH).carrier fun α t ↦ t ∈ apply f α := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨J, hj, he⟩ := read hH (prod_mem hi ht)
     (pairSep_mem hd (hmw hi) (hmw ht)) Filling.pairSep_subset
   refine ⟨_, hj, fun α hα ↦ ZFSet.ext fun t ↦ ?_⟩

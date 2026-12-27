@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Dovetail
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Marked
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -148,7 +149,7 @@ private theorem bounds_collect (h : Marked hD a s) (hY : Y ∈ V) (hR : Definabl
       (ZFSet.pair_mem_prod.mp (hf.1 (mem_ran.mp hu).choose_spec)).2
     refine (mem_ctbl hY).mpr ⟨sUnion_mem (ran_mem hfm), ?_,
       isCountableIn_sUnion_of_isCountableIn (ran_mem hfm)
-        (values_countable hA (edits_countable hD (dom_mem hsm) hsc) hfm hf)
+        (isCountableIn_ran hA (edits_countable hD (dom_mem hsm) hsc) hfm hf)
         (fun _ hu ↦ (hg hu).2.2)⟩
     intro z hz
     obtain ⟨U, hu, hz⟩ := ZFSet.mem_sUnion.mp hz

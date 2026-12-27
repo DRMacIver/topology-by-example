@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart

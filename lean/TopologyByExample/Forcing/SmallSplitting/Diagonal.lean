@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Complex
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.FiniteNorm.Decide
@@ -123,7 +124,7 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
         exact ⟨r, hr, .inr ⟨F, hF, i, fun r hr v h' ↦
           let ⟨ξ, h1, h2⟩ := h r hr v; h2 (h' ξ h1)⟩⟩
   have hp₀E := hp₀E.resolve_right fun ⟨F, hF, i, hn⟩ ↦ by
-    have hFf := finite_of_mem_fin hO hF
+    have hFf := finite_of_mem_finSubsetsIn hO hF
     have hFs := ((mem_finSubsetsIn hO).mp hF).2.1
     have hF' : F ∈ finSubsetsIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier) := by
       rw [h1]

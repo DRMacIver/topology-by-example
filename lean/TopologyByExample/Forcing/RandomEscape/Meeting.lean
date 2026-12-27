@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
 public import TopologyByExample.Forcing.RandomEscape.Requirements
 public import TopologyByExample.Forcing.RandomEscape.Successor
@@ -100,7 +101,8 @@ theorem meets_hits {M : CTM.{u}} (b : Book M) {I j a U N : ZFSet.{u}} {G : Set Z
       have hβ := apply_mem_codomain hi.1 hx
       have hξ := ZFSet.pair_mem_prod.mpr ⟨hβ, ZFSet.pair_mem_prod.mpr ⟨hz, hz'⟩⟩
       exact ⟨_, tag_mem hspec (ZFSet.mem_insert _ _) hβ hz', hzeros i hki hβ,
-        _, hβ, graph hi.1 hx, _, apply_mem_codomain hf hξ, graph hf hξ,
+        _, hβ, pair_apply_mem_of_isFunc hi.1 hx, _, apply_mem_codomain hf hξ,
+        pair_apply_mem_of_isFunc hf hξ,
         ZFSet.mem_singleton.mpr rfl⟩
     exact ⟨q, hq, hqp, m, hm, fun h ↦ ZFSet.mem_irrefl m (hl h), k, hk, r, hr, hur, hqr,
       zero k (ZFSet.mem_insert _ _), fun i h ↦ zero i (ZFSet.mem_insert_of_mem _ h)⟩)

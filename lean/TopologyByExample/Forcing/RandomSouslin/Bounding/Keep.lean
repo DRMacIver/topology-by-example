@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomEscape.Thin
@@ -64,24 +65,6 @@ theorem hasUniformFamilies_of_countable {Q : ForcingPoset N} (hQ : IsCountableIn
     sep_mem' hJ (DefinablePred.eq' (DefTerm.apply (.const hq) (.var 0)) (.const (trans Q.P_mem hp)))
   refine ⟨_, hK, ZFSet.sep_subset, hKu, p, hp, fun z _ h ξ hξ ↦ ?_⟩
   rwa [(ZFSet.mem_sep.mp hξ).2]
-
-private theorem isCountableIn_ran {V : ZFSet.{u}} (hV : V ∈ N) (hVc : IsCountableIn N V) :
-    IsCountableIn N (ran V) := by
-  have hVN {x : ZFSet.{u}} (hx : x ∈ V) : x ∈ N := trans hV hx
-  obtain ⟨F, hF, hFf, h⟩ := exists_selector_of_definable (M := N) (I := ran V) (B := V)
-    (P := fun r x ↦ ∃ y ∈ dom V, x = ZFSet.pair y r) (ran_mem hV) hV
-    (DefinablePred.bex' (P := fun y ρ ↦ ρ 1 = ZFSet.pair y (ρ 0)) (.const (dom_mem hV))
-      (DefinablePred.eq' (.var 2) (.pair (.var 0) (.var 1)))) fun r hr ↦ by
-        obtain ⟨y, hy⟩ := mem_ran.mp hr
-        exact ⟨_, hy, y, mem_dom.mpr ⟨r, hy⟩, rfl⟩
-  refine hasInjectionIn_trans (ran_mem hV) hV omega_mem ⟨F, hF, hFf, ?_⟩ hVc
-  intro r hr s hs x _ h1 h2
-  obtain ⟨y, -, hy⟩ := h r hr
-  obtain ⟨z, -, hz⟩ := h s hs
-  have hf := isFunction_of_isFunc hFf
-  rw [apply_eq_of_mem hf h1] at hy
-  rw [apply_eq_of_mem hf h2] at hz
-  exact (ZFSet.pair_inj.mp (hy.symm.trans hz)).2
 
 /-- A ccc poset with uniform families of conditions keeps every increasing unbounded family. -/
 theorem keepsFamily_of_hasUniformFamilies {Q : ForcingPoset N} {B : ZFSet.{u}} (hB : B ∈ N)
@@ -153,7 +136,7 @@ theorem keepsFamily_of_hasUniformFamilies {Q : ForcingPoset N} {B : ZFSet.{u}} (
           exact ⟨p, hp, fun _ ↦ h⟩
         · exact ⟨_, Q.one_mem_P, fun h' ↦ (h h').elim⟩
   obtain ⟨K, hK, hKJ, hKu, r, hr, hKr⟩ := hQ (ran V) (ran_mem hV) hCQ
-    (isCountableIn_ran hV hVc) q hq hqf J hJ ZFSet.sep_subset hJu
+    (isCountableIn_ran_of_isCountableIn hV hVc) q hq hqf J hJ ZFSet.sep_subset hJu
   have hrN := trans hP hr
   -- the values allowed by `r`
   let X := ZFSet.sep (fun x ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, x = ZFSet.pair n v ∧

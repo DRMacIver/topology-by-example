@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TestSystems.Selection
 
 /-!
@@ -45,26 +46,20 @@ def ReadsF (A : ZFSet.{u}) (Q : ForcingPoset V) (g D C : ZFSet.{u}) : Prop :=
 /-- The function `g` has no bad values in `Z`. -/
 def FreeF (bad g Z : ZFSet.{u}) : Prop := ∀ z ∈ Z, ∀ a, ZFSet.pair z a ∈ g → a ∉ bad
 
-/-- Restrictions to the empty set are empty. -/
-theorem restrict_empty (r : ZFSet.{u}) : restrict r ∅ = ∅ := by
-  refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-  obtain ⟨-, a, ha, -⟩ := mem_restrict.mp hz
-  exact ZFSet.notMem_empty a ha
-
 /-- The poset with one condition as a first stage. -/
 theorem proj_one : Proj (pointPoset V) Q ∅ where
   res _ := by
-    rw [restrict_empty]
+    rw [restrict_empty_right]
     exact ZFSet.mem_singleton.mpr rfl
   mono _ := by
-    rw [restrict_empty, restrict_empty]
+    rw [restrict_empty_right, restrict_empty_right]
     exact ForcingPoset.onePoint_le.mpr ⟨rfl, rfl⟩
   meet {r s} hr hs := by
-    rw [restrict_empty] at hs
+    rw [restrict_empty_right] at hs
     obtain ⟨rfl, -⟩ := ForcingPoset.onePoint_le.mp hs
-    exact ⟨r, .refl hr, restrict_empty r, fun x hx _ ↦ hx⟩
+    exact ⟨r, .refl hr, restrict_empty_right r, fun x hx _ ↦ hx⟩
   top {s} hs := by
-    rw [restrict_empty]
+    rw [restrict_empty_right]
     exact ForcingPoset.onePoint_le.mpr ⟨ZFSet.mem_singleton.mp hs, rfl⟩
 
 private theorem pair_mem_one {y : ZFSet.{u}} :
@@ -114,17 +109,17 @@ theorem reads_iff : Reads A (pointPoset V) Q ∅ (ZFSet.prod {∅} g) D ∅ C �
     obtain ⟨r, hr, h1, -, h2⟩ := h i hi ∅ h0 (.refl h0)
     refine ⟨r, hr, h1, fun e he m hm ↦ ?_⟩
     obtain ⟨a, ha, h3, h4⟩ := h2 e he m hm
-    rw [restrict_empty] at h3
+    rw [restrict_empty_right] at h3
     exact ⟨a, ha, pair_mem_one.mp h3, h4⟩
   · intro h i hi s hs _
     obtain rfl := ZFSet.mem_singleton.mp hs
     obtain ⟨r, hr, h1, h2⟩ := h i hi
     refine ⟨r, hr, h1, ?_, fun e he m hm ↦ ?_⟩
-    · rw [restrict_empty]
+    · rw [restrict_empty_right]
       exact .refl h0
     · obtain ⟨a, ha, h3, h4⟩ := h2 e he m hm
       refine ⟨a, ha, ?_, h4⟩
-      rw [restrict_empty]
+      rw [restrict_empty_right]
       exact pair_mem_one.mpr h3
 
 /-- The two notions of freeness agree. -/
@@ -149,7 +144,7 @@ theorem exists_interpretation (hA : A ∈ V) (hD : Table Q grid A W D) (hDV : D 
     · rw [ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h).2,
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h').2]
     · exact ⟨s, _, .refl hs, ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.mem_singleton.mpr rfl⟩⟩
-    · rw [restrict_empty, ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h').1]
+    · rw [restrict_empty_right, ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h').1]
       exact .refl h0
   have he := empty_mem V
   obtain ⟨E, hE, h3, h4⟩ := exists_reads he proj_one hA hD hDV hF
@@ -237,11 +232,12 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
   obtain ⟨a', ha', p', hp', W', hW', D', hD', E', hE', Z', hZ', h4, h5, h6, h7, h8, h9, -, h11,
     h12, h13, h14, h15⟩ := select hm hO hQN h0 proj_one hT hR hq hgood hW hWN hD hDN
       (hg.table (V := V)) (prod_in hm h1 hgN) hZN hZ hp hpN
-      ((restrict_empty p).symm ▸ h0) ((restrict_empty p).symm ▸ reads_iff.mpr hr) (.refl hP0)
-      ((restrict_empty p).symm ▸ .refl hP0) (freeOn_one.mpr hfree) hx j
+      ((restrict_empty_right p).symm ▸ h0) ((restrict_empty_right p).symm ▸ reads_iff.mpr hr)
+      (.refl hP0)
+      ((restrict_empty_right p).symm ▸ .refl hP0) (freeOn_one.mpr hfree) hx j
   obtain rfl := hle ha'
   obtain ⟨h16, h17⟩ := exists_values h7
-  rw [restrict_empty, h16] at h9
+  rw [restrict_empty_right, h16] at h9
   rw [h16] at h11
   have hgr := grid_in hm hQN
   have hA := hT.A

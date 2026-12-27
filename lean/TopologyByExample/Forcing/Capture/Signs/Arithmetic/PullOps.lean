@@ -96,7 +96,7 @@ theorem pull_closed (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r)
   have h₂ : Definable3 V T := by unfold T row; zfdef [hp, hq'.mem, hq'.defn]
   have h₃ : Definable3 V N := by
     unfold N atLetter
-    zfdef [hp, hq'.mem, hq'.defn, def_app, app_mem]
+    zfdef [hp, hq'.mem, hq'.defn]
   have lift (R) (h : Definable3 V R) :
       ∀ᶠ δ in clubs V, ∀ z ∈ A δ, ∀ x ∈ early B r δ,
         (∃ y ∈ B, R z x y) → ∃ y ∈ early B r δ, R z x y := by

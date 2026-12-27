@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Watching a target
@@ -34,7 +35,7 @@ theorem Condition.record (h : Condition P A a F) (hz : Promise P A Z)
     (hβ : β ∈ aleph1In V) (hb : Bound a β) (hr : Room P Z a β) :
     Condition P A a (insert Z F) := by
   obtain ⟨α, hα, hl, hs⟩ := h.room
-  obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_max hα hβ
+  obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_aleph1In_upper hα hβ
   refine ⟨⟨h.within, h.apart, fun c hc ↦ ?_, γ, hγ, hl.raise hαγ, fun W hw ↦ ?_⟩,
     h.marks, h.nodes, h.small, insert_mem hz.mem h.family, fun W hw ↦ ?_,
     isCountableIn_insert hz.mem h.family h.countable⟩
@@ -103,14 +104,14 @@ theorem Condition.watch (h : Condition P A a F) (ht : T ∈ trees V) (ha : T ∈
   have hS := (mem_trees.mp ht).2
   obtain ⟨x, hx⟩ := (ZFSet.eq_empty_or_nonempty T).resolve_left hS.2.1
   obtain ⟨α, hα, hb, -⟩ := h.room
-  obtain ⟨β, hβ, hαβ, hxβ⟩ := exists_max hα (hS.isOrdinal_dom hx)
+  obtain ⟨β, hβ, hαβ, hxβ⟩ := exists_aleph1In_upper hα (hS.isOrdinal_dom hx)
   obtain ⟨y, hy, hdy, -⟩ := hS.2.2.2.2.1 x hx β hβ hxβ
   have hy' := (mem_single ht).mpr ⟨y, hy, hdy, rfl⟩
   refine ⟨insert (CaptureMarks.watch P T) F, fun _ h ↦ ZFSet.mem_insert_of_mem _ h,
     h.record (watch_promise P ht ha) hβ (hb.raise hαβ) ?_, _, ZFSet.mem_insert _ _,
     fun p _ γ _ t _ he ↦ ?_⟩
   · intro p hp
-    refine ⟨_, hp, .refl hp, _, (pair_mem_sep.mp hy').2.1,
+    refine ⟨_, hp, .refl hp, _, (pair_mem_pairSep.mp hy').2.1,
       ZFSet.pair_mem_prod.mpr ⟨hp, hy'⟩, fun c hc d hd hdc ↦ ?_⟩
     obtain rfl := ZFSet.mem_singleton.mp hc
     obtain ⟨_, z, rfl, _, _, h', rfl, -⟩ := hdc

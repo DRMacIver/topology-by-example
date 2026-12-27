@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Lists
 public import TopologyByExample.Forcing.Capture.Frame.Traces.SectionProperty
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A set of reals with the three trace properties
@@ -43,7 +44,7 @@ theorem merge (hy : Y ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)
   obtain ⟨E, he, hi⟩ := hc
   have hv := hr.mem
   let R j y := ∃ S ∈ K, apply E S ∈ apply ρ j ∧ ZFSet.pair j y ∈ S
-  have hd : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
+  have hd : Definable2 V R := by unfold R; zfdef
   let L := ZFSet.pairSep R ZFSet.omega Y
   have hv (n : ℕ) : apply ρ (zfNat n) = zfNat (r n) :=
     apply_eq_of_mem (isFunction_of_isFunc hr.func) (hr.val n)
@@ -86,13 +87,13 @@ theorem localizes (c : Construction V) : Localizes V V c.X := by
   refine ⟨_, hl, fun t ht ↦ ?_⟩
   obtain ⟨S, hs, hS⟩ := h t ht
   exact (h' S hs).mono fun n hn ↦
-    hn (hS (graph (hf.value hH.values ht) (zfNat_mem_omega n)))
+    hn (hS (pair_apply_mem_of_isFunc (hf.value hH.values ht) (zfNat_mem_omega n)))
 
 /-- The enumeration of the constructed set is a bijection onto it. -/
 theorem indexed (c : Construction V) : HasBijectionIn V (aleph1In V) c.X := by
   obtain ⟨u, hu, hi, he, -⟩ := c.indexed
   have hf : ZFSet.IsFunc (aleph1In V) c.X u := codomain hi.1 fun _ h ↦
-    he ▸ mem_ran.mpr ⟨_, graph hi.1 h⟩
+    he ▸ mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hi.1 h⟩
   refine ⟨_, hu, isInjection_of_apply_inj hf fun _ h₁ _ h₂ ↦ hi.apply_inj h₁ h₂,
     hf, fun x hx ↦ ?_⟩
   obtain ⟨a, h⟩ := mem_ran.mp (show x ∈ ran u from he.symm ▸ hx)

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Hull
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Uniform
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Pruning a conditional subtree
@@ -113,7 +114,7 @@ theorem Subtree.bounded (h : Subtree P A α s Z) (hc : HasCCC M.carrier P)
         exact hh _ (ZFSet.pair_mem_prod.mp (h.parts hr).2).2
           (h.eval_iff.mpr ⟨_, hp, hr⟩) (h.shape hr).2.2
       exact ⟨_, h.height, fun _ _ _ _ hp ⟨_, _, he⟩ ↦ hs (h.eval_iff.mpr ⟨_, hp, h.root he⟩)⟩
-  obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_max h.height hβ
+  obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_aleph1In_upper h.height hβ
   exact ⟨_, hγ, hαγ, fun _ hp _ ht he ↦ hβ' _ hγ hβγ _ hp ⟨_, ht, he⟩⟩
 
 end TopologyByExample.Forcing.CaptureMarks

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.Definability.Choice
@@ -97,10 +98,6 @@ abbrev PointList (V : Set ZFSet.{u}) [TransitiveModel V] (R k : ZFSet.{u}) : Pro
 theorem Adh.mono (h : Adh V R k c P) (hs : c ⊆ d) : Adh V R k d P :=
   fun A hA hd ↦ h A hA fun η hη ↦ hd η (hs hη)
 
-private theorem inter_left {a b : ZFSet.{u}} : a ∩ b ⊆ a := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-
-private theorem inter_right {a b : ZFSet.{u}} : a ∩ b ⊆ b := fun _ h ↦ (ZFSet.mem_inter.mp h).2
-
 private theorem definable_true :
     DefinablePred V fun _ : ℕ → ZFSet.{u} ↦ True :=
   (DefinablePred.eq' (.var 0) (.var 0)).of_iff fun _ _ ↦ by simp
@@ -183,8 +180,8 @@ theorem adh_union (hc : c ⊆ I) (hd : d ⊆ I) (hP : IsUltra V P)
   have hi := inter_reals ha ha'
   have hu := union_reals hA hA'
   refine h _ hu (fun η hη ↦ ?_) _ hi (hP.inter haP haP')
-    (S.union hA hA' hi (S.mono_right hA hi ha inter_left hf)
-      (S.mono_right hA' hi ha' inter_right hf'))
+    (S.union hA hA' hi (S.mono_right hA hi ha zfInter_subset_left hf)
+      (S.mono_right hA' hi ha' zfInter_subset_right hf'))
   rcases ZFSet.mem_union.mp hη with hη | hη
   · exact (S.isUltra (hc hη)).up (hAc η hη) hu fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
   · exact (S.isUltra (hd hη)).up (hAd η hη) hu fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
@@ -255,12 +252,12 @@ theorem exists_common (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) {Y : ZFSe
         · exact ⟨v, hv, fun _ h ↦ h, (hδo.mem hv).isTransitive _ h⟩
       refine ⟨u, hu, _, hW', hZ', fun i hi' ↦ ?_⟩
       rcases ZFSet.mem_insert_iff.mp hi' with rfl | hi'
-      · exact ⟨h2, inter_right⟩
-      · exact ⟨fun _ h ↦ h1 ((hi i hi').1 h), fun _ h ↦ (hi i hi').2 (inter_left h)⟩
+      · exact ⟨h2, zfInter_subset_right⟩
+      · exact ⟨fun _ h ↦ h1 ((hi i hi').1 h), fun _ h ↦ (hi i hi').2 (zfInter_subset_left h)⟩
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable hω h1
     (P := fun n ξ ↦ ∀ i ∈ n, Y (apply s i) ξ ∧ ZFSet.pair ξ (apply t i) ∈ k)
-    (.ball' (.var 0) (.and (hY.app (defTerm_apply hs (.var 0)) (.var 2))
-      (.mem' (.pair (.var 2) (defTerm_apply ht (.var 0))) (.const S.filt_mem)))) fun n hn ↦ by
+    (.ball' (.var 0) (.and (hY.app (.apply (.const hs) (.var 0)) (.var 2))
+      (.mem' (.pair (.var 2) (.apply (.const ht) (.var 0))) (.const S.filt_mem)))) fun n hn ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨v, hv, W, hW, hWZ, hi⟩ := hfin m
       obtain ⟨ξ, hξ, hξY, hξW⟩ := h v hv W hW hWZ
@@ -276,7 +273,7 @@ theorem exists_common (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) {Y : ZFSe
   · obtain ⟨i, hi, hiv⟩ := hss v hv
     obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hsf) hiv
     obtain ⟨hc, hcc⟩ := image_countable (Q := fun n ↦ i ∈ n) (.mem' (.const (trans hω hi)) (.var 0))
-      (definable_apply hf) (fun _ h ↦ apply_mem hf h) hω isCountableIn_omega h1
+      (by zfdef) (fun _ h ↦ apply_mem hf h) hω isCountableIn_omega h1
     refine hYc _ hv _ hc ZFSet.sep_subset hcc (fun η hη ↦ ?_) ξ hξ fun A hA hAc a ha hξa hf' ↦ ?_
     · obtain ⟨-, n, hn, hin, rfl⟩ := ZFSet.mem_sep.mp hη
       exact (hfs n hn i hin).1
@@ -315,7 +312,7 @@ omit S in
 theorem idxs_countable (hI : I ∈ V) (hg : g ∈ V) (hβ : β ∈ aleph1In V) :
     idxs I g β ∈ V ∧ IsCountableIn V (idxs I g β) :=
   image_countable definable_true (Definable2.app (P := fun y x ↦ y = x)
-      (DefinablePred.eq' (.var 0) (.var 1)) (.var 0) (defTerm_fst (defTerm_apply hg (.var 1))))
+      (DefinablePred.eq' (.var 0) (.var 1)) (.var 0) (defTerm_fst (.apply (.const hg) (.var 1))))
     (fun _ h ↦ fst_mem (apply_mem hg h)) (trans aleph1In_mem hβ)
     (isCountableIn_of_mem_aleph1In hβ) hI
 
@@ -394,7 +391,7 @@ theorem not_noFree (hz : z ∈ V) (hX : X ∈ V) (hX0 : ∃ x, x ∈ X)
         (pair_mem_restrict.mpr ⟨hrp (hαo.isTransitive.mem_trans hv hw), hv⟩)
       obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable
         (P := fun v x ↦ x = cx (apply r v)) hαV hX
-        (.eq' (.var 1) (defTerm_snd (defTerm_snd (defTerm_apply hr' (.var 0)))))
+        (.eq' (.var 1) (defTerm_snd (defTerm_snd (.apply (.const hr') (.var 0)))))
         fun v hv ↦ ⟨_, (mem_states (hrm hv)).2.2.2, rfl⟩
       have hgq : ∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w) := fun w hw v hv ↦ by
         rw [hgs w hw, hgs v (hαo.isTransitive.mem_trans hv hw)]
@@ -416,7 +413,7 @@ theorem not_noFree (hz : z ∈ V) (hX : X ∈ V) (hX0 : ∃ x, x ∈ X)
       obtain ⟨E, hE, hE1, hE2⟩ := S.between (co_mem hD) ha hD2
       obtain ⟨hN, hNc⟩ := image_countable (F := fun v ↦ ce (apply r v)) (Q := fun _ ↦ True)
         definable_true
-        (DefinablePred.eq' (.var 0) (defTerm_fst (defTerm_snd (defTerm_apply hr' (.var 1)))))
+        (DefinablePred.eq' (.var 0) (defTerm_fst (defTerm_snd (.apply (.const hr') (.var 1)))))
         (fun _ h ↦ fst_mem (snd_mem (apply_mem hr' h))) hαV (isCountableIn_of_mem_aleph1In hα) hr
       obtain ⟨x, hx, hxQ, hxd⟩ := h2 α hα g hg hgf hgq _
         (insert_mem (trans hr hE) hN) (fun W hW ↦ by
@@ -453,11 +450,11 @@ theorem not_noFree (hz : z ∈ V) (hX : X ∈ V) (hX0 : ∃ x, x ∈ X)
       ⟨pair_apply_mem hfF ((dom_eq_of_isFunc hff).symm ▸ hw'), hw⟩)
   obtain ⟨F₁, hF₁, hFf₁, hFs₁⟩ := exists_selector_of_definable
     (P := fun v q ↦ q = ca (apply f v)) ha1 hr
-    (.eq' (.var 1) (defTerm_fst (defTerm_fst (defTerm_apply hfV (.var 0)))))
+    (.eq' (.var 1) (defTerm_fst (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, (hfm hv).1, rfl⟩
   obtain ⟨F₂, hF₂, hFf₂, hFs₂⟩ := exists_selector_of_definable
     (P := fun v q ↦ q = cd (apply f v)) ha1 hr
-    (.eq' (.var 1) (defTerm_snd (defTerm_fst (defTerm_apply hfV (.var 0)))))
+    (.eq' (.var 1) (defTerm_snd (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, (hfm hv).2.1, rfl⟩
   refine hF F₁ hF₁ F₂ hF₂ (S.isFreeSequenceOn hFf₁ hFf₂ (fun ξ hξ ↦ ?_) fun η hη ↦
     ⟨_, hXp _ (hfm hη).2.2.2, fun ξ hξ ↦ ⟨fun hs ↦ ?_, fun hηξ ↦ ?_⟩⟩)
@@ -529,7 +526,7 @@ theorem exists_lower (hF : NoFree V R) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z
   have hDd : Definable1 V fun ξ ↦ (∀ v ∈ δ, Adh V R k (apply T v) (In k ξ)) ∧
       ∀ W ∈ N, Deep V R k ξ W := by
     refine .and (.ball' (.const (trans aleph1In_mem hδ)) ?_) (.ball' (.const hN) ?_)
-    · exact had.app (defTerm_apply hT (.var 0)) (.var 1)
+    · exact had.app (.apply (.const hT) (.var 0)) (.var 1)
     · exact hdp.app (.var 1) (.var 0)
   have hD : D ∈ V := sep_mem_of_definable hDd h1
   have hDs : D ⊆ I := ZFSet.sep_subset
@@ -545,7 +542,7 @@ theorem exists_lower (hF : NoFree V R) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z
       have hEV := trans hr hE
       obtain ⟨ξ, hξ, hξT, hξN⟩ := S.exists_common hδ h0
         (Y := fun v ξ ↦ Adh V R k (apply T v) (In k ξ))
-        (had.app (defTerm_apply hT (.var 0)) (.var 1))
+        (had.app (.apply (.const hT) (.var 0)) (.var 1))
         (fun w hw v hv ξ _ h ↦ S.adh_trans (hTs hw) (hTa w hw v hv) h)
         (fun v _ c _ hc _ h ξ _ h' ↦ S.adh_trans hc h h') (Z := Around V R z)
         (fun W hW W' hW' h h' ↦ h.inter S.toFarRel (fun _ h _ h' ↦ hzu.inter h h') hW hW' h')

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Closure
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Least closed sets and induction
@@ -75,7 +76,7 @@ theorem build (hu : U ∈ V) (hr : Definable2 V R) (ho : Operation U R)
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
       exact ⟨i, hx⟩
     rintro ⟨n, hx⟩
-    exact ⟨_, mem_ran.mpr ⟨_, graph hff (zfNat_mem_omega n)⟩, hx⟩
+    exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff (zfNat_mem_omega n)⟩, hx⟩
   refine ⟨A, sUnion_mem (ran_mem hf), ⟨⟨fun x hx ↦ (he x).mpr ⟨0, h0.symm ▸ hx⟩,
     fun x hx ↦ ?_, fun E hE y hy hR ↦ ?_⟩, fun P base step x hx ↦ ?_⟩, hc⟩
   · obtain ⟨n, hn⟩ := (he _).mp hx

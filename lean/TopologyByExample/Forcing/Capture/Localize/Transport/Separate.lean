@@ -38,7 +38,7 @@ def First (f α t : ZFSet.{u}) : Prop :=
 /-- The least-index test is first-order. -/
 theorem def_first (hf : f ∈ V) : Definable2 V (First f) := by
   unfold First
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- There cannot be two least indices. -/
 theorem first_unique (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V)
@@ -53,7 +53,7 @@ theorem first_unique (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V)
 theorem first_test (hx : X ∈ V) (hm : m ∈ V) (hf : f ∈ V)
     (hb : ∀ α ∈ aleph1In V, apply f α ∈ borel V X m) (hα : α ∈ aleph1In V) :
     Test V X m (First f α) := by
-  have hd : Definable2 V fun β t ↦ t ∉ apply f β := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun β t ↦ t ∉ apply f β := by zfdef
   exact (Test.of_borel hx hm (hb _ hα)).and (Test.all hx hm (trans aleph1In_mem hα)
     (isCountableIn_of_mem_aleph1In hα) hd fun _ hβ ↦
     (Test.of_borel hx hm (hb _ (smaller hα hβ))).not hx hm) hx hm
@@ -65,7 +65,7 @@ theorem first_positive (hx : X ∈ V) (hm : m ∈ V) (hf : f ∈ V) (hα : α �
     Positive V X m (ZFSet.sep (First f α) (tuples V X m)) := by
   have hv := trans aleph1In_mem hα
   have hr : Definable2 V fun β t ↦ t ∈ apply f α ∧ t ∈ apply f β := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨Y, hy, hs, hc, hh⟩ := CaptureRank.thin_union hx hm hv
       (isCountableIn_of_mem_aleph1In hα) hr fun β hβ ↦ by
     refine CaptureRank.thin_iff.mpr fun he ↦ hd _ hβ (positive_mono he ?_)

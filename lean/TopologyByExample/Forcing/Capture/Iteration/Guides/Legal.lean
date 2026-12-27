@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Consistent
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Internality of the consistency test
@@ -62,7 +63,7 @@ theorem joint_mem (ht : t ∈ V) (hβ : β ∈ V) :
   have hr := internal_right (V := V)
   apply sep_mem_of_definable _ omega_mem
   unfold holds level row down
-  zfdef [hl.defn, hl.mem, hr.defn, hr.mem, def_app (V := V), app_mem (V := V)]
+  zfdef [hl.defn, hl.mem, hr.defn, hr.mem]
 
 /-- The external and internal tests agree. -/
 theorem legal_iff : Legal V S B Ω π I C ↔ Consistent S B Ω π P C := by
@@ -75,7 +76,7 @@ theorem legal_iff : Legal V S B Ω π I C ↔ Consistent S B Ω π P C := by
       refine and_iff_right_of_imp fun hz ↦ ?_
       obtain ⟨x, hx, u, hu, rfl⟩ := ZFSet.mem_prod.mp (ha _ hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hs hx, hu⟩
-    have hf := (mem_finSubsetsIn_iff (a := d) K.instances_mem).mpr
+    have hf := (mem_finSubsetsIn_iff (F := d) K.instances_mem).mpr
       ⟨ZFSet.sep_subset, ht.subset fun _ hz ↦ hd.mp hz⟩
     obtain ⟨A, hA, hA', hA''⟩ := h _ hf (by
       intro z hz
@@ -112,7 +113,7 @@ theorem consistent_def : Definable1 V (Consistent S B Ω π P) := by
   have hr := internal_right (V := V)
   have hd : Definable1 V (Legal V S B Ω π I) := by
     unfold Legal holds level row down
-    zfdef [hl.defn, hl.mem, hr.defn, hr.mem, def_app (V := V), app_mem (V := V)]
+    zfdef [hl.defn, hl.mem, hr.defn, hr.mem]
   exact hd.of_iff fun _ _ ↦ K.legal_iff
 
 end Context

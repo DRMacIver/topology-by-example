@@ -42,12 +42,12 @@ def freshRule (n D A t u : ZFSet.{u}) : Prop :=
 
 /-- The rule for reusing entries is monotone and first order. -/
 theorem reuse_rule (hn : n ∈ V) : Replacement V (reuseRule n) where
-  definable := by unfold reuseRule; bookdef [def_same, def_app, app_mem]
+  definable := by unfold reuseRule; bookdef [def_same]
   mono := fun _ _ _ _ _ _ hd _ h ↦ ⟨h.1, h.2.imp_left fun hx ↦ hd hx⟩
 
 /-- The rule for choosing a fresh entry is monotone and first order. -/
 theorem fresh_rule (hn : n ∈ V) : Replacement V (freshRule n) where
-  definable := by unfold freshRule; bookdef [def_same, def_app, app_mem]
+  definable := by unfold freshRule; bookdef [def_same]
   mono := by
     intro D D' A A' t u hd ha h hnew hne
     obtain ⟨he, hn⟩ := h (fun hx ↦ hnew (hd hx)) hne

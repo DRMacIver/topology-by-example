@@ -141,7 +141,7 @@ theorem Base.reindex (h : Base V X S) (hm : m ∈ ZFSet.omega) (hn : n ∈ V)
   obtain ⟨e, he⟩ := realize (V := V) (X := X) (m := n) d
     (g := fun t ↦ entry m (apply f t)) fun i ↦ by
       have hi := trans hv i.property
-      exact Variable.of_def h.mem_X hn (by unfold entry; zfdef [def_app, app_mem])
+      exact Variable.of_def h.mem_X hn (by unfold entry; zfdef)
         (fun _ ht ↦ h.entry_mem hm (apply_mem_codomain hf.func ht) i) (hf.read _ i.property)
   exact ⟨e, fun _ ht ↦ (he _ ht).trans (hd _ (apply_mem_codomain hf.func ht)).symm⟩
 

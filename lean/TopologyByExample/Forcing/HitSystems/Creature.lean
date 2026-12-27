@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.HitSystems.FullTests
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
@@ -86,7 +87,7 @@ private theorem IsCond.exists_level (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV 
   obtain ⟨W, hWs, hWV, hWi, hAW⟩ := hAi.exists_superset hAs
   obtain ⟨l₀, h⟩ := hp.exists_step_decide hv hMV hT hY hpV haV ha haf n
   have hst : Definable2 V fun l q ↦ D.StepOn V T Y p a (zfNat n) l q :=
-    (((definable_stepOn (D := D) hMV hT hY).spec hpV).spec haV).spec (nat_mem n)
+    (((definable_stepOn (D := D) hMV hT hY).spec hpV).spec haV).spec (zfNat_mem n)
   obtain ⟨γ, hγ, hb⟩ := hf.exists_bound_levels hs hZ (i := i) (W := W) (l₀ := l₀)
     (R := fun l G ↦ G ⊆ W ∧ ∃ q ∈ D.conds V T Y, D.StepOn V T Y p a (zfNat n) l q ∧ Covers A E q G)
     (by zfdef [hst, hc]) hWi (fun _ _ h ↦ h.1) fun l hl' t ht ↦ by

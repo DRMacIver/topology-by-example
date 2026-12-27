@@ -47,7 +47,7 @@ theorem Pattern.spans (hs : C.Pattern i s) {I : C.Iter f i}
     (ZFSet.pair_mem_prod.mp (D.max.1.1 (hs' (mem_ran.mp h).choose_spec))).2
   have hcnt : IsCountableIn V (support (ran B)) :=
     hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      (ran_mem hb) (ran_countable hb hbc)
+      (ran_mem hb) (isCountableIn_ran_of_isCountableIn hb hbc)
       (fun _ h ↦ C.sys.countable (System.mem_poset.mp (hr h)).1)
   have hsub : support (ran B) ⊆ C.κ \ i := by
     intro k hk

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.TreePoset.Poset
@@ -45,22 +46,6 @@ theorem dom_countable (hB : B ∈ V) (hc : IsCountableIn V B) : IsCountableIn V 
   · rintro x - x' - z - ⟨y, -, rfl⟩ ⟨y', -, h⟩
     exact (ZFSet.pair_inj.mp h).1
 
-/-- Second projections preserve countability. -/
-theorem ran_countable (hB : B ∈ V) (hc : IsCountableIn V B) : IsCountableIn V (ran B) := by
-  have hx := dom_mem hB
-  refine SouslinPair.countable_of_relation (ran_mem hB) hB hc
-    (R := fun y z ↦ ∃ x ∈ dom B, z = ZFSet.pair x y) (by zfdef) ?_ ?_
-  · intro y hy
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact ⟨_, hx, x, mem_dom.mpr ⟨y, hx⟩, rfl⟩
-  · rintro y - y' - z - ⟨x, -, rfl⟩ ⟨x', -, h⟩
-    exact (ZFSet.pair_inj.mp h).2
-
-/-- The values of a function on a countable domain form a countable set. -/
-theorem values_countable (hA : A ∈ V) (hc : IsCountableIn V A) (hf : f ∈ V)
-    (h : ZFSet.IsFunc A B f) : IsCountableIn V (ran f) :=
-  isCountableIn_of_hasInjectionIn (ran_mem hf) hA (hasInjectionIn_ran_of_func hA hf h) hc
-
 /-- For an internal countable chain of elements of a possibly restricted poset,
 there is a common stronger element in the same set. -/
 def Closed (P : ForcingPoset V) (X : ZFSet.{u}) : Prop :=
@@ -96,7 +81,7 @@ private theorem fresh_step {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (h : ∀ i ∈ α, Fresh P X Y p R i (restrict f i) (apply f i)) :
     ∃ z ∈ ZFSet.prod X Y, Fresh P X Y p R α f z := by
   have hcm := ran_mem hfm
-  have hcc := values_countable (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα) hfm hf
+  have hcc := isCountableIn_ran (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα) hfm hf
   have hr {x y} (hxy : ZFSet.pair x y ∈ ran f) : x ∈ X ∧ y ∈ Y ∧ P.Le x p := by
     obtain ⟨i, hi⟩ := mem_ran.mp hxy
     obtain ⟨hiα, hxy⟩ := ZFSet.pair_mem_prod.mp (hf.1 hi)
@@ -108,7 +93,8 @@ private theorem fresh_step {R : ZFSet.{u} → ZFSet.{u} → Prop}
     obtain ⟨y, hy⟩ := mem_dom.mp hx
     exact ⟨(hr hy).1, (hr hy).2.2⟩
   have hb : ran (ran f) ∈ ctbl V Y := (mem_ctbl hY).mpr
-    ⟨ran_mem hcm, fun y hy ↦ (hr (mem_ran.mp hy).choose_spec).2.1, ran_countable hcm hcc⟩
+    ⟨ran_mem hcm, fun y hy ↦ (hr (mem_ran.mp hy).choose_spec).2.1,
+    isCountableIn_ran_of_isCountableIn hcm hcc⟩
   have hC : insert p (dom (ran f)) ∈ ctbl V X := (mem_ctbl hX).mpr
     ⟨insert_mem (trans hX hp) (dom_mem hcm),
       fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (fun h ↦ h ▸ hp) fun h ↦ (he h).1,

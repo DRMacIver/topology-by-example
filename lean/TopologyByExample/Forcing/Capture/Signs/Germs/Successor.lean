@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Coherent
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Induct
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Projections ending at a successor
@@ -39,9 +40,10 @@ theorem below_last (hk : k ∈ insert m m) : k ⊆ m :=
 
 /-- Earlier projection after the prescribed last step. -/
 def throughLast (I : C.Iter f i) (ho : o ⊆ i) (h : i ⊆ m) :
-    GermMap (L.hom I J ho (fun _ e ↦ sub_succ m (h e)) hj) (apply Y (insert m m)) (apply Y i) :=
+    GermMap (L.hom I J ho (fun _ e ↦ subset_insert_self m (h e)) hj) (apply Y (insert m m))
+    (apply Y i) :=
   ((D I J.prev ho h (ZFSet.mem_insert _ _)).map.comp (L.one J hm hj)).rebase
-    (L.hom_comp I J.prev J ho h (sub_succ m) hj)
+    (L.hom_comp I J.prev J ho h (subset_insert_self m) hj)
 
 private theorem sound_last (a : Variable Y J) (ha : a.Realizes A)
     (I : C.Iter f i) (ho : o ⊆ i) (h : i ⊆ m) (x : I.augmented.Generics)
@@ -50,7 +52,7 @@ private theorem sound_last (a : Variable Y J) (ha : a.Realizes A)
   let R (i) (I : C.Iter f i) (ho : o ⊆ i) (_ : i ⊆ insert m m)
       (x : I.augmented.Generics) (t : ZFSet.{u}) :=
     ∀ h : i ⊆ m, ((L.throughLast J hj D hm I ho h).label a).eval x = t
-  refine L.induction hj ha R ⟨?_, ?_, ?_⟩ ho (fun _ e ↦ sub_succ m (h e)) x ht h
+  refine L.induction hj ha R ⟨?_, ?_, ?_⟩ ho (fun _ e ↦ subset_insert_self m (h e)) x ht h
   · intro i I ho _ x t ht h
     exact (L.throughLast J hj D hm I ho h).fixed a x t ht
   · intro i I ho _ x t p hp hs h
@@ -86,7 +88,7 @@ def successor (I : C.Iter f i) (ho : o ⊆ i) (hi : i ∈ insert m m) :
 
 /-- The generated projection through a single step is the prescribed operation. -/
 theorem one_eq
-    (P : L.Projection J.prev J hm (sub_succ m) hj)
+    (P : L.Projection J.prev J hm (subset_insert_self m) hj)
     (a : Variable Y J) (x : J.prev.augmented.Generics) :
     (P.map.label a).eval x = ((L.one J hm hj).label a).eval x := by
   obtain ⟨A, ha⟩ := a.exists_realizes (L.alphabet J)

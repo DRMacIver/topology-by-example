@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Union along disjoint intervals
@@ -32,7 +34,6 @@ open TransitiveModel CaptureTraces
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -62,7 +63,7 @@ theorem old_guide (hs : C.Pattern i s) (hp : p ∈ M.carrier) (hd : dom p ⊆ C.
     (he : dom (guide p C.indices) = dom p) :
     guide p C.indices ∈ patterns M.carrier C.κ C.B wide := by
   obtain ⟨y, hy, hys, hdy⟩ := hs.covers _ (dom_mem hp) hd hc
-  have hsub := sub_of_cover hs.fn hg hys (by rw [he]; exact hdy)
+  have hsub := subset_of_dom_subset hs.fn hg hys (by rw [he]; exact hdy)
   have h : guide p C.indices = restrict y (dom p) := by
     ext z
     constructor
@@ -102,7 +103,7 @@ theorem unite (J : C.Iter f j) (h : Cuts M.carrier i j x) (hs : C.Pattern i s)
     exact (hv _ hn).1.sub he
   have hc : IsCountableIn M.carrier (dom p) := by
     refine hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      (ran_mem hu) (countable_range omega_mem isCountableIn_omega hu hf) ?_
+      (ran_mem hu) (isCountableIn_ran omega_mem isCountableIn_omega hu hf) ?_
     intro q hq
     obtain ⟨n, hn, rfl⟩ := hmem hq
     exact (hv _ hn).1.countable
@@ -145,6 +146,6 @@ theorem unite (J : C.Iter f j) (h : Cuts M.carrier i j x) (hs : C.Pattern i s)
     obtain ⟨ha, k, hk, a, rfl⟩ := mem_restrict.mp hz
     exact ((ZFSet.mem_sdiff.mp (hd (mem_dom.mpr ⟨_, ha⟩))).2 hk).elim
   exact J.le_of_subset hv' ((hv _ hn).1.mono (J.ord.isTransitive _ (h.inside _ (next_nat hn))))
-    fun _ hz ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hf hn⟩, hz⟩
+    fun _ hz ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf hn⟩, hz⟩
 
 end TopologyByExample.Forcing.CaptureWords

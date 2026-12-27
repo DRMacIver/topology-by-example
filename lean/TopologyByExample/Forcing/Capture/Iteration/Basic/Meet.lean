@@ -63,7 +63,7 @@ theorem meet_same (hp : C.Valid i p) (hq : C.Valid i q)
   have hfm := I.book
   have hR : Definable2 V R := by
     unfold R Test
-    zfdef [C.pool_def, C.pool_internal, apply_def (V := V), apply_internal (V := V)]
+    zfdef [C.pool_def, C.pool_internal]
   have h : ∀ j n, ZFSet.pair j n ∈ guide p C.indices → ∃ ξ ∈ aleph1In V, R j (ZFSet.pair n ξ) := by
     intro j n hn
     have hj : j ∈ dom p := hp.dom_eq ▸ mem_dom.mpr ⟨n, hn⟩

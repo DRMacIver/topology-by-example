@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Last
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Positive sections in a block of variables
@@ -121,7 +122,7 @@ private theorem drop_last (hx : X ∈ V) (hn : n ∈ ZFSet.omega) (hle : m ⊆ n
   have he : Same n t (restrict t n) := fun _ hi ↦ (read_restrict htf (old_index _) hi).symm
   obtain ⟨hout, hne⟩ := hf.last hle
   have hl := hh t ht (fun h ↦ hout (ZFSet.mem_union.mpr (.inr h))) hne
-  exact ⟨_, ZFSet.mem_sep.mpr ⟨(mem_tuples hx hn).mpr (restrict_func htf (old_index _)),
+  exact ⟨_, ZFSet.mem_sep.mpr ⟨(mem_tuples hx hn).mpr (isFunc_restrict_of_subset htf (old_index _)),
     hl.of_same he.symm⟩, he.shorten hle,
     (hf.init.of_same he).mono fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩
 
@@ -144,7 +145,8 @@ theorem largeBlock_succ (hx : X ∈ V) (hn : n ∈ ZFSet.omega) (hle : m ⊆ n)
   intro i hi e
   apply hout
   rw [e, ← hut _ hi]
-  exact ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, graph ((mem_tuples hx hn).mp hu) hi⟩))
+  exact ZFSet.mem_union.mpr
+    (.inr (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc ((mem_tuples hx hn).mp hu) hi⟩))
 
 /-- Positivity is jointly Borel in the parameters. A single countable support
 works in all the sections, even at parameter tuples with repetitions. -/
@@ -193,7 +195,7 @@ theorem positive_iff_largeBlock (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V)
       (union_exclusions hx ((mem_cntSubsetsIn hx).mpr ⟨hd, hs, hc⟩) hH)
     obtain ⟨t, ht, hdt, hat, hm'⟩ := hp _ hE hsub hcnt
     have htf := (mem_tuples hx hn).mp ht
-    have hu := (mem_tuples hx hm).mpr (restrict_func htf hle)
+    have hu := (mem_tuples hx hm).mpr (isFunc_restrict_of_subset htf hle)
     have he : Same m t (restrict t m) := fun _ hi ↦ (read_restrict htf hle hi).symm
     have hb := hh _ hm' ((FreshBlock.of_distinct hdt hat).mono
       fun _ h ↦ ZFSet.mem_union.mpr (.inr h))

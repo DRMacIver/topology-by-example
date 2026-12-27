@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.PreparedCuts
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.EarlierIteration
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Comparison books from tests in the earlier preparations
@@ -72,7 +73,7 @@ theorem iteration (h : PreparedSequence hg ho α T Z f) (ht : T ∈ M.carrier)
       ((mem_powersetIn (hv ht)).mp hy).2 htest.2
     have he := d.pool_eq hg ho (ho.mem hj') (show j ⊆ j from fun _ h ↦ h)
     have L' := L.transfer (d.over hg).fixed.aleph1.symm he.symm
-    have hr := restrict_func h.fn hjs
+    have hr := isFunc_restrict_of_subset h.fn hjs
     exact L'.congr (last_append hr hy) fun _ hk ↦
       (old_append hr hy hk).trans (read_restrict h.fn hjs hk)
 

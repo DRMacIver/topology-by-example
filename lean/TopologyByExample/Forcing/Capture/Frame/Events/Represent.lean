@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The Borel algebra is the interpretation of the ground codes
@@ -114,7 +116,7 @@ theorem represent (hc : HasCCC M.carrier P) (hg : IsGeneric P G)
       intro E he
       obtain ⟨A, hA, rfl⟩ := (CohenSymmetry.range_iff hff).mp he
       exact apply_mem_codomain hff hA
-    obtain ⟨E, he, heq⟩ := h.merge hb hc hg (ran_mem hf) hs (countable_range hC hcnt hf hff)
+    obtain ⟨E, he, heq⟩ := h.merge hb hc hg (ran_mem hf) hs (isCountableIn_ran hC hcnt hf hff)
     refine ⟨_, he, ?_⟩
     ext t
     rw [(h.code hb he).eval_iff, heq, ZFSet.mem_sUnion]
@@ -124,7 +126,7 @@ theorem represent (hc : HasCCC M.carrier P) (hg : IsGeneric P G)
       exact ⟨A, hA, by rw [hh _ hA, (h.code hb (hs hf)).eval_iff]; exact ht⟩
     · rintro ⟨A, hA, ht⟩
       rw [hh _ hA, (h.code hb (apply_mem_codomain hff hA)).eval_iff] at ht
-      exact ⟨_, mem_ran.mpr ⟨_, graph hff hA⟩, ht⟩
+      exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hA⟩, ht⟩
 
 end Family
 

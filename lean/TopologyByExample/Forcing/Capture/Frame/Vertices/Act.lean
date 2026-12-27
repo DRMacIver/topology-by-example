@@ -45,7 +45,7 @@ private theorem definable_cover : Definable3 V fun l p A ↦ l ∈ ZFSet.omega �
   have hd : Definable3 V fun l p A ↦ l ∈ ZFSet.omega ∧
       ∀ r ∈ V, ZFSet.IsFunc l (sacksP V) r → Below l r p →
         ∃ d ∈ A, ∀ i ∈ l, Cuts (apply r i) (apply d i) := by
-    zfdef [definable_below, definable_cuts, def_app, app_mem]
+    zfdef [definable_below, definable_cuts]
   exact hd.of_iff fun _ _ ↦ ⟨fun h ↦ ⟨h.1, fun _ hr ↦ h.2 _ (func_mem h.1 hs hr) hr⟩,
     fun h ↦ ⟨h.1, fun _ _ hr ↦ h.2 _ hr⟩⟩
 
@@ -71,8 +71,8 @@ theorem definable_acted : Definable3 V b.Acted := by
           ∀ j ∈ ZFSet.omega.{u}, ∃ A ∈ V, A ⊆ apply D j ∧ HasInjectionIn V A (apply γ j) ∧
             (l ∈ ZFSet.omega ∧ Covers V l r A) := by
     unfold Due jobCode
-    zfdef [b.job.definable_at jobs_mem, definable_growing, definable_predense, def_app,
-      app_mem, definable_below, definable_hasInjectionIn, definable_cover]
+    zfdef [b.job.definable_at jobs_mem, definable_growing, definable_predense, definable_below,
+      definable_hasInjectionIn, definable_cover]
   refine h.of_iff fun _ _ ↦ ⟨fun h l hl p hp γ hg D hd he ↦ ?_,
     fun h l hl p hp γ hg D hd he ↦ ?_⟩
   · obtain ⟨r, hr, hrf, hle, h⟩ := h l hl p hp γ hg D hd he

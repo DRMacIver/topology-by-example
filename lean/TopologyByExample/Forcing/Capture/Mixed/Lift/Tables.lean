@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
@@ -39,10 +40,10 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.
 /-- Natural numbers inject into the possible binary relations. -/
 theorem omega_pairs : HasInjectionIn V ZFSet.omega (binPairs V) := by
   have hx : ZFSet.prod (aleph1In V) (zfNat 2) ∈ V :=
-    prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+    prod_mem aleph1In_mem (zfNat_mem 2)
   refine hasInjectionIn_trans omega_mem hx binPairs_mem ?_ (hasInjectionIn_self_powersetIn hx)
   have h₀ : zfNat 0 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by decide)
-  have h₀v := TreePoset.zfNat_mem (V := V) 0
+  have h₀v := zfNat_mem (M := V) 0
   have hd : Definable2 V (fun n p ↦ p = ZFSet.pair n (zfNat 0)) := by zfdef
   obtain ⟨f, hf, hff, hh⟩ := exists_selector_of_definable omega_mem hx hd fun _ h ↦
     ⟨_, ZFSet.pair_mem_prod.mpr ⟨omega_subset_aleph1In h, h₀⟩, rfl⟩

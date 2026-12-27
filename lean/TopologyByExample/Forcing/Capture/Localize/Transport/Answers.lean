@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Counting the possible answers to one event
@@ -40,7 +42,7 @@ theorem def_decides {Q : ForcingPoset V} (ht : T ∈ V) (hf : F ∈ V) :
     Definable2 V (Decides Q T F) := by
   have hq := Q.P_mem
   unfold Decides
-  zfdef [CaptureEvents.def_same Q ht, def_product, product_mem]
+  zfdef [CaptureEvents.def_same Q ht]
 
 /-- The decision holds in every generic filter through the condition. -/
 theorem Decides.value (h : Decides Q T F q A) (ht : T ∈ M.carrier) (hf : Code Q T F)
@@ -76,13 +78,13 @@ theorem answers (hq : HasCCC M.carrier Q) (ht : T ∈ M.carrier)
     intro A ha
     obtain ⟨_, hh⟩ := mem_ran.mp ha
     exact (ZFSet.pair_mem_prod.mp (hgf.1 hh)).2
-  refine ⟨_, ran_mem hg, hr, countable_range hi hic hg hgf, fun A ha ↦ ?_, fun G hG ↦ ?_⟩
+  refine ⟨_, ran_mem hg, hr, isCountableIn_ran hi hic hg hgf, fun A ha ↦ ?_, fun G hG ↦ ?_⟩
   · obtain ⟨q, hq, rfl⟩ := (CohenSymmetry.range_iff hgf).mp ha
     exact ⟨_, hiq hq, he _ hq⟩
   obtain ⟨q, hq, hg⟩ := hdense _ hG
   have ha := apply_mem_codomain hgf hq
   rw [(he _ hq).value ht hf (trans hb ha) (hs _ ha) hG hg]
-  exact mem_ran.mpr ⟨_, graph hgf hq⟩
+  exact mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hq⟩
 
 /-- The possible interpretations of a Borel pattern event form a countable
 family of ground Borel sets. -/

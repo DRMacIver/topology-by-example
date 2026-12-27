@@ -52,7 +52,7 @@ include h
 /-- Restricted images of internal sets are internal. -/
 theorem part_mem (hm : m ∈ V) (hf : f ∈ V) : ∀ A ∈ V, part X S m f A ∈ V := by
   intro A ha
-  exact sep_mem_of_definable (by zfdef [h.def_ready, def_app, app_mem]) h.mem_S
+  exact sep_mem_of_definable (by zfdef [h.def_ready]) h.mem_S
 
 /-- The restricted image operation in a fixed chart is first-order. -/
 theorem def_part (hm : m ∈ V) (hf : f ∈ V) :
@@ -60,7 +60,7 @@ theorem def_part (hm : m ∈ V) (hf : f ∈ V) :
   refine definable_op₁ _ (h.part_mem hm hf) ?_
   have hs := h.mem_S
   have hd : Definable2 V fun z A ↦ z ∈ S ∧ ∃ t ∈ A, Ready X S m f t ∧ apply f t = z := by
-    zfdef [h.def_ready, def_app, app_mem]
+    zfdef [h.def_ready]
   exact hd.of_iff fun _ _ ↦ mem_part.symm
 
 /-- Elementary images are uniformly first-order. -/
@@ -69,7 +69,7 @@ theorem def_basicImage : Definable3 V (BasicImage V X S) := by
   have hs := h.mem_S
   have hd : Definable3 V fun m f Y ↦ ∃ A ∈ blocks V X m,
       Y ⊆ S ∧ ∀ z ∈ S, z ∈ Y ↔ ∃ t ∈ A, Ready X S m f t ∧ apply f t = z := by
-    zfdef [def_blocks hx, blocks_mem hx, h.def_ready, def_app, app_mem]
+    zfdef [def_blocks hx, blocks_mem hx, h.def_ready]
   refine hd.of_iff fun ρ _ ↦ ?_
   constructor
   · rintro ⟨A, ha, hy, he⟩

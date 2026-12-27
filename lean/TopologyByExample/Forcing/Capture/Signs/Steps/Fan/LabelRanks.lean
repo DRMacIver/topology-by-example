@@ -61,7 +61,7 @@ theorem readable (hh : Ranks F S T A H) (hα : α ∈ aleph1In M.carrier) :
   have hv := trans hh.indices hs
   have hd' : Definable2 M.carrier fun γ t ↦
       CaptureRank.Add F (Decided F T A) (apply H γ) s t := by
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   obtain ⟨g, hg, he⟩ := PartialGraph.indexed r.base (r.internal hs)
     (trans aleph1In_mem hβ) (isCountableIn_of_mem_aleph1In hβ) hd'
     (fun _ hγ ↦ r.add (hh.stage (smaller hβ hγ)) (ih _ hγ) hs)
@@ -76,7 +76,7 @@ theorem covered (hh : Ranks F S T A H) (hm : m ∈ ZFSet.omega)
   have h := r.base
   have hv := trans (omega_mem (M := M.carrier)) hm
   have hbv := trans (charts_mem h.mem_X h.mem_S _ hv) hb
-  have hd : Definable2 M.carrier fun y t ↦ y = apply b t := by zfdef [def_app, app_mem]
+  have hd : Definable2 M.carrier fun y t ↦ y = apply b t := by zfdef
   have hc (α) (hα : α ∈ aleph1In M.carrier) (s) (hs : s ∈ finSeqs ZFSet.omega) :
       CaptureTraces.Test M.carrier X m (fun t ↦
         Change (CaptureRank.Add F (Decided F T A)) H s α (apply b t)) := by

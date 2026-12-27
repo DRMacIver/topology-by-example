@@ -25,7 +25,6 @@ namespace TopologyByExample.Forcing.CaptureProjection
 open TransitiveModel
 
 open CaptureEvents CaptureStart CapturePatterns CaptureTraces
-open CaptureVertices (def_app app_mem graph countable_range)
 
 variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
   {X T A D E F Y p q r t u a b j k f δ U : ZFSet.{u}}

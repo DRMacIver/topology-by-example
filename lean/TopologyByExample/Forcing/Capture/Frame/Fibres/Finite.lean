@@ -36,7 +36,7 @@ theorem Substitution.comp (hf : Substitution V X m p f) (hg : Substitution V X p
     ∃ u, Substitution V X m a u ∧ ∀ t ∈ tuples V X a, apply u t = apply f (apply g t) := by
   have hv := hf.mem
   have hw := hg.mem
-  have hd : Definable2 V fun t y ↦ y = apply f (apply g t) := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun t y ↦ y = apply f (apply g t) := by zfdef
   obtain ⟨u, hu, huf, he⟩ := exists_selector_of_definable (tuples_mem _ hx _ ha)
     (tuples_mem _ hx _ hm) hd fun _ ht ↦
       ⟨_, apply_mem_codomain hf.func (apply_mem_codomain hg.func ht), rfl⟩

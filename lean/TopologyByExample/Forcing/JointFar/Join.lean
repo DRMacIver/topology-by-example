@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.TreePoset.Nodes
@@ -54,7 +56,7 @@ theorem far_join : Far (joinRel V R R') A C ↔ A ∈ reals V ∧ C ∈ reals V 
     ∃ P ∈ finSubsetsIn V (reals V), (∀ n ∈ ZFSet.omega, ∃ p ∈ P, n ∈ p) ∧
       ∀ p ∈ P, ∀ q ∈ P, Far R (p ∩ A) (q ∩ C) ∨ Far R' (p ∩ A) (q ∩ C) := by
   unfold Far joinRel
-  exact TreePoset.pair_mem_sep
+  exact pair_mem_pairSep
 
 private theorem inter_mono (h : A ⊆ A') : C ∩ A ⊆ C ∩ A' := fun _ hn ↦
   let ⟨h1, h2⟩ := ZFSet.mem_inter.mp hn
@@ -99,7 +101,7 @@ theorem join_induct {Q : ZFSet.{u} → ZFSet.{u} → Prop}
     (h : Far (joinRel V R R') A C) : Q A C := by
   obtain ⟨hA, hC, P, hP, hc, h⟩ := far_join.mp h
   have hr := reals_mem (V := V)
-  have hPf := CccPrecaliber.finite_of_mem_fin hr hP
+  have hPf := finite_of_mem_finSubsetsIn hr hP
   have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn hr).mp hP).2.1 hp
   have hne : Set.Nonempty {p | p ∈ P} := let ⟨p, hp, _⟩ := hc ∅ ZFSet.omega_zero; ⟨p, hp⟩
   refine cover_induct (Q := (Q · C)) (fun A hA A' hA' ↦ hm A hA A' hA' C hC)
@@ -118,7 +120,7 @@ theorem join_induct {Q : ZFSet.{u} → ZFSet.{u} → Prop}
 theorem far_join_of (hA : A ∈ reals V) (hC : C ∈ reals V) (h : Far R A C ∨ Far R' A C) :
     Far (joinRel V R R') A C := by
   have hr := reals_mem (V := V)
-  refine far_join.mpr ⟨hA, hC, {ZFSet.omega}, fin_of_subset hr ?_ fun x hx ↦ ?_,
+  refine far_join.mpr ⟨hA, hC, {ZFSet.omega}, mem_finSubsetsIn_of_finite hr ?_ fun x hx ↦ ?_,
     fun n hn ↦ ⟨_, ZFSet.mem_singleton.mpr rfl, hn⟩, fun p hp q hq ↦ ?_⟩
   · simp
   · exact ZFSet.mem_singleton.mp hx ▸ omega_reals
@@ -167,10 +169,11 @@ private theorem join_union (h : Far (joinRel V R R') A C) (h' : Far (joinRel V R
   have hE {e} (he : e ∈ ({A, co A} : Set ZFSet.{u})) : e ∈ reals V := by
     rcases he with rfl | rfl
     exacts [hA, co_mem hA]
-  obtain ⟨T, hT, hTm⟩ := exists_fin hr (s := (fun x : (ZFSet.{u} × ZFSet.{u}) × ZFSet.{u} ↦
+  obtain ⟨T, hT, hTm⟩ :=
+    exists_mem_finSubsetsIn hr (S := (fun x : (ZFSet.{u} × ZFSet.{u}) × ZFSet.{u} ↦
       x.1.1 ∩ x.1.2 ∩ x.2) '' (({p | p ∈ P} ×ˢ {p | p ∈ P'}) ×ˢ {A, co A}))
-    ((((CccPrecaliber.finite_of_mem_fin hr hP).prod
-      (CccPrecaliber.finite_of_mem_fin hr hP')).prod (by simp)).image _) (by
+    ((((finite_of_mem_finSubsetsIn hr hP).prod
+      (finite_of_mem_finSubsetsIn hr hP')).prod (by simp)).image _) (by
         rintro _ ⟨⟨⟨p, p'⟩, e⟩, ⟨⟨hp, hp'⟩, he⟩, rfl⟩
         exact inter_reals (inter_reals (hPr hp) (hPr' hp')) (hE he))
   have hTm' {t} (ht : t ∈ T) : ∃ p ∈ P, ∃ p' ∈ P', ∃ e ∈ ({A, co A} : Set ZFSet.{u}),

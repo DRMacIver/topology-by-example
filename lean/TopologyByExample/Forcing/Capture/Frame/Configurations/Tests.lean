@@ -39,8 +39,8 @@ def tests (V : Set ZFSet.{u}) [TransitiveModel V] (X S : ZFSet.{u}) : ZFSet.{u} 
 theorem tests_mem (hx : X ∈ V) (hs : S ∈ V) : tests V X S ∈ V := by
   unfold tests
   exact sep_mem_of_definable (by
-    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_borel,
-      borel_mem, def_app, app_mem]) (powersetIn_mem hs)
+    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_borel, borel_mem])
+      (powersetIn_mem hs)
 
 /-- A shorthand for configuration predicates in this σ-algebra. -/
 abbrev Check (V : Set ZFSet.{u}) [TransitiveModel V] (X S : ZFSet.{u})
@@ -105,7 +105,7 @@ theorem closed : SigmaClosed V S (tests V X S) := by
     exact h.test_sub (hs ha) he
   have hv := trans (omega_mem (M := V)) hm
   have hfv := trans (charts_mem h.mem_X h.mem_S _ hv) hf
-  have hd : Definable2 V fun A t ↦ apply f t ∈ A := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun A t ↦ apply f t ∈ A := by zfdef
   exact (Test.ex h.mem_X hv hc hcc hd fun _ ha ↦ (h.mem_tests.mp (hs ha)).2.2 _ hm _ hf).of_iff
     fun _ _ ↦ ZFSet.mem_sUnion.symm
 

@@ -47,7 +47,7 @@ theorem TraceCCC.overlap (hc : TraceCCC V X) (hx : X ∈ V) (hm : m ∈ ZFSet.om
     have hf := s.left.mem
     have hg := s.right.mem
     unfold S
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   by_contra h
   have hi : EventuallyThin V X (zfNat (k + l)) S := by
     refine of_pairwise_thin hx (zfNat_mem_omega _) hc hS (fun _ ha ↦ s.borel (hb _ ha)) ?_

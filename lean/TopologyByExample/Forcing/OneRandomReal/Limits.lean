@@ -9,6 +9,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
@@ -128,7 +129,7 @@ theorem exists_limit_trees (hb : ¬ BoundingNumberEqAleph1In V)
   have hℱ : ℱ ∈ V := sep_mem_of_definable (by zfdef [hBT]) hPB
   have hsub {T} (hT : T ∈ ℱ) := ((mem_powersetIn hB).mp (ZFSet.mem_sep.mp hT).1).2
   refine ⟨ℱ, hℱ, ?_, fun x hx ↦ (h x hx).trans ⟨?_, ?_⟩⟩
-  · refine hasInjectionIn_of_determined hℱ hω hBT (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
+  · refine hasInjectionIn_of_selector hℱ hω hBT (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
       fun T hT T' hT' N _ ht ht' ↦ ?_
     exact ZFSet.ext fun s ↦ ⟨fun h ↦ (ht' s (hsub hT h)).mpr ((ht s (hsub hT h)).mp h),
       fun h ↦ (ht s (hsub hT' h)).mpr ((ht' s (hsub hT' h)).mp h)⟩

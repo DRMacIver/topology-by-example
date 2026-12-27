@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Letters.PatternLabels
 public import TopologyByExample.Forcing.Capture.Signs.Projections.PolynomialProjection
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Restricting a polynomial projection to the last forcing
@@ -31,7 +32,7 @@ open TransitiveModel CaptureSmall.Walsh ForcingPoset Filter
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {G : Set ZFSet.{u}}
   {j f Y s k T T' : ZFSet.{u}} {I : C.Iter f (insert j j)} {W Z : I.prev.poset.Name}
   {B : GuideLink I W Y} {ha : Answers I.prev I}
-  {K : GermMap (ha.pureHom (sub_succ _)) T T'} (a : B.Selects Z K)
+  {K : GermMap (ha.pureHom (subset_insert_self _)) T T'} (a : B.Selects Z K)
   (hg : IsGeneric I.prev.poset G)
   {Q : ForcingPoset (M.extend _ hg).carrier} (hQ : GuideCover Q C.indices (W.eval hg))
   (hc : C.Sound f (insert j j)) (hs : C.Pattern j s)
@@ -44,7 +45,7 @@ theorem Selects.guidedProjection (ht : T ∈ M.carrier) (hk : k ∈ C.indices)
     (hl : LabelLaw Q T T' (apply (W.eval hg) k) (Z.eval hg) k)
     {v : I.augmented.Generics → ℕ ↪ ZFSet.{u}} {F : I.augmented.Generics → ℕ → Series ℕ}
     {u : ℕ ↪ ZFSet.{u}} {L : ℕ → Series ℕ}
-    (p : Projection K (hs.point (hc.cut (sub_succ _)) ⟨G, hg⟩) v F u L) :
+    (p : Projection K (hs.point (hc.cut (subset_insert_self _)) ⟨G, hg⟩) v F u L) :
     Nonempty (GuidedProjection D.filter T T' (Z.eval hg) k
       (v ∘ B.assignedPoint hg hQ hc hs) (F ∘ B.assignedPoint hg hQ hc hs) u L) := by
   have htend := B.tendsto_assigned hg hQ hc hs ha hk hsk D

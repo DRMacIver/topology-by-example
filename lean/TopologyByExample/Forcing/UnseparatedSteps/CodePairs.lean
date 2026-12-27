@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.UnseparatedSteps.FarPoints
@@ -363,10 +364,10 @@ theorem rowPreservingFor_codePoset (hpair : HasPairRows q) :
   by_cases hc : Catching V M.carrier U
   swap
   · -- there is only one condition
-    refine (hcount (CccPrecaliber.isCountableIn_of_finite (codePoset h hVM hY).P_mem ?_)).elim
+    refine (hcount (isCountableIn_of_finite (codePoset h hVM hY).P_mem ?_)).elim
     exact (Set.finite_singleton _).subset fun p hp ↦ (mem_codePoset_of_not h hVM hY hc).mp hp
   have hinj := CoherentTree.hasInjectionIn_omega_of_not_finite (codePoset h hVM hY).P_mem fun hf ↦
-    hcount (CccPrecaliber.isCountableIn_of_finite (codePoset h hVM hY).P_mem hf)
+    hcount (isCountableIn_of_finite (codePoset h hVM hY).P_mem hf)
   obtain ⟨c, hcV, hcN⟩ := exists_fusion_param h
   have key : ProperPreservation.RowPreservingOn M.carrier (codePoset h hVM hY) q ∅ := by
     refine ProperIteration.rowPreservingOn_of_param hinj (pair_mem (hVM hcV)

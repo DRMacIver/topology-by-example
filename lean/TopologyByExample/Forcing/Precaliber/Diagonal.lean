@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Uniform
 
 /-!
@@ -126,7 +127,7 @@ theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : �
       intro F hF i
       have hF₁ := ((mem_finSubsetsIn h1).mp hF).2.1
       have hT : {ξ | ξ ∈ Ξ ∧ ∃ β ∈ F, ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}.Finite := by
-        refine ((finite_of_mem_fin h1 hF).biUnion (t := fun β ↦
+        refine ((finite_of_mem_finSubsetsIn h1 hF).biUnion (t := fun β ↦
           {ξ | ξ ∈ Ξ ∧ ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}) fun β hβ ↦ ?_).subset ?_
         · refine finite_of_relation (Set.finite_le_nat i)
             (fun n ξ ↦ ξ ∈ Ξ ∧ ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ = n) ?_ ?_

@@ -48,7 +48,7 @@ private theorem relation_iff {ha : A ∈ V} :
       obtain ⟨p, hp, q, hq, rfl, hh⟩ := ZFSet.mem_pairSep.mp hz
       exact h.2 _ hp _ hq hh⟩
   rintro rfl
-  exact ⟨fun _ h ↦ ZFSet.mem_pairSep.mp h, fun _ hp _ hq hh ↦ pair_mem_sep.mpr ⟨hp, hq, hh⟩⟩
+  exact ⟨fun _ h ↦ ZFSet.mem_pairSep.mp h, fun _ hp _ hq hh ↦ pair_mem_pairSep.mpr ⟨hp, hq, hh⟩⟩
 
 /-- An isomorphism fixing the order domain fixes the relation. -/
 theorem Twin.fixed_rel (J₀ : Twin P A θ K₁ K₂ h) :

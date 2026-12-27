@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.IndependentSplitting.Extension
@@ -57,9 +59,9 @@ theorem DiagonalIn.not_towerNumberEqAleph1In (h : DiagonalIn M) : ¬ TowerNumber
       have h1 : DefTerm M (fun ρ ↦ en (de ℕ (ρ 1))) := .en (.ofDef (.var 1))
       tvdef [h1]
     exact h) fun F hF i ↦ by
-      have hFf := finite_of_mem_fin hO hF
+      have hFf := finite_of_mem_finSubsetsIn hO hF
       have hFs := ((mem_finSubsetsIn hO).mp hF).2.1
-      obtain ⟨η, hη, hb⟩ := IndependentSplitting.exists_finite_bound hFf fun x hx ↦ hFs hx
+      obtain ⟨η, hη, hb⟩ := exists_aleph1In_above_finite hFf fun x hx ↦ hFs hx
       have hN (ξ : ZFSet.{u}) (hξ : ξ ∈ F) : ∃ m : ℕ, ∀ v, m < v → zfNat v ∈ apply T η →
           zfNat v ∈ apply T ξ := by
         obtain ⟨N, hN, h⟩ := (hTd ξ (hFs hξ) η hη (hb ξ hξ)).1
@@ -139,7 +141,7 @@ theorem DiagonalIn.exists_filter (h : DiagonalIn M) (P : ForcingPoset M)
         rwa [(Nat.pair_eq_pair.mp he).1, Nat.unpair_pair]
       obtain ⟨p, hp⟩ := hn
       have hpP := (ZFSet.pair_mem_prod.mp (hjf.1 hp)).1
-      have hFf := finite_of_mem_fin hO hF
+      have hFf := finite_of_mem_finSubsetsIn hO hF
       have key : ∀ s : Set ZFSet.{u}, s.Finite → ∃ q, P.Le q p ∧ ∀ ξ ∈ s, ∀ d ∈ D,
           ZFSet.pair d ξ ∈ e → ∃ r ∈ P.P, r ∈ d ∧ P.Le q r := fun s hs ↦ by
         induction s, hs using Set.Finite.induction_on with

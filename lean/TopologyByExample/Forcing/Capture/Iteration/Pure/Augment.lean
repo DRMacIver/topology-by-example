@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Products of a prefix and its remaining pattern order
@@ -40,7 +41,7 @@ theorem diff_def : Definable3 V (fun z x y ↦ z = x \ y) := by
   have h : Definable3 V (fun z x y ↦ ∀ a ∈ V, a ∈ z ↔ a ∈ x ∧ a ∉ y) := by zfdef
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = ρ 1 \ ρ 2
-  rw [internal_ext (hρ 0) (sdiff_mem (hρ 1) (hρ 2))]
+  rw [eq_iff_forall_mem (hρ 0) (sdiff_mem (hρ 1) (hρ 2))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_sdiff.symm
 
 /-- Set difference, as an internal term. -/
@@ -62,7 +63,7 @@ theorem tails_def (C : Plan V wide) : Definable2 V (fun X i ↦ X = C.tails i) :
       dom z ⊆ C.κ \ i) := by zfdef [diff_def (V := V), diff_internal (V := V)]
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.tails (ρ 1)
-  rw [internal_ext (hρ 0) (C.tails_internal _ (hρ 1))]
+  rw [eq_iff_forall_mem (hρ 0) (C.tails_internal _ (hρ 1))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl mem_onSet.symm
 
 /-- The augmented order is the product of the iteration up to the cut and the pattern
@@ -83,7 +84,7 @@ theorem augmentedP_def (C : Plan V wide) : Definable2 V (fun X i ↦ X = C.augme
       z = ZFSet.pair p s) := by zfdef [C.pool_def, C.pool_internal, C.tails_def, C.tails_internal]
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.augmentedP (ρ 1)
-  rw [internal_ext (hρ 0) (C.augmentedP_internal _ (hρ 1))]
+  rw [eq_iff_forall_mem (hρ 0) (C.augmentedP_internal _ (hρ 1))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_prod.symm
 
 /-- Comparison at an arbitrary cut. -/

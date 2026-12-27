@@ -105,7 +105,7 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
             ⟨hxS, (ZFSet.pair_mem_prod.mp (hgf.1 hxt)).2⟩,
           apply_eq_of_mem (isFunction_of_isFunc hgf) hxt ▸ hgsub x hxS, hxt⟩⟩⟩
   have hSdef : Definable2 U_a.carrier fun x u ↦ u = apply F (apply g x) :=
-    (by zfdef [CaptureIteration.apply_def (V := U_a.carrier)] : Definable2 U_a.carrier fun x u ↦
+    (by zfdef : Definable2 U_a.carrier fun x u ↦
       ∃ t ∈ U_a.carrier, t = apply g x ∧ u = apply F t).of_iff fun ρ hρ ↦
       ⟨fun ⟨_, _, ht, hu⟩ ↦ hu.trans (congrArg (apply F) ht),
         fun hu ↦ ⟨_, apply_mem hgU (hρ 0), rfl, hu⟩⟩

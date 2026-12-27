@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.CoherentNormality.Reading
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.TreePoset.Nodes
@@ -240,7 +241,7 @@ theorem exists_node (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s₀ 
     · exact (hn h').elim
     · exact h' ▸ fun _ h ↦ h
     · exact hdt.isTransitive _ h'
-  exact ZFSet.ext fun z ↦ ⟨fun hz ↦ h hz, fun hz ↦ TreePoset.subset_of_dom
+  exact ZFSet.ext fun z ↦ ⟨fun hz ↦ h hz, fun hz ↦ subset_of_dom_subset
     (TreePoset.tree_isFunction hT hmS) (fun _ h ↦ h) h hds hz⟩
 
 /-- The set of nodes belongs to the ground model. -/

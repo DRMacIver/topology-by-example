@@ -84,7 +84,7 @@ theorem choices : Stored w.world.carrier fun n x p ↦ x ∈ w.P.P ∧ p ∈ w.v
       (∀ r ∈ C, ZFSet.pair r p ∈ L → w.P.Compat r x) ∧ x ∈ apply B k
   have hd : Definable3 w.world.carrier test := by
     unfold test Read triple CaptureMarks.Predense
-    zfdef [def_compat w.P, apply_def (V := w.world.carrier), apply_internal]
+    zfdef [def_compat w.P]
   refine store_triples w.P.P_mem w.P.P_mem (fun n x p h ↦
     ⟨h.1, (w.near_cut n).sub ((w.regular n x).sub h.2)⟩) hd fun n x hx p _ ↦ ?_
   unfold test value

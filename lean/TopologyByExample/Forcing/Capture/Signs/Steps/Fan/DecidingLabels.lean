@@ -53,7 +53,7 @@ theorem decided_def : Definable2 M.carrier (Decided F T A) := by
   have ht := p.alphabet
   have ha := r.mem
   unfold Decided Value System.Pure System.Often At
-  zfdef [F.definable_stem, definable_le F.poset, def_app, app_mem]
+  zfdef [F.definable_stem, definable_le F.poset]
 
 /-- Borel pure truth for configuration tests. -/
 theorem check_value (he : Named F.poset S (tests M.carrier X S) E)

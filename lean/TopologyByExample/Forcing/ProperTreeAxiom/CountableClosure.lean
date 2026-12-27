@@ -144,7 +144,7 @@ theorem exists_countable_closure (hW : W ∈ V) (hWT : IsBinarySouslinTreeIn V W
   have hiK := (mem_ctbl hAB).mp (hin hAB)
   obtain ⟨t, ht, htt, htN⟩ := exists_node hW hWT hiK.1 hiK.2.2
     (H := fun i x ↦ ∃ s ∈ apply g₁ i, s ⊆ x)
-    (.bex' (defTerm_apply hg₁ (.var 0)) (.subset' (.var 0) (.var 2)))
+    (.bex' (.apply (.const hg₁) (.var 0)) (.subset' (.var 0) (.var 2)))
     (fun i _ y _ w _ hyw ⟨s, hs, hsy⟩ ↦ ⟨s, hs, fun _ h ↦ hyw (hsy h)⟩) ht₀
     fun i hi ↦ (hgs₁ i (hiK.2.1 hi)).2
   refine ⟨K ∩ A, hin hA, K ∩ B, hin hB, ZFSet.mem_inter.mpr ⟨haK, ha₀⟩,

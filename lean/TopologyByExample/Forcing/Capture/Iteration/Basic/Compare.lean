@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Pool
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Conditional comparisons in a coherent iteration
@@ -29,15 +30,6 @@ open TransitiveModel
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {i j p q f g e e' : ZFSet.{u}}
 
-/-- Restricting twice to nested domains gives the smaller restriction. -/
-theorem restrict_twice (h : j ⊆ i) : restrict (restrict p i) j = restrict p j := by
-  ext z
-  simp only [mem_restrict]
-  constructor
-  · exact fun ⟨⟨hz, _⟩, h'⟩ ↦ ⟨hz, h'⟩
-  · rintro ⟨hz, a, ha, b, rfl⟩
-    exact ⟨⟨hz, a, h ha, b, rfl⟩, a, ha, b, rfl⟩
-
 /-- A comparison of entries at coordinate `j` is required under prefix `p`. -/
 def Test (f j p e e' : ZFSet.{u}) : Prop :=
   ZFSet.pair p (ZFSet.pair e e') ∈ apply f j
@@ -50,7 +42,7 @@ def Extends (f p q : ZFSet.{u}) : Prop :=
 theorem extends_def : Definable3 V Extends := by
   change Definable3 V (fun f p q ↦ dom q ⊆ dom p ∧ ∀ j ∈ dom q,
     ZFSet.pair (restrict p j) (ZFSet.pair (apply p j) (apply q j)) ∈ apply f j)
-  zfdef [apply_def (V := V), apply_internal (V := V)]
+  zfdef
 
 /-- A comparison is unchanged by replacing the book by another agreeing on the coordinate. -/
 theorem test_congr (h : apply f j = apply g j) : Test f j p e e' ↔ Test g j p e e' := by
@@ -69,7 +61,7 @@ theorem Extends.cut (hpq : Extends f p q) (hp : IsFunction p) (hq : IsFunction q
   intro j hj
   obtain ⟨hjq, hji⟩ := ZFSet.mem_inter.mp hj
   rw [apply_restrict hp (hpq.1 hjq) hji, apply_restrict hq hjq hji,
-    restrict_twice (hi.isTransitive j hji)]
+    restrict_restrict_of_subset (hi.isTransitive j hji)]
   exact hpq.2 j hjq
 
 namespace Plan
@@ -99,7 +91,7 @@ theorem rel_def (C : Plan V wide) : Definable3 V (fun R f i ↦ R = C.rel f i) :
     zfdef [C.pool_def, C.pool_internal, extends_def (V := V)]
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.rel (ρ 1) (ρ 2)
-  rw [internal_ext (hρ 0) (C.rel_mem (hρ 1) (hρ 2))]
+  rw [eq_iff_forall_mem (hρ 0) (C.rel_mem (hρ 1) (hρ 2))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl (by rw [rel, ZFSet.mem_pairSep])
 
 /-- The order relation is internal, in the form needed for definable terms. -/

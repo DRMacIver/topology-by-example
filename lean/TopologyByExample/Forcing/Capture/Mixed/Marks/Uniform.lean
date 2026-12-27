@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Bound
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Interpret
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Spread
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Uniform bounds for making a new mark
@@ -49,8 +50,8 @@ theorem eventual_absence {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hc : HasCCC M.c
     obtain ⟨α, hα, ha⟩ := h _ hg
     refine ⟨_, hα, fun β hβ hle hh ↦ ?_⟩
     obtain ⟨p, hp, h⟩ := hh
-    exact ha _ hβ hle _ hp (pair_mem_sep.mp h).2.2
-  exact ⟨_, hα, fun β hβ hle p hp h ↦ ha β hβ hle p hp (pair_mem_sep.mpr ⟨hp, hβ, h⟩)⟩
+    exact ha _ hβ hle _ hp (pair_mem_pairSep.mp h).2.2
+  exact ⟨_, hα, fun β hβ hle p hp h ↦ ha β hβ hle p hp (pair_mem_pairSep.mpr ⟨hp, hβ, h⟩)⟩
 
 /-- One conditional promise with room gives the stronger finite
 avoidance property at every sufficiently large level. -/
@@ -92,8 +93,8 @@ theorem Condition.loose (h : Condition P A a F) (hs : Sound P A)
     zfdef [def_loose P]
   obtain ⟨γ, hγ, hr⟩ := CaptureVertices.bound_requests h.family h.countable hd fun _ hz ↦
     (hh _ hz).loose hs (h.promise hz) ha hδ hb
-  obtain ⟨η, hη, hγη, hδη⟩ := exists_max hγ hδ
-  obtain ⟨α, hα, hηα, hβα⟩ := exists_max hη hβ
+  obtain ⟨η, hη, hγη, hδη⟩ := exists_aleph1In_upper hγ hδ
+  obtain ⟨α, hα, hηα, hβα⟩ := exists_aleph1In_upper hη hβ
   refine ⟨_, hα, hβα, hb.raise (fun _ h ↦ hηα (hδη h)), fun Z hz ↦ ?_⟩
   obtain ⟨ξ, hξ, h⟩ := hr _ hz
   exact h _ hα (fun _ h ↦ hηα (hγη ((isOrdinal_aleph1In.mem hγ).isTransitive _ hξ h)))

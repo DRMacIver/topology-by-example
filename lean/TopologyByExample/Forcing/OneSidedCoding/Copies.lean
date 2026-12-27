@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
@@ -42,7 +43,7 @@ theorem _root_.TopologyByExample.Forcing.NamedOrder.IsCopy.rowPreservingFor {e :
   by_cases hc : IsCountableIn V R.P
   · exact rowPreserving_of_countable hc e
   have hinj := CoherentTree.hasInjectionIn_omega_of_not_finite R.P_mem fun hf ↦
-    hc (CccPrecaliber.isCountableIn_of_finite R.P_mem hf)
+    hc (isCountableIn_of_finite R.P_mem hf)
   have key (hme : MeetsSet e ZFSet.omega) :
       ProperPreservation.RowPreservingOn V R e ∅ := by
     refine rowPreservingOn_of_param hinj (pair_mem C.mem (pair_mem Q.P_mem (pair_mem Q.le_mem

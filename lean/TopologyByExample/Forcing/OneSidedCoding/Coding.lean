@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Coding
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # One-sided coding of a subset of an almost disjoint family
@@ -35,7 +36,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower tree has_tree tree_mem Has.mono Free.mono
-  subset_of_has definable_has definable_free one_ne_empty)
+  subset_of_has definable_has definable_free)
 
 /-- The predicate holds for infinitely many natural numbers. -/
 def Fr (P : ZFSet.{u} → Prop) : Prop :=

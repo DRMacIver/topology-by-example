@@ -391,8 +391,8 @@ theorem exists_interprets {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPo
           hv.mem_left, rfl, hv, fun hj ↦ ?_, fun e he m hm ↦ ?_⟩⟩
         · have := zfNat_mem_iff.mpr hpos
           exact (hj _ this this).elim
-        · obtain ⟨e', he', rfl⟩ := mem_zfNat.mp he
-          obtain ⟨m', hm', rfl⟩ := mem_zfNat.mp hm
+        · obtain ⟨e', he', rfl⟩ := mem_zfNat_nat_iff.mp he
+          obtain ⟨m', hm', rfl⟩ := mem_zfNat_nat_iff.mp hm
           obtain ⟨h5, h6⟩ := ZFSet.pair_mem_prod.mp (hgf.1 (hval e' m'))
           exact ⟨_, h6, _, h5, rfl, hval e' m', _, h4 e' he' m' hm', _, hval e' m', rfl, rfl⟩
     obtain ⟨-, hvQ⟩ := ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp hv).1
@@ -598,7 +598,7 @@ theorem exists_good_join {β₀ Bd O' : ZFSet.{u}} {h₀ : β₀ ∈ insert κ �
   have hF : F := ⟨hpK, u, hu, hf⟩
   obtain ⟨v, hv, hvw, hd⟩ := exists_active hK hH hw
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
-  obtain ⟨e, hec, rfl⟩ := mem_zfNat.mp (hZ.row _ _ hz)
+  obtain ⟨e, hec, rfl⟩ := mem_zfNat_nat_iff.mp (hZ.row _ _ hz)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   exact hkeep e ((hcF hF).symm ▸ hec) m ((hn e hec m).mp hz) _ (hv.2.2 hd) a
     ((mem_quot hK hY hD).mpr ⟨v, hd, hv.2.1, rfl, hD.down hvw ha⟩)

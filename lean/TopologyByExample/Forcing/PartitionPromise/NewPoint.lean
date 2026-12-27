@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ProperIteration.Stages
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
@@ -66,7 +67,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
     have hU := hthin hW
     have hUS := (le_iff.mp hWS).2.2.1
     have hUT := (le_iff.mp hWT).2.2.1
-    obtain ⟨n, hn, -⟩ := node_isFunc htB
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     have hu₀ := hU.1.2.2.1
     obtain ⟨v, hv, -, hnv⟩ := exists_long hU.1 hu₀ (n+1)
     have hvB := hU.1.2.1 hv
@@ -76,7 +77,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
     have h₁ := subset_of_comparable hsB hvB (hS v (hUS hv)).symm
       fun _ h ↦ hdt (hd h)
     have h₂ := subset_of_comparable htB hvB (hT v (hUT hv)).symm hdt
-    obtain ⟨_, -, hf⟩ := node_isFunc hvB
+    obtain ⟨_, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hvB
     exact node_subset (isFunction_of_isFunc hf) hsB h₁ h₂ hd
   have hex (n : ℕ) : ∃ t, Good t ∧ dom t = zfNat n := by
     have hn : zfNat.{u} n ∈ M.carrier := trans omega_mem (zfNat_mem_omega n)
@@ -89,7 +90,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
         exact ⟨v, hv, v, h.1, hnv, h.2⟩)
     have hTt := hthin hT
     have htB := hTt.1.2.1 ht
-    obtain ⟨m, hm, hf⟩ := node_isFunc htB
+    obtain ⟨m, hm, hf⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     obtain ⟨s, hs, hst', hds⟩ : ∃ s ∈ T, s ⊆ t ∧ dom s = zfNat n := by
       have hsub : restrict t (zfNat n) ⊆ t := fun p hp ↦ (mem_restrict.mp hp).1
       have hdv : dom (restrict t (zfNat n)) = zfNat n := dom_restrict_of_subset hd
@@ -123,7 +124,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
     · rintro ⟨-, T, -, F, -, hTG, t, ht, hz, h⟩
       exact ⟨t, ⟨T, F, hgs.mp hTG, ht, h⟩, hz⟩
     · rintro ⟨t, h, hz⟩
-      obtain ⟨n, -, hf⟩ := node_isFunc (hgood h)
+      obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hgood h)
       obtain ⟨T, F, hT, ht, h⟩ := h
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha, hb⟩,
@@ -133,7 +134,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
     (fun j ↦ hcomp (ht j) (ht (j+1)) (by
       rw [hdt, hdt]; exact fun _ h ↦ ZFSet.mem_insert_of_mem _ h))
     (fun j ↦ (hdt j).symm ▸ fun _ h ↦ h) (fun p ↦ hyi.trans ⟨fun ⟨s, hs, hp⟩ ↦ by
-      obtain ⟨n, hn, -⟩ := node_isFunc (hgood hs)
+      obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hgood hs)
       exact ⟨n, hcomp hs (ht n) (by rw [hn, hdt]) hp⟩,
       fun ⟨j, hp⟩ ↦ ⟨t j, ht j, hp⟩⟩)
   refine ⟨y, hy, hpt, fun T₀ F₀ h₀ a ha hb ↦ ?_⟩

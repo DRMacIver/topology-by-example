@@ -94,7 +94,7 @@ theorem run_code (hm : m ∈ V) (e : Family V X m) :
     ∃ f ∈ V, ZFSet.IsFunc (tuples V X m) S f ∧ ∀ t ∈ tuples V X m, apply f t = run e t := by
   obtain ⟨n, hn, p, hp, f, hf, -, -, he⟩ := h.factor hm e
   have hpv := trans (charts_mem h.mem_X h.mem_S _ (trans omega_mem hn)) hp
-  have hd : Definable2 V fun t y ↦ y = apply p (apply f t) := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun t y ↦ y = apply p (apply f t) := by zfdef
   obtain ⟨q, hq, hqf, hh⟩ := exists_selector_of_definable (tuples_mem _ h.mem_X _ hm) h.mem_S hd
     fun _ ht ↦ ⟨_, h.run_mem e ht, (he _ ht).symm⟩
   exact ⟨_, hq, hqf, fun _ ht ↦ (hh _ ht).trans (he _ ht)⟩

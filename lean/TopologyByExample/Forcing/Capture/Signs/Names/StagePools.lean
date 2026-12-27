@@ -56,7 +56,7 @@ include hs hw he
 theorem relation : Definable2 V fun i z ↦ z ∈ FreshPool S w e i := by
   simp only [mem_freshPool]
   unfold tag
-  zfdef [def_app, app_mem, def_hasTag]
+  zfdef [def_hasTag]
 
 /-- The pool at an individual cut in the model. -/
 theorem mem (hi : i ∈ V) : FreshPool S w e i ∈ V := by

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.Coideal
 public import TopologyByExample.Forcing.PPoint.Chain
 

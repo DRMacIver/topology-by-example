@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.CreatureTower.Assembly
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilterLaver.CoidealTree
@@ -33,7 +34,6 @@ namespace TopologyByExample.Forcing.CreatureTower
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open ProperPreservation
 open CreatureQSet hiding Avoiding tower
-open CoidealTree (pair_parts)
 
 /-- The set of the tower given by the first term of the pair `c`. -/
 def levels (c g : ZFSet.{u}) : ZFSet.{u} :=
@@ -112,7 +112,7 @@ theorem levels_mem (hc : c ∈ N) (hg : g ∈ N) : levels c g ∈ N := by
   by_cases h : ∃ δ t, c = ZFSet.pair δ t
   · obtain ⟨δ, t, rfl⟩ := h
     rw [levels_pair]
-    have h1 := (pair_parts hc).1
+    have h1 := (of_pair_mem hc).1
     have h2 := omega_mem (M := N)
     have hd := definable_coordSet hg
     obtain ⟨T, hT⟩ : ∃ T ∈ N, ∀ n, n ∈ T ↔ n ∈ ZFSet.omega ∧ Value g δ n := by
@@ -145,7 +145,7 @@ theorem indices_mem {I : ZFSet.{u}} (hI : I ∈ N) (hc : c ∈ N) (hg : g ∈ N)
   by_cases h : ∃ δ t, c = ZFSet.pair δ t
   · obtain ⟨δ, t, rfl⟩ := h
     rw [indices_pair]
-    exact target_mem hI (pair_parts hc).2 hg
+    exact target_mem hI (of_pair_mem hc).2 hg
   · have : indices I c g = ∅ := (ZFSet.eq_empty _).mpr fun n hn ↦ by
       obtain ⟨-, δ, t, h', -⟩ := ZFSet.mem_sep.mp hn
       exact h ⟨δ, t, h'⟩
@@ -165,7 +165,7 @@ private theorem levelsOn_iff {T : ZFSet.{u}} (hc : c ∈ N) (hg : g ∈ N)
     · rintro ⟨δ, -, t, -, h⟩
       exact ⟨δ, t, h⟩
     · rintro ⟨δ, t, rfl, h⟩
-      exact ⟨δ, (pair_parts hc).1, t, (pair_parts hc).2, rfl, h⟩
+      exact ⟨δ, (of_pair_mem hc).1, t, (of_pair_mem hc).2, rfl, h⟩
   simp only [key]
   constructor
   · rintro ⟨h, h'⟩
@@ -182,7 +182,7 @@ private theorem indexOn_iff {I l : ZFSet.{u}} (hl : l ∈ I) (hI : I ∈ N) (hc 
   · rintro ⟨δ, -, t, -, h, z, -, rfl, q, -, rfl, h'⟩
     exact ⟨δ, t, h, h'⟩
   · rintro ⟨δ, t, rfl, h'⟩
-    exact ⟨δ, (pair_parts hc).1, t, (pair_parts hc).2, rfl, ∅, empty_mem N, rfl, _,
+    exact ⟨δ, (of_pair_mem hc).1, t, (of_pair_mem hc).2, rfl, ∅, empty_mem N, rfl, _,
       pair_mem (trans hI hl) (empty_mem N), rfl, h'⟩
 
 end Meaning

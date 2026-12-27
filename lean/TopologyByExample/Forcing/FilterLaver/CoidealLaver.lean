@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealLaver
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -95,7 +97,7 @@ private theorem definable_good (P : ForcingPoset V) (hD : D ∈ V) (hR : R₀ �
         Settles P D i x (ZFSet.pair (snoc (ρ 0) k) (ρ 2)) :=
     .ball' (.const omega_mem) (.ball' (.const omega_mem) (.imp (by zfdef) (.bex' (.const hZ)
       (.ball' (h0 (.var 5) (.var 3)) (.ball' (.const omega_mem) (.imp (by zfdef)
-        (.imp (by zfdef) (hs.app (.var 4) (.var 2) (.pair (dt_snoc (.var 5) (.var 1))
+        (.imp (by zfdef) (hs.app (.var 4) (.var 2) (.pair (DefTerm.snoc (.var 5) (.var 1))
           (.var 7))))))))))
   exact h1.and (h2.and (h3.and h4))
 
@@ -251,7 +253,7 @@ private theorem exists_good (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
     (fun k hk ↦ (hfb 0).2 t ht (fun _ h ↦ h) (hB0 (beyond_subset hk)))
     (Q := fun k G ↦ ∃ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ ∧ ∀ W ∈ bodies V C,
       ZFSet.pair (insert l l) W ∈ f → Thin (snoc t k) G W)
-    (by zfdef [definable_thin (N := V), dt_snoc (N := V) (.const htV) (.var 2)]) fun k hk ↦ by
+    (by zfdef [definable_thin (N := V), DefTerm.snoc (V := V) (.const htV) (.var 2)]) fun k hk ↦ by
       obtain ⟨l, -, hl⟩ := hex hk
       refine ⟨_, (hfb (l + 1)).1, (hfb (l + 1)).2.mono (subset_snoc _ _), _, zfNat_mem_omega l, hl,
         fun W _ hW ↦ ?_⟩
@@ -355,11 +357,11 @@ private theorem exists_tree (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
     have hg1 : DefinablePred V fun ρ ↦ Good P D R₀ Z (ρ 6) (ρ 5) (ρ 4) (ρ 3) :=
       app4 hgd (.var 6) (.var 5) (.var 4) (.var 3)
     have hg2 : DefinablePred V fun ρ ↦ Good P D R₀ Z (snoc (ρ 6) (ρ 8)) (ρ 2) (ρ 1) (ρ 0) :=
-      app4 hgd (dt_snoc (.var 6) (.var 8)) (.var 2) (.var 1) (.var 0)
+      app4 hgd (DefTerm.snoc (.var 6) (.var 8)) (.var 2) (.var 1) (.var 0)
     have h1 : DefinablePred V fun ρ ↦ Thin (snoc (ρ 6) (ρ 8)) (ρ 1) (ρ 4) :=
-      hth.app (dt_snoc (.var 6) (.var 8)) (.var 1) (.var 4)
+      hth.app (DefTerm.snoc (.var 6) (.var 8)) (.var 1) (.var 4)
     have h2 : DefinablePred V fun ρ ↦ Reach s X (snoc (ρ 6) (ρ 8)) :=
-      hre.app (.const hsV) (.const hXV) (dt_snoc (.var 6) (.var 8))
+      hre.app (.const hsV) (.const hXV) (DefTerm.snoc (.var 6) (.var 8))
     have h3 : DefinablePred V fun ρ ↦ ρ 8 ∈ sec (ρ 4) (ρ 6) :=
       .mem' (.var 8) (dt_sec (.var 4) (.var 6))
     refine DefinablePred.bex' (.const omega_mem) ?_
@@ -581,7 +583,7 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
   have hTd : Definable2 V T := by
     have hs1 : DefinablePred V (fun ρ : ℕ → ZFSet.{u} ↦
         Settles P D (ρ 7) (ρ 8) (ZFSet.pair (snoc (ρ 6) (ρ 1)) (ρ 4))) :=
-      hset.app (.var 7) (.var 8) (.pair (dt_snoc (.var 6) (.var 1)) (.var 4))
+      hset.app (.var 7) (.var 8) (.pair (DefTerm.snoc (.var 6) (.var 1)) (.var 4))
     unfold T
     zfdef [hre, hs1, dt_sec (N := V) (.var 2) (.var 4)]
   let S := ZFSet.pairSep (fun i x ↦ (i ∈ zfNat M ∧ ZFSet.pair (ZFSet.pair s A)
@@ -648,9 +650,9 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
         (((hsv.of_le hsu.1 huv).mono (hT.diag_thin u hu hsu.1)).of_le (subset_snoc _ _) hkv)
         ((hXG.mono htv.1).trans ((hT.diag_thin u hu hsu.1).mono huv))
     obtain ⟨w, hw, hwD⟩ := hxk _ hle
-    obtain ⟨-, hKV⟩ := pair_parts (trans hΦ (hT.val u hu))
-    obtain ⟨-, hKV⟩ := pair_parts hKV
-    obtain ⟨hKV, hμV⟩ := pair_parts hKV
+    obtain ⟨-, hKV⟩ := of_pair_mem (trans hΦ (hT.val u hu))
+    obtain ⟨-, hKV⟩ := of_pair_mem hKV
+    obtain ⟨hKV, hμV⟩ := of_pair_mem hKV
     exact ⟨w, hw.trans (hX.le hC ht hX hv htv .refl), x, hwD, hSi.mpr ⟨hi, hx, .inr
       ⟨fun h ↦ hiM (zfNat_mem_iff.mp h), u, hu, hsu, _, zfNat_mem_omega _, _, hKV, _, hμV,
         hT.val u hu, _, zfNat_mem_omega _, hρ.val i, zfNat_mem_iff.mpr hua, k, hk, _,

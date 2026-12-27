@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.HitSystems.Common
 public import TopologyByExample.Forcing.HitSystems.PointHits
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
+import TopologyByExample.Forcing.Definability.Operations
 import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
@@ -56,9 +57,6 @@ section Copies
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {B S R O e : ZFSet.{u}}
 
-private theorem definable_snoc : Definable3 N fun u k v ↦ v = snoc u k :=
-  ((PureDelta0.isSnoc 0 1 2).toDefinable3 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
-
 /-- If no step from a bad stem to a good stem is allowed, then all stems which are reached are
 bad. -/
 private theorem bad_of_steps {Good : ZFSet.{u} → Prop} {W : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -91,12 +89,11 @@ theorem _root_.TopologyByExample.Forcing.Avoid.IsCopy.isStemCopy (hB : B ∈ N) 
   exclude Good hG hex s hs hno := by
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
     have hF : FS.{u} ∈ N := FS_mem
-    have hsn := definable_snoc (N := N)
     let P (u k : ZFSet.{u}) : Prop := ¬ Good u ∧ ∃ v ∈ FS.{u}, v = snoc u k ∧ Good v
-    have hP : Definable2 N P := by unfold P; zfdef [hG, hsn]
+    have hP : Definable2 N P := by unfold P; zfdef [hG, definable_snoc]
     let φ := ZFSet.pairSep P FS ZFSet.omega
     have hm {u k : ZFSet.{u}} : ZFSet.pair u k ∈ φ ↔ u ∈ FS.{u} ∧ k ∈ ZFSet.omega.{u} ∧ P u k :=
-      TreePoset.pair_mem_sep
+      pair_mem_pairSep
     have hφ : φ ∈ Avoid.small N B S := by
       refine Avoid.mem_small.mpr ⟨pairSep_mem hP hF hw, fun z hz ↦ ?_,
         fun u hu D hD hDw hDo hDφ ↦ ?_⟩
@@ -134,17 +131,16 @@ theorem _root_.TopologyByExample.Forcing.Hechler.IsCopy.isStemCopy (he : e ∈ N
   exclude Good hG hex s hs hno := by
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
     have hF : FS.{u} ∈ N := FS_mem
-    have hsn := definable_snoc (N := N)
     let P (u m : ZFSet.{u}) : Prop := ¬ Good u → ∀ k ∈ ZFSet.omega.{u}, ∀ v ∈ FS.{u},
       v = snoc u k → Good v → k ∈ m
     obtain ⟨φ, hφ, hφf, hφP⟩ := exists_selector_of_definable hF hw (P := P)
-      (by unfold P; zfdef [hG, hsn]) fun u hu ↦ by
+      (by unfold P; zfdef [hG, definable_snoc]) fun u hu ↦ by
         by_cases hg : Good u
         · exact ⟨_, ZFSet.omega_zero, fun h ↦ (h hg).elim⟩
         by_contra! hN
         have huN := trans hF hu
         let D := ZFSet.sep (fun k ↦ ∃ v ∈ FS.{u}, v = snoc u k ∧ Good v) ZFSet.omega
-        have hD : D ∈ N := sep_mem_of_definable (by zfdef [hG, hsn]) hw
+        have hD : D ∈ N := sep_mem_of_definable (by zfdef [hG, definable_snoc]) hw
         obtain ⟨D', -, hD'D, hD'o, ψ, hψ, hno'⟩ := hex u hu hg D hD ZFSet.sep_subset
           (fun i hi ↦ by
             have h' := hN _ (ZFSet.omega_succ hi)
@@ -200,7 +196,6 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
   have hcV := trans codes_mem hc
   have hsl := definable_lim hC.F_mem hR hO hC.e_mem hT hD
   have hcov := definable_cov hT
-  have hsn := definable_snoc (N := V)
   have hnb : Definable3 V (Nb T) := definable_nb hT
   let Good (u : ZFSet.{u}) : Prop := ∃ x ∈ aleph1In V, ¬ Cov V T c x ∧ Lim V F R O e T D u x
   have hG : Definable1 V Good := by unfold Good; zfdef [hcov, hsl]
@@ -209,7 +204,7 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
     have huV := trans hF hu
     obtain ⟨x, hx, hcx, hlim⟩ := h.exists_cluster hcp hT hc
       (R := fun k x ↦ k ∈ K ∧ ∃ v ∈ FS.{u}, v = snoc u k ∧ Lim V F R O e T D v x)
-      (by zfdef [hsn, hsl]) fun i hi ↦ by
+      (by zfdef [definable_snoc, hsl]) fun i hi ↦ by
         obtain ⟨k, hk, hik, hkK⟩ := hKo i hi
         obtain ⟨x, hx, hcx, hl⟩ := hKg k hkK
         exact ⟨k, hk, hik, x, hx, hcx, hkK, _, snoc_mem_finSeqs hu hk, rfl, hl⟩
@@ -221,7 +216,8 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
     have hnV := trans hw hn
     refine ⟨ZFSet.sep (fun k ↦ ∃ b ∈ aleph1In V, (∃ v ∈ FS.{u}, v = snoc u k ∧
       Lim V F R O e T D v b) ∧ ∃ m ∈ ZFSet.omega.{u}, ∀ y ∈ aleph1In V, Nb T b m y → Nb T x n y) K,
-        sep_mem_of_definable (by zfdef [hsn, hsl, hnb]) hK, ZFSet.sep_subset, fun i hi ↦ ?_,
+        sep_mem_of_definable (by zfdef [definable_snoc, hsl, hnb]) hK, ZFSet.sep_subset,
+          fun i hi ↦ ?_,
           φ, hφ, fun k hk hle ↦ ?_⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨k, hk, hik, b, hb, ⟨hkK, hl⟩, m, hm⟩ := hlim n i hi

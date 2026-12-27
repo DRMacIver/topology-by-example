@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -197,7 +198,7 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
           (hd.place_inj ha.1 hb.1 hwm hwm hab).1
       rintro _ ⟨η, ⟨-, h⟩, rfl⟩
       exact h
-    obtain ⟨α, hα, hαb⟩ := exists_finite_bound hfin fun x hx ↦ hx.1
+    obtain ⟨α, hα, hαb⟩ := exists_aleph1In_above_finite hfin fun x hx ↦ hx.1
     obtain ⟨δ, hδ, hαδ⟩ := hSs.2 _ (isClubIn_above hα).1 (isClubIn_above hα).2
     have hαδ := (ZFSet.mem_sep.mp hαδ).2
     have hδ1 := hSs.1 hδ

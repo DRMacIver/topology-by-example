@@ -50,7 +50,7 @@ theorem possible_disjoint (hc : HasCCC M.carrier P) (hx : X ∈ M.carrier)
     genericSet_mem_genericExtension P hg.toIsFilter
   have hd : Definable2 (M.extend P hg).carrier fun α t ↦ Happens (apply f α) G t := by
     have hd : Definable2 (M.extend P hg).carrier
-        fun α t ↦ ∃ p ∈ genericSet P G, At (apply f α) p t := by zfdef [def_at, def_app, app_mem]
+        fun α t ↦ ∃ p ∈ genericSet P G, At (apply f α) p t := by zfdef [def_at]
     exact hd.of_iff fun _ _ ↦ by simp only [Happens, mem_genericSet hg.subset]
   refine of_disjoint (hs hx) hm (ht _ hg) hd ?_ ?_
   · rw [ccc_aleph1In_eq M P hc hg]

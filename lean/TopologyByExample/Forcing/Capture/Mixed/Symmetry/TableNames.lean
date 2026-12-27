@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.BookName
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.DefinedNames
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.GoodBook
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Names for the generic objects of the preparation
@@ -148,7 +149,7 @@ theorem exists_tok_name : ∃ τ : (symPrep M.carrier κ hκ).Name,
   · subst ht
     exact ⟨_, hv hξ, he, fun γ _ ↦ by rw [mem_tokVal, hq]⟩
   · have ht' : t = tokVal M.carrier (tokFilter hκ G) ξ :=
-      (internal_ext ht (hv hξ)).mpr fun γ hγ ↦ by rw [h γ hγ, mem_tokVal, hq]
+      (eq_iff_forall_mem ht (hv hξ)).mpr fun γ hγ ↦ by rw [h γ hγ, mem_tokVal, hq]
     exact ⟨t, mem_tokSetOf.mpr ⟨ξ, hξ, ht'⟩, he, ht'⟩
 
 end TopologyByExample.Forcing.CaptureSymmetry

@@ -54,7 +54,7 @@ theorem mem_picture : z ∈ picture S f A ↔ z ∈ S ∧ ∃ t ∈ A, apply f t
 
 /-- The image is internal. -/
 theorem picture_mem (hs : S ∈ V) (hf : f ∈ V) (ha : A ∈ V) : picture S f A ∈ V :=
-  sep_mem_of_definable (by zfdef [def_app, app_mem]) hs
+  sep_mem_of_definable (by zfdef) hs
 
 namespace Base
 

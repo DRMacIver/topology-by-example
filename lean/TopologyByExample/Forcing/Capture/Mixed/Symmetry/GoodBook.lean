@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Iteration.PowerExtension
 import TopologyByExample.Forcing.Submodels.HTheta
 
@@ -237,9 +238,9 @@ theorem uniform_goodBookIn :
   rw [GoodBookIn, iterAt_iff (hρ 2) (hρ 1) (hρ 0)]
   constructor
   · rintro ⟨⟨S, ho, I⟩, P, hP, hPe, L, hL, hLe, θ, hθ, hr, h3, hp, hl, hpp, hp1, hf⟩
-    obtain rfl : P = I.poset.P := (internal_ext hP I.poset.P_mem).mpr fun p hp ↦
+    obtain rfl : P = I.poset.P := (eq_iff_forall_mem hP I.poset.P_mem).mpr fun p hp ↦
       (hPe p hp).trans (mem_iter_iff I hp).symm
-    obtain rfl : L = I.poset.le := (internal_ext hL I.poset.le_mem).mpr fun z hz ↦
+    obtain rfl : L = I.poset.le := (eq_iff_forall_mem hL I.poset.le_mem).mpr fun z hz ↦
       (hLe z hz).trans (mem_iter_le_iff I).symm
     have hF : Fits I.poset θ := ⟨⟨hθ, hr, hω hr h3⟩, hp, hl, hpp⟩
     have h0 := empty_mem_heredCardLtIn hθ hr.1 hF.omega

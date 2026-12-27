@@ -72,7 +72,7 @@ theorem exists_cutTable (K : C.Iter f δ) (hS : S ∈ M.carrier) :
     have hd := dep_def (C := C) hf hS
     have ha : ∀ a ∈ M.carrier, ∀ b ∈ M.carrier, apply a b ∈ M.carrier :=
       fun _ ha _ hb ↦ apply_mem ha hb
-    zfdef [hd, apply_def (V := M.carrier), ha]
+    zfdef [hd, ha]
   have hP := powersetIn_mem (prod_mem C.reservoir_mem hS)
   have hI : insert δ δ ∈ M.carrier := insert_mem K.mem K.mem
   have hdom := prod_mem hI (prod_mem hI (prod_mem hP hP))

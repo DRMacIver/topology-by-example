@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable witnesses for sections with a late prefix
@@ -47,12 +49,12 @@ def Sections (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : Prop :=
     ∃ D ∈ V, D ⊆ X ∧ IsCountableIn V D ∧ Hits n A D
 
 /-- Agreement of prefixes is first-order. -/
-theorem def_same : Definable3 V Same := by unfold Same; zfdef [def_app, app_mem]
+theorem def_same : Definable3 V Same := by unfold Same; zfdef
 
 /-- The property of a set of possible witnesses is first-order. -/
 theorem def_hits : Definable3 V Hits := by
   unfold Hits Found
-  zfdef [def_same, def_app, app_mem]
+  zfdef [def_same]
 
 /-- A witness can still be used after enlarging the supply of constants. -/
 theorem Found.mono (h : Found n A D t) (hs : D ⊆ H) : Found n A H t := by
@@ -97,7 +99,7 @@ theorem late_sections (c : Construction V) (hn : n ∈ ZFSet.omega)
   have hk := c.mem_old hβ
   have hv := trans (omega_mem (M := V)) hn
   have hd : Definable2 V fun p x ↦ x ∉ c.old β ∧ InTreeBody x (apply p n) := by
-    zfdef [def_app, app_mem, definable_body]
+    zfdef [definable_body]
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable he c.mem_X hd fun p hp ↦
     c.fresh (apply_mem_codomain (hE _ hp) hi) hk (c.count_old hβ) (c.old_sub hβ)
   let H := c.old β ∪ ran f
@@ -108,7 +110,7 @@ theorem late_sections (c : Construction V) (hn : n ∈ ZFSet.omega)
     obtain ⟨p, hp⟩ := mem_ran.mp hx
     exact (ZFSet.pair_mem_prod.mp (hff.1 hp)).2
   refine ⟨H, union_mem hk (ran_mem hf), hs, isCountableIn_union hk (ran_mem hf)
-    (c.count_old hβ) (countable_range he hc hf hff), fun t ht hdt hav ↦ ?_⟩
+    (c.count_old hβ) (isCountableIn_ran he hc hf hff), fun t ht hdt hav ↦ ?_⟩
   by_cases h' : apply t n ∈ H ∨ ∃ i ∈ n, apply t n = apply t i
   · exact ⟨t, ht, fun _ _ ↦ rfl, h'⟩
   have ht' := borel_sub c.mem_X (trans omega_mem hm) ha ht
@@ -116,7 +118,8 @@ theorem late_sections (c : Construction V) (hn : n ∈ ZFSet.omega)
     ⟨ht', distinct_more hdt (fun _ hh e ↦ h' (.inr ⟨_, hh, e⟩)),
       (avoids_more hav (fun h ↦ h' (.inl h))).mono fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩
   obtain ⟨p, hp, ho⟩ := (hr _ htβ).mp ht
-  have hfx : apply f p ∈ H := ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, graph hff hp⟩))
+  have hfx : apply f p ∈ H :=
+    ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hp⟩))
   obtain ⟨u, hu, hu', hu''⟩ := replace_entry hm (htβ.func hm) hi (hs hfx)
   have heu : Same n t u :=
     fun _ hj ↦ (hu'' _ (old_index _ hj) (fun e ↦ ZFSet.mem_irrefl _ (e ▸ hj))).symm

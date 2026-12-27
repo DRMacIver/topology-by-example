@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.Universe.Properties
 import Mathlib.Order.Filter.AtTopBot.Basic
@@ -38,15 +39,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- The internally finite subsets of a member of a model are its finite subsets. -/
-theorem mem_finSubsetsIn_iff {A a : ZFSet.{u}} (hA : A ∈ N) :
-    a ∈ finSubsetsIn N A ↔ a ⊆ A ∧ Set.Finite {x | x ∈ a} := by
-  rw [mem_finSubsetsIn hA]
-  refine ⟨fun h ↦ ⟨h.2.1, IsFiniteIn.finite h.2.2⟩, fun ⟨h, hf⟩ ↦ ?_⟩
-  obtain ⟨b, hb, -, hba⟩ := exists_isFiniteIn_of_finite hf fun _ hx ↦ trans hA (h hx)
-  obtain rfl : b = a := ZFSet.ext hba
-  exact ⟨hb, h, isFiniteIn_of_finite hb hf⟩
 
 /-- The union of two finite sets is finite. -/
 theorem finite_union {a b : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) (hb : Set.Finite {x | x ∈ b}) :
@@ -132,10 +124,6 @@ theorem sepLe_iff {a E b D : ZFSet.{u}} :
     obtain ⟨ha, hE, -⟩ := mem_sepP.mp hp
     obtain ⟨hb, hD, -⟩ := mem_sepP.mp hq
     exact ⟨_, hp, _, hq, rfl, a, ha, E, hE, b, hb, D, hD, rfl, rfl, h⟩
-
-/-- The empty set is a finite subset. -/
-theorem empty_mem_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ N) : ∅ ∈ finSubsetsIn N A :=
-  (mem_finSubsetsIn_iff hA).mpr ⟨ZFSet.empty_subset _, by simp⟩
 
 theorem one_mem_sepP (hY : Y ∈ N) : ZFSet.pair ∅ ∅ ∈ sepP N Y :=
   mem_sepP.mpr ⟨empty_mem_finSubsetsIn (prod_mem omega_mem rndBinSeqs_mem),

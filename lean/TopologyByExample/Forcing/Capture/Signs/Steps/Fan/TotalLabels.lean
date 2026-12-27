@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.CompareLabels
 public import TopologyByExample.Forcing.Capture.Signs.Names.SequenceArray
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Every fan name receives a label
@@ -35,7 +36,7 @@ open CaptureRank LabelRule
 variable {M : CTM.{u}} {F : System M.carrier} {S X B T : ZFSet.{u}}
   {E A s t y z f x : ZFSet.{u}} (p : Labelling F S X B T)
 
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 /-- A decision of a single letter is a derivation at this stem. -/
 theorem of_value (hE : E ∈ M.carrier) (hs : s ∈ finSeqs ZFSet.omega)

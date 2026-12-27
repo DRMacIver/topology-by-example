@@ -92,7 +92,8 @@ theorem witness_iterate (_I : C.Iter f i) (J : C.Iter f j) (K : C.Iter f k)
     (hT : T ∈ V) (ht : t ∈ T) (hE : E ∈ V) (h : K.Witness i G s E t) :
     J.Witness i G s (C.rho f j k T E) t := by
   obtain ⟨a, ha, hg, hm, hf⟩ := h
-  exact ⟨_, J.mem_iff.mpr ((K.mem_iff.mp ha).cut J.mem), by rw [restrict_twice hij]; exact hg,
+  exact ⟨_, J.mem_iff.mpr
+    ((K.mem_iff.mp ha).cut J.mem), by rw [restrict_restrict_of_subset hij]; exact hg,
     hm.cut hjk, J.supported_rho K hjk hs hT ht hE ha (hm.tail hij) hf⟩
 
 end Iter

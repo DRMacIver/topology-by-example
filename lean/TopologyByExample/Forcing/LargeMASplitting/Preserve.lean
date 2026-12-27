@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -123,13 +124,6 @@ end Tail
 section Order
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {book α β p q r s t : ZFSet.{u}}
-
-omit [TransitiveModel V] in
-theorem isOrdinal_insert_self (hα : ZFSet.IsOrdinal α) : ZFSet.IsOrdinal (insert α α) := by
-  rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
-  refine ⟨fun u hu v hv ↦ ZFSet.mem_insert_iff.mpr (.inr ?_), fun u hu ↦ ?_⟩ <;>
-    rcases ZFSet.mem_insert_iff.mp hu with rfl | hu
-  exacts [hv, hα.isTransitive.mem_trans hv hu, hα, hα.mem hu]
 
 /-- The stages of the iteration, including the last one. -/
 abbrev IsStage (V : Set ZFSet.{u}) [TransitiveModel V] (α : ZFSet.{u}) : Prop :=

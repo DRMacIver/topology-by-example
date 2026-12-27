@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.FarRelationRows.Joint
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.PowerCollapse.Structure
 
@@ -118,8 +119,6 @@ private def Req (P Q S i p q : ZFSet.{u}) : Prop :=
     i = ZFSet.pair (ZFSet.pair s y) (ZFSet.pair (ZFSet.pair b A') (ZFSet.pair A B)) →
       FarReq P A A' B p q ∧ UltraReq P y A A' p q ∧ (y ∈ P → PointReq P s y b A' A B p q)
 
-private theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ M := trans (M := M) omega_mem (zfNat_mem_omega n)
-
 private theorem sets_mem : Sets M ∈ M := powersetIn_mem omega_mem
 
 private theorem seqs_mem : Seqs M ∈ M := powersetIn_mem (prod_mem omega_mem omega_mem)
@@ -167,10 +166,10 @@ private theorem req_def : Definable3 M (Req (Sets M) (Inds M) (Seqs M)) := by
   have hP := sets_mem (M := M)
   have hQ := inds_mem (M := M)
   have hS := seqs_mem (M := M)
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
-  have n2 := nat_mem (M := M) 2
-  have n3 := nat_mem (M := M) 3
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
+  have n2 := zfNat_mem (M := M) 2
+  have n3 := zfNat_mem (M := M) 3
   unfold Req FarReq UltraReq PointReq
   zfdef
 
@@ -214,7 +213,7 @@ private theorem good_def : Definable1 M (Good M) := by
   have hP := sets_mem (M := M)
   have hF := funsIn_mem h1 hP
   have hi := definable_hasInjectionIn (V := M)
-  have n0 := nat_mem (M := M) 0
+  have n0 := zfNat_mem (M := M) 0
   unfold Good
   zfdef [hi]
 
@@ -227,8 +226,8 @@ private theorem exists_facts (h : SeqCompactPointsFullIn M) {p q : ZFSet.{u}}
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := sets_mem (M := M)
   have hPP := prod_mem hP hP
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
   have key {s y b A' A B : ZFSet.{u}} (hs : s ∈ Seqs M) (hy : y ∈ Inds M) (hb : b ∈ Sets M)
       (hA' : A' ∈ Sets M) (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
       FarReq (Sets M) A A' B p q ∧ UltraReq (Sets M) y A A' p q ∧
@@ -541,7 +540,7 @@ private theorem ensured_point (hc : IsSeqCompactFamilyOn {s | s ∈ Seqs M} ZFSe
     have hbM := trans hP hb
     have hBM := trans hP hB
     have hsM := trans seqs_mem hs
-    have n1 := nat_mem (M := M) 1
+    have n1 := zfNat_mem (M := M) 1
     refine (Ensured.neg_set hE (b := ZFSet.sep (fun e ↦ ∃ m ∈ b, k ∈ m ∧ ∃ t ∈ Sets M,
       (∀ l ∈ ZFSet.omega.{u}, l ∈ t ↔ ZFSet.pair m l ∈ s) ∧ e = fam t B) (Facts M))
       ((mem_powersetIn hE).mpr ⟨sep_mem_of_definable (by zfdef) hE, ZFSet.sep_subset⟩) ?_).mono
@@ -574,10 +573,10 @@ theorem SeqCompactPointsFullIn.collapseAleph2 (h : SeqCompactPointsFullIn M.carr
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
     have hP := hN.subset (sets_mem (M := M.carrier))
     have hS := hN.subset (seqs_mem (M := M.carrier))
-    have n0 := nat_mem (M := N) 0
-    have n1 := nat_mem (M := N) 1
-    have n2 := nat_mem (M := N) 2
-    have n3 := nat_mem (M := N) 3
+    have n0 := zfNat_mem (M := N) 0
+    have n1 := zfNat_mem (M := N) 1
+    have n2 := zfNat_mem (M := N) 2
+    have n3 := zfNat_mem (M := N) 3
     unfold Holds Fixes Tends
     zfdef
   obtain ⟨U, hUM, hUm, hUH⟩ : ∃ U ∈ N, (∀ e ∈ Facts M.carrier, e ∈ U ↔

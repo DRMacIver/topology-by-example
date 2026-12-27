@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Deciders
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Operations on Borel predicates
@@ -52,13 +54,13 @@ theorem SigmaClosed.indexed {R : ZFSet.{u} → ZFSet.{u} → Prop}
     rw [ZFSet.mem_sep, ZFSet.mem_sUnion]
     constructor
     · rintro ⟨ht, i, hi, hr⟩
-      exact ⟨_, mem_ran.mpr ⟨_, graph hef hi⟩, (hh _ hi t).mpr ⟨ht, hr⟩⟩
+      exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hef hi⟩, (hh _ hi t).mpr ⟨ht, hr⟩⟩
     rintro ⟨Y, hy, ht⟩
     obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff hef).mp hy
     obtain ⟨ht, hr⟩ := (hh _ hi _).mp ht
     exact ⟨ht, _, hi, hr⟩
   rw [e]
-  refine h.join _ (ran_mem he) ?_ (countable_range hi hc he hef)
+  refine h.join _ (ran_mem he) ?_ (isCountableIn_ran hi hc he hef)
   intro Y hy
   obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff hef).mp hy
   rw [hf _ hi]

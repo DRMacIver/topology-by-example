@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.VariableProjection
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Internal
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Intervals
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Preserved
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Borel one-step projections of labels
@@ -74,10 +75,10 @@ theorem BorelSteps.successor (B : BorelSteps L X S) {J : C.Iter f (insert j j)}
     (P : L.Projection I J ho hij hj) (D : BorelBefore L X S J hj) (hi : i ∈ insert j j) :
     BorelVariables X S P.map := by
   have h := below_last J hi
-  have hj' : j ⊆ δ := fun _ e ↦ hj (sub_succ j e)
+  have hj' : j ⊆ δ := fun _ e ↦ hj (subset_insert_self j e)
   have ho' : o ⊆ j := fun _ e ↦ h (ho e)
   let Q := L.projection I J.prev ho h hj'
-  let R := L.projection J.prev J ho' (sub_succ j) hj
+  let R := L.projection J.prev J ho' (subset_insert_self j) hj
   intro v hv hb x
   have hg : BorelGraph X S (fun t ↦ R.map.label (v t)) := by
     intro y

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition

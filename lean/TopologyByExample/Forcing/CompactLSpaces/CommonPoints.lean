@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Copies
 public import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -95,7 +96,7 @@ private theorem below_mem (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (hv 
   have hP := powersetIn_mem hD.tree.mem
   have hRV := hD.tree.rel_mem
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hfs := finSets_mem (N := V)
   have h0 := empty_mem V
   have hbV := TransitiveModel.trans hW hb
@@ -110,7 +111,7 @@ theorem exists_common (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (k : ℕ
           ∃ o ρ : Fin k → ZFSet.{u}, (∀ j, ZFSet.pair (o j) (ρ j) ∈ F ∧
             Tr (lefts V S b) (o j) H (tup m z)) ∧ ∀ i j, i ≠ j → Free R (ρ i) (ρ j) := by
   have ho := isOrdinal_aleph1In (M := V)
-  have hvV := TransitiveModel.trans (seqs_mem (V := V)) (tup_mem m w)
+  have hvV := TransitiveModel.trans (natSeqs_mem (V := V)) (tup_mem m w)
   induction k with
   | zero =>
     intro F hF hw
@@ -207,7 +208,7 @@ private theorem definable_passes {X : ZFSet.{u}} (hX : X ∈ V) :
   have hO := (hD.approx hb).obj_mem
   have hP := powersetIn_mem hD.tree.mem
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hω := omega_mem (M := V)
   have hPX := powersetIn_mem hX
   have hi := definable_hasInjectionIn (V := V)
@@ -227,7 +228,7 @@ private theorem definable_fitsFst : Definable2 V (FitsFst V S T b) := by
   have hO := (hD.approx hb).obj_mem
   have hP := powersetIn_mem hD.tree.mem
   have hW := aleph1In_mem (M := V)
-  have hs := seqs_mem (V := V)
+  have hs := natSeqs_mem (V := V)
   have hfs := finSets_mem (N := V)
   have hX := powersetIn_mem (prod_mem hO hP)
   unfold FitsFst FitsBox
@@ -251,7 +252,7 @@ private theorem exists_triple_code : ∃ B ∈ V, ∀ θ K, Model V θ K → B �
   have hXV := prod_mem hO hP
   obtain ⟨P, hPd, hPiff⟩ := hD.definable_passes hb hXV
   obtain ⟨B, hB, hwc⟩ := hD.exists_wide_code hXV (fun _ h ↦ h) (prod_mem (powersetIn_mem hXV)
-    (prod_mem aleph1In_mem (prod_mem seqs_mem omega_mem))) hPd
+    (prod_mem aleph1In_mem (prod_mem natSeqs_mem omega_mem))) hPd
   refine ⟨B, hB, fun θ K hK hBK hSK F hFK hFX hfin o ρ hc hρK β hβK hbβ t hR hdK k ↦ ?_⟩
   have hFV := hK.trans hFK
   have hFP := (mem_powersetIn hXV).mpr ⟨hFV, hFX⟩

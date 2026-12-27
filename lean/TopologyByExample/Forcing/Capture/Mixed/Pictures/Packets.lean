@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Ground
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
 

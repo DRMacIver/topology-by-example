@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionLocalization.Poset
 import Mathlib.Data.Set.Finite.Lattice
@@ -46,7 +48,7 @@ theorem exists_fusion (hMV : M ⊆ V) (hA : A ∈ V) (hAf : ∀ S ∈ A, IsFat D
       ZFSet.pair (zfNat n) S' ∈ R) :
     ∃ q, IsFat D V q ∧ Fuses D k q p ∧ ∀ n : ℕ, ∃ S ∈ A, q ⊆ S ∧ ZFSet.pair (zfNat n) S ∈ R := by
   have hL := orders_mem (D := D) hMV
-  have hkV : zfNat.{u} k ∈ V := nat_mem k
+  have hkV : zfNat.{u} k ∈ V := zfNat_mem k
   obtain ⟨f, hf, hff, hf0, hfs⟩ := exists_sequence_of_definable (M := V) (A := A) (a := p)
     (R := fun n x y ↦ ZFSet.pair n y ∈ R ∧
       (n ∈ zfNat k → ZFSet.pair (zfNat k) (ZFSet.pair y x) ∈ orders D hMV) ∧
@@ -72,7 +74,7 @@ theorem exists_fusion (hMV : M ⊆ V) (hA : A ∈ V) (hAf : ∀ S ∈ A, IsFat D
       · exact ((mem_orders hMV).mp (h2 (zfNat_mem_iff.mpr hlt))).2.2
       · exact ((mem_orders hMV).mp (h3 fun _ h ↦ h)).2.2
   have hfA : ZFSet.IsFunc ZFSet.omega (fatPoset D hMV).P f :=
-    isFunc_mono hff fun S hS ↦ (mem_fats hMV).mpr (hAf S hS)
+    isFunc_mono_right hff fun S hS ↦ (mem_fats hMV).mpr (hAf S hS)
   obtain ⟨q, hq, hqa⟩ := exists_fuse_model hMV hf hfA fun n ↦
     (ha n).2.mono (haf n) (le_max_left _ _)
   have h0 : a 0 = p := hf0
@@ -225,7 +227,7 @@ theorem exists_levels (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E) (hp : 
       obtain ⟨hSP, hSp⟩ := ZFSet.mem_sep.mp hS
       have hSf := (mem_fats hMV).mp hSP
       let 𝒟 := ZFSet.sep (fun a ↦ ∃ x ∈ X, ZFSet.pair a (ZFSet.pair (zfNat n) x) ∈ E) (fats D V)
-      have hnV : zfNat.{u} n ∈ V := nat_mem n
+      have hnV : zfNat.{u} n ∈ V := zfNat_mem n
       have h𝒟 : 𝒟 ∈ V := sep_mem_of_definable (by zfdef) hPV
       obtain ⟨S', hS', h1, l, h2⟩ := exists_cones hMV h𝒟 ZFSet.sep_subset (fun d hd r hr ↦ by
           obtain ⟨-, x, hx, h⟩ := ZFSet.mem_sep.mp hd

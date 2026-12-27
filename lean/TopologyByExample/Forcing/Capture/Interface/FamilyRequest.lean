@@ -45,7 +45,7 @@ theorem family_request (h : V ⊆ W) (ho : aleph1In W = aleph1In V)
   have hb' := h hb
   have hy : Y ∈ W := by
     unfold Y
-    exact sep_mem_of_definable (by zfdef [apply_def (V := W), apply_internal (V := W)])
+    exact sep_mem_of_definable (by zfdef)
       (h aleph1In_mem)
   refine ⟨Y, hy, fun _ h ↦ (ZFSet.mem_sep.mp h).1, ?_⟩
   intro N _ hn hY x hx
@@ -63,6 +63,6 @@ theorem family_request (h : V ⊆ W) (ho : aleph1In W = aleph1In V)
     obtain ⟨_, p, hpe, heq⟩ := ZFSet.mem_sep.mp hm
     exact (hbi.apply_inj (hE hpe) hp heq) ▸ hpe
   rw [hxy]
-  exact sep_mem_of_definable (by zfdef [apply_def (V := N), apply_internal (V := N)]) (hn ht)
+  exact sep_mem_of_definable (by zfdef) (hn ht)
 
 end TopologyByExample.Forcing.CaptureWide

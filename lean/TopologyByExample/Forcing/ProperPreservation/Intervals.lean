@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.ProperPreservation.ClosedFamily
 import TopologyByExample.Forcing.HechlerIteration.Step
 
@@ -210,7 +211,7 @@ private theorem splitting_of_constant
     ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp ha).1).2
   refine ⟨𝒮, hVW h𝒮, fun a ha ↦ ⟨hsub ha, (ZFSet.mem_sep.mp ha).2.1⟩, ?_, fun A hA hAi ↦ ?_⟩
   · obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans h𝒮 hX aleph1In_mem
-      (hasInjectionIn_of_determined h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
+      (hasInjectionIn_of_selector h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
         fun a ha a' ha' x _ h h' ↦ ZFSet.ext fun j ↦ ⟨fun hj ↦
           (h' j (hsub ha hj)).mpr ((h j (hsub ha hj)).mp hj), fun hj ↦
           (h j (hsub ha' hj)).mpr ((h' j (hsub ha' hj)).mp hj)⟩) hXc
@@ -257,7 +258,7 @@ private theorem bounding_of_constant
   refine ⟨𝒢, hVW h𝒢, ?_, fun g hg ↦ mem_omegaFunsIn.mpr ⟨hVW (hfun hg).1, (hfun hg).2⟩,
     fun f hf ↦ ?_⟩
   · obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans h𝒢 hX aleph1In_mem
-      (hasInjectionIn_of_determined h𝒢 hX hR (fun g hg ↦ (ZFSet.mem_sep.mp hg).2)
+      (hasInjectionIn_of_selector h𝒢 hX hR (fun g hg ↦ (ZFSet.mem_sep.mp hg).2)
         fun g hg g' hg' x _ h h' ↦ by
           have key {g g' : ZFSet.{u}} (hg : g ∈ 𝒢) (h : R g x) (h' : R g' x) : g ⊆ g' :=
             fun z hz ↦ by

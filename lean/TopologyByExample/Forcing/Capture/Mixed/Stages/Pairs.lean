@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Boolean.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A uniform description of the actual pairs and their comparison
@@ -40,7 +41,7 @@ def Lists (V : Set ZFSet.{u}) (X : ZFSet.{u}) (S : ZFSet.{u} → Prop) : Prop :=
 /-- Extensionality with a membership test. -/
 theorem lists_iff {S : ZFSet.{u} → Prop} (hx : X ∈ V) (hy : Y ∈ V)
     (h : ∀ z ∈ V, z ∈ Y ↔ S z) : Lists V X S ↔ X = Y := by
-  rw [internal_ext hx hy]
+  rw [eq_iff_forall_mem hx hy]
   exact forall_congr' fun _ ↦ forall_congr' fun hz ↦ iff_congr Iff.rfl (h _ hz).symm
 
 /-- Forcing membership with arbitrary variable indices. -/

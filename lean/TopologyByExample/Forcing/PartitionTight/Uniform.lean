@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
@@ -151,7 +152,7 @@ theorem prim {R : α → Prop} (h : PrimrecPred R) : UAr V (fun _ _ ↦ R) := by
       (Primrec.encode.comp (h.comp .snd))) (.const 0)
   obtain ⟨φ, hφ⟩ := exists_width_of_primrec (V := V) (Primrec.nat_iff.mp hF)
   have hφV := hφ.mem
-  have h1 : zfNat.{u} 1 ∈ V := nat_mem 1
+  have h1 : zfNat.{u} 1 ∈ V := zfNat_mem 1
   refine ⟨fun g u x ↦ ZFSet.pair x (zfNat 1) ∈ φ, by zfdef, fun G U hG hU n ↦ ?_⟩
   simp only [CreatureQSet.Width.pair_iff hφ]
   cases hn : (decode n : Option α) with

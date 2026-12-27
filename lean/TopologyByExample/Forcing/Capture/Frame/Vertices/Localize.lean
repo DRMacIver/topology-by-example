@@ -39,7 +39,7 @@ def Listed (V : Set ZFSet.{u}) [TransitiveModel V] (l γ D j p : ZFSet.{u}) : Pr
 theorem definable_listed (hl : l ∈ ZFSet.omega) (hγ : γ ∈ V) (hd : D ∈ V) :
     Definable2 V (Listed V l γ D) := by
   unfold Listed
-  zfdef [definable_covers hl, definable_hasInjectionIn, def_app, app_mem]
+  zfdef [definable_covers hl, definable_hasInjectionIn]
 
 /-- Listings persist below stronger tuples. -/
 theorem Listed.below (h : Listed V l γ D j p) (hle : Below l q p) : Listed V l γ D j q := by

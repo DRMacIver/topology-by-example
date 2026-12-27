@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Reading the generic extension one coordinate at a time
@@ -66,7 +67,7 @@ theorem Built.at_fan (B : C.Built R Z d f i) (hG : IsGeneric B.iter.poset G) (hj
           ∃ K, ∃ hK : IsGeneric (familySystem hU hf).poset K,
             (N.extend _ hK).carrier ⊆ (M.extend _ hG).carrier from
     this _ (B.iter.project_generic (B.iter.stage j hj) (B.iter.ord.isTransitive j hj) hG)
-      (C.project_project (sub_succ j)).symm
+      (C.project_project (subset_insert_self j)).symm
   intro H h' he
   subst H
   obtain ⟨m, U, X, hU, L⟩ := (B.through j hj).link

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.LadderRows.Poset
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 
@@ -55,7 +56,7 @@ theorem System.exists_agrees (S : System N.carrier E L) (hf : f ∈ N.carrier)
           simp [trans hw hβ, hf, omega_mem (M := N.carrier)])).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
     obtain ⟨p, hp, hpD⟩ := hH.meets_dense _ hD fun r hr ↦ by
       obtain ⟨q, hq, hd⟩ := S.exists_le (Φ := {f}) hr (singleton_mem hf)
-        (CccPrecaliber.isCountableIn_of_finite (singleton_mem hf) (by simp))
+        (isCountableIn_of_finite (singleton_mem hf) (by simp))
         (fun g hg ↦ ZFSet.mem_singleton.mp hg ▸ hfc) hβ
       exact ⟨q, ZFSet.mem_sep.mpr ⟨hq.mem_left, hd f (ZFSet.mem_singleton.mpr rfl)⟩, hq⟩
     exact ⟨p, hp, (ZFSet.mem_sep.mp hpD).2⟩

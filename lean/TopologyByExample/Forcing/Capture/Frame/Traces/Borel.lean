@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Borel traces on powers of a set of reals
@@ -37,7 +38,7 @@ theorem tuples_mem : ∀ X ∈ V, ∀ m ∈ V, tuples V X m ∈ V :=
 
 /-- The power operation is first-order. -/
 theorem def_tuples : Definable3 V fun Y X m ↦ Y = tuples V X m := by
-  refine definable_op₂ _ tuples_mem ?_
+  refine definable3_operation _ tuples_mem ?_
   have h : Definable3 V fun t X m ↦ ZFSet.IsFunc m X t := by zfdef
   exact h.of_iff fun _ hρ ↦ (and_iff_right (hρ 0)).symm.trans
     (mem_funsIn (hρ 2) (hρ 1)).symm
@@ -71,15 +72,15 @@ theorem cylinders_mem : ∀ X ∈ V, ∀ m ∈ V, cylinders V X m ∈ V := by
   intro X hx m hm
   have h := tuples_mem _ hx _ hm
   unfold cylinders Cylinder
-  exact sep_mem_of_definable (by zfdef [def_app, app_mem]) (powersetIn_mem h)
+  exact sep_mem_of_definable (by zfdef) (powersetIn_mem h)
 
 /-- Formation of the cylinders is first-order. -/
 theorem def_cylinders : Definable3 V fun Y X m ↦ Y = cylinders V X m := by
-  refine definable_op₂ _ cylinders_mem ?_
+  refine definable3_operation _ cylinders_mem ?_
   have h : Definable3 V fun A X m ↦ A ⊆ tuples V X m ∧
       ∃ i ∈ m, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, Cylinder (tuples V X m) A i j k := by
     unfold Cylinder
-    zfdef [def_app, app_mem, def_tuples, tuples_mem]
+    zfdef [def_tuples, tuples_mem]
   exact h.of_iff fun _ hρ ↦ (and_iff_right (hρ 0)).symm.trans
     (mem_cylinders (hρ 1) (hρ 2)).symm
 
@@ -129,6 +130,6 @@ theorem coordinate (hx : X ∈ V) (hm : m ∈ V) (hi : i ∈ m)
   have hkv := trans (omega_mem (M := V)) hk
   refine cylinder_borel hx hm ((mem_cylinders hx hm).mpr ⟨?_, ZFSet.sep_subset,
     _, hi, _, hj, _, hk, fun _ h ↦ ZFSet.mem_sep.trans (and_iff_right h)⟩)
-  exact sep_mem_of_definable (by zfdef [def_app, app_mem]) (tuples_mem _ hx _ hm)
+  exact sep_mem_of_definable (by zfdef) (tuples_mem _ hx _ hm)
 
 end TopologyByExample.Forcing.CaptureTraces

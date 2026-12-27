@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.CreatureTower.Decode
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Iteration.SmallFamilies
@@ -71,7 +72,7 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
   let Z := ZFSet.sep (fun q ↦ ∃ x ∈ a, R q x) g
   have hZ : Z ∈ N := sep_mem_of_definable (by zfdef [hRd]) hg
   have hZc : IsCountableIn N Z := by
-    refine hasInjectionIn_trans hZ haN omega_mem (hasInjectionIn_of_uniqueCode hZ haN hRd
+    refine hasInjectionIn_trans hZ haN omega_mem (hasInjectionIn_of_selector hZ haN hRd
       (fun q hq ↦ (ZFSet.mem_sep.mp hq).2) fun q hq r hr x hx h h' ↦ ?_) ?_
     · by_contra hne
       obtain ⟨v, -, h1, h2⟩ := hG.directed (hgi.mp (ZFSet.mem_sep.mp hq).1)
@@ -100,7 +101,7 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
       exact ⟨y, trans (ran_mem (hρ 0)) (mem_ran.mpr ⟨x, hy⟩), hy⟩
   have hD : D ∈ M.carrier := sep_mem_of_definable (by zfdef [hdd]) hpγ
   have hDc : IsCountableIn M.carrier D := hasInjectionIn_trans hD hB omega_mem
-    (hasInjectionIn_of_uniqueCode hD hB (R := fun d p ↦ d = dom p) (by zfdef [hdd])
+    (hasInjectionIn_of_selector hD hB (P := fun d p ↦ d = dom p) (by zfdef [hdd])
       (fun d hd ↦ (ZFSet.mem_sep.mp hd).2) fun d _ d' _ p _ h h' ↦ h.trans h'.symm) hBc
   let D' := ZFSet.sep (fun d ↦ IsCountableIn M.carrier d) D
   have hcd : Definable1 M.carrier fun d ↦ IsCountableIn M.carrier d :=

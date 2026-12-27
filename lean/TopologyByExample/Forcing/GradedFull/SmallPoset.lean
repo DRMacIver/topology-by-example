@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.TreePoset.Poset
@@ -115,7 +116,7 @@ theorem smallPoset_P : (smallPoset V).P = conds' V := rfl
 
 /-- The order of the poset is `CondLe` between small conditions. -/
 theorem small_le_iff : (smallPoset V).Le p q ↔ p ∈ conds' V ∧ q ∈ conds' V ∧ CondLe p q :=
-  pair_mem_sep
+  pair_mem_pairSep
 
 /-- The nodes of the trees of a countable set. -/
 private theorem nodes_size {N : ZFSet.{u}} (hN : N ∈ V) (hc : IsCountableIn V N) :

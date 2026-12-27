@@ -111,7 +111,7 @@ def familySystem (hU : U ∈ V) (h : IsFamily V U) : CaptureFan.System V where
     · simp only [fanAt, ite_eq_left hu]
       zfdef
     simp only [fanAt, ite_eq_right hu]
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   ultra := h
 
 /-- From a constant code we recover the constant system. -/

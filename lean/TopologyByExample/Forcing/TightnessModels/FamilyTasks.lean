@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.FamilyPoset
 public import TopologyByExample.Forcing.TightnessModels.FreeStages
@@ -175,7 +176,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
   have h2 := aleph2In_mem (M := M.carrier)
   have hω := omega_mem (M := M.carrier)
   have hωω := prod_mem hω hω
-  have h3 : zfNat.{u} 2 ∈ M.carrier := TowerCoding.nat_mem 2
+  have h3 : zfNat.{u} 2 ∈ M.carrier := zfNat_mem 2
   let I := aleph1In M.carrier
   let Z := triples M.carrier
   have hZM : Z ∈ M.carrier := prod_mem h1 hωω
@@ -186,7 +187,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
   have hsm {i} (hi : i ∈ I) : i ∈ PartitionForcing.Small M.carrier :=
     ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-  have hn1 : zfNat.{u} 1 ∈ V := TowerCoding.nat_mem 1
+  have hn1 : zfNat.{u} 1 ∈ V := zfNat_mem 1
   let X := ZFSet.pairSep (fun z n ↦ (n = ∅ ∧ z ∈ C) ∨ (n = zfNat 1 ∧ z ∈ h)) (I ∪ Z) (zfNat 2)
   have hX : X ∈ V := pairSep_mem (by zfdef) (hsub hL) (hsub h3)
   have hI1 : HasInjectionIn M.carrier I I := hasInjectionIn_of_subset h1 fun _ h ↦ h
@@ -256,7 +257,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
   have hgood : K.Good N (entry b' β) (genericSet P U) := by
     obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_P
     refine ⟨h1N, K.tower.avoiding K.slaloms hMN h1N (target_mem (hMN h1) hcN hgN)
-      ZFSet.sep_subset (TowerCoding.part_mem (hMN hZM) (TowerCoding.nat_mem 1) hcN hgN)
+      ZFSet.sep_subset (TowerCoding.part_mem (hMN hZM) (zfNat_mem 1) hcN hgN)
       (hloc β _ _ hK) (fun _ hb ↦ hb.pow) bound_P hπ hs grows_s'
       (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hσ fun _ ↦ le_rfl⟩
   revert hH

@@ -55,7 +55,7 @@ theorem le_by_tail (hp : C.Valid i p) (hq : C.Valid i q)
   by_cases hj : k ∈ j
   · have hc := h'.2 k (by rw [dom_restrict]; exact ZFSet.mem_inter.mpr ⟨hk, hj⟩)
     rw [apply_restrict hp.fn (hdom hk) hj, apply_restrict hq.fn hk hj,
-      restrict_twice (J.ord.isTransitive k hj)] at hc
+      restrict_restrict_of_subset (J.ord.isTransitive k hj)] at hc
     exact hc
   exact (ht k hk hj).2
 
@@ -73,7 +73,7 @@ theorem dominates_segment (hq : C.Valid i q)
   have K := I.stage k (hq.bound hk)
   have h : j ⊆ k := (K.ord.mem_or_subset J.ord).resolve_left hkj
   have hlu := K.le_cut J h (hw'.cut K.mem)
-  rw [restrict_twice h] at hlu
+  rw [restrict_restrict_of_subset h] at hlu
   obtain ⟨hwk, hu, hwu⟩ := K.le_iff.mp (K.poset.le_trans hlu (K.lift_le J h h₀))
   have L := I.laws k (hq.bound hk)
   exact ⟨hkw, L.trans hwk (hw'.entry hkw) (hp.entry hkp) (hq.entry hk) (hwp.2 k hkp)
@@ -89,7 +89,7 @@ theorem mem_by_segment {G : Set ZFSet.{u}} (hG : IsGeneric I.poset G)
   have hwu := I.cut_le J (I.poset.le_trans hwv hvu)
   have hwq := I.cut_le J (I.poset.le_trans hwv hvq)
   rw [(mem_pool.mp hu.1).cut_eq (fun _ h ↦ h)] at hwu
-  rw [restrict_twice (fun _ h ↦ h : j ⊆ j)] at hwq
+  rw [restrict_restrict_of_subset (fun _ h ↦ h : j ⊆ j)] at hwq
   exact hG.upward hw (I.mem_iff.mpr hq) (I.dominates_segment J hq hm hwp hwu hwq)
 
 end Iter

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Projections.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Names.Standard
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Decisions
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Stations on positive cones
@@ -37,7 +38,8 @@ theorem CaptureSmall.Ranked.jointArrays (hr : Ranked V B r) (hs : Stored V S B) 
     Ranked V (arraysOn S B S) (restrict r (arraysOn S B S)) := by
   have hA := arraysOn_mem hs hs.domain
   have hsub : arraysOn S B S ⊆ B := ZFSet.sep_subset
-  exact ⟨hA, restrict_mem hr.graph hA, restrict_func hr.inj.1 hsub, fun _ hx _ hy _ hz hp hq ↦
+  exact ⟨hA, restrict_mem hr.graph hA, isFunc_restrict_of_subset hr.inj.1 hsub,
+    fun _ hx _ hy _ hz hp hq ↦
     hr.inj.2 _ (hsub hx) _ (hsub hy) _ hz (pair_mem_restrict.mp hp).1
       (pair_mem_restrict.mp hq).1⟩
 

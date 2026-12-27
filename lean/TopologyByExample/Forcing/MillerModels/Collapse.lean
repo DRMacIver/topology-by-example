@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.Principles.SmallHitting
@@ -269,7 +271,7 @@ theorem collapseAleph2_millerGroupingIn_iff (hc : ContinuumEqAleph2In M.carrier)
       obtain ⟨a, ha, hfa⟩ := (hDf _ hd).2 f hf
       have haR := (hDf _ hd).1 ha
       exact ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, haR⟩, ξ, hξ, a, haR, rfl, _, hd,
-        pair_apply hef hξ, ha⟩, ξ, hξ, f, hf, a, haR, rfl, rfl,
+        pair_apply_mem_of_isFunc hef hξ, ha⟩, ξ, hξ, f, hf, a, haR, rfl, rfl,
         (interval_iff (mem_omegaFunsIn.mp hf).2).mp hfa⟩)
     fun B hB hBZ hBf ↦ by
       obtain ⟨F, hF, hFf, hFv⟩ := exists_selector_of_definable
@@ -293,12 +295,12 @@ theorem collapseAleph2_millerGroupingIn_iff (hc : ContinuumEqAleph2In M.carrier)
       obtain ⟨g, hg, hgf, hgv⟩ := exists_selector_of_definable
         (P := fun ξ a ↦ ZFSet.pair ξ a ∈ B ∧ ∃ n ∈ ZFSet.omega, ∀ i ∈ b, n ∈ i → i ∈ a) hκ hR
         (by zfdef) fun ξ hξ ↦ by
-          obtain ⟨a, ha, hba⟩ := hbF _ (mem_ran.mpr ⟨ξ, pair_apply hFf hξ⟩)
+          obtain ⟨a, ha, hba⟩ := hbF _ (mem_ran.mpr ⟨ξ, pair_apply_mem_of_isFunc hFf hξ⟩)
           have haR := hFR hξ ha
           exact ⟨a, haR, (hFv ξ hξ a haR).mp ha, hba⟩
       refine ⟨g, hg, fun z hz ↦ ?_, graph_le hκ hg hgf, b,
         (mem_powersetIn hω).mpr ⟨hb, hbi.1⟩, hbi, fun ξ hξ ↦
-          ⟨_, apply_mem_codomain hgf hξ, pair_apply hgf hξ, (hgv ξ hξ).2⟩⟩
+          ⟨_, apply_mem_codomain hgf hξ, pair_apply_mem_of_isFunc hgf hξ, (hgv ξ hξ).2⟩⟩
       obtain ⟨ξ, hξ, a, -, rfl⟩ := ZFSet.mem_prod.mp (hgf.1 hz)
       exact apply_eq_of_mem (isFunction_of_isFunc hgf) hz ▸ (hgv ξ hξ).1
   refine ⟨b, hN.subset (trans hR hb), hbi, fun d hd ↦ ?_⟩
@@ -327,7 +329,8 @@ private theorem approx_iff {M : Set ZFSet.{u}} [TransitiveModel M] {d x a Y : ZF
   refine forall₂_congr fun b hb ↦ exists_congr fun n ↦ and_congr_right fun hn ↦ ?_
   have hb := (mem_omegaFunsIn.mp (hY hb)).2
   refine ⟨fun ⟨h, h'⟩ ↦ ⟨_, apply_mem_codomain hb hn, _, apply_mem_codomain hd hn, _,
-    apply_mem_codomain ha hn, pair_apply hb hn, pair_apply hd hn, pair_apply ha hn, h, h'⟩, ?_⟩
+    apply_mem_codomain ha hn, pair_apply_mem_of_isFunc hb hn, pair_apply_mem_of_isFunc hd hn,
+    pair_apply_mem_of_isFunc ha hn, h, h'⟩, ?_⟩
   rintro ⟨k, -, v, -, w, -, hk, hv, hw, h, h'⟩
   rw [apply_eq_of_mem (isFunction_of_isFunc hb) hk, apply_eq_of_mem (isFunction_of_isFunc hd) hv,
     apply_eq_of_mem (isFunction_of_isFunc ha) hw]
@@ -400,7 +403,8 @@ theorem collapseAleph2_millerApproximationIn_iff (hc : ContinuumEqAleph2In M.car
         obtain ⟨a, ha, d, hd, rfl⟩ := ZFSet.mem_prod.mp hi
         obtain ⟨x, hx, hxa⟩ := hbad hd
         refine ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.pair_mem_prod.mpr
-          ⟨(hFT ha).1, hx⟩⟩, a, ha, d, hd, _, (hFT ha).1, x, hx, rfl, pair_apply hFf ha,
+          ⟨(hFT ha).1, hx⟩⟩, a, ha, d, hd, _, (hFT ha).1, x, hx, rfl,
+          pair_apply_mem_of_isFunc hFf ha,
           fun a' ha' Y' _ hY' ↦ ?_⟩, a, ha, d, hd, _, (hFT ha).1, x, hx, rfl, rfl, (hFT ha).2⟩
         exact apply_eq_of_mem (isFunction_of_isFunc hFf) hY' ▸ hxa a' ha')
       fun B hB hBZ hBf ↦ by

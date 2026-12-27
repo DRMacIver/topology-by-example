@@ -45,8 +45,7 @@ theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (h
       d = ZFSet.pair (ZFSet.pair A B) x ∧ ∃ p ∈ Q.bound, ∃ u ∈ S,
         z = ZFSet.pair p u ∧ Q.Says α S A B x u i p := by
     unfold Says
-    zfdef [Q.graph, relationGraph_def Q.one_mem hs, apply_def (V := M.carrier),
-      apply_internal (V := M.carrier)]
+    zfdef [Q.graph, relationGraph_def Q.one_mem hs]
     exact α.forced_term (.var 3) (.var 2) (.var 5) (.var 1) (.var 0)
       (.app1 ((definable2_check Q.one_mem).reindex
         (fun | 0 => 1 | _ => 0) |>.of_iff fun _ _ ↦ Iff.rfl)

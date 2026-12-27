@@ -69,7 +69,7 @@ theorem fresh (F : Frame V S X B) (hs : Stored V S B)
   have hfv := trans ha hf
   have hd : Definable3 V (Candidate S A E r w c k f) := by
     unfold Candidate Earlier same row variableAt
-    zfdef [def_app, app_mem]
+    zfdef
   have hη := C.rank hf
   have hηv := trans aleph1In_mem hη
   have hsub : insert (apply r f) (apply r f) ⊆ aleph1In V := by

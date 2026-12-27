@@ -71,7 +71,7 @@ theorem span_test (f : Frame V S X B) (hs : Stored V S B) (h : Contours V L D) :
   obtain ⟨g, hg⟩ := CreatureQSet.exists_width_of_primrec (V := V) hp
   have hgv := hg.mem
   have hd := h.mem
-  have hr : Definable2 V fun n i ↦ i ∈ apply D (apply g n) := by zfdef [def_app, app_mem]
+  have hr : Definable2 V fun n i ↦ i ∈ apply D (apply g n) := by zfdef
   refine ⟨_, Core.binary f hs hr, fun n i ↦ ?_⟩
   rw [apply_eq_of_mem (isFunction_of_isFunc hg.func) (hg.val n)]
   exact ⟨fun h ↦ h.2.2, fun hi ↦ ⟨(Core.domain f).nat (zfNat_mem_omega _),

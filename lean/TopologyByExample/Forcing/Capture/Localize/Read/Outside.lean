@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Default letters outside a cone
@@ -43,7 +44,7 @@ theorem defaults (ha : Alphabet M.carrier Y H) :
     fun j hj ↦ by
       obtain ⟨y, hy⟩ := mem_dom.mp hj
       exact ⟨y, (ZFSet.pair_mem_prod.mp (ha.sub hy)).2, hy⟩
-  exact ⟨f, hf, fun j h ↦ ⟨_, ⟨he j (mem_dom.mpr h), graph hff (mem_dom.mpr h)⟩,
+  exact ⟨f, hf, fun j h ↦ ⟨_, ⟨he j (mem_dom.mpr h), pair_apply_mem_of_isFunc hff (mem_dom.mpr h)⟩,
     fun _ h ↦ (apply_eq_of_mem (isFunction_of_isFunc hff) h.2).symm⟩⟩
 
 /-- The event that the generic filter omits the specified condition. -/

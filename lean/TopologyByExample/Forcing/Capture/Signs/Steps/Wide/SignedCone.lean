@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.SignedPanel
 public import TopologyByExample.Forcing.Capture.Interface.ConeTest
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A cone presentation with signed guides
@@ -76,7 +77,7 @@ theorem SignedConeTest.read (hv : M ⊆ L.carrier) (hb : Base L.carrier X S)
       ∀ G, ∀ hg : IsGeneric D.poset G, Q.FailsCCCIn (L.extend _ hg).carrier := by
   obtain ⟨n, hn, b, hb', hp, A, ha, he, hk, hw'⟩ := h
   let D : PositiveCone L.carrier X n := ⟨hb.mem_X, hn, b, mem_positives.mpr ⟨hb', hp⟩⟩
-  have ea := (CaptureIteration.internal_ext ha D.poset.P_mem).mpr
+  have ea := (eq_iff_forall_mem ha D.poset.P_mem).mpr
     fun p h ↦ (he p h).trans D.mem_iff.symm
   rw [ea] at hk hw'
   exact ⟨n, D, D.signed_panel_of hv hb hf.sections hf.fresh hc hl hs hw hw',

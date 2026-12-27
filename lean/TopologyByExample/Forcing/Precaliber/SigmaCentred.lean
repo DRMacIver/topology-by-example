@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Diagonal
 
 /-!
@@ -98,7 +99,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
     tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
   obtain ⟨N, h𝒜₁, h𝒜₁u⟩ := exists_uncountable_piece h𝒜 h𝒜u hBd (by
     intro F hF
-    have hFf := finite_of_mem_fin h1 (h𝒜E hF)
+    have hFf := finite_of_mem_finSubsetsIn h1 (h𝒜E hF)
     have hF₁ := ((mem_finSubsetsIn h1).mp (h𝒜E hF)).2.1
     obtain ⟨k, hk⟩ := exists_separated (R := r) (fset F) fun β hβ γ hγ he ↦
       hri β (hF₁ ((mem_fset hFf).mp hβ)) γ (hF₁ ((mem_fset hFf).mp hγ)) he
@@ -153,7 +154,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
       exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hG, β, hβδ, hβ, hβρ⟩))
   -- the members in bad position with respect to `G`
   have hbad : {F | F ∈ 𝒟₀ ∧ ∃ β ∈ G, ∃ α ∈ F, α ∉ ρ ∧ α ∈ β ∧ ev β α ≤ N}.Finite := by
-    have hGf := finite_of_mem_fin h1 (h𝒜₂E (h𝒟₂ hG))
+    have hGf := finite_of_mem_finSubsetsIn h1 (h𝒜₂E (h𝒟₂ hG))
     refine (hGf.biUnion (t := fun β ↦
       {F | F ∈ 𝒟₀ ∧ ∃ α ∈ F, α ∉ ρ ∧ α ∈ β ∧ ev β α ≤ N}) fun β hβ ↦ ?_).subset ?_
     · refine finite_of_relation (Set.finite_le_nat N)

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Valid
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!

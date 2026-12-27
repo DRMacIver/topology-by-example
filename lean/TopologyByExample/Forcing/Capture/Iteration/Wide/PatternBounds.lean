@@ -42,7 +42,7 @@ theorem bound_agreement (hj : j ∈ M.carrier) (hH : IsGeneric (C.sys.tail hj) H
   have hβ' := trans h₁ hβ
   have hd : Definable1 M.carrier fun v ↦ ∀ α ∈ aleph1In M.carrier, β ⊆ α →
       ¬ restrict (apply g α) (C.κ \ j) ⊆ v := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨t, ht, hu⟩ := eventually_below hH hd fun v hv α hα hle hs ↦ hb _ hα hle (by
     intro k a b ha hb
     have hk := (ZFSet.pair_mem_prod.mp
@@ -71,7 +71,7 @@ theorem unbounded_agreement (I : C.Iter f i) (h₀ : ∅ ∈ i)
   have h₁ := aleph1In_mem (M := M.carrier)
   have hr : Definable2 M.carrier R := by
     unfold R
-    zfdef [def_app, app_mem, agree_def (V := M.carrier)]
+    zfdef [agree_def (V := M.carrier)]
   have hd : Definable2 M.carrier fun _ t ↦ ∃ β ∈ aleph1In M.carrier, R t β := by zfdef [hr]
   obtain ⟨X, F, h⟩ := coverage I h₀ hl hs hd (by
     intro j hj H hH
@@ -81,7 +81,7 @@ theorem unbounded_agreement (I : C.Iter f i) (h₀ : ∅ ∈ i)
     exact ⟨_, ht, _, hβ, hh⟩)
   have hf := h.mem
   have hd' : Definable2 M.carrier fun j β ↦ R (apply F j) β := by
-    zfdef [hr, def_app, app_mem]
+    zfdef [hr]
   obtain ⟨β, hβ, hb⟩ := bound_requests h.cuts h.count hd' h.good
   obtain ⟨hp, hdom⟩ := System.mem_poset.mp (hp _ hβ)
   obtain ⟨j, hj, ha⟩ := h.cover _ hp hdom

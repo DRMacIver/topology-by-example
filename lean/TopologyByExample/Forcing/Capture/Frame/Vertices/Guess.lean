@@ -56,7 +56,7 @@ theorem definable_guessed : Definable3 V b.Guessed := by
   have hc := b.code_mem
   have hg := b.guess_mem
   unfold Guessed
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Acceptance of any predense guess as a new seal. -/
 def Accepts (α J K' : ZFSet.{u}) : Prop :=

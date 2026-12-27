@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Locating the dense traces
@@ -56,7 +57,7 @@ theorem dense_traces (P : ForcingPoset V) (hk : K ∈ V) (hc : IsCountableIn V K
   have hd : Definable2 V fun D z ↦ z = D ∩ K := by
     refine h.of_iff fun ρ hρ ↦ ?_
     beta_reduce
-    rw [internal_ext (hρ 1) (inter_mem (hρ 0) hk)]
+    rw [eq_iff_forall_mem (hρ 1) (inter_mem (hρ 0) hk)]
     exact forall_congr' fun _ ↦ forall_congr' fun _ ↦ iff_congr Iff.rfl ZFSet.mem_inter.symm
   obtain ⟨Z, hz, hh, he⟩ := NoNewReals.exists_countable_image hd ha hA fun D hD ↦
     ⟨_, ⟨inter_mem (trans ha hD) hk, rfl⟩, fun _ h ↦ h.2⟩

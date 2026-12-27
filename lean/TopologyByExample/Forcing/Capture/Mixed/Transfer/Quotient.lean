@@ -66,7 +66,7 @@ theorem residual_eq (c : Cut P Q) (hg : IsGeneric P G) :
     c.inclusion.quotientSet G = residual P Q G := by
   have key {r p : ZFSet.{u}} (hr : r ∈ P.P) : c.inclusion.Reduces r p ↔ Reduces P Q r p := by
     have he {x : ZFSet.{u}} (hx : x ∈ P.P) : apply c.inclusion.fn x = x :=
-      CapturePatterns.System.eval_id hx
+      apply_idFunc hx
     exact ⟨fun h x hx hl ↦ he hx ▸ h.2 x hx hl,
       fun h ↦ ⟨hr, fun x hx hl ↦ (he hx).symm ▸ h x hx hl⟩⟩
   ext p

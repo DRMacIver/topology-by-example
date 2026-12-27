@@ -226,7 +226,7 @@ theorem exists_bound_links (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf : IsFul
   let S := ZFSet.pairSep (fun G F ↦ F ⊆ G) (finSets V) A
   have hS : S ∈ V := pairSep_mem (by zfdef) finSets_mem hA
   have hSm {G F : ZFSet.{u}} (hG : G ∈ finSets V) : ZFSet.pair G F ∈ S ↔ F ∈ A ∧ F ⊆ G :=
-    TreePoset.pair_mem_sep.trans (and_iff_right hG)
+    pair_mem_pairSep.trans (and_iff_right hG)
   obtain ⟨γ, hγ, h⟩ := hf.exists_bound_levels hs hZ (i := κ) (W := W) (l₀ := 0)
     (R := fun l G ↦ G ⊆ W ∧ ∃ q, RealP V q ∧ ∃ v, Link o (Put S A E G) (de ℕ l) p q v) (by
       refine .and (by zfdef) (ex_pre (ex_coded (P := fun v ρ ↦

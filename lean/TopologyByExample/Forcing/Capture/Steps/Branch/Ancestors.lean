@@ -24,7 +24,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 open TransitiveModel
 
 open CaptureGuides
-open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {π α β γ k l n S p q x y z m L u v : ZFSet.{u}}

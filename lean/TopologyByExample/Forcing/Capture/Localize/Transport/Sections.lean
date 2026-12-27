@@ -68,7 +68,7 @@ theorem hits (hn : n ∈ ZFSet.omega) (he : Borel P X (more n) E)
   have hev := he.mem
   have hd : Definable1 M.carrier fun r ↦ ∃ u ∈ tuples M.carrier X (more n), At E r u ∧
       CaptureTraces.Same n t u ∧ (apply u n ∈ Y ∨ ∃ i ∈ n, apply u n = apply t i) := by
-    zfdef [def_at, CaptureTraces.def_same, def_app, app_mem]
+    zfdef [def_at, CaptureTraces.def_same]
   obtain ⟨r, hr, ⟨u, hu, ha, hh'⟩, -⟩ := hH.meets_definable_denseBelow hp hd fun a hac hap ↦ by
     obtain ⟨q, hq, hd⟩ := h.match_exists _ hac
     obtain ⟨G, hG, hqg⟩ := exists_generic M Q hq

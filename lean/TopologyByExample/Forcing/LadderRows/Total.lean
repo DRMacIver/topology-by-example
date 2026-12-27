@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.LadderRows.Step
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreePoset.Fusion
@@ -65,7 +66,7 @@ theorem dense_def (S : System V E L) (hN : Model V θ N)
   · exact hN.sep hP (.ball 1 (pureDelta0_def 4 1 3 0)) [β, f, ZFSet.omega]
       (by simp [hβN, hf, hN.omega_mem hf]) fun _ _ ↦ Iff.rfl
   · obtain ⟨q, hq, hd⟩ := S.exists_le (Φ := {f}) hr (singleton_mem (hN.trans hf))
-      (CccPrecaliber.isCountableIn_of_finite (singleton_mem (hN.trans hf)) (by simp))
+      (isCountableIn_of_finite (singleton_mem (hN.trans hf)) (by simp))
       (fun g hg ↦ ZFSet.mem_singleton.mp hg ▸ hfc) hβ1
     exact ⟨q, ZFSet.mem_sep.mpr ⟨hq.mem_left, hd f (ZFSet.mem_singleton.mpr rfl)⟩, hq⟩
 

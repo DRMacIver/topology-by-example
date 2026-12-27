@@ -130,7 +130,7 @@ theorem le_of_cut (hp : C.Valid i p) (hq : C.Valid i q)
   by_cases hj : k ∈ j
   · have hc := h'.2 k (by rw [dom_restrict]; exact ZFSet.mem_inter.mpr ⟨hk, hj⟩)
     rw [apply_restrict hp.fn (hdom hk) hj, apply_restrict hq.fn hk hj,
-      restrict_twice (J.ord.isTransitive k hj)] at hc
+      restrict_restrict_of_subset (J.ord.isTransitive k hj)] at hc
     exact hc
   rw [apply_eq_of_mem hp.fn (ht' k hk hj)]
   exact (I.laws k (hq.bound hk)).refl (hp.cut (trans I.mem (hq.bound hk))) (hq.entry hk)

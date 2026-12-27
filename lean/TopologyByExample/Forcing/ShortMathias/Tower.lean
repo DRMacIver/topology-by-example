@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Levels
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.ShortMathias.Stage
 public import TopologyByExample.Forcing.UltrafilterTower.Internal
 import TopologyByExample.Forcing.Miller.Cardinals
@@ -174,7 +175,7 @@ theorem ultrafilterTowerIn_of_levels (hV : IsLevels M N V)
         apply_restrict hfT ((dom_eq_of_isFunc hTf).symm ▸ htα hb) hb
       apply hrec _ ha
       apply next_exists hV hu hlevel ha (restrict_mem hT (trans ho ha))
-        (PPointConstruction.restrict_function hTf htα)
+        (isFunc_restrict_of_subset hTf htα)
       · intro β hb
         rw [heq _ hb]
         exact (ih β hb (htα hb)).1

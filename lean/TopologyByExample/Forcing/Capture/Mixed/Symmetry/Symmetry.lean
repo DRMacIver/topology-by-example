@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Bounding
 
 /-!
@@ -68,7 +69,7 @@ private theorem exists_tok_support_fn {hP : PowerBase M} (sd : SourceData hP)
   have hdef : Definable2 N.carrier fun t s ↦ s = Bij.img (Bij.inv d.tok) (dom t) := by
     have h : Definable2 N.carrier fun t s ↦ ∀ α ∈ N.carrier, α ∈ s ↔
         ∃ y ∈ dom t, ZFSet.pair y α ∈ Bij.inv d.tok := by zfdef
-    exact h.of_iff fun ρ hρ ↦ ((internal_ext (hρ 1) (Bij.img_mem hf (dom_mem (hρ 0)))).trans
+    exact h.of_iff fun ρ hρ ↦ ((eq_iff_forall_mem (hρ 1) (Bij.img_mem hf (dom_mem (hρ 0)))).trans
       (forall₂_congr fun α _ ↦ by rw [hb.mem_img])).symm
   obtain ⟨F, hF, -, h⟩ := exists_selector_of_definable T.P_mem (powersetIn_mem d.κ_mem) hdef
     fun t ht ↦ ⟨_, (mem_powersetIn d.κ_mem).mpr ⟨Bij.img_mem hf (hdom ht),

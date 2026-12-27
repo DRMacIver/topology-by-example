@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Names.Growth
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Closing a countable initial segment under choices
@@ -63,15 +64,15 @@ theorem growth : Growth V (early B r) := by
   have hb := h.mem
   have he : Definable2 V fun δ x ↦ x ∈ early B r δ := by
     simp_rw [mem_early]
-    zfdef [def_app, app_mem]
+    zfdef
   have hv {δ} (hd : δ ∈ aleph1In V) : early B r δ ∈ V := by
     have ht := trans aleph1In_mem hd
-    exact sep_mem_of_definable (by zfdef [def_app, app_mem]) h.mem
+    exact sep_mem_of_definable (by zfdef) h.mem
   refine ⟨fun _ hd ↦ hv hd, he, ?_, fun _ _ hs _ hx ↦
     mem_early.mpr ⟨early_sub hx, hs (mem_early.mp hx).2⟩, ?_⟩
   · intro δ hd
     have ht := trans aleph1In_mem hd
-    have hd' : Definable2 V fun x y ↦ y = apply r x := by zfdef [def_app, app_mem]
+    have hd' : Definable2 V fun x y ↦ y = apply r x := by zfdef
     obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable (hv hd) ht hd'
       (fun x hx ↦ ⟨_, (mem_early.mp hx).2, rfl⟩)
     refine isCountableIn_of_hasInjectionIn (hv hd) ht
@@ -90,7 +91,7 @@ theorem choose {F : ZFSet.{u} → ZFSet.{u}} (hf : Growth V F)
   let Q (x η : ZFSet.{u}) := (∃ y ∈ B, R x y) → ∃ y ∈ B, apply r y = η ∧ R x y
   have hb := h.mem
   have hg := h.graph
-  have hq : Definable2 V Q := by unfold Q; zfdef [hr, def_app, app_mem]
+  have hq : Definable2 V Q := by unfold Q; zfdef [hr]
   have hh (δ) (_ : δ ∈ aleph1In V) (x) (_ : x ∈ F δ) : ∃ η ∈ aleph1In V, Q x η := by
     by_cases he : ∃ y ∈ B, R x y
     · obtain ⟨y, hy, he⟩ := he

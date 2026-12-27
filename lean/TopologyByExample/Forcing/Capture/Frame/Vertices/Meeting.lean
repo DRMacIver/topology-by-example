@@ -42,17 +42,17 @@ def On (m t p : ZFSet.{u}) : Prop := ∀ i ∈ m, InTreeBody (apply t i) (apply 
 /-- Distinctness is definable. -/
 theorem definable_distinct : Definable2 V Distinct := by
   unfold Distinct
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Avoidance is definable. -/
 theorem definable_avoids : Definable3 V Avoids := by
   unfold Avoids
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Rectangle membership is definable. -/
 theorem definable_on : Definable3 V On := by
   unfold On
-  zfdef [def_app, app_mem, definable_body]
+  zfdef [definable_body]
 
 /-- Rectangle membership passes to weaker conditions. -/
 theorem On.mono {q : ZFSet.{u}} (h : On m t p) (hle : Below m p q) : On m t q :=

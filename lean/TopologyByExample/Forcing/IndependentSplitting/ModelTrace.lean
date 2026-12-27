@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.PPoint.Recursion
 
@@ -67,7 +68,7 @@ private theorem agree {W : Set ZFSet.{u}}
   induction α using ZFSet.inductionOn with
   | h α ih =>
     intro K hK
-    have hKf := finite_of_mem_fin hO hK
+    have hKf := finite_of_mem_finSubsetsIn hO hK
     by_cases hne : {y | y ∈ K ∧ y ∈ α}.Nonempty
     swap
     · obtain ⟨A, hA, hg⟩ := h0 K hK
@@ -89,7 +90,7 @@ private theorem agree {W : Set ZFSet.{u}}
       push Not at hn
       obtain ⟨L, hL, hn⟩ := hn
       obtain ⟨A, hA, hg, h1⟩ := ih x hxα (fun y hy ↦ mem_aleph1_trans hy hx1) _
-        (fin_union hO hK hL)
+        (union_mem_finSubsetsIn hO hK hL)
       have hKs : K ⊆ K ∪ L := fun y hy ↦ ZFSet.mem_union.mpr (.inl hy)
       have hLs : L ⊆ K ∪ L := fun y hy ↦ ZFSet.mem_union.mpr (.inr hy)
       obtain ⟨hxL, hxA⟩ := hn _ (fin_sep hO hA (· ∈ L)) (hg.restrict hLs) fun y hy hyx ↦
@@ -112,12 +113,12 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
   have hon {K A γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) := hitsAt_iff (h := h) (K := K) (A := A) hi hγ
   have hno : ¬ CoversBy (aleph1In M) e h F S β := fun hc ↦ by
     obtain ⟨T, h1, h2, h3⟩ := exists_finite_of_covers hi hO hS1 hβ hc
-    exact hn ⟨T, h1, h2, (covIn_iff hi hO (fin_subset hO h1) hβ).mpr h3⟩
+    exact hn ⟨T, h1, h2, (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO h1) hβ).mpr h3⟩
   simp only [CoversBy, Covers, not_forall, not_or, not_exists, not_and] at hno
   obtain ⟨W₀, hW₀, hβ₀, hF₀, hS₀⟩ := hno
   have h0 (K : ZFSet.{u}) (hK : K ∈ finSubsetsIn M (aleph1In M)) :
       ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K := by
-    have hKs := fin_subset hO hK
+    have hKs := subset_of_mem_finSubsetsIn hO hK
     have hst {γ : ZFSet.{u}} (hγ : γ ∈ K) (hh : HitsAt ZFSet.omega (aleph1In M) e h K
         (ZFSet.sep (· ∈ W₀) K) γ) : Strikes e h W₀ γ := by
       have h1 := (hon (hKs hγ)).mp hh
@@ -162,7 +163,8 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
       refine forall₂_congr fun K hK ↦ exists_congr fun A ↦ and_congr_right fun _ ↦
         and_congr_right fun _ ↦ and_congr_left' (forall₂_congr fun y hy ↦
           imp_congr_right fun hyx ↦ iff_congr Iff.rfl ?_)
-      exact (pair_mem_restrict.trans (and_iff_left hyx)).trans (hWm (fin_subset hO hK hy)).symm
+      exact (pair_mem_restrict.trans (and_iff_left hyx)).trans
+        (hWm (subset_of_mem_finSubsetsIn hO hK hy)).symm
     rw [← h1]
     refine (hWm hx).trans ((hTi hx).trans ?_)
     have h2 := hTs x hx (by
@@ -177,7 +179,8 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
       ∃ K A, Good (aleph1In M) e h F S β A K ∧ γ ∈ K ∧ (γ ∈ A ↔ γ ∈ W) ∧
         HitsAt ZFSet.omega (aleph1In M) e h K A γ := by
     obtain ⟨η, hη, hηγ, h1, h2⟩ := hs
-    obtain ⟨K, hK, hKm⟩ := exists_fin hO (((hi.finite_lt hγ (idx e γ η)).insert η).insert γ)
+    obtain ⟨K, hK, hKm⟩ :=
+      exists_mem_finSubsetsIn hO (((hi.finite_lt hγ (idx e γ η)).insert η).insert γ)
       fun x hx ↦ by
         rcases hx with rfl | rfl | hx
         exacts [hγ, mem_aleph1_trans hηγ hγ, mem_aleph1_trans hx.1 hγ]
@@ -192,11 +195,11 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
     fun η hηF hηW ↦ ?_, fun γ hγ hs ↦ ?_⟩
   · obtain ⟨K, A, hg, hγK, hA, hh⟩ := hstr hγ hs
     exact hA.mp (hg.2.2.1 γ hγK hh)
-  · obtain ⟨A, -, hg, hA⟩ := hag _ (fin_singleton hO hβ)
+  · obtain ⟨A, -, hg, hA⟩ := hag _ (singleton_mem_finSubsetsIn hO hβ)
     have h1 := ZFSet.mem_singleton.mpr (rfl : β = β)
     exact (hA β h1 hβ).mp (hg.2.1 h1)
   · have hη := (ZFSet.mem_sep.mp hηW).1
-    obtain ⟨A, -, hg, hA⟩ := hag _ (fin_singleton hO hη)
+    obtain ⟨A, -, hg, hA⟩ := hag _ (singleton_mem_finSubsetsIn hO hη)
     exact hg.2.2.2.1 η ((hA η (ZFSet.mem_singleton.mpr rfl) hη).mpr hηW) hηF
   · obtain ⟨K, A, hg, hγK, -, hh⟩ := hstr (hS1 hγ) hs
     exact hg.2.2.2.2 γ hγK hγ hh

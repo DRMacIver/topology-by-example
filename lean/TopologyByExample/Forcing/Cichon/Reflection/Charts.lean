@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.TailSyntax
 public import TopologyByExample.Forcing.Cichon.Families.Graph
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Countable charts for sequences of open tests
@@ -116,11 +117,6 @@ theorem fixed : Fixed (code.{u} p) :=
 def Pass (c f g n : ZFSet.{u}) : Prop :=
   ∃ a b, pair n (pair a b) ∈ c ∧ a ⊆ f ∧ b ⊆ g
 
-private theorem pair_parts {N : Set ZFSet.{u}} (h : IsTransitiveClass N)
-    {a b : ZFSet.{u}} (hab : pair a b ∈ N) : a ∈ N ∧ b ∈ N := by
-  have ht : ({a, b} : ZFSet.{u}) ∈ N := h hab (mem_pair.mpr (Or.inr rfl))
-  exact ⟨h ht (mem_pair.mpr (Or.inl rfl)), h ht (mem_pair.mpr (Or.inr rfl))⟩
-
 open PureDelta0 in
 theorem pass_pure (c f g n : ℕ) :
     PureFormula (fun _ (ρ : ℕ → ZFSet.{u}) => Pass (ρ c) (ρ f) (ρ g) (ρ n)) := by
@@ -133,8 +129,8 @@ theorem pass_pure (c f g n : ℕ) :
   · rintro ⟨a, _, b, _, _, _, rfl, ht⟩
     exact ⟨a, b, ht⟩
   · rintro ⟨a, b, ht, hu⟩
-    have hm := (pair_parts h (h (hρ c) ht)).2
-    obtain ⟨ha, hb⟩ := pair_parts h hm
+    have hm := (IsTransitiveClass.of_pair_mem h (h (hρ c) ht)).2
+    obtain ⟨ha, hb⟩ := IsTransitiveClass.of_pair_mem h hm
     exact ⟨a, ha, b, hb, _, hm, rfl, ht, hu⟩
 
 variable {p : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop}

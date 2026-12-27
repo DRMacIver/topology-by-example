@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.Sacks.Poset
 
@@ -36,18 +37,9 @@ theorem cone_mem : ∀ T ∈ V, ∀ s ∈ V, sacksSubtree T s ∈ V :=
 
 /-- Taking a cone is definable. -/
 theorem def_cone : Definable3 V fun U T s ↦ U = sacksSubtree T s := by
-  refine definable_op₂ sacksSubtree cone_mem ?_
+  refine definable3_operation sacksSubtree cone_mem ?_
   have h : Definable3 V fun z T s ↦ z ∈ T ∧ (z ⊆ s ∨ s ⊆ z) := by zfdef
   exact h.of_iff fun _ _ ↦ by simp only [sacksSubtree, laverSubtree, ZFSet.mem_sep]
-
-/-- Unions are an internal operation. -/
-theorem un_mem : ∀ S ∈ V, ∀ T ∈ V, S ∪ T ∈ V := fun _ hs _ ht ↦ union_mem hs ht
-
-/-- Taking a union is definable. -/
-theorem def_un : Definable3 V fun U S T ↦ U = S ∪ T := by
-  refine definable_op₂ (· ∪ ·) un_mem ?_
-  have h : Definable3 V fun z S T ↦ z ∈ S ∨ z ∈ T := by zfdef
-  exact h.of_iff fun _ _ ↦ ZFSet.mem_union.symm
 
 /-- An order of perfect binary trees, with finite unions and all their restrictions. -/
 structure Forest (V : Set ZFSet.{u}) [TransitiveModel V] (J : ZFSet.{u}) : Prop where
@@ -63,7 +55,7 @@ theorem definable_forest : Definable1 V (Forest V) := by
   have hf := rndBinSeqs_mem (M := V)
   have h : Definable1 V fun J ↦ J ⊆ sacksP V ∧ rndBinSeqs.{u} ∈ J ∧
       (∀ T ∈ J, ∀ s ∈ T, sacksSubtree T s ∈ J) ∧ ∀ S ∈ J, ∀ T ∈ J, S ∪ T ∈ J := by
-    zfdef [def_cone, cone_mem, def_un, un_mem]
+    zfdef [def_cone, cone_mem]
   exact h.of_iff fun _ hρ ↦ ⟨fun h ↦ ⟨hρ 0, h.1, h.2.1, h.2.2.1, h.2.2.2⟩,
     fun h ↦ ⟨h.sub, h.full, h.cone, h.union⟩⟩
 
@@ -88,7 +80,7 @@ theorem definable_predense : Definable3 V fun J n D ↦ n ∈ ZFSet.omega ∧ Pr
       (∀ d ∈ D, ZFSet.IsFunc n J d) ∧
       ∀ p ∈ V, ZFSet.IsFunc n J p → ∃ d ∈ D, Compatible J n p d := by
     unfold Compatible
-    zfdef [definable_common, def_app, app_mem]
+    zfdef [definable_common]
   exact h.of_iff fun _ hρ ↦ ⟨fun ⟨hn, hd, h⟩ ↦
     ⟨hn, hd, fun _ hp ↦ h _ (func_mem hn (hρ 0) hp) hp⟩,
     fun ⟨hn, hd, h⟩ ↦ ⟨hn, hd, fun _ _ hp ↦ h _ hp⟩⟩

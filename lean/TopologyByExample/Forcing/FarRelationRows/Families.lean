@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 
@@ -119,7 +120,7 @@ theorem exists_family (hF : NoFree V R) (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ 
     unfold Definable1
     refine .bex' (.const hδV) (.not ?_)
     exact definable1_infiniteSubOmega.app
-      (defTerm_inter (.var 1) (defTerm_apply S.seq_mem (.var 0)))
+      (.inter (.var 1) (.apply (.const S.seq_mem) (.var 0)))
   have hmJ {K} (hK : K ∈ reals V) : K ∉ J ↔ Meets B δ K := by
     rw [ZFSet.mem_sep, and_iff_right hK, Meets]
     push Not

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Extensions preserving countable subsets
@@ -43,7 +44,7 @@ structure FixedCounts (V W : Set ZFSet.{u}) : Prop where
 theorem graph_countable (hi : I ∈ V) (hc : IsCountableIn V I) (hf : f ∈ V)
     (h : ZFSet.IsFunc I A f) : IsCountableIn V f := by
   refine isCountableIn_of_subset hf (prod_mem hi (ran_mem hf)) ?_
-    (isCountableIn_prod hi (ran_mem hf) hc (countable_range hi hc hf h))
+    (isCountableIn_prod hi (ran_mem hf) hc (isCountableIn_ran hi hc hf h))
   intro p hp
   obtain ⟨i, hi, y, -, rfl⟩ := ZFSet.mem_prod.mp (h.1 hp)
   exact ZFSet.pair_mem_prod.mpr ⟨hi, mem_ran.mpr ⟨_, hp⟩⟩

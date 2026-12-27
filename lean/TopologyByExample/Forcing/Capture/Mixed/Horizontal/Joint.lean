@@ -312,9 +312,7 @@ theorem hor_reflect_used {i : ZFSet.{u}} (hi : i ∈ d.δ) :
         ∃ r ∈ M.carrier, r = Bij.relabel (evenBijGraph d.κ) g ∧ y = r ∪ q) := by
       have hguide : Definable2 M.carrier (fun g p ↦ g = CaptureIteration.guide p d.C.indices) :=
         guideOn_def hI
-      zfdef [pack_def (V := M.carrier), pack_internal (V := M.carrier),
-        hguide, hdef_rel, union_def (V := M.carrier),
-        union_internal (V := M.carrier)]
+      zfdef [pack_def (V := M.carrier), pack_internal (V := M.carrier), hguide, hdef_rel]
     refine h.of_iff fun ρ _ ↦ ?_
     constructor
     · rintro ⟨p, hp, q, hq, hx, g, -, rfl, r, -, rfl, hy⟩

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomEscape.Support
 import TopologyByExample.Forcing.CohenSymmetry.Rows
 import TopologyByExample.Forcing.Definability.Choice
@@ -47,7 +48,8 @@ private theorem select_for_values {B C : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u}
     obtain ⟨y, hy, h⟩ := hex _ (apply_mem_codomain hff hr)
     refine ⟨y, hy, fun x _ hx ↦ ?_⟩
     rwa [← apply_eq_of_mem (isFunction_of_isFunc hff) hx])
-  exact ⟨g, hg, hgf, fun r hr ↦ hq r hr _ (mem_ran.mpr ⟨_, graph hff hr⟩) (graph hff hr)⟩
+  exact ⟨g, hg, hgf, fun r hr ↦ hq r hr _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hr⟩)
+    (pair_apply_mem_of_isFunc hff hr)⟩
 
 private theorem stage_family (he : e ∈ M)
     (hf : ZFSet.IsFunc (aleph2In M)
@@ -119,7 +121,7 @@ theorem exists_fresh_columns (he : e ∈ M)
   refine ⟨Y, hy, hY, ?_⟩
   rw [← heq]
   exact fun a ha n hn i hi' ht ↦ h a ha n hn i hi'
-    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hgf hr⟩, ht⟩)
+    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hr⟩, ht⟩)
 
 /-- Some position in column `a` is assigned to stage `x`. -/
 private def InColumn (j a x : ZFSet.{u}) : Prop :=
@@ -185,7 +187,7 @@ theorem exists_column_bounds (he : e ∈ M)
   rw [← heq]
   intro a ha hna n hn i hi' hx
   have ht := ZFSet.pair_mem_prod.mpr ⟨hn, hi'⟩
-  have hp := graph hi.1 (ZFSet.pair_mem_prod.mpr ⟨ha, ht⟩)
+  have hp := pair_apply_mem_of_isFunc hi.1 (ZFSet.pair_mem_prod.mpr ⟨ha, ht⟩)
   exact hna (h r hr a ha _ hx ⟨_, ht, _, mem_dom.mpr ⟨_, hp⟩, rfl, hp⟩)
 
 end TopologyByExample.Forcing.RandomEscape

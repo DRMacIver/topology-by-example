@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -73,7 +72,7 @@ theorem join (I : C.Iter f i) (J : C.Iter f j) (K : C.Iter f k) (hi : i ⊆ j) (
   have hv := J.mem_iff.mp hp
   refine ⟨_, hl.mem_left, ?_, Matches.join (j := j) ?_ ?_,
     (safe_iff I K (fun _ h ↦ hj (hi h)) hx hm he hf ht).mpr ?_⟩
-  · rw [← restrict_twice hi, splice_cut hv, hpi]
+  · rw [← restrict_restrict_of_subset hi, splice_cut hv, hpi]
   · rw [splice_cut hv]
     exact hpm
   · rw [Matches, ← guide_restrict, splice_tail hv, guide_restrict]

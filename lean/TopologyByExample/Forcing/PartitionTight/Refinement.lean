@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.PartitionTight.Submodel
 
@@ -97,7 +98,7 @@ theorem tabs_mem : tabs S hβ C Ω N ∈ M.carrier := by
   have hd := E.definable_pos
   have hL := definable_le (P S hβ)
   have h0 := (P S hβ).one_mem
-  have h1 : nd ([] : Node) ∈ M.carrier := nat_mem _
+  have h1 : nd ([] : Node) ∈ M.carrier := zfNat_mem _
   have h : Definable1 M.carrier (fun T ↦ PosF (stepSet C Ω) oneStep initial
       (ZFSet.prod Ω ZFSet.omega) (P S hβ).P (P S hβ).le T (P S hβ).one (nd []) ∧
       ∀ r ∈ (P S hβ).P, ∃ r' ∈ (P S hβ).P, (P S hβ).Le r' r ∧ ZFSet.pair r' (nd []) ∈ T) := by
@@ -178,7 +179,7 @@ theorem exists_finer (E : Ctx S hβ C Ω θ N) (hℓ : IsLine M.carrier C Ω B N
   have hU' : PosTable C Ω (P S hβ).P (P S hβ).le U s [] :=
     hU.table.mono (preord_poset _) (P S hβ).one_mem_P hsP ((P S hβ).le_one s hsP) List.prefix_rfl
   have hsQ : s ∈ quot S hβ k K := mem_quot.mpr ⟨hsP, hskK⟩
-  have h00 : nd [] ∈ M.carrier := nat_mem _
+  have h00 : nd [] ∈ M.carrier := zfNat_mem _
   obtain ⟨r, hrK, hrQ, hrD, hrs, w, s₁, hw, hlw, hon, hsl, hrT, hrU, hmeet⟩ :=
     join (P := (P S hβ).P) (D := D) (Ek.extend hK hq hqK) (E.fast hk hkb hkN hO hq hF hK hqK)
       hℓ.steep E.ne preord_quot (E.quot_mem hk hkb hkN hq hK hqK) (Ek.sub hK E.order)

@@ -111,11 +111,11 @@ theorem Omits.exists_pointList (S : Omits V R F z) (hCH : CHIn V) :
     obtain ⟨ξ, hξ, h⟩ := hes x hx
     exact ⟨ξ, hξ, apply_eq_of_mem (isFunction_of_isFunc hef) h⟩
   have hd : Definable2 V fun ξ W ↦ ZFSet.pair (apply e ξ) W ∈ F :=
-    .mem' (.pair (defTerm_apply he (.var 0)) (.var 1)) (.const hF)
+    .mem' (.pair (.apply (.const he) (.var 0)) (.var 1)) (.const hF)
   let k := ZFSet.pairSep (fun ξ W ↦ ZFSet.pair (apply e ξ) W ∈ F) (aleph1In V) (reals V)
   have hk : k ∈ V := pairSep_mem hd h1 hr
   have hik {ξ W} : In k ξ W ↔ ξ ∈ aleph1In V ∧ W ∈ reals V ∧ ZFSet.pair (apply e ξ) W ∈ F :=
-    pair_mem_sep
+    pair_mem_pairSep
   have hpt {ξ} (hξ : ξ ∈ aleph1In V) : ∃ A ∈ reals V, In k ξ A ∧
       ∃ a ∈ reals V, a ∈ z ∩ reals V ∧ Far R A a := by
     by_contra! hno
@@ -137,9 +137,10 @@ theorem Omits.exists_pointList (S : Omits V R F z) (hCH : CHIn V) :
   · -- the cluster point is the limit of a subsequence
     have hfm {n} (hn : n ∈ ZFSet.omega) : apply f n ∈ aleph1In V := apply_mem_codomain hff hn
     have hs : Definable2 V fun n m ↦ m ∈ apply e (apply f n) :=
-      .mem' (.var 1) (defTerm_apply he (defTerm_apply hf (.var 0)))
+      .mem' (.var 1) (.apply (.const he) (.apply (.const hf) (.var 0)))
     have hsm {n m} : ZFSet.pair n m ∈ ZFSet.pairSep (fun n m ↦ m ∈ apply e (apply f n)) ZFSet.omega
-        ZFSet.omega ↔ n ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧ m ∈ apply e (apply f n) := pair_mem_sep
+        ZFSet.omega ↔ n ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧ m ∈ apply e (apply f n) :=
+        pair_mem_pairSep
     obtain ⟨b, hb, hbu, x, hx, h⟩ := S.compact.2 _ (pairSep_mem hs hω hω)
     obtain ⟨ξ, hξ, rfl⟩ := hsurj hx
     refine ⟨ξ, hξ, fun A hA a ha hAa hξa m hm ↦ ?_⟩
@@ -154,14 +155,14 @@ theorem Omits.exists_pointList (S : Omits V R F z) (hCH : CHIn V) :
     have hD : Definable2 V fun n ξ ↦ ∀ A ∈ reals V, ∀ B ∈ reals V, ZFSet.pair A B ∈ R → n ∈ A →
         ZFSet.pair (apply e ξ) B ∉ F :=
       .ball' (.const hr) (.ball' (.const hr) (.imp (.mem' (.pair (.var 1) (.var 0)) (.const hR))
-        (.imp (.mem' (.var 2) (.var 1)) (.not (.mem' (.pair (defTerm_apply he (.var 3)) (.var 0))
+        (.imp (.mem' (.var 2) (.var 1)) (.not (.mem' (.pair (.apply (.const he) (.var 3)) (.var 0))
           (.const hF))))))
     obtain ⟨g, hg, hgf, h⟩ := exists_selector_of_definable hω h1 hD fun n hn ↦ by
       obtain ⟨x, hx, h⟩ := S.compact.1 n hn
       obtain ⟨ξ, hξ, rfl⟩ := hsurj hx
       exact ⟨ξ, hξ, h⟩
     have hT : Definable1 V fun x ↦ x = x := .eq' (.var 0) (.var 0)
-    have hgd : Definable2 V fun y x ↦ y = apply g x := definable_apply hg
+    have hgd : Definable2 V fun y x ↦ y = apply g x := (DefTerm.apply (.const hg) (.var 0)).graph
     obtain ⟨hE, hEc⟩ := image_countable hT hgd (fun x hx ↦ apply_mem hg hx) hω
       isCountableIn_omega h1
     refine ⟨_, hE, fun η hη ↦ (ZFSet.mem_sep.mp hη).1, hEc, fun A hA hEA a ha hAa ↦ ?_⟩

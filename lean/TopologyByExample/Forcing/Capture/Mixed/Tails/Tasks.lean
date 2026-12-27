@@ -84,7 +84,7 @@ theorem internal : w.InternalTask w.finish := by
   · have := w.ground w.s.chain.mem
     have hw : ZFSet.omega.{u} ∈ w.world.carrier := omega_mem
     unfold U
-    zfdef [hr, apply_def (V := w.world.carrier), apply_internal]
+    zfdef [hr]
   have hs : zfNat (n + 1) = insert (zfNat n) (zfNat n) := rfl
   constructor
   · rintro ⟨l, _, hl, hu⟩ K hk

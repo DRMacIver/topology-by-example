@@ -31,7 +31,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -49,7 +48,7 @@ theorem word_support (J : C.Iter f j) (hc : HasCCC M.carrier J.poset)
   have hE := he.mem
   have hd : Definable2 M.carrier fun a U ↦
       CaptureProjection.Depends J (tuples M.carrier X m) (apply E a) U := by
-    zfdef [CaptureProjection.depends_def J hT, def_app, app_mem]
+    zfdef [CaptureProjection.depends_def J hT]
   obtain ⟨U, hu, hs, hcnt, h⟩ := witness_union ha.mem (alphabet_countable ha) J.mem hd
     (fun _ ha' ↦ CaptureProjection.bounded hc (cylinders_basis hx (trans omega_mem hm))
       (he.borel _ ha'))

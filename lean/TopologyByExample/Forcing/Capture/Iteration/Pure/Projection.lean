@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Pure truth along a segment of the iteration
@@ -66,7 +67,7 @@ theorem rho_def (C : Plan V wide) (hf : f ∈ V) :
   unfold Def5 at h ⊢
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.rho f (ρ 1) (ρ 2) (ρ 3) (ρ 4)
-  rw [internal_ext (hρ 0) (C.rho_mem hf (hρ 1) (hρ 2) (hρ 3) (hρ 4))]
+  rw [eq_iff_forall_mem (hρ 0) (C.rho_mem hf (hρ 1) (hρ 2) (hρ 3) (hρ 4))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 namespace Iter

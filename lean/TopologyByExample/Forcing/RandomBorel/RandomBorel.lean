@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.RandomBorel.HitIteration
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.RandomBorel.RandomAvoid
@@ -174,8 +175,8 @@ private theorem exists_sparse (hP : HitAvoidanceIn M.carrier)
     obtain ⟨a, ha, h⟩ := exists_index H.ee_mem he hκ
     obtain ⟨a₀, ha₀, h'⟩ := exists_index H.ee_mem he₀ hκ
     obtain ⟨a₁, ha₁, h''⟩ := exists_index H.ee_mem he₁ hκ
-    obtain ⟨b, hb, hab, hab₀⟩ := exists_mem_aleph1_above ha ha₀
-    obtain ⟨c, hc, hbc, hac₁⟩ := exists_mem_aleph1_above hb ha₁
+    obtain ⟨b, hb, hab, hab₀⟩ := exists_mem_aleph1In_above ha ha₀
+    obtain ⟨c, hc, hbc, hac₁⟩ := exists_mem_aleph1In_above hb ha₁
     refine ⟨c, hc, fun p hp y hy hu ho ↦ (h p hp y hy hu ho).mono fun x hx ↦ ?_,
       fun y hy hu ho ↦ (h' _ hw₀ y hy hu ho).mono fun x hx ↦ ?_,
       fun y hy hu ho ↦ (h'' _ hw₁ y hy hu ho).mono fun x hx ↦ ?_⟩

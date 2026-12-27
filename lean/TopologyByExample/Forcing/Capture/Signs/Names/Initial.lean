@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Names.Represent
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable searches for presentations
@@ -44,10 +45,10 @@ theorem initial_unary (hs : Stored V S B) (a : Algebra S B)
     (hd : Definable2 V R) (ht : ∀ g ∈ A, Unary S B (R g)) :
     Unary S B fun x ↦ ∃ g ∈ A, apply r g ∈ η ∧ R g x := by
   let L := ZFSet.sep (fun g ↦ apply r g ∈ η) A
-  have hl : L ∈ V := sep_mem_of_definable (by zfdef [def_app, app_mem]) ha
+  have hl : L ∈ V := sep_mem_of_definable (by zfdef) ha
   have hli : HasInjectionIn V L η :=
     hasInjectionIn_of_isInjection_restrict hr hi hl ZFSet.sep_subset hv he
-      fun g hg ↦ ⟨_, (ZFSet.mem_sep.mp hg).2, graph hi.1 (ZFSet.mem_sep.mp hg).1⟩
+      fun g hg ↦ ⟨_, (ZFSet.mem_sep.mp hg).2, pair_apply_mem_of_isFunc hi.1 (ZFSet.mem_sep.mp hg).1⟩
   have ht' := hs.union hl (hasInjectionIn_trans hl hv omega_mem hli hc) hd
     fun g hg ↦ (ht _ (ZFSet.mem_sep.mp hg).1).test
   refine Test.unary (ht'.of_iff ?_) a
@@ -84,7 +85,7 @@ theorem Catalogue.earlier (C : Catalogue V S X B A E P r w c)
     hs a C.arrays C.ranks C.index (trans aleph1In_mem hη) (isOrdinal_aleph1In.isTransitive _ hη)
     (isCountableIn_of_mem_aleph1In hη) ?_ ?_
   · unfold same row
-    zfdef [def_app, app_mem]
+    zfdef
   intro g hg
   trace_def a [C.meas a hf hg]
 

@@ -137,7 +137,7 @@ theorem possible_eventually (hc : HasCCC M.carrier P)
   have hv := trans (omega_mem (M := M.carrier)) hm
   have h1 := aleph1In_mem (M := M.carrier)
   have hd : Definable2 M.carrier fun p α ↦ Thick P X m (apply f α) p := by
-    zfdef [def_thick P hx hv, def_app, app_mem]
+    zfdef [def_thick P hx hv]
   have hcode := Code.of_pred (P := P) h1 hd
     (fun _ _ _ _ h _ _ hh _ hr he ↦ hh _ hr (he.trans h))
   obtain ⟨β, hβ, hb⟩ := bounded hc hcode fun G hg ↦ by

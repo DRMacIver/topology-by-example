@@ -77,7 +77,7 @@ theorem section_tests (hJ : Forest V J) (hs : Seals V J K) :
   have hj := hJ.mem
   refine ⟨?_, fun z hz S hS ↦ ?_⟩
   · unfold SectionTest Witness
-    zfdef [def_app, app_mem, definable_common]
+    zfdef [definable_common]
   obtain ⟨u, hu, v, hv, rfl⟩ := ZFSet.mem_prod.mp hz
   obtain ⟨k, -, q, -, rfl⟩ := ZFSet.mem_prod.mp hv
   obtain ⟨m, hm, D, -, rfl, hd⟩ := hs u hu

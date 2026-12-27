@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -152,7 +153,7 @@ private theorem exists_closure (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
   · refine ⟨finSeqs_subset_dom_of_subset hst h.1, fun δ hδ h' ↦ finSeqs_subset_dom_of_subset hst
     (h.2.1 δ hδ h'), fun hct ↦ ?_⟩
     have hd := (isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.1
-    have hcs := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hct hst hd
+    have hcs := subset_of_dom_subset (TreePoset.tree_isFunction hT ht) hct hst hd
     obtain ⟨i, hi, h⟩ := h.2.2 hcs
     exact ⟨i, hi, r.mono s hs t ht hst _ h⟩
   obtain ⟨δ, hδ, hδu⟩ := hzf.2 a ha

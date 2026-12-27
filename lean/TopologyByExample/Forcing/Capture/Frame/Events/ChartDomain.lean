@@ -46,7 +46,7 @@ theorem Code.image (he : Code P U E) (hs : S ∈ M.carrier) (hu : U ∈ M.carrie
   have hr : Definable2 M.carrier R := by
     have hv := he.mem
     unfold R
-    zfdef [def_at, def_app, app_mem]
+    zfdef [def_at]
   refine ⟨_, Code.of_pred hs hr ?_, fun x t ht ↦ ?_⟩
   · rintro _ _ _ _ h _ _ ⟨u, hu, ha, e⟩
     exact ⟨u, hu, he.down h ha, e⟩

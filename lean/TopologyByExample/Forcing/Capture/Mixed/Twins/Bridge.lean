@@ -34,8 +34,6 @@ open ProperIteration
 
 variable {N N' Q : ZFSet.{u}}
 
-open CaptureVertices (app_mem def_app)
-
 /-- Corresponding series of conditions. -/
 def Mirrors (h Q Q' : ZFSet.{u}) := ∀ q, q ∈ Q' ↔ ∃ p ∈ Q, apply h p = q
 
@@ -62,7 +60,7 @@ include J₀
 /-- The image of a series is an internal set. -/
 theorem image (hq : Q ∈ V) (hs : Q ⊆ N) : ∃ Q' ∈ V, Q' ⊆ N' ∧ Mirrors h Q Q' := by
   have hv := J₀.map_mem
-  have hd : Definable1 V fun q ↦ ∃ p ∈ Q, apply h p = q := by zfdef [def_app, app_mem]
+  have hd : Definable1 V fun q ↦ ∃ p ∈ Q, apply h p = q := by zfdef
   refine ⟨_, sep_mem_of_definable hd J₀.right, ZFSet.sep_subset, fun q ↦ ?_⟩
   rw [ZFSet.mem_sep]
   exact ⟨And.right, fun hh ↦ ⟨by obtain ⟨p, hp, rfl⟩ := hh; exact J₀.forth _ (hs hp), hh⟩⟩
@@ -75,7 +73,7 @@ theorem pull (hd : Schedule V N' Y D) :
     ZFSet.pair (apply h p) C ∈ d
   have hv := J₀.map_mem
   have hy := finSubsetsIn_mem J₀.target
-  have hr : Definable3 V R := by unfold R; zfdef [def_along hv, def_app, app_mem]
+  have hr : Definable3 V R := by unfold R; zfdef [def_along hv]
   obtain ⟨E, he, hE⟩ := schedule J₀.left J₀.source hd.mem hd.count hr
       fun d hd' p hp B hb hc ↦ by
     obtain ⟨C, hc', hbc⟩ := J₀.up _ hb

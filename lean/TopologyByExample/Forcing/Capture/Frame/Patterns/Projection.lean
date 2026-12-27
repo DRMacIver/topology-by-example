@@ -94,20 +94,20 @@ def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool := f
     refine ⟨fun x hx ↦ ?_, hf.2⟩
     obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hx)
     exact ZFSet.pair_mem_prod.mpr ⟨hp, prep_mono hD h hq⟩
-  map_one := System.eval_id (prep hE wide).one_mem_P
+  map_one := apply_idFunc (prep hE wide).one_mem_P
   mono := by
     intro a ha b hb hl
-    rw [System.eval_id ha, System.eval_id hb]
+    rw [apply_idFunc ha, apply_idFunc hb]
     exact prep_le.mpr ⟨prep_mono hD h ha, prep_mono hD h hb, (prep_le.mp hl).2.2⟩
   incompat := by
     intro a ha b hb hn
-    rw [System.eval_id ha, System.eval_id hb]
+    rw [apply_idFunc ha, apply_idFunc hb]
     exact fun hc ↦ hn ((prep_compat ha hb).mpr
       ((prep_compat (prep_mono hD h ha) (prep_mono hD h hb)).mp hc))
   reduction := by
     intro a ha
     refine ⟨_, trim_prep ha hE, fun b hb hl ↦ ?_⟩
-    rw [System.eval_id hb]
+    rw [apply_idFunc hb]
     exact trim_compat ha h hl
 
 /-- The restriction of a preparation filter. -/
@@ -120,7 +120,7 @@ theorem prep_project_eq (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool
     prep_project hE G wide = (prep_inclusion hE hD h wide).preimage G := by
   ext a
   change a ∈ (prep hE wide).P ∧ a ∈ G ↔ a ∈ (prep hE wide).P ∧ apply (idFunc (prep hE wide).P) a ∈ G
-  exact and_congr_right fun ha ↦ by rw [System.eval_id ha]
+  exact and_congr_right fun ha ↦ by rw [apply_idFunc ha]
 
 /-- The projected filter is generic. -/
 theorem prep_project_generic (hG : IsGeneric (prep hD wide) G) (hE : E ∈ V) (h : E ⊆ D) :

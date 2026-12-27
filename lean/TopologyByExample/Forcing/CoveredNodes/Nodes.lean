@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Definable
 public import TopologyByExample.Forcing.CoveredNodes.Transfer
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
 
@@ -159,11 +160,6 @@ private theorem exists_systems {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSe
   obtain ⟨m1, m2, m3⟩ := hm b hb
   exact ⟨pair_mem (pair_mem hs m1) (pair_mem m2 m3), b, hb, (hT b hb _).mpr rfl⟩
 
-private theorem mem_of_pair {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h' : ({a, b} : ZFSet.{u}) ∈ V := trans h (ZFSet.mem_pair.mpr (.inr rfl))
-  exact ⟨trans h' (ZFSet.mem_pair.mpr (.inl rfl)), trans h' (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
 /-- The class is given by a first-order property. -/
 theorem exists_groundClass {M : CTM.{u}} {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S) :
     ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Ψ ∧ ∃ c ∈ M.carrier,
@@ -184,7 +180,7 @@ theorem exists_groundClass {M : CTM.{u}} {S : ZFSet.{u}} (hS : IsGroundNodes M.c
     rw [h1] at hb
     have hz := (hKm _).mpr ⟨b, hb, rfl⟩
     have hzN := trans (hs hK) hz
-    obtain ⟨J, O, hp, L, R, hq, h⟩ := h4 _ (mem_of_pair hzN).1 _ (mem_of_pair hzN).2 hz
+    obtain ⟨J, O, hp, L, R, hq, h⟩ := h4 _ (of_pair_mem hzN).1 _ (of_pair_mem hzN).2 hz
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     rw [objects_congr h1] at hEO

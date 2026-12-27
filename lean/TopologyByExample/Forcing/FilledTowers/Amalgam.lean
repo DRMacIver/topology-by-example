@@ -40,7 +40,7 @@ theorem Below.restrict (h : Below D B r p) (hα : B.Index α) (hr : r ∈ fsDoma
     Below D B (Forcing.restrict r γ) (Forcing.restrict p γ) := by
   refine ⟨fun x hx ↦ ?_, fun x hx hx2 K hK hrK ↦ ?_⟩ <;> obtain ⟨h1, h2⟩ := mem_dom_restrict.mp hx
   · exact mem_dom_restrict.mpr ⟨h.dom h1, h2⟩
-  · rw [restrict_restrict ((B.index_ordinal hγ).isTransitive _ h2)] at hrK
+  · rw [restrict_restrict_of_subset ((B.index_ordinal hγ).isTransitive _ h2)] at hrK
     rw [apply_restrict (cond_spec hα hr).1 (h.dom h1) h2, apply_restrict (cond_spec hα hp).1 h1 h2]
     exact h.rel x h1 hx2 K hK hrK
 

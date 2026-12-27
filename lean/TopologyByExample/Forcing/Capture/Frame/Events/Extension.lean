@@ -121,7 +121,7 @@ theorem cylinders_ext (h : V ⊆ W) (hx : X ∈ V) (hm : m ∈ ZFSet.omega) :
     have hi' := trans hv hi
     have hj' := trans (omega_mem (M := V)) hj
     have hk' := trans (omega_mem (M := V)) hk
-    have hd : Definable1 V fun t ↦ apply (apply t i) j = k := by zfdef [def_app, app_mem]
+    have hd : Definable1 V fun t ↦ apply (apply t i) j = k := by zfdef
     have e : A = ZFSet.sep (fun t ↦ apply (apply t i) j = k) (tuples V X m) := by
       ext t
       rw [ZFSet.mem_sep]

@@ -101,7 +101,7 @@ theorem graph : Definable2 (M.extend _ hg).carrier
   have hd : Definable2 V (fun p t ↦ p ∈ (I.quotient I.prev hg).P ∧
       (j ∉ dom p → t = Q.one) ∧
       (j ∈ dom p → t = apply (F.eval hg) (apply X (apply p j)))) := by
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   refine hd.of_iff fun ρ _ ↦ and_congr_right fun hp ↦ ?_
   by_cases hm : j ∈ dom (ρ 0)
   · have he := ((I.mem_quotient I.prev hg).mp hp).1.entry hm

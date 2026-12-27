@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Events at countably many orders
@@ -75,7 +76,7 @@ theorem layer_mem (ht : T ∈ V) : ∀ A ∈ V, ∀ n ∈ V, L.layer T A n ∈ V
 /-- Their uniform definition. -/
 theorem def_layer (ht : T ∈ V) :
     Definable3 V fun Y A n ↦ Y = L.layer T A n := by
-  refine definable_op₂ _ (L.layer_mem ht) ?_
+  refine definable3_operation _ (L.layer_mem ht) ?_
   have h : Definable3 V fun z A n ↦ ∃ p ∈ L.pool n, ∃ t ∈ T,
       z = ZFSet.pair p t ∧ ZFSet.pair (ZFSet.pair n p) t ∈ A := by zfdef [L.def_pool, L.mem]
   exact h.of_iff fun _ _ ↦ ZFSet.mem_pairSep.symm
@@ -108,7 +109,8 @@ theorem def_diff (ht : T ∈ V) {a b : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (ha : Definable3 V fun Y α n ↦ Y = a α n) (hma : ∀ α ∈ V, ∀ n ∈ V, a α n ∈ V)
     (hb : Definable3 V fun Y α n ↦ Y = b α n) (hmb : ∀ α ∈ V, ∀ n ∈ V, b α n ∈ V) :
     Definable3 V fun Y α n ↦ Y = L.difference T n (a α n) (b α n) := by
-  refine definable_op₂ _ (fun α hα n hn ↦ L.diff_mem ht (hma α hα n hn) (hmb α hα n hn) hn) ?_
+  refine definable3_operation _ (fun α hα n hn ↦ L.diff_mem ht (hma α hα n hn) (hmb α hα n hn) hn)
+    ?_
   have h : Definable3 V fun z α n ↦ z ∈ a α n ∧ ∃ p ∈ L.pool n, ∃ t ∈ T, z = ZFSet.pair p t ∧
       ∀ q ∈ L.pool n, L.le n q p → ¬ At (b α n) q t := by
     zfdef [ha, hma, hb, hmb, L.def_pool, L.mem, L.def_le, def_at]

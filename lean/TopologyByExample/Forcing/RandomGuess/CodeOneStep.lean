@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.CodeGood
 public import TopologyByExample.Forcing.RandomGuess.CodeNames
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
@@ -148,7 +149,7 @@ private noncomputable def zeroTable (P : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.prod P (ZFSet.prod ZFSet.omega (zfNat 1))
 
 private theorem mem_one {a : ZFSet.{u}} : a ∈ zfNat 1 ↔ a = zfNat 0 := by
-  rw [mem_zfNat]
+  rw [mem_zfNat_nat_iff]
   exact ⟨fun ⟨m, hm, h⟩ ↦ by obtain rfl : m = 0 := by omega
                              exact h, fun h ↦ ⟨0, by omega, h⟩⟩
 
@@ -159,7 +160,7 @@ private theorem natSet_empty : natSet.{u} ∅ = zfNat 0 := by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp (natSet_subset _ h)
     exact (zfNat_mem_natSet.mp h).elim
   · intro h
-    obtain ⟨m, hm, -⟩ := mem_zfNat.mp h
+    obtain ⟨m, hm, -⟩ := mem_zfNat_nat_iff.mp h
     exact absurd hm (Nat.not_lt_zero m)
 
 /-- A name of a sequence of empty lists. -/
@@ -198,7 +199,7 @@ private theorem relNames_zero : RelNames V Q.P (zeroTable Q.P) := by
       (hmem.mp h).2.2.trans natSet_empty.symm, fun c ↦ ?_⟩, fun F hF i ↦
         ⟨F, subset_rfl, hF, _, hmem.mpr ⟨hF, zfNat_mem_omega i, rfl⟩⟩⟩
   · change natSet ∅ ∈ V
-    exact natSet_empty ▸ nat_mem 0
+    exact natSet_empty ▸ zfNat_mem 0
   · have : valueAt ∅ c = ∅ := by
       ext s
       exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ h.elim⟩

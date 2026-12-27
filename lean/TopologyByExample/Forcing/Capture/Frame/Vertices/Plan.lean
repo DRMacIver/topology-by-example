@@ -105,7 +105,7 @@ theorem definable_at (ha : A ∈ V) : Definable2 V s.At := by
   have h1 := aleph1In_mem (M := V)
   have h := s.mem
   unfold At
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- At most one request occurs at any stage. -/
 theorem unique (hx : s.At α x) (hy : s.At α y) : x = y := by
@@ -124,7 +124,7 @@ theorem late (ha : A ∈ V) (hx : x ∈ A) (hα : α ∈ aleph1In V) :
   have hi := s.mem
   have hxv := trans ha hx
   have hd : Definable2 V fun ξ y ↦ y = apply s.index (ZFSet.pair x ξ) := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable h1 hv hd fun ξ hξ ↦ by
     refine ⟨_, ?_, rfl⟩
     have hy := apply_mem_codomain s.inj.1 (ZFSet.pair_mem_prod.mpr ⟨hx, hξ⟩)

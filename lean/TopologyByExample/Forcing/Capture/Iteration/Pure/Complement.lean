@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Limit
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.OneStep
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Pure truth respects complements on every segment
@@ -78,9 +79,10 @@ theorem Mixing.answers_from {K : C.Iter f δ} (B : Mixing K) (I : C.Iter f i) (h
       have hj := ZFSet.mem_insert j j
       have hij : i ⊆ j := (ZFSet.mem_insert_iff.mp hi).elim
         (fun he ↦ he ▸ (fun _ h ↦ h : j ⊆ j)) (K.prev.ord.isTransitive i)
-      exact B.compose_answers I K.prev hij (sub_succ _) hc
+      exact B.compose_answers I K.prev hij (subset_insert_self _) hc
         (ih j hj (K := K.stage _ hj) (fun _ h ↦ B _ (K.ord.isTransitive j hj h)) I hij
-          (hc.cut (sub_succ _)) (fun k J hik h ↦ ho k J hik (fun _ hu ↦ sub_succ _ (h hu))))
+          (hc.cut (subset_insert_self _)) (fun k J hik h ↦
+          ho k J hik (fun _ hu ↦ subset_insert_self _ (h hu))))
         (ho _ K hij fun _ h ↦ h)
     have hl : ∀ j ∈ δ, insert j j ∈ δ := by
       intro j hj

@@ -60,7 +60,7 @@ theorem def_answer (he : E ∈ V.carrier) : Definable3 V.carrier (Answer F E) :=
   have hp := F.poset.P_mem
   have h₁ := trans hp F.poset.one_mem_P
   unfold Answer Value CaptureFan.System.Pure CaptureFan.System.Often
-  zfdef [def_at, def_app, app_mem, F.definable_stem, definable_le F.poset]
+  zfdef [def_at, F.definable_stem, definable_le F.poset]
 
 /-- Each positive answer is inherited by a large set of children. -/
 theorem Answer.large (h : Answer F E s p t) :
@@ -105,7 +105,7 @@ theorem exists_answer (hmv : M ⊆ V.carrier) (ha : Alphabet M Y H)
   have hev := h.mem
   have hv := hmv ha.mem
   let R (p y : ZFSet.{u}) := ZFSet.pair j y ∈ H ∧ At (apply E (ZFSet.pair j y)) p t
-  have hd : Definable2 V.carrier R := by unfold R; zfdef [def_at, def_app, app_mem]
+  have hd : Definable2 V.carrier R := by unfold R; zfdef [def_at]
   obtain ⟨y, hy, q, hq, -, hqs, hh⟩ := CaptureFan.System.pure_finite_of_down hp hps hd ha' hf
     (fun _ _ _ h' hl ↦ ⟨h'.1, (h.borel _ h'.1).down hl h'.2⟩) fun r hr ↦ by
       obtain ⟨G, hG, hrg⟩ := exists_generic V F.poset hr.mem_left

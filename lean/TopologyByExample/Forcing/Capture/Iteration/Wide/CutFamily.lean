@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.CutClosure
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countably many coherent choices suffice
@@ -91,7 +92,7 @@ theorem cut_family (h : FixedCounts V W) (hd : δ ∈ V) (ho : δ.IsOrdinal)
     (fun _ ht ↦ h.up (hc _ ht)) hf hff
   obtain ⟨hx, hxδ, hxc⟩ := (mem_ctbl (h.sub hd)).mp hx
   have hxv := h.old _ hd _ hx hxδ hxc
-  have hh := cut_func hff hxδ
+  have hh := isFunc_restrict_of_subset hff hxδ
   have hm := restrict_mem hf hx
   have hf' := h.old _ (prod_mem hxv ht) _ hm hh.1 (graph_countable hx hxc hm hh)
   have eq {j} (hj : j ∈ X) : apply (restrict F X) j = apply F j :=

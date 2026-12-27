@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import Mathlib.Data.Set.Finite.Lattice
@@ -115,7 +116,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
     · rcases ZFSet.mem_insert_iff.mp (hμ ▸ hζ) with rfl | hζ
       · exact follows_of_sub (inj_tow ok ht hβ hgβ hK hμβ) (hnz.sub_tow hzK hμz)
       · exact (ext_of_le ok ht hβ hgβ hα hβα hr hnr hzr hμr hμβ hK hzK).2 ζ ν hx hζ
-    · obtain rfl := Book.succ_inj (hμ.symm.trans hμ')
+    · obtain rfl := eq_of_insert_self_eq (hμ.symm.trans hμ')
       exact hnz.sub_tow hzK hμz
   have hg' : ∀ γ ∈ insert η η, ∀ β ∈ γ, B.Good β := fun γ hγ β hβ ↦
     hgα β ((B.index_ordinal hα).isTransitive _ hγ hβ)
@@ -146,7 +147,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
       have hzK : z ∈ B.res K' β := ⟨hK'.upward hrK' hzα hle₁z, hzd⟩
       have hxl : ZFSet.pair ζ ν ∈ low L β := pair_mem_low.mpr ⟨hx, hζ⟩
       obtain ⟨ζ', ν', hx', hν⟩ := hlim ζ ν hx hζ
-      obtain rfl := Book.succ_inj ((hEβ ζ' ν' hx').symm.trans hμ)
+      obtain rfl := eq_of_insert_self_eq ((hEβ ζ' ν' hx').symm.trans hμ)
       have hn0 := normal_restrict hα ok hnp hp hβ
       have hp0K := hK'.upward hrK' (Book.domain_mono hα hβ hβα hp0) hle₁p
       have hμ0 := mem_dom_restrict.mpr ⟨hμp, hμβ⟩
@@ -207,7 +208,7 @@ theorem exists_covers (hF : D.Full N.carrier)
     have h1 := hEβ ζ ν h
     rcases hβ0 with h0 | ⟨μ, -, hμ, hμd⟩
     · exact (ZFSet.notMem_empty ζ (h0 ▸ h1 ▸ ZFSet.mem_insert _ _)).elim
-    · exact Book.succ_inj (hμ.symm.trans h1) ▸ hμd p hpA
+    · exact eq_of_insert_self_eq (hμ.symm.trans h1) ▸ hμd p hpA
   have hdq : dom p ⊆ dom q := fun x hx ↦ (hdq' x).mpr hx
   have hq0 := Book.restrict_mem_domain hα hβ hβα hq
   have hqK : restrict q β ∈ K := hK.upward hpK hq0 <| hqr β hβ hβα fun ζ ν h γ hγ hζ ↦ by

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Families
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Atomic tests on expressions
@@ -125,11 +126,11 @@ theorem mem_vertex (hm : m ∈ V) (e : Family V X m) (v : Variable V X m) :
   let R j k t := apply (v.get t) j = k ∧ apply p t = ZFSet.pair j k
   have hd : Definable2 V fun j t ↦ ∃ k ∈ ZFSet.omega.{u}, R j k t := by
     unfold R Variable.get
-    zfdef [def_app, app_mem]
+    zfdef
   refine (Test.ex h.mem_X hm omega_mem isCountableIn_omega hd fun j hj ↦ ?_).of_iff
     fun t ht ↦ ?_
   · have hjv := trans (omega_mem (M := V)) hj
-    have hd' : Definable2 V (R j) := by unfold R Variable.get; zfdef [def_app, app_mem]
+    have hd' : Definable2 V (R j) := by unfold R Variable.get; zfdef
     refine Test.ex h.mem_X hm omega_mem isCountableIn_omega hd' fun k hk ↦
       (v.coord _ hj _ hk).and ?_ h.mem_X hm
     exact (h.eq_const hm e (h.domain.pair (h.domain.nat hj) (h.domain.nat hk))).of_iff
@@ -138,7 +139,7 @@ theorem mem_vertex (hm : m ∈ V) (e : Family V X m) (v : Variable V X m) :
   constructor
   · rintro ⟨j, hj, k, -, hk, heq⟩
     rw [← he _ ht, heq, ← hk]
-    exact graph hf hj
+    exact pair_apply_mem_of_isFunc hf hj
   intro hx
   obtain ⟨j, hj, k, hk, eq⟩ := ZFSet.mem_prod.mp (hf.1 hx)
   exact ⟨_, hj, _, hk, apply_eq_of_mem (isFunction_of_isFunc hf) (eq ▸ hx), (he _ ht).trans eq⟩

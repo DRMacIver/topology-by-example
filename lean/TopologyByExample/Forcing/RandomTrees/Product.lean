@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomTrees.Ideals
 public import TopologyByExample.Forcing.TreePoset.Poset
@@ -187,7 +188,7 @@ theorem isDirectedIdeal_prodIdeal (hF : F ∈ V) (hf : Set.Finite {I | I ∈ F})
     fun x hx y hy ↦ ?_, fun C hC hCI hCc ↦ ?_⟩
   · have heV := trans (finSubsetsIn_mem hX) he
     obtain ⟨hes, hef⟩ := (mem_finSubsetsIn_iff hX).mp he
-    refine (mem_prodIdeal hF).mpr ⟨⟨heV, hes, CccPrecaliber.isCountableIn_of_finite heV hef⟩,
+    refine (mem_prodIdeal hF).mpr ⟨⟨heV, hes, isCountableIn_of_finite heV hef⟩,
       fun I hIF ↦ ⟨ZFSet.sep (fun a ↦ ZFSet.pair I a ∈ e) (aleph1In V), (hI I hIF).finite _
         ((mem_finSubsetsIn_iff hW).mpr ⟨ZFSet.sep_subset, ?_⟩),
         fun a ha h ↦ ZFSet.mem_sep.mpr ⟨ha, h⟩⟩⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.UniformisingRows.CodedPosets
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.QSetIteration.Model

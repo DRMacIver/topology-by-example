@@ -58,7 +58,7 @@ theorem thread (H : Cuts M.carrier i δ x) :
     Thread K i x T (fun n ↦ R.atCut (apply x n)) := by
   have hx := H.mem
   refine ⟨H, fun _ hn ↦ R.mem _ (apply_mem hx hn), ?_, fun n hn ↦ R.code _ (H.inside n hn)⟩
-  zfdef [R.defn, R.mem, apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+  zfdef [R.defn, R.mem]
 
 /-- At a limit, a propagated event meets one projected column of any final cover. -/
 theorem stabilize (B : Mixing K) (hc : C.Sound f δ) (hl : ∀ j ∈ δ, insert j j ∈ δ)

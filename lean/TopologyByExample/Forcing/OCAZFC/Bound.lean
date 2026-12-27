@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Iteration
 public import TopologyByExample.Forcing.OCAZFC.TreeCode
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
@@ -115,8 +116,8 @@ private theorem boundedRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M] {EX B TT 
   refine and_congr Iff.rfl (and_congr Iff.rfl (forall₂_congr fun r hr ↦ ?_))
   refine imp_congr (k1Raw_iff (h r hr)) (exists_congr fun i ↦ and_congr Iff.rfl
     (and_congr ⟨fun ⟨y, _, hy, hi⟩ ↦ ?_, fun hi ↦ ?_⟩ (covRaw_iff (h r hr)).not))
-  · exact (pair_mem_iff_apply hb hr).mp hy ▸ hi
-  · exact ⟨_, apply_mem_codomain hb hr, (pair_mem_iff_apply hb hr).mpr rfl, hi⟩
+  · exact (pair_mem_iff_eq_apply hb hr).mp hy ▸ hi
+  · exact ⟨_, apply_mem_codomain hb hr, (pair_mem_iff_eq_apply hb hr).mpr rfl, hi⟩
 
 section Extension
 
@@ -192,11 +193,11 @@ private theorem exists_universalCode (N : Set ZFSet.{u}) [TransitiveModel N] :
     have hrf := ((mem_ocaNames hc).mp hr).2
     refine ⟨_, apply_mem_codomain hrf hk, fun r' _ k' _ he ↦ ?_⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact (pair_mem_iff_apply hrf hk).mpr rfl
+    exact (pair_mem_iff_eq_apply hrf hk).mpr rfl
   refine ⟨τ, (mem_ocaNames hD).mpr ⟨hτ, hτf⟩, fun g r hr k ↦ ?_⟩
   rw [mem_ocaVal, mem_ocaVal, ZFSet.pair_mem_prod, and_iff_right hr]
   refine and_congr_right fun hk ↦ ?_
-  rw [(pair_mem_iff_apply ((mem_ocaNames hc).mp hr).2 hk).mp
+  rw [(pair_mem_iff_eq_apply ((mem_ocaNames hc).mp hr).2 hk).mp
     (hs _ (ZFSet.pair_mem_prod.mpr ⟨hr, hk⟩) r hr k hk rfl)]
 
 /-- **Names, a ground model bound and a condition forcing it.** -/
@@ -261,10 +262,10 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
     constructor
     · intro h
       obtain ⟨y, -, hy, hpy⟩ := h i hi p hp rfl
-      exact (pair_mem_iff_apply hxf hi).mp hy ▸ hpy
+      exact (pair_mem_iff_eq_apply hxf hi).mp hy ▸ hpy
     · intro h i' _ p' _ he
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      have hy := (pair_mem_iff_apply hxf hi).mpr rfl
+      have hy := (pair_mem_iff_eq_apply hxf hi).mpr rfl
       exact ⟨_, oca_snd_mem_of_pair_mem (TransitiveModel.trans hx hy), hy, h⟩
   obtain ⟨τ, hτ, hτv⟩ := exists_ocaNames hG hD₂ hEX ZFSet.sep_subset
   obtain ⟨τB, hτB, hτBv⟩ := exists_ocaNames hG (prod_mem hFS hFS) hB hBs
@@ -289,7 +290,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
       ((k1Raw_iff (hTT g r hr)).mp (hno ∅ h0).1) fun x hxr ↦ ?_)
     obtain ⟨i, hix⟩ := mem_ran.mp hxr
     have hi : i ∈ aleph2In M.carrier := (ZFSet.pair_mem_prod.mp (hxf.1 hix)).1
-    obtain rfl := (pair_mem_iff_apply hxf hi).mp hix
+    obtain rfl := (pair_mem_iff_eq_apply hxf hi).mp hix
     obtain ⟨n, hn, h⟩ := (covRaw_iff (hTT g r hr)).mp (hno i hi).2
     exact ⟨n, hn, fun s hs hsx ↦ h s hs fun p hp ↦
       (hEXiff i hi p ((hxreal hi).1 (hsx hp))).mpr (hsx hp)⟩
@@ -319,7 +320,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
         val K ν = ocaVal D σ (genericSet P₂ K) := by
     have hσM := ((mem_ocaNames hD).mp hσ).1
     obtain ⟨ν, hν, hn, h⟩ := exists_name_of_relation (Q := P₂) (R := fun k t ↦ t ∈ apply σ k) hD
-      (by zfdef [CaptureVertices.def_app, CaptureVertices.app_mem])
+      (by zfdef)
     refine ⟨ν, hν, hn, fun K hK ↦ ZFSet.ext fun k ↦ (h K hK k).trans ?_⟩
     simp only [mem_ocaVal, mem_genericSet hK.subset, and_comm]
   obtain ⟨σX, hσX, hσXN, hσXv⟩ := hname hD₂ hτ

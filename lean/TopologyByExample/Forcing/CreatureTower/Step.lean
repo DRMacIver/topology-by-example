@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Mathias.CoidealReal
 public import TopologyByExample.Forcing.Mathias.Positive
 public import TopologyByExample.Forcing.Mathias.CoidealProper
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperModels.Reals
 
@@ -193,7 +194,7 @@ theorem towerSet_decides (hG : IsGeneric (coidealPoset hH) G) (hf : f ∈ N)
       (h k hk hak), fun b hb hab k hk hbk ↦ ?_⟩
     have hko := (towerSet_inf hG).1 hk
     obtain ⟨b, rfl⟩ := mem_omega_iff.mp ((towerSet_inf hG).1 hb)
-    exact hR _ (h _ hb hab) k (h k hk (mem_trans_omega hko hab hbk)) hbk _
+    exact hR _ (h _ hb hab) k (h k hk (mem_trans_of_mem_omega hko hab hbk)) hbk _
       (mem_ran.mpr ⟨_, hp (n := b + 1)⟩) (hp (n := b + 1))
 
 end Filter

@@ -62,8 +62,7 @@ theorem def_entry {hκ : κ ∈ Λ.δ} (hf : Name (Λ.hor hκ) f) (hp : p ∈ (�
       (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
   have hc : ∀ x ∈ M.carrier, check ∅ x ∈ M.carrier := fun _ h ↦ check_mem (empty_mem _) h
   unfold Entry Read triple
-  zfdef [hn, definable_le (Λ.hor hκ),
-    apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+  zfdef [hn, definable_le (Λ.hor hκ)]
   refine location.forced_term ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> zfdef [hck, hc]
 
 /-- Select one witness for each index which admits one. -/

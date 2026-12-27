@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Inverse
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Symbols
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Substitution maps on powers
@@ -37,11 +38,11 @@ theorem func_ext {Y : ZFSet.{u}} (hu : ZFSet.IsFunc m X u) (hv : ZFSet.IsFunc m 
   · intro h
     obtain ⟨i, hi, x, -, rfl⟩ := ZFSet.mem_prod.mp (hu.1 h)
     rw [← apply_eq_of_mem (isFunction_of_isFunc hu) h, he i hi]
-    exact graph hv hi
+    exact pair_apply_mem_of_isFunc hv hi
   intro h
   obtain ⟨i, hi, x, -, rfl⟩ := ZFSet.mem_prod.mp (hv.1 h)
   rw [← apply_eq_of_mem (isFunction_of_isFunc hv) h, ← he i hi]
-  exact graph hu hi
+  exact pair_apply_mem_of_isFunc hu hi
 
 omit [TransitiveModel V] in
 /-- The value of a symbol is unique. -/
@@ -87,7 +88,7 @@ theorem def_acts (hx : X ∈ V) (hm : m ∈ V) (hn : n ∈ V) :
   have hu := tuples_mem _ hx _ hm
   have ht := tuples_mem _ hx _ hn
   unfold Acts
-  zfdef [def_fills hm, def_app, app_mem]
+  zfdef [def_fills hm]
 
 /-- Every pattern has an internal interpretation. -/
 theorem acts_exists (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega)

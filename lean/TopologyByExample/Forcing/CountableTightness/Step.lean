@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Chain
 public import TopologyByExample.Forcing.CountableTightness.Heights
 public import TopologyByExample.Forcing.CountableTightness.Transfer
@@ -30,7 +31,7 @@ namespace TopologyByExample.Forcing.SpacePromise
 
 open TransitiveModel TreePoset PPointLimit ProperIteration
 open FarRelationRows (fst snd sup ht pro fst_pair snd_pair fst_mem snd_mem sup_mem ht_mem pro_mem
-  definable_fst definable_snd definable_sup definable_ht definable_pro definable_apply)
+  definable_fst definable_snd definable_sup definable_ht definable_pro)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X U A : ZFSet.{u}}
 variable {K K₁ K₂ T T' ζ a' b e f h i j p q r s t u x y z γ θ Φ : ZFSet.{u}}
@@ -43,7 +44,8 @@ def stages (V : Set ZFSet.{u}) [TransitiveModel V] (X U A K ζ : ZFSet.{u}) : ZF
 
 /-- The members of the set of stages. -/
 theorem mem_stages : ZFSet.pair p T ∈ stages V X U A K ζ ↔
-    p ∈ conds V X U A ∧ T ∈ powersetIn V (cells V X) ∧ p ∈ K ∧ Good V X U A K ζ T := pair_mem_sep
+    p ∈ conds V X U A ∧ T ∈ powersetIn V (cells V X) ∧ p ∈ K ∧ Good V X U A K ζ T :=
+    pair_mem_pairSep
 
 /-- One step of the construction, for the element `z` of the submodel. -/
 def Step (V : Set ZFSet.{u}) [TransitiveModel V] (X U A K h z x y : ZFSet.{u}) : Prop :=
@@ -78,16 +80,14 @@ theorem definable_step (hK : K ∈ V) (hh : h ∈ V) : Definable3 V (Step V X U 
   have h3 := S.conds_mem
   have h4 := S.definable_condLe
   have h5 := S.definable_within
-  have h6 := definable_apply hh
-  have h7 := definable_mv hX hh
+  have h6 := definable_mv hX hh
   unfold Step Kept Often ApartAt At
-  zfdef [h4, h5, definable_fst, definable_snd, definable_sup, definable_pro, h6, h7] <;>
+  zfdef [h4, h5, definable_fst, definable_snd, definable_sup, definable_pro, h6] <;>
     first
     | exact fun _ ↦ fst_mem
     | exact fun _ ↦ snd_mem
     | exact fun _ ↦ sup_mem
     | exact fun _ ↦ pro_mem
-    | exact fun _ ↦ apply_mem hh
     | exact fun _ hT ↦ ((mem_powersetIn (cells_mem hX)).mp (mv_mem hX hh hT)).1
 
 /-- A promise can be kept with a smaller zone. -/

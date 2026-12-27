@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Glue
 public import TopologyByExample.Forcing.AutomorphismModels.Reflect
+import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reflection of locally induced automorphisms
@@ -97,9 +98,9 @@ theorem ofFun_sterm (hF : F ∈ N)
     have h3 : st (T fun n ↦ ρ (n + 1)) = x := by
       rw [← Set.ext he, st_rd ((mem_powersetIn omega_mem).mp hx).2]
     change de ℕ (ρ 0) ∈ ofFun F (T fun n ↦ ρ (n + 1))
-    rw [ofFun, h3, ← (pair_mem_iff_apply hf hx).mp hxy]
+    rw [ofFun, h3, ← (pair_mem_iff_eq_apply hf hx).mp hxy]
     exact hn
-  · exact fun hn ↦ ⟨_, hr, _, apply_mem_codomain hf hr, (pair_mem_iff_apply hf hr).mpr rfl,
+  · exact fun hn ↦ ⟨_, hr, _, apply_mem_codomain hf hr, (pair_mem_iff_eq_apply hf hr).mpr rfl,
       fun n ↦ by rw [rd_st], hn⟩
 
 theorem img_sterm {g : (ℕ → ZFSet.{u}) → Set (ℕ × ℕ)} {T : (ℕ → ZFSet.{u}) → Set ℕ}
@@ -266,7 +267,7 @@ theorem ReflectsTo.self (hF : F ∈ N)
 /-- On the sets in the model a function agrees with its restriction. -/
 theorem ReflectsTo.ofFun_below (h : ReflectsTo N F) (hF : Forcing.IsFunction F) {A : Set ℕ}
     (hA : FilterMiller.Real N A) : ofFun (below N F) A = ofFun F A := by
-  have h1 := (pair_mem_iff_apply h.func (st_mem hA)).mpr rfl
+  have h1 := (pair_mem_iff_eq_apply h.func (st_mem hA)).mpr rfl
   rw [ofFun, ofFun, apply_eq_of_mem hF (pair_mem_below.mp h1).2]
 
 theorem ReflectsTo.inducedOn_iff (h : ReflectsTo N F) (hF : Forcing.IsFunction F) :
@@ -303,7 +304,7 @@ theorem InducedOn.exists_inducesMap (hg : FilterMiller.Real N g)
     exact absurd (hb n (hm.mp h1)) (not_le.mpr (zfNat_mem_iff.mp hbn))
   · obtain ⟨hxN, hxs⟩ := (mem_powersetIn omega_mem).mp hx
     have h1 := h.2 (rd ℕ x) (show st _ ∈ N from (st_rd hxs).symm ▸ hxN) (subset_univ _)
-    rw [ofFun, st_rd hxs, ← (pair_mem_iff_apply hf hx).mp hxx, almostEq_iff_eventually,
+    rw [ofFun, st_rd hxs, ← (pair_mem_iff_eq_apply hf hx).mp hxx, almostEq_iff_eventually,
       eventually_atTop] at h1
     obtain ⟨b, hb⟩ := h1
     refine ⟨_, zfNat_mem_omega b, fun n hn hbn ↦ ?_⟩
@@ -420,10 +421,10 @@ theorem exists_closureTest (hE : RealNames M.carrier E) (hCH : CHIn M.carrier) {
       ZFSet.{u}), n ∈ x ↔ i ∈ aleph2In M.carrier ∧ n ∈ realAt E (gs (G := G) B.index_top) i) ∧
         ZFSet.pair x y ∈ W) (by zfdef [h1]) fun i hi ↦
       ⟨_, apply_mem_codomain hWf (hm hi), _, hm hi, fun n _ ↦ (and_iff_right hi).symm,
-        (pair_mem_iff_apply hWf (hm hi)).mpr rfl⟩
+        (pair_mem_iff_eq_apply hWf (hm hi)).mpr rfl⟩
   obtain ⟨f, hf, hff, hfs⟩ := hE.exists_code hG hu huf
   refine ⟨_, (hE.closureTest hCH).and (ClosureTest.of_bound (R := fun i j ↦ ZFSet.pair i j ∈ f)
-    (by zfdef) fun i hi ↦ ⟨_, apply_mem_codomain hff hi, (pair_mem_iff_apply hff hi).mpr rfl⟩),
+    (by zfdef) fun i hi ↦ ⟨_, apply_mem_codomain hff hi, (pair_mem_iff_eq_apply hff hi).mpr rfl⟩),
     fun α hα hb hcl x hx ↦ ?_⟩
   have hαs := isOrdinal_aleph2In.isTransitive _ hα
   have hRC : ClosedFor (RealClosed M.carrier E) α := hcl.mono fun _ _ h ↦ h.1
@@ -432,11 +433,11 @@ theorem exists_closureTest (hE : RealNames M.carrier E) (hCH : CHIn M.carrier) {
   have hfi : apply f i ∈ α := by
     obtain ⟨γ, -, hiγ, h5⟩ := hcl i hi
     obtain ⟨j, hj, h6⟩ := h5.2 i hiγ
-    exact (pair_mem_iff_apply hff (hαs hi)).mp h6 ▸ hj
+    exact (pair_mem_iff_eq_apply hff (hαs hi)).mp h6 ▸ hj
   obtain ⟨y, hy, h5, h6⟩ := hus i (hαs hi)
   have h7 : apply W (realAt E (gs (G := G) B.index_top) i) = apply u i := by
     rw [← he hy h5 (hαs hi)]
-    exact ((pair_mem_iff_apply hWf hy).mp h6).symm
+    exact ((pair_mem_iff_eq_apply hWf hy).mp h6).symm
   rw [hE.realAt_stage hG hα hRC hi, h7, ← hfs i (hαs hi), ← hE.realAt_stage hG hα hRC hfi]
   exact hE.realAt_mem (ground_subset hG (B.index_lt hα)) (gs_mem hG (B.index_lt hα)) (hαs hfi)
 

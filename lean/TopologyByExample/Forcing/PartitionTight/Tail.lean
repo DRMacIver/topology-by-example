@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.SuccFilter
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.PartitionTight.Submodel
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
@@ -259,7 +260,7 @@ theorem fullTable (hK : IsGeneric (stage S hγ) K) (hst : stepSet C Ω ∈ M.car
     FullTable ((csIterStageQ M S hγ).eval hK) C Ω (val K Y) := by
   subst hp
   have hγs : γ ⊆ insert γ γ := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h00 : nd [] ∈ M.carrier := nat_mem _
+  have h00 : nd [] ∈ M.carrier := zfNat_mem _
   refine ⟨hY.posTable hK hst hTM (P S hs).one_mem_P hT.table _, fun y hy ↦ ?_⟩
   obtain ⟨b, hb, -, σ, hσ, rfl⟩ := realize hK hK.one_mem hy
   obtain ⟨h1, h2, h3⟩ := csIter_succ_insert S hγ hs hσ

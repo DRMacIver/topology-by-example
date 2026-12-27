@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Certificates.Decode
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Model.Naturals
 
@@ -45,8 +46,8 @@ def data (q d j : ℕ) : ZFSet.{u} :=
     (zfNat (w d j)) (zfNat (q * w 4 j)) (zfNat (2 ^ (q + 1)))
 
 theorem data_in (q d j : ℕ) : data q d j ∈ V :=
-  pair_mem (pair_mem (nat_mem _) (nat_mem _)) (pair_mem (nat_mem _)
-    (pair_mem (pair_mem (nat_mem _) (nat_mem _)) (pair_mem (nat_mem _) (nat_mem _))))
+  pair_mem (pair_mem (zfNat_mem _) (zfNat_mem _)) (pair_mem (zfNat_mem _)
+    (pair_mem (pair_mem (zfNat_mem _) (zfNat_mem _)) (pair_mem (zfNat_mem _) (zfNat_mem _))))
 
 /-- The numeric record indexed by a pair of parameters and a place. -/
 def Address (a i x : ZFSet.{u}) : Prop :=
@@ -101,8 +102,9 @@ theorem pass_iff (q d j : ℕ) (t : ZFSet.{u}) :
     obtain ⟨u, rfl, rfl, rfl, rfl, hu⟩ := decode hs
     exact ⟨u, ht, (tests V u d hu).mp h⟩
   · rintro ⟨u, rfl, hu⟩
-    exact ⟨_, nat_mem _, _, nat_mem _, _, nat_mem _, _, nat_mem _, _, nat_mem _, _, nat_mem _,
-      _, nat_mem _, rfl, _, pack_pos_in _, _, u.group_in, _, u.graph_in, _, pack_pos_in _,
+    exact ⟨_, zfNat_mem _, _, zfNat_mem _, _, zfNat_mem _, _, zfNat_mem _, _, zfNat_mem _, _,
+      zfNat_mem _,
+      _, zfNat_mem _, rfl, _, pack_pos_in _, _, u.group_in, _, u.graph_in, _, pack_pos_in _,
       rfl, ⟨pack_sub _, (all_pack.mpr (fun _ _ ↦ pack_sub _)), u.graph_func hu.good.mem,
         pack_sub _⟩, (tests V _ _ hu.good.mem).mpr hu⟩
 

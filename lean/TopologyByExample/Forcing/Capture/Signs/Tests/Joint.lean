@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Tests.Preserves
 public import TopologyByExample.Forcing.Capture.Signs.Tests.RecordNames
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Joint positivity of finite requests
@@ -49,7 +50,7 @@ theorem Naming.fresh (h : Naming S B E W U t A c) (ht : t ∈ S)
     (hu : Ultra V U) {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) :
     ∀ᶠ l in letters hu, ∀ f ∈ A, ∀ g ∈ A, ∀ i ∈ m, atLetter f t l ≠ atLetter g t i := by
   refine h.listed.1.eventually_all.mpr fun f hf ↦ h.listed.1.eventually_all.mpr fun g hg ↦ ?_
-  exact (nat_finite hm).eventually_all.mpr fun i hi ↦
+  exact (finite_of_mem_omega hm).eventually_all.mpr fun i hi ↦
     h.moving f hf _ ((h.arrays _ hg).name ht (isOrdinal_omega.isTransitive _ hm hi))
 
 /-- A row passes all the tests based on earlier pools. -/

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.Cohen.ChainCondition
 import TopologyByExample.Forcing.Cohen.ClubGuessing
@@ -59,7 +60,7 @@ theorem Reaching.extend_of_proper (hQ : IsProperIn M.carrier Q) (hcc : HasAleph2
       obtain ⟨y, hy, -, h⟩ := hP.cofinal x (e2.symm ▸ hx)
       exact ⟨y, e2 ▸ hy, h⟩
   have hR := ClosureTest.of_bound (M := M.carrier) (R := fun i j ↦ ZFSet.pair i j ∈ g) (by zfdef)
-    fun i hi ↦ ⟨_, apply_mem_codomain hgf hi, (pair_mem_iff_apply hgf hi).mpr rfl⟩
+    fun i hi ↦ ⟨_, apply_mem_codomain hgf hi, (pair_mem_iff_eq_apply hgf hi).mpr rfl⟩
   obtain ⟨α, hα, hαT, hb, hc⟩ := hT _ hR
   have hακ := isOrdinal_aleph2In.isTransitive _ hα
   refine ⟨α, e2.symm ▸ hα, hαT, CountablyBounded.extend _ hQ hG (trans aleph2In_mem hα) hb,
@@ -68,7 +69,7 @@ theorem Reaching.extend_of_proper (hQ : IsProperIn M.carrier Q) (hcc : HasAleph2
   obtain ⟨δ, -, hγδ, hδ⟩ := hc γ hγ
   obtain ⟨j, hj, hij⟩ := hδ γ hγδ
   obtain ⟨y, hy, hPy⟩ := hgP γ (hακ hγ)
-  rw [← (pair_mem_iff_apply hgf (hακ hγ)).mp hij] at hy
+  rw [← (pair_mem_iff_eq_apply hgf (hακ hγ)).mp hij] at hy
   have hyα := (isOrdinal_aleph2In.mem hα).isTransitive _ hj hy
   exact ⟨γ, hγ, hβγ, hP.mono γ (e2.symm ▸ hακ hγ) y (e2.symm ▸ hακ hyα) α (e2.symm ▸ hα) hyα hPy⟩
 

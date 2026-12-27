@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseBorel
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pull
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Pulling Borel events to the last forcing
@@ -45,12 +46,12 @@ theorem test_up {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 theorem assemble_extension (hG : IsGeneric J.prev.poset G) (hK : IsGeneric (L.system hG).poset K) :
     (M.extend _ (L.assemble_generic hG hK)).carrier =
       ((M.extend _ hG).extend _ hK).carrier :=
-  (L.dense hG).assemble_extension (sub_succ _) hK
+  (L.dense hG).assemble_extension (subset_insert_self _) hK
 
 /-- The pullback of a Borel name to the final tree forcing is Borel. -/
 theorem pull_borel (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (hG : IsGeneric J.prev.poset G) (he : Borel J.poset X m E) :
     Borel (L.system hG).poset X m (L.pull hG (tuples M.carrier X m) E) :=
-  (L.dense hG).pull_borel (sub_succ _) hx hm he
+  (L.dense hG).pull_borel (subset_insert_self _) hx hm he
 
 end TopologyByExample.Forcing.CaptureSucc

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.FiniteCharts
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Expressing a dyadic measure bound in the language of sets
@@ -84,8 +85,8 @@ theorem powerSet_iff {a b : ZFSet.{u}} (ha : a ∈ N) (hb : b ∈ N) :
 open TransitiveModel in
 theorem budget_iff {W : ZFSet.{u}} (hW : W ∈ N) (n m : ℕ) :
     budget N (zfNat n) (zfNat m) W ↔ size W * 2 ^ n ≤ 2 ^ m := by
-  have hn := powersetIn_mem (nat_mem (N := N) n)
-  have hm := powersetIn_mem (nat_mem (N := N) m)
+  have hn := powersetIn_mem (zfNat_mem (M := N) n)
+  have hm := powersetIn_mem (zfNat_mem (M := N) m)
   have ht := TransitiveModel.prod_mem hW hn
   have hi := hasInjectionIn_iff_size ht hm (by
     rw [size_powersetIn]
@@ -93,10 +94,10 @@ theorem budget_iff {W : ZFSet.{u}} (hW : W ∈ N) (n m : ℕ) :
   rw [size_prod, size_powersetIn, size_powersetIn] at hi
   constructor
   · rintro ⟨p, hp, q, hq, t, _, ha, hb, rfl, hc⟩
-    rw [(powerSet_iff (nat_mem _) hp).mp ha, (powerSet_iff (nat_mem _) hq).mp hb] at hc
+    rw [(powerSet_iff (zfNat_mem _) hp).mp ha, (powerSet_iff (zfNat_mem _) hq).mp hb] at hc
     exact hi.mp hc
   · intro h
-    exact ⟨_, hn, _, hm, _, ht, (powerSet_iff (nat_mem _) hn).mpr rfl,
-      (powerSet_iff (nat_mem _) hm).mpr rfl, rfl, hi.mpr h⟩
+    exact ⟨_, hn, _, hm, _, ht, (powerSet_iff (zfNat_mem _) hn).mpr rfl,
+      (powerSet_iff (zfNat_mem _) hm).mpr rfl, rfl, hi.mpr h⟩
 
 end TopologyByExample.Forcing.Reflection

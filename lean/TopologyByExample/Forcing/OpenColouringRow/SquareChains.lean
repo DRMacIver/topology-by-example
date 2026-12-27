@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CoherentTree.Branches
@@ -75,13 +76,6 @@ private theorem Low.mono {O δ' : ZFSet.{u}} (h : Low O t δ) (hs : δ ⊆ δ') 
 
 private theorem High.mono {δ' : ZFSet.{u}} (h : High t δ) (hs : δ' ⊆ δ) : High t δ' :=
   fun b hb ↦ h b (hs hb)
-
-private theorem exists_sup {α β : ZFSet.{u}} (hα : α ∈ aleph1In N) (hβ : β ∈ aleph1In N) :
-    ∃ γ ∈ aleph1In N, α ⊆ γ ∧ β ⊆ γ := by
-  have ho := isOrdinal_aleph1In (M := N)
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (ho.mem hβ) with h | rfl | h
-  exacts [⟨β, hβ, (ho.mem hβ).isTransitive _ h, fun _ h ↦ h⟩, ⟨α, hα, fun _ h ↦ h, fun _ h ↦ h⟩,
-    ⟨α, hα, fun _ h ↦ h, (ho.mem hα).isTransitive _ h⟩]
 
 /-- A set of pairwise comparable nodes whose heights belong to a countable set is countable. -/
 private theorem countable_of_heights (hT : IsBinarySouslinTreeIn N T) {K : Set ZFSet.{u}}
@@ -201,7 +195,7 @@ private theorem false_of_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) 
       (R := fun s α ↦ Low O s α) (by unfold Low; zfdef) fun s hs ↦ by
         obtain ⟨α, hα, h, -⟩ := exists_height hT (ZFSet.mem_sep.mp hs).1
         exact ⟨α, hα, h⟩
-    obtain ⟨γ, hγ, h1, h2⟩ := exists_sup hα hδ
+    obtain ⟨γ, hγ, h1, h2⟩ := exists_aleph1In_upper hα hδ
     obtain ⟨v, hv, hvu, s, hs, hsγ, hvs⟩ := hu γ hγ u₀ hu₀ hup
     obtain ⟨β, hβ, hsβ⟩ := hαB s (ZFSet.mem_sep.mpr ⟨hs, hsγ.mono h2, v, hv, hvu, hvs⟩)
     obtain ⟨c, hc, h⟩ := hsγ β (h1 hβ)
@@ -220,7 +214,7 @@ private theorem false_of_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) 
       (h1 : ¬ s ⊆ t) (h2 : ¬ t ⊆ s) : ZFSet.pair u v ∈ Z := by
     obtain ⟨α, hα, h3, -⟩ := exists_height hT hs
     obtain ⟨β, hβ, h4, -⟩ := exists_height hT ht
-    obtain ⟨γ, hγ, h5, h6⟩ := exists_sup hα hβ
+    obtain ⟨γ, hγ, h5, h6⟩ := exists_aleph1In_upper hα hβ
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩, γ, hγ, u, hu, v, hv, rfl, hup, hvp,
       s, hs, t, ht, h, h', h1, h2, h3.mono h5, h4.mono h6⟩
   obtain ⟨A, hA, hAZ, hAm⟩ := exists_max_antichain_in_subset (prodPoset Q Q) hZ

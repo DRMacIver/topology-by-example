@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.Model.DependentChoice
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A countable set of cuts closed over supports
@@ -35,14 +37,6 @@ variable {δ T X A F i j k t : ZFSet.{u}}
 
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-/-- Restricting a function to a subset of its domain. -/
-theorem cut_func (hf : ZFSet.IsFunc A T F) (h : X ⊆ A) : ZFSet.IsFunc X T (restrict F X) := by
-  refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
-  · obtain ⟨hz, i, hi, t, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (hf.1 hz)).2⟩
-  obtain ⟨t, ht, hu⟩ := hf.2 i (h hi)
-  exact ⟨_, pair_mem_restrict.mpr ⟨ht, hi⟩, fun _ he ↦ hu _ (pair_mem_restrict.mp he).1⟩
-
 /-- A closed set of cuts exists at each nonzero limit. -/
 theorem cut_closure (hd : δ ∈ V) (h0 : ∅ ∈ δ) (hl : ∀ k ∈ δ, insert k k ∈ δ)
     (ht : T ∈ V) (hc : ∀ t ∈ T, IsCountableIn V t)
@@ -58,12 +52,12 @@ theorem cut_closure (hd : δ ∈ V) (h0 : ∅ ∈ δ) (hl : ∀ k ∈ δ, insert
     intro n _ x hx
     obtain ⟨hx, hxδ, hxc⟩ := (mem_ctbl hd).mp hx
     have hm := restrict_mem hf hx
-    have hh := cut_func hff hxδ
+    have hh := isFunc_restrict_of_subset hff hxδ
     let D := dom (ZFSet.sUnion (ran (restrict F x)))
     have hD : D ∈ V := dom_mem (sUnion_mem (ran_mem hm))
     have hC : IsCountableIn V D := by
       apply dom_countable (sUnion_mem (ran_mem hm))
-      apply isCountableIn_sUnion_of_isCountableIn (ran_mem hm) (values_countable hx hxc hm hh)
+      apply isCountableIn_sUnion_of_isCountableIn (ran_mem hm) (isCountableIn_ran hx hxc hm hh)
       intro t ht
       exact hc _ (ZFSet.pair_mem_prod.mp (hh.1 (mem_ran.mp ht).choose_spec)).2
     let y := ZFSet.sep (fun i ↦ ∃ k ∈ D, i = insert k k) δ
@@ -81,7 +75,7 @@ theorem cut_closure (hd : δ ∈ V) (h0 : ∅ ∈ δ) (hl : ∀ k ∈ δ, insert
     (ZFSet.pair_mem_prod.mp (hgg.1 (mem_ran.mp hx).choose_spec)).2
   refine ⟨_, (mem_ctbl hd).mpr ⟨sUnion_mem (ran_mem hg), ?_,
     isCountableIn_sUnion_of_isCountableIn (ran_mem hg)
-      (values_countable omega_mem isCountableIn_omega hg hgg)
+      (isCountableIn_ran omega_mem isCountableIn_omega hg hgg)
       (fun _ h ↦ ((mem_ctbl hd).mp (hm h)).2.2)⟩, ?_, ?_⟩
   · intro i hi
     obtain ⟨_, h, hi⟩ := ZFSet.mem_sUnion.mp hi

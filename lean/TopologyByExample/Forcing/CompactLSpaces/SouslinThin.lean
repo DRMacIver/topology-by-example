@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Model
@@ -68,10 +69,10 @@ theorem isThinTree_of_souslin (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) (hS
     have hdx := h.isOrdinal_dom (hST hx)
     have hdy := h.isOrdinal_dom (hST hy)
     rcases (ho.mem hdx).mem_trichotomous (ho.mem hdy) with h' | h' | h'
-    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom hf hxz hyz
+    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz
         ((ho.mem hdy).isTransitive _ h')⟩)
-    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom hf hxz hyz fun _ h ↦ h' ▸ h⟩)
-    · exact .inr (mem_incl.mpr ⟨hy, hx, subset_of_dom hf hyz hxz
+    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz fun _ h ↦ h' ▸ h⟩)
+    · exact .inr (mem_incl.mpr ⟨hy, hx, subset_of_dom_subset hf hyz hxz
         ((ho.mem hdx).isTransitive _ h')⟩)
   below y hy := by
     have ho := isOrdinal_aleph1In (M := V)

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
@@ -244,16 +246,6 @@ theorem mem_down : ZFSet.pair a t ∈ D.down C ↔ a ∈ fins V ∧ t ∈ D.S.P 
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h.1, h.2, hp⟩
   · exact fun ⟨h, h', hp⟩ ↦ ⟨⟨h, h'⟩, a, h, t, h', rfl, hp⟩
-
-theorem definable_insert : Definable3 V fun y a b ↦ y = insert a b := by
-  have h : Definable3 V fun y a b ↦ a ∈ y ∧ b ⊆ y ∧ ∀ z ∈ y, z = a ∨ z ∈ b := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ?_, fun h ↦ ?_⟩
-  · ext z
-    rw [ZFSet.mem_insert_iff]
-    exact ⟨h₃ z, fun h ↦ h.elim (fun h ↦ h ▸ h₁) fun h ↦ h₂ h⟩
-  · rw [h]
-    exact ⟨ZFSet.mem_insert _ _, fun z hz ↦ ZFSet.mem_insert_of_mem _ hz,
-      fun z hz ↦ ZFSet.mem_insert_iff.mp hz⟩
 
 theorem definable_posW : DefinablePred V fun ρ ↦ D.PosW (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
   have h₁ := definable1_isCountableIn (M := V)

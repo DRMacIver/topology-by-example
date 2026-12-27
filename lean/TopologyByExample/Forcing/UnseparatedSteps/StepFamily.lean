@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.Combinatorics.PressingDown
@@ -227,7 +228,7 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
   have hsub {D : ZFSet.{u}} (hD : D ∈ 𝒟) : D ⊆ ZFSet.omega :=
     ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp hD).1).2
   have h𝒟c : IsCountableIn N 𝒟 := hasInjectionIn_trans h𝒟 hB hω
-    (ProperPreservation.hasInjectionIn_of_determined h𝒟 hB hR
+    (hasInjectionIn_of_selector h𝒟 hB hR
       (fun D hD ↦ (ZFSet.mem_sep.mp hD).2) fun D hD D' hD' s _ h h' ↦ ZFSet.ext fun i ↦
         ⟨fun hi ↦ (h' i (hsub hD hi)).mpr ((h i (hsub hD hi)).mp hi), fun hi ↦
           (h i (hsub hD' hi)).mpr ((h' i (hsub hD' hi)).mp hi)⟩) isCountableIn_rndBinSeqs

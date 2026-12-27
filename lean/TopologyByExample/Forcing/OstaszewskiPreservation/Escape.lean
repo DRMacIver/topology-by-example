@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import Mathlib.Data.Set.Finite.Lattice
@@ -195,22 +196,6 @@ theorem Cpt.exists_cov {K : Set ZFSet.{u}} (hK : Cpt N T K) :
   obtain ⟨z, hz, hzx⟩ := hc x hx
   exact ⟨z, hK.1 z (hZ hz), _, zfNat_mem_omega 0, (hsm _).mpr ⟨z, hz, rfl⟩, hzx⟩
 
-/-- A finite set of countable ordinals has a countable bound. -/
-theorem exists_finite_bound {F : Set ZFSet.{u}} (hF : F.Finite) (hW : ∀ x ∈ F, x ∈ aleph1In N) :
-    ∃ b ∈ aleph1In N, ∀ x ∈ F, x ∈ b := by
-  have hWo := isOrdinal_aleph1In (M := N)
-  induction F, hF using Set.Finite.induction_on with
-  | empty => exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun _ h ↦ h.elim⟩
-  | @insert a F _ _ ih =>
-    obtain ⟨b, hb, h⟩ := ih fun x hx ↦ hW x (.inr hx)
-    have ha := hW a (.inl rfl)
-    rcases (hWo.mem ha).mem_trichotomous (hWo.mem hb) with h' | rfl | h'
-    · exact ⟨b, hb, fun x hx ↦ hx.elim (· ▸ h') (h x)⟩
-    · exact ⟨_, isLimitOrdinal_aleph1In.2.2 _ ha, fun x hx ↦ ZFSet.mem_insert_iff.mpr
-        (hx.imp id (h x))⟩
-    · exact ⟨_, isLimitOrdinal_aleph1In.2.2 _ ha, fun x hx ↦ ZFSet.mem_insert_iff.mpr
-        (hx.imp id fun hx ↦ (hWo.mem ha).isTransitive.mem_trans (h x hx) h')⟩
-
 /-- **Countably many points escape from all compact sets.** -/
 theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) {f : ZFSet.{u}}
     (hf : f ∈ N) (hff : ZFSet.IsFunc (aleph1In N) (aleph1In N) f)
@@ -237,7 +222,8 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
           Cov N T s x) ∧ ¬ Cov N T s a) hW hW
       (by unfold Definable2 Cov Nb; zfdef) fun z hz ↦ by
     obtain ⟨s, hsE, hsz⟩ := hno _ (hs hz)
-    obtain ⟨b, hb, hbs⟩ := exists_finite_bound (N := N) (F := insert z {a | ∃ n ∈ ZFSet.omega.{u},
+    obtain ⟨b, hb, hbs⟩ := exists_aleph1In_above_finite (M := N) (S :=
+      insert z {a | ∃ n ∈ ZFSet.omega.{u},
         a ∈ aleph1In N ∧ ZFSet.pair a n ∈ s}) (.insert _ (by
           refine (((hE s).mp hsE).2.image fun p ↦ Classical.epsilon fun a ↦
             ∃ n, p = ZFSet.pair a n).subset ?_
@@ -277,7 +263,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
           have hη := hem (hWo.isTransitive.mem_trans hη hξ)
           exact ⟨_, apply_mem_codomain hgf hη, _, hη, hep (hWo.isTransitive.mem_trans ‹_› hξ),
             hgp hη⟩
-      obtain ⟨c, hc, hcb⟩ := exists_finite_bound (N := N) (F := {b, γ, ξ}) (by simp) (by
+      obtain ⟨c, hc, hcb⟩ := exists_aleph1In_above_finite (M := N) (S := {b, γ, ξ}) (by simp) (by
         rintro x (rfl | rfl | rfl)
         exacts [hb, hγ, hξ])
       refine ⟨c, hc, fun h ↦ ZFSet.mem_asymm h (hcb γ (by simp)),

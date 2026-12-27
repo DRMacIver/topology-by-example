@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.AtTuple
 public import TopologyByExample.Forcing.Capture.Localize.Words.Segments
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Propagation of ordinary localization through a guided interval
@@ -31,7 +32,6 @@ open TransitiveModel CaptureTraces CaptureEvents CaptureIteration CaptureIterati
 open CapturePatterns PartitionForcing CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H E i j m f p t : ZFSet.{u}} {c : ℕ → ℕ}
@@ -92,7 +92,7 @@ theorem Strong.pointwise (h : Strong I J X) (hi : i ⊆ j) (hp : HasProjection I
       obtain ⟨L, hL, r, hr, hr'⟩ := h.capture hi hp hs hl hx hm hw ha he ht' hpm
       exact ⟨_, hr.mem_left, hr, _, (mem_slaloms ha.values).mpr hL, hr'⟩
   refine ⟨_, (mem_slaloms ha.values).mp hL, (hcap.truth ha he hg hq).mono fun n hn ↦ ?_⟩
-  have htn := graph (hf.value (hv ha.values) ht) (zfNat_mem_omega n)
+  have htn := pair_apply_mem_of_isFunc (hf.value (hv ha.values) ht) (zfNat_mem_omega n)
   have ha' := hf.allowed _ ht htn
   exact hn _ ha' ((he' _ ha' _ ht').mpr htn)
 

@@ -124,12 +124,13 @@ is contained in the closure of a weaker one. -/
   le_subset := fun x hx ↦ by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun c hc ↦ pair_mem_sep.mpr ⟨hc, hc, S.condLe_refl ((mem_closers S.idx_mem).mp hc).2.1⟩
+  le_refl := fun c hc ↦
+  pair_mem_pairSep.mpr ⟨hc, hc, S.condLe_refl ((mem_closers S.idx_mem).mp hc).2.1⟩
   le_trans := fun a b c h h' ↦ by
-    obtain ⟨ha, hb, h⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hc, h'⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨ha, hc, S.condLe_trans ((mem_closers S.idx_mem).mp hb).2.1 h h'⟩
-  le_one := fun c hc ↦ pair_mem_sep.mpr ⟨hc, S.top_mem hzu, fun _ hξ ↦
+    obtain ⟨ha, hb, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hc, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨ha, hc, S.condLe_trans ((mem_closers S.idx_mem).mp hb).2.1 h h'⟩
+  le_one := fun c hc ↦ pair_mem_pairSep.mpr ⟨hc, S.top_mem hzu, fun _ hξ ↦
     S.adh_top (S.isUltra (((mem_closers S.idx_mem).mp hc).2.1 hξ))⟩
 
 variable (S : PointFamily V I R k) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z))
@@ -139,7 +140,7 @@ theorem descend_P : (descend S hz hzu).P = closers V I R k z := rfl
 theorem descend_one : (descend S hz hzu).one = S.top := rfl
 
 theorem descend_le : (descend S hz hzu).Le d c ↔
-    d ∈ closers V I R k z ∧ c ∈ closers V I R k z ∧ CloserLe V R k d c := pair_mem_sep
+    d ∈ closers V I R k z ∧ c ∈ closers V I R k z ∧ CloserLe V R k d c := pair_mem_pairSep
 
 /-- **The poset is countably closed** if there is no free sequence. -/
 theorem descend_isCountablyClosed (hF : NoFree V R) :

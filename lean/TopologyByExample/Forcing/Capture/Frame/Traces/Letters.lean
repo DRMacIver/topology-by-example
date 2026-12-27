@@ -45,7 +45,7 @@ theorem Words.of_letters (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hy : Y ∈ V) 
   let R t j y := ZFSet.pair j y ∈ H ∧ P t j y
   have hr : Definable3 V R := by unfold R; zfdef [hd]
   have hr' : Definable2 V fun t f ↦ ∀ j ∈ ZFSet.omega, R t j (apply f j) := by
-    zfdef [hr, def_app, app_mem]
+    zfdef [hr]
   obtain ⟨F, hf, hff, he⟩ := exists_selector_of_definable ht (funsIn_mem omega_mem hy) hr'
     fun t ht' ↦ by
       have htv := trans ht ht'
@@ -89,7 +89,7 @@ theorem Words.complete (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hu : U ⊆ V)
   let R t j y := A t j y ∨ ¬ B t j ∧ apply d j = y
   have had : Definable3 V A := by unfold A; zfdef [hd]
   have hbd : Definable2 V B := by unfold B; zfdef [had]
-  have hrd : Definable3 V R := by unfold R; zfdef [had, hbd, def_app, app_mem]
+  have hrd : Definable3 V R := by unfold R; zfdef [had, hbd]
   have inY {j y} (h : ZFSet.pair j y ∈ H) := (ZFSet.pair_mem_prod.mp (ha.sub h)).2
   have htest (j) (hj : j ∈ ZFSet.omega) (y) (hy : ZFSet.pair j y ∈ H) :
       Test V X m (fun t ↦ R t j y) := by

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Twin
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!
@@ -61,7 +62,7 @@ theorem canopy_sub (hk : Model V θ K) :
     canopy V A K (Model.height V K) ⊆ branches V A K := by
   intro d hd
   obtain ⟨hn, hl, T, ht, htk, x, hx, rfl⟩ := ZFSet.mem_sep.mp hd
-  have hx' := (pair_mem_sep.mp hn).2.1
+  have hx' := (pair_mem_pairSep.mp hn).2.1
   exact mem_branches.mpr ⟨_, ht, htk, _, hx', rfl, isBranch_of_node hk.height_mem hn hl⟩
 
 /-- A finite set from the branch pool is an admissible protection. -/

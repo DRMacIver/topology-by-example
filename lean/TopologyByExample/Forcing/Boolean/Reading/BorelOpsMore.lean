@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.BorelOps
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
@@ -35,12 +36,6 @@ open TransitiveModel FormulaMeta
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-! ### 1. Definability helpers -/
-
-private theorem pair_lr_mem {a b : ZFSet.{u}} (hm : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V :=
-  have hT := TransitiveModel.trans (M := V)
-  ⟨hT (hT hm (by unfold ZFSet.pair; exact ZFSet.mem_insert _ _)) (ZFSet.mem_singleton.mpr rfl),
-   hT (hT hm (by unfold ZFSet.pair; exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))
-     (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl))⟩
 
 private theorem def_isCodeEval {U l : ZFSet.{u}} (hU : U ∈ V) (hl : l ∈ V) :
     DefinablePred V fun ρ ↦ IsCodeEval U l (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
@@ -79,11 +74,11 @@ private theorem def_isCodeEval {U l : ZFSet.{u}} (hU : U ∈ V) (hl : l ∈ V) :
       IsFunction E ↔ (∀ z ∈ E, ∃ a ∈ V, ∃ b ∈ V, z = ZFSet.pair a b) ∧
         ∀ a ∈ V, ∀ b₁ ∈ V, ∀ b₂ ∈ V, ZFSet.pair a b₁ ∈ E → ZFSet.pair a b₂ ∈ E → b₁ = b₂ :=
     ⟨fun ⟨h1, h2⟩ ↦ ⟨fun z hz ↦ let ⟨a, b, e⟩ := h1 z hz
-        let ⟨ha, hb⟩ := pair_lr_mem (e ▸ hT hE hz); ⟨a, ha, b, hb, e⟩,
+        let ⟨ha, hb⟩ := of_pair_mem (e ▸ hT hE hz); ⟨a, ha, b, hb, e⟩,
       fun a _ b₁ _ b₂ _ hm1 hm2 ↦ h2 a b₁ b₂ hm1 hm2⟩,
      fun ⟨h1, h2⟩ ↦ ⟨fun z hz ↦ let ⟨a, _, b, _, e⟩ := h1 z hz; ⟨a, b, e⟩,
-      fun a b₁ b₂ hm1 hm2 ↦ let ⟨ha, hb₁⟩ := pair_lr_mem (hT hE hm1)
-        let ⟨_, hb₂⟩ := pair_lr_mem (hT hE hm2); h2 a ha b₁ hb₁ b₂ hb₂ hm1 hm2⟩⟩
+      fun a b₁ b₂ hm1 hm2 ↦ let ⟨ha, hb₁⟩ := of_pair_mem (hT hE hm1)
+        let ⟨_, hb₂⟩ := of_pair_mem (hT hE hm2); h2 a ha b₁ hb₁ b₂ hb₂ hm1 hm2⟩⟩
   have hsep {X : ZFSet.{u}} {P : ZFSet.{u} → Prop} :
       X = ZFSet.sep P U ↔ (∀ t ∈ X, t ∈ U ∧ P t) ∧ ∀ t ∈ U, P t → t ∈ X :=
     ⟨fun e ↦ by

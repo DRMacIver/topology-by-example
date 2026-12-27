@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.RandomSouslin.Points
+public import TopologyByExample.Forcing.Sequence.Nodes
 import Mathlib.MeasureTheory.Integral.Indicator
 import TopologyByExample.Forcing.RandomSouslin.Cross
 
@@ -245,7 +246,7 @@ private theorem exists_not_big (hp₀ : p₀ ∈ P.P)
       · obtain ⟨N, hN, h'⟩ := (hx hxp).thin i hi s hs
         obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
         filter_upwards [eventually_ge_atTop N] with k hk hxk
-        obtain ⟨d, hd, -⟩ := node_isFunc (htB k)
+        obtain ⟨d, hd, -⟩ := exists_isFunc_of_mem_rndBinSeqs (htB k)
         have hkd := htd k
         rw [hd] at hkd
         exact h' _ (htB k) (htL k)
@@ -279,7 +280,7 @@ private theorem finite_big (hp₀ : p₀ ∈ P.P)
     have hs := hx (Set.mem_iInter.mp h1 0).1
     have hall {i} (hi : i ∈ aleph1In M.carrier) (h : x ∈ B i) (s) (hsB : s ∈ rndBinSeqs.{u})
         (hsy : s ⊆ y) : x ∈ Row m E i s := by
-      obtain ⟨k, hk, -⟩ := node_isFunc hsB
+      obtain ⟨k, hk, -⟩ := exists_isFunc_of_mem_rndBinSeqs hsB
       exact hs.down i hi _ (htB k) s hsB (hsub hsB hsy (hk ▸ fun _ h ↦ h))
         (Set.mem_iInter.mp h k).2
     exact hs.uniq y hy i hi.1 j hj.1 (hall hi.1 h1) (hall hj.1 h2)

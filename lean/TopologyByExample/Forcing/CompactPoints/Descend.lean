@@ -132,12 +132,12 @@ theorem exists_settles (hF : NoFree V R)
       (P := fun β C ↦ (∀ ξ ∈ C, ∃ v ∈ α, β ∈ v ∧ ξ = fst (apply g v)) ∧
         ∀ v ∈ α, β ∈ v → fst (apply g v) ∈ C)
       (.and (.ball' (.var 1) (.bex' (.const hαV) (.and (.mem' (.var 2) (.var 0))
-        (.eq' (.var 1) (defTerm_fst (defTerm_apply hg (.var 0)))))))
+        (.eq' (.var 1) (defTerm_fst (.apply (.const hg) (.var 0)))))))
         (.ball' (.const hαV) (.imp (.mem' (.var 1) (.var 0))
-          (.mem' (defTerm_fst (defTerm_apply hg (.var 0))) (.var 2))))) fun β hβ ↦ by
+          (.mem' (defTerm_fst (.apply (.const hg) (.var 0))) (.var 2))))) fun β hβ ↦ by
         obtain ⟨h2, h3⟩ := image_countable (F := fun v ↦ fst (apply g v)) (Q := fun v ↦ β ∈ v)
           (.mem' (.const (trans hαV hβ)) (.var 0))
-          (DefinablePred.eq' (.var 0) (defTerm_fst (defTerm_apply hg (.var 1))))
+          (DefinablePred.eq' (.var 0) (defTerm_fst (.apply (.const hg) (.var 1))))
           (fun _ h ↦ fst_mem (apply_mem hg h)) hαV (isCountableIn_of_mem_aleph1In hα) h1
         exact ⟨_, (mem_ctbl h1).mpr ⟨h2, ZFSet.sep_subset, h3⟩,
           fun ξ hξ ↦ (ZFSet.mem_sep.mp hξ).2,
@@ -188,7 +188,7 @@ theorem exists_settles (hF : NoFree V R)
       by_cases hne : ∃ v, v ∈ α
       · obtain ⟨T, hT, hTf, hTs⟩ := exists_selector_of_definable hαV hct
           (P := fun v c ↦ c = snd (apply g v)) (.eq' (.var 1) (defTerm_snd
-            (defTerm_apply hg (.var 0)))) fun v hv ↦ ⟨_, hctb (hgm hv).2.1, rfl⟩
+            (.apply (.const hg) (.var 0)))) fun v hv ↦ ⟨_, hctb (hgm hv).2.1, rfl⟩
         obtain ⟨d, hd, hdz, hdT, hdN⟩ := S.exists_lower hF hz hzu hα hne hT hTf
           (fun w hw v hv ↦ by
             rw [hTs w hw, hTs v (hαo.isTransitive.mem_trans hv hw)]

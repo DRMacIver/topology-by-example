@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.PartitionPromise.Doubling
 public import TopologyByExample.Forcing.PartitionPromise.State
+public import TopologyByExample.Forcing.Sequence.Nodes
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.PartitionForcing.Fusion
 
@@ -213,7 +214,7 @@ private theorem near {T₀ F₀ L : ZFSet.{u}} {T F y a : List Bool → ZFSet.{u
   obtain ⟨s, hs, hsy, hds, hc⟩ := (H.level σ).stem
   have hts := subset_of_comparable htB hs (hc t ht) fun _ h ↦ hds (hd h)
   refine ⟨fun _ h ↦ hsy (hts h), ?_⟩
-  obtain ⟨m, hm, -⟩ := node_isFunc hs
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   have hray := (H.level (true :: σ)).ray
   obtain ⟨w, hw, hwy, hdw⟩ := exists_node hray.point m
   exact fun _ h ↦ hwy (subset_of_comparable hs hw
@@ -305,7 +306,7 @@ private theorem StateTree.thin_fused {T₀ F₀ L S X : ZFSet.{u}} {T F y a : Li
     exact ⟨σ, hl, (H.thin σ).2.1.prefix_mem hσ (node_fin hw) hwv⟩
   have hnear (u) (hu : u ∈ S) (N : ℕ) : ∃ σ : List Bool, N ≤ σ.length ∧ u ⊆ y σ ∧
       u ⊆ y (true :: σ) := by
-    obtain ⟨n, hn, -⟩ := node_isFunc (hsub hu)
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hsub hu)
     obtain ⟨σ, hl, hσ⟩ := ((hS.mem_tree u).mp hu).2 (max n N)
     exact ⟨σ, hl ▸ le_max_right _ _, H.near σ hσ
       (hn ▸ hl ▸ zfNat_subset_iff.mpr (le_max_left _ _))⟩
@@ -324,14 +325,14 @@ private theorem StateTree.thin_fused {T₀ F₀ L S X : ZFSet.{u}} {T F y a : Li
       by_contra hno
       push Not at hno
       exact (H.splits σ).ne (point_eq hp hp' hno).symm
-    obtain ⟨s', hs', hsy', hd⟩ := exists_node hp' (node_isFunc hs).choose
+    obtain ⟨s', hs', hsy', hd⟩ := exists_node hp' (exists_isFunc_of_mem_rndBinSeqs hs).choose
     obtain ⟨v, hv, huv, hsv, hvy⟩ := hext σ (hsub hu) hs huy hsy
     obtain ⟨v', hv', huv', hsv', hvy'⟩ := hext _ (hsub hu) hs' huy' hsy'
     refine split_of_incomparable hpre hsub (hsub hu) hv hv' huv huv'
       (fun h ↦ hn fun _ h' ↦ hvy' (h (hsv h'))) fun hvv ↦ hn ?_
     have h₁ : s' ⊆ y σ := fun _ h ↦ hvy (hvv (hsv' h))
     have h₂ := node_subset (isFunction_of_isFunc hp) hs hsy h₁
-      ((node_isFunc hs).choose_spec.1 ▸ hd ▸ fun _ h ↦ h)
+      ((exists_isFunc_of_mem_rndBinSeqs hs).choose_spec.1 ▸ hd ▸ fun _ h ↦ h)
     exact fun _ h ↦ hsy' (h₂ h)
   · by_contra hno
     push Not at hno

@@ -59,7 +59,7 @@ theorem definable_choice (Q : ForcingPoset V) (hf : F ∈ V) (hk : K ∈ V) (hh 
   have hl := Q.le_mem
   unfold Read triple Permitted CaptureNoNew.Reduction CaptureNoNew.Compatible
     CaptureMarks.Predense
-  zfdef [apply_def (V := V), apply_internal]
+  zfdef
 
 variable {s₀ : Setup Λ X}
 
@@ -83,7 +83,7 @@ theorem orders : Series s.world.carrier fun n ↦ (s.old n).P := by
   have hd : Definable2 s.world.carrier fun n x ↦
       Read s.world.carrier (apply F n) fun B _ _ ↦ x = B := by
     unfold Read triple
-    zfdef [apply_def (V := s.world.carrier), apply_internal]
+    zfdef
   refine series_of_def hd (fun n ↦ (s.old n).P_mem) fun n x _ ↦ ?_
   rw [he, read_record]
 
@@ -105,7 +105,7 @@ theorem stored_moves :
   obtain ⟨F, hf, -, -, he⟩ := s.series.graph
   have hd : Definable3 s.world.carrier fun n x y ↦ Move s.ambient (apply F n) x y := by
     unfold Move
-    zfdef [apply_def (V := s.world.carrier), apply_internal, definable_le s.ambient]
+    zfdef [definable_le s.ambient]
   refine store_triples s.seen s.seen (fun _ _ _ h ↦ ⟨h.1, h.2.1⟩) hd fun n x hx y hy ↦ ?_
   rw [he, and_iff_right hx, and_iff_right hy]
 

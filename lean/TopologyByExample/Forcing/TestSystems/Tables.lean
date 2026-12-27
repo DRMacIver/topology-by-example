@@ -91,15 +91,6 @@ theorem Reads.mono (h : Reads C P Q k E D s r) (hs : P.Le s' s) (hr : Q.Le r r')
   obtain ⟨u, hu, h1, h2⟩ := h i hi t ht (hle.trans hs)
   exact ⟨u, hu, h1.trans hr, h2⟩
 
-/-- The elements of a natural number. -/
-theorem mem_zfNat {n : ℕ} : x ∈ zfNat.{u} n ↔ ∃ m < n, x = zfNat m := by
-  constructor
-  · intro h
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) h)
-    exact ⟨m, zfNat_mem_iff.mp h, rfl⟩
-  · rintro ⟨m, h, rfl⟩
-    exact zfNat_mem_iff.mpr h
-
 /-- Every condition has an extension deciding a given finite part of the table. -/
 theorem Table.exists_decides (h : Table Q grid C W D) (hi : i ∈ ZFSet.omega) (hr : r ∈ Q.P) :
     ∃ r', Q.Le r' r ∧ Decides C D r' i := by
@@ -120,8 +111,8 @@ theorem Table.exists_decides (h : Table Q grid C W D) (hi : i ∈ ZFSet.omega) (
         exact ⟨b, hb, h.down h3 h5⟩
   obtain ⟨r', h1, h2⟩ := key (Finset.range n ×ˢ Finset.range n)
   refine ⟨r', h1, fun e he m hm ↦ ?_⟩
-  obtain ⟨e', he', rfl⟩ := mem_zfNat.mp he
-  obtain ⟨m', hm', rfl⟩ := mem_zfNat.mp hm
+  obtain ⟨e', he', rfl⟩ := mem_zfNat_nat_iff.mp he
+  obtain ⟨m', hm', rfl⟩ := mem_zfNat_nat_iff.mp hm
   exact h2 (e', m') (by simp [he', hm'])
 
 /-! ### Coherent assignments -/
@@ -541,7 +532,7 @@ theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ :
         by_contra! hlt
         refine h12 r' h13.mem_left (h13.trans h1) (h14.symm ▸ h7)
           ((h3.mono hE hD hr' h13).of_subset fun x hx ↦ ?_)
-        obtain ⟨m, hm, rfl⟩ := mem_zfNat.mp (show x ∈ zfNat (j + 1) from hx)
+        obtain ⟨m, hm, rfl⟩ := mem_zfNat_nat_iff.mp (show x ∈ zfNat (j + 1) from hx)
         exact zfNat_mem_iff.mpr (by omega)
       obtain ⟨r₂, h15, h16, h17, h18⟩ := hE₁r v r₁ h8 _ hi v h4.mem_left (.refl h4.mem_left)
       have h19 := h₁.mono (h17.trans h7)
@@ -549,7 +540,7 @@ theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ :
       refine ⟨restrict r₂ k', h17.mem_left, (h17.trans h4).trans (h₂.mono h1),
         ((h₁.mono h17).trans h6).trans h2, fun e he m hm' ↦ ?_⟩
       have hs {x : ZFSet.{u}} (hx : x ∈ zfNat n) : x ∈ zfNat j := by
-        obtain ⟨m, hm, rfl⟩ := mem_zfNat.mp hx
+        obtain ⟨m, hm, rfl⟩ := mem_zfNat_nat_iff.mp hx
         exact zfNat_mem_iff.mpr (by omega)
       obtain ⟨b, hb, h20, h21⟩ := h11 e (hs he) m (hs hm')
       obtain ⟨c, -, h22, h23⟩ := h18 e he m hm'

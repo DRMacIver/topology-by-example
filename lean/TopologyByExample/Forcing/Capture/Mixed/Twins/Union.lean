@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Agreement
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Uniting the two master conditions
@@ -75,7 +76,7 @@ theorem merge (hk : Model V θ K₁) (hl : Model V θ K₂)
     exact ⟨_, ZFSet.mem_union.mpr (.inr hz), hh⟩
   · obtain ⟨α, hα, hba, hra⟩ := ha.room
     obtain ⟨β, hβ, hbb, hrb⟩ := hb.room
-    obtain ⟨γ, hγ, hαγ, hβγ⟩ := TreePoset.exists_max hα hβ
+    obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_aleph1In_upper hα hβ
     refine ⟨_, hγ, fun c hc ↦
       (ZFSet.mem_union.mp hc).elim ((hba.raise hαγ) c) ((hbb.raise hβγ) c), ?_⟩
     intro Z hz

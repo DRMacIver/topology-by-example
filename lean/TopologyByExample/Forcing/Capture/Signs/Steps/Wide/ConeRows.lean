@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.JointStamp
 public import TopologyByExample.Forcing.Capture.Interface.ConeTest
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Choosing the certificates on a cone
@@ -71,7 +72,7 @@ theorem ConeRows.read (h : Base V X S) (hs : Sections V X)
         (apply H (ZFSet.pair i (apply w η))) (apply W η) (apply R η) := by
   obtain ⟨n, hn, b, hb, hp, he, hc, hr⟩ := a
   let D : PositiveCone V X n := ⟨h.mem_X, hn, b, mem_positives.mpr ⟨hb, hp⟩⟩
-  have ea := (internal_ext ha D.poset.P_mem).mpr fun p hm ↦ (he p hm).trans D.mem_iff.symm
+  have ea := (eq_iff_forall_mem ha D.poset.P_mem).mpr fun p hm ↦ (he p hm).trans D.mem_iff.symm
   subst A
   have hg (η) (hη : η ∈ Ω) : D.Guide (apply W η) :=
     (PositiveCone.guiding_iff h hs (apply_mem hw (trans ho hη))).mp (hr η hη).1

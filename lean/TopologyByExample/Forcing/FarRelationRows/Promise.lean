@@ -64,10 +64,7 @@ theorem Setting.definable_isPromise (S : Setting V R k B) : Definable1 V (IsProm
   have h3 := S.definable_inside
   have h4 := S.filt_mem
   have h5 := S.seq_mem
-  have h6 := definable_apply h5
-  have h7 : ∀ x ∈ V, apply B x ∈ V := fun x hx ↦ apply_mem h5 hx
   unfold IsPromise Often In
-  zfdef [h3, h6]
-  exact h7
+  zfdef [h3]
 
 end TopologyByExample.Forcing.FarRelationRows

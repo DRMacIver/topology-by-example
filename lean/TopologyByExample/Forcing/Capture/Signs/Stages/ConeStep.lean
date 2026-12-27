@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeGood
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeReadings
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A cone step of the iteration
@@ -205,7 +206,7 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z D.poset
   have hfresh {y : ZFSet.{u}} (hy : y ∈ stagePool c.S c.spec.w e (insert i i)) :
       ¬ HasTag (tag c.spec.w e i (apply c.spec.w k)) y := stagePool.fresh hg hy
   have hgood := a.cone_good s hRk a.marked a.passing hg hκ hWN B.pool B.base
-    (B.sub.trans (FreshPool.anti (Plan.sub_succ i)))
+    (B.sub.trans (FreshPool.anti (subset_insert_self i)))
   have hw : ∀ᶠ y in E.filter, Weight (examRow D.poset c.S F t r y n) d (⌈K⌉₊ : ℝ) :=
     hw.mono fun _ h ↦ h.mono le_rfl (Nat.le_ceil K)
   have hwL := PositiveCone.guide_weight h hs ha B hx hread ht g st hL E hw

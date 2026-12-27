@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!

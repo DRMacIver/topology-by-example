@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Families
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -186,7 +187,7 @@ omit [TransitiveModel V] in
 /-- A perfect tree inside a cone contains the node of the cone. -/
 theorem node_mem_of_subtree (hS : IsSacksTree V S) (ht : t ∈ rndBinSeqs.{u})
     (h : ∀ v ∈ S, v ⊆ t ∨ t ⊆ v) : t ∈ S ∧ ∀ v ∈ S, ∃ w ∈ S, v ⊆ w ∧ t ⊆ w := by
-  obtain ⟨n, hn, -⟩ := node_isFunc ht
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   have key (v) (hv : v ∈ S) : ∃ w ∈ S, v ⊆ w ∧ t ⊆ w := by
     obtain ⟨w, hw, hvw, hd⟩ := exists_long hS hv n
     exact ⟨w, hw, hvw, subset_of_comparable ht (hS.2.1 hw) (h w hw).symm (hn ▸ hd)⟩

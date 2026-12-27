@@ -22,8 +22,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
 
-open CaptureVertices (def_app app_mem graph)
-
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {Ω π α β k l n S p x y f m L u : ZFSet.{u}}
 
@@ -67,7 +65,7 @@ theorem map (hb : β ∈ aleph1In V) (ha : α ∈ aleph1In V) (hs : α ⊆ β) :
   have hd : Definable2 V fun l k ↦ ∃ x ∈ S, ∃ y ∈ S, ∃ n ∈ ZFSet.omega,
       nameOf L α k = ZFSet.pair x n ∧ nameOf L β l = ZFSet.pair y n ∧ x ⊆ y := by
     unfold nameOf
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨f, hf, hff, hh⟩ := exists_selector_of_definable omega_mem omega_mem hd (by
     intro l hl
     obtain ⟨y, hy, hdom, n, hn, he⟩ := (H.level _ hb).1 _ hl
@@ -85,7 +83,7 @@ theorem numbered : ∃ π, Numbered V S L π := by
   have hd : Definable2 V fun p f ↦ ∀ β ∈ Ω, ∀ α ∈ Ω, p = ZFSet.pair β α → α ⊆ β →
       Connects S L β α f := by
     unfold Connects nameOf
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨π, hp, -, h⟩ := exists_selector_of_definable (prod_mem ho ho)
     (powersetIn_mem (prod_mem omega_mem omega_mem)) hd (by
       intro p hp

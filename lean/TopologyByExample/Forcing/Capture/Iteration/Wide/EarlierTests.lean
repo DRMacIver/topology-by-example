@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Wide.PreparationFamily
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ReadTest
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GroundRecursion
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Coherent interpretation of all preceding rows
@@ -59,7 +60,7 @@ theorem earlierTests_of_through (hg : IsGeneric (prep he wide) G) (heo : E.IsOrd
   have hg' := prep_project_generic hg hi' his
   obtain ⟨g, hgm, hgf, hgr⟩ := exists_readings hg' ht (restrict_mem hb hi')
   have e : restrict f i = g := by
-    refine func_ext (restrict_func hf his) hgf ?_
+    refine func_ext (isFunc_restrict_of_subset hf his) hgf ?_
     intro j hj
     rw [read_restrict hf his hj, hr _ (his hj), hgr _ hj, read_restrict hbf his hj,
       prep_project_twice hi' (trans hi' hj) ((heo.mem hi).isTransitive _ hj)]

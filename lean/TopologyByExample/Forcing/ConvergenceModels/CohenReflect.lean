@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.ConvergenceModels.Closure
@@ -84,7 +85,8 @@ theorem exists_reads (hP : HasCCC M.carrier P) (hG : IsGeneric P G) {x : ZFSet.{
     · intro hp
       have hA := apply_mem_codomain hΦf hn
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
-        ⟨hn, ((mem_cntSubsetsIn hPM).mp hA).2.1 hp⟩, n, hn, _, hA, graph hΦf hn, p, hp, rfl⟩
+        ⟨hn, ((mem_cntSubsetsIn hPM).mp hA).2.1 hp⟩, n, hn, _, hA, pair_apply_mem_of_isFunc hΦf hn,
+        p, hp, rfl⟩
   have hU : ZFSet.sUnion (ran Φ) ∈ M.carrier := sUnion_mem (ran_mem hΦ)
   have hUc : IsCountableIn M.carrier (ZFSet.sUnion (ran Φ)) :=
     isCountableIn_sUnion_of_isCountableIn (ran_mem hΦ) (isCountableIn_of_hasInjectionIn
@@ -179,7 +181,8 @@ private theorem exists_trace {N : Set ZFSet.{u}} [TransitiveModel N] {Q : Forcin
   · rintro ⟨⟨hxZ, hxω⟩, hx⟩
     obtain ⟨s, hs, hsE, hsx⟩ := hread x hx hxω
     obtain ⟨p, hp, hpH⟩ := (hZ s hs hsE x hsx).mp hxZ
-    exact ⟨⟨hx, hxω⟩, s, hs, hsE, hsx, _, apply_mem_codomain hΦf hs, graph hΦf hs, p, hp,
+    exact ⟨⟨hx, hxω⟩, s, hs, hsE, hsx, _, apply_mem_codomain hΦf hs,
+      pair_apply_mem_of_isFunc hΦf hs, p, hp,
       (mem_genericSet hH.subset).mpr hpH⟩
 
 /-- The conditions occurring in a countable code form a countable set. -/
@@ -201,7 +204,7 @@ theorem ran_code_mem {Y s : ZFSet.{u}} (hY : Y ∈ M.carrier)
     refine ⟨f, hf, hff, fun p hp ↦ ?_⟩
     obtain ⟨n, hn⟩ := mem_ran.mp hp
     obtain ⟨m, -, he⟩ := hfR _ hn
-    have hg := graph hff hn
+    have hg := pair_apply_mem_of_isFunc hff hn
     rw [← (ZFSet.pair_inj.mp he).2] at hg
     exact ⟨_, hn, hg⟩
 
@@ -409,7 +412,7 @@ theorem exists_reflection (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
       (and_iff_left ?_).symm)
     obtain ⟨w, -, hwE, hw⟩ := hEc s hs hsE
     exact hEe (hwE ((hw _ (zfNat_mem_omega 0)).2.1 _ (apply_mem_codomain hΦ' hs)
-      (hor _ (graph hΦ' hs)) p hp))
+      (hor _ (pair_apply_mem_of_isFunc hΦ' hs)) p hp))
   obtain ⟨F', hF', hF'm⟩ := exists_trace hH hgN hMN hcP hC hΦ hΦf hE hNread
     (hdec hΦf (fun _ ↦ .inl) hΦF)
   obtain ⟨K', hK', hK'm⟩ := exists_trace hH hgN hMN hcP hC hΨ hΨf hE hNread

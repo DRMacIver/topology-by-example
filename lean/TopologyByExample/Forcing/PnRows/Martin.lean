@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CoveredNodes.Internal
 public import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import TopologyByExample.Forcing.CompactLSpaces.Transfer

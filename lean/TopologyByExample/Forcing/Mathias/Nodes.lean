@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.Basic
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!
@@ -46,12 +48,6 @@ theorem exists_least (hX : X ⊆ ZFSet.omega) (hk : k ∈ X) : ∃ m, Least X m 
   · exact .inl (congrArg zfNat he)
   · exact .inr (zfNat_mem_iff.mpr he)
 
-omit [TransitiveModel N] in
-/-- The order of the natural numbers is transitive. -/
-theorem mem_trans_omega {k l m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (h : k ∈ l) (h' : l ∈ m) :
-    k ∈ m :=
-  (isOrdinal_omega.mem hm).isTransitive _ h' h
-
 /-- The members of `X` larger than `m`. -/
 theorem exists_beyond (hX : X ∈ N) (hi : IsInfiniteSubOmega X) (hm : m ∈ ZFSet.omega) :
     ∃ Y ∈ N, IsInfiniteSubOmega Y ∧ Y ⊆ X ∧ ∀ k ∈ Y, m ∈ k := by
@@ -63,11 +59,11 @@ theorem exists_beyond (hX : X ∈ N) (hi : IsInfiniteSubOmega X) (hm : m ∈ ZFS
   have ho := isOrdinal_omega.{u}
   rcases (ho.mem hn).mem_trichotomous (ho.mem hm) with h | h | h
   · obtain ⟨k, hk, hmk⟩ := hi.2 m hm
-    exact ⟨k, ZFSet.mem_sep.mpr ⟨hk, hmk⟩, mem_trans_omega (hi.1 hk) h hmk⟩
+    exact ⟨k, ZFSet.mem_sep.mpr ⟨hk, hmk⟩, mem_trans_of_mem_omega (hi.1 hk) h hmk⟩
   · obtain ⟨k, hk, hmk⟩ := hi.2 m hm
     exact ⟨k, ZFSet.mem_sep.mpr ⟨hk, hmk⟩, h ▸ hmk⟩
   · obtain ⟨k, hk, hnk⟩ := hi.2 n hn
-    exact ⟨k, ZFSet.mem_sep.mpr ⟨hk, mem_trans_omega (hi.1 hk) h hnk⟩, hnk⟩
+    exact ⟨k, ZFSet.mem_sep.mpr ⟨hk, mem_trans_of_mem_omega (hi.1 hk) h hnk⟩, hnk⟩
 
 /-- The set of sequences built from `s` and `A`. -/
 noncomputable def nodes (s A : ZFSet.{u}) : ZFSet.{u} :=
@@ -124,15 +120,9 @@ noncomputable def parts (N : Set ZFSet.{u}) [TransitiveModel N] (A : ZFSet.{u}) 
 theorem mem_parts (hA : A ∈ N) : X ∈ parts N A ↔ X ∈ N ∧ X ⊆ A ∧ IsInfiniteSubOmega X := by
   rw [parts, ZFSet.mem_sep, mem_powersetIn hA, and_assoc]
 
-/-- Being an infinite set of natural numbers is definable. -/
-theorem definable_inf : Definable1 N IsInfiniteSubOmega :=
-  ((((PureDelta0.ball 1 (PureDelta0.mem 0 1)).and
-    (PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.mem 1 0)))).toDefinablePred.spec
-      omega_mem).of_iff fun _ _ ↦ by simp only [envCons_zero, envCons_succ]; rfl)
-
 /-- The set of infinite subsets belongs to the model. -/
 theorem parts_mem (hA : A ∈ N) : parts N A ∈ N :=
-  sep_mem_of_definable definable_inf (powersetIn_mem hA)
+  sep_mem_of_definable definable1_infiniteSubOmega (powersetIn_mem hA)
 
 /-- The infinite sets of natural numbers in the model. -/
 theorem mem_nat_parts : X ∈ parts N ZFSet.omega ↔ X ∈ N ∧ IsInfiniteSubOmega X :=

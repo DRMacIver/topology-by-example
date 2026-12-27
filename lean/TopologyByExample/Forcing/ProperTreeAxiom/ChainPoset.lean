@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainData
 public import TopologyByExample.Forcing.SymmetricSystems.ModelSystem
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -170,14 +172,9 @@ theorem system_same {a b : Elt E} : E.system.same a b ↔ a = b := Iff.rfl
 
 /-! ### Definability -/
 
-theorem pair_mem_iff {F : ZFSet.{u}} (hF : ZFSet.IsFunc M N F) (hx : x ∈ M) :
-    ZFSet.pair x y ∈ F ↔ apply F x = y := by
-  have hf := isFunction_of_isFunc hF
-  exact ⟨apply_eq_of_mem hf, fun h ↦ h ▸ pair_apply_mem hf ((dom_eq_of_isFunc hF).symm ▸ hx)⟩
-
 theorem pair_mem_Φ {n : ℕ} {v : ZFSet.{u}} (hx : x ∈ E.H) (hy : y ∈ E.H) :
     ZFSet.pair (ZFSet.pair (ZFSet.pair (zfNat n) x) y) v ∈ E.Φ ↔ op E.Φ n x y = v :=
-  pair_mem_iff E.Φ_func (ZFSet.pair_mem_prod.mpr
+  pair_mem_iff_apply_eq E.Φ_func (ZFSet.pair_mem_prod.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hx⟩, hy⟩)
 
 theorem definable_isModel : Definable1 V (IsModel E) := by

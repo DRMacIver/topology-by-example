@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TreePoset.Stage
 
 /-!
@@ -33,7 +34,6 @@ variable {j p T d z t a : ZFSet.{u}}
 open CapturePatterns CaptureEvents
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-
 /-- Convert a code to a name by ignoring all conditions outside the prefix. -/
 def slotName (C : Plan V) (T j a : ZFSet.{u}) :=
   ZFSet.pairSep (fun u p ↦ ∃ t ∈ T, u = check ∅ t ∧ p ∈ apply a t) (checkN T) (C.pool j)
@@ -50,7 +50,7 @@ theorem slotName_isName (C : Plan V) (T j a : ZFSet.{u}) :
 theorem slotName_mem (C : Plan V) (hT : T ∈ V) (hj : j ∈ V) (ha : a ∈ V) :
     C.slotName T j a ∈ V := by
   have he := definable2_check (empty_mem V)
-  exact pairSep_mem (by zfdef [he, apply_def (V := V), apply_internal (V := V)])
+  exact pairSep_mem (by zfdef [he])
     (checkN_mem hT) (C.pool_mem hj)
 
 /-- The operation producing schedule names is definable. -/
@@ -60,10 +60,10 @@ theorem slotName_def (C : Plan V) (hT : T ∈ V) :
   have he := definable2_check (empty_mem V)
   have h : Definable3 V (fun d j a ↦ ∀ z ∈ V, z ∈ d ↔ ∃ u ∈ checkN T, ∃ p ∈ C.pool j,
       z = ZFSet.pair u p ∧ ∃ t ∈ T, u = check ∅ t ∧ p ∈ apply a t) := by
-    zfdef [C.pool_def, C.pool_internal, he, apply_def (V := V), apply_internal (V := V)]
+    zfdef [C.pool_def, C.pool_internal, he]
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.slotName T (ρ 1) (ρ 2)
-  rw [internal_ext (hρ 0) (C.slotName_mem hT (hρ 1) (hρ 2))]
+  rw [eq_iff_forall_mem (hρ 0) (C.slotName_mem hT (hρ 1) (hρ 2))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 /-- Evaluating a name at the given prefix decodes the corresponding columns. -/

@@ -107,14 +107,14 @@ theorem ready_def (hs : S ∈ V) (N : Device.{u}) (hq : q ∈ V) :
   have hω := omega_mem (M := V)
   unfold Ready Large older row atoms fields atLetter Device.bounded Device.faint
     CaptureSmall.Check.bound input
-  zfdef [N.first.defn (V := V), N.second.defn (V := V), def_app, app_mem,
-    internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  zfdef [N.first.defn (V := V), N.second.defn (V := V), internal_left.mem, internal_left.defn,
+    internal_right.mem, internal_right.defn]
 
 theorem works_def (N : Device.{u}) (hq : q ∈ V) :
     Definable2 V fun x ↦ Works N q (unpack x).1 (unpack (unpack x).2).1
       (unpack (unpack x).2).2 := by
   unfold Works older row atoms atLetter yes fields Device.pass tolerance input
-  zfdef [N.third.defn (V := V), def_app, app_mem,
-    internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  zfdef [N.third.defn (V := V), internal_left.mem, internal_left.defn, internal_right.mem,
+    internal_right.defn]
 
 end TopologyByExample.Forcing.CaptureSmall.JointCheck

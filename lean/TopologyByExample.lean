@@ -702,6 +702,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Cone.Preservation
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Trace
 public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.Alephs
 public import TopologyByExample.Forcing.Cardinals.BinarySequences
 public import TopologyByExample.Forcing.Cardinals.Cardinality
@@ -713,6 +714,7 @@ public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
@@ -1423,6 +1425,7 @@ public import TopologyByExample.Forcing.Definability.ChoiceTables
 public import TopologyByExample.Forcing.Definability.Formulas
 public import TopologyByExample.Forcing.Definability.InductiveClosure
 public import TopologyByExample.Forcing.Definability.Omega
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.Definability.PureBridges
 public import TopologyByExample.Forcing.Definability.PureNotions
@@ -2274,6 +2277,8 @@ public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.Model.Basic
 public import TopologyByExample.Forcing.Model.Countable
 public import TopologyByExample.Forcing.Model.DependentChoice
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Model.Functions
 public import TopologyByExample.Forcing.Model.Mostowski
 public import TopologyByExample.Forcing.Model.Naturals
@@ -2283,6 +2288,7 @@ public import TopologyByExample.Forcing.Model.PairingNaturals
 public import TopologyByExample.Forcing.Model.Rank
 public import TopologyByExample.Forcing.Model.Reachability
 public import TopologyByExample.Forcing.Model.Recursion
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.Model.Separation
 public import TopologyByExample.Forcing.Names.Basic
 public import TopologyByExample.Forcing.Names.Check
@@ -3043,6 +3049,9 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
 public import TopologyByExample.Forcing.Sequence.Binary
 public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.SequentialModels.BeforeBranch
 public import TopologyByExample.Forcing.SequentialModels.Certificate
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder

@@ -54,7 +54,7 @@ theorem read_array (C : PositiveCone M.carrier X n) (hu : U ⊆ M.carrier)
     have ht := tuples_mem _ C.ground _ (trans omega_mem (zfNat_mem_omega (k + l)))
     have hv := hw.mem
     unfold T TupleSplit.onProduct
-    zfdef [def_app, app_mem]
+    zfdef
   rintro z x j y y' ⟨v, hv, rfl, rfl, hy⟩ ⟨u, hu', hf, hg, hy'⟩
   obtain rfl := s.ext C.ground hu' hv hf hg
   exact (isFunction_of_isFunc (hw.value (hu ha.values) hu')).2 _ _ _ hy hy'

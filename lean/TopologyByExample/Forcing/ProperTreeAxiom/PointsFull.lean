@@ -51,7 +51,7 @@ theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSe
   let k := ZFSet.pairSep (fun x A ↦ ZFSet.pair x A ∈ F) (reals V) (reals V)
   have hd : Definable2 V fun x A ↦ ZFSet.pair x A ∈ F := by zfdef
   have hk : k ∈ V := pairSep_mem hd hr hr
-  have hik {x A} : In k x A ↔ x ∈ reals V ∧ A ∈ reals V ∧ ZFSet.pair x A ∈ F := pair_mem_sep
+  have hik {x A} : In k x A ↔ x ∈ reals V ∧ A ∈ reals V ∧ ZFSet.pair x A ∈ F := pair_mem_pairSep
   have hpt (x) (hx : x ∈ reals V) : ∃ A ∈ reals V, ∃ a ∈ reals V,
       Far R A a ∧ In k x A ∧ a ∈ z ∩ reals V := by
     by_contra! hno
@@ -73,9 +73,9 @@ theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSe
   · -- the cluster point is the limit of a subsequence
     have hfm {n} (hn : n ∈ ZFSet.omega) : apply f n ∈ reals V := apply_mem_codomain hff hn
     have hs : Definable2 V fun n m ↦ m ∈ apply f n :=
-      .mem' (.var 1) (defTerm_apply hf (.var 0))
+      .mem' (.var 1) (.apply (.const hf) (.var 0))
     have hsm {n m} : ZFSet.pair n m ∈ ZFSet.pairSep (fun n m ↦ m ∈ apply f n) ZFSet.omega
-        ZFSet.omega ↔ n ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧ m ∈ apply f n := pair_mem_sep
+        ZFSet.omega ↔ n ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧ m ∈ apply f n := pair_mem_pairSep
     obtain ⟨b, hb, hbu, x, hx, h⟩ := S.compact.2 _ (pairSep_mem hs hω hω)
     refine ⟨x, hx, fun A hA a ha hAa hxa m hm ↦ ?_⟩
     obtain ⟨l, hl, h⟩ := h a ha A hA (S.symm hA ha hAa) (hik.mp hxa).2.2
@@ -90,7 +90,7 @@ theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSe
         ZFSet.pair x B ∉ F := by zfdef
     obtain ⟨g, hg, hgf, h⟩ := exists_selector_of_definable hω hr hD S.compact.1
     have hT : Definable1 V fun x ↦ x = x := .eq' (.var 0) (.var 0)
-    have hgd : Definable2 V fun y x ↦ y = apply g x := definable_apply hg
+    have hgd : Definable2 V fun y x ↦ y = apply g x := (DefTerm.apply (.const hg) (.var 0)).graph
     obtain ⟨hE, hEc⟩ := image_countable hT hgd (fun x hx ↦ apply_mem hg hx) hω
       isCountableIn_omega hr
     refine ⟨_, hE, fun η hη ↦ (ZFSet.mem_sep.mp hη).1, hEc, fun A hA hEA a ha hAa ↦ ?_⟩

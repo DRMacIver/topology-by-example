@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FiniteNorm.Proper
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -158,7 +160,7 @@ private theorem exists_puts (he : HasFiniteRows e) (hD : D ∈ V) (hDt : SetTabl
 private theorem ev_puts : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈ N → ∀ D C t, D ∈ N →
     D ⊆ ZFSet.prod (fkPoset V).P ZFSet.omega → cd C ∈ N →
       ZFSet.sep (fun i ↦ Puts V D i C t) ZFSet.omega ∈ N := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have hP := (fkPoset V).P_mem
   have hprod := prod_mem hP (omega_mem (M := V))
   have hR : DefinablePred V (fun ν ↦ Puts V (ν 1) (ν 0) (dp (ν 2)) (de (Finset ℕ) (ν 3))) := by
@@ -199,7 +201,7 @@ theorem rowPreservingFor_fkPoset (he : HasFiniteRows e) : RowPreservingFor V (fk
   · exact rowPreserving_of_countable hcount e
   have hP := (fkPoset V).P_mem
   have hinj := CoherentTree.hasInjectionIn_omega_of_not_finite hP fun hf ↦
-    hcount (CccPrecaliber.isCountableIn_of_finite hP hf)
+    hcount (isCountableIn_of_finite hP hf)
   obtain ⟨c, hc, h⟩ := (((ev_opClosed (V := V)).and ev_allIn).and
     (ev_op (V := V) (F := fun p _ t ↦ above t p) (by pdef))).and ev_puts
   have hle := definable_le (fkPoset V)

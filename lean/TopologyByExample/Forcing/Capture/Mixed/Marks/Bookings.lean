@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Offers
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Schedule
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Reserving the promised tuples along a run
@@ -30,7 +31,6 @@ open TransitiveModel PPointLimit TreePoset CaptureEvents
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
   {A B C D K R U X Z : ZFSet.{u}} {a d e f h i p q r u δ : ZFSet.{u}}
 
-open CaptureVertices (app_mem def_app)
 variable {N Q : ZFSet.{u}}
 
 /-- The run protects a tuple from every table for each promise acquired. -/
@@ -46,15 +46,6 @@ theorem Clear.union (h : Clear p B) (h' : Clear p C) : Clear p (B ∪ C) := by
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e'
   exact ⟨_, _, rfl, _, _, rfl, fun d hd ↦ (ZFSet.mem_union.mp hd).elim (h d) (h' d)⟩
 
-/-- The union of two finite sets from the pool still lies in it. -/
-theorem finite_union (hx : X ∈ V) (hb : B ∈ finSubsetsIn V X)
-    (hc : C ∈ finSubsetsIn V X) : B ∪ C ∈ finSubsetsIn V X := by
-  obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hx).mp hb
-  obtain ⟨hs', hf'⟩ := (mem_finSubsetsIn_iff hx).mp hc
-  exact (mem_finSubsetsIn_iff hx).mpr
-    ⟨fun _ h ↦ (ZFSet.mem_union.mp h).elim (fun h ↦ hs h) (fun h ↦ hs' h),
-      (hf.union hf').subset fun _ h ↦ ZFSet.mem_union.mp h⟩
-
 /-- Execute arbitrary countably many tables of admissible protections. -/
 theorem bookings (hn : N ∈ V) (hx : X ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)
     (hu : U ∈ V) (huc : IsCountableIn V U)
@@ -63,13 +54,13 @@ theorem bookings (hn : N ∈ V) (hx : X ∈ V) (hk : K ∈ V) (hc : IsCountableI
     ∃ D, Schedule V N X D ∧ ∀ ⦃p B Q⦄, Run V N X D p B Q → Booked K U Q := by
   let R i p C := ∃ f ∈ U, ∃ Z ∈ K,
     i = ZFSet.pair f Z ∧ (Holds p Z → apply f (ZFSet.pair p Z) ⊆ C)
-  have hr : Definable3 V R := by unfold R; zfdef [def_holds, def_app, app_mem]
+  have hr : Definable3 V R := by unfold R; zfdef [def_holds]
   obtain ⟨D, hd, hh⟩ := schedule hn hx (prod_mem hu hk) (isCountableIn_prod hu hk huc hc)
       hr fun i hi p hp B hb hh ↦ by
     obtain ⟨f, hf, Z, hz, rfl⟩ := ZFSet.mem_prod.mp hi
     by_cases hZ : Holds p Z
     · obtain ⟨ht, ht'⟩ := h f hf p hp Z hz hZ
-      exact ⟨p, hp, hh.refl, _, finite_union hx hb ht,
+      exact ⟨p, hp, hh.refl, _, union_mem_finSubsetsIn hx hb ht,
         fun _ h ↦ ZFSet.mem_union.mpr (.inl h), hh.union ht', _, hf, _, hz, rfl,
         fun _ _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
     exact ⟨p, hp, hh.refl, _, hb, fun _ h ↦ h, hh, _, hf, _, hz, rfl,

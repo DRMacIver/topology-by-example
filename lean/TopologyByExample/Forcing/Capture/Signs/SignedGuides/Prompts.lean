@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Demand
 public import TopologyByExample.Forcing.Capture.Signs.Tests.Parameters
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The two kinds of requests and their codes
@@ -111,11 +113,11 @@ theorem submit {T : ZFSet.{u} → ZFSet.{u} → Prop}
   have hu : U ∈ V := sep_mem_of_definable (by zfdef [ht]) ha
   obtain ⟨f, hf, hf', he⟩ := exists_selector_of_definable hu hb ht
     (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
-  refine ⟨_, ran_mem hf, countable_range hu
+  refine ⟨_, ran_mem hf, isCountableIn_ran hu
     (isCountableIn_of_subset hu ha ZFSet.sep_subset hc) hf hf', ?_, ?_⟩
   · intro z _ p _ h
     have hz : z ∈ U := ZFSet.mem_sep.mpr ⟨(hx _ _ h).1, _, (hx _ _ h).2, h⟩
-    exact ⟨_, mem_ran.mpr ⟨_, graph hf' hz⟩, he _ hz⟩
+    exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf' hz⟩, he _ hz⟩
   intro p hp
   obtain ⟨z, hz⟩ := mem_ran.mp hp
   exact ⟨z, apply_eq_of_mem (isFunction_of_isFunc hf') hz ▸

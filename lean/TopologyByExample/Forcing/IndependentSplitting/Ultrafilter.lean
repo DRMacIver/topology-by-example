@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -88,7 +90,8 @@ theorem exists_pseudointersection (hα : α ∈ aleph1In N) (hT : T ∈ N) (hK :
             (ZFSet.pair_mem_prod.mp (hcf.1 hb)).1 m (ZFSet.pair_mem_prod.mp (hcf.1 ha)).2 ha hb
       have hsub : ∀ ξ ∈ {ξ | ∃ m ∈ zfNat n, ZFSet.pair ξ m ∈ c}, ξ ∈ α :=
         fun ξ ⟨m, _, hp⟩ ↦ (ZFSet.pair_mem_prod.mp (hcf.1 hp)).1
-      obtain ⟨L, hL, hLm⟩ := exists_fin hO hfin fun ξ hξ ↦ mem_aleph1_trans (hsub ξ hξ) hα
+      obtain ⟨L, hL, hLm⟩ :=
+        exists_mem_finSubsetsIn hO hfin fun ξ hξ ↦ mem_aleph1_trans (hsub ξ hξ) hα
       obtain ⟨j, hj, h1, h2, h3⟩ := h L hL (fun ξ hξ ↦ hsub ξ ((hLm ξ).mp hξ)) _ hn
       exact ⟨j, hj, h1, h2, fun ξ _ m hm hp ↦ h3 ξ ((hLm ξ).mpr ⟨m, hm, hp⟩)⟩
   have hfF := isFunction_of_isFunc hff
@@ -191,7 +194,8 @@ private theorem next_exists (hE : E ∈ N)
         ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, ∀ B ∈ powersetIn N ZFSet.omega.{u},
           ZFSet.pair ξ B ∈ T → j ∈ B) → ZFSet.pair α j ∈ E
     · obtain ⟨S, h1, h2, -, h3⟩ := exists_pseudointersection hα hT hw fun L hL hLα m hm' ↦ by
-        obtain ⟨j, hj, h1, h2⟩ := hdir _ (finite_of_mem_fin hO hL) (fun x hx ↦ hLα hx) m hm'
+        obtain ⟨j, hj, h1, h2⟩ :=
+          hdir _ (finite_of_mem_finSubsetsIn hO hL) (fun x hx ↦ hLα hx) m hm'
         exact ⟨j, hj, h1, hj, fun ξ hξ B _ hp ↦ apply_eq_of_mem hTF hp ▸ h2 ξ hξ⟩
       exact ⟨S, h1, h2, h3, .inl h⟩
     · push Not at h
@@ -235,7 +239,7 @@ theorem exists_ultraBase (hCH : CHIn N) (hE : E ∈ N) : ∃ U ∈ N, IsUltraBas
       have heq (β) (hβ : β ∈ α) : apply (restrict T α) β = apply T β :=
         apply_restrict hTF ((dom_eq_of_isFunc hTf).symm ▸ hsub hβ) hβ
       refine hrec _ hα (next_exists hE hf hα (restrict_mem hT (trans hO hα))
-        (PPointConstruction.restrict_function hTf hsub) (fun β hβ ↦ ?_) fun γ hγ β hβ ↦ ?_)
+        (isFunc_restrict_of_subset hTf hsub) (fun β hβ ↦ ?_) fun γ hγ β hβ ↦ ?_)
       · rw [heq β hβ]
         exact (ih β hβ (hsub hβ)).1
       · have hβ' := mem_aleph1In_trans hα hβ hγ

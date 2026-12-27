@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -191,7 +193,7 @@ theorem Ready.exists_catches (hG : IsGeneric (B.poset B.index_top) G)
   refine ⟨u', hm.mpr ⟨hu', ?_⟩, (B.poset hα).le_trans hle huq, δ, hδ, hβ,
     hE p hpd u' hu' δ ((B.poset hα).le_trans hle hup) hpE, a, ha, hsup, w', hw', huw', k', hk',
       hwk', fun η hη n hn h4 h5 ↦ ?_⟩
-  · rw [← restrict_restrict hξs, hres, restrict_restrict hξs, hut]
+  · rw [← restrict_restrict_of_subset hξs, hres, restrict_restrict_of_subset hξs, hut]
     exact ht.1
   · by_cases h6 : ∃ j, ZFSet.pair (place d δ n) j ∈ k
     · obtain ⟨j, h6⟩ := h6
@@ -321,14 +323,14 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
         exact h
       · exact hi.idx_injective hδ1 ha.1 hb.1 (zfNat_injective (hd.place_inj hδ1 hδ1
           (natural_mem_slot (zfNat_mem_omega _)) (natural_mem_slot (zfNat_mem_omega _)) hab).2)
-    obtain ⟨F, hF, hFm⟩ := exists_fin (M := St hG hα) aleph1In_mem hfin fun η hη ↦
+    obtain ⟨F, hF, hFm⟩ := exists_mem_finSubsetsIn (M := St hG hα) aleph1In_mem hfin fun η hη ↦
       h1.symm ▸ mem_aleph1_trans hη.1 hδ1
     refine ⟨F, hF, fun η hη ↦ ((hFm η).mp hη).1, p, hp, hpE, a, ha, hal, hsup, h3, w, hw, hpw, q,
       hq, hwq, fun η hη n hn h4 ξ _ h5 j _ h6 ↦ (hFm η).mpr ⟨hη, j, ?_⟩⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
     rw [(hi.pair_mem_iff hδ1 hη).mp h4]
     rwa [(hd.pair_iff hδ1 (natural_mem_slot hn)).mp h5] at h6
-  have hFN := fin_mem aleph1In_mem hF
+  have hFN := mem_of_mem_finSubsetsIn aleph1In_mem hF
   refine ⟨ζ, hζ, F, fin_down hN aleph1In_mem (h1 ▸ hF), _,
     sep_mem_of_definable2 hrd hFN hT1, fun δ hδ ↦
       (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hδ).1).1).1, hs', fun δ hδ ↦ ?_⟩
@@ -384,7 +386,8 @@ theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
       let ⟨a, ha, h2, h3⟩ := hlev hδ; ⟨a, ha, h2.1, h3⟩
   obtain ⟨ξ, hξ, hζξ, hst⟩ := exists_reflect hG hα hl hζ hiM hif hii
     (definable_ready hN (hN (B.index_mem hα')) (hN hiM) (hN hE) (hN he) (hN hd.mem) (hN hc.mem)
-      (trans (hN (B.index_mem hα')) hζ) (hN (fin_mem aleph1In_mem hF))) hT' hT's hT'r
+      (trans (hN (B.index_mem hα')) hζ) (hN (mem_of_mem_finSubsetsIn aleph1In_mem hF))) hT' hT's
+      hT'r
   have hξ' := B.index_of_mem hα' hξ
   have hsub := B.subset_of_mem hα' hξ
   have hNξ := ground_subset hG hξ'
@@ -393,11 +396,11 @@ theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
   obtain ⟨p₀, hp₀⟩ := hX.nonempty
   refine ⟨F, h1.symm ▸ fin_up hN aleph1In_mem hF, (works_iff (h1.symm ▸ hi)).mp
     (hX.works_of_dense (h2.symm ▸ hi) (definable_catches hNξ (hNξ (B.index_mem hα')) (hNξ hiM)
-      (hNξ hE) (hNξ he) (hNξ hd.mem) (hNξ hc.mem) (hNξ (fin_mem aleph1In_mem hF))
+      (hNξ hE) (hNξ he) (hNξ hd.mem) (hNξ hc.mem) (hNξ (mem_of_mem_finSubsetsIn aleph1In_mem hF))
         (hNξ (trans (two_mem M.carrier) hv))) hp₀ (fun β hβ q hq _ ↦ ?_)
           fun β hβ q hq hcat ↦ ?_)⟩
   · have hqd := ((mem_quot hG hξ' hα' hsub).mp hq).1
-    obtain ⟨γ, hγ, hb⟩ := exists_finite_bound (N := St hG hξ')
+    obtain ⟨γ, hγ, hb⟩ := exists_aleph1In_above_finite (M := St hG hξ')
       ((((dom_finite hα' hqd).image (apply i)).insert (apply i ξ)).insert β) fun x hx ↦ by
         rcases hx with rfl | rfl | ⟨b, hb, rfl⟩
         exacts [hβ, h2.symm ▸ apply_mem_codomain hif hξ,
@@ -420,7 +423,7 @@ theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
     have ha2 := B.index_subset hα' ha
     obtain ⟨hg, hCa⟩ := hC a ha2 ha hla.1
     have hδ₀ := (ZFSet.mem_inter.mp hδT).1
-    refine ⟨{δ}, fin_singleton aleph1In_mem (h2.symm ▸ hδ), fun x hx ↦
+    refine ⟨{δ}, singleton_mem_finSubsetsIn aleph1In_mem (h2.symm ▸ hδ), fun x hx ↦
       ZFSet.mem_singleton.mp hx ▸ hT₀S hδ₀, coversBy_singleton hβδ fun η hη hle ↦ ?_⟩
     have hn := zfNat_mem_omega (idx e δ η)
     refine (hcat η hη _ hn ((hi.pair_mem_iff hδ hη).mpr rfl) fun m hm hmβ hlt ↦ ?_).imp_right

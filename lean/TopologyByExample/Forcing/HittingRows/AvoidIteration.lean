@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.PowerCollapse.Sequences
@@ -153,7 +154,8 @@ theorem IsTame.existsQSetIn (hT : IsTame T) {x i : ZFSet.{u}} (hx : Codes M.carr
   let X := ZFSet.sep (fun ξ ↦ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In M.carrier)
   have hX : X ∈ N := sep_mem_of_definable (by zfdef) (hsub h1M)
   have hXm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) : ξ ∈ X ↔ apply x ξ ∈ A := by
-    refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦ ⟨hξ, _, h, pair_apply hx.func hξ⟩⟩
+    refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦
+      ⟨hξ, _, h, pair_apply_mem_of_isFunc hx.func hξ⟩⟩
     rwa [apply_eq_of_mem hxF hp]
   obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_taskName (hAll.aleph2CC hCH)
     (hT.small_withAvoid hB hb hCH) hG h1M (fun ξ hξ ↦ ordinal_mem_heredCardLtIn h2

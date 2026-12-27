@@ -110,8 +110,7 @@ theorem pack_names (F : Frame V S X B) (hs : Stored V S B)
   have hd : Definable3 V (nameTest S (arraysOn S B S) E Q s w c k Z) := by
     unfold nameTest Literal Supported Moving Wanted Tagged Germ.Fresh Represents Germ.Earlier
       variableAt same fixed row atLetter
-    zfdef [def_app, app_mem, internal_left.mem, internal_left.defn,
-      internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   obtain ⟨hm, hc⟩ := bases_count hs hr hδ hY
   have hi := inter_mem (hr.growth.mem hδ) hA
   have ht := isCountableIn_of_subset hi (hr.growth.mem hδ)

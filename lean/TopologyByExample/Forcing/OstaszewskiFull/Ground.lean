@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.OstaszewskiFull.Families
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -103,7 +104,7 @@ private theorem isClubIn_reflect (hT : T ∈ M) (hf : f ∈ M)
       (PureDelta0.pair_mem 0 1 2) [F, f] (by simp [hFK, hfK]) (fun _ _ ↦ Iff.rfl)
       (hff.2 F (hYs hF))
     have hFm := mem_finSets.mp (hYs hF)
-    have hFc := CccPrecaliber.isCountableIn_of_finite (trans finSets_mem (hYs hF)) hFm.2
+    have hFc := isCountableIn_of_finite (trans finSets_mem (hYs hF)) hFm.2
     exact ⟨F, hF, fun y hy ↦ mem_height (hK.countable_subset hFK hFc hy) (hFm.1 hy),
       ⟨x, mem_height hxK hx, hxF⟩, hsF⟩
   · obtain ⟨β, hβ⟩ := (ZFSet.eq_empty_or_nonempty α).resolve_left hα0

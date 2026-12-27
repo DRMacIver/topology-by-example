@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Occurs
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Order
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Singling out a member of the support
@@ -58,7 +59,8 @@ theorem separate (hx : x ∈ omegaFunsIn V) (hy : y ∈ omegaFunsIn V) (hne : x 
   have hxf := (mem_omegaFunsIn.mp hx).2
   have hyf := (mem_omegaFunsIn.mp hy).2
   obtain ⟨i, hi, -, hne⟩ := first_difference hxf hyf hne
-  exact ⟨_, graph hxf hi, fun he ↦ hne (apply_eq_of_mem (isFunction_of_isFunc hyf) he).symm⟩
+  exact ⟨_, pair_apply_mem_of_isFunc hxf hi, fun he ↦
+    hne (apply_eq_of_mem (isFunction_of_isFunc hyf) he).symm⟩
 
 /-- A single finite patch isolates a prescribed real from a finite set of reals. -/
 theorem isolate {H : Set ZFSet.{u}} (hf : H.Finite) (hr : ∀ y ∈ H, y ∈ omegaFunsIn V)

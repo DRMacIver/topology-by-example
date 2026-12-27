@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Tame
 public import TopologyByExample.Forcing.CountableTightness.Dense
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 
@@ -46,7 +48,7 @@ theorem isFunc_const {B C c : ZFSet.{u}} (hc : c ∈ C) :
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp he
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hc⟩
   exact ⟨h, fun x hx ↦ ZFSet.mem_singleton.mp
-    (ZFSet.pair_mem_prod.mp (mem_of_func h hx)).2⟩
+    (ZFSet.pair_mem_prod.mp (pair_apply_mem_of_isFunc h hx)).2⟩
 
 namespace Tame
 
@@ -63,10 +65,12 @@ theorem exists_nest (hv : v ∈ finSubsetsIn V X) (ht : t ∈ tuples V X v) (hw 
   obtain ⟨o, ho, hP⟩ := exists_tuple hX hv (P := fun i β ↦ At U i β (apply t i) ∧
     (i ∈ w → InsideAt V U A i β ∅ (apply e i))) fun i hi ↦ by
       by_cases hiw : i ∈ w
-      · obtain ⟨β, hβ, h1, h2⟩ := S.regular i (fin_sub hX hv hi) _ (tuple_apply_mem ht hi) _
+      · obtain ⟨β, hβ, h1, h2⟩ :=
+          S.regular i (subset_of_mem_finSubsetsIn hX hv hi) _ (tuple_apply_mem ht hi) _
           (tuple_apply_mem he hiw) (h i hiw)
         exact ⟨β, hβ, h1, fun _ ↦ h2⟩
-      · obtain ⟨β, hβ, h1⟩ := S.cover i (fin_sub hX hv hi) _ (tuple_apply_mem ht hi)
+      · obtain ⟨β, hβ, h1⟩ :=
+          S.cover i (subset_of_mem_finSubsetsIn hX hv hi) _ (tuple_apply_mem ht hi)
         exact ⟨β, hβ, h1, fun h ↦ (hiw h).elim⟩
   refine ⟨o, ho, (within_iff hX hv (fun _ h ↦ h) ht ho).mpr fun i hi ↦ (hP i hi).1,
     fun i _ β _ γ _ hβ hγ ↦ ?_⟩
@@ -82,7 +86,7 @@ theorem exists_height (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) (hl 
   have hX := S.index_mem
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
-  have hT := tuples_mem hX (fin_mem hX hv)
+  have hT := tuples_mem hX (mem_of_mem_finSubsetsIn hX hv)
   obtain ⟨c1, c2⟩ := isFunc_const (B := ZFSet.omega) hz
   obtain ⟨c3, c4⟩ := isFunc_const (B := ZFSet.omega) hb
   obtain ⟨r, -, -, hr, h'⟩ := S.uniform v hv _ hω isInfinite_omega _
@@ -113,7 +117,8 @@ theorem exists_box_model (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hA
     At U i γ x) ∧ ∀ x ∈ aleph1In V, At U i γ x → At U i (apply o i) x ∧ At U i (apply b i) x)
       fun i hi ↦ by
     obtain ⟨x, hx, h2, h3, h4⟩ := h i hi
-    obtain ⟨γ, hγ, h5, h6⟩ := S.inter i (fin_sub hX hv hi) x hx _ (tuple_apply_mem ho hi) _
+    obtain ⟨γ, hγ, h5, h6⟩ :=
+      S.inter i (subset_of_mem_finSubsetsIn hX hv hi) x hx _ (tuple_apply_mem ho hi) _
       (tuple_apply_mem hb hi) h3 h4
     exact ⟨γ, hγ, ⟨x, hx, h2, h5⟩, h6⟩
   obtain ⟨t, ht, htP⟩ := exists_tuple hX hv (P := fun i x ↦ At A i z x ∧ At U i (apply c i) x)

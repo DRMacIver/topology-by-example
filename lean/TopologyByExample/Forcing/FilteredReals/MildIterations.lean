@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FilteredReals.Internal
 public import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -436,7 +437,7 @@ private theorem traced_extend (hB : B.Mild ZFSet.omega) {R β₀ : ZFSet.{u}} (h
   by_cases he : β₀ = α
   · subst he
     obtain rfl : G = K₀ := (res_self hα hG).symm.trans hGK
-    refine ⟨{x}, singleton_mem hx, CccPrecaliber.isCountableIn_of_finite (singleton_mem hx)
+    refine ⟨{x}, singleton_mem hx, isCountableIn_of_finite (singleton_mem hx)
       (Set.Subsingleton.finite fun a ha b hb ↦ (ZFSet.mem_singleton.mp ha).trans
         (ZFSet.mem_singleton.mp hb).symm), fun c hc ↦ ?_, fun a _ hax ↦
           ⟨x, ZFSet.mem_singleton.mpr rfl, hax⟩⟩
@@ -636,10 +637,10 @@ theorem tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.Mild ZFSet.omega)
           ((hAm hjκ ha).mpr (hle (hακ hβ) hjκ hβj ((hAm (hακ hβ) ha).mp hβa))) hax
         exact ⟨c, hDC hc, hac⟩
     rcases B.index_cases hαi with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-    · exact hcof ∅ (empty_mem _) (CccPrecaliber.isCountableIn_of_finite (empty_mem _) (by simp))
+    · exact hcof ∅ (empty_mem _) (isCountableIn_of_finite (empty_mem _) (by simp))
         (fun _ h ↦ h) fun β hβ ↦ (ZFSet.notMem_empty _ hβ).elim
     · have hβM := singleton_mem (B.index_mem (B.index_lt hβ))
-      refine hcof {β} hβM (CccPrecaliber.isCountableIn_of_finite hβM (by simp)) (fun γ hγ ↦ ?_)
+      refine hcof {β} hβM (isCountableIn_of_finite hβM (by simp)) (fun γ hγ ↦ ?_)
         fun γ hγ ↦ ⟨β, ZFSet.mem_singleton.mpr rfl, ?_⟩
       · exact ZFSet.mem_singleton.mp hγ ▸ ZFSet.mem_insert _ _
       · rcases ZFSet.mem_insert_iff.mp hγ with rfl | h

@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
 public import TopologyByExample.Forcing.Capture.Localize.Words.Table
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Lists on adjacent segments
@@ -30,7 +32,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -104,9 +105,9 @@ theorem along_merge (J : C.Iter f j) (h : Cuts M.carrier i j x)
     obtain ⟨n, hn⟩ := mem_ran.mp hL
     exact (ZFSet.pair_mem_prod.mp (hf.1 hn)).2
   obtain ⟨L, hl, he⟩ := merge ha.values (ran_mem hk)
-    (countable_range omega_mem isCountableIn_omega hk hf) hsub hρ hb.grows hb.one hb'
+    (isCountableIn_ran omega_mem isCountableIn_omega hk hf) hsub hρ hb.grows hb.one hb'
   refine ⟨_, hl, fun n hₙ ↦ ⟨apply K n, ?_, ?_⟩⟩
-  · exact missed_finite ha ((he _ (mem_ran.mpr ⟨_, graph hf hₙ⟩)).mono
+  · exact missed_finite ha ((he _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf hₙ⟩)).mono
       fun _ h _ _ h' ↦ h h')
   exact (along_iff J h hₙ (apply_mem_codomain hf hₙ)).mpr (hk' _ hₙ)
 

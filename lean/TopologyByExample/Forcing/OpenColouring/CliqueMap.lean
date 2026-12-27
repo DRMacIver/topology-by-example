@@ -119,7 +119,7 @@ theorem IsCliquePoset.exists_cliqueMap (hQ : IsCliquePoset (aleph1In M) B y r Q)
   have hπm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
   let E := ZFSet.pairSep (fun ξ ζ ↦ ∃ δ ∈ apply π ξ, ζ = apply idx (apply y δ)) (aleph1In M)
     (aleph1In M)
-  have hE : E ∈ M := pairSep_mem (by zfdef [def_app, app_mem]) hO hO
+  have hE : E ∈ M := pairSep_mem (by zfdef) hO hO
   have hEm {ξ ζ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) (hζ : ζ ∈ aleph1In M) :
       ZFSet.pair ξ ζ ∈ E ↔ ∃ δ ∈ apply π ξ, ζ = apply idx (apply y δ) := by
     refine ZFSet.mem_pairSep.trans ⟨fun ⟨a, _, b, _, he, h⟩ ↦ ?_, fun h ↦ ⟨ξ, hξ, ζ, hζ, rfl, h⟩⟩

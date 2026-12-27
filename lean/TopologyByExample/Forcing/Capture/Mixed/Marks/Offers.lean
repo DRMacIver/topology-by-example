@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Sequence
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Tables
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Simultaneous choices on the common level
@@ -113,14 +114,14 @@ theorem Pool.offers (h : Pool P A K N δ) (hs : Sound P A) (hf : Quiet P) :
   refine ⟨_, ⟨hv, huc, ?_, ?_⟩⟩
   · intro f hf p hp Z hzk hz
     obtain ⟨a, F, rfl⟩ := unpack (h.sub hp)
-    obtain ⟨hs, q, _, he⟩ := hU f hf _ (pair_mem_sep.mpr ⟨hp, hzk, hz⟩)
+    obtain ⟨hs, q, _, he⟩ := hU f hf _ (pair_mem_pairSep.mpr ⟨hp, hzk, hz⟩)
     obtain ⟨he, hh⟩ := offer_pair.mp he
     exact ⟨(mem_finSubsetsIn_iff (canopy_mem h.family h.models h.height)).mpr
       ⟨h.cover hp (holds_pack.mp hz) he, (mem_fins.mp hs).2⟩, hh⟩
   intro G hG
   obtain ⟨f, hf, h⟩ := hg G hG
   refine ⟨_, hf, fun p hp Z hzk hz ↦ ?_⟩
-  obtain ⟨q, hq, he⟩ := h _ (pair_mem_sep.mpr ⟨hp, hzk, hz⟩)
+  obtain ⟨q, hq, he⟩ := h _ (pair_mem_pairSep.mpr ⟨hp, hzk, hz⟩)
   exact ⟨_, hq, (offer_pair.mp he).1⟩
 
 end TopologyByExample.Forcing.CaptureMarks

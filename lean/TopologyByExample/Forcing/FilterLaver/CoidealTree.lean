@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealDecide
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Laver forcing relative to a family of coideals
@@ -61,11 +63,6 @@ theorem dt_sec {a b : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm N a) (hb 
 
 /-- Finite sequences of natural numbers belong to the model. -/
 theorem seq_mem (hs : s ∈ finSeqs ZFSet.omega) : s ∈ N := trans (finSeqs_mem_of_mem omega_mem) hs
-
-/-- The entries of a pair in the model belong to the model. -/
-theorem pair_parts (h : ZFSet.pair x y ∈ N) : x ∈ N ∧ y ∈ N := by
-  have h' : ({x, y} : ZFSet.{u}) ∈ N := trans h (ZFSet.mem_pair.mpr (.inr rfl))
-  exact ⟨trans h' (ZFSet.mem_pair.mpr (.inl rfl)), trans h' (ZFSet.mem_pair.mpr (.inr rfl))⟩
 
 omit [TransitiveModel N] in
 /-- Inclusion of finite sequences is antisymmetric. -/
@@ -156,7 +153,7 @@ theorem definable_thin : Definable3 N Thin := by
 theorem definable_reach : Definable3 N Reach := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   unfold Reach
-  zfdef [dt_sec (N := N) (.var 3) (.var 1), dt_snoc (N := N) (.var 1) (.var 0)]
+  zfdef [dt_sec (N := N) (.var 3) (.var 1), DefTerm.snoc (V := N) (.var 1) (.var 0)]
 
 omit [TransitiveModel N] in
 /-- The relation `Thin` is reflexive. -/
@@ -266,8 +263,8 @@ theorem definable_stronger : Definable2 N Stronger := by
       q = ZFSet.pair t G ∧ p = ZFSet.pair s F ∧ Reach s F t ∧ Thin t G F) := by zfdef [h1, h2]
   refine h.of_iff fun ρ hρ ↦ ⟨fun ⟨t, _, G, _, s, _, F, _, h⟩ ↦ ⟨t, G, s, F, h⟩,
     fun ⟨t, G, s, F, hq, hp, h⟩ ↦ ?_⟩
-  obtain ⟨ht, hG⟩ := pair_parts (hq ▸ hρ 0)
-  obtain ⟨hs, hF⟩ := pair_parts (hp ▸ hρ 1)
+  obtain ⟨ht, hG⟩ := of_pair_mem (hq ▸ hρ 0)
+  obtain ⟨hs, hF⟩ := of_pair_mem (hp ▸ hρ 1)
   exact ⟨t, ht, G, hG, s, hs, F, hF, hq, hp, h⟩
 
 variable (hC : Family N C)

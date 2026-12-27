@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Frozen
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Simultaneous
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # One pattern covering every deciding antichain in a family
@@ -52,8 +53,9 @@ include D
 /-- All patterns occurring anywhere in the family form a countable set. -/
 theorem countable (hc : HasCCC V (C.sys.poset C.sys.coords)) :
     IsCountableIn V (ran (ZFSet.sUnion (ran A))) := by
-  refine ran_countable (sUnion_mem (ran_mem D.mem)) (isCountableIn_sUnion_of_isCountableIn
-    (ran_mem D.mem) (values_countable Q.index Q.count D.mem D.fn) ?_)
+  refine isCountableIn_ran_of_isCountableIn (sUnion_mem (ran_mem D.mem))
+    (isCountableIn_sUnion_of_isCountableIn
+    (ran_mem D.mem) (isCountableIn_ran Q.index Q.count D.mem D.fn) ?_)
   intro a ha
   obtain ⟨n, hn, rfl⟩ := D.range ha
   exact (D.row n hn).countable hc
@@ -117,7 +119,7 @@ theorem span (I : C.Iter f i) (h : i ⊆ δ) (hs : C.Pattern i s) (hc : C.Sound 
   refine hs.simultaneous rfl I (hc.cut h) Q.index Q.count hx hsub hcnt
     (R := fun n t ↦ Spans (ran (apply A n)) t) ?_
     (fun _ _ _ _ h hd ↦ hd.mono h) ?_
-  · zfdef [spansRan_def (V := V), apply_def (V := V), apply_internal (V := V)]
+  · zfdef [spansRan_def (V := V)]
   intro n hn
   have J := Q.start n hn
   obtain ⟨y, hy, hys, hy'⟩ := (hs.tail I.mem J.mem (Q.lower n hn)).spans

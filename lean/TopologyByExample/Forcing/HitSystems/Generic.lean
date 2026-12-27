@@ -224,38 +224,38 @@ theorem isThinning_codedPoset : IsThinning (treePoset M.carrier) (codedPoset M.c
   have hs {E x} (h : ZFSet.pair E x ∈
       ZFSet.pairSep (Codes M.carrier) (codeConds M.carrier) (conds M.carrier)) :
       E ∈ codeConds M.carrier ∧ Codes M.carrier E x ∧ x ∈ conds' M.carrier := by
-    obtain ⟨hE, -, h⟩ := pair_mem_sep.mp h
+    obtain ⟨hE, -, h⟩ := pair_mem_pairSep.mp h
     obtain ⟨-, -, y, hy, h'⟩ := mem_codeConds.mp hE
     exact ⟨hE, h, h.unique h' ▸ hy⟩
   have hle {p q} (hp : p ∈ conds' M.carrier) (hq : q ∈ conds' M.carrier) :
       (smallPoset M.carrier).Le p q ↔ (treePoset M.carrier).Le p q :=
-    small_le_iff.trans ⟨fun h ↦ pair_mem_sep.mpr ⟨hsub hp, hsub hq, h.2.2⟩,
-      fun h ↦ ⟨hp, hq, (pair_mem_sep.mp h).2.2⟩⟩
+    small_le_iff.trans ⟨fun h ↦ pair_mem_pairSep.mpr ⟨hsub hp, hsub hq, h.2.2⟩,
+      fun h ↦ ⟨hp, hq, (pair_mem_pairSep.mp h).2.2⟩⟩
   refine ⟨pairSep_mem definable_codes codeConds_mem conds_mem, fun z hz ↦ ?_, fun E hE ↦ ?_, ?_,
     fun E x E' x' hx hx' ↦ ?_, fun q hq ↦ ?_⟩
   · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   · obtain ⟨-, -, y, hy, h'⟩ := mem_codeConds.mp hE
-    exact ⟨y, pair_mem_sep.mpr ⟨hE, hsub hy, h'⟩⟩
-  · exact pair_mem_sep.mpr ⟨(codedPoset M.carrier).one_mem_P, one_mem_conds, codes_empty⟩
+    exact ⟨y, pair_mem_pairSep.mpr ⟨hE, hsub hy, h'⟩⟩
+  · exact pair_mem_pairSep.mpr ⟨(codedPoset M.carrier).one_mem_P, one_mem_conds, codes_empty⟩
   · obtain ⟨hE, h, hc⟩ := hs hx
     obtain ⟨hE', h', hc'⟩ := hs hx'
     exact (coded_le_iff hE hE' h h').trans (hle hc hc')
   · obtain ⟨a, F, rfl⟩ := exists_of_mem_conds hq
     obtain ⟨G, hG, hkeep, hthin⟩ := exists_thin hq
     obtain ⟨E, hE, hEb, h⟩ := exists_code_cond hG
-    refine ⟨E, _, pair_mem_sep.mpr ⟨mem_codeConds.mpr ⟨hE, hEb, _, hG, h⟩, hsub hG, h⟩,
+    refine ⟨E, _, pair_mem_pairSep.mpr ⟨mem_codeConds.mpr ⟨hE, hEb, _, hG, h⟩, hsub hG, h⟩,
       fun r hr hrx ↦ ?_, fun E' x' hx' hle' ↦ ?_⟩
     · obtain ⟨b, K, rfl⟩ := exists_of_mem_conds hr
-      obtain ⟨hab, hGK⟩ := condLe_pair.mp (pair_mem_sep.mp hrx).2.2
+      obtain ⟨hab, hGK⟩ := condLe_pair.mp (pair_mem_pairSep.mp hrx).2.2
       have hs := compatible_of_thin hq hthin hr hGK
-      exact ⟨_, hs, pair_mem_sep.mpr ⟨hs, hr, condLe_pair.mpr ⟨fun _ h ↦ h,
-        fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩⟩, pair_mem_sep.mpr ⟨hs, hq,
+      exact ⟨_, hs, pair_mem_pairSep.mpr ⟨hs, hr, condLe_pair.mpr ⟨fun _ h ↦ h,
+        fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩⟩, pair_mem_pairSep.mpr ⟨hs, hq,
           condLe_pair.mpr ⟨hab, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩⟩
     · obtain ⟨-, -, hc'⟩ := hs hx'
       obtain ⟨c, K, rfl⟩ := exists_of_mem_conds (hsub hc')
-      obtain ⟨hca, hKF⟩ := condLe_pair.mp (pair_mem_sep.mp hle').2.2
-      exact pair_mem_sep.mpr ⟨hsub hG, hsub hc', condLe_pair.mpr ⟨hca, fun Z hZ ↦
+      obtain ⟨hca, hKF⟩ := condLe_pair.mp (pair_mem_pairSep.mp hle').2.2
+      exact pair_mem_pairSep.mpr ⟨hsub hG, hsub hc', condLe_pair.mpr ⟨hca, fun Z hZ ↦
         hkeep Z (hKF hZ) ((pair_mem_conds'.mp hc').2 Z hZ)⟩⟩
 
 private theorem transfer {A B : CTM.{u}} (h : A = B) (Φ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],

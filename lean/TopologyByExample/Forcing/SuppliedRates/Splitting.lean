@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Cohen.SplittingNumber
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SuppliedRates.Base
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.List
@@ -160,7 +161,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
   have h1 := aleph1In_mem (M := V)
   have hp := powersetIn_mem hω
   have hr := h.mem
-  have h0 : zfNat.{u} 0 ∈ V := nat_mem 0
+  have h0 : zfNat.{u} 0 ∈ V := zfNat_mem 0
   obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
   have hrow {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V) : natSet (row (U δ) 0) ∈
       powersetIn V ZFSet.omega := (mem_powersetIn hω).mpr

@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Family
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Proper.CountableCover
 
 /-!
@@ -63,14 +65,14 @@ theorem Family.indexed (h : Family P T K B) (hb : Basis V T K)
     intro x hx
     obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff haf).mp hx
     exact apply_mem_codomain haf hi
-  refine ⟨_, h.join hb (ran_mem ha) hs (countable_range hi hc ha haf), fun G t ↦ ?_⟩
+  refine ⟨_, h.join hb (ran_mem ha) hs (isCountableIn_ran hi hc ha haf), fun G t ↦ ?_⟩
   rw [happens_union]
   constructor
   · rintro ⟨E, hE, h⟩
     obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff haf).mp hE
     exact ⟨_, hi, he _ hi ▸ h⟩
   · rintro ⟨i, hi, h⟩
-    exact ⟨_, mem_ran.mpr ⟨_, graph haf hi⟩, (he _ hi).symm ▸ h⟩
+    exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc haf hi⟩, (he _ hi).symm ▸ h⟩
 
 /-- Use a second code to select which members of a countable family to include. -/
 theorem Family.select (h : Family P T K B) (hb : Basis V T K)

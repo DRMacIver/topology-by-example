@@ -58,7 +58,7 @@ private theorem exists_settled (hP : IsCodes V M.carrier x Y Q.P)
   have hB : B ∈ M.carrier := pairSep_mem (by zfdef [hnb]) hC hA
   have hBm {y m F : ZFSet.{u}} (hy : y ∈ aleph1In M.carrier) (hm : m ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair y m) F ∈ B ↔ F ∈ A ∧ Near Z y m F := by
-    refine TreePoset.pair_mem_sep.trans ⟨?_, fun ⟨hF, h⟩ ↦
+    refine pair_mem_pairSep.trans ⟨?_, fun ⟨hF, h⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hm⟩, hF, y, hy, m, hm, rfl, h⟩⟩
     rintro ⟨-, hF, y', -, m', -, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

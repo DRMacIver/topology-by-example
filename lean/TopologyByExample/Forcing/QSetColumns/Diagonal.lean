@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.QSetColumns.Shadow
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
@@ -178,8 +179,8 @@ private theorem exists_linked {d : EscapeData.{u}} (hd : d.In N) (hZ : Z ∈ N) 
     ext n
     rw [diagLabel, ZFSet.mem_sep]
     exact ⟨fun hn ↦ ⟨hy hn, (hs n (hy hn)).mp hn⟩, fun ⟨hn, h⟩ ↦ (hs n hn).mpr h⟩
-  have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (a := a) hω
-  have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (a := E) hZ
+  have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (F := a) hω
+  have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (F := E) hZ
   have hunion {E D : ZFSet.{u}} (hE : E ∈ finSubsetsIn N Z) (hD : D ∈ finSubsetsIn N Z) :
       E ∪ D ∈ finSubsetsIn N Z := by
     obtain ⟨hE1, hE2⟩ := hfinZ.mp hE
@@ -352,8 +353,8 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
       (hasInjectionIn_finSubsetsIn hω h1 h1c hω1 hω1i)
       (hasInjectionIn_finSubsetsIn hZ h1 h1c hω1 hZ1)
   -- The dense sets.
-  have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (a := a) hω
-  have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (a := E) hZ
+  have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (F := a) hω
+  have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (F := E) hZ
   have hAN := finSubsetsIn_mem hω
   have hDN := finSubsetsIn_mem hZ
   have hωZ := prod_mem hω hZ

@@ -117,7 +117,7 @@ theorem stop_at (hw : FixedCounts M.carrier W) (hs : C.Pattern i s) (hsv : s ∈
     intro l hl μ hμ
     have hv := hμ.mem
     have hd' : Definable3 W fun n α t ↦ ChangeAt K c X m R H s n α (apply μ t) := by
-      zfdef [hd, def_app, app_mem]
+      zfdef [hd]
     obtain ⟨α, hα, hh⟩ := CaptureRank.union (hw.sub hx) (trans omega_mem hl)
       omega_mem isCountableIn_omega hd' fun n hn ↦
         h.thin_at hw hs hn (hsafe _ (c.inside n hn)) (ht _ (c.inside n hn)) hl hμ

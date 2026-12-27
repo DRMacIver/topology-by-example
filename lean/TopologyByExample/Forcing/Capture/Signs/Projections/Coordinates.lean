@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Projections.Basis
 public import TopologyByExample.Forcing.Capture.Signs.Names.Relations
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Numbering labels by their free supports
@@ -54,7 +55,7 @@ theorem common_constants (f : Frame V S X B) (hs : Stored V S B)
   have ha := arrays_mem hs
   let Q (v D : ZFSet.{u}) := v ∈ arrays S B → ∀ t ∈ S, ∀ l ∈ ZFSet.omega,
     ∀ x ∈ X, row O x (atLetter v t l) → x ∈ D ∨ row O x t
-  have hq : Definable2 V Q := by unfold Q row atLetter; zfdef [def_app, app_mem]
+  have hq : Definable2 V Q := by unfold Q row atLetter; zfdef
   obtain ⟨D, hd, hdx, hdc, hh⟩ := CaptureTraces.witness_union he hc hx hq fun v _ ↦ by
     by_cases hv : v ∈ arrays S B
     · have hv' := mem_arrays.mp hv
@@ -116,7 +117,7 @@ theorem place_graph (f : Frame V S X B) (hd : Constants V X B D)
     obtain ⟨hi, hi'⟩ := (hr _ hx _).mp hi
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hi
     exact congrArg zfNat (hv.inj hu (a₁ := m) (hi'.trans he.symm))
-  exact ⟨_, hg.test, hf, fun _ hx ↦ ((hr _ hx _).mp (graph hf hx)).2⟩
+  exact ⟨_, hg.test, hf, fun _ hx ↦ ((hr _ hx _).mp (pair_apply_mem_of_isFunc hf hx)).2⟩
 
 end Origin
 

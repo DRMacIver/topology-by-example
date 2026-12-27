@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.FilterLaver.Reflect
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
 import TopologyByExample.Forcing.Square.Density
 
@@ -86,7 +87,7 @@ theorem exists_closureTest (hAll : AllPic S) (hCH : CHIn M.carrier) {J J' : ZFSe
       (hγ x ((mem_powersetIn (ground_stage hG hb hJ)).mpr ⟨(appears_iff hG hb hJ hs).mp he, hs⟩))
   obtain ⟨g, hg, hgf, hgH⟩ := exists_ground_bound (full S) (hAll.aleph2CC hCH) hG hH hex
   refine ⟨_, ClosureTest.of_bound (R := fun i j ↦ ZFSet.pair i j ∈ g) (by zfdef) fun i hi ↦
-    ⟨_, apply_mem_codomain hgf hi, (pair_mem_iff_apply hgf hi).mpr rfl⟩,
+    ⟨_, apply_mem_codomain hgf hi, (pair_mem_iff_eq_apply hgf hi).mpr rfl⟩,
       fun α hα hb hcl x hx hxJ ↦ ?_⟩
   have hαs := ho.isTransitive _ hα
   have hαo := ho.mem hα
@@ -96,7 +97,7 @@ theorem exists_closureTest (hAll : AllPic S) (hCH : CHIn M.carrier) {J J' : ZFSe
       (trans aleph2In_mem hα) hb) hJ hJc hxN hxJ ((appears_iff hG hα hJ hxJ).mpr hx)
   obtain ⟨δ, -, hβδ, hδ⟩ := hcl β hβ
   obtain ⟨j, hj, hjg⟩ := hδ β hβδ
-  obtain rfl := (pair_mem_iff_apply hgf (hαs hβ)).mp hjg
+  obtain rfl := (pair_mem_iff_eq_apply hgf (hαs hβ)).mp hjg
   obtain ⟨γ, hγ, -, hγH⟩ := hgH β (hαs hβ)
   obtain ⟨y, hy, hya, hxy⟩ := hγH x ((mem_powersetIn hJN).mpr ⟨hxN, hxJ⟩) hxβ
   have hyJ := ((mem_powersetIn hJN').mp hy).2

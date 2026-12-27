@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.ChainStates
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Complete
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Recording a chain meeting dense tasks
@@ -63,7 +64,7 @@ theorem Stages.chain (h : Stages V S B P Y C Act f) (hs : Stored V S B) :
     exact ⟨α, (ZFSet.pair_mem_prod.mp (h.func.1 he)).1,
       apply_eq_of_mem (isFunction_of_isFunc h.func) he⟩
   have hz := omega_subset_aleph1In (M := V) ZFSet.omega_zero
-  refine union_of_states hs ⟨_, mem_ran.mpr ⟨_, CaptureVertices.graph h.func hz⟩⟩ ?_ ?_
+  refine union_of_states hs ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc h.func hz⟩⟩ ?_ ?_
   · intro p hp
     obtain ⟨α, hα, rfl⟩ := hr hp
     exact h.state hα

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.CanjarIteration.Step
 import TopologyByExample.Forcing.Souslin.Levels
@@ -208,11 +209,6 @@ private theorem finite_subsets {L : ZFSet.{u}} (hL : Set.Finite {x | x ∈ L}) :
   refine (hL.finite_subsets.preimage (f := fun t : ZFSet.{u} ↦ {x | x ∈ t})
     fun a _ b _ h ↦ ?_).subset fun t ht x hx ↦ ht hx
   exact ZFSet.ext fun x ↦ Set.ext_iff.mp h x
-
-private theorem finite_zfNat (n : ℕ) : Set.Finite {x | x ∈ zfNat.{u} n} := by
-  refine ((Finset.range n).finite_toSet.image zfNat.{u}).subset fun x hx ↦ ?_
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hx)
-  exact ⟨i, by simpa using zfNat_mem_iff.mp hx, rfl⟩
 
 /-- Finitely many open conditions on a label hold on a common neighbourhood. -/
 private theorem exists_common (hd : d.In N) {ι : Type*} {J : Set ι} (hJ : J.Finite)

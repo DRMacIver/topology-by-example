@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Plan
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Slices of a simultaneous relation of projections
@@ -54,12 +55,11 @@ theorem def_layer :
       ∃ p ∈ C.augmentedP i, ∃ t ∈ apply Y i, z = ZFSet.pair p t ∧
         ∃ q ∈ C.augmentedP i, C.AugLe f i p q ∧ fact i j A q t ∈ B := by
     unfold fact
-    bookdef [C.augmentedP_def, C.augmentedP_internal, apply_def (V := M.carrier),
-      apply_internal (V := M.carrier), C.augLe_def K.book]
+    bookdef [C.augmentedP_def, C.augmentedP_internal, C.augLe_def K.book]
   unfold Def5 at h ⊢
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = L.layer (ρ 1) (ρ 2) (ρ 3) (ρ 4)
-  rw [internal_ext (hρ 0) (L.layer_mem (hρ 1) (hρ 2) (hρ 3) (hρ 4))]
+  rw [eq_iff_forall_mem (hρ 0) (L.layer_mem (hρ 1) (hρ 2) (hρ 3) (hρ 4))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 theorem at_layer (I : C.Iter f i) :

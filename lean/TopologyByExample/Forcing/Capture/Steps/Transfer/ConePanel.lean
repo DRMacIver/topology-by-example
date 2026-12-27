@@ -70,7 +70,7 @@ theorem Captures.lift (l : C.Captures M U) (g : C.Guide U) (e : M ⊆ V)
   obtain ⟨E, hE, he⟩ := k.joint_table C.ground hm C.arity (e ha.mem)
     (alphabet_countable (ha.mono e)) hd' hr
   let R (z a x : ZFSet.{u}) := ZFSet.pair x z ∈ apply E a
-  have hR : Definable3 V R := by unfold R; zfdef [def_app, app_mem]
+  have hR : Definable3 V R := by unfold R; zfdef
   obtain ⟨L, hl, hl'⟩ := l m hm c hc Y H ha R hR
     (fun a ha ↦ (k.borelPair_down C.ground hm C.arity (hr _ ha)).of_iff
       fun _ hx _ hz ↦ (he _ ha _ hx _ hz).symm)

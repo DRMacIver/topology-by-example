@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Guards
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Selector
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Scheduling possible reservations
@@ -93,7 +94,7 @@ theorem duties (hg : Suits P K N g G) :
       have hc : Clear p s := by
         obtain ⟨_, _, _, _, _, _, _, h⟩ := hh
         exact h
-      exact ⟨_, hp, h.refl, _, finite_union (S.paths_mem hg) hb hs,
+      exact ⟨_, hp, h.refl, _, union_mem_finSubsetsIn (S.paths_mem hg) hb hs,
         fun _ h ↦ ZFSet.mem_union.mpr (.inl h), h.union hc, _, hH, _, hζ, rfl,
         fun _ ↦ ⟨_, hs, hh, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
     exact ⟨_, hp, h.refl, _, hb, fun _ h ↦ h, h, _, hH, _, hζ, rfl,

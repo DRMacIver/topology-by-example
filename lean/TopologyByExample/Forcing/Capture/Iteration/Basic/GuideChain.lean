@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Quotient.ChainRule
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.InclusionQuotient
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideLink
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Chain condition and extensions of covered iterations
@@ -62,7 +63,7 @@ theorem ccc (hc : HasCCC M.carrier I.prev.poset)
     (hq : ∀ G, ∀ hg : IsGeneric I.prev.poset G, ∃ Q : ForcingPoset (M.extend _ hg).carrier,
       GuideCover Q C.indices (W.eval hg) ∧ HasCCC (M.extend _ hg).carrier Q) :
     HasCCC M.carrier I.poset := by
-  refine I.ccc_of_quotient I.prev (sub_succ _) hc fun G hg ↦ ?_
+  refine I.ccc_of_quotient I.prev (subset_insert_self _) hc fun G hg ↦ ?_
   obtain ⟨_, h, hcc⟩ := hq G hg
   exact (B.lastMap hg h).dense.ccc hcc
 
@@ -73,15 +74,15 @@ variable {H : Set ZFSet.{u}} (hh : IsGeneric I.poset H)
 /-- The last generic for the chosen presentation. -/
 theorem generic : IsGeneric S ((B.lastMap (I.prev_generic hh) h).dense.image H) :=
   (B.lastMap (I.prev_generic hh) h).dense.image_generic
-    (I.quotient_generic I.prev (sub_succ j) hh)
+    (I.quotient_generic I.prev (subset_insert_self j) hh)
 
 /-- The successor extension is exactly the extension by the last generic. -/
 theorem extension :
     (M.extend _ hh).carrier =
       ((M.extend _ (I.prev_generic hh)).extend _ (B.generic hh h)).carrier :=
-  (I.quotient_extension I.prev (sub_succ j) hh).trans
+  (I.quotient_extension I.prev (subset_insert_self j) hh).trans
     ((B.lastMap (I.prev_generic hh) h).dense.extension
-      (I.quotient_generic I.prev (sub_succ j) hh))
+      (I.quotient_generic I.prev (subset_insert_self j) hh))
 
 end GuideLink
 

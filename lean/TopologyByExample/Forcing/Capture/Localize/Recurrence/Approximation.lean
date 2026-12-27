@@ -79,7 +79,7 @@ include h
 /-- The step output indexed by ordinal and cut is defined in the model. -/
 theorem def_step : Definable3 V fun Y α n ↦ Y = R.out (apply H α) n := by
   have hh := h.mem
-  zfdef [R.defn, def_app, app_mem]
+  zfdef [R.defn]
 
 /-- The relation at a later stage contains all earlier step outputs. -/
 theorem add (hα : α ∈ aleph1In V) (hβ : β ∈ α) (hn : n ∈ ZFSet.omega)

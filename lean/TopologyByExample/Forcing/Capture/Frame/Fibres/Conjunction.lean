@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Fubini
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Joint
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Testing simultaneous requests
@@ -77,7 +78,7 @@ private theorem def_reads (hd : Definable2 V R) (hx : X ∈ V) (hm : m ∈ V) :
     Definable3 V (Reads V X m R) := by
   have ht := tuples_mem _ hx _ hm
   unfold Reads
-  zfdef [def_app, app_mem, hd]
+  zfdef [hd]
 
 /-- Countably many selections with an internal index set can be tested together. -/
 theorem meets (h : BorelPair V X m n R) (hd : Definable2 V R) (hx : X ∈ V)
@@ -98,8 +99,8 @@ private theorem def_supports (hd : Definable2 V R) (hx : X ∈ V)
   have ht := tuples_mem _ hx _ hn
   have hc := cntSubsetsIn_mem hx
   unfold Supports Fits Meets
-  zfdef [def_tuples, tuples_mem, def_app, app_mem, def_reads hd hx hm,
-    definable_distinct, definable_avoids, def_ran, ran_closed]
+  zfdef [def_tuples, tuples_mem, def_reads hd hx hm, definable_distinct, definable_avoids, def_ran,
+    ran_closed]
 
 /-- A support at one arity for one set of selections. -/
 theorem support (h : BorelPair V X m n R) (hd : Definable2 V R)
@@ -135,7 +136,7 @@ theorem uniform_support (h : BorelPair V X m n R) (hd : Definable2 V R)
     obtain ⟨a, ha, hHf⟩ := mem_finSeqs.mp hH
     have hv := trans hi hH
     have hF := ran_mem hv
-    have hcnt := countable_range (trans hω ha) (countable_index ha) hv hHf
+    have hcnt := isCountableIn_ran (trans hω ha) (countable_index ha) hv hHf
     have hP : Definable2 V fun p D ↦ Supports V X m n B R p (ran H) D := by zfdef [hS]
     obtain ⟨D, hD, hsub, hc, h'⟩ := witness_union hω isCountableIn_omega hx hP
       fun _ hp ↦ support h hd hx hr hs hf hm hn hp hb hF hcnt

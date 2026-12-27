@@ -62,7 +62,7 @@ theorem restore (K : C.Iter f δ) (hj : j ∈ δ) (hp : p ∈ K.poset.P)
   have hs := K.ord.isTransitive _ hj
   obtain ⟨hl, hw⟩ := prodPoset_le_iff.mp h
   have hq := K.cut_le J hl
-  rw [restrict_twice (fun _ h ↦ h)] at hq
+  rw [restrict_restrict_of_subset (fun _ h ↦ h)] at hq
   exact ⟨_, prodPoset_le_iff.mpr
     ⟨K.splice_le J hs (K.mem_iff.mp hp) hq, hw⟩, splice_cut (J.mem_iff.mp hq.mem_left)⟩
 
@@ -95,7 +95,7 @@ theorem depends_of_at (K : C.Iter f δ)
   have hc := cut_comparison K hj hra
   rw [he] at hc
   obtain ⟨u, hul, hu'⟩ := restore K hj hq hc
-  rw [restrict_twice (fun _ h ↦ h)] at hu'
+  rw [restrict_restrict_of_subset (fun _ h ↦ h)] at hu'
   obtain ⟨r, hr, hru, hr'⟩ := h j hj hu v hv y hy t ht ha' _ hul.mem_left
     (by rw [← hu']; exact cut_weaker K hj (ZFSet.pair_mem_prod.mp hul.mem_left).1 hy)
   exact ⟨_, hr, hru.trans hul, hr'⟩

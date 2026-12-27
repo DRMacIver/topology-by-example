@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Slaloms
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
@@ -34,12 +35,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- A constant sequence of assignments, of length one. -/
 def single (h : ZFSet.{u}) : ZFSet.{u} := ZFSet.prod {∅} h
-
-/-- The singleton of the empty set belongs to every model. -/
-theorem singleton_empty_mem {V : Set ZFSet.{u}} [TransitiveModel V] : ({∅} : ZFSet.{u}) ∈ V := by
-  have h1 : zfNat.{u} 1 ∈ V := nat_mem 1
-  convert h1
-  exact ZFSet.ext fun x ↦ by simp [zfNat]
 
 /-- The labels in a constant sequence. -/
 theorem labels_single {h t : ZFSet.{u}} {i : ℕ} :
@@ -140,7 +135,7 @@ private theorem Mixable.exists_starts (h : D.Mixable T Y p l n₀ H e) (hMV : M 
       exact this ▸ ((D.mem_β _ _ _).mp hO).2
     · obtain ⟨ht', hl⟩ := h.node n t hb.nonempty
       have htV := trans hpV ht
-      have hnV := nat_mem (V := V) n
+      have hnV := zfNat_mem (M := V) n
       let O := ZFSet.sep (fun d ↦ ZFSet.pair (zfNat n) (ZFSet.pair t d) ∈ H) ZFSet.omega
       have hOi (d) (hd : d ∈ ZFSet.omega) : d ∈ O ↔ ZFSet.pair (zfNat n) (ZFSet.pair t d) ∈ H :=
         ZFSet.mem_sep.trans (and_iff_right hd)
@@ -230,7 +225,7 @@ theorem Mixable.exists_mix (h : D.Mixable T Y p l n₀ H e) (hv : D.Valid V) (hM
     (fun n ↦ hKs n ▸ h.tame hp n) (fun n ↦ hKs n ▸ hm n)
   obtain ⟨ℓ, L, hL, hℓ, hℓ0, hℓB, hℓs⟩ := h.exists_starts hMV hT hY hp hpV hH he hef hB hBi hg hgf
   have hLV := hL.mem
-  have hlV := nat_mem (V := V) l
+  have hlV := zfNat_mem (M := V) l
   -- The tree restricted by the assignments.
   let A := ZFSet.pairSep (fun t d ↦ dom t ∈ zfNat l ∨ ∃ n ∈ ZFSet.omega.{u},
     ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n a ∈ L ∧

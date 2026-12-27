@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomSplitting.Table
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.PowerCollapse.Sequences
@@ -30,7 +32,6 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
-open TopologyByExample.Forcing (pair_apply)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {x i B s P C o ξ η β n p q : ZFSet.{u}}
 
@@ -65,7 +66,7 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
   have hPw := powersetIn_mem hw
   have hsF := isFunction_of_isFunc hsf
   have hsp {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply s ξ) ∈ s :=
-    pair_apply hsf hξ
+    pair_apply_mem_of_isFunc hsf hξ
   have hsm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : apply s ξ ∈ P := apply_mem_codomain hsf hξ
   have hse {ξ p : ZFSet.{u}} (h : ZFSet.pair ξ p ∈ s) : apply s ξ = p := apply_eq_of_mem hsF h
   have hz : (∅ : ZFSet.{u}) ∈ aleph1In V := omega_subset_aleph1In ZFSet.omega_zero
@@ -77,7 +78,8 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
     ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∃ k ∈ C, ZFSet.pair k n ∈ j ∧ Co p k) (by tvdef [hCo])
       fun ξ hξ ↦ by
         obtain ⟨k, hk, h1⟩ := hcol _ (hsm hξ)
-        exact ⟨_, apply_mem_codomain hji.1 hk, _, hsm hξ, hsp hξ, k, hk, pair_apply hji.1 hk, h1⟩
+        exact ⟨_, apply_mem_codomain hji.1 hk, _, hsm hξ, hsp hξ, k, hk,
+          pair_apply_mem_of_isFunc hji.1 hk, h1⟩
   obtain ⟨z, hz', hzf, hzs⟩ := exists_selector_of_definable (M := V) hO hPw (P := fun ξ v ↦
     ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∀ m ∈ ZFSet.omega.{u}, m ∈ v ↔ Lb p m) (by tvdef [hLb])
       fun ξ hξ ↦ by
@@ -139,7 +141,8 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
     exact pairSep_mem (by tvdef [hSu]) hO hO
   · obtain ⟨k, hk, hkn, hck⟩ := hcm hη hn
     obtain ⟨Q, hQ, h1, h2⟩ := hjoint _ (hsm hζ) _ (hsm hη) ((hL hζ hη).mp hle) k hk hck
-    have hQw {m : ZFSet.{u}} (hm : m ∈ Q) : m ∈ ZFSet.omega.{u} := fin_subset hw hQ hm
+    have hQw {m : ZFSet.{u}} (hm : m ∈ Q) : m ∈ ZFSet.omega.{u} :=
+      subset_of_mem_finSubsetsIn hw hQ hm
     refine ⟨Q, hQ, fun m hm h ↦ h1 m hm ((hzm hη hv (hQw hm)).mp h), fun A hA hAs ↦ ?_⟩
     obtain ⟨t, ht, h3, h4, h5⟩ := h2 (apply s '' A) (hA.image _) (by
       rintro _ ⟨ξ, hξ, rfl⟩
@@ -272,7 +275,7 @@ theorem exists_cohenTable (h : Avoid.Codes V x i B) (hs : s ∈ V)
             exact hη.elim hξ.2.1 hξ.2.2⟩) ZFSet.omega_zero
         exact ⟨m, hm, h1, h2⟩
       choose! m hm hm1 hm2 using key
-      obtain ⟨Q, hQ, hQm⟩ := exists_fin (M := V) hw (hX.image m) (by
+      obtain ⟨Q, hQ, hQm⟩ := exists_mem_finSubsetsIn (M := V) hw (hX.image m) (by
         rintro _ ⟨ξ, hξ, rfl⟩
         exact hm ξ hξ)
       refine ⟨Q, hQ, fun l hl ↦ ?_, fun A hA hAs ↦ ?_⟩
@@ -392,12 +395,13 @@ private theorem exists_union {A : Set ZFSet.{u}} (hA : A.Finite) {D : ZFSet.{u}}
     ∃ U ∈ finSubsetsIn V (aleph1In V), ∀ y, y ∈ U ↔ y ∈ D ∨ ∃ E ∈ A, y ∈ E := by
   have hO := aleph1In_mem (M := V)
   have hf : ({y | y ∈ D} ∪ ⋃ E ∈ A, {y | y ∈ E}).Finite :=
-    (finite_of_mem_fin hO hD).union (hA.biUnion fun E hE ↦ finite_of_mem_fin hO (h E hE))
-  obtain ⟨U, hU, h1⟩ := exists_fin (M := V) hO hf (by
+    (finite_of_mem_finSubsetsIn hO hD).union (hA.biUnion fun E hE ↦
+      finite_of_mem_finSubsetsIn hO (h E hE))
+  obtain ⟨U, hU, h1⟩ := exists_mem_finSubsetsIn (M := V) hO hf (by
     rintro y (hy | hy)
-    · exact fin_subset hO hD hy
+    · exact subset_of_mem_finSubsetsIn hO hD hy
     · obtain ⟨E, hE, hy⟩ := Set.mem_iUnion₂.mp hy
-      exact fin_subset hO (h E hE) hy)
+      exact subset_of_mem_finSubsetsIn hO (h E hE) hy)
   exact ⟨U, hU, fun y ↦ (h1 y).trans (by simp)⟩
 
 /-- The table of the almost disjoint coding. -/
@@ -447,8 +451,9 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
       obtain ⟨E', -, h1⟩ := hk
       obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h1
       obtain ⟨hab, hED, hnew⟩ := (codingLe_iff ha hE hb hD).mp hpq
-      obtain ⟨Q, hQ, hQm⟩ := exists_fin (M := V) (s := {k | k ∈ b ∧ k ∉ a}) hw
-        ((finite_of_mem_fin hw hb).subset fun _ h ↦ h.1) fun k hk ↦ fin_subset hw hb hk.1
+      obtain ⟨Q, hQ, hQm⟩ := exists_mem_finSubsetsIn (M := V) (S := {k | k ∈ b ∧ k ∉ a}) hw
+        ((finite_of_mem_finSubsetsIn hw hb).subset fun _ h ↦ h.1) fun k hk ↦
+        subset_of_mem_finSubsetsIn hw hb hk.1
       refine ⟨Q, hQ, fun m hm h ↦ ?_, fun A hA hAs ↦ ?_⟩
       · obtain ⟨θ, hθ, h2⟩ := (codingLabel_iff ha hE).mp h
         obtain ⟨h3, h4⟩ := (hQm m).mp hm

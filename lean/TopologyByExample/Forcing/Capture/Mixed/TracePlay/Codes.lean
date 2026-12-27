@@ -99,11 +99,11 @@ theorem admit_def (P : ForcingPoset V) (hi : I ∈ V) (hu : U ∈ V) (ho : O ∈
   have hl := P.le_mem
   unfold Admit slot Read triple Allowed Valid Reduction Projection Compatible Fit
     CaptureMarks.Predense
-  zfdef [apply_def (V := V), apply_internal]
+  zfdef
 
 /-- The transition test is definable. -/
 theorem move_def (P : ForcingPoset V) (ho : O ∈ V) : Definable3 V (Move P O) := by
   unfold Move slot Read triple Projection Compatible
-  zfdef [apply_def (V := V), apply_internal, definable_le P]
+  zfdef [definable_le P]
 
 end TopologyByExample.Forcing.CaptureNoNew

@@ -147,7 +147,7 @@ theorem exists_selected (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk 
       obtain rfl := hsec.unique h6 (hsec.down h4 hb)
       exact h1 w hw
     · exact hav e he m hmi w (hw.trans hua) b ((mem_sec hH).mp hb)
-  · obtain ⟨m, hm', rfl⟩ := mem_zfNat.mp hmi
+  · obtain ⟨m, hm', rfl⟩ := mem_zfNat_nat_iff.mp hmi
     obtain ⟨e', he', m', h1⟩ := hZ _ hz
     obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp h1
     obtain ⟨b, -, h4⟩ := hval he' hm' hz
@@ -322,7 +322,7 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
   obtain ⟨a₃, ha₃, r, p', hpN', hrF, hrp, hpr, hap, hread, hfr, hsafe⟩ := exists_selected hm hPN hQN
     hk h hq hE hD' hsame hF hFN hH hFH (Z := Z) (fun z hz ↦ by
       obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
-      obtain ⟨e, he', rfl⟩ := mem_zfNat.mp (hZ.row _ _ hz)
+      obtain ⟨e, he', rfl⟩ := mem_zfNat_nat_iff.mp (hZ.row _ _ hz)
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       exact ⟨e, he', m, rfl⟩) hn₂ (ha₂'.trans haq) (ha₂'.trans has) (hfree.mono ha₂')
     fun e he m hmn w hw b hb ↦ hk₁ n hn₁ e he m hmn w (hw.trans ha₂) b hb
@@ -368,11 +368,11 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
     hread, ha₄.trans hap, fun w hw z hz b hb ↦ ?_, hZZ, hsame, fun e he m hm hz ↦ ?_, ⟨?_, ?_, ?_⟩⟩
   · intro e m h
     rcases hZm.mp h with h | ⟨rfl, -⟩
-    · obtain ⟨e, he, rfl⟩ := mem_zfNat.mp (hZ.row _ _ h)
+    · obtain ⟨e, he, rfl⟩ := mem_zfNat_nat_iff.mp (hZ.row _ _ h)
       exact zfNat_mem_iff.mpr (by omega)
     · exact zfNat_mem_iff.mpr (by omega)
   · intro e he
-    obtain ⟨e, he', rfl⟩ := mem_zfNat.mp he
+    obtain ⟨e, he', rfl⟩ := mem_zfNat_nat_iff.mp he
     rcases Nat.lt_succ_iff_lt_or_eq.mp he' with he | rfl
     · obtain ⟨k', h3, h4⟩ := hZ.bound _ (zfNat_mem_iff.mpr he)
       refine ⟨k', h3, fun m hm ↦ ?_⟩
@@ -391,8 +391,8 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
     · exact hfr w (hw.trans ha₄) _ hz b hb
     · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       exact hm₀ m (Nat.not_lt.mp fun h ↦ h3 (zfNat_mem_iff.mpr h)) w hw b hb
-  · obtain ⟨e, he, rfl⟩ := mem_zfNat.mp he
-    obtain ⟨m, hm, rfl⟩ := mem_zfNat.mp hm
+  · obtain ⟨e, he, rfl⟩ := mem_zfNat_nat_iff.mp he
+    obtain ⟨m, hm, rfl⟩ := mem_zfNat_nat_iff.mp hm
     exact hsafe _ (zfNat_mem_iff.mpr (by omega)) _ (zfNat_mem_iff.mpr (by omega)) hz
   · intro hd
     obtain ⟨d, h3, h4⟩ := h1 _ _ (ZFSet.mem_sep.mp (hF.small hrF)).1 hd
@@ -437,8 +437,8 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
   -- The value is read at the condition `a'`, where the demands are met.
   obtain ⟨a₁, ha₁⟩ := h17 e he m hm' hz
   refine ⟨a₁, ?_, ha₁⟩
-  obtain ⟨e, -, rfl⟩ := mem_zfNat.mp he
-  obtain ⟨m, -, rfl⟩ := mem_zfNat.mp hm'
+  obtain ⟨e, -, rfl⟩ := mem_zfNat_nat_iff.mp he
+  obtain ⟨m, -, rfl⟩ := mem_zfNat_nat_iff.mp hm'
   obtain ⟨r, -, hr₁, hr₂, hag⟩ := h12 _ (zfNat_mem_omega (max e m + 1)) a' h1.mem_left h13
   obtain ⟨b, -, hb₁, hb₂⟩ := hag _ (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_left _ _))) _
     (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_right _ _)))

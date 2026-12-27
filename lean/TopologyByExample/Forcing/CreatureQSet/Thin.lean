@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Mix
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TreePoset.Model
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.CreatureQSet.Primitive
@@ -60,13 +62,6 @@ theorem eq_of_nums {O O' : ZFSet.{u}} (h : O ⊆ ZFSet.omega) (h' : O' ⊆ ZFSet
     exact (Set.ext_iff.mp he d).mp hx
   · obtain ⟨d, rfl⟩ := mem_omega_iff.mp (h' hx)
     exact (Set.ext_iff.mp he d).mpr hx
-
-/-- A function into a set is a function into every larger set. -/
-theorem isFunc_mono {A B C f : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (h : B ⊆ C) :
-    ZFSet.IsFunc A C f := by
-  refine ⟨fun z hz ↦ ?_, hf.2⟩
-  obtain ⟨i, hi, α, hα, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
-  exact ZFSet.pair_mem_prod.mpr ⟨hi, h hα⟩
 
 /-- Nonempty countable ordinals are enumerated in the model. -/
 theorem exists_enumeration {V : Set ZFSet.{u}} [TransitiveModel V] {δ α₀ : ZFSet.{u}}
@@ -212,7 +207,7 @@ private theorem exists_nums (hp : D.IsTree p) (ht : t ∈ p) {A : Set ℕ} (hA :
     ∃ R ∈ V, R ⊆ lab p t ∧ nums R = A := by
   obtain ⟨R, hRV, hR⟩ := finite_mem (V := V) (((Set.finite_lt_nat (D.N (lh t))).subset
     fun d hd ↦ lt_of_lab hp.sub ht (hA hd)).image zfNat.{u}) (Set.image_subset_iff.mpr
-      fun n _ ↦ nat_mem n)
+      fun n _ ↦ zfNat_mem n)
   refine ⟨R, hRV, fun x hx ↦ ?_, Set.ext fun d ↦ (hR _).trans zfNat_injective.mem_set_image⟩
   obtain ⟨d, hd, rfl⟩ := (hR x).mp hx
   exact hA hd
@@ -266,7 +261,7 @@ theorem definable_thinOn {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} (h𝓗 : Defi
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hE := hMV D.E_mem
   have hβ := hMV D.β_mem
-  have hn := nat_mem (V := V) n₀
+  have hn := zfNat_mem (M := V) n₀
   unfold ThinOn
   zfdef [h𝓗]
   all_goals exact .lab (.const hpV) (.var _)
@@ -442,7 +437,7 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
   let b (n : ℕ) : ZFSet.{u} := ZFSet.sep (fun α ↦ ∃ i ∈ zfNat.{u} n, ZFSet.pair i α ∈ e) δ
   have hbδ (n : ℕ) : b n ⊆ δ := ZFSet.sep_subset
   have hbA (n : ℕ) : b n ∈ A := (mem_powersetIn h1V).mpr
-    ⟨sep_mem_of_definable (by have := nat_mem (V := V) n; zfdef) hδV,
+    ⟨sep_mem_of_definable (by have := zfNat_mem (M := V) n; zfdef) hδV,
       fun _ h ↦ hδs (hbδ n h)⟩
   have hbf (n : ℕ) : {z | z ∈ b n}.Finite := by
     refine ((Set.finite_lt_nat n).image fun i ↦ apply e (zfNat i)).subset fun α hα ↦ ?_
@@ -502,7 +497,7 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
       big := fun n m ↦ (hlate n m).imp fun k hk t ht hl hjT ↦ (hk t ht hl hjT).1
       right := fun n i hi ↦ (hlate n 0).imp fun k hk t ht hl hjT d hd ↦
         (hk t ht hl hjT).2 d hd _ (hbm hi) }
-  have hef' : ZFSet.IsFunc ZFSet.omega (aleph1In M) e := isFunc_mono hef hδs
+  have hef' : ZFSet.IsFunc ZFSet.omega (aleph1In M) e := isFunc_mono_right hef hδs
   have hmiss (n : ℕ) (α : ZFSet.{u}) (hα : α ∈ aleph1In M) (hδα : δ ⊆ α) :
       ∀ᶠ j : ℕ in Filter.atTop,
         Misses D.x α (D.fixedValues T (single (sec H (zfNat n)))) (zfNat j) := by
@@ -538,7 +533,7 @@ theorem IsCond.exists_thin (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
         ∀ d ∈ nums (lab q t), ∀ α ∈ a, D.Right Y α (lh t) d) := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1V : aleph1In M ∈ V := hMV aleph1In_mem
-  have hlV := nat_mem (V := V) l
+  have hlV := zfNat_mem (M := V) l
   have hpt := hp.tree
   let A := powersetIn V (aleph1In M)
   have hAV : A ∈ V := powersetIn_mem h1V

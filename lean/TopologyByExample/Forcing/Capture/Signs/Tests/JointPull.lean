@@ -84,7 +84,7 @@ theorem joint_pull (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r)
   have hd : Definable2 V fun f g ↦ g ∈ arraysOn S B S ∧
       ∀ t ∈ S, ∀ z ∈ S, atLetter g t z = atLetter f (q t) z := by
     unfold atLetter
-    zfdef [he.mem, he.defn, def_app, app_mem]
+    zfdef [he.mem, he.defn]
   have hp := Expr.pair (hq.comp (.left .var)) (Expr.right .var)
   filter_upwards [early_pull F hs hr hq, early_row_pull a hs hr hq, hr.choose hr.growth hd,
     early_row_pull a hs hr hp] with δ hn hh hc ht

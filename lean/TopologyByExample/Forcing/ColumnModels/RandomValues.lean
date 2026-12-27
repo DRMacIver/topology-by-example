@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 public import TopologyByExample.Forcing.RandomSouslin.Compare
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.QSet
@@ -84,7 +86,7 @@ theorem dom_word (y : ℕ → Bool) (n : ℕ) : dom (word.{u} y n) = zfNat n :=
   dom_eq_of_isFunc (word_isFunc y n)
 
 theorem exists_word {t : ZFSet.{u}} (ht : t ∈ rndBinSeqs) : ∃ y n, t = word y n := by
-  obtain ⟨n, -, hf⟩ := exists_dom ht
+  obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   obtain ⟨v, rfl⟩ := exists_rndOfFinBool hf
   refine ⟨fun i ↦ if h : i < n then v ⟨i, h⟩ else false, n, ?_⟩
   rw [word]
@@ -248,7 +250,7 @@ theorem exists_value {R : ZFSet.{u}} (hR : R ∈ (model M hW hω hx).carrier) :
   obtain ⟨a, ha, has⟩ := choose_fun (M := N) (P := fun n l ↦ ∃ s ∈ rndBinSeqs, s ⊆ y ∧
       dom s = l ∧ ∃ t ∈ rndBinSeqs, n ∈ dom t ∧ ZFSet.pair s t ∈ H) (by zfdef) fun n ↦ by
     obtain ⟨s, hsB, hsy, t, ht, htd, hst⟩ := hrd.1 _ (zfNat_mem_omega (n + 1))
-    obtain ⟨l, hl, -⟩ := exists_dom hsB
+    obtain ⟨l, hl, -⟩ := exists_isFunc_of_mem_rndBinSeqs hsB
     exact ⟨l, s, hsB, hsy, hl, t, ht, htd ▸ zfNat_mem_iff.mpr n.lt_succ_self, hst⟩
   obtain ⟨b, hb, hab⟩ := bounds_of_eventually (randomPoset_omega_omega_bounding M hW hω hx) a ha
   let c := ZFSet.pairSep (fun n t ↦ ZFSet.pair n (dom t) ∈ BorelIn.code b ∧
@@ -270,7 +272,7 @@ theorem exists_value {R : ZFSet.{u}} (hR : R ∈ (model M hW hω hx).carrier) :
     exact ZFSet.pair_mem_prod.mpr ⟨hn, ht⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     refine ⟨_, zfNat_mem_omega (b n), fun t ht h ↦ ?_⟩
-    obtain ⟨l, hl, -⟩ := exists_dom ht
+    obtain ⟨l, hl, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
     have := (hcm.mp h).2.2.1
     rw [hl, pair_code] at this
     rw [hl, this]

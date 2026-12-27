@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Choices.PointwiseLists
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 
 /-!
@@ -85,7 +86,7 @@ theorem first_answer (a : Algebra S B) (hω : ZFSet.omega ∈ B)
       obtain ⟨q, hq, hs, ha⟩ := h _ ht _ h'
       obtain ⟨j, hj, he⟩ := he.onto.2 _ hq
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
-      exact ⟨n, _, h', _, hq, graph hf hi, he, hs, ha⟩
+      exact ⟨n, _, h', _, hq, pair_apply_mem_of_isFunc hf hi, he, hs, ha⟩
     have hi' := zfNat_mem_omega.{u} (Nat.find hq)
     have hn k (hk : k ∈ zfNat (Nat.find hq)) : ¬ R t i k := by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hi' hk)

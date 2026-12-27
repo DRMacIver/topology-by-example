@@ -9,7 +9,9 @@ public import TopologyByExample.Forcing.CompactLSpaces.Splitting
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.GenericLSpace.Generic
 public import TopologyByExample.Forcing.GenericLSpace.Tasks
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.Ground
+public import TopologyByExample.Forcing.Sequence.Nodes
 
 /-!
 # A ground model with the nodes of a compact L-space
@@ -99,29 +101,31 @@ theorem linked_of_isTight (hS : S ∈ V) (hco : ∀ d ∈ aleph1In V, ∀ e ∈ 
       (ZFSet.mem_inter.mp hx).1⟩
   have hod := ho.mem hd
   have hobj : ZFSet.pair d (ZFSet.pair {ZFSet.pair ∅ m} (insert d (a ∩ d))) ∈ objects V S ∅ := by
-    refine mem_objects.mpr ⟨hd, single_mem hm, hcF, ?_, fun x hx ↦ ?_,
+    refine mem_objects.mpr ⟨hd, singleton_mem_finSeqs hm, hcF, ?_, fun x hx ↦ ?_,
       fun i _ j _ n _ k _ h h' hij ↦ (hij ?_).elim⟩
     · rcases hod.mem_trichotomous ZFSet.isOrdinal_empty with h | h | h
       exacts [(ZFSet.notMem_empty _ h).elim, .inr h.symm, .inl h]
     · exact (ZFSet.mem_insert_iff.mp hx).symm.imp_left fun hx ↦ (ZFSet.mem_inter.mp hx).2
-    · exact (mem_single.mp h).1.trans (mem_single.mp h').1.symm
+    · exact (pair_mem_singleton_pair.mp h).1.trans (pair_mem_singleton_pair.mp h').1.symm
   have hR : Tr (rights V S ∅) (ZFSet.pair d (ZFSet.pair {ZFSet.pair ∅ m} (insert d (a ∩ d)))) β
       {ZFSet.pair ∅ k} := by
-    refine (tr_rights hobj).mpr ⟨hβ, single_mem hk, .inl hβd, fun j hj ↦ ?_,
+    refine (tr_rights hobj).mpr ⟨hβ, singleton_mem_finSeqs hk, .inl hβd, fun j hj ↦ ?_,
       fun j _ n _ l _ hjn hjl x hx hxβ ↦ ?_⟩
-    · simp only [mem_single]
+    · simp only [pair_mem_singleton_pair]
       exact ⟨fun ⟨_, _, h, _⟩ ↦ ⟨k, hk, h, rfl⟩, fun ⟨_, _, h, _⟩ ↦ ⟨m, hm, h, rfl⟩⟩
-    · rw [(mem_single.mp hjn).2, (mem_single.mp hjl).2]
+    · rw [(pair_mem_singleton_pair.mp hjn).2, (pair_mem_singleton_pair.mp hjl).2]
       exact hmk x hx hxβ
-  obtain ⟨o, ho', hL⟩ := hg {ZFSet.pair ∅ k} (single_mem hk) ⟨_, ZFSet.mem_sep.mpr ⟨hobj, d, hd, n,
-    hn, a, ha, m, hm, hQ, _, single_mem hm, _, hcF, rfl, mem_single.mpr ⟨rfl, rfl⟩,
+  obtain ⟨o, ho', hL⟩ :=
+    hg {ZFSet.pair ∅ k} (singleton_mem_finSeqs hk) ⟨_, ZFSet.mem_sep.mpr ⟨hobj, d, hd, n,
+      hn, a, ha, m, hm, hQ, _, singleton_mem_finSeqs hm, _, hcF, rfl,
+    pair_mem_singleton_pair.mpr ⟨rfl, rfl⟩,
       ZFSet.mem_insert _ _, fun x hx hxd ↦ ZFSet.mem_insert_of_mem _
         (ZFSet.mem_inter.mpr ⟨hx, hxd⟩)⟩, hR⟩
   obtain ⟨hoO, d₁, hd₁, n₁, hn₁, a₁, ha₁, m₁, hm₁, ⟨hE₁, hQ₁, hQ₁'⟩, f, -, c, -, rfl, hf, hdc,
     hac⟩ := ZFSet.mem_sep.mp ho'
   obtain ⟨-, -, hdβ, -, hL⟩ := (tr_lefts hoO).mp hL
   have hL (x) (hx : x ∈ c) : Same S β k d₁ m₁ x :=
-    hL ∅ ZFSet.omega_zero m₁ hm₁ k hk hf (mem_single.mpr ⟨rfl, rfl⟩) x hx
+    hL ∅ ZFSet.omega_zero m₁ hm₁ k hk hf (pair_mem_singleton_pair.mpr ⟨rfl, rfl⟩) x hx
   have hx₁ {x} (hx : x ∈ d₁ ∨ x = d₁) : x ∈ β := by
     rcases hx with hx | rfl
     exacts [(ho.mem hβ).isTransitive.mem_trans hx hdβ, hdβ]

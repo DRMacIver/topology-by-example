@@ -121,7 +121,7 @@ theorem prefix_countable (hc : HasCCC V (C.sys.poset C.sys.coords)) :
 theorem tail_countable (hc : HasCCC V (C.sys.poset C.sys.coords)) :
     IsCountableIn V (support (ran A)) := by
   refine hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-    (ran_mem D.mem) (ran_countable D.mem (D.countable hc)) ?_
+    (ran_mem D.mem) (isCountableIn_ran_of_isCountableIn D.mem (D.countable hc)) ?_
   intro w hw
   obtain ⟨p, hp⟩ := mem_ran.mp hw
   exact C.sys.countable (System.mem_poset.mp (ZFSet.pair_mem_prod.mp (D.max.1.1 hp)).2).1

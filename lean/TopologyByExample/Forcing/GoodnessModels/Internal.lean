@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
 public import TopologyByExample.Forcing.GoodnessModels.Links
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.GoodnessModels.Bounded
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -179,8 +181,8 @@ theorem fins_eq {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u}} (hA : A 
     fins A = finSubsetsIn N A := by
   ext F
   rw [mem_fins]
-  exact ⟨fun h ↦ fin_of_subset hA h.2 h.1,
-    fun h ↦ ⟨fin_subset hA h, CccPrecaliber.finite_of_mem_fin hA h⟩⟩
+  exact ⟨fun h ↦ mem_finSubsetsIn_of_finite hA h.2 h.1,
+    fun h ↦ ⟨subset_of_mem_finSubsetsIn hA h, finite_of_mem_finSubsetsIn hA h⟩⟩
 
 theorem fins_mem {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u}} (hA : A ∈ N) :
     fins A ∈ N := fins_eq hA ▸ finSubsetsIn_mem hA
@@ -262,13 +264,6 @@ def StemOf (z s : ZFSet.{u}) : Prop := ∃ n : ℕ, s = ZFSet.pair (zfNat n) (z 
 
 theorem mem_zsect : Y ∈ zsect B z ↔ ∃ s, StemOf z s ∧ ZFSet.pair s Y ∈ B :=
   ⟨fun ⟨n, h⟩ ↦ ⟨_, ⟨n, rfl⟩, h⟩, fun ⟨_, ⟨n, rfl⟩, h⟩ ↦ ⟨n, h⟩⟩
-
-theorem finite_zfNat (n : ℕ) : {x | x ∈ zfNat.{u} n}.Finite := by
-  induction n with
-  | zero => simp [zfNat]
-  | succ n ih =>
-    refine (ih.insert (zfNat n)).subset fun x hx ↦ ?_
-    exact ZFSet.mem_insert_iff.mp hx
 
 theorem zfNat_subset_omega (n : ℕ) : zfNat.{u} n ⊆ ZFSet.omega :=
   isOrdinal_omega.isTransitive _ (zfNat_mem_omega n)

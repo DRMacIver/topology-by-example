@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -93,7 +94,7 @@ theorem exists_all_not_in (htV : t ∈ V) (ht : t ⊆ aleph1In V) (hc : IsCounta
   have hO := isOrdinal_aleph1In (M := V)
   obtain ⟨γ, hγ, h⟩ := exists_countable_bound (N := V)
     (R := fun ξ γ ↦ ¬ ZFSet.pair ξ (apply B γ) ∈ k) htV hc
-    (.not (.mem' (.pair (.var 0) (defTerm_apply T.seq_mem (.var 1))) (.const T.list_mem)))
+    (.not (.mem' (.pair (.var 0) (.apply (.const T.seq_mem) (.var 1))) (.const T.list_mem)))
     fun ξ hξ ↦ T.exists_not_in (ht hξ)
   refine ⟨γ, hγ, fun δ hδ hγδ ξ hξ hi ↦ ?_⟩
   obtain ⟨ζ, hζ, h⟩ := h ξ hξ
@@ -122,7 +123,7 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
   have hd : Definable2 V fun g γ ↦ ∀ ξ ∈ aleph1In V, ZFSet.pair ξ (apply B γ) ∈ k →
       ∀ γ' ∈ aleph1In V, ∃ α ∈ aleph1In V, ∃ W ∈ reals V, ZFSet.pair α W ∈ snd g ∧
         ZFSet.pair ξ W ∈ k ∧ γ' ∈ α :=
-    .ball' (.const h1) (.imp (.mem' (.pair (.var 0) (defTerm_apply hB (.var 2))) (.const hkV))
+    .ball' (.const h1) (.imp (.mem' (.pair (.var 0) (.apply (.const hB) (.var 2))) (.const hkV))
       (.ball' (.const h1) (.bex' (.const h1) (.bex' (.const hP) (.and
         (.mem' (.pair (.var 1) (.var 0)) (defTerm_snd (.var 4))) (.and
           (.mem' (.pair (.var 3) (.var 0)) (.const hkV)) (.mem' (.var 2) (.var 1))))))))
@@ -136,9 +137,9 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
     rw [snd_pair]
     exact ⟨α, hα, W, hW, h2, (T.setting R hR).in_of_inside hW ⟨F, hF, (hzi F hF).mp hFz, hFW⟩, h3⟩
   obtain ⟨γ₀, hγ₀, hγs⟩ := T.exists_all_not_in h5 h6 h7
-  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_max hα h3
-  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_max hβ₁ hβ
-  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_max hβ₂ hγ₀
+  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_aleph1In_upper hα h3
+  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_aleph1In_upper hβ₁ hβ
+  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_aleph1In_upper hβ₂ hγ₀
   obtain ⟨y, hy, hyB⟩ := S₀.exists_in (S₀.seq_reals hβ₃) (S₀.seq_infinite hβ₃)
   have hyl {γ} (hγ : γ ∈ aleph1In V) (h : γ ⊆ β₃) : In k y (apply B γ) :=
     T.up hyB (T.seq_reals hγ) (T.seq_le hβ₃ h hγ)
@@ -152,11 +153,11 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
     hM1 hM3 (.bex' (.const hP) (.bex' (.const hP) (.and
       (.mem' (.pair (.var 1) (.var 0)) (defTerm_fst (.var 2))) (.and
         (.mem' (.pair (.const hyV) (.var 1)) (.const hkV))
-          (definable2_almostSubset.app (defTerm_apply hB (.var 3)) (.var 0)))))) fun m hm ↦ by
+          (definable2_almostSubset.app (.apply (.const hB) (.var 3)) (.var 0)))))) fun m hm ↦ by
       obtain ⟨R, hR, t, -, z, -, rfl⟩ := exists_of_mem_marks (hM2 hm)
       obtain ⟨W, hW, hi, b, hb, hWb, γ, hγ, h⟩ := T.exists_apart_in hR hy
       exact ⟨γ, hγ, W, hW, b, hb, by rwa [fst_pair], hi, h⟩
-  obtain ⟨β₄, hβ₄, h34, hδ4⟩ := exists_max hβ₃ hδ
+  obtain ⟨β₄, hβ₄, h34, hδ4⟩ := exists_aleph1In_upper hβ₃ hδ
   have hp4 : ht p ⊆ β₄ := fun _ h ↦ h34 (h23 (h12 (hpβ h)))
   -- the restricted promises
   have hres : Definable2 V fun g x ↦ x = ZFSet.pair (fst g)
@@ -318,7 +319,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
       snd z ∈ sup (fst y) ∧ ZFSet.pair (snd y) (apply B (ht (fst z))) ∈ k
   have hSt : Definable3 (N.extend _ hG).carrier St := by
     have ha {n} : DefTerm (N.extend _ hG).carrier fun ρ : ℕ → ZFSet.{u} ↦
-        apply B (ht (fst (ρ n))) := defTerm_apply hB (defTerm_ht (defTerm_fst (.var n)))
+        apply B (ht (fst (ρ n))) := DefTerm.apply (.const hB) (defTerm_ht (defTerm_fst (.var n)))
     exact .and (.and (.mem' (defTerm_fst (.var 2)) (.const hgL)) (.and
       (.bex' (.const hgL) (.mem' (defTerm_snd (.var 3)) (defTerm_sup (.var 0)))) (.and (.and
         (.mem' (.const (hsub hmV)) (defTerm_mar (defTerm_fst (.var 2))))
@@ -338,7 +339,8 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
       hsup (hgm.mp hq) h
     obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
       (R := fun v γ ↦ ¬ ZFSet.pair (snd (apply r v)) (apply B γ) ∈ k) (trans h1 hα) hαc
-      (.not (.mem' (.pair (defTerm_snd (defTerm_apply hrL (.var 0))) (defTerm_apply hB (.var 1)))
+      (.not (.mem' (.pair (defTerm_snd (.apply (.const hrL) (.var 0)))
+      (.apply (.const hB) (.var 1)))
         (.const hk))) fun v h ↦ by
           obtain ⟨γ, hγ, h⟩ := T.exists_not_in (hsnd h)
           exact ⟨γ, hω.symm ▸ hγ, h⟩
@@ -346,11 +348,11 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
     obtain ⟨p, hp, hmp, hβp, -⟩ := hdense hβ
     obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
       (R := fun v γ ↦ γ = ht (fst (apply r v))) (trans h1 hα) hαc
-      (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
+      (.eq' (.var 1) (defTerm_ht (defTerm_fst (.apply (.const hrL) (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩
     rw [hω] at hβ'
-    obtain ⟨δ', hδ', hβδ', hpδ'⟩ := exists_max hβ' (hht hp)
-    obtain ⟨δ, hδ, hδδ, hγδ⟩ := exists_max hδ' hγ₀
+    obtain ⟨δ', hδ', hβδ', hpδ'⟩ := exists_aleph1In_upper hβ' (hht hp)
+    obtain ⟨δ, hδ, hδδ, hγδ⟩ := exists_aleph1In_upper hδ' hγ₀
     have hβδ := hβδ'.trans hδδ
     have hpδ := hpδ'.trans hδδ
     obtain ⟨q, hq, -, -, y, hy, hyB⟩ := hdense hδ
@@ -380,7 +382,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
     (hstep η hη).2 ξ hξ _ (apply_mem_codomain hff hξ') (pair_mem_restrict.mpr ⟨hfp hξ', hξ⟩)
   -- the pairs of far sets
   have hft {n} : DefTerm (N.extend _ hG).carrier fun ρ : ℕ → ZFSet.{u} ↦ fst (apply f (ρ n)) :=
-    defTerm_fst (defTerm_apply hfL (.var n))
+    defTerm_fst (.apply (.const hfL) (.var n))
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (P := fun ξ t ↦
       ZFSet.pair (fst t) (snd t) ∈ R ∧ (∀ y ∈ sup (fst (apply f ξ)),
         y ∉ sup p₀ → ZFSet.pair y (fst t) ∈ k) ∧
@@ -389,7 +391,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
       (.const hR)) (.and (.ball' (defTerm_sup hft) (.imp
         (.not (.mem' (.var 0) (.const (hsub htV))))
         (.mem' (.pair (.var 0) (defTerm_fst (.var 2))) (.const hk)))) (definable2_almostSubset.app
-          (defTerm_apply hB (defTerm_ht hft)) (defTerm_snd (.var 1))))) fun ξ hξ ↦ by
+          (.apply (.const hB) (defTerm_ht hft)) (defTerm_snd (.var 1))))) fun ξ hξ ↦ by
       obtain ⟨W, hW, b, hb, h2, h3, h4⟩ := (mem_jconds (hc (hfG hξ))).2.2.2.2 m
         (hstep ξ hξ).1.2.2.1.1
       rw [fst_pair] at h2
@@ -403,10 +405,10 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
     exact ⟨hW, hb⟩
   obtain ⟨F₁, hF₁, hFf₁, hFs₁⟩ := exists_selector_of_definable
     (P := fun ξ W ↦ W = fst (apply F ξ)) h1 hr
-    (.eq' (.var 1) (defTerm_fst (defTerm_apply hF (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).1, rfl⟩
+    (.eq' (.var 1) (defTerm_fst (.apply (.const hF) (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).1, rfl⟩
   obtain ⟨F₂, hF₂, hFf₂, hFs₂⟩ := exists_selector_of_definable
     (P := fun ξ W ↦ W = snd (apply F ξ)) h1 hr
-    (.eq' (.var 1) (defTerm_snd (defTerm_apply hF (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).2, rfl⟩
+    (.eq' (.var 1) (defTerm_snd (.apply (.const hF) (.var 0)))) fun ξ hξ ↦ ⟨_, (hTm hξ).2, rfl⟩
   have hpt {η} (hη : η ∈ aleph1In N.carrier) : snd (apply f η) ∈ aleph1In N.carrier :=
     let ⟨q, hq, h⟩ := (hstep η hη).1.2.1
     hsup (hgm.mp hq) h

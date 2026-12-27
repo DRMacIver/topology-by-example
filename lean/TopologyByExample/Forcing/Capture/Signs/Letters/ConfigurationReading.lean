@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
 public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Value
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reading configuration tests on a positive cone
@@ -89,11 +91,11 @@ private theorem config_union (C : PositiveCone M.carrier X n) (h : Base M.carrie
   obtain ⟨f, hf, hv, hw⟩ := C.config_table h hs hi he hr
   have hsub : ran f ⊆ tests M.carrier X S := fun _ hg ↦
     (ZFSet.pair_mem_prod.mp (hv.1 (mem_ran.mp hg).choose_spec)).2
-  refine ⟨_, h.closed.join _ (ran_mem hf) hsub (countable_range hi hc hf hv), fun t ht x ↦ ?_⟩
+  refine ⟨_, h.closed.join _ (ran_mem hf) hsub (isCountableIn_ran hi hc hf hv), fun t ht x ↦ ?_⟩
   have ht' := trans h.mem_S ht
   have hd : Definable2 M.carrier fun E z ↦ row (apply f E) t z := by
     unfold row
-    zfdef [def_app, app_mem]
+    zfdef
   have eq z : row (ZFSet.sUnion (ran f)) t z ↔ ∃ E ∈ I, row (apply f E) t z := by
     unfold row
     rw [ZFSet.mem_sUnion]
@@ -101,7 +103,7 @@ private theorem config_union (C : PositiveCone M.carrier X n) (h : Base M.carrie
     · rintro ⟨g, hg, he⟩
       obtain ⟨E, hE, rfl⟩ := (CohenSymmetry.range_iff hv).mp hg
       exact ⟨E, hE, he⟩
-    exact fun ⟨E, hE, hh⟩ ↦ ⟨_, mem_ran.mpr ⟨_, graph hv hE⟩, hh⟩
+    exact fun ⟨E, hE, hh⟩ ↦ ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hv hE⟩, hh⟩
   rw [happens_union, Filter.eventually_congr (Eventually.of_forall eq),
     C.eventually_ex x.property hi hc hd (fun _ hE ↦ C.row_test h hs (apply_mem_codomain hv hE) ht)]
   exact exists_congr fun E ↦ and_congr_right fun hE ↦ hw _ hE t ht x

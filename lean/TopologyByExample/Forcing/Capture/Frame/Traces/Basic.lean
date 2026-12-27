@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Generated σ-algebras in a transitive model
@@ -41,7 +42,7 @@ theorem neg_mem : ∀ P ∈ V, ∀ A ∈ V, neg P A ∈ V := by
 
 /-- Relative complement is definable. -/
 theorem def_neg : Definable3 V fun Y P A ↦ Y = neg P A := by
-  refine definable_op₂ neg neg_mem ?_
+  refine definable3_operation neg neg_mem ?_
   have h : Definable3 V fun t P A ↦ t ∈ P ∧ t ∉ A := by zfdef
   exact h.of_iff fun _ _ ↦ mem_neg.symm
 
@@ -90,7 +91,7 @@ theorem generated_mem : ∀ P ∈ V, ∀ G ∈ V, generated V P G ∈ V := by
 
 /-- Formation of the generated algebra is first-order. -/
 theorem def_generated : Definable3 V fun Y P G ↦ Y = generated V P G := by
-  refine definable_op₂ _ generated_mem ?_
+  refine definable3_operation _ generated_mem ?_
   have h : Definable3 V fun A P G ↦ A ⊆ P ∧
       ∀ B ∈ V, SigmaClosed V P B → G ⊆ B → A ∈ B := by zfdef [definable_sigmaClosed]
   exact h.of_iff fun _ hρ ↦ (and_iff_right (hρ 0)).symm.trans (mem_generated (hρ 1)).symm

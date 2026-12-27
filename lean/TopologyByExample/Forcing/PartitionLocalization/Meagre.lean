@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Real
 public import TopologyByExample.Forcing.PartitionLocalization.Poset
 
@@ -73,9 +75,9 @@ theorem IsFat.exists_differs (hp : IsFat D V p) (hMV : M ⊆ V)
   have hν := hMV D.width_N.mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hpV := hp.mem
-  have h1V : zfNat.{u} 1 ∈ V := nat_mem 1
+  have h1V : zfNat.{u} 1 ∈ V := zfNat_mem 1
   obtain ⟨k, hk⟩ := hp.big 1
-  have hkV : zfNat.{u} k ∈ V := nat_mem k
+  have hkV : zfNat.{u} k ∈ V := zfNat_mem k
   let H := ZFSet.pairSep (fun t d ↦ dom t ∈ zfNat k ∨ ∀ n ∈ ZFSet.omega.{u}, n = dom t →
     ¬ Shows J D.ν z n d) p ZFSet.omega
   have hH : H ∈ V := pairSep_mem (by unfold Shows; zfdef) hpV hω
@@ -158,7 +160,7 @@ theorem IsLabel.exists_node (h : IsLabel G (zfNat n) i) (hq : q ∈ G) :
 
 /-- There is a label at each place. -/
 theorem exists_isLabel (n : ℕ) : ∃ i < D.N n, IsLabel G (zfNat n) (zfNat i) := by
-  have hn : zfNat.{u} n ∈ V := nat_mem n
+  have hn : zfNat.{u} n ∈ V := zfNat_mem n
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨q, hq, i, -, h⟩ := exists_mem hMV hG
     (Q := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, Different.Decides q (zfNat n) i)
@@ -174,7 +176,7 @@ theorem exists_not_shows (hJ : IsInjection (ZFSet.prod ZFSet.omega ZFSet.omega) 
       ∀ i, IsLabel G (zfNat j) i → ¬ Shows J D.ν z (zfNat j) i := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hν := hMV D.width_N.mem
-  have h1V : zfNat.{u} 1 ∈ V := nat_mem 1
+  have h1V : zfNat.{u} 1 ∈ V := zfNat_mem 1
   obtain ⟨q, hq, l, hl, h⟩ := exists_mem hMV hG
     (Q := fun q ↦ ∃ l ∈ ZFSet.omega.{u}, ∀ t ∈ q, ∀ n ∈ ZFSet.omega.{u}, n = dom t → l ⊆ n →
       ∀ d ∈ ZFSet.omega.{u}, snoc t d ∈ q → ¬ Shows J D.ν z n d)

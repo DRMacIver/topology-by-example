@@ -136,7 +136,7 @@ theorem Omits.lift {V V' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel V
       ZFSet.pair n m ∈ ZFSet.pairSep (fun n m ↦ ∃ l ∈ c, ZFSet.pair (ZFSet.pair n m) l ∈ e)
         ZFSet.omega ZFSet.omega ↔ ZFSet.pair n m ∈ s := by
     have hq := ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
-    refine pair_mem_sep.trans ⟨?_, fun h ↦ ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩
     · rintro ⟨-, -, l, hl, hle⟩
       obtain ⟨hl, q, hq', h⟩ := ZFSet.mem_sep.mp hl
       exact hei _ hq _ (ZFSet.pair_mem_prod.mp (hef.1 h)).1 l hl hle h ▸ hq'

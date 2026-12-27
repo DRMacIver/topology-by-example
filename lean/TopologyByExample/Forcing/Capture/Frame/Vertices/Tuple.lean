@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Sequence.Finite
 
@@ -28,45 +29,6 @@ namespace TopologyByExample.Forcing.CaptureVertices
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {a A B C x p q r n : ZFSet.{u}} {m : ℕ}
-
-/-- Definability of the graph of an operation from its membership predicate. -/
-theorem definable_op₂ (f : ZFSet.{u} → ZFSet.{u} → ZFSet.{u})
-    (hmem : ∀ x ∈ V, ∀ y ∈ V, f x y ∈ V)
-    (hd : Definable3 V fun z x y ↦ z ∈ f x y) :
-    Definable3 V fun w x y ↦ w = f x y := by
-  have h : Definable3 V fun w x y ↦ ∀ z ∈ V, z ∈ w ↔ z ∈ f x y := by zfdef [hd]
-  refine h.of_iff fun ρ hρ ↦ ?_
-  change (∀ z ∈ V, z ∈ ρ 0 ↔ z ∈ f (ρ 1) (ρ 2)) ↔ ρ 0 = f (ρ 1) (ρ 2)
-  refine ⟨fun h ↦ ZFSet.ext fun z ↦ ?_, fun h _ _ ↦ by rw [h]⟩
-  exact ⟨fun hz ↦ (h _ (trans (hρ 0) hz)).mp hz,
-    fun hz ↦ (h _ (trans (hmem _ (hρ 1) _ (hρ 2)) hz)).mpr hz⟩
-
-/-- Function application preserves the model. -/
-theorem app_mem : ∀ f ∈ V, ∀ i ∈ V, apply f i ∈ V := fun _ hf _ hi ↦ apply_mem hf hi
-
-/-- Function application is a definable operation, including for arbitrary relations. -/
-theorem def_app : Definable3 V fun y f i ↦ y = apply f i := by
-  refine definable_op₂ apply app_mem ?_
-  have h : Definable3 V fun z f i ↦ ∃ t ∈ V, ZFSet.pair i t ∈ f ∧ z ∈ t := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ?_
-  change (∃ t ∈ V, ZFSet.pair (ρ 2) t ∈ ρ 1 ∧ ρ 0 ∈ t) ↔ ρ 0 ∈ apply (ρ 1) (ρ 2)
-  rw [apply, ZFSet.mem_sUnion]
-  constructor
-  · rintro ⟨t, _, ht, hz⟩
-    exact ⟨t, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, ht⟩, ht⟩, hz⟩
-  rintro ⟨t, ht, hz⟩
-  obtain ⟨hv, ht⟩ := ZFSet.mem_sep.mp ht
-  exact ⟨t, trans (ran_mem (hρ 1)) hv, ht, hz⟩
-
-/-- The graph of a function contains all its values. -/
-theorem graph (hf : ZFSet.IsFunc A B p) (ha : a ∈ A) : ZFSet.pair a (apply p a) ∈ p :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ ha)
-
-/-- Enlarging the codomain leaves a function unchanged. -/
-theorem enlarge (hf : ZFSet.IsFunc A B p) (hs : B ⊆ C) : ZFSet.IsFunc A C p := by
-  refine ⟨fun z hz ↦ ?_, hf.2⟩
-  obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
-  exact ZFSet.pair_mem_prod.mpr ⟨hi, hs hx⟩
 
 /-- Restricting the codomain to any set containing all values. -/
 theorem codomain (hf : ZFSet.IsFunc A B p) (hs : ∀ i ∈ A, apply p i ∈ C) :
@@ -123,7 +85,7 @@ theorem tuple_cases (hp : ZFSet.IsFunc (zfNat m) A p) :
     exact mem_zfFinSeq_iff.mpr ⟨i, by rw [apply_eq_of_mem (isFunction_of_isFunc hp) hz]⟩
   intro hz
   obtain ⟨i, rfl⟩ := mem_zfFinSeq_iff.mp hz
-  exact graph hp (index_mem i)
+  exact pair_apply_mem_of_isFunc hp (index_mem i)
 
 /-- Finite tuples with entries in the model's set `A` all belong to the model. -/
 theorem func_mem (hn : n ∈ ZFSet.omega) (hA : A ∈ V) (hp : ZFSet.IsFunc n A p) : p ∈ V := by
@@ -145,7 +107,7 @@ def Below (n p q : ZFSet.{u}) : Prop := ∀ i ∈ n, apply p i ⊆ apply q i
 /-- Coordinatewise inclusion is definable. -/
 theorem definable_below : Definable3 V Below := by
   unfold Below
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Coordinatewise inclusion is reflexive. -/
 theorem Below.refl (n p : ZFSet.{u}) : Below n p p := fun _ _ _ h ↦ h

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Choices.MeetServices
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Paint
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Sketches
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Finite decisions of signs
@@ -71,7 +72,7 @@ theorem setAt_iff (hr : ZFSet.IsFunc S ZFSet.omega R) (hp : Sketch W p)
   intro h
   obtain ⟨y, hy⟩ := mem_dom.mp h
   exact ⟨_, apply_mem_codomain hr hx, _, (ZFSet.pair_mem_prod.mp (hp.1.2 hy)).2,
-    graph hr hx, hy⟩
+    pair_apply_mem_of_isFunc hr hx, hy⟩
 
 theorem lit_iff (hr : ZFSet.IsFunc S ZFSet.omega R) (hp : Sketch W p)
     (h : ZFSet.pair i y ∈ p) (hi : row R x i) : Lit W R A p x ↔ Paint A y x := by
@@ -102,8 +103,8 @@ theorem prescribe (ha : Separates S A) (hr : ZFSet.IsFunc S ZFSet.omega R)
     obtain ⟨j, hj, z, hz, hh, he⟩ := h'
     exact ⟨_, hj, _, hz, hh, hs he⟩
   have hy' := h i hi' ((setAt_iff hr hp (hl i)).not.mp h')
-  exact ⟨⟨_, apply_mem_codomain hr (hl i), y, hy, graph hr (hl i), hy'⟩,
-    (lit_iff hr hq hy' (graph hr (hl i))).trans (he i hi')⟩
+  exact ⟨⟨_, apply_mem_codomain hr (hl i), y, hy, pair_apply_mem_of_isFunc hr (hl i), hy'⟩,
+    (lit_iff hr hq hy' (pair_apply_mem_of_isFunc hr (hl i))).trans (he i hi')⟩
 
 /-- The union of the positive signs on an increasing chain,
 with negative signs at any remaining labels. -/

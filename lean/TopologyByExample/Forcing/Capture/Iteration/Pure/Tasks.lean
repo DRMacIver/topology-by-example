@@ -57,8 +57,8 @@ theorem tasks_def (D : Q.Decisions t A) (S : Q.Choices t L) (hf : f ∈ M.carrie
   have ht' := trans hT ht
   unfold Tasks pick
   zfdef [Q.lo_def, Q.lo_mem, Q.hi_def, Q.hi_mem, Q.projected_def hf hT, Q.projected_mem hf hT,
-    C.tails_def, C.tails_internal, def_at, apply_def (V := M.carrier),
-    apply_internal (V := M.carrier), diff_def (V := M.carrier), diff_internal (V := M.carrier)]
+    C.tails_def, C.tails_internal, def_at, diff_def (V := M.carrier),
+    diff_internal (V := M.carrier)]
 
 /-- All requested entries agree with the guide. -/
 theorem Tasks.label (h : Q.Tasks t A L y k u e) (S : Q.Choices t L) (hy : IsFunction y)

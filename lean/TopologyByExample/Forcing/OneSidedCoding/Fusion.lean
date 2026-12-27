@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneSidedCoding.Step
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.PPoint.LimitPairs
@@ -31,7 +32,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  one_ne_empty not_free)
+  not_free)
 
 /-- Below the condition `p` the requirement `n` can be met by means of a relation in the
 submodel `N`, following conditions by zeros. -/

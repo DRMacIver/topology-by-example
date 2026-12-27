@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Predicting binary relations at heights of elementary models
@@ -88,12 +89,12 @@ theorem guess (h : DiamondTable V d p) {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u
   have hw := omega_mem (M := V)
   have hc : C ∈ V := by
     unfold C code
-    exact sep_mem_of_definable (by zfdef [def_app, app_mem, hr]) ho
+    exact sep_mem_of_definable (by zfdef [hr]) ho
   have hm := h.predicts C ((mem_powersetIn ho).mpr ⟨hc, ZFSet.sep_subset⟩)
   refine ⟨_, ?_, hm, fun θ K hk hpk hδ n hn α ha β hb ↦ ?_⟩
-  · have hi := definable_op₂ (V := V) (· ∩ ·) (fun _ h _ h' ↦ inter_mem h h')
+  · have hi := definable3_operation (V := V) (· ∩ ·) (fun _ h _ h' ↦ inter_mem h h')
       (by simp_rw [ZFSet.mem_inter]; zfdef)
-    exact sep_mem_of_definable (by zfdef [def_app, app_mem, hi]) ho
+    exact sep_mem_of_definable (by zfdef [hi]) ho
   obtain ⟨hak, ha⟩ := ZFSet.mem_inter.mp ha
   obtain ⟨hbk, hb⟩ := ZFSet.mem_inter.mp hb
   have hn' := omega_subset_aleph1In (M := V) hn

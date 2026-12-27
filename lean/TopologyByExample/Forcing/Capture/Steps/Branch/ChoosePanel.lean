@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Run
 public import TopologyByExample.Forcing.Capture.Steps.Branch.FamilyTest
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Lists
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Definability.ChoiceTables
@@ -64,7 +65,7 @@ private theorem guideAt_append (hf : ZFSet.IsFunc Ω R f) (hp : π ∈ R)
     guideAt Ω (append Ω f π) η = apply f η := by
   unfold guideAt
   rw [old_append hf hp hη]
-  exact func_ext (restrict_func A.func (fun _ h ↦ h)) A.func fun _ h ↦
+  exact func_ext (isFunc_restrict_of_subset A.func (fun _ h ↦ h)) A.func fun _ h ↦
     read_restrict A.func (fun _ h ↦ h) h
 
 /-- A numbering by the levels suffices to choose a panel satisfying an
@@ -84,7 +85,7 @@ theorem exists_panel_with (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B
     intro η hη
     obtain ⟨D, A, hw, ht, hp⟩ := h e hinj η hη
     exact ⟨D, A.mem, ⟨(familyTest_iff hmv hc F.alg A.mem).mpr ⟨A, hw⟩, ht⟩, hp⟩
-  have hfun' := CreatureQSet.isFunc_mono hfun (fun _ h ↦ ZFSet.mem_insert_of_mem π h)
+  have hfun' := isFunc_mono_right hfun (fun _ h ↦ ZFSet.mem_insert_of_mem π h)
   have hp := ZFSet.mem_insert π R
   let U := append Ω f π
   have hu : U ∈ V := insert_mem (pair_mem L.indices L.mem) hf

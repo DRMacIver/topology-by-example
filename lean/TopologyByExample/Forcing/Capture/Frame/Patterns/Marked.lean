@@ -181,7 +181,7 @@ theorem limit : Marked hD (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C)) wide := 
     · exact ⟨a, hs ha, (prep hD wide).le_refl _ (hs ha), (prodPoset_le_iff.mp h).1⟩
     · exact ⟨b, hs hb, (prodPoset_le_iff.mp h).1, (prep hD wide).le_refl _ (hs hb)⟩
   have hv : ZFSet.sUnion (ran C) ∈ assignments V D wide := by
-    refine sUnion_assignment hD (ran_mem hm) (ran_countable hm hc) ht ?_
+    refine sUnion_assignment hD (ran_mem hm) (isCountableIn_ran_of_isCountableIn hm hc) ht ?_
     intro s h₁ t h₂ i j k hj hk
     obtain ⟨a, has⟩ := mem_ran.mp h₁
     obtain ⟨b, hbt⟩ := mem_ran.mp h₂

@@ -74,7 +74,7 @@ theorem conditions_mem (P : ForcingPoset V) (ha : A ∈ V) : conditions P A ∈ 
 /-- Membership in terms of the two countable parts. -/
 theorem pack_mem (ha : A ∈ V) : pack P A a F ∈ conditions P A ↔ Condition P A a F := by
   rw [pack, conditions, ZFSet.pair_mem_prod, ZFSet.mem_singleton, and_iff_right rfl,
-    states, pair_mem_sep, mem_ctbl nodes_mem, mem_ctbl (promises_mem P ha)]
+    states, pair_mem_pairSep, mem_ctbl nodes_mem, mem_ctbl (promises_mem P ha)]
   exact ⟨fun ⟨⟨h₁, h₂, h₃⟩, ⟨h₄, h₅, h₆⟩, h⟩ ↦ ⟨h, h₁, h₂, h₃, h₄, h₅, h₆⟩,
     fun h ↦ ⟨⟨h.marks, h.nodes, h.small⟩, ⟨h.family, h.promises, h.countable⟩,
       h.toSuitable⟩⟩
@@ -131,22 +131,22 @@ def poset (P : ForcingPoset V) (ha : A ∈ V) : ForcingPoset V where
   le_refl := by
     intro p hp
     obtain ⟨a, F, rfl⟩ := unpack hp
-    exact pair_mem_sep.mpr ⟨hp, hp, further_iff.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
+    exact pair_mem_pairSep.mpr ⟨hp, hp, further_iff.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
   le_trans := by
     intro p q r h h'
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, h₁.trans h₂⟩
+    obtain ⟨hp, -, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, h₁.trans h₂⟩
   le_one := by
     intro p hp
     obtain ⟨a, F, rfl⟩ := unpack hp
-    exact pair_mem_sep.mpr ⟨hp, (pack_mem ha).mpr (initial _ _),
+    exact pair_mem_pairSep.mpr ⟨hp, (pack_mem ha).mpr (initial _ _),
       further_iff.mpr ⟨ZFSet.empty_subset _, ZFSet.empty_subset _⟩⟩
 
 /-- The extension relation on conditions. -/
 theorem poset_le {ha : A ∈ V} :
     (poset P ha).Le p q ↔ p ∈ conditions P A ∧ q ∈ conditions P A ∧ Further p q :=
-  pair_mem_sep
+  pair_mem_pairSep
 
 /-- The extension relation in terms of the countable parts. -/
 theorem pack_le {ha : A ∈ V} : (poset P ha).Le (pack P A a F) (pack P A b H) ↔

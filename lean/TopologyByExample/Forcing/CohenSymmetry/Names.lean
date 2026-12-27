@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.HighSplitting.Support
 
 /-!
@@ -82,7 +83,7 @@ theorem mem_witnesses {B : ZFSet.{u}} (hf : ZFSet.IsFunc D B F) :
   · rintro ⟨a, ha, hp⟩
     obtain ⟨d, hd, rfl⟩ := (range_iff hf).mp ha
     exact ⟨d, hd, hp⟩
-  exact fun ⟨d, hd, hp⟩ ↦ ⟨_, mem_ran.mpr ⟨d, graph hf hd⟩, hp⟩
+  exact fun ⟨d, hd, hp⟩ ↦ ⟨_, mem_ran.mpr ⟨d, pair_apply_mem_of_isFunc hf hd⟩, hp⟩
 
 /-- Internal countability of all witnesses and of their coordinate support. -/
 theorem nice_support (hk : κ ∈ M) (hd : D ∈ M) (hc : IsCountableIn M D)

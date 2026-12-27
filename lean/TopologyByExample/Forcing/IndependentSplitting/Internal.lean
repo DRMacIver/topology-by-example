@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
@@ -143,7 +144,7 @@ theorem certifies_iff (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O)
     Certifies M ZFSet.omega O e h F T β K ↔ β ∈ K ∧ CoversOn {x | x ∈ O} (· ∈ ·) (idx e)
       (fun γ n ↦ ZFSet.pair γ (zfNat n) ∈ h) {x | x ∈ K} {x | x ∈ F} {x | x ∈ T} β := by
   obtain ⟨hKM, hKO, -⟩ := (mem_finSubsetsIn hO).mp hK
-  have hKf := CccPrecaliber.finite_of_mem_fin hO hK
+  have hKf := finite_of_mem_finSubsetsIn hO hK
   refine and_congr_right fun _ ↦ ⟨fun h A hA hβA ht ↦ ?_, fun h A _ hA hβA ht ↦ ?_⟩
   · obtain ⟨A', h1, h2⟩ := CccPrecaliber.exists_finite_mem hKM (hKf.subset hA).toFinset
       fun x hx ↦ hA ((Set.Finite.mem_toFinset _).mp hx)
@@ -167,7 +168,7 @@ theorem coversBy_iff_exists (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O) 
     have h5 : {x | x ∈ K'} = (K : Set ZFSet.{u}) := Set.ext h4
     exact ⟨K', h3, (certifies_iff he hO hT h3).mpr ⟨(h4 β).mpr h2.1, h5 ▸ h2.2⟩⟩
   · rintro ⟨K, h1, h2⟩
-    have hKf := CccPrecaliber.finite_of_mem_fin hO h1
+    have hKf := finite_of_mem_finSubsetsIn hO h1
     have h3 := (certifies_iff he hO hT h1).mp h2
     rw [← hKf.coe_toFinset] at h3
     exact ⟨_, fun x hx ↦ ((mem_finSubsetsIn hO).mp h1).2.1 (hKf.mem_toFinset.mp hx),

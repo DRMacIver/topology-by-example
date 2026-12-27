@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.CoherentTree.Antichains
@@ -132,14 +133,14 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
       exact hℬu ((ZFSet.eq_empty ℬ).mpr h ▸ isCountableIn_empty)
     obtain ⟨d', hd', hne⟩ : ∃ d' ∈ ℬ, d ≠ d' := by
       by_contra! h
-      exact hℬu (CccPrecaliber.isCountableIn_of_finite hℬ ((Set.finite_singleton d).subset
+      exact hℬu (isCountableIn_of_finite hℬ ((Set.finite_singleton d).subset
         fun x hx ↦ (h x hx).symm))
     have hdf := IsFiniteIn.finite (hsub (hℬ𝒜 hd)).2
     refine Set.Finite.of_finite_image (f := ZFSet.pair ∅) (hdf.subset ?_) fun x _ y _ h ↦
       (ZFSet.pair_inj.mp h).2
     rintro _ ⟨x, hx, rfl⟩
     exact (ZFSet.mem_inter.mp ((hroot d hd d' hd' hne).symm ▸ (ZFSet.mem_sep.mp hx).2)).1
-  have hr₀c := CccPrecaliber.isCountableIn_of_finite hr₀ hr₀f
+  have hr₀c := isCountableIn_of_finite hr₀ hr₀f
   have hV := prod_mem hr₀ hω
   have hVF := finSubsetsIn_mem hV
   have hVc : IsCountableIn N (finSubsetsIn N (ZFSet.prod r₀ ZFSet.omega)) :=

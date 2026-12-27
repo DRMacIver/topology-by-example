@@ -102,16 +102,6 @@ theorem catches_decided (hΦ : Definable2 V Φ) (hX : X ∈ V) (h : NotMeagreIn 
   obtain ⟨i, hi, hti, hiD⟩ := htT
   exact ⟨i, hi, hiD, ZFSet.mem_sep.mpr ⟨hi, t, ht, htx, hti⟩⟩
 
-/-- If each member of `Y` is determined by a member of `X`, then `Y` injects into `X`. -/
-theorem hasInjectionIn_of_determined {Y : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hY : Y ∈ V) (hX : X ∈ V) (hR : Definable2 V R) (h : ∀ y ∈ Y, ∃ x ∈ X, R y x)
-    (hu : ∀ y ∈ Y, ∀ y' ∈ Y, ∀ x ∈ X, R y x → R y' x → y = y') : HasInjectionIn V Y X := by
-  obtain ⟨f, hf, hfn, hfR⟩ := exists_selector_of_definable hY hX hR h
-  have hfun := isFunction_of_isFunc hfn
-  refine ⟨f, hf, hfn, fun y hy y' hy' x hx h1 h2 ↦ hu y hy y' hy' x hx ?_ ?_⟩
-  · exact apply_eq_of_mem hfun h1 ▸ hfR y hy
-  · exact apply_eq_of_mem hfun h2 ▸ hfR y' hy'
-
 end Decided
 
 /-- A binary sequence can be extended by a constant sequence of any length. -/

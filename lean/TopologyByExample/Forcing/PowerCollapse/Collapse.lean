@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Poset
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -56,14 +57,6 @@ theorem empty_mem_collapseConds (hA : A ∈ M) : ∅ ∈ collapseConds M A :=
     ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩, smallIn_empty⟩
 
-theorem pair_mem_collapseOrder {P a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep (fun a b ↦ b ⊆ a) P P ↔ a ∈ P ∧ b ∈ P ∧ b ⊆ a := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨a', ha, b', hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
 /-- The poset of partial functions of size at most `ℵ₁` from `ω₂` to `A`, ordered by reverse
 inclusion. -/
 @[expose] noncomputable def collapseAleph2Poset (M : Set ZFSet.{u}) [TransitiveModel M]
@@ -79,17 +72,17 @@ inclusion. -/
   le_subset := fun _ hz ↦
     let ⟨_, ha, _, hb, he, _⟩ := ZFSet.mem_pairSep.mp hz
     he ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun _ hp ↦ pair_mem_collapseOrder.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl := fun _ hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans := fun _ _ _ hpq hqr ↦
-    let ⟨hp, _, h⟩ := pair_mem_collapseOrder.mp hpq
-    let ⟨_, hr, h'⟩ := pair_mem_collapseOrder.mp hqr
-    pair_mem_collapseOrder.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
+    let ⟨hp, _, h⟩ := pair_mem_pairSep.mp hpq
+    let ⟨_, hr, h'⟩ := pair_mem_pairSep.mp hqr
+    pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
   le_one := fun _ hp ↦
-    pair_mem_collapseOrder.mpr ⟨hp, empty_mem_collapseConds hA, ZFSet.empty_subset _⟩
+    pair_mem_pairSep.mpr ⟨hp, empty_mem_collapseConds hA, ZFSet.empty_subset _⟩
 
 theorem poset_le_iff (hA : A ∈ M) : (collapseAleph2Poset M A hA).Le p q ↔
     p ∈ collapseConds M A ∧ q ∈ collapseConds M A ∧ q ⊆ p :=
-  pair_mem_collapseOrder
+  pair_mem_pairSep
 
 private theorem mem_poset (hA : A ∈ M) :
     p ∈ (collapseAleph2Poset M A hA).P ↔ p ∈ collapseConds M A :=
@@ -106,7 +99,7 @@ private theorem exists_bound (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
   · exact ⟨q, hq, fun _ h ↦ h, fun η hη ↦ (h0 ⟨η, hη⟩).elim⟩
   obtain ⟨η₀, hη₀⟩ := h0
   have hsub {η : ZFSet.{u}} (hη : η ∈ δ) : apply c η ⊆ ZFSet.sUnion (ran c) := fun x hx ↦
-    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply hcf hη⟩, hx⟩
+    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply_mem_of_isFunc hcf hη⟩, hx⟩
   have hinv {x : ZFSet.{u}} (hx : x ∈ ZFSet.sUnion (ran c)) : ∃ η ∈ δ, x ∈ apply c η := by
     obtain ⟨u, hu, hx⟩ := ZFSet.mem_sUnion.mp hx
     obtain ⟨η, hη⟩ := mem_ran.mp hu
@@ -160,7 +153,7 @@ private theorem exists_settling (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → 
     refine ⟨fun η hη ↦ (hs η hη).1, fun η hη ζ hζ ↦ ?_⟩
     have hζδ := hδ.isTransitive _ hη hζ
     exact (hs η hη).2.1 ζ hζ _ (apply_mem_codomain hcf hζδ)
-      (pair_mem_restrict.mpr ⟨pair_apply hcf hζδ, hζ⟩)
+      (pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hcf hζδ, hζ⟩)
   obtain ⟨c, hc, hs⟩ := exists_ord_seq_of_step h1 ho hP hq hStep fun ξ hξ c hc hcf hs ↦ by
     obtain ⟨hqc, hcm⟩ := hprev hcf hs (ho.mem hξ)
     obtain ⟨p, hp, hqp, hcp⟩ :=
@@ -195,7 +188,8 @@ private theorem exists_value (hA : A ∈ M) (hp : p ∈ collapseConds M A) {a : 
       (DefinablePred.bex_const trans (ran_mem hpM)
         (PureDelta0.isPair 1 0 2).toDefinablePred).of_iff fun _ _ ↦ Iff.rfl
     obtain ⟨F, hF, hFf, h⟩ := exists_selector_of_definable h2 hpM hQ fun α hα ↦
-      ⟨_, pair_apply hpfun hα, _, mem_ran.mpr ⟨α, pair_apply hpfun hα⟩, rfl⟩
+      ⟨_, pair_apply_mem_of_isFunc hpfun hα, _, mem_ran.mpr ⟨α, pair_apply_mem_of_isFunc hpfun hα⟩,
+        rfl⟩
     refine not_hasInjectionIn_aleph2In_aleph1In (hasInjectionIn_trans h2 hpM aleph1In_mem
       ⟨F, hF, hFf, fun α hα β hβ z _ hz hz' ↦ ?_⟩ hps)
     obtain ⟨b, -, hb⟩ := h α hα

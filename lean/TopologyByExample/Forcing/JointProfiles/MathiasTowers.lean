@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Data.Set.Finite.Lattice
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.Real
 public import TopologyByExample.Forcing.Mathias.Slalom
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Infinite
 import TopologyByExample.Forcing.HigherSouslin.Cardinals
@@ -122,7 +124,8 @@ private theorem definable_critical (hτ : τ ∈ N) : Definable3 N (Critical N �
     (definable_subst (g := fun ρ ↦ code (ρ 4) (ρ 2)) (definable_eq_code 0 5 3)
       (fun _ h ↦ code_mem (h 4) (h 2)) ((mathiasPoset N).delta0_le 1 0).toDefinable).of_iff
         fun _ _ ↦ Iff.rfl
-  exact (DefinablePred.ball_const hT (powersetIn_mem hω) ((definable_inf.reindex (fun _ ↦ 0)).imp
+  exact (DefinablePred.ball_const hT (powersetIn_mem hω)
+    ((definable1_infiniteSubOmega.reindex (fun _ ↦ 0)).imp
     ((PureDelta0.subset 0 3).toDefinablePred.imp (DefinablePred.ball_const hT hω
       (DefinablePred.bex_const hT (mathiasPoset N).P_mem (h2.and h1)))))).of_iff
         fun _ _ ↦ Iff.rfl
@@ -241,9 +244,11 @@ private theorem definable_decides (hτ : τ ∈ N) (hm : m ∈ N) : Definable2 N
   -- The variables are `j, Z, Y, t, X`.
   have h1 := DefinablePred.bex_const hT hω
     ((Delta0Pred.const_mem hm 0).toDefinable.and (definable_into_code hτ 0 3 1))
-  exact (DefinablePred.ball_const hT (powersetIn_mem hω) ((definable_inf.reindex (fun _ ↦ 0)).imp
+  exact (DefinablePred.ball_const hT (powersetIn_mem hω)
+    ((definable1_infiniteSubOmega.reindex (fun _ ↦ 0)).imp
     ((PureDelta0.subset 0 2).toDefinablePred.imp (DefinablePred.bex_const hT (powersetIn_mem hω)
-      ((definable_inf.reindex (fun _ ↦ 0)).and ((PureDelta0.subset 0 1).toDefinablePred.and
+      ((definable1_infiniteSubOmega.reindex (fun _ ↦ 0)).and
+      ((PureDelta0.subset 0 1).toDefinablePred.and
         h1)))))).of_iff fun _ _ ↦ Iff.rfl
 
 /-- If below a condition nothing is critical, then a number above `m` is put into the set below a
@@ -379,7 +384,7 @@ private theorem exists_critical (h𝒯 : 𝒯 ∈ N) (hno : NoPseudointersection
     have hu : Node s B (snoc s k) := .step .base hk (hB.above k hk)
     obtain ⟨j, hj, hkj, hi⟩ := hall _ hu
     exact ⟨j, ZFSet.mem_sep.mpr ⟨hj, _, (mem_nodes hB.seq hB.inf.1).mpr hu, hi⟩,
-      mem_trans_omega hj hnk (above_snoc_iff.mp hkj).2⟩
+      mem_trans_of_mem_omega hj hnk (above_snoc_iff.mp hkj).2⟩
   obtain ⟨x, hx, hJx⟩ := hno J (sep_mem_of_definable hd hω) hJ
   refine hcrit s B hB .base hBX x hx fun Y hY hYi hYB m hm ↦ ?_
   have hYc := hB.shrink ((mem_powersetIn hω).mp hY).1 hYi hYB
@@ -441,7 +446,8 @@ theorem noPseudointersection {M : CTM.{u}} {G : Set ZFSet.{u}}
       ∀ Y ∈ powersetIn M.carrier ZFSet.omega, IsInfiniteSubOmega Y → Y ⊆ X →
         ∀ x ∈ 𝒯, ¬ Critical M.carrier τ x t Y)
     ((DefinablePred.bex_const hT h𝒯 (hC.reindex (fun | 0 => 0 | 1 => 1 | _ => 2))).or
-      (DefinablePred.ball_const hT (powersetIn_mem hω) ((definable_inf.reindex (fun _ ↦ 0)).imp
+      (DefinablePred.ball_const hT (powersetIn_mem hω)
+      ((definable1_infiniteSubOmega.reindex (fun _ ↦ 0)).imp
         ((PureDelta0.subset 0 2).toDefinablePred.imp (DefinablePred.ball_const hT h𝒯
           (hC.reindex (fun | 0 => 0 | 1 => 2 | _ => 1)).not)))))
     (fun t X Y _ _ hYX _ h ↦ h.imp (fun ⟨x, hx, h⟩ ↦ ⟨x, hx, h.mono hYX⟩)
@@ -501,7 +507,7 @@ theorem noPseudointersection {M : CTM.{u}} {G : Set ZFSet.{u}}
     ((mem_powersetIn hω).mpr ⟨hY.mem, hY.inf.1⟩) hY.inf hYB m hm
   have hbig {l : ZFSet.{u}} (hl : l ∈ ZFSet.omega) (hs : l ⊆ m) : l ∈ j := by
     rcases (isOrdinal_omega.mem hl).mem_trichotomous (isOrdinal_omega.mem hm) with h | rfl | h
-    · exact mem_trans_omega hj h hmj
+    · exact mem_trans_of_mem_omega hj h hmj
     · exact hmj
     · exact (ZFSet.mem_irrefl _ (hs h)).elim
   obtain ⟨K, hK, hrK⟩ := exists_generic M P hrY.mem_left

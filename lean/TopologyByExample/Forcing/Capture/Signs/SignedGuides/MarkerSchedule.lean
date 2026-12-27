@@ -64,7 +64,7 @@ private theorem guide (hi : i ∈ V) (hg : g ∈ V) :
   have hp := h.pairing
   have hr : Definable2 V (At S w Z d p b i g) := by
     unfold At Levels.mark
-    zfdef [def_app, app_mem, def_assigned hd hp h.labels, predictedPool.mem hd hp hs hw,
+    zfdef [def_assigned hd hp h.labels, predictedPool.mem hd hp hs hw,
       predictedPool.defn hd hp hs hw]
   obtain ⟨Y, hy, hy'⟩ := collection_of_definable hr aleph1In_mem fun δ hδ ↦ by
     by_cases ha : ∃ α ∈ δ, assigned d p b i δ α
@@ -90,7 +90,7 @@ theorem schedule : ∃ H, MarkerSchedule V S w Z H := by
   have hr : Definable2 V R := by
     have ht : Definable3 V fun i g J ↦ ∀ δ ∈ aleph1In V, At S w Z d p b i g δ (apply J δ) := by
       unfold At Levels.mark
-      zfdef [def_app, app_mem, def_assigned hd hp h.labels, predictedPool.mem hd hp hs hw,
+      zfdef [def_assigned hd hp h.labels, predictedPool.mem hd hp hs hw,
         predictedPool.defn hd hp hs hw]
     unfold R
     zfdef [ht]

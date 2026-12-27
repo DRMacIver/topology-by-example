@@ -120,7 +120,7 @@ theorem guess_cut (hj : j ∈ aleph2In V) (he : e ∈ V) (hi : IsInjection j (al
     have hj' := trans aleph2In_mem hj
     have hb := h.labels
     unfold R
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨σ, hm, hs, hg⟩ := h.guess hr
   refine ⟨σ, hm, hs, fun θ K hk hp hb he' hd ↦ ?_⟩
   let δ := K ∩ aleph1In V

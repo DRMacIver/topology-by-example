@@ -25,6 +25,7 @@ public import TopologyByExample.Forcing.Iteration.TwoStep.CanonicalNames
 public import TopologyByExample.Forcing.Iteration.TwoStep.Generic
 public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
 public import TopologyByExample.Forcing.Iteration.TwoStep.Proper
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.Preservation.KappaCC
 public import TopologyByExample.Forcing.Proper.GenericSubmodel
@@ -121,11 +122,6 @@ private def Swap (o x y : ZFSet.{u}) : Prop :=
   ∃ a b i, x = ZFSet.pair (ZFSet.pair a b) i ∧
     y = ZFSet.pair (opairName o b (check o i)) a
 
-private theorem parts {x y : ZFSet.{u}} {U : Set ZFSet.{u}} (ht : IsTransitiveClass U)
-    (hh : ZFSet.pair x y ∈ U) : x ∈ U ∧ y ∈ U :=
-  ⟨ht (ht hh (ZFSet.mem_pair.mpr (Or.inl rfl))) (ZFSet.mem_singleton.mpr rfl),
-    ht (ht hh (ZFSet.mem_pair.mpr (Or.inr rfl))) (ZFSet.mem_pair.mpr (Or.inr rfl))⟩
-
 private theorem swap_def (ho : B ∈ V) : Definable2 V (Swap B) := by
   have h := ((PureDelta0.isPair 5 4 2).and (PureDelta0.isPair 2 3 6)).toDefinablePred
     (M := V)
@@ -139,8 +135,8 @@ private theorem swap_def (ho : B ∈ V) : Definable2 V (Swap B) := by
       hy.trans (congrArg (fun z ↦ ZFSet.pair z a)
         (hv.trans (congrArg (opairName B b) hc)))⟩
   rintro ⟨a, b, i, hx, hy⟩
-  have hp := parts trans (hx ▸ hρ 0 : ZFSet.pair (ZFSet.pair a b) i ∈ V)
-  have hab := parts (U := V) trans hp.1
+  have hp := IsTransitiveClass.of_pair_mem trans (hx ▸ hρ 0 : ZFSet.pair (ZFSet.pair a b) i ∈ V)
+  have hab := IsTransitiveClass.of_pair_mem (U := V) trans hp.1
   have hc := check_mem ho hp.2
   exact ⟨a, hab.1, b, hab.2, i, hp.2, _, hp.1, _, hc,
     _, opairName_mem ho hab.2 hc, ⟨rfl, hx⟩, rfl, rfl, hy⟩
@@ -173,8 +169,8 @@ theorem swap_mem (h : Model V θ N) (ha : A ∈ N) (ho : B ∈ N)
     exact hy
   have hs (x) (hx : x ∈ A) (y) (hy : Swap B x y) : y ∈ heredCardLtIn V θ := by
     obtain ⟨a, b, i, rfl, rfl⟩ := hy
-    obtain ⟨ht, hi⟩ := parts hH (hh' _ hx)
-    obtain ⟨ha', hb⟩ := parts hH ht
+    obtain ⟨ht, hi⟩ := IsTransitiveClass.of_pair_mem hH (hh' _ hx)
+    obtain ⟨ha', hb⟩ := IsTransitiveClass.of_pair_mem hH ht
     exact pair_mem_heredCardLtIn h.mem h.regular h.omega
       (opair_hered h hoH hb (check_mem_heredCardLtIn h.mem h.regular h.omega hoH hi)) ha'
   have h1 := ((PureDelta0.isPair 5 4 2).and (PureDelta0.isPair 2 3 6)).toPureFormula
@@ -191,8 +187,8 @@ theorem swap_mem (h : Model V θ N) (ha : A ∈ N) (ho : B ∈ N)
         hy.trans (congrArg (fun z ↦ ZFSet.pair z a)
           (hv.trans (congrArg (opairName B b) hc)))⟩
     rintro ⟨a, b, i, rfl, rfl⟩
-    obtain ⟨ht, hi⟩ := parts hH (hh' _ hx)
-    obtain ⟨ha', hb⟩ := parts hH ht
+    obtain ⟨ht, hi⟩ := IsTransitiveClass.of_pair_mem hH (hh' _ hx)
+    obtain ⟨ha', hb⟩ := IsTransitiveClass.of_pair_mem hH ht
     have hc := check_mem_heredCardLtIn h.mem h.regular h.omega hoH hi
     exact ⟨a, ha', b, hb, i, hi, _, ht, _, hc, _, opair_hered h hoH hb hc, ⟨rfl, rfl⟩,
       exists_checkApprox_mem_heredCardLtIn h.mem h.regular h.omega hoH hi, rfl, rfl⟩)

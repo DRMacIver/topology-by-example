@@ -62,7 +62,7 @@ theorem deciders (hj : Forest V J) (hD : Table (hj.power l) p X D)
   have hd := hD.mem
   have hr : Definable2 V (Decider J (zfNat l) p X D) := by
     unfold Decider Compatible
-    zfdef [definable_common, def_app, app_mem]
+    zfdef [definable_common]
   obtain ⟨E, he, -, h⟩ := collect_sets omega_mem (hj.power l).P_mem hr
   refine ⟨E, he, fun j hj' ↦ ⟨⟨fun d hd ↦ hj.mem_power.mp ((h _ hj' d).mp hd).1,
     fun q hq ↦ ?_⟩, fun d hd ↦ ((h _ hj' d).mp hd).2⟩⟩

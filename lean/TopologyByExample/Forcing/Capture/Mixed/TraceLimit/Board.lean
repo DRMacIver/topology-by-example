@@ -68,7 +68,7 @@ theorem bases : Listed s.world.carrier s.I fun _ ha ↦ Λ.view (s.local_gen ha)
 theorem outers : Listed s.world.carrier s.I fun a ha ↦ Λ.view (s.local_gen ha) (apply s.n a) := by
   have hn := s.data.tower.mem
   obtain ⟨f, hf, he⟩ := listed_views s.here s.internal_I s.indices s.cuts (F := apply s.n)
-    (by zfdef [apply_def (V := M.carrier), apply_internal])
+    (by zfdef)
     (fun _ hj ↦ apply_mem hn (trans s.internal_I hj))
   refine ⟨_, hf, fun j hj ↦ (he j hj).trans ?_⟩
   exact congrArg (genericSubmodel _ _) ((Λ.cut (s.indices hj) s.hσ (s.inside hj)).part_part s.G)

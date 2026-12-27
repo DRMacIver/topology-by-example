@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Levels
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
@@ -100,7 +101,7 @@ theorem test_iff (hβ : β ∈ Ω) (hα : α ∈ Ω) (he : α ⊆ β) (hl : l �
       row g z (down π β α l) := by
   have hf := T.func _ hβ _ hα he
   refine ⟨fun ⟨k, _, h, h'⟩ ↦ ?_, fun h ↦ ⟨_, T.letter hβ hα he hl,
-    CaptureVertices.graph hf hl, h⟩⟩
+    pair_apply_mem_of_isFunc hf hl, h⟩⟩
   rw [down, apply_eq_of_mem (isFunction_of_isFunc hf) h]
   exact h'
 

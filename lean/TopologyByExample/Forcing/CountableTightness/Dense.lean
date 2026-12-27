@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Poset
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionTight.Closure
@@ -95,7 +96,7 @@ theorem exists_bound (hp : p ∈ conds V X U A) (hDV : D ∈ V)
     unfold Catches At
     zfdef [S.definable_meets, S.definable_condLe, S.definable_within, definable_sup]
     all_goals exact fun _ ↦ sup_mem) h1 hB
-  have hfm {z b} : ZFSet.pair z b ∈ f ↔ _ := pair_mem_sep
+  have hfm {z b} : ZFSet.pair z b ∈ f ↔ _ := pair_mem_pairSep
   have hfp : f ∈ proms V X U A := by
     refine (mem_proms hX).mpr ⟨hf, fun e he ↦ ?_, ⟨v, hv, fun z _ b _ h ↦ ?_⟩, fun a ha ↦ ?_⟩
     · obtain ⟨z, hz, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp he

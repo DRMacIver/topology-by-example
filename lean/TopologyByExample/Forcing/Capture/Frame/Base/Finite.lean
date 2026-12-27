@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Finite patterns of requests
@@ -86,11 +87,6 @@ def Initial (Γ : ZFSet.{u} → ZFSet.{u} → Prop) (e : ZFSet.{u}) (v : ZFSet.{
   (∀ u ∈ t, Γ u l) ∧ ∀ u ∈ s, ∀ j ∈ q, ∀ x ∈ ZFSet.omega, entry e u l j x →
     v (ZFSet.pair u (ZFSet.pair j x))
 
-/-- The elements of a natural number form a finite set. -/
-theorem nat_finite {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Finite := by
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  exact Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top n) (size_zfNat n).le)
-
 /-- The finite initial agreement requirements are positive. -/
 theorem initial_positive (h : Domain S) (hP : Positive S B P L₀) (he : Matrix S B b e L₀)
     (hΓ : Scheme S B P Γ) (hv : Refines S Γ (fun z l ↦ row e z l ↔ v z) L₀)
@@ -101,11 +97,11 @@ theorem initial_positive (h : Domain S) (hP : Positive S B P L₀) (he : Matrix 
   refine Entails.and ⟨_, ht, fun _ _ ↦ id⟩ ?_
   refine Entails.all hs.1 ?_
   intro u hu
-  refine Entails.all (nat_finite hq) ?_
+  refine Entails.all (finite_of_mem_omega hq) ?_
   intro j hj
   have hj' := isOrdinal_omega.isTransitive _ hq hj
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj'
-  have hh := Entails.all (Γ := Γ) (S := S) (L₀ := L₀) (nat_finite (zfNat_mem_omega (b n)))
+  have hh := Entails.all (Γ := Γ) (S := S) (L₀ := L₀) (finite_of_mem_omega (zfNat_mem_omega (b n)))
     (A := fun x l ↦ entry e u l (zfNat n) x ↔ v (ZFSet.pair u (ZFSet.pair (zfNat n) x))) (by
       intro x hx
       have hx' := isOrdinal_omega.isTransitive _ (zfNat_mem_omega _) hx

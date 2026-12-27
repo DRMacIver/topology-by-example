@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneRandomReal.Bias
 public import TopologyByExample.Forcing.OneRandomReal.Dense
 import Mathlib.Data.Set.Card.Arithmetic
@@ -88,9 +89,9 @@ private theorem exists_first_events (D : DenseEvents m) (hG : IsEvent m G) :
   constructor
   · rintro ⟨⟨_, _, rfl, h⟩, ⟨_, _, rfl, h'⟩, hne⟩
     refine ⟨h, h', fun ⟨j, hj, hj', hr⟩ ↦ hne ?_⟩
-    exact ⟨_, nat_mem j, ⟨zfNat_subset_iff.mpr hj, zfNat_mem_iff.mpr hj'⟩, hr⟩
+    exact ⟨_, zfNat_mem j, ⟨zfNat_subset_iff.mpr hj, zfNat_mem_iff.mpr hj'⟩, hr⟩
   · rintro ⟨h, h', hne⟩
-    refine ⟨⟨c, trans hD hc, rfl, h⟩, ⟨_, nat_mem n, rfl, h'⟩, ?_⟩
+    refine ⟨⟨c, trans hD hc, rfl, h⟩, ⟨_, zfNat_mem n, rfl, h'⟩, ?_⟩
     rintro ⟨i, _, ⟨hN, hi⟩, hr⟩
     obtain ⟨j, hj, rfl⟩ := mem_zfNat_nat_iff.mp hi
     exact hne ⟨j, zfNat_subset_iff.mp hN, hj, hr⟩
@@ -106,7 +107,7 @@ private theorem exists_coin_events (D : DenseEvents m) (C : Coins m) (d : Pairin
   intro c hc N n a
   ext r
   simp only [pull, Set.mem_ofPred_eq, R, query_iff hc]
-  refine ⟨?_, fun h ↦ ⟨_, nat_mem _, ⟨zfNat_mem_omega _, (d.val _ _ _).mpr rfl⟩, h⟩⟩
+  refine ⟨?_, fun h ↦ ⟨_, zfNat_mem _, ⟨zfNat_mem_omega _, (d.val _ _ _).mpr rfl⟩, h⟩⟩
   rintro ⟨i, _, ⟨hi, h⟩, hr⟩
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
   rwa [(d.val _ _ _).mp h]
@@ -121,7 +122,7 @@ private theorem exists_bias_test (D : DenseEvents m) (C : Coins m) (d : Pairing 
   obtain ⟨H, hH, hh⟩ := exists_coin_events D C d
   obtain ⟨σ, hw⟩ := exists_two_pow M.carrier
   have hσ := hw.mem
-  have h1 := nat_mem (V := M.carrier) 1
+  have h1 := zfNat_mem (M := M.carrier) 1
   have hp := hA.above 1
   have ht := hA.greater (hA.inter hH) 4
   have hf := hA.greater (hA.inter hH.compl) 4
@@ -263,7 +264,7 @@ theorem exists_balanced (D : DenseEvents m) (C : Coins m) (d : Pairing M.carrier
   have hxa := (ha _).mpr rfl
   have he : along C d x l (zfNat n) = C.heads (zfNat (d.num n a)) := by
     ext r
-    refine ⟨?_, fun h ↦ ⟨_, nat_mem _, ⟨_, zfNat_mem_omega a, hxa, zfNat_mem_omega _,
+    refine ⟨?_, fun h ↦ ⟨_, zfNat_mem _, ⟨_, zfNat_mem_omega a, hxa, zfNat_mem_omega _,
       (d.val _ _ _).mpr rfl⟩, h⟩⟩
     rintro ⟨i, _, ⟨b, _, hxb, hi, hbi⟩, hr⟩
     obtain rfl := (ha b).mp hxb

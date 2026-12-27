@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 
 /-!
@@ -203,12 +204,12 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
     obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp hδ
     rcases hTE δ hδ1 with ⟨L, hL, hLδ, m, hm, h1⟩ | h1
     · exact ⟨L, hL, hLδ, m, hm, fun j hj hmj h2 ↦ h1 j hj hmj fun ξ hξ ↦
-        (hTN (fin_subset hO hL hξ) j).mpr (h2 ξ hξ)⟩
+        (hTN (subset_of_mem_finSubsetsIn hO hL hξ) j).mpr (h2 ξ hξ)⟩
     · obtain ⟨j, hj, hjW⟩ := hno δ hδ1 _ (hTU δ hδ1)
       have hjw := (hUb.infinite _ (hTU δ hδ1)).1 hj
       exact (hjW ((ht.trace j hjw).mem_of_hits δ hδ1
         (not_not.mp (mt (hstr hδ1 hjw hδG hδc).mpr (h1 j hj))))).elim
-  have hLN := fin_mem hO hL
+  have hLN := mem_of_mem_finSubsetsIn hO hL
   obtain ⟨m, hm, hsm⟩ := hsL.press_countable (sep_mem_of_definable (by tvdef) hS) hw
     isCountableIn_omega (R := fun m δ ↦ ∀ j ∈ ZFSet.omega.{u}, m ∈ j →
       (∀ ξ ∈ L, ∃ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T ∧ j ∈ B) →
@@ -226,20 +227,20 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
       exact (h2 (ZFSet.mem_sep.mp (h1 j hj)).2).elim
     · exact ⟨D, hD, fun j hj h2 ↦ h1 j hj (ZFSet.mem_sep.mpr ⟨(hUb.infinite D hD).1 hj, h2⟩)⟩
   choose! f hf hfW using hbad
-  obtain ⟨D₁, hD₁, h1⟩ := hUb.exists_finite (finite_of_mem_fin hO hF)
-    fun β hβ ↦ hf β (fin_subset hO hF hβ)
-  obtain ⟨D₂, hD₂, h2⟩ := hUb.exists_finite (finite_of_mem_fin hO hL)
-    fun ξ hξ ↦ hTU ξ (fin_subset hO hL hξ)
+  obtain ⟨D₁, hD₁, h1⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hF)
+    fun β hβ ↦ hf β (subset_of_mem_finSubsetsIn hO hF hβ)
+  obtain ⟨D₂, hD₂, h2⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hL)
+    fun ξ hξ ↦ hTU ξ (subset_of_mem_finSubsetsIn hO hL hξ)
   obtain ⟨D, hD, h3, h4⟩ := hUb.directed D₁ hD₁ D₂ hD₂
   obtain ⟨j, hj, hmj⟩ := (hUb.infinite D hD).2 m hm
   have hjw := (hUb.infinite D hD).1 hj
   obtain ⟨β, hβ⟩ := ht.nonempty j hjw
   obtain ⟨Q, hQ, hQS, hQc⟩ := hFw.covers hi ((ht.trace j hjw).subset hβ)
   rcases coversBy_apply hQc (ht.trace j hjw) hβ with ⟨η, hη, hηW⟩ | ⟨δ, hδ, hstrike⟩
-  · exact hfW η (fin_subset hO hF hη) j (h1 η hη (h3 hj)) hηW
+  · exact hfW η (subset_of_mem_finSubsetsIn hO hF hη) j (h1 η hη (h3 hj)) hηW
   · obtain ⟨hδ, h5⟩ := ZFSet.mem_sep.mp (hQS hδ)
     obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hδ).1
     exact (hstr hδ1 hjw hδG hδc).mp (h5 j hjw hmj fun ξ hξ ↦
-      (hTN (fin_subset hO hL hξ) j).mp (h2 ξ hξ (h4 hj))) hstrike
+      (hTN (subset_of_mem_finSubsetsIn hO hL hξ) j).mp (h2 ξ hξ (h4 hj))) hstrike
 
 end TopologyByExample.IndependentSplitting

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Boolean
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Operator
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Arrays
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Projection to the preceding cut
@@ -52,9 +53,8 @@ theorem def_back (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (ht : T ∈ M.car
   have hx := h.mem
   unfold Definable3 back
   refine Def5.app (C.rho_def K.book) (.var 0) ?_ ?_ ?_ ?_ <;>
-    zfdef [apply_def (V := M.carrier), apply_internal (V := M.carrier),
-      next_def (V := M.carrier), next_mem (V := M.carrier),
-      (orders K h).def_layer ht, (orders K h).layer_mem ht]
+    zfdef [next_def (V := M.carrier), next_mem (V := M.carrier), (orders K h).def_layer ht,
+      (orders K h).layer_mem ht]
 
 /-- The union of the immediate and the transferred events. -/
 def step (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (he : Internal M.carrier e)
@@ -64,12 +64,11 @@ def step (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (he : Internal M.carrier 
     (back_mem K h ht _ ha _ hn)
   defn := by
     have hx := h.mem
-    refine CaptureVertices.definable_op₂ _ (fun _ ha _ hn ↦
+    refine definable3_operation _ (fun _ ha _ hn ↦
       union_mem (start_mem K he ht hd _ (apply_mem h.mem hn)) (back_mem K h ht _ ha _ hn)) ?_
     have hh : Definable3 M.carrier fun z A n ↦ z ∈ start K e T D (apply x n) ∨
         z ∈ back K h T A n := by
-      zfdef [def_start K he ht hd, start_mem K he ht hd, def_back K h ht, back_mem K h ht,
-        apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+      zfdef [def_start K he ht hd, start_mem K he ht hd, def_back K h ht, back_mem K h ht]
     exact hh.of_iff fun _ _ ↦ ZFSet.mem_union.symm
 
 /-- Semantics of one step at a tuple. -/

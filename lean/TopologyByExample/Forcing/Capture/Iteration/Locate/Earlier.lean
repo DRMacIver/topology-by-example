@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Regular values over an extension with no new countable sequences
@@ -25,7 +27,6 @@ namespace TopologyByExample.Forcing.CaptureLocate
 open TransitiveModel
 
 open CaptureEvents CaptureStart CaptureTraces
-open CaptureVertices (def_app app_mem graph countable_range)
 
 variable {M N : CTM.{u}} {G : Set ZFSet.{u}}
   {T A B D E F K p q r x t u i s f : ZFSet.{u}}
@@ -98,7 +99,7 @@ theorem old_join (hd : D ∈ N.carrier) (hc : IsCountableIn N.carrier D)
     intro x hx
     obtain ⟨i, hi, rfl⟩ := (CohenSymmetry.range_iff hff).mp hx
     exact apply_mem_codomain hff hi
-  have hr := countable_range hd hc hf hff
+  have hr := isCountableIn_ran hd hc hf hff
   have hm := h.old _ B₀.mem _ (ran_mem hf) hs hr
   have hF := B₀.join hb hm hs (h.down hm hr)
   refine ⟨_, hF, (same_happens ht (Code.union hd fun _ h ↦ (he _ h).toCode)
@@ -109,7 +110,7 @@ theorem old_join (hd : D ∈ N.carrier) (hc : IsCountableIn N.carrier D)
   rw [happens_union, happens_union]
   constructor
   · rintro ⟨E, hE, ha⟩
-    exact ⟨_, mem_ran.mpr ⟨_, graph hff hE⟩, (hiff _ hE).mp ha⟩
+    exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hE⟩, (hiff _ hE).mp ha⟩
   rintro ⟨F, hF, ha⟩
   obtain ⟨E, hE, rfl⟩ := (CohenSymmetry.range_iff hff).mp hF
   exact ⟨_, hE, (hiff _ hE).mpr ha⟩

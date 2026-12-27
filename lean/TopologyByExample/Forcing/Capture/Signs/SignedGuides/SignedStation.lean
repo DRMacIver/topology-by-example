@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.RuleStamp
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Station
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reading the stations of a signed guide
@@ -129,7 +130,7 @@ theorem Signed.fan_family
     ZFSet.mem_insert_of_mem _ ha
   have h₀ : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
   have he := CaptureTraces.read_restrict h.1 hs h₀
-  have hf := CaptureTraces.restrict_func h.1 hs
+  have hf := isFunc_restrict_of_subset h.1 hs
   have ha := Ultra.of_free hu
   refine ⟨restrict_mem hR (singleton_mem (empty_mem V)), ⟨?_, hf.2⟩, ?_, ?_, ?_, ?_⟩
   · intro z hz

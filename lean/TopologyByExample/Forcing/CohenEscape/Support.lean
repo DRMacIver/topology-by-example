@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Density
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reserving Cohen coordinates and bounding the indices used by one bit
@@ -49,7 +50,8 @@ private theorem coordinate_map (hd : D ∈ M)
       fun A _ h ↦ ?_⟩
     exact congrArg coordinates (apply_eq_of_mem (isFunction_of_isFunc hff) h))
   exact ⟨g, hgm, hgf, fun i hi ↦
-    hg _ _ (graph hgf hi) _ (mem_ran.mpr ⟨i, graph hff hi⟩) (graph hff hi)⟩
+    hg _ _ (pair_apply_mem_of_isFunc hgf hi) _ (mem_ran.mpr ⟨i, pair_apply_mem_of_isFunc hff hi⟩)
+      (pair_apply_mem_of_isFunc hff hi)⟩
 
 private theorem support_small (hd : D ∈ M) (hs : Small M D)
     (hf : F ∈ funsIn M D (antichainsIn M (Add M))) :
@@ -69,7 +71,7 @@ private theorem support_small (hd : D ∈ M) (hs : Small M D)
   intro x hx
   obtain ⟨p, hp, m, b, h⟩ := mem_coordinates.mp hx
   obtain ⟨i, hi, hpi⟩ := (mem_witnesses hff).mp hp
-  refine ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hgf hi⟩, ?_⟩
+  refine ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hi⟩, ?_⟩
   rw [hg i hi]
   exact mem_coordinates.mpr ⟨p, hpi, m, b, h⟩
 
@@ -110,7 +112,7 @@ private theorem preimage_bound (hj : j ∈ M) (hi : IsInjection (aleph1In M) (al
         (Delta0Pred.pair_mem_const trans nonempty hj 1 0).toDefinable) h₁
   have hsub : A ⊆ aleph1In M := ZFSet.sep_subset
   have hj' : HasInjectionIn M A Y := by
-    refine ⟨restrict j A, restrict_mem hj ha, ⟨?_, (restrict_func hi.1 hsub).2⟩, ?_⟩
+    refine ⟨restrict j A, restrict_mem hj ha, ⟨?_, (isFunc_restrict_of_subset hi.1 hsub).2⟩, ?_⟩
     · intro z hz
       obtain ⟨h, a, ha', y, rfl⟩ := mem_restrict.mp hz
       obtain ⟨x, hx, hax⟩ := (ZFSet.mem_sep.mp ha').2
@@ -144,8 +146,9 @@ theorem exists_support_bound (hj : j ∈ M) (hi : IsInjection (aleph1In M) (alep
     refine ⟨β, hβ, fun Y _ hiY ↦ ?_⟩
     rwa [← apply_eq_of_mem (isFunction_of_isFunc hgf) hiY])
   refine ⟨b, hbm, hbf, fun i hi' a ha p hp m v h ↦
-    hb _ _ (graph hbf hi') _ (mem_ran.mpr ⟨_, graph hgf hi'⟩) (graph hgf hi')
-      _ ?_ a ha (graph hi.1 ha)⟩
+    hb _ _ (pair_apply_mem_of_isFunc hbf hi') _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hi'⟩)
+      (pair_apply_mem_of_isFunc hgf hi')
+      _ ?_ a ha (pair_apply_mem_of_isFunc hi.1 ha)⟩
   rw [hg i hi']
   exact mem_coordinates.mpr ⟨p, hp, m, v, h⟩
 

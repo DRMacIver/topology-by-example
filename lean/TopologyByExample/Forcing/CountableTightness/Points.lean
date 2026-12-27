@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Poset
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Definability.Choice
@@ -76,10 +78,10 @@ private theorem exists_countable_image {C Y : ZFSet.{u}} (hC : C ∈ V) (hY : Y 
     fun y hy ↦ ?_⟩ hc
   · obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-  · exact ⟨F x, pair_mem_sep.mpr ⟨hx, hm.mpr ⟨x, hx, rfl⟩, rfl⟩,
-      fun y hy ↦ (pair_mem_sep.mp hy).2.2⟩
+  · exact ⟨F x, pair_mem_pairSep.mpr ⟨hx, hm.mpr ⟨x, hx, rfl⟩, rfl⟩,
+      fun y hy ↦ (pair_mem_pairSep.mp hy).2.2⟩
   · obtain ⟨x, hx, h⟩ := hm.mp hy
-    exact ⟨x, hx, pair_mem_sep.mpr ⟨hx, hy, h.symm⟩⟩
+    exact ⟨x, hx, pair_mem_pairSep.mpr ⟨hx, hy, h.symm⟩⟩
 
 namespace Spaces
 
@@ -155,7 +157,7 @@ private theorem apart_union {u : ZFSet.{u}} (hs : Apart V X U A s)
   by_cases hx : ∃ y ∈ aleph1In V, ZFSet.pair i y ∈ t
   · obtain ⟨y, hy, hiy⟩ := hx
     obtain ⟨z', hz', h'⟩ := S.avoid i hi y hy
-    obtain ⟨m, hm, hzm, hzm'⟩ := exists_max hz hz'
+    obtain ⟨m, hm, hzm, hzm'⟩ := exists_aleph1In_upper hz hz'
     refine ⟨m, hm, fun x hx hA ↦ ?_⟩
     obtain ⟨γ, hγ, hγx, h1⟩ := h x hx (S.closed_le hi hm hzm hz hx hA)
     obtain ⟨β, hβ, hβx, h2⟩ := S.separate i hi x hx y hy fun he ↦
@@ -208,8 +210,8 @@ theorem exists_add (hS : Safe V X U A) (hp : p ∈ conds V X U A) {u : ZFSet.{u}
       refine ⟨z, hz, fun _ _ _ _ h' ↦ ?_⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
       exact h
-  obtain ⟨m, hm, hm₁, hm₂⟩ := exists_max ha₁ ha₂
-  obtain ⟨a, ha, hma, ha₃'⟩ := exists_max hm ha₃
+  obtain ⟨m, hm, hm₁, hm₂⟩ := exists_aleph1In_upper ha₁ ha₂
+  obtain ⟨a, ha, hma, ha₃'⟩ := exists_aleph1In_upper hm ha₃
   refine ⟨a, ha, fun t htB hct ↦ ?_⟩
   have htV := trans hB htB
   obtain ⟨htX, htf⟩ := (mem_boxes hX).mp htB

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.FanGuessing.GuessTable
 import TopologyByExample.Forcing.IndependentSplitting.Cohen
 import TopologyByExample.Forcing.OCAZFC.Books
@@ -55,7 +57,7 @@ theorem exists_isCoding (V : Set ZFSet.{u}) [TransitiveModel V] :
     hasInjectionIn_aleph1_of_not_isCountableIn (powersetIn_mem hw)
       not_isCountableIn_powersetIn_omega
   obtain ⟨e, he, hei, -⟩ := exists_coherent_injections V
-  have hfp {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V) := (OCAZFC.pair_mem_iff_apply hff hδ).mpr rfl
+  have hfp {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V) := (pair_mem_iff_eq_apply hff hδ).mpr rfl
   let D := ZFSet.pairSep (fun δ n ↦ ∃ y ∈ powersetIn V ZFSet.omega, ZFSet.pair δ y ∈ f ∧ n ∈ y)
     (aleph1In V) ZFSet.omega
   have hP := powersetIn_mem hw
@@ -69,7 +71,7 @@ theorem exists_isCoding (V : Set ZFSet.{u}) [TransitiveModel V] :
       ⟨δ, hδ, n, hn, rfl, _, apply_mem_codomain hff hδ, hfp hδ, h⟩⟩
     rintro ⟨δ', -, n', -, he, y, -, hy, hny⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact (OCAZFC.pair_mem_iff_apply hff hδ).mp hy ▸ hny
+    exact (pair_mem_iff_eq_apply hff hδ).mp hy ▸ hny
   let E := ZFSet.sep (fun z ↦ ∃ δ ∈ aleph1In V, ∃ a ∈ δ, ∃ n ∈ ZFSet.omega,
     z = ZFSet.pair (ZFSet.pair δ a) n ∧ de ℕ n = e δ a)
       (ZFSet.prod (ZFSet.prod (aleph1In V) (aleph1In V)) ZFSet.omega)
@@ -149,10 +151,6 @@ theorem code_mem {V : Set ZFSet.{u}} [TransitiveModel V] (hD : D ∈ V) (hE : E 
     (hx : x ∈ V) : code D E δ x ∈ V :=
   sep_mem_of_definable (by zfdef [definable_inCode hD hE]) (prod_mem omega_mem omega_mem)
 
-theorem one_mem_omega : ({∅} : ZFSet.{u}) ∈ ZFSet.omega := by
-  have h := ZFSet.omega_succ ZFSet.omega_zero.{u}
-  rwa [show insert (∅ : ZFSet.{u}) ∅ = {∅} by ext; simp] at h
-
 theorem mem_code (hp : p ∈ ZFSet.prod ZFSet.omega ZFSet.omega) :
     p ∈ code D E δ x ↔ InCode D E δ x p := ZFSet.mem_sep.trans (and_iff_right hp)
 
@@ -162,11 +160,12 @@ theorem zero_mem_code (hn : n ∈ ZFSet.omega) :
 
 theorem one_mem_code (hn : n ∈ ZFSet.omega) :
     ZFSet.pair {∅} n ∈ code D E δ x ↔ ∃ a ∈ x, ZFSet.pair (ZFSet.pair δ a) n ∈ E :=
-  (mem_code (ZFSet.pair_mem_prod.mpr ⟨one_mem_omega, hn⟩)).trans (inCode_one hn)
+  (mem_code (ZFSet.pair_mem_prod.mpr ⟨singleton_empty_mem_omega, hn⟩)).trans (inCode_one hn)
 
 theorem IsCoding.mem_code_iff (h : IsCoding w D E) (hn : ZFSet.pair (ZFSet.pair δ a) n ∈ E) :
     ZFSet.pair {∅} n ∈ code D E δ x ↔ a ∈ x :=
-  (mem_code (ZFSet.pair_mem_prod.mpr ⟨one_mem_omega, (h.nat _ _ _ hn).2⟩)).trans (h.mem_iff hn)
+  (mem_code (ZFSet.pair_mem_prod.mpr ⟨singleton_empty_mem_omega, (h.nat _ _ _ hn).2⟩)).trans
+    (h.mem_iff hn)
 
 /-- **The code determines the set.** If the codes of two sets have the same first row, then they
 are subsets of the same `δ`. -/
@@ -204,7 +203,7 @@ theorem IsCoding.mem_of_code {V : Set ZFSet.{u}} [TransitiveModel V] (h : IsCodi
 /-- A set of natural numbers is finite if it is bounded. -/
 theorem finite_of_bounded {P : ZFSet.{u} → Prop} {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega)
     (h : ∀ n ∈ ZFSet.omega, m ⊆ n → ¬ P n) : {n | n ∈ ZFSet.omega ∧ P n}.Finite :=
-  (Capturing.finite_of_mem_omega hm).subset fun n ⟨hn, hp⟩ ↦ by
+  (finite_of_mem_omega hm).subset fun n ⟨hn, hp⟩ ↦ by
     rcases (isOrdinal_omega.mem hn).mem_trichotomous (isOrdinal_omega.mem hm) with h' | rfl | h'
     · exact h'
     · exact (h n hn (fun _ h ↦ h) hp).elim

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
+public import TopologyByExample.Forcing.Definability.Operations
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.OpenColouring.Statement

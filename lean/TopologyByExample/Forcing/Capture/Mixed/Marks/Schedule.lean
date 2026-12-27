@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Sequence
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Schedules of dense duties
@@ -56,7 +58,7 @@ theorem Schedule.run (h : Schedule V N X D) (hn : N ∈ V) (hx : X ∈ V)
     intro d hd
     rcases ZFSet.mem_insert_iff.mp hd with rfl | hd
     · exact fun p hp B hb hc ↦ ⟨_, hp, hc.refl, _, hb, fun _ h ↦ h, hc,
-        pair_mem_sep.mpr ⟨hp, hb, hc⟩⟩
+        pair_mem_pairSep.mpr ⟨hp, hb, hc⟩⟩
     exact h.dense _ hd
   obtain ⟨Q, hQ⟩ := CaptureMarks.run hn hx (insert_mem hs h.mem)
     (isCountableIn_insert hs h.mem h.count) (ZFSet.mem_insert _ _) hp hb hc hd
@@ -85,9 +87,9 @@ theorem schedule (hn : N ∈ V) (hx : X ∈ V) (hi : I ∈ V) (hc : IsCountableI
       have hr' : Definable2 V (R i) := by zfdef [hr]
       exact ⟨_, (mem_powersetIn (prod_mem hn hf)).mpr
         ⟨pairSep_mem hr' hn hf, Filling.pairSep_subset⟩,
-        fun p hp B hb ↦ ⟨fun h ↦ (pair_mem_sep.mp h).2.2, fun h ↦
-          pair_mem_sep.mpr ⟨hp, hb, h⟩⟩⟩
-  refine ⟨_, ⟨ran_mem hfv, CaptureVertices.countable_range hi hc hfv hff, ?_⟩, ?_⟩
+        fun p hp B hb ↦ ⟨fun h ↦ (pair_mem_pairSep.mp h).2.2, fun h ↦
+          pair_mem_pairSep.mpr ⟨hp, hb, h⟩⟩⟩
+  refine ⟨_, ⟨ran_mem hfv, isCountableIn_ran hi hc hfv hff, ?_⟩, ?_⟩
   · intro d hd
     obtain ⟨i, h⟩ := mem_ran.mp hd
     have hi' := (ZFSet.pair_mem_prod.mp (hff.1 h)).1
@@ -97,7 +99,7 @@ theorem schedule (hn : N ∈ V) (hx : X ∈ V) (hi : I ∈ V) (hc : IsCountableI
     exact ⟨_, hq, hqp, _, hC, hs, hq', (hf' i hi' q hq C hC).mpr h⟩
   intro p B Q hQ i hi' a ha
   obtain ⟨q, hq, hqa, C, hC, hd, hh⟩ :=
-    hQ.visits _ (mem_ran.mpr ⟨_, CaptureVertices.graph hff hi'⟩) a ha
+    hQ.visits _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hi'⟩) a ha
   exact ⟨_, hq, hqa, _, hC, (hf' i hi' q (hQ.sub hq) C hC).mp hd, hh⟩
 
 end TopologyByExample.Forcing.CaptureMarks

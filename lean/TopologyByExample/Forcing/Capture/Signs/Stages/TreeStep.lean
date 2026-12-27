@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeLabels
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A tree step of the iteration
@@ -331,7 +332,7 @@ theorem compare_labels {F k l q w J R : ZFSet.{u}} {M : Program.Device.{u}}
       have hx' := trans hs.domain hx
       exact sep_mem_of_definable (by
         unfold P atLetter down
-        zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]) omega_mem
+        zfdef) omega_mem
     have hh (n : ℕ) : P (zfNat n) ↔ zfNat n ∈ ZFSet.sep P ZFSet.omega := by
       rw [ZFSet.mem_sep, and_iff_right (zfNat_mem_omega n)]
     rw [hlab, key]
@@ -392,7 +393,7 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z H.poset
   let st := s.station f' ha L fam hα hκ
   have hst : st.Within θ N δ (stagePool c.S c.spec.w e (insert i i)) (apply c.signs δ) := by
     have hold : stagePool c.S c.spec.w e (insert i i) ⊆ stagePool c.S c.spec.w e i :=
-      FreshPool.anti (Plan.sub_succ i)
+      FreshPool.anti (subset_insert_self i)
     refine ⟨hm, a.space, a.algebra, a.primitives, ?_, fun g hg hg' ↦ ?_, fun g hg hg' ↦ ?_,
       fun Y hY hYB hω hYT ↦ ?_⟩
     · exact hm.lookup (restrict_model hm hRk hm.first) hαN
@@ -481,7 +482,7 @@ theorem stepColumn (h : Prefix M V c.X c.S) (he : e ∈ M.carrier) (hi' : i ∈ 
     rw [hB] at hb
     rw [hB, hT] at hv hx
     exact a.passing v hv ⟨hb.toArray, hb.inj, fun t ht n ↦
-      FreshPool.anti (Plan.sub_succ i) (hb.pool ht n)⟩ x hx t ht
+      FreshPool.anti (subset_insert_self i) (hb.pool ht n)⟩ x hx t ht
 
 end
 

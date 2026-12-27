@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Parts
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A countable family of configuration tests
@@ -93,12 +95,12 @@ theorem seeds_count : IsCountableIn V (seeds V X S) := by
     obtain ⟨g, hg, hgf, he⟩ := exists_selector_of_definable hb hp hd' fun A ha ↦
       ⟨_, h.basic_mem hm hf ⟨_, ha, rfl⟩, rfl⟩
     refine ⟨_, (mem_cntSubsetsIn hp).mpr ⟨ran_mem hg, ?_,
-      countable_range hb (blocks_count hx hm) hg hgf⟩, ?_⟩
+      isCountableIn_ran hb (blocks_count hx hm) hg hgf⟩, ?_⟩
     · intro Y hy
       obtain ⟨_, ht⟩ := mem_ran.mp hy
       exact (ZFSet.pair_mem_prod.mp (hgf.1 ht)).2
     rintro _ - ⟨A, ha, rfl⟩
-    exact he _ ha ▸ mem_ran.mpr ⟨_, graph hgf ha⟩
+    exact he _ ha ▸ mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf ha⟩
   refine isCountableIn_of_subset h.seeds_mem (sUnion_mem hk) ?_
     (isCountableIn_sUnion_of_isCountableIn hk hkc fun _ he ↦
       ((mem_cntSubsetsIn hp).mp (hks he)).2.2)

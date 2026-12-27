@@ -61,7 +61,7 @@ theorem def_cone (ho : Ω ∈ V) (hp : π ∈ V) :
   have hd : Definable3 V fun R α k ↦ R ⊆ nodes Ω ∧
       ∀ β ∈ Ω, ∀ l ∈ ZFSet.omega, ZFSet.pair β l ∈ R ↔ α ⊆ β ∧ down π β α l = k := by
     unfold down
-    zfdef [def_app, app_mem]
+    zfdef
   exact hd.of_iff fun _ _ ↦ cone_eq.symm
 
 variable {G : Set ZFSet.{u}} (L : Levels V Ω π)

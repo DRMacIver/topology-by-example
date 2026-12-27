@@ -100,12 +100,12 @@ structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (K X D p B Q : ZFSet.{u}) 
 theorem run (hk : K ∈ V) (hx : X ∈ V) (hd : D ∈ V) (hc : IsCountableIn V D) (hi : i ∈ D)
     (hp : p ∈ K) (hb : B ∈ finSubsetsIn V X) (h : Clear p B)
     (ht : ∀ d ∈ D, Dense V K X d) : ∃ Q, Run V K X D p B Q := by
-  have h0 : ZFSet.pair p B ∈ stages V K X := pair_mem_sep.mpr ⟨hp, hb, h⟩
+  have h0 : ZFSet.pair p B ∈ stages V K X := pair_mem_pairSep.mpr ⟨hp, hb, h⟩
   obtain ⟨f, hf, -, r, v, hran, hs, he, ht', hv⟩ :=
     TreePoset.exists_run (stages_mem hk hx) h0 hd hc hi advance_def fun d hd' x h ↦ by
       obtain ⟨a, ha, b, hb, rfl, hf⟩ := ZFSet.mem_pairSep.mp h
       obtain ⟨q, hq, hqa, C, hC, hbC, hh, hqC⟩ := ht d hd' a ha b hb hf
-      exact ⟨_, pair_mem_sep.mpr ⟨hq, hC, hh⟩, _, _, rfl, _, _, rfl, hqa, hbC, hqC⟩
+      exact ⟨_, pair_mem_pairSep.mpr ⟨hq, hC, hh⟩, _, _, rfl, _, _, rfl, hqa, hbC, hqC⟩
   choose a ha b hb hr hh using fun n ↦ ZFSet.mem_pairSep.mp (hs n)
   have step (n : ℕ) :
       Further (a (n + 1)) (a n) ∧ b n ⊆ b (n + 1) ∧ ZFSet.pair (a (n + 1)) (b (n + 1)) ∈ v n := by

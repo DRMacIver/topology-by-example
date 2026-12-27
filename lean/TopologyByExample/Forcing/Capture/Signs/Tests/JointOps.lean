@@ -64,11 +64,11 @@ theorem joint_ops (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r) :
   have hC : Definable2 V fun f g ↦ ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S,
       row g (ZFSet.pair x y) z ↔ atLetter f x z = y := by
     unfold row atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   have hE : Definable3 V fun f g h ↦ ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S,
       row h (ZFSet.pair x y) z ↔ atLetter f x z = atLetter g y z := by
     unfold row atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   filter_upwards [ops F hs hr, joint_pull F hs hr (.left .var), joint_pull F hs hr (.right .var),
     hr.choose hr.growth hC, choose_two hr hE] with δ h₀ h₁ h₂ h₃ h₄
   exact ⟨h₀, h₁, h₂, fun _ hf ha ↦ h₃ _ hf (constant_rows F.alg ha),

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Shift
 public import TopologyByExample.Forcing.HechlerSplitting.TestSets
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.QSetIteration.Truth
@@ -76,7 +77,7 @@ private theorem comp_iff (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
   constructor
   · rintro ⟨r, hr, ⟨hrK, hrE⟩, η, hη, hle, hall⟩
     have hq := insert_mem_domain B hβ (hK.subset hK.one_mem) hη
-    obtain ⟨G, hG, hqG, hres⟩ := exists_extend hi hil (sub_succ β) hK hq
+    obtain ⟨G, hG, hqG, hres⟩ := exists_extend hi hil (subset_insert_self β) hK hq
       (by rw [restrict_insert B hβ (hK.subset hK.one_mem) hη hq]; exact hK.one_mem)
     have hg := coord_isGenericSet hβ (h.good β hβ) hG
     rw [hres] at hg
@@ -97,7 +98,8 @@ private theorem comp_iff (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
         rwa [((mem_fsDomain (B.index_mem hi)).mp (hG.subset hr)).2.2.1.2 _ _ _ hζ' hζ]
       · exact ⟨ξ, hξG, (rel_isPre hβ (h.good β hβ) hK).refl ξ hξ,
           fun ζ hζ ↦ (hd (mem_dom.mpr ⟨ζ, hζ⟩)).elim⟩
-    exact ⟨r, hG.subset hr, ⟨hres ▸ restrict_mem_res hi hil (sub_succ β) hG hr, hrE⟩, η, hg.sub hη,
+    exact ⟨r, hG.subset hr, ⟨hres ▸ restrict_mem_res hi hil (subset_insert_self β) hG hr, hrE⟩, η,
+      hg.sub hη,
       h1, fun ζ _ hζ ↦ h2 ζ hζ⟩
 
 /-- Shifts at `b j` do not change whether `j` is excluded by a condition with a given first
@@ -124,7 +126,8 @@ private theorem openAt_shift (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
   obtain ⟨G, hG, hres, hξG, hr⟩ := (comp_iff h hβ hK hξ).mp (ho ξ hξ hst')
   obtain ⟨G', hG', hres', ht⟩ := exists_twin_succ h hβ hG hK' (hres ▸ hee)
   refine (comp_iff h hβ hK' hξ').mpr ⟨G', hG', hres', ?_,
-    hinv j hj γ hjγ (sub_succ β hγ) G G' hG hG' (.glue hi hil (sub_succ β) hγ hG hG'
+    hinv j hj γ hjγ (subset_insert_self β hγ) G G' hG hG'
+    (.glue hi hil (subset_insert_self β) hγ hG hG'
       (by rwa [hres, hres']) ht) hr⟩
   refine (ht.same β (ZFSet.mem_insert _ _) (fun _ h ↦ h) ξ hξ ξ' hξ' ?_).mp hξG
   rw [hres, hres']
@@ -161,7 +164,8 @@ private theorem exists_openAt_name (h : B.IsCoded C) (hβ : β ∈ aleph2In M.ca
       obtain ⟨rfl, rfl, rfl⟩ := he
       exact hz
     · intro hz
-      have ht : t ∈ P := hP ▸ domain_mono hi hil (sub_succ β) ((hF β hβi ξ hξ n hn t).mp hz).1
+      have ht : t ∈ P := hP ▸ domain_mono hi hil (subset_insert_self β)
+        ((hF β hβi ξ hξ n hn t).mp hz).1
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.pair_mem_prod.mpr ⟨hn, ht⟩⟩,
         ξ, hξ, n, hn, t, ht, rfl, hz⟩
   let E₁ := ZFSet.sep (fun z ↦ ∃ j ∈ ZFSet.omega.{u}, ∃ r ∈ P, ∃ u ∈ fsDomain M.carrier β,
@@ -179,7 +183,7 @@ private theorem exists_openAt_name (h : B.IsCoded C) (hβ : β ∈ aleph2In M.ca
       obtain ⟨rfl, rfl, rfl⟩ := he
       exact hz
     · rintro ⟨rfl, hz⟩
-      have hu := restrict_mem_domain hi hil (sub_succ β) (hP ▸ hr)
+      have hu := restrict_mem_domain hi hil (subset_insert_self β) (hP ▸ hr)
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hj, ZFSet.pair_mem_prod.mpr ⟨hr, hu⟩⟩,
         j, hj, r, hr, _, hu, rfl, rfl, hz⟩
   let T₁ := ZFSet.sep (fun z ↦ ∃ r ∈ P, ∃ ζ ∈ aleph1In M.carrier, z = ZFSet.pair r ζ ∧
@@ -299,7 +303,7 @@ theorem Coloured.succ (h : B.IsCoded C) (hn : IsFirst M C n) (hb : b ∈ M.carri
     B.Coloured C n b c (insert β β) := by
   intro hi E hE hinv G hG hinf m₀ hm₀
   have hil := B.index_lt hβ
-  have hs := sub_succ β
+  have hs := subset_insert_self β
   have hK := res_generic hi hil hs hG
   obtain ⟨K, hKe⟩ : ∃ K, K = B.res G β := ⟨_, rfl⟩
   rw [← hKe] at hK

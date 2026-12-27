@@ -28,7 +28,7 @@ open TransitiveModel
 open Iterand (powN pairN checkN mem_powN powN_mem mem_pairN pairN_mem checkN_mem defTerm_powN
   defTerm_pairN isName_powN isName_pairN isName_checkN exists_powN Covers covers_checkN
   OrderFormula)
-open TreePoset (Uniform pair_mem_sep)
+open TreePoset (Uniform)
 
 /-! ### Names for the conditions -/
 

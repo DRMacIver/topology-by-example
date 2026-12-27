@@ -72,7 +72,7 @@ theorem tests_le (hb : B ∈ V) (hc : SigmaClosed V S B) (hg : seeds V X S ⊆ B
   have hs := h.mem_S
   have hd : Definable3 V (Reaches V X S A) := by
     unfold Reaches
-    zfdef [h.def_ready, def_tuples, tuples_mem, def_app, app_mem]
+    zfdef [h.def_ready, def_tuples, tuples_mem]
   have hd' : Definable2 V fun m z ↦ ∃ f ∈ charts V X S m, Reaches V X S A m f z := by
     zfdef [def_charts hx hs, charts_mem hx hs, hd]
   rw [h.reached hs']

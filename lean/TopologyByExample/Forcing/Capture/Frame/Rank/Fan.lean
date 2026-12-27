@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Generated
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FanOrder.Join
 public import TopologyByExample.Forcing.FanOrder.Prune
 
@@ -36,7 +37,7 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 open CaptureFan
 open Capture.Trace (Large)
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 variable {G : System V} {T H s q p k : ZFSet.{u}}
   {E : ZFSet.{u} → ZFSet.{u} → Prop}

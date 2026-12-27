@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Localize.Words.Join
 public import TopologyByExample.Forcing.Capture.Localize.Words.Limit
 public import TopologyByExample.Forcing.Capture.Localize.Words.Link
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Exact discrepancy bounds from any initial cut
@@ -54,7 +55,7 @@ theorem segments_from (B : LocalizationHypotheses J b X) (hx : X ∈ M.carrier)
       have him : i ⊆ m := (ZFSet.mem_insert_iff.mp h).elim
         (fun e ↦ e ▸ (fun _ h ↦ h : m ⊆ m)) (K.prev.ord.isTransitive i)
       have h' := ih _ hm K.prev (J.ord.isTransitive _ (hk hm))
-      exact compose BK I K.prev hb him (sub_succ _) hx (h' _ I hb him)
+      exact compose BK I K.prev hb him (subset_insert_self _) hx (h' _ I hb him)
         (step _ K (fun _ ha ↦ him (hb ha)) hk h')
     have hl : ∀ m ∈ k, insert m m ∈ k := by
       intro m hm

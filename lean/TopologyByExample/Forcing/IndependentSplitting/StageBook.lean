@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.IndependentSplitting.StageFormula
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -66,16 +67,16 @@ theorem of_succ_lim (h : IsStage S N g (insert a a) R) (hl : IsLim a) :
     IsLimitCopy M N S.e S.d S.c g a R := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, -, h⟩ | ⟨b, -, c, -, h1, h2, -⟩
   · exact (not_isLim_succ h).elim
-  · exact TopologyByExample.Forcing.Book.succ_inj h1 ▸ h
-  · exact (not_isLim_succ (h2 ▸ TopologyByExample.Forcing.Book.succ_inj h1 ▸ hl)).elim
+  · exact eq_of_insert_self_eq h1 ▸ h
+  · exact (not_isLim_succ (h2 ▸ eq_of_insert_self_eq h1 ▸ hl)).elim
 
 theorem of_succ_succ (h : IsStage S N g (insert (insert a a) (insert a a)) R) :
     ∃ F₀ ∈ N, ZFSet.pair a F₀ ∈ S.raw ∧ ∃ k ∈ N, Avoid.IsCopy
       (Avoid.small N S.fam (fsEvalRel M.carrier F₀ g)) R (aleph1In M.carrier) k := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, h2, -⟩ | ⟨b, -, c, -, h1, h2, h⟩
   · exact (not_isLim_succ h).elim
-  · exact (not_isLim_succ (TopologyByExample.Forcing.Book.succ_inj h1 ▸ h2)).elim
-  · obtain rfl := TopologyByExample.Forcing.Book.succ_inj ((TopologyByExample.Forcing.Book.succ_inj
+  · exact (not_isLim_succ (eq_of_insert_self_eq h1 ▸ h2)).elim
+  · obtain rfl := eq_of_insert_self_eq ((eq_of_insert_self_eq
     h1).trans h2)
     exact h
 

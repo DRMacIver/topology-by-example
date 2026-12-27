@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SymmetricSystems.Models
 
 /-!
@@ -35,7 +37,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {E : Sys V} {M N A T x y z : ZF
 
 theorem pair_mem_Φ {n : ℕ} {v : ZFSet.{u}} (hx : x ∈ hered V) (hy : y ∈ hered V) :
     ZFSet.pair (ZFSet.pair (ZFSet.pair (zfNat n) x) y) v ∈ E.Φ ↔ op E.Φ n x y = v :=
-  pair_mem_iff E.Φ_func (ZFSet.pair_mem_prod.mpr
+  pair_mem_iff_apply_eq E.Φ_func (ZFSet.pair_mem_prod.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hx⟩, hy⟩)
 
 theorem definable_isModel : Definable1 V (IsModel E) := by
@@ -74,27 +76,29 @@ private theorem isoRel_iff (hM : IsModel E M) (hN : IsModel E N) {h : ZFSet.{u}}
     IsoRel E M N h ↔ ZFSet.IsFunc M N h ∧ Iso E M N (apply h) := by
   refine and_congr_right fun hf ↦ ⟨fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ?_, fun hi ↦ ?_⟩
   · have hm (x) (hx : x ∈ M) : apply h x ∈ N := apply_mem_codomain hf hx
-    have hp {x} (hx : x ∈ M) : ZFSet.pair x (apply h x) ∈ h := (pair_mem_iff hf hx).mpr rfl
+    have hp {x} (hx : x ∈ M) : ZFSet.pair x (apply h x) ∈ h := (pair_mem_iff_apply_eq hf hx).mpr rfl
     refine ⟨hm, fun y hy ↦ ?_, fun x hx y hy ↦ (h₂ x hx y hy _ (hm x hx) _ (hm y hy) (hp hx)
-      (hp hy)).1, fun n x hx y hy ↦ ?_, fun ξ h1 hξ ↦ (pair_mem_iff hf hξ).mp (h₃ ξ h1 hξ), h₄⟩
+      (hp hy)).1, fun n x hx y hy ↦ ?_, fun ξ h1 hξ ↦ (pair_mem_iff_apply_eq hf hξ).mp (h₃ ξ h1 hξ),
+      h₄⟩
     · obtain ⟨x, hx, he⟩ := h₁ y hy
-      exact ⟨x, hx, (pair_mem_iff hf hx).mp he⟩
+      exact ⟨x, hx, (pair_mem_iff_apply_eq hf hx).mp he⟩
     · have hc := hM.closed n x hx y hy
-      exact (pair_mem_iff hf hc).mp ((h₂ x hx y hy _ (hm x hx) _ (hm y hy) (hp hx) (hp hy)).2 _
+      exact (pair_mem_iff_apply_eq hf hc).mp
+        ((h₂ x hx y hy _ (hm x hx) _ (hm y hy) (hp hx) (hp hy)).2 _
         (zfNat_mem_omega n) _ hc _ (hN.closed n _ (hm x hx) _ (hm y hy))
         ((pair_mem_Φ (hM.sub hx) (hM.sub hy)).mpr rfl)
         ((pair_mem_Φ (hN.sub (hm x hx)) (hN.sub (hm y hy))).mpr rfl))
   · refine ⟨fun y hy ↦ ?_, fun x hx y hy x' hx' y' hy' h₁ h₂ ↦ ?_,
-      fun ξ h1 hξ ↦ (pair_mem_iff hf hξ).mpr (hi.fix ξ h1 hξ), hi.back⟩
+      fun ξ h1 hξ ↦ (pair_mem_iff_apply_eq hf hξ).mpr (hi.fix ξ h1 hξ), hi.back⟩
     · obtain ⟨x, hx, he⟩ := hi.surj y hy
-      exact ⟨x, hx, (pair_mem_iff hf hx).mpr he⟩
-    · obtain rfl := (pair_mem_iff hf hx).mp h₁
-      obtain rfl := (pair_mem_iff hf hy).mp h₂
+      exact ⟨x, hx, (pair_mem_iff_apply_eq hf hx).mpr he⟩
+    · obtain rfl := (pair_mem_iff_apply_eq hf hx).mp h₁
+      obtain rfl := (pair_mem_iff_apply_eq hf hy).mp h₂
       refine ⟨hi.mem_iff x hx y hy, fun n hn v hv w hw h₁ h₂ ↦ ?_⟩
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain rfl := (pair_mem_Φ (hM.sub hx) (hM.sub hy)).mp h₁
       obtain rfl := (pair_mem_Φ (hN.sub hx') (hN.sub hy')).mp h₂
-      exact (pair_mem_iff hf hv).mpr (hi.op_eq n x hx y hy)
+      exact (pair_mem_iff_apply_eq hf hv).mpr (hi.op_eq n x hx y hy)
 
 /-! ### Codes of elements -/
 
@@ -240,7 +244,7 @@ private theorem exists_map' : ∃ r ∈ V, ∀ a b x y : Elt E,
     obtain ⟨hf, hi⟩ := (isoRel_iff a.isModel b.isModel).mp hi
     have hs : Elt.Same a b := ⟨⟨h, hh, hf, hi⟩, ha.trans hb.symm⟩
     have hm : Elt.Mem x a := ⟨hX, hx ▸ hk⟩
-    exact ⟨hs, hm, Elt.ext ((Elt.map_fst hs hm hi).trans ((pair_mem_iff hf hX).mp hp))
+    exact ⟨hs, hm, Elt.ext ((Elt.map_fst hs hm hi).trans ((pair_mem_iff_apply_eq hf hX).mp hp))
       ((Elt.map_snd hs hm).trans (hx.trans hy.symm))⟩
   · rintro ⟨hs, hm, rfl⟩
     obtain ⟨⟨h, hh, hf, hi⟩, he⟩ := id hs
@@ -249,7 +253,7 @@ private theorem exists_map' : ∃ r ∈ V, ∀ a b x y : Elt E,
     refine ⟨_, a.isModel.mem, _, b.isModel.mem, _, x.isModel.mem, _,
       (E.system.map a b x).isModel.mem, _, trans aleph1In_mem a.point_mem, _,
       trans aleph1In_mem x.point_mem, ?_, hm.1, hm.2, h, hh,
-      (isoRel_iff a.isModel b.isModel).mpr ⟨hf, hi⟩, (pair_mem_iff hf hm.1).mpr h₁.symm⟩
+      (isoRel_iff a.isModel b.isModel).mpr ⟨hf, hi⟩, (pair_mem_iff_apply_eq hf hm.1).mpr h₁.symm⟩
     simp only [Elt.code, he]
     rw [show (E.system.map a b x).point = x.point from h₂]
 

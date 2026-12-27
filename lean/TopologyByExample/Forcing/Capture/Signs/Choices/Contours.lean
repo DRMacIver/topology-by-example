@@ -9,6 +9,7 @@ public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Signs.Choices.PointwiseLists
 public import TopologyByExample.Forcing.Capture.Signs.Names.Pool
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.Capture.Frame.Base.Finite
 import TopologyByExample.Forcing.PPoint.Recursion
@@ -69,7 +70,7 @@ theorem contours (h : Slim V ZFSet.omega Nat.succ L) : ∃ D, Contours V L D := 
   let R i T Q := i ∈ Q ∧ ∀ j ∈ i, apply T j ⊆ Q ∧
     ∀ k ∈ apply T j, ∀ x ∈ ZFSet.omega, row L k x → x ∈ Q
   have hl := h.mem
-  have hr : Definable3 V R := by unfold R row; zfdef [def_app, app_mem]
+  have hr : Definable3 V R := by unfold R row; zfdef
   have h0 : (∅ : ZFSet.{u}) ∈ pool ZFSet.omega := mem_pool.mpr
     ⟨Set.finite_empty.subset fun _ he ↦ (ZFSet.notMem_empty _ he).elim,
       fun _ he ↦ (ZFSet.notMem_empty _ he).elim⟩
@@ -82,7 +83,7 @@ theorem contours (h : Slim V ZFSet.omega Nat.succ L) : ∃ D, Contours V L D := 
         (by rw [dom_eq_of_isFunc hf]; exact isOrdinal_omega.isTransitive _ hi hj) hj]
     refine (eQ _).mp (hh i hi ?_)
     let U := ⋃ j ∈ {j | j ∈ i}, {k | k ∈ apply D j}
-    have hu : U.Finite := (nat_finite hi).biUnion fun _ hj ↦
+    have hu : U.Finite := (finite_of_mem_omega hi).biUnion fun _ hj ↦
       (mem_pool.mp (apply_mem_codomain hf (isOrdinal_omega.isTransitive _ hi hj))).1
     have hb : U ⊆ {k | k ∈ ZFSet.omega} := by
       intro k hk

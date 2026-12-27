@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.ConeBasis
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideProjection
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Germs at an assigned successor
@@ -37,18 +38,19 @@ variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {G : Set ZFSet.{u
 
 /-- Assemble the last generic and evaluate the assignment. -/
 def assignedPoint (x : Q.Generics) : I.augmented.Generics :=
-  ⟨B.assigned hg hQ s x, (hs.tail I.prev.mem I.mem (sub_succ _)).joint hc
-    (I.from_quotient I.prev (sub_succ _) hg
+  ⟨B.assigned hg hQ s x, (hs.tail I.prev.mem I.mem (subset_insert_self _)).joint hc
+    (I.from_quotient I.prev (subset_insert_self _) hg
       ((B.lastMap hg hQ).dense.inverse_generic x.property))⟩
 
 /-- Any property holding on the Boolean germ holds eventually at the guide. -/
 theorem tendsto_assigned (ha : Answers I.prev I) (hk : k ∈ C.indices)
     (hsk : ZFSet.pair j k ∈ s) (D : Q.ConeBasis (apply (W.eval hg) k).toSet) :
     Tendsto (B.assignedPoint hg hQ hc hs) D.filter
-      (germFilter (ha.pureHom (sub_succ _)) (hs.point (hc.cut (sub_succ _)) ⟨G, hg⟩)) := by
+      (germFilter (ha.pureHom (subset_insert_self _))
+      (hs.point (hc.cut (subset_insert_self _)) ⟨G, hg⟩)) := by
   rintro S ⟨a, hv, he⟩
   have ho := (I.augmented.openRegion a).code omega_mem
-  have h := ha.eventually_pattern (sub_succ _) hs (hc.cut (sub_succ _)) ⟨G, hg⟩
+  have h := ha.eventually_pattern (subset_insert_self _) hs (hc.cut (subset_insert_self _)) ⟨G, hg⟩
     omega_mem ZFSet.omega_zero ho
   have hw := h.mp ((eventually_truth_iff (a := a)
     (fun x ↦ (x.property.happens_openCode a ZFSet.omega_zero).symm)).mpr hv)

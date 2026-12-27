@@ -66,7 +66,7 @@ theorem reindex (h : Substitution V X p a f) (hx : X ∈ V) (ha : a ∈ V)
       ∃ v : Variable V X a, ∀ t ∈ tuples V X a, v.get t = apply (apply f t) (α (zfNat i.val)) := by
     have hi := hα _ (index_mem i)
     have hi' := trans hv hi
-    exact Variable.of_def hx ha (by zfdef [def_app, app_mem])
+    exact Variable.of_def hx ha (by zfdef)
       (fun _ ht ↦ apply_mem_codomain ((mem_tuples hx hp).mp (apply_mem_codomain h.func ht)) hi)
       (h.read _ hi)
   choose v hv using hvar
@@ -110,7 +110,7 @@ theorem definable (h : BorelPair V X m n R) (hx : X ∈ V)
   have h₁ := s.left.mem
   have h₂ := s.right.mem
   have hd : Definable2 V fun x y ↦ ∃ t ∈ s.pullback R, apply s.fst t = x ∧ apply s.snd t = y := by
-    zfdef [def_app, app_mem]
+    zfdef
   refine hd.of_iff fun ρ _ ↦ ?_
   change (∃ t ∈ s.pullback R, apply s.fst t = ρ 0 ∧ apply s.snd t = ρ 1) ↔
     ρ 0 ∈ tuples V X (zfNat k) ∧ ρ 1 ∈ tuples V X (zfNat l) ∧ R (ρ 0) (ρ 1)

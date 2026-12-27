@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomSplitting.Strong
 
 /-!
@@ -200,23 +201,24 @@ theorem IsGenExt.strongIn_of_linked (hX : IsGenExt N N' P R H) (hN : M ⊆ N)
   have hαN := trans hO hα
   have hcv := definable_covIn he hh
   have hFin := finSubsetsIn_mem hO
-  have hFN := fin_mem hO hF
+  have hFN := mem_of_mem_finSubsetsIn hO hF
   refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
       CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
     (fun β hβ q hq hqq ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,
-      (covIn_iff hi hO (fin_subset hO hA) hβ).mp h4⟩
+      (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h4⟩
   · obtain ⟨O, hO₁, hOz, hj⟩ := hL.joint q hq q₀ hq₀P hqq n hn hqn z hz hqz
     obtain ⟨A, hA, hAc, h3⟩ := hw k hk hkρ O hO₁ hOz α hα β hβ
     have hAm (γ : ZFSet.{u}) (hγ : γ ∈ A) := (ZFSet.mem_sep.mp (hAc hγ)).2.2
     choose! p hpP hpn hpz ρ' hρ' hkρ' hpY using hAm
-    obtain ⟨s, hs', h4, h5⟩ := hj (p '' {γ | γ ∈ A}) ((finite_of_mem_fin hO hA).image p) (by
+    obtain ⟨s, hs', h4, h5⟩ :=
+      hj (p '' {γ | γ ∈ A}) ((finite_of_mem_finSubsetsIn hO hA).image p) (by
       rintro _ ⟨γ, hγ, rfl⟩
       exact ⟨hpP γ hγ, hpn γ hγ, hpz γ hγ⟩)
     exact ⟨s, hs', h4, A, hA, fun γ hγ ↦ ⟨(ZFSet.mem_sep.mp (hAc hγ)).2.1, ρ' γ, hρ' γ hγ,
       hkρ' γ hγ, hT.mono _ (hpP γ hγ) s hs' _ (h5 _ ⟨γ, hγ, rfl⟩) (hpY γ hγ)⟩, h3⟩
   · obtain ⟨h5, ρ', h6, h7, h8⟩ := h3 γ hγ
-    have h9 := fin_subset hO hA hγ
+    have h9 := subset_of_mem_finSubsetsIn hO hA hγ
     exact mem_cell.mpr ⟨h9, h5, ρ', h6, h7, (hrT h9 h6).mpr ⟨q, hq, h8⟩⟩
 
 end TopologyByExample.IndependentSplitting

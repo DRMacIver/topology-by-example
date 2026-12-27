@@ -63,7 +63,7 @@ theorem mem_above : ZFSet.pair β l ∈ above Ω π α B ↔
 /-- The generated region is internal. -/
 theorem above_mem (ho : Ω ∈ V) (hp : π ∈ V) (ha : α ∈ V) (hb : B ∈ V) :
     above Ω π α B ∈ V :=
-  pairSep_mem (by unfold down; zfdef [def_app, app_mem]) ho omega_mem
+  pairSep_mem (by unfold down; zfdef) ho omega_mem
 
 /-- Membership in the region with a given first level is determined by
 the section there. -/
@@ -81,7 +81,7 @@ def regions (V : Set ZFSet.{u}) [TransitiveModel V] (Ω π : ZFSet.{u}) :=
 /-- The predicate defining regions is first-order. -/
 theorem region_def (ho : Ω ∈ V) (hp : π ∈ V) : Definable1 V (Region Ω π) := by
   unfold Region From down
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Regions form a set of the model. -/
 theorem regions_mem (ho : Ω ∈ V) (hp : π ∈ V) : regions V Ω π ∈ V :=

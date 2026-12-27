@@ -50,11 +50,11 @@ theorem measurable (h : Base V X S) (ha : Algebra S (tests V X S))
     trace_def ha [binary_row ha he]
   refine (h.read ht.test hm hf).not hx hm' |>.or ?_ hx hm'
   have hf' : Definable2 V fun x t ↦ ∀ y ∈ H,
-      ZFSet.pair (insert (ZFSet.pair x y) d) t ∈ A := by zfdef [added_def, added_mem]
+      ZFSet.pair (insert (ZFSet.pair x y) d) t ∈ A := by zfdef
   refine CaptureTraces.Test.ex hx hm' hi hc hf' fun x hxo ↦ ?_
   have hx' := trans hi hxo
   have hd'' : Definable2 V fun y t ↦ ZFSet.pair (insert (ZFSet.pair x y) d) t ∈ A := by
-    zfdef [added_def, added_mem]
+    zfdef
   exact CaptureTraces.Test.all hx hm' hi hc hd'' fun y hy ↦ hb _ (hs _ hd _ hxo _ hy)
 
 theorem stop_at (h : Base V X S) (ha : Algebra S (tests V X S)) (hcc : TraceCCC V X)

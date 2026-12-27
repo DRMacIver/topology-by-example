@@ -81,10 +81,12 @@ theorem prod (S : ClosedOrder V X L) :
     have hδo := isOrdinal_aleph1In.mem hδ
     have hm {v} (hv : v ∈ δ) := apply_mem_codomain hff hv
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hδV S.mem
-      (P := fun v y ↦ y = fst (apply f v)) (.eq' (.var 1) (defTerm_fst (defTerm_apply hf (.var 0))))
+      (P := fun v y ↦ y = fst (apply f v))
+      (.eq' (.var 1) (defTerm_fst (.apply (.const hf) (.var 0))))
       fun v hv ↦ ⟨_, fst_in (hm hv), rfl⟩
     obtain ⟨g', hg', hgf', hgs'⟩ := exists_selector_of_definable hδV S.mem
-      (P := fun v y ↦ y = snd (apply f v)) (.eq' (.var 1) (defTerm_snd (defTerm_apply hf (.var 0))))
+      (P := fun v y ↦ y = snd (apply f v))
+      (.eq' (.var 1) (defTerm_snd (.apply (.const hf) (.var 0))))
       fun v hv ↦ ⟨_, snd_in (hm hv), rfl⟩
     obtain ⟨x, hx, hxg⟩ := S.lower δ hδ h0 g hg hgf fun w hw v hv ↦ by
       rw [hgs w hw, hgs v (hδo.isTransitive.mem_trans hv hw)]
@@ -159,7 +161,7 @@ theorem exists_fusion (S : ClosedOrder V X L) (hW : W ∈ V) (hWT : IsBinarySous
         (.not (.subset' (defTerm_snd (.var 1)) (defTerm_snd (.var 0)))))
   let E := ZFSet.pairSep Q J J
   have hE : E ∈ V := pairSep_mem hQ hJ hJ
-  have hEi {p q} : ZFSet.pair p q ∈ E ↔ p ∈ J ∧ q ∈ J ∧ Q p q := pair_mem_sep
+  have hEi {p q} : ZFSet.pair p q ∈ E ↔ p ∈ J ∧ q ∈ J ∧ Q p q := pair_mem_pairSep
   obtain ⟨g, hg, hgf, hgs⟩ := SymmetricSystems.exists_chain hJ hE fun α hα g hg hgf hgE ↦ by
     have hαV := TransitiveModel.trans h1 hα
     have hαo := isOrdinal_aleph1In.mem hα
@@ -169,7 +171,7 @@ theorem exists_fusion (S : ClosedOrder V X L) (hW : W ∈ V) (hWT : IsBinarySous
       by_cases h0 : ∃ v, v ∈ α
       · obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable hαV S.mem
           (P := fun v y ↦ y = fst (apply g v))
-          (.eq' (.var 1) (defTerm_fst (defTerm_apply hg (.var 0))))
+          (.eq' (.var 1) (defTerm_fst (.apply (.const hg) (.var 0))))
           fun v hv ↦ ⟨_, fst_in (hgm hv).1, rfl⟩
         obtain ⟨x, hx, hxc⟩ := S.lower α hα h0 c hc hcf fun w hw v hv ↦ by
           rw [hcs w hw, hcs v (hαo.isTransitive.mem_trans hv hw)]
@@ -202,7 +204,7 @@ theorem exists_fusion (S : ClosedOrder V X L) (hW : W ∈ V) (hWT : IsBinarySous
     · exact (hvw h).elim
     · exact (hEi.mp (hgs v hv w h)).2.2.2.2
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable h1 hW
-    (P := fun v y ↦ y = snd (apply g v)) (.eq' (.var 1) (defTerm_snd (defTerm_apply hg (.var 0))))
+    (P := fun v y ↦ y = snd (apply g v)) (.eq' (.var 1) (defTerm_snd (.apply (.const hg) (.var 0))))
     fun v hv ↦ ⟨_, snd_in (hgm hv).1, rfl⟩
   have hcF := isFunction_of_isFunc hcf
   have hran {y} (hy : y ∈ ran c) : ∃ v ∈ aleph1In V, y = snd (apply g v) := by

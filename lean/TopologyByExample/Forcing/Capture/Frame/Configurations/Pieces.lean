@@ -37,11 +37,11 @@ theorem distinct_test (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ ZFSe
     Test V X m (Distinct m) := by
   have hv := trans (omega_mem (M := V)) hm
   have hd : Definable2 V fun i t ↦
-      ∀ j ∈ m, apply t i = apply t j → i = j := by zfdef [def_app, app_mem]
+      ∀ j ∈ m, apply t i = apply t j → i = j := by zfdef
   refine Test.all hx hv hv (countable_index hm) hd fun i hi ↦ ?_
   have hi' := trans hv hi
   have hd' : Definable2 V fun j t ↦ apply t i = apply t j → i = j := by
-    zfdef [def_app, app_mem]
+    zfdef
   refine Test.all hx hv hv (countable_index hm) hd' fun j hj ↦ ?_
   obtain ⟨v, he⟩ := Variable.projection hx hm ⟨_, hi⟩
   obtain ⟨w, he'⟩ := Variable.projection hx hm ⟨_, hj⟩
@@ -55,13 +55,13 @@ theorem sorted_test (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ ZFSet.
   have hd : Definable2 V fun j t ↦
       ∀ i ∈ j, Before (apply t i) (apply t j) := by
     unfold Before
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   refine (distinct_test hx hr hm).and (Test.all hx hv hv (countable_index hm) hd
     fun j hj ↦ ?_) hx hv
   have hj' := trans hv hj
   have hd' : Definable2 V fun i t ↦ Before (apply t i) (apply t j) := by
     unfold Before
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   have hw := isOrdinal_omega.isTransitive.mem_trans hj hm
   refine Test.all hx hv hj' (countable_index hw) hd' fun i hi ↦ ?_
   have hi' := (isOrdinal_omega.mem hm).isTransitive.mem_trans hi hj
@@ -81,7 +81,7 @@ include h
 /-- The restriction predicate is first-order. -/
 theorem def_ready : Definable3 V (Ready X S) := by
   unfold Ready
-  zfdef [def_sorted, h.def_occurs, def_app, app_mem]
+  zfdef [def_sorted, h.def_occurs]
 
 /-- Each restriction has Borel domain. -/
 theorem ready_test (hm : m ∈ ZFSet.omega) (hf : f ∈ charts V X S m) :
@@ -89,7 +89,7 @@ theorem ready_test (hm : m ∈ ZFSet.omega) (hf : f ∈ charts V X S m) :
   have hv := trans (omega_mem (M := V)) hm
   have hfv := trans (charts_mem h.mem_X h.mem_S _ hv) hf
   have hd : Definable2 V fun i t ↦ apply f t ∈ S ∧ apply t i ∈ supp X (apply f t) := by
-    zfdef [h.def_occurs, def_app, app_mem]
+    zfdef [h.def_occurs]
   refine (sorted_test h.mem_X h.reals hm).and (Test.all h.mem_X hv hv (countable_index hm)
     hd fun i hi ↦ ?_) h.mem_X hv
   obtain ⟨v, he⟩ := Variable.projection h.mem_X hm ⟨_, hi⟩

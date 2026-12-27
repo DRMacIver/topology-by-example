@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Definability.Operations
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber

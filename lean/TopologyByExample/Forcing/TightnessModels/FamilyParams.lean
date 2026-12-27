@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.MeasuredQSet.Instances
 public import TopologyByExample.Forcing.MeasuredQSet.Params
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 import Mathlib.Tactic.Linarith
@@ -69,7 +70,7 @@ theorem validOn_iff_avoiding {x σ : ZFSet.{u}} {s : ℕ → ℕ} (hMV : M ⊆ V
         (hyi : ∀ a ∈ ZFSet.omega.{u}, a ∈ y ↔ ZFSet.pair (zfNat n) a ∈ S)
         (hS : ∀ a, ZFSet.pair (zfNat n) a ∈ S → a ∈ ZFSet.omega) :
         (∃ f ∈ V, IsInjection y (zfNat (s n)) f) ↔ (slice S n).encard ≤ s n := by
-      refine (hasInjectionIn_iff_size hy (nat_mem _)
+      refine (hasInjectionIn_iff_size hy (zfNat_mem _)
         (size_zfNat (s n) ▸ ENat.natCast_ne_top _)).trans ?_
       rw [size_zfNat]
       refine iff_of_eq (congrArg (· ≤ _) (congrArg Set.encard (Set.ext fun a ↦ ?_)))
@@ -86,7 +87,7 @@ theorem validOn_iff_avoiding {x σ : ZFSet.{u}} {s : ℕ → ℕ} (hMV : M ⊆ V
       refine ⟨fun q hq ↦ ZFSet.mem_prod.mp (h.sub hq), fun n hn c _ hc ↦ ?_⟩
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain rfl := hσ.eq hc
-      have hn := nat_mem (V := V) n
+      have hn := zfNat_mem (M := V) n
       have hy : ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega ∈ V :=
         sep_mem_of_definable (by zfdef) hω
       have hyω : ∀ a ∈ ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega,

@@ -46,7 +46,7 @@ theorem Bundle.mem (h : Bundle P E f) (ht : t ∈ P) {x : ZFSet.{u}} :
 /-- First-order description of the bundle operation. -/
 theorem def_bundle : Definable3 V Bundle := by
   unfold Bundle
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Membership in the least closed set of charts for fixed powers and map space. -/
 def Charted (V : Set ZFSet.{u}) (m P U f : ZFSet.{u}) : Prop :=
@@ -57,7 +57,7 @@ def Charted (V : Set ZFSet.{u}) (m P U f : ZFSet.{u}) : Prop :=
 theorem def_charted (hx : X ∈ V) (hs : S ∈ V) : Definable2 V fun f m ↦
     Charted V m (tuples V X m) (tuples V S (tuples V X m)) f := by
   unfold Charted Slot
-  zfdef [def_app, app_mem, def_bundle, definable1_isFiniteIn, def_tuples, tuples_mem]
+  zfdef [def_bundle, definable1_isFiniteIn, def_tuples, tuples_mem]
 
 /-- The charts from the power of arity `m` to the configuration domain. -/
 def charts (V : Set ZFSet.{u}) [TransitiveModel V] (X S m : ZFSet.{u}) : ZFSet.{u} :=
@@ -109,7 +109,7 @@ theorem bundle_operation (d : Domain S) (hs : S ∈ V) (hp : P ∈ V) :
   intro E he
   have hv := small_mem (tuples_mem _ hs _ hp) he
   let R (t z : ZFSet.{u}) := (∀ x ∈ z, ∃ g ∈ E, apply g t = x) ∧ ∀ g ∈ E, apply g t ∈ z
-  have hd : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
+  have hd : Definable2 V R := by unfold R; zfdef
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable hp hs hd fun t ht ↦ by
     have ht' : ∀ g ∈ E, apply g t ∈ S := fun _ hg ↦
       apply_mem_codomain ((mem_funsIn hp hs).mp (he.2 hg)).2 ht

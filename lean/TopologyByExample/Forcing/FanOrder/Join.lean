@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FanOrder.Basic
 
 /-!
@@ -26,7 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFan
 
 open TransitiveModel
-open CreatureQSet (lab lab_mem definable_snoc snoc_mem_model)
+open CreatureQSet (lab lab_mem snoc_mem_model)
 
 namespace System
 

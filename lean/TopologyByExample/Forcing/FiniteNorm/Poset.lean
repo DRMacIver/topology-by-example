@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import TopologyByExample.Forcing.FiniteNorm.Conditions
 import TopologyByExample.Forcing.FiniteNorm.Merge
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The forcing with good families
@@ -297,7 +298,7 @@ noncomputable def fkP : ZFSet.{u} :=
 
 /-- The members of the poset are the codes of conditions in the model. -/
 theorem mem_fkP : x ∈ fkP N ↔ ∃ p o, RealP N p ∧ FCond p o ∧ x = cd p := by
-  rw [fkP, ZFSet.mem_sep, mem_powersetIn finSeqs_omega_mem, orderOn_iff]
+  rw [fkP, ZFSet.mem_sep, mem_powersetIn natSeqs_mem, orderOn_iff]
   constructor
   · rintro ⟨⟨hx, -⟩, ⟨⟨o, ho⟩, h⟩, -⟩
     exact ⟨_, o, .dp hx, ho, h⟩
@@ -314,7 +315,7 @@ theorem fkP_mem : fkP N ∈ N := by
   have h : DefinablePred N (fun ρ ↦ OrderOn (env (ρ 0) (ρ 0))) := by
     have := definable_order (N := N)
     zfdef [this]
-  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem finSeqs_omega_mem)
+  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem natSeqs_mem)
 
 variable (N) in
 /-- The order of the conditions belonging to a transitive model. -/
@@ -421,7 +422,7 @@ noncomputable def fkDescribed (M : Set ZFSet.{u}) [TransitiveModel M] :
     exact CanjarIteration.pure_ex ((PureDelta0.isEmpty 0).toPureFormula.and
       orderOn_pure.toPureFormula)
   par_mem := par_mem
-  X_mem := finSeqs_omega_mem
+  X_mem := natSeqs_mem
   one_mem := realP_top.cd
   one_subset := cd_subset _
   poset := fun N _ _ _ _ _ _ ↦ fkPoset N

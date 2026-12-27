@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Later
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Orders
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CohenSymmetry.Rows
 
 /-!
@@ -47,13 +48,12 @@ def orders (K : C.Iter f δ) (h : Cuts M.carrier i δ x) : Orders M.carrier wher
   mem := fun _ hn ↦ C.augmentedP_internal _ (apply_mem h.mem hn)
   def_pool := by
     have hx := h.mem
-    zfdef [C.augmentedP_def, C.augmentedP_internal, apply_def (V := M.carrier),
-      apply_internal (V := M.carrier)]
+    zfdef [C.augmentedP_def, C.augmentedP_internal]
   eq := fun _ _ ↦ rfl
   le := fun n ↦ C.AugLe f (apply x n)
   def_le := by
     have hx := h.mem
-    zfdef [C.augLe_def K.book, apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+    zfdef [C.augLe_def K.book]
   iff := fun _ hn _ _ ↦ (K.stage _ (h.inside _ hn)).augLe_iff
 
 /-- The identity is an operation of the model. -/
@@ -135,7 +135,7 @@ theorem start_borel (K : C.Iter f δ) (I : C.Iter f i) (he : Internal M.carrier 
     obtain ⟨F, hf, rfl⟩ := (CohenSymmetry.range_iff hg').mp hE
     exact ⟨_, hf, by rw [← heq _ hf]; exact hz⟩
   rw [eq]
-  apply Borel.union hx hm (ran_mem hg) (CaptureVertices.countable_range hd hc hg hg')
+  apply Borel.union hx hm (ran_mem hg) (isCountableIn_ran hd hc hg hg')
   intro E hE
   obtain ⟨F, hf, rfl⟩ := (CohenSymmetry.range_iff hg').mp hE
   rw [heq _ hf]

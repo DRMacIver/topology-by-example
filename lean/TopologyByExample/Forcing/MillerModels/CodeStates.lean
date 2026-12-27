@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.CodeSelect
 import TopologyByExample.Forcing.TreePoset.Promise
 
@@ -224,9 +225,9 @@ theorem exists_stateSet (hP : IsCodes V W x Z P) (hPW : P ∈ W) (hDW : D ∈ W)
   have hω := omega_mem (M := W)
   have hPω := powersetIn_mem hω
   have hVω : powersetIn V ZFSet.omega ∈ W := hP.sub (powersetIn_mem omega_mem)
-  have h0 := nat_mem (V := W) 0
-  have h1 := nat_mem (V := W) 1
-  have hc := nat_mem (V := W) c
+  have h0 := zfNat_mem (M := W) 0
+  have h1 := zfNat_mem (M := W) 1
+  have hc := zfNat_mem (M := W) c
   obtain ⟨K, hK, hKr⟩ := exists_row_rel W
   obtain ⟨S, hS, hSe⟩ := uar_state.{u}.definable (V := W)
   obtain ⟨C, hC, hCe⟩ := uar_walk.{u}.definable (V := W)

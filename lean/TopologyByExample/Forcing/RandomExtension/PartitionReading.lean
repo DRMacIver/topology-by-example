@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelConjecture.CodedFunctions
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Model.Naturals
 
@@ -73,8 +74,8 @@ theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n 
 /-- A string is the restriction of each longer string. -/
 theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
     (h : s ⊆ t) : s = restrict t (dom s) := by
-  obtain ⟨n, hn, hf⟩ := exists_dom hs
-  obtain ⟨m, hm, hg⟩ := exists_dom ht
+  obtain ⟨n, hn, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
+  obtain ⟨m, hm, hg⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   refine ZFSet.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ ?_⟩
   · obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     exact pair_mem_restrict.mpr ⟨h hp, hn ▸ hi⟩
@@ -82,13 +83,10 @@ theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBin
     obtain ⟨c, hc⟩ := mem_dom.mp hi
     rwa [(isFunction_of_isFunc hg).2 _ _ _ hp (h hc)]
 
-theorem restrict_mem {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs) (hm : m ∈ ZFSet.omega)
-    (h : m ⊆ dom t) : restrict t m ∈ rndBinSeqs := rndBinSeqs_isPrunedTree.1.2 t ht m hm h
-
 theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
-  refine ⟨fun h ↦ ⟨h.1, fun s hs m hm hd ↦ h.2 s hs _ (restrict_mem (h.1 hs) hm hd)
+  refine ⟨fun h ↦ ⟨h.1, fun s hs m hm hd ↦ h.2 s hs _ (restrict_mem_rndBinSeqs (h.1 hs) hm hd)
     fun p hp ↦ (mem_restrict.mp hp).1⟩, fun h ↦ ⟨h.1, fun t ht s hs hst ↦ ?_⟩⟩
-  obtain ⟨n, hn, -⟩ := exists_dom hs
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   rw [eq_restrict hs (h.1 ht) hst]
   refine h.2 t ht _ (hn ▸ zfNat_mem_omega n) fun i hi ↦ ?_
   obtain ⟨b, hb⟩ := mem_dom.mp hi
@@ -303,7 +301,7 @@ theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     exact zfNat_subset_iff.mpr
       (Finset.le_sup (f := g') (Finset.mem_range.mpr (zfNat_mem_iff.mp hin)))
   · intro s hsB hsy t htB hst p hp
-    obtain ⟨m, -, hf⟩ := exists_dom htB
+    obtain ⟨m, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi)
     obtain ⟨k, hk, m', hm', hg1, hkm, l, hl, hg2, hls, hz⟩ :=

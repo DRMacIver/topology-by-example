@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ReachingStages
 public import TopologyByExample.Forcing.SequentialModels.GuessedSets
 public import TopologyByExample.Forcing.Square.Poset
+import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A guessing sequence on a set of stages beside two reaching sets
@@ -90,7 +91,8 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
       ∃ α ∈ κ, CountablyBounded N α ∧ ClosedFor P α ∧ (∀ j, L j α ↔ j = i) ∧
         ZFSet.pair α (restrict (F i f) α) ∈ g₀ := by
     obtain ⟨α, hα, hb, hcl, hgα⟩ := hgs _ (hFN i hf) (hFf i hff) P hP.definable hP.cofinal hP.mono
-    have hmem : ZFSet.pair α (restrict (F i f) α) ∈ g₀ := (pair_mem_iff_apply hgf hα).mpr hgα.symm
+    have hmem : ZFSet.pair α (restrict (F i f) α) ∈ g₀ :=
+      (pair_mem_iff_eq_apply hgf hα).mpr hgα.symm
     have h0α : ∅ ∈ α := by
       obtain ⟨β, hβ⟩ := countablyBounded_nonempty hb
       rcases (isOrdinal_aleph2In.mem h0κ).mem_trichotomous (isOrdinal_aleph2In.mem hα)
@@ -100,7 +102,7 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
       · exact (ZFSet.notMem_empty _ h).elim
     refine ⟨α, hα, hb, hcl, fun j ↦ ⟨?_, ?_⟩, hmem⟩
     · rintro ⟨h, -, hh, n, hn, h0n, y, hy, hyn⟩
-      obtain rfl : h = restrict (F i f) α := ((pair_mem_iff_apply hgf hα).mp hh).trans hgα
+      obtain rfl : h = restrict (F i f) α := ((pair_mem_iff_eq_apply hgf hα).mp hh).trans hgα
       obtain ⟨-, -, y', hy', -, h'⟩ := hF.mp (pair_mem_restrict.mp h0n).1
       exact (hinj hy hy' hn hyn h').1
     · rintro rfl
@@ -159,15 +161,15 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
     exact ⟨α, hα, ZFSet.mem_sep.mpr ⟨hα, (hl 1).mpr rfl, fun h ↦ by simpa using (hl 0).mp h⟩,
       hb, hcl⟩
   · obtain ⟨α, hα, hb, hcl, hl, hm⟩ := key 2 hf hff ⟨hP, hcof, hmono⟩
-    refine ⟨α, hα, hb, hcl, ((pair_mem_iff_apply hgf' hα).mp ((hgm hα).mpr rfl)).symm.trans ?_⟩
+    refine ⟨α, hα, hb, hcl, ((pair_mem_iff_eq_apply hgf' hα).mp ((hgm hα).mpr rfl)).symm.trans ?_⟩
     have hVα : V α := ⟨(hl 2).mpr rfl, fun h ↦ by simpa using (hl 0).mp h,
       fun h ↦ by simpa using (hl 1).mp h⟩
     ext z
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨-, -, h, -, hh, β, hβ, y, hy, rfl, n, hn, hβn, he'⟩
-      obtain rfl : h = restrict (F 2 f) α := ((pair_mem_iff_apply hgf hα).mp hh).trans
-        ((pair_mem_iff_apply hgf hα).mp hm).symm
+      obtain rfl : h = restrict (F 2 f) α := ((pair_mem_iff_eq_apply hgf hα).mp hh).trans
+        ((pair_mem_iff_eq_apply hgf hα).mp hm).symm
       obtain ⟨h1, h2⟩ := pair_mem_restrict.mp hβn
       obtain ⟨-, -, y', hy', hfy, h3⟩ := hF.mp h1
       exact pair_mem_restrict.mpr ⟨(hinj hy hy' hn he' h3).2 ▸ hfy, h2⟩

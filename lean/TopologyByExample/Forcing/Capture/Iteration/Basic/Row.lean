@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixTrees
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Table
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # One row of the comparison book
@@ -53,7 +54,7 @@ theorem row_mem (hA : A ∈ V) (hl : l ∈ V) (hX : X ∈ V) (wide : Bool := fal
     row V A l X wide ∈ V := by
   have he := entries_mem (V := V) wide
   refine sep_mem_of_definable ?_ (triples_mem hA wide)
-  bookdef [apply_def (V := V), apply_internal (V := V), sub_def (V := V)]
+  bookdef [sub_def (V := V)]
 
 /-- Membership of any element in the row. -/
 theorem mem_row {z : ZFSet.{u}} : z ∈ row V A l X wide ↔ ∃ p ∈ A, ∃ a ∈ entries V wide,
@@ -70,11 +71,11 @@ theorem row_def (wide : Bool := false) : Def4 V (fun y A l X ↦ y = row V A l X
   have h : Def4 V (fun y A l X ↦ ∀ z ∈ V, z ∈ y ↔ ∃ p ∈ A, ∃ a ∈ entries V wide,
       ∃ b ∈ entries V wide, z = ZFSet.pair p (ZFSet.pair a b) ∧
         ForcedSub V A l p (apply X a) (apply X b)) := by
-    bookdef [apply_def (V := V), apply_internal (V := V), sub_def (V := V)]
+    bookdef [sub_def (V := V)]
   unfold Def4 at *
   refine h.of_iff fun ρ hρ ↦ ?_
   beta_reduce
-  rw [internal_ext (hρ 0) (row_mem (hρ 1) (hρ 2) (hρ 3) wide)]
+  rw [eq_iff_forall_mem (hρ 0) (row_mem (hρ 1) (hρ 2) (hρ 3) wide)]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl mem_row.symm
 
 /-- The test for a comparison of two known entries. -/

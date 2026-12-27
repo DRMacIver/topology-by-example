@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Sets
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -129,7 +130,7 @@ theorem exists_mem_posSet (hd : Decides Q X) (hG : IsGeneric Q G) (hs : stepSet 
     (hS : Positive C Ω {w | ∃ r ∈ G, ZFSet.pair r (nd w) ∈ X} []) :
     ∃ r ∈ G, r ∈ posSet Q C Ω X := by
   by_contra! hno
-  have hne : nd [] ∈ V := nat_mem _
+  have hne : nd [] ∈ V := zfNat_mem _
   have hP := Q.P_mem
   have hL := definable_le Q
   have h1 : oneStep ∈ V := by

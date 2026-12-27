@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Operator
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.SeenChanges
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Projection recurrences with arbitrary initial events
@@ -47,7 +48,7 @@ def seededStep (K : C.Iter f δ) (c : Cuts M.carrier i δ x) (ht : T ∈ M.carri
   out := fun A n ↦ a n ∪ back K c T A n
   mem := fun _ hv _ hn ↦ union_mem (ha _ hn) (back_mem K c ht _ hv _ hn)
   defn := by
-    refine definable_op₂ _ (fun _ hv _ hn ↦
+    refine definable3_operation _ (fun _ hv _ hn ↦
       union_mem (ha _ hn) (back_mem K c ht _ hv _ hn)) ?_
     have hh : Definable3 M.carrier fun z A n ↦ z ∈ a n ∨ z ∈ back K c T A n := by
       zfdef [hd, ha, def_back K c ht, back_mem K c ht]

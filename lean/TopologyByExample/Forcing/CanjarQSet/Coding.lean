@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!

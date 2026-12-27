@@ -45,11 +45,6 @@ structure Tagged (t : Presented R i) (θ K : ZFSet.{u}) : Prop where
   points : t.poset.P ∈ K
   relation : t.poset.le ∈ K
 
-/-- The second coordinate of a pair in a set lies in its double union. -/
-theorem second (h : ZFSet.pair a b ∈ A) : b ∈ ZFSet.sUnion (ZFSet.sUnion A) :=
-  ZFSet.mem_sUnion.mpr ⟨{a, b}, ZFSet.mem_sUnion.mpr ⟨_, h, ZFSet.mem_pair.mpr
-    (.inr rfl)⟩, ZFSet.mem_pair.mpr (.inr rfl)⟩
-
 namespace Tagged
 
 variable {t₀ : Presented R i} (h : Tagged t₀ θ K)
@@ -65,7 +60,7 @@ theorem pairs : twoStepP M P R ∈ K := by
   convert he using 1
   ext x
   rw [ZFSet.mem_sep, ← tagged_iff t₀]
-  exact ⟨fun h ↦ ⟨second h, h⟩, And.right⟩
+  exact ⟨fun h ↦ ⟨snd_mem_sUnion_sUnion h, h⟩, And.right⟩
 
 /-- Each condition in the model is refined by a tagged pair in the
 model whose first component is a weakening of the given condition. -/
@@ -77,7 +72,7 @@ theorem anchor (hp : p ∈ t₀.poset.P) (hk : p ∈ K) :
     obtain ⟨σ, hσ, -, hh⟩ := h.model.witness hs (P := fun σ ↦
       ZFSet.pair p σ ∈ twoStepP M P R) (PureDelta0.pair_mem 1 0 2) [p, twoStepP M P R]
       (by simp [hk, h.pairs]) (fun _ _ ↦ Iff.rfl)
-      ⟨_, second (pair_one_mem_twoStepP h'), pair_one_mem_twoStepP h'⟩
+      ⟨_, snd_mem_sUnion_sUnion (pair_one_mem_twoStepP h'), pair_one_mem_twoStepP h'⟩
     exact ⟨_, hk, _, hσ, hh, .refl hp, tag_below t₀ hh⟩
   obtain ⟨d, -, σ, -, rfl⟩ := ZFSet.mem_prod.mp
     (ZFSet.sep_subset (show a ∈ twoStepP M P R from ha))

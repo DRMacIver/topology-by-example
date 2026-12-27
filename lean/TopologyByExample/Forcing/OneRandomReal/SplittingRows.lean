@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Cardinals.SplittingTower
 public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
@@ -50,7 +52,7 @@ theorem splitting_of_rows {V : Set ZFSet.{u}} [TransitiveModel V]
     (powersetIn V ZFSet.omega)
   have hS : S ∈ V := sep_mem_of_definable (by zfdef [hi, hB]) (powersetIn_mem hω)
   refine ⟨S, hS, fun _ h ↦ (ZFSet.mem_sep.mp h).2.1, ?_, fun A hA hi ↦ ?_⟩
-  · refine hasInjectionIn_of_determined hS h1 hB (fun _ h ↦ (ZFSet.mem_sep.mp h).2.2)
+  · refine hasInjectionIn_of_selector hS h1 hB (fun _ h ↦ (ZFSet.mem_sep.mp h).2.2)
       fun Y hY Z hZ l _ hy hz ↦ ?_
     have hy' := (ZFSet.mem_sep.mp hY).2.1.1
     have hz' := (ZFSet.mem_sep.mp hZ).2.1.1

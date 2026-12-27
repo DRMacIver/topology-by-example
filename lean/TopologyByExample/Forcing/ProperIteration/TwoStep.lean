@@ -208,7 +208,7 @@ theorem twoStep_totallyProper (hP : TotallyProper M.carrier P)
   have hD₂ : D₂ ∈ N.carrier := by
     refine pairSep_mem ?_ hA omega_mem
     exact .bex' (.const hA) (.and
-      (.mem' (.pair (defTerm_snd (defTerm_apply hfN (.var 2))) (.var 0)) (.const hE))
+      (.mem' (.pair (defTerm_snd (.apply (.const hfN) (.var 2))) (.var 0)) (.const hE))
       (.mem' (.pair (.var 1) (.var 0)) (.const hL)))
   obtain ⟨y, hy, hyD⟩ := exists_settling (hQ _ hG) hD₂ hG₂
   obtain ⟨r₀, hr₀, τ, hr₀τ, rfl⟩ := hy
@@ -222,9 +222,9 @@ theorem twoStep_totallyProper (hP : TotallyProper M.carrier P)
   have hD₁ : D₁ ∈ M.carrier := by
     refine pairSep_mem ?_ P.P_mem hω
     exact .and (.mem' (.pair (.var 0) (.const (trans P.P_mem hr₀P))) (.const P.le_mem)) (.and
-      (.mem' (.pair (.var 0) (defTerm_fst (defTerm_apply hf (.var 1)))) (.const P.le_mem))
+      (.mem' (.pair (.var 0) (defTerm_fst (.apply (.const hf) (.var 1)))) (.const P.le_mem))
       (.ex' (.and ((definable3_opairName (M := M.carrier) P.one_mem).app (.const (hBM hτ))
-        (defTerm_snd (defTerm_apply hf (.var 2))) (.var 0))
+        (defTerm_snd (.apply (.const hf) (.var 2))) (.var 0))
         ((definable3_forcesMem P).app (.var 1) (.var 0) (.const Q.Q_le_mem)))))
   obtain ⟨r, hrG, hrD⟩ := exists_settling hP hD₁ hG
   have hmain {x} (hx : x ∈ X) (hxH : x ∈ H) : P.Le r r₀ ∧ ∃ a σ, x = ZFSet.pair a σ ∧

@@ -53,7 +53,7 @@ theorem read_union (C : PositiveCone M.carrier X n) (hm : m ∈ ZFSet.omega)
     ∃ R, C.Reading m (ZFSet.sUnion I) R := by
   obtain ⟨f, hf, hs⟩ := C.select hm hi he hr
   let S E x z := ZFSet.pair x z ∈ apply f E
-  have hd : Definable3 M.carrier S := by unfold S; zfdef [def_app, app_mem]
+  have hd : Definable3 M.carrier S := by unfold S; zfdef
   refine ⟨_, BorelPair.ex C.ground hi hc hd (fun E hE ↦ (hs E hE).joint), fun x hx G hg ↦ ?_⟩
   have hx' := trans (tuples_mem _ C.ground _ (trans omega_mem hm)) hx
   have hd' : Definable2 M.carrier fun E z ↦ S E x z := by zfdef [hd]

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -309,14 +310,14 @@ theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : 
     obtain ⟨h, -⟩ := ZFSet.pair_inj.mp (hfF.2 _ _ _ h (hfm ξ hξ))
     exact ZFSet.pair_inj.mp h
   have hF₁ {ξ x} : ZFSet.pair ξ x ∈ F₁ ↔ ξ ∈ aleph1In V ∧ x = a ξ := by
-    rw [pair_mem_sep]
+    rw [pair_mem_pairSep]
     constructor
     · rintro ⟨hξ, -, y, -, D, -, h⟩
       exact ⟨hξ, (huniq hξ h).1⟩
     · rintro ⟨hξ, rfl⟩
       exact ⟨hξ, ha ξ hξ, b ξ, hb ξ hξ, C ξ, hC ξ hξ, hfm ξ hξ⟩
   have hF₂ {ξ x} : ZFSet.pair ξ x ∈ F₂ ↔ ξ ∈ aleph1In V ∧ x = b ξ := by
-    rw [pair_mem_sep]
+    rw [pair_mem_pairSep]
     constructor
     · rintro ⟨hξ, -, y, -, D, -, h⟩
       exact ⟨hξ, (huniq hξ h).2⟩

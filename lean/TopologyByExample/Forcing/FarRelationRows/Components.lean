@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.Setting
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.TreePoset.Poset
 
@@ -88,11 +89,6 @@ theorem mem_snd : x ∈ snd z ↔ ∃ a b, z = ZFSet.pair a b ∧ x ∈ b := by
     exact (ZFSet.pair_inj.mp h).2 ▸ hx
   · exact fun h ↦ ⟨a, b, rfl, h⟩
 
-theorem comps_mem (hz : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h : ({a, b} : ZFSet.{u}) ∈ V :=
-    trans hz (show _ ∈ ZFSet.pair a b from ZFSet.mem_pair.mpr (.inr rfl))
-  exact ⟨trans h (ZFSet.mem_pair.mpr (.inl rfl)), trans h (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
 theorem definable_fst : Definable2 V fun y z : ZFSet.{u} ↦ y = fst z := by
   have h : Definable2 V fun y z : ZFSet.{u} ↦
       (∀ x ∈ y, ∃ a ∈ V, ∃ b ∈ V, z = ZFSet.pair a b ∧ x ∈ a) ∧
@@ -102,12 +98,12 @@ theorem definable_fst : Definable2 V fun y z : ZFSet.{u} ↦ y = fst z := by
     refine ⟨fun hx ↦ ?_, fun ⟨a, b, h, hx⟩ ↦ ?_⟩
     · obtain ⟨a, -, b, -, h⟩ := h1 x hx
       exact ⟨a, b, h⟩
-    · obtain ⟨ha, hb⟩ := comps_mem (V := V) (h ▸ hρ 1)
+    · obtain ⟨ha, hb⟩ := of_pair_mem (M := V) (h ▸ hρ 1)
       exact h2 a ha b hb h hx
   · change ρ 0 = fst (ρ 1) at he
     refine ⟨fun x hx ↦ ?_, fun a _ b _ h x hx ↦ he ▸ mem_fst.mpr ⟨a, b, h, hx⟩⟩
     obtain ⟨a, b, h, hx⟩ := mem_fst.mp (he ▸ hx)
-    obtain ⟨ha, hb⟩ := comps_mem (V := V) (h ▸ hρ 1)
+    obtain ⟨ha, hb⟩ := of_pair_mem (M := V) (h ▸ hρ 1)
     exact ⟨a, ha, b, hb, h, hx⟩
 
 theorem definable_snd : Definable2 V fun y z : ZFSet.{u} ↦ y = snd z := by
@@ -119,18 +115,18 @@ theorem definable_snd : Definable2 V fun y z : ZFSet.{u} ↦ y = snd z := by
     refine ⟨fun hx ↦ ?_, fun ⟨a, b, h, hx⟩ ↦ ?_⟩
     · obtain ⟨a, -, b, -, h⟩ := h1 x hx
       exact ⟨a, b, h⟩
-    · obtain ⟨ha, hb⟩ := comps_mem (V := V) (h ▸ hρ 1)
+    · obtain ⟨ha, hb⟩ := of_pair_mem (M := V) (h ▸ hρ 1)
       exact h2 a ha b hb h hx
   · change ρ 0 = snd (ρ 1) at he
     refine ⟨fun x hx ↦ ?_, fun a _ b _ h x hx ↦ he ▸ mem_snd.mpr ⟨a, b, h, hx⟩⟩
     obtain ⟨a, b, h, hx⟩ := mem_snd.mp (he ▸ hx)
-    obtain ⟨ha, hb⟩ := comps_mem (V := V) (h ▸ hρ 1)
+    obtain ⟨ha, hb⟩ := of_pair_mem (M := V) (h ▸ hρ 1)
     exact ⟨a, ha, b, hb, h, hx⟩
 
 theorem fst_mem (hz : z ∈ V) : fst z ∈ V := by
   by_cases h : ∃ a b, z = ZFSet.pair a b
   · obtain ⟨a, b, rfl⟩ := h
-    exact fst_pair ▸ (comps_mem hz).1
+    exact fst_pair ▸ (of_pair_mem hz).1
   · have : fst z = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦
       let ⟨a, b, h', _⟩ := mem_fst.mp hx
       h ⟨a, b, h'⟩
@@ -139,7 +135,7 @@ theorem fst_mem (hz : z ∈ V) : fst z ∈ V := by
 theorem snd_mem (hz : z ∈ V) : snd z ∈ V := by
   by_cases h : ∃ a b, z = ZFSet.pair a b
   · obtain ⟨a, b, rfl⟩ := h
-    exact snd_pair ▸ (comps_mem hz).2
+    exact snd_pair ▸ (of_pair_mem hz).2
   · have : snd z = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦
       let ⟨a, b, h', _⟩ := mem_snd.mp hx
       h ⟨a, b, h'⟩

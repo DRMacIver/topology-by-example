@@ -89,7 +89,7 @@ theorem cylinders_count (hx : X ∈ V) (hm : m ∈ ZFSet.omega) :
   have ht := tuples_mem _ hx _ hv
   let R A z := ∃ i ∈ m, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
     z = ZFSet.pair i (ZFSet.pair j k) ∧ Cylinder (tuples V X m) A i j k
-  have hd : Definable2 V R := by unfold R Cylinder; zfdef [def_app, app_mem]
+  have hd : Definable2 V R := by unfold R Cylinder; zfdef
   have hi := prod_mem hv (prod_mem omega_mem omega_mem)
   have hc := cylinders_mem _ hx _ hv
   obtain ⟨f, hf, hff, hh⟩ := exists_selector_of_definable hc hi hd fun A ha ↦ by

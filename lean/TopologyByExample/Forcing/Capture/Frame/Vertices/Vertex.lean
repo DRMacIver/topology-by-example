@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Section
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -43,7 +45,7 @@ def Sections (V : Set ZFSet.{u}) (K x K' : ZFSet.{u}) : Prop :=
 /-- Formation of all sections is first-order. -/
 theorem definable_sections : Definable3 V (Sections V) := by
   unfold Sections Lifts
-  zfdef [def_app, app_mem, definable_body]
+  zfdef [definable_body]
 
 /-- For each old seal and position there is a predense section at the chosen vertex. -/
 def HasSections (V : Set ZFSet.{u}) (J K x : ZFSet.{u}) : Prop :=
@@ -61,7 +63,7 @@ private theorem has_section (hJ : Forest V J) (hs : Seals V J K)
   have hxv := trans cantorRealsIn_mem hx
   let R (q : ZFSet.{u}) := ∃ d ∈ D, InTreeBody x (apply d k) ∧
     ∀ i ∈ m, i ≠ k → apply q i = apply d i
-  have hr : Definable1 V R := by unfold R; zfdef [def_app, app_mem, definable_body]
+  have hr : Definable1 V R := by unfold R; zfdef [definable_body]
   have ha := sep_mem_of_definable hr (funs_mem hm hJ.mem)
   refine ⟨_, ha, ⟨fun _ he ↦ ZFSet.mem_funs.mp (ZFSet.mem_sep.mp he).1,
     fun q hq ↦ ?_⟩, fun _ he ↦ (ZFSet.mem_sep.mp he).2⟩
@@ -115,8 +117,8 @@ theorem countable_select {R : ZFSet.{u} → ZFSet.{u} → Prop} (hi : I ∈ V)
     (h : ∀ i ∈ I, ∃ b ∈ B, R i b) :
     ∃ C ∈ V, IsCountableIn V C ∧ (∀ c ∈ C, ∃ i ∈ I, R i c) ∧ ∀ i ∈ I, ∃ c ∈ C, R i c := by
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable hi hb hr h
-  refine ⟨_, ran_mem hf, countable_range hi hc hf hff, fun c hc ↦ ?_,
-    fun i hi ↦ ⟨_, mem_ran.mpr ⟨_, graph hff hi⟩, h i hi⟩⟩
+  refine ⟨_, ran_mem hf, isCountableIn_ran hi hc hf hff, fun c hc ↦ ?_,
+    fun i hi ↦ ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hi⟩, h i hi⟩⟩
   obtain ⟨i, hi⟩ := mem_ran.mp hc
   have he := (ZFSet.pair_mem_prod.mp (hff.1 hi)).1
   exact ⟨_, he, apply_eq_of_mem (isFunction_of_isFunc hff) hi ▸ h _ he⟩
@@ -133,7 +135,7 @@ theorem labels_mem : labels V ∈ V :=
 theorem Predense.label (h : Predense J m D) (hJ : Forest V J) (hm : m ∈ ZFSet.omega)
     (hd : D ∈ V) : ZFSet.pair m D ∈ labels V :=
   ZFSet.pair_mem_prod.mpr ⟨hm, (mem_powersetIn (finSeqs_mem_of_mem sacksP_mem)).mpr
-    ⟨hd, fun _ he ↦ mem_finSeqs.mpr ⟨_, hm, enlarge (h.1 _ he) hJ.sub⟩⟩⟩
+    ⟨hd, fun _ he ↦ mem_finSeqs.mpr ⟨_, hm, isFunc_mono_right (h.1 _ he) hJ.sub⟩⟩⟩
 
 /-- All seals are labels. -/
 theorem Seals.subset (h : Seals V J K) (hJ : Forest V J) : K ⊆ labels V := by

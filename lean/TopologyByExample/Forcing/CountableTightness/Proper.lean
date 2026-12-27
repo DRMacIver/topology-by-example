@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing.SpacePromise
 
 open TransitiveModel TreePoset PPointLimit ProperIteration
 open FarRelationRows (fst snd sup ht pro fst_pair snd_pair fst_mem snd_mem sup_mem ht_mem pro_mem
-  definable_fst definable_snd definable_sup definable_ht definable_pro definable_apply)
+  definable_fst definable_snd definable_sup definable_ht definable_pro)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X U A : ZFSet.{u}}
 variable {K K₁ K₂ T T' ζ a' b e f h i j p q r s t u x y z γ θ Φ : ZFSet.{u}}
@@ -104,11 +104,11 @@ theorem hasPairedMasters : HasPairedMasters V S.poset := by
     (cells V X)
   have hGr := ran_mem hGV
   have hs'V : s' ∈ V := sep_mem_of_definable (by
-    zfdef [definable_sup, definable_fst, definable_apply hhV] <;>
-      first | exact fun _ ↦ sup_mem | exact fun _ ↦ fst_mem | exact fun _ ↦ apply_mem hhV) hC
+    zfdef [definable_sup, definable_fst] <;>
+      first | exact fun _ ↦ sup_mem | exact fun _ ↦ fst_mem) hC
   have ht'V : t' ∈ V := sep_mem_of_definable (by
-    zfdef [definable_ht, definable_fst, definable_apply hhV] <;>
-      first | exact fun _ ↦ ht_mem | exact fun _ ↦ fst_mem | exact fun _ ↦ apply_mem hhV) hC
+    zfdef [definable_ht, definable_fst] <;>
+      first | exact fun _ ↦ ht_mem | exact fun _ ↦ fst_mem) hC
   have hcP (n) := mem_conds (hPc n)
   have hcP' (n) := mem_conds (hmap n).1
   have hs' {e} : e ∈ s' ↔ ∃ n, e ∈ sup (P n) ∨ e ∈ sup (apply h (P n)) := by

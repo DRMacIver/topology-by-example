@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Ancestors
 public import TopologyByExample.Forcing.Capture.Steps.Branch.High
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Chain condition for the regions of a numbered Souslin tree
@@ -24,7 +25,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 open TransitiveModel
 
 open CaptureGuides
-open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {π α β k l n B S p q x y f L A g d u : ZFSet.{u}}
@@ -47,7 +47,7 @@ theorem tall : Tall V (aleph1In V) π := by
     nameOf L α k = ZFSet.pair x n
   have hd : Definable3 V Seen := by
     unfold Seen nameOf
-    zfdef [def_app, app_mem]
+    zfdef
   have hd' : Definable2 V fun p n ↦ ∃ x ∈ S, Seen p x n := by zfdef [hd]
   obtain ⟨f, hf, hff, hf'⟩ := exists_selector_of_definable ha omega_mem hd' (by
     intro p hp
@@ -84,7 +84,8 @@ theorem tall : Tall V (aleph1In V) π := by
     obtain rfl := eq p (ZFSet.pair_mem_prod.mp (hgg.1 hp)).1 q
       (ZFSet.pair_mem_prod.mp (hgg.1 hq)).1 hxy
     exact hn (hgf.2 _ _ _ hp hq)
-  have hgf := CaptureVertices.codomain hgg fun _ hp ↦ mem_ran.mpr ⟨_, graph hgg hp⟩
+  have hgf := CaptureVertices.codomain hgg fun _ hp ↦
+    mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgg hp⟩
   refine hu' (isCountableIn_of_hasInjectionIn hb hr
     ⟨_, hg, isInjection_of_apply_inj hgf ?_⟩ hc)
   exact fun p hp q hq h ↦ eq p hp q hq h.subset

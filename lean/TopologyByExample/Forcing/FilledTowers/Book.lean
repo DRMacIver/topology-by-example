@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -172,7 +173,7 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       ⟨⟨γ, ZFSet.mem_insert _ _, rfl, hp⟩, hα, hF, h _ hα hlt⟩
     refine ⟨_, hα, hlt, insert_notMem_limitStages γ, ?_⟩
     rcases hfree _ hα (insert_notMem_limitStages γ) with ⟨⟨δ, -, he, h'⟩, -⟩ | ⟨h', -⟩
-    · obtain rfl := Book.succ_inj he
+    · obtain rfl := eq_of_insert_self_eq he
       exact hri.2 _ _ _ h' hp
     · exact (h' ⟨F, trans hNM hF, hFG⟩).elim
 

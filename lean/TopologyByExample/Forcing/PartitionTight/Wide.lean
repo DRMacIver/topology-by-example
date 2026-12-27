@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
@@ -36,7 +37,6 @@ namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit PartitionForcing PartitionForcing.Different
 open ProperIteration (BoundedPoset Supplies prod_mem_submodel)
-open CreatureQSet (nat_mem)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J d f p q s t v x y D N θ : ZFSet.{u}} {m n : ℕ}
 
@@ -153,9 +153,6 @@ private theorem splitF_iff (hw : IsWide V (treeOf J x)) (hs : s ∈ treeOf J x) 
   rintro ⟨_, -, _, -, h1, rfl, h2⟩
   exact zfNat_injective (h2.trans h1)
 
-private theorem mem_omega_of_mem (h : s ∈ zfNat.{u} n) : s ∈ ZFSet.omega :=
-  isOrdinal_omega.isTransitive.mem_trans h (zfNat_mem_omega n)
-
 private theorem forall_len (ht : t ∈ full.{u}) :
     (∀ i ∈ zfNat.{u} m, ZFSet.pair i t ∈ lenSet.{u}) ↔ m ≤ lh t := by
   constructor
@@ -163,7 +160,7 @@ private theorem forall_len (ht : t ∈ full.{u}) :
     by_contra hc
     exact lt_irrefl _ ((mem_lenSet ht).mp (h _ (zfNat_mem_iff.mpr (not_le.mp hc))))
   · intro h i hi
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hi)
+    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hi)
     exact (mem_lenSet ht).mpr ((zfNat_mem_iff.mp hi).trans_le h)
 
 private theorem boundF_iff (hw : IsWide V (treeOf J x)) :
@@ -257,7 +254,7 @@ private theorem orderF_iff (h : IsCoded V Q J) (hab : IsPrograms.{u} a b) (hy : 
       (hab n _).2.mpr rfl, _, zfNat_mem_omega (level n (treeOf J x)),
       (boundF_iff hwx).mpr (isBound_level hwx n), fun j hj hb ↦ ?_, fun t h7 h8 hl ↦ ?_,
       fun t h7 h8 hl ↦ ?_⟩
-    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hj)
+    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hj)
       exact (zfNat_mem_iff.mp hj).not_ge (level_le ((boundF_iff hwx).mp hb))
     · rw [mem_lenSet h7] at hl
       exact (mem_treeOf.mp (hF.low t (mem_treeOf.mpr ⟨h7, h8⟩) (not_lt.mp hl))).2
@@ -311,8 +308,8 @@ theorem orderSet_mem (hJ : J ∈ V) : orderSet Q.P Q.le J (zfNat a) (zfNat b) �
   have h3 := sucSet_mem (V := V)
   have h4 := primSet_mem (V := V)
   have h5 := finSeqs_mem' (V := V)
-  have h6 : zfNat.{u} a ∈ V := nat_mem _
-  have h7 : zfNat.{u} b ∈ V := nat_mem _
+  have h6 : zfNat.{u} a ∈ V := zfNat_mem _
+  have h7 : zfNat.{u} b ∈ V := zfNat_mem _
   have hω := omega_mem (M := V)
   refine sep_mem_of_definable ?_ (prod_mem hω hl)
   unfold OrderF BoundF SplitF Keeps

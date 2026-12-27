@@ -57,14 +57,14 @@ theorem chain (hi : I ∈ V) (ht : T ∈ V) (hf : Definable3 V F) :
   have hp := prod_mem hi ht
   have h1 := aleph1In_mem (M := V)
   let R (α h A : ZFSet.{u}) := ∀ s ∈ I, ∀ t ∈ T, ZFSet.pair s t ∈ A ↔ ∃ β ∈ α, F (apply h β) s t
-  have hd : Definable3 V R := by unfold R; zfdef [hf, def_app, app_mem]
+  have hd : Definable3 V R := by unfold R; zfdef [hf]
   obtain ⟨H, hh, hhf, he⟩ := exists_recursion_of_definable h1 isOrdinal_aleph1In
     (powersetIn_mem hp) ((mem_powersetIn hp).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩) hd
   refine ⟨_, hi, ht, hf, hh, hhf, fun α hα s hs t ht' ↦ ?_⟩
   have hαv := trans h1 hα
   have hr := restrict_mem hh hαv
   let P s t := ∃ β ∈ α, F (apply (restrict H α) β) s t
-  have hP : Definable2 V P := by unfold P; zfdef [hf, def_app, app_mem]
+  have hP : Definable2 V P := by unfold P; zfdef [hf]
   have hm := pairSep_mem hP hi ht
   have h : R α (restrict H α) (apply H α) := he α hα
     ⟨_, (mem_powersetIn hp).mpr ⟨hm, Filling.pairSep_subset⟩, fun _ hs _ ht ↦

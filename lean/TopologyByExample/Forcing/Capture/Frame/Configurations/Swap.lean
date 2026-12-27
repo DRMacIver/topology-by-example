@@ -43,7 +43,7 @@ theorem exchange_variable (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ 
   have hv := v.mem
   have hd : Definable2 V fun t y ↦ Exchanged (a.get t) (b.get t) (v.get t) y := by
     unfold Exchanged Variable.get
-    zfdef [def_app, app_mem]
+    zfdef
   refine Variable.of_def hx hm (hd.of_iff fun _ _ ↦ exchanged_iff)
     (fun _ ht ↦ exchange_mem (a.vertex ht) (b.vertex ht) (v.vertex ht)) fun j hj k hk ↦ ?_
   have h₁ := v.eq a hx hr hm

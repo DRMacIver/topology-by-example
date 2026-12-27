@@ -48,7 +48,7 @@ theorem seen_test :
   obtain ⟨F, hf, he⟩ := w.views
   refine ⟨fun K x ↦ x ∈ w.P.P ∧ x ∈ apply F K, ?_, fun K hk x ↦ ?_⟩
   · have := w.P.P_mem
-    zfdef [apply_def (V := w.world.carrier), apply_internal]
+    zfdef
   dsimp only
   rw [he _ hk, w.visible hk, ZFSet.mem_inter]
 

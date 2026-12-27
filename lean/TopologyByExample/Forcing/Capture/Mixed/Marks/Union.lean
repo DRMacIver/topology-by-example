@@ -31,7 +31,7 @@ open TransitiveModel PPointLimit TreePoset CaptureEvents
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
   {A B D F H I K X Z : ZFSet.{u}} {a b c d e p q r u z δ : ZFSet.{u}}
 
-open CapturePatterns (dom_countable ran_countable)
+open CapturePatterns (dom_countable)
 variable {N Q : ZFSet.{u}}
 
 /-- All marks in the series. -/
@@ -88,7 +88,7 @@ theorem free (hc : ∀ q ∈ Q, Clear q B) : Free B (marks Q) := by
 
 /-- The union of the marks is countable. -/
 theorem marks_small (ha : A ∈ V) : IsCountableIn V (marks Q) := by
-  have hc := ran_countable h.mem h.small
+  have hc := isCountableIn_ran_of_isCountableIn h.mem h.small
   refine isCountableIn_sUnion_of_isCountableIn (dom_mem (ran_mem h.mem))
     (dom_countable (ran_mem h.mem) hc) ?_
   intro a ha'
@@ -100,9 +100,9 @@ theorem marks_small (ha : A ∈ V) : IsCountableIn V (marks Q) := by
 
 /-- The union of the promises is countable. -/
 theorem pledges_small (ha : A ∈ V) : IsCountableIn V (pledges Q) := by
-  have hc := ran_countable h.mem h.small
+  have hc := isCountableIn_ran_of_isCountableIn h.mem h.small
   refine isCountableIn_sUnion_of_isCountableIn (ran_mem (ran_mem h.mem))
-    (ran_countable (ran_mem h.mem) hc) ?_
+    (isCountableIn_ran_of_isCountableIn (ran_mem h.mem) hc) ?_
   intro F hf
   obtain ⟨a, ha'⟩ := mem_ran.mp hf
   obtain ⟨z, hz⟩ := mem_ran.mp ha'

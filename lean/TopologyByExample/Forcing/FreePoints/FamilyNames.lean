@@ -310,7 +310,7 @@ theorem exists_small_family (hs : P.P ⊆ PartitionForcing.Small M.carrier) {w �
         fun z hz ↦ ?_⟩, fun e he p hp ↦ ?_⟩
     · obtain ⟨e, he, p, hp, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨he, hp⟩
-    · exact pair_mem_sep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨he, hp, h⟩⟩
+    · exact pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨he, hp, h⟩⟩
   have huniq {i s s'} (hs : s ∈ treeN M.carrier P.P) (hs' : s' ∈ treeN M.carrier P.P)
       (h : Row i s) (h' : Row i s') : s = s' := by
     refine ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
@@ -339,7 +339,7 @@ theorem exists_small_family (hs : P.P ⊆ PartitionForcing.Small M.carrier) {w �
   have hρ : ρ ∈ M.carrier := pairSep_mem (by zfdef [hck, hRow]) hN hP
   have hρi {s p} : ZFSet.pair s p ∈ ρ ↔ s ∈ treeN M.carrier P.P ∧ p ∈ P.P ∧
       ∃ i ∈ w, Row i s ∧ ZFSet.pair (check ∅ (ZFSet.pair i rndBinSeqs.{u})) p ∈ κ := by
-    refine pair_mem_sep.trans (and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨y, hy, i, hi, h, hKy⟩
       exact ⟨i, hi, h, (hK (hDm hi)).mp hKy ▸ hy⟩
     · rintro ⟨i, hi, h, hy⟩

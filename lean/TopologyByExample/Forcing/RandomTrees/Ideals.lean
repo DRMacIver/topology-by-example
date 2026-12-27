@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -151,7 +152,7 @@ theorem _root_.TopologyByExample.Forcing.RandomTrees.Room.exists_remove (hr : Ro
   let l : List ZFSet.{u} := [I, Y, x, z, finSubsetsIn V X]
   have hl : ∀ a ∈ l, a ∈ V := by simp [l, h.mem, hY, hx, hzV, hFV]
   obtain ⟨S, hS, -, hSl⟩ := exists_isFiniteIn_of_finite (l.finite_toSet) hl
-  obtain ⟨θ, N, hN, hSN⟩ := exists_model hS (CccPrecaliber.isCountableIn_of_finite hS
+  obtain ⟨θ, N, hN, hSN⟩ := exists_model hS (isCountableIn_of_finite hS
     (l.finite_toSet.subset fun a ha ↦ (hSl a).mp ha))
   have hlN (a) (ha : a ∈ l) : a ∈ N := hSN ((hSl a).mpr ha)
   obtain ⟨y, hy, hb⟩ := h.exists_bound hN

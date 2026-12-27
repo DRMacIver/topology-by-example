@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.Towers
@@ -73,9 +74,6 @@ def Good (N : Set ZFSet.{u}) [TransitiveModel N] (Y Δ s S : ZFSet.{u}) : Prop :
   ∃ B ∈ powersetIn N (powersetIn N ZFSet.omega), (¬ B = ∅ ∧ IsFiniteIn N B) ∧
     ∃ m ∈ omegaFunsIn N, Controls N Y Δ s S B m
 
-private theorem definable_snoc : Definable3 N fun v s i ↦ v = snoc s i :=
-  (PureDelta0.isSnoc 1 2 0).toDefinablePred
-
 theorem Table.definable_good (h : Table N W Y Δ) : Definable2 N (Good N Y Δ) := by
   have h₁ := h.mem
   have h₂ := h.values
@@ -89,7 +87,7 @@ theorem Table.definable_good (h : Table N W Y Δ) : Definable2 N (Good N Y Δ) :
     (∃ l ∈ i, ZFSet.pair k l ∈ m) → k ⊆ i ∧ ∃ c ∈ millerP N, ∃ A ∈ Y,
       ZFSet.pair c (ZFSet.pair (dom s) A) ∈ Δ ∧ (∀ w ∈ S, w ⊆ v ∨ v ⊆ w → w ∈ c) ∧
         ∀ w ∈ A, ∃ y ∈ B, ∀ j ∈ k, (j ∈ w ↔ j ∈ y) := by
-    zfdef [definable1_isFiniteIn (M := N), definable_snoc (N := N)]
+    zfdef [definable1_isFiniteIn (M := N), definable_snoc (V := N)]
   exact hd
 
 omit [TransitiveModel N] in
@@ -274,7 +272,7 @@ theorem Table.select (h : Table N W Y Δ) (hS : S ∈ N)
     (∃ l ∈ i, ZFSet.pair k l ∈ m) → k ⊆ i ∧ ∃ c ∈ millerP N, ∃ A ∈ Y,
       ZFSet.pair c (ZFSet.pair (dom s) A) ∈ Δ ∧ (∀ w ∈ S, w ⊆ v ∨ v ⊆ w → w ∈ c) ∧
         ∀ w ∈ A, ∃ y ∈ B, ∀ j ∈ k, (j ∈ w ↔ j ∈ y) := by
-      zfdef [definable1_isFiniteIn (M := N), definable_snoc (N := N)]
+      zfdef [definable1_isFiniteIn (M := N), definable_snoc (V := N)]
     exact this
   exact select_two (finSeqs_mem_of_mem omega_mem)
     (powersetIn_mem (powersetIn_mem omega_mem)) omegaFunsIn_mem hP fun s hs ↦

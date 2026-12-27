@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.RandomTrees.Lift
 public import TopologyByExample.Forcing.TreePoset.Fusion

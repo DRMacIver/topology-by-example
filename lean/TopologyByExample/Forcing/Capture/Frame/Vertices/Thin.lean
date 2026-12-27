@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable predense subfamilies
@@ -46,7 +47,7 @@ theorem Forest.complete (hj : Forest V J) (hm : m ∈ ZFSet.omega) (hd : D ∈ V
   have hjv := hj.mem
   have h : Definable1 V fun e ↦ ∀ d ∈ D, ¬ Compatible J m d e := by
     unfold Compatible
-    zfdef [def_app, app_mem, definable_common]
+    zfdef [definable_common]
   have ha := sep_mem_of_definable h (funs_mem hm hj.mem)
   refine ⟨_, union_mem hd ha, ⟨fun e he ↦ ?_, fun p hp ↦ ?_⟩, fun d hd e he hc ↦ ?_⟩
   · exact (ZFSet.mem_union.mp he).elim (hD e) fun h ↦ ZFSet.mem_funs.mp (ZFSet.mem_sep.mp h).1
@@ -66,7 +67,7 @@ theorem thin (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D) :
     ∃ δ ∈ aleph1In V, ∃ E ∈ V, E ⊆ D ∧ IsCountableIn V E ∧
       ZFSet.pair m E ∈ marks c.sequence δ := by
   have hs : D ⊆ finSeqs (sacksP V) :=
-    fun _ h ↦ mem_finSeqs.mpr ⟨_, hm, enlarge (hD.1 _ h) c.forest.sub⟩
+    fun _ h ↦ mem_finSeqs.mpr ⟨_, hm, isFunc_mono_right (hD.1 _ h) c.forest.sub⟩
   obtain ⟨δ, hδ, hne, h, hg⟩ := c.plan.closedGuess hd hs (c.def_reflects hm hd)
     (c.reflects hm hd hD)
   have hj := c.start hδ
@@ -75,14 +76,14 @@ theorem thin (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D) :
   have hc := c.plan.code_mem
   have hv := trans (omega_mem (M := V)) hm
   let R (d : ZFSet.{u}) := ZFSet.IsFunc m (c.before δ) d ∧ apply c.plan.code d ∈ δ
-  have hr : Definable1 V R := by unfold R; zfdef [def_app, app_mem]
+  have hr : Definable1 V R := by unfold R; zfdef
   let E := ZFSet.sep R D
   have he : E ∈ V := sep_mem_of_definable hr hd
   have hE : Predense (c.before δ) m E := by
     refine ⟨fun _ he ↦ (ZFSet.mem_sep.mp he).2.1, fun p hp ↦ ?_⟩
     obtain ⟨α, hα, d, hd, hc, hf, h⟩ := c.reflected hm hδ hne h hp
     have hsub : c.before α ⊆ c.before δ := history_mono (sub_stage hδ hα)
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨hd, enlarge hf hsub, sub_stage hδ hα hc⟩,
+    exact ⟨_, ZFSet.mem_sep.mpr ⟨hd, isFunc_mono_right hf hsub, sub_stage hδ hα hc⟩,
       fun _ hi ↦ (h _ hi).mono hsub⟩
   have hec := isCountableIn_of_subset he (funs_mem hm hjv)
     (fun _ h ↦ ZFSet.mem_funs.mpr (hE.1 _ h)) (countable_power hm hjv (c.count_before hδ))
@@ -94,7 +95,7 @@ theorem thin (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D) :
     obtain ⟨hd, hf, h⟩ := ZFSet.mem_sep.mp h
     exact ⟨⟨_, hm, hf⟩, (hg d (hs hd)).mpr ⟨hd, h⟩⟩
   rintro ⟨⟨n, hn, hf⟩, h⟩
-  obtain ⟨hd, h⟩ := (hg d (mem_finSeqs.mpr ⟨_, hn, enlarge hf hj.sub⟩)).mp h
+  obtain ⟨hd, h⟩ := (hg d (mem_finSeqs.mpr ⟨_, hn, isFunc_mono_right hf hj.sub⟩)).mp h
   have he := (dom_eq_of_isFunc hf).symm.trans (dom_eq_of_isFunc (hD.1 d hd))
   exact ZFSet.mem_sep.mpr ⟨hd, he ▸ hf, h⟩
 

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Internal Cantor–Schröder–Bernstein for labelling countable levels
@@ -23,8 +24,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
 
-open CaptureVertices (def_app app_mem graph)
-
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {A B f g : ZFSet.{u}}
 
@@ -36,7 +35,7 @@ private theorem fix (ha : A ∈ V) (hb : B ∈ V) (hf : f ∈ V) (hg : g ∈ V)
   let Q (X : ZFSet.{u}) x := ∀ y ∈ B, apply g y = x → ∃ z ∈ X, apply f z = y
   have hQ : Definable2 V Q := by
     unfold Q
-    zfdef [def_app, app_mem]
+    zfdef
   have mono {X Y : ZFSet.{u}} (hxy : X ⊆ Y) {x} (h : Q X x) : Q Y x := by
     intro y hy he
     obtain ⟨z, hz, hf⟩ := h y hy he
@@ -77,7 +76,7 @@ theorem bijection_of_injections (ha : A ∈ V) (hb : B ∈ V) (h : HasInjectionI
   let P x y := (x ∈ R ∧ apply f x = y) ∨ (x ∉ R ∧ apply g y = x)
   have hp : Definable2 V P := by
     unfold P
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨e, he, ht, hall⟩ := exists_selector_of_definable ha hb hp (by
     intro x hx
     by_cases h : x ∈ R
@@ -108,10 +107,10 @@ theorem bijection_of_injections (ha : A ∈ V) (hb : B ∈ V) (h : HasInjectionI
   by_cases h : apply g y ∈ R
   · obtain ⟨x, hx, rfl⟩ := (key _ hy).mp h
     have hxa := hRA hx
-    exact ⟨x, hxa, by rw [rr x hxa hx]; exact graph ht hxa⟩
+    exact ⟨x, hxa, by rw [rr x hxa hx]; exact pair_apply_mem_of_isFunc ht hxa⟩
   have hv := apply_mem_codomain gi.1 hy
   have heq := gi.apply_inj (apply_mem_codomain ht hv) hy (back _ hv h)
-  have hmem := graph ht hv
+  have hmem := pair_apply_mem_of_isFunc ht hv
   rw [heq] at hmem
   exact ⟨_, hv, hmem⟩
 

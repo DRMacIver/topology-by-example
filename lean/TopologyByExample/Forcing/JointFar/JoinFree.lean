@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.JointFar.Join
 public import TopologyByExample.Forcing.JointFar.Ultra
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!
@@ -39,10 +42,6 @@ open TransitiveModel IndependentSplitting
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B C F W X z R R' : ZFSet.{u}}
 
 /-! ### Sets around an ultrafilter -/
-
-private theorem inter_left : A ∩ C ⊆ A := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-
-private theorem inter_right : A ∩ C ⊆ C := fun _ h ↦ (ZFSet.mem_inter.mp h).2
 
 theorem IsUltra.of_around (S : FarRel V R) (h : IsUltra V z) (hW : W ∈ reals V)
     (h' : Around V R z W) : W ∈ z :=
@@ -127,7 +126,7 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
   have hU : Definable1 V U := by
     refine .and ?_ (.and ?_ ?_)
     · zfdef
-    · exact .ball' (.var 0) (.ball' (.var 1) (.mem' (defTerm_inter (.var 1) (.var 0)) (.var 2)))
+    · exact .ball' (.var 0) (.ball' (.var 1) (.mem' (.inter (.var 1) (.var 0)) (.var 2)))
     · exact .ball' (.const hP) (.or (.mem' (.var 0) (.var 1))
         (.mem' (defTerm_co (.var 0)) (.var 1)))
   have hUi {y} (hy : y ∈ powersetIn V (reals V)) (h : U y) : IsUltra V y :=
@@ -143,13 +142,13 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
             (∀ ξ ∈ t, ∀ a ∈ reals V, ZFSet.pair ξ a ∈ A → n ∈ a) → n ∈ X) (reals V)
       have hF : F ∈ V := sep_mem_of_definable (by zfdef) hP
       have h0 : ∅ ∈ finSubsetsIn V (aleph1In V) :=
-        fin_of_subset h1 (by simp) (ZFSet.empty_subset _)
+        mem_finSubsetsIn_of_finite h1 (by simp) (ZFSet.empty_subset _)
       have hsing {ξ} (hξ : ξ ∈ aleph1In V) : {ξ} ∈ finSubsetsIn V (aleph1In V) :=
-        fin_of_subset h1 (by simp) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hξ
+        mem_finSubsetsIn_of_finite h1 (by simp) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hξ
       have hun {s t} (hs : s ∈ finSubsetsIn V (aleph1In V))
           (ht : t ∈ finSubsetsIn V (aleph1In V)) : s ∪ t ∈ finSubsetsIn V (aleph1In V) :=
-        fin_of_subset h1 (((CccPrecaliber.finite_of_mem_fin h1 hs).union
-          (CccPrecaliber.finite_of_mem_fin h1 ht)).subset fun x hx ↦ ZFSet.mem_union.mp hx)
+        mem_finSubsetsIn_of_finite h1 (((finite_of_mem_finSubsetsIn h1 hs).union
+          (finite_of_mem_finSubsetsIn h1 ht)).subset fun x hx ↦ ZFSet.mem_union.mp hx)
           fun x hx ↦ (ZFSet.mem_union.mp hx).elim (((mem_finSubsetsIn h1).mp hs).2.1 ·)
             (((mem_finSubsetsIn h1).mp ht).2.1 ·)
       have hpart {s} (hs : s ∈ finSubsetsIn V (aleph1In V)) : s ∈ V ∧ s ⊆ aleph1In V ∧
@@ -198,12 +197,12 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .bex' (.const h1) (.ball' (.const h1)
-      (.imp (.subset' (.var 1) (.var 0)) (.mem' (.var 2) (defTerm_apply hp (.var 0)))))
+      (.imp (.subset' (.var 1) (.var 0)) (.mem' (.var 2) (.apply (.const hp) (.var 0)))))
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In V := omega_subset_aleph1In ZFSet.omega_zero
   obtain ⟨z, hz, hzU, hFz⟩ := exists_isUltra hCH hF ZFSet.sep_subset (fun X hX Y hY ↦ by
     obtain ⟨hX, γ, hγ, h2⟩ := ZFSet.mem_sep.mp hX
     obtain ⟨hY, γ', hγ', h3⟩ := ZFSet.mem_sep.mp hY
-    obtain ⟨δ, hδ, h4, h5⟩ := TreePoset.exists_max hγ hγ'
+    obtain ⟨δ, hδ, h4, h5⟩ := exists_aleph1In_upper hγ hγ'
     exact ZFSet.mem_sep.mpr ⟨inter_reals hX hY, δ, hδ, fun η hη h ↦ (hpu hη).inter _
       (h2 η hη (h4.trans h)) _ (h3 η hη (h5.trans h))⟩) (fun h ↦ by
     obtain ⟨-, γ, hγ, h2⟩ := ZFSet.mem_sep.mp h
@@ -242,7 +241,7 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
   have hJ : J ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
-    exact .ball' (.const h1) (.not (.mem' (.var 1) (defTerm_apply hp (.var 0))))
+    exact .ball' (.const h1) (.not (.mem' (.var 1) (.apply (.const hp) (.var 0))))
   have hJs {K L} (hK : K ∈ reals V) (hL : L ∈ J) (hs : K ⊆ L) : K ∈ J :=
     ZFSet.mem_sep.mpr ⟨hK, fun η hη h ↦ (ZFSet.mem_sep.mp hL).2 η hη
       ((hpU η hη).1.up h (ZFSet.mem_sep.mp hL).1 hs)⟩
@@ -264,16 +263,17 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .bex' (.const hP) (.and (har.app (.var 0))
-      (.mem' (defTerm_inter (.var 1) (.var 0)) (.const hJ)))
+      (.mem' (.inter (.var 1) (.var 0)) (.const hJ)))
   obtain ⟨C, hC, hCr, hCc, hCp, hCd⟩ := S.exists_family hN hJ₁ (ZFSet.mem_sep.mpr ⟨h0r, _,
-    omega_reals, hw', hJs (inter_reals h0r omega_reals) hJ0 inter_left⟩) hz (fun K hK h ↦ by
+    omega_reals, hw', hJs (inter_reals h0r omega_reals) hJ0 zfInter_subset_left⟩) hz
+    (fun K hK h ↦ by
       obtain ⟨-, X, hX, h2, h3⟩ := ZFSet.mem_sep.mp h
       exact hJz (hzU.inter _ hK _ (hzU.of_around S' hX h2)) h3) hzU.inter omega_reals
         (hzU.around_omega h0)
   obtain ⟨O, hO, hOu⟩ := exists_unbounded_piece hC hCc h1
     (R := fun O ξ ↦ ∃ Y ∈ reals V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J)
-    (.bex' (.const hP) (.and (har.app (.var 0)) (.mem' (defTerm_inter (defTerm_inter (.var 1)
-      (defTerm_apply hA (.var 2))) (.var 0)) (.const hJ))))
+    (.bex' (.const hP) (.and (har.app (.var 0)) (.mem' (.inter (.inter (.var 1)
+      (.apply (.const hA) (.var 2))) (.var 0)) (.const hJ))))
     (fun β hβ ↦ ⟨_, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
     fun ξ hξ ↦ by
       obtain ⟨X, hX, X', hX', h2, h3, h4⟩ :=
@@ -297,38 +297,38 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
   have hJ₂ : J₂ ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
-    exact .mem' (defTerm_inter (.var 0) (.const hOV)) (.const hJ)
+    exact .mem' (.inter (.var 0) (.const hOV)) (.const hJ)
   let z' := ZFSet.sep (fun K ↦ ∃ X ∈ reals V, Around V R' z X ∧ O ∩ X ⊆ K) (reals V)
   have hz' : z' ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .bex' (.const hP) (.and (har.app (.var 0))
-      (.subset' (defTerm_inter (.const hOV) (.var 0)) (.var 1)))
+      (.subset' (.inter (.const hOV) (.var 0)) (.var 1)))
   have hz'a {X} (hX : X ∈ reals V) (h : Around V R' z X) : Around V R' z' X := by
     obtain ⟨F, hF, hFz, h⟩ := h
     obtain ⟨D, hD, h2, h3⟩ := S'.between (co_mem hX) hF h
-    exact ⟨D, hD, ZFSet.mem_sep.mpr ⟨hD, D, hD, ⟨F, hF, hFz, h3⟩, inter_right⟩, h2⟩
+    exact ⟨D, hD, ZFSet.mem_sep.mpr ⟨hD, D, hD, ⟨F, hF, hFz, h3⟩, zfInter_subset_right⟩, h2⟩
   obtain ⟨C', hC', hCr', hCc', hCp', hCd'⟩ := S'.exists_family hN' hJ₂ (ZFSet.mem_sep.mpr ⟨h0r,
-    hJs (inter_reals h0r hOr) hJ0 inter_left⟩) hz' (fun K hK h ↦ by
+    hJs (inter_reals h0r hOr) hJ0 zfInter_subset_left⟩) hz' (fun K hK h ↦ by
       obtain ⟨hK, X, hX, h2, h3⟩ := ZFSet.mem_sep.mp hK
       exact hOp hX h2 (hJs (inter_reals hOr hX) (ZFSet.mem_sep.mp h).2 fun n hn ↦
-        ZFSet.mem_inter.mpr ⟨h3 hn, inter_left hn⟩)) (fun K hK L hL ↦ by
+        ZFSet.mem_inter.mpr ⟨h3 hn, zfInter_subset_left hn⟩)) (fun K hK L hL ↦ by
       obtain ⟨hK, X, hX, h2, h3⟩ := ZFSet.mem_sep.mp hK
       obtain ⟨hL, Y, hY, h4, h5⟩ := ZFSet.mem_sep.mp hL
       refine ZFSet.mem_sep.mpr ⟨inter_reals hK hL, _, inter_reals hX hY,
         hzU.around_inter S' hX hY h2 h4, fun n hn ↦ ?_⟩
       obtain ⟨hn, hn'⟩ := ZFSet.mem_inter.mp hn
-      exact ZFSet.mem_inter.mpr ⟨h3 (ZFSet.mem_inter.mpr ⟨hn, inter_left hn'⟩),
-        h5 (ZFSet.mem_inter.mpr ⟨hn, inter_right hn'⟩)⟩) omega_reals (hz'a omega_reals hw')
+      exact ZFSet.mem_inter.mpr ⟨h3 (ZFSet.mem_inter.mpr ⟨hn, zfInter_subset_left hn'⟩),
+        h5 (ZFSet.mem_inter.mpr ⟨hn, zfInter_subset_right hn'⟩)⟩) omega_reals (hz'a omega_reals hw')
   let E := ZFSet.sep (fun ξ ↦ ∃ Y ∈ reals V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J) (aleph1In V)
   have hE : E ∈ V := by
     refine sep_mem_of_definable ?_ h1
     unfold Definable1
-    exact .bex' (.const hP) (.and (har.app (.var 0)) (.mem' (defTerm_inter
-      (defTerm_inter (.const hOV) (defTerm_apply hA (.var 1))) (.var 0)) (.const hJ)))
+    exact .bex' (.const hP) (.and (har.app (.var 0)) (.mem' (.inter
+      (.inter (.const hOV) (.apply (.const hA) (.var 1))) (.var 0)) (.const hJ)))
   obtain ⟨O', hO', hOu'⟩ := exists_unbounded_piece hC' hCc' hE
     (R := fun O' ξ ↦ O' ∩ O ∩ apply A ξ ∈ J)
-    (.mem' (defTerm_inter (defTerm_inter (.var 0) (.const hOV)) (defTerm_apply hA (.var 1)))
+    (.mem' (.inter (.inter (.var 0) (.const hOV)) (.apply (.const hA) (.var 1)))
       (.const hJ))
     (fun β hβ ↦
       let ⟨ξ, hξ, h, h'⟩ := hOu β hβ

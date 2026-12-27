@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
@@ -29,7 +31,6 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Hechler CccPrecaliber
-open TopologyByExample.Forcing (pair_apply)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {F O R I W e : ZFSet.{u}}
 
@@ -106,7 +107,7 @@ theorem exists_map (h : IsCentring N O R I W) (hO : O ∈ N) : ∃ c ∈ N,
     pairSep_mem (by tvdef) omega_mem hO, fun p hp ↦ ?_, fun n hn p hp q hq h1 h2 ↦ ?_⟩
   · obtain ⟨a, ha, h1⟩ := h.total p hp
     exact ⟨_, apply_mem_codomain hff ha, pair_mem_pairSep.mpr
-      ⟨apply_mem_codomain hff ha, hp, a, ha, pair_apply hff ha, h1⟩⟩
+      ⟨apply_mem_codomain hff ha, hp, a, ha, pair_apply_mem_of_isFunc hff ha, h1⟩⟩
   · obtain ⟨-, -, a, ha, h3, h4⟩ := pair_mem_pairSep.mp h1
     obtain ⟨-, -, b, hb, h5, h6⟩ := pair_mem_pairSep.mp h2
     obtain rfl := hfi a ha b hb n hn h3 h5
@@ -181,7 +182,7 @@ theorem exists_sep {x i B p : ZFSet.{u}} (h : Avoid.Codes N x i B) (hp : p ∈ c
         exact hd η hη (he ▸ hξ)
       · exact ih (fun ζ hζ ↦ hZp ζ (.inr hζ)) h1
   choose! k hk h1 h2 using key
-  obtain ⟨A, hA, hAk⟩ := exists_fin (M := N) omega_mem (hT.image k) (by
+  obtain ⟨A, hA, hAk⟩ := exists_mem_finSubsetsIn (M := N) omega_mem (hT.image k) (by
     rintro _ ⟨ξ, hξ, rfl⟩
     exact hk ξ hξ)
   refine ⟨A, hA, fun ξ _ ↦ ⟨fun h3 ↦ ⟨k ξ, (hAk _).mpr ⟨ξ, h3, rfl⟩, h1 ξ h3⟩, fun h3 j hj ↦ ?_⟩⟩

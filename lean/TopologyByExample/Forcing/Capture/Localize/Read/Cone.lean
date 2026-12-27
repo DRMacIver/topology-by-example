@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Localize.Read.Word
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Local
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A cone of Borel word names
@@ -68,8 +69,9 @@ theorem Reads.valid {hG : IsGeneric P G} (h : Reads hG X m H F E)
   have ht' : t ∈ tuples (M.extend _ hG).carrier X m := by rw [tuples_ext hs hx hm]; exact ht
   have hff := hf.value (hs ha.values) ht'
   constructor
-  · have ha := hf.allowed _ ht' (graph hff hj)
-    obtain ⟨q, hq, hl, hv⟩ := h.code.meet hG.toIsFilter hp ((h.value _ ha _ ht).mpr (graph hff hj))
+  · have ha := hf.allowed _ ht' (pair_apply_mem_of_isFunc hff hj)
+    obtain ⟨q, hq, hl, hv⟩ :=
+      h.code.meet hG.toIsFilter hp ((h.value _ ha _ ht).mpr (pair_apply_mem_of_isFunc hff hj))
     exact ⟨_, hG.subset hq, hl, _, apply_mem_codomain hff hj, ha, hv⟩
   intro x _ y _ h₁ h₂ hx hy
   exact (isFunction_of_isFunc hff).2 j x y

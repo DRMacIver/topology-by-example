@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Fusion
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -146,8 +147,8 @@ theorem exists_dense_param_big (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (
             Decided d S' := by
   have hst := definable_stepOn (D := D) hMV hT hY
   have h0 := empty_mem V
-  have hkV := nat_mem (V := V) k
-  have hnV := nat_mem (V := V) n₀
+  have hkV := zfNat_mem (M := V) k
+  have hnV := zfNat_mem (M := V) n₀
   have hR : Definable2 V fun l S' ↦ ∃ m ∈ V, m = zfNat n₀ ∧ ∃ e ∈ V, e = ∅ ∧
       D.StepOn V T Y S' e m l S' := by
     zfdef [hst]

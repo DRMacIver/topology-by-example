@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.Coideal
 import TopologyByExample.Forcing.HigherSouslin.Cardinals
 import TopologyByExample.Forcing.HigherSouslin.Chains
@@ -57,10 +58,6 @@ theorem definable_beyond3 : Definable3 N (fun y m X ↦ y = beyond m X) := by
     fun hk ↦ h.2 k (mem_beyond.mp hk).1 (mem_beyond.mp hk).2⟩, fun (h : ρ 0 = _) ↦ h ▸
       ⟨fun _ hk ↦ mem_beyond.mp hk, fun _ h1 h2 ↦ mem_beyond.mpr ⟨h1, h2⟩⟩⟩
 
-/-- The one-term extension is a definable function. -/
-theorem definable_snoc3 : Definable3 N (fun y s k ↦ y = snoc s k) :=
-  (PureDelta0.isSnoc 1 2 0).toDefinablePred
-
 section Terms
 
 variable {a b : (ℕ → ZFSet.{u}) → ZFSet.{u}}
@@ -72,10 +69,6 @@ theorem dt_code (ha : DefTerm N a) (hb : DefTerm N b) : DefTerm N (fun ρ ↦ co
 /-- Tails of definable terms are definable terms. -/
 theorem dt_tail (ha : DefTerm N a) (hb : DefTerm N b) : DefTerm N (fun ρ ↦ tail (a ρ) (b ρ)) :=
   .app2 definable_tail3 (fun _ h _ h' ↦ Mathias.tail_mem h h') ha hb
-
-/-- One-term extensions of definable terms are definable terms. -/
-theorem dt_snoc (ha : DefTerm N a) (hb : DefTerm N b) : DefTerm N (fun ρ ↦ snoc (a ρ) (b ρ)) :=
-  .app2 definable_snoc3 (fun _ h _ h' ↦ extBin_mem h h') ha hb
 
 end Terms
 
@@ -113,7 +106,7 @@ theorem hPure_decision (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → Prop
   have hBN := hB.mem
   have hQ : Definable1 N Q := hR.app (.var 0) (dt_tail (.var 0) (.const hBN))
   have hQs : Definable2 N (fun t X ↦ Q t ∨ ∀ k ∈ X, ¬ Q (snoc t k)) := by
-    zfdef [hQ, dt_snoc (.var 1) (.var 0)]
+    zfdef [hQ, DefTerm.snoc (.var 1) (.var 0)]
   obtain ⟨C, hC, hCB, hC'⟩ := hFusion hH hB hQs
     (fun t X Y _ _ _ _ hYX h' ↦ h'.imp_right fun h' k hk ↦ h' k (hYX hk)) fun t X ht hX hXB ↦ by
       by_cases hq : Q t
@@ -121,7 +114,7 @@ theorem hPure_decision (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → Prop
       have htN : t ∈ N := trans (finSeqs_mem_of_mem omega_mem) hX.seq
       let Y := ZFSet.sep (fun k ↦ Q (snoc t k)) B
       have hd : Definable1 N (fun k ↦ Q (snoc t k)) :=
-        hQ.app (dt_snoc (.const htN) (.var 0))
+        hQ.app (DefTerm.snoc (.const htN) (.var 0))
       have hYN : Y ∈ N := sep_mem_of_definable hd hBN
       rcases hH.split X hX.part Y hYN with hY | hY
       · have hYX : X ∩ Y ⊆ X := fun _ h ↦ (ZFSet.mem_inter.mp h).1

@@ -36,7 +36,7 @@ theorem inverse_closed (hp : P ∈ V) (hb : B ∈ V) (h : SigmaClosed V P B)
     (hq : Q ∈ V) (hf : f ∈ V) (hff : ZFSet.IsFunc P Q f) :
     ∃ C ∈ V, SigmaClosed V Q C ∧ ∀ A, A ∈ C ↔ A ∈ V ∧ A ⊆ Q ∧ pre P f A ∈ B := by
   let R (A : ZFSet.{u}) := ∃ D ∈ B, ∀ t ∈ P, t ∈ D ↔ apply f t ∈ A
-  have hr : Definable1 V R := by unfold R; zfdef [def_app, app_mem]
+  have hr : Definable1 V R := by unfold R; zfdef
   let C := ZFSet.sep R (powersetIn V Q)
   have he (A) : R A ↔ pre P f A ∈ B := by
     refine ⟨fun ⟨D, hd, he⟩ ↦ ?_, fun h ↦ ⟨_, h, fun _ ht ↦
@@ -64,7 +64,7 @@ theorem inverse_closed (hp : P ∈ V) (hb : B ∈ V) (h : SigmaClosed V P B)
   refine (hc _).mpr ⟨sUnion_mem hd, fun t ht ↦ ?_, ?_⟩
   · obtain ⟨A, ha, ht⟩ := ZFSet.mem_sUnion.mp ht
     exact ((hc _).mp (hs ha)).2.1 ht
-  have hr' : Definable2 V fun A t ↦ apply f t ∈ A := by zfdef [def_app, app_mem]
+  have hr' : Definable2 V fun A t ↦ apply f t ∈ A := by zfdef
   have e : pre P f (ZFSet.sUnion D) = ZFSet.sep (fun t ↦ ∃ A ∈ D, apply f t ∈ A) P := by
     ext t
     rw [pre, ZFSet.mem_sep, ZFSet.mem_sUnion, ZFSet.mem_sep]

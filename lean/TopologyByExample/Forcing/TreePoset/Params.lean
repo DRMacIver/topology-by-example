@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 

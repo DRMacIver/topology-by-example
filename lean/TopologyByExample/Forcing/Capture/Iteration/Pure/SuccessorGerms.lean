@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.ChooseLabels
 public import TopologyByExample.Forcing.Capture.Frame.Events.NameGermMap
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Projecting germs across a guided successor
@@ -32,7 +33,7 @@ variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   (B : GuideLink I W X) (Z : I.prev.poset.Name) {ha : Answers I.prev I}
 
 /-- Every graph of every name is sent to a label computed in the prefix. -/
-def Selects (K : GermMap (ha.pureHom (sub_succ _)) T T') :=
+def Selects (K : GermMap (ha.pureHom (subset_insert_self _)) T T') :=
   ∀ (a : I.augmented.ElementName T) E, a.Realizes E →
     ∀ G, ∀ hg : IsGeneric I.prev.poset G,
       ∀ H, ∀ hh : IsGeneric (C.sys.tail I.prev.mem) H,
@@ -42,7 +43,7 @@ def Selects (K : GermMap (ha.pureHom (sub_succ _)) T T') :=
 /-- A uniform guide table yields a represented map of germs at a successor. -/
 theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T ∈ M.carrier)
     (ht' : T' ∈ M.carrier) (h : Labels I W Z T T') :
-    ∃ K : GermMap (ha.pureHom (sub_succ _)) T T', (∃ D ∈ M.carrier, K.Represents D) ∧
+    ∃ K : GermMap (ha.pureHom (subset_insert_self _)) T T', (∃ D ∈ M.carrier, K.Represents D) ∧
       B.Selects Z K := by
   obtain ⟨R, hr, hn, he⟩ := B.choose_labels Z hc ht ht' h
   have hm (A) (hA : A ∈ graphs I.augmented T) (x : I.prev.augmented.Generics) :
@@ -58,7 +59,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
       B.LocalLabel Z hg hh hQ T T' A k (val (joint G H) (apply R A)) :=
     B.local_of_choice Z hg hh hx hQ hsk ht ((graph_iff ht).mpr ⟨a, hA⟩)
       (he A ((mem_graphs ht).mpr ⟨a, hA⟩) G hg H hh hx)
-  obtain ⟨K, hd, hv⟩ := GermMap.of_names (f := ha.pureHom (sub_succ _)) ht ht' hr hn hm
+  obtain ⟨K, hd, hv⟩ := GermMap.of_names (f := ha.pureHom (subset_insert_self _)) ht ht' hr hn hm
       (by
         rintro a b A D hA hD ⟨J, hx⟩
         obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
@@ -67,7 +68,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
         obtain ⟨Q, hQ, hl⟩ := h G hg
         exact (LocalLabel.eq_iff hx (hl _ hk) (local_at a A hA hg hh hx hQ hsk)
           (local_at b D hD hg hh hx hQ hsk) ha hc hk hsk ht hA hD).trans
-            (a.eventually_eq b (hx.point.comp (ha.pureHom (sub_succ _)))).symm)
+            (a.eventually_eq b (hx.point.comp (ha.pureHom (subset_insert_self _)))).symm)
       (by
         rintro a A hA t hv ⟨J, hx⟩
         obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
@@ -79,7 +80,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
   rw [hv a E hE]
   exact he E ((mem_graphs ht).mpr ⟨a, hE⟩) G hg H hh hx
 
-variable {B Z} {K : GermMap (ha.pureHom (sub_succ _)) T T'}
+variable {B Z} {K : GermMap (ha.pureHom (subset_insert_self _)) T T'}
 
 /-- A variable read jointly with others at the last step receives the
 same label as the one used to define the map. -/

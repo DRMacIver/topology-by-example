@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -63,7 +64,7 @@ theorem JointSetting.exists_catch (S : JointSetting V E Z k B) (hR : R ∈ E)
     (P := fun α W ↦ (∃ ξ ∈ aleph1In V, In k ξ (apply B α) ∧ Inside V R k ξ W) ∧
       ¬ Hits k B p D γ W)
     (.and (.bex' (.const h1) (.and
-      (.mem' (.pair (.var 0) (defTerm_apply hB (.var 1))) (.const hk))
+      (.mem' (.pair (.var 0) (.apply (.const hB) (.var 1))) (.const hk))
       (definable_inside hk (.const hRV) (.var 0) (.var 2)))) (.not (hHits.app (.var 1))))
     fun α hα ↦ by
       obtain ⟨ξ, hξ, hξB, W, hW, hi, h⟩ := hno α hα
@@ -77,7 +78,7 @@ theorem JointSetting.exists_catch (S : JointSetting V E Z k B) (hR : R ∈ E)
       exact ⟨_, hα, _, apply_mem_codomain hGf hα,
         pair_apply_mem hGF ((dom_eq_of_isFunc hGf).symm ▸ hα), trivial, ZFSet.mem_insert _ _⟩
   -- a condition with this promise
-  obtain ⟨β, hβ, hpβ, hγβ⟩ := exists_max (mem_jconds hp).2.1 hγ
+  obtain ⟨β, hβ, hpβ, hγβ⟩ := exists_aleph1In_upper (mem_jconds hp).2.1 hγ
   have hs : ({ZFSet.pair R G} : ZFSet.{u}) ∈ ctbl V (jproms V E k B) := by
     have h := trans S.jproms_mem hGp
     exact (mem_ctbl S.jproms_mem).mpr ⟨singleton_mem h, fun x hx ↦

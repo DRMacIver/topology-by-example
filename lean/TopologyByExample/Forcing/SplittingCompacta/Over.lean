@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -124,7 +125,7 @@ theorem splittingOver_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr :
         intro z hz
         obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hEr hz)
         rw [← H.aleph] at hx hy
-        obtain ⟨γ, hγ, h₁, h₂⟩ := exists_upper hx hy
+        obtain ⟨γ, hγ, h₁, h₂⟩ := exists_mem_aleph1In_above hx hy
         exact ⟨γ, hγ, x, h₁, y, h₂, rfl⟩)
     rw [H.aleph] at hβ
     obtain ⟨a, -, -, h⟩ := H.exists_stage hκ hE hEr

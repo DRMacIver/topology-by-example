@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # One-step data for an iteration of projections of names
@@ -48,7 +49,7 @@ structure LabelPlan (K : C.Iter f δ) (o Y E : ZFSet.{u}) where
   answers : ∀ {i j} (I : C.Iter f i) (J : C.Iter f j), o ⊆ i → i ⊆ j → j ⊆ δ → Answers I J
   /-- The given one-step operations. -/
   one : ∀ {i} (J : C.Iter f (insert i i)) (ho : o ⊆ i) (hj : insert i i ⊆ δ),
-    GermMap ((answers J.prev J ho (sub_succ i) hj).pureHom (sub_succ i))
+    GermMap ((answers J.prev J ho (subset_insert_self i) hj).pureHom (subset_insert_self i))
       (apply Y (insert i i)) (apply Y i)
   /-- Each operation is represented by the given table. -/
   table : ∀ {i} (J : C.Iter f (insert i i)) (ho : o ⊆ i) (hj : insert i i ⊆ δ),

@@ -50,8 +50,7 @@ theorem def_edge (P : ForcingPoset V) (hx : X ∈ V) (hc : C ∈ V) (hf : F ∈ 
     Definable2 V (Edge P X C F f) := by
   have hp := P.P_mem
   unfold Edge triple
-  zfdef [definable_le P, def_compat P, CaptureIteration.apply_def (V := V),
-    CaptureIteration.apply_internal (V := V)]
+  zfdef [definable_le P, def_compat P]
 
 /-- Membership in the reached set at zero and successors. -/
 structure Path (P : ForcingPoset V) (D X : ZFSet.{u}) (U : ℕ → ForcingPoset V)

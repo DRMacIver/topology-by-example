@@ -73,7 +73,7 @@ theorem eventually_thin (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
   have hp := P.P_mem
   have hd : Definable3 M.carrier fun s α t ↦
       ∃ p ∈ P.P, L p s ∧ CaptureEvents.Forces P (apply g α) p t := by
-    zfdef [h.definable, def_forces P, def_app, app_mem]
+    zfdef [h.definable, def_forces P]
   refine CaptureRank.union hx (trans omega_mem hm) h.mem h.count hd fun s hs ↦ ?_
   have hv := trans h.mem hs
   have hd' : Definable2 M.carrier fun α t ↦

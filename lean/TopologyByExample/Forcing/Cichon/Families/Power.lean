@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
@@ -67,7 +68,7 @@ theorem power_to_baire : HasInjectionIn N (TransitiveModel.powersetIn N omega) (
   have hd : Definable2 N (fun a g => ∀ n ∈ omega, n ∈ a ↔ pair n (zfNat 0) ∈ g) :=
     ((Delta0Pred.ball_const ht hw ((Delta0Pred.mem hn 0 2).iff
       (Delta0Pred.pair_mem ht hn 0 1 3))).spec (ht hw (zfNat_mem_omega 0))).toDefinable
-  refine hasInjectionIn_of_uniqueCode (TransitiveModel.powersetIn_mem hw) omegaFunsIn_mem hd
+  refine hasInjectionIn_of_selector (TransitiveModel.powersetIn_mem hw) omegaFunsIn_mem hd
     (fun _ ha => zero_set ha) ?_
   intro a ha b hb g _ h k
   have hs := ((TransitiveModel.mem_powersetIn hw).mp ha).2

@@ -100,8 +100,7 @@ theorem suitable_def (hs : Stored V S B) : Definable1 V (Suitable S B) := by
 theorem allowed_def : Definable2 V Allowed := by
   have hω := omega_mem (M := V)
   unfold Allowed atoms atLetter scope
-  zfdef [def_app, app_mem,
-    internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
 
 theorem earlier_def (hd : Definable2 V K) : Definable3 V (Earlier K) := by
   have hω := omega_mem (M := V)
@@ -112,15 +111,15 @@ theorem screen_def (D : Device.{u}) (hq : q ∈ V) (hd : Definable2 V K) :
     Definable2 V fun x ↦ Screen D q K (unpack x).1 (unpack (unpack x).2).1
       (unpack (unpack x).2).2 := by
   unfold Screen atLetter atoms fields Device.bounded Device.faint bound input
-  zfdef [earlier_def hd, D.first.defn (V := V), D.second.defn (V := V), def_app, app_mem,
-    internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  zfdef [earlier_def hd, D.first.defn (V := V), D.second.defn (V := V), internal_left.mem,
+    internal_left.defn, internal_right.mem, internal_right.defn]
 
 theorem works_def (D : Device.{u}) (hq : q ∈ V) (hd : Definable2 V K) :
     Definable2 V fun x ↦ Works D q K (unpack (unpack x).1).1 (unpack (unpack x).1).2
       (unpack (unpack x).2).1 (unpack (unpack x).2).2 := by
   unfold Works atoms atLetter yes fields Device.pass tolerance input
-  zfdef [earlier_def hd, hd, D.third.defn (V := V), def_app, app_mem,
-    internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  zfdef [earlier_def hd, hd, D.third.defn (V := V), internal_left.mem, internal_left.defn,
+    internal_right.mem, internal_right.defn]
 
 theorem basic_def (hr : Reserve V P J K) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 V R) : Definable1 V fun x ↦ J (R x) := by

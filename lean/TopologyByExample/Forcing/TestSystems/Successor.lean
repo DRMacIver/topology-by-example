@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TestSystems.LastValue
 public import TopologyByExample.Forcing.TestSystems.Limit
 import TopologyByExample.Forcing.LaverHitting.Successor
@@ -281,15 +282,10 @@ end Relative
 /-- The set which makes the bad tests of `T` bad from the first stage on. -/
 private noncomputable def base (T : TestSystem.{u}) : ZFSet.{u} := ZFSet.prod {∅} T.bad
 
-private theorem restrict_zero (r : ZFSet.{u}) : restrict r ∅ = ∅ := by
-  refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-  obtain ⟨-, y, hy, -⟩ := mem_restrict.mp hz
-  exact ZFSet.notMem_empty y hy
-
 private theorem badAt_base : BadAt ∅ (base T) = fun _ a ↦ a ∈ T.bad := by
   funext w a
   unfold BadAt base
-  rw [restrict_zero, ZFSet.pair_mem_prod]
+  rw [restrict_empty_right, ZFSet.pair_mem_prod]
   exact propext ⟨fun h ↦ h.2, fun h ↦ ⟨ZFSet.mem_singleton.mpr rfl, h⟩⟩
 
 private theorem systemAt_base (hK : ∃ t, t ∈ K) : systemAt T ∅ (base T) K = T := by
@@ -311,7 +307,7 @@ private theorem badName_base (S : CSIterSpec M κ) (hI : T.IsIn M.carrier)
   down t t' a hle h := by
     obtain ⟨-, ha⟩ := ZFSet.pair_mem_prod.mp h
     refine ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr ?_, ha⟩
-    rw [← res_self hle.mem_left, restrict_zero]
+    rw [← res_self hle.mem_left, restrict_empty_right]
   up t a b h h1 := by
     obtain ⟨ht, ha⟩ := ZFSet.pair_mem_prod.mp h1
     exact ZFSet.pair_mem_prod.mpr ⟨ht, not_not.mp fun hb ↦ hJ.up a b h hb ha⟩

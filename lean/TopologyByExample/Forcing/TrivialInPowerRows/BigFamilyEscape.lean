@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperModels.BigFamilyRows
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FilterMiller.Decide
@@ -113,7 +114,7 @@ private theorem ev_puts : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tables V → ∀ i 
 set by extensions with the same stem. -/
 private theorem ev_putNumbers : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tables V → ∀ p t, cd p ∈ N →
     ZFSet.sep (fun i ↦ ∃ d, RealP V d ∧ Cond d t ∧ Below' d p ∧ Puts V T i d) ZFSet.omega ∈ N) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have h2 : DefinablePred V (fun ρ ↦ Puts V (ρ 2) (ρ 1) (dp (ρ 0))) :=
     (def_puts.reindex (fun | 0 => 2 | 1 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨c, hc, h⟩ := code_sections (V := V) (domains := [tables V,

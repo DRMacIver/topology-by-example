@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.StepSize
 public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable ranks for the generated sets
@@ -47,7 +48,7 @@ theorem exists_ranks (h : CaptureEvents.Basis V T G) : ∃ r, Ranks V T G r := b
   let Add (r α A : ZFSet.{u}) := ∃ β ∈ α, Next V T G (apply r β) A
   have had : Definable3 V Add := by
     unfold Add
-    zfdef [def_next ht h.mem, def_app, app_mem]
+    zfdef [def_next ht h.mem]
   have hd : Definable3 V fun α r Y ↦ ∀ A ∈ powersetIn V T, A ∈ Y ↔ Add r α A := by
     zfdef [had]
   obtain ⟨r, hr, hf, hh⟩ := exists_recursion_of_definable aleph1In_mem isOrdinal_aleph1In
@@ -90,13 +91,13 @@ theorem appears : A ∈ ZFSet.sUnion (ran r) ↔ ∃ α ∈ aleph1In V, A ∈ ap
     obtain ⟨α, hα, rfl⟩ := (CohenSymmetry.range_iff h.func).mp hy
     exact ⟨_, hα, ha⟩
   rintro ⟨α, hα, ha⟩
-  exact ⟨_, mem_ran.mpr ⟨_, graph h.func hα⟩, ha⟩
+  exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc h.func hα⟩, ha⟩
 
 /-- The ranks of a countable family admit a common countable bound. -/
 theorem bounded (hc : C ∈ V) (hs : C ⊆ ZFSet.sUnion (ran r)) (hcnt : IsCountableIn V C) :
     ∃ β ∈ aleph1In V, C ⊆ apply r β := by
   have hr := h.mem
-  have hd : Definable2 V fun A α ↦ A ∈ apply r α := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun A α ↦ A ∈ apply r α := by zfdef
   obtain ⟨β, hβ, hh⟩ := bound_requests hc hcnt hd fun _ ha ↦ h.appears.mp (hs ha)
   refine ⟨_, hβ, fun A ha ↦ ?_⟩
   obtain ⟨α, hα, he⟩ := hh _ ha

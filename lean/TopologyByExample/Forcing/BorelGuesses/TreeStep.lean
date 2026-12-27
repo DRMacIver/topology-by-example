@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BorelGuesses.Model
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.CoherentTree.Truth
@@ -149,7 +150,7 @@ private theorem exists_heights₂ (r₁ : Reading N hS hT (ZFSet.prod κ κ) E�
     fun s hs ↦ ?_
   · refine ⟨finSeqs_subset_dom_of_subset hst h.1, finSeqs_subset_dom_of_subset hst h.2.1, fun hdt ↦
     ?_⟩
-    have hds := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hdt hst
+    have hds := subset_of_dom_subset (TreePoset.tree_isFunction hT ht) hdt hst
       ((isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.2.1)
     obtain ⟨η, hη, ⟨δ, hδ, h₂⟩, h₁⟩ := h.2.2 hds
     exact ⟨η, hη, ⟨δ, hδ, r₂.mono s hs t ht hst _ h₂⟩, fun a ha c hc ↦
@@ -215,7 +216,7 @@ private theorem exists_differs (r₁ : Reading N hS hT (ZFSet.prod κ κ) E₁ R
     obtain ⟨x, hx, hqx, hζx⟩ := exists_long hT hq hζ
     obtain ⟨y, hy, hdy, hyx⟩ := TreePoset.exists_restrict hT hx hζ hζx
     have h := (hzs _ ζ hgζ y hy (hdy ▸ fun _ h ↦ h)).1
-    exact ⟨y, hy, hdy, TreePoset.subset_of_dom (TreePoset.tree_isFunction hT hx) hqx hyx
+    exact ⟨y, hy, hdy, subset_of_dom_subset (TreePoset.tree_isFunction hT hx) hqx hyx
       ((ho.mem (hT.isOrdinal_dom hy)).isTransitive _
         ((ho.mem (hT.isOrdinal_dom hy)).isTransitive _ h (ZFSet.mem_insert _ _)))⟩
   have hcs : c ⊆ s := fun _ h ↦ hqs (hcq h)

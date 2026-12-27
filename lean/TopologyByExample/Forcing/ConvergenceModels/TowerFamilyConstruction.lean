@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import TopologyByExample.Forcing.Definability.Choice
@@ -35,9 +38,6 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 
-private theorem definable_infinite : Definable1 M IsInfiniteSubOmega := by
-  unfold IsInfiniteSubOmega; zfdef
-
 /-- `y` is an infinite set almost included in all values in `P` of the function `r`. -/
 private def BelowAt (P r y : ZFSet.{u}) : Prop :=
   IsInfiniteSubOmega y ∧ ∀ β ∈ dom r, ∀ x ∈ P, ZFSet.pair β x ∈ r → AlmostSubset y x
@@ -60,11 +60,6 @@ private structure Operators (M : Set ZFSet.{u}) [TransitiveModel M] (I Φ H K : 
     apply K r ⊆ apply Φ r ∧ IsInfiniteSubOmega (apply K r)
   disjoint : ∀ r ∈ I, IsInfiniteSubOmega (apply Φ r) → ∀ n ∈ apply H r, n ∉ apply K r
 
-private theorem pair_mem_iff {A B F r x : ZFSet.{u}} (hF : ZFSet.IsFunc A B F) (hr : r ∈ A) :
-    ZFSet.pair r x ∈ F ↔ x = apply F r :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hF) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ hr)⟩
-
 private theorem exists_operators {I : ZFSet.{u}} (hI : I ∈ M) : ∃ Φ H K, Operators M I Φ H K := by
   have hω := omega_mem (M := M)
   have hP := powersetIn_mem hω
@@ -73,7 +68,7 @@ private theorem exists_operators {I : ZFSet.{u}} (hI : I ∈ M) : ∃ Φ H K, Op
   obtain ⟨Φ, hΦ, hΦf, hΦ'⟩ := exists_selector_of_definable (M := M) hI hP
     (P := fun r y ↦ (∃ x ∈ powersetIn M ZFSet.omega, BelowAt (powersetIn M ZFSet.omega) r x) →
       BelowAt (powersetIn M ZFSet.omega) r y)
-    (by unfold BelowAt; zfdef [definable_infinite, definable2_almostSubset]) fun r _ ↦ by
+    (by unfold BelowAt; zfdef [definable1_infiniteSubOmega, definable2_almostSubset]) fun r _ ↦ by
       by_cases h : ∃ x ∈ powersetIn M ZFSet.omega, BelowAt (powersetIn M ZFSet.omega) r x
       · obtain ⟨x, hx, h⟩ := h
         exact ⟨x, hx, fun _ ↦ h⟩
@@ -84,34 +79,34 @@ private theorem exists_operators {I : ZFSet.{u}} (hI : I ∈ M) : ∃ Φ H K, Op
     (P := fun r y ↦ ∀ b ∈ powersetIn M ZFSet.omega, ZFSet.pair r b ∈ Φ → IsInfiniteSubOmega b →
       (y ⊆ b ∧ IsInfiniteSubOmega y) ∧ ∃ z ∈ powersetIn M ZFSet.omega,
         (z ⊆ b ∧ IsInfiniteSubOmega z) ∧ ∀ n ∈ y, n ∉ z)
-    (by zfdef [definable_infinite]) fun r hr ↦ by
+    (by zfdef [definable1_infiniteSubOmega]) fun r hr ↦ by
       by_cases h : IsInfiniteSubOmega (apply Φ r)
       · obtain ⟨y, hy, z, hz, hyb, hzb, he, hyi, hzi⟩ :=
           exists_disjoint_infinite_split (trans hP (hv hr)) h
         refine ⟨y, (mem_powersetIn hω).mpr ⟨hy, hyi.1⟩, fun b _ hb _ ↦ ?_⟩
-        obtain rfl := (pair_mem_iff hΦf hr).mp hb
+        obtain rfl := (pair_mem_iff_eq_apply hΦf hr).mp hb
         exact ⟨⟨hyb, hyi⟩, z, (mem_powersetIn hω).mpr ⟨hz, hzi.1⟩, ⟨hzb, hzi⟩, fun n hn hn' ↦
           ZFSet.notMem_empty n (he ▸ ZFSet.mem_inter.mpr ⟨hn, hn'⟩)⟩
       · refine ⟨∅, h0, fun b _ hb hi ↦ (h ?_).elim⟩
-        rwa [← (pair_mem_iff hΦf hr).mp hb]
+        rwa [← (pair_mem_iff_eq_apply hΦf hr).mp hb]
   obtain ⟨K, hK, hKf, hK'⟩ := exists_selector_of_definable (M := M) hI hP
     (P := fun r z ↦ ∀ b ∈ powersetIn M ZFSet.omega, ZFSet.pair r b ∈ Φ → IsInfiniteSubOmega b →
       ∀ y ∈ powersetIn M ZFSet.omega, ZFSet.pair r y ∈ H →
         (z ⊆ b ∧ IsInfiniteSubOmega z) ∧ ∀ n ∈ y, n ∉ z)
-    (by zfdef [definable_infinite]) fun r hr ↦ by
+    (by zfdef [definable1_infiniteSubOmega]) fun r hr ↦ by
       by_cases h : IsInfiniteSubOmega (apply Φ r)
-      · obtain ⟨-, z, hz, h₁, h₂⟩ := hH' r hr _ (hv hr) ((pair_mem_iff hΦf hr).mpr rfl) h
+      · obtain ⟨-, z, hz, h₁, h₂⟩ := hH' r hr _ (hv hr) ((pair_mem_iff_eq_apply hΦf hr).mpr rfl) h
         refine ⟨z, hz, fun b _ hb _ y _ hy ↦ ?_⟩
-        obtain rfl := (pair_mem_iff hΦf hr).mp hb
-        obtain rfl := (pair_mem_iff hHf hr).mp hy
+        obtain rfl := (pair_mem_iff_eq_apply hΦf hr).mp hb
+        obtain rfl := (pair_mem_iff_eq_apply hHf hr).mp hy
         exact ⟨h₁, h₂⟩
       · refine ⟨∅, h0, fun b _ hb hi ↦ (h ?_).elim⟩
-        rwa [← (pair_mem_iff hΦf hr).mp hb]
+        rwa [← (pair_mem_iff_eq_apply hΦf hr).mp hb]
   have hk (r : ZFSet.{u}) (hr : r ∈ I) (hi : IsInfiniteSubOmega (apply Φ r)) :=
-    hK' r hr _ (hv hr) ((pair_mem_iff hΦf hr).mpr rfl) hi _ (apply_mem_codomain hHf hr)
-      ((pair_mem_iff hHf hr).mpr rfl)
+    hK' r hr _ (hv hr) ((pair_mem_iff_eq_apply hΦf hr).mpr rfl) hi _ (apply_mem_codomain hHf hr)
+      ((pair_mem_iff_eq_apply hHf hr).mpr rfl)
   exact ⟨Φ, H, K, hΦ, hH, hK, hΦf, hHf, hKf, hΦ',
-    fun r hr hi ↦ (hH' r hr _ (hv hr) ((pair_mem_iff hΦf hr).mpr rfl) hi).1,
+    fun r hr hi ↦ (hH' r hr _ (hv hr) ((pair_mem_iff_eq_apply hΦf hr).mpr rfl) hi).1,
     fun r hr hi ↦ (hk r hr hi).1, fun r hr hi ↦ (hk r hr hi).2⟩
 
 /-- The half chosen by the branch `X` at level `α` after the sequence `r` of earlier halves. -/
@@ -168,8 +163,10 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
           obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hw)
           exact ZFSet.pair_mem_prod.mpr ⟨ho.mem_trans hx hα, hy⟩⟩
         by_cases hx : α ∈ X
-        · exact ⟨_, apply_mem_codomain O.funcH hrI, .inl ⟨hx, (pair_mem_iff O.funcH hrI).mpr rfl⟩⟩
-        · exact ⟨_, apply_mem_codomain O.funcK hrI, .inr ⟨hx, (pair_mem_iff O.funcK hrI).mpr rfl⟩⟩
+        · exact ⟨_, apply_mem_codomain O.funcH hrI,
+            .inl ⟨hx, (pair_mem_iff_eq_apply O.funcH hrI).mpr rfl⟩⟩
+        · exact ⟨_, apply_mem_codomain O.funcK hrI,
+            .inr ⟨hx, (pair_mem_iff_eq_apply O.funcK hrI).mpr rfl⟩⟩
     have hzf := ((mem_funsIn hκ hP).mp hz).2
     exact ⟨z, hz, hzf, fun α hα ↦ ⟨_, apply_mem_codomain hzf hα,
       pair_apply_mem (isFunction_of_isFunc hzf) ((dom_eq_of_isFunc hzf).symm ▸ hα), hstep α hα⟩⟩
@@ -179,8 +176,8 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
     rw [apply_eq_of_mem (isFunction_of_isFunc h.1) hy]
     have hr := hIr hz h.1 hα
     rcases h' with ⟨hx, h'⟩ | ⟨hx, h'⟩
-    · rw [ite_eq_left hx, (pair_mem_iff O.funcH hr).mp h']
-    · rw [ite_eq_right hx, (pair_mem_iff O.funcK hr).mp h']
+    · rw [ite_eq_left hx, (pair_mem_iff_eq_apply O.funcH hr).mp h']
+    · rw [ite_eq_right hx, (pair_mem_iff_eq_apply O.funcK hr).mp h']
   -- The sequence below a level depends only on the branch below this level.
   have hcoh {X Y z w : ZFSet.{u}} (h : Run P H K κ X z) (hz : z ∈ M) (h' : Run P H K κ Y w)
       (hw : w ∈ M) (α : ZFSet.{u}) : α ∈ κ → (∀ ξ ∈ α, ξ ∈ X ↔ ξ ∈ Y) →
@@ -226,7 +223,7 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
       intro hα
       have hr := hbr hX hα
       have hrf : ZFSet.IsFunc α P (restrict (z X) α) :=
-        CohenSymmetry.restrict_func hzf (ho.subset_of_mem hα)
+        isFunc_restrict_of_subset hzf (ho.subset_of_mem hα)
       have hv {β : ZFSet.{u}} (hβ : β ∈ α) : apply (restrict (z X) α) β = apply (z X) β :=
         apply_restrict hzF ((dom_eq_of_isFunc hzf).symm ▸ ho.mem_trans hβ hα) hβ
       have hB : BelowAt P (restrict (z X) α) (b X α) := by
@@ -281,9 +278,9 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
       have hwM := ((mem_funsIn hκ hP).mp hw).1
       refine ⟨α, hα, ?_⟩
       rw [hcoh hwr hwM (hz X hX) (hzM hX) α hα fun _ _ ↦ Iff.rfl] at h
-      exact (pair_mem_iff O.funcΦ (hbr hX hα)).mp h
+      exact (pair_mem_iff_eq_apply O.funcΦ (hbr hX hα)).mp h
     · rintro ⟨α, hα, rfl⟩
-      exact ⟨z X, hzκ X hX, hz X hX, α, hα, (pair_mem_iff O.funcΦ (hbr hX hα)).mpr rfl⟩
+      exact ⟨z X, hzκ X hX, hz X hX, α, hα, (pair_mem_iff_eq_apply O.funcΦ (hbr hX hα)).mpr rfl⟩
   have hdef : Definable2 M InBranch := by
     have hF := funsIn_mem hκ hP
     have h₁ := O.memΦ
@@ -330,7 +327,7 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
         exact fun a ha ↦ (ZFSet.mem_sep.mp (he ▸ ha)).1
       exact ⟨hC, X, hX, (hCB hX hC).mpr h⟩
   refine ⟨A, hAM, B, hBM, fun N ↦ hnodes.isTowerFamilyIn hA hB N, ?_⟩
-  refine hasInjectionIn_of_uniqueCode hPκ hBM (R := fun X C ↦ ∀ a ∈ P, a ∈ C ↔ InBranch X a)
+  refine hasInjectionIn_of_selector hPκ hBM (P := fun X C ↦ ∀ a ∈ P, a ∈ C ↔ InBranch X a)
     (by zfdef [hdef]) (fun X hX ↦ ?_) fun X hX Y hY C hC h h' ↦ ?_
   · have hXM := trans hPκ hX
     have hC : ZFSet.sep (InBranch X) P ∈ powersetIn M P := (mem_powersetIn hP).mpr

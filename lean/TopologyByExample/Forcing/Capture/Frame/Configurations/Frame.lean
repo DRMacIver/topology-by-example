@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Configurations.Comparison
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Listing
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Replace
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Swap
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The configuration frame

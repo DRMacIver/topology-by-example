@@ -74,7 +74,7 @@ theorem def_meetsPair (P : ForcingPoset V) (hk : K ∈ V) (hh : h ∈ V) :
     Definable1 V (MeetsPair P K h) := by
   have hp := P.P_mem
   unfold MeetsPair ForcingPoset.IsDense
-  zfdef [definable_le P, apply_def (V := V), apply_internal (V := V)]
+  zfdef [definable_le P]
 
 /-- Dense simultaneous extension implies membership in the event. -/
 theorem of_dense (hn : Normal P) (H₀ : Action P θ K N h) (hp : p ∈ P.P)

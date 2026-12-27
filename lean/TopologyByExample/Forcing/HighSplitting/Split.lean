@@ -9,6 +9,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.HighSplitting.Cohen
 public import TopologyByExample.Forcing.HighSplitting.Copy
 public import TopologyByExample.Forcing.HighSplitting.Support
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # A common extension with high splits
@@ -63,11 +64,6 @@ private theorem fresh (ha : A ∈ M) (hs : s ∈ (addOmega1Poset M A ha).P)
   exact ⟨δ, hδ, fun he ↦ ZFSet.mem_irrefl δ
     ((isOrdinal_aleph1In.mem hδ).isTransitive.mem_trans (hb _ he) hlt), hh⟩
 
-private theorem range_sub (hf : ZFSet.IsFunc n A x) : ran x ⊆ A := by
-  intro a ha
-  obtain ⟨i, hi⟩ := mem_ran.mp ha
-  exact (ZFSet.pair_mem_prod.mp (hf.1 hi)).2
-
 private theorem assign (ha : A ∈ M) (hn : n ∈ ZFSet.omega)
     (hx : x ∈ TransitiveModel.funsIn M n A) (hy : y ∈ TransitiveModel.funsIn M n A)
     (hs : s ∈ (addOmega1Poset M A ha).P) (h : AgreesOnSlots n x y s)
@@ -100,7 +96,8 @@ private theorem assign (ha : A ∈ M) (hn : n ∈ ZFSet.omega)
       exact (ZFSet.pair_mem_prod.mp (hsub hb)).1
     obtain ⟨a, hA, γ, hγ, rfl⟩ := ZFSet.mem_prod.mp hz
     refine ZFSet.pair_mem_prod.mpr
-      ⟨(ZFSet.mem_union.mp hA).elim (fun h ↦ range_sub fx h) (fun h ↦ range_sub fy h), ?_⟩
+      ⟨(ZFSet.mem_union.mp hA).elim (fun h ↦ ran_subset_of_isFunc fx h) (fun h ↦
+      ran_subset_of_isFunc fy h), ?_⟩
     rcases ZFSet.mem_insert_iff.mp hγ with rfl | hγ
     · exact hδ
     exact isOrdinal_aleph1In.isTransitive.mem_trans hγ hδ
@@ -140,8 +137,8 @@ theorem split_aligned (ha : A ∈ M)
   have fx := ((TransitiveModel.mem_funsIn hm ha).mp hx).2
   have fy := ((TransitiveModel.mem_funsIn hm ha).mp hy).2
   have hb := hbit G hg hrg
-  have h₁ := hb _ (ZFSet.mem_union.mpr (Or.inl (tuple_mem_ran fx hi)))
-  have h₂ := hb _ (ZFSet.mem_union.mpr (Or.inr (tuple_mem_ran fy hi)))
+  have h₁ := hb _ (ZFSet.mem_union.mpr (Or.inl (apply_mem_ran_of_isFunc fx hi)))
+  have h₂ := hb _ (ZFSet.mem_union.mpr (Or.inr (apply_mem_ran_of_isFunc fy hi)))
   rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem hγ)
       (isOrdinal_aleph1In.mem hδ) with hlt | rfl | hgt
   · have hγ' : γ ∈ insert δ δ := ZFSet.mem_insert_of_mem _ hlt

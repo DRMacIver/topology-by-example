@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Changes
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Recurrence without a chain condition on the augmented orders
@@ -71,14 +73,14 @@ theorem good (hα : α ∈ aleph1In M.carrier) :
           (show z ∈ ZFSet.prod (L.pool n) (tuples M.carrier X m) from Filling.pairSep_subset hz)
         rw [L.eq _ hn] at hp
         obtain ⟨β, hβ, ha⟩ := (h.iff _ hα _ hn _ hp _ ht).mp hz
-        exact ⟨_, mem_ran.mpr ⟨_, graph hff hβ⟩, by rw [he _ hβ]; exact ha⟩
+        exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hβ⟩, by rw [he _ hβ]; exact ha⟩
       · rintro ⟨E, hE, he'⟩
         obtain ⟨β, hβ, rfl⟩ := (CohenSymmetry.range_iff hff).mp hE
         rw [he _ hβ] at he'
         exact h.add hα hβ hn (hb _ hβ).toCode he'
     rw [eq]
     apply Borel.union h.vertices h.arity (ran_mem hf)
-      (countable_range hαv (isCountableIn_of_mem_aleph1In hα) hf hff)
+      (isCountableIn_ran hαv (isCountableIn_of_mem_aleph1In hα) hf hff)
     intro E hE
     obtain ⟨β, hβ, rfl⟩ := (CohenSymmetry.range_iff hff).mp hE
     rw [he _ hβ]

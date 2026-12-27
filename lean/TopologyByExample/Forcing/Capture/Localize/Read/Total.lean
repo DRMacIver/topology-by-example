@@ -41,7 +41,7 @@ theorem add (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hh : H ∈ M.carrie
   have hev := he.mem
   have hv := prod_mem P.P_mem (tuples_mem _ hx _ (trans omega_mem hm))
   have hd : Definable2 M.carrier fun a U ↦ ∀ y ∈ M.carrier,
-      y ∈ U ↔ y ∈ apply B a ∨ a ∈ Z ∧ y ∈ E := by zfdef [def_app, app_mem]
+      y ∈ U ↔ y ∈ apply B a ∨ a ∈ Z ∧ y ∈ E := by zfdef
   obtain ⟨D, hd, hdf, hh'⟩ := exists_selector_of_definable hh (powersetIn_mem hv) hd (by
     intro a ha
     have h := hB _ ha

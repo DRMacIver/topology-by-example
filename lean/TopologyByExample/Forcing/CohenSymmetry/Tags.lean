@@ -69,7 +69,6 @@ theorem encode_cover (C : α → Set (Set ℕ)) (g : (Σ i, Set (C i)) ↪ Set �
   rw [← (e.mem_relation reals.power).mp hu]
   exact reals.mem_image.mpr (hi j ((e.mem_order i j).mp hij))
 
-
 include e in
 /-- Extract an ordinary family of subsets from the internal cover. -/
 theorem read_cover (ho : ∀ i j, ZFSet.pair (e.enc i) (e.enc j) ∈ O ↔ i ≤ j)

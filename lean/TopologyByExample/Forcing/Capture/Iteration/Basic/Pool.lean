@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Patterns
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Conditions of the coherent iteration
@@ -86,7 +87,7 @@ theorem pool_def (C : Plan V wide) : Definable2 V (fun P i ↦ P = C.pool i) := 
     zfdef
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.pool (ρ 1)
-  rw [internal_ext (hρ 0) (C.pool_mem (hρ 1))]
+  rw [eq_iff_forall_mem (hρ 0) (C.pool_mem (hρ 1))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl (by rw [pool, ZFSet.mem_sep])
 
 /-- The positions of the entries are precisely the coordinates of the guide. -/

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.PullOps
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Logical operations on earlier tests
@@ -104,7 +105,7 @@ theorem early_raise (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r)
       Pulls S B (early B r δ) id (down π β α) := by
   have hπ := hl.mem
   filter_upwards [pull_closed F hs hr ((Growth.ord V).product (Growth.ord V)) .var
-    (p := fun z ↦ apply (apply π z)) (by zfdef [def_app, app_mem])] with
+    (p := fun z ↦ apply (apply π z)) (by zfdef)] with
       δ h α hα ha β hβ hb hs'
   exact h _ (ZFSet.pair_mem_prod.mpr ⟨hb, ha⟩) (projection F hs hl hβ hα hs')
 
@@ -112,20 +113,20 @@ theorem ops (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r) :
     ∀ᶠ δ in clubs V, Ops S B (early B r δ) := by
   have hS := hs.domain
   have hω := omega_mem (M := V)
-  have hd := definable_op₂ (V := V) (· ∪ ·) (fun _ h _ h' ↦ union_mem h h')
+  have hd := definable3_operation (V := V) (· ∪ ·) (fun _ h _ h' ↦ union_mem h h')
     (by simp_rw [ZFSet.mem_union]; zfdef)
-  have he := definable_op₂ (V := V) (· ∩ ·) (fun _ h _ h' ↦ inter_mem h h')
+  have he := definable3_operation (V := V) (· ∩ ·) (fun _ h _ h' ↦ inter_mem h h')
     (by simp_rw [ZFSet.mem_inter]; zfdef)
   have hU : Definable3 V fun x y z ↦ z = x ∪ y := by zfdef [hd]
   have hI : Definable3 V fun x y z ↦ z = x ∩ y := by zfdef [he]
   have hC : Definable2 V fun f g ↦ ∀ t ∈ S, ∀ z ∈ S, ∀ l ∈ ZFSet.omega,
       row g (ZFSet.pair t z) l ↔ atLetter f t l = z := by
     unfold row atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   have hE : Definable3 V fun f g h ↦ ∀ t ∈ S, ∀ z ∈ S, ∀ l ∈ ZFSet.omega,
       row h (ZFSet.pair t z) l ↔ atLetter f t l = atLetter g z l := by
     unfold row atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   have a := F.alg
   filter_upwards [hr.appears (full_test a), hr.appears F.naturals, choose_two hr hU,
     choose_two hr hI, early_pull F hs hr (.left .var), early_pull F hs hr (.right .var),

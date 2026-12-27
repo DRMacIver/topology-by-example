@@ -57,7 +57,7 @@ theorem filter_mem (hC : C ∈ V) (hα : α ∈ Ω) : filterAt V S B Ω π C α 
   have hω := omega_mem (M := V)
   apply sep_mem_of_definable _ (powersetIn_mem hω)
   unfold Requested Requires row down
-  zfdef [def_app (V := V), app_mem (V := V)]
+  zfdef
 
 /-- The filter law and dichotomy at a fixed level. -/
 theorem ultra (hc : Complete V S B Ω π P C) (hα : α ∈ Ω) :
@@ -99,7 +99,7 @@ theorem pull (hc : Complete V S B Ω π P C) (hβ : β ∈ Ω) (hα : α ∈ Ω)
     have hm := K.levels.map_mem hβ hα
     apply sep_mem_of_definable _ omega_mem
     unfold down
-    zfdef [def_app (V := V), app_mem (V := V)]
+    zfdef
   have h' := (mem_powersetIn omega_mem).mpr ⟨hd, ZFSet.sep_subset⟩
   refine ⟨D, mem_filterAt.mpr ⟨h', (K.dichotomy hc hβ h').resolve_right fun hn ↦ ?_⟩,
     fun _ hl ↦ (ZFSet.mem_sep.mp hl).2⟩
@@ -120,7 +120,7 @@ theorem large {R : ZFSet.{u} → Prop} (hα : α ∈ Ω) (hr : Requested S B Ω 
     have hz' := trans K.stored.domain hz
     apply sep_mem_of_definable _ omega_mem
     unfold down row
-    zfdef [def_app (V := V), app_mem (V := V)]
+    zfdef
   refine ⟨d, mem_filterAt.mpr ⟨(mem_powersetIn omega_mem).mpr ⟨hd, ZFSet.sep_subset⟩,
     β, hβ, hαβ, g, hg, hC, z, hz, fun l hl h ↦ ZFSet.mem_sep.mpr
       ⟨K.levels.letter hβ hα hαβ hl, l, hl, h, rfl⟩⟩, ?_⟩

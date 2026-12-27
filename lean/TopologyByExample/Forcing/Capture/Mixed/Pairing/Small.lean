@@ -61,7 +61,7 @@ theorem Small.numbered (hd : Small Λ) (hκ : aleph2In M.carrier ∈ Λ.δ) :
     have h : Definable3 M.carrier IsInjection :=
       (Delta0Pred.isInjection trans nonempty 0 1 2).toDefinable
     unfold R Read triple
-    zfdef [h, apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+    zfdef [h]
   obtain ⟨F, hf, hv⟩ := choose_table aleph2In_mem hr fun i hi ↦ by
     have hu := Λ.ord.mem_trans hi hκ
     obtain ⟨D, hD, hs, hd', f, hm, hi'⟩ := hd _ hi hu

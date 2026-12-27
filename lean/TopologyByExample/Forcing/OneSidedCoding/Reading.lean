@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneSidedCoding.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
@@ -36,7 +37,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  one_ne_empty not_free Open Corner uniform_nat mem_subsets)
+  not_free Open Corner uniform_nat mem_subsets)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {B A e Y p q r s w D E F H K θ N R n : ZFSet.{u}}

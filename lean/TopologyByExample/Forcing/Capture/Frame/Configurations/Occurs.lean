@@ -43,7 +43,7 @@ theorem countable (hd : D ∈ V) (hs : D ⊆ S) (hc : IsCountableIn V D) :
   refine h.mem_tests.mpr ⟨hd, hs, fun m hm f hf ↦ ?_⟩
   have hv := trans (omega_mem (M := V)) hm
   have hfv := trans (charts_mem h.mem_X h.mem_S _ hv) hf
-  have he : Definable2 V fun x t ↦ apply f t = x := by zfdef [def_app, app_mem]
+  have he : Definable2 V fun x t ↦ apply f t = x := by zfdef
   refine (Test.ex h.mem_X hv hd hc he fun x hx ↦ ?_).of_iff fun _ _ ↦ ?_
   · exact h.reduce hm hf .var (fun _ z ↦ z = x) fun e ↦ h.eq_const hv e (hs hx)
   exact ⟨fun ⟨_, hy, e⟩ ↦ e.symm ▸ hy, fun he ↦ ⟨_, he, rfl⟩⟩
@@ -109,7 +109,7 @@ theorem def_occurs : Definable2 V fun x a ↦ a ∈ S ∧ x ∈ supp X a := by
   have hx := h.mem_X
   have hd : Definable2 V fun x a ↦ a ∈ S ∧ ∀ m ∈ ZFSet.omega.{u},
       ∀ f ∈ charts V X S m, ∀ t ∈ tuples V X m, apply f t = a → ∃ i ∈ m, apply t i = x := by
-    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_app, app_mem]
+    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem]
   refine hd.of_iff fun ρ _ ↦ and_congr_right fun ha ↦ ⟨fun hr ↦ ?_, ?_⟩
   · obtain ⟨m, hm, f, hf, t, ht, he, -, hs⟩ := h.exact_cover ha
     obtain ⟨i, hi, e⟩ := hr _ hm _ hf _ ht he

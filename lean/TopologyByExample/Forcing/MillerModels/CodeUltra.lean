@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
 import TopologyByExample.Forcing.MillerModels.CodeInterpret
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -151,8 +153,8 @@ private theorem exists_value_mem (h : IsGround V ι r U) (hc : Catching V W U) (
   have hCc : IsCountableIn W C := CccPrecaliber.isCountableIn_of_cover
     (R := fun n w ↦ K (natSet b) w n) hω hC isCountableIn_omega (by zfdef [hK]) (fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      refine CccPrecaliber.isCountableIn_of_finite
-        (sep_mem_of_definable (by have := nat_mem (V := W) n; zfdef [hK]) hC)
+      refine isCountableIn_of_finite
+        (sep_mem_of_definable (by have := zfNat_mem (M := W) n; zfdef [hK]) hC)
         ((Set.finite_singleton (natSet (row b n))).subset fun w hw ↦ ?_)
       obtain ⟨hw, h1⟩ := ZFSet.mem_sep.mp hw
       exact (hKr w (ZFSet.mem_sep.mp hw).1 n).mp h1) fun w hw ↦ by
@@ -220,8 +222,8 @@ theorem preservesPPoints_codePoset (h : IsGround V ι r U) (hVM : V ⊆ M.carrie
   generalize codePoset h hVM hZ = Q at *
   have hDm := hDE.yes.mem
   have hEm := hDE.no.mem
-  have h0 := nat_mem (V := M.carrier) 0
-  have h1 := nat_mem (V := M.carrier) 1
+  have h0 := zfNat_mem (M := M.carrier) 0
+  have h1 := zfNat_mem (M := M.carrier) 1
   let R (s n a : ZFSet.{u}) : Prop := (ZFSet.pair s n ∈ D ∧ a = zfNat 1) ∨
     (ZFSet.pair s n ∈ E ∧ a = zfNat 0)
   obtain ⟨A, hAM, hA⟩ := exists_nameTable hPM (R := R) (by unfold R; zfdef)
@@ -288,7 +290,7 @@ private theorem exists_slim_hit (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) 
   have hDm := hD.mem
   have hγm := hγ.mem
   have hpM := trans hPM hp
-  have h0 := nat_mem (V := M.carrier) 0
+  have h0 := zfNat_mem (M := M.carrier) 0
   -- number the members of the relation
   have hF' : ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ x ∈ X, z = ZFSet.pair n x) F ∈
     M.carrier := sep_mem_of_definable (by zfdef) hF
@@ -296,8 +298,8 @@ private theorem exists_slim_hit (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) 
     (R := fun n z ↦ ∃ y ∈ X, z = ZFSet.pair n y) hω hF' isCountableIn_omega (by zfdef)
       (fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-        have hnV := nat_mem (V := M.carrier) n
-        refine CccPrecaliber.isCountableIn_of_finite (sep_mem_of_definable (by zfdef) hF')
+        have hnV := zfNat_mem (M := M.carrier) n
+        refine isCountableIn_of_finite (sep_mem_of_definable (by zfdef) hF')
           (((hFin n).image (ZFSet.pair (zfNat n))).subset fun z hz ↦ ?_)
         obtain ⟨hzF, y, -, rfl⟩ := ZFSet.mem_sep.mp hz
         exact ⟨y, (ZFSet.mem_sep.mp hzF).1, rfl⟩) fun z hz ↦ by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideEstimate
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Pull
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Passing a guide estimate through a quotient presentation
@@ -46,7 +47,7 @@ theorem LocalEstimate.of_guides (hx : X ∈ M.carrier)
   obtain ⟨Q, π, d, hq⟩ := h _ hg
   obtain ⟨k, hk, hsk⟩ := hs.value J.last_mem (ZFSet.mem_irrefl _)
   obtain ⟨R, hr, tag⟩ := hq _ hk
-  obtain ⟨B, hb, hb'⟩ := pull_names hg d (sub_succ _) hx hm ha.mem he
+  obtain ⟨B, hb, hb'⟩ := pull_names hg d (subset_insert_self _) hx hm ha.mem he
   obtain ⟨L, hl, hh⟩ := hr _ hm _ hc _ _ ha _ hb
   refine ⟨_, hl, fun t ht D hd hfin F hf ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem

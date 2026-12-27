@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomTrees.IdealCode
 public import TopologyByExample.Forcing.RandomTrees.Ideals
@@ -228,7 +230,7 @@ theorem IsDirectedIdeal.exists_trace {K N : Set ZFSet.{u}} [TransitiveModel K] [
             exact hgω a (hCδ hxC ha.1))
           refine ⟨m, hm, fun n hn hmn hnc ↦ ?_⟩
           obtain ⟨a, ha, han⟩ := (inCode_one hn).mp
-            ((hcm hx (ZFSet.pair_mem_prod.mpr ⟨one_mem_omega, hn⟩)).mp hnc)
+            ((hcm hx (ZFSet.pair_mem_prod.mpr ⟨singleton_empty_mem_omega, hn⟩)).mp hnc)
           refine (hc.mem_code_iff han).mpr (ZFSet.mem_inter.mpr ⟨?_, hCδ hxC ha⟩)
           by_contra hay
           obtain rfl := hc.unique _ _ _ _ han (hg a (hCδ hxC ha))
@@ -240,7 +242,8 @@ theorem IsDirectedIdeal.exists_trace {K N : Set ZFSet.{u}} [TransitiveModel K] [
     have hfin := finite_of_bounded hm (P := fun n ↦ ∃ a ∈ x, a ∉ z ∧
       ZFSet.pair (ZFSet.pair δ a) n ∈ E) fun n hn hmn ⟨a, ha, haz, han⟩ ↦
         haz ((hc.mem_code_iff han).mp (hb n hn hmn
-          ((hcm hkx (ZFSet.pair_mem_prod.mpr ⟨one_mem_omega, hn⟩)).mpr ((hc.mem_iff han).mpr ha))))
+          ((hcm hkx (ZFSet.pair_mem_prod.mpr ⟨singleton_empty_mem_omega, hn⟩)).mpr
+          ((hc.mem_iff han).mpr ha))))
     refine Set.Finite.of_finite_image (f := g) (hfin.subset ?_) fun a ha b hb he ↦
       hc.inj _ _ _ _ (hg a (hCδ hx ha.1)) (he ▸ hg b (hCδ hx hb.1))
     rintro _ ⟨a, ⟨ha, haz⟩, rfl⟩

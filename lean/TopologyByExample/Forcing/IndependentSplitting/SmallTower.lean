@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
 import TopologyByExample.Forcing.IndependentSplitting.Ideals
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
@@ -287,14 +288,14 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
       exacts [(h2 j h4).2, h1 γ hγ j h3]
   obtain ⟨D, hD, hDi, hDZ⟩ := exists_pseudoIntersection_of_not_towerNumberEqAleph1In ht hI
     (hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In omega_subset_aleph1In
-      (hasInjectionIn_refl hO)) (let ⟨A, hA, _⟩ := exists_fin hO Set.finite_empty (by simp);
-        ⟨A, hA⟩) hZ (fun F hF m hm ↦ by
-      obtain ⟨A, hA, h1⟩ := hbase (finite_of_mem_fin hO hF) fun γ hγ ↦ fin_subset hO hF hγ
+      (hasInjectionIn_refl hO)) ⟨_, empty_mem_finSubsetsIn hO⟩ hZ (fun F hF m hm ↦ by
+      obtain ⟨A, hA, h1⟩ :=
+        hbase (finite_of_mem_finSubsetsIn hO hF) fun γ hγ ↦ subset_of_mem_finSubsetsIn hO hF hγ
       obtain ⟨j, hj, hmj, hjA⟩ := hU.often A hA m hm
       exact ⟨j, hj, hmj, (hZm hF hj).mpr fun γ hγ ↦ h1 γ hγ j hjA⟩) fun F hF F' hF' ↦ by
-      refine ⟨_, fin_union hO hF hF', fun j hj ↦ ?_⟩
+      refine ⟨_, union_mem_finSubsetsIn hO hF hF', fun j hj ↦ ?_⟩
       have hjw := (pair_mem_pairSep.mp hj).2.1
-      have h1 := (hZm (fin_union hO hF hF') hjw).mp hj
+      have h1 := (hZm (union_mem_finSubsetsIn hO hF hF') hjw).mp hj
       exact ⟨(hZm hF hjw).mpr fun γ hγ ↦ h1 γ (ZFSet.mem_union.mpr (.inl hγ)),
         (hZm hF' hjw).mpr fun γ hγ ↦ h1 γ (ZFSet.mem_union.mpr (.inr hγ))⟩
   have hDw := ((mem_powersetIn hw).mp hD).2
@@ -303,14 +304,15 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
       fun m hm ↦ let ⟨j, hj, hmj⟩ := hDi.2 m hm; ⟨j, hDw hj, hmj, hj, trivial⟩
   obtain ⟨β, hβ, hinf⟩ := hc.exists_often hi (trans (powersetIn_mem hw) hD) hDw hDinf hV
     (fun j hj ↦ hL.trace j (hDw hj)) fun j hj ↦ ⟨j, hL.self j (hDw hj)⟩
-  obtain ⟨m, hm, h1⟩ := hDZ _ (fin_singleton hO hβ)
+  obtain ⟨m, hm, h1⟩ := hDZ _ (singleton_mem_finSubsetsIn hO hβ)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   refine hinf (((Set.finite_le_nat m).image zfNat).subset ?_)
   rintro j ⟨hj, hjβ⟩
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp (hDw hj)
   refine ⟨i, ?_, rfl⟩
   by_contra him
-  exact (hZm (fin_singleton hO hβ) (hDw hj)).mp (h1 _ hj (zfNat_mem_iff.mpr (not_le.mp him))) β
+  exact (hZm (singleton_mem_finSubsetsIn hO hβ) (hDw hj)).mp
+    (h1 _ hj (zfNat_mem_iff.mpr (not_le.mp him))) β
     (ZFSet.mem_singleton.mpr rfl) hjβ
 
 end TopologyByExample.IndependentSplitting

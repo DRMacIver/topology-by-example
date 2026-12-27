@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealReal
 import TopologyByExample.Forcing.Mathias.CoidealThin
 import TopologyByExample.Forcing.PartitionForcing.Table
@@ -51,7 +52,7 @@ private def Small (N : Set ZFSet.{u}) (W u a : ZFSet.{u}) : Prop :=
 private theorem definable_small (hW : W ∈ N) : Definable2 N (Small N W) := by
   have hi := definable_hasInjectionIn (V := N)
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
-  have hs := definable_snoc3 (N := N)
+  have hs := definable_snoc (V := N)
   unfold Small
   zfdef [hi, hs]
 
@@ -85,7 +86,7 @@ private theorem definable_settled (hD : D ∈ N) (hW : W ∈ N) :
   have hP := (coidealPoset hH).P_mem
   have hle := definable_le (coidealPoset hH)
   have hi := definable_small hW
-  have hs := definable_snoc3 (N := N)
+  have hs := definable_snoc (V := N)
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hZ : powersetIn N ZFSet.omega.{u} ∈ N := powersetIn_mem omega_mem
   have h1 : Definable3 N (fun u a q ↦ ∀ v ∈ (coidealPoset hH).P,
@@ -146,7 +147,7 @@ private theorem definable_esc (hD : D ∈ N) (hW : W ∈ N) (hB : B ∈ N) :
   have hZ : powersetIn N ZFSet.omega.{u} ∈ N := powersetIn_mem omega_mem
   have hs : DefinablePred N (fun ρ : ℕ → ZFSet.{u} ↦ Settled hH D W (snoc (ρ 1) (ρ 2)) (ρ 0)
       (code (snoc (ρ 1) (ρ 2)) (tail (snoc (ρ 1) (ρ 2)) B))) := by
-    have h := dt_snoc (N := N) (.var 1) (.var 2)
+    have h := DefTerm.snoc (V := N) (.var 1) (.var 2)
     exact (definable_settled hH hD hW).app h (.var 0) (dt_code h (dt_tail h (.const hB)))
   unfold Esc
   zfdef [hs]
@@ -170,7 +171,7 @@ private theorem exists_escapes (hD : D ∈ N) (hW : W ∈ N)
   have htN : t ∈ N := trans (finSeqs_mem_of_mem omega_mem) hc.seq
   have hR : Definable2 N (fun k a ↦ Small N W (snoc t k) a ∧
       Settled hH D W (snoc t k) a (code (snoc t k) (tail (snoc t k) B))) := by
-    have h := dt_snoc (N := N) (.const htN) (.var 0)
+    have h := DefTerm.snoc (V := N) (.const htN) (.var 0)
     exact ((definable_small hW).app h (.var 1)).and
       ((definable_settled hH hD hW).app h (.var 1) (dt_code h (dt_tail h (.const hB.mem))))
   obtain ⟨A, hA, hAf, hAs⟩ := Singular.select_rel hc.mem hP hR fun k hk ↦
@@ -247,7 +248,7 @@ by
     (by
       have h1 : Definable3 M.carrier (fun a u X ↦ Settled hH D W u a (code u X)) :=
         hset.app (.var 1) (.var 0) (dt_code (.var 1) (.var 2))
-      have hs := definable_snoc3 (N := M.carrier)
+      have hs := definable_snoc (V := M.carrier)
       zfdef [hsm, h1, hs])
     (fun u X Y _ _ hX hY hYX h t ht k hk he ↦ by
       obtain ⟨a, ha, h1, h2⟩ := h t ht k hk he
@@ -333,7 +334,7 @@ by
           (Small M.carrier W (snoc t k) a' → a' = a)) (by
         have haM : a ∈ M.carrier := trans hZ haZ₀
         have hDM := hD.mem
-        have hs := definable_snoc3 (N := M.carrier)
+        have hs := definable_snoc (V := M.carrier)
         zfdef [hsm, hs]) fun v _ hv ↦ by
       obtain ⟨w, hw, h⟩ := hdec' v hv
       exact ⟨w, hw.mem_left, hw, h⟩

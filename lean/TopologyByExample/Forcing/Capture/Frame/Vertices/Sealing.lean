@@ -40,7 +40,7 @@ theorem HasSections.admit (h : HasSections V J K x) (hJ : Forest V J)
   have hp : Definable1 V P := by unfold P; zfdef
   have hr : Definable2 V R := by
     unfold R Lifts
-    zfdef [definable_predense, def_app, app_mem, definable_body]
+    zfdef [definable_predense, definable_body]
   have hv := prod_mem hk omega_mem
   have hi := sep_mem_of_definable hp hv
   have hc := isCountableIn_of_subset hi hv ZFSet.sep_subset

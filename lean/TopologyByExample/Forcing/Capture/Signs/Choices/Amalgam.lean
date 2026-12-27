@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Extensions
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Summaries
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Solving a group of dense requirements by successive extensions
@@ -77,7 +78,7 @@ theorem amalgamate (h : Responses V S ZFSet.omega F K G)
       let j := apply (apply F t) i
       have hi' := hd.nat hi
       have hj : j ∈ ZFSet.omega := apply_mem_codomain (h.func ht) hi'
-      have hl' : row L i j := hl (graph (h.func ht) hi')
+      have hl' : row L i j := hl (pair_apply_mem_of_isFunc (h.func ht) hi')
       have hij := (ha _ ht _ hi' _ hj (h.reply ht hi')).1
       refine ⟨j, ?_, fun _ hx ↦ hij (hip hx), fun z hz hz' ↦ ?_⟩
       · rw [← Nat.add_assoc]
@@ -112,7 +113,7 @@ theorem group_solvable (h : Responses V S ZFSet.omega F K G)
   rw [apply_eq_of_mem (isFunction_of_isFunc he.onto.1) hip] at hsub
   refine ⟨_, apply_mem_codomain he.onto.1 (hd.nat hj), hsub, fun t ht ↦ hh _ ht ?_⟩
   obtain ⟨ht, -, hm⟩ := ZFSet.mem_sep.mp ht
-  exact hf.mem_toFinset.mpr (hm (graph (hu.func ht) hi))
+  exact hf.mem_toFinset.mpr (hm (pair_apply_mem_of_isFunc (hu.func ht) hi))
 
 end Origin
 

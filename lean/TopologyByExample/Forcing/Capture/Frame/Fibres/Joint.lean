@@ -43,7 +43,7 @@ theorem lift (s : TupleSplit V X k l) (hx : X ∈ V) (ha : a ∈ V)
   have h₃ := hf.mem
   have h₄ := hg.mem
   have hd : Definable2 V fun t v ↦ apply s.fst v = apply f t ∧ apply s.snd v = apply g t := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨u, hu, huf, he⟩ := exists_selector_of_definable (tuples_mem _ hx _ ha)
     (tuples_mem _ hx _ (trans omega_mem (zfNat_mem_omega (k + l)))) hd fun t ht ↦
       s.join _ (apply_mem_codomain hf.func ht) _ (apply_mem_codomain hg.func ht)
@@ -86,11 +86,11 @@ theorem def_borelPair (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.
   have hg := s.right.mem
   let P (A : ZFSet.{u}) := s.pullback fun x z ↦ ZFSet.pair x z ∈ A
   have hp : ∀ A ∈ V, P A ∈ V := fun _ ha ↦
-    sep_mem_of_definable (by zfdef [def_app, app_mem]) ht
+    sep_mem_of_definable (by zfdef) ht
   have hd : Definable2 V fun Y A ↦ Y = P A := by
     refine definable_op₁ P hp ?_
     have h : Definable2 V fun t A ↦ t ∈ tuples V X (zfNat (k + l)) ∧
-        ZFSet.pair (apply s.fst t) (apply s.snd t) ∈ A := by zfdef [def_app, app_mem]
+        ZFSet.pair (apply s.fst t) (apply s.snd t) ∈ A := by zfdef
     exact h.of_iff fun _ _ ↦ by simp only [P, TupleSplit.pullback, ZFSet.mem_sep]
   have h : Definable1 V fun A ↦ P A ∈ borel V X (zfNat (k + l)) := by zfdef [hd, hp]
   exact h.of_iff fun _ _ ↦ (s.borel_iff hx).symm
@@ -143,7 +143,7 @@ theorem ex (hx : X ∈ V) (hi : I ∈ V) (hc : IsCountableIn V I) (hd : Definabl
   have hv := hf.mem
   have hw := hg.mem
   have hd' : Definable2 V fun i t ↦ T i (apply f t) (apply g t) := by
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   exact Test.ex hx (trans omega_mem ha) hi hc hd' fun i hii ↦ h i hii a ha f g hf hg
 
 /-- Countable conjunction of a definable family of jointly Borel tests. -/
@@ -154,7 +154,7 @@ theorem all (hx : X ∈ V) (hi : I ∈ V) (hc : IsCountableIn V I) (hd : Definab
   have hv := hf.mem
   have hw := hg.mem
   have hd' : Definable2 V fun i t ↦ T i (apply f t) (apply g t) := by
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   exact Test.all hx (trans omega_mem ha) hi hc hd' fun i hii ↦ h i hii a ha f g hf hg
 
 end BorelPair

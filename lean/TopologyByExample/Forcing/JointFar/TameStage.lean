@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.JoinFree
 public import TopologyByExample.Forcing.JointFar.Setting
@@ -55,7 +57,7 @@ theorem ultras_mem : ultras V ∈ V := by
   have hP := reals_mem (V := V)
   refine sep_mem_of_definable ?_ (powersetIn_mem hP)
   refine .and (.ball' (.var 0) (definable1_infiniteSubOmega.app (.var 0))) (.and
-    (.ball' (.var 0) (.ball' (.var 1) (.mem' (defTerm_inter (.var 1) (.var 0)) (.var 2))))
+    (.ball' (.var 0) (.ball' (.var 1) (.mem' (.inter (.var 1) (.var 0)) (.var 2))))
     (.ball' (.const hP) (.or (.mem' (.var 0) (.var 1)) (.mem' (defTerm_co (.var 0)) (.var 1)))))
 
 theorem mem_ultras : z ∈ ultras V ↔ z ∈ V ∧ IsUltra V z ∧ ∀ A ∈ z, IsInfiniteSubOmega A := by
@@ -66,7 +68,7 @@ theorem mem_ultras : z ∈ ultras V ↔ z ∈ V ∧ IsUltra V z ∧ ∀ A ∈ z,
   exact ZFSet.notMem_empty n hn
 
 theorem in_ultTab : In (ultTab V) z A ↔ z ∈ ultras V ∧ A ∈ z := by
-  refine pair_mem_sep.trans ⟨fun ⟨h, _, h'⟩ ↦ ⟨h, h'⟩, fun ⟨h, h'⟩ ↦ ⟨h, ?_, h'⟩⟩
+  refine pair_mem_pairSep.trans ⟨fun ⟨h, _, h'⟩ ↦ ⟨h, h'⟩, fun ⟨h, h'⟩ ↦ ⟨h, ?_, h'⟩⟩
   exact (mem_ultras.mp h).2.1.sub h'
 
 /-- The members of a set `Z` of ultrafilters with property as in `ultras` contain almost larger
@@ -117,16 +119,16 @@ theorem exists_ultraList (hCH : CHIn V) : ∃ k, UltraList V (aleph1In V) k := b
   obtain ⟨r, hr, hrf, hrs⟩ := hasSurjectionIn_of_hasInjectionIn hi h1 omega_mem_infs
     (hasInjectionIn_trans hi reals_mem h1 (hasInjectionIn_of_subset hi infs_sub) hCH)
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := V)
-    (P := fun i z ↦ apply r i ∈ z) h1 hZ (.mem' (defTerm_apply hr (.var 0)) (.var 1))
+    (P := fun i z ↦ apply r i ∈ z) h1 hZ (.mem' (.apply (.const hr) (.var 0)) (.var 1))
     fun i hi ↦ exists_mem_ultras (apply_mem_codomain hrf hi)
   have hm {ξ A} : In (ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V)) ξ A ↔
       ξ ∈ aleph1In V ∧ In (ultTab V) (apply F ξ) A := by
-    refine pair_mem_sep.trans ⟨fun ⟨h, _, h'⟩ ↦ ⟨h, in_ultTab.mpr
+    refine pair_mem_pairSep.trans ⟨fun ⟨h, _, h'⟩ ↦ ⟨h, in_ultTab.mpr
       ⟨apply_mem_codomain hFf h, h'⟩⟩, fun ⟨h, h'⟩ ↦ ⟨h, ?_, (in_ultTab.mp h').2⟩⟩
     exact (ZFSet.pair_mem_prod.mp (L.filt_sub h')).2
   have hk : ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V) ∈ V := by
     refine pairSep_mem ?_ h1 reals_mem
-    exact .mem' (.var 1) (defTerm_apply hF (.var 0))
+    exact .mem' (.var 1) (.apply (.const hF) (.var 0))
   refine ⟨ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V), {
     filt_mem := hk
     filt_sub := fun x hx ↦ ?_
@@ -213,11 +215,11 @@ theorem joinRel_eq {N : Set ZFSet.{u}} [TransitiveModel N] (hr : reals N = reals
   have hf : finSubsetsIn N (reals N) = finSubsetsIn V (reals V) := by
     ext P
     constructor <;> intro hP
-    · exact IndependentSplitting.fin_of_subset reals_mem
-        (CccPrecaliber.finite_of_mem_fin reals_mem hP)
+    · exact mem_finSubsetsIn_of_finite reals_mem
+        (finite_of_mem_finSubsetsIn reals_mem hP)
         (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
-    · exact IndependentSplitting.fin_of_subset reals_mem
-        (CccPrecaliber.finite_of_mem_fin reals_mem hP)
+    · exact mem_finSubsetsIn_of_finite reals_mem
+        (finite_of_mem_finSubsetsIn reals_mem hP)
         (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
   unfold joinRel
   rw [hf, hr]

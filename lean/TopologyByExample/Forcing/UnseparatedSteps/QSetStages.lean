@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HittingRows.AvoidIteration
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 
@@ -124,7 +125,8 @@ theorem existsQSetIn_withFreeAvoid {x i : ZFSet.{u}} (hx : Codes M.carrier x i B
   let X := ZFSet.sep (fun ξ ↦ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In M.carrier)
   have hX : X ∈ N := sep_mem_of_definable (by zfdef) (hsub h1M)
   have hXm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) : ξ ∈ X ↔ apply x ξ ∈ A := by
-    refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦ ⟨hξ, _, h, pair_apply hx.func hξ⟩⟩
+    refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦
+      ⟨hξ, _, h, pair_apply_mem_of_isFunc hx.func hξ⟩⟩
     rwa [apply_eq_of_mem hxF hp]
   obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_taskName (hAll.aleph2CC hCH)
     (small_withFree D (supplies_withTree_isPicIn (supplies_withAvoid_isPicIn hB hb hT)) hGCH) hG h1M

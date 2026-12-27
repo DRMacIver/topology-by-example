@@ -93,7 +93,7 @@ private theorem accept_of_pullback {Q : ForcingPoset N} (hc : HasCCC N Q)
     rw [← apply_eq_of_mem hpf hxp, ← apply_eq_of_mem hpf hyq] at hne h
     exact inc hx hy (fun e ↦ hne (e ▸ rfl)) h
   have hi : HasInjectionIn N A B := by
-    refine hasInjectionIn_of_uniqueCode hA hB (R := fun x p ↦ ZFSet.pair x p ∈ π) (by zfdef)
+    refine hasInjectionIn_of_selector hA hB (P := fun x p ↦ ZFSet.pair x p ∈ π) (by zfdef)
       (fun x hx ↦ ⟨_, ZFSet.mem_sep.mpr ⟨apply_mem_codomain hπf (ha hx), x, hx, hpp (ha hx)⟩,
         hpp (ha hx)⟩) fun x hx y hy p hp h1 h2 ↦ ?_
     by_contra hne

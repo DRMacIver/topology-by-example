@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.NameGraphs
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
+public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!
 # Definable families of forcing orders
@@ -73,17 +74,13 @@ def Step (Q : ForcingFamily V D) (α : Requirement.{u}) (T Z i B R : ZFSet.{u}) 
     ∃ g ∈ V, GenericGraph V Q.one A g ∧ ∃ n ∈ V, RelationGraph V Q.one T A R n ∧
       α.Forced V A l Q.one n (check Q.one (ZFSet.pair i Z)) (check Q.one B) g
 
-private theorem checkAt {x : (ℕ → ZFSet.{u}) → ZFSet.{u}} {o : ZFSet.{u}} (ho : o ∈ V)
-    (hx : DefTerm V x) : DefTerm V (fun ρ ↦ check o (x ρ)) :=
-  .app1 ((definable2_check ho).reindex (fun | 0 => 1 | _ => 0) |>.of_iff fun _ _ ↦ Iff.rfl)
-    (fun _ h ↦ check_mem ho h) hx
-
 theorem step_def (Q : ForcingFamily V D) (α : Requirement.{u}) (ht : T ∈ V) (hz : Z ∈ V) :
     Definable3 V (Q.Step α T Z) := by
   unfold Step
   zfdef [Q.graph, genericGraph_def Q.one_mem, relationGraph_def Q.one_mem ht]
   exact α.forced_term (.var 3) (.var 2) (.const Q.one_mem) (.var 0)
-    (checkAt Q.one_mem (.pair (.var 4) (.const hz))) (checkAt Q.one_mem (.var 5)) (.var 1)
+    (FormulaMeta.defTerm_check Q.one_mem (.pair (.var 4) (.const hz)))
+    (FormulaMeta.defTerm_check Q.one_mem (.var 5)) (.var 1)
 
 /-- The forcing predicate agrees with the direct test in every generic extension. -/
 theorem step_iff (Q : ForcingFamily M.carrier D) (ht : T ∈ M.carrier) (hz : Z ∈ M.carrier)

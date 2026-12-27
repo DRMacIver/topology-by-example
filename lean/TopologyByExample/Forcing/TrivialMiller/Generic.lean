@@ -82,7 +82,7 @@ private theorem toSet_seg (y : ℕ → Bool) (n : ℕ) :
     exact (key i b).mp hz
   · intro hz
     obtain ⟨i, hi, c, hc, rfl⟩ := ZFSet.mem_prod.mp ((word_isFunc y n).1 hz)
-    obtain ⟨i, -, rfl⟩ := RandomGuess.mem_zfNat.mp hi
+    obtain ⟨i, -, rfl⟩ := mem_zfNat_nat_iff.mp hi
     obtain ⟨b, rfl⟩ := exists_bit hc
     exact (key i b).mpr hz
 

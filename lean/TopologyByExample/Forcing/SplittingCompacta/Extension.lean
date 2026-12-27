@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -72,14 +74,6 @@ section Countable
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X Y f C : ZFSet.{u}}
 
-theorem pair_apply (hf : ZFSet.IsFunc X Y f) {x : ZFSet.{u}} (hx : x ∈ X) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
-
-theorem pair_iff (hf : ZFSet.IsFunc X Y f) {x y : ZFSet.{u}} (hx : x ∈ X) :
-    ZFSet.pair x y ∈ f ↔ apply f x = y :=
-  ⟨fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hf) h, fun h ↦ h ▸ pair_apply hf hx⟩
-
 /-- The image of a countable set under a function is a countable set. -/
 private theorem exists_image (hf : f ∈ V) (hff : ZFSet.IsFunc X Y f) (hC : C ∈ V) (hCX : C ⊆ X)
     (hc : IsCountableIn V C) : ∃ D ∈ V, D ⊆ Y ∧ IsCountableIn V D ∧
@@ -89,7 +83,7 @@ private theorem exists_image (hf : f ∈ V) (hff : ZFSet.IsFunc X Y f) (hC : C �
     rw [mem_ran]
     refine exists_congr fun x ↦ ?_
     rw [pair_mem_restrict, and_comm]
-    exact and_congr_right fun hx ↦ pair_iff hff (hCX hx)
+    exact and_congr_right fun hx ↦ pair_mem_iff_apply_eq hff (hCX hx)
   refine ⟨_, hD, fun y hy ↦ ?_, ?_, hm⟩
   · obtain ⟨x, hx, rfl⟩ := (hm y).mp hy
     exact apply_mem_codomain hff (hCX hx)
@@ -98,8 +92,8 @@ private theorem exists_image (hf : f ∈ V) (hff : ZFSet.IsFunc X Y f) (hC : C �
     obtain ⟨hz', x, hx, y, rfl⟩ := mem_restrict.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩
   · intro x hx
-    refine ⟨_, pair_mem_restrict.mpr ⟨pair_apply hff (hCX hx), hx⟩, fun y hy ↦ ?_⟩
-    exact ((pair_iff hff (hCX hx)).mp (pair_mem_restrict.mp hy).1).symm
+    refine ⟨_, pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hff (hCX hx), hx⟩, fun y hy ↦ ?_⟩
+    exact ((pair_mem_iff_apply_eq hff (hCX hx)).mp (pair_mem_restrict.mp hy).1).symm
   · intro y hy
     obtain ⟨x, hx⟩ := mem_ran.mp hy
     exact ⟨x, (pair_mem_restrict.mp hx).2, hx⟩
@@ -148,15 +142,6 @@ private theorem exists_closure_point {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR 
   exact ⟨_, hcl _ (zfNat_mem_omega 0) ξ hξ, hφR _ (ZFSet.pair_mem_prod.mpr
     ⟨zfNat_mem_omega 0, hξo⟩) _ (zfNat_mem_omega 0) ξ hξo rfl⟩
 
-/-- Two countable ordinals have a common upper bound. -/
-theorem exists_upper {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
-    ∃ γ ∈ aleph1In V, ξ ∈ γ ∧ η ∈ γ := by
-  have ho : aleph1In V ∈ V := aleph1In_mem
-  obtain ⟨γ, hγ, h⟩ := exists_bound_of_isCountableIn_aleph1 (upair_mem (trans ho hξ) (trans ho hη))
-    (fun x hx ↦ (ZFSet.mem_pair.mp hx).elim (· ▸ hξ) (· ▸ hη))
-    (isCountableIn_upair (trans ho hξ) (trans ho hη))
-  exact ⟨γ, hγ, h _ (ZFSet.mem_pair.mpr (.inl rfl)), h _ (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
 end Countable
 
 theorem isRel_iff_subset {o E : ZFSet.{u}} : IsRel o E ↔ E ⊆ ZFSet.prod o o :=
@@ -185,13 +170,13 @@ private theorem exists_supports (H : Supports M V P κ s g) {F : ZFSet.{u}} (hF 
     have hA := (mem_cntSubsetsIn hP).mp (apply_mem_codomain hFf he)
     obtain ⟨S, hS, h⟩ := exists_cover hκ hs H.s_func hA.1 hA.2.1 hA.2.2
     refine ⟨S, hS, fun A _ hA' p hp c _ hc ↦ ?_⟩
-    obtain rfl := (pair_iff hFf he).mp hA'
-    exact (pair_iff H.s_func (hA.2.1 hp)).mp hc ▸ h p hp)
+    obtain rfl := (pair_mem_iff_apply_eq hFf he).mp hA'
+    exact (pair_mem_iff_apply_eq H.s_func (hA.2.1 hp)).mp hc ▸ h p hp)
   refine ⟨t, ht, htf, fun e he p hp ↦ ?_⟩
   have hA := apply_mem_codomain hFf he
   have hpP := ((mem_cntSubsetsIn hP).mp hA).2.1 hp
-  exact h e he _ hA (pair_apply hFf he) p hp _ (apply_mem_codomain H.s_func hpP)
-    (pair_apply H.s_func hpP)
+  exact h e he _ hA (pair_apply_mem_of_isFunc hFf he) p hp _ (apply_mem_codomain H.s_func hpP)
+    (pair_apply_mem_of_isFunc H.s_func hpP)
 
 /-- A sequence enumerating the supports of a name. -/
 private theorem exists_enumeration (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {t : ZFSet.{u}}
@@ -231,7 +216,7 @@ private theorem exists_enumeration (H : Supports M V P κ s g) (hκ : ∃ i, i �
   obtain ⟨a, ha, haf, has⟩ := hasSurjectionIn_of_hasInjectionIn hT ho
     (ZFSet.mem_union.mpr (.inr (ZFSet.mem_singleton.mpr rfl))) hTi
   refine ⟨a, ha, ⟨fun z hz ↦ ?_, haf.2⟩, fun e he i hi ↦ has i (ZFSet.mem_union.mpr (.inl
-    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨e, pair_apply htf he⟩, hi⟩)))⟩
+    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨e, pair_apply_mem_of_isFunc htf he⟩, hi⟩)))⟩
   obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (haf.1 hz)
   refine ZFSet.pair_mem_prod.mpr ⟨hx, ?_⟩
   rcases ZFSet.mem_union.mp hy with hy | hy
@@ -275,7 +260,7 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
     have hc := (mem_cntSubsetsIn hκM).mp (apply_mem_codomain htf he)
     obtain ⟨γ, hγ, h⟩ := exists_bound (V := M) (R := fun i η ↦ ZFSet.pair η i ∈ a) (by zfdef)
       hc.1 hc.2.2 fun i hi ↦ hat e he i hi
-    exact ⟨γ, hγ, fun c _ hc i hi ↦ h i (((pair_iff htf he).mp hc).symm ▸ hi)⟩
+    exact ⟨γ, hγ, fun c _ hc i hi ↦ h i (((pair_mem_iff_apply_eq htf he).mp hc).symm ▸ hi)⟩
   let R (ξ γ : ZFSet.{u}) : Prop := ξ ∈ γ ∧ (∀ η ∈ aleph1In M, ZFSet.pair ξ η ∈ f → η ∈ γ) ∧
     ∀ u ∈ ξ, ∀ v ∈ ξ, ∃ γ' ∈ γ, Q (ZFSet.pair u v) γ'
   have hR : Definable2 V R := by
@@ -291,11 +276,11 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
       (isCountableIn_prod hξM hξM hξc hξc) fun e he ↦ by
         obtain ⟨u, hu, v, hv, rfl⟩ := ZFSet.mem_prod.mp he
         exact hQe _ (ZFSet.pair_mem_prod.mpr ⟨htr hξ hu, htr hξ hv⟩)
-    obtain ⟨γ₁, hγ₁, h₁, h₂⟩ := exists_upper hξ (apply_mem_codomain hff hξ)
-    obtain ⟨γ₂, hγ₂, h₃, h₄⟩ := exists_upper hγ hγ₁
+    obtain ⟨γ₁, hγ₁, h₁, h₂⟩ := exists_mem_aleph1In_above hξ (apply_mem_codomain hff hξ)
+    obtain ⟨γ₂, hγ₂, h₃, h₄⟩ := exists_mem_aleph1In_above hγ hγ₁
     have ho₂ := (isOrdinal_aleph1In.mem hγ₂).isTransitive
     refine ⟨γ₂, hγ₂, ho₂ _ h₄ h₁, fun η _ hη ↦ ?_, fun u hu v hv ↦ ?_⟩
-    · exact (pair_iff hff hξ).mp hη ▸ ho₂ _ h₄ h₂
+    · exact (pair_mem_iff_apply_eq hff hξ).mp hη ▸ ho₂ _ h₄ h₂
     · obtain ⟨γ', hγ', hq⟩ := h _ (ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩)
       exact ⟨γ', ho₂ _ h₃ hγ', hq⟩
   obtain ⟨δ, hδ, hβδ, hcl⟩ := exists_closure_point (V := V) hR (by rwa [H.aleph])
@@ -317,12 +302,12 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
     · intro h
       obtain ⟨-, e', he, p', -, B, -, he', hB, hp⟩ := ZFSet.mem_sep.mp h
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
-      exact ⟨he, (pair_iff hFf (hsub he)).mp hB ▸ hp⟩
+      exact ⟨he, (pair_mem_iff_apply_eq hFf (hsub he)).mp hB ▸ hp⟩
     · rintro ⟨he, hp⟩
       have hB := apply_mem_codomain hFf (hsub he)
       have hpP := ((mem_cntSubsetsIn hP).mp hB).2.1 hp
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hsub he, hpP⟩, e, he, p, hpP, _, hB, rfl,
-        pair_apply hFf (hsub he), hp⟩
+        pair_apply_mem_of_isFunc hFf (hsub he), hp⟩
   refine ⟨δ, hδ, hβδ, fun ξ hξ η hη h ↦ ?_, A, (mem_cntSubsetsIn hκM).mpr ⟨hA, hAs, hAc⟩, ?_, ?_⟩
   · obtain ⟨γ, hγ, -, h', -⟩ := hcl ξ hξ
     exact hδo.isTransitive _ hγ (h' η hη h)
@@ -330,7 +315,7 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
       ⟨sep_mem_of_definable (by zfdef) (prod_mem hO hP), ZFSet.sep_subset⟩, ?_, ?_⟩
     · intro e he p hpP h c _ hc i hi
       obtain ⟨hed, hp⟩ := hF'.mp h
-      obtain rfl := (pair_iff H.s_func hpP).mp hc
+      obtain rfl := (pair_mem_iff_apply_eq H.s_func hpP).mp hc
       have hi := hts e he p hp hi
       obtain ⟨u, hu, v, hv, rfl⟩ := ZFSet.mem_prod.mp hed
       obtain ⟨ξ, hξ, hu', hv'⟩ : ∃ ξ ∈ δ, u ∈ ξ ∧ v ∈ ξ := by
@@ -342,9 +327,9 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
         · exact ⟨γ, hγ, huγ, (hδo.mem hγ).isTransitive _ h hvγ⟩
       obtain ⟨γ, hγ, -, -, h⟩ := hcl ξ hξ
       obtain ⟨γ', hγ', hq⟩ := h u hu' v hv'
-      obtain ⟨η, hη, hηi⟩ := hq _ (apply_mem_codomain htf he) (pair_apply htf he) i hi
+      obtain ⟨η, hη, hηi⟩ := hq _ (apply_mem_codomain htf he) (pair_apply_mem_of_isFunc htf he) i hi
       have hηδ := hδo.isTransitive _ (hδo.isTransitive _ hγ hγ') hη
-      exact (hAm i).mpr ⟨η, hηδ, (pair_iff haf (htr hδ hηδ)).mp hηi⟩
+      exact (hAm i).mpr ⟨η, hηδ, (pair_mem_iff_apply_eq haf (htr hδ hηδ)).mp hηi⟩
     · intro e he
       rw [ZFSet.mem_inter, hFZ e he]
       constructor
@@ -354,7 +339,7 @@ theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZF
         exact ⟨⟨p, (hF'.mp h).2, hg⟩, (hF'.mp h).1⟩
   · intro i hi
     obtain ⟨ξ, hξ, h⟩ := (hAm i).mp hi
-    exact ⟨ξ, hξ, (pair_iff haf (htr hδ hξ)).mpr h⟩
+    exact ⟨ξ, hξ, (pair_mem_iff_apply_eq haf (htr hδ hξ)).mpr h⟩
 
 /-- The relation of support belongs to the extension. -/
 theorem exists_relation (H : Supports M V P κ s g) : ∃ N ∈ V, ∀ S E,
@@ -405,7 +390,7 @@ theorem mem_of_supportedBy (H : Supports M V P κ s g) {N : Set ZFSet.{u}}
       obtain ⟨p, hp, hpF⟩ := (hFE e (hE h)).mp h
       have hpP := (ZFSet.pair_mem_prod.mp (hFO hpF)).2
       exact ⟨hE h, p, (hGW p).mpr ⟨hp, hpP, (hFs e (hE h) p hpP hpF _
-        (apply_mem_codomain H.s_func hpP) (pair_apply H.s_func hpP)).trans hSW⟩, hpF⟩
+        (apply_mem_codomain H.s_func hpP) (pair_apply_mem_of_isFunc H.s_func hpP)).trans hSW⟩, hpF⟩
     · rintro ⟨h, p, hp, hpF⟩
       exact (hFE e h).mpr ⟨p, ((hGW p).mp hp).1, hpF⟩
   rw [he]

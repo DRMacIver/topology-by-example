@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeColumn
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Labels at the guides of a tree
@@ -173,7 +174,7 @@ theorem exists_level_test (h : Base V.carrier X S) (hs : Sections V.carrier X)
   let Γ n z := ∃ t ∈ S, ∃ y ∈ S, z = ZFSet.pair (ZFSet.pair t n) y ∧ ZFSet.pair t y ∈ apply g n
   have hS := h.mem_S
   have hU := hst.union omega_mem isCountableIn_omega (Γ := Γ)
-    (by unfold Γ; zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]) (by
+    (by unfold Γ; zfdef) (by
       intro n hn
       have hn' := hB.nat hn
       have := gB hn
@@ -350,7 +351,7 @@ theorem labelLaw : LabelLaw H.poset (stagePool c.S c.spec.w e (insert i i))
   have hT := h.sub (FreshPool.mem c.base.mem_S c.spec.vertices he (insert_mem hi' hi'))
   refine treeLabelLaw q f (h.base.stored h.ch) (p.family h hη) hk hT
     (fun _ ht ↦ (mem_freshPool.mp ht).1) (fun _ ↦ stagePool.fresh hg)
-    (FreshPool.anti (Plan.sub_succ i)) (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi)
+    (FreshPool.anti (subset_insert_self i)) (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi)
     (fun r ↦ ?_) fun F hF hs y hy ↦ (hz η hη F hF hs y hy).trans (p.entry_iff hη h q)
   rw [p.record η hη]
   have hr := p.rows (h.one.symm ▸ hη)

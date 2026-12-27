@@ -115,7 +115,7 @@ theorem mem_jconds (hp : p ∈ jconds V E Z k B) : sup p ∈ supps V ∧ ht p �
 
 theorem mem_jproms : ZFSet.pair R f ∈ jproms V E k B ↔ R ∈ E ∧ f ∈ V ∧
     f ⊆ ZFSet.prod (aleph1In V) (reals V) ∧ IsPromise V R k B f := by
-  rw [jproms, pair_mem_sep, mem_powersetIn prod_mem', and_assoc]
+  rw [jproms, pair_mem_pairSep, mem_powersetIn prod_mem', and_assoc]
 
 theorem exists_of_mem_jproms (h : g ∈ jproms V E k B) : ∃ R f, g = ZFSet.pair R f ∧ R ∈ E ∧
     f ∈ V ∧ f ⊆ ZFSet.prod (aleph1In V) (reals V) ∧ IsPromise V R k B f := by
@@ -165,7 +165,7 @@ theorem jconds_mem : jconds V E Z k B ∈ V := by
       (.ball' (defTerm_sup (.var 3)) (.imp
         (.not (.mem' (.var 0) (defTerm_fst (defTerm_snd (.var 3)))))
         (.mem' (.pair (.var 0) (.var 2)) (.const h2))))
-      (definable2_almostSubset.app (defTerm_apply h3 (defTerm_ht (.var 3))) (.var 0))))))
+      (definable2_almostSubset.app (.apply (.const h3) (defTerm_ht (.var 3))) (.var 0))))))
 
 /-! ### The order -/
 
@@ -201,8 +201,8 @@ theorem definable_jle : Definable2 V (JLe k B) := by
         (definable_restr h2 (.var 0) (defTerm_snd (.var 1)) (defTerm_sup (.var 2))
           (defTerm_sup (.var 3)))
         (.mem' (.pair (defTerm_fst (.var 1)) (.var 0)) (defTerm_prm (.var 2)))))))
-    zfdef [definable_sup, definable_ht, definable_apply h3] <;>
-      first | exact fun _ ↦ sup_mem | exact fun _ ↦ ht_mem | exact fun _ ↦ apply_mem h3
+    zfdef [definable_sup, definable_ht] <;>
+      first | exact fun _ ↦ sup_mem | exact fun _ ↦ ht_mem
   refine h.of_iff fun ρ hρ ↦ ?_
   constructor
   · rintro ⟨⟨h1, h2, h3⟩, h4, h5⟩
@@ -259,15 +259,15 @@ def poset : ForcingPoset V where
   le_subset := fun z hz ↦ by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ pair_mem_sep.mpr ⟨hp, hp, S.jle_refl hp⟩
+  le_refl := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, S.jle_refl hp⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, hq, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, S.jle_trans hr hq h₁ h₂⟩
-  le_one := fun p hp ↦ pair_mem_sep.mpr ⟨hp, S.one_mem, S.jle_one hp⟩
+    obtain ⟨hp, hq, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, S.jle_trans hr hq h₁ h₂⟩
+  le_one := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, S.one_mem, S.jle_one hp⟩
 
 theorem le_iff : S.poset.Le q p ↔ q ∈ jconds V E Z k B ∧ p ∈ jconds V E Z k B ∧ JLe k B q p :=
-  pair_mem_sep
+  pair_mem_pairSep
 
 /-! ### Changing the second part of a condition -/
 

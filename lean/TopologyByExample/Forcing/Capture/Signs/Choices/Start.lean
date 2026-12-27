@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Base.Finite
 public import TopologyByExample.Forcing.Capture.Frame.Base.Ultrafilter
 public import TopologyByExample.Forcing.Capture.Signs.Certificates.Inspect
 public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Specify
+public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Capture.Signs.Certificates.InitialRows
 
@@ -41,7 +42,7 @@ omit [TransitiveModel V] in
 /-- A letter eventually escapes any finite initial segment of the natural numbers. -/
 theorem Letters.high (h : Letters V L) (hz : z ∈ ZFSet.omega) :
     ∀ᶠ j in atTop, ∀ A : Finset (Col j), z ∈ letter L j A := by
-  have hf : {y | y ∈ insert z z}.Finite := (nat_finite hz).insert z |>.subset
+  have hf : {y | y ∈ insert z z}.Finite := (finite_of_mem_omega hz).insert z |>.subset
     fun _ hy ↦ ZFSet.mem_insert_iff.mp hy
   have he : ∀ᶠ j in atTop, ∀ y ∈ insert z z, ∀ A : Finset (Col j), letter L j A ≠ y := by
     refine hf.eventually_all.mpr fun y _ ↦ ?_

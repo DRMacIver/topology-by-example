@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Variables
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Projecting Borel predicates between powers
@@ -49,7 +50,7 @@ theorem Variable.extend (v : Variable V X m) (hx : X ∈ V) (hm : m ∈ ZFSet.om
   have hg := v.mem
   have hd : Definable2 V fun t u ↦ Same m t u ∧ apply u m = v.get t := by
     unfold get
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable (tuples_mem _ hx _ hv)
     (tuples_mem _ hx _ (insert_mem hv hv)) hd fun t ht ↦ by
       have htf := (mem_tuples hx hm).mp ht
@@ -91,10 +92,10 @@ theorem project_one (hx : X ∈ V) (hsec : Sections V X) (hm : m ∈ ZFSet.omega
   have hav := trans (borel_mem _ hx _ (insert_mem hv hv)) ha
   have h₁ : Definable2 V fun y t ↦ Via m A t y := by
     unfold Via
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   have h₂ : Definable2 V fun i t ↦ Via m A t (apply t i) := by
     unfold Via
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   have ht₁ := Test.ex hx hv hd hc h₁ fun y hy ↦ by
     obtain ⟨v, he⟩ := Variable.const hx hv (hs hy)
     exact (via_test hx hm ha v).of_iff fun _ ht ↦ by rw [he _ ht]
@@ -133,7 +134,7 @@ theorem project {k l : ℕ} (hx : X ∈ V) (hsec : Sections V X) (hle : k ≤ l)
     rintro ⟨u, hu, htu, hp⟩
     have huf := (mem_tuples hx (ZFSet.omega_succ hm)).mp hu
     have hv {i} (h : i ∈ zfNat.{u} l) := read_restrict huf (old_index _) h
-    exact ⟨_, (mem_tuples hx hm).mpr (restrict_func huf (old_index _)),
+    exact ⟨_, (mem_tuples hx hm).mpr (isFunc_restrict_of_subset huf (old_index _)),
       fun _ h ↦ (htu _ h).trans (hv (hi h)).symm, _, ZFSet.mem_sep.mpr ⟨hu, hp⟩, fun _ h ↦ hv h⟩
 
 end TopologyByExample.Forcing.CaptureFrame

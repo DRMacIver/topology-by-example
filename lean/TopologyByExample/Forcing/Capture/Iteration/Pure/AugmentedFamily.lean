@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.ForcingFamily
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The augmented orders as a definable family
@@ -57,7 +58,7 @@ theorem augmented_graph : Definable3 V fun i A l ↦ ∃ hi : i ∈ insert δ δ
   refine h.of_iff fun ρ hρ ↦ ⟨?_, ?_⟩
   · rintro ⟨hi, ha, hl⟩
     let I := K.cutAt hi
-    exact ⟨hi, ha, (internal_ext (hρ 2) I.augmented.le_mem).mpr
+    exact ⟨hi, ha, (eq_iff_forall_mem (hρ 2) I.augmented.le_mem).mpr
       fun z hz ↦ (hl z hz).trans (I.le_graph z).symm⟩
   rintro ⟨hi, ha, hl⟩
   exact ⟨hi, ha, fun z _ ↦ by rw [hl]; exact (K.cutAt hi).le_graph z⟩

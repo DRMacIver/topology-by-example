@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.FreePoints.Fusion
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.TestSystems.TotallyProper
@@ -34,8 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.PointProduct
 
 open TransitiveModel TreePoset RowHitting
-open FarRelationRows (fst snd fst_pair snd_pair fst_mem snd_mem definable_fst definable_snd
-  definable_apply)
+open FarRelationRows (fst snd fst_pair snd_pair fst_mem snd_mem definable_fst definable_snd)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {X τ φ A J O T F C a b c m n p q s t ξ : ZFSet.{u}}
@@ -137,7 +137,7 @@ theorem exists_point (hp : p ∈ conds V X τ φ J) (hξ : ξ ∈ X) (hcV : c �
     ∀ z ∈ pts V X τ, Bad V X J O z → InSome V X z W) hΦV hJ (by zfdef [hsome, hbad])
       fun O hO ↦ I.exists_covers_bad S₀ (mem_proms.mp (hΦs hO)).1 (mem_proms.mp (hΦs hO)).2
   obtain ⟨Z, hZ, hZc, hZm⟩ := NoNewReals.exists_countable_image (P := fun O W ↦ W = apply f O)
-    (by zfdef [definable_apply hf]) hΦV hΦc fun O hO ↦
+    (by zfdef) hΦV hΦc fun O hO ↦
       ⟨_, ⟨apply_mem hf (TransitiveModel.trans hΦV hO), rfl⟩, fun _ h ↦ h.2⟩
   obtain ⟨Z', hZ', hZc', hZm'⟩ := NoNewReals.exists_countable_image
     (P := fun A W ↦ ∃ x ∈ V, x = ZFSet.pair ξ A ∧ ∃ b ∈ V, b = {x} ∧ W = {b})
@@ -254,12 +254,12 @@ private theorem exists_common (hξ : ξ ∈ X) (hC : C ∈ (N.extend _ hH).carri
   have hD : D ∈ N.carrier := pairSep_mem (by
     have h1 : Definable2 N.carrier fun p i ↦ ∃ x ∈ sup p, ∃ t ∈ N.carrier, t = apply e i ∧
         x = ZFSet.pair ξ t := by
-      zfdef [definable_sup, definable_apply he]
+      zfdef [definable_sup]
       exact fun _ ↦ sup_mem
     exact h1.of_iff fun ρ hρ ↦ ⟨fun ⟨x, hx, _, _, rfl, h⟩ ↦ ⟨x, hx, h⟩,
       fun ⟨x, hx, h⟩ ↦ ⟨x, hx, _, apply_mem he (hρ 1), rfl, h⟩⟩) hP omega_mem
   have hDm {p i} : ZFSet.pair p i ∈ D ↔ p ∈ conds N.carrier X τ φ J ∧ i ∈ ZFSet.omega ∧
-      ZFSet.pair ξ (apply e i) ∈ sup p := pair_mem_sep.trans (by simp)
+      ZFSet.pair ξ (apply e i) ∈ sup p := pair_mem_pairSep.trans (by simp)
   have hset : Definable1 N.carrier (RowHitting.Settles S.poset D) := by
     have h1 := S.poset.P_mem
     have h2 := S.poset.le_mem
@@ -342,16 +342,15 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
     have hαc := isCountableIn_of_mem_aleph1In hα
     have hrZ {v} (hv : v ∈ α) : apply r v ∈ Z := apply_mem_codomain hrf hv
     have hrE {v} (hv : v ∈ α) := TransitiveModel.trans hZ (hrZ hv)
-    have ha := definable_apply hr
     -- the points and the parts of the cover chosen before
     obtain ⟨C, hC, hCc, hCm⟩ := NoNewReals.exists_countable_image
       (P := fun v t ↦ ∃ z ∈ Z, z = apply r v ∧ t = fst z)
-      (by zfdef [ha, definable_fst])
+      (by zfdef [definable_fst])
       hαV hαc fun v hv ↦ ⟨_, ⟨fst_mem (hrE hv), _, hrZ hv, rfl, rfl⟩, by
         rintro _ ⟨-, _, -, rfl, rfl⟩; rfl⟩
     obtain ⟨E, hE, hEc, hEm⟩ := NoNewReals.exists_countable_image
       (P := fun v t ↦ ∃ z ∈ Z, z = apply r v ∧ t = snd z)
-      (by zfdef [ha, definable_snd])
+      (by zfdef [definable_snd])
       hαV hαc fun v hv ↦ ⟨_, ⟨snd_mem (hrE hv), _, hrZ hv, rfl, rfl⟩, by
         rintro _ ⟨-, _, -, rfl, rfl⟩; rfl⟩
     obtain ⟨hc₀, hc₀c⟩ := S.countable_mem hH (sUnion_mem hE) hFN (fun A hA ↦ by
@@ -416,14 +415,14 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
     obtain ⟨A, hA, h⟩ := hnear hw hv
     exact hnot hw hA (he ▸ h)
   have hR : Definable2 (N.extend _ hH).carrier fun t v ↦ ∃ z ∈ Z, z = apply f v ∧ t = fst z := by
-    zfdef [definable_apply hfE, definable_fst]
+    zfdef [definable_fst]
   let D := ZFSet.sep (fun t ↦ ∃ v ∈ κ, ∃ z ∈ Z, z = apply f v ∧ t = fst z) T
   have hDV : D ∈ (N.extend _ hH).carrier := sep_mem_of_definable (by zfdef [hR]) hT
   have hDm {t} (ht : t ∈ D) : ∃ v ∈ κ, t = fst (apply f v) := by
     obtain ⟨-, v, hv, _, -, rfl, h⟩ := ZFSet.mem_sep.mp ht
     exact ⟨v, hv, h⟩
   refine ⟨D, hDV, ZFSet.sep_subset, fun hc ↦ not_isCountableIn_aleph1In (hasInjectionIn_trans h1 hDV
-    omega_mem (hasInjectionIn_of_uniqueCode h1 hDV (R := fun v t ↦ ∃ z ∈ Z, z = apply f v ∧
+    omega_mem (hasInjectionIn_of_selector h1 hDV (P := fun v t ↦ ∃ z ∈ Z, z = apply f v ∧
       t = fst z) (by zfdef [hR]) (fun v hv ↦ ?_) fun v hv w hw t _ h h' ↦ ?_) hc), fun t ht ↦ ?_⟩
   · exact ⟨_, ZFSet.mem_sep.mpr ⟨(hZm (hfZ hv)).1, v, hv, _, hfZ hv, rfl, rfl⟩, _, hfZ hv, rfl,
       rfl⟩

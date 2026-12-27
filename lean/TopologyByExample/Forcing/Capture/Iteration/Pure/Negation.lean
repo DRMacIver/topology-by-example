@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Read
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Failure of pure truth as an internal sequence of events
@@ -57,7 +58,7 @@ theorem neg_def (C : Plan V wide) (hf : f ∈ V) :
   unfold Def4 at h ⊢
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = C.neg f (ρ 1) (ρ 2) (ρ 3)
-  rw [internal_ext (hρ 0) (C.neg_mem hf (hρ 1) (hρ 2) (hρ 3))]
+  rw [eq_iff_forall_mem (hρ 0) (C.neg_mem hf (hρ 1) (hρ 2) (hρ 3))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 /-- Projection with its upper cut and event held fixed. -/
@@ -95,8 +96,7 @@ theorem Cuts.failure (H : Cuts V i δ x) (K : C.Iter f δ) (hT : T ∈ V) (hE : 
   event_mem := fun _ hn ↦ C.failure_mem K.book K.mem hT hE _ (apply_mem H.mem hn)
   event_def := by
     have hx := H.mem
-    zfdef [C.failure_def K.book K.mem hT hE, C.failure_mem K.book K.mem hT hE,
-      apply_def (V := V), apply_internal (V := V)]
+    zfdef [C.failure_def K.book K.mem hT hE, C.failure_mem K.book K.mem hT hE]
   code := fun _ hn ↦ (K.stage _ (H.inside _ hn)).failure_code K hT hE
 
 /-- Seeing a failure is exactly the absence of a matching witness. -/

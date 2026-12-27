@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilterMiller.Coding
@@ -40,15 +42,10 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- The labels of the immediate successors of the node `t` in `p`. -/
 def lab (p t : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun d ↦ snoc t d ∈ p) ZFSet.omega
 
-/-- Extensions of sequences are definable. -/
-theorem definable_snoc {V : Set ZFSet.{u}} [TransitiveModel V] :
-    Definable3 V fun y t d ↦ y = snoc t d :=
-  (PureDelta0.isSnoc 1 2 0).toDefinablePred
-
 /-- Extensions of sequences belong to the model. -/
 theorem snoc_mem_model {V : Set ZFSet.{u}} [TransitiveModel V] :
     ∀ t ∈ V, ∀ d ∈ V, snoc t d ∈ V := fun _ ht _ hd ↦
-  (DefTerm.snoc (N := V) (.const ht) (.const hd)).mem (fun _ ↦ ∅) fun _ ↦ empty_mem V
+  (DefTerm.snoc (V := V) (.const ht) (.const hd)).mem (fun _ ↦ ∅) fun _ ↦ empty_mem V
 
 /-- The set of labels is a definable term. -/
 theorem _root_.TopologyByExample.Forcing.DefTerm.lab {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -331,7 +328,7 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
       refine ⟨_, zfNat_mem_omega k, fun t ht ↦
         (hsub (hs ht) (zfNat_mem_omega k)).mpr fun hkt hT ↦ ?_⟩
       have hO : lab p t ∈ V := lab_mem hp (trans hp ht)
-      refine ⟨lab p t, hO, _, pair_mem (nat_mem n) hO, rfl, (D.mem_β _ _ _).mpr ⟨fun z hz ↦ ?_,
+      refine ⟨lab p t, hO, _, pair_mem (zfNat_mem n) hO, rfl, (D.mem_β _ _ _).mpr ⟨fun z hz ↦ ?_,
         hk t ht (zfNat_subset_iff.mp hkt) hT⟩, ZFSet.sep_subset,
         fun d hd ↦ ZFSet.mem_sep.trans (and_iff_right hd)⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hz).1
@@ -340,7 +337,7 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
       refine ⟨_, zfNat_mem_omega k, fun t ht ↦
         (hsub (hs ht) (zfNat_mem_omega k)).mpr fun hkt hT ↦ ?_⟩
       obtain ⟨d, hd, h⟩ := hk t ht (zfNat_subset_iff.mp hkt) hT
-      exact ⟨_, zfNat_mem_omega d, hd, _, pair_mem (hMV (trans aleph1In_mem hl)) (nat_mem _), rfl,
+      exact ⟨_, zfNat_mem_omega d, hd, _, pair_mem (hMV (trans aleph1In_mem hl)) (zfNat_mem _), rfl,
         h.trans (hy l hl).symm⟩
 
 /-- The formula describes the validity of the parameters. -/
@@ -364,7 +361,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
         (hyi : ∀ a ∈ ZFSet.omega.{u}, a ∈ y ↔ ZFSet.pair (zfNat n) a ∈ S)
         (hS : ∀ a, ZFSet.pair (zfNat n) a ∈ S → a ∈ ZFSet.omega) :
         (∃ f ∈ V, IsInjection y (zfNat (Num.s' n)) f) ↔ (slice S n).encard ≤ Num.s' n := by
-      refine (hasInjectionIn_iff_size hy (nat_mem _)
+      refine (hasInjectionIn_iff_size hy (zfNat_mem _)
         (size_zfNat (Num.s' n) ▸ ENat.natCast_ne_top _)).trans ?_
       rw [size_zfNat]
       refine iff_of_eq (congrArg (· ≤ _) (congrArg Set.encard (Set.ext fun a ↦ ?_)))
@@ -381,7 +378,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
       refine ⟨fun q hq ↦ ZFSet.mem_prod.mp (h.sub hq), fun n hn c _ hc ↦ ?_⟩
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain rfl := hσ.eq hc
-      have hn := nat_mem (V := V) n
+      have hn := zfNat_mem (M := V) n
       have hy : ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega ∈ V :=
         sep_mem_of_definable (by zfdef) hω
       have hyω : ∀ a ∈ ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega,

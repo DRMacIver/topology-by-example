@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
 public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Closure below ω₂ for functions of countable subsets
@@ -54,8 +55,8 @@ private theorem bounded_stage (hg : g ∈ M)
     (isCountableIn_of_hasInjectionIn (ran_mem hfm) hSM
       (hasInjectionIn_ran_of_func hSM hfm hff) hsc)
   refine ⟨η, hη, fun x hx ↦ ?_⟩
-  obtain ⟨y, _, hy, hxy⟩ := h x _ (graph hff hx)
-  have hξ := hb _ (mem_ran.mpr ⟨x, graph hff hx⟩)
+  obtain ⟨y, _, hy, hxy⟩ := h x _ (pair_apply_mem_of_isFunc hff hx)
+  have hξ := hb _ (mem_ran.mpr ⟨x, pair_apply_mem_of_isFunc hff hx⟩)
   have hxy' : x ∈ apply g (apply f x) := by
     rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]
   exact (isOrdinal_aleph2In.mem (apply_mem_codomain hf hη)).isTransitive _
@@ -122,9 +123,9 @@ theorem closed_cut (hCH : CHIn M) {b : ZFSet.{u}} (hbM : b ∈ M)
     (fun i hi j hj ↦ (hinc i hi j hj).1) hsm hsc hsd
   have hη' := isLimitOrdinal_aleph1In.2.2 _ hη
   have hz := (hinc _ hη' η (by simp)).2
-  have hval := hf _ _ (graph hff (apply_mem_codomain hgf hη)) S hs hbound _
-    (apply_mem_codomain hb hs) (graph hb hs)
-  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hgf hη'⟩,
+  have hval := hf _ _ (pair_apply_mem_of_isFunc hff (apply_mem_codomain hgf hη)) S hs hbound _
+    (apply_mem_codomain hb hs) (pair_apply_mem_of_isFunc hb hs)
+  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hη'⟩,
     (ho.mem (apply_mem_codomain hgf hη')).isTransitive _ hz hval⟩
 
 end TopologyByExample.Forcing.CohenSymmetry

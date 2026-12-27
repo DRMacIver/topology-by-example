@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Streams
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Localization on configurations
@@ -45,7 +47,7 @@ theorem def_tracksChart (hx : X ∈ V) (hf : F ∈ V) :
     Definable3 V (TracksChart V X F) := by
   have hd : Definable3 V fun m f L ↦ ∀ t ∈ tuples V X m, ∃ i ∈ ZFSet.omega.{u},
       ∀ j ∈ ZFSet.omega.{u}, i ⊆ j → ZFSet.pair j (apply (apply F (apply f t)) j) ∈ L := by
-    zfdef [def_app, app_mem, def_tuples, tuples_mem]
+    zfdef [def_tuples, tuples_mem]
   refine hd.of_iff fun _ _ ↦ ⟨fun h t ht ↦ ?_, fun h t ht ↦ ?_⟩
   · obtain ⟨i, hi, h⟩ := h _ ht
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hi
@@ -77,8 +79,8 @@ theorem chart_choices (hi : I ∈ V) (hd : Definable3 V R)
     have hf := charts_mem hx hs _ hv
     have hr' : Definable2 V (R m) := by zfdef [hd]
     obtain ⟨g, hg, hgf, hh⟩ := exists_selector_of_definable hf hi hr' (hr m hm)
-    refine ⟨_, ran_mem hg, ?_, countable_range hf (h.charts_count hm) hg hgf,
-      fun _ he ↦ ⟨_, mem_ran.mpr ⟨_, graph hgf he⟩, hh _ he⟩⟩
+    refine ⟨_, ran_mem hg, ?_, isCountableIn_ran hf (h.charts_count hm) hg hgf,
+      fun _ he ↦ ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf he⟩, hh _ he⟩⟩
     intro y hy
     obtain ⟨_, he⟩ := mem_ran.mp hy
     exact (ZFSet.pair_mem_prod.mp (hgf.1 he)).2

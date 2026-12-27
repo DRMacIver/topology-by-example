@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Poset
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PartitionForcing.Different.Trees
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 import Mathlib.Data.Set.Finite.Lattice

@@ -66,12 +66,12 @@ theorem exists_settled (hT : T ∈ V) (h : IsDenseSystemIn V T) (hc : IsCompactI
           exact hfr) (hx j).1 (hx j).2 (zfNat_mem_omega (m j))
       obtain ⟨c, H, rfl⟩ := exists_of_mem_conds hr
       refine ⟨c, H, (mem_stages hKV).mpr ⟨⟨hr, hrK⟩, ⟨hBs, hBf⟩, hB, hrB c H rfl⟩, hrq.trans hle,
-        pair_mem_sep.mpr ⟨hz, hr, fun _ _ y _ n _ hj ↦ ?_⟩⟩
+        pair_mem_pairSep.mpr ⟨hz, hr, fun _ _ y _ n _ hj ↦ ?_⟩⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((hxe j _).mp hj)
       exact ⟨v, hv, hxv, hrv⟩
     · have hr := ((mem_stages hKV).mp hs).1.1
       have hle := (le_iff.mp ((treePoset V).le_refl _ hr)).2.2
-      refine ⟨a, F, hs, hle, pair_mem_sep.mpr ⟨hz, hr, fun hzω hp' ↦ ?_⟩⟩
+      refine ⟨a, F, hs, hle, pair_mem_pairSep.mpr ⟨hz, hr, fun hzω hp' ↦ ?_⟩⟩
       exact (hno ⟨a, F, hs, hle, hp', hzω⟩).elim
   obtain ⟨i, I, hI⟩ := IsoPair.refl hK.mem hK.regular hK.large hK.elem
   obtain ⟨r, rfl, hr, hrE, q, hq⟩ := exists_master_of_handles I hPK (hI _ hPK) hE hEh hp hpK
@@ -80,7 +80,7 @@ theorem exists_settled (hT : T ∈ V) (h : IsDenseSystemIn V T) (hc : IsCompactI
   have hjK : zfNat j ∈ K :=
     hK.countable_subset (hK.omega_mem hPK) isCountableIn_omega (zfNat_mem_omega j)
   obtain ⟨k, hk⟩ := hrE _ hjK
-  obtain ⟨-, -, hR⟩ := pair_mem_sep.mp hk
+  obtain ⟨-, -, hR⟩ := pair_mem_pairSep.mp hk
   have hkp : CondLe (r k) (r 0) := by
     clear hk hR
     induction k with

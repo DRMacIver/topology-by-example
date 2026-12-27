@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Borel projection through arbitrary successor orders
@@ -54,15 +55,15 @@ theorem Projects.of_guides (h : Safe J) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet
         DenseMap (J.quotient J.prev hg) Q π ∧ ∀ k ∈ C.indices, ∃ R,
           GuideTags J hg Q π k R ∧ GuideProjects Q X m R) :
     Projects J.prev J X m := by
-  refine of_witness (sub_succ _) hx hm ?_
+  refine of_witness (subset_insert_self _) hx hm ?_
   intro E he G hg s hs
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
   obtain ⟨y, hy, hys, F, hf, hr⟩ := read_pattern h hx hm he
-    (hs.tail J.prev.mem J.mem (sub_succ _))
+    (hs.tail J.prev.mem J.mem (subset_insert_self _))
   obtain ⟨k, hk, hsk⟩ := hs.value J.last_mem (ZFSet.mem_irrefl _)
   obtain ⟨Q, π, d, hq⟩ := hp _ hg
   obtain ⟨R, htags, htest⟩ := hq _ hk
-  refine (htest _ (d.pull_borel (sub_succ _) hx hm hf)).of_iff fun t ht ↦ ?_
+  refine (htest _ (d.pull_borel (subset_insert_self _) hx hm hf)).of_iff fun t ht ↦ ?_
   rw [tuples_ext hv hx hm] at ht
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   exact (d.value_iff htags hs.fn hk hsk hT ht hf.toCode).trans

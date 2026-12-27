@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PartitionForcing.Width
@@ -49,7 +50,7 @@ private theorem exists_bound_small (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.I
   · exact ⟨q, hq, fun _ h ↦ h, fun η hη ↦ (h0 ⟨η, hη⟩).elim⟩
   obtain ⟨η₀, hη₀⟩ := h0
   have hsub {η : ZFSet.{u}} (hη : η ∈ δ) : apply c η ⊆ ZFSet.sUnion (ran c) := fun x hx ↦
-    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply hcf hη⟩, hx⟩
+    ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨η, pair_apply_mem_of_isFunc hcf hη⟩, hx⟩
   have hinv {x : ZFSet.{u}} (hx : x ∈ ZFSet.sUnion (ran c)) : ∃ η ∈ δ, x ∈ apply c η := by
     obtain ⟨u, hu, hx⟩ := ZFSet.mem_sUnion.mp hx
     obtain ⟨η, hη⟩ := mem_ran.mp hu
@@ -97,7 +98,7 @@ theorem exists_long_sequence (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Pro
     refine ⟨fun η hη ↦ (hs η hη).1, fun η hη ζ hζ ↦ ?_⟩
     have hζδ := hδ.isTransitive _ hη hζ
     exact (hs η hη).2.1 ζ hζ _ (apply_mem_codomain hcf hζδ)
-      (pair_mem_restrict.mpr ⟨pair_apply hcf hζδ, hζ⟩)
+      (pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hcf hζδ, hζ⟩)
   obtain ⟨c, hc, hs⟩ := exists_ord_seq_of_step h2 ho hP hq hStep fun ξ hξ c hc hcf hs ↦ by
     obtain ⟨hqc, hcm⟩ := hprev hcf hs (ho.mem hξ)
     obtain ⟨p, hp, hqp, hcp⟩ := exists_bound_small hA (trans h2 hξ) (ho.mem hξ)
@@ -177,8 +178,9 @@ theorem collapseAleph2_reflection {I Z H : ZFSet.{u}} (hI : I ∈ M.carrier) (hZ
     have hB : B ∈ M.carrier := sep_mem_of_definable (by zfdef) hZ
     obtain ⟨K, hK, hKB, hK1, hKΨ⟩ := hM B hB ZFSet.sep_subset fun i hi ↦ by
       have hξ := apply_mem_codomain hef hi
-      obtain ⟨x, hx, hix, hxE⟩ := hcR _ hξ i hi (pair_apply hef hi)
-      exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, _, hξ, _, apply_mem_codomain hcf hξ, pair_apply hcf hξ, hxE⟩,
+      obtain ⟨x, hx, hix, hxE⟩ := hcR _ hξ i hi (pair_apply_mem_of_isFunc hef hi)
+      exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, _, hξ, _, apply_mem_codomain hcf hξ,
+        pair_apply_mem_of_isFunc hcf hξ, hxE⟩,
         hix⟩
     have hKZ : K ∈ powersetIn M.carrier Z :=
       (mem_powersetIn hZ).mpr ⟨hK, fun x hx ↦ (ZFSet.mem_sep.mp (hKB hx)).1⟩
@@ -193,7 +195,7 @@ theorem collapseAleph2_reflection {I Z H : ZFSet.{u}} (hI : I ∈ M.carrier) (hZ
         ZFSet.pair p x ∈ E) h1 h2 (by zfdef) fun η hη ↦ by
           have hx := apply_mem_codomain hsf hη
           obtain ⟨-, ξ, hξ, h⟩ := ZFSet.mem_sep.mp (hKB hx)
-          exact ⟨ξ, hξ, _, hx, pair_apply hsf hη, h⟩
+          exact ⟨ξ, hξ, _, hx, pair_apply_mem_of_isFunc hsf hη, h⟩
     obtain ⟨β, hβ, hβf⟩ := aleph2_regular.2.2 _ aleph1In_mem_aleph2In f hf hff
     have hβC := apply_mem_codomain hcf hβ
     refine ⟨apply c β, hβC, (poset_le_iff hA).mpr ⟨hβC, hq, hqc β hβ⟩, K, hKZ, fun x hx ↦ ?_,

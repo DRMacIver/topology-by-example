@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Zones
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -52,7 +53,7 @@ private theorem exists_closed_model (hK : Model V θ K) (hne : ∃ x, x ∈ K) {
     (R := fun γ β ↦ ∀ B ∈ E, ∃ a ∈ β, ZFSet.pair γ a ∈ B) (by zfdef) fun γ hγ ↦ by
       have := trans (aleph1In_mem (M := V)) hγ
       obtain ⟨α, hα, h'⟩ := exists_countable_bound hEV
-        (CccPrecaliber.isCountableIn_of_finite hEV hEf) (R := fun B a ↦ ZFSet.pair γ a ∈ B)
+        (isCountableIn_of_finite hEV hEf) (R := fun B a ↦ ZFSet.pair γ a ∈ B)
           (by zfdef) fun B hB ↦ h B hB γ hγ
       exact ⟨α, hα, h'⟩
   obtain ⟨z, hz, -⟩ := hC.2.1 ∅ (omega_subset_aleph1In ZFSet.omega_zero)

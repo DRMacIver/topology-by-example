@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Shrink
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -123,9 +125,6 @@ theorem exists_max_mem (hz : z ∈ aleph1In V) (hx : x ∈ z) (hy : y ∈ z) :
   ⟨x ∪ y, union_mem_of_isOrdinal (isOrdinal_aleph1In.mem hz) hx hy,
     fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
 
-theorem omega_mem_trans {n m : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hn : n ∈ m) (hm : m ∈ k) :
-    n ∈ k := (isOrdinal_omega.mem hk).isTransitive.mem_trans hn hm
-
 namespace Tame
 
 variable (S : Tame V X U A)
@@ -177,7 +176,7 @@ theorem exists_extend (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
   have hWV' := ((mem_trips hX).mp hWV).1
   have hζ := Z.mem
   have hKV := hK.elem.1
-  have hwV := fin_mem hX hw
+  have hwV := mem_of_mem_finSubsetsIn hX hw
   obtain ⟨W', hW', hm⟩ := exists_trips hX (R := fun k d y ↦ (ZFSet.IsFunc w (aleph1In V) d ∧
     d ∈ K ∧ ∀ z ∈ aleph1In V, ZFSet.pair k z ∈ ζ → y ∈ z ∧ Meets V X U A z d) ∧
       ∃ b ∈ boxes V X, ZFSet.pair k (ZFSet.pair b y) ∈ W ∧ b ⊆ d) (by
@@ -190,14 +189,15 @@ theorem exists_extend (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
     have hz := Z.aleph1 hk
     obtain ⟨hyz, hbz⟩ := hbz _ hz ((Z.pair_iff hk).mpr rfl)
     rw [meets_iff hX hv hbt] at hbz
-    have hbsub := hK.countable_subset hbK (CccPrecaliber.isCountableIn_of_finite (trans h3 hb)
+    have hbsub := hK.countable_subset hbK (isCountableIn_of_finite (trans h3 hb)
       ((mem_boxes hX).mp hb).2)
     obtain ⟨d, hd, hP⟩ := exists_tuple hX hw (P := fun i γ ↦ (i ∈ v → γ = apply b i) ∧ γ ∈ K ∧
       ∃ x ∈ aleph1In V, At A i (apply ζ k) x ∧ At U i γ x) fun i hi ↦ by
         by_cases hiv : i ∈ v
         · exact ⟨_, tuple_apply_mem hbt hiv, fun _ ↦ rfl,
-            (hK.unpair (hbsub (mem_of_func hbf hiv))).2, hbz i hiv⟩
-        · obtain ⟨γ, hγ, hγK, h⟩ := S.exists_number hK hXK hUK hAK (fin_sub hX hw hi) (hwK hi) hz
+            (hK.unpair (hbsub (pair_apply_mem_of_isFunc hbf hiv))).2, hbz i hiv⟩
+        · obtain ⟨γ, hγ, hγK, h⟩ :=
+            S.exists_number hK hXK hUK hAK (subset_of_mem_finSubsetsIn hX hw hi) (hwK hi) hz
             (Z.model k hk)
           exact ⟨γ, hγ, fun h ↦ (hiv h).elim, hγK, h⟩
     have hdB := (mem_tuples.mp hd).1
@@ -227,7 +227,7 @@ theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ finSubsetsI
   have hC := cells_mem (V := V) hX
   have hU := S.open_mem
   have hA := S.closed_mem
-  have hvV := fin_mem hX hv
+  have hvV := mem_of_mem_finSubsetsIn hX hv
   have h3 := boxes_mem (V := V) hX
   obtain ⟨W, hW, hm⟩ := exists_trips hX (R := fun k b y ↦ k ∈ N' ∧ ZFSet.pair k b ∈ β ∧
     ZFSet.pair k y ∈ υ) (by zfdef)
@@ -248,7 +248,8 @@ theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ finSubsetsI
     have h4 := apply_mem_codomain hβ (hNN hk)
     have h5 := apply_mem_codomain hυ (hNN hk)
     exact ⟨k, hN'.1 hk, hnk, _, (mem_tuples.mp h4).1, _, h5, (hm k (hN'.1 hk) _
-      (mem_tuples.mp h4).1 _ h5).mpr ⟨hk, mem_of_func hβ (hNN hk), mem_of_func hυ (hNN hk)⟩⟩
+      (mem_tuples.mp h4).1 _ h5).mpr ⟨hk, pair_apply_mem_of_isFunc hβ (hNN hk),
+      pair_apply_mem_of_isFunc hυ (hNN hk)⟩⟩
   · obtain ⟨hkN, h4, h5⟩ := (hm k hk b hb y hy).mp hkW
     obtain ⟨-, rfl⟩ := (pair_mem_func hβ).mp h4
     obtain ⟨-, rfl⟩ := (pair_mem_func hυ).mp h5
@@ -268,7 +269,8 @@ theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ finSubsetsI
       have h6 := apply_mem_codomain hβ (hNN hkN)
       have h7 := apply_mem_codomain hυ (hNN hkN)
       exact ⟨k, hN'.1 hkN, _, (mem_tuples.mp h6).1, _, h7, (hm k (hN'.1 hkN) _
-        (mem_tuples.mp h6).1 _ h7).mpr ⟨hkN, mem_of_func hβ (hNN hkN), mem_of_func hυ (hNN hkN)⟩,
+        (mem_tuples.mp h6).1 _ h7).mpr ⟨hkN, pair_apply_mem_of_isFunc hβ (hNN hkN),
+        pair_apply_mem_of_isFunc hυ (hNN hkN)⟩,
           hxA, fun γ _ h ↦ ((pair_mem_tuple h6).mp h).2 ▸ hxU⟩
 
 /-! ### Limits -/
@@ -278,7 +280,7 @@ theorem definable_limit (hζ : ζ ∈ V) (hv : v ∈ finSubsetsIn V X) (hW : W �
   have hX := S.index_mem
   have h1 := aleph1In_mem (M := V)
   have h2 := boxes_mem (V := V) hX
-  have h3 := fin_mem hX hv
+  have h3 := mem_of_mem_finSubsetsIn hX hv
   have h4 := tuples_mem hX h3
   have h5 := S.definable_within
   have h6 := S.closed_mem
@@ -306,7 +308,7 @@ theorem exists_limit_track (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (h
   have hX := S.index_mem
   have h1 := aleph1In_mem (M := V)
   have h2 := boxes_mem (V := V) hX
-  have hvV := fin_mem hX hv
+  have hvV := mem_of_mem_finSubsetsIn hX hv
   have h4 := tuples_mem hX hvV
   have h5 := S.definable_within
   have h6 := S.closed_mem
@@ -342,14 +344,15 @@ theorem limit_chooses (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (ht : t
   refine ⟨(mem_tuples.mp ht).2, fun i hi x hx hix ↦ ?_⟩
   obtain ⟨-, rfl⟩ := (pair_mem_tuple ht).mp hix
   by_contra hn
-  have hiX := fin_sub hX hv hi
+  have hiX := subset_of_mem_finSubsetsIn hX hv hi
   obtain ⟨γ, hγ, hγx, hd⟩ := S.closed i hiX y hy _ hx hn
   obtain ⟨o, ho, hoP⟩ := exists_tuple hX hv (P := fun j β ↦ At U j β (apply t j) ∧
     (j = i → β = γ)) fun j hj ↦ by
       by_cases hji : j = i
       · subst hji
         exact ⟨γ, hγ, hγx, fun _ ↦ rfl⟩
-      · obtain ⟨β, hβ, h⟩ := S.cover j (fin_sub hX hv hj) _ (tuple_apply_mem ht hj)
+      · obtain ⟨β, hβ, h⟩ :=
+          S.cover j (subset_of_mem_finSubsetsIn hX hv hj) _ (tuple_apply_mem ht hj)
         exact ⟨β, hβ, h, fun h ↦ (hji h).elim⟩
   obtain ⟨n, hn, hlate⟩ := Z.late y hy hyK
   obtain ⟨k, hk, hnk, b, -, y', -, -, s, hs, hso, -, hsz⟩ := h o ho
@@ -375,7 +378,7 @@ theorem exists_around (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
   have hX := S.index_mem
   have h1 := aleph1In_mem (M := V)
   have h2 := boxes_mem (V := V) hX
-  have hvV := fin_mem hX hv
+  have hvV := mem_of_mem_finSubsetsIn hX hv
   have h4 := tuples_mem hX hvV
   have hζ := Z.mem
   have hKV := hK.elem.1
@@ -413,7 +416,7 @@ theorem exists_around (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
   obtain ⟨υ, hυ, hυf, hυP⟩ := exists_selector_of_definable hN h1 (P := fun k y ↦
     ∃ d ∈ tuples V X v, ZFSet.pair k d ∈ β ∧ R k d y) (by zfdef [hR]) fun k hk ↦ by
       obtain ⟨y, hy, h⟩ := hβP k hk
-      exact ⟨y, hy, _, apply_mem_codomain hβf hk, mem_of_func hβf hk, h⟩
+      exact ⟨y, hy, _, apply_mem_codomain hβf hk, pair_apply_mem_of_isFunc hβf hk, h⟩
   refine ⟨N, hN, hNi, β, hβ, hβf, υ, hυ, hυf, fun k hk ↦ ?_⟩
   obtain ⟨d, -, hkd, h5, h6, h7, h8⟩ := hυP k hk
   obtain ⟨-, rfl⟩ := (pair_mem_func hβf).mp hkd

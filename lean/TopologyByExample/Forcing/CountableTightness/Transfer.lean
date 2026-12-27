@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.CountableTightness.Zones
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -88,8 +89,7 @@ theorem mv_mem (hX : X ∈ V) (hh : h ∈ V) (hT : T ∈ V) :
   have h1 := aleph1In_mem (M := V)
   have hC := cells_mem (V := V) hX
   refine (mem_powersetIn hC).mpr ⟨sep_mem_of_definable ?_ hC, ZFSet.sep_subset⟩
-  zfdef [FarRelationRows.definable_apply hh]
-  exact fun _ ↦ apply_mem hh
+  zfdef
 
 theorem definable_mv (hX : X ∈ V) (hh : h ∈ V) :
     Definable2 V fun y T : ZFSet.{u} ↦ y = mv V X h T := by
@@ -99,7 +99,7 @@ theorem definable_mv (hX : X ∈ V) (hh : h ∈ V) :
       ∃ x ∈ aleph1In V, ZFSet.pair i x ∈ T ∧ e = ZFSet.pair (apply h i) x) ∧
         ∀ e ∈ cells V X, (∃ i ∈ X, ∃ x ∈ aleph1In V, ZFSet.pair i x ∈ T ∧
           e = ZFSet.pair (apply h i) x) → e ∈ y := by
-    zfdef [FarRelationRows.definable_apply hh] <;> exact fun _ ↦ apply_mem hh
+    zfdef
   refine hd.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun e ↦ ?_, fun he ↦ ?_⟩
   · exact ⟨fun h ↦ ZFSet.mem_sep.mpr (h1 e h), fun h ↦
       h2 e (ZFSet.mem_sep.mp h).1 (ZFSet.mem_sep.mp h).2⟩
@@ -206,7 +206,7 @@ private theorem map_box (hX : X ∈ V) (hb : b ∈ boxes V X) (hbK : b ∈ K₁)
       ∃ i ∈ K₁, i ∈ X ∧ ZFSet.pair i x ∈ b ∧ apply h i = j := by
   obtain ⟨hs, hf⟩ := (mem_boxes hX).mp hb
   have hbV := TransitiveModel.trans (boxes_mem hX) hb
-  have hc := CccPrecaliber.isCountableIn_of_finite hbV hf
+  have hc := isCountableIn_of_finite hbV hf
   have hm {j x} := F.mem_map (j := j) (x := x) hX ((mem_ctbl (cells_mem hX)).mpr ⟨hbV, hs, hc⟩) hbK
   refine ⟨(mem_boxes hX).mpr ⟨fun e he ↦ ?_, (hf.image (apply h)).subset fun e he ↦ ?_⟩,
     fun _ _ ↦ hm⟩
@@ -240,7 +240,7 @@ theorem map_good (S : Tame V X U A) (Z : Heights V K₁ ζ) (hT : Good V X U A K
   have hWV := ((mem_trips hX).mp hW).1
   obtain ⟨hvX, hvf⟩ := (mem_finSubsetsIn_iff hX).mp hv
   have hvK' : v ∈ K₁ := hK.finite_mem F.index_mem hvf fun _ h ↦ hvK h
-  have hvc := CccPrecaliber.isCountableIn_of_finite (hK.trans hvK') hvf
+  have hvc := isCountableIn_of_finite (hK.trans hvK') hvf
   have hvm {j} : j ∈ apply h v ↔ ∃ i ∈ v, apply h i = j := H.mem_image hvK' hvc
   have hvi {i} (hi : i ∈ K₁) : apply h i ∈ apply h v ↔ i ∈ v := (H.mem_iff hi hvK').symm
   have hv' : apply h v ∈ finSubsetsIn V X := by
@@ -283,7 +283,7 @@ theorem map_good (S : Tame V X U A) (Z : Heights V K₁ ζ) (hT : Good V X U A K
       obtain ⟨x, hx, hxA, hxU⟩ := (hbz z hz hkz).2 i hiX γ hγ hib
       obtain rfl := (Z.pair_iff hk).mp hkz
       have hzK := Z.model k hk
-      have hγK := (hK.unpair (hK.countable_subset hbK (CccPrecaliber.isCountableIn_of_finite
+      have hγK := (hK.unpair (hK.countable_subset hbK (isCountableIn_of_finite
         (hK.trans hbK) ((mem_boxes hX).mp hb).2) hib)).2
       obtain ⟨x', hx'K, hx'⟩ := hK.pick (sep_mem_model hK hω1 (R := fun x ↦
         ZFSet.pair i (ZFSet.pair (apply ζ k) x) ∈ A ∧ ZFSet.pair i (ZFSet.pair γ x) ∈ U)
@@ -305,7 +305,7 @@ theorem map_good (S : Tame V X U A) (Z : Heights V K₁ ζ) (hT : Good V X U A K
               At U (apply h i) γ x := by
         obtain ⟨-, hbK, hbz⟩ := hWt.2 k hk b hb y hy hbW
         have hy' := (hbz _ (Z.aleph1 hk) ((Z.pair_iff hk).mpr rfl)).1
-        have hbs := hK.countable_subset hbK (CccPrecaliber.isCountableIn_of_finite
+        have hbs := hK.countable_subset hbK (isCountableIn_of_finite
           (hK.trans hbK) ((mem_boxes hX).mp hb).2)
         rw [(F.map_at hi hy (hyK hk hy') hx hxK).2]
         refine and_congr_right fun _ ↦ forall₂_congr fun γ hγ ↦ ?_

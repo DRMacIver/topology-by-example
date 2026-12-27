@@ -28,15 +28,6 @@ open ZFSet
 
 variable {N : Set ZFSet.{u}} {K T i g : ZFSet.{u}} {x : ℕ → ℕ}
 
-theorem in_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b s t : ZFSet.{u}} :
-    pair a b ∈ pairSep P s t ↔ a ∈ s ∧ b ∈ t ∧ P a b := by
-  rw [mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, he, hp⟩
-    obtain ⟨rfl, rfl⟩ := pair_inj.mp he
-    exact ⟨ha, hb, hp⟩
-  · exact fun h => ⟨a, h.1, b, h.2.1, rfl, h.2.2⟩
-
 /-- The graph obtained by holding the first coordinate fixed. -/
 def sectionGraph (T i : ZFSet.{u}) : ZFSet.{u} :=
   pairSep (fun n k => ∃ z ∈ dom T, z = pair i n ∧ pair z k ∈ T) omega omega
@@ -52,7 +43,7 @@ theorem sectionGraph_mem [TransitiveModel N] (hT : T ∈ N) (hi : i ∈ N) :
 
 theorem sectionGraph_iff (T i : ZFSet.{u}) (n k : ℕ) :
     pair (zfNat n) (zfNat k) ∈ sectionGraph T i ↔ entry i n k ∈ T := by
-  rw [sectionGraph, in_pairSep]
+  rw [sectionGraph, pair_mem_pairSep]
   constructor
   · rintro ⟨_, _, z, _, rfl, h⟩
     exact h
@@ -87,7 +78,7 @@ theorem singleton_of_real (hg : g ∈ N)
   have hr : Reads T ∅ x := by
     intro n k
     unfold T
-    rw [entry, in_pairSep, ← h]
+    rw [entry, pair_mem_pairSep, ← h]
     constructor
     · rintro ⟨_, _, m, _, he, hm⟩
       obtain rfl := (pair_inj.mp he).2

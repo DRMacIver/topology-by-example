@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.PatternFormula
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Recovering the forcing order at the current cut
@@ -51,9 +52,9 @@ theorem current_iff (I : C.Iter f i) (hd : dom f = i) (hi : C.κ = i)
       z = ZFSet.pair p q ∧ Extends f p q := ZFSet.mem_pairSep
   constructor
   · rintro ⟨h, k⟩
-    have ea := (internal_ext ha I.poset.P_mem).mpr fun p hv ↦ (h p hv).trans (hp p hv).symm
+    have ea := (eq_iff_forall_mem ha I.poset.P_mem).mpr fun p hv ↦ (h p hv).trans (hp p hv).symm
     rw [ea] at k
-    exact ⟨ea, (internal_ext hl I.poset.le_mem).mpr fun z hz ↦ (k z hz).trans (he z).symm⟩
+    exact ⟨ea, (eq_iff_forall_mem hl I.poset.le_mem).mpr fun z hz ↦ (k z hz).trans (he z).symm⟩
   rintro ⟨rfl, rfl⟩
   exact ⟨hp, fun z _ ↦ he z⟩
 

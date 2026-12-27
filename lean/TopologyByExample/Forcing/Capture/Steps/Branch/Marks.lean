@@ -41,7 +41,7 @@ def Marks (Ω D R : ZFSet.{u}) : Prop :=
 /-- Recognizing a region is first-order. -/
 theorem marks_def (ho : Ω ∈ V) (hd : D ∈ V) : Definable1 V (Marks Ω D) := by
   unfold Marks Large
-  zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]
+  zfdef
 
 /-- A region containing a recognized region is itself recognized. -/
 theorem marks_mono (hp : Marks Ω D p) (hs : p ⊆ q) : Marks Ω D q := by

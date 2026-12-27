@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.ToPoints
 public import TopologyByExample.Forcing.FarRelationRows.Ultra
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -177,7 +178,7 @@ private theorem exists_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J �
       -- a condition below all earlier ones
       obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable
         (P := fun v q ↦ q = below (apply r v)) hαV hi
-        (.eq' (.var 1) (defTerm_snd (defTerm_snd (defTerm_apply hr (.var 0)))))
+        (.eq' (.var 1) (defTerm_snd (defTerm_snd (.apply (.const hr) (.var 0)))))
         fun v hv ↦ ⟨_, (mem_states (hrm hv)).2.2.2, rfl⟩
       obtain ⟨d, hd, hdb, hdr⟩ : ∃ d ∈ infs V, AlmostSubset d b ∧
           ∀ v ∈ α, AlmostSubset d (below (apply r v)) := by
@@ -204,7 +205,7 @@ private theorem exists_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J �
       -- the countable set of earlier ultrafilters
       obtain ⟨g', hg', hgf', hgs'⟩ := exists_selector_of_definable
         (P := fun v q ↦ q = point (apply r v)) hαV hJ
-        (.eq' (.var 1) (defTerm_fst (defTerm_snd (defTerm_apply hr (.var 0)))))
+        (.eq' (.var 1) (defTerm_fst (defTerm_snd (.apply (.const hr) (.var 0)))))
         fun v hv ↦ ⟨_, (mem_states (hrm hv)).2.2.1, rfl⟩
       have hgF' := isFunction_of_isFunc hgf'
       have hgd' := dom_eq_of_isFunc hgf'
@@ -249,11 +250,11 @@ private theorem exists_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J �
       ⟨pair_apply_mem hfF ((dom_eq_of_isFunc hff).symm ▸ hw'), hw⟩)
   obtain ⟨F₁, hF₁, hFf₁, hFs₁⟩ := exists_selector_of_definable
     (P := fun v q ↦ q = left (apply f v)) h1 (reals_mem (V := V))
-    (.eq' (.var 1) (defTerm_fst (defTerm_fst (defTerm_apply hfV (.var 0)))))
+    (.eq' (.var 1) (defTerm_fst (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, (hfm hv).1, rfl⟩
   obtain ⟨F₂, hF₂, hFf₂, hFs₂⟩ := exists_selector_of_definable
     (P := fun v q ↦ q = right (apply f v)) h1 (reals_mem (V := V))
-    (.eq' (.var 1) (defTerm_snd (defTerm_fst (defTerm_apply hfV (.var 0)))))
+    (.eq' (.var 1) (defTerm_snd (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, infs_sub (hfm hv).2.1, rfl⟩
   refine hF F₁ hF₁ F₂ hF₂ (L.isFreeSequenceOn hFf₁ hFf₂ (fun ξ hξ ↦ ?_) fun η hη ↦
     ⟨_, (hfm hη).2.2.1, fun ξ hξ ↦ ⟨fun hs' ↦ ?_, fun hηξ ↦ ?_⟩⟩)
@@ -290,8 +291,8 @@ theorem exists_monotone_relation (M : CTM.{u}) (P : ForcingPoset M.carrier) {G :
     refine DefinablePred.bex' (.const hPm) (.and (hle.app (.var 2) (.var 0)) ?_)
     exact Definable2.app (P := fun p x ↦ ForcesMem P p (check P.one x) σ) hd (.var 0) (.var 1)
   refine ⟨D, hD, fun ξ q q' h hq ↦ ?_, fun ξ hξ ↦ ?_⟩
-  · obtain ⟨hξ, -, p, hp, hqp, h⟩ := pair_mem_sep.mp h
-    exact pair_mem_sep.mpr ⟨hξ, hq.mem_left, p, hp, hq.trans hqp, h⟩
+  · obtain ⟨hξ, -, p, hp, hqp, h⟩ := pair_mem_pairSep.mp h
+    exact pair_mem_pairSep.mpr ⟨hξ, hq.mem_left, p, hp, hq.trans hqp, h⟩
   have hξM := trans hJ hξ
   have ht := truth_mem hG (check_mem P.one_mem hξM) hσ (isName_check P.one_mem_P _) hσn
   rw [val_check hG.one_mem] at ht
@@ -299,9 +300,9 @@ theorem exists_monotone_relation (M : CTM.{u}) (P : ForcingPoset M.carrier) {G :
   constructor
   · rintro ⟨p, hp, h⟩
     have hpP := hG.subset hp
-    exact ⟨p, hp, pair_mem_sep.mpr ⟨hξ, hpP, p, hpP, P.le_refl _ hpP, h⟩⟩
+    exact ⟨p, hp, pair_mem_pairSep.mpr ⟨hξ, hpP, p, hpP, P.le_refl _ hpP, h⟩⟩
   · rintro ⟨q, hq, h⟩
-    obtain ⟨-, -, p, hp, hqp, h⟩ := pair_mem_sep.mp h
+    obtain ⟨-, -, p, hp, hqp, h⟩ := pair_mem_pairSep.mp h
     exact ⟨p, hG.upward hq hp hqp, h⟩
 
 variable (M : CTM.{u}) {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) U)
@@ -349,12 +350,6 @@ theorem exists_close (Q : Points M.carrier) (hF : NoFree M.carrier Q.R)
     exists_close_wide M hU (farRel Q) (ultraList Q) aleph1In_mem hF hH hHJ h
   exact ⟨c, hc, hcH, hcc, b, hb, (Q.family.inCl_iff (hcH.trans hHJ)).mpr
     fun ⟨a, ha, hab, A, hA, hAa, hAc⟩ ↦ h' a ha hab A hA hAc hAa⟩
-
-omit hU in
-private theorem inter_sub_left : a ∩ b ⊆ a := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-
-omit hU in
-private theorem inter_sub_right : a ∩ b ⊆ b := fun _ h ↦ (ZFSet.mem_inter.mp h).2
 
 /-! ### The tower -/
 
@@ -412,7 +407,7 @@ theorem exists_tower (hCH : CHIn M.carrier) : ∃ B ∈ (M.extend _ hU).carrier,
       (hff : ∀ v ∈ α, ∃! z, ZFSet.pair v z ∈ f) : ∃ C ∈ (M.extend _ hU).carrier,
         IsCountableIn (M.extend _ hU).carrier C ∧ ∀ z, z ∈ C ↔ ∃ v ∈ α, ZFSet.pair v z ∈ f := by
     have hm {v z} (h : ZFSet.pair v z ∈ f) : z ∈ (M.extend _ hU).carrier :=
-      (comps_mem (trans hf h)).2
+      (of_pair_mem (trans hf h)).2
     obtain ⟨C, hC, hCc, h⟩ := NoNewReals.exists_countable_image
       (V := (M.extend _ hU).carrier) (P := fun v z ↦ ZFSet.pair v z ∈ f) (by zfdef) (trans h1 hα)
       (isCountableIn_of_mem_aleph1In (h11 ▸ hα)) fun v hv ↦
@@ -434,7 +429,7 @@ theorem exists_tower (hCH : CHIn M.carrier) : ∃ B ∈ (M.extend _ hU).carrier,
       have hC₂' : C₂ ∩ g ∈ (M.extend _ hU).carrier := inter_mem hC₂ hG
       obtain ⟨q₂, hq₂, h₂⟩ := exists_lower_of_countable M hU hC₂'
         (fun z hz ↦ hGm.mp (ZFSet.mem_inter.mp hz).2)
-        (isCountableIn_of_subset hC₂' hC₂ inter_sub_left hc₂)
+        (isCountableIn_of_subset hC₂' hC₂ zfInter_subset_left hc₂)
       obtain ⟨q, hq, hqq₁, hqq₂⟩ := hU.directed hq₁ hq₂
       have hqi : q ∈ infs M.carrier := hU.subset hq
       refine ⟨q, hqi, hGm.mpr hq, fun h ↦ (hα0 h).elim, fun v hv z _ ↦
@@ -513,7 +508,7 @@ theorem exists_setting (hCH : CHIn M.carrier) (Q : Points M.carrier) :
     rw [hr] at hA ha
     have hab := inter_reals ha (hUr hb)
     exact h ⟨_, mem_infs.mpr ⟨(mem_reals.mp hab).1, L.infinite (L.inter hξa
-      (L.up (at_closedSets.mp hξβ).2.2 (hUr hb) hβb))⟩, inter_sub_right, A, hA,
-      S.mono_right hA hab ha inter_sub_left hAa, fun y hy ↦ (Q.mem_tab.mp (hAc y hy)).2⟩
+      (L.up (at_closedSets.mp hξβ).2.2 (hUr hb) hβb))⟩, zfInter_subset_right, A, hA,
+      S.mono_right hA hab ha zfInter_subset_left hAa, fun y hy ↦ (Q.mem_tab.mp (hAc y hy)).2⟩
 
 end TopologyByExample.Forcing.FarRelationRows

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Answer
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FanOrder.Lists
 import TopologyByExample.Forcing.Definability.Choice
 
@@ -28,7 +29,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFan
 
 open TransitiveModel PartitionForcing
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 namespace System
 

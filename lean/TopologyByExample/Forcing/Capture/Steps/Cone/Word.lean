@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Cone.Chain
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.ProductTest
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Letters
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Joint reading of names for Borel words
@@ -66,7 +67,7 @@ theorem read_word (C : PositiveCone M.carrier X (zfNat l))
     have h₁ := s.left.mem
     have h₂ := s.right.mem
     unfold P
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨G, hg, -⟩ := exists_generic M C.poset C.poset.one_mem_P
   obtain ⟨W, hw, hh⟩ := Words.complete C.ground hi hu ha hd (fun _ _ _ hy ↦
     s.borel (hr _ hy).joint) fun v hv j hj ↦ by
@@ -77,7 +78,8 @@ theorem read_word (C : PositiveCone M.carrier X (zfNat l))
   constructor
   · refine s.borel_onProduct C.ground ((hw.fibres j hj y hy).of_iff fun v hv ↦ ?_)
     have hfunc := hw.value (hu ha.values) hv
-    exact ⟨fun h ↦ h ▸ graph hfunc hj, apply_eq_of_mem (isFunction_of_isFunc hfunc)⟩
+    exact ⟨fun h ↦ h ▸ pair_apply_mem_of_isFunc hfunc hj,
+      apply_eq_of_mem (isFunction_of_isFunc hfunc)⟩
   intro x hx K hK
   obtain ⟨r, rfl⟩ := mem_omega_iff.mp hj
   let T y z := ZFSet.pair x z ∈ apply f (ZFSet.pair (zfNat r) y)
@@ -96,7 +98,7 @@ theorem read_word (C : PositiveCone M.carrier X (zfNat l))
     have hfunc := hw.value (hu ha.values) hv
     refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
     · rw [hb' _ ⟨ha', h⟩, ← hval]
-      exact graph hfunc hj
+      exact pair_apply_mem_of_isFunc hfunc hj
     rw [← apply_eq_of_mem (isFunction_of_isFunc hfunc) h, hval]
     exact hbx
   exact ((hr _ ha').reads _ hx K hK).trans (Filter.eventually_congr agree)

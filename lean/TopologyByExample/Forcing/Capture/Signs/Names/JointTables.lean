@@ -155,7 +155,7 @@ theorem tables (hs : Stored V S B) (a : Algebra S B) (hl : L ∈ V) (hu : U ∈ 
     row d x y ↔ Equal U f g x y
   have hr : Definable2 V R := by
     unfold R row Equal Large atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   have hex (i) (hi : i ∈ ZFSet.prod A A) : ∃ d ∈ B, R i d := by
     obtain ⟨f, hf, g, hg, rfl⟩ := ZFSet.mem_prod.mp hi
     refine ⟨_, (p.equal a hm hf hg).test, fun _ _ _ _ he _ hx _ hy ↦ ?_⟩
@@ -165,7 +165,7 @@ theorem tables (hs : Stored V S B) (a : Algebra S B) (hl : L ∈ V) (hu : U ∈ 
   let T (f d) := ∀ x ∈ S, ∀ y ∈ S, row d x y ↔ Principal U f x y
   have ht : Definable2 V T := by
     unfold T row Principal Large atLetter
-    zfdef [def_app, app_mem]
+    zfdef
   have htx (f) (hf : f ∈ A) : ∃ d ∈ B, T f d :=
     ⟨_, (p.principal a hm hf).test, fun _ hx _ hy ↦ row_code a.toDomain hx hy⟩
   obtain ⟨Q, hq, hqf, hq'⟩ := exists_selector_of_definable ha hs.tests ht htx

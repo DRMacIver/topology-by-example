@@ -99,7 +99,7 @@ theorem part_in (hm : m ∈ ZFSet.omega) (hf : f ∈ charts V X S m)
     exact ((hd' _).mp (hcs hy)).2.1 ht
   rw [part_join]
   have hr : Definable2 V fun Y z ↦ ∃ t ∈ Y, Ready X S m f t ∧ apply f t = z := by
-    zfdef [h.def_ready, def_app, app_mem]
+    zfdef [h.def_ready]
   exact hc.indexed hs hcv hcc hr fun _ hy ↦ ((hd' _).mp (hcs hy)).2.2
 
 end Base

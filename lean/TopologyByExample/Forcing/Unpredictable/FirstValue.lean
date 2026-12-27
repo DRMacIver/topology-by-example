@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperModels.Stem
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Unpredictable.Trees
 
 /-!
@@ -155,16 +156,6 @@ theorem tr_exchange_of_ne (hn : n ≠ ∅) (h : Tr exchange n i j) : i = j := by
 
 /-- The set with the pair `(0, 0)` as its only element. -/
 @[expose] noncomputable def zeroPair : ZFSet.{u} := {ZFSet.pair ∅ ∅}
-
-theorem singleton_mem_finSeqs (hi : i ∈ ZFSet.omega) :
-    ({ZFSet.pair ∅ i} : ZFSet.{u}) ∈ finSeqs ZFSet.omega := by
-  have hd : dom (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
-    obtain ⟨y, hy⟩ := mem_dom.mp hz
-    exact ZFSet.notMem_empty _ hy
-  have h : ({ZFSet.pair ∅ i} : ZFSet.{u}) = snoc ∅ i := ZFSet.ext fun z ↦ by
-    rw [mem_snoc, hd, or_iff_left (ZFSet.notMem_empty z)]
-    exact ZFSet.mem_singleton
-  exact h ▸ snoc_mem_finSeqs empty_mem_finSeqs_omega hi
 
 theorem zeroPair_mem_finSeqs : zeroPair.{u} ∈ finSeqs ZFSet.omega :=
   singleton_mem_finSeqs ZFSet.omega_zero

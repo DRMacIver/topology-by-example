@@ -83,15 +83,6 @@ theorem Pattern.tail (hs : C.Pattern i s) (hi : i ∈ V) (hj : j ∈ V) (hij : i
   rw [dom_restrict]
   exact fun _ h ↦ ZFSet.mem_inter.mpr ⟨hd h, hX h⟩
 
-/-- All compatible witnesses to a pattern are contained in a covering member. -/
-theorem sub_of_cover (hs : IsFunction s) (hw : w ⊆ s) (hy : y ⊆ s) (hd : dom w ⊆ dom y) :
-    w ⊆ y := by
-  intro z hz
-  obtain ⟨k, n, rfl⟩ := hs.1 z (hw hz)
-  obtain ⟨m, hm⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨_, hz⟩))
-  rw [hs.2 k n m (hw hz) (hy hm)]
-  exact hm
-
 /-- A pattern on the current suffix admits a restriction covering any deciding antichain. -/
 theorem Pattern.decisions {C : Plan V} (hs : C.Pattern i s) {I : C.Iter f i}
     (D : I.Decision E t A) (hc : HasCCC V (C.sys.poset C.sys.coords)) :

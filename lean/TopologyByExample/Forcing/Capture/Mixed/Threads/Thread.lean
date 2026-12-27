@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.System
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Threads recorded by the conditions compatible with them
@@ -75,7 +76,7 @@ theorem def_principal (P : ForcingPoset V) :
     zfdef [def_compat P]
   refine hd.of_iff fun ρ hρ ↦ and_congr_right fun _ ↦ ?_
   simp only [← mem_principal]
-  exact (CaptureIteration.internal_ext (hρ 1) (principal_mem P (hρ 0))).symm
+  exact (eq_iff_forall_mem (hρ 1) (principal_mem P (hρ 0))).symm
 
 /-- Old conditions give coherent threads. -/
 theorem System.principal (s : System P D) (hp : p ∈ P.P) :

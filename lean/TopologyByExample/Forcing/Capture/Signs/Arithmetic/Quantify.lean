@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Arithmetic.Closure
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Projecting countable quantifiers
@@ -32,10 +33,6 @@ namespace Language
 
 variable {m : Language.{u}} {R : Predicate.{u}}
   {T : Op.{u}} {x y t : ZFSet.{u}} {f g : Oracle.{u}}
-
-private theorem pair_ne_empty (x y : ZFSet.{u}) : ZFSet.pair x y ≠ ∅ := by
-  have : ({x} : ZFSet.{u}) ∈ ZFSet.pair x y := ZFSet.mem_pair.mpr (.inl rfl)
-  exact fun h ↦ ZFSet.notMem_empty _ (h ▸ this)
 
 theorem Projected.ex (h : m.Projected R) :
     m.Projected (fun t f x ↦ ∃ y ∈ m.objects, R t f (ZFSet.pair x y)) := by

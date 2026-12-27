@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.SplittingTrees.Poset
@@ -79,22 +80,6 @@ theorem family_of_model (hm : Model V θ N) (hPN : (split hV).P ∈ N) :
     · rw [← prefix_iff hV, en_mem_co, en_mem_co]
       simp only [replace, mem_union, mem_ofPred_eq]
       tauto
-
-/-- Externally finite subsets of a set in the model are finite in the model. -/
-private theorem exists_finite {E : ZFSet.{u}} (hE : E ∈ V) {F : Set ZFSet.{u}} (hF : F.Finite)
-    (h : ∀ a ∈ F, a ∈ E) : ∃ B ∈ finSubsetsIn V E, ∀ a, a ∈ B ↔ a ∈ F := by
-  induction F, hF using Set.Finite.induction_on with
-  | empty => exact ⟨∅, (mem_finSubsetsIn hE).mpr
-      ⟨empty_mem V, ZFSet.empty_subset _, isFiniteIn_empty⟩, fun a ↦ by simp⟩
-  | @insert a F _ _ ih =>
-    obtain ⟨B, hB, hBF⟩ := ih fun b hb ↦ h b (.inr hb)
-    obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hE).mp hB
-    have haE := h a (.inl rfl)
-    refine ⟨insert a B, (mem_finSubsetsIn hE).mpr ⟨insert_mem (trans hE haE) h1, fun z hz ↦ ?_,
-      isFiniteIn_insert (trans hE haE) h1 h3⟩, fun b ↦ by
-        rw [ZFSet.mem_insert_iff, hBF, Set.mem_insert_iff]⟩
-    rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-    exacts [haE, h2 hz]
 
 /-- The step of the fusion with the number `n`: the tree gets smaller, but keeps its nodes up to the
 level `n` and the bounds for them, and the requirement `n` is met by the finite set `F`. -/
@@ -189,7 +174,7 @@ theorem split_finitelyMeeting : FinitelyMeeting V (split hV) := by
           rwa [h1]
         · simpa using (subset_iff co_subset).mp hTa)
       (p := tree (g n)) ⟨(co_tree (hcode n).1).symm ▸ (hEi.mp (hmem n).1).1, (hcode n).2⟩ n
-    obtain ⟨B', hB', hBF⟩ := exists_finite hE (hFf.image co) (by
+    obtain ⟨B', hB', hBF⟩ := exists_mem_finSubsetsIn hE (hFf.image co) (by
       rintro _ ⟨S, hS, rfl⟩
       exact hEi.mpr ⟨(hF' hS).2.1, isCode_co (hF' hS).2.2⟩)
     refine ⟨co q, hEi.mpr ⟨hqN, isCode_co hqs⟩, B', hB', (next_iff (hcode n).1).mpr ?_⟩

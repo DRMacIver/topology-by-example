@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
 public import TopologyByExample.Forcing.Capture.Localize.Words.Along
 public import TopologyByExample.Forcing.Capture.Localize.Words.Safe
 public import TopologyByExample.Forcing.Capture.Localize.Words.Supply
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Exact localization on one link
@@ -34,7 +35,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -96,10 +96,11 @@ theorem link (B : CaptureStep.LocalEstimate J X) (h : PrefixLocalizes J.prev)
   obtain ⟨γ, hγ⟩ := hc.code
   have hA := slaloms_mem ha.values hγ
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
-  obtain ⟨D, hd, hd'⟩ := uniform_lists ((sound.cut (sub_succ _)).ccc J.prev) ha.values hb hb'
+  obtain ⟨D, hd, hd'⟩ :=
+    uniform_lists ((sound.cut (subset_insert_self _)).ccc J.prev) ha.values hb hb'
     (def_supplies J.prev J hw hT ha.values ha.mem he.mem hf.names.mem hA)
     (fun _ hg ↦ link_list B h hs hw' hm hb ha he hf hA hg)
-  refine ⟨_, hd, fun t ht ↦ enforce mix J.prev (sub_succ _) sound hs hx hm
+  refine ⟨_, hd, fun t ht ↦ enforce mix J.prev (subset_insert_self _) sound hs hx hm
     ha.mem he hf.names hd.mem ht fun G hg ↦ ?_⟩
   obtain ⟨L, -, hL, q, hq, hu⟩ := hd' _ hg
   obtain ⟨p, hp, hv⟩ := supplied J.prev J hw hT ha.mem he.mem hf.names.mem

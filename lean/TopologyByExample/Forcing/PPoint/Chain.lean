@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.Definability.Choice
 
@@ -53,13 +54,6 @@ theorem definable2_almostSubset : Definable2 M AlmostSubset := by
   have he := TransitiveModel.nonempty (M := M)
   exact (Delta0Pred.bex_const ht TransitiveModel.omega_mem
     (Delta0Pred.ball ht 1 ((Delta0Pred.mem he 1 0).imp (Delta0Pred.mem he 0 3)))).toDefinable
-
-theorem definable1_infiniteSubOmega : Definable1 M IsInfiniteSubOmega := by
-  have ht := TransitiveModel.trans (M := M)
-  have he := TransitiveModel.nonempty (M := M)
-  have hw : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  exact ((Delta0Pred.ball ht 0 (Delta0Pred.mem_const hw 0)).and
-    (Delta0Pred.ball_const ht hw (Delta0Pred.bex ht 1 (Delta0Pred.mem he 1 0)))).toDefinable
 
 /-- A chain of length ω₁ under almost inclusion which decides all internal
 subsets of ω generates an internal P-point. -/

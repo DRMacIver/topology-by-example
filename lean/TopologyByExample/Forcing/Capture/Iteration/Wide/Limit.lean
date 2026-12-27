@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Coverage
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ProjectThin
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # The chain condition at limits
@@ -75,10 +76,10 @@ theorem limit_ccc (I : C.Iter f i) (h0 : ∅ ∈ i) (hl : ∀ k ∈ i, insert k 
     project_bound I (I.stage j hj) (I.ord.isTransitive j hj) (hs _ hj) hH ha ht
   have hm := hx.mem
   have he : Definable2 M.carrier fun j B ↦ D (apply F j) B := by
-    zfdef [hd, apply_def (V := M.carrier), apply_internal (V := M.carrier)]
+    zfdef [hd]
   obtain ⟨g, hg, hgg, hh⟩ := exists_selector_of_definable hx.cuts hb he hx.good
   have hc := isCountableIn_sUnion_of_isCountableIn (ran_mem hg)
-    (values_countable hx.cuts hx.count hg hgg)
+    (isCountableIn_ran hx.cuts hx.count hg hgg)
     (fun B h ↦ ((mem_ctbl ha).mp (ZFSet.pair_mem_prod.mp
       (hgg.1 (mem_ran.mp h).choose_spec)).2).2.2)
   refine isCountableIn_of_subset ha (sUnion_mem (ran_mem hg)) ?_ hc

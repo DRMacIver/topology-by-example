@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
@@ -251,9 +253,6 @@ theorem definable2_isCoin : Definable2 M (IsCoin M) := by
   exact DefinablePred.ex (DefinablePred.ex ((PureDelta0.isPair 1 0 3).toDefinablePred.and
     (DefinablePred.bex_const trans omega_mem h')))
 
-theorem zfNat_one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦
-  one_ne_zero (zfNat_injective (show zfNat.{u} 1 = zfNat 0 from h))
-
 private theorem branches_coin {e T γ : ZFSet.{u}} {k : ℕ} (hk : place e k = γ)
     (h : ∀ t ∈ rndBinSeqs, t ∈ T ↔ (zfNat k ∈ dom t → ZFSet.pair (zfNat k) (zfNat 1) ∈ t)) :
     branches (place e) T = {x | x γ = true} := by
@@ -348,15 +347,6 @@ theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : ZFSet.{u
 
 /-! ### `Q`-sets -/
 
-theorem exists_mem_aleph1_above {α β : ZFSet.{u}} (hα : α ∈ aleph1In M) (hβ : β ∈ aleph1In M) :
-    ∃ γ ∈ aleph1In M, α ∈ γ ∧ β ∈ γ := by
-  have ho := isOrdinal_aleph1In (M := M)
-  have hl := (isLimitOrdinal_aleph1In (M := M)).2.2
-  rcases (ho.mem hα).mem_trichotomous (ho.mem hβ) with h | h | h
-  · exact ⟨_, hl β hβ, ZFSet.mem_insert_of_mem _ h, ZFSet.mem_insert _ _⟩
-  · exact ⟨_, hl β hβ, h ▸ ZFSet.mem_insert _ _, ZFSet.mem_insert _ _⟩
-  · exact ⟨_, hl α hα, ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ h⟩
-
 /-- For all `ξ`, the coin at `g(ξ)` is `1` if and only if the point named at `ξ` by `E₁` lies in
 the union with the code named by `E₂`. Here `D` is the set of conditions for single coins. -/
 private def Agrees (Γ w g D n B Z₁ E₁ Z₂ E₂ : ZFSet.{u}) : Prop :=
@@ -414,7 +404,7 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
     obtain ⟨β, hβ, h⟩ := exists_omits_bound hκ hω hE₁ hI
       (isCountableIn_prod (singleton_mem hξM) hB (isCountableIn_singleton hξM)
         isCountableIn_rndBinSeqs)
-    obtain ⟨γ, hγ, hβγ, hξγ⟩ := exists_mem_aleph1_above hβ hξ
+    obtain ⟨γ, hγ, hβγ, hξγ⟩ := exists_mem_aleph1In_above hβ hξ
     exact ⟨γ, hγ, hξγ, fun s hs z _ hz ↦ h γ hγ hβγ z
       (hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hs⟩)⟩
   -- the subset of `X` given by the coins
@@ -491,7 +481,7 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
       ZFSet.sep_subset (fun γ hγ ↦ (ZFSet.mem_sep.mp hγ).2) fun β hβ ↦ ?_
     obtain ⟨γ, hγ, hβγ, h⟩ := hno β hβ
     exact ⟨γ, ZFSet.mem_sep.mpr ⟨hγ, h⟩, hβγ⟩
-  obtain ⟨ξ, hξ, hβξ₁, hβξ₂⟩ := exists_mem_aleph1_above hβ₁ hβ₂
+  obtain ⟨ξ, hξ, hβξ₁, hβξ₂⟩ := exists_mem_aleph1In_above hβ₁ hβ₂
   obtain ⟨γ, hξγ, -⟩ := hgf.2 ξ hξ
   have hγ : γ ∈ W := (ZFSet.pair_mem_prod.mp (hgf.1 hξγ)).2
   have hγM := trans hW hγ

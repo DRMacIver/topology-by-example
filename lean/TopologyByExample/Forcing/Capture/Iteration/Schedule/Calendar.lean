@@ -47,7 +47,7 @@ theorem calendar (C : Plan V) (hκ : C.κ = aleph2In V) (h : C.Room T) :
     ∃ d, C.Calendar T d := by
   obtain ⟨b, hb, hh⟩ := repetitions (C.catalog_mem h.mem) h.size
   have hd : Definable2 V (fun j y ↦ y = C.slotName T j (apply b j)) := by
-    zfdef [C.slotName_def h.mem, apply_def (V := V), apply_internal (V := V)]
+    zfdef [C.slotName_def h.mem]
   obtain ⟨d, hd, -, -, he⟩ := mkFuncIn_mem C.sys.coords
     (fun _ hj ↦ C.slotName_mem h.mem (trans C.sys.coords hj)
       (apply_mem hb (trans C.sys.coords hj))) hd

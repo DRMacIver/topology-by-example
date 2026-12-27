@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Letters
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 
 /-!
@@ -28,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureLists.Names
 
 open TransitiveModel CaptureTraces CaptureEvents
 open Capture.Trace (Alphabet)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
   {X m Y H E : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -45,7 +45,7 @@ theorem words (he : Names P X m H E) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.om
   let R t j y := Happens (apply E (ZFSet.pair j y)) G t
   have hd : Definable3 V R := by
     have h : Definable3 V (fun t j y ↦ ∃ p ∈ genericSet P G, At (apply E (ZFSet.pair j y)) p t) :=
-      by zfdef [def_at, def_app, app_mem]
+      by zfdef [def_at]
     exact h.of_iff fun _ _ ↦ by simp only [mem_genericSet hg.subset, R, Happens]
   have hp : ∀ t ∈ tuples V X m, ∀ j ∈ ZFSet.omega, ∃! y, ZFSet.pair j y ∈ H ∧ R t j y := by
     rw [tuples_ext hv hx hm]
@@ -56,7 +56,7 @@ theorem words (he : Names P X m H E) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.om
   obtain ⟨j, hj, y, -, rfl⟩ := ZFSet.mem_prod.mp (ha.sub h)
   have ht' : t ∈ tuples V X m := by rwa [tuples_ext hv hx hm]
   have hu := hf.value (hv ha.values) ht'
-  refine ⟨fun hy ↦ hh _ ht' _ hj _ h hy ▸ graph hu hj, fun h' ↦ ?_⟩
+  refine ⟨fun hy ↦ hh _ ht' _ hj _ h hy ▸ pair_apply_mem_of_isFunc hu hj, fun h' ↦ ?_⟩
   obtain ⟨z, ⟨hz, hz'⟩, -⟩ := hp _ ht' _ hj
   rwa [(apply_eq_of_mem (isFunction_of_isFunc hu) h').symm.trans (hh _ ht' _ hj _ hz hz')]
 

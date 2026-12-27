@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Ranks
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Counting sets in a generated σ-algebra
@@ -67,7 +68,7 @@ theorem size_level (hCH : CHIn V) (hg : Small V G) (hα : α ∈ aleph1In V) :
     have hi := trans aleph1In_mem hα
     have hs := isOrdinal_aleph1In.isTransitive _ hα
     have hr := restrict_mem h.mem hi
-    have hf := restrict_func h.func hs
+    have hf := isFunc_restrict_of_subset h.func hs
     have hh := small_levels hi (hasInjectionIn_of_subset hi hs) hr hf fun β hβ ↦ by
       rw [read_restrict h.func hs hβ]
       exact ih β hβ (smaller hα hβ)

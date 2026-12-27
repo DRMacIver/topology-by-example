@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.LabelRanks
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.FanStations
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Labelling all guides in a fan column
@@ -96,7 +97,7 @@ theorem laws (hη : η ∈ aleph1In M.carrier)
     BorelLabels F.poset c.X c.S (stagePool c.S c.spec.w e (insert i i))
       (stagePool c.S c.spec.w e i) Z η := by
   let u := p.labelling h hw he hin hi' hi
-  refine ⟨u.labelLaw (h.one.symm ▸ hη) (FreshPool.anti (Plan.sub_succ i))
+  refine ⟨u.labelLaw (h.one.symm ▸ hη) (FreshPool.anti (subset_insert_self i))
     (fun _ _ _ ↦ stagePool.here c.spec.distinct hin hsub hi) (hz η hη), ?_⟩
   intro v E hE hv hb l hl
   obtain ⟨f, hf⟩ := u.parameters h.base h.sections h.full.ccc hE hv hb

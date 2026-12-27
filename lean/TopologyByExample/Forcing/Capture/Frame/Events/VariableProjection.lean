@@ -42,7 +42,7 @@ theorem VariableFamily.project {v : ZFSet.{u} → Q.ElementName T}
     have hm := dom_mem he
     have ho := Q.one_mem
     unfold D
-    zfdef [def_same Q ht, def_app, app_mem]
+    zfdef [def_same Q ht]
   obtain ⟨F, hf, -, hF⟩ := exists_selector_of_definable hs (ran_mem he) hd fun t ht' ↦ by
     obtain ⟨C, B, h, hc, -⟩ := hl.complete (v t)
     exact ⟨_, mem_ran.mpr ⟨_, h⟩, _, mem_dom.mpr ⟨_, h⟩, h,

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Descent
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Bounding disjoint changes
@@ -66,11 +67,12 @@ theorem of_pairwise_thin (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC 
     obtain ⟨β, hβ, rfl⟩ := idx _ hb
     rw [he _ hα, he _ hβ] at hi
     exact hne (congrArg _ (hj _ hα _ hβ hi))
-  have hi : Definable2 V fun A α ↦ apply F α = A := by zfdef [def_app, app_mem]
+  have hi : Definable2 V fun A α ↦ apply F α = A := by zfdef
   obtain ⟨β, hβ, h⟩ := bound_requests hC hcnt hi idx
   refine ⟨_, hβ, fun α hα hba ↦ thin_iff.mpr fun hp ↦ ?_⟩
   rw [← he _ hα] at hp
-  have ha : apply F α ∈ C := ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, graph hff hα⟩, hp⟩
+  have ha : apply F α ∈ C :=
+    ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hα⟩, hp⟩
   obtain ⟨γ, hγ, e⟩ := h _ ha
   have hγ' := smaller hβ hγ
   have heq : α = γ := by

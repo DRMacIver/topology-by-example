@@ -57,7 +57,7 @@ theorem bound (hx : X ∈ V) (hc : IsCountableIn V X) (hs : X ⊆ H.poset.P) :
   have hp := H.levels.mem
   have hd : Definable2 V (From Ω π) := by
     unfold From down
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨α, ha, h⟩ := exists_countable_bound hx hc hd (by
     intro p hp
     obtain ⟨-, -, β, hb, -, hf⟩ := (mem_order H.levels).mp (hs hp)

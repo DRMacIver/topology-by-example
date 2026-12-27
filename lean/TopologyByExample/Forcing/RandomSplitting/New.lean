@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 public import TopologyByExample.Forcing.RandomSplitting.Strong
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -93,7 +95,7 @@ theorem exists_sparse (hi : IsIndexing (aleph1In N) e) (hd : IsBlocks N d) {p γ
       exact h
     · exact hi.idx_injective hγ1 ha.1 hb.1 (zfNat_injective (hd.place_inj hγ1 hγ1
         (hwm (zfNat_mem_omega _)) (hwm (zfNat_mem_omega _)) hab).2)
-  obtain ⟨F, hF, hFm⟩ := exists_fin hO hfin fun η hη ↦ mem_aleph1_trans hη.1 hγ1
+  obtain ⟨F, hF, hFm⟩ := exists_mem_finSubsetsIn hO hfin fun η hη ↦ mem_aleph1_trans hη.1 hγ1
   refine ⟨F, hF, fun η hη ↦ ((hFm η).mp hη).1,
     fun η hη n hn h4 ξ _ h5 i _ h6 ↦ (hFm η).mpr ⟨hη, i, ?_⟩⟩
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
@@ -126,7 +128,7 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   obtain ⟨C, hC, hCc, hCm⟩ := hd.exists_club
   have hrP := hX.subset r₀ hr
   have hs5 := (hs4.inter_club hC hCc).above hγ₀
-  have hFN := fin_mem hO hF
+  have hFN := mem_of_mem_finSubsetsIn hO hF
   refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ δ ∈ aleph1In N, β ∈ δ ∧ γ₀ ∈ δ ∧
       ZFSet.pair q δ ∈ Y ∧
       ∀ η ∈ δ, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ η) n ∈ e →
@@ -135,7 +137,8 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
             (δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))
       (by tvdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_
   · have hrq := (pair_mem_cohenLe.mp hqr).2.2
-    obtain ⟨α, hα, hαb⟩ := exists_finite_bound ((finite_dom_cohen hq).insert β) fun x hx ↦ by
+    obtain ⟨α, hα, hαb⟩ :=
+      exists_aleph1In_above_finite ((finite_dom_cohen hq).insert β) fun x hx ↦ by
       rcases hx with rfl | ⟨i, hx⟩
       exacts [hβ, (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hq).2.1 hx)).1]
     obtain ⟨γ, hγ, hαγ⟩ := hs5.2 _ (isClubIn_above hα).1 (isClubIn_above hα).2
@@ -188,7 +191,7 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
       · exact .inl ⟨h, hv0 h ▸ h9⟩
       · exact .inr ⟨h, hv1 h ▸ h9⟩
   · obtain ⟨δ, hδ, hβδ, hγ₀δ, hqY, hΦ⟩ := hΦ
-    refine ⟨{δ}, fin_singleton hO hδ, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸
+    refine ⟨{δ}, singleton_mem_finSubsetsIn hO hδ, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸
       hYS δ hδ q hq hqY, coversBy_singleton hβδ fun η hη hle ↦ ?_⟩
     have hn := zfNat_mem_omega (idx e δ η)
     refine (hΦ η hη _ hn ((hi.pair_mem_iff hδ hη).mpr rfl) fun m hm hmβ hlt ↦ ?_).imp_right
@@ -237,7 +240,7 @@ theorem IsGenExt.cohen_strongIn_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
       obtain ⟨p, hp, h4⟩ := (hrT h2 hρ).mp h3
       obtain ⟨F, hF, h5, h6⟩ := exists_sparse hi hd (hX.subset p hp) h2
       exact ⟨F, h1.symm ▸ fin_up hN' hO hF, h5, p, (hGm p).mpr hp, ⟨ρ, hρ, h4⟩, h6⟩
-  have hFN' := fin_mem aleph1In_mem hF
+  have hFN' := mem_of_mem_finSubsetsIn aleph1In_mem hF
   have hT' : ZFSet.sep (fun γ ↦ ∃ p ∈ G, (∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) ∧
       Sparse N e d F p γ) (supp (aleph1In N') B r) ∈ N' :=
     sep_mem_of_definable (by tvdef [hΨ]) hSm

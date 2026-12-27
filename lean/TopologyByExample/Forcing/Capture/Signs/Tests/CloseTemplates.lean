@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Tests.MotiveTest
 public import TopologyByExample.Forcing.Capture.Signs.Tests.Preserves
 public import TopologyByExample.Forcing.Capture.Signs.Tests.Tame
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Closing a stage under the numerical tests
@@ -86,8 +87,8 @@ theorem exists_bound (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r)
     let e i := decide ((A i).val ∈ yes u)
     obtain ⟨β, hβ, v, hv, g, hg', htest⟩ :=
       Motive.test_signs F hs h sel hw hsu.1 (M.refineAt F hs d) e n k
-    obtain ⟨γ, hγ, hγ₁, hγ₂⟩ := higher (hr.rank hv.mem) (hr.rank hg')
-    obtain ⟨η, hη, hη₁, hη₂⟩ := higher hβ hγ
+    obtain ⟨γ, hγ, hγ₁, hγ₂⟩ := exists_mem_aleph1In_above (hr.rank hv.mem) (hr.rank hg')
+    obtain ⟨η, hη, hη₁, hη₂⟩ := exists_mem_aleph1In_above hβ hγ
     refine ⟨_, hη, fun _ t ht' hall hsc Z _ hgr b hb hi he ↦ ?_⟩
     have hsub := sub_stage hη hη₂
     have hpass := hgr v (mem_early.mpr ⟨hv.mem, hsub hγ₁⟩) hv g

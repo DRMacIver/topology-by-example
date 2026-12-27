@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
@@ -83,8 +84,8 @@ theorem proposals_le (h : aleph1In N ⊆ I.W) (hw : HasInjectionIn N I.W (aleph3
   have hN {F : ZFSet.{u}} (hF : F ∈ proposals I) :=
     (mem_funsIn hWW hC).mp (ZFSet.mem_sep.mp hF).1
   refine hasInjectionIn_trans proposals_mem hY h₃
-    (hasInjectionIn_of_uniqueCode proposals_mem hY
-      (R := fun F K ↦ ∀ z ∈ K, z ∈ F) (by zfdef) ?_ ?_) hYi
+    (hasInjectionIn_of_selector proposals_mem hY
+      (P := fun F K ↦ ∀ z ∈ K, z ∈ F) (by zfdef) ?_ ?_) hYi
   · intro F hF
     obtain ⟨hFM, hFf⟩ := hN hF
     refine ⟨F ∩ ZFSet.prod (ZFSet.prod (aleph1In N) (aleph1In N))
@@ -108,7 +109,6 @@ theorem proposals_le (h : aleph1In N ⊆ I.W) (hw : HasInjectionIn N I.W (aleph3
     · rw [hf.2 _ _ _ hz ((ZFSet.mem_sep.mp hF).2 x hx hx1)]
       exact (ZFSet.mem_sep.mp hF').2 x hx hx1
   exact ZFSet.ext fun _ ↦ ⟨fun h ↦ sub hF hF' hs hs' h, fun h ↦ sub hF' hF hs' hs h⟩
-
 
 variable {M : CTM.{u}} {J : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc J.L J.names book} {G : Set ZFSet.{u}}

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.Universe.Realised
@@ -39,7 +40,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
-open ProperIteration (singleton_empty_mem)
 
 /-- Data for which every countable colouring of the required kind is linked. -/
 @[expose] noncomputable def plainData (M : Set ZFSet.{u}) [TransitiveModel M] : EscapeData.{u} where

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -40,11 +43,6 @@ private theorem mem_or_eq_max {o x y : ZFSet.{u}} (ho : o.IsOrdinal) (hx : x ∈
   · exact ⟨y, .inr rfl, ZFSet.mem_insert_of_mem _ h, ZFSet.mem_insert _ _⟩
   · exact ⟨x, .inl rfl, ZFSet.mem_insert _ _, ZFSet.mem_insert _ _⟩
   · exact ⟨x, .inl rfl, ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ h⟩
-
-private theorem mem_of_pair {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h₂ : ({a, b} : ZFSet.{u}) ∈ V := trans h (by unfold ZFSet.pair; simp)
-  exact ⟨trans h₂ (by simp), trans h₂ (by simp)⟩
 
 section Tree
 
@@ -139,7 +137,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
   · rw [hK1, haleph]
     intro A _ B _ C _ X _ L _ Y _ hAX hBL hCY
     have hm {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ N) : x ∈ V.carrier ∧ y ∈ V.carrier :=
-      mem_of_pair (trans hN h)
+      of_pair_mem (trans hN h)
     exact hsplit A (hm hAX).1 B (hm hBL).1 C (hm hCY).1 X (hm hAX).2 L (hm hBL).2 Y (hm hCY).2
       hAX hBL hCY
   rw [hK1, haleph]
@@ -176,8 +174,9 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
   refine ⟨a, hVK ha, haf, fun f hf hff ↦ ?_⟩
   have hΓ : genericSet P G ∈ K := genericSet_mem_genericExtension P hG.toIsFilter
   have hΓm {p : ZFSet.{u}} : p ∈ genericSet P G ↔ p ∈ G := mem_genericSet hG.subset
-  have hπf {e : ZFSet.{u}} (he : e ∈ ZFSet.prod (aleph1In M) (aleph1In M)) := pair_apply hπi.1 he
-  have hcf {p : ZFSet.{u}} (hp : p ∈ S) := pair_apply hci.1 hp
+  have hπf {e : ZFSet.{u}} (he : e ∈ ZFSet.prod (aleph1In M) (aleph1In M)) :=
+    pair_apply_mem_of_isFunc hπi.1 he
+  have hcf {p : ZFSet.{u}} (hp : p ∈ S) := pair_apply_mem_of_isFunc hci.1 hp
   -- A function bounding the values of `f` and the codes used below each ordinal.
   let R (ξ η : ZFSet.{u}) : Prop := (∀ ζ ∈ aleph1In M, ZFSet.pair ξ ζ ∈ f → ζ ∈ η) ∧
     ∀ u ∈ aleph1In M, ∀ v ∈ aleph1In M, (u ∈ ξ ∨ u = ξ) → (v ∈ ξ ∨ v = ξ) →
@@ -212,10 +211,10 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
             fun _ ↦ ⟨p, hΓm.mpr hp, hcf hpS, hpe⟩⟩
         · exact ⟨_, omega_subset_aleph1In (zfNat_mem_omega 0), fun h ↦ (heZ h).elim⟩
     rw [hoe] at hγ₁ hγ₂
-    obtain ⟨γ₃, hγ₃, h₃, h₄⟩ := exists_upper hγ₁ hγ₂
-    obtain ⟨η, hη, h₅, h₆⟩ := exists_upper hγ₃ (apply_mem_codomain hff hξ)
+    obtain ⟨γ₃, hγ₃, h₃, h₄⟩ := exists_mem_aleph1In_above hγ₁ hγ₂
+    obtain ⟨η, hη, h₅, h₆⟩ := exists_mem_aleph1In_above hγ₃ (apply_mem_codomain hff hξ)
     have hηt := (hord.mem hη).isTransitive
-    refine ⟨η, hη, fun ζ _ hζ ↦ (pair_iff hff hξ).mp hζ ▸ h₆, fun u _ v _ hu hv ↦ ?_⟩
+    refine ⟨η, hη, fun ζ _ hζ ↦ (pair_mem_iff_apply_eq hff hξ).mp hζ ▸ h₆, fun u _ v _ hu hv ↦ ?_⟩
     have he : ZFSet.pair u v ∈ ZFSet.prod (insert ξ ξ) (insert ξ ξ) :=
       ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_iff.mpr hu.symm, ZFSet.mem_insert_iff.mpr hv.symm⟩
     obtain ⟨y, hy, hyπ⟩ := h₁ _ he
@@ -233,7 +232,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
       obtain ⟨hs, hc⟩ := hFc ξ hξ
       have hm : apply F ξ ∈ V.carrier := by
         have := pair_apply_mem hFf (hFd.symm ▸ hξ)
-        exact (mem_of_pair (trans hF this)).2
+        exact (of_pair_mem (trans hF this)).2
       obtain ⟨η, hη, h⟩ := exists_bound_of_isCountableIn_aleph1 hm (haleph.symm ▸ hs) hc
       exact ⟨η, haleph ▸ hη, fun B _ hB x hx ↦ h x (apply_eq_of_mem hFf hB ▸ hx)⟩)
   have hφg {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) : apply φ ξ ∈ apply g ξ :=
@@ -244,7 +243,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
   have hδt := (hord.mem hδ).isTransitive
   have hδo := hord.isTransitive _ hδ
   have hφδ {ξ : ZFSet.{u}} (hξ : ξ ∈ δ) : apply φ ξ ⊆ δ := by
-    have hgδ := hcl ξ hξ _ (apply_mem_codomain hgf (hδo hξ)) (pair_apply hgf (hδo hξ))
+    have hgδ := hcl ξ hξ _ (apply_mem_codomain hgf (hδo hξ)) (pair_apply_mem_of_isFunc hgf (hδo hξ))
     exact hδt _ (hδt _ hgδ (hφg (hδo hξ)))
   obtain ⟨B, hB, hBm⟩ := branch_mem V hSM hMV hS hT hG hc hci hδM
     (isCountableIn_of_mem_aleph1In (haleph.symm ▸ hδ))
@@ -254,7 +253,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
     (ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) (ZFSet.prod (aleph1In M) (aleph1In M)))
   have hd : d ∈ M := sep_mem_of_definable (by zfdef) hOO
   have hAE' := hpull A E₀ hAE d hd ZFSet.sep_subset
-  have hE₁ := (mem_of_pair (trans hN hAE')).2
+  have hE₁ := (of_pair_mem (trans hN hAE')).2
   refine ⟨δ, hδ, h0, fun ξ hξ η hη h ↦ hφδ hξ ((hφR ξ (hδo hξ)).1 η hη h), A, hVK hA, _, hVK hE₁,
     hAE', isRel_iff_subset.mpr ZFSet.sep_subset, hAa, fun u hu v hv ↦ ?_⟩
   have huv : ZFSet.pair u v ∈ ZFSet.prod (aleph1In M) (aleph1In M) :=
@@ -267,13 +266,16 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
     rw [← huv'] at hy
     obtain ⟨hpG, x', hx', hpx'⟩ := (hBm p).mp hp
     have hpS : p ∈ S := hG.subset hpG
-    obtain rfl : x' = x := ((pair_iff hci.1 hpS).mp hpx').symm.trans ((pair_iff hci.1 hpS).mp hpx)
+    obtain rfl : x' = x :=
+      ((pair_mem_iff_apply_eq hci.1 hpS).mp hpx').symm.trans
+        ((pair_mem_iff_apply_eq hci.1 hpS).mp hpx)
     have hyδ : y ∈ δ := by
       obtain ⟨z, hz, h₁, h₂⟩ := mem_or_eq_max (hord.mem hδ) hu hv
       have hzδ : z ∈ δ := by rcases hz with rfl | rfl <;> assumption
       obtain ⟨⟨y', hy', hyπ⟩, -⟩ := (hφR z (hδo hzδ)).2 u (hδo hu) v (hδo hv)
         (ZFSet.mem_insert_iff.mp h₁).symm (ZFSet.mem_insert_iff.mp h₂).symm
-      obtain rfl := ((pair_iff hπi.1 huv).mp hyπ).symm.trans ((pair_iff hπi.1 huv).mp hy)
+      obtain rfl := ((pair_mem_iff_apply_eq hπi.1 huv).mp hyπ).symm.trans
+        ((pair_mem_iff_apply_eq hπi.1 huv).mp hy)
       exact hφδ hzδ hy'
     exact (hZE _ huv).mpr ⟨p, hpG, (hZ' hpS huv hpx hy).mp ((hE₀Z _ hx' _ hyδ).mp he)⟩
   · intro huvZ

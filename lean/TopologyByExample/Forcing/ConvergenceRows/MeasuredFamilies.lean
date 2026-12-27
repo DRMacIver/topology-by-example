@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.RandomSouslin.Points
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CantorSpace.Basic
@@ -140,7 +141,7 @@ private theorem ini_spec {y : ZFSet.{u}} (hy : IsPoint y) (n : ℕ) :
 
 private theorem exists_eq_ini {y t : ZFSet.{u}} (hy : IsPoint y) (ht : t ∈ rndBinSeqs.{u})
     (hty : t ⊆ y) : ∃ n, t = ini y n := by
-  obtain ⟨n, hn, -⟩ := node_isFunc ht
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   obtain ⟨h1, h2, h3⟩ := ini_spec hy n
   have hf := isFunction_of_isFunc hy
   exact ⟨n, ZFSet.ext fun z ↦ ⟨fun h ↦ node_subset hf ht hty h2 (hn.trans h3.symm ▸ fun _ h ↦ h) h,

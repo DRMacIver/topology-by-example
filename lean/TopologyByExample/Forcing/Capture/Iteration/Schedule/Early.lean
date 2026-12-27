@@ -39,7 +39,7 @@ theorem sections (hT : T ∈ V) (hw : w ∈ V) (hA : A ∈ V) (hs : ∀ x ∈ A,
       x = ZFSet.sep (fun t ↦ ZFSet.pair i t ∈ E) T := by
   obtain ⟨d, hd, hf⟩ := hc
   let P (i t : ZFSet.{u}) := ∃ x ∈ A, i = apply d x ∧ t ∈ x
-  have hp : Definable2 V P := by unfold P; zfdef [apply_def (V := V), apply_internal (V := V)]
+  have hp : Definable2 V P := by unfold P; zfdef
   refine ⟨_, pairSep_mem hp hw hT, ?_, fun x hx ↦ ?_⟩
   · intro z hz
     obtain ⟨i, hi, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz

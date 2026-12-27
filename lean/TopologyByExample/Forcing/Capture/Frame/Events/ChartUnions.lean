@@ -57,7 +57,7 @@ theorem AlongChart.indexed {F : ZFSet.{u} → ZFSet.{u}}
     have haw := hiw ha'
     have hd' : Definable2 W fun i t ↦ ∃ u ∈ U,
         (∃ p ∈ genericSet P x.val, At (apply A i) p u) ∧ apply b u = t := by
-      zfdef [def_at, def_app, app_mem]
+      zfdef [def_at]
     exact hd'.of_iff fun _ _ ↦ by simp only [R, through, Happens, mem_genericSet x.property.subset]
   have hh i (h : i ∈ I) : PartialGraph W X S (fun t ↦ (v t).eval x) (R i) := by
     unfold R

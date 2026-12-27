@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OpenColouringRow.ColouringTraces
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -143,9 +144,9 @@ theorem colourConditions_eq {M : Set ZFSet.{u}} [TransitiveModel M] (hMN : M ⊆
   have hP := prod_mem hX (omega_mem (M := M))
   have h : finSubsetsIn N (ZFSet.prod X ZFSet.omega) =
       finSubsetsIn M (ZFSet.prod X ZFSet.omega) := ZFSet.ext fun p ↦
-    ⟨fun h ↦ IndependentSplitting.fin_of_subset hP (finite_of_mem_fin (hMN hP) h)
-      ((mem_finSubsetsIn (hMN hP)).mp h).2.1, fun h ↦ IndependentSplitting.fin_of_subset (hMN hP)
-        (finite_of_mem_fin hP h) ((mem_finSubsetsIn hP).mp h).2.1⟩
+    ⟨fun h ↦ mem_finSubsetsIn_of_finite hP (finite_of_mem_finSubsetsIn (hMN hP) h)
+      ((mem_finSubsetsIn (hMN hP)).mp h).2.1, fun h ↦ mem_finSubsetsIn_of_finite (hMN hP)
+        (finite_of_mem_finSubsetsIn hP h) ((mem_finSubsetsIn hP).mp h).2.1⟩
   unfold colourConditions
   rw [h]
 

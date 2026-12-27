@@ -33,8 +33,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : Forc
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
-open CaptureVertices (app_mem def_app)
-
 variable {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 private theorem selector (hf : Quiet P) (hi : I ∈ M.carrier) (hc : IsCountableIn M.carrier I)
@@ -57,12 +55,12 @@ private theorem selector (hf : Quiet P) (hi : I ∈ M.carrier) (hc : IsCountable
     exists_selector_of_definable (hfix.sub hi) (hfix.sub hx) hd' fun i hi ↦ by
       obtain ⟨x, hx, p, hpg, hh⟩ := he _ hi
       exact ⟨x, hx, p, (mem_genericSet hg.subset).mpr hpg,
-        pair_mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩, hg.subset hpg,
+        pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩, hg.subset hpg,
           i, hi, x, hx, rfl, hh⟩⟩
   have hv := hfix.func hi (hfix.up hc) hx hfv hff
   refine ⟨f, (mem_funsIn hi hx).mpr ⟨hv, hff⟩, fun i hi ↦ ?_⟩
   obtain ⟨p, hp, hm⟩ := hf' _ hi
-  obtain ⟨-, -, _, -, _, -, h, hh⟩ := pair_mem_sep.mp hm
+  obtain ⟨-, -, _, -, _, -, h, hh⟩ := pair_mem_pairSep.mp hm
   obtain ⟨rfl, he⟩ := ZFSet.pair_inj.mp h
   exact ⟨p, (mem_genericSet hg.subset).mp hp, he.symm ▸ hh⟩
 
@@ -79,7 +77,7 @@ theorem tables (hp : HasCCC M.carrier P) (hf : Quiet P)
   let T f p := ∀ i ∈ I, ∃ q ∈ P.P, P.Le q p ∧ R i (apply f i) q
   have ht : Definable2 M.carrier T := by
     unfold T
-    zfdef [definable_le P, def_app, app_mem, hd]
+    zfdef [definable_le P, hd]
   have hu : ∀ f p q, P.Le q p → T f q → T f p := by
     intro f p q hqp hh i hi
     obtain ⟨r, hr, hrq, h⟩ := hh _ hi
@@ -113,7 +111,7 @@ theorem tables (hp : HasCCC M.carrier P) (hf : Quiet P)
   refine ⟨_, hfu, fun i hi' ↦ ?_⟩
   have hiv := trans hi hi'
   have hfv := trans hu' hfu
-  have hd' : Definable1 M.carrier (R i (apply f i)) := by zfdef [def_app, app_mem, hd]
+  have hd' : Definable1 M.carrier (R i (apply f i)) := by zfdef [hd]
   have ht' : Definable1 M.carrier (T f) := by zfdef [ht]
   obtain ⟨p, hpg, ht⟩ := CapturePatterns.eventually_below hg ht' hh
   obtain ⟨q, hq, h, -⟩ := hg.meets_definable_denseBelow hpg hd' fun q hq hqp ↦ ht q hq hqp i hi'

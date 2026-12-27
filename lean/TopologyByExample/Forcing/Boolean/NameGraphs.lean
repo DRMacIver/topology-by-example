@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -49,14 +50,9 @@ theorem relationGraph_def (ho : o ∈ V) (ht : T ∈ V) :
   unfold RelationGraph
   zfdef [definable2_check ho]
 
-private theorem eq_iff {m : ZFSet.{u}} (hn : n ∈ V) (hm : m ∈ V) :
-    n = m ↔ ∀ z ∈ V, z ∈ n ↔ z ∈ m :=
-  ⟨fun e _ _ ↦ e ▸ Iff.rfl, fun h ↦ ZFSet.ext fun z ↦
-    ⟨fun hz ↦ (h z (trans hn hz)).mp hz, fun hz ↦ (h z (trans hm hz)).mpr hz⟩⟩
-
 theorem genericGraph_iff (hn : n ∈ V) :
     GenericGraph V P.one P.P n ↔ n = gDot P.P P.one := by
-  rw [eq_iff hn (gDot_mem P)]
+  rw [eq_iff_forall_mem hn (gDot_mem P)]
   refine forall₂_congr fun z _ ↦ iff_congr Iff.rfl ?_
   rw [mem_gDot]
   exact ⟨fun ⟨p, hp, _, _, e, h⟩ ↦ ⟨p, hp, e ▸ h⟩,
@@ -64,7 +60,7 @@ theorem genericGraph_iff (hn : n ∈ V) :
 
 theorem relationGraph_iff (ht : T ∈ V) (hr : R ∈ V) (hn : n ∈ V) :
     RelationGraph V P.one T P.P R n ↔ n = P.relationName T R := by
-  rw [eq_iff hn (P.relationName_mem ht hr)]
+  rw [eq_iff_forall_mem hn (P.relationName_mem ht hr)]
   refine forall₂_congr fun z _ ↦ iff_congr Iff.rfl ?_
   constructor
   · rintro ⟨p, hp, x, hx, _, -, rfl, rfl, h⟩

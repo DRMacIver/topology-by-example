@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Rat.Floor
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FanGuessing.Internal
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Definability.Choice
@@ -46,13 +47,6 @@ theorem fins_mem : fins V ∈ V := finSubsetsIn_mem omega_mem
 theorem hasInjectionIn_fins : HasInjectionIn V (fins V) ZFSet.omega :=
   hasInjectionIn_finSubsetsIn omega_mem omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
     (hasInjectionIn_refl omega_mem)
-
-/-- The members of a natural number form a finite set. -/
-theorem finite_of_mem_omega {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Finite := by
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  refine ((Set.finite_lt_nat n).image zfNat).subset fun x hx ↦ ?_
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hx)
-  exact ⟨k, zfNat_mem_iff.mp hx, rfl⟩
 
 /-- Each subset of a natural number is on the list of the finite sets. -/
 theorem mem_fins {n z : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hz : z ⊆ n) : z ∈ fins V := by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
@@ -138,7 +139,7 @@ theorem _root_.TopologyByExample.Forcing.CreatureQSet.Avoiding.meagreCoveringEqA
   have hsub {T} (hT : T ∈ ℱ) : T ⊆ rndBinSeqs :=
     ((mem_powersetIn hB).mp (ZFSet.mem_sep.mp hT).1).2
   refine ⟨ℱ, hℱ, ?_, fun T hT ↦ ?_, fun y hy ↦ ?_⟩
-  · refine hasInjectionIn_trans hℱ hI h1 (hasInjectionIn_of_determined hℱ hI hR
+  · refine hasInjectionIn_trans hℱ hI h1 (hasInjectionIn_of_selector hℱ hI hR
       (fun T hT ↦ (ZFSet.mem_sep.mp hT).2) fun T hT T' hT' z _ hz hz' ↦ ?_)
       (hasInjectionIn_trans hI (prod_mem h1 h1) h1 (hasInjectionIn_of_subset hI fun z hz ↦ ?_)
         (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))

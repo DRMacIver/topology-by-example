@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Positive
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Append
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Choosing a last entry in the generic filter
@@ -48,10 +49,10 @@ theorem constant_last (C : PositiveCone M.carrier X n) (hg : IsGeneric C.poset G
   have hw := tuples_mem _ C.ground _ (insert_mem hv hv)
   have ht' := trans hw ht
   have htf := (mem_tuples C.ground hm').mp ht
-  have hpr := restrict_func htf (old_index m)
+  have hpr := isFunc_restrict_of_subset htf (old_index m)
   obtain ⟨hd, hs, hc⟩ := (mem_cntSubsetsIn C.ground).mp hd
   have he : Definable2 M.carrier fun y u ↦ Same m t u ∧ apply u m = y := by
-    zfdef [def_same, def_app, app_mem]
+    zfdef [def_same]
   obtain ⟨f, hf, hff, hh⟩ := exists_selector_of_definable hd hw he fun y hy ↦ by
     have hy' := hs hy
     refine ⟨_, (mem_tuples C.ground hm').mpr (append_func hpr hy'), ?_, last_append hpr hy'⟩
@@ -61,7 +62,7 @@ theorem constant_last (C : PositiveCone M.carrier X n) (hg : IsGeneric C.poset G
     R (apply f y) z
   have hd' : Definable2 M.carrier S := by
     unfold S
-    zfdef [h.definable C.ground hm' C.arity, def_app, app_mem]
+    zfdef [h.definable C.ground hm' C.arity]
   have hb (y) (hy : y ∈ D) : Test M.carrier X n (S y) := by
     have hu := apply_mem_codomain hff hy
     exact (h.fibre C.ground hm' C.arity hu).of_iff fun z hz ↦
@@ -93,7 +94,7 @@ theorem fresh_last (C : PositiveCone M.carrier X n) (hr : X ⊆ omegaFunsIn M.ca
     ∃ u ∈ tuples M.carrier X (more m), Same m t u ∧ apply u m ∉ D ∧
       ∀ᶠ z in C.filter hg, R u z := by
   have htf := (mem_tuples C.ground (ZFSet.omega_succ hm)).mp ht
-  have hpr := restrict_func htf (old_index m)
+  have hpr := isFunc_restrict_of_subset htf (old_index m)
   have hpre := (mem_tuples C.ground hm).mpr hpr
   have hsame : Same m (restrict t m) t := fun _ hi ↦ read_restrict htf (old_index m) hi
   have hb := h.append_last C.ground hm hpre

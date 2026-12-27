@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The family of surviving trees
@@ -57,7 +58,7 @@ theorem uniform_target : Uniform.{u} fun V _ ρ ↦ Target V (ρ 0) (ρ 1) (ρ 2
 
 /-- The formula characterizes the target set in its model. -/
 theorem target_iff (ha : A ∈ V) : Target V A P.P P.le P.one ↔ A = targets P := by
-  rw [internal_ext ha (targets_mem P)]
+  rw [eq_iff_forall_mem ha (targets_mem P)]
   exact forall_congr' fun _ ↦ forall_congr' fun ht ↦ iff_congr Iff.rfl (by
     rw [targets, ZFSet.mem_sep, mem_trees, and_iff_right ht])
 

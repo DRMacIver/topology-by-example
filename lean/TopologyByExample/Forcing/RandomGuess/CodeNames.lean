@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
 
 /-!
@@ -192,7 +193,7 @@ theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hT
     (isCountableIn_of_subset hTabs hNW ZFSet.sep_subset hm.elem.2.1) ((hmT K₀).mpr ⟨hK₀, hK₀t⟩)
   choose R hRT hRl using hlT
   obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := W) Primrec.nat_add
-  have hc := nat_mem (V := W) c
+  have hc := zfNat_mem (M := W) c
   let A := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ grid,
     s = ZFSet.pair e m ∧ ∃ a ∈ T.A, x = ZFSet.pair p (ZFSet.pair s a) ∧
       ((e ∈ zfNat c ∧ x ∈ D) ∨ (e ∉ zfNat c ∧ ∃ j ∈ ZFSet.omega,

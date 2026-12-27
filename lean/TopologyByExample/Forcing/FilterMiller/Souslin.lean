@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Tail
 
 /-!
@@ -37,7 +38,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {T E x : ZFSet.{u}} {p q d : Pr
 theorem ev_pick_set {A : ZFSet.{u}} (hA : A ∈ V) {R : Pre → Finset ℕ → ZFSet.{u} → Prop}
     (hR : DefinablePred V (fun ρ ↦ R (dp (ρ 1)) (de (Finset ℕ) (ρ 2)) (ρ 0))) :
     Ev V (fun N ↦ ∀ p t, cd p ∈ N → (∃ y ∈ A, R p t y) → ∃ y ∈ N, y ∈ A ∧ R p t y) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   obtain ⟨T, hT, h⟩ := code_sections (V := V) (domains := [powersetIn V (finSeqs ZFSet.omega),
     ZFSet.omega]) hA (by simp [powersetIn_mem hF, omega_mem])
     (R := fun ν ↦ R (dp (ν 1)) (de (Finset ℕ) (ν 2)) (ν 0)) hR

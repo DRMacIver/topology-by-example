@@ -54,14 +54,6 @@ theorem pureDelta0_toDefParams {V : Set ZFSet.{u}} [TransitiveModel V] (k : ℕ)
   exact (hφ V (fun _ _ hu hv ↦ trans hu hv) (fun i ↦ if i < k then ρ i else ps (i - k))
     fun i ↦ by split_ifs <;> [exact hρ _; exact hps _]).symm
 
-/-- `⋃₀ (α⁺) = α` for every ordinal `α`. -/
-theorem sUnion_insert_self {α : ZFSet.{u}} (hα : α.IsOrdinal) :
-    ZFSet.sUnion (insert α α) = α := by
-  ext z; rw [ZFSet.mem_sUnion]; constructor
-  · rintro ⟨w, hw, hzw⟩
-    exact (ZFSet.mem_insert_iff.mp hw).elim (fun h ↦ h ▸ hzw) (fun h ↦ hα.isTransitive _ h hzw)
-  · exact fun hz ↦ ⟨α, ZFSet.mem_insert α α, hz⟩
-
 private theorem size_prod_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
     (ha : a ∈ V) (hb : b ∈ V)
     (h1 : HasInjectionIn V a (aleph1In V)) (h2 : HasInjectionIn V b (aleph1In V)) :

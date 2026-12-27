@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Model.DependentChoice
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Strategies in the ground model
@@ -100,11 +101,6 @@ theorem prefix_mem_finSeqs {A s : ZFSet.{u}} (hs : ZFSet.IsFunc ZFSet.omega A s)
       exact ⟨y, pair_mem_restrict.mpr ⟨hy, hi⟩, fun z hz ↦ hu z (pair_mem_restrict.mp hz).1⟩
   exact ⟨h, mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, h⟩⟩
 
-private theorem pair_mem_iff {A B s : ZFSet.{u}} (hs : ZFSet.IsFunc A B s) {i y : ZFSet.{u}}
-    (hi : i ∈ A) : ZFSet.pair i y ∈ s ↔ y = apply s i :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hs) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hs) ((dom_eq_of_isFunc hs).symm ▸ hi)⟩
-
 /-- A strategy for a game in which every move can be answered. The number of the stage, the
 state, the move, the next state and the announcement are the arguments of `S` in that order. -/
 theorem exists_strategy {X Y Z x₀ : ZFSet.{u}} (hX : X ∈ M) (hY : Y ∈ M) (hZ : Z ∈ M)
@@ -144,7 +140,7 @@ theorem exists_strategy {X Y Z x₀ : ZFSet.{u}} (hX : X ∈ M) (hY : Y ∈ M) (
       Trans I V F n x y j ↔ j = apply F (ZFSet.pair n (ZFSet.pair x y)) := by
     have hv : ZFSet.pair x y ∈ V := ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
     have hi : ZFSet.pair n (ZFSet.pair x y) ∈ I := ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩
-    rw [← pair_mem_iff hFf hi]
+    rw [← pair_mem_iff_eq_apply hFf hi]
     exact ⟨fun ⟨_, _, _, _, hv, hi, h⟩ ↦ by rwa [← hv, ← hi], fun h ↦ ⟨_, hi, _, hv, rfl, rfl, h⟩⟩
   have hTS {n x y x' z : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hx : x ∈ X) (hy : y ∈ Y)
       (h : Trans I V F n x y (ZFSet.pair x' z)) : S n x y x' z := by
@@ -179,7 +175,8 @@ theorem exists_strategy {X Y Z x₀ : ZFSet.{u}} (hX : X ∈ M) (hY : Y ∈ M) (
     have hj := apply_mem_codomain hFf (ZFSet.pair_mem_prod.mpr
       ⟨hk, ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩)
     obtain ⟨x', hx', z, hz, he⟩ := ZFSet.mem_prod.mp hj
-    exact ⟨x', hx', _, hy, z, hz, _, hj, he, (pair_mem_iff hsf hk).mpr rfl, (hT hk hx hy).mpr rfl⟩
+    exact ⟨x', hx', _, hy, z, hz, _, hj, he, (pair_mem_iff_eq_apply hsf hk).mpr rfl,
+      (hT hk hx hy).mpr rfl⟩
   refine ⟨t, htM, htf, ht0, fun n ↦ ?_⟩
   have hnw := zfNat_mem_omega.{u} n
   have htX (k : ℕ) : apply t (zfNat k) ∈ X := apply_mem_codomain htf (zfNat_mem_omega k)
@@ -187,21 +184,22 @@ theorem exists_strategy {X Y Z x₀ : ZFSet.{u}} (hX : X ∈ M) (hY : Y ∈ M) (
   have hstep (k : ℕ) : ∃ z ∈ Z, Trans I V F (zfNat k) (apply t (zfNat k)) (apply s (zfNat k))
       (ZFSet.pair (apply t (zfNat (k + 1))) z) := by
     obtain ⟨y, -, z, hz, j, -, rfl, hy, h⟩ := htR _ (zfNat_mem_omega k)
-    rw [(pair_mem_iff hsf (zfNat_mem_omega k)).mp hy] at h
+    rw [(pair_mem_iff_eq_apply hsf (zfNat_mem_omega k)).mp hy] at h
     exact ⟨z, hz, h⟩
   let σ := restrict s (zfNat (n + 1))
   obtain ⟨hσf, hσ⟩ := prefix_mem_finSeqs hsf (n + 1)
   have hσd : dom σ = zfNat (n + 1) := dom_eq_of_isFunc hσf
   have hσs {k : ℕ} (hk : k ≤ n) {y : ZFSet.{u}} :
       ZFSet.pair (zfNat k) y ∈ σ ↔ y = apply s (zfNat k) := by
-    rw [pair_mem_restrict, pair_mem_iff hsf (zfNat_mem_omega k)]
+    rw [pair_mem_restrict, pair_mem_iff_eq_apply hsf (zfNat_mem_omega k)]
     exact and_iff_left (zfNat_mem_iff.mpr (Nat.lt_succ_of_le hk))
   have hex : ∃ z ∈ Z, Q σ z := by
     obtain ⟨z, hz, hzT⟩ := hstep n
     obtain ⟨-, hr⟩ := prefix_mem_finSeqs htf (n + 1)
     have hrt {k : ℕ} (hk : k ≤ n) : ZFSet.pair (zfNat k) (apply t (zfNat k)) ∈
         restrict t (zfNat (n + 1)) := pair_mem_restrict.mpr
-      ⟨(pair_mem_iff htf (zfNat_mem_omega k)).mpr rfl, zfNat_mem_iff.mpr (Nat.lt_succ_of_le hk)⟩
+      ⟨(pair_mem_iff_eq_apply htf (zfNat_mem_omega k)).mpr rfl,
+      zfNat_mem_iff.mpr (Nat.lt_succ_of_le hk)⟩
     refine ⟨z, hz, _, hnw, _, hr, hσd ▸ zfNat_mem_iff.mpr n.lt_succ_self, fun m hm ↦ ?_,
       ⟨_, ZFSet.omega_zero, rfl, by simpa only [zfNat, ht0] using hrt (Nat.zero_le n)⟩,
       fun k hk ↦ ?_, _, htX n, _, hsY n, _, htX (n + 1), _,

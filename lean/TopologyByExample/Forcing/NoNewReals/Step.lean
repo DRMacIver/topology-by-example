@@ -306,7 +306,7 @@ theorem Ctx.comp (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (hcκ
     (hbc : b ⊆ c) (haκ : a ∈ insert κ κ) (hca : c ⊆ a) (h₁ : Step S K n b c)
     (h₂ : Step S K n c a) : Step S K n b a := by
   intro g hg hgt p hpK hp hpa hpg ⟨q, hq⟩
-  have hpc : restrict (restrict p c) b = restrict p b := restrict_two hbc
+  have hpc : restrict (restrict p c) b = restrict p b := restrict_restrict_of_subset hbc
   obtain ⟨g₁, hg₁t, hg₁, hpg₁, hu₁⟩ := h.pick h₁ hb hbκ hc hcκ hbc hg hgt
     (h.base.model.restrict_mem hpK hc) (restrict_mem_P hcκ hp) dom_restrict_subset (by rwa [hpc])
       ⟨q, hq.mono hca⟩
@@ -315,7 +315,7 @@ theorem Ctx.comp (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (hcκ
   refine ⟨g₂, hg₂M, hg₂, hpg₂, fun q _ hq ↦ ?_⟩
   obtain ⟨r, hr, hrb⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
   obtain ⟨s, hs, hsa, hsr, hsl⟩ := hu₂ r hr.1 hr
-  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_two hbc], hsl⟩
+  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_restrict_of_subset hbc], hsl⟩
 
 /-- The empty extension. -/
 theorem Ctx.step_self (ha : a ∈ K) (haκ : a ∈ insert κ κ) : Step S K n a a := by

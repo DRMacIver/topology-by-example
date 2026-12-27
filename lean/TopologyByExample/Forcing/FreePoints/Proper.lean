@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Limits
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -32,8 +34,7 @@ universe u
 namespace TopologyByExample.Forcing.PointProduct
 
 open TransitiveModel TreePoset PPointLimit ProperIteration PartitionTight
-open FarRelationRows (fst snd fst_pair snd_pair fst_mem snd_mem definable_fst definable_snd
-  definable_apply defTerm_apply)
+open FarRelationRows (fst snd fst_pair snd_pair fst_mem snd_mem definable_fst definable_snd)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {X τ φ A D J K K₁ K₂ O W a a' b g g' h k m p q r t x y y₁ y₂ z θ ξ η : ZFSet.{u}}
@@ -86,12 +87,6 @@ theorem definable_held (hX : X ∈ V) (hy : y ∈ V) : Definable2 V (Held V X y)
   have h1 := rls_mem (V := V)
   unfold Held
   zfdef
-
-/-- The graph of a function contains each argument with its value. -/
-theorem apply_of_pair {f B C : ZFSet.{u}} (hf : ZFSet.IsFunc B C f)
-    (hx : x ∈ B) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
 namespace Setting
 
@@ -166,7 +161,8 @@ theorem exists_kept (hK : Model V θ K) (P : HasPars V X τ φ J K)
     exact (ZFSet.pair_mem_prod.mp (hcf.1 hg)).2
   · obtain ⟨e, he, h⟩ := exists_nhds hX hu (((mem_fms hX).mp hO'f).2.1 hb)
       (P.onSet hK hO'f hO'K hb) hyb
-    exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨e, apply_of_pair hcf he⟩, hcv e he b hb h⟩
+    exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨e, pair_apply_mem_of_isFunc hcf he⟩,
+      hcv e he b hb h⟩
 
 /-! ### Images of conditions -/
 
@@ -253,7 +249,7 @@ theorem exists_dense_step (F : Fixes V X τ φ J θ K₁ K₂ h) (hL : S.poset.l
   have huK := hK.finite_mem P.index huf fun ξ hξ ↦ huK₁ hξ
   have hu := hK.trans huK
   have hB := S.dense_mem_ideal hp (hK.trans hDK) hDs hd hu huX
-    (CccPrecaliber.isCountableIn_of_finite hu huf)
+    (isCountableIn_of_finite hu huf)
   -- the points of the members of the dense set
   let E := ZFSet.sep (fun z ↦ ∃ q x, z = ZFSet.pair q x ∧ ∃ a b, q = ZFSet.pair a b ∧ ∃ s t,
     a = ZFSet.pair s t ∧ x ∈ s) (ZFSet.prod D τ)

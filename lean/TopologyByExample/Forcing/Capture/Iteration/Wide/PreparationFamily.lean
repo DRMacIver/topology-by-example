@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.ForcingFamily
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ProjectedRows
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The family of restricted preparations
@@ -49,9 +50,9 @@ theorem prep_graph (hd : D ∈ V) (ho : D.IsOrdinal) (wide : Bool) :
       exact ⟨hp, (prep_at hp (trans hd hi)).mp h⟩
     constructor
     · rintro ⟨_, hA, hl⟩
-      have e := (internal_ext (hρ 1) P.P_mem).mpr fun p h ↦ (hA p h).trans (ha p).symm
+      have e := (eq_iff_forall_mem (hρ 1) P.P_mem).mpr fun p h ↦ (hA p h).trans (ha p).symm
       rw [e] at hl
-      exact ⟨hi, e, (internal_ext (hρ 2) P.le_mem).mpr fun z h ↦
+      exact ⟨hi, e, (eq_iff_forall_mem (hρ 2) P.le_mem).mpr fun z h ↦
         (hl z h).trans ZFSet.mem_pairSep.symm⟩
     rintro ⟨_, e, e'⟩
     rw [e, e']

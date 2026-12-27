@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.LabelLaw
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnGuides
 public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ConeRows
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Certified cone columns at a proper cut
@@ -99,7 +100,7 @@ theorem labelLaw (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
   exact a.labelLaw hk h.base (apply_mem p.mem (h.sub (trans aleph1In_mem hη)))
     h.sections h.full.ccc h.ch ht (fun _ ht ↦ (mem_freshPool.mp ht).1)
     (fun _ ↦ stagePool.fresh hg)
-    (FreshPool.anti (Plan.sub_succ i))
+    (FreshPool.anti (subset_insert_self i))
     (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi) (hz η hη)
 
 end ConeColumn

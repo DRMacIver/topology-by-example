@@ -99,7 +99,7 @@ theorem def_move_pairs : Definable3 V fun y d p ↦ y ∈ X ∧ d ∈ X ∧
       ∃ f ∈ charts V X S m, ∃ t ∈ tuples V X m, ∃ u ∈ tuples V X m,
         Moves m y d t u ∧ p = ZFSet.pair (apply f t) (apply f u) := by
     unfold Moves Exchanged
-    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_app, app_mem]
+    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem]
   refine hd.of_iff fun _ _ ↦ and_congr_right fun hy ↦ and_congr_right fun hd ↦ ?_
   constructor
   · rintro ⟨m, hm, f, hf, t, ht, u, hu, he, ep⟩

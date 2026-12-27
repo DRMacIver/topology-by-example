@@ -37,7 +37,7 @@ theorem CaptureTraces.test_avoids (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V)
     Test V X m fun t ↦ CaptureVertices.Avoids m t D := by
   have hv := trans (omega_mem (M := V)) hm
   have hd' := ((mem_cntSubsetsIn hx).mp hd).1
-  have he : Definable2 V fun i t ↦ apply t i ∉ D := by zfdef [def_app, app_mem]
+  have he : Definable2 V fun i t ↦ apply t i ∉ D := by zfdef
   exact Test.all hx hv hv (countable_index hm) he fun _ hi ↦ test_avoid hx hr hm hi hd
 
 namespace CaptureFrame.BorelPair

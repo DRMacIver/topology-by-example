@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Souslin.Levels
 
@@ -151,7 +152,7 @@ theorem exists_partitions (h : ClosedPartitionIn K) : ∃ R T, Partitions K R T 
     obtain ⟨v, hv, hvx, hvy⟩ : ∃ v ∈ rndBinSeqs.{u}, v ⊆ x ∧ ¬v ⊆ y := by
       by_contra! h
       exact hxy (point_eq hxp hyp h)
-    obtain ⟨n, hn, -⟩ := node_isFunc hv
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hv
     obtain ⟨w, hw, hwy, hnw, htw⟩ := exists_node_above hyp (hTB ht) n
     obtain ⟨v', hv', hvx', hnv', htv'⟩ := exists_node_above hxp (hTB ht) n
     have hxf := isFunction_of_isFunc hxp

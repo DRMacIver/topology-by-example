@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Dense
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
@@ -128,7 +129,7 @@ private def stages (V : Set ZFSet.{u}) [TransitiveModel V] (R k I K δ : ZFSet.{
 
 omit S in
 private theorem mem_stages : ZFSet.pair p O ∈ stages V R k I K δ ↔
-    p ∈ conds V R k I ∧ O ∈ reals V ∧ p ∈ K ∧ Good V R k I δ O := pair_mem_sep
+    p ∈ conds V R k I ∧ O ∈ reals V ∧ p ∈ K ∧ Good V R k I δ O := pair_mem_pairSep
 
 private theorem stages_mem (hK : K ∈ V) (hδ : δ ∈ V) : stages V R k I K δ ∈ V := by
   have hd : Definable2 V fun p O ↦ p ∈ K ∧ Good V R k I δ O :=
@@ -179,7 +180,7 @@ private theorem definable_step (hK : K ∈ V) (hh : h ∈ V) : Definable3 V (Ste
     .app1 definable_snd (fun _ ↦ snd_mem) (.var n)
   refine .and ?_ (.and ?_ (.ball' (.const h1) (.ball' (defTerm_pro (.var 0)) (.imp ?_ (.imp ?_
     (.and (S.definable_kept' (.var 0) hf (.var 1) hs)
-      (S.definable_kept' (defTerm_apply hh (.var 0)) hf (.var 1) hs)))))))
+      (S.definable_kept' (.apply (.const hh) (.var 0)) hf (.var 1) hs)))))))
   · unfold In
     zfdef [hle, definable_fst, definable_snd, definable_sup] <;>
       first | exact fun _ ↦ fst_mem | exact fun _ ↦ snd_mem | exact fun _ ↦ sup_mem
@@ -373,7 +374,7 @@ theorem hasPairedMasters (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R)
     · obtain ⟨h7, h8⟩ := hs'n (m + 1) hξ hξm
       exact h6 ξ (ZFSet.sep_subset hξ) h8 h7
   -- the lower bound
-  obtain ⟨β, hβ, hδβ, hγβ⟩ := exists_max hδ1 hγ₀
+  obtain ⟨β, hβ, hδβ, hγβ⟩ := exists_aleph1In_upper hδ1 hγ₀
   have hq : cond V R k I s' β Φ ∈ conds V R k I := by
     obtain ⟨-, h2, -, W, hW, b, hb, hWb, hWs, hBb⟩ := hcm 0
     have hi := inter_reals hb hb₀

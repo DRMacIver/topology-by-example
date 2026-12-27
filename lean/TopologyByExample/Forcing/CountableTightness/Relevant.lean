@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CountableTightness.Zones
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -95,8 +97,8 @@ theorem exists_coord (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
     (hsf : ZFSet.IsFunc N (tuples V X v) s) (hi : i ∈ v) : ∃ c ∈ V,
       ZFSet.IsFunc N (aleph1In V) c ∧ ∀ k ∈ N, apply c k = apply (apply s k) i := by
   have h1 := aleph1In_mem (M := V)
-  have h2 := tuples_mem hX (fin_mem hX hv)
-  have hiV := trans (fin_mem hX hv) hi
+  have h2 := tuples_mem hX (mem_of_mem_finSubsetsIn hX hv)
+  have hiV := trans (mem_of_mem_finSubsetsIn hX hv) hi
   obtain ⟨c, hc, hcf, hcP⟩ := exists_selector_of_definable hN h1 (P := fun k x ↦
     ∀ t ∈ tuples V X v, ZFSet.pair k t ∈ s → ZFSet.pair i x ∈ t) (by zfdef) fun k hk ↦ by
       have ht := apply_mem_codomain hsf hk
@@ -105,7 +107,7 @@ theorem exists_coord (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
       exact (pair_mem_tuple ht).mpr ⟨hi, rfl⟩
   refine ⟨c, hc, hcf, fun k hk ↦ ?_⟩
   have ht := apply_mem_codomain hsf hk
-  exact ((pair_mem_tuple ht).mp (hcP k hk _ ht (mem_of_func hsf hk))).2
+  exact ((pair_mem_tuple ht).mp (hcP k hk _ ht (pair_apply_mem_of_isFunc hsf hk))).2
 
 /-- Convergence is inherited by subsequences. -/
 theorem ConvAt.mono {N' : ZFSet.{u}} (h : ConvAt V U i N s x) (hN : N' ⊆ N) :
@@ -152,12 +154,14 @@ theorem cluster (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
       ⟨N, hN, fun _ h ↦ h, hNi, fun _ h ↦ h.elim⟩ ?_
     rintro i u ⟨hi, hiI⟩ hu - ⟨N', hN', hN'N, hN'i, h⟩
     obtain ⟨s', hs', hsf', hss⟩ := exists_selector_of_definable hN'
-      (tuples_mem hX (fin_mem hX hv)) (P := fun k t ↦ ZFSet.pair k t ∈ s) (by zfdef) fun k hk ↦
-        ⟨_, apply_mem_codomain hsf (hN'N hk), mem_of_func hsf (hN'N hk)⟩
+      (tuples_mem hX (mem_of_mem_finSubsetsIn hX hv)) (P :=
+      fun k t ↦ ZFSet.pair k t ∈ s) (by zfdef) fun k hk ↦
+        ⟨_, apply_mem_codomain hsf (hN'N hk), pair_apply_mem_of_isFunc hsf (hN'N hk)⟩
     obtain ⟨c, hc, hcf, hcs⟩ := exists_coord hX hv hN' hs' hsf' hi
     have hcs' {k} (hk : k ∈ N') : apply c k = apply (apply s k) i := by
       rw [hcs k hk, ((pair_mem_func hsf).mp (hss k hk)).2]
-    obtain ⟨N'', hN'', h1, h2, x, hx, h3⟩ := C.subseq i (fin_sub hX hv hi) hiI N' hN' hN'i c hc hcf
+    obtain ⟨N'', hN'', h1, h2, x, hx, h3⟩ :=
+      C.subseq i (subset_of_mem_finSubsetsIn hX hv hi) hiI N' hN' hN'i c hc hcf
     refine ⟨N'', hN'', fun _ h ↦ hN'N (h1 h), h2, fun j hj ↦ ?_⟩
     rcases Set.mem_insert_iff.mp hj with rfl | hj
     · refine ⟨x, hx, fun γ hγ hxγ ↦ ?_⟩
@@ -175,8 +179,8 @@ theorem cluster (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
       · obtain ⟨c, hc, hcf, hcs⟩ := exists_coord hX hv hN hs hsf hi
         obtain ⟨c', hc', hcf', hcs'⟩ := exists_selector_of_definable hN' (aleph1In_mem (M := V))
           (P := fun k x ↦ ZFSet.pair k x ∈ c) (by zfdef) fun k hk ↦
-            ⟨_, apply_mem_codomain hcf (hN'N hk), mem_of_func hcf (hN'N hk)⟩
-        obtain ⟨x, hx, h1⟩ := hFl i (fin_sub hX hv hi) hiI c' hc' hcf'
+            ⟨_, apply_mem_codomain hcf (hN'N hk), pair_apply_mem_of_isFunc hcf (hN'N hk)⟩
+        obtain ⟨x, hx, h1⟩ := hFl i (subset_of_mem_finSubsetsIn hX hv hi) hiI c' hc' hcf'
         refine ⟨x, hx, fun γ hγ hxγ ↦ ⟨_, h1 γ hγ hxγ, fun k hk ↦ ?_⟩⟩
         obtain ⟨hk, h2⟩ := ZFSet.mem_sep.mp hk
         rwa [((pair_mem_func hcf).mp (hcs' k hk)).2, hcs k (hN'N hk)] at h2
@@ -237,7 +241,8 @@ private theorem exists_table (hN : N ∈ V) (hζ : ζ ∈ V) (hζf : ZFSet.IsFun
       exact ZFSet.pair_mem_prod.mpr ⟨hn, isOrdinal_aleph1In.isTransitive.mem_trans hy hz⟩
     · rw [((pair_mem_func hζf).mp hkz).2]
       exact ⟨hef, hes⟩
-  have hg' {k} (hk : k ∈ N) := hgP k hk _ (apply_mem_codomain hζf hk) (mem_of_func hζf hk)
+  have hg' {k} (hk : k ∈ N) :=
+    hgP k hk _ (apply_mem_codomain hζf hk) (pair_apply_mem_of_isFunc hζf hk)
   obtain ⟨c, hc, hcf, hcP⟩ := exists_selector_of_definable (prod_mem hN hω) h1 (P := fun e y ↦
     ∀ k ∈ N, ∀ j ∈ ZFSet.omega, e = ZFSet.pair k j → (∀ z ∈ aleph1In V, ZFSet.pair k z ∈ ζ →
       y ∈ z) ∧ ∀ d ∈ powersetIn V (ZFSet.prod ZFSet.omega (aleph1In V)), ZFSet.pair k d ∈ g →
@@ -256,9 +261,10 @@ private theorem exists_table (hN : N ∈ V) (hζ : ζ ∈ V) (hζf : ZFSet.IsFun
   have hc' {k j} (hk : k ∈ N) (hj : j ∈ ZFSet.omega) :=
     hcP _ (ZFSet.pair_mem_prod.mpr ⟨hk, hj⟩) k hk j hj rfl
   refine ⟨c, hc, hcf, fun k hk j hj ↦ (hc' hk hj).1 _ (apply_mem_codomain hζf hk)
-    (mem_of_func hζf hk), fun k hk y hy ↦ ?_⟩
+    (pair_apply_mem_of_isFunc hζf hk), fun k hk y hy ↦ ?_⟩
   obtain ⟨n, hn, h⟩ := (hg' hk).2 y hy
-  exact ⟨n, hn, fun j hj hnj ↦ (hc' hk hj).2 _ (apply_mem_codomain hgf hk) (mem_of_func hgf hk) n
+  exact ⟨n, hn, fun j hj hnj ↦
+    (hc' hk hj).2 _ (apply_mem_codomain hgf hk) (pair_apply_mem_of_isFunc hgf hk) n
     hnj y (isOrdinal_aleph1In.isTransitive.mem_trans hy (apply_mem_codomain hζf hk)) h⟩
 
 namespace Relevant
@@ -304,7 +310,7 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
     exact ⟨fun x hx ↦ (ZFSet.mem_sep.mp (h2 hx)).2, fun x hx h ↦ h3 x (ZFSet.mem_sep.mpr ⟨hx, h⟩)⟩
   have hE' {k j} (hk : k ∈ N) (hj : j ∈ ZFSet.omega) := by
     have he := ZFSet.pair_mem_prod.mpr ⟨hk, hj⟩
-    exact hEP _ he k hk j hj _ (apply_mem_codomain hcf he) rfl (mem_of_func hcf he)
+    exact hEP _ he k hk j hj _ (apply_mem_codomain hcf he) rfl (pair_apply_mem_of_isFunc hcf he)
   -- the decreasing countable sets
   let R (e d : ZFSet.{u}) : Prop := ∃ k ∈ N, ∃ l ∈ ZFSet.omega, ∃ D ∈ ctbl V (aleph1In V),
     ∃ j ∈ ZFSet.omega, ∃ x ∈ D, e = ZFSet.pair k l ∧ ZFSet.pair e D ∈ E ∧ j ⊆ l ∧
@@ -340,7 +346,7 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
       have hD' := apply_mem_codomain hEf he
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hNω hk, ZFSet.pair_mem_prod.mpr
         ⟨hj, ((mem_ctbl h1).mp hD').2.1 hx⟩⟩, _, he, k, hk, l, hl, _, hD', j, hj, x, hx, rfl,
-          mem_of_func hEf he, h4, rfl⟩
+          pair_apply_mem_of_isFunc hEf he, h4, rfl⟩
   obtain ⟨r, hr, hrf, hrP⟩ := S.bounded i hi D hD ZFSet.sep_subset hDc
     fun k _ m hm j hj x _ h ↦ by
       obtain ⟨hk, -, l, hl, h2, h3⟩ := hDm.mp h
@@ -352,10 +358,10 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
     have he := ZFSet.pair_mem_prod.mpr ⟨hk, apply_mem_codomain hrf (hNω hk)⟩
     refine ⟨_, apply_mem_codomain hcf he, fun j _ hkj ↦ ?_⟩
     obtain ⟨-, rfl⟩ := (pair_mem_func hrf).mp hkj
-    exact mem_of_func hcf he
+    exact pair_apply_mem_of_isFunc hcf he
   have hr'c {k} (hk : k ∈ N) : apply r' k = apply c (ZFSet.pair k (apply r k)) :=
     ((pair_mem_func hcf).mp (hr'P k hk _ (apply_mem_codomain hrf (hNω hk))
-      (mem_of_func hrf (hNω hk)))).2
+      (pair_apply_mem_of_isFunc hrf (hNω hk)))).2
   refine ⟨r', hr', hr'f, fun k hk ↦ hr'c hk ▸ hcζ k hk _ (apply_mem_codomain hrf (hNω hk)),
     fun γ hγ β hβ hγβ ↦ ?_⟩
   obtain ⟨n, hn, h⟩ := hrP γ hγ
@@ -392,7 +398,7 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
     · obtain ⟨η, hη, h2, h3⟩ := hin x hx hxA hxγ
       obtain ⟨j, hj, -, h4⟩ := hxc η hη h2 _ ZFSet.omega_zero
       obtain ⟨l, hl, -, -, h5⟩ := hfx hj
-      obtain ⟨y, hy, h6, h7⟩ := h5 _ hb (mem_of_func hsf hk) η hη h4
+      obtain ⟨y, hy, h6, h7⟩ := h5 _ hb (pair_apply_mem_of_isFunc hsf hk) η hη h4
       exact h3 y hy h6 h7
   by_contra! hno
   obtain ⟨η, hη, h2, h3⟩ := hγβ x hx (S.zero i hi x hx) hxβ
@@ -423,10 +429,11 @@ theorem uniform (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSu
         ∀ z ∈ aleph1In V, ZFSet.pair k z ∈ ζ → y ∈ z) (by zfdef) fun k hk ↦
           ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun z _ hkz ↦
             ((pair_mem_func hζf).mp hkz).2 ▸ (hl k hk).1⟩
-      exact ⟨r, hr, hrf, fun k hk ↦ h k hk _ (apply_mem_codomain hζf hk) (mem_of_func hζf hk),
+      exact ⟨r, hr, hrf, fun k hk ↦
+        h k hk _ (apply_mem_codomain hζf hk) (pair_apply_mem_of_isFunc hζf hk),
         fun _ h ↦ h.elim⟩
     · rintro i u hi hu - ⟨r₁, hr₁, hr₁f, hr₁ζ, h₁⟩
-      have hiX := fin_sub hX hv hi
+      have hiX := subset_of_mem_finSubsetsIn hX hv hi
       obtain ⟨c, hc, hcf, hcs⟩ := exists_coord hX hv hN hs hsf hi
       obtain ⟨r₂, hr₂, hr₂f, hr₂ζ, h₂⟩ := S.uniform_at hiX hN hNi hζ hζf hl hc hcf
       obtain ⟨r, hr, hrf, h⟩ := exists_selector_of_definable hN h1 (P := fun k m ↦
@@ -440,11 +447,11 @@ theorem uniform (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSu
             fun y _ hy ↦ ((pair_mem_func hr₂f).mp hy).2 ▸ h8,
               fun z _ hy ↦ ((pair_mem_func hζf).mp hy).2 ▸ hm⟩
       have hr₁r {k} (hk : k ∈ N) : apply r₁ k ⊆ apply r k :=
-        (h k hk).1 _ (apply_mem_codomain hr₁f hk) (mem_of_func hr₁f hk)
+        (h k hk).1 _ (apply_mem_codomain hr₁f hk) (pair_apply_mem_of_isFunc hr₁f hk)
       have hr₂r {k} (hk : k ∈ N) : apply r₂ k ⊆ apply r k :=
-        (h k hk).2.1 _ (apply_mem_codomain hr₂f hk) (mem_of_func hr₂f hk)
+        (h k hk).2.1 _ (apply_mem_codomain hr₂f hk) (pair_apply_mem_of_isFunc hr₂f hk)
       refine ⟨r, hr, hrf, fun k hk ↦ (h k hk).2.2 _ (apply_mem_codomain hζf hk)
-        (mem_of_func hζf hk), fun j hj γ hγ β hβ hγβ ↦ ?_⟩
+        (pair_apply_mem_of_isFunc hζf hk), fun j hj γ hγ β hβ hγβ ↦ ?_⟩
       have hanti {i b y z} (hi : i ∈ X) (hz : z ∈ aleph1In V) (hy : y ∈ aleph1In V) (hyz : y ⊆ z)
           (h : InsideAt V U A i b y β) : InsideAt V U A i b z β :=
         fun x hx hA ↦ h x hx (S.closed_le hi hz hyz hy hx hA)
@@ -455,7 +462,8 @@ theorem uniform (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSu
         rw [hcs k hk] at h5
         exact hanti hiX (apply_mem_codomain hrf hk) (apply_mem_codomain hr₂f hk) (hr₂r hk) (h5 h4)
       · obtain ⟨n, hn, h3⟩ := h₁ j hj γ hγ β hβ hγβ
-        exact ⟨n, hn, fun k hk hnk h4 ↦ hanti (fin_sub hX hv (hu hj)) (apply_mem_codomain hrf hk)
+        exact ⟨n, hn, fun k hk hnk h4 ↦
+          hanti (subset_of_mem_finSubsetsIn hX hv (hu hj)) (apply_mem_codomain hrf hk)
           (apply_mem_codomain hr₁f hk) (hr₁r hk) (h3 k hk hnk h4)⟩
   refine ⟨r, hr, hrf, hrζ, fun o ho e he hoe ↦ ?_⟩
   have key : ∃ n ∈ ZFSet.omega, ∀ i ∈ {i | i ∈ v}, ∀ β ∈ aleph1In V, ZFSet.pair i β ∈ e →
@@ -472,7 +480,8 @@ theorem uniform (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSu
       by_cases hp' : ∃ i ∈ v, ∃ β ∈ aleph1In V, p = ZFSet.pair i β
       · obtain ⟨i, hi, β, hβ, rfl⟩ := hp'
         have hoi := tuple_apply_mem ho hi
-        obtain ⟨m, hm, h4⟩ := h i hi _ hoi β hβ (hoe i (fin_sub hX hv hi) _ hoi β hβ
+        obtain ⟨m, hm, h4⟩ :=
+          h i hi _ hoi β hβ (hoe i (subset_of_mem_finSubsetsIn hX hv hi) _ hoi β hβ
           ((pair_mem_tuple ho).mpr ⟨hi, rfl⟩) hp)
         obtain ⟨n', hn', h5⟩ := omega_max hn hm
         refine ⟨n', hn', fun q hq j hj β' hβ' hqe k hk hnk ↦ ?_⟩
@@ -506,9 +515,9 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
   have hzV := trans h1 hz
-  have hvV := fin_mem hX hv
+  have hvV := mem_of_mem_finSubsetsIn hX hv
   have hvf := ((mem_finSubsetsIn_iff hX).mp hv).2
-  have hvc := CccPrecaliber.isCountableIn_of_finite hvV hvf
+  have hvc := isCountableIn_of_finite hvV hvf
   have hT := tuples_mem hX hvV
   have hCt := ctbl_mem h1
   have h5 := S.definable_within
@@ -533,9 +542,11 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
       (j = i → ∀ y ∈ aleph1In V, At U i γ y → ¬ At A i z y)) fun j hj ↦ by
         by_cases hji : j = i
         · subst hji
-          obtain ⟨γ, hγ, h2, h3⟩ := S.closed j (fin_sub hX hv hj) z hz _ (tuple_apply_mem ht hj) hn
+          obtain ⟨γ, hγ, h2, h3⟩ :=
+            S.closed j (subset_of_mem_finSubsetsIn hX hv hj) z hz _ (tuple_apply_mem ht hj) hn
           exact ⟨γ, hγ, h2, fun _ ↦ h3⟩
-        · obtain ⟨γ, hγ, h⟩ := S.cover j (fin_sub hX hv hj) _ (tuple_apply_mem ht hj)
+        · obtain ⟨γ, hγ, h⟩ :=
+            S.cover j (subset_of_mem_finSubsetsIn hX hv hj) _ (tuple_apply_mem ht hj)
           exact ⟨γ, hγ, h, fun h ↦ (hji h).elim⟩
     refine ⟨o, ho, (within_iff hX hv (fun _ h ↦ h) ht ho).mpr fun j hj ↦ (hoP j hj).1,
       fun s hs hso ↦ ?_⟩
@@ -548,7 +559,8 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
       ZFSet.pair i (ZFSet.pair z x) ∈ A → ∀ γ ∈ aleph1In V, ZFSet.pair i (ZFSet.pair γ x) ∈ U →
         ∃ y ∈ D, ZFSet.pair i (ZFSet.pair γ y) ∈ U) (by zfdef) fun i hi ↦ by
     have hiV := trans hvV hi
-    obtain ⟨D, hD, h2, h3⟩ := S.separable i (fin_sub hX hv hi) (ZFSet.sep (fun x ↦
+    obtain ⟨D, hD, h2, h3⟩ :=
+      S.separable i (subset_of_mem_finSubsetsIn hX hv hi) (ZFSet.sep (fun x ↦
       ZFSet.pair i (ZFSet.pair z x) ∈ A) (aleph1In V)) (sep_mem_of_definable (by zfdef) h1)
         ZFSet.sep_subset
     exact ⟨D, hD, fun x hx ↦ (ZFSet.mem_sep.mp (h2 hx)).2, fun x hx h ↦
@@ -570,8 +582,8 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
     exact ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩
   have hWm {i x} (hi : i ∈ v) (hx : x ∈ apply E i) : ZFSet.pair i x ∈ W := by
     have hD := apply_mem_codomain hEf hi
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨fin_sub hX hv hi,
-      ((mem_ctbl h1).mp hD).2.1 hx⟩, i, hi, _, hD, x, hx, mem_of_func hEf hi, rfl⟩
+    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨subset_of_mem_finSubsetsIn hX hv hi,
+      ((mem_ctbl h1).mp hD).2.1 hx⟩, i, hi, _, hD, x, hx, pair_apply_mem_of_isFunc hEf hi, rfl⟩
   let D := ZFSet.sep (fun t ↦ t ∈ L) (finSubsetsIn V W)
   have hD : D ∈ V := sep_mem_of_definable (by zfdef) (finSubsetsIn_mem hW)
   have hDc : IsCountableIn V D := isCountableIn_of_subset hD (finSubsetsIn_mem hW)
@@ -615,7 +627,8 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
     rwa [((pair_mem_func hgf).mp h2).2] at h3
   have hQm {t p} (ht : t ∈ D) (hp : p ∈ apply g t) : p ∈ Q := by
     have hP := apply_mem_codomain hgf ht
-    exact ZFSet.mem_sep.mpr ⟨((mem_ctbl hT).mp hP).2.1 hp, t, ht, _, hP, mem_of_func hgf ht, hp⟩
+    exact ZFSet.mem_sep.mpr ⟨((mem_ctbl hT).mp hP).2.1 hp, t, ht, _, hP,
+      pair_apply_mem_of_isFunc hgf ht, hp⟩
   have hQL {p} (hp : p ∈ Q) : ∃ s ∈ L, Within V X U s ∅ p := by
     obtain ⟨-, t, ht, P, -, h2, h3⟩ := ZFSet.mem_sep.mp hp
     rw [((pair_mem_func hgf).mp h2).2] at h3
@@ -624,8 +637,8 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
   obtain ⟨q₀, hq₀⟩ : ∃ q, q ∈ Q := by
     obtain ⟨o, ho, hoP⟩ := exists_tuple hX hv (P := fun i γ ↦ ∃ x ∈ aleph1In V, At A i z x ∧
       At U i γ x) fun i hi ↦ by
-        obtain ⟨x, hx, h2⟩ := S.nonempty i (fin_sub hX hv hi) z hz
-        obtain ⟨γ, hγ, h3⟩ := S.cover i (fin_sub hX hv hi) x hx
+        obtain ⟨x, hx, h2⟩ := S.nonempty i (subset_of_mem_finSubsetsIn hX hv hi) z hz
+        obtain ⟨γ, hγ, h3⟩ := S.cover i (subset_of_mem_finSubsetsIn hX hv hi) x hx
         exact ⟨γ, hγ, x, hx, h2, h3⟩
     obtain ⟨t, ht, hto⟩ := hDd o ho ((meets_iff hX hv ho).mpr hoP)
     obtain ⟨p, hp, -⟩ := (hgP t ht).2 o ho hto
@@ -641,7 +654,8 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
     rw [within_iff hX hv (fun _ h ↦ h) hst hpt] at hsp
     obtain ⟨b, hb, hbP⟩ := exists_tuple hX hv (P := fun i β ↦ At U i β (apply s i) ∧
       InsideAt V U A i β ∅ (apply (apply f n) i)) fun i hi ↦
-        S.regular i (fin_sub hX hv hi) _ (tuple_apply_mem hst hi) _ (tuple_apply_mem hpt hi)
+        S.regular i (subset_of_mem_finSubsetsIn hX hv hi) _ (tuple_apply_mem hst hi) _
+          (tuple_apply_mem hpt hi)
           (hsp i hi)
     refine ⟨b, hb, fun p _ hnp ↦ ?_⟩
     rw [((pair_mem_func hff).mp hnp).2]
@@ -658,9 +672,10 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
     obtain ⟨n, hn, hnp⟩ := hfs p hpQ
     have hb := apply_mem_codomain hGf hn
     obtain ⟨h2, h3⟩ := hGP n hn p hpQ hnp
-    refine ⟨n, hn, _, hb, mem_of_func hGf hn, h2, (inside_iff hX hv hb ho).mpr
+    refine ⟨n, hn, _, hb, pair_apply_mem_of_isFunc hGf hn, h2, (inside_iff hX hv hb ho).mpr
       fun i hi x hx hxA hxo ↦ ?_⟩
-    refine (inside_iff hX hv hb hpt).mp h3 i hi x hx (S.zero i (fin_sub hX hv hi) x hx) fun hxp ↦
+    refine (inside_iff hX hv hb hpt).mp h3 i hi x hx (S.zero i (subset_of_mem_finSubsetsIn hX hv hi)
+      x hx) fun hxp ↦
       hxo ?_
     obtain ⟨s, hs, hsp⟩ := hQL hpQ
     have hst := (ZFSet.mem_sep.mp hs).1

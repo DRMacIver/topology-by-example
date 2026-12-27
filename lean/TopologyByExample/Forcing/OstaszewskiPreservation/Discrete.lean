@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Definability.Choice
@@ -199,7 +200,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
     · rintro ⟨y, hy, m, hm, hym, hx⟩
       obtain ⟨h₁, h₂⟩ := ZFSet.mem_sep.mp hym
       exact ⟨y, hy, h₂ y m rfl, m, hm, h₁, hx⟩
-  obtain ⟨γ₁, hγ₁, hγr⟩ := exists_finite_bound (N := N) (hrf.insert γ) (by
+  obtain ⟨γ₁, hγ₁, hγr⟩ := exists_aleph1In_above_finite (M := N) (hrf.insert γ) (by
     rintro x (rfl | hx)
     exacts [hγ, hrW hx])
   obtain ⟨ε, hε, hεr⟩ := hrt γ₁ hγ₁
@@ -209,9 +210,9 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   obtain ⟨hGcW, hGcf⟩ := (hΦ Gc).mp hGc
   obtain ⟨G, hG, hGm⟩ := hΦ.exists_eq (S := {x | ZFSet.pair c x ∈ D ∧ x ∉ r})
     (hGcf.subset fun x hx ↦ (hGcm x).mpr hx.1) fun x hx ↦ hGcW ((hGcm x).mpr hx.1)
-  obtain ⟨b₀, hb₀, hb₀c⟩ := exists_finite_bound (N := N) hGcf fun x hx ↦ hGcW hx
+  obtain ⟨b₀, hb₀, hb₀c⟩ := exists_aleph1In_above_finite (M := N) hGcf fun x hx ↦ hGcW hx
   obtain ⟨ε', hε', hε'r⟩ := hrt b₀ hb₀
-  obtain ⟨b, hb, hbm⟩ := exists_finite_bound (N := N) (F := {ε', c}) (by simp) (by
+  obtain ⟨b, hb, hbm⟩ := exists_aleph1In_above_finite (M := N) (S := {ε', c}) (by simp) (by
     rintro x (rfl | rfl)
     exacts [hε', hcW])
   refine ⟨G, hG, fun x hx hxγ ↦ ?_, ?_, b, hb, fun β hβ hβb ↦ ?_⟩
@@ -324,7 +325,7 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
       have hK := finite_points hFf
       have hKW : ∀ x ∈ {x | ∃ n, ZFSet.pair x n ∈ F}, x ∈ aleph1In N := fun x ⟨n, hn⟩ ↦
         (ZFSet.pair_mem_prod.mp (hFs hn)).1
-      obtain ⟨b, hb, hbK⟩ := exists_finite_bound (N := N) (hK.insert γ) (by
+      obtain ⟨b, hb, hbK⟩ := exists_aleph1In_above_finite (M := N) (hK.insert γ) (by
         rintro x (rfl | hx)
         exacts [hγ, hKW x hx])
       obtain ⟨n, hn⟩ := h.exists_nb_disjoint (K := {x | ∃ n, ZFSet.pair x n ∈ F})

@@ -325,7 +325,7 @@ theorem fkPoset_isFullIn (N : CTM.{u}) (hZ : Z ∈ N.carrier) (hs : IsDenseSyste
         ∃ y ∈ aleph1In N.carrier, ∃ m ∈ ZFSet.omega.{u}, c = ZFSet.pair y m ∧ Near Z y m F)
         (ZFSet.prod (aleph1In N.carrier) ZFSet.omega) A)
         (pairSep_mem (by zfdef [hn]) (prod_mem h1 hω) hA) (fun y hy m hm F hF ↦ ?_) hx
-      refine TreePoset.pair_mem_sep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hm⟩, hF, y, hy,
+      refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hm⟩, hF, y, hy,
         m, hm, rfl, h⟩⟩
       rintro ⟨-, -, y', -, m', -, he, h⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

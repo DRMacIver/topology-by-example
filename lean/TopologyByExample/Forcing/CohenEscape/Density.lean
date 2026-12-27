@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Witnesses
 public import TopologyByExample.Forcing.Cohen.Gaps
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Escaping at a single stage
@@ -40,7 +41,7 @@ private theorem written_iff
   · rintro ⟨j, _, he, hb⟩
     rw [apply_eq_of_mem (isFunction_of_isFunc hi.1) he]
     exact hb
-  exact fun hb ↦ ⟨_, apply_mem_codomain hi.1 h, graph hi.1 h, hb⟩
+  exact fun hb ↦ ⟨_, apply_mem_codomain hi.1 h, pair_apply_mem_of_isFunc hi.1 h, hb⟩
 
 private theorem extend_test (hG : IsGeneric (Add M) G)
     (hR : Reading M G (records M) R F) (hX : Reading M G (aleph1In M) X H)

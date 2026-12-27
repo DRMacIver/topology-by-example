@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.Iterand.Names
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!

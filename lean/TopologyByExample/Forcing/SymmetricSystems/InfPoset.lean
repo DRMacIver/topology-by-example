@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.ProperIteration.Pic
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
@@ -130,11 +133,6 @@ theorem often_inter {q m : ZFSet.{u}} (hq : q ∈ infs V) {L : Set ZFSet.{u}} (h
   obtain ⟨j, hj, hNj⟩ := (mem_infs.mp hq).2.2 N hN
   exact ⟨j, hj, h j hj hNj⟩
 
-private theorem pair_iff {A B F : ZFSet.{u}} (hF : ZFSet.IsFunc A B F) (hx : x ∈ A) :
-    ZFSet.pair x y ∈ F ↔ y = apply F x :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hF) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ hx)⟩
-
 /-- A countable family of infinite sets of which any finitely many have a common lower bound has
 one lower bound. -/
 theorem exists_lower (hα : α ∈ aleph1In V) (hf : f ∈ V) (hff : ZFSet.IsFunc α (infs V) f)
@@ -144,13 +142,13 @@ theorem exists_lower (hα : α ∈ aleph1In V) (hf : f ∈ V) (hff : ZFSet.IsFun
   have h1 := aleph1In_mem (M := V)
   obtain ⟨S, hS, hSi, -, hSf⟩ := IndependentSplitting.exists_pseudointersection hα hf
     (omega_mem (M := V)) fun L hL hLα m hm ↦ by
-      obtain ⟨q, hq, hqL⟩ := h {ξ | ξ ∈ L} (finite_of_mem_fin h1 hL) fun _ h ↦ hLα h
-      obtain ⟨j, hj, hmj, hjL⟩ := often_inter hq (finite_of_mem_fin h1 hL) hqL hm
+      obtain ⟨q, hq, hqL⟩ := h {ξ | ξ ∈ L} (finite_of_mem_finSubsetsIn h1 hL) fun _ h ↦ hLα h
+      obtain ⟨j, hj, hmj, hjL⟩ := often_inter hq (finite_of_mem_finSubsetsIn h1 hL) hqL hm
       refine ⟨j, infs_omega hq hj, hmj, infs_omega hq hj, fun ξ hξ B _ hB ↦ ?_⟩
-      rw [(pair_iff hff (hLα hξ)).mp hB]
+      rw [(pair_mem_iff_eq_apply hff (hLα hξ)).mp hB]
       exact hjL ξ hξ
   refine ⟨S, mem_infs.mpr ⟨hS, hSi⟩, fun ξ hξ ↦ ?_⟩
-  exact hSf ξ hξ _ (infs_sub (apply_mem_codomain hff hξ)) ((pair_iff hff hξ).mpr rfl)
+  exact hSf ξ hξ _ (infs_sub (apply_mem_codomain hff hξ)) ((pair_mem_iff_eq_apply hff hξ).mpr rfl)
 
 /-- A decreasing sequence of countable length of infinite sets below `b` has a lower bound below
 `b`. -/
@@ -292,8 +290,8 @@ theorem exists_lower_generic (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.ex
       infPoset_le.mpr ⟨hS', hb, .of_subset hSb⟩⟩
   refine ⟨q, hq, fun ξ hξ ↦ ?_⟩
   obtain ⟨hqi, h | ⟨L, hL, hLα, m, hm, h⟩⟩ := ZFSet.mem_sep.mp hqD
-  · exact h ξ hξ _ (apply_mem_codomain hff hξ) ((pair_iff hff hξ).mpr rfl)
-  have hLf := finite_of_mem_fin h1 hL
+  · exact h ξ hξ _ (apply_mem_codomain hff hξ) ((pair_mem_iff_eq_apply hff hξ).mpr rfl)
+  have hLf := finite_of_mem_finSubsetsIn h1 hL
   obtain ⟨r', hr', hrL⟩ := exists_lower_finite (V := M.carrier) ⟨q, hq⟩
     (fun p hp q hq ↦ hU.directed hp hq) hLf fun ξ hξ ↦ hfU ξ (hLα hξ)
   obtain ⟨r, -, hrr, hrq⟩ := hU.directed hr' hq
@@ -303,7 +301,7 @@ theorem exists_lower_generic (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.ex
     (fun ξ hξ ↦ (infPoset_le.mp ((infPoset _).le_trans hrr (hrL ξ hξ))).2.2) hc
   obtain ⟨hmj, hNj⟩ := hd _ (infs_omega hr hj) hcj
   obtain ⟨ζ, hζ, B, -, hB, hjB⟩ := h j (hNq j hj hNj) hmj
-  exact (hjB ((pair_iff hff (hLα hζ)).mp hB ▸ hjL ζ hζ)).elim
+  exact (hjB ((pair_mem_iff_eq_apply hff (hLα hζ)).mp hB ▸ hjL ζ hζ)).elim
 
 end Generic
 

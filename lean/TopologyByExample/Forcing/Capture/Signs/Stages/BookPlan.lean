@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.BorelSuccessor
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The label plan of the signed iteration
@@ -373,8 +374,7 @@ def GraphAt (C : Plan M.carrier true) (f Y i A : ZFSet.{u}) : Prop :=
 theorem graphAt_def (hf : f ∈ M.carrier) (hy : Y ∈ M.carrier) :
     Definable2 M.carrier (GraphAt C f Y) := by
   unfold GraphAt
-  zfdef [C.augmentedP_def, C.augmentedP_internal, apply_def (V := M.carrier),
-    apply_internal (V := M.carrier), C.augLe_def hf, def_at]
+  zfdef [C.augmentedP_def, C.augmentedP_internal, C.augLe_def hf, def_at]
 
 /-- At an actual cut the test recognises the graphs of names. -/
 theorem graphAt_iff (I : C.Iter f i) (hy : Y ∈ M.carrier) (ha : A ∈ M.carrier) :
@@ -551,7 +551,8 @@ theorem Iter.exists_germ_table (K : C.Iter f δ) (hy : Y ∈ M.carrier) (hT : T 
 /-- A table of all pairs of related graphs represents any map given by the names. -/
 theorem GuideLink.Selects.represents {T T' E : ZFSet.{u}} {J : C.Iter f (insert i i)}
     {W : J.prev.poset.Name} {X : ZFSet.{u}} {L : GuideLink J W X} {Z : J.prev.poset.Name}
-    {ha : Answers J.prev J} {N : GermMap (ha.pureHom (sub_succ _)) T T'} (hs : L.Selects Z N)
+    {ha : Answers J.prev J} {N : GermMap (ha.pureHom (subset_insert_self _)) T T'}
+    (hs : L.Selects Z N)
     (hc : C.Sound f (insert i i)) (ht : T ∈ M.carrier) (ht' : T' ∈ M.carrier)
     (hl : Labels J W Z T T')
     (h : ∀ A B, ZFSet.pair A B ∈ E ↔ (∃ a : J.augmented.ElementName T, a.Realizes A) ∧
@@ -578,7 +579,8 @@ theorem GuideLink.Selects.represents {T T' E : ZFSet.{u}} {J : C.Iter f (insert 
     (LocalLabel.eq_iff hx (hl _ hk)
       (L.local_of_choice Z hg hh hx hQ hsk ht hg' (hs a A hA G hg H hh hx))
       (L.local_of_choice Z hg hh hx hQ hsk ht hg' hcz) ha hc hk hsk ht hA hA).mpr
-      ((a.eventually_eq a (hx.point.comp (ha.pureHom (sub_succ _)))).mp (.of_forall fun _ ↦ rfl))
+      ((a.eventually_eq a (hx.point.comp (ha.pureHom (subset_insert_self _)))).mp
+      (.of_forall fun _ ↦ rfl))
   rw [e, (hB.iff ⟨_, hx⟩ _).mp hz]
 
 end Germs
@@ -600,7 +602,7 @@ theorem freshPool_term {V : Set ZFSet.{u}} [TransitiveModel V] {S w e : ZFSet.{u
       ((FreshPool.relation hs hw he).app (.var 2) (.var 0)))
   exact DefTerm.substitute (t := fun ρ ↦ FreshPool S w e (ρ 0))
     ⟨fun _ hρ ↦ FreshPool.mem hs hw he (hρ 0), h.of_iff fun ρ hρ ↦
-      (internal_ext (hρ 0) (FreshPool.mem hs hw he (hρ 1))).symm⟩ (.last ht)
+      (eq_iff_forall_mem (hρ 0) (FreshPool.mem hs hw he (hρ 1))).symm⟩ (.last ht)
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}} {D f e : ZFSet.{u}} {c : ColumnSetup M}
   {hd : D ∈ M.carrier} {hg : IsGeneric (prep hd true) G} {ho : D.IsOrdinal}
@@ -683,7 +685,8 @@ theorem exists_bookPlan (s : LocalizedSequence hg ho c.requirement (rows M) c.in
       ∃ W R Z : J.prev.poset.Name, ∃ X, apply T i =
           ZFSet.pair W.code (ZFSet.pair R.code (ZFSet.pair Z.code X)) ∧
         StepNames c e J W R Z ∧ ∃ B : GuideLink J W X,
-          ∃ N : GermMap ((answers J.prev J (sub_succ i) hj).pureHom (sub_succ i))
+          ∃ N : GermMap
+              ((answers J.prev J (subset_insert_self i) hj).pureHom (subset_insert_self i))
             (apply Y (insert i i)) (apply Y i), B.Selects Z N ∧ N.Represents (apply E i) := by
     obtain ⟨W, R, Z, X, ht, B, hn⟩ := hnames i (mem_D hj) J
     have hn := hsol i (mem_D hj) J W R Z hn
@@ -696,7 +699,8 @@ theorem exists_bookPlan (s : LocalizedSequence hg ho c.requirement (rows M) c.in
       change ∃ Q, GuideCover Q (aleph1In V) _ ∧ ∀ k ∈ aleph1In V, _
       rw [hω]
       exact ⟨Q, hQ.cover, hQ.law⟩
-    obtain ⟨N, -, hN⟩ := B.germMap Z (answers J.prev J (sub_succ i) hj) (kept J hj).sound hu hl
+    obtain ⟨N, -, hN⟩ := B.germMap Z (answers J.prev J (subset_insert_self i) hj) (kept J hj).sound
+      hu hl
       hlab
     exact ⟨W, R, Z, X, ht, hn, B, N, hN, hN.represents (kept J hj).sound hu hl hlab
       (hgerm i (mem_D hj) J W R Z X ht B)⟩

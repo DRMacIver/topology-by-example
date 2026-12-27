@@ -83,8 +83,8 @@ private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (�
   have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ reals V := apply_mem_codomain hTf hα
   let P (α n : ZFSet.{u}) := In k (apply e n) (apply T α ∩ W)
   have hPd : Definable2 V P := by
-    refine .mem' (.pair (defTerm_apply he (.var 1)) ?_) (.const hk)
-    exact defTerm_inter (defTerm_apply hT (.var 0)) (.const hWV)
+    refine .mem' (.pair (.apply (.const he) (.var 1)) ?_) (.const hk)
+    exact DefTerm.inter (.apply (.const hT) (.var 0)) (.const hWV)
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable h1 hr
     (P := fun α A ↦ ∀ n ∈ ZFSet.omega, n ∈ A ↔ P α n)
     (.ball' (.const hω) (.iff (.mem' (.var 0) (.var 2)) (hPd.app (.var 1) (.var 0))))
@@ -107,7 +107,8 @@ private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (�
   -- a subsequence with indices in `X`
   obtain ⟨s, hs, hsf, hss⟩ := exists_selector_of_definable hω S.idx_mem
     (P := fun m η ↦ ∃ n ∈ X, m ∈ n ∧ apply e n = η)
-    (.bex' (.const hX) (.and (.mem' (.var 1) (.var 0)) (.eq' (defTerm_apply he (.var 0)) (.var 2))))
+    (.bex' (.const hX) (.and (.mem' (.var 1) (.var 0))
+    (.eq' (.apply (.const he) (.var 0)) (.var 2))))
     fun m hm ↦ by
       obtain ⟨n, hn, hmn⟩ := hXi m hm
       exact ⟨_, hbs (heb (hXs hn)), n, hn, hmn, rfl⟩
@@ -147,7 +148,7 @@ theorem exists_deep_all (hP : HasPseudointersections V) (hF : NoFree V R) (hz : 
   have hDd : Definable1 V fun ξ ↦ Adh V R k b (In k ξ) ∧
       ∀ α ∈ aleph1In V, Deep V R k ξ (apply T α) := by
     refine .and (S.definable_adh.app (.const hbV) (.var 0)) (.ball' (.const h1) ?_)
-    exact S.definable_deep.app (.var 1) (defTerm_apply hT (.var 0))
+    exact S.definable_deep.app (.var 1) (.apply (.const hT) (.var 0))
   have hD : D ∈ V := sep_mem_of_definable hDd hI
   have hDs : D ⊆ I := ZFSet.sep_subset
   have hDc : ∀ c ⊆ D, ∀ ξ ∈ I, Adh V R k c (In k ξ) → ξ ∈ D := fun c hc ξ hξ h ↦

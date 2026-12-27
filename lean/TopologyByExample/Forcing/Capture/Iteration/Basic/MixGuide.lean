@@ -87,8 +87,7 @@ theorem Mixing.mix_guide {I : C.Iter f i} (mix : Mixing I) {s : ZFSet.{u}}
   have he := entries_mem (V := M.carrier) wide
   have hd : Definable2 M.carrier GoodEntry := by
     unfold GoodEntry Test
-    zfdef [C.pool_def, C.pool_internal, hA.graph, apply_def (V := M.carrier),
-      apply_internal (V := M.carrier)]
+    zfdef [C.pool_def, C.pool_internal, hA.graph]
   have h (j n) (hn : ZFSet.pair j n ∈ s) :
       ∃ ξ ∈ aleph1In M.carrier, GoodEntry j (ZFSet.pair n ξ) := by
     have hj := mem_dom.mpr ⟨n, hn⟩

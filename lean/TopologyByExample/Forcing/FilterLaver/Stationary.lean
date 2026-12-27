@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 
 /-!
@@ -54,7 +55,7 @@ theorem exists_stationary_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
         ZFSet.pair α Γ ∈ g ∧ ZFSet.pair ∅ i ∈ Γ
       · obtain ⟨i, hi, Γ, hΓ, h1, h3⟩ := h
         exact ⟨_, apply_mem_codomain hEf hi, .inl ⟨i, hi, Γ, hΓ, h1, h3,
-          (pair_mem_iff_apply hEf hi).mpr rfl⟩⟩
+          (pair_mem_iff_eq_apply hEf hi).mpr rfl⟩⟩
       · exact ⟨_, FSBook.empty_nice, .inr h⟩
   refine ⟨raw, hr, hrf, fun F hF P hP ↦ ?_⟩
   obtain ⟨i, hi, hiF⟩ := hEs F hF
@@ -66,7 +67,7 @@ theorem exists_stationary_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hi⟩
   obtain ⟨α, hα, hb, hcl, hgα⟩ := hgs _ (prod_mem h2 (singleton_mem (trans h2 hi))) hf P
     hP.definable hP.cofinal hP.mono
-  refine ⟨α, hα, hb, hcl, ((pair_mem_iff_apply hrf hα).mp ?_).symm⟩
+  refine ⟨α, hα, hb, hcl, ((pair_mem_iff_eq_apply hrf hα).mp ?_).symm⟩
   have hαo := isOrdinal_aleph2In.mem hα
   have h0α : ∅ ∈ α := by
     obtain ⟨β, hβ⟩ := countablyBounded_nonempty hb
@@ -76,14 +77,14 @@ theorem exists_stationary_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     · exact h
     · exact (ZFSet.notMem_empty _ (h ▸ hβ)).elim
     · exact (ZFSet.notMem_empty _ h).elim
-  have hp : ZFSet.pair α (apply g α) ∈ g := (pair_mem_iff_apply hgf hα).mpr rfl
+  have hp : ZFSet.pair α (apply g α) ∈ g := (pair_mem_iff_eq_apply hgf hα).mpr rfl
   have hval : ZFSet.pair ∅ i ∈ apply g α := by
     rw [hgα]
     exact pair_mem_restrict.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_aleph2In.isTransitive _ hα h0α, ZFSet.mem_singleton.mpr rfl⟩, h0α⟩
-  have hra := (pair_mem_iff_apply hrf hα).mpr rfl
+  have hra := (pair_mem_iff_eq_apply hrf hα).mpr rfl
   rcases hrs α hα with ⟨j, -, Γ, -, h1, h3, h4⟩ | h
-  · obtain rfl := (pair_mem_iff_apply hgf hα).mp h1
+  · obtain rfl := (pair_mem_iff_eq_apply hgf hα).mp h1
     rw [hgα] at h3
     obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (pair_mem_restrict.mp h3).1).2
     exact (isFunction_of_isFunc hEf).2 _ _ _ h4 hiF ▸ hra
@@ -139,7 +140,7 @@ theorem exists_closureTest (hGCH : GCHIn M.carrier) {J J' : ZFSet.{u}} (hJ : J �
   obtain ⟨f, hf, hff, hfs⟩ := hE.exists_code hG hu huf
   refine ⟨_, (hE.closureTest (gchIn_implies_chIn hGCH)).and (ClosureTest.of_bound
     (R := fun i j ↦ ZFSet.pair i j ∈ f) (by zfdef) fun i hi ↦
-      ⟨_, apply_mem_codomain hff hi, (pair_mem_iff_apply hff hi).mpr rfl⟩),
+      ⟨_, apply_mem_codomain hff hi, (pair_mem_iff_eq_apply hff hi).mpr rfl⟩),
     fun α hα hb hcl x hx hxJ ↦ ?_⟩
   have hαs := isOrdinal_aleph2In.isTransitive _ hα
   have hNα := ground_subset hG (B.index_lt hα)
@@ -154,7 +155,7 @@ theorem exists_closureTest (hGCH : GCHIn M.carrier) {J J' : ZFSet.{u}} (hJ : J �
   rw [hE.realAt_stage hG hα hRC hi] at hix
   obtain ⟨γ, -, hiγ, -, h3⟩ := hcl i hi
   obtain ⟨j, hj, hij⟩ := h3 i hiγ
-  obtain rfl := (pair_mem_iff_apply hff (hαs hi)).mp hij
+  obtain rfl := (pair_mem_iff_eq_apply hff (hαs hi)).mp hij
   obtain ⟨x', hx', y, hy, hxx, hyw, hxy⟩ := hus i (hαs hi)
   obtain ⟨-, hxJ'⟩ := (mem_powersetIn hJN).mp hx'
   obtain ⟨-, hyJ⟩ := (mem_powersetIn (hN hJ')).mp hy
@@ -168,7 +169,7 @@ theorem exists_closureTest (hGCH : GCHIn M.carrier) {J J' : ZFSet.{u}} (hJ : J �
       obtain ⟨-, l, hl, hln⟩ := hn'
       exact hei k (hxJ' hk) l (hxJ hl) n hn hkn hln ▸ hl
     · intro hk
-      have hkn := (pair_mem_iff_apply hef (hxJ hk)).mpr rfl
+      have hkn := (pair_mem_iff_eq_apply hef (hxJ hk)).mpr rfl
       have hn := apply_mem_codomain hef (hxJ hk)
       refine (hxx k (hxJ hk)).mpr ⟨_, hn, hkn, hαs hi, ?_⟩
       rw [show realAt E s i = _ from hix]
@@ -186,7 +187,7 @@ theorem exists_closureTest (hGCH : GCHIn M.carrier) {J J' : ZFSet.{u}} (hJ : J �
   have hui := ((mem_powersetIn hw).mp (apply_mem_codomain huf (hαs hi))).2
   constructor
   · intro hk
-    have hkn := (pair_mem_iff_apply hef' (hyJ hk)).mpr rfl
+    have hkn := (pair_mem_iff_eq_apply hef' (hyJ hk)).mpr rfl
     exact ⟨hyJ hk, _, (hyw _ (apply_mem_codomain hef' (hyJ hk))).mpr ⟨k, hk, hkn⟩, hkn⟩
   · rintro ⟨hk, n, hn, hkn⟩
     obtain ⟨l, hl, hln⟩ := (hyw n (hui hn)).mp hn

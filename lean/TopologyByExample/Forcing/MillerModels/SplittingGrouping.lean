@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 import TopologyByExample.Forcing.Cardinals.Powerset
@@ -149,9 +152,10 @@ private theorem exists_blocks {f : ZFSet.{u}} (hf : f ∈ V)
   obtain ⟨τ, hτ⟩ := exists_nat_fun htf
   refine ⟨t, htV, htf, τ, hτ, fun m k hmk ↦ ?_⟩
   have hp : ZFSet.pair (zfNat m) (zfNat (τ m)) ∈ restrict t (zfNat k) := pair_mem_restrict.mpr
-    ⟨hτ m ▸ pair_apply htf (zfNat_mem_omega m), zfNat_mem_iff.mpr hmk⟩
+    ⟨hτ m ▸ pair_apply_mem_of_isFunc htf (zfNat_mem_omega m), zfNat_mem_iff.mpr hmk⟩
   obtain ⟨h₁, h₂⟩ := hst _ (zfNat_mem_omega k) _ (zfNat_mem_iff.mpr hmk) _ (zfNat_mem_omega _) hp
-  have h₃ := h₂ _ (zfNat_mem_omega (φ (τ m))) (hφ (τ m) ▸ pair_apply hff (zfNat_mem_omega _))
+  have h₃ := h₂ _ (zfNat_mem_omega (φ (τ m)))
+    (hφ (τ m) ▸ pair_apply_mem_of_isFunc hff (zfNat_mem_omega _))
   rw [hτ k] at h₁ h₃
   exact ⟨zfNat_mem_iff.mp h₁, zfNat_mem_iff.mp h₃⟩
 
@@ -270,7 +274,7 @@ theorem SupportedSplittingIn.not_millerGroupingIn (h : SupportedSplittingIn V) :
     obtain ⟨E, hE, hEr, hEc, hEd⟩ := exists_diag hb hbi.1
     obtain ⟨A, hA, -, hAc, hAN⟩ := hsupp E hE hEr hEc
     obtain ⟨γ, hγ, hAγ⟩ := exists_index_bound he hei hA hAc
-    obtain ⟨a, ha, hba⟩ := hbD _ (mem_ran.mpr ⟨γ, pair_apply hDf hγ⟩)
+    obtain ⟨a, ha, hba⟩ := hbD _ (mem_ran.mpr ⟨γ, pair_apply_mem_of_isFunc hDf hγ⟩)
     have haR := ((mem_powersetIn hR).mp (apply_mem_codomain hDf hγ)).2 ha
     obtain ⟨i, hi, η, hη, hηγ, hηi⟩ := (hDm γ hγ a haR).mp ha b hb hbi hba A hA E hE hAN hEd
     exact hηγ (hAγ i hi η hη hηi)
@@ -295,9 +299,9 @@ theorem SupportedSplittingIn.not_millerGroupingIn (h : SupportedSplittingIn V) :
       obtain rfl := (apply_eq_of_mem (isFunction_of_isFunc hff) hc).symm.trans (hφ _)
       exact ⟨zfNat_subset_iff.mp hsd, zfNat_subset_iff.mp hdc⟩
     · rintro ⟨h₁, h₂⟩
-      exact ⟨_, zfNat_mem_omega _, hτ k ▸ pair_apply htf (zfNat_mem_omega k),
+      exact ⟨_, zfNat_mem_omega _, hτ k ▸ pair_apply_mem_of_isFunc htf (zfNat_mem_omega k),
         zfNat_subset_iff.mpr h₁, _, zfNat_mem_omega _,
-        hφ (τ k) ▸ pair_apply hff (zfNat_mem_omega _), zfNat_subset_iff.mpr h₂⟩
+        hφ (τ k) ▸ pair_apply_mem_of_isFunc hff (zfNat_mem_omega _), zfNat_subset_iff.mpr h₂⟩
   have hLm (d n : ℕ) : ZFSet.pair (zfNat d) (zfNat n) ∈ L ↔
       ∃ k, (τ k ≤ d ∧ d ≤ φ (τ k)) ∧ n ∈ fs k := by
     rw [ZFSet.mem_sep, and_iff_right
@@ -317,10 +321,10 @@ theorem SupportedSplittingIn.not_millerGroupingIn (h : SupportedSplittingIn V) :
   -- Choose a real outside the supports, with a late index.
   obtain ⟨γ, hγ, hγb⟩ := exists_index_bound he hei (union_mem (union_mem hA₀ hA₁) hB)
     (isCountableIn_union (union_mem hA₀ hA₁) hB (isCountableIn_union hA₀ hA₁ hA₀c hA₁c) hBc)
-  obtain ⟨η, hη, hξη, hγη⟩ := exists_upper hξ hγ
+  obtain ⟨η, hη, hξη, hγη⟩ := exists_mem_aleph1In_above hξ hγ
   have hηo := hoo.mem hη
   let i := apply e η
-  have hηi : ZFSet.pair η i ∈ e := pair_apply hei.1 hη
+  have hηi : ZFSet.pair η i ∈ e := pair_apply_mem_of_isFunc hei.1 hη
   have hiκ : i ∈ κ := apply_mem_codomain hei.1 hη
   have hiW : i ∉ A₀ ∪ A₁ ∪ B := fun hi ↦ ZFSet.mem_asymm (hγb i hi η hη hηi) hγη
   have hi₀ : i ∉ A₀ := fun h ↦ hiW (ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inl h))))

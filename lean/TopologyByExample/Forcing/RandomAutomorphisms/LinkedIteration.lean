@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Square.Poset
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.HechlerQSet.Separate
@@ -44,7 +46,6 @@ namespace TopologyByExample.RandomAutomorphisms
 
 open Forcing Forcing.TransitiveModel Forcing.Book Forcing.Hechler CccPrecaliber
 open IndependentSplitting Forcing.ZFFormula
-open TopologyByExample.Forcing (pair_apply)
 
 /-- The sections of `c` at the natural numbers cover `P`, and any two members of a section have a
 common lower bound in `P` for the relation `R`. -/
@@ -163,7 +164,7 @@ private theorem exists_linkNames (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2
       β, hs (trans aleph2In_mem hβ), _, hs hc, B.f, hs B.mem, _, hs omega_mem, apply B.f β,
       hs (trans fsNicePreorders_mem (name_mem hβ)), B.rel hβ K,
       fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs (name_mem hβ) hG, rfl, rfl,
-      pair_apply B.func hβ, (valueRaw_iff (name_mem hβ)).mpr rfl, fun ξ hξ ↦ ?_,
+      pair_apply_mem_of_isFunc B.func hβ, (valueRaw_iff (name_mem hβ)).mpr rfl, fun ξ hξ ↦ ?_,
         fun n hn ξ hξ η hη h h' ↦ ?_⟩
     · obtain ⟨n, hn, h⟩ := h1 ξ hξ
       exact ⟨n, hn, (hm hn hξ).mpr h⟩
@@ -373,7 +374,7 @@ private theorem Names.exists_amalgam (hC : Names B C) (hζ : B.Index ζ) (hδ : 
       obtain rfl := (ZFSet.pair_inj.mp he).1
       obtain ⟨n, hn, h3, h4⟩ := h _ hγ ξ η h1 (mem_restrict.mp h2).1
       exact ⟨n, hn, h3.restrict hil hγ', h4.restrict hil hγ'⟩)
-        (by rwa [restrict_restrict hζβ]) (by rwa [restrict_restrict hζβ])
+        (by rwa [restrict_restrict_of_subset hζβ]) (by rwa [restrict_restrict_of_subset hζβ])
     -- the last coordinate
     obtain ⟨w, hw, hwr, ξ, hξ, h1, h2⟩ : ∃ w ∈ fsDomain M.carrier β, Lt B w r ∧
         ∃ ζ ∈ aleph1In M.carrier,
@@ -410,7 +411,7 @@ private theorem Names.exists_amalgam (hC : Names B C) (hζ : B.Index ζ) (hδ : 
       · exact hmax γ ⟨hγ, hγζ⟩
     refine ⟨_, h3, h5 p hp (fun γ hγ ↦ hm (.inl hγ)) (hwr.trans hrp) h1,
       h5 q hq (fun γ hγ ↦ hm (.inr hγ)) (hwr.trans hrq) h2, ?_⟩
-    rw [← restrict_restrict hζβ, h4]
+    rw [← restrict_restrict_of_subset hζβ, h4]
     exact (hwr.restrict hζ).trans hrs
   · have hz {p : ZFSet.{u}} (hp : p ∈ fsDomain M.carrier δ) (h : ∀ β ∈ dom p, β ∈ ζ) :
         restrict p ζ = p := restrict_self hζ (mem_domain_of_dom hδ hζ hs hp h)
@@ -496,8 +497,8 @@ private theorem definable_coded {i A : ZFSet.{u}} (hC : C ∈ M.carrier)
     exact ⟨h4, hd.mpr ⟨h1, fun γ h ↦ h5 γ (dom_subset hα h1 h) _ (dom_apply hα h1 h).1
       (dom_apply hα h1 h).2⟩, h6⟩
   · rintro ⟨h1, h2, h3⟩
-    exact ⟨(hd.mp h2).1, ⟨_, apply_mem_codomain hCf hβ2, pair_apply hCf hβ2, _,
-      apply_mem_codomain hF hnξ, pair_apply hF hnξ, h1⟩,
+    exact ⟨(hd.mp h2).1, ⟨_, apply_mem_codomain hCf hβ2, pair_apply_mem_of_isFunc hCf hβ2, _,
+      apply_mem_codomain hF hnξ, pair_apply_mem_of_isFunc hF hnξ, h1⟩,
         fun γ _ θ _ h ↦ (hd.mp h2).2 (mem_dom.mpr ⟨θ, h⟩), h3⟩
 
 /-- A determined condition has a code. -/
@@ -520,20 +521,21 @@ private theorem exists_coded {x i j A : ZFSet.{u}} (h : Avoid.Codes M.carrier x 
         rintro _ ⟨γ, hγ, rfl⟩
         exact hiO hγ.1) (by
         rintro ⟨γ, hγ, he⟩
-        exact hγ.2 (hii _ _ _ (pair_apply hif (hSα hγ.1)) (he ▸ pair_apply hif (hSα hβ))))
+        exact hγ.2 (hii _ _ _ (pair_apply_mem_of_isFunc hif (hSα hγ.1))
+          (he ▸ pair_apply_mem_of_isFunc hif (hSα hβ))))
     exact ⟨k, hk, h1, fun γ hγ hne ↦ h2 _ ⟨γ, ⟨hγ, hne⟩, rfl⟩⟩
   have hn (β : ZFSet.{u}) (hβ : β ∈ S) : ∃ n ∈ ZFSet.omega.{u}, Dec B C β p n (apply p β) :=
     hd β hβ.2 _ (dom_apply hδ hp hβ.1).2
   choose! k hk hk1 hk2 using hk
   choose! n hn hnd using hn
   have hw := omega_mem (M := M.carrier)
-  obtain ⟨T, hT, hTm⟩ := exists_fin (M := M.carrier) (prod_mem hw hw)
+  obtain ⟨T, hT, hTm⟩ := exists_mem_finSubsetsIn (M := M.carrier) (prod_mem hw hw)
     (hS.image fun β ↦ ZFSet.pair (k β) (n β)) (by
       rintro _ ⟨β, hβ, rfl⟩
       exact ZFSet.pair_mem_prod.mpr ⟨hk β hβ, hn β hβ⟩)
   refine ⟨T, hT, fun β hβ hβζ ξ hξ hβξ ↦ ?_⟩
   have hβS : β ∈ S := ⟨mem_dom.mpr ⟨ξ, hβξ⟩, hβζ⟩
-  refine ⟨_, hiO hβS, pair_apply hif hβ, n β, hn β hβS, ⟨⟨k β, hk β hβS, hk1 β hβS,
+  refine ⟨_, hiO hβS, pair_apply_mem_of_isFunc hif hβ, n β, hn β hβS, ⟨⟨k β, hk β hβS, hk1 β hβS,
     (hTm _).mpr ⟨β, hβS, rfl⟩⟩, fun l _ m _ h1 h2 ↦ ?_⟩, apply_eq hδ hp hβξ ▸ hnd β hβS⟩
   obtain ⟨γ, hγ, he⟩ := (hTm _).mp h2
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -591,7 +593,8 @@ private theorem exists_codeSet (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In
   · obtain ⟨q, hq, hqp, hd⟩ := hN.exists_determined hζ hα' hs hp
     obtain ⟨T, hT, h⟩ := exists_coded hA hα' hif hii hq hd
     exact ⟨q, hq, (lt_iff hα' hq hp).mp hqp, _, apply_mem_codomain hef.1 hT,
-      pair_mem_pairSep.mpr ⟨apply_mem_codomain hef.1 hT, hq, T, hT, pair_apply hef.1 hT, h⟩⟩
+      pair_mem_pairSep.mpr ⟨apply_mem_codomain hef.1 hT, hq, T, hT,
+      pair_apply_mem_of_isFunc hef.1 hT, h⟩⟩
   · obtain ⟨-, -, T, hT, h5, h6⟩ := pair_mem_pairSep.mp h1
     obtain ⟨-, -, T', hT', h5', h6'⟩ := pair_mem_pairSep.mp h2
     obtain rfl : T = T' := hef.2 T hT T' hT' n hn h5 h5'

@@ -44,7 +44,7 @@ theorem Iter.into_catalog (I : C.Iter f C.κ) (hc : HasCCC M.carrier I.poset)
   have ht := hm hT
   have hp : Definable2 V P := by
     unfold P
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   have hex (X) (hx : X ∈ powersetIn V T) : ∃ a ∈ C.catalog T, P X a := by
     obtain ⟨hx, hs⟩ := (mem_powersetIn ht).mp hx
     obtain ⟨a, ha, rfl⟩ := I.catalog_read hc hG hT hx hs

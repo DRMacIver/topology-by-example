@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Forcing.NSVTower.CentredSentence

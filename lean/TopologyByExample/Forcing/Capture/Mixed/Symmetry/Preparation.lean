@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The symmetry preparation forcing
@@ -182,7 +183,7 @@ theorem definable_symSupport : Definable2 V (fun p s ↦ s = symSupport p) := by
       ∃ q ∈ V, q = snd p ∧ ∃ z ∈ dom q, α = fst z) := by
     zfdef [definable_fst (V := V), definable_snd (V := V)]
   refine hd.of_iff fun ρ hρ ↦
-    .trans ?_ (CaptureIteration.internal_ext (hρ 1) (symSupport_mem (hρ 0))).symm
+    .trans ?_ (eq_iff_forall_mem (hρ 1) (symSupport_mem (hρ 0))).symm
   refine forall₂_congr fun α _ ↦ iff_congr .rfl ?_
   rw [mem_symSupport, mem_support]
   exact or_congr

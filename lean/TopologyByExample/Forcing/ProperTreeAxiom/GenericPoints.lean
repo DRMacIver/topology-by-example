@@ -253,7 +253,7 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
     (R := fun n x x' ↦ CloserLe M.carrier R k x' x ∧ ∀ i ∈ I, Adh M.carrier R k x' (In k i) →
       Meets M.carrier I R k z W H (apply y n) i)
     (.and (hL.app (.var 2) (.var 1)) (.ball' (.const hIN) (.imp (had.app (.var 3) (.var 0))
-      (hmt.app (defTerm_apply hy (.var 1)) (.var 0))))) fun n hn x hx ↦ by
+      (hmt.app (.apply (.const hy) (.var 1)) (.var 0))))) fun n hn x hx ↦ by
         obtain ⟨hx, hxq⟩ := ZFSet.mem_sep.mp hx
         have hYe := apply_mem_codomain hyf hn
         have hgr : apply g (apply y n) ∈ ran g := mem_ran.mpr ⟨_, pair_apply_mem
@@ -349,7 +349,7 @@ theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ rea
     rw [he]
     simp only [fst_pair, snd_pair]
     exact ⟨hq, hX, hC⟩
-  have hFt : DefTerm N fun ρ ↦ apply F (ρ 0) := defTerm_apply hF (.var 0)
+  have hFt : DefTerm N fun ρ ↦ apply F (ρ 0) := DefTerm.apply (.const hF) (.var 0)
   obtain ⟨X, hX, hXf, hXs⟩ := exists_selector_of_definable (M := N) (hsub hI) (hsub hr)
     (P := fun j x ↦ x = fst (snd (apply F j))) (.eq' (.var 1) (defTerm_fst (defTerm_snd hFt)))
     fun j hj ↦ ⟨_, (hm hj).2.1, rfl⟩

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Catches
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Panel
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # One list works for every guide on a fixed level
@@ -60,7 +62,7 @@ theorem Panel.lists (A : Panel V Ω π S (tests V X S) U)
   have hu := A.mem
   have he : Definable2 V fun η R ↦ Catches (tuples V X m) H F (apply (guideAt Ω U η) α) R := by
     unfold guideAt
-    zfdef [def_app, app_mem, hd]
+    zfdef [hd]
   have hsub : α ⊆ Ω := by
     intro η hη
     rcases L.height with rfl | rfl
@@ -74,14 +76,14 @@ theorem Panel.lists (A : Panel V Ω π S (tests V X S) U)
       obtain ⟨R, hR, hh⟩ := h
       exact ⟨R, (mem_slaloms hy).mpr hR, hh⟩)
   obtain ⟨R, hR, hh'⟩ := merge hy (ran_mem hf)
-    (countable_range hv (isCountableIn_of_mem_aleph1In (L.small ha)) hf hff)
+    (isCountableIn_ran hv (isCountableIn_of_mem_aleph1In (L.small ha)) hf hff)
     (fun _ h ↦ (ZFSet.pair_mem_prod.mp (hff.1 (mem_ran.mp h).choose_spec)).2)
     (hρ.mono hmv) hr'.grows hr'.one hrc
   refine ⟨_, hR, ?_⟩
   intro η hη
   by_cases h : η ∈ α
   · exact (hh _ h).replace ((A.family _ hη).ultra _ ha) ht (hmv hH.mem) hr.defn
-      (finite_missing hH (hh' _ (mem_ran.mpr ⟨_, graph hff h⟩)))
+      (finite_missing hH (hh' _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff h⟩)))
   obtain ⟨k, _, hh⟩ := A.earlier L hη ha h
   exact catches_principal hh
 

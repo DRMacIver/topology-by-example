@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}

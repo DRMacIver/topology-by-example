@@ -52,7 +52,7 @@ private theorem nearGraph_mem (hZ : Z ∈ V) (hA : A ∈ V) : nearGraph V Z A �
 private theorem mem_nearGraph {y k F : ZFSet.{u}} (hy : y ∈ aleph1In V)
     (hk : k ∈ ZFSet.omega.{u}) :
     ZFSet.pair (ZFSet.pair y k) F ∈ nearGraph V Z A ↔ F ∈ A ∧ Near Z y k F := by
-  refine TreePoset.pair_mem_sep.trans ⟨?_, fun ⟨hF, h⟩ ↦
+  refine pair_mem_pairSep.trans ⟨?_, fun ⟨hF, h⟩ ↦
     ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hk⟩, hF, y, hy, k, hk, rfl, h⟩⟩
   rintro ⟨-, hF, y', -, k', -, he, h⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

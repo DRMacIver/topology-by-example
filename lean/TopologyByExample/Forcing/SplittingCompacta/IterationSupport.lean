@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomEscape.Induction
 public import TopologyByExample.Forcing.RandomEscape.Order
 import TopologyByExample.Forcing.Cichon.FourModels
@@ -58,13 +59,6 @@ private theorem union_right {m n : ZFSet.{u}} (h : m ⊆ n) : m ∪ n = n :=
 private theorem union_left {m n : ZFSet.{u}} (h : n ⊆ m) : m ∪ n = m :=
   ZFSet.ext fun _ ↦ ⟨fun hx ↦ (ZFSet.mem_union.mp hx).elim id (h ·),
     fun hx ↦ ZFSet.mem_union.mpr (.inl hx)⟩
-
-private theorem union_mem_omega {m i : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (hi : i ∈ ZFSet.omega) :
-    m ∪ i ∈ ZFSet.omega := by
-  rcases (isOrdinal_omega.mem hm).mem_trichotomous (isOrdinal_omega.mem hi) with h | rfl | h
-  · rwa [union_right ((isOrdinal_omega.mem hi).isTransitive _ h)]
-  · rwa [union_right fun _ h ↦ h]
-  · rwa [union_left ((isOrdinal_omega.mem hm).isTransitive _ h)]
 
 private theorem sparse (hi : IsInjection (ZFSet.prod (aleph2In M.carrier) ZFSet.omega)
     (aleph2In M.carrier) π) (ha : a ∈ aleph2In M.carrier) :

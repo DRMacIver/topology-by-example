@@ -67,13 +67,6 @@ theorem familyConditions_mem (hR : R ∈ V) (hI : I ∈ V) (hg : g ∈ V) :
   refine DefinablePred.of_iff (P := fun ρ ↦ (∀ k ∈ ρ 0, k ∈ I) ∧ ∀ k ∈ ρ 0, ∀ l ∈ ρ 0, k ≠ l →
     ¬ Link V R g k l) (by zfdef [h]) fun _ _ ↦ Iff.rfl
 
-private theorem pair_mem_reverse {P : ZFSet.{u}} :
-    ZFSet.pair s t ∈ ZFSet.pairSep (fun p q ↦ q ⊆ p) P P ↔ s ∈ P ∧ t ∈ P ∧ t ⊆ s := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h, h', h''⟩ ↦ ⟨s, h, t, h', rfl, h''⟩⟩
-  rintro ⟨_, h, _, h', he, h''⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨h, h', h''⟩
-
 private theorem empty_mem_family : ∅ ∈ familyConditions V R I g :=
   mem_familyConditions.mpr ⟨⟨ZFSet.empty_subset _, Set.finite_empty.subset fun x hx ↦
     (ZFSet.notMem_empty x hx).elim⟩, ZFSet.empty_subset _, fun k hk ↦
@@ -93,12 +86,12 @@ noncomputable def familyPoset (V : Set ZFSet.{u}) [TransitiveModel V] {R I g : Z
   le_subset z hz := by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl p hp := pair_mem_reverse.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl p hp := pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans p q r h h' := by
-    obtain ⟨hp, -, h⟩ := pair_mem_reverse.mp h
-    obtain ⟨-, hr, h'⟩ := pair_mem_reverse.mp h'
-    exact pair_mem_reverse.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
-  le_one p hp := pair_mem_reverse.mpr ⟨hp, empty_mem_family, ZFSet.empty_subset _⟩
+    obtain ⟨hp, -, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
+  le_one p hp := pair_mem_pairSep.mpr ⟨hp, empty_mem_family, ZFSet.empty_subset _⟩
 
 variable {hR : R ∈ V} {hI : I ∈ V} {hg : g ∈ V}
 
@@ -107,7 +100,7 @@ theorem mem_familyPoset : s ∈ (familyPoset V hR hI hg).P ↔ (s ⊆ aleph1In V
   mem_familyConditions
 
 theorem familyPoset_le_iff : (familyPoset V hR hI hg).Le s t ↔
-    s ∈ (familyPoset V hR hI hg).P ∧ t ∈ (familyPoset V hR hI hg).P ∧ t ⊆ s := pair_mem_reverse
+    s ∈ (familyPoset V hR hI hg).P ∧ t ∈ (familyPoset V hR hI hg).P ∧ t ⊆ s := pair_mem_pairSep
 
 /-- Two conditions are compatible if there are no relations between their blocks. -/
 theorem familyPoset_compat_iff (hs : s ∈ (familyPoset V hR hI hg).P)

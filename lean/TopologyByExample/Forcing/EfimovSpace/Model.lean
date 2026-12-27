@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Separate
 public import TopologyByExample.Forcing.EfimovTree.Refl
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The last model has a system of nodes with refinements
@@ -61,8 +62,6 @@ theorem rowCut_iff (ha : a ∈ aleph1In N) : RowCut Z x a s ↔ s = row N Z x �
     rw [ZFSet.mem_inter, mem_row]
     exact ⟨fun h ↦ h.1.2, fun h ↦ ⟨⟨mem_aleph1_trans hz ha, h⟩, hz⟩⟩
 
-private theorem cut_subset : row N Z x ∩ a ⊆ a := fun _ h ↦ (ZFSet.mem_inter.mp h).2
-
 variable (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1In M.carrier)
 
 include hN h1 in
@@ -77,7 +76,7 @@ private theorem avoidsAt_iff {w' : ZFSet.{u}} (hw : w' = ZFSet.omega)
   obtain ⟨C, -, hC⟩ := exists_along hN h1 hIN hg hd hc hs
   have h₁ {m : ZFSet.{u}} := isLevel_iff_levelAt hN h1 hI hIN hg hd hc ha hs hC (e := q) (n := m)
   have h₂ := tr_sideTriples hN h1 hI hIN hg hd hc ha hs hq hC
-  rw [inter_eq_self cut_subset] at h₁ h₂
+  rw [inter_eq_self zfInter_subset_right] at h₁ h₂
   have h₃ : (∃ z ∈ i, z = ∅) ↔ ∅ ∈ i := ⟨fun ⟨_, h, h'⟩ ↦ h' ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩
   rw [avoids_iff hI hC (h1 ▸ ha) hq]
   constructor
@@ -102,8 +101,8 @@ private theorem splitsAt_of_splits
   obtain ⟨C, -, hC⟩ := exists_along hN h1 hIN hg hd hc hs
   have h₁ {q m : ZFSet.{u}} := isLevel_iff_levelAt hN h1 hI hIN hg hd hc hb hs hC (e := q) (n := m)
   have h₂ {q : ZFSet.{u}} (hq : q ∈ b) := tr_sideTriples hN h1 hI hIN hg hd hc hb hs hq hC
-  rw [inter_eq_self cut_subset] at h₁
-  simp only [inter_eq_self cut_subset] at h₂
+  rw [inter_eq_self zfInter_subset_right] at h₁
+  simp only [inter_eq_self zfInter_subset_right] at h₂
   have hbo : b.IsOrdinal := isOrdinal_aleph1In.mem hb
   have hqb {q m : ZFSet.{u}} (hl : LevelAt I C (row N Z x ∩ b) b q m) : q ∈ b := by
     obtain ⟨c, hc, -, h, -⟩ := hl
@@ -151,7 +150,7 @@ private theorem exists_family (hA : A ∈ N) (hZ : Z ∈ N) (hf : f ∈ N) (hg :
     · rintro ⟨hx, ha, hD, h₂, h₃, rfl⟩
       have hs : row N Z x ∩ a ∈ powersetIn N (aleph1In N) := (mem_powersetIn hO).mpr
         ⟨inter_mem (row_mem hZ (trans hA hx)) (trans hO ha), fun z hz ↦
-          mem_aleph1_trans (cut_subset hz) ha⟩
+          mem_aleph1_trans (zfInter_subset_right hz) ha⟩
       exact ⟨hx, ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.pair_mem_prod.mpr ⟨ha, hD⟩⟩, _, hs, a, ha, D,
         hD, rfl, (rowCut_iff ha).mpr rfl, h₂, h₃⟩
   have hform (x p : ZFSet.{u}) (h : ZFSet.pair x p ∈ ZFSet.pairSep (IsMember N Z f g) A B) :
@@ -167,7 +166,8 @@ private theorem exists_family (hA : A ∈ N) (hZ : Z ∈ N) (hf : f ∈ N) (hg :
     rw [h₃ a ha h₁, h₃ a' ha' h₁', h₄ D hD h₂, h₄ D' hD' h₂']
   · obtain ⟨s, a, D, rfl, hx, ha, hD, h₁, h₂, rfl⟩ := hform x p hp
     refine ⟨hAO hx, _, inter_mem (row_mem hZ (trans hA hx)) (trans hO ha), a, ha, D, hD, rfl,
-      cut_subset, hF.above x hx a ha h₁, hF.bounded.imp_right fun h z hz ↦ h x hx a ha h₁ z hz⟩
+      zfInter_subset_right, hF.above x hx a ha h₁, hF.bounded.imp_right fun h z hz ↦
+      h x hx a ha h₁ z hz⟩
   · ext x
     refine mem_dom.trans ⟨fun ⟨p, hp⟩ ↦ ?_, fun hx ↦ ?_⟩
     · obtain ⟨s, a, D, -, hx, -⟩ := hform x p hp
@@ -300,7 +300,7 @@ theorem exists_refines (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In (St hG B
         row (St hG B.index_top) Z v ∩ a ∈
           powersetIn (St hG B.index_top) (aleph1In (St hG B.index_top)) :=
       (mem_powersetIn hO).mpr ⟨inter_mem (row_mem hZ (hAN hv)) (trans hO ha), fun z hz ↦
-        mem_aleph1_trans (cut_subset hz) ha⟩
+        mem_aleph1_trans (zfInter_subset_right hz) ha⟩
     have hP {s : ZFSet.{u}} (hs : s ∈ powersetIn (St hG B.index_top)
         (aleph1In (St hG B.index_top))) : s ∈ St hG B.index_top := ((mem_powersetIn hO).mp hs).1
     refine (hR.good x hx _ _ _ hD b (ZFSet.mem_insert_iff.mpr hba) hxb).imp ?_ fun hs ↦ ?_

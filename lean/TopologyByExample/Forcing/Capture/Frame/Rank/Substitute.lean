@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Maps freezing or repeating coordinates
@@ -72,7 +73,7 @@ theorem identity (hx : X ∈ V) (hm : m ∈ V) :
     Map V X m m (idFunc (tuples V X m)) := by
   have hf := (isBijection_idFunc (tuples V X m)).1.1
   refine ⟨idFunc_mem (tuples_mem _ hx _ hm), hf, fun i hi ↦ .inl ⟨_, hi, fun t ht ↦ ?_⟩⟩
-  rw [← (pair_mem_idFunc.mp (graph hf ht)).2]
+  rw [← (pair_mem_idFunc.mp (pair_apply_mem_of_isFunc hf ht)).2]
 
 /-- A map evaluated from a pattern is a substitution. -/
 theorem of_acts (hn : n ∈ V) (hs : D ⊆ X) (hσ : σ ∈ patterns m n D)
@@ -95,7 +96,7 @@ theorem comp (hf : Map V X m n f) (hg : Map V X n l g)
     ∃ h, Map V X m l h ∧ ∀ t ∈ tuples V X l, apply h t = apply f (apply g t) := by
   have hfv := hf.mem
   have hgv := hg.mem
-  have hr : Definable2 V fun t y ↦ y = apply f (apply g t) := by zfdef [def_app, app_mem]
+  have hr : Definable2 V fun t y ↦ y = apply f (apply g t) := by zfdef
   obtain ⟨h, hh, hhf, he⟩ := exists_selector_of_definable (tuples_mem _ hx _ hl)
     (tuples_mem _ hx _ hm) hr
     fun _ ht ↦ ⟨_, apply_mem_codomain hf.func (apply_mem_codomain hg.func ht), rfl⟩

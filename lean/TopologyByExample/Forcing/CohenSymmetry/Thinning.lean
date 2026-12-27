@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Thinning a large family by small codes
@@ -78,7 +79,7 @@ theorem Large.thin (h : Large M J) (hD : D ∈ M) (hsmall : Small M D)
   obtain ⟨β, hβ, hlt⟩ := hsmall.bound hD hbm hbf (fun _ hx ↦ hx)
   obtain ⟨i, hi, hβi⟩ := h.above hβ
   obtain ⟨d, hdm, hd'⟩ := hex i hi
-  have hit := graph hbf hdm
+  have hit := pair_apply_mem_of_isFunc hbf hdm
   have hib := (isOrdinal_aleph2In.mem hβ).isTransitive _ (hlt _ hdm _ hit) (hb _ _ hit _ hi hd')
   exact ZFSet.mem_irrefl i ((isOrdinal_aleph2In.mem (h.sub hi)).isTransitive β hβi hib)
 

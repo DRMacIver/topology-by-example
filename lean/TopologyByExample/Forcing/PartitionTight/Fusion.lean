@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Reorder
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -198,7 +199,7 @@ private theorem exists_run (A : ArithModel V θ N) (h : Fusing V Q L K I) (hP : 
   -- Enumerate the tasks.
   have hTk : fusionTasks Q C Ω L N ∈ V := by
     have hS := definable_strongF (V := V) hst hc hi hZ hPV hlV hLV
-    have h0 : nd.{u} [] ∈ V := nat_mem _
+    have h0 : nd.{u} [] ∈ V := zfNat_mem _
     exact sep_mem_of_definable (by zfdef [hS]) hNV
   have ht := full_mem_fusionTasks (C := C) (Ω := Ω) A h hP hP fun m r hr ↦ ⟨r, hr, h.refl m r hr⟩
   obtain ⟨e, he, hen⟩ := hasSurjectionIn_of_hasInjectionIn hTk omega_mem ht

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!

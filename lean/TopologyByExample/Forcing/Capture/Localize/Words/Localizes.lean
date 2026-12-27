@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Select
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Countable
 public import TopologyByExample.Forcing.Capture.Localize.Read.Names
 public import TopologyByExample.Forcing.Capture.Localize.Words.PositiveBelow
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Simultaneous localization for wide guides
@@ -31,7 +32,6 @@ namespace TopologyByExample.Forcing.CaptureWords.Strong
 open TransitiveModel CaptureTraces CaptureEvents CaptureLists CaptureProjection
 open CaptureIteration CaptureIteration.Plan PartitionForcing
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (graph)
 
 variable {M : CTM.{u}} {C : Plan M.carrier true} {X Y H F A j f m : ZFSet.{u}}
   {I : C.Iter f ∅} {J : C.Iter f j} {c : ℕ → ℕ} {G : Set ZFSet.{u}}
@@ -73,7 +73,7 @@ theorem positive_list (hm : m ∈ ZFSet.omega) (hc : Budget M.carrier c)
     have ht' : t ∈ tuples (M.extend _ hg).carrier X m := by rwa [tuples_ext hv hx hm]
     refine ZFSet.mem_sep.mpr ⟨ht', ZFSet.mem_sep.mpr ⟨ht, q, hq, hD⟩,
       (hcap.truth ha he hg hq).mono fun n hn ↦ ?_⟩
-    have hletter := graph (hf.value (hv ha.values) ht') (zfNat_mem_omega n)
+    have hletter := pair_apply_mem_of_isFunc (hf.value (hv ha.values) ht') (zfNat_mem_omega n)
     have hallowed := hf.allowed _ ht' hletter
     exact hn _ hallowed ((he' _ hallowed _ ht).mpr hletter)
   obtain ⟨L, hL, hL'⟩ := hd.toCode.positive_choice hcc hg hx hm (slaloms_mem ha.values hγ)

@@ -105,7 +105,7 @@ theorem basis_def (hs : Stored V S B) : Definable2 V (BasisAt S B) := by
   have hA := arrays_mem hs
   have hω := omega_mem (M := V)
   unfold BasisAt atLetter
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- All the earlier tests on the pool are met. -/
 def Graded (S B E W Z : ZFSet.{u}) :=

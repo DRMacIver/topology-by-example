@@ -149,20 +149,20 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ closers V I R k z) (ht₀ : t₀ �
   -- one node for all steps
   obtain ⟨t, ht, htt, htH⟩ := exists_node S.tree_mem S.tree hω (hasInjectionIn_refl hω)
     (H := fun n s ↦ H (apply f n) (apply f (insert n n)) s)
-    (hH.app (defTerm_apply hf (.var 0)) (defTerm_apply hf (.succ (.var 0))) (.var 1))
+    (hH.app (.apply (.const hf) (.var 0)) (.apply (.const hf) (.succ (.var 0))) (.var 1))
     (fun n hn s hs w hw hsw ⟨c, hc, hcr, h⟩ ↦ ⟨c, hc, hcr, fun v hv ↦
       N.right _ (apply_mem_codomain hff (hsucc hn)) v (S.sub hc hv) s hs w hw hsw (h v hv)⟩)
     ht₀ fun n hn ↦ hfs n hn
   have htV := TransitiveModel.trans S.tree_mem ht
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hω hX
     (P := fun n c ↦ CloserLe V R k c (apply f n) ∧ ∀ y ∈ c, Φ (apply f (insert n n)) y t)
-    (.and (hL.app (.var 1) (defTerm_apply hf (.var 0))) (.ball' (.var 1)
-      (N.definable.app (defTerm_apply hf (.succ (.var 1))) (.var 0) (.const htV)))) htH
+    (.and (hL.app (.var 1) (.apply (.const hf) (.var 0))) (.ball' (.var 1)
+      (N.definable.app (.apply (.const hf) (.succ (.var 1))) (.var 0) (.const htV)))) htH
   have hgm {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) := apply_mem_codomain hgf hn
   -- the unions of the final segments
   let U (m y : ZFSet.{u}) := ∃ n ∈ ZFSet.omega, m ⊆ n ∧ y ∈ apply g n
   have hU : Definable2 V U := .bex' (.const hω) (.and (.subset' (.var 1) (.var 0))
-    (.mem' (.var 2) (defTerm_apply hg (.var 0))))
+    (.mem' (.var 2) (.apply (.const hg) (.var 0))))
   obtain ⟨e, he, hef, hes⟩ := exists_selector_of_definable hω hX
     (P := fun m E ↦ ∀ y ∈ I, y ∈ E ↔ U m y)
     (.ball' (.const hI) (.iff (.mem' (.var 0) (.var 2)) (hU.app (.var 1) (.var 0))))
@@ -170,7 +170,7 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ closers V I R k z) (ht₀ : t₀ �
       have hmV := TransitiveModel.trans hω hm
       have hE : ZFSet.sep (U m) I ∈ V := sep_mem_of_definable (hU.app (.const hmV) (.var 0)) hI
       have hd : Definable2 V fun n y ↦ m ⊆ n ∧ y ∈ apply g n :=
-        .and (.subset' (.const hmV) (.var 0)) (.mem' (.var 1) (defTerm_apply hg (.var 0)))
+        .and (.subset' (.const hmV) (.var 0)) (.mem' (.var 1) (.apply (.const hg) (.var 0)))
       refine ⟨ZFSet.sep (U m) I, (mem_closers hI).mpr ⟨hE, ZFSet.sep_subset,
         CccPrecaliber.isCountableIn_biUnion hω hI (hasInjectionIn_refl hω) hd fun n hn ↦ ?_,
         (S.adh (hgm hm)).mono fun y hy ↦ ZFSet.mem_sep.mpr
@@ -232,8 +232,8 @@ private theorem exists_miss_of_static (hq : q ∈ closers V I R k z) (hb : b ∈
     (P := fun α E ↦ Around V R z E ∧
       (t₀ ⊆ apply e α → ∀ y ∈ I, Y (apply e α) y → ¬ Deep V R k y E))
     (.and ((definable_around S.fam.toFarRel S.mem).app (.var 1))
-      (.imp (.subset' (.const ht₀V) (defTerm_apply he (.var 0))) (.ball' (.const hI)
-        (.imp (hY.app (defTerm_apply he (.var 1)) (.var 0))
+      (.imp (.subset' (.const ht₀V) (.apply (.const he) (.var 0))) (.ball' (.const hI)
+        (.imp (hY.app (.apply (.const he) (.var 1)) (.var 0))
           (.not (S.fam.definable_deep.app (.var 0) (.var 2))))))) fun α hα ↦ by
       have htW := heW hα
       by_cases htt : t₀ ⊆ apply e α

@@ -87,7 +87,7 @@ theorem filter_graph (hc : Complete V S B Ω π P C) :
     Requested S B Ω π C α (fun l ↦ l ∈ A)
   have hd : Definable2 V R := by
     unfold R Requested Requires row down
-    zfdef [def_app (V := V), app_mem (V := V)]
+    zfdef
   obtain ⟨D, hD, hf, he⟩ := exists_selector_of_definable hΩ (powersetIn_mem hR) hd (by
     intro α hα
     exact ⟨_, (mem_powersetIn hR).mpr ⟨K.filter_mem hc.mem hα, (K.ultra hc hα).sub⟩,

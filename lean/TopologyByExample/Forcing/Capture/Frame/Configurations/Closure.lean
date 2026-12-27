@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.QPieces
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.Model.DependentChoice
@@ -82,7 +83,7 @@ theorem take_step (hu : U ∈ V) (hr : Definable2 V R) (ho : Operation U R)
   refine ⟨A ∪ ran f, (mem_powersetIn hu).mpr ⟨union_mem ha (ran_mem hf),
     fun _ he ↦ (ZFSet.mem_union.mp he).elim (fun h ↦ hs h) (fun h ↦ hsv h)⟩,
     fun y ↦ ?_, fun hc ↦ isCountableIn_union ha (ran_mem hf) hc
-      (countable_range hi (Capture.Coding.fin_countable ha hc) hf hff)⟩
+      (isCountableIn_ran hi (Capture.Coding.fin_countable ha hc) hf hff)⟩
   rw [ZFSet.mem_union]
   refine or_congr Iff.rfl ⟨fun hy ↦ ⟨hsv hy, ?_⟩, ?_⟩
   · obtain ⟨E, he, rfl⟩ := (CohenSymmetry.range_iff hff).mp hy
@@ -115,7 +116,7 @@ theorem stages (hu : U ∈ V) (hr : Definable2 V R) (ho : Operation U R)
     | refl => exact fun _ h ↦ h
     | step h ih => exact fun _ hy ↦ (ht _ _).mpr (.inl (ih hy))
   refine isCountableIn_sUnion_of_isCountableIn (ran_mem hf)
-    (countable_range omega_mem isCountableIn_omega hf hff) fun A ha ↦ ?_
+    (isCountableIn_ran omega_mem isCountableIn_omega hf hff) fun A ha ↦ ?_
   obtain ⟨m, hm, rfl⟩ := (CohenSymmetry.range_iff hff).mp ha
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   clear hm ha

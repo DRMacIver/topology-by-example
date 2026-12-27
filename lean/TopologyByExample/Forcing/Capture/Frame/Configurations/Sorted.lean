@@ -35,7 +35,7 @@ def Sorted (m t : ZFSet.{u}) : Prop :=
 /-- Increasing order is expressed by first-order conditions. -/
 theorem def_sorted : Definable2 V Sorted := by
   unfold Sorted Before
-  zfdef [definable_distinct, def_same, def_app, app_mem]
+  zfdef [definable_distinct, def_same]
 
 /-- A tuple with exactly the prescribed entries and in increasing order. -/
 def Lists (V : Set ZFSet.{u}) [TransitiveModel V] (X m t : ZFSet.{u}) (H : Set ZFSet.{u}) :

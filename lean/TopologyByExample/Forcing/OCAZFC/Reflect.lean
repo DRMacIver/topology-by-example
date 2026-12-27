@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Bound
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -58,7 +59,7 @@ theorem SuppIn.mem_fsDomain {D τ γ : ZFSet.{u}} (h : SuppIn M τ γ) (hD : D �
     (isOrdinal_aleph2In.isTransitive _ hγ)).mpr
     ⟨((mem_cntSubsetsIn (fsDomain_mem aleph2In_mem)).mp hv).2.1 ht,
       h k (TransitiveModel.trans hD hk) _ (TransitiveModel.trans hK hv)
-        ((pair_mem_iff_apply hτf hk).mpr rfl) t ht⟩
+        ((pair_mem_iff_eq_apply hτf hk).mpr rfl) t ht⟩
 
 /-- A name with at most `ℵ₁` coordinates is supported below `ω₂`. -/
 theorem exists_suppIn {D τ : ZFSet.{u}} (hDM : D ∈ M)
@@ -86,11 +87,11 @@ theorem exists_suppIn {D τ : ZFSet.{u}} (hDM : D ∈ M)
     exact ⟨γ, hγ, fun t ht ↦ let ⟨δ, hδ, h'⟩ := h t ht
       fun x hx ↦ (isOrdinal_aleph2In.mem hγ).isTransitive _ hδ (h' hx)⟩
   obtain ⟨β, hβ, h⟩ := regular_bound h2 aleph2_regular h12 hDM hDi
-    (P := fun k γ ↦ ∀ t ∈ apply τ k, dom t ⊆ γ) (by zfdef [def_app, app_mem])
+    (P := fun k γ ↦ ∀ t ∈ apply τ k, dom t ⊆ γ) (by zfdef)
       fun k hk ↦ hv _ (apply_mem_codomain hτf hk)
   refine ⟨β, hβ, fun k _ v _ hp t ht x hx ↦ ?_⟩
   have hk := (ZFSet.pair_mem_prod.mp (hτf.1 hp)).1
-  obtain rfl := (pair_mem_iff_apply hτf hk).mp hp
+  obtain rfl := (pair_mem_iff_eq_apply hτf hk).mp hp
   obtain ⟨γ, hγ, h'⟩ := h k hk
   exact (isOrdinal_aleph2In.mem hβ).isTransitive _ hγ (h' t ht hx)
 
@@ -108,8 +109,8 @@ theorem isCountableIn_ocaNamesT {r : ZFSet.{u}} (hr : r ∈ ocaNamesT M) : IsCou
   obtain ⟨hrM, hrf⟩ := (mem_ocaNames hc).mp hr
   have hd : Definable2 M (fun k y ↦ ∃ v ∈ M, y = ZFSet.pair k v) := by zfdef
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hc hrM hd fun k hk ↦
-    ⟨_, (pair_mem_iff_apply hrf hk).mpr rfl, _, oca_snd_mem_of_pair_mem
-      (TransitiveModel.trans hrM ((pair_mem_iff_apply hrf hk).mpr rfl)), rfl⟩
+    ⟨_, (pair_mem_iff_eq_apply hrf hk).mpr rfl, _, oca_snd_mem_of_pair_mem
+      (TransitiveModel.trans hrM ((pair_mem_iff_eq_apply hrf hk).mpr rfl)), rfl⟩
   refine hasInjectionIn_trans hrM hc omega_mem
     (hasInjectionIn_of_hasSurjectionIn hrM hc ⟨F, hF, hFf, fun y hy ↦ ?_⟩)
     isCountableIn_codeIndex
@@ -117,7 +118,7 @@ theorem isCountableIn_ocaNamesT {r : ZFSet.{u}} (hr : r ∈ ocaNamesT M) : IsCou
   obtain ⟨v', -, he⟩ := hFs k hk
   have hm := apply_mem_codomain hFf hk
   rw [he] at hm
-  refine ⟨k, hk, (pair_mem_iff_apply hFf hk).mpr ?_⟩
+  refine ⟨k, hk, (pair_mem_iff_eq_apply hFf hk).mpr ?_⟩
   rw [he, hrf.2 k hk |>.unique hy hm]
 
 /-- The names for tree codes supported in `β`. -/
@@ -154,7 +155,7 @@ theorem namesBelow_small (hCH : CHIn M) {β : ZFSet.{u}} (hβ : β ∈ aleph2In 
   obtain ⟨k, hk, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hp)
   obtain ⟨hvM, -, hvc⟩ := (mem_cntSubsetsIn (fsDomain_mem h2)).mp hv
   refine ZFSet.pair_mem_prod.mpr ⟨hk, (mem_cntSubsetsIn hD).mpr ⟨hvM, fun t ht ↦ ?_, hvc⟩⟩
-  exact hrs.mem_fsDomain hc hrT hβ hk ((pair_mem_iff_apply hrf hk).mp hp ▸ ht)
+  exact hrs.mem_fsDomain hc hrT hβ hk ((pair_mem_iff_eq_apply hrf hk).mp hp ▸ ht)
 
 /-- A name for a tree code over a countably bounded stage is supported below that stage. -/
 theorem exists_suppIn_of_countablyBounded {α r : ZFSet.{u}} (hα : α ∈ aleph2In M)
@@ -174,7 +175,7 @@ theorem exists_suppIn_of_countablyBounded {α r : ZFSet.{u}} (hα : α ∈ aleph
     obtain ⟨hvM, -, hvc⟩ := (mem_cntSubsetsIn (fsDomain_mem h2)).mp hv
     obtain ⟨β, hβ, h⟩ := hb.bound hαM hvM hvc hd₁ fun t ht ↦ by
       obtain ⟨htM, hts, -, hfin⟩ := (Forcing.mem_fsDomain hαM).mp
-        (hrα k hk t ((pair_mem_iff_apply hrf hk).mp hp ▸ ht))
+        (hrα k hk t ((pair_mem_iff_eq_apply hrf hk).mp hp ▸ ht))
       refine hb _ (dom_mem htM) (fun γ hγ ↦ ?_) (isCountableIn_of_isFiniteIn (dom_mem htM) hfin)
       obtain ⟨ζ, hζ⟩ := mem_dom.mp hγ
       exact (ZFSet.pair_mem_prod.mp (hts hζ)).1
@@ -227,7 +228,7 @@ theorem closed_cofinal (hCH : CHIn M) {b τ p₁ τB : ZFSet.{u}} (hb : b ∈ M)
   have hd : Definable2 M (fun r y ↦ ZFSet.pair r y ∈ b) := by zfdef
   obtain ⟨β₁, hβ₁, h₁⟩ := regular_bound h2 aleph2_regular aleph1In_mem_aleph2In hAM hAi hd
     fun r hr ↦ ⟨_, apply_mem_codomain hbf (ZFSet.mem_sep.mp hr).1,
-      (pair_mem_iff_apply hbf (ZFSet.mem_sep.mp hr).1).mpr rfl⟩
+      (pair_mem_iff_eq_apply hbf (ZFSet.mem_sep.mp hr).1).mpr rfl⟩
   -- the entries of the sequence with index below `x`
   have hxs : x ⊆ aleph2In M := h2o.isTransitive _ hx
   have hD₂ := prod_mem h2 hWW
@@ -248,8 +249,8 @@ theorem closed_cofinal (hCH : CHIn M) {b τ p₁ τB : ZFSet.{u}} (hb : b ∈ M)
       have hpτ := (mem_restrict.mp hp).1
       obtain ⟨a, ha, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hτf.1 hpτ)
       exact ZFSet.pair_mem_prod.mpr ⟨(pair_mem_restrict.mp hp).2, hv⟩,
-    fun a ha ↦ ⟨apply τ a, pair_mem_restrict.mpr ⟨(pair_mem_iff_apply hτf (hDs ha)).mpr rfl, ha⟩,
-      fun y hy ↦ (pair_mem_iff_apply hτf (hDs ha)).mp (pair_mem_restrict.mp hy).1⟩⟩
+    fun a ha ↦ ⟨apply τ a, pair_mem_restrict.mpr ⟨(pair_mem_iff_eq_apply hτf (hDs ha)).mpr rfl, ha⟩,
+      fun y hy ↦ (pair_mem_iff_eq_apply hτf (hDs ha)).mp (pair_mem_restrict.mp hy).1⟩⟩
   obtain ⟨β₂, hβ₂, h₂⟩ := exists_suppIn hDM hDi hτD
   -- the condition
   obtain ⟨hpM, hps, -, hpf⟩ := (Forcing.mem_fsDomain h2).mp hp
@@ -321,7 +322,7 @@ theorem stage_supports (hα : α ∈ aleph2In M.carrier) (hb : CountablyBounded 
   have hv := apply_mem_codomain hτf hik
   have hvM := TransitiveModel.trans (cntSubsetsIn_mem (fsDomain_mem h2)) hv
   exact (hiff hαM h2 hαs).mpr ⟨((mem_cntSubsetsIn (fsDomain_mem h2)).mp hv).2.1 ht,
-    hc.2.1 _ hiγ k hk _ hvM ((pair_mem_iff_apply hτf hik).mpr rfl) t ht⟩
+    hc.2.1 _ hiγ k hk _ hvM ((pair_mem_iff_eq_apply hτf hik).mpr rfl) t ht⟩
 
 /-- **Reflection.** In the extension by a countably bounded closed stage, the reals with index
 below the stage are not `σ`-`K₁`-homogeneous. -/
@@ -443,11 +444,11 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
   rw [hBeq] at hT₁
   obtain ⟨i, -, hib, hnc⟩ := hbd r hr (by rw [hTG]; exact hT₁)
   rw [hTG] at hnc
-  have hiα : i ∈ α := hαo.isTransitive _ hy ((pair_mem_iff_apply hbf hr).mp hry ▸ hib)
+  have hiα : i ∈ α := hαo.isTransitive _ hy ((pair_mem_iff_eq_apply hbf hr).mp hry ▸ hib)
   obtain ⟨ξ, hξ, rfl⟩ := hes i hiα
   have hξK := h1K.symm ▸ hξ
   obtain ⟨n, hn, h⟩ := hcov (apply xE ξ)
-    (mem_ran.mpr ⟨ξ, (pair_mem_iff_apply hxf hξK).mpr rfl⟩)
+    (mem_ran.mpr ⟨ξ, (pair_mem_iff_eq_apply hxf hξK).mpr rfl⟩)
   refine hnc ⟨n, hn, fun s hs hsE ↦ h s hs fun p hps ↦ ?_⟩
   have hpE := hsE p hps
   have hpW := (ZFSet.pair_mem_prod.mp (mem_ocaVal.mp hpE).1).2

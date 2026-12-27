@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OpenColouring.FiniteCliques
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.Cardinals.DefinableInjection
@@ -125,7 +126,7 @@ theorem IsCliquePoset.exists_unbounded {X B y idx : ZFSet.{u}} {Q : ForcingPoset
   let Bd (F γ : ZFSet.{u}) : Prop := ∀ F' ∈ Q.P, F ⊆ F' → ∀ δ ∈ F', γ ∉ apply idx (apply y δ)
   have hBd : Definable2 M Bd := by
     unfold Bd
-    zfdef [def_app, app_mem]
+    zfdef
   let S := ZFSet.sep (fun F ↦ ∃ γ ∈ aleph1In M, Bd F γ) Q.P
   have hS : S ∈ M := sep_mem_of_definable (by zfdef [hBd]) hP
   obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset Q hS ZFSet.sep_subset
@@ -143,7 +144,7 @@ theorem IsCliquePoset.exists_unbounded {X B y idx : ZFSet.{u}} {Q : ForcingPoset
     have hγM := trans hO hγ
     refine not_isCountableIn_aleph1In (SouslinPair.countable_of_relation hO (insert_mem hγM hγM)
       (isCountableIn_insert hγM hγM (isCountableIn_of_mem_aleph1In hγ))
-      (R := fun β a ↦ a = apply idx (apply y β)) (by zfdef [def_app, app_mem])
+      (R := fun β a ↦ a = apply idx (apply y β)) (by zfdef)
         (fun β hβ ↦ ⟨_, ?_, rfl⟩) fun β hβ β' hβ' a _ h h' ↦
           hyi.apply_inj hβ hβ' (hii.apply_inj (hyX hβ) (hyX hβ') (h.symm.trans h')))
     rcases (ho.mem (hjO hβ)).mem_trichotomous (ho.mem hγ) with h | h | h
@@ -170,7 +171,7 @@ theorem IsCliquePoset.exists_unbounded {X B y idx : ZFSet.{u}} {Q : ForcingPoset
   replace hno : Bd F γ' := fun F' hF' h ↦ hno F' ((hQ'.mem_iff F').mpr
     ⟨fun _ hx ↦ h (hβF hx), ((hQ.mem_iff F').mp hF').2⟩) h
   obtain ⟨F₀, hF₀, F', hF', h1, h2⟩ := hAm F (ZFSet.mem_sep.mpr ⟨hF, γ', hγ', hno⟩)
-  have hg₀ := hγg _ (mem_ran.mpr ⟨F₀, graph hgf hF₀⟩)
+  have hg₀ := hγg _ (mem_ran.mpr ⟨F₀, pair_apply_mem_of_isFunc hgf hF₀⟩)
   exact hgs F₀ hF₀ F' hF' ((hQ.le_iff _ _).mp h2).2.2 β
     (((hQ.le_iff _ _).mp h1).2.2 (hβF (ZFSet.mem_singleton.mpr rfl)))
     ((ho.mem (hjO hβ)).isTransitive.mem_trans hg₀ hγβ)

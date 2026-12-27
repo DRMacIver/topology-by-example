@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Generic
 public import TopologyByExample.Forcing.FreePoints.IterandCopy
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
@@ -99,7 +100,7 @@ theorem sec_allPoints {T F : ZFSet.{u}} (h : ZFSet.pair T F ∈ allFams V) :
   obtain ⟨T', hT, F', -, he, hf⟩ := mem_allFams.mp h
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   ext t
-  rw [mem_sec sq_mem, allPoints, pair_mem_sep, fst_pair]
+  rw [mem_sec sq_mem, allPoints, pair_mem_pairSep, fst_pair]
   exact ⟨fun h ↦ h.2.2.2.2, fun ht ↦ ⟨trans hT ht, hf.subset t ht, h,
     (mem_powersetIn sq_mem).mpr ⟨trans hT ht, hf.subset t ht⟩, ht⟩⟩
 
@@ -108,7 +109,7 @@ theorem sec_allCovers {T F : ZFSet.{u}} (h : ZFSet.pair T F ∈ allFams V) :
   obtain ⟨T', -, F', hF, he, hf⟩ := mem_allFams.mp h
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   ext A
-  rw [mem_sec omega_mem, allCovers, pair_mem_sep, snd_pair]
+  rw [mem_sec omega_mem, allCovers, pair_mem_pairSep, snd_pair]
   exact ⟨fun h ↦ h.2.2.2.2, fun hA ↦ ⟨trans hF hA, hf.subset_omega A hA, h,
     (mem_powersetIn omega_mem).mpr ⟨trans hF hA, hf.subset_omega A hA⟩, hA⟩⟩
 

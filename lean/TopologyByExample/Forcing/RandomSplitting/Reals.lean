@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LastModel
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomSplitting.CodingBook
 public import TopologyByExample.Forcing.RandomSplitting.Separate
 public import TopologyByExample.Forcing.Sequence.Binary
@@ -233,7 +234,7 @@ theorem existsQSetIn {x i fam s : ZFSet.{u}} (hs : IsCodingList V s)
       twist (aleph1In V) (codingRel V fam s) (codingSup V s) R := by
     rcases hB _ hα _ (res_gen hG (B.index_lt hα)) with ⟨hl, -⟩ | ⟨a', -, h1, F₁, hF₁, h2⟩
     · exact (not_isLim_succ hl).elim
-    obtain rfl := TopologyByExample.Forcing.Book.succ_inj h1
+    obtain rfl := eq_of_insert_self_eq h1
     obtain rfl := (isFunction_of_isFunc S.raw_func).2 _ _ _ hF₁ haF
     refine h2.trans ?_
     rw [S.aleph1]

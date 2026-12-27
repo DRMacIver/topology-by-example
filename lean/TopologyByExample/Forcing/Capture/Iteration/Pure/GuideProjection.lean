@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternElements
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternTruth
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Interpreting a pure projection at the final guide
@@ -40,9 +41,9 @@ def assigned (s : ZFSet.{u}) (x : Q.Generics) : Set ZFSet.{u} :=
 
 theorem assigned_filter (hs : C.Pattern j s) (x : Q.Generics) :
     IsFilter I.augmented (B.assigned hg hQ s x) :=
-  joint_filter (I.from_quotient I.prev (sub_succ _) hg
+  joint_filter (I.from_quotient I.prev (subset_insert_self _) hg
     ((B.lastMap hg hQ).dense.inverse_generic x.property)).toIsFilter
-    ((hs.tail I.prev.mem I.mem (sub_succ _)).follows_filter I.mem)
+    ((hs.tail I.prev.mem I.mem (subset_insert_self _)).follows_filter I.mem)
 
 /-- The assertion represented by an arbitrary decision slice is the original
 assertion at the full assignment. -/
@@ -53,7 +54,7 @@ private theorem slice_iff {A y : ZFSet.{u}} (hc : C.Sound f (insert j j))
     (x : Q.Generics) :
     Happens ((B.lastMap hg hQ).dense.pull T (I.slice y T E)) x.val t ↔
       Happens E (B.assigned hg hQ s x) t := by
-  have hG := I.from_quotient I.prev (sub_succ _) hg
+  have hG := I.from_quotient I.prev (subset_insert_self _) hg
     ((B.lastMap hg hQ).dense.inverse_generic x.property)
   rw [(B.lastMap hg hQ).dense.happens_pull x.property ht]
   refine Iff.trans ?_ (I.seen_joint hG hs hc (trans hT ht) he)
@@ -69,7 +70,7 @@ theorem witness_iff (hc : C.Sound f (insert j j)) (hs : C.Pattern j s)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (he : Code I.augmented T E) :
     I.Witness j G s E t ↔ ∃ p ∈ apply (W.eval hg) k,
       ∀ x : Q.Generics, p ∈ x.val → Happens E (B.assigned hg hQ s x) t := by
-  have hs' := hs.tail I.prev.mem I.mem (sub_succ _)
+  have hs' := hs.tail I.prev.mem I.mem (subset_insert_self _)
   obtain ⟨A, D⟩ := I.decision he.mem (trans hT ht)
   obtain ⟨y, hy, hys, hd⟩ := hs'.spans D hc
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
@@ -92,11 +93,11 @@ theorem point_pure (ha : Answers I.prev I) (hc : C.Sound f (insert j j))
     (hx : IsGeneric I.prev.augmented (joint G H)) (hk : k ∈ C.indices)
     (hsk : ZFSet.pair j k ∈ System.total hh)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (he : Code I.augmented T E) :
-    hx.point (ha.pureHom (sub_succ _) (he.value (trans hT ht))) ↔
+    hx.point (ha.pureHom (subset_insert_self _) (he.value (trans hT ht))) ↔
       ∃ p ∈ apply (W.eval hg) k, ∀ x : Q.Generics, p ∈ x.val →
         Happens E (B.assigned hg hQ (System.total hh) x) t := by
-  rw [ha.pureHom_value (sub_succ _) hT ht he, Code.point_value,
-    I.prev.happens_rho I (sub_succ _) hg hh ht]
+  rw [ha.pureHom_value (subset_insert_self _) hT ht he, Code.point_value,
+    I.prev.happens_rho I (subset_insert_self _) hg hh ht]
   exact B.witness_iff hg hQ hc (pattern_of_generic hh) hk hsk hT ht he
 
 end TopologyByExample.Forcing.CaptureIteration.Plan.GuideLink

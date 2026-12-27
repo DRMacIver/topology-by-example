@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -177,10 +179,10 @@ theorem pair_mem_cohenLe {p q : ZFSet.{u}} :
 
 theorem mem_cohen {p : ZFSet.{u}} : p ∈ cohen N ↔ {z | z ∈ p}.Finite ∧
     p ⊆ ZFSet.prod (aleph1In N) two ∧ ∀ ξ, ZFSet.pair ξ ∅ ∈ p → ZFSet.pair ξ {∅} ∉ p := by
-  refine ZFSet.mem_sep.trans ⟨fun ⟨h1, h2⟩ ↦ ⟨finite_of_mem_fin prod_two_mem h1,
-    fin_subset prod_two_mem h1, fun ξ h ↦ h2 ξ ?_ h⟩, fun ⟨h1, h2, h3⟩ ↦
-      ⟨fin_of_subset prod_two_mem h1 h2, fun ξ _ ↦ h3 ξ⟩⟩
-  exact (ZFSet.pair_mem_prod.mp (fin_subset prod_two_mem h1 h)).1
+  refine ZFSet.mem_sep.trans ⟨fun ⟨h1, h2⟩ ↦ ⟨finite_of_mem_finSubsetsIn prod_two_mem h1,
+    subset_of_mem_finSubsetsIn prod_two_mem h1, fun ξ h ↦ h2 ξ ?_ h⟩, fun ⟨h1, h2, h3⟩ ↦
+      ⟨mem_finSubsetsIn_of_finite prod_two_mem h1 h2, fun ξ _ ↦ h3 ξ⟩⟩
+  exact (ZFSet.pair_mem_prod.mp (subset_of_mem_finSubsetsIn prod_two_mem h1 h)).1
 
 /-- The ordinals at which the condition `p` is defined and `r` is not. -/
 noncomputable def cohenSupp (N : Set ZFSet.{u}) [TransitiveModel N] (r : ZFSet.{u}) : ZFSet.{u} :=
@@ -276,7 +278,8 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     rw [ZFSet.mem_sep, and_iff_right hη]
   have hfin {p γ i : ZFSet.{u}} (hp : p ∈ H) (hγ : γ ∈ aleph1In N') :
       ZFSet.sep (fun η ↦ ZFSet.pair η i ∈ p) γ ∈ finSubsetsIn N' (aleph1In N') :=
-    fin_of_subset hO (((mem_cohen.mp (hX.subset p hp)).1.preimage (f := fun ξ ↦ ZFSet.pair ξ i)
+    mem_finSubsetsIn_of_finite hO (((mem_cohen.mp (hX.subset p hp)).1.preimage (f :=
+      fun ξ ↦ ZFSet.pair ξ i)
       fun a _ b _ h ↦ (ZFSet.pair_inj.mp h).1).subset fun η hη ↦ (ZFSet.mem_sep.mp hη).2)
         fun η hη ↦ mem_aleph1_trans (ZFSet.mem_sep.mp hη).1 hγ
   let Ψ (K L γ : ZFSet.{u}) := ∃ p ∈ G, Φ p γ ∧ (∀ η ∈ γ, ZFSet.pair η ∅ ∈ p ↔ η ∈ K) ∧
@@ -292,8 +295,9 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   obtain ⟨L, hL, hs⟩ := hsK.press_finite (R := fun L γ ↦ Ψ K L γ)
     (sep_mem_of_definable (by unfold Ψ; tvdef [hΦ]) hS) (by unfold Ψ; tvdef [hΦ])
     fun γ hγ ↦ (ZFSet.mem_sep.mp hγ).2
-  obtain ⟨α, hα, hb⟩ := exists_finite_bound ((finite_of_mem_fin hO hK).union
-    (finite_of_mem_fin hO hL)) fun x hx ↦ hx.elim (fin_subset hO hK ·) (fin_subset hO hL ·)
+  obtain ⟨α, hα, hb⟩ := exists_aleph1In_above_finite ((finite_of_mem_finSubsetsIn hO hK).union
+    (finite_of_mem_finSubsetsIn hO hL)) fun x hx ↦
+    hx.elim (subset_of_mem_finSubsetsIn hO hK ·) (subset_of_mem_finSubsetsIn hO hL ·)
   have hs := hs.above hα
   obtain ⟨γ₀, hγ₀, -⟩ := hs.2 _ (isClubIn_above hα).1 (isClubIn_above hα).2
   obtain ⟨hγ₀, hα₀⟩ := ZFSet.mem_sep.mp hγ₀

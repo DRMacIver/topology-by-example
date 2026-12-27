@@ -94,7 +94,7 @@ theorem stabilizesAlong (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V
   have hf := h.step
   have hh := h.mem
   have hi' := h.indices
-  have hd : Definable3 V (Change F H) := by unfold Change; zfdef [hf, def_app, app_mem]
+  have hd : Definable3 V (Change F H) := by unfold Change; zfdef [hf]
   have hr : Definable2 V fun α t ↦ ∃ s ∈ I, Change F H s α (b t) := by zfdef [hd, db, mb]
   suffices he : ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ¬ ∃ s ∈ I, Change F H s α (b t) by
     obtain ⟨α, hα, ha⟩ := he
@@ -103,7 +103,7 @@ theorem stabilizesAlong (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V
   have hnv := trans (omega_mem (M := V)) hn
   have hfv := hg.mem
   have he : Definable3 V fun s α t ↦ Change F H s α (b (apply f t)) := by
-    zfdef [hd, db, mb, def_app, app_mem]
+    zfdef [hd, db, mb]
   suffices ht : EventuallyThin V X n fun α t ↦ ∃ s ∈ I, Change F H s α (b (apply f t)) by
     obtain ⟨α, hα, h⟩ := ht
     exact ⟨_, hα, h _ hα (fun _ h ↦ h)⟩
@@ -134,7 +134,7 @@ theorem slices (hx : X ∈ V) (hm : m ∈ V)
   have hi := h.indices
   refine Chain.induction (P := Slices V X m I) hα fun β hβ ih s hs ↦ ?_
   have hys := trans hi hs
-  have hd : Definable2 V fun γ t ↦ F (apply H γ) s t := by zfdef [hf, def_app, app_mem]
+  have hd : Definable2 V fun γ t ↦ F (apply H γ) s t := by zfdef [hf]
   exact (Test.ex hx hm (trans aleph1In_mem hβ) (isCountableIn_of_mem_aleph1In hβ)
     hd fun _ hγ ↦ hb _ (h.stage (smaller hβ hγ)) (ih _ hγ) s hs).of_iff
       fun _ ht ↦ (h.iff _ hβ _ hs _ ht).symm

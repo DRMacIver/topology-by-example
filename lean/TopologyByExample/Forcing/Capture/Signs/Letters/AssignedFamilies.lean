@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.OpenVariables
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.AssignedVariable
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidePoint
 public import TopologyByExample.Forcing.Capture.Signs.Letters.NamedPatterns
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Joint readings on the last forcing
@@ -46,15 +47,16 @@ theorem read_named (h : Base M.carrier X S) (hs₀ : Sections M.carrier X)
     ∃ F, Code Q S F ∧ ∀ x : Q.Generics,
       eval S F x.val ∈ tests ((M.extend _ hg).extend _ x.property).carrier X S ∧
         ∀ t ∈ S, Happens F x.val t ↔ Happens E (B.assigned hg hQ s x) t := by
-  obtain ⟨F, hf, hr⟩ := I.follows_named hc (hs.tail I.prev.mem I.mem (sub_succ _)) h.basis he
+  obtain ⟨F, hf, hr⟩ :=
+    I.follows_named hc (hs.tail I.prev.mem I.mem (subset_insert_self _)) h.basis he
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
   let D := (B.lastMap hg hQ).dense
   have hh := D.pull_code (T := S) (hv h.mem_S) (hv hf.mem)
   refine ⟨_, hh, fun x ↦ ?_⟩
-  have hx := I.from_quotient I.prev (sub_succ _) hg (D.inverse_generic x.property)
+  have hx := I.from_quotient I.prev (subset_insert_self _) hg (D.inverse_generic x.property)
   refine ⟨?_, fun _ ht ↦ (D.happens_pull x.property ht).trans (hr _ hx _ ht)⟩
   have hl : (M.extend _ hx).carrier ⊆ ((M.extend _ hg).extend _ x.property).carrier :=
-    (D.assemble_extension (sub_succ _) x.property).subset
+    (D.assemble_extension (subset_insert_self _) x.property).subset
   have hp := (h.lift (W := (M.extend _ hx).carrier)
     (subset_genericExtension _ hx.one_mem)).tests_mono hl
       (((configuration_iff h hs₀).mp hf).2 _ hx)
@@ -63,7 +65,7 @@ theorem read_named (h : Base M.carrier X S) (hs₀ : Sections M.carrier X)
 /-- Each individual name admits a reading. -/
 theorem read_variable (ht : T ∈ M.carrier) (he : Graph I.augmented T E) :
     ∃ a : Q.ElementName T, B.Reads hg hQ s E a := by
-  obtain ⟨y, hy, hys, hd⟩ := I.total_slice (hs.tail I.prev.mem I.mem (sub_succ _)) hc he
+  obtain ⟨y, hy, hys, hd⟩ := I.total_slice (hs.tail I.prev.mem I.mem (subset_insert_self _)) hc he
   obtain ⟨a, -, hr⟩ := B.read_slice hg hQ hs ht he hy hys hd
   exact ⟨a, hr⟩
 

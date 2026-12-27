@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Presence
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Admissible
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Layer
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # The simultaneous rule for all intervals
@@ -32,12 +33,6 @@ open TransitiveModel ForcingPoset CaptureEvents
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {o i j k f δ Y E A B H p t : ZFSet.{u}} {K : C.Iter f δ}
   (L : LabelPlan K o Y E)
-
-private theorem inter_def {V : Set ZFSet.{u}} [TransitiveModel V] :
-    Definable3 V fun Y A B ↦ Y = A ∩ B := by
-  refine CaptureVertices.definable_op₂ _ (fun _ ha _ hb ↦ inter_mem ha hb) ?_
-  have h : Definable3 V fun z A B ↦ z ∈ A ∧ z ∈ B := by zfdef
-  exact h.of_iff fun _ _ ↦ ZFSet.mem_inter.symm
 
 /-- Direct transfer through a given one-step table, allowing a change of input code. -/
 def Single (i j A p t : ZFSet.{u}) : Prop :=
@@ -65,8 +60,7 @@ def Rule (B z : ZFSet.{u}) : Prop :=
 theorem def_single : Def5 M.carrier L.Single := by
   have he := L.tables
   unfold Single
-  bookdef [next_def (V := M.carrier), next_mem (V := M.carrier), apply_def (V := M.carrier),
-    apply_internal (V := M.carrier), L.def_agree, def_at]
+  bookdef [next_def (V := M.carrier), next_mem (V := M.carrier), L.def_agree, def_at]
 
 theorem def_rule : Definable2 M.carrier L.Rule := by
   have hy := L.alphabets
@@ -74,8 +68,7 @@ theorem def_rule : Definable2 M.carrier L.Rule := by
     fun _ ha _ hb ↦ inter_mem ha hb
   unfold Rule fact Compose
   bookdef [L.def_single, L.def_isLayer, L.def_valid, C.canMatch_def K.book, def_at,
-    apply_def (V := M.carrier), apply_internal (V := M.carrier),
-    def_presence (V := M.carrier), presence_mem (V := M.carrier), inter_def, hi]
+    def_presence (V := M.carrier), presence_mem (V := M.carrier), definable_inter, hi]
 
 theorem rule_cases (h : L.Rule B (fact i j A p t)) :
     (t ∈ apply Y j ∧ C.CanMatch f i j A p t) ∨ L.Single i j A p t ∨ L.Compose B i j A p t := by

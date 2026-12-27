@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.SmallSplitting.TreeDense
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -132,7 +133,7 @@ theorem exists_isData
   obtain ⟨hα, hσ, -⟩ := mem_pairs.mp h
   have hO := aleph1In_mem (M := M)
   have hP := prod_mem hO (omega_mem (M := M))
-  have hσf := finite_of_mem_fin hP hσ
+  have hσf := finite_of_mem_finSubsetsIn hP hσ
   choose κ hκ using exists_isDat e n α σ
   -- the places with data
   have hF : {β | β ∈ α ∧ κ β ≠ 0}.Finite := by
@@ -163,7 +164,7 @@ theorem exists_isData
       ⟨isOrdinal_aleph1In.isTransitive _ hα hβ, en_mem_omega _⟩]
   have hw : ∀ z, z ∈ ZFSet.sep Q (ZFSet.prod (aleph1In M) ZFSet.omega) ↔ Q z := fun z ↦
     ZFSet.mem_sep.trans ⟨fun h ↦ h.2, fun h ↦ ⟨hsub z h, h⟩⟩
-  refine ⟨_, IndependentSplitting.fin_of_subset hP (hQ.subset fun z hz ↦ (hw z).mp hz)
+  refine ⟨_, mem_finSubsetsIn_of_finite hP (hQ.subset fun z hz ↦ (hw z).mp hz)
     ZFSet.sep_subset, fun β _ k ↦ (hw _).trans ⟨?_, ?_⟩⟩
   · rintro (h | ⟨β', hβ', hk, h⟩)
     · obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h
@@ -309,7 +310,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
   have hηo := hOo.mem hη
   obtain ⟨q, hq, h⟩ := exists_same_of_parts (e := e) (α := α) (η := η) (σ := σ) (τ := τ) p
     (fun β hβ γ hγ ↦ hinj η hη β (hηo.isTransitive _ hαη hβ) γ (hηo.isTransitive _ hαη hγ))
-    ((hcoh η hη α hαη).subset fun β hβ ↦ ⟨hβ.1, hβ.2.symm⟩) (finite_of_mem_fin hP hσF)
+    ((hcoh η hη α hαη).subset fun β hβ ↦ ⟨hβ.1, hβ.2.symm⟩) (finite_of_mem_finSubsetsIn hP hσF)
     fun β hβ ↦ by
       have hβ1 := hOo.isTransitive _ hα hβ
       obtain ⟨k, hk⟩ := exists_isDat e (len p) η τ β

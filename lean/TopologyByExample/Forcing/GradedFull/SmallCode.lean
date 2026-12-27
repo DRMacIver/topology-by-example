@@ -161,9 +161,9 @@ theorem exists_code (hx : x ∈ Small V) (hne : ∃ y, y ∈ x) :
   · rw [ZFSet.mem_union]
     constructor
     · rintro (h | h)
-      · exact (pair_mem_sep.mp h).2.2
+      · exact (pair_mem_pairSep.mp h).2.2
       · exact (pair_ne_ordinal (ho.mem (ZFSet.sep_subset h)) rfl).elim
-    · exact fun h ↦ .inl (pair_mem_sep.mpr ⟨hξ, hη, h⟩)
+    · exact fun h ↦ .inl (pair_mem_pairSep.mpr ⟨hξ, hη, h⟩)
 
 /-- Every small condition has a code. -/
 theorem exists_code_cond (hx : x ∈ conds' V) : ∃ E ∈ V, E ⊆ base V ∧ Codes V E x := by
@@ -223,7 +223,7 @@ theorem coded_le_iff (hE : E ∈ codeConds V) (hE' : E' ∈ codeConds V) (h : Co
   obtain ⟨-, -, y', hy, hy'⟩ := mem_codeConds.mp hE'
   obtain rfl := h.unique hx'
   obtain rfl := h'.unique hy'
-  refine Iff.trans pair_mem_sep (Iff.trans ?_ small_le_iff.symm)
+  refine Iff.trans pair_mem_pairSep (Iff.trans ?_ small_le_iff.symm)
   constructor
   · rintro ⟨-, -, a, -, b, -, ha, hb, hab⟩
     obtain rfl := h.unique ha

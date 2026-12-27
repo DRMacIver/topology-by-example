@@ -48,7 +48,7 @@ theorem at_pull {Q : ForcingPoset V} (ht : t ∈ T) (hp : p ∈ Q.P) :
 /-- The pullback is internal. -/
 theorem pull_mem (Q : ForcingPoset V) (ht : T ∈ V) (hf : f ∈ V) :
     ∀ E ∈ V, pull Q T f E ∈ V :=
-  fun _ he ↦ pairSep_mem (by zfdef [def_app, app_mem, def_at]) Q.P_mem ht
+  fun _ he ↦ pairSep_mem (by zfdef [def_at]) Q.P_mem ht
 
 /-- This operation is definable. -/
 theorem def_pull (Q : ForcingPoset V) (ht : T ∈ V) (hf : f ∈ V) :
@@ -56,14 +56,14 @@ theorem def_pull (Q : ForcingPoset V) (ht : T ∈ V) (hf : f ∈ V) :
   have hp := Q.P_mem
   refine definable_op₁ _ (pull_mem Q ht hf) ?_
   have h : Definable2 V fun z E ↦ ∃ p ∈ Q.P, ∃ t ∈ T, z = ZFSet.pair p t ∧
-      At E p (apply f t) := by zfdef [def_at, def_app, app_mem]
+      At E p (apply f t) := by zfdef [def_at]
   exact h.of_iff fun _ _ ↦ ZFSet.mem_pairSep.symm
 
 /-- The pullback of an open code is open. -/
 theorem pull_code {Q : ForcingPoset V} (ht : T ∈ V) (hf : f ∈ V) (he : Code Q I E) :
     Code Q T (pull Q T f E) := by
   have hev := he.mem
-  exact .of_pred ht (by zfdef [def_app, app_mem, def_at]) fun _ _ _ _ h _ _ ha ↦ he.down h ha
+  exact .of_pred ht (by zfdef [def_at]) fun _ _ _ _ h _ _ ha ↦ he.down h ha
 
 /-- Interpretation commutes with pullback. -/
 theorem happens_pull (hg : IsGeneric P G) (ht : t ∈ T) :

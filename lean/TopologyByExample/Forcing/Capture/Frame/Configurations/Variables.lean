@@ -62,7 +62,7 @@ theorem projection (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (i : m) :
     ∃ v : Variable V X m, ∀ t ∈ tuples V X m, v.get t = entry m t i := by
   have hv := trans (omega_mem (M := V)) hm
   have hi := trans hv i.property
-  exact of_def hx hv (by unfold entry; zfdef [def_app, app_mem])
+  exact of_def hx hv (by unfold entry; zfdef)
     (fun _ ht ↦ apply_mem_codomain ((mem_tuples hx hm).mp ht) i.property)
     fun _ hj _ hk ↦ coordinate hx hv i.property hj hk
 
@@ -80,7 +80,7 @@ theorem eq (v w : Variable V X m) (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm 
   have hw := w.mem
   have hd : Definable2 V fun j t ↦ apply (v.get t) j = apply (w.get t) j := by
     unfold get
-    zfdef [def_app, app_mem]
+    zfdef
   have hf (v : Variable V X m) {t} (ht : t ∈ tuples V X m) :=
     (mem_omegaFunsIn.mp (hr (v.vertex ht))).2
   have he (j) (hj : j ∈ ZFSet.omega.{u}) :
@@ -88,7 +88,7 @@ theorem eq (v w : Variable V X m) (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm 
     have hjv := trans (omega_mem (M := V)) hj
     have hd : Definable2 V fun k t ↦ apply (v.get t) j = k ∧ apply (w.get t) j = k := by
       unfold get
-      zfdef [def_app, app_mem]
+      zfdef
     refine (Test.ex hx hm omega_mem isCountableIn_omega hd fun k hk ↦
       (v.coord j hj k hk).and (w.coord j hj k hk) hx hm).of_iff fun _ ht ↦ ?_
     exact ⟨fun ⟨_, _, h₁, h₂⟩ ↦ h₁.trans h₂.symm, fun h ↦
@@ -106,7 +106,7 @@ theorem tuple (hx : X ∈ V) (hm : m ∈ V) {n : ℕ} (g : Fin n → Variable V 
   have hn := zfNat_mem_omega.{u} n
   have hv := trans (omega_mem (M := V)) hn
   let R t u := ∀ j ∈ zfNat.{u} n, apply u j = apply (apply G j) t
-  have hr : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
+  have hr : Definable2 V R := by unfold R; zfdef
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable (tuples_mem _ hx _ hm)
     (tuples_mem _ hx _ hv) hr fun t ht ↦ by
       refine ⟨_, (mem_tuples hx hn).mpr (tuple_func fun i ↦ (g i).vertex ht), fun j hj ↦ ?_⟩

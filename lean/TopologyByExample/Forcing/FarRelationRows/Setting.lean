@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
@@ -266,42 +267,6 @@ end Setting
 
 /-! ### Definability -/
 
-/-- The value of a fixed function is definable. -/
-theorem definable_apply {f : ZFSet.{u}} (hf : f ∈ V) :
-    Definable2 V fun y x ↦ y = apply f x := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ z ∈ ρ 0, ∃ b ∈ ran (ρ 2),
-      ZFSet.pair (ρ 1) b ∈ ρ 2 ∧ z ∈ b) ∧ ∀ b ∈ ran (ρ 2), ZFSet.pair (ρ 1) b ∈ ρ 2 →
-        ∀ z ∈ b, z ∈ ρ 0) :=
-    (PureDelta0.ball 0 (.bex_ran 3 ((PureDelta0.pair_mem 3 0 4).and (.mem 1 0)))).and
-      (PureDelta0.bex_ran 2 ((PureDelta0.pair_mem 2 0 3).and
-        (.bex 0 (PureDelta0.mem 0 2).not))).not |>.of_iff fun ρ ↦ by
-          simp only [envCons_zero, envCons_succ]
-          refine and_congr Iff.rfl ?_
-          push Not
-          rfl
-  refine (h.toDefinable2 (M := V) [f] (by simpa using hf)).of_iff fun ρ _ ↦ ?_
-  change _ ↔ ρ 0 = apply f (ρ 1)
-  have hm {z} : z ∈ apply f (ρ 1) ↔ ∃ b ∈ ran f, ZFSet.pair (ρ 1) b ∈ f ∧ z ∈ b := by
-    unfold apply
-    simp only [ZFSet.mem_sUnion, ZFSet.mem_sep, and_assoc]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ZFSet.ext fun z ↦ ⟨fun hz ↦ hm.mpr (h1 z hz), fun hz ↦
-      let ⟨b, hb, h, h'⟩ := hm.mp hz
-      h2 b hb h z h'⟩
-  · intro he
-    exact ⟨fun z hz ↦ hm.mp (he ▸ hz), fun b hb h z hz ↦ he ▸ hm.mpr ⟨b, hb, h, hz⟩⟩
-
-/-- Intersections are definable. -/
-theorem definable_inter : Definable3 V fun y a b : ZFSet.{u} ↦ y = a ∩ b := by
-  have h : Definable3 V fun y a b : ZFSet.{u} ↦
-      (∀ z ∈ y, z ∈ a ∧ z ∈ b) ∧ ∀ z ∈ a, z ∈ b → z ∈ y := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun z ↦ ?_, fun he ↦ ?_⟩
-  · rw [ZFSet.mem_inter]
-    exact ⟨h1 z, fun h ↦ h2 z h.1 h.2⟩
-  · exact ⟨fun z hz ↦ ZFSet.mem_inter.mp (he ▸ hz), fun z h h' ↦
-      he ▸ ZFSet.mem_inter.mpr ⟨h, h'⟩⟩
-
 /-- Complements are definable. -/
 theorem definable_co : Definable2 V fun y a : ZFSet.{u} ↦ y = co a := by
   have h : Definable2 V fun y a : ZFSet.{u} ↦
@@ -312,13 +277,6 @@ theorem definable_co : Definable2 V fun y a : ZFSet.{u} ↦ y = co a := by
   · exact ⟨fun z hz ↦ mem_co.mp (he ▸ hz), fun z h h' ↦ he ▸ mem_co.mpr ⟨h, h'⟩⟩
 
 variable {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}}
-
-theorem defTerm_apply {f : ZFSet.{u}} (hf : f ∈ V) (ht : DefTerm V t) :
-    DefTerm V fun ρ ↦ apply f (t ρ) :=
-  .app1 (definable_apply hf) (fun _ h ↦ apply_mem hf h) ht
-
-theorem defTerm_inter (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V fun ρ ↦ t ρ ∩ s ρ :=
-  .app2 definable_inter (fun _ h _ h' ↦ inter_mem h h') ht hs
 
 theorem defTerm_co (ht : DefTerm V t) : DefTerm V fun ρ ↦ co (t ρ) :=
   .app1 definable_co (fun _ h ↦ sdiff_mem omega_mem h) ht
@@ -338,6 +296,6 @@ theorem Setting.definable_good (S : Setting V R k B) (hδ : δ ∈ V) :
   refine DefinablePred.bex' (.const reals_mem) (.and ?_ (.ball' (.const hδ) ?_))
   · exact .mem' (.pair (defTerm_co (.var 1)) (.var 0)) (.const S.rel_mem)
   · exact definable1_infiniteSubOmega.app
-      (defTerm_inter (.var 1) (defTerm_apply S.seq_mem (.var 0)))
+      (.inter (.var 1) (.apply (.const S.seq_mem) (.var 0)))
 
 end TopologyByExample.Forcing.FarRelationRows

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.Cichon.FourModels
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Model.Naturals
@@ -103,7 +105,7 @@ theorem Along.eq_str (h : Along N g e y) (hgf : ZFSet.IsFunc κ (zfNat 2) g)
     (hef : ZFSet.IsFunc ZFSet.omega κ e) (ht : t ∈ rndBinSeqs) (hf : Follows g e t) {n : ℕ}
     (hn : dom t = zfNat n) : t = initSeg y n := by
   refine eq_str_dom h.1 ht (fun p hp ↦ ?_) hn
-  obtain ⟨m, -, hm⟩ := exists_dom ht
+  obtain ⟨m, -, hm⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hm.1 hp)
   have hi := isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi
   obtain ⟨ξ, hξ, -⟩ := hef.2 i hi
@@ -147,15 +149,6 @@ theorem exists_shrink (hp : ZFSet.pair e T ∈ (randomPoset M κ hκ hω).P) (hS
   exact ⟨_, ZFSet.sep_subset, hR, (randomPoset_le_iff hκ hω).mpr ⟨hR, hp, fun _ h ↦ h,
     fun t ht ↦ (rndPullbackTree_self hei hT).symm ▸ hST (ZFSet.sep_subset ht)⟩⟩
 
-private theorem isCountableIn_ran {A : ZFSet.{u}} (he : e ∈ M)
-    (hef : ZFSet.IsFunc ZFSet.omega A e) : IsCountableIn M (ran e) :=
-  isCountableIn_of_hasSurjectionIn (ran_mem he) omega_mem ⟨e, he,
-    ⟨fun p hp ↦ by
-      obtain ⟨i, hi, x, -, rfl⟩ := ZFSet.mem_prod.mp (hef.1 hp)
-      exact ZFSet.pair_mem_prod.mpr ⟨hi, mem_ran.mpr ⟨i, hp⟩⟩, hef.2⟩, fun x hx ↦ by
-    obtain ⟨i, hi⟩ := mem_ran.mp hx
-    exact ⟨i, (ZFSet.pair_mem_prod.mp (hef.1 hi)).1, hi⟩⟩ isCountableIn_omega
-
 /-- The support of a condition can be enlarged to contain a given countable set. -/
 theorem exists_extend (hp : ZFSet.pair e T ∈ (randomPoset M κ hκ hω).P) (he' : e' ∈ M)
     (hef : ZFSet.IsFunc ZFSet.omega κ e') :
@@ -169,8 +162,8 @@ theorem exists_extend (hp : ZFSet.pair e T ∈ (randomPoset M κ hκ hω).P) (he
   obtain ⟨d, hd, hdi, hdr⟩ := rnd_exists_enum_of_isCountableIn (U := ran e ∪ ran e') hκ
     (union_mem (ran_mem he) (ran_mem he')) (fun x hx ↦ ZFSet.mem_union.mpr (.inl (hew hx)))
     (fun x hx ↦ (ZFSet.mem_union.mp hx).elim (fun h ↦ hr hei.1 h) fun h ↦ hr hef h)
-    (isCountableIn_union (ran_mem he) (ran_mem he') (isCountableIn_ran he hei.1)
-      (isCountableIn_ran he' hef))
+    (isCountableIn_union (ran_mem he) (ran_mem he') (isCountableIn_ran_of_isFunc_omega he hei.1)
+      (isCountableIn_ran_of_isFunc_omega he' hef))
   have hdM := ((mem_funsIn omega_mem hκ).mp hd).1
   have h1 : ran e ⊆ ran d := fun x hx ↦ hdr ▸ ZFSet.mem_union.mpr (.inl hx)
   have hq : ZFSet.pair d (rndPullbackTree e d T) ∈ (randomPoset M κ hκ hω).P :=
@@ -213,10 +206,10 @@ private theorem exists_miss {A : ZFSet.{u}} (hT : T ∈ M) (hTt : rndIsTree T) (
         obtain ⟨b, hb⟩ := mem_dom.mp (hns hi)
         exact mem_dom.mpr ⟨b, hst hb⟩
       refine ⟨r, hr, hd, fun p hp ↦ ?_⟩
-      obtain ⟨m, hm, hf⟩ := exists_dom (hAd.1 hr)
+      obtain ⟨m, hm, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hAd.1 hr)
       obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
       obtain ⟨c, hc⟩ := mem_dom.mp (hns (hd ▸ hm.symm ▸ hi))
-      obtain ⟨_, -, hg⟩ := exists_dom (hTd.1 ht')
+      obtain ⟨_, -, hg⟩ := exists_isFunc_of_mem_rndBinSeqs (hTd.1 ht')
       rwa [(isFunction_of_isFunc hg).2 _ _ _ (h hp) (hst hc)]⟩⟩
   have hle : rndMeas R ≤ rndDensity A n := by
     refine (rndMeas_le_density R n).trans ?_
@@ -308,7 +301,7 @@ theorem exists_genericFun : ∃ g ∈ (M.extend (randomPoset M.carrier κ hκ h�
     obtain ⟨hpP, e, -, T, -, rfl, i, -, hi, h⟩ := ZFSet.mem_sep.mp hpD
     have hT := ((cond_iff hκ hω).mp hpP).2.2.2.2.1.1.1
     have h2 {t c : ZFSet.{u}} (ht : t ∈ T) (hc : ZFSet.pair i c ∈ t) : c ∈ zfNat 2 := by
-      obtain ⟨n, -, hf⟩ := exists_dom (hT ht)
+      obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hT ht)
       exact (ZFSet.pair_mem_prod.mp (hf.1 hc)).2
     rcases h with h | h
     · refine ⟨zfNat 1, zfNat_mem_iff.mpr one_lt_two, _, hGm.mpr hp, e, T, rfl, i,
@@ -359,9 +352,9 @@ theorem exists_genericFun : ∃ g ∈ (M.extend (randomPoset M.carrier κ hκ h�
       (Finset.mem_range.mpr hj)))
   obtain ⟨c, hc⟩ := mem_dom.mp hlL
   have ht'B := ((cond_iff hκ hω).mp (hG.subset hr)).2.2.2.2.1.1.1 ht'
-  obtain ⟨m', -, hf'⟩ := exists_dom ht'B
+  obtain ⟨m', -, hf'⟩ := exists_isFunc_of_mem_rndBinSeqs ht'B
   have hc2 := (ZFSet.pair_mem_prod.mp (hf'.1 hc)).2
-  obtain ⟨_, -, hf⟩ := exists_dom (hTp.1.1 ht)
+  obtain ⟨_, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hTp.1.1 ht)
   have hbc := (isFunction_of_isFunc hf).2 _ _ _ hjb
     (hag _ hlL _ hjn _ (mem_ran.mpr ⟨_, hξ j⟩) (hl j) (hξ j) c hc2 hc)
   subst hbc
@@ -541,7 +534,7 @@ private theorem mem_iff_pullback
     have hld : l ∈ dom (initSeg y L) := (dom_initSeg hy.1 L).symm ▸ hl
     obtain ⟨c, hc⟩ := mem_dom.mp hld
     have hc2 := (ZFSet.pair_mem_prod.mp ((mem_cantorRealsIn.mp hy.1).2.1 (initSeg_subset hc))).2
-    obtain ⟨_, -, hf⟩ := exists_dom (hT.1.1 hsT)
+    obtain ⟨_, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.1.1 hsT)
     rw [(isFunction_of_isFunc hf).2 _ _ _ hjb
       (hag l hld j hj ξ (mem_ran.mpr ⟨_, hjξ⟩) hlξ hjξ c hc2 hc)]
     exact (hy.follows L).apply hlξ hc

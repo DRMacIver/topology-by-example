@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Comparison
 public import TopologyByExample.Forcing.Capture.Interface.EarlierTask
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A nonzero occurrence of a calendar request
@@ -68,7 +69,7 @@ theorem GroundCalendar.exhaust_through (h : GroundCalendar M.carrier T true d)
   have hω' := ccc_aleph1In_eq (M.extend _ hg) _ ((I.inclusion J J.sub).hasCCC hc) hJ
   refine ⟨j, hj, hj₀ (ZFSet.mem_insert _ _), c, hJ, ?_, I.project_subset J J.sub,
     hω.trans hω'.symm⟩
-  rw [project_project _ (sub_succ j)]
+  rw [project_project _ (subset_insert_self j)]
   exact he
 
 end TopologyByExample.Forcing.CaptureWide

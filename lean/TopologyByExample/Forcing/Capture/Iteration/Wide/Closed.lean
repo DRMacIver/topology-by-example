@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Preserving countability and the countable chain condition
@@ -63,7 +64,7 @@ theorem sequence_closed {P : ForcingPoset V} (hc : Closed P P.P) :
     obtain ⟨i, rfl⟩ := hm hx
     obtain ⟨j, rfl⟩ := hm hy
     exact (le_total j i).imp hle hle)
-  exact ⟨a, ha, fun n ↦ hh _ (mem_ran.mpr ⟨_, CaptureVertices.graph hfun (zfNat_mem_omega n)⟩)⟩
+  exact ⟨a, ha, fun n ↦ hh _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hfun (zfNat_mem_omega n)⟩)⟩
 
 /-- The preparation is closed under internal countable chains. -/
 theorem chain_prep (hD : D ∈ V) : Closed (prep hD true) (prep hD true).P := by

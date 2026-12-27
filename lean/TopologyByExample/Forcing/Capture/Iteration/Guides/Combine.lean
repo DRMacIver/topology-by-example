@@ -108,7 +108,7 @@ theorem combine (hC : C ∈ V) (hc : IsCountableIn V C)
     have hb := trans hΩ hβ
     have hω := omega_mem (M := V)
     unfold bad row down
-    zfdef [def_app (V := V), app_mem (V := V)]
+    zfdef
   let b := ZFSet.sep (fun z ↦ ¬ ∃ x ∈ C, bad S B Ω π β e x z) S
   have h := K.frame.alg
   have hb : b ∈ B := h.neg (K.stored.union hC ⟨e, he, hff, hfi⟩ hd (by

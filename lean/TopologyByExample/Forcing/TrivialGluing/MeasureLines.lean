@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 import TopologyByExample.Forcing.Cardinals.CountablePowers
@@ -239,7 +240,7 @@ private theorem forced_ext (hst : stepSet C Ω ∈ V) (hTV : T ∈ V)
     have hP := Q.P_mem
     have hl := Q.le_mem
     have hrV := trans hP hr
-    have hwV : nd.{u} w ∈ V := nat_mem _
+    have hwV : nd.{u} w ∈ V := zfNat_mem _
     have hkV : ZFSet.pair b (zfNat k) ∈ V := by
       obtain ⟨x, hx⟩ := exists_good C b k
       have h2 : ZFSet.pair (ZFSet.pair b (zfNat k)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
@@ -320,7 +321,7 @@ private theorem hits_mem (hO : lineRel C ℓ ∈ V) (hT : T ∈ V) : hits Q C T 
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1 : longRel ∈ V := longRel_mem
   have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
-  have h3 : nd.{u} s ∈ V := nat_mem _
+  have h3 : nd.{u} s ∈ V := zfNat_mem _
   exact pairSep_mem (by zfdef) hω hP
 
 /-- It is dense below `y` to decide long nodes of the tree under nodes on the line. -/
@@ -355,7 +356,7 @@ private theorem Hits.exists_node (h : Hits Q (hits Q C T ℓ w₀ s) y) (hO : li
     ∃ z v, s <+: z ∧ On C ℓ s.length z ∧ l ≤ z.length ∧ w₀ <+: v ∧ Under w₀.length v z ∧
       v ∈ genTree G T := by
   have hH := hits_mem (Q := Q) (w₀ := w₀) (s := s) hO hT
-  have hx : nd.{u} (List.replicate l 0) ∈ V := nat_mem _
+  have hx : nd.{u} (List.replicate l 0) ∈ V := zfNat_mem _
   obtain ⟨t, ht, h1, -⟩ := hG.meets_definable_denseBelow hy
     (Q := fun t ↦ ZFSet.pair (nd (List.replicate l 0)) t ∈ hits Q C T ℓ w₀ s) (by zfdef)
     fun r hr hry ↦ h _ (nd_mem_omega _) r hr hry

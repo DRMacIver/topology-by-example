@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FanGuessing.Iteration

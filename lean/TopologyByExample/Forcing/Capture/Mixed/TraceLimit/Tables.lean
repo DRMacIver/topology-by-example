@@ -80,7 +80,7 @@ theorem listed_views {hσ : σ ∈ Λ.δ} (hg : IsGeneric (Λ.hor hσ) G)
   have hd : Definable2 M.carrier R := by
     have he := Λ.horizontal
     unfold R Read triple ModelName
-    zfdef [hf, hn, apply_def (V := M.carrier), apply_internal]
+    zfdef [hf, hn]
   refine evaluated hg hi hi' hs
     (F := fun j hj ↦ genericSubmodelName (Λ.hor (hi' hj)) (F j))
     (listed hi hd (fun j hj ↦ genericSubmodelName_mem _ (hm j hj)) ?_)
@@ -104,7 +104,7 @@ theorem listed_families {hσ : σ ∈ Λ.δ} (hg : IsGeneric (Λ.hor hσ) G)
   have hd : Definable2 M.carrier R := by
     have he := Λ.horizontal
     unfold R Read triple GroupName ModelName
-    zfdef [hf, hn, apply_def (V := M.carrier), apply_internal]
+    zfdef [hf, hn]
   have ht : Listed M.carrier I fun j hj ↦ familyName (Λ.hor (hi' hj)) (F j) := by
     refine listed hi hd (fun j hj ↦ familyName_mem _ (hm j hj) (hc j hj)) ?_
     intro j hj y hy

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.PPoint.Recursion
 
@@ -123,7 +125,7 @@ private theorem good_chain (he : e ∈ M)
       apply_restrict (isFunction_of_isFunc hT) ((dom_eq_of_isFunc hT).symm ▸ htα hb) hb
     apply hrec _ ha
     apply good_exists he hf ha (restrict_mem ht (TransitiveModel.trans aleph1In_mem ha))
-      (restrict_function hT htα)
+      (isFunc_restrict_of_subset hT htα)
     · intro β hb
       rw [heq _ hb]
       exact (ih β hb (htα hb)).1

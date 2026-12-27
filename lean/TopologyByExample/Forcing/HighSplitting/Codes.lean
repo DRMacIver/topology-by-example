@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HighSplitting.Family
 public import TopologyByExample.Forcing.HighSplitting.Support
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Coding a condition by a countable set
@@ -50,9 +52,6 @@ def Records (A W x p q d : ZFSet.{u}) : Prop :=
   ∀ t ∈ omega, ∀ i ∈ W, ∀ j ∈ W, ∃ b ∈ zfNat 2,
     pair (loc t i j) b ∈ d ∧ (b = zfNat 1 ↔ fact A x p q t i j)
 
-private theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ M :=
-  TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega n)
-
 private theorem bit_def (p i j : ℕ) :
     DefinablePred M (fun ρ ↦ pair (pair (ρ i) (ρ j)) (zfNat 1) ∈ ρ p) := by
   have ht := TransitiveModel.trans (M := M)
@@ -60,7 +59,7 @@ private theorem bit_def (p i j : ℕ) :
   have h : DefinablePred M (fun ρ ↦ ∃ z ∈ M,
       z = pair (ρ i) (ρ j) ∧ pair z (zfNat 1) ∈ ρ p) :=
     DefinablePred.ex ((Delta0Pred.isPair ht he (i+1) (j+1) 0).toDefinable.and
-      ((Delta0Pred.pair_mem ht he 1 0 (p+2)).spec (nat_mem 1)).toDefinable)
+      ((Delta0Pred.pair_mem ht he 1 0 (p+2)).spec (TransitiveModel.zfNat_mem 1)).toDefinable)
   exact h.of_iff fun _ hρ ↦ ⟨fun ⟨_, _, he, hb⟩ ↦ he ▸ hb,
     fun h ↦ ⟨_, TransitiveModel.pair_mem (hρ i) (hρ j), rfl, h⟩⟩
 
@@ -68,7 +67,7 @@ theorem fact_def {A : ZFSet.{u}} (ha : A ∈ M) (x p q t i j : ℕ) :
     DefinablePred M (fun ρ ↦ fact A (ρ x) (ρ p) (ρ q) (ρ t) (ρ i) (ρ j)) := by
   have ht := TransitiveModel.trans (M := M)
   have he := TransitiveModel.nonempty (M := M)
-  have tag := fun n ↦ DefinablePred.eq_const (M := M) (nat_mem n) t
+  have tag := fun n ↦ DefinablePred.eq_const (M := M) (TransitiveModel.zfNat_mem n) t
   exact ((tag 0).and (bit_def p i j)).or
     (((tag 1).and (bit_def q i j)).or
       (((tag 2).and (Delta0Pred.pair_mem ht he i j x).toDefinable).or
@@ -133,8 +132,9 @@ theorem records_def {A : ZFSet.{u}} (ha : A ∈ M) (w x p q d : ℕ) :
   have ht := TransitiveModel.trans (M := M)
   exact (support_def x w).and ((dom_support_def p w).and ((dom_support_def q w).and
     (DefinablePred.ball_const ht TransitiveModel.omega_mem (DefinablePred.ball ht (w+1)
-      (DefinablePred.ball ht (w+2) (DefinablePred.bex_const ht (nat_mem 2)
-        ((recorded_def (d+4) 3 2 1 0).and ((DefinablePred.eq_const (nat_mem 1) 0).iff
+      (DefinablePred.ball ht (w+2) (DefinablePred.bex_const ht (TransitiveModel.zfNat_mem 2)
+        ((recorded_def (d+4) 3 2 1 0).and
+        ((DefinablePred.eq_const (TransitiveModel.zfNat_mem 1) 0).iff
           (fact_def ha (x+4) (p+4) (q+4) 3 2 1)))))))))
 
 end
@@ -295,10 +295,6 @@ private theorem agreed {s t Z : ZFSet.{u}}
   · rintro rfl
     exact hfs.2 _ _ _ hb ((h _ hi hi' _ hj hj').mpr hc)
 
-private theorem tuple_mem (h : ZFSet.IsFunc n A x) {i} (hi : i ∈ n) :
-    pair i (apply x i) ∈ x :=
-  pair_apply_mem (isFunction_of_isFunc h) ((dom_eq_of_isFunc h).symm ▸ hi)
-
 private theorem vertex_mem (h : Records A U x p q d) {a} (ha : a ∈ vertices x p) :
     a ∈ U := by
   rcases ZFSet.mem_union.mp ha with h1 | h1
@@ -314,7 +310,8 @@ private theorem pattern_iff (hx : ZFSet.IsFunc n A x) {i j} (hi : i ∈ n) (hj :
     exact (apply_eq_of_mem (isFunction_of_isFunc hx) hi').trans
       (apply_eq_of_mem (isFunction_of_isFunc hx) hj').symm
   · intro he
-    exact ⟨_, apply_mem_codomain hx hi, tuple_mem hx hi, he.symm ▸ tuple_mem hx hj⟩
+    exact ⟨_, apply_mem_codomain hx hi, pair_apply_mem_of_isFunc hx hi,
+      he.symm ▸ pair_apply_mem_of_isFunc hx hj⟩
 
 private theorem slot_iff (hx : ZFSet.IsFunc n A x) (hp : IsFunction p)
     {i j b} (hi : i ∈ n) (hb : pair (pair (apply x i) j) b ∈ p) :
@@ -325,7 +322,7 @@ private theorem slot_iff (hx : ZFSet.IsFunc n A x) (hp : IsFunction p)
   · rintro ⟨a, _, ha, h⟩
     exact hp.2 _ _ _ hb ((apply_eq_of_mem (isFunction_of_isFunc hx) ha).symm ▸ h)
   · rintro rfl
-    exact ⟨_, apply_mem_codomain hx hi, tuple_mem hx hi, hb⟩
+    exact ⟨_, apply_mem_codomain hx hi, pair_apply_mem_of_isFunc hx hi, hb⟩
 
 theorem aligned_of_compat {K B : ZFSet.{u}} (ha : A ∈ M) (hk : K ∈ M) (hb : B ∈ M)
     (hx : ZFSet.IsFunc n A x) (hy : ZFSet.IsFunc n A y)
@@ -339,8 +336,8 @@ theorem aligned_of_compat {K B : ZFSet.{u}} (ha : A ∈ M) (hk : K ∈ M) (hb : 
   obtain ⟨_, hps', hpf', _⟩ := (mem_addOmega1Poset_P ha).mp hp'
   obtain ⟨_, hqs, hqf, _⟩ := (mem_cohenPoset_P hk).mp hq
   obtain ⟨_, hqs', hqf', _⟩ := (mem_cohenPoset_P hk).mp hq'
-  have hxu (i) (hi : i ∈ n) := ZFSet.pair_mem_prod.mp (hd.1 (tuple_mem hx hi))
-  have hyw (i) (hi : i ∈ n) := ZFSet.pair_mem_prod.mp (he.1 (tuple_mem hy hi))
+  have hxu (i) (hi : i ∈ n) := ZFSet.pair_mem_prod.mp (hd.1 (pair_apply_mem_of_isFunc hx hi))
+  have hyw (i) (hi : i ∈ n) := ZFSet.pair_mem_prod.mp (he.1 (pair_apply_mem_of_isFunc hy hi))
   have hg (i) (hi : i ∈ n) (a) (hu : a ∈ U) (hw : a ∈ W) :
       pair i a ∈ x ↔ pair i a ∈ y := by
     simpa [fact, zfNat_injective.eq_iff] using hs 2 i (hxu _ hi).1 (hyw _ hi).1 _ hu hw
@@ -349,10 +346,10 @@ theorem aligned_of_compat {K B : ZFSet.{u}} (ha : A ∈ M) (hk : K ∈ M) (hb : 
   · simpa [fact, zfNat_injective.eq_iff] using hs 0
   · intro i hi hne hmem
     exact hne (apply_eq_of_mem (isFunction_of_isFunc hy)
-      ((hg i hi _ (hxu _ hi).2 (vertex_mem he hmem)).mp (tuple_mem hx hi))).symm
+      ((hg i hi _ (hxu _ hi).2 (vertex_mem he hmem)).mp (pair_apply_mem_of_isFunc hx hi))).symm
   · intro i hi hne hmem
     exact hne (apply_eq_of_mem (isFunction_of_isFunc hx)
-      ((hg i hi _ (vertex_mem hd hmem) (hyw _ hi).2).mpr (tuple_mem hy hi)))
+      ((hg i hi _ (vertex_mem hd hmem) (hyw _ hi).2).mpr (pair_apply_mem_of_isFunc hy hi)))
   · intro i hi j hj
     have ht := hs 3 i (hxu _ hi).1 (hyw _ hi).1 j (hxu _ hj).1 (hyw _ hj).1
     rwa [pattern_iff hx hi hj, pattern_iff hy hi hj] at ht

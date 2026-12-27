@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces CaptureLists
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
 open PartitionForcing
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 open CaptureWords
 
@@ -59,7 +58,7 @@ theorem reflect (hi : i ⊆ j) (hG : IsGeneric I.poset G)
   have hf' := hf.mem
   have hdef : Definable1 M.carrier Good := by
     unfold Good
-    zfdef [definable_le J.poset, def_refutes I.poset, def_at, def_app, app_mem]
+    zfdef [definable_le J.poset, def_refutes I.poset, def_at]
   have hgood : ∀ q ∈ (J.quotient I hG).P, Good q := by
     intro q hq' hl a ha had hat hr
     have hu := ((J.mem_quotient I hG).mp hq').2

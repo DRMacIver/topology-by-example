@@ -57,7 +57,7 @@ theorem def_increment : Definable3 V fun Y α n ↦ Y = increment L T R H α n :
   have ht := h.params
   have hh := h.mem
   have hd : Definable3 V fun Y α n ↦ Y = L.layer T (apply H α) n := by
-    zfdef [L.def_layer ht, def_app, app_mem]
+    zfdef [L.def_layer ht]
   exact L.def_diff ht h.def_step (fun _ hα ↦ R.mem _ (apply_mem hh hα)) hd
     (fun _ hα ↦ L.layer_mem ht _ (apply_mem hh hα))
 
@@ -133,7 +133,7 @@ theorem thin_active (hl' : l ∈ ZFSet.omega) (hf : Map M.carrier X m l f) :
   have hfv := hf.mem
   have hd : Definable3 M.carrier fun n α t ↦
       Moves L (tuples M.carrier X m) R H n α (apply f t) := by
-    zfdef [h.def_moves, def_app, app_mem]
+    zfdef [h.def_moves]
   exact CaptureRank.union hl.vertices (trans omega_mem hl') omega_mem isCountableIn_omega
     hd fun _ hn ↦ h.thin_moves hl hn hl' hf
 

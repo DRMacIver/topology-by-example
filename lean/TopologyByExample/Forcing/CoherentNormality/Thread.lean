@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentNormality.Trace
 import TopologyByExample.Forcing.TreePoset.Nodes
@@ -97,9 +98,9 @@ theorem exists_thread (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS h
     have hd := ho.mem (hT.isOrdinal_dom hu)
     have hd' := ho.mem (hT.isOrdinal_dom hu')
     rcases hd.mem_trichotomous hd' with hlt | heq | hlt
-    · exact .inl (TreePoset.subset_of_dom hf h h' (hd'.isTransitive _ hlt))
-    · exact .inl (TreePoset.subset_of_dom hf h h' fun _ hx ↦ heq ▸ hx)
-    · exact .inr (TreePoset.subset_of_dom hf h' h (hd.isTransitive _ hlt))
+    · exact .inl (subset_of_dom_subset hf h h' (hd'.isTransitive _ hlt))
+    · exact .inl (subset_of_dom_subset hf h h' fun _ hx ↦ heq ▸ hx)
+    · exact .inr (subset_of_dom_subset hf h' h (hd.isTransitive _ hlt))
   have hbr' : IsBranch N.carrier S {u | u ∈ c} := by
     refine ⟨fun s hs ↦ (ZFSet.mem_sep.mp hs).1, fun s hs s' hs' ↦ ?_, fun s hs t ht hts ↦ ?_,
       fun α hα ↦ ?_⟩

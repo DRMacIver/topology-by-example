@@ -105,11 +105,11 @@ theorem charts_cover (h : Base V X S)
   have hs := h.mem_S
   have hd : Definable2 V fun m t ↦ ∃ b ∈ charts V X S m, ∃ u ∈ tuples V X m,
       apply b u = t := by
-    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem, def_app, app_mem]
+    zfdef [def_charts hx hs, charts_mem hx hs, def_tuples, tuples_mem]
   obtain ⟨g, hg, he⟩ := indexed h hv omega_mem isCountableIn_omega hd fun m hm ↦ by
     have hu := tuples_mem _ hx _ (trans (omega_mem (M := V)) hm)
     exact indexed h hv (charts_mem hx hs _ (trans omega_mem hm)) (h.charts_count hm)
-      (by zfdef [def_app, app_mem]) (ha m hm)
+      (by zfdef) (ha m hm)
   exact ⟨_, hg, fun t ht _ hz ↦ (he t ht _ hz).trans (and_iff_right (h.cover ht))⟩
 
 end PartialGraph

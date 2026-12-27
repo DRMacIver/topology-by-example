@@ -64,7 +64,7 @@ theorem borel_value (hb : Base M.carrier X S) (hs : Sections M.carrier X)
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   obtain ⟨α, ha, hh⟩ := H.borel_level hx hm he
   obtain ⟨f, hf, hff, hv⟩ := hh _ ha (fun _ h ↦ h)
-  have hd : Definable2 M.carrier fun k t ↦ t ∈ apply f k := by zfdef [def_app, app_mem]
+  have hd : Definable2 M.carrier fun k t ↦ t ∈ apply f k := by zfdef
   obtain ⟨Y, hy, hh⟩ := CaptureRank.Table.code hb hs hm hd
     fun _ hk ↦ Test.of_borel hx (trans omega_mem hm) (apply_mem_codomain hff hk)
   have hd := (A.limits _ ha _ (Capture.Trace.binary_row (hb.algebra hs) hy)).test
@@ -72,7 +72,7 @@ theorem borel_value (hb : Base M.carrier X S) (hs : Sections M.carrier X)
   rw [ZFSet.mem_sep, and_iff_right (hb.tuples_sub hm ht')]
   have htv := trans ht ht'
   let W := ZFSet.sep (fun k ↦ t ∈ apply f k) ZFSet.omega
-  have hw : W ∈ M.carrier := sep_mem_of_definable (by zfdef [def_app, app_mem]) omega_mem
+  have hw : W ∈ M.carrier := sep_mem_of_definable (by zfdef) omega_mem
   have hw' : W ∈ powersetIn M.carrier ZFSet.omega :=
     (mem_powersetIn omega_mem).mpr ⟨hw, ZFSet.sep_subset⟩
   have hr := H.value_iff A htv he.toCode ha hw' (by

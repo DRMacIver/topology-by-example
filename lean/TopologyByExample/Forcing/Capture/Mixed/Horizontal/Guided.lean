@@ -199,8 +199,7 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
         y = r₁ ∪ r₂) := by
       have hguide : Definable2 W (fun g p ↦ g = CaptureIteration.guide p d.C.indices) :=
         guideOn_def hI'
-      zfdef [pack_def (V := W), pack_internal (V := W), hguide,
-        hdef_res_ev, hdef_res_od, hdef_rel, union_def (V := W), union_internal (V := W)]
+      zfdef [pack_def (V := W), pack_internal (V := W), hguide, hdef_res_ev, hdef_res_od, hdef_rel]
     refine hdef_R.of_iff fun ρ _ ↦ ?_
     constructor
     · rintro ⟨p, hp, q, hq, hx, _, -, rfl, _, -, rfl, _, -, rfl, _, -, rfl, hy⟩

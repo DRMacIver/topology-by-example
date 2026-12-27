@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedFamilies
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Borel families of variables across one guided step
@@ -46,7 +47,7 @@ namespace CaptureIteration.Plan.GuideLink
 variable {wide : Bool} {C : Plan M.carrier wide} {j f X Y S T T' : ZFSet.{u}}
   {I : C.Iter f (insert j j)} {W Z : I.prev.poset.Name}
   {B : GuideLink I W Y} {ha : Answers I.prev I}
-  {K : GermMap (ha.pureHom (sub_succ _)) T T'}
+  {K : GermMap (ha.pureHom (subset_insert_self _)) T T'}
 
 /-- Local Borel labelling for every possible guide suffices at a successor. -/
 theorem Selects.borelVariables (p : B.Selects Z K) (h : Base M.carrier X S)

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.PnRows.FamilyPoset
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -212,7 +213,7 @@ theorem hasCountableTraces_familyPoset {hR : R ∈ V} {hI : I ∈ V} {hg : g ∈
   intro A hA hAP hAc
   have huc : IsCountableIn V (ZFSet.sUnion A) :=
     isCountableIn_sUnion_of_isCountableIn hA hAc fun p hp ↦
-      CccPrecaliber.isCountableIn_of_finite (trans hA hp) (mem_familyPoset.mp (hAP hp)).1.2
+      isCountableIn_of_finite (trans hA hp) (mem_familyPoset.mp (hAP hp)).1.2
   have hus : ZFSet.sUnion A ⊆ aleph1In V := by
     intro k hk
     obtain ⟨p, hp, hkp⟩ := ZFSet.mem_sUnion.mp hk

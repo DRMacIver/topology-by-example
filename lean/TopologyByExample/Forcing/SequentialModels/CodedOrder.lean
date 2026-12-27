@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 public import TopologyByExample.Forcing.SequentialModels.Transport
 import TopologyByExample.Forcing.TreePoset.Nodes
@@ -28,7 +29,6 @@ universe u
 namespace TopologyByExample.Forcing.NamedOrder
 
 open TransitiveModel ProperIteration PartitionForcing
-open TreePoset (zfNat_mem)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
@@ -45,9 +45,6 @@ theorem code_mem (Q : ForcingPoset V) : code Q ∈ V :=
 
 theorem pairs_mem {κ : ZFSet.{u}} (h : κ ∈ V) : pairs κ ∈ V :=
   insert_mem (empty_mem V) (prod_mem h h)
-
-theorem pair_ne_empty {a b : ZFSet.{u}} : ZFSet.pair a b ≠ ∅ := fun h ↦
-  ZFSet.notMem_empty {a} (h ▸ ZFSet.mem_pair.mpr (.inl rfl))
 
 theorem tag_mem_code {Q : ForcingPoset V} {A : ZFSet.{u}} :
     (ZFSet.pair (zfNat 0) A ∈ code Q ↔ A = Q.P) ∧ (ZFSet.pair (zfNat 1) A ∈ code Q ↔ A = Q.le) ∧
@@ -247,7 +244,7 @@ theorem isOrderOn : IsOrderOn (pairs κ) (codedOrder Q s κ) := by
     refine apply_eq_of_mem (isFunction_of_isFunc L.isFunc_standsMap)
       (mem_standsMap.mpr ⟨h0, Q.one_mem_P, .inr ⟨?_, rfl⟩⟩)
     rintro ⟨ξ, -, he, -⟩
-    exact pair_ne_empty he.symm
+    exact pair_ne_empty _ _ he.symm
   refine ⟨fun z hz ↦ ?_, hr h0, fun x _ y _ h ↦ ?_, fun x _ y _ z _ h h' ↦ ?_⟩
   · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp ha).1, (ZFSet.mem_sep.mp hb).1⟩
@@ -288,7 +285,7 @@ theorem pair_mem_coded {ξ η : ZFSet.{u}} (hne : ξ ≠ η) : ZFSet.pair ξ η 
   rw [mem_coded]
   constructor
   · rintro (h | ⟨ζ, -, h⟩ | ⟨ζ, hζ, ζ', hζ', h, h'⟩)
-    · exact (pair_ne_empty h).elim
+    · exact (pair_ne_empty _ _ h).elim
     · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact (hne rfl).elim
     · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
@@ -300,7 +297,7 @@ theorem diag_mem_coded {ξ : ZFSet.{u}} : ZFSet.pair ξ ξ ∈ coded s κ ↔ ξ
   rw [mem_coded]
   constructor
   · rintro (h | ⟨ζ, hζ, h⟩ | ⟨ζ, hζ, ζ', -, h, -⟩)
-    · exact (pair_ne_empty h).elim
+    · exact (pair_ne_empty _ _ h).elim
     · exact (ZFSet.pair_inj.mp h).1 ▸ hζ
     · exact (ZFSet.pair_inj.mp h).1 ▸ hζ
   · exact fun h ↦ .inr (.inl ⟨ξ, h, rfl⟩)

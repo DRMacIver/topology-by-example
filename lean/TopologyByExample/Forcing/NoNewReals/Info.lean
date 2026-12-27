@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.NoNewReals.NameChain
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.TreePoset.Poset
@@ -115,7 +116,7 @@ theorem Setting.tree_mem {T : ZFSet.{u}} (hT : T ∈ trees (M.extend P hG).carri
   obtain ⟨α, hα, hf⟩ := hTt.1 x hx
   have hxV := TransitiveModel.trans hTV hx
   have hA : ZFSet.prod (aleph1In M.carrier) (zfNat 2) ∈ M.carrier :=
-    prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+    prod_mem aleph1In_mem (zfNat_mem 2)
   have hs : x ⊆ ZFSet.prod (aleph1In M.carrier) (zfNat 2) := fun z hz ↦ by
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     refine ZFSet.pair_mem_prod.mpr ⟨?_, hb⟩
@@ -124,8 +125,8 @@ theorem Setting.tree_mem {T : ZFSet.{u}} (hT : T ∈ trees (M.extend P hG).carri
   refine (mem_powersetIn hA).mpr ⟨hS.countable G hG _ hA x hxV hs ?_, hs⟩
   have hαc := isCountableIn_of_mem_aleph1In hα
   refine isCountableIn_of_subset hxV (prod_mem (TransitiveModel.trans aleph1In_mem hα)
-    (TreePoset.zfNat_mem 2)) (fun z hz ↦ hf.1 hz) (isCountableIn_prod
-      (TransitiveModel.trans aleph1In_mem hα) (TreePoset.zfNat_mem 2) hαc
+    (zfNat_mem 2)) (fun z hz ↦ hf.1 hz) (isCountableIn_prod
+      (TransitiveModel.trans aleph1In_mem hα) (zfNat_mem 2) hαc
         (isCountableIn_of_mem_aleph1In (omega_subset_aleph1In (zfNat_mem_omega 2))))
 
 /-- Nodes in the extension of the submodel consist of a tree in the extension and a sequence in

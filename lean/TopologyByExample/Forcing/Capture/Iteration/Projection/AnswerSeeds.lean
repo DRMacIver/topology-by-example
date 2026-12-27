@@ -63,7 +63,7 @@ theorem answer_step (K : C.Iter f δ) (c : Cuts M.carrier i δ x)
   have hx := c.mem
   have hm n (hn : n ∈ M.carrier) := answerSeed_mem K hs hu hb he _ (apply_mem hx hn)
   have hd : Definable2 M.carrier fun A n ↦ A = answerSeed K S U b E (apply x n) := by
-    zfdef [def_answerSeed K hs hu hb he, def_app, app_mem]
+    zfdef [def_answerSeed K hs hu hb he]
   exact ⟨seededStep K c hu _ hm hd, fun _ _ ↦ rfl⟩
 
 /-- An ordinary reading retains totality at every ordinary generic point. -/

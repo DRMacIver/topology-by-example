@@ -35,7 +35,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {J : Set ZFSet.{u}}
 
 open CaptureEvents
-open CaptureVertices (def_app app_mem)
 
 /-- A reservation works in every generic below a pattern condition. -/
 def Covers (B L Z δ s q : ZFSet.{u}) : Prop :=
@@ -71,7 +70,7 @@ theorem Offers.cone (h : Offers P A K N δ U) (hk : Pool P A K N δ) (hq : q ∈
   have hv := trans h.mem hf
   have ht : Definable1 M.carrier T := by
     unfold T Gives
-    zfdef [def_holds, definable_le P, def_at, def_app, app_mem]
+    zfdef [def_holds, definable_le P, def_at]
   obtain ⟨r, hr, hh⟩ := CapturePatterns.eventually_below hj ht fun r hr p hp Z hz hZ ↦ by
     obtain ⟨v, hv, he⟩ := h' _ hp _ hz hZ
     obtain ⟨w, hw, hwr, hwv⟩ := hj.directed hr hv

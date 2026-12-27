@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Coding
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The forcing with big families
@@ -237,7 +238,7 @@ noncomputable def fmP : ZFSet.{u} :=
 
 /-- The members of the poset are the codes of conditions in the model. -/
 theorem mem_fmP : x ∈ fmP N ↔ ∃ p o, RealP N p ∧ Cond p o ∧ x = cd p := by
-  rw [fmP, ZFSet.mem_sep, mem_powersetIn finSeqs_omega_mem, orderOn_iff]
+  rw [fmP, ZFSet.mem_sep, mem_powersetIn natSeqs_mem, orderOn_iff]
   constructor
   · rintro ⟨⟨hx, -⟩, ⟨⟨o, ho⟩, h⟩, -⟩
     exact ⟨_, o, .dp hx, ho, h⟩
@@ -269,7 +270,7 @@ theorem fmP_mem : fmP N ∈ N := by
   have h : DefinablePred N (fun ρ ↦ OrderOn (env (ρ 0) (ρ 0))) := by
     have := definable_order (N := N)
     zfdef [this]
-  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem finSeqs_omega_mem)
+  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem natSeqs_mem)
 
 variable (N) in
 /-- The order of the conditions belonging to a transitive model. -/

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -121,7 +123,7 @@ theorem exists_club (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
     by_cases h : ∃ γ ∈ aleph1In N, ∃ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}),
         ZFSet.pair (ZFSet.pair γ n) ξ ∈ d
     · obtain ⟨γ, hγ, n, hn, h⟩ := h
-      obtain ⟨β, hβ, hb⟩ := exists_finite_bound ((Set.finite_singleton α).insert γ)
+      obtain ⟨β, hβ, hb⟩ := exists_aleph1In_above_finite ((Set.finite_singleton α).insert γ)
         fun x hx ↦ by rcases hx with rfl | rfl <;> assumption
       refine ⟨β, hβ, fun γ' _ n' _ h' ↦ ?_, fun n hn η _ h3 ↦ ?_⟩
       · exact (ZFSet.pair_inj.mp (hd.inj _ _ _ h' h)).1 ▸ hb γ (.inl rfl)
@@ -174,7 +176,7 @@ theorem exists_cohen_extend {p i : ZFSet.{u}} (hp : p ∈ cohen N) (hi : i ∈ t
     {A : Set ZFSet.{u}} (hA : A.Finite) (hA1 : ∀ ξ ∈ A, ξ ∈ aleph1In N)
     (hAp : ∀ ξ ∈ A, ∀ j, ZFSet.pair ξ j ∉ p) :
     ∃ q ∈ cohen N, p ⊆ q ∧ ∀ ξ ∈ A, ZFSet.pair ξ i ∈ q := by
-  obtain ⟨a, ha, ham⟩ := exists_fin (prod_two_mem (N := N)) (hA.image (ZFSet.pair · i))
+  obtain ⟨a, ha, ham⟩ := exists_mem_finSubsetsIn (prod_two_mem (N := N)) (hA.image (ZFSet.pair · i))
     fun z hz ↦ by
       obtain ⟨ξ, hξ, rfl⟩ := hz
       exact ZFSet.pair_mem_prod.mpr ⟨hA1 ξ hξ, hi⟩
@@ -182,8 +184,8 @@ theorem exists_cohen_extend {p i : ZFSet.{u}} (hp : p ∈ cohen N) (hi : i ∈ t
     refine (ham _).trans ⟨fun ⟨η, hη, h⟩ ↦ ?_, fun ⟨h1, h2⟩ ↦ ⟨ξ, h1, h2 ▸ rfl⟩⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     exact ⟨hη, rfl⟩
-  have hac : a ∈ cohen N := mem_cohen.mpr ⟨finite_of_mem_fin prod_two_mem ha,
-    fin_subset prod_two_mem ha, fun ξ h1 h2 ↦
+  have hac : a ∈ cohen N := mem_cohen.mpr ⟨finite_of_mem_finSubsetsIn prod_two_mem ha,
+    subset_of_mem_finSubsetsIn prod_two_mem ha, fun ξ h1 h2 ↦
       zero_ne_one ((ham'.mp h1).2.trans (ham'.mp h2).2.symm)⟩
   exact ⟨p ∪ a, union_mem_cohen hp hac fun ξ i _ j _ h1 h2 ↦ (hAp ξ (ham'.mp h2).1 i h1).elim,
     fun z hz ↦ ZFSet.mem_union.mpr (.inl hz), fun ξ hξ ↦
@@ -234,13 +236,13 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
           exact h
         · exact hi.idx_injective hγ1 ha.1 hb.1 (zfNat_injective (hd.place_inj hγ1 hγ1
             (hwm (zfNat_mem_omega _)) (hwm (zfNat_mem_omega _)) hab).2)
-      obtain ⟨F, hF, hFm⟩ := exists_fin hO hfin fun η hη ↦ mem_aleph1_trans hη.1 hγ1
+      obtain ⟨F, hF, hFm⟩ := exists_mem_finSubsetsIn hO hfin fun η hη ↦ mem_aleph1_trans hη.1 hγ1
       refine ⟨F, hF, fun η hη ↦ ((hFm η).mp hη).1, p, hp, h2, h3,
         fun η hη n hn h4 ξ _ h5 i _ h6 ↦ (hFm η).mpr ⟨hη, i, ?_⟩⟩
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
       rw [(hi.pair_mem_iff hγ1 hη).mp h4]
       rwa [(hd.pair_iff hγ1 (hwm hn)).mp h5] at h6
-  have hFN := fin_mem hO hF
+  have hFN := mem_of_mem_finSubsetsIn hO hF
   refine ⟨F, h1.symm ▸ fin_up hX.subset_model hO hF, (works_iff (h1.symm ▸ hi)).mp
     (hX.works_of_dense hi (Φ := fun q β ↦ ∃ δ ∈ aleph1In N, β ∈ δ ∧ γ₀ ∈ δ ∧ ZFSet.pair q δ ∈ Y ∧
       ∀ η ∈ δ, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ η) n ∈ e →
@@ -249,7 +251,8 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
             (δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))
       (by tvdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_)⟩
   · have hrq := (pair_mem_cohenLe.mp hqr).2.2
-    obtain ⟨α, hα, hαb⟩ := exists_finite_bound ((finite_dom_cohen hq).insert β) fun x hx ↦ by
+    obtain ⟨α, hα, hαb⟩ :=
+      exists_aleph1In_above_finite ((finite_dom_cohen hq).insert β) fun x hx ↦ by
       rcases hx with rfl | ⟨i, hx⟩
       exacts [hβ, (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hq).2.1 hx)).1]
     obtain ⟨γ, hγ, hαγ⟩ := hs5.2 _ (isClubIn_above hα).1 (isClubIn_above hα).2
@@ -302,7 +305,7 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
       · exact .inl ⟨h, hv0 h ▸ h9⟩
       · exact .inr ⟨h, hv1 h ▸ h9⟩
   · obtain ⟨δ, hδ, hβδ, hγ₀δ, hqY, hΦ⟩ := hΦ
-    refine ⟨{δ}, fin_singleton hO hδ, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸
+    refine ⟨{δ}, singleton_mem_finSubsetsIn hO hδ, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸
       (hT.mem_iff δ hδ).mpr ⟨q, hq, hqY⟩, coversBy_singleton hβδ fun η hη hle ↦ ?_⟩
     have hn := zfNat_mem_omega (idx e δ η)
     refine (hΦ η hη _ hn ((hi.pair_mem_iff hδ hη).mpr rfl) fun m hm hmβ hlt ↦ ?_).imp_right

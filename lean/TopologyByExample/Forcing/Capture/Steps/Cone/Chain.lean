@@ -47,7 +47,7 @@ theorem read_family (C : PositiveCone M.carrier X n) (hc : TraceCCC M.carrier X)
       C.Reading m (apply g i) (fun x z ↦ ZFSet.pair x z ∈ apply f i) := by
   have ht := tuples_mem _ C.ground _ (trans omega_mem hm)
   have hd : Definable2 M.carrier fun i A ↦ C.Represents m (apply g i) A := by
-    zfdef [C.def_represents hm, def_app, app_mem]
+    zfdef [C.def_represents hm]
   obtain ⟨f, hf, -, hs⟩ := exists_selector_of_definable hi
     (powersetIn_mem (prod_mem ht C.domain_mem)) hd fun i h ↦ by
       obtain ⟨_, hR⟩ := C.read hc hm (he _ h)
@@ -89,7 +89,7 @@ theorem traceCCC (C : PositiveCone M.carrier X n) (hr : X ⊆ omegaFunsIn M.carr
   have hd : Definable3 M.carrier T := by
     have hb := trans (borel_mem _ C.ground _ C.arity_mem) C.base_borel
     unfold T
-    zfdef [def_app, app_mem]
+    zfdef
   have hp (α) (hα : α ∈ aleph1In M.carrier) : JointPositive M.carrier X m n (T α) := by
     apply ((hR _ hα).possible_positive hr hc hs hf hm (ha.test _ hα).toCode).mp
     refine ⟨G, hg, ?_⟩

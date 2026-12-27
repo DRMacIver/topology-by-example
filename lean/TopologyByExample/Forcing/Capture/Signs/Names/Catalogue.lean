@@ -58,7 +58,7 @@ def Chooses (S E f d : ZFSet.{u}) : Prop :=
 /-- Choosing a transversal from a test is definable. -/
 theorem chooses_def (hs : S ∈ V) (he : E ∈ V) : Definable2 V (Chooses S E) := by
   unfold Chooses same row
-  zfdef [def_app, app_mem]
+  zfdef
 
 namespace Catalogue
 

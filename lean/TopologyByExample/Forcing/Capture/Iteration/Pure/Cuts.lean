@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Sequences of cuts for fusion
@@ -34,7 +35,7 @@ theorem next_def : Definable2 V (fun y x ↦ y = insert x x) := by
   have h : Definable2 V (fun y x ↦ ∀ z ∈ V, z ∈ y ↔ z = x ∨ z ∈ x) := by zfdef
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = insert (ρ 1) (ρ 1)
-  rw [internal_ext (hρ 0) (insert_mem (hρ 1) (hρ 1))]
+  rw [eq_iff_forall_mem (hρ 0) (insert_mem (hρ 1) (hρ 1))]
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_insert_iff.symm
 
 /-- The internality of the successor term. -/
@@ -114,10 +115,10 @@ def route : C.Route f i δ T where
   count := isCountableIn_omega
   lo_def := by
     have := H.cuts.mem
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   hi_def := by
     have := H.cuts.mem
-    zfdef [apply_def (V := V), apply_internal (V := V), next_def (V := V), next_mem (V := V)]
+    zfdef [next_def (V := V), next_mem (V := V)]
   event_def := by zfdef [H.event_def, H.event_mem, next_def (V := V), next_mem (V := V)]
   lo_mem := fun _ h ↦ apply_mem H.cuts.mem h
   hi_mem := fun _ h ↦ apply_mem H.cuts.mem (insert_mem h h)

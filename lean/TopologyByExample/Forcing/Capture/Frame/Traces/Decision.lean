@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Dense
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Deciding a trace on all sufficiently late tuples
@@ -90,7 +91,7 @@ theorem Ensures.inter (h : Ensures c m p A) (h' : Ensures c m p B) :
     Ensures c m p (A ∩ B) := by
   obtain ⟨α, hα, h⟩ := h
   obtain ⟨β, hβ, h'⟩ := h'
-  obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   exact ⟨_, hδ, fun _ ht ho ↦ ZFSet.mem_inter.mpr
     ⟨h.later (sub_stage hδ h₁) _ ht ho, h'.later (sub_stage hδ h₂) _ ht ho⟩⟩
 
@@ -106,7 +107,7 @@ theorem dense_ensures (c : Construction V) (hm : m ∈ ZFSet.omega)
   obtain ⟨E, he, hc, he', α, hα, hcover⟩ := cover_dense c hm hp hd h
   have hi : Definable2 V fun r ξ ↦ Inside c m r A ξ := by zfdef [def_inside c hv]
   obtain ⟨β, hβ, hb⟩ := bound_requests he hc hi fun _ h ↦ (he' _ h).2
-  obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   refine ⟨_, hδ, fun t ht ho ↦ ?_⟩
   obtain ⟨d, hd, htd⟩ := hcover _ (ht.earlier (sub_stage hδ h₁)) ho
   obtain ⟨ξ, hξ, h⟩ := hb d hd

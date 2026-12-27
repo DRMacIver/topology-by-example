@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Budget
 public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A chart for small clopens of Cantor space
@@ -88,10 +89,11 @@ theorem table_fixed : Fixed (Sequence.table value.{u}) :=
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-theorem word_mem (w : Fin m → Bool) : word w ∈ N := finiteCodes_mem (fun _ => nat_mem _) _
+theorem word_mem (w : Fin m → Bool) : word w ∈ N :=
+  finiteCodes_mem (fun _ => TransitiveModel.zfNat_mem _) _
 
 theorem value_mem (n k : ℕ) : value n k ∈ N :=
-  TransitiveModel.pair_mem (nat_mem _) (finiteCodes_mem word_mem _)
+  TransitiveModel.pair_mem (TransitiveModel.zfNat_mem _) (finiteCodes_mem word_mem _)
 
 theorem small (n k : ℕ) : smallClopen N (zfNat n) (value n k) := by
   let c := (piece n k).val
@@ -109,7 +111,7 @@ theorem onto (n : ℕ) (z : ZFSet.{u}) (_ : z ∈ N) (h : smallClopen N (zfNat n
   obtain ⟨m, hm, W, hW, rfl, hs, hb⟩ := h
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have hw : W ⊆ powersetIn N (zfNat m) :=
-    fun _ hz => (mem_powersetIn (nat_mem _)).mpr ⟨trans hW hz, hs _ hz⟩
+    fun _ hz => (mem_powersetIn (zfNat_mem _)).mpr ⟨trans hW hz, hs _ hz⟩
   have hf : size W ≠ ⊤ := ne_top_of_le_ne_top (by
     rw [size_powersetIn]
     exact_mod_cast ENat.natCast_ne_top (2 ^ m)) (size_mono hw)

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Fulfilling the requirement at one stage
@@ -48,7 +49,7 @@ theorem allowed_def (R : Requirement.{u}) (hZ : Z ∈ V) (hd : d ∈ V) :
   unfold Def4 Allowed
   refine (DefinablePred.isName 0 3).and (R.withUltra.forced_term (.var 0) (.var 1)
     (.const (empty_mem _)) (.var 3) (.const (check_mem (empty_mem _) hZ)) (check_term (.var 2)) ?_)
-  exact .app2 apply_def apply_internal (.const hd) (.var 2)
+  exact .apply (.const hd) (.var 2)
 
 /-- The name gives node ultrafilters satisfying the request in every extension. -/
 structure Serves (P : ForcingPoset M.carrier) (R : Requirement.{u}) (Z d j U : ZFSet.{u}) :

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
@@ -66,7 +67,8 @@ theorem souslinTree_small {M : Set ZFSet.{u}} [TransitiveModel M] {S : ZFSet.{u}
   refine hasInjectionIn_trans hS (sUnion_mem (ran_mem hf)) h1
     (hasInjectionIn_of_subset hS fun t ht ↦ ?_) hU
   have hα := hT.isOrdinal_dom ht
-  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hff hα⟩, (hfL _ hα t ht).mpr rfl⟩
+  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hα⟩,
+    (hfL _ hα t ht).mpr rfl⟩
 
 section Collapse
 
@@ -152,7 +154,7 @@ private theorem not_smallTests {M : Set ZFSet.{u}} [TransitiveModel M] {e L : ZF
     obtain ⟨A, hA, B, hB, rfl⟩ := ZFSet.mem_prod.mp hb
     exact ⟨j, ξ', A, B, hz, h j hj ξ' (hde.symm ▸ hξ') A hA B hB rfl⟩
   have hin {i n : ℕ} (h : i < n) : zfNat.{u} i ∈ zfNat.{u} n :=
-    RandomGuess.mem_zfNat.mpr ⟨_, h, rfl⟩
+    mem_zfNat_nat_iff.mpr ⟨_, h, rfl⟩
   -- The filter and the family.
   let F := ZFSet.sep (fun A ↦ ∃ ξ ∈ aleph2In M, ∃ B ∈ powersetIn M ZFSet.omega,
     entry (zfNat 0) ξ A B ∈ L) (powersetIn M ZFSet.omega)
@@ -212,7 +214,7 @@ private theorem not_smallTests {M : Set ZFSet.{u}} [TransitiveModel M] {e L : ZF
         fun η hη ↦ by
           have hx := apply_mem_codomain hsf hη
           obtain ⟨ξ, hξ, h⟩ := hes _ (hCR hx)
-          exact ⟨ξ, hξ, _, hx, graph hsf hη, h⟩
+          exact ⟨ξ, hξ, _, hx, pair_apply_mem_of_isFunc hsf hη, h⟩
     obtain ⟨β, hβ, hβf⟩ := aleph2_regular.2.2 _ aleph1In_mem_aleph2In f hf hff
     refine ⟨β, hβ, fun x hx ↦ ?_⟩
     obtain ⟨η, hη, hηx⟩ := hss x hx
@@ -254,7 +256,7 @@ theorem SmallTestsIn.collapse {M : CTM.{u}} (h : SmallTestsIn M.carrier)
   have z1 : zfNat.{u} 1 ∈ M.carrier := trans hω (zfNat_mem_omega 1)
   have z2 : zfNat.{u} 2 ∈ M.carrier := trans hω (zfNat_mem_omega 2)
   have hin {i n : ℕ} (h : i < n) : zfNat.{u} i ∈ zfNat.{u} n :=
-    RandomGuess.mem_zfNat.mpr ⟨_, h, rfl⟩
+    mem_zfNat_nat_iff.mpr ⟨_, h, rfl⟩
   let Z := ZFSet.prod (ZFSet.prod (zfNat 4) (aleph2In M.carrier)) (ZFSet.prod R R)
   have hZ : Z ∈ M.carrier := prod_mem (prod_mem h4 h2) (prod_mem hR hR)
   intro F hF K hK hFF hKR hKd
@@ -328,11 +330,11 @@ theorem SmallTestsIn.collapse {M : CTM.{u}} (h : SmallTestsIn M.carrier)
     · exact hx.2.2 ⟨A', hx', hm⟩
   have hans : ∀ k ∈ zfNat.{u} 3, ∀ ξ ∈ aleph2In M.carrier, ∃ z ∈ H, Answers R e k ξ z := by
     intro k hk ξ hξ
-    have hξe := graph hef hξ
+    have hξe := pair_apply_mem_of_isFunc hef hξ
     have hx := apply_mem_codomain hef hξ
     set x := apply e ξ with hxe
     have hin4 {i : ℕ} (h : i < 4) : zfNat.{u} i ∈ zfNat.{u} 4 := hin h
-    obtain ⟨i, hi, rfl⟩ := RandomGuess.mem_zfNat.mp hk
+    obtain ⟨i, hi, rfl⟩ := mem_zfNat_nat_iff.mp hk
     interval_cases i
     · by_cases hxF : x ∈ F
       · refine ⟨entry (zfNat 0) ξ x ZFSet.omega, mH.mpr ⟨⟨hin4 (by norm_num), hξ, hx, hωR⟩,

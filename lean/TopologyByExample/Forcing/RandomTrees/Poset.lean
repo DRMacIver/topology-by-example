@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomTrees.Product
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -133,7 +135,7 @@ theorem mem_idealConds : ZFSet.pair x S ∈ idealConds V ↔
     (x ∈ V ∧ x ⊆ points V ∧ IsCountableIn V x) ∧
       (S ∈ V ∧ S ⊆ promises V ∧ IsCountableIn V S) ∧ (∀ I ∈ goods V, Fits V x I) ∧
         ∀ F Y, ZFSet.pair F Y ∈ S → Holds V x F Y := by
-  rw [idealConds, pair_mem_sep, mem_ctbl points_mem, mem_ctbl promises_mem]
+  rw [idealConds, pair_mem_pairSep, mem_ctbl points_mem, mem_ctbl promises_mem]
 
 /-- A condition is a pair. -/
 theorem exists_of_mem_idealConds (hp : p ∈ idealConds V) : ∃ x S, p = ZFSet.pair x S := by
@@ -197,19 +199,19 @@ countable subsets belong to the ideal. -/
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   le_refl := fun p hp ↦ by
     obtain ⟨a, F, rfl⟩ := exists_of_mem_idealConds hp
-    exact pair_mem_sep.mpr ⟨hp, hp, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
+    exact pair_mem_pairSep.mpr ⟨hp, hp, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, h₁.trans h₂⟩
+    obtain ⟨hp, -, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, h₁.trans h₂⟩
   le_one := fun p hp ↦ by
     obtain ⟨a, F, rfl⟩ := exists_of_mem_idealConds hp
-    exact pair_mem_sep.mpr ⟨hp, one_mem_idealConds,
+    exact pair_mem_pairSep.mpr ⟨hp, one_mem_idealConds,
       condLe_pair.mpr ⟨ZFSet.empty_subset _, ZFSet.empty_subset _⟩⟩
 
 /-- The order of the poset is `CondLe` between conditions. -/
 theorem idealPoset_le_iff :
-    (idealPoset V).Le p q ↔ p ∈ idealConds V ∧ q ∈ idealConds V ∧ CondLe p q := pair_mem_sep
+    (idealPoset V).Le p q ↔ p ∈ idealConds V ∧ q ∈ idealConds V ∧ CondLe p q := pair_mem_pairSep
 
 /-! ### Extending conditions -/
 
@@ -245,18 +247,6 @@ private theorem definable2_bad (hI : I ∈ V) (hx : x ∈ V) : Definable2 V (Bad
     finSubsetsIn V (points V)] (by simp [hI, hx, aleph1In_mem, ctbl_mem points_mem,
       finSubsetsIn_mem points_mem])).of_iff fun _ _ ↦ Iff.rfl
 
-/-- Two countable ordinals lie below a third one. -/
-private theorem exists_above {α β : ZFSet.{u}} (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
-    ∃ γ ∈ aleph1In V, α ∈ γ ∧ β ∈ γ := by
-  have hW := aleph1In_mem (M := V)
-  have hαV := trans hW hα
-  have hβV := trans hW hβ
-  obtain ⟨γ, hγ, h⟩ := exists_bound_of_isCountableIn_aleph1 (M := V) (A := {α, β})
-    (upair_mem hαV hβV) (fun x hx ↦ by
-      rcases ZFSet.mem_pair.mp hx with rfl | rfl
-      exacts [hα, hβ]) (isCountableIn_upair hαV hβV)
-  exact ⟨γ, hγ, h α (ZFSet.mem_pair.mpr (.inl rfl)), h β (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
 /-- **Adding a point.** At each coordinate a condition can be extended by a point above a given
 countable ordinal. -/
 theorem exists_point (hp : ZFSet.pair x S ∈ idealConds V) (hI : I ∈ goods V)
@@ -282,7 +272,7 @@ theorem exists_point (hp : ZFSet.pair x S ∈ idealConds V) (hI : I ∈ goods V)
       have hαV := trans hW hα
       exact sep_mem_of_definable (by zfdef) hW
     have hAu : IsCofinalAleph1In V A := fun γ hγ ↦ by
-      obtain ⟨a, ha, h₁, h₂⟩ := exists_above hα hγ
+      obtain ⟨a, ha, h₁, h₂⟩ := exists_mem_aleph1In_above hα hγ
       exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, h₁⟩, h₂⟩
     obtain ⟨t, ht, hu⟩ := hAu.exists_fibre hAV ZFSet.sep_subset hS hSc (definable2_bad hIV hx)
       fun a ha ↦ by

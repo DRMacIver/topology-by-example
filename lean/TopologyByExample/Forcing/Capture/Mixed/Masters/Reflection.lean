@@ -48,7 +48,7 @@ theorem relation_mem (hk : Model V θ K) (ha : A ∈ V) (hc : conditions P A ∈
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩, _, _, rfl, hf⟩
   rintro ⟨h, _, _, rfl, hh⟩
   obtain ⟨hx, hy⟩ := ZFSet.pair_mem_prod.mp h
-  exact pair_mem_sep.mpr ⟨hx, hy, hh⟩
+  exact pair_mem_pairSep.mpr ⟨hx, hy, hh⟩
 
 /-- The product relation belongs to the model whenever the factors do. -/
 theorem product_relation_mem (hk : Model V θ K) (hr : R₀.P ∈ K) (hr' : R₀.le ∈ K)

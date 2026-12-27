@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import TopologyByExample.Forcing.ProperPreservation.Stages
@@ -49,10 +50,6 @@ def Below (D h m t : ZFSet.{u}) : Prop :=
 /-- Below `q` the function `h` exceeds the named function infinitely often. -/
 def Exceeds (Q : ForcingPoset V) (D h q : ZFSet.{u}) : Prop :=
   ∀ m ∈ ZFSet.omega.{u}, ∀ s ∈ Q.P, Q.Le s q → ∃ t ∈ Q.P, Q.Le t s ∧ Below D h m t
-
-private theorem pair_apply_omega (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
-    (hm : m ∈ ZFSet.omega) : ZFSet.pair m (apply f m) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hm)
 
 private theorem mem_or_subset (hm : m ∈ ZFSet.omega.{u}) (hk : k ∈ ZFSet.omega.{u}) :
     m ∈ k ∨ k ⊆ m := by
@@ -109,7 +106,8 @@ theorem AlmostBounding.isUnboundedIn {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     refine hgh ⟨_, ZFSet.omega_succ hm, fun n hn hmn ↦ ?_⟩
     refine (mem_or_subset (apply_mem_codomain hgf hn) (apply_mem_codomain hhf hn)).resolve_left
       fun hlt ↦ hno ⟨n, ZFSet.mem_sep.mpr ⟨hn, _, apply_mem_codomain hgf hn, _,
-        apply_mem_codomain hhf hn, pair_apply_omega hgf hn, pair_apply_omega hhf hn, hlt⟩,
+        apply_mem_codomain hhf hn, pair_apply_mem_of_isFunc hgf hn, pair_apply_mem_of_isFunc hhf hn,
+        hlt⟩,
         hmn (ZFSet.mem_insert _ _)⟩⟩
   refine ⟨h, hh, q, hq, fun m hm s _ hs ↦ ?_⟩
   obtain ⟨t, ht, n, hnA, hmn, x, hx, hxg⟩ := hd m hm s hs
@@ -160,7 +158,7 @@ theorem exists_dominating {V : Set ZFSet.{u}} [TransitiveModel V] {C : ZFSet.{u}
   obtain ⟨i, hi, -⟩ := hinj.1.2 g hg
   have hiω := (ZFSet.pair_mem_prod.mp (hinj.1.1 hi)).2
   exact ⟨_, ZFSet.omega_succ hiω, fun n hn hin ↦ hhs n hn g hg i (hin (ZFSet.mem_insert _ _)) hi _
-    (apply_mem_codomain hgf hn) (pair_apply_omega hgf hn)⟩
+    (apply_mem_codomain hgf hn) (pair_apply_mem_of_isFunc hgf hn)⟩
 
 /-! ### Limit stages -/
 
@@ -279,7 +277,7 @@ private theorem exists_surpass (hkb : k ⊆ β) (hD : Table (P S hβ) p ZFSet.om
       refine (mem_or_subset (apply_mem_codomain hff hn)
         (apply_mem_codomain hgfun hn)).resolve_left fun hlt ↦ hno ⟨_, hrG, r, hr, hrs,
           .refl (hG.subset hrG), n, hn, hmn, _, apply_mem_codomain hff hn, _,
-          apply_mem_codomain hgfun hn, h, pair_apply_omega hgfun hn, hlt⟩)
+          apply_mem_codomain hgfun hn, h, pair_apply_mem_of_isFunc hgfun hn, hlt⟩)
   have hpre {t} := prefix_iff (S := S) (hβ := hβ) (t := t) hk hkb
   refine ⟨u, hu, g, hg', fun m hm v hv hvk hvu ↦ ?_⟩
   obtain ⟨w, hwv, r, hr, hrs, hwr, h⟩ := hd m hm v
@@ -359,7 +357,7 @@ private theorem next_value (hkb : k ⊆ β) (hD : Table (P S hβ) p ZFSet.omega 
   have hrk := res_mem (S := S) (hβ := hβ) hk hrP
   refine ⟨r, hrN, hrs, hG.upward hwG hrk ((hle (hG.subset hwG) hrk).mp hwr),
     n, hn, fun _ hz ↦ hmn (him hz), x, hx, _, apply_mem_codomain hh hn, hxD,
-    pair_apply_omega hh hn, hgh n hn hmn ?_⟩
+    pair_apply_mem_of_isFunc hh hn, hgh n hn hmn ?_⟩
   exact (apply_eq_of_mem (isFunction_of_isFunc hgf) hyg).symm ▸ hxy
 
 /-- **Limit stages.** If the functions of the first model are unbounded at all earlier stages of a
@@ -425,7 +423,7 @@ theorem isUnboundedIn_omegaFunsIn {V : Set ZFSet.{u}} [TransitiveModel V] :
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := V) hω hω
     (P := fun n y ↦ ∃ x ∈ ZFSet.omega.{u}, ZFSet.pair n x ∈ g ∧ x ∈ y) (by zfdef) fun n hn ↦
       ⟨_, ZFSet.omega_succ (apply_mem_codomain hgf hn), _, apply_mem_codomain hgf hn,
-        pair_apply_omega hgf hn, ZFSet.mem_insert _ _⟩
+        pair_apply_mem_of_isFunc hgf hn, ZFSet.mem_insert _ _⟩
   refine ⟨f, mem_omegaFunsIn.mpr ⟨hf, hff⟩, fun ⟨m, hm, h⟩ ↦ ?_⟩
   obtain ⟨x, -, hx, hxf⟩ := hfs m hm
   have := h m hm (fun _ h ↦ h) hxf

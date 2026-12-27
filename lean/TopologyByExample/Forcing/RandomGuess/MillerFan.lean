@@ -197,7 +197,7 @@ private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q grid
     (hF : ∀ e < c, ∀ m ≥ i, apply f (ZFSet.pair (zfNat e) (zfNat m)) ∉ B) : FreeF B f Z := by
   intro z hz a ha
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
-  obtain ⟨e', hec, rfl⟩ := mem_zfNat.mp (hZ.row _ _ hz)
+  obtain ⟨e', hec, rfl⟩ := mem_zfNat_nat_iff.mp (hZ.row _ _ hz)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have hfn := isFunction_of_isFunc hf.func
   rcases Nat.lt_or_ge m i with hmi | hmi

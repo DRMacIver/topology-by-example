@@ -65,7 +65,7 @@ theorem request_internal (h : w.Duties K η) : w.InternalTask (w.request η) := 
   refine ⟨R, ?_, fun n y _ ↦ ?_⟩
   · have := U.P_mem
     unfold R
-    zfdef [def_compat U, apply_def (V := w.world.carrier), apply_internal]
+    zfdef [def_compat U]
   unfold R
   rw [he]
   rfl

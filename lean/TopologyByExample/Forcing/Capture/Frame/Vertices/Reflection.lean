@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Construction
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reflection of predensity
@@ -29,14 +31,6 @@ namespace TopologyByExample.Forcing.CaptureVertices
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {α β δ m p D : ZFSet.{u}}
-
-/-- Two countable ordinals are both below a single countable ordinal. -/
-theorem higher (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
-    ∃ δ ∈ aleph1In V, α ∈ δ ∧ β ∈ δ := by
-  have hs := (isLimitOrdinal_aleph1In (M := V)).2.2
-  exact ⟨_, union_mem_aleph1In (hs _ hα) (hs _ hβ),
-    ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _)),
-    ZFSet.mem_union.mpr (.inr (ZFSet.mem_insert _ _))⟩
 
 /-- A stage below a countable ordinal is itself countable. -/
 theorem smaller (hβ : β ∈ aleph1In V) (hα : α ∈ β) : α ∈ aleph1In V :=
@@ -68,7 +62,7 @@ theorem def_visible (hm : m ∈ ZFSet.omega) (hd : D ∈ V) : Definable2 V (c.Vi
   have hc := c.plan.code_mem
   have hb := c.all.base.mem
   unfold Visible before prior Compatible
-  zfdef [def_app, app_mem, def_history 0 hb, history_mem 0 hb, definable_common]
+  zfdef [def_history 0 hb, history_mem 0 hb, definable_common]
 
 /-- A witness chosen in the final order becomes visible at a countable stage. -/
 theorem visible (hm : m ∈ ZFSet.omega) (hD : Predense c.J m D) (hp : ZFSet.IsFunc m c.J p) :
@@ -76,13 +70,14 @@ theorem visible (hm : m ∈ ZFSet.omega) (hD : Predense c.J m D) (hp : ZFSet.IsF
   obtain ⟨d, hd, h⟩ := hD.2 p hp
   have hdf := hD.1 _ hd
   have hc := apply_mem_codomain c.plan.inj.1
-    (mem_finSeqs.mpr ⟨_, hm, enlarge hdf c.forest.sub⟩)
+    (mem_finSeqs.mpr ⟨_, hm, isFunc_mono_right hdf c.forest.sub⟩)
   obtain ⟨r, hr, h₁, h₂⟩ := h.witness hm
   obtain ⟨ξ, hξ, hd'⟩ := c.appears hm hdf
   obtain ⟨η, hη, hr'⟩ := c.appears hm hr
   obtain ⟨β, hβ, -, he, he'⟩ := c.all.joint hξ hη
-  obtain ⟨α, hα, hβα, hcα⟩ := higher hβ hc
-  refine ⟨_, hα, _, hd, hcα, enlarge (enlarge hd' he) (trees_prior hβα), fun i hi ↦ ?_⟩
+  obtain ⟨α, hα, hβα, hcα⟩ := exists_mem_aleph1In_above hβ hc
+  refine ⟨_, hα, _, hd, hcα, isFunc_mono_right (isFunc_mono_right hd' he) (trees_prior hβα),
+    fun i hi ↦ ?_⟩
   exact ⟨_, trees_prior hβα (he' (apply_mem_codomain hr' hi)), h₁ _ hi, h₂ _ hi⟩
 
 /-- Bounding the witnesses for one countable power. -/
@@ -95,7 +90,7 @@ theorem def_reflects (hm : m ∈ ZFSet.omega) (hd : D ∈ V) : Definable2 V (c.R
   have hr := c.all.mem
   have h₀ := trans (omega_mem (M := V)) (zfNat_mem_omega 0)
   unfold Reflects trees
-  zfdef [def_app, app_mem, c.def_visible hm hd]
+  zfdef [c.def_visible hm hd]
 
 /-- The witnesses for any given countable stage have a common countable bound. -/
 theorem reflects (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D)
@@ -103,7 +98,7 @@ theorem reflects (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D)
   have s := c.all.step _ hξ
   obtain ⟨η, hη, h⟩ := bound_requests (funs_mem hm s.forest.mem)
     (countable_power hm s.forest.mem s.count) (c.def_visible hm hd)
-    fun _ hp ↦ c.visible hm hD (enlarge (ZFSet.mem_funs.mp hp) (trees_prior hξ))
+    fun _ hp ↦ c.visible hm hD (isFunc_mono_right (ZFSet.mem_funs.mp hp) (trees_prior hξ))
   exact ⟨_, hη, fun p _ hp ↦ h p (ZFSet.mem_funs.mpr hp)⟩
 
 /-- At a nonzero stage closed under reflection, every tuple has a witness visible

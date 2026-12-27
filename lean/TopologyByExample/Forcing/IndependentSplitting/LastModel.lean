@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Claim
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.ProperModels.LimitStages

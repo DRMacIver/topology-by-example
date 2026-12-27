@@ -44,7 +44,7 @@ theorem portions (P : ForcingPoset M.carrier) (hh : IsGeneric Q H) (ha : A ∈ M
   have hf' := hv hf
   have hd : Definable2 N.carrier fun a z ↦ ∃ p ∈ P.P, ∃ t ∈ T, z = ZFSet.pair p t ∧
       ∃ w ∈ genericSet Q H, At (apply f a) (ZFSet.pair p w) t := by
-    zfdef [def_app, app_mem, def_at]
+    zfdef [def_at]
   obtain ⟨g, hg, -, he⟩ := collect_sets (hv ha) (prod_mem hp ht') hd
   refine ⟨_, hg, fun a h ↦ ?_⟩
   ext z
@@ -82,7 +82,7 @@ theorem possible_disjoint_portions {a : ZFSet.{u} → ZFSet.{u}} (hh : IsGeneric
     rw [h _ hα, heq _ hα, Borel, tuples_ext hs.sub hx hm, cylinders_ext hs.sub hx hm]
     exact portion_named hh (cylinders_basis hx hmv) (he _ hα)
   obtain ⟨β, hβ, hthin⟩ := hμ.thin (hs.sub hx) hm hl hc ht
-    (a := apply g) (by zfdef [def_app, app_mem]) (fun _ h ↦ apply_mem hg h) hb (by
+    (a := apply g) (by zfdef) (fun _ h ↦ apply_mem hg h) hb (by
       intro G hg α hα β hβ x htx
       rw [hs.aleph1] at hα hβ
       rw [tuples_ext hs.sub hx hm] at htx

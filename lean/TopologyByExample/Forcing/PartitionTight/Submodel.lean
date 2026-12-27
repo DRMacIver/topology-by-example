@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.PPoint.LimitState
 public import TopologyByExample.Forcing.PartitionTight.Quotient
@@ -41,7 +42,7 @@ variable {M : CTM.{u}} {κ β k p q r r' v v' a x T D C Ω : ZFSet.{u}} {S : CSI
 /-- The table of positive decisions about a name decides all nodes. -/
 theorem decides_positive (Q : ForcingPoset M.carrier) {τ : ZFSet.{u}} (hτ : τ ∈ M.carrier)
     (hn : IsName Q.P τ) : Decides Q (positive Q τ) := by
-  have hc (w : Node) : check Q.one (nd w) ∈ M.carrier := check_mem Q.one_mem (nat_mem _)
+  have hc (w : Node) : check Q.one (nd w) ∈ M.carrier := check_mem Q.one_mem (zfNat_mem _)
   have hcn (w : Node) := isName_check Q.one_mem_P (nd w)
   constructor
   · intro r r' w h hr
@@ -57,7 +58,7 @@ theorem decides_positive (Q : ForcingPoset M.carrier) {τ : ZFSet.{u}} (hτ : τ
     intro G hG hrG
     rw [val_check hG.one_mem, truth_positive hG hτ hn (nd_mem_omega w)]
     have hX := positive_mem Q hτ
-    have hw : nd w ∈ M.carrier := nat_mem _
+    have hw : nd w ∈ M.carrier := zfNat_mem _
     obtain ⟨u, hu, h, -⟩ := hG.meets_definable_denseBelow hrG
       (Q := fun u ↦ ZFSet.pair u (nd w) ∈ positive Q τ) (by zfdef) fun u _ hu ↦ by
         obtain ⟨u', h1, h2⟩ := hno u hu
@@ -267,7 +268,7 @@ theorem fastP (hk : k ∈ insert κ κ) (hkb : k ⊆ β) (hkN : k ∈ N) (hO : l
       (ZFSet.eq_empty _).mpr fun z hz ↦ ZFSet.notMem_empty z (mem_restrict.mp hz).1]
     exact hK.one_mem
   have hTM := H.trans hTN
-  have h00 : nd [] ∈ M.carrier := nat_mem _
+  have h00 : nd [] ∈ M.carrier := zfNat_mem _
   obtain ⟨r, hr, h1, h2⟩ := quot_dense hkb hK (R := fun r ↦ ZFSet.pair r (nd []) ∈ T)
     (by zfdef) hone fun r hr ↦ hT.root r hr.mem_left
   have hpos := (hT.table.quot hkb hK H.stepSet_mem hTM (P S hβ).one_mem_P).positive preord_quot

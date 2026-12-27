@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Nodes
 
@@ -99,12 +100,12 @@ theorem isSacksTree_agree (hπV : π ∈ V) (hy : y ∈ V)
     refine (mem_agree hπ).mpr ⟨?_, fun n i hi b hb c hc h1 ↦ h n i hi b hb c hc (hst h1)⟩
     obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨m, -, hf'⟩ := PartitionForcing.node_isFunc htB
+    obtain ⟨m, -, hf'⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     refine PartitionForcing.node_of_isFunc (n := n) ⟨fun p hp ↦ ?_, hf.2⟩
     obtain ⟨a, ha, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     exact ZFSet.pair_mem_prod.mpr ⟨ha, (ZFSet.pair_mem_prod.mp (hf'.1 (hst hp))).2⟩
   · obtain ⟨htB, h⟩ := (mem_agree hπ).mp ht
-    obtain ⟨N, hN, -⟩ := PartitionForcing.node_isFunc htB
+    obtain ⟨N, hN, -⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     classical
     let f (j : ℕ) : ZFSet.{u} :=
       if h : ∃ b ∈ zfNat 2, ZFSet.pair (zfNat j) b ∈ y then h.choose else ∅
@@ -159,7 +160,7 @@ theorem exists_tree_values (hπV : π ∈ V) {I Y : ZFSet.{u}} (hI : I ∈ V) (h
       · push Not at h
         exact ⟨s, hs, fun _ h ↦ h, fun i hi l hl m hm h' ↦ (h i hi l hl m hm h').elim⟩
       obtain ⟨i, hi, l, hl, m, hm, hk'⟩ := h
-      obtain ⟨N, hN, -⟩ := PartitionForcing.node_isFunc hs
+      obtain ⟨N, hN, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
       obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       obtain ⟨n, hn, hmn, hnY⟩ := hinf i hi _ (zfNat_mem_omega (max (max l m) N))
@@ -202,7 +203,7 @@ theorem exists_tree_values (hπV : π ∈ V) {I Y : ZFSet.{u}} (hI : I ∈ V) (h
     exact ⟨k, (apply_eq_of_mem (isFunction_of_isFunc hgf) hkt) ▸ hz⟩
   have hty {k : ℕ} : apply g (zfNat k) ⊆ y := fun z hz ↦ by
     have hk := zfNat_mem_omega.{u} k
-    obtain ⟨n, -, hf⟩ := PartitionForcing.node_isFunc (hgk hk)
+    obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (hgk hk)
     refine ZFSet.mem_sep.mpr ⟨?_, _, hk, _, hgk hk, pair_apply_mem (isFunction_of_isFunc hgf)
       ((dom_eq_of_isFunc hgf).symm ▸ hk), hz⟩
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)

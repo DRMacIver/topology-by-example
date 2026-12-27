@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.PartitionTight.Sets
 public import TopologyByExample.Forcing.PartitionTight.Uniform
@@ -215,7 +216,7 @@ theorem strong_forced (h : Fusing V Q L K I) (hst : stepSet C Ω ∈ V) (hTV : T
       have hP := Q.P_mem
       have hl := Q.le_mem
       have hrV := trans hP hr
-      have hwV : nd.{u} w ∈ V := nat_mem _
+      have hwV : nd.{u} w ∈ V := zfNat_mem _
       have hkV : ZFSet.pair b (zfNat k) ∈ V := by
         obtain ⟨x, hx⟩ := exists_good C b k
         have h2 : ZFSet.pair (ZFSet.pair b (zfNat k)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
@@ -269,7 +270,7 @@ theorem exists_mem_genTree {G : Set ZFSet.{u}} (hG : IsGeneric Q G) (hT : T ∈ 
     (h : ZFSet.pair q (nd u) ∈ forced Q T w₀) :
     ∃ v ∈ genTree G T, w₀ <+: v ∧ Under w₀.length v u := by
   have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
-  have huV : nd.{u} u ∈ V := nat_mem _
+  have huV : nd.{u} u ∈ V := zfNat_mem _
   obtain ⟨-, h1⟩ := mem_forced.mp h
   obtain ⟨r, hr, ⟨v, hv, h3, h4⟩, -⟩ := hG.meets_definable_denseBelow hq
     (Q := fun r ↦ ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair v (nd u) ∈ below w₀ ∧ ZFSet.pair r v ∈ T)

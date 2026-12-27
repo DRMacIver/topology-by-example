@@ -31,7 +31,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -52,7 +51,7 @@ theorem def_check (C : Plan M.carrier wide) (hf : f ∈ M.carrier)
     Def4 M.carrier (Check C f H x W) := by
   unfold Check
   bookdef [C.pool_def, C.pool_internal, C.rel_def, C.rel_internal, def_at,
-    def_app, app_mem, next_def (V := M.carrier), next_mem (V := M.carrier)]
+    next_def (V := M.carrier), next_mem (V := M.carrier)]
 
 /-- A record of safety with empty prefix. -/
 def Entry (C : Plan M.carrier wide) (f T H x W n L z : ZFSet.{u}) :=
@@ -64,8 +63,8 @@ theorem def_entry (C : Plan M.carrier wide) (hf : f ∈ M.carrier) (ht : T ∈ M
     (hh : H ∈ M.carrier) (hx : x ∈ M.carrier) (hw : W ∈ M.carrier) :
     Definable3 M.carrier (Entry C f T H x W) := by
   unfold Entry
-  bookdef [def_check C hf hh hx hw, C.pool_def, C.pool_internal, def_app, app_mem,
-    next_def (V := M.carrier), next_mem (V := M.carrier)]
+  bookdef [def_check C hf hh hx hw, C.pool_def, C.pool_internal, next_def (V := M.carrier),
+    next_mem (V := M.carrier)]
 
 /-- Read a record and check the guide. Here `A` is a fixed set of
 admissible slaloms. -/
@@ -84,8 +83,7 @@ theorem def_accepts (C : Plan M.carrier wide) (hf : f ∈ M.carrier) (ht : T ∈
   have hx' := hn hx
   have hi : C.indices ∈ N := hn C.indices_mem
   unfold Accepts Matches
-  bookdef [hv, def_app, app_mem, next_def (V := N), next_mem (V := N),
-    guideOn_def hi, guideOn_internal hi,
+  bookdef [hv, next_def (V := N), next_mem (V := N), guideOn_def hi, guideOn_internal hi,
     diff_def (V := N), diff_internal (V := N)]
 
 /-- Meaning of a record at an actual step of the sequence. -/

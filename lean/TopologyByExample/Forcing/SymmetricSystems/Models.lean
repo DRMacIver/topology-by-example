@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SymmetricSystems.ModelSystem
 public import TopologyByExample.Forcing.SymmetricSystems.Sys
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -261,11 +262,6 @@ theorem Same.of_definable {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable
   exact ⟨F, hF, hFf, h.congr hM fun x hx ↦
     ((hf x hx _ (apply_mem_codomain hFf hx)).mp (hs x hx)).symm⟩
 
-theorem pair_mem_iff {F : ZFSet.{u}} (hF : ZFSet.IsFunc M N F) (hx : x ∈ M) :
-    ZFSet.pair x y ∈ F ↔ apply F x = y := by
-  have hf := isFunction_of_isFunc hF
-  exact ⟨apply_eq_of_mem hf, fun h ↦ h ▸ pair_apply_mem hf ((dom_eq_of_isFunc hF).symm ▸ hx)⟩
-
 namespace Same
 
 theorem refl (hM : IsModel E M) : Same E M M :=
@@ -276,7 +272,7 @@ theorem symm (hM : IsModel E M) (hN : IsModel E N) (h : Same E M N) : Same E N M
   choose! k hk using fun y (hy : y ∈ N) ↦ h.surj y hy
   refine .of_definable (P := fun y x ↦ ZFSet.pair x y ∈ F) (by zfdef) hN hM.mem
     (h.symm hM hk) fun y hy x hx ↦ ?_
-  rw [pair_mem_iff hFf hx]
+  rw [pair_mem_iff_apply_eq hFf hx]
   exact ⟨fun he ↦ h.injOn hM _ (hk y hy).1 x hx ((hk y hy).2.trans he.symm),
     fun he ↦ he ▸ (hk y hy).2⟩
 
@@ -289,18 +285,18 @@ theorem trans (hM : IsModel E M) (hN : IsModel E N) (hK : IsModel E K) (h : Same
     (by zfdef) hM hK.mem (h.comp h') fun x hx z hz ↦ ?_
   constructor
   · rintro ⟨y, hy, h₁, h₂⟩
-    rw [pair_mem_iff hFf hx] at h₁
+    rw [pair_mem_iff_apply_eq hFf hx] at h₁
     subst h₁
-    exact (pair_mem_iff hGf hy).mp h₂
-  · exact fun he ↦ ⟨_, h.maps x hx, (pair_mem_iff hFf hx).mpr rfl,
-      (pair_mem_iff hGf (h.maps x hx)).mpr he⟩
+    exact (pair_mem_iff_apply_eq hGf hy).mp h₂
+  · exact fun he ↦ ⟨_, h.maps x hx, (pair_mem_iff_apply_eq hFf hx).mpr rfl,
+      (pair_mem_iff_apply_eq hGf (h.maps x hx)).mpr he⟩
 
 theorem image (hM : IsModel E M) (hN : IsModel E N) {F : ZFSet.{u}}
     (hF : F ∈ V) (hFf : ZFSet.IsFunc M N F) (h : Iso E M N (apply F)) (hX : X ∈ M)
     (hXm : IsModel E X) : Same E X (apply F X) :=
   .of_definable (P := fun x y ↦ ZFSet.pair x y ∈ F) (by zfdef) hXm
     (h.image hM hN hX hXm).1.mem (h.image hM hN hX hXm).2 fun _ hx _ _ ↦
-      pair_mem_iff hFf (hM.subset_of_countable hX hXm.countable hx)
+      pair_mem_iff_apply_eq hFf (hM.subset_of_countable hX hXm.countable hx)
 
 end Same
 

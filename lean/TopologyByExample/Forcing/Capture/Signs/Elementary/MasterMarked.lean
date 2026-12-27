@@ -8,7 +8,10 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Distinguished
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Model.DependentChoice
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 
 /-!
@@ -51,7 +54,7 @@ private theorem extend_one_coord {V : Set ZFSet.{u}} [TransitiveModel V]
           fun _ _ _ h1 h2 ↦ (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h1)).2.trans
             (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h2)).2.symm⟩,
         hasInjectionIn_trans (dom_mem hsm) omega_mem omega_mem
-          (Elementary.finite_isCountableIn (dom_mem hsm)
+          (isCountableIn_of_finite (dom_mem hsm)
             ((Set.finite_singleton i).subset fun _ hx ↦
               (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp (mem_dom.mp hx).choose_spec)).1))
           (hasInjectionIn_refl omega_mem)⟩
@@ -204,7 +207,7 @@ theorem exists_master_marked {M : Set ZFSet.{u}} [TransitiveModel M]
             (∀ p ∈ (distinguished hD).P, ∃ q ∈ z, ZFSet.pair q p ∈ (distinguished hD).le) →
               y ∈ z) := by
       have hKM := hK₀.internal; have hLM := (distinguished hD).le_mem
-      zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]
+      zfdef
     exact (hD1.and hD2).of_iff fun ρ hρ ↦ by
       have hpair_mem {a s : ZFSet.{u}} (he : ρ 2 = ZFSet.pair a s) : a ∈ M ∧ s ∈ M := by
         have hpr : ZFSet.pair a s ∈ M := he ▸ hρ 2
@@ -243,7 +246,7 @@ theorem exists_master_marked {M : Set ZFSet.{u}} [TransitiveModel M]
   have hCsub : C ⊆ marked hD true := fun _ hp ↦
     let ⟨_, hn⟩ := mem_ran.mp hp; (ZFSet.pair_mem_prod.mp (hfF.1 hn)).2
   have hCcnt : IsCountableIn M C :=
-    CaptureVertices.countable_range omega_mem isCountableIn_omega hfM hfF
+    isCountableIn_ran omega_mem isCountableIn_omega hfM hfF
   have hClin : ∀ x ∈ C, ∀ y ∈ C,
       (pairOrder hD true).Le x y ∨ (pairOrder hD true).Le y x := by
     have hdesc {m n : ℕ} (hmn : m ≤ n) :
@@ -290,7 +293,7 @@ theorem exists_master_marked {M : Set ZFSet.{u}} [TransitiveModel M]
     have hh := (hfStep (zfNat n) (zfNat_mem_omega n)).2.2 (hf_mem_K n) E' hE'K hn
     have hmem : apply f (zfNat (n + 1)) ∈ E' := hh.2 ZFSet.sep_subset hE'D
     exact ⟨apply f (zfNat (n + 1)), (ZFSet.mem_sep.mp hmem).2, hf_mem_K (n + 1),
-      hle_C (mem_ran.mpr ⟨zfNat (n + 1), CaptureVertices.graph hfF (zfNat_mem_omega (n + 1))⟩)⟩
+      hle_C (mem_ran.mpr ⟨zfNat (n + 1), pair_apply_mem_of_isFunc hfF (zfNat_mem_omega (n + 1))⟩)⟩
   have hdom_t : dom t = D ∩ K₀ := ZFSet.ext fun i ↦ by
     rw [mem_dom, ZFSet.mem_inter]
     constructor
@@ -312,7 +315,8 @@ theorem exists_master_marked {M : Set ZFSet.{u}} [TransitiveModel M]
         (hf_mem_K n) i hiK hn).1 hiD
       obtain ⟨v, hv⟩ := mem_dom.mp his
       have hsub : s ⊆ t := fun _ hz ↦ ZFSet.mem_sUnion.mpr ⟨s, mem_ran.mpr
-        ⟨b, mem_ran.mpr ⟨zfNat (n + 1), heq ▸ CaptureVertices.graph hfF (zfNat_mem_omega (n + 1))⟩⟩,
+        ⟨b, mem_ran.mpr ⟨zfNat (n + 1),
+        heq ▸ pair_apply_mem_of_isFunc hfF (zfNat_mem_omega (n + 1))⟩⟩,
         hz⟩
       exact ⟨v, hsub hv⟩
   have hgen : IsNGenericIn M (prep hD true) K₀ a := by
@@ -341,7 +345,8 @@ theorem exists_master_marked {M : Set ZFSet.{u}} [TransitiveModel M]
       r, hra.mem_left, (prep hD true).le_refl r hra.mem_left, hra.trans hba⟩
   have hle_a₀ : (prep hD true).Le a a₀ :=
     (prodPoset_le_iff.mp (distinguished_le.mp
-      (hle_C (hf0 ▸ mem_ran.mpr ⟨zfNat 0, CaptureVertices.graph hfF (zfNat_mem_omega 0)⟩))).2.2).1
+      (hle_C (hf0 ▸ mem_ran.mpr ⟨zfNat 0,
+      pair_apply_mem_of_isFunc hfF (zfNat_mem_omega 0)⟩))).2.2).1
   exact ⟨a, t, hma, ZFSet.mem_insert t aInf, hle_a₀, hdom_t, hgen, hmeet_D⟩
 
 end TopologyByExample.Forcing.GuidedIter

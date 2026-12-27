@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.BoundsCore
 public import TopologyByExample.Forcing.Capture.Mixed.Final.CutHelpers
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Names and sets below proper cuts
@@ -78,7 +80,7 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
   have hOneM := TransitiveModel.trans P.P_mem P.one_mem_P
   let hck := definable2_check hOneM
   have happ : Definable3 M.carrier (fun f x y ↦ y = apply f x) :=
-    CaptureIteration.apply_def.reindex fun | 0 => 2 | 1 => 0 | _ => 1
+    definable_value.reindex fun | 0 => 2 | 1 => 0 | _ => 1
   have hcp_d : Definable2 M.carrier (fun a c ↦ P.Compat a c) := by
     have := P.P_mem; have := P.le_mem; unfold ForcingPoset.Compat ForcingPoset.Le; zfdef
   let fullA (x : ZFSet.{u}) := ZFSet.sep (fun p ↦ ForcesMem P p (check P.one x) σ) P.P
@@ -177,7 +179,7 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
   have hfamM : fam ∈ M.carrier := pairSep_mem
     ((by zfdef [happ] : Definable2 M.carrier fun x B ↦ ∃ A ∈ M.carrier, A = apply F x ∧
         ∀ z ∈ M.carrier, z ∈ B ↔ ∃ b ∈ A, z = ZFSet.pair x b).of_iff fun ρ hρ ↦
-      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ (CaptureIteration.internal_ext (hρ 1)
+      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ (eq_iff_forall_mem (hρ 1)
           (prod_mem (singleton_mem (hρ 0)) (apply_mem hFM' (hρ 0)))).mpr fun z hz ↦ by
           rw [hiff z hz, ZFSet.mem_prod]
           exact ⟨fun ⟨b, hb, he⟩ ↦ ⟨ρ 0, ZFSet.mem_singleton.mpr rfl, b, hb, he⟩,
@@ -440,7 +442,7 @@ theorem push_pair_antichain {U : CTM.{u}} {P Q : ForcingPoset U.carrier}
   let A' := ZFSet.sep (fun z ↦ ∃ x ∈ T, ∃ t ∈ P.P,
     ZFSet.pair x t ∈ A₀ ∧ z = ZFSet.pair x (apply g t)) (ZFSet.prod T Q.P)
   have hA'U : A' ∈ U.carrier := sep_mem_of_definable
-    ((by have := P.P_mem; zfdef [CaptureIteration.apply_def (V := U.carrier)] :
+    ((by have := P.P_mem; zfdef :
       Definable1 U.carrier fun z ↦ ∃ x ∈ T, ∃ t ∈ P.P, ZFSet.pair x t ∈ A₀ ∧
         ∃ q ∈ U.carrier, q = apply g t ∧ z = ZFSet.pair x q).of_iff fun _ _ ↦
       exists_congr fun _ ↦ and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun ht ↦
@@ -571,7 +573,7 @@ private theorem definable2_matchZ {W : Set ZFSet.{u}} [TransitiveModel W]
     Definable2 W fun ξ ζ ↦ ∃ x ∈ S, ∃ r ∈ P1P,
       apply gT ξ = ZFSet.pair (check one x) r ∧ apply fS ζ = x :=
   let hck := definable2_check honeW
-  let happ := CaptureIteration.apply_def (V := W)
+  let happ := definable_value (V := W)
   (by zfdef [happ, hck] :
     Definable2 W fun ξ ζ ↦ ∃ x ∈ S, ∃ r ∈ P1P, ∃ g ∈ W, g = apply gT ξ ∧
       ∃ c ∈ W, c = check one x ∧ g = ZFSet.pair c r ∧
@@ -588,7 +590,7 @@ private theorem definable2_matchN {W : Set ZFSet.{u}} [TransitiveModel W]
     Definable2 W fun ξ ν ↦ ∃ x ∈ S, ∃ r ∈ P1P,
       apply gT ξ = ZFSet.pair (check one x) r ∧ ZFSet.pair ν r ∈ etc :=
   let hck := definable2_check honeW
-  let happ := CaptureIteration.apply_def (V := W)
+  let happ := definable_value (V := W)
   (by zfdef [happ, hck] :
     Definable2 W fun ξ ν ↦ ∃ x ∈ S, ∃ r ∈ P1P, ∃ g ∈ W, g = apply gT ξ ∧
       ∃ c ∈ W, c = check one x ∧ g = ZFSet.pair c r ∧ ZFSet.pair ν r ∈ etc).of_iff fun ρ hρ ↦
@@ -662,7 +664,7 @@ private theorem reconstruct_tree_name_mem {W_κ W_star : Set ZFSet.{u}}
               obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he; exact h1 ▸ h2 ▸ hq'⟩
         have hfx_W : apply fS ζ ∈ W_star := hfx_eq ▸ sep_mem_of_definable
           (by have := TransitiveModel.trans h1_mem_s hζ1; zfdef) (prod_mem h1_mem_s h2_mem_s)
-        exact (CaptureIteration.internal_ext hxS' hfx_W).mpr fun q hq ↦ by
+        exact (eq_iff_forall_mem hxS' hfx_W).mpr fun q hq ↦ by
           rw [hfx_eq, ZFSet.mem_sep]; exact hxiff q hq
       have hνeq := (apply_eq_of_mem (isFunction_of_isFunc hνf) hξν).symm
       obtain ⟨_, _, r₁, _, hg₁, hνe⟩ := hνrel ξ hξ
@@ -768,7 +770,7 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
     hBS_W ▸ prod_mem (M := W_κ) h1W_mem (prod_mem (M := W_κ) h1W_mem h2W_mem)
   let S_flat := ZFSet.sep (fun z ↦ ∃ ξ ∈ aleph1In W_κ, ∃ p ∈ apply fS ξ, z = ZFSet.pair ξ p) BS
   have hSf_W : S_flat ∈ W_κ := sep_mem_of_definable
-    ((by have := hfSW; have := h1W_mem; zfdef [CaptureIteration.apply_def (V := W_κ)] :
+    ((by have := hfSW; have := h1W_mem; zfdef :
       Definable1 W_κ fun z ↦ ∃ ξ ∈ aleph1In W_κ, ∃ X ∈ W_κ, X = apply fS ξ ∧ ∃ p ∈ X,
         z = ZFSet.pair ξ p).of_iff fun _ _ ↦ exists_congr fun ξ ↦ and_congr_right fun hξ ↦
       ⟨fun ⟨_, _, rfl, h⟩ ↦ h,

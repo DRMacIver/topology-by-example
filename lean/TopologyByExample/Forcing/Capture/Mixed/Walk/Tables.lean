@@ -41,7 +41,7 @@ theorem def_rest (ht : T ∈ V) (hf : F ∈ V) :
     Definable2 V fun j y ↦ y = rest T (apply F j) := by
   have hd : Definable2 V fun j y ↦ ∀ x ∈ V,
       x ∈ y ↔ x ∈ T ∧ (x = apply F j ∨ apply F j ∈ x) := by
-    zfdef [apply_def (V := V), apply_internal]
+    zfdef
   refine hd.of_iff fun ρ hρ ↦ ⟨fun h ↦ ZFSet.ext fun N ↦ ?_, fun h N _ ↦ ?_⟩
   · rw [rest, ZFSet.mem_sep]
     exact ⟨fun hn ↦ (h _ (trans (hρ 1) hn)).mp hn, fun hh ↦ (h _ (trans ht hh.1)).mpr hh⟩
@@ -65,7 +65,7 @@ theorem carriers : Series w.world.carrier fun n ↦ (w.near n).P := by
   have hd : Definable2 w.world.carrier fun k x ↦
       Read w.world.carrier (apply F k) fun B _ _ ↦ x = B := by
     unfold Read triple
-    zfdef [apply_def (V := w.world.carrier), apply_internal]
+    zfdef
   exact series_of_def hd (fun n ↦ (w.near n).P_mem) fun n x _ ↦ by rw [he, read_record]
 
 /-- All lifts at the supremum can be evaluated together. -/

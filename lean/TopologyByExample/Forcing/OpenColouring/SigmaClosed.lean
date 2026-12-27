@@ -110,7 +110,7 @@ theorem sigmaClosed_preserves_not_ocaSigmaK1HomIn (M : CTM.{u}) (P : ForcingPose
   have hW : W ∈ M.carrier := by
     refine hP.mem_of_subset_countable hG (prod_mem hω hS)
       (isCountableIn_prod hω hS isCountableIn_omega isCountableIn_finSeqs_omega) ?_ ZFSet.sep_subset
-    exact sep_mem_of_definable (M := (M.extend P hG).carrier) (by zfdef [def_app, app_mem])
+    exact sep_mem_of_definable (M := (M.extend P hG).carrier) (by zfdef)
       (prod_mem hωG hSG)
   have hWm {n s : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hs : s ∈ finSeqs ZFSet.omega) :
       ZFSet.pair n s ∈ W ↔ ∃ x ∈ apply C n, s ⊆ x := by

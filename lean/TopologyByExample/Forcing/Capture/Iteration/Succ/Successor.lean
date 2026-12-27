@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.TreeValue
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Pull
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Read
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Borel measurability of the pure projection at a successor
@@ -46,7 +47,7 @@ theorem witness_test (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     Test (M.extend _ hG).carrier X m (J.Witness i G s E) := by
   have h₁ : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
-  obtain ⟨F, hf, hh⟩ := read_supported hc hx hm he (hs.tail J.prev.mem J.mem (sub_succ i))
+  obtain ⟨F, hf, hh⟩ := read_supported hc hx hm he (hs.tail J.prev.mem J.mem (subset_insert_self i))
   obtain ⟨n, hn, hsn⟩ := hs.value J.last_mem (ZFSet.mem_irrefl i)
   have h := CaptureRank.successor (h₁ hx) hm ht hl (pull_borel L hx hm hG hf)
     (L.table.numbering.stem hn)
@@ -71,6 +72,6 @@ theorem successor (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
   have h₁ : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   refine (test_up hf.sub (h₁ hx) hm hw).of_iff fun t ht ↦ ?_
   rw [tuples_ext (h₁.trans hf.sub) hx hm] at ht
-  exact (J.prev.happens_rho J (sub_succ i) hG hH ht).symm
+  exact (J.prev.happens_rho J (subset_insert_self i) hG hH ht).symm
 
 end TopologyByExample.Forcing.CaptureSucc

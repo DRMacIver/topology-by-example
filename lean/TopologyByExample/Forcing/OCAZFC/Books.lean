@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Stages
 import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 
@@ -159,12 +160,6 @@ theorem exists_reindexed_name {τ c : ZFSet.{u}} (hτ : τ ∈ ocaNamesSeq M) (h
     ξ hξ _ (apply_mem_codomain hcf hξ) k hk rfl (pair_apply_mem (isFunction_of_isFunc hcf)
       ((dom_eq_of_isFunc hcf).symm ▸ hξ)))).symm
 
-/-- Membership of a pair in a function of the model with known domain. -/
-theorem pair_mem_iff_apply {a b f x v : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x v ∈ f ↔ v = apply f x :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩
-
 /-- Every name for a sequence of reals, with a condition and a name for a basis, is listed by a
 function in the model. -/
 theorem exists_listing {E p₁ τ τB : ZFSet.{u}} (hE : E ∈ M)
@@ -195,13 +190,13 @@ theorem exists_listing {E p₁ τ τB : ZFSet.{u}} (hE : E ∈ M)
     (prod_mem h1 (singleton_mem (TransitiveModel.trans h2 hi))) hcf
   obtain ⟨η, hη, he⟩ := hEs _ (ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨ht, hB⟩⟩)
   refine ⟨η, hη, t, TransitiveModel.trans ocaNamesX_mem ht,
-    (pair_mem_iff_apply hEf hη).mpr he.symm,
+    (pair_mem_iff_eq_apply hEf hη).mpr he.symm,
     fun k hk v _ ↦ ?_⟩
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M := omega_subset_aleph1In (zfNat_mem_omega 0)
   have hcv : apply c ∅ = i := apply_eq_of_mem (isFunction_of_isFunc hcf)
     (ZFSet.pair_mem_prod.mpr ⟨h0, ZFSet.mem_singleton.mpr rfl⟩)
-  rw [pair_mem_iff_apply ((mem_funsIn (prod_mem h1 hW2) hK).mp ht).2
-    (ZFSet.pair_mem_prod.mpr ⟨h0, hk⟩), pair_mem_iff_apply hτf
+  rw [pair_mem_iff_eq_apply ((mem_funsIn (prod_mem h1 hW2) hK).mp ht).2
+    (ZFSet.pair_mem_prod.mpr ⟨h0, hk⟩), pair_mem_iff_eq_apply hτf
       (ZFSet.pair_mem_prod.mpr ⟨hi, hk⟩), hts ∅ h0 k hk, hcv]
 
 section Decode
@@ -232,15 +227,15 @@ theorem exists_decoded (hp : p₁ ∈ fsDomain M (aleph2In M)) (hB : τB ∈ oca
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hαs hi⟩, hef.2⟩
   obtain ⟨τX, hX, hXs⟩ := exists_reindexed_name hτ he hef'
   refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hX, hB⟩⟩, e, he, hef, hes,
-    restrict f α, restrict_mem hf hαM, (pair_mem_iff_apply hgf hα).mpr hguess.symm, p₁,
+    restrict f α, restrict_mem hf hαM, (pair_mem_iff_eq_apply hgf hα).mpr hguess.symm, p₁,
     TransitiveModel.trans (fsDomain_mem h2) hp, τX, TransitiveModel.trans ocaNamesX_mem hX, τB,
     TransitiveModel.trans ocaNamesB_mem hB, rfl,
     fun ξ hξ i hi hei ↦ ?_⟩
   obtain ⟨t, ht, htE, hts⟩ := hfl i (hαs hi)
   refine ⟨apply f i, apply_mem_codomain hff (hαs hi), pair_mem_restrict.mpr
-    ⟨(pair_mem_iff_apply hff (hαs hi)).mpr rfl, hi⟩, t, ht, htE, fun k hk v hv ↦ ?_⟩
-  rw [hts k hk v hv, pair_mem_iff_apply ((mem_funsIn (prod_mem h1 hW2) hK).mp hX).2
-    (ZFSet.pair_mem_prod.mpr ⟨hξ, hk⟩), pair_mem_iff_apply hτf
+    ⟨(pair_mem_iff_eq_apply hff (hαs hi)).mpr rfl, hi⟩, t, ht, htE, fun k hk v hv ↦ ?_⟩
+  rw [hts k hk v hv, pair_mem_iff_eq_apply ((mem_funsIn (prod_mem h1 hW2) hK).mp hX).2
+    (ZFSet.pair_mem_prod.mpr ⟨hξ, hk⟩), pair_mem_iff_eq_apply hτf
       (ZFSet.pair_mem_prod.mpr ⟨hαs hi, hk⟩), hXs ξ hξ k hk,
     apply_eq_of_mem (isFunction_of_isFunc hef) hei]
 
@@ -259,14 +254,14 @@ theorem decoded_eq {I : ZFSet.{u}} (hI : I ∈ ocaInstances M) (hdec : OCADecode
   obtain ⟨hτM, hτf⟩ := (mem_funsIn (prod_mem h2 hW2) hK).mp hτ
   have hαs : α ⊆ aleph2In M := isOrdinal_aleph2In.isTransitive _ hα
   obtain ⟨e, he, hef, hes, h, hh, hgh, p, hp, τX, hX, τB', hB', rfl, hall⟩ := hdec
-  have hhe : h = restrict f α := ((pair_mem_iff_apply hgf hα).mp hgh).trans hguess
+  have hhe : h = restrict f α := ((pair_mem_iff_eq_apply hgf hα).mp hgh).trans hguess
   subst hhe
   have key (ξ) (hξ : ξ ∈ aleph1In M) (i) (hi : i ∈ α) (hei : ZFSet.pair ξ i ∈ e) :
       p = p₁ ∧ τB' = τB ∧ ∀ k ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}, ∀ v ∈ M,
         ZFSet.pair (ZFSet.pair ξ k) v ∈ τX ↔ ZFSet.pair (ZFSet.pair i k) v ∈ τ := by
     obtain ⟨η, hη, hiη, t, ht, htE, hts⟩ := hall ξ hξ i hi hei
     obtain ⟨t', ht', htE', hts'⟩ := hfl i (hαs hi)
-    have hηe := (pair_mem_iff_apply hff (hαs hi)).mp (pair_mem_restrict.mp hiη).1
+    have hηe := (pair_mem_iff_eq_apply hff (hαs hi)).mp (pair_mem_restrict.mp hiη).1
     subst hηe
     obtain ⟨rfl, hr⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hEf).2 _ _ _ htE htE')
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hr
@@ -278,13 +273,13 @@ theorem decoded_eq {I : ZFSet.{u}} (hI : I ∈ ocaInstances M) (hdec : OCADecode
   refine ⟨e, he, hef, fun i hi ↦ ?_, τX, hXN, rfl, fun ξ hξ k hk ↦ ?_⟩
   · obtain ⟨ξ, hξ, hei⟩ := hes i hi
     exact ⟨ξ, hξ, apply_eq_of_mem (isFunction_of_isFunc hef) hei⟩
-  · have hei := (pair_mem_iff_apply hef hξ).mpr rfl
+  · have hei := (pair_mem_iff_eq_apply hef hξ).mpr rfl
     have hi := apply_mem_codomain hef hξ
     have hx := ZFSet.pair_mem_prod.mpr ⟨hαs hi, hk⟩
     have hv := apply_mem_codomain hτf hx
     exact apply_eq_of_mem (isFunction_of_isFunc ((mem_funsIn (prod_mem h1 hW2) hK).mp hXN).2)
       (((key ξ hξ _ hi hei).2.2 k hk _ (TransitiveModel.trans hK hv)).mpr
-        ((pair_mem_iff_apply hτf hx).mpr rfl))
+        ((pair_mem_iff_eq_apply hτf hx).mpr rfl))
 
 end Decode
 
@@ -342,7 +337,7 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
     (hasInjectionIn_ocaInstances hGCH)
   replace hEs (I) (hI : I ∈ ocaInstances M) : ∃ β ∈ aleph2In M, apply E β = I :=
     let ⟨β, hβ, h⟩ := hEs I hI
-    ⟨β, hβ, ((pair_mem_iff_apply hEf hβ).mp h).symm⟩
+    ⟨β, hβ, ((pair_mem_iff_eq_apply hEf hβ).mp h).symm⟩
   obtain ⟨g, hg, hgf, hgs⟩ := exists_guessing_sequence hD
   have hn2 : zfNat.{u} 2 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   have hn0 : zfNat.{u} 0 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 0)
@@ -370,7 +365,7 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
             · exact h'.symm
             · exact (ZFSet.mem_asymm h h').elim
         subst this
-        exact (pair_mem_iff_apply hmaf hβ).mpr rfl
+        exact (pair_mem_iff_eq_apply hmaf hβ).mpr rfl
       · exact ⟨_, apply_mem_codomain hmaf hα, fun β hβ he ↦ (h ⟨β, hβ, he⟩).elim⟩
   have hdo : Definable2 M (fun α I ↦ OCADecoded M E g α I ∨
       ∀ I' ∈ ocaInstances M, ¬ OCADecoded M E g α I') := by
@@ -394,7 +389,7 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
     · rcases htags _ hs with ⟨h, -⟩ | ⟨-, h⟩
       · exact (not_countablyBounded_succ (TransitiveModel.trans h2 hβ) (ZFSet.mem_sep.mp h).2).elim
       · exact h
-    · exact ((pair_mem_iff_apply hmaf hβ).mp (hmaBs _ hs β hβ rfl)).trans hβF
+    · exact ((pair_mem_iff_eq_apply hmaf hβ).mp (hmaBs _ hs β hβ rfl)).trans hβF
   · obtain ⟨f, hf, hff, hfl⟩ := exists_listing hE hEf hEs hp hτ hB
     obtain ⟨α, hα, hb, hcl, hguess⟩ := hgs f hf hff P hP hcof hmono
     have hne := countablyBounded_nonempty hb

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneSidedCoding.Reading
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
@@ -36,7 +38,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit RowHitting
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  one_ne_empty not_free Open Corner uniform_nat mem_subsets finitelyDecisive_of_single)
+  not_free Open Corner uniform_nat mem_subsets finitelyDecisive_of_single)
 open LaverHitting (choices)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p q r s w D E F H θ N X : ZFSet.{u}}
@@ -218,7 +220,7 @@ theorem codePoset_rowPreserving {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY
     exact (hw (TransitiveModel.trans h5.1 hwN)).elim
   obtain ⟨c, hcV, h⟩ := S.exists_parameter hw
   have hinj := CoherentTree.hasInjectionIn_omega_of_not_finite (ForcingPoset.P_mem _) fun hf ↦
-    hc (CccPrecaliber.isCountableIn_of_finite (ForcingPoset.P_mem _) hf)
+    hc (isCountableIn_of_finite (ForcingPoset.P_mem _) hf)
   refine (ProperIteration.rowPreservingOn_of_param hinj hcV
     fun θ N hm hcN hP _ _ _ H hH _ hit p hpN hp ↦ ?_).rowPreservingFor
   obtain ⟨q, hq, hqp, hgen, htab⟩ := h θ N hm hcN hP H hH hit p hp hpN

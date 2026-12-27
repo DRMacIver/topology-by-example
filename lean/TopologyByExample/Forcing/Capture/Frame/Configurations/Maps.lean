@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable families of measurable maps
@@ -48,7 +50,7 @@ theorem Maps.union (h : Maps V X S A) (h' : Maps V X S K) : Maps V X S (A ∪ K)
 
 /-- Read a function through its graph. -/
 theorem row_iff (hf : ZFSet.IsFunc S U f) (ha : a ∈ S) : row f a x ↔ apply f a = x :=
-  ⟨fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hf) h, fun h ↦ h ▸ graph hf ha⟩
+  ⟨fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hf) h, fun h ↦ h ▸ pair_apply_mem_of_isFunc hf ha⟩
 
 namespace Base
 
@@ -62,7 +64,7 @@ theorem maps (hi : I ∈ V) (hc : IsCountableIn V I) (hd : Definable3 V R)
     ∃ A, Maps V X S A ∧ ∀ i ∈ I, ∃ f ∈ A, ∀ a ∈ S, R i a (apply f a) := by
   have hs := h.mem_S
   have hr : Definable2 V fun i f ↦ ∀ a ∈ S, R i a (apply f a) := by
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   obtain ⟨F, hF, hff, h'⟩ := exists_selector_of_definable hi (tuples_mem _ hs _ hs) hr
     fun i hii ↦ by
       have hiv := trans hi hii
@@ -74,8 +76,8 @@ theorem maps (hi : I ∈ V) (hc : IsCountableIn V I) (hd : Definable3 V R)
     intro f hf
     obtain ⟨i, hi⟩ := mem_ran.mp hf
     exact (ZFSet.pair_mem_prod.mp (hff.1 hi)).2
-  refine ⟨_, ⟨ran_mem hF, countable_range hi hc hF hff, hsub, fun f hf ↦ ?_⟩,
-    fun _ he ↦ ⟨_, mem_ran.mpr ⟨_, graph hff he⟩, h' _ he⟩⟩
+  refine ⟨_, ⟨ran_mem hF, isCountableIn_ran hi hc hF hff, hsub, fun f hf ↦ ?_⟩,
+    fun _ he ↦ ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff he⟩, h' _ he⟩⟩
   have hfun := ((mem_funsIn hs hs).mp (hsub hf)).2
   obtain ⟨i, hii, rfl⟩ := (CohenSymmetry.range_iff hff).mp hf
   refine Read.of_iff h.domain (ht _ hii) fun ρ hρ ↦ ?_

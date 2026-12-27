@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Preserved
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Guide
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Trace induction through one step
@@ -52,7 +53,7 @@ theorem below_succ (h : Preserved I.prev X) (hs : C.Sound f (insert j j)) (hm : 
   · exact CaptureLocate.self I hx hmem
   have hi' : i ⊆ j := (ZFSet.mem_insert_iff.mp hij).elim
     (fun e ↦ e ▸ (fun _ h ↦ h : j ⊆ j)) (I.prev.ord.isTransitive _)
-  exact compose hi' (sub_succ _) hs hm hx hmem (h.below i J hi' _ hmem) (hp _ hmem)
+  exact compose hi' (subset_insert_self _) hs hm hx hmem (h.below i J hi' _ hmem) (hp _ hmem)
 
 /-- Extend all the induction hypotheses using the data of the last step. -/
 theorem successor (h : Preserved I.prev X) (p : Presentation I X)

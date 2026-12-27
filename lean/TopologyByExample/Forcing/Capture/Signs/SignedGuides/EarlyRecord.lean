@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Run
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.Pledge
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Agreement of the decision schedule with the numberings
@@ -52,8 +53,7 @@ theorem locked : ∀ᶠ δ in clubs V, Locked S B Ω π (apply f δ) (early B r 
   have hω := omega_mem (M := V)
   have hd : Definable2 V R := by
     unfold R Decided height array CaptureGuides.Decides Requires row down
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   have he (ξ) (_ : ξ ∈ aleph1In V) (z) (hz : z ∈ ZFSet.prod ξ (early B r ξ)) :
       ∃ i ∈ aleph1In V, R z i := by
     obtain ⟨α, -, g, hg, rfl⟩ := ZFSet.mem_prod.mp hz
@@ -75,14 +75,14 @@ theorem confined : ∀ᶠ δ in clubs V, apply f δ ⊆ ZFSet.prod δ (early B r
   have hf := H.mem
   have hd : Definable2 V R := by
     unfold R height array
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
-  have ht : Definable2 V T := by unfold T; zfdef [hd, def_app, app_mem]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+  have ht : Definable2 V T := by unfold T; zfdef [hd]
   have he ξ (hξ : ξ ∈ aleph1In V) : ∃ η ∈ aleph1In V, T ξ η := by
     obtain ⟨hm, hc, hs⟩ := K.state_iff.mp (H.state hξ)
     refine bound_requests hm hc hd fun z hz ↦ ?_
     obtain ⟨α, hα, g, hg, rfl⟩ := ZFSet.mem_prod.mp (hs.sub hz)
-    simpa only [R, height, array, unpack_pair] using higher (K.levels.small hα) (hr.rank hg)
+    simpa only [R, height, array, unpack_pair] using exists_mem_aleph1In_above (K.levels.small hα)
+      (hr.rank hg)
   filter_upwards [club_limit V, club_closed ht he] with δ hδ hh z hz
   obtain ⟨ξ, hξ, he⟩ := H.low _ hδ.1 hδ.2 _ hz
   obtain ⟨η, hη, ht⟩ := hh ξ hξ

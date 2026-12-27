@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Sequence.Binary
@@ -210,15 +211,6 @@ private theorem HasRuns.exists_good (h : HasRuns N x) (hx : x ∈ N)
   obtain ⟨ξ, hξ, y, hy, hc⟩ := hr _ (ZFSet.omega_succ hn)
   exact (ZFSet.mem_sep.mp hξ).2 y (mem_ran.mpr ⟨ξ, hy⟩) hy n hn hkn
     (hc n (ZFSet.mem_insert _ _) fun _ h ↦ h)
-
-/-- An injective definable correspondence gives an injection. -/
-theorem hasInjectionIn_of_rel {R : ZFSet.{u} → ZFSet.{u} → Prop} {C X : ZFSet.{u}} (hC : C ∈ N)
-    (hX : X ∈ N) (hR : Definable2 N R) (h : ∀ A ∈ C, ∃ x ∈ X, R A x)
-    (hinj : ∀ A ∈ C, ∀ B ∈ C, ∀ x, R A x → R B x → A = B) : HasInjectionIn N C X := by
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hC hX hR h
-  refine ⟨F, hF, hFf, fun A hA B hB x _ hAx hBx ↦ hinj A hA B hB x ?_ ?_⟩
-  · exact apply_eq_of_mem (isFunction_of_isFunc hFf) hAx ▸ hFs A hA
-  · exact apply_eq_of_mem (isFunction_of_isFunc hFf) hBx ▸ hFs B hB
 
 /-- The least element `i ≥ n` of the support of `y`. -/
 private def Next (y n i : ZFSet.{u}) : Prop :=

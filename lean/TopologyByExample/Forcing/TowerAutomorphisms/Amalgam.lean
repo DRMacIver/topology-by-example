@@ -31,12 +31,6 @@ open TransitiveModel
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {K : Set ZFSet.{u}}
   {α β γ η ζ ν p p' r z L L' Lz : ZFSet.{u}} {n k : ℕ}
 
-theorem restrict_restrict {p : ZFSet.{u}} (h : β ⊆ γ) :
-    restrict (restrict p γ) β = restrict p β := by
-  ext x
-  simp only [mem_restrict]
-  exact ⟨fun ⟨⟨h1, _⟩, h2⟩ ↦ ⟨h1, h2⟩, fun ⟨h1, y, hy, h2⟩ ↦ ⟨⟨h1, y, h hy, h2⟩, y, hy, h2⟩⟩
-
 /-- A condition of a stage is its own restriction. -/
 theorem restrict_of_mem (hβ : B.Index β) (hp : p ∈ fsDomain N.carrier β) (h : β ⊆ γ) :
     restrict p γ = p := by
@@ -51,7 +45,7 @@ theorem Below.restrict (h : Below D B r p) (hα : B.Index α) (hr : r ∈ fsDoma
     Below D B (Forcing.restrict r γ) (Forcing.restrict p γ) := by
   refine ⟨fun x hx ↦ ?_, fun x hx hx2 K hK hrK ↦ ?_⟩ <;> obtain ⟨h1, h2⟩ := mem_dom_restrict.mp hx
   · exact mem_dom_restrict.mpr ⟨h.dom h1, h2⟩
-  · rw [restrict_restrict ((B.index_ordinal hγ).isTransitive _ h2)] at hrK
+  · rw [restrict_restrict_of_subset ((B.index_ordinal hγ).isTransitive _ h2)] at hrK
     rw [apply_restrict (cond_spec hα hr).1 (h.dom h1) h2, apply_restrict (cond_spec hα hp).1 h1 h2]
     exact h.rel x h1 hx2 K hK hrK
 

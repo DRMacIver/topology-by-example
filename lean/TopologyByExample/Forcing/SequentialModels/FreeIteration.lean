@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SequentialModels.MartinLast
 public import TopologyByExample.Forcing.SequentialModels.StageName
 import TopologyByExample.Forcing.Boolean.Extension
@@ -83,7 +84,7 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
       refine ⟨x, hm.mpr ⟨hβ, (ZFSet.pair_mem_prod.mp (hcf.1 hx)).2, .inl ⟨γ, hγ, rfl, hx⟩⟩,
         fun y hy ↦ ?_⟩
       rcases (hm.mp hy).2.2 with ⟨δ, -, he, hy⟩ | ⟨h', -⟩
-      · exact hu y (Book.succ_inj (Book.succ_inj he) ▸ hy)
+      · exact hu y (eq_of_insert_self_eq (eq_of_insert_self_eq he) ▸ hy)
       · exact (h' h).elim
     · refine ⟨∅, hm.mpr ⟨hβ, hs0, .inr ⟨h, rfl⟩⟩, fun y hy ↦ ?_⟩
       rcases (hm.mp hy).2.2 with ⟨δ, hδ, he, -⟩ | ⟨-, h'⟩
@@ -96,7 +97,7 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
   · rintro ⟨δ, -, h⟩
     exact hn _ h
   · rintro ⟨δ, -, h⟩
-    exact hn _ (Book.succ_inj h)
+    exact hn _ (eq_of_insert_self_eq h)
 
 /-! ### The chosen orders in the iteration -/
 
@@ -167,16 +168,6 @@ theorem sUnion_eq_self {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hn : 
     · exact (hn z h.symm).elim
     · rcases ZFSet.mem_insert_iff.mp h with rfl | h
       exacts [(ZFSet.mem_irrefl _ hz).elim, (ZFSet.mem_asymm h hz).elim]
-
-theorem sUnion_succ {α : ZFSet.{u}} (ho : ZFSet.IsOrdinal α) :
-    ZFSet.sUnion (insert α α) = α := by
-  ext z
-  rw [ZFSet.mem_sUnion]
-  constructor
-  · rintro ⟨y, hy, hz⟩
-    rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
-    exacts [hz, ho.isTransitive _ hy hz]
-  · exact fun hz ↦ ⟨α, ZFSet.mem_insert _ _, hz⟩
 
 /-- A countably bounded ordinal is not a successor. -/
 theorem ne_succ_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {α : ZFSet.{u}}
@@ -284,7 +275,7 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
     (ProperIteration.generic_upTo hG hβ)
   have hv2 : val (ProperIteration.upTo (S := mixed D hS hΛ hb) (insert α α) G)
       (D.pairName (insert α α) (P hβ).P (P hβ).le) = ZFSet.pair α Y :=
-    D.val_pairName hc hν hα hβ (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) (sUnion_succ hαo) hG
+    D.val_pairName hc hν hα hβ (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) (sUnion_insert_self hαo) hG
   rw [hv1, ← e1 hα] at hc1
   rw [hv2, ← e1 hβ] at hc2
   -- An order which prepares the relation.

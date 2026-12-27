@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Successor
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Lists
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Listing changes of the pure value
@@ -37,7 +38,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : CTM.{u}}
 
 variable {F : CaptureFan.System V.carrier}
 
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 /-- On a suitable set of children, the only possible new values are listed ones. -/
 def Safe (F : CaptureFan.System V.carrier) (H E L t s l : ZFSet.{u}) : Prop :=

@@ -53,8 +53,7 @@ theorem says_def (Q : ForcingFamily V D) (α : Requirement.{u})
   have ha := h.left
   have hb := h.right
   unfold Says
-  zfdef [Q.graph, relationGraph_def Q.one_mem h.domain, apply_def (V := V),
-    apply_internal (V := V)]
+  zfdef [Q.graph, relationGraph_def Q.one_mem h.domain]
   exact α.forced_term (.var 3) (.var 2) (.var 5) (.var 1) (.var 0)
     (.const (check_mem Q.one_mem h.first)) (.const (check_mem Q.one_mem h.second))
 

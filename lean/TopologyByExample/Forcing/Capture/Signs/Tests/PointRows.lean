@@ -75,7 +75,7 @@ theorem PointRows.splits_ch (h : PointRows S (tests V X S) (aleph1In V) Z)
 /-- Restricting the sign rows to natural numbers yields a small splitting family. -/
 theorem SplitsAt.splitting (h : SplitsAt V Z) (hz : Z ∈ V) : SplittingNumberEqAleph1In V := by
   have hd : Definable2 V fun δ n ↦ n ∈ apply Z δ := by
-    zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]
+    zfdef
   refine splitting_of_rows hd fun A ha hi ↦ ?_
   obtain ⟨δ, hδ, he⟩ := h A ha hi
   exact ⟨δ, hδ, by simpa using he true, by simpa using he false⟩

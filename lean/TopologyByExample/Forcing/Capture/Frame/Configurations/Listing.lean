@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Maps
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Patches
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Listing configurations from a parameter and constants
@@ -102,7 +103,7 @@ theorem maps_listing (hsec : Sections V X) (ha : Maps V X S A) (hf : f ∈ V)
     have h₂ := expr_internal h.mem_S (he 2)
     have hd : Definable2 V fun i z ↦ e 1 z = i ∧ row (apply f i) (e 0 z) (e 2 z) := by
       unfold row
-      zfdef [h₀.defn, h₀.mem, h₁.defn, h₁.mem, h₂.defn, h₂.mem, def_app, app_mem]
+      zfdef [h₀.defn, h₀.mem, h₁.defn, h₁.mem, h₂.defn, h₂.mem]
     have hp := h.closed.indexed h.mem_S omega_mem isCountableIn_omega hd fun i hi ↦ by
       have hm := ha.meas _ (apply_mem_codomain hff hi)
       exact alg.conj (alg.eq (he 1) (.const (h.domain.nat hi)))
@@ -111,7 +112,7 @@ theorem maps_listing (hsec : Sections V X) (ha : Maps V X S A) (hf : f ∈ V)
     exact ⟨fun ⟨i, hi, he, hr⟩ ↦ by simp only [he]; exact ⟨hi, hr⟩,
       fun ⟨hi, hr⟩ ↦ ⟨_, hi, rfl, hr⟩⟩
   have hfun := ((mem_funsIn h.mem_S h.mem_S).mp (ha.sub (apply_mem_codomain hff hi))).2
-  exact ⟨_, ⟨apply_mem_codomain hfun haa, hi, graph hfun haa⟩,
+  exact ⟨_, ⟨apply_mem_codomain hfun haa, hi, pair_apply_mem_of_isFunc hfun haa⟩,
     fun _ hx ↦ ((row_iff hfun haa).mp hx.2.2).symm⟩
 
 /-- The uniform listing required for the configuration frame. -/

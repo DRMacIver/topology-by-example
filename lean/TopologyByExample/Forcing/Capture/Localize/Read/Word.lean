@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Rows
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reading a word in a generic extension
@@ -47,7 +48,7 @@ theorem raw (hG : IsGeneric P G) (hh : H ∈ M.carrier) (hx : X ∈ M.carrier)
   have hs : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   have hd : Definable2 (M.extend _ hG).carrier fun a t ↦ a ∈ apply F t := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨E, he, hh⟩ := read hG (prod_mem hh ht)
     (pairSep_mem hd (hs hh) (hs ht)) Filling.pairSep_subset
   refine ⟨E, he, fun a ha t ht ↦ ?_⟩
@@ -78,7 +79,7 @@ theorem borel (ha : Alphabet M.carrier Y H) (hx : X ∈ M.carrier) (hm : m ∈ Z
   have ht' : t ∈ tuples (M.extend _ hG).carrier X m := by rw [tuples_ext hs hx hm]; exact ht
   have hff := hf.value (hs ha.values) ht'
   rw [h.value _ hp _ ht]
-  exact ⟨apply_eq_of_mem (isFunction_of_isFunc hff), fun e ↦ e ▸ graph hff hi⟩
+  exact ⟨apply_eq_of_mem (isFunction_of_isFunc hff), fun e ↦ e ▸ pair_apply_mem_of_isFunc hff hi⟩
 
 end Reads
 

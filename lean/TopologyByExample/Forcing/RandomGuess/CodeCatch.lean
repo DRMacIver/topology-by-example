@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.TreePoset.Model
@@ -320,8 +321,8 @@ theorem exists_catches : ∃ δ ∈ aleph1In V, ∀ (z : ℕ → ℕ → Bool) (
   have hrW := hm.model.trans hr
   have ho := isOrdinal_aleph1In (M := V)
   have h0 : ∅ ∈ aleph1In V := ho.isTransitive.mem_trans ZFSet.omega_zero omega_mem_aleph1In
-  have hz := nat_mem (V := W) 0
-  have hz1 := nat_mem (V := W) 1
+  have hz := zfNat_mem (M := W) 0
+  have hz1 := zfNat_mem (M := W) 1
   -- all sets of natural numbers in the submodel
   obtain ⟨b, hb, hbN⟩ := exists_rows_eq (W := W) (X := ZFSet.sep (fun w ↦ w ⊆ ZFSet.omega) N)
     (sep_mem_of_definable (by zfdef) hNW) (fun w hw ↦ (ZFSet.mem_sep.mp hw).2)

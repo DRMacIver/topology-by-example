@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.TreePoset.Poset
@@ -74,7 +75,7 @@ theorem CloseOn.exists_bound {l : ZFSet.{u}} (S : Setting V R l B) (L : UltraLis
         unfold Often at this
         push Not at this
         exact this
-  obtain ⟨ζ, hζ, hγζ, hβζ⟩ := exists_max hγ hβ
+  obtain ⟨ζ, hζ, hγζ, hβζ⟩ := exists_aleph1In_upper hγ hβ
   obtain ⟨α, hα, W, hW, hαW, -, hζα⟩ := hf.2 ζ hζ
   obtain ⟨η, hη, hηB, F, hF, hFk, hWF⟩ := hf.1 α hα W hW hαW
   obtain ⟨D, hD, hD1, hD2⟩ := S.between (co_mem hW) hF hWF

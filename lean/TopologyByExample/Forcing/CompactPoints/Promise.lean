@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 public import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -107,7 +108,7 @@ theorem exists_bound (hC : Close V R k I) (hfV : f ∈ V) (hf : IsPromise V R k 
         unfold Often at this
         push Not at this
         exact this
-  obtain ⟨ζ, hζ, hγζ, hβζ⟩ := exists_max hγ hβ
+  obtain ⟨ζ, hζ, hγζ, hβζ⟩ := exists_aleph1In_upper hγ hβ
   obtain ⟨α, hα, W, hW, hαW, -, hζα⟩ := hf.2 ζ hζ
   obtain ⟨η, hη, hηα, F, hF, hFk, hWF⟩ := hf.1 α hα W hW hαW
   obtain ⟨D, hD, hD1, hD2⟩ := S.between (co_mem hW) hF hWF

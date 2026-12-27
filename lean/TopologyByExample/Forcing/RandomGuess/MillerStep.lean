@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Tree
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.Switch
 public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.MillerFan
@@ -88,11 +89,6 @@ private noncomputable def stateSet (V : Set ZFSet.{u}) [TransitiveModel V] (T : 
     (N : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (StateR V T N) (ZFSet.prod (finSeqs ZFSet.omega) (ZFSet.prod (millerP V) (dats N)))
 
-private theorem pairs_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h1 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  have h2 := trans h h1
-  exact ⟨trans h2 (by simp), trans h2 (by simp)⟩
-
 private theorem stateSet_mem (hI : T.IsIn V) (hN : N ∈ V) : stateSet V T N ∈ V := by
   obtain ⟨hA, hW, hbad, -⟩ := hI
   have hω := omega_mem (M := V)
@@ -117,9 +113,10 @@ private theorem mem_stateSet (hN : N ∈ V) {z : ZFSet.{u}} : state v C z ∈ st
     obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
     refine ⟨c, W, D, Z, g, rfl, h1, h2, h3, h4, h5, h6, h7, h8, fun e he ↦
       ⟨_, ZFSet.mem_singleton.mpr rfl, fun m a h ↦ ?_⟩, tableR_iff.mp h10, (valB_iff h11).mp h12,
-      demand_iff.mpr h13, h14, fun z hz a ha ↦ h15 z hz a (pairs_mem (trans (trans hN h5) ha)).2 ha⟩
-    obtain ⟨a1, a2⟩ := pairs_mem (trans (trans hN h2) h)
-    exact h9 e he m (pairs_mem a1).2 a a2 h
+      demand_iff.mpr h13, h14, fun z hz a ha ↦ h15 z hz a (of_pair_mem (trans (trans hN h5) ha)).2
+      ha⟩
+    obtain ⟨a1, a2⟩ := of_pair_mem (trans (trans hN h2) h)
+    exact h9 e he m (of_pair_mem a1).2 a a2 h
   · rintro ⟨c, W, D, Z, g, rfl, h⟩
     have hv := (mem_millerP.mp h.cond).2.1 h.node
     have hc := zfNat_mem_omega.{u} c
@@ -174,8 +171,8 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
         Done T {T.W} (millerPoset V) t (zfNat i) (zfNat c) D' C' := by
   have hs {r y a D₁ : ZFSet.{u}} (hD : D₁ ∈ N) (hr : ZFSet.pair r (ZFSet.pair y a) ∈ D₁) :
       r ∈ V ∧ y ∈ V ∧ a ∈ V := by
-    obtain ⟨h1, h2⟩ := pairs_mem (trans (trans hN hD) hr)
-    exact ⟨h1, pairs_mem h2⟩
+    obtain ⟨h1, h2⟩ := of_pair_mem (trans (trans hN hD) hr)
+    exact ⟨h1, of_pair_mem h2⟩
   constructor
   · rintro ⟨v₁, -, C₁, -, c₁, -, W₁, -, D₁, -, Z₁, -, g₁, -, he, v₂, -, C₂, -, W₂, -, D₂, -, Z₂, -,
       g₂, -, he', h1, h2, h3, t, ht, h4, h5, h6, h7⟩
@@ -188,10 +185,10 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
     · constructor
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h.D_mem hr
-        exact (h2 r a1 e he m (pairs_mem a2).2 a a3).mp hr
+        exact (h2 r a1 e he m (of_pair_mem a2).2 a a3).mp hr
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h'.D_mem hr
-        exact (h2 r a1 e he m (pairs_mem a2).2 a a3).mpr hr
+        exact (h2 r a1 e he m (of_pair_mem a2).2 a a3).mpr hr
     · obtain ⟨a, -, h⟩ := h3 e he m hm hz
       exact ⟨a, h⟩
     · obtain rfl := ZFSet.mem_singleton.mp hρ
@@ -199,7 +196,7 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
       constructor
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h'.D_mem hr
-        exact (h8 r a1 m (pairs_mem a2).2 a a3).mp hr
+        exact (h8 r a1 m (of_pair_mem a2).2 a a3).mp hr
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs ht hr
         exact (h8 r a1 m a2 a a3).mpr hr
@@ -376,7 +373,7 @@ theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ
     · obtain ⟨q, a, h1, h2⟩ := hD.dense p hp _ hx
       exact ⟨q, a, h1, hmem.mpr (.inl ⟨hec, h2⟩)⟩
     · exact ⟨p, _, .refl hp, hmem.mpr (.inr ⟨hec, hp, hgm e m⟩)⟩
-  · obtain ⟨e, hec, rfl⟩ := mem_zfNat.mp he
+  · obtain ⟨e, hec, rfl⟩ := mem_zfNat_nat_iff.mp he
     constructor
     · intro hx
       obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (hD.sub hx)
@@ -394,8 +391,8 @@ theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ
     exact mem_wide.mpr ⟨he, hm, ha, hsm hx⟩
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     refine ⟨apply r (zfNat i), (h.below i).mem_left, h.below i, fun e he m hm ↦ ?_⟩
-    obtain ⟨e, -, rfl⟩ := mem_zfNat.mp he
-    obtain ⟨m, hmi, rfl⟩ := mem_zfNat.mp hm
+    obtain ⟨e, -, rfl⟩ := mem_zfNat_nat_iff.mp he
+    obtain ⟨m, hmi, rfl⟩ := mem_zfNat_nat_iff.mp hm
     refine ⟨_, hga e m, hgm e m, hmem.mpr ?_⟩
     rcases Nat.lt_or_ge e c with hec | hec
     · exact .inl ⟨hec, h.decides i e hec m hmi⟩
@@ -463,7 +460,7 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
       obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       exact zfNat_mem_iff.mpr ((hZ e m).mp h).1
-    · obtain ⟨e, hec, rfl⟩ := mem_zfNat.mp he
+    · obtain ⟨e, hec, rfl⟩ := mem_zfNat_nat_iff.mp he
       refine ⟨_, zfNat_mem_omega (n e), fun m hm ↦ ?_⟩
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       rw [hZ, zfNat_notMem, and_iff_right hec]

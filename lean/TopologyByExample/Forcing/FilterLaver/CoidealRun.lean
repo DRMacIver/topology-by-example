@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealReal
 public import TopologyByExample.Forcing.FilterLaver.CoidealStem
 
@@ -54,7 +55,7 @@ private theorem definable_good {P l Z L : ZFSet.{u}}
     DefinablePred N fun ρ ↦ Good P l Z L R (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have hω := omega_mem (M := N)
   unfold Good
-  zfdef [hR, dt_snoc (N := N) (.var 5) (.var 7)]
+  zfdef [hR, DefTerm.snoc (V := N) (.var 5) (.var 7)]
 
 section
 

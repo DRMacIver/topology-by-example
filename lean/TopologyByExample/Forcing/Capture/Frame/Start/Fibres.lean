@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
 public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Recovering a map from its Borel fibres
@@ -96,11 +97,11 @@ theorem words (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ha : Alphabet V Y H)
   obtain ⟨E, he, he'⟩ := h.table hx hm ha hf
   have hd : Definable2 V fun t w ↦ ∀ j ∈ ZFSet.omega.{u},
       ZFSet.pair j (apply w j) ∈ H ∧ t ∈ apply E (ZFSet.pair j (apply w j)) := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨g, hg, hgf, hg'⟩ := exists_selector_of_definable ht (funsIn_mem omega_mem hy) hd
     fun t ht ↦ by
       refine ⟨_, apply_mem_codomain hff ht, fun j hj ↦ ?_⟩
-      have hp := hs _ ht (graph (hh _ ht) hj)
+      have hp := hs _ ht (pair_apply_mem_of_isFunc (hh _ ht) hj)
       rw [he' _ _ hp]
       exact ⟨hp, ZFSet.mem_sep.mpr ⟨ht, rfl⟩⟩
   refine ⟨?_, hff, hs, fun j hj y hy ↦ (h.test_iff hx hm).mp (hf.fibres _ hj _ hy)⟩

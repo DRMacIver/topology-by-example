@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainData
 public import TopologyByExample.Forcing.ProperTreeAxiom.GenericPoints
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -110,19 +111,19 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
   have h𝒴 : 𝒴 ∈ N := union_mem hHN h𝒬
   let inn := ZFSet.pairSep (fun i j ↦ OffPt M.carrier R k (apply X j) i) I I
   have hinnd : Definable2 N fun i j ↦ OffPt M.carrier R k (apply X j) i := by
-    refine .bex' (.const hrN) (.and (.mem' (.pair (defTerm_apply hX (.var 2)) (.var 0)) ?_) ?_)
+    refine .bex' (.const hrN) (.and (.mem' (.pair (.apply (.const hX) (.var 2)) (.var 0)) ?_) ?_)
     · exact .const hRN
     · exact .mem' (.pair (.var 1) (.var 0)) (.const hkN)
   have hinn : inn ∈ N := pairSep_mem hinnd hIN hIN
   have hmi {i j : ZFSet.{u}} : ZFSet.pair i j ∈ inn ↔
-      i ∈ I ∧ j ∈ I ∧ OffPt M.carrier R k (apply X j) i := pair_mem_sep
+      i ∈ I ∧ j ∈ I ∧ OffPt M.carrier R k (apply X j) i := pair_mem_pairSep
   let Ok (b i : ZFSet.{u}) := (b ∈ H → Adh M.carrier R k b (In k i)) ∧
     (b ∈ 𝒬 → Meets M.carrier I R k z W H b i)
   have hOk : Definable2 N Ok := .and (.imp (.mem' (.var 0) (.const hHN)) had)
     (.imp (.mem' (.var 0) (.const h𝒬)) hmt)
   let ok := ZFSet.pairSep Ok 𝒴 I
   have hok : ok ∈ N := pairSep_mem hOk h𝒴 hIN
-  have hmo {b i : ZFSet.{u}} : ZFSet.pair b i ∈ ok ↔ b ∈ 𝒴 ∧ i ∈ I ∧ Ok b i := pair_mem_sep
+  have hmo {b i : ZFSet.{u}} : ZFSet.pair b i ∈ ok ↔ b ∈ 𝒴 ∧ i ∈ I ∧ Ok b i := pair_mem_pairSep
   have hfin : finSubsetsIn N I ∈ N := finSubsetsIn_mem hIN
   obtain ⟨θ, hθ, hθr, hθ1, hs⟩ := exists_regular_uncountable_cardinal_with
     (pair_mem (pair_mem hIN hfin) (pair_mem hWN h𝒴))

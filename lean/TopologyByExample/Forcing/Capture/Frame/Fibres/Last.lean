@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Fresh
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Projection
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Borel detection of large sections
@@ -37,7 +38,7 @@ theorem test_avoid (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm : m ∈ ZFSet.o
   have hv := trans (omega_mem (M := V)) hm
   have hi' := trans hv hi
   obtain ⟨v, he⟩ := Variable.projection hx hm ⟨i, hi⟩
-  have hf : Definable2 V fun y t ↦ apply t i ≠ y := by zfdef [def_app, app_mem]
+  have hf : Definable2 V fun y t ↦ apply t i ≠ y := by zfdef
   have h : Test V X m fun t ↦ ∀ y ∈ D, apply t i ≠ y := by
     refine Test.all hx hv hd hc hf fun y hy ↦ ?_
     obtain ⟨w, he'⟩ := Variable.const hx hv (hs hy)
@@ -62,7 +63,7 @@ theorem test_largeLast (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V)
   have hw := insert_mem hv hv
   have hn := ZFSet.omega_succ hm
   have hi := ZFSet.mem_insert m m
-  have he : Definable2 V fun i t ↦ apply t m ≠ apply t i := by zfdef [def_app, app_mem]
+  have he : Definable2 V fun i t ↦ apply t m ≠ apply t i := by zfdef
   have hne := Test.all hx hw hv (countable_index hm) he fun _ hj ↦
     test_ne hx hr hn hi (old_index _ hj)
   have hb := (Test.of_borel hx hw ha).and ((test_avoid hx hr hn hi hD).and hne hx hw) hx hw
@@ -78,6 +79,7 @@ theorem test_largeLast (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V)
   intro i hi e
   apply hout
   rw [e, ← he _ hi]
-  exact ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, graph ((mem_tuples hx hm).mp ht) hi⟩))
+  exact ZFSet.mem_union.mpr
+    (.inr (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc ((mem_tuples hx hm).mp ht) hi⟩))
 
 end TopologyByExample.Forcing.CaptureTraces

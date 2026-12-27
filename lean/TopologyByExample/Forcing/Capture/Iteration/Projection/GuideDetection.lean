@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Guide
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Passing detection through a quotient presentation
@@ -81,8 +82,8 @@ theorem Detects.of_guides (hc : HasCCC M.carrier J.poset) (hx : X ∈ M.carrier)
   obtain ⟨H, hH, hpos⟩ := positive_somewhere hc hx hm he.toCode hp
   have hg := J.prev_generic hH
   obtain ⟨Q, π, R, d, hd, tag⟩ := h _ hg
-  obtain ⟨k, hk, hpos'⟩ := hd _ hm _ (d.pull_borel (sub_succ _) hx hm he)
-    (d.positive_pull (sub_succ _) hH hx hm hpos)
+  obtain ⟨k, hk, hpos'⟩ := hd _ hm _ (d.pull_borel (subset_insert_self _) hx hm he)
+    (d.positive_pull (subset_insert_self _) hH hx hm hpos)
   refine ⟨_, hk, ?_⟩
   rintro ⟨D, hD, hs, ⟨a, ha, hi⟩, ht⟩
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem

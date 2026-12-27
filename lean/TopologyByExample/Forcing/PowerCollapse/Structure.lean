@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
@@ -140,9 +141,10 @@ private theorem exists_good {M : Set ZFSet.{u}} [TransitiveModel M] {B E I : ZFS
     (P := fun e s ↦ ∃ a ∈ M, ∃ b ∈ M, s = ZFSet.pair a b ∧ e ∈ a) hY hB (by zfdef) fun e he ↦ by
       obtain ⟨-, s, hsB, h⟩ := ZFSet.mem_sep.mp (hYP he)
       exact ⟨s, hsB, h⟩
-  refine ⟨ran f, ran_mem hf, ran_subset hff, hasInjectionIn_trans (ran_mem hf) hY aleph1In_mem
+  refine ⟨ran f, ran_mem hf, ran_subset_of_isFunc hff,
+    hasInjectionIn_trans (ran_mem hf) hY aleph1In_mem
     (hasInjectionIn_ran_of_func hY hf hff) hY1, .inr ⟨Y, hY, hΨ, fun e he ↦ ?_⟩⟩
-  exact ⟨apply f e, mem_ran.mpr ⟨e, pair_apply hff he⟩, hfs e he⟩
+  exact ⟨apply f e, mem_ran.mpr ⟨e, pair_apply_mem_of_isFunc hff he⟩, hfs e he⟩
 
 variable (M : CTM.{u}) {A : ZFSet.{u}} (hA : A ∈ M.carrier) {G : Set ZFSet.{u}}
   (hG : IsGeneric (collapseAleph2Poset M.carrier A hA) G)

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.RowCoding
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Extending coding conditions
@@ -73,11 +74,11 @@ theorem coding : RowCoding V B A e (Cnd V B A e Y) fun i T ↦ Ev fun k ↦ ZFSe
   · refine ⟨zfNat 1, zfNat_one_mem_two, fun p q hp h ↦ ev_iff.mpr ?_⟩
     filter_upwards [ev_iff.mp hp, h] with k h₁ h₂ hkA
     refine ⟨fun _ hh ↦ ?_, fun h ↦ (h hl).elim⟩
-    exact (h₂ hkA _ empty_mem_zfNat_two hh).elim ((h₁ hkA).1 hl) fun h ↦ one_ne_empty h.symm
+    exact (h₂ hkA _ empty_mem_zfNat_two hh).elim ((h₁ hkA).1 hl) fun h ↦ zfNat_one_ne_empty h.symm
   · refine ⟨∅, empty_mem_zfNat_two, fun p q hp h ↦ ev_iff.mpr ?_⟩
     filter_upwards [ev_iff.mp hp, h] with k h₁ h₂ hkA
     refine ⟨fun h ↦ (hl h).elim, fun _ hh ↦ ?_⟩
-    exact (h₂ hkA _ zfNat_one_mem_two hh).elim ((h₁ hkA).2 hl) one_ne_empty
+    exact (h₂ hkA _ zfNat_one_mem_two hh).elim ((h₁ hkA).2 hl) zfNat_one_ne_empty
 
 end Setting
 

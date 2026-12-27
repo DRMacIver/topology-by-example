@@ -43,8 +43,7 @@ def Agree (_L : LabelPlan K o Y E) (i A B : ZFSet.{u}) : Prop :=
 theorem def_agree : Definable3 M.carrier L.Agree := by
   have hy := L.alphabets
   unfold Agree
-  zfdef [C.augmentedP_def, C.augmentedP_internal, apply_def (V := M.carrier),
-    apply_internal (V := M.carrier), def_at]
+  zfdef [C.augmentedP_def, C.augmentedP_internal, def_at]
 
 theorem agree_iff {I : C.Iter f i} {a b : Variable Y I} (ha : a.Realizes A) (hb : b.Realizes B) :
     L.Agree i A B ↔ ∀ x, a.eval x = b.eval x := by
@@ -70,8 +69,7 @@ def Valid (i A : ZFSet.{u}) : Prop :=
 theorem def_valid : Definable2 M.carrier L.Valid := by
   have hy := L.alphabets
   unfold Valid
-  zfdef [C.augmentedP_def, C.augmentedP_internal, apply_def (V := M.carrier),
-    apply_internal (V := M.carrier), C.augLe_def K.book, def_at, L.def_agree]
+  zfdef [C.augmentedP_def, C.augmentedP_internal, C.augLe_def K.book, def_at, L.def_agree]
 
 theorem valid_iff (I : C.Iter f i) (ha : A ∈ M.carrier) :
     L.Valid i A ↔ ∃ a : Variable Y I, a.Realizes A := by

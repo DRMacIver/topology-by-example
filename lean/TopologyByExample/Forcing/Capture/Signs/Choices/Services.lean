@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Amalgam
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Reducing a Borel family of dense requirements to a countable one
@@ -70,7 +72,7 @@ theorem solutions_iff {R : ZFSet.{u}} (hr : R ⊆ P) :
 theorem solutions_mem (hs : S ∈ V) (hp : P ∈ V) (ha : A ∈ V) (hf : F ∈ V)
     (ht : T ∈ V) (hl : L ∈ V) (hm : M ∈ V) :
     solutions S P A F T L M ∈ V := by
-  have hg : group S F T L M ∈ V := sep_mem_of_definable (by zfdef [def_app, app_mem]) hs
+  have hg : group S F T L M ∈ V := sep_mem_of_definable (by zfdef) hs
   exact sep_mem_of_definable (by unfold Hit row; zfdef) hp
 
 theorem by_list (hs : S ∈ V) (hp : P ∈ V) (ha : A ∈ V)
@@ -81,18 +83,18 @@ theorem by_list (hs : S ∈ V) (hp : P ∈ V) (ha : A ∈ V)
   let R (M Y : ZFSet.{u}) := ∀ q ∈ P, q ∈ Y ↔ ∀ t ∈ S, apply F t ⊆ L → apply T t ⊆ M → Hit P A t q
   have hf := h.mem
   have ht := hu.mem
-  have hr : Definable2 V R := by unfold R Hit row; zfdef [def_app, app_mem]
+  have hr : Definable2 V R := by unfold R Hit row; zfdef
   obtain ⟨f, hfv, hff, hfr⟩ := exists_selector_of_definable hu.lists (powersetIn_mem hp) hr
     fun M hm ↦ ⟨_, (mem_powersetIn hp).mpr
       ⟨solutions_mem hs hp ha hf ht hl (trans hu.lists hm), ZFSet.sep_subset⟩,
       (solutions_iff ZFSet.sep_subset).mp rfl⟩
-  refine ⟨_, ran_mem hfv, ?_, countable_range hu.lists hu.count hfv hff, ?_⟩
+  refine ⟨_, ran_mem hfv, ?_, isCountableIn_ran hu.lists hu.count hfv hff, ?_⟩
   · intro Y hy
     obtain ⟨M, hm, rfl⟩ := (range_iff hff).mp hy
     exact apply_mem_codomain hff hm
   intro t ht hl
   obtain ⟨M, hm, hsub⟩ := hu.hits ht
-  refine ⟨_, mem_ran.mpr ⟨_, graph hff hm⟩, ?_⟩
+  refine ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hm⟩, ?_⟩
   rw [(solutions_iff ((mem_powersetIn hp).mp (apply_mem_codomain hff hm)).2).mpr (hfr _ hm)]
   refine ⟨fun p hp ↦ ?_, fun _ hq ↦
     (ZFSet.mem_sep.mp hq).2 t (ZFSet.mem_sep.mpr ⟨ht, hl, hsub⟩)⟩
@@ -113,7 +115,7 @@ theorem services (b : Base V c.X S) (f : Frame V S c.X (tests V c.X S))
   let R (L C : ZFSet.{u}) := ∀ t ∈ S, apply F t ⊆ L → ∃ Y ∈ C, Serves P A t Y
   have hr : Definable2 V R := by
     unfold R Serves Rich Hit row
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨C, hC, hsub, hc, hh⟩ := witness_union hF.lists hF.count
     (powersetIn_mem hP) hr fun L hl ↦ by
       obtain ⟨D, hd⟩ := contours (hF.slim hl)

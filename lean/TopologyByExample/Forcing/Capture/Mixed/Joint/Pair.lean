@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Extension
 public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -39,20 +40,15 @@ def pack (p q : ZFSet.{u}) : ZFSet.{u} :=
 /-- The unit of the product. -/
 theorem unit : pack (∅ : ZFSet.{u}) ∅ = ∅ := by simp [pack]
 
-/-- An ordered pair is nonempty. -/
-theorem nonempty_pair (p q : ZFSet.{u}) : ZFSet.pair p q ≠ ∅ := by
-  have h : ({p} : ZFSet.{u}) ∈ ZFSet.pair p q := ZFSet.mem_insert _ _
-  exact fun he ↦ ZFSet.notMem_empty _ (he ▸ h)
-
 /-- Each code determines both entries. -/
 theorem pack_eq : pack p q = pack r t ↔ p = r ∧ q = t := by
   unfold pack
   split <;> split
   · grind
   · rename_i h h'
-    simp [Ne.symm (nonempty_pair r t)]
+    simp [Ne.symm (pair_ne_empty r t)]
     grind
-  · simp [nonempty_pair p q]
+  · simp [pair_ne_empty p q]
     grind
   · exact ZFSet.pair_inj
 

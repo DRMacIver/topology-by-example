@@ -122,20 +122,20 @@ theorem exists_settledFam_of_late (hA : A ∈ V) (hD : IsFamily Q A D) (hp : p �
     refine ⟨pairSep_mem (by zfdef) hP hA, fun z hz ↦ ?_, fun {s t F} hs hts ↦ ?_⟩
     · obtain ⟨s, hs, F, hF, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hs, hF⟩
-    · obtain ⟨-, hF, h⟩ := pair_mem_sep.mp hs
-      exact pair_mem_sep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
+    · obtain ⟨-, hF, h⟩ := pair_mem_pairSep.mp hs
+      exact pair_mem_pairSep.mpr ⟨hts.mem_left, hF, h.imp (hD.down · hts)
         fun h r hr hrt ↦ h r hr (ForcingPoset.Le.trans (poset := Q) hrt hts)⟩
   obtain ⟨q, hqp, β, hβ, hq⟩ := h D' hD' fun _ _ r hr _ c hc ↦ by
     by_cases hrp : ∃ s ∈ Q.P, ZFSet.pair s r ∈ Q.le ∧ ZFSet.pair s p ∈ Q.le
     · obtain ⟨s, hs, hsr, hsp⟩ := hrp
       obtain ⟨t, ht, hts, F, hF, hcF, htF⟩ := hl s hs hsp c hc
-      exact ⟨t, ht, hts.trans hsr, F, hF, hcF, pair_mem_sep.mpr ⟨ht, hF, .inl htF⟩⟩
+      exact ⟨t, ht, hts.trans hsr, F, hF, hcF, pair_mem_pairSep.mpr ⟨ht, hF, .inl htF⟩⟩
     · push Not at hrp
       obtain ⟨-, -, -, F, hF, hcF, -⟩ := hl p hp (.refl hp) c hc
-      exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_sep.mpr ⟨hr, hF, .inr hrp⟩⟩
+      exact ⟨r, hr, .refl hr, F, hF, hcF, pair_mem_pairSep.mpr ⟨hr, hF, .inr hrp⟩⟩
   refine ⟨q, hqp, β, hβ, fun a ha hβa n hn r hr hrq ↦ ?_⟩
   obtain ⟨s, hs, hsr, F, hF, haF, hsF⟩ := hq a ha hβa n hn r hr hrq
-  exact ⟨s, hs, hsr, F, hF, haF, (pair_mem_sep.mp hsF).2.2.resolve_right fun h ↦
+  exact ⟨s, hs, hsr, F, hF, haF, (pair_mem_pairSep.mp hsF).2.2.resolve_right fun h ↦
     h s hs (Q.le_refl s hs) (hsr.trans (hrq.trans hqp))⟩
 
 /-- **Criterion.** A system which is hit by single points stays so in the extension if families of

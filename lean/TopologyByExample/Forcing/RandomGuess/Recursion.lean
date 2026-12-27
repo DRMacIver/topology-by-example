@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Model.Naturals
@@ -86,8 +87,8 @@ private theorem exists_rows {P ι α r : ZFSet.{u}} (hP : P = powersetIn V ZFSet
   have h0V := h0.mem
   have h1V := h1.mem
   have h2V := h2.mem
-  have hn0 := nat_mem (V := V) 0
-  have hn1 := nat_mem (V := V) 1
+  have hn0 := zfNat_mem (M := V) 0
+  have hn1 := zfNat_mem (M := V) 1
   have hfn := isFunction_of_isFunc hff
   have hrn := isFunction_of_isFunc hrf
   let E (q : ZFSet.{u}) : Prop := ∃ x ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u},

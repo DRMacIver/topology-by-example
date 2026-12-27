@@ -113,8 +113,7 @@ theorem match_change (hi : i ∈ indices S B Ω) (hj : j ∈ indices S B Ω) (hx
   have hy' := trans K.stored.domain hy
   have hd : Definable1 V fun l ↦ read π γ i x l = read π γ j y l := by
     unfold read atLetter down array height
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   rw [← change H hγ hδ h hd]
   refine congr (H.ultra _ hδ) fun l hl ↦ ?_
   unfold read
@@ -139,7 +138,7 @@ theorem fixed_iff (hi : i ∈ indices S B Ω) (hx : x ∈ S) (hz : z ∈ S)
   have hz' := trans K.stored.domain hz
   have hd : Definable1 V fun l ↦ atLetter (array i) x l = z := by
     unfold atLetter array
-    zfdef [def_app, app_mem, internal_right.mem, internal_right.defn]
+    zfdef [internal_right.mem, internal_right.defn]
   exact (change H (components hi).1 hγ ha hd).symm
 
 theorem match_test (hi : i ∈ indices S B Ω) (hj : j ∈ indices S B Ω) :

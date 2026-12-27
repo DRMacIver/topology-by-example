@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.JointNames
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.LabelSelection
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Suffix choices and guide labels
@@ -64,7 +65,7 @@ theorem exists_choice (hc : C.Sound f (insert j j)) (ht : T ∈ M.carrier)
     (hl : LabelLaw Q T T' (apply (W.eval hg) k) (Z.eval hg) k) :
     ∃ z ∈ T', B.Choice Z hg hh hx T T' E z := by
   have hs := pattern_of_generic (C := C) hh
-  obtain ⟨y, hy, hys, hd⟩ := I.total_slice (hs.tail I.prev.mem I.mem (sub_succ _)) hc he
+  obtain ⟨y, hy, hys, hd⟩ := I.total_slice (hs.tail I.prev.mem I.mem (subset_insert_self _)) hc he
   obtain ⟨a, hr, -⟩ := B.read_slice hg hQ hs ht he hy hys hd
   obtain ⟨z, hz, ha⟩ := hl.total a _ hr
   have hv : (M.extend _ hg).carrier ⊆ (M.extend _ hx).carrier := by
@@ -105,7 +106,7 @@ theorem eq_iff {w} (h : B.LocalLabel Z hg hh hQ T T' E k z)
     (ha : Answers I.prev I) (hc : C.Sound f (insert j j))
     (hk : k ∈ C.indices) (hsk : ZFSet.pair j k ∈ System.total hh) (ht : T ∈ M.carrier)
     {a b : I.augmented.ElementName T} (ha' : a.Realizes E) (hb : b.Realizes F) :
-    z = w ↔ hx.point (ha.pureHom (sub_succ _) (a.name.equal b.name)) := by
+    z = w ↔ hx.point (ha.pureHom (subset_insert_self _) (a.name.equal b.name)) := by
   obtain ⟨hz, c, hr, _, hc', hw⟩ := h
   obtain ⟨hw', d, hr', _, hd', hu⟩ := h'
   exact (hl.eq c d _ _ hc' hd' _ hz hw _ hw' hu).trans

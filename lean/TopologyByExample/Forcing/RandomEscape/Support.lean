@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.AddOmegaTwo.Closed
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import TopologyByExample.Forcing.PPoint.Recursion
@@ -124,7 +125,7 @@ theorem common_bound (hd : D ∈ M) (hi : I ∈ M) (hc : IsCountableIn M I)
     ∃ Y ∈ cntSubsetsIn M D, ∀ i ∈ I, R i Y := by
   obtain ⟨f, hf, hff, hsel⟩ := exists_selector_of_definable hi (cntSubsetsIn_mem hd) hr hex
   refine ⟨_, union_values hd hi hc hf hff, fun i h ↦ hm _ _ _ ?_ (hsel i h)⟩
-  exact fun _ ht ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hff h⟩, ht⟩
+  exact fun _ ht ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff h⟩, ht⟩
 
 private theorem condition_bound (he : e ∈ M)
     (hf : ZFSet.IsFunc (aleph2In M)
@@ -153,7 +154,7 @@ private theorem condition_bound (he : e ∈ M)
     refine ⟨_, union_values hd hB isCountableIn_rndBinSeqs ht htf, ?_⟩
     intro η hη s hs t h
     obtain rfl := hfn.2 β ξ η hξ hη
-    exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph htf hs⟩, h⟩
+    exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc htf hs⟩, h⟩
   obtain ⟨Y, hy, h⟩ := common_bound hd (dom_mem hpm)
     (isCountableIn_of_isFiniteIn (dom_mem hpm) hfin) dr
     (fun _ _ _ hwy hw ξ hξ s hs t ht ↦ hwy (hw ξ hξ s hs t ht)) hex
@@ -196,7 +197,7 @@ theorem exists_hereditary (he : e ∈ M)
     have hns := isOrdinal_omega.isTransitive _ hn
     obtain ⟨hu, hus, huc⟩ := (mem_cntSubsetsIn hd).mp
       (union_values hd hnm (isCountableIn_of_subset hnm hw hns isCountableIn_omega)
-        (restrict_mem hm hnm) (restrict_func hff hns))
+        (restrict_mem hm hnm) (isFunc_restrict_of_subset hff hns))
     obtain ⟨Y, hy, h⟩ := common_bound hd hu huc dr
       (fun _ _ _ hwy h β ξ hξ s hs t ht ↦ hwy (h β ξ hξ s hs t ht))
       (fun _ hp ↦ condition_bound he hf (hus hp))
@@ -208,14 +209,15 @@ theorem exists_hereditary (he : e ∈ M)
     exact ZFSet.mem_union.mpr (.inr (h p (ZFSet.mem_sUnion.mpr ⟨W, hW, hp⟩)
       β ξ hξ s hs t ht))
   refine ⟨_, union_values hd hw isCountableIn_omega hm hff, ?_, ?_⟩
-  · exact fun _ ht ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hff ZFSet.omega_zero⟩,
+  · exact fun _ ht ↦ ZFSet.mem_sUnion.mpr ⟨_,
+      mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff ZFSet.omega_zero⟩,
       (hstep _ ZFSet.omega_zero).1 ht⟩
   intro p hp β ξ hξ s hs t ht
   obtain ⟨W, hW, hp⟩ := ZFSet.mem_sUnion.mp hp
   obtain ⟨n, hn⟩ := mem_ran.mp hW
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hff.1 hn)).1
   have hnext := zfNat_mem_omega.{u} (k + 1)
-  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hff hnext⟩,
+  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hnext⟩,
     (hstep _ hnext).2 W (mem_ran.mpr ⟨_, pair_mem_restrict.mpr
       ⟨hn, ZFSet.mem_insert _ _⟩⟩) p hp β ξ hξ s hs t ht⟩
 

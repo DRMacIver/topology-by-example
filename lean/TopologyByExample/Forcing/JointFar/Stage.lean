@@ -78,7 +78,7 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
     have h0 : ∅ ∉ T.poset.P := fun h ↦ by
       obtain ⟨x, -, y, -, h⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset
         (show ∅ ∈ jconds _ _ _ _ _ from h))
-      exact pair_ne_empty h.symm
+      exact pair_ne_empty _ _ h.symm
     refine ⟨addTop T.poset h0, rfl, isPicIn_addTop T.isPicIn, totallyProper_addTop T.totallyProper,
       fun R hR hs hf hsp H hH ↦ ?_⟩
     by_cases hn : NoFree K.carrier R
@@ -168,7 +168,7 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
     twoStep_isPicIn rfl (isPicIn_addTop isPicIn_infPoset) hD1
   have h0 : ∅ ∉ (twoStepPoset N I D).P := fun h ↦ by
     obtain ⟨x, -, y, -, h⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset (show ∅ ∈ twoStepP N I D from h))
-    exact pair_ne_empty h.symm
+    exact pair_ne_empty _ _ h.symm
   refine ⟨addTop _ h0, rfl, isPicIn_addTop hpic,
     totallyProper_addTop (twoStep_totallyProper hI hD2 hpic.proper), fun R hR hRP hRf hRs H hH ↦ ?_⟩
   obtain ⟨H', hH', he⟩ := exists_generic_of_addTop hH

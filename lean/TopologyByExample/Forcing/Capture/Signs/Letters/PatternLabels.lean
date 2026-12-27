@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedFamilies
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Projected labels at a prescribed pattern
@@ -45,7 +46,7 @@ theorem follows_total_tail {i : ZFSet.{u}} {hi : i ∈ M.carrier} (hj : j ∈ M.
 namespace GuideLink
 
 variable {B : GuideLink I W Y} {ha : Answers I.prev I}
-  {K : GermMap (ha.pureHom (sub_succ _)) T T'}
+  {K : GermMap (ha.pureHom (subset_insert_self _)) T T'}
   (p : B.Selects Z K) (hg : IsGeneric I.prev.poset G)
   {Q : ForcingPoset (M.extend _ hg).carrier} (hQ : GuideCover Q C.indices (W.eval hg))
   (hc : C.Sound f (insert j j)) (hs : C.Pattern j s)
@@ -58,8 +59,8 @@ theorem Selects.at_pattern (ht : T ∈ M.carrier) (hk : ZFSet.pair j k ∈ s)
     (a : I.augmented.ElementName T) :
     ∃ b : Q.ElementName T, (∀ x, b.eval x = a.eval (B.assignedPoint hg hQ hc hs x)) ∧
       ∃ F, b.Realizes F ∧ LabelAt (Z.eval hg) k F
-        ((K.label a).eval (hs.point (hc.cut (sub_succ _)) ⟨G, hg⟩)) := by
-  have hx := hs.joint (hc.cut (sub_succ _)) hg
+        ((K.label a).eval (hs.point (hc.cut (subset_insert_self _)) ⟨G, hg⟩)) := by
+  have hx := hs.joint (hc.cut (subset_insert_self _)) hg
   have hh : IsGeneric (C.sys.tail I.prev.mem) (C.follows j s) := by
     have h := (prod_generic_split hx).2.1
     rwa [preimage_right hg hx] at h
@@ -76,7 +77,7 @@ theorem Selects.at_pattern (ht : T ∈ M.carrier) (hk : ZFSet.pair j k ∈ s)
     _, hf, p.label_at ht hg hh hx hQ hsk hl he hf ?_⟩
   intro x t
   unfold assigned
-  rw [follows_total_tail I.mem (sub_succ _) hh]
+  rw [follows_total_tail I.mem (subset_insert_self _) hh]
   exact hr x t
 
 end GuideLink

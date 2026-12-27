@@ -389,7 +389,7 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
   have hEm {t X} (ht : t ∈ finSeqs ZFSet.omega.{u}) (hX : X ∈ parts V ZFSet.omega) :
       ∀ G ∈ finSets V, ZFSet.pair (ZFSet.pair t X) G ∈ E ↔
         ∃ x ∈ aleph1In V, (x ∈ G ∧ ∀ y ∈ G, y = x) ∧ Weak V T A D t X x := by
-    refine fun G hG ↦ pair_mem_sep.trans ⟨fun ⟨_, _, t', _, X', _, he, h⟩ ↦ ?_, fun h ↦
+    refine fun G hG ↦ pair_mem_pairSep.trans ⟨fun ⟨_, _, t', _, X', _, he, h⟩ ↦ ?_, fun h ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨ht, hX⟩, hG, t, ht, X, hX, rfl, h⟩⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact h
@@ -401,7 +401,7 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
   have hCm {t} (ht : t ∈ finSeqs ZFSet.omega.{u}) : ∀ Y ∈ parts V ZFSet.omega,
       ∀ x ∈ aleph1In V, ∀ n ∈ ZFSet.omega.{u},
         ZFSet.pair Y (ZFSet.pair t (ZFSet.pair x n)) ∈ C ↔ PutAt V T A D x n (code t Y) := by
-    refine fun Y hY x hx n hn ↦ pair_mem_sep.trans
+    refine fun Y hY x hx n hn ↦ pair_mem_pairSep.trans
       ⟨fun ⟨_, _, t', _, x', _, n', _, he, q, _, hq, h⟩ ↦ ?_, fun h ↦ ⟨hY,
         ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩⟩, t, ht, x, hx, n, hn, rfl,
           _, code_mem_pow (trans hF ht) (trans hI hY), rfl, h⟩⟩

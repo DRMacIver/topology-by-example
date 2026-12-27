@@ -32,7 +32,7 @@ namespace TopologyByExample.Forcing.PointProduct
 
 open TransitiveModel TreePoset PPointLimit ProperIteration PartitionTight
 open FarRelationRows (fst snd fst_pair snd_pair fst_mem snd_mem definable_fst definable_snd
-  defTerm_fst defTerm_snd definable_apply)
+  defTerm_fst defTerm_snd)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {X τ φ J K K₁ K₂ O a' g g' h k p q r t x y y₁ y₂ z θ ξ η : ZFSet.{u}}
@@ -78,11 +78,10 @@ private theorem definable_step {G G' : ZFSet.{u}} (hK : K ∈ V) (hG : G ∈ V) 
   have h5 := definable_held hX hy₂
   have h6 := definable_fits hX
   unfold Step Core Lost
-  zfdef [h1, h2, h3, h4, h5, h6, definable_sup, definable_pro, definable_apply hh] <;>
+  zfdef [h1, h2, h3, h4, h5, h6, definable_sup, definable_pro] <;>
     first
     | exact fun _ ↦ sup_mem
     | exact fun _ ↦ pro_mem
-    | exact fun _ ↦ apply_mem hh
 
 /-- What we need to know about the isomorphism and the limits. -/
 structure Frame (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J θ K₁ K₂ h y₁ y₂ : ZFSet.{u}) :
@@ -262,8 +261,8 @@ theorem hasPairedMasters : HasPairedMasters V S.poset := by
   have hfr := ran_mem hfV
   let a' := ZFSet.sep (fun w ↦ ∃ x ∈ ran f, w ∈ sup (fst x) ∨ w ∈ sup (apply h (fst x))) τ
   have ha'V : a' ∈ V := sep_mem_of_definable (by
-    zfdef [definable_sup, definable_fst, definable_apply hhV] <;>
-      first | exact fun _ ↦ sup_mem | exact fun _ ↦ fst_mem | exact fun _ ↦ apply_mem hhV) hτ
+    zfdef [definable_sup, definable_fst] <;>
+      first | exact fun _ ↦ sup_mem | exact fun _ ↦ fst_mem) hτ
   have ha' {w} : w ∈ a' ↔ ∃ n, w ∈ sup (P n) ∨ w ∈ sup (apply h (P n)) := by
     rw [ZFSet.mem_sep]
     constructor

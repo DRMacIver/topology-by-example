@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Names
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Internal sequences of row supports
@@ -94,7 +95,7 @@ theorem graph_on (hf : Internal M f) (ha : A ∈ M) (hb : B ∈ M)
     ∃ g ∈ M, ZFSet.IsFunc A B g ∧ ∀ x ∈ A, apply g x = f x := by
   obtain ⟨g, hg, hgf, he⟩ := Singular.select_rel ha hb hf.definable
     (fun x hx ↦ ⟨_, h x hx, rfl⟩)
-  exact ⟨g, hg, hgf, fun x hx ↦ he _ _ (graph hgf hx)⟩
+  exact ⟨g, hg, hgf, fun x hx ↦ he _ _ (pair_apply_mem_of_isFunc hgf hx)⟩
 
 end Internal
 
@@ -122,7 +123,7 @@ theorem row_countable (hk : κ ∈ M) (hd : D ∈ M) (hc : IsCountableIn M D)
   obtain ⟨hfm, hff⟩ := (mem_funsIn (prod_mem hk hd) ha).mp hf
   refine nice_support hk hs (isCountableIn_prod (singleton_mem him) hd
     (isCountableIn_singleton him) hc) ((mem_funsIn hs ha).mpr
-      ⟨restrict_mem hfm hs, restrict_func hff ?_⟩)
+      ⟨restrict_mem hfm hs, isFunc_restrict_of_subset hff ?_⟩)
   intro z hz
   obtain ⟨i', hi', d, hd', rfl⟩ := ZFSet.mem_prod.mp hz
   exact ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_singleton.mp hi').symm ▸ hi, hd'⟩

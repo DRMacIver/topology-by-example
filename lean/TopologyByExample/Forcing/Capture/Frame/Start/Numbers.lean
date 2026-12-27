@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Numbering the letters in a Borel map
@@ -46,14 +47,15 @@ theorem number_words (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ha : Alphabet V Y 
     apply_mem_codomain (hf.value ha.values ht) hj
   have hh : Definable2 V fun t g ↦ ∀ j ∈ ZFSet.omega,
       R j (apply (apply F t) j) (apply g j) := by
-    zfdef [hr.defn, def_app, app_mem]
+    zfdef [hr.defn]
   obtain ⟨E, he, hef, he'⟩ := exists_selector_of_definable ht (funsIn_mem hω hω) hh
     fun t ht' ↦ by
       have htv := trans ht ht'
       have hu : Definable2 V fun j k ↦ R j (apply (apply F t) j) k := by
-        zfdef [hr.defn, def_app, app_mem]
+        zfdef [hr.defn]
       obtain ⟨g, hg, hgf, he⟩ := exists_selector_of_definable hω hω hu fun j hj ↦
-        hr.total _ hj _ (hs _ ht' _ hj) (hf.allowed _ ht' (graph (hf.value ha.values ht') hj))
+        hr.total _ hj _ (hs _ ht' _ hj)
+          (hf.allowed _ ht' (pair_apply_mem_of_isFunc (hf.value ha.values ht') hj))
       exact ⟨_, (mem_funsIn hω hω).mpr ⟨hg, hgf⟩, he⟩
   refine ⟨_, ⟨he, hef, fun t ht p hp ↦ ?_, fun j hj k hk ↦ ?_⟩, he'⟩
   · have hg := ((mem_funsIn hω hω).mp (apply_mem_codomain hef ht)).2

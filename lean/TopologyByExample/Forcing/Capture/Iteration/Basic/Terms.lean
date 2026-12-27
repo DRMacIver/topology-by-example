@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Entries and guides in the coherent iteration
@@ -28,30 +29,6 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {E p q x y i n ξ : ZFSet.{u}}
-
-/-- Extensionality in the transitive model. -/
-theorem internal_ext (hx : x ∈ V) (hy : y ∈ V) :
-    x = y ↔ ∀ z ∈ V, z ∈ x ↔ z ∈ y := by
-  refine ⟨fun h ↦ by rw [h]; exact fun _ _ ↦ Iff.rfl, fun h ↦ ?_⟩
-  exact ZFSet.ext fun z ↦ ⟨fun Hz ↦ (h z (trans hx Hz)).mp Hz,
-    fun Hz ↦ (h z (trans hy Hz)).mpr Hz⟩
-
-/-- The graph of application, with output variable first. -/
-theorem apply_def : Definable3 V (fun y f i ↦ y = apply f i) := by
-  have h : Definable3 V (fun y f i ↦ ∀ z ∈ V, z ∈ y ↔ ∃ b ∈ V,
-      ZFSet.pair i b ∈ f ∧ z ∈ b) := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ?_
-  change (∀ z ∈ V, z ∈ ρ 0 ↔ ∃ b ∈ V, ZFSet.pair (ρ 2) b ∈ ρ 1 ∧ z ∈ b) ↔
-    ρ 0 = apply (ρ 1) (ρ 2)
-  rw [internal_ext (hρ 0) (apply_mem (hρ 1) (hρ 2))]
-  refine forall₂_congr fun z _ ↦ iff_congr Iff.rfl ?_
-  rw [apply, ZFSet.mem_sUnion]
-  exact ⟨fun ⟨b, _, hb, hz⟩ ↦ ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, hb⟩, hb⟩, hz⟩,
-    fun ⟨b, hb, hz⟩ ↦ ⟨b, trans (ran_mem (hρ 1)) (ZFSet.mem_sep.mp hb).1,
-      (ZFSet.mem_sep.mp hb).2, hz⟩⟩
-
-/-- Application is internal, in the format used for definable terms. -/
-theorem apply_internal : ∀ f ∈ V, ∀ i ∈ V, apply f i ∈ V := fun _ hf _ hi ↦ apply_mem hf hi
 
 open CapturePatterns
 variable {wide : Bool} {A : ZFSet.{u}}
@@ -99,7 +76,7 @@ theorem guideOn_def (hA : A ∈ V) : Definable2 V (fun g p ↦ g = guide p A) :=
       z = ZFSet.pair i n ∧ ∃ ξ ∈ V, ZFSet.pair i (ZFSet.pair n ξ) ∈ p) := by zfdef
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 0 = guide (ρ 1) A
-  rw [internal_ext (hρ 0) (guideOn_mem hA (hρ 1))]
+  rw [eq_iff_forall_mem (hρ 0) (guideOn_mem hA (hρ 1))]
   refine forall₂_congr fun z _ ↦ iff_congr Iff.rfl ?_
   rw [guide, ZFSet.mem_pairSep]
   exact ⟨fun ⟨i, hi, n, hn, he, ξ, _, h⟩ ↦ ⟨i, hi, n, hn, he, ξ, h⟩,

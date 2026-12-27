@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.CantorSpace.Sierpinski
 public import TopologyByExample.Forcing.Cohen.Covering
 public import TopologyByExample.Forcing.Cohen.Luzin
 public import TopologyByExample.Forcing.Cohen.Reals
+public import TopologyByExample.Forcing.Definability.Operations
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 

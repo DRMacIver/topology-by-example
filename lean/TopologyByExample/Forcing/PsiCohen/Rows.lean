@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Twins
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countably many rows and an omitted petal
@@ -46,7 +47,8 @@ theorem Large.countably_infinite (h : Large M J) :
     apply zfNat_injective
     exact hf.2 _ (zfNat_mem_omega k) _ (zfNat_mem_omega n) _
       (apply_mem_codomain hf.1 (zfNat_mem_omega n))
-      (he ▸ graph hf.1 (zfNat_mem_omega k)) (graph hf.1 (zfNat_mem_omega n))
+      (he ▸ pair_apply_mem_of_isFunc hf.1 (zfNat_mem_omega k))
+      (pair_apply_mem_of_isFunc hf.1 (zfNat_mem_omega n))
   refine (Set.infinite_range_of_injective hi).mono ?_
   rintro _ ⟨n, rfl⟩
   exact (range_iff hf.1).mpr ⟨_, zfNat_mem_omega n, rfl⟩

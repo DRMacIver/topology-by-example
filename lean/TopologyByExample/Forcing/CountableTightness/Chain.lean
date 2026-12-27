@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CountableTightness.Keep
 
 /-!
@@ -28,7 +29,7 @@ namespace TopologyByExample.Forcing.SpacePromise
 
 open TransitiveModel TreePoset PPointLimit
 open FarRelationRows (fst snd sup ht pro fst_pair snd_pair fst_mem snd_mem sup_mem ht_mem pro_mem
-  definable_fst definable_snd definable_sup definable_ht definable_pro definable_apply)
+  definable_fst definable_snd definable_sup definable_ht definable_pro)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X U A : ZFSet.{u}}
 variable {K K₁ K₂ T T' ζ a' b e f h i j p q r s t u x y z γ θ Φ : ZFSet.{u}}
@@ -124,7 +125,7 @@ theorem promise (S : Spaces V X U A) (hK : Model V θ K) (n : ℕ) (hf : f ∈ p
 theorem small (S : Spaces V X U A) (hi : i ∈ X) (hiK : i ∈ K) : ApartAt V U A i a' := by
   obtain ⟨m, z, hz, h⟩ := C.apart i hi hiK
   obtain ⟨z', hz', h'⟩ := (mem_conds (C.cond m)).2.2.2 i hi
-  obtain ⟨w, hw, h1, h2⟩ := exists_max hz hz'
+  obtain ⟨w, hw, h1, h2⟩ := exists_aleph1In_upper hz hz'
   refine ⟨w, hw, fun x hx hA ↦ ?_⟩
   obtain ⟨γ, hγ, hγx, h3⟩ := h x hx (S.closed_le hi hw h1 hz hx hA)
   obtain ⟨β, hβ, hβx, h4⟩ := h' x hx (S.closed_le hi hw h2 hz' hx hA)

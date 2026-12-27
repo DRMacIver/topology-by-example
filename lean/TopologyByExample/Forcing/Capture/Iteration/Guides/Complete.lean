@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Schedule
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Task
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The full set of requests
@@ -77,7 +78,7 @@ theorem total_iff {z : ZFSet.{u}} : z ∈ total f ↔ ∃ α ∈ aleph1In V, z �
     exact ⟨α, (ZFSet.pair_mem_prod.mp (h.func.1 ha)).1,
       (apply_eq_of_mem (isFunction_of_isFunc h.func) ha).symm ▸ hz⟩
   rintro ⟨α, hα, hz⟩
-  exact ⟨_, mem_ran.mpr ⟨α, CaptureVertices.graph h.func hα⟩, hz⟩
+  exact ⟨_, mem_ran.mpr ⟨α, pair_apply_mem_of_isFunc h.func hα⟩, hz⟩
 
 /-- Inclusion in the union. -/
 theorem subset (ha : α ∈ aleph1In V) : apply f α ⊆ total f :=

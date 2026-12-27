@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Stage
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Ground data in possible realizations
@@ -53,7 +54,7 @@ theorem old_sequence (h : CaptureStart.FixedCounts V W) (ht : T ∈ trees W) (hx
   obtain ⟨α, hα, hf⟩ := hst.1 x hx
   have hxv := trans htv hx
   have ha : ZFSet.prod (aleph1In V) (zfNat 2) ∈ V :=
-    prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+    prod_mem aleph1In_mem (zfNat_mem 2)
   have hs : x ⊆ ZFSet.prod (aleph1In V) (zfNat 2) := fun _ hz ↦ by
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     refine ZFSet.pair_mem_prod.mpr ⟨?_, hb⟩
@@ -62,8 +63,8 @@ theorem old_sequence (h : CaptureStart.FixedCounts V W) (ht : T ∈ trees W) (hx
   refine (mem_powersetIn ha).mpr ⟨h.old _ ha x hxv hs ?_, hs⟩
   have hαc := isCountableIn_of_mem_aleph1In hα
   exact isCountableIn_of_subset hxv (prod_mem (trans aleph1In_mem hα)
-    (TreePoset.zfNat_mem 2)) (fun _ hz ↦ hf.1 hz) (isCountableIn_prod
-      (trans aleph1In_mem hα) (TreePoset.zfNat_mem 2) hαc
+    (zfNat_mem 2)) (fun _ hz ↦ hf.1 hz) (isCountableIn_prod
+      (trans aleph1In_mem hα) (zfNat_mem 2) hαc
       (isCountableIn_of_mem_aleph1In (omega_subset_aleph1In (zfNat_mem_omega 2))))
 
 namespace Scope

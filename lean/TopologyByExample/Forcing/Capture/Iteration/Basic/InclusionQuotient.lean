@@ -39,7 +39,7 @@ theorem restrict_reduces (hp : p ∈ J.poset.P) :
   have hv := J.mem_iff.mp hp
   refine ⟨I.mem_iff.mpr (hv.cut I.mem), fun q hq hl ↦ ?_⟩
   change J.poset.Compat (apply (idFunc I.poset.P) q) p
-  rw [eval_id hq]
+  rw [apply_idFunc hq]
   exact J.restriction_compat I hi hv hl
 
 /-- Surviving a complete embedding is equivalent to having the restriction
@@ -53,7 +53,7 @@ theorem mem_inclusion_quotient (hg : IsGeneric I.poset G) :
     have hc := I.mem_iff.mpr (hv.cut I.mem)
     refine ⟨hv, ((J.inclusion I hi).mem_quotientSet_apply_iff hg hc).mp ?_⟩
     change apply (idFunc I.poset.P) (restrict p i) ∈ _
-    rw [eval_id hc]
+    rw [apply_idFunc hc]
     exact (J.inclusion I hi).quotientSet_upward hg hp (J.le_cut I hi hv)
   rintro ⟨hv, hp⟩
   exact ((J.inclusion I hi).mem_quotientSet_iff_reduces hg).mpr

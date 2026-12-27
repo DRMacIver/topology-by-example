@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneRandomReal.Columns
 public import TopologyByExample.Forcing.OneRandomReal.Events
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -86,7 +87,7 @@ private theorem heavy_slalom (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A z)
   obtain ⟨σ, hw⟩ := exists_two_pow M.carrier
   have hσ := hw.mem
   have hc := hA.above 1
-  have h1 := nat_mem (V := M.carrier) 1
+  have h1 := zfNat_mem (M := M.carrier) 1
   let R (n a : ZFSet.{u}) := ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n k ∈ σ ∧
     MeasureAbove m A 1 (ZFSet.pair n a) k (zfNat 1)
   let S := ZFSet.pairSep R ZFSet.omega ZFSet.omega
@@ -132,7 +133,7 @@ private theorem exists_disjoint (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A
   refine ⟨_, hA.inter (hA.pull hR).compl, fun z ↦ (hm z).inter (measurableSet_pull hm z).compl,
     ?_, fun n a _ r h hu ↦ ⟨h, ?_⟩⟩
   · intro n a ha b hb hne
-    refine Set.disjoint_left.mpr fun r hr hr' ↦ hr.2 ⟨_, pair_mem (nat_mem n)
+    refine Set.disjoint_left.mpr fun r hr hr' ↦ hr.2 ⟨_, pair_mem (zfNat_mem n)
       (trans omega_mem hb), ?_, hr'.1⟩
     exact ⟨_, zfNat_mem_omega n, a, ha, b, hb, rfl, rfl, hne.symm⟩
   · rintro ⟨i, -, ⟨n', -, a', -, b, hb, he, rfl, hne⟩, hr⟩

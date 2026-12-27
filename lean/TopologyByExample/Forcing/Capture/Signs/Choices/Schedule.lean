@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Certificates.Guard
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import Mathlib.Order.Filter.Finite
 
@@ -59,7 +60,7 @@ def segment (δ f n : ZFSet.{u}) : ZFSet.{u} :=
 
 theorem segment_small (hf : ZFSet.IsFunc ZFSet.omega δ f) (hn : n ∈ ZFSet.omega) :
     Small δ (segment δ f n) := by
-  refine ⟨((nat_finite hn).image (apply f)).subset ?_, ZFSet.sep_subset⟩
+  refine ⟨((finite_of_mem_omega hn).image (apply f)).subset ?_, ZFSet.sep_subset⟩
   intro α hα
   obtain ⟨_, i, hi, he⟩ := ZFSet.mem_sep.mp hα
   exact ⟨i, hi, apply_eq_of_mem (isFunction_of_isFunc hf) he⟩

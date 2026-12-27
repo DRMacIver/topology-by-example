@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.FamilyPoset
 public import TopologyByExample.Forcing.TightnessModels.LateSlaloms
@@ -256,7 +257,7 @@ private theorem exists_setting (K : ClubData M.carrier) (hM : IsMeasured M U K.D
   let h₀ := TowerCoding.part (triples M.carrier) (zfNat 1) c g
   have hC₀ : C₀ ∈ W.carrier := target_mem (hMW aleph1In_mem) hc hg
   have hh₀ : h₀ ∈ W.carrier := TowerCoding.part_mem
-    (hMW (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem))) (TowerCoding.nat_mem 1) hc hg
+    (hMW (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem))) (zfNat_mem 1) hc hg
   have hCI₀ : C₀ ⊆ aleph1In M.carrier := ZFSet.sep_subset
   have hgood : K.Good W.carrier c g := ⟨h1, hav C₀ hC₀ hCI₀ h₀ hh₀⟩
   let D₀ := K.codeParams hMW h1 hC₀ hCI₀ hh₀ hgood.2

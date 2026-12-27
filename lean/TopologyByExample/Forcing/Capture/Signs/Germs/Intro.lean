@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Construct
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Overlap
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Introduction rules for projected labels at a point
@@ -58,7 +59,7 @@ theorem direct {J : C.Iter f (insert i i)} {a : Variable Y J}
     Happens (L.result i (insert i i) A) x.val (((L.one J ho hj).label a).eval x) := by
   obtain ⟨U, V, huv, hu, hv⟩ := (L.table J ho hj).complete a
   obtain ⟨p, hp, hpt⟩ := (hv.iff x _).mpr rfl
-  exact L.add (sub_succ _) hj ha x hp (((L.one J ho hj).label a).mem x)
+  exact L.add (subset_insert_self _) hj ha x hp (((L.one J ho hj).label a).mem x)
     (.inr (.inl ⟨rfl, _, hu.code.mem, _, hv.code.mem, huv,
       (L.agree_iff ha hu).mpr (fun _ ↦ rfl), hpt⟩))
 

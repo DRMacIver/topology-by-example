@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MixedIteration.CccOrder
 public import TopologyByExample.Forcing.MixedIteration.Rule
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Books
 public import TopologyByExample.Forcing.OpenColouring.CliqueMap
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
@@ -44,7 +45,7 @@ theorem mem_ocaVal {D τ g k : ZFSet.{u}} : k ∈ ocaVal D τ g ↔ k ∈ D ∧ 
 
 theorem ocaVal_mem {N : Set ZFSet.{u}} [TransitiveModel N] {D τ g : ZFSet.{u}} (hD : D ∈ N)
     (hτ : τ ∈ N) (hg : g ∈ N) : ocaVal D τ g ∈ N :=
-  sep_mem_of_definable (by zfdef [def_app, app_mem]) hD
+  sep_mem_of_definable (by zfdef) hD
 
 /-- The sections of `EX` at `ξ` and `η` are distinct and form a pair of the first colour. -/
 @[expose] def SectionPair (N : Set ZFSet.{u}) (EX EB ξ η : ZFSet.{u}) : Prop :=
@@ -102,10 +103,11 @@ private theorem valued_iff {N : Set ZFSet.{u}} [TransitiveModel N] {E D C τ g :
     Valued N E τ g ↔ E = ocaVal D τ g := by
   have hv {k : ZFSet.{u}} : k ∈ ocaVal D τ g ↔ ∃ S ∈ N, ZFSet.pair k S ∈ τ ∧ ∃ t ∈ S, t ∈ g := by
     rw [mem_ocaVal]
-    refine ⟨fun ⟨hk, h⟩ ↦ ⟨_, app_mem _ hτ _ (trans hD hk), (pair_mem_iff_apply hτf hk).mpr rfl, h⟩,
+    refine ⟨fun ⟨hk, h⟩ ↦ ⟨_, apply_mem hτ (trans hD hk), (pair_mem_iff_eq_apply hτf hk).mpr rfl,
+      h⟩,
       fun ⟨S, _, h1, h2⟩ ↦ ?_⟩
     have hk := (ZFSet.pair_mem_prod.mp (hτf.1 h1)).1
-    exact ⟨hk, (pair_mem_iff_apply hτf hk).mp h1 ▸ h2⟩
+    exact ⟨hk, (pair_mem_iff_eq_apply hτf hk).mp h1 ▸ h2⟩
   refine ⟨fun h ↦ ZFSet.ext fun k ↦ ⟨fun hk ↦ hv.mpr ((h k (trans hE hk)).mp hk),
     fun hk ↦ (h k (trans (ocaVal_mem hD hτ hg) hk)).mpr (hv.mp hk)⟩, ?_⟩
   rintro rfl
@@ -268,17 +270,17 @@ theorem exists_answering_book (M : CTM.{u}) {tag maBook ocaBook : ZFSet.{u}}
   obtain ⟨f, hf, hff, hfC⟩ := exists_dynamic_fsBook hC hu
   have h01 : zfNat.{u} 0 ≠ zfNat 1 := fun h ↦ Nat.zero_ne_one (zfNat_injective h)
   refine ⟨⟨f, hf, hff⟩, fun α hα ht ↦ ?_, fun α hα ht p₁ τX τB hI ↦ ?_⟩
-  · have htα := (pair_mem_iff_apply htagf hα).mpr ht.symm
+  · have htα := (pair_mem_iff_eq_apply htagf hα).mpr ht.symm
     rcases hs _ _ _ (hfC α hα) ⟨_, apply_mem_codomain hmaf hα,
-      .inl ⟨htα, (pair_mem_iff_apply hmaf hα).mpr rfl⟩⟩ with ⟨-, h⟩ | ⟨h, -⟩
-    · exact (pair_mem_iff_apply hmaf hα).mp h
-    · exact (h01 (ht.symm.trans ((pair_mem_iff_apply htagf hα).mp h).symm)).elim
-  · have htα := (pair_mem_iff_apply htagf hα).mpr ht.symm
+      .inl ⟨htα, (pair_mem_iff_eq_apply hmaf hα).mpr rfl⟩⟩ with ⟨-, h⟩ | ⟨h, -⟩
+    · exact (pair_mem_iff_eq_apply hmaf hα).mp h
+    · exact (h01 (ht.symm.trans ((pair_mem_iff_eq_apply htagf hα).mp h).symm)).elim
+  · have htα := (pair_mem_iff_eq_apply htagf hα).mpr ht.symm
     have hIm := hI ▸ apply_mem_codomain hocaf hα
     obtain ⟨hp₁, hXB⟩ := ZFSet.pair_mem_prod.mp hIm
     obtain ⟨hX, hB⟩ := ZFSet.pair_mem_prod.mp hXB
     replace hp₁ := trans (fsDomain_mem h2) hp₁
-    have hIα := (pair_mem_iff_apply hocaf hα).mpr hI.symm
+    have hIα := (pair_mem_iff_eq_apply hocaf hα).mpr hI.symm
     have hc := pair_mem (trans ocaInstances_mem hIm) hω
     obtain ⟨F, hF, hFL⟩ := FSBook.exists_loc_of_realize M φ hc hf hff hα
       (Q := fun K hK R ↦ IsAnswer (M.extend _ hK).carrier (aleph1In M.carrier)
@@ -296,8 +298,8 @@ theorem exists_answering_book (M : CTM.{u}) {tag maBook ocaBook : ZFSet.{u}}
           rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M hf hff α (ZFSet.mem_insert_of_mem _ hα)) hK] at h
           exact ⟨R, hR, h.subset, h⟩
     rcases hs _ _ _ (hfC α hα) ⟨F, hF, .inr ⟨htα, _, hIm, hIα, hFL⟩⟩ with ⟨h, -⟩ | ⟨-, I, -, h, hL⟩
-    · exact (h01 (((pair_mem_iff_apply htagf hα).mp h).trans ht)).elim
-    · obtain rfl := ((pair_mem_iff_apply hocaf hα).mp h).trans hI
+    · exact (h01 (((pair_mem_iff_eq_apply htagf hα).mp h).trans ht)).elim
+    · obtain rfl := ((pair_mem_iff_eq_apply hocaf hα).mp h).trans hI
       have hf' := apply_mem_codomain hff hα
       exact fun K hK ↦ (hφ M (N := (M.extend _ hK).carrier)
         (subset_genericExtension _ hK.one_mem) _ hf' _

@@ -59,7 +59,7 @@ theorem Series.reindex (h : Series V η) (hu : Function.Injective η) (hv : Seri
   have hd : Definable2 V fun i y ↦
       ∃ k ∈ ZFSet.omega, ZFSet.pair k i ∈ A ∧ y = apply B k := by
     have hw : ZFSet.omega.{u} ∈ V := omega_mem
-    zfdef [apply_def (V := V), apply_internal]
+    zfdef
   obtain ⟨F, hf, -, hh⟩ := exists_selector_of_definable (ran_mem ha) (ran_mem hb) hd
     fun i h ↦ by
       obtain ⟨n, rfl⟩ := (hi i).mp h

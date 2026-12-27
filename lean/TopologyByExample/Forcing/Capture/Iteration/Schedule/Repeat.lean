@@ -42,7 +42,7 @@ theorem late_index (hA : A ∈ V) (he : e ∈ V)
   have hi' := trans aleph2In_mem hi
   have ha' := trans hA ha
   have hd : Definable2 V (fun k j ↦ j = apply e (ZFSet.pair a k)) := by
-    zfdef [apply_def (V := V), apply_internal (V := V)]
+    zfdef
   obtain ⟨d, hd, hf, hu⟩ := exists_selector_of_definable aleph2In_mem hi' hd fun k hk ↦ by
     have hj := apply_mem_codomain hin.1 (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
     exact ⟨_, ((isOrdinal_aleph2In.mem hj).mem_or_subset
@@ -62,7 +62,7 @@ theorem repetitions (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
   obtain ⟨e, he, hin⟩ := size_product 2 hA h₂ hsize
     (hasInjectionIn_of_subset h₂ fun _ h ↦ h)
   let R (j a : ZFSet.{u}) := ∃ k ∈ aleph2In V, apply e (ZFSet.pair a k) = j
-  have hd : Definable2 V R := by unfold R; zfdef [apply_def (V := V), apply_internal (V := V)]
+  have hd : Definable2 V R := by unfold R; zfdef
   let b := ZFSet.pairSep R (aleph2In V) A
   have hb : IsFunction b := by
     constructor

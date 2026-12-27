@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Front
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
@@ -46,7 +47,7 @@ theorem definable_keep (hl : l ∈ V) :
   obtain ⟨E, he, -, -, h⟩ := exists_sacksLeSeq (M := V)
   have hd : Definable3 V fun n p q ↦ n ∈ ZFSet.omega ∧
       ∀ i ∈ l, ZFSet.pair (apply q i) (apply p i) ∈ apply E n := by
-    zfdef [def_app, app_mem]
+    zfdef
   refine hd.of_iff fun ρ _ ↦ and_congr_right fun hn ↦ forall_congr' fun i ↦ ?_
   rw [h _ hn, pair_mem_sacksLeAtSet]
 
@@ -76,14 +77,14 @@ theorem Demand.and (h : Demand V J l R) (hJ : Forest V J) (h' : Demand V J l S) 
     ⟨h.down n hn p q hq e a.1, h'.down n hn p q hq e a.2⟩, fun n hn p hp ↦ ?_⟩
   obtain ⟨q, hq, hqp, hr⟩ := h.dense n hn p hp
   obtain ⟨r, hrf, hrq, hs⟩ := h'.dense n hn q hq
-  exact ⟨r, hrf, hrq.trans hqp, h.down _ hn _ _ (enlarge hrf hJ.sub) hrq.below hr, hs⟩
+  exact ⟨r, hrf, hrq.trans hqp, h.down _ hn _ _ (isFunc_mono_right hrf hJ.sub) hrq.below hr, hs⟩
 
 private theorem fusion_coord {f i : ZFSet.{u}} (hJ : Forest V J) (hl : l ∈ ZFSet.omega)
     (hf : f ∈ V) (hff : ZFSet.IsFunc ZFSet.omega (ZFSet.funs l J) f)
     (hk : ∀ n ∈ ZFSet.omega.{u}, Keep V l n (apply f (insert n n)) (apply f n))
     (hi : i ∈ l) : ∃ T ∈ sacksP V, ∀ n ∈ ZFSet.omega.{u}, T ⊆ apply (apply f n) i := by
   have hiV := trans (trans (omega_mem (M := V)) hl) hi
-  have hd : Definable2 V fun n T ↦ T = apply (apply f n) i := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun n T ↦ T = apply (apply f n) i := by zfdef
   obtain ⟨g, hg, hgf, h⟩ := exists_selector_of_definable omega_mem sacksP_mem hd
     fun _ hn ↦ ⟨_, hJ.sub (apply_mem_codomain (ZFSet.mem_funs.mp (apply_mem_codomain hff hn))
       hi), rfl⟩

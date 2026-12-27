@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Resolved
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The countable chain condition modulo small sets
@@ -63,7 +65,7 @@ theorem Ensures.positive (h : Ensures c m p A) (hm : m ∈ ZFSet.omega)
   intro D hd hs hc
   obtain ⟨α, hα, h⟩ := h
   obtain ⟨β, hβ, he⟩ := c.bound hd hc hs
-  obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   obtain ⟨t, ht, ho⟩ := late_rectangle c hm hp hδ
   exact ⟨t, ht.1, ht.2.1, (ht.earlier (sub_stage hδ h₂)).2.2.mono he,
     h _ (ht.earlier (sub_stage hδ h₁)) ho⟩
@@ -101,7 +103,7 @@ theorem traceCCC (c : Construction V) : TraceCCC V c.X := by
       (he : Compatible c.J (zfNat l) (apply f A) (apply f B)) : A = B :=
     by_contra fun hn ↦ hd _ ha _ hb hn (positive_inter hm (h _ ha) (h _ hb) he)
   have hi := isInjection_of_apply_inj (codomain hff (C := ran f)
-    fun _ he ↦ mem_ran.mpr ⟨_, graph hff he⟩) fun _ ha _ hb he ↦
+    fun _ he ↦ mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff he⟩) fun _ ha _ hb he ↦
       hk _ ha _ hb (he ▸ compatible_self (hq _ ha))
   refine isCountableIn_of_hasInjectionIn hc (ran_mem hf) ⟨_, hf, hi⟩
     (c.ccc l _ (ran_mem hf) ⟨fun p h ↦ ?_, fun p hp q hq' hne he ↦ ?_⟩)

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarNodes.Book
 public import TopologyByExample.Forcing.CanjarNodes.Traces
 public import TopologyByExample.Forcing.CanjarQSet.Iteration
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.CanjarQSet.Model
 import TopologyByExample.Forcing.PnRows.QSet
 import TopologyByExample.Forcing.PnRows.RowSouslin

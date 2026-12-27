@@ -165,13 +165,6 @@ theorem empty_mem_colourConditions (hX : X ∈ K) :
   (mem_colourConditions hX).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
-theorem pair_mem_reverse {P : ZFSet.{u}} :
-    ZFSet.pair p q ∈ ZFSet.pairSep (fun p q ↦ q ⊆ p) P P ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p := by
-  rw [ZFSet.mem_pairSep]
-  exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨_, ha, _, hb, rfl, h⟩⟩
-
 /-- **The specialising poset** of an order `D` on `X`. -/
 @[expose] def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
     (hD : D ∈ K) : ForcingPoset K where
@@ -186,18 +179,18 @@ theorem pair_mem_reverse {P : ZFSet.{u}} :
   le_subset z hz := by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl p hp := pair_mem_reverse.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl p hp := pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans p q r h h' := by
-    obtain ⟨hp, -, h⟩ := pair_mem_reverse.mp h
-    obtain ⟨-, hr, h'⟩ := pair_mem_reverse.mp h'
-    exact pair_mem_reverse.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
-  le_one p hp := pair_mem_reverse.mpr ⟨hp, empty_mem_colourConditions hX, ZFSet.empty_subset _⟩
+    obtain ⟨hp, -, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
+  le_one p hp := pair_mem_pairSep.mpr ⟨hp, empty_mem_colourConditions hX, ZFSet.empty_subset _⟩
 
 variable {hX : X ∈ K} {hD : D ∈ K}
 
 /-- The order of the specialising poset is reverse inclusion. -/
 theorem colourPoset_le_iff : (colourPoset K X D hX hD).Le p q ↔
-    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p := pair_mem_reverse
+    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p := pair_mem_pairSep
 
 /-- The specialising poset of a set of size ℵ₁ has size ℵ₁. -/
 theorem hasInjectionIn_colourPoset (h : HasInjectionIn K X (aleph1In K)) :

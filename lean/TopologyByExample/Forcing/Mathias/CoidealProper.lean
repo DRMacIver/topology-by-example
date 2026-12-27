@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealDecide
 public import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.LaverHitting.Fusion
@@ -52,7 +53,7 @@ theorem exists_closed (hH : Coideal V H) :
     (by simp [hHV, omega_mem]) (R := fun ν ↦ ν 0 ∈ ν 1 ∧ ν 2 ∈ ν 0) (by zfdef)
   obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V) (domains := [(coidealPoset hH).P,
     finSeqs ZFSet.omega]) omega_mem (by simp [hP, hF])
-    (R := fun ν ↦ snoc (ν 2) (ν 0) ∈ ν 1) (by zfdef [dt_snoc (N := V) (.var 2) (.var 0)])
+    (R := fun ν ↦ snoc (ν 2) (ν 0) ∈ ν 1) (by zfdef [DefTerm.snoc (V := V) (.var 2) (.var 0)])
   refine ⟨_, pair_mem hF (pair_mem h₁ h₂), fun θ K hm hK ↦ ?_⟩
   obtain ⟨n₁, hK⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hK
   obtain ⟨n₂, n₃⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hK

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
+public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -86,7 +87,8 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
       exact (mem_cntSubsetsIn hX).mpr ⟨hs, hsW.trans hWX, hsc⟩
     let g' := restrict g (cntSubsetsIn M W)
     have hg' : g' ∈ M := restrict_mem hg hcW
-    have hg'f : ZFSet.IsFunc (cntSubsetsIn M W) (cntSubsetsIn M X) g' := restrict_func hgf hcWX
+    have hg'f : ZFSet.IsFunc (cntSubsetsIn M W) (cntSubsetsIn M X) g' :=
+      isFunc_restrict_of_subset hgf hcWX
     have hranX {t : ZFSet.{u}} (ht : t ∈ ran g') : t ∈ cntSubsetsIn M X := by
       obtain ⟨s, hs⟩ := mem_ran.mp ht
       exact (ZFSet.pair_mem_prod.mp (hg'f.1 hs)).2
@@ -113,7 +115,7 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
     isOrdinal_aleph1In.isTransitive _ hi hj
   have hinc {i j : ZFSet.{u}} (hi : i ∈ aleph1In M) (hj : j ∈ i) :=
     hfs i hi j hj _ (apply_mem_codomain hff (htr hi hj))
-      (pair_mem_restrict.mpr ⟨graph hff (htr hi hj), hj⟩)
+      (pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hff (htr hi hj), hj⟩)
   have hE {x : ZFSet.{u}} : x ∈ ZFSet.sUnion (ran f) ↔ ∃ i ∈ aleph1In M, x ∈ apply f i := by
     rw [ZFSet.mem_sUnion]
     constructor
@@ -135,7 +137,7 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
       (P := fun x i ↦ ∃ y ∈ Y, ZFSet.pair i y ∈ f ∧ x ∈ y) hsM h1 (by zfdef) (by
         intro x hx
         obtain ⟨i, hi, hx⟩ := hE.mp (hsE hx)
-        exact ⟨i, hi, _, apply_mem_codomain hff hi, graph hff hi, hx⟩)
+        exact ⟨i, hi, _, apply_mem_codomain hff hi, pair_apply_mem_of_isFunc hff hi, hx⟩)
     obtain ⟨η, hη, hb⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hk) (fun i hi ↦ by
         obtain ⟨x, hx, rfl⟩ := (range_iff hkf).mp hi
         exact apply_mem_codomain hkf hx) (isCountableIn_of_hasInjectionIn (ran_mem hk) hsM
@@ -147,6 +149,6 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
     have hη' := isLimitOrdinal_aleph1In.2.2 _ hη
     have ht := apply_mem_codomain hgf hs
     exact ⟨_, ht, fun x hx ↦ hE.mpr ⟨_, hη', (hinc hη' (ZFSet.mem_insert _ _)).2 s hs hsη _ ht
-      (graph hgf hs) hx⟩, hgR s hs⟩
+      (pair_apply_mem_of_isFunc hgf hs) hx⟩, hgR s hs⟩
 
 end TopologyByExample.Forcing.SplittingColumns

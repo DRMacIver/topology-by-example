@@ -54,7 +54,7 @@ theorem internal_of_cover (hK : K ∈ N) (hT : Family N K T) (hU : U ∈ N)
   have hw : omegaFunsIn N ∈ N := omegaFunsIn_mem
   refine ⟨_, TransitiveModel.pairSep_mem (pushRelation_definable hK hT.1 hU) hw hw,
     fun f hf g hg x y hx hy => ?_⟩
-  rw [in_pairSep, and_iff_right hf, and_iff_right hg]
+  rw [pair_mem_pairSep, and_iff_right hf, and_iff_right hg]
   constructor
   · rintro ⟨i, hi, j, hj, he, hif, hjg⟩
     obtain ⟨x', hx'⟩ := hT.reads hi

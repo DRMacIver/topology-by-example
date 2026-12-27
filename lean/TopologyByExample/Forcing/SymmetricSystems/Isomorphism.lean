@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SymmetricSystems.MainLemma
 
@@ -101,7 +102,7 @@ theorem same_of_isoPair (H : IsoPair V θ K₁ K₂ h) (hT : E.param ∈ K₁)
       exact ZFSet.mem_inter.mpr ⟨hx, hy'⟩
   have := H.map_mem
   exact ⟨hi, .of_definable (P := fun x y ↦ ZFSet.pair x y ∈ h) (by zfdef) hM₁ hM₂.mem hi
-    fun x hx y _ ↦ pair_mem_iff H.iso.1.1.1 (ZFSet.mem_inter.mp hx).1⟩
+    fun x hx y _ ↦ pair_mem_iff_apply_eq H.iso.1.1.1 (ZFSet.mem_inter.mp hx).1⟩
 
 theorem mem_symPoset : z ∈ (symPoset E).P ↔
     ∃ p : Finset (Elt E), IsCondition E.system p ∧ z = ZFSet.pair (codes p) E.param := mem_poset

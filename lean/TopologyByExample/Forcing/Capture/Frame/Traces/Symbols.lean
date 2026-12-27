@@ -111,7 +111,7 @@ theorem def_reads : Definable3 V (Reads V) := by
   have h₀ := empty_mem V
   have h₁ := trans (omega_mem (M := V)) (zfNat_mem_omega 1)
   unfold Reads slot literal
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- Simultaneously evaluate all entries of a pattern. -/
 def Fills (V : Set ZFSet.{u}) (m σ t u : ZFSet.{u}) : Prop :=
@@ -120,6 +120,6 @@ def Fills (V : Set ZFSet.{u}) (m σ t u : ZFSet.{u}) : Prop :=
 /-- Pattern interpretation at a fixed target arity is first-order. -/
 theorem def_fills (hm : m ∈ V) : Definable3 V (Fills V m) := by
   unfold Fills
-  zfdef [def_reads, def_app, app_mem]
+  zfdef [def_reads]
 
 end TopologyByExample.Forcing.CaptureTraces

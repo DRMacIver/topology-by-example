@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Poset
 public import TopologyByExample.Forcing.Iteration.Iterand.Described
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The iteration of the forcing with big families
@@ -37,7 +38,7 @@ def described (M : Set ZFSet.{u}) [TransitiveModel M] : Iterand.Described M wher
   one := cd topPre
   pure := (orderOn_pure.reindex _).toPureFormula
   par_mem n := by split <;> exact par_mem _
-  X_mem := finSeqs_omega_mem
+  X_mem := natSeqs_mem
   one_mem := realP_top.cd
   one_subset := cd_subset _
   poset N _ _ _ _ _ _ := fmPoset N

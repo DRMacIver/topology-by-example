@@ -64,7 +64,7 @@ theorem locked : ∀ᶠ δ in clubs V, ∀ e ∈ early B r δ, Settled S B Y (ap
   have hf := h.mem
   have hd : Definable2 V fun e i ↦ Settled S B Y (apply f i) e := by
     unfold Settled Answers Requires row
-    zfdef [def_app, app_mem]
+    zfdef
   have ht := hr.growth.reflect hd fun _ _ _ he ↦ h.settled _ (early_sub he)
   filter_upwards [club_limit V, ht] with δ hδ hh e he
   obtain ⟨i, hi, g, hg, ha⟩ := hh e he
@@ -75,11 +75,11 @@ theorem confined : ∀ᶠ δ in clubs V, apply f δ ⊆ early B r δ := by
   have hf := h.mem
   have hm := hr.graph
   have hd : Definable2 V fun ξ η ↦ ∀ g ∈ apply f ξ, apply r g ∈ η := by
-    zfdef [def_app, app_mem]
+    zfdef
   have he (ξ) (hξ : ξ ∈ aleph1In V) :
       ∃ η ∈ aleph1In V, ∀ g ∈ apply f ξ, apply r g ∈ η := by
     obtain ⟨ha, hc, hv⟩ := (state_iff hs).mp (h.state hξ)
-    have ht : Definable2 V fun g i ↦ apply r g = i := by zfdef [def_app, app_mem]
+    have ht : Definable2 V fun g i ↦ apply r g = i := by zfdef
     obtain ⟨η, hη, hh⟩ := bound_requests ha hc ht fun _ hg ↦ ⟨_, hr.rank (hv.sub hg), rfl⟩
     refine ⟨η, hη, fun g hg ↦ ?_⟩
     obtain ⟨_, hi, rfl⟩ := hh _ hg

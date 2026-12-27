@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.Run
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
+import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Guessing and reflecting automorphisms
@@ -78,9 +79,9 @@ theorem ReflectsTo.of_closed (hN : N ⊆ N')
         (n ∈ apply F x ↔ n ∈ y)) : ReflectsTo N F := by
   have hp := powersetIn_mono hN
   have hv {x : ZFSet.{u}} (hx : x ∈ powersetIn N ZFSet.omega) : ZFSet.pair x (apply F x) ∈ F :=
-    (pair_mem_iff_apply hF (hp hx)).mpr rfl
+    (pair_mem_iff_eq_apply hF (hp hx)).mpr rfl
   refine ⟨hm, ⟨ZFSet.sep_subset, fun x hx ↦ ⟨apply F x, pair_mem_below.mpr ⟨⟨hx, hc x hx⟩, hv hx⟩,
-    fun y hy ↦ (pair_mem_iff_apply hF (hp hx)).mp (pair_mem_below.mp hy).2⟩⟩, ?_, ?_, ?_, ?_⟩
+    fun y hy ↦ (pair_mem_iff_eq_apply hF (hp hx)).mp (pair_mem_below.mp hy).2⟩⟩, ?_, ?_, ?_, ?_⟩
   · exact fun x hx y hy z hz x' hx' y' hy' z' hz' h1 h2 h3 ↦
       hL.1 x (hp hx) y (hp hy) z (hp hz) x' (hp hx') y' (hp hy') z' (hp hz')
         (pair_mem_below.mp h1).2 (pair_mem_below.mp h2).2 (pair_mem_below.mp h3).2
@@ -145,7 +146,7 @@ theorem ReflectsTo.partialAut (h : ReflectsTo N F) (hF : Forcing.IsFunction F) :
   have hv {A : Set ℕ} (hA : FilterMiller.Real N A) : st.{u} (ofFun F A) ∈ powersetIn N ZFSet.omega ∧
       ZFSet.pair (st A) (st (ofFun F A)) ∈ below N F := by
     have hx := st_mem_pow hA
-    have h1 := (pair_mem_iff_apply h.func hx).mpr rfl
+    have h1 := (pair_mem_iff_eq_apply h.func hx).mpr rfl
     have h2 : st.{u} (ofFun F A) = apply (below N F) (st A) := hval h1
     rw [h2]
     exact ⟨apply_mem_codomain h.func hx, h1⟩
@@ -299,7 +300,7 @@ theorem exists_coding (hE : RealNames M.carrier E) (hFm : F ∈ St hG B.index_to
       ZFSet.{u}), n ∈ x ↔ i ∈ aleph2In M.carrier ∧ n ∈ realAt E (gs (G := G) B.index_top) i) ∧
         ZFSet.pair x y ∈ F) (by zfdef [h1]) fun i hi ↦
       ⟨_, apply_mem_codomain hF (hm hi), _, hm hi, fun n _ ↦ (and_iff_right hi).symm,
-        (pair_mem_iff_apply hF (hm hi)).mpr rfl⟩
+        (pair_mem_iff_eq_apply hF (hm hi)).mpr rfl⟩
   obtain ⟨v, hv, hvf, hvs⟩ := exists_selector_of_definable h2 hp
     (P := fun i x ↦ ∃ y ∈ powersetIn (St hG B.index_top) ZFSet.omega, ZFSet.pair x y ∈ F ∧
       ∃ k ∈ (ZFSet.omega : ZFSet.{u}), ∀ n ∈ (ZFSet.omega : ZFSet.{u}), k ∈ n → (n ∈ y ↔
@@ -312,10 +313,10 @@ theorem exists_coding (hE : RealNames M.carrier E) (hFm : F ∈ St hG B.index_to
   refine ⟨f, f', hf, hf', hff, hff', fun i hi ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨x, hx, h3, h4⟩ := hus i hi
     rw [hfs i hi, ← he hx h3 hi]
-    exact (pair_mem_iff_apply hF hx).mp h4
+    exact (pair_mem_iff_eq_apply hF hx).mp h4
   · obtain ⟨y, hy, h3, k, hk, h4⟩ := hvs i hi
     refine ⟨k, hk, fun n hn hkn ↦ ?_⟩
-    rw [hfs' i hi, ← (pair_mem_iff_apply hF (apply_mem_codomain hvf hi)).mp h3, h4 n hn hkn,
+    rw [hfs' i hi, ← (pair_mem_iff_eq_apply hF (apply_mem_codomain hvf hi)).mp h3, h4 n hn hkn,
       and_iff_right hi]
 
 /-- The closure test for the reflection of a coded function. -/
@@ -330,9 +331,9 @@ theorem Coding.closureTest {f f' : ZFSet.{u}} (hE : RealNames M.carrier E)
   have h2 := h.mem'
   exact (hE.closureTest hCH).and ((ClosureTest.of_bound (R := fun i j ↦ ZFSet.pair i j ∈ f)
     (by zfdef) fun i hi ↦ ⟨_, apply_mem_codomain h.func hi,
-      (pair_mem_iff_apply h.func hi).mpr rfl⟩).and (ClosureTest.of_bound
+      (pair_mem_iff_eq_apply h.func hi).mpr rfl⟩).and (ClosureTest.of_bound
         (R := fun i j ↦ ZFSet.pair i j ∈ f') (by zfdef) fun i hi ↦
-          ⟨_, apply_mem_codomain h.func' hi, (pair_mem_iff_apply h.func' hi).mpr rfl⟩))
+          ⟨_, apply_mem_codomain h.func' hi, (pair_mem_iff_eq_apply h.func' hi).mpr rfl⟩))
 
 /-- **Reflection.** A coded lifted automorphism reflects to each closed stage of uncountable
 cofinality, and its restriction to the stage is computed there from the code. -/
@@ -364,11 +365,11 @@ theorem Coding.reflectsTo {f f' : ZFSet.{u}} (hE : RealNames M.carrier E)
   have hfα {i : ZFSet.{u}} (hi : i ∈ α) : apply f i ∈ α := by
     obtain ⟨γ, -, hiγ, h1⟩ := hcl i hi
     obtain ⟨j, hj, h2⟩ := h1.2.1 i hiγ
-    exact (pair_mem_iff_apply h.func (hαs hi)).mp h2 ▸ hj
+    exact (pair_mem_iff_eq_apply h.func (hαs hi)).mp h2 ▸ hj
   have hfα' {i : ZFSet.{u}} (hi : i ∈ α) : apply f' i ∈ α := by
     obtain ⟨γ, -, hiγ, h1⟩ := hcl i hi
     obtain ⟨j, hj, h2⟩ := h1.2.2 i hiγ
-    exact (pair_mem_iff_apply h.func' (hαs hi)).mp h2 ▸ hj
+    exact (pair_mem_iff_eq_apply h.func' (hαs hi)).mp h2 ▸ hj
   have hdec : below (St hG (B.index_lt hα)) F =
       decode (St hG (B.index_lt hα)) E (gs (G := G) (B.index_lt hα)) α (restrict f α) := by
     ext z
@@ -379,13 +380,13 @@ theorem Coding.reflectsTo {f f' : ZFSet.{u}} (hE : RealNames M.carrier E)
     · intro hxy
       obtain ⟨i, hi, rfl⟩ := hx hx1
       refine ⟨i, hi, apply f i, hfα hi, pair_mem_restrict.mpr
-        ⟨(pair_mem_iff_apply h.func (hαs hi)).mpr rfl, hi⟩, ?_⟩
+        ⟨(pair_mem_iff_eq_apply h.func (hαs hi)).mpr rfl, hi⟩, ?_⟩
       rw [hr hi, hr (hfα hi), h.value i (hαs hi),
-        ← (pair_mem_iff_apply hF (powersetIn_mono hm hx1)).mp hxy]
+        ← (pair_mem_iff_eq_apply hF (powersetIn_mono hm hx1)).mp hxy]
     · rintro ⟨i, hi, j, hj, hij, he⟩
-      obtain rfl := (pair_mem_iff_apply h.func (hαs hi)).mp (pair_mem_restrict.mp hij).1
+      obtain rfl := (pair_mem_iff_eq_apply h.func (hαs hi)).mp (pair_mem_restrict.mp hij).1
       rw [he, hr hi, hr hj, h.value i (hαs hi)]
-      exact (pair_mem_iff_apply hF (powersetIn_mono hm (hp hi))).mpr rfl
+      exact (pair_mem_iff_eq_apply hF (powersetIn_mono hm (hp hi))).mpr rfl
   refine ⟨.of_closed hm hF hL ?_ (fun x hx1 ↦ ?_) fun y hy ↦ ?_, hdec⟩
   · rw [hdec]
     exact hE.decode_mem hN hs hα (hN (restrict_mem h.mem hαM))

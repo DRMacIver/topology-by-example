@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Club
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Theorems.IndependentSplitting.Branches
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
 
@@ -159,7 +160,7 @@ private theorem exists_finset {F : ZFSet.{0}} (hF : F ∈ finSubsetsIn U (aleph1
     ∃ F' : Finset OmegaOne, code F' = F := by
   obtain ⟨A, rfl⟩ := exists_code_eq ((mem_finSubsetsIn (Set.mem_univ _)).mp hF).2.1
   have hA : A.Finite := by
-    have := CccPrecaliber.finite_of_mem_fin (Set.mem_univ _) hF
+    have := finite_of_mem_finSubsetsIn (Set.mem_univ _) hF
     rw [← image_val] at this
     exact this.of_finite_image val_injective.injOn
   exact ⟨hA.toFinset, by rw [hA.coe_toFinset]⟩

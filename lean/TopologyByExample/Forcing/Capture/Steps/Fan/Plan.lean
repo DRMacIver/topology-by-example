@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.ChildLists
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Scheduling the use of local slaloms
@@ -27,7 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFan
 
 open TransitiveModel PartitionForcing
-open CreatureQSet (definable_snoc snoc_mem_model)
+open CreatureQSet (snoc_mem_model)
 
 namespace System
 

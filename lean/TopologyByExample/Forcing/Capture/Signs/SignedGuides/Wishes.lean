@@ -88,8 +88,7 @@ theorem moving (hi : i ∈ indices S B Ω) (ht : t ∈ S)
   have hπ := K.levels.mem
   have hd : Definable1 V fun l ↦ read π γ i t l = z := by
     unfold read atLetter down height array
-    zfdef [def_app, app_mem,
-      internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
+    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
   exact (decide (H.ultra _ hγ) hd).resolve_left fun h ↦
     hm ⟨_, hz, (hc.fact.2 _ hi _ ht _ hz).mpr ((fixed_iff K H hi ht hz hγ ha).mpr h)⟩
 

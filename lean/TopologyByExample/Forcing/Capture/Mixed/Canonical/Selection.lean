@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A canonical name for a uniquely specified object
@@ -63,7 +64,7 @@ theorem least (h : ∃ x ∈ V, Φ x) :
 /-- The selected object is unique. -/
 theorem Select.unique (hy : Y ∈ V) (hz : Z ∈ V) (h : Select V Φ Y) (g : Select V Φ Z) :
     Y = Z :=
-  (internal_ext hy hz).mpr fun _ hm ↦ (h _ hm).trans (g _ hm).symm
+  (eq_iff_forall_mem hy hz).mpr fun _ hm ↦ (h _ hm).trans (g _ hm).symm
 
 /-- The selection exists for any definable class, with the empty set
 as the default if there are no witnesses. -/

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Condition
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Targets
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Uniform definition of the simultaneous marking forcing
@@ -80,7 +81,7 @@ def rOne : Requirement.{u} where
 /-- Correctness of the formula for the set of conditions. -/
 theorem rPoints_iff (P : ForcingPoset V) (hx : X ∈ V) :
     rPoints.test V X P.P P.le P.one ↔ X = (marking P).P := by
-  rw [internal_ext hx (marking P).P_mem]
+  rw [eq_iff_forall_mem hx (marking P).P_mem]
   constructor
   · rintro ⟨A, ha, ht, hh⟩ p hp
     obtain rfl := (target_iff ha).mp ht
@@ -92,7 +93,7 @@ theorem rPoints_iff (P : ForcingPoset V) (hx : X ∈ V) :
 /-- Correctness of the formula for the relation. -/
 theorem rOrder_iff (P : ForcingPoset V) (hx : X ∈ V) :
     rOrder.test V X P.P P.le P.one ↔ X = (marking P).le := by
-  rw [internal_ext hx (marking P).le_mem]
+  rw [eq_iff_forall_mem hx (marking P).le_mem]
   constructor
   · rintro ⟨C, hc, he, hh⟩ z hz
     obtain rfl := (rPoints_iff P hc).mp he

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Descent
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Detecting positivity at one guide
@@ -115,6 +116,6 @@ theorem descends_successor (I : C.Iter f (insert j j)) (hs : C.Sound f (insert j
     rintro ⟨D, hd, hdx, hc, hh⟩
     exact hgood ⟨_, hd, hdx, hc, fun _ htx hdis hav h ↦
       hh _ htx hdis hav ((h.last hH hletter hv).read ht he.toCode htx (hH.subset hv) hr)⟩)
-  exact hp.lift (sub_succ j) hs hm hx hmv he.toCode hu (hH.subset hv) hr
+  exact hp.lift (subset_insert_self j) hs hm hx hmv he.toCode hu (hH.subset hv) hr
 
 end TopologyByExample.Forcing.CaptureProjection

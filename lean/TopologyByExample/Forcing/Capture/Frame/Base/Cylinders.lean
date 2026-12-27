@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Finite
 public import TopologyByExample.Forcing.Capture.Frame.Base.Witness
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Measurability of block hits
@@ -40,7 +41,7 @@ theorem Domain.words (h : Domain S) : finSeqs ZFSet.omega ⊆ S := by
   have hd := finSeqs_dom_mem_omega hs
   have hu := finSeqs_isFunction hs
   refine h.finite ?_ ?_
-  · refine ((nat_finite hd).image (fun i ↦ ZFSet.pair i (apply s i))).subset ?_
+  · refine ((finite_of_mem_omega hd).image (fun i ↦ ZFSet.pair i (apply s i))).subset ?_
     intro p hp
     obtain ⟨i, hi, j, _, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     exact ⟨i, hi, congrArg (ZFSet.pair i) (apply_eq_of_mem hu hp)⟩

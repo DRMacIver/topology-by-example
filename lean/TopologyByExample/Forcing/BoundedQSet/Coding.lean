@@ -89,10 +89,6 @@ def IsCoding (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) : Pr
   ∀ i ∈ I, Ev fun k ↦ ZFSet.pair i k ∈ A →
     (y i → ¬Has e T k ∅) ∧ (¬y i → ¬Has e T k (zfNat 1))
 
-/-- One is not zero. -/
-theorem one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦ absurd (zfNat_injective (a₁ := 1) (a₂ := 0) h)
-  (by omega)
-
 /-- The set representing the partial function whose graph is `h`. -/
 def tree (e : ZFSet.{u}) (h : ZFSet.{u} → ZFSet.{u} → Prop) : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ¬∃ k ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,

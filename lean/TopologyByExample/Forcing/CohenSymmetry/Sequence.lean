@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Constructing separated sequences below the second uncountable cardinal
@@ -28,22 +29,11 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A B C f : ZFSet.{u}}
 
-/-- Restrict the graph of a function to a subset of its domain. -/
-theorem restrict_func (hf : ZFSet.IsFunc A B f) (hCA : C ⊆ A) :
-    ZFSet.IsFunc C B (restrict f C) := by
-  constructor
-  · intro z hz
-    obtain ⟨h, _, hx, _, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hf.1 h)).2⟩
-  intro x hx
-  obtain ⟨y, hy, hu⟩ := hf.2 x (hCA hx)
-  exact ⟨y, pair_mem_restrict.mpr ⟨hy, hx⟩, fun z hz ↦ hu z (pair_mem_restrict.mp hz).1⟩
-
 /-- An internal function into ω₂ has bounded values on any small subset. -/
 theorem Small.bound (ha : Small M A) (hAM : A ∈ M) (hf : f ∈ M)
     (h : ZFSet.IsFunc B (aleph2In M) f) (hAB : A ⊆ B) :
     ∃ β ∈ aleph2In M, ∀ x ∈ A, ∀ y, ZFSet.pair x y ∈ f → y ∈ β := by
-  have hr := restrict_func h hAB
+  have hr := isFunc_restrict_of_subset h hAB
   have hrM := restrict_mem hf hAM
   obtain ⟨β, hβ, hβ'⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hrM)
     (fun y hy ↦ by
@@ -109,7 +99,7 @@ theorem separated_sequence (hAM : A ∈ M) (hA : ZFSet.IsOrdinal A) (hsub : A �
   refine ⟨β, hβ, hηβ, hβi, hiR, fun ξ hξ ↦ ?_⟩
   have hξA := hA.isTransitive η hη hξ
   have hz := apply_mem_codomain hgf hξA
-  obtain ⟨hl, hr⟩ := happ ξ hξ _ hz (pair_mem_restrict.mpr ⟨graph hgf hξA, hξ⟩)
-  exact ⟨hl, hr _ (apply_mem_codomain hf hz) (graph hf hz)⟩
+  obtain ⟨hl, hr⟩ := happ ξ hξ _ hz (pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hgf hξA, hξ⟩)
+  exact ⟨hl, hr _ (apply_mem_codomain hf hz) (pair_apply_mem_of_isFunc hf hz)⟩
 
 end TopologyByExample.Forcing.CohenSymmetry

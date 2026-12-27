@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PointFamilies.Internal
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Model.Naturals
@@ -204,14 +205,6 @@ end Fams
 
 theorem Conv.mono {Y : ZFSet.{u}} (h : Conv Y σ N ξ t) (hS : S ⊆ N) : Conv Y σ S ξ t :=
   fun k hk ↦ let ⟨m, hm, h⟩ := h k hk; ⟨m, hm, fun l hl ↦ h l (hS hl)⟩
-
-/-- The members of a natural number form a finite set. -/
-theorem finite_of_mem_omega (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Finite := by
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  induction n with
-  | zero => exact Set.finite_empty.subset fun _ h ↦ (ZFSet.notMem_empty _ h).elim
-  | succ n ih => exact ((ih (zfNat_mem_omega n)).insert (zfNat n)).subset fun x hx ↦
-      ZFSet.mem_insert_iff.mp hx
 
 namespace Fams
 

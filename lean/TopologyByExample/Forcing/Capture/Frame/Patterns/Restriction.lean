@@ -46,10 +46,6 @@ theorem restriction_compat (h : E ⊆ X) (hp : p ∈ (H.poset hX).P) (hq : q ∈
   exact (H.function (mem_poset.mp hq).1).2 i j k hj
     ((le_iff.mp hl).2.2 (pair_mem_restrict.mpr ⟨hk, hi⟩))
 
-/-- The identity graph fixes elements of its domain. -/
-theorem eval_id {A : ZFSet.{u}} (hp : p ∈ A) : apply (idFunc A) p = p :=
-  apply_eq_of_mem (isFunction_of_isFunc (isBijection_idFunc A).1.1) (pair_mem_idFunc.mpr ⟨hp, rfl⟩)
-
 /-- The identity inclusion of the smaller order is a complete embedding. -/
 def inclusion (H : System V D B wide) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
     CompleteEmbedding (H.poset hE) (H.poset hX) where
@@ -60,20 +56,20 @@ def inclusion (H : System V D B wide) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X
     refine ⟨fun x hx ↦ ?_, hf.2⟩
     obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hx)
     exact ZFSet.pair_mem_prod.mpr ⟨hp, mono hX h hq⟩
-  map_one := eval_id (H.poset hE).one_mem_P
+  map_one := apply_idFunc (H.poset hE).one_mem_P
   mono := by
     intro p hp q hq hl
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact le_iff.mpr ⟨mono hX h hp, mono hX h hq, (le_iff.mp hl).2.2⟩
   incompat := by
     intro p hp q hq hn
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact fun hc ↦ hn ((compat_iff hp hq).mpr
       ((compat_iff (mono hX h hp) (mono hX h hq)).mp hc))
   reduction := by
     intro p hp
     refine ⟨_, restriction hE hp, fun q hq hl ↦ ?_⟩
-    rw [eval_id hq]
+    rw [apply_idFunc hq]
     exact restriction_compat h hp hq hl
 
 /-- The part of a filter on the indicated coordinates. -/
@@ -85,7 +81,7 @@ theorem project_eq (H : System V D B wide) (hE : E ∈ V) (hX : X ∈ V) (h : E 
     H.project hE G = (H.inclusion hE hX h).preimage G := by
   ext p
   change p ∈ (H.poset hE).P ∧ p ∈ G ↔ p ∈ (H.poset hE).P ∧ apply (idFunc (H.poset hE).P) p ∈ G
-  exact and_congr_right fun hp ↦ by rw [eval_id hp]
+  exact and_congr_right fun hp ↦ by rw [apply_idFunc hp]
 
 /-- The projected filter is generic over the same ground model. -/
 theorem project_generic (hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (h : E ⊆ X) :

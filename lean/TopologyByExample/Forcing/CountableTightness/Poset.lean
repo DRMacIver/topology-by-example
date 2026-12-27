@@ -214,15 +214,15 @@ def poset : ForcingPoset V where
   le_subset := fun z hz ↦ by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ pair_mem_sep.mpr ⟨hp, hp, .refl⟩
+  le_refl := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, .refl⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, h₁.trans h₂⟩
-  le_one := fun p hp ↦ pair_mem_sep.mpr ⟨hp, S.one_mem, condLe_one⟩
+    obtain ⟨hp, -, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, h₁.trans h₂⟩
+  le_one := fun p hp ↦ pair_mem_pairSep.mpr ⟨hp, S.one_mem, condLe_one⟩
 
 theorem le_iff : S.poset.Le q p ↔ q ∈ conds V X U A ∧ p ∈ conds V X U A ∧ CondLe V X U A q p :=
-  pair_mem_sep
+  pair_mem_pairSep
 
 end Spaces
 

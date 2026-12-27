@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.Laver.DominatingReal
+public import TopologyByExample.Forcing.Sequence.Nodes
 
 /-!
 # Avoidance along the generic Laver real
@@ -136,17 +137,6 @@ theorem definable_pruned (hB : B ∈ M) (hZ : Z ∈ M) (hS : IsLaverTree M S) (h
     (DefinablePred.ball trans 1 ((Delta0Pred.subset trans nonempty 1 0).toDefinable.imp
       ((definable_pass hB hZ hS.1 hx).reindex (fun | 0 => 1 | _ => 0)))))
 
-omit [TransitiveModel M] in
-private theorem snoc_last {r k i : ZFSet.{u}} (he : snoc t k = snoc r i) :
-    dom t = dom r ∧ k = i := by
-  have ha : ZFSet.pair (dom t) k ∈ snoc r i := he ▸ (mem_snoc.mpr (.inl rfl))
-  have hb : ZFSet.pair (dom r) i ∈ snoc t k := he.symm ▸ (mem_snoc.mpr (.inl rfl))
-  rcases mem_snoc.mp ha with h | h
-  · exact ZFSet.pair_inj.mp h
-  rcases mem_snoc.mp hb with h' | h'
-  · exact ZFSet.pair_inj.mp h'.symm
-  exact (ZFSet.mem_asymm (mem_dom.mpr ⟨_, h⟩) (mem_dom.mpr ⟨_, h'⟩)).elim
-
 /-- Every condition below `S` can be pruned once the decisions
 avoid `x` at sufficiently large successors at each node of `S`
 extending the stem. -/
@@ -174,7 +164,7 @@ theorem pruned_dense (hS : IsLaverTree M S) (hs : IsLaverStem S s)
     have hdec := he _ hk (zfNat_subset_iff.mpr (by omega)) _ (hus hkt) rfl
     refine ⟨_, hk, zfNat_mem_iff.mpr (by omega), hkt, ?_⟩
     intro r _ _ l _ eq
-    obtain ⟨he, rfl⟩ := snoc_last eq
+    obtain ⟨he, rfl⟩ := dom_eq_and_eq_of_snoc_eq eq
     rw [← he]
     exact hdec
   exact ⟨V, hv.mem_left, hv, u, hus hr.1, ⟨hv.trans hu, hvu⟩, hall⟩

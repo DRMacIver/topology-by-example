@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 public import TopologyByExample.Forcing.PartitionTight.Pieces
 import TopologyByExample.Forcing.Model.Naturals
@@ -109,7 +110,7 @@ theorem smallIn_image₂ (h𝒜 : SmallIn V 𝒜) (hℬ : SmallIn V ℬ) {φ : S
   have h11 : HasInjectionIn V (ZFSet.prod (aleph1In V) (aleph1In V)) (aleph1In V) :=
     hasInjectionIn_card_prod_self h1V isCardinalIn_aleph1In omega_subset_aleph1In
   refine ⟨E, hE, hasInjectionIn_trans hE hDD h1V
-    (ProperPreservation.hasInjectionIn_of_determined hE hDD hR
+    (hasInjectionIn_of_selector hE hDD hR
       (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun y hy y' hy' z hz h1 h2 ↦ ?_)
     (hasInjectionIn_trans hDD (prod_mem h1V h1V) h1V
       (hasInjectionIn_prod_map hD hD' h1V h1V hDi hDi') h11), ZFSet.sep_subset, hEm⟩
@@ -175,7 +176,7 @@ theorem exists_small_of_meagreUniformity (h : MeagreUniformityEqAleph1In V) :
   let E := ZFSet.sep (fun y ↦ ∃ x ∈ X, R y x) (powersetIn V ZFSet.omega)
   have hE : E ∈ V := sep_mem_of_definable (by zfdef [hR]) hP
   refine ⟨{S | natSet S ∈ E}, ⟨E, hE, hasInjectionIn_trans hE hX aleph1In_mem
-    (ProperPreservation.hasInjectionIn_of_determined hE hX hR (fun y hy ↦ (ZFSet.mem_sep.mp hy).2)
+    (hasInjectionIn_of_selector hE hX hR (fun y hy ↦ (ZFSet.mem_sep.mp hy).2)
       fun y hy y' hy' x hx h1 h2 ↦ ?_) hXi, ZFSet.sep_subset, fun _ ↦ Iff.rfl⟩, fun D hD hDd ↦ ?_⟩
   · have hyω := ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp hy).1).2
     have hyω' := ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp hy').1).2
@@ -240,7 +241,7 @@ theorem meagreUniformityEqAleph1In_of_small (h𝒜 : SmallIn V 𝒜)
   let X := ZFSet.sep (fun x ↦ ∃ y ∈ A, R x y) (cantorRealsIn V)
   have hX : X ∈ V := sep_mem_of_definable (by zfdef [hR]) hC
   refine ⟨X, hX, hasInjectionIn_trans hX hA aleph1In_mem
-    (ProperPreservation.hasInjectionIn_of_determined hX hA hR (fun x hx ↦ (ZFSet.mem_sep.mp hx).2)
+    (hasInjectionIn_of_selector hX hA hR (fun x hx ↦ (ZFSet.mem_sep.mp hx).2)
       fun x hx x' hx' y hy h1 h2 ↦ ?_) hAi, ZFSet.sep_subset, fun ℱ hℱ ⟨g, hg, hgi⟩ hT ↦ ?_⟩
   · have hf := (mem_cantorRealsIn.mp (ZFSet.mem_sep.mp hx).1).2
     have hf' := (mem_cantorRealsIn.mp (ZFSet.mem_sep.mp hx').1).2

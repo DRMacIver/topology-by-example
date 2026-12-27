@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.GenericLSpace.TreePoset
 public import TopologyByExample.Forcing.PartitionTight.Closure
@@ -67,7 +68,7 @@ theorem level_lt (hK : Model V θ K) (hδ : lev δ = Model.height V K) (hxK : x 
   obtain ⟨n, hn⟩ := hd
   have hx' := mem_finRels.mp hx
   have hs := hK.countable_subset hxK
-    (CccPrecaliber.isCountableIn_of_finite (trans finRels_mem hx) hx'.2) hn
+    (isCountableIn_of_finite (trans finRels_mem hx) hx'.2) hn
   have h := (hK.unpair hs).1
   rw [code_eq] at h
   exact (lev_mem_model hδ).mp (hK.unpair h).1

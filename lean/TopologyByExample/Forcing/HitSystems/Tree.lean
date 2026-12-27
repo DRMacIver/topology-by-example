@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
@@ -303,7 +305,8 @@ private theorem exists_isGood (h : IsDenseSystemIn V T) (hf : IsHitIn w V T) (hT
   push Not at hbad
   obtain ⟨t, ht, htl, hts, c, hc, hct⟩ := hbad
   obtain ⟨η, hη, hcη⟩ := exists_bound_cov (fun _ _ _ hn _ hb ↦ h.nb_le hn hb) hc
-  obtain ⟨x, hx, hlt⟩ := exists_finite_bound (N := V) (F := {η, Model.height V K}) (by simp)
+  obtain ⟨x, hx, hlt⟩ := exists_aleph1In_above_finite (M := V) (S :=
+    {η, Model.height V K}) (by simp)
     (by simp [hη, hδ])
   obtain ⟨n, hn⟩ := h.exists_nb_disjoint (h.cpt_cov (mem_codes.mp hc).2) hx
     fun hcx ↦ ZFSet.mem_asymm (hlt η (by simp)) (hcη x hcx)
@@ -441,12 +444,12 @@ private theorem exists_settledFam (hT : T ∈ V) (h : IsDenseSystemIn V T) (hf :
           exact hfr) (hx j).1 (hx j).2 (zfNat_mem_omega (m j))
       obtain ⟨c, H, rfl⟩ := exists_of_mem_conds hr
       refine ⟨c, H, (mem_stages hKV).mpr ⟨⟨hr, hrK⟩, ⟨hBs, hBf⟩, hB, hrB c H rfl⟩, hrq.trans hle,
-        pair_mem_sep.mpr ⟨hz, hr, fun _ _ y _ n _ hj ↦ ?_⟩⟩
+        pair_mem_pairSep.mpr ⟨hz, hr, fun _ _ y _ n _ hj ↦ ?_⟩⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((hxe j _).mp hj)
       exact ⟨v, hv, hxv, hrv⟩
     · have hr := ((mem_stages hKV).mp hs).1.1
       have hle := (le_iff.mp ((treePoset V).le_refl _ hr)).2.2
-      refine ⟨a, F, hs, hle, pair_mem_sep.mpr ⟨hz, hr, fun hzω hp' ↦ ?_⟩⟩
+      refine ⟨a, F, hs, hle, pair_mem_pairSep.mpr ⟨hz, hr, fun hzω hp' ↦ ?_⟩⟩
       exact (hno ⟨a, F, hs, hle, hp', hzω⟩).elim
   obtain ⟨i, I, hI⟩ := IsoPair.refl hK.mem hK.regular hK.large hK.elem
   obtain ⟨r, rfl, hr, hrE, q, hq⟩ := exists_master_of_handles I hPK (hI _ hPK) hE hEh hp hpK
@@ -455,7 +458,7 @@ private theorem exists_settledFam (hT : T ∈ V) (h : IsDenseSystemIn V T) (hf :
   have hjK : zfNat j ∈ K :=
     hK.countable_subset (hK.omega_mem hPK) isCountableIn_omega (zfNat_mem_omega j)
   obtain ⟨k, hk⟩ := hrE _ hjK
-  obtain ⟨-, -, hR⟩ := pair_mem_sep.mp hk
+  obtain ⟨-, -, hR⟩ := pair_mem_pairSep.mp hk
   have hkp : CondLe (r k) (r 0) := by
     clear hk hR
     induction k with

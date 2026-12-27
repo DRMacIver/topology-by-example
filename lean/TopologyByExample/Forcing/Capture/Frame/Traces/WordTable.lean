@@ -93,7 +93,7 @@ theorem def_captured (c : Construction V) (hm : m ∈ V) (hf : F ∈ V) :
     Definable3 V (Captured c m F) := by
   have h : Definable3 V fun p S α ↦ ∀ t ∈ V,
       Late c m α t → On m t p → apply F t ⊆ S := by
-    zfdef [def_late c, definable_on, def_app, app_mem]
+    zfdef [def_late c, definable_on]
   exact h.of_iff fun _ _ ↦ ⟨fun h t ht ↦ h t (trans (tuples_mem _ c.mem_X _ hm) ht.1) ht,
     fun h t _ ht ↦ h t ht⟩
 
@@ -113,13 +113,13 @@ theorem Words.rectangle (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
   have hF := h.mem
   have hS := hs.mem
   have hd : Definable2 V fun j t ↦ ZFSet.pair j (apply (apply F t) j) ∈ S := by
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨E, hev, -, hE⟩ := collect_sets omega_mem htv hd
   have hrv := func_mem hm c.forest.mem hrf
   have hi : Definable2 V fun j α ↦ Inside c (zfNat l) r (apply E j) α := by
-    zfdef [def_inside c hv, def_app, app_mem]
+    zfdef [def_inside c hv]
   obtain ⟨β, hβ, hb⟩ := bound_requests omega_mem isCountableIn_omega hi fun j hj ↦ by
-    refine dense_ensures c hm hrf (app_mem _ hev _ (trans omega_mem hj)) fun q hq hqr ↦ ?_
+    refine dense_ensures c hm hrf (apply_mem hev (trans omega_mem hj)) fun q hq hqr ↦ ?_
     obtain ⟨s, hsq, y, hy, hyS⟩ := hh j hj q (c.forest.le_iff.mpr ⟨hq, hrf, hqr⟩)
     obtain ⟨hsf, -, hle⟩ := c.forest.le_iff.mp hsq
     refine ⟨_, hsf, hle, (he s j y hy).mono fun t ht ↦ ?_⟩

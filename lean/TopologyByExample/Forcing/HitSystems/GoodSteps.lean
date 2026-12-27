@@ -202,7 +202,7 @@ theorem exists_bound_leads (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf : IsFul
   let S := ZFSet.pairSep (fun G F ↦ F ⊆ G) (finSets V) A
   have hS : S ∈ V := pairSep_mem (by zfdef) finSets_mem hA
   have hSm {G F : ZFSet.{u}} (hG : G ∈ finSets V) : ZFSet.pair G F ∈ S ↔ F ∈ A ∧ F ⊆ G :=
-    TreePoset.pair_mem_sep.trans (and_iff_right hG)
+    pair_mem_pairSep.trans (and_iff_right hG)
   obtain ⟨γ, hγ, h⟩ := hf.exists_bound_tests hs (i := κ) (P := fun G ↦ G ⊆ W ∧ ∃ q, RealP V q ∧
       Alters o w q p ∧ ∃ d, RealP V d ∧ Leads S A E o G q i w d) (by
         refine .and (by zfdef) (ex_pre (.and (def_alters o (.const w) (.dp (.var 0)) (.const hp))

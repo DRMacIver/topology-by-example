@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Reflect
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Matching the prescribed value at the final coordinate
@@ -29,7 +30,6 @@ open TransitiveModel CaptureTraces CaptureLists
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
 open PartitionForcing
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H B L E D F m p q t a j k s u d f : ZFSet.{u}} {G K : Set ZFSet.{u}}
@@ -66,7 +66,7 @@ theorem matching {π : ZFSet.{u} → ZFSet.{u}} {ξ : ZFSet.{u}} (hG : IsGeneric
     ∃ q, Follows J j s G q ∧ Safe J.prev J H E F D t q := by
   have h₀ := J.prev.mem_iff.mp J.prev.poset.one_mem_P
   have hent : ZFSet.pair k ξ ∈ entries M.carrier wide := mem_entries.mpr ⟨hk, hξ⟩
-  refine reflect (sub_succ _) hG d hx hm ht hh hd he hf.names
+  refine reflect (subset_insert_self _) hG d hx hm ht hh hd he hf.names
     ⟨J.mem_iff.mpr (h₀.push J.last_mem hent), by rw [push_cut h₀]; exact hG.one_mem,
       push_matches h₀ J.last_mem hk hξ hsk⟩ ?_
   intro K hK hp a ha had hat

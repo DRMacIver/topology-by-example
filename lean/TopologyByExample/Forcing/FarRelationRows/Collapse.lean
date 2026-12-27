@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
@@ -163,8 +165,6 @@ private noncomputable abbrev Sets (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSe
 private noncomputable abbrev Reqs (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.prod ZFSet.omega (ZFSet.prod (Sets M) (Sets M))
 
-private theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ M := trans (M := M) omega_mem (zfNat_mem_omega n)
-
 private theorem sets_mem : Sets M ∈ M := powersetIn_mem omega_mem
 
 private theorem reqs_mem : Reqs M ∈ M := prod_mem omega_mem (prod_mem sets_mem sets_mem)
@@ -253,18 +253,18 @@ private theorem good_def : Definable1 M (Good M) := by
   have hP := sets_mem (M := M)
   have hF := funsIn_mem h1 hP
   have hi := definable_hasInjectionIn (V := M)
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
-  have n2 := nat_mem (M := M) 2
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
+  have n2 := zfNat_mem (M := M) 2
   unfold Good Contra
   zfdef [hi]
 
 private theorem settles_def : Definable2 M (SettlesReq (Sets M)) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := sets_mem (M := M)
-  have n0 := nat_mem (M := M) 0
-  have n1 := nat_mem (M := M) 1
-  have n2 := nat_mem (M := M) 2
+  have n0 := zfNat_mem (M := M) 0
+  have n1 := zfNat_mem (M := M) 1
+  have n2 := zfNat_mem (M := M) 2
   unfold SettlesReq Meets
   zfdef
 
@@ -287,7 +287,7 @@ private theorem exists_good (h : SplittingFarHasFreeSequenceIn M) {B : ZFSet.{u}
     · have := smallIn_insert hc' (empty_mem M) smallIn_empty
       rwa [LawfulSingleton.insert_empty_eq] at this
   have hP := sets_mem (M := M)
-  have n0 := nat_mem (M := M) 0
+  have n0 := zfNat_mem (M := M) 0
   have hPP := prod_mem hP hP
   obtain ⟨hF, hsp⟩ := isFar_of_settles hB hc
   obtain ⟨A, hA, D, hD, hAf, hDf, hAD, hfree⟩ :=
@@ -310,7 +310,7 @@ private theorem exists_good (h : SplittingFarHasFreeSequenceIn M) {B : ZFSet.{u}
     obtain ⟨-, ξ', -, a', -, b', -, ha', hb', he⟩ := ZFSet.mem_sep.mp hz
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rw [hau a' ha', hbu b' hb']
-  refine ⟨ran k, ran_mem hk, ran_subset hkf, hasInjectionIn_ran_of_func h1 hk hkf, .inr
+  refine ⟨ran k, ran_mem hk, ran_subset_of_isFunc hkf, hasInjectionIn_ran_of_func h1 hk hkf, .inr
     ⟨A, (mem_funsIn h1 hP).mpr ⟨hA, hAf⟩, D, (mem_funsIn h1 hP).mpr ⟨hD, hDf⟩,
       fun ξ hξ a ha b hb haA hbD ↦ mem_ran.mpr ⟨ξ, ZFSet.mem_sep.mpr
         ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hin hξ haA hbD⟩, ξ, hξ, a, ha, b, hb, haA, hbD, rfl⟩⟩,
@@ -341,9 +341,9 @@ theorem SplittingFarHasFreeSequenceIn.collapseAleph2 (h : SplittingFarHasFreeSeq
   have hZ : Z ∈ M.carrier := prod_mem omega_mem (union_mem hPP (prod_mem hPP hPP))
   have hd : Definable1 N (Holds (Sets M.carrier) R) := by
     have hP' := hN.subset hP
-    have n0 := nat_mem (M := N) 0
-    have n1 := nat_mem (M := N) 1
-    have n2 := nat_mem (M := N) 2
+    have n0 := zfNat_mem (M := N) 0
+    have n1 := zfNat_mem (M := N) 1
+    have n2 := zfNat_mem (M := N) 2
     unfold Holds
     zfdef
   have hH := sep_mem_of_definable hd (hN.subset hZ)

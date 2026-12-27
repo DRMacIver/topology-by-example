@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealTree
 import TopologyByExample.Forcing.Model.Reachability
 
@@ -74,7 +75,7 @@ private theorem exists_recursion_all (hX : X ∈ N) (hx : x₀ ∈ X)
     (E := fun a b ↦ ∃ k ∈ ZFSet.omega, ∃ t ∈ finSeqs ZFSet.omega, ∃ y ∈ X,
       b = ZFSet.pair (snoc t k) y ∧ (∃ x ∈ X, a = ZFSet.pair t x) ∧
         ZFSet.pair (ZFSet.pair a k) y ∈ g) (by
-      zfdef [dt_snoc (N := N) (.var 1) (.var 2)])
+      zfdef [DefTerm.snoc (V := N) (.var 1) (.var 2)])
   have hgi := isFunction_of_isFunc hgf
   have key : ∀ t ∈ finSeqs ZFSet.omega, (∃ x ∈ X, ZFSet.pair t x ∈ R) ∧
       ∀ x y, ZFSet.pair t x ∈ R → ZFSet.pair t y ∈ R → x = y := by
@@ -168,7 +169,7 @@ theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA 
   have hth := definable_thin (N := N)
   obtain ⟨g, hg, hgf, hgQ⟩ := Singular.select_rel hAN (bodies_mem hC.mem)
     (R := fun k G ↦ Thin (snoc t k) G F ∧ Q k G)
-    (by zfdef [hth, hQ, dt_snoc (N := N) (.const htN) (.var 0)]) fun k hk ↦ by
+    (by zfdef [hth, hQ, DefTerm.snoc (V := N) (.const htN) (.var 0)]) fun k hk ↦ by
       obtain ⟨G, hG, h⟩ := hd k hk
       exact ⟨G, mem_bodies.mpr hG, h⟩
   let B := bodies N C
@@ -177,7 +178,7 @@ theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA 
     (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sec X u) ∨
       (u ≠ t ∧ (∀ k ∈ A, ¬ snoc t k ⊆ u) ∧ l ∈ sec F u)) (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
-    zfdef [dt_snoc (N := N) (.const htN) (.var 0), dt_sec (N := N) (.var 0) (.var 2),
+    zfdef [DefTerm.snoc (V := N) (.const htN) (.var 0), dt_sec (N := N) (.var 0) (.var 2),
       dt_sec (N := N) (.const hFN) (.var 0)]) hFS omega_mem
   have hGi {u l} : l ∈ sec G u ↔ u ∈ finSeqs ZFSet.omega ∧ l ∈ ZFSet.omega ∧
       ((u = t ∧ l ∈ A) ∨ (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sec X u) ∨
@@ -273,7 +274,7 @@ theorem Body.pure_decision {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definabl
   let G := ZFSet.pairSep (fun u l ↦ l ∈ sec F u ∧ (Good u ∨ ¬ Good (snoc u l)))
     (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
-    zfdef [hgd, dt_snoc (N := N) (.var 0) (.var 1), dt_sec (N := N) (.const hFN) (.var 0)])
+    zfdef [hgd, DefTerm.snoc (V := N) (.var 0) (.var 1), dt_sec (N := N) (.const hFN) (.var 0)])
     hFS omega_mem
   have hGi {u l} (hu : u ∈ finSeqs ZFSet.omega) :
       l ∈ sec G u ↔ l ∈ sec F u ∧ (Good u ∨ ¬ Good (snoc u l)) := by
@@ -292,12 +293,12 @@ theorem Body.pure_decision {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definabl
     have huN := seq_mem (N := N) hu
     let Y := ZFSet.sep (fun k ↦ Good (snoc u k)) ZFSet.omega
     have hY : Y ∈ N := sep_mem_of_definable
-      (by zfdef [hgd, dt_snoc (N := N) (.const huN) (.var 0)]) omega_mem
+      (by zfdef [hgd, DefTerm.snoc (V := N) (.const huN) (.var 0)]) omega_mem
     rcases (hC.coideal u hu).split _ (hF.part u hu) Y hY with h | h
     · refine (hg ?_).elim
       obtain ⟨X, hX, hXF, hXu, hXk⟩ := hF.exists_glue hC hu h
         (fun _ h ↦ (ZFSet.mem_inter.mp h).1) (Q := fun k X ↦ Q (snoc u k) X)
-        (by zfdef [hQ, dt_snoc (N := N) (.const huN) (.var 0)]) fun k hk ↦ by
+        (by zfdef [hQ, DefTerm.snoc (V := N) (.const huN) (.var 0)]) fun k hk ↦ by
           obtain ⟨X, hX, h⟩ := (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hk).2).2
           exact ⟨X, mem_bodies.mp hX, h⟩
       refine ⟨X, mem_bodies.mpr hX, hXF, hj u hu X hX fun k hk ↦ ?_⟩
@@ -386,7 +387,7 @@ theorem Body.fusion (hF : Body N C F) (hs : s ∈ finSeqs ZFSet.omega)
   obtain ⟨f, hf, hff, hfs, hfE⟩ := exists_recursion hs hS hX₀
     (E := fun t x k y ↦ Thin t x F → Thin (snoc t k) y x ∧
       (Reach s F (snoc t k) → Q (snoc t k) y))
-    (by zfdef [hth, hre, hQ, dt_snoc (N := N) (.var 0) (.var 2)]) fun t ht hst X hX k hk ↦ by
+    (by zfdef [hth, hre, hQ, DefTerm.snoc (V := N) (.var 0) (.var 2)]) fun t ht hst X hX k hk ↦ by
       by_cases h : Thin t X F ∧ Reach s F (snoc t k)
       · obtain ⟨Y, hY, h1, h2⟩ := hd _ (snoc_mem_finSeqs ht hk) h.2 X hX
           (h.1.mono (subset_snoc _ _))

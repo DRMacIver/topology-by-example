@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.TestSystems.Tables
@@ -271,15 +273,6 @@ theorem exists_ruled_book {L : Rule M} (h : IsRule L) {raw : ZFSet.{u}} (hr : ra
   obtain rfl := hri.2 _ _ _ hr₀ hraw
   exact (hL ⟨f, hf, hff⟩ _ hF₀ _ (apply_mem_codomain hff hα) α hα).mp h'
 
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
-
-theorem succ_inj {x y : ZFSet.{u}} (h : insert x x = insert y y) : x = y :=
-  (ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert x x)).elim id fun h1 ↦
-    (ZFSet.mem_insert_iff.mp (h.symm ▸ ZFSet.mem_insert y y)).elim Eq.symm fun h2 ↦
-      (ZFSet.mem_asymm h1 h2).elim
-
 /-- A list which is given at the successors by `a` and elsewhere by `b`. -/
 private theorem exists_shifted_listing {N : Set ZFSet.{u}} [TransitiveModel N]
     {X a b : ZFSet.{u}} (hX : X ∈ N) (ha : a ∈ N) (haf : ZFSet.IsFunc (aleph2In N) X a)
@@ -297,11 +290,12 @@ private theorem exists_shifted_listing {N : Set ZFSet.{u}} [TransitiveModel N]
     by_cases hs : ∃ γ ∈ α, α = insert γ γ
     · obtain ⟨γ, hγ, he⟩ := hs
       have hγ2 := isOrdinal_aleph2In.isTransitive _ hα hγ
-      exact ⟨_, apply_mem_codomain haf hγ2, .inl ⟨γ, hγ, he, pair_apply haf hγ2⟩⟩
-    · exact ⟨_, apply_mem_codomain hbf hα, .inr ⟨fun γ hγ he ↦ hs ⟨γ, hγ, he⟩, pair_apply hbf hα⟩⟩
+      exact ⟨_, apply_mem_codomain haf hγ2, .inl ⟨γ, hγ, he, pair_apply_mem_of_isFunc haf hγ2⟩⟩
+    · exact ⟨_, apply_mem_codomain hbf hα,
+        .inr ⟨fun γ hγ he ↦ hs ⟨γ, hγ, he⟩, pair_apply_mem_of_isFunc hbf hα⟩⟩
   refine ⟨f, hf, hff, fun γ hγ ↦ ?_, fun α hα hn ↦ ?_⟩
   · obtain ⟨δ, -, hδ, h⟩ | ⟨hn, -⟩ := h _ hγ
-    · exact (apply_eq_of_mem (isFunction_of_isFunc haf) (succ_inj hδ ▸ h)).symm
+    · exact (apply_eq_of_mem (isFunction_of_isFunc haf) (eq_of_insert_self_eq hδ ▸ h)).symm
     · exact (hn γ (ZFSet.mem_insert _ _) rfl).elim
   · obtain ⟨γ, hγ, he, -⟩ | ⟨-, h⟩ := h α hα
     · exact (hn γ hγ he).elim
@@ -324,7 +318,7 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
       ∀ i, ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier, ∃ α,
         ∃ hα : α ∈ aleph2In M.carrier, α₀ ∈ α ∧ L i B F₀ (apply B.f α) α hα := by
   have hn : zfNat.{u} n ⊆ ZFSet.omega := fun x hx ↦
-    let ⟨m, _, h⟩ := RandomGuess.mem_zfNat.mp hx
+    let ⟨m, _, h⟩ := mem_zfNat_nat_iff.mp hx
     h ▸ zfNat_mem_omega m
   have hN : zfNat.{u} n ∈ M.carrier := trans omega_mem (zfNat_mem_omega n)
   obtain ⟨raw, hr, tag, ht, hrf, htf, hh⟩ := exists_tagged_listing fsNicePreorders_mem
@@ -345,12 +339,12 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
       (i : Fin n) (hi : apply tag γ = zfNat i) :
       L i B (apply raw γ) (apply B.f (insert γ γ)) _ hα := by
     rw [← hls γ hα]
-    have hi : ZFSet.pair γ (zfNat i) ∈ tag := hi ▸ pair_apply htf hγ
+    have hi : ZFSet.pair γ (zfNat i) ∈ tag := hi ▸ pair_apply_mem_of_isFunc htf hγ
     obtain ⟨F, hF, hL⟩ := (h i).exists_name B _ (apply_mem_codomain hlf hα) _ hα
     refine (hB _ hα ⟨F, hF, fun hn ↦ (hn γ (ZFSet.mem_insert _ _) rfl).elim, ?_⟩).2 i
       ⟨γ, ZFSet.mem_insert _ _, rfl, hi⟩
     rintro j ⟨δ, -, he, hj⟩
-    obtain rfl := succ_inj he
+    obtain rfl := eq_of_insert_self_eq he
     obtain rfl : i = j := Fin.ext (zfNat_injective (htu.2 _ _ _ hi hj))
     exact hL
   refine ⟨B, fun α hα hn ↦ ?_, fun α hα hn ↦ ?_, fun i F₀ hF₀ α₀ hα₀ ↦ ?_⟩
@@ -360,7 +354,7 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
   · push Not at hn
     obtain ⟨γ, hγ, rfl⟩ := hn
     have hγ2 := isOrdinal_aleph2In.isTransitive _ hα hγ
-    obtain ⟨i, hi, he⟩ := RandomGuess.mem_zfNat.mp (apply_mem_codomain htf hγ2)
+    obtain ⟨i, hi, he⟩ := mem_zfNat_nat_iff.mp (apply_mem_codomain htf hγ2)
     exact ⟨⟨i, hi⟩, _, apply_mem_codomain hrf hγ2, hsuc hγ2 hα _ he⟩
   · obtain ⟨γ, hγ, hαγ, rfl, he⟩ := hh F₀ hF₀ _ (zfNat_mem_iff.mpr i.isLt) α₀ hα₀
     exact ⟨_, isLimitOrdinal_aleph2In.2.2 γ hγ, ZFSet.mem_insert_of_mem _ hαγ, hsuc hγ _ i he⟩

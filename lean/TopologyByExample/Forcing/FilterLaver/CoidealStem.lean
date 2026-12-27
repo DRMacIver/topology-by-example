@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.FilterLaver.CoidealSequential
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
@@ -300,7 +301,8 @@ theorem exists_readsAt_copy {T U : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → 
   obtain ⟨G, hG, hGF, hGt, hGk⟩ := hF.exists_glue hC ht hB hB0
     (Q := fun k G ↦ ∃ m ∈ ZFSet.omega, (∀ n ∈ ZFSet.omega, n ∈ B → n ∈ k → n ∈ m) ∧
       ∃ X ∈ S, ZFSet.pair m X ∈ f ∧ k ∈ sec X t ∧ Thin (snoc t k) G X)
-    (by zfdef [hth, dt_sec (N := N) (.var 0) (.const htN), dt_snoc (N := N) (.const htN) (.var 2)])
+    (by zfdef [hth, dt_sec (N := N) (.var 0) (.const htN),
+      DefTerm.snoc (V := N) (.const htN) (.var 2)])
     fun k hk ↦ by
       obtain ⟨K, rfl⟩ := mem_omega_iff.mp (hBinf.1 hk)
       obtain ⟨m, h1, h2⟩ : ∃ m : ℕ, (∀ n : ℕ, zfNat n ∈ B → n < K → n < m) ∧

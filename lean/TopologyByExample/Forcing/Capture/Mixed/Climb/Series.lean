@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Internal sequences and tables along a ladder
@@ -60,7 +61,7 @@ theorem Series.lookup (h : Series V η) (hf : F ∈ V) :
     Series V fun n ↦ apply F (η n) := by
   obtain ⟨A, ha, -, -, he⟩ := h.graph
   have hd : Definable2 V fun k y ↦ y = apply F (apply A k) := by
-    zfdef [apply_def (V := V), apply_internal]
+    zfdef
   exact series_of_def hd (fun n ↦ apply_mem hf (h.entry n)) fun n y _ ↦ by rw [he]
 
 /-- Read both coordinates of a sequence of ordered pairs. -/
@@ -69,9 +70,9 @@ theorem Series.split (h : Series V fun n ↦ ZFSet.pair (η n) (ν n))
     Series V η ∧ Series V ν := by
   obtain ⟨F, hf, -, -, he⟩ := h.graph
   have hd : Definable2 V fun k x ↦ ∃ y ∈ B, apply F k = ZFSet.pair x y := by
-    zfdef [apply_def (V := V), apply_internal]
+    zfdef
   have hd' : Definable2 V fun k y ↦ ∃ x ∈ A, apply F k = ZFSet.pair x y := by
-    zfdef [apply_def (V := V), apply_internal]
+    zfdef
   refine ⟨series_of_def hd (fun n ↦ trans ha (hx n)) fun n x _ ↦ ?_,
     series_of_def hd' (fun n ↦ trans hb (hy n)) fun n y _ ↦ ?_⟩
   · rw [he]

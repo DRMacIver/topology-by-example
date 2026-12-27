@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel CaptureTraces CaptureEvents CaptureIteration CaptureIteration.Plan
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -69,7 +68,7 @@ theorem PrefixLocalizes.capture (h : PrefixLocalizes I) (hx : X ∈ M.carrier)
     have he' := he.mem
     have hl' := hl.mem
     unfold bad
-    zfdef [def_at, def_app, app_mem]
+    zfdef [def_at]
   refine ⟨L, hl, ?_⟩
   by_contra hn
   obtain ⟨q, hq, ⟨a, ha', hal, hat⟩, -⟩ := hg.meets_definable_denseBelow hpg hd

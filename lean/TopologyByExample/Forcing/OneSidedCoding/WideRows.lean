@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
@@ -194,7 +195,7 @@ theorem widePoset_rowPreservingFor (he : RowsOfTwo e) : RowPreservingFor V (wide
   by_cases hc : IsCountableIn V (widePoset V).P
   · exact rowPreserving_of_countable hc e
   have hinj := CoherentTree.hasInjectionIn_omega_of_not_finite (widePoset V).P_mem fun hf ↦
-    hc (CccPrecaliber.isCountableIn_of_finite (widePoset V).P_mem hf)
+    hc (isCountableIn_of_finite (widePoset V).P_mem hf)
   have hP := wideP_mem (V := V)
   have hω := omega_mem (M := V)
   obtain ⟨c₀, hc₀, hred⟩ := exists_reduceCode (V := V)

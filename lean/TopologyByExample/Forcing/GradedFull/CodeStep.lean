@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Step
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.GradedFull.Rows
 public import TopologyByExample.Forcing.GradedFull.Tuples
 public import TopologyByExample.Forcing.PartitionTight.Closure

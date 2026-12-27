@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Definability.Choice

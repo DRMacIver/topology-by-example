@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.NoNewReals.Agree
 import Mathlib.Data.Set.Finite.Range
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -213,7 +215,7 @@ private theorem exists_lower_bound {S : ZFSet.{u}} (hSM : S ∈ M.carrier) (hSK 
       subset_genericExtension P hG₁.one_mem hz
     have hbp : binPairs M.carrier ⊆ binPairs (M.extend P hG₁).carrier := fun x hx ↦ by
       have hA {V : Set ZFSet.{u}} [TransitiveModel V] :
-          ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+          ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (zfNat_mem 2)
       obtain ⟨h, h'⟩ := (mem_powersetIn hA).mp hx
       refine (mem_powersetIn hA).mpr ⟨hMV h, ?_⟩
       rwa [hS.aleph1 G' hG₁]

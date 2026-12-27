@@ -220,7 +220,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
     exact ⟨a, (hc t).mp h1 ▸ (hAD _ _ _ _).mpr h2⟩
   · intro h e he m hm
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨e, hed, rfl⟩ := mem_zfNat.mp he
+    obtain ⟨e, hed, rfl⟩ := mem_zfNat_nat_iff.mp he
     obtain ⟨n, h⟩ := h e hed m
     refine ⟨_, zfNat_mem_omega n, fun t ht htF hl ↦ ?_⟩
     obtain ⟨t, rfl⟩ := mem_omega_iff.mp ht

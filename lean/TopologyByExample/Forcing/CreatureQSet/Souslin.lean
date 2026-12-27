@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
@@ -66,7 +67,7 @@ private theorem definable_good (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (
   have hPV := powersetIn_mem hCV
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hβ := hMV D.β_mem
-  have hn := nat_mem (V := V) n₀
+  have hn := zfNat_mem (M := V) n₀
   have h : Definable2 V fun t x ↦ ∃ 𝒟 ∈ powersetIn V (D.conds V T Y),
       (∀ r ∈ D.conds V T Y, r ∈ 𝒟 ↔ ZFSet.pair r x ∈ E) ∧ ∃ r ∈ D.conds V T Y, t ∈ r ∧
         r ⊆ cone p t ∧ FrontedOn D T 𝒟 (zfNat n₀) t r := by
@@ -160,8 +161,8 @@ private theorem IsCond.exists_level (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV 
     ∃ γ ∈ aleph1In V, Level D V T Y S E γ p a (zfNat n) := by
   obtain ⟨l₀, h⟩ := hp.exists_stepMarks hv hMV hT hY hpV hS hST hE haV ha haf n
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hl₀ := nat_mem (V := V) l₀
-  have hnV := nat_mem (V := V) n
+  have hl₀ := zfNat_mem (M := V) l₀
+  have hnV := zfNat_mem (M := V) n
   have hd0 := definable_stepMarks (D := D) hMV hT hY (hE p).mem
   let hsm (l x : ZFSet.{u}) : Prop := D.StepMarks V T Y E p a (zfNat n) l x
   have hd1 : Definable2 V hsm := by

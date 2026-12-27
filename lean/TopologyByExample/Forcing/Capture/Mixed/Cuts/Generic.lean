@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Projection
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Interpreting regular open values on generic filters
@@ -94,20 +95,20 @@ open CapturePatterns.System
 def inclusion (h : Cut P Q) : CompleteEmbedding P Q where
   fn := idFunc P.P
   fn_mem := idFunc_mem P.P_mem
-  isFunc := CaptureVertices.enlarge (isBijection_idFunc P.P).1.1 h.sub
-  map_one := (eval_id P.one_mem_P).trans h.top
+  isFunc := isFunc_mono_right (isBijection_idFunc P.P).1.1 h.sub
+  map_one := (apply_idFunc P.one_mem_P).trans h.top
   mono := by
     intro p hp q hq hl
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact h.mono hl
   incompat := by
     intro p hp q hq hn
-    rw [eval_id hp, eval_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact fun hc ↦ hn (h.reflect hp hq hc)
   reduction := by
     intro q hq
     obtain ⟨p, hp, hr⟩ := h.reduce _ hq
-    exact ⟨p, hp, fun _ hx hl ↦ by rw [eval_id hx]; exact hr _ hx hl⟩
+    exact ⟨p, hp, fun _ hx hl ↦ by rw [apply_idFunc hx]; exact hr _ hx hl⟩
 
 variable (h : Cut P Q)
 include h
@@ -115,7 +116,7 @@ include h
 /-- Projection along the identity graph agrees with restriction. -/
 theorem part_eq (G : Set ZFSet.{u}) : part P G = h.inclusion.preimage G := by
   ext p
-  exact and_congr_right fun hp ↦ by change p ∈ G ↔ apply (idFunc P.P) p ∈ G; rw [eval_id hp]
+  exact and_congr_right fun hp ↦ by change p ∈ G ↔ apply (idFunc P.P) p ∈ G; rw [apply_idFunc hp]
 
 /-- Genericity at an earlier cut. -/
 theorem generic (hg : IsGeneric Q G) : IsGeneric P (part P G) := by

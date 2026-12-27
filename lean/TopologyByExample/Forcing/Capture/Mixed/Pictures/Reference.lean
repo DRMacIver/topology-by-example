@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Duties
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # The reference realization

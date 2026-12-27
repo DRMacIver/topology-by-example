@@ -30,9 +30,6 @@ namespace Plan
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {j k f p q e e' : ZFSet.{u}}
 
-/-- Every cut is a subset of its successor. -/
-theorem sub_succ (j : ZFSet.{u}) : j ⊆ insert j j := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-
 namespace Iter
 
 variable (I : C.Iter f (insert j j))
@@ -68,7 +65,8 @@ theorem last_iff (hp : C.Valid (insert j j) p) (hq : C.Valid (insert j j) q) :
   rcases ZFSet.mem_insert_iff.mp (hq.bound hk) with rfl | hkj
   · exact (h hk).2
   have h' := he.2 k (by rw [dom_restrict]; exact ZFSet.mem_inter.mpr ⟨hk, hkj⟩)
-  rw [restrict_twice (I.prev.ord.isTransitive k hkj), apply_restrict hp.fn (hdom hk) hkj,
+  rw [restrict_restrict_of_subset (I.prev.ord.isTransitive k hkj),
+    apply_restrict hp.fn (hdom hk) hkj,
     apply_restrict hq.fn hk hkj] at h'
   exact h'
 

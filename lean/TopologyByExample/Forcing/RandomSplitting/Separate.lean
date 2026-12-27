@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomSplitting.Coding
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
@@ -98,7 +99,8 @@ theorem ok_iff (ha : a ∈ finSubsetsIn V ZFSet.omega) (hE : E ∈ finSubsetsIn 
   have hm {β : ZFSet.{u}} : ZFSet.pair ξ β ∈ codingSup V s ↔ β ∈ aleph1In V ∧ β ∈ E := by
     refine pair_mem_pairSep.trans ?_
     rw [apply_eq_of_mem hF h1, and_iff_right h2, codingSupp_iff ha hE]
-  exact ⟨fun h β hβ ↦ h β (fin_subset hO hE hβ) (hm.mpr ⟨fin_subset hO hE hβ, hβ⟩),
+  exact ⟨fun h β hβ ↦ h β (subset_of_mem_finSubsetsIn hO hE hβ)
+    (hm.mpr ⟨subset_of_mem_finSubsetsIn hO hE hβ, hβ⟩),
     fun h β _ hβ ↦ h β (hm.mp hβ).2⟩
 
 /-- The member of the suborder with which `η` is identified. -/
@@ -170,10 +172,10 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
           generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
           tvdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
-        have hfin : (insert ξ {y | y ∈ E}).Finite := (finite_of_mem_fin hOV hE).insert ξ
-        obtain ⟨D, hD, hDm⟩ := exists_fin (M := V) hOV hfin (by
+        have hfin : (insert ξ {y | y ∈ E}).Finite := (finite_of_mem_finSubsetsIn hOV hE).insert ξ
+        obtain ⟨D, hD, hDm⟩ := exists_mem_finSubsetsIn (M := V) hOV hfin (by
           rintro y (rfl | hy)
-          exacts [hξ, fin_subset hOV hE hy])
+          exacts [hξ, subset_of_mem_finSubsetsIn hOV hE hy])
         obtain ⟨σ, hσ, h3, h4, h5⟩ := hext hη ha hD (fun β hβ ↦ by
           rcases (hDm β).mp hβ with rfl | hβ
           exacts [hξv, h2 β hβ]) fun a' ha' E' hE' h3 ↦ by
@@ -207,20 +209,20 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
           tvdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
         obtain ⟨k, hk, hmk, hkB, hkE⟩ := exists_new_number h hξ (Z := {y | y ∈ E})
-          (finite_of_mem_fin hOV hE) (fun β hβ ↦ ⟨fin_subset hOV hE hβ, by
+          (finite_of_mem_finSubsetsIn hOV hE) (fun β hβ ↦ ⟨subset_of_mem_finSubsetsIn hOV hE hβ, by
             rintro rfl
             exact hξv (h2 _ hβ)⟩) hm
-        have hfin : (insert k {y | y ∈ a}).Finite := (finite_of_mem_fin hw ha).insert k
-        obtain ⟨b, hb, hbm⟩ := exists_fin (M := V) hw hfin (by
+        have hfin : (insert k {y | y ∈ a}).Finite := (finite_of_mem_finSubsetsIn hw ha).insert k
+        obtain ⟨b, hb, hbm⟩ := exists_mem_finSubsetsIn (M := V) hw hfin (by
           rintro y (rfl | hy)
-          exacts [hk, fin_subset hw ha hy])
+          exacts [hk, subset_of_mem_finSubsetsIn hw ha hy])
         obtain ⟨σ, hσ, h3, h4, h5⟩ := hext hη hb hE h2 fun a' ha' E' hE' h3 ↦ by
           obtain ⟨rfl, rfl⟩ := hs.unique h1 h3
           refine ⟨fun y hy ↦ (hbm y).mpr (.inr hy), fun _ h ↦ h, fun l hl hl' θ hθ ↦ ?_⟩
           rcases (hbm l).mp hl with rfl | hl
           exacts [hkE θ hθ, (hl' hl).elim]
         exact ⟨σ, hσ, h5, h4, b, hb, E, hE, h3, k, (hbm k).mpr (.inl rfl), hmk, hkB⟩
-    have hk := fin_subset hw ha hka
+    have hk := subset_of_mem_finSubsetsIn hw ha hka
     exact ⟨k, hk, hmk, ZFSet.mem_sep.mpr ⟨hk, σ, (hXH σ).mpr hσ, hσo, a, ha, E, hE, h1, hka⟩, hkB⟩
 
 end IsCodingList

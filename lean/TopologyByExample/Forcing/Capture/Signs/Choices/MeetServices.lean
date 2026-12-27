@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Services
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Meeting every prescribed family at once
@@ -50,7 +51,7 @@ theorem meet (hp : P ∈ V) (h0 : p ∈ P) (hC : C ∈ V)
   obtain ⟨e, hev, hes⟩ := hasSurjectionIn_of_hasInjectionIn he omega_mem
     (ZFSet.mem_insert _ _) (isCountableIn_insert hp hC hc)
   let R i x y := x ⊆ y ∧ (Rich P (apply e i) → y ∈ apply e i)
-  have hr : Definable3 V R := by unfold R Rich; zfdef [def_app, app_mem]
+  have hr : Definable3 V R := by unfold R Rich; zfdef
   obtain ⟨f, hf, -, hh⟩ := exists_omega_chain_of_step hp h0 hr fun i hi x hx ↦ by
     by_cases h : Rich P (apply e i)
     · obtain ⟨y, hy, hxy⟩ := h _ hx
@@ -80,7 +81,7 @@ theorem meet (hp : P ∈ V) (h0 : p ∈ P) (hC : C ∈ V)
   obtain ⟨i, hi, he⟩ := hes.2 _ (ZFSet.mem_insert_of_mem _ hy)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
   rw [← apply_eq_of_mem (isFunction_of_isFunc hes.1) he] at h ⊢
-  exact ⟨_, mem_ran.mpr ⟨_, graph hf (zfNat_mem_omega (n + 1))⟩, (hh n).2 h⟩
+  exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf (zfNat_mem_omega (n + 1))⟩, (hh n).2 h⟩
 
 theorem meet_services (b : Base V c.X S) (f : Frame V S c.X (tests V c.X S))
     (hs : Stored V S (tests V c.X S)) (hp : P ∈ tests V c.X S)

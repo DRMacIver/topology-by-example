@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Service
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Ground tables on dense cones
@@ -32,8 +34,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {C F H K N R T U Z : ZFSet.{u}}
   {a b e f g i p q u v x θ θ' τ σ ζ π : ZFSet.{u}}
   {G : Set ZFSet.{u}}
-
-open CaptureVertices (def_app app_mem)
 
 namespace Scope
 
@@ -79,7 +79,7 @@ theorem choice (he : Evaluates P K G e) (hev : e ∈ world hg)
   have hm := (S.model hg).elem.1
   have hd : Definable2 (world hg) R := by
     unfold R
-    zfdef [def_holds, def_evr, def_app, app_mem]
+    zfdef [def_holds, def_evr]
   have hex (i) (_ : i ∈ K) : ∃ b ∈ codes P K, R i b := by
     by_cases h : ∃ σ ∈ names P K, ∃ ζ ∈ names P K, i = ZFSet.pair σ ζ ∧
         val G σ ∈ (S.order hg).P ∧ Holds (val G σ) (val G ζ)
@@ -100,7 +100,7 @@ theorem choice (he : Evaluates P K G e) (hev : e ∈ world hg)
   obtain ⟨hτ, -⟩ := he.pair.mp hσ
   obtain ⟨hπ, he'⟩ := he.pair.mp hζ
   have hi := S.inner.model.pair (mem_names.mp hτ).1 (mem_names.mp hπ).1
-  exact ⟨_, apply_mem_codomain hff hi, CaptureVertices.graph hff hi,
+  exact ⟨_, apply_mem_codomain hff hi, pair_apply_mem_of_isFunc hff hi,
     hu _ hi _ hτ _ hπ rfl _ hp _ (he' ▸ value hg hπ) hσ hζ hz⟩
 
 /-- Enough pattern conditions admit a working ground table. -/

@@ -81,7 +81,7 @@ theorem rows_of_le {i j : ℕ} (h : i ≤ j) : SameRows (zfNat (d i)) (D i) (D j
   | refl => exact fun _ _ _ _ _ ↦ Iff.rfl
   | @step j hij ih =>
     refine fun r e he m a ↦ (ih r e he m a).trans (H.rows j r e ?_ m a)
-    obtain ⟨n, hn, rfl⟩ := mem_zfNat.mp he
+    obtain ⟨n, hn, rfl⟩ := mem_zfNat_nat_iff.mp he
     exact zfNat_mem_iff.mpr (hn.trans_le (H.le_of_le hij))
 
 /-- The demands are met in the generic extension. -/

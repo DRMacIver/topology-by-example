@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Forcing.TowerAutomorphisms.Formula
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 
@@ -41,23 +43,9 @@ structure Holds (T : Set ZFSet.{u}) (D : Code.{u}) (K : Set ZFSet.{u}) (G Q : ZF
   X_mem : D.X ∈ T
   E_sub : ∀ β a x, ZFSet.pair β (ZFSet.pair a x) ∈ D.E → x ∈ ZFSet.sUnion D.X
 
-omit [TransitiveModel T] in
-theorem parts_mem (hT : IsTransitiveClass T) {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ T) :
-    x ∈ T ∧ y ∈ T := by
-  have h2 : ({x, y} : ZFSet.{u}) ∈ ZFSet.pair x y := by simp [ZFSet.pair]
-  exact ⟨hT (hT h h2) (by simp), hT (hT h h2) (by simp)⟩
-
-private theorem zfNat_mem' (i : ℕ) : zfNat.{u} i ∈ T := trans omega_mem (zfNat_mem_omega i)
-
-private theorem mem_nat {x : ZFSet.{u}} : x ∈ zfNat.{u} k ↔ ∃ i < k, x = zfNat i := by
-  refine ⟨fun hx ↦ ?_, fun ⟨i, hi, h⟩ ↦ h ▸ zfNat_mem_iff.mpr hi⟩
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp
-    (isOrdinal_omega.isTransitive.mem_trans hx (zfNat_mem_omega k))
-  exact ⟨i, zfNat_mem_iff.mp hx, rfl⟩
-
 theorem stF_iff : StF T D.S β a (zfNat i) (zfNat j) ↔ D.st β a i j :=
   ⟨fun ⟨_, _, h, h'⟩ ↦ by subst h; exact h', fun h ↦
-    ⟨_, pair_mem (zfNat_mem' i) (zfNat_mem' j), rfl, h⟩⟩
+    ⟨_, pair_mem (zfNat_mem i) (zfNat_mem j), rfl, h⟩⟩
 
 theorem prF_iff (h : Holds T D K G Q) (hζ : ζ ∈ T) (hν : ν ∈ T) :
     PrF T D.E β a ζ ν ↔ ZFSet.pair ζ ν ∈ D.pr β a :=
@@ -65,7 +53,7 @@ theorem prF_iff (h : Holds T D K G Q) (hζ : ζ ∈ T) (hν : ν ∈ T) :
     fun h ↦ ⟨_, pair_mem hζ hν, rfl, (ZFSet.mem_sep.mp h).2⟩⟩
 
 theorem mem_of_pr (h : Holds T D K G Q) (hx : ZFSet.pair ζ ν ∈ D.pr β a) : ζ ∈ T ∧ ν ∈ T :=
-  parts_mem trans (trans (sUnion_mem h.X_mem) (ZFSet.mem_sep.mp hx).1)
+  IsTransitiveClass.of_pair_mem trans (trans (sUnion_mem h.X_mem) (ZFSet.mem_sep.mp hx).1)
 
 theorem towF_iff (h : Holds T D K G Q) :
     TowF T G Q D.S ζ (zfNat i) (zfNat j) ↔ tow D K ζ i j := by
@@ -78,17 +66,17 @@ theorem towF_iff (h : Holds T D K G Q) :
   · rintro ⟨p, hp, hn, hd, hs⟩
     have hpa := pair_apply_mem (h.func p hp) hd
     exact ⟨p, (h.filter p).mpr hp, (h.normal p hp).mpr hn, _,
-      (parts_mem trans (trans (h.sub hp) hpa)).2, hpa, stF_iff.mpr hs⟩
+      (IsTransitiveClass.of_pair_mem trans (trans (h.sub hp) hpa)).2, hpa, stF_iff.mpr hs⟩
 
 omit [TransitiveModel T] in
 theorem cutF_iff (hf : ∀ i j, f (zfNat i) (zfNat j) ↔ g i j) : CutF f (zfNat k) ↔ Cut g k := by
   constructor
   · intro h i hi
     obtain ⟨x, hx, h'⟩ := h _ (zfNat_mem_iff.mpr hi)
-    obtain ⟨j, hj, rfl⟩ := mem_nat.mp hx
+    obtain ⟨j, hj, rfl⟩ := mem_zfNat_nat_iff.mp hx
     exact ⟨j, hj, (hf i j).mp h'⟩
   · intro h x hx
-    obtain ⟨i, hi, rfl⟩ := mem_nat.mp hx
+    obtain ⟨i, hi, rfl⟩ := mem_zfNat_nat_iff.mp hx
     obtain ⟨j, hj, h'⟩ := h i hi
     exact ⟨_, zfNat_mem_iff.mpr hj, (hf i j).mpr h'⟩
 
@@ -146,7 +134,7 @@ theorem keepsF_iff (h : Holds T D K G Q) (hL : L ∈ T) :
     (CutF (TowF T G Q D.S β) (zfNat k) ∧ ∀ ζ ∈ T, ∀ ν ∈ T, ZFSet.pair ζ ν ∈ L →
       FollowsF T G Q D.S ZFSet.omega (TowF T G Q D.S β) (zfNat k) ζ ν) ↔ Keeps D K β L k := by
   refine and_congr (cutF_iff fun _ _ ↦ towF_iff h) ⟨fun h' ζ ν hx ↦ ?_, fun h' ζ _ ν _ hx ↦ ?_⟩
-  · have := parts_mem trans (trans hL hx)
+  · have := IsTransitiveClass.of_pair_mem trans (trans hL hx)
     exact (followsF_iff h fun _ _ ↦ towF_iff h).mp (h' ζ this.1 ν this.2 hx)
   · exact (followsF_iff h fun _ _ ↦ towF_iff h).mpr (h' ζ ν hx)
 

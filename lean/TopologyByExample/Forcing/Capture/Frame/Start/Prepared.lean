@@ -58,7 +58,7 @@ theorem right_ccc {P Q : ForcingPoset V} (h : HasCCC V (prodPoset P Q)) :
       ⟨_, hv, (prodPoset_le_iff.mp h₁).2, (prodPoset_le_iff.mp h₂).2⟩
   exact isCountableIn_of_subset ha (ran_mem hb)
     (fun _ h ↦ mem_ran.mpr ⟨_, ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, h⟩⟩)
-    (ran_countable hb hc)
+    (isCountableIn_ran_of_isCountableIn hb hc)
 
 /-- Convert the forcing property to a comparison of the two models. -/
 theorem fixed_of_noNew {P : ForcingPoset M.carrier} (hn : NoNewReals.NoNew P)

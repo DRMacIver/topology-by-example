@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovSpace.General
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Cohen reals at the limit stages and avoiding posets at the successor stages
@@ -107,7 +108,7 @@ theorem of_succ (h : IsAvoidingStage S N g (insert a a) R) :
     ∃ F₀ ∈ N, ZFSet.pair a F₀ ∈ S.raw ∧ ∃ k ∈ N, Avoid.IsCopy
       (Avoid.small N S.fam (fsEvalRel M.carrier F₀ g)) R (aleph1In M.carrier) k := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, h⟩
-  exacts [(not_isLim_succ h).elim, Book.succ_inj h1 ▸ h]
+  exacts [(not_isLim_succ h).elim, eq_of_insert_self_eq h1 ▸ h]
 
 end IsAvoidingStage
 

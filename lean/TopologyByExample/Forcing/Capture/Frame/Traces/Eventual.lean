@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Atomic
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Eventual
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Eventual inclusion in a list as a Borel test
@@ -34,8 +35,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 
 namespace CaptureTraces
 
-open CaptureVertices (def_app app_mem graph)
-
 /-- Membership of a word's letter in a given list is a Borel test. -/
 theorem Words.test_letter (hf : Words V X m Y H F) (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
     (hv : W ⊆ V) (ha : Alphabet W Y H) (i : ℕ) (L : ZFSet.{u}) :
@@ -48,7 +47,7 @@ theorem Words.test_letter (hf : Words V X m Y H F) (hx : X ∈ V) (hm : m ∈ ZF
       (Test.const hx hv (ZFSet.pair (zfNat i) y ∈ L)) hx hv
   refine (CaptureFrame.finite_ex hx hv (ha.finite i) hb).of_iff fun t ht ↦ ?_
   exact ⟨fun ⟨_, _, e, h⟩ ↦ e.symm ▸ h,
-    fun h ↦ ⟨_, hf.allowed _ ht (graph (hf.value hy ht) hi), rfl, h⟩⟩
+    fun h ↦ ⟨_, hf.allowed _ ht (pair_apply_mem_of_isFunc (hf.value hy ht) hi), rfl, h⟩⟩
 
 /-- Eventual inclusion of the function coded by a single word in a list. -/
 def EventuallyIn (F L : ZFSet.{u}) : Prop :=
@@ -58,7 +57,7 @@ def EventuallyIn (F L : ZFSet.{u}) : Prop :=
 theorem def_eventuallyIn : Definable2 V EventuallyIn := by
   have hd : Definable2 V fun F L ↦ ∃ k ∈ ZFSet.omega.{u},
       ∀ i ∈ ZFSet.omega, k ⊆ i → ZFSet.pair i (apply F i) ∈ L := by
-    zfdef [def_app, app_mem]
+    zfdef
   exact hd.of_iff fun _ _ ↦ (PositiveCone.eventually_nat_iff
     (P := fun i ↦ ZFSet.pair i (apply _ i) ∈ _)).symm
 
@@ -73,12 +72,12 @@ theorem Words.test_eventuallyIn (hf : Words V X m Y H F) (hx : X ∈ V)
   have hF := hf.mem
   have hd : Definable2 V fun k t ↦ ∀ i ∈ ZFSet.omega, S k i t := by
     unfold S R
-    zfdef [def_app, app_mem]
+    zfdef
   refine (Test.ex hx hv hw isCountableIn_omega hd ?_).of_iff fun t _ ↦
     (PositiveCone.eventually_nat_iff (P := fun i ↦ R i t)).symm
   intro k hk
   have hkv := trans hw hk
-  have hs' : Definable2 V (S k) := by unfold S R; zfdef [def_app, app_mem]
+  have hs' : Definable2 V (S k) := by unfold S R; zfdef
   refine Test.all hx hv hw isCountableIn_omega hs' fun i hi ↦ ?_
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
   exact (Test.const hx hv _).imp (hf.test_letter hx hm hs ha n L) hx hv

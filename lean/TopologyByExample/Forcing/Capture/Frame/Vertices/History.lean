@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Vertex
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Collecting the earlier stages
@@ -43,7 +44,7 @@ theorem gather_mem (n : ℕ) : ∀ α ∈ V, ∀ r ∈ V, gather n α r ∈ V :=
   intro α hα r hr
   have hn := trans (omega_mem (M := V)) (zfNat_mem_omega n)
   have hd : Definable2 V fun ξ t ↦ apply (apply r ξ) (zfNat n) = t := by
-    zfdef [def_app, app_mem]
+    zfdef
   have hv (ξ) (hξ : ξ ∈ α) := apply_mem (apply_mem hr (trans hα hξ)) hn
   obtain ⟨Y, hy, he⟩ := replacement_of_definable hd hα
     fun _ hξ ↦ ⟨_, ⟨hv _ hξ, rfl⟩, fun _ h ↦ h.2.symm⟩
@@ -55,10 +56,10 @@ theorem gather_mem (n : ℕ) : ∀ α ∈ V, ∀ r ∈ V, gather n α r ∈ V :=
 
 /-- The operation collecting a fixed component is definable. -/
 theorem def_gather (n : ℕ) : Definable3 V fun Y α r ↦ Y = gather n α r := by
-  refine definable_op₂ (gather n) (gather_mem n) ?_
+  refine definable3_operation (gather n) (gather_mem n) ?_
   have hn := trans (omega_mem (M := V)) (zfNat_mem_omega n)
   have h : Definable3 V fun t α r ↦ ∃ ξ ∈ α, apply (apply r ξ) (zfNat n) = t := by
-    zfdef [def_app, app_mem]
+    zfdef
   exact h.of_iff fun _ _ ↦ mem_gather.symm
 
 /-- At a countable stage the set of earlier values is countable. -/
@@ -66,7 +67,7 @@ theorem gather_countable (n : ℕ) (hα : α ∈ V) (hc : IsCountableIn V α) (h
     IsCountableIn V (gather n α r) := by
   have hn := trans (omega_mem (M := V)) (zfNat_mem_omega n)
   have hd : Definable2 V fun ξ t ↦ apply (apply r ξ) (zfNat n) = t := by
-    zfdef [def_app, app_mem]
+    zfdef
   have hy := gather_mem n _ hα _ hr
   obtain ⟨C, hv, hC, -, h⟩ := countable_select hα hc hy hd fun _ hξ ↦
     ⟨_, mem_gather.mpr ⟨_, hξ, rfl⟩, rfl⟩
@@ -105,10 +106,10 @@ theorem history_mem (n : ℕ) (hb : B ∈ V) : ∀ α ∈ V, ∀ r ∈ V, histor
 /-- Taking a history union is definable. -/
 theorem def_history (n : ℕ) (hb : B ∈ V) :
     Definable3 V fun Y α r ↦ Y = history B n α r := by
-  refine definable_op₂ (history B n) (history_mem n hb) ?_
+  refine definable3_operation (history B n) (history_mem n hb) ?_
   have hn := trans (omega_mem (M := V)) (zfNat_mem_omega n)
   have h : Definable3 V fun t α r ↦ t ∈ B ∨ ∃ ξ ∈ α, t ∈ apply (apply r ξ) (zfNat n) := by
-    zfdef [def_app, app_mem]
+    zfdef
   exact h.of_iff fun _ _ ↦ mem_history.symm
 
 /-- At a countable stage the union of countable sets is countable. -/

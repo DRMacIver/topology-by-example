@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
 import Mathlib.Data.Finset.Sort
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
@@ -141,7 +142,7 @@ private theorem exists_uniform {B y A : ZFSet.{u}} (hB : B ∈ M) (hy : y ∈ M)
   have hEnum (V F m e : ℕ) : DefinablePred M fun ρ ↦
       Enum (aleph1In M) y r (ρ V) (ρ m) (ρ F) (ρ e) := by
     unfold Enum
-    zfdef [def_app, app_mem]
+    zfdef
   have hR : Definable2 M R := by
     unfold R
     zfdef [hEnum _ _ _ _, definable_ocaOpenPair hB (.apply (.var _) (.var _))
@@ -194,7 +195,7 @@ private theorem exists_uniform {B y A : ZFSet.{u}} (hB : B ∈ M) (hy : y ∈ M)
     obtain rfl := (dom_eq_of_isFunc h1).symm.trans (dom_eq_of_isFunc hVf)
     exact h2
   obtain ⟨f, hf, -, hfs⟩ := exists_selector_of_definable hA₂ hOS
-    (P := fun F e ↦ Enum (aleph1In M) y r V m F e) (by unfold Enum; zfdef [def_app, app_mem])
+    (P := fun F e ↦ Enum (aleph1In M) y r V m F e) (by unfold Enum; zfdef)
       fun F hF ↦ (hRm (ZFSet.mem_sep.mp hF).2).2
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨V, hVS, rfl⟩ := tuple_cases hVf
@@ -255,7 +256,7 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
     ∀ i ∈ zfNat.{u} m, apply U i ⊆ apply y (apply (apply f F) i)
   have hNear : Definable2 M Near := by
     unfold Near
-    zfdef [def_app, app_mem]
+    zfdef
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hSS hA'
     (P := fun U F ↦ (∃ F' ∈ A', Near U F') → Near U F) (by zfdef [hNear]) fun U _ ↦ by
       by_cases h : ∃ F' ∈ A', Near U F'
@@ -273,7 +274,7 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
     ∀ i ∈ zfNat.{u} m, apply u i = apply y (apply (apply f F) i)
   have hSeq : Definable2 M Seq := by
     unfold Seq
-    zfdef [def_app, app_mem]
+    zfdef
   have hW : ZFSet.sep (fun u ↦ ∃ F ∈ C, Seq u F) (finSeqs X) ∈ M :=
     sep_mem_of_definable (by zfdef [hSeq]) hXS
   obtain ⟨δ, hδ, hδW⟩ := hes _ ((mem_cntSubsetsIn hXS).mpr ⟨hW, ZFSet.sep_subset,
@@ -319,7 +320,8 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
         obtain ⟨i, rfl⟩ := index_cases hi
         rw [tuple_apply]
         exact (hU i).2⟩
-      refine ⟨_, mem_ran.mpr ⟨_, graph hgf hUS⟩, fun i ↦ ?_, fun i hi ↦ (Nat.not_lt_zero _ hi).elim⟩
+      refine ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hUS⟩, fun i ↦ ?_, fun i hi ↦
+        (Nat.not_lt_zero _ hi).elim⟩
       have h := h _ (index_mem i)
       rwa [tuple_apply] at h
     | succ k ih =>
@@ -330,7 +332,8 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
       -- the first points of the petal, as a sequence of earlier points
       let z : Fin k → ZFSet.{u} := fun j ↦ apply y (e F ⟨j, j.isLt.trans hk⟩)
       have hz (j) : z j ∈ ran (restrict y α) := mem_ran.mpr ⟨_, pair_mem_restrict.mpr
-        ⟨graph hyi.1 (heO hF _), hFe _ (index_mem k') _ (zfNat_mem_iff.mpr j.isLt)⟩⟩
+        ⟨pair_apply_mem_of_isFunc hyi.1 (heO hF _),
+        hFe _ (index_mem k') _ (zfNat_mem_iff.mpr j.isLt)⟩⟩
       have hzf := tuple_func hz
       have hUf := tuple_func fun i ↦ (hU i).1
       have hbad := hya α hα δ (hFδ k') _ hmω _ (index_mem k') _

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cichon.Reflection.FiniteCharts
 public import TopologyByExample.Forcing.Cichon.Reflection.ProblemSyntax
 public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # The first-order localization problem
@@ -63,7 +64,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 theorem fitsWidth_iff {z : ZFSet.{u}} (hz : z ∈ N) (n : ℕ) :
     fitsWidth N (zfNat n) z ↔ (∀ k ∈ z, k ∈ omega) ∧ size z ≤ ↑(n + 1) := by
-  have hi := hasInjectionIn_iff_size hz (nat_mem (n + 1))
+  have hi := hasInjectionIn_iff_size hz (TransitiveModel.zfNat_mem (n + 1))
     (by rw [size_zfNat]; exact ENat.natCast_ne_top _)
   rw [size_zfNat] at hi
   refine and_congr_right fun _ => ⟨?_, ?_⟩
@@ -71,7 +72,7 @@ theorem fitsWidth_iff {z : ZFSet.{u}} (hz : z ∈ N) (n : ℕ) :
     exact hi.mp hm
   · exact fun hm => ⟨_, zfNat_mem_omega (n + 1), rfl, hi.mpr hm⟩
 
-theorem value_mem (n k : ℕ) : value n k ∈ N := finiteCodes_mem nat_mem _
+theorem value_mem (n k : ℕ) : value n k ∈ N := finiteCodes_mem TransitiveModel.zfNat_mem _
 
 theorem fits (n k : ℕ) : fitsWidth N (zfNat n) (value n k) := by
   refine (fitsWidth_iff (value_mem n k) n).mpr ⟨?_, ?_⟩

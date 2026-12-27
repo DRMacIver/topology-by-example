@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.MillerModels.StableReading
 public import TopologyByExample.Forcing.MillerModels.UltraLocalize
 public import TopologyByExample.Forcing.PPoint.LimitColour
@@ -175,7 +176,7 @@ theorem localizesMod_fmPoset {L : Set ZFSet.{u}} [TransitiveModel L] (hLV : L �
       isCountableIn_omega (by zfdef) (fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         have hnV : zfNat.{u} n ∈ V.carrier := trans omega_mem hn
-        refine CccPrecaliber.isCountableIn_of_finite (sep_mem_of_definable (by zfdef) hF)
+        refine isCountableIn_of_finite (sep_mem_of_definable (by zfdef) hF)
           (((hFin n).image (ZFSet.pair (zfNat n))).subset fun z hz ↦ ?_)
         obtain ⟨hzF, y, -, rfl⟩ := ZFSet.mem_sep.mp hz
         exact ⟨y, hzF, rfl⟩) fun z hz ↦ by

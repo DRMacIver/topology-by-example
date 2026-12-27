@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Counting countable subsets inside a model of CH
@@ -57,7 +58,8 @@ theorem range_iff (hf : ZFSet.IsFunc A B f) :
     y ∈ ran f ↔ ∃ x ∈ A, apply f x = y := by
   rw [mem_ran]
   exact ⟨fun ⟨x, h⟩ ↦ ⟨x, (ZFSet.pair_mem_prod.mp (hf.1 h)).1,
-    apply_eq_of_mem (isFunction_of_isFunc hf) h⟩, fun ⟨x, hx, he⟩ ↦ ⟨x, he ▸ graph hf hx⟩⟩
+    apply_eq_of_mem (isFunction_of_isFunc hf) h⟩, fun ⟨x, hx, he⟩ ↦
+    ⟨x, he ▸ pair_apply_mem_of_isFunc hf hx⟩⟩
 
 /-- Cardinality bound for the set of internal sequences from a small set. -/
 theorem Small.sequences (h : Small M A) (ha : A ∈ M) (hCH : CHIn M) :

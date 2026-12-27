@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Model
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable families of possible traces
@@ -59,12 +61,12 @@ theorem thin {R : ZFSet.{u} → ZFSet.{u} → Prop} (hc : HasCCC M.carrier P)
       obtain ⟨p, hp, hp'⟩ := CapturePatterns.eventually_below hG hr h
       exact ⟨p, hp, x, hx', hp'⟩
   obtain ⟨F, hf, hff, hf'⟩ := exists_selector_of_definable ha hx hW hh
-  refine ⟨_, ran_mem hf, ?_, CaptureVertices.countable_range ha ha' hf hff, fun G hG ↦ ?_⟩
+  refine ⟨_, ran_mem hf, ?_, isCountableIn_ran ha ha' hf hff, fun G hG ↦ ?_⟩
   · intro x hx
     obtain ⟨p, hp⟩ := mem_ran.mp hx
     exact (ZFSet.pair_mem_prod.mp (hff.1 hp)).2
   obtain ⟨p, hp, hpg⟩ := hA _ hG
-  refine ⟨_, mem_ran.mpr ⟨_, CaptureVertices.graph hff hp⟩, fun q hq ↦ ?_⟩
+  refine ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hp⟩, fun q hq ↦ ?_⟩
   obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hpg hq
   exact hu _ _ _ hrq (hf' _ hp _ (hG.subset hr) hrp)
 

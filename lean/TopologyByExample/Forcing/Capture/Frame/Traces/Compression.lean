@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Symbols
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rectangles
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Fin.SuccPred
 
 /-!
@@ -68,16 +69,7 @@ theorem last_append (ht : ZFSet.IsFunc n X t) (hx : x ∈ X) : apply (append n t
 theorem old_append (ht : ZFSet.IsFunc n X t) (hx : x ∈ X) (hi : i ∈ n) :
     apply (append n t x) i = apply t i :=
   apply_eq_of_mem (isFunction_of_isFunc (append_func ht hx))
-    (ZFSet.mem_insert_of_mem _ (graph ht hi))
-
-/-- A restriction to a smaller domain is a tuple on that domain. -/
-theorem restrict_func (ht : ZFSet.IsFunc m X t) (hle : n ⊆ m) :
-    ZFSet.IsFunc n X (restrict t n) := by
-  refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
-  · obtain ⟨hz, i, hi, x, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (ht.1 hz)).2⟩
-  obtain ⟨x, hx, h⟩ := ht.2 _ (hle hi)
-  exact ⟨x, pair_mem_restrict.mpr ⟨hx, hi⟩, fun _ hy ↦ h _ (pair_mem_restrict.mp hy).1⟩
+    (ZFSet.mem_insert_of_mem _ (pair_apply_mem_of_isFunc ht hi))
 
 /-- Reading a position in the restriction keeps its value. -/
 theorem read_restrict (ht : ZFSet.IsFunc m X t) (hle : n ⊆ m) (hi : i ∈ n) :

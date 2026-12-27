@@ -32,7 +32,6 @@ open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {C : Plan M.carrier}
   {X Y H L E D F T m p q r t x y a b i j u w f : ZFSet.{u}} {G K : Set ZFSet.{u}} {I₀ : C.Iter f ∅}

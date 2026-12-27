@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # A relation, a family of sets of sets and a set of sets as one relation
@@ -46,18 +47,10 @@ theorem empty_notMem_shift : ∅ ∉ shift A := fun h ↦ by
 theorem shift_ne_mark : shift A ≠ mark B := fun h ↦
   empty_notMem_shift (A := A) (h ▸ ZFSet.mem_insert _ _)
 
-private theorem succ_inj (h : insert a a = (insert b b : ZFSet.{u})) : a = b := by
-  have ha : a ∈ insert b b := h ▸ ZFSet.mem_insert _ _
-  have hb : b ∈ insert a a := h ▸ ZFSet.mem_insert _ _
-  rcases ZFSet.mem_insert_iff.mp ha with ha | ha
-  · exact ha
-  · rcases ZFSet.mem_insert_iff.mp hb with hb | hb
-    exacts [hb.symm, (ZFSet.mem_asymm ha hb).elim]
-
 theorem succ_mem_shift (hA : A ⊆ ZFSet.omega) : insert n n ∈ shift A ↔ n ∈ A := by
   refine ZFSet.mem_sep.trans ⟨?_, fun h ↦ ⟨ZFSet.omega_succ (hA h), n, h, rfl⟩⟩
   rintro ⟨-, m, hm, h⟩
-  exact succ_inj h ▸ hm
+  exact eq_of_insert_self_eq h ▸ hm
 
 theorem shift_inj (hA : A ⊆ ZFSet.omega) (hB : B ⊆ ZFSet.omega) : shift A = shift B ↔ A = B :=
   ⟨fun h ↦ ZFSet.ext fun n ↦ by rw [← succ_mem_shift hA, h, succ_mem_shift hB], fun h ↦ h ▸ rfl⟩

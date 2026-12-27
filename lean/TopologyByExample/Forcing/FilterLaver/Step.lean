@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.Poset
 public import TopologyByExample.Forcing.TowerQSet.Narrow
 import TopologyByExample.Forcing.Definability.Choice
@@ -52,9 +53,6 @@ private def Cand (N : Set ZFSet.{u}) [TransitiveModel N] (o v K V t E : ZFSet.{u
   ∀ C ∈ powersetIn N ZFSet.omega.{u},
     (∀ i ∈ ZFSet.omega.{u}, Often fun k ↦ k ∈ C ∧ ZFSet.pair i k ∈ E) → PositiveOn o v (· ∈ C)
 
-private theorem definable_snoc : Definable3 N fun y s k ↦ y = snoc s k :=
-  ((PureDelta0.isSnoc.{u} 1 2 0).toDefinable3 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
-
 /-- A positive set of values with new open numbers has suitable infinite subsets. -/
 private theorem exists_cand (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (hK : K ∈ N)
     (hV : V ∈ N) (ht : t ∈ FS.{u})
@@ -63,7 +61,7 @@ private theorem exists_cand (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (hK 
     ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), Cand N o v K V t E := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have htN : t ∈ N := TransitiveModel.trans FS_mem ht
-  have hsnoc := definable_snoc (N := N)
+  have hsnoc := definable_snoc (V := N)
   -- the values in `K(t)` at which no number below `n` is new
   let A := ZFSet.pairSep (fun n k ↦ ZFSet.pair t k ∈ K ∧ ∀ j ∈ n, ¬ Gap V t k j)
     ZFSet.omega ZFSet.omega
@@ -150,7 +148,7 @@ private theorem exists_gap_sets (hs : IsSequentialIn N o v) (hoN : o ∈ N) (hv 
   have hFS : FS.{u} ∈ N := FS_mem
   have hP := powersetIn_mem hw
   have hQ := powersetIn_mem (prod_mem hw hw)
-  have hsnoc := definable_snoc (N := N)
+  have hsnoc := definable_snoc (V := N)
   obtain ⟨K, hK, hKm⟩ : ∃ K ∈ N, ∀ t ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair t k ∈ K ↔
       ∃ j ∈ ZFSet.omega.{u}, Gap V t k j := by
     refine ⟨ZFSet.pairSep (fun t k ↦ ∃ j ∈ ZFSet.omega.{u}, Gap V t k j) FS ZFSet.omega,

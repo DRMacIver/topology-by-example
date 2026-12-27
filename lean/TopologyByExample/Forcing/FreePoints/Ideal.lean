@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Boxes
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.Precaliber.Toolkit

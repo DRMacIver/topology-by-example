@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.SectionProperty
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Uniform supports for countable sections
@@ -47,7 +49,7 @@ theorem tuple_exclusions (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ht : t ∈ tup
   have hf := (mem_tuples hx hm).mp ht
   exact (mem_cntSubsetsIn hx).mpr ⟨ran_mem ht', fun _ h ↦ by
     obtain ⟨_, h⟩ := mem_ran.mp h
-    exact (ZFSet.pair_mem_prod.mp (hf.1 h)).2, countable_range hv (countable_index hm) ht' hf⟩
+    exact (ZFSet.pair_mem_prod.mp (hf.1 h)).2, isCountableIn_ran hv (countable_index hm) ht' hf⟩
 
 /-- Agreement of the first entries is symmetric. -/
 theorem Same.symm (h : Same n t u) : Same n u t := fun _ hi ↦ (h _ hi).symm
@@ -89,7 +91,7 @@ theorem FreshAt.mono (h : FreshAt V X n A D t) (hs : D ⊆ E) : FreshAt V X n A 
 theorem def_supportsLast (hx : X ∈ V) : Definable3 V (SupportsLast V X) := by
   have hv := cntSubsetsIn_mem hx
   unfold SupportsLast FreshAt LargeLast
-  zfdef [def_same, def_app, app_mem]
+  zfdef [def_same]
 
 /-- Pulling back along a pattern that only deletes old entries preserves
 freshness of the last coordinate. Each replacement final entry then pushes forward. -/
@@ -143,7 +145,8 @@ theorem late_fresh_sections (c : Construction V) (hn : n ∈ ZFSet.omega)
     · intro i hii
       rw [hux, ← he _ hii]
       rintro rfl
-      exact hx' (ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨_, graph htf (old_index _ hii)⟩)))
+      exact hx' (ZFSet.mem_union.mpr
+        (.inr (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc htf (old_index _ hii)⟩)))
     rw [hux]
     exact fun h ↦ hx' (ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inr h))))
   refine ⟨u, (hr u huβ).mpr ⟨p, hp, fun i hii ↦ ?_⟩, he, ?_⟩

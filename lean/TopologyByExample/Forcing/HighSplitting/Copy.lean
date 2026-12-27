@@ -7,6 +7,7 @@ module
 
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.HighSplitting.Family
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Copying values to make two tuples split
@@ -116,10 +117,6 @@ theorem markBit_preserves (hf : IsFunction s) (ha : AgreesOnSlots n x y s)
   · obtain ⟨i, hi, γ, _, rfl, h⟩ := h
     exact (ha i hi γ _ _ h hb).symm
 
-theorem tuple_mem_ran {A i : ZFSet.{u}} (fx : ZFSet.IsFunc n A x) (hi : i ∈ n) :
-    apply x i ∈ ran x :=
-  mem_ran.mpr ⟨i, pair_apply_mem (isFunction_of_isFunc fx) ((dom_eq_of_isFunc fx).symm ▸ hi)⟩
-
 theorem Aligned.markBit_below {A i γ : ZFSet.{u}} (h : Aligned n x y p q)
     (fx : ZFSet.IsFunc n A x) (fy : ZFSet.IsFunc n A y)
     (hi : i ∈ n) (hne : apply x i ≠ apply y i) (hγ : γ ∈ δ) :
@@ -138,13 +135,13 @@ theorem Aligned.markBit_below {A i γ : ZFSet.{u}} (h : Aligned n x y p q)
       exact Or.inl hb
     · obtain ⟨j, hj, k, _, he, _⟩ := hb
       exact (hx (ZFSet.mem_union.mpr (Or.inl
-        ((ZFSet.pair_inj.mp he).1.symm ▸ tuple_mem_ran fy hj)))).elim
+        ((ZFSet.pair_inj.mp he).1.symm ▸ apply_mem_ran_of_isFunc fy hj)))).elim
   · rintro (h | h | ha | hb)
     · exact Or.inr (Or.inr (Or.inl ⟨i, hi, γ, hγ, rfl, h⟩))
     · exact (hne' (ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h).2)).elim
     · obtain ⟨j, hj, k, _, he, _⟩ := ha
       exact (hy (ZFSet.mem_union.mpr (Or.inl
-        ((ZFSet.pair_inj.mp he).1.symm ▸ tuple_mem_ran fx hj)))).elim
+        ((ZFSet.pair_inj.mp he).1.symm ▸ apply_mem_ran_of_isFunc fx hj)))).elim
     · obtain ⟨j, hj, k, _, he, ha⟩ := hb
       obtain ⟨he', rfl⟩ := ZFSet.pair_inj.mp he
       rw [(h.pattern i hi j hj).mpr he']
@@ -157,7 +154,8 @@ theorem Aligned.markBit_split {A i : ZFSet.{u}} (h : Aligned n x y p q)
       MarkBit n x y s δ (ZFSet.pair (apply y i) δ)) := by
   intro he
   have hr : MarkBit n x y s δ (ZFSet.pair (apply y i) δ) :=
-    Or.inr (Or.inl (ZFSet.pair_mem_prod.mpr ⟨tuple_mem_ran fy hi, ZFSet.mem_singleton.mpr rfl⟩))
+    Or.inr (Or.inl (ZFSet.pair_mem_prod.mpr ⟨apply_mem_ran_of_isFunc fy hi,
+      ZFSet.mem_singleton.mpr rfl⟩))
   rcases he.mpr hr with h₁ | h₂ | h₃ | h₄
   · exact hd (mem_ran.mpr ⟨_, mem_dom.mpr ⟨_, h₁⟩⟩)
   · exact h.left i hi hne (ZFSet.mem_union.mpr (Or.inl (ZFSet.pair_mem_prod.mp h₂).1))

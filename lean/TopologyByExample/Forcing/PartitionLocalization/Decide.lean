@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionLocalization.Basic
 import Mathlib.Data.Set.Finite.Lattice
@@ -158,7 +160,7 @@ theorem definable_good (hMV : M ⊆ V) (h𝒟 : 𝒟 ∈ V) (hT : IsFat D V T) (
   have hTm := hT.mem
   have hw := definable_isFat (D := D) hMV
   have hβ := hMV D.β_mem
-  have hkV : zfNat.{u} k ∈ V := nat_mem k
+  have hkV : zfNat.{u} k ∈ V := zfNat_mem k
   have h : Definable1 V fun s ↦ s ∈ T ∧ ∃ U ∈ V, IsFat D V U ∧ U ⊆ T ∧ s ∈ U ∧
       (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧ (∀ t ∈ U, s ⊆ t → ∃ O ∈ V,
         ZFSet.pair (dom t) (ZFSet.pair (zfNat k) O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ U) ∧

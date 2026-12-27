@@ -43,7 +43,7 @@ theorem collect_arrays {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
       ∀ i ∈ I, ∀ u, u ∈ apply (apply T d) i ↔ u ∈ A ∧ R d i u := by
   have hp := powersetIn_mem ha
   have hf : Definable2 V fun d E ↦ ZFSet.IsFunc I (powersetIn V A) E ∧
-      ∀ i ∈ I, ∀ u ∈ A, u ∈ apply E i ↔ R d i u := by zfdef [hr, def_app, app_mem]
+      ∀ i ∈ I, ∀ u ∈ A, u ∈ apply E i ↔ R d i u := by zfdef [hr]
   obtain ⟨T, ht, ht', hT⟩ := exists_selector_of_definable hd (arraySpace_mem hi ha) hf
     fun d h ↦ by
       have h' := trans hd h

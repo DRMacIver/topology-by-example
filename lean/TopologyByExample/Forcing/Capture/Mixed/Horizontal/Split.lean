@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Splitting a limit ordinal into real and discrete slots
@@ -316,16 +318,6 @@ private theorem zfNat_inj {m n : ℕ} (h : zfNat.{u} m = zfNat.{u} n) : m = n :=
   rw [rank_zfNat, rank_zfNat] at this
   exact Nat.cast_inj.mp this
 
-private theorem succ_inj_ord {a b : ZFSet.{u}}
-    (h : insert a a = insert b b) : a = b := by
-  have h1 : a ∈ insert b b := h ▸ ZFSet.mem_insert a a
-  have h2 : b ∈ insert a a := h.symm ▸ ZFSet.mem_insert b b
-  rcases ZFSet.mem_insert_iff.mp h1 with rfl | h1
-  · rfl
-  rcases ZFSet.mem_insert_iff.mp h2 with rfl | h2
-  · rfl
-  exact (ZFSet.mem_asymm h1 h2).elim
-
 /-- Uniqueness of the decomposition `α = λ + n` with `λ` zero or limit and `n ∈ ω`. -/
 theorem split_unique {l₁ l₂ n₁ n₂ : ZFSet.{u}}
     (h₁ : l₁ = ∅ ∨ IsLimitOrdinal l₁) (h₂ : l₂ = ∅ ∨ IsLimitOrdinal l₂)
@@ -434,7 +426,7 @@ theorem evenIdx_inj {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : ZFSet.
 /-- `oddIdx` is injective on ordinals. -/
 theorem oddIdx_inj {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : ZFSet.IsOrdinal β)
     (he : oddIdx α = oddIdx β) : α = β :=
-  evenIdx_inj hα hβ (succ_inj_ord he)
+  evenIdx_inj hα hβ (eq_of_insert_self_eq he)
 
 /-- Even and odd slots never collide. -/
 theorem evenIdx_ne_oddIdx {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : ZFSet.IsOrdinal β) :
@@ -545,7 +537,7 @@ theorem definable_splitStep : Definable3 V (fun x r z ↦ z = splitStep x r) := 
       (x ≠ ∅ ∧ (¬ ∃ y ∈ x, x = insert y y) ∧ z = ZFSet.pair x ∅)) := by
     have hsucc : Definable2 V (fun x y ↦ x = insert y y) := by zfdef
     have happ : Definable3 V (fun r y p ↦ p = apply r y) :=
-      (CaptureIteration.apply_def (V := V)).reindex (fun | 0 => 2 | 1 => 0 | _ => 1)
+      (definable_value (V := V)).reindex (fun | 0 => 2 | 1 => 0 | _ => 1)
     zfdef [hsucc, happ, definable_fst (V := V), definable_snd (V := V)]
   refine h.of_iff fun ρ hρ ↦ ?_
   change _ ↔ ρ 2 = splitStep (ρ 0) (ρ 1)

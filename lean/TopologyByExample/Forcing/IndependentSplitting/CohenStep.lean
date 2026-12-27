@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.NewBranch
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -78,7 +79,7 @@ theorem coveringIn_congr {O : ZFSet.{u}} (hO : aleph1In N = O)
   refine ⟨F, hF, fun β hβ ↦ ?_⟩
   obtain ⟨T, hT, hTS, hcov⟩ := hw β hβ
   refine ⟨T, hT, hTS, ?_⟩
-  have hTO := fin_subset aleph1In_mem hT
+  have hTO := subset_of_mem_finSubsetsIn aleph1In_mem hT
   intro W hW hβW
   have hst {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In N) :
       Hits (· ∈ ·) (idx e) (fun γ n ↦ ZFSet.pair γ (zfNat n) ∈ h') W γ ↔

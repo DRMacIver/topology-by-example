@@ -48,7 +48,7 @@ theorem stream_lists (h : Base V c.X S)
   have hx := h.mem_X
   have hf := hF.mem
   have hd : Definable3 V fun m f D ↦ ∀ t ∈ tuples V c.X m, ∃ L ∈ D,
-      apply F (apply f t) ⊆ L := by zfdef [def_app, app_mem, def_tuples, tuples_mem]
+      apply F (apply f t) ⊆ L := by zfdef [def_tuples, tuples_mem]
   obtain ⟨K, hk, hks, hkc, hh⟩ := h.chart_choices (cntSubsetsIn_mem hs) hd fun m hm f hf ↦ by
     obtain ⟨g, hg, he⟩ := h.words hy hF hm hf
     obtain ⟨D, hd, hds, hdc, ht⟩ := all_lists c hm hy (.of_countable hy hyc) hw

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.Souslin.Submodel
 public import TopologyByExample.Forcing.TreePoset.Nodes
@@ -147,7 +149,7 @@ theorem exists_avoids (hZV : Z ∈ V) (hZ : IsPromise V Z) (hT : T ∈ trees V)
     · have hl := (hZ β' hβ' w hw hwZ).1 c hc
       obtain ⟨S, x, rfl, _, _, h', rfl, hxz⟩ := hcz
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
-      exact nodeLe_pair.mpr ⟨rfl, subset_of_dom (tree_isFunction hS hz) hxz hyz
+      exact nodeLe_pair.mpr ⟨rfl, subset_of_dom_subset (tree_isFunction hS hz) hxz hyz
         ((lev_pair.mp hl).symm ▸ hβy)⟩
   · obtain ⟨γ, hγ, hβγ, -, hinf⟩ := exists_infinite_level hT hx hβ
     obtain ⟨w, hw, hwZ, hwv⟩ := (hZ β hβ v hv hvZ).2 γ hγ hβγ
@@ -243,7 +245,7 @@ theorem exists_spread (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fins
       · have hl := (hZ β₁ hβ₁' w₁ hw₁F hzZ).1 c hc
         obtain ⟨S, z, rfl, _, _, h', rfl, hzx⟩ := hce
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
-        exact hw₁ _ hc (nodeLe_pair.mpr ⟨rfl, subset_of_dom (tree_isFunction hTS hx) hzx hyx
+        exact hw₁ _ hc (nodeLe_pair.mpr ⟨rfl, subset_of_dom_subset (tree_isFunction hTS hx) hzx hyx
           ((lev_pair.mp hl).symm ▸ hβ₁)⟩)
       · obtain ⟨b, hb, hbc⟩ := hw₁v c hc
         exact ha e he b hb (hbc.trans hce)

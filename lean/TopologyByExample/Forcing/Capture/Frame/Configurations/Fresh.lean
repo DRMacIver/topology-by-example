@@ -39,7 +39,7 @@ def Fresh (n t : ZFSet.{u}) : Prop := ∀ i ∈ n, apply t n ≠ apply t i
 /-- The freshness condition is first-order. -/
 theorem def_fresh : Definable2 V Fresh := by
   unfold Fresh
-  zfdef [def_app, app_mem]
+  zfdef
 
 /-- First-order formation of the successor index. -/
 theorem def_more : Definable2 V fun m n ↦ m = more n := by
@@ -65,7 +65,7 @@ theorem Witnesses.mono (h : Witnesses V X A n f D) (hs : D ⊆ E) :
 theorem def_witnesses (hx : X ∈ V) (ha : A ∈ V) :
     Definable3 V (Witnesses V X A) := by
   unfold Witnesses
-  zfdef [def_more, more_mem, def_fresh, def_same, def_tuples, tuples_mem, def_app, app_mem]
+  zfdef [def_more, more_mem, def_fresh, def_same, def_tuples, tuples_mem]
 
 namespace Base
 
@@ -77,7 +77,7 @@ theorem fresh_test (hn : n ∈ ZFSet.omega) : Test V X (more n) (Fresh n) := by
   have hv := trans (omega_mem (M := V)) hn
   have hw := insert_mem hv hv
   have hm := ZFSet.omega_succ hn
-  have hd : Definable2 V fun i t ↦ apply t n ≠ apply t i := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun i t ↦ apply t n ≠ apply t i := by zfdef
   refine Test.all h.mem_X hw hv (countable_index hn) hd fun i hi ↦ ?_
   obtain ⟨v, he⟩ := Variable.projection h.mem_X hm ⟨n, ZFSet.mem_insert _ _⟩
   obtain ⟨w, he'⟩ := Variable.projection h.mem_X hm ⟨i, old_index n hi⟩

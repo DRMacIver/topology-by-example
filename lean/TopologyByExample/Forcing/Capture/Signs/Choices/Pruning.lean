@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
+public import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Pruning finite approximations to a function
@@ -49,17 +50,9 @@ def Good (H E t : ZFSet.{u}) (P : ZFSet.{u} → Prop) :=
 def Live (V : Set ZFSet.{u}) (H E t d : ZFSet.{u}) :=
   ∃ A ∈ V, d ∈ A ∧ Good H E t (fun s ↦ s ∈ A)
 
-theorem added_mem : ∀ x ∈ V, ∀ d ∈ V, insert x d ∈ V :=
-  fun _ hx _ hd ↦ insert_mem hx hd
-
-theorem added_def : Definable3 V fun a x d ↦ a = insert x d := by
-  refine definable_op₂ (fun x d ↦ insert x d) added_mem ?_
-  have h : Definable3 V fun a x d ↦ a = x ∨ a ∈ d := by zfdef
-  exact h.of_iff fun _ _ ↦ ZFSet.mem_insert_iff.symm
-
 theorem live_def (hh : H ∈ V) (he : E ∈ V) : Definable2 V (Live V H E) := by
   unfold Live Good row
-  zfdef [added_def, added_mem]
+  zfdef
 
 theorem live_good (V : Set ZFSet.{u}) (H E t : ZFSet.{u}) : Good H E t (Live V H E t) := by
   rintro d hd ⟨A, ha, hd', hg⟩
@@ -75,7 +68,7 @@ def Remove (H E f A d t : ZFSet.{u}) :=
 theorem remove_def (hh : H ∈ V) (he : E ∈ V) (hf : f ∈ V) :
     Definable3 V (Remove H E f) := by
   unfold Remove row
-  zfdef [def_app, app_mem, added_def, added_mem]
+  zfdef
 
 theorem pointwise (hs : Stable H) :
     Pointwise V H (tuples V X m) (Remove H E f) := by

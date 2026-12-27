@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.Boolean.Minimality
 
@@ -89,14 +90,6 @@ theorem pair_mem_condition (hα : B.Index α) (hp : p ∈ fsDomain M.carrier α)
   obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (hs h)
   exact ⟨h1, h2, mem_dom.mpr ⟨_, h⟩, apply_eq_of_mem hf h⟩
 
-theorem pair_mem_restrict {ζ : ZFSet.{u}} :
-    ZFSet.pair β ζ ∈ restrict p δ ↔ ZFSet.pair β ζ ∈ p ∧ β ∈ δ := by
-  rw [mem_restrict]
-  refine and_congr_right fun _ ↦ ⟨?_, fun h ↦ ⟨β, h, ζ, rfl⟩⟩
-  rintro ⟨x, hx, y, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-  exact hx
-
 /-- The coordinate at an earlier stage depends only on the restriction. -/
 theorem coord_res (hα : B.Index α) (hδ : B.Index δ) (hs : δ ⊆ α)
     (hG : IsGeneric (B.poset hα) G) (hβ : β ∈ δ) : B.coord (B.res G δ) β = B.coord G β := by
@@ -104,17 +97,6 @@ theorem coord_res (hα : B.Index α) (hδ : B.Index δ) (hs : δ ⊆ α)
   rw [mem_coord, mem_coord]
   refine and_congr_right fun _ ↦ ⟨fun ⟨p, hp, h⟩ ↦ ⟨p, hp.1, h⟩, fun ⟨p, hp, h⟩ ↦
     ⟨_, restrict_mem_res hα hδ hs hG hp, pair_mem_restrict.mpr ⟨h, hβ⟩⟩⟩
-
-theorem restrict_restrict (h : γ ⊆ δ) : restrict (restrict p δ) γ = restrict p γ := by
-  ext z
-  simp only [mem_restrict]
-  constructor
-  · rintro ⟨⟨h1, -⟩, h2⟩
-    exact ⟨h1, h2⟩
-  · rintro ⟨h1, x, hx, y, rfl⟩
-    exact ⟨⟨h1, x, h hx, y, rfl⟩, x, hx, y, rfl⟩
-
-theorem sub_succ (β : ZFSet.{u}) : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
 
 /-- The relation at a good stage is a preorder. -/
 theorem rel_isPre (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
@@ -147,9 +129,9 @@ theorem mem_of_top (hβ : β ∈ aleph2In M.carrier) (hG : IsGeneric (B.poset (B
   obtain ⟨q, hq, hqd, hq1⟩ := exists_top hβ hG hr₁
   have hq0 := (B.poset hi).le_trans hq1 h1
   refine hG.upward hq hp (le_of_restrict hβ (hG.subset hq) hp hqd ?_ fun hg hd ↦ ?_)
-  · have := fsIter_le_restrict (book := B.f) hi hil (sub_succ β)
+  · have := fsIter_le_restrict (book := B.f) hi hil (subset_insert_self β)
       ((B.poset hi).le_trans hq1 h2)
-    rwa [restrict_restrict fun _ h ↦ h] at this
+    rwa [restrict_restrict_of_subset fun _ h ↦ h] at this
   · obtain ⟨ζ, hζ⟩ := mem_dom.mp hd
     have h3 := hr₀d ζ hζ
     have := ((mem_fsIterLe_iff (B.index_subset hi) (B.index_mem hi)).mp hq0).2.2.2 β
@@ -177,7 +159,7 @@ theorem coord_isGenericSet (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
       (B.coord G β) := by
   have hi := B.index_succ hβ
   have hil := B.index_lt hβ
-  have hs := sub_succ β
+  have hs := subset_insert_self β
   have hK := res_generic hi hil hs hG
   have hpre := rel_isPre hβ hgood hK
   have hup : ∀ ξ ∈ B.coord G β, ∀ η, ZFSet.pair ξ η ∈ B.rel hβ (B.res G β) → η ∈ B.coord G β := by
@@ -235,7 +217,7 @@ theorem exists_combine (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
     ∃ G, IsGeneric (B.poset (B.index_succ hβ)) G ∧ B.res G β = K ∧ B.coord G β = g := by
   have hi := B.index_succ hβ
   have hil := B.index_lt hβ
-  have hs := sub_succ β
+  have hs := subset_insert_self β
   have hpre := rel_isPre hβ hgood hK
   have := ext_model hil hK
   have hr0 : restrict (∅ : ZFSet.{u}) β = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦
@@ -387,10 +369,10 @@ theorem mem_iff_coord (hα : B.Index α) (hG : IsGeneric (B.poset hα) G)
       have hK := res_generic hα hδi hδα hG
       have hr := ih β hβ (ZFSet.mem_insert_of_mem _ (hδα hβ))
       refine (mem_of_top hβ2 hK hpδ ⟨?_, ?_⟩ fun ζ hζ ↦ ?_).1
-      · rwa [restrict_restrict (sub_succ β)]
-      · rw [restrict_restrict (sub_succ β)]
-        exact domain_mono hδi (B.index_lt hβ2) (sub_succ β)
-          (restrict_mem_domain hα (B.index_lt hβ2) (fun _ h ↦ hδα (sub_succ β h)) hp)
+      · rwa [restrict_restrict_of_subset (subset_insert_self β)]
+      · rw [restrict_restrict_of_subset (subset_insert_self β)]
+        exact domain_mono hδi (B.index_lt hβ2) (subset_insert_self β)
+          (restrict_mem_domain hα (B.index_lt hβ2) (fun _ h ↦ hδα (subset_insert_self β h)) hp)
       · rw [coord_res hα hδi hδα hG (ZFSet.mem_insert _ _)]
         exact h β ζ (pair_mem_restrict.mp hζ).1
 

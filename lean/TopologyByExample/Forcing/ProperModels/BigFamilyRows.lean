@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
@@ -128,7 +129,7 @@ private theorem ev_stage (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tab
 private theorem ev_numbers (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tables V → ∀ p, cd p ∈ N →
     ∀ k m o, ZFSet.sep (fun x ↦ ∃ d, RealP V d ∧ Stage V r T p (de ℕ x) k m o d)
       ZFSet.omega ∈ N) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have h2 : DefinablePred V (fun ρ ↦ Stage V r (ρ 2) (dp (ρ 3)) (de ℕ (ρ 1)) (de ℕ (ρ 4))
       (de ℕ (ρ 5)) (de (Finset ℕ) (ρ 6)) (dp (ρ 0))) :=
     ((def_stage hr).reindex

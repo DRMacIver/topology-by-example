@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Order
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.FilledTowers.FreeBook
 import TopologyByExample.Forcing.MixedIteration.Rule
@@ -94,7 +95,7 @@ theorem exists_nice_or_book (hGCH : GCHIn M.carrier) (s : Prop)
     refine ⟨_, hα, ZFSet.mem_insert_of_mem _ hγδ, hDT ▸ insert_notMem_limitStages δ,
       fun F' ↦ ⟨fun h ↦ ?_, ?_⟩⟩
     · obtain ⟨-, -, δ', -, he, h⟩ := hmem.mp h
-      obtain rfl := Book.succ_inj he
+      obtain rfl := eq_of_insert_self_eq he
       exact hrf.2 _ _ _ h hp
     · rintro rfl
       exact hmem.mpr ⟨hα, hF, δ, ZFSet.mem_insert _ _, rfl, hp⟩

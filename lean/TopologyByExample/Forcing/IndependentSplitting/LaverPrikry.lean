@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
@@ -254,7 +255,7 @@ private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N 
   have h1X : ∀ᶠ j in 𝒰, j ∈ X := h1.mono fun j hj ↦ (ZFSet.mem_sep.mp hj).1
   have hWt := isTrace_limitSet hi.finiteToOne (h1X.mono fun j hj ↦ hseq.trace j hj)
   obtain ⟨T, hT, hTY, hTc⟩ := hg β hβ
-  have hT1 := fin_subset hO hT
+  have hT1 := subset_of_mem_finSubsetsIn hO hT
   rcases coversBy_apply ((covIn_iff hi hO hT1 hβ).mp hTc) hWt
     (h1.mono fun j hj ↦ (ZFSet.mem_sep.mp hj).2) with ⟨η, hη, hηW⟩ | ⟨γ, hγ, hs⟩
   · obtain ⟨j, hj, hjη⟩ := (h1X.and hηW).exists
@@ -300,7 +301,8 @@ theorem IsGenExt.laver_stationaryCoveringIn
       by_cases h : ∃ L ∈ finSubsetsIn N (aleph1In N), Good N e h F Y t L
       · obtain ⟨L, hL, h2⟩ := h
         exact ⟨L, hL, fun _ ↦ h2⟩
-      · obtain ⟨L, hL, -⟩ := exists_fin hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
+      · obtain ⟨L, hL, -⟩ :=
+          exists_mem_finSubsetsIn hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
         exact ⟨L, hL, fun h' ↦ (h h').elim⟩
   have hfF := isFunction_of_isFunc hff
   have hfp {t K : ZFSet.{u}} (ht : t ∈ FS.{u}) : ZFSet.pair t K ∈ f ↔ K = apply f t :=
@@ -337,7 +339,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
       ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧ ¬ Good N e h F Y v (apply f t)) ZFSet.omega
     have hBad (t : ZFSet.{u}) (ht : t ∈ FS.{u}) : Bad t ∈ J := by
       have hKF := apply_mem_codomain hff ht
-      have hKN := fin_mem hO hKF
+      have hKN := mem_of_mem_finSubsetsIn hO hKF
       have hBN : Bad t ∈ N := sep_mem_of_definable (by tvdef [hgood]) hw
       by_cases hg : Good N e h F Y r (apply f t)
       · refine one_step hF hpos hi he hh hY hT.mono hKN hr hg hBN (fun k ↦ ?_)
@@ -391,7 +393,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
   have hp₂ := (hGm _).mp hp₂
   have hle₂ := (hle ht₂ hφ₂ ht₁ hφ₁).mp hle₂
   have hK := apply_mem_codomain hff ht₂
-  have hKN := fin_mem hO hK
+  have hKN := mem_of_mem_finSubsetsIn hO hK
   have hg₂ : Good N e h F Y t₂ (apply f t₂) := by
     refine hfs t₂ ht₂ ?_
     obtain ⟨K, hK, hw⟩ := hc.exists_works hi
@@ -423,12 +425,14 @@ theorem IsGenExt.laver_stationaryCoveringIn
     (hX.works_of_dense hi (Φ := fun q β ↦ ∃ T ∈ finSubsetsIn N (aleph1In N),
       (∀ γ ∈ T, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h (apply f t₂) T β)
       (by tvdef [hcv]) hp₂ (fun β hβ q hq hqp ↦ ?_) fun β hβ q hq ⟨T, hTf, h3, h4⟩ ↦
-        ⟨T, hTf, fun γ hγ ↦ (hT.mem_iff γ (fin_subset hO hTf hγ)).mpr ⟨q, hq, h3 γ hγ⟩,
-          (covIn_iff hi hO (fin_subset hO hTf) hβ).mp h4⟩)⟩
+        ⟨T, hTf, fun γ hγ ↦ (hT.mem_iff γ (subset_of_mem_finSubsetsIn hO hTf hγ)).mpr ⟨q, hq,
+          h3 γ hγ⟩,
+          (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hTf) hβ).mp h4⟩)⟩
   obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
   obtain ⟨T, hTf, h3, h4⟩ := hgt ht ((hle ht hφ ht₂ hφ₂).mp hqp) β hβ
   choose! g hgF hgY using h3
-  obtain ⟨ψ, hψ, h5, h6⟩ := hF.exists_finite_union (finite_of_mem_fin hO hTf) (f := g) hgF hφ
+  obtain ⟨ψ, hψ, h5, h6⟩ := hF.exists_finite_union (finite_of_mem_finSubsetsIn hO hTf) (f :=
+    g) hgF hφ
   have hψP := ZFSet.pair_mem_prod.mpr ⟨ht, hψ⟩
   exact ⟨_, hψP, (hle ht hψ ht hφ).mpr (.of_subset h5), T, hTf, fun γ hγ ↦
     hT.mono _ (ZFSet.pair_mem_prod.mpr ⟨ht, hgF γ hγ⟩) _ hψP γ

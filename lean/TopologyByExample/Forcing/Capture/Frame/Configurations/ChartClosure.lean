@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Charts
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Support
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # Countability and induction for charts
@@ -51,7 +52,7 @@ theorem slot_exists (hm : m ∈ ZFSet.omega) (hi : i ∈ m) :
   have hv := trans (omega_mem (M := V)) hm
   have ht := tuples_mem _ h.mem_X _ hv
   have hiv := trans hv hi
-  have hd : Definable2 V fun t y ↦ y = apply t i := by zfdef [def_app, app_mem]
+  have hd : Definable2 V fun t y ↦ y = apply t i := by zfdef
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable ht h.mem_S hd fun t ht ↦
     ⟨_, h.vertex (apply_mem_codomain ((mem_tuples h.mem_X hm).mp ht) hi), rfl⟩
   exact ⟨_, (mem_funsIn ht h.mem_S).mpr ⟨hf, hff⟩, he⟩
@@ -62,7 +63,7 @@ theorem slots_count (hm : m ∈ ZFSet.omega) :
   have hv := trans (omega_mem (M := V)) hm
   have ht := tuples_mem _ h.mem_X _ hv
   have hu := tuples_mem _ h.mem_S _ ht
-  have hd : Definable2 V (Slot (tuples V X m)) := by unfold Slot; zfdef [def_app, app_mem]
+  have hd : Definable2 V (Slot (tuples V X m)) := by unfold Slot; zfdef
   obtain ⟨g, hg, hgf, he⟩ := exists_selector_of_definable hv hu hd fun _ hi ↦ h.slot_exists hm hi
   have eq : slots m (tuples V X m) (tuples V S (tuples V X m)) = ran g := by
     ext f
@@ -74,7 +75,7 @@ theorem slots_count (hm : m ∈ ZFSet.omega) :
     rintro ⟨i, hi, rfl⟩
     exact ⟨apply_mem_codomain hgf hi, _, hi, he _ hi⟩
   rw [eq]
-  exact countable_range hv (countable_index hm) hg hgf
+  exact isCountableIn_ran hv (countable_index hm) hg hgf
 
 /-- Countability and induction for the chart collection. -/
 theorem chart_build (hm : m ∈ ZFSet.omega) :
@@ -87,7 +88,7 @@ theorem chart_build (hm : m ∈ ZFSet.omega) :
   have hd : Definable2 V (Bundle (tuples V X m)) := by zfdef [def_bundle]
   have hk : slots m (tuples V X m) (tuples V S (tuples V X m)) ∈ V := by
     unfold slots Slot
-    exact sep_mem_of_definable (by zfdef [def_app, app_mem]) hu
+    exact sep_mem_of_definable (by zfdef) hu
   obtain ⟨A, ha, hb, hc⟩ := build hu hd (bundle_operation h.domain h.mem_S ht) hk ZFSet.sep_subset
   rw [charts_eq ha hb]
   exact ⟨hb, hc (h.slots_count hm)⟩

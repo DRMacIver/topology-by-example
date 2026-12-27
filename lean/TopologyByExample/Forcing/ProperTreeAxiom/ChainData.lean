@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
@@ -183,7 +185,7 @@ theorem mem_down : ZFSet.pair a t ∈ D.down C ↔ a ∈ D.F ∧ t ∈ D.S.P ∧
 theorem definable_posW : DefinablePred V fun ρ ↦ D.PosW (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
   have h₁ := definable1_isCountableIn (M := V)
   have h₂ := definable_le D.S
-  have h₃ := Data.definable_insert (V := V)
+  have h₃ := definable_insert (V := V)
   have := D.S.P_mem
   have := D.inn_mem
   have := D.ok_mem
@@ -290,7 +292,7 @@ private def rels : List (ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) :=
 private theorem definable_rels : ∀ R ∈ D.rels, Definable3 V R := by
   have h₁ := definable1_isCountableIn (M := V)
   have h₂ := definable_le D.S
-  have h₃ := Data.definable_insert (V := V)
+  have h₃ := definable_insert (V := V)
   have h₄ := D.definable_pos
   have h₅ : Definable2 V D.S.Compat := by
     have := D.S.P_mem
@@ -351,7 +353,7 @@ theorem exists_sys : ∃ E : ChainSys V, E.toChainData = D := by
       have := D.Pt_mem
       have hY : ZFSet.sep (fun z ↦ ∃ y ∈ D.Pt, ∃ t ∈ D.S.P, z = ZFSet.pair y t ∧
           ZFSet.pair (insert y a) t ∈ C) (ZFSet.prod D.Pt D.S.P) ∈ V := by
-        have h₃ := Data.definable_insert (V := V)
+        have h₃ := definable_insert (V := V)
         refine sep_mem_of_definable ?_ (prod_mem D.Pt_mem D.S.P_mem)
         zfdef [h₃]
         exact fun _ h _ h' ↦ insert_mem h h'

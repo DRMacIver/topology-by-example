@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DensePull
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastDense
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Reflecting quotient assertions to a prefix cone
@@ -69,7 +70,7 @@ theorem forces_push (J : C.Iter f (insert j j)) (hg : IsGeneric J.prev.poset G)
       zfdef [definable_le J.poset, def_refutes J.poset]
     obtain ⟨u, hu, hu'⟩ := J.reflect_quotient J.prev hg hd fun p hp hl hr ↦ by
       obtain ⟨K, hk, hpk⟩ := exists_generic (M.extend _ hg) Q (D.mem _ hp)
-      have ha := J.from_quotient J.prev (sub_succ _) hg (D.inverse_generic hk)
+      have ha := J.from_quotient J.prev (subset_insert_self _) hg (D.inverse_generic hk)
       have hpa : p ∈ D.inverse K := ⟨hp, hpk⟩
       have hbK : b ∈ K := hb _ hg.one_mem ▸ (ha.upward hpa hl.mem_right hl).2
       exact hr.false hE ha.toIsFilter hpa ((D.happens_pull hk ht).mp (h K hk hbK))
@@ -81,7 +82,7 @@ theorem forces_push (J : C.Iter f (insert j j)) (hg : IsGeneric J.prev.poset G)
     exact hu' p hp hle (hl.trans (J.push_mono (J.prev.poset.le_one u (hg.subset hu)) he)) hr
   rintro ⟨u, hu, hf⟩ K hk hbk
   refine (D.happens_pull hk ht).mpr (hf.truth hE.mem ht'
-    (J.from_quotient J.prev (sub_succ _) hg (D.inverse_generic hk))
+    (J.from_quotient J.prev (subset_insert_self _) hg (D.inverse_generic hk))
     ⟨Link.push_mem (I := J) hg hu he, ?_⟩)
   rw [hb _ hu]
   exact hbk

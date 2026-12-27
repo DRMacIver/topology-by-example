@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rule
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -143,7 +144,8 @@ theorem seals : Seals V (prior B r α) (earlier r α) := by
   intro z hz
   obtain ⟨ξ, hξ, hz⟩ := mem_earlier.mp hz
   obtain ⟨m, hm, D, hd, rfl, h⟩ := (s.step _ hξ).sealed _ hz
-  refine ⟨_, hm, _, hd, rfl, fun _ he ↦ enlarge (h.1 _ he) (trees_prior hξ), fun p hp ↦ ?_⟩
+  refine ⟨_, hm, _, hd, rfl, fun _ he ↦ isFunc_mono_right (h.1 _ he) (trees_prior hξ), fun p hp ↦
+    ?_⟩
   obtain ⟨η, hη, hsub, hp'⟩ := s.tuple_stage hξ hm hp
   obtain ⟨d, hD, hh⟩ := ((s.step _ hη).sealed.get (hsub hz)).2.2.2 _ hp'
   exact ⟨_, hD, fun _ hi ↦ (hh _ hi).mono (trees_prior hη)⟩

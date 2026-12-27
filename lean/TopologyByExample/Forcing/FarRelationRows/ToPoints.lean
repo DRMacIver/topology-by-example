@@ -44,7 +44,7 @@ the sequence `B`. -/
   ZFSet.pairSep (fun ξ α ↦ In k ξ (apply B α)) (aleph1In V) (aleph1In V)
 
 theorem at_closedSets : At (closedSets V k B) ξ α ↔
-    ξ ∈ aleph1In V ∧ α ∈ aleph1In V ∧ In k ξ (apply B α) := pair_mem_sep
+    ξ ∈ aleph1In V ∧ α ∈ aleph1In V ∧ In k ξ (apply B α) := pair_mem_pairSep
 
 namespace Setting
 
@@ -83,7 +83,7 @@ theorem toPointSetting : PointSetting V R k (closedSets V k B) where
   seq_mem := by
     have h := S.filt_mem
     refine pairSep_mem ?_ aleph1In_mem aleph1In_mem
-    exact .mem' (.pair (.var 0) (defTerm_apply S.seq_mem (.var 1))) (.const h)
+    exact .mem' (.pair (.var 0) (.apply (.const S.seq_mem) (.var 1))) (.const h)
   seq_sub z hz := by
     obtain ⟨ξ, hξ, α, hα, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hα⟩

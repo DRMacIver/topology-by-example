@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.RandomTrees.TreeIdeal
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.HechlerIteration.Poset

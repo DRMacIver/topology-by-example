@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceRows.MeasuredFamilies
 public import TopologyByExample.Forcing.PartitionForcing.Rows
+public import TopologyByExample.Forcing.Sequence.Nodes
 import TopologyByExample.Forcing.CreatureQSet.Thin
 
 /-!
@@ -48,7 +49,7 @@ theorem exists_tail {M : Set ZFSet.{u}} [TransitiveModel M] {τ c : ZFSet.{u}}
   have h2 : zfNat.{u} 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
   have hcM := trans h2 hc
   have hτM := trans (rndBinSeqs_mem (M := M)) hτ
-  obtain ⟨n, hn, hf⟩ := node_isFunc hτ
+  obtain ⟨n, hn, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hτ
   have hdM : dom τ ∈ M := dom_mem hτM
   let y := ZFSet.sep (fun p ↦ p ∈ τ ∨ ∃ k ∈ ZFSet.omega.{u}, dom τ ⊆ k ∧ p = ZFSet.pair k c)
     (ZFSet.prod ZFSet.omega (zfNat 2))
@@ -114,7 +115,7 @@ private theorem definable_ext : Definable2 N Ext := by
 omit [TransitiveModel N] in
 private theorem exists_ext (hT : IsSacksTree N T) {u : ZFSet.{u}} (hu : u ∈ T) :
     ∃ v ∈ T, Ext u v := by
-  obtain ⟨n, hn, -⟩ := node_isFunc (hT.2.1 hu)
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.2.1 hu)
   obtain ⟨v, hv, huv, hd⟩ := exists_long hT hu (n + 1)
   exact ⟨v, hv, huv, hn ▸ hd⟩
 
@@ -139,7 +140,7 @@ private theorem exists_limit (hT : IsSacksTree N T) {f : ZFSet.{u}} (hf : f ∈ 
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨n, (apply_eq_of_mem (isFunction_of_isFunc hff) hnu).symm ▸ hpu⟩
     · rintro ⟨n, hn⟩
-      obtain ⟨k, -, hk⟩ := node_isFunc (hT.2.1 (hfn n))
+      obtain ⟨k, -, hk⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.2.1 (hfn n))
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hk.1 hn)
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
         ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) ha, hb⟩, _, zfNat_mem_omega n, _, hfn n,
@@ -148,7 +149,7 @@ private theorem exists_limit (hT : IsSacksTree N T) {f : ZFSet.{u}} (hf : f ∈ 
     induction n with
     | zero => exact fun _ h ↦ (ZFSet.notMem_empty _ h).elim
     | succ n ih =>
-      obtain ⟨k, hk, -⟩ := node_isFunc (hT.2.1 (hfn n))
+      obtain ⟨k, hk, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.2.1 (hfn n))
       have h := (hs n).2
       rw [hk] at ih h
       exact fun _ hz ↦ h (zfNat_subset_iff.mpr (Nat.succ_le_succ (zfNat_subset_iff.mp ih)) hz)
@@ -156,7 +157,7 @@ private theorem exists_limit (hT : IsSacksTree N T) {f : ZFSet.{u}} (hf : f ∈ 
   have hsub (n : ℕ) : apply f (zfNat n) ⊆ y := fun p hp ↦ (hmem p).mpr ⟨n, hp⟩
   refine ⟨y, hy, hyp, fun i ↦ ⟨fun h n ⟨v, hv, hvs, hn⟩ ↦ hn (h v hv fun _ hz ↦ hsub n (hvs hz)),
     fun h t ht hty ↦ ?_⟩⟩
-  obtain ⟨m, hm, -⟩ := node_isFunc ht
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   by_contra hn
   exact h m ⟨t, ht, node_subset (isFunction_of_isFunc hyp) ht hty (hsub m) (hm ▸ hd m), hn⟩
 

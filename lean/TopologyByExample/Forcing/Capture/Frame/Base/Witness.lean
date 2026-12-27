@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Predictions
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.BorelConjecture.Criteria
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
@@ -92,7 +93,7 @@ theorem exists_recoding (hX : X ∈ V) (hs : X ⊆ omegaFunsIn V)
     exact zfNat_subset_iff.mpr (hb a hx n)
   intro a ha i hi
   have haf := (mem_omegaFunsIn.mp (hs ha)).2
-  have hr' := CohenSymmetry.restrict_func haf (isOrdinal_omega.isTransitive _ hi)
+  have hr' := isFunc_restrict_of_subset haf (isOrdinal_omega.isTransitive _ hi)
   refine ⟨_, mem_finSeqs.mpr ⟨i, hi, hr'⟩, fun _ h ↦ (mem_restrict.mp h).1, fun b hb hs' ↦ ?_⟩
   have hbf := (mem_omegaFunsIn.mp (hs hb)).2
   have key {a} (ha : a ∈ X) : ZFSet.pair a (apply C a) ∈ C :=

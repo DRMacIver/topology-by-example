@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 
 /-!
@@ -84,10 +85,6 @@ section Code
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {e a a' b b' : ZFSet.{u}}
 
-private theorem one_mem_omega : ({∅} : ZFSet.{u}) ∈ ZFSet.omega := by
-  have h := ZFSet.omega_succ ZFSet.omega_zero.{u}
-  rwa [show insert (∅ : ZFSet.{u}) ∅ = {∅} by ext; simp] at h
-
 theorem pairCode_mem (he : e ∈ V) (ha : a ∈ V) (hb : b ∈ V) :
     pairCode e a b ∈ powersetIn V ZFSet.omega := by
   have h0 := empty_mem V
@@ -117,16 +114,16 @@ theorem pairCode_inj (he : ZFSet.IsFunc (ZFSet.prod ZFSet.omega ZFSet.omega) ZFS
       · exact (ZFSet.pair_inj.mp (hei _ (hq (ha hn) ZFSet.omega_zero) _
           (hq (ha' hn') ZFSet.omega_zero) m hmω hm hm')).1 ▸ hn'
       · exact (h01 (ZFSet.pair_inj.mp (hei _ (hq (ha hn) ZFSet.omega_zero) _
-          (hq (hb' hn') one_mem_omega) m hmω hm hm')).2).elim
+          (hq (hb' hn') singleton_empty_mem_omega) m hmω hm hm')).2).elim
     · intro n hn
-      obtain ⟨m, hm, -⟩ := he.2 _ (hq (hb hn) one_mem_omega)
+      obtain ⟨m, hm, -⟩ := he.2 _ (hq (hb hn) singleton_empty_mem_omega)
       have hmω := (ZFSet.pair_mem_prod.mp (he.1 hm)).2
       rcases (ZFSet.mem_sep.mp (h (ZFSet.mem_sep.mpr ⟨hmω, .inr ⟨n, hn, hm⟩⟩))).2 with
         ⟨n', hn', hm'⟩ | ⟨n', hn', hm'⟩
       · exact (h01 (ZFSet.pair_inj.mp (hei _ (hq (ha' hn') ZFSet.omega_zero) _
-          (hq (hb hn) one_mem_omega) m hmω hm' hm)).2).elim
-      · exact (ZFSet.pair_inj.mp (hei _ (hq (hb hn) one_mem_omega) _
-          (hq (hb' hn') one_mem_omega) m hmω hm hm')).1 ▸ hn'
+          (hq (hb hn) singleton_empty_mem_omega) m hmω hm' hm)).2).elim
+      · exact (ZFSet.pair_inj.mp (hei _ (hq (hb hn) singleton_empty_mem_omega) _
+          (hq (hb' hn') singleton_empty_mem_omega) m hmω hm hm')).1 ▸ hn'
   obtain ⟨h1, h2⟩ := key ha hb ha' hb' h.subset
   obtain ⟨h3, h4⟩ := key ha' hb' ha hb h.symm.subset
   exact ⟨subset_antisymm h1 h3, subset_antisymm h2 h4⟩

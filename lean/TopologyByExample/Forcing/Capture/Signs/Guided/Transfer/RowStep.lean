@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowProjection
+public import TopologyByExample.Forcing.Model.Elements
 
 /-!
 # Transferring scores at a successor
@@ -36,7 +37,7 @@ by projection through the given one-step label table. -/
 def StepEstimate (Z : ZFSet.{u}) :=
   ∀ {i} (J : C.Iter f (insert i i)) (hi : D i) (hj : D (insert i i))
     (he : insert i i ⊆ δ),
-    let a := P.segment J.prev J hi hj (sub_succ i) he
+    let a := P.segment J.prev J hi hj (subset_insert_self i) he
     let v := (B.reading J hj he).labels
     ∀ (x : J.prev.poset.Generics) u G,
       Projection (L.one J (B.lower _ hi) he) (a.point x) v (T.tests J) u G →
@@ -48,10 +49,10 @@ variable {B P}
 /-- The estimated projection computes the score at the preceding cut. -/
 theorem steps (h : B.StepEstimate P Z) (n : ℕ) : P.Steps (T.scores Z n) := by
   intro i J hi hj he b x hx
-  let a := P.segment J.prev J hi hj (sub_succ i) he
-  let r := L.projection J.prev J (B.lower _ hi) (sub_succ i) he
+  let a := P.segment J.prev J hi hj (subset_insert_self i) he
+  let r := L.projection J.prev J (B.lower _ hi) (subset_insert_self i) he
   obtain ⟨u, G, ⟨p⟩, hp⟩ :=
-    B.interval (J := J) hi hj (sub_succ i) he (a.point x)
+    B.interval (J := J) hi hj (subset_insert_self i) he (a.point x)
   refine (hp Z n).le.trans ?_
   exact h J hi hj he x u G (p.change rfl fun z ↦ L.one_eq J he (B.lower _ hi) r z
     (a.point x)) n b hx

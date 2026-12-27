@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Lift
 public import TopologyByExample.Forcing.Capture.Signs.Names.MakeArray
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Changing parameters and lifting letters
@@ -63,7 +64,7 @@ theorem projection (F : Frame V S X B) (hs : Stored V S B)
   refine ⟨fun _ ↦ T.letter hβ hα hle, Read.of_iff a.toDomain he fun ρ _ ↦
     and_congr_right fun hl ↦ ?_⟩
   exact ⟨fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hf) h,
-    fun h ↦ h ▸ graph hf hl⟩
+    fun h ↦ h ▸ pair_apply_mem_of_isFunc hf hl⟩
 
 theorem term_at (hq : Expr S q) {s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (h : Term S s) :
     Term S fun ρ ↦ q (s ρ) := fun e he ↦ hq.comp (h e he)

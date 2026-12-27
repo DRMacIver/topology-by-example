@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.WordTable
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compress
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countably many slaloms for all tuples
@@ -66,16 +68,16 @@ theorem Words.late_lists (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
     exact ⟨_, hf, hle, S, (mem_slaloms hy).mpr hs, h⟩
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable he hs hr fun _ hd ↦ (he' _ hd).2
   have hi : Definable2 V fun d ξ ↦ Captured c (zfNat l) F d (apply f d) ξ := by
-    zfdef [hd, def_app, app_mem]
+    zfdef [hd]
   obtain ⟨β, hβ, hb⟩ := bound_requests he hc hi h
-  obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
-  refine ⟨_, ran_mem hf, ?_, countable_range he hc hf hff, _, hδ, fun t ht ↦ ?_⟩
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
+  refine ⟨_, ran_mem hf, ?_, isCountableIn_ran he hc hf hff, _, hδ, fun t ht ↦ ?_⟩
   · intro S hS
     obtain ⟨_, he⟩ := mem_ran.mp hS
     exact (ZFSet.pair_mem_prod.mp (hff.1 he)).2
   obtain ⟨d, hd, ho⟩ := hcover _ (ht.earlier (sub_stage hδ h₁)) (on_full c l t)
   obtain ⟨ξ, hξ, h⟩ := hb _ hd
-  exact ⟨_, mem_ran.mpr ⟨_, graph hff hd⟩,
+  exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hd⟩,
     h _ (ht.earlier (sub_stage hδ (sub_stage hδ h₂ hξ))) ho⟩
 
 /-- Countably many slaloms cover every word in every position. -/

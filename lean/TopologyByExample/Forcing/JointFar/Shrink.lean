@@ -224,7 +224,7 @@ theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable
     IsPoint V E k B K (O ∩ fst i) (snd i) y → In k y W
   have hA : Definable2 V A := .bex' (.const hP) (.and (.mem' (.pair (.var 2) (.var 0)) (.const hfV))
     (.ball' (.const hδ) (.imp (definable_isPoint hE hkV S.seq_mem hKV
-      (defTerm_inter (.const hOV) (defTerm_fst (.var 2))) (defTerm_snd (.var 2)) (.var 0))
+      (.inter (.const hOV) (defTerm_fst (.var 2))) (defTerm_snd (.var 2)) (.var 0))
         (.mem' (.pair (.var 0) (.var 1)) (.const hkV)))))
   obtain ⟨i, hi, h⟩ := exists_unbounded_piece (I := ZFSet.prod C (indices V E K)) (A := H) (R := A)
     (prod_mem hC hT) (isCountableIn_prod hC hT hCc hTc) hH hA (fun γ hγ ↦ by

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Realize
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Tasks
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 
 /-!
 # Single-model masters

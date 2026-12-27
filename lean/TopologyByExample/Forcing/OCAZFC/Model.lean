@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
 public import TopologyByExample.Forcing.OpenColouring.NoTower
 import TopologyByExample.Forcing.OpenColouring.Covers
@@ -118,12 +119,12 @@ theorem exists_iteration_ocaIn (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     zfdef
   obtain ⟨xA, hxA, hxAf, hxAs⟩ := exists_selector_of_definable (hSub h1M)
     (funsIn_mem hW hW) hd fun ξ hξ ↦ ⟨apply xE (apply e ξ), apply_mem_codomain hxf (hen hξ),
-      apply e ξ, hSub (TransitiveModel.trans h2 (hen hξ)), (pair_mem_iff_apply hef hξ).mpr rfl,
-      (pair_mem_iff_apply hxf (hen hξ)).mpr rfl⟩
+      apply e ξ, hSub (TransitiveModel.trans h2 (hen hξ)), (pair_mem_iff_eq_apply hef hξ).mpr rfl,
+      (pair_mem_iff_eq_apply hxf (hen hξ)).mpr rfl⟩
   have hxAv {ξ} (hξ : ξ ∈ aleph1In M.carrier) : apply xA ξ = apply xE (apply e ξ) := by
     obtain ⟨i, -, hi, hx⟩ := hxAs ξ hξ
-    obtain rfl := (pair_mem_iff_apply hef hξ).mp hi
-    exact (pair_mem_iff_apply hxf (hen hξ)).mp hx
+    obtain rfl := (pair_mem_iff_eq_apply hef hξ).mp hi
+    exact (pair_mem_iff_eq_apply hxf (hen hξ)).mp hx
   obtain ⟨H, hH, hHs, hHu, hHh⟩ := hstage xA hxA hxAf fun ξ hξ n hn m hm ↦ by
     have hk := ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
     rw [hxAv hξ, ← hτv _ (hen hξ) _ hk, mem_ocaVal, mem_ocaVal, hXs' ξ hξ _ hk,
@@ -132,7 +133,7 @@ theorem exists_iteration_ocaIn (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   refine ⟨H, hH, fun x hx ↦ ?_, hHu, fun x hx y hy hxy ↦ hτBv ▸ hHh x hx y hy hxy⟩
   obtain ⟨ξ, hξx⟩ := mem_ran.mp (hHs hx)
   have hξ := (ZFSet.pair_mem_prod.mp (hxAf.1 hξx)).1
-  rw [(pair_mem_iff_apply hxAf hξ).mp hξx, hxAv hξ]
+  rw [(pair_mem_iff_eq_apply hxAf hξ).mp hξx, hxAv hξ]
   exact apply_mem_codomain hxEf (hen hξ)
 
 /-- **The full Open Colouring Axiom with Martin's axiom.** A countable transitive model of ZFC

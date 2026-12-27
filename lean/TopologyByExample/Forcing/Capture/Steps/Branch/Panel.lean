@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Regions
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Indexing the guides for a tree
@@ -106,7 +107,7 @@ theorem panel_of (he : IsInjection (nodes Ω) Ω e) (hu : U ∈ V)
   intro α ha k hk
   have hn := node_iff.mpr ⟨ha, hk⟩
   have hη := apply_mem_codomain he.1 hn
-  exact ⟨_, hη, (hs _ hη).2 _ ha _ hk (CaptureVertices.graph he.1 hn)⟩
+  exact ⟨_, hη, (hs _ hη).2 _ ha _ hk (pair_apply_mem_of_isFunc he.1 hn)⟩
 
 /-- A guide is principal at every level below its index. -/
 theorem Panel.earlier (A : Panel V Ω π S B U) (L : Levels V Ω π)

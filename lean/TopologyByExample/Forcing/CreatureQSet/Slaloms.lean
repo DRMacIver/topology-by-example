@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Trees
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
@@ -223,7 +224,7 @@ theorem exists_dominating (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hK : 
   let S := ZFSet.pairSep (fun m z ↦ ∃ K' ∈ V, (∀ y ∈ V, y ∈ K' ↔ ZFSet.pair m y ∈ K) ∧
     z ∈ D.fixedValues T K') ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega)
   have hS : S ∈ V := pairSep_mem (by zfdef [hR]) hω (prod_mem hω hω)
-  have hsec (m : ℕ) : sec K (zfNat m) ∈ V := sec_mem hK (nat_mem m)
+  have hsec (m : ℕ) : sec K (zfNat m) ∈ V := sec_mem hK (zfNat_mem m)
   have hpart (m : ℕ) : part S (zfNat m) = D.fixedValues T (sec K (zfNat m)) := by
     refine ZFSet.ext fun z ↦ mem_part.trans ?_
     rw [ZFSet.mem_pairSep]

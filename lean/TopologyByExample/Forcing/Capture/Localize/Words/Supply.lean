@@ -30,7 +30,6 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
 open CaptureLists (Names)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -68,9 +67,9 @@ theorem def_offers (I : C.Iter f i) (J : C.Iter f j) (hw : w ∈ M.carrier)
   have hj := J.mem
   have hv := J.poset.P_mem
   unfold Offers Matches Safe
-  zfdef [definable_le I.poset, definable_le J.poset, def_at, def_forces I.poset, def_app, app_mem,
-    guideOn_def C.indices_mem, guideOn_internal C.indices_mem,
-    diff_def (V := M.carrier), diff_internal (V := M.carrier)]
+  zfdef [definable_le I.poset, definable_le J.poset, def_at, def_forces I.poset,
+    guideOn_def C.indices_mem, guideOn_internal C.indices_mem, diff_def (V := M.carrier),
+    diff_internal (V := M.carrier)]
 
 /-- Arbitrarily good prefixes can offer a matching witness, for
 every admissible eventual enlargement of the list. -/
