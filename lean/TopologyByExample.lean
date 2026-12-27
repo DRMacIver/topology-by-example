@@ -1900,6 +1900,7 @@ public import TopologyByExample.Forcing.LargePower.Models
 public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.Laver.AgreementNodeGeneric
 public import TopologyByExample.Forcing.Laver.AgreementSlalom
+public import TopologyByExample.Forcing.Laver.Localization
 public import TopologyByExample.Forcing.Laver.Souslin
 public import TopologyByExample.Forcing.Laver.SparseAgreement
 public import TopologyByExample.Forcing.Laver.Splitting
@@ -2187,6 +2188,7 @@ public import TopologyByExample.Forcing.PPoint.Iteration
 public import TopologyByExample.Forcing.PartitionForcing.NowhereDense
 public import TopologyByExample.Forcing.PartitionForcing.NullSets
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
+public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
 public import TopologyByExample.Forcing.RandomGuess.Bits
