@@ -1662,6 +1662,7 @@ public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
 public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
+public import TopologyByExample.Operators.TwoOpenPoints
 public import TopologyByExample.Spaces.AsphericalWedges.Family
 public import TopologyByExample.Spaces.BingFunctionsEquivalence
 public import TopologyByExample.Spaces.BingFunctionsEvaluations
@@ -1700,6 +1701,7 @@ public import TopologyByExample.Spaces.SpokedCircleLiftArc
 public import TopologyByExample.Spaces.SpokedCircleLocal
 public import TopologyByExample.Spaces.SpokedCircleSurjections
 public import TopologyByExample.Spaces.SpokedCircleValues
+public import TopologyByExample.Spaces.UltrafilterFibreGroups
 public import TopologyByExample.Theorems.AcyclicCoefficients
 public import TopologyByExample.Theorems.AttachedLineSymmetric
 public import TopologyByExample.Theorems.BinaryCylinderControl
