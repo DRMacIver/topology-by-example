@@ -13,7 +13,8 @@ list of inputs $u_i$ with each edge traversed from $u_i$ to $h(u_i)$
 or conversely according to its sign. The entry of edge $i$ must be
 $g_i$ of the preceding exit, cyclically. Constrain $u_i$ to a closed
 interval $K_i$ of common positive rational radius $r$ about a rational
-centre. Require all distances between distinct centres to exceed $3r$.
+centre. Require the centres of $K_i$ and $K_j$ to be more than $3r$
+apart whenever $i\ne j$.
 
 Given any finite set $P$ of marked inputs, one can make an arbitrarily
 small change to $H$, frozen on $P$, so that each constrained cycle has

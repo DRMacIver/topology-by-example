@@ -160,6 +160,14 @@ Can any of the following occur?
   is homogeneous with a nontrivial stabiliser, fails bihomogeneity, and admits
   a fixed-point-free homeomorphism.
 
+Some of these have examples.
+[Van Mill's Hilbert cube remainder](../spaces/van-mill-remainder/index.md) is
+connected, strongly $2$-homogeneous and countable dense homogeneous and fails
+strong local homogeneity. Under [CH](../axioms/ch.md) the
+[oriented Jones graph](../spaces/oriented-jones-graph/index.md) is connected,
+metrizable and homogeneous, and is neither bihomogeneous nor uniquely
+homogeneous.
+
 ### Fixed points, commuting actions, and compact-open discontinuity
 
 Can any of the following occur?

@@ -77,4 +77,5 @@ There are [rigid examples](results/rigid.md) and also
 but [fail countable dense homogeneity](values/not-cdh-linear.md).
 Under [CH](../../axioms/ch.md) there is a
 [countable dense homogeneous example](results/increasing.md)
-in which [no two distinct points can be interchanged](results/no-swap.md).
+in which [no two distinct points can be interchanged](results/no-swap.md),
+and also an [additive countable dense homogeneous example](results/additive-cdh.md).

@@ -65306,7 +65306,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15, Section 3, pp. 254-255",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Heath proved no Jones group is strongly locally homogeneous and Saltsman constructed non-CDH Jones groups in ZFC; a CDH Jones group would negatively settle Fitzpatrick-Zhou Problem 1 (connected metric CDH => SLH).",
+      "status_notes": "Open in ZFC. Under CH there is a CDH Jones group. Heath proved no Jones group is strongly locally homogeneous and Saltsman constructed non-CDH Jones groups in ZFC. Fitzpatrick–Zhou Problem 1 already has a negative answer in ZFC (TBE-OP-1331).",
       "rank": 2191,
       "id": "TBE-OP-2191",
       "difficulty": "D4",
@@ -78393,7 +78393,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 14.10, p. 57",
       "axioms_or_forcing_note": "ZFC question; a non-metrizable Lindelöf Tychonoff example exists (Theorem 14.6 discussion), and locally connected connected CDH spaces are strongly 2-homogeneous.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC. Under CH there is an example, a Jones graph all of whose self-homeomorphisms preserve the horizontal order.",
       "rank": 2655,
       "id": "TBE-OP-2655"
     },
