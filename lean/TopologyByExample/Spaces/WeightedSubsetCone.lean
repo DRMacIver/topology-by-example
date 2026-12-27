@@ -197,4 +197,11 @@ theorem contractible (p : X) (hm : m ≤ 1) : ContractibleSpace (Space p m) := b
       encode (1, ({p} : Compacts X))
     simp [encode]
 
+/-- The cone is a contractible compact metrizable space, with more than one point
+when heights below one are allowed. -/
+theorem compact_metrizable_contractible (p : X) (hm : m ≤ 1) :
+    CompactSpace (Space p m) ∧ MetrizableSpace (Space p m) ∧
+      ContractibleSpace (Space p m) ∧ (m < 1 → Nontrivial (Space p m)) :=
+  ⟨compactSpace p m, inferInstance, contractible p hm, nontrivial p⟩
+
 end TopologyByExample.WeightedSubsetCone

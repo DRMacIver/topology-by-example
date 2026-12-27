@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [compact, metrizable, contractible]
 status: lean
-lean: TopologyByExample.WeightedSubsetCone.contractible
+lean: TopologyByExample.WeightedSubsetCone.compact_metrizable_contractible
 ---
 ## Statement
 

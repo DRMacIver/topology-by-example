@@ -15,10 +15,9 @@ homeomorphism between open subsets of them taking a
 that is not pseudo-unstable.
 
 More generally, let $C$ be any nondegenerate compact connected metric
-space in which every path is constant. For any $p\in C$, $m<0$ and
-$0<t<1$, the [weighted subset cones](weighted-subset-cone.md) $X_0$
-and $X_m$ give such an example at the points of height $t$ on their
-spines.
+space in which every path is constant. For any $p\in C$ and $m<0$,
+the [weighted subset cones](weighted-subset-cone.md) $X_0$ and $X_m$
+give such an example.
 
 ## Proof
 
@@ -36,7 +35,7 @@ obtained by adjoining the interval $[m,0]$ to $X_0$ at the lower end
 of the spine. The parts of strictly positive height are identical open
 subspaces in the coordinates of the cones.
 
-In $X_0$ the point $\sigma(t)$ is pseudo-unstable by
+Let $0<t<1$. In $X_0$ the point $\sigma(t)$ on the spine is pseudo-unstable by
 [inserting a point in each support](weighted-subset-cone-insertion.md).
 In $X_m$ the corresponding point is hit by
 [every sufficiently small perturbation of the identity](weighted-subset-cone-stability.md).

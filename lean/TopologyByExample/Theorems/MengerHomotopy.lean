@@ -109,4 +109,11 @@ theorem menger_product_iff [Nonempty K] [CompactSpace K] {m : Memory} :
     Wins .point .fin m (ClosedExtension X × K) ↔ Wins .point .fin m X :=
   ⟨wins_of_product, fun h ↦ (SatX3.wins_closedExtension h).prod_compact⟩
 
+/-- The product with the extension keeps the Menger property of the original space
+and has the homotopy type of the compact factor. -/
+theorem menger_product_homotopy_type [Nonempty K] [CompactSpace K] {m : Memory} :
+    (Wins .point .fin m (ClosedExtension X × K) ↔ Wins .point .fin m X) ∧
+      Nonempty (HomotopyEquiv (ClosedExtension X × K) K) :=
+  ⟨menger_product_iff, ⟨prodHomotopyEquiv⟩⟩
+
 end TopologyByExample.ClosedExtension

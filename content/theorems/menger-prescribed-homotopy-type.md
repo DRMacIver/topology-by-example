@@ -5,7 +5,7 @@ concerns:
   operators: [closed-extension, product]
   properties: [compact, menger, strategically-menger, 2-markov-menger, markov-menger]
 status: lean
-lean: TopologyByExample.ClosedExtension.menger_product_iff
+lean: TopologyByExample.ClosedExtension.menger_product_homotopy_type
 ---
 ## Statement
 
