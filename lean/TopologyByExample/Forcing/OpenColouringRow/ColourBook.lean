@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
+public import TopologyByExample.Forcing.OpenColouring.CliqueMap
 public import TopologyByExample.Forcing.OpenColouringRow.ColourStages
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
@@ -36,14 +37,6 @@ universe u
 namespace TopologyByExample.Forcing.KeptPair
 
 open TransitiveModel CoherentTree HechlerSouslin CanjarIteration
-
-/-- The relation `e` gives to each condition of the order `R` on `O` a subset of `O` with all pairs
-in `A`, which grows with the condition and can be extended to contain large elements. -/
-structure IsCliqueMap (O A R e : ZFSet.{u}) : Prop where
-  mono : ∀ ξ ∈ O, ∀ η ∈ O, ZFSet.pair ξ η ∈ R → ∀ ζ ∈ O, ZFSet.pair η ζ ∈ e → ZFSet.pair ξ ζ ∈ e
-  clique : ∀ ξ ∈ O, ∀ ζ ∈ O, ∀ ζ' ∈ O, ZFSet.pair ξ ζ ∈ e → ZFSet.pair ξ ζ' ∈ e → ζ ≠ ζ' →
-    ZFSet.pair ζ ζ' ∈ A
-  dense : ∀ ξ ∈ O, ∀ γ ∈ O, ∃ η ∈ O, ZFSet.pair η ξ ∈ R ∧ ∃ ζ ∈ O, γ ∈ ζ ∧ ZFSet.pair η ζ ∈ e
 
 /-! ### Syntax -/
 
@@ -101,17 +94,6 @@ private theorem allowedF_iff {N : Set ZFSet.{u}} {σ : ℕ → ZFSet.{u}} (h0 : 
     refine ⟨fun z hz ↦ ZFSet.mem_prod.mp (h1 hz), ⟨h2, fun ξ hξ z _ hz0 ↦ ?_, h4⟩, h5, h6⟩
     obtain rfl : z = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ hz0 x hx rfl
     exact h3 ξ hξ
-
-private theorem isCliqueMap_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    IsCliqueMap (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
-  have h1 := PureDelta0.ball.{u} 0 (.ball 1 (.imp (.pair_mem 1 0 4) (.ball 2
-    (.imp (.pair_mem 1 0 6) (.pair_mem 2 0 6)))))
-  have h2 := PureDelta0.ball.{u} 0 (.ball 1 (.ball 2 (.imp (.pair_mem 2 1 6)
-    (.imp (.pair_mem 2 0 6) (.imp (PureDelta0.eq 1 0).not (.pair_mem 1 0 4))))))
-  have h3 := PureDelta0.ball.{u} 0 (.ball 1 (.bex 2 (.and (.pair_mem 0 2 5) (.bex 3
-    (.and (.mem 2 0) (.pair_mem 1 0 7))))))
-  exact (h1.and (h2.and h3)).of_iff fun _ ↦
-    ⟨fun ⟨a, b, c⟩ ↦ ⟨a, b, c⟩, fun ⟨a, b, c⟩ ↦ ⟨a, b, c⟩⟩
 
 private theorem exists_task_formula : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Θ ∧ ∀ (N : Set ZFSet.{u}), ∀ R A O S₀ S₁ : ZFSet.{u}, ∅ ∈ O →
@@ -354,29 +336,8 @@ private theorem Late.exists_clique (hL : Late B D) (hCH : CHIn M.carrier) {G : S
     · exact (h ⟨R, hR, hRa, e, he, hem⟩).elim
   obtain ⟨H, hH, hHs, -, -, hHd, hHm⟩ :=
     fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
-  have heN := hKN he
-  have hWN := subset_genericExtension (B.poset B.index_top) hG.one_mem h1
-  have hWK := hsK h1
-  let X := ZFSet.sep (fun ζ ↦ ∃ ξ ∈ H, ZFSet.pair ξ ζ ∈ e) (aleph1In M.carrier)
-  have hX : X ∈ (M.extend _ hG).carrier := sep_mem' hWN (by zfdef)
-  refine ⟨X, hX, h1N.symm ▸ ZFSet.sep_subset, fun hXc ↦ ?_, fun ζ hζ ζ' hζ' hne ↦ ?_⟩
-  · obtain ⟨γ, hγ, hXγ⟩ := exists_bound_of_isCountableIn_aleph1 hX
-      (h1N.symm ▸ ZFSet.sep_subset) hXc
-    rw [h1N] at hγ
-    have hγK := trans hWK hγ
-    obtain ⟨η, hη, hηD⟩ := hHm (ZFSet.sep (fun η ↦ ∃ ζ ∈ aleph1In M.carrier, γ ∈ ζ ∧
-      ZFSet.pair η ζ ∈ e) (aleph1In M.carrier)) (sep_mem' hWK (by
-        zfdef
-        all_goals exact .const (by assumption))) fun ξ hξ ↦ by
-        obtain ⟨η, hη, h2, h3⟩ := hem.dense ξ hξ γ hγ
-        exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h3⟩, hη, h2⟩
-    obtain ⟨-, ζ, hζ, hγζ, h⟩ := ZFSet.mem_sep.mp hηD
-    exact ZFSet.mem_asymm hγζ (hXγ ζ (ZFSet.mem_sep.mpr ⟨hζ, η, hη, h⟩))
-  · obtain ⟨hζ1, ξ, hξ, h2⟩ := ZFSet.mem_sep.mp hζ
-    obtain ⟨hζ1', ξ', hξ', h3⟩ := ZFSet.mem_sep.mp hζ'
-    obtain ⟨η, hη, h4, h5⟩ := hHd ξ hξ ξ' hξ'
-    exact hem.clique η (hHs hη) ζ hζ1 ζ' hζ1' (hem.mono η (hHs hη) ξ (hHs hξ) h4 ζ hζ1 h2)
-      (hem.mono η (hHs hη) ξ' (hHs hξ') h5 ζ' hζ1' h3) hne
+  rw [← h1K] at hem hHs hHm
+  exact hem.exists_clique hKN (h1N.trans h1K.symm) he hH hHs hHd hHm
 
 /-- **The iteration.** -/
 theorem exists_colour_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : IsColourPair M.carrier D) :

@@ -72,7 +72,7 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
   obtain ⟨Φp, hΦp, hp⟩ := Tower.exists_property.{u}
   let Ψ (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop := ∃ a q, ρ 3 = ZFSet.pair a q ∧
     ∃ b q', q = ZFSet.pair b q' ∧ ∃ f q'', q' = ZFSet.pair f q'' ∧ ∃ w m, q'' = ZFSet.pair w m ∧
-      CccForm T (ρ 2) (ρ 0) w ∧
+      Book.CccForm T (ρ 2) (ρ 0) w ∧
       (IsSouslinOrder T (ρ 2) (ρ 1) → Destroys T (Avoid.env (ρ 0) (ρ 1) (ρ 2) m)) ∧
       (¬ IsSouslinOrder T (ρ 2) (ρ 1) →
         (ρ 1 = m → Φp T (FSBook.env (ρ 0) (ρ 2) b)) ∧
@@ -104,7 +104,7 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
   have hs := pureFormula_isSouslinOrder.{u} 10 9
   have hm := (PureDelta0.eq.{u} 9 0).toPureFormula
   have h0 := (PureDelta0.isEmpty.{u} 9).toPureFormula
-  refine ⟨Ψ, .bex_pair 3 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 ((cccForm_def 10 8 1).and
+  refine ⟨Ψ, .bex_pair 3 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 ((Book.cccForm_def 10 8 1).and
     ((hs.imp h1).and (hs.not.imp ((hm.imp h2).and (hm.not.imp
       ((h0.imp h3).and (h0.not.imp h4)))))))))), fun T _ R S hB hS ↦ ?_⟩
   constructor
@@ -113,12 +113,12 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e3
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e4
-    obtain ⟨h3, h3'⟩ := cccForm_iff.mp h3
+    obtain ⟨h3, h3'⟩ := Book.cccForm_iff.mp h3
     exact ⟨h3, h3', h4, fun h h' ↦ (hp _ _ _ _).mp ((h5 h).1 h'),
       fun h h' h0 ↦ (hh _ _ _).mp (((h5 h).2 h').1 h0),
       fun h h' h0 ↦ (ha _ _ _ _ _ hB hS).mp (((h5 h).2 h').2 h0)⟩
   · exact fun h ↦ ⟨_, _, rfl, _, _, rfl, _, _, rfl, _, _, rfl,
-      cccForm_iff.mpr ⟨h.subset, h.ccc⟩, h.souslin, fun h' ↦
+      Book.cccForm_iff.mpr ⟨h.subset, h.ccc⟩, h.souslin, fun h' ↦
         ⟨fun e ↦ (hp _ _ _ _).mpr (h.prikry h' e), fun e ↦
           ⟨fun e' ↦ (hh _ _ _).mpr (h.hechler h' e e'),
             fun e' ↦ (ha _ _ _ _ _ hB hS).mpr (h.avoid h' e e')⟩⟩⟩

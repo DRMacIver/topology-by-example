@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+public import TopologyByExample.Forcing.OpenColouring.BadSlices
+import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -190,7 +191,6 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
     {X B W n k z V x : ZFSet.{u}} (hX : X ∈ K) (hB : B ∈ K) (hx : x ∈ K) (hR : R ∈ K)
     (hW : ∀ u, u ∈ W ↔ u ∈ finSeqs X ∧ ∃ a ∈ G, ZFSet.pair a u ∈ R)
     (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ n) (hVK : V ∈ K) (hzK : z ∈ K)
-    (hV : ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V) (hz : ZFSet.IsFunc k X z)
     (h : ocaBadSlicePred X B W n k z V x) :
     ∃ p ∈ G, ocaBadSlicePred X B (shadow Q (finSeqs X) R p) n k z V x := by
   have hPP := Q.P_mem
@@ -200,25 +200,15 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
   have hFX : finSeqs X ∈ K := finSeqs_mem_of_mem hX
   have hnK := trans hw hn
   have hkK := trans hnK hk
-  let Hit (u : ZFSet.{u}) : Prop := ocaInW'Raw X B n k z V u ∧ ∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧
-    ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ t ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair s t ∈ B ∧ s ⊆ y ∧
-      t ⊆ x
-  have hHit : Definable1 K Hit := by
-    have h1 := (oca_inW'Raw_pureDelta0.{u} 0 1 2 3 4 5 6 7).and
-      (PureDelta0.bex_ran 0 ((PureDelta0.pair_mem 3 0 1).and (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((PureDelta0.pair_mem 1 0 10).and ((PureDelta0.subset 1 2).and
-          (PureDelta0.subset 0 11)))))))
-    exact (h1.toDefinable1 (M := K) [n, k, z, V, X, finSeqs ZFSet.omega, B, x]
-      (by simp [hnK, hkK, hzK, hVK, hX, hF, hB, hx])).of_iff fun _ _ ↦ Iff.rfl
+  let Hit (u : ZFSet.{u}) : Prop := ocaInW' X B (finSeqs X) n k z V u ∧ OCAOpenPair B (apply u k) x
+  have hHit : Definable1 K Hit := .and (definable_ocaInW' hX hB (.const hFX) (.const hnK)
+    (.const hkK) (.const hzK) (.const hVK) (.var 0))
+      (definable_ocaOpenPair hB (.apply (.var 0) (.const hkK)) (.const hx))
   let U := ZFSet.sep Hit (finSeqs X)
   have hU : U ∈ K := sep_mem_of_definable hHit hFX
-  have hHi {W' u : ZFSet.{u}} (hu : u ∈ W') : Hit u ↔ ocaInW' X B W' n k z V u ∧
-      OCAOpenPair B (apply u k) x := by
-    refine and_congr_left' (oca_inW'Raw_iff hu hn hk hV hz) |>.trans (and_congr_right fun hin ↦ ?_)
-    have huF := hin.2.1
-    refine ⟨fun ⟨y, _, hky, hy⟩ ↦ apply_eq_of_mem (isFunction_of_isFunc huF) hky ▸ hy, fun h ↦ ?_⟩
-    have hkp := pair_apply_mem (isFunction_of_isFunc huF) ((dom_eq_of_isFunc huF).symm ▸ hk)
-    exact ⟨_, mem_ran.mpr ⟨k, hkp⟩, hkp, h⟩
+  have hHi {W' u : ZFSet.{u}} (huX : u ∈ finSeqs X) (hu : u ∈ W') :
+      Hit u ↔ ocaInW' X B W' n k z V u ∧ OCAOpenPair B (apply u k) x :=
+    and_congr_left' (and_congr_left' (iff_of_true huX hu))
   -- a condition which decides whether the name meets the set `U`
   obtain ⟨p, hp, hdec, -⟩ := hG.meets_definable_denseBelow hG.one_mem
     (Q := fun p ↦ (∃ a ∈ Q.P, ∃ u ∈ U, ZFSet.pair a u ∈ R ∧ ZFSet.pair p a ∈ Q.le) ∨
@@ -233,7 +223,7 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
   have hdec := hdec.resolve_left fun ⟨a, ha, u, hu, hau, hpa⟩ ↦ by
     obtain ⟨huF, hu⟩ := ZFSet.mem_sep.mp hu
     have huW : u ∈ W := (hW u).mpr ⟨huF, a, hG.upward hp ha hpa, hau⟩
-    exact h.2 ⟨u, huW, (hHi huW).mp hu⟩
+    exact h.2 ⟨u, huW, (hHi huF huW).mp hu⟩
   refine ⟨p, hp, fun s hs hsx ↦ ?_, fun ⟨u, hu, hin⟩ ↦ ?_⟩
   · obtain ⟨u, hu, hin, hsu⟩ := h.1 s hs hsx
     obtain ⟨huF, a, ha, hau⟩ := (hW u).mp hu
@@ -242,7 +232,7 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
       ZFSet.mem_sep.mpr ⟨huF, a, hG.subset ha, hau, r, hG.subset hr, hra, hrp⟩
     exact ⟨u, this, ⟨this, hin.2⟩, hsu⟩
   · obtain ⟨huF, a, ha, hau, r, hr, hra, hrp⟩ := ZFSet.mem_sep.mp hu
-    exact hdec a ha u (ZFSet.mem_sep.mpr ⟨huF, (hHi hu).mpr hin⟩) hau r hr hra hrp
+    exact hdec a ha u (ZFSet.mem_sep.mpr ⟨huF, (hHi huF hu).mpr hin⟩) hau r hr hra hrp
 
 end Shadow
 

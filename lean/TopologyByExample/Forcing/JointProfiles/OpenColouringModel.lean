@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.OCAZFC.Independence
 
 /-!
 # Martin's axiom with the open colouring axiom for sets of size `ℵ₁`

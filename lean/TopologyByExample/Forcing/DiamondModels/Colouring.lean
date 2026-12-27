@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.SamePart
+public import TopologyByExample.Forcing.Names.Relation
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 import TopologyByExample.Forcing.Internal.NameSubset
 
@@ -32,46 +33,6 @@ open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable Runs
 /-- Some set in `H` shows at `n` no value apart from `l`. -/
 def Reads (Sh : ZFSet.{u}) (H : Set ZFSet.{u}) (n l : ZFSet.{u}) : Prop :=
   ∃ T ∈ H, ∀ t ∈ T, ∀ k ∈ ZFSet.omega, Tr Sh t n k → k = l
-
-section Name
-
-variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {Z : ZFSet.{u}}
-  {R : ZFSet.{u} → ZFSet.{u} → Prop}
-
-/-- A definable relation between elements of the ground model and conditions gives a name. -/
-theorem exists_name_of_relation (hZ : Z ∈ M.carrier) (hR : Definable2 M.carrier R) :
-    ∃ ν ∈ M.carrier, IsName Q.P ν ∧ ∀ A, IsGeneric Q A → ∀ z, z ∈ val A ν ↔
-      z ∈ Z ∧ ∃ p ∈ A, R z p := by
-  let o := Q.one
-  have ho : o ∈ M.carrier := Q.one_mem
-  have hP := Q.P_mem
-  have hc := dom_mem (check_mem ho hZ)
-  have h3 := definable2_check ho
-  have hd : Definable2 M.carrier fun c q ↦ ∃ z ∈ Z, c = check o z ∧ R z q :=
-    DefinablePred.bex_const trans hZ ((h3.reindex (fun | 0 => 0 | _ => 1)).and
-      (hR.reindex (fun | 0 => 0 | _ => 2)))
-  have hm {w : ZFSet.{u}} : w ∈ ZFSet.pairSep (fun c q ↦ ∃ z ∈ Z, c = check o z ∧ R z q)
-      (dom (check o Z)) Q.P ↔ ∃ z ∈ Z, ∃ q ∈ Q.P, w = ZFSet.pair (check o z) q ∧ R z q := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨_, -, q, hq, rfl, z, hz, rfl, h⟩
-      exact ⟨z, hz, q, hq, rfl, h⟩
-    · rintro ⟨z, hz, q, hq, rfl, h⟩
-      exact ⟨_, mem_dom.mpr ⟨o, mem_check.mpr ⟨z, hz, rfl⟩⟩, q, hq, rfl, z, hz, rfl, h⟩
-  refine ⟨_, pairSep_mem hd hc hP, isName_iff.mpr fun w hw ↦ ?_, fun A hA z ↦ ?_⟩
-  · obtain ⟨z, -, q, hq, rfl, -⟩ := hm.mp hw
-    exact ⟨_, _, rfl, hq, isName_check Q.one_mem_P z⟩
-  · rw [mem_val]
-    constructor
-    · rintro ⟨c, q, h, hq, rfl⟩
-      obtain ⟨z, hz, q', -, he, hr⟩ := hm.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      rw [val_check hA.one_mem]
-      exact ⟨hz, q, hq, hr⟩
-    · rintro ⟨hz, q, hq, hr⟩
-      exact ⟨_, q, hm.mpr ⟨z, hz, q, hA.subset hq, rfl, hr⟩, hq, val_check hA.one_mem z⟩
-
-end Name
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {b : ZFSet.{u}}
   {hb : b ∈ insert κ κ} {B Sh W e : ZFSet.{u}}

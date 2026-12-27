@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OCAZFC.Bound
+import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Square.Density
 
 /-!
@@ -30,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.OCAZFC
 
-open TransitiveModel MillerReflect PartitionForcing
+open TransitiveModel MillerReflect PartitionForcing CaptureVertices
 
 section Supports
 
@@ -61,24 +64,35 @@ theorem SuppIn.mem_fsDomain {D τ γ : ZFSet.{u}} (h : SuppIn M τ γ) (hD : D �
 theorem exists_suppIn {D τ : ZFSet.{u}} (hDM : D ∈ M)
     (hDi : HasInjectionIn M D (aleph1In M)) (hτ : τ ∈ ocaNames M D) :
     ∃ β ∈ aleph2In M, SuppIn M τ β := by
-  have h2M := aleph2In_mem (M := M)
-  have hP2M := fsDomain_mem h2M
-  obtain ⟨hτM, hτF⟩ := (mem_ocaNames hDM).mp hτ
-  let T := ZFSet.sUnion (ran τ)
-  have hTM : T ∈ M := sUnion_mem (ran_mem hτM)
-  have hTs : T ⊆ fsDomain M (aleph2In M) := fun t ht ↦ by
-    obtain ⟨U, hUR, htU⟩ := ZFSet.mem_sUnion.mp ht
-    obtain ⟨k, hkU⟩ := mem_ran.mp hUR
-    exact ((mem_cntSubsetsIn hP2M).mp (ZFSet.pair_mem_prod.mp (hτF.1 hkU)).2).2.1 htU
-  obtain ⟨hAM, hAi⟩ := oca_finDom_union_inj_aleph1 hTM hTs
-    (oca_sUnion_cnt_inj_aleph1 hDM hDi hτ)
-  obtain ⟨β, hβ, hb⟩ :=
-    exists_bound_of_hasInjectionIn_aleph1_aleph2 hAM ZFSet.sep_subset hAi
-  refine ⟨β, hβ, fun k _ v _ hp t ht γ hγ ↦ ?_⟩
-  have htT : t ∈ T := ZFSet.mem_sUnion.mpr ⟨v, mem_ran.mpr ⟨k, hp⟩, ht⟩
-  obtain ⟨ζ, hγζ⟩ := mem_dom.mp hγ
-  have hPair := ZFSet.pair_mem_prod.mp (((Forcing.mem_fsDomain h2M).mp (hTs htT)).2.1 hγζ)
-  exact hb (ZFSet.mem_sep.mpr ⟨hPair.1, t, htT, ζ, hPair.2, hγζ⟩)
+  have h2 := aleph2In_mem (M := M)
+  have hP := fsDomain_mem h2
+  have h12 := aleph1In_mem_aleph2In (M := M)
+  have h02 := isOrdinal_aleph2In.isTransitive _ h12 (omega_subset_aleph1In ZFSet.omega_zero)
+  obtain ⟨hτM, hτf⟩ := (mem_ocaNames hDM).mp hτ
+  have hdom {t : ZFSet.{u}} (ht : t ∈ fsDomain M (aleph2In M)) :
+      ∃ γ ∈ aleph2In M, dom t ⊆ γ := by
+    obtain ⟨htM, hts, -, htf⟩ := (mem_fsDomain h2).mp ht
+    obtain ⟨γ, hγ, h⟩ := exists_bound_finite isOrdinal_aleph2In h02
+      (fun δ hδ ↦ ⟨_, isLimitOrdinal_aleph2In.2.2 δ hδ, ZFSet.mem_insert _ _⟩)
+      (CohenSymmetry.finite_out htf) fun x hx ↦ by
+        obtain ⟨y, hy⟩ := mem_dom.mp hx
+        exact (ZFSet.pair_mem_prod.mp (hts hy)).1
+    exact ⟨γ, hγ, h⟩
+  have hv (v) (hv : v ∈ cntSubsetsIn M (fsDomain M (aleph2In M))) :
+      ∃ γ ∈ aleph2In M, ∀ t ∈ v, dom t ⊆ γ := by
+    obtain ⟨hvM, hvs, hvc⟩ := (mem_cntSubsetsIn hP).mp hv
+    obtain ⟨γ, hγ, h⟩ := regular_bound h2 aleph2_regular omega_mem_aleph2 hvM hvc
+      (P := fun t γ ↦ dom t ⊆ γ) (by zfdef) fun t ht ↦ hdom (hvs ht)
+    exact ⟨γ, hγ, fun t ht ↦ let ⟨δ, hδ, h'⟩ := h t ht
+      fun x hx ↦ (isOrdinal_aleph2In.mem hγ).isTransitive _ hδ (h' hx)⟩
+  obtain ⟨β, hβ, h⟩ := regular_bound h2 aleph2_regular h12 hDM hDi
+    (P := fun k γ ↦ ∀ t ∈ apply τ k, dom t ⊆ γ) (by zfdef [def_app, app_mem])
+      fun k hk ↦ hv _ (apply_mem_codomain hτf hk)
+  refine ⟨β, hβ, fun k _ v _ hp t ht x hx ↦ ?_⟩
+  have hk := (ZFSet.pair_mem_prod.mp (hτf.1 hp)).1
+  obtain rfl := (pair_mem_iff_apply hτf hk).mp hp
+  obtain ⟨γ, hγ, h'⟩ := h k hk
+  exact (isOrdinal_aleph2In.mem hβ).isTransitive _ hγ (h' t ht hx)
 
 theorem isCountableIn_codeIndex : IsCountableIn M codeIndex.{u} := by
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
@@ -125,7 +139,7 @@ theorem namesBelow_small (hCH : CHIn M) {β : ZFSet.{u}} (hβ : β ∈ aleph2In 
     zfdef
   have hA : namesBelow M β ∈ M := sep_mem_of_definable hd ocaNamesT_mem
   have hKi : HasInjectionIn M (cntSubsetsIn M (fsDomain M β)) (aleph1In M) :=
-    oca_ch_cntSubsets_inj hCH hD (oca_hasInjectionIn_fsDomain_aleph1 hβ)
+    oca_ch_cntSubsets_inj hCH hD (b3_hasInjectionIn_fsDomain_aleph1 hβ)
   have hPi : HasInjectionIn M (ZFSet.prod codeIndex (cntSubsetsIn M (fsDomain M β)))
       (aleph1In M) :=
     hasInjectionIn_trans (prod_mem hc hK) (prod_mem h1 h1) h1
@@ -393,11 +407,26 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
       and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hαs (apply_mem_codomain hef hξ), hk⟩)]
   have hEXM : EX ∈ MK := ocaVal_mem_extend hK (prod_mem h1 hWW)
     ((mem_ocaNames (prod_mem h1 hWW)).mp hX).1
-  obtain ⟨xE, hx, hxf, hxi⟩ := oca_final_reconstruct_xE (MK := MK) hEXM fun a ha n hn ↦ by
-    have ha' := h1K ▸ ha
-    obtain ⟨m, hm, hin, hu⟩ := htot _ (hαs (apply_mem_codomain hef ha')) n hn
-    exact ⟨m, hm, (hEX a ha' _ (ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩)).mpr hin, fun m' hm' h ↦
-      hu m' hm' ((hEX a ha' _ (ZFSet.pair_mem_prod.mpr ⟨hn, hm'⟩)).mp h)⟩
+  have hWK : ZFSet.prod ZFSet.omega.{u} ZFSet.omega ∈ MK := prod_mem omega_mem omega_mem
+  -- the sections of `EX` are functions
+  obtain ⟨xE, hx, hxf, hxs⟩ := exists_selector_of_definable (aleph1In_mem (M := MK))
+    (funsIn_mem (omega_mem (M := MK)) omega_mem) (P := fun a f ↦ ∀ p ∈ MK,
+      p ∈ f ↔ p ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ZFSet.pair a p ∈ EX) (by zfdef) fun a ha ↦ by
+        have ha' := h1K ▸ ha
+        have haK : a ∈ MK := trans aleph1In_mem ha
+        have hf : ZFSet.sep (fun p ↦ ZFSet.pair a p ∈ EX) (ZFSet.prod ZFSet.omega ZFSet.omega) ∈
+            MK := sep_mem_of_definable (by zfdef) hWK
+        refine ⟨_, (mem_funsIn omega_mem omega_mem).mpr ⟨hf, ZFSet.sep_subset, fun n hn ↦ ?_⟩,
+          fun p _ ↦ ZFSet.mem_sep⟩
+        obtain ⟨m, hm, hin, hu⟩ := htot _ (hαs (apply_mem_codomain hef ha')) n hn
+        have hp := ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
+        refine ⟨m, ZFSet.mem_sep.mpr ⟨hp, (hEX a ha' _ hp).mpr hin⟩, fun m' hm' ↦ ?_⟩
+        obtain ⟨hp', h⟩ := ZFSet.mem_sep.mp hm'
+        exact hu m' (ZFSet.pair_mem_prod.mp hp').2 ((hEX a ha' _ hp').mp h)
+  have hxi (a) (ha : a ∈ aleph1In MK) (n) (hn : n ∈ ZFSet.omega) (m) (hm : m ∈ ZFSet.omega) :
+      ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply xE a := by
+    have hp := ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
+    rw [hxs a ha _ (trans hWK hp), and_iff_right hp]
   refine ⟨xE, hx, hxf, fun a ha ↦ hxi a (h1K.symm ▸ ha), fun s t hst ↦ ?_, fun hσ ↦ ?_⟩
   · obtain ⟨hs, ht⟩ := ZFSet.pair_mem_prod.mp (mem_ocaVal.mp hst).1
     rw [hBeq] at hst ⊢

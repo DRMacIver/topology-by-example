@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.OCAZFC.Stages
+import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 
 /-!
 # Bookkeeping by guessing names for sequences of reals of length `ω₂`
@@ -69,6 +70,47 @@ theorem ocaNamesB_mem : ocaNamesB M ∈ M :=
 
 theorem ocaInstances_mem : ocaInstances M ∈ M :=
   prod_mem (fsDomain_mem aleph2In_mem) (prod_mem ocaNamesX_mem ocaNamesB_mem)
+
+/-- Under `GCH`, there are at most `ℵ₂` nice names for subsets of a set of size at most `ℵ₁`. -/
+theorem hasInjectionIn_ocaNames (hGCH : GCHIn M) {D : ZFSet.{u}} (hD : D ∈ M)
+    (hDi : HasInjectionIn M D (aleph1In M)) : HasInjectionIn M (ocaNames M D) (aleph2In M) := by
+  have h1 := aleph1In_mem (M := M)
+  have h2 := aleph2In_mem (M := M)
+  have hP := fsDomain_mem h2
+  have hC := cntSubsetsIn_mem hP
+  have hD2 := funsIn_mem hD h2
+  exact hasInjectionIn_trans (ocaNames_mem hD) hD2 h2 (hasInjectionIn_funsIn_of_codomain hD hC h2
+    (hasInjectionIn_cntSubsets_aleph2_of_gch hGCH hP (empty_mem_fsDomain h2)
+      hasInjectionIn_fsDomain_aleph2)) (hasInjectionIn_trans hD2 (funsIn_mem h1 h2) h2
+        (hasInjectionIn_funsIn_of_domain_inj hD h1 h2 (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+          hDi) (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH))
+
+/-- Under `GCH`, there are at most `ℵ₂` triples. -/
+theorem hasInjectionIn_ocaInstances (hGCH : GCHIn M) :
+    HasInjectionIn M (ocaInstances M) (aleph2In M) := by
+  have h0 := omega_mem (M := M)
+  have h1 := aleph1In_mem (M := M)
+  have h2 := aleph2In_mem (M := M)
+  have hc {κ X Y : ZFSet.{u}} (hκ : κ ∈ M) (hκc : IsCardinalIn M κ) (hκω : ZFSet.omega ⊆ κ)
+      (hX : X ∈ M) (hY : Y ∈ M) (hXi : HasInjectionIn M X κ) (hYi : HasInjectionIn M Y κ) :
+      HasInjectionIn M (ZFSet.prod X Y) κ :=
+    hasInjectionIn_trans (prod_mem hX hY) (prod_mem hκ hκ) hκ
+      (hasInjectionIn_prod_map hX hY hκ hκ hXi hYi) (hasInjectionIn_card_prod_self hκ hκc hκω)
+  have hc1 {X Y : ZFSet.{u}} := hc (X := X) (Y := Y) h1 isCardinalIn_aleph1In
+    (omega_subset_alephNatIn 1)
+  have hc2 {X Y : ZFSet.{u}} := hc (X := X) (Y := Y) h2 isCardinalIn_aleph2In
+    (omega_subset_alephNatIn 2)
+  have hω : HasInjectionIn M ZFSet.omega.{u} (aleph1In M) :=
+    hasInjectionIn_of_subset h0 omega_subset_aleph1In
+  have hF := finSeqs_mem_of_mem h0
+  have hFi : HasInjectionIn M (finSeqs ZFSet.omega.{u}) (aleph1In M) :=
+    hasInjectionIn_trans hF h0 h1
+      (hasInjectionIn_finSeqs_card h0 (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hF) hω
+  exact hc2 (fsDomain_mem h2) (prod_mem ocaNamesX_mem ocaNamesB_mem) hasInjectionIn_fsDomain_aleph2
+    (hc2 ocaNamesX_mem ocaNamesB_mem
+      (hasInjectionIn_ocaNames hGCH (prod_mem h1 (prod_mem h0 h0))
+        (hc1 h1 (prod_mem h0 h0) (hasInjectionIn_refl h1) (hc1 h0 h0 hω hω)))
+      (hasInjectionIn_ocaNames hGCH (prod_mem hF hF) (hc1 hF hF hFi hFi)))
 
 /-- `f` lists the triples formed by `p₁`, the entries of `τ` and `τB`, in an enumeration `E`. -/
 def OCAListed (M : Set ZFSet.{u}) (E p₁ τ τB i η : ZFSet.{u}) : Prop :=
@@ -282,8 +324,25 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
   have h1 := aleph1In_mem (M := M)
   have h2 := aleph2In_mem (M := M)
   have hW2 : ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u} ∈ M := prod_mem omega_mem omega_mem
-  obtain ⟨-, -, tag₀, -, -, ma, hma, hmaf, -, -, -, hmah, -⟩ := oca_fsIter_book_data hGCH
-  obtain ⟨-, -, E, hE, hEf, hEs⟩ := oca_book_surjections hGCH
+  obtain ⟨ma, hma, hmaf, hmah⟩ := exists_fsBookkeeping_of_gch hGCH
+  have hI₀ : ∃ I₀, I₀ ∈ ocaInstances M := by
+    have hn {D : ZFSet.{u}} (hD : D ∈ M) : ZFSet.prod D {∅} ∈ ocaNames M D :=
+      (mem_ocaNames hD).mpr ⟨prod_mem hD (singleton_mem (empty_mem M)),
+        fun z hz ↦ by
+          obtain ⟨x, hx, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
+          rw [ZFSet.mem_singleton.mp hA]
+          exact ZFSet.pair_mem_prod.mpr ⟨hx, (mem_cntSubsetsIn (fsDomain_mem h2)).mpr
+            ⟨empty_mem M, ZFSet.empty_subset _, isCountableIn_empty⟩⟩,
+        fun x hx ↦ ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mpr rfl⟩,
+          fun A hA ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hA).2⟩⟩
+    have hF := finSeqs_mem_of_mem (omega_mem (M := M))
+    exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨empty_mem_fsDomain h2, ZFSet.pair_mem_prod.mpr
+      ⟨hn (prod_mem h1 hW2), hn (prod_mem hF hF)⟩⟩⟩
+  obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn ocaInstances_mem h2 hI₀.choose_spec
+    (hasInjectionIn_ocaInstances hGCH)
+  replace hEs (I) (hI : I ∈ ocaInstances M) : ∃ β ∈ aleph2In M, apply E β = I :=
+    let ⟨β, hβ, h⟩ := hEs I hI
+    ⟨β, hβ, ((pair_mem_iff_apply hEf hβ).mp h).symm⟩
   obtain ⟨g, hg, hgf, hgs⟩ := exists_guessing_sequence hD
   have hn2 : zfNat.{u} 2 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   have hn0 : zfNat.{u} 0 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 0)
@@ -329,7 +388,7 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
         exact ⟨_, apply_mem_codomain hEf hα, Or.inr h⟩
   refine ⟨tag, htag, htagf, maBook, hmaB, hmaBf, ocaBook, hoB, hoBf, fun F hF α₀ hα₀ ↦ ?_,
     fun p₁ hp τ hτ τB hB P hP hcof hmono ↦ ?_⟩
-  · obtain ⟨β, hβ, hαβ, -, hβF⟩ := hmah F hF α₀ hα₀
+  · obtain ⟨β, hβ, hαβ, hβF⟩ := hmah F hF α₀ hα₀
     have hs := isLimitOrdinal_aleph2In.2.2 β hβ
     refine ⟨_, hs, ZFSet.mem_insert_of_mem _ hαβ, ?_, ?_⟩
     · rcases htags _ hs with ⟨h, -⟩ | ⟨-, h⟩

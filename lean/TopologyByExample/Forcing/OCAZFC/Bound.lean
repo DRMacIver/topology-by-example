@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.OCAZFC.Iteration
 public import TopologyByExample.Forcing.OCAZFC.TreeCode
+import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Names.Relation
 
 /-!
 # A bound in the ground model for the failure of tree codes
@@ -130,7 +132,8 @@ variable {M hBookM hBookFunc} {G : Set ZFSet.{u}}
 theorem ocaVal_mem_extend {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     {D τ : ZFSet.{u}} (hD : D ∈ M.carrier) (hτ : τ ∈ M.carrier) :
     ocaVal D τ (genericSet P G) ∈ (M.extend P hG).carrier :=
-  oca_evalNice_mem_ext M hG hD hτ
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
+  ocaVal_mem (hs hD) (hs hτ) (genericSet_mem_genericExtension P hG.toIsFilter)
 
 /-- Each subset of `D` in the extension by a stage has a nice name over that stage. -/
 theorem exists_ocaNames_stage {α : ZFSet.{u}}
@@ -311,9 +314,14 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
         hbs r hr _ (oca_snd_mem_of_pair_mem (TransitiveModel.trans hF hp)) hp (hFw r hr),
         (covRaw_iff (hTT g r hr)).not.mp (hws r hr ((k1Raw_iff (hTT g r hr)).mpr hk))⟩
   -- a condition forcing it
-  have hname {D σ : ZFSet.{u}} (hD : D ∈ M.carrier) (hσ : σ ∈ ocaNames M.carrier D) :=
-    oca_nameOfNice_exists P₂ rfl hD ((mem_ocaNames hD).mp hσ).1
-      (isFunction_of_isFunc ((mem_ocaNames hD).mp hσ).2)
+  have hname {D σ : ZFSet.{u}} (hD : D ∈ M.carrier) (hσ : σ ∈ ocaNames M.carrier D) :
+      ∃ ν ∈ M.carrier, IsName P₂.P ν ∧ ∀ K, IsGeneric P₂ K →
+        val K ν = ocaVal D σ (genericSet P₂ K) := by
+    have hσM := ((mem_ocaNames hD).mp hσ).1
+    obtain ⟨ν, hν, hn, h⟩ := exists_name_of_relation (Q := P₂) (R := fun k t ↦ t ∈ apply σ k) hD
+      (by zfdef [CaptureVertices.def_app, CaptureVertices.app_mem])
+    refine ⟨ν, hν, hn, fun K hK ↦ ZFSet.ext fun k ↦ (h K hK k).trans ?_⟩
+    simp only [mem_ocaVal, mem_genericSet hK.subset, and_comm]
   obtain ⟨σX, hσX, hσXN, hσXv⟩ := hname hD₂ hτ
   obtain ⟨σB, hσB, hσBN, hσBv⟩ := hname (prod_mem hFS hFS) hτB
   obtain ⟨σT, hσT, hσTN, hσTv⟩ := hname hDT hτT
