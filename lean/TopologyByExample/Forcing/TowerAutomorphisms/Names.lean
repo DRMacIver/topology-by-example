@@ -75,7 +75,7 @@ theorem exists_name (hα : B.Index α) (hK : IsGeneric (B.poset hα) K)
       x = ZFSet.pair n t) hω hν isCountableIn_omega (by zfdef) (fun n hn ↦ ?_) fun x hx ↦ ?_
     · have hnN := trans hω hn
       have hAN := (hFA hn).1
-      refine CccPrecaliber.isCountableIn_of_injective (R := fun t x ↦ x = ZFSet.pair n t)
+      refine isCountableIn_of_injective (R := fun t x ↦ x = ZFSet.pair n t)
         (sep_mem_of_definable (by zfdef) hν) hAN
         (fsIter_hasCCC N B.mem B.func α hα _ hAN (hFA hn).2) (by zfdef) (fun x hx ↦ ?_) ?_
       · obtain ⟨hx, t, -, rfl⟩ := ZFSet.mem_sep.mp hx

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
 public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The order of a stage
@@ -90,54 +92,6 @@ structure StemOrder (S L E r Q K : ZFSet.{u}) : Prop where
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S L E r B Q K U : ZFSet.{u}}
 
-/-- A set of size at most ω₁ is enumerated by ω₁ with a given first element. -/
-theorem exists_pointed_enumeration {X x₀ : ZFSet.{u}} (hX : X ∈ N) (hx₀ : x₀ ∈ X)
-    (hi : HasInjectionIn N X (aleph1In N)) :
-    ∃ e ∈ N, IsSurjection (aleph1In N) X e ∧ ZFSet.pair ∅ x₀ ∈ e := by
-  have h1 : aleph1In N ∈ N := aleph1In_mem
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  have h0N : (∅ : ZFSet.{u}) ∈ N := empty_mem N
-  have hxN := trans hX hx₀
-  have h1X := prod_mem h1 hX
-  obtain ⟨g, hg, hgf, hgs⟩ := hasSurjectionIn_of_hasInjectionIn h1X h1
-    (ZFSet.pair_mem_prod.mpr ⟨h0, hx₀⟩) (hasInjectionIn_trans h1X (prod_mem h1 h1) h1
-      (hasInjectionIn_prod_map h1 hX h1 h1 (hasInjectionIn_refl h1) hi)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In))
-  let e := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ x ∈ X, p = ZFSet.pair ξ x ∧
-    ((ξ = ∅ ∧ x = x₀) ∨ (ξ ≠ ∅ ∧ ∃ a ∈ aleph1In N, ZFSet.pair ξ (ZFSet.pair a x) ∈ g)))
-    (ZFSet.prod (aleph1In N) X)
-  have he {ξ x} : ZFSet.pair ξ x ∈ e ↔ ξ ∈ aleph1In N ∧ x ∈ X ∧
-      ((ξ = ∅ ∧ x = x₀) ∨ (ξ ≠ ∅ ∧ ∃ a ∈ aleph1In N, ZFSet.pair ξ (ZFSet.pair a x) ∈ g)) := by
-    constructor
-    · intro h
-      obtain ⟨-, ξ', hξ, x', hx, hp, h⟩ := ZFSet.mem_sep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      exact ⟨hξ, hx, h⟩
-    · rintro ⟨hξ, hx, h⟩
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hx⟩, ξ, hξ, x, hx, rfl, h⟩
-  refine ⟨e, ?_, ⟨⟨fun p hp ↦ (ZFSet.mem_sep.mp hp).1, fun ξ hξ ↦ ?_⟩, fun x hx ↦ ?_⟩,
-    he.mpr ⟨h0, hx₀, .inl ⟨rfl, rfl⟩⟩⟩
-  · refine sep_mem' h1X ?_
-    zfdef
-  · by_cases hξ0 : ξ = ∅
-    · refine ⟨x₀, he.mpr ⟨hξ, hx₀, .inl ⟨hξ0, rfl⟩⟩, fun y hy ↦ ?_⟩
-      exact (he.mp hy).2.2.elim (fun h ↦ h.2) (fun h ↦ (h.1 hξ0).elim)
-    obtain ⟨p, hp, hu⟩ := hgf.2 ξ hξ
-    obtain ⟨a, ha, x, hx, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hgf.1 hp)).2
-    refine ⟨x, he.mpr ⟨hξ, hx, .inr ⟨hξ0, a, ha, hp⟩⟩, fun y hy ↦ ?_⟩
-    obtain ⟨-, -, h | ⟨-, b, -, hb⟩⟩ := he.mp hy
-    · exact (hξ0 h.1).elim
-    · exact (ZFSet.pair_inj.mp (hu _ hb)).2
-  · have h01 : (zfNat 1 : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In (zfNat_mem_omega 1)
-    obtain ⟨ξ, hξ, h⟩ := hgs _ (ZFSet.pair_mem_prod.mpr ⟨h0, hx⟩)
-    obtain ⟨η, hη, h'⟩ := hgs _ (ZFSet.pair_mem_prod.mpr ⟨h01, hx⟩)
-    by_cases hξ0 : ξ = ∅
-    · refine ⟨η, hη, he.mpr ⟨hη, hx, .inr ⟨fun hη0 ↦ ?_, _, h01, h'⟩⟩⟩
-      subst hξ0 hη0
-      have := (ZFSet.pair_inj.mp ((isFunction_of_isFunc hgf).2 _ _ _ h h')).1
-      exact zfNat_ne_of_ne Nat.zero_ne_one this
-    · exact ⟨ξ, hξ, he.mpr ⟨hξ, hx, .inr ⟨hξ0, _, h0, h⟩⟩⟩
-
 omit [TransitiveModel N] in
 private theorem Reach.trans (ho : StemOrder S L E r Q K) {s t w A A' : ZFSet.{u}} (hs : s ∈ S)
     (ht : t ∈ S) (hw : w ∈ S) (h : Reach L E s t A) (h' : Reach L E t w A') (hA : A' ⊆ A) :
@@ -163,53 +117,25 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
   have hP := powersetIn_mem hωN
   have hUP : U ⊆ powersetIn N ZFSet.omega := fun A hA ↦
     (mem_powersetIn hωN).mpr ⟨TransitiveModel.trans hUN hA, hU.subset A hA⟩
-  have hSU := prod_mem hS hUN
-  have hinj : HasInjectionIn N (ZFSet.prod S U) (aleph1In N) :=
-    hasInjectionIn_trans hSU (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hS hUN h1 h1
-      (hasInjectionIn_trans hS hωN h1 hst.countable
-        (hasInjectionIn_of_subset hωN omega_subset_aleph1In))
-      (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
-        (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch))))
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, ⟨hef, hes⟩, he0⟩ := exists_pointed_enumeration hSU
-    (ZFSet.pair_mem_prod.mpr ⟨hst.root, hU.omega⟩) hinj
-  let R := ZFSet.sep (fun p ↦ ∃ η ∈ aleph1In N, ∃ ξ ∈ aleph1In N, p = ZFSet.pair η ξ ∧
-    ∃ t ∈ S, ∃ A' ∈ U, ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair η (ZFSet.pair t A') ∈ e ∧
-      ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ Reach L E s t A ∧ A' ⊆ A)
-    (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem h1 h1) ?_
-    unfold Reach
-    zfdef
+  obtain ⟨R, hR, hRs, e, he, ⟨hef, -⟩, hget, hput', he0, hRe⟩ := exists_relation_copy_prod
+    (L := fun t A' s A ↦ Reach L E s t A ∧ A' ⊆ A) h1 hS hUN
+    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
+    (hasInjectionIn_trans hS hωN h1 hst.countable (hasInjectionIn_of_subset hωN
+      omega_subset_aleph1In)) (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
+        (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch)))
+    (omega_subset_aleph1In ZFSet.omega_zero) hst.root hU.omega (by unfold Reach; zfdef)
   have hO {ξ s A} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) : ξ ∈ aleph1In N ∧ s ∈ S ∧ A ∈ U := by
     obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp (hef.1 h)
     exact ⟨h₁, ZFSet.pair_mem_prod.mp h₂⟩
-  have hget (ξ) (hξ : ξ ∈ aleph1In N) : ∃ s ∈ S, ∃ A ∈ U,
-      ZFSet.pair ξ (ZFSet.pair s A) ∈ e := by
-    obtain ⟨p, hp, -⟩ := hef.2 ξ hξ
-    obtain ⟨s, hs, A, hA, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hp)).2
-    exact ⟨s, hs, A, hA, hp⟩
-  have hput {s} (hs : s ∈ S) {A} (hA : A ∈ U) : ∃ ξ ∈ aleph1In N,
-      ZFSet.pair ξ (ZFSet.pair s A) ∈ e := hes _ (ZFSet.pair_mem_prod.mpr ⟨hs, hA⟩)
+  have hput {s} (hs : s ∈ S) {A} (hA : A ∈ U) := hput' s hs A hA
   have huniq {ξ s A t A'} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e)
       (h' : ZFSet.pair ξ (ZFSet.pair t A') ∈ e) : s = t ∧ A = A' :=
     ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h')
   have hRiff {η ξ t A' s A} (hη : ZFSet.pair η (ZFSet.pair t A') ∈ e)
-      (hξ : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) :
-      ZFSet.pair η ξ ∈ R ↔ Reach L E s t A ∧ A' ⊆ A := by
-    constructor
-    · intro h
-      obtain ⟨-, η', _, ξ', _, hp, t', _, B', _, s', _, B, _, h₁, h₂, h⟩ := ZFSet.mem_sep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := huniq hη h₁
-      obtain ⟨rfl, rfl⟩ := huniq hξ h₂
-      exact h
-    · intro h
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(hO hη).1, (hO hξ).1⟩, η, (hO hη).1, ξ,
-        (hO hξ).1, rfl, t, (hO hη).2.1, A', (hO hη).2.2, s, (hO hξ).2.1, A, (hO hξ).2.2, hη, hξ, h⟩
+      (hξ : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) := hRe _ _ _ _ _ _ hη hξ
   have hsubI {A A' : ZFSet.{u}} : A ∩ A' ⊆ A := fun _ h ↦ (ZFSet.mem_inter.mp h).1
   have hsubI' {A A' : ZFSet.{u}} : A ∩ A' ⊆ A' := fun _ h ↦ (ZFSet.mem_inter.mp h).2
-  refine ⟨R, hR, fun _ h ↦ (ZFSet.mem_sep.mp h).1, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨R, hR, hRs, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro ξ hξ
     obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ
     exact (hRiff h h).mpr ⟨Reach.refl ho hs, fun _ h ↦ h⟩

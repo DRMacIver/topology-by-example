@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.LongMixedTower.WidePad
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.HechlerQSet.Preserve
-import TopologyByExample.Forcing.LongMixedTower.WideAvoid
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 
 /-!

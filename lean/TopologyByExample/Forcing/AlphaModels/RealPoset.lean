@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.IndependentSplitting.Centring
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.HechlerIteration.Centring
 
 /-!
 # Posets of sets of natural numbers
@@ -32,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel PartitionTight RandomGuess Hechler CreatureQSet CanjarIteration
+open TransitiveModel PartitionTight RandomGuess CreatureQSet CanjarIteration
 
 /-- A preorder on sets of natural numbers which is given by bounded formulas, with stems. -/
 structure RealPoset where
@@ -198,25 +199,13 @@ theorem exists_isRealCopy (Q : RealPoset.{u}) (hCH : CHIn N) :
   have hz : ∅ ∈ F := natSet_empty.{u} ▸ hF.mpr ⟨empty_mem_reals, Q.empty⟩
   have hFi : HasInjectionIn N F (aleph1In N) := hasInjectionIn_trans hFM (powersetIn_mem hW) h1
     (hasInjectionIn_of_subset hFM ZFSet.sep_subset) hCH
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hFM (omega_subset_aleph1In ZFSet.omega_zero)
-    hz (hasSurjectionIn_of_hasInjectionIn hFM h1 hz hFi)
-  let R := ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ F, ∃ q ∈ F, ZFSet.pair ξ p ∈ e ∧ ZFSet.pair η q ∈ e ∧
-    L (asg ZFSet.omega primSet p q)) (aleph1In N) (aleph1In N)
-  have hR : R ∈ N := pairSep_mem (by zfdef [hL']) h1 h1
-  refine ⟨R, hR, fun z hz ↦ ?_, e, he, fun ξ hξ ↦ ?_, fun G hG hGc ↦ ?_, he0,
-    fun ξ hξ η hη G hG U hU hGc hUc h5 h6 ↦ ?_⟩
-  · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  · obtain ⟨p, hp, -⟩ := hef.2 ξ hξ
-    obtain ⟨G, hG, hGc, rfl⟩ := hF' (ZFSet.pair_mem_prod.mp (hef.1 hp)).2
-    exact ⟨G, hG, hGc, hp⟩
-  · exact hes _ (hF.mpr ⟨hG, hGc⟩)
-  · rw [← hLi, ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨ξ', -, η', -, he, p, -, q, -, h7, h8, h9⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      rwa [(isFunction_of_isFunc hef).2 _ _ _ h5 h7, (isFunction_of_isFunc hef).2 _ _ _ h6 h8]
-    · exact fun h ↦ ⟨ξ, hξ, η, hη, rfl, _, hF.mpr ⟨hG, hGc⟩, _, hF.mpr ⟨hU, hUc⟩, h5, h6, h⟩
+  obtain ⟨R, hR, hRs, e, he, hef, hes, he0, hRe⟩ := exists_relation_copy h1 hFM hFi
+    (omega_subset_aleph1In ZFSet.omega_zero) hz hL'
+  refine ⟨R, hR, hRs, e, he, fun ξ hξ ↦ ?_, fun G hG hGc ↦ hes _ (hF.mpr ⟨hG, hGc⟩), he0,
+    fun ξ _ η _ G _ U _ _ _ h5 h6 ↦ (hRe _ _ _ _ h5 h6).trans (hLi _ _)⟩
+  obtain ⟨p, hp, -⟩ := hef.2 ξ hξ
+  obtain ⟨G, hG, hGc, rfl⟩ := hF' (ZFSet.pair_mem_prod.mp (hef.1 hp)).2
+  exact ⟨G, hG, hGc, hp⟩
 
 end RealPoset
 
@@ -299,7 +288,7 @@ theorem isSigmaCentredIn [TransitiveModel N] {P : ForcingPoset N} (hP : P.P = O)
     exact ⟨G, hp, rfl⟩
   have hreal' {G : Set ℕ} (hG : G ∈ reals N) : natSet.{u} G ∈ powersetIn N ZFSet.omega :=
     (mem_powersetIn hw).mpr ⟨hG, natSet_subset G⟩
-  have hc : IndependentSplitting.IsCentring N O R I W :=
+  have hc : IsCentring N O R I W :=
     { index_mem := hI
       mem := pairSep_mem (by zfdef [hC', hS']) hI hO
       countable := hasInjectionIn_of_subset hI ZFSet.sep_subset

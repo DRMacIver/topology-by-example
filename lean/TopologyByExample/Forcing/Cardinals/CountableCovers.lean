@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -13,7 +14,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 
 A union of countably many countable sets given by a definable relation of a transitive model is
 countable in the model (`isCountableIn_biUnion`), and so is a set which is covered by countably many
-countable sets of this kind (`isCountableIn_of_cover`).
+countable sets of this kind (`isCountableIn_of_cover`). A set is countable if a definable relation
+gives each of its members a member of a countable set, and no two members the same one
+(`isCountableIn_of_injective`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -83,5 +86,20 @@ theorem isCountableIn_of_cover {A E : ZFSet.{u}} (hA : A ∈ M) (hE : E ∈ M)
   have he : ZFSet.sep (fun e ↦ ∃ x ∈ A, R x e) E = E :=
     ZFSet.ext fun e ↦ ⟨fun h ↦ (ZFSet.mem_sep.mp h).1, fun h ↦ ZFSet.mem_sep.mpr ⟨h, hc e h⟩⟩
   exact he ▸ isCountableIn_biUnion hA hE hAc hR h
+
+/-- A set is countable if each of its members is related to a member of a countable set, and no
+two different members are related to the same one. -/
+theorem isCountableIn_of_injective {A B : ZFSet.{u}} (hA : A ∈ M) (hB : B ∈ M)
+    (hBc : IsCountableIn M B) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
+    (h : ∀ a ∈ A, ∃ b ∈ B, R b a) (hi : ∀ b ∈ B, ∀ a ∈ A, ∀ a' ∈ A, R b a → R b a' → a = a') :
+    IsCountableIn M A := by
+  refine isCountableIn_of_cover hB hA hBc hR (fun b hb ↦ ?_) h
+  have hbM := trans hB hb
+  have hX : ZFSet.sep (R b) A ∈ M := sep_mem_of_definable (by zfdef [hR]) hA
+  refine isCountableIn_of_isFiniteIn hX (isFiniteIn_of_finite hX
+    (Set.Subsingleton.finite fun a ha a' ha' ↦ ?_))
+  have h1 := ZFSet.mem_sep.mp ha
+  have h2 := ZFSet.mem_sep.mp ha'
+  exact hi b hb a h1.1 a' h2.1 h1.2 h2.2
 
 end TopologyByExample.Forcing

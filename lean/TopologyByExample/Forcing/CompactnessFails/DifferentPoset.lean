@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.CompactnessFails.DifferentSide
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
@@ -67,19 +69,6 @@ private structure IsCopy (N : Set ZFSet.{u}) (O e R : ZFSet.{u}) : Prop where
     ZFSet.pair η (ZFSet.pair (ZFSet.pair q' (ZFSet.pair s' m')) H') ∈ e →
       (ZFSet.pair ξ η ∈ R ↔ Ext q s H q' s' H')
 
-private theorem order_mem {S : ZFSet.{u}} (hO : O ∈ N) (he : e ∈ N) (hS : S ∈ N) :
-    ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
-      ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
-      ∃ q' ∈ rndBinSeqs.{u}, ∃ s' ∈ FS.{u}, ∃ m' ∈ ZFSet.omega.{u}, ∃ H' ∈ S,
-        ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e ∧
-        ZFSet.pair η (ZFSet.pair (ZFSet.pair q' (ZFSet.pair s' m')) H') ∈ e ∧
-          Ext q s H q' s' H') (ZFSet.prod O O) ∈ N := by
-  have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
-  refine sep_mem' (prod_mem hO hO) ?_
-  unfold Ext Blocked
-  zfdef
-
 /-- The forcing has a copy on every infinite set `O` of size at least the continuum with `O × O` of
 the size of `O`. -/
 private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
@@ -125,41 +114,38 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
       hOO
   have h0 := hCm empty_mem_rndBinSeqs empty_mem_finSeqs_omega ZFSet.omega_zero (empty_mem N)
     (side_empty ∅)
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed hO hC (hωO ZFSet.omega_zero) h0
-    (hasSurjectionIn_of_hasInjectionIn hC hO h0 hCi)
-  have hfn := isFunction_of_isFunc hef
+  obtain ⟨R, hR, hRs, e, he, hef, hes, he0, hRe⟩ := exists_relation_copy
+    (L := fun c d ↦ ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+      ∃ q' ∈ rndBinSeqs.{u}, ∃ s' ∈ FS.{u}, ∃ m' ∈ ZFSet.omega.{u}, ∃ H' ∈ S,
+        c = ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H ∧
+        d = ZFSet.pair (ZFSet.pair q' (ZFSet.pair s' m')) H' ∧ Ext q s H q' s' H')
+    hO hC hCi (hωO ZFSet.omega_zero) h0 (by unfold Ext Blocked; zfdef)
   have hval {ξ c : ZFSet.{u}} (h : ZFSet.pair ξ c ∈ e) : c ∈ C :=
     (ZFSet.pair_mem_prod.mp (hef.1 h)).2
-  refine ⟨e, he, _, order_mem hO he hS, ZFSet.sep_subset, fun ξ hξ ↦ ?_, fun q hq s hs m hm H hH h ↦
-    hes _ (hCm hq hs hm hH h), fun ξ c c' h h' ↦ hfn.2 _ _ _ h h', he0, ?_⟩
+  refine ⟨e, he, R, hR, hRs, fun ξ hξ ↦ ?_, fun q hq s hs m hm H hH h ↦
+    hes _ (hCm hq hs hm hH h), fun ξ c c' h h' ↦ (isFunction_of_isFunc hef).2 _ _ _ h h', he0,
+    fun ξ _ η _ q s m H q' s' m' H' h h' ↦ (hRe _ _ _ _ h h').trans ⟨?_, fun hle ↦ ?_⟩⟩
   · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
     obtain ⟨-, q, hq, s, hs, m, hm, H, hH, rfl, h⟩ := ZFSet.mem_sep.mp (hval hc)
     obtain ⟨hHN, hHs⟩ := (mem_powersetIn hω3).mp hH
     exact ⟨q, hq, s, hs, m, hm, H, hHN, ⟨hHs, h⟩, hc⟩
-  · intro ξ hξ η hη q s m H q' s' m' H' h h'
-    constructor
-    · intro hp
-      obtain ⟨-, ξ₁, -, η₁, -, hp, q₁, -, s₁, -, m₁, -, H₁, -, q₂, -, s₂, -, m₂, -, H₂, -, h1, h2,
-        hle⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨h3, h4⟩ := ZFSet.pair_inj.mp (hfn.2 _ _ _ h h1)
-      obtain ⟨h5, h6⟩ := ZFSet.pair_inj.mp h3
-      obtain ⟨h7, -⟩ := ZFSet.pair_inj.mp h6
-      subst h4 h5 h7
-      obtain ⟨h3, h4⟩ := ZFSet.pair_inj.mp (hfn.2 _ _ _ h' h2)
-      obtain ⟨h5, h6⟩ := ZFSet.pair_inj.mp h3
-      obtain ⟨h7, -⟩ := ZFSet.pair_inj.mp h6
-      subst h4 h5 h7
-      exact hle
-    · intro hle
-      have h1 := ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp (hval h)).1
-      have h2 := ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp (hval h')).1
-      have h3 := ZFSet.pair_mem_prod.mp h1.1
-      have h4 := ZFSet.pair_mem_prod.mp h2.1
-      have h5 := ZFSet.pair_mem_prod.mp h3.2
-      have h6 := ZFSet.pair_mem_prod.mp h4.2
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl, q, h3.1, s,
-        h5.1, m, h5.2, H, h1.2, q', h4.1, s', h6.1, m', h6.2, H', h2.2, h, h', hle⟩
+  · rintro ⟨q₁, -, s₁, -, m₁, -, H₁, -, q₂, -, s₂, -, m₂, -, H₂, -, h1, h2, hle⟩
+    obtain ⟨h5, rfl⟩ := ZFSet.pair_inj.mp h1
+    obtain ⟨rfl, h3⟩ := ZFSet.pair_inj.mp h5
+    obtain ⟨h6, rfl⟩ := ZFSet.pair_inj.mp h2
+    obtain ⟨rfl, h4⟩ := ZFSet.pair_inj.mp h6
+    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h3
+    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h4
+    exact hle
+  · obtain ⟨-, q₁, hq, s₁, hs, m₁, hm, H₁, hH, h1, -⟩ := ZFSet.mem_sep.mp (hval h)
+    obtain ⟨-, q₂, hq', s₂, hs', m₂, hm', H₂, hH', h2, -⟩ := ZFSet.mem_sep.mp (hval h')
+    obtain ⟨h5, rfl⟩ := ZFSet.pair_inj.mp h1
+    obtain ⟨rfl, h3⟩ := ZFSet.pair_inj.mp h5
+    obtain ⟨h6, rfl⟩ := ZFSet.pair_inj.mp h2
+    obtain ⟨rfl, h4⟩ := ZFSet.pair_inj.mp h6
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h3
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h4
+    exact ⟨q, hq, s, hs, m, hm, H, hH, q', hq', s', hs', m', hm', H', hH', rfl, rfl, hle⟩
 
 /-- Two conditions with the same sequences have a common extension with these sequences. -/
 private theorem IsCopy.exists_join (hc : IsCopy N O e R) {ξ η q s m H m' H' : ZFSet.{u}}

@@ -1187,6 +1187,7 @@ public import TopologyByExample.Forcing.Combinatorics.IncreasingFamilies
 public import TopologyByExample.Forcing.Combinatorics.ListThinning
 public import TopologyByExample.Forcing.Combinatorics.Often
 public import TopologyByExample.Forcing.Combinatorics.PressingDown
+public import TopologyByExample.Forcing.Combinatorics.RelationCopies
 public import TopologyByExample.Forcing.Combinatorics.Scales
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Branches
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond
@@ -1770,6 +1771,7 @@ public import TopologyByExample.Forcing.GradedFull.Wide
 public import TopologyByExample.Forcing.GradedFull.WideCopy
 public import TopologyByExample.Forcing.GradedFull.WideRow
 public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.HechlerIteration.Centring
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerIteration.Model
@@ -2117,7 +2119,6 @@ public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
 public import TopologyByExample.Forcing.LongMixedTower.MixedRows
-public import TopologyByExample.Forcing.LongMixedTower.WideAvoid
 public import TopologyByExample.Forcing.LongMixedTower.WideMartin
 public import TopologyByExample.Forcing.LongMixedTower.WideMixed
 public import TopologyByExample.Forcing.LongMixedTower.WideNames

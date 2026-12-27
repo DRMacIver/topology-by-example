@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.OpenColouring.Statement
 
@@ -188,35 +189,23 @@ theorem exists_isTreeCopy (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In
     hasInjectionIn_trans hD (prod_mem hΦN hC) hW (hasInjectionIn_of_subset hD ZFSet.sep_subset)
       (hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In omega_subset_aleph1In hΦN hC hΦc
         (oca_ch_cntSubsets_aleph1_inj hCH))
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed hW hD (omega_subset_aleph1In ZFSet.omega_zero)
-    h0 (hasSurjectionIn_of_hasInjectionIn hD hW h0 hDi)
-  have hei := isFunction_of_isFunc hef
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ η ∈ aleph1In N, p = ZFSet.pair ξ η ∧
-    ∃ a ∈ Φ, ∃ b ∈ Φ, ∃ U ∈ cntSubsetsIn N (aleph1In N), ∃ V ∈ cntSubsetsIn N (aleph1In N),
-      ZFSet.pair ξ (ZFSet.pair a U) ∈ e ∧ ZFSet.pair η (ZFSet.pair b V) ∈ e ∧ b ⊆ a ∧ V ⊆ U)
-        (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem hW hW) ?_
-    zfdef
-  refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun a ha U hU h ↦ ?_, ?_, ?_⟩⟩
+  obtain ⟨R, hR, hRs, e, he, hef, hes, he0, hRe⟩ := exists_relation_copy
+    (L := fun c d ↦ ∃ a ∈ Φ, ∃ b ∈ Φ, ∃ U ∈ cntSubsetsIn N (aleph1In N),
+      ∃ V ∈ cntSubsetsIn N (aleph1In N), c = ZFSet.pair a U ∧ d = ZFSet.pair b V ∧ b ⊆ a ∧ V ⊆ U)
+    hW hD hDi (omega_subset_aleph1In ZFSet.omega_zero) h0 (by zfdef)
+  refine ⟨R, hR, hRs, e, he, ⟨fun ξ hξ ↦ ?_, fun a ha U hU h ↦ hes _ (hDm.mpr ⟨ha, hU, h⟩), ?_,
+    fun ξ hξ η hη a ha b hb U hU V hV hU' hV' h h' ↦ (hRe _ _ _ _ h h').trans ⟨?_, fun hle ↦
+      ⟨a, ha, b, hb, U, hUC hU hU', V, hUC hV hV', rfl, rfl, hle⟩⟩⟩⟩
   · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
     have hcD := (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
     obtain ⟨-, a, ha, U, hU, rfl, h⟩ := ZFSet.mem_sep.mp hcD
     exact ⟨a, ha, U, trans hC hU, h, hc⟩
-  · obtain ⟨ξ, hξ, h⟩ := hes _ (hDm.mpr ⟨ha, hU, h⟩)
-    exact ⟨ξ, hξ, h⟩
   · rintro _ - rfl
     exact he0
-  · intro ξ hξ η hη a ha b hb U hU V hV hU' hV' h h'
-    constructor
-    · intro hp
-      obtain ⟨-, ξ', -, η', -, hp, a', -, b', -, U', -, V', -, h1, h2, hle⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hei.2 _ _ _ h h1)
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hei.2 _ _ _ h' h2)
-      exact hle
-    · exact fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl,
-        a, ha, b, hb, U, hUC hU hU', V, hUC hV hV', h, h', hle⟩
+  · rintro ⟨a', -, b', -, U', -, V', -, h1, h2, hle⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
+    exact hle
 
 namespace IsTreeCopy
 

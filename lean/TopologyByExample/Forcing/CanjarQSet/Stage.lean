@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
@@ -73,40 +74,14 @@ theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : CHIn N)
   have hP := powersetIn_mem hωN
   have hUP : U ⊆ powersetIn N ZFSet.omega := fun A hA ↦
     (mem_powersetIn hωN).mpr ⟨TransitiveModel.trans hUN hA, hU.subset A hA⟩
-  have hSU := prod_mem hS hUN
-  have hinj : HasInjectionIn N (ZFSet.prod S U) (aleph1In N) :=
-    hasInjectionIn_trans hSU (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hS hUN h1 h1
-      (hasInjectionIn_trans hS hωN h1 hSc (hasInjectionIn_of_subset hωN omega_subset_aleph1In))
-      (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
-        (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch))))
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, ⟨hef, hes⟩, he0⟩ := exists_pointed_enumeration hSU
-    (ZFSet.pair_mem_prod.mpr ⟨hS0, hU.omega⟩) hinj
-  let R := ZFSet.sep (fun p ↦ ∃ η ∈ aleph1In N, ∃ ξ ∈ aleph1In N, p = ZFSet.pair η ξ ∧
-    ∃ t ∈ S, ∃ A' ∈ U, ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair η (ZFSet.pair t A') ∈ e ∧
-      ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A)
-    (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem h1 h1) ?_
-    zfdef
-  have hO {ξ s A} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) : ξ ∈ aleph1In N ∧ s ∈ S ∧ A ∈ U := by
-    obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp (hef.1 h)
-    exact ⟨h₁, ZFSet.pair_mem_prod.mp h₂⟩
-  have huniq {ξ s A t A'} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e)
-      (h' : ZFSet.pair ξ (ZFSet.pair t A') ∈ e) : s = t ∧ A = A' :=
-    ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h')
-  refine ⟨e, R, he, hR, fun _ h ↦ (ZFSet.mem_sep.mp h).1, ⟨hef, hes⟩, he0,
-    fun η ξ t A' s A hη hξ ↦ ?_⟩
-  constructor
-  · intro h
-    obtain ⟨-, η', _, ξ', _, hp, t', _, B', _, s', _, B, _, h₁, h₂, h⟩ := ZFSet.mem_sep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    obtain ⟨rfl, rfl⟩ := huniq hη h₁
-    obtain ⟨rfl, rfl⟩ := huniq hξ h₂
-    exact h
-  · intro h
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(hO hη).1, (hO hξ).1⟩, η, (hO hη).1, ξ,
-      (hO hξ).1, rfl, t, (hO hη).2.1, A', (hO hη).2.2, s, (hO hξ).2.1, A, (hO hξ).2.2, hη, hξ, h⟩
+  obtain ⟨R, hR, hRs, e, he, hes, -, -, he0, hRe⟩ := exists_relation_copy_prod
+    (L := fun t A' s A ↦ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A) h1 hS hUN
+    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
+    (hasInjectionIn_trans hS hωN h1 hSc (hasInjectionIn_of_subset hωN omega_subset_aleph1In))
+    (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
+      (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch)))
+    (omega_subset_aleph1In ZFSet.omega_zero) hS0 hU.omega (by zfdef)
+  exact ⟨e, R, he, hR, hRs, hes, he0, fun _ _ _ _ _ _ ↦ hRe _ _ _ _ _ _⟩
 
 section Order
 

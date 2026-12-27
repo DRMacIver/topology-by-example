@@ -187,19 +187,6 @@ theorem exists_ne_of_uncountable {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCounta
   obtain ⟨x, hx, y, hy, hne⟩ := (infinite_of_uncountable hA h).nontrivial
   exact ⟨x, hx, y, hy, hne⟩
 
-/-- A set is countable if each of its members is related to a member of a countable set, and no
-two different members are related to the same one. -/
-theorem isCountableIn_of_injective {A B : ZFSet.{u}} (hA : A ∈ M) (hB : B ∈ M)
-    (hBc : IsCountableIn M B) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
-    (h : ∀ a ∈ A, ∃ b ∈ B, R b a) (hi : ∀ b ∈ B, ∀ a ∈ A, ∀ a' ∈ A, R b a → R b a' → a = a') :
-    IsCountableIn M A := by
-  refine isCountableIn_of_cover hB hA hBc hR (fun b hb ↦ ?_) h
-  refine isCountableIn_of_finite (sep_mem₂ hR hA (trans hB hb))
-    (Set.Subsingleton.finite fun a ha a' ha' ↦ ?_)
-  have h1 := ZFSet.mem_sep.mp ha
-  have h2 := ZFSet.mem_sep.mp ha'
-  exact hi b hb a h1.1 a' h2.1 h1.2 h2.2
-
 /-- An uncountable set of the model has a countable infinite subset in the model. -/
 theorem exists_countable_infinite {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCountableIn M A) :
     ∃ A₀ ∈ M, A₀ ⊆ A ∧ IsCountableIn M A₀ ∧ {x | x ∈ A₀}.Infinite := by

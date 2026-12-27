@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Step
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Forcing a sequence which avoids the members of an ideal
@@ -296,70 +298,40 @@ theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Pro
       (Φ N (env R S O (ZFSet.pair FS B)) ↔ ∃ e ∈ N, IsCopy (small N B S) R O e) :=
   ⟨Raw, pureFormula_raw, fun _ _ _ _ _ _ hB hS ↦ raw_iff hB hS⟩
 
+/-- **Copies for a set of assignments.** Let `F` be a set of assignments which contains the empty
+assignment. The poset whose conditions have second coordinate in `F` has a copy on every infinite
+set `O` of size at least the continuum with `O × O` of the size of `O`. -/
+theorem exists_isCopy_of_subset (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
+    (hOO : HasInjectionIn N (ZFSet.prod O O) O)
+    (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) (hF : F ∈ N)
+    (hFs : F ⊆ powersetIn N (ZFSet.prod FS ZFSet.omega)) (hz : ∅ ∈ F) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy F R O e := by
+  have hW : ZFSet.omega.{u} ∈ N := omega_mem
+  have hFS : FS.{u} ∈ N := FS_mem
+  have h0 := hωO ZFSet.omega_zero
+  obtain ⟨hFi, hPi⟩ := hasInjectionIn_finSeqs_and_powersetIn hO hωO hp
+  obtain ⟨R, hR, hRO, e, he, -, h1, h2, h3, h4⟩ := exists_relation_copy_prod hO hFS hF hOO hFi
+    (hasInjectionIn_trans hF (powersetIn_mem (prod_mem hFS hW)) hO
+      (hasInjectionIn_of_subset hF hFs) hPi) h0 empty_mem_finSeqs_omega hz
+    (L := ALe) (by unfold ALe snoc; zfdef)
+  exact ⟨R, hR, hRO, e, he, h1, h2, ⟨∅, h0, rfl, h3⟩, ⟨∅, hz, rfl⟩,
+    fun _ _ _ _ _ _ _ _ _ _ _ _ h h' ↦ h4 _ _ _ _ _ _ h h'⟩
+
+/-- The forcing has a copy on every infinite set `O` of size at least the continuum with `O × O` of
+the size of `O`. -/
+theorem exists_isCopy_of_power (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
+    (hOO : HasInjectionIn N (ZFSet.prod O O) O)
+    (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) (hB : B ∈ N) (hS : S ∈ N) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy (small N B S) R O e :=
+  exists_isCopy_of_subset hO hωO hOO hp (small_mem hB hS) ZFSet.sep_subset empty_small
+
 /-- Under the continuum hypothesis the forcing has a copy on `ω₁`. -/
 theorem exists_isCopy (hCH : CHIn N) (hB : B ∈ N) (hS : S ∈ N) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
-    ∃ e ∈ N, IsCopy (small N B S) R (aleph1In N) e := by
-  have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  let F := small N B S
-  have hFM : F ∈ N := small_mem hB hS
-  have hFi : HasInjectionIn N F (aleph1In N) := by
-    have hp := prod_mem hFS hW
-    refine hasInjectionIn_trans hFM (powersetIn_mem hp) h1 (hasInjectionIn_of_subset hFM
-      fun f hf ↦ (ZFSet.mem_sep.mp hf).1)
-      (hasInjectionIn_trans (powersetIn_mem hp) (powersetIn_mem hW) h1
-        (hasInjectionIn_powersetIn_of_hasInjectionIn hp hW ?_) hCH)
-    exact hasInjectionIn_trans hp (prod_mem hW hW) hW
-      (hasInjectionIn_prod_map hFS hW hW hW isCountableIn_finSeqs_omega (hasInjectionIn_refl hW))
-      (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-  have hz : ∅ ∈ F := empty_small
-  let C := ZFSet.prod FS.{u} F
-  have hC : C ∈ N := prod_mem hFS hFM
-  have hz0 : ZFSet.pair ∅ ∅ ∈ C := ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, hz⟩
-  have hCi : HasInjectionIn N C (aleph1In N) :=
-    hasInjectionIn_trans hC (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hFS hFM h1 h1
-      (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
-        (hasInjectionIn_of_subset hW omega_subset_aleph1In)) hFi)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hC (omega_subset_aleph1In ZFSet.omega_zero)
-    hz0 (hasSurjectionIn_of_hasInjectionIn hC h1 hz0 hCi)
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ η ∈ aleph1In N, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
-      ZFSet.pair η (ZFSet.pair t ψ) ∈ e ∧ ALe s φ t ψ) (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_ale 11 8 2 3 1
-          0)))))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph1In N, FS, F, e, ZFSet.omega]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption
-    · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun ξ ↦ and_congr_right fun _ ↦ exists_congr fun η ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦ exists_congr fun s ↦
-        and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun _ ↦
-        exists_congr fun φ ↦ and_congr_right fun _ ↦ exists_congr fun ψ ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ale_iff
-  refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs φ hφ ↦ ?_, ⟨∅,
-    omega_subset_aleph1In ZFSet.omega_zero, rfl, he0⟩, ⟨∅, hz, rfl⟩, ?_⟩⟩
-  · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
-    obtain ⟨s, hs, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
-    exact ⟨s, hs, φ, hφ, hc⟩
-  · obtain ⟨ξ, hξ, h⟩ := hes _ (ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩)
-    exact ⟨ξ, hξ, h⟩
-  · intro ξ hξ η hη s hs t ht φ hφ ψ hψ h h'
-    constructor
-    · intro hp
-      obtain ⟨-, ξ', -, η', -, hp, s', -, t', -, φ', -, ψ', -, h1, h2, hle⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h1)
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h' h2)
-      exact hle
-    · exact fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl,
-        s, hs, t, ht, φ, hφ, ψ, hψ, h, h', hle⟩
+    ∃ e ∈ N, IsCopy (small N B S) R (aleph1In N) e :=
+  exists_isCopy_of_power aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_card_prod_self aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hCH hB
+    hS
 
 namespace IsCopy
 
@@ -389,94 +361,44 @@ theorem trans {ξ η ζ : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hζ : ζ
     (((h.le_iff ξ hξ η hη s hs t ht φ hφ ψ hψ hc hc').mp h1).trans
       ((h.le_iff η hη ζ hζ t ht r hr ψ hψ χ hχ hc' hc'').mp h2) hs ht)
 
+/-- If the union of two assignments of `F` belongs to `F`, then the conditions with the same finite
+sequence form a directed set. -/
+theorem isCentring (hF : F ∈ N) (h0 : ∅ ∈ F)
+    (hu : ∀ φ ∈ F, ∀ ψ ∈ F, φ ∪ ψ ∈ F) (hO : O ∈ N) (he : e ∈ N) :
+    IsCentring N O R FS (ZFSet.pairSep (fun s ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) FS
+      O) where
+  index_mem := FS_mem
+  mem := pairSep_mem (by have hFS := FS_mem (N := N); zfdef) FS_mem hO
+  countable := isCountableIn_finSeqs_omega
+  total ξ hξ := by
+    obtain ⟨s, hs, φ, hφ, h1⟩ := h.total ξ hξ
+    exact ⟨s, hs, pair_mem_pairSep.mpr ⟨hs, hξ, φ, hφ, h1⟩⟩
+  nonempty s hs := by
+    obtain ⟨ξ, hξ, h1⟩ := h.surj s hs ∅ h0
+    exact ⟨ξ, hξ, pair_mem_pairSep.mpr ⟨hs, hξ, _, h0, h1⟩⟩
+  directed s hs ξ hξ η hη h1 h2 := by
+    obtain ⟨-, -, φ, hφ, h1⟩ := pair_mem_pairSep.mp h1
+    obtain ⟨-, -, ψ, hψ, h2⟩ := pair_mem_pairSep.mp h2
+    have hχ := hu φ hφ ψ hψ
+    obtain ⟨ζ, hζ, h3⟩ := h.surj s hs _ hχ
+    exact ⟨ζ, hζ, pair_mem_pairSep.mpr ⟨hs, hζ, _, hχ, h3⟩,
+      (h.le_iff ζ hζ ξ hξ s hs s hs _ hχ φ hφ h3 h1).mpr
+        (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inl h)),
+      (h.le_iff ζ hζ η hη s hs s hs _ hχ ψ hψ h3 h2).mpr
+        (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inr h))⟩
+
+/-- If the union of two assignments of `F` belongs to `F`, then the poset is `σ`-centred. -/
+theorem isSigmaCentredIn_of_union (hF : F ∈ N) (hz : ∅ ∈ F)
+    (hu : ∀ φ ∈ F, ∀ ψ ∈ F, φ ∪ ψ ∈ F) {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R)
+    (he : e ∈ N) : IsSigmaCentredIn N P :=
+  (h.isCentring hF hz hu (hP ▸ P.P_mem) he).isSigmaCentredIn hP hR
+
 omit h in
-/-- Conditions with the same finite sequence form centred sets, and there are countably many
-finite sequences. -/
+/-- The poset of assignments of small sets is `σ`-centred. -/
 theorem isSigmaCentredIn (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S ∈ N)
-    {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he : e ∈ N) : IsSigmaCentredIn N P := by
-  subst hP hR
-  have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  let F := small N B S
-  have hFM : F ∈ N := small_mem hB hS
-  have hz : ∅ ∈ F := empty_small
-  have hQ : powersetIn N P.P ∈ N := powersetIn_mem P.P_mem
-  let C (s : ZFSet.{u}) := ZFSet.sep (fun ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) P.P
-  have hC {s : ZFSet.{u}} (hs : s ∈ FS.{u}) : C s ∈ powersetIn N P.P := by
-    refine (mem_powersetIn P.P_mem).mpr ⟨?_, ZFSet.sep_subset⟩
-    have hraw := PureDelta0.bex.{u} 1 (pair_pair_mem 1 3 0 4)
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [F, s, e]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) P.P_mem
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl
-      exacts [hFM, TransitiveModel.trans hFS hs, he]
-    · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-  let g := ZFSet.sep (fun p ↦ ∃ s ∈ FS.{u}, ∃ X ∈ powersetIn N P.P, p = ZFSet.pair s X ∧
-    ∀ ξ ∈ P.P, ξ ∈ X ↔ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
-      (ZFSet.prod FS (powersetIn N P.P))
-  have hg : g ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.bex 7 (pair_pair_mem 1 3 0 9))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [FS, powersetIn N P.P, P.P, F, e]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem hFS hQ)
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl
-      exacts [hFS, hQ, P.P_mem, hFM, he]
-    · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-  have hgm {s X : ZFSet.{u}} : ZFSet.pair s X ∈ g ↔ s ∈ FS.{u} ∧ X = C s := by
-    constructor
-    · intro hp
-      obtain ⟨hp, s', hs, X', hX, he, hi⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      refine ⟨hs, ZFSet.ext fun ξ ↦ ⟨fun hξ ↦ ?_, fun hξ ↦ ?_⟩⟩
-      · have := ((mem_powersetIn P.P_mem).mp hX).2 hξ
-        exact ZFSet.mem_sep.mpr ⟨this, (hi ξ this).mp hξ⟩
-      · exact (hi ξ (ZFSet.mem_sep.mp hξ).1).mpr (ZFSet.mem_sep.mp hξ).2
-    · rintro ⟨hs, rfl⟩
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hC hs⟩, s, hs, _, hC hs, rfl,
-        fun ξ hξ ↦ ZFSet.mem_sep.trans (and_iff_right hξ)⟩
-  have hr : ran g ∈ N := ran_mem hg
-  refine ⟨ran g, hr, ?_, fun X hX ↦ ?_, fun ξ hξ ↦ ?_⟩
-  · refine hasInjectionIn_trans hr hFS hW (hasInjectionIn_of_hasSurjectionIn hr hFS
-      ⟨g, hg, ⟨fun p hp ↦ ?_, fun s hs ↦ ⟨C s, hgm.mpr ⟨hs, rfl⟩, fun X hX ↦ (hgm.mp hX).2⟩⟩,
-        fun X hX ↦ ?_⟩) isCountableIn_finSeqs_omega
-    · obtain ⟨s, hs, X, hX, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hp)
-      exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hp⟩⟩
-    · obtain ⟨s, hs⟩ := mem_ran.mp hX
-      exact ⟨s, (hgm.mp hs).1, hs⟩
-  · obtain ⟨s, hsX⟩ := mem_ran.mp hX
-    obtain ⟨hs, rfl⟩ := hgm.mp hsX
-    refine ⟨ZFSet.sep_subset, fun A hA hAC ⟨n, f, hf, hfb⟩ ↦ ?_⟩
-    have aux (k : ℕ) : ∀ B ∈ N, B ⊆ C s → ∀ g ∈ N, IsBijection (zfNat k) B g →
-        ∃ ξ ∈ C s, ∀ η ∈ B, ZFSet.pair ξ η ∈ P.le := by
-      induction k with
-      | zero =>
-        intro B _ _ g _ hgB
-        obtain ⟨ξ, hξ, hc⟩ := h.surj s hs ∅ hz
-        refine ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, ∅, hz, hc⟩, fun η hη ↦ ?_⟩
-        obtain ⟨i, hi, _⟩ := hgB.2.2 η hη
-        exact (ZFSet.notMem_empty _ hi).elim
-      | succ k ih =>
-        intro B hB hBC g hg hgB
-        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hB hg hgB
-        obtain ⟨ξ, hξ, hle⟩ := ih _ h1 (fun x hx ↦ hBC (ZFSet.mem_sdiff.mp hx).1) _ h2 h3
-        obtain ⟨hξP, φ, hφ, hcξ⟩ := ZFSet.mem_sep.mp hξ
-        obtain ⟨hηP, ψ, hψ, hcη⟩ := ZFSet.mem_sep.mp (hBC hη)
-        have hχ := union_small hφ hψ
-        obtain ⟨ζ, hζ, hcζ⟩ := h.surj s hs _ hχ
-        refine ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, _, hχ, hcζ⟩, fun x hx ↦ ?_⟩
-        by_cases hxη : x = η
-        · subst hxη
-          exact (h.le_iff ζ hζ x hηP s hs s hs _ hχ ψ hψ hcζ hcη).mpr
-            (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inr h))
-        · exact h.trans hζ hξP (ZFSet.mem_sep.mp (hBC hx)).1
-            ((h.le_iff ζ hζ ξ hξP s hs s hs _ hχ φ hφ hcζ hcξ).mpr
-              (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inl h)))
-            (hle x (ZFSet.mem_sdiff.mpr ⟨hx, fun h ↦ hxη (ZFSet.mem_singleton.mp h)⟩))
-    obtain ⟨ξ, hξ, hle⟩ := aux n A hA hAC f hf hfb
-    exact ⟨ξ, (ZFSet.mem_sep.mp hξ).1, hle⟩
-  · obtain ⟨s, hs, φ, hφ, hc⟩ := h.total ξ hξ
-    exact ⟨C s, mem_ran.mpr ⟨s, hgm.mpr ⟨hs, rfl⟩⟩, ZFSet.mem_sep.mpr ⟨hξ, φ, hφ, hc⟩⟩
+    {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he : e ∈ N) : IsSigmaCentredIn N P :=
+  h.isSigmaCentredIn_of_union (small_mem hB hS) empty_small
+    (fun _ hφ _ hψ ↦ union_small hφ hψ) hP hR he
 
 end IsCopy
 
