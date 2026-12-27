@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2574
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op2574
+notes: >-
+  The perfectly normal example for Burke’s question is collectionwise normal and
+  meta-Lindelöf but fails paracompactness. Balogh’s Dowker space in Dowker spaces and
+  paracompactness questions (2001) gives another refutation. The construction here also
+  gives countable paracompactness.
+points: 60

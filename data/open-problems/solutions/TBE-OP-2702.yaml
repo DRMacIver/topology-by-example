@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2702
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VietorisBaire.op2702
+notes: >-
+  If the Vietoris hyperspace of a metrizable space is not a Baire space, a compatible metric
+  is constructed for which the Wijsman hyperspace is not a Baire space. In a small open set
+  of the first category there is a π-base indexed by the finite subsets of a set J, and a
+  locally finite family of disjoint nonempty open sets with the same index set outside it.
+  This uses that the space is not compact and that every open set contains one all of whose
+  open subsets have equally large separated subsets. The metric is induced by a family of
+  functions with values in [-1,2], so that for a point chosen in each member of the locally
+  finite family the points at distance greater than 2 are those of the corresponding open
+  set. TBE-OP-3386 states the same question for another presentation of the hyperspace and
+  is known to be equivalent.
+points: 60

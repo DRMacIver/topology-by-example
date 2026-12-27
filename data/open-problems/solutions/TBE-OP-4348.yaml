@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4348
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RimCompact.op4348
+notes: >-
+  A compact Hausdorff space L is constructed from two copies of ω₁+1 and the pairs of points
+  of the Cantor set with the same image in the unit interval; the unit interval is the
+  remainder of a dense, zero-dimensional, countably compact subspace R of L, and no open set
+  of L whose boundary lies in the interval separates two of its points. The space is the set
+  of the points of the countable power of L with some coordinate in the interval. Its
+  remainder in the power is the countable power of R. The boundary of a small neighbourhood
+  of a point contains a sequence with a cluster point in the remainder, so it is not
+  compact.
+points: 60
