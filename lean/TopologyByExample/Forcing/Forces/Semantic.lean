@@ -88,9 +88,7 @@ theorem definable3_forcesPairMem {M : Set ZFSet.{u}} [TransitiveModel M]
   have hCk := definable2_check (M := M) poset.one_mem
   have hOp := definable3_opairName (M := M) poset.one_mem
   have hFM := definable3_forcesMem poset
-  -- `∃ cx ∈ M, cx = check one x ∧ ∃ cy ∈ M, cy = check one y ∧ ∃ op ∈ M, op = opairName one cx cy ∧
-  --   ForcesMem poset q op τ`
-  -- Wait: use `hFM.spec` for `τ` by reindexing first!
+  -- Quantify over the two check names and the name of their pair.
   have hFMτ : Definable2 M (fun q op => ForcesMem poset q op τ) := by
     have h := (hFM.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτM
     exact h.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]

@@ -550,8 +550,7 @@ theorem addOmega1_diamond_dom_bound {M : Set ZFSet.{u}} [TransitiveModel M]
       have hab := (ZFSet.pair_mem_prod.mp (hψInj.1.1 h1)).1
       exact ⟨ZFSet.pair (ρ 0) β'', hab, rfl, h1, ZFSet.pair ∅ ξ,
         ZFSet.pair_mem_prod.mpr ⟨h0κ, hξ⟩, rfl, h2⟩) h1M
-  -- `U` injects into `dom q`? Wait: `dom q` surjects onto `U` (each `(0, ξ) ∈ dom q` has at most
-  -- one `(α'', β'')` by injectivity of `ψ`!)!
+  -- `dom q` maps onto `U`, since `ψ` is injective and each `(0, ξ) ∈ dom q` has at most one `(α'', β'')`.
   have hUCnt : IsCountableIn M U := by
     let g := ZFSet.sep (fun z => ∃ α'' ∈ U, ∃ x ∈ dom q, z = ZFSet.pair α'' x ∧
         ∃ β'' ∈ aleph1In M, ∃ ξ ∈ aleph1In M,

@@ -238,3 +238,4 @@ has the posets for an iteration which would give `HasJointIterands`, the hypothe
   [their combinations](../../../notes/forcing/universe-combinations.md) and
   [the implications between them](../../../notes/forcing/universe-implications.md).
 - [discovery-engine.md](../../../notes/forcing/discovery-engine.md): how further combinations are searched for.
+- [library-follow-ups.md](../../../notes/forcing/library-follow-ups.md): what is left to clean up in this directory.
