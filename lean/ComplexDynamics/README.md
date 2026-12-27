@@ -106,6 +106,12 @@ other conclusions of the papers are outside the scope of this verification.
   facts produced in the proof of the estimates. These support the real
   tuning and Cantor set applications. The extraction of the estimates
   also draws on [LyTop2](MLC/LyTop2.lean) and [BdE](MLC/BdE.lean).
+  In [QSmallA](MLC/QSmallA.lean) we generalised the relative distance
+  estimate from dilatation three to an arbitrary bound, retaining
+  the original result as a special case. Our applications to Julia
+  sets also use the motion extension [Slod.ext](MLC/SlodE.lean), the
+  distortion estimate [BersR.motion_qc](MLC/BersRE.lean), and the
+  composition rule [QcCompo.qcComp](MLC/QcCompB.lean).
 * [TauCetiPlane](TauCetiPlane/) comes from
   [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c),
   commit `e0e414ce57522ba17560057ad0d7f2edab91bf0c`, [licence](LICENSE-TauCeti).

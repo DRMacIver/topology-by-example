@@ -189,10 +189,14 @@ lemma shell_conn (a : ℂ) {T : Set ℝ} (hT : IsPreconnected T) (h0 : ∀ r ∈
   rw [this]
   exact (hT.prod isPreconnected_univ).image _ (by fun_prop)
 
-/-- **Weak quasisymmetry** -/
-theorem qSmall (hRQ : RingQc) (hU : PlaneUnif) (hR : ExtRiemann) : Centers.QSmall := by
+/-- Weak quasisymmetry, uniformly for maps of any given bounded dilatation. -/
+theorem qSmall_of_bound (hRQ : RingQc) (hU : PlaneUnif) (hR : ExtRiemann) {κ : ℝ}
+    (hκ : 1 ≤ κ) :
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ h : ℂ ≃ₜ ℂ, Centers.Qc κ h → ∀ a b z : ℂ,
+      ‖z - a‖ ≤ δ * ‖b - a‖ → ‖h z - h a‖ ≤ ‖h b - h a‖ / 2 := by
+  have hκ₀ : 0 < κ := zero_lt_one.trans_le hκ
   obtain ⟨H₀, hH₀, hT⟩ := thick (Near.schottky hU)
-  set m := 3 * H₀ with hm
+  set m := κ * H₀ with hm
   have hm0 : 0 < m := by positivity
   set δ := Real.exp (-(2 * π * m)) with hδ
   have hδ0 : 0 < δ := Real.exp_pos _
@@ -259,8 +263,8 @@ theorem qSmall (hRQ : RingQc) (hU : PlaneUnif) (hR : ExtRiemann) : Centers.QSmal
   obtain ⟨φ, Θ, X⟩ := hR (h '' K) k1 (hKi.image _ h.continuous.continuousOn) (by rw [← image_compl_eq h.bijective]; exact hKc.image _ h.continuous.continuousOn) (hKn.image h.injective)
   obtain ⟨P, H, A⟩ := exists_AC hU X k1 (hKn.image h.injective) hE' hd' (by rw [hY]; exact hc) (by rw [hY]; exact hb')
   obtain ⟨G, L, n, hn, g1, g2, g3, g4, g5, -⟩ := lift_ring c (hKi.nonempty.image h) hE' hd' hY X A
-  have h1 : m ≤ 3 * H := ringS hRQ (by norm_num) hh hm0 A.h_pos c.q_diff c.q_ne (fun z _ => Chart.q_per e z) A.diff A.deriv_ne A.period g1 g2 g3 g4 hn g5
-  refine hT (h '' K) (h '' E) φ Θ P H X hE' (hEc.image _ h.continuous.continuousOn) (fun hbb => ?_) hd' A (by linarith) _ (mem_image_of_mem h (mem_closedBall_self hδr0.le))
+  have h1 : m ≤ κ * H := ringS hRQ hκ hh hm0 A.h_pos c.q_diff c.q_ne (fun z _ => Chart.q_per e z) A.diff A.deriv_ne A.period g1 g2 g3 g4 hn g5
+  refine hT (h '' K) (h '' E) φ Θ P H X hE' (hEc.image _ h.continuous.continuousOn) (fun hbb => ?_) hd' A (le_of_mul_le_mul_left (hm.symm.trans_le h1) hκ₀) _ (mem_image_of_mem h (mem_closedBall_self hδr0.le))
     _ (mem_image_of_mem h (mem_closedBall_iff_norm.2 hz)) _ (mem_image_of_mem h (le_refl r))
   -- the outer set is unbounded
   have h2 : Bornology.IsBounded E := ((hbb.isCompact_closure.image h.symm.continuous).isBounded).subset fun w hw => ⟨h w, subset_closure (mem_image_of_mem h hw), h.symm_apply_apply w⟩
@@ -272,5 +276,9 @@ theorem qSmall (hRQ : RingQc) (hU : PlaneUnif) (hR : ExtRiemann) : Centers.QSmal
   have h5 := le_abs_self (r + |C| + ‖a‖ + 1)
   rw [Real.norm_eq_abs] at h4
   linarith [le_abs_self C]
+
+/-- **Weak quasisymmetry** -/
+theorem qSmall (hRQ : RingQc) (hU : PlaneUnif) (hR : ExtRiemann) : Centers.QSmall := by
+  exact qSmall_of_bound hRQ hU hR (κ := 3) (by norm_num)
 
 end MLC.QcCompo
