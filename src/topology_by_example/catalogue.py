@@ -524,12 +524,16 @@ def crosswalk(cw):
 
 EXPRESSIONS = {
     "aleph2": "Cardinal.aleph 2",
+    "alephOmega": "Cardinal.aleph Ordinal.omega0",
+    "alephOmegaSucc": "Order.succ (Cardinal.aleph Ordinal.omega0)",
     "doublePower": "2 ^ ((2 : Cardinal) ^ 𝔠)",
     "doublePowerOne": "2 ^ ((2 : Cardinal) ^ ℵ₁)",
     "succC": "Order.succ 𝔠",
     "cofContinuum": "(𝔠 : Cardinal.{0}).ord.cof",
     "logPower": cf.STANDARD + "logPower",
     "sepCountable": cf.STANDARD + "countableSeparation ℝ",
+    "tower": "TopologyByExample.towerNumber",
+    "bounding": cf.CHARACTERISTICS + "boundingNumber",
     "boundingStar": cf.STANDARD + "boundingStar",
     "densityZeroCof": cf.STANDARD + "densityZeroCof",
     "ordinalFanCof": cf.STANDARD + "ordinalFanCof",
@@ -577,6 +581,8 @@ def order(c):
             cf.NS + r.theorem,
             args or ["X"],
         )
+    for lo, hi, theorem in cf.ALEPH_BOUNDS:
+        yield claim(f"{lo}/{hi}", [], ["<", endpoint(lo), endpoint(hi)], theorem)
     for k, (lo, hi, lower, upper) in cf.INTERVALS.items():
         yield claim(k, [], ["≤", endpoint(lo), endpoint(k)], lower)
         yield claim(
@@ -586,14 +592,21 @@ def order(c):
             upper,
             ["_"] if k == "cofContinuum" else [],
         )
+    yield from computation_claims(c)
+
+
+def computation_claims(c):
+    """Check the direct cardinal computations in each space's hypothesis context."""
     for sid, items in cf.read_computations(c).items():
         ty = c.spaces[sid].lean["type"]
+        assumptions = required(c, sid)
         for a, op, b, proof in items:
             yield claim(
                 f"{sid}/{a}/{b}",
-                required(c, sid),
+                assumptions,
                 [op, endpoint(a, ty), endpoint(b, ty)],
                 proof,
+                [v[1] for v in assumptions],
             )
     for sid, entry in cf.finite_profiles(c).items():
         goal = ["apply", cf.NS + "Unfloored.Profile", c.spaces[sid].lean["type"]]

@@ -226,6 +226,34 @@ def test_bad_computation(tmp_path):
         read_computations(Content(tmp_path))
 
 
+def test_conditional_computation_passes_space_hypotheses(tmp_path):
+    from topology_by_example import catalogue
+    from topology_by_example.cardinals import direct_values
+    from topology_by_example.content import Axiom, Property, Space
+
+    c = Content(tmp_path)
+    for key in ["ch", "tree-hyp"]:
+        c.axioms[key] = Axiom(key, key, None, "", "", tmp_path, lean="P")
+    c.spaces["base"] = Space("base", "B", (), {}, None, (), ("ch",), None, "", tmp_path)
+    c.spaces["sub"] = Space("sub", "S", (), {}, "op", ("base",), ("~tree-hyp",),
+                            {"type": "Example.S"}, "", tmp_path)
+    for pid in ["second-countable", "weight-at-most-c"]:
+        c.properties[pid] = Property(pid, pid, (), {}, "Q", "", tmp_path)
+    (tmp_path / "cardinals.yaml").write_text("- [sub, weight, '=', c, Example.weight]")
+    direct_values(c)
+    args = ["required_pos_ch", "required_neg_tree_2d_hyp"]
+    value = c.spaces["sub"].values
+    assert value["second-countable"].lean == "Example.weight"
+    term = f"(Example.weight {' '.join(args)})"
+    assert term + ".ge" in value["second-countable"].lean_proof
+    assert term + ".le" in value["weight-at-most-c"].lean_proof
+    claim = next(catalogue.computation_claims(c))
+    assert claim["label"] == "sub/weight/c"
+    assert claim["proof"] == "Example.weight"
+    assert claim["args"] == args
+    assert [v[1] for v in claim["vars"]] == args
+
+
 def test_successor_ceilings_and_unflooring():
     p = deduce(frozenset(), (("networkWeight", "=", "c", "Example.nw"),))
     assert p.values["size"].lower.term == "c"
@@ -295,6 +323,55 @@ def test_partial_order_on_symbolic_parameters():
     assert p.order.compare("c", "doublePower") == "<"
     assert p.order.binary("density-at-most-c") is True
     assert p.order.binary("separable") is False
+
+
+def test_tower_compactum_bounds():
+    p = deduce(frozenset({"t1"}), (
+        ("size", "=", "c", "X.cardinality"),
+        ("density", "=", "tower", "X.density"),
+        ("weight", "=", "tower", "X.weight"),
+    ))
+    assert p.order.compare("aleph1", "tower") == "≤"
+    assert p.order.compare("tower", "bounding") == "≤"
+    assert p.order.compare("bounding", "dominating") == "≤"
+    assert p.order.compare("density", "size") == "≤"
+    assert p.order.binary("separable") is False
+    assert p.order.binary("weight-at-most-c") is True
+    assert p.values["density"].exact == "tower"
+
+
+def test_first_singular_and_successor():
+    p = deduce(frozenset({"t1"}), (
+        ("size", "=", "alephOmegaSucc", "X.size"),
+        ("tightness", "=", "alephOmega", "X.tightness"),
+    ))
+    assert p.order.compare("aleph2", "tightness") == "<"
+    assert p.order.compare("tightness", "size") == "<"
+    assert p.order.compare("tightness", "c") == "?"
+    assert p.order.compare("size", "c") == "?"
+    assert p.order.binary("countable-tightness") is False
+    assert p.order.binary("cardinality-aleph-one") is False
+    assert p.values["size"].exact == "alephOmegaSucc"
+    assert p.values["tightness"].exact == "alephOmega"
+    q = deduce(frozenset(), (("alephOmega", "<", "density", "X.large"),))
+    assert q.order.compare("alephOmegaSucc", "density") == "≤"
+
+
+@pytest.mark.parametrize("size", ["aleph2", "alephOmega", "alephOmegaSucc", "powerOne"])
+def test_direct_size_above_aleph_one(tmp_path, size):
+    from topology_by_example.cardinals import direct_values
+    from topology_by_example.content import Property, Space
+
+    c = Content(tmp_path)
+    c.spaces["x"] = Space("x", "X", (), {}, None, (), (), {"type": "X"}, "", tmp_path)
+    pid = "cardinality-aleph-one"
+    c.properties[pid] = Property(pid, pid, (), {}, "Q", "", tmp_path)
+    (tmp_path / "cardinals.yaml").write_text(f"- [x, size, '=', {size}, X.size]")
+    direct_values(c)
+    v = c.spaces["x"].values[pid]
+    assert v.bool_value is False
+    assert v.lean == "X.size"
+    assert "X.size.symm" in v.lean_proof
 
 
 def test_powers_and_successors_under_ch():

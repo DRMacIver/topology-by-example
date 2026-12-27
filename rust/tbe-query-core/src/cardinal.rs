@@ -798,6 +798,19 @@ impl CardinalGraph {
                 },
             );
         }
+        // Together with the elementary direction already seeded above, p = t.
+        let p = self.intern(CardKey::Const("pseudoIntersection".to_string()));
+        let t = self.intern(CardKey::Const("tower".to_string()));
+        self.add_edge(
+            t,
+            p,
+            false,
+            CardReason::BuiltinOrder {
+                desc: "𝔱 ≤ 𝔭".to_string(),
+                lean: format!("{CHAR_NS}pseudoIntersectionNumber_eq_towerNumber.ge"),
+            },
+        )
+        .expect("the ZFC bounds on 𝔭 and 𝔱 are compatible");
         // Dominating real & uniform weight bounds
         {
             let c = self.intern(CardKey::Const("c".to_string()));
@@ -1713,6 +1726,10 @@ impl CardinalGraph {
     /// Resolve a cardinal token from `cardinals.yaml` (`size`, `weight`, `aleph0`, `c`, `"2"`, etc.)
     /// in the context of a single space `sid`.
     pub fn intern_space_symbol(&mut self, sid: usize, sym: &str) -> usize {
+        if sym == "alephOmegaSucc" {
+            let omega = self.intern(CardKey::Const("alephOmega".to_string()));
+            return self.intern(CardKey::Succ(omega));
+        }
         if let Ok(n) = sym.parse::<u64>() {
             return self.intern(CardKey::Nat(n));
         }
@@ -2103,6 +2120,31 @@ mod tests {
                     | CardReason::NeqUpgrade { desc } if desc == wanted)
             })
             .unwrap_or_else(|| panic!("no step `{wanted}` in {steps:#?}"))
+    }
+
+    #[test]
+    fn neither_strict_order_between_p_and_t_is_possible() {
+        for (lo, hi) in [("tower", "pseudoIntersection"), ("pseudoIntersection", "tower")] {
+            let mut g = CardinalGraph::new_zfc();
+            let l = g.intern_space_symbol(0, lo);
+            let h = g.intern_space_symbol(0, hi);
+            let proof = g.add_edge(l, h, true, assume("strict inequality")).unwrap_err();
+            if lo == "pseudoIntersection" {
+                assert!(proof.steps.iter().any(|r| matches!(r,
+                    CardReason::BuiltinOrder { lean, .. }
+                        if lean.ends_with("pseudoIntersectionNumber_eq_towerNumber.ge")
+                )));
+            }
+        }
+    }
+
+    #[test]
+    fn scale_space_size_is_the_successor_of_aleph_omega() {
+        let mut g = CardinalGraph::new_zfc();
+        let omega = g.intern_space_symbol(0, "alephOmega");
+        let size = g.intern_space_symbol(0, "alephOmegaSucc");
+        assert_eq!(size, g.intern(CardKey::Succ(omega)));
+        assert!(g.add_edge(size, omega, false, assume("size ≤ ℵω")).is_err());
     }
 
     #[test]
