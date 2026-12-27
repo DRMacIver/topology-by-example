@@ -13,10 +13,7 @@ public import TopologyByExample.Forcing.Cohen.ChainCondition
 public import TopologyByExample.Forcing.Cohen.NSVTower
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
 public import TopologyByExample.Forcing.CountablyClosed.Diamond
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
@@ -31,6 +28,7 @@ public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.CCCClubs
 public import TopologyByExample.Forcing.Preservation.Cardinals
+public import TopologyByExample.Forcing.Preservation.ClosedCCC
 public import TopologyByExample.Forcing.Preservation.PowerBounds
 public import TopologyByExample.Forcing.Preservation.PowerSetNames
 

@@ -255,6 +255,12 @@ theorem union (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ
     (((DefinablePred.mem' (.var 0) ht.shift).or (.mem' (.var 0) hs.shift)).of_iff
       fun _ _ ↦ ZFSet.mem_union.symm)
 
+/-- The intersection of two definable terms is a definable term. -/
+theorem inter (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ ∩ s ρ) :=
+  of_mem (fun ρ hρ ↦ inter_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
+    (((DefinablePred.mem' (.var 0) ht.shift).and (.mem' (.var 0) hs.shift)).of_iff
+      fun _ _ ↦ ZFSet.mem_inter.symm)
+
 /-- The singleton of a definable term is a definable term. -/
 theorem singleton (ht : DefTerm V t) : DefTerm V (fun ρ ↦ ({t ρ} : ZFSet.{u})) :=
   of_mem (fun ρ hρ ↦ singleton_mem (ht.mem ρ hρ))
@@ -360,6 +366,7 @@ macro_rules
       | with_reducible refine DefTerm.insert ?_ ?_
       | with_reducible refine DefTerm.sep ?_ ?_
       | with_reducible refine DefTerm.union ?_ ?_
+      | with_reducible refine DefTerm.inter ?_ ?_
       | with_reducible refine DefTerm.singleton ?_
       | with_reducible refine DefTerm.apply ?_ ?_
       | with_reducible refine DefTerm.prod ?_ ?_

@@ -28,26 +28,6 @@ open TransitiveModel
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ForcingPoset M}
   {G H : Set ZFSet.{u}}
 
-/-- Within a fixed forcing a generic filter is maximal among filters. -/
-theorem IsGeneric.eq_of_subset_filter (hG : IsGeneric P G) (hH : IsFilter P H) (h : G ⊆ H) :
-    G = H := by
-  apply Set.Subset.antisymm h
-  intro p hp
-  have hpP := hH.subset hp
-  have hd : Definable1 M (fun q => P.Le q p ∨ P.Incompat q p) :=
-    (((P.delta0_le 1 0).or (P.delta0_incompat 1 0)).spec
-      (TransitiveModel.trans P.P_mem hpP)).toDefinable
-  have hdense : ∀ q ∈ P.P, P.Le q P.one →
-      ∃ r ∈ P.P, P.Le r q ∧ (P.Le r p ∨ P.Incompat r p) := by
-    intro q hq _
-    by_cases hc : P.Compat q p
-    · obtain ⟨r, hr, hrq, hrp⟩ := hc
-      exact ⟨r, hr, hrq, Or.inl hrp⟩
-    exact ⟨q, hq, .refl hq, Or.inr hc⟩
-  obtain ⟨r, hr, hrp | hn, _⟩ := hG.meets_definable_denseBelow hG.one_mem hd hdense
-  · exact hG.upward hr hpP hrp
-  · exact (hn (hH.compat (h hr) hp)).elim
-
 namespace CompleteEmbedding
 
 variable (i : CompleteEmbedding P Q)

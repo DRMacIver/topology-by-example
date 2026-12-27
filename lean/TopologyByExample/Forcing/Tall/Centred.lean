@@ -102,7 +102,7 @@ theorem pulls_centred (hW : W ∈ N) :
     rw [hii C hC C' hC' n hn hCn hC'n, ← apply_eq_of_mem hpf hyp]
     exact hp'
   have hBF : HasInjectionIn N B F :=
-    hasInjectionIn_of_uniqueCode hB hF (R := fun p x ↦ ZFSet.pair x p ∈ π)
+    hasInjectionIn_of_selector hB hF (P := fun p x ↦ ZFSet.pair x p ∈ π)
       (by zfdef) (fun _ hp ↦ (ZFSet.mem_sep.mp hp).2)
       fun _ _ _ _ _ _ h1 h2 ↦ hpf.2 _ _ _ h1 h2
   have hb := (isFiniteIn_iff_exists_hasInjectionIn_omega hB).mpr ⟨k, hk,

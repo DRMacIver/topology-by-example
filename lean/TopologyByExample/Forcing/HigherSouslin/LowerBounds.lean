@@ -136,7 +136,7 @@ lemma isHigherSouslinCond_of_chain_top {M : Set ZFSet.{u}} [TransitiveModel M]
         · obtain ⟨_, γ', _, hbFunc⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp hb
           rw [(dom_eq_of_isFunc hbFunc).symm.trans hdom] at hbFunc
           have hDomRes : dom (restrict b β) = β :=
-            dom_eq_of_isFunc (isFunc_restrict_bin hbFunc (hlim.1.isTransitive _ hβγ))
+            dom_eq_of_isFunc (isFunc_restrict_of_subset hbFunc (hlim.1.isTransitive _ hβγ))
           have hEq : β = α := hDomRes.symm.trans (hDomOfMemB _ hInB).1
           exact (ZFSet.mem_irrefl α (hEq ▸ hγα hβγ)).elim
       rcases ZFSet.IsOrdinal.mem_trichotomous hlim.1 hαOrd with hlt | rfl | hgt
@@ -147,7 +147,7 @@ lemma isHigherSouslinCond_of_chain_top {M : Set ZFSet.{u}} [TransitiveModel M]
           obtain ⟨_, γ', _, hbFunc⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp hb
           rw [(dom_eq_of_isFunc hbFunc).symm.trans hdom] at hbFunc
           have hDomRes : dom (restrict b β) = β :=
-            dom_eq_of_isFunc (isFunc_restrict_bin hbFunc (hlim.1.isTransitive _ hβγ))
+            dom_eq_of_isFunc (isFunc_restrict_of_subset hbFunc (hlim.1.isTransitive _ hβγ))
           exact ((hBasic ξ hξδ αξ tξ hEqξ).2.2 _ (hResT β hβγ)).mpr
             (by rw [hDomRes]; exact (hκpCard.1.mem hCξ.1).isTransitive _ (hγSubξ hβγ))
         exact ZFSet.mem_union.mpr (Or.inl ((hBasic ξ hξδ αξ tξ hEqξ).2.1

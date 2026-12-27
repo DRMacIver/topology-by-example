@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.Precaliber.Toolkit

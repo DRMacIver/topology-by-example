@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Forcing.NSVTower.CentredSentence
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Towers with `σ`-centred posets

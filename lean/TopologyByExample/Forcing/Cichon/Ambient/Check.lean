@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.Cichon.Reflection.Base
 public import TopologyByExample.Forcing.Proper.AlephOne
 public import TopologyByExample.Forcing.Proper.AtomicFormulas

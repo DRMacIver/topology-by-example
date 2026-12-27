@@ -157,7 +157,7 @@ theorem exists_good_heights (hcc : HasAleph2CC M.carrier P) (hG : IsGeneric P G)
   have hsub {e : ZFSet.{u}} (he : e ∈ aleph1In M.carrier) : e ⊆ aleph1In M.carrier :=
     hwo.isTransitive _ he
   have hNmM {e : ZFSet.{u}} (he : e ∈ aleph1In M.carrier) : Nm e ∈ M.carrier :=
-    skolemHull_mem_general hHM hR (union_mem (trans hwM he) ha)
+    skolemHull_mem hHM hR (union_mem (trans hwM he) ha)
   have hNmc {e : ZFSet.{u}} (he : e ∈ aleph1In M.carrier) : IsCountableIn M.carrier (Nm e) :=
     isCountableIn_skolemHull hHM hR (union_mem (trans hwM he) ha) (hXH (hsub he)) hWO
       (isCountableIn_union (trans hwM he) ha (isCountableIn_of_mem_aleph1In he)

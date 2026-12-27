@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.Poset.Generic
 
 The value of a name under a filter `G` and the generic extension `M[G]`, the class of all values of
 names in `M`. It is transitive, contains `M` and `G`, and is countable if `M` is. The file also
-gives names for unordered pairs and unions.
+gives names for unordered and ordered pairs and for unions.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -242,5 +242,32 @@ theorem val_eq_of_inter_eq {Pβ : ZFSet.{u}} {K K' : Set ZFSet.{u}}
       rw [ih σ.rank hσLt σ rfl hσName]
       exact and_congr_left fun _ => hpIff)
   exact hAux τ.rank τ rfl hτ
+
+/-! ### Ordered pairs -/
+
+/-- Ordered pair name `opairName one σ τ` evaluating to `ZFSet.pair (val G σ) (val G τ)`. -/
+def opairName (one σ τ : ZFSet.{u}) : ZFSet.{u} :=
+  upairName one (upairName one σ σ) (upairName one σ τ)
+
+theorem isName_opairName {P one σ τ : ZFSet.{u}} (hone : one ∈ P)
+    (hσ : IsName P σ) (hτ : IsName P τ) : IsName P (opairName one σ τ) :=
+  isName_upairName hone (isName_upairName hone hσ hσ) (isName_upairName hone hσ hτ)
+
+theorem opairName_mem {M : Set ZFSet.{u}} [TransitiveModel M] {one σ τ : ZFSet.{u}}
+    (hone : one ∈ M) (hσ : σ ∈ M) (hτ : τ ∈ M) :
+    opairName one σ τ ∈ M :=
+  TransitiveModel.upair_mem
+    (TransitiveModel.pair_mem
+      (TransitiveModel.upair_mem (TransitiveModel.pair_mem hσ hone)
+        (TransitiveModel.pair_mem hσ hone)) hone)
+    (TransitiveModel.pair_mem
+      (TransitiveModel.upair_mem (TransitiveModel.pair_mem hσ hone)
+        (TransitiveModel.pair_mem hτ hone)) hone)
+
+theorem val_opairName {G : Set ZFSet.{u}} {one σ τ : ZFSet.{u}} (hone : one ∈ G) :
+    val G (opairName one σ τ) = ZFSet.pair (val G σ) (val G τ) := by
+  unfold opairName
+  rw [val_upairName hone, val_upairName hone, val_upairName hone, ZFSet.pair_eq_singleton]
+  rfl
 
 end TopologyByExample.Forcing

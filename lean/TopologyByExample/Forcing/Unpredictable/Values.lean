@@ -59,7 +59,6 @@ theorem exists_set_name (P : ForcingPoset M.carrier) {W Z : ZFSet.{u}} (hW : W �
     w = ZFSet.pair (check P.one e) t
   have hF : Definable2 M.carrier F := by
     zfdef
-    exact DefTerm.app1 hck hckm (.var _)
   have hdec {z : ZFSet.{u}} (hz : z ∈ Z) : ∃ e ∈ W, ∃ t ∈ P.P, z = ZFSet.pair e t :=
     ZFSet.mem_prod.mp (hZs hz)
   have hw {e t : ZFSet.{u}} (he : e ∈ W) (ht : t ∈ P.P) :

@@ -276,7 +276,7 @@ theorem exists_skolemHull_map {M : Set ZFSet.{u}} [TransitiveModel M]
     have hXM : insert ξ S₀ ∈ M := TransitiveModel.insert_mem (hTrans hκM hξ) hS₀M
     have hNPH : skolemHull H R (insert ξ S₀) ∈ TransitiveModel.powersetIn M H :=
       (TransitiveModel.mem_powersetIn hHM).mpr
-        ⟨skolemHull_mem_general hHM hRM hXM, skolemHull_subset_ambient⟩
+        ⟨skolemHull_mem hHM hRM hXM, skolemHull_subset_ambient⟩
     refine ⟨skolemHull H R (insert ξ S₀), ZFSet.mem_sep.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hNPH⟩, ξ, hξ, _, hNPH, rfl, rfl⟩, fun N hN => ?_⟩
     obtain ⟨_, _, _, _, _, hEq, rfl⟩ := ZFSet.mem_sep.mp hN

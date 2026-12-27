@@ -14,7 +14,6 @@ public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.NSVTower.CentredModel
 import TopologyByExample.Forcing.NSVTower.CentredSentence
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Relabelling pattern systems and splitting preparations

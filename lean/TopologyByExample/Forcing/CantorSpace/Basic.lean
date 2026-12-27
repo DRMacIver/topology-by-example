@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.Random.Bounding
 public import TopologyByExample.Forcing.Random.BoundingTree
 public import TopologyByExample.Forcing.Random.ChainCondition

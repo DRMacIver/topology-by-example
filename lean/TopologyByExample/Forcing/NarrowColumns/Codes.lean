@@ -84,7 +84,7 @@ theorem exists_refines (hF : F ∈ W) (hf : FreeFilterIn W F) (hd : DenseFamilyI
   let D := ZFSet.sep (fun E ↦ ∃ α ∈ aleph1In W, Row j x α E) F
   have hD : D ∈ W := sep_mem_of_definable (by unfold Row; zfdef) hF
   have hc : HasInjectionIn W D (aleph1In W) := by
-    refine hasInjectionIn_of_uniqueCode hD h1 (R := fun E α ↦ Row j x α E)
+    refine hasInjectionIn_of_selector hD h1 (P := fun E α ↦ Row j x α E)
       (by unfold Row; zfdef) (fun E hE ↦ (ZFSet.mem_sep.mp hE).2) ?_
     intro E hE E' hE' α _ h h'
     ext n

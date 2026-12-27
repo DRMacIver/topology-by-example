@@ -77,12 +77,6 @@ end Dense
 
 end CompleteEmbedding
 
-/-- Countable transitive models are determined by their carriers. -/
-theorem CTM.eq_of_carrier_eq {M N : CTM.{u}} (h : M.carrier = N.carrier) : M = N := by
-  cases M
-  cases N
-  congr
-
 namespace CompleteEmbedding.Dense
 
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {i : CompleteEmbedding P Q}

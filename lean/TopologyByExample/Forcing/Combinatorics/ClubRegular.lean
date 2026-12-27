@@ -242,12 +242,8 @@ theorem isClubInAt_limitPoints {A : ZFSet.{u}} (hA : A ∈ M) (hAκ : A ⊆ κ)
   have key {α : ZFSet.{u}} (hα : α ∈ κ) (hne : α ≠ ∅)
       (h : ∀ β ∈ α, ∃ γ ∈ A, β ∈ γ ∧ γ ∈ α) :
       IsLimitOrdinal α ∧ ∀ β ∈ α, ∃ γ ∈ A, β ∈ γ ∧ γ ∈ α :=
-    ⟨⟨ho.mem hα, hne, fun β hβ ↦ by
-      obtain ⟨γ, -, hβγ, hγ⟩ := h β hβ
-      have hoγ := (ho.mem hα).mem hγ
-      exact (ZFSet.isOrdinal_succ (hoγ.mem hβγ)).mem_of_subset_of_mem (ho.mem hα) (fun x hx ↦ by
-        rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
-        exacts [hβγ, hoγ.mem_trans hx hβγ]) hγ⟩, h⟩
+    ⟨isLimitOrdinal_of_unbounded (ho.mem hα) hne fun β hβ ↦
+      let ⟨γ, _, h1, h2⟩ := h β hβ; ⟨γ, h2, h1⟩, h⟩
   refine isClubInAt_sep hκ hr (R := fun γ β ↦ β ∈ A ∧ γ ∈ β)
     (by unfold IsLimitOrdinal; zfdef) (by zfdef)
     (fun γ hγ ↦ let ⟨β, h1, h2⟩ := hAu γ hγ; ⟨β, hAκ h1, h1, h2⟩)

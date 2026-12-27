@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Names.Valuation
 import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 import TopologyByExample.Forcing.Preservation.Aleph2CC
 
@@ -36,36 +33,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {G : Set ZFSet.{u}}
-
-namespace IsGeneric
-
-/-- The density hypothesis need only hold on members of the given generic. -/
-theorem meets_of_refinements (hG : IsGeneric P G) {F : ZFSet.{u} → Prop}
-    (hF : Definable1 M F) (h : ∀ p ∈ G, ∃ q ∈ P.P, P.Le q p ∧ F q) :
-    ∃ p ∈ G, F p := by
-  let D (p : ZFSet.{u}) := F p ∨ ∀ q ∈ P.P, P.Le q p → ¬ F q
-  have hd : Definable1 M D :=
-    DefinablePred.or hF (DefinablePred.ball_const trans P.P_mem
-      ((P.delta0_le 0 1).toDefinable.imp (DefinablePred.not hF)))
-  have hdense : ∀ p ∈ P.P, P.Le p P.one → ∃ q ∈ P.P, P.Le q p ∧ D q := by
-    intro p hp _
-    by_cases he : ∃ q ∈ P.P, P.Le q p ∧ F q
-    · obtain ⟨q, hq, hqp, hf⟩ := he
-      exact ⟨q, hq, hqp, .inl hf⟩
-    exact ⟨p, hp, .refl hp, .inr fun q hq hqp hf ↦ he ⟨q, hq, hqp, hf⟩⟩
-  obtain ⟨p, hp, hf | hn, -⟩ := hG.meets_definable_denseBelow hG.one_mem hd hdense
-  · exact ⟨p, hp, hf⟩
-  obtain ⟨q, hq, hqp, hf⟩ := h p hp
-  exact (hn q hq hqp hf).elim
-
-theorem mem_of_compat (hG : IsGeneric P G) {p : ZFSet.{u}} (hp : p ∈ P.P)
-    (h : ∀ q ∈ G, P.Compat q p) : p ∈ G := by
-  have hd : Definable1 M (fun q ↦ P.Le q p) :=
-    ((P.delta0_le 1 0).spec (trans P.P_mem hp)).toDefinable
-  obtain ⟨q, hq, hqp⟩ := hG.meets_of_refinements hd h
-  exact hG.upward hq hp hqp
-
-end IsGeneric
 
 namespace ForcingPoset
 

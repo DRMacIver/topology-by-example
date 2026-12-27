@@ -49,6 +49,16 @@ theorem empty_mem_of_isOrdinal {α : ZFSet.{u}} (h : ZFSet.IsOrdinal α) (hne : 
   refine ((ZFSet.eq_empty β).mpr fun x hx ↦ ZFSet.notMem_empty x (hm ▸ ?_)).symm
   exact ZFSet.mem_inter.mpr ⟨h.isTransitive _ hβ hx, hx⟩
 
+/-- A nonzero ordinal without a largest member is a limit ordinal. -/
+theorem isLimitOrdinal_of_unbounded {δ : ZFSet.{u}} (ho : ZFSet.IsOrdinal δ) (h0 : δ ≠ ∅)
+    (h : ∀ γ ∈ δ, ∃ β ∈ δ, γ ∈ β) : IsLimitOrdinal δ := by
+  refine ⟨ho, h0, fun γ hγ ↦ ?_⟩
+  obtain ⟨β, hβ, hγβ⟩ := h γ hγ
+  refine (ZFSet.isOrdinal_succ (ho.mem hγ)).mem_of_subset_of_mem ho (fun x hx ↦ ?_) hβ
+  rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+  · exact hγβ
+  · exact (ho.mem hβ).mem_trans hx hγβ
+
 /-! ### Successors -/
 
 /-- Von Neumann ordinal successor `x + 1 = insert x x`. -/
@@ -74,5 +84,13 @@ theorem eq_succ_of_notMem {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : 
   rcases ZFSet.mem_insert_iff.mp he with rfl | he
   · exact (ZFSet.mem_irrefl _ hβ).elim
   · exact (ZFSet.mem_irrefl _ (hα.isTransitive _ hβ he)).elim
+
+/-- The union of the successor of an ordinal `α` is `α`. -/
+theorem sUnion_insert_self {α : ZFSet.{u}} (hα : α.IsOrdinal) :
+    ZFSet.sUnion (insert α α) = α := by
+  ext z; rw [ZFSet.mem_sUnion]; constructor
+  · rintro ⟨w, hw, hzw⟩
+    exact (ZFSet.mem_insert_iff.mp hw).elim (fun h ↦ h ▸ hzw) (fun h ↦ hα.isTransitive _ h hzw)
+  · exact fun hz ↦ ⟨α, ZFSet.mem_insert α α, hz⟩
 
 end TopologyByExample.Forcing

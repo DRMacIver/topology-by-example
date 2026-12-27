@@ -52,6 +52,11 @@ theorem rank_zfNat (n : ℕ) : (zfNat.{u} n).rank = (n : Ordinal.{u}) := by
 theorem zfNat_mem_omega (n : ℕ) : zfNat.{u} n ∈ ZFSet.omega :=
   mem_omega_iff.mpr ⟨n, rfl⟩
 
+/-- The natural numbers belong to every transitive model. -/
+theorem TransitiveModel.zfNat_mem {M : Set ZFSet.{u}} [TransitiveModel M] (n : ℕ) :
+    zfNat.{u} n ∈ M :=
+  trans omega_mem (zfNat_mem_omega n)
+
 theorem zfNat_mem_iff {m n : ℕ} : zfNat.{u} m ∈ zfNat.{u} n ↔ m < n := by
   rw [zfNat_eq_toZFSet, zfNat_eq_toZFSet, Ordinal.toZFSet_mem_toZFSet_iff, Nat.cast_lt]
 

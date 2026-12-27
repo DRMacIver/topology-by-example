@@ -73,6 +73,31 @@ theorem hasInjectionIn_funsIn_cardSuccIn {κ θ : ZFSet.{u}} (hκM : κ ∈ M) (
 
 /-! ### The generalized continuum hypothesis -/
 
+/-- If `2 ^ μ = μ⁺`, then a set of at most `μ⁺` elements has at most `μ⁺` subsets of size at most
+`μ`. -/
+theorem hasInjectionIn_small_subsets_of_power {μ S X : ZFSet.{u}} (hμ : μ ∈ M)
+    (hc : IsCardinalIn M μ) (hω : ZFSet.omega ⊆ μ)
+    (hp : HasInjectionIn M (powersetIn M μ) (cardSuccIn M μ)) (hS : S ∈ M) (hX : X ∈ M)
+    (hXν : HasInjectionIn M X (cardSuccIn M μ)) (hSX : ∀ A ∈ S, A ⊆ X)
+    (h : ∀ A ∈ S, HasInjectionIn M A μ) : HasInjectionIn M S (cardSuccIn M μ) := by
+  have hν := cardSuccIn_mem hμ
+  have hμν := mem_cardSuccIn_of_isOrdinal hμ hc.1
+  have hων := hω.trans ((isOrdinal_cardSuccIn hμ).isTransitive _ hμν)
+  have hμμ := prod_mem hμ hμ
+  have hXM := insert_mem hX hX
+  have hfμ : HasInjectionIn M (funsIn M μ μ) (cardSuccIn M μ) :=
+    hasInjectionIn_trans (funsIn_mem hμ hμ) (powersetIn_mem hμμ) hν
+      (hasInjectionIn_funsIn_powersetIn_prod hμ hμ) (hasInjectionIn_trans (powersetIn_mem hμμ)
+        (powersetIn_mem hμ) hν (hasInjectionIn_powersetIn_of_hasInjectionIn hμμ hμ
+          (hasInjectionIn_card_prod_self hμ hc hω)) hp)
+  have hXν' : HasInjectionIn M (insert X X) (cardSuccIn M μ) :=
+    hasInjectionIn_insert_of_infinite hν (hasInjectionIn_of_subset omega_mem hων) hX hX hXν
+  exact hasInjectionIn_trans hS (funsIn_mem hμ hXM) hν
+    (hasInjectionIn_subsets_funsIn hS hX hμ hSX h)
+    (hasInjectionIn_trans (funsIn_mem hμ hXM) (funsIn_mem hμ hν) hν
+      (hasInjectionIn_funsIn_of_codomain hμ hXM hν hXν')
+      (hasInjectionIn_funsIn_cardSuccIn hμ hc hω hμν hfμ))
+
 /-- Under GCH, `|b| ^ |a| ≤ κ⁺` for an infinite cardinal `κ` and all sets `a` and `b` of size at
 most `κ`. -/
 theorem hasInjectionIn_funsIn_of_gch (hGCH : GCHIn M) {κ a b : ZFSet.{u}} (hκM : κ ∈ M)

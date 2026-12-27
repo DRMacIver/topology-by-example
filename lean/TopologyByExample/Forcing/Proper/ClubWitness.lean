@@ -157,10 +157,10 @@ private theorem isProperIn_to_clubProperWitness (poset : ForcingPoset M)
     · intro hEq
       have hUM : ran (ρ 0) ∪ B ∈ M := TransitiveModel.union_mem (ran_mem (hρ 0)) hBM
       exact ⟨ran (ρ 0) ∪ B, hUM, rfl, skolemHull H R (ran (ρ 0) ∪ B),
-        skolemHull_mem_general hHM hRM hUM, rfl, hEq⟩
+        skolemHull_mem hHM hRM hUM, rfl, hEq⟩
   obtain ⟨g, hgM, hgFn, hgDom, hgApp⟩ := mkFuncIn_mem hFSμM
     (fun s hs => TransitiveModel.inter_mem
-      (skolemHull_mem_general hHM hRM (TransitiveModel.union_mem (ran_mem (hTrans hFSμM hs)) hBM))
+      (skolemHull_mem hHM hRM (TransitiveModel.union_mem (ran_mem (hTrans hFSμM hs)) hBM))
       hμM) hAppDef
   refine ⟨g, hgM, hgFn, hgDom, fun s hs => ?_, fun X hXM hXSub hXCnt hXCl p hpP hpX => ?_⟩
   · rw [hgApp s hs]
@@ -189,13 +189,13 @@ private theorem isProperIn_to_clubProperWitness (poset : ForcingPoset M)
       (fun h => hμH (hRanSubμ h)) (fun h => hBH h)
     have hSkCnt := isCountableIn_skolemHull hHM hRM hUM hUH hWO hUcnt
     exact ⟨fun _ hz => (ZFSet.mem_inter.mp hz).2,
-      isCountableIn_of_subset (TransitiveModel.inter_mem (skolemHull_mem_general hHM hRM hUM) hμM)
-        (skolemHull_mem_general hHM hRM hUM) (fun _ hz => (ZFSet.mem_inter.mp hz).1) hSkCnt⟩
+      isCountableIn_of_subset (TransitiveModel.inter_mem (skolemHull_mem hHM hRM hUM) hμM)
+        (skolemHull_mem hHM hRM hUM) (fun _ hz => (ZFSet.mem_inter.mp hz).1) hSkCnt⟩
   · let N := skolemHull H R (X ∪ B)
     have hXBM : X ∪ B ∈ M := TransitiveModel.union_mem hXM hBM
     have hXBH : X ∪ B ⊆ H := fun z hz => (ZFSet.mem_union.mp hz).elim
       (fun h => hμH (hXSub h)) (fun h => hBH h)
-    have hNM : N ∈ M := skolemHull_mem_general hHM hRM hXBM
+    have hNM : N ∈ M := skolemHull_mem hHM hRM hXBM
     have hNEl : IsCountableElemSubmodel M N H :=
       ⟨hNM, isCountableIn_skolemHull hHM hRM hXBM hXBH hWO
         (isCountableIn_union hXM hBM hXCnt (isCountableIn_upair poset.P_mem poset.le_mem)),

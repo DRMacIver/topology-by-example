@@ -18,7 +18,6 @@ public import TopologyByExample.Forcing.NSVTower.Model
 public import TopologyByExample.Forcing.NSVTower.Product
 public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.Preservation.CCCClubs
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # A model with a Souslin tree and an NSV tower
@@ -71,7 +70,7 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
   have : TransitiveModel M₁.carrier := M₁.model
   have hSub01 : M₀.carrier ⊆ M₁.carrier := subset_genericExtension poset_c hGc.one_mem
   have hST₁ : IsBinarySouslinTreeIn M₁.carrier T₀ :=
-    cohenPoset_one_preserves_binarySouslinTree M₀ hT₀M hST₀ hGc
+    cohenPoset_preserves_binarySouslinTree M₀ h1NatM hGc hT₀M hST₀
   have hT₀M₁ : T₀ ∈ M₁.carrier := hSub01 hT₀M
   let c := cohenReal1 M₀ hGc
   have hcM₁ : c ∈ M₁.carrier := cohenReal1_mem M₀ hGc
@@ -79,7 +78,8 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
   let Tpos₀ := souslinTreePoset T₀ hT₀M hST₀
   let Tpos₁ := souslinTreePoset T₀ hT₀M₁ hST₁
   have hProdCCC : HasCCC M₁.carrier (prodPoset Q Tpos₁) := by
-    refine prod_ccc_of_generic_ccc_for_souslin M₁ Q hT₀M₁ hST₁ fun G_T hG_T U hUM hUSub hUAnti => ?_
+    refine prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC T₀ hT₀M₁ hST₁)
+      fun G_T hG_T U hUM hUSub hUAnti => ?_
     obtain ⟨hG_T₀, hComm⟩ := prod_generic_comm M₀ poset_c Tpos₀ hGc Tpos₁ rfl rfl rfl hG_T
     let M₀' := M₀.extend Tpos₀ hG_T₀
     have : TransitiveModel M₀'.carrier := M₀'.model

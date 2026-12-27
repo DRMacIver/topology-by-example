@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Recursion
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # The equations at zero, successor and limit stages
@@ -25,7 +24,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureStages
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
-open Elementary (sUnion_insert_self)
 
 open CaptureCanonical CaptureCuts CaptureThreads
 

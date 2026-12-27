@@ -5,34 +5,32 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.SplittingTower
-public import TopologyByExample.Forcing.Cardinals.UnderCH
-public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
-public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
-public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
-public import TopologyByExample.Forcing.Poset.OnePoint
-public import TopologyByExample.Forcing.Poset.Product
-import TopologyByExample.Forcing.Cardinals.CountableSubsets
-import TopologyByExample.Forcing.Cohen.Inclusion
+public import TopologyByExample.Forcing.Preservation.PropertyK
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.MartinAxiom.Statement
-import TopologyByExample.Forcing.Model.ChoiceRecursion
+import TopologyByExample.Forcing.Extension.Decisions
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.Antichains
 
 /-!
-# Products and the countable chain condition
+# Products and extensions with the countable chain condition
 
-The product of two forcing posets has the countable chain condition if one of the factors has it and
-the other is `σ`-centred (`prod_hasCCC_of_sigmaCentred`), and the factors of a ccc product are
-ccc (`hasCCC_of_prod`). Some generic filter of a ccc poset contains uncountably many
-terms of a given sequence of `ω₁` conditions (`exists_generic_uncountable`).
+Let `T` be a ccc poset. The product of a poset `Q` with `T` is ccc if and only if `Q` has no
+uncountable antichain in any extension by a generic filter for `T` (`thinIn_of_prod_hasCCC`,
+`prod_hasCCC_of_thinIn`).
+
+Some generic filter of a ccc poset contains uncountably many terms of a given sequence of `ω₁`
+conditions (`exists_generic_uncountable`).
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public section
 
 universe u
 
@@ -40,9 +38,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
+/-! ### Two generic filters -/
+
 /-- If `H` is `M`-generic for `prodPoset P Q`, then its first projection
-`G₁ = { p | ∃ q, (p, q) ∈ H }`
-is `M`-generic for `P`, and `genericSet P G₁ = dom (genericSet (prodPoset P Q) H)`. -/
+`G₁ = {p | ∃ q, (p, q) ∈ H}` is `M`-generic for `P`, and
+`genericSet P G₁ = dom (genericSet (prodPoset P Q) H)`. -/
 theorem prodPoset_fst_generic {M : Set ZFSet.{u}} [TransitiveModel M]
     {P Q : ForcingPoset M} {H : Set ZFSet.{u}} (hH : IsGeneric (prodPoset P Q) H) :
     IsGeneric P { p | ∃ q ∈ Q.P, ZFSet.pair p q ∈ H } ∧
@@ -79,420 +79,42 @@ theorem prodPoset_fst_generic {M : Set ZFSet.{u}} [TransitiveModel M]
     have hpqH := (mem_genericSet hH.subset).mp hpq
     exact ⟨q, (ZFSet.pair_mem_prod.mp (hH.subset hpqH)).2, hpqH⟩
 
-/-- **Single-step product ccc lemma:** if `Q` is `σ`-centred and `Tpos` is ccc in `M`, then
-`prodPoset Q Tpos` is ccc in `M`. -/
-theorem prod_hasCCC_of_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
-    (Q Tpos : ForcingPoset M) (hQSC : IsSigmaCentredIn M Q) (hTCCC : HasCCC M Tpos) :
-    HasCCC M (prodPoset Q Tpos) := by
-  obtain ⟨𝒞, h𝒞M, h𝒞Cnt, hCentred, hCov⟩ := hQSC
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  obtain ⟨e, heM, heInj⟩ := h𝒞Cnt
-  intro A hAM hAAnti
-  by_contra hAUnc
-  -- Map each `x = (q, t) ∈ A` to the least `n ∈ ω` with `∃ C ∈ 𝒞, (C, n) ∈ e ∧ q ∈ C`!
-  let col := ZFSet.sep (fun z => ∃ x ∈ A, ∃ n ∈ ZFSet.omega, z = ZFSet.pair x n ∧
-      ∃ q ∈ Q.P, ∃ t ∈ Tpos.P, x = ZFSet.pair q t ∧
-        (∃ C ∈ 𝒞, ZFSet.pair C n ∈ e ∧ q ∈ C) ∧
-        ∀ m ∈ n, ∀ C ∈ 𝒞, ZFSet.pair C m ∈ e → q ∉ C) (ZFSet.prod A ZFSet.omega)
-  have hColM : col ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ x ∈ ρ 1, ∃ n ∈ ρ 2, ρ 0 = ZFSet.pair x n ∧
-          ∃ q ∈ ρ 3, ∃ t ∈ ρ 4, x = ZFSet.pair q t ∧
-            (∃ C ∈ ρ 5, ZFSet.pair C n ∈ ρ 6 ∧ q ∈ C) ∧
-            ∀ m ∈ n, ∀ C ∈ ρ 5, ZFSet.pair C m ∈ ρ 6 → q ∉ C) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.bex 5 (PureDelta0.bex 7 ((PureDelta0.isPair 1 0 3).and
-          ((PureDelta0.bex 9 ((PureDelta0.pair_mem 0 3 11).and (PureDelta0.mem 2 0))).and
-           (PureDelta0.ball 2 (PureDelta0.ball 10 ((PureDelta0.pair_mem 0 1 12).imp
-             (PureDelta0.mem 3 0).not)))))))))
-    have hD1 := hRaw.toDefinable1 (M := M) [A, ZFSet.omega, Q.P, Tpos.P, 𝒞, e] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact hAM
-      · exact hW
-      · exact Q.P_mem
-      · exact Tpos.P_mem
-      · exact h𝒞M
-      · exact heM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem hAM hW)
-  have hColFunc : ZFSet.IsFunc A ZFSet.omega col := by
-    refine ⟨ZFSet.sep_subset, fun x hx => ?_⟩
-    obtain ⟨q, hqQ, t, htT, rfl⟩ := ZFSet.mem_prod.mp (hAAnti.1 hx)
-    obtain ⟨C₀, hC₀𝒞, hqC₀⟩ := hCov q hqQ
-    obtain ⟨n₀, hC₀n₀, _⟩ := heInj.1.2 C₀ hC₀𝒞
-    have hn₀W := (ZFSet.pair_mem_prod.mp (heInj.1.1 hC₀n₀)).2
-    let S : Set Ordinal.{u} :=
-      { rk | ∃ n ∈ ZFSet.omega, rk = n.rank ∧ ∃ C ∈ 𝒞, ZFSet.pair C n ∈ e ∧ q ∈ C }
-    obtain ⟨n, hnW, hnrk, C, hC𝒞, hCn, hqC⟩ :=
-      WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S
-        ⟨n₀.rank, n₀, hn₀W, rfl, C₀, hC₀𝒞, hC₀n₀, hqC₀⟩
-    have hMin : ∀ m ∈ n, ∀ C' ∈ 𝒞, ZFSet.pair C' m ∈ e → q ∉ C' := fun m hm C' hC' hC'm hqC' =>
-      WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-        ⟨m, isOrdinal_omega.isTransitive _ hnW hm, rfl, C', hC', hC'm, hqC'⟩
-        (hnrk ▸ ZFSet.rank_lt_of_mem hm)
-    refine ⟨n, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hnW⟩, ZFSet.pair q t, hx,
-      n, hnW, rfl, q, hqQ, t, htT, rfl, ⟨C, hC𝒞, hCn, hqC⟩, hMin⟩, fun n' hn' => ?_⟩
-    obtain ⟨_, _, _, _, hn'W, hp, q', _, t', _, hqt, ⟨C', hC', hC'n', hq'C'⟩, hMin'⟩ :=
-      ZFSet.mem_sep.mp hn'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hqt
-    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem hn'W)
-        (isOrdinal_omega.mem hnW) with hlt | heq | hgt
-    · exact (hMin n' hlt C' hC' hC'n' hq'C').elim
-    · exact heq
-    · exact (hMin' n hgt C hC𝒞 hCn hqC).elim
-  obtain ⟨n₀, hn₀W, hFibUnc⟩ := pigeonhole_uncountable_to_countable hAM hW hColM hAUnc
-    (hasInjectionIn_refl hW) hColFunc
-  let Fib := ZFSet.sep (fun x => ZFSet.pair x n₀ ∈ col) A
-  have hFibM : Fib ∈ M := by
-    have hD1 := (PureDelta0.pair_mem 0 1 2).toDefinable1 (M := M) [n₀, col] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl
-      · exact TransitiveModel.trans hW hn₀W
-      · exact hColM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]) hAM
-  -- Project `Fib` injectively to `Tpos.P`: any two elements of `Fib` have `q₁, q₂ ∈ C`
-  -- (compatible!),
-  -- so their `Tpos`-coordinates must be INCOMPATIBLE in `Tpos`!
-  let proj := ZFSet.sep (fun z => ∃ x ∈ Fib, ∃ t ∈ Tpos.P, z = ZFSet.pair x t ∧
-      ∃ q ∈ Q.P, x = ZFSet.pair q t) (ZFSet.prod Fib Tpos.P)
-  have hProjM : proj ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ x ∈ ρ 1, ∃ t ∈ ρ 2, ρ 0 = ZFSet.pair x t ∧ ∃ q ∈ ρ 3, x = ZFSet.pair q t) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.bex 5 (PureDelta0.isPair 0 1 2))))
-    have hD1 := hRaw.toDefinable1 (M := M) [Fib, Tpos.P, Q.P] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl
-      · exact hFibM
-      · exact Tpos.P_mem
-      · exact Q.P_mem)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem hFibM Tpos.P_mem)
-  have hQCompat : ∀ x₁ ∈ Fib, ∀ x₂ ∈ Fib, ∀ q₁ t₁ q₂ t₂,
-      x₁ = ZFSet.pair q₁ t₁ → x₂ = ZFSet.pair q₂ t₂ → Q.Compat q₁ q₂ := by
-    intro x₁ hx₁ x₂ hx₂ q₁ t₁ q₂ t₂ h1 h2
-    obtain ⟨_, _, _, _, _, hp1, q₁', hq₁Q, _, _, hqt1, ⟨C₁, hC₁, hC₁n, hq₁C₁⟩, _⟩ :=
-      ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx₁).2
-    obtain ⟨_, _, _, _, _, hp2, q₂', hq₂Q, _, _, hqt2, ⟨C₂, hC₂, hC₂n, hq₂C₂⟩, _⟩ :=
-      ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx₂).2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (h1.symm.trans hqt1)
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (h2.symm.trans hqt2)
-    have hCEq : C₁ = C₂ := heInj.2 C₁ hC₁ C₂ hC₂ n₀ hn₀W hC₁n hC₂n
-    subst hCEq
-    have hPairM : ({q₁, q₂} : ZFSet.{u}) ∈ M :=
-      TransitiveModel.upair_mem (TransitiveModel.trans Q.P_mem hq₁Q)
-        (TransitiveModel.trans Q.P_mem hq₂Q)
-    have hPairFin : IsFiniteIn M ({q₁, q₂} : ZFSet.{u}) := by
-      have hEq : ({q₁, q₂} : ZFSet.{u}) = insert q₁ (insert q₂ ∅) := by
-        ext z; simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton, insert_empty_eq]
-      rw [hEq]
-      exact isFiniteIn_insert (TransitiveModel.trans Q.P_mem hq₁Q)
-        (TransitiveModel.insert_mem (TransitiveModel.trans Q.P_mem hq₂Q)
-          (TransitiveModel.empty_mem M))
-        (isFiniteIn_insert (TransitiveModel.trans Q.P_mem hq₂Q) (TransitiveModel.empty_mem M)
-          isFiniteIn_empty)
-    obtain ⟨w, hwQ, hwLe⟩ := (hCentred C₁ hC₁).2 {q₁, q₂} hPairM
-      (fun z hz => (ZFSet.mem_pair.mp hz).elim (· ▸ hq₁C₁) (· ▸ hq₂C₂)) hPairFin
-    exact ⟨w, hwQ, hwLe q₁ (ZFSet.mem_pair.mpr (Or.inl rfl)),
-      hwLe q₂ (ZFSet.mem_pair.mpr (Or.inr rfl))⟩
-  have hProjInj : IsInjection Fib Tpos.P proj := by
-    refine ⟨⟨ZFSet.sep_subset, fun x hx => ?_⟩, fun x₁ hx₁ x₂ hx₂ t ht h1 h2 => ?_⟩
-    · obtain ⟨q, hqQ, t, htT, rfl⟩ := ZFSet.mem_prod.mp (hAAnti.1 (ZFSet.mem_sep.mp hx).1)
-      refine ⟨t, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, htT⟩, ZFSet.pair q t, hx,
-        t, htT, rfl, q, hqQ, rfl⟩, fun t' ht' => ?_⟩
-      obtain ⟨_, _, _, _, _, hp, q', _, hqt⟩ := ZFSet.mem_sep.mp ht'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (ZFSet.pair_inj.mp hqt).2.symm
-    · by_contra hne
-      obtain ⟨_, _, _, _, _, hp1, q₁, hq₁Q, h1E⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨_, _, _, _, _, hp2, q₂, hq₂Q, h2E⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-      exact hAAnti.2 x₁ (ZFSet.mem_sep.mp hx₁).1 x₂ (ZFSet.mem_sep.mp hx₂).1 hne
-        ((prodPoset_compat_iff hq₁Q ht hq₂Q ht).mpr
-          ⟨hQCompat x₁ hx₁ x₂ hx₂ q₁ t q₂ t h1E h2E, ⟨t, ht, Tpos.le_refl t ht, Tpos.le_refl t ht⟩⟩
-          |> fun h => h1E.symm ▸ h2E.symm ▸ h)
-  let B := ran proj
-  have hBM : B ∈ M := ran_mem hProjM
-  have hBAnti : Tpos.IsAntichain B := by
-    refine ⟨fun t ht => by
-      obtain ⟨x, hxt⟩ := mem_ran.mp ht; exact (ZFSet.pair_mem_prod.mp (hProjInj.1.1 hxt)).2,
-      fun t₁ ht₁ t₂ ht₂ hne hTComp => ?_⟩
-    obtain ⟨x₁, h1⟩ := mem_ran.mp ht₁; obtain ⟨x₂, h2⟩ := mem_ran.mp ht₂
-    have hx₁ := (ZFSet.pair_mem_prod.mp (hProjInj.1.1 h1)).1
-    have hx₂ := (ZFSet.pair_mem_prod.mp (hProjInj.1.1 h2)).1
-    have hxne : x₁ ≠ x₂ := fun h => hne ((isFunction_of_isFunc hProjInj.1).2 x₁ t₁ t₂ h1 (h ▸ h2))
-    obtain ⟨_, _, _, _, ht₁T, hp1, q₁, hq₁Q, h1E⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨_, _, _, _, ht₂T, hp2, q₂, hq₂Q, h2E⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    exact hAAnti.2 x₁ (ZFSet.mem_sep.mp hx₁).1 x₂ (ZFSet.mem_sep.mp hx₂).1 hxne
-      (h1E.symm ▸ h2E.symm ▸ (prodPoset_compat_iff hq₁Q ht₁T hq₂Q ht₂T).mpr
-        ⟨hQCompat x₁ hx₁ x₂ hx₂ q₁ t₁ q₂ t₂ h1E h2E, hTComp⟩)
-  have hFibInjB : HasInjectionIn M Fib B :=
-    ⟨proj, hProjM, ⟨fun z hz => by
-      obtain ⟨x, hx, t, _, rfl⟩ := ZFSet.mem_prod.mp (hProjInj.1.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩, hProjInj.1.2⟩,
-      fun x₁ hx₁ x₂ hx₂ t _ h1 h2 => hProjInj.2 x₁ hx₁ x₂ hx₂ t
-        (ZFSet.pair_mem_prod.mp (hProjInj.1.1 h1)).2 h1 h2⟩
-  exact hFibUnc (isCountableIn_of_hasInjectionIn hFibM hBM hFibInjB (hTCCC B hBM hBAnti))
+/-! ### Sequences of conditions of a ccc poset -/
 
-/-- Helper for `fsIter_prod_hasCCC_succ`: minimal cutoff ordinals `Γ` for a countable antichain
-`W` are countable. -/
-private theorem fsIter_prod_succ_gamma_cnt {M : Set ZFSet.{u}} [TransitiveModel M]
-    (Prodβ : ForcingPoset M) {f W : ZFSet.{u}} (hfM : f ∈ M) (hWM : W ∈ M)
-    (hWCnt : IsCountableIn M W)
-    (hWSub : W ⊆ ZFSet.sep (fun q => ∃ γ ∈ aleph1In M, ∀ ξ ∈ aleph1In M, γ ∈ ξ →
-      ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) Prodβ.P) :
-    let Γ := ZFSet.sep (fun γ => ∃ q ∈ W,
-      (∀ ξ ∈ aleph1In M, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) ∧
-      ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M, γ' ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f →
-        ¬ Prodβ.Compat q y)) (aleph1In M)
-    Γ ∈ M ∧ IsCountableIn M Γ := by
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  let Γ := ZFSet.sep (fun γ => ∃ q ∈ W,
-      (∀ ξ ∈ aleph1In M, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) ∧
-      ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M, γ' ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f →
-        ¬ Prodβ.Compat q y)) (aleph1In M)
-  have hΓM : Γ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ q ∈ ρ 1,
-          (∀ ξ ∈ ρ 2, ρ 0 ∈ ξ → ∀ y ∈ ρ 3, ZFSet.pair ξ y ∈ ρ 4 →
-            ∀ u ∈ ρ 3, ¬ (ZFSet.pair u q ∈ ρ 5 ∧ ZFSet.pair u y ∈ ρ 5)) ∧
-          ∀ γ' ∈ ρ 0, ¬ (∀ ξ ∈ ρ 2, γ' ∈ ξ → ∀ y ∈ ρ 3, ZFSet.pair ξ y ∈ ρ 4 →
-            ∀ u ∈ ρ 3, ¬ (ZFSet.pair u q ∈ ρ 5 ∧ ZFSet.pair u y ∈ ρ 5))) :=
-      PureDelta0.bex 1
-        ((PureDelta0.ball 3 ((PureDelta0.mem 2 0).imp (PureDelta0.ball 5
-          ((PureDelta0.pair_mem 1 0 7).imp (PureDelta0.ball 6
-            (((PureDelta0.pair_mem 0 3 9).and (PureDelta0.pair_mem 0 1 9)).not)))))).and
-         (PureDelta0.ball 1 (PureDelta0.ball 4 ((PureDelta0.mem 1 0).imp (PureDelta0.ball 6
-           ((PureDelta0.pair_mem 1 0 8).imp (PureDelta0.ball 7
-             (((PureDelta0.pair_mem 0 4 10).and (PureDelta0.pair_mem 0 1 10)).not)))))).not))
-    have hD1 := hRaw.toDefinable1 (M := M) [W, aleph1In M, Prodβ.P, f, Prodβ.le]
-      (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl | rfl
-        · exact hWM
-        · exact h1M
-        · exact Prodβ.P_mem
-        · exact hfM
-        · exact Prodβ.le_mem)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ,
-        ForcingPoset.Compat, ForcingPoset.Le, not_exists, not_and]) h1M
-  have hΓCnt : IsCountableIn M Γ := by
-    let surj := ZFSet.sep (fun z => ∃ q ∈ W, ∃ γ ∈ Γ, z = ZFSet.pair q γ ∧
-        (∀ ξ ∈ aleph1In M, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) ∧
-        ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M, γ' ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f →
-          ¬ Prodβ.Compat q y)) (ZFSet.prod W Γ)
-    have hSurjM : surj ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ q ∈ ρ 1, ∃ γ ∈ ρ 2, ρ 0 = ZFSet.pair q γ ∧
-            (∀ ξ ∈ ρ 3, γ ∈ ξ → ∀ y ∈ ρ 4, ZFSet.pair ξ y ∈ ρ 5 →
-              ∀ u ∈ ρ 4, ¬ (ZFSet.pair u q ∈ ρ 6 ∧ ZFSet.pair u y ∈ ρ 6)) ∧
-            ∀ γ' ∈ γ, ¬ (∀ ξ ∈ ρ 3, γ' ∈ ξ → ∀ y ∈ ρ 4, ZFSet.pair ξ y ∈ ρ 5 →
-              ∀ u ∈ ρ 4, ¬ (ZFSet.pair u q ∈ ρ 6 ∧ ZFSet.pair u y ∈ ρ 6))) :=
-        PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          ((PureDelta0.ball 5 ((PureDelta0.mem 1 0).imp (PureDelta0.ball 7
-            ((PureDelta0.pair_mem 1 0 9).imp (PureDelta0.ball 8
-              (((PureDelta0.pair_mem 0 4 11).and (PureDelta0.pair_mem 0 1 11)).not)))))).and
-           (PureDelta0.ball 0 (PureDelta0.ball 6 ((PureDelta0.mem 1 0).imp (PureDelta0.ball 8
-             ((PureDelta0.pair_mem 1 0 10).imp (PureDelta0.ball 9
-               (((PureDelta0.pair_mem 0 5 12).and (PureDelta0.pair_mem 0 1 12)).not)))))).not))))
-      have hD1 := hRaw.toDefinable1 (M := M) [W, Γ, aleph1In M, Prodβ.P, f, Prodβ.le]
-        (fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-          · exact hWM
-          · exact hΓM
-          · exact h1M
-          · exact Prodβ.P_mem
-          · exact hfM
-          · exact Prodβ.le_mem)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ,
-          ForcingPoset.Compat, ForcingPoset.Le, not_exists,
-            not_and]) (TransitiveModel.prod_mem hWM hΓM)
-    refine isCountableIn_of_hasSurjectionIn hΓM hWM ⟨surj, hSurjM, ⟨ZFSet.sep_subset, fun q hqW =>
-      ?_⟩,
-      fun γ hγΓ => ?_⟩ hWCnt
-    · obtain ⟨_, γ₀, hγ₀1, hγ₀P⟩ := ZFSet.mem_sep.mp (hWSub hqW)
-      let S : Set Ordinal.{u} :=
-        { rk | ∃ γ ∈ aleph1In M, rk = γ.rank ∧
-            ∀ ξ ∈ aleph1In M, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y }
-      obtain ⟨γ, hγ1, hγrk, hγP⟩ := WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S
-        ⟨γ₀.rank, γ₀, hγ₀1, rfl, hγ₀P⟩
-      have hMin : ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M, γ' ∈ ξ → ∀ y ∈ Prodβ.P,
-          ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) := fun γ' hγ' hP' =>
-        WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-          ⟨γ', isOrdinal_aleph1In.isTransitive _ hγ1 hγ', rfl,
-            hP'⟩ (hγrk ▸ ZFSet.rank_lt_of_mem hγ')
-      have hγΓ : γ ∈ Γ := ZFSet.mem_sep.mpr ⟨hγ1, q, hqW, hγP, hMin⟩
-      refine ⟨γ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hqW, hγΓ⟩, q, hqW, γ, hγΓ, rfl, hγP,
-        hMin⟩,
-        fun γ' hγ' => ?_⟩
-      obtain ⟨_, _, _, _, hγ'Γ, hp, hP', hMin'⟩ := ZFSet.mem_sep.mp hγ'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem (ZFSet.mem_sep.mp hγ'Γ).1)
-          (isOrdinal_aleph1In.mem hγ1) with hlt | heq | hgt
-      · exact (hMin γ' hlt hP').elim
-      · exact heq
-      · exact (hMin' γ hgt hγP).elim
-    · obtain ⟨_, q, hqW, h1, h2⟩ := ZFSet.mem_sep.mp hγΓ
-      exact ⟨q, hqW, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hqW, hγΓ⟩, q, hqW, γ, hγΓ, rfl, h1,
-        h2⟩⟩
-  exact ⟨hΓM, hΓCnt⟩
-
-/-- Helper for `fsIter_prod_hasCCC_succ`: a ccc poset cannot have a total `f : ω₁ → P` bounded in
-every generic. -/
-theorem fsIter_prod_succ_contra (M : CTM.{u}) (Prodβ : ForcingPoset M.carrier)
-    {f : ZFSet.{u}} (hIH : HasCCC M.carrier Prodβ) (hfM : f ∈ M.carrier)
-    (hfTot : ∀ ξ ∈ aleph1In M.carrier, ∃ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f)
-    (hBounded : ∀ (H : Set ZFSet.{u}), IsGeneric Prodβ H →
-      ∃ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ →
-        ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → y ∉ H) : False := by
-  have : TransitiveModel M.carrier := M.model
-  have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  let E := ZFSet.sep (fun q => ∃ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ →
-      ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) Prodβ.P
-  have hEM : E ∈ M.carrier := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ γ ∈ ρ 1, ∀ ξ ∈ ρ 1, γ ∈ ξ → ∀ y ∈ ρ 2, ZFSet.pair ξ y ∈ ρ 3 →
-          ∀ u ∈ ρ 2, ¬ (ZFSet.pair u (ρ 0) ∈ ρ 4 ∧ ZFSet.pair u y ∈ ρ 4)) :=
-      PureDelta0.bex 1 (PureDelta0.ball 2 ((PureDelta0.mem 1 0).imp
-        (PureDelta0.ball 4 ((PureDelta0.pair_mem 1 0 6).imp
-          (PureDelta0.ball 5 (((PureDelta0.pair_mem 0 4 8).and
-            (PureDelta0.pair_mem 0 1 8)).not))))))
-    have hD1 := hRaw.toDefinable1 (M := M.carrier) [aleph1In M.carrier, Prodβ.P, f, Prodβ.le]
-      (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl
-        · exact h1M
-        · exact Prodβ.P_mem
-        · exact hfM
-        · exact Prodβ.le_mem)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ,
-        ForcingPoset.Compat, ForcingPoset.Le, not_exists, not_and]) Prodβ.P_mem
-  have hEDense : Prodβ.IsDense E := by
-    intro w hw
-    obtain ⟨H, hH, hwH⟩ := exists_generic M Prodβ hw
-    obtain ⟨γ, hγ1, hγOut⟩ := hBounded H hH
-    let Dγ := ZFSet.sep (fun q =>
-        (∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) ∨
-        (∃ ξ ∈ aleph1In M.carrier, γ ∈ ξ ∧ ∃ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f ∧
-          Prodβ.Le q y)) Prodβ.P
-    have hDγM : Dγ ∈ M.carrier := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          (∀ ξ ∈ ρ 1, ρ 5 ∈ ξ → ∀ y ∈ ρ 2, ZFSet.pair ξ y ∈ ρ 3 →
-            ∀ u ∈ ρ 2, ¬ (ZFSet.pair u (ρ 0) ∈ ρ 4 ∧ ZFSet.pair u y ∈ ρ 4)) ∨
-          (∃ ξ ∈ ρ 1, ρ 5 ∈ ξ ∧ ∃ y ∈ ρ 2, ZFSet.pair ξ y ∈ ρ 3 ∧ ZFSet.pair (ρ 0) y ∈ ρ 4)) :=
-        (PureDelta0.ball 1 ((PureDelta0.mem 6 0).imp (PureDelta0.ball 3
-          ((PureDelta0.pair_mem 1 0 5).imp (PureDelta0.ball 4
-            (((PureDelta0.pair_mem 0 3 7).and (PureDelta0.pair_mem 0 1 7)).not)))))).or
-        (PureDelta0.bex 1 ((PureDelta0.mem 6 0).and (PureDelta0.bex 3
-          ((PureDelta0.pair_mem 1 0 5).and (PureDelta0.pair_mem 2 0 6)))))
-      have hD1 := hRaw.toDefinable1 (M := M.carrier) [aleph1In M.carrier, Prodβ.P, f, Prodβ.le, γ]
-        (fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl | rfl | rfl | rfl
-          · exact h1M
-          · exact Prodβ.P_mem
-          · exact hfM
-          · exact Prodβ.le_mem
-          · exact TransitiveModel.trans h1M hγ1)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ,
-          ForcingPoset.Compat, ForcingPoset.Le, not_exists, not_and]) Prodβ.P_mem
-    have hDγDense : Prodβ.IsDense Dγ := fun v hv => by
-      by_cases hHit : ∃ ξ ∈ aleph1In M.carrier, γ ∈ ξ ∧ ∃ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f ∧
-          ∃ u ∈ Prodβ.P, Prodβ.Le u v ∧ Prodβ.Le u y
-      · obtain ⟨ξ, hξ1, hγξ, y, hyP, hξy, u, huP, huv, huy⟩ := hHit
-        exact ⟨u, ZFSet.mem_sep.mpr ⟨huP, Or.inr ⟨ξ, hξ1, hγξ, y, hyP, hξy, huy⟩⟩, huv⟩
-      · exact ⟨v, ZFSet.mem_sep.mpr ⟨hv, Or.inl fun ξ hξ1 hγξ y hyP hξy ⟨u, huP, huv, huy⟩ =>
-          hHit ⟨ξ, hξ1, hγξ, y, hyP, hξy, u, huP, huv, huy⟩⟩, Prodβ.le_refl v hv⟩
-    obtain ⟨q₀, hq₀H, hq₀D⟩ := hH.meets_dense Dγ hDγM hDγDense
-    rcases (ZFSet.mem_sep.mp hq₀D).2 with hIncomp | ⟨ξ, hξ1, hγξ, y, hyP, hξy, hq₀y⟩
-    · obtain ⟨q, hqH, hqq₀, hqw⟩ := hH.directed hq₀H hwH
-      refine ⟨q, ZFSet.mem_sep.mpr ⟨hH.subset hqH, γ, hγ1, fun ξ hξ1 hγξ y hyP hξy ⟨u, huP, huq,
-        huy⟩ =>
-        hIncomp ξ hξ1 hγξ y hyP hξy ⟨u, huP, Prodβ.le_trans huq hqq₀, huy⟩⟩, hqw⟩
-    · exact (hγOut ξ hξ1 hγξ y hyP hξy (hH.upward hq₀H hyP hq₀y)).elim
-  -- Maximal antichain `W ⊆ E` is countable (by `hIH`), so `sup γ < ω₁^M`, contradiction!
-  obtain ⟨W, hWAntIn, hWSub, hWMax⟩ := exists_max_antichain_in_subset Prodβ hEM ZFSet.sep_subset
-  obtain ⟨hWM, hWAnti⟩ := (mem_antichainsIn Prodβ).mp hWAntIn
-  have hWCnt : IsCountableIn M.carrier W := hIH W hWM hWAnti
-  let Γ := ZFSet.sep (fun γ => ∃ q ∈ W,
-      (∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) ∧
-      ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M.carrier, γ' ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f →
-        ¬ Prodβ.Compat q y)) (aleph1In M.carrier)
-  obtain ⟨hΓM, hΓCnt⟩ := fsIter_prod_succ_gamma_cnt Prodβ hfM hWM hWCnt hWSub
-  obtain ⟨γStar, hγStar1,
-    hγStarB⟩ := exists_bound_of_isCountableIn_aleph1 hΓM ZFSet.sep_subset hΓCnt
-  obtain ⟨y, hyP, hγStarY⟩ := hfTot γStar hγStar1
-  obtain ⟨u, huE, huy⟩ := hEDense y hyP
-  obtain ⟨q, hqW, hqu⟩ := hWMax u huE
-  have hqy : Prodβ.Compat q y := by
-    obtain ⟨v, hvP, hvu, hvq⟩ := hqu
-    exact ⟨v, hvP, hvq, Prodβ.le_trans hvu huy⟩
-  obtain ⟨_, γ₀, hγ₀1, hγ₀P⟩ := ZFSet.mem_sep.mp (hWSub hqW)
-  let S : Set Ordinal.{u} :=
-    { rk | ∃ γ ∈ aleph1In M.carrier, rk = γ.rank ∧
-        ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ → ∀ y ∈ Prodβ.P, ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y }
-  obtain ⟨γ, hγ1, hγrk, hγP⟩ := WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S
-    ⟨γ₀.rank, γ₀, hγ₀1, rfl, hγ₀P⟩
-  have hMin : ∀ γ' ∈ γ, ¬ (∀ ξ ∈ aleph1In M.carrier, γ' ∈ ξ → ∀ y ∈ Prodβ.P,
-      ZFSet.pair ξ y ∈ f → ¬ Prodβ.Compat q y) := fun γ' hγ' hP' =>
-    WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-      ⟨γ', isOrdinal_aleph1In.isTransitive _ hγ1 hγ', rfl, hP'⟩ (hγrk ▸ ZFSet.rank_lt_of_mem hγ')
-  have hγΓ : γ ∈ Γ := ZFSet.mem_sep.mpr ⟨hγ1, q, hqW, hγP, hMin⟩
-  exact hγP γStar hγStar1 (hγStarB γ hγΓ) y hyP hγStarY hqy
-
-/-- The poset with one condition is ccc. -/
-theorem pointPoset_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M] : HasCCC M (pointPoset M) :=
-  fun _ hA h ↦ isCountableIn_of_subset hA (pointPoset M).P_mem h.1
-    (isCountableIn_singleton (empty_mem M))
-
-/-- The product of the poset with one condition and a ccc poset is ccc. -/
-theorem pointPoset_prod_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M] {Q : ForcingPoset M}
-    (hQ : HasCCC M Q) : HasCCC M (prodPoset (pointPoset M) Q) := by
-  have h0 := singleton_mem (empty_mem M)
-  refine prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem h0, isCountableIn_singleton h0,
-    fun C hC ↦ ?_, fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ
-  rw [ZFSet.mem_singleton.mp hC]
-  refine ⟨subset_rfl, fun F _ hF _ ↦ ⟨∅, ZFSet.mem_singleton.mpr rfl, fun p hp ↦ ?_⟩⟩
-  rw [ZFSet.mem_singleton.mp (hF hp)]
-  exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
-
-/-- The first factor of a ccc product is ccc. -/
-theorem hasCCC_of_prod {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPoset N}
-    (hp : HasCCC N (prodPoset Q T)) : HasCCC N Q := by
-  intro A hA hanti
-  have hA' := prod_mem hA (singleton_mem T.one_mem)
-  obtain ⟨F, hF, hf, hs⟩ := exists_selector_of_definable hA hA' (P := fun p x ↦
-    ∃ t ∈ ({T.one} : ZFSet.{u}), x = ZFSet.pair p t)
-    ((Delta0Pred.bex_const trans (singleton_mem T.one_mem)
-      (Delta0Pred.isPair trans nonempty 1 0 2)).toDefinable.of_iff fun _ _ ↦ Iff.rfl)
-    fun p hp ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.mem_singleton.mpr rfl⟩, _,
-      ZFSet.mem_singleton.mpr rfl, rfl⟩
-  refine isCountableIn_of_hasInjectionIn hA hA' ⟨F, hF, hf, fun p hp p' hp' q _ h h' ↦ ?_⟩
-    (hp _ hA' ⟨fun x hx ↦ ?_, fun x hx y hy hne hc ↦ ?_⟩)
-  · obtain ⟨t, -, ht⟩ := hs p hp
-    obtain ⟨t', -, ht'⟩ := hs p' hp'
-    rw [apply_eq_of_mem (isFunction_of_isFunc hf) h] at ht
-    rw [apply_eq_of_mem (isFunction_of_isFunc hf) h'] at ht'
-    exact (ZFSet.pair_inj.mp (ht.symm.trans ht')).1
-  · obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
-    exact ZFSet.pair_mem_prod.mpr ⟨hanti.1 hp, ZFSet.mem_singleton.mp ht ▸ T.one_mem_P⟩
-  · obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
-    obtain ⟨q, hq, t', ht', rfl⟩ := ZFSet.mem_prod.mp hy
-    obtain rfl := ZFSet.mem_singleton.mp ht
-    obtain rfl := ZFSet.mem_singleton.mp ht'
-    exact hanti.2 p hp q hq (fun he ↦ hne (he ▸ rfl)) ((prodPoset_compat_iff (hanti.1 hp)
-      T.one_mem_P (hanti.1 hq) T.one_mem_P).mp hc).1
+/-- A sequence of `ω₁` nonempty sets of conditions of a ccc poset, given by a relation `f`, is not
+bounded in every generic extension: some generic filter meets uncountably many of the sets. -/
+theorem HasCCC.false_of_bounded (M : CTM.{u}) (P : ForcingPoset M.carrier) {f : ZFSet.{u}}
+    (hP : HasCCC M.carrier P) (hf : f ∈ M.carrier)
+    (hft : ∀ ξ ∈ aleph1In M.carrier, ∃ y ∈ P.P, ZFSet.pair ξ y ∈ f)
+    (hb : ∀ H, IsGeneric P H → ∃ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ →
+      ∀ y ∈ P.P, ZFSet.pair ξ y ∈ f → y ∉ H) : False := by
+  have hO := aleph1In_mem (M := M.carrier)
+  have hPM := P.P_mem
+  have hle := P.le_mem
+  -- `q` forces that no set with index above `γ` meets the generic filter
+  let B (γ q : ZFSet.{u}) := ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ → ∀ y ∈ P.P, ZFSet.pair ξ y ∈ f →
+    ¬ ∃ r ∈ P.P, ZFSet.pair r q ∈ P.le ∧ ZFSet.pair r y ∈ P.le
+  have hB : Definable2 M.carrier B := by zfdef
+  obtain ⟨W, hW, hWs, hmax⟩ := exists_max_antichain_in_subset P
+    (sep_mem_of_definable (P := fun q ↦ ∃ γ ∈ aleph1In M.carrier, B γ q) (by zfdef [hB]) hPM)
+    ZFSet.sep_subset
+  obtain ⟨hW, hWa⟩ := (mem_antichainsIn P).mp hW
+  -- a common bound for a maximal antichain of such conditions
+  obtain ⟨β, hβ, hWβ⟩ := exists_countable_bound (R := fun q γ ↦ B γ q) hW (hP W hW hWa)
+    (by zfdef [hB]) fun q hq ↦ (ZFSet.mem_sep.mp (hWs hq)).2
+  obtain ⟨y, hy, hyf⟩ := hft β hβ
+  obtain ⟨H, hH, hyH⟩ := exists_generic M P hy
+  obtain ⟨γ, hγ, hγH⟩ := hb H hH
+  have hγM := M.model.trans hO hγ
+  obtain ⟨p, hp, hpy, h⟩ := hH.exists_decides hyH (Q := fun q ↦ ∃ ξ ∈ aleph1In M.carrier, γ ∈ ξ ∧
+    ∃ y ∈ P.P, ZFSet.pair ξ y ∈ f ∧ ZFSet.pair q y ∈ P.le) (by zfdef)
+  have hpB : B γ p := fun ξ hξ hγξ y hy hyf ⟨r, hr, hrp, hry⟩ ↦ by
+    rcases h with ⟨ξ, hξ, hγξ, y, hy, hyf, hpy⟩ | h
+    · exact hγH ξ hξ hγξ y hy hyf (hH.upward hp hy hpy)
+    · exact h r hr hrp ⟨ξ, hξ, hγξ, y, hy, hyf, hry⟩
+  obtain ⟨q, hq, r, hr, hrp, hrq⟩ := hmax p (ZFSet.mem_sep.mpr ⟨hH.subset hp, γ, hγ, hpB⟩)
+  obtain ⟨δ, hδ, hδq⟩ := hWβ q hq
+  exact hδq β hβ hδ y hy hyf ⟨r, hr, hrq, P.le_trans hrp hpy⟩
 
 /-- Some generic filter of a ccc poset contains uncountably many terms of a sequence of `ω₁`
 conditions, with indices in a given uncountable set. -/
@@ -503,47 +125,136 @@ theorem exists_generic_uncountable (M : CTM.{u}) (P : ForcingPoset M.carrier)
     ∃ (G : Set ZFSet.{u}) (hG : IsGeneric P G), ∃ A ∈ (M.extend P hG).carrier, A ⊆ W ∧
       ¬ IsCountableIn (M.extend P hG).carrier A ∧ ∀ c ∈ A, apply g c ∈ G := by
   have h1 := aleph1In_mem (M := M.carrier)
-  have hWu := unbounded_of_uncountable_aleph1 hW hWs hWc
-  have hgp {c : ZFSet.{u}} (hc : c ∈ W) : ZFSet.pair c (apply g c) ∈ g :=
-    pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸ hWs hc)
+  have hPM := P.P_mem
+  have hgp {c : ZFSet.{u}} (hc : c ∈ W) := apply_mem_codomain hgf (hWs hc)
   by_contra! hno
-  refine fsIter_prod_succ_contra M P hP
-    (f := ZFSet.sep (fun z ↦ ∃ c ∈ W, ∃ ξ ∈ aleph1In M.carrier,
-      ∃ y ∈ P.P, z = ZFSet.pair ξ y ∧ ξ ∈ c ∧ ZFSet.pair c y ∈ g)
-      (ZFSet.prod (aleph1In M.carrier) P.P)) ?_ (fun ξ hξ ↦ ?_) fun G hG ↦ ?_
-  · have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 (PureDelta0.bex 5
-      ((PureDelta0.isPair 1 0 3).and ((PureDelta0.mem 1 2).and (PureDelta0.pair_mem 2 0 7)))))
-    exact sep_mem_of_definable ((hraw.toDefinable1 (M := M.carrier)
-      [W, aleph1In M.carrier, P.P, g] (by simp [hW, h1, P.P_mem, hg])).of_iff
-        fun _ _ ↦ Iff.rfl) (prod_mem h1 P.P_mem)
-  · obtain ⟨c, hc, hξc⟩ := hWu ξ hξ
-    have hy := apply_mem_codomain hgf (hWs hc)
-    exact ⟨_, hy, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩, c, hc, ξ, hξ, _, hy, rfl,
-      hξc, hgp hc⟩⟩
+  -- the `ξ`-th set consists of the terms with index above `ξ`
+  refine hP.false_of_bounded M P (f := ZFSet.sep (fun z ↦ ∃ c ∈ W, ∃ ξ ∈ c,
+      z = ZFSet.pair ξ (apply g c)) (ZFSet.prod (aleph1In M.carrier) P.P))
+    (sep_mem_of_definable (by zfdef) (prod_mem h1 hPM)) (fun ξ hξ ↦ ?_) fun G hG ↦ ?_
+  · obtain ⟨c, hc, hξc⟩ := unbounded_of_uncountable_aleph1 hW hWs hWc ξ hξ
+    exact ⟨_, hgp hc, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hgp hc⟩, c, hc, ξ, hξc, rfl⟩⟩
   · have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension _ hG.one_mem
+    have hGM : genericSet P G ∈ (M.extend P hG).carrier :=
+      genericSet_mem_genericExtension P hG.toIsFilter
+    have hgN := hsub hg
+    have hA : ZFSet.sep (fun c ↦ apply g c ∈ genericSet P G) W ∈ (M.extend P hG).carrier :=
+      sep_mem_of_definable (by zfdef) (hsub hW)
+    have hAc := by_contra fun hAc ↦
+      have ⟨c, hc, h⟩ := hno G hG _ hA ZFSet.sep_subset hAc
+      h ((mem_genericSet hG.subset).mp (ZFSet.mem_sep.mp hc).2)
     have hκ := ccc_aleph1In_eq M P hP hG
-    let A := ZFSet.sep (fun c ↦ ∃ y ∈ genericSet P G, ZFSet.pair c y ∈ g) W
-    have hA : A ∈ (M.extend P hG).carrier :=
-      sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.pair_mem 1 0 3)).toDefinable1
-        (M := (M.extend P hG).carrier) [genericSet P G, g] fun z hz ↦ by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl
-          exacts [genericSet_mem_genericExtension P hG.toIsFilter, hsub hg]).of_iff
-            fun _ _ ↦ Iff.rfl) (hsub hW)
-    have hAG (c : ZFSet.{u}) (hc : c ∈ A) : apply g c ∈ G := by
-      obtain ⟨-, y, hy, hcy⟩ := ZFSet.mem_sep.mp hc
-      rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hcy]
-      exact (mem_genericSet hG.subset).mp hy
-    have hAc : IsCountableIn (M.extend P hG).carrier A := by
-      by_contra hAc
-      obtain ⟨c, hc, h⟩ := hno G hG A hA ZFSet.sep_subset hAc
-      exact h (hAG c hc)
     obtain ⟨b, hb, hAb⟩ := exists_bound_of_isCountableIn_aleph1 hA
       (hκ.symm ▸ ZFSet.sep_subset.trans hWs) hAc
     refine ⟨b, hκ ▸ hb, fun ξ _ hbξ y _ hy hyG ↦ ?_⟩
-    obtain ⟨-, c, hc, ξ', -, y', -, he, hξc, hcy⟩ := ZFSet.mem_sep.mp hy
+    obtain ⟨-, c, hc, ξ', hξc, he⟩ := ZFSet.mem_sep.mp hy
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    have hcb := hAb c (ZFSet.mem_sep.mpr ⟨hc, y, (mem_genericSet hG.subset).mpr hyG, hcy⟩)
-    exact ZFSet.mem_asymm hbξ ((isOrdinal_aleph1In.mem hb).isTransitive.mem_trans hξc hcb)
+    exact ZFSet.mem_asymm hbξ ((isOrdinal_aleph1In.mem hb).mem_trans hξc
+      (hAb c (ZFSet.mem_sep.mpr ⟨hc, (mem_genericSet hG.subset).mpr hyG⟩)))
+
+/-! ### Products and extensions -/
+
+variable {M : CTM.{u}} {P Q T : ForcingPoset M.carrier}
+
+/-- If the product of `Q` and `T` is ccc then `Q` has no uncountable antichain in the
+extensions by `T`. -/
+theorem thinIn_of_prod_hasCCC (hT : HasCCC M.carrier T) (h : HasCCC M.carrier (prodPoset Q T))
+    {H : Set ZFSet.{u}} (hH : IsGeneric T H) : ThinIn (M.extend T hH).carrier Q := by
+  intro A hA hAQ hanti
+  by_contra hu
+  have h1 := aleph1In_mem (M := M.carrier)
+  have hQM := Q.P_mem
+  have hQl := Q.le_mem
+  have hTM := T.P_mem
+  have hTl := T.le_mem
+  obtain ⟨f, hf, hfi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hu
+  rw [ccc_aleph1In_eq M T hT hH] at hfi
+  obtain ⟨E, hE, hEl, hEf⟩ := exists_decisions M T hH hf (prod_mem h1 hQM)
+  -- some condition of the filter forces that different values are incompatible
+  obtain ⟨t₀, ht₀, -, h₀⟩ := hH.exists_decides hH.one_mem (Q := fun t ↦ ∃ ξ ∈ aleph1In M.carrier,
+    ∃ η ∈ aleph1In M.carrier, ¬ ξ = η ∧ ∃ p ∈ Q.P, ∃ q ∈ Q.P,
+      ZFSet.pair t (ZFSet.pair ξ p) ∈ E ∧ ZFSet.pair t (ZFSet.pair η q) ∈ E ∧
+        ∃ r ∈ Q.P, ZFSet.pair r p ∈ Q.le ∧ ZFSet.pair r q ∈ Q.le) (by zfdef)
+  replace h₀ := h₀.resolve_left fun ⟨ξ, hξ, η, hη, hne, p, hp, q, hq, hξp, hηq, hc⟩ ↦ by
+    have hm {ξ p : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) (hp : p ∈ Q.P)
+        (h : ZFSet.pair t₀ (ZFSet.pair ξ p) ∈ E) : ZFSet.pair ξ p ∈ f :=
+      (hEf _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hp⟩)).mpr ⟨t₀, ht₀, h⟩
+    have hpA := (ZFSet.pair_mem_prod.mp (hfi.1.1 (hm hξ hp hξp))).2
+    have hqA := (ZFSet.pair_mem_prod.mp (hfi.1.1 (hm hη hq hηq))).2
+    refine hne (hfi.2 ξ hξ η hη p hpA (hm hξ hp hξp) ?_)
+    obtain rfl : p = q := by_contra fun hne ↦ hanti p hpA q hqA hne hc
+    exact hm hη hq hηq
+  have ht₀M := M.model.trans hTM (hH.subset ht₀)
+  -- conditions below it which decide the values form an antichain of the product
+  refine not_isCountableIn_aleph1In (M := M.carrier) (h.countable_of_incompatible h1
+    (R := fun ξ x ↦ ∃ q ∈ Q.P, ∃ t ∈ T.P, x = ZFSet.pair q t ∧ ZFSet.pair t t₀ ∈ T.le ∧
+      ZFSet.pair t (ZFSet.pair ξ q) ∈ E) (by zfdef) (fun ξ hξ ↦ ?_) ?_)
+  · obtain ⟨p, hp, -⟩ := hfi.1.2 ξ hξ
+    have hpQ := hAQ (ZFSet.pair_mem_prod.mp (hfi.1.1 hp)).2
+    obtain ⟨s, hs, hsE⟩ := (hEf _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hpQ⟩)).mp hp
+    obtain ⟨t, ht, h₀, h₁⟩ := hH.directed ht₀ hs
+    exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hpQ, hH.subset ht⟩, p, hpQ, t, hH.subset ht, rfl, h₀,
+      hEl _ _ _ h₁ hsE⟩
+  · rintro ξ hξ η hη _ - _ - ⟨q, hq, t, ht, rfl, h₁, hE₁⟩ ⟨q', hq', t', ht', rfl, -, hE₂⟩ hc
+    obtain ⟨hc, w, hw, hwt, hwt'⟩ := (prodPoset_compat_iff hq ht hq' ht').mp hc
+    by_contra hne
+    exact h₀ w hw (T.le_trans hwt h₁)
+      ⟨ξ, hξ, η, hη, hne, q, hq, q', hq', hEl _ _ _ hwt hE₁, hEl _ _ _ hwt' hE₂, hc⟩
+
+/-- If the product of a ccc poset with `T` is ccc, then `T` is ccc in the extensions. -/
+theorem lift_hasCCC_of_prod (hP : HasCCC M.carrier P) (h : HasCCC M.carrier (prodPoset P T))
+    {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
+    HasCCC (M.extend P hK).carrier (T.lift (subset_genericExtension _ hK.one_mem)) :=
+  fun A hA h' ↦ thinIn_of_prod_hasCCC hP (CoherentTree.prod_hasCCC_comm h) hK A hA h'.1 h'.2
+
+/-- If `Q` has no uncountable antichain in the extensions by the ccc poset `T`, then the product
+of the two is ccc. -/
+theorem prod_hasCCC_of_thinIn (hT : HasCCC M.carrier T)
+    (h : ∀ H (hH : IsGeneric T H), ThinIn (M.extend T hH).carrier Q) :
+    HasCCC M.carrier (prodPoset Q T) := by
+  intro A hA hanti
+  by_contra hu
+  have hO := aleph1In_mem (M := M.carrier)
+  have hQM := Q.P_mem
+  have hTM := T.P_mem
+  obtain ⟨f, hf, hff, hfi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hu
+  have hfA {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) := apply_mem_codomain hff hξ
+  -- the second coordinates of an uncountable antichain
+  refine hT.false_of_bounded M T (f := ZFSet.sep (fun z ↦ ∃ ξ ∈ aleph1In M.carrier, ∃ q ∈ Q.P,
+      ∃ t ∈ T.P, z = ZFSet.pair ξ t ∧ apply f ξ = ZFSet.pair q t)
+      (ZFSet.prod (aleph1In M.carrier) T.P))
+    (sep_mem_of_definable (by zfdef) (prod_mem hO hTM)) (fun ξ hξ ↦ ?_) fun H hH ↦ ?_
+  · obtain ⟨q, hq, t, ht, he⟩ := ZFSet.mem_prod.mp (hanti.1 (hfA hξ))
+    exact ⟨t, ht, ZFSet.mem_sep.mpr
+      ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, ht⟩, ξ, hξ, q, hq, t, ht, rfl, he⟩⟩
+  have hsub : M.carrier ⊆ (M.extend T hH).carrier := subset_genericExtension _ hH.one_mem
+  have hκ := ccc_aleph1In_eq M T hT hH
+  have hHN : genericSet T H ∈ (M.extend T hH).carrier :=
+    genericSet_mem_genericExtension T hH.toIsFilter
+  have hHm {t : ZFSet.{u}} : t ∈ genericSet T H ↔ t ∈ H := mem_genericSet hH.subset
+  have hfN := hsub hf
+  have hQN := hsub hQM
+  -- the indices whose second coordinate is in the filter have incompatible first coordinates
+  have hI : ZFSet.sep (fun ξ ↦ ∃ q ∈ Q.P, ∃ t ∈ genericSet T H, apply f ξ = ZFSet.pair q t)
+      (aleph1In M.carrier) ∈ (M.extend T hH).carrier :=
+    sep_mem_of_definable (by zfdef) (hsub hO)
+  have hIc := HasCCC.countable_of_incompatible (P := Q.lift hsub)
+    (fun A hA h' ↦ h H hH A hA h'.1 h'.2) hI
+    (R := fun ξ q ↦ ∃ t ∈ genericSet T H, apply f ξ = ZFSet.pair q t) (by zfdef)
+    (fun ξ hξ ↦ (ZFSet.mem_sep.mp hξ).2) fun ξ hξ η hη p hp q hq ⟨t, ht, he⟩ ⟨s, hs, he'⟩ hc ↦ by
+      have hξ := (ZFSet.mem_sep.mp hξ).1
+      have hη := (ZFSet.mem_sep.mp hη).1
+      refine IsInjection.apply_inj ⟨hff, hfi⟩ hξ hη (by_contra fun hne ↦ ?_)
+      refine hanti.2 _ (hfA hξ) _ (hfA hη) hne ?_
+      rw [he, he']
+      exact (prodPoset_compat_iff (P := Q) (Q := T) hp (hH.subset (hHm.mp ht)) hq
+        (hH.subset (hHm.mp hs))).mpr
+        ⟨hc, hH.compat (hHm.mp ht) (hHm.mp hs)⟩
+  obtain ⟨γ, hγ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hI
+    (hκ.symm ▸ ZFSet.sep_subset) hIc
+  refine ⟨γ, hκ ▸ hγ, fun ξ hξ hγξ t _ hξt htH ↦ ?_⟩
+  obtain ⟨-, ξ', -, q, hq, t', -, he, hft⟩ := ZFSet.mem_sep.mp hξt
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+  exact ZFSet.mem_asymm hγξ (hb ξ (ZFSet.mem_sep.mpr ⟨hξ, q, hq, t, hHm.mpr htH, hft⟩))
 
 end TopologyByExample.Forcing

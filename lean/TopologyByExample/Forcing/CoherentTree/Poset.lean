@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.Definability.Choice

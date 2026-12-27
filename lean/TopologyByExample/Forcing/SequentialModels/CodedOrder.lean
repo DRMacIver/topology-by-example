@@ -28,7 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.NamedOrder
 
 open TransitiveModel ProperIteration PartitionForcing
-open TreePoset (zfNat_mem)
+
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 

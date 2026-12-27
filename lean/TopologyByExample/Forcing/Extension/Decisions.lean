@@ -30,6 +30,16 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
+/-- Definability of "`p` forces `x̌ ∈ τ`" for a fixed name `τ`. -/
+theorem definable2_forcesCheckMem {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+    {τ : ZFSet.{u}} (hτM : τ ∈ M) :
+    Definable2 M (fun q y => ForcesMem poset q (check poset.one y) τ) := by
+  have hf := ((definable3_forcesMem poset).reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).spec hτM
+  refine (DefinablePred.ex (((definable2_check poset.one_mem).reindex
+    (fun | 0 => 2 | _ => 0)).and (hf.reindex (fun | 0 => 1 | _ => 0)))).of_iff fun ρ hρ ↦ ?_
+  change (∃ c ∈ M, c = check poset.one (ρ 1) ∧ ForcesMem poset (ρ 0) c τ) ↔ _
+  exact ⟨fun ⟨_, _, rfl, hf⟩ ↦ hf, fun h ↦ ⟨_, check_mem poset.one_mem (hρ 1), rfl, h⟩⟩
+
 /-- Definability of "`x ∈ X` and `p` forces `x̌ ∈ τ`". -/
 theorem definable3_forcesMem_check (M : CTM.{u}) (P : ForcingPoset M.carrier)
     {X : ZFSet.{u}} (hXM : X ∈ M.carrier) :

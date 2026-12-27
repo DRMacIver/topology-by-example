@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Superset
 public import TopologyByExample.Forcing.Preservation.Closed
+public import TopologyByExample.Forcing.Preservation.PartialFunctions
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -21,10 +23,8 @@ partial functions from `κ` to `A` with domain bounded in `κ`, ordered by rever
 * `Collapse.result`: the extension has no new sequences of ground-model elements of length less
   than `κ`, the cardinal `κ` stays regular, and `A` has size at most `κ`.
 
-The order construction follows the internal power collapse written by
-Claude (Anthropic's AI model) under the direction of David R. MacIver.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -68,70 +68,32 @@ theorem empty_condition (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A 
     ⟨fun _ h => (notMem_empty _ h).elim, fun _ _ _ h => (notMem_empty _ h).elim⟩,
     ∅, hr.2.1 omega_zero, fun _ _ _ _ h => (notMem_empty _ h).elim⟩
 
-theorem order_iff {C : ZFSet.{u}} :
-    pair p q ∈ pairSep (fun a b => b ⊆ a) C C ↔ p ∈ C ∧ q ∈ C ∧ q ⊆ p := by
-  rw [mem_pairSep]
-  refine ⟨?_, fun ⟨hp, hq, hs⟩ => ⟨_, hp, _, hq, rfl, hs⟩⟩
-  rintro ⟨x, hx, y, hy, he, hs⟩
-  obtain ⟨rfl, rfl⟩ := pair_inj.mp he
-  exact ⟨hx, hy, hs⟩
-
 /-- The Lévy collapse of A to κ. -/
-def poset (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A ∈ M) : ForcingPoset M where
-  P := conditions M κ A
-  le := pairSep (fun p q => q ⊆ p) (conditions M κ A) (conditions M κ A)
-  one := ∅
-  P_mem := conditions_mem hk ha
-  le_mem := pairSep_mem ((PureDelta0.subset 1 0).toDefinablePred.of_iff fun _ _ => Iff.rfl)
-    (conditions_mem hk ha) (conditions_mem hk ha)
-  one_mem := empty_mem M
-  one_mem_P := empty_condition hk hr ha
-  le_subset := by
-    intro z hz
-    obtain ⟨p, hp, q, hq, rfl, _⟩ := mem_pairSep.mp hz
-    exact pair_mem_prod.mpr ⟨hp, hq⟩
-  le_refl := fun _ hp => order_iff.mpr ⟨hp, hp, fun _ h => h⟩
-  le_trans := fun _ _ _ h k => order_iff.mpr
-    ⟨(order_iff.mp h).1, (order_iff.mp k).2.1, fun _ hx =>
-      (order_iff.mp h).2.2 ((order_iff.mp k).2.2 hx)⟩
-  le_one := fun _ hp => order_iff.mpr ⟨hp, empty_condition hk hr ha, empty_subset _⟩
+def poset (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A ∈ M) : ForcingPoset M :=
+  supersetPoset (conditions_mem hk ha) (empty_condition hk hr ha) fun _ _ ↦ empty_subset _
 
 theorem le_iff (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A ∈ M) :
     (poset hk hr ha).Le p q ↔ p ∈ conditions M κ A ∧ q ∈ conditions M κ A ∧ q ⊆ p :=
-  order_iff
+  supersetPoset_le
 
 theorem contains_value (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A ∈ M)
     (hp : p ∈ (poset hk hr ha).P) {a : ZFSet.{u}} (h : a ∈ A) :
     ∃ r ∈ (poset hk hr ha).P, (poset hk hr ha).Le r p ∧ ∃ i ∈ κ, pair i a ∈ r := by
   obtain ⟨hpM, hs, hu, β, hb, hd⟩ := (mem_conditions hk ha).mp hp
-  have hf (x) (hx : pair β x ∈ p) : False :=
-    mem_irrefl _ (hd β hb x (pair_mem_prod.mp (hs hx)).2 hx)
-  let r := insert (pair β a) p
-  have hcase (x y) (he : pair x y ∈ r) : (x = β ∧ y = a) ∨ pair x y ∈ p :=
-    (mem_insert_iff.mp he).imp_left pair_inj.mp
-  have hrp : r ∈ conditions M κ A := by
-    refine (mem_conditions hk ha).mpr
-      ⟨insert_mem (pair_mem (trans hk hb) (trans ha h)) hpM, fun x hx => ?_,
-        ⟨fun x hx => ?_, fun x y z hxy hxz => ?_⟩,
-        insert β β, (isLimitOrdinal_of_isCardinalIn hk hr.1 hr.2.1).2.2 _ hb,
-        fun x hx y hy hxy => ?_⟩
+  have hβ : β ∉ dom p := fun hx ↦
+    let ⟨x, hx⟩ := mem_dom.mp hx; mem_irrefl _ (hd β hb x (pair_mem_prod.mp (hs hx)).2 hx)
+  have hrp : insert (pair β a) p ∈ conditions M κ A := by
+    refine (mem_conditions hk ha).mpr ⟨insert_mem (pair_mem (trans hk hb) (trans ha h)) hpM,
+      fun x hx => ?_, isFunction_insert_pair hu hβ,
+      insert β β, (isLimitOrdinal_of_isCardinalIn hk hr.1 hr.2.1).2.2 _ hb,
+      fun x hx y hy hxy => ?_⟩
     · rcases mem_insert_iff.mp hx with rfl | hx
       · exact pair_mem_prod.mpr ⟨hb, h⟩
       · exact hs hx
-    · rcases mem_insert_iff.mp hx with rfl | hx
-      · exact ⟨β, a, rfl⟩
-      · exact hu.1 x hx
-    · rcases hcase x y hxy with ⟨rfl, rfl⟩ | hxy'
-      · rcases hcase x z hxz with ⟨_, rfl⟩ | hxz'
-        · rfl
-        · exact (hf _ hxz').elim
-      · rcases hcase x z hxz with ⟨rfl, rfl⟩ | hxz'
-        · exact (hf _ hxy').elim
-        · exact hu.2 x y z hxy' hxz'
-    · rcases hcase x y hxy with ⟨he, _⟩ | he
-      · exact mem_insert_iff.mpr (Or.inl he)
+    · rcases mem_insert_iff.mp hxy with he | he
+      · exact mem_insert_iff.mpr (Or.inl (pair_inj.mp he).1)
       · exact mem_insert_of_mem _ (hd _ hx _ hy he)
-  exact ⟨r, hrp, (le_iff hk hr ha).mpr ⟨hrp, hp, fun _ hx => mem_insert_of_mem _ hx⟩,
+  exact ⟨_, hrp, (le_iff hk hr ha).mpr ⟨hrp, hp, fun _ hx => mem_insert_of_mem _ hx⟩,
     β, hb, mem_insert _ _⟩
 
 variable {f δ : ZFSet.{u}}
@@ -156,34 +118,31 @@ private theorem common_bound (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha
 theorem closed (hk : κ ∈ M) (hr : IsRegularCardinalIn M κ) (ha : A ∈ M) :
     ClosedBelow (poset hk hr ha) κ := by
   intro δ hd f hf hu hm
+  have hran (p) (h : p ∈ ran f) : ∃ i ∈ δ, p = apply f i := by
+    obtain ⟨i, hi, h⟩ := (mem_ran_iff (isFunction_of_isFunc hu)).mp h
+    exact ⟨i, dom_eq_of_isFunc hu ▸ hi, h⟩
   have hinv {z : ZFSet.{u}} : z ∈ sUnion (ran f) ↔ ∃ i ∈ δ, z ∈ apply f i := by
-    constructor
-    · intro hz
-      obtain ⟨p, hp, hz⟩ := mem_sUnion.mp hz
-      obtain ⟨i, hi⟩ := mem_ran.mp hp
-      exact ⟨i, (pair_mem_prod.mp (hu.1 hi)).1,
-        (apply_eq_of_mem (isFunction_of_isFunc hu) hi).symm ▸ hz⟩
-    · rintro ⟨i, hi, hz⟩
-      have hi' := pair_apply_mem (isFunction_of_isFunc hu) ((dom_eq_of_isFunc hu).symm ▸ hi)
-      exact mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨i, hi'⟩, hz⟩
+    refine mem_sUnion.trans ⟨fun ⟨p, hp, hz⟩ => ?_, fun ⟨i, hi, hz⟩ => ⟨_, ?_, hz⟩⟩
+    · obtain ⟨i, hi, rfl⟩ := hran p hp
+      exact ⟨i, hi, hz⟩
+    · exact (mem_ran_iff (isFunction_of_isFunc hu)).mpr
+        ⟨i, (dom_eq_of_isFunc hu).symm ▸ hi, rfl⟩
   have hp (i) (hi : i ∈ δ) := (mem_conditions hk ha).mp (apply_mem_codomain hu hi)
   have hsub (i) (hi : i ∈ δ) (j) (hj : j ∈ i) : apply f j ⊆ apply f i :=
     ((le_iff hk hr ha).mp (hm i hi j hj)).2.2
   obtain ⟨β, hb, h⟩ := common_bound hk hr ha hd hf hu
   have hq : sUnion (ran f) ∈ conditions M κ A := by
     refine (mem_conditions hk ha).mpr ⟨sUnion_mem (ran_mem hf), fun z hz => ?_,
-      ⟨fun z hz => ?_, fun x y z hxy hxz => ?_⟩, β, hb, fun x hx a hy he => ?_⟩
+      isFunction_sUnion (fun p hp' => ?_) fun p hp' q hq => ?_, β, hb, fun x hx a hy he => ?_⟩
     · obtain ⟨i, hi, hz⟩ := hinv.mp hz
       exact (hp i hi).2.1 hz
-    · obtain ⟨i, hi, hz⟩ := hinv.mp hz
-      exact (hp i hi).2.2.1.1 _ hz
-    · obtain ⟨i, hi, hxy⟩ := hinv.mp hxy
-      obtain ⟨j, hj, hxz⟩ := hinv.mp hxz
+    · obtain ⟨i, hi, rfl⟩ := hran p hp'
+      exact (hp i hi).2.2.1
+    · obtain ⟨i, hi, rfl⟩ := hran p hp'
+      obtain ⟨j, hj, rfl⟩ := hran q hq
       have ho := hr.1.1.mem hd
-      rcases (ho.mem hi).mem_trichotomous (ho.mem hj) with hij | rfl | hji
-      · exact (hp j hj).2.2.1.2 x y z (hsub j hj i hij hxy) hxz
-      · exact (hp i hi).2.2.1.2 x y z hxy hxz
-      · exact (hp i hi).2.2.1.2 x y z hxy (hsub i hi j hji hxz)
+      rcases (ho.mem hi).mem_trichotomous (ho.mem hj) with h | rfl | h
+      exacts [.inl (hsub j hj i h), .inl subset_rfl, .inr (hsub i hi j h)]
     · obtain ⟨i, hi, he⟩ := hinv.mp he
       exact h i hi x hx a hy he
   exact ⟨_, hq, fun i hi => (le_iff hk hr ha).mpr
@@ -195,36 +154,10 @@ variable {M : CTM.{u}} {κ A : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 theorem injection (hk : κ ∈ M.carrier) (hr : IsRegularCardinalIn M.carrier κ)
     (ha : A ∈ M.carrier) (hg : IsGeneric (poset hk hr ha) G) :
-    HasInjectionIn (M.extend (poset hk hr ha) hg).carrier A κ := by
-  let P := poset hk hr ha
-  let N := (M.extend P hg).carrier
-  have hs : M.carrier ⊆ N := subset_genericExtension P hg.one_mem
-  let F := sUnion (genericSet P G)
-  have hf : F ∈ N := sUnion_mem (genericSet_mem_genericExtension P hg.toIsFilter)
-  have he {z : ZFSet.{u}} : z ∈ F ↔ ∃ p ∈ G, z ∈ p := by
-    rw [mem_sUnion]
-    exact exists_congr fun _ => and_congr_left fun _ => mem_genericSet hg.subset
-  have honto (a) (h : a ∈ A) : ∃ i ∈ κ, pair i a ∈ F := by
-    have hq : Definable1 M.carrier (fun p => ∃ i ∈ κ, pair i a ∈ p) := by
-      have h' : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ i ∈ ρ 1, pair i (ρ 2) ∈ ρ 0) :=
-        PureDelta0.bex 1 (PureDelta0.pair_mem 0 3 1)
-      exact (h'.toDefinable1 (M := M.carrier) [κ, a] (by simp [hk, trans ha h])).of_iff
-        fun _ _ => Iff.rfl
-    obtain ⟨p, hp, ⟨i, hi, hi'⟩, _⟩ := hg.meets_definable_denseBelow hg.one_mem hq
-      fun _ hp _ => contains_value hk hr ha hp h
-    exact ⟨i, hi, he.mpr ⟨p, hp, hi'⟩⟩
-  have hfun (i a b) (hia : pair i a ∈ F) (hib : pair i b ∈ F) : a = b := by
-    obtain ⟨p, hp, hp'⟩ := he.mp hia
-    obtain ⟨q, hq, hq'⟩ := he.mp hib
-    obtain ⟨r, hrg, hrp, hrq⟩ := hg.directed hp hq
-    have hu := ((mem_conditions hk ha).mp (hg.subset hrg)).2.2.1
-    exact hu.2 i a b (((le_iff hk hr ha).mp hrp).2.2 hp') (((le_iff hk hr ha).mp hrq).2.2 hq')
-  have hd : Definable2 N (fun a i => pair i a ∈ F) :=
-    (Delta0Pred.pair_mem_const trans nonempty hf 1 0).toDefinable
-  obtain ⟨g, hgn, hu, hx⟩ := exists_selector_of_definable (hs ha) (hs hk) hd honto
-  refine ⟨g, hgn, hu, fun x hxa y hya i _ hxi hyi => hfun i x y ?_ ?_⟩
-  · exact apply_eq_of_mem (isFunction_of_isFunc hu) hxi ▸ hx x hxa
-  · exact apply_eq_of_mem (isFunction_of_isFunc hu) hyi ▸ hx y hya
+    HasInjectionIn (M.extend (poset hk hr ha) hg).carrier A κ :=
+  hasInjectionIn_of_generic_function M hk ha (fun _ hp ↦ ((mem_conditions hk ha).mp hp).2.2.1)
+    (fun h ↦ ((le_iff hk hr ha).mp h).2.2) (fun _ hp _ h ↦
+      let ⟨r, _, hr, hi⟩ := contains_value hk hr ha hp h; ⟨r, hr, hi⟩) hg
 
 /-- Uniform preservation and collapse, for every generic. -/
 theorem result (hk : κ ∈ M.carrier) (hr : IsRegularCardinalIn M.carrier κ)

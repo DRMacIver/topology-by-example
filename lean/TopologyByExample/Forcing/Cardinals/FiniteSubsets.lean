@@ -169,7 +169,7 @@ theorem finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
 /-- Every finite subset in an outer model `N ⊇ M` of a ground-model set `A ∈ M` belongs to
 `finSubsetsIn M A`. -/
 theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
-    [TransitiveModel N] {A F : ZFSet.{u}} (hAM : A ∈ M) (_ : F ∈ N)
+    {A F : ZFSet.{u}} (hAM : A ∈ M) (_ : F ∈ N)
     (hFA : F ⊆ A) (hFin : IsFiniteIn N F) : F ∈ finSubsetsIn M A := by
   obtain ⟨b, hb, hf, hi⟩ := exists_isFiniteIn_of_finite (M := M) hFin.finite fun x hx ↦
     TransitiveModel.trans hAM (hFA hx)

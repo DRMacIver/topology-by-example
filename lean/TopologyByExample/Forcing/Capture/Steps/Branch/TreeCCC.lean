@@ -54,8 +54,10 @@ theorem tall : Tall V (aleph1In V) π := by
     obtain ⟨-, -, α, ha, ⟨k, hk, he⟩, -⟩ := (mem_order H.levels).mp (hA.1 hp)
     obtain ⟨x, hx, -, n, hn, hh⟩ := (H.level _ ha).1 _ hk
     exact ⟨_, hn, _, hx, _, ha, _, hk, he, hh⟩)
-  obtain ⟨n, hn, hb, hu'⟩ := exists_uncountable_fiber ha omega_mem hf hff hu isCountableIn_omega
+  obtain ⟨n, hn, hu'⟩ := pigeonhole_uncountable_to_countable ha omega_mem hf hu
+    isCountableIn_omega hff
   have hn' : n ∈ V := trans omega_mem hn
+  have hb : ZFSet.sep (fun p ↦ ZFSet.pair p n ∈ f) A ∈ V := sep_mem_of_definable (by zfdef) ha
   have d : Definable2 V fun p x ↦ Seen p x n := by zfdef [hd]
   obtain ⟨g, hg, hgg, hg'⟩ := exists_selector_of_definable hb hs d (by
     intro p hp

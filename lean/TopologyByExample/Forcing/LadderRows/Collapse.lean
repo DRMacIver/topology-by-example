@@ -40,7 +40,6 @@ theorem NoNewAleph1Sequences.ladderUniformisationIn {M N : Set ZFSet.{u}} [Trans
   refine ⟨E, hEN, l, h.subset hl, ⟨h1 ▸ hS.1, fun C hC hCc ↦ ?_⟩, hL, fun F hF hFf ↦ ?_⟩
   · have hCs : C ⊆ aleph1In M := h1 ▸ hCc.1
     refine hS.2 C (h.small_mem hC hw hCs (hsm hC hCs)).1 ?_
-    unfold IsClubIn IsClubInAt at hCc ⊢
     rwa [h1] at hCc
   · have hP : Definable2 N fun d g ↦ g = apply F d := by
       have hp : PureFormula fun (_ : Set ZFSet.{u}) ρ ↦ ρ 2 = apply (ρ 0) (ρ 1) := .isApply 0 1 2

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
-public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Tower
 public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
@@ -824,10 +823,11 @@ theorem ladderAvoidPoset_hasCCC {L : ZFSet.{u}} (hLM : L ∈ M)
   let ASet := ran fstW
   have hASetM : ASet ∈ M := ran_mem hFstWM
   by_cases hACnt : IsCountableIn M ASet
-  · obtain ⟨a, _, hFibM, hFibUnc⟩ :=
-      exists_uncountable_fiber hWM hASetM hFstWM hFstFunc hWUnc hACnt
+  · obtain ⟨a, haA, hFibUnc⟩ :=
+      pigeonhole_uncountable_to_countable hWM hASetM hFstWM hWUnc hACnt hFstFunc
+    have haM := TransitiveModel.trans hASetM haA
     let Fib := ZFSet.sep (fun p => ZFSet.pair p a ∈ fstW) W
-    change Fib ∈ M at hFibM
+    have hFibM : Fib ∈ M := TransitiveModel.sep_mem_of_definable (by zfdef) hWM
     change ¬ IsCountableIn M Fib at hFibUnc
     have hEx2 : ∃ p₁ ∈ Fib, ∃ p₂ ∈ Fib, p₁ ≠ p₂ := by
       rcases ZFSet.eq_empty_or_nonempty Fib with h0 | ⟨p₁, hp₁⟩
@@ -907,10 +907,11 @@ theorem ladderAvoidPoset_hasCCC {L : ZFSet.{u}} (hLM : L ∈ M)
         (((mem_finSubsetsIn limAleph1In_mem).mp
           (ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp hpF).1).2).2.1 hα)
     by_cases hFCnt : IsCountableIn M FSet
-    · obtain ⟨FStar, hFStarF, hW₂M, hW₂Unc⟩ :=
-        exists_uncountable_fiber hW₁M hFSetM hSndM hSndFunc hW₁Unc hFCnt
+    · obtain ⟨FStar, hFStarF, hW₂Unc⟩ :=
+        pigeonhole_uncountable_to_countable hW₁M hFSetM hSndM hW₁Unc hFCnt hSndFunc
+      have hFStarM := TransitiveModel.trans hFSetM hFStarF
       let W₂ := ZFSet.sep (fun p => ZFSet.pair p FStar ∈ sndW₁) W₁
-      change W₂ ∈ M at hW₂M
+      have hW₂M : W₂ ∈ M := TransitiveModel.sep_mem_of_definable (by zfdef) hW₁M
       change ¬ IsCountableIn M W₂ at hW₂Unc
       obtain ⟨p₁, hp₁, p₂, hp₂, hne, hCompat⟩ := ladderAvoid_ccc_delta_step hLM hLFunc hLad hW₂M
         (fun p hp => hWSub (hW₁Sub (ZFSet.sep_subset hp))) hW₂Unc haStarM

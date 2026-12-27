@@ -17,20 +17,13 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
 namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P one : ZFSet.{u}}
-
-private theorem pair_mem_superset {p q : ZFSet.{u}} :
-    ZFSet.pair p q ∈ ZFSet.pairSep (fun p q ↦ q ⊆ p) P P ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p := by
-  refine ZFSet.mem_pairSep.trans ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ ?_, fun ⟨hp, hq, h⟩ ↦
-    ⟨p, hp, q, hq, rfl, h⟩⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
 
 /-- The set `P` ordered by reverse inclusion, where `one` is its least element. -/
 def supersetPoset (hP : P ∈ M) (h1 : one ∈ P) (hle : ∀ p ∈ P, one ⊆ p) :
@@ -46,18 +39,18 @@ def supersetPoset (hP : P ∈ M) (h1 : one ∈ P) (hle : ∀ p ∈ P, one ⊆ p)
   le_subset z hz := by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl p hp := pair_mem_superset.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl p hp := pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans p q r h h' := by
-    obtain ⟨hp, -, h1⟩ := pair_mem_superset.mp h
-    obtain ⟨-, hr, h2⟩ := pair_mem_superset.mp h'
-    exact pair_mem_superset.mpr ⟨hp, hr, fun _ h ↦ h1 (h2 h)⟩
-  le_one p hp := pair_mem_superset.mpr ⟨hp, h1, hle p hp⟩
+    obtain ⟨hp, -, h1⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h2⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ h ↦ h1 (h2 h)⟩
+  le_one p hp := pair_mem_pairSep.mpr ⟨hp, h1, hle p hp⟩
 
 theorem supersetPoset_P {hP : P ∈ M} {h1 : one ∈ P} {hle : ∀ p ∈ P, one ⊆ p} :
-    (supersetPoset hP h1 hle).P = P := by rfl
+    (supersetPoset hP h1 hle).P = P := rfl
 
 theorem supersetPoset_le {hP : P ∈ M} {h1 : one ∈ P} {hle : ∀ p ∈ P, one ⊆ p} {p q : ZFSet.{u}} :
-    (supersetPoset hP h1 hle).Le p q ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p := by
-  exact pair_mem_superset
+    (supersetPoset hP h1 hle).Le p q ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p :=
+  pair_mem_pairSep
 
 end TopologyByExample.Forcing

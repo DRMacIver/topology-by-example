@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Forcing.NSVTower.CentredSentence
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Principles.MartinTower
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower

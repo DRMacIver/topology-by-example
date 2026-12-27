@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Cohen.NotCH
 public import TopologyByExample.Forcing.Collapse.CH
-public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.Sentences.Cardinals
 
 /-!
@@ -32,7 +33,7 @@ theorem not_provable_zfc_ch : ¬ Provable zfcTheory chSentence :=
 /-- `ZFC` does not prove `¬ CH` (by `σ`-closed collapse forcing + soundness). -/
 theorem not_provable_zfc_not_ch : ¬ Provable zfcTheory (.not chSentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, h⟩ := exists_ctm_CH.{0}
+    let ⟨M, h⟩ := exists_ctm_ch_constructible.{0}
     ⟨M, satisfies_chSentence_iff.mpr h⟩
 
 /-- **Independence of the Continuum Hypothesis from `ZFC`:** neither `CH` nor `¬ CH` is

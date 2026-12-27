@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Cardinals.Continuum
 public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Profiles
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing

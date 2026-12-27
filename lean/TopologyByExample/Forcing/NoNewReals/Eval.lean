@@ -86,8 +86,8 @@ theorem image_mem_model (h : Model V θ N) {F : ZFSet.{u} → ZFSet.{u}}
       exact hH x (hT _ hAH hx)
     obtain ⟨κ, hκ, f, hf, hfi⟩ := ((mem_heredCardLtIn h.mem h.regular.1).mp hAH).2
     have hκV := TransitiveModel.trans h.mem hκ
-    refine ⟨κ, hκ, hasInjectionIn_of_uniqueCode hY hκV
-      (R := fun z ξ ↦ ∃ x ∈ A, z = F x ∧ ZFSet.pair x ξ ∈ f) ?_ (fun z hz ↦ ?_) ?_⟩
+    refine ⟨κ, hκ, hasInjectionIn_of_selector hY hκV
+      (P := fun z ξ ↦ ∃ x ∈ A, z = F x ∧ ZFSet.pair x ξ ∈ f) ?_ (fun z hz ↦ ?_) ?_⟩
     · exact (DefinablePred.bex_const TransitiveModel.trans hAV
         ((hd.reindex (fun | 0 => 0 | _ => 1)).and
           ((PureDelta0.pair_mem 1 3 0).toDefinablePred.spec hf))).of_iff

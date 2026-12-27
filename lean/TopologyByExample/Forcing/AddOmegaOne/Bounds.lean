@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Crosswalk.AssertDecl

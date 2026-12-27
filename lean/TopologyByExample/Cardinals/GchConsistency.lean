@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchSpaces
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.LeftSeparated.Amalgamation
 public import TopologyByExample.Forcing.LeftSeparated.Blocks
 public import TopologyByExample.Forcing.LeftSeparated.Cellularity

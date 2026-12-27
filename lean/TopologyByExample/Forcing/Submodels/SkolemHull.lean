@@ -435,11 +435,6 @@ theorem skolemHull_isExtensionalIn {A R X : ZFSet.{u}} (hTrans : ZFSet.IsTransit
   · have hzy : z ∈ y := by tauto
     exact ⟨z, hTrans y hyA hzy, Or.inr ⟨hzy, hzx⟩⟩
 
-/-- The Skolem hull is an element of the model: another name for `skolemHull_mem`. -/
-theorem skolemHull_mem_general {A R X : ZFSet.{u}}
-    (hAM : A ∈ M) (hRM : R ∈ M) (hXM : X ∈ M) : skolemHull A R X ∈ M :=
-  skolemHull_mem hAM hRM hXM
-
 /-- Helper: uniqueness of the Skolem recursion graph determines `skolemHull A R X`. -/
 private theorem skolemHull_eq_of_graph {A R X Gr : ZFSet.{u}}
     (hFn : IsFunction Gr) (hDom : dom Gr = ZFSet.omega.{u})

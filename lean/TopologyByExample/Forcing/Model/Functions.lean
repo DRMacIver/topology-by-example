@@ -547,4 +547,41 @@ theorem isFunction_sUnion {A : ZFSet.{u}} (h : ∀ p ∈ A, IsFunction p)
     rcases hc p hp q hq with hpq | hqp
     exacts [(h q hq).2 a b₁ b₂ (hpq h₁) h₂, (h p hp).2 a b₁ b₂ h₁ (hqp h₂)]
 
+/-- The empty set is a function. -/
+theorem isFunction_empty : IsFunction (∅ : ZFSet.{u}) :=
+  ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
+
+/-- The domain of the empty set is empty. -/
+theorem dom_empty : dom (∅ : ZFSet.{u}) = ∅ := by
+  ext z
+  simp [mem_dom]
+
+/-- Adding one point `(a, b)` with a new key to a function. -/
+theorem isFunction_insert_pair {p a b : ZFSet.{u}} (hp : IsFunction p) (ha : a ∉ dom p) :
+    IsFunction (insert (ZFSet.pair a b) p) := by
+  refine ⟨fun z hz => ?_, fun x b₁ b₂ h₁ h₂ => ?_⟩
+  · rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
+    · exact ⟨a, b, rfl⟩
+    · exact hp.1 z hz
+  · rcases ZFSet.mem_insert_iff.mp h₁ with e1 | h₁ <;>
+      rcases ZFSet.mem_insert_iff.mp h₂ with e2 | h₂
+    · rw [(ZFSet.pair_inj.mp e1).2, (ZFSet.pair_inj.mp e2).2]
+    · exact (ha ((ZFSet.pair_inj.mp e1).1 ▸ mem_dom.mpr ⟨b₂, h₂⟩)).elim
+    · exact (ha ((ZFSet.pair_inj.mp e2).1 ▸ mem_dom.mpr ⟨b₁, h₁⟩)).elim
+    · exact hp.2 x b₁ b₂ h₁ h₂
+
+/-- Adding a pair with first coordinate `a` adds `a` to the domain. -/
+theorem dom_insert_pair {p a b : ZFSet.{u}} :
+    dom (insert (ZFSet.pair a b) p) = insert a (dom p) := by
+  ext x
+  rw [mem_dom, ZFSet.mem_insert_iff, mem_dom]
+  constructor
+  · rintro ⟨y, hy⟩
+    rcases ZFSet.mem_insert_iff.mp hy with e | h
+    · exact Or.inl (ZFSet.pair_inj.mp e).1
+    · exact Or.inr ⟨y, h⟩
+  · rintro (rfl | ⟨y, hy⟩)
+    · exact ⟨b, ZFSet.mem_insert _ _⟩
+    · exact ⟨y, ZFSet.mem_insert_of_mem _ hy⟩
+
 end TopologyByExample.Forcing

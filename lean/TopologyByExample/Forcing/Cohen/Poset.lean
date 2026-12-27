@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
-public import TopologyByExample.Forcing.Poset.Basic
+public import TopologyByExample.Forcing.Poset.Superset
 
 /-!
 # Cohen forcing
@@ -36,62 +36,10 @@ theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
 /-- The Cohen forcing poset `Add(ω, κ)` in `M`: finite partial functions `κ × ω ⇀ 2`, ordered
 by reverse inclusion (`p ≤ q ↔ q ⊆ p`) with top element `∅`. -/
 def cohenPoset (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) (hκM : κ ∈ M) :
-    ForcingPoset M where
-  P := finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2)
-  le := ZFSet.sep (fun pr =>
-      ∃ p ∈ finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2),
-      ∃ q ∈ finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2),
-        pr = ZFSet.pair p q ∧ q ⊆ p)
-    (ZFSet.prod (finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2))
-      (finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2)))
-  one := ∅
-  P_mem := finPartialFunsIn_mem (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem)
-    (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2))
-  le_mem := by
-    have hTrans := TransitiveModel.trans (M := M)
-    have hNe := TransitiveModel.nonempty (M := M)
-    have hPM : finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2) ∈ M :=
-      finPartialFunsIn_mem (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem) zfNat_two_mem
-    have hP : Definable1 M (fun pr =>
-        ∃ p ∈ finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2),
-        ∃ q ∈ finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2),
-          pr = ZFSet.pair p q ∧ q ⊆ p) :=
-      (Delta0Pred.bex_const hTrans hPM
-        (Delta0Pred.bex_const hTrans hPM
-          ((Delta0Pred.isPair hTrans hNe 1 0 2).and
-            (Delta0Pred.subset hTrans hNe 0 1)))).toDefinable
-    exact TransitiveModel.sep_mem_of_definable hP (TransitiveModel.prod_mem hPM hPM)
-  one_mem := TransitiveModel.empty_mem M
-  one_mem_P := by
-    rw [mem_finPartialFunsIn (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem)
-      zfNat_two_mem]
-    refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
-      ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩, ?_⟩
-    have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by
-      ext z; simp [mem_dom]
-    rw [hdom0]
-    exact isFiniteIn_empty
-  le_subset := ZFSet.sep_subset
-  le_refl := fun p hp =>
-    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩, p, hp, p, hp, rfl, fun _ h => h⟩
-  le_trans := fun p q r hpq hqr => by
-    obtain ⟨_, p', hp', q', _, heq1, hsub1⟩ := ZFSet.mem_sep.mp hpq
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq1
-    obtain ⟨_, q'', _, r', hr', heq2, hsub2⟩ := ZFSet.mem_sep.mp hqr
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq2
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp', hr'⟩, p, hp', r, hr', rfl,
-      fun x hx => hsub1 (hsub2 hx)⟩
-  le_one := fun p hp => by
-    have h0 : (∅ : ZFSet.{u}) ∈ finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat.{u} 2) := by
-      rw [mem_finPartialFunsIn (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem)
-        zfNat_two_mem]
-      refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
-        ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩,
-        ?_⟩
-      have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
-      rw [hdom0]; exact isFiniteIn_empty
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h0⟩, p, hp, ∅, h0, rfl,
-      fun _ h => (ZFSet.notMem_empty _ h).elim⟩
+    ForcingPoset M :=
+  supersetPoset (finPartialFunsIn_mem (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem)
+    zfNat_two_mem) (empty_mem_finPartialFunsIn (TransitiveModel.prod_mem hκM
+      TransitiveModel.omega_mem) zfNat_two_mem) fun _ _ ↦ ZFSet.empty_subset _
 
 theorem mem_cohenPoset_P {κ p : ZFSet.{u}} (hκM : κ ∈ M) :
     p ∈ (cohenPoset M κ hκM).P ↔
@@ -101,15 +49,21 @@ theorem mem_cohenPoset_P {κ p : ZFSet.{u}} (hκM : κ ∈ M) :
 
 theorem cohenPoset_le_iff {κ p q : ZFSet.{u}} (hκM : κ ∈ M) :
     (cohenPoset M κ hκM).Le p q ↔
-      p ∈ (cohenPoset M κ hκM).P ∧ q ∈ (cohenPoset M κ hκM).P ∧ q ⊆ p := by
-  change ZFSet.pair p q ∈ (cohenPoset M κ hκM).le ↔ _
-  dsimp only [cohenPoset]
-  rw [ZFSet.mem_sep, ZFSet.pair_mem_prod]
-  constructor
-  · rintro ⟨⟨hp, hq⟩, p', _, q', _, heq, hsub⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-    exact ⟨hp, hq, hsub⟩
-  · rintro ⟨hp, hq, hsub⟩
-    exact ⟨⟨hp, hq⟩, p, hp, q, hq, rfl, hsub⟩
+      p ∈ (cohenPoset M κ hκM).P ∧ q ∈ (cohenPoset M κ hκM).P ∧ q ⊆ p :=
+  supersetPoset_le
+
+/-- A Cohen condition can be extended by a value at a new argument. -/
+theorem insert_mem_cohenPoset {κ p x b : ZFSet.{u}} (hκM : κ ∈ M) (hp : p ∈ (cohenPoset M κ hκM).P)
+    (hx : x ∈ ZFSet.prod κ ZFSet.omega) (hxp : x ∉ dom p) (hb : b ∈ zfNat.{u} 2) :
+    insert (ZFSet.pair x b) p ∈ (cohenPoset M κ hκM).P := by
+  obtain ⟨hpM, hps, hpf, hpc⟩ := (mem_cohenPoset_P hκM).mp hp
+  have hxM := TransitiveModel.trans (TransitiveModel.prod_mem hκM TransitiveModel.omega_mem) hx
+  refine (mem_cohenPoset_P hκM).mpr ⟨TransitiveModel.insert_mem (TransitiveModel.pair_mem hxM
+    (TransitiveModel.trans zfNat_two_mem hb)) hpM, fun z hz ↦ ?_, isFunction_insert_pair hpf hxp,
+    ?_⟩
+  · obtain rfl | hz := ZFSet.mem_insert_iff.mp hz
+    exacts [ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩, hps hz]
+  · rw [dom_insert_pair]
+    exact isFiniteIn_insert hxM (dom_mem hpM) hpc
 
 end TopologyByExample.Forcing

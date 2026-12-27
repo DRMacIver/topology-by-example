@@ -137,9 +137,6 @@ abbrev fins : ZFSet.{u} := finSubsetsIn V (nodes V)
 variable {V}
 variable {T S x y c d e s t r a α β γ δ X θ K : ZFSet.{u}}
 
-/-- Natural numbers are in the model. -/
-theorem zfNat_mem (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
-
 /-- The set of binary relations on `ω₁ × 2` is in the model. -/
 theorem binPairs_mem : binPairs V ∈ V := powersetIn_mem (prod_mem aleph1In_mem (zfNat_mem 2))
 

@@ -71,7 +71,7 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
         ZFSet.pair i z ∈ ρ 0) ∨ z = c) ∧ ∃ K ∈ V, K = skolemHull H R U ∧ ρ 1 ∈ K) := by
       zfdef [h1]
     refine h2.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ⟨_, hsub _ (hρ 0), fun z hz ↦ ?_, _,
-      skolemHull_mem_general hH hR (hsub _ (hρ 0)), rfl, h⟩⟩
+      skolemHull_mem hH hR (hsub _ (hρ 0)), rfl, h⟩⟩
     · rintro ⟨U, hU, h, _, -, rfl, h'⟩
       convert h' using 2
       ext z
@@ -104,7 +104,7 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
         hasInjectionIn_of_subset (trans omega_mem hn) (isOrdinal_omega.isTransitive _ hn))
     refine isCountableIn_of_subset
       (sep_mem_of_definable (by zfdef) hA)
-      (skolemHull_mem_general hH hR (hsub _ hsV)) (fun y hy ↦ (hg.mp (ZFSet.mem_sep.mp hy).2).2.2)
+      (skolemHull_mem hH hR (hsub _ hsV)) (fun y hy ↦ (hg.mp (ZFSet.mem_sep.mp hy).2).2.2)
       (isCountableIn_skolemHull hH hR (hsub _ hsV) (fun y hy ↦ ?_) hwo
         (isCountableIn_union (ran_mem hsV) hB hrc (isCountableIn_singleton hc)))
     exact (ZFSet.mem_union.mp hy).elim (hrs ·) (hBH ·)
@@ -112,7 +112,7 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
     have hXB : X ∪ {c} ∈ V := union_mem hX hB
     have hXBH : X ∪ {c} ⊆ H := fun y hy ↦ (ZFSet.mem_union.mp hy).elim (hXH ·) (hBH ·)
     have hsk := skolemHull_subset_base (R := R) hXBH
-    refine ⟨θ, skolemHull H R (X ∪ {c}), ⟨hθ, hr, h1, skolemHull_mem_general hH hR hXB,
+    refine ⟨θ, skolemHull H R (X ∪ {c}), ⟨hθ, hr, h1, skolemHull_mem hH hR hXB,
       isCountableIn_skolemHull hH hR hXB hXBH hwo
         (isCountableIn_union hX hB hXc (isCountableIn_singleton hc)),
       skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hwo φ ρ hρ⟩,

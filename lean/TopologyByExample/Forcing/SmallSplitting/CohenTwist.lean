@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.CoherentTree.Martin
 import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.NSVTower.CentredModel
 import TopologyByExample.Forcing.NSVTower.CentredSentence
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # The product of the Cohen poset and a ccc poset at a stage of an iteration

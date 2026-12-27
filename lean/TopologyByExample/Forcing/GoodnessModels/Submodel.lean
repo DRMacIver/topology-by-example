@@ -81,7 +81,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
       mem_aleph1_trans h hξ))
   have hξV {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ξ ∈ V := trans hO hξ
   have hhV {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : hull ξ ∈ V :=
-    skolemHull_mem_general hH hR (union_mem hX (hξV hξ))
+    skolemHull_mem hH hR (union_mem hX (hξV hξ))
   have hhc {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : IsCountableIn V (hull ξ) :=
     isCountableIn_skolemHull hH hR (union_mem hX (hξV hξ)) (hsubξ hξ) hWO
       (isCountableIn_union hX (hξV hξ) hXc (isCountableIn_of_mem_aleph1In hξ))

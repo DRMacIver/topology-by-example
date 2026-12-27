@@ -105,7 +105,7 @@ theorem exists_term (hd : Diagonal V (aleph1In V) T) (hh : H ∈ V)
     obtain ⟨hU, hs, hc', -⟩ := (hm U).mp (ZFSet.mem_sep.mp h).1
     exact (mem_cntSubsetsIn aleph1In_mem).mpr ⟨hU, hs, hc'⟩
   have hEc : IsCountableIn V E := hasInjectionIn_trans hE hγV omega_mem
-    (hasInjectionIn_of_uniqueCode hE hγV (R := fun U i ↦ ZFSet.pair U i ∈ e)
+    (hasInjectionIn_of_selector hE hγV (P := fun U i ↦ ZFSet.pair U i ∈ e)
       (by zfdef) (fun _ hu ↦ (ZFSet.mem_sep.mp hu).2) fun _ hu _ hv _ hx ↦
         hi.2 _ (hsub hu) _ (hsub hv) _ (isOrdinal_aleph1In.isTransitive _ hγ hx)) hc
   have hrc : IsCountableIn V (ran r) := hasInjectionIn_trans (ran_mem hr) hγV omega_mem

@@ -215,7 +215,8 @@ theorem higherSouslinPoset_distributive {M : Set ZFSet.{u}} [TransitiveModel M]
   have hWκ : ZFSet.omega.{u} ⊆ κ := hκReg.1.1.isTransitive _ hWκLt
   obtain ⟨c, hc, hcr, hcs, hcR⟩ := exists_strict_kappa_chain hGCH hκM hκReg hWκLt hr
     (Good := fun ξ _ q ↦ (higherSouslinPoset M hκM hκReg.1 hWκ).DecidesAt R ξ q)
-    ((ForcingPoset.definable_decidesAt _ hR).reindex (fun | 0 => 0 | _ => 2)) fun ξ _ _ _ _ _ p hp _ _ ↦ by
+    ((ForcingPoset.definable_decidesAt _ hR).reindex (fun | 0 => 0 | _ => 2))
+    fun ξ _ _ _ _ _ p hp _ _ ↦ by
       by_cases h : ∃ q ∈ (higherSouslinPoset M hκM hκReg.1 hWκ).P,
         (higherSouslinPoset M hκM hκReg.1 hWκ).Le q p ∧ R ξ q
       · obtain ⟨q, hq, hqp, h⟩ := h

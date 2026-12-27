@@ -206,16 +206,6 @@ lemma restrict_extBin_of_mem {β γ u b : ZFSet.{u}} (hβOrd : ZFSet.IsOrdinal �
   · rintro ⟨hzu, x, hxγ, y, rfl⟩
     exact ⟨ZFSet.mem_insert_iff.mpr (Or.inr hzu), x, hxγ, y, rfl⟩
 
-lemma isFunc_restrict_bin {α β u : ZFSet.{u}}
-    (hu : ZFSet.IsFunc α (zfNat.{u} 2) u) (hβα : β ⊆ α) :
-    ZFSet.IsFunc β (zfNat.{u} 2) (restrict u β) := by
-  refine ⟨fun z hz => ?_, fun x hx => ?_⟩
-  · obtain ⟨hzu, x, hxβ, y, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hxβ, (ZFSet.pair_mem_prod.mp (hu.1 hzu)).2⟩
-  · obtain ⟨y, hxy, huniq⟩ := hu.2 x (hβα hx)
-    exact ⟨y, pair_mem_restrict.mpr ⟨hxy, hx⟩, fun y' hy' =>
-      huniq y' (pair_mem_restrict.mp hy').1⟩
-
 lemma restrict_subset_self {f a : ZFSet.{u}} : restrict f a ⊆ f :=
   fun _ hz => (mem_restrict.mp hz).1
 
