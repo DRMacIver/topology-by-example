@@ -4,8 +4,8 @@ This continues the [first inventory](research.md). The second group adds
 twelve answers to the questions as stated, and one consistency result.
 
 * [Six new constructions](seven-applications.md) cover 1997, 2885, 2903,
-  3678, 4035 and 4081. The same file records a second route to 3336,
-  already settled by the folded fan. The counterexample for 1997 concerns the
+  3678, 4035 and 4081. The same file gives a second proof for 3336,
+  whose award is attached to the independent folded fan. The counterexample for 1997 concerns the
   transitivity condition in the catalogue. The countable-group case for
   0187 leaves the general Polish group question open.
 * [Cells and plane copies](cells-and-copies.md) cover 2047 and 3367.

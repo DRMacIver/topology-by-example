@@ -128,11 +128,32 @@ and works for two marks as well as larger finite partitions.
 
 ## Two closed shore sets (3336)
 
-This question was settled first by the
-[folded fan](../algebraic-topology/parcels/folded-fan.md). The construction
-found here is essentially the same, a Cantor fan whose arms are folded at
-heights 1 and 3 on two disjoint dense countable families, with radii
-tending to zero.
+The award is attached to the independent
+[folded fan](../algebraic-topology/parcels/folded-fan.md). This is a second
+proof.
+
+[Bobok, Marciňa, Pyrih and Vejnar](https://doi.org/10.1016/j.topol.2013.10.020)
+announce a planar example. The following construction only claims the
+required dendroid. Join copies of [0,4] indexed by binary sequences at
+their origins. Mark heights 1 and 3 for bits zero and one respectively.
+At a marked height identify points at equal distances d on either side
+if d ≤ 1/2 and d ≤ 1/(n+2) whenever the indexing sequence disagrees
+with the bit at n. The relation is closed. At most one mark on any arm
+has a positive fold radius, so each arm is an arc or a triod. Splitting
+the arms by a clopen cylinder gives two compact subspaces meeting only
+at the root. Each subcontinuum intersects each part in a connected set
+or the empty set. By nested intersections this holds on each individual
+arm. A subcontinuum missing the root lies on a single arm. These facts
+give hereditary unicoherence, hence a dendroid.
+
+For either mark, approximate each sequence by one agreeing below N and
+then constantly the corresponding bit. Deleting the open interval of
+radius 1/(N+2) about the mark on this approximating arm leaves a connected
+image through the root missing that mark. These images together are dense,
+so finite unions give arbitrarily close approximations. Yet a sufficiently
+dense continuum meets neighbourhoods of two tips with different first
+bits. It must pass through the root, and along either such arm it passes
+through at least one unfolded mark. The union fails the shore condition.
 
 ## A monotone image and Jones's set function (4035)
 
