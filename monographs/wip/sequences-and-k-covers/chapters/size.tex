@@ -1,0 +1,82 @@
+\chapter{Replacing the last question}\label{size}
+
+Keep $A$ through $S$ as before. In this appendix alone take
+\[
+                        T:\quad |X|\le\mathfrak c .
+\]
+The change links the two groups of questions. The answers to $E$
+and $O$ together now restrict the range of possible dimensions.
+
+\begin{theorem}
+For the modified questions at least $20{,}464$ and at most $20{,}592$
+combinations occur. If $2^{\aleph_1}>\mathfrak c$, exactly
+$20{,}464$ occur.
+\end{theorem}
+
+\begin{proof}
+The restrictions among the first ten are unchanged. Use the
+following additional restrictions.
+\[
+\begin{gathered}
+ T\Rightarrow H,I,\qquad K\Rightarrow L,\qquad P\Rightarrow O,
+ \qquad R\Rightarrow S,\\
+ NO\Rightarrow P,\qquad OQ\Rightarrow P,\qquad OR\Rightarrow Q,\\
+ NPQ\Rightarrow K,\qquad ENPT\Rightarrow K,\qquad EOST\Rightarrow Q.
+\end{gathered}
+\]
+Indeed, the first line follows from definitions. We proved the second
+in \cref{functions}. For $NPQ$, the last two letters give basic
+disconnectedness and hence strong zero-dimensionality, while $N$
+gives normality. Under $EOT$, \cref{image} supplies strong
+zero-dimensionality, which with $N$ gives $K$ and with $S$ gives
+$Q$. Recall that $P$ implies $O$.
+
+The restrictions permit $20{,}592$ combinations. When
+$2^{\aleph_1}>\mathfrak c$, \cref{tree} gives strong zero-dimensionality
+from $PT$, so that
+\begin{equation}\label{supplement}
+          NPT\Rightarrow K,\qquad PST\Rightarrow Q .
+\end{equation}
+This leaves $20{,}464$. To reproduce either count, extend the empty
+string by a zero and by a one for each successive letter, discarding
+a string as soon as it violates any of the stated implications.
+Test each implication as soon as all its letters have been assigned.
+
+
+Every combination surviving both tests has an example without any
+extra hypothesis. Delete $O_2$ and $S$ from the lists of
+\cref{atlas}, replace the lines $H,I,K_2,L_2,O_1,Q_1$ by those
+below and add the three final lines.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lp{.55\linewidth}l@{}}
+\toprule
+Index & Space & Failures\\
+\midrule
+\inputrows generated/cardinal.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The failure sets in the resulting list of 27 spaces are again
+exactly the inclusion-minimal ones for individual failed letters,
+this time using both tests and all twenty questions at once.
+Take unions as in \cref{atlas}. Every letter still passes to and
+from finite disjoint sums, including the new cardinal bound.
+This proves the lower bound in ZFC and the exact count under the
+additional assumption.
+\end{proof}
+
+The difference between the two counts is 128. In every one of these
+cases $P$ and $T$ hold while $E$, $Q$ and $R$ fail. In 32 of them $N$
+holds and both $K$ and $S$ fail. In the other 96 the letter $S$ holds,
+so consider the failure of $Q$ with $P,S,T$ true.
+There must be some connected component on which a continuous real
+function is nonconstant. Otherwise each cozero set and its complement
+would be unions of open components. By \cref{image} the second
+player cannot have a winning strategy for the $k$-Menger game.
+If $N$ holds as well, the space is normal. The example of
+\cref{tracks} shows how closely one can approach these requirements
+by giving up $P$ and normality. In \cref{signs} we recover $P$ under
+the assumption $2^{\aleph_1}=\mathfrak c$.

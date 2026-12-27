@@ -15276,6 +15276,1974 @@
     {
       "pattern": "1111111111111111111111111",
       "recipe": "fort-plank"
+    },
+    {
+      "pattern": "1101111000000000000000000",
+      "recipe": "sum(ranked-block-compactification, fan-test-tree)"
+    },
+    {
+      "pattern": "1101111000100000000000000",
+      "recipe": "sum(ranked-block-compactification, sum(sorgenfrey-line, rationals))"
+    },
+    {
+      "pattern": "1101111000100100000000000",
+      "recipe": "sum(ranked-block-compactification, product(torus, paired-moore))"
+    },
+    {
+      "pattern": "1101111000100101000000000",
+      "recipe": "sum(ranked-block-compactification, paired-moore)"
+    },
+    {
+      "pattern": "1101111000100100100000000",
+      "recipe": "sum(ranked-block-compactification, sum(sum(branch-fan, real-direct-sum), menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100000001000000",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, sum(roy-lattice-space, baire-space)))"
+    },
+    {
+      "pattern": "1101111000100100101000000",
+      "recipe": "sum(ranked-block-compactification, sum(network-comb, ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100110101000000",
+      "recipe": "sum(ranked-block-compactification, bernstein-extension(torus, rationals))"
+    },
+    {
+      "pattern": "1101111001100110101000000",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, real-direct-sum))"
+    },
+    {
+      "pattern": "1101111000100101111000000",
+      "recipe": "sum(ranked-block-compactification, ladder-tree)"
+    },
+    {
+      "pattern": "1101111000100111111000000",
+      "recipe": "sum(ranked-block-compactification, sum(bernstein-fort, sum(branch-fan, rationals)))"
+    },
+    {
+      "pattern": "1101111001100111111000000",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, rationals))"
+    },
+    {
+      "pattern": "1101111000100000000100000",
+      "recipe": "sum(ranked-block-compactification, sum(opc-rationals, product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "1101111000100100100100000",
+      "recipe": "sum(ranked-block-compactification, sum(real-direct-sum, menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100000001100000",
+      "recipe": "sum(ranked-block-compactification, sum(opc-rationals, rsw-space))"
+    },
+    {
+      "pattern": "1101111000100100101100000",
+      "recipe": "sum(ranked-block-compactification, sum(real-direct-sum, hurewicz-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100110101100000",
+      "recipe": "sum(ranked-block-compactification, sum(real-direct-sum, bernstein-fort))"
+    },
+    {
+      "pattern": "1101111001100110101100000",
+      "recipe": "sum(ranked-block-compactification, fourteen-set-original)"
+    },
+    {
+      "pattern": "1101111000100101111100000",
+      "recipe": "sum(ranked-block-compactification, sum(opc-rationals, bernstein-ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100111111100000",
+      "recipe": "sum(ranked-block-compactification, sum(opc-rationals, bernstein-fort))"
+    },
+    {
+      "pattern": "1101111001100111111100000",
+      "recipe": "sum(ranked-block-compactification, rationals)"
+    },
+    {
+      "pattern": "1101100001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(plane-plus-free-ultrafilter-topology, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(stationary-limits, sum(weak-hilbert-space, opc-rationals)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001010001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sequence-cone, sum(weak-hilbert-space, torus)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000110001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(weak-hilbert-space, torus))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(weak-hilbert-space, torus)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(weak-hilbert-space, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(chen-dcpo, sum(plane, opc-arens-fort)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(telophase, noetherian-mad), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(open-extension-large-rigid-tree, telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals-square, telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(punctured-rows, compact-complement), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-complement, opc-arens-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals-square, wedge-cylinder), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals-square, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(ultrafilter-ladder, sum(stationary-limits, sum(plane, opc-rationals))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001011001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(opc-rationals, modified-telophase)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(reals-cocountable-point, sum(plane, opc-rationals))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(reals-cocountable-point, sum(plane, opc-rationals)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100110101110000",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(real-direct-sum, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(chen-dcpo, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-naturals, telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(real-direct-sum, rooted-fork), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(telophase, opc-rationals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, real-scott), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-complement, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(real-direct-sum, ray-tip), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(stationary-limits, sum(plane, opc-rationals)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001011101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals, modified-telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(plane, opc-rationals)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100110101110000",
+      "recipe": "sum(bernstein-cell-fan, sum(real-direct-sum, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101100000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals, ordinal-threshold))"
+    },
+    {
+      "pattern": "1000010000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, countable-ladder-tree))"
+    },
+    {
+      "pattern": "1001010000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, countable-ladder-tree))"
+    },
+    {
+      "pattern": "1000110000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, countable-ladder-tree))"
+    },
+    {
+      "pattern": "1001110000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, countable-ladder-tree))"
+    },
+    {
+      "pattern": "1101110000100101111110000",
+      "recipe": "sum(bernstein-cell-fan, countable-ladder-tree)"
+    },
+    {
+      "pattern": "1101100000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(cocountable-reals, sum(free-ultrafilter-topology, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000010000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point)), ladder-tree-copies))))"
+    },
+    {
+      "pattern": "1001010000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), ladder-tree-copies))))"
+    },
+    {
+      "pattern": "1000110000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001110000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1101110000100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(rigid-tree-layer, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1101100001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(free-ultrafilter-topology, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001010001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000110001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-tree-layer, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(punctured-rows, chen-dcpo), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(noetherian-mad, cofinite-naturals), modified-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(punctured-rows, rooted-fork), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals-square, modified-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(punctured-rows, gap-grid), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, cofinite-naturals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(punctured-rows, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals-square, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(arens-fort-triangle, opc-rationals), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, opc-rationals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110000",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(opc-rationals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(chen-dcpo, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(product(cofinite-naturals, arens-space), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(jia-dcpo, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-rationals, modified-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(gap-grid, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-naturals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(double-rational-wedge, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(sum(rigid-line-space, opc-rationals), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(opc-rationals, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, opc-rationals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100111111110000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101100001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, plane-plus-free-ultrafilter-topology)"
+    },
+    {
+      "pattern": "1000010001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(stationary-limits, sum(weak-hilbert-space, opc-rationals)))"
+    },
+    {
+      "pattern": "1001010001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(sequence-cone, sum(weak-hilbert-space, torus)))"
+    },
+    {
+      "pattern": "1000110001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, sum(weak-hilbert-space, torus))))"
+    },
+    {
+      "pattern": "1001110001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(cantor-cube-face-limits, weak-hilbert-space))"
+    },
+    {
+      "pattern": "1101110001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, weak-hilbert-space)"
+    },
+    {
+      "pattern": "0000001001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(chen-dcpo, sum(plane, opc-arens-fort)))"
+    },
+    {
+      "pattern": "1000001001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(telophase, noetherian-mad))"
+    },
+    {
+      "pattern": "0001001001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(open-extension-large-rigid-tree, telophase))"
+    },
+    {
+      "pattern": "1001001001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals-square, telophase))"
+    },
+    {
+      "pattern": "0000101001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(punctured-rows, compact-complement))"
+    },
+    {
+      "pattern": "1000101001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-complement, opc-arens-fort))"
+    },
+    {
+      "pattern": "0001101001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals-square, wedge-cylinder))"
+    },
+    {
+      "pattern": "1001101001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals-square, plane))"
+    },
+    {
+      "pattern": "1000011001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(ultrafilter-ladder, sum(stationary-limits, sum(plane, opc-rationals))))"
+    },
+    {
+      "pattern": "1001011001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(opc-rationals, modified-telophase)))"
+    },
+    {
+      "pattern": "1000111001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(arens-fort-triangle, sum(van-douwen-space, circle))))"
+    },
+    {
+      "pattern": "1001111001100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(real-direct-sum, perfect-set-layers))"
+    },
+    {
+      "pattern": "1101111001100110101111000",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), real-direct-sum)"
+    },
+    {
+      "pattern": "0000001101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(chen-dcpo, plane))"
+    },
+    {
+      "pattern": "1000001101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-naturals, telophase))"
+    },
+    {
+      "pattern": "0001001101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(real-direct-sum, rooted-fork))"
+    },
+    {
+      "pattern": "1001001101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(telophase, opc-rationals))"
+    },
+    {
+      "pattern": "0000101101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(plane, real-scott))"
+    },
+    {
+      "pattern": "1000101101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, compact-complement)"
+    },
+    {
+      "pattern": "0001101101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(real-direct-sum, ray-tip))"
+    },
+    {
+      "pattern": "1000011101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(stationary-limits, sum(plane, opc-rationals)))"
+    },
+    {
+      "pattern": "1001011101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals, modified-telophase))"
+    },
+    {
+      "pattern": "1000111101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(plane, opc-rationals)))"
+    },
+    {
+      "pattern": "1101111101100110101111000",
+      "recipe": "sum(bernstein-cell-fan, real-direct-sum)"
+    },
+    {
+      "pattern": "1101100000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(cocountable-reals, opc-rationals))"
+    },
+    {
+      "pattern": "1000010000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(sum(rigid-line-space, opc-rationals), cofinal-flips)))"
+    },
+    {
+      "pattern": "1001010000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(arens-fort-triangle, rigid-tree-layer-plus-point))))"
+    },
+    {
+      "pattern": "1000110000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(sum(arens-fort-triangle, opc-rationals), cofinal-flips)))"
+    },
+    {
+      "pattern": "1001110000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(opc-rationals, cofinal-flips)))"
+    },
+    {
+      "pattern": "1101110000100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinal-flips, opc-rationals))"
+    },
+    {
+      "pattern": "1101100001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, free-ultrafilter-topology)"
+    },
+    {
+      "pattern": "1000010001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point))))"
+    },
+    {
+      "pattern": "1001010001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(arens-fort-triangle, rigid-tree-layer-plus-point)))"
+    },
+    {
+      "pattern": "1000110001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, rigid-tree-layer-plus-point)))"
+    },
+    {
+      "pattern": "1001110001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, rigid-tree-layer-plus-point))"
+    },
+    {
+      "pattern": "1101110001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, rigid-tree-layer-plus-point)"
+    },
+    {
+      "pattern": "0000001001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(punctured-rows, chen-dcpo))"
+    },
+    {
+      "pattern": "1000001001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(noetherian-mad, cofinite-naturals), modified-fort))"
+    },
+    {
+      "pattern": "0001001001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(punctured-rows, rooted-fork))"
+    },
+    {
+      "pattern": "1001001001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals-square, modified-fort))"
+    },
+    {
+      "pattern": "0000101001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(punctured-rows, gap-grid))"
+    },
+    {
+      "pattern": "1000101001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(noetherian-mad, cofinite-naturals))"
+    },
+    {
+      "pattern": "0001101001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, punctured-rows)"
+    },
+    {
+      "pattern": "1001101001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, opc-rationals-square)"
+    },
+    {
+      "pattern": "1000011001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals))))"
+    },
+    {
+      "pattern": "1001011001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(arens-fort-triangle, opc-rationals)))"
+    },
+    {
+      "pattern": "1000111001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals)))"
+    },
+    {
+      "pattern": "1001111001100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, opc-rationals))"
+    },
+    {
+      "pattern": "1101111001100111111111000",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), opc-rationals)"
+    },
+    {
+      "pattern": "0000001101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, chen-dcpo)"
+    },
+    {
+      "pattern": "1000001101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-naturals, two-limit-lattice))"
+    },
+    {
+      "pattern": "0001001101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, jia-dcpo)"
+    },
+    {
+      "pattern": "1001001101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-rationals, modified-fort))"
+    },
+    {
+      "pattern": "0000101101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, gap-grid)"
+    },
+    {
+      "pattern": "1000101101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, cofinite-naturals)"
+    },
+    {
+      "pattern": "0001101101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, double-rational-wedge)"
+    },
+    {
+      "pattern": "1000011101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(rigid-line-space, opc-rationals)))"
+    },
+    {
+      "pattern": "1001011101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, opc-rationals))"
+    },
+    {
+      "pattern": "1000111101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, opc-rationals))"
+    },
+    {
+      "pattern": "1101111101100111111111000",
+      "recipe": "sum(bernstein-cell-fan, opc-rationals)"
+    },
+    {
+      "pattern": "1101111001100110101110100",
+      "recipe": "sum(ranked-block-compactification, sum(real-direct-sum, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110100",
+      "recipe": "sum(ranked-block-compactification, sum(opc-rationals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100110101111100",
+      "recipe": "sum(ranked-block-compactification, real-direct-sum)"
+    },
+    {
+      "pattern": "1101111011100110101111100",
+      "recipe": "sum(ranked-block-compactification, sum(van-douwen-space, circle))"
+    },
+    {
+      "pattern": "1101111001100111111111100",
+      "recipe": "sum(ranked-block-compactification, sum(arens-space, van-douwen-space))"
+    },
+    {
+      "pattern": "1101111011100111111111100",
+      "recipe": "sum(ranked-block-compactification, opc-rationals)"
+    },
+    {
+      "pattern": "1101111000000000000000010",
+      "recipe": "sum(ranked-block-compactification, van-mill-pol-baire-space)"
+    },
+    {
+      "pattern": "1101111000100000000000010",
+      "recipe": "sum(ranked-block-compactification, sum(deleted-radius, compact-leaves))"
+    },
+    {
+      "pattern": "1101111000100100000000010",
+      "recipe": "sum(ranked-block-compactification, alexandroff-duplicate(product(torus, paired-moore)))"
+    },
+    {
+      "pattern": "1101111000100101000000010",
+      "recipe": "sum(ranked-block-compactification, alexandroff-duplicate(paired-moore))"
+    },
+    {
+      "pattern": "1101111000100100100000010",
+      "recipe": "sum(ranked-block-compactification, sum(sum(branch-fan, torus), menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100000001000010",
+      "recipe": "sum(ranked-block-compactification, sum(sum(branch-fan, compact-leaves), rsw-space))"
+    },
+    {
+      "pattern": "1101111000100100101000010",
+      "recipe": "sum(ranked-block-compactification, sum(sum(branch-fan, torus), hurewicz-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100110101000010",
+      "recipe": "sum(ranked-block-compactification, sum(bernstein-fort, sum(infinite-cage, sum(compact-leaves, branch-fan))))"
+    },
+    {
+      "pattern": "1101111001100110101000010",
+      "recipe": "sum(ranked-block-compactification, sum(k-topology, sum(compact-leaves, branch-fan)))"
+    },
+    {
+      "pattern": "1101111000100101111000010",
+      "recipe": "sum(ranked-block-compactification, duplicate-ladder-tree)"
+    },
+    {
+      "pattern": "1101111000100111111000010",
+      "recipe": "sum(ranked-block-compactification, sum(bernstein-fort, sum(branch-fan, compact-leaves)))"
+    },
+    {
+      "pattern": "1101111001100111111000010",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, compact-leaves))"
+    },
+    {
+      "pattern": "1101111000100000000100010",
+      "recipe": "sum(ranked-block-compactification, product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
+      "pattern": "1101111000100100100100010",
+      "recipe": "sum(ranked-block-compactification, sum(torus, menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100000001100010",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, rsw-space))"
+    },
+    {
+      "pattern": "1101111000100100101100010",
+      "recipe": "sum(ranked-block-compactification, sum(torus, hurewicz-set-with-isolated-points))"
+    },
+    {
+      "pattern": "1101111000100110101100010",
+      "recipe": "sum(ranked-block-compactification, sum(sum(compact-leaves, plane), bernstein-fort))"
+    },
+    {
+      "pattern": "1101111001100110101100010",
+      "recipe": "sum(ranked-block-compactification, sum(k-topology, compact-leaves))"
+    },
+    {
+      "pattern": "1101111000100101111100010",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, bernstein-ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100111111100010",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, bernstein-fort))"
+    },
+    {
+      "pattern": "1101111001100111111100010",
+      "recipe": "sum(ranked-block-compactification, finite-leaf-extension-rationals)"
+    },
+    {
+      "pattern": "1101100001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(finite-leaf-extension(plane-plus-free-ultrafilter-topology), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(modified-telophase, sum(sum(arens-fort-space, closed-long-ray), compact-leaves))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001010001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(modified-telophase, sum(sum(arens-fort-space, closed-long-ray), compact-leaves)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000110001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(arens-fort-space, closed-long-ray), compact-leaves))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(sum(arens-fort-space, closed-long-ray), compact-leaves)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(arens-fort-space, closed-long-ray), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort), wedge-cylinder), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort), plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(spec-reals, product(opc-arens-fort, cantor-two-origins)), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100110101110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(telophase, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100110101110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(sum(plane, closed-ray-omega-one), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(cofinite-right-ray-omega-one-plus-one, continuum-cube), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100110101110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(wedge-cylinder, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, opc-arens-fort), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(arens-fort-triangle, sum(compact-leaves, modified-telophase))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001011001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(compact-leaves, modified-telophase)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(compact-leaves, plane))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(compact-leaves, plane)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100110101110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(compact-leaves, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(duplicate-cofinite-left-ray-rationals, nat-top-scott), torus), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(duplicate-cofinite-left-ray-rationals, cofinite-reals-times-plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(poset-two-zeros, real-line), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(telophase, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, closed-ray-omega-one), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, cofinite-reals), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(wedge-cylinder, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-space, sum(compact-leaves, modified-telophase)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001011101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-leaves, modified-telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(compact-leaves, plane)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100110101110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-leaves, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101100000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, ordinal-threshold))"
+    },
+    {
+      "pattern": "1000010000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "1001010000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "1000110000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "1001110000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "1101110000100101111110010",
+      "recipe": "sum(bernstein-cell-fan, duplicate-countable-ladder-tree)"
+    },
+    {
+      "pattern": "1101100000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(cocountable-reals, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000010000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves))), ladder-tree-copies))))"
+    },
+    {
+      "pattern": "1001010000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(sum(arens-fort-triangle, sum(appert-space, compact-leaves)), ladder-tree-copies))))"
+    },
+    {
+      "pattern": "1000110000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves))), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001110000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(sum(arens-fort-triangle, sum(appert-space, compact-leaves)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1101110000100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(fortissimo-square, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1101100001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(finite-leaf-extension(free-ultrafilter-topology), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves))), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001010001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(arens-fort-triangle, sum(appert-space, compact-leaves)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000110001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(appert-space, compact-leaves)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(appert-space, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(duplicate-cofinite-left-ray-rationals, nat-top-scott), opc-arens-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100111111110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(rooted-fork, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(opc-arens-fort, two-limit-sequence), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(opc-arens-fort, closed-ray-omega-one), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(cofinite-reals, opc-arens-fort), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(open-extension(misra-e0), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-leaves, two-sequences-ultrafilter-point), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100111111110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(compact-leaves, sum(compact-coded-cylinder-line-extension, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(compact-leaves, arens-fort-triangle), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(compact-leaves, arens-fort-triangle)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-leaves, arens-fort-triangle), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(compact-leaves, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(closed-extension(chen-dcpo), compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(two-limit-lattice, sum(cofinite-reals, compact-leaves)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rooted-fork, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(modified-fort, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(branch-tip, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-reals, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(ray-tip, compact-leaves), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(compact-coded-cylinder-line-extension, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(perfect-set-sequences-limit, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(compact-leaves, rigid-line-rows), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100111111110010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101100001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, finite-leaf-extension(plane-plus-free-ultrafilter-topology))"
+    },
+    {
+      "pattern": "1000010001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(modified-telophase, sum(sum(arens-fort-space, closed-long-ray), compact-leaves))))"
+    },
+    {
+      "pattern": "1001010001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(modified-telophase, sum(sum(arens-fort-space, closed-long-ray), compact-leaves)))"
+    },
+    {
+      "pattern": "1000110001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(arens-fort-space, closed-long-ray), compact-leaves))))"
+    },
+    {
+      "pattern": "1001110001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(sum(arens-fort-space, closed-long-ray), compact-leaves)))"
+    },
+    {
+      "pattern": "1101110001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-space, closed-long-ray), compact-leaves))"
+    },
+    {
+      "pattern": "0000001001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort), wedge-cylinder))"
+    },
+    {
+      "pattern": "1000001001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort), plane))"
+    },
+    {
+      "pattern": "0001001001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(spec-reals, product(opc-arens-fort, cantor-two-origins)), compact-leaves))"
+    },
+    {
+      "pattern": "1001001001100110101111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(telophase, compact-leaves))"
+    },
+    {
+      "pattern": "0000101001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(upper-ray-private, alexandroff-duplicate(sum(binary-prefix, plane))))"
+    },
+    {
+      "pattern": "1000101001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-right-ray-omega-one-plus-one, continuum-cube), compact-leaves))"
+    },
+    {
+      "pattern": "0001101001100110101111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(wedge-cylinder, compact-leaves))"
+    },
+    {
+      "pattern": "1001101001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, opc-arens-fort), compact-leaves))"
+    },
+    {
+      "pattern": "1000011001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(arens-fort-triangle, sum(compact-leaves, modified-telophase))))"
+    },
+    {
+      "pattern": "1001011001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(compact-leaves, modified-telophase)))"
+    },
+    {
+      "pattern": "1000111001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, sum(compact-leaves, plane))))"
+    },
+    {
+      "pattern": "1001111001100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(compact-leaves, plane)))"
+    },
+    {
+      "pattern": "1101111001100110101111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(compact-leaves, plane))"
+    },
+    {
+      "pattern": "0000001101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, product(alexandroff-duplicate(compact-complement), generic-rows))"
+    },
+    {
+      "pattern": "1000001101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(duplicate-cofinite-left-ray-rationals, cofinite-reals-times-plane))"
+    },
+    {
+      "pattern": "0001001101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(poset-two-zeros, real-line), compact-leaves))"
+    },
+    {
+      "pattern": "1001001101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(telophase, compact-leaves))"
+    },
+    {
+      "pattern": "0000101101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, alexandroff-duplicate(sum(binary-prefix, plane)))"
+    },
+    {
+      "pattern": "1000101101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, cofinite-reals), compact-leaves))"
+    },
+    {
+      "pattern": "0001101101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(wedge-cylinder, compact-leaves))"
+    },
+    {
+      "pattern": "1000011101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-space, sum(compact-leaves, modified-telophase)))"
+    },
+    {
+      "pattern": "1001011101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, modified-telophase))"
+    },
+    {
+      "pattern": "1000111101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(compact-leaves, plane)))"
+    },
+    {
+      "pattern": "1101111101100110101111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, plane))"
+    },
+    {
+      "pattern": "1101100000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(cocountable-reals, compact-leaves))"
+    },
+    {
+      "pattern": "1000010000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(compact-coded-cylinder-line-extension, cofinal-flips)))"
+    },
+    {
+      "pattern": "1001010000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(arens-fort-triangle, sum(appert-space, compact-leaves)))))"
+    },
+    {
+      "pattern": "1000110000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, sum(rigid-line-rows, cofinal-flips)))"
+    },
+    {
+      "pattern": "1001110000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(compact-leaves, cofinal-flips)))"
+    },
+    {
+      "pattern": "1101110000100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinal-flips, compact-leaves))"
+    },
+    {
+      "pattern": "1101100001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, finite-leaf-extension(free-ultrafilter-topology))"
+    },
+    {
+      "pattern": "1000010001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves)))))"
+    },
+    {
+      "pattern": "1001010001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(arens-fort-triangle, sum(appert-space, compact-leaves))))"
+    },
+    {
+      "pattern": "1000110001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, sum(appert-space, compact-leaves))))"
+    },
+    {
+      "pattern": "1001110001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(appert-space, compact-leaves)))"
+    },
+    {
+      "pattern": "1101110001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(appert-space, compact-leaves))"
+    },
+    {
+      "pattern": "0000001001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, product(alexandroff-duplicate(noetherian-mad), generic-rows))"
+    },
+    {
+      "pattern": "1000001001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort))"
+    },
+    {
+      "pattern": "0001001001100111111111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(rooted-fork, compact-leaves))"
+    },
+    {
+      "pattern": "1001001001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, two-limit-sequence), compact-leaves))"
+    },
+    {
+      "pattern": "0000101001100111111111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), lower-branch-mad-private)"
+    },
+    {
+      "pattern": "1000101001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-reals, opc-arens-fort), compact-leaves))"
+    },
+    {
+      "pattern": "0001101001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(open-extension(misra-e0), compact-leaves))"
+    },
+    {
+      "pattern": "1001101001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, two-sequences-ultrafilter-point))"
+    },
+    {
+      "pattern": "1000011001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(rigid-line-rows, sum(compact-leaves, arens-fort-triangle))))"
+    },
+    {
+      "pattern": "1001011001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(compact-leaves, arens-fort-triangle)))"
+    },
+    {
+      "pattern": "1000111001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(compact-leaves, arens-fort-triangle)))"
+    },
+    {
+      "pattern": "1001111001100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, arens-fort-triangle))"
+    },
+    {
+      "pattern": "1101111001100111111111010",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), compact-leaves)"
+    },
+    {
+      "pattern": "0000001101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(duplicate-cofinite-left-ray-rationals, nat-top-scott))"
+    },
+    {
+      "pattern": "1000001101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, alexandroff-duplicate-cofinite-naturals)"
+    },
+    {
+      "pattern": "0001001101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(rooted-fork, compact-leaves))"
+    },
+    {
+      "pattern": "1001001101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(modified-fort, compact-leaves))"
+    },
+    {
+      "pattern": "0000101101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, lower-branch-mad-private)"
+    },
+    {
+      "pattern": "1000101101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-reals, compact-leaves))"
+    },
+    {
+      "pattern": "0001101101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(ray-tip, compact-leaves))"
+    },
+    {
+      "pattern": "1000011101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(compact-leaves, rigid-line-rows)))"
+    },
+    {
+      "pattern": "1001011101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, perfect-set-sequences-limit))"
+    },
+    {
+      "pattern": "1000111101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-leaves, rigid-line-rows))"
+    },
+    {
+      "pattern": "1101111101100111111111010",
+      "recipe": "sum(bernstein-cell-fan, compact-leaves)"
+    },
+    {
+      "pattern": "1101111001100110101110110",
+      "recipe": "sum(ranked-block-compactification, sum(sum(compact-leaves, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110110",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100110101111110",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, plane))"
+    },
+    {
+      "pattern": "1101111011100110101111110",
+      "recipe": "sum(ranked-block-compactification, sum(compact-leaves, torus))"
+    },
+    {
+      "pattern": "1101111001100111111111110",
+      "recipe": "sum(ranked-block-compactification, sum(cross-fan, compact-leaves))"
+    },
+    {
+      "pattern": "1101111011100111111111110",
+      "recipe": "sum(ranked-block-compactification, compact-leaves)"
+    },
+    {
+      "pattern": "1101111000000000000000011",
+      "recipe": "sum(ranked-block-compactification, long-ray)"
+    },
+    {
+      "pattern": "1101111000100000000000011",
+      "recipe": "sum(ranked-block-compactification, deleted-radius)"
+    },
+    {
+      "pattern": "1101111000100100100000011",
+      "recipe": "sum(ranked-block-compactification, bernstein-extension(sum(torus, menger-filter-set-with-isolated-points), arens-space))"
+    },
+    {
+      "pattern": "1101111000100000001000011",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, rsw-space))"
+    },
+    {
+      "pattern": "1101111000100100101000011",
+      "recipe": "sum(ranked-block-compactification, sum(sum(branch-fan, torus), bernstein-ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100110101000011",
+      "recipe": "sum(ranked-block-compactification, sum(bernstein-fort, sum(branch-fan, torus)))"
+    },
+    {
+      "pattern": "1101111001100110101000011",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, torus))"
+    },
+    {
+      "pattern": "1101111000100101111000011",
+      "recipe": "sum(ranked-block-compactification, sum(branch-fan, bernstein-ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100111111000011",
+      "recipe": "sum(ranked-block-compactification, sum(bernstein-fort, branch-fan))"
+    },
+    {
+      "pattern": "1101111001100111111000011",
+      "recipe": "sum(ranked-block-compactification, branch-fan)"
+    },
+    {
+      "pattern": "1101111000100000001100011",
+      "recipe": "sum(ranked-block-compactification, rsw-space)"
+    },
+    {
+      "pattern": "1101111000100100101100011",
+      "recipe": "sum(ranked-block-compactification, sum(torus, bernstein-ladder-tree))"
+    },
+    {
+      "pattern": "1101111000100110101100011",
+      "recipe": "sum(ranked-block-compactification, sum(torus, bernstein-fort))"
+    },
+    {
+      "pattern": "1101111001100110101100011",
+      "recipe": "sum(ranked-block-compactification, k-topology)"
+    },
+    {
+      "pattern": "1101111000100101111100011",
+      "recipe": "sum(ranked-block-compactification, bernstein-ladder-tree)"
+    },
+    {
+      "pattern": "1101111000100111111100011",
+      "recipe": "sum(ranked-block-compactification, bernstein-fort)"
+    },
+    {
+      "pattern": "1101111001100111111100011",
+      "recipe": "sum(ranked-block-compactification, metric-fan)"
+    },
+    {
+      "pattern": "1000010001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space))), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001010001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000110001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space))), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-space, closed-long-ray), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, opc-arens-fort), closed-extension(chen-dcpo)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(telophase, cofinite-right-ray-omega-one-plus-one), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, opc-arens-fort), rooted-fork), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, telophase), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, opc-arens-fort), branch-tip), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(plane, opc-arens-fort), cofinite-reals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, wedge-cylinder), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, opc-arens-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100110101110011",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(rigid-line-rows, sum(two-arcs-sharing-a-ray, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(two-arcs-sharing-a-ray, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(torus, arens-fort-triangle)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(torus, arens-fort-triangle), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100110101110011",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(torus, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(closed-extension(chen-dcpo), plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-reals-times-plane, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rooted-fork, plane), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(telophase, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, closed-ray-omega-one), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, cofinite-reals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(wedge-cylinder, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(two-arcs-sharing-a-ray, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(torus, rigid-line-rows), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100110101110011",
+      "recipe": "sum(bernstein-cell-fan, sum(torus, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101100000100101111110011",
+      "recipe": "sum(bernstein-cell-fan, ordinal-threshold)"
+    },
+    {
+      "pattern": "1101100000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(cocountable-reals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, appert-space)), ladder-tree-copies))))"
+    },
+    {
+      "pattern": "1001010000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000110000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, sum(sum(rigid-line-rows, sum(arens-fort-triangle, appert-space)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001110000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(fortissimo-square, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1101110000100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(fortissimo-square, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000010001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(rigid-line-rows, sum(arens-fort-triangle, appert-space)), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001010001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(sum(arens-fort-triangle, appert-space), ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000110001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(rigid-line-rows, sum(arens-fort-triangle, appert-space)), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001110001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, appert-space), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101110001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(appert-space, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000001001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-right-ray-omega-one-plus-one, rooted-fork), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(sum(cofinite-reals, opc-arens-fort), modified-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, dispersion-tail-nat), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, two-limit-sequence), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(opc-arens-fort, open-long-ray-upper), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(cofinite-reals, opc-arens-fort), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(open-extension(misra-e0), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001101001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1001011001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(arens-fort-triangle, ladder-tree-copies)))"
+    },
+    {
+      "pattern": "1000111001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, rigid-line-rows), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001111001100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110011",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), ladder-tree-copies)"
+    },
+    {
+      "pattern": "0000001101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(closed-extension(chen-dcpo), ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000001101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(modified-fort, cofinite-reals), ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001001101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(rooted-fork, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001001101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(split-spokes, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0000101101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(branch-tip, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000101101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-reals, ladder-tree-copies))"
+    },
+    {
+      "pattern": "0001101101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(ray-tip, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000011101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1001011101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1000111101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111101100111111110011",
+      "recipe": "sum(bernstein-cell-fan, ladder-tree-copies)"
+    },
+    {
+      "pattern": "1000010001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space)))))"
+    },
+    {
+      "pattern": "1001010001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space))))"
+    },
+    {
+      "pattern": "1000110001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space))))"
+    },
+    {
+      "pattern": "1001110001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(sum(plane, opc-sequential-fan), appert-space)))"
+    },
+    {
+      "pattern": "1101110001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-space, closed-long-ray))"
+    },
+    {
+      "pattern": "0000001001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, product(closed-ray-omega-one, cantor-two-origins)))"
+    },
+    {
+      "pattern": "1000001001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(telophase, cofinite-right-ray-omega-one-plus-one))"
+    },
+    {
+      "pattern": "0001001001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(sum(plane, opc-arens-fort), rooted-fork))"
+    },
+    {
+      "pattern": "1001001001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, telophase))"
+    },
+    {
+      "pattern": "0000101001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(wedge-cylinder, cofinite-right-ray-omega-one-plus-one))"
+    },
+    {
+      "pattern": "1000101001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-right-ray-omega-one-plus-one, plane))"
+    },
+    {
+      "pattern": "0001101001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, wedge-cylinder))"
+    },
+    {
+      "pattern": "1001101001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(plane, opc-arens-fort))"
+    },
+    {
+      "pattern": "1000011001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(rigid-line-rows, sum(torus, arens-fort-triangle))))"
+    },
+    {
+      "pattern": "1001011001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(cantor-cube-face-sequences, wide-set-layers))"
+    },
+    {
+      "pattern": "1000111001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(torus, arens-fort-triangle)))"
+    },
+    {
+      "pattern": "1001111001100110101111011",
+      "recipe": "sum(bernstein-cell-fan, perfect-set-layers)"
+    },
+    {
+      "pattern": "1101111001100110101111011",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), plane)"
+    },
+    {
+      "pattern": "0000001101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, product(circle-two-origins, closed-ray-omega-one))"
+    },
+    {
+      "pattern": "1000001101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, cofinite-reals-times-plane)"
+    },
+    {
+      "pattern": "0001001101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(rooted-fork, plane))"
+    },
+    {
+      "pattern": "1001001101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, telophase)"
+    },
+    {
+      "pattern": "0000101101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(plane, closed-ray-omega-one))"
+    },
+    {
+      "pattern": "1000101101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(plane, cofinite-reals))"
+    },
+    {
+      "pattern": "0001101101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, wedge-cylinder)"
+    },
+    {
+      "pattern": "1000011101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, sum(torus, rigid-line-rows)))"
+    },
+    {
+      "pattern": "1001011101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, two-arcs-sharing-a-ray)"
+    },
+    {
+      "pattern": "1000111101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, sum(torus, rigid-line-rows))"
+    },
+    {
+      "pattern": "1101111101100110101111011",
+      "recipe": "sum(bernstein-cell-fan, plane)"
+    },
+    {
+      "pattern": "1101100000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, cocountable-reals)"
+    },
+    {
+      "pattern": "1000010000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, cofinal-flips))"
+    },
+    {
+      "pattern": "1001010000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(arens-fort-triangle, appert-space))))"
+    },
+    {
+      "pattern": "1000110000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, cofinal-flips))"
+    },
+    {
+      "pattern": "1001110000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, cofinal-flips))"
+    },
+    {
+      "pattern": "1101110000100111111111011",
+      "recipe": "sum(bernstein-cell-fan, cofinal-flips)"
+    },
+    {
+      "pattern": "1000010001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(rigid-line-rows, sum(arens-fort-triangle, appert-space))))"
+    },
+    {
+      "pattern": "1001010001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, sum(arens-fort-triangle, appert-space)))"
+    },
+    {
+      "pattern": "1000110001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(rigid-line-rows, sum(arens-fort-triangle, appert-space)))"
+    },
+    {
+      "pattern": "1001110001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, appert-space))"
+    },
+    {
+      "pattern": "1101110001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, appert-space)"
+    },
+    {
+      "pattern": "0000001001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-right-ray-omega-one-plus-one, rooted-fork))"
+    },
+    {
+      "pattern": "1000001001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(cofinite-right-ray-omega-one-plus-one, modified-fort))"
+    },
+    {
+      "pattern": "0001001001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, dispersion-tail-nat))"
+    },
+    {
+      "pattern": "1001001001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, two-limit-sequence))"
+    },
+    {
+      "pattern": "0000101001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(opc-arens-fort, open-long-ray-upper))"
+    },
+    {
+      "pattern": "1000101001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, cofinite-right-ray-omega-one-plus-one)"
+    },
+    {
+      "pattern": "0001101001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, open-extension(misra-e0))"
+    },
+    {
+      "pattern": "1001101001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, opc-arens-fort)"
+    },
+    {
+      "pattern": "1000011001100111111111011",
+      "recipe": "sum(sum(bernstein-cell-fan, ranked-block-compactification), compact-coded-cylinder-line-extension)"
+    },
+    {
+      "pattern": "1001011001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, arens-fort-triangle))"
+    },
+    {
+      "pattern": "1000111001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(arens-fort-triangle, rigid-line-rows))"
+    },
+    {
+      "pattern": "1001111001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, arens-fort-triangle)"
+    },
+    {
+      "pattern": "1101111001100111111111011",
+      "recipe": "sum(bernstein-cell-fan, ranked-block-compactification)"
+    },
+    {
+      "pattern": "0000001101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, closed-extension(chen-dcpo))"
+    },
+    {
+      "pattern": "1000001101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, sum(modified-fort, cofinite-reals))"
+    },
+    {
+      "pattern": "0001001101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, rooted-fork)"
+    },
+    {
+      "pattern": "1001001101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, split-spokes)"
+    },
+    {
+      "pattern": "0000101101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, branch-tip)"
+    },
+    {
+      "pattern": "1000101101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, cofinite-reals)"
+    },
+    {
+      "pattern": "0001101101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, ray-tip)"
+    },
+    {
+      "pattern": "1000011101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, compact-coded-cylinder-line-extension)"
+    },
+    {
+      "pattern": "1001011101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, perfect-set-sequences-limit)"
+    },
+    {
+      "pattern": "1000111101100111111111011",
+      "recipe": "sum(bernstein-cell-fan, rigid-line-rows)"
+    },
+    {
+      "pattern": "1101111101100111111111011",
+      "recipe": "bernstein-cell-fan"
+    },
+    {
+      "pattern": "1101111001100110101110111",
+      "recipe": "sum(ranked-block-compactification, sum(torus, ladder-tree-copies))"
+    },
+    {
+      "pattern": "1101111001100111111110111",
+      "recipe": "sum(ranked-block-compactification, ladder-tree-copies)"
+    },
+    {
+      "pattern": "1101111001100110101111111",
+      "recipe": "sum(ranked-block-compactification, plane)"
+    },
+    {
+      "pattern": "1101111011100110101111111",
+      "recipe": "sum(ranked-block-compactification, torus)"
+    },
+    {
+      "pattern": "1101111001100111111111111",
+      "recipe": "sum(ranked-block-compactification, cross-fan)"
+    },
+    {
+      "pattern": "1101111011100111111111111",
+      "recipe": "ranked-block-compactification"
+    },
+    {
+      "pattern": "0000000000101110101000000",
+      "recipe": "sum(rational-height-lines, wedge-cylinder)"
+    },
+    {
+      "pattern": "1000000000101110101000000",
+      "recipe": "sum(rational-height-lines, plane)"
+    },
+    {
+      "pattern": "0000000000101111111000000",
+      "recipe": "sum(rational-height-lines, ray-tip)"
+    },
+    {
+      "pattern": "1000000000101111111000000",
+      "recipe": "rational-height-lines"
+    },
+    {
+      "pattern": "0000000000101110101000010",
+      "recipe": "sum(plane, private-extension(rational-height-lines))"
+    },
+    {
+      "pattern": "1000000000101110101000010",
+      "recipe": "sum(plane, alexandroff-duplicate(rational-height-lines))"
+    },
+    {
+      "pattern": "0000000000101111111000010",
+      "recipe": "private-extension(rational-height-lines)"
+    },
+    {
+      "pattern": "1000000000101111111000010",
+      "recipe": "alexandroff-duplicate(rational-height-lines)"
+    },
+    {
+      "pattern": "0000000000101110101000011",
+      "recipe": "sum(plane, closed-extension(rational-height-lines))"
+    },
+    {
+      "pattern": "0000000000101111111000011",
+      "recipe": "closed-extension(rational-height-lines)"
     }
   ]
 }

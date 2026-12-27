@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1895
+resolution: literature_resolution
+side: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBranches.not_normal
+notes: >-
+  No in ZFC. The negative answer is due to Aguilar-Velázquez and
+  Rojas-Hernández, On uniformly dense Lindelöf subspaces of function spaces,
+  Topology and its Applications 302 (2021), 107833,
+  https://doi.org/10.1016/j.topol.2021.107833. We give an independent proof.
+  The uniformly dense Lindelöf subspace is regular, hence normal. For the full
+  space the spikes form a closed discrete family of size continuum. Jones's
+  counting argument applies using a countable dense subset of the ambient
+  product because the pointwise function space is dense in that product.

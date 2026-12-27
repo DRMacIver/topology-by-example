@@ -20,3 +20,5 @@ Every open set $U$ is compact. Applying the $k$-network property to
 the compact set $U$ inside the open set $U$ expresses $U$ as a finite
 union of network members. There are only countably many such unions,
 so the topology itself is a countable base. $\blacksquare$
+
+More generally, [core-compact spaces with a countable $k$-network are second countable](core-compact-countable-k-network-implies-second-countable.md).

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4072
+resolution: equivalent
+equivalent_to: TBE-OP-3425
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderChains.op4072_iff_op3425
+points: 60
+notes: >-
+  The initial-ordinal and arbitrary-ordinal versions of Hart and van
+  Mill's decreasing chain question have the same answer. Pass to a
+  cofinal subchain of order type the regular cardinal cf(κ), preserving
+  both the intersection and the uncountable cofinality restriction.
+  The ultrafilter and Stone–Čech presentations agree by the
+  homeomorphism in the Katowice development. The common question
+  remains open.

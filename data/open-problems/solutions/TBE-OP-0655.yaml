@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0655
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExtremallyDisconnectedSubgroups.op0655_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a separable Boolean Hausdorff extremally
+  disconnected group Q × H of size ℵ₁ whose closed subgroup H, a non-discrete Lindelöf
+  P-group, is not extremally disconnected. The topology is found by a recursion of length ω₁
+  that decides all subsets of the countable dense subgroup Q. The question is Open Problem
+  4.5.1 of Arhangel'skii and Tkachenko; whether a positive answer is consistent is not
+  treated here.
+points: 90

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11605
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphCurve.op11605
+notes: >-
+  The space is a Menger-type curve, the limit of explicit finite graphs. Its strong local
+  homogeneity is shown by a back-and-forth argument between matched partitions, without the
+  theory of Menger manifolds, and implies countable dense homogeneity. For the Menger curve
+  these properties go back to Anderson.
+points: 240

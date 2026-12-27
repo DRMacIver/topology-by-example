@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1429
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MutualClosed.op1429
+notes: >-
+  The answer is negative. There are separable metrizable spaces X and Y, each homeomorphic
+  to a closed subspace of the other, such that C_p(X) and C_p(Y) are not linearly
+  homeomorphic. The points carry labels taken from a rigid set of reals, and each label
+  has a finite sequence of natural numbers; at position j the sequences have length at
+  most 2j+1 in X and at most 2j in Y. A linear homeomorphism would have to shift the
+  positions by one for sequences of odd length and not at all for even length, but along
+  chains of labels with sequences of growing length its matrix changes only by a bounded
+  total amount. For compact metrizable spaces the answer is positive (TBE-OP-0822). The
+  question is due to A. V. Arhangel'skii.
+points: 60

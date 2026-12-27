@@ -1,16 +1,16 @@
 problem_id: TBE-OP-3085
 resolution: proved
-date: "2026-12-26"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-points: 60
-lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op3085
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OffCompactValues.op3085
 notes: >-
-  At noncompact values, upper semicontinuity gives one-sided
-  Hausdorff control. Well-order centers of balls and remove closures
-  of earlier hits to get point-finite approximations on these points.
-  The closed remainder has relatively compact values. Refinement
-  and uniform convergence give the selection, also answering
-  TBE-OP-3849 via its existing equivalence.
+  Yes. For a locally finite cover of the Banach space by small open sets, take the
+  transfinite sequence of partial suprema of the associated functions over the values of
+  the map. The sets where a jump of this sequence is at least half of every other jump
+  form a point-finite family near the points with noncompact values. The values at the
+  remaining points are compact. This gives approximate selections, and hence a selection.
+  The question is Question 7 of V. Gutev's survey (Q&A Gen. Topology 38, 2020).
+points: 60

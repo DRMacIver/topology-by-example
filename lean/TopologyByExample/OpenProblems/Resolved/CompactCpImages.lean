@@ -1,14 +1,15 @@
 /-
 Copyright (c) 2026 Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: Deklan Webster, Evgenii Pavlov
 -/
 module
 
 public import TopologyByExample.OpenProblems.TkachukCpVol4
+public import TopologyByExample.Theorems.Networks
 import TopologyByExample.Cardinals.StandardQualitative
 import TopologyByExample.Spaces.HomogeneousCellularity.Properties
-import Mathlib.Topology.TietzeExtension
+import TopologyByExample.Theorems.CpInterpolation
 
 /-!
 # Compact images of spaces of continuous functions under CH
@@ -24,7 +25,13 @@ The cardinal obstruction is the one used by Tkachenko and Tkachuk, *Dyadicity in
 and metrizability of compact continuous images of function spaces*, Topology and its
 Applications 149 (2005), Theorem 3.18 and Proposition 3.19.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
+The binary pattern argument also works without compactness of the domain
+or surjectivity onto the compact target, provided the range has no countable
+network. The generalization for TBE-OP-1457 was written by Codex (OpenAI's
+GPT-6 model) under the direction of Evgenii Pavlov.
+
+The original file was written by Codex (OpenAI's AI model) working under the direction
+of Deklan Webster.
 -/
 
 public section
@@ -115,9 +122,10 @@ private structure Pair (f : CpSpace K → Y) where
 
 variable [CompactSpace Y] [T2Space Y] {f : CpSpace K → Y}
 
-/-- A nonmetrizable compact image cannot have a network given by images of cylinders
-on any one countable set of coordinates. -/
-private theorem bad (hs : Function.Surjective f) (hm : ¬ MetrizableSpace Y)
+omit [CompactSpace Y] [T2Space Y] in
+/-- If the range has no countable network, no countable set of coordinates
+can suffice for refinement of all neighbourhoods. -/
+private theorem bad (hm : ¬ CountableNetwork (range f))
     (S : Set K) (hS : S.Countable) :
     ∃ (x : CpSpace K) (U : Set Y), IsOpen U ∧ f x ∈ U ∧
       ∀ W ∈ 𝓝 (fun k : S => x.val k), ∃ y : CpSpace K,
@@ -126,25 +134,23 @@ private theorem bad (hs : Function.Surjective f) (hm : ¬ MetrizableSpace Y)
   let r (x : CpSpace K) (k : S) := x.val k
   obtain ⟨B, hc, _, hb⟩ := exists_countable_basis (S → ℝ)
   by_contra! H
-  have : CountableNetwork Y := by
-    refine ⟨(fun W => f '' (r ⁻¹' W)) '' B, hc.image _, ?_⟩
-    intro z U hU hz
-    obtain ⟨x, rfl⟩ := hs z
-    obtain ⟨W, hW, hsub⟩ := H x U hU hz
-    obtain ⟨A, ha, hx, hs⟩ := hb.mem_nhds_iff.mp hW
-    refine ⟨_, ⟨A, ha, rfl⟩, ⟨x, hx, rfl⟩, ?_⟩
-    rintro _ ⟨y, hy, rfl⟩
-    exact hsub y (hs hy)
-  have : SecondCountableTopology Y := Cardinals.Standard.secondCountable_of_compact
-  exact hm (by infer_instance)
+  apply hm
+  refine ⟨(fun W => rangeFactorization f '' (r ⁻¹' W)) '' B, hc.image _, ?_⟩
+  rintro ⟨_, x, rfl⟩ V hV hx
+  obtain ⟨U, hU, rfl⟩ := isOpen_induced_iff.mp hV
+  obtain ⟨W, hW, hsub⟩ := H x U hU hx
+  obtain ⟨A, ha, hx, hs⟩ := hb.mem_nhds_iff.mp hW
+  refine ⟨_, ⟨A, ha, rfl⟩, ⟨x, hx, rfl⟩, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact hsub y (hs hy)
 
 /-- Every countable set of coordinates can be kept fixed while forcing two distinct
 outcomes on the image. -/
-private theorem exists_pair (hf : Continuous f) (hs : Function.Surjective f)
-    (hm : ¬ MetrizableSpace Y) (S : Set K) (hS : S.Countable) :
+private theorem exists_pair (hf : Continuous f)
+    (hm : ¬ CountableNetwork (range f)) (S : Set K) (hS : S.Countable) :
     ∃ p : Pair f, ∀ k ∈ S, p.val false k = p.val true k := by
   classical
-  obtain ⟨x, U, ho, hx, hbad⟩ := bad hs hm S hS
+  obtain ⟨x, U, ho, hx, hbad⟩ := bad hm S hS
   obtain ⟨C, hc, hcc, hcu⟩ := exists_mem_nhds_isClosed_subset (ho.mem_nhds hx)
   obtain ⟨F, A, ha, hforce⟩ := cylinder (hf.continuousAt.preimage_mem_nhds hc)
   let W := ⋂ k : S, if k.val ∈ F then (fun g : S → ℝ => g k) ⁻¹' A k.val else univ
@@ -196,8 +202,8 @@ private theorem exists_pair (hf : Continuous f) (hs : Function.Surjective f)
 
 /-- By recursion, then thinning to a Δ-system with a common pair of assignments on
 the root, we get pairwise compatible choices across distinct indices. -/
-private theorem many_pairs (hf : Continuous f) (hs : Function.Surjective f)
-    (hm : ¬ MetrizableSpace Y) :
+private theorem many_pairs (hf : Continuous f)
+    (hm : ¬ CountableNetwork (range f)) :
     ∃ (I : Type) (p : I → Pair f), ℵ₁ ≤ #I ∧
       ∀ i j, i ≠ j → ∀ k ∈ (p i).supp, k ∈ (p j).supp →
         ∀ b c, (p i).val b k = (p j).val c k := by
@@ -212,7 +218,7 @@ private theorem many_pairs (hf : Continuous f) (hs : Function.Surjective f)
         ((mk_Iio_lt i (by rw [hA, Ordinal.type_toType])).trans_eq hA))
     have : Countable (Iio i) := hc.to_subtype
     have hS : S.Countable := countable_iUnion fun j => (Finset.finite_toSet _).countable
-    obtain ⟨p, hp⟩ := exists_pair hf hs hm S hS
+    obtain ⟨p, hp⟩ := exists_pair hf hm S hS
     exact ⟨p, fun j h k hk => hp k (mem_iUnion.mpr ⟨⟨j, h⟩, hk⟩)⟩
   choose next hnext using step
   let p : A → Pair f := WellFoundedLT.fix next
@@ -250,8 +256,8 @@ private theorem many_pairs (hf : Continuous f) (hs : Function.Surjective f)
 
 omit [CompactSpace Y] [T2Space Y] in
 /-- A finite compatible list of prescriptions can be interpolated by a continuous
-function on the compact Hausdorff domain. -/
-private theorem realize [CompactSpace K] [T2Space K] {I : Type} (p : I → Pair f)
+function on the Tychonoff domain. -/
+private theorem realize [T35Space K] {I : Type} (p : I → Pair f)
     (h : ∀ i j, i ≠ j → ∀ k ∈ (p i).supp, k ∈ (p j).supp →
       ∀ b c, (p i).val b k = (p j).val c k)
     (a : I → Bool) (s : Finset I) :
@@ -261,23 +267,28 @@ private theorem realize [CompactSpace K] [T2Space K] {I : Type} (p : I → Pair 
   have hF : ∀ k : F, ∃ i ∈ s, k.val ∈ (p i).supp :=
     fun k => Finset.mem_biUnion.mp k.property
   choose i hi hmem using hF
-  let v : C(F, ℝ) := ⟨fun k => ((p (i k)).val (a (i k)) k.val : ℝ),
-    continuous_of_discreteTopology⟩
-  obtain ⟨g, hg⟩ := ContinuousMap.exists_restrict_eq F.finite_toSet.isClosed v
-  refine ⟨⟨g, g.continuous⟩, fun j hj => (p j).forces (a j) _ ?_⟩
+  let v (k : K) : ℝ := if hk : k ∈ F then
+    ((p (i ⟨k, hk⟩)).val (a (i ⟨k, hk⟩)) k : ℝ) else 0
+  obtain ⟨g, hg⟩ := PointwiseFunctionSpace.exists_interpolant F.finite_toSet v
+  refine ⟨⟨g.toFun, g.toContinuousMap.continuous⟩, fun j hj => (p j).forces (a j) _ ?_⟩
   intro k hk
   let l : F := ⟨k, Finset.mem_biUnion.mpr ⟨j, hj, hk⟩⟩
-  have hv : g k = ((p (i l)).val (a (i l)) k : ℝ) := DFunLike.congr_fun hg l
-  change g k = _
+  have hv : g.toFun k = ((p (i l)).val (a (i l)) k : ℝ) :=
+    (hg k l.property).trans (dite_eq_left l.property)
+  change g.toFun k = _
   rw [hv]
   by_cases he : i l = j
   · rw [he]
   · rw [h _ _ he k (hmem l) hk]
 
-/-- A nonmetrizable compact Hausdorff image has at least `2 ^ ℵ₁` points. -/
-theorem large_image [CompactSpace K] [T2Space K] (hf : Continuous f)
-    (hs : Function.Surjective f) (hm : ¬ MetrizableSpace Y) : 2 ^ ℵ₁ ≤ #Y := by
-  obtain ⟨I, p, hI, h⟩ := many_pairs hf hs hm
+/-- If the image has no countable network, the compact target contains
+uncountably many pairs of disjoint closed sets realizing every binary pattern. -/
+theorem patterns [T35Space K] (hf : Continuous f) (hm : ¬ CountableNetwork (range f)) :
+    ∃ (I : Type) (D : I → Bool → Set Y), ℵ₁ ≤ #I ∧ (∀ i b, IsClosed (D i b)) ∧
+      (∀ i, Disjoint (D i false) (D i true)) ∧
+      ∀ a : I → Bool, ∃ y, ∀ i, y ∈ D i (a i) := by
+  obtain ⟨I, p, hI, h⟩ := many_pairs hf hm
+  refine ⟨I, fun i => (p i).target, hI, fun i => (p i).closed, fun i => (p i).disj, ?_⟩
   have hreal (a : I → Bool) : ∃ y, ∀ i, y ∈ (p i).target (a i) := by
     have hn (s : Finset I) : (Set.univ ∩ ⋂ i ∈ s, (p i).target (a i)).Nonempty := by
       obtain ⟨g, hg⟩ := realize p h a s
@@ -285,6 +296,24 @@ theorem large_image [CompactSpace K] [T2Space K] (hf : Continuous f)
     obtain ⟨y, _, hy⟩ := isCompact_univ.inter_iInter_nonempty
       (fun i => (p i).target (a i)) (fun i => (p i).closed _) hn
     exact ⟨y, mem_iInter.mp hy⟩
+  exact hreal
+
+/-- A nonmetrizable compact Hausdorff image has at least `2 ^ ℵ₁` points. -/
+theorem large_image [CompactSpace K] [T2Space K] (hf : Continuous f)
+    (hs : Function.Surjective f) (hm : ¬ MetrizableSpace Y) : 2 ^ ℵ₁ ≤ #Y := by
+  have hn : ¬ CountableNetwork (range f) := by
+    intro h
+    rw [hs.range_eq] at h
+    obtain ⟨N, hc, hN⟩ := h.out
+    have : CountableNetwork Y := by
+      refine ⟨(fun A => Subtype.val '' A) '' N, hc.image _, ?_⟩
+      intro y V hV hy
+      obtain ⟨A, ha, hx, hs⟩ := hN ⟨y, mem_univ _⟩ _
+        (hV.preimage continuous_subtypeVal) hy
+      exact ⟨_, mem_image_of_mem _ ha, ⟨_, hx, rfl⟩, image_subset_iff.mpr hs⟩
+    have : SecondCountableTopology Y := Cardinals.Standard.secondCountable_of_compact
+    exact hm (by infer_instance)
+  obtain ⟨I, D, hI, _, hd, hreal⟩ := patterns hf hn
   choose y hy using hreal
   have hi : Function.Injective y := by
     intro a b hab
@@ -295,10 +324,10 @@ theorem large_image [CompactSpace K] [T2Space K] (hf : Continuous f)
     cases ha : a i <;> cases hb : b i <;> try rfl
     · rw [ha] at h₁
       rw [hb] at h₂
-      exact (Set.disjoint_left.mp (p i).disj h₁ h₂).elim
+      exact (Set.disjoint_left.mp (hd i) h₁ h₂).elim
     · rw [ha] at h₁
       rw [hb] at h₂
-      exact (Set.disjoint_left.mp (p i).disj h₂ h₁).elim
+      exact (Set.disjoint_left.mp (hd i) h₂ h₁).elim
   have hle := mk_le_of_injective hi
   rw [mk_arrow, lift_id, lift_id, mk_bool] at hle
   exact (power_le_power_left (by norm_num) hI).trans hle

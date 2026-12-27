@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3208
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpPerfect.cover
+notes: >-
+  Yes in ZFC. Casarrubias-Segura's question in Tkachuk, Vol. 2, Problem 4.7.4,
+  p. 553. Apply TBE-OP-2763 if the first piece is uniformly dense. Otherwise
+  the second piece contains a uniform ball. Mapping the real line homeomorphically
+  onto a bounded open interval and translating by the centre embeds the full
+  function space into that ball. Perfect normality passes to subspaces.

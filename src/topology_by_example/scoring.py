@@ -103,7 +103,7 @@ POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 #: of every study not marked ``in_progress`` (those are skipped): a truncated enumeration drops
 #: witnesses and the partial-profile and meta-DAG counts. Both enumerations in
 #: :meth:`SnapshotMeasurement._measure_study` use it.
-STUDY_ROW_CAP: int = 10_000
+STUDY_ROW_CAP: int = 50_000
 
 #: Default repository data paths (relative to repo root).
 DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")

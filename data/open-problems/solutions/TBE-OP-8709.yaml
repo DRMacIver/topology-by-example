@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8709
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LimitPoints.op8709
+notes: >-
+  Yes. Let T be the complete Erdős space with one point p added that makes it connected; p
+  is a dispersion point of T. Take one copy of T for each point of the Sorgenfrey plane
+  and join all copies at p, as a closed subspace of the product of T with the metric cone
+  over the plane. The space is realcompact and p is a dispersion point. It contains the
+  Sorgenfrey plane as a closed subspace, so it is not normal.
+points: 10

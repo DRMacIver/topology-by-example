@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-solution-proofs-in-bounds
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-25-2343-29161b84e
+head_snapshot: 2026-12-26-0118-94b4d1cad
+delta_bits_mature: 0.008996
+points: 26
+commit: 94b4d1cad
+notes: >-
+  David R. MacIver directed the use of sixteen recorded solution proofs in the
+  upper bounds and the exclusion for Kolmogorov quotients of #1775 (Codex),
+  merged in #1777. They are the only change to the theory between the two
+  measurements. The solution proofs are Deklan Webster's and are credited in
+  their own records.

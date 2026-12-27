@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0567
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoronaCH.not_op0567_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  No, under the Continuum Hypothesis. The least finitary coarse structure on ℕ and the one
+  given by infinitely many blocks of each finite size are metrizable and finitary and are
+  not coarsely equivalent, but under CH both Higson coronas are homeomorphic to ℕ*, by
+  Parovičenko's theorem. That all such coronas in asymptotic dimension 0 are homeomorphic
+  under CH is due to I. Protasov (Coronas of ultrametric spaces, 2011). The source (T.
+  Banakh and I. Protasov, Set-theoretical problems in asymptology, arXiv:2004.01979) asks
+  the question under PFA; this does not settle that question, or whether the statement is
+  consistent.
+points: 90

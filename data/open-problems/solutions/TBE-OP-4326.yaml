@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4326
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CrowdedMoore.op4326
+notes: >-
+  The example is a Moore space without isolated points that has a weak uniform base but no
+  uniform base. It consists of a closed discrete copy of the Cantor set and of clopen copies
+  of the Cantor set that are attached along an almost disjoint family of convergent
+  sequences. The question is Aull's Problem B13 in Problems from Topology Proceedings.
+points: 60

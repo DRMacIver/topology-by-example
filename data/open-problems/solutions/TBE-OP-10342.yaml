@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10342
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlankTree.op10342
+notes: >-
+  Yes. There is a connected P-space in which any two points have disjoint closed
+  neighbourhoods. It is built as a tree of planks over the reals and the sets of reals,
+  with the co-countable filter and the filter of complements of sets of size at most the
+  continuum. A plank chain is attached to every pair of points, so the only clopen sets
+  are the empty set and the whole space. In particular the space is not totally
+  disconnected.
+points: 10

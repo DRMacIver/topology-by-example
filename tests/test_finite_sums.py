@@ -171,7 +171,7 @@ def test_finite_clopen_eligibility(certificate):
         assert not sums._finite_clopens(certificate | {p: False})
 
 
-def test_euler_correction_refines_only_compatible_unmarked_outputs(monkeypatch):
+def test_euler_correction_needs_a_marker_distinct_from_the_figure_eight(monkeypatch):
     orbit = sums.GROUPS[0]
     size = sums.GROUP_SIZES[0]
     props = (sums.FG, "a", orbit, size, sums.HFPP, sums.EULER, sums.EMPTY,
@@ -205,6 +205,172 @@ def test_euler_correction_refines_only_compatible_unmarked_outputs(monkeypatch):
     # Without the observed Euler sign, correction cannot distinguish any outputs.
     target = tuple(p for p in props if p != sums.EULER)
     assert sums.count_projections(engine, target, rows, named=named)[0] == baseline
+
+
+def test_three_disjoint_euler_corrections(monkeypatch):
+    isolated = "has-isolated-point"
+    hspace = "h-space"
+    laws = {sums.FG: True, isolated: False, hspace: False, "a": False, "b": False, "c": False}
+    props = (*laws, sums.HFPP, sums.EULER, sums.EMPTY, "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: laws)
+    neutral = laws | {sums.EMPTY: False, "connected": True, "subsingleton": False, sums.HFPP: False}
+    point = neutral | {isolated: True, hspace: True, "subsingleton": True, sums.HFPP: True}
+    eight = neutral | {"a": True}
+    interval = neutral | {hspace: True}
+    sphere = neutral | {"b": True}
+    marker = neutral | {"c": True, sums.HFPP: True}
+    named = [("one-point-space", True, point), ("figure-eight", True, eight),
+             ("unit-interval", True, interval), ("sphere", True, sphere)]
+
+    def counts(extra, names=named):
+        rows = [point, eight, interval, sphere, extra, *(row for _, _, row in names)]
+        layout, cases = sums._sum_cases(engine, props, rows, named=names)
+        values = sums._count_cases(layout, cases)
+        total, info = sums.combine_sums(sums.SumLayout.from_json(layout.to_json()), values)
+        parts = [values[f"fixed:{i}"] for _, i in layout.euler]
+        assert sum(parts) == info["euler_refinement"]
+        assert total == sums.count_projections(engine, props, rows)[0] + sum(parts)
+        return parts
+
+    # The point and interval allow both b signs. The sphere forces b.
+    # The extra summand supplies c, which is mandatory for a marked sum.
+    assert counts(marker) == [4, 4, 2, 2, 2, 1]
+    # A correction cannot also be the unique distinguished component.
+    assert counts(interval | {sums.HFPP: True}) == [2, 2, 1, 2, 0, 0]
+    assert counts(sphere | {sums.HFPP: True}) == [2, 2, 1, 1, 1, 0]
+    # Unknown absence must not pass a negative test. A point can force
+    # the isolated-point sign, but neither of the other corrections can.
+    partial = {k: v for k, v in marker.items() if k != isolated}
+    assert counts(partial) == [4, 2, 1, 2, 0, 0]
+    assert counts(marker, named[:2]) == [4, 2]
+    assert counts(marker, named[:2] + [("unit-interval", False, interval)]) == [4, 2]
+
+    # Nor can it be the figure-eight shared by all three corrections.
+    assert counts(eight | {sums.HFPP: True}) == [2, 2, 1, 0, 0, 0]
+
+    def replaced(name, row):
+        return [(sid, zfc, row if sid == name else v) for sid, zfc, v in named]
+
+    # Drop a correction that makes its own separating change, or whose
+    # separator an earlier one leaves open. Drop one with an unknown sign.
+    assert counts(marker, replaced("unit-interval", interval | {isolated: True})) == [4, 2, 2, 1]
+    assert counts(marker, replaced("unit-interval", interval | {hspace: False})) == [4, 8, 2, 4]
+    assert counts(marker, replaced("sphere", {k: v for k, v in sphere.items() if k != "b"})) == [4, 4, 2, 2]
+
+    # With no observed isolated-point column the first two projections
+    # need not be disjoint. With neither separator only the point remains.
+    del laws[isolated]
+    assert counts(marker) == [4, 2, 2, 1]
+    del laws[hspace]
+    assert counts(marker) == [4, 2]
+
+
+@pytest.mark.parametrize("extras", [(), sums.GROUPS, sums.GROUPS + sums.GROUP_SIZES])
+def test_marked_euler_correction_requires_a_known_difference(monkeypatch, extras):
+    props = (sums.FG, "a", "b", *extras, sums.HFPP, sums.EULER, sums.EMPTY,
+             "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    laws = {sums.FG: True, "a": True, "b": True}
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: laws)
+    point = {sums.FG: True, sums.EMPTY: False, "a": True, "b": True, "connected": True,
+             "subsingleton": True, sums.HFPP: True, **dict.fromkeys(extras, True)}
+    eight = point | {"a": False, "subsingleton": False}
+    named = [("figure-eight", True, eight), ("one-point-space", True, point)]
+    # The only difference from the figure-eight is a coordinate deleted by
+    # the correction. The marker may also supply a required change itself.
+    distinct = eight | {"a": True}
+    other = eight | {"b": False}
+    partial = {k: v for k, v in distinct.items() if k != "a"}
+    for markers, expected in [
+        ([], 1), ([partial], 1), ([distinct], 2), ([other], 3),
+        ([distinct, other], 4), ([distinct | {sums.FG: False}], 1),
+    ]:
+        rows = [point, eight, *markers]
+        baseline = sums.count_projections(engine, props, rows)[0]
+        layout, cases = sums._sum_cases(engine, props, rows, named=named)
+        restored = sums.SumLayout.from_json(layout.to_json())
+        assert restored == layout
+        total, info = sums.combine_sums(restored, sums._count_cases(restored, cases))
+        assert info["euler_refinement"] == expected
+        assert total == baseline + expected
+
+
+@pytest.mark.parametrize("avoids", [False, True])
+def test_marked_euler_correction_keeps_products_that_avoid_the_marker(monkeypatch, avoids):
+    props = (sums.FG, "a", "b", sums.HFPP, sums.EULER, sums.EMPTY, "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory, operators={"product": None})
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: {sums.FG: True, "a": True, "b": True})
+    point = {sums.FG: True, sums.EMPTY: False, "a": True, "b": True, "connected": True,
+             "subsingleton": True, sums.HFPP: True}
+    eight = point | {"a": False, "subsingleton": False}
+    marker = eight | {"a": True}
+    named = [("figure-eight", True, eight), ("one-point-space", True, point)]
+    # A disconnected product supplies b. Only a certificate that it avoids
+    # the marker makes it usable with HFPP.
+    product = {sums.FG: True, sums.EMPTY: False, "a": True, "b": False, "connected": False}
+    batch = [product], frozenset({0} if avoids else ())
+    monkeypatch.setattr("topology_by_example.sum_witnesses.extension_product_batches",
+                        lambda *args, **kwargs: ())
+    monkeypatch.setattr("topology_by_example.sum_witnesses.construction_batches",
+                        lambda *args, share, **kwargs: [batch] if share == "unary" else [])
+    _, info = sums.count_projections(engine, props, [point, eight, marker], named=named)
+    # Both signs of b without HFPP. With HFPP, b needs the certificate.
+    assert info["euler_refinement"] == (4 if avoids else 3)
+
+
+def test_euler_uses_partly_known_group_signs_and_survives_sharding(monkeypatch):
+    from dataclasses import replace
+
+    from topology_by_example.connected_images import Image
+
+    orbit = sums.GROUPS[0]
+    props = (sums.FG, "a", orbit, sums.HFPP, sums.EULER, sums.EMPTY, "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: {sums.FG: True, "a": True})
+    monkeypatch.setattr("topology_by_example.connected_images.connected_images", lambda *args: [
+        Image("open", ("a",), {sums.HFPP: True}),
+    ])
+    point = {sums.FG: True, sums.EMPTY: False, "a": True, orbit: True,
+             "connected": True, "subsingleton": True, sums.HFPP: True}
+    eight = point | {"a": False, "subsingleton": False, sums.HFPP: False}
+    named = [("one-point-space", True, point), ("figure-eight", True, eight)]
+    marker = point | {"subsingleton": False}
+    del marker[orbit]
+    rows = [point, eight, marker]
+    # The only marker differs from the eight on a deleted coordinate.
+    # No supplier certifies the missing orbit change yet.
+    assert sums.count_projections(engine, props, rows, named=named)[1]["euler_refinement"] == 1
+    rows.append(eight | {orbit: False})
+    before, old = sums.count_projections(engine, props, rows)
+    counts = {}
+    for part in sums.SUM_PARTS:
+        layout, shard = sums.count_projections_part(engine, props, rows, part, named=named)
+        counts.update(shard)
+    total, info = sums.combine_sums(layout, counts)
+    # Two unmarked signatures and one marked. The marked signature was
+    # absent at the orbit layer, which excluded the only marker.
+    assert info["group_refinements"][1] == 0
+    assert info["euler_refinement"] == 3
+    assert total == before + 3
+    assert info["marker_cap"] == old["marker_cap"] == 1
+    assert info["connected_gain"] == old["connected_gain"] == 1
+    # In a split context the unconditional refinements are added only once.
+    guarded = counts | {"ch:0": 10, "ch:1": 5, "not-ch:0": 2}
+    _, combined = sums.combine_sums(replace(layout, conditional=True), guarded)
+    assert combined["conditional_count"] == 17 + sum(info["group_refinements"]) + 3
+    # Even with partial inputs there are at most two orbit signs per old leaf.
+    invalid = counts | {f"fixed:{dict(layout.euler)[1]}": 2 * counts["zfc:1"] + 1}
+    with pytest.raises(ValueError, match="inconsistent Euler"):
+        sums.combine_sums(layout, invalid)
 
 
 def test_named_constructions_inherit_carriers_transitively():

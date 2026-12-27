@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11490
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongCofinite.op11490
+notes: >-
+  The space has a point x, points y(j) that converge to x, and points p(n,m) such that
+  p(n,m) converges to y(j) in m whenever n < j. Each sequence p(n,·) then converges to x,
+  but choosing one point from each of them gives a closed set, so α₃ fails. The topology
+  is determined by convergent sequences that are Hausdorff subspaces. The space is
+  countable and T₁.
+points: 10

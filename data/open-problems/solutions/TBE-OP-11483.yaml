@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11483
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.hereditary
+points: 10
+notes: >-
+  No. Every hereditarily paracompact space with Gδ points is subparacompact. Let x be a
+  point of an open set U. Hereditary paracompactness gives an open neighbourhood V of x
+  inside U such that the part of the closure of V outside U is Noetherian, meaning that all
+  its subspaces are compact. A Noetherian space with Gδ points is countable, and a countable
+  compact set in a space with Gδ points is a Gδ set. So the closure of V minus this excess
+  is a countable union of closed sets, all contained in U.
+
+  Given an open cover, choose such a V inside a cover member for each point, and take a
+  locally finite open refinement of the cover by the sets V. Removing the excess from the
+  closures of its members gives countably many locally finite families of closed sets.
+  Together they cover the space and refine the given cover, which is equivalent to
+  subparacompactness.
+
+  Hereditary paracompactness cannot be weakened to paracompactness, by the example for
+  TBE-OP-11353.

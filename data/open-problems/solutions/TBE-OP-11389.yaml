@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11389
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderSpaces.op11389
+notes: >-
+  The points are the nonempty sets of real numbers, and a family of them is open if it
+  contains all nonempty subsets of its members. Principal ideals are compact, open and
+  regular open, so the space is semiregular with a base of compact open sets. A
+  zero-dimensional subspace contains no two comparable points, and there is an uncountable
+  chain, so the space is not a countable union of such subspaces. The space is T₀ and not
+  T₁.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11642
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlowUp.op11642
+notes: >-
+  Let M be a simply connected closed manifold with the rational homology of a sphere, built
+  around a simply connected complex that is rationally acyclic and has 2-torsion in its
+  second homology, the suspension of the projective plane. The space is the connected sum of
+  M with a complex projective space of even complex dimension. It is homogeneous, its first
+  homology vanishes, and the torsion of the complex survives in its homology. A
+  homeomorphism acts by signs on the rational homology groups, which have dimension at most
+  one, so its Lefschetz number is odd and it has a fixed point.
+points: 120

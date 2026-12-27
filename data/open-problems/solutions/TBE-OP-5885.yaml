@@ -1,20 +1,68 @@
 problem_id: TBE-OP-5885
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5885"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-  gives such a space sequential compactness; with
-  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
-  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
-  whether such a space can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5885"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+      gives such a space sequential compactness; with
+      TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+      directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+      whether such a space can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5885_of_cohen_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
+    points: 120
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space satisfies the countable chain condition (ccc) if every family of disjoint
+      nonempty open sets is countable. It has countable tightness if every point in the
+      closure of a set A is in the closure of a countable subset of A. A convergent sequence
+      is nontrivial if its terms are distinct.
+
+      Work in the model obtained by adding ℵ₂ Cohen reals to a model of V = L. There 2^ℵ₁ =
+      𝔠, the splitting number is ℵ₁ and there is a Souslin tree. The example is a cone whose
+      height is a connected compact space in place of an interval.
+
+      The base X is a product K × S. The space S is a separable compact space without
+      nontrivial convergent sequences, built by Fedorchuk's method, that maps onto the cube
+      {0,1}^ω₁. The space K is a nonseparable ccc compact space without nontrivial
+      convergent sequences, built from the Souslin tree by the same method. Both have at
+      most 𝔠 points.
+
+      The height C is the space of branches constructed by Deklan Webster for TBE-OP-5933
+      and TBE-OP-5934. It is compact, connected and hereditarily separable, and has no
+      nontrivial convergent sequence. Collapse X × {q} to a point in X × C, for some q in C.
+
+      The resulting cone is a union of copies of C that share the collapsed point, so it is
+      connected. Its projection to C shows that a sequence converging to the collapsed point
+      is eventually constant. Near any other point the cone is a product of open subsets of
+      X and C, and a product of spaces without nontrivial convergent sequences has none.
+
+      The product of a ccc space with a separable space is ccc, so X × C and its image, the
+      cone, are ccc. The open part X × (C∖{q}) maps onto X, so a countable dense subset of
+      the cone would give one in X, which is not separable.
+
+      Every slice X × {p} with p ≠ q is a copy of X in the cone. Countable tightness passes
+      to continuous images of compact Hausdorff spaces, and {0,1}^ω₁ does not have it, so
+      neither do S, X and the cone. By a theorem of Katětov, if K × S were completely normal
+      then S would be perfectly normal, hence first countable. So X and the cone are not
+      completely normal.

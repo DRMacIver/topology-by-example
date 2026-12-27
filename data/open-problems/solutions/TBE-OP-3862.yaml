@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3862
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeQuotient.op3862
+notes: >-
+  The space consists of isolated points, the finite sequences in T × W, where 2^|T| ≤ |T|^ω
+  and |W| = ℵ₂, and of points obtained by collapsing Cantor sets of branches. The Cantor
+  sets are indexed by the possible traces of point-countable families on the finite
+  sequences and are chosen free for these. Every quotient map of a metric space onto the
+  space has an uncountable fibre. The question is Question 4.4 of Lin and Zhang
+  (arXiv:1512.08686).
+points: 60

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4121
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinkedRows.op4121
+notes: >-
+  There are two zero-dimensional spaces, given by filters on a set of rows, with C-compact
+  subsets A and B such that the product A × B is bounded. A continuous function on the
+  product space has the values 1/(n+1) on a sequence of points of A × B and the value 1
+  elsewhere on it, so A × B is not C-compact. The question is Question 2.21 of Sanchis,
+  Problems on bounded subsets.
+points: 60

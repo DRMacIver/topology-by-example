@@ -1,6 +1,6 @@
 ---
 name: Semilocally simply connected
-role: secondary
+role: main
 cross_ids:
   pi-base: P000229
 lean: TopologyByExample.LocalHomotopy.SemiSimple (X)

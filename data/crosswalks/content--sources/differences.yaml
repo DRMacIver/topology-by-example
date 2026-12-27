@@ -2464,3 +2464,35 @@
     ambient properties (nondegenerate and dispersion-free) have no pi-Base cross-id
     recorded here, so a full column-by-column comparison against pi-Base is not defined
     for this slice.
+- slice: homology-and-networks
+  source: pi-base
+  kind: columns
+  subject: homology-and-networks
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The eight homotopy and homology conditions and countable fan tightness
+    have no recorded pi-Base cross-id, so only part of this study can be compared.
+- slice: covers-and-domains
+  source: pi-base
+  kind: columns
+  subject: covers-and-domains
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Compact open bases, core compactness, C-spaces, B-spaces, well-filteredness,
+    coherence and the Scott topology have no recorded pi-Base cross-id, so only part
+    of this study can be compared.
+- slice: sequences-and-k-covers
+  source: pi-base
+  kind: columns
+  subject: sequences-and-k-covers
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Dimension at most one, finite dimension, countable dimension and weak infinite
+    dimension have no recorded pi-Base cross-id, so only part of this study can be compared.
+- slice: sign-separation-and-cardinality
+  source: pi-base
+  kind: columns
+  subject: sign-separation-and-cardinality
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The questions about convergence, covering games and the cardinal bound include properties without a corresponding column.

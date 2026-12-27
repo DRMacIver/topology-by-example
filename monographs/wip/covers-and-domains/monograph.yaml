@@ -1,0 +1,15 @@
+id: covers-and-domains
+series: Topology by Example
+status: wip
+title: Covers and Domains
+subtitle: When order controls open refinements
+version: "0.1.0"
+date: "2026-12-26"
+slice: covers-and-domains
+summary: >-
+  A paracompact Scott space has star-finite open refinements.
+  A countable scattered space can be paracompact without them.
+  Between these extremes, chains with tests and spaces built from
+  ultrafilters separate several weaker covering conditions. Seven
+  questions about refinements and thirteen about the space admit
+  exactly 3,336 combinations.

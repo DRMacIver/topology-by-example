@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3025
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op3025_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH rank the reals by countable ordinals. Keep (α,x) in ω₁ × ℝ when α is at least
+  the rank of x. The space has countable clopen initial segments. Adjoin a point with
+  their complements as neighbourhoods, multiply by a convergent sequence with its limit
+  and remove the corner. For a continuous metric image the list of values along the
+  sequence is constant outside a countable set, since the fibre of the list at the added
+  point is Gδ. Each list determines its limiting value. Thus every metric image is
+  countable. On the closed copy of the original space each Borel set agrees on a club of
+  rows with the trace of one Borel set of reals. Its Lebesgue measure on [0,1] gives an
+  atomless finite measure. Closed inner approximations for the Borel set and its
+  complement give the required closed and open bounds. This proves the negative
+  consistency direction.

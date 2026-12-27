@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3610
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitelyLinear.op3610
+notes: >-
+  Yes. The case of at most two-to-one maps already gives an example. Two copies of the
+  Cantor set of binary sequences in the interval are ordered by two different enumerations
+  of the coordinates, and corresponding points are identified. By the pigeonhole principle
+  a short interval of one cover meets many intervals of the other, so the map is not
+  finitely linear. This answers Problem 215 of the Houston Problem Book, due to A. Lelek.
+points: 60

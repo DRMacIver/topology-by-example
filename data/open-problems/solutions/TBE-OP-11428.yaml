@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11428
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExtensionPoints.op11428
+notes: >-
+  Take a Menger set of real numbers that is not σ-compact, and add a point that lies in
+  every nonempty open set. This closed extension is contractible and Menger, and a winning
+  strategy in the Menger game on it would give one on the set of reals. Its disjoint sum
+  with the figure eight has Euler characteristic zero.
+points: 10

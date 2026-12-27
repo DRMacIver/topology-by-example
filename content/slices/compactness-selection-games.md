@@ -2204,439 +2204,33 @@ sparse:
     axioms: [diamond]
   - recipe: cell-fan
     axioms: [diamond]
-  - recipe: closed-extension(cell-fan)
-    axioms: [diamond]
   - recipe: sum(cell-fan, plane)
-    axioms: [diamond]
-  - recipe: sum(gap-grid, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(jia-dcpo, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(chen-dcpo, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(cross-fan, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(telophase, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(branch-tip, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(rooted-fork, cell-fan)
     axioms: [diamond]
   - recipe: sum(appert-space, cell-fan)
     axioms: [diamond]
-  - recipe: sum(split-spokes, cell-fan)
-    axioms: [diamond]
   - recipe: sum(cofinal-flips, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(opc-arens-fort, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(punctured-rows, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(wedge-cylinder, cell-fan)
     axioms: [diamond]
   - recipe: sum(real-direct-sum, cell-fan)
     axioms: [diamond]
-  - recipe: sum(rigid-line-rows, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(cocountable-reals, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(cofinite-naturals, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(ordinal-threshold, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(cofinite-omega-one, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(compact-complement, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(perfect-set-layers, cell-fan)
-    axioms: [diamond]
   - recipe: sum(weak-hilbert-space, cell-fan)
     axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(opc-rationals-square, cell-fan)
-    axioms: [diamond]
-  - recipe: product(cofinite-naturals, cell-fan)
-    axioms: [diamond]
   - recipe: sum(countable-ladder-tree, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(double-rational-wedge, cell-fan)
-    axioms: [diamond]
-  - recipe: product(cofinite-omega-one, cell-fan)
-    axioms: [diamond]
-  - recipe: product(compact-complement, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(two-arcs-sharing-a-ray, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(lower-branch-mad-private, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(free-ultrafilter-topology, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(cofinite-reals-times-plane, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(perfect-set-sequences-limit, cell-fan)
     axioms: [diamond]
   - recipe: sum(rigid-tree-layer-plus-point, cell-fan)
     axioms: [diamond]
   - recipe: sum(duplicate-countable-ladder-tree, cell-fan)
     axioms: [diamond]
-  - recipe: private-cocountable-extension(cell-fan, cross-fan)
-    axioms: [diamond]
-  - recipe: sum(cofinite-right-ray-omega-one-plus-one, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, cell-fan)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(cell-fan, opc-rationals)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(opc-rationals, cell-fan)
-    axioms: [diamond]
-  - recipe: sum(alexandroff-duplicate-cofinite-naturals, cell-fan)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(cell-fan, rigid-line-rows)
-    axioms: [diamond]
-  - recipe: product(cofinite-right-ray-omega-one-plus-one, cell-fan)
-    axioms: [diamond]
-  - recipe: cocountable-extension(cell-fan, free-ultrafilter-topology)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(arens-fort-triangle, cell-fan)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(free-ultrafilter-topology, cell-fan)
-    axioms: [diamond]
-  - recipe: private-cocountable-extension(cell-fan, perfect-set-sequences-limit)
-    axioms: [diamond]
   - recipe: private-cocountable-extension(cell-fan, rigid-tree-layer-plus-point)
     axioms: [diamond]
   - recipe: private-cocountable-extension(rigid-tree-layer-plus-point, cell-fan)
     axioms: [diamond]
-  - recipe: private-cocountable-extension(cell-fan, compact-coded-cylinder-line-extension)
-    axioms: [diamond]
-  - recipe: sum(sum(chen-dcpo, plane), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, real-scott), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(rooted-fork, plane), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(open-extension(misra-e0), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, opc-rationals), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, plane), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, cofinite-reals), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, opc-arens-fort), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(closed-extension(chen-dcpo), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(torus, rigid-line-rows), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, cross-fan), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(ray-tip, compact-leaves), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(punctured-rows, gap-grid), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(real-direct-sum, ray-tip), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, opc-rationals), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(opc-arens-fort, telophase), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, opc-sequential-fan), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(punctured-rows, chen-dcpo), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, compact-leaves), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, noetherian-mad), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, opc-rationals), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(opc-rationals-square, plane), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(plane, closed-ray-omega-one), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(punctured-rows, rooted-fork), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(rooted-fork, compact-leaves), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), cell-fan)
-    axioms: [diamond]
-  - recipe: sum(closed-extension(cell-fan), perfect-set-layers)
-    axioms: [diamond]
-  - recipe: sum(closed-extension(cell-fan), cofinite-reals-times-plane)
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, plane), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, opc-rationals), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(opc-arens-fort, telophase), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, compact-leaves), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(telophase, noetherian-mad), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(opc-rationals-square, plane), closed-extension(cell-fan))
-    axioms: [diamond]
-  - recipe: sum(closed-extension(cell-fan), cofinite-right-ray-omega-one-plus-one)
-    axioms: [diamond]
-  - recipe: sum(closed-extension(cell-fan), alexandroff-duplicate-cofinite-naturals)
-    axioms: [diamond]
-  - recipe: private-extension(sum(compact-complement, cell-fan))
-    axioms: [diamond]
   - recipe: alexandroff-duplicate(sum(real-direct-sum, cell-fan))
-    axioms: [diamond]
-  - recipe: alexandroff-duplicate(sum(compact-complement, cell-fan))
     axioms: [diamond]
   - recipe: alexandroff-duplicate(sum(weak-hilbert-space, cell-fan))
     axioms: [diamond]
-  - recipe: alexandroff-duplicate(sum(opc-rationals-square, cell-fan))
-    axioms: [diamond]
-  - recipe: alexandroff-duplicate(sum(free-ultrafilter-topology, cell-fan))
-    axioms: [diamond]
   - recipe: alexandroff-duplicate(sum(rigid-tree-layer-plus-point, cell-fan))
     axioms: [diamond]
-  - recipe: private-extension(sum(cofinite-right-ray-omega-one-plus-one, cell-fan))
-    axioms: [diamond]
-  - recipe: private-extension(sum(sum(plane, real-scott), cell-fan))
-    axioms: [diamond]
-  - recipe: closed-extension(sum(sum(telophase, noetherian-mad), cell-fan))
-    axioms: [diamond]
-  - recipe: private-extension(sum(sum(punctured-rows, chen-dcpo), cell-fan))
-    axioms: [diamond]
-  - recipe: private-extension(sum(sum(telophase, noetherian-mad), cell-fan))
-    axioms: [diamond]
-  - recipe: closed-extension(sum(sum(punctured-rows, rooted-fork), cell-fan))
-    axioms: [diamond]
-  - recipe: private-extension(sum(sum(punctured-rows, rooted-fork), cell-fan))
-    axioms: [diamond]
-  - recipe: alexandroff-duplicate(sum(sum(telophase, noetherian-mad), cell-fan))
-    axioms: [diamond]
   - recipe: sum(appert-space, sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(punctured-rows, sum(telophase, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(split-spokes, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(split-spokes, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(gap-grid, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-arens-fort, sum(split-spokes, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cross-fan, sum(weak-hilbert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(branch-tip, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals-square, sum(telophase, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(countable-ladder-tree, sum(cross-fan, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(free-ultrafilter-topology, sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(ordinal-threshold, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(real-direct-sum, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(arens-fort-triangle, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cofinite-naturals, sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(ordinal-threshold, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(opc-rationals, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cofinite-omega-one, sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-complement, sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals-square, sum(split-spokes, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(perfect-set-layers, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(rigid-line-rows, sum(weak-hilbert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, cross-fan), sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(two-arcs-sharing-a-ray, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-arens-fort, product(cofinite-naturals, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(two-arcs-sharing-a-ray, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cofinite-omega-one, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(two-arcs-sharing-a-ray, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(countable-ladder-tree, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(perfect-set-layers, sum(weak-hilbert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(rigid-line-rows, sum(two-arcs-sharing-a-ray, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(lower-branch-mad-private, sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(open-extension(misra-e0), sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(torus, rigid-line-rows), sum(appert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(countable-ladder-tree, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cofinite-reals-times-plane, sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(cross-fan, sum(duplicate-countable-ladder-tree, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(opc-rationals, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(perfect-set-layers, sum(two-arcs-sharing-a-ray, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinite-reals, compact-leaves), sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, plane), sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(two-arcs-sharing-a-ray, sum(weak-hilbert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-leaves, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, plane), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(lower-branch-mad-private, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(rigid-line-rows, sum(rigid-tree-layer-plus-point, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(opc-arens-fort, telophase), sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(rigid-tree-layer-plus-point, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(duplicate-countable-ladder-tree, sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(ray-tip, compact-leaves), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(countable-ladder-tree, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, opc-rationals), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(modified-fort, compact-leaves), sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(appert-space, sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, compact-leaves), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinite-reals, compact-leaves), sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(duplicate-countable-ladder-tree, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(opc-rationals, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(rooted-fork, compact-leaves), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, modified-telophase), sum(appert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(real-direct-sum, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(arens-fort-triangle, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, cofinal-flips), sum(opc-rationals, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(alexandroff-duplicate-cofinite-naturals, sum(opc-arens-fort, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(finite-leaf-extension(free-ultrafilter-topology), sum(cell-fan, plane))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, cofinal-flips), sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinite-reals, compact-leaves), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(perfect-set-sequences-limit, sum(rigid-tree-layer-plus-point, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, modified-telophase), sum(rigid-line-rows, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, rigid-line-rows), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(rigid-line-space, opc-rationals), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(weak-hilbert-space, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), sum(compact-leaves, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(opc-rationals, modified-telophase), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, modified-telophase), sum(perfect-set-layers, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(countable-ladder-tree, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(duplicate-countable-ladder-tree, sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, opc-rationals), sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, compact-leaves), sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(rigid-tree-layer-plus-point, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, arens-fort-triangle), sum(perfect-set-sequences-limit, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(duplicate-countable-ladder-tree, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(appert-space, compact-leaves), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, opc-rationals), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(cofinal-flips, compact-leaves), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-space, closed-long-ray), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(compact-leaves, arens-fort-triangle), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(sum(real-direct-sum, perfect-set-layers), sum(compact-coded-cylinder-line-extension, cell-fan))
-    axioms: [diamond]
-  - recipe: sum(rigid-line-rows, alexandroff-duplicate(sum(weak-hilbert-space, cell-fan)))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, alexandroff-duplicate(sum(weak-hilbert-space, cell-fan)))
-    axioms: [diamond]
-  - recipe: sum(compact-coded-cylinder-line-extension, sum(compact-leaves, sum(perfect-set-layers, cell-fan)))
     axioms: [diamond]
   - recipe: ladder-fan-plus-cell-fan
     axioms: [diamond]
@@ -2926,6 +2520,434 @@ sparse:
     axioms: [diamond]
   - recipe: alexandroff-duplicate(ladder-fan-plus-rationals)
     axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum-luzin-set)
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(sum-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(refined-generic-luzin, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(sum-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(condensed-refined-luzin, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(condensed-refined-luzin, cocountable-reals))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(condensed-refined-luzin, arens-fort-triangle))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(free-ultrafilter-topology, refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, condensed-refined-luzin))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, cocountable-extension(refined-generic-luzin, cocountable-reals))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, condensed-refined-luzin))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(sum(branch-fan, rationals), sum-luzin-set))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(sum(branch-fan, rationals), generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(sum(rigid-line-space, opc-rationals), refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, opc-rationals), refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(special-luzin-set, sum(generic-luzin-set, rationals)))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(sum(perfect-set-sequences-limit, opc-rationals), refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(refined-generic-luzin, opc-rationals)))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(special-luzin-set, sum(real-direct-sum, menger-filter-set-with-isolated-points)))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: sum(ranked-block-compactification, bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), plane))
+    axioms: [ch]
+  - recipe: sum(bernstein-cell-fan, luzin-ladder-set)
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, tower-fan)
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, luzin-ladder-set)
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, ladder-fan-plus-cell-fan)
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, plane))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, gap-grid))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, jia-dcpo))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, chen-dcpo))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, telophase))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(tower-fan, plane))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, branch-tip))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, closed-extension(luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, rooted-fork))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, appert-space))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, split-spokes))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, opc-rationals))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, compact-leaves))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, opc-arens-fort))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, punctured-rows))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, wedge-cylinder))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, real-direct-sum))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(luzin-ladder-set, rigid-line-rows))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(luzin-ladder-set, plane))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-naturals, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(tower-fan, opc-rationals))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-omega-one, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-complement, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(perfect-set-layers, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(tower-fan, compact-leaves))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(tower-fan, real-direct-sum))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals-square, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, product(cofinite-naturals, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(double-rational-wedge, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(luzin-ladder-set, branch-fan))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, product(cofinite-omega-one, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, product(compact-complement, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(two-arcs-sharing-a-ray, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(lower-branch-mad-private, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(ladder-fan-plus-cell-fan, plane))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(luzin-ladder-set, opc-rationals))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(luzin-ladder-set, compact-leaves))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-reals-times-plane, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(luzin-ladder-set, real-direct-sum))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(perfect-set-sequences-limit, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), luzin-ladder-set)
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(ladder-fan-plus-cell-fan, opc-rationals))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(ladder-fan-plus-cell-fan, compact-leaves))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(ladder-fan-plus-cell-fan, real-direct-sum))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-right-ray-omega-one-plus-one, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(alexandroff-duplicate-cofinite-naturals, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-cocountable-extension(luzin-ladder-set, rigid-line-rows))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, product(cofinite-right-ray-omega-one-plus-one, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-cocountable-extension(arens-fort-triangle, luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-cocountable-extension(luzin-ladder-set, perfect-set-sequences-limit))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-cocountable-extension(luzin-ladder-set, compact-coded-cylinder-line-extension))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(jia-dcpo, sum(luzin-ladder-set, plane)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(chen-dcpo, plane), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(plane, real-scott), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(rooted-fork, plane), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(open-extension(misra-e0), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(plane, sum(luzin-ladder-set, punctured-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, plane), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(plane, cofinite-reals), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(plane, opc-arens-fort), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(luzin-ladder-set, jia-dcpo)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(closed-extension(chen-dcpo), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(torus, rigid-line-rows), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(luzin-ladder-set, chen-dcpo)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(ray-tip, compact-leaves), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(jia-dcpo, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(punctured-rows, gap-grid), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(real-direct-sum, ray-tip), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(telophase, opc-rationals), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(chen-dcpo, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(labelled-ladders, sum(telophase, noetherian-mad)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(punctured-rows, sum(luzin-ladder-set, telophase)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(opc-arens-fort, telophase), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(tower-fan, sum(compact-leaves, plane)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(branch-tip, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-arens-fort, sum(luzin-ladder-set, rooted-fork)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals, sum(luzin-ladder-set, split-spokes)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals-square, sum(luzin-ladder-set, plane)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(ray-tip, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(luzin-ladder-set, split-spokes)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(gap-grid, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-arens-fort, sum(luzin-ladder-set, split-spokes)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(luzin-ladder-set, real-direct-sum)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(branch-tip, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals, sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, closed-extension(sum(compact-complement, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(lower-branch-mad-private, sum(luzin-ladder-set, plane)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals-square, sum(luzin-ladder-set, telophase)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(compact-complement, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(real-direct-sum, sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(sum(compact-leaves, plane), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-naturals, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(luzin-ladder-set, opc-rationals)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-omega-one, sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-complement, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals-square, sum(luzin-ladder-set, split-spokes)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, closed-extension(product(compact-complement, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(perfect-set-layers, sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, alexandroff-duplicate(sum(compact-complement, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(luzin-ladder-set, plane))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-arens-fort, product(cofinite-naturals, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals, sum(two-arcs-sharing-a-ray, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-omega-one, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(two-arcs-sharing-a-ray, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(rigid-line-rows, sum(two-arcs-sharing-a-ray, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(lower-branch-mad-private, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(ranked-block-compactification, sum(sum(compact-leaves, plane), ladder-fan-plus-cell-fan))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(cofinite-reals-times-plane, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(opc-rationals, sum(perfect-set-sequences-limit, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(perfect-set-layers, sum(two-arcs-sharing-a-ray, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-leaves, sum(perfect-set-sequences-limit, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(lower-branch-mad-private, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(luzin-ladder-set, opc-rationals))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(luzin-ladder-set, compact-leaves))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(luzin-ladder-set, real-direct-sum))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(perfect-set-sequences-limit, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(cofinite-right-ray-omega-one-plus-one, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(luzin-ladder-set, opc-rationals)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(luzin-ladder-set, real-direct-sum)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(alexandroff-duplicate-cofinite-naturals, sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(alexandroff-duplicate-cofinite-naturals, sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(labelled-ladders, sum(chen-dcpo, sum(plane, opc-arens-fort))))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(open-extension(misra-e0), sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(cofinite-reals, compact-leaves), sum(luzin-ladder-set, plane)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, plane), sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(opc-arens-fort, telophase), sum(luzin-ladder-set, branch-tip)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(sum(telophase, opc-rationals), luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, plane), sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, private-extension(sum(sum(opc-arens-fort, telophase), luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(opc-arens-fort, telophase), sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, alexandroff-duplicate(sum(sum(telophase, opc-rationals), luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(ray-tip, compact-leaves), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(rooted-fork, compact-leaves), sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(modified-fort, compact-leaves), sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(cofinite-reals, compact-leaves), sum(luzin-ladder-set, opc-arens-fort)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(rooted-fork, compact-leaves), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(cofinite-reals, compact-leaves), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, opc-rationals), sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, modified-telophase), sum(luzin-ladder-set, rigid-line-rows)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, rigid-line-rows), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(opc-arens-fort, telophase), sum(lower-branch-mad-private, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(rigid-line-space, opc-rationals), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, rigid-line-rows), sum(luzin-ladder-set, compact-leaves)))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), sum(sum(compact-leaves, plane), luzin-ladder-set))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(opc-rationals, modified-telophase), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, modified-telophase), sum(perfect-set-layers, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(sum(bernstein-cell-fan, ranked-block-compactification), private-extension(sum(luzin-ladder-set, chen-dcpo)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, opc-rationals), sum(perfect-set-sequences-limit, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, arens-fort-triangle), sum(perfect-set-sequences-limit, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(compact-coded-cylinder-line-extension, sum(compact-leaves, sum(perfect-set-layers, luzin-ladder-set))))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(arens-fort-triangle, opc-rationals), sum(compact-coded-cylinder-line-extension, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(compact-leaves, arens-fort-triangle), sum(compact-coded-cylinder-line-extension, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: sum(bernstein-cell-fan, sum(sum(real-direct-sum, perfect-set-layers), sum(compact-coded-cylinder-line-extension, luzin-ladder-set)))
+    axioms: [diamond]
+  - recipe: split-rationals
+    axioms: [ch]
+  - recipe: sum(split-rationals, plane)
+    axioms: [ch]
+  - recipe: sum(split-rationals, ray-tip)
+    axioms: [ch]
+  - recipe: closed-extension(split-rationals)
+    axioms: [ch]
+  - recipe: private-extension(split-rationals)
+    axioms: [ch]
+  - recipe: sum(split-rationals, wedge-cylinder)
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(split-rationals)
+    axioms: [ch]
+  - recipe: sum(plane, closed-extension(split-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, private-extension(split-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, alexandroff-duplicate(split-rationals))
+    axioms: [ch]
+  - recipe: serving-rationals
+    axioms: [ch]
+  - recipe: sum(serving-rationals, plane)
+    axioms: [ch]
+  - recipe: sum(serving-rationals, ray-tip)
+    axioms: [ch]
+  - recipe: closed-extension(serving-rationals)
+    axioms: [ch]
+  - recipe: private-extension(serving-rationals)
+    axioms: [ch]
+  - recipe: sum(serving-rationals, wedge-cylinder)
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(serving-rationals)
+    axioms: [ch]
+  - recipe: sum(plane, closed-extension(serving-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, private-extension(serving-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, alexandroff-duplicate(serving-rationals))
+    axioms: [ch]
 ---
 The Menger and Rothberger properties weaken compactness by choosing finitely many members, or a single
 member, from each of a sequence of open covers. This collection studies them for
@@ -2987,6 +3009,33 @@ The [disjoint sum of two Moore spaces](../spaces/paired-moore/index.md) is
 [Tychonoff](../spaces/paired-moore/tychonoff-space.md) and
 [Rothberger](../spaces/paired-moore/rothberger.md), but it is
 [not ω-Lindelöf](../spaces/paired-moore/omega-lindelof.md) and so not ω-Menger.
+
+## Single choices from compact covers
+
+In a $k$-cover each compact set lies in some member of the cover.
+In the $k$-Menger game the second player chooses finitely many
+members each round and wins if all the chosen sets together form
+a $k$-cover. On a Hausdorff
+[$k_1$-space](../properties/k1-space.md) any winning strategy for
+this game gives a [winning strategy for single choices](../theorems/k1-t2-strategic-k-menger-strategic-k-rothberger.md).
+For a fixed sequence of covers one can even choose single members
+that [eventually contain each compact set](../theorems/k1-t2-eventual-k-selections.md).
+
+The key to the fixed sequence is a [countable family of compact tests](../theorems/k1-t2-countable-compact-tests.md).
+After thinning the covers, there are only countably many open sets
+to consider. To ensure that a choice contains a given compact set
+$K$, it suffices to make it contain the corresponding test set.
+One test set may serve many different $K$.
+
+The [fan of Bernstein cells](../spaces/bernstein-cell-fan/index.md)
+shows where the separation hypothesis matters. It is
+[sequential](../spaces/bernstein-cell-fan/sequential.md), hence a
+[$k_1$-space](../properties/k1-space.md), and its
+[compact subsets are closed](../spaces/bernstein-cell-fan/kc-space.md).
+The second player [wins with finite choices](../spaces/bernstein-cell-fan/strategically-k-menger.md).
+But there are covers by complements of individual cells for which
+[every single choice fails](../spaces/bernstein-cell-fan/k-rothberger.md).
+One compact column meets every omitted cell, so no chosen set contains it.
 
 ## Spaces built from countable ordinals
 
@@ -3064,10 +3113,10 @@ These statements are for nonempty $X$ and $N$.
 
 ## Status of the classification
 
-Of the 8,278 combinations allowed by the known implications, 3,819 are realised in ZFC by the
+Of the 8,272 combinations allowed by the known implications, 4,311 are realised in ZFC by the
 examples below, using individual spaces, [products](../operators/product.md),
-[disjoint sums](../operators/sum.md) and other constructions. A further 747 are realised under the
-[continuum hypothesis](../axioms/ch.md), and another 699 under [diamond](../axioms/diamond.md). The remaining
+[disjoint sums](../operators/sum.md) and other constructions. A further 793 are realised under the
+[continuum hypothesis](../axioms/ch.md), and another 664 under [diamond](../axioms/diamond.md). The remaining
 combinations have no example here.
 
 Luzin sets give most of the examples under the continuum hypothesis. The

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11351
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidLines.op11351
+notes: >-
+  Take the weak topology of a rigid system of almost disjoint lines on the finite sets of
+  even size of a set of vertices. The translations are the only homeomorphisms, so the space
+  is uniquely homogeneous and each homeomorphism is an involution. Loops of the pseudocircle
+  lift to two lines through two points and are recovered on compact sets. So the fundamental
+  group is infinite, the first homology group is not trivial, and no neighbourhood of a
+  point is contractible.
+points: 10

@@ -12,6 +12,8 @@ For a [Tychonoff](../properties/tychonoff-space.md) space $X$, the **Stone–Če
 
 Equivalently, every bounded continuous real-valued function $f : X \to \mathbb{R}$ extends continuously to $\beta X$, or equivalently any two disjoint [zero sets](zero-and-cozero-sets.md) of $X$ have disjoint closures in $\beta X$.
 
+For an arbitrary space $X$, $\beta X$ denotes the compact Hausdorff space with a continuous map $X\to\beta X$ having the same universal property. This map need not be injective.
+
 ## Constructions
 
 There are two standard constructions of $\beta X$:

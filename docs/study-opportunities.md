@@ -40,9 +40,11 @@ constraint and cannot prove realizability. All suggested facts, bundles and
 obstructions remain hypothetical. The report always records zero newly checked
 patterns, and source-assisted claims are not used as premises.
 
-The minimal frontier uses all current complete and partial witnesses. Unknown
-coordinates support neither sign. It describes absence from the supplied
-witnesses, not absence from topology or the literature.
+The minimal frontier uses complete and partial witnesses that satisfy every
+ambient hypothesis. Unknown coordinates support neither sign. If a recipe
+lacks evidence for an ambient property, the report counts that property
+among the missing facts required to realise a row. Obstructions are relative
+to the same ambient class and describe gaps in the supplied witnesses.
 
 ## Select work without losing the global context
 
@@ -86,8 +88,8 @@ uv run python tools/study_opportunities.py \
 
 This option applies the study's conditional-resolution priority mechanically.
 It requires a current checked ZFC run and a completed conditional run bound to
-that same baseline. The reporter independently validates each context's exact
-compiled witness evidence without compiling or modifying either run. Stale,
+that same baseline. The reporter independently replays each context's recipe
+evidence without modifying either run. Stale,
 damaged or merely generated context results retain no checked credit. Changed
 parent inputs require refreshing the conditional run first.
 

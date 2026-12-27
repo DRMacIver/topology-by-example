@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4370
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchCovering.op4370
+notes: >-
+  The image is the space of finite and infinite binary sequences, with each infinite
+  sequence the limit of its initial segments; it has no point-countable k-network. The
+  domain replaces each infinite sequence by a copy of Novak's countably compact subspace of
+  the ultrafilter space, whose compact subsets are finite, and has one convergent copy of
+  the branches for each finite set of infinite sequences. Question 2.2 in the survey of Lin
+  and Zhang on point-countable covers.
+points: 60

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3697
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PathSpace.op3697
+notes: >-
+  Yes. There is a Hausdorff space that is countably compact but not sequentially compact,
+  and that has no strictly finer countably compact topology. It consists of the natural
+  numbers and of all paths of a tree of infinite sets of natural numbers that splits every
+  infinite set; the tree is chosen maximal under end extension. All countably compact
+  subsets of the space are closed. The question is D. Cameron's Contributed Problem C13 in
+  Problems from Topology Proceedings.
+points: 60

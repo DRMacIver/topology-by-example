@@ -1,0 +1,38 @@
+problem_id: TBE-OP-11451
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11451
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. It is the finite support extension of a convergent
+  sequence together with its limit.
+
+  A space is ultranormal if any two disjoint closed sets are separated by a clopen set. It
+  is weakly locally contractible if every point has a contractible neighbourhood, which may
+  be large and need not be open. Total homology is finitely generated if every integral
+  homology group is finitely generated and all but finitely many vanish.
+
+  Let X be the convergent sequence with its limit. The extension F(X) adds to X a vertex v_A
+  for each finite subset A of X. A set U is open if its trace on X is open in X and,
+  whenever v_A lies in U, so do all points of A and all vertices v_B with B contained in A.
+
+  Any two points of F(X) have a vertex in the closure of both, namely one indexed by a
+  finite set containing their supports. So two nonempty closed sets always meet, and F(X) is
+  ultranormal for a trivial reason.
+
+  Every compact connected subset of F(X) is finite. A compact set meets only finitely many
+  vertices, and clopen subsets of X separate all but finitely many points of X from
+  everything else in it. So every map from a sphere to F(X) has finite image. Some vertex
+  lies in the closure of each point of that image, and the map can be deformed to the
+  constant map at this vertex. Thus F(X) is weakly contractible. It has the homology of a
+  point, which is finitely generated.
+
+  Suppose the limit point had a contractible neighbourhood in F(X). Contracting it gives a
+  homotopy on a compact neighbourhood K of the limit in X. The image of this homotopy is
+  compact, so the same separation argument shows that all but finitely many points of K stay
+  fixed throughout. They all end at the same point, so K is finite. But every neighbourhood
+  of the limit in X is infinite.

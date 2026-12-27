@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3527
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpPerfect.compact_cover
+notes: >-
+  Yes in ZFC. This is the compact case of Casarrubias-Segura's question
+  in Tkachuk, Vol. 2, Problem 4.7.4, p. 553. The general theorem TBE-OP-3208
+  applies because the uniform density and embedding arguments need only a
+  Tychonoff domain.

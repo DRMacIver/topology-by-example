@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2797
+resolution: equivalent
+equivalent_to: TBE-OP-2379
+negated: false
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CpGroupClosures.lindelof_iff
+notes: >-
+  A continuous real function on a separable countably compact subgroup factors through
+  countably many translates of ambient continuous functions. The coordinate image is
+  compact and metrizable, so Tietze extension gives surjectivity of restriction on
+  pointwise function spaces. Thus the Lindelöf hypothesis passes to the closure of a
+  countably generated subgroup. Apply the separable case there. Conversely, a separable
+  monolithic countably compact group has a countable network and is compact metrizable.
+  The common problem remains open.

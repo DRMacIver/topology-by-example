@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5556
+resolution: disproved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeSwap.op5556
+points: 20
+notes: >-
+  Pull back a clopen Cantor patch containing child port zero and
+  missing the root. Exchange the two copies of this patch in sibling
+  seeds zero and one, together with the descendant trees attached to
+  these patches. The distance to the collapsed set depends only on
+  position in the seed. The exchange therefore descends to a continuous
+  involution of the metric collapse and interchanges two distinct nodes.

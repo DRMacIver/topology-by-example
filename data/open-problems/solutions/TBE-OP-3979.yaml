@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3979
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LeadingUnit.op3979
+notes: >-
+  On the group of integer sequences the basic neighbourhoods of zero consist of zero and the
+  sequences whose first nonzero coordinate has index at least k and value 1 or -1. This is a
+  zero-dimensional first-countable quasitopological group that is countably complete in the
+  sense of Frolík. Addition is not jointly continuous, because twice a unit vector never
+  belongs to the first neighbourhood, so it is not a paratopological group. The question is
+  from Problem 3.20 of Tkachenko's survey in Recent Progress in General Topology III.
+points: 60

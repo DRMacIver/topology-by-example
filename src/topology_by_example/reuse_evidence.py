@@ -146,6 +146,28 @@ _NAMED = {
 
 # Each entry preserves the order and signs in the refuted existential statement.
 _FORBIDDEN = {
+    "BiconnectedLindelof": (
+        (9835, "biconnected hereditarily-lindelof ~cardinality-at-most-2-to-c"),
+    ),
+    "CWFixedBaire": (
+        (9076, "cw-complex fixed-point-property ~baire"),
+    ),
+    "CompletelyNormalCoreCompact": (
+        (10958, "completely-normal core-compact ~locally-compact"),
+    ),
+    "CompletelyNormalNoetherian": (
+        (11107, "completely-normal noetherian ~locally-path-connected"),
+    ),
+    "CoreCompactGame": (
+        (11282, "core-compact ~strongly-choquet unique-sequential-limits"),
+    ),
+    "CoreCompactRefutations": (
+        (9850, "core-compact unique-sequential-limits ~locally-compact"),
+        (10668, "core-compact p-space ~locally-compact"),
+    ),
+    "DenseCountable": (
+        (11373, "countable-dense-homogeneous countable-pi-weight ~t2"),
+    ),
     "EDGroupTests": (
         (8967, "admits-topological-group-structure contains-beta-nat extremally-disconnected"),
     ),
@@ -238,6 +260,19 @@ _FORBIDDEN = {
         (9547, "alexandrov fixed-point-property ~baire"),
         (9687, "extremally-disconnected sequential ~locally-connected"),
     ),
+    "RothbergerPunctiform": (
+        (11484, "locally-hausdorff ~punctiform strategically-rothberger"),
+    ),
+    "ScottParacompact": (
+        (11292, "~locally-relatively-compact paracompact scott"),
+        (11380, "locally-relatively-compact ~paracompact scott"),
+    ),
+    "SmallRefutations": (
+        (11328, "~countable-chain-condition extremally-disconnected finitely-generated-homology"),
+        (11384, "locally-compact sigma-locally-finite-k-network ~weakly-first-countable"),
+        (11421, "~basically-disconnected finitely-generated-homology locally-countable"),
+        (11438, "compact-open-basis sigma-locally-finite-k-network ~w-space"),
+    ),
     "TheoryEngineBatch": (
         (8586, "admits-topological-group-structure linearly-orderable ~paracompact"),
         (8969, "admits-topological-group-structure linearly-orderable ~metacompact"),
@@ -248,6 +283,11 @@ _FORBIDDEN = {
 # Module, declaration (relative to TopologyByExample), premises in binder
 # order, conclusion. Specialise even universe-polymorphic results to Type.
 _RULES = (
+    (
+        "OpenProblems.Resolved.SoberHomogeneous",
+        "OpenProblems.Resolved.SoberHomogeneous.t2Space",
+        "sober strongly-locally-homogeneous", "t2",
+    ),
     (
         "Theorems.CdhMetrizable",
         "OpenProblems.Solutions.CdhSeparation.metrizable_of_secondCountable_cdh",

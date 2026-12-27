@@ -1,0 +1,30 @@
+problem_id: TBE-OP-11352
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.compactGDeltaUncountableTightness
+points: 10
+notes: >-
+  Yes. Fix an Aronszajn tree, a tree of height ω₁ with countable levels and no
+  uncountable chain. Let X be the set of its downward closed chains, including the
+  empty one. The subbasic open sets consist of the chains that reach a given level, or
+  of the chains that omit a given node.
+
+  An ultrafilter on X converges to the chain of those nodes that belong to almost every
+  chain, so X is compact. It is not separable, since countably many chains reach only
+  countably many levels and so miss the open set of chains reaching some higher level.
+  Every open set is a countable union of closed sets. The proof is by induction on the
+  number of subbasic conditions used. If an open set contains all chains reaching some
+  level, only countably many conditions matter. Otherwise there is one countable chain
+  such that every basic set used omits a node of it, and that condition can be removed.
+
+  Give the natural numbers the cofinite topology and add a point p to their product with
+  X. A basic neighbourhood of p contains p and all (x, n) with x outside the closure of a
+  given countable subset of X and n outside a given finite set. Since X is not separable,
+  p is in the closure of the product. It is not in the closure of any countable subset,
+  because the closure of the projection to X can be avoided. So the space does not have
+  countable tightness. It is compact, hence a k₁-space. It is also a Gδ space, because
+  each level of the product is closed and closed subsets of X are Gδ sets.

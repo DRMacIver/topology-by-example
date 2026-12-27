@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1928
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalParatopological.op1928
+notes: >-
+  The topology of a regular second-countable abelian paratopological group is given by a
+  norm with values in C(ℕ∞, ℝ), the continuous functions on the one-point compactification
+  of ℕ. The universal group is the completion of the free abelian group with countable basis
+  for a norm that is generic, in the sense of Baire category, in the Polish space of norms.
+  The question is Open Problem 5.2.12 of Arhangel'skii and Tkachenko.
+points: 60

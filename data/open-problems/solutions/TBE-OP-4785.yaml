@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4785
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThreeLines.op4785
+notes: >-
+  No. The statement fails for quasi covering dimension 2 and countable weight. For each
+  real number θ between 1 and 2 there is a countable partially ordered set made of three
+  copies of ℚ + ℚθ and a greatest element. If one countable Alexandroff T₀-space of quasi
+  covering dimension at most 2 contained all of them, two would be embedded with the same
+  greatest point and the same images of the three points 0. Comparing these two
+  embeddings, with the finite Dilworth theorem, gives a contradiction. The example does
+  not settle dimensions other than 2, or weights of at least the continuum.
+points: 20

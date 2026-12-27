@@ -1,12 +1,37 @@
 problem_id: TBE-OP-7997
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7997"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `alexandroff-duplicate(co-punctured-fedorchuk)`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7997"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `alexandroff-duplicate(co-punctured-fedorchuk)`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7304
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7997_iff_op7304
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7304, which asks for failure of anticompactness instead of
+      failure of well-filteredness. A space is anticompact if its compact subsets are
+      finite. It has countable tightness if every point in the closure of a set lies in the
+      closure of a countable subset of it.
+
+      Anticompact spaces are well-filtered, so a witness here is a witness there.
+
+      Conversely, take an infinite compact subspace K of a sequentially discrete space and a
+      chain of infinite closed subsets of K whose total intersection E is finite. Delete E,
+      and let the nonempty open sets of the remainder be the sets U \ E with U open in K and
+      containing E. The remaining parts of the chain are nonempty and compact with empty
+      intersection, so well-filteredness fails. Sequential discreteness is preserved. So is
+      countable tightness, because a point a lies in the new closure of a set exactly when a
+      or some point of E lies in its closure in K.

@@ -26,11 +26,14 @@ from pysat.solvers import Solver
 
 from .content import (
     CONTENT_DIR, CONDITION_TRANSFERS, axiom_closure, evaluate, expr_str, induced_implications,
-    load_content, parse_expr,
+    load_content,
 )
 from .construction_knowledge import lean_only_content
 from .construction_agenda import FairAgenda, StateAntichain
-from .construction_queries import _load_study_inventory, load_recipe_file, parse_recipe, format_summary
+from .construction_queries import (
+    _load_study_inventory, format_summary, load_recipe_file, parse_recipe,
+    requested_solutions, with_solution_seeds,
+)
 from .frontier import Node, _Bits, _CandidateEvaluator, _apply, _expr_size
 from .recipe_validation import ConditionalRecipe, validate_recipe
 
@@ -262,6 +265,9 @@ class ConstructionSearch:
 
     def __init__(self, content, *, assume=(), operators=None, recipes=()):
         assume = tuple(assume)
+        recipes = tuple(recipes)
+        if recipes:
+            content = with_solution_seeds(content, requested_solutions(recipes))
         self.digest = fingerprint(content)
         content = lean_only_content(content)
         self.content = content
@@ -483,6 +489,10 @@ class ConstructionSearch:
                 'generated_expansions': self.generated_expansions,
                 'nodes': [None if n is None else {'recipe': n.text, 'bits': str(n.bits), 'depth': n.depth}
                           for n in self.nodes]}
+        # A proof leaf may have been dominated, yet still affect the fingerprint.
+        proofs = sorted(s for s in self.content.spaces if s.startswith('solution('))
+        if proofs:
+            data['solution_seeds'] = proofs
         data['checksum'] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -650,11 +660,19 @@ def main(argv=None):
         if content.problems:
             raise ValueError(f'content load errors: {content.problems}')
         operators = None if args.operators is None else list(filter(None, args.operators.split(',')))
-        search = ConstructionSearch(content, assume=args.assume, operators=operators)
         inventory = None
         recipes = list(args.recipe)
         if args.recipes_file:
             recipes.extend(load_recipe_file(args.recipes_file))
+        proofs = []
+        if args.cache and args.cache.exists():
+            saved = json.loads(args.cache.read_text())
+            if isinstance(saved, dict):
+                proofs = saved.get('solution_seeds', [])
+                if not isinstance(proofs, list) or not all(isinstance(p, str) for p in proofs):
+                    raise ValueError('invalid cache solution seeds')
+        content = with_solution_seeds(content, requested_solutions([*recipes, *proofs], args.study_inventory))
+        search = ConstructionSearch(content, assume=args.assume, operators=operators)
         if args.study_inventory:
             progress({'phase': 'replaying_inventory'})
             # Share only this search's private Lean-only view. Its evaluator cache
@@ -681,7 +699,7 @@ def main(argv=None):
         opportunities = {}
         for index, result in enumerate(results):
             for item in result.get('near_misses', []):
-                expr = parse_expr(item['recipe'])
+                expr = parse_recipe(item['recipe'])
                 operator = expr[0] if not isinstance(expr, str) else 'named-space'
                 for literal in item['missing']:
                     entry = opportunities.setdefault((operator, literal), {'queries': set(), 'recipes': set()})

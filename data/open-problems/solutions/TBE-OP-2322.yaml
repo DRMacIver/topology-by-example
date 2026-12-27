@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2322
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoordinateHomeo.op2322
+notes: >-
+  The space X is the disjoint sum of the metric fan and a countable discrete space, and Y is
+  the disjoint sum of a convergent sequence and a countable discrete space. A homeomorphism
+  of the Hilbert cube, obtained with Anderson's theorem on the unknotting of Z-sets, gives a
+  homeomorphism of ℝ^X onto ℝ^Y that maps the continuous functions on X onto those on Y. The
+  spaces are not u-equivalent, by a Baire category argument in the space of continuous
+  functions on Y with the compact-open topology. The question is due to A. V. Arhangel'skii.
+points: 60

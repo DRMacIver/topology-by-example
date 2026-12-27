@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11196
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FanCofinalities.op11196_of_axL
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+notes: >-
+  Under V = L, 2^aleph_1 = aleph_2 and the ordinal fan has two choices of enumerations whose
+  threshold orders have cofinalities aleph_1 and aleph_2. For every choice the walk
+  functions are finite-to-one and coherent, so the cofinality is at least aleph_1. For the
+  value aleph_1, the enumerations are chosen by recursion against countable families that
+  guess every function from omega_1 to the natural numbers on a club. Then every threshold
+  is bounded outside a countable set, and aleph_1 explicit thresholds are cofinal. For the
+  value aleph_2, a form of Jensen's diamond-plus is proved under V = L: every subset D of
+  omega_1 has a club C such that the initial parts of D and C at each point of C lie in a
+  prescribed countable family. This gives 2^aleph_1 functions from omega_1 to the natural
+  numbers whose restrictions to each countable ordinal form a countable family. The
+  enumerations are chosen by recursion so that all these functions are thresholds. No
+  threshold lies above infinitely many of them, so the cofinality is 2^aleph_1. No forcing
+  is used beyond the model of V = L.
+points: 15

@@ -2497,3 +2497,4 @@ bihomogeneous coherent connected dim-at-most-one finitely-generated-homology k2-
 2-markov-menger acyclic coherent countably-metacompact dim-at-most-one homogeneous k2-space lc-one ~semiregular
 countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology locally-countable pseudonormal
 acyclic baire coherent ~countable-dense-homogeneous dim-at-most-one first-countable homogeneous lc nowhere-locally-compact quasi-sober
+quasi-sober ~r1 strongly-locally-homogeneous

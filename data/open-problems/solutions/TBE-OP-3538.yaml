@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3538
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeaklyPointFinite.op3538
+notes: >-
+  Let X be an extremally disconnected compact space, for example the Čech–Stone
+  compactification of a discrete space. For a sequence of finite tuples of points there is
+  an infinite set of indices on which continuous functions can be prescribed at the points
+  of the tuples. Therefore every uncountable family of nonempty open subsets of C_p(X) has
+  an uncountable subfamily in which every sequence has a common point of infinitely many
+  members, and a counting argument shows that weakly σ-point-finite families are countable.
+  The question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

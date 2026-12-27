@@ -1,0 +1,17 @@
+id: 2026-12-26-drmaciver-homotopy-homology-studies
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0217-44e6d4361
+head_snapshot: 2026-12-26-0229-411e89210
+delta_bits_mature: 0.179868
+points: 539
+commit: "411e89210"
+notes: >-
+  David R. MacIver directed the new spaces and the transfer rules for sums,
+  products and open extensions in the studies of local homotopy and paths and of
+  homology and networks of #1774 (Codex), merged in #1792. They are the only
+  change to the theory between the two measurements.

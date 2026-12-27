@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11672
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MartinLindelof.not_op11672
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.MartinLindelof.hypothesisConsistent
+notes: >-
+  A perfectly normal Lindelöf space is regular and hereditarily Lindelöf. If it is also
+  first countable, then Martin's axiom for ℵ₁ makes it separable, by a theorem of
+  Szentmiklóssy. So it is consistent with ZFC that there is no nonseparable example.
+points: 60

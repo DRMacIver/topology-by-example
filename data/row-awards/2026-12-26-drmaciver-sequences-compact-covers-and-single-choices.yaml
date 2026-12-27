@@ -1,0 +1,19 @@
+id: 2026-12-26-drmaciver-sequences-compact-covers-and-single-choices
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0652-a0061dd9e
+head_snapshot: 2026-12-26-0749-7d1c357a0
+delta_bits_mature: 0.242858
+points: 728
+commit: "7d1c357a0"
+notes: >-
+  David R. MacIver directed the work of #1814, #1841 and #1862 (all Codex),
+  merged in #1889 and #1890. It includes the study of sequences and compact
+  covers, single choices in the strategic k-Menger game on k₁-spaces, and
+  diagonal selection properties of a doubled line and a level fan. These are
+  the only changes to the theory between the two measurements and share one
+  credit.

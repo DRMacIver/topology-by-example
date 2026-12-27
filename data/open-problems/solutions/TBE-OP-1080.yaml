@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1080
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedUniform.op1080
+notes: >-
+  X is a convergent sequence and Y its sum with an infinite countable discrete space. The
+  spaces of bounded continuous functions with the uniformity of pointwise convergence are
+  uniformly homeomorphic by a back and forth construction, but X is compact and Y is not
+  pseudocompact.
+points: 60

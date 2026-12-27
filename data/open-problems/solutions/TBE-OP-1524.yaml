@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1524
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeParacompact.op1524
+notes: >-
+  A paracompact p-space has a perfect map onto a metrizable space M, and the elements of the
+  free topological group are words with letters over the points of M. The words of bounded
+  length with letters over a finite set form a compact set, so finitely many members of an
+  open cover contain all such words with letters over a neighbourhood of this set. A
+  paracompactness criterion for spaces of words over a metric space then applies.
+points: 60

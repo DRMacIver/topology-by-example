@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11448
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DyadicPoints.op11448
+notes: >-
+  Add to the space of binary sequences one point for each number in (0, 1) that has two
+  binary expansions; a neighbourhood of it is given by cylinders about the two expansions
+  with the expansions themselves removed. The space is T₁, it has a base of compact open
+  sets, and its diagonal is a G_δ set. The added points and the sequences that are the only
+  expansion of a number form a copy of the unit interval, so there is a nonconstant path.
+points: 10

@@ -3,7 +3,7 @@
 use crate::ast::{EmbedQuals, MapQuals};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::RelationalCardinalLaw;
-use crate::maps::{DerivCost, MapDeriv, MapProof, MapShape};
+use crate::maps::{DerivCost, MapDeriv, MapProof, MapShape, SpaceGuard};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -22,8 +22,15 @@ impl RelProvenance {
     fn derivation(&self, source: usize, target: usize, shape: MapShape) -> Arc<MapDeriv> {
         Arc::new(match self {
             Self::QueryAssumption => MapDeriv::Given { source, target, shape },
+            Self::Concrete { id, lean, module } => MapDeriv::Known {
+                source,
+                target,
+                shape,
+                proof: MapProof { lean: lean.clone(), module: module.clone(), guards: Vec::new() },
+                citation: Some(id.clone()),
+            },
             Self::Structural { proof: Some(proof), .. } => {
-                MapDeriv::Known { source, target, shape, proof: proof.clone() }
+                MapDeriv::Known { source, target, shape, proof: proof.clone(), citation: None }
             }
             _ => MapDeriv::Unproved { source, target },
         })
@@ -52,7 +59,11 @@ impl EmbedEdge {
     /// Qualifiers to state in a proof step that needs `req`: those of a given map as they are
     /// given, and just `req` for a map that has to be derived.
     pub fn quals_for(&self, req: EmbedQuals) -> EmbedQuals {
-        if matches!(*self.deriv, MapDeriv::Given { .. }) { self.quals } else { req }
+        if matches!(*self.deriv, MapDeriv::Given { .. }) && self.quals.union(req) == self.quals {
+            self.quals
+        } else {
+            req
+        }
     }
 }
 
@@ -250,8 +261,14 @@ impl RelationGraph {
 
     /// Add the composite of `e1` followed by `e2`.
     fn compose_embeds(&mut self, e1: &EmbedEdge, e2: &EmbedEdge) -> bool {
+        let q = e1.quals.then(e2.quals);
+        // A cycle can produce a *proper* self-embedding. Omit only self-embeddings
+        // whose entire qualifier list is already witnessed by the identity.
+        if e1.source == e2.target && EmbedQuals::IDENTITY.entails(q) {
+            return false;
+        }
         self.push_embed(EmbedEdge::new(
-            e1.quals.intersect(e2.quals),
+            q,
             RelProvenance::Composed { via: e1.target },
             Arc::new(MapDeriv::Comp(e1.deriv.clone(), e2.deriv.clone())),
         ))
@@ -279,7 +296,7 @@ impl RelationGraph {
                 return false;
             }
         }
-        let all_embed = EmbedQuals { closed: true, open: true, dense: true };
+        let all_embed = EmbedQuals::IDENTITY;
         let all_map = MapQuals {
             open: true,
             closed: true,
@@ -301,31 +318,49 @@ impl RelationGraph {
         true
     }
 
-    /// Bitset variant of `close`: checks `compact` / `t2` via O(1) bit tests.
+    /// Close with the compactness and Hausdorff facts in a positive bitset.
     pub fn close_bits(
         &mut self,
         known_props: &[Vec<u64>],
         compact_pi: Option<usize>,
         t2_pi: Option<usize>,
     ) -> bool {
-        let has = |sid: usize, pi: Option<usize>| {
-            pi.is_some_and(|pi| {
-                known_props.get(sid).is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
+        self.close_with_bits(known_props, &[], |name| match name {
+            "compact" => compact_pi,
+            "t2" => t2_pi,
+            _ => None,
+        })
+    }
+
+    /// Bitset variant of `close`, including negative properties of the endpoints.
+    pub(crate) fn close_with_bits(
+        &mut self,
+        known_true: &[Vec<u64>],
+        known_false: &[Vec<u64>],
+        property_idx: impl Fn(&str) -> Option<usize>,
+    ) -> bool {
+        self.close_with(|g| {
+            let bits = if g.positive { known_true } else { known_false };
+            property_idx(g.name).is_some_and(|pi| {
+                bits.get(g.space)
+                    .is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
             })
-        };
-        self.close_with(|sid| has(sid, compact_pi), |sid| has(sid, t2_pi))
+        })
     }
 
     pub fn close(&mut self, known_props: &[HashSet<String>]) -> bool {
-        let has = |sid: usize, prop: &str| known_props.get(sid).is_some_and(|p| p.contains(prop));
-        self.close_with(|sid| has(sid, "compact"), |sid| has(sid, "t2"))
+        self.close_with(|g| {
+            g.positive && known_props.get(g.space).is_some_and(|s| s.contains(g.name))
+        })
     }
 
     /// Close under transitivity and property-driven upgrades:
     /// - `embeds(X, Y) ∧ compact(X) ∧ t2(Y) => closed embeds(X, Y)`
     /// - `closed(X, Y) ∧ dense(X, Y) => homeo(X, Y)`
     /// - `surjects(X, Y) ∧ compact(X) ∧ t2(Y) => closed surjects(X, Y)` (and `perfect` if `t2(X)`)
-    fn close_with(&mut self, compact: impl Fn(usize) -> bool, t2: impl Fn(usize) -> bool) -> bool {
+    fn close_with(&mut self, known: impl Fn(SpaceGuard) -> bool) -> bool {
+        let compact = |s| known(SpaceGuard::property(s, "compact"));
+        let t2 = |s| known(SpaceGuard::property(s, "t2"));
         if self.embeds.is_empty() && self.surjects.is_empty() {
             return false;
         }
@@ -334,10 +369,22 @@ impl RelationGraph {
             let mut changed = false;
 
             for e in &self.embed_list() {
-                if !e.quals.closed && compact(e.source) && t2(e.target) {
+                let (deriv, q) = e.deriv.qualify(e.quals, &known);
+                if !Arc::ptr_eq(&deriv, &e.deriv) {
+                    changed |= self.push_embed(EmbedEdge::new(
+                        q,
+                        RelProvenance::Upgrade {
+                            desc: "Image properties follow from the source or target.".into(),
+                            lean: String::new(),
+                        },
+                        deriv,
+                    ));
+                }
+                let q = e.quals.close();
+                if !q.closed && compact(e.source) && t2(e.target) {
                     changed |= self.upgrade_compact_embed(e);
                 }
-                if e.quals.closed && e.quals.dense && !self.homeos.contains_key(&(e.source, e.target)) {
+                if q.not_proper && !self.homeos.contains_key(&(e.source, e.target)) {
                     changed |= self.push_homeo(
                         MapDeriv::ClosedDense { embedding: e.deriv.clone(), inverse: false },
                         RelProvenance::Upgrade {
@@ -353,11 +400,11 @@ impl RelationGraph {
                 }
             }
 
-            if self.embeds.len() >= 2 {
+            if self.embeds.len() >= 2 || self.embeds.keys().any(|(s, t)| s == t) {
                 let embeds_now = self.embed_list();
                 for e1 in &embeds_now {
                     for e2 in &embeds_now {
-                        if e1.target == e2.source && e1.source != e2.target {
+                        if e1.target == e2.source {
                             changed |= self.compose_embeds(e1, e2);
                         }
                     }

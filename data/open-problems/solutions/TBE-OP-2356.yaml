@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2356
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactMetrizableClass.op2356
+notes: >-
+  Every group in the class has countably many neighbourhoods of the identity such that every
+  neighbourhood of the identity has finitely many translates covering one of them. A
+  countable dense subgroup of a power of the integers with uncountable exponent has no such
+  sequence, so it is outside the class. The classes in the printed question are not required
+  to be closed under products, which makes the answer short.
+points: 60

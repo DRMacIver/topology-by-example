@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2786
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NotOmegaBalanced.op2786
+notes: >-
+  The group is the semidirect product of the group of integer sequences, where basic
+  neighbourhoods of zero consist of sequences with positive first nonzero term, with a
+  countable group of unitriangular automorphisms that has the topology given by the
+  stabilizers of finite sets. It is a Hausdorff Lindelöf paratopological group. Conjugation
+  by suitable sequences shows that it is not ω-balanced.
+points: 60

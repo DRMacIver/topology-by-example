@@ -1,7 +1,7 @@
 ---
 name: Has a countable $k$-network
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000183
 lean: TopologyByExample.CountableKNetwork X

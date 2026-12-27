@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4773
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedKernel.op4773
+notes: >-
+  No. The statement fails for n = 0, τ the continuum and ν = ℵ₀. For ind X = 0 the
+  dimensional kernel is the whole space, so a universal space would be countable. For each
+  ultrafilter p on ℕ there is a countable zero-dimensional space with one limit point, of
+  weight at most the continuum, from which p can be recovered. There are more ultrafilters
+  than maps between two countable sets, so one countable space cannot contain all of them.
+  The example does not settle other values of n, or weights τ below the continuum.
+points: 20

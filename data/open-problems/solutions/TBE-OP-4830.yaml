@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4830
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofSubbase.op4830_not_of_gch_of_noUniverse
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.GchNoUniverse.gchNoUniverseConsistentWithZFC
+notes: >-
+  Under the generalized continuum hypothesis, if there are no inaccessible cardinals, every
+  discrete space has an open subbase such that every cover by its members has a countable
+  subcover. So there are no uncountable cardinals k < l such that the discrete space of size
+  l has such a subbase and that of size k does not. Passing to complements, one needs a
+  family of sets such that a subfamily has a common point as soon as its countable
+  subfamilies have common points, and the complement of each point is a finite union of
+  members. Countable sets carry such a family, and such families pass to disjoint sums over
+  an index set with such a family. The main step passes from an infinite cardinal l to 2^l
+  in ZFC: one uses the binary sequences of length at most l, each paired with a finite
+  sequence of points of the given space, whose last entry codes the length. Induction on the
+  cardinality then reaches every cardinal, because an uncountable cardinal which is not of
+  the form 2^l and not singular would be inaccessible. The hypothesis holds in the
+  constructible model or in its least Grothendieck universe. Only this direction is proved.
+  The consistency of a positive answer from a weakly compact cardinal is not treated.
+points: 10

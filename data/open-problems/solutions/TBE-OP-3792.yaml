@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3792
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableDiscretePower.op3792
+notes: >-
+  Yes, and the question as printed has a trivial answer: the countable discrete space
+  works. Let α > β ≥ ℵ₀ with cf(α) = ℵ₀. A finite power of this space is countable, so
+  among α nonempty open sets more than β contain a common point, and the power is
+  pseudo-(α, β)-compact. For the countable power, take the sets of sequences with first
+  term n, and repeat the n-th of them α_n times, where the cardinals α_n < α have supremum
+  α. Every point has a neighbourhood that meets fewer than α of these sets, so the power
+  is not pseudo-(α, α)-compact. The countable discrete space itself already fails to be
+  pseudo-(α, α)-compact for the same reason, so the example does not show a property that
+  is lost only in the infinite power. It does not settle the case of spaces whose finite
+  powers are all pseudo-(α, α)-compact.
+points: 60

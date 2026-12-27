@@ -1,7 +1,6 @@
 """Conditional study contexts remain separate, cited and checked independently.
 
-Synthetic compiler calls below are explicit test doubles. No fixture output is
-mathematical verification evidence; the coordinator runs the real Lean acceptance.
+No fixture output is mathematical verification evidence.
 """
 from dataclasses import replace
 import importlib.util
@@ -336,6 +335,34 @@ def test_checked_zfc_evidence_is_consumed_without_recompilation(study, tmp_path,
     assert result['checked_resolved_patterns'] == ['011', '101']
     assert next(row for row in result['outcomes'] if row['pattern'] == '101')['status'] == 'zfc-witness'
     assert (baseline / 'run.json').read_bytes() == before
+
+
+def test_solution_operands_and_ambient_evidence_survive_conditional_replay(
+        study, tmp_path, toy, lean, zfc_baseline, monkeypatch):
+    from topology_by_example import reconstruction
+    from topology_by_example.open_problems import SolutionRecord
+    import study_opportunities
+
+    pid = 'TBE-OP-0001'
+    facts = {pid: [('alpha', True), ('beta', False), ('gamma', True)]}
+    records = {pid: SolutionRecord(pid, 'proved', '', '', 'Example.result')}
+    monkeypatch.setattr(reconstruction, 'catalogue_rows', lambda _: (facts, records))
+    study.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS[:2], 'ambient': ['gamma']}))
+    baseline, output = tmp_path / 'baseline', tmp_path / 'run'
+    recipes = tmp_path / 'recipes.txt'
+    recipes.write_text('solution(tbe-op-0001)\n')
+    zfc_baseline.update(study, baseline, content=toy, lean_dir=lean, recipes_file=recipes, verify=True)
+    extra = tmp_path / 'more.txt'
+    extra.write_text('sum(solution(tbe-op-0001), s011)\n')
+    for _ in range(2):
+        result = run(study, output, toy, lean, assumptions=[('a',), ('b',)],
+                     zfc_run=baseline, recipes_file=extra, verify=True)
+        assert result['zfc_checked_patterns'] == ['10']
+        assert result['checked_conditional_patterns'] == ['00', '01']
+        # The b-only space has pattern 11, but is outside the ambient class.
+        assert result['counts']['without_checked_resolution'] == 1
+    report = study_opportunities.report(baseline, content=toy, lean_dir=lean, conditional_run=output)
+    assert report['selected_row_ids'] == ['toy-study:11']
 
 
 def test_stale_zfc_evidence_is_rejected_instead_of_counted(study, tmp_path, toy, lean, zfc_baseline):

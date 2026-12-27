@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.EulerCorrection
 public import TopologyByExample.Theorems.ProjectionNegative
 import all TopologyByExample.Theorems.FiniteSumMarker
 import TopologyByExample.Theorems.CWComplexExclusionsBase
+import TopologyByExample.Operators.Sum
 
 /-!
 # Euler characteristic and the homeomorphism fixed point property on sums
@@ -19,9 +20,10 @@ Choose the corrections to avoid the Euler characteristic of the marker,
 zero and one. This leaves both trivial first homology and the existence
 of an H-space structure available as sum coordinates.
 
-Alternatively use repeated copies of two fixed connected spaces of Euler
-characteristics one and minus one. A marker of characteristic zero avoids
-both. This choice allows aspherical corrections.
+Alternatively use repeated copies of two fixed spaces of Euler characteristics
+one and minus one, neither containing a clopen copy of the marker. This
+allows aspherical corrections. A connected correction of nonzero Euler
+characteristic automatically avoids a marker of characteristic zero.
 
 This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
 working under the direction of David R. MacIver.
@@ -79,23 +81,26 @@ private def Corrections (M : Type) [TopologicalSpace M] : Prop :=
 private theorem adjust [Nontrivial M] [HomeomorphismFixedPointProperty M]
     (rm : FiniteRationalHomology M) (hm : p.admissible M) (fit : p.Fits t M)
     (corrections : p.Corrections t M)
-    (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+    (supply : ∀ i ∈ t, ¬ p.changed M i → ∃ (X : Type) (_ : TopologicalSpace X),
       Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
         (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
-        ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (z : ℤ) :
+        p.Fits t X ∧ p.changed X i) (z : ℤ) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Nonempty Y ∧ p.admissible Y ∧
-      HomeomorphismFixedPointProperty Y ∧
+      ¬ PreconnectedSpace Y ∧ HomeomorphismFixedPointProperty Y ∧
       HasEuler Y z ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
+  classical
   let C := fun (X : Type) [TopologicalSpace X] ↦
     p.admissible X ∧ FiniteRationalHomology X ∧ MarkerAvoids M X
   obtain ⟨m, em⟩ := exists_hasEuler_iff.mpr rm
   obtain ⟨B, tb, nb, ab, fb, mb, eb⟩ :=
     corrections (z := min m 0 - 1) em (by omega) (by omega)
   have hb : C B := ⟨ab, exists_hasEuler_iff.mp ⟨_, eb⟩, mb⟩
-  have hs : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+  let s := t.filter fun i ↦ ¬ p.changed M i
+  have hs : ∀ i ∈ s, ∃ (X : Type) (_ : TopologicalSpace X),
       Nonempty X ∧ C X ∧ p.Fits t X ∧ p.changed X i := by
     intro i hi
-    obtain ⟨X, tx, nx, ax, rx, h, neg, fx, cx⟩ := supply i hi
+    obtain ⟨hit, neg⟩ := Finset.mem_filter.mp hi
+    obtain ⟨X, tx, nx, ax, rx, h, fx, cx⟩ := supply i hit neg
     refine ⟨X, tx, nx, ⟨ax, rx, ?_⟩, fx, cx⟩
     rcases h with hc | hd | ha
     · apply MarkerAvoids.of_connected
@@ -105,7 +110,7 @@ private theorem adjust [Nontrivial M] [HomeomorphismFixedPointProperty M]
     · exact ha
   obtain ⟨X, tx, nx, ⟨ax, rx, mx⟩, fx, cx⟩ :=
     p.cover t C (fun _ _ h ↦ h.1) (fun X Y _ _ a b ↦ ⟨p.closed X Y a.1 b.1,
-      sum_finiteRationalHomology_iff.mpr ⟨a.2.1, b.2.1⟩, a.2.2.sum b.2.2⟩) hb fb t hs
+      sum_finiteRationalHomology_iff.mpr ⟨a.2.1, b.2.1⟩, a.2.2.sum b.2.2⟩) hb fb s hs
   obtain ⟨a, ea⟩ := exists_hasEuler_iff.mpr rx
   -- Put the positive correction above m and the negative one below m.
   let b := max m 0 + max (z - m - a - min m 0) 0 + 2
@@ -116,24 +121,27 @@ private theorem adjust [Nontrivial M] [HomeomorphismFixedPointProperty M]
   have ac := p.closed _ _ ap an
   have ay := p.closed _ _ ax ac
   refine ⟨M ⊕ (X ⊕ (P ⊕ N)), inferInstance, inferInstance, p.closed _ _ hm ay,
+    not_preconnectedSpace_sum,
     HomeoGroups.sum_hfpp_of_left_of_inv (mx.sum (mp.sum mn)).invariant, ?_, fun i ↦ ?_⟩
   · convert em.sum (ea.sum (ep.sum en)) using 1
     omega
   · rw [p.sum_iff _ _ hm ay, p.sum_iff _ _ ax ac, p.sum_iff _ _ ap an]
     exact ⟨fun h ↦ h.elim (fit i) (fun g ↦ g.elim (fx i) (Or.rec (fp i) (fn' i))),
-      fun h ↦ Or.inr (Or.inl (cx i h))⟩
+      fun h ↦ or_iff_not_imp_left.mpr fun hn ↦ Or.inl (cx i (Finset.mem_filter.mpr ⟨h, hn⟩))⟩
 
 private theorem realise [Nontrivial M] [HomeomorphismFixedPointProperty M]
     (rm : FiniteRationalHomology M) (hm : p.admissible M) (fit : p.Fits t M)
     (corrections : p.Corrections t M)
-    (supply : ∀ i ∈ t, ∃ (X : Type) (_ : TopologicalSpace X),
+    (supply : ∀ i ∈ t, ¬ p.changed M i → ∃ (X : Type) (_ : TopologicalSpace X),
       Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
         (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
-        ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (F E : Prop) :
-    ∃ (Y : Type) (_ : TopologicalSpace Y), (HomeomorphismFixedPointProperty Y ↔ F) ∧
+        p.Fits t X ∧ p.changed X i) (F E : Prop) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), ¬ PreconnectedSpace Y ∧
+      (HomeomorphismFixedPointProperty Y ↔ F) ∧
       (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
   classical
-  obtain ⟨X, tx, nx, ax, hx, ex, cx⟩ := p.adjust t rm hm fit corrections supply (if E then 0 else 1)
+  obtain ⟨X, tx, nx, ax, dx, hx, ex, cx⟩ :=
+    p.adjust t rm hm fit corrections supply (if E then 0 else 1)
   have e : EulerCharacteristicZeroSpace X ↔ E := by
     rw [← hasEuler_zero_iff]
     constructor
@@ -143,8 +151,8 @@ private theorem realise [Nontrivial M] [HomeomorphismFixedPointProperty M]
     · intro h
       rwa [ite_eq_left h] at ex
   by_cases h : F
-  · exact ⟨X, tx, iff_of_true hx h, e, cx⟩
-  · refine ⟨X ⊕ X, inferInstance, iff_of_false (not_hfpp_double X) h,
+  · exact ⟨X, tx, dx, iff_of_true hx h, e, cx⟩
+  · refine ⟨X ⊕ X, inferInstance, not_preconnectedSpace_sum, iff_of_false (not_hfpp_double X) h,
       (euler_double_iff _).trans e, fun i ↦ ?_⟩
     rw [p.sum_iff _ _ ax ax, or_self, cx]
 
@@ -162,9 +170,12 @@ theorem realise_marked_euler [Nontrivial M] [HomeomorphismFixedPointProperty M]
         ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (F E : Prop) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), (HomeomorphismFixedPointProperty Y ↔ F) ∧
       (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
-  apply p.realise t rm hm fit _ supply F E
-  intro m z em hm ht
-  exact p.correction t em hm ht neutral
+  refine (p.realise t rm hm fit ?_ ?_ F E).imp fun _ h ↦ h.imp fun _ a ↦ a.2
+  · intro m z em hm ht
+    exact p.correction t em hm ht neutral
+  · intro i hi _
+    obtain ⟨X, tx, nx, ax, rx, h, -, fx, cx⟩ := supply i hi
+    exact ⟨X, tx, nx, ax, rx, h, fx, cx⟩
 
 /-- One neutral marker and one connected supplier for each sum coordinate realise every
 assignment to the sum coordinates, the homeomorphism fixed point property and vanishing Euler
@@ -193,16 +204,47 @@ theorem realise_marked_euler_of_basis [Finite ι] [Nontrivial M]
     F E
   exact ⟨Y, tY, hF, hE, fun i ↦ by simpa using h i⟩
 
-private theorem avoidCopies {X : Type} [TopologicalSpace X] [ConnectedSpace X]
-    (em : HasEuler M 0) {z : ℤ} (ex : HasEuler X z) (hz : z ≠ 0) (n : ℕ) :
+private theorem avoidCopies {X : Type} [TopologicalSpace X] (h : MarkerAvoids M X) (n : ℕ) :
     MarkerAvoids M (positiveCopies X n) := by
-  have h : MarkerAvoids M X := by
-    apply MarkerAvoids.of_connected
-    rintro ⟨e⟩
-    exact hz (((hasEuler_iff_over_rat.mp ex).of_homeomorph e).unique (hasEuler_iff_over_rat.mp em))
   induction n with
   | zero => exact h
   | succ n ih => exact ih.sum h
+
+/-- Repeating two corrections that avoid the marker gives disconnected witnesses
+for both Euler signs.
+Only changes missing from the marker need a separate supplier. -/
+theorem realise_marked_avoiding [Nontrivial M] [HomeomorphismFixedPointProperty M]
+    {P N : Type} [TopologicalSpace P] [TopologicalSpace N] [Nonempty P] [Nonempty N]
+    (rm : FiniteRationalHomology M) (hm : p.admissible M) (fit : p.Fits t M)
+    (mp : MarkerAvoids M P) (mn : MarkerAvoids M N)
+    (ep : HasEuler P 1) (en : HasEuler N (-1))
+    (ap : p.admissible P) (fp : p.Fits t P) (an : p.admissible N) (fn' : p.Fits t N)
+    (supply : ∀ i ∈ t, ¬ p.changed M i → ∃ (X : Type) (_ : TopologicalSpace X),
+      Nonempty X ∧ p.admissible X ∧ FiniteRationalHomology X ∧
+        (ConnectedSpace X ∨ TotallyDisconnectedSpace X ∨ MarkerAvoids M X) ∧
+        p.Fits t X ∧ p.changed X i) (F E : Prop) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), ¬ PreconnectedSpace Y ∧
+      (HomeomorphismFixedPointProperty Y ↔ F) ∧
+      (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
+  apply p.realise t rm hm fit _ supply F E
+  intro _ z _ _ _
+  obtain ⟨np, hp, cp⟩ := p.copies ap z.toNat
+  obtain ⟨nn, hn, cn⟩ := p.copies an (-z).toNat
+  refine ⟨positiveCopies P z.toNat ⊕ positiveCopies N (-z).toNat, inferInstance, inferInstance,
+    p.closed _ _ hp hn, ?_, (avoidCopies mp _).sum (avoidCopies mn _), ?_⟩
+  · intro i hi
+    rw [p.sum_iff _ _ hp hn, cp i, cn i] at hi
+    exact hi.elim (fp i) (fn' i)
+  · have e := (ep.copies z.toNat).sum (en.copies (-z).toNat)
+    rw [mul_one, mul_neg_one] at e
+    convert e using 1
+    omega
+
+private theorem avoids_of_euler {X : Type} [TopologicalSpace X] [ConnectedSpace X]
+    (em : HasEuler M 0) {z : ℤ} (ex : HasEuler X z) (hz : z ≠ 0) : MarkerAvoids M X := by
+  apply MarkerAvoids.of_connected
+  rintro ⟨e⟩
+  exact hz (((hasEuler_iff_over_rat.mp ex).of_homeomorph e).unique (hasEuler_iff_over_rat.mp em))
 
 /-- With a marker of Euler characteristic zero, two connected corrections of
 characteristics one and minus one suffice. Both need only fit the requested signs. -/
@@ -217,20 +259,11 @@ theorem realise_marked_signed [Nontrivial M] [HomeomorphismFixedPointProperty M]
         ¬ p.changed M i ∧ p.Fits t X ∧ p.changed X i) (F E : Prop) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), (HomeomorphismFixedPointProperty Y ↔ F) ∧
       (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ i ∈ t := by
-  apply p.realise t (exists_hasEuler_iff.mp ⟨_, em⟩) hm fit _ supply F E
-  intro _ z _ _ _
-  obtain ⟨np, hp, cp⟩ := p.copies ap z.toNat
-  obtain ⟨nn, hn, cn⟩ := p.copies an (-z).toNat
-  have mp := avoidCopies em ep (by decide) z.toNat
-  have mn := avoidCopies em en (by decide) (-z).toNat
-  refine ⟨positiveCopies P z.toNat ⊕ positiveCopies N (-z).toNat, inferInstance, inferInstance,
-    p.closed _ _ hp hn, ?_, mp.sum mn, ?_⟩
-  · intro i hi
-    rw [p.sum_iff _ _ hp hn, cp i, cn i] at hi
-    exact hi.elim (fp i) (fn' i)
-  · have e := (ep.copies z.toNat).sum (en.copies (-z).toNat)
-    rw [mul_one, mul_neg_one] at e
-    convert e using 1
-    omega
+  refine (p.realise_marked_avoiding t (exists_hasEuler_iff.mp ⟨_, em⟩) hm fit
+    (avoids_of_euler em ep (by decide)) (avoids_of_euler em en (by decide))
+    ep en ap fp an fn' ?_ F E).imp fun _ h ↦ h.imp fun _ a ↦ a.2
+  intro i hi _
+  obtain ⟨X, tx, nx, ax, rx, h, -, fx, cx⟩ := supply i hi
+  exact ⟨X, tx, nx, ax, rx, h, fx, cx⟩
 
 end TopologyByExample.IndependentProjection.SumCoordinates

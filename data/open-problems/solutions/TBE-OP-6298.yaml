@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6298
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Line.op6298
+notes: >-
+  Projectivize the linear stabilizer of the origin in the periodic affine
+  action. All motions fix sufficiently late even coordinate lines, and
+  elementary shears give transitivity on pairs of distinct lines. The
+  finite coloring patterns persist on lines because the last coefficient
+  of every late even shift is one.
+  The nonzero first-coordinate chart is the moved set of a shear, hence
+  preconnected by the closure-intersection property. All compact sets are
+  finite, so continuous compact-open group operations would make the
+  countably infinite chart a connected Hausdorff topological group.
+points: 120

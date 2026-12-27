@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3913
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OntoOwnFunctionSpace.op3913
+notes: >-
+  The space X is a set of the cardinality of the continuum with the topology induced by a
+  map into a power of the real line. Every point codes a continuous function of countably
+  many coordinates, that is, a function on X, and the values of this function are among the
+  coordinates of the point, which are defined by recursion. Every continuous function on X
+  depends on countably many coordinates and is coded by a point, so X maps continuously onto
+  C_p(X). The question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

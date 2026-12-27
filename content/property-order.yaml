@@ -76,3 +76,67 @@
 - sequential
 - sequentially-discrete
 - countable-tightness
+# Local homotopy and path components
+- open-path-components
+- semilocally-simply-connected
+- semilocally-contractible
+- weakly-locally-simply-connected
+- weakly-locally-contractible
+- lc-one
+- lc
+- locally-simply-connected
+- locally-contractible
+# Homology and networks
+- abelian-fundamental-group
+- torsion-free-fundamental-group
+- finite-fundamental-group
+- finitely-generated-fundamental-group
+- aspherical
+- torsion-free-homology
+- trivial-first-homology
+- finitely-generated-homology
+- open-components
+- countable-pi-character
+- countable-network
+- countable-k-network
+- countable-spread
+- countable-extent
+- countable-fan-tightness
+- countable-pi-weight
+- hereditarily-lindelof
+- hereditarily-separable
+# Covers and domains
+- subparacompact
+- submetacompact
+- meta-lindelof
+- strongly-paracompact
+- weakly-lindelof
+- baire
+- alexandrov
+- compact-open-basis
+- core-compact
+- c-space
+- b-space
+- quasi-sober
+- sober
+- well-filtered
+- scott
+# Sequences and compact covers
+- alpha-2
+- alpha-3
+- alpha-4
+- markov-k-rothberger
+- strategically-k-menger
+- strategically-k-rothberger
+- hemicompact
+- strongly-zero-dimensional
+- density-at-most-c
+- dim-at-most-one
+- finite-dimensional
+- countable-dimensional
+- weakly-infinite-dimensional
+- f-space
+- zero-set-f-space
+- cozero-complemented
+# Sign separation and cardinality
+- cardinality-at-most-c

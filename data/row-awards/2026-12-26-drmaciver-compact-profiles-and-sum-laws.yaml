@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-compact-profiles-and-sum-laws
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0608-9b08d966c
+head_snapshot: 2026-12-26-0635-8a5802b20
+delta_bits_mature: 0.061477
+points: 184
+commit: "8a5802b20"
+notes: >-
+  David R. MacIver directed the work of #1842, #1843 and #1845 to #1848 (all
+  Codex), merged together in #1885. It includes five compact profiles, a small
+  topological group with a Dowker construction, three disjoint sum laws for the
+  finite-sum bound and a finer count of Euler refinements. These are the only
+  changes to the theory between the two measurements and share one credit.

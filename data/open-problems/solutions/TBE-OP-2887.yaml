@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2887
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixingSquare.op2887
+notes: >-
+  No. Let X be the suspension of a rank-one subshift, a variant of Chacon's, whose product
+  with its inverse is transitive; X is an indecomposable metric continuum, and both
+  factors are X. The pairs of points whose phases have a sum in a given arc of the circle
+  form a continuum, and two disjoint arcs give disjoint subcontinua V and W of X × X with
+  nonempty interiors. So T(W) misses the interior of V. A negative answer also follows
+  from A. Illanes, Topology Proc. 22 (1997) 239-246: the product of the p-adic and the
+  q-adic solenoid is mutually aposyndetic if p and q are relatively prime.
+points: 60

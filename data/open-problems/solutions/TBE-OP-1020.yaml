@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1020
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialRemainder.op1020
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis a Hausdorff compactification of ℕ with a compact
+  sequential remainder is sequential. This direction is known: such a compactification is
+  C-closed, and M. Ismail and P. Nyikos (Topology Appl. 11 (1980), 281-292) showed that
+  compact C-closed spaces are sequential if 2^𝔱 > 2^ω, which follows from CH. The proof
+  here is direct: by a lemma of Juhász and the theorem of Čech and Pospíšil, a nonempty
+  compact Hausdorff sequential space has a G_δ-point under CH; applied to the part of the
+  closure of an infinite set A of natural numbers that lies in the remainder, this gives a
+  limit of a sequence in A. A. Dow (Acta Math. Hungar. 153 (2017), 1-15) showed that a
+  negative answer is also consistent; that half is not formalised here. The question is
+  due to A. V. Arhangel'skii.
+points: 30

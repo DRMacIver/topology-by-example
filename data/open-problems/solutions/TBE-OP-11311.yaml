@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11311
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixedLines.op11311
+notes: >-
+  Take the real line with the points of an uncountable set A isolated. By Mycielski's
+  theorem and a recursion of length continuum, A can be chosen so that every closed set in a
+  finite power that is not covered by countably many hyperplanes on which a coordinate is
+  constant has a point with no coordinate in A. Then all finite powers are Lindelöf, so by a
+  theorem of Gerlits and Nagy every open ω-cover has a countable ω-subcover. The diagonal is
+  a G_δ set, and A is an uncountable discrete subspace.
+points: 10

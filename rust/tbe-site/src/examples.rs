@@ -46,9 +46,14 @@ pub struct Table {
     any_math: AtomicBool,
 }
 
+/// The most examples of one study that a theorem's page lists. A theorem can be used in tens of
+/// thousands, and listing them all on every such page took the site past the 10 GB that GitHub
+/// Pages accepts; the study's own page has every example. (``views.EXAMPLE_LIMIT``.)
+pub const THEOREM_LIMIT: usize = 100;
+
 /// Which examples of a study a list has.
 pub enum List {
-    /// those a theorem is used in
+    /// the first [`THEOREM_LIMIT`] of those a theorem is used in
     Theorem(u32),
     /// the builder's own choice
     Own(Vec<u32>),
@@ -81,7 +86,10 @@ impl Table {
     /// The examples of a list.
     pub fn examples<'a>(&'a self, study: u32, list: &'a List) -> &'a [u32] {
         match list {
-            List::Theorem(t) => self.studies[study as usize].by_theorem.get(t).map_or(&[], Vec::as_slice),
+            List::Theorem(t) => self.studies[study as usize]
+                .by_theorem
+                .get(t)
+                .map_or(&[], |xs| &xs[..xs.len().min(THEOREM_LIMIT)]),
             List::Own(xs) => xs,
         }
     }
@@ -272,6 +280,18 @@ impl minijinja::value::Object for Markup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn theorem_list_is_limited() {
+        let n = THEOREM_LIMIT + 5;
+        let table = Table::new(vec![vec![vec![0]; n]]);
+        assert_eq!(table.studies[0].by_theorem[&0].len(), n);
+        let listed: Vec<u32> = (0..THEOREM_LIMIT as u32).collect();
+        assert_eq!(table.examples(0, &List::Theorem(0)), listed);
+        assert_eq!(table.missing(0, 0, &List::Theorem(0)), listed);
+        let own: Vec<u32> = (0..n as u32).collect();
+        assert_eq!(table.examples(0, &List::Own(own.clone())), own);
+    }
 
     #[test]
     fn lists_by_theorem_and_own() {

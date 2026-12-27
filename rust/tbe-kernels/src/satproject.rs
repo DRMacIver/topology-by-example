@@ -82,7 +82,6 @@ struct Decision {
     /// the literal decided first (the decision is flipped to its negation)
     lit: u32,
     flipped: bool,
-    coord: bool,
 }
 
 struct Search<'a> {
@@ -235,6 +234,85 @@ impl Search<'_> {
         self.units.clear();
         self.pending.clear();
     }
+
+    /// Assign an assumption in the original variable numbering. Free variables beyond
+    /// the declared range must skip the auxiliary variables introduced by factoring.
+    fn assume(&mut self, lit: i32) {
+        let v = self.p.inner_var(lit.unsigned_abs());
+        let want = if lit < 0 { -1 } else { 1 };
+        match self.value[v as usize] {
+            0 => self.assign(2 * v + u32::from(lit < 0)),
+            x if x == want => {}
+            _ => self.conflict = true,
+        }
+    }
+
+    fn assume_all(&mut self, lits: &[i32]) {
+        for &lit in lits {
+            self.assume(lit);
+            if self.conflict {
+                break;
+            }
+        }
+        self.propagate();
+    }
+
+    fn decide(&mut self, stack: &mut Vec<Decision>, lit: u32) {
+        stack.push(Decision { mark: self.trail.len(), lit, flipped: false });
+        self.assign(lit);
+        self.propagate();
+    }
+
+    /// Flip the last untried decision, unwinding exhausted decisions. On exhaustion the
+    /// trail is back where this stack started, including any outer search's assumptions.
+    fn backtrack(&mut self, stack: &mut Vec<Decision>, budget: &mut u64) -> Result<bool, Stop> {
+        loop {
+            spend(budget)?;
+            self.conflict = false;
+            while stack.last().is_some_and(|d| d.flipped) {
+                self.undo_to(stack.pop().unwrap().mark);
+            }
+            let Some(d) = stack.last_mut() else {
+                return Ok(false);
+            };
+            d.flipped = true;
+            self.undo_to(d.mark);
+            self.assign(d.lit ^ 1);
+            self.propagate();
+            if !self.conflict {
+                return Ok(true);
+            }
+        }
+    }
+
+    /// After propagation, is there an extension to a model? Keep just the yes/no
+    /// answer, undoing all decisions made here. Often setting the rest false works
+    /// immediately. Otherwise some free positive literal of a bad clause must hold.
+    fn has_extension(&mut self, budget: &mut u64) -> Result<bool, Stop> {
+        let mark = self.trail.len();
+        let mut stack = Vec::new();
+        while let Some(&c) = self.bad.last() {
+            spend(budget)?;
+            let a = self.p.starts[c as usize] as usize;
+            let b = self.p.starts[c as usize + 1] as usize;
+            let lit = self.p.lits[a..b]
+                .iter()
+                .copied()
+                .find(|&l| self.value[(l >> 1) as usize] == 0)
+                .expect("a clause without a true literal has unassigned ones");
+            self.decide(&mut stack, lit);
+            if self.conflict && !self.backtrack(&mut stack, budget)? {
+                return Ok(false);
+            }
+        }
+        self.undo_to(mark);
+        Ok(true)
+    }
+}
+
+fn spend(budget: &mut u64) -> Result<(), Stop> {
+    *budget = budget.checked_sub(1).ok_or(Stop::Budget)?;
+    Ok(())
 }
 
 /// The least number of clauses with a common rest that get a variable for it.
@@ -398,37 +476,11 @@ impl Projector {
         self.project_signed(&sc, &su, limit, budget)
     }
 
-    /// Like [`Self::project`], accepting signed literals (`±v` for variables `v ≥ 1`) for both
-    /// projected coordinates and unit assumptions. Bit `i` of an emitted string is `'1'` iff
-    /// literal `coords[i]` is true in the model.
-    pub fn project_signed(
-        &self,
-        coords: &[i32],
-        units: &[i32],
-        limit: usize,
-        budget: u64,
-    ) -> Result<Vec<String>, Stop> {
-        let mut out = Vec::new();
-        if self.empty_clause {
-            return Ok(out);
-        }
-        // a variable of no clause comes after the ones `factor` made
-        let shift = (self.n_inner - self.n_vars) as u32;
-        let inner = |v: u32| if v as usize > self.n_vars { v + shift } else { v };
-        let coords_inner: Vec<(u32, bool)> = coords
-            .iter()
-            .map(|&l| (inner(l.unsigned_abs()), l < 0))
-            .collect();
-        let units_inner: Vec<(u32, bool)> = units
-            .iter()
-            .map(|&l| (inner(l.unsigned_abs()), l < 0))
-            .collect();
-        let top = coords_inner
-            .iter()
-            .chain(&units_inner)
-            .map(|&(v, _)| v)
-            .max()
-            .unwrap_or(0) as usize;
+    fn inner_var(&self, v: u32) -> u32 {
+        if v as usize > self.n_vars { v + (self.n_inner - self.n_vars) as u32 } else { v }
+    }
+
+    fn search(&self, top: usize) -> Search<'_> {
         let n_clauses = self.starts.len() - 1;
         let mut s = Search {
             p: self,
@@ -454,20 +506,65 @@ impl Projector {
             s.counts.push(count);
             s.set_bad(c as u32, count.bad());
         }
-        for &(v, neg) in &units_inner {
-            let want = if neg { -1 } else { 1 };
-            match s.value[v as usize] {
-                0 => s.assign(2 * v + u32::from(neg)),
-                x if x == want => {}
-                _ => return Ok(out),
-            }
-            if s.conflict {
-                return Ok(out);
-            }
+        s
+    }
+
+    /// Like [`Self::project`], accepting signed literals (`±v` for variables `v ≥ 1`) for both
+    /// projected coordinates and unit assumptions. Bit `i` of an emitted string is `'1'` iff
+    /// literal `coords[i]` is true in the model.
+    pub fn project_signed(
+        &self,
+        coords: &[i32],
+        units: &[i32],
+        limit: usize,
+        budget: u64,
+    ) -> Result<Vec<String>, Stop> {
+        let vars: Vec<u32> = coords.iter().map(|l| l.unsigned_abs()).collect();
+        let mut out = Vec::new();
+        self.visit(&vars, units, limit, budget, |values| {
+            out.push(
+                coords
+                    .iter()
+                    .map(|&l| {
+                        let v = self.inner_var(l.unsigned_abs());
+                        if (values[v as usize] > 0) != (l < 0) { '1' } else { '0' }
+                    })
+                    .collect(),
+            );
+        })?;
+        Ok(out)
+    }
+
+    /// Count the same projections without materialising the patterns.
+    pub fn count_projected(
+        &self,
+        coords: &[u32],
+        unit_lits: &[i32],
+        limit: usize,
+        budget: u64,
+    ) -> Result<usize, Stop> {
+        self.visit(coords, unit_lits, limit, budget, |_| {})
+    }
+
+    fn visit(
+        &self,
+        coords: &[u32],
+        units: &[i32],
+        limit: usize,
+        mut budget: u64,
+        mut emit: impl FnMut(&[i8]),
+    ) -> Result<usize, Stop> {
+        if self.empty_clause {
+            return Ok(0);
         }
-        s.propagate();
+        let mut order: Vec<u32> = coords.iter().map(|&v| self.inner_var(v)).collect();
+        let top = order.iter().copied()
+            .chain(units.iter().map(|l| self.inner_var(l.unsigned_abs())))
+            .max().unwrap_or(0) as usize;
+        let mut s = self.search(top);
+        s.assume_all(units);
         if s.conflict {
-            return Ok(out);
+            return Ok(0);
         }
         // The search decides the projected variables that are in most clauses and implications
         // first: the last ones decided are the ones changed most often.
@@ -479,218 +576,69 @@ impl Projector {
                 .map(|l| self.occurrences[l as usize].len() + self.implied_in[l as usize].len())
                 .sum()
         };
-        let mut order: Vec<u32> = coords_inner.iter().map(|&(v, _)| v).collect();
         order.sort_by_key(|&v| std::cmp::Reverse(weight(v)));
-        let mut stack: Vec<Decision> = Vec::new();
-        let mut steps = 0u64;
-        loop {
-            // (here: no conflict, and propagation is complete)
-            let next_coord = order.iter().copied().find(|&v| s.value[v as usize] == 0);
-            let decision = match next_coord {
-                Some(v) => Some((2 * v + 1, true)),
-                None => match s.bad.last() {
-                    None => None,
-                    // a clause with no true literal whose unassigned literals are positive (two
-                    // or more, propagation being complete): one of them is to be true
-                    Some(&c) => {
-                        let (a, b) = (self.starts[c as usize] as usize, self.starts[c as usize + 1] as usize);
-                        let lit = self.lits[a..b]
-                            .iter()
-                            .copied()
-                            .find(|&l| s.value[(l >> 1) as usize] == 0)
-                            .expect("a clause without a true literal has unassigned ones");
-                        Some((lit, false))
-                    }
-                },
-            };
-            match decision {
-                Some((lit, coord)) => {
-                    stack.push(Decision { mark: s.trail.len(), lit, flipped: false, coord });
-                    s.assign(lit);
-                    s.propagate();
-                }
-                None => {
-                    out.push(
-                        coords_inner
-                            .iter()
-                            .map(|&(v, neg)| if (s.value[v as usize] > 0) != neg { '1' } else { '0' })
-                            .collect(),
-                    );
-                    if out.len() > limit {
-                        return Err(Stop::Limit);
-                    }
-                    // the other variables were only a witness: back to the projected ones
-                    while stack.last().is_some_and(|d| !d.coord) {
-                        let d = stack.pop().expect("the stack has a last decision");
-                        s.undo_to(d.mark);
-                    }
-                    s.conflict = true; // this assignment of the projected variables is done
-                }
-            }
-            while s.conflict {
-                steps += 1;
-                if steps > budget {
-                    return Err(Stop::Budget);
-                }
-                s.conflict = false;
-                while stack.last().is_some_and(|d| d.flipped) {
-                    let d = stack.pop().expect("the stack has a last decision");
-                    s.undo_to(d.mark);
-                }
-                let Some(d) = stack.last_mut() else {
-                    return Ok(out);
-                };
-                d.flipped = true;
-                let (mark, lit) = (d.mark, d.lit ^ 1);
-                s.undo_to(mark);
-                s.assign(lit);
-                s.propagate();
-            }
-            steps += 1;
-            if steps > budget {
-                return Err(Stop::Budget);
-            }
-        }
-    }
-
-    /// Count distinct projections onto `coords` (unique 1-based variables) of models satisfying
-    /// the signed unit literals `unit_lits` (`±v`). Returns `Err(Stop::Limit)` if the count
-    /// exceeds `limit` or `Err(Stop::Budget)` if search steps exceed `budget`.
-    pub fn count_projected(
-        &self,
-        coords: &[u32],
-        unit_lits: &[i32],
-        limit: usize,
-        budget: u64,
-    ) -> Result<usize, Stop> {
-        if self.empty_clause {
-            return Ok(0);
-        }
-        let shift = (self.n_inner - self.n_vars) as u32;
-        let inner_var = |v: u32| if v as usize > self.n_vars { v + shift } else { v };
-        let coords: Vec<u32> = coords.iter().map(|&v| inner_var(v)).collect();
-        let mut units: Vec<(u32, bool)> = Vec::with_capacity(unit_lits.len());
-        let mut top = self.n_inner;
-        for &v in &coords {
-            top = top.max(v as usize);
-        }
-        for &l in unit_lits {
-            let v = inner_var(l.unsigned_abs());
-            top = top.max(v as usize);
-            units.push((v, l < 0));
-        }
-        let n_clauses = self.starts.len() - 1;
-        let mut s = Search {
-            p: self,
-            value: vec![0; top + 1],
-            counts: Vec::with_capacity(n_clauses),
-            bad: Vec::new(),
-            bad_at: vec![NOWHERE; n_clauses],
-            trail: Vec::new(),
-            units: Vec::new(),
-            pending: Vec::new(),
-            conflict: false,
-        };
-        for c in 0..n_clauses {
-            let clause = &self.lits[self.starts[c] as usize..self.starts[c + 1] as usize];
-            let count = Count {
-                sat: 0,
-                free: clause.len() as u32,
-                free_neg: clause.iter().filter(|&&l| l & 1 == 1).count() as u32,
-            };
-            if count.free == 1 {
-                s.units.push(c as u32);
-            }
-            s.counts.push(count);
-            s.set_bad(c as u32, count.bad());
-        }
-        for &(v, neg) in &units {
-            let want: i8 = if neg { -1 } else { 1 };
-            match s.value[v as usize] {
-                0 => s.assign(2 * v + u32::from(neg)),
-                x if x == want => {}
-                _ => return Ok(0),
-            }
-            if s.conflict {
-                return Ok(0);
-            }
-        }
-        s.propagate();
-        if s.conflict {
-            return Ok(0);
-        }
-        let weight = |v: u32| -> usize {
-            if v as usize > self.n_inner {
-                return 0;
-            }
-            (2 * v..2 * v + 2)
-                .map(|l| self.occurrences[l as usize].len() + self.implied_in[l as usize].len())
-                .sum()
-        };
-        let mut order: Vec<u32> = coords;
-        order.sort_by_key(|&v| std::cmp::Reverse(weight(v)));
-        let mut stack: Vec<Decision> = Vec::new();
-        let mut steps = 0u64;
+        let mut stack = Vec::new();
         let mut total = 0usize;
         loop {
-            let next_coord = order.iter().copied().find(|&v| s.value[v as usize] == 0);
-            let decision = match next_coord {
-                Some(v) => Some((2 * v + 1, true)),
-                None => match s.bad.last() {
-                    None => None,
-                    Some(&c) => {
-                        let (a, b) = (self.starts[c as usize] as usize, self.starts[c as usize + 1] as usize);
-                        let lit = self.lits[a..b]
-                            .iter()
-                            .copied()
-                            .find(|&l| s.value[(l >> 1) as usize] == 0)
-                            .expect("a clause without a true literal has unassigned ones");
-                        Some((lit, false))
-                    }
-                },
-            };
-            match decision {
-                Some((lit, coord)) => {
-                    stack.push(Decision { mark: s.trail.len(), lit, flipped: false, coord });
-                    s.assign(lit);
-                    s.propagate();
-                }
-                None => {
+            if let Some(v) = order.iter().copied().find(|&v| s.value[v as usize] == 0) {
+                s.decide(&mut stack, 2 * v + 1);
+            } else {
+                if s.has_extension(&mut budget)? {
                     total += 1;
                     if total > limit {
                         return Err(Stop::Limit);
                     }
-                    while stack.last().is_some_and(|d| !d.coord) {
-                        let d = stack.pop().expect("the stack has a last decision");
-                        s.undo_to(d.mark);
-                    }
-                    s.conflict = true;
+                    emit(&s.value);
                 }
+                // Both a model and an exhaustive failure finish this projection.
+                s.conflict = true;
             }
-            while s.conflict {
-                steps += 1;
-                if steps > budget {
-                    return Err(Stop::Budget);
+            if s.conflict && !s.backtrack(&mut stack, &mut budget)? {
+                return Ok(total);
+            }
+            spend(&mut budget)?;
+        }
+    }
+
+    /// For each context return the indices of the rows inconsistent with it. Each
+    /// row and context is a conjunction of signed assumptions over the declared
+    /// variables. Propagate each row once, then try each context independently on
+    /// that trail. No decision, conflict or context assumption survives a trial.
+    /// Return no partial result if a literal is invalid or the search runs out of budget.
+    pub fn inconsistent_rows(
+        &self,
+        rows: &[Vec<i32>],
+        contexts: &[Vec<i32>],
+        mut budget: u64,
+    ) -> Option<Vec<Vec<usize>>> {
+        let invalid = |l: &i32| *l == 0 || l.unsigned_abs() as usize > self.n_vars;
+        if rows.iter().chain(contexts).flatten().any(invalid) {
+            return None;
+        }
+        let mut failed = vec![Vec::new(); contexts.len()];
+        let mut s = self.search(self.n_inner);
+        s.propagate();
+        let base = s.trail.len();
+        let impossible = self.empty_clause || s.conflict;
+        for (i, row) in rows.iter().enumerate() {
+            s.assume_all(row);
+            let blocked = impossible || s.conflict;
+            let mark = s.trail.len();
+            for (context, failures) in contexts.iter().zip(&mut failed) {
+                if !blocked {
+                    s.assume_all(context);
+                }
+                if blocked || s.conflict || !s.has_extension(&mut budget).ok()? {
+                    spend(&mut budget).ok()?;
+                    failures.push(i);
                 }
                 s.conflict = false;
-                while stack.last().is_some_and(|d| d.flipped) {
-                    let d = stack.pop().expect("the stack has a last decision");
-                    s.undo_to(d.mark);
-                }
-                let Some(d) = stack.last_mut() else {
-                    return Ok(total);
-                };
-                d.flipped = true;
-                let (mark, lit) = (d.mark, d.lit ^ 1);
                 s.undo_to(mark);
-                s.assign(lit);
-                s.propagate();
             }
-            steps += 1;
-            if steps > budget {
-                return Err(Stop::Budget);
-            }
+            s.conflict = false;
+            s.undo_to(base);
         }
+        Some(failed)
     }
 }
 
@@ -732,6 +680,8 @@ mod tests {
         let p = Projector::new(n_vars, clauses).expect("literals in range");
         let mut got = p.project(coords, units, usize::MAX, u64::MAX).expect("no limit");
         let n = got.len();
+        let signed_units: Vec<i32> = units.iter().map(|&v| v as i32).collect();
+        assert_eq!(p.count_projected(coords, &signed_units, usize::MAX, u64::MAX), Ok(n));
         got.sort();
         got.dedup();
         assert_eq!(n, got.len(), "a projection listed twice: {clauses:?} {coords:?}");
@@ -761,8 +711,79 @@ mod tests {
     }
 
     #[test]
+    fn conflicting_assumptions() {
+        let rows = vec![vec![], vec![1], vec![1, -1], vec![-1], vec![1, 1]];
+        let contexts = vec![vec![1], vec![-1], vec![], vec![-1, 1]];
+        let p = Projector::new(1, &[]).unwrap();
+        assert_eq!(
+            p.inconsistent_rows(&rows, &contexts, u64::MAX),
+            Some(vec![vec![2, 3], vec![1, 2, 4], vec![2], vec![0, 1, 2, 3, 4]])
+        );
+        assert_eq!(p.inconsistent_rows(&[], &contexts, 0), Some(vec![vec![]; 4]));
+        assert_eq!(p.inconsistent_rows(&rows, &[], 0), Some(vec![]));
+        assert_eq!(p.inconsistent_rows(&rows, &contexts, 3), None);
+        assert_eq!(p.inconsistent_rows(&[vec![0]], &contexts, u64::MAX), None);
+        assert_eq!(p.inconsistent_rows(&rows, &[vec![-2]], u64::MAX), None);
+        for clauses in [vec![vec![]], vec![vec![1], vec![-1]]] {
+            let p = Projector::new(1, &clauses).unwrap();
+            assert_eq!(p.inconsistent_rows(&rows, &contexts, 20), Some(vec![vec![0, 1, 2, 3, 4]; 4]));
+        }
+    }
+
+    #[test]
+    fn hidden_search_is_local_to_each_trial() {
+        // Under 3 the two hidden variables must realise all four incompatible clauses.
+        let clauses = [vec![1, 2, -3], vec![1, -2, -3], vec![-1, 2, -3], vec![-1, -2, -3]];
+        let p = Projector::new(3, &clauses).unwrap();
+        let rows = [vec![], vec![-3], vec![3], vec![]];
+        let contexts = [vec![3], vec![-3], vec![], vec![3]];
+        assert_eq!(p.inconsistent_rows(&rows, &contexts, 0), None);
+        assert_eq!(
+            p.inconsistent_rows(&rows, &contexts, u64::MAX),
+            Some(vec![vec![0, 1, 2, 3], vec![2], vec![2], vec![0, 1, 2, 3]])
+        );
+    }
+
+    /// Every pair of signed assumptions, including mutually inconsistent ones, checked
+    /// by trying all assignments independently of the search and its clause factoring.
+    fn check_pairs(n_vars: usize, clauses: &[Vec<i32>], rng: &mut Rng) {
+        let mut groups = || -> Vec<Vec<i32>> {
+            (0..4)
+                .map(|_| {
+                    (0..rng.below(5))
+                        .map(|_| {
+                            let v = 1 + rng.below(n_vars as u64) as i32;
+                            if rng.below(2) == 0 { v } else { -v }
+                        })
+                        .collect()
+                })
+                .collect()
+        };
+        let (rows, contexts) = (groups(), groups());
+        let mut want = vec![Vec::new(); contexts.len()];
+        for (context, failures) in contexts.iter().zip(&mut want) {
+            for (i, row) in rows.iter().enumerate() {
+                let has_model = (0u32..1 << n_vars).any(|bits| {
+                    let val = |l: &i32| (bits >> (l.unsigned_abs() - 1) & 1 == 1) == (*l > 0);
+                    row.iter().chain(context).all(val) && clauses.iter().all(|c| c.iter().any(val))
+                });
+                if !has_model {
+                    failures.push(i);
+                }
+            }
+        }
+        let p = Projector::new(n_vars, clauses).unwrap();
+        assert_eq!(
+            p.inconsistent_rows(&rows, &contexts, u64::MAX),
+            Some(want),
+            "{clauses:?} {rows:?} {contexts:?}"
+        );
+    }
+
+    #[test]
     fn random_against_brute_force() {
         let mut rng = Rng(0x9e37_79b9_7f4a_7c15);
+        let mut pair_rng = Rng(0x574a_8c3e_14e2_8bc7);
         for round in 0..4000 {
             let n_vars = 1 + rng.below(9) as usize;
             let n_clauses = rng.below(if round % 3 == 0 { 30 } else { 12 }) as usize;
@@ -800,6 +821,7 @@ mod tests {
             let units: Vec<u32> =
                 (0..rng.below(3)).map(|_| 1 + rng.below(n_vars as u64 + extra as u64) as u32).collect();
             check(n_vars, &clauses, &coords, &units);
+            check_pairs(n_vars, &clauses, &mut pair_rng);
         }
     }
 

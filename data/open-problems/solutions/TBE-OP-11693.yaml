@@ -1,0 +1,26 @@
+problem_id: TBE-OP-11693
+resolution: proved
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PinchedCylinderSolution.op11693"
+notes: >-
+  Yes. There is such a space in ZFC, and it is also Hausdorff and first countable.
+  Start with the initial part X of the Franklin–Rajagopalan space. This is a
+  zero-dimensional, locally compact, first countable Hausdorff space made of a
+  countable dense set of isolated points d_0, d_1, … and a closed copy of ω₁. It is
+  normal and countably paracompact. In X × ℝ identify (d_n, n) with (d_{n+1}, n) for
+  every natural number n, and give the result the quotient topology. The vertical
+  lines over d_n and d_{n+1} now meet, so the union of the lines over the points d_n
+  is connected. It is dense, so the whole space is connected. The points at rational
+  heights on these lines form a countable dense set, so the space is separable. Since
+  X is normal and countably paracompact, X × ℝ is normal. Only finitely many
+  identified pairs lie below any given height, so the quotient map is closed, and its
+  fibres have at most two points. Normality, regularity and local compactness
+  therefore pass from X × ℝ to the quotient. No points are identified at height −1,
+  so that level is a closed copy of X and contains a closed copy of ω₁. As ω₁ is
+  neither perfectly normal nor σ-compact, and both properties pass to closed
+  subspaces, the quotient has neither. No assumption on the tower number is needed.

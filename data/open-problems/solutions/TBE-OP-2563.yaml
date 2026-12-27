@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2563
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnSequenceSolution.op2563
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+notes: >-
+  Under 𝔡 = ℵ₁ use a dominating list recorded in successively longer
+  initial segments. Every finite selection from each compact column
+  can be separated from the tips, yielding a collectionwise Hausdorff
+  Moore space. The bottom cannot be separated from the tips since the
+  heights are unbounded. All points are covered by countably many
+  closed discrete sets. This gives the consistency direction only.
+  ZFC existence remains open.

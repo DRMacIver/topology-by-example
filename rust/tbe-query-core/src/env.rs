@@ -9,12 +9,29 @@
 
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
-use crate::kb::{CardTermSpec, KbIndex};
+use crate::kb::{CardTermSpec, KbIndex, OperatorEmbedGuard, OperatorRelationDef};
 use crate::maps::{MapDeriv, MapProof, SpaceGuard};
 use crate::relation::{RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
+
+fn structural_map(orel: &OperatorRelationDef, guards: Vec<SpaceGuard>) -> RelProvenance {
+    let proof = if orel.relation == "embeds" {
+        orel.embed_proof(orel.embed_quals)
+    } else {
+        orel.surject_proof(orel.map_quals)
+    };
+    RelProvenance::Structural {
+        desc: orel.desc.clone(),
+        lean: orel.lean_embed_expr.clone(),
+        proof: proof.map(|lean| MapProof {
+            lean: lean.to_string(),
+            module: orel.lean_module.clone(),
+            guards,
+        }),
+    }
+}
 
 /// Structural homeomorphism kind for concrete cardinal powers `X^0`, `X^1`, `X^2`, `X^aleph_0`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -89,6 +106,7 @@ pub enum ClauseLabel {
         edge_embed_quals: EmbedQuals,
         edge_map_quals: MapQuals,
         req_embed_quals: EmbedQuals,
+        premise_on_source: bool,
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
@@ -132,6 +150,10 @@ pub enum ClauseLabel {
         conclusion_prop: String,
         lean_term: String,
         lean_module: String,
+    },
+    ImageConflict {
+        quals: EmbedQuals,
+        deriv: Arc<MapDeriv>,
     },
     RelationalReflexivity {
         space_expr: SpaceExpr,
@@ -314,20 +336,21 @@ impl DpllEnv {
     }
 
     #[inline]
-    pub fn label_for(&self, lit: Lit) -> Option<ClauseLabel> {
+    fn stored_label_for(&self, lit: Lit) -> Option<&StoredLabel> {
         let v = lit.var();
         let idx = *self.sel_var_to_idx.get(v)?;
-        if idx == u32::MAX {
-            None
-        } else {
-            self.selector_labels.get(idx as usize).map(|stored| match stored {
-                StoredLabel::Implication { space, imp_idx } => ClauseLabel::Implication {
-                    space: *space,
-                    imp_idx: *imp_idx,
-                },
-                StoredLabel::Other(arc) => (**arc).clone(),
-            })
-        }
+        self.selector_labels.get(idx as usize)
+    }
+
+    #[inline]
+    pub fn label_for(&self, lit: Lit) -> Option<ClauseLabel> {
+        self.stored_label_for(lit).map(|stored| match stored {
+            StoredLabel::Implication { space, imp_idx } => ClauseLabel::Implication {
+                space: *space,
+                imp_idx: *imp_idx,
+            },
+            StoredLabel::Other(arc) => (**arc).clone(),
+        })
     }
 
     /// The labels of a core, with the cardinal bridges last and in the order they were derived:
@@ -905,26 +928,13 @@ impl DpllEnv {
 
         // 3. Declarative structural relations (`operator_relations` from KB: built-ins + auto-discovered!).
         for orel in &kb.kb.operator_relations {
-            if orel.operator != op_id {
+            if orel.operator != op_id || orel.embed_guard.is_some() {
                 continue;
             }
             let Some(&arg_sid) = arg_ids.get(orel.arg_index) else {
                 continue;
             };
-            let proof = if orel.relation == "embeds" {
-                orel.embed_proof(orel.embed_quals)
-            } else {
-                orel.surject_proof(orel.map_quals)
-            };
-            let prov = RelProvenance::Structural {
-                desc: orel.desc.clone(),
-                lean: orel.lean_embed_expr.clone(),
-                proof: proof.map(|lean| MapProof {
-                    lean: lean.to_string(),
-                    module: orel.lean_module.clone(),
-                    guards: Vec::new(),
-                }),
-            };
+            let prov = structural_map(orel, Vec::new());
             if orel.relation == "embeds" {
                 self.rels.add_embed(arg_sid, sid, orel.embed_quals, prov);
             } else if orel.relation == "surjects" {
@@ -1315,11 +1325,11 @@ impl DpllEnv {
         guards
             .iter()
             .filter_map(|g| {
-                Some(Lit::pos(if g.is_condition {
+                Some(Lit::from_signed(if g.is_condition {
                     self.cond_var(g.space, *kb.cond_idx.get(g.name)?)
                 } else {
                     self.prop_var(g.space, *kb.prop_idx.get(g.name)?)
-                }))
+                }, g.positive))
             })
             .collect()
     }
@@ -1433,8 +1443,8 @@ impl DpllEnv {
                     self.rels
                         .add_embed(s, t, *quals, RelProvenance::QueryAssumption);
                 } else {
-                    // Negated embedding `~(S ↪ T)`: reflexivity (`s == t`) gives an immediate witness!
-                    if s == t {
+                    // Reflexivity supplies only the unconditional predicates of the identity.
+                    if s == t && EmbedQuals::IDENTITY.entails(*quals) {
                         self.add_labelled(
                             vec![],
                             ClauseLabel::RelationalReflexivity {
@@ -1691,7 +1701,7 @@ impl DpllEnv {
         }
         for (sid, node) in self.spaces.iter().enumerate() {
             if let Some((ref op, _)) = node.op {
-                if op == "product" {
+                if kb.has_guarded_maps(op) {
                     return None;
                 }
             }
@@ -1717,7 +1727,7 @@ impl DpllEnv {
             }
         }
         let mut rels = self.rels.clone();
-        if rels.close_bits(&m_true, kb.prop_compact, kb.prop_t2) {
+        if rels.close_with_bits(&m_true, &m_false, |p| kb.prop_idx.get(p).copied()) {
             return None;
         }
         let mut cards = self.cards.clone();
@@ -1885,6 +1895,7 @@ impl DpllEnv {
             match self.sat.unit_propagate_under(&self.selectors) {
                 Err(()) => {
                     if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
+                        let core = self.try_transfer_shortcut(core);
                         let min_core = self.minimize_core_preferring_facts(core);
                         let labels = self.core_labels(&min_core);
                         let summary =
@@ -1919,8 +1930,41 @@ impl DpllEnv {
 
             // 3. Close relation upgrades (compact + t2 => closed, closed + dense => homeo) & transitivity.
             //    Also wire product structural embeddings when other factor is known nonempty!
-            if self.rels.close_bits(&known_true, kb.prop_compact, kb.prop_t2) {
+            if self.rels.close_with_bits(&known_true, &known_false, |p| kb.prop_idx.get(p).copied()) {
                 changed = true;
+            }
+            // Some structural embeddings have additional image properties only under
+            // hypotheses on an argument. Keep the guard on the proof of this very map.
+            for sid in 0..n_spaces {
+                let Some((op, args)) = self.spaces[sid].op.clone() else { continue };
+                for orel in &kb.kb.operator_relations {
+                    let Some(req) = orel.embed_guard else { continue };
+                    if op != orel.operator || orel.relation != "embeds" {
+                        continue;
+                    }
+                    let Some(&arg) = args.get(orel.arg_index) else { continue };
+                    let guard = match req {
+                        OperatorEmbedGuard::Nonempty(i) => {
+                            let Some(&s) = args.get(i) else { continue };
+                            let Some(&ci) = kb.cond_idx.get("nonempty") else { continue };
+                            if !self.is_cond_forced(s, ci) {
+                                continue;
+                            }
+                            SpaceGuard::condition(s, "nonempty")
+                        }
+                        OperatorEmbedGuard::Compact(i) | OperatorEmbedGuard::Noncompact(i) => {
+                            let Some(&s) = args.get(i) else { continue };
+                            let positive = matches!(req, OperatorEmbedGuard::Compact(_));
+                            let bits = if positive { &known_true } else { &known_false };
+                            if !kb.prop_compact.is_some_and(|pi| has_bit(&bits[s], pi)) {
+                                continue;
+                            }
+                            SpaceGuard { positive, ..SpaceGuard::property(s, "compact") }
+                        }
+                    };
+                    let prov = structural_map(orel, vec![guard]);
+                    changed |= self.rels.add_embed(arg, sid, orel.embed_quals, prov);
+                }
             }
             // Check product structural relations (`A ↪ A × B` and `A × B ↠ A` when `B` is nonempty)
             if let Some(&ne_ci) = kb.cond_idx.get("nonempty") {
@@ -2052,7 +2096,7 @@ impl DpllEnv {
                             continue;
                         };
                         let applies = if tr.relation == "embeds" {
-                            tr.embed_quals.is_bare()
+                            !tr.embedding_forward && tr.embed_quals.is_bare()
                         } else if tr.relation == "surjects" {
                             open_map.entails(tr.map_quals)
                         } else {
@@ -2349,6 +2393,24 @@ impl DpllEnv {
         Ok(out)
     }
 
+    /// In space order, a product proof can finish before the projection rule is enabled.
+    /// Deleting steps from its core cannot find that shortcut. For large conflicts try
+    /// the same selectors with transfers and givens before one-space implications.
+    fn try_transfer_shortcut(&mut self, core: Vec<Lit>) -> Vec<Lit> {
+        // Spare short proofs the cost of another solve.
+        if core.len() <= 24 || self.spaces.len() == 1 {
+            return core;
+        }
+        let mut ordered = self.selectors.clone();
+        ordered.sort_by_key(|sel| {
+            matches!(self.stored_label_for(*sel), Some(StoredLabel::Implication { .. }))
+        });
+        match self.sat.solve(&ordered) {
+            SolveResult::Unsat(other) if other.len() < core.len() => other,
+            _ => core,
+        }
+    }
+
     /// Minimize an UNSAT core while preferring to drop implications/transfers before direct space facts.
     /// Does a single fast greedy pass (plus one reverse pass if still > 6 implications), keeping runtime < 5ms.
     fn minimize_core_preferring_facts(&mut self, mut core: Vec<Lit>) -> Vec<Lit> {
@@ -2361,6 +2423,7 @@ impl DpllEnv {
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::OperatorNonempty { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
+                | Some(ClauseLabel::ImageConflict { .. })
                 | Some(ClauseLabel::HomeoInvariance { .. })
                 | Some(ClauseLabel::PowerPreservation { .. })
                 | Some(ClauseLabel::PowerStructuralEquiv { .. })
@@ -2393,6 +2456,27 @@ impl DpllEnv {
     pub(crate) fn wire_relational_sat_clauses(&mut self, kb: &KbIndex) -> bool {
         let mut changed = false;
 
+        // An inconsistent edge refutes the conjunction of its own assumptions and guards.
+        // Looking for conflicts in a union of the edges on this pair would be unsound.
+        let mut conflicts = Vec::new();
+        for (&(s, t), edges) in &self.rels.embeds {
+            if let Some(e) = edges.iter()
+                .filter(|e| e.quals.conflict().is_some() && e.deriv.cost().0 == 0)
+                .min_by_key(|e| e.deriv.cost())
+            {
+                conflicts.push((s, t, e.quals, e.deriv.clone()));
+            }
+        }
+        conflicts.sort_by_key(|&(s, t, _, _)| (s, t));
+        for (s, t, quals, deriv) in conflicts {
+            if self.wired_rel_transfers.insert((s, t, "image-conflict".into())) {
+                let clause = self.space_guard_lits(&deriv.guards(), kb)
+                    .into_iter().map(|lit| lit.not()).collect();
+                self.add_labelled(clause, ClauseLabel::ImageConflict { quals, deriv });
+                changed = true;
+            }
+        }
+
         // 1. Embeddings & Surjections
         for tr in &kb.kb.relational_transfers {
             if tr.relation == "embeds" {
@@ -2408,14 +2492,14 @@ impl DpllEnv {
                     {
                         continue;
                     }
-                    // For embedding `source ↪ target`: premise holds on TARGET => conclusion holds on SOURCE!
+                    let (premise, conclusion) = tr.endpoints(e.source, e.target);
                     if let (Some(&pi), Some(&ci)) = (
                         kb.prop_idx.get(&tr.premise_prop),
                         kb.prop_idx.get(&tr.conclusion_prop),
                     ) {
                         let mut clause = vec![
-                            Lit::neg(self.prop_var(e.target, pi)),
-                            Lit::pos(self.prop_var(e.source, ci)),
+                            Lit::neg(self.prop_var(premise, pi)),
+                            Lit::pos(self.prop_var(conclusion, ci)),
                         ];
                         let guards = tr
                             .guards
@@ -2449,6 +2533,7 @@ impl DpllEnv {
                                     edge_embed_quals: e.quals_for(tr.embed_quals),
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
+                                    premise_on_source: tr.embedding_forward,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
@@ -2515,6 +2600,7 @@ impl DpllEnv {
                                     edge_embed_quals: EmbedQuals::BARE,
                                     edge_map_quals: e.quals_for(tr.map_quals),
                                     req_embed_quals: EmbedQuals::BARE,
+                                    premise_on_source: true,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),

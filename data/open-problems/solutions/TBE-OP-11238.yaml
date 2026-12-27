@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11238
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BabelMarker.op11238
+notes: >-
+  Give each of finitely many compact opens a marker chain longer than
+  every individual finite factor. Each set is independent of all
+  marker coordinates because a chain interval in a product can vary
+  in only one coordinate. Encode the sets by a single compact open
+  with two thresholds per axis. A homeomorphism preserving this test
+  preserves the encoded sets. Exchange two copies of the residual
+  factor of a splitting for the test to deduce simultaneous splitting.
+  The existing Babel cube characterization then applies.
+points: 60
