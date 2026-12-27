@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1997
+resolution: disproved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp1997
+points: 60
+notes: >-
+  The integers satisfy the strong dichotomy for every continuous action on a Polish space. On their one-point compactification, translation has a dense open orbit and a fixed point. This refutes the implication with the transitivity requirement printed by Solecki and recorded here. See issue #46. Hjorth’s original definition has not been verified, and this proof concerns only the stated version.

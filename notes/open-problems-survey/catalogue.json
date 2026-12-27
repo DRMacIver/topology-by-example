@@ -8509,7 +8509,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 2.19, p. 498",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open flagship problem in Hjorth's theory of turbulence; proved by Hjorth when the orbit relation is Borel or G is a Glimm-Effros group, open for general Polish actions. Formalization corrected on 2026-12-11 (issue #46). The invariant set witnessing turbulence is nonempty.",
+      "status_notes": "The unrestricted turbulence question remains open. Hjorth obtained results when the orbit relation is Borel or G is a Glimm–Effros group. For a countable acting group, tbeOp0187_countable proves the second alternative by coding all translates with infinite repetitions. The formalization was corrected on 2026-12-11 following issue #46 to require a nonempty invariant set witnessing turbulence.",
       "rank": 187,
       "id": "TBE-OP-0187",
       "difficulty": "D5",
@@ -59851,7 +59851,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 2.10, p. 494",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Solecki prints the dense non-meagre orbit premise and transitivity conclusion used here. The same passage cites locally compact groups as examples, which conflicts with the translation action on the one-point compactification of a noncompact locally compact group. See issue #46. Issue #46 also reports that (ℝ, +) fails the predicate as stated (its translation action on the one-point compactification has a dense non-meagre orbit and is not transitive), so the literal statement is probably false; this has not been checked against Hjorth's original definition.",
+      "status_notes": "Resolved in ZFC. The integers satisfy the strong dichotomy for every continuous action on a Polish space. On their one-point compactification, translation has a dense open orbit and a fixed point. This refutes the implication with the transitivity requirement printed by Solecki and recorded here. See issue #46. Hjorth’s original definition has not been verified, and this proof concerns only the stated version. Solecki’s examples of locally compact groups conflict with the printed condition.",
       "rank": 1997,
       "id": "TBE-OP-1997"
     },
@@ -84841,7 +84841,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 79, p. 379",
       "axioms_or_forcing_note": "ZFC open problem on dispersion-point spaces and rational curves.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by D. S. Lipham, Dispersion points and rational curves, Proc. Amer. Math. Soc. 148 (2020), DOI 10.1090/proc/14920; arXiv:1904.04463 (v8), Example 1 with Claims 1-4, pp. 3-7, and Conclusion p. 9; full text audited; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. A connected space with a dispersion point embeds in a rational continuum. The construction adapts D. S. Lipham, Dispersion points and rational curves, Proc. Amer. Math. Soc. 148 (2020), DOI 10.1090/proc/14920, Example 1. The proof uses overlapping graphs with separate jump columns and a compactification by means of discrete boundaries.",
       "rank": 2885,
       "id": "TBE-OP-2885"
     },
@@ -85372,7 +85372,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 33 (Ingram), Problem 10, p. 296",
       "axioms_or_forcing_note": "ZFC (verified by Ingram 2002 for permutations on at most 5 elements)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: R. A. Beane, PhD dissertation (Missouri S&T, 2008) reportedly proves that inverse limits of permutation maps on [0, 1] have the property of Kelley; caveat: unconfirmed (abstract only, dissertation text unreachable); not yet formalised here.",
+      "status_notes": "Resolved in ZFC. The inverse limit has the property of Kelley. See R. A. Beane, Inverse limits of permutation maps, Missouri S&T dissertation (2008), Theorem 4.20, pp. 55–57, https://scholarsmine.mst.edu/doctoral_dissertations/1885/. The argument allows different bonding maps with a common finite marked set and includes the two-point partition.",
       "rank": 2903,
       "id": "TBE-OP-2903"
     },
@@ -97475,7 +97475,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 51, p. 334",
       "axioms_or_forcing_note": "ZFC (proved by Illanes for pairwise disjoint shore subcontinua)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Bobok, R. Marciňa, P. Pyrih, B. Vejnar, Union of shore sets in a dendroid, Topology Appl. 161 (2014) 206-214, DOI 10.1016/j.topol.2013.10.020 (PII S0166864113004069); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Page number corrected 2026-12-18 from p. 332 to p. 334 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Resolved in ZFC. Two disjoint closed shore sets in a dendroid can have a union that is not a shore set. See J. Bobok, R. Marciňa, P. Pyrih and B. Vejnar, Topology Appl. 161 (2014), 206–214, DOI 10.1016/j.topol.2013.10.020. The authors’ abstract reports a planar example. The independent construction here uses folded arms over Cantor space and makes no planarity claim. The page number was corrected to p. 334 on 2026-12-18 following issue #46.",
       "rank": 3336,
       "id": "TBE-OP-3336"
     },
@@ -107020,7 +107020,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 2.6, p. 169",
       "axioms_or_forcing_note": "Reed (1974b) proved this equivalence for developable T_2 spaces; keeping regularity (Moore space extension) is open in ZFC.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by D. L. Fearnley, A Moore space with a sigma-discrete pi-base which cannot be densely embedded in any Moore space with the Baire property, Proc. Amer. Math. Soc. 127 (1999), no. 10, 3095-3100, DOI 10.1090/S0002-9939-99-04876-5 (main result; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. A Moore space with a σ-discrete π-base need not embed densely in a Baire Moore space. See D. L. Fearnley, Proc. Amer. Math. Soc. 127 (1999), 3095–3100, DOI 10.1090/S0002-9939-99-04876-5. The proof uses a direct construction with eventually zero binary sequences, guided by the abstract and the account of D. L. and L. Fearnley (2011).",
       "rank": 3678,
       "id": "TBE-OP-3678"
     },
@@ -116925,7 +116925,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 155, p. 180",
       "axioms_or_forcing_note": "ZFC (mapping preservation for continuity of T)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether monotone surjections preserve continuity of Jones's set function T. Literature check 2026-12-09: reported resolved (no, in ZFC) by A. Illanes and R. Leonel, Continuity of Jones' function is not preserved under monotone mappings, Topology Appl. 231 (2017) 136-158, DOI 10.1016/j.topol.2017.08.012 (PII S0166864117303929), Zbl 1384.54019; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. A monotone surjection can destroy continuity of Jones’s set function T. See A. Illanes and R. Leonel, Topology Appl. 231 (2017), 136–158, DOI 10.1016/j.topol.2017.08.012. We checked the bibliographic record and gave a separate proof by collapsing an arc in an inverse limit of squares. The continuity on the domain holds on the full Vietoris hyperspace of nonempty closed sets.",
       "rank": 4029,
       "id": "TBE-OP-4035"
     },
@@ -118236,7 +118236,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 44, p. 52",
       "axioms_or_forcing_note": "Bing (1951) built a non-normal screenable space; para-Lindelof screenable regular spaces are strongly CWH, and normality remains open in ZFC.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. Kurosaki, 'A non-normal paralindelöf screenable space', Topology Proceedings 65 (2025) 155-160 (abstract and first page, Section 1). Corroborated by P. Nyikos, 'Some screenable anti-Dowker spaces', Example 2; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. A regular T₁ para-Lindelöf screenable space can fail to be normal. See M. Kurosaki, Topology Proceedings 65 (2025), 155–160. The proof here develops the sketch in P. Nyikos, Some screenable anti-Dowker spaces, Example 2, pp. 2–3, with explicit finite tests. Kurosaki’s full proof was unavailable.",
       "rank": 4075,
       "id": "TBE-OP-4081"
     },

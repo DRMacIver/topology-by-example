@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3336
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ShoreSetsExample.not_union
+side: disproved
+points: 60
+notes: >-
+  Two disjoint closed shore sets in a dendroid can have a union that is not a shore set. See J. Bobok, R. Marciňa, P. Pyrih and B. Vejnar, Topology Appl. 161 (2014), 206–214, DOI 10.1016/j.topol.2013.10.020. The authors’ abstract reports a planar example. The independent construction here uses folded arms over Cantor space and makes no planarity claim.
