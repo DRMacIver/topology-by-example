@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0785
+resolution: consistent
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RemainderWings.op0785
+side: consistent_not
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+points: 90
+notes: >-
+  CH rules out the proposed split. In either wing one can replace the open
+  set by the complement of the opposite closure. Its frontier is a singleton,
+  so the closure is homeomorphic to the full remainder by Parovičenko
+  uniqueness. This establishes the negative side of the catalogue statement.
+  The existence model of Dow and Shelah remains to be formalised.
