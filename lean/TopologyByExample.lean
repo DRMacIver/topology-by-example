@@ -3361,7 +3361,6 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Step
 public import TopologyByExample.Forcing.TowerAutomorphisms.Swap
 public import TopologyByExample.Forcing.TowerAutomorphisms.Thin
 public import TopologyByExample.Forcing.TowerFamily.RandomTower
-public import TopologyByExample.Forcing.TowerFamily.UnboundedFamily
 public import TopologyByExample.Forcing.TowerQSet.Book
 public import TopologyByExample.Forcing.TowerQSet.Model
 public import TopologyByExample.Forcing.TowerQSet.Narrow
