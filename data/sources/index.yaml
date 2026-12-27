@@ -427,6 +427,21 @@
     every normal first countable countably compact separable space is compact,
     as reported there).
 
+- id: njastad-1965-nearly-open
+  kind: reference
+  authors: [Olav Njåstad]
+  title: On some classes of nearly open sets
+  year: 1965
+  journal: Pacific Journal of Mathematics
+  volume: '15'
+  pages: 961–970
+  doi: 10.2140/pjm.1965.15.961
+  url: https://msp.org/pjm/1965/15-3/p20.xhtml
+  notes: >-
+    Propositions 4–6 and 8–10 describe the α-topology obtained by
+    deleting nowhere dense sets from open sets and properties shared
+    by topologies in the same α-class.
+
 - id: njamcul-pavlovic-2023-ideal-expansion
   kind: reference
   authors: [Anika Njamcul, Aleksandar Pavlović]
@@ -633,6 +648,17 @@
     in the comments. Gives T₀ separation for biconnected spaces with at least
     four points; used here for the infinite-space consequence.
 
+- id: gauthier-2019-order-isomorphisms
+  kind: reference
+  authors: [P. M. Gauthier]
+  title: Universal Entire Functions That Define Order Isomorphisms of Countable Real Sets
+  year: 2019
+  journal: Canadian Mathematical Bulletin
+  volume: '62'
+  pages: 767–779
+  doi: 10.4153/S0008439519000158
+  url: https://doi.org/10.4153/S0008439519000158
+
 - id: gao-path-dispersion
   kind: reference
   authors: [David Gao]
@@ -813,6 +839,38 @@
   doi: 10.4064/fm-88-2-127-132
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
+
+- id: spadaro-noetherian-2012
+  kind: reference
+  authors: [Santi Spadaro]
+  title: On two topological cardinal invariants of an order-theoretic flavour
+  year: 2012
+  url: https://arxiv.org/abs/1212.5725v1
+
+- id: wu-kurepa-2025
+  kind: reference
+  authors: [Fanxin Wu]
+  title: Two-cardinal Kurepa Hypotheses
+  year: 2025
+  url: https://arxiv.org/abs/2510.08860v2
+
+- id: basak-et-al-kurepa-2026
+  kind: reference
+  authors: [Dianthe Basak, Matteo Casarosa, Chris Lambie-Hanson, Pedro Marun, Boban Veličković, Alessandro Vignati]
+  title: Higher derived limits, Kurepa families and Chang’s Conjecture
+  year: 2026
+  url: https://arxiv.org/abs/2611.18011v1
+
+- id: galindo-recoder-tkachenko-2010
+  kind: reference
+  authors: [Jorge Galindo, Luis Recoder-Núñez, Mikhail Tkachenko]
+  title: Nondiscrete P-groups can be reflexive
+  year: 2010
+  url: https://arxiv.org/abs/1002.4730v1
+  notes: >-
+    The introduction reports Leptin’s discrete bidual example.
+    The first paragraphs of sections 3 and 7 give the underlying
+    finite-support group and the surrounding questions.
 
 - id: reznichenko-sipacheva-2025-weird
   kind: reference
@@ -1947,6 +2005,14 @@
     lattice with sober Scott space that is not C_σ-determined. Used in
     TBE-OP-2255.
 
+- id: buzyakova-2002-strong-sigma
+  kind: reference
+  authors: [Raushan Z. Buzyakova]
+  title: On D-property of strong Σ spaces
+  year: 2002
+  publisher: 'Commentationes Mathematicae Universitatis Carolinae 43 (3), 493–495'
+  url: https://cmuc.karlin.mff.cuni.cz/pdf/cmuc0203/Buzyakov.pdf
+
 - id: gruenhage-2011-d-spaces
   kind: reference
   authors: [Gary Gruenhage]
@@ -1957,6 +2023,32 @@
   notes: >-
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
+
+- id: gruenhage-szeptycki-2011-game
+  kind: reference
+  authors: [Gary Gruenhage, Paul J. Szeptycki]
+  title: A game and its relation to netweight and D-spaces
+  year: 2011
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 52
+  pages: '561–568'
+  url: https://cmuc.karlin.mff.cuni.cz/cmuc1104/abs/gruesze.htm
+  notes: >-
+    The games are defined on page 561. Theorem 2 uses the strategy
+    of offering the uncovered points. Questions 3 and 4 concern spaces
+    satisfying hereditary Lindelöf conditions on powers.
+
+- id: tsaban-2026-d-space-v2
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v2
+  notes: >-
+    Version 2 of 14 September 2026. Section 4 defines the two pattern
+    properties and announces Theorem 4.1 under diamond. The argument
+    for the simultaneous patterns is supplied separately here.
 
 - id: uzcategui-aylwin-2019-ideals
   kind: reference
@@ -1996,7 +2088,10 @@
     results and renumbers them. Theorem 1.1 constructs under CH
     a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
-    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
+    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297. Theorem 4.1
+    announces, without proof, an example under CH whose countable power is
+    hereditarily Lindelöf. Theorem 4.4 announces the stronger pattern
+    conclusion under diamond.
 
 - id: yokoyama-2026-degroot-dual
   kind: reference
@@ -2164,6 +2259,25 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+
+- id: tall-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: Productively Lindelöf spaces may all be D
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.2794v1
+  url: https://arxiv.org/abs/1104.2794v1
+
+- id: tall-tsaban-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall, Boaz Tsaban]
+  title: On productively Lindelöf spaces
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.1759v1
+  url: https://arxiv.org/abs/1104.1759v1
+
 - id: tao-2011-gleason
   kind: reference
   authors: [Terence Tao]
@@ -3431,6 +3545,16 @@
     All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
+
+- id: kladz-duda-szewczak-zdomskyy-2026-scheepers
+  kind: reference
+  authors: [Marta Kładź–Duda, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: Productively Scheepers spaces and their relatives
+  edition: arXiv preprint 2602.16046v2
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2602.16046v2
+
 - id: szewczak-tsaban-2017-general-menger
   kind: reference
   authors: [Piotr Szewczak, Boaz Tsaban]

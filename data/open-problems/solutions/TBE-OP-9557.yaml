@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9557
+resolution: proved
+side: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinDeletions.op9557
+points: 10
+notes: >-
+  Refine the Euclidean plane by deleting countable nowhere dense sets
+  from open sets. The dense subsets are unchanged and each original
+  homeomorphism acts on the refinement. Hence it is separable and
+  countable dense homogeneous. A punctured vertical line witnesses
+  uncountable tightness at the missing point. This uses a size bound
+  on the deletions in Njåstad’s α-topology, which allows all nowhere
+  dense sets to be deleted.

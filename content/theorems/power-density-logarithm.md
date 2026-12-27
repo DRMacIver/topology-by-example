@@ -14,6 +14,9 @@ $$
 d(X^I)\le\lambda\quad\Longleftrightarrow\quad |I|\le 2^\lambda.
 $$
 
+This is a case of the
+[density theorem at an infinite cardinal](power-density-infinite-cardinal.md).
+
 ## Proof
 
 *The necessary bound.* The coordinate projections are distinct continuous maps to $X$.

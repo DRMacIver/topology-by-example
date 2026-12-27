@@ -12,6 +12,10 @@ So it is not completely normal whenever $\mathfrak{c} < 2^{\mathfrak{t}}$: in
 particular when $\mathfrak{t} = \mathfrak{c}$, by Cantor's theorem, and so under
 the [continuum hypothesis](../../axioms/ch.md), which gives
 $\aleph_1 = \mathfrak{t} = \mathfrak{c}$. It also
-[fails under the Open Colouring Axiom](../../theorems/oca-franklin-rajagopalan-not-completely-normal.md). The question is settled by a proof in ZFC
-that it is not completely normal, or by a model of ZFC (necessarily one with
-$2^{\mathfrak{t}} = \mathfrak{c}$) in which it is.
+[fails under the Open Colouring Axiom](../../theorems/oca-franklin-rajagopalan-not-completely-normal.md).
+
+Complete normality also [requires an uncountable $Q$-set](results/q-set.md).
+[It is consistent](../../theorems/equal-powers-without-q.md) that
+$2^{\aleph_1}=\mathfrak c$ but all $Q$-sets in Cantor space are countable.
+In this case [$\mathfrak t=\aleph_1$](../../theorems/large-tower-uncountable-q.md),
+so $2^{\mathfrak t}=\mathfrak c$ and the space still fails complete normality.

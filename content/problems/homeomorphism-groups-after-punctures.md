@@ -36,7 +36,6 @@ combinations:
   - [countable-homeomorphism-group, homogeneous, ~bihomogeneous, ~uniquely-homogeneous, ~homeomorphism-fixed-point-property, compact, connected]
   - [abelian-homeomorphism-group, compact-open-homeo-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~t2, ~compact, connected]
   - [~torsion-homeomorphism-group, ~finitely-many-orbits, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, compact, connected, ~metrizable]
-  - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~countable-dense-homogeneous, compact, ~connected]
   - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~compact]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~metrizable]
   - [~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, t2, connected]
@@ -44,7 +43,6 @@ combinations:
   - [homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, compact, ~metrizable]
   - [homogeneous, ~bihomogeneous, ~uniquely-homogeneous, connected, metrizable]
   - [compact-open-homeo-group, ~strongly-2-homogeneous, finitely-many-orbits, countable-dense-homogeneous, connected, metrizable]
-  - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure, ~compact, connected, ~metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -106,9 +104,18 @@ Can any of the following occur?
   fails strong $2$-homogeneity.
 * $X$ is strongly $2$-homogeneous and has continuous compact-open group
   operations, yet fails strong local homogeneity.
-* $X$ is noncompact, connected and nonmetrizable, has a homeomorphism of
-  infinite order and continuous compact-open group operations, and fails
-  strong local homogeneity.
+
+Products of uncountably many [incomparable Bernstein groups](../families/incomparable-bernstein-products/index.md)
+give noncompact connected groups with
+[continuous compact-open group operations](../families/incomparable-bernstein-products/values/compact-open-homeo-group.md)
+and [translations of infinite order](../families/incomparable-bernstein-products/values/not-torsion-homeomorphism-group.md).
+They have
+[no $G_\delta$ points](../families/incomparable-bernstein-products/results/singletons.md)
+and so are nonmetrizable. They
+[fail strong local homogeneity](../families/incomparable-bernstein-products/values/not-strongly-locally-homogeneous.md).
+The product of [continuum many factors](../spaces/bernstein-product-continuum/index.md)
+fails countable dense homogeneity, while the
+[larger product](../spaces/bernstein-product-full/index.md) satisfies it vacuously.
 
 The [splitting Bernstein subgroup of the plane](../spaces/splitting-bernstein-plane/index.md)
 answers a related question. It is a noncompact connected metrizable group with
@@ -128,6 +135,15 @@ in the compact-open topology on the homeomorphism group.
 
 ### Double transitivity and interchanges
 
+Consider the [Cantor cube](../spaces/cantor-cube-continuum/index.md) and the
+[power of a split Cantor compactum](../spaces/split-cantor-continuum-power/index.md),
+both with $\mathfrak c$ factors. Both spaces are compact, disconnected and
+[strongly $2$-homogeneous](../theorems/homogeneous-totally-separated-implies-strongly-2-homogeneous.md).
+Each admits a [shift of infinite order](../families/split-cantor-powers/values/not-torsion.md).
+Neither is [countable dense homogeneous](../theorems/continuum-power-not-cdh.md).
+The cube [admits a compatible group law](../spaces/cantor-cube-continuum/admits-topological-group-structure.md),
+while the split power [admits none](../families/split-cantor-powers/values/not-group.md).
+
 Can any of the following occur?
 
 * $X$ is Hausdorff and strongly $2$-homogeneous with a countably infinite
@@ -146,8 +162,6 @@ Can any of the following occur?
 * $X$ is Hausdorff and strongly $2$-homogeneous with a homeomorphism of infinite
   order and the homeomorphism fixed-point property, without being strongly locally
   homogeneous.
-* $X$ is compact and disconnected, is strongly $2$-homogeneous, admits a
-  homeomorphism of infinite order, and fails countable dense homogeneity.
 * $X$ is [bihomogeneous](../properties/bihomogeneous.md) and strongly locally
   homogeneous but not strongly $2$-homogeneous, and has the homeomorphism
   fixed-point property.

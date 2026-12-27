@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1845
+resolution: disproved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncidentTwinSolution.op1845
+notes: >-
+  A ZFC counterexample. Over an isolated-twin subspace with
+  continuum many pairs, attach two labelled isolated points to
+  each edge of the complete graph on their codes. A clopen
+  relation in the square gives a zero-set diagonal and weak
+  continuous Urysohn separation. Continuous variation
+  in the uniform norm would impose integer cutoffs
+  separating every edge at one endpoint. These force the
+  family of pairs to be countable.
