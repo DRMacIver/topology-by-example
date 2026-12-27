@@ -36,9 +36,11 @@ theorem domain_size : #(Domain α) = aleph α := by
 scoped instance index_infinite : Infinite (Index α) :=
   infinite_iff.mpr (index_size.symm ▸ aleph0_le_aleph _)
 
-scoped instance index_bottom : OrderBot (Index α) := WellFoundedLT.toOrderBot _
+/-- The initial ordinal has a least element. -/
+scoped instance indexBottom : OrderBot (Index α) := WellFoundedLT.toOrderBot _
 
-scoped instance index_successor : SuccOrder (Index α) :=
+/-- The successor order inherited from the well-order on the index. -/
+scoped instance indexSuccessor : SuccOrder (Index α) :=
   SuccOrder.ofLinearWellFoundedLT _
 
 scoped instance index_no_max : NoMaxOrder (Index α) := by
