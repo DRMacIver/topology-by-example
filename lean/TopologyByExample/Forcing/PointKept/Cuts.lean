@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Lists
-import TopologyByExample.Forcing.CreatureQSet.Numbers
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
 
@@ -17,7 +16,7 @@ For a sequence of trees each of which reads a sequence of narrow sets of strings
 node and each list of strings, a big set of labels at the node which do not increase the measure of
 the strings on the list too much. The choice is arithmetical in the sequence. If only lists of
 strings with a large measure are considered then all fixed points of the chosen sets of labels
-belong to a narrow slalom, which is arithmetical in the sequence.
+belong to a narrow slalom.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -369,40 +368,5 @@ theorem encard_fixedAt_le {fx : ℕ → ℕ} (h : ∀ L, Reads (Os L) (Rs L) (es
     · have : F' L u τ = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun p hp ↦ hb hp.1
       rw [this, Set.encard_empty]
       exact zero_le
-
-/-- **The fixed points are arithmetical.** -/
-theorem ReadsSeq.ar_fixedAt (h : ReadsSeq 𝒩 l Os Rs es ws) (h𝒩 : ArithClosed 𝒩)
-    (hBA : Ar 𝒩 fun p : ℕ × ℕ × List ℕ ↦ B p.1 p.2.1 p.2.2.toFinset) {F : ℕ → Finset ℕ → Set ℕ}
-    (hFA : Ar 𝒩 fun p : ℕ × List ℕ × ℕ ↦ p.2.2 ∈ F p.1 p.2.1.toFinset)
-    {D : ℕ → List ℕ → List (Option Str) → Finset ℕ}
-    (hD : Ar 𝒩 fun p : (ℕ × List ℕ × List (Option Str)) × List ℕ ↦
-      D p.1.1 p.1.2.1 p.1.2.2 = p.2.toFinset) :
-    Ar 𝒩 fun p : ℕ × ℕ ↦ p.2 ∈ FixedAt B F Os Rs es D p.1 := by
-  classical
-  obtain ⟨H, hH, hHh⟩ : ∃ H : ℕ × ℕ × ℕ × Str → Prop, Ar 𝒩 H ∧
-    ∀ L i j σ, Heavy (Os L) (Rs L) (es L) i j σ ↔ H (L, i, j, σ) :=
-      ⟨_, h.ar_heavy h𝒩, fun _ _ _ _ ↦ Iff.rfl⟩
-  obtain ⟨Bl, hBl, hBb⟩ : ∃ Bl : ℕ × ℕ × List ℕ → Prop, Ar 𝒩 Bl ∧
-    ∀ j n o, B j n (List.toFinset o) ↔ Bl (j, n, o) := ⟨_, hBA, fun _ _ _ ↦ Iff.rfl⟩
-  obtain ⟨F', hF', hFf⟩ : ∃ F' : ℕ × List ℕ × ℕ → Prop, Ar 𝒩 F' ∧
-    ∀ i o p, p ∈ F i (List.toFinset o) ↔ F' (i, o, p) := ⟨_, hFA, fun _ _ _ ↦ Iff.rfl⟩
-  obtain ⟨D', hD', hDd⟩ : ∃ D' : (ℕ × List ℕ × List (Option Str)) × List ℕ → Prop, Ar 𝒩 D' ∧
-    ∀ L u τ o, D L u τ = List.toFinset o ↔ D' ((L, u, τ), o) := ⟨_, hD, fun _ _ _ _ ↦ Iff.rfl⟩
-  have hU := ar_full h𝒩
-  have : Ar 𝒩 fun p : ℕ × ℕ ↦ ∃ L ≤ p.1, ∃ (u : List ℕ) (τ : List (Option Str)), Full u ∧
-      u.length = p.1 ∧ (τ.length = p.1 + 1 ∧ ∀ (j : ℕ) (σ : Str), τ[j]? = some (some σ) →
-        H (L, p.1, j, σ)) ∧ ∃ o : List ℕ, D' ((L, u, τ), o) ∧ Bl (p.1, 0, o) ∧
-          F' (p.1, o, p.2) := by
-    arith h𝒩 [hH, hBl, hF', hD', hU]
-  refine this.of_iff fun p ↦ exists_congr fun L ↦ and_congr_right fun _ ↦ exists_congr fun u ↦
-    exists_congr fun τ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
-  simp only [HeavyList, hHh]
-  refine and_congr_right fun _ ↦ ?_
-  simp only [← hDd, ← hBb, ← hFf]
-  constructor
-  · rintro ⟨o, h1, h2⟩
-    rwa [h1]
-  · exact fun h1 ↦ ⟨(D L u τ).toList, by rw [Finset.toList_toFinset],
-      by rwa [Finset.toList_toFinset]⟩
 
 end TopologyByExample.Forcing.PointKept

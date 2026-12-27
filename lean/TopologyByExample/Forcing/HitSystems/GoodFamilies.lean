@@ -39,7 +39,7 @@ namespace TopologyByExample.Forcing.FiniteNorm
 open TransitiveModel PPointLimit PartitionForcing PartitionForcing.Different SubOstaszewski
 open FilterMiller hiding Good par par_mem CondOn OrderOn condOn_iff orderOn_iff condOn_pure
   orderOn_pure IsStep stepGraph mem_stepGraph cond_top realP_top le_top definable_order mem_P_iff
-  cd_mem_P realP_of_mem exists_cond le_iff env env_mem le_cd_iff cd_le exists_bounded
+  cd_mem_P realP_of_mem exists_cond le_iff env le_cd_iff cd_le exists_bounded
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Z A B E c : ZFSet.{u}} {p C : Pre}
   {o t : Finset ℕ} {κ : Bool}

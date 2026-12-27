@@ -102,7 +102,7 @@ theorem exists_ctm_martinAxiomFor_free :
   refine ⟨V, S, hSV, hTV, hm.coherent hS hT, hMA, hnCH, hc2, hp, fun d hd ↦ ?_⟩
   have hst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier S :=
     fun α hα ↦ souslin_withMartin hΛ hb hS hT hC hAll hkeep (ZFSet.mem_insert_of_mem _ hα)
-      (PartitionForcing.generic_upTo hG hα)
+      (ProperIteration.generic_upTo hG hα)
   exact splittingFarHasFreeSequenceIn_of_step hG hAll hCH hS hT hm hst hTV (hant G hG)
     (fun α hα ↦ (hν α hα).1) (fun α hα hcb ↦ hasFreeSequenceOver_mixed D hS hΛ hb hGCH hbk hbe hAll
       hPs hc hν hG hα (ne_succ_of_countablyBounded (ground_subset hG (trans aleph2In_mem hα)) hcb)

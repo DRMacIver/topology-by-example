@@ -125,7 +125,7 @@ theorem not_meagreUniformityEqAleph1In_of_stages (hCH : CHIn M.carrier)
   refine hAll.not_meagreUniformity hCH hG fun α hα ↦ ?_
   obtain ⟨β, hβ, hαβ, h⟩ := hc α hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  have h1 := PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK
+  have h1 := ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK
   exact h hβ K hK h1 (F.avoiding_extend (subset_genericExtension _ hK.one_mem) h1
     (localizesIn_of_stages hAll hL _ hK))
 
@@ -138,7 +138,7 @@ theorem oneBoundLocalizationIn_of_stages (h𝒲 : F.𝒲 = CreatureQSet.widths M
   have h := localizesIn_of_stages hAll hL (ZFSet.mem_insert _ _) hG
   rw [h𝒲, h𝓑] at h
   exact h.oneBoundLocalizationIn (subset_genericExtension _ hG.one_mem) hCH
-    (PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
+    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
 
 end CreatureModel.SplittingPoset
 

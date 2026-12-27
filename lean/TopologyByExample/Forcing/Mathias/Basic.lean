@@ -171,10 +171,6 @@ theorem above (h : Node s B t) : ∀ {k}, Above t k → Above s k := by
   obtain ⟨a, ha⟩ := mem_ran.mp hv
   exact hk v (mem_ran.mpr ⟨a, h.subset ha⟩)
 
-/-- Tails decrease along nodes. -/
-theorem tail_subset_tail (h : Node s B t) : tail t A ⊆ tail s A :=
-  fun _ hk ↦ mem_tail.mpr ⟨(mem_tail.mp hk).1, h.above (mem_tail.mp hk).2⟩
-
 /-- A node above `t` which extends a node `t` of the same tree is a node over `t`. -/
 theorem of_subset (hs : s ∈ finSeqs ZFSet.omega) (hB : B ⊆ ZFSet.omega) (h : Node s B v)
     (ht : Node s B t) (hsub : t ⊆ v) : Node t (tail t B) v := by
@@ -376,12 +372,6 @@ theorem delta0_codeOn (p s w : ℕ) :
     ((PureDelta0.isSnoc (s + 2) 0 1).and (delta0_above (s + 2) 0)))).and
       (PureDelta0.ball w (PureDelta0.bex (w + 1)
         ((PureDelta0.mem 1 0).and (PureDelta0.snoc_mem (p + 2) (s + 2) 0)))))
-
-/-- Being the code of a given stem and set is a bounded formula. -/
-theorem delta0_isCode (p s A : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    (∀ t ∈ ρ p, ∃ k ∈ ρ A, t = snoc (ρ s) k) ∧ ∀ k ∈ ρ A, snoc (ρ s) k ∈ ρ p) :=
-  (PureDelta0.ball p (PureDelta0.bex (A + 1) (PureDelta0.isSnoc (s + 2) 0 1))).and
-    (PureDelta0.ball A (PureDelta0.snoc_mem (p + 1) (s + 1) 0))
 
 /-- Codes belong to the model. -/
 theorem code_mem (hs : s ∈ N) (hA : A ∈ N) : code s A ∈ N :=

@@ -59,7 +59,7 @@ theorem pair_mem_iff_val (hf : f ∈ omegaFunsIn N) (n k : ℕ) :
 
 theorem term_val {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} {b : (ℕ → ZFSet.{u}) → ℕ} (ht : DefTerm N t)
     (hb : FilterMiller.Term N b) : FilterMiller.Term N (fun ρ ↦ val (t ρ) (b ρ)) :=
-  Term.ofDef (α := ℕ) (defTerm_apply ht (.en hb))
+  Term.ofDef (α := ℕ) (DefTerm.apply ht (.en hb))
 
 /-- A definable function on the natural numbers belongs to the model. -/
 theorem exists_val_eq {h : ℕ → ℕ} (hh : FilterMiller.Term N (fun ρ ↦ h (de ℕ (ρ 0)))) :

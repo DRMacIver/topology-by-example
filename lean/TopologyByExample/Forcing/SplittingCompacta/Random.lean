@@ -39,89 +39,6 @@ namespace TopologyByExample.Forcing.SplittingCompacta
 
 open TransitiveModel
 
-section NullCode
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- The sequences eventually equal to `b` on an infinite set lie in one internal null set. The
-sequences need not belong to the model. -/
-theorem exists_nullCode_const {A b : ZFSet.{u}} (hA : A ∈ M)
-    (hi : IsInfiniteSubOmega A) (hb : b ∈ zfNat.{u} 2) :
-    ∃ c ∈ M, IsNullCodeIn M c ∧ ∀ x, ZFSet.IsFunc ZFSet.omega (zfNat.{u} 2) x →
-      (∃ N ∈ ZFSet.omega, ∀ n ∈ A, N ∈ n → ZFSet.pair n b ∈ x) → InNullCode x c := by
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have hWW := prod_mem hW hW
-  obtain ⟨π, hπ, hπi⟩ := hasInjectionIn_trans hWW hW hA hasInjectionIn_omega_prod_omega
-    (hasInjectionIn_omega_of_infinite hA hi)
-  have hπω : IsInjection (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) ZFSet.omega.{u} π := by
-    refine ⟨⟨fun p hp ↦ ?_, hπi.1.2⟩, fun x hx y hy z _ h1 h2 ↦
-      hπi.2 x hx y hy z (ZFSet.pair_mem_prod.mp (hπi.1.1 h1)).2 h1 h2⟩
-    obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (hπi.1.1 hp)
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hi.1 hc⟩
-  have hbM : b ∈ M :=
-    TransitiveModel.trans (TransitiveModel.trans hW (zfNat_mem_omega 2)) hb
-  let y := ZFSet.prod ZFSet.omega.{u} ({b} : ZFSet.{u})
-  have hy : y ∈ M := prod_mem hW (singleton_mem hbM)
-  have hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y := by
-    refine ⟨fun p hp ↦ ?_, fun n hn ↦ ⟨b, ZFSet.pair_mem_prod.mpr
-      ⟨hn, ZFSet.mem_singleton.mpr rfl⟩, fun d hd ↦
-        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hd).2⟩⟩
-    obtain ⟨a, ha, d, hd, rfl⟩ := ZFSet.mem_prod.mp hp
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hd ▸ hb⟩
-  obtain ⟨c, hc, -, hnull, happ⟩ := exists_xorRothCode hπ hπω hy hyF
-  refine ⟨c, hc, hnull, fun x hxF ⟨N, hN, hN'⟩ k hbody ↦ ?_⟩
-  obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
-  have hval (m j : ℕ) : ∃ a : ℕ, zfNat.{u} a ∈ A ∧
-      ZFSet.pair (ZFSet.pair (zfNat.{u} m) (zfNat.{u} j)) (zfNat.{u} a) ∈ π := by
-    obtain ⟨a, ha, -⟩ := hπi.1.2 _
-      (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, zfNat_mem_omega j⟩)
-    have haA := (ZFSet.pair_mem_prod.mp (hπi.1.1 ha)).2
-    obtain ⟨a, rfl⟩ := mem_omega_iff.mp (hi.1 haA)
-    exact ⟨a, haA, ha⟩
-  choose p hpA hp using hval
-  have hpinj (m j m' j') (h : p m j = p m' j') : m = m' ∧ j = j' := by
-    have he := hπi.2 _ (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, zfNat_mem_omega j⟩) _
-      (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m', zfNat_mem_omega j'⟩) _ (hpA m j) (hp m j)
-      (h ▸ hp m' j')
-    exact ⟨zfNat_injective (ZFSet.pair_inj.mp he).1, zfNat_injective (ZFSet.pair_inj.mp he).2⟩
-  obtain ⟨m, hkm, hlate⟩ := exists_late_block hpinj k N
-  let n := (Finset.range (m + 2)).sup (p m) + 1
-  have hlt (j : ℕ) (hj : j < m + 2) : p m j < n :=
-    Nat.lt_succ_of_le (Finset.le_sup (f := p m) (Finset.mem_range.mpr hj))
-  rw [happ, inTreeBody_iff_restrict hxF] at hbody
-  have hdom : dom (restrict x (zfNat.{u} n)) = zfNat.{u} n := by
-    ext a
-    rw [mem_dom]
-    constructor
-    · rintro ⟨d, hd⟩
-      obtain ⟨-, a', ha', d', he⟩ := mem_restrict.mp hd
-      exact (ZFSet.pair_inj.mp he).1 ▸ ha'
-    · intro ha
-      obtain ⟨d, hd, -⟩ := hxF.2 a (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha)
-      exact ⟨d, mem_restrict.mpr ⟨hd, a, ha, d, rfl⟩⟩
-  have hsucc : insert (insert (zfNat.{u} m) (zfNat.{u} m)) (insert (zfNat.{u} m) (zfNat.{u} m)) =
-      zfNat.{u} (m + 2) := rfl
-  obtain ⟨j, hj, a, -, hja, hdiff⟩ := (ZFSet.mem_sep.mp (hbody n)).2 _ (zfNat_mem_omega m)
-    (zfNat_subset_iff.mpr hkm) (by
-      intro j hj
-      rw [hsucc] at hj
-      obtain ⟨j, rfl⟩ := mem_omega_iff.mp
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (m + 2)) hj)
-      exact ⟨_, hdom.symm.subset (zfNat_mem_iff.mpr (hlt j (zfNat_mem_iff.mp hj))), hp m j⟩)
-  rw [hsucc] at hj
-  obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (m + 2)) hj)
-  obtain rfl := (isFunction_of_isFunc hπi.1).2 _ _ _ hja (hp m j)
-  have hxb := hN' _ (hpA m j) (zfNat_mem_iff.mpr (hlate j))
-  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_zfNat_one
-  rcases hdiff with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-  · have e1 := (isFunction_of_isFunc hxF).2 _ _ _ (mem_restrict.mp h1).1 hxb
-    have e2 := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h2).2
-    first
-      | exact h01 (e2.trans e1.symm)
-      | exact h01 (e1.trans e2.symm)
-
-end NullCode
-
 private theorem isNullCodeIn_mono {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
     (h : M ⊆ N) {c : ZFSet.{u}} (hc : IsNullCodeIn M c) : IsNullCodeIn N c := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
@@ -386,7 +303,7 @@ theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega 
     ((mem_cantorRealsIn (M := V)).mp (rndReal_mem_cantorRealsIn M hκ hωκ hπ hπi hi hG).1).2
   have key (b : ZFSet.{u}) (hb : b ∈ zfNat.{u} 2) :
       ∃ n ∈ D, m ∈ n ∧ ZFSet.pair n b ∉ rndReal M hκ hωκ π G i := by
-    obtain ⟨c, hc, hcn, h⟩ := exists_nullCode_const hD hDi hb
+    obtain ⟨c, hc, hcn, h⟩ := exists_nullCode_of_eventually_const hD hDi hb
     by_contra! hcon
     refine avoids_nullCode M hκ hωκ hπ hπi hG hW hωW hWκ hi (fun n hn hW' ↦ ?_) hc hcn
       (h _ hx ⟨m, hm, hcon⟩)

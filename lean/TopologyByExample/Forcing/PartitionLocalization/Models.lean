@@ -75,7 +75,7 @@ theorem oneBoundLocalizationIn_of_stages {S : CSIterSpec M (aleph2In M.carrier)}
     ⟨_, CreatureQSet.bound_P⟩ hAll.proper hL
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) (ZFSet.mem_insert _ _)
     hG).oneBoundLocalizationIn (subset_genericExtension _ hG.one_mem) hCH
-      (PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
+      (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
 
 /-- A partition of the ground model whose lines are preserved by the posets of fat trees. -/
 theorem exists_lines (hCH : CHIn M.carrier) (E : CreatureQSet.Params M.carrier) :

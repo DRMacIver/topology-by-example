@@ -127,8 +127,8 @@ theorem definable_perp {S : (ℕ → ZFSet.{u}) → ZFSet.{u} → Prop}
     DefinablePred M (fun ρ ↦ Perp P (S (fun k ↦ ρ (k + 1))) (ρ 0)) := by
   have hP := P.P_mem
   have hle : Definable2 M P.Le := (P.delta0_le 0 1).toDefinable
-  refine definable_and (Term.in_ (.var 0) (.const hP)) (Term.ball (Q := fun q ρ ↦ P.Le q (ρ 0) →
-    ¬ S (fun k ↦ ρ (k + 1)) q) (.const hP) (definable_imp (hle.app_term (.var 0) (.var 1)) ?_))
+  refine DefinablePred.and (.mem' (.var 0) (.const hP)) (.ball' (P := fun q ρ ↦ P.Le q (ρ 0) →
+    ¬ S (fun k ↦ ρ (k + 1)) q) (.const hP) (DefinablePred.imp (hle.app (.var 0) (.var 1)) ?_))
   exact (hS.reindex (fun | 0 => 0 | i + 1 => i + 2)).not.of_iff fun _ _ ↦ Iff.rfl
 
 /-- The conditions without extensions in the members of a definable family of sets form a definable
@@ -148,8 +148,8 @@ theorem IsRegularSet.avoid {S : ZFSet.{u} → Prop} (hS : IsRegularSet P S)
   have ha (a : ZFSet.{u}) (h : a ∈ ran s) := (hFr a (trans (ran_mem hs) h)).perp
   refine hS.and ⟨?_, fun p q hqp h a h' ↦ (ha a h').down p q hqp (h a h'), fun p hp h a h' ↦
     (ha a h').up p hp fun q hq ↦ let ⟨r, hr, h⟩ := h q hq; ⟨r, hr, h a h'⟩⟩
-  exact (definable_ballRan (Q := fun a ρ ↦ Perp P (F a) (ρ 0)) (.const hs)
-    (hF.perp.app_term (.var 0) (.var 1))).of_iff fun _ _ ↦ Iff.rfl
+  exact (DefinablePred.ball' (P := fun a ρ ↦ Perp P (F a) (ρ 0)) (DefTerm.ran (.const hs))
+    (hF.perp.app (.var 0) (.var 1))).of_iff fun _ _ ↦ Iff.rfl
 
 /-- The conditions all of whose extensions are compatible with a term of a sequence. -/
 @[expose] def Under (P : ForcingPoset M) (t p : ZFSet.{u}) : Prop :=
@@ -160,14 +160,14 @@ theorem definable2_under : Definable2 M (Under P) := by
   have hP := P.P_mem
   have hle : Definable2 M P.Le := (P.delta0_le 0 1).toDefinable
   have hc : Definable2 M P.Compat := (P.delta0_compat 0 1).toDefinable
-  exact definable_and (Term.in_ (.var 1) (.const hP)) (Term.ball (Q := fun q ρ ↦ P.Le q (ρ 1) →
-    ∃ r ∈ ran (ρ 0), P.Compat q r) (.const hP) (definable_imp (hle.app_term (.var 0) (.var 2))
-      (definable_bexRan (Q := fun r ρ ↦ P.Compat (ρ 0) r) (.var 1)
-        (hc.app_term (.var 1) (.var 0)))))
+  exact DefinablePred.and (.mem' (.var 1) (.const hP)) (.ball' (P := fun q ρ ↦ P.Le q (ρ 1) →
+    ∃ r ∈ ran (ρ 0), P.Compat q r) (.const hP) (DefinablePred.imp (hle.app (.var 0) (.var 2))
+      (DefinablePred.bex' (P := fun r ρ ↦ P.Compat (ρ 0) r) (DefTerm.ran (.var 1))
+        (hc.app (.var 1) (.var 0)))))
 
 /-- The conditions covered by a sequence form a regular set. -/
 theorem isRegularSet_under {t : ZFSet.{u}} (ht : t ∈ M) : IsRegularSet P (Under P t) where
-  definable := (definable2_under.app_term (.const ht) (.var 0)).of_iff fun _ _ ↦ Iff.rfl
+  definable := (definable2_under.app (.const ht) (.var 0)).of_iff fun _ _ ↦ Iff.rfl
   down p q hqp h := ⟨hqp.mem_left, fun r hr hrq ↦ h.2 r hr (hrq.trans hqp)⟩
   up p hp h := ⟨hp, fun q _ hqp ↦ by
     obtain ⟨r, hrq, hr⟩ := h q hqp
@@ -254,8 +254,8 @@ theorem event_under {t : ZFSet.{u}} (ht : t ∈ M.carrier) (htP : ∀ q ∈ ran 
       exact Set.mem_iUnion₂.mpr ⟨q, hq, m.mono _ _ hsq hxs⟩
     refine (measure_biUnion_null_iff (countable_setOf (P := P) _)).mpr fun p hp ↦ ?_
     have hle : Definable2 M.carrier P.Le := (P.delta0_le 0 1).toDefinable
-    refine (measureReal_eq_zero_iff).mp (m.null_diff_event ((definable_bexRan
-      (Q := fun q ρ ↦ P.Le (ρ 0) q) (.const ht) (hle.app_term (.var 1) (.var 0))).of_iff
+    refine (measureReal_eq_zero_iff).mp (m.null_diff_event ((DefinablePred.bex'
+      (P := fun q ρ ↦ P.Le (ρ 0) q) (DefTerm.ran (.const ht)) (hle.app (.var 1) (.var 0))).of_iff
         fun _ _ ↦ Iff.rfl) hp.1 fun r hr ↦ ?_)
     obtain ⟨q, hq, s, hs, hsr, hsq⟩ := hp.2.2 r hr.mem_left hr
     exact ⟨s, hsr, q, hq, hsq⟩

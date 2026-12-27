@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing.PartitionQSet
 open TransitiveModel PartitionTight
 open PartitionForcing hiding stagePoset
 open BoundedQSet
-open ProperIteration hiding upTo generic_upTo iter_aleph1 exists_step
+open ProperIteration
 open PartitionForcing.Different
 
 variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carrier)

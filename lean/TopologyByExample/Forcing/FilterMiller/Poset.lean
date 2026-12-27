@@ -230,12 +230,6 @@ theorem par_mem : ∀ n, par.{u} n ∈ N
     refine h.of_iff fun ρ _ ↦ ?_
     simp only [exists_omega (α := Finset ℕ), de_en]
 
-/-- The environments with the parameters take values in the model. -/
-theorem env_mem (hx : x ∈ N) (hy : y ∈ N) : ∀ n, env x y n ∈ N
-  | 0 => hx
-  | 1 => hy
-  | n + 2 => par_mem n
-
 variable (N) in
 /-- The conditions belonging to a transitive model. -/
 noncomputable def fmP : ZFSet.{u} :=

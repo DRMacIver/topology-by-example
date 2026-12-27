@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.FiniteNorm
 open TransitiveModel
 open FilterMiller hiding Good par par_mem CondOn OrderOn condOn_iff orderOn_iff condOn_pure
   orderOn_pure IsStep stepGraph mem_stepGraph cond_top realP_top le_top definable_order mem_P_iff
-  cd_mem_P realP_of_mem exists_cond le_iff env env_mem
+  cd_mem_P realP_of_mem exists_cond le_iff env
 
 /-- The members of a good set which are contained in a given set or disjoint from it, for one of
 the two alternatives, form a good set. -/

@@ -175,17 +175,17 @@ theorem sequentialFamiliesFilledIn_sole {S : CSIterSpec M (aleph2In M.carrier)} 
     obtain ⟨j, hj, hβj⟩ := h γ hγδ
     exact hαo.isTransitive _ (hαo.isTransitive _ hj hβj)
   have hsα := hPs' α hα hcb (hcl.mono fun _ _ h ↦ h.1)
-  have hK := PartitionForcing.generic_upTo hG hα
+  have hK := ProperIteration.generic_upTo hG hα
   -- the family given at the stage
   have hvw (a) (ha : a ∈ aleph1In M.carrier) (n) (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair a n ∈ v ↔
       ZFSet.pair a n ∈ famOf (aleph1In M.carrier) (entry b α)
         (genericSet (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα))
-          (PartitionForcing.upTo (S := S) α G)) := by
+          (ProperIteration.upTo (S := S) α G)) := by
     have hz := ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩
     rw [hFv α hα hαα _ hz, famOf, ZFSet.mem_sep, and_iff_right hz, hbα]
     exact exists_congr fun p ↦ and_congr_left fun _ ↦ (mem_genericSet hK.subset).symm
   have hsα' := FilterLaver.isSequentialIn_congr hvw hsα
-  obtain ⟨H, hH, hle⟩ := PartitionForcing.exists_step hG hα
+  obtain ⟨H, hH, hle⟩ := ProperIteration.exists_step hG hα
   obtain ⟨hv', he⟩ := soleSpec_eval h1 hne hJ hJc hb hα (hS α hα hcb) hK
   revert hH
   rw [he]

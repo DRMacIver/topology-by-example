@@ -78,28 +78,6 @@ theorem term_sInf {V : (ℕ → ZFSet.{u}) → ℕ → Prop}
       refine .inr ⟨by rw [h, hne, Nat.sInf_empty], fun m hm ↦ ?_⟩
       exact (Set.eq_empty_iff_forall_notMem.mp hne) m hm
 
-/-- Adding an element is definable. -/
-theorem defTerm_insert (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M (fun ρ ↦ insert (t ρ) (s ρ)) := by
-  have h : DefinablePred M (fun ρ ↦ ∀ z ∈ M, z ∈ ρ 0 ↔ z = ρ 1 ∨ z ∈ ρ 2) := by zfdef
-  refine .app2 (F := fun a b ↦ insert a b) (h.of_iff fun ρ hρ ↦ ?_)
-    (fun _ ha _ hb ↦ insert_mem ha hb) ht hs
-  refine ⟨fun h ↦ ZFSet.ext fun z ↦ ?_, fun h z _ ↦ by rw [h, ZFSet.mem_insert_iff]⟩
-  rw [ZFSet.mem_insert_iff]
-  exact ⟨fun hz ↦ (h z (trans (hρ 0) hz)).mp hz, fun hz ↦ (h z (hz.elim (fun h ↦ h ▸ hρ 1)
-    (trans (hρ 2)))).mpr hz⟩
-
-/-- Unions of two sets are definable. -/
-theorem defTerm_union (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M (fun ρ ↦ t ρ ∪ s ρ) := by
-  have h : DefinablePred M (fun ρ ↦ ∀ z ∈ M, z ∈ ρ 0 ↔ z ∈ ρ 1 ∨ z ∈ ρ 2) := by zfdef
-  refine .app2 (F := fun a b ↦ a ∪ b) (h.of_iff fun ρ hρ ↦ ?_)
-    (fun _ ha _ hb ↦ union_mem ha hb) ht hs
-  refine ⟨fun h ↦ ZFSet.ext fun z ↦ ?_, fun h z _ ↦ by rw [h, ZFSet.mem_union]⟩
-  rw [ZFSet.mem_union]
-  exact ⟨fun hz ↦ (h z (trans (hρ 0) hz)).mp hz, fun hz ↦ (h z (hz.elim (trans (hρ 1))
-    (trans (hρ 2)))).mpr hz⟩
-
 end Definability
 
 /-- Derive definability over a transitive model from the shape of a formula in which sets and
@@ -134,8 +112,8 @@ macro_rules
       | with_reducible exact DefinablePred.prop' _
       | ($user:tactic)
       | with_reducible refine DefTerm.pair ?_ ?_
-      | with_reducible refine defTerm_insert ?_ ?_
-      | with_reducible refine defTerm_union ?_ ?_
+      | with_reducible refine DefTerm.insert ?_ ?_
+      | with_reducible refine DefTerm.union ?_ ?_
       | with_reducible exact Definable1.app definable1_isCountableIn (by tvdef)
       | with_reducible refine FilterMiller.Term.succ ?_
       | with_reducible refine FilterMiller.Term.add ?_ ?_

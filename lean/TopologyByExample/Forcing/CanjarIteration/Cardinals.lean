@@ -54,14 +54,14 @@ theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R 
   let x := ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ e) ZFSet.omega
   have hx : x ∈ K := by
     refine sep_mem' omega_mem ?_
-    definable_terms
+    zfdef
   refine ⟨x, (mem_powersetIn omega_mem).mpr ⟨hx, ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset,
     fun n hn ↦ ?_⟩, fun A hA hAω h1 h2 ↦ ?_⟩
   · have hn' := TransitiveModel.trans hω (ZFSet.omega_succ hn)
     let D := ZFSet.sep (fun η ↦ ∃ a ∈ ZFSet.omega.{u}, insert n n ⊆ a ∧ ZFSet.pair η a ∈ e) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hinf ξ hξ _ (ZFSet.omega_succ hn)
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -73,7 +73,7 @@ theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R 
         ¬ a ∈ A)) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hdec A hA hAω ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -107,12 +107,12 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
   let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ZFSet.pair ξ s ∈ c) rndBinSeqs
   have hS : S ∈ K := by
     refine sep_mem' hQK ?_
-    definable_terms
+    zfdef
   have hmeets (T : ZFSet.{u}) (hT : T ∈ N) (hTn : IsNowhereDenseTree T) : ∃ t ∈ S, t ∉ T := by
     let D := ZFSet.sep (fun η ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair η t ∈ c ∧ ¬ t ∈ T) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hmeet T hT hTn.2 ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -127,7 +127,7 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
       ¬ ∃ θ ∈ O, ZFSet.pair θ η ∈ R ∧ ZFSet.pair θ ζ ∈ R) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       by_cases hcomp : ∃ θ ∈ O, ZFSet.pair θ ξ ∈ R ∧ ZFSet.pair θ ζ ∈ R
       · obtain ⟨θ, hθ, h1, h2⟩ := hcomp
@@ -162,7 +162,7 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
       let T := ZFSet.sep (fun s ↦ ¬ n ∈ dom s) rndBinSeqs
       have hT : T ∈ N := by
         refine sep_mem' hQ ?_
-        definable_terms
+        zfdef
       obtain ⟨s, hs, hsT⟩ := hmeets T hT ⟨ZFSet.sep_subset, fun r hr ↦ by
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
         obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)

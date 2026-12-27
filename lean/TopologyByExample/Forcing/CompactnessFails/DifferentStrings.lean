@@ -37,21 +37,6 @@ segments in `x`. -/
     ∀ c ∈ V, ZFSet.IsFunc ZFSet.omega (zfNat 2) c → ∃ n ∈ ZFSet.omega.{u}, ∀ t ∈ x, n ⊆ dom t →
       ¬ t ⊆ c
 
-/-- The domain of a term is a term. -/
-private theorem term_dom {N : Set ZFSet.{u}} [TransitiveModel N]
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) : Term N (fun ρ ↦ dom (t ρ)) := by
-  refine Term.map₂ (f := fun x _ ↦ dom x) ?_ (fun _ hx _ _ ↦ dom_mem hx) ht ht
-  have h : DefinablePred N (fun ρ ↦ (∀ z ∈ ρ 0, z ∈ dom (ρ 1)) ∧
-      ∀ z ∈ N, z ∈ dom (ρ 1) → z ∈ ρ 0) :=
-    definable_and (Term.ball (Term.var 0) (Term.inDom (Term.var 0) (Term.var 2)))
-      (definable_all (definable_imp (Term.inDom (Term.var 0) (Term.var 2))
-        (Term.in_ (Term.var 0) (Term.var 1))))
-  refine h.of_iff fun ρ hρ ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · exact subset_antisymm (fun z hz ↦ h.1 z hz) fun z hz ↦
-      h.2 z (trans (dom_mem (hρ 1)) hz) hz
-  · change ρ 0 = dom (ρ 1) at h
-    exact ⟨fun _ hz ↦ h ▸ hz, fun _ _ hz ↦ h ▸ hz⟩
-
 section Rich
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
@@ -126,8 +111,7 @@ theorem _root_.TopologyByExample.Forcing.DifferentStage.exists_strings
     a ⊆ dom t ∧ ZFSet.pair t k ∈ j ∧ ZFSet.pair a k ∈ y) rndBinSeqs
   have hx : x ∈ K := by
     refine sep_mem' hQK ?_
-    definable_terms
-    all_goals exact term_dom (Term.var _)
+    zfdef
   refine ⟨x, hx, ZFSet.sep_subset, fun s hs n hn ↦ ?_, fun c hc hcf ↦ ?_⟩
   · have hsN := trans hQ hs
     have hnN := trans hω hn
@@ -136,8 +120,7 @@ theorem _root_.TopologyByExample.Forcing.DifferentStage.exists_strings
       (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hL : L ∈ N := by
       refine sep_mem' (prod_mem hω hω) ?_
-      definable_terms
-      all_goals exact term_dom (Term.var _)
+      zfdef
     obtain ⟨a, ha, k, hk, hakL, haky⟩ := hmeet L hL (rich_extensions hjf hji hs hn
       fun a ha k hk hna t ht hst hta htk ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩, a,
         ha, k, hk, rfl, hna, t, ht, hst,
@@ -152,8 +135,7 @@ theorem _root_.TopologyByExample.Forcing.DifferentStage.exists_strings
       (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hp : p ∈ N := by
       refine sep_mem' (prod_mem hω hω) ?_
-      definable_terms
-      all_goals exact term_dom (Term.var _)
+      zfdef
     have hpm {a k : ZFSet.{u}} (h : ZFSet.pair a k ∈ p) : ∃ t ∈ rndBinSeqs.{u}, t ⊆ c ∧
         dom t = a ∧ ZFSet.pair t k ∈ j := by
       obtain ⟨-, a', -, k', -, he, t, ht, htc, h1, h2, h3⟩ := ZFSet.mem_sep.mp h
@@ -203,8 +185,7 @@ theorem IsLevels.meagreCoveringEqAleph1In (hV : IsLevels N₀ N V)
       ∀ c ∈ cantorRealsIn N, ZFSet.pair β c ∈ S → ∃ n ∈ ZFSet.omega.{u}, ∀ t ∈ x, n ⊆ dom t →
         ¬ t ⊆ c) h1 hP (by
       unfold Definable2
-      definable_terms
-      all_goals exact term_dom (Term.var _)) fun β hβ ↦ by
+      zfdef) fun β hβ ↦ by
         obtain ⟨x, hxN, hxs, hx1, hx2⟩ := hx β hβ
         refine ⟨x, (mem_powersetIn hQ).mpr ⟨hxN, hxs⟩, hx1, fun c hc hcS ↦ ?_⟩
         have hcf := (mem_cantorRealsIn.mp hc).2
@@ -218,8 +199,7 @@ theorem IsLevels.meagreCoveringEqAleph1In (hV : IsLevels N₀ N V)
       ∃ x ∈ powersetIn N rndBinSeqs, ZFSet.pair β x ∈ F ∧ (∀ s ∈ T, ∀ t ∈ x, n ⊆ dom t → ¬ t ⊆ s) ∧
         ∀ s ∈ rndBinSeqs.{u}, (∀ t ∈ x, n ⊆ dom t → ¬ t ⊆ s) → s ∈ T) hI hP (by
       unfold Definable2
-      definable_terms
-      all_goals exact term_dom (Term.var _)) fun i hi ↦ by
+      zfdef) fun i hi ↦ by
         obtain ⟨β, hβ, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
         have hxP := apply_mem_codomain hFf hβ
         have hxN := trans hP hxP
@@ -228,8 +208,7 @@ theorem IsLevels.meagreCoveringEqAleph1In (hV : IsLevels N₀ N V)
         let T := ZFSet.sep (fun s ↦ ∀ t ∈ x, n ⊆ dom t → ¬ t ⊆ s) rndBinSeqs
         have hT : T ∈ N := by
           refine sep_mem' hQ ?_
-          definable_terms
-          exact term_dom (Term.var _)
+          zfdef
         exact ⟨T, (mem_powersetIn hQ).mpr ⟨hT, ZFSet.sep_subset⟩, β, hβ, n, hn, rfl, x, hxP, hFp hβ,
           fun s hs ↦ (ZFSet.mem_sep.mp hs).2, fun s hs h ↦ ZFSet.mem_sep.mpr ⟨hs, h⟩⟩
   have key {β n : ZFSet.{u}} (hβ : β ∈ aleph1In N) (hn : n ∈ ZFSet.omega.{u}) (s : ZFSet.{u})

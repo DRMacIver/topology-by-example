@@ -122,7 +122,7 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := N) (P := fun α G ↦
       (∀ x ∈ G, x ∉ α) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
         (zfNat.{u} (k + 1)) G ∧ ∃ b ∈ aleph1In N, ∀ β ∈ aleph1In N, β ∉ b → ∃ x ∈ G,
-          ZFSet.pair β x ∈ V) hW hΦN (by unfold Definable2 Fits; definable_terms) fun α hα ↦ by
+          ZFSet.pair β x ∈ V) hW hΦN (by unfold Definable2 Fits; zfdef) fun α hα ↦ by
     obtain ⟨G, hG, h₁, h₂, h₃⟩ := hk α hα
     obtain ⟨hGW, hGf⟩ := (hΦ G).mp hG
     exact ⟨G, hG, h₁, (fits_iff hE hGW hGf).mpr (by exact_mod_cast h₂), h₃⟩
@@ -133,7 +133,7 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
     pair_apply_mem hFi ((dom_eq_of_isFunc hFf).symm ▸ hα)
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (P := fun α x ↦
       ∃ G ∈ b3FinSubsetsIn N (aleph1In N), ZFSet.pair α G ∈ F ∧ x ∈ G) hW hW
-      (by unfold Definable2; definable_terms) fun α hα ↦ by
+      (by unfold Definable2; zfdef) fun α hα ↦ by
     obtain ⟨-, -, b, hb, h⟩ := hFs α hα
     obtain ⟨x, hx, -⟩ := h b hb (ZFSet.mem_irrefl b)
     exact ⟨x, (hFm hα).1 hx, _, apply_mem_codomain hFf hα, hFp hα, hx⟩
@@ -147,7 +147,7 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
   obtain ⟨u, hu⟩ := exists_ultrafilter hδs
   obtain ⟨b, hb, hbδ⟩ := exists_countable_bound (trans hW hδ) (isCountableIn_of_mem_aleph1In hδ)
     (R := fun α b ↦ ∀ β ∈ aleph1In N, β ∉ b → ∃ G ∈ b3FinSubsetsIn N (aleph1In N),
-      ZFSet.pair α G ∈ F ∧ ∃ x ∈ G, ZFSet.pair β x ∈ V) (by unfold Definable2; definable_terms)
+      ZFSet.pair α G ∈ F ∧ ∃ x ∈ G, ZFSet.pair β x ∈ V) (by unfold Definable2; zfdef)
     fun α hα ↦ by
       obtain ⟨-, -, b, hb, h⟩ := hFs α (hδW hα)
       exact ⟨b, hb, fun β hβ hβb ↦ ⟨_, apply_mem_codomain hFf (hδW hα), hFp (hδW hα), h β hβ hβb⟩⟩

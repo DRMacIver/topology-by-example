@@ -205,7 +205,6 @@ theorem farRels_mem {N : Set ZFSet.{u}} [TransitiveModel N] (h : V ⊆ N) : farR
   refine sep_mem_of_definable ?_ (h (powersetIn_mem (prod_mem reals_mem reals_mem)))
   unfold IsFarOn IsSplittingFarOn NoFree IsFreeSequenceOn HasInjectionIn IsInjection
   zfdef
-  exact CccPrecaliber.defTerm_union (.var _) (.var _)
 
 /-- The join is the same in two models with the same sets of natural numbers. -/
 theorem joinRel_eq {N : Set ZFSet.{u}} [TransitiveModel N] (hr : reals N = reals V) :

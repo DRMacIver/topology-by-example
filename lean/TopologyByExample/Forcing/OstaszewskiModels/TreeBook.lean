@@ -167,7 +167,7 @@ private theorem exists_antichain (hEM : E ∈ M.carrier)
     have hSG := hKG hS
     have hTG := hKG hT₁
     have hWG := hKG hW
-    exact CanjarIteration.sep_mem' hWG (by definable_terms)
+    exact CanjarIteration.sep_mem' hWG (by zfdef)
   refine ⟨X, hX, ZFSet.sep_subset, fun x hx ↦ (ZFSet.mem_sep.mp hx).2.1, fun x hx y hy hxy ↦ ?_,
     fun γ hγ ↦ ?_⟩
   · obtain ⟨hxW, -, ξ, hξ, hξx⟩ := ZFSet.mem_sep.mp hx
@@ -185,7 +185,9 @@ private theorem exists_antichain (hEM : E ∈ M.carrier)
     have hγN := trans hW hγ
     obtain ⟨ξ, hξ, hξD⟩ := hgen (ZFSet.sep (fun ξ ↦ ∃ x ∈ aleph1In M.carrier, γ ∈ x ∧
       (∃ y ∈ aleph1In M.carrier, ZFSet.pair x y ∈ S) ∧ ZFSet.pair ξ x ∈ T₁) (aleph1In M.carrier))
-        (CanjarIteration.sep_mem' hW (by definable_terms)) fun ζ hζ ↦ by
+        (CanjarIteration.sep_mem' hW (by
+          zfdef
+          all_goals exact .const (by assumption))) fun ζ hζ ↦ by
       obtain ⟨a, ha, U, hU, hU', h₁⟩ := hc.total ζ hζ
       obtain ⟨c, hc₁, hc₂, hc₃⟩ := hSc γ hγ
       obtain ⟨k, hk, hkU⟩ := hU'.2.1

@@ -100,7 +100,7 @@ theorem supplies_narrow_preservesSouslin : Supplies (narrowSpec M hκ ho) Preser
     let C := ZFSet.pairSep (fun x s ↦ HasStem s x) ((narrowBounded M hL).poset hN).P FS
     have hC : C ∈ N.carrier := pairSep_mem (by
       unfold Definable2 HasStem
-      definable_terms) hP hF
+      zfdef) hP hF
     refine preservesSouslin_of_linked (isPicIn_narrow hL hN).proper hF isCountableIn_finSeqs_omega
       hC (fun x hx ↦ ?_) fun r hr x hx y hy hrx hry ↦ ?_
     · obtain ⟨s, hs, Y, -, hY, rfl⟩ := exists_narrow hL hN hx

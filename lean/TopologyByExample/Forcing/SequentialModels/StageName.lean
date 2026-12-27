@@ -285,7 +285,7 @@ theorem val_pairName {c ν : ZFSet.{u}}
       ZFSet.pair α (val (upTo (S := T) α G) (apply ν α)) := by
   have hκ := aleph2In_mem (M := M.carrier)
   have hZ : triples M.carrier ∈ M.carrier := prod_mem hκ (prod_mem hκ hκ)
-  have h0 : (∅ : ZFSet.{u}) ∈ upTo (S := T) β G := (PartitionForcing.generic_upTo hG hβ).one_mem
+  have h0 : (∅ : ZFSet.{u}) ∈ upTo (S := T) β G := (ProperIteration.generic_upTo hG hβ).one_mem
   have hPα : csIterP M T α ⊆ csIterP M T β := csIterP_mono T (trans hκ hα) (trans hκ hβ) hαβ
   rw [pairName, val_opairName h0, val_check h0, hu, D.guess_eq hc hν hα hβ hαβ]
   congr 1
@@ -293,7 +293,7 @@ theorem val_pairName {c ν : ZFSet.{u}}
     (H := upTo (S := T) α G) (fun p hp ↦
     ⟨fun h ↦ ⟨hp, h.2⟩, fun h ↦ ⟨hPα hp, h.2⟩⟩) ?_
   rw [← D.guess_eq hc hν hα hα fun _ h ↦ h]
-  exact D.isName_guess (PartitionForcing.generic_upTo hG hα).one_mem.1
+  exact D.isName_guess (ProperIteration.generic_upTo hG hα).one_mem.1
 
 end Guides
 

@@ -117,7 +117,7 @@ theorem exists_pointed_enumeration {X x₀ : ZFSet.{u}} (hX : X ∈ N) (hx₀ : 
   refine ⟨e, ?_, ⟨⟨fun p hp ↦ (ZFSet.mem_sep.mp hp).1, fun ξ hξ ↦ ?_⟩, fun x hx ↦ ?_⟩,
     he.mpr ⟨h0, hx₀, .inl ⟨rfl, rfl⟩⟩⟩
   · refine sep_mem' h1X ?_
-    definable_terms
+    zfdef
   · by_cases hξ0 : ξ = ∅
     · refine ⟨x₀, he.mpr ⟨hξ, hx₀, .inl ⟨hξ0, rfl⟩⟩, fun y hy ↦ ?_⟩
       exact (he.mp hy).2.2.elim (fun h ↦ h.2) (fun h ↦ (h.1 hξ0).elim)
@@ -179,7 +179,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
   have hR : R ∈ N := by
     refine sep_mem' (prod_mem h1 h1) ?_
     unfold Reach
-    definable_terms
+    zfdef
   have hO {ξ s A} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) : ξ ∈ aleph1In N ∧ s ∈ S ∧ A ∈ U := by
     obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp (hef.1 h)
     exact ⟨h₁, ZFSet.pair_mem_prod.mp h₂⟩
@@ -227,7 +227,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
       ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ ZFSet.pair s k ∈ j)
       (ZFSet.prod (aleph1In N) ZFSet.omega), ?_, fun ξ hξ ↦ ?_, fun k hk ξ hξ η hη h h' ↦ ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ
       obtain ⟨k, hk, -⟩ := hjf.2 s hs
       have hkω := (ZFSet.pair_mem_prod.mp (hjf.1 hk)).2
@@ -248,7 +248,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
           ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ D)
         (ZFSet.prod S (ZFSet.prod ZFSet.omega ZFSet.omega))) (by
       refine sep_mem' (prod_mem hS (prod_mem hωN hωN)) ?_
-      definable_terms) (by
+      zfdef) (by
       intro A hA s hs n hn
       obtain ⟨ξ, hξ, hξe⟩ := hput hs hA
       obtain ⟨η, hη, hηξ, v, hv, hvD⟩ := hdense ξ hξ n hn
@@ -280,7 +280,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
           ha, rfl, s, (hO h).2.1, A, (hO h).2.2, h, he⟩
     refine ⟨f, ?_, ?_, ?_, ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · intro ξ hξ η hη h a ha hξa
       obtain ⟨s, hs, A, hA, hs'⟩ := hget ξ hξ
       obtain ⟨t, ht, A', hA', ht'⟩ := hget η hη
@@ -332,7 +332,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) S L E B U) (hch 
           hq, rfl, s, (hO h).2.1, A, (hO h).2.2, h, he⟩
     refine ⟨f, ?_, ?_, ?_⟩
     · refine sep_mem' (prod_mem h1 hQ) ?_
-      definable_terms
+      zfdef
     · intro ξ hξ η hη h p hp q hq hξp hηq
       obtain ⟨s, hs, A, hA, hs'⟩ := hget ξ hξ
       obtain ⟨t, ht, A', hA', ht'⟩ := hget η hη

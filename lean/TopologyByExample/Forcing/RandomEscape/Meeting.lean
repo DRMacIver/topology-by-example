@@ -74,7 +74,8 @@ theorem meets_hits {M : CTM.{u}} (b : Book M) {I j a U N : ZFSet.{u}} {G : Set Z
       (aleph2In M.carrier) j)
     (ha : a ∈ aleph1In M.carrier) (hU : U ∈ M.carrier)
     (h : Hits M.carrier b.order (aleph2In M.carrier) U
-      (Zeros b I (fun m i ↦ apply j (ZFSet.pair a (ZFSet.pair m i))) (aleph2In M.carrier)))
+      (Marks b I (zfNat 0) (fun m i ↦ apply j (ZFSet.pair a (ZFSet.pair m i)))
+        (aleph2In M.carrier)))
     (hg : IsGeneric (b.poset (ZFSet.mem_insert _ _)) G) (hN : N ∈ ZFSet.omega) :
     ∃ m ∈ ZFSet.omega, m ∉ N ∧ ∃ k ∈ ZFSet.omega, ∃ r ∈ G,
       ZFSet.pair (ZFSet.pair m k) r ∈ U ∧ ∀ i ∈ insert k k,

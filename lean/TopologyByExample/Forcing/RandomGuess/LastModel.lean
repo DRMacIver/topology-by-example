@@ -135,9 +135,9 @@ theorem codes (hCH : CHIn M.carrier)
   have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier :=
     BoundedQSet.small_insert PartitionForcing.small_empty hE
   obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
-  have hK := PartitionForcing.generic_upTo hG hβ
+  have hK := ProperIteration.generic_upTo hG hβ
   let P := csIterPoset M (D.spec hb T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := PartitionForcing.upTo (S := D.spec hb T) β G
+  let K := ProperIteration.upTo (S := D.spec hb T) β G
   have hen : entry b β = insert ∅ E := entry_eq (isFunction_of_isFunc hbf) hbβ
   have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
   have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
@@ -152,7 +152,7 @@ theorem codes (hCH : CHIn M.carrier)
     simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
     rw [this, hen]
     exact exists_congr fun p ↦ and_congr hgK (ZFSet.mem_insert_iff.trans (or_iff_right hpair))
-  obtain ⟨H, hH, hsubW⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
   have hev := eval_task D.ground hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
     (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
     (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) hK
@@ -180,7 +180,7 @@ theorem last_model (hGCH : GCHIn M.carrier)
   have hAll := hT.allPic D.ground hb
   have hprop := hAll.proper
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   have hs := supplied hb hT _ hG
   have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
     aleph1In_mem h

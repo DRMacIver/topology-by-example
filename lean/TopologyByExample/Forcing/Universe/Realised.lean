@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.Miller.Uniformity
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
@@ -169,8 +170,8 @@ theorem realised_random_bounding :
 /-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟` and Borel's conjecture fails, with `2^ℵ₁ > 𝔠`. -/
 theorem realised_random_bounding_power :
     (withTree true true true true false true false false).Realised.{u} := by
-  obtain ⟨N, hR, hb, hd, hp, hB⟩ :=
-    exists_ctm_random_over_large_bounding_large_power_not_borelIn.{u}
+  obtain ⟨N, hR, hb, hd, hp, hB, -⟩ :=
+    SplittingCompacta.exists_ctm_random_over_large_bounding_large_power_not_borelIn_splitting.{u}
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   have h0 := continuumEqAleph2In_implies_not_chIn hR.continuum
   have h1 := hR.splitting

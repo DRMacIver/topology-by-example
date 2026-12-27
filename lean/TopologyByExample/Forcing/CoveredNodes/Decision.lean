@@ -68,7 +68,7 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable (M := N)
     (R := fun α r y ↦ (G α r → y = zfNat.{u} 1) ∧ (y = zfNat.{u} 1 → G α r)) hθ hθo h2 h02 (by
       unfold Definable3 G
-      definable_terms)
+      zfdef)
   have hTi := isFunction_of_isFunc hTf
   have hTG {α : ZFSet.{u}} (hα : α ∈ θ) : ZFSet.pair α (zfNat 1) ∈ T ↔ G α (restrict T α) := by
     have hp := pair_apply_mem hTi ((dom_eq_of_isFunc hTf).symm ▸ hα)
@@ -159,7 +159,7 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
   -- one index for each question
   let R := ZFSet.sep (fun z ↦ ∃ α ∈ θ, ZFSet.pair α z ∈ e ∧ ZFSet.pair α (zfNat.{u} 1) ∈ T ∧
     ∀ β ∈ α, ZFSet.pair β z ∉ e) Z
-  have hR : R ∈ N := sep_mem' hZ (by definable_terms)
+  have hR : R ∈ N := sep_mem' hZ (by zfdef)
   -- the first index of a question
   have hfirst (z : ZFSet.{u}) (hz : z ∈ Z) : ∃ α ∈ θ, ZFSet.pair α z ∈ e ∧
       ∀ β ∈ α, ZFSet.pair β z ∉ e := by

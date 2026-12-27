@@ -11,10 +11,10 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # Cardinal Characteristics (`𝔰`, `𝔭`), Martin's Axiom (`MA(σ-centred)`, `MA(ℵ₁)`),
-Countably Closed Forcing, and Models 5a & 5b
+Countably Closed Forcing, and Model 5a
 
 This file completes the remaining four set-theoretic axiom predicates from `content/axioms/` and
-develops countably closed forcing (`Add(ω₁, κ)`) to construct Models 5a and 5b:
+develops countably closed forcing (`Add(ω₁, κ)`) to construct Model 5a:
 
 * **Part 1 — Four Remaining Axioms, ZFC Implications, Cohen Preservation, and ZFC Independence:**
   - Internal predicates: `SplittingNumberEqAleph1In` (`𝔰 = ℵ₁`),
@@ -25,7 +25,7 @@ develops countably closed forcing (`Add(ω₁, κ)`) to construct Models 5a and 
     `𝔰 = ℵ₁ → 𝔱 = ℵ₁`, and `MA(ℵ₁) → ¬ (𝔰 = ℵ₁)`.
   - Cohen preservation: `cohenPoset_preserves_splitting_aleph1` (`M ⊨ CH → M[Add(ω, κ)] ⊨ 𝔰 = ℵ₁`).
   - Closed first-order sentences and full syntactic independence from `zfcTheory` for all four.
-* **Part 2 — Countably Closed Forcing, `Add(ω₁, κ)`, and Models 5a & 5b:**
+* **Part 2 — Countably Closed Forcing, `Add(ω₁, κ)`, and Model 5a:**
   - `IsCountablyClosedIn`, `countablyClosed_no_new_funs_omega`,
     `countablyClosed_powersetIn_omega_eq`, `countablyClosed_aleph1In_eq`,
     `countablyClosed_preserves_chIn`, and `countablyClosed_preserves_souslin_tree`.
@@ -33,8 +33,6 @@ develops countably closed forcing (`Add(ω₁, κ)`) to construct Models 5a and 
     preservation, and adding `κ`-many subsets of `ω₁`.
   - **Model 5a** (`exists_ctm_model5a_ch_large_power`): `L[Add(ω₁, ℵ_{ω+1})]` with `CH`,
     `ℵ_ω ≤ 2^𝔠`, and a Souslin tree.
-  - **Model 5b** (`exists_ctm_model5b_st_s1_large_2aleph1`): `L[Add(ω₁, ℵ₃)][Add(ω, ℵ₂)]` with
-    a Souslin tree, `𝔰 = ℵ₁`, `𝔠 = ℵ₂`, and `¬ (2^{ℵ₁} = 𝔠)`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -46,7 +44,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-! ## Models 1–4 Evaluations, Sentences, Independence, and Models 5a & 5b -/
+/-! ## Models 1–4 Evaluations, Sentences, Independence, and Model 5a -/
 
 section CohenSplittingAndModels
 
@@ -828,7 +826,7 @@ theorem martinAxiomAleph1_independent_of_zfc :
 
 end Batch2SentencesAndIndependence
 
-section Models5aAnd5b
+section Model5a
 
 /-- **Model 5a (`L[Add(ω₁, ℵ_{ω+1})]`)**: a countable transitive model of ZFC satisfying `CH`,
 `¬ (ℵ_ω ≤ 𝔠)`, `ℵ_ω ≤ 2^𝔠` (separating `2^𝔠` from `𝔠`), a normal binary Souslin tree, `𝔰 = ℵ₁`,
@@ -893,101 +891,6 @@ theorem exists_ctm_model5a_ch_large_power :
     chIn_implies_not_powerAleph1EqContinuumIn hCH,
     chIn_implies_not_martinAxiomAleph1In hCH⟩
 
-/-- **Model 5b (`L[Add(ω₁, ℵ₃)][Add(ω, ω₂)]`)**: two-step forcing over `L` yielding a countable
-transitive model of ZFC with a normal binary Souslin tree, `𝔰 = ℵ₁`, `¬ CH`, `𝔠 = ℵ₂`,
-`¬ (2^{ℵ₁} = 𝔠)` (since `ℵ₃ ≤ 2^{ℵ₁}`), `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `¬ (𝔱 = 𝔠)`, `¬ (𝔭 = 𝔠)`,
-`¬ MA(σ-centred)`, and `¬ MA(ℵ₁)`. -/
-theorem exists_ctm_model5b_st_s1_large_2aleph1 :
-    ∃ M : CTM.{u},
-      ExistsBinarySouslinTreeIn M.carrier ∧
-      SplittingNumberEqAleph1In M.carrier ∧
-      ¬ CHIn M.carrier ∧
-      ContinuumEqAleph2In M.carrier ∧
-      ¬ PowerAleph1EqContinuumIn M.carrier ∧
-      BoundingNumberEqAleph1In M.carrier ∧
-      TowerNumberEqAleph1In M.carrier ∧
-      ¬ TowerNumberEqContinuumIn M.carrier ∧
-      ¬ PseudoIntersectionNumberEqContinuumIn M.carrier ∧
-      ¬ MartinAxiomSigmaCentredIn M.carrier ∧
-      ¬ MartinAxiomAleph1In M.carrier := by
-  -- Step 1: force over `L` with `Add(ω₁, ℵ₃)` to get `M₁ ⊨ CH + ST + (ℵ₃ ↪ 𝒫(ω₁))`.
-  obtain ⟨M₀, _, hGCH, _, hD⟩ := exists_ctm_constructible.{u}
-  have hCH₀ : CHIn M₀.carrier := gchIn_implies_chIn hGCH
-  obtain ⟨T₀, hT₀M, hT₀⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
-  let pos1 := addOmega1Poset M₀.carrier (aleph3In M₀.carrier) (aleph3In_mem (M := M₀.carrier))
-  have hClosed₁ : IsCountablyClosedIn M₀.carrier pos1 :=
-    addOmega1Poset_isCountablyClosed (aleph3In_mem (M := M₀.carrier))
-  have hcc₁ : HasAleph2CC M₀.carrier pos1 :=
-    addOmega1Poset_aleph2_cc_of_ch hCH₀ (aleph3In_mem (M := M₀.carrier))
-  obtain ⟨G₁, hG₁, _⟩ := exists_generic M₀ pos1 pos1.one_mem_P
-  let M₁ := M₀.extend pos1 hG₁
-  have hCH₁ : CHIn M₁.carrier := countablyClosed_preserves_chIn M₀ pos1 hClosed₁ hG₁ hCH₀
-  have hT₁M : T₀ ∈ M₁.carrier := subset_genericExtension pos1 hG₁.one_mem hT₀M
-  have hT₁ : IsBinarySouslinTreeIn M₁.carrier T₀ :=
-    countablyClosed_preserves_souslin_tree M₀ pos1 hClosed₁ hG₁ hT₀M hT₀
-  have h3Eq₁ : aleph3In M₁.carrier = aleph3In M₀.carrier :=
-    aleph2CC_and_countablyClosed_preserves_alephNat M₀ pos1 hClosed₁ hcc₁ hG₁ 3
-  have h3ToPow1₁ : HasInjectionIn M₁.carrier (aleph3In M₁.carrier)
-      (TransitiveModel.powersetIn M₁.carrier (aleph1In M₁.carrier)) := by
-    rw [h3Eq₁]; exact addOmega1Poset_adds_kappa_subsets M₀ (aleph3In_mem (M := M₀.carrier)) hG₁
-  -- Step 2: force over `M₁` with `Add(ω, ω₂^{M₁})` to get `M₂`.
-  let pos2 := cohenPoset M₁.carrier (aleph2In M₁.carrier) (aleph2In_mem (M := M₁.carrier))
-  have hccc₂ : HasCCC M₁.carrier pos2 := cohenPoset_hasCCC (M := M₁.carrier) aleph2In_mem
-  obtain ⟨Tw₁, hTw₁M, hTw₁⟩ := chIn_implies_towerNumberEqAleph1In hCH₁
-  obtain ⟨G₂, hG₂, _⟩ := exists_generic M₁ pos2 pos2.one_mem_P
-  let M₂ := M₁.extend pos2 hG₂
-  have h1Eq₂ : aleph1In M₂.carrier = aleph1In M₁.carrier := ccc_aleph1In_eq M₁ pos2 hccc₂ hG₂
-  have h2Eq₂ : aleph2In M₂.carrier = aleph2In M₁.carrier := ccc_aleph2In_eq M₁ pos2 hccc₂ hG₂
-  have h3Eq₂ : aleph3In M₂.carrier = aleph3In M₁.carrier := ccc_alephNatIn_eq M₁ pos2 hccc₂ hG₂ 3
-  have hST₂ : ExistsBinarySouslinTreeIn M₂.carrier :=
-    ⟨T₀, subset_genericExtension pos2 hG₂.one_mem hT₁M,
-      cohenPoset_preserves_binarySouslinTree M₁ aleph2In_mem hG₂ hT₁M hT₁⟩
-  have hS1₂ : SplittingNumberEqAleph1In M₂.carrier :=
-    cohenPoset_preserves_splitting_aleph1 M₁ hCH₁ aleph2In_mem hG₂
-  have hC2₂ : ContinuumEqAleph2In M₂.carrier :=
-    cohenPoset_aleph2_continuumEqAleph2_of_ch M₁ hCH₁ hG₂
-  have hNotCH₂ : ¬ CHIn M₂.carrier := continuumEqAleph2In_implies_not_chIn hC2₂
-  have hB1₂ : BoundingNumberEqAleph1In M₂.carrier :=
-    cohenPoset_preserves_boundingNumberEqAleph1 M₁ hCH₁ aleph2In_mem hG₂
-  have hT1₂ : TowerNumberEqAleph1In M₂.carrier :=
-    ⟨Tw₁, subset_genericExtension pos2 hG₂.one_mem hTw₁M,
-      cohenPoset_preserves_omega1_tower M₁ aleph2In_mem hG₂ hTw₁M hTw₁⟩
-  have hNotTC₂ : ¬ TowerNumberEqContinuumIn M₂.carrier :=
-    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hNotCH₂ hT1₂
-  have hNotPC₂ : ¬ PseudoIntersectionNumberEqContinuumIn M₂.carrier :=
-    fun hPC => hNotTC₂ (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn hPC)
-  have hNotP1₂ : ¬ PowerAleph1EqContinuumIn M₂.carrier := by
-    intro hP1
-    obtain ⟨f, hfM₁, hfInj⟩ := h3ToPow1₁
-    have hPowSub : TransitiveModel.powersetIn M₁.carrier (aleph1In M₁.carrier) ⊆
-        TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier) := fun S hS => by
-      have : TransitiveModel M₁.carrier := M₁.model
-      have : TransitiveModel M₂.carrier := M₂.model
-      obtain ⟨hSM₁, hSSub⟩ := (TransitiveModel.mem_powersetIn aleph1In_mem).mp hS
-      exact (TransitiveModel.mem_powersetIn aleph1In_mem).mpr
-        ⟨subset_genericExtension pos2 hG₂.one_mem hSM₁, h1Eq₂.symm ▸ hSSub⟩
-    have : TransitiveModel M₂.carrier := M₂.model
-    have h3ToPow1₂ : HasInjectionIn M₂.carrier (aleph3In M₂.carrier)
-        (TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier)) :=
-      hasInjectionIn_trans aleph3In_mem
-        (subset_genericExtension pos2 hG₂.one_mem
-          (TransitiveModel.powersetIn_mem (M := M₁.carrier) aleph1In_mem))
-        (TransitiveModel.powersetIn_mem aleph1In_mem)
-        ⟨f, subset_genericExtension pos2 hG₂.one_mem hfM₁, by rw [h3Eq₂]; exact hfInj⟩
-        (hasInjectionIn_of_subset
-          (subset_genericExtension pos2 hG₂.one_mem
-            (TransitiveModel.powersetIn_mem (M := M₁.carrier) aleph1In_mem)) hPowSub)
-    have h3To2 : HasInjectionIn M₂.carrier (aleph3In M₂.carrier) (aleph2In M₂.carrier) :=
-      hasInjectionIn_trans aleph3In_mem (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
-        h3ToPow1₂
-        (hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem)
-          (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph2In_mem hP1 hC2₂.2)
-    exact not_hasInjectionIn_cardSuccIn aleph2In_mem h3To2
-  exact ⟨M₂, hST₂, hS1₂, hNotCH₂, hC2₂, hNotP1₂, hB1₂, hT1₂, hNotTC₂, hNotPC₂,
-    fun hMA =>
-      hNotPC₂ (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMA),
-    fun hMA => martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA hS1₂⟩
-
-end Models5aAnd5b
+end Model5a
 
 end TopologyByExample.Forcing

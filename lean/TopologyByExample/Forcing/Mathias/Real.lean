@@ -79,10 +79,6 @@ theorem Node.split (hs : s ∈ finSeqs ZFSet.omega) (hB : B ⊆ ZFSet.omega) (h 
     · obtain ⟨t, l, h1, h2, h3, h4, h5⟩ := ih hn
       exact ⟨t, l, h1, h2, h3, h4, .step h5 hk hvk⟩
 
-/-- Each member of the filter is the code of a condition. -/
-theorem exists_cond_mem (hG : IsGeneric (mathiasPoset N) G) (hp : p ∈ G) :
-    ∃ s A, Cond N s A ∧ p = code s A := mem_mathiasP.mp (hG.subset hp)
-
 /-- A definable property of the stem gives a definable property of the condition. -/
 theorem definable_codeOn (Q : ZFSet.{u} → Prop) (hQ : Definable1 N Q) :
     Definable1 N (fun q ↦ ∃ s ∈ finSeqs ZFSet.omega, CodeOn q s ZFSet.omega ∧ Q s) :=

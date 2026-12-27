@@ -79,19 +79,6 @@ theorem CapturesAlong.of_localizesIn {L V W : Set ZFSet.{u}} [TransitiveModel L]
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hFs hm)).2
   exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (zfNat_subset_iff.mp hmj'))
 
-/-- Localization in the sense of the Laver property. -/
-theorem CapturesAlong.of_localizes {L V W : Set ZFSet.{u}} [TransitiveModel L]
-    {T : ZFSet.{u}} (h : Localizes L V W) (hT : IsInfiniteSubOmega T) :
-    CapturesAlong L V W T := by
-  obtain ⟨γ, hγ⟩ : ∃ γ, Width L (fun n ↦ n + 1) γ :=
-    exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
-      ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
-  exact .of_localizesIn (𝒲 := ⟨fun _ ↦ True, fun hc hg h1 _ ↦
-      let ⟨r, ρ, h1, h2, h3, h4⟩ := hc.exists_root hg h1
-      ⟨r, ρ, h1, h2, h3, trivial, h4⟩⟩) (𝓑 := fun _ ↦ True)
-    (h.localizesIn _ _) hT hγ (fun k ↦ ⟨k, fun n hn ↦ by omega⟩) (fun n ↦ by omega) trivial
-      fun _ _ ↦ trivial
-
 /-- A function on finite sequences which gives the width at the last term. -/
 private theorem exists_stemWidth {V : Set ZFSet.{u}} [TransitiveModel V] {c : ℕ → ℕ}
     {γ : ZFSet.{u}} (hγ : Width V c γ) :

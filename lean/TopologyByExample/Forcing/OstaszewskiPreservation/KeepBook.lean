@@ -276,7 +276,7 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
       have hγK := hsK hα hK (trans h1 hγ)
       have h1M := hsK hα hK h1
       have hEγ : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ val G τ) (aleph1In M.carrier) ∈
-          (M.extend _ hK).carrier := sep_mem' h1M (by definable_terms)
+          (M.extend _ hK).carrier := sep_mem' h1M (by zfdef)
       obtain ⟨η, hη, hηE⟩ := hHm _ hEγ fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩

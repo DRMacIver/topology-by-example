@@ -79,7 +79,7 @@ theorem CatchesLabelled.of_tables {N' : Set ZFSet.{u}} {H : ZFSet.{u}} (hO : O �
   obtain ⟨q, hqH, hqD⟩ := hgen (ZFSet.sep (fun q ↦
       CoversOn O W Z F r E R T q ∨ BoundsOn O W Z R T q) O) (sep_mem' hO (by
       unfold CoversOn BoundsOn
-      definable_terms)) fun η hη ↦ by
+      zfdef)) fun η hη ↦ by
     obtain ⟨q, hq, hqη, h⟩ := h T hT hTd η hη
     exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩, hq, hqη⟩
   obtain ⟨hqO, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
@@ -98,7 +98,7 @@ theorem CatchesLabelled.of_tables {N' : Set ZFSet.{u}} {H : ZFSet.{u}} (hO : O �
   obtain ⟨p, hpH, hpD⟩ := hgen (ZFSet.sep (fun θ ↦
       (∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair θ (ZFSet.pair ξ y') ∈ T ∧
         ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ V, n ∉ y') ∨
-      ¬ ∃ ρ ∈ O, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ q ∈ R) O) (sep_mem' hO (by definable_terms))
+      ¬ ∃ ρ ∈ O, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ q ∈ R) O) (sep_mem' hO (by zfdef))
       fun ζ hζ ↦ by
     by_cases hcomp : ∃ ρ ∈ O, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ q ∈ R
     · obtain ⟨ρ, hρ, hρζ, hρq⟩ := hcomp
@@ -123,11 +123,11 @@ private theorem exists_colour_on (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z �
   have hηN := trans hO hη
   let A := ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ∃ z ∈ O, ZFSet.pair z η ∈ R ∧
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W
-  have hA : A ∈ N := sep_mem' hWN (by definable_terms)
+  have hA : A ∈ N := sep_mem' hWN (by zfdef)
   have hRn : Definable2 N (fun n ξ ↦ ∃ y ∈ Z, ∃ z ∈ O, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η ∈ R ∧
       ZFSet.pair z (ZFSet.pair ξ y) ∈ T) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨n, hn, h⟩ := exists_unbounded_piece (N := N) omega_mem isCountableIn_omega hA hRn
     (fun β hβ ↦ by
       by_contra! hb
@@ -163,7 +163,7 @@ theorem Clustered.covers_or_bounds (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z 
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZ
+    zfdef) hWN hZ
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -180,7 +180,7 @@ theorem Clustered.covers_or_bounds (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z 
       ZFSet.pair z (ZFSet.pair ξ y') ∈ T ∧ (∃ i ∈ ran σ, ZFSet.pair j i ∈ σ ∧ ZFSet.pair ξ i ∈ r) ∧
         ∀ m ∈ j, m ∉ y → m ∉ y') := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable hω hO hP fun j hj ↦ by
     obtain ⟨ξ, y', h1, h2, h3⟩ := hcov _ (hFs y hy j hj) (fun m hm ↦ (ZFSet.mem_sdiff.mp hm).2) _
       (hσe j hj)
@@ -322,7 +322,7 @@ private theorem traces_decide (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
   let Y := ZFSet.sep (fun z ↦ ∃ κ ∈ W, ∃ i ∈ I, ∃ V ∈ F, z = ZFSet.pair κ (ZFSet.pair i V) ∧
     ∀ ρ ∈ W, ZFSet.pair ρ κ ∈ R → ¬ ∃ ξ ∈ W, ∃ y ∈ Z, ZFSet.pair ρ (ZFSet.pair ξ y) ∈ T ∧
       ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ V, n ∉ y) (ZFSet.prod W (ZFSet.prod I F))
-  have hY : Y ∈ N := sep_mem' (prod_mem hWN hIF) (by definable_terms)
+  have hY : Y ∈ N := sep_mem' (prod_mem hWN hIF) (by zfdef)
   have hYm {κ i V : ZFSet.{u}} : ZFSet.pair κ (ZFSet.pair i V) ∈ Y ↔ κ ∈ W ∧ i ∈ I ∧ V ∈ F ∧
       ∀ ρ ∈ W, ZFSet.pair ρ κ ∈ R → ¬ ∃ ξ ∈ W, ∃ y ∈ Z, ZFSet.pair ρ (ZFSet.pair ξ y) ∈ T ∧
         ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ V, n ∉ y := by
@@ -341,13 +341,13 @@ private theorem traces_decide (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
   -- unboundedly many indices are named by conditions with the same trace
   let A₀ := ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z η₀ ∈ R ∧
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W
-  have hA₀ : A₀ ∈ N := sep_mem' hWN (by definable_terms)
+  have hA₀ : A₀ ∈ N := sep_mem' hWN (by zfdef)
   have hPd : Definable2 N (fun ζ ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, (ZFSet.pair z η₀ ∈ R ∧
       ZFSet.pair z (ZFSet.pair ξ y) ∈ T) ∧ ∀ κ ∈ δ,
         (∃ ρ ∈ W, ZFSet.pair ρ κ ∈ R ∧ ZFSet.pair ρ z ∈ R) ↔
           ∃ ρ ∈ W, ZFSet.pair ρ κ ∈ R ∧ ZFSet.pair ρ ζ ∈ R) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨ζ, hζ, hu⟩ := exists_unbounded_piece (N := N) hδN'
     (isCountableIn_of_mem_aleph1In (hW ▸ hδ')) hA₀ hPd (fun β hβ ↦ by
       by_contra! hb
@@ -363,7 +363,7 @@ private theorem traces_decide (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
         ∃ ρ ∈ W, ZFSet.pair ρ κ ∈ R ∧ ZFSet.pair ρ ζ ∈ R) W Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZ
+    zfdef) hWN hZ
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by

@@ -64,7 +64,7 @@ def index (P : ForcingPoset V) (hi : I ∈ V) : P.IndexedName hi :=
 /-- A ground table of names. -/
 def table (hi : I ∈ V) (ht : T ∈ V) (hn : ∀ i ∈ I, IsName P.P (apply T i)) :
     P.IndexedName hi :=
-  ⟨apply T, FormulaMeta.defTerm_apply (.const ht) (.var 0), hn⟩
+  ⟨apply T, DefTerm.apply (.const ht) (.var 0), hn⟩
 
 /-- Positional parameters, padding unused indices with the name of the empty set. -/
 def env (hi : I ∈ V) (l : List (P.IndexedName hi)) : ℕ → P.IndexedName hi :=

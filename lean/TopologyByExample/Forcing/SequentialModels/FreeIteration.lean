@@ -134,17 +134,17 @@ end Supply
 /-- The model of the next stage is a generic extension by the iterand. -/
 theorem exists_step_eq {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
     (hG : IsGeneric (full T) G) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
-    ∃ H, ∃ hH : IsGeneric ((csIterStageQ M T hα).eval (PartitionForcing.generic_upTo hG hα)) H,
+    ∃ H, ∃ hH : IsGeneric ((csIterStageQ M T hα).eval (ProperIteration.generic_upTo hG hα)) H,
       stage hG (succ_mem_aleph2 hα) = (stage hG hα).extend _ hH := by
   have hs := succ_mem_aleph2 hα
   have hi := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hs
-  have hJ := PartitionForcing.generic_upTo hG hs
+  have hJ := ProperIteration.generic_upTo hG hs
   let s : CSIterSucc.Stage := ⟨M, _, T, α, hα, hi, _, hJ⟩
-  have hk : s.K = PartitionForcing.upTo (S := T) α G := by
+  have hk : s.K = ProperIteration.upTo (S := T) α G := by
     refine Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
     exact csIterP_mono T s.index_mem (csIter_mem_M T hi) s.lo_subset h.1
   obtain ⟨H, hH, h, -⟩ :=
-    PartitionForcing.split_full s (PartitionForcing.generic_upTo hG hα) hk rfl
+    PartitionForcing.split_full s (ProperIteration.generic_upTo hG hα) hk rfl
   exact ⟨H, hH, CTM.eq_of_carrier_eq h⟩
 
 /-! ### The steps at a limit stage -/
@@ -279,14 +279,14 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
     exact ⟨_, h ▸ D.guess_mem hαM (P hα).P_mem, h ▸ D.isName_guess (P hα).one_mem_P, rfl⟩
   -- The chosen orders at the two stages.
   have hc1 := chosen_stage D hS hαM (P hα) rfl (hccs hα) (hsm hα)
-    (PartitionForcing.generic_upTo hG hα)
-  have hv1 : val (PartitionForcing.upTo (S := mixed D hS hΛ hb) α G)
+    (ProperIteration.generic_upTo hG hα)
+  have hv1 : val (ProperIteration.upTo (S := mixed D hS hΛ hb) α G)
       (D.pairName α (P hα).P (P hα).le) =
       ZFSet.pair α Y :=
     D.val_pairName hc hν hα hα (fun _ h ↦ h) (sUnion_eq_self hα hn) hG
   have hc2 := chosen_stage D hS hβM (P hβ) rfl (hccs hβ) (hsm hβ)
-    (PartitionForcing.generic_upTo hG hβ)
-  have hv2 : val (PartitionForcing.upTo (S := mixed D hS hΛ hb) (insert α α) G)
+    (ProperIteration.generic_upTo hG hβ)
+  have hv2 : val (ProperIteration.upTo (S := mixed D hS hΛ hb) (insert α α) G)
       (D.pairName (insert α α) (P hβ).P (P hβ).le) = ZFSet.pair α Y :=
     D.val_pairName hc hν hα hβ (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) (sUnion_succ hαo) hG
   rw [hv1, ← e1 hα] at hc1
@@ -298,9 +298,9 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
         (SymmetricSystems.hered_card (hGCH _ aleph1In_mem isCardinalIn_aleph1In
           omega_subset_aleph1In))
   have hex := exists_isNext_of_eq
-    (ProperIteration.csIter_ch _ hCH hAll hα (PartitionForcing.generic_upTo hG hα))
+    (ProperIteration.csIter_ch _ hCH hAll hα (ProperIteration.generic_upTo hG hα))
     (powersetIn_aleph1_le_of_size M (P hα) hGCH (hprop hα) (hccs hα) hsize
-      (PartitionForcing.generic_upTo hG hα)) (hMN Guides.condSet_mem)
+      (ProperIteration.generic_upTo hG hα)) (hMN Guides.condSet_mem)
         (congrArg pairs e2.symm) (decodeRel_mem (hMN hαM) hY) hf hsp (hMN hS) hTα hno
   -- The first step.
   obtain ⟨H, hH, he⟩ := exists_step_eq hG hα

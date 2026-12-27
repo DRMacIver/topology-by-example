@@ -37,7 +37,7 @@ universe u
 namespace TopologyByExample.Forcing.AvoidCoding
 
 open TransitiveModel RowHitting ProperPreservation BoundedQSet
-open ProperIteration hiding iter_aleph1 generic_upTo exists_step upTo
+open ProperIteration
 open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 open Avoid (Codes)

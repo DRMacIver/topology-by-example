@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Examples.RandomModel
 public import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -96,14 +94,6 @@ theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
   refine h.2 t ht _ (hn ▸ zfNat_mem_omega n) fun i hi ↦ ?_
   obtain ⟨b, hb⟩ := mem_dom.mp hi
   exact mem_dom.mpr ⟨b, hst hb⟩
-
-private theorem dom_restrict {t : ZFSet.{u}} {m n : ℕ} (hd : dom t = zfNat n) (h : m ≤ n) :
-    dom (restrict t (zfNat m)) = zfNat m := by
-  refine ZFSet.ext fun i ↦ ⟨fun hi ↦ ?_, fun hi ↦ ?_⟩
-  · obtain ⟨b, hb⟩ := mem_dom.mp hi
-    exact (pair_mem_restrict.mp hb).2
-  · obtain ⟨b, hb⟩ := mem_dom.mp (hd ▸ zfNat_subset_iff.mpr h hi)
-    exact mem_dom.mpr ⟨b, pair_mem_restrict.mpr ⟨hb, hi⟩⟩
 
 theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, str x n ∉ T := by

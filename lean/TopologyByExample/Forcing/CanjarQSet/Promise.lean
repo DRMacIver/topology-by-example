@@ -285,7 +285,7 @@ private theorem exists_bound (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V)
       (∀ x ∈ t, x ∈ L ∧ ZFSet.pair x i ∈ h) ∧ ∃ n ∈ L, ∃ v ∈ L, Hit d j σ m w i t n v)
     hω (funsIn_mem hω hkN) (by
       unfold Definable2 Hit Rel Cap
-      definable_terms) fun L hL ↦ by
+      zfdef) fun L hL ↦ by
       have := hno L hL
       unfold Bound at this
       push Not at this
@@ -329,7 +329,7 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
         Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
       unfold Definable2 Hits Bound Hit Rel Cap
-      definable_terms) fun σ hσ ↦ by
+      zfdef) fun σ hσ ↦ by
       have hσN := trans hSω hσ
       let D := ZFSet.sep (fun x ↦ ∃ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, ∃ V ∈ d.F,
         x = ZFSet.pair m (ZFSet.pair L V) ∧ ∀ w ∈ d.Z, (∀ k ∈ V, k ∉ w) → Bound d N j σ m L w)
@@ -337,7 +337,7 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
       have hD : D ∈ N := by
         refine sep_mem' (prod_mem hω (prod_mem hω hF)) ?_
         unfold Bound Hit Rel Cap
-        definable_terms
+        zfdef
       have hAt {w m L : ZFSet.{u}} (hw : w ∈ d.Z) (hm : m ∈ ZFSet.omega.{u})
           (hL : L ∈ ZFSet.omega.{u}) : At d.F D w m L ↔ Bound d N j σ m L w := by
         constructor
@@ -375,7 +375,7 @@ private theorem exists_unbounded_code (hd : d.In N) : ∃ γ ∈ d.O, (∀ A ⊆
       (ZFSet.prod d.S (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega d.F)))
   have hD : D ∈ N := by
     refine sep_mem' (prod_mem hS (prod_mem hω (prod_mem hω hF))) ?_
-    definable_terms
+    zfdef
   obtain ⟨γ, hγ, h⟩ := hd.codes D hD ZFSet.sep_subset
   refine ⟨γ, hγ, fun A hA m _ ⟨x, hx, hmx⟩ ↦ ?_, fun y t n v ⟨U, _, _, hr⟩ ↦ ?_⟩
   swap

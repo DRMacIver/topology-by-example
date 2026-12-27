@@ -79,7 +79,7 @@ private theorem order_mem {S : ZFSet.{u}} (hO : O ∈ N) (he : e ∈ N) (hS : S 
   have hF : FS.{u} ∈ N := FS_mem
   refine sep_mem' (prod_mem hO hO) ?_
   unfold Ext Blocked
-  definable_terms
+  zfdef
 
 /-- The forcing has a copy on every infinite set `O` of size at least the continuum with `O × O` of
 the size of `O`. -/
@@ -112,7 +112,7 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
     (ZFSet.prod (ZFSet.prod rndBinSeqs (ZFSet.prod FS ZFSet.omega)) S)
   have hC : C ∈ N := by
     refine sep_mem' (prod_mem hY hS) ?_
-    definable_terms
+    zfdef
   have hCm {q s m H : ZFSet.{u}} (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u})
       (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N) (h : Side m H) :
       ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H ∈ C := by
@@ -196,7 +196,7 @@ private theorem IsCopy.hasColours (hc : IsCopy N O e R) (hO : O ∈ N) (he : e �
       ZFSet.pair (ZFSet.pair q s) n ∈ j) (ZFSet.prod O ZFSet.omega)
   have hcN : c ∈ N := by
     refine sep_mem' (prod_mem hO hω) ?_
-    definable_terms
+    zfdef
   have hcm {ξ n q s m H : ZFSet.{u}} (hξ : ξ ∈ O) (hn : n ∈ ZFSet.omega.{u})
       (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
       (hmH : Side m H) (h : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) :
@@ -249,7 +249,7 @@ private theorem IsCopy.exists_real (hc : IsCopy N O e R) (hO : O ∈ N) (he : e 
     (ZFSet.prod O (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hdN : d ∈ N := by
     refine sep_mem' (prod_mem hO (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hdm {ξ a k q s m H : ZFSet.{u}} (hξ : ξ ∈ O) (ha : a ∈ ZFSet.omega.{u})
       (hk : k ∈ ZFSet.omega.{u})
       (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
@@ -283,7 +283,7 @@ private theorem IsCopy.exists_real (hc : IsCopy N O e R) (hO : O ∈ N) (he : e 
       ZFSet.pair i (ZFSet.pair a k) ∈ H) (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hp : p ∈ N := by
       refine sep_mem' (prod_mem hω hω) ?_
-      definable_terms
+      zfdef
     have hpm {i k : ZFSet.{u}} : ZFSet.pair i k ∈ p ↔ i ∈ ZFSet.omega.{u} ∧ k ∈ ZFSet.omega.{u} ∧
         ZFSet.pair i (ZFSet.pair a k) ∈ H := by
       refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hi, hk, h⟩ ↦
@@ -341,7 +341,7 @@ private theorem IsCopy.exists_cohen (hc : IsCopy N O e R) (hO : O ∈ N) (he : e
       ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) (ZFSet.prod O rndBinSeqs)
   have hcN : c ∈ N := by
     refine sep_mem' (prod_mem hO hQ) ?_
-    definable_terms
+    zfdef
   have hcm {ξ x q s m H : ZFSet.{u}} (hξ : ξ ∈ O)
       (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
       (hmH : Side m H) (h : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) :
@@ -393,7 +393,7 @@ private theorem IsCopy.exists_bounds (hc : IsCopy N O e R) (hO : O ∈ N) (he : 
       ∃ w ∈ ZFSet.omega.{u}, w ⊆ v ∧ ZFSet.pair η (ZFSet.pair n w) ∈ D ∧ ∃ ζ ∈ O,
         ZFSet.pair ζ η ∈ R ∧ ZFSet.pair ζ ξ ∈ R) hω hO (by
       unfold Definable2
-      definable_terms) (fun v hv ↦ by
+      zfdef) (fun v hv ↦ by
         have := hno v hv
         unfold Bounds at this
         push Not at this
@@ -419,7 +419,7 @@ private theorem IsCopy.exists_bounds (hc : IsCopy N O e R) (hO : O ∈ N) (he : 
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega)))
   have hS : S ∈ N := by
     refine sep_mem' (prod_mem hω hω3) ?_
-    definable_terms
+    zfdef
   have hSm (v : ℕ) (z : ZFSet.{u})
       (hz : z ∈ ZFSet.prod ZFSet.omega.{u} (ZFSet.prod ZFSet.omega ZFSet.omega)) :
       ZFSet.pair (zfNat v) z ∈ S ↔ z ∈ Hs v := by
@@ -472,7 +472,7 @@ private theorem IsCopy.keep (hc : IsCopy N O e R) (hO : O ∈ N) (he : e ∈ N) 
   have hW : W ∈ N := by
     refine sep_mem' (prod_mem hY (prod_mem hω hω)) ?_
     unfold Bounds
-    definable_terms
+    zfdef
   have hWm {y n v : ZFSet.{u}} (hy : y ∈ Y) (hn : n ∈ ZFSet.omega.{u}) (hv : v ∈ ZFSet.omega.{u}) :
       ZFSet.pair y (ZFSet.pair n v) ∈ W ↔ Bounds N O e R D y n v := by
     refine ZFSet.mem_sep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hy, ZFSet.pair_mem_prod.mpr
@@ -487,7 +487,7 @@ private theorem IsCopy.keep (hc : IsCopy N O e R) (hO : O ∈ N) (he : e ∈ N) 
     let D' := ZFSet.sep (fun p ↦ ZFSet.pair y p ∈ W) (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hD' : D' ∈ N := by
       refine sep_mem' (prod_mem hω hω) ?_
-      definable_terms
+      zfdef
     obtain ⟨ξ, hξ, h⟩ := hu D' hD' fun n hn ↦ by
       obtain ⟨q, hq, x, hx, rfl⟩ := ZFSet.mem_prod.mp hy
       obtain ⟨s, hs, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx

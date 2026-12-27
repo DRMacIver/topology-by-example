@@ -44,7 +44,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
     (ZFSet.prod (powersetIn N₀ ZFSet.omega) (ZFSet.prod ZFSet.omega (powersetIn N₀ ZFSet.omega)))
   have hp : p ∈ N₀ := by
     refine sep_mem' (prod_mem hZ (prod_mem hω hZ)) ?_
-    definable_terms
+    zfdef
   have hpm {w i y : ZFSet.{u}} : ZFSet.pair w (ZFSet.pair i y) ∈ p ↔
       w ∈ powersetIn N₀ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ y ∈ powersetIn N₀ ZFSet.omega ∧
         ∀ m ∈ ZFSet.omega.{u}, m ∈ y ↔ ∃ n ∈ w, ZFSet.pair (ZFSet.pair i m) n ∈ e := by
@@ -74,7 +74,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
       let y' := ZFSet.sep (fun m ↦ ∃ n ∈ w', ZFSet.pair (ZFSet.pair i m) n ∈ e) ZFSet.omega
       have hy' : y' ∈ powersetIn N₀ ZFSet.omega := by
         refine (mem_powersetIn hω).mpr ⟨sep_mem' hω ?_, ZFSet.sep_subset⟩
-        definable_terms
+        zfdef
       refine ⟨y', hy', hpm.mpr ⟨hw', hi, hy', fun m hm ↦ ZFSet.mem_sep.trans (and_iff_right hm)⟩,
         fun m hm hmy ↦ ?_⟩
       obtain ⟨-, n, hn, h⟩ := ZFSet.mem_sep.mp hmy
@@ -98,7 +98,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
           ZFSet.omega
         have hx : x ∈ N₀ := by
           refine sep_mem' hω ?_
-          definable_terms
+          zfdef
         refine ⟨w ∪ x, (mem_powersetIn hω).mpr ⟨union_mem (TransitiveModel.trans hZ hw) hx,
           fun n hn ↦ (ZFSet.mem_union.mp hn).elim (hsub hw ·) (ZFSet.sep_subset ·)⟩, fun n ↦ ?_⟩
         rw [ZFSet.mem_union, h n]

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Iteration.Listing
@@ -335,20 +335,24 @@ theorem exists_family {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
 
 end Codes
 
-/-- If copies of the avoiding posets are used after each stage for all names of relations
-`{∅} × A`, then the coded reals form an uncountable `Q`-set in the final model. -/
-theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
+/-- Suppose that for each name of a nonempty relation `{∅} × A` there is a late stage at which a
+copy of the poset avoiding this relation is used. Then the coded reals form an uncountable `Q`-set
+in the final model. -/
+theorem existsQSetIn_of_late (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hB : Codes M.carrier x i B) {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
-    (hΨ : ∀ T R, Ψ T (FSBook.env R (aleph1In M.carrier) p) →
-      ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ R)
-    (hhit : ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        ¬ FSBook.Always M hb hbf Ψ p F₀ hα) →
+    (hB : Codes M.carrier x i B) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    (hhit : ∀ S, S ≠ ∅ → S ⊆ ZFSet.prod {∅} (aleph1In M.carrier) →
+      ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
+      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α → fsEvalRel M.carrier F₀
+        (genericSet (FSBook.before M hb hbf hα) {p | p ∈ G ∧ p ∈ fsDomain M.carrier α}) = S) →
       ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
-        AlwaysCopy M hb hbf B F₀ (apply book α) hα)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
+        FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α) ∧
+        ∃ e ∈ (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier,
+          IsCopy (small (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier B S)
+            (fsEvalRel M.carrier (apply book α) (genericSet (FSBook.before M hb hbf hα)
+              {p | p ∈ G ∧ p ∈ fsDomain M.carrier α})) (aleph1In M.carrier) e) :
     ExistsQSetIn (M.extend _ hG).carrier := by
   let N := (M.extend _ hG).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
@@ -381,20 +385,24 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
     refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, pair_apply hB.func hξ⟩⟩
     rintro ⟨-, -, -, y, hy, hp⟩
     rwa [apply_eq_of_mem hxF hp]
+  by_cases hS0 : S = ∅
+  · refine ⟨∅, empty_mem N, isCountableIn_empty, fun y hy ↦ iff_of_false (fun hyA ↦ ?_) ?_⟩
+    · obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
+      have hξ1 := (ZFSet.pair_mem_prod.mp (hB.func.1 hξ)).1
+      exact ZFSet.notMem_empty _ (hS0 ▸ (hSm hξ1).mpr (apply_eq_of_mem hxF hξ ▸ hyA))
+    · rintro ⟨T, hT, -⟩
+      exact ZFSet.notMem_empty _ hT
   obtain ⟨F₀, hF₀, α₀, hα₀, hF₀α⟩ := FilteredBook.exists_name hb hbf (Φ := fun _ _ ↦ True)
     (σ := fun _ ↦ ∅) ((PureDelta0.eq 0 0).toPureFormula.of_iff
       fun _ _ _ _ ↦ iff_of_true rfl trivial) (fun _ ↦ empty_mem M.carrier) (fun _ _ _ _ _ h ↦
       h) (fun _ _ _ _ ↦ trivial) hG hS
       Filling.pairSep_subset trivial
-  have h1ne : zfNat.{u} 1 ∈ aleph1In M.carrier := hw1 (zfNat_mem_omega 1)
-  obtain ⟨α, hα, hα₀α, hcopy⟩ := hhit F₀ hF₀ α₀ hα₀ fun α hα h hA ↦ by
-    have := hΨ _ _ (hA _ (FilteredBook.isGeneric_stage M hb hbf hα hG)) _ h1ne
-    rw [show fsEvalRel M.carrier F₀ _ = S from (hF₀α α hα h).2] at this
-    exact empty_ne_zfNat_one (pair_mem_pairSep.mp this).2.2.1.symm
+  obtain ⟨α, hα, hα₀α, hgood, e, heK, hc⟩ := hhit S hS0
+    (fun z hz ↦ let ⟨_, _, b, hb, hz, ha, _⟩ := ZFSet.mem_pairSep.mp hz
+      hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr ha, hb⟩)
+    F₀ hF₀ α₀ hα₀ fun α hα h ↦ (hF₀α α hα h).2
   have hK := FilteredBook.isGeneric_stage M hb hbf hα hG
   have he := (hF₀α α hα hα₀α).2
-  obtain ⟨e, heK, hc⟩ := hcopy _ hK
-  rw [show fsEvalRel M.carrier F₀ _ = S from he] at hc
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hSK : S ∈ (M.extend _ hK).carrier := he ▸
     fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsK hF₀
@@ -402,7 +410,6 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
   have hKN : (M.extend _ hK).carrier ⊆ N :=
     fsIter_extend_subset hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hα)
       (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hα h) hK hG rfl
-  obtain ⟨hgood, -⟩ := hcopy.stageGood M hb hbf hB.B_mem hF₀ (apply_mem_codomain hbf hα)
   obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hα hgood hG
   have hBK := hsK hB.B_mem
   refine hB.exists_family hsub (values_mem (hKN (small_mem hBK hSK)) (hKN heK) hH) fun ξ hξ ↦ ?_
@@ -411,6 +418,31 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
   by_contra hξS
   refine hno (often_values hc hBK hSK (hsK h1M) heK (hsK (trans h1M hξ)) hgen (hB.often hξ)
     fun η hη ↦ hB.almost_disjoint hξ (pair_mem_pairSep.mp hη).2.1 fun he ↦ hξS (he ▸ hη))
+
+/-- If copies of the avoiding posets are used after each stage for all names of relations
+`{∅} × A`, then the coded reals form an uncountable `Q`-set in the final model. -/
+theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (hB : Codes M.carrier x i B) {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
+    (hΨ : ∀ T R, Ψ T (FSBook.env R (aleph1In M.carrier) p) →
+      ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ R)
+    (hhit : ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
+      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
+        ¬ FSBook.Always M hb hbf Ψ p F₀ hα) →
+      ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
+        AlwaysCopy M hb hbf B F₀ (apply book α) hα)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G) :
+    ExistsQSetIn (M.extend _ hG).carrier := by
+  refine existsQSetIn_of_late M hb hbf hB hG fun S _ hS F₀ hF₀ α₀ hα₀ hF₀α ↦ ?_
+  have h1 : zfNat.{u} 1 ∈ aleph1In M.carrier := omega_subset_aleph1In (zfNat_mem_omega 1)
+  obtain ⟨α, hα, hα₀α, hcopy⟩ := hhit F₀ hF₀ α₀ hα₀ fun α hα h hA ↦
+    empty_ne_zfNat_one (ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (hS (hF₀α α hα h ▸
+      hΨ _ _ (hA _ (FilteredBook.isGeneric_stage M hb hbf hα hG)) _ h1))).1).symm
+  have hc := hcopy _ (FilteredBook.isGeneric_stage M hb hbf hα hG)
+  rw [hF₀α α hα hα₀α] at hc
+  exact ⟨α, hα, hα₀α,
+    (hcopy.stageGood M hb hbf hB.B_mem hF₀ (apply_mem_codomain hbf hα)).1, hc⟩
 
 end Avoid
 

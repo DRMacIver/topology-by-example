@@ -110,41 +110,6 @@ theorem elemUniqueMem_of_pureDelta0 {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Definable terms -/
 
-private theorem defTerm_of_term1 {M : Set ZFSet.{u}} [TransitiveModel M]
-    {F : ZFSet.{u} → ZFSet.{u}}
-    (hF : CaptureFormula.Term fun (_ : Set ZFSet.{u}) _ ρ ↦ F (ρ 0))
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) : DefTerm M fun ρ ↦ F (t ρ) :=
-  DefTerm.app1
-    ((uniform_toDefinablePred hF.graph M).of_iff fun _ _ ↦ Iff.rfl)
-    (fun x hx ↦ hF.mem M (fun _ ↦ x) fun _ ↦ hx) ht
-
-private theorem defTerm_of_term2 {M : Set ZFSet.{u}} [TransitiveModel M]
-    {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
-    (hF : CaptureFormula.Term fun (_ : Set ZFSet.{u}) _ ρ ↦ F (ρ 0) (ρ 1))
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ F (t ρ) (s ρ) :=
-  DefTerm.app2
-    ((uniform_toDefinablePred hF.graph M).of_iff fun _ _ ↦ Iff.rfl)
-    (fun a ha b hb ↦ hF.mem M (envCons a fun _ ↦ b) fun i ↦ by cases i <;> assumption) ht hs
-
-/-- `apply` preserves `DefTerm`. -/
-theorem defTerm_apply {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ apply (t ρ) (s ρ) :=
-  defTerm_of_term2 (term_apply (.var 0) (.var 1)) ht hs
-
-/-- `singleton` preserves `DefTerm`. -/
-theorem defTerm_singleton {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) :
-    DefTerm M fun ρ ↦ ({t ρ} : ZFSet.{u}) :=
-  defTerm_of_term1 (term_singleton (.var 0)) ht
-
-/-- `∪` preserves `DefTerm`. -/
-theorem defTerm_union {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ t ρ ∪ s ρ :=
-  defTerm_of_term2 (term_union (.var 0) (.var 1)) ht hs
-
 /-- `check` preserves `DefTerm` when `one ∈ M`. -/
 theorem defTerm_check {M : Set ZFSet.{u}} [TransitiveModel M]
     {one : ZFSet.{u}} {t : (ℕ → ZFSet.{u}) → ZFSet.{u}}

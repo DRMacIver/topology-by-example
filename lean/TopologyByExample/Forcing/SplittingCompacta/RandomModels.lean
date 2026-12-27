@@ -43,7 +43,7 @@ and the assumption on supports. -/
 theorem exists_random_extension_splitting (M : CTM.{u})
     (hc : HasInjectionIn M.carrier (powersetIn M.carrier ZFSet.omega) (aleph2In M.carrier))
     (hS : ExistsBinarySouslinTreeIn M.carrier) :
-    ∃ N : CTM.{u}, RandomProfile N ∧
+    ∃ N : CTM.{u}, RandomProfile N ∧ (¬ BorelIn M.carrier → ¬ BorelIn N.carrier) ∧
       (BoundingNumberEqAleph1In N.carrier ↔ BoundingNumberEqAleph1In M.carrier) ∧
       (DominatingNumberEqAleph1In N.carrier ↔ DominatingNumberEqAleph1In M.carrier) ∧
       (PowerAleph1EqContinuumIn N.carrier ↔
@@ -51,7 +51,7 @@ theorem exists_random_extension_splitting (M : CTM.{u})
           (aleph2In M.carrier)) ∧
       SupportedSplittingIn N.carrier := by
   obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
-  exact ⟨M.extend _ hG, randomAleph2_profile M hG hc hS,
+  exact ⟨M.extend _ hG, randomAleph2_profile M hG hc hS, randomPoset_not_borelIn M _ _ hG,
     randomPoset_boundingNumberEqAleph1In_iff M _ _ hG,
     randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG, randomAleph2_power_iff M hG hc,
     randomPoset_aleph2_supportedSplittingIn M hG (randomAleph2_continuum M hG hc)⟩
@@ -66,7 +66,7 @@ theorem exists_ctm_random_over_cohen_large_power_splitting :
   let P := cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   let K := M.extend P hG
-  obtain ⟨N, hN, hbN, hdN, hpN, hL⟩ := exists_random_extension_splitting K
+  obtain ⟨N, hN, -, hbN, hdN, hpN, hL⟩ := exists_random_extension_splitting K
     (cohenPoset_aleph2_continuumEqAleph2_of_ch M hCH hG).2
     ⟨T, subset_genericExtension P hG.one_mem hT,
       cohenPoset_preserves_binarySouslinTree M aleph2In_mem hG hT hTS⟩
@@ -139,23 +139,6 @@ theorem exists_ctm_random_over_keeping_large_power_splitting :
     randomPoset_keepingProfile M hκ hcard.1 hω h2 hB hinc hu hMA hb hC hG,
     randomPoset_cardinal_supportedSplittingIn M hκ hcard h2 hω hF hc hG⟩
 
-/-- The random extension of a ground model in which Borel's conjecture fails. -/
-private theorem exists_random_extension_not_borelIn_splitting (M : CTM.{u})
-    (hc : HasInjectionIn M.carrier (powersetIn M.carrier ZFSet.omega) (aleph2In M.carrier))
-    (hS : ExistsBinarySouslinTreeIn M.carrier) (hB : ¬ BorelIn M.carrier) :
-    ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BorelIn N.carrier ∧
-      (BoundingNumberEqAleph1In N.carrier ↔ BoundingNumberEqAleph1In M.carrier) ∧
-      (DominatingNumberEqAleph1In N.carrier ↔ DominatingNumberEqAleph1In M.carrier) ∧
-      (PowerAleph1EqContinuumIn N.carrier ↔
-        HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
-          (aleph2In M.carrier)) ∧
-      SupportedSplittingIn N.carrier := by
-  obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
-  exact ⟨M.extend _ hG, randomAleph2_profile M hG hc hS, randomPoset_not_borelIn M _ _ hG hB,
-    randomPoset_boundingNumberEqAleph1In_iff M _ _ hG,
-    randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG, randomAleph2_power_iff M hG hc,
-    randomPoset_aleph2_supportedSplittingIn M hG (randomAleph2_continuum M hG hc)⟩
-
 /-- Random reals over a model of `ℵ₁ < 𝔟` in which Borel's conjecture fails, with `2^ℵ₁ > 𝔠`. -/
 theorem exists_ctm_random_over_large_bounding_large_power_not_borelIn_splitting :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
@@ -163,10 +146,46 @@ theorem exists_ctm_random_over_large_bounding_large_power_not_borelIn_splitting 
       ¬ BorelIn N.carrier ∧
       SupportedSplittingIn N.carrier := by
   obtain ⟨M, hS, -, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
-  obtain ⟨N, hN, hBN, hbN, hdN, hpN, hL⟩ := exists_random_extension_not_borelIn_splitting M hc.2 hS
-    (BorelIn.not_borelIn_of_exists_predicts hX)
+  obtain ⟨N, hN, hBN, hbN, hdN, hpN, hL⟩ := exists_random_extension_splitting M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
-    fun h ↦ hp ((power_iff_of_continuum hc).mp (hpN.mp h)), hBN, hL⟩
+    fun h ↦ hp ((power_iff_of_continuum hc).mp (hpN.mp h)),
+    hBN (BorelIn.not_borelIn_of_exists_predicts hX), hL⟩
 
 end TopologyByExample.Forcing.SplittingCompacta
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel SplittingCompacta
+
+/-- Souslin's hypothesis holds in the model obtained by adding `ℵ₂` random reals to a model of
+Martin's axiom, which has `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_ctm_random_over_martin :
+    ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
+      SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
+      ¬ MeagreUniformityEqAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
+      ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
+      ¬ ExistsBinarySouslinTreeIn N.carrier :=
+  let ⟨N, hc, hp, hs, hb, hn, hm, hB, hQ, hT, _⟩ := exists_ctm_random_over_martin_splitting
+  ⟨N, hc, hp, hs, hb, hn, hm, hB, hQ, hT⟩
+
+/-- Souslin's hypothesis holds in the model obtained by adding `κ` random reals to a model of
+Martin's axiom, for a suitable cardinal `κ` of cofinality `ω₁`. It has `2^ℵ₁ > 𝔠`. -/
+theorem exists_ctm_random_over_martin_large_power :
+    ∃ N : CTM.{u}, ¬ PowerAleph1EqContinuumIn N.carrier ∧
+      SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
+      ¬ MeagreUniformityEqAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
+      ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
+      ¬ ExistsBinarySouslinTreeIn N.carrier :=
+  let ⟨N, hp, hs, hb, hn, hm, hB, hQ, hT, _⟩ := exists_ctm_random_over_martin_large_power_splitting
+  ⟨N, hp, hs, hb, hn, hm, hB, hQ, hT⟩
+
+/-- There is a model with `𝔠 = 2^ℵ₁ = ℵ₂`, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁`, `𝔡, non(ℳ) > ℵ₁`, no Souslin
+trees and no uncountable `Q`-sets. -/
+theorem exists_ctm_random_over_keeping :
+    ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
+      RandomKeepingProfile N :=
+  let ⟨N, hc, hp, h, _⟩ := exists_ctm_random_over_keeping_splitting
+  ⟨N, hc, hp, h⟩
+
+end TopologyByExample.Forcing

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -48,7 +49,8 @@ theorem realised_random_keeping :
 /-- `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡, non(ℳ)`, with `2^ℵ₁ > 𝔠` and no Souslin trees. -/
 theorem realised_random_keeping_power :
     (withoutTree true true false true false true false false).Realised.{u} := by
-  obtain ⟨N, hp, h⟩ := exists_ctm_random_over_keeping_large_power.{u}
+  obtain ⟨N, hp, h, -⟩ :=
+    SplittingCompacta.exists_ctm_random_over_keeping_large_power_splitting.{u}
   exact realised_withoutTree N (random_keeping_cell h true (by simp [hp])) h.souslin h.qSet
 
 end TopologyByExample.Forcing.UniverseProfile

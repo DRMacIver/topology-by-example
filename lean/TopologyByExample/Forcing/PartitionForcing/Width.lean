@@ -118,20 +118,6 @@ theorem definable_hasInjectionIn : Definable2 V (HasInjectionIn V) := by
   unfold HasInjectionIn IsInjection
   zfdef
 
-/-- Products of definable terms are definable terms. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.prod
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
-    DefTerm V (fun ρ ↦ ZFSet.prod (t ρ) (s ρ)) := by
-  refine .app2 ?_ (fun _ ha _ hb ↦ prod_mem ha hb) ht hs
-  have h : Definable3 V fun y a b ↦ (∀ z ∈ y, ∃ x ∈ a, ∃ w ∈ b, z = ZFSet.pair x w) ∧
-      ∀ x ∈ a, ∀ w ∈ b, ZFSet.pair x w ∈ y := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h₁, h₂⟩ ↦ ZFSet.ext fun z ↦ ?_, fun h ↦ ?_⟩
-  · refine Iff.trans ⟨h₁ z, ?_⟩ ZFSet.mem_prod.symm
-    rintro ⟨x, hx, w, hw, rfl⟩
-    exact h₂ x hx w hw
-  · rw [h]
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun x hx w hw ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hw⟩⟩
-
 /-- The power set in the model of a definable term is a definable term. -/
 theorem _root_.TopologyByExample.Forcing.DefTerm.powersetIn
     {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) :

@@ -47,7 +47,7 @@ theorem CreatureModel.SplittingPoset.IsLocalizing.valid (hT : F.IsLocalizing T)
     {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) hβ) G) :
     D.Valid (M.extend _ hG).carrier := by
   have hprop := (hT.allPic hb).proper
-  have h1 := PartitionForcing.iter_aleph1 hprop hβ hG
+  have h1 := ProperIteration.iter_aleph1 hprop hβ hG
   have hL := localizesIn_iteration F.bound_width F.bound_pow ⟨_, F.bound_P⟩ hprop
     (fun γ hγ K hK H hH ↦ F.withSplitting_stage hb
       (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.localizes N hN hd hg) hT.localizes hγ hK H hH)

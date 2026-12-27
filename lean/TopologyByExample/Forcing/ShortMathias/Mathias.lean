@@ -82,7 +82,7 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
     (ZFSet.prod O O)
   have hR : R ∈ N := by
     refine sep_mem' (prod_mem hO hO) ?_
-    definable_terms
+    zfdef
   have le {ξ η s t a b} (hξ : ZFSet.pair ξ (ZFSet.pair s a) ∈ f)
       (hη : ZFSet.pair η (ZFSet.pair t b) ∈ f) :
       ZFSet.pair ξ η ∈ R ↔ t ⊆ s ∧ a ⊆ b ∧ ∀ x ∈ s, x ∉ t → x ∈ b := by
@@ -119,7 +119,7 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
         ∃ a ∈ B, ZFSet.pair ξ (ZFSet.pair s a) ∈ f) (ZFSet.prod F O)
     have hC : C ∈ N := by
       refine sep_mem' (prod_mem hF hO) ?_
-      definable_terms
+      zfdef
     have c {s ξ} (hs : s ∈ F) (hξ : ξ ∈ O) : ZFSet.pair s ξ ∈ C ↔
         ∃ a ∈ B, ZFSet.pair ξ (ZFSet.pair s a) ∈ f := by
       refine ⟨fun h ↦ ?_, fun h ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hξ⟩,
@@ -146,7 +146,7 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
         (ZFSet.prod O ZFSet.omega)
     have hE : E ∈ N := by
       refine sep_mem' (prod_mem hO hw) ?_
-      definable_terms
+      zfdef
     have e {ξ s a x} (h : ZFSet.pair ξ (ZFSet.pair s a) ∈ f) (hx : x ∈ ZFSet.omega) :
         ZFSet.pair ξ x ∈ E ↔ x ∈ s := by
       obtain ⟨hξ, hsa⟩ := ZFSet.pair_mem_prod.mp (hff.1 h)

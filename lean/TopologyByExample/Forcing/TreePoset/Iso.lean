@@ -196,13 +196,6 @@ theorem exists_node_preimage (hc : ZFSet.pair S x ∈ nodes V) (hcK : ZFSet.pair
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((map_node H hP hh hc' hcK').2.symm.trans he)
   exact ⟨T, hc', hcK', rfl⟩
 
-/-- The isomorphism maps Souslin trees to Souslin trees. -/
-theorem map_tree (hT : T ∈ trees V) (hTK : T ∈ K₁) : apply h T ∈ trees V := by
-  obtain ⟨x, hxK, hx⟩ := H.model₁.pick hTK
-    ((ZFSet.eq_empty_or_nonempty T).resolve_left (mem_trees.mp hT).2.2.1)
-  exact (pair_mem_nodes.mp (map_node H hP hh (pair_mem_nodes.mpr ⟨hT, hx⟩)
-    (H.model₁.pair hTK hxK)).1).1
-
 omit hP hh in
 /-- A tree of the first submodel which is the image of a tree of the first submodel is fixed. -/
 theorem tree_eq (hT : T ∈ trees V) (hTK : T ∈ K₁) (hS : S ∈ trees V) (hSK : S ∈ K₁)

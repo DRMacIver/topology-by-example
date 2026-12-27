@@ -84,7 +84,7 @@ theorem exists_uniform {N : Set ZFSet.{u}} [TransitiveModel N] {O B S W : ZFSet.
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := S) (B := O)
     (P := fun γ ξ ↦ Hits B ξ fun n v ↦ ZFSet.pair γ (ZFSet.pair n v) ∈ W) hS hO (by
       unfold Definable2 Hits
-      definable_terms) h
+      zfdef) h
   have hrs : ran F ⊆ O := fun y hy ↦ by
     obtain ⟨x, hx⟩ := mem_ran.mp hy
     exact (ZFSet.pair_mem_prod.mp (hFf.1 hx)).2
@@ -119,7 +119,7 @@ theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P 
     ∃ q ∈ P.P, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ ZFSet.pair r q ∈ P.le) P.P
   have hE : E ∈ M := by
     refine sep_mem' hP ?_
-    definable_terms
+    zfdef
   obtain ⟨r, hr, hrp, hav'⟩ := b3_exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
     obtain ⟨hrP, n, -, v, -, hZ, q, hq, hjq, hle⟩ := ZFSet.mem_sep.mp hr
     exact hav n v hZ q (hG.upward hrG hq hle) hjq
@@ -142,7 +142,7 @@ theorem IsCode.exists_forces_total {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : Is
       ¬ ∃ s ∈ P.P, ZFSet.pair s r ∈ P.le ∧ ZFSet.pair s q ∈ P.le) P.P
   have hE : E ∈ M := by
     refine sep_mem' hP ?_
-    definable_terms
+    zfdef
   obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun r hr hrG ↦ by
       obtain ⟨-, n, hn, hno⟩ := ZFSet.mem_sep.mp hr
@@ -171,7 +171,7 @@ theorem tail_mem {N : Set ZFSet.{u}} [TransitiveModel N] {B ξ m : ZFSet.{u}} (h
   refine ⟨ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, z = ZFSet.pair n v ∧
     m ⊆ n ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B) (ZFSet.prod ZFSet.omega ZFSet.omega),
     sep_mem' (prod_mem hω hω) ?_, fun n v ↦ ?_⟩
-  · definable_terms
+  · zfdef
   · refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hn, hv, h⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩, n, hn, v, hv, rfl, h⟩⟩
     rintro ⟨-, n', hn, v', hv, he, h⟩
@@ -191,7 +191,7 @@ theorem values_mem {N : Set ZFSet.{u}} [TransitiveModel N]
         ¬ ∃ ζ ∈ O, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ ξ₀ ∈ R))
       (ZFSet.prod O (ZFSet.prod ZFSet.omega ZFSet.omega)) ∈ N := by
   refine sep_mem' (prod_mem hO (prod_mem omega_mem omega_mem)) ?_
-  definable_terms
+  zfdef
 
 end Codes
 

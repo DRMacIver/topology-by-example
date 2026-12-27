@@ -33,7 +33,7 @@ universe u
 namespace TopologyByExample.Forcing.FarQSetRows
 
 open TransitiveModel ProperPreservation BoundedQSet FarRelationRows AvoidCoding
-open ProperIteration hiding iter_aleph1 generic_upTo exists_step upTo
+open ProperIteration
 open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 open Avoid (Codes)

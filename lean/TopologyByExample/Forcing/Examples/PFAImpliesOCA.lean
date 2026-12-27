@@ -5,38 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCAFull
+public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.Examples.PFAModelOCA
 
 /-!
-# `PFA` Implies the Full Open Coloring Axiom
+# `PFA` implies the open colouring axiom inside a countable transitive model
 
-Extracted from `Forcing.Layer024` so unrelated forcing layers do not wait on `PFAModel`.
-
-This file was refactored by Antigravity (Google's AI model) working under the
-direction of David R. MacIver.
--/
-
--- Source: TopologyByExample.Forcing.Examples.PFAImpliesOCA
-section _Consolidated_004
-
-/-!
-# `PFA` implies the full Open Coloring Axiom inside a countable transitive model
-
-`pfaIn_implies_ocaAleph1In` (in `PFAModel`) proves Todorčević's theorem `PFA → OCA` inside a
-countable transitive model `M` for sets `X ⊆ ω^ω` of size at most `ℵ₁`: it collapses `𝒫(ω)` to
-`ω₁` by the `σ`-closed poset `collapsePoset`, builds in the extension (where `CH` holds) a ccc poset
-of finite `K₀`-homogeneous subsets of `X`, and applies `PFA` in `M` to the two-step iteration. The
-size restriction enters only through a ground-model injection `X → ω₁` used to index the
-`ℵ₁` dense sets.
-
-This file removes the restriction. After the collapse, `X ⊆ ω^ω` has size at most `ℵ₁` in every
-generic extension, because `CH` holds there; a name `Ė` for an injection `X → ω₁` in the extension
-replaces the ground injection. The ccc poset, its density property and the name `Ė` are mixed
-along one maximal antichain into a single `ForcedPosetData`. The dense sets ask a condition to
-decide that some point of the generic homogeneous set has `Ė`-value at least `γ`, and the
-extracted homogeneous set is uncountable because two compatible conditions cannot force different
-values of `Ė` at the same point.
+Let `M` be a countable transitive model of `PFA`, and let `X ⊆ ω^ω` be a set in `M` that is not
+`σ`-`K₁`-homogeneous for an open graph. The `σ`-closed poset `collapsePoset` collapses `𝒫(ω)` to
+`ω₁`, so `CH` holds in the extension and `X` has size at most `ℵ₁` there; let `Ė` be a name for an
+injection `X → ω₁`. In the extension there is a ccc poset of finite `K₀`-homogeneous subsets of `X`.
+The poset, its density property and the name `Ė` are mixed along one maximal antichain into a single
+`ForcedPosetData`, and `PFA` in `M` is applied to the two-step iteration. The dense sets ask a
+condition to decide that some point of the generic homogeneous set has `Ė`-value at least `γ`. The
+homogeneous set obtained in `M` is uncountable, because two compatible conditions cannot force
+different values of `Ė` at the same point.
 
 ## Main results
 
@@ -45,9 +28,10 @@ values of `Ė` at the same point.
 * `collapsePoset_oca_namedForcedPosetData`: the forced poset over `collapsePoset` and the name `Ė`.
 * `oca_twoStep_named_dense_family`: the `ℵ₁` dense subsets of the two-step iteration.
 * `pfaIn_implies_ocaIn`: `PFAIn M → OCAIn M` for every countable transitive model `M`.
+* `pfaIn_implies_ocaAleph1In`, `pfaIn_implies_not_existsNSVTowerIn`: consequences.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Gemini (Google's AI model), and
+refactored by Antigravity (Google's AI model), working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -1280,9 +1264,19 @@ theorem pfaIn_implies_ocaIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
     (twoStep_isProper M _ Q (isProperIn_of_isSigmaClosed _ collapsePoset_isSigmaClosed)
       fun G hG => (hQ G hG).1)))
 
+/-- `PFA` implies the open colouring axiom for sets of size at most `ℵ₁`, inside any countable
+transitive model. -/
+theorem pfaIn_implies_ocaAleph1In (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
+    OCAAleph1In M.carrier :=
+  ocaIn_implies_ocaAleph1In (pfaIn_implies_ocaIn M hPFA)
+
+/-- Under `PFA` there is no NSV tower, inside any countable transitive model. -/
+theorem pfaIn_implies_not_existsNSVTowerIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
+    ¬ ExistsNSVTowerIn M.carrier :=
+  haveI : TransitiveModel M.carrier := M.model
+  ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
+    (pfaIn_implies_ocaAleph1In M hPFA) (pfaIn_implies_martinAxiomAleph1In hPFA)
+
 end PFAImpliesOCA
 
 end TopologyByExample.Forcing
-
-end
-end _Consolidated_004

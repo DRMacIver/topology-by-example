@@ -295,17 +295,4 @@ theorem coideal_positive (h : HasCountableBase N T ∨ Decides N T) :
   diag _ hf hff hdec := h.elim (fun h ↦ diag_of_countableBase hT h hf hff hdec)
     fun h ↦ diag_of_decides hT h hf hff hdec
 
-/-- Positive sets meet the members of the tower in positive sets. -/
-theorem positive_inter (hA : A ∈ positive N T) (hS : S ∈ T) : A ∩ S ∈ positive N T := by
-  obtain ⟨hAN, hAo, h⟩ := mem_positive.mp hA
-  have hso : A ∩ S ⊆ ZFSet.omega := fun _ h ↦ hAo (ZFSet.mem_inter.mp h).1
-  refine mem_positive.mpr ⟨inter_mem hAN (trans hT.mem hS), hso, fun S' hS' ↦ ?_⟩
-  obtain ⟨S'', hS'', h1, h2⟩ := hT.dir S hS S' hS'
-  have h3 := h S'' hS''
-  have hsub : A ∩ S'' ⊆ A := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-  have hsub' : A ∩ S'' ⊆ S'' := fun _ h ↦ (ZFSet.mem_inter.mp h).2
-  have h4 := AlmostSubset.of_subset hsub'
-  exact h3.mono_almost (((AlmostSubset.of_subset hsub).inter (h4.trans h1 h3.1) h3.1).inter
-    (h4.trans h2 h3.1) h3.1) fun _ h ↦ hso (ZFSet.mem_inter.mp h).1
-
 end TopologyByExample.Forcing.CreatureTower

@@ -141,7 +141,7 @@ theorem exists_isCopy_narrow : ∃ e ∈ V, IsCopy V ZFSet.omega FS L
     q = ZFSet.pair s Y ∧ x = s ∪ Y) Q.P (ZFSet.prod FS (powersetIn V ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2
-    definable_terms) hP (prod_mem hF hp)
+    zfdef) hP (prod_mem hF hp)
   have hm {x s Y : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s Y) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ Y ∈ powersetIn V ZFSet.omega ∧ x = s ∪ Y := by
     refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)

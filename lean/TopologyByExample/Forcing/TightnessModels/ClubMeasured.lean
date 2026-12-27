@@ -79,7 +79,7 @@ theorem avoidsAlong_withSplitting (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hb : b ∈ M.carrier) (hT : F.IsLocalizing T) :
     AvoidsAlong K (F.withSplitting hb T) := fun _ hβ _ hL ↦
   K.avoids (subset_genericExtension _ hL.one_mem)
-    (PartitionForcing.iter_aleph1 (hT.allPic hb).proper hβ hL)
+    (ProperIteration.iter_aleph1 (hT.allPic hb).proper hβ hL)
     (localizesIn_withSplitting hb h𝒲 h𝓑 hT hβ hL)
 
 end LevelCoding

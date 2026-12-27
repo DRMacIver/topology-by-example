@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

@@ -158,13 +158,6 @@ theorem HitsAt.mono {t t' : List Str} (h : HitsAt l x (encode (m, t))) (ht : t �
   obtain rfl := encode_injective hq
   exact ⟨_, rfl, ht h⟩
 
-/-- A test which is contained in a test which is not bad is not bad. -/
-theorem coded_up {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ codedInclusions)
-    (hb : b ∉ (codedSystem.{u} l x).bad) : a ∉ (codedSystem.{u} l x).bad := by
-  obtain ⟨i, j, he, m, t, t', rfl, rfl, ht⟩ := mem_pairs.mp h
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact fun ha ↦ hb (mem_bad_coded.mpr ((mem_bad_coded.mp ha).mono ht))
-
 /-- The empty test has every rate. -/
 theorem exists_coded_test {ρ : ZFSet.{u}} (hρ : ρ ∈ codedRates) (m : ℕ) :
     ∃ b ∈ (codedSystem.{u} l x).A, ZFSet.pair (zfNat m) b ∈ ρ := by

@@ -62,7 +62,7 @@ theorem IsBad.false_of_rectangle {υ E E' : ZFSet.{u}} {C : ZFSet.{u} → ZFSet.
   have h1 := aleph1In_mem (M := N)
   have ho := isOrdinal_aleph1In (M := N)
   let Y := ZFSet.sep (fun y ↦ ∃ c ∈ E', ZFSet.pair c y ∈ υ) (aleph1In N)
-  have hY : Y ∈ N := sep_mem' h1 (by definable_terms)
+  have hY : Y ∈ N := sep_mem' h1 (by zfdef)
   have hYm {c : ZFSet.{u}} (hc : c ∈ E') : apply υ c ∈ Y :=
     ZFSet.mem_sep.mpr ⟨apply_mem_codomain hf (hEs hc), c, hc,
       pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hEs hc)⟩
@@ -107,7 +107,7 @@ theorem Keeps.pullback {A π l : ZFSet.{u}} (h : Keeps N T B X) (hA : A ∈ N) (
   have h1 := aleph1In_mem (M := N)
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N)
     (P := fun c p ↦ ∃ ξ ∈ A, ZFSet.pair c ξ ∈ ρ ∧ ZFSet.pair ξ p ∈ π) h1 hB
-      (by unfold Definable2; definable_terms) fun c hc ↦ by
+      (by unfold Definable2; zfdef) fun c hc ↦ by
         have h := apply_mem_codomain hρf hc
         exact ⟨_, apply_mem_codomain hπf h, _, h, pair_apply_mem (isFunction_of_isFunc hρf)
           ((dom_eq_of_isFunc hρf).symm ▸ hc), pair_apply_mem hπi ((dom_eq_of_isFunc hπf).symm ▸ h)⟩
@@ -139,7 +139,7 @@ theorem Keeps.hasCCC (h : Keeps N T P.P P.le) (hT : IsSystem (sys T)) : HasCCC N
     pair_apply_mem hii' ((dom_eq_of_isFunc hif).symm ▸ hc)
   obtain ⟨υ, hυ, hυf, hυs⟩ := exists_selector_of_definable (M := N)
     (P := fun c y ↦ ∃ x ∈ aleph1In N, c ∈ x ∧ (∀ z ∈ x, z ∈ c ∨ z = c) ∧ x ∈ y) h1 h1
-      (by unfold Definable2; definable_terms) fun c hc ↦ ⟨_, hs (hs hc), _, hs hc,
+      (by unfold Definable2; zfdef) fun c hc ↦ ⟨_, hs (hs hc), _, hs hc,
         ZFSet.mem_insert _ _, fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).symm, ZFSet.mem_insert _ _⟩
   refine h i hi υ hυ ⟨fun z hz ↦ ?_, hif.2⟩ ⟨hυf, fun c hc ↦ ?_⟩
   · obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hif.1 hz)
@@ -182,13 +182,13 @@ theorem keeps_of_isSigmaCentredIn (hT : IsDenseIn N T) (hP : IsSigmaCentredIn N 
   have hu : ∀ β ∈ aleph1In N, ∃ c ∈ aleph1In N, β ∈ c := fun β hβ ↦
     ⟨_, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩
   obtain ⟨C, hC, hCu⟩ := exists_unbounded_piece (N := N) hS hSc h1
-    (R := fun C c ↦ ∃ p ∈ C, ZFSet.pair c p ∈ ρ) (by unfold Definable2; definable_terms) hu
+    (R := fun C c ↦ ∃ p ∈ C, ZFSet.pair c p ∈ ρ) (by unfold Definable2; zfdef) hu
       subset_rfl fun c hc ↦ by
         obtain ⟨C, hC, h⟩ := hcov _ (apply_mem_codomain hρf hc)
         exact ⟨C, hC, _, h, pair_apply_mem hρi ((dom_eq_of_isFunc hρf).symm ▸ hc)⟩
   have hCN := trans hS hC
   let E := ZFSet.sep (fun c ↦ ∃ p ∈ C, ZFSet.pair c p ∈ ρ) (aleph1In N)
-  have hE : E ∈ N := sep_mem' h1 (by definable_terms)
+  have hE : E ∈ N := sep_mem' h1 (by zfdef)
   have hEu : ∀ β ∈ aleph1In N, ∃ c ∈ E, β ∈ c := fun β hβ ↦ by
     obtain ⟨c, hc, h, hβc⟩ := hCu β hβ
     exact ⟨c, ZFSet.mem_sep.mpr ⟨hc, h⟩, hβc⟩

@@ -108,7 +108,7 @@ private theorem largeSet_mem : largeSet M ∈ M := by
   have hS := powersetIn_mem hB
   refine pairSep_mem ?_ omega_mem (prod_mem omega_mem hS)
   zfdef [hi]
-  exact .prod (CccPrecaliber.defTerm_insert (by zfdef) (by zfdef)) (by zfdef)
+  exact .prod (DefTerm.insert (by zfdef) (by zfdef)) (by zfdef)
 
 variable {M}
 

@@ -32,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing
+open ProperIteration (upTo generic_upTo upTo_subset exists_step iter_aleph1)
 
 /-- A set with this element does not describe a task. -/
 def tag : ZFSet.{u} := {∅}

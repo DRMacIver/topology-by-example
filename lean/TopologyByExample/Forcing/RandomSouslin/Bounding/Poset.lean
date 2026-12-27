@@ -40,20 +40,6 @@ section Fractions
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-/-- A product of terms is a term. -/
-theorem termProd {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) (hs : Term N s) :
-    Term N (fun ρ ↦ ZFSet.prod (t ρ) (s ρ)) := by
-  refine Term.map₂ (f := ZFSet.prod) ?_ (fun x hx y hy ↦ prod_mem hx hy) ht hs
-  have h : DefinablePred N (fun ρ ↦ (∀ z ∈ ρ 0, ∃ a ∈ ρ 1, ∃ b ∈ ρ 2, z = ZFSet.pair a b) ∧
-      ∀ a ∈ ρ 1, ∀ b ∈ ρ 2, ZFSet.pair a b ∈ ρ 0) := by
-    definable_terms
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun z ↦
-    ⟨fun hz ↦ ZFSet.mem_prod.mpr (h1 z hz), fun hz ↦ ?_⟩, fun h ↦ ?_⟩
-  · obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact h2 a ha b hb
-  · rw [h]
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun a ha b hb ↦ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩⟩
-
 private theorem prod_zfNat (a b : ℕ) : {z | z ∈ ZFSet.prod (zfNat.{u} a) (zfNat b)} =
     (fun p : ℕ × ℕ ↦ ZFSet.pair (zfNat.{u} p.1) (zfNat p.2)) ''
       (Finset.range a ×ˢ Finset.range b : Finset (ℕ × ℕ)) := by
@@ -139,21 +125,22 @@ def FracLt (N : Set ZFSet.{u}) (t t' : ZFSet.{u}) : Prop :=
 /-- The order of fractions is definable. -/
 theorem definable2_fracLt : Definable2 N (FracLt N) := by
   have hi := definable_hasInjectionIn (V := N)
-  refine Term.bex (Q := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ∃ i' ∈ ZFSet.omega, ∃ j' ∈ ZFSet.omega,
+  refine DefinablePred.bex' (P := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ∃ i' ∈ ZFSet.omega,
+    ∃ j' ∈ ZFSet.omega,
     ρ 0 = ZFSet.pair i j ∧ ρ 1 = ZFSet.pair i' j' ∧
       ¬ HasInjectionIn N (ZFSet.prod i' j) (ZFSet.prod i j')) (.const omega_mem) ?_
-  refine Term.bex (Q := fun j ρ ↦ ∃ i' ∈ ZFSet.omega, ∃ j' ∈ ZFSet.omega,
+  refine DefinablePred.bex' (P := fun j ρ ↦ ∃ i' ∈ ZFSet.omega, ∃ j' ∈ ZFSet.omega,
     ρ 1 = ZFSet.pair (ρ 0) j ∧ ρ 2 = ZFSet.pair i' j' ∧
       ¬ HasInjectionIn N (ZFSet.prod i' j) (ZFSet.prod (ρ 0) j')) (.const omega_mem) ?_
-  refine Term.bex (Q := fun i' ρ ↦ ∃ j' ∈ ZFSet.omega,
+  refine DefinablePred.bex' (P := fun i' ρ ↦ ∃ j' ∈ ZFSet.omega,
     ρ 2 = ZFSet.pair (ρ 1) (ρ 0) ∧ ρ 3 = ZFSet.pair i' j' ∧
       ¬ HasInjectionIn N (ZFSet.prod i' (ρ 0)) (ZFSet.prod (ρ 1) j')) (.const omega_mem) ?_
-  refine Term.bex (Q := fun j' ρ ↦
+  refine DefinablePred.bex' (P := fun j' ρ ↦
     ρ 3 = ZFSet.pair (ρ 2) (ρ 1) ∧ ρ 4 = ZFSet.pair (ρ 0) j' ∧
       ¬ HasInjectionIn N (ZFSet.prod (ρ 0) (ρ 1)) (ZFSet.prod (ρ 2) j')) (.const omega_mem) ?_
-  exact definable_and (Term.eq (.var 4) (.pair (.var 3) (.var 2))) (definable_and
-    (Term.eq (.var 5) (.pair (.var 1) (.var 0)))
-    (hi.app_term (termProd (.var 1) (.var 2)) (termProd (.var 3) (.var 0))).not)
+  exact DefinablePred.and (DefinablePred.eq' (.var 4) (.pair (.var 3) (.var 2))) (DefinablePred.and
+    (DefinablePred.eq' (.var 5) (.pair (.var 1) (.var 0)))
+    (hi.app (DefTerm.prod (.var 1) (.var 2)) (DefTerm.prod (.var 3) (.var 0))).not)
 
 /-- The order of fractions has its usual meaning. -/
 theorem fracLt_iff {i j i' j' : ℕ} : FracLt N (ZFSet.pair (zfNat i) (zfNat j))
@@ -220,13 +207,13 @@ private theorem definable_above (hp₀ : p₀ ∈ P.P) : Definable2 M.carrier (A
         (a : ℝ) * m.μ.real (m.c (ρ 2)) ≤ (1 : ℕ) * b * m.μ.real (m.c p₀)) :=
     (((m.compare 1).reindex (fun | 0 => 3 | 1 => 0 | 2 => 1 | _ => 2)).spec hp₀M).of_iff
       fun _ _ ↦ Iff.rfl
-  refine Term.bex (Q := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ρ 0 = ZFSet.pair i j ∧ ¬ (ρ 1 ∈ P.P ∧
+  refine DefinablePred.bex' (P := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ρ 0 = ZFSet.pair i j ∧ ¬ (ρ 1 ∈ P.P ∧
     p₀ ∈ P.P ∧ ∃ a b : ℕ, j = zfNat a ∧ i = zfNat b ∧
       (a : ℝ) * m.μ.real (m.c (ρ 1)) ≤ (1 : ℕ) * b * m.μ.real (m.c p₀))) (.const omega_mem) ?_
-  refine Term.bex (Q := fun j ρ ↦ ρ 1 = ZFSet.pair (ρ 0) j ∧ ¬ (ρ 2 ∈ P.P ∧
+  refine DefinablePred.bex' (P := fun j ρ ↦ ρ 1 = ZFSet.pair (ρ 0) j ∧ ¬ (ρ 2 ∈ P.P ∧
     p₀ ∈ P.P ∧ ∃ a b : ℕ, j = zfNat a ∧ ρ 0 = zfNat b ∧
       (a : ℝ) * m.μ.real (m.c (ρ 2)) ≤ (1 : ℕ) * b * m.μ.real (m.c p₀))) (.const omega_mem) ?_
-  exact definable_and (Term.eq (.var 2) (.pair (.var 1) (.var 0)))
+  exact DefinablePred.and (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0)))
     ((hc.reindex (fun | 0 => 0 | 1 => 1 | _ => 3)).of_iff fun _ _ ↦ Iff.rfl).not
 
 private theorem definable_valid (hp₀ : p₀ ∈ P.P) : Definable1 M.carrier (Valid m p₀) := by
@@ -236,13 +223,13 @@ private theorem definable_valid (hp₀ : p₀ ∈ P.P) : Definable1 M.carrier (V
         (a : ℝ) * m.μ.real (m.c p₀) ≤ (2 : ℕ) * b * m.μ.real (m.c p₀)) :=
     (((m.compare 2).reindex (fun | 0 => 0 | 1 => 0 | 2 => 1 | _ => 2)).spec hp₀M).of_iff
       fun _ _ ↦ Iff.rfl
-  refine Term.bex (Q := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ρ 0 = ZFSet.pair i j ∧ (p₀ ∈ P.P ∧
+  refine DefinablePred.bex' (P := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ρ 0 = ZFSet.pair i j ∧ (p₀ ∈ P.P ∧
     p₀ ∈ P.P ∧ ∃ a b : ℕ, j = zfNat a ∧ i = zfNat b ∧
       (a : ℝ) * m.μ.real (m.c p₀) ≤ (2 : ℕ) * b * m.μ.real (m.c p₀))) (.const omega_mem) ?_
-  refine Term.bex (Q := fun j ρ ↦ ρ 1 = ZFSet.pair (ρ 0) j ∧ (p₀ ∈ P.P ∧
+  refine DefinablePred.bex' (P := fun j ρ ↦ ρ 1 = ZFSet.pair (ρ 0) j ∧ (p₀ ∈ P.P ∧
     p₀ ∈ P.P ∧ ∃ a b : ℕ, j = zfNat a ∧ ρ 0 = zfNat b ∧
       (a : ℝ) * m.μ.real (m.c p₀) ≤ (2 : ℕ) * b * m.μ.real (m.c p₀))) (.const omega_mem) ?_
-  exact definable_and (Term.eq (.var 2) (.pair (.var 1) (.var 0)))
+  exact DefinablePred.and (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0)))
     (hc.of_iff fun _ _ ↦ Iff.rfl)
 
 theorem definable_exceeds (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) :
@@ -255,34 +242,35 @@ theorem definable_exceeds (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) :
     ((definable_perp (P := P) (S := fun ρ p ↦ Rel E (ρ 1) (ρ 0) p)
       (definable_rel hE (.var 2) (.var 1) (.var 0))).reindex
         (fun | 0 => 2 | 1 => 0 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl
-  refine Term.bex (Q := fun p ρ ↦ P.Le p p₀ ∧ AboveProportion m p₀ (ρ 2) p ∧ ∀ y ∈ ran (ρ 0),
-    ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega, y = ZFSet.pair b t' →
-      Perp P (Rel E b (ρ 1)) p) (.const hPP) (definable_and (hle.app_term (.var 0) (.const hp₀M))
-        (definable_and ((definable_above m hp₀).app_term (.var 3) (.var 0)) (definable_ballRan
-          (Q := fun y ρ ↦ ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
-            y = ZFSet.pair b t' → Perp P (Rel E b (ρ 2)) (ρ 0)) (.var 1) ?_)))
-  refine Term.ball (Q := fun b ρ ↦ ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+  refine DefinablePred.bex' (P := fun p ρ ↦ P.Le p p₀ ∧ AboveProportion m p₀ (ρ 2) p ∧
+    ∀ y ∈ ran (ρ 0), ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+      y = ZFSet.pair b t' → Perp P (Rel E b (ρ 1)) p) (.const hPP)
+      (DefinablePred.and (hle.app (.var 0) (.const hp₀M))
+        (DefinablePred.and ((definable_above m hp₀).app (.var 3) (.var 0)) (DefinablePred.ball'
+          (P := fun y ρ ↦ ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+            y = ZFSet.pair b t' → Perp P (Rel E b (ρ 2)) (ρ 0)) (DefTerm.ran (.var 1)) ?_)))
+  refine DefinablePred.ball' (P := fun b ρ ↦ ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
     ρ 0 = ZFSet.pair b t' → Perp P (Rel E b (ρ 3)) (ρ 1)) (.const aleph1In_mem) ?_
-  refine Term.ball (Q := fun t' ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t' → Perp P (Rel E (ρ 0) (ρ 4)) (ρ 2))
-    (.const hww) ?_
-  exact definable_imp (Term.eq (.var 2) (.pair (.var 1) (.var 0)))
-    (hperp.app_term (.var 5) (.var 1) (.var 3))
+  refine DefinablePred.ball' (P := fun t' ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t' →
+    Perp P (Rel E (ρ 0) (ρ 4)) (ρ 2)) (.const hww) ?_
+  exact DefinablePred.imp (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0)))
+    (hperp.app (.var 5) (.var 1) (.var 3))
 
 /-- The set of conditions is definable in the model. -/
 theorem definable1_adm (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) :
     Definable1 M.carrier (Adm m p₀ E) := by
   have hF : finSeqs (pointPairs M.carrier) ∈ M.carrier := finSeqs_mem_of_mem pointPairs_mem
   have hww : ZFSet.prod ZFSet.omega ZFSet.omega ∈ M.carrier := prod_mem omega_mem omega_mem
-  refine definable_and (Term.in_ (.var 0) (.const hF)) (definable_ballRan
-    (Q := fun x ρ ↦ ∀ a ∈ aleph1In M.carrier, ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
-      x = ZFSet.pair a t → Valid m p₀ t ∧ Exceeds m p₀ E (ρ 0) a t) (.var 0) ?_)
-  refine Term.ball (Q := fun a ρ ↦ ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+  refine DefinablePred.and (DefinablePred.mem' (.var 0) (.const hF)) (DefinablePred.ball'
+    (P := fun x ρ ↦ ∀ a ∈ aleph1In M.carrier, ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+      x = ZFSet.pair a t → Valid m p₀ t ∧ Exceeds m p₀ E (ρ 0) a t) (DefTerm.ran (.var 0)) ?_)
+  refine DefinablePred.ball' (P := fun a ρ ↦ ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
     ρ 0 = ZFSet.pair a t → Valid m p₀ t ∧ Exceeds m p₀ E (ρ 1) a t) (.const aleph1In_mem) ?_
-  refine Term.ball (Q := fun t ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t → Valid m p₀ t ∧
+  refine DefinablePred.ball' (P := fun t ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t → Valid m p₀ t ∧
     Exceeds m p₀ E (ρ 2) (ρ 0) t) (.const hww) ?_
-  exact definable_imp (Term.eq (.var 2) (.pair (.var 1) (.var 0))) (definable_and
-    ((definable_valid m hp₀).app_term (.var 0))
-    ((definable_exceeds m hE hp₀).app_term (.var 3) (.var 1) (.var 0)))
+  exact DefinablePred.imp (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0))) (DefinablePred.and
+    ((definable_valid m hp₀).app (.var 0))
+    ((definable_exceeds m hE hp₀).app (.var 3) (.var 1) (.var 0)))
 
 end Definable
 

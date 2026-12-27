@@ -56,7 +56,7 @@ private theorem exists_coordinates {N : Set ZFSet.{u}} [TransitiveModel N] {W D 
   have hρp {c : ZFSet.{u}} (hc : c ∈ W) : ZFSet.pair c (apply ρ c) ∈ ρ :=
     pair_apply_mem hρi ((dom_eq_of_isFunc hρf).symm ▸ hc)
   obtain ⟨e, he, hef, hes⟩ := exists_selector_of_definable (M := N) (P := fun c ξ ↦ c ∈ ξ) hWN hA
-    (by unfold Definable2; definable_terms) hAu
+    (by unfold Definable2; zfdef) hAu
   have hei := isFunction_of_isFunc hef
   have heA {c : ZFSet.{u}} (hc : c ∈ W) : apply e c ∈ A := apply_mem_codomain hef hc
   have hep {c : ZFSet.{u}} (hc : c ∈ W) : ZFSet.pair c (apply e c) ∈ e :=
@@ -65,7 +65,7 @@ private theorem exists_coordinates {N : Set ZFSet.{u}} [TransitiveModel N] {W D 
   obtain ⟨ρ', hρ', hρf', hρs⟩ := exists_selector_of_definable (M := N) (P := fun c η ↦
       ∃ ξ ∈ A, ZFSet.pair c ξ ∈ e ∧ ∃ p ∈ ran ρ, ZFSet.pair ξ p ∈ ρ ∧
         ∀ η' ∈ W, ZFSet.pair β η' ∈ p → ZFSet.pair β η ∈ p) hWN hWN
-      (by unfold Definable2; definable_terms) fun c hc ↦ by
+      (by unfold Definable2; zfdef) fun c hc ↦ by
     have hc' := hAW (heA hc)
     by_cases h : ∃ η ∈ W, ZFSet.pair β η ∈ apply ρ (apply e c)
     · obtain ⟨η, hη, h⟩ := h
@@ -74,7 +74,7 @@ private theorem exists_coordinates {N : Set ZFSet.{u}} [TransitiveModel N] {W D 
         fun η hη h' ↦ (h ⟨η, hη, h'⟩).elim⟩
   obtain ⟨υ', hυ', hυf', hυs⟩ := exists_selector_of_definable (M := N) (P := fun c y ↦
       ∃ ξ ∈ A, ZFSet.pair c ξ ∈ e ∧ ZFSet.pair ξ y ∈ υ) hWN hWN
-      (by unfold Definable2; definable_terms) fun c hc ↦
+      (by unfold Definable2; zfdef) fun c hc ↦
     ⟨_, apply_mem_codomain hυf (hAW (heA hc)), _, heA hc, hep hc,
       pair_apply_mem hυi ((dom_eq_of_isFunc hυf).symm ▸ hAW (heA hc))⟩
   refine ⟨apply e, ρ', hρ', υ', hυ', hρf', hυf', fun c hc ↦ ⟨heA hc, hes c hc, ?_, fun hd ↦ ?_⟩⟩

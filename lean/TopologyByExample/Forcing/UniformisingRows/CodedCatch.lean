@@ -78,7 +78,7 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
   have hS : ZFSet.pairSep (Omits d.W d.Z d.F I r Q.le T) (ZFSet.prod I d.F) d.W ∈ N :=
     pairSep_mem (by
       unfold Definable2 Omits
-      definable_terms) (prod_mem hI hFN) hWN
+      zfdef) (prod_mem hI hFN) hWN
   obtain ⟨α, hα, hαS⟩ := exists_small_predense Q hQ (hQP.trans hW) (prod_mem hI hFN) hIc hS
   obtain ⟨a, haH, hac⟩ := hL.compat
   obtain ⟨l, hl, hlf, hlσ⟩ := exists_label hVN h1 he (hWV ▸ hL.func) (trans hH haH) (R := Q.le)
@@ -90,7 +90,7 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
       ZFSet.pair (ZFSet.pair y v) w ∈ j) d.W d.Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZN
+    zfdef) hWN hZN
   obtain ⟨η, w, hηw, e', he', hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by

@@ -179,7 +179,7 @@ theorem exists_isTreeCopy (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In
   have hD : D ∈ N := by
     refine sep_mem' (prod_mem hΦN hC) ?_
     unfold TreeCond Width Fits Comp
-    definable_terms
+    zfdef
   have hDm {a U : ZFSet.{u}} : ZFSet.pair a U ∈ D ↔ a ∈ Φ ∧ U ∈ N ∧
       TreeCond ZFSet.omega (aleph1In N) E Φ S a U := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨ha, hU, h⟩ ↦
@@ -201,7 +201,7 @@ theorem exists_isTreeCopy (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In
         (ZFSet.prod (aleph1In N) (aleph1In N))
   have hR : R ∈ N := by
     refine sep_mem' (prod_mem hW hW) ?_
-    definable_terms
+    zfdef
   refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun a ha U hU h ↦ ?_, ?_, ?_⟩⟩
   · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
     have hcD := (ZFSet.pair_mem_prod.mp (hef.1 hc)).2

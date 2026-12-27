@@ -161,7 +161,7 @@ theorem splittingNumberEqAleph1In_of_clubStages (hM : IsMeasured M U K.D) (hU : 
   have h1K {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       {L : Set ZFSet.{u}} (hL : IsGeneric (csIterPoset M S hβ) L) :
       aleph1In (M.extend _ hL).carrier = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hprop hβ hL
+    ProperIteration.iter_aleph1 hprop hβ hL
   obtain ⟨ι, r, hB⟩ := hM.base
   refine SuppliedRates.splittingNumberEqAleph1In_of_suppliedR hB
     (subset_genericExtension _ hG.one_mem) (h1K (ZFSet.mem_insert _ _) hG)
@@ -191,7 +191,7 @@ theorem borelIn_of_clubStages_or {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hCH : C
   refine borelIn_of_laverStages hAll hlav hCH
     (TransitiveModel.pair_mem hz₁ PointKept.inclusions_mem) hl (fun γ hγ _ L hL ↦ ?_) hG
   have h1K : aleph1In (M.extend _ hL).carrier = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hprop _ hL
+    ProperIteration.iter_aleph1 hprop _ hL
   obtain ⟨hreg, hpow⟩ := hlarge γ (ZFSet.mem_insert_of_mem _ hγ) L hL
   have h1' : aleph1In (M.extend _ hL).carrier ∈ l := h1K ▸ h1
   refine ⟨hreg, h1', fun k y hk hy ↦ ?_⟩

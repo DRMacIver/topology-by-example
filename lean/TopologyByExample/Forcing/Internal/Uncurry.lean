@@ -38,7 +38,7 @@ theorem exists_uncurry_apply (hd : D ∈ V) (hi : I ∈ V) (ht : T ∈ V) :
     ∃ d ∈ D, ∃ i ∈ I, e = ZFSet.pair d i ∧ y = apply (apply T d) i
   have hr : Definable2 V R := by
     have ha : Definable3 V fun y f i ↦ y = apply f i :=
-      DefinablePred.eq' (.var 0) (FormulaMeta.defTerm_apply (.var 1) (.var 2))
+      DefinablePred.eq' (.var 0) (DefTerm.apply (.var 1) (.var 2))
     have hm : ∀ f ∈ V, ∀ i ∈ V, apply f i ∈ V := fun _ h _ hi ↦ apply_mem h hi
     unfold R
     zfdef [ha, hm]

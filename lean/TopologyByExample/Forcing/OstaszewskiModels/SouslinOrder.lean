@@ -90,7 +90,7 @@ private theorem chain_bounded (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {
   have h2N : zfNat.{u} 2 ∈ N := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   -- a node of every height, which belongs to the chain if possible
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (P := fun γ s ↦ Lev s γ ∧
-      (s ∈ A ∨ ∀ t ∈ A, ¬ Lev t γ)) hW hTN (by unfold Definable2 Lev; definable_terms)
+      (s ∈ A ∨ ∀ t ∈ A, ¬ Lev t γ)) hW hTN (by unfold Definable2 Lev; zfdef)
         fun γ hγ ↦ by
           by_cases h : ∃ t ∈ A, Lev t γ
           · obtain ⟨t, ht, h⟩ := h
@@ -104,7 +104,7 @@ private theorem chain_bounded (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {
   have hfi := isFunction_of_isFunc hff
   have hfa {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In N) : apply f γ ∈ T := apply_mem_codomain hff hγ
   let C := ZFSet.sep (fun γ ↦ ∃ s ∈ A, Lev s γ) (aleph1In N)
-  have hC : C ∈ N := sep_mem' hW (by unfold Lev; definable_terms)
+  have hC : C ∈ N := sep_mem' hW (by unfold Lev; zfdef)
   have hCA {γ : ZFSet.{u}} (hγ : γ ∈ C) : apply f γ ∈ A := by
     obtain ⟨hγ, s, hs, hl⟩ := ZFSet.mem_sep.mp hγ
     exact (hfs γ hγ).2.resolve_right fun h ↦ h s hs hl
@@ -188,7 +188,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
   let S := ZFSet.pairSep (fun x y ↦ ∃ i ∈ ZFSet.omega, ∃ s ∈ T, ∃ t ∈ T,
     ZFSet.pair (ZFSet.pair i s) x ∈ ι ∧ ZFSet.pair (ZFSet.pair i t) y ∈ ι ∧ s ⊆ t ∧ ¬ t ⊆ s)
       (aleph1In N) (aleph1In N)
-  have hS : S ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
+  have hS : S ∈ N := pairSep_mem (by unfold Definable2; zfdef) hW hW
   have hSm {x y : ZFSet.{u}} : ZFSet.pair x y ∈ S ↔
       ∃ i s t, At i s x ∧ At i t y ∧ s ⊆ t ∧ ¬ t ⊆ s := by
     refine pair_mem_pairSep.trans ⟨fun ⟨_, _, i, _, s, _, t, _, h⟩ ↦ ⟨i, s, t, h⟩, ?_⟩
@@ -218,7 +218,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
       ∃ β ∈ aleph1In N, ∀ s ∈ A, ∀ x, At i s x → x ∈ β := by
     have hiN := TransitiveModel.trans hw hi
     obtain ⟨β, hβ, h⟩ := chain_bounded hTN hT hA hAT hc
-      (R := fun s x ↦ ZFSet.pair (ZFSet.pair i s) x ∈ ι) (by unfold Definable2; definable_terms)
+      (R := fun s x ↦ ZFSet.pair (ZFSet.pair i s) x ∈ ι) (by unfold Definable2; zfdef)
         fun s hs ↦ hAt hi (hAT hs)
     refine ⟨β, hβ, fun s hs x hx ↦ ?_⟩
     obtain ⟨y, hy, h⟩ := h s hs
@@ -231,7 +231,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
       obtain ⟨hi, ht, -⟩ := hAtm h
       have htN := TransitiveModel.trans hTN ht
       obtain ⟨β, hβ, hb⟩ := hbd (A := ZFSet.sep (fun s ↦ s ⊆ t) T) hi
-        (sep_mem' hTN (by definable_terms)) ZFSet.sep_subset fun s hs s' hs' ↦
+        (sep_mem' hTN (by zfdef)) ZFSet.sep_subset fun s hs s' hs' ↦
           below hTN hT (ZFSet.mem_sep.mp hs).1 (ZFSet.mem_sep.mp hs').1 ht (ZFSet.mem_sep.mp hs).2
             (ZFSet.mem_sep.mp hs').2
       refine ⟨β, hβ, fun x _ hx ↦ ?_⟩
@@ -254,7 +254,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
       have hi := (hAtm h).1
       have hiN := TransitiveModel.trans hw hi
       obtain ⟨β, hβ, hb⟩ := hbd (A := ZFSet.sep (fun s ↦ ∃ x ∈ C,
-        ZFSet.pair (ZFSet.pair i s) x ∈ ι) T) hi (sep_mem' hTN (by definable_terms))
+        ZFSet.pair (ZFSet.pair i s) x ∈ ι) T) hi (sep_mem' hTN (by zfdef))
           ZFSet.sep_subset fun s hs s' hs' ↦ by
             obtain ⟨-, x, hx, h₁⟩ := ZFSet.mem_sep.mp hs
             obtain ⟨-, x', hx', h₂⟩ := ZFSet.mem_sep.mp hs'
@@ -295,7 +295,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
       obtain ⟨α, hα, h⟩ := exists_countable_bound (N := N) (TransitiveModel.trans hW hsβ)
         (isCountableIn_of_mem_aleph1In hsβ) (R := fun x γ ↦ ∀ t ∈ T,
           ZFSet.pair (ZFSet.pair (zfNat.{u} j) t) x ∈ ι → Lev t γ) (by
-            unfold Definable2 Lev; definable_terms) fun x hx ↦ by
+            unfold Definable2 Lev; zfdef) fun x hx ↦ by
           by_cases h : ∃ t, At (zfNat j) t x
           · obtain ⟨t, h⟩ := h
             have ht := (hAtm h).2.1
@@ -333,17 +333,17 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
     intro X hX hXW hXS hXa
     obtain ⟨α, hα, h⟩ := exists_countable_bound (N := N) hw isCountableIn_omega
       (R := fun i β ↦ ∀ s ∈ T, ∀ x ∈ X, ZFSet.pair (ZFSet.pair i s) x ∈ ι → x ∈ β) (by
-        unfold Definable2; definable_terms) fun i hi ↦ by
+        unfold Definable2; zfdef) fun i hi ↦ by
         have hiN := TransitiveModel.trans hw hi
         let A := ZFSet.sep (fun s ↦ ∃ x ∈ X, ZFSet.pair (ZFSet.pair i s) x ∈ ι) T
-        have hA : A ∈ N := sep_mem' hTN (by definable_terms)
+        have hA : A ∈ N := sep_mem' hTN (by zfdef)
         have hAc := hT.2.2.2.2.2 A hA ZFSet.sep_subset fun s hs s' hs' hne hss ↦ by
           obtain ⟨-, x, hx, h₁⟩ := ZFSet.mem_sep.mp hs
           obtain ⟨-, x', hx', h₂⟩ := ZFSet.mem_sep.mp hs'
           exact hXa x hx x' hx' (hSm.mpr ⟨i, s, s', h₁, h₂, hss, fun h ↦ hne (hss.antisymm h)⟩)
         obtain ⟨β, hβ, hb⟩ := exists_countable_bound (N := N) hA hAc
           (R := fun s x ↦ ZFSet.pair (ZFSet.pair i s) x ∈ ι) (by
-            unfold Definable2; definable_terms) fun s hs ↦ hAt hi (ZFSet.sep_subset hs)
+            unfold Definable2; zfdef) fun s hs ↦ hAt hi (ZFSet.sep_subset hs)
         refine ⟨β, hβ, fun s hs x hx h ↦ ?_⟩
         obtain ⟨y, hy, h'⟩ := hb s (ZFSet.mem_sep.mpr ⟨hs, x, hx, h⟩)
         exact hAtu h h' ▸ hy

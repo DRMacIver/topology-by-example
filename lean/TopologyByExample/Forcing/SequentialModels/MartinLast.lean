@@ -80,7 +80,7 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
   have hMN : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
   have hcc := hAll.aleph2CC hCH
   have hω : aleph1In N = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
+    ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
   have h1 := aleph1In_mem (M := M.carrier)
   have h2 := aleph2In_mem (M := M.carrier)
   have hκo : ZFSet.IsOrdinal (aleph2In M.carrier) := isOrdinal_aleph2In
@@ -110,14 +110,14 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
     · exact ⟨α, hα, fun _ h ↦ h, (hκo.mem hα).isTransitive _ h⟩
   obtain ⟨β, hβ, hγβ, hbβ⟩ :=
     hbs _ (BoundedQSet.small_insert PartitionForcing.small_empty hE') γ hγ
-  have hK := PartitionForcing.generic_upTo hG hβ
+  have hK := ProperIteration.generic_upTo hG hβ
   let P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)
-  let K := PartitionForcing.upTo (S := S) β G
+  let K := ProperIteration.upTo (S := S) β G
   let V := (M.extend P hK).carrier
   have hVN : V ⊆ N := StageReflect.stage_subset hG hβ
   have hMV : M.carrier ⊆ V := subset_genericExtension _ hK.one_mem
   have hω' : aleph1In V = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK
+    ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK
   have hEV : E ∈ V := hstage β hβ (hαγ'.trans hγβ)
   have hen : PartitionForcing.entry b β = insert ∅ E' :=
     PartitionForcing.entry_eq (isFunction_of_isFunc hbf) hbβ
@@ -141,7 +141,7 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
       relThin_of_subset hVN (hω.trans hω'.symm)
         (hC.relThin_twistRel hMN hπ hπf hπs hlei hQ)⟩
   -- The generic filter of the next step.
-  obtain ⟨H, hH, hsubN⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨H, hH, hsubN⟩ := ProperIteration.exists_step hG hβ
   have hev := hst β hβ _ hbβ (ZFSet.mem_insert _ _)
     (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) K hK
   replace hev := hev.trans (martinStage_code hcode)
