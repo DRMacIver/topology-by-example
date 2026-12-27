@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0102
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Zhongshu Li"
+github: "CARL-JOSEPH-LEE"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DowkerWatson.watson39"
+notes: >-
+  Watson 39 fails even for normal T₁ spaces. The joint example has locally countable open refinements but is not countably paracompact.
+  Adapted from Zhongshu Li, A Submetrizable Para-Lindelöf Dowker Space, Theorem 1.1
+  (https://hexagonmath.org/abs/2612.09250v1) and the author's Lean construction.
+points: 180
