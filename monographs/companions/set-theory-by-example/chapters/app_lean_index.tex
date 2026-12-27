@@ -60,12 +60,12 @@ Model~1: Constructible universe $L$ and $\DiamStat$
   & \texttt{exists\_ctm\_axL}, \texttt{exists\_ctm\_constructible}, \texttt{gchIn\_of\_satisfies\_axL}, \texttt{diamondStarIn\_of\_satisfies\_axL}, \texttt{IsStationarySystemIn}, \texttt{DiamondStatInAt}, \texttt{DiamondStatIn}, \texttt{diamondStatSentence}, \texttt{isSentence\_diamondStatSentence}, \texttt{satisfies\_diamondStatSentence\_iff}, \texttt{diamondStatIn\_of\_satisfies\_axL}, \texttt{satisfies\_diamondStatSentence\_of\_satisfies\_axL}, \texttt{exists\_ctm\_diamondStat} \\
 Warm-up forcings (Cohen $\neg\CH$ and $\sigma$-closed $\CH$ collapse)
   & \texttt{Forcing/Cohen/NotCH.lean}, \texttt{Forcing/Collapse/CH.lean}
-  & \texttt{cohenPoset\_not\_CH}, \texttt{exists\_ctm\_not\_CH}, \texttt{collapsePoset\_isSigmaClosed}, \texttt{collapsePoset\_CH}, \texttt{exists\_ctm\_CH} \\
+  & \texttt{cohenPoset\_not\_CH}, \texttt{exists\_ctm\_not\_CH}, \texttt{collapsePoset\_isSigmaClosed}, \texttt{collapsePoset\_CH} \\
 Models~2 \& 3: Cohen cardinal arithmetic and tower preservation
   & \texttt{Forcing/Cohen/\{AlephTwo, AlephOmega, Tower\}.lean}
   & \texttt{cohenPoset\_aleph2\_cardinal\_axioms}, \texttt{cohenPoset\_alephOmega\_axioms}, \texttt{cohenPoset\_preserves\_omega1\_tower} \\
 Model~4: Solovay--Tennenbaum iteration and $\MA(\aleph_1)$
-  & \texttt{Forcing/\allowbreak Iteration/\allowbreak FiniteSupport.lean}, \texttt{Forcing/\allowbreak Examples/\allowbreak MartinAxiom.lean}
+  & \texttt{Forcing/\allowbreak Iteration/\allowbreak FiniteSupport/}, \texttt{Forcing/\allowbreak MartinAxiom/\allowbreak \{Hechler, MathiasPrikry, SouslinTrees\}.lean}
   & \texttt{fsIter\_hasCCC}, \texttt{fsIter\_satisfies\_MA\_aleph1}, \texttt{martinAxiomAleph1In\_implies\_not\_\{boundingNumberEqAleph1In, towerNumberEqAleph1In, existsBinarySouslinTreeIn\}} \\
 K\"onig's theorem, CCC bounds, Cohen preservation, $\MA(\aleph_1) \Rightarrow \neg\clubstar$, and bundled 4-model profiles
   & \texttt{Forcing/\allowbreak Preservation/PowerBounds.lean}, \texttt{Forcing/\allowbreak Cohen/}, \texttt{Forcing/\allowbreak MartinAxiom/}
@@ -80,10 +80,10 @@ Model~6: NSV three-step ccc forcing for $\MA(\aleph_1) + \NSV$
   & \texttt{Forcing/\allowbreak NSVTower/}
   & \texttt{ExistsNSVTowerIn}, \texttt{existsNSVTowerSentence}, \texttt{ccc\_club\_contains\_ground\_club}, \texttt{nsvProdPoset\_hasCCC}, \texttt{nsvProdPoset\_generic\_separates}, \texttt{exists\_ctm\_nsv\_ma\_aleph1}, \texttt{not\_provable\_zfc\_not\_existsNSVTower} \\
 Model~6b: Souslin-preserving $\sigma$-centred NSV model ($\ST + \MA(\sigma\text{-centred}) + \neg\CH + \NSVs$)
-  & \texttt{Forcing/\allowbreak NSVTower/\{CentredModel, CentredSentence\}.lean}
+  & \texttt{Forcing/\allowbreak NSVTower/\{CentredModel, Sentence\}.lean}
   & \texttt{ExistsSigmaCentredNSVTowerIn}, \texttt{existsSigmaCentredNSVTowerIn\_implies\_existsNSVTowerIn}, \texttt{existsSigmaCentredNSVTowerSentence}, \texttt{nsvProdPoset\_preserves\_binarySouslinTree}, \texttt{exists\_ctm\_st\_ma\_sigma\_centred\_nsv}, \texttt{not\_provable\_zfc\_not\_existsSigmaCentredNSVTower} \\
 Cohen $\clubstar$/$\NSV$ preservation, $\Add(\omega_1,\kappa) \forces \Diam$, Kunen~VII Ex.~H10, and Models~7a \& 7b
-  & \texttt{Forcing/Examples/\allowbreak SigmaCentredAndCompletion.lean}
+  & \texttt{Forcing/\allowbreak Cohen/}, \texttt{Forcing/\allowbreak CountablyClosed/}, \texttt{Forcing/\allowbreak Iteration/\allowbreak FiniteSupport/\allowbreak SouslinTree.lean}, \texttt{Forcing/\allowbreak MartinAxiom/\allowbreak CentredModel.lean}, \texttt{Forcing/\allowbreak Examples/\allowbreak StemForcing/}
   & \texttt{cohenPoset\_preserves\_clubGuessingStarIn}, \texttt{addOmega1Poset\_forces\_diamondIn}, \texttt{exists\_ctm\_\{cohen\_nsvTower, ch\_largePower, largePowerAleph1, martin\_nsvTower\}\_profile}, \texttt{pseudoIntersectionNumberEqContinuumIn\_and\_not\_chIn\_implies\_powerAleph1EqContinuumIn}, \texttt{fsIter\_sigmaCentred\_prod\_hasCCC}, \texttt{fsIter\_sigmaCentred\_preserves\_binarySouslinTree}, \texttt{exists\_ctm\_st\_ma\_sigma\_centred}, \texttt{exists\_ctm\_st\_not\_s1\_large\_2aleph1} \\
 Model~8: $\OCAa + \MA(\aleph_1) + \neg\NSV$ and full independence of $\NSV$ and $\OCAa$
   & \texttt{Forcing/OCAZFC/\allowbreak Independence.lean}
