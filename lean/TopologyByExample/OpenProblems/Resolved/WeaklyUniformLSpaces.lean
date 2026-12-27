@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PointCountable.Lindelof
+public import TopologyByExample.Theorems.WeaklyUniformL.Construction
+public import TopologyByExample.Axioms.Independence.DiamondStat
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 
 /-!
-# Peregudov's L-space question under Martin's axiom
+# Peregudov's L-space question under Martin's axiom and diamond
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -25,5 +27,16 @@ theorem op3725 (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) :
     ¬PearlTopologyProceedings2.OxfordPeregudov2LSpaceWithWeaklyUniformBase := by
   rintro ⟨X, t, hr, ht, hl, hn, B, hb, hw⟩
   exact hn (PointCountable.separable_of_ma hMA hb (PointCountable.pairs_iff.mpr hw))
+
+open Cardinal SpecialAronszajn DiamondMetaLindelof
+
+/-- The opposite consistency direction. Apply the stationary system
+principle to the constant stationary set consisting of all stages. -/
+theorem op3725_of_diamond (h : OrdinalCombinatorics.DiamondForStationarySystems) :
+    PearlTopologyProceedings2.OxfordPeregudov2LSpaceWithWeaklyUniformBase := by
+  have : Infinite Stage := aleph0_le_mk_iff.mp (stages.symm ▸ aleph0_lt_aleph_one.le)
+  obtain ⟨t, hr, ht, hl, hn, hb⟩ :=
+    WeaklyUniformL.exists_space (DiamondCovers.guesses_of_stat h _ IsStationary.univ)
+  exact ⟨_, t, hr, ht, hl, hn, hb⟩
 
 end TopologyByExample.OpenProblems.Solutions.WeaklyUniformLSpaces
