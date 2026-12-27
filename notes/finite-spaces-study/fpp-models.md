@@ -194,7 +194,11 @@ McCord map and calculates the homology in every degree over any commutative
 ring. See [the model](../../lean/TopologyByExample/Spaces/TenSphere/Model.lean)
 and [the triangulation](../../lean/TopologyByExample/Spaces/TenSphere/Triangulation.lean).
 
-Consequences of the census, all **[computed]**:
+The following two bounds were first obtained by the census. They are now **[Lean]**
+by a [direct argument](../deferred-proofs/small-fixed.md). In
+[`FinitePoset.SmallFixed`](../../lean/TopologyByExample/Theorems/SmallFixed/Sharp.lean),
+`least_sphere` and `least_circle` give the exact minima, and `ten_le` and
+`eleven_le` apply to all finite spaces without separation assumptions.
 
 * A finite model of S² with the FPP has at least 10 points, and 10 are attained. (The minimal model
   of S² has 6 points and lacks the FPP. The Baclawski–Björner model of Barmak's Example 10.1.8 has
@@ -235,8 +239,8 @@ each maximal point lies above a run of three consecutive points: 8 above 4, 5, 6
   order-preserving map: the two SAT encodings, the evaluator's backtracking search, and the
   propagation search. Lean confirms this independently.
 
-So, with the census, **the least number of points of a finite model of S¹ with the FPP is 11**.
-That no model has 10 or fewer points is computed by the census and is not formalised. The smallest
+Thus **the least number of points of a finite model of S¹ with the FPP is 11**.
+The lower bound follows from simple connectivity through ten points. The smallest
 model we knew before had 14 points (`circle_model`, and Barmak's Lemma 10). We have not searched the
 literature for smaller models, and we claim nothing about whether an 11-point model is known. The
 30 rows do not need these models, so the witnesses above still use the 14-point circle model. A
