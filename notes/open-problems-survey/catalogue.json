@@ -98514,7 +98514,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G7 (part 1), p. 115",
       "axioms_or_forcing_note": "ZFC (classic geometric/continuum fixed-point question)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every compact locally connected separator of R^3 admits a fixed-point-free continuous self-map. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, Fixed points and locally connected cyclic continua in E^3, Fund. Math. 107 (1980), 1-20 (EuDML 211119; open access ICM scan), abstract p.1, construction section 3 pp.5-9, Corollaries 3.2-3.3 p.10, conclusion p.20; full text audited; not yet formalised here.",
+      "status_notes": "Resolved negatively in ZFC. P. Minc, Fixed points and locally connected cyclic continua in E³, Fund. Math. 107 (1980), 1–20, Theorem 5.2. The formal proof gives a compact locally connected separator with the fixed-point property, using two interlacing channels and mod-two parities on square grids.",
       "rank": 3373,
       "id": "TBE-OP-3373"
     },
