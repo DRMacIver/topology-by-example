@@ -8,8 +8,8 @@ lean: TopologyByExample.TransversalFans.Data.refinement_cut
 
 Let $\mathcal V$ be an open cover refining the cover
 formed by the $U(x,0)$ and node singletons. There are
-a cutoff $f$ and distinct $V_x\in\mathcal V$, one per branch,
-such that $(n,A)\in V_x$ whenever $x\in R_f(n,A)$.
+a cutoff $f$ and distinct sets $V_x$, one per branch, such that
+$V_x\in\mathcal V$ and $(n,A)\in V_x$ whenever $x\in R_f(n,A)$.
 
 ## Proof
 

@@ -20,7 +20,7 @@ awards:
       singleton tests for every countable membership pattern. Its set of
       trace codes is a λ-set of size continuum. In the Cohen model every λ-set
       has size at most ℵ₁ and the dominating number exceeds ℵ₁. This proves
-      the negative consistency direction. The ZFC question remains open here.
+      the negative consistency direction. The positive direction is the other award.
       Pearl (2003), p. 112, lists the point-countable basis alternative
       second in the unnumbered alternatives of van Douwen’s E4.
   - resolution: literature_resolution

@@ -10,9 +10,13 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.BernsteinColors.cdhBer
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 points: 30
 notes: >-
-  CH suffices for a real-line variant of the Cantor-space existence result
-  attributed to Baldwin and Beaudoin
-  in Agostini, Medini and Zdomskyy, arXiv:2501.09455, §4. We prove
+  CH suffices. Hrušák and Zamora Avilés, arXiv:math/0402442, §1, attribute
+  a countable dense homogeneous Bernstein subset of ℝⁿ under CH to
+  Fitzpatrick and Zhou, and one of ℝ under Martin's axiom for countable
+  partial orders to Baldwin and Beaudoin. Agostini, Medini and Zdomskyy,
+  arXiv:2501.09455, §4, describe the latter in Cantor space under Martin's
+  axiom for σ-centred partial orders. The original papers were not
+  consulted. We prove
   directly that every nontrivial separable real Banach space can then be
   partitioned into two countable dense homogeneous Bernstein subspaces.
   Keep disjoint countable dense colors and countably many ambient

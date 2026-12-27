@@ -20,6 +20,10 @@ lean:
   module: TopologyByExample.Spaces.TransversalFanExamples
 forms:
   subject: a transversal fan on $\aleph_1$ symbols with finite common incidence and uncountable capture
+references:
+  - source: balogh-et-al-2000-weakly-uniform
+    locator: 'Section 4, p. 14'
+    note: 'Reports an earlier example of Davis, Reed and Wage under Martin’s axiom with $\aleph_2<\mathfrak c$. The construction here is different.'
 ---
 ## Definition
 

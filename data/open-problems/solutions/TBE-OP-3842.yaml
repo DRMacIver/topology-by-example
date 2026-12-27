@@ -25,8 +25,8 @@ awards:
       test. A separable regular first countable extension would then give
       a λ-set of cardinality continuum. In the Cohen model every λ-set
       has size at most ℵ₁ and the dominating number exceeds ℵ₁. This
-      proves the negative consistency direction. The ZFC question
-      remains open here.
+      proves the negative consistency direction. The positive
+      direction is the other award.
   - resolution: literature_resolution
     side: consistent
     points: 30

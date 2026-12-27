@@ -13,7 +13,8 @@ For comparison see Balogh, Davis, Just, Shelah and Szeptycki,
 *Strongly almost disjoint sets and weakly uniform bases*, §4,
 pp. 14–17 in the first arXiv version. Thinning under Martin's axiom
 for $\aleph_1$ with continuum $\aleph_2$ gives the negative consistency
-direction of TBE-OP-2964 for weakly uniform bases. The certificate uses
+direction of TBE-OP-2964 for weakly uniform bases. Davis, Reed and Wage
+(1976) had obtained this direction from MA and ℵ₂ < 𝔠 with another space. The certificate uses
 both hypotheses in one model.
 
 A separate argument uses traces of neighbourhoods on a countable

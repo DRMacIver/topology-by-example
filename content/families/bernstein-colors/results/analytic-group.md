@@ -27,8 +27,9 @@ $H$, an empty forbidden set $Y$ and an empty family $G$ of real analytic
 functions. At each countable stage these three objects are countable,
 $H$ misses $Y$, and every member of $G$ takes $H$ into $H$.
 
-For the current closed set, choose one point outside $H$ to add to
-$Y$ and [adjoin a point](adjoining.md) of the closed set to $H$.
+For the current closed set $F$, [adjoin a point](adjoining.md) of $F$
+to $H$. The enlarged $H$ is still countable, so choose a point of $F$
+outside it and add that point to $Y$.
 For the current pair $(D,E)$, if any point of $D\cup E$ lies outside
 $H$, put such a point into $Y$. Otherwise use the
 [matching construction](analytic-match.md) and enlarge $H$ as there.

@@ -5,6 +5,10 @@ a Cantor-space example under Martin’s axiom for σ-centred partial
 orders to Baldwin and Beaudoin. Medini's paper on products gives
 a corrected matching argument. We used the two preprints directly.
 The original paper by Baldwin and Beaudoin was unavailable.
+Hrušák and Zamora Avilés (arXiv:math/0402442, §1) attribute a countable
+dense homogeneous Bernstein subset of ℝⁿ under CH to Fitzpatrick and
+Zhou, and state the Baldwin–Beaudoin result for ℝ under Martin's axiom
+for countable partial orders.
 The hypothesis in the catalogue’s motivation and the hypothesis in
 the cited result should be distinguished. The proof for TBE-OP-2207
 uses CH and gives the consistency direction for the stated target.
