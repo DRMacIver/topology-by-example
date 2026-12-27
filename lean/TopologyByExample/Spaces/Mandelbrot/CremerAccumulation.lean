@@ -12,7 +12,7 @@ import TopologyByExample.Spaces.MandelbrotBoundary
 import TopologyByExample.Theorems.ComplexDynamics.MandelbrotAccumulation
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticConnectivity
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticCantor
-import TopologyByExample.Theorems.PlaneTopology.DenseFrontiers
+import TopologyByExample.Spaces.Mandelbrot.BoundaryDensity
 
 /-!
 # Two descriptions of the Mandelbrot boundary by Julia sets
@@ -45,13 +45,8 @@ theorem closure_quadraticCremerSet :
     closure quadraticCremerSet = frontier mandelbrotSet := by
   refine Subset.antisymm (closure_minimal quadraticCremerSet_subset_frontier
     isClosed_frontier) ?_
-  have h : frontier mandelbrotSet ⊆ frontier (interior mandelbrotSet) :=
-    (congrArg frontier closure_interior_mandelbrotSet).ge.trans frontier_closure_subset
-  refine h.trans (frontier_subset_closure_of_component_frontiers fun c hc y hy ↦ ?_)
-  have hd := MandelbrotInterior.dense_cremer_frontier_component hc
-  refine closure_mono ?_ (closure_subtype.mp (hd ⟨y, hy⟩))
-  rintro _ ⟨a, ha, rfl⟩
-  exact ha
+  exact frontier_mandelbrotSet_subset_closure_of_dense_components
+    fun _ hc ↦ MandelbrotInterior.dense_cremer_frontier_component hc
 
 /-- A connected quadratic Julia set can fail local connectedness only
 on the boundary of the Mandelbrot set. -/
