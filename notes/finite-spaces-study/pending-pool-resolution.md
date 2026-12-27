@@ -103,9 +103,14 @@ and [Nice efficient presentations for all small simple groups and their covers](
   fixed-point-free map on core `02d4159672`. A dependency slice reduced the trace from
   5,066 to 4,815 probes. `FiniteT0ReductionPendingFPPWtw02d` checks the compressed
   trace in Lean and proves the fixed-point property on the same exact code.
-  `Theorems/HigmanCores` proves it for both of these cores, as two members of a family of
-  forty contractions. The five other fixed-point certificates and five other Tietze
-  certificates still need Lean replay.
+  A common proof now covers all forty choices of a contracted edge on the four
+  crowns in the first wing. It proves the [fixed-point property](../deferred-proofs/higman-fixed.md),
+  computes the [fundamental group](../deferred-proofs/higman-groups.md) and gives the
+  [Euler obstruction](../deferred-proofs/higman-obstruction.md) for each resulting order.
+  The tables for `816a326bc5` and `02d4159672` are isomorphic to contractions 11 and 28.
+  The other five historical codes have yet to be identified with particular contractions.
+  The five other fixed-point certificates and five other Tietze certificates still need
+  Lean replay.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
