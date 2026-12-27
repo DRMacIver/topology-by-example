@@ -50,15 +50,6 @@ structure Forced (V : Set ZFSet.{u}) [TransitiveModel V] (A : ℕ → Pre → Pr
 def Total (V : Set ZFSet.{u}) (A B : ℕ → Pre → Prop) : Prop :=
   ∀ i p o, RealP V p → Cond p o → ∃ d t, RealP V d ∧ Cond d t ∧ Below' d p ∧ (A i d ∨ B i d)
 
-omit [TransitiveModel V] in
-/-- The two properties can be interchanged. -/
-theorem Total.symm (h : Total V A B) : Total V B A := fun i p o hp hpo ↦
-  let ⟨d, t, h1, h2, h3, h4⟩ := h i p o hp hpo; ⟨d, t, h1, h2, h3, h4.symm⟩
-
-/-- Each property in the sequence is definable. -/
-theorem Forced.def_at (hA : Forced V A) (i : ℕ) : DefP V (A i) :=
-  (hA.defn.app (.const i) 0).of_iff fun _ _ ↦ Iff.rfl
-
 /-- The steps from the stem to nodes above which a property holds. -/
 def Steps (A : Pre → Prop) (q : Pre) (o : Finset ℕ) : Set (Finset ℕ) :=
   {x | x.Nonempty ∧ o ∪ x ∈ q.S ∧ A (above (o ∪ x) q)}

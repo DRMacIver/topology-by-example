@@ -70,13 +70,6 @@ theorem definable_code {Q : ZFSet.{u} → Prop} (hQ : Definable1 N Q) (s A : ℕ
   (definable_subst (g := fun ρ ↦ code (ρ s) (ρ A)) (definable_eq_code 0 (s + 1) (A + 1))
     (fun _ h ↦ code_mem (h s) (h A)) (hQ.reindex (fun _ ↦ 0))).of_iff fun _ _ ↦ Iff.rfl
 
-/-- A definable relation may be applied to a tail. -/
-theorem definable_tail {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q) (t s B : ℕ) :
-    DefinablePred N (fun ρ ↦ Q (ρ t) (tail (ρ s) (ρ B))) :=
-  (definable_subst (g := fun ρ ↦ tail (ρ s) (ρ B)) (definable_eq_tail 0 (s + 1) (B + 1))
-    (fun _ h ↦ tail_mem (h s) (h B)) (hQ.reindex (fun | 0 => t + 1 | _ => 0))).of_iff
-      fun _ _ ↦ Iff.rfl
-
 /-- Predensity below a condition is definable. -/
 theorem definable_predenseBelow (P : ForcingPoset N) (hD : D ∈ N) :
     Definable1 N (IsPredenseBelow P D) := by

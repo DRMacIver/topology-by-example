@@ -176,10 +176,6 @@ theorem Closed.mem (h : Closed V N) : N ∈ V := let ⟨_, hm⟩ := h.model; hm.
 /-- Pairs with a code in the submodel belong to the model. -/
 theorem Closed.real (h : Closed V N) (hp : cd p ∈ N) : RealP V p := realP_iff.mpr (h.trans hp)
 
-/-- Nonempty members of the submodel have elements in it. -/
-theorem Closed.pick (h : Closed V N) (hx : x ∈ N) (hne : ∃ y, y ∈ x) : ∃ y ∈ N, y ∈ x :=
-  let ⟨_, hm⟩ := h.model; hm.pick hx hne
-
 /-- If a condition of the submodel has an extension in `D j` with a given stem, then it has an
 extension in `R j` with that stem in the submodel. -/
 def Reflects (V : Set ZFSet.{u}) (N : ZFSet.{u}) (D R : ℕ → Pre → Prop) : Prop :=

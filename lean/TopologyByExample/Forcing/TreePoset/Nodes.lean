@@ -105,11 +105,6 @@ theorem NodeLe.trans (h : NodeLe c d) (h' : NodeLe d e) : NodeLe c e := by
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   exact nodeLe_pair.mpr ⟨h₁.trans h₃, fun _ h ↦ h₄ (h₂ h)⟩
 
-/-- Comparable nodes are in the same tree. -/
-theorem NodeLe.sameTree (h : NodeLe c d) : SameTree c d := by
-  obtain ⟨T, x, rfl, S, y, rfl, h₁, -⟩ := h
-  exact sameTree_pair.mpr h₁
-
 /-- A node of level `β` has level at most `β`. -/
 theorem Lev.le (h : Lev c β) : LevLe c β := by
   obtain ⟨T, x, rfl, rfl⟩ := h
@@ -119,23 +114,6 @@ theorem Lev.le (h : Lev c β) : LevLe c β := by
 theorem LevLe.mono (h : LevLe c β) (hs : β ⊆ γ) : LevLe c γ := by
   obtain ⟨T, x, rfl, h⟩ := h
   exact levLe_pair.mpr fun _ hx ↦ hs (h hx)
-
-/-- The level is monotone in the node. -/
-theorem NodeLe.level_subset (h : NodeLe c d) (hc : Lev c β) (hd : Lev d γ) : β ⊆ γ := by
-  obtain ⟨T, x, rfl, S, y, rfl, h₁, h₂⟩ := h
-  rw [← lev_pair.mp hc, ← lev_pair.mp hd]
-  intro z hz
-  obtain ⟨b, hb⟩ := mem_dom.mp hz
-  exact mem_dom.mpr ⟨b, h₂ hb⟩
-
-/-- The relation `Above` is transitive. -/
-theorem Above.trans (h : Above r t) (h' : Above t s) : Above r s := fun d hd ↦ by
-  obtain ⟨c, hc, hcd⟩ := h d hd
-  obtain ⟨b, hb, hbc⟩ := h' c hc
-  exact ⟨b, hb, hbc.trans hcd⟩
-
-/-- `Free` is antitone in the second set. -/
-theorem Free.mono (h : Free s a) (hc : c ⊆ a) : Free s c := fun x hx e he ↦ h x hx e (hc he)
 
 /-- `Free` is antitone in the first set. -/
 theorem Free.of_subset (h : Free s a) (hc : c ⊆ s) : Free c a := fun x hx ↦ h x (hc hx)

@@ -197,13 +197,6 @@ theorem Term.shift {t : (ℕ → ZFSet.{u}) → α} (h : Term N t) :
     Term N (fun ρ ↦ t (fun n ↦ ρ (n + 1))) :=
   (h.reindex (fun | 0 => 0 | n + 1 => n + 2)).of_iff fun _ _ ↦ Iff.rfl
 
-/-- Substitution of terms in a definable relation. -/
-theorem rel1 {R : α → Prop} (hR : DefinablePred N (fun ρ ↦ R (de α (ρ 0))))
-    {t : (ℕ → ZFSet.{u}) → α} (ht : Term N t) : DefinablePred N (fun ρ ↦ R (t ρ)) :=
-  (ex_coded (P := fun a ρ ↦ a = t ρ ∧ R a) (ht.and
-    ((hR.reindex fun _ ↦ 0).of_iff fun _ _ ↦ Iff.rfl))).of_iff
-    fun _ _ ↦ ⟨fun ⟨_, h, h'⟩ ↦ h ▸ h', fun h ↦ ⟨_, rfl, h⟩⟩
-
 /-- Substitution of terms in a definable binary relation. -/
 theorem rel2 {R : α → β → Prop} (hR : DefinablePred N (fun ρ ↦ R (de α (ρ 0)) (de β (ρ 1))))
     {t : (ℕ → ZFSet.{u}) → α} {s : (ℕ → ZFSet.{u}) → β} (ht : Term N t) (hs : Term N s) :
