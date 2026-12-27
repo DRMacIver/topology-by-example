@@ -47,17 +47,17 @@ theorem Extends.sub {f : B → A} (h : Extends v f u) {w : List (A → T)} (hw :
   obtain ⟨x, hm, rfl⟩ := List.mem_map.mp hx
   exact h.mem (hw hm)
 
-variable [LinearOrder T] {M : Frame T} {P : A → Prop}
+variable [LinearOrder T] {M : A → Frame T} {P : A → Prop}
 
 theorem Reads.lift (h : Reads M v P) {f : B → A} (he : Extends v f u) :
-    Reads M u (P ∘ f) := (h.comp f).mono he
+    Reads (M ∘ f) u (P ∘ f) := (h.comp f).mono he
 
 /-- An existential block of n variables. -/
 def block (q : Query) : ℕ → Query
   | 0 => q
   | n + 1 => block (.ex q) n
 
-theorem eval_block (n : ℕ) (q : Query) (l : List T) :
+theorem eval_block {M : Frame T} (n : ℕ) (q : Query) (l : List T) :
     (block q n).eval M l ↔
       ∃ w : List T, w.length = n ∧ Inside M.carrier w ∧ q.eval M (w ++ l) := by
   induction n generalizing q with
@@ -79,18 +79,18 @@ theorem eval_block (n : ℕ) (q : Query) (l : List T) :
 the existing context to be enlarged arbitrarily. -/
 theorem read_exs (n : ℕ) {R : A → List T → Prop}
     (h : ∀ {B : Type} (f : B → A) (u w : List (B → T)), Extends v f u → w ⊆ u →
-      w.length = n → (∀ b, Inside M.carrier (values w b)) →
-        Reads M u (fun b ↦ R (f b) (values w b))) :
-    Reads M v (fun a ↦ ∃ w : List T, w.length = n ∧ Inside M.carrier w ∧ R a w) := by
-  let B := A × {l : List T // l.length = n ∧ Inside M.carrier l}
-  let f : B → A := Prod.fst
+      w.length = n → (∀ b, Inside (M (f b)).carrier (values w b)) →
+        Reads (M ∘ f) u (fun b ↦ R (f b) (values w b))) :
+    Reads M v (fun a ↦ ∃ w : List T, w.length = n ∧ Inside (M a).carrier w ∧ R a w) := by
+  let B := (a : A) × {l : List T // l.length = n ∧ Inside (M a).carrier l}
+  let f : B → A := Sigma.fst
   obtain ⟨w, hw, he⟩ := coordinates (f := fun b : B ↦ b.2.val) (fun b ↦ b.2.property.1)
   obtain ⟨q, hq⟩ := h f (w ++ v.map (· ∘ f)) w (by simp [Extends]) (by simp)
     hw (fun b ↦ by rw [he]; exact b.2.property.2)
   refine ⟨block q n, fun a ↦ ?_⟩
   rw [eval_block]
   exact exists_congr fun l ↦ and_congr_right fun hl ↦ and_congr_right fun hi ↦ by
-    simpa only [values_append, he, values_map] using hq (a, ⟨l, hl, hi⟩)
+    simpa only [values_append, he, values_map, Function.comp_apply, f] using hq ⟨a, l, hl, hi⟩
 
 end Expr
 

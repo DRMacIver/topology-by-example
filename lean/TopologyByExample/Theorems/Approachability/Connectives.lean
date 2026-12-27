@@ -21,11 +21,11 @@ open Set
 
 namespace Expr
 
-variable {T A : Type} [LinearOrder T] {M : Frame T} {v : List (A → T)}
+variable {T A : Type} [LinearOrder T] {M : A → Frame T} {v : List (A → T)}
   {P Q : A → Prop}
 
 theorem read_name {x : A → T} (hx : x ∈ v) (c : Label) :
-    Reads M v (fun a ↦ x a = M.label c) :=
+    Reads M v (fun a ↦ x a = (M a).label c) :=
   (read_query (M := M) (u := [x]) (.name c) (by simp [hx])).congr fun _ ↦ by
     simp [Query.eval]
 
@@ -77,32 +77,33 @@ theorem read_every {I : Type} [Countable I] {R : I → A → Prop}
   (read_some (fun i ↦ (h i).neg)).neg.congr fun _ ↦ by simp
 
 /-- The context after introducing one individual from the carrier. -/
-def push (s : Set T) (v : List (A → T)) : List (A × s → T) :=
-  (fun p ↦ p.2.val) :: v.map (· ∘ Prod.fst)
+def push (M : A → Frame T) (v : List (A → T)) :
+    List (((a : A) × (M a).carrier) → T) :=
+  (fun p ↦ p.2.val) :: v.map (· ∘ Sigma.fst)
 
 omit [LinearOrder T] in
-@[simp] theorem values_push (s : Set T) (a : A) (x : s) :
-    values (push s v) (a, x) = x.val :: values v a := by simp [push]
+@[simp] theorem values_push (a : A) (x : (M a).carrier) :
+    values (push M v) ⟨a, x⟩ = x.val :: values v a := by simp [push]
 
-theorem Reads.weaken (h : Reads M v P) (s : Set T) :
-    Reads M (push s v) (P ∘ Prod.fst) :=
-  (h.comp Prod.fst).mono (by simp [push])
+theorem Reads.weaken (h : Reads M v P) :
+    Reads (M ∘ Sigma.fst) (push M v) (P ∘ Sigma.fst) :=
+  (h.comp Sigma.fst).mono (by simp [push])
 
-theorem read_ex {R : A → M.carrier → Prop}
-    (h : Reads M (push M.carrier v) (fun p ↦ R p.1 p.2)) :
+theorem read_ex {R : (a : A) → (M a).carrier → Prop}
+    (h : Reads (M ∘ Sigma.fst) (push M v) (fun p ↦ R p.1 p.2)) :
     Reads M v (fun a ↦ ∃ x, R a x) := by
   obtain ⟨q, hq⟩ := h
   refine ⟨.ex q, fun a ↦ ?_⟩
   rw [Query.eval]
-  simp only [Prod.forall, values_push] at hq
+  simp only [Sigma.forall, values_push, Function.comp_apply] at hq
   constructor
   · rintro ⟨x, hx, h⟩
     exact ⟨⟨x, hx⟩, (hq a ⟨x, hx⟩).mp h⟩
   · rintro ⟨x, hx⟩
     exact ⟨x, x.property, (hq a x).mpr hx⟩
 
-theorem read_all {R : A → M.carrier → Prop}
-    (h : Reads M (push M.carrier v) (fun p ↦ R p.1 p.2)) :
+theorem read_all {R : (a : A) → (M a).carrier → Prop}
+    (h : Reads (M ∘ Sigma.fst) (push M v) (fun p ↦ R p.1 p.2)) :
     Reads M v (fun a ↦ ∀ x, R a x) :=
   (read_ex (R := fun a x ↦ ¬ R a x) h.neg).neg.congr fun _ ↦ by simp
 

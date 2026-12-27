@@ -58,7 +58,7 @@ theorem Describes.abstract (h : Describes M) (n : ℕ) (q : Query)
   let A := {w : List (Record L) // w.length = n}
   obtain ⟨v, _, he⟩ := coordinates (f := fun a : A ↦ a.val) (fun a ↦ a.property)
   obtain ⟨l, hl⟩ := consts (A := A) (p.flatMap Record.points)
-  have hR : Reads M (v ++ l) (fun a ↦ ∃ z : List (Record L),
+  have hR : Reads (fun _ ↦ M) (v ++ l) (fun a ↦ ∃ z : List (Record L),
       z.length = p.length ∧ Inside M.carrier z ∧ z = p ∧ q.eval M (a.val ++ z)) := by
     apply read_exs
     intro B f u w hf hw hn _

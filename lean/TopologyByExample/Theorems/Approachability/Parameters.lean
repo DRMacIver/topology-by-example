@@ -32,17 +32,17 @@ structure Describes (M : Frame (Record L)) : Prop where
 
 theorem Describes.single (h : Describes M) {v : List (A → Record L)} {x : A → Record L}
     (hx : x ∈ v) (p : Record L) {l : List (A → Record L)} (hl : l ⊆ v)
-    (he : ∀ a, values l a = p.points) : Reads M v (fun a ↦ x a = p) := by
-  let B := A × M.carrier
+    (he : ∀ a, values l a = p.points) : Reads (fun _ ↦ M) v (fun a ↦ x a = p) := by
+  let B := (_ : A) × M.carrier
   let y (b : B) := b.2.val
-  let f : B → A := Prod.fst
-  let u := push M.carrier v
+  let f : B → A := Sigma.fst
+  let u := push (fun _ ↦ M) v
   have hf : Extends v f u := by simp [Extends, u, f, push]
   have hy : y ∈ u := List.mem_cons_self
   have hs : (x ∘ f) :: y :: l.map (· ∘ f) ⊆ u :=
     List.cons_subset.mpr ⟨hf.mem hx, List.cons_subset.mpr ⟨hy, hf.sub hl⟩⟩
-  have hn := (read_name (M := M) hy p.name).and (read_rel 0 hs)
-  have hr := read_ex (R := fun a z ↦ z.val = M.label p.name ∧
+  have hn := (read_name (M := fun _ ↦ M) hy p.name).and (read_rel 0 hs)
+  have hr := read_ex (M := fun _ ↦ M) (v := v) (R := fun a z ↦ z.val = M.label p.name ∧
     M.rel 0 (x a :: z.val :: p.points)) (hn.congr fun b ↦ by simp [he, y, f])
   apply hr.congr
   intro a
@@ -56,12 +56,12 @@ theorem Describes.single (h : Describes M) {v : List (A → Record L)} {x : A �
 theorem Describes.list (h : Describes M) {v u : List (A → Record L)}
     (hu : u ⊆ v) (p : List (Record L)) (hn : u.length = p.length)
     {l : List (A → Record L)} (hl : l ⊆ v) (he : ∀ a, values l a = p.flatMap Record.points) :
-    Reads M v (fun a ↦ values u a = p) := by
+    Reads (fun _ ↦ M) v (fun a ↦ values u a = p) := by
   induction p generalizing u l with
   | nil =>
     simp only [List.length_nil, List.length_eq_zero_iff] at hn
     subst u
-    simpa using (read_const (M := M) (v := v) True)
+    simpa using (read_const (M := fun _ ↦ M) (v := v) True)
   | cons x p ih =>
     cases u with
     | nil => simp at hn

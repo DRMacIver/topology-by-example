@@ -50,10 +50,10 @@ theorem reindex {u v : List (A → T)} (h : u ⊆ v) :
     exact ⟨i :: l, by simp only [select, List.filterMap_cons, hi]; exact congrArg (x :: ·) hl⟩
 
 /-- The predicate can be read from this context by one query. -/
-def Reads [LinearOrder T] (M : Frame T) (v : List (A → T)) (P : A → Prop) : Prop :=
-  ∃ q : Query, ∀ a, q.eval M (values v a) ↔ P a
+def Reads [LinearOrder T] (M : A → Frame T) (v : List (A → T)) (P : A → Prop) : Prop :=
+  ∃ q : Query, ∀ a, q.eval (M a) (values v a) ↔ P a
 
-variable [LinearOrder T] {M : Frame T} {u v : List (A → T)} {P Q : A → Prop}
+variable [LinearOrder T] {M : A → Frame T} {u v : List (A → T)} {P Q : A → Prop}
 
 theorem Reads.congr (h : Reads M v P) (e : ∀ a, P a ↔ Q a) : Reads M v Q :=
   (funext fun a ↦ propext (e a)) ▸ h
@@ -63,14 +63,14 @@ theorem Reads.mono (h : Reads M u P) (hs : u ⊆ v) : Reads M v P := by
   obtain ⟨q, hq⟩ := h
   exact ⟨.subst l q, fun a ↦ by rw [Query.eval, hl, hq]⟩
 
-theorem Reads.comp (h : Reads M v P) (f : B → A) : Reads M (v.map (· ∘ f)) (P ∘ f) := by
+theorem Reads.comp (h : Reads M v P) (f : B → A) : Reads (M ∘ f) (v.map (· ∘ f)) (P ∘ f) := by
   obtain ⟨q, hq⟩ := h
-  exact ⟨q, fun b ↦ by rw [values_map, hq]; rfl⟩
+  exact ⟨q, fun b ↦ by rw [values_map]; exact hq _⟩
 
 theorem read_query (q : Query) (h : u ⊆ v) :
-    Reads M v (fun a ↦ q.eval M (values u a)) := Reads.mono ⟨q, fun _ ↦ Iff.rfl⟩ h
+    Reads M v (fun a ↦ q.eval (M a) (values u a)) := Reads.mono ⟨q, fun _ ↦ Iff.rfl⟩ h
 
-theorem read_rel (i : ℕ) (h : u ⊆ v) : Reads M v (fun a ↦ M.rel i (values u a)) :=
+theorem read_rel (i : ℕ) (h : u ⊆ v) : Reads M v (fun a ↦ (M a).rel i (values u a)) :=
   (read_query (.relation i) h).congr fun _ ↦ by rw [Query.eval]
 
 theorem read_lt {x y : A → T} (hx : x ∈ v) (hy : y ∈ v) :
