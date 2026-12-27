@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0706
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-27"
 contributor: David R. MacIver
 github: DRMacIver
@@ -8,6 +9,9 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.polCellLikeMapFiveCubeOntoInfiniteDim
 points: 180
 notes: >-
+  K. Yokoi's note (RIMS Kôkyûroku 1126 (2000), 61–65), which was checked,
+  attributes the five-cube case to J. Dydak and J. J. Walsh (Topology 32
+  (1993), 93–104). Their paper was unavailable.
   Embed the two-dimensional source in the five-cube by Menger–Nöbeling.
   Collapse its original fibres and leave the other points alone.
   The quotient is compact metrizable and contains a closed copy of

@@ -7,6 +7,15 @@ dimension. The Menger–Nöbeling embedding theorem puts X in ℝ⁵.
 Composing in each coordinate with an embedding of ℝ in (0,1)
 and adding constant coordinates puts X in every d-cube for d ≥ 5.
 
+## Sources
+
+K. Yokoi's note *Cohomological dimension and resolution*, RIMS Kôkyûroku 1126
+(2000), 61–65, attributes the five-cube case to J. Dydak and J. J. Walsh,
+Topology 32 (1993), 93–104, and a cell-like map from the six-cube onto an
+infinite-dimensional space to A. N. Dranishnikov, *K-theory of Eilenberg–Mac Lane
+spaces and cell-like mapping problem*, Trans. Amer. Math. Soc. 335 (1993), 91–103.
+Yokoi's note was checked. The two papers were unavailable.
+
 ## Enlarging the source
 
 Let e embed X in a compact metrizable space Z. Identify two points

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0923
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-27"
 contributor: David R. MacIver
 github: DRMacIver
@@ -8,6 +9,10 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.polCellLikeMapSixCubeOntoInfiniteDim
 points: 180
 notes: >-
+  K. Yokoi's note (RIMS Kôkyûroku 1126 (2000), 61–65), which was checked,
+  attributes a cell-like map of the six-cube onto an infinite-dimensional
+  space to A. N. Dranishnikov (Trans. Amer. Math. Soc. 335 (1993), 91–103).
+  That paper was unavailable. The proof here is different.
   Embed the two-dimensional source in the six-cube by Menger–Nöbeling.
   Collapse its original fibres and leave the other points alone.
   The quotient is compact metrizable and contains a closed copy of
