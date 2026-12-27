@@ -38,16 +38,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
 
-/-- A relation which settles all questions in a set settles those in each subset. -/
-private theorem settles_subset {N : Set ZFSet.{u}} {W I J R : ZFSet.{u}} (h : Settles N W I R)
-    (hJ : J ⊆ I) : Settles N W J R := by
-  intro E hE hEs hm ζ hζ
-  obtain ⟨ζ', hζ', hle, h⟩ := h E hE (fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hEs hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hJ hb⟩) (fun ζ hζ η hη hle i _ hi ↦
-      hm ζ hζ η hη hle i (ZFSet.pair_mem_prod.mp (hEs hi)).2 hi) ζ hζ
-  exact ⟨ζ', hζ', hle, fun i hi ↦ h i (hJ hi)⟩
-
 /-- There is a model of Souslin's hypothesis without uncountable `Q`-sets in which
 `non(ℳ) = ℵ₁`, `cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`, and in which the subsets of `ω` have a
 filtration of length `ω₂` with countable traces. -/
@@ -85,7 +75,7 @@ theorem exists_ctm_noSouslin_noQSet_tracedFiltration :
       returns := Book.Returns.values hBr }
   have hmild (J : ZFSet.{u}) (hJ : J ⊆ I) : B.Mild J := fun β hβ hg K hK ↦ by
     obtain ⟨c, hc, e, -, -, h⟩ := hBn β hβ hg K hK
-    exact h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) fun h ↦ settles_subset h.2 hJ
+    exact h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) fun h ↦ Settles.of_subset h.2 hJ
   let P := B.poset B.index_top
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P

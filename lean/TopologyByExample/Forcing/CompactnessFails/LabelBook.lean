@@ -263,9 +263,6 @@ at `β`, and the stages are ccc. -/
         (wide M.carrier).W
         ((wide M.carrier).eval (apply book β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
 
-private theorem aleph1In_subset : aleph1In M.carrier ⊆ (wide M.carrier).W :=
-  isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
-
 private theorem good_of_labelled {raw t L β : ZFSet.{u}} {d : EscapeData.{u}}
     (hdW : d.W = aleph1In M.carrier) (hβ : β ∈ (wide M.carrier).L)
     (h : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K),
@@ -283,16 +280,6 @@ private theorem good_of_labelled {raw t L β : ZFSet.{u}} {d : EscapeData.{u}}
   refine ⟨h1, h2, fun ξ η ζ h h' ↦ ?_⟩
   obtain ⟨hξ, hη, -⟩ := I.mem_eval.mp h
   exact h3 ξ hξ η hη ζ (I.mem_eval.mp h').2.1 h h'
-
-private theorem raw_eval_mem {raw : ZFSet.{u}}
-    (hrf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names raw) {β : ZFSet.{u}}
-    (hβ : β ∈ (wide M.carrier).L) {K : Set ZFSet.{u}}
-    (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K) :
-    (wide M.carrier).eval (apply raw β) (genericSet ((wide M.carrier).before hb hbf hβ) K) ∈
-      (M.extend _ hK).carrier :=
-  (wide M.carrier).eval_mem_ext (N := (M.extend _ hK).carrier)
-    (subset_genericExtension _ hK.one_mem) (apply_mem_codomain hrf hβ)
-      (genericSet_mem_genericExtension _ hK.toIsFilter)
 
 /-- **The iteration.** If `2^ℵ₁ = ℵ₂` then there is an iteration whose iterands are of the
 kinds given by the relations which `raw` names. Here `T` is a poset on the tree `t`. -/
@@ -322,7 +309,7 @@ theorem exists_labelled_book (hpow : HasInjectionIn M.carrier
     have hm := (hs _ _ _ _ _ _ _ _ _ (hsub hL)).mp (h K hK)
     rw [← h1] at hm
     have hQ := hm.hasCCC (hdW.trans h1.symm) (h1 ▸ ho) I.W_mem (hsub hL)
-      (h1 ▸ aleph1In_subset) (hsub ht)
+      (h1 ▸ aleph1In_subset_wide) (hsub ht)
       (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hg hK)
       rfl rfl (T := T.lift hsub) hTP hTc
     refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
@@ -333,7 +320,7 @@ theorem exists_labelled_book (hpow : HasInjectionIn M.carrier
     rw [ZFSet.mem_singleton.mp (hF hp)]
     exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
   · have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have hS := raw_eval_mem hb hbf hrf hα hK
+    have hS := eval_apply_mem _ hb hbf hrf hα hK
     have hc2 : HasInjectionIn (M.extend _ hK).carrier
         (powersetIn (M.extend _ hK).carrier ZFSet.omega) I.W := by
       have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hc
@@ -379,7 +366,7 @@ theorem stage_hasCCC {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L) {K : Set
   have hm := (h β hβ).2 K hK
   rw [← h1] at hm
   exact hm.hasCCC (hdW.trans h1.symm) (h1 ▸ aleph1In_mem) (wide M.carrier).W_mem (hsub hL)
-    (h1 ▸ aleph1In_subset) (hsub (hTP ▸ T.P_mem)) rfl rfl (T := T.lift hsub) hTP hTc
+    (h1 ▸ aleph1In_subset_wide) (hsub (hTP ▸ T.P_mem)) rfl rfl (T := T.lift hsub) hTP hTc
 
 /-- The product of each stage with a ccc poset on the tree is ccc. -/
 theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
@@ -397,7 +384,7 @@ theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
   have hTt := thinIn_of_prod_hasCCC (h β hβ).1
     (prod_hasCCC_comm (ih β hβα (ZFSet.mem_insert_of_mem _ hβ))) hK
   exact hm.prod_hasCCC (hdW.trans h1.symm) (h1 ▸ aleph1In_mem) (wide M.carrier).W_mem (hsub hL)
-    (h1 ▸ aleph1In_subset) (hsub (hTP ▸ T.P_mem)) rfl rfl (T := T.lift hsub) hTP hTc
+    (h1 ▸ aleph1In_subset_wide) (hsub (hTP ▸ T.P_mem)) rfl rfl (T := T.lift hsub) hTP hTc
     fun A hA h ↦ hTt A hA h.1 h.2
 
 /-- Each stage is ccc. -/

@@ -38,6 +38,16 @@ densely many elements of `W` decide all members of `I`. -/
     ∀ ζ ∈ W, ∃ ζ' ∈ W, ZFSet.pair ζ' ζ ∈ R ∧
     ∀ i ∈ I, ZFSet.pair ζ' i ∈ E ∨ ∀ η ∈ W, ZFSet.pair η ζ' ∈ R → ZFSet.pair η i ∉ E
 
+/-- A relation which settles all questions in a set settles those in each subset. -/
+theorem Settles.of_subset {N : Set ZFSet.{u}} {W I J R : ZFSet.{u}} (h : Settles N W I R)
+    (hJ : J ⊆ I) : Settles N W J R := by
+  intro E hE hEs hm ζ hζ
+  obtain ⟨ζ', hζ', hle, h⟩ := h E hE (fun z hz ↦ by
+    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hEs hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, hJ hb⟩) (fun ζ hζ η hη hle i _ hi ↦
+      hm ζ hζ η hη hle i (ZFSet.pair_mem_prod.mp (hEs hi)).2 hi) ζ hζ
+  exact ⟨ζ', hζ', hle, fun i hi ↦ h i (hJ hi)⟩
+
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
