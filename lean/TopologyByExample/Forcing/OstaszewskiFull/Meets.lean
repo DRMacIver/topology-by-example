@@ -30,6 +30,11 @@ namespace TopologyByExample.Forcing.SubOstaszewski
 
 open TransitiveModel PPointLimit PartitionForcing TreePoset
 
+/-- Finitely decisive posets meet dense sets. -/
+theorem meetsDense_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    (hQ : FinitelyDecisive V Q) : Meeting V Q :=
+  hQ.meeting
+
 /-- **Posets which meet dense sets keep full systems.** -/
 theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
     {G : Set ZFSet.{u}} {T : ZFSet.{u}} (hP : Meeting M.carrier P) (hT : T ∈ M.carrier)

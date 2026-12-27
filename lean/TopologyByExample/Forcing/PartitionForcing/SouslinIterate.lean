@@ -165,6 +165,14 @@ theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
   · obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
     exact ⟨v, hvs, hE.down _ _ _ h hva⟩
 
+/-- A named dense upward closed set can be decided on a whole level by a finitely decisive
+poset. -/
+theorem FinitelyDecisive.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : FinitelyDecisive M.carrier Q) (hT : T ∈ M.carrier)
+    (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E) (hp : p ∈ Q.P) :
+    ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ :=
+  hQ.meeting.exists_bounded M hT hTS hE hp
+
 /-- Meeting posets preserve Souslin trees. -/
 theorem Meeting.souslin (M : CTM.{u}) {Q : ForcingPoset M.carrier}
     (hQ : Meeting M.carrier Q) (hT : T ∈ M.carrier)

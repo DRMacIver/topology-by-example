@@ -270,6 +270,12 @@ theorem souslin_limit (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
   exact ⟨u, hus, hE.down _ _ _ hrx hur⟩
 
+/-- Souslin trees are preserved at stage zero, which adds nothing. -/
+theorem souslin_zero (hTS : IsBinarySouslinTreeIn M.carrier T) {h : ∅ ∈ insert κ κ}
+    (hG : IsGeneric (P S h) G) : IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
+  have he : (M.extend _ hG).carrier = M.carrier := ProperPreservation.extend_zero h hG
+  simpa only [he] using hTS
+
 /-- **Souslin trees in iterations.** Countable support iterations of finitely decisive posets
 preserve Souslin trees. -/
 theorem souslin_iteration
