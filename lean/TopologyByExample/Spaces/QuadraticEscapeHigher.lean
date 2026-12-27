@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.QuadraticEscapeGroups
+public import TopologyByExample.Theorems.PlaneTopology.ConfigurationTorus
 import TopologyByExample.Theorems.EuclideanIntegral
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticGraph
 import TopologyByExample.Spaces.TwicePuncturedPlane
@@ -77,5 +78,14 @@ theorem torsionFree_second_homology (x : SingularHomology ℤ QuadraticEscapePai
       x k hk hx
 
 end QuadraticEscapePairs
+
+/-- The homotopy section for three consecutive terms is sharp. No map to
+a configuration space of four or more points has a section up to homotopy. -/
+theorem QuadraticEscapePairs.no_long_configuration_section {k : ℕ} (hk : 4 ≤ k)
+    (p : C(QuadraticEscapePairs, PlaneConfigurations k))
+    (s : C(PlaneConfigurations k, QuadraticEscapePairs)) :
+    ¬ (p.comp s).Homotopic (ContinuousMap.id _) :=
+  PlaneConfigurations.no_homotopy_section hk
+    (QuadraticEscapePairs.higher_homology ℚ le_rfl) p s
 
 end TopologyByExample
