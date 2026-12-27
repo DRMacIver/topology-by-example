@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # A `Q`-set from an almost disjoint family

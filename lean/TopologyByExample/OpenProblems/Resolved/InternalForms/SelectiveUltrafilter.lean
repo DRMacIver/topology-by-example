@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
-import TopologyByExample.Forcing.InternalForms.Codes
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Selective ultrafilters with pseudointersections of `ℵ₁` members in a transitive model

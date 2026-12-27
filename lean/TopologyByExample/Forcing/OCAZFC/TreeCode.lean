@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
-public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

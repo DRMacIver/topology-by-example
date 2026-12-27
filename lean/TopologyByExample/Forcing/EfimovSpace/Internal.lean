@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Internal
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Systems of nodes with refinements in a transitive model

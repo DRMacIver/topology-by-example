@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingTable
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Ordinary
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Special
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Embedding.Composition
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Factoring complete embeddings through presentations

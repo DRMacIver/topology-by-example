@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Finite sequences of nodes in `H(θ)`, and conditions with the same compatible conditions

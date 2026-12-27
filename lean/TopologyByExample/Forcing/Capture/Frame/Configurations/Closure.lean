@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Base.QPieces
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Closing a set under an operation on finite subsets

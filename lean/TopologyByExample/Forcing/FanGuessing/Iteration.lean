@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
-import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # The fan guessing principle after an iteration

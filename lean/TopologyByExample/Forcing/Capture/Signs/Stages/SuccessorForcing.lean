@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorModel
 public import TopologyByExample.Forcing.Iteration.PowerExtension
-import TopologyByExample.Forcing.Internal.InfiniteSets
+import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # The last order in the generic submodel

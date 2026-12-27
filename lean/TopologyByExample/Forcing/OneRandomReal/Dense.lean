@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OneRandomReal.Cover
 public import TopologyByExample.Forcing.OneRandomReal.Events
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Approximating names by countably many events

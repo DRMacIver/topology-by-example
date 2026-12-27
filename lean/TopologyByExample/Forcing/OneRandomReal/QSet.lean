@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.OneRandomReal.Dense
 public import TopologyByExample.Forcing.OneRandomReal.Limits
 public import TopologyByExample.Forcing.Sequence.Binary
 public import TopologyByExample.Forcing.Universe.Rows
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Preserving a small Q-set under one random real

@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Destroying the Souslin trees of an extension

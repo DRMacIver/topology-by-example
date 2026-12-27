@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Principles.Sentences
 import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
 
 /-!

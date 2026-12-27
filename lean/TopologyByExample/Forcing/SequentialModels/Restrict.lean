@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.RandomExtension.Splitting

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.TightnessKept.Steps
 import TopologyByExample.Forcing.QSetIteration.Hit

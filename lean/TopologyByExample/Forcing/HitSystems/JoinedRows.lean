@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
+public import TopologyByExample.Forcing.Principles.SmallHitting
 public import TopologyByExample.Forcing.Unpredictable.LimitMix
 import TopologyByExample.Forcing.HitSystems.HechlerRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows

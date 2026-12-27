@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.Universe.Realised

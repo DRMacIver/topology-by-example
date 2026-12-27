@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Codes
+public import TopologyByExample.Forcing.Principles.Coding
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Theorems.BorelGuesses.Principle
 import TopologyByExample.Axioms.Independence.Club
 import TopologyByExample.Theorems.BorelGuesses.Evaluation

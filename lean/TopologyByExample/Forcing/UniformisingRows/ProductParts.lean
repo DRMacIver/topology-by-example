@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Copies and parts of the product of the posets of a tower

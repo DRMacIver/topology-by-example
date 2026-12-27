@@ -66,6 +66,33 @@ theorem eq_aleph1In_of_char {κ : ZFSet.{u}} (_hκM : κ ∈ M) (hκOrd : ZFSet.
   · exact heq
   · exact (not_isCountableIn_aleph1In (hmem _ hgt)).elim
 
+theorem mem_aleph1_trans {α β : ZFSet.{u}} (hα : α ∈ β) (hβ : β ∈ aleph1In M) : α ∈ aleph1In M :=
+  isOrdinal_aleph1In.isTransitive.mem_trans hα hβ
+
+/-- Membership is transitive on the countable ordinals. -/
+theorem mem_aleph1In_trans {α β γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) (h1 : α ∈ β) (h2 : β ∈ γ) :
+    α ∈ γ := (isOrdinal_aleph1In.mem hγ).isTransitive _ h2 h1
+
+theorem zero_mem_aleph1 : (∅ : ZFSet.{u}) ∈ aleph1In M :=
+  omega_subset_aleph1In ZFSet.omega_zero
+
+theorem lt_trichotomy_aleph1 {α β : ZFSet.{u}} (hα : α ∈ aleph1In M) (hβ : β ∈ aleph1In M) :
+    α ∈ β ∨ α = β ∨ β ∈ α :=
+  (isOrdinal_aleph1In.mem hα).mem_trichotomous (isOrdinal_aleph1In.mem hβ)
+
+/-- The first uncountable cardinal grows with the model. -/
+theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
+    (h' : N ⊆ N') : aleph1In N ⊆ aleph1In N' := by
+  intro α hα
+  have ho := isOrdinal_aleph1In (M := N)
+  obtain ⟨e, he, hinj⟩ := isCountableIn_of_mem_aleph1In hα
+  have hc : IsCountableIn N' α := ⟨e, h' he, hinj⟩
+  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (isOrdinal_aleph1In (M := N')) with h | h | h
+  · exact h
+  · exact (not_isCountableIn_aleph1In (h ▸ hc)).elim
+  · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset aleph1In_mem
+      (h' (TransitiveModel.trans aleph1In_mem hα)) ((ho.mem hα).isTransitive _ h) hc)).elim
+
 theorem aleph2In_mem : aleph2In M ∈ M := cardSuccIn_mem aleph1In_mem
 
 theorem isOrdinal_aleph2In : ZFSet.IsOrdinal (aleph2In M) := isOrdinal_cardSuccIn aleph1In_mem

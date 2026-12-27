@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Laver.SparseAgreement
-public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-public import TopologyByExample.Forcing.Bridge.AgreementInBridge
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 
 /-!
 # Consistency of sparse agreement

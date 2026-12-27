@@ -9,7 +9,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Families of functions which avoid small slaloms

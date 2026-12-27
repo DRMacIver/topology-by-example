@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.TreePoset
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

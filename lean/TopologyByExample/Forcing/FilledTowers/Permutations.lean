@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.Follow
 import TopologyByExample.Forcing.FilledTowers.Step
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 

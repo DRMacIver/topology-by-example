@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.PressingDown
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
-public import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

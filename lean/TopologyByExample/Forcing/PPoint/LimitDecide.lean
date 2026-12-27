@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.Limit
-import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Reading initial segments of a name over a shorter generic

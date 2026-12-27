@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RestrictedMartin.ClosedChain
 import TopologyByExample.Forcing.SymmetricSystems.InfPoset

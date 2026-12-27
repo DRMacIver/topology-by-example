@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 public import TopologyByExample.Forcing.PartitionTight.Pieces
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 

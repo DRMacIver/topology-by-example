@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Image
-public import TopologyByExample.Forcing.Internal.NameSubset
+public import TopologyByExample.Forcing.Names.Basic
 public import TopologyByExample.Forcing.Unpredictable.Twin
 import TopologyByExample.Forcing.QSetIteration.Truth
 

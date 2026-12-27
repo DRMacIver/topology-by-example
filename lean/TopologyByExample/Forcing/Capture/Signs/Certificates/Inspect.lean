@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Big
 public import TopologyByExample.Forcing.Capture.Signs.Certificates.Catalog
 public import TopologyByExample.Forcing.Capture.Signs.Choices.Core
-import TopologyByExample.Forcing.Internal.Naturals
+public import TopologyByExample.Forcing.Capture.Signs.Polynomials.Big
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Reading certificates on the configuration domain

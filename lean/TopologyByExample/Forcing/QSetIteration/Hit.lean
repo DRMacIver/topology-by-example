@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

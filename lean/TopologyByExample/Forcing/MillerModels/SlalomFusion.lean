@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Approximating the values of a slalom above every node of a Miller tree

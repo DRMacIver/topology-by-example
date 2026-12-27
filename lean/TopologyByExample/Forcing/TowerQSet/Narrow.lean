@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Chain
 
 /-!

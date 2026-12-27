@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.JointProfiles.Values

@@ -37,7 +37,7 @@ flagship joint consistency certificates for the Cohen (`L[Add(ω, ω₂)]`), Ran
 
 What these bundles certify is the consistency or independence of the set-theoretic sentences; they
 do not certify the independence of any statement merely proved in Lean from those propositions
-(see `TopologyByExample.Forcing.Bridge.Basic`).
+(see `TopologyByExample.Forcing.Certificates.Basic`).
 
 ## Main results
 

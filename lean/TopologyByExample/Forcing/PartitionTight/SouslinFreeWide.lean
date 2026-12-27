@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

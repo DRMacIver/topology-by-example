@@ -46,7 +46,7 @@ This file bridges two `σ`-centred forcing axioms from the forcing library into
 
 What these bundles certify is the independence/consistency of the underlying set-theoretic
 sentences. They do not certify the independence of statements merely proved in Lean from those
-hypotheses (see `TopologyByExample.Forcing.Bridge.Basic`).
+hypotheses (see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

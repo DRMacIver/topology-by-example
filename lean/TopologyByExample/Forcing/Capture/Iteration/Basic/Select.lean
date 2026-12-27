@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Pool
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Choice of entries with a prescribed guide

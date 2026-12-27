@@ -9,13 +9,13 @@ public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Localisation below one bound with a Souslin tree and `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)`

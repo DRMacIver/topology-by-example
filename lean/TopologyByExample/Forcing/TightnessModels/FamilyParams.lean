@@ -17,8 +17,8 @@ public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.InModel
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

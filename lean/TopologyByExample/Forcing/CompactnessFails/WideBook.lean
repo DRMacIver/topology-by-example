@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.CompactnessFails.WideRecursion
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Iterations of definable forcing with large iterands

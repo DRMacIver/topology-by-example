@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
 public import TopologyByExample.Forcing.Boolean.Elementary.Generic
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.HThetaTruth
 
 /-!
 # Ground intersection and generic lifting of `ElemBridge`

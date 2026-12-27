@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Meeting dense sets of a submodel by finite sets

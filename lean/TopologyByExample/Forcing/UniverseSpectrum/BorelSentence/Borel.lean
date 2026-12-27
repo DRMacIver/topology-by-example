@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Bridge.BorelInSyntax
-import TopologyByExample.Forcing.FormulaMeta.Expresses
+public import TopologyByExample.Forcing.Principles.BorelConjecture
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Borel's conjecture as a sentence at any universe level
 
-The first-order description of the nested-sequence principle is uniform
-in the universe of sets. Close the same formula at the level used by
-the forcing construction.
+One formula expresses the nested-sequence criterion in all transitive models, at any level of the
+hierarchy of universes. So the closed sentence does too.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -25,13 +23,9 @@ universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile
 
-open Reflection
-
 /-- The same sentence tests the Borel field in every transitive model at this level. -/
 theorem borel_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (N : Set ZFSet.{u}) [TransitiveModel N], Satisfies N φ ↔ BorelIn N := by
-  have h : Sentential BorelIn.Bound.{u} := (Expresses.of_pure BorelIn.bound_def).sentence
-  obtain ⟨φ, hs, he⟩ := h.exists_sentence
-  exact ⟨φ, hs, fun N _ ↦ (he N).trans (BorelIn.bound_iff N)⟩
+    ∀ (N : Set ZFSet.{u}) [TransitiveModel N], Satisfies N φ ↔ BorelIn N :=
+  HasSentence.of_uniform BorelIn.uniform
 
 end TopologyByExample.Forcing.UniverseProfile

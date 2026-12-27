@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.HitSystems.Laver
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.Principles.BorelConjecture
 
 /-!
 # Models with `𝔟 > ℵ₁` and a countably compact dense system

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.StageBook
 public import TopologyByExample.Forcing.MixedIteration.CccOrder
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.HThetaTruth
 
 /-!
 # Pane bridges, `ℵ₂`-cc generic lifting, and uniform forcing formulas

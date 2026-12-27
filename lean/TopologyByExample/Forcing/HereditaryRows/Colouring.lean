@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
-public import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # Martin's axiom for a Souslin tree and colourings with free colours

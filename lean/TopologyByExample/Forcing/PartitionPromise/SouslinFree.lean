@@ -7,10 +7,10 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
 public import TopologyByExample.Forcing.ProperModels.Assembly
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # No partition into `ℵ₁` closed sets with Souslin's hypothesis

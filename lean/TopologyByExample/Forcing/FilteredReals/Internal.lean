@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Theorems.FilteredReals.Filtration
-import TopologyByExample.Forcing.InternalForms.Codes
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Filtrations of the sets of natural numbers in transitive models

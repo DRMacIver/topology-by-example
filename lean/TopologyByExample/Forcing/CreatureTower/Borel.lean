@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Selective
 public import TopologyByExample.Forcing.CreatureTower.Sparse
+public import TopologyByExample.Forcing.Principles.SparseAgreement
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.Decision
-import TopologyByExample.Forcing.Internal.PairSelector
-import TopologyByExample.Forcing.Internal.Reachability
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Laver.NestedTrees
+import TopologyByExample.Forcing.Model.Reachability
 
 /-!
 # Simultaneous pure extensions along a Laver tree

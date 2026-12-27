@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Insert

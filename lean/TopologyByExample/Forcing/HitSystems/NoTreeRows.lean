@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FSRandom.Bounding
@@ -19,7 +20,6 @@ import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SilverModels.CodingQSets
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

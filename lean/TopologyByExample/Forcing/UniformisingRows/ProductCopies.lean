@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 import TopologyByExample.Forcing.Boolean.ChainCondition
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Posets which contain copies of themselves

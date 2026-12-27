@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentNormality.Decide
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Nodes
 

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
 import TopologyByExample.Forcing.CompactnessFails.WideRecursion
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Iterations whose iterands depend on listed names

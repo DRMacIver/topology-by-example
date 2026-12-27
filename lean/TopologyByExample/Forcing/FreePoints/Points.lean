@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.PointFamilies.Internal
-import TopologyByExample.Forcing.Internal.FiniteBound
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Fusion
 

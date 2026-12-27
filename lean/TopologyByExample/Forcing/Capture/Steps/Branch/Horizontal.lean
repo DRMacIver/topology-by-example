@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.TowerTest
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # A region is coded by the nodes on its first level

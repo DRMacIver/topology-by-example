@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.Preservation.CCC
@@ -13,9 +14,9 @@ public import TopologyByExample.Forcing.Preservation.NiceNames
 /-!
 # Cardinals equal to their countable power
 
-Under the continuum hypothesis every cardinal `ℵ_n` with `n ≥ 1` equals its countable power. A
-forcing poset with the countable chain condition whose size is at most such a cardinal has at most
-that many antichains.
+Under the continuum hypothesis every cardinal `ℵ_n` with `n ≥ 1` equals its countable power, and a
+set of size at most `ℵ_n` has at most `ℵ_n` countable subsets. A forcing poset with the countable
+chain condition whose size is at most such a cardinal has at most that many antichains.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
@@ -184,6 +185,11 @@ theorem hasInjectionIn_funsIn_omega_alephNat_of_ch (hCH : CHIn M) (n : ℕ) :
     exact hasInjectionIn_funsIn_omega_cardSucc (alephNatIn_mem (n + 1))
       (isCardinalIn_alephNatIn (n + 1)) (omega_subset_alephNatIn (n + 1)) ih
 
+/-- Under CH there are at most `ℵ₂` functions from `ω` to `ω₂`. -/
+theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
+    HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) :=
+  hasInjectionIn_funsIn_omega_alephNat_of_ch hCH 1
+
 theorem definable2_rangeMap : Definable2 M (fun f S => S = ran f) := by
   have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       (∀ z ∈ ρ 1, z ∈ ran (ρ 0)) ∧ (∀ z ∈ ran (ρ 0), z ∈ ρ 1)) :=
@@ -228,5 +234,61 @@ theorem hasInjectionIn_antichains_of_countable_power {κ : ZFSet.{u}}
   exact hasInjectionIn_trans (antichainsIn_mem P) (TransitiveModel.union_mem hSing (ran_mem hRM))
     hκM (hasInjectionIn_of_subset (antichainsIn_mem P) hSub)
     (hasInjectionIn_union_of_card hκM hκ hωκ hSing (ran_mem hRM) hSingκ hRκ)
+
+section CountableSubsets
+
+open TransitiveModel
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {X Y : ZFSet.{u}}
+
+/-- Product of two sets bounded by the same infinite cardinal. -/
+theorem size_product (n : ℕ) (hX : X ∈ V) (hY : Y ∈ V)
+    (hx : HasInjectionIn V X (alephNatIn V n)) (hy : HasInjectionIn V Y (alephNatIn V n)) :
+    HasInjectionIn V (ZFSet.prod X Y) (alephNatIn V n) := by
+  have hκ := alephNatIn_mem (M := V) n
+  exact hasInjectionIn_trans (prod_mem hX hY) (prod_mem hκ hκ) hκ
+    (hasInjectionIn_prod_map hX hY hκ hκ hx hy)
+    (hasInjectionIn_card_prod_self hκ (isCardinalIn_alephNatIn n) (omega_subset_alephNatIn n))
+
+/-- The same cardinal bound holds for countable subsets under CH. -/
+theorem size_countable_subsets (n : ℕ) (hCH : CHIn V) (hX : X ∈ V)
+    (hx : HasInjectionIn V X (alephNatIn V (n + 1))) :
+    HasInjectionIn V (cntSubsetsIn V X) (alephNatIn V (n + 1)) := by
+  have hκ := alephNatIn_mem (M := V) (n + 1)
+  have hw := omega_subset_alephNatIn (M := V) (n + 1)
+  have hF := funsIn_mem omega_mem hX
+  have hFκ := hasInjectionIn_trans hF (funsIn_mem omega_mem hκ) hκ
+    (hasInjectionIn_funsIn_of_codomain omega_mem hX hκ hx)
+    (hasInjectionIn_funsIn_omega_alephNat_of_ch hCH n)
+  obtain ⟨R, hm, hf, hd, he⟩ := mkFuncIn_mem hF
+    (fun _ h ↦ ran_mem (trans hF h)) definable2_rangeMap
+  have hr := ran_mem hm
+  have hR := hasInjectionIn_trans hr hF hκ
+    (hd ▸ hasInjectionIn_ran_of_func (dom_mem hm) hm hf.isFunc_dom_ran) hFκ
+  have h0 := singleton_mem (empty_mem V)
+  have h0' : HasInjectionIn V ({∅} : ZFSet.{u}) (alephNatIn V (n + 1)) :=
+    hasInjectionIn_of_subset h0 fun _ h ↦ ZFSet.mem_singleton.mp h ▸ hw ZFSet.omega_zero
+  refine hasInjectionIn_trans (cntSubsetsIn_mem hX) (union_mem h0 hr) hκ
+    (hasInjectionIn_of_subset (cntSubsetsIn_mem hX) ?_)
+    (hasInjectionIn_union_of_card hκ (isCardinalIn_alephNatIn (n + 1)) hw h0 hr h0' hR)
+  intro A ha
+  obtain ⟨ham, hs, hc⟩ := (mem_cntSubsetsIn hX).mp ha
+  rcases ZFSet.eq_empty_or_nonempty A with rfl | ⟨a, ha⟩
+  · exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_singleton.mpr rfl))
+  obtain ⟨f, hf', hr⟩ := exists_funsIn_ran_eq_of_isCountableIn ham hX hs hc ha
+  refine ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨f, ?_⟩))
+  rw [← hr, ← he f hf']
+  exact pair_apply_mem hf (by rw [hd]; exact hf')
+
+/-- Under CH, a set of size at most `ℵ₁` has at most `ℵ₁` countable subsets. -/
+theorem oca_ch_cntSubsets_inj (hCH : CHIn V) (hX : X ∈ V) (hx : HasInjectionIn V X (aleph1In V)) :
+    HasInjectionIn V (cntSubsetsIn V X) (aleph1In V) := size_countable_subsets 0 hCH hX hx
+
+/-- Under CH, there are at most `ℵ₁` countable subsets of `ω₁`. -/
+theorem oca_ch_cntSubsets_aleph1_inj (hCH : CHIn V) :
+    HasInjectionIn V (cntSubsetsIn V (aleph1In V)) (aleph1In V) :=
+  oca_ch_cntSubsets_inj hCH aleph1In_mem (hasInjectionIn_refl aleph1In_mem)
+
+end CountableSubsets
 
 end TopologyByExample.Forcing

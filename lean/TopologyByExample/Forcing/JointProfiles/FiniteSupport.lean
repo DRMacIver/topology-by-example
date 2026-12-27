@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.RandomEscape.Decide
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.CoherentTree.Models

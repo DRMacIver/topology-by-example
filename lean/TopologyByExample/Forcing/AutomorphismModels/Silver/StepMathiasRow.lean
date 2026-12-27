@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BranchingTower.KeptTowers
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
 

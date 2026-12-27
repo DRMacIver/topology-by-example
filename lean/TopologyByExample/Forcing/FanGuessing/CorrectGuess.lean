@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.FanGuessing.GuessTable
 public import TopologyByExample.Forcing.FanGuessing.Late
-public import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.FanGuessing.SlowWidth
 
 /-!

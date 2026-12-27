@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.Tree
 import Mathlib.Algebra.BigOperators.Field
 

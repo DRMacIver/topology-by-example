@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Cofinal repetitions in the second uncountable ordinal

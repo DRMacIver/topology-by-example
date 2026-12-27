@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Forcing.Ambient.Cardinals
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Sentences.Cardinals
 

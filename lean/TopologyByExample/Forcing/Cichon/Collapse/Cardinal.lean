@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.Cichon.Reflection.Hull
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Cardinal parameters in the collapsed ground

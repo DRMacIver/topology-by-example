@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CanjarIteration.Cardinals

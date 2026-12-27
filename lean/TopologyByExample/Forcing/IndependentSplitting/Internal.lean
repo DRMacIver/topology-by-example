@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The independent splitting principle in a transitive model

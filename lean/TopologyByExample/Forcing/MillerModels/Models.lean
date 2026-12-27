@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.MillerModels.Grouping
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

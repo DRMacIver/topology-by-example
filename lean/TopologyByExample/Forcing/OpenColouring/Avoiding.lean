@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.OpenColouring.Covers
 
 /-!

@@ -5,19 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
-import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.Examples.PFADefs
-public import TopologyByExample.Forcing.Internal.ForcingFormula
-public import TopologyByExample.Forcing.Internal.NamePools
+public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.LargeCardinals.StageClosure
+public import TopologyByExample.Forcing.Names.Pools
+public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
 public import TopologyByExample.Forcing.ProperForcingAxiom.Graph
 public import TopologyByExample.Forcing.ProperForcingAxiom.Iteration
 public import TopologyByExample.Forcing.ProperForcingAxiom.Size
+import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The iteration in the ultrapower

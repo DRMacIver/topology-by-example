@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.Components
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The poset for a sequence of closed sets of points

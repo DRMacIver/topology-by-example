@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Catching sequences under the continuum hypothesis

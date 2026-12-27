@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.JointFar.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Meeting dense sets

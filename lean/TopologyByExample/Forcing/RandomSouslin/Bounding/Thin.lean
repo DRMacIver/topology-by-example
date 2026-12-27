@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
 
 /-!

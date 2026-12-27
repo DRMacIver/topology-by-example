@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic

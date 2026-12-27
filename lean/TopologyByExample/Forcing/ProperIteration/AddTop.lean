@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.Boolean.Minimality
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Adding a largest condition

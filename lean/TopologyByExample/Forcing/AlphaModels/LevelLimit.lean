@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelName
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.ProperPreservation.Stages
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Limit stages for a sequence of relations

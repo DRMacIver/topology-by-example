@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
+public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

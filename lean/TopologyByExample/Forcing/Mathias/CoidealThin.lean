@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.ListThinning
 public import TopologyByExample.Forcing.Mathias.Coideal
-public import TopologyByExample.Forcing.Internal.AgreementThin
 
 /-!
 # Thinning coordinates inside a selective coideal

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -17,7 +18,6 @@ import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

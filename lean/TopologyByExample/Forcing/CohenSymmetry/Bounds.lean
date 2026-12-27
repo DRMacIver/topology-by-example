@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
+public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-public import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # Counting countable subsets inside a model of CH

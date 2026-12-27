@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreeNormality.Extension
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
@@ -14,7 +15,7 @@ import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Different.Model
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

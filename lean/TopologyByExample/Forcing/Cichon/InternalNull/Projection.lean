@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Families.RealRead
 public import TopologyByExample.Forcing.Cichon.Localization.Relations
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Projecting Baire functions onto Cantor space inside a model

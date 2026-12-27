@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set with `𝔡 = ℵ₁ < non(ℳ)`

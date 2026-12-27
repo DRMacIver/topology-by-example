@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Primitive recursive functions in an elementary submodel

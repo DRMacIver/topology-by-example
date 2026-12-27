@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Branch.FamilyTest
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Lists
 import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Internal.Choose
+import TopologyByExample.Forcing.Definability.ChoiceTables
 
 /-!
 # Choosing a panel of tree guides

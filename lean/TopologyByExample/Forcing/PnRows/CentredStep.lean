@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.PnRows.CentredOrder
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Centred families and σ-centred iterands

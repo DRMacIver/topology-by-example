@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

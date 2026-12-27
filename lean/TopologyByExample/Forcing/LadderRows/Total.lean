@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.Step
+public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!

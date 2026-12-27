@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 import TopologyByExample.Forcing.RandomExtension.PartitionStage
 
@@ -93,7 +93,7 @@ private theorem eq_of_inTreeBody_singletonTree {x y : ZFSet.{u}} (hx : x ∈ can
   have hxy : x ⊆ y := fun p hp ↦ by
     obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hxf.1 hp)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
-    exact (ZFSet.mem_sep.mp (h _ (str_mem hx (n + 1)) str_subset)).2
+    exact (ZFSet.mem_sep.mp (h _ (initSeg_mem hx (n + 1)) initSeg_subset)).2
       (pair_mem_restrict.mpr ⟨hp, zfNat_mem_iff.mpr n.lt_succ_self⟩)
   refine ZFSet.ext fun p ↦ ⟨fun hp ↦ hxy hp, fun hp ↦ ?_⟩
   obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hyf.1 hp)
@@ -167,10 +167,10 @@ private theorem exists_thin (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}
   obtain ⟨z, hz, hsz, hzD⟩ := h𝒟s s hs
   obtain ⟨n, hn, h⟩ := hKA _ (ZFSet.mem_union.mpr (.inr hzD))
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨m, rfl⟩ := eq_str hz hs hsz
-  refine ⟨str z (max m n), str_mem hz _, str_mono (le_max_left m n), fun ht ↦ ?_⟩
-  exact h _ (hKd.2 _ ht _ (str_mem hz n) (str_mono (le_max_right m n))) (dom_str hz n)
-    (ZFSet.mem_sep.mpr ⟨str_mem hz n, str_subset⟩)
+  obtain ⟨m, rfl⟩ := eq_initSeg hz hs hsz
+  refine ⟨initSeg z (max m n), initSeg_mem hz _, initSeg_mono (le_max_left m n), fun ht ↦ ?_⟩
+  exact h _ (hKd.2 _ ht _ (initSeg_mem hz n) (initSeg_mono (le_max_right m n))) (dom_initSeg hz n)
+    (ZFSet.mem_sep.mpr ⟨initSeg_mem hz n, initSeg_subset⟩)
 
 end Thin
 
@@ -309,12 +309,12 @@ private theorem reads_transfer {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : Reads H y x) : Reads H₂ z x := by
   refine ⟨fun n hn ↦ ?_, fun s₂ hs₂ hsz t ht hst ↦ ?_⟩
   · obtain ⟨s, hs, hsy, t, ht, hdt, hst⟩ := h.1 n hn
-    obtain ⟨m, rfl⟩ := eq_str hy.1 hs hsy
+    obtain ⟨m, rfl⟩ := eq_initSeg hy.1 hs hsy
     obtain ⟨L, hL⟩ := exists_cover hef hdf hed m
-    refine ⟨str z L, str_mem hz.1 L, str_subset, t, ht, hdt,
-      (hH₂ _ (str_mem hz.1 L) t ht).mpr ⟨_, hs, hst, fun i hi ξ _ hiξ ↦ ?_⟩⟩
-    obtain ⟨l, hl, hlξ⟩ := hL i (dom_str hy.1 m ▸ hi) ξ hiξ
-    refine ⟨l, (dom_str hz.1 L).symm ▸ hl, hlξ, fun b _ hb ↦ pair_mem_restrict.mpr ⟨?_, hl⟩⟩
+    refine ⟨initSeg z L, initSeg_mem hz.1 L, initSeg_subset, t, ht, hdt,
+      (hH₂ _ (initSeg_mem hz.1 L) t ht).mpr ⟨_, hs, hst, fun i hi ξ _ hiξ ↦ ?_⟩⟩
+    obtain ⟨l, hl, hlξ⟩ := hL i (dom_initSeg hy.1 m ▸ hi) ξ hiξ
+    refine ⟨l, (dom_initSeg hz.1 L).symm ▸ hl, hlξ, fun b _ hb ↦ pair_mem_restrict.mpr ⟨?_, hl⟩⟩
     exact hz.mem hgf (isOrdinal_omega.isTransitive _ (zfNat_mem_omega L) hl) hlξ
       ((hy.follows m).apply hiξ hb)
   · obtain ⟨s, hs, hst, hc⟩ := (hH₂ s₂ hs₂ t ht).mp hst
@@ -415,7 +415,7 @@ private theorem exists_maps {G : Set ZFSet.{u}}
   obtain ⟨S, hS, hSP, -⟩ := exists_shrink hκ hω (hG.subset hT) hSM hSt ZFSet.sep_subset
     (pos_of_branch M hκ hω hG hg hdM hdi hy hSM hSt fun n ↦ ZFSet.mem_sep.mpr
       ⟨str_mem_of_generic M hκ hω hG hg hT hy n, fun t ht hst ↦
-        hxK t ht (hr.2 _ (str_mem hy.1 n) str_subset t ht hst)⟩)
+        hxK t ht (hr.2 _ (initSeg_mem hy.1 n) initSeg_subset t ht hst)⟩)
   exact ⟨K, hK, hKt, ⟨S, h𝒜 S hSP, fun s hs ↦ ZFSet.sep_subset (hS hs), fun s hs ↦
     (ZFSet.mem_sep.mp (hS hs)).2⟩, hKA⟩
 
@@ -431,7 +431,7 @@ private theorem inTreeBody_of_maps {G : Set ZFSet.{u}}
   refine (inTreeBody_iff_restrict (mem_cantorRealsIn.mp hx).2).mpr fun n ↦ ?_
   obtain ⟨s, hs, hsy, t, ht, hdt, hst⟩ := hr.1 _ (zfNat_mem_omega n)
   have htx := hr.2 s hs hsy t ht hst
-  obtain ⟨m, rfl⟩ := eq_str hy.1 hs hsy
+  obtain ⟨m, rfl⟩ := eq_initSeg hy.1 hs hsy
   have := hK _ (str_mem_of_generic M hκ hω hG hg hS hy m) t ht hst
   rwa [eq_str_dom hx ht htx hdt] at this
 
@@ -488,8 +488,8 @@ private theorem Apart.not_both {N : Set ZFSet.{u}} [TransitiveModel N] {S T x : 
     (h : Apart S T) (hx : x ∈ cantorRealsIn N) (hS : InTreeBody x S) : ¬ InTreeBody x T := by
   obtain ⟨n, hn, h⟩ := h
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  exact fun hT ↦ h _ (hS _ (str_mem hx n) str_subset) (dom_str hx n)
-    (hT _ (str_mem hx n) str_subset)
+  exact fun hT ↦ h _ (hS _ (initSeg_mem hx n) initSeg_subset) (dom_initSeg hx n)
+    (hT _ (initSeg_mem hx n) initSeg_subset)
 
 end RandomPartition
 

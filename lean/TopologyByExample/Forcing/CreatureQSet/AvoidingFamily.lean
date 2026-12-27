@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.CreatureQSet.Class
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Families avoiding small slaloms under CH, and in extensions

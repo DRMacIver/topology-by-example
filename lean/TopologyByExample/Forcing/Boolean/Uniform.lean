@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Definable
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Terms
+public import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!
 # Writing forcing assertions inside another forcing language

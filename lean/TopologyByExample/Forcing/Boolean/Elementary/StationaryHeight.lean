@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # Heights of Skolem hulls

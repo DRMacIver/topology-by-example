@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SmallSplitting.IterationData
 import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.LargeMAModel
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
 

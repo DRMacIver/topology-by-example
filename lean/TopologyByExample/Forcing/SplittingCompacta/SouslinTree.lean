@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.SouslinExtension.Cardinals

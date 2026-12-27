@@ -8,13 +8,13 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.HitSystems.StemIteration
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # A countably compact dense system with a `Q`-set, a Souslin tree and `𝔰 = ℵ₁ < 𝔟`

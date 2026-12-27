@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
-public import TopologyByExample.Forcing.Internal.IndexedSelector
+public import TopologyByExample.Forcing.Definability.ChoiceTables
 import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!

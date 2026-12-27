@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.NoNewReals.Chain
 

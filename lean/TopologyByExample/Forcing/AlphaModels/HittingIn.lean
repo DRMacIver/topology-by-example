@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.Principles.SmallHitting
 
 /-!
 # Small hitting subfamilies in a transitive model

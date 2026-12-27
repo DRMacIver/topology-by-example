@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The tree splitting principle in a transitive model
@@ -103,7 +102,7 @@ structure IsCohesive (M : Set ZFSet.{u}) (w o C : ZFSet.{u}) : Prop where
 
 /-! ### A sentence -/
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private theorem cut_def (s b t : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Cut (ρ s) (ρ b) (ρ t)) :=

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Definable
-public import TopologyByExample.Forcing.Internal.Choose
+public import TopologyByExample.Forcing.Definability.ChoiceTables
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!

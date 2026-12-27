@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Numbering
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.LaverHitting.Names
 
 /-!

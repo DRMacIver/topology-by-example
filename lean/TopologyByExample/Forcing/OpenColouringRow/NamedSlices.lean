@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
-import TopologyByExample.Forcing.Internal.CountableRelation
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.SouslinExtension.Basic

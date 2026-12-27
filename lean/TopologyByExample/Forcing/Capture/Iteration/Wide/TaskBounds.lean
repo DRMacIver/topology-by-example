@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ProjectedRows
-public import TopologyByExample.Forcing.Internal.ProjectionSize
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 
 /-!
 # Common support bounds for two-step readings
@@ -67,9 +67,12 @@ theorem task_bound (ht : T ∈ V) (hr : R ∈ tasks V T wide) :
   have hsmall : SmallIn V F :=
     hasInjectionIn_union_of_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
       (sUnion_mem (dom_mem hm)) (dom_mem (ran_mem hm))
-      (hasInjectionIn_sUnion_of_aleph1 (dom_mem hm) (hc.domain hm) fun _ h ↦
+      (hasInjectionIn_sUnion_of_aleph1 (dom_mem hm) (hasInjectionIn_trans (dom_mem hm) hm
+        aleph1In_mem (hasInjectionIn_domain hm) hc) fun _ h ↦
         small (trans (dom_mem hm) h) (mem_prep.mp (left h)).2.2.1)
-      ((hc.range hm).domain (ran_mem hm))
+      (hasInjectionIn_trans (dom_mem (ran_mem hm)) (ran_mem hm) aleph1In_mem
+        (hasInjectionIn_domain (ran_mem hm))
+        (hasInjectionIn_trans (ran_mem hm) hm aleph1In_mem (hasInjectionIn_range hm) hc))
   have hall : ∀ t ∈ F, dom t ⊆ aleph2In V ∧ IsCountableIn V (dom t) := by
     intro t h
     rcases ZFSet.mem_union.mp h with hl | hr

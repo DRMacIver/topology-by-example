@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.EvadeModel
 import TopologyByExample.Forcing.CohenEscape.Syntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A closed sentence for the evasion principle

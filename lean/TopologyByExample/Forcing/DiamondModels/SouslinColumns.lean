@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Combinatorics.ClubIntersections
+import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

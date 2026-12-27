@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.PPoint.Basic
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # A P-point from an almost-decreasing deciding chain

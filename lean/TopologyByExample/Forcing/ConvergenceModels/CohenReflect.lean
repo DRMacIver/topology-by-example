@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.ConvergenceModels.Closure
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

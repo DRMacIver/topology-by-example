@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth

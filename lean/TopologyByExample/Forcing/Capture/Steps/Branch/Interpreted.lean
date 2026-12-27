@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Horizontal
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Interpreting tree records

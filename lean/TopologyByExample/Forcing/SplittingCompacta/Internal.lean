@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Splitting reals with supports in a transitive model
@@ -67,7 +66,7 @@ from a row of `Y` before `γ`. -/
       ∃ A ∈ M, A ⊆ κ ∧ IsCountableIn M A ∧ ZFSet.pair A E ∈ N) ∧
     SplittingIn M ZFSet.omega (aleph1In M) κ r N ∧ SequenceIn M (aleph1In M) κ N
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private theorem isRel_def (o E : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsRel (ρ o) (ρ E)) :=
   ball E (bex (o + 1) (bex (o + 2) (isPair 1 0 2)))

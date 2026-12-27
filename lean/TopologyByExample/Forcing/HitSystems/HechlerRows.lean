@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.HitSystems.Rows
 public import TopologyByExample.Forcing.HittingRows.Models
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # The Hechler model has a countably compact dense system

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Finite
-public import TopologyByExample.Forcing.Internal.InductiveClosure
+public import TopologyByExample.Forcing.Definability.InductiveClosure
 
 /-!
 # Induction over an internal countably generated closure

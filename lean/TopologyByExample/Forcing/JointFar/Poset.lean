@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.JointFar.Setting
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A poset adding free sequences for a family of relations of being far

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Sacks.Poset
 
 /-!

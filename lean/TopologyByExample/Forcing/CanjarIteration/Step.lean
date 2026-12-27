@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.PPoint.Basic
 
 /-!

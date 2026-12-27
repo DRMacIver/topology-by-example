@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.Cichon
-public import TopologyByExample.Forcing.Bridge.Sentence
+public import TopologyByExample.Forcing.Certificates.Sentence
 
 /-!
 # Statements witnessed by one model

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Closure
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Four sentences about closed subsets of Cantor space

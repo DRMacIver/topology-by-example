@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Certificates.Decode
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # A definable catalogue of finite certificates

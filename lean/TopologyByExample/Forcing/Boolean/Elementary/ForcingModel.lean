@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
 
 /-!
 # Lifting elementary submodels through a ccc order

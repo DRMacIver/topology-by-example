@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
 import TopologyByExample.OpenProblems.Resolved.InternalForms.StrongCones
 import all TopologyByExample.OpenProblems.Resolved.LindelofCones.ConesUniv
@@ -58,54 +59,10 @@ subset `V` such that each member of `Y` which contains `s` and is disjoint from 
           ∃ s' ∈ M, ∃ t' ∈ M, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y) ∧
     FamilySelectionsIn M Y
 
-section Syntax
-
-open PureDelta0
-
-private def SelectAt (T : Set ZFSet.{u}) (a w Y : ZFSet.{u}) : Prop :=
-  ∀ D ∈ T, ∃ F ∈ T, F ⊆ D ∧
-    (∀ n ∈ w, ∃ s ∈ T, (s ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T s n) ∧
-      ∀ b ∈ a, ZFSet.pair n b ∈ F → b ∈ s) ∧
-    ∀ c ∈ a, ∃ k ∈ w, ∀ n ∈ w, k ⊆ n → ZFSet.pair n c ∈ D →
-      ∀ y ∈ Y, c ∈ y → ∃ b ∈ y, ZFSet.pair n b ∈ F
-
-private theorem selectAt_def (a w Y : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SelectAt T (ρ a) (ρ w) (ρ Y)) :=
-  .all (.ex ((subset 0 1).toPureFormula.and
-    ((PureFormula.ball (w + 2) (.ex ((PureFormula.finitePart 0 (a + 4) (w + 4)).and
-      (ball (a + 4) ((pair_mem 2 0 3).imp (mem 0 1))).toPureFormula))).and
-    (ball (a + 2) (bex (w + 3) (ball (w + 4) ((subset 1 0).imp ((pair_mem 0 2 4).imp
-      (ball (Y + 5) ((mem 3 0).imp (bex 0 (pair_mem 2 0 5))))))))).toPureFormula)))
-
-private def Statement (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
-  ∃ Y ∈ T, ((∀ y ∈ Y, y ⊆ a ∧ HasInjectionIn T y w) ∧
-    (∀ z ∈ T, z ⊆ a → (∀ s ∈ T, (s ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T s n) →
-      ∃ y ∈ Y, ∀ b ∈ s, b ∈ y ↔ b ∈ z) → z ∈ Y) ∧
-    (∀ b ∈ a, ∃ y ∈ Y, b ∈ y) ∧ ∀ b ∈ a, ∀ c ∈ a, b ≠ c → ∃ y ∈ Y, ¬(b ∈ y ↔ c ∈ y)) ∧
-    (∀ U ∈ T, (∀ x ∈ U, ∃ s ∈ T, ∃ t ∈ T, x = ZFSet.pair s t ∧
-      (s ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T s n) ∧ t ⊆ a ∧ ∃ n ∈ w, HasInjectionIn T t n) →
-      ∃ V ∈ T, V ⊆ U ∧ HasInjectionIn T V w ∧ ∀ y ∈ Y, ∀ s ∈ T, ∀ t ∈ T, ZFSet.pair s t ∈ U →
-        s ⊆ y → (∀ b ∈ t, b ∉ y) →
-          ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y) ∧ SelectAt T a w Y
-
-private theorem statement_def :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ Statement T (ρ 0) (ρ 1)) :=
-  .ex (((PureFormula.ball 0 ((subset 0 2).toPureFormula.and (PureFormula.hasInjectionIn 0 3))).and
-    ((PureFormula.all ((subset 0 2).toPureFormula.imp (.imp
-      (PureFormula.all ((PureFormula.finitePart 0 3 4).imp
-        (bex 2 (ball 1 ((mem 0 1).iff (mem 0 3)))).toPureFormula)) (mem 0 1).toPureFormula))).and
-    ((ball 1 (bex 1 (mem 1 0))).toPureFormula.and
-    (ball 1 (ball 2 ((eq 1 0).not.imp
-      (bex 2 ((mem 2 0).iff (mem 1 0)).not)))).toPureFormula))).and
-    (lindelof_def.and (selectAt_def 1 2 0)))
-
 /-- A closed sentence expresses the strong principle of Lindelöf cones in each transitive model. -/
 theorem StrongLindelofConesIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ StrongLindelofConesIn M := by
-  obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph1 statement_def
-  exact ⟨φ, h, fun M _ ↦ hφ M⟩
-
-end Syntax
+    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ StrongLindelofConesIn M :=
+  HasSentence.of_uniform (by unfold StrongLindelofConesIn FamilySelectionsIn; uform_auto)
 
 section Universe
 

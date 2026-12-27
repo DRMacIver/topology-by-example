@@ -7,12 +7,13 @@ module
 
 public import TopologyByExample.Forcing.HitSystems.Rows
 public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HitSystems.Mathias
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Models with `𝔰, 𝔟 > ℵ₁` and a countably compact dense system

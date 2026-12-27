@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Finite sequences of nodes as an approximation system

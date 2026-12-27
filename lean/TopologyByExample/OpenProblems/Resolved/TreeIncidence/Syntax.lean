@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Finite incidence in the language of set theory

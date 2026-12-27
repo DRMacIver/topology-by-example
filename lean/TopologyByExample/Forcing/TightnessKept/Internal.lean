@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Codes
+public import TopologyByExample.Forcing.Principles.Coding
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Forcing.TightnessKept.InseparableSteps
 
 /-!

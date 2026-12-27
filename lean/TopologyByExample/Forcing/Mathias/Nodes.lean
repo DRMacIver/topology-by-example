@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Mathias.Basic
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 

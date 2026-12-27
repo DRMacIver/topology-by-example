@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

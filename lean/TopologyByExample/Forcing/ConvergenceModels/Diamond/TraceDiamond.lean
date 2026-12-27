@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceBase
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceSplit
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # The generic function takes every value at the chosen numbers

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.Internal.BoundedClosure
+import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.SouslinExtension.Basic
 

@@ -10,9 +10,9 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 import TopologyByExample.Forcing.TowerAutomorphisms.Follow
 import TopologyByExample.Forcing.TowerAutomorphisms.Names

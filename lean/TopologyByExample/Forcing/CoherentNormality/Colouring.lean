@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentNormality.Finite
 import TopologyByExample.Forcing.CoherentNormality.Sparse
 import TopologyByExample.Forcing.CoherentNormality.Thin
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

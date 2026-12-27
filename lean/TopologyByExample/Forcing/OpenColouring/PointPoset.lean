@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.OpenColouring.Avoiding
 import TopologyByExample.Forcing.Poset.Superset
 

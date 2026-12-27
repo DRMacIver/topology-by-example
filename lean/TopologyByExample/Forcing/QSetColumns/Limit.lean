@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetColumns.Shadow
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 import TopologyByExample.Forcing.ProperIteration.ReflectReals
 import TopologyByExample.Forcing.QSetIteration.Hit

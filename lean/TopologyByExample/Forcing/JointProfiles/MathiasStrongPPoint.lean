@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.Principles.BorelConjecture
 
 /-!
 # The Mathias models without strong P-points

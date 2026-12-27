@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.BranchingTower.Stages
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BranchingTower.Tower
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set over a branching tower with random and Silver reals

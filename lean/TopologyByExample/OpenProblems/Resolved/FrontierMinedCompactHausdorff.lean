@@ -1575,7 +1575,7 @@ certificate backed by Model 6 (`MA(ℵ₁) + NSV`) and Model 1 (`L` / `CH`):
 As for every `SplitByConsistentHypotheses` bundle, this certifies that the statement follows in
 Lean from one ZFC-consistent hypothesis and fails under another; it is not a proof that a
 set-theoretic sentence expressing the statement is independent of ZFC (see
-`TopologyByExample.Forcing.Bridge.Basic`).
+`TopologyByExample.Forcing.Certificates.Basic`).
 
 ## Main results
 

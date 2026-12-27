@@ -9,10 +9,10 @@ public import TopologyByExample.Forcing.MillerModels.CollapseModels
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Theorems.MillerProductPrinciples
 public import TopologyByExample.Theorems.SplittingCompacta.Supports
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.MillerModels.SplittingGrouping
+import TopologyByExample.Forcing.Principles.Miller
 import TopologyByExample.Forcing.SplittingCompacta.CohenOver
 import TopologyByExample.Forcing.SplittingCompacta.Iteration
 import TopologyByExample.Forcing.SplittingCompacta.UniverseModels

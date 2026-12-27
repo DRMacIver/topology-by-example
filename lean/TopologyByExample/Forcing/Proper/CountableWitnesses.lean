@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Proper.CountableGeneric
-public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Ground countable sets of witnesses for a proper generic filter

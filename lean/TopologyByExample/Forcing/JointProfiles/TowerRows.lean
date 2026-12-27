@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Towers and the preservation of rows

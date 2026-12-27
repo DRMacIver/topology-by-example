@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
 public import TopologyByExample.Forcing.HittingRows.QSetModels
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set with Hechler, Cohen and Silver reals

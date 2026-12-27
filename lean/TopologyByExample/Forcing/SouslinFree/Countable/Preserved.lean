@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.LaverHitting.Witness
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Families which catch the rows of a relation with many rows

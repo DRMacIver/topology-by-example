@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTower
-import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Uniformising towers in a transitive model

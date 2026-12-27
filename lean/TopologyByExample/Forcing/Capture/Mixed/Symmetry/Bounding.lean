@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
-import TopologyByExample.Forcing.Internal.ProjectionSize
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
@@ -60,7 +60,7 @@ theorem horPool_small (hCH : CHIn V) {j : ZFSet.{u}} (hj : j ∈ aleph2In V) :
     hasInjectionIn_trans ho hjm h1 (hasInjectionIn_of_selector (P := fun y α ↦ y = oddIdx α)
       ho hjm (by zfdef [definable_oddIdx (V := V)])
       (fun y hy ↦ let ⟨α, hα, h⟩ := mem_oddSet.mp hy; ⟨α, hα, h.symm⟩)
-      (fun _ _ _ h h' ↦ h.trans h'.symm)) hjs
+      (fun _ _ _ _ _ _ h h' ↦ h.trans h'.symm)) hjs
   have hr := size_countable_subsets 0 hCH (prod_mem hjm h2) (size_product 1 hjm h2 hjs
     (size_product 1 h1 h1 (hasInjectionIn_refl h1) (hasInjectionIn_refl h1)))
   have hq := size_countable_subsets 0 hCH (prod_mem ho h1)

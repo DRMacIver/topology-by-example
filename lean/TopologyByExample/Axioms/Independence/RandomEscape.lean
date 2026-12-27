@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CohenEscape
-public import TopologyByExample.Forcing.Bridge.MeagreUniformity
-public import TopologyByExample.Forcing.Bridge.MeagreUniformitySyntax
+public import TopologyByExample.Forcing.Principles.Meagre
 public import TopologyByExample.Forcing.RandomEscape.Model
 
 /-!

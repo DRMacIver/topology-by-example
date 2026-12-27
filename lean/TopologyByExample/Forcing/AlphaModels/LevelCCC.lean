@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Tests for posets with the countable chain condition

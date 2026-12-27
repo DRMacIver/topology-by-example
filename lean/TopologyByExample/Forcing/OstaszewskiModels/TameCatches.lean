@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

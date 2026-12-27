@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Cover
 public import TopologyByExample.Forcing.Unpredictable.Twin
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Unpredictable.Values

@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.AlphaModels.FairGround
 import TopologyByExample.Forcing.AlphaModels.FairMixed
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 

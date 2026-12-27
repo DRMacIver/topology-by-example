@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Evaluation
-public import TopologyByExample.Forcing.Internal.NamePools
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Names.Pools
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Names for sets of reals and their restriction to a stage

@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.FSRandom.Real
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Column gaps from the first bits of iterated random reals

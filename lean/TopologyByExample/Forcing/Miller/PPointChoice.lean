@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.PairSelector
-public import TopologyByExample.Forcing.Internal.Reachability
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Miller.Tree
+public import TopologyByExample.Forcing.Model.Reachability
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.PPoint.Diagonal
 public import TopologyByExample.Forcing.PPoint.Limit

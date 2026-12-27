@@ -13,6 +13,8 @@ public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Iterate
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
@@ -25,7 +27,6 @@ import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.Arithmetic.Choice
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Relations given by bounded formulas are arithmetical

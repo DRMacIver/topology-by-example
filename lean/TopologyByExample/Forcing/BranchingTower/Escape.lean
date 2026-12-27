@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.BranchingTower.Fusion
 public import TopologyByExample.Forcing.BranchingTower.Reading
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Coding along a separated tower keeps escapes

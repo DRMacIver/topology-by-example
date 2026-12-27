@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Points of a compact space and a decreasing sequence of closed sets

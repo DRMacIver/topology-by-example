@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Flow.Scheme
-public import TopologyByExample.Forcing.Internal.Reachability
+public import TopologyByExample.Forcing.Model.Reachability
 
 /-!
 # An internal description of the finite choices

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 import TopologyByExample.Forcing.Arithmetic.Submodel
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Continuous reading of names for the coding forcing

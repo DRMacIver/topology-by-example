@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 import Mathlib.MeasureTheory.Covering.Besicovitch
+import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.DiamondModels.Iteration
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Internal.BoundedClosure
 import TopologyByExample.Forcing.JointProfiles.Profiles
 
 /-!

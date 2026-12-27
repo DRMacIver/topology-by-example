@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.PartitionPromise.Uniformity
 public import TopologyByExample.Forcing.ProperModels.Cohen
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
@@ -26,7 +28,6 @@ import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.HechlerSteps

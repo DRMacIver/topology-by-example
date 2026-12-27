@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.SplittingCompacta.SouslinTree
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.RealisedRandom

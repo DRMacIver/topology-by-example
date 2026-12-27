@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Approximation of active nodes as a catching property

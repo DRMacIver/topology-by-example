@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.SequentialModels.PicFormula
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Total properness of the order which describes a poset

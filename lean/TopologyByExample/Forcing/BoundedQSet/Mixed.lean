@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 public import TopologyByExample.Forcing.PartitionForcing.Test
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Countably many tests for posets with the countable chain condition

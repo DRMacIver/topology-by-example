@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Finite antichains of a tree without uncountable chains

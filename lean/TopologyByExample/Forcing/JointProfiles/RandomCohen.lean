@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.RandomSouslin.Models

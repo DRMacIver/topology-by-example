@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Width
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Filter.Ultrafilter.Basic
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

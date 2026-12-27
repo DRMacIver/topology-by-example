@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.ShortMathias.Model
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.MathiasGround

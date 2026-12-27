@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.Iteration.SequenceIterands

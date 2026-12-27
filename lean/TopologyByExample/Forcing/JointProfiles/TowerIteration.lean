@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
 public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.ProperPreservation.Stages
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Iterations keep towers

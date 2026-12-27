@@ -6,16 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
+public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Boolean.ChainCondition
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.UniformisingRows.ProductModel
 import TopologyByExample.Forcing.UniformisingRows.ProductTower
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 

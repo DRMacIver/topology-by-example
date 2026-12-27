@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.Table
 public import TopologyByExample.Forcing.Boolean.Reading.Transport
-public import TopologyByExample.Forcing.Internal.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Enumerating a named family of sets

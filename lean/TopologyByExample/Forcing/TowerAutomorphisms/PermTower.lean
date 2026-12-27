@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Coherent towers of permutations and nontrivial automorphisms

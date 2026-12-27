@@ -36,7 +36,7 @@ and packages an explicit relative-consistency bundle `ConsistentRelativeToSuperc
 
 What these bundles certify is the relative consistency (and ZFC unprovability) of `pfaSentence`,
 not independence of Lean-level consequences of `SetTheory.PFA`
-(see `TopologyByExample.Forcing.Bridge.Basic`).
+(see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -74,7 +74,7 @@ sentence of a `ConsistentRelativeToSupercompact` bundle. -/
 theorem ConsistentRelativeToSupercompact.not_provable_not {H : Prop}
     (h : ConsistentRelativeToSupercompact H) (M : CTM.{0}) {κ : ZFSet.{0}}
     (hSC : IsSupercompactIn M.carrier κ) : ¬ Provable zfcTheory (.not h.sentence) :=
-  not_provable_not_of_exists_ctm (h.model M hSC)
+  not_provable_zfc_not_of_ctm (h.model M hSC)
 
 /-! ### Order transfers for `SetTheory.IsProper` -/
 

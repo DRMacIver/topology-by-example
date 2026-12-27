@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.BoundedClosure
+public import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 public import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.QSetIteration.Truth
 

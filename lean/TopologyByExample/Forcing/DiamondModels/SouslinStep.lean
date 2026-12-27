@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.SouslinColumns
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # The splitting diamond after forcing with a Souslin tree

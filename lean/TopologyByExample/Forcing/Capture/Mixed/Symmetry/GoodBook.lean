@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
-import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.Iteration.PowerExtension
+import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # Books which give the horizontal profile

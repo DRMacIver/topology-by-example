@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Bridge.MeagreCovering
-public import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Principles.Meagre
 import TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!

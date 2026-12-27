@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 

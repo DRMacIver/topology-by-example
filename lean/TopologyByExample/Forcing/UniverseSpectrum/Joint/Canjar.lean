@@ -13,9 +13,9 @@ public import TopologyByExample.Forcing.PnRows.Thin
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Prepared
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Trees
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

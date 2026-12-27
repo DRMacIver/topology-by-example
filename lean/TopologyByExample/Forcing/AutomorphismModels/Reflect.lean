@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Run
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 
 /-!

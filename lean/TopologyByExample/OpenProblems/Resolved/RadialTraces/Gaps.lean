@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Poset
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

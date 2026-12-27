@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Witnesses
-public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.Principles.SmallHitting
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 import TopologyByExample.Forcing.UnseparatedSteps.FreeSteps
 import TopologyByExample.Forcing.UnseparatedSteps.QSetStages

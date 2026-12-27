@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for dense systems of neighbourhoods
@@ -22,7 +21,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SubOstaszewski
 
-open PureDelta0 SparseAgreementIn TransitiveModel NeighbourhoodSystem
+open PureDelta0 TransitiveModel NeighbourhoodSystem
 
 /-- `F` is the set of all finite sets of pairs in `κ × w`. -/
 @[expose] public def FinAt (T : Set ZFSet.{u}) (w κ F : ZFSet.{u}) : Prop :=

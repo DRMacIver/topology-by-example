@@ -5,16 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
+public import TopologyByExample.Forcing.Principles.SmallSplitting
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import TopologyByExample.Forcing.SmallSplitting.CohenPair
 import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 import TopologyByExample.Forcing.SmallSplitting.Model
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 

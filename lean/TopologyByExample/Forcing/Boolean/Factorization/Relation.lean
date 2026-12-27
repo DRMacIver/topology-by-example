@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Trace
-public import TopologyByExample.Forcing.Internal.NamePools
+public import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # Names of sections read by a generic

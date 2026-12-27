@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
@@ -47,7 +48,7 @@ def Good (a F : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph1In V, (∀ c ∈ a, LevLe c α) ∧ Spread V a F α
 
 /-- The countable subsets of `X`. -/
-def ctbl (X : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (IsCountableIn V) (powersetIn V X)
+abbrev ctbl (X : ZFSet.{u}) : ZFSet.{u} := cntSubsetsIn V X
 
 /-- The set of conditions. -/
 def conds : ZFSet.{u} := ZFSet.pairSep (Good V) (ctbl V (nodes V)) (ctbl V (proms V))
@@ -107,12 +108,11 @@ theorem proms_mem : proms V ∈ V :=
       (powersetIn_mem prod_mem')
 
 /-- The elements of `ctbl V X` are the countable subsets of `X` in the model. -/
-theorem mem_ctbl (hX : X ∈ V) : a ∈ ctbl V X ↔ a ∈ V ∧ a ⊆ X ∧ IsCountableIn V a := by
-  rw [ctbl, ZFSet.mem_sep, mem_powersetIn hX, and_assoc]
+theorem mem_ctbl (hX : X ∈ V) : a ∈ ctbl V X ↔ a ∈ V ∧ a ⊆ X ∧ IsCountableIn V a :=
+  mem_cntSubsetsIn hX
 
 /-- The set of countable subsets is in the model. -/
-theorem ctbl_mem (hX : X ∈ V) : ctbl V X ∈ V :=
-  sep_mem_of_definable definable1_isCountableIn (powersetIn_mem hX)
+theorem ctbl_mem (hX : X ∈ V) : ctbl V X ∈ V := cntSubsetsIn_mem hX
 
 /-- The relation between the two parts of a condition is definable. -/
 theorem definable2_good : Definable2 V (Good V) := by

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Coding names for subsets by one countable set per element

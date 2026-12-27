@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ModelProfiles
-public import TopologyByExample.Forcing.Internal.FiniteSubsets
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.NSVTower.Conditions
+public import TopologyByExample.Forcing.NSVTower.FiniteSubsets
 public import TopologyByExample.Forcing.NSVTower.Stabilise
 
 /-!

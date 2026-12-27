@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Realised
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set and a partition with `𝔡 = non(ℳ) = ℵ₁`

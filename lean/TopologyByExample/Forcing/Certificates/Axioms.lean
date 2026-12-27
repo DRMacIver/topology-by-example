@@ -9,7 +9,10 @@ public import TopologyByExample.Forcing.Cohen.AlephTwoModel
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
-import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Cohen.AlephOmega
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 
 /-!
 # Independence of statements on the continuum and `ω₁`

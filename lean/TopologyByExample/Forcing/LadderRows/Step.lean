@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Club
+public import TopologyByExample.Forcing.Combinatorics.PressingDown
 public import TopologyByExample.Forcing.LadderRows.Poset
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.TreePoset.Params

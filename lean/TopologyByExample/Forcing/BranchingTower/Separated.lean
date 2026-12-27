@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Separated rows

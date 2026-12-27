@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
+public import TopologyByExample.Forcing.Principles.Miller
+public import TopologyByExample.Forcing.Principles.SmallHitting
 public import TopologyByExample.Forcing.ProperModels.Assembly
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.BoundedLocalization.Models

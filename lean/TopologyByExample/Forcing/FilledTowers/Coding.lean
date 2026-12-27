@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Normal
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

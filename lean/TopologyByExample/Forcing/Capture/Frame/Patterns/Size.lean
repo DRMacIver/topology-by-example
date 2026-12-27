@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Preparation
-public import TopologyByExample.Forcing.Internal.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
 
 /-!
 # Sizes of the preparation and the pattern orders

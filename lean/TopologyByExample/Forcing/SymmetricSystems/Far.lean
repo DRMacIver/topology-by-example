@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 

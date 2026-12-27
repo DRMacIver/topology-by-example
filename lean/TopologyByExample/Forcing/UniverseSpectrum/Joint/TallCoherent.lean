@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
 public import TopologyByExample.Forcing.Tall.Tree
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallCoherentStage
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.HereditaryRows.Martin
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

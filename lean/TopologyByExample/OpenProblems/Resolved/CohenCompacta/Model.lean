@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Sentences.Cardinals

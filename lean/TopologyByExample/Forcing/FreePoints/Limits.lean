@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

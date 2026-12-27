@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

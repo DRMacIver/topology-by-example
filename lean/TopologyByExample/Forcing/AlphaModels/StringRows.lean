@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.AlphaModels.StringSplitting
 import TopologyByExample.Forcing.AlphaModels.SummableModels
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Models without Souslin trees and without small hitting subfamilies

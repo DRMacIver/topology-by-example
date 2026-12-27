@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.ToPoints
 public import TopologyByExample.Forcing.FarRelationRows.Ultra
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.NoNewReals.Chain
 

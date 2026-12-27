@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Bridge
 public import TopologyByExample.Forcing.ProperTreeAxiom.Model
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Consistency of the proper forcing axiom for a Souslin tree

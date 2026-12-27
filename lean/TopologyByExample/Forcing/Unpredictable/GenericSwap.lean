@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Crossing
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Unpredictable.Choose
 import TopologyByExample.Forcing.Unpredictable.NameRelation

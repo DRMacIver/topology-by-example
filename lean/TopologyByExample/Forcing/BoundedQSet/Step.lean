@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 public import TopologyByExample.Forcing.TreePoset.Model
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

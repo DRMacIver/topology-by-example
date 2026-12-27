@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetColumns.Shadow
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Infinite sets almost contained in sections of a code

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomEscape.Induction
 public import TopologyByExample.Forcing.RandomEscape.Order
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

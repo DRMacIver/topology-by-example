@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Names of small relations in a wide iteration

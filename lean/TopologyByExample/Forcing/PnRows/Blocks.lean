@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!

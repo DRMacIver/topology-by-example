@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OCAZFC.Bound
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Square.Density
 
 /-!

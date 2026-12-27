@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
@@ -17,7 +18,6 @@ import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Mathias forcing, uncountable `Q`-sets and compact dense systems

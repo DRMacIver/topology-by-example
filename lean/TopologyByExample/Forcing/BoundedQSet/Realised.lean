@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set with `𝔡 = non(ℳ) = ℵ₁`

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Code
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
 public import TopologyByExample.Forcing.Capture.Signs.SignedGuides.StampLabel
-public import TopologyByExample.Forcing.Internal.RelationClosure
+public import TopologyByExample.Forcing.Definability.InductiveClosure
 
 /-!
 # Computing the labels of an ultrafilter tree

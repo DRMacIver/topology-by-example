@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MillerModels.StageGrouping
 public import TopologyByExample.Forcing.MillerModels.GroupingIterands
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
+public import TopologyByExample.Forcing.MillerModels.StageGrouping
+public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!

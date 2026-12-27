@@ -10,9 +10,8 @@ public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.JointProfiles.Keep
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!
@@ -110,7 +109,7 @@ theorem RandomReadingsAt.mono {M N : Set ZFSet.{u}} [TransitiveModel M] [Transit
 
 section Syntax
 
-open PureDelta0 SparseAgreementIn CanjarIteration
+open PureDelta0 CanjarIteration
 
 /-- Prove that a formula built from variables is uniformly definable. -/
 local macro "pure_formula" : tactic => `(tactic| repeat' ((try beta_reduce); first

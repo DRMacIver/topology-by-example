@@ -5,11 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Axioms.Independence.Club
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Principles.Coding
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Ideal
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 
 /-!
 # Transporting subsets of a coded type

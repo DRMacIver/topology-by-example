@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
+public import TopologyByExample.Forcing.Principles.SmallSplitting
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.SmallSplitting.Model
 import TopologyByExample.Forcing.SmallSplitting.PairRow

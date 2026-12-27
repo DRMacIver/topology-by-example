@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # Reading a subset of a ground model set from a branch

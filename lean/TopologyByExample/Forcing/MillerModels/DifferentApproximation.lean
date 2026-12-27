@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
+public import TopologyByExample.Forcing.Principles.Miller
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FSRandom.Real
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.StringMeasure.Weight

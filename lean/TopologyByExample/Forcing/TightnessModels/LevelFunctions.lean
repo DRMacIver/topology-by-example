@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Partial functions which increase along a tower and avoid small slaloms

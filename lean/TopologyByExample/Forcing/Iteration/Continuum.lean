@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Iteration.CHStages
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # The continuum after a countable-support iteration over CH

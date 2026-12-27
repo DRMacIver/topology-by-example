@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Forcing with wide trees

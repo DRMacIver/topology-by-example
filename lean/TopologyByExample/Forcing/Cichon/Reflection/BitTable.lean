@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Charts
 public import TopologyByExample.Forcing.Cichon.Reflection.Problems
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
 
 /-!

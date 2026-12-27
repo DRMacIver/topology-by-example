@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The fan guessing principle in a transitive model
@@ -99,7 +98,7 @@ structure IsCorrect (M : Set ZFSet.{u}) (w o S V e B δ f x : ZFSet.{u}) : Prop 
 
 /-! ### A sentence -/
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private theorem starts_def (δ u : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Starts (ρ δ) (ρ u)) :=
   bex δ (bex (u + 1) (bex 0 (isPair 2 0 (u + 3))))

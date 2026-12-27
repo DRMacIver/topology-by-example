@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Label.Density
 public import TopologyByExample.Forcing.Boolean.Total.Embedding
 public import TopologyByExample.Forcing.Boolean.Total.Reading
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.NoNewReals.MixName
 
 /-!

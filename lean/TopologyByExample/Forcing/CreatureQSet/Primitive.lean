@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Computability.Primrec.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Model.DependentChoice
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Primitive recursive functions in transitive models

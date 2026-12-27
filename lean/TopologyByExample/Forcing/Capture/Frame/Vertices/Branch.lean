@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Forest
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Meeting countably many dense sets in a countable forest

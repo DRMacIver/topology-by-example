@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
@@ -15,7 +16,6 @@ import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.Unsplit
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Localisation below one bound with `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)`

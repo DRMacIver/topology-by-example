@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.Bookkeeping
 public import TopologyByExample.Forcing.Boolean.Reading.DirectSystem
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # `ω₂` closure and transfer theorems for coherent direct limits

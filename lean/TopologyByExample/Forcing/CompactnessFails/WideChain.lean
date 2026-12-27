@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.CompactnessFails.WideStage
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SubOstaszewski.Iteration
 
 /-!

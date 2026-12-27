@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Theorems.PointFamilies.Principle
-import TopologyByExample.Forcing.InternalForms.Codes
+import TopologyByExample.Forcing.Principles.Coding
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Point families in a transitive model

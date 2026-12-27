@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Limit
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Iteration.Splice
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 import TopologyByExample.Forcing.Unpredictable.Trace
 
 /-!

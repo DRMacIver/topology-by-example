@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Preservation.KappaCCCardinals
-import TopologyByExample.Forcing.Internal.NamePools
+import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 
 /-!
 # Small forcing keeps supercompact cardinals

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
 public import TopologyByExample.Forcing.PartitionForcing.Different.Model
 import TopologyByExample.Forcing.ConvergenceRows.PartitionCoding

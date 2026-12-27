@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.AddOmegaTwo.Poset
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Martin's axiom at `ℵ₁` in extensions with no new `ω₁`-sequences

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.Proper.Basic
 import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Isomorphic posets

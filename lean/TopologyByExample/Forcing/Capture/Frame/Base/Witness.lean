@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.Capture.Frame.Base.Predictions
+public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.BorelConjecture.Criteria
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Keeping a candidate counterexample to Borel's conjecture

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Indexed
 public import TopologyByExample.Forcing.Boolean.Reading.PowerCatalog
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Transport of name catalogs along injections

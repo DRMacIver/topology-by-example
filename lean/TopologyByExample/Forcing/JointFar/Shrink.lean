@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointFar.Usable
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.SouslinFree.Catch
 

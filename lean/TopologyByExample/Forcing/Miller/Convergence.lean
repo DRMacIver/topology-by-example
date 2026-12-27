@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Data.Fin.SuccPred
 public import TopologyByExample.Forcing.Cardinals.Cardinality
-public import TopologyByExample.Forcing.Internal.AgreementThin
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Combinatorics.ListThinning
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Convergence of sequences of finite families of reals

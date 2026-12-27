@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
-public import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Strategies in the ground model

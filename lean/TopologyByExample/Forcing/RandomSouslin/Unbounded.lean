@@ -99,10 +99,6 @@ theorem IsCofinalAleph1In.mono {J K : ZFSet.{u}} (h : IsCofinalAleph1In M J) (hJ
 theorem isCofinalAleph1In_aleph1In : IsCofinalAleph1In M (aleph1In M) := fun γ hγ ↦
   ⟨_, isLimitOrdinal_aleph1In.2.2 γ hγ, ZFSet.mem_insert _ _⟩
 
-/-- Membership is transitive on the countable ordinals. -/
-theorem mem_aleph1In_trans {α β γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) (h1 : α ∈ β) (h2 : β ∈ γ) :
-    α ∈ γ := (isOrdinal_aleph1In.mem hγ).isTransitive _ h2 h1
-
 /-- If countably many definable pieces cover an unbounded set, one of them is unbounded. -/
 theorem IsCofinalAleph1In.exists_fibre {J C : ZFSet.{u}} (hJ : IsCofinalAleph1In M J) (hJM : J ∈ M)
     (hJs : J ⊆ aleph1In M) (hC : C ∈ M) (hCc : IsCountableIn M C)

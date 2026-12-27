@@ -5,5 +5,5 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableSetsAlephOne
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.OpenColouring.Statement

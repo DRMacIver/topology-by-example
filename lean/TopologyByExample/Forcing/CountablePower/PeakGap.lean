@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.CountablePower.Relative
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Internal.InfiniteSets
 public import TopologyByExample.Forcing.PowerFunction.PeakCertificate
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Cardinals.InfiniteSets
+import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Large countable powers of `ℵ_ω` with a peak of the power function

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Formulas for a small basis and its covers

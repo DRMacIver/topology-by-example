@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Functions on finite sets which are caught by sequences

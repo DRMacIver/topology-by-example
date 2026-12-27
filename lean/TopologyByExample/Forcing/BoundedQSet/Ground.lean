@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # The tower in the ground model

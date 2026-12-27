@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
 public import TopologyByExample.Forcing.RandomGuess.PureArith
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Sequences which hit all large sets of natural numbers

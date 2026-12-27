@@ -11,11 +11,11 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.AlphaModels.FairGround
 import TopologyByExample.Forcing.AlphaModels.FairMixed
 import TopologyByExample.Forcing.AlphaModels.SummableReals
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

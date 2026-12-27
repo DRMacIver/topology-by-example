@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.OpenColouring.PointPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Internal.FiniteSubsets
 import TopologyByExample.Forcing.Iteration.NamedPoset
+import TopologyByExample.Forcing.NSVTower.FiniteSubsets
 import TopologyByExample.Forcing.OpenColouring.SigmaClosed
 
 /-!

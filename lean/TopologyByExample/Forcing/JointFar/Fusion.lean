@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointFar.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
 import TopologyByExample.Forcing.JointFar.Step
 import TopologyByExample.Forcing.NoNewReals.Chain

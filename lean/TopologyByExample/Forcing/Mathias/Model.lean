@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Mathias.Souslin
 public import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 

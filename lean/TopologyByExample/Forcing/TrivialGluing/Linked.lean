@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.TrivialGluing.Separable
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.RandomTreeIteration.Copy
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # `σ`-linked posets preserve escaping pairs

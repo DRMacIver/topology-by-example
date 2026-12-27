@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.OmegaOneRandom.Evaluation
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomExtension.Borel
@@ -103,9 +104,9 @@ theorem exists_eq_pointFilter {G : Set ZFSet.{u}}
     have hs : M.carrier ⊆ (M.extend (randomPoset M.carrier κ hκ hω) hG).carrier :=
       subset_genericExtension _ hG.one_mem
     obtain ⟨y, hy⟩ := exists_along hgN (hs heM) hg.1 hei.1
-    have hw (l : ℕ) : word (along x e) l = str y l :=
+    have hw (l : ℕ) : word (along x e) l = initSeg y l :=
       hy.eq_str hg.1 hei.1 (word_mem _ _) (hgx ▸ follows_word hei x l) (dom_word _ l)
-    have h1 : ZFSet.pair e T ∈ pointFilter M hκ hω x ↔ ∀ n, str y n ∈ T := by
+    have h1 : ZFSet.pair e T ∈ pointFilter M hκ hω x ↔ ∀ n, initSeg y n ∈ T := by
       have h2 : x ∈ randomSet (ZFSet.pair e T) ↔ ∀ n, word (along x e) n ∈ T := by
         rw [randomSet_pair]
         exact Iff.rfl

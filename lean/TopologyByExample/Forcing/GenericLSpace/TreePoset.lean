@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.GenericLSpace.FiniteTrees
-public import TopologyByExample.Forcing.Internal.Naturals
+public import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.SubOstaszewski.Internal

@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.OneSidedCoding.WideGood
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Wide trees preserve rows with at most two elements

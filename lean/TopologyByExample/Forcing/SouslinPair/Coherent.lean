@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
-public import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Combinatorics.DiamondStar
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.PairSelector
+import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PPoint.LimitRelations
 import TopologyByExample.Forcing.Square.ChainStep
 

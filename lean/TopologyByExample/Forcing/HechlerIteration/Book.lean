@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 public import TopologyByExample.Forcing.Iteration.UniformForces
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Finite support iterations of definable forcing

@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import TopologyByExample.Forcing.BoundedQSet.Decide
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.TreePoset.Iso

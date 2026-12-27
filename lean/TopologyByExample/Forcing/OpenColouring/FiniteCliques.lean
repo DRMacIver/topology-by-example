@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.OpenColouring.BadSlices
 import Mathlib.Data.Finset.Sort
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Combinatorics.DeltaSystem
-import TopologyByExample.Forcing.Internal.CountableRelation
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

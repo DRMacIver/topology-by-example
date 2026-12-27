@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
 public import TopologyByExample.Forcing.Proper.CountableCover
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Reading ccc forcing names via `ForcingPoset.readRelation`

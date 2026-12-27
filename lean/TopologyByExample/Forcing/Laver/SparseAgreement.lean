@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Preservation.CCC
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Thinning predense relations in ccc forcing

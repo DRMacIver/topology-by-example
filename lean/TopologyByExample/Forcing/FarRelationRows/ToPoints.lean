@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.FarRelationRows.Families
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The closed sets given by a decreasing sequence

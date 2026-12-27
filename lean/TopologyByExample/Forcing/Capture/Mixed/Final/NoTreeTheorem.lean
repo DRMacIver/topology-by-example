@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Capture.Mixed.Final.NoTreeProof
 public import TopologyByExample.Forcing.Capture.Mixed.Final.ReflectCut
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
-import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # No binary Souslin tree in the last extension

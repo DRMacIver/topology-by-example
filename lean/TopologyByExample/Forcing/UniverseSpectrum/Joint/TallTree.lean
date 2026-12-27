@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tall.Tree
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallSigma
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

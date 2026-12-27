@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.SouslinFree.Catch
 

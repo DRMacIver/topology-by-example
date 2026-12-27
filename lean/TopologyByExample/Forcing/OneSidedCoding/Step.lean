@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OneSidedCoding.Extend
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
