@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CohenSymmetry.Finite
