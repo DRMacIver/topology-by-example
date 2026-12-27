@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Wip.FiniteT0ReductionGroupKleinAmalgam
+public import TopologyByExample.Theorems.PresentationExamples.FiniteT0ReductionGroupKleinAmalgam
 public import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
