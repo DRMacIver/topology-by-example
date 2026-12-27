@@ -36,7 +36,6 @@ combinations:
   - [countable-homeomorphism-group, homogeneous, ~bihomogeneous, ~uniquely-homogeneous, ~homeomorphism-fixed-point-property, compact, connected]
   - [abelian-homeomorphism-group, compact-open-homeo-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~t2, ~compact, connected]
   - [~torsion-homeomorphism-group, ~finitely-many-orbits, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, compact, connected, ~metrizable]
-  - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~countable-dense-homogeneous, compact, ~connected]
   - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~compact]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~metrizable]
   - [~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, t2, connected]
@@ -128,6 +127,15 @@ in the compact-open topology on the homeomorphism group.
 
 ### Double transitivity and interchanges
 
+Consider the [Cantor cube](../spaces/cantor-cube-continuum/index.md) and the
+[power of a split Cantor compactum](../spaces/split-cantor-continuum-power/index.md),
+both with $\mathfrak c$ factors. Both spaces are compact, disconnected and
+[strongly $2$-homogeneous](../theorems/homogeneous-totally-separated-implies-strongly-2-homogeneous.md).
+Each admits a [shift of infinite order](../families/split-cantor-powers/values/not-torsion.md).
+Neither is [countable dense homogeneous](../theorems/continuum-power-not-cdh.md).
+The cube [admits a compatible group law](../spaces/cantor-cube-continuum/admits-topological-group-structure.md),
+while the split power [admits none](../families/split-cantor-powers/values/not-group.md).
+
 Can any of the following occur?
 
 * $X$ is Hausdorff and strongly $2$-homogeneous with a countably infinite
@@ -146,8 +154,6 @@ Can any of the following occur?
 * $X$ is Hausdorff and strongly $2$-homogeneous with a homeomorphism of infinite
   order and the homeomorphism fixed-point property, without being strongly locally
   homogeneous.
-* $X$ is compact and disconnected, is strongly $2$-homogeneous, admits a
-  homeomorphism of infinite order, and fails countable dense homogeneity.
 * $X$ is [bihomogeneous](../properties/bihomogeneous.md) and strongly locally
   homogeneous but not strongly $2$-homogeneous, and has the homeomorphism
   fixed-point property.
