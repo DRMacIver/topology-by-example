@@ -34,7 +34,7 @@ open Conj5PolishCutSubgroup
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem compactOpen_polish [LocallyCompactSpace X] [SecondCountableTopology X] [T2Space X]
+theorem compactOpen_polish [LocallyCompactSpace X] [SecondCountableTopology X]
     {Y : Type*} [TopologicalSpace Y] [PolishSpace Y] : PolishSpace C(X, Y) := by
   let := TopologicalSpace.upgradeIsCompletelyMetrizable Y
   infer_instance
@@ -58,7 +58,7 @@ theorem range_cutHom (p q : Coordinate → X) : range (cutHom p q) = cutSet p q 
   exact ⟨fun ⟨f, h⟩ ↦ ⟨f, f.continuous, h⟩, fun ⟨f, hf, h⟩ ↦ ⟨⟨f, hf⟩, h⟩⟩
 
 theorem locallyCompact_obstruction [LocallyCompactSpace X]
-    [SecondCountableTopology X] [T2Space X] {p q : Coordinate → X}
+    [SecondCountableTopology X] {p q : Coordinate → X}
     (h : (subgroup : Set Bits) ⊆ cutSet p q) : ¬ cutSet p q ⊆ covered := by
   have : PolishSpace C(X, Scalar) := compactOpen_polish
   rw [← range_cutHom] at h ⊢
