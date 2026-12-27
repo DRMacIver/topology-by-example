@@ -62,7 +62,7 @@ theorem AlwaysFits.robust {M : CTM.{u}} {book A F₀ F α : ZFSet.{u}} (hb : boo
   have hc := h K hK
   rw [← h1] at hN hc hRO hO h0 ⊢
   rcases hc with ⟨hs, e, he, hc⟩ | ⟨-, e, he, hc⟩
-  · exact robust_null hc hs hO hS ⟨_, h0⟩ he (hsub hA) hN hRO
+  · exact robust_null hc hs hO hS he (hsub hA) hN hRO
   · exact hc.robust hO he hRO (hsub hA) hN
 
 /-- The iteration, with or without the ccc posets with countable traces, whose final model fills all

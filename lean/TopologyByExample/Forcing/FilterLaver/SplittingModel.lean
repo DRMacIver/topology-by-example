@@ -76,8 +76,8 @@ theorem eventuallySplits_iteration (M : CTM.{u}) {book A : ZFSet.{u}} (hb : book
     exact hN.robust_of_traces hC hQ hQt
   · exact hc.robust hO he nameValue_subset hC hN
   · exact hc.robust hX hS hO he nameValue_subset hC hN
-  · exact hN.robust_of_test hC fun _ hn _ hnm hpm hnp _ hex ↦ exists_test_sets hc hs hO hv
-      ⟨∅, omega_subset_aleph1In ZFSet.omega_zero⟩ hO he hn hnm hpm hnp nameValue_subset hex
+  · exact hN.robust_of_test hC fun _ hn _ hnm hpm hnp _ hex ↦ exists_test_sets hc hs hO hv hO he hn
+      hnm hpm hnp nameValue_subset hex
 
 /-- The iteration, with or without the ccc posets with countable traces, whose final model fills all
 sequential families and has an uncountable `Q`-set and `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`. The iterands are
