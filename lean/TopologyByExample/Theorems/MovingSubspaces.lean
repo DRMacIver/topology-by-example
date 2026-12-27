@@ -110,4 +110,11 @@ theorem MovesFibres.hasConnectedBasisAt_base_iff
   exact (congrArg HasConnectedBasisAt eq.symm).to_iff.trans
     (h.hasConnectedBasisAt_iff ho ⟨p.val.1, hp⟩ ⟨p.val.2, hz⟩)
 
+
+/-- Restrict a chart to a smaller set of parameters. -/
+theorem MovesFibres.mono {G : Set (P × X)} {D E : Set P} {S : Set X} {H : P → X ≃ₜ X}
+    (h : MovesFibres G D S H) (he : E ⊆ D) : MovesFibres G E S H :=
+  ⟨h.continuousOn.mono (prod_mono he Subset.rfl),
+    h.continuousOn_symm.mono (prod_mono he Subset.rfl), fun b hb ↦ h.mem b (he hb)⟩
+
 end TopologyByExample
