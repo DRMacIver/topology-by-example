@@ -3214,7 +3214,8 @@ positive side.
 The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
 settles the signs of $\alpha_1$ and $\alpha_{1.5}$
 for $C_p([0,\omega_1])$ and several spaces built from it. Including
-these signs adds 2,342,912 outputs to each combined count above. In the
+these signs adds 2,342,912 outputs to each combined count above, which become
+14,034,966,528 and 22,387,098,368. In the
 [101-coordinate calculation](covers/orbit101.json) these two signs
 become neutral in three inputs, and the 546 inputs compress to
 512 distinct terms. In the split by the H-space property, seven inputs

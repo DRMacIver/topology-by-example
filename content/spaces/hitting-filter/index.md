@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HittingFilter.Space required_pos_ch
-  module: TopologyByExample.Theorems.HittingFilterSpace
+  module: TopologyByExample.Spaces.HittingFilterSpace
 forms:
   subject: the almost discrete space from a hitting ideal
 ---

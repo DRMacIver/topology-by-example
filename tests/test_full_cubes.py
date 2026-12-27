@@ -1389,8 +1389,8 @@ def _check_doubled_star_refinements(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (12_376_358_912, 13_976_344_576, 12_320_079_872)
-        assert coarse_count + fine_count - overlap == 14_032_623_616
+        assert (coarse_count, fine_count, overlap) == (12_378_374_144, 13_978_687_488, 12_322_095_104)
+        assert coarse_count + fine_count - overlap == 14_034_966_528
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
