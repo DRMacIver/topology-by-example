@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.GradedFull.Projection
 public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 public import TopologyByExample.Forcing.TestSystems.Stages
 import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Guarded conditions at limits of countable support iterations
@@ -245,34 +246,15 @@ theorem extends_of_succ (S : CSIterSpec M κ) (h : Ctx M.carrier θ N I J e H)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hsucc : ∀ γ (hγ : γ ∈ κ), γ ∈ N → Extends S N I J e H (ZFSet.mem_insert_of_mem _ hγ) →
       Extends S N I J e H (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), α ∈ N → Extends S N I J e H hα := by
-  intro α
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    intro hα hαN
-    have ha := csIter_isOrdinal S hα
-    have hακ : α ⊆ κ := by
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), α ∈ N → Extends S N I J e H hα := fun hα ↦
+  PartitionForcing.stage_induction_of_limit (C := fun α hα ↦ α ∈ N → Extends S N I J e H hα)
+    (fun γ hγ _ ih hN ↦
+      have hγN := LaverHitting.predecessor h.model hN
+      hsucc γ hγ hγN (ih hγN))
+    (fun α hα hl ih hαN ↦ extends_limit h (hS.earlier h.model hα (by
       rcases ZFSet.mem_insert_iff.mp hα with rfl | hακ
       · exact fun _ h ↦ h
-      · exact (csIter_isOrdinal S (ZFSet.mem_insert κ κ)).isTransitive _ hακ
-    change Extends S N I J e H hα
-    rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with hl | hl
-    · refine extends_limit h (hS.earlier h.model hα hακ hαN) hl fun δ hδ hd hδN ↦ ?_
-      exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ hδN
-    push Not at hl
-    obtain ⟨γ, hg, hnot⟩ := hl
-    have heq : α = insert γ γ := by
-      rcases (ZFSet.isOrdinal_succ (ha.mem hg)).mem_trichotomous ha with h | h | h
-      · exact (hnot h).elim
-      · exact h.symm
-      rcases ZFSet.mem_insert_iff.mp h with hEq | hlt
-      · exact (ZFSet.mem_irrefl α (hEq ▸ hg)).elim
-      exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
-    subst α
-    have hγ := csIter_subset_kappa S hα hg
-    have hγN : γ ∈ N := LaverHitting.predecessor h.model hαN
-    change Extends S N I J e H (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
-    exact hsucc γ hγ hγN (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
-      (ZFSet.mem_insert_of_mem _ hγ) hγN)
+      · exact (csIter_isOrdinal S (ZFSet.mem_insert κ κ)).isTransitive _ hακ) hαN) hl
+      fun k hk h ↦ ih k h hk) S _ hα
 
 end TopologyByExample.Forcing.GradedFull

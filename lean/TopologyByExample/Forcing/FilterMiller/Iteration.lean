@@ -55,19 +55,9 @@ theorem souslin_of_steps {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
       ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
         IsBinarySouslinTreeIn ((M.extend _ hK).extend _ hH).carrier T) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  refine stage_induction (fun _ _ hG ↦ souslin_zero hprop hT hTS hG) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ souslin_limit hprop hT hTS hne hl
-      (fun k hk hk' ↦ ih k hk hk') hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  have hs := hS γ hγ K hK (ih K hK) H hH
-  revert hs
-  generalize M.extend _ hJ = A at he ⊢
-  generalize (M.extend _ hK).extend _ hH = B at he ⊢
-  obtain ⟨A, hA, hA'⟩ := A
-  obtain ⟨B, hB, hB'⟩ := B
-  obtain rfl : A = B := he
-  exact id
+      IsBinarySouslinTreeIn (M.extend _ hG).carrier T :=
+  ProperPreservation.extension_induction (C := fun N ↦ IsBinarySouslinTreeIn N.carrier T) hTS hS
+    fun _ _ hne hl ih _ hG ↦ souslin_limit hprop hT hTS hne hl ih hG
 
 /-- The iteration of the forcing with big families preserves Souslin trees. -/
 theorem iter_souslin {T : ZFSet.{u}} (hT : T ∈ M.carrier)

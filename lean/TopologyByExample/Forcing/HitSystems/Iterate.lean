@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HitSystems.Limit
-import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Iterations which keep systems with hits
@@ -28,12 +28,6 @@ open TransitiveModel PPointLimit PartitionForcing
 
 variable {w : ℕ∞} {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- The property depends only on the members of the model. -/
-theorem IsHitIn.congr {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
-    (h : IsHitIn w N T) (he : N' = N) : IsHitIn w N' T := by
-  subst he
-  exact h
-
 /-- **Iterations.** A proper countable support iteration keeps the hits of a system if each iterand
 does so over the extension at its stage. -/
 theorem isHitIn_iteration (hw1 : 1 ≤ w) (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
@@ -43,14 +37,9 @@ theorem isHitIn_iteration (hw1 : 1 ≤ w) (hprop : CSIterAllProper M S) (hT : T 
       IsHitIn w (M.extend _ hK).carrier T → ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
         IsHitIn w ((M.extend _ hK).extend _ hH).carrier T) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsHitIn w (M.extend _ hG).carrier T := by
-  refine stage_induction (fun h0 G hG ↦ ?_) (fun γ hγ hs ih G hG ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ ?_) S
-  · have he := ProperPreservation.extend_zero h0 hG
-    exact hf.congr he
-  · obtain ⟨hK, H, hH, he⟩ := ProperPreservation.exists_split_restrict hγ hs hG
-    exact (hS γ hγ _ hK (ih _ hK) H hH).congr he
-  · exact isHitIn_limit hw1 hprop hT h hne hl ih hG
+      IsHitIn w (M.extend _ hG).carrier T :=
+  ProperPreservation.extension_induction (C := fun N ↦ IsHitIn w N.carrier T) hf hS
+    fun _ _ hne hl ih _ hG ↦ isHitIn_limit hw1 hprop hT h hne hl ih hG
 
 /-- The theorem on iterations for full systems. -/
 theorem isFullIn_iteration (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Track
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Preserving hitting sets at limits of countable support iterations
@@ -68,29 +69,8 @@ theorem extension_of_succ (S : CSIterSpec M κ) (hlim : ∀ γ ∈ κ, insert γ
     (hsucc : ∀ γ (hγ : γ ∈ κ),
       ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ hγ) →
       ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ConditionalExtension J M S E hα := by
-  intro α
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    intro hα
-    have ha := csIter_isOrdinal S hα
-    change ConditionalExtension J M S E hα
-    rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
-    · refine extension_limit (S := S) (hβ := hα) h (fun δ hδ hd ↦ ?_)
-      exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ
-    push Not at h
-    obtain ⟨γ, hg, hnot⟩ := h
-    have heq : α = insert γ γ := by
-      rcases (ZFSet.isOrdinal_succ (ha.mem hg)).mem_trichotomous ha with h | h | h
-      · exact (hnot h).elim
-      · exact h.symm
-      rcases ZFSet.mem_insert_iff.mp h with hEq | hlt
-      · exact (ZFSet.mem_irrefl α (hEq ▸ hg)).elim
-      exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
-    subst α
-    have hγ := csIter_subset_kappa S hα hg
-    change ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
-    exact hsucc γ hγ (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
-      (ZFSet.mem_insert_of_mem _ hγ))
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ConditionalExtension J M S E hα := fun hα ↦
+  PartitionForcing.stage_induction_of_limit (C := fun _ h ↦ ConditionalExtension J M S E h)
+    (fun γ hγ _ ↦ hsucc γ hγ) (fun _ _ hl ih ↦ extension_limit hl fun k hk h ↦ ih k h hk) S _ hα
 
 end TopologyByExample.Forcing.IndexedRows

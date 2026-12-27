@@ -15,7 +15,8 @@ import TopologyByExample.Forcing.CompactLSpaces.ApproximationWide
 import TopologyByExample.Forcing.NoNewReals.Successor
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Iterations which keep approximation systems tight
@@ -42,12 +43,6 @@ namespace Approximation
 
 variable {M : CTM.{u}} {κ J O C L R : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- Tightness depends only on the members of the model. -/
-theorem IsTight.congr {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
-    (h : IsTight N J O L R) (he : N' = N) : IsTight N' J O L R := by
-  subst he
-  exact h
-
 /-- **Iterations.** A proper countable support iteration keeps a system tight if each iterand keeps
 tight systems tight. -/
 theorem isTight_iteration (hprop : CSIterAllProper M S) (h : IsApprox M.carrier J O C L R)
@@ -55,16 +50,11 @@ theorem isTight_iteration (hprop : CSIterAllProper M S) (h : IsApprox M.carrier 
     (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
       KeepsTight (M.extend _ hK) ((csIterStageQ M S hγ).eval hK)) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsTight (M.extend _ hG).carrier J O L R := by
-  refine stage_induction (fun h0 G hG ↦ ?_) (fun γ hγ hs ih G hG ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ ?_) S
-  · have he := ProperPreservation.extend_zero h0 hG
-    exact hf.congr he
-  · obtain ⟨hK, H, hH, he⟩ := ProperPreservation.exists_split_restrict hγ hs hG
-    exact (hS γ hγ _ hK _ _ _ _ _
-      (h.mono (subset_genericExtension _ hK.one_mem) (aleph1_stage hprop _ hK))
-        (ih _ hK) H hH).congr he
-  · exact isTight_limit hprop h hne hl ih hG
+      IsTight (M.extend _ hG).carrier J O L R :=
+  ProperPreservation.extension_induction (C := fun N ↦ IsTight N.carrier J O L R) hf
+    (fun γ hγ _ hK ih _ hH ↦ hS γ hγ _ hK _ _ _ _ _
+      (h.mono (subset_genericExtension _ hK.one_mem) (aleph1_stage hprop _ hK)) ih _ hH)
+    fun _ _ hne hl ih _ hG ↦ isTight_limit hprop h hne hl ih hG
 
 /-- The iterands with promises keep tight systems tight. -/
 theorem supplies_promise_keepsTight (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :

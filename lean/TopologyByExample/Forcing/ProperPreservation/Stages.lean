@@ -21,6 +21,7 @@ the extension at a stage and that at every later stage.
 ## Main results
 
 * `PartitionForcing.stage_induction`: induction along the stages of an iteration.
+* `extension_induction`: induction along the extensions at the stages of an iteration.
 * `ProperPreservation.exists_split_restrict`: the extension at a successor stage.
 * `ProperPreservation.holdsBetween_of_steps`: relations between the extensions at two stages.
 
@@ -96,6 +97,16 @@ theorem stage_induction {C : ∀ β : ZFSet.{u}, β ∈ insert κ κ → Prop}
         exact hs γ (csIter_subset_kappa S hβ hg) hβ
           (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) γ rfl _)
 
+/-- Induction along the stages of an iteration, when the limit step includes the empty stage. -/
+theorem stage_induction_of_limit {C : ∀ β : ZFSet.{u}, β ∈ insert κ κ → Prop}
+    (hs : ∀ γ (hγ : γ ∈ κ) (h : insert γ γ ∈ insert κ κ),
+      C γ (ZFSet.mem_insert_of_mem κ hγ) → C (insert γ γ) h)
+    (hl : ∀ β (hβ : β ∈ insert κ κ), (∀ k ∈ β, insert k k ∈ β) →
+      (∀ k ∈ β, ∀ hk, C k hk) → C β hβ) (S : CSIterSpec M κ) :
+    ∀ β (hβ : β ∈ insert κ κ), C β hβ :=
+  stage_induction (fun h ↦ hl _ h (fun _ h ↦ (ZFSet.notMem_empty _ h).elim)
+    fun _ h ↦ (ZFSet.notMem_empty _ h).elim) hs (fun β hβ _ ↦ hl β hβ) S
+
 /-- The only condition at stage zero is empty. -/
 theorem stage_zero {h : ∅ ∈ insert κ κ} {p : ZFSet.{u}} (hp : p ∈ (P S h).P) : p = ∅ := by
   have hs := (mem_csIterP S h).mp hp
@@ -164,6 +175,26 @@ theorem extend_zero (h : ∅ ∈ insert κ κ) (hG : IsGeneric (P S h) G) :
     exact ⟨fun hp ↦ hG.subset hp, fun hp ↦
       ((stage_zero hp).trans (stage_zero (P S h).one_mem_P).symm) ▸ hG.one_mem⟩
   exact he ▸ (P S h).P_mem
+
+/-- **Induction along the extensions of an iteration.** A property of the ground model which passes
+from the extension at each stage to its extension by the iterand, and to the extensions at limit
+stages, holds for the extensions at all stages. -/
+theorem extension_induction {C : CTM.{u} → Prop} (h0 : C M)
+    (hs : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
+      C (M.extend _ hK) → ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
+        C ((M.extend _ hK).extend _ hH))
+    (hl : ∀ β (hβ : β ∈ insert κ κ), β ≠ ∅ → (∀ k ∈ β, insert k k ∈ β) →
+      (∀ k ∈ β, ∀ (hk : k ∈ insert κ κ) K (hK : IsGeneric (P S hk) K), C (M.extend _ hK)) →
+        ∀ G (hG : IsGeneric (P S hβ) G), C (M.extend _ hG)) :
+    ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G), C (M.extend _ hG) := by
+  have congr {N N' : CTM.{u}} (he : N.carrier = N'.carrier) (h : C N') : C N := by
+    obtain ⟨A, hA⟩ := N
+    obtain ⟨B, hB⟩ := N'
+    obtain rfl : A = B := he
+    exact h
+  refine stage_induction (fun h G hG ↦ congr (extend_zero h hG) h0) (fun γ hγ h ih J hJ ↦ ?_) hl S
+  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
+  exact congr he (hs γ hγ K hK (ih K hK) H hH)
 
 /-- The relation `R`, which may depend on the generic filter at stage `d`, holds between the
 extensions at the stages `d` and `k`. -/
