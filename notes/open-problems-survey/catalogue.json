@@ -7886,7 +7886,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.13, p. 431; Ch. 44 (Pestov), Question 34, p. 446",
       "axioms_or_forcing_note": "ZFC open; proved for all abelian Polish groups by Gao and Pestov; a positive answer for Homeo_+([0, 1]) would refute Question 6.12.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved in ZFC. A cyclic unitary representation of a countable free group and the closure of the paired homomorphisms give the quotient in TBE-OP-0227. The equivalence transfers it to every prescribed infinite-dimensional separable complex Hilbert space.",
       "rank": 165,
       "id": "TBE-OP-0165"
     },
@@ -9678,7 +9678,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.10, p. 458",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Gao and Pestov proved every abelian Polish group is a quotient of a Hilbert-representable Polish group; the nonabelian case (with Homeo_+([0,1]) as a test case) remains open.",
+      "status_notes": "Proved in ZFC, including the nonabelian case. The subgroup can be taken closed. The resulting quotient also settles TBE-OP-0165 via the existing equivalence.",
       "rank": 227,
       "id": "TBE-OP-0227"
     },
