@@ -201,7 +201,8 @@ lemma chord_le (i r s : ℤ) : ‖D.η (i + s * D.h) - D.η (i + (s + 1) * D.h)�
   have b4 := D.one_le_β (i + (r + 1) * D.h) hm2
   refine le_of_sq_le_sq (h1.trans ?_) (by positivity)
   rw [mul_pow]
-  have : D.β (i + r * D.h) (m * D.nm) * D.β (i + (r + 1) * D.h) (m * D.nm) ≤ 2 ^ 2 := by nlinarith
+  have : D.β (i + r * D.h) (m * D.nm) * D.β (i + (r + 1) * D.h) (m * D.nm) ≤ 2 ^ 2 := by nlinarith only [b1,
+      b2, b3]
   exact mul_le_mul_of_nonneg_right this (sq_nonneg _)
 
 lemma exp_chord (a b : ℝ) : ‖exp (a * Complex.I) - exp (b * Complex.I)‖ = ‖exp (Complex.I * ((b - a : ℝ) : ℂ)) - 1‖ := by
@@ -321,16 +322,16 @@ lemma far (hC : 1 ≤ C) (hk : 16 * (C + 7) + 80 ≤ D.k) (i r : ℤ) (hgap : 2 
     have h4 : 1 - ε ≤ ‖lam ^ m‖ := by
       have := norm_sub_norm_le (1 : ℂ) (-lam ^ m)
       rw [norm_one, norm_neg, sub_neg_eq_add, add_comm (1 : ℂ)] at this; linarith
-    nlinarith [norm_nonneg (lam ^ m)]
+    nlinarith only [hε0, h4]
   have h5 : ‖g u - lam ^ m‖ ≤ 1 / 4 := by
     have h6 : ‖g u - lam ^ m‖ ^ 2 ≤ 1 / 16 := by
       have h7 : (1 - ‖g u‖ ^ 2) * (1 - ‖lam ^ m‖ ^ 2) ≤ 1 * (2 * ε) := by
         have h8 : 0 ≤ 1 - ‖lam ^ m‖ ^ 2 := by
-          have := hg1 0 (by simp); rw [hg0] at this; nlinarith [norm_nonneg (lam ^ m)]
+          have := hg1 0 (by simp); rw [hg0] at this; nlinarith only [this, norm_nonneg (lam ^ m)]
         have h9 : 0 ≤ 1 - ‖g u‖ ^ 2 := by
-          have := hg1 u (by rw [hun]; norm_num); nlinarith [norm_nonneg (g u)]
-        gcongr; nlinarith [norm_nonneg (g u)]
-      nlinarith
+          have := hg1 u (by rw [hun]; norm_num); nlinarith only [this, norm_nonneg (g u)]
+        gcongr; nlinarith only []
+      linarith only [hε1, h2, h7]
     exact le_of_sq_le_sq (by linarith) (by norm_num)
   have h6 : ‖J u + u‖ ≤ 5 / 32 := by
     have e1 : J u + u = u * ((g u - lam ^ m) + (lam ^ m + 1)) := by rw [hgu]; ring
@@ -351,8 +352,8 @@ lemma far (hC : 1 ≤ C) (hk : 16 * (C + 7) + 80 ≤ D.k) (i r : ℤ) (hgap : 2 
     rw [← e1, e2] at this
     linarith [norm_add_le (J u + u) (w - J u)]
   rw [← hv, h9, hun] at h7
-  have h11 : 1 - ‖D.I i (m * D.nm) u‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg (D.I i (m * D.nm) u)]
-  nlinarith
+  have h11 : 1 - ‖D.I i (m * D.nm) u‖ ^ 2 ≤ 1 := by nlinarith only []
+  nlinarith only [h7, h10]
 
 /-- **(6.3)**, the arcs between consecutive ends -/
 theorem gap (hC : 1 ≤ C) : ∃ C₃ : ℝ, 1 ≤ C₃ ∧ ∀ (D : Data C) (i r : ℤ), D.t i (r + 1) - D.t i r ≤ C₃ / D.k := by
@@ -400,7 +401,7 @@ theorem gap (hC : 1 ≤ C) : ∃ C₃ : ℝ, 1 ≤ C₃ ∧ ∀ (D : Data C) (i 
     rw [h3]
     calc π * (2 / π * (b / 2)) ≤ π * (2 * π / D.k) := by gcongr
       _ = 2 * π ^ 2 / D.k := by ring
-      _ ≤ 20 / D.k := by gcongr; nlinarith
+      _ ≤ 20 / D.k := by gcongr; nlinarith only [hpi, hpi3]
   rcases le_or_gt a π with h | h
   · refine (h20 a ha0.le h hch).trans ?_
     gcongr; linarith
@@ -489,8 +490,8 @@ theorem lemma_6_4 (hC : 1 ≤ C) : ∃ C₅ : ℝ, 1 ≤ C₅ ∧ ∀ (D : Data 
       have h4 : 1 - ‖D.I i (D.k * D.nm) v‖ ≤ X := by
         have := norm_sub_norm_le e (D.I i (D.k * D.nm) v); rwa [he, D.norm_η] at this
       have h5 := D.maps i (D.k * D.nm) v hvlt
-      nlinarith [norm_nonneg (D.I i (D.k * D.nm) v)]
-    have h4 : 1 / (D.k : ℝ) ≤ 1 - ‖v‖ ^ 2 := by rw [hv]; nlinarith
+      nlinarith only [hX0, h4]
+    have h4 : 1 / (D.k : ℝ) ≤ 1 - ‖v‖ ^ 2 := by rw [hv]; nlinarith only [h1k, h1k0]
     have h5 : X ^ 2 * (1 / D.k) ≤ 2 * (c / D.k) ^ 2 * (2 * X) := by
       calc X ^ 2 * (1 / D.k) ≤ X ^ 2 * (1 - ‖v‖ ^ 2) := by gcongr
         _ ≤ 2 * ‖e - v‖ ^ 2 * (1 - ‖D.I i (D.k * D.nm) v‖ ^ 2) := h2
