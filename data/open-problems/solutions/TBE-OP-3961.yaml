@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3961
+resolution: disproved
+date: '2026-12-26'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Amplifier.op3961
+points: 60
+notes: >-
+  No in ZFC. Arhangel’skiĭ, Recent Progress II, Problem 6.21(b), p. 30. The PT
+  property here asks for real-valued extension to the Gδ-closure in the Raĭkov
+  completion. The proof also rules out a compatible group law on the Dieudonné
+  completion extending the given one. Modify Deklan Webster’s TBE-OP-0473 row
+  tests by adding a nonzero test on later rows with finite exceptions. Take the
+  product with the countably supported binary subgroup. Independent row values
+  in the square, together with the exception bits, define a clopen set whose
+  indicator would violate uniform control along a compact cube if extended.

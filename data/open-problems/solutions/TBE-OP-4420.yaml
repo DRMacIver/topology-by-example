@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4420
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QGroup.op4420
+notes: >-
+  Yes in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Problem 6.9.3, second part, p. 395. Adapt the translation
+  argument of Deklan Webster for TBE-OP-4414. For x in the closure of U,
+  choose pₙ in shrinking q-neighborhoods Vₙ of the identity with x pₙ Vₙ₊₁
+  contained in U. Their intersection H is a closed Gδ submonoid. For h in H,
+  use a cluster point y of its powers, then a cluster point of y h⁻ⁿ,
+  to prove that h⁻¹ belongs to H. A cluster point z of the pₙ is in H,
+  so xH = xzH lies in the closure of U.
+  The printed problem does not state the Tychonoff hypothesis of the
+  catalogue. The argument needs only regularity; the Hausdorff
+  nonregular case is not addressed.

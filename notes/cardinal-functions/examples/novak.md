@@ -111,8 +111,9 @@ different. The usual infinite floors apply to both.
 The catalogue uses universal questions. The point choices must satisfy
 the hypotheses of [the paired extent problem](novak-powers.md).
 
-* TBE-OP-11198 asks if every choice gives χ(T) ≤ 2^𝔠. For the specified
-  example this bound is equivalent to w(T) = 2^𝔠.
+* TBE-OP-11198 asked if every choice gives χ(T) ≤ 2^𝔠. In fact every choice
+  gives χ(T) > 2^𝔠, so w(T) = χ(T) > 2^𝔠 for the specified example. The
+  exact value, at most 2^(2^𝔠), is not determined here.
 * TBE-OP-11199 asks if every choice gives ψ(T) = ℵ₀. Equivalently, at
   each p the sets in I_p should admit a countable cover of X minus p.
 
@@ -123,8 +124,9 @@ Indeed T is separable but has spread 2^𝔠, ruling out regularity by the
 standard regular weight bound. Thus the theorem for countably compact
 regular spaces with Gδ points does not settle the second problem.
 Restriction of a base to the principal points controls the original
-character as above. It leaves open the cofinality of the newly acquired
-neighbourhoods. The complements of the open neighbourhoods obtained by
+character as above. It says nothing about the cofinality of the newly
+acquired neighbourhoods, for which the bound χ(T) > 2^𝔠 needs a different
+argument (see the solution of TBE-OP-11198). The complements of the open neighbourhoods obtained by
 splitting the large separated family are particularly unhelpful as a
 lower bound for χ, since every point already has one neighbourhood that
 sees only countably many labels. An attempt to count the needed

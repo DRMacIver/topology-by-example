@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2302
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpPi.op2302
+notes: >-
+  No in ZFC. V. V. Tkachuk, Condensations of Cp(X) onto σ-compact
+  spaces, Applied General Topology 10 (2009), Problem 4.9, p. 47,
+  https://doi.org/10.4995/agt.2009.1786, also A Cp-Theory Problem
+  Book, vol. 2, Open Problem 4.6.11. Take a continuum-sized discrete
+  space. One real coordinate of its function space parametrizes a
+  polygonal path of interval products and countably many markers. Each
+  new vertex inserts a smaller product in one sampled from an earlier
+  segment and turns on a fresh marker. The last positive marker
+  recovers the parameter. Large markers force all output coordinates
+  near the corresponding vertex. A dense family of samples then makes
+  marker cylinders alone a π-base on the image.

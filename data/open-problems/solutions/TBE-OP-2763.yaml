@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2763
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpPerfect.perfect
+notes: >-
+  Yes in ZFC. Tkachuk, Vol. 2, Problem 4.3.3, p. 542. For each closed set in
+  the full space take uniform thickenings of radii tending to zero. The relative
+  closures of their traces on the uniformly dense subspace are G-delta sets.
+  Deklan Webster's countable box lemma for normal dense subspaces then gives
+  countably many coordinates testing membership in all these closures. Clamping
+  a function to a narrow band around a member of the original closed set shows
+  that those coordinates detect the closed set itself. Countable projections
+  therefore give both normality and the G-delta property.

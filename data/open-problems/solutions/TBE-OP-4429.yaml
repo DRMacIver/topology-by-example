@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4429
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SurfaceGroups.klein_proved
+points: 60
+notes: >-
+  The homeomorphism group of the Klein bottle is minimal in the
+  compact-open topology. See de la Nuez González, arXiv:2210.17280v3,
+  Theorem 0.3. The formal proof uses polygonal approximation, parity
+  and explicit local motions on surface charts.

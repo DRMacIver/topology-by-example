@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3571
+resolution: literature_resolution
+side: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: "2026-12-26"
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TorsionCharacters.op3571
+notes: >-
+  Yes in ZFC for the catalogue statement. This is the torsion case of
+  Dikranjan, Lewis, Loth and Mader, A Distinguished Subgroup of Compact
+  Abelian Groups, Axioms 11 (2022), Proposition 11,
+  https://doi.org/10.3390/axioms11050200. The finite subgroup retract
+  assumption is unnecessary. The continuous characters induce the
+  topology and take values in the countable group of roots of unity.

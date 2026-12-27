@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2216
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp2216
+points: 60
+notes: >-
+  An explicit subspace of the unit square has compact vertical fibers.
+  Every countable compact subset of the interval lifts to a compact
+  set, yet no compact subset projects onto the entire interval.
+  This is the planar form of Michael’s Question 1.1(a).

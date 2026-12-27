@@ -187,6 +187,18 @@
     printed page + 6. Chapters are single-author articles with their own
     conventions on separation axioms.
 
+- id: tree-watson-1993-two-moore-manifolds
+  kind: reference
+  authors: [I. J. Tree, W. S. Watson]
+  title: Two Moore manifolds
+  year: 1993
+  publisher: Topology and its Applications 51(1), 27–39
+  url: https://doi.org/10.1016/0166-8641(93)90012-3
+  notes: >-
+    Constructs a locally compact, locally connected, pseudonormal Moore space
+    which is not metrizable, and a pseudocompact one under the continuum
+    hypothesis. Only the abstract was consulted.
+
 - id: willard
   kind: reference
   authors:
@@ -1392,6 +1404,17 @@
     pages, year) checked against Crossref/Springer. That its Example 1 is the total-ideal
     construction whose finite-zero patterns the bounded part of Bell's ladder space uses is the
     upstream proof's attribution, not checked against the paper.
+
+- id: baillif-2025-non-metrizable-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: Non-metrizable manifolds and contractibility
+  year: 2025
+  publisher: Applied General Topology 26(1), 303–339
+  url: https://doi.org/10.4995/agt.2025.21796
+  notes: >-
+    Section 5, pp. 315–316 describes the Prüfer surface on an arbitrary
+    subset of the axis and recalls its contractibility.
 
 - id: baillif-mo-124458
   kind: reference
@@ -3646,3 +3669,62 @@
   pages: 107–122
   url: https://topology.nipissingu.ca/tp/reprints/v36/tp36009.pdf
   notes: Checked the statement and proof of Proposition 5.5.
+
+- id: bell-1981-combinatorial-principle
+  kind: reference
+  authors: [Murray G. Bell]
+  title: On the combinatorial principle P(c)
+  year: 1981
+  journal: Fundamenta Mathematicae
+  volume: '114'
+  pages: 149–157
+  doi: 10.4064/fm-114-2-149-157
+  url: https://doi.org/10.4064/fm-114-2-149-157
+
+- id: ulrich-2018-streamlined
+  kind: reference
+  authors: [Douglas Ulrich]
+  title: A streamlined proof of p = t
+  year: 2018
+  url: https://arxiv.org/abs/1810.09426v1
+
+- id: kojman-pcf
+  kind: reference
+  authors: [Menachem Kojman]
+  title: "The A,B,C of pcf: a companion to pcf theory, part I"
+  year: 1995
+  url: https://arxiv.org/abs/math/9512201v1
+
+- id: kojman-shelah-dowker
+  kind: reference
+  authors: [Menachem Kojman, Saharon Shelah]
+  title: "A ZFC Dowker space in ℵω+1: an application of pcf theory to topology"
+  year: 1995
+  url: https://arxiv.org/abs/math/9512202v1
+
+- id: rudin-1955-dowker
+  kind: reference
+  authors: [Mary Ellen Rudin]
+  title: Countable paracompactness and Souslin’s problem
+  year: 1955
+  journal: Canadian Journal of Mathematics
+  volume: '7'
+  pages: 543–547
+  doi: 10.4153/CJM-1955-058-8
+  url: https://doi.org/10.4153/CJM-1955-058-8
+
+- id: bardyla-osipov-2020
+  kind: reference
+  authors: [Serhii Bardyla, Alexander Osipov]
+  title: On regular κ-bounded spaces admitting only constant continuous mappings into T₁ spaces of pseudo-character ≤ κ
+  year: 2020
+  url: https://arxiv.org/abs/1912.10423v2
+
+- id: fontanella-velickovic-2011
+  kind: reference
+  authors: [Laura Fontanella, Boban Veličković]
+  title: Oscillations and their applications in partition calculus
+  year: 2011
+  publisher: arXiv
+  url: https://arxiv.org/abs/1110.0614v1
+  notes: 'Version 1, 4 October 2011. Section 4 treats oscillations along a scale and colourings that realise arbitrary finite matrices.'

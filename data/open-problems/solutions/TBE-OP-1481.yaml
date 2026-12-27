@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1481
+resolution: literature_resolution
+side: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpFreeSequence.op1481
+notes: >-
+  Yes in ZFC. Arhangel'skii's question in Tkachuk, A Cp-Theory Problem
+  Book, Functional Equivalencies, Open Problem 4.5.13, p. 659.
+  More generally, for compact Hausdorff X and compact Y whose finite
+  powers are countably tight, an embedding of Cp(X) in Cp(Y) forces
+  countable tightness of X. A free sequence of length ω₁ would yield
+  finite coordinate tests of the inverse having a common length and
+  precision on a cofinal set. Near a cluster tuple, countable tightness
+  gives a countable family of late tests in conflict with one finite
+  test for the forward embedding at zero. Apply the catalogue's
+  Arhangel'skii–Ponomarev theorem to the dyadic compactum. The result
+  also follows from O. Okunev, Tightness of compact spaces is preserved
+  by the t-equivalence relation, Comment. Math. Univ. Carolin. 43
+  (2002), 335–342, Theorem 1.3 and Corollary 1.4, which give
+  t(Y) ≤ t(X) for compact X and Y when Cp(Y) embeds in Cp(X), by a
+  different argument.

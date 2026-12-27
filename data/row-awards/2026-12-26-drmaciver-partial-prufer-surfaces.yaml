@@ -1,0 +1,17 @@
+id: 2026-12-26-drmaciver-partial-prufer-surfaces
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-2230-b89af400a
+head_snapshot: 2026-12-26-2305-150eec6c6
+delta_bits_mature: 0.034210
+points: 102
+commit: "150eec6c6"
+notes: >-
+  David R. MacIver directed the work of #1851 (Codex), merged in #1976. It
+  constructs partial Prüfer surfaces over sets of boundary lines and settles
+  further properties of the full Prüfer half-plane. This is the only change
+  to the theory between the two measurements.

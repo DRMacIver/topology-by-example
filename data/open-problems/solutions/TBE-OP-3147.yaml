@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3147
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpTail.op3147
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 55, p. 113,
+  https://doi.org/10.82665/qagt.41.2_75. Restricted to a countable subset
+  of X, a dense countably compact family maps onto the entire countable
+  cube. Lift the indicators of successive tails of an enumeration.
+  A cluster function of the lifts vanishes at the enumerated points and
+  stays large where all the lifts are large. This gives locally finite
+  open neighbourhoods of the points, hence a continuous interpolation
+  operator on the countable cube. Its image is compact. A cellular
+  family is countable and its basic refinements use only countably many
+  coordinates, so one such compact image meets every member.

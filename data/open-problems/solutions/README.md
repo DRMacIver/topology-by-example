@@ -43,6 +43,13 @@ Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogu
   answer with an ordinary problem's two halves). Such questions are usually follow-ups
   (`follow_up_to`) of a plain statement `Q` that is scored in the ordinary way.
 
+## Who gets the award
+
+If several people solve the same problem, the award goes to whoever first had a complete, valid Lean proof
+on GitHub, in this repository or a fork, going by GitHub's record of when it was pushed. Opening a draft
+pull request as soon as a proof is complete makes that date easy to see. The full rule is in
+[`docs/agents/merge-open-prs.md`](../../../docs/agents/merge-open-prs.md#3-adjudicate-open-problem-priority-clashes).
+
 ## Points (bounties)
 
 Every open problem in `notes/open-problems-survey/catalogue.json` carries a fixed

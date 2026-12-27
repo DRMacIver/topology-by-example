@@ -1,0 +1,25 @@
+problem_id: TBE-OP-2352
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Marker.op2352
+notes: >-
+  No in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Problem 5.5.1, p. 328. One Boolean group is countably
+  tight and the other is countable, hence σ-compact. For a family of proper
+  sets, take the group of finite subsets of its index set. A neighborhood
+  at zero allows indices whose labels contain a prescribed finite test.
+  Lindelöf finite powers of a Michael modification give countable tightness
+  for the group from its open sets. Pair them with finite unions of basic
+  Euclidean windows on an uncountable set of isolated points. Rectangles
+  meeting the diagonal finitely yield open sets witnessing uncountable
+  o-tightness in the product. Uses Okunev and Tamano, Lindelöf powers and
+  products of function spaces, Proc. Amer. Math. Soc. 124 (1996), 2905–2916.
+  The pairing of the two families is close to O. Okunev, A remark on the
+  tightness of products, Comment. Math. Univ. Carolin. 37 (1996), 397–399,
+  Theorem 1, which shows that countable tightness can fail for a product
+  with a countable second factor.
