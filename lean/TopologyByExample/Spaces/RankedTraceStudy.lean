@@ -19,6 +19,7 @@ public import TopologyByExample.Spaces.RankedTraceSymmetry
 public import TopologyByExample.Spaces.RankedTraceTight
 public import TopologyByExample.Spaces.RankedTraceUniversal
 public import TopologyByExample.Spaces.RankedTraceWeight
+public import TopologyByExample.Spaces.TraceSeqTransfer
 
 /-!
 # Analytic trace extensions
