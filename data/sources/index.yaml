@@ -1018,6 +1018,23 @@
   notes: >-
     Contemporary Mathematics, volume 84. Bibliographic details checked on the
     title and copyright pages. The author is also commonly written Todorčević.
+- id: juhasz-shelah-1986-how-large
+  kind: reference
+  authors: [István Juhász, Saharon Shelah]
+  title: How large can a hereditarily separable or hereditarily Lindelöf space be?
+  year: 1986
+  journal: Israel Journal of Mathematics
+  volume: 53
+  number: 3
+  pages: 355–364
+  doi: 10.1007/BF02786567
+  url: https://shelah.logic.at/papers/231/
+  notes: >-
+    Theorem 1 uses a matrix of bits to obtain dual spaces in Cantor
+    cubes. One has hereditarily separable finite powers and the other
+    has hereditarily Lindelöf finite powers. The latter is dense in its
+    ambient cube, giving the weight computation on pages 358–359.
+
 - id: juhasz-kunen-rudin-1976
   kind: reference
   authors: [I. Juhász, K. Kunen, M. E. Rudin]
