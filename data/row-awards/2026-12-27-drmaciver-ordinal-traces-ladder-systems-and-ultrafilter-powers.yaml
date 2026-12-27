@@ -1,0 +1,19 @@
+id: 2026-12-27-drmaciver-ordinal-traces-ladder-systems-and-ultrafilter-powers
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-1315-2d7575e47
+head_snapshot: 2026-12-27-1454-3727cb474
+delta_bits_mature: 0.032032
+points: 96
+commit: "3727cb474"
+notes: >-
+  David R. MacIver directed all the work between the two measurements
+  (Codex), merged in #2107. The spaces and theorems are from #1875, #1887,
+  #1986, #1992, #1998, #1999, #2001, #2004, #2014, #2035, #2036 and #2041:
+  ordinal trace extensions and function groups, ladder systems, permutation
+  groups, powers of ultrafilters, bounded finite subsets, ranked supports,
+  split Cantor powers and labelled Cantor patches.
