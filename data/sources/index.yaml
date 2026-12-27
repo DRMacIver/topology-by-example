@@ -674,6 +674,17 @@
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
 
+- id: galindo-recoder-tkachenko-2010
+  kind: reference
+  authors: [Jorge Galindo, Luis Recoder-Núñez, Mikhail Tkachenko]
+  title: Nondiscrete P-groups can be reflexive
+  year: 2010
+  url: https://arxiv.org/abs/1002.4730v1
+  notes: >-
+    The introduction reports Leptin’s discrete bidual example.
+    The first paragraphs of sections 3 and 7 give the underlying
+    finite-support group and the surrounding questions.
+
 - id: reznichenko-sipacheva-2025-weird
   kind: reference
   authors: [Evgenii Reznichenko, Ol’ga Sipacheva]
