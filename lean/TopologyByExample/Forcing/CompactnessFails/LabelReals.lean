@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.CompactnessFails.LabelBook
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
 /-!
@@ -86,59 +84,28 @@ theorem not_meagreUniformity_and_not_meagreCovering {J : ZFSet.{u}} (hJM : J ∈
       HasInjectionIn M.carrier A (aleph1In M.carrier) :=
     hasInjectionIn_trans hA hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
   -- A family of `ℵ₁` subsets of a countable set belongs to a model with generic stems over it.
-  have key {A 𝒜 : ZFSet.{u}} (hA : A ∈ M.carrier) (hc : IsCountableIn M.carrier A)
-      (h𝒜 : 𝒜 ∈ (M.extend _ hG).carrier)
-      (hs : 𝒜 ⊆ powersetIn (M.extend _ hG).carrier A)
-      (hi : HasInjectionIn (M.extend _ hG).carrier 𝒜 (aleph1In (M.extend _ hG).carrier)) :
-      ∃ N : Set ZFSet.{u}, ∃ _ : TransitiveModel N, M.carrier ⊆ N ∧
-        N ⊆ (M.extend _ hG).carrier ∧ (∀ X ∈ 𝒜, X ∈ N) ∧
-          ∃ S ∈ (M.extend _ hG).carrier, IsStems N (levels J) S := by
-    subst hLJ
-    obtain ⟨γ, hγ, hγX⟩ := I.exists_stage hb hbf rfl (h.ccc hdW hL hTP hTc hT _ _) hG hA (hwi hA hc)
-      h𝒜 (fun X hX ↦ ((mem_powersetIn (hsub hA)).mp (hs hX)).2) hi
-    obtain ⟨β, hβ, hγβ, h0⟩ := hlate γ hγ
-    have hK := I.isGeneric_stage hb hbf hβ hG
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
-      I.stage_subset_final hb hbf hβ hG
-    have hle := (I.L_ord.mem hβ).isTransitive _ hγβ
-    have hγK : (M.extend _ (I.isGeneric_stage hb hbf hγ hG)).carrier ⊆ (M.extend _ hK).carrier :=
-      I.extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hβ) (ZFSet.mem_insert_of_mem _ hγ) hle
-        (I.isGeneric_stage hb hbf hγ hG) hK (by
-          ext p
-          exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hγ)
-            (trans I.L_mem hβ) hle h.2⟩, h.2⟩⟩)
-    obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hβ
-      (h.good hdW hβ) hG rfl
-    obtain ⟨e, he, hc⟩ := h.exists_isCopy hdW hβ h0 _ hK
-    obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK I.W_mem) he hKG hH hHO hdir hgen
-    exact ⟨_, (M.extend _ hK).model, hMK, hKG, fun X hX ↦ hγK (hγX X hX), S, hS, h⟩
-  constructor
-  · rintro ⟨X, hX, hXi, hXs, hXn⟩
-    have h2 : zfNat.{u} 2 ∈ M.carrier := TransitiveModel.trans hw (zfNat_mem_omega 2)
-    have hw2 := prod_mem hw h2
-    have hwc : IsCountableIn M.carrier (ZFSet.prod ZFSet.omega (zfNat.{u} 2)) :=
-      hasInjectionIn_trans hw2 (prod_mem hw hw) hw (hasInjectionIn_of_subset hw2 fun z hz ↦ by
-        obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-        exact ZFSet.pair_mem_prod.mpr
-          ⟨hi, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb⟩)
-        (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-    obtain ⟨N, _, hMN, hNG, hN, S, hS, h⟩ := key hw2 hwc hX (fun x hx ↦
-      (mem_powersetIn (hsub hw2)).mpr ⟨(mem_cantorRealsIn.mp (hXs hx)).1,
-        (mem_cantorRealsIn.mp (hXs hx)).2.1⟩) hXi
-    obtain ⟨ℱ, hℱ, hℱc, hℱn, hcov⟩ := h.exists_trees hJ (hMN hJM) hNG hS
-    obtain ⟨x, hx, hxT⟩ := hXn ℱ hℱ hℱc hℱn
-    obtain ⟨T, hT, h⟩ := hcov x (mem_cantorRealsIn.mpr ⟨hN x hx, (mem_cantorRealsIn.mp
-      (hXs hx)).2⟩)
-    exact hxT T hT h
-  · rintro ⟨ℱ, hℱ, hℱi, hℱn, hℱc⟩
-    obtain ⟨N, _, hMN, hNG, hN, S, hS, h⟩ := key rndBinSeqs_mem isCountableIn_rndBinSeqs hℱ
-      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hℱ hT,
-        (hℱn T hT).1⟩) hℱi
-    obtain ⟨E, hEN, hE, hE'⟩ := exists_digit hJ (hMN hJM)
-    obtain ⟨c, hc, hcT⟩ := h.exists_cohen hEN hE hE' hNG hS
-    obtain ⟨T, hT, h⟩ := hℱc c hc
-    exact hcT T (hN T hT) (hℱn T hT) h
+  refine not_meagreUniformity_and_not_meagreCovering_of_stems hJ hsub hJM
+    fun {A 𝒜} hA hc h𝒜 hs hi ↦ ?_
+  subst hLJ
+  obtain ⟨γ, hγ, hγX⟩ := I.exists_stage hb hbf rfl (h.ccc hdW hL hTP hTc hT _ _) hG hA (hwi hA hc)
+    h𝒜 (fun X hX ↦ ((mem_powersetIn (hsub hA)).mp (hs hX)).2) hi
+  obtain ⟨β, hβ, hγβ, h0⟩ := hlate γ hγ
+  have hK := I.isGeneric_stage hb hbf hβ hG
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
+    I.stage_subset_final hb hbf hβ hG
+  have hle := (I.L_ord.mem hβ).isTransitive _ hγβ
+  have hγK : (M.extend _ (I.isGeneric_stage hb hbf hγ hG)).carrier ⊆ (M.extend _ hK).carrier :=
+    I.extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hβ) (ZFSet.mem_insert_of_mem _ hγ) hle
+      (I.isGeneric_stage hb hbf hγ hG) hK (by
+        ext p
+        exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hγ)
+          (trans I.L_mem hβ) hle h.2⟩, h.2⟩⟩)
+  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hβ
+    (h.good hdW hβ) hG rfl
+  obtain ⟨e, he, hc⟩ := h.exists_isCopy hdW hβ h0 _ hK
+  obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK I.W_mem) he hKG hH hHO hdir hgen
+  exact ⟨_, (M.extend _ hK).model, hMK, hKG, fun X hX ↦ hγK (hγX X hX), S, hS, h⟩
 
 end Frame.IsLabelled
 

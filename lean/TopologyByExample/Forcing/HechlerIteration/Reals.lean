@@ -7,13 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Sacks.Tree
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The reals added by Hechler forcing
@@ -307,37 +302,34 @@ theorem IsStems.dominates {S E f : ZFSet.{u}} (h : IsStems N S) (hE : Often (· 
       exact hts hnt
     · exact (mem_restrict.mp hz).1
 
-/-- The parities of the generic function avoid the nowhere dense trees of the ground model. -/
-theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
-    (hE : Often (· ∈ E)) (hE' : Often (· ∉ E)) {K : Set ZFSet.{u}} [TransitiveModel K]
-    (hNK : N ⊆ K) (hS : S ∈ K) :
+/-- Suppose that the union of `S` is a function from `ω` to `ω` and that `S` meets the
+sets of the ground model which contain, for a suitable extension `t` of each binary sequence `r`,
+all sequences with parities `t`. Then the parities of the union form a real which avoids the
+nowhere dense trees of the ground model. -/
+theorem exists_cohen_of_meets {S E : ZFSet.{u}}
+    (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega (ZFSet.sUnion S)) (hEN : E ∈ N)
+    (hmeets : ∀ D ∈ N, (∀ r ∈ rndBinSeqs.{u}, ∃ t ∈ rndBinSeqs.{u}, r ⊆ t ∧
+      ∀ s ∈ FS.{u}, IsPar E s t → s ∈ D) → ∃ s ∈ S, s ∈ D)
+    {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K) (hSK : S ∈ K) :
     ∃ c ∈ cantorRealsIn K, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T := by
-  have hh := h.isFunc hE hE'
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have h2 : zfNat.{u} 2 ∈ N := TransitiveModel.trans hw (zfNat_mem_omega 2)
-  have h0 : (∅ : ZFSet.{u}) ∈ N := empty_mem N
-  let c := ZFSet.sep (fun p ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2, p = ZFSet.pair i b ∧
-    ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E))
-    (ZFSet.prod ZFSet.omega (zfNat 2))
-  have hcK : c ∈ K := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.bex 3 ((PureDelta0.pair_mem 2 0 6).and
-        ((PureDelta0.eq 1 7).iff (PureDelta0.mem 0 8))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := K) [ZFSet.omega, zfNat 2,
-      ZFSet.sUnion S, ∅, E] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl)
-        (prod_mem (hNK hw) (hNK h2))
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [hNK hw, hNK h2, sUnion_mem hS, hNK h0, hNK hEN]
+  have hB : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
+  have h2K := hNK h2
+  have hEK := hNK hEN
+  have hgK := sUnion_mem hSK
+  let c := ZFSet.pairSep (fun i b ↦ ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧
+    (b = ∅ ↔ k ∈ E)) ZFSet.omega (zfNat 2)
+  have hcK : c ∈ K := pairSep_mem (by
+    unfold Definable2
+    zfdef) omega_mem h2K
   have hcm {i b : ZFSet.{u}} : ZFSet.pair i b ∈ c ↔ i ∈ ZFSet.omega.{u} ∧ b ∈ zfNat.{u} 2 ∧
-      ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) := by
-    refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hi, hb, hk⟩ ↦
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩, i, hi, b, hb, rfl, hk⟩⟩
-    rintro ⟨-, i', hi, b', hb, hp, hk⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    exact ⟨hi, hb, hk⟩
+      ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) :=
+    pair_mem_pairSep
   have hcf : ZFSet.IsFunc ZFSet.omega (zfNat 2) c := by
-    refine ⟨ZFSet.sep_subset, fun i hi ↦ ?_⟩
+    refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
+    · obtain ⟨i, hi, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩
     obtain ⟨k, hk, hu⟩ := hh.2 i hi
     have hkw := (ZFSet.pair_mem_prod.mp (hh.1 hk)).2
     obtain ⟨b, hb, hbk⟩ : ∃ b ∈ zfNat.{u} 2, (b = ∅ ↔ k ∈ E) := by
@@ -351,25 +343,14 @@ theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
     rcases mem_zfNat_two_iff.mp hb with rfl | rfl
     · exact hdb.mpr rfl
     · exact (mem_zfNat_two_iff.mp hd).resolve_left fun h ↦ empty_ne_zfNat_one (hdb.mp h).symm
-  refine ⟨c, (mem_funsIn (hNK hw) (hNK h2)).mpr ⟨hcK, hcf⟩, fun T hT hTn hbody ↦ ?_⟩
+  refine ⟨c, mem_cantorRealsIn.mpr ⟨hcK, hcf⟩, fun T hT hTn hbody ↦ ?_⟩
   let D := ZFSet.sep (fun s ↦ ∃ t ∈ rndBinSeqs.{u}, (∀ i ∈ ZFSet.omega.{u},
     (i ∈ dom s ↔ i ∈ dom t) ∧ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ s →
       (ZFSet.pair i ∅ ∈ t ↔ k ∈ E)) ∧ t ∉ T) FS
-  have hD : D ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 ((PureDelta0.ball 3
-      (((PureDelta0.mem_dom 0 2).iff (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball 4
-        ((PureDelta0.pair_mem 1 0 3).imp ((PureDelta0.pair_mem 1 6 2).iff
-          (PureDelta0.mem 0 7)))))).and (PureDelta0.mem 0 6).not)
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [rndBinSeqs, ZFSet.omega, ∅, E, T]
-      fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) FS_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [rndBinSeqs_mem, hw, h0, hEN, hT]
-  obtain ⟨s, hs, hsD⟩ := h.meets D hD fun s hs φ hφ ↦ by
-    obtain ⟨r, hr, hsr⟩ := exists_par E hs
-    obtain ⟨t, ht, hrt, htT⟩ := hTn.2 r hr
-    obtain ⟨s', hs', hp, hle⟩ := exists_extension hE hE' hφ hs hr hsr ht hrt
-    exact ⟨s', ZFSet.mem_sep.mpr ⟨hs', t, ht, hp, htT⟩, hs', hle⟩
+  have hD : D ∈ N := sep_mem_of_definable (by unfold Definable1; zfdef) FS_mem
+  obtain ⟨s, hs, hsD⟩ := hmeets D hD fun r hr ↦
+    let ⟨t, ht, hrt, htT⟩ := hTn.2 r hr
+    ⟨t, ht, hrt, fun s hs hp ↦ ZFSet.mem_sep.mpr ⟨hs, t, ht, hp, htT⟩⟩
   obtain ⟨hsF, t, ht, hp, htT⟩ := ZFSet.mem_sep.mp hsD
   refine htT (hbody t ht fun z hz ↦ ?_)
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp ht
@@ -381,6 +362,17 @@ theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
   refine hcm.mpr ⟨hiw, hb, k, hkw, ZFSet.mem_sUnion.mpr ⟨s, hs, hk⟩, ?_⟩
   rw [← (hp i hiw).2 k hkw hk]
   exact ⟨fun h ↦ h ▸ hz, fun h ↦ (isFunction_of_isFunc hf).2 _ _ _ hz h⟩
+
+/-- The parities of the generic function avoid the nowhere dense trees of the ground model. -/
+theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
+    (hE : Often (· ∈ E)) (hE' : Often (· ∉ E)) {K : Set ZFSet.{u}} [TransitiveModel K]
+    (hNK : N ⊆ K) (hS : S ∈ K) :
+    ∃ c ∈ cantorRealsIn K, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T :=
+  exists_cohen_of_meets (h.isFunc hE hE') hEN (fun D hD hd ↦ h.meets D hD fun _ hs _ hφ ↦
+    let ⟨r, hr, hsr⟩ := exists_par E hs
+    let ⟨_, ht, hrt, hd⟩ := hd r hr
+    let ⟨s', hs', hp, hle⟩ := exists_extension hE hE' hφ hs hr hsr ht hrt
+    ⟨s', hd s' hs' hp, hs', hle⟩) hNK hS
 
 /-- An eventually splitting sequence of length `ω₁` gives a splitting family of size `ℵ₁`. -/
 theorem EventuallySplits.splittingNumberEqAleph1In {A : ZFSet.{u}} (hA : A ∈ N)
