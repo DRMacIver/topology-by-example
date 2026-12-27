@@ -61998,7 +61998,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 27, p. 168",
       "axioms_or_forcing_note": "ZFC (Bellamy's tree-like continuum without FPP fails via a map not homotopic to the identity)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether tree-like continua have the fixed-point property for deformations. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. L. Hagopian, The fixed-point property for deformations of tree-like continua, Fund. Math. 155 (1998), no. 2, 161-176, DOI 10.4064/fm-155-2-161-176; Theorem 1.2 and Corollary 1.3 (p. 162), proof Section 3 (pp. 163-174); full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. C. L. Hagopian, The fixed-point property for deformations of tree-like continua, Fund. Math. 155 (1998), 161–176, DOI 10.4064/fm-155-2-161-176, Theorem 1.2 and Corollary 1.3. The formal argument proves the stronger fixed-point theorem for continuous maps preserving every path component, using minimal sets of trajectories and integer potentials.",
       "rank": 2074,
       "id": "TBE-OP-2074"
     },
