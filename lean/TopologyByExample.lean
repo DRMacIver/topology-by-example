@@ -2396,7 +2396,6 @@ public import TopologyByExample.Forcing.Model.PairingNaturals
 public import TopologyByExample.Forcing.Model.Rank
 public import TopologyByExample.Forcing.Model.Recursion
 public import TopologyByExample.Forcing.Model.Separation
-public import TopologyByExample.Forcing.Model.Transfer
 public import TopologyByExample.Forcing.Names.Basic
 public import TopologyByExample.Forcing.Names.Check
 public import TopologyByExample.Forcing.Names.Pair

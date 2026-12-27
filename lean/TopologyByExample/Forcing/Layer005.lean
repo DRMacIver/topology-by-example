@@ -9,4 +9,3 @@ public import TopologyByExample.Forcing.Layer004
 public import TopologyByExample.Forcing.Model.Ordinals
 public import TopologyByExample.Forcing.Model.Rank
 public import TopologyByExample.Forcing.Model.Recursion
-public import TopologyByExample.Forcing.Model.Transfer
