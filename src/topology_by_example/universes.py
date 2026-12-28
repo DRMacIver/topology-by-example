@@ -104,9 +104,8 @@ class Tables:
     variants: list[dict] = field(default_factory=list)
     joint: list[dict] = field(default_factory=list)
     statements: dict[str, str] = field(default_factory=dict)
-    predicates: dict[str, str] = field(default_factory=dict)
+    interpretations: dict[str, dict] = field(default_factory=dict)
     projections: dict[str, str] = field(default_factory=dict)
-    translations: list[dict] = field(default_factory=list)
     open: list[dict] = field(default_factory=list)
     #: ledger entries not yet put in a class
     unclassified: list[dict] = field(default_factory=list)
@@ -114,6 +113,19 @@ class Tables:
     combinations: dict[str, Any] = field(default_factory=dict)
     #: the library's registered forcing models: number -> axiom -> ``T``, ``F`` or ``?``
     library: dict[str, Mapping[str, str]] = field(default_factory=dict)
+
+    def predicate(self, lit: Literal) -> Literal:
+        """Return a signed model predicate, respecting one-way interpretations."""
+        code, value = lit
+        key = f"~{code}" if f"~{code}" in self.interpretations else code
+        entry = self.interpretations[key]
+        positive = value == (key == code)
+        if not positive and entry.get("forward"):
+            raise ValueError(f"one-way interpretation of {key} cannot witness {show([lit])}")
+        predicate = entry["predicate"]
+        if not predicate.startswith("TopologyByExample."):
+            predicate = f"TopologyByExample.Forcing.{predicate}"
+        return predicate, positive
 
     def realised(self) -> Iterator[tuple[dict, Values]]:
         """Each listed combination of the exact properties, with enough values to determine it."""
@@ -176,9 +188,8 @@ def load_tables() -> Tables:
         theorems=proved["rules"],
         joint=list(joint_instances(proved, combinations)),
         statements=proved["statements"],
-        predicates=proved["predicates"],
+        interpretations=proved["interpretations"],
         projections=proved["projections"],
-        translations=proved["translations"],
         aliases=extra["aliases"],
         bundles=extra["bundles"],
         open=extra["open"],
@@ -341,6 +352,8 @@ class Universe:
             # A partial statement can give principles without fixing a whole profile.
             values = dict(found[item["profile"]]) if "profile" in item else {}
             for code, sign in self.literals(item["also"]):
+                if self.tables.interpretations:
+                    self.tables.predicate((code, sign))
                 if values.setdefault(code, sign) != sign:
                     raise ValueError(f"{joint_label(item)} reverses {code}")
             add(joint_label(item), values)
@@ -601,6 +614,31 @@ def rule_claims(_content: Any = None) -> Iterator[dict]:
         yield claim(item["rule"], [], goal, item["theorem"])
 
 
+def in_model(lean: Universe, lit: Literal, carrier: str) -> str:
+    """Interpret a signed code. A sufficient condition cannot witness its negation."""
+    predicate, positive = lean.tables.predicate(lit)
+    return f"{'' if positive else '¬ '}{predicate} {carrier}"
+
+
+def interpretation_claims(_content: Any = None) -> Iterator[dict]:
+    """Read all internal predicates in the universe of sets and verify the field order."""
+    from .catalogue import chain, claim
+
+    lean = Universe("lean")
+    univ = "(Set.univ : Set ZFSet.{0})"
+    profile = "TopologyByExample.Forcing.UniverseProfile"
+    fields = [
+        ["iff", f"v.{item['field']} = true", statement(lean, (item["code"], True))]
+        for item in lean.tables.classes if item["tier"] == "exact"
+    ]
+    yield claim("profile", [f"(v : {profile})"], ["iff", f"{profile}.Holds v {univ}", chain("and", fields)],
+                "TopologyByExample.UniverseProperty.holds_univ_iff v")
+    for key, entry in lean.tables.interpretations.items():
+        lit = literal(key)
+        kind = "implies" if entry.get("forward") else "iff"
+        yield claim(key, [], [kind, in_model(lean, lit, univ), statement(lean, lit)], entry["proof"])
+
+
 def joint_label(item: Mapping[str, Any]) -> str:
     """The unique key shared by the row index and the kernel check."""
     return item["theorem"] + (f" ({item['profile']})" if "profile" in item else "")
@@ -621,14 +659,7 @@ def joint_claims(_content: Any = None) -> Iterator[dict]:
             profile = item["profile"]
             parts.append(f"{root}.UniverseProfile.Holds {records[profile]} N.carrier")
             row = rows[profile]
-        for code, sign in lean.literals(item["also"]):
-            # A few predicates name the negative property, e.g. unpredictability for ~UC.
-            if f"~{code}" in lean.tables.predicates:
-                code, sign = f"~{code}", not sign
-            predicate = lean.tables.predicates[code]
-            if not predicate.startswith("TopologyByExample."):
-                predicate = f"{root}.{predicate}"
-            parts.append(f"{'' if sign else '¬ '}{predicate} N.carrier")
+        parts.extend(in_model(lean, lit, "N.carrier") for lit in lean.literals(item["also"]))
         target = f"∃ N : {root}.CTM.{{u}}, " + " ∧ ".join(parts)
         args = [str(row[arg]).lower() if arg in row else arg for arg in item.get("args", [])]
         variables = []

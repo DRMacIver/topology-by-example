@@ -347,80 +347,98 @@ statements:
   UT: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower
   WB: TopologyByExample.BorelGuessesMissed
 
-# Each family supplies all the listed conclusions in the very same model.
-# The catalogue checks every instance, in the order of the conjunction in Lean.
-# power and tree in args stand for the Boolean switches of the chosen combination.
-predicates:
-  AI: AutomorphismsInducedIn
-  BL: BoundedLocalizationIn
-  BN: CHIn
-  C2: ContinuumEqAleph2In
-  CD: SubOstaszewski.ExistsCompactDenseSystemIn
-  CL: CompactLSpaceIn
-  CR: ContinuumReadingsIn
-  CV: CoveredNodesIn
-  D: SplittingNumberEqAleph1In
-  D2: DominatingNumberLeAleph2In
-  DP: SplittingDiamondIn
-  DS: DiamondStatIn
-  Dia: DiamondIn
-  EG: Runs.ExistsGuessIn
-  FB: FreeOrBoundedIn
-  FG: Capturing.FanGuessingIn
-  FM: FillingMartinAxiomIn
-  FP: SplittingFarHasFreeSequenceIn
-  FT: TracedFiltrationIn
-  GK: CoherentNormality.ColouringPrincipleIn
-  HS: SmallHittingSubfamiliesIn
-  IP: InseparableStepsIn
-  IS: TopologyByExample.IndependentSplitting.IndependentSplittingIn
-  LB: OneBoundLocalizationIn
-  LS: SplittingCompacta.SupportedSplittingIn
-  MA: MartinAxiomAleph1In
-  MB: MillerApproximationIn
-  MG: MillerGroupingIn
-  MR: MillerReapingIn
-  NA: NontrivialAutomorphismIn
-  NE: NullCoveringEqContinuumIn
-  NM: ExistsMartinNSVTowerIn
-  NP: NoStrongPPointIn
-  NS: ExistsSigmaCentredNSVTowerIn
-  NT: ExistsNSVTowerIn
-  NU: NullUniformityEqAleph1In
-  O1: OCAAleph1In
-  OC: OCAIn
-  PF: PFAIn
-  P2: PowerAleph2LeContinuumIn
-  PP: PointFamiliesFreeIn
-  PT: UltrafilterTowerIn
-  PW: ProperTreePrincipleIn
-  Pa: ClosedPartitionIn
-  RC: ReapingNumberEqContinuumIn
-  RR: RandomReadingsIn
-  RS: EfimovSpace.RefinedSplittingIn
-  S2: SplittingNumberLeAleph2In
-  SC: SplittingColumns.SplittingColumnsIn
-  SE: CoherentNormality.SeparationPrincipleIn
-  SF: SequentialFamiliesFilledIn
-  SH: SmallHittingIn
-  SL: SplittingNumberSmallIn
-  SO: SubOstaszewski.ExistsDenseSystemIn
-  SP: SlalomPropertyIn
-  SQ: SeqCompactPointsFullIn
-  TC: TowerNumberEqContinuumIn
-  TF: TowerFamily.LargeTowerFamilyIn
-  UL: LadderUniformisationIn
-  US: UnseparatedStepsIn
-  UT: ExistsUniformisingTowerIn
-  WB: BorelGuessesMissedIn
-  ~C: TowerNumberEqAleph1In
-  ~Hu: BoundingNumberEqAleph1In
-  ~M: MeagreUniformityEqAleph1In
-  ~Me: DominatingNumberEqAleph1In
-  ~O: ExistsBinarySouslinTreeIn
-  ~R: MeagreCoveringEqAleph1In
-  ~UC: CoherentNormality.UnpredictabilityPrincipleIn
-  ~X: PowerAleph1EqContinuumIn
+# The predicate is read in the universal model. Each proof identifies it with
+# the signed ordinary statement, or just implies that statement (forward).
+# A forward interpretation can justify only that sign in a model claim.
+interpretations:
+  AI: {predicate: AutomorphismsInducedIn, proof: TopologyByExample.Forcing.automorphismsInducedIn_univ_iff}
+  BE: {predicate: BoundingNumberEqContinuumIn, proof: TopologyByExample.Forcing.boundingNumberEqContinuumIn_univ_iff}
+  BL: {predicate: BoundedLocalizationIn, proof: TopologyByExample.Forcing.BoundedLocalizationIn.univ_iff}
+  BN: {predicate: CHIn, proof: TopologyByExample.UniverseProperty.ch_iff_BN}
+  ~C: {predicate: TowerNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.tower_iff_not_C}
+  C2: {predicate: ContinuumEqAleph2In, proof: TopologyByExample.Forcing.continuumEqAleph2In_univ_iff}
+  CD: {predicate: SubOstaszewski.ExistsCompactDenseSystemIn, proof: TopologyByExample.Forcing.SubOstaszewski.existsCompactDenseSystemIn_univ_iff}
+  CL: {predicate: CompactLSpaceIn, proof: TopologyByExample.Forcing.CompactLSpaceIn.compactLSpacePrinciple, forward: true}
+  CN: {predicate: NullCofinalityAlephOneIn, proof: TopologyByExample.Forcing.nullCofinalityAlephOneIn_univ_iff}
+  CP: {predicate: CompactFamiliesPointedIn, proof: TopologyByExample.Forcing.CompactFamiliesPointedIn.univ_iff}
+  CR: {predicate: ContinuumReadingsIn, proof: Iff.rfl}
+  CT: {predicate: TwoColumnPrincipleIn, proof: TopologyByExample.Forcing.twoColumnPrincipleIn_univ_iff}
+  CV: {predicate: CoveredNodesIn, proof: TopologyByExample.Forcing.CoveredNodesIn.coveredNodesPrinciple, forward: true}
+  Co: {predicate: MartinAxiomAleph1In, proof: TopologyByExample.UniverseProperty.martin_iff_Co}
+  D: {predicate: SplittingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.splitting_iff_D}
+  D2: {predicate: DominatingNumberLeAleph2In, proof: TopologyByExample.Forcing.dominatingNumberLeAleph2In_univ_iff}
+  DL: {predicate: ClubDominatingContinuumIn, proof: TopologyByExample.Forcing.clubDominatingContinuumIn_univ_iff}
+  DP: {predicate: SplittingDiamondIn, proof: TopologyByExample.Forcing.splittingDiamondIn_univ_iff}
+  DS: {predicate: DiamondStatIn, proof: TopologyByExample.Forcing.diamondStatIn_univ_iff}
+  Dia: {predicate: DiamondIn, proof: TopologyByExample.Forcing.diamondIn_univ_iff}
+  ~E: {predicate: ExistsQSetIn, proof: TopologyByExample.UniverseProperty.qSet_iff_not_E}
+  EG: {predicate: Runs.ExistsGuessIn, proof: TopologyByExample.Forcing.Runs.existsGuessIn_univ_iff}
+  FB: {predicate: FreeOrBoundedIn, proof: TopologyByExample.Forcing.FreeOrBoundedIn.freeOrBounded, forward: true}
+  FG: {predicate: Capturing.FanGuessingIn, proof: TopologyByExample.Forcing.Capturing.FanGuessingIn.fanGuessing, forward: true}
+  FM: {predicate: FillingMartinAxiomIn, proof: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
+  FP: {predicate: SplittingFarHasFreeSequenceIn, proof: TopologyByExample.Forcing.splittingFarHasFreeSequenceIn_univ_iff}
+  FT: {predicate: TracedFiltrationIn, proof: TopologyByExample.Forcing.TracedFiltrationIn.univ_iff}
+  GK: {predicate: CoherentNormality.ColouringPrincipleIn, proof: TopologyByExample.Forcing.CoherentNormality.colouringPrincipleIn_univ}
+  HS: {predicate: SmallHittingSubfamiliesIn, proof: TopologyByExample.Forcing.SmallHittingSubfamiliesIn.univ_iff}
+  ~Hu: {predicate: BoundingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.bounding_iff_not_Hu}
+  IP: {predicate: InseparableStepsIn, proof: TopologyByExample.Forcing.InseparableStepsIn.univ_iff}
+  IS: {predicate: TopologyByExample.IndependentSplitting.IndependentSplittingIn, proof: TopologyByExample.IndependentSplitting.independentSplittingIn_univ}
+  LB: {predicate: OneBoundLocalizationIn, proof: TopologyByExample.Forcing.OneBoundLocalizationIn.univ_iff}
+  LC: {predicate: LindelofConesIn, proof: TopologyByExample.Forcing.lindelofConesIn_univ_iff}
+  LP: {predicate: StrongLindelofConesIn, proof: TopologyByExample.Forcing.strongLindelofConesIn_univ_iff}
+  LS: {predicate: SplittingCompacta.SupportedSplittingIn, proof: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}
+  ~M: {predicate: MeagreUniformityEqAleph1In, proof: TopologyByExample.UniverseProperty.uniformity_iff_not_M}
+  MA: {predicate: MartinAxiomAleph1In, proof: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
+  MB: {predicate: MillerApproximationIn, proof: TopologyByExample.Forcing.MillerApproximationIn.univ_iff}
+  MF: {predicate: MonotoneFreeInjectionIn, proof: TopologyByExample.Forcing.monotoneFreeInjectionIn_univ_iff}
+  MG: {predicate: MillerGroupingIn, proof: TopologyByExample.Forcing.MillerGroupingIn.univ_iff}
+  MR: {predicate: MillerReapingIn, proof: TopologyByExample.Forcing.MillerReapingIn.univ_iff}
+  ~Me: {predicate: DominatingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.dominating_iff_not_Me}
+  NA: {predicate: NontrivialAutomorphismIn, proof: TopologyByExample.Forcing.NontrivialAutomorphismIn.univ_iff}
+  NB: {predicate: NoTowerOfLengthOmegaTwoIn, proof: TopologyByExample.Forcing.noTowerOfLengthOmegaTwoIn_univ_iff}
+  NE: {predicate: NullCoveringEqContinuumIn, proof: TopologyByExample.Forcing.nullCoveringEqContinuumIn_univ_iff}
+  NM: {predicate: ExistsMartinNSVTowerIn, proof: TopologyByExample.Forcing.existsMartinNSVTowerIn_univ_iff}
+  NP: {predicate: NoStrongPPointIn, proof: TopologyByExample.Forcing.NoStrongPPointIn.univ_iff}
+  NS: {predicate: ExistsSigmaCentredNSVTowerIn, proof: TopologyByExample.Forcing.existsSigmaCentredNSVTowerIn_univ_iff}
+  NT: {predicate: ExistsNSVTowerIn, proof: TopologyByExample.Forcing.existsNSVTowerIn_univ_iff}
+  NU: {predicate: NullUniformityEqAleph1In, proof: TopologyByExample.Forcing.nullUniformityEqAleph1In_univ_iff}
+  ~O: {predicate: ExistsBinarySouslinTreeIn, proof: TopologyByExample.UniverseProperty.tree_iff_not_O}
+  O1: {predicate: OCAAleph1In, proof: TopologyByExample.Forcing.ocaAleph1In_univ_iff}
+  OC: {predicate: OCAIn, proof: TopologyByExample.UniversePrinciple.oca_iff_OC}
+  P2: {predicate: PowerAleph2LeContinuumIn, proof: TopologyByExample.Forcing.powerAleph2LeContinuumIn_univ_iff}
+  PF: {predicate: PFAIn, proof: TopologyByExample.Forcing.pfaIn_univ_iff}
+  PP: {predicate: PointFamiliesFreeIn, proof: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
+  PT: {predicate: UltrafilterTowerIn, proof: TopologyByExample.Forcing.UltrafilterTowerIn.univ_iff}
+  PW: {predicate: ProperTreePrincipleIn, proof: TopologyByExample.Forcing.properTreePrincipleIn_univ_iff}
+  Pa: {predicate: ClosedPartitionIn, proof: TopologyByExample.UniverseProperty.Pa_iff_closedPartitionIn.symm}
+  ~R: {predicate: MeagreCoveringEqAleph1In, proof: TopologyByExample.UniverseProperty.covering_iff_not_R}
+  RC: {predicate: ReapingNumberEqContinuumIn, proof: TopologyByExample.Forcing.reapingNumberEqContinuumIn_univ_iff}
+  RR: {predicate: RandomReadingsIn, proof: Iff.rfl}
+  RS: {predicate: EfimovSpace.RefinedSplittingIn, proof: Iff.rfl}
+  S2: {predicate: SplittingNumberLeAleph2In, proof: TopologyByExample.Forcing.splittingNumberLeAleph2In_univ_iff}
+  SC: {predicate: SplittingColumns.SplittingColumnsIn, proof: TopologyByExample.Forcing.SplittingColumns.splittingColumnsIn_univ}
+  SE: {predicate: CoherentNormality.SeparationPrincipleIn, proof: TopologyByExample.Forcing.CoherentNormality.separationPrincipleIn_univ}
+  SF: {predicate: SequentialFamiliesFilledIn, proof: TopologyByExample.Forcing.SequentialFamiliesFilledIn.univ_iff}
+  SH: {predicate: SmallHittingIn, proof: TopologyByExample.Forcing.SmallHittingIn.univ_iff}
+  SL: {predicate: SplittingNumberSmallIn, proof: TopologyByExample.UniversePrinciple.splittingNumberSmall_imp_SL, forward: true}
+  SN: {predicate: TopologyByExample.IndependentSplitting.SequenceFreeNodesIn, proof: TopologyByExample.IndependentSplitting.SequenceFreeNodesIn.univ_iff}
+  SO: {predicate: SubOstaszewski.ExistsDenseSystemIn, proof: TopologyByExample.UniversePrinciple.denseSystem_imp_SO, forward: true}
+  SP: {predicate: SlalomPropertyIn, proof: TopologyByExample.Forcing.slalomPropertyIn_univ_iff}
+  SQ: {predicate: SeqCompactPointsFullIn, proof: TopologyByExample.Forcing.seqCompactPointsFullIn_univ_iff}
+  SU: {predicate: SelectivePseudointersectionsIn, proof: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
+  TC: {predicate: TowerNumberEqContinuumIn, proof: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
+  TF: {predicate: TowerFamily.LargeTowerFamilyIn, proof: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
+  TT: {predicate: ExistsTowerTreeIn, proof: TopologyByExample.Forcing.existsTowerTreeIn_univ_iff}
+  ~UC: {predicate: CoherentNormality.UnpredictabilityPrincipleIn, proof: TopologyByExample.UniversePrinciple.unpredictable_iff_not_UC}
+  UF: {predicate: UncoveredFamiliesSeparatedIn, proof: TopologyByExample.Forcing.UncoveredFamiliesSeparatedIn.univ_iff}
+  UL: {predicate: LadderUniformisationIn, proof: TopologyByExample.Forcing.ladderUniformisationIn_univ_iff}
+  US: {predicate: UnseparatedStepsIn, proof: TopologyByExample.Forcing.UnseparatedStepsIn.univ_iff}
+  UT: {predicate: ExistsUniformisingTowerIn, proof: TopologyByExample.Forcing.existsUniformisingTowerIn_univ_iff}
+  WB: {predicate: BorelGuessesMissedIn, proof: TopologyByExample.Forcing.borelGuessesMissedIn_univ_iff}
+  WS: {predicate: WeakDiamondStationaryIn, proof: TopologyByExample.Forcing.weakDiamondStationaryIn_univ_iff}
+  ~X: {predicate: PowerAleph1EqContinuumIn, proof: TopologyByExample.UniverseProperty.power_iff_not_X}
+  Z: {predicate: BorelIn, proof: TopologyByExample.UniverseProperty.borel_iff_Z}
+
 # A projection is the second argument to Exists.imp. Its input is the whole
 # conjunction in the cited theorem. The kernel checks the output in that same
 # witness. The signs of the individual conclusions are specified separately.
@@ -1154,109 +1172,3 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_mathias_pointFamiliesFreeIn, profiles: [realised_mathias_noTree, realised_mathias_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profiles: [realised_all_large_noTree, realised_mathias_cohen_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_readings, profile: realised_laver, also: '~C2, NE, NU, CR', project: readings}
-
-# What connects the codes with the statements about models. For an exact property: its equivalence
-# with a set-theoretic statement. For a principle: the statement about a model of ZFC (`model` in
-# universe-principles.yaml), read in the universe of all sets, is the ordinary statement. For SL and
-# SO that statement is stronger than the principle in the rules. For UC it is the negation, and for
-# OC the statement for Baire space, which is equivalent by SetTheory.ocaBaire_iff_oca.
-translations:
-- {property: BN, theorem: TopologyByExample.UniverseProperty.ch_imp_BN}
-- {property: BN, theorem: TopologyByExample.UniverseProperty.not_ch_imp_not_BN}
-- {property: X, theorem: TopologyByExample.UniverseProperty.two_pow_aleph_one_eq_imp_not_X}
-- {property: X, theorem: TopologyByExample.UniverseProperty.not_two_pow_aleph_one_eq_imp_X}
-- {property: D, theorem: TopologyByExample.UniverseProperty.splittingNumber_eq_imp_D}
-- {property: D, theorem: TopologyByExample.UniverseProperty.not_splittingNumber_eq_imp_not_D}
-- {property: C, theorem: TopologyByExample.UniverseProperty.towerNumber_eq_imp_not_C}
-- {property: C, theorem: TopologyByExample.UniverseProperty.not_towerNumber_eq_imp_C}
-- {property: Hu, theorem: TopologyByExample.UniverseProperty.boundingNumber_eq_imp_not_Hu}
-- {property: Hu, theorem: TopologyByExample.UniverseProperty.not_boundingNumber_eq_imp_Hu}
-- {property: Me, theorem: TopologyByExample.UniverseProperty.dominatingNumber_eq_imp_not_Me}
-- {property: Me, theorem: TopologyByExample.UniverseProperty.not_dominatingNumber_eq_imp_Me}
-- {property: R, theorem: TopologyByExample.UniverseProperty.meagreCoveringNumber_eq_imp_not_R}
-- {property: R, theorem: TopologyByExample.UniverseProperty.not_meagreCoveringNumber_eq_imp_R}
-- {property: M, theorem: TopologyByExample.UniverseProperty.meagreUniformityNumber_eq_imp_not_M}
-- {property: M, theorem: TopologyByExample.UniverseProperty.not_meagreUniformityNumber_eq_imp_M}
-- {property: Z, theorem: TopologyByExample.UniverseProperty.BC_imp_Z}
-- {property: O, theorem: TopologyByExample.UniverseProperty.SouslinTree_imp_not_O}
-- {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
-- {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
-- {property: D, theorem: TopologyByExample.UniverseProperty.D_iff}
-- {property: C, theorem: TopologyByExample.UniverseProperty.C_iff}
-- {property: Hu, theorem: TopologyByExample.UniverseProperty.Hu_iff}
-- {property: Me, theorem: TopologyByExample.UniverseProperty.Me_iff}
-- {property: R, theorem: TopologyByExample.UniverseProperty.R_iff}
-- {property: M, theorem: TopologyByExample.UniverseProperty.M_iff}
-- {property: E, theorem: TopologyByExample.UniverseProperty.E_iff}
-- {property: Z, theorem: TopologyByExample.UniverseProperty.Z_iff}
-- {property: Co, theorem: TopologyByExample.UniverseProperty.Co_iff}
-- {property: O, theorem: TopologyByExample.UniverseProperty.O_iff}
-- {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff}
-- {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff_closedPartitionIn}
-- {property: MA, theorem: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
-- {property: FM, theorem: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
-- {property: LS, theorem: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}
-- {property: LC, theorem: TopologyByExample.Forcing.lindelofConesIn_univ_iff}
-- {property: LP, theorem: TopologyByExample.Forcing.strongLindelofConesIn_univ_iff}
-- {property: SP, theorem: TopologyByExample.Forcing.slalomPropertyIn_univ_iff}
-- {property: UL, theorem: TopologyByExample.Forcing.ladderUniformisationIn_univ_iff}
-- {property: BL, theorem: TopologyByExample.Forcing.BoundedLocalizationIn.univ_iff}
-- {property: LB, theorem: TopologyByExample.Forcing.OneBoundLocalizationIn.univ_iff}
-- {property: EG, theorem: TopologyByExample.Forcing.Runs.existsGuessIn_univ_iff}
-- {property: NP, theorem: TopologyByExample.Forcing.NoStrongPPointIn.univ_iff}
-- {property: TF, theorem: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
-- {property: TT, theorem: TopologyByExample.Forcing.existsTowerTreeIn_univ_iff}
-- {property: NM, theorem: TopologyByExample.Forcing.existsMartinNSVTowerIn_univ_iff}
-- {property: DP, theorem: TopologyByExample.Forcing.splittingDiamondIn_univ_iff}
-- {property: CD, theorem: TopologyByExample.Forcing.SubOstaszewski.existsCompactDenseSystemIn_univ_iff}
-- {property: HS, theorem: TopologyByExample.Forcing.SmallHittingSubfamiliesIn.univ_iff}
-- {property: IP, theorem: TopologyByExample.Forcing.InseparableStepsIn.univ_iff}
-- {property: UT, theorem: TopologyByExample.Forcing.existsUniformisingTowerIn_univ_iff}
-- {property: NU, theorem: TopologyByExample.Forcing.nullUniformityEqAleph1In_univ_iff}
-- {property: PT, theorem: TopologyByExample.Forcing.UltrafilterTowerIn.univ_iff}
-- {property: SF, theorem: TopologyByExample.Forcing.SequentialFamiliesFilledIn.univ_iff}
-- {property: SL, theorem: TopologyByExample.Forcing.splittingNumberSmallIn_univ_iff}
-- {property: S2, theorem: TopologyByExample.Forcing.splittingNumberLeAleph2In_univ_iff}
-- {property: D2, theorem: TopologyByExample.Forcing.dominatingNumberLeAleph2In_univ_iff}
-- {property: RC, theorem: TopologyByExample.Forcing.reapingNumberEqContinuumIn_univ_iff}
-- {property: P2, theorem: TopologyByExample.Forcing.powerAleph2LeContinuumIn_univ_iff}
-- {property: Dia, theorem: TopologyByExample.Forcing.diamondIn_univ_iff}
-- {property: DS, theorem: TopologyByExample.Forcing.diamondStatIn_univ_iff}
-- {property: TC, theorem: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
-- {property: C2, theorem: TopologyByExample.Forcing.continuumEqAleph2In_univ_iff}
-- {property: PW, theorem: TopologyByExample.Forcing.properTreePrincipleIn_univ_iff}
-- {property: OC, theorem: TopologyByExample.Forcing.ocaIn_univ_iff}
-- {property: O1, theorem: TopologyByExample.Forcing.ocaAleph1In_univ_iff}
-- {property: PF, theorem: TopologyByExample.Forcing.pfaIn_univ_iff}
-- {property: NT, theorem: TopologyByExample.Forcing.existsNSVTowerIn_univ_iff}
-- {property: NS, theorem: TopologyByExample.Forcing.existsSigmaCentredNSVTowerIn_univ_iff}
-- {property: CT, theorem: TopologyByExample.Forcing.twoColumnPrincipleIn_univ_iff}
-- {property: MR, theorem: TopologyByExample.Forcing.MillerReapingIn.univ_iff}
-- {property: MG, theorem: TopologyByExample.Forcing.MillerGroupingIn.univ_iff}
-- {property: MB, theorem: TopologyByExample.Forcing.MillerApproximationIn.univ_iff}
-- {property: SH, theorem: TopologyByExample.Forcing.SmallHittingIn.univ_iff}
-- {property: MF, theorem: TopologyByExample.Forcing.monotoneFreeInjectionIn_univ_iff}
-- {property: DL, theorem: TopologyByExample.Forcing.clubDominatingContinuumIn_univ_iff}
-- {property: BE, theorem: TopologyByExample.Forcing.boundingNumberEqContinuumIn_univ_iff}
-- {property: PP, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
-- {property: NE, theorem: TopologyByExample.Forcing.nullCoveringEqContinuumIn_univ_iff}
-- {property: NB, theorem: TopologyByExample.Forcing.noTowerOfLengthOmegaTwoIn_univ_iff}
-- {property: SC, theorem: TopologyByExample.Forcing.SplittingColumns.splittingColumnsIn_univ}
-- {property: UC, theorem: TopologyByExample.Forcing.CoherentNormality.unpredictabilityPrincipleIn_univ}
-- {property: WS, theorem: TopologyByExample.Forcing.weakDiamondStationaryIn_univ_iff}
-- {property: SU, theorem: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
-- {property: CN, theorem: TopologyByExample.Forcing.nullCofinalityAlephOneIn_univ_iff}
-- {property: SO, theorem: TopologyByExample.Forcing.SubOstaszewski.existsDenseSystemIn_univ_iff}
-- {property: WB, theorem: TopologyByExample.Forcing.borelGuessesMissedIn_univ_iff}
-- {property: SN, theorem: TopologyByExample.IndependentSplitting.SequenceFreeNodesIn.univ_iff}
-- {property: FT, theorem: TopologyByExample.Forcing.TracedFiltrationIn.univ_iff}
-- {property: FP, theorem: TopologyByExample.Forcing.splittingFarHasFreeSequenceIn_univ_iff}
-- {property: AI, theorem: TopologyByExample.Forcing.automorphismsInducedIn_univ_iff}
-- {property: CP, theorem: TopologyByExample.Forcing.CompactFamiliesPointedIn.univ_iff}
-- {property: UF, theorem: TopologyByExample.Forcing.UncoveredFamiliesSeparatedIn.univ_iff}
-- {property: IS, theorem: TopologyByExample.IndependentSplitting.independentSplittingIn_univ}
-- {property: GK, theorem: TopologyByExample.Forcing.CoherentNormality.colouringPrincipleIn_univ}
-- {property: SE, theorem: TopologyByExample.Forcing.CoherentNormality.separationPrincipleIn_univ}
-- {property: US, theorem: TopologyByExample.Forcing.UnseparatedStepsIn.univ_iff}
-- {property: NA, theorem: TopologyByExample.Forcing.NontrivialAutomorphismIn.univ_iff}
-- {property: SQ, theorem: TopologyByExample.Forcing.seqCompactPointsFullIn_univ_iff}

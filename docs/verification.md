@@ -44,9 +44,16 @@ declaration exists and audits its axioms. It cannot verify the prose.
 The Mathlib crosswalk also checks declaration kinds and defining modules.
 
 For the forcing tables, `uv run python -m topology_by_example.catalogue
-universe-profiles universe-rules universe-joint` checks the thirteen Boolean
-values of each exact profile, each signed implication, and every listed
-joint model. Each rule uses the ordinary propositions from the table and
+universe-profiles universe-interpretations universe-rules universe-joint`
+checks the thirteen Boolean values of each exact profile, their interpretation,
+each signed implication, and every listed joint model. The interpretation
+check reads the internal predicates in the universe of sets. It checks the
+field order of the whole profile against the topological statements. For
+each other predicate it checks an equivalence with a signed proposition
+or, for a sufficient condition, the implication in the direction used.
+The latter cannot supply a witness to the opposite sign.
+
+Each rule uses the ordinary propositions from the table and
 the named theorem must have the full type of the implication. If the
 mathematical proof uses a cardinal equality or a different formulation
 of a counterexample, prove the conversion in Lean. A joint claim uses a
@@ -56,8 +63,10 @@ in that same model. A partial claim gives only the listed predicates.
 [The table](../notes/forcing/universe-theorems.yaml) records the arguments
 and any projection needed to select fields of a stronger theorem. A
 construction starting from a model with a supercompact cardinal retains
-this hypothesis in the checked claim. Computation of consequences from
-these inputs is external to Lean. The `universes matrix --csv` test
+this hypothesis in the checked claim. The interpretation theorem concerns
+the universe of sets. We do not assert that the external universe and a
+countable transitive model satisfy the same principles. Computation of
+consequences from these inputs is external to Lean. The `universes matrix --csv` test
 replays each deduction with only its cited rules. For each witnessed
 sign it starts with a single checked model claim and verifies that the
 cited rules give both the sign and all thirteen exact values.

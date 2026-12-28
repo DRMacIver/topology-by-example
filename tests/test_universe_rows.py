@@ -420,8 +420,8 @@ def test_profile_theorems(tables):
 
 @pytest.mark.integration
 def test_named_theorems_exist(tables):
-    """Each theorem named for a rule, a model or a translation is declared in the library."""
-    names = {item["theorem"] for item in tables.theorems + tables.joint + tables.translations}
+    """Each theorem named for a rule or a model is declared in the library."""
+    names = {item["theorem"] for item in tables.theorems + tables.joint}
     source = "\n".join(
         path.read_text()
         for folder in ("Axioms", "Theorems", "OpenProblems/Resolved", "Forcing")
@@ -429,8 +429,34 @@ def test_named_theorems_exist(tables):
     )
     declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))
     assert {name for name in names if name.split(".")[-1] not in declared} == set()
-    codes = Universe("lean", tables).index
-    assert {item["property"] for item in tables.translations} <= codes.keys()
+
+
+@pytest.mark.integration
+def test_interpretation_claim_coverage(tables):
+    lean = Universe("lean", tables)
+    checks = {c["label"]: c for c in tool.interpretation_claims()}
+    assert checks.keys() == {"profile", *tables.interpretations}
+    codes = {tool.literal(k)[0] for k in tables.interpretations}
+    assert len(codes) == len(tables.interpretations)
+    assert set(lean.exact) <= codes <= lean.index.keys()
+    assert {code for j in tables.joint for code, _ in lean.literals(j["also"])} <= codes
+    assert checks["profile"]["target"][0] == "iff"
+    assert checks["~UC"]["target"] == [
+        "iff", "TopologyByExample.Forcing.CoherentNormality.UnpredictabilityPrincipleIn "
+        "(Set.univ : Set ZFSet.{0})", ["not", "TopologyByExample.UniversePrinciple.UC"],
+    ]
+    assert {k for k, check in checks.items() if check["target"][0] == "implies"} == {
+        "CL", "CV", "FB", "FG", "SL", "SO",
+    }
+
+
+def test_model_cannot_use_converse_of_sufficient_condition():
+    tables = replace(TABLES, interpretations={"~U": {"predicate": "CounterexampleIn", "forward": True}},
+                     joint=[{"theorem": "bad", "also": "U"}])
+    u = Universe("lean", tables)
+    assert tool.in_model(u, ("U", False), "M") == "TopologyByExample.Forcing.CounterexampleIn M"
+    with pytest.raises(ValueError, match="one-way interpretation of ~U cannot witness U"):
+        _ = u.profiles
 
 
 @pytest.mark.integration
