@@ -76930,8 +76930,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 5, p. 220",
-      "axioms_or_forcing_note": "Consistency question; no sigma-set can contain a Cantor set, yet whether a sigma-set can map continuously onto R remains open.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The diagonal argument rules out this consistency statement in ZFC.",
+      "status_notes": "No. A continuous surjection from a second-countable space onto the real line yields a Gδ subset of the domain that is not Fσ.",
       "rank": 2603,
       "id": "TBE-OP-2603"
     },
@@ -90169,7 +90169,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 6 (Okunev), Problem 7, p. 48",
       "axioms_or_forcing_note": "Conditional on MA(aleph_1); proved for n = 3 in Kubis-Okunev-Szeptycki (2006).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 6 (Okunev), Problem 7, p. 48). Originally posed conditionally on MA(ℵ₁); restated 2026-12-14 as the plain statement, for which a proof from MA(ℵ₁) earns half credit as a consistency result.",
+      "status_notes": "Surveyed in Open Problems in Topology II (Ch. 6 (Okunev), Problem 7, p. 48). Originally posed conditionally on MA(ℵ₁); restated 2026-12-14 as the plain statement, for which a proof from MA(ℵ₁) earns half credit as a consistency result. Diamond gives a counterexample of height three to the plain statement. The intended positive direction under MA(ℵ₁) remains the target.",
       "rank": 3073,
       "id": "TBE-OP-3073"
     },

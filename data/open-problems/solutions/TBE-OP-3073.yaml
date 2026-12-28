@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3073
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderImage.op3073
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Diamond gives a ladder system simultaneously guessing countably many uncountable sets of
+  isolated points. Compactifying its Ψ-space gives a scattered compactum of height three and
+  cardinality ℵ₁. An upper semicontinuous parametrization by finite sets over a
+  second-countable space would have a value at which one compact open ladder block misses
+  the value but meets images of all neighborhoods. This refutes the plain assertion under
+  diamond and leaves the intended MA(ℵ₁) case open.
