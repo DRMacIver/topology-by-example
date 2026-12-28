@@ -268,6 +268,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   specializations and incidence topologies. `Spaces/SingularRows`,
   `IntervalLevels` and `OmittedRows` vary the sets at the ends of rows.
 
+### Bases, closed discrete sets and fundamental groups
+
+* `Spaces/DavisCylinders`, `DavisBasis`, `DavisObstruction`,
+  `DavisCategory` and `DavisSeparation` separate σ-locally countable bases
+  from σ-locally finite π-bases and networks. See also `Spaces/PairedFans`,
+  `PairedFansNetworks`, `Theorems/IsolatedPiBase`, `SubmaximalCountableType`
+  and `AnticompactLocalNetwork`.
+* `Theorems/ExtentImages` bounds real images of P-spaces by countable
+  extent under the T₁⁄₂ axiom. `Theorems/RegularStarExtent`, `LocalStar`,
+  `Operators/KatetovLindelof`, `Spaces/MADPsiExtent`, `MarkedSelections`
+  and `ShiftedIrrationals` study star covers, Lindelöf subspaces and selections.
+* `Theorems/AlexandrovNodec` studies the Kolmogorov quotient.
+  `Theorems/NodecPart`, `NodecLoops`, `CommonOverlap`, `NodecFundamental`
+  and `NodecFirstHomology` give semilocal simple connectedness and free
+  fundamental groups without assuming the Alexandrov property.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

@@ -469,5 +469,41 @@ complete witnesses. The compact Hausdorff slice still has 439 candidates
 and 84 witnesses. The checks of 339 existence questions, 15 individual
 values and the forcing frontier found no further catalogue solutions.
 
+## Limits of cylinders, extent and nodec spaces
+
+Use every sequence of branches with distinct first letters in the
+space of branches and limits of cylinders. This differs from the
+selection in S. W. Davis, *A nondevelopable Čech-complete space with a
+point-countable base*, Example 2.1. No Čech-completeness assertion is
+needed. The σ-disjoint base is σ-locally countable. A locally finite
+level of a putative σ-locally finite π-base must supply infinitely
+many different first letters at some common depth. The corresponding
+limit point contradicts local finiteness. Quasi-regularity and the
+Baire property exclude a σ-locally finite network as well.
+
+The Carvalho–Rodrigues Dowker space is a T₁ P-space of countable
+extent. Its continuous real functions have open fibres, so countable
+extent makes their ranges countable. In fact T₁⁄₂ suffices.
+This answers the six compatibility questions about Dowker spaces
+and functional countability or the five projective selection properties.
+The four questions concerning bases remain. For nodec spaces we obtain
+semilocal simple connectedness and free fundamental groups.
+The cocountable refinement of the sum of punctured Michael towers
+also separates $k$-Rothberger from powerfully Lindelöf under CH.
+
+Over 72,884 profiles the ZFC calculation gives 3,070 positive single
+implications, 53,927 counterexamples and 189 gaps. There are 30 single
+exclusion gaps, counting both orders. The 12 impossible and 3,228
+witnessed positive pairs are unchanged.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,887 | 1,155,649 | 11,840 |
+| Negative | 11,366 | 1,252,507 | 1,503 |
+
+The 598 projected clauses leave 525,122,925 candidates, 1,257 witnessed,
+including 84 of 439 compact Hausdorff candidates. No further catalogue
+solutions emerged from the existence, individual value or forcing scans.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
