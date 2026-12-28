@@ -95,8 +95,8 @@ with an uncountable $Q$-set and no Souslin trees gives $¬C,A,N$ together.
 The input with only informal evidence is $C,¬A$, witnessed by
 [`oca-ma-B-not-A`](universe-principles/property-B-check-4.md).
 For $C,A$ the [large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
-gives a witness without a large cardinal assumption. The witness with
-Martin's axiom and $A$ uses a supercompact cardinal.
+and the [model of Martin's axiom](topological-models/handoff.md#martins-axiom-and-compact-points)
+give witnesses for both values of $Co$ without large cardinal assumptions.
 There are two distinct targets. Proving $A ⇒ N$ would remove 9,696 assignments.
 Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 15,928.
 
@@ -229,7 +229,7 @@ The `large_cardinal` column in the CSV names it.
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
 | All records, all inputs witnessed | 2 | 5 | 8 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 113 |
-| All records, allowing guesses (`--include-partial`) | 2 | 25 | 637 |
+| All records, allowing guesses (`--include-partial`) | 2 | 25 | 634 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

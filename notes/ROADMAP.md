@@ -117,19 +117,19 @@ which are independent of ZFC. All 101 assignments to the thirteen exact properti
 fourteen, the [matrix](forcing/topological-models/matrix.md) settles 976 of the 1,414 questions.
 Of these, 599 follow from the rules and 377 have models of both signs. All 976
 are settled without large cardinals.
-Including drafts checked by a second reader gives 992.
+Including drafts checked by a second reader gives 993.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,251
 refutations from the Lean results, leaving 69 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 789 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 786 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
-Nineteen assignments have a single model witnessing all 27 signs.
+Twenty assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
 [Weak separation](forcing/topological-models/handoff.md#weak-separation-in-5q) gives the missing
@@ -149,7 +149,9 @@ gives L for both powers of the first uncountable cardinal in 9S and 9XS.
 gives counterexamples to B in six profiles using just $\aleph_1$ random reals.
 [Martin's axiom with compact points](forcing/topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A without a supercompact cardinal.
-For 282 of the remaining questions one sign is witnessed. For 156 neither sign is known.
+[The ideal iteration](forcing/topological-models/handoff.md#ch-without-souslin-trees)
+gives a complete assignment with CH and no Souslin trees, including a counterexample to B.
+For 283 of the remaining questions one sign is witnessed. For 155 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

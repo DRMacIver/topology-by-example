@@ -21,7 +21,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Allowed | Full |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 8 | 2 |
-| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | ? | Y | N | Y | ± | ± | N | N | N | 24 | 0 |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | − | Y | N | Y | ± | ± | N | N | N | 24 | 1 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | + | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | + | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
@@ -132,6 +132,7 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.exists_ctm_diamondStat` |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_ch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
 | `realised_cohen_power` | `-++--++-+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen_power)` |
 | `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |
 | `realised_noSouslin_cohen` | `--+--++-+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | + | `TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points (realised_noSouslin_cohen)` |

@@ -504,9 +504,9 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 377, "+": 83, "+†": 2, "−": 197, "?": 156,
+        "Y": 108, "N": 491, "±": 377, "+": 83, "+†": 2, "−": 198, "?": 155,
     }
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 19
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 20
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -556,7 +556,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 19
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 20
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -946,12 +946,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16667, "checked": 455, "paper": 129,
-        "excluded": 3629, "undetermined": 2520,
+        "lean": 16670, "checked": 455, "paper": 129,
+        "excluded": 3629, "undetermined": 2517,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 789
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 507
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 786
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 504
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1025,6 +1025,17 @@ def test_ladder_points(tables):
 
 
 @pytest.mark.integration
+def test_ch_without_souslin_trees_and_ranked_splitting(tables):
+    lean = Universe("lean", tables)
+    prefix = "TopologyByExample.Forcing."
+    name = "RandomTrees.IdealChains.exists_ch_ranked (realised_continuumHypothesis_souslinHypothesis)"
+    ranked = lean.realised[prefix + name]
+    diamond = lean.realised[prefix + "exists_ctm_diamondStat"]
+    assert dict(BN=True, O=True, RK=True, B=False, N=False, F=True, Hp=True).items() <= ranked.items()
+    assert {k for k in lean.properties if ranked[k] != diamond[k]} == {"O"}
+
+
+@pytest.mark.integration
 def test_martin_axiom_with_compact_points(tables):
     lean = Universe("lean", tables)
     label = "TopologyByExample.Forcing.MartinPoints.exists_martin_points (realised_martinAxiom)"
@@ -1079,7 +1090,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 637}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 634}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 5, 3: 8}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

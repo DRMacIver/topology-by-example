@@ -16,8 +16,8 @@ The unit of the first question is one exact profile and one further property.
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 377 | Two models of the same exact profile with opposite signs |
-| One sign known | 282 | One model, including two conditional positive witnesses |
-| Neither sign known | 156 | No witness recorded for either sign |
+| One sign known | 283 | One model, including two conditional positive witnesses |
+| Neither sign known | 155 | No witness recorded for either sign |
 
 All **976 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
@@ -29,7 +29,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Nineteen have a single simultaneous model witness so
+total assignments. Twenty have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -57,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 94 interpretation claims, 326 signed
-rules and 1,051 joint model claims. Each record must use the same existential
+rules and 1,052 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -224,6 +224,36 @@ give two complete assignments for `realised_continuumHypothesis_tree`.
 The former gives Hp and F and the latter gives ¬Hp and ¬F. All the other
 signs agree. In particular the latter gives J, ¬B and ¬F in one model,
 ruling out [two proposed equations](../universe-functions.md#two-predictions-refuted-by-the-same-ch-model).
+
+### CH without Souslin trees
+
+[Adding $\aleph_1$ random reals](../../../lean/TopologyByExample/Forcing/IdealChains/Models.lean)
+over a model of CH with the ideal principle gives a complete assignment
+for `realised_continuumHypothesis_souslinHypothesis`.
+The ideal principle rules out Souslin trees in the random extension.
+The forcing has size $\aleph_1$ and preserves CH. Ranked splitting gives
+$¬B$ and the splitting diamond gives $¬N$. The same extension satisfies
+F and Hp. The assignment agrees with the stationary diamond example on
+all the other properties besides the existence of a Souslin tree.
+
+The [preparatory iteration](../../../lean/TopologyByExample/Forcing/IdealChains/Iteration.lean)
+uses the ideal order alone for $\omega_2$ stages. To keep CH, construct
+simultaneous [master conditions](../../../lean/TopologyByExample/Forcing/IdealChains/Chain.lean)
+for countable chains and find [common names](../../../lean/TopologyByExample/Forcing/IdealChains/Common.lean)
+over different realisations of an initial segment. To protect a promise
+in a countable model, bound the countably many relevant projections
+modulo finite sets. After a finite deletion the bound respects the
+promise. Keep new points out of the prescribed part of the complement.
+
+For common names, record for each condition in the small model a set of
+points to avoid. Index the rows and entries by names in the ground
+model. The initial segment adds no countable sequences, so this table is
+old. Work in one realisation and test all candidate tables in the larger
+countable model arbitrarily late. Respect each applicable row when its
+set can be avoided. Every genuine promise from any realisation has such
+a row, since membership and the conditions for avoidance transfer
+between realisations. The names chosen in the resulting descending
+sequence therefore work simultaneously.
 
 ### Five complete assignments without Souslin trees
 
