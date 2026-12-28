@@ -69,11 +69,9 @@ variable [Nontrivial E] [CompactSpace X] [CWComplexSpace X]
 
 private theorem compare_radial [CWComplexSpace (OnePoint E)] (he : IsOpenEmbedding e)
     (φ : C(sphere (0 : E) 1, sphere (0 : E) 1)) (f : C(X, X))
-    (hf : ∀ x, f x = x → x = e 0)
     (hφ : ∀ᶠ x in 𝓝 (0 : E), f (e x) = e (expand φ x)) :
-    Lefschetz.number (model φ) =
-      Lefschetz.number f + Lefschetz.number (ContinuousMap.const (OnePoint E) ∞) := by
-  have : Nonempty X := ⟨e 0⟩
+    ∃ I : Lefschetz.Index X, Lefschetz.number (model φ) =
+      I.eval {e 0} f + Lefschetz.number (ContinuousMap.const (OnePoint E) ∞) := by
   obtain ⟨w, hw⟩ := inverse_on_compact he (isCompact_closedBall 0 1)
   obtain ⟨v, hv⟩ := inverse_on_compact OnePoint.isOpenEmbedding_coe
     (isCompact_closedBall (0 : E) 1)
@@ -84,11 +82,12 @@ private theorem compare_radial [CWComplexSpace (OnePoint E)] (he : IsOpenEmbeddi
   have ha (x : E) (hx : x ∈ closedBall (0 : E) 1) : a (e x) = ↑x :=
     congrArg ((↑) : E → OnePoint E) (hw x hx)
   have hz : (0 : E) ∈ closedBall 0 1 := mem_closedBall_self zero_le_one
-  apply Lefschetz.number_compare f _ a b p ∞ hp _ _ (model_infty φ)
-  · intro x hx
-    rw [hf x hx, ha 0 hz]
-    refine ⟨OnePoint.coe_ne_infty _, hq, ?_⟩
-    rw [OnePoint.nhds_coe_eq, eventually_map]
+  apply Lefschetz.number_compare_at f _ a b p (e 0) ∞ hp _ _ _ _ _ (model_infty φ)
+  · rw [ha 0 hz, hb 0 hz]
+  · rw [ha 0 hz]
+    exact OnePoint.coe_ne_infty _
+  · rwa [ha 0 hz]
+  · rw [ha 0 hz, OnePoint.nhds_coe_eq, eventually_map]
     have hk : closedBall (0 : E) 1 ∈ 𝓝 (0 : E) := closedBall_mem_nhds _ zero_lt_one
     have ht := (expand φ).continuous.tendsto 0
     rw [expand_zero] at ht
@@ -96,10 +95,24 @@ private theorem compare_radial [CWComplexSpace (OnePoint E)] (he : IsOpenEmbeddi
     rw [hb u hu', hu, model_small φ (mem_closedBall_zero_iff.mp hu'), hb _ hu'', ha _ hu'']
     exact ⟨rfl, rfl⟩
   · intro y hy
-    rcases model_fixed φ y hy with h | h
-    · rw [h, hb 0 hz, ha 0 hz]
-      exact ⟨by rw [hφ.self_of_nhds, expand_zero], rfl⟩ |> Or.inr
-    exact Or.inl h
+    rw [ha 0 hz]
+    exact (model_fixed φ y hy).symm
+
+/-- A radial fixed point with vanishing local contribution to every
+additive assignment has direction map of degree zero. -/
+theorem radial_degree_zero_of_eval {n : ℕ} (hn : 1 ≤ n)
+    {c : (Fin (n + 1) → ℝ) → X} (hc : IsOpenEmbedding c)
+    (φ : C(sphere (0 : Fin (n + 1) → ℝ) 1, sphere (0 : Fin (n + 1) → ℝ) 1))
+    (f : C(X, X)) (hf : ∀ I : Lefschetz.Index X, I.eval {c 0} f = 0)
+    (hφ : ∀ᶠ x in 𝓝 (0 : Fin (n + 1) → ℝ), f (c x) = c (expand φ x)) :
+    singularHomologyMap ℚ φ n = 0 := by
+  have : CWComplexSpace (OnePoint (Fin (n + 1) → ℝ)) :=
+    (Homeomorph.cwComplexSpace_iff (Lefschetz.compactifiedChart _)).mpr
+      (CWManifolds.euclSphere_cwComplexSpace _ (by omega))
+  apply direction_degree_zero hn
+  apply Lefschetz.sphere_degree_zero (by omega) (Lefschetz.compactifiedChart _) _ ∞
+  obtain ⟨I, hI⟩ := compare_radial hc φ f hφ
+  rw [hI, hf I, zero_add]
 
 /-- On a compact CW-complex of Euler characteristic zero, the direction map of a
 radial fixed point has degree zero if it is the only fixed point of a self-map
@@ -110,12 +123,9 @@ theorem radial_degree_zero {n : ℕ} (hn : 1 ≤ n) (hχ : EulerCharacteristicZe
     (f : C(X, X)) (hi : f.Homotopic (ContinuousMap.id X)) (hf : ∀ x, f x = x → x = c 0)
     (hφ : ∀ᶠ x in 𝓝 (0 : Fin (n + 1) → ℝ), f (c x) = c (expand φ x)) :
     singularHomologyMap ℚ φ n = 0 := by
-  have : CWComplexSpace (OnePoint (Fin (n + 1) → ℝ)) :=
-    (Homeomorph.cwComplexSpace_iff (Lefschetz.compactifiedChart _)).mpr
-      (CWManifolds.euclSphere_cwComplexSpace _ (by omega))
-  apply direction_degree_zero hn
-  apply Lefschetz.sphere_degree_zero (by omega) (Lefschetz.compactifiedChart _) _ ∞
-  rw [compare_radial hc φ f hf hφ, Lefschetz.number_homotopic hi,
-    Lefschetz.number_id_zero hχ, zero_add]
+  apply radial_degree_zero_of_eval hn hc φ f _ hφ
+  intro I
+  rw [I.support (fun x hx ↦ hf x hx), Lefschetz.number_homotopic hi,
+    Lefschetz.number_id_zero hχ]
 
 end TopologyByExample.FixedPointIndex

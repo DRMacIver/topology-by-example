@@ -5,159 +5,126 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
+public import TopologyByExample.Theorems.LefschetzWeights
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Local additivity of the Lefschetz number
 
-If two maps account for disjoint parts of the fixed locus of a third, with
-equality of germs there, their Lefschetz numbers add. Approximate the identity
-on chains just once. Equal terms in the difference of the three pushforwards
-then cancel on the nose, before taking the trace.
+Extend the Lefschetz number linearly from the span of the test vectors
+to the whole space of test values. Restriction of a vector to a region
+gives a finitely additive assignment depending only on fixed-point germs
+in the region. No uniqueness or integrality is claimed for this extension.
+The additivity formula for a partition into matching germs is independent
+of the choice of extension.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
 
-open Set Filter Topology Metric
+open Set Filter Topology
 
 namespace TopologyByExample.Lefschetz
 
-variable {X : Type*} [TopologicalSpace X] (f g h : C(X, X))
+/-- A finitely additive assignment of Lefschetz contributions to regions,
+depending only on the fixed-point germs there. -/
+structure Index (X : Type*) [TopologicalSpace X] where
+  /-- The local contribution of a map on a region. -/
+  eval : Set X → C(X, X) → ℚ
+  /-- The total contribution is the Lefschetz number. -/
+  total (f) : eval univ f = number f
+  /-- Contributions add over disjoint regions. -/
+  union (f) {U V} (hd : Disjoint U V) : eval (U ∪ V) f = eval U f + eval V f
+  /-- Matching fixed-point germs give equal contributions. -/
+  congr {U} {f g : C(X, X)} (h : ∀ x ∈ U, (f x ≠ x ∧ g x ≠ x) ∨ f =ᶠ[𝓝 x] g) :
+    eval U f = eval U g
+  /-- A region free of fixed points contributes zero. -/
+  zero {U} {f : C(X, X)} (h : ∀ x ∈ U, f x ≠ x) : eval U f = 0
 
-/-- The fixed points of `f` are partitioned between `g` and `h`, with matching germs. -/
-@[expose] def LocalSum : Prop :=
+variable {X : Type*} [TopologicalSpace X]
+
+/-- Split the Lefschetz number across a region and its complement. -/
+theorem Index.partition (I : Index X) (f : C(X, X)) (U : Set X) :
+    I.eval U f + I.eval Uᶜ f = number f := by
+  rw [← I.union f disjoint_compl_right, union_compl_self, I.total]
+
+/-- A region containing the fixed points accounts for the whole Lefschetz number. -/
+theorem Index.support (I : Index X) {f : C(X, X)} {U : Set X}
+    (h : ∀ x, f x = x → x ∈ U) : I.eval U f = number f := by
+  have hz : I.eval Uᶜ f = 0 := I.zero fun x hx he ↦ hx (h x he)
+  simpa only [hz, add_zero] using I.partition f U
+
+private theorem factor {V W : Type*} [AddCommGroup V] [Module ℚ V]
+    [AddCommGroup W] [Module ℚ W] (p : V →ₗ[ℚ] W) (q : V →ₗ[ℚ] ℚ)
+    (h : ∀ v, p v = 0 → q v = 0) : ∃ L : W →ₗ[ℚ] ℚ, ∀ v, L (p v) = q v := by
+  obtain ⟨i, hi⟩ := p.rangeRestrict.exists_rightInverse_of_surjective p.range_rangeRestrict
+  obtain ⟨L, hL⟩ := (q.comp i).exists_extend
+  refine ⟨L, fun v ↦ ?_⟩
+  have he : p (i (p.rangeRestrict v)) = p v :=
+    congrArg Subtype.val (LinearMap.congr_fun hi (p.rangeRestrict v))
+  have hz := h (i (p.rangeRestrict v) - v) (by rw [map_sub, he, sub_self])
+  rw [map_sub, sub_eq_zero] at hz
+  exact (LinearMap.congr_fun hL (p.rangeRestrict v)).trans hz
+
+/-- Compact nonempty CW-complexes admit an additive assignment on all regions. -/
+theorem exists_index (X : Type*) [TopologicalSpace X] [CompactSpace X] [CWComplexSpace X]
+    [Nonempty X] : Nonempty (Index X) := by
+  classical
+  obtain ⟨L, hL⟩ := factor (Finsupp.linearCombination ℚ (tests (X := X)))
+    (Finsupp.linearCombination ℚ number) (fun w ↦ number_of_test_relation w)
+  let R (U : Set X) (f : C(X, X)) (x : X) : Test x → ℚ := if x ∈ U then tests f x else 0
+  refine ⟨⟨fun U f ↦ L (R U f), ?_, ?_, ?_, ?_⟩⟩
+  · intro f
+    have he : R univ f = tests f := funext fun x ↦ ite_eq_left (mem_univ x)
+    rw [he]
+    simpa only [Finsupp.linearCombination_single, one_smul] using hL (Finsupp.single f 1)
+  · intro f U V hd
+    rw [← map_add]
+    refine congrArg L (funext fun x ↦ ?_)
+    by_cases hx : x ∈ U
+    · have hv := disjoint_left.mp hd hx
+      simp [R, hx, hv]
+    simp [R, hx]
+  · intro U f g h
+    refine congrArg L (funext fun x ↦ ?_)
+    by_cases hx : x ∈ U
+    · rcases h x hx with ⟨hf, hg⟩ | he
+      · simp only [R, tests_zero hf, tests_zero hg]
+      simp only [R, tests_eq he]
+    simp [R, hx]
+  · intro U f h
+    suffices R U f = 0 by rw [this, map_zero]
+    refine funext fun x ↦ ?_
+    by_cases hx : x ∈ U
+    · simp [R, hx, tests_zero (h x hx)]
+    simp [R, hx]
+
+/-- Two maps partition the fixed points of a third, with matching germs. -/
+@[expose] def LocalSum (f g h : C(X, X)) : Prop :=
   ∀ x : X, (f x ≠ x ∧ g x ≠ x ∧ h x ≠ x) ∨
     (f =ᶠ[𝓝 x] g ∧ h x ≠ x) ∨ (f =ᶠ[𝓝 x] h ∧ g x ≠ x)
-
-private def delta (n : ℕ) : Ch X n →ₗ[ℚ] Ch X n :=
-  concreteMapChain ℚ f n - concreteMapChain ℚ g n - concreteMapChain ℚ h n
-
-private theorem delta_boundary (n : ℕ) (c : Ch X (n + 1)) :
-    bd X n (delta f g h (n + 1) c) = delta f g h n (bd X n c) := by
-  have he (a : C(X, X)) :
-      bd X n (concreteMapChain ℚ a (n + 1) c) = concreteMapChain ℚ a n (bd X n c) :=
-    LinearMap.congr_fun (concreteBoundary_comp_mapChain ℚ a n) c
-  simp only [delta, LinearMap.sub_apply, map_sub, he]
-
-private def Misses (f : C(X, X)) (U : Set X) : Prop := ∀ x ∈ U, f x ∉ U
-
-private theorem misses_of_ne [T2Space X] {x : X} (hx : f x ≠ x) :
-    ∃ U ∈ 𝓝 x, Misses f U := by
-  obtain ⟨A, B, ha, hb, hfa, hxb, hd⟩ := t2_separation hx
-  exact ⟨f ⁻¹' A ∩ B, inter_mem (f.continuous.continuousAt (ha.mem_nhds hfa))
-    (hb.mem_nhds hxb), fun _ hy hz ↦ disjoint_left.mp hd hy.1 hz.2⟩
-
-private theorem misses_delta [T2Space X] (hs : LocalSum f g h) (x : X) :
-    ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ∀ n (s : Simplex X n), range s ⊆ U →
-      ∀ t ∈ (delta f g h n (vec s)).support, Disjoint U (range t) := by
-  classical
-  have miss (a : C(X, X)) (V : Set X) (ha : Misses a V) {U : Set X} (hu : U ⊆ V)
-      {n : ℕ} {s t : Simplex X n} (hr : range s ⊆ U) (ht : ¬Disjoint U (range t)) :
-      Finsupp.single (a.comp s) (1 : ℚ) t = 0 := by
-    apply Finsupp.single_eq_of_ne
-    rintro rfl
-    apply ht
-    apply disjoint_right.mpr
-    rintro _ ⟨z, rfl⟩ hz
-    exact ha _ (hu (hr (mem_range_self z))) (hu hz)
-  rcases hs x with ⟨hf, hg, hh⟩ | ⟨he, hh⟩ | ⟨he, hg⟩
-  · obtain ⟨A, ha, hA⟩ := misses_of_ne f hf
-    obtain ⟨B, hb, hB⟩ := misses_of_ne g hg
-    obtain ⟨C, hc, hC⟩ := misses_of_ne h hh
-    obtain ⟨U, hu, ho, hx⟩ := mem_nhds_iff.mp (inter_mem ha (inter_mem hb hc))
-    refine ⟨U, ho, hx, fun n s hr t ht ↦ ?_⟩
-    by_contra hd
-    apply Finsupp.mem_support_iff.mp ht
-    simp only [delta, LinearMap.sub_apply, vec, concreteMapChain_single, Finsupp.sub_apply,
-      miss f A hA (fun _ hy ↦ (hu hy).1) hr hd, miss g B hB (fun _ hy ↦ (hu hy).2.1) hr hd,
-      miss h C hC (fun _ hy ↦ (hu hy).2.2) hr hd, sub_zero]
-  · obtain ⟨A, ha, hA⟩ := misses_of_ne h hh
-    obtain ⟨U, hu, ho, hx⟩ := mem_nhds_iff.mp (inter_mem he ha)
-    refine ⟨U, ho, hx, fun n s hr t ht ↦ ?_⟩
-    by_contra hd
-    have eq : f.comp s = g.comp s := ContinuousMap.ext fun z ↦ (hu (hr (mem_range_self z))).1
-    apply Finsupp.mem_support_iff.mp ht
-    simp only [delta, LinearMap.sub_apply, vec, concreteMapChain_single, Finsupp.sub_apply,
-      eq, miss h A hA (fun _ hy ↦ (hu hy).2) hr hd, sub_self, Finsupp.zero_apply]
-  · obtain ⟨A, ha, hA⟩ := misses_of_ne g hg
-    obtain ⟨U, hu, ho, hx⟩ := mem_nhds_iff.mp (inter_mem he ha)
-    refine ⟨U, ho, hx, fun n s hr t ht ↦ ?_⟩
-    by_contra hd
-    have eq : f.comp s = h.comp s := ContinuousMap.ext fun z ↦ (hu (hr (mem_range_self z))).1
-    apply Finsupp.mem_support_iff.mp ht
-    simp only [delta, LinearMap.sub_apply, vec, concreteMapChain_single, Finsupp.sub_apply,
-      eq, miss g A hA (fun _ hy ↦ (hu hy).2) hr hd, sub_zero, sub_self]
-
-private def difference (n : ℕ) : Module.End ℚ (SingularHomology ℚ X n) :=
-  (singularHomologyMap ℚ f n).hom - (singularHomologyMap ℚ g n).hom -
-    (singularHomologyMap ℚ h n).hom
-
-private theorem delta_proj (A : Retraction X) (n : ℕ) (c : Ch X n) (hc : ClosedChain c)
-    (a : Ch X n) (w : Ch X (n + 1)) (hw : bd X n w = a - c) :
-    A.proj n (delta f g h n a) = difference f g h n (A.proj n c) := by
-  have he := A.proj_bd n (delta f g h (n + 1) w)
-  rw [delta_boundary, hw, map_sub, map_sub, sub_eq_zero] at he
-  rw [he]
-  simp only [delta, LinearMap.sub_apply, map_sub, A.naturality _ _ _ hc, difference]
-
-private theorem metric_add {Y : Type*} [MetricSpace Y] [CompactSpace Y] [Nonempty Y]
-    (a b c : C(Y, Y)) (hs : LocalSum a b c)
-    (lc : LocallyContractibleSpace Y) {d : ℕ} (hd : CoveringDimLe Y d) :
-    number a = number b + number c := by
-  choose U ho hx hu using misses_delta a b c hs
-  obtain ⟨ε, he, hU⟩ := lebesgue_number_lemma_of_metric isCompact_univ ho
-    (fun x _ ↦ mem_iUnion.mpr ⟨x, hx x⟩)
-  obtain ⟨m, P, r, δ, hδ, hε, hp, _, hi⟩ :=
-    choose_scheme lc (.id Y) hd (Nat.le_succ d) he
-  let T (n : ℕ) := (delta a b c n).comp (Control.truncate P (d + 1) n)
-  have hfin := finite_homology lc hd
-  have hv (n : ℕ) (hn : d + 2 < n) := (hfin n).2 (by omega)
-  rw [number_eq_sum a _ hv, number_eq_sum b _ hv, number_eq_sum c _ hv, ← sub_eq_zero,
-    ← sub_sub, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-  simp only [← mul_sub, ← map_sub]
-  refine chain_obstruction hδ T (difference a b c) ?_ ?_ ?_ ?_ ?_
-    (fun n ↦ (hfin n).1) (fun n ↦ (hfin n).2)
-  · intro n
-    apply FiniteOutput.post
-    unfold Control.truncate
-    split
-    · exact P.finite_approx n
-    · exact ⟨∅, fun _ ↦ by simp only [LinearMap.zero_apply, Finsupp.support_zero,
-        Finset.empty_subset]⟩
-  · intro n hn
-    simp only [T, Control.truncate, ite_eq_right (show ¬ n ≤ d + 1 by omega),
-      LinearMap.comp_zero]
-  · intro n s hr
-    dsimp only [T, LinearMap.comp_apply]
-    rw [delta_boundary, hp.chain n s hr]
-  · rintro n s ⟨x, hr⟩ t ht
-    obtain ⟨i, hui⟩ := hU x (mem_univ _)
-    have hsU := hr.trans ((ball_subset_ball (show δ ≤ ε by linarith [hp.pos (d + 1)])).trans hui)
-    obtain ⟨v, hv', ht'⟩ := mem_image_support (delta a b c n) ht
-    rw [Control.truncate] at hv'
-    split at hv'
-    · rename_i hn
-      have hr' : range v ⊆ U i := (hp.supported n hn s x hr v hv').trans
-        ((ball_subset_ball (show r n ≤ ε by linarith [hp.mono hn])).trans hui)
-      exact (hu i n v hr' t ht').mono_left hsU
-    · simp only [LinearMap.zero_apply, Finsupp.support_zero, Finset.notMem_empty] at hv'
-  · intro A n hn k z hs'
-    have hc := (A.closed_rep n z).subdivide k
-    obtain ⟨w, hw⟩ := hp.comparison hi n (by omega) _ hc hs'
-    rw [concreteMapChain_id, LinearMap.id_apply] at hw
-    dsimp only [T, LinearMap.comp_apply]
-    rw [Control.truncate, ite_eq_left (show n ≤ d + 1 by omega),
-      delta_proj a b c A n _ hc _ w hw, A.proj_subdivide (A.closed_rep n z), A.proj_rep]
 
 /-- Add the Lefschetz numbers of two maps accounting for complementary parts of
 the fixed-point set, with equality of germs near the respective fixed points. -/
 theorem LocalSum.number_eq_add [CompactSpace X] [CWComplexSpace X] [Nonempty X]
     {a b c : C(X, X)} (hs : LocalSum a b c) : number a = number b + number c := by
-  have := CWComplexes.cw_compact_metrizable (X := X)
-  let := TopologicalSpace.metrizableSpaceMetric X
-  obtain ⟨d, hd⟩ := (CWComplexes.cw_compact_finiteDimensional (X := X)).out
-  exact metric_add a b c hs (cw_locallyContractibleSpace X) hd
+  obtain ⟨I⟩ := exists_index X
+  let U := {x | b x = x}
+  have hu {x} (hx : b x = x) : a =ᶠ[𝓝 x] b ∧ c x ≠ x := by
+    rcases hs x with h | h | h
+    · exact (h.2.1 hx).elim
+    · exact h
+    exact (h.2 hx).elim
+  have hb : I.eval U a = number b :=
+    (I.congr (g := b) fun _ hx ↦ Or.inr (hu hx).1).trans (I.support fun _ hx ↦ hx)
+  have hc : I.eval Uᶜ a = number c := by
+    refine (I.congr (g := c) ?_).trans (I.support fun x hx hb ↦ (hu hb).2 hx)
+    intro x hx
+    rcases hs x with h | h | h
+    · exact Or.inl ⟨h.1, h.2.2⟩
+    · exact Or.inl ⟨fun he ↦ hx (h.1.self_of_nhds.symm.trans he), h.2⟩
+    exact Or.inr h.1
+  rw [← I.partition a U, hb, hc]
 
 end TopologyByExample.Lefschetz
