@@ -370,6 +370,32 @@ and the old alternating construction is a special case. This gives FP
 and SQ again. In particular, none of the seven applications presupposes
 that the orders at reserved stages preserve a specified Souslin tree.
 
+## Two choices of free sets
+
+The models for 1S and 3S can use the same coherent Souslin tree. Start
+with a system of nodes and the tree. The cardinal calculation uses Canjar
+stages interleaved with free set stages. To make the bounding number
+large, include Hechler stages. To keep it small, preserve a scale.
+The same preservation theorem works by
+[giving all questions one label](../../../lean/TopologyByExample/Forcing/CanjarQSet/TrivialLabels.lean).
+
+There are [two versions](../../../lean/TopologyByExample/Forcing/PersistentTrees/Model.lean)
+of the iteration. If the free set stages only handle tree orders that
+remain Aronszajn after adding the branch, the lifted iteration preserves
+the node system. Reading the branch last shows that every candidate
+Souslin tree has acquired an uncountable antichain. This gives covered
+nodes and hence $¬L$.
+
+For $L$, allow increasing relations on $ω_1$ whose bounded subsets
+remain countable after adding the branch. A putative counterexample to
+the free or bounded principle gives such an order by
+[reading its name](../../../lean/TopologyByExample/Forcing/CoherentTree/Persistent.lean).
+Each rank has a decision on the cone below a condition forcing failure.
+An uncountable free set on those decisions would give an uncountable
+free set in some branch extension by the chain condition. Thus the
+second version gives the free or bounded principle. The two choices
+of test give the two signs in distinct models of the same profile.
+
 ## Filling posets at a larger continuum
 
 The order test in the coherent Souslin tree construction had two parts.

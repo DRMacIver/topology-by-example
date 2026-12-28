@@ -35,7 +35,7 @@ open TransitiveModel PnRows CanjarIteration CanjarQSet
 
 namespace PersistentTrees
 
-variable {M : CTM.{u}} {T : ForcingPoset M.carrier} {B : Book M} {A : ZFSet.{u}}
+variable {mode : FreeScope} {M : CTM.{u}} {T : ForcingPoset M.carrier} {B : Book M} {A : ZFSet.{u}}
 
 /-- Use an ordinary Canjar stage as long as the family is still unbounded. -/
 @[expose] def Canjar (M : CTM.{u}) (A : ZFSet.{u}) (V : Set ZFSet.{u}) (R : ZFSet.{u}) : Prop :=
@@ -82,7 +82,7 @@ theorem Often.large (h : Often B (Canjar M A))
     h K hK (hu _ (B.index_lt hα) K hK)⟩
 
 /-- When the second choice is also Canjar, the family stays unbounded. -/
-theorem unbounded (h : PersistentBook B T (Alternate (Canjar M A) (Canjar M A)))
+theorem unbounded (h : PersistentBook mode B T (Alternate (Canjar M A) (Canjar M A)))
     (hA : A ∈ M.carrier) (hi : Increasing (aleph1In M.carrier) A)
     (hd : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
       ZFSet.pair ξ (ZFSet.pair n w) ∈ A) (hu : Unbounded M.carrier (aleph1In M.carrier) A) :
@@ -91,7 +91,7 @@ theorem unbounded (h : PersistentBook B T (Alternate (Canjar M A) (Canjar M A)))
   refine Book.unbounded_of_free_or_keep hA hi hd hu ?_
   intro α hα _ K hK hK'
   obtain ⟨S, _, hc⟩ := h.each α hα K hK
-  by_cases ht : PersistentOrder (M.extend _ hK).carrier T.P T.le S
+  by_cases ht : PersistentOrder mode (M.extend _ hK).carrier T.P T.le S
   · obtain ⟨D, _, _, _, hd, _, he⟩ := hc.1 ht
     exact .inl ⟨D, hd, he⟩
   obtain ⟨hp, hq⟩ := (hc.2 ht).2
@@ -102,15 +102,16 @@ theorem unbounded (h : PersistentBook B T (Alternate (Canjar M A) (Canjar M A)))
   ¬ SplittingNumberEqAleph1In V ∧ ¬ MeagreCoveringEqAleph1In V ∧
     (large ↔ ¬ BoundingNumberEqAleph1In V)
 
-theorem exists_iteration (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier) (large : Bool) :
-    ∃ B : Book M, ∃ P Q, PersistentBook B T (Alternate P Q) ∧
+theorem exists_iteration (mode : FreeScope) (T : ForcingPoset M.carrier)
+    (hg : GCHIn M.carrier) (large : Bool) :
+    ∃ B : Book M, ∃ P Q, PersistentBook mode B T (Alternate P Q) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G, Values large (M.extend _ hG).carrier := by
   have hch := gchIn_implies_chIn hg
   cases large
   case false =>
     obtain ⟨A, hA, hu, hi, hd, f, hf, hff, haf⟩ := exists_family hch
     have hc := canjar_choice hA hd
-    obtain ⟨B, h⟩ := Alternate.exists_book T hg hc hc
+    obtain ⟨B, h⟩ := Alternate.exists_book mode T hg hc hc
     have hk := unbounded h hA hi hd hu
     refine ⟨B, _, _, h, fun G hG ↦ ?_⟩
     obtain ⟨hs, hcov⟩ := (often_left h).large hk hG
@@ -126,7 +127,7 @@ theorem exists_iteration (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier) (la
       obtain ⟨hn, hv⟩ := ZFSet.pair_mem_prod.mp h
       exact ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.pair_mem_prod.mpr
         ⟨hn, isOrdinal_omega.isTransitive _ hv hw⟩⟩
-    obtain ⟨B, h⟩ := Alternate.exists_book T hg hc dominating_choice
+    obtain ⟨B, h⟩ := Alternate.exists_book mode T hg hc dominating_choice
     have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     obtain ⟨E, he, hE⟩ := Hechler.exists_eventuallySplits hch
     refine ⟨B, _, _, h, fun G hG ↦ ?_⟩

@@ -13,9 +13,8 @@ import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 /-!
 # Keeping free set forcing unchanged in an extension
 
-If a tree still has only countable chains and the extension adds no new
-countable sets of ordinals, the promises in its free set forcing are
-unchanged. Each bounded set in a subrelation of the tree is itself a chain.
+If every bounded set is still countable and the extension adds no new
+countable sets of ordinals, the promises in a free set forcing are unchanged.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -67,10 +66,11 @@ theorem IsCentredOrder.mono (h : IsCentredOrder V O R) (hs : V ⊆ W) :
 /-- The same presentation of the order works in the larger model. -/
 theorem FreeTail.over (h : FreeTail V R D) (hs : V ⊆ W) (he : aleph1In W = aleph1In V)
     (hc : ∀ A ∈ W, IsCountableIn W A → A ⊆ aleph1In V → A ∈ V)
-    (hd : IndexTree W (aleph1In W) D) : FreeTail W R D := by
+    (hd : ∀ A ∈ W, A ⊆ aleph1In W →
+      BoundedSetIn W (aleph1In W) D A → IsCountableIn W A) : FreeTail W R D := by
   obtain ⟨S, hS, hn, hsd, ht, ha, e, hE, hcopy⟩ := h
   obtain ⟨hw, hwp⟩ := ht.over hs he hc fun A hm hAO hb ↦
-    hd.countable_bounded hm hAO fun c hcm hf ↦ by
+    hd A hm hAO fun c hcm hf ↦ by
       obtain ⟨β, hβ, hb⟩ := hb c hcm hf
       exact ⟨β, hβ, fun i hi ↦ (hb i hi).imp_right (fun h ↦ hsd h)⟩
   have hwf : freeParts W S = freeParts V S := by

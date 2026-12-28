@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel PnRows CanjarQSet TreePoset
 
-variable {M : CTM.{u}} {T : ForcingPoset M.carrier} {B : Book M}
+variable {mode : FreeScope} {M : CTM.{u}} {T : ForcingPoset M.carrier} {B : Book M}
   {P Q : Set ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A uniform requirement on the iterand can ignore the listed proposal. -/
@@ -72,10 +72,10 @@ theorem Alternate.formula (hp : CentredChoice M P) (hq : CentredChoice M Q) :
   exact fun h ↦ ⟨_, hv hp, _, hv hq, rfl, h⟩
 
 /-- Interleave the two choices with all required free sets. -/
-theorem Alternate.exists_book (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier)
+theorem Alternate.exists_book (mode : FreeScope) (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier)
     (hp : CentredChoice M P) (hq : CentredChoice M Q) :
-    ∃ B : Book M, PersistentBook B T (Alternate P Q) := by
-  refine PersistentBook.exists_book T hg (formula hp hq) fun hv he hCH S _ ↦ ?_
+    ∃ B : Book M, PersistentBook mode B T (Alternate P Q) := by
+  refine PersistentBook.exists_book mode T hg (formula hp hq) fun hv he hCH S _ ↦ ?_
   rw [he]
   by_cases hs : S = ∅
   · obtain ⟨R, hr, hc, h⟩ := hp.order hv he hCH
@@ -88,7 +88,7 @@ theorem Alternate.exists_book (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier
   ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
     ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, P (M.extend _ hK).carrier (B.rel hα K)
 
-variable (h : PersistentBook B T (Alternate P Q))
+variable (h : PersistentBook mode B T (Alternate P Q))
 
 include h in
 theorem often_left : Often B P := by
