@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0343
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Filaments.op0343
+points: 180
+notes: >-
+  The dyadic solenoid square is a homogeneous metric continuum. Each axis is filament but
+  their union is not, as in the product observation in Prajs, pp. 350–351. By Baire category
+  the union of the filaments through a fixed point cannot cover the square. Question 15
+  allows connected finite unions of filaments. Two axes suffice in this example, leaving
+  that version open as TBE-OP-11766.
