@@ -7003,6 +7003,7 @@ public import TopologyByExample.Theorems.HawaiianEarringGroups
 public import TopologyByExample.Spaces.HawaiianWildPoint
 public import TopologyByExample.Spaces.MengerWildPoints
 public import TopologyByExample.Theorems.CdhMetrizable
+public import TopologyByExample.Theorems.FixedPointPlaneSeparation
 public import TopologyByExample.Theorems.FixedPointProducts
 public import TopologyByExample.Theorems.FreeGroupCountableCompactness
 public import TopologyByExample.Theorems.LineCircleSubgroups
