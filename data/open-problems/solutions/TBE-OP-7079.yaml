@@ -1,12 +1,30 @@
 problem_id: TBE-OP-7079
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7079"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7079"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 30
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSSpaces.op7079_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      No such space exists under the Proper Forcing Axiom. In a perfectly normal space the
+      closure of a point misses each closed set that does not contain the point, so the space is
+      regular, also without assuming that points are closed. Under the axiom every regular space
+      of countable spread is hereditarily Lindelöf, a theorem of Todorčević. So a hereditarily
+      separable perfectly normal space is Lindelöf. The consistency of the axiom is relative to
+      a supercompact cardinal.
+    points: 30

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0428
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiamondCp.op0428
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Under diamond, complementary evaluations map a compact co-Lindelöf space onto the ordinal
+  interval [0, ω₁]. A Lindelöf family of continuous functions cannot separate its points.
+  Closing a countable ordinal under the bounds of countable subcovers forces agreement with
+  the last point. This shows that a negative answer is consistent; whether a positive answer
+  is consistent, and the question in ZFC, are not settled here.
+points: 90

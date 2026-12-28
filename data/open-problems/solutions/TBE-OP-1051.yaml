@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1051
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoEmbedded.op1051
+notes: >-
+  The metrizable space consists of a copy of every convergent sequence of the Cantor cube of
+  weight 2^ω, a point for every element of the cube, and an arc from every term of one of
+  the sequences to the point for the corresponding element. Its continuous functions to
+  discrete spaces correspond to the sequentially continuous functions on the cube. The
+  points for the coordinate evaluations at the natural numbers form a countable closed
+  discrete set, on which every function to {0,1} is the restriction of a coordinate
+  function. The identity function to ℕ does not extend, because a sequentially continuous
+  function on a Cantor cube of weight at most the continuum depends on finitely many
+  coordinates only. No additional set-theoretic hypotheses are used.
+points: 60

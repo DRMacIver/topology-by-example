@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4680
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WhitneyDecomposition.op4680
+notes: >-
+  A point of the pseudo-arc is replaced by a simple triod, and the rest of the pseudo-arc
+  runs along the triod again and again when it approaches it. Above the size of the triod,
+  two subcontinua of the same Whitney size with a common point are equal, so a decomposition
+  of such a level would give a decomposition of the pseudo-arc. The level which contains a
+  certain smaller triod is decomposable, because its members in the triod form a proper
+  subcontinuum of the level with interior points. That a level above a decomposable one can
+  be indecomposable was shown by F. Orozco-Zitli, Increasing Whitney properties, Topology
+  Proc. 35 (2010), 187-201, with a triod and the buckethandle continuum; the example here is
+  a different one.
+points: 20

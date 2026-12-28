@@ -1,0 +1,38 @@
+problem_id: TBE-OP-3696
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DisjointLimits.op3696_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH there are 2^𝔠 free ultrafilters on ℕ whose sets of nontrivial limits in βℕ are
+      pairwise disjoint. The space is the sum of the complements of these sets and of the union
+      of ℕ and all of them, together with one further point at infinity. Fewer than 2^𝔠
+      sequences miss one of the summands and have limits along the corresponding ultrafilter.
+      The 2^𝔠-th power contains a closed copy of the product of the summands, in which the
+      diagonal of ℕ has no accumulation point. That such a space exists if there are 2^𝔠
+      selective ultrafilters goes back to Saks (1979).
+    points: 30
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherence.op3696_not_of_miller
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    notes: >-
+      In Miller's model any two free ultrafilters on ℕ have the same image under a finite-to-one
+      map (Blass). If no free ultrafilter gives limits to all sequences of X, choose a bad
+      sequence for the image of one fixed ultrafilter under each finite-to-one map and compose
+      it with this map. These 𝔠 sequences have no common accumulation point, so the 𝔠-th power
+      of X is not countably compact. Hence countable compactness of the 𝔠-th power implies that
+      of all powers. The consistency of a negative answer is known from work of Yang and a
+      remark of Hrušák, reported by Tomita (Fund. Math. 186, 2005).
+    points: 30

@@ -1,0 +1,25 @@
+problem_id: TBE-OP-2632
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CohenSelections.op2632
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.CohenSelections.smallLambdaLargeCoveringIndependentOfZFC
+notes: >-
+  The hypothesis says that all lambda-sets (sets of reals whose countable subsets are
+  relatively G_delta) have size at most aleph_1 and that aleph_1 meagre sets do not cover
+  Baire space; it holds after adding omega_2 Cohen reals to a model of CH. A subspace of the
+  Cantor space that is well-ordered by reverse almost inclusion is a lambda-set, so every
+  family of sets of natural numbers that is a chain modulo finite sets has a coinitial
+  subfamily of size at most aleph_1. Now let X satisfy S_fin(Gamma, T), which follows from
+  S_fin(Omega, T). From a sequence of open gamma-covers choose finite subfamilies whose
+  union is a tau-cover. The sets of members that contain a given point form a chain modulo
+  finite sets. Take a coinitial family of at most aleph_1 of them. As cov(M) is larger than
+  aleph_1, one member of each finite subfamily can be selected so that the selection meets
+  every cofinite part of each set in the coinitial family, and then the selected sets cover
+  X. So S_fin(Omega, T) implies S_1(Gamma, O) for sets of reals. Only the consistency of a
+  positive answer is proved here.
+points: 30

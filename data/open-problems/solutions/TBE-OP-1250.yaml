@@ -1,0 +1,50 @@
+problem_id: TBE-OP-1250
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinAlgebra.op1250
+    forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+    notes: >-
+      If there is a Suslin tree, then the regular open algebra of the disjoint union of aleph_1
+      copies of a normal binary Suslin tree has all the listed properties: it is atomless and
+      complete, it has more than aleph_1 elements, it is countably distributive, its antichains
+      have at most aleph_1 members, and every aleph_1-indexed family of aleph_1-indexed covers
+      can be bounded below every nonzero element. The existence of a Suslin tree is consistent
+      with ZFC. The distributive law and the chain condition for the algebra of a Suslin tree
+      are classical; see K. Kunen, Set Theory (2011), Chapter V. The formal statement only asks
+      for these properties, so this example is probably not the analogue of random forcing that
+      the source has in mind.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinTrees.op1250
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the Proper Forcing Axiom there is no such algebra; already the conditions that the
+      algebra is atomless, that its antichains have at most aleph_1 members and that it is
+      countably distributive contradict each other. Take a family of covers of least length that
+      cannot be decided below some element. The decisions of its initial segments form a tree
+      with levels of size at most aleph_1 in which no countable set of levels is cofinal. Under
+      the axiom there is an omega_1-sequence of levels of this tree whose nodes are covered by
+      countably many antichains and by disjoint tails of cofinal branches; the partial order for
+      this combines countable approximations to the levels and tails with finite colourings of
+      nodes, and it satisfies Axiom A since the continuum is larger than aleph_1. By the
+      distributive law some nonzero element avoids the antichains from some level on, so below
+      it all later decisions on these levels follow one branch. If the levels are cofinal, this
+      element decides all covers, a contradiction. Otherwise every set of aleph_1 levels is
+      bounded, and the differences of successive values along the branch are more than aleph_1
+      pairwise disjoint nonzero elements. The two theorems on trees behind this argument are due
+      to J. E. Baumgartner (Applications of the proper forcing axiom, Handbook of Set-Theoretic
+      Topology, 1984, Section 7). The consistency of the axiom is relative to a supercompact
+      cardinal.
+    points: 30

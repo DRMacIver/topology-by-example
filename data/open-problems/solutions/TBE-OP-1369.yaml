@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1369
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ManyHomeomorphisms.op1369
+notes: >-
+  The points are the finite partial functions from a set K of size 𝔠 to {0,1}.
+  Neighbourhoods of a partial function consist of its extensions whose domains are coded
+  near the code of its domain, for an injective coding of finite sets by points of the
+  Cantor set. The space is Hausdorff, first countable and ccc, by a delta-system argument,
+  while exchanging the two values on arbitrary subsets of K gives 2^𝔠 homeomorphisms.
+points: 60

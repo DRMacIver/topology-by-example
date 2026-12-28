@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0503
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TypeTwoCurves.op0503
+notes: >-
+  The answer is no. Let Y be a homogeneous locally connected curve without local cut points
+  (an inverse limit of finite graphs), let o be a point of Y, and let T be the circle group.
+  Let X be the set of pairs (m, z), where m is a point of Y and z is an additive map from
+  the group of continuous maps u : Y -> T with u(o) = 0 to T such that 2 z(u) = u(m) for all
+  u. Then X is a homogeneous one-dimensional metric continuum. It is path connected and
+  aposyndetic, but not locally connected, so it is a curve of Type 2. A solenoid is not path
+  connected, so it is not a continuous image of X. That a homogeneous curve can be path
+  connected without being locally connected is a theorem of J. R. Prajs (Amer. J. Math. 124,
+  2002); the present construction is a different one, and it includes a proof that the curve
+  is aposyndetic.
+points: 180

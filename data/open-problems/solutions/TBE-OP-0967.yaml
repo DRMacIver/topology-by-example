@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0967
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowkerPowers.op0967
+notes: >-
+  The space is M. E. Rudin's Dowker space. Interleaving the coordinates of two points gives
+  a homeomorphism of its square onto a basic clopen box of the space, because the bounds on
+  the coordinates increase. So every finite power is homeomorphic to a closed subspace and
+  is normal, and it is not countably paracompact because it contains a closed copy of the
+  space. The normality of these powers is known; K. P. Hart is credited with the theorem
+  that the space is homeomorphic to its square.
+points: 60

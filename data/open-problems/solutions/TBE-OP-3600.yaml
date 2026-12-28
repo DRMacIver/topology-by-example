@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3600
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnionProduct.op3600
+notes: >-
+  Following van Mill and Pol, An example concerning the Menger-Urysohn formula (2010),
+  select two subspaces of a closed family of three-dimensional cubes over the Cantor set.
+  Three disjoint sets of coordinate levels ensure their union meets every nonempty fibre and
+  has dimension at least three. Tomaszewski’s product theorem and the countable closed sum
+  theorem bound their product dimension by one.
+points: 60

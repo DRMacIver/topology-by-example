@@ -1,18 +1,45 @@
 problem_id: TBE-OP-0213
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CollectionwiseSquareMA.op0213
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 90
-notes: >-
-  Under MA(ℵ₁) the compactum is separable and first countable by the
-  Katětov square argument. The square then has countable spread, and all
-  of its closed subspaces are separable by MA(ℵ₁). Countable tightness
-  gives hereditary separability. MA(ℵ₁) gives perfect normality of the
-  square, hence a Gδ diagonal and metrizability. The opposite consistency
-  direction remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CollectionwiseSquareMA.op0213
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 90
+    notes: >-
+      Under MA(ℵ₁) the compactum is separable and first countable by the
+      Katětov square argument. The square then has countable spread, and all
+      of its closed subspaces are separable by MA(ℵ₁). Countable tightness
+      gives hereditary separability. MA(ℵ₁) gives perfect normality of the
+      square, hence a Gδ diagonal and metrizability. The opposite consistency
+      direction remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitCantor.op0213_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      It is consistent with ZFC that the answer is negative: the continuum hypothesis gives a
+      counterexample. That CH yields a nonmetrizable compact Hausdorff space with hereditarily
+      normal and hereditarily separable square is due to Gruenhage (see Gruenhage and Nyikos,
+      Normality in X² for compact X, 1993), and such a space answers van Douwen's question. The
+      construction here is self-contained. Choose a sequence of ω₁ distinct points of the Cantor
+      set such that every dense open subset of its square contains all pairs of different
+      members of a tail of the sequence. Each of these points is split into two, by a recursion
+      in which the splitting of a point takes care of countably many earlier sequences of pairs:
+      if the pairs accumulate at the point, then they accumulate at all four pairs of points of
+      its fibre. The resulting compact space X is hereditarily Lindelöf, and so is its square up
+      to the pairs of different points in one fibre. This is used to prove that any two
+      separated subsets of X × X have disjoint neighbourhoods and that discrete subspaces of X ×
+      X are countable. Hence every subspace of X × X is collectionwise normal, but X is not
+      metrizable. Consistency of the positive answer, under Martin's axiom for ℵ₁ dense sets, is
+      known.
+    points: 90
