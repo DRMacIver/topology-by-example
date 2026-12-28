@@ -163,6 +163,11 @@ structure Plan (Φ : Relative G X) extends Table X where
   points : ∀ x : X, ∀ᶠ n in atTop, x ≠ (pair n).1 → x ≠ (pair n).2 → t n • x = x
   act : ∀ m n, m ≤ n → ∀ g ∈ Φ.lev (L n), ∀ y ∈ Y m, g • y ≠ (pair n).1 →
     g • y ≠ (pair n).2 → t n • g • y = g • y
+  band : ℕ → Subgroup G
+  equal : ∀ n g, Φ.ret (L (n + 1)) g = Φ.ret (L n) g → g ∈ band n
+
+def Narrow (P : Plan Φ) : Prop :=
+  ∀ n g, g ∈ P.band n → Φ.ret (P.L (n + 1)) g = Φ.ret (P.L n) g
 
 theorem representatives (Φ : Relative G X) (l : ℕ) {F : Set X} (hF : F.Finite) :
     ∃ Y : Set X, Y.Finite ∧ Disjoint F Y ∧ ∀ H ≤ Φ.lev l, H ≤ (Φ.ret 0).ker → ∃ y ∈ Y,
@@ -178,47 +183,105 @@ theorem representatives (Φ : Relative G X) (l : ℕ) {F : Set X} (hF : F.Finite
   rintro _ h ⟨H, hH, rfl⟩
   exact hp H hH h
 
-theorem plan [Countable X] (Φ : Relative G X) : Nonempty (Plan Φ) := by
+/-- Allow the higher retraction to differ by one prescribed commuting involution. -/
+def band (Φ : Relative G X) (l m : ℕ) (s : G) (hs : s * s = 1)
+    (hc : ∀ g ∈ Φ.lev l, Commute s g) : Subgroup G where
+  carrier := {g | Φ.ret m g = Φ.ret l g ∨ Φ.ret m g = Φ.ret l g * s}
+  one_mem' := .inl (by rw [map_one, map_one])
+  mul_mem' {g k} hg hk := by
+    simp only [mem_ofPred_eq, map_mul]
+    have h := (hc _ (Φ.ret_mem l k)).eq
+    rcases hg with hg | hg <;> rcases hk with hk | hk <;> rw [hg, hk]
+    · exact .inl rfl
+    · exact .inr (mul_assoc _ _ _).symm
+    · right; rw [mul_assoc, h, mul_assoc]
+    · left; rw [← mul_assoc, mul_assoc _ s, h, ← mul_assoc, mul_assoc, hs, mul_one]
+  inv_mem' {g} hg := by
+    simp only [mem_ofPred_eq, map_inv]
+    rcases hg with hg | hg
+    · exact .inl (congrArg Inv.inv hg)
+    · right
+      rw [hg, mul_inv_rev, inv_eq_of_mul_eq_one_right hs]
+      exact (hc _ (inv_mem (Φ.ret_mem l g))).eq
+
+structure Shifts (P : Plan Φ) (s : ℕ → G) : Prop where
+  lev : ∀ n, s n ∈ Φ.lev (P.L (n + 1))
+  ker : ∀ n, Φ.ret (P.L n) (s n) = 1
+  sq : ∀ n, s n * s n = 1
+  comm : ∀ n, ∀ g ∈ Φ.lev (P.L n), Commute (s n) g
+  points : ∀ x : X, ∀ᶠ n in atTop, s n • x = x
+  act : ∀ m n, m ≤ n → ∀ g ∈ Φ.lev (P.L n), ∀ y ∈ P.Y m, s n • g • y = g • y
+  step : ∀ n g, g ∈ P.band n ↔ Φ.ret (P.L (n + 1)) g = Φ.ret (P.L n) g ∨
+    Φ.ret (P.L (n + 1)) g = Φ.ret (P.L n) g * s n
+
+theorem planWith [Countable X] (Φ : Relative G X) (Q : G → Prop)
+    (hext : ∀ n (E : Set X), E.Finite → ∃ s : G, Φ.ret n s = 1 ∧ Q s ∧ s * s = 1 ∧
+      (∀ g ∈ Φ.lev n, Commute s g) ∧ ∀ x ∈ E, s • x = x) :
+    ∃ (P : Plan Φ) (s : ℕ → G), Shifts P s ∧ ∀ n, Q (s n) := by
   classical
   obtain ⟨x, -⟩ := Φ.rich 0 ⊥ bot_le bot_le ∅ finite_empty
   have : Nonempty X := ⟨x⟩
   obtain ⟨T⟩ := table (X := X)
   obtain ⟨e, he⟩ := exists_surjective_nat X
   let I := ℕ × {F : Set X // F.Finite}
-  have step (n : ℕ) (i : I) : ∃ (Z : Set X) (w : G) (l : ℕ),
+  have step (n : ℕ) (i : I) : ∃ (Z : Set X) (w s : G) (l : ℕ),
       Z.Finite ∧ Disjoint ((Φ.lev i.1 : Set G) • i.2.val) Z ∧
       (∀ H ≤ Φ.lev i.1, H ≤ (Φ.ret 0).ker →
         ∃ y ∈ Z, ∀ g ∈ Φ.lev i.1, g • y = y ↔ g ∈ H) ∧
       i.1 < l ∧ w ∈ Φ.lev l ∧ Φ.ret i.1 w = 1 ∧ w • (T.pair n).1 = (T.pair n).2 ∧
-      ∀ y ∈ (Φ.lev i.1 : Set G) • (i.2.val ∪ Z) ∪ e '' Iic n,
-        y ≠ (T.pair n).1 → y ≠ (T.pair n).2 → w • y = y := by
+      (∀ y ∈ (Φ.lev i.1 : Set G) • (i.2.val ∪ Z) ∪ e '' Iic n,
+        y ≠ (T.pair n).1 → y ≠ (T.pair n).2 → w • y = y) ∧
+      s ∈ Φ.lev l ∧ Φ.ret i.1 s = 1 ∧ Q s ∧ s * s = 1 ∧ (∀ g ∈ Φ.lev i.1, Commute s g) ∧
+      ∀ y ∈ (Φ.lev i.1 : Set G) • (i.2.val ∪ Z) ∪ e '' Iic n, s • y = y := by
     obtain ⟨Z, hZ, hd, hr⟩ := representatives Φ i.1 ((Φ.fin i.1).smul i.2.property)
     have hF := ((Φ.fin i.1).smul (i.2.property.union hZ)).union ((finite_Iic n).image e)
     obtain ⟨w, hw, hf, hs⟩ := Φ.swap _ (hF.sdiff (t := {(T.pair n).1, (T.pair n).2}))
       (T.pair n).1 (fun h ↦ h.2 (.inl rfl)) (T.pair n).2 (fun h ↦ h.2 (.inr rfl)) i.1
     obtain ⟨m, hm⟩ := Φ.exh w
-    exact ⟨Z, w, max (i.1 + 1) m, hZ, hd, hr, lt_of_lt_of_le (Nat.lt_succ_self _)
-      (le_max_left _ _), Φ.mono (le_max_right _ _) hm, hw, hs, fun y hy h₁ h₂ ↦
-        hf y ⟨hy, fun h ↦ h.elim h₁ h₂⟩⟩
-  choose Z w l h using step
+    obtain ⟨s, h⟩ := hext i.1 _ hF
+    obtain ⟨k, hk⟩ := Φ.exh s
+    exact ⟨Z, w, s, max (i.1 + 1) (max m k), hZ, hd, hr, lt_of_lt_of_le (Nat.lt_succ_self _)
+      (le_max_left _ _), Φ.mono ((le_max_left _ _).trans (le_max_right _ _)) hm, hw, hs,
+      fun y hy h₁ h₂ ↦ hf y ⟨hy, fun h ↦ h.elim h₁ h₂⟩,
+      Φ.mono ((le_max_right _ _).trans (le_max_right _ _)) hk, h⟩
+  choose Z w s l h using step
   let f (n : ℕ) : I := Nat.rec (motive := fun _ ↦ I) (0, ⟨∅, finite_empty⟩)
     (fun j i ↦ (l j i, ⟨i.2.val ∪ Z j i, i.2.property.union (h j i).1⟩)) n
   have hf : Monotone fun n ↦ (f n).2.val :=
     monotone_nat_of_le_succ fun _ ↦ subset_union_left
   have hprev {m n} (hmn : m < n) : Z m (f m) ⊆ (f n).2.val :=
     Subset.trans (show Z m (f m) ⊆ (f (m + 1)).2.val from subset_union_right) (hf hmn)
-  refine ⟨T, fun n ↦ (f n).1, strictMono_nat_of_lt_succ (fun n ↦ (h n (f n)).2.2.2.1),
+  have hstep (n : ℕ) := (h n (f n)).2.2.2.2.2.2.2.2
+  refine ⟨⟨T, fun n ↦ (f n).1, strictMono_nat_of_lt_succ (fun n ↦ (h n (f n)).2.2.2.1),
     fun n ↦ Z n (f n), fun n ↦ (h n (f n)).1, fun n ↦ (h n (f n)).2.2.1, ?_,
     fun n ↦ w n (f n), fun n ↦ (h n (f n)).2.2.2.2.1, fun n ↦ (h n (f n)).2.2.2.2.2.1,
-    fun n ↦ (h n (f n)).2.2.2.2.2.2.1, ?_, ?_⟩
+    fun n ↦ (h n (f n)).2.2.2.2.2.2.1, ?_, ?_,
+    fun n ↦ band Φ (f n).1 (f (n + 1)).1 (s n (f n)) (hstep n).2.2.2.1
+      (hstep n).2.2.2.2.1, fun _ _ h ↦ .inl h⟩,
+    fun n ↦ s n (f n), ⟨fun n ↦ (hstep n).1, fun n ↦ (hstep n).2.1,
+      fun n ↦ (hstep n).2.2.2.1, fun n ↦ (hstep n).2.2.2.2.1, ?_, ?_, fun _ _ ↦ Iff.rfl⟩,
+    fun n ↦ (hstep n).2.2.1⟩
   · intro m n hmn g hg y hy
     exact disjoint_left.1 (h n (f n)).2.1 (smul_mem_smul hg (hprev hmn hy))
   · intro y
     obtain ⟨k, rfl⟩ := he y
     filter_upwards [eventually_ge_atTop k] with n hn
-    exact (h n (f n)).2.2.2.2.2.2.2 _ (.inr ⟨k, hn, rfl⟩)
+    exact (h n (f n)).2.2.2.2.2.2.2.1 _ (.inr ⟨k, hn, rfl⟩)
   · intro m n hmn g hg y hy
-    exact (h n (f n)).2.2.2.2.2.2.2 _ (.inl (smul_mem_smul hg (hprev (Nat.lt_succ_of_le hmn) hy)))
+    exact (h n (f n)).2.2.2.2.2.2.2.1 _
+      (.inl (smul_mem_smul hg (hprev (Nat.lt_succ_of_le hmn) hy)))
+  · intro y
+    obtain ⟨k, rfl⟩ := he y
+    filter_upwards [eventually_ge_atTop k] with n hn
+    exact (hstep n).2.2.2.2.2 _ (.inr ⟨k, hn, rfl⟩)
+  · intro m n hmn g hg y hy
+    exact (hstep n).2.2.2.2.2 _ (.inl (smul_mem_smul hg (hprev (Nat.lt_succ_of_le hmn) hy)))
+
+theorem plan [Countable X] (Φ : Relative G X) : ∃ P : Plan Φ, Narrow P := by
+  obtain ⟨P, s, hs, he⟩ := planWith Φ (· = 1) fun _ _ _ ↦
+    ⟨1, map_one _, rfl, one_mul _, fun g _ ↦ Commute.one_left g, fun _ _ ↦ one_smul _ _⟩
+  refine ⟨P, fun n g hg ↦ ?_⟩
+  simpa [he] using (hs.step n g).1 hg
 
 variable (P : Plan Φ)
 
@@ -301,7 +364,7 @@ theorem Stable.bot (P : Plan Φ) : Stable P ⊥ where
   large := Eventually.of_forall fun _ _ _ _ ↦ bot_le
 
 def Color (P : Plan Φ) (r : Label) (i : Bool) (H : Subgroup G) : Prop :=
-  ∀ n, P.color r n ≠ i → H ≤ (Φ.ret (P.L (n + 1))).eqLocus (Φ.ret (P.L n))
+  ∀ n, P.color r n ≠ i → H ≤ P.band n
 
 theorem Color.sup {r : Label} {i : Bool} (hH : Color P r i H) (hK : Color P r i K) :
     Color P r i (H ⊔ K) := fun n h ↦ sup_le (hH n h) (hK n h)
@@ -353,7 +416,7 @@ theorem tail (P : Plan Φ) (r : Label) (i : Bool) (k : G) (a b : X) {E : Set X} 
   · intro n hn
     apply (Subgroup.closure_le _).2
     rintro _ ⟨j, hj, rfl⟩
-    change Φ.ret (P.L (n + 1)) (f j) = Φ.ret (P.L n) (f j)
+    apply P.equal
     rcases lt_trichotomy n j with h | rfl | h
     · rw [low h, low h.le]
     · exact absurd hj.2.2 hn
@@ -611,14 +674,15 @@ theorem Match.compare {j : Bool} {d : Approx P r B j} (hB : B.Infinite) (hc : Ma
   have h8 : Φ.ret (P.L m) (g⁻¹ * k) ∈ c.H := h7 h6
   rwa [map_mul, map_inv, Φ.ret_eq _ _ hg] at h8
 
-theorem Color.equal {u v : G} (hH : Color P r i H) (h : u⁻¹ * v ∈ H) {n : ℕ}
+theorem Color.equal {u v : G} (hP : Narrow P) (hH : Color P r i H) (h : u⁻¹ * v ∈ H) {n : ℕ}
     (hu : u ∈ Φ.lev (P.L n)) (hn : P.color r n ≠ i) :
     Φ.ret (P.L (n + 1)) v = Φ.ret (P.L n) v := by
-  have h1 : Φ.ret (P.L (n + 1)) (u⁻¹ * v) = Φ.ret (P.L n) (u⁻¹ * v) := hH n hn h
+  have h1 : Φ.ret (P.L (n + 1)) (u⁻¹ * v) = Φ.ret (P.L n) (u⁻¹ * v) := hP _ _ (hH n hn h)
   rwa [map_mul, map_inv, Φ.ret_eq _ _ (Φ.mono (P.strict (Nat.lt_succ_self n)).le hu),
     map_mul, map_inv, Φ.ret_eq _ _ hu, mul_right_inj] at h1
 
-theorem Color.finite {u v : G} (hH : Color P r true H) (hK : Color P r false K) :
+theorem Color.finite {u v : G} (hP : Narrow P) (hH : Color P r true H)
+    (hK : Color P r false K) :
     {p | u⁻¹ * p ∈ H ∧ v⁻¹ * p ∈ K}.Finite := by
   obtain ⟨N, hu, hv⟩ := ((P.exh u).and (P.exh v)).exists
   refine (Φ.fin (P.L N)).subset ?_
@@ -629,8 +693,8 @@ theorem Color.finite {u v : G} (hH : Color P r true H) (hK : Color P r false K) 
     | succ n hn ih =>
       refine Eq.trans ?_ ih
       by_cases h : P.color r n = true
-      · exact hK.equal hp' (Φ.mono (P.strict.monotone hn) hv) (by simp [h])
-      · exact hH.equal hp (Φ.mono (P.strict.monotone hn) hu) h
+      · exact hK.equal hP hp' (Φ.mono (P.strict.monotone hn) hv) (by simp [h])
+      · exact hH.equal hP hp (Φ.mono (P.strict.monotone hn) hu) h
   obtain ⟨n, hn, hn'⟩ := ((P.exh p).and (eventually_ge_atTop N)).exists
   exact (show p = Φ.ret (P.L N) p from (Φ.ret_eq _ _ hn).symm.trans (he n hn')) ▸ Φ.ret_mem _ p
 
@@ -649,7 +713,8 @@ def Approx.start (P : Plan Φ) (r : Label) (B : Set ℕ) (i : Bool) (m : ℕ) : 
 def Foreign (G : Type) [Group G] [MulAction G X] (h : Equiv.Perm X) : Prop :=
   ∀ g : G, ∃ p, h p ≠ g • p
 
-theorem beginAt (P : Plan Φ) (r : Label) (hB : B.Infinite) (hh : Foreign G h) :
+theorem beginAt (P : Plan Φ) (hP : Narrow P) (r : Label) (hB : B.Infinite)
+    (hh : Foreign G h) :
     ∃ i, ∃ c : Approx P r B i, ∀ d, Extends c d → ∀ g, ∃ e, Extends d e ∧ Kills h e g := by
   by_contra! hno
   have hb : Weak P r B h := fun i c ↦ by
@@ -681,7 +746,7 @@ theorem beginAt (P : Plan Φ) (r : Label) (hB : B.Infinite) (hh : Foreign G h) :
     have h3 : q ∈ a.E := haa'.E ▸ ⟨h2, .inr rfl⟩
     exact h3.elim (notMem_empty q) hqx
   obtain ⟨a, -, v, hv⟩ := hb.choose hB (Approx.start P r B true 0)
-  have hfin := a.color.finite (u := v) (v := u 0) (d 0).color
+  have hfin := a.color.finite (u := v) (v := u 0) hP (d 0).color
   obtain ⟨m, h1, h2, h3⟩ := ((key a v hv).and ((key (d 0) (u 0) (hu 0)).and
     (hfin.eventually_all.2 fun g _ ↦ hne g))).exists
   exact h3 _ ⟨h1, h2⟩ rfl
@@ -722,7 +787,7 @@ theorem Kills.ext (hk : Kills h c g) (hd : Extends c d) : Kills h d g := by
 
 theorem genericSeq [Countable X] (hB : B.Infinite) (c : Approx P r B i)
     (hc : ∀ d, Extends c d → ∀ g, ∃ e, Extends d e ∧ Kills h e g) :
-    ∃ f : ℕ → Approx P r B i, (∀ m n, m ≤ n → Extends (f m) (f n)) ∧
+    ∃ f : ℕ → Approx P r B i, Extends c (f 0) ∧ (∀ m n, m ≤ n → Extends (f m) (f n)) ∧
       (∀ g, ∃ n, g ∈ Φ.lev (P.L (f n).n) ∧ Kills h (f n) g) ∧
       (∀ F : Finset X, ∃ n, ∃ y ∈ (f n).E, y ∉ F) ∧
       ∀ k a b, ∃ n, Supports k a b (f n) := by
@@ -750,7 +815,7 @@ theorem genericSeq [Countable X] (hB : B.Infinite) (c : Approx P r B i)
     have h1 := (hs n (f n)).2
     rw [hn] at h1
     exact ⟨n + 1, h1⟩
-  refine ⟨fun n ↦ (f n).val, fun m n hmn ↦ ?_, ?_, ?_, ?_⟩
+  refine ⟨fun n ↦ (f n).val, (f 0).property, fun m n hmn ↦ ?_, ?_, ?_, ?_⟩
   · induction n, hmn using Nat.le_induction with
     | base => exact .refl _
     | succ n _ ih => exact ih.trans (hs n (f n)).1
@@ -765,10 +830,10 @@ structure Good (P : Plan Φ) (B : Set ℕ) (r : Label) (D : Set X) : Prop where
   move : ∃ i : Bool, ∀ (k : G) (a b : X), a ∉ k • D → b ∉ k • D →
     ∀ᶠ j in atTop, P.pair j = (a, b) → P.color r j = i → ∀ y ∈ k • D, P.t j • y = y
 
-theorem candidate [Countable X] (P : Plan Φ) (r : Label) (hB : B.Infinite) (hh : Foreign G h) :
-    ∃ D, Good P B r D ∧ ∀ g : G, h '' D ≠ g • D := by
-  obtain ⟨i, c, hc⟩ := beginAt P r hB hh
-  obtain ⟨f, hf, hg, hF, hm⟩ := genericSeq hB c hc
+theorem candidateFrom [Countable X] (hB : B.Infinite) (c : Approx P r B i)
+    (hc : ∀ d, Extends c d → ∀ g, ∃ e, Extends d e ∧ Kills h e g) :
+    ∃ D, Good P B r D ∧ (∀ g : G, h '' D ≠ g • D) ∧ (∀ g ∈ c.H, ∀ x ∈ D, g • x = x) := by
+  obtain ⟨f, hc', hf, hg, hF, hm⟩ := genericSeq hB c hc
   let D : Set X := ⋃ n, (f n).E
   have hsub (n : ℕ) : (f n).E ⊆ D := subset_iUnion (fun n ↦ (f n).E) n
   have hdec {x : X} (hx : x ∈ D) {n : ℕ} (hn : x ∈ (f n).Z) : x ∈ (f n).E := by
@@ -791,7 +856,7 @@ theorem candidate [Countable X] (P : Plan Φ) (r : Label) (hB : B.Infinite) (hh 
       exact .inl fun x hx ↦ hfix ((hf n N (le_max_left _ _)).fresh y h2 hyn g hn h3) hx
     · push Not at h1
       exact .inr ((f n).fin.subset fun y hy ↦ h1 y hy.1 hy.2)
-  refine ⟨D, ⟨?_, ?_, ?_, ⟨i, ?_⟩⟩, ?_⟩
+  refine ⟨D, ⟨?_, ?_, ?_, ⟨i, ?_⟩⟩, ?_, fun _ h _ hx ↦ hfix (hc'.H h) hx⟩
   · intro hfin
     obtain ⟨n, y, hy, hyF⟩ := hF hfin.toFinset
     exact hyF (hfin.mem_toFinset.2 (hsub n hy))
@@ -823,6 +888,12 @@ theorem candidate [Countable X] (P : Plan Φ) (r : Label) (hB : B.Infinite) (hh 
     obtain ⟨n, -, y, hy, z, hz, hz', hgy⟩ := hg g
     have h1 : g • z ∈ g • D := by rw [hgy, ← he]; exact mem_image_of_mem _ (hsub n hy)
     exact hz' (hdec (smul_mem_smul_set_iff.1 h1) hz)
+
+theorem candidate [Countable X] (P : Plan Φ) (hP : Narrow P) (r : Label)
+    (hB : B.Infinite) (hh : Foreign G h) : ∃ D, Good P B r D ∧ ∀ g : G, h '' D ≠ g • D := by
+  obtain ⟨i, c, hc⟩ := beginAt P hP r hB hh
+  obtain ⟨D, hd, hk, -⟩ := candidateFrom hB c hc
+  exact ⟨D, hd, hk⟩
 
 theorem near_inter {D E : Set X} {C : Set ℕ} (hBC : (B ∩ C).Finite) (hD : (D \ P.pool B).Finite)
     (hE : (E \ P.pool C).Finite) (g k : G) : (g • D ∩ k • E).Finite := by
@@ -973,9 +1044,9 @@ theorem rigid [Countable X] (Φ : Frame G X) :
   obtain ⟨e⟩ := (Cardinal.le_def _ _).1 hle
   have : Nonempty ι := hb.map e
   let h (α : ι) := (invFun e α).val
-  obtain ⟨P⟩ := plan (relative Φ)
+  obtain ⟨P, hP⟩ := plan (relative Φ)
   obtain ⟨B, hB, hp⟩ := paths
-  choose f hf hk using fun (α : ι) r ↦ candidate P r (hB r) (invFun e α).property
+  choose f hf hk using fun (α : ι) r ↦ candidate P hP r (hB r) (invFun e α).property
   have hinj (α : ι) : Injective (f α) := by
     intro r s he
     by_contra hne
