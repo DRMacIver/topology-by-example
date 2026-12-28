@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0716
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricQDiamond.op0716
+forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+points: 90
+notes: >-
+  Pearl records that under V = L every metrizable space with all subsets Gδ is σ-discrete,
+  hence of dimension zero (G. M. Reed, Fund. Math. 110 (1980), 145–152). Here diamond for
+  stationary systems gives a cover by countably many closed discrete sets. At a regular
+  cardinal predict closed-set labels on a stationary set of bad initial segments and use
+  pressing down. At a singular cardinal close points under the centres of separating balls,
+  producing small pieces with closed unions. The ZFC question remains open.

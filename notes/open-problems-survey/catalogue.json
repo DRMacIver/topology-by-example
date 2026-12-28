@@ -23624,8 +23624,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems R1 & S8, pp. 52 & 54",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems R1 & S8, pp. 52 & 54; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Pearl's notes to S8 record a positive answer to both questions under V = L (G. M. Reed).",
+      "axioms_or_forcing_note": "Diamond for stationary systems suffices for the positive direction.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems R1 & S8, pp. 52 & 54; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Pearl's notes to S8 record a positive answer to both questions under V = L (G. M. Reed). Under diamond for stationary systems the space is σ-closed-discrete, hence has covering dimension at most zero. The ZFC question remains open.",
       "rank": 716,
       "id": "TBE-OP-0716"
     },
@@ -75434,7 +75434,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 3(b), p. 722",
       "axioms_or_forcing_note": "Open in ZFC; Fleissner proved reflection under V = L and Shelah studied singular-cardinal cases, while general ZFC reflection remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. The singular strong limit case is TBE-OP-2564, which holds under GCH.",
       "rank": 2551,
       "id": "TBE-OP-2551"
     },
@@ -75823,7 +75823,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question C2, p. 25; Ch. 4 (Watson), Problem 9, p. 42",
       "axioms_or_forcing_note": "Watson proved yes for countable cofinality even without normality; Fleissner proved yes under a tail of GCH below kappa. Open for uncountable cofinality.",
-      "status_notes": "Open in ZFC for singular strong limit cardinals of uncountable cofinality.",
+      "status_notes": "The answer is yes under GCH (Fleissner), and yes in ZFC for countable cofinality. The ZFC question remains open for singular strong limit cardinals of uncountable cofinality.",
       "rank": 2564,
       "id": "TBE-OP-2564"
     },
