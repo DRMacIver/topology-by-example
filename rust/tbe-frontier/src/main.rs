@@ -863,7 +863,11 @@ fn run() -> Result<(), String> {
                 &pool.prop_ids,
                 &pool.kb_fingerprint,
             )?;
-            let items = score_release(Path::new(&dir), &pool, &scorer)?;
+            let holdout: Vec<Vec<u16>> = get_arg(rest, "--holdout")
+                .map(|path| load_json(&path))
+                .transpose()?
+                .unwrap_or_default();
+            let items = score_release(Path::new(&dir), &pool, &scorer, &holdout)?;
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }
         "dump-closures" => {

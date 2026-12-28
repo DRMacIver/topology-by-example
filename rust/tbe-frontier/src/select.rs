@@ -1,7 +1,7 @@
 //! Diversity-aware portfolio selection, 4x MinHash bucket caps, cone/near cosine scoring,
 //! pairwise edge verification, and parameter sweeps.
 
-use crate::bitset::ProfileColumns;
+use crate::bitset::{LitBits, ProfileColumns};
 use crate::dag::{antichain_for_mask, ReachabilityDag};
 use crate::mine::PropertyCounts;
 use crate::pool::{checked_gap_closure, exact_closure, solver_from_clauses, BuiltPool};
@@ -176,13 +176,11 @@ pub struct SelectedPortfolio {
     pub items: Vec<PortfolioItem>,
 }
 
-/// Withhold each pilot's entire exact closure and the other members of its SCC.
-pub fn hold_out(
+/// Compare the pilot and release by their consequences, even across different wordings.
+pub(crate) fn pilot_closures(
     pool: &BuiltPool,
-    reserve: &ScreenedReserve,
-    dag: &ReachabilityDag,
     queries: &[Vec<u16>],
-) -> Result<Vec<u32>, String> {
+) -> Result<FxHashSet<LitBits>, String> {
     let n = pool.prop_ids.len();
     let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
     let mut pilot = FxHashSet::default();
@@ -192,6 +190,17 @@ pub fn hold_out(
         }
         pilot.insert(exact_closure(&mut solver, n, q).ok_or("inconsistent pilot question")?);
     }
+    Ok(pilot)
+}
+
+/// Withhold each pilot's entire exact closure and the other members of its SCC.
+pub fn hold_out(
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    dag: &ReachabilityDag,
+    queries: &[Vec<u16>],
+) -> Result<Vec<u32>, String> {
+    let pilot = pilot_closures(pool, queries)?;
     let mut components: Vec<_> = reserve
         .triples
         .iter()

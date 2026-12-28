@@ -46,10 +46,13 @@ def draw(args, portfolio):
 
 def draw_release(args):
     """Reconstruct the same draw without the private screening intermediates."""
-    raw = subprocess.check_output([
+    cmd = [
         args.binary, "score-release", "--dir", args.items, "--pool", args.pool,
         "--model-json", args.model_json,
-    ])
+    ]
+    if args.holdout:
+        cmd.extend(["--holdout", args.holdout])
+    raw = subprocess.check_output(cmd)
     kb = read(args.kb)
     if read(args.items / "manifest.json")["kb_fingerprint"] != kb["fingerprint"]:
         raise ValueError("input fingerprint mismatch")
@@ -349,6 +352,7 @@ def main():
     sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
     sample.add_argument("--pool", type=Path, help="compiled pool for an unpacked release")
     sample.add_argument("--model-json", type=Path, help="fitted model for an unpacked release")
+    sample.add_argument("--holdout", type=Path, help="reject pilot closures on unpacked release replay")
     sample.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     sample.add_argument("--seed", type=int, default=17732601)
     audit = modes.add_parser("audit")
@@ -360,7 +364,7 @@ def main():
                 parser.error("use --pool and --model-json with the unpacked release")
             draw_release(args)
         else:
-            if not args.metadata or args.pool or args.model_json:
+            if not args.metadata or args.pool or args.model_json or args.holdout:
                 parser.error("use --metadata with the frozen portfolio")
             draw(args, read(args.items))
         return

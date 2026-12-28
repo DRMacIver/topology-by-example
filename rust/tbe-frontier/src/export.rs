@@ -9,7 +9,7 @@ use crate::bitset::ProfileColumns;
 use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
 use crate::screen::format_lit;
-use crate::select::SelectedPortfolio;
+use crate::select::{pilot_closures, SelectedPortfolio};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -474,12 +474,13 @@ pub struct ScoredQuestion {
     p_strict_unsolved: f64,
 }
 
-/// Check minimality and same-space implications on a released set. Paths
+/// Check minimality, pilot disjointness and same-space implications. Paths
 /// through other candidates still require the original full reserve graph.
 pub fn score_release(
     dir: &Path,
     pool: &BuiltPool,
     scorer: &CompiledScorer,
+    holdout: &[Vec<u16>],
 ) -> Result<Vec<ScoredQuestion>, String> {
     let (man, rows) = read_bundle(dir, true)?;
     if !pool.zero_shadow
@@ -489,6 +490,7 @@ pub fn score_release(
         return Err("release and pool do not match".into());
     }
     let n = pool.prop_ids.len();
+    let pilot = pilot_closures(pool, holdout)?;
     let codes: BTreeMap<_, _> = (0..2 * n)
         .map(|l| (format_lit(&pool.prop_ids, l as u16), l as u16))
         .collect();
@@ -510,6 +512,9 @@ pub fn score_release(
                     .collect::<Result<_, _>>()?;
                 let closure = checked_gap_closure(pool, &cols, sat, &lits)
                     .ok_or_else(|| format!("failed minimal gap check for {}", row.id))?;
+                if pilot.contains(&closure) {
+                    return Err(format!("pilot overlap at {}", row.id));
+                }
                 let p_strict_unsolved = scorer.p_unsolved(&lits, &closure);
                 Ok((
                     ScoredQuestion {

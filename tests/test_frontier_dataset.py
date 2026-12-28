@@ -426,6 +426,10 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     # Reconstruct the same scores from the archive, with no reserve or graph.
     replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
     scores = json.loads(subprocess.check_output([bin_path, *replay]))
+    assert "pilot overlap" in run(*replay, "--holdout", holdout, fail=True)
+    disjoint = tmp_path / "other-pilots.json"
+    disjoint.write_text("[[0,6]]")
+    assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
     original = json.loads(sel_p.read_text())["items"]
     assert [r["lits"] for r in scores] == [r["lits"] for r in original]
     assert [r["order_rank"] for r in scores] == [1, 2]
@@ -517,10 +521,11 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     (args.items / "manifest.json").write_text(json.dumps({"kb_fingerprint": "test"}))
     (args.items / "properties.json").write_text(json.dumps([dict(id=k, **v) for k, v in props.items()]))
     args.pool, args.model_json, args.binary = "pool.bin", "model.json", "tbe-frontier"
+    args.holdout = "holdout.json"
 
     def scores(cmd):
         assert cmd == ["tbe-frontier", "score-release", "--dir", args.items, "--pool", "pool.bin",
-                       "--model-json", "model.json"]
+                       "--model-json", "model.json", "--holdout", "holdout.json"]
         return json.dumps([{k: v for k, v in r.items() if k != "component"} for r in rows])
 
     monkeypatch.setattr(subprocess, "check_output", scores)
