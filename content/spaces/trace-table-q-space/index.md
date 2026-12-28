@@ -17,7 +17,7 @@ $\kappa=2^{\mathfrak c}=|X|$. Use two kinds of columns, one for each
 subset $A\subseteq X$ and one for each point $j\in X$. Fix a table of
 natural numbers with rows $x\in X$ and entries $g(x,A)$ and $h(x,j)$
 in the respective columns. Require that every prescription of values
-in countably many columns is realized by more than $\mathfrak c$ rows.
+in countably many columns is realised by more than $\mathfrak c$ rows.
 
 To construct such a table, index the columns by distinct subsets of
 $X$. Consider pairs $(D,T)$ where $D\subseteq X$ is countable and
