@@ -1128,6 +1128,7 @@ translations:
 - {property: Co, theorem: TopologyByExample.UniverseProperty.Co_iff}
 - {property: O, theorem: TopologyByExample.UniverseProperty.O_iff}
 - {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff}
+- {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff_closedPartitionIn}
 - {property: MA, theorem: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
 - {property: FM, theorem: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
 - {property: LS, theorem: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}

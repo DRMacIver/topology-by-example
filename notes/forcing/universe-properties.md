@@ -65,11 +65,10 @@ form a natural scale, and with C, D and M they test six of the
 classical cardinals at $\aleph_1$.
 
 **What is proved where.** All thirteen equivalences are
-[proved in Lean](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Translations.lean),
-with one difference in the last. For Pa the forcing library speaks about closed partitions of Cantor
-space, not of $[0,1]$. A partition of $[0,1]$ pulls back to Cantor space along the binary expansion. The
-converse is a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md), which is
-cited and not proved in Lean. For Co the step from ccc posets of size $\aleph_1$ having precaliber
+[proved in Lean](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Translations.lean).
+For Pa, the [translation to tree codes](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PartitionTranslation.lean)
+also identifies the statement with the closed partition field of the forcing library in the universe of sets.
+For Co the step from ccc posets of size $\aleph_1$ having precaliber
 $\aleph_1$ to $\mathrm{MA}(\aleph_1)$ is the theorem of Todorčević and Veličković. The arguments for X, Pa
 and Z are these.
 
@@ -86,6 +85,19 @@ Conversely, take a nonconstant path into $\omega_1$ with the
 cofinite topology. Its nonempty fibres are closed, disjoint and at least two in number.
 By [Sierpiński's theorem](../../content/theorems/sierpinski-theorem.md) there are
 uncountably many, so exactly $\aleph_1$.
+
+The [equivalence with a partition of Cantor space](../../lean/TopologyByExample/Theorems/UniverseProperties/CantorPartition.lean)
+requires care at the dyadic rationals. A partition of the interval pulls back by binary expansion.
+Conversely a partition of Cantor space gives a partition of Baire space into at most $\aleph_1$
+compact sets, by the argument below for the dominating number. Enumerate the eventually constant
+binary sequences as $d_n$. Send each remaining sequence $x$ to the function taking $n$ to
+the first index where $x$ and $d_n$ differ. Its graph is closed in the product of Cantor space
+with Baire space, since a proposed first disagreement is tested on finitely many bits.
+The inverse images of the compact pieces are therefore closed in Cantor space.
+Adjoin the singletons of the $d_n$. Now two distinct points with the same binary expansion
+value are both singleton pieces. The distinct nonempty images form a closed partition of the
+interval. They are nowhere dense, since the singleton pieces have dense union, so there are
+uncountably many by the Baire category theorem.
 
 *Z.* [Borel's conjecture gives Z](../../content/theorems/borel-conjecture-rothberger-images.md).
 Conversely suppose Z holds and some uncountable set of reals has strong measure zero.

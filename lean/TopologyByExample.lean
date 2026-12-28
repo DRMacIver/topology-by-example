@@ -2757,6 +2757,8 @@ public import TopologyByExample.Forcing.Preservation.SouslinProduct
 public import TopologyByExample.Forcing.Principles.BorelConjecture
 public import TopologyByExample.Forcing.Principles.BoundingContinuum
 public import TopologyByExample.Forcing.Principles.CantorTrees
+public import TopologyByExample.Forcing.Principles.ClosedPartition
+public import TopologyByExample.Forcing.Principles.ClosedTrees
 public import TopologyByExample.Forcing.Principles.ClubDominating
 public import TopologyByExample.Forcing.Principles.Coding
 public import TopologyByExample.Forcing.Principles.LongTower
@@ -8960,6 +8962,7 @@ public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.UniverseProperties.AlphaHittingFamilies
 public import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
+public import TopologyByExample.Theorems.UniverseProperties.CantorPartition
 public import TopologyByExample.Theorems.UniverseProperties.ClosedPartition
 public import TopologyByExample.Theorems.UniverseProperties.ClubDominating
 public import TopologyByExample.Theorems.UniverseProperties.DistributivityBounds
