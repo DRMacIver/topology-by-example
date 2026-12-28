@@ -1,0 +1,48 @@
+problem_id: TBE-OP-1005
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverSelections.op1005
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    notes: >-
+      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+      Laver's model. A set of reals avoids sequences if for every sequence of points there are
+      positive radii such that each point of the set lies in only finitely many of the
+      corresponding punctured intervals. For such a set, the index sets of intervals that cover
+      at most aleph_1 of its points infinitely often form an omega-hitting family, so the set
+      has at most aleph_1 < b points. A hereditarily Hurewicz set avoids sequences: remove the
+      sequence from the set and apply the Hurewicz property to the covers by complements of
+      closed neighbourhoods of the removed points. Hence it has fewer than b points, and a set
+      of size less than b satisfies the Borel version of S_1(Gamma, Gamma). The connection
+      between Laver's model and sets of size less than b is due to A. W. Miller and B. Tsaban,
+      Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), 3313-3321.
+      Only the consistency of a positive answer is proved here.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RichTrees.op1005
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      The example consists of aleph_1 branches of rich trees of finite sequences over the
+      one-point compactification of the natural numbers: a node is either good, with infinitely
+      many finite successors (all of them in the first version), or has a single successor. Each
+      Borel set can be decided by passing to a rich subtree, and under CH a fusion of length
+      aleph_1 meets all the required dense families of trees. The set X of these branches,
+      together with the sequences that have one finite value, is hereditarily Hurewicz, because
+      for each subset Y of X and each G_delta set G that contains Y there is a sigma-compact set
+      between them. The covers formed by the sets of points whose nth value is not m are
+      countable clopen gamma-covers of X, and no selection of one member from each is a
+      gamma-cover, since some branch takes the forbidden values infinitely often. So X does not
+      satisfy S_1(B_Gamma, B_Gamma) under CH. Nothing is claimed about other models.
+    points: 30

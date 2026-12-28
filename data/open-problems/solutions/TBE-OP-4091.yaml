@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4091
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TauSelections.op4091
+notes: >-
+  Given a sequence of omega-covers, the n-th cover is punctured at a point x_n, so that the
+  finite sets selected from the punctured covers can be thinned to one element from the
+  union of the covers. A tau-family separation lemma shows that a set of reals for which
+  every omega-cover contains a tau-cover satisfies S_fin(Omega, Tau); the converse is
+  immediate. The covering classes are those of Tsaban's survey.
+points: 60

@@ -1,0 +1,47 @@
+problem_id: TBE-OP-3432
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverChains.op3432
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    notes: >-
+      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+      Laver's model. Under it, for every chain of infinite sets of natural numbers, ordered by
+      inclusion modulo finite sets, there is one function g such that each member of the chain
+      meets almost all intervals [N, g(N)): otherwise the sets that are almost disjoint from
+      some member would form an omega-hitting family without a small omega-hitting subfamily.
+      Applied to the sets of rounds in which the points are covered, this shows that U_fin(O, T)
+      is the Hurewicz property, which is preserved by countable unions. Only the consistency of
+      a positive answer is proved here.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BlockSequences.op3432
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH a recursion of length aleph_1 gives families T of infinite sets of natural
+      numbers, linearly ordered by almost inclusion and closed under finite changes, such that
+      no infinite set is almost contained in all members and every sequence of open subsets of
+      the Cantor space that contains each finite part of T infinitely often has a subsequence
+      whose traces are infinite on the even and on the odd indices and linearly ordered by
+      almost inclusion. The recursion uses descending block sequences and an ultrafilter on the
+      finite sets that is idempotent for unions. Two such families are constructed together so
+      that, for each family of intervals with finitely many intervals starting at each number,
+      some member of one of them meets only finitely many of the intervals, or two members are
+      separated by infinitely many of the intervals in both directions. Copied into the real
+      line, both sets satisfy S_fin(Omega, T), which implies U_fin(O, T). For their union the
+      sets of points that meet [m, k), k > m, form increasing open covers without finite
+      subcovers, and no sequence of unions of finite selections from them is a tau-cover. So
+      U_fin(O, T) is not additive under CH.
+    points: 30

@@ -1,0 +1,26 @@
+problem_id: TBE-OP-3741
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlockSequences.op3741
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH a recursion of length aleph_1 gives families T of infinite sets of natural
+  numbers, linearly ordered by almost inclusion and closed under finite changes, such that
+  no infinite set is almost contained in all members and every sequence of open subsets of
+  the Cantor space that contains each finite part of T infinitely often has a subsequence
+  whose traces are infinite on the even and on the odd indices and linearly ordered by
+  almost inclusion. The recursion uses descending block sequences and an ultrafilter on the
+  finite sets that is idempotent for unions. Two such families are constructed together so
+  that, for each family of intervals with finitely many intervals starting at each number,
+  some member of one of them meets only finitely many of the intervals, or two members are
+  separated by infinitely many of the intervals in both directions. Copied into the real
+  line, both sets satisfy S_fin(Omega, T), hence S_fin(T, T). For their union the covers
+  formed by the sets of points that meet [m, k), k > m, are gamma-covers, and no finite
+  selections from them form a tau-cover. So S_fin(T, T) is not additive under CH. Nothing is
+  claimed about other models.
+points: 30
