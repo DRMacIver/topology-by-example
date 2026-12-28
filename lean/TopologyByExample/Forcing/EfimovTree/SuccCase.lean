@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.EfimovTree.Refine
+public import TopologyByExample.Forcing.Combinatorics.Filtration
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -18,10 +19,11 @@ Suppose that all members of a family have the level `κ`, and that the family ha
 set `F` of the stage after `κ`. This stage is an extension of the stage `κ` by finite partial
 functions. On a stationary set the conditions which put the members into `F` have the same finite
 part below their indices, and this part is decided by one condition of the generic filter. The other
-parts do not mention the blocks of the nodes, so the new reals split the drops, and the family has a
+parts do not mention the blocks of the nodes, so the new reals split the tests, and the family has a
 refinement.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver.
 -/
 
@@ -34,39 +36,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-  {I d c γ δ κ a b s s' t w D D' e i n q x φ ρ F A : ZFSet.{u}}
-
-/-- For almost all `x` a place belongs to `x` only if its block does. -/
-theorem exists_club_blocks {N : Set ZFSet.{u}} [TransitiveModel N] (hd : IsBlocks N d) :
-    ∃ C ∈ N, IsClubIn N C ∧ ∀ x ∈ C, ∀ b ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u},
-      place d b n ∈ x → b ∈ x := by
-  have hO := aleph1In_mem (M := N)
-  have hw := omega_mem (M := N)
-  have hdN := hd.mem
-  have hn' {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
-      n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}) := ZFSet.mem_insert_of_mem _ hn
-  obtain ⟨C, hC, hCc, hCm⟩ := exists_club_closed (M := N) (R := fun ξ β ↦ ∀ b ∈ aleph1In N,
-    ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair b n) ξ ∈ d → b = β) (by tvdef) fun ξ hξ ↦ by
-      by_cases h : ∃ b ∈ aleph1In N, ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair b n) ξ ∈ d
-      · obtain ⟨b, hb, n, hn, h⟩ := h
-        exact ⟨b, hb, fun b' _ n' _ h' ↦ (ZFSet.pair_inj.mp (hd.inj _ _ _ h' h)).1⟩
-      · exact ⟨∅, zero_mem_aleph1, fun b hb n hn h' ↦ (h ⟨b, hb, n, hn, h'⟩).elim⟩
-  refine ⟨C, hC, hCc, fun x hx b hb n hn h ↦ ?_⟩
-  obtain ⟨β, hβ, -, β', hβ', h'⟩ := (hCm x hx).2 _ h
-  exact h' b hb n hn ((hd.pair_iff hb (hn' hn)).mpr rfl) ▸ mem_aleph1In_trans (hCc.1 hx) hβ' hβ
-
-/-- The drops depend only on the part of the branch below a bound of the places. -/
-theorem drops_inter (hx : x ∈ aleph1In M.carrier) (hb : b ∈ aleph1In M.carrier)
-    (h : ∀ q ∈ x, q ∈ δ → q ∈ b) : Drops δ w s' D' x (s ∩ b) q ↔ Drops δ w s' D' x s q := by
-  refine and_congr_right fun hqx ↦ and_congr_right fun hqδ ↦ ?_
-  have hqb := h q hqx hqδ
-  have hm {z : ZFSet.{u}} (hz : z ∈ b) : z ∈ s ∩ b ↔ z ∈ s :=
-    ZFSet.mem_inter.trans (and_iff_left hz)
-  have _ := hx
-  refine or_congr (and_congr_right fun _ ↦ and_congr (iff_congr (hm hqb) Iff.rfl)
-    (forall₂_congr fun z hz ↦ iff_congr (hm (mem_aleph1In_trans hb hz hqb)) Iff.rfl))
-      (and_congr_right fun he ↦ and_congr_right fun hw ↦ forall₂_congr fun z hz ↦
-        iff_congr (hm (mem_aleph1In_trans hb (he ▸ hw z hz) hqb)) Iff.rfl)
+  {I d c γ δ κ a b s s' t w τ 𝒦 S i n q x φ ρ F A : ZFSet.{u}}
 
 /-- A generic filter for finite partial functions contains the parts of its conditions. -/
 theorem mem_of_subset_cohen {N N' H : Set ZFSet.{u}} [TransitiveModel N]
@@ -79,7 +49,76 @@ theorem mem_of_subset_cohen {N N' H : Set ZFSet.{u}} [TransitiveModel N]
       fun ξ h h' ↦ h₃ ξ (hq h) (hq h')⟩
   exact hX.upward p hp q hqc (pair_mem_pairSep.mpr ⟨hpc, hqc, hq⟩)
 
+/-- On a club, each positive decision about earlier arguments can be witnessed by a
+condition entirely supported below the ordinal in question. -/
+theorem exists_club_cohen {T : Set ZFSet.{u}} [TransitiveModel T] {Hs Z : ZFSet.{u}}
+    (hT : M.carrier ⊆ T) (h1 : aleph1In T = aleph1In M.carrier)
+    {D : ZFSet.{u} → ZFSet.{u}} (hD : CountableFiltration M.carrier D)
+    (hHs : Hs ∈ T) (hH : ∀ p ∈ Hs, p ∈ cohen M.carrier) (hZ : Z ∈ T)
+    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 T R)
+    (h : ∀ z ∈ Z, ∃ p ∈ Hs, R p z) :
+    ∃ C ∈ T, IsClubIn T C ∧ ∀ x ∈ C, ∀ z ∈ D x, z ∈ Z → ∃ p ∈ Hs, R p z ∧
+      ∀ ξ j, ZFSet.pair ξ j ∈ p → ξ ∈ x := by
+  have hO := hT aleph1In_mem
+  have h2 := two_mem T
+  obtain ⟨C, hC, hCc, hc⟩ := hD.exists_club hT h1 (Q := fun z v ↦ z ∈ Z →
+    ∃ p ∈ Hs, R p z ∧ ∀ ξ ∈ aleph1In M.carrier, ∀ j ∈ two, ZFSet.pair ξ j ∈ p → ξ ∈ v)
+    (by generalize aleph1In M.carrier = O, two = b2 at *; tvdef [hR]) fun z _ ↦ by
+      by_cases hz : z ∈ Z
+      · obtain ⟨p, hp, hp'⟩ := h z hz
+        obtain ⟨v, hv, hb⟩ := exists_aleph1In_above_finite (M := M.carrier)
+          (finite_dom_cohen (hH p hp)) fun ξ ⟨j, hj⟩ ↦
+            (ZFSet.pair_mem_prod.mp ((mem_cohen.mp (hH p hp)).2.1 hj)).1
+        exact ⟨v, h1 ▸ hv, fun _ ↦ ⟨p, hp, hp', fun ξ _ j _ hj ↦ hb ξ ⟨j, hj⟩⟩⟩
+      exact ⟨∅, zero_mem_aleph1, fun h' ↦ (hz h').elim⟩
+  refine ⟨C, hC, hCc, fun x hx z hz hz' ↦ ?_⟩
+  obtain ⟨v, hv, h'⟩ := hc x hx z hz
+  obtain ⟨p, hp, hR, h⟩ := h' hz'
+  refine ⟨p, hp, hR, fun ξ j hj ↦ ?_⟩
+  obtain ⟨hξ, hj'⟩ := ZFSet.pair_mem_prod.mp ((mem_cohen.mp (hH p hp)).2.1 hj)
+  exact mem_aleph1In_trans (hCc.1 hx) (h ξ hξ j hj' hj) hv
+
 variable (hG : IsGeneric (B.poset B.index_top) G)
+
+/-- A definable rule deciding membership by conditions off the block suffices to split. -/
+theorem splits_of_rule (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
+    {H : Set ZFSet.{u}} (hX : IsGenExt (St hG (B.index_lt hκ)) (St hG (B.index_succ hκ))
+      (cohen (St hG (B.index_lt hκ))) (cohenLe (St hG (B.index_lt hκ))) H)
+    (hbit : ∀ δ ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u},
+      (Bit H (place d δ n) {∅} ↔ BitAt M d c (gs (G := G) B.index_top) κ δ n))
+    (hb : b ∈ aleph1In M.carrier) (hs : s ⊆ b) (hl : HasLevel hG κ s)
+    {Q : ZFSet.{u} → Prop} {R : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : Definable2 (St hG (B.index_lt hκ)) R)
+    (hfin : ∀ L, Q L → L ∈ finSubsetsIn M.carrier b)
+    (hdec : ∀ L, Q L → ∃ p ∈ H, R p L ∧ ∀ m ∈ ZFSet.omega.{u}, ∀ j ∈ two,
+      ZFSet.pair (place d b m) j ∉ p)
+    (hpos : ∀ L ∈ finSubsetsIn M.carrier b, ∀ p ∈ H, R p L → Q L) :
+    Splits M I d c (gs (G := G) B.index_top) s b Q := by
+  have hN := ground_subset hG (B.index_lt hκ)
+  have hP := hN (cohen_mem (N := M.carrier))
+  have hbM := trans aleph1In_mem hb
+  have hd := hN hM.blocks.mem
+  have hb' := hN hbM
+  have h2 := two_mem (St hG (B.index_lt hκ))
+  refine splits_of_table hG hM hκ hX hbit hb hs hl
+    (K := ZFSet.pairSep (fun p L ↦ R p L ∧ ∀ m ∈ ZFSet.omega.{u}, ∀ j ∈ two,
+      ZFSet.pair (place d b m) j ∉ p) (cohen M.carrier) (finSubsetsIn M.carrier b))
+    (pairSep_mem ?_ hP (hN (finSubsetsIn_mem hbM))) (fun p L h ↦ ?_) fun L ↦ ?_
+  · unfold place
+    generalize two = b2 at *
+    tvdef [hR, DefTerm.apply]
+  · obtain ⟨hp, hL, -, h⟩ := pair_mem_pairSep.mp h
+    exact ⟨hp, hL, fun m hm j hj ↦
+      h m hm j (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hp).2.1 hj)).2 hj⟩
+  · constructor
+    · intro h
+      obtain ⟨p, hp, h'⟩ := hdec L h
+      exact ⟨p, hp, pair_mem_pairSep.mpr ⟨
+        cohen_eq (M := M) (aleph1_st hG (B.index_lt hκ)) ▸ hX.subset _ hp,
+        hfin L h, h'⟩⟩
+    · rintro ⟨p, hp, hpL⟩
+      obtain ⟨-, hL, h, -⟩ := pair_mem_pairSep.mp hpL
+      exact hpos L hL p hp h
 
 /-- The condition `p` puts `(w, t)` into the set with table `Y`, and its places below `w` belong to
 `K`. -/
@@ -90,15 +129,15 @@ def Puts (Y K p w t : ZFSet.{u}) : Prop :=
 places below the indices in one finite set. -/
 theorem Reduct.exists_finite_part (hκ : κ ∈ aleph2In M.carrier)
     {hκ' : insert κ κ ∈ aleph2In M.carrier}
-    (hR : Reduct hG I d c δ γ n i φ e F A (insert κ κ) hκ') (he : e ∈ St hG (B.index_lt hκ))
+    (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A (insert κ κ) hκ') (he : S ∈ St hG (B.index_lt hκ))
     {H : Set ZFSet.{u}} {Hs Y : ZFSet.{u}} (hHs : Hs ∈ St hG (B.index_succ hκ))
     (hHm : ∀ p, p ∈ Hs ↔ p ∈ H) (hH : ∀ p ∈ H, p ∈ cohen (St hG (B.index_lt hκ)))
     (hY : Y ∈ St hG (B.index_lt hκ))
     (hYF : ∀ z ∈ F, ∃ p ∈ H, ZFSet.pair p z ∈ Y) :
     ∃ K ∈ St hG (B.index_lt hκ), K ⊆ aleph1In M.carrier ∧ {ξ | ξ ∈ K}.Finite ∧
       ∃ A' ∈ St hG B.index_top, A' ⊆ A ∧ IsStationaryIn (St hG B.index_top) A' ∧
-        ∀ x ∈ A', ∀ s a D, Member φ x s a D → ∃ p ∈ Hs, ∃ t ∈ aleph1In M.carrier,
-          CodeOf e s a D t ∧ Puts Y K p x t := by
+        ∀ x ∈ A', ∀ s a, Member φ x s a → ∃ p ∈ Hs, ∃ t ∈ aleph1In M.carrier,
+          Reads (aleph1In M.carrier) S t s ∧ Puts Y K p x t := by
   have hT := aleph1_st hG B.index_top
   have hκi := B.index_lt hκ
   have hsi := B.index_succ hκ
@@ -113,48 +152,45 @@ theorem Reduct.exists_finite_part (hκ : κ ∈ aleph2In M.carrier)
   have hPT := powersetIn_mem hOT
   have hφT := hφ.mem
   have hAT := hR.index_mem
-  have hmO {x s a D : ZFSet.{u}} (hm : Member φ x s a D) : a ∈ aleph1In M.carrier ∧
-      D ∈ aleph1In M.carrier ∧ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier) := by
-    obtain ⟨-, h₂, h₃, h₄, h₅, -⟩ := hφ.member hm
-    rw [hT] at h₃ h₄
-    exact ⟨h₃, h₄, (mem_powersetIn hOT).mpr ⟨h₂, fun z hz ↦ mem_aleph1_trans (h₅ hz) h₃⟩⟩
-  generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P at *
   obtain ⟨K₀, hK₀, hst⟩ := hR.stationary.press_finite hAT (R := fun K x ↦ ∃ p ∈ Hs,
-    ∃ t ∈ aleph1In M.carrier, ∃ s ∈ P, ∃ a ∈ aleph1In M.carrier, ∃ D ∈ aleph1In M.carrier,
-      Member φ x s a D ∧ CodeOf e s a D t ∧ Puts Y K p x t) (by
-        unfold Member CodeOf Puts
-        generalize aleph1In M.carrier = O, two = b2 at *
+    ∃ t ∈ aleph1In M.carrier, ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier),
+    ∃ a ∈ aleph1In M.carrier,
+      Member φ x s a ∧ Reads (aleph1In M.carrier) S t s ∧ Puts Y K p x t) (by
+        unfold Member Reads Puts
+        generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P,
+          aleph1In M.carrier = O, two = b2 at *
         tvdef) fun x hx ↦ by
-    obtain ⟨s, a, D, hm⟩ := hφ.exists_member (hR.index_subset hx)
-    obtain ⟨h₂, h₃, h₄⟩ := hmO hm
-    obtain ⟨t, hc, ht⟩ := hR.follows x hx s a D hm
+    obtain ⟨s, a, hm⟩ := hφ.exists_member (hR.index_subset hx)
+    obtain ⟨-, h₂, -, h₄, -⟩ := hφ.at_top hG hm
+    obtain ⟨t, hc, ht⟩ := hR.follows x hx s a hm
     obtain ⟨p, hp, hpY⟩ := hYF _ ht
     obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG B.index_top) aleph1In_mem
       (S := {ξ | ξ ∈ x ∧ ∃ j, ZFSet.pair ξ j ∈ p}) ((finite_dom_cohen (hH p hp)).subset
         fun _ h ↦ h.2) fun ξ hξ ↦ mem_aleph1_trans hξ.1 (hR.stationary.1 hx)
     exact ⟨K, hK, fun ξ hξ ↦ ((hKm ξ).mp hξ).1, p, (hHm p).mpr hp, t,
-      (ZFSet.pair_mem_prod.mp (hR.subset ht)).2, s, h₄, a, h₂, D, h₃, hm, hc, hpY,
+      (ZFSet.pair_mem_prod.mp (hR.subset ht)).2, s, h₄, a, h₂, hm, hc, hpY,
         fun ξ hξ j _ h ↦ (hKm ξ).mpr ⟨hξ, j, h⟩⟩
   have hK₀f := finite_of_mem_finSubsetsIn aleph1In_mem hK₀
   have hK₀O : K₀ ⊆ aleph1In M.carrier := hT ▸ subset_of_mem_finSubsetsIn aleph1In_mem hK₀
   have hK₀κ : K₀ ∈ St hG hκi := mem_of_mem_finSubsetsIn hO (mem_finSubsetsIn_of_finite hO hK₀f hK₀O)
   have hK₀T := hκT hK₀κ
   refine ⟨K₀, hK₀κ, hK₀O, hK₀f, _, sep_mem_of_definable ?_ hAT, ZFSet.sep_subset, hst,
-    fun x hx s a D hm ↦ ?_⟩
-  · unfold Member CodeOf Puts
-    generalize aleph1In M.carrier = O, two = b2 at *
+    fun x hx s a hm ↦ ?_⟩
+  · unfold Member Reads Puts
+    generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P,
+      aleph1In M.carrier = O, two = b2 at *
     tvdef
-  · obtain ⟨-, p, hp, t, ht, s', -, a', -, D', -, hm', hc, hpt⟩ := ZFSet.mem_sep.mp hx
-    obtain ⟨rfl, rfl, rfl⟩ := hφ.member_unique hm hm'
+  · obtain ⟨-, p, hp, t, ht, s', -, a', -, hm', hc, hpt⟩ := ZFSet.mem_sep.mp hx
+    obtain ⟨rfl, rfl⟩ := hφ.member_unique hm hm'
     exact ⟨p, hp, t, ht, hc, hpt⟩
 
 /-- **Refinements for a constant level.** -/
 theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
     {hκ' : insert κ κ ∈ aleph2In M.carrier}
-    (hR : Reduct hG I d c δ γ n i φ e F A (insert κ κ) hκ') (hl : IsLim κ)
-    (hlev : ∀ x ∈ A, ∀ s a D, Member φ x s a D → HasLevel hG κ s)
-    (he : e ∈ St hG (B.index_lt hκ)) :
-    ∃ A₁ H, A₁ ⊆ A ∧ IsRefinement hG I d c δ n i φ A₁ H := by
+    (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A (insert κ κ) hκ') (hl : IsLim κ)
+    (hlev : ∀ x ∈ A, ∀ s a, Member φ x s a → HasLevel hG κ s)
+    (he : S ∈ St hG (B.index_lt hκ)) :
+    ∃ A₁ H, A₁ ⊆ A ∧ IsRefinement hG I d c δ τ 𝒦 n i φ A₁ H := by
   classical
   have hT := aleph1_st hG B.index_top
   have hOM := aleph1In_mem (M := M.carrier)
@@ -163,38 +199,25 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
   have h1 := aleph1_st hG hκi
   have hN := ground_subset hG hκi
   have hO := hN hOM
-  have hP := powersetIn_mem hO
   have h2 := two_mem (St hG hκi)
-  have hφ := hR.family
   have hκT := st_mono hG B.index_top hκi (B.index_subset hκi)
   have hsT := st_mono hG B.index_top hsi (B.index_subset hsi)
-  have hsO {x s a D : ZFSet.{u}} (hm : Member φ x s a D) : s ⊆ aleph1In M.carrier := fun z hz ↦
-    hT ▸ mem_aleph1_trans ((hφ.member hm).2.2.2.2.1 hz) (hφ.member hm).2.2.1
-  have hsm (x) (hx : x ∈ A) (s a D) (hm : Member φ x s a D) : s ∈ St hG hκi :=
-    ((hlev x hx s a D hm).mem hG (hsO hm) hκi).2
+  have hφ := hR.family
   obtain ⟨H, hX, ⟨Hs, hHs, hHm⟩, hbit⟩ := hM.cohen κ hκ hl
   have hcoh := cohen_eq (M := M) h1
   have hQ := cohen_mem (N := St hG hκi)
   obtain ⟨Y, hY, hYt⟩ := hX.exists_table_of_injection (prod_mem aleph1In_mem aleph1In_mem)
-    hasInjectionIn_square hR.mem
+    Sorted.hasInjectionIn_square hR.mem
+  obtain ⟨Z, hZ, hZt⟩ := hX.exists_table_of_injection (finSubsetsIn_mem aleph1In_mem)
+    (hasInjectionIn_finSubsetsIn aleph1In_mem aleph1In_mem isCardinalIn_aleph1In
+      omega_subset_aleph1In (hasInjectionIn_refl aleph1In_mem)) hR.tests_mem
+  rw [h1, finSubsetsIn_eq_of_subset hN hOM] at hZt
   have hHT := hsT hHs
   have hYT := hκT hY
-  have heT := hκT he
+  have hZT := hκT hZ
   have hOT := hκT hO
   have h2T := hκT h2
-  have hPT := hκT hP
-  have hφT := hφ.mem
-  have hAT := hR.index_mem
-  have hpO {p ξ j : ZFSet.{u}} (hp : p ∈ cohen (St hG hκi)) (h : ZFSet.pair ξ j ∈ p) :
-      ξ ∈ aleph1In M.carrier ∧ j ∈ two :=
-    h1 ▸ ZFSet.pair_mem_prod.mp ((mem_cohen.mp hp).2.1 h)
-  have hsubH {p q : ZFSet.{u}} (hp : p ∈ H) (hq : q ⊆ p) : q ∈ H := mem_of_subset_cohen hX hp hq
-  generalize hPe : powersetIn (St hG hκi) (aleph1In M.carrier) = P at *
-  have hmO {x s a D : ZFSet.{u}} (hx : x ∈ A) (hm : Member φ x s a D) : x ∈ aleph1In M.carrier ∧
-      a ∈ aleph1In M.carrier ∧ D ∈ aleph1In M.carrier ∧ s ∈ P := by
-    obtain ⟨h₁, h₂, h₃, h₄, h₅, -⟩ := hφ.member hm
-    rw [hT] at h₁ h₃ h₄
-    exact ⟨h₁, h₃, h₄, hPe ▸ (mem_powersetIn hO).mpr ⟨hsm x hx s a D hm, hsO hm⟩⟩
+  have hH (p) (hp : p ∈ Hs) : p ∈ cohen M.carrier := hcoh ▸ hX.subset p ((hHm p).mp hp)
   obtain ⟨K₀, hK₀κ, hK₀O, hK₀f, A', hA'T, hA'A, hA'st, hA'm⟩ := hR.exists_finite_part hG hκ he
     hHs hHm hX.subset hY fun z hz ↦ (hYt.mem_iff z (h1.symm ▸ hR.subset hz)).mp hz
   have hK₀T := hκT hK₀κ
@@ -205,61 +228,52 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
       ZFSet.pair ξ j ∈ p₀ := by
     obtain ⟨i, -, hi⟩ := hdecide ξ hξ
     exact Bit.unique hX ⟨p, hp, h⟩ ⟨p₀, hp₀, hi⟩ ▸ hi
-  -- the reduced set of pairs
-  obtain ⟨C₁, hC₁, hCc₁, hCm₁⟩ := hM.blocks.exists_club
-  have hC₁κ := hN hC₁
-  have hC₁T := hκT hC₁κ
+  -- Keep earlier witnesses whose support below the index lies in the common finite set.
+  obtain ⟨C, hC, hCc, hCm⟩ := hM.blocks.exists_club_iff
+  have hCκ := hN hC
+  have hCT := hκT hCκ
   have hγ : γ ∈ aleph1In M.carrier := hT ▸ hφ.bound'
   have hγκ := hN (TransitiveModel.trans hOM hγ)
   have hγT := hκT hγκ
-  have hFm {w t : ZFSet.{u}} := pair_mem_pairSep (a := w) (b := t) (A := aleph1In M.carrier)
-    (B := aleph1In M.carrier) (R := fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
-  have hFs := Filling.pairSep_subset (A := aleph1In M.carrier) (B := aleph1In M.carrier)
-    (R := fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
-  have hF' : ZFSet.pairSep (fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
-      (aleph1In M.carrier) (aleph1In M.carrier) ∈ St hG B.index_top := by
+  let F' := ZFSet.pairSep (fun w t ↦ w ∈ C ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
+    (aleph1In M.carrier) (aleph1In M.carrier)
+  have hFm {w t} : ZFSet.pair w t ∈ F' ↔ w ∈ aleph1In M.carrier ∧ t ∈ aleph1In M.carrier ∧
+      w ∈ C ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t := pair_mem_pairSep
+  have hF' : F' ∈ St hG B.index_top := by
     refine pairSep_mem ?_ hOT hOT
     unfold Puts
     generalize two = b2 at *
     tvdef
-  generalize ZFSet.pairSep (fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
-      (aleph1In M.carrier) (aleph1In M.carrier) = F' at hFm hFs hF'
   have hFF : F' ⊆ F := by
     intro z hz
-    obtain ⟨w, -, t, -, rfl⟩ := ZFSet.mem_prod.mp (hFs hz)
+    obtain ⟨w, -, t, -, rfl⟩ := ZFSet.mem_prod.mp (Filling.pairSep_subset hz)
     obtain ⟨hw, ht, -, -, p, hp, hpY, -⟩ := hFm.mp hz
     exact (hYt.mem_iff _ (h1.symm ▸ ZFSet.pair_mem_prod.mpr ⟨hw, ht⟩)).mpr ⟨p, (hHm p).mp hp, hpY⟩
-  obtain ⟨C₂, hC₂, hCc₂, hCm₂⟩ := exists_club_triples (N := St hG B.index_top) (Q := fun z v ↦
-    ∃ w ∈ aleph1In M.carrier, ∃ t ∈ aleph1In M.carrier, ∃ y ∈ aleph1In M.carrier,
-      z = ZFSet.pair w (ZFSet.pair t y) ∧ (ZFSet.pair w t ∈ F' → ∃ p ∈ Hs, Puts Y K₀ p w t ∧
-        ∀ ξ ∈ aleph1In M.carrier, ∀ j ∈ two, ZFSet.pair ξ j ∈ p → ξ ∈ v)) (by
-          unfold Puts
-          generalize aleph1In M.carrier = O, two = b2 at *
-          tvdef) fun w hw t ht y hy ↦ by
-    rw [hT] at hw ht hy ⊢
-    by_cases h : ZFSet.pair w t ∈ F'
-    · obtain ⟨-, -, -, -, p, hp, h⟩ := hFm.mp h
-      have hpc := hX.subset p ((hHm p).mp hp)
-      obtain ⟨v, hv, hb⟩ := exists_aleph1In_above_finite (M := M.carrier) (finite_dom_cohen hpc)
-        fun ξ ⟨j, hj⟩ ↦ (hpO hpc hj).1
-      exact ⟨v, hv, w, hw, t, ht, y, hy, rfl, fun _ ↦ ⟨p, hp, h, fun ξ _ j _ hj ↦ hb ξ ⟨j, hj⟩⟩⟩
-    · exact ⟨∅, zero_mem_aleph1, w, hw, t, ht, y, hy, rfl, fun h' ↦ (h h').elim⟩
-  obtain ⟨C₃, hC₃, hCc₃, hCm₃⟩ := exists_club_blocks hM.blocks
-  have hC₃T := hκT (hN hC₃)
-  obtain ⟨w₀, hw₀⟩ : ∃ w₀, w₀ ∈ A := by
-    obtain ⟨h₁, h₂⟩ := isClubIn_above (M := St hG B.index_top) zero_mem_aleph1
-    obtain ⟨w₀, h, -⟩ := hR.stationary.2 _ h₁ h₂
-    exact ⟨w₀, h⟩
+  have hNT := ground_subset hG B.index_top
+  obtain ⟨C₂, hC₂, hCc₂, hCm₂⟩ := exists_club_cohen (M := M) hNT hT CountableFiltration.pairs
+    hHT hH hF' (R := fun p z ↦ ∃ w ∈ aleph1In M.carrier, ∃ t ∈ aleph1In M.carrier,
+      z = ZFSet.pair w t ∧ Puts Y K₀ p w t) (by
+        unfold Puts
+        generalize aleph1In M.carrier = O, two = b2 at *
+        tvdef) fun z hz ↦ by
+      obtain ⟨w, hw, t, ht, rfl⟩ := ZFSet.mem_prod.mp (Filling.pairSep_subset hz)
+      obtain ⟨-, -, -, -, p, hp, h⟩ := hFm.mp hz
+      exact ⟨p, hp, w, hw, t, ht, rfl, h⟩
+  obtain ⟨C₃, hC₃, hCc₃, hCm₃⟩ := exists_club_cohen (M := M) hNT hT CountableFiltration.finite
+    hHT hH (hsT hR.tests_mem) (R := fun p z ↦ ZFSet.pair p z ∈ Z) (by tvdef) fun z hz ↦ by
+      obtain ⟨p, hp, h⟩ := (hZt.mem_iff z (hR.tests.finite hz)).mp hz
+      exact ⟨p, (hHm p).mpr hp, h⟩
+  obtain ⟨w₀, hw₀, -⟩ := hR.stationary.2 _ (isClubIn_above zero_mem_aleph1).1
+    (isClubIn_above zero_mem_aleph1).2
   have hw₀O := hR.stationary.1 hw₀
-  have hst' := ((((hA'st.inter_club hC₁T ((isClubIn_congr hT).mpr hCc₁)).inter_club hC₂
-    hCc₂).inter_club hC₃T ((isClubIn_congr hT).mpr hCc₃)).inter_club
-      (isClubIn_above hφ.bound').1 (isClubIn_above hφ.bound').2).inter_club
-        (isClubIn_above hw₀O).1 (isClubIn_above hw₀O).2
-  have hA' := inter_mem (inter_mem (inter_mem (inter_mem (inter_mem hA'T hC₁T) hC₂) hC₃T)
+  have hst' := ((((hA'st.inter_club hCT ((isClubIn_congr hT).mpr hCc)).inter_club hC₂
+    hCc₂).inter_club hC₃ hCc₃).inter_club (isClubIn_above hφ.bound').1
+      (isClubIn_above hφ.bound').2).inter_club (isClubIn_above hw₀O).1 (isClubIn_above hw₀O).2
+  have hA' := inter_mem (inter_mem (inter_mem (inter_mem (inter_mem hA'T hCT) hC₂) hC₃)
     (isClubIn_above hφ.bound').1) (isClubIn_above hw₀O).1
   refine Exists.imp (fun A₁ ↦ Exists.imp fun H ↦ And.imp_left fun h x hx ↦ ?_)
-    (hR.exists_isRefinement hG hκ (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) he hF' hFF hA'
-      (fun x hx ↦ ?_) hst' hsm (fun x hx s a D hm ↦ ?_) fun x hx s a D hm b hb hab ↦ ?_)
+    (hR.exists_isRefinement hG (hκT he) hF' hFF hA' (fun x hx ↦ ?_) hst'
+      (fun x hx s a hm ↦ ?_) fun x hx s a hm b hb hab ↦ ?_)
   · have := h hx
     simp only [ZFSet.mem_inter, ZFSet.mem_sep] at this
     exact hA'A this.1.1.1.1.1
@@ -267,89 +281,81 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
     exact hA'A hx.1.1.1.1.1
   · simp only [ZFSet.mem_inter, ZFSet.mem_sep] at hx
     obtain ⟨⟨⟨⟨⟨hxA, h₁⟩, -⟩, -⟩, -, h₂⟩, -⟩ := hx
-    obtain ⟨p, hp, t, ht, hc, hpt⟩ := hA'm x hxA s a D hm
-    exact ⟨t, hc, hFm.mpr ⟨(hmO (hA'A hxA) hm).1, ht, h₁, h₂, p, hp, hpt⟩⟩
+    obtain ⟨p, hp, t, ht, hc, hpt⟩ := hA'm x hxA s a hm
+    exact ⟨t, hc, hFm.mpr ⟨(hφ.at_top hG hm).1, ht, h₁, h₂, p, hp, hpt⟩⟩
   simp only [ZFSet.mem_inter, ZFSet.mem_sep] at hx
-  obtain ⟨⟨⟨⟨⟨hxA', hx₁⟩, hx₂⟩, hx₃⟩, -, hγx⟩, -, hwx⟩ := hx
+  obtain ⟨⟨⟨⟨⟨hxA', hx₁⟩, hx₂⟩, hx₃⟩, -, -⟩, -, hwx⟩ := hx
   have hxA := hA'A hxA'
-  obtain ⟨hxO, haO, hDO, hsP⟩ := hmO hxA hm
-  obtain ⟨-, -, -, -, hsa, -, hthin⟩ := hφ.member hm
+  obtain ⟨hxO, haO, hsa, -, -, hthin⟩ := hφ.at_top hG hm
+  have hsO : s ⊆ aleph1In M.carrier := fun _ hz ↦ mem_aleph1_trans (hsa hz) haO
   have hbO : b ∈ aleph1In M.carrier := (ZFSet.mem_insert_iff.mp hb).elim (· ▸ haO)
     (mem_aleph1_trans · haO)
-  have hls := hlev x hxA s a D hm
-  have hsκ := hsm x hxA s a D hm
+  have hls := hlev x hxA s a hm
+  have hsκ := (hls.mem hG hsO hκi).2
   have hxκ := hN (TransitiveModel.trans hOM hxO)
   have hbκ := hN (TransitiveModel.trans hOM hbO)
   have hsbκ := inter_mem hsκ hbκ
-  obtain ⟨ρ, hρi, hρ, hlρ⟩ := exists_hasLevel hG (inter_sub (hsO hm)) hκi hl hsbκ
+  obtain ⟨ρ, hρi, hρ, hlρ⟩ := exists_hasLevel hG (inter_sub hsO) hκi hl hsbκ
   rcases hρ with hρ | rfl
-  · obtain ⟨s₀, a₀, D₀, hm₀⟩ := hφ.exists_member (hR.index_subset hw₀)
-    exact .inl ⟨w₀, hwx, s₀, a₀, D₀, hm₀, ρ, B.index_subset hκi hρ, κ, hκ, hlρ,
-      hlev w₀ hw₀ s₀ a₀ D₀ hm₀, hρ⟩
+  · obtain ⟨s₀, a₀, hm₀⟩ := hφ.exists_member (hR.index_subset hw₀)
+    exact .inl ⟨w₀, hwx, s₀, a₀, hm₀, ρ, B.index_subset hκi hρ, κ, hκ, hlρ,
+      hlev w₀ hw₀ s₀ a₀ hm₀, hρ⟩
   right
-  rw [hPe]
-  have hδκ : δ ∈ St hG hκi := by
-    rcases ZFSet.mem_insert_iff.mp hφ.bound with h | h
-    · exact h ▸ hT ▸ hO
-    · exact hN (TransitiveModel.trans hOM (hT ▸ h))
-  have hdκ := hN hM.blocks.mem
-  -- the table of the drops
-  let R (r q : ZFSet.{u}) : Prop := ∃ w ∈ x, ∃ t ∈ x, w ∈ C₁ ∧ γ ∈ w ∧
-    (∃ p ∈ cohen (St hG hκi), Puts Y K₀ p w t ∧ (∀ z ∈ p, z ∈ p₀ ∨ z ∈ r)) ∧
-      (∀ m ∈ ZFSet.omega.{u}, ∀ ξ ∈ aleph1In M.carrier, ∀ j ∈ two,
-        ZFSet.pair (ZFSet.pair b m) ξ ∈ d → ZFSet.pair ξ j ∉ r) ∧
-          ∃ s' ∈ P, ∃ a' ∈ aleph1In M.carrier, ∃ D' ∈ aleph1In M.carrier, CodeOf e s' a' D' t ∧
-            (∀ z ∈ s', z ∈ a') ∧ Drops δ w s' D' x (s ∩ b) q
-  have hKm {r q : ZFSet.{u}} := pair_mem_pairSep (a := r) (b := q)
-    (A := cohen (St hG hκi)) (B := b) (R := R)
-  have hω {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega.{u}) :
-      m ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}) := ZFSet.mem_insert_of_mem _ hm
-  refine splits_of_table hG hM hκ hX hbit hbO (fun z hz ↦ (ZFSet.mem_inter.mp hz).2) hlρ
-    (K := ZFSet.pairSep R (cohen (St hG hκi)) b) (pairSep_mem ?_ hQ hbκ) (fun r q h ↦ ?_)
-      fun q ↦ ⟨fun h ↦ ?_, fun ⟨r, hr, h⟩ ↦ ?_⟩
-  · unfold R CodeOf Puts Drops
-    generalize s ∩ b = s₀, cohen (St hG hκi) = Q, aleph1In M.carrier = O, two = b2 at *
-    tvdef
-  · obtain ⟨hr, hq, w, -, t, -, -, -, -, h, -⟩ := hKm.mp h
-    refine ⟨hcoh ▸ hr, hq, fun m hm j hj ↦ ?_⟩
-    obtain ⟨h₁, h₂⟩ := hpO hr hj
-    exact h m hm _ h₁ j h₂ ((hM.blocks.pair_iff hbO (hω hm)).mpr rfl) hj
-  · obtain ⟨w, hw, t, ht, hwt, s', hs', a', ha', D', hD', hc', hsa', hdr⟩ := h
-    obtain ⟨hwO, htO, hwC, hγw, -⟩ := hFm.mp hwt
-    obtain ⟨v, hv, w', -, t', -, y, -, h, h'⟩ := hCm₂ x hx₂ w hw t ht t ht
-    obtain ⟨rfl, h₀⟩ := ZFSet.pair_inj.mp h
-    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h₀
-    obtain ⟨p, hp, hpt, hpv⟩ := h' hwt
-    have hpH := (hHm p).mp hp
-    have hpc := hX.subset p hpH
-    let r := ZFSet.sep (fun z ↦ z ∉ p₀) p
-    have hrH : r ∈ H := hsubH hpH ZFSet.sep_subset
-    refine ⟨r, hrH, hKm.mpr ⟨hX.subset r hrH, hab q hdr.1 hdr.2.1, w, hw, t, ht, hwC, hγw,
-      ⟨p, hpc, hpt, fun z hz ↦ or_iff_not_imp_left.mpr fun h ↦ ZFSet.mem_sep.mpr ⟨hz, h⟩⟩,
-        fun m hm' ξ hξ j hj hd hr ↦ ?_, s', hs', a', ha', D', hD', hc', hsa',
-          (drops_inter hxO hbO hab).mpr hdr⟩⟩
-    obtain ⟨hjp, hjn⟩ := ZFSet.mem_sep.mp hr
-    have hξK : ξ ∉ K₀ := fun h ↦ hjn (hagree hpH h hjp)
-    obtain rfl := (hM.blocks.pair_iff hbO (hω hm')).mp hd
-    have hbx := hCm₃ x hx₃ b hbO m hm' (mem_aleph1In_trans hxO (hpv _ hξ j hj hjp) hv)
-    rcases hthin with h | h
-    · exact ZFSet.mem_irrefl _ (hab b hbx (h ▸ hT ▸ hbO))
-    · have hbγ : b ⊆ γ := fun z hz ↦ h ((ZFSet.mem_insert_iff.mp hb).elim (· ▸ hz)
+  have hτκ := hN hR.tests.mem
+  have hbelow {m} (hm : m ∈ ZFSet.omega.{u}) (h : place d b m ∈ x) : b ∈ x :=
+    (hCm x hx₁ b hbO m (ZFSet.mem_insert_of_mem _ hm)).mp h
+  have hnot (h : δ = aleph1In M.carrier) (hb : b ∈ x) : False :=
+    ZFSet.mem_irrefl _ (hab b hb (h ▸ hbO))
+  -- Each first difference can be witnessed with the fixed part of a condition omitted.
+  let R (r L : ZFSet.{u}) : Prop :=
+    (∃ w ∈ x, ∃ t ∈ x, w ∈ C ∧ γ ∈ w ∧
+      (∃ p ∈ cohen (St hG hκi), Puts Y K₀ p w t ∧ (∀ z ∈ p, z ∈ p₀ ∨ z ∈ r)) ∧
+      ∃ q ∈ w, q ∈ τ ∧ Diverges S t (s ∩ b) q ∧ L = {q}) ∨ (ZFSet.pair r L ∈ Z ∧ L ⊆ x)
+  refine splits_of_rule hG hM hκ hX hbit hbO (fun _ hz ↦ (ZFSet.mem_inter.mp hz).2) hlρ
+    (R := R) ?_ (fun L h ↦ h.mem_fin hR.tests hxO hbO hab) ?_ ?_
+  · unfold R Puts Diverges
+    generalize s ∩ b = s₀, cohen (St hG hκi) = Q, two = b2 at *
+    tvdef [DefTerm.singleton]
+  · rintro L (⟨w, hw, t, ht, hwt, q, hq, hqτ, hdiv, rfl⟩ | ⟨hL, hlx⟩)
+    · obtain ⟨hwO, -, hwC, hγw, -⟩ := hFm.mp hwt
+      obtain ⟨p, hp, ⟨w', -, t', -, heq, hpt⟩, hpv⟩ := hCm₂ x hx₂ _
+        (ZFSet.pair_mem_prod.mpr ⟨hw, ht⟩) hwt
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+      have hpH := (hHm p).mp hp
+      have hqb := hab q (mem_aleph1In_trans hxO hq hw) (hR.tests.subset hqτ)
+      refine ⟨p \ p₀, mem_of_subset_cohen hX hpH (fun _ h ↦ (ZFSet.mem_sdiff.mp h).1),
+        .inl ⟨w, hw, t, ht, hwC, hγw, ⟨p, hX.subset p hpH, hpt, fun z hz ↦
+          or_iff_not_imp_left.mpr fun h ↦ ZFSet.mem_sdiff.mpr ⟨hz, h⟩⟩, q, hq, hqτ,
+          (Diverges.inter hqb hbO).mpr hdiv, rfl⟩, fun m hm j hj hr ↦ ?_⟩
+      obtain ⟨hjp, hjn⟩ := ZFSet.mem_sdiff.mp hr
+      have hbx := hbelow hm (hpv _ j hjp)
+      rcases hthin with h | h
+      · exact hnot h hbx
+      have hbγ : b ⊆ γ := fun z hz ↦ h ((ZFSet.mem_insert_iff.mp hb).elim (· ▸ hz)
         (mem_aleph1In_trans haO hz ·))
       have hbw : b ∈ w := by
         rcases lt_trichotomy_aleph1 hbO hγ with h' | h' | h'
         · exact mem_aleph1In_trans hwO h' hγw
         · exact h' ▸ hγw
         · exact (ZFSet.mem_irrefl _ (hbγ h')).elim
-      exact hξK (hpt.2 _ ((hCm₁ w hwC m (hω hm')).2 b hbw) j hj hjp)
-  · obtain ⟨-, -, w, hw, t, ht, hwC, hγw, ⟨p, hp, hpt, hpr⟩, -, s', hs', a', ha', D', hD', hc',
-      hsa', hdr⟩ := hKm.mp h
-    obtain ⟨h, hh, h₁, h₂⟩ := hX.directed p₀ hp₀ r hr
-    have h₁ := (pair_mem_pairSep.mp h₁).2.2
-    have h₂ := (pair_mem_pairSep.mp h₂).2.2
-    have hpH := hsubH hh fun z hz ↦ (hpr z hz).elim (h₁ ·) (h₂ ·)
-    exact ⟨w, hw, t, ht, hFm.mpr ⟨mem_aleph1_trans hw hxO, mem_aleph1_trans ht hxO, hwC, hγw, p,
-      (hHm p).mpr hpH, hpt⟩, s', hs', a', ha', D', hD', hc', hsa',
-        (drops_inter hxO hbO hab).mp hdr⟩
+      exact hjn (hagree hpH (hpt.2 _ ((hCm w hwC b hbO m
+        (ZFSet.mem_insert_of_mem _ hm)).mpr hbw) j hj hjp) hjp)
+    · have hfin := ((mem_finSubsetsIn_iff hOM).mp (hR.tests.finite hL)).2
+      obtain ⟨p, hp, hpL, hpv⟩ := hCm₃ x hx₃ L
+        ((mem_finSubsetsIn_iff (trans hOM hxO)).mpr ⟨hlx, hfin⟩) hL
+      exact ⟨p, (hHm p).mp hp, .inr ⟨hpL, hlx⟩, fun m hm j _ hr ↦
+        hnot (hR.tests.full hL) (hbelow hm (hpv _ j hr))⟩
+  · rintro L hL r hr (⟨w, hw, t, ht, hwC, hγw, ⟨p, -, hpt, hpr⟩, q, hq, hqτ, hdiv, rfl⟩ |
+      ⟨hrL, hlx⟩)
+    · obtain ⟨h, hh, h₁, h₂⟩ := hX.directed p₀ hp₀ r hr
+      have h₁ := (pair_mem_pairSep.mp h₁).2.2
+      have h₂ := (pair_mem_pairSep.mp h₂).2.2
+      have hpH := mem_of_subset_cohen hX hh (q := p) fun z hz ↦ (hpr z hz).elim (h₁ ·) (h₂ ·)
+      have hqb := hab q (mem_aleph1In_trans hxO hq hw) (hR.tests.subset hqτ)
+      exact .inl ⟨w, hw, t, ht, hFm.mpr ⟨mem_aleph1_trans hw hxO, mem_aleph1_trans ht hxO,
+        hwC, hγw, p, (hHm p).mpr hpH, hpt⟩, q, hq, hqτ, (Diverges.inter hqb hbO).mp hdiv, rfl⟩
+    · have hf := ((mem_finSubsetsIn_iff (trans hOM hbO)).mp hL).2
+      exact .inr ⟨(hZt.mem_iff L ((mem_finSubsetsIn_iff hOM).mpr
+        ⟨fun _ hz ↦ mem_aleph1_trans (hlx hz) hxO, hf⟩)).mpr ⟨r, hr, hrL⟩, hlx⟩
 
 end TopologyByExample.Forcing.EfimovTree

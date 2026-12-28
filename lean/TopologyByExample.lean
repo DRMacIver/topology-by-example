@@ -1180,6 +1180,7 @@ public import TopologyByExample.Forcing.Combinatorics.ClubRegular
 public import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.DiamondStar
+public import TopologyByExample.Forcing.Combinatorics.Filtration
 public import TopologyByExample.Forcing.Combinatorics.IncreasingFamilies
 public import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 public import TopologyByExample.Forcing.Combinatorics.ListThinning
@@ -1450,6 +1451,7 @@ public import TopologyByExample.Forcing.DiamondModels.SouslinStep
 public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.DiamondModels.TreeModels
 public import TopologyByExample.Forcing.EfimovSpace.Avoiding
+public import TopologyByExample.Forcing.EfimovSpace.Blocks
 public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.EfimovSpace.Frames
 public import TopologyByExample.Forcing.EfimovSpace.General
@@ -1462,7 +1464,6 @@ public import TopologyByExample.Forcing.EfimovTree.Bridge
 public import TopologyByExample.Forcing.EfimovTree.Codes
 public import TopologyByExample.Forcing.EfimovTree.Cohesive
 public import TopologyByExample.Forcing.EfimovTree.Compactum
-public import TopologyByExample.Forcing.EfimovTree.Descend
 public import TopologyByExample.Forcing.EfimovTree.Generic
 public import TopologyByExample.Forcing.EfimovTree.Internal
 public import TopologyByExample.Forcing.EfimovTree.LimitCase
@@ -1471,13 +1472,13 @@ public import TopologyByExample.Forcing.EfimovTree.Principle
 public import TopologyByExample.Forcing.EfimovTree.Reduce
 public import TopologyByExample.Forcing.EfimovTree.Refine
 public import TopologyByExample.Forcing.EfimovTree.Refl
-public import TopologyByExample.Forcing.EfimovTree.Reflect
 public import TopologyByExample.Forcing.EfimovTree.Sides
 public import TopologyByExample.Forcing.EfimovTree.Staged
 public import TopologyByExample.Forcing.EfimovTree.StagedStationary
 public import TopologyByExample.Forcing.EfimovTree.StagedThin
 public import TopologyByExample.Forcing.EfimovTree.Stages
 public import TopologyByExample.Forcing.EfimovTree.SuccCase
+public import TopologyByExample.Forcing.EfimovTree.Tests
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.StemForcing.Book
 public import TopologyByExample.Forcing.Examples.StemForcing.Preorder
@@ -1930,6 +1931,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
+public import TopologyByExample.Forcing.IndependentSplitting.Descent
 public import TopologyByExample.Forcing.IndependentSplitting.DiamondStage
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
@@ -3218,6 +3220,13 @@ public import TopologyByExample.Forcing.SmallSplitting.ReapingSyntax
 public import TopologyByExample.Forcing.SmallSplitting.TowerRow
 public import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
 public import TopologyByExample.Forcing.SmallSplitting.TreeDense
+public import TopologyByExample.Forcing.Sorted.Colour
+public import TopologyByExample.Forcing.Sorted.Drops
+public import TopologyByExample.Forcing.Sorted.Linked
+public import TopologyByExample.Forcing.Sorted.Orders
+public import TopologyByExample.Forcing.Sorted.Places
+public import TopologyByExample.Forcing.Sorted.Reflection
+public import TopologyByExample.Forcing.Sorted.Stages
 public import TopologyByExample.Forcing.Souslin.Antichains
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.Souslin.Poset

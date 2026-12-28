@@ -15,11 +15,11 @@ splitting principle, for the numbering and the reals of the iteration, and its c
 system of nodes with the same numbering and the same reals.
 
 * `IsBook.stationaryCoveringIn_dataSet`: the covering property at each branch;
-* `IsBook.exists_often_sep`: if infinitely many branches leave a branch, then some restriction of
+* `Covers.separates`: if infinitely many branches leave a branch, then some restriction of
   the latter separates it from infinitely many of them.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -76,28 +76,34 @@ theorem trace_sep {O e h : ZFSet.{u}} (hO : ZFSet.IsOrdinal O) (he : IsIndexing 
     (hC b hb d hdb).trans ⟨fun ⟨m, hm, h, h'⟩ ↦ h.unique hl hm (zfNat_mem_omega _) ▸ h',
       fun h ↦ ⟨_, zfNat_mem_omega _, hl, h⟩⟩]
 
+/-- In the last model the covering property for stationary sets holds along each branch. -/
+@[expose] def Covers (S : Setup M) (hG : IsGeneric (B.poset B.index_top) G) : Prop :=
+  ∀ s ∈ St hG B.index_top, s ⊆ aleph1In M.carrier →
+    StationaryCoveringIn (St hG B.index_top) S.e
+      (dataSet M S.d S.c (gs (G := G) B.index_top) s ∅)
+
 /-- If `D` gives for each natural number `n` a place at which a branch leaves the branch `s`, then
 some restriction of `s` separates `s` from infinitely many of these branches. -/
-theorem _root_.TopologyByExample.IndependentSplitting.IsBook.exists_often_sep
-    (hB : IsBook S B) (hCH : CHIn M.carrier) (hdia : DiamondIn M.carrier)
-    (hG : IsGeneric (B.poset B.index_top) G) (hs : s ∈ St hG B.index_top)
-    (hsO : s ⊆ aleph1In M.carrier)
+@[expose] def Separates (S : Setup M) (hG : IsGeneric (B.poset B.index_top) G)
+    (I : ZFSet.{u}) : Prop :=
+  ∀ s ∈ St hG B.index_top, s ⊆ aleph1In M.carrier → ∀ C ∈ St hG B.index_top,
+    Along M (aleph1In M.carrier) I S.d S.c (gs (G := G) B.index_top) s C →
+    ∀ D ∈ St hG B.index_top, (∀ n ∈ ZFSet.omega.{u}, ∃ d ∈ aleph1In M.carrier,
+      ZFSet.pair n d ∈ D ∧ ∀ d', ZFSet.pair n d' ∈ D → d' = d) →
+      ∃ b ∈ aleph1In M.carrier, {n | n ∈ ZFSet.omega.{u} ∧ ∃ d, ZFSet.pair n d ∈ D ∧
+        Sep C s d b}.Infinite
+
+/-- The stationary covering property suffices for separation of sequences. -/
+theorem Covers.separates (hG : IsGeneric (B.poset B.index_top) G) (hc : Covers S hG)
     (hIe : ∀ b ∈ aleph1In M.carrier, ∀ c ∈ b, ∀ n ∈ ZFSet.omega.{u},
-      Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ S.e)
-    (hCN : C ∈ St hG B.index_top)
-    (hC : Along M (aleph1In M.carrier) I S.d S.c (gs (G := G) B.index_top) s C)
-    (hD : D ∈ St hG B.index_top)
-    (hD₁ : ∀ n ∈ ZFSet.omega.{u}, ∃ d ∈ aleph1In M.carrier, ZFSet.pair n d ∈ D ∧
-      ∀ d', ZFSet.pair n d' ∈ D → d' = d) :
-    ∃ b ∈ aleph1In M.carrier, {n | n ∈ ZFSet.omega.{u} ∧ ∃ d, ZFSet.pair n d ∈ D ∧
-      Sep C s d b}.Infinite := by
+      Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ S.e) : Separates S hG I := by
+  intro s hs hsO C hCN hC D hD hD₁
   have hN := ground_subset hG B.index_top
   have hT := aleph1_st hG B.index_top
   have hOM := aleph1In_mem (M := M.carrier)
   have hO := hN hOM
   have hω := omega_mem (M := St hG B.index_top)
-  have hc := hB.stationaryCoveringIn_dataSet hCH hdia hG hs hsO (empty_mem _)
-    empty_subset_aleph1
+  have hc := hc s hs hsO
   let R (n b : ZFSet.{u}) : Prop := ∃ d ∈ aleph1In M.carrier, ZFSet.pair n d ∈ D ∧ Sep C s d b
   have hV : ZFSet.pairSep R ZFSet.omega (aleph1In M.carrier) ∈ St hG B.index_top := by
     refine pairSep_mem (P := R) ?_ hω hO

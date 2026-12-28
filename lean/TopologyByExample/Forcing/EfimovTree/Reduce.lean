@@ -5,21 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.EfimovTree.Codes
-public import TopologyByExample.Forcing.EfimovTree.Descend
+public import TopologyByExample.Forcing.EfimovTree.Tests
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Families given at an early stage
 
-A family of the last model whose drops avoid one side is replaced by a set `F` of pairs of a
-countable ordinal and a code. The set `F` belongs to the stage where the levels of the family end,
-and the drops between its members avoid the same side.
+A family of the last model whose tests avoid one side is replaced on a stationary subset by
+two tables. The first table gives the branches of an enumeration by countable ordinals.
+The second table contains pairs of indices and codes, and belongs to the stage where the
+levels of the family end. Each test on these tables still has a place avoiding the prescribed side.
 
 * `IsNodeModel`: the hypotheses on the iteration;
 * `Reduct`, `exists_reduct`: the set `F`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver.
 -/
 
@@ -32,7 +33,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-  {I d c γ δ κ lam a b s s' t t' D D' e i n q w x φ C ρ F A E : ZFSet.{u}}
+  {I d c γ δ τ 𝒦 κ lam a b s s' t t' e i n q w x φ C ρ F A E S O : ZFSet.{u}}
 
 /-- The properties of the iteration which are used for the system of nodes. -/
 structure IsNodeModel (hG : IsGeneric (B.poset B.index_top) G) (I d c : ZFSet.{u}) : Prop where
@@ -40,7 +41,7 @@ structure IsNodeModel (hG : IsGeneric (B.poset B.index_top) G) (I d c : ZFSet.{u
   num : IsNumbering (aleph1In M.carrier) I
   num_mem : I ∈ M.carrier
   code_mem : c ∈ M.carrier
-  step : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), StepAt hG hβ
+  step : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), Sorted.SortedAt hG hβ
   ch : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), CHIn (St hG (B.index_lt hβ))
   cohen : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), IsLim β → ∃ H,
     IsGenExt (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) (cohen (St hG (B.index_lt hβ)))
@@ -49,8 +50,6 @@ structure IsNodeModel (hG : IsGeneric (B.poset B.index_top) G) (I d c : ZFSet.{u
           ∀ x ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u},
             (Bit H (place d x n) {∅} ↔ BitAt M d c (gs (G := G) B.index_top) β x n)
 
-/-- The ordinal `t` is the code of the node `(s, a)` with the place `D`. -/
-def CodeOf (e s a D t : ZFSet.{u}) : Prop := ZFSet.pair (ZFSet.pair s (ZFSet.pair a D)) t ∈ e
 
 /-- It suffices to consider one set of sides. -/
 theorem avoids_iff {g : ZFSet.{u}} (hI : IsNumbering (aleph1In M.carrier) I)
@@ -92,196 +91,213 @@ theorem exists_definable_avoids (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1
       obtain ⟨C, hC, hC'⟩ := exists_along (M := M) hN h1 hIN hg hd hc ((mem_powersetIn hO).mp hs).1
       exact ⟨C, hC, (hΨm s hs C).mpr hC', (avoids_iff hI hC' ha hq).mp h⟩
 
-/-- The relation which is reflected. -/
-theorem exists_obeyed (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1In M.carrier)
-    (hI : IsNumbering (aleph1In M.carrier) I) (hIN : I ∈ N) (hg : g ∈ N) (hd : d ∈ N)
-    (hc : c ∈ N) (hn : n ∈ N) (he : e ∈ N) (hδ : δ ∈ N) :
-    ∃ E ∈ N, ∀ w ∈ aleph1In M.carrier, ∀ t' ∈ aleph1In M.carrier, ∀ x ∈ aleph1In M.carrier,
-      ∀ t ∈ aleph1In M.carrier, ZFSet.pair (ZFSet.pair w t') (ZFSet.pair x t) ∈ E ↔
-        ∀ s ∈ powersetIn N (aleph1In M.carrier), ∀ a ∈ aleph1In M.carrier,
-          ∀ D ∈ aleph1In M.carrier, ∀ s' ∈ powersetIn N (aleph1In M.carrier),
-            ∀ a' ∈ aleph1In M.carrier, ∀ D' ∈ aleph1In M.carrier, CodeOf e s a D t →
-              CodeOf e s' a' D' t' → ∀ q ∈ a, Drops δ w s' D' x s q →
-                Avoids M I d c g s a n i q := by
+/-- The row of `S` with code `t` describes the branch `s`. -/
+def Reads (O S t s : ZFSet.{u}) : Prop := ∀ z ∈ O, ZFSet.pair t z ∈ S ↔ z ∈ s
+
+theorem Reads.diverges (h : Reads (aleph1In N) S t s) (hq : q ∈ aleph1In N) :
+    Diverges S t s' q ↔ (q ∈ s' ↔ q ∉ s) ∧ ∀ z ∈ q, z ∈ s' ↔ z ∈ s :=
+  and_congr (iff_congr Iff.rfl (h q hq).not)
+    (forall₂_congr fun z hz ↦ iff_congr Iff.rfl (h z (mem_aleph1_trans hz hq)))
+
+theorem Reads.first (h : Reads (aleph1In N) S t s) (hq : q ∈ aleph1In N) :
+    Diverges S t' s q ↔ ¬ Sorted.Same S q t' t ∧ Sorted.Agree S q t' t := by
+  refine and_congr ?_ (forall₂_congr fun z hz ↦ ?_)
+  · unfold Sorted.Same
+    rw [h q hq]
+    tauto
+  · unfold Sorted.Same
+    rw [h z (mem_aleph1_trans hz hq)]
+    exact iff_comm
+
+theorem IsCoding.rows (he : IsCoding N e) (h1 : aleph1In N = O) :
+    ∃ S ∈ N, ∀ {s a t}, t ∈ O → CodeOf e s a t → Reads O S t s := by
+  subst O
+  have hO := aleph1In_mem (M := N)
+  have hP := powersetIn_mem hO
+  have he' := he.mem
+  refine ⟨ZFSet.pairSep (fun t z ↦ ∃ s ∈ powersetIn N (aleph1In N),
+    ∃ a ∈ aleph1In N, CodeOf e s a t ∧ z ∈ s) (aleph1In N) (aleph1In N),
+    pairSep_mem ?_ hO hO, fun {s a t} ht hc z hz ↦ ?_⟩
+  · unfold CodeOf
+    generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
+    tvdef
+  · obtain ⟨hs, hsub, ha⟩ := he.range hc
+    exact pair_mem_pairSep.trans ⟨fun ⟨_, _, _, _, _, _, h, h'⟩ ↦ (he.inj hc h).1 ▸ h',
+      fun h ↦ ⟨ht, hz, s, (mem_powersetIn hO).mpr ⟨hs, hsub⟩, a, ha, hc, h⟩⟩
+
+theorem IsCoding.allowed {T : Set ZFSet.{u}} [TransitiveModel T] (he : IsCoding T e)
+    (hT : T ⊆ N) (h1T : aleph1In T = aleph1In M.carrier) (hN : M.carrier ⊆ N)
+    (h1 : aleph1In N = aleph1In M.carrier) (hI : IsNumbering (aleph1In M.carrier) I)
+    (hIN : I ∈ N) (hg : g ∈ N) (hd : d ∈ N) (hc : c ∈ N) (hn : n ∈ N) :
+    ∃ E ∈ N, ∀ {s a t}, t ∈ aleph1In M.carrier → CodeOf e s a t →
+      ∀ q ∈ a, (ZFSet.pair q t ∈ E ↔ Avoids M I d c g s a n i q) := by
   have hO := hN (aleph1In_mem (M := M.carrier))
   have hP := powersetIn_mem hO
-  obtain ⟨Φ, hΦ, hΦm⟩ := exists_definable_avoids (M := M) (i := i) hN h1 hI hIN hg hd hc
-    hn
-  have hOO := prod_mem hO hO
-  refine ⟨ZFSet.sep (fun z ↦ ∃ w ∈ aleph1In M.carrier, ∃ t' ∈ aleph1In M.carrier,
-    ∃ x ∈ aleph1In M.carrier, ∃ t ∈ aleph1In M.carrier,
-      z = ZFSet.pair (ZFSet.pair w t') (ZFSet.pair x t) ∧
-        ∀ s ∈ powersetIn N (aleph1In M.carrier), ∀ a ∈ aleph1In M.carrier,
-          ∀ D ∈ aleph1In M.carrier, ∀ s' ∈ powersetIn N (aleph1In M.carrier),
-            ∀ a' ∈ aleph1In M.carrier, ∀ D' ∈ aleph1In M.carrier, CodeOf e s a D t →
-              CodeOf e s' a' D' t' → ∀ q ∈ a, Drops δ w s' D' x s q → Φ s a q)
-      (ZFSet.prod (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
-        (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))), ?_, ?_⟩
-  · refine sep_mem_of_definable ?_ (prod_mem hOO hOO)
-    unfold CodeOf Drops
+  have he' := hT he.mem
+  obtain ⟨Φ, hΦ, hΦm⟩ := exists_definable_avoids (M := M) (i := i) hN h1 hI hIN hg hd hc hn
+  refine ⟨ZFSet.pairSep (fun q t ↦ ∃ s ∈ powersetIn N (aleph1In M.carrier),
+    ∃ a ∈ aleph1In M.carrier, CodeOf e s a t ∧ Φ s a q) (aleph1In M.carrier) (aleph1In M.carrier),
+    pairSep_mem ?_ hO hO, fun {s a t} ht h q hq ↦ ?_⟩
+  · unfold CodeOf
     generalize powersetIn N (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
     tvdef [hΦ]
-  · intro w hw t' ht' x hx t ht
-    have key : (∀ s ∈ powersetIn N (aleph1In M.carrier), ∀ a ∈ aleph1In M.carrier,
-        ∀ D ∈ aleph1In M.carrier, ∀ s' ∈ powersetIn N (aleph1In M.carrier),
-          ∀ a' ∈ aleph1In M.carrier, ∀ D' ∈ aleph1In M.carrier, CodeOf e s a D t →
-            CodeOf e s' a' D' t' → ∀ q ∈ a, Drops δ w s' D' x s q → Φ s a q) ↔
-        ∀ s ∈ powersetIn N (aleph1In M.carrier), ∀ a ∈ aleph1In M.carrier,
-          ∀ D ∈ aleph1In M.carrier, ∀ s' ∈ powersetIn N (aleph1In M.carrier),
-            ∀ a' ∈ aleph1In M.carrier, ∀ D' ∈ aleph1In M.carrier, CodeOf e s a D t →
-              CodeOf e s' a' D' t' → ∀ q ∈ a, Drops δ w s' D' x s q →
-                Avoids M I d c g s a n i q :=
-      forall₂_congr fun s hs ↦ forall₂_congr fun a ha ↦ forall₂_congr fun D _ ↦
-        forall₂_congr fun s' _ ↦ forall₂_congr fun a' _ ↦ forall₂_congr fun D' _ ↦
-          imp_congr_right fun _ ↦ imp_congr_right fun _ ↦ forall₂_congr fun q hq ↦
-            imp_congr_right fun _ ↦ hΦm s hs a ha q hq
-    rw [← key]
-    refine ZFSet.mem_sep.trans ⟨fun ⟨_, w₁, _, t₁, _, x₁, _, t₂, _, h, h'⟩ ↦ ?_, fun h ↦
-      ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hw, ht'⟩, ZFSet.pair_mem_prod.mpr
-        ⟨hx, ht⟩⟩, w, hw, t', ht', x, hx, t, ht, rfl, h⟩⟩
-    obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₁
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₂
-    exact h'
+  · obtain ⟨hs, hsub, ha⟩ := he.range h
+    rw [h1T] at hsub ha
+    have hp := (mem_powersetIn hO).mpr ⟨hT hs, hsub⟩
+    rw [← hΦm s hp a ha q hq]
+    refine pair_mem_pairSep.trans ⟨?_, fun h' ↦ ⟨mem_aleph1_trans hq ha, ht, s, hp, a, ha, h, h'⟩⟩
+    rintro ⟨-, -, s', -, a', -, h', h''⟩
+    obtain ⟨rfl, rfl⟩ := he.inj h h'
+    exact h''
+
+theorem IsFamily.graph (hφ : IsFamily N δ γ φ) (h1 : aleph1In N = O) (hA : A ∈ N)
+    (he : e ∈ N) : ∃ F ∈ N, F ⊆ ZFSet.prod O O ∧ ∀ {x t}, ZFSet.pair x t ∈ F ↔
+      x ∈ A ∧ t ∈ O ∧ ∃ s a, Member φ x s a ∧ CodeOf e s a t := by
+  subst O
+  have hO := aleph1In_mem (M := N)
+  have hP := powersetIn_mem hO
+  have hφ' := hφ.mem
+  refine ⟨ZFSet.pairSep (fun x t ↦ x ∈ A ∧ ∃ s ∈ powersetIn N (aleph1In N),
+    ∃ a ∈ aleph1In N, Member φ x s a ∧ CodeOf e s a t) (aleph1In N) (aleph1In N),
+    pairSep_mem ?_ hO hO, Filling.pairSep_subset, fun {x t} ↦ ?_⟩
+  · unfold CodeOf Member
+    generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
+    tvdef
+  · refine pair_mem_pairSep.trans ⟨fun ⟨_, ht, hx, s, _, a, _, h⟩ ↦ ⟨hx, ht, s, a, h⟩, ?_⟩
+    rintro ⟨hx, ht, s, a, hm, hc⟩
+    obtain ⟨hxO, hs, ha, hsa, -⟩ := hφ.member hm
+    exact ⟨hxO, ht, hx, s, (mem_powersetIn hO).mpr
+      ⟨hs, fun _ hz ↦ mem_aleph1_trans (hsa hz) ha⟩, a, ha, hm, hc⟩
 
 end Definable
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
-/-- The set `F` of pairs of an index and a code belongs to the stage `lam`, and drops between its
-members avoid one side. It contains the codes of the members of the family `φ` with indices in the
-stationary set `A`. -/
-structure Reduct (I d c δ γ n i φ e F A lam : ZFSet.{u}) (hlam : lam ∈ aleph2In M.carrier) :
+/-- Every test meets the places avoiding one side, and short prefixes recur on a stationary
+part of every stationary subset. -/
+structure Bad (I d c δ τ 𝒦 n i φ : ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G) : Prop where
+  tests : IsTests M.carrier δ τ 𝒦
+  mem : 𝒦 ∈ St hG B.index_top
+  prefixes : ∀ A ∈ St hG B.index_top, A ⊆ dom φ → IsStationaryIn (St hG B.index_top) A →
+    ∃ T ∈ St hG B.index_top, T ⊆ A ∧ IsStationaryIn (St hG B.index_top) T ∧
+      ∀ x ∈ T, ∀ s a, Member φ x s a → ∀ q ∈ x, q ∈ τ →
+        ∃ w ∈ A, q ∈ w ∧ w ∈ x ∧ ∀ s' a', Member φ w s' a' →
+          (q ∈ s ↔ q ∈ s') ∧ ∀ z ∈ q, z ∈ s ↔ z ∈ s'
+  drops : ∀ x s a w s' a', Member φ x s a → Member φ w s' a' → w ∈ x → ∀ q,
+    Drops τ w s' s q → Avoids M I d c (gs (G := G) B.index_top) s a n i q
+  places : ∀ x s a, Member φ x s a → ∀ L ∈ 𝒦, L ⊆ x →
+    ∃ q ∈ L, Avoids M I d c (gs (G := G) B.index_top) s a n i q
+
+/-- Tables at the stage where the levels of the family end. The branch table `S` is
+already available at the stage before adding the last Cohen real. -/
+structure Reduct (I d c δ γ τ 𝒦 n i φ S F A lam : ZFSet.{u}) (hlam : lam ∈ aleph2In M.carrier) :
     Prop where
   family : IsFamily (St hG B.index_top) δ γ φ
-  code_injective : ∀ p q t, ZFSet.pair p t ∈ e → ZFSet.pair q t ∈ e → p = q
   mem : F ∈ St hG (B.index_lt hlam)
   subset : F ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)
-  obeys : ∀ w t' x t, ZFSet.pair w t' ∈ F → ZFSet.pair x t ∈ F → w ∈ x → t' ∈ x →
-    ∀ s a D s' a' D', CodeOf e s a D t → CodeOf e s' a' D' t' → s ⊆ a → s' ⊆ a' →
-      a ∈ aleph1In M.carrier → D ∈ aleph1In M.carrier → a' ∈ aleph1In M.carrier →
-        D' ∈ aleph1In M.carrier → (∃ ρ ∈ lam, HasLevel hG ρ s) → s' ∈ St hG (B.index_lt hlam) →
-          ∀ q ∈ a, Drops δ w s' D' x s q →
-            Avoids M I d c (gs (G := G) B.index_top) s a n i q
+  tests : IsTests M.carrier δ τ 𝒦
+  tests_mem : 𝒦 ∈ St hG (B.index_lt hlam)
   index_mem : A ∈ St hG B.index_top
   index_subset : A ⊆ dom φ
   stationary : IsStationaryIn (St hG B.index_top) A
-  follows : ∀ x ∈ A, ∀ s a D, Member φ x s a D → ∃ t, CodeOf e s a D t ∧ ZFSet.pair x t ∈ F
-  level : ∀ x ∈ A, ∀ s a D, Member φ x s a D → ∃ ρ ∈ lam, HasLevel hG ρ s
-
-/-- The drops of each member of the family avoid one side. -/
-def Bad (I d c δ n i φ : ZFSet.{u}) (_ : IsGeneric (B.poset B.index_top) G) : Prop :=
-  ∀ x s a D w s' a' D', Member φ x s a D → Member φ w s' a' D' → w ∈ x → ∀ q,
-    Drops δ w s' D' x s q → Avoids M I d c (gs (G := G) B.index_top) s a n i q
+  follows : ∀ x ∈ A, ∀ s a, Member φ x s a →
+    ∃ t, Reads (aleph1In M.carrier) S t s ∧ ZFSet.pair x t ∈ F
+  level : ∀ x ∈ A, ∀ s a, Member φ x s a → ∃ ρ ∈ lam, HasLevel hG ρ s
+  obeys : ∀ x ∈ A, ∀ s a, Member φ x s a → ∀ L, Test S F τ 𝒦 x s L →
+    ∃ q ∈ L, Avoids M I d c (gs (G := G) B.index_top) s a n i q
 
 theorem exists_reduct (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index_top) δ γ φ)
-    (hn : n ∈ ZFSet.omega.{u}) (hbad : Bad I d c δ n i φ hG)
+    (hn : n ∈ ZFSet.omega.{u}) (hbad : Bad I d c δ τ 𝒦 n i φ hG)
     (hκ : κ ∈ aleph2In M.carrier) (hlam : lam ∈ aleph2In M.carrier) (hκl : κ ⊆ lam)
     (hA : A ∈ St hG B.index_top) (hAs : A ⊆ dom φ) (hAst : IsStationaryIn (St hG B.index_top) A)
-    (hs : ∀ x ∈ A, ∀ s a D, Member φ x s a D → s ∈ St hG (B.index_lt hκ))
-    (hl : ∀ x ∈ A, ∀ s a D, Member φ x s a D → ∃ ρ ∈ lam, HasLevel hG ρ s) :
-    ∃ e ∈ St hG (B.index_lt hκ), ∃ F A', A' ⊆ A ∧
-      Reduct hG I d c δ γ n i φ e F A' lam hlam := by
-  classical
+    (hs : ∀ x ∈ A, ∀ s a, Member φ x s a → s ∈ St hG (B.index_lt hκ))
+    (hl : ∀ x ∈ A, ∀ s a, Member φ x s a → ∃ ρ ∈ lam, HasLevel hG ρ s) :
+    ∃ S ∈ St hG (B.index_lt hκ), ∃ F 𝒦' A', A' ⊆ A ∧
+      Reduct hG I d c δ γ τ 𝒦' n i φ S F A' lam hlam := by
   have hT := aleph1_st hG B.index_top
-  have hNT := ground_subset hG B.index_top
-  have hOT := hNT (aleph1In_mem (M := M.carrier))
-  have hκi := B.index_lt hκ
-  have hli := B.index_lt hlam
-  have hκT := st_mono hG B.index_top hκi (B.index_subset hκi)
-  have h1κ := aleph1_st hG hκi
-  have hN := ground_subset hG hli
-  have h1 := aleph1_st hG hli
-  have hON := hN (aleph1In_mem (M := M.carrier))
-  obtain ⟨e, he, htot, hinj⟩ := exists_code (hM.ch κ hκ)
-  rw [h1κ] at htot
-  have hφT := hφ.mem
-  have heT := hκT he
-  have hPT := powersetIn_mem hOT
-  have hmO {x s a D : ZFSet.{u}} (hm : Member φ x s a D) : x ∈ aleph1In M.carrier ∧
-      a ∈ aleph1In M.carrier ∧ D ∈ aleph1In M.carrier ∧ s ⊆ a ∧ s ⊆ aleph1In M.carrier ∧
-        s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier) := by
-    obtain ⟨h₁, h₂, h₃, h₄, h₅, -⟩ := hφ.member hm
-    rw [hT] at h₁ h₃ h₄
-    have h₆ : s ⊆ aleph1In M.carrier := fun z hz ↦ mem_aleph1_trans (h₅ hz) h₃
-    exact ⟨h₁, h₃, h₄, h₅, h₆, (mem_powersetIn hOT).mpr ⟨h₂, h₆⟩⟩
-  -- the codes of the family
-  have hm₀ {x t : ZFSet.{u}} := pair_mem_pairSep (a := x) (b := t) (A := aleph1In M.carrier)
-    (B := aleph1In M.carrier) (R := fun x t ↦ x ∈ A ∧
-      ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
-        ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ CodeOf e s a D t)
-  have hf : ZFSet.pairSep (fun x t ↦ x ∈ A ∧
-      ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
-        ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ CodeOf e s a D t) (aleph1In M.carrier)
-          (aleph1In M.carrier) ∈ St hG B.index_top := by
-    refine pairSep_mem ?_ hOT hOT
-    unfold Member CodeOf
-    generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
-    tvdef
-  have hfsub := Filling.pairSep_subset (A := aleph1In M.carrier) (B := aleph1In M.carrier)
-    (R := fun x t ↦ x ∈ A ∧
-      ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
-        ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ CodeOf e s a D t)
-  generalize ZFSet.pairSep (fun x t ↦ x ∈ A ∧
-      ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
-        ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ CodeOf e s a D t) (aleph1In M.carrier)
-          (aleph1In M.carrier) = f at hm₀ hf hfsub
-  obtain ⟨α, hα, hlα, hfα⟩ := exists_stage_rel hG hlam hf hfsub
-  have hδ : δ ∈ St hG hli := by
-    rcases ZFSet.mem_insert_iff.mp hφ.bound with h | h
-    · exact h ▸ hT ▸ hON
-    · have h' : δ ∈ aleph1In M.carrier := hT ▸ h
-      exact TransitiveModel.trans hON h'
-  obtain ⟨E, hE, hEm⟩ := exists_obeyed (M := M) (δ := δ) (i := i) hN h1 hM.num (hN hM.num_mem)
-    (gs_mem hG hli) (hN hM.blocks.mem) (hN hM.code_mem) (trans (omega_mem (M := St hG hli)) hn)
-      (st_mono hG hli hκi hκl he) hδ
-  have hav {s a q : ZFSet.{u}} (hs : s ⊆ aleph1In M.carrier) (h : ∃ ρ ∈ lam, HasLevel hG ρ s) :
-      Avoids M I d c (gs (G := G) hli) s a n i q ↔
-        Avoids M I d c (gs (G := G) B.index_top) s a n i q := by
-    obtain ⟨ρ, hρ, h⟩ := h
-    exact forall_congr' fun C ↦ imp_congr_left (along_congr hG hli hs hρ h)
-  have hf₀ {x t : ZFSet.{u}} (h : ZFSet.pair x t ∈ f) : x ∈ A ∧ ∃ s a D, Member φ x s a D ∧
-      CodeOf e s a D t :=
-    let ⟨_, _, h₁, s, _, a, _, D, _, h₂⟩ := hm₀.mp h
-    ⟨h₁, s, a, D, h₂⟩
-  have hdec {s a D s' a' D' t : ZFSet.{u}} (h : CodeOf e s a D t) (h' : CodeOf e s' a' D' t) :
-      s = s' ∧ a = a' ∧ D = D' :=
-    let ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp (hinj _ _ _ h h')
-    ⟨h₁, ZFSet.pair_inj.mp h₂⟩
-  obtain ⟨F, hF, hFs, hFE, A', hA', hA's, hA'st, hfol⟩ := exists_reflects hG hM.step hα hli hlα hE
-    hfα hfsub (f := f) (A := A) (fun w t' x t h h' hw ht ↦ by
-      obtain ⟨hw₁, ht₁⟩ := ZFSet.pair_mem_prod.mp (hfsub h)
-      obtain ⟨hx₁, ht₂⟩ := ZFSet.pair_mem_prod.mp (hfsub h')
-      refine (hEm w hw₁ t' ht₁ x hx₁ t ht₂).mpr fun s _ a _ D _ s' _ a' _ D' _ hc hc' q _ hq ↦ ?_
-      obtain ⟨-, s₁, a₁, D₁, hm₁, h₁⟩ := hf₀ h
-      obtain ⟨hxA, s₂, a₂, D₂, hm₂, h₂⟩ := hf₀ h'
-      obtain ⟨rfl, rfl, rfl⟩ := hdec hc h₂
-      obtain ⟨rfl, rfl, rfl⟩ := hdec hc' h₁
-      exact (hav (hmO hm₂).2.2.2.2.1 (hl x hxA _ _ _ hm₂)).mpr
-        (hbad _ _ _ _ _ _ _ _ hm₂ hm₁ hw q hq)) hf hA hAst (fun x hx ↦ by
-      obtain ⟨s, a, D, hm⟩ := hφ.exists_member (hAs hx)
-      obtain ⟨h₁, h₂, h₃, h₄, -, h₅⟩ := hmO hm
-      obtain ⟨t, ht, h⟩ := htot s (hs x hx s a D hm) a h₂ D h₃ h₄
-      have := hm₀.mpr ⟨h₁, ht, hx, s, h₅, a, h₂, D, h₃, hm, h⟩
-      exact ⟨t, this, this⟩)
-  refine ⟨e, he, F, A', hA's, hφ, hinj, hF, hFs, fun w t' x t h h' hw ht s a D s' a' D' hc hc' hsa
-    hsa' ha hD ha' hD' hls hls' q hq hdr ↦ ?_, hA', fun x hx ↦ hAs (hA's hx), hA'st,
-      fun x hx s a D hm ↦ ?_, fun x hx ↦ hl x (hA's hx)⟩
-  · obtain ⟨hw₁, ht₁⟩ := ZFSet.pair_mem_prod.mp (hFs h)
-    obtain ⟨hx₁, ht₂⟩ := ZFSet.pair_mem_prod.mp (hFs h')
-    have hP {s a : ZFSet.{u}} (hsa : s ⊆ a) (ha : a ∈ aleph1In M.carrier)
-        (h : ∃ ρ ∈ lam, HasLevel hG ρ s) : s ∈ powersetIn (St hG hli) (aleph1In M.carrier) := by
-      obtain ⟨ρ, hρ, h⟩ := h
-      have hs : s ⊆ aleph1In M.carrier := fun z hz ↦ mem_aleph1_trans (hsa hz) ha
-      exact (mem_powersetIn hON).mpr ⟨st_mono hG hli (B.index_of_mem hli hρ)
-        (B.subset_of_mem hli hρ) (h.mem hG hs (B.index_of_mem hli hρ)).2, hs⟩
-    exact (hav (fun z hz ↦ mem_aleph1_trans (hsa hz) ha) hls).mp
-      ((hEm w hw₁ t' ht₁ x hx₁ t ht₂).mp (hFE w t' x t h h' hw ht) s (hP hsa ha hls) a ha D hD s'
-        ((mem_powersetIn hON).mpr ⟨hls', fun z hz ↦ mem_aleph1_trans (hsa' hz) ha'⟩) a' ha' D'
-          hD' hc hc' q hq hdr)
-  · obtain ⟨t, h₁, h₂⟩ := hfol x hx
-    obtain ⟨-, s', a', D', hm', hc⟩ := hf₀ h₂
-    obtain ⟨rfl, rfl, rfl⟩ := hφ.member_unique hm hm'
-    exact ⟨t, hc, h₁⟩
+  have hi := B.index_lt hκ
+  have hj := B.index_lt hlam
+  have hN := ground_subset hG hj
+  have hκl' := st_mono hG hj hi hκl
+  obtain ⟨e, he⟩ := exists_code (hM.ch κ hκ)
+  obtain ⟨S, hS, hSm⟩ := he.rows (aleph1_st hG hi)
+  obtain ⟨E, hE, hEm⟩ := he.allowed (M := M) (i := i) hκl' (aleph1_st hG hi) hN
+    (aleph1_st hG hj) hM.num (hN hM.num_mem) (gs_mem hG hj) (hN hM.blocks.mem)
+    (hN hM.code_mem) (trans omega_mem hn)
+  obtain ⟨f, hf, hfsub, hfm⟩ := hφ.graph hT hA
+    (st_mono hG B.index_top hi (B.index_subset hi) he.mem)
+  have htot (x) (hx : x ∈ A) : ∃ t, ZFSet.pair x t ∈ f := by
+    obtain ⟨s, a, hm⟩ := hφ.exists_member (hAs hx)
+    obtain ⟨-, ha, hsa, -⟩ := hφ.at_top hG hm
+    have h1 := aleph1_st hG hi
+    obtain ⟨t, ht, hc⟩ := he.total _ (hs x hx s a hm) a (h1 ▸ ha) hsa
+    exact ⟨t, hfm.mpr ⟨hx, h1 ▸ ht, s, a, hm, hc⟩⟩
+  have hav {x s a t} (hx : x ∈ A) (hm : Member φ x s a) (ht : t ∈ aleph1In M.carrier)
+      (hc : CodeOf e s a t) {q} (hqx : q ∈ x) (hqδ : q ∈ δ) :
+      ZFSet.pair q t ∈ E ↔ Avoids M I d c (gs (G := G) B.index_top) s a n i q := by
+    obtain ⟨-, ha, hsa, -, hlen, -⟩ := hφ.at_top hG hm
+    obtain ⟨ρ, hρ, h⟩ := hl x hx s a hm
+    refine (hEm ht hc q (hlen _ hqx hqδ)).trans (forall_congr' fun C ↦ imp_congr_left ?_)
+    exact along_congr hG hj (fun _ hz ↦ mem_aleph1_trans (hsa hz) ha) hρ h
+  have hD : Sorted.Allows S E τ f := by
+    intro w t' x t hw hxt hwx q hqw hqτ hag hne
+    obtain ⟨hx, ht, s, a, hm, hc⟩ := hfm.mp hxt
+    obtain ⟨-, ht', s', a', hm', hc'⟩ := hfm.mp hw
+    have hqx := mem_aleph1In_trans (hφ.at_top hG hm).1 hqw hwx
+    have hq := mem_aleph1_trans hqx (hφ.at_top hG hm).1
+    have hdiv := (hSm ht' hc').diverges (s' := s) hq
+    exact (hav hx hm ht hc hqx (hbad.tests.subset hqτ)).mpr (hbad.drops _ _ _ _ _ _ hm hm'
+      hwx q ⟨hqw, hqτ, hdiv.mp (((hSm ht hc).first hq).mpr ⟨hne, hag⟩)⟩)
+  have hP : Sorted.Meets E 𝒦 f := by
+    intro L hL x t hxt hlx
+    obtain ⟨hx, ht, s, a, hm, hc⟩ := hfm.mp hxt
+    obtain ⟨q, hq, ha⟩ := hbad.places _ _ _ hm L hL hlx
+    have hqδ : q ∈ δ := (hbad.tests.full hL).symm ▸
+      mem_aleph1_trans (hlx hq) (hφ.at_top hG hm).1
+    exact ⟨q, hq, (hav hx hm ht hc (hlx hq) hqδ).mpr ha⟩
+  -- Thinness and closure under earlier codes put all short prefixes below their index.
+  obtain ⟨T, hT', hTA, hTs, hp⟩ := hbad.prefixes A hA hAs hAst
+  obtain ⟨C, hC, hCc, hCm⟩ := exists_club_select hA (R := fun x t ↦ ZFSet.pair x t ∈ f)
+    (by tvdef) fun x hx ↦ by
+      obtain ⟨t, h⟩ := htot x hx
+      exact ⟨t, hT ▸ (hfm.mp h).2.1, h⟩
+  have hloc (x) (hx : x ∈ T ∩ C) (t) (ht : ZFSet.pair x t ∈ f) : Sorted.Local S τ x t := by
+    intro q hqx hqτ
+    obtain ⟨hxT, hxC⟩ := ZFSet.mem_inter.mp hx
+    obtain ⟨-, htO, s, a, hm, hc⟩ := hfm.mp ht
+    obtain ⟨w, hw, -, hwx, hag⟩ := hp x hxT s a hm q hqx hqτ
+    obtain ⟨t', ht', hwt⟩ := hCm x hxC w hwx hw
+    obtain ⟨-, ht'O, s', a', hm', hc'⟩ := hfm.mp hwt
+    have heq {z} (hz : z ∈ aleph1In M.carrier) (he : z ∈ s ↔ z ∈ s') : Sorted.Same S z t t' :=
+      (hSm htO hc z hz).trans (he.trans (hSm ht'O hc' z hz).symm)
+    have hq := mem_aleph1_trans hqx (hφ.at_top hG hm).1
+    obtain ⟨hq', hz⟩ := hag _ _ hm'
+    exact ⟨t', ht', fun z h ↦ heq (mem_aleph1_trans h hq) (hz z h), heq hq hq'⟩
+  obtain ⟨F, hF, K, hK, hFs, hd, hD', hP', A', hA', hsub, hst, hfol⟩ :=
+    reflect_tests hG hM.step hlam (hκl' hS) hE hbad.tests hbad.mem hf hfsub hD hP
+      (inter_mem hT' hC) (hTs.inter_club hC hCc) (fun x hx ↦ htot _ (hTA (ZFSet.mem_inter.mp hx).1))
+      hloc
+  have hAA : A' ⊆ A := fun _ hx ↦ hTA (ZFSet.mem_inter.mp (hsub hx)).1
+  have hcode (x) (hx : x ∈ A') (s a) (hm : Member φ x s a) :
+      ∃ t ∈ aleph1In M.carrier, CodeOf e s a t ∧ ZFSet.pair x t ∈ F := by
+    obtain ⟨t, ht, ht'⟩ := hfol x hx
+    obtain ⟨-, htO, s', a', hm', hc⟩ := hfm.mp ht'
+    obtain ⟨rfl, rfl⟩ := hφ.member_unique hm hm'
+    exact ⟨t, htO, hc, ht⟩
+  refine ⟨S, hS, F, K, A', hAA, hφ, hF, hFs, hd, hK, hA', hAA.trans hAs, hst,
+    fun x hx s a hm ↦ ?_, fun x hx ↦ hl x (hAA hx), fun x hx s a hm L hL ↦ ?_⟩
+  · obtain ⟨t, ht, hc, htF⟩ := hcode x hx s a hm
+    exact ⟨t, hSm ht hc, htF⟩
+  · obtain ⟨t, ht, hc, htF⟩ := hcode x hx s a hm
+    have hxO := (hφ.at_top hG hm).1
+    have ho {q} (hq : q ∈ L) (h : ZFSet.pair q t ∈ E) :=
+      ((hL.below hd hxO q hq).elim (hav (hAA hx) hm ht hc)).mp h
+    rcases hL with ⟨w, hw, t', -, hwt, q, hq, hqτ, hdv, rfl⟩ | ⟨hL, hlx⟩
+    · have hqO := mem_aleph1_trans (mem_aleph1In_trans hxO hq hw) hxO
+      obtain ⟨hne, hag⟩ := ((hSm ht hc).first hqO).mp hdv
+      have hq' : q ∈ ({q} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
+      exact ⟨q, hq', ho hq' (hD' w t' x t hwt htF hw q hq hqτ hag hne)⟩
+    · obtain ⟨q, hq, h⟩ := hP' L hL x t htF hlx
+      exact ⟨q, hq, ho hq h⟩
 
 end TopologyByExample.Forcing.EfimovTree

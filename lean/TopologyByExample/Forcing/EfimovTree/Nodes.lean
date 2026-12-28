@@ -22,8 +22,8 @@ added at this stage. This gives a system in the last model.
   stage `ρ` by conditions which do not mention the block of the node;
 * `realTriples`, `sideTriples`, `isSystem`: the system.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -103,8 +103,8 @@ theorem empty_inter_mem {N : Set ZFSet.{u}} [TransitiveModel N] : (∅ ∩ b : Z
   rw [empty_inter]
   exact empty_mem N
 
-/-- A new real splits each unbounded set of levels which is given at the same stage by conditions
-which do not mention the block of the node. -/
+/-- A new real simultaneously splits finite sets of places with unbounded minimum levels,
+given at the same stage by conditions which do not mention the block of the node. -/
 theorem exists_split {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d)
     (hI : IsNumbering (aleph1In M.carrier) I) (hIM : I ∈ M.carrier) (hcM : c ∈ M.carrier)
     (hρ : ρ ∈ aleph2In M.carrier)
@@ -115,13 +115,13 @@ theorem exists_split {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d)
     (hb : b ∈ aleph1In M.carrier) (hs : s ⊆ b)
     (hl : IndependentSplitting.IsLevel M (gs (G := G) B.index_top) ρ s ∅)
     (hC : IsSides (aleph1In M.carrier) I s (realSet M d c (gs (G := G) B.index_top) s) C)
-    (hK : K ∈ St hG (B.index_lt hρ)) (hKp : ∀ p e, ZFSet.pair p e ∈ K → p ∈ cohen M.carrier ∧
-      e ∈ b ∧ ∀ m ∈ ZFSet.omega.{u}, ∀ j, ZFSet.pair (place d b m) j ∉ p)
-    (hinf : ∀ k ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ ∃ e, ∃ p ∈ H, ZFSet.pair p e ∈ K ∧
-      LevelAt I C s b e n) (P : Prop) (hk : k ∈ ZFSet.omega.{u}) :
-    ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧
-      (ZFSet.pair b n ∈ realSet M d c (gs (G := G) B.index_top) s ↔ P) ∧
-        ∃ e, ∃ p ∈ H, ZFSet.pair p e ∈ K ∧ LevelAt I C s b e n := by
+    (hK : K ∈ St hG (B.index_lt hρ)) (hKp : ∀ p L, ZFSet.pair p L ∈ K → p ∈ cohen M.carrier ∧
+      L ∈ finSubsetsIn M.carrier b ∧ ∀ m ∈ ZFSet.omega.{u}, ∀ j, ZFSet.pair (place d b m) j ∉ p)
+    (hinf : ∀ k ∈ ZFSet.omega.{u}, ∃ L, ∃ p ∈ H, ZFSet.pair p L ∈ K ∧
+      ∀ e ∈ L, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ LevelAt I C s b e n)
+    (P : Prop) (hk : k ∈ ZFSet.omega.{u}) :
+    ∃ L, ∃ p ∈ H, ZFSet.pair p L ∈ K ∧ ∀ e ∈ L, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧
+      (ZFSet.pair b n ∈ realSet M d c (gs (G := G) B.index_top) s ↔ P) ∧ LevelAt I C s b e n := by
   classical
   have hi := B.index_lt hρ
   have ht := B.index_top
@@ -183,11 +183,14 @@ theorem exists_split {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d)
   have hr₀ := realSet_mem hN hg hdN hcN hsρ (M := M)
   have hc1 := cohen_eq (M := M) h1
   have hd' := hd.up hN h1
+  rw [← finSubsetsIn_eq_of_subset hN (trans aleph1In_mem hb)] at hKp
   rw [← h1] at hI hC hb
-  obtain ⟨n, hn, hkn, hbn, h⟩ := exists_level_bit hX hd' hI (hN hIM) hsρ hr₀ hW hC hb hm hK
+  obtain ⟨L, p, hp, hpL, hl⟩ := exists_level_bits hX hd' hI (hN hIM) hsρ hr₀ hW hC hb hm hK
     (hc1.symm ▸ hKp) hinf (i := if P then {∅} else ∅) (by
       split
       exacts [mem_two.mpr (.inr rfl), mem_two.mpr (.inl rfl)]) hk
+  refine ⟨L, p, hp, hpL, fun e he ↦ ?_⟩
+  obtain ⟨n, hn, hkn, hbn, h⟩ := hl e he
   refine ⟨n, hn, hkn, (hlast n hn).trans ?_, h⟩
   by_cases hP : P
   · rw [ite_eq_left hP] at hbn

@@ -16,8 +16,8 @@ A system built along a well-ordered set of stages is cohesive. The first two cla
 the criterion of `HasHoods.isCohesive`. The clause on sequences follows for a branch whose stages
 exceed that of the sequence, see `exists_frequently_of_goodOn`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -85,7 +85,8 @@ variable [WellFoundedLT L]
 
 /-- **A staged system is cohesive.** -/
 theorem IsStaged.isCohesive (hS : IsStaged S stage) : IsCohesive S := by
-  refine HasHoods.isCohesive ⟨fun hy hd N hN ↦ ?_, fun hA h ↦ h.exists_hood hS hA⟩ hS.separates
+  refine HasHoods.isCohesive ⟨fun hy hd N hN ↦ ?_,
+    fun hA h _ _ ↦ h.exists_hood hS hA⟩ hS.separates
   obtain ⟨N', hN', h⟩ := exists_isDiff_hood hS hy hd
   obtain ⟨u, hu⟩ : ∃ u, u ∉ N ∪ N' := by
     by_contra! h

@@ -7,23 +7,23 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.EfimovTree.Nodes
-public import TopologyByExample.Forcing.EfimovTree.Reflect
+import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
 public import TopologyByExample.Forcing.IndependentSplitting.LastModel
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 
 /-!
 # Families of nodes
 
-A family consists of nodes `(s, a)` and places `D` which are indexed by a stationary set of
-countable ordinals `u`. The place `e` is a drop of the member `u` from an earlier member `w` if the
-branches separate at `e`, or if `e` is the place which is assigned to `w` and the branches agree
-below `w`.
+A family consists of nodes `(s, a)` indexed by a stationary set of countable ordinals. The tests
+to be split are finite sets of places. They include singleton first differences when the branches
+have short initial segments appearing at earlier indices.
 
 * `IsFamily`, `Drops`, `Avoids`, `Splits`;
 * `exists_code`: under the continuum hypothesis the nodes have countable ordinals as codes;
 * `exists_threshold`: the least stage at which stationarily many members of the family appear.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver.
 -/
 
@@ -36,133 +36,121 @@ namespace TopologyByExample.Forcing.EfimovTree
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {T : Set ZFSet.{u}} [TransitiveModel T]
-  {O I d c g α β γ δ κ lam a b s s' t t' D D' e i n u' w x φ C ρ : ZFSet.{u}}
+  {O I d c g α β γ δ κ lam a b s s' t t' e i n u' w x φ C ρ : ZFSet.{u}}
 
 /-! ### Families -/
 
-/-- The place `e` is a drop of the branch `s` with index `x` from the branch `s'` with index `w` and
-place `D'`. Only places below `δ` are considered. -/
-def Drops (δ w s' D' x s e : ZFSet.{u}) : Prop :=
-  e ∈ x ∧ e ∈ δ ∧ ((e ∈ w ∧ (e ∈ s ↔ e ∉ s') ∧ ∀ z ∈ e, z ∈ s ↔ z ∈ s') ∨
-    (e = D' ∧ (∀ z ∈ w, z ∈ D') ∧ ∀ z ∈ w, z ∈ s ↔ z ∈ s'))
+/-- A first difference with an earlier member, below its index and the cut `τ`. -/
+def Drops (τ w s' s e : ZFSet.{u}) : Prop :=
+  e ∈ w ∧ e ∈ τ ∧ (e ∈ s ↔ e ∉ s') ∧ ∀ z ∈ e, z ∈ s ↔ z ∈ s'
 
-/-- The node `(s, a)` with the place `D` is the member of `φ` with index `x`. -/
-def Member (φ x s a D : ZFSet.{u}) : Prop :=
-  ZFSet.pair x (ZFSet.pair s (ZFSet.pair a D)) ∈ φ
+/-- The node `(s, a)` is the member of `φ` with index `x`. -/
+def Member (φ x s a : ZFSet.{u}) : Prop :=
+  ZFSet.pair x (ZFSet.pair s a) ∈ φ
 
-/-- A family of nodes. The nodes have length at least `x ∩ δ`, and if `δ` is countable then the
-lengths are bounded by `γ`. -/
+/-- The nodes have length at least `x ∩ δ`, and if `δ` is countable the lengths are bounded
+by `γ`. -/
 structure IsFamily (T : Set ZFSet.{u}) [TransitiveModel T] (δ γ φ : ZFSet.{u}) : Prop where
   mem : φ ∈ T
   unique : ∀ x p q, ZFSet.pair x p ∈ φ → ZFSet.pair x q ∈ φ → p = q
-  form : ∀ x p, ZFSet.pair x p ∈ φ → x ∈ aleph1In T ∧ ∃ s ∈ T, ∃ a ∈ aleph1In T, ∃ D ∈ aleph1In T,
-    p = ZFSet.pair s (ZFSet.pair a D) ∧ s ⊆ a ∧ (∀ e ∈ x, e ∈ δ → e ∈ a) ∧
-      (δ = aleph1In T ∨ a ⊆ γ)
+  form : ∀ x p, ZFSet.pair x p ∈ φ → x ∈ aleph1In T ∧ ∃ s ∈ T, ∃ a ∈ aleph1In T,
+    p = ZFSet.pair s a ∧ s ⊆ a ∧ (∀ e ∈ x, e ∈ δ → e ∈ a) ∧ (δ = aleph1In T ∨ a ⊆ γ)
   bound : δ ∈ insert (aleph1In T) (aleph1In T)
   bound' : γ ∈ aleph1In T
 
-theorem IsFamily.member (h : IsFamily T δ γ φ) (hm : Member φ x s a D) :
-    x ∈ aleph1In T ∧ s ∈ T ∧ a ∈ aleph1In T ∧ D ∈ aleph1In T ∧ s ⊆ a ∧
+theorem IsFamily.member (h : IsFamily T δ γ φ) (hm : Member φ x s a) :
+    x ∈ aleph1In T ∧ s ∈ T ∧ a ∈ aleph1In T ∧ s ⊆ a ∧
       (∀ e ∈ x, e ∈ δ → e ∈ a) ∧ (δ = aleph1In T ∨ a ⊆ γ) := by
-  obtain ⟨hx, s', hs, a', ha, D', hD, he, h₁, h₂, h₃⟩ := h.form _ _ hm
-  obtain ⟨rfl, he'⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
-  exact ⟨hx, hs, ha, hD, h₁, h₂, h₃⟩
+  obtain ⟨hx, s', hs, a', ha, he, h'⟩ := h.form _ _ hm
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+  exact ⟨hx, hs, ha, h'⟩
 
-theorem IsFamily.member_unique (h : IsFamily T δ γ φ) (hm : Member φ x s a D)
-    (hm' : Member φ x s' b D') : s = s' ∧ a = b ∧ D = D' := by
-  obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp (h.unique _ _ _ hm hm')
-  exact ⟨h₁, ZFSet.pair_inj.mp h₂⟩
+theorem IsFamily.member_unique (h : IsFamily T δ γ φ) (hm : Member φ x s a)
+    (hm' : Member φ x s' b) : s = s' ∧ a = b :=
+  ZFSet.pair_inj.mp (h.unique _ _ _ hm hm')
 
 theorem IsFamily.exists_member (h : IsFamily T δ γ φ) (hx : x ∈ dom φ) :
-    ∃ s a D, Member φ x s a D := by
+    ∃ s a, Member φ x s a := by
   obtain ⟨p, hp⟩ := mem_dom.mp hx
-  obtain ⟨-, s, -, a, -, D, -, rfl, -⟩ := h.form _ _ hp
-  exact ⟨s, a, D, hp⟩
+  obtain ⟨-, s, -, a, -, rfl, -⟩ := h.form _ _ hp
+  exact ⟨s, a, hp⟩
 
-theorem mem_dom_of_member (hm : Member φ x s a D) : x ∈ dom φ := mem_dom.mpr ⟨_, hm⟩
+theorem mem_dom_of_member (hm : Member φ x s a) : x ∈ dom φ := mem_dom.mpr ⟨_, hm⟩
 
 /-- The node `(s, a)` avoids one side at the place `e`, if the level is at least `n`. -/
 def Avoids (M : CTM.{u}) (I d c g s a n i e : ZFSet.{u}) : Prop :=
   ∀ C, Along M (aleph1In M.carrier) I d c g s C → ∀ m ∈ ZFSet.omega.{u}, LevelAt I C s a e m →
     (∀ z ∈ n, z ∈ m) → ¬(ZFSet.pair a e ∈ C ↔ ∅ ∈ i)
 
-/-- The node `(s, b)` splits the set of places with property `K`. -/
+/-- The node `(s, b)` splits every finite set in some cofinal subfamily on each side. -/
 def Splits (M : CTM.{u}) (I d c g s b : ZFSet.{u}) (K : ZFSet.{u} → Prop) : Prop :=
   ∀ C, Along M (aleph1In M.carrier) I d c g s C →
-    (∀ k ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ ∃ e, K e ∧ LevelAt I C s b e n) →
-      ∀ (P : Prop), ∀ k ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ ∃ e, K e ∧
-        LevelAt I C s b e n ∧ (ZFSet.pair b e ∈ C ↔ P)
+    (∀ k ∈ ZFSet.omega.{u}, ∃ L, K L ∧ ∀ e ∈ L,
+      ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ LevelAt I C s b e n) →
+      ∀ (P : Prop), ∀ k ∈ ZFSet.omega.{u}, ∃ L, K L ∧ ∀ e ∈ L,
+        (∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ LevelAt I C s b e n) ∧ (ZFSet.pair b e ∈ C ↔ P)
 
 /-! ### Codes for nodes -/
 
-/-- Under the continuum hypothesis the nodes with a place have countable ordinals as codes. -/
-theorem exists_code (hCH : CHIn T) : ∃ e ∈ T, (∀ s ∈ T, ∀ a ∈ aleph1In T, ∀ D ∈ aleph1In T, s ⊆ a →
-      ∃ t ∈ aleph1In T, ZFSet.pair (ZFSet.pair s (ZFSet.pair a D)) t ∈ e) ∧
-    ∀ p q t, ZFSet.pair p t ∈ e → ZFSet.pair q t ∈ e → p = q := by
+/-- The ordinal `t` is a code for `(s, a)`. -/
+def CodeOf (e s a t : ZFSet.{u}) : Prop := ZFSet.pair (ZFSet.pair s a) t ∈ e
+
+/-- An injection coding nodes in a model of CH. -/
+structure IsCoding (T : Set ZFSet.{u}) [TransitiveModel T] (e : ZFSet.{u}) : Prop where
+  mem : e ∈ T
+  total : ∀ s ∈ T, ∀ a ∈ aleph1In T, s ⊆ a → ∃ t ∈ aleph1In T, CodeOf e s a t
+  inj : ∀ {s a s' a' t}, CodeOf e s a t → CodeOf e s' a' t → s = s' ∧ a = a'
+  range : ∀ {s a t}, CodeOf e s a t → s ∈ T ∧ s ⊆ aleph1In T ∧ a ∈ aleph1In T
+
+/-- Under the continuum hypothesis the nodes have countable ordinals as codes. -/
+theorem exists_code (hCH : CHIn T) : ∃ e, IsCoding T e := by
   have hO := aleph1In_mem (M := T)
   have hP := cntSubsetsIn_mem hO
   have h₁ := CohenSymmetry.smallIn_countable_subsets (M := T) (hasInjectionIn_refl hO) hO hCH
-  have hOO := prod_mem hO hO
   obtain ⟨e, he, hef, hei⟩ : HasInjectionIn T
-      (ZFSet.prod (cntSubsetsIn T (aleph1In T)) (ZFSet.prod (aleph1In T) (aleph1In T)))
-        (aleph1In T) :=
-    hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In hP hOO h₁
-      hasInjectionIn_square
-  refine ⟨e, he, fun s hs a ha D hD hsa ↦ ?_, fun p q t h h' ↦
-    hei _ (ZFSet.pair_mem_prod.mp (hef.1 h)).1 _ (ZFSet.pair_mem_prod.mp (hef.1 h')).1 _
-      (ZFSet.pair_mem_prod.mp (hef.1 h)).2 h h'⟩
-  have hp : ZFSet.pair s (ZFSet.pair a D) ∈ ZFSet.prod (cntSubsetsIn T (aleph1In T))
-      (ZFSet.prod (aleph1In T) (aleph1In T)) :=
+      (ZFSet.prod (cntSubsetsIn T (aleph1In T)) (aleph1In T)) (aleph1In T) :=
+    hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In hP hO h₁
+      (hasInjectionIn_refl hO)
+  refine ⟨e, he, fun s hs a ha hsa ↦ ?_, fun h h' ↦ ZFSet.pair_inj.mp
+    (hei _ (ZFSet.pair_mem_prod.mp (hef.1 h)).1 _ (ZFSet.pair_mem_prod.mp (hef.1 h')).1 _
+      (ZFSet.pair_mem_prod.mp (hef.1 h)).2 h h'), fun h ↦ ?_⟩
+  · have hp : ZFSet.pair s a ∈ ZFSet.prod (cntSubsetsIn T (aleph1In T)) (aleph1In T) :=
     ZFSet.pair_mem_prod.mpr ⟨(mem_cntSubsetsIn hO).mpr ⟨hs, fun z hz ↦
       mem_aleph1_trans (hsa hz) ha, isCountableIn_of_subset hs (trans hO ha) hsa
-        (isCountableIn_of_mem_aleph1In ha)⟩, ZFSet.pair_mem_prod.mpr ⟨ha, hD⟩⟩
-  exact ⟨_, apply_mem_codomain hef hp, pair_apply_mem (isFunction_of_isFunc hef)
-    ((dom_eq_of_isFunc hef).symm ▸ hp)⟩
+        (isCountableIn_of_mem_aleph1In ha)⟩, ha⟩
+    exact ⟨_, apply_mem_codomain hef hp, pair_apply_mem (isFunction_of_isFunc hef)
+      ((dom_eq_of_isFunc hef).symm ▸ hp)⟩
+  · obtain ⟨hs, ha⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 h)).1
+    obtain ⟨hs, hsub, -⟩ := (mem_cntSubsetsIn hO).mp hs
+    exact ⟨hs, hsub, ha⟩
 
 /-! ### Stages -/
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
-/-- A set of pairs of countable ordinals of the last model belongs to an earlier stage. -/
-theorem exists_stage_rel (hα : α ∈ aleph2In M.carrier) (hx : x ∈ St hG B.index_top)
-    (hxs : x ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+/-- A subset of a small ground-model set appears in some stage above any prescribed one. -/
+theorem exists_later_subset (hα : α ∈ aleph2In M.carrier) (hO : O ∈ M.carrier)
+    (hi : HasInjectionIn M.carrier O (aleph1In M.carrier))
+    (hx : x ∈ St hG B.index_top) (hxs : x ⊆ O) :
     ∃ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), α ⊆ β ∧ x ∈ St hG (B.index_lt hβ) := by
-  have hN := ground_subset hG B.index_top
-  have hO := aleph1In_mem (M := M.carrier)
-  obtain ⟨j, hj, hjf, hji⟩ := hasInjectionIn_square (N := M.carrier)
-  have hjN := hN hj
-  have hON := hN hO
-  let y := ZFSet.sep (fun t ↦ ∃ z ∈ x, ZFSet.pair z t ∈ j) (aleph1In M.carrier)
-  have hy : y ∈ St hG B.index_top := sep_mem_of_definable (by tvdef) hON
-  have h0 := empty_mem (St hG B.index_top)
-  have hs0 : (∅ : ZFSet.{u}) ⊆ aleph1In M.carrier := fun _ h ↦ (ZFSet.notMem_empty _ h).elim
-  obtain ⟨β, hβ, -, h, -, -⟩ := exists_limit_stage_mem hG hy h0 h0 ZFSet.sep_subset hs0 hs0
-  have hαo := isOrdinal_aleph2In.mem hα
-  have hβo := isOrdinal_aleph2In.mem hβ
-  obtain ⟨ζ, hζ, h₁, h₂⟩ : ∃ ζ ∈ aleph2In M.carrier, α ⊆ ζ ∧ β ⊆ ζ := by
-    rcases hαo.mem_trichotomous hβo with h | h | h
-    · exact ⟨β, hβ, hβo.isTransitive _ h, fun _ h ↦ h⟩
-    · exact ⟨β, hβ, h ▸ fun _ h ↦ h, fun _ h ↦ h⟩
-    · exact ⟨α, hα, fun _ h ↦ h, hαo.isTransitive _ h⟩
-  have hi := B.index_lt hζ
-  refine ⟨ζ, hζ, h₁, ?_⟩
-  have hy' := st_mono hG hi (B.index_lt hβ) h₂ h
-  have hN' := ground_subset hG hi
-  have hj' := hN' hj
-  have he : x = ZFSet.sep (fun z ↦ ∃ t ∈ y, ZFSet.pair z t ∈ j)
-      (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) := by
-    ext z
-    refine ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
-    · have hp := pair_apply_mem (isFunction_of_isFunc hjf)
-        ((dom_eq_of_isFunc hjf).symm ▸ hxs hz)
-      exact ZFSet.mem_sep.mpr ⟨hxs hz, _, ZFSet.mem_sep.mpr
-        ⟨apply_mem_codomain hjf (hxs hz), z, hz, hp⟩, hp⟩
-    · obtain ⟨hz, t, ht, hzt⟩ := ZFSet.mem_sep.mp hz
-      obtain ⟨-, z', hz', h'⟩ := ZFSet.mem_sep.mp ht
-      exact hji _ hz _ (hxs hz') _ (ZFSet.pair_mem_prod.mp (hjf.1 hzt)).2 hzt h' ▸ hz'
-  rw [he]
-  exact sep_mem_of_definable (by tvdef) (prod_mem (hN' hO) (hN' hO))
+  unfold St at hx
+  rw [st_top hG] at hx
+  obtain ⟨β, hβ, h⟩ := (fsFrame M.carrier).exists_stage_mem (hb := B.mem) (hbf := B.func)
+    aleph1In_mem omega_subset_aleph1In long_fsFrame hO hi
+    (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hx hxs
+  have hγ := union_mem_of_isOrdinal isOrdinal_aleph2In hα (succ_mem_aleph2In hβ)
+  exact ⟨_, hγ, fun _ hz ↦ ZFSet.mem_union.mpr (.inl hz),
+    h _ hγ (ZFSet.mem_union.mpr (.inr (ZFSet.mem_insert _ _))) (res_gen hG (B.index_lt hγ))⟩
+
+/-- Node bounds in terms of the countable ordinals of the ground model. -/
+theorem IsFamily.at_top (h : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
+    x ∈ aleph1In M.carrier ∧ a ∈ aleph1In M.carrier ∧ s ⊆ a ∧
+    s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier) ∧
+    (∀ e ∈ x, e ∈ δ → e ∈ a) ∧ (δ = aleph1In M.carrier ∨ a ⊆ γ) := by
+  obtain ⟨hx, hs, ha, hsa, h₁, h₂⟩ := h.member hm
+  rw [aleph1_st] at hx ha h₂
+  exact ⟨hx, ha, hsa, (mem_powersetIn (ground_subset hG _ aleph1In_mem)).mpr
+    ⟨hs, fun _ hz ↦ mem_aleph1_trans (hsa hz) ha⟩, h₁, h₂⟩
 
 /-- The level of a set in the last model. -/
 abbrev HasLevel (_ : IsGeneric (B.poset B.index_top) G) (ρ s : ZFSet.{u}) : Prop :=
@@ -218,7 +206,7 @@ theorem along_congr (hα : B.Index α) (hs : s ⊆ aleph1In M.carrier) (hρ : ρ
 /-- The indices of the members with levels below `β`. -/
 noncomputable def early (hG : IsGeneric (B.poset B.index_top) G) (φ β : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun x ↦ ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier),
-    ∃ a ∈ aleph1In M.carrier, ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧
+    ∃ a ∈ aleph1In M.carrier, Member φ x s a ∧
       ∃ ρ ∈ β, HasLevel hG ρ s) (dom φ)
 
 theorem definable_hasLevel : Definable2 (St hG B.index_top) (HasLevel hG) := by
@@ -239,18 +227,17 @@ theorem early_mem (hφ : φ ∈ St hG B.index_top) (hβ : β ∈ St hG B.index_t
   generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
   tvdef [h₁]
 
-theorem mem_early (hφ : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a D) :
+theorem mem_early (hφ : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
     x ∈ early hG φ β ↔ ∃ ρ ∈ β, HasLevel hG ρ s := by
   have hO := aleph1_st hG B.index_top
   constructor
   · intro h
-    obtain ⟨-, s', -, a', -, D', -, h₁, h₂⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨-, s', -, a', -, h₁, h₂⟩ := ZFSet.mem_sep.mp h
     exact (hφ.member_unique hm h₁).1 ▸ h₂
   · intro h
-    obtain ⟨-, hs, ha, hD, hsa, -⟩ := hφ.member hm
+    obtain ⟨-, hs, ha, hsa, -⟩ := hφ.member hm
     exact ZFSet.mem_sep.mpr ⟨mem_dom_of_member hm, s, (mem_powersetIn (ground_subset hG _
-      aleph1In_mem)).mpr ⟨hs, fun z hz ↦ hO ▸ mem_aleph1_trans (hsa hz) ha⟩, a, hO ▸ ha, D,
-        hO ▸ hD, hm, h⟩
+      aleph1In_mem)).mpr ⟨hs, fun z hz ↦ hO ▸ mem_aleph1_trans (hsa hz) ha⟩, a, hO ▸ ha, hm, h⟩
 
 /-- A stationary set stays stationary without a set which is not stationary. -/
 theorem isStationaryIn_diff {A A' : ZFSet.{u}} (hA : IsStationaryIn T A)
@@ -270,20 +257,20 @@ theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
     (hs : IsStationaryIn (St hG B.index_top) (dom φ)) :
     ∃ A ∈ St hG B.index_top, A ⊆ dom φ ∧ IsStationaryIn (St hG B.index_top) A ∧
       ∃ κ ∈ aleph2In M.carrier, IsLim κ ∧
-        ((∀ x ∈ A, ∀ s a D, Member φ x s a D → HasLevel hG κ s) ∨
-          (∀ x ∈ A, ∀ s a D, Member φ x s a D → ∃ ρ ∈ κ, HasLevel hG ρ s) ∧
-            ∀ β ∈ κ, ∃ x ∈ A, ∃ s a D, Member φ x s a D ∧ ∃ ρ ∈ κ, HasLevel hG ρ s ∧ β ⊆ ρ) := by
+        ((∀ x ∈ A, ∀ s a, Member φ x s a → HasLevel hG κ s) ∨
+          (∀ x ∈ A, ∀ s a, Member φ x s a → ∃ ρ ∈ κ, HasLevel hG ρ s) ∧
+            ∀ β ∈ κ, ∃ x ∈ A, ∃ s a, Member φ x s a ∧ ∃ ρ ∈ κ, HasLevel hG ρ s ∧ β ⊆ ρ) := by
   classical
   have hO := aleph1_st hG B.index_top
   have hON := ground_subset hG B.index_top (aleph1In_mem (M := M.carrier))
-  have hsO {x s a D : ZFSet.{u}} (hm : Member φ x s a D) : s ⊆ aleph1In M.carrier := fun z hz ↦
+  have hsO {x s a : ZFSet.{u}} (hm : Member φ x s a) : s ⊆ aleph1In M.carrier := fun z hz ↦
     let h := hφ.member hm
-    hO ▸ mem_aleph1_trans (h.2.2.2.2.1 hz) h.2.2.1
+    hO ▸ mem_aleph1_trans (h.2.2.2.1 hz) h.2.2.1
   have ho2 := isOrdinal_aleph2In (M := M.carrier)
   have hsub {β : ZFSet.{u}} : early hG φ β ⊆ dom φ := ZFSet.sep_subset
   have hex : ∃ β ∈ aleph2In M.carrier, IsStationaryIn (St hG B.index_top) (early hG φ β) := by
-    let X := ZFSet.sep (fun s ↦ ∃ x ∈ dom φ, ∃ a ∈ aleph1In M.carrier, ∃ D ∈ aleph1In M.carrier,
-      Member φ x s a D) (powersetIn (St hG B.index_top) (aleph1In M.carrier))
+    let X := ZFSet.sep (fun s ↦ ∃ x ∈ dom φ, ∃ a ∈ aleph1In M.carrier,
+      Member φ x s a) (powersetIn (St hG B.index_top) (aleph1In M.carrier))
     have hP := powersetIn_mem hON
     have hd := dom_mem hφ.mem
     have hφ' := hφ.mem
@@ -295,7 +282,7 @@ theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
     have hXi : HasInjectionIn (St hG B.index_top) X (aleph1In (St hG B.index_top)) := by
       obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := St hG B.index_top) (I := X)
         (B := aleph1In M.carrier) (P := fun s x ↦ ∃ a ∈ aleph1In M.carrier,
-          ∃ D ∈ aleph1In M.carrier, Member φ x s a D) hX hON (by
+          Member φ x s a) hX hON (by
             unfold Member
             generalize aleph1In M.carrier = O at *
             tvdef) fun s hs' ↦ by
@@ -303,18 +290,18 @@ theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
           exact ⟨x, hO ▸ hs.1 hx, h⟩
       refine ⟨f, hf, hO.symm ▸ hff, fun s hs' s' hs'' x _ h h' ↦ ?_⟩
       have hfn := isFunction_of_isFunc hff
-      obtain ⟨a, -, D, -, h₁⟩ := hfs s hs'
-      obtain ⟨a', -, D', -, h₂⟩ := hfs s' hs''
+      obtain ⟨a, -, h₁⟩ := hfs s hs'
+      obtain ⟨a', -, h₂⟩ := hfs s' hs''
       rw [apply_eq_of_mem hfn h] at h₁
       rw [apply_eq_of_mem hfn h'] at h₂
       exact (hφ.member_unique h₁ h₂).1
     obtain ⟨β, hβ, hl, h⟩ := exists_limit_stage_subset hG hX (fun s hs' ↦
       ((mem_powersetIn hON).mp (ZFSet.mem_sep.mp hs').1).2) hXi
     refine ⟨insert β β, succ_mem_aleph2In hβ, hs.mono (fun x hx ↦ ?_) (hsub.trans hs.1)⟩
-    obtain ⟨s, a, D, hm⟩ := hφ.exists_member hx
-    obtain ⟨-, hsT, ha, hD, -⟩ := hφ.member hm
+    obtain ⟨s, a, hm⟩ := hφ.exists_member hx
+    obtain ⟨-, hsT, ha, -⟩ := hφ.member hm
     obtain ⟨ρ, -, h₁, h₂⟩ := exists_hasLevel hG (hsO hm) (B.index_lt hβ) hl (h s
-      (ZFSet.mem_sep.mpr ⟨(mem_powersetIn hON).mpr ⟨hsT, hsO hm⟩, x, hx, a, hO ▸ ha, D, hO ▸ hD,
+      (ZFSet.mem_sep.mpr ⟨(mem_powersetIn hON).mpr ⟨hsT, hsO hm⟩, x, hx, a, hO ▸ ha,
         hm⟩))
     exact (mem_early hG hφ hm).mpr ⟨ρ, ZFSet.mem_insert_iff.mpr h₁.symm, h₂⟩
   obtain ⟨lam, ⟨hlam, hst⟩, hmin⟩ : ∃ lam, (lam ∈ aleph2In M.carrier ∧
@@ -331,23 +318,23 @@ theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
   have hlamN := ground_subset hG B.index_top (trans aleph2In_mem hlam)
   have hmem {β : ZFSet.{u}} (hβ : β ∈ St hG B.index_top) := early_mem hG hφ.mem hβ
   rcases isLim_or_succ (ho2.mem hlam) with hl | ⟨κ, hκ, rfl⟩
-  · refine ⟨_, hmem hlamN, hsub, hst, lam, hlam, hl, .inr ⟨fun x hx s a D hm ↦
+  · refine ⟨_, hmem hlamN, hsub, hst, lam, hlam, hl, .inr ⟨fun x hx s a hm ↦
       (mem_early hG hφ hm).mp hx, fun β hβ ↦ ?_⟩⟩
     by_contra! hno
     refine hmin β hβ (hst.mono (fun x hx ↦ ?_) (hsub.trans hs.1))
-    obtain ⟨s, a, D, hm⟩ := hφ.exists_member (hsub hx)
+    obtain ⟨s, a, hm⟩ := hφ.exists_member (hsub hx)
     obtain ⟨ρ, hρ, h⟩ := (mem_early hG hφ hm).mp hx
     refine (mem_early hG hφ hm).mpr ⟨ρ, ?_, h⟩
     have hlo := ho2.mem hlam
     rcases (hlo.mem hρ).mem_trichotomous (hlo.mem hβ) with h' | h' | h'
     · exact h'
-    · exact (hno x hx s a D hm ρ hρ h (h' ▸ fun _ h ↦ h)).elim
-    · exact (hno x hx s a D hm ρ hρ h ((hlo.mem hρ).isTransitive _ h')).elim
+    · exact (hno x hx s a hm ρ hρ h (h' ▸ fun _ h ↦ h)).elim
+    · exact (hno x hx s a hm ρ hρ h ((hlo.mem hρ).isTransitive _ h')).elim
   · have hκ2 := ho2.isTransitive _ hlam hκ
     have hκN := ground_subset hG B.index_top (trans aleph2In_mem hκ2)
     have h₁ := isStationaryIn_diff hst (hsub.trans hs.1) (hmin κ hκ)
     have h₂ (x : ZFSet.{u}) (hx : x ∈ ZFSet.sep (· ∉ early hG φ κ) (early hG φ (insert κ κ)))
-        (s a D : ZFSet.{u}) (hm : Member φ x s a D) : HasLevel hG κ s := by
+        (s a : ZFSet.{u}) (hm : Member φ x s a) : HasLevel hG κ s := by
       obtain ⟨hx, hx'⟩ := ZFSet.mem_sep.mp hx
       obtain ⟨ρ, hρ, h⟩ := (mem_early hG hφ hm).mp hx
       rcases ZFSet.mem_insert_iff.mp hρ with rfl | hρ
@@ -358,7 +345,7 @@ theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
       hsub (ZFSet.mem_sep.mp hx).1, h₁, κ, hκ2, ?_, .inl h₂⟩
     obtain ⟨x, hx, -⟩ := h₁.2 _ (isClubIn_above zero_mem_aleph1).1 (isClubIn_above
       zero_mem_aleph1).2
-    obtain ⟨s, a, D, hm⟩ := hφ.exists_member (hsub (ZFSet.mem_sep.mp hx).1)
-    exact ((h₂ x hx s a D hm).mem hG (hsO hm) (B.index_lt hκ2)).1
+    obtain ⟨s, a, hm⟩ := hφ.exists_member (hsub (ZFSet.mem_sep.mp hx).1)
+    exact ((h₂ x hx s a hm).mem hG (hsO hm) (B.index_lt hκ2)).1
 
 end TopologyByExample.Forcing.EfimovTree
