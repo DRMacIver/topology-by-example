@@ -414,6 +414,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Operators/PrivateLocal` and `TwoIsolatedDense` study bases, dense
   sets and generic points.
 
+* `Theorems/MetacompactEscape`, `Operators/StrongFrechetCompactFibres`
+  and `SubmetrizableInfinity` give criteria for strong selection at
+  infinity. `Spaces/PsiBranchMap`, `PsiSelectingSet`, `PsiBranchSelection`
+  and `PsiSelectingFacts` apply them to families of branches and test
+  strict selection on the compactification.
+* `Theorems/FeebleDisjoint`, `GDeltaLocalCCC`, `NetworkSaturations`,
+  `SparsePiBases`, `NodecAlmostP`, `NodecAlmostPFiltered` and
+  `IsolatedRetractDimension` study covers, local bases and dimension.
+  `Operators/AlphaMetacompact`, `UncountableDuplicateDimension`,
+  `TwoOpenHomology`, `TwoOpenSeparation` and `WedgeAlmostP` give
+  construction rules.
+* `Spaces/BranchStarsDiscrete`, `OrdinalPoles`, `OrdinalGenericPoint`,
+  `KhalimskyAlmostP`, `OpenLexicographicCube`, `CantorRays`,
+  `RefinedRightRays` and `ColouredLongLine` give further examples.
+  The `SplitOrdinal`, `SignedRanks` and `CodedRight` files separate
+  cover, sequence and countability properties.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

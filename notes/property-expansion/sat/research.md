@@ -805,5 +805,35 @@ assignments, rising to 423,384 in union with direct examples. All
 satisfy the projection and a second solver replayed 1,347 sums.
 The compact Hausdorff slice stays at 149 witnesses for 439 candidates.
 
+## Selection at infinity and point-finite refinements
+
+A locally compact Hausdorff space with strong Fréchet selection
+retains it at infinity if it maps continuously with compact fibres
+into a nonempty first-countable metacompact Hausdorff space.
+A cluster point of the image filter gives the familiar compact fibre
+argument. In the other case take a point-finite refinement by sets
+eventually missed by the image filter. Each term can be chosen to
+avoid every member already visited, so the sequence of images
+eventually escapes every compact set. The criterion applies in
+particular to locally compact submetrizable spaces.
+
+A family of binary branches of size $\mathfrak t$ with eventual
+selection yields a compactified Ψ-space with strict selection and
+uncountable character at infinity. If $\mathfrak t<\mathfrak b$,
+bound the threshold functions. In the equality case use an unbounded
+tower together with the finite sets. For arbitrary branches the
+continuous injection into a metrizable space suffices for strong selection.
+
+The 73,010 profiles through `56d6b2a1b2` and the additional recipes
+leave 184 positive and 30 negative single gaps. Before case splits
+the positive and negative paired gaps fall to 9,169 and 1,244,
+settling 225 more questions. The 634 irredundant clauses admit
+443,668,773 assignments. Independent counts agree in all four slices.
+The direct examples realise 1,466 profiles and finite sums realise
+432,039. Their union has 432,212 members, all satisfying the projection.
+Of the 439 compact Hausdorff candidates 153 have unconditional witnesses.
+A second solver replayed 1,351 sums. No further exact catalogue
+resolution emerged.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
