@@ -48,7 +48,7 @@ include h hB in
 yield a dominating real and a Cohen real. -/
 theorem addsReals {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
     (h0 : apply raw β = ZFSet.prod (ZFSet.prod (wide M.carrier).W (wide M.carrier).W) {∅}) :
-    (wide M.carrier).AddsReals hb hbf hβ := by
+    (wide M.carrier).AddsDominatingAndCohen hb hbf hβ := by
   let I := wide M.carrier
   refine addsReals_of_stems (h.good hβ) ?_
   intro K hK R N X _ hNX H hH

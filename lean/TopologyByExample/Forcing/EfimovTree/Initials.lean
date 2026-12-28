@@ -56,7 +56,7 @@ theorem exists_initial_family (hO : aleph1In T = O) (hA : A ∈ T) (hAs : A ⊆ 
   · ext x
     exact mem_dom.trans ⟨fun ⟨_, hp⟩ ↦ (hmem hp).1, fun hx ↦ ⟨_, hm x hx⟩⟩
 
-theorem not_covered_initial {M : CTM.{u}} {U : BookFrame M} {B : Book M U} [Book.Ccc B]
+theorem not_covered_initial {M : CTM.{u}} {U : BookFrame M} {B : Book M U}
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) (hφ : IsFamily (St hG B.index_top) O ∅ φ)
     (hm : ∀ x ∈ dom φ, Member φ x (s ∩ x) x) (hu : u ∈ aleph1In M.carrier) :

@@ -145,7 +145,7 @@ variable {I hb hbf}
 
 /-- At the given stage a new function dominates the old ones and a new real avoids every
 old nowhere dense tree. -/
-def AddsReals (I : FSFrame M.carrier) (hb : book ∈ M.carrier)
+def AddsDominatingAndCohen (I : FSFrame M.carrier) (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {α : ZFSet.{u}} (hα : α ∈ I.L) : Prop :=
   ∀ (hα' : insert α α ∈ insert I.L I.L) {G : Set ZFSet.{u}}
     (hG : IsGeneric (I.poset book hb hbf (insert α α) hα') G)
@@ -165,7 +165,7 @@ theorem addsReals_of_stems {β : ZFSet.{u}} {hβ : β ∈ I.L}
       ∀ (X : Set ZFSet.{u}) [TransitiveModel X], N ⊆ X → ∀ H ∈ X, H ⊆ I.W →
       (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) →
       (∀ D ∈ N, (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) →
-      ∃ S ∈ X, Hechler.IsStems N S) : I.AddsReals hb hbf hβ := by
+      ∃ S ∈ X, Hechler.IsStems N S) : I.AddsDominatingAndCohen hb hbf hβ := by
   intro hβ' G hG hK
   obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.stage_generic (hβ := hβ) (hα := hβ') hgood hG hK
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -198,7 +198,8 @@ theorem IsHechlerStage.exists_reals {β : ZFSet.{u}} {hβ : β ∈ I.L}
 /-- Cofinally adding dominating functions and Cohen reals raises both cardinal characteristics. -/
 theorem not_bounding_and_not_meagreCovering_of_reals (hL : I.L = aleph2In M.carrier)
     (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)))
-    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧ I.AddsReals hb hbf hα)
+    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧
+      I.AddsDominatingAndCohen hb hbf hα)
     {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by

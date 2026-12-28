@@ -63,7 +63,7 @@ theorem exists_long_mixed_for (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
       IsMixed hb hbf raw B T.P J →
       (∀ β, ∀ hβ : β ∈ (wide M.carrier).L,
         apply raw β = ZFSet.prod (ZFSet.prod (wide M.carrier).W (wide M.carrier).W) {∅} →
-        (wide M.carrier).AddsReals hb hbf hβ) ∧
+        (wide M.carrier).AddsDominatingAndCohen hb hbf hβ) ∧
       ∀ G, ∀ hG : IsGeneric ((wide M.carrier).poset book hb hbf (wide M.carrier).L
         (ZFSet.mem_insert _ _)) G, X (M.extend _ hG).carrier) :
     ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
