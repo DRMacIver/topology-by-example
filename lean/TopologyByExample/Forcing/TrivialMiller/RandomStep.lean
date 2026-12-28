@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
+public import TopologyByExample.Forcing.TestSystems.TableRow
 public import TopologyByExample.Forcing.TrivialMiller.Reading
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.Submodels.CountableModel
@@ -219,49 +220,6 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     obtain ⟨B, rfl⟩ := exists_natSet hbω
     exact mem_testsHit.mpr ⟨hbV, Set.subset_univ _⟩
 
-/-- The row `e` of a table of names of a double sequence. -/
-@[expose] noncomputable def row (P A D e : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ p ∈ P, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ s ∈ ZFSet.prod ZFSet.omega A,
-    ∃ x ∈ natPairs, s = ZFSet.pair m a ∧ x = ZFSet.pair e m ∧ z = ZFSet.pair p s ∧
-      ZFSet.pair p (ZFSet.pair x a) ∈ D) (ZFSet.prod P (ZFSet.prod ZFSet.omega A))
-
-theorem mem_row {P A e p m a : ZFSet.{u}}
-    (hD : D ⊆ ZFSet.prod P (ZFSet.prod natPairs A)) :
-    ZFSet.pair p (ZFSet.pair m a) ∈ row P A D e ↔
-      ZFSet.pair p (ZFSet.pair (ZFSet.pair e m) a) ∈ D := by
-  constructor
-  · intro h
-    obtain ⟨-, p', -, m', -, a', -, s, -, x, -, rfl, rfl, h1, h⟩ := ZFSet.mem_sep.mp h
-    obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
-    exact h
-  · intro h
-    obtain ⟨hp, h1⟩ := ZFSet.pair_mem_prod.mp (hD h)
-    obtain ⟨hx, ha⟩ := ZFSet.pair_mem_prod.mp h1
-    have hm := (ZFSet.pair_mem_prod.mp hx).2
-    have hs := ZFSet.pair_mem_prod.mpr ⟨hm, ha⟩
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hs⟩, p, hp, m, hm, a, ha, _, hs, _, hx,
-      rfl, rfl, rfl, h⟩
-
-/-- Restrict a table indexed by pairs to a single row. -/
-theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
-    (hD : Table Q natPairs T.A (wide T.A T.W) D) (e : ℕ) :
-    Table Q ZFSet.omega T.A T.W (row Q.P T.A D (zfNat e)) := by
-  have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub
-  refine ⟨ZFSet.sep_subset, fun {p q x} hq h ↦ ?_, fun {p x a b} h h' ↦ ?_, fun {p x a} h ↦ ?_,
-    fun p hp x hx ↦ ?_⟩
-  · obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.sep_subset h)
-    obtain ⟨m, -, a, -, rfl⟩ := ZFSet.mem_prod.mp h1
-    exact hm.mpr (hD.down hq (hm.mp h))
-  · exact hD.unique (hm.mp h) (hm.mp h')
-  · obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.sep_subset h)
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp h1).1
-    exact (mem_wide.mp (hD.small (hm.mp h))).2.2.2
-  · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hx
-    obtain ⟨q, a, h1, h2⟩ := hD.dense p hp _ (ZFSet.pair_mem_prod.mpr
-      ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
-    exact ⟨q, a, h1, hm.mpr h2⟩
-
 /-- **Random forcing for one real has the one-step property** for the systems of tests of a point
 which can be merged, if each good submodel which contains the parameter contains the sets which
 describe the merging, and the table of the primitive recursive functions. -/
@@ -281,7 +239,8 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
   have hω := hm.omega
   have hgr := grid_in hm₀ hPN
   have hoA := Model.prod_mem hm₀ hω hAN
-  have hrow (e : ℕ) : row (randomTrees W.carrier).P (tests V y Set.univ d).A D (zfNat e) ∈ N := by
+  have hrow (e : ℕ) :
+      tableRow (randomTrees W.carrier).P (tests V y Set.univ d).A D (zfNat e) ∈ N := by
     have he := hm.nat e
     exact sep_mem_model hm₀ (Model.prod_mem hm₀ hP hoA) (by bdef hne)
   have hr (i : ℕ) : apply r (zfNat i) ∈ (randomTrees W.carrier).P := (hint.below i).mem_left
@@ -311,7 +270,7 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
       obtain ⟨e, he', rfl⟩ := mem_zfNat_nat_iff.mp he
       filter_upwards [ae_err (hR e) (table_row hD e) (zfNat_notMem.mp hmi)
-        ((mem_row hD.sub).mpr hwa) ha] with x hx hxw
+        ((mem_tableRow hD.sub).mpr hwa) ha] with x hx hxw
       exact Set.mem_biUnion (Finset.mem_range.mpr he') (hx hxw)) (by
       rw [Set.inter_iUnion₂]
       calc _ ≤ ∑ e ∈ Finset.range c, bits.real (body (strs (apply r (zfNat i))) ∩

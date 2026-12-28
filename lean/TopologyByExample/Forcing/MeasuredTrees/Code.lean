@@ -178,16 +178,20 @@ theorem ne_empty : G ≠ ∅ := fun h0 ↦ by
 
 theorem massOf_eq : massOf G = fun s ↦ val G (s, 0) := funext fun _ ↦ ite_eq_right h.ne_empty
 
-theorem nearlyFair : NearlyFair (massOf G) := by
+/-- The extra coordinates of the code bound all level sums of gaps. -/
+theorem sum_gap_le_val (s : List Bool) (k : ℕ) :
+    sumAt (gap (massOf G)) s k ≤ val G (s, k + 1) := by
   rw [h.massOf_eq]
-  have hg (s : List Bool) (k : ℕ) :
-      sumAt (gap fun s ↦ val G (s, 0)) s k ≤ val G (s, k + 1) := by
-    induction k generalizing s with
-    | zero =>
-      have h1 := h.val_le_add (h.gap_true s)
-      have h2 := h.val_le_add (h.gap_false s)
-      exact abs_le.mpr ⟨by linarith, by linarith⟩
-    | succ k ih => exact (add_le_add (ih _) (ih _)).trans (h.add_le_val (h.sum_le s k))
+  induction k generalizing s with
+  | zero =>
+    have h1 := h.val_le_add (h.gap_true s)
+    have h2 := h.val_le_add (h.gap_false s)
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  | succ k ih => exact (add_le_add (ih _) (ih _)).trans (h.add_le_val (h.sum_le s k))
+
+theorem nearlyFair : NearlyFair (massOf G) := by
+  have hg := h.sum_gap_le_val
+  rw [h.massOf_eq] at hg ⊢
   refine ⟨⟨fun s ↦ h.val_nonneg _, fun s ↦ le_antisymm (h.add_le_val (h.add_le s))
     (h.val_le_add (h.le_add s))⟩, Metric.tendsto_atTop.mpr fun e he ↦ ?_⟩
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt he

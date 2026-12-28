@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredTrees.Guard
 public import TopologyByExample.Forcing.MeasuredTrees.PointFusion
 import Mathlib.Tactic.Linarith
-import TopologyByExample.Forcing.PartitionTight.Select
+import TopologyByExample.Forcing.PartitionTight.Choose
 
 /-!
 # Starting the fusion below an interpretation
@@ -38,27 +38,14 @@ theorem start (h : ArithModel V θ N) (hp : (measured hV).P ∈ N) (hl : (measur
     ∃ i p, p ∈ N ∧ (measured hV).Le p (apply r (zfNat i)) ∧ K.Reads p ∧
       (Ar (reals N) fun t : Str × Str ↦ K.guard p c i t.1 t.2) ∧
       Keeps (K.guard p c i) y (mass p) (share 0 * mass p []) := by
-  have hm := h.model
   have hne := h.nonempty
-  have ho := h.omega
   obtain ⟨E, he, -, her⟩ := K.readers h hp
-  obtain ⟨f, hfn, p, hp', hf'⟩ := select_in_model hm ho hp zfNat
-    (fun i ↦ ⟨zfNat_mem_omega i, h.nat i⟩)
-    (R := fun i p ↦ p ∈ E ∧ ∃ a ∈ (measured hV).P, ZFSet.pair i a ∈ r ∧
-      ZFSet.pair p a ∈ (measured hV).le) (fun _ _ ↦ by bdef hne) (fun i ↦ by
-    have hi := zfNat_mem_omega.{u} i
-    have ha := apply_mem_codomain hf hi
-    have ha' := pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hi)
-    obtain ⟨a, han, ha⟩ := hm.pick (hm.section_mem hp hr (h.nat i))
-      ⟨_, ZFSet.mem_sep.mpr ⟨ha, ha'⟩⟩
-    obtain ⟨ha, ha'⟩ := ZFSet.mem_sep.mp ha
-    obtain ⟨p, -, hpa, hpr⟩ := K.exists_reader h hp hl han ha
-    exact ⟨p, hpa.mem_left, (her _ hpa.mem_left).mpr hpr, a, ha, ha', hpa⟩)
-  obtain ⟨i, hi, hi'⟩ := K.exists_guard h hp (fun i ↦ (hp' i).1)
+  obtain ⟨p, ⟨hp', f, hfn, hf'⟩, hp''⟩ :=
+    select_below h hp hl hr hf he her (fun _ ↦ K.exists_reader h hp hl)
+  obtain ⟨i, hi, hi'⟩ := K.exists_guard h hp hp'
     (R := fun i p ↦ ZFSet.pair i p ∈ f) (fun _ _ ↦ by bdef hne) hf' hy c 2
-  obtain ⟨hp', hn, hq, a, -, ha, h'⟩ := hp' i
-  refine ⟨i, p i, hn, ?_, (her _ hp').mp hq, hi, fun n ↦ ?_⟩
-  · rwa [apply_eq_of_mem (isFunction_of_isFunc hf) ha]
+  obtain ⟨hn, hq, h'⟩ := hp'' i
+  refine ⟨i, p i, hn, hq, h', hi, fun n ↦ ?_⟩
   unfold share
   norm_num
   linarith [hi' n]

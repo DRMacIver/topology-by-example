@@ -93,20 +93,26 @@ theorem number_hits (h : ArithModel W θ N) (hp : Q.P ∈ N) (hi : (tests V y S 
 
 namespace Rows
 
-/-- Read a single table repeatedly. -/
-def single (h : ArithModel W θ N) (hd : D ∈ N)
-    (ht : Table Q ZFSet.omega (tests V y S d).A (tests V y S d).W D) : Rows N Q where
-  K p _ m a := ZFSet.pair p (ZFSet.pair m a) ∈ D
-  form _ _ _ _ := by have hne := h.nonempty; bdef hne
+/-- A table of names on the natural numbers, with the rate recorded as a constraint. -/
+def of_table {A ρ X : ZFSet.{u}} {s : ℕ → ℕ → Prop} (ha : A ⊆ ZFSet.omega) (hx : X ∈ N)
+    (ht : Table Q ZFSet.omega A ρ X) (hs : ∀ m a, ZFSet.pair (zfNat m) (zfNat a) ∈ ρ → s m a) :
+    Rows N Q s where
+  K p _ m a := ZFSet.pair p (ZFSet.pair m a) ∈ X
+  form _ _ _ _ := by have hne : ∃ x, x ∈ N := ⟨_, hx⟩; bdef hne
   dense p hp _ m := by
-    obtain ⟨q, a, hq, ha⟩ := ht.dense p hp _ (zfNat_mem_omega m)
-    obtain ⟨a, rfl⟩ := mem_omega_iff.mp (natSet_subset _ (ht.mem ha).2.2)
-    exact ⟨q, a, hq, ha⟩
+    obtain ⟨q, a, hq, ha'⟩ := ht.dense p hp _ (zfNat_mem_omega m)
+    obtain ⟨a, rfl⟩ := mem_omega_iff.mp (ha (ht.mem ha').2.2)
+    exact ⟨q, a, hq, ha'⟩
   down := fun ⦃_ _ _ _ _⦄ hq ha ↦ ht.down hq ha
   uniq := by
     rintro p q e m a b ⟨w, -, h1, h2⟩ ha hb
     exact ht.unique (ht.down h1 ha) (ht.down h2 hb)
-  small := fun ⦃_ _ _ _⦄ ha ↦ (mem_testsW.mp (ht.small ha)).2
+  small := fun ⦃_ _ _ _⦄ ha ↦ hs _ _ (ht.small ha)
+
+/-- Read a single table repeatedly. -/
+noncomputable def single (hd : D ∈ N)
+    (ht : Table Q ZFSet.omega (tests V y S d).A (tests V y S d).W D) : Rows N Q :=
+  of_table (natSet_subset _) hd ht fun _ _ ha ↦ (mem_testsW.mp ha).2
 
 /-- Read a table indexed by pairs of natural numbers. -/
 def multiple (h : ArithModel W θ N) (hd : D ∈ N)

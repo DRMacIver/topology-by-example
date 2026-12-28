@@ -53,7 +53,7 @@ theorem oneStep_measured (hw : M.carrier ⊆ W.carrier)
   have hg := grid_in hm hQ
   have he := h.nat 0
   have hj := hm.prod_mem ho ha
-  have hrow : TrivialMiller.row (measured hw).P (tests V y S d).A D (zfNat 0) ∈ N :=
+  have hrow : tableRow (measured hw).P (tests V y S d).A D (zfNat 0) ∈ N :=
     sep_mem_model hm (hm.prod_mem hP hj) (by bdef hne)
   have hy' (S : Set Str) (hs : Ar (reals N) fun s ↦ s ∈ S) (hw : weight S ≠ ⊤) :=
     passes_of_good h hTN hG hs hw

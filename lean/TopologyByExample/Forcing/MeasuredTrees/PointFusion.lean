@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredTrees.AtPoint
-import Mathlib.Tactic.Linarith
+public import TopologyByExample.Forcing.MeasuredTrees.Guarded
 import TopologyByExample.Forcing.PointKept.Choose
 
 /-!
@@ -37,9 +36,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{u}}
 def Safe (A : ℕ → Str → ℝ) (H : ℕ → ℕ → Prop) (q : Str → ℝ) (C : Set Str) :=
   ∃ k, ∀ i ≥ k, ∃ L, ∀ t : Str, L ≤ t.length → 0 < q t → t ∈ C →
     ∃ j, H i j ∧ ∀ s, t <+: s → 0 < q s → 0 < A j s
-
-/-- A summable budget leaving half the mass at the limit. -/
-noncomputable def share (n : ℕ) : ℝ := 2⁻¹ + 2⁻¹ ^ (n + 2)
 
 namespace Numbering
 
@@ -92,20 +88,8 @@ private theorem ar_fitsAt (hy : Ar (reals V) fun i ↦ y i = true) :
     ⟨_, b.ar_test, fun _ _ _ ↦ Iff.rfl⟩
   refine Ar.and h (by simp only [Closed₂, h']; arith h [hR]) ?_
   simp only [Keeps, ← sumAt_slice]
-  have hs : ArR (reals V) share := ArR.add h
-    (((ArR.halves h).comp h (f := fun _ : ℕ ↦ 1) (.const 1)).congr (fun _ ↦ (pow_one _).symm))
-    ((ArR.halves h).comp h (f := fun n ↦ n + 2) (by arith h))
-  let F (u : ℕ × ℕ) := (slice (b.test u.2) y).indicator (e.A u.1)
-  have hF : ArR (reals V) fun p : (ℕ × ℕ) × Str ↦ F p.1 p.2 := by
-    refine (ArR.ite h (R := fun p : (ℕ × ℕ) × Str ↦ p.2 ∈ slice (b.test p.1.2) y)
-      ((b.ar_slice hy).comp h (f := fun p : (ℕ × ℕ) × Str ↦ (p.1.2, p.2)) (by arith h))
-      (e.ar_mass.comp h (f := fun p : (ℕ × ℕ) × Str ↦ (p.1.1, p.2)) (by arith h))
-      (ArR.nought h)).congr fun p ↦ by unfold F; rw [Set.indicator_apply]
-  exact Ar.all h (P := fun (p : ℕ × ℕ × ℕ) n ↦ share p.1 * e.A p.2.1 [] ≤ sumAt (F p.2) [] n)
-    (ArR.le h (ArR.mul h (hs.comp h (f := fun p : (ℕ × ℕ × ℕ) × ℕ ↦ p.1.1) (by arith h))
-      (e.ar_mass.comp h (f := fun p : (ℕ × ℕ × ℕ) × ℕ ↦ (p.1.2.1, [])) (by arith h)))
-      ((ArR.sumAt h (f := F) hF).comp h
-        (f := fun p : (ℕ × ℕ × ℕ) × ℕ ↦ (p.1.2, [], p.2)) (by arith h)))
+  exact ar_retained h e.ar_mass (C := fun u : ℕ × ℕ ↦ slice (b.test u.2) y)
+    ((b.ar_slice hy).comp h (f := fun p : (ℕ × ℕ) × Str ↦ (p.1.2, p.2)) (by arith h))
 
 variable {D : ℕ → ℕ → Prop} {H : ℕ → ℕ → ℕ → Prop}
 
@@ -145,55 +129,29 @@ theorem point_fusion (hm : ArithModel V θ N) (hy : Ar (reals V) fun i ↦ y i =
     arith h [hP, hG, hZ, hX]
   obtain ⟨i, rfl⟩ := e.represents hm hp hp0
   obtain ⟨j, rfl⟩ := b.test_repr hw
-  obtain ⟨q, hq, hs, he, hf, f, hfa, h0, hf'⟩ := exists_fusion h e.ar_mass hd
-    (fun _ ↦ (e.valid _).nearlyFair) (R := R) hr (J := b.FitsAt e y)
-    (u := (i, j)) ⟨hc, hk⟩ (fun n v h ↦ by
+  obtain ⟨q, hq, hq0, hs, hf, f, h0, hf'⟩ := exists_guarded_fusion h e.ar_mass
+    (C := fun u : ℕ × ℕ ↦ slice (b.test u.2) y)
+    ((b.ar_slice hy).comp h (f := fun p : (ℕ × ℕ) × Str ↦ (p.1.2, p.2)) (by arith h)) hd
+    (fun _ ↦ (e.valid _).nearlyFair) (u := (i, j)) hp0 (R := R) hr (J := b.FitsAt e y)
+    ⟨hc, hk⟩ (fun n v h ↦ by
       obtain ⟨q, hq, hqa, U, hu, hc, hk, hsub, hd⟩ := hstep n _ (e.mass_in hm v.1)
         (e.valid _).pos _ (b.test_in hm v.2) h.1 h.2
       have h0 : 0 < q [] := by rw [hqa.2.1 [] (Nat.zero_le n)]; exact (e.valid _).pos
       obtain ⟨i', rfl⟩ := e.represents hm hq h0
       obtain ⟨j', rfl⟩ := b.test_repr hu
-      exact ⟨(i', j'), hqa, ⟨hc, hk⟩, hsub, hd⟩) (fun _ _ _ _ _ h ↦ h.1)
-  let T (n) := slice (b.test (f n).2) y
-  have ht : Antitone T := antitone_nat_of_succ_le fun i _ hu ↦ (hf' i).2.1.2.1 _ _ hu
-  have htc (n) : Closed (T n) := (hf' n).1.1.slice_closed y
-  let C := {t : Str | t ∈ T t.length}
-  have hC : Closed C := fun t ht' s hs ↦ ht hs.length_le (htc t.length t ht' s hs)
-  have hca : Ar (reals V) fun s ↦ s ∈ C := by
-    obtain ⟨F, hF, eh⟩ : ∃ F, Ar (reals V) F ∧ ∀ i u, f i = u ↔ F (i, u) :=
-      ⟨_, hfa, fun _ _ ↦ Iff.rfl⟩
-    refine Ar.of_iff (R := fun s : Str ↦ ∃ u : ℕ × ℕ, F (s.length, u) ∧ X (u.2, s))
-      (by arith h [hF, hX]) fun s ↦ ?_
-    simp [← eh, ← hx, C, T]
-  have h1 : 0 < restrict q C [] := by
-    have hpos : 0 < q [] := by rw [he]; exact hp0
-    refine (half_pos hpos).trans_le (le_restrict (s := []) hq.1.toIsMass hC 0 fun n _ ↦ ?_)
-    have h2 := (hf' n).1.2 n
-    rw [← sumAt_slice] at h2
-    refine le_trans ?_ (h2.trans_eq (sumAt_congr (g := C.indicator q) fun t _ ht ↦ ?_))
-    · rw [← (hf' n).2.2.2 [] (Nat.zero_le n)]
-      unfold share
-      have h3 := hq.1.nonneg []
-      have : (0 : ℝ) ≤ 2⁻¹ ^ (n + 2) * q [] := by positivity
-      linarith only [this]
-    · have h : t.length = n := by simpa using ht
-      have e : t ∈ C ↔ t ∈ T n := by simp [C, h]
-      classical
-      simp only [Set.indicator_apply, e, T, (hf' n).2.2.2 _ h.le]
-  have hs' : supp (restrict q C) ⊆ supp q := fun _ h ↦ lt_of_lt_of_le h
-    (restrict_le hq.1.toIsMass)
-  have ht' : supp (restrict q C) ⊆ C := fun _ h ↦ mem_of_restrict hq.1.toIsMass h
-  refine ⟨restrict q C, restrict_mem h hq hC hca, h1, hs'.trans hs, fun t ht0 ↦ ?_,
-    fun n ↦ ⟨(hf n).mono hs', ?_⟩⟩
-  · have h1 : t ∈ T 0 := ht (Nat.zero_le t.length) (ht' ht0)
-    simpa only [T, h0] using h1
+      exact ⟨(i', j'), hqa, ⟨hc, hk⟩, hsub, hd⟩)
+    (fun _ _ _ _ _ h ↦ ⟨h.1, fun _ ht ↦ h.2.1 _ _ ht⟩)
+    (fun _ _ h ↦ h.1.slice_closed y)
+    (fun _ _ h n ↦ by rw [sumAt_slice]; exact h.2 n)
+  refine ⟨q, hq, hq0, hs, fun t ht ↦ ?_, fun n ↦ ⟨hf n, ?_⟩⟩
+  · simpa only [h0] using (hf' 0).2.2.2 t ht (Nat.zero_le _)
   obtain ⟨k, hk⟩ := (hf' n).2.1.2.2
   refine ⟨k, fun m hm ↦ ?_⟩
   obtain ⟨L, hl⟩ := hk m hm
-  have hu := hs'.trans (hf' (n + 1)).2.2.1
+  have hu := (hf' (n + 1)).2.2.1
   refine ⟨max L (n + 1), fun t hlt ht0 _ ↦ ?_⟩
   obtain ⟨j, hj, h⟩ := hl t ((le_max_left _ _).trans hlt) (hu ht0)
-    (ht (show n + 1 ≤ t.length from (le_max_right _ _).trans hlt) (ht' ht0))
+    ((hf' (n + 1)).2.2.2 t ht0 ((le_max_right _ _).trans hlt))
   exact ⟨j, hj, fun _ h' hq ↦ h _ h' (hu hq)⟩
 
 end Numbering

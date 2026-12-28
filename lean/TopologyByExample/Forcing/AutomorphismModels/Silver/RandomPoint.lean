@@ -125,23 +125,6 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     obtain ⟨p', b, -, h2⟩ := ht.dense p hp.mem_left _ (zfNat_mem_omega j)
     exact (ZFSet.notMem_empty _ (ht.small h2)).elim
 
-/-- The rows of a table of names of double sequences. -/
-private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier} {Y : ZFSet.{u}}
-    (hD : Table Q natPairs T.A Y D) {e : ℕ}
-    (hY : ∀ m a, ZFSet.pair (ZFSet.pair (zfNat e) m) a ∈ Y → ZFSet.pair m a ∈ ρ) :
-    Table Q ZFSet.omega T.A ρ (row Q.P T.A D (zfNat e)) := by
-  have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub
-  refine ⟨ZFSet.sep_subset, fun {p q x} hq h ↦ ?_, fun {p x a b} h h' ↦ ?_, fun {p x a} h ↦ ?_,
-    fun p hp x hx ↦ ?_⟩
-  · obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.sep_subset h)
-    obtain ⟨m, -, a, -, rfl⟩ := ZFSet.mem_prod.mp h1
-    exact hm.mpr (hD.down hq (hm.mp h))
-  · exact hD.unique (hm.mp h) (hm.mp h')
-  · exact hY _ _ (hD.small (hm.mp h))
-  · obtain ⟨q, a, h1, h2⟩ := hD.dense p hp _
-      (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, hx⟩)
-    exact ⟨q, a, h1, hm.mpr h2⟩
-
 /-- **Random forcing for one real has the one-step property** for the system of tests of a point
 and narrow lists, if each submodel which contains the parameter contains the sets which describe the
 merging, and the table of the primitive recursive functions. -/
@@ -161,13 +144,14 @@ theorem oneStepR_randomTrees (hy : {i | y i = true} ∈ reals W.carrier)
   have hω := hm.omega
   have hgr := grid_in hm₀ hPN
   have hoA := Model.prod_mem hm₀ hω hAN
-  have hrow (e : ℕ) : row (randomTrees W.carrier).P (pointSystem.{u} y).A D (zfNat e) ∈ N := by
+  have hrow (e : ℕ) :
+      tableRow (randomTrees W.carrier).P (pointSystem.{u} y).A D (zfNat e) ∈ N := by
     have he := hm.nat e
     exact sep_mem_model hm₀ (Model.prod_mem hm₀ hP hoA) (by bdef hne)
   have hr (i : ℕ) : apply r (zfNat i) ∈ (randomTrees W.carrier).P := (hint.below i).mem_left
   choose σ hσ hσY using fun e : ℕ ↦ hYR _ (zfNat_mem_omega e)
   choose E v hR hE using fun e ↦
-    exists_small hm hPN hTN hRN hG (hσ e) (hrow e) (table_row hD (hσY e))
+    exists_small hm hPN hTN hRN hG (hσ e) (hrow e) (table_row_of_rate hD e (hσY e))
   obtain ⟨Z, hZ, hZc⟩ := exists_code_mem hm hPN
   have hε : (0 : ℝ) < 1 / (c + 1) := by positivity
   choose k' hk using fun e ↦ hE e (fun i ↦ strs (apply r (zfNat i)))
@@ -192,8 +176,8 @@ theorem oneStepR_randomTrees (hy : {i | y i = true} ∈ reals W.carrier)
       obtain ⟨-, e, he, m, hm', hmi, a, -, ha, hwa⟩ := ZFSet.mem_sep.mp hw
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
       obtain ⟨e, he', rfl⟩ := mem_zfNat_nat_iff.mp he
-      filter_upwards [ae_err (hR e) (table_row hD (hσY e)) (zfNat_notMem.mp hmi)
-        ((mem_row hD.sub).mpr hwa) ha] with x hx hxw
+      filter_upwards [ae_err (hR e) (table_row_of_rate hD e (hσY e)) (zfNat_notMem.mp hmi)
+        ((mem_tableRow hD.sub).mpr hwa) ha] with x hx hxw
       exact Set.mem_biUnion (Finset.mem_range.mpr he') (hx hxw)) (by
       rw [Set.inter_iUnion₂]
       calc _ ≤ ∑ e ∈ Finset.range c, bits.real (body (strs (apply r (zfNat i))) ∩
