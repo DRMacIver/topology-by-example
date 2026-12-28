@@ -54536,7 +54536,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 1, p. 35",
       "axioms_or_forcing_note": "Negative under b = s = c; whether a counterexample exists in ZFC remains open.",
-      "status_notes": "Open in ZFC. Known to fail under b = s = c; no ZFC counterexample is known.",
+      "status_notes": "Open in ZFC. Known to fail under b = s = c; no ZFC counterexample is known. The Sorgenfrey plane (TBE-OP-1378) and the product of the Michael line and the irrationals (TBE-OP-3815) are not counterexamples.",
       "rank": 1809,
       "id": "TBE-OP-1809",
       "difficulty": "D4",
@@ -110811,12 +110811,12 @@
         "Product of the Michael line with the Baire space N^N (homeomorphic to the irrationals)."
       ],
       "origin_authors": [
-        "H. Ohta and K. Yamazaki"
+        "H. Ohta"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 3, p. 36",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Companion concrete test space to the Sorgenfrey plane for C*-embedding versus C-embedding in first-countable Tychonoff spaces.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Proved in ZFC. Every C*-embedded subspace of the product of the Michael line and the irrationals is C-embedded. The argument uses Baire category on the ordinary product and continuity at the rational points of the line.",
       "rank": 3809,
       "id": "TBE-OP-3815"
     },
