@@ -1324,6 +1324,18 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: davis-1980
+  kind: reference
+  authors: [S. W. Davis]
+  title: A nondevelopable Čech-complete space with a point-countable base
+  year: 1980
+  journal: Proceedings of the American Mathematical Society
+  volume: '78'
+  number: '1'
+  pages: '139–142'
+  doi: 10.2307/2043057
+  url: https://doi.org/10.2307/2043057
+
 - id: balogh-et-al-2000-weakly-uniform
   kind: reference
   authors: [Z. T. Balogh, S. W. Davis, W. Just, S. Shelah, P. J. Szeptycki]
@@ -1540,6 +1552,14 @@
   isbn: 978-1-58488-793-5
   notes: Hardcover printing of the Pure and Applied Mathematics series volume; no edition statement is
     printed in the pages seen.
+
+- id: halbeisen-2011-combinatorial-set-theory
+  kind: reference
+  authors: [Lorenz J. Halbeisen]
+  title: 'Combinatorial Set Theory: With a Gentle Introduction to Forcing'
+  edition: Author's manuscript dated 17 November 2011
+  year: 2011
+  url: https://people.math.ethz.ch/~halorenz/publications/pdf/cst.pdf
 
 - id: halbeisen-2025-combinatorial-set-theory
   kind: reference
@@ -4106,7 +4126,7 @@
   volume: 363
   pages: 3621–3637
   url: https://arxiv.org/abs/0906.5136v3
-  notes: Checked the proofs of Theorems 2.8 and 5.2 in the preprint.
+  notes: Checked the proofs of Theorems 2.8 and 5.2 and the statements of Theorem 3.6 and Lemma 3.7 in the preprint.
 
 - id: dias-scheepers-2015-selective
   kind: reference
@@ -4343,3 +4363,42 @@
   edition: arXiv version 1504.01785v2
   year: 2016
   url: https://arxiv.org/abs/1504.01785v2
+
+- id: okunev-tamano-1996
+  kind: reference
+  authors: [Oleg Okunev, Kenichi Tamano]
+  title: Lindelöf powers and products of function spaces
+  year: 1996
+  journal: Proceedings of the American Mathematical Society
+  volume: '124'
+  number: '9'
+  pages: 2905–2916
+  url: https://doi.org/10.1090/S0002-9939-96-03629-5
+  doi: 10.1090/S0002-9939-96-03629-5
+
+- id: juhasz-et-al-2025-delta
+  kind: reference
+  authors: [István Juhász, Jan van Mill, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Some new results on Δ-spaces
+  edition: arXiv version 2510.04242v1
+  year: 2025
+  url: https://arxiv.org/abs/2510.04242v1
+
+- id: nyikos-2020-classic-iii
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: Classic Problems III
+  year: 2020
+  journal: Topology and its Applications
+  volume: '284'
+  pages: '107340'
+  url: https://people.math.sc.edu/nyikos/ClassicIII.pdf
+  doi: 10.1016/j.topol.2020.107340
+
+- id: leiderman-szeptycki-2023-delta
+  kind: reference
+  authors: [Arkady Leiderman, Paul Szeptycki]
+  title: On Δ-spaces
+  edition: arXiv version 2307.16047v1
+  year: 2023
+  url: https://arxiv.org/abs/2307.16047v1

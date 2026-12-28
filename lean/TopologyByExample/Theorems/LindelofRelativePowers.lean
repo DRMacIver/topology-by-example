@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.FilterLindelof
 public import TopologyByExample.Theorems.LindelofRelative
 
 /-!
@@ -46,15 +47,9 @@ theorem refine_map [SigmaRelative X] {A : Type*} (l : Filter A) [l.NeBot]
 
 /-- A σ-relatively compact factor preserves Lindelöfness. -/
 theorem prod_lindelof [SigmaRelative X] [LindelofSpace Y] : LindelofSpace (X × Y) := by
-  constructor
-  intro l _ _ _
-  obtain ⟨m, hm, _, _, hc⟩ := refine_map l Prod.fst
-  obtain ⟨y, hy⟩ := cluster_point_of_Lindelof (map Prod.snd m)
-  obtain ⟨u, hu, hu'⟩ := mapClusterPt_iff_ultrafilter.mp
-    (show MapClusterPt y m Prod.snd from hy)
-  obtain ⟨x, hx⟩ := hc u hu
-  exact ⟨(x, y), trivial, clusterPt_iff_ultrafilter.mpr
-    ⟨u, hu.trans hm, tendsto_id'.mp (hx.prodMk_nhds hu')⟩⟩
+  apply lindelof_prod_of_refinement
+  intro l _ _
+  exact refine_map l Prod.fst
 
 /-- σ-relatively compact spaces are productively Lindelöf. -/
 theorem productive [SigmaRelative X] : ProductivelyLindelof X :=
@@ -63,29 +58,9 @@ theorem productive [SigmaRelative X] : ProductivelyLindelof X :=
 /-- Countable products of σ-relatively compact factors are Lindelöf. -/
 theorem pi_nat {B : ℕ → Type*} [∀ n, TopologicalSpace (B n)] [∀ n, SigmaRelative (B n)] :
     LindelofSpace (∀ n, B n) := by
-  classical
-  constructor
-  intro l hl hi _
-  let F := {m : Filter (∀ n, B n) // m.NeBot ∧ CountableInterFilter m}
-  let step (n : ℕ) (m r : F) := r.val ≤ m.val ∧
-    ∀ u : Ultrafilter (∀ i, B i), (u : Filter (∀ i, B i)) ≤ r.val →
-      ∃ x, Tendsto (fun (z : ∀ i, B i) ↦ z n) u (𝓝 x)
-  have hs (n : ℕ) (m : F) : ∃ r, step n m r := by
-    have := m.property.1
-    have := m.property.2
-    obtain ⟨f, hf, hf', hf'', hc⟩ := refine_map m.val (fun x ↦ x n)
-    exact ⟨⟨f, hf', hf''⟩, hf, hc⟩
-  choose next hn using hs
-  let f : ℕ → F := Nat.rec ⟨l, hl, hi⟩ next
-  have hstep (n) : step n (f n) (f (n + 1)) := hn _ _
-  have hd : Antitone (fun n ↦ (f n).val) := antitone_nat_of_succ_le fun n ↦ (hstep n).1
-  have hb : NeBot (⨅ n, (f n).val) :=
-    iInf_neBot_of_directed' hd.directed_ge fun n ↦ (f n).property.1
-  obtain ⟨u, hu⟩ := exists_ultrafilter_iff.mpr hb
-  have hle (n) : (u : Filter (∀ i, B i)) ≤ (f n).val := hu.trans (iInf_le _ n)
-  choose x hx using fun n ↦ (hstep n).2 u (hle (n + 1))
-  exact ⟨x, trivial, clusterPt_iff_ultrafilter.mpr
-    ⟨u, hle 0, tendsto_id'.mp (tendsto_pi_nhds.mpr hx)⟩⟩
+  apply lindelof_pi_nat_of_refinement
+  intro n l _ _
+  exact refine_map l (fun x ↦ x n)
 
 /-- σ-relatively compact spaces are powerfully Lindelöf. -/
 theorem powerful [SigmaRelative X] : PowerfullyLindelof X :=

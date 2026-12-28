@@ -67,10 +67,14 @@ theorem QuasiHClosedSpace.nonempty_sInter (h : QuasiHClosedSpace X)
 
 namespace ForbiddenTriples
 
-/-- No cut-point space has the finite dense union property. -/
-theorem not_quasiHClosed_of_cutPointSpace [CutPointSpace X] : ¬QuasiHClosedSpace X := by
+/-- Far sides of cuts give a chain of closed sets with empty intersection.
+Each lies inside the interior of every strictly larger member. -/
+theorem cutPointSpace_chain [CutPointSpace X] :
+    ∃ c : Set (Set X), IsChain (· ⊆ ·) c ∧ c.Nonempty ∧
+      (∀ F ∈ c, IsClosed F ∧ (interior F).Nonempty) ∧
+      (∀ F ∈ c, ∀ G ∈ c, F ⊂ G → F ⊆ interior G) ∧ ⋂₀ c = ∅ := by
   classical
-  intro h
+  by_contra h
   obtain ⟨p₀, hp₀⟩ := (CutPointSpace.hasClosedPoint (X := X)).exists_isClosed
   have hne : ({p₀}ᶜ : Set X).Nonempty := by
     by_contra h
@@ -93,16 +97,24 @@ theorem not_quasiHClosed_of_cutPointSpace [CutPointSpace X] : ¬QuasiHClosedSpac
       intro F hF
       obtain ⟨p, rfl⟩ := hsub hF
       exact (a p).near_open.isClosed_compl
-    have hdir : DirectedOn (· ⊇ ·) c := fun U hu V hv ↦ by
-      rcases hch.total hu hv with h | h
-      · exact ⟨U, hu, Subset.rfl, h⟩
-      · exact ⟨V, hv, h, Subset.rfl⟩
     have hi : ∀ F ∈ c, (interior F).Nonempty := by
       intro F hF
       obtain ⟨p, rfl⟩ := hsub hF
       exact (a p).other.mono (interior_maximal
         (fun _ hx hy ↦ disjoint_left.mp (a p).disjoint hy hx) (a p).far_open)
-    have hinter := h.nonempty_sInter hn hdir hc hi
+    have hinter : (⋂₀ c).Nonempty := by
+      by_contra he
+      refine h ⟨c, hch, hn, fun F hf ↦ ⟨hc F hf, hi F hf⟩, ?_,
+        not_nonempty_iff_eq_empty.mp he⟩
+      intro F hf G hg hfg
+      obtain ⟨q, rfl⟩ := hsub hf
+      obtain ⟨p, rfl⟩ := hsub hg
+      have hp : p.val ∉ B q := fun hs ↦ hfg.2 (nested _ _ hs)
+      have hfar : B q ⊆ (a p).far := by
+        intro x hx
+        exact Classical.byContradiction fun hn ↦ hp ((a p).only (hfg.1 hx) hn ▸ hx)
+      exact hfar.trans (interior_maximal
+        (fun _ hx hy ↦ disjoint_left.mp (a p).disjoint hy hx) (a p).far_open)
     have hroot : r ∉ ⋂₀ c := by
       obtain ⟨F, hf⟩ := hn
       obtain ⟨p, rfl⟩ := hsub hf
@@ -120,6 +132,17 @@ theorem not_quasiHClosed_of_cutPointSpace [CutPointSpace X] : ¬QuasiHClosedSpac
   have hyr : y ≠ r := fun he ↦ disjoint_left.mp (a p).disjoint (he.symm ▸ (a p).root) hy
   obtain ⟨hs, hout⟩ := (a p).nested (a ⟨y, hyr, hyc⟩) hy
   exact hout (hmin (mem_range_self ⟨y, hyr, hyc⟩) hs (mem p))
+
+/-- No cut-point space has the finite dense union property. -/
+theorem not_quasiHClosed_of_cutPointSpace [CutPointSpace X] : ¬QuasiHClosedSpace X := by
+  intro h
+  obtain ⟨c, hc, hn, hf, -, he⟩ := cutPointSpace_chain (X := X)
+  have hd : DirectedOn (· ⊇ ·) c := fun U hu V hv ↦ by
+    rcases hc.total hu hv with h | h
+    · exact ⟨U, hu, Subset.rfl, h⟩
+    · exact ⟨V, hv, h, Subset.rfl⟩
+  exact (h.nonempty_sInter hn hd (fun F hF ↦ (hf F hF).1)
+    (fun F hF ↦ (hf F hF).2)).ne_empty he
 
 end ForbiddenTriples
 

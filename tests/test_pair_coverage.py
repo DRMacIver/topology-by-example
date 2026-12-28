@@ -2,17 +2,18 @@
 
 import csv
 from contextlib import closing
+from dataclasses import replace
 from itertools import product
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from topology_by_example.content import load_content
+from topology_by_example.content import expand_rule, load_content
 from topology_by_example.pair_coverage import (
     Answer, Theory, _ConditionalProfiles, _consistency, _extra_facts, _measurable_examples,
     _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
-    link_open_questions, named_profiles, record, write_csv,
+    link_open_questions, named_profiles, recipes, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -149,6 +150,27 @@ def test_named_sum_without_a_carrier_uses_both_operands_and_their_requirements()
     assert 'pair' not in dict(named_profiles(c))
 
 
+def test_extra_recipes_require_joint_consistency_and_stay_out_of_zfc():
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.slices.clear()
+    refs = [SimpleNamespace(note='consistency'), SimpleNamespace(note='consistency of the negation')]
+    for axiom in ('a', 'b'):
+        c.axioms[axiom] = SimpleNamespace(id=axiom, references=refs)
+    large = ('measurable cardinal',)
+    expr = 'sum(first,second)'
+    extra = [(('a',), expr), (('~a',), 'second'), (large, 'sum(first,large)')]
+    assert recipes(c, extra) == {key: {value} for key, value in extra}
+    for invalid in ((), ('bad',), ('a', 'a'), ('a', '~a'), ('a', 'b'), ('a', *large)):
+        with pytest.raises(ValueError):
+            recipes(c, [(invalid, expr)])
+    with pytest.raises(ValueError, match='syntax'):
+        recipes(c, [(('a',), 'sum(')])
+    v, rules = canonical_rules(c)
+    with closing(Theory(v, rules)) as theory:
+        with pytest.raises(ValueError, match='No witness for operand first'):
+            constructions(c, theory, {'second': set()}, [expr], ('~a',))
+
+
 def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
     c = load_content(Path(__file__).parent / 'fixtures/content')
     c.theorems = {k: t for k, t in c.theorems.items() if t.kind == 'transfer'}
@@ -164,6 +186,43 @@ def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
         for bad in ['sum(one)', 'sum(one, unknown)', 'invalid(one)']:
             with pytest.raises(ValueError):
                 constructions(c, theory, profiles, [bad])
+
+
+def test_common_quotient_preserves_both_signs_inside_nested_recipes():
+    from topology_by_example.profile_dag import SAME_QUOTIENT
+
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.operators['double'] = replace(c.operators['sum'], id='double', arity=1)
+    c.properties['alpha'].lean_invariant = 'alpha_invariant'
+    law = replace(c.theorems['sum-alpha'], status='lean', operator='kolmogorov-quotient',
+                  clauses=expand_rule('iff-all', 'alpha', 1))
+    bridge = replace(law, id=SAME_QUOTIENT, kind='general', rule=None, rule_property=None,
+                     operator=None, lean='TopologyByExample.blowUps_separationQuotient',
+                     concerns={'operators': ('kolmogorov-quotient', 'double')})
+    c.theorems = {'law': law, SAME_QUOTIENT: bridge}
+    v, rules = canonical_rules(c)
+    inputs = {'one': {('alpha', True)}, 'two': {('alpha', False)}}
+    yes, no = 'double(one)', 'double(double(two))'
+    with closing(Theory(v, rules)) as theory:
+        def replay(axioms=()):
+            return constructions(c, theory, inputs, (yes, no), axioms)
+
+        assert replay() == {yes: inputs['one'], no: inputs['two']}
+        c.theorems['law'] = replace(law, rule=None, rule_property=None)
+        assert replay() == {yes: inputs['one'], no: inputs['two']}
+        for changes in ({'rule': 'all-implies', 'clauses': law.clauses[:1]},
+                        {'conditions': (('arg1', 'nonempty'),)},
+                        {'status': 'proved'}, {'axioms': ('ch',)}):
+            c.theorems['law'] = replace(law, **changes)
+            assert not any(replay().values())
+        assert replay(('ch',))[no] == inputs['two']
+        c.theorems['law'] = law
+        for changes in ({'lean': 'other'}, {'status': 'proved'}, {'concerns': {}}):
+            c.theorems[SAME_QUOTIENT] = replace(bridge, **changes)
+            assert not any(replay().values())
+        c.theorems[SAME_QUOTIENT] = bridge
+        c.properties['alpha'].lean_invariant = None
+        assert not any(replay().values())
 
 
 def test_report_preserves_false_and_missing(tmp_path):
@@ -261,19 +320,25 @@ def test_measurable_examples_require_the_verified_declaration():
 def test_measurable_witnesses_preserve_their_own_conjunctions():
     cube = 'existence-cube-above-measurable'
     rigid = 'existence-rigid-above-measurable'
+    ultra = 'existence-ultrafilter-above-measurable'
     large = ('below-measurable', False)
     theorems = {
         cube: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_cube'),
         rigid: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_rigid'),
+        ultra: SimpleNamespace(status='lean', axioms=(),
+                               lean='TopologyByExample.BelowMeasurable.exists_ultrafilter'),
     }
     content = SimpleNamespace(theorems=theorems)
     assert _measurable_examples(content) == {
         cube: {large, ('compact', True), ('t2', True), ('path-connected', True)},
         rigid: {large, ('rigid', True)},
+        ultra: {large, ('door', True), ('t1', True), ('hyperconnected', True),
+                ('p-space', True), ('compact-bounded', True)},
     }
     theorems[cube].lean = theorems[rigid].lean
     assert cube not in _measurable_examples(content)
     theorems[rigid].axioms = ('ch',)
+    theorems[ultra].status = 'draft'
     assert not _measurable_examples(content)
 
 
