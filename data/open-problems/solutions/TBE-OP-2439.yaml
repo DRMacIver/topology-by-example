@@ -8,12 +8,14 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Probe.op2439
 points: 60
 notes: >-
-  No in ZFC. Adapt the Heisenberg strategy from Dikranjan and Megrelishvili,
-  Minimality Conditions in Topological Groups, Example 8.30, to answer
-  Question 8.28(a), p. 312. Rows form the complete integer lattice at
-  scales 1/(n+1) in ℓ¹. A rational matrix on labelled trees supplies
-  a center and a column group whose convergent sequences are eventually
-  constant. Clopens separate points and the group is sequentially complete.
-  Every continuous injective homomorphism into a Hausdorff group induces
-  a bounded neighbourhood on the lattice, which has no bounded clopen
-  neighbourhood. Thus the target cannot be zero-dimensional.
+  No in ZFC. Adapt the Heisenberg strategy from Dikranjan and Megrelishvili, Minimality
+  Conditions in Topological Groups, Example 8.30, to answer Question 8.28(a), p. 312. Rows
+  form the complete integer lattice at scales 1/(n+1) in ℓ¹. A rational matrix on labelled
+  trees supplies a center and a column group whose convergent sequences are eventually
+  constant. Clopens separate points and the group is sequentially complete. Every continuous
+  injective homomorphism into a Hausdorff group induces a bounded neighbourhood on the
+  lattice, which has no bounded clopen neighbourhood. Thus the target cannot be
+  zero-dimensional. This settles 8.28(a) in full. The group is not claimed to be minimal, so
+  the result does not settle the totally disconnected case of Question 8.28(b), TBE-OP-2867.
+  The row-lattice step is close to M. Higasikawa, Topological groups with several
+  disconnectedness, arXiv:math/0106105, Example 4.1 and Theorem 4.4.

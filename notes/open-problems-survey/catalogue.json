@@ -72287,7 +72287,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 8.28(a), p. 312",
       "axioms_or_forcing_note": "ZFC question; fails without sequential completeness (Example 8.30) and holds for locally pseudocompact groups (Theorem 8.6).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2439,
       "id": "TBE-OP-2439",
       "difficulty": "D4",
