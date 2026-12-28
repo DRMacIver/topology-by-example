@@ -18,8 +18,8 @@ nodes is a limit of the set in the whole space. For a countable ordinal `a`, eve
 has a countable subset with the same limits at `a`, and closed sets determined by the
 restrictions to `a` are `G_δ` sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -156,19 +156,24 @@ theorem IsAdherentAt.congr (h : S.IsAdherentAt Y x a) (hxy : AgreeBelow x y a) :
 theorem IsAdherentAt.mono (h : S.IsAdherentAt D x a) (hD : D ⊆ Y) : S.IsAdherentAt Y x a :=
   h.imp (·.mono hD) fun ⟨z, hz, h⟩ ↦ ⟨z, hD hz, h⟩
 
-/-- For the restrictions to a countable ordinal, every set has a countable dense subset. -/
-theorem IsSplitting.exists_countable_adherent (hS : S.IsSplitting) (Y : Set Branch)
-    (a : OmegaOne) : ∃ D ⊆ Y, D.Countable ∧ ∀ y ∈ Y, S.IsAdherentAt D y a := by
+/-- Each countable family has at most countably many exceptional nodes at height `a`. -/
+@[expose] def CountableAt (S : System) (a : OmegaOne) : Prop :=
+  ∀ D : Set Branch, D.Countable → ∀ δ ≤ a, ∃ E : Set Branch, E.Countable ∧
+    ∀ y, (∀ z ∈ E, ¬ AgreeBelow z y a) → S.GoodAt D δ y a
+
+/-- Countable exceptions below a height suffice for hereditary separability there. -/
+theorem exists_countable_adherent_of_countableAt (hS : ∀ b < a, S.CountableAt b)
+    (Y : Set Branch) : ∃ D ⊆ Y, D.Countable ∧ ∀ y ∈ Y, S.IsAdherentAt D y a := by
   classical
   induction a using WellFoundedLT.induction with
   | ind a ih =>
     rcases Y.eq_empty_or_nonempty with rfl | ⟨y₀, hy₀⟩
     · exact ⟨∅, subset_rfl, countable_empty, fun _ h ↦ h.elim⟩
-    choose! D hDY hDc hD using ih
+    choose! D hDY hDc hD using fun b hb ↦ ih b hb fun c hc ↦ hS c (hc.trans hb)
     let D₁ := ⋃ b ∈ Iio a, D b
     have hD₁ : D₁.Countable := (countable_Iio a).biUnion hDc
     have hD₁Y : D₁ ⊆ Y := iUnion₂_subset hDY
-    choose E hEc hE using fun b ↦ hS.countable D₁ hD₁ b
+    choose! E hEc hE using fun b hb ↦ hS b hb D₁ hD₁ b le_rfl
     let R (b : OmegaOne) (p : Branch) (v : Bool) : Branch :=
       if h : ∃ y ∈ Y, AgreeBelow p y b ∧ y b = v then h.choose else y₀
     have hRY (b p v) : R b p v ∈ Y := by
@@ -177,9 +182,9 @@ theorem IsSplitting.exists_countable_adherent (hS : S.IsSplitting) (Y : Set Bran
         exact e ▸ h.choose_spec.1
       · have e : R b p v = y₀ := dite_eq_right h
         exact e ▸ hy₀
-    let D₂ := ⋃ b ∈ Iio a, ⋃ v, (R b · v) '' (Prod.snd '' E b ∪ D₁)
-    have hD₂ : D₂.Countable := (countable_Iio a).biUnion fun b _ ↦
-      countable_iUnion fun v ↦ (((hEc b).image _).union hD₁).image _
+    let D₂ := ⋃ b ∈ Iio a, ⋃ v, (R b · v) '' (E b ∪ D₁)
+    have hD₂ : D₂.Countable := (countable_Iio a).biUnion fun b hb ↦
+      countable_iUnion fun v ↦ ((hEc b hb).union hD₁).image _
     refine ⟨insert y₀ (D₁ ∪ D₂), insert_subset hy₀ (union_subset hD₁Y ?_),
       (hD₁.union hD₂).insert _, fun y hy ↦ ?_⟩
     · refine iUnion₂_subset fun b _ ↦ iUnion_subset fun v ↦ ?_
@@ -194,7 +199,7 @@ theorem IsSplitting.exists_countable_adherent (hS : S.IsSplitting) (Y : Set Bran
     · exact ⟨y₀, mem_insert _ _, by simp⟩
     let m := t.max' hne
     have hm : m < a := ht _ (t.max'_mem hne)
-    by_cases hp : ∃ p ∈ Prod.snd '' E m ∪ D₁, AgreeBelow p y m
+    by_cases hp : ∃ p ∈ E m ∪ D₁, AgreeBelow p y m
     · obtain ⟨p, hp, hpy⟩ := hp
       have hex : ∃ y' ∈ Y, AgreeBelow p y' m ∧ y' m = y m := ⟨y, hy, hpy, rfl⟩
       have hR : R m p (y m) = hex.choose := dite_eq_left hex
@@ -214,9 +219,18 @@ theorem IsSplitting.exists_countable_adherent (hS : S.IsSplitting) (Y : Set Bran
         · exact h
         · exact (hδ z hz h).elim
       obtain ⟨z, hz, h⟩ := hl.step hδ
-        (hE m m le_rfl y fun p hpE _ h ↦ hp _ (.inl ⟨p, hpE, rfl⟩) h) le_rfl t
+        (hE m hm y fun p hpE h ↦ hp _ (.inl hpE) h) le_rfl t
         fun b hb ↦ t.le_max' b hb
       exact ⟨z, mem_insert_of_mem _ (.inl hz), h⟩
+
+/-- For the restrictions to a countable ordinal, every set has a countable dense subset. -/
+theorem IsSplitting.exists_countable_adherent (hS : S.IsSplitting) (Y : Set Branch)
+    (a : OmegaOne) : ∃ D ⊆ Y, D.Countable ∧ ∀ y ∈ Y, S.IsAdherentAt D y a := by
+  apply exists_countable_adherent_of_countableAt
+  intro b _ D hD δ hδ
+  obtain ⟨E, hE, h⟩ := hS.countable D hD δ
+  exact ⟨Prod.snd '' E, hE.image _, fun y hy ↦ h b hδ y fun p hp _ ↦
+    hy _ ⟨p, hp, rfl⟩⟩
 
 /-! ### Closed sets determined by a countable ordinal -/
 

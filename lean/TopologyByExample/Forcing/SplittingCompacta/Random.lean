@@ -20,8 +20,8 @@ Let `D` be an infinite set of integers in the submodel given by a set `W` of ind
 outside `W`. The sequences which are eventually constant on `D` lie in two null sets with codes in
 the submodel. The real `i` avoids both, so it splits `D`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -200,16 +200,21 @@ private theorem pair_one_mem_rndReal (hκ : κ ∈ M.carrier) (hωκ : ZFSet.ome
   · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_iff.mpr (by omega)⟩, n, hn,
       .inl ⟨rfl, ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩
 
-/-- **Random reals.** The extension splits with supports over the ground model if the continuum is
-at most `κ`. The digits of the reals have to avoid the coordinates in `ω`, which belong to the
-support of every condition. -/
-theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
+/-- At any number of coordinates the random reals split with supports. The support
+function and the values of the reals are specified for further uses of the same indices. -/
+theorem randomPoset_family (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
     (hπ : π ∈ M.carrier) (hπi : IsInjection (ZFSet.prod κ ZFSet.omega) κ π)
     (hπω : ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G)
-    (hc : HasInjectionIn (M.extend _ hG).carrier
-      (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
-    SplittingOver M.carrier (M.extend _ hG).carrier := by
+    (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G) :
+    let P := randomPoset M.carrier κ hκ hωκ
+    let V := (M.extend P hG).carrier
+    ∃ s r, Supports M.carrier V P.P κ s (genericSet P G) ∧ r ∈ V ∧
+      (∀ e T, ZFSet.pair e T ∈ P.P → ∀ i,
+        i ∈ apply s (ZFSet.pair e T) ↔ i ∈ κ ∧ ∃ n ∈ ZFSet.omega, ∃ x ∈ ran e,
+          ZFSet.pair (ZFSet.pair i n) x ∈ π) ∧
+      (∀ i ∈ κ, ∀ n ∈ ZFSet.omega,
+        (ZFSet.pair i n ∈ r ↔ ZFSet.pair n (zfNat 1) ∈ rndReal M hκ hωκ π G i)) ∧
+      Supports.Family M.carrier V P.P κ s (genericSet P G) r := by
   let P := randomPoset M.carrier κ hκ hωκ
   let V := (M.extend P hG).carrier
   have hccc : HasCCC M.carrier P := randomPoset_hasCCC hκ hωκ
@@ -263,7 +268,8 @@ theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega 
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h
     · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩, i, hi, n, hn, rfl, h⟩
-  refine H.splittingOver hr hc fun W₀ hW₀ ↦ ?_
+  refine ⟨s, r, H, hr, hsa, fun _ hi _ hn ↦ hrm hi hn,
+    H.family ⟨_, hωκ (zfNat_mem_omega 0)⟩ fun W₀ hW₀ ↦ ?_⟩
   have hW₀M := ((mem_cntSubsetsIn hκ).mp hW₀).1
   let W := ZFSet.sep (fun x ↦ ∀ i ∈ κ, ∀ n ∈ ZFSet.omega,
     ZFSet.pair (ZFSet.pair i n) x ∈ π → i ∈ W₀) κ
@@ -313,6 +319,19 @@ theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega 
   · obtain ⟨n, hn, hmn, h⟩ := key (zfNat 1) (zfNat_mem_iff.mpr (by omega))
     exact ⟨n, hn, hmn, fun h' ↦ h ((hrm hi (hDω hn)).mp h')⟩
 
+/-- **Random reals.** The extension splits with supports over the ground model if the continuum is
+at most `κ`. The digits of the reals have to avoid the coordinates in `ω`, which belong to the
+support of every condition. -/
+theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
+    (hπ : π ∈ M.carrier) (hπi : IsInjection (ZFSet.prod κ ZFSet.omega) κ π)
+    (hπω : ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G)
+    (hc : HasInjectionIn (M.extend _ hG).carrier
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
+    SplittingOver M.carrier (M.extend _ hG).carrier := by
+  obtain ⟨s, r, H, hr, -, -, h⟩ := randomPoset_family M hκ hωκ hπ hπi hπω hG
+  exact H.splittingOver_of_family hr hc h
+
 /-- After adding `κ` random reals the assumption on supports holds if the continuum is at most
 `κ`. -/
 theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
@@ -325,11 +344,11 @@ theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet
   (randomPoset_splittingOver M hκ hωκ hπ hπi hπω hG hc).supportedSplittingIn
 
 /-- For an uncountable cardinal `κ` there are coordinates for the digits which avoid `ω`. -/
-theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)
-    (hcard : IsCardinalIn M κ) (h2 : aleph2In M ⊆ κ) : ∃ π ∈ M,
+theorem exists_digits_of_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
+    (hκ : κ ∈ M) (hcard : IsCardinalIn M κ) (h1 : aleph1In M ⊆ κ) : ∃ π ∈ M,
       IsInjection (ZFSet.prod κ ZFSet.omega) κ π ∧ ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
-  have hωκ : ZFSet.omega ⊆ κ := fun _ h ↦ h2 (omega_subset_alephNatIn 2 h)
+  have hωκ : ZFSet.omega ⊆ κ := fun _ h ↦ h1 (omega_subset_aleph1In h)
   have hκω := prod_mem hκ hω
   obtain ⟨f, hf, hfi⟩ := hasInjectionIn_card_prod_self hκ hcard hωκ
   obtain ⟨g, hg, hgi⟩ := hasInjectionIn_infinite_ord_prod_omega hκ hcard.1 hωκ
@@ -347,11 +366,8 @@ theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (
       rw [apply_eq_of_mem (isFunction_of_isFunc hsf) h₂] at hbx
       exact (ZFSet.pair_inj.mp (hfi.2 _ (ZFSet.pair_mem_prod.mpr ⟨ha, hx⟩) _
         (ZFSet.pair_mem_prod.mpr ⟨hb, hx'⟩) y (hωκ hy) hax hbx)).1⟩
-    have h1 : aleph1In M ∈ M := aleph1In_mem
-    have h2M : aleph2In M ∈ M := aleph2In_mem
-    exact not_hasInjectionIn_aleph2In_aleph1In (M := M) (hasInjectionIn_trans h2M hκ h1
-      (hasInjectionIn_of_subset h2M h2) (hasInjectionIn_trans hκ hω h1 hc
-        (hasInjectionIn_of_subset hω omega_subset_aleph1In)))
+    exact not_isCountableIn_aleph1In (M := M) (hasInjectionIn_trans aleph1In_mem hκ hω
+      (hasInjectionIn_of_subset aleph1In_mem h1) hc)
   have hαM := TransitiveModel.trans hκ hα
   let π := ZFSet.sep (fun w ↦ ∃ z ∈ ZFSet.prod κ ZFSet.omega, ∃ y ∈ κ, w = ZFSet.pair z y ∧
     ∃ x ∈ κ, ZFSet.pair z x ∈ g ∧ ZFSet.pair (ZFSet.pair α x) y ∈ f)
@@ -383,6 +399,13 @@ theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (
     exact hgi.2 a ha b hb x hx h k
   · obtain ⟨x, hx, -, h'⟩ := hm.mp h
     exact hαf x hx y hy h'
+
+/-- In particular the coordinates can be chosen this way at and above `ω₂`. -/
+theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)
+    (hcard : IsCardinalIn M κ) (h2 : aleph2In M ⊆ κ) : ∃ π ∈ M,
+      IsInjection (ZFSet.prod κ ZFSet.omega) κ π ∧ ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega :=
+  exists_digits_of_aleph1 hκ hcard
+    ((isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In).trans h2)
 
 /-- Adding `κ` random reals gives the assumption on supports, for a cardinal `κ ≥ ω₂` with
 `κ^ω ≤ κ` and `2^ω ≤ κ`. -/

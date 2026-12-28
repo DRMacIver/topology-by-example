@@ -140,6 +140,10 @@ rules:
 - {rule: 'UL => ~F', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.not_collectionwiseHausdorff}
 - {rule: 'LS => ~A', theorem: TopologyByExample.UniverseRules.LS_imp_not_A}
 - {rule: 'LS => ~B', theorem: TopologyByExample.UniverseRules.LS_imp_not_B}
+- {rule: 'RK => ~A', theorem: TopologyByExample.UniverseRules.RK_imp_not_A}
+- {rule: 'RK => ~B', theorem: TopologyByExample.UniverseRules.RK_imp_not_B}
+- {rule: 'RK => CD', theorem: TopologyByExample.UniverseRules.RK_imp_CD}
+- {rule: 'RK => D', theorem: TopologyByExample.UniverseRules.RK_imp_D}
 - {rule: '~O => ~K', theorem: TopologyByExample.UniverseRules.not_O_imp_not_K}
 - {rule: 'MR, Me => PT', theorem: TopologyByExample.UniversePrinciple.MR_and_Me_imp_PT}
 - {rule: 'PW => OC', theorem: TopologyByExample.UniversePrinciple.properTreeAxiom_imp_OC}
@@ -346,6 +350,7 @@ statements:
   FP: TopologyByExample.SplittingFarHasFreeSequence
   FT: TopologyByExample.SetTheory.TracedFiltration
   GF: TopologyByExample.Capturing.Guided.Principle
+  RK: TopologyByExample.SplittingCompacta.RankedSplitting
   GK: TopologyByExample.CoherentNormality.ColouringPrinciple
   IP: TopologyByExample.InseparableSteps
   LB: TopologyByExample.SetTheory.OneBoundLocalization
@@ -418,6 +423,7 @@ interpretations:
   LB: {predicate: OneBoundLocalizationIn, proof: TopologyByExample.Forcing.OneBoundLocalizationIn.univ_iff}
   LC: {predicate: LindelofConesIn, proof: TopologyByExample.Forcing.lindelofConesIn_univ_iff}
   LP: {predicate: StrongLindelofConesIn, proof: TopologyByExample.Forcing.strongLindelofConesIn_univ_iff}
+  RK: {predicate: SplittingCompacta.RankedSplittingIn, proof: TopologyByExample.Forcing.SplittingCompacta.rankedSplittingIn_univ}
   LS: {predicate: SplittingCompacta.SupportedSplittingIn, proof: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}
   ~M: {predicate: MeagreUniformityEqAleph1In, proof: TopologyByExample.UniverseProperty.uniformity_iff_not_M}
   MA: {predicate: MartinAxiomAleph1In, proof: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
@@ -666,8 +672,8 @@ joint:
   project: jointPrinciples
 - {theorem: TopologyByExample.Forcing.exists_ctm_nsv_ma_aleph1, also: 'MA, C2, ~X, ~BN, Hu, C, TC, O, NT', project: martinTower}
 - {theorem: TopologyByExample.Forcing.exists_ctm_st_ma_sigma_centred_nsv, also: '~O, TC, ~BN, C2, ~X, NS', project: centredTower}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_dominating_principles, profiles: [realised_sacks_noTree, realised_sacks_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X, Pa], also: 'C2, DP, WB, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_miller_principles, profiles: [realised_miller_noTree, realised_miller_noTree_power], args: [X], also: 'C2, DP, WB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_dominating_principles, profiles: [realised_sacks_noTree, realised_sacks_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X, Pa], also: 'C2, DP, WB, RK, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_miller_principles, profiles: [realised_miller_noTree, realised_miller_noTree_power], args: [X], also: 'C2, DP, WB, RK, SE, ~UC'}
 - theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph3_dominating_principles
   profiles: [realised_noPartition_uniformity_noTree, realised_partition_uniformity_noTree]
   args: [Pa]

@@ -406,7 +406,7 @@ counts only profiles that force a sign. Run
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
 | A | 42 | 23 | 30 (2†) | 6 |
-| B | 16 | 0 | 60 (1†) | 25 |
+| B | 22 | 0 | 54 (1†) | 25 |
 | J | 27 | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
@@ -415,21 +415,23 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 75 | 2 | 19 | 5 |
-| Total | 371 | 599 | 288 (3†) | 156 |
+| Total | 377 | 599 | 282 (3†) | 156 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 371 further pairs there are witnesses on both sides. In particular the
+For 377 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
 The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
 gives L in both random models with a small bounding number and no Souslin tree.
-This gives **970 settled pairs without a large cardinal hypothesis**.
-Of the remaining 444 pairs, 288 have a witness on one side and 156 have neither.
+[Ranked splitting](topological-models/handoff.md#splitting-with-countably-supported-codes)
+gives counterexamples to B in six more random extensions.
+This gives **976 settled pairs without a large cardinal hypothesis**.
+Of the remaining 438 pairs, 282 have a witness on one side and 156 have neither.
 Three of the one-sided results use a supercompact cardinal.
-Including drafts checked by a second reader brings the total to 986.
+Including drafts checked by a second reader brings the total to 992.
 
 A combination of all 27 properties needs all its values in one model.
 Nineteen of the 55,216 allowed assignments are realised in this sense in Lean.

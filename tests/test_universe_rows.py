@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 371, "+": 88, "+†": 3, "−": 197, "?": 156,
+        "Y": 108, "N": 491, "±": 377, "+": 82, "+†": 3, "−": 197, "?": 156,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 19
     report = StringIO()
@@ -1021,6 +1021,19 @@ def test_ladder_points(tables):
     for model in (sacks, promise, miller, silver, cohen):
         assert all(model[k] for k in ("C2", "PP", "FP", "SQ", "SC", "UL", "O", "A", "B", "E", "J"))
         assert not model["Hp"] and not model["F"]
+
+
+@pytest.mark.integration
+def test_ranked_splitting_with_aleph_one_random_reals(tables):
+    lean = Universe("lean", tables)
+    prefix = "TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_"
+    for model in ("miller", "sacks", "noPartition"):
+        case = "miller" if model == "miller" else "dominating"
+        for power in ("", "_power"):
+            profile = f"realised_{model}_noTree{power}"
+            witness = lean.realised[f"{prefix}{case}_principles ({profile})"]
+            assert dict(DP=True, WB=True, RK=True, SE=True, UC=False, C2=True).items() <= witness.items()
+            assert dict(N=False, K=False, A=False, B=False, Hp=True, F=True).items() <= witness.items()
 
 
 @pytest.mark.integration

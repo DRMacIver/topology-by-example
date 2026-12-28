@@ -114,8 +114,8 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 970 of the 1,414 questions.
-Of these, 599 follow from the rules and 371 have models of both signs. All 970
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 976 of the 1,414 questions.
+Of these, 599 follow from the rules and 377 have models of both signs. All 976
 are settled without large cardinals.
 Including drafts checked by a second reader gives 986.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
@@ -145,7 +145,9 @@ In both [large tower family models](forcing/topological-models/handoff.md#chains
 a chain meeting dense families gives T. The filling axiom yields Hp.
 The [free set argument](forcing/topological-models/handoff.md#free-sets-with-a-small-bounding-number)
 gives L for both powers of the first uncountable cardinal in 9S and 9XS.
-For 288 of the remaining questions one sign is witnessed. For 156 neither sign is known.
+[Ranked splitting](forcing/topological-models/handoff.md#splitting-with-countably-supported-codes)
+gives counterexamples to B in six profiles using just $\aleph_1$ random reals.
+For 282 of the remaining questions one sign is witnessed. For 156 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

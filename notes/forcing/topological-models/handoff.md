@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 371 | Two models of the same exact profile with opposite signs |
-| One sign known | 288 | One model, including three conditional positive witnesses |
+| Independent | 377 | Two models of the same exact profile with opposite signs |
+| One sign known | 282 | One model, including three conditional positive witnesses |
 | Neither sign known | 156 | No witness recorded for either sign |
 
-All **970 of 1,414** settled questions have answers without a large
+All **976 of 1,414** settled questions have answers without a large
 cardinal assumption. Only three one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
 large tower number, and A with Martin's axiom. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 444 gaps are. A fresh model in a column with one sign known
+show where the 438 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -56,7 +56,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 93 interpretation claims, 322 signed
+Expect 101 exact profile claims, 94 interpretation claims, 326 signed
 rules and 1,050 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
@@ -263,6 +263,43 @@ and Souslin's hypothesis. Thus ¬N, ¬A and ¬K hold together with J.
 The positive witnesses for N in all four profiles and for A and K in
 the two profiles without Souslin trees give eight pairs of opposite signs.
 In the other two profiles ¬A is the only known sign for A.
+
+### Splitting with countably supported codes
+
+The [ranked splitting system](../../../lean/TopologyByExample/Theorems/SplittingCompacta/Ranked.lean)
+gives $¬B$ in 10S, 10pS, 12S, 12pS, 12PS and 12PpS.
+All six extensions satisfy $¬A,¬B,¬K,¬N,F,Hp$ simultaneously.
+The difficulty is that a single level can have more than $\aleph_1$ nodes.
+
+For each node choose a random coordinate at least as large as its height
+and outside the supports of two countable codes. They record the node
+and the levels of its first differences. A coordinate can serve many
+nodes. For a given countable test, only coordinates in its countable
+support can cause trouble. Each is used at only countably many heights.
+The key is to bound the number of exceptions at one height using a
+single coordinate.
+
+Induct on the height. The earlier bounds imply hereditary separability
+of the space of prefixes. At a successor, take a countable dense set in
+the preceding projection and include representatives of both possible
+lifts of its points and of its exceptional prefixes. The splitting
+condition gives density everywhere else. At a limit take the countable
+union of the earlier dense sets.
+
+Group exceptional nodes using a given coordinate by the eventual bit
+and its threshold. Above that threshold every first difference between
+two nodes of the group must have the prescribed bit. The
+[random forcing argument](../../../lean/TopologyByExample/Forcing/RankedSplitting/Coloring.lean)
+splits such a group into countably many classes with bounded levels of
+first differences. Indeed fix the other coordinates and approximate
+the positive sections of the membership conditions by clopen sets.
+For two sufficiently good approximations by the same clopen set,
+the intersection of the sections has positive measure on **both**
+values of every sufficiently late bit. The two codes are unchanged
+by varying this coordinate. A late first difference would therefore
+contradict the prescribed bit. Hereditary separability now makes each
+class countable. The [transfer to the last extension](../../../lean/TopologyByExample/Forcing/RankedSplitting/LastStep.lean)
+uses only tests coded by sequences of length $\omega_1$.
 
 ### Free sets with a small bounding number
 

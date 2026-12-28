@@ -63,12 +63,12 @@ private theorem exists_countable_splitsSet {I : Type} {r : I → Set ℕ}
   rw [he] at this
   exact this hz
 
-/-- The principle `SupportedSplitting` implies `𝔰 = ℵ₁`. -/
-theorem SupportedSplitting.splittingNumber_eq (h : SupportedSplitting) :
+/-- An uncountable family of splitting reals with supports implies `𝔰 = ℵ₁`. -/
+theorem HasSupports.splittingNumber_eq {I : Type} {r : I → Set ℕ}
+    {N : Set I → Set (Ω × Ω) → Prop} (h : HasSupports r N) (hI : ℵ₁ ≤ #I) :
     splittingNumber = ℵ₁ := by
-  obtain ⟨I, r, N, ⟨f, hf⟩, hN, hr, -⟩ := h
+  obtain ⟨hN, hr, -⟩ := h
   refine le_antisymm ?_ aleph_one_le_splittingNumber
-  have hI : ℵ₁ ≤ #I := aleph_one_le_continuum.trans (by simpa using mk_le_of_injective hf)
   obtain ⟨T, hT⟩ := le_mk_iff_exists_set.mp hI
   refine (IsSplitting.splittingNumber_le (𝒮 := r '' T) fun z hz ↦ ?_).trans
     (mk_image_le.trans hT.le)
@@ -78,6 +78,12 @@ theorem SupportedSplitting.splittingNumber_eq (h : SupportedSplitting) :
     have := (le_aleph0_iff_set_countable.mpr (hA.mono hc))
     exact aleph0_lt_aleph_one.not_ge (hT ▸ this)
   exact ⟨r i, mem_image_of_mem r hiT, hs i hiA⟩
+
+/-- The principle `SupportedSplitting` implies `𝔰 = ℵ₁`. -/
+theorem SupportedSplitting.splittingNumber_eq (h : SupportedSplitting) :
+    splittingNumber = ℵ₁ := by
+  obtain ⟨I, r, N, ⟨f, hf⟩, hs⟩ := h
+  exact hs.splittingNumber_eq (aleph_one_le_continuum.trans (by simpa using mk_le_of_injective hf))
 
 /-- Splitting reals with supports imply `𝔯 = 𝔠`, even when the continuum is singular. -/
 theorem SupportedSplitting.reapingNumber_eq (h : SupportedSplitting) :

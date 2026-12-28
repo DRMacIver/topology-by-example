@@ -8,6 +8,7 @@
 principles:
 - {code: MA, name: MA(aleph_1), lean: 'SetTheory.MartinsAxiomKappa (aleph 1)', model: martinAxiomAleph1Sentence}
 - {code: FM, name: "Martin's axiom for filling posets", lean: FillingAxiom.FillingMartinAxiom, model: fillingMartinAxiomSentence}
+- {code: RK, name: ranked splitting, lean: SplittingCompacta.RankedSplitting, model: SplittingCompacta.RankedSplittingIn.exists_sentence}
 - {code: LS, name: the splitting principle, lean: SplittingCompacta.SupportedSplitting, model: SupportedSplittingIn.exists_sentence}
 - {code: LC, name: Lindelof cones, lean: ConeSpaces.LindelofCones, model: LindelofConesIn.exists_sentence}
 - {code: LP, name: Lindelof cones with the selection property, lean: ConeSpaces.StrongLindelofCones, model: StrongLindelofConesIn.exists_sentence}

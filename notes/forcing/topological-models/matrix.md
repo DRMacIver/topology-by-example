@@ -3,8 +3,8 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 371 pairs of opposite witnesses settle 970 questions
-without large cardinals. The other 444 questions remain unsettled. Signs in different columns can come from different extensions.
+The 599 forced answers and 377 pairs of opposite witnesses settle 976 questions
+without large cardinals. The other 438 questions remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -105,22 +105,22 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_partition_uniformity_noTree` | `--+----++--++` | ? | ± | N | N | ± | ± | Y | + | N | + | ± | N | N | ± | 192 | 0 |
 | `realised_qSet_partition_uniformity` | `--+----+----+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_qSet_partition_noSouslin_uniformity` | `--+----+---++` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
-| `realised_miller_noTree_power` | `-++--+--+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | ± | N | ± | 96 | 0 |
-| `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | ± | N | ± | 192 | 2 |
+| `realised_miller_noTree_power` | `-++--+--+--+-` | N | ± | N | Y | ± | ± | Y | N | N | ± | ± | ± | N | ± | 96 | 0 |
+| `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | ± | Y | + | N | ± | ± | ± | N | ± | 192 | 2 |
 | `realised_qSet_coding` | `--+--+-------` | N | − | N | N | − | ? | + | ? | N | N | N | ± | N | ± | 112 | 0 |
 | `realised_qSet_coding_noSouslin` | `--+--+-----+-` | N | ± | N | N | ± | + | + | ? | N | N | N | ± | N | ± | 112 | 0 |
 | `realised_noPartition_power` | `-++-----+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 2 |
 | `realised_noPartition` | `--+-----+----` | N | − | N | N | − | − | Y | + | N | ± | ± | N | N | ± | 96 | 2 |
 | `realised_qSet_noPartition` | `--+----------` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
-| `realised_noPartition_noTree_power` | `-++-----+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
-| `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
+| `realised_noPartition_noTree_power` | `-++-----+--+-` | N | ± | N | Y | ± | ± | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
+| `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | ± | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
 | `realised_qSet_noPartition_noSouslin` | `--+--------+-` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_sacks_power` | `-++-----+---+` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 2 |
 | `realised_sacks` | `--+-----+---+` | N | − | N | N | − | − | Y | ± | N | ± | ± | N | N | ± | 96 | 2 |
 | `realised_qSet_partition` | `--+---------+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_qSet_partition_noSouslin` | `--+--------++` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
-| `realised_sacks_noTree_power` | `-++-----+--++` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
-| `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
+| `realised_sacks_noTree_power` | `-++-----+--++` | N | ± | N | Y | ± | ± | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
+| `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | ± | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
 
 ## Complete assignments
 
