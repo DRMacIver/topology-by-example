@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0593
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InitialCompactGCH.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Assume GCH. For each regular infinite κ construct κ⁺ colorings of κ. Each sequence of
+  bounded blocks escaping the initial segments has arbitrarily late monochromatic blocks for
+  any finite selection of sufficiently late colorings and either prescribed color. Take the
+  two subspaces of βκ consisting of the bounded ultrafilters together with those containing
+  all sufficiently late classes of the given color. Both are initially κ-compact, but the
+  diagonal of principal ultrafilters in their product has no cluster point at infinity. For
+  singular κ use the Stephenson–Vaughan theorem formalized by Evgenii Pavlov for
+  TBE-OP-2108. The ZFC converse remains open.

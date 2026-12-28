@@ -20118,7 +20118,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C37, p. 18",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C37, p. 18; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Yes under GCH. Two factors suffice to refute productivity for regular infinite κ when 2^κ = κ⁺. For singular strong limits the positive implication holds in ZFC. The converse without GCH remains open.",
       "rank": 593,
       "id": "TBE-OP-0593"
     },
@@ -100661,7 +100661,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 87, p. 42",
       "axioms_or_forcing_note": "ZFC. Scattered Eberlein compacta are Japanese (Theorem 9.12), while general Eberlein compacta need not be.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. A one-point compactification of an open subspace of a countable power of an Alexandroff duplicate gives a counterexample.",
       "rank": 3449,
       "id": "TBE-OP-3449"
     },
@@ -134015,7 +134015,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.7 (compact case), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes in ZFC. Hereditary submetacompactness of the second iterate already forces compact Hausdorff X to be metrizable.",
       "rank": 4635,
       "id": "TBE-OP-4660"
     },
@@ -137717,7 +137717,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.27 (compact case), p. 550",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes in ZFC. The argument for TBE-OP-4660 uses just the second iterate and proves hereditary Lindelöfness as well.",
       "rank": 4767,
       "id": "TBE-OP-4798"
     },
