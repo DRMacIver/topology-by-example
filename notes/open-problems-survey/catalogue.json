@@ -3,23 +3,23 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11707,
+  "total_problems": 11708,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5568,
+      "B": 5569,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 896,
-      "Type A (ZFC)": 10696,
+      "Type A (ZFC)": 10697,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4866,
+      "literature": 4867,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -28,7 +28,7 @@
       "Core": 7478,
       "Wave 4 (Recent Progress/EGT/HSTT)": 637,
       "Wave 1 (OPIT I & II)": 1177,
-      "Wave 3 (Monographs)": 1027,
+      "Wave 3 (Monographs)": 1028,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
     },
     "by_domain": {
@@ -58,7 +58,7 @@
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 286
+        "count": 287
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 14
+        "count": 15
       }
     }
   },
@@ -40666,7 +40666,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Concrete flagship instance of Miller's Borel-order spectrum question.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
+      "status_notes": "The spectrum contains order three under CH. The consistency of the indicated omission remains open. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
       "rank": 1319,
       "id": "TBE-OP-1319"
     },
@@ -40740,7 +40740,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 84,
       "tier": "B",
-      "statement_prose": "If I = intersection_n I_n is a decreasing nonstabilizing intersection of Borel-generated sigma-ideals on a Polish space (every I-positive Borel set contains a Borel set in I_n \\ I for some n), must P_I fail to be proper (and collapse omega_1)?",
+      "statement_prose": "If I = intersection_n I_n is a decreasing nonstabilizing intersection of Borel-generated sigma-ideals on a Polish space (every I-positive Borel set contains a Borel set in I_n \\ I for some n), must P_I fail to be proper?",
       "standing_assumptions": [
         "ZFC",
         "X Polish"
@@ -40749,9 +40749,9 @@
         "Jindrich Zapletal"
       ],
       "source_id": "zapletal-2008-forcing-idealized",
-      "locator": "Question 7.1.2, p. 309",
-      "axioms_or_forcing_note": "Known under CH; open in ZFC without CH.",
-      "status_notes": "Surviving open problem. Lean statement corrected on 2026-12-09 against Zapletal (2008, Question 7.1.2): changed nonstabilizing quantifier from ∃ n to ∀ n.",
+      "locator": "Question 7.1.2, p. 303",
+      "axioms_or_forcing_note": "Nonproperness needs no additional axiom. The collapse of 𝔠 to ℵ₀ is known under CH.",
+      "status_notes": "The stated nonproperness holds in ZFC and follows from Zapletal’s Proposition 2.2.6. Question 7.1.2 asks instead whether the forcing collapses 𝔠 to ℵ₀ when the ideals are universally Baire. That holds under CH and is TBE-OP-11758. Lean statement corrected on 2026-12-09 against Zapletal (2008, Question 7.1.2): changed nonstabilizing quantifier from ∃ n to ∀ n.",
       "rank": 1322,
       "id": "TBE-OP-1322"
     },
@@ -53151,9 +53151,9 @@
         "Jindrich Zapletal"
       ],
       "source_id": "zapletal-2008-forcing-idealized",
-      "locator": "Question 7.3.6, p. 311",
+      "locator": "Question 7.3.6, p. 305",
       "axioms_or_forcing_note": "Compare Solovay's model (requiring an inaccessible cardinal) vs Shelah's equiconsistency for the Baire property.",
-      "status_notes": "Surviving open problem. Lean statement corrected on 2026-12-09 against Zapletal (2008, §4.3 & Question 7.3.6, p. 311): replaced the degenerate discrete-sum supremum with newtonianOuterCapacity in ENNReal. Note: still states the inner-regularity proposition directly as a Type C consistency entry. Issue #46 also reports that this ZF + DC consistency question is stated as the inner-regularity proposition itself, which Lean proves or refutes in ZFC. With the corrected capacity the proposition is false in ZFC (by an argument not formalised here: a Bernstein subset of the unit ball, or its complement, has positive outer capacity, while each of its Borel subsets is countable and so has capacity zero), so the Lean statement does not express the question; like the choice-free questions withdrawn in the issue #46 audit (TBE-OP-0024, 1759, 2165), it needs a choice-free model framework to be formalised.",
+      "status_notes": "The literal proposition is refuted in ZFC. The source asks whether ZF together with this assertion is equiconsistent with ZFC. That question is not addressed here. Lean statement corrected on 2026-12-09 against Zapletal (2008, §4.3 & Question 7.3.6, p. 311): replaced the degenerate discrete-sum supremum with newtonianOuterCapacity in ENNReal. Note: still states the inner-regularity proposition directly as a Type C consistency entry. Issue #46 also reports that this ZF + DC consistency question is stated as the inner-regularity proposition itself, which Lean proves or refutes in ZFC. With the corrected capacity the proposition is false in ZFC (as formalised by the Bernstein set example), so the Lean statement does not express the question; like the choice-free questions withdrawn in the issue #46 audit (TBE-OP-0024, 1759, 2165), it needs a choice-free model framework to be formalised.",
       "rank": 1761,
       "id": "TBE-OP-1761"
     },
@@ -53211,7 +53211,7 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 5.2.2 and Definition 5.2.4, p. 240",
       "axioms_or_forcing_note": "Asks whether the forcing product P_I x P_J is canonically represented by the product sigma-ideal.",
-      "status_notes": "Question 5.2.2 asks for a forcing-free description of a product ideal. This statement tests the candidate from Definition 5.2.4. Formalization corrected on 2026-12-11 (issue #46). The candidate is the ideal generated by Borel sets with small horizontal or vertical sections (Zapletal, Definition 5.2.4). Issue #46 reported the diagonal of 2^ω × 2^ω for the countable ideals as a counterexample to an earlier version; in the current ideal the diagonal has countable sections and lies in the ideal, so that report no longer applies.",
+      "status_notes": "Question 5.2.2 asks for a forcing-free description of a product ideal. This statement tests the candidate from Definition 5.2.4. Formalization corrected on 2026-12-11 (issue #46). The candidate is the ideal generated by Borel sets with small horizontal or vertical sections (Zapletal, Definition 5.2.4). Issue #46 reported the diagonal of 2^ω × 2^ω for the countable ideals as a counterexample to an earlier version; in the current ideal the diagonal has countable sections and lies in the ideal, so that report no longer applies. For the null ideals on ℝ the candidate fails the positive rectangle test by Fubini and Steinhaus.",
       "rank": 1763,
       "id": "TBE-OP-1763"
     },
@@ -77177,7 +77177,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Ch. 15, pp. 63-67",
       "axioms_or_forcing_note": "Analogous to how Luzin sets produce spaces of exact Borel order 3.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Originally posed conditionally on the existence of a Sierpiński set; restated 2026-12-14 as the plain statement, for which a proof from the existence of a Sierpiński set earns half credit as a consistency result.",
+      "status_notes": "CH yields an example of exact order three via a Luzin set. The Sierpiński set implication remains a separate question in TBE-OP-11178. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Originally posed conditionally on the existence of a Sierpiński set; restated 2026-12-14 as the plain statement, for which a proof from the existence of a Sierpiński set earns half credit as a consistency result.",
       "rank": 2612,
       "id": "TBE-OP-2612"
     },
@@ -118629,7 +118629,7 @@
       "source_id": "spm-bulletin-03",
       "locator": "Problem 2.2",
       "axioms_or_forcing_note": "ZFC implication question.",
-      "status_notes": "Open in SPM Bulletin Issue 3. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of the SigmaSigma* property was a subsequence-boundedness condition, not Bukovsky's; it now says that every pointwise convergent series of non-negative continuous functions converges pseudo-normally (SPM Bulletin 3, Section 2). An earlier scan suggested that the source's target class may be QN-bar rather than QN; this has not been resolved and the conclusion is unchanged. Formalization corrected on 2026-12-11 (issue #46). The overlined QN property covers pointwise convergence to arbitrary functions. The earlier remark that the conclusion is unchanged is superseded: the conclusion is now the overlined QN property, quasi-normal convergence to an arbitrary pointwise limit, as reported in issue #46 from the printed page.",
+      "status_notes": "Proved in ZFC for the corrected arbitrary-limit conclusion of the problem from SPM Bulletin Issue 3. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of the SigmaSigma* property was a subsequence-boundedness condition, not Bukovsky's; it now says that every pointwise convergent series of non-negative continuous functions converges pseudo-normally (SPM Bulletin 3, Section 2). Formalization corrected on 2026-12-11 (issue #46). The overlined QN property covers pointwise convergence to arbitrary functions. The conclusion is the overlined QN property, quasi-normal convergence to an arbitrary pointwise limit, as reported in issue #46 from the printed page.",
       "rank": 4088,
       "id": "TBE-OP-4094"
     },
@@ -331141,7 +331141,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 19 (Hrusak), Section 2, Problem 4, p. 181",
       "axioms_or_forcing_note": "RPC(ω) is the hypothesis of the implication.",
-      "status_notes": "Hrušák requires an almost disjoint family to be infinite at the beginning of Chapter 19. This excludes the singleton obstruction in TBE-OP-2998.",
+      "status_notes": "Hrušák requires an almost disjoint family to be infinite at the beginning of Chapter 19. This excludes the singleton obstruction in TBE-OP-2998. The extension exists under CH without using RPC(ω). The implication from RPC(ω) alone remains open.",
       "rank": 11530,
       "id": "TBE-OP-11577",
       "follow_up_to": "TBE-OP-2998",
@@ -331172,7 +331172,7 @@
       "source_id": "tsaban-2006-selection-open-problems",
       "locator": "Problem 11.5 and its reference [59], Shelah and Tsaban, arXiv:math/0304019, Problem 23",
       "axioms_or_forcing_note": "The family size is measured independently of the cardinality of its union.",
-      "status_notes": "The bound concerns a union of sets each of which has the excluded middle property. Each set may have a different witnessing function.",
+      "status_notes": "The bound concerns a union of sets each of which has the excluded middle property. Each set may have a different witnessing function. Under CH the lower bound by the bounding number suffices. The general ZFC inequality remains open.",
       "rank": 11531,
       "id": "TBE-OP-11578",
       "follow_up_to": "TBE-OP-3755",
@@ -335580,7 +335580,7 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.2.2, p. 304. See also Definition 2.1.21, Proposition 2.3.1 and §3.4.",
       "axioms_or_forcing_note": "Properness gives local Borel reading of names. For the subset test a single ground-model member must be contained in all values or disjoint from all values on a positive Borel refinement.",
-      "status_notes": "A formalisation target. The cited literature indicates a positive answer, so this is not listed as an open question of the literature. What remains is the formal proof for a coanalytic-on-analytic ideal. This takes definable to mean Π¹₁ on Σ¹₁. It removes the pointwise membership assumption of TBE-OP-1320 and requires a common homogeneous set for names for colourings of pairs. The meagre ideal fails even the unrestricted subset test for every free ultrafilter.",
+      "status_notes": "A formalisation target. The cited literature indicates a positive answer, so this is not listed as an open question of the literature. What remains is the formal proof for a coanalytic-on-analytic ideal. This takes definable to mean Π¹₁ on Σ¹₁. It removes the pointwise membership assumption of TBE-OP-1320 and requires a common homogeneous set for names for colourings of pairs. The meagre ideal fails even the unrestricted subset test for every free ultrafilter. The implication holds vacuously under ¬CH. The remaining formalisation requires proving the conclusion under CH.",
       "rank": 11692,
       "id": "TBE-OP-11739",
       "follow_up_to": "TBE-OP-1320",
@@ -336179,6 +336179,39 @@
       "difficulty_reason": "The case n = 2 contains TBE-OP-1642 and the case n = 3 contains TBE-OP-2059.",
       "literature_search": "One web search in December 2026 found only examples under CH with dim < Ind.",
       "follow_up_to": "TBE-OP-3630"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NonstabilizingIntersectionCollapsesContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 244,
+      "wave": "Wave 3 (Monographs)",
+      "title": "Collapse of the continuum by nonstabilising intersections of ideals",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Let I be the intersection of a decreasing sequence of universally Baire, Borel generated sigma-ideals I_n on a Polish space, such that every I-positive Borel set has, for each n, an I-positive Borel subset in I_n. Must the forcing with I-positive Borel sets collapse the continuum to aleph_0?",
+      "standing_assumptions": [
+        "Polish space",
+        "Decreasing sequence of universally Baire, Borel generated sigma-ideals",
+        "Every I-positive Borel set has, for each n, an I-positive Borel subset in I_n"
+      ],
+      "origin_authors": [
+        "Jindrich Zapletal"
+      ],
+      "source_id": "zapletal-2008-forcing-idealized",
+      "locator": "Question 7.1.2, p. 303",
+      "axioms_or_forcing_note": "ZFC. The answer is yes under CH, by Zapletal’s Proposition 2.2.6.",
+      "status_notes": "No answer in ZFC is recorded here. Follow-up to TBE-OP-1322, which asked only for nonproperness.",
+      "rank": 11711,
+      "id": "TBE-OP-11758",
+      "follow_up_to": "TBE-OP-1322",
+      "literature_search": "The source was read and one web search in December 2026 found no answer in ZFC.",
+      "difficulty": "D4",
+      "difficulty_reason": "The argument for nonproperness covers only countably many ground model reals at a time, which suffices for a collapse only under CH."
     }
   ],
   "legacy_points": {

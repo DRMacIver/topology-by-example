@@ -233,4 +233,25 @@ def NormalManifoldEqualDimLargeIndGtNFromTwo : Prop :=
       CoveringDimLe k M ∧ ¬ CoveringDimLe (k - 1) M ∧
       LargeInductiveDimLe k M ∧ ¬ LargeInductiveDimLe (k - 1) M
 
+open PorterWoodsMonkSetTheory in
+/-- Collapse of the continuum by nonstabilising intersections of ideals
+[zapletal-2008-forcing-idealized, Question 7.1.2, p. 303; Type A (ZFC)]. Let `I` be the
+intersection of a decreasing sequence of universally Baire, Borel generated `σ`-ideals `Is n` on
+a Polish space such that every `I`-positive Borel set has, for each `n`, an `I`-positive Borel
+subset in `Is n`. Must the forcing with `I`-positive Borel sets collapse the continuum to `ℵ₀`?
+The sets `E n x` code a name for a partial map from `ℕ` onto the ground model reals: conditions
+in `E n x` force the value `x` at `n`. -/
+def NonstabilizingIntersectionCollapsesContinuum : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] (Is : ℕ → Set (Set X)),
+    IsPolishSpace X → (∀ n, IsBorelSigmaIdeal (Is n)) →
+    (∀ n, ∀ A : Set ((ℕ → Bool) × X), IsUniversallyBaire A →
+      IsUniversallyBaire {y : ℕ → Bool | {x | (y, x) ∈ A} ∈ Is n}) →
+    (∀ n, Is (n + 1) ⊆ Is n) →
+    let I : Set (Set X) := ⋂ n, Is n
+    (∀ B : Set X, IsBorelSet B → B ∉ I →
+      ∀ n, ∃ D : Set X, IsBorelSet D ∧ D ⊆ B ∧ D ∈ Is n ∧ D ∉ I) →
+    ∃ E : ℕ → (ℕ → Bool) → Set (IdealPoset X I),
+      (∀ n x y, x ≠ y → ∀ p ∈ E n x, ∀ q ∈ E n y, p.val ∩ q.val ∈ I) ∧
+      ∀ x (p : IdealPoset X I), ∃ n, ∃ q ∈ E n x, p.val ∩ q.val ∉ I
+
 end TopologyByExample.OpenProblems.SourceVariants
