@@ -48388,8 +48388,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 18, p. 169",
-      "axioms_or_forcing_note": "ZFC open; holds for locally compact and pseudocompact topological groups (Gutev-Nogura)",
-      "status_notes": "Open in ZFC; locally compact groups with a selection on 2^G are totally disconnected and orderable.",
+      "axioms_or_forcing_note": "Proved in ZFC. The locally compact and pseudocompact cases were attributed to Gutev and Nogura.",
+      "status_notes": "A Vietoris selection yields a clopen basis by testing finite translates and varying a single point. This answers the zero-dimensionality question for every Hausdorff topological group.",
       "rank": 1591,
       "id": "TBE-OP-1591"
     },
@@ -52682,7 +52682,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 4AH, p. 339; Notes, p. 769",
       "axioms_or_forcing_note": "Every realcompact non-compact space is non-pseudocompact; open in ZFC.",
-      "status_notes": "Remains open; stronger hypothesis than general separable non-pseudocompact.",
+      "status_notes": "Equivalent to TBE-OP-0387 by passage to the Hewitt realcompactification. The common question remains open.",
       "rank": 1743,
       "id": "TBE-OP-1743"
     },
@@ -86515,7 +86515,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 11B, p. 409",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; even for Delistathis-Watson's CH cosmic example it was unknown whether it is a quotient of a separable metrizable space.",
+      "status_notes": "Equivalent to the negation of TBE-OP-1221 by the dimension inequalities for Lindelöf spaces. Even for Delistathis-Watson's CH cosmic example it was unknown whether it is a quotient of a separable metrizable space.",
       "rank": 2943,
       "id": "TBE-OP-2943"
     },
@@ -88020,7 +88020,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 3, p. 7",
       "axioms_or_forcing_note": "If kappa is sufficiently large relative to X, Dow asked whether kappa x X must always acquire a remote point; open in ZFC.",
-      "status_notes": "Open (Dow Question 3).",
+      "status_notes": "Equivalent to TBE-OP-0986 by passage to the Stone–Čech compactification of the second factor. Dow’s question remains open.",
       "rank": 2996,
       "id": "TBE-OP-2996"
     },
@@ -117378,7 +117378,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 4.1, p. 19",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; by Borst's example of a wid-compactum without property C, at least one of Questions 4.1 and 4.2 has a negative answer. Lean statement corrected 2026-12-09 (reported in issue #46): the order of the refining families was bounded with a cardinality that is 0 for infinite sets, so every normal T1 space was an (m, n)-C-space (in particular an m-C-space); the number of members containing a point is now bounded as an extended cardinality.",
+      "status_notes": "Equivalent to TBE-OP-1644 by converting bounded multiplicity into binary choices for closed pairs. By Borst's example of a wid-compactum without property C, at least one of Questions 4.1 and 4.2 has a negative answer. Lean statement corrected 2026-12-09 (reported in issue #46): the order of the refining families was bounded with a cardinality that is 0 for infinite sets, so every normal T1 space was an (m, n)-C-space (in particular an m-C-space); the number of members containing a point is now bounded as an extended cardinality.",
       "rank": 4044,
       "id": "TBE-OP-4050",
       "difficulty": "D3",

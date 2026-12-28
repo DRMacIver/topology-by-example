@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1743
+resolution: equivalent
+equivalent_to: TBE-OP-0387
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteLifts.equivalent
+points: 60
+notes: >-
+  Remote points lift along the Stone–Čech map of a dense embedding. Apply the realcompact
+  case to the Hewitt realcompactification of a separable non-pseudocompact space.
+  Conversely, a realcompact pseudocompact space is compact. Existence of remote points in
+  this generality remains open.
