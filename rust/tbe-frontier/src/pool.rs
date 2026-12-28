@@ -5,6 +5,7 @@ use crate::shadow::ShadowOverlay;
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use tbe_query_core::kb::{KbIndex, KnowledgeBase};
 use tbe_query_core::sat::{Lit, SatSolver, SolveResult};
 
@@ -74,6 +75,18 @@ pub struct BuiltPool {
     pub raw_profile_count: usize,
     /// Count of named profiles skipped as inconsistent (should be 0 on verified KB).
     pub inconsistent_skipped: Vec<String>,
+    /// First (most complete) representative for each original space name.
+    pub named_indices: BTreeMap<String, usize>,
+}
+
+impl BuiltPool {
+    /// The KB fingerprint alone cannot distinguish different supplemental
+    /// clauses, witnesses, exclusions or operator condition transfers.
+    pub fn digest(&self) -> String {
+        let mut hash = blake3::Hasher::new();
+        bincode::serialize_into(&mut hash, self).expect("hashing an in-memory pool");
+        hash.finalize().to_hex().to_string()
+    }
 }
 
 /// Build an unconditional ZFC `SatSolver` from serialized `zfc_clauses`.
@@ -404,15 +417,18 @@ pub fn build_pool(
             .then_with(|| a.id.cmp(&b.id))
     });
 
-    let mut seen_bits: FxHashMap<(LitBits, u64), usize> = FxHashMap::default();
+    let mut names: FxHashMap<(LitBits, u64), Vec<String>> = FxHashMap::default();
     let mut profiles: Vec<ClosedProfile> = Vec::new();
     for cp in all_closed {
         let key = (cp.bits.clone(), cp.cond_bits);
-        if seen_bits.contains_key(&key) {
-            continue;
+        let first = !names.contains_key(&key);
+        let ids = names.entry(key).or_default();
+        if cp.is_named {
+            ids.push(cp.id.clone());
         }
-        seen_bits.insert(key, profiles.len());
-        profiles.push(cp);
+        if first {
+            profiles.push(cp);
+        }
     }
 
     // Final canonical order: descending coverage, named first, non-shadow first, id.
@@ -423,6 +439,16 @@ pub fn build_pool(
             .then_with(|| a.is_shadow.cmp(&b.is_shadow))
             .then_with(|| a.id.cmp(&b.id))
     });
+
+    // Deduplication must not silently drop a fixed argument of a binary
+    // operator just because a different space with the same profile has a shorter name.
+    let mut named_indices = BTreeMap::new();
+    for (i, p) in profiles.iter().enumerate() {
+        for id in names.remove(&(p.bits.clone(), p.cond_bits)).unwrap() {
+            named_indices.entry(id).or_insert(i);
+        }
+    }
+    drop(names);
 
     // Collect excluded exact queries (open problems + optional extra excluded_queries).
     let mut excl_set: FxHashSet<Vec<u16>> = FxHashSet::default();
@@ -504,6 +530,7 @@ pub fn build_pool(
         nonempty_cond_idx,
         raw_profile_count,
         inconsistent_skipped,
+        named_indices,
     })
 }
 

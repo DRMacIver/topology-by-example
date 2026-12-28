@@ -264,10 +264,17 @@ impl OperatorBank {
 
         let mut fixed_base_indices = Vec::new();
         for sid in fixed_base_spaces {
-            if let Some(pos) = pool.profiles.iter().position(|p| p.id == *sid) {
+            let pos = pool
+                .named_indices
+                .get(sid)
+                .copied()
+                .or_else(|| pool.profiles.iter().position(|p| p.id == *sid));
+            if let Some(pos) = pos {
                 fixed_base_indices.push(pos);
             }
         }
+        fixed_base_indices.sort_unstable();
+        fixed_base_indices.dedup();
         Self {
             n_props,
             ops,
@@ -569,37 +576,75 @@ impl OperatorBank {
         arg1_cond: u64,
         arg2_cond: u64,
     ) -> SatSolver {
+        self.image_sat_template(op, arg1_cond, arg2_cond, false)
+    }
+
+    /// For `op(x, x)`, both roles read the same property variables, including
+    /// those whose signs are unknown. Pass the input assumptions just once.
+    pub fn build_self_op_sat_template(
+        &self,
+        op: &CompiledOp,
+        arg1_cond: u64,
+        arg2_cond: u64,
+    ) -> SatSolver {
+        assert_eq!(op.arity, 2);
+        self.image_sat_template(op, arg1_cond, arg2_cond, true)
+    }
+
+    fn image_sat_template(
+        &self,
+        op: &CompiledOp,
+        arg1_cond: u64,
+        arg2_cond: u64,
+        self_pair: bool,
+    ) -> SatSolver {
         let n = self.n_props;
         let mut sat = SatSolver::new();
-        let total_vars = if op.arity == 2 { 3 * n } else { 2 * n };
-        sat.ensure_vars(total_vars);
+        let offsets = [0, n, if self_pair { n } else { 2 * n }];
+        let guard_base = offsets[op.arity] + n;
+        sat.ensure_vars(guard_base);
 
         for c in &self.zfc_clauses {
             sat.add_clause(c.iter().map(|&lc| Lit(lc as u32)).collect());
         }
 
         let res_cond = self.initial_result_cond(op, arg1_cond, arg2_cond);
+        // A result literal can establish a guard after transfer or ZFC inference.
+        // Give each unknown guard a SAT variable. Each signed trigger implies
+        // the guard, with no converse, just as in close_cond_bits.
+        let guard = |ci: usize| Lit::pos(guard_base + ci);
+        let mut needed = op.cond_masks[0] & !res_cond;
+        if needed != 0 {
+            if let (Some(nt), Some(ne)) = (self.nontrivial_cond_idx, self.nonempty_cond_idx) {
+                if nt < 64 && ne < 64 && needed & (1 << ne) != 0 {
+                    needed |= 1 << nt;
+                    sat.add_clause(vec![guard(nt).not(), guard(ne)]);
+                }
+            }
+            for &(ci, lc) in &self.cond_triggers {
+                if ci < 64 && needed & (1 << ci) != 0 {
+                    sat.add_clause(vec![Lit(lc as u32).not(), guard(ci)]);
+                }
+            }
+        }
+
         let arg_conds = [arg1_cond, arg2_cond];
-        for cl in &op.clauses {
-            let cond_ok = cl.conditions.iter().all(|&(role, ci)| {
+        'clauses: for cl in &op.clauses {
+            let mut lits = Vec::with_capacity(cl.literals.len() + cl.conditions.len());
+            for &(role, ci) in &cl.conditions {
                 let mask = 1u64 << ci;
                 if role == 0 {
-                    (res_cond & mask) != 0
-                } else {
-                    (arg_conds[(role - 1) as usize] & mask) != 0
+                    if res_cond & mask == 0 {
+                        lits.push(guard(ci).not());
+                    }
+                } else if arg_conds[(role - 1) as usize] & mask == 0 {
+                    continue 'clauses;
                 }
-            });
-            if !cond_ok {
-                continue;
             }
-            let lits: Vec<Lit> = cl
-                .literals
-                .iter()
-                .map(|&(role, lc)| {
-                    let var = (lc >> 1) as usize + (role as usize) * n;
-                    Lit::from_signed(var, (lc & 1) == 0)
-                })
-                .collect();
+            for &(role, lc) in &cl.literals {
+                let var = offsets[role as usize] + (lc >> 1) as usize;
+                lits.push(Lit::from_signed(var, (lc & 1) == 0));
+            }
             sat.add_clause(lits);
         }
         sat
@@ -722,6 +767,89 @@ impl TupleIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::pool::build_pool;
+    use serde_json::{json, Value};
+    use tbe_query_core::kb::{KnowledgeBase, KB_VERSION};
+
+    fn test_bank(arity: usize, clauses: Value) -> OperatorBank {
+        let properties =
+            ["a", "b", "c", "d", "p"].map(|id| json!({"id": id, "name": id, "role": "main"}));
+        let kb: KnowledgeBase = serde_json::from_value(json!({
+            "version": KB_VERSION, "fingerprint": "test", "properties": properties,
+            "conditions": [
+                {"id": "nonempty", "lean": "Nonempty", "implied_by": [["c", true]]},
+                {"id": "nontrivial", "lean": "Nontrivial", "implied_by": [["p", false]]}
+            ],
+            "operators": [{"id": "op", "name": "op", "arity": arity}],
+            "transfers": [{"id": "t", "name": "t", "operator": "op", "clauses": clauses}],
+            "axioms": [], "axiom_implications": [], "consistency_regimes": [],
+            "families": [], "spaces": [], "implications": [], "characterisations": [],
+            "cardinal_bridges": [], "cardinal_rules": [],
+            "relational_transfers": [], "concrete_relations": []
+        }))
+        .unwrap();
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        OperatorBank::build(&KbIndex::build(kb), &pool, &[])
+    }
+
+    fn lit(role: &str, property: &str, positive: bool) -> Value {
+        json!({"role": role, "property": property, "positive": positive})
+    }
+
+    #[test]
+    fn result_guards_follow_signed_literals_and_nontrivial_implies_nonempty() {
+        // Either c or ¬p establishes nonemptiness of the result. With b,
+        // this activates a guarded rule that contradicts the unguarded ¬d.
+        for (trigger, sign) in [("c", true), ("p", false)] {
+            let bank = test_bank(
+                1,
+                json!([
+                    {"literals": [lit("arg1", "a", false), lit("result", trigger, sign)]},
+                    {"literals": [lit("arg1", "b", false), lit("result", "d", false)]},
+                    {"literals": [lit("arg1", "b", false), lit("result", "d", true)],
+                     "conditions": [["result", "nonempty"]]}
+                ]),
+            );
+            let op = &bank.ops[0];
+            let mut sat = bank.build_op_sat_template(op, 0, 0);
+            let mut image_is_sat = |arg: &LitBits| {
+                OperatorBank::check_image_sat_with_solver(&mut sat, bank.n_props, arg, None).is_ok()
+            };
+            let mut input = LitBits::new(2 * bank.n_props);
+            input.set(lit_code(1, true) as usize);
+            // With b alone, the result may have neither trigger.
+            assert!(bank.forward_unit(op, &input, 0, None, 0).is_some());
+            assert!(image_is_sat(&input));
+            input.set(lit_code(0, true) as usize);
+            assert!(bank.forward_unit(op, &input, 0, None, 0).is_none());
+            assert!(!image_is_sat(&input));
+        }
+    }
+
+    #[test]
+    fn self_pair_shares_unknown_signs_and_reports_both_roles_in_core() {
+        // a(x) and b(y) force c on the result, which requires p(x) and ¬p(y).
+        // Independent argument blocks allow opposite signs for the unknown p.
+        let bank = test_bank(
+            2,
+            json!([
+                {"literals": [lit("arg1", "a", false), lit("arg2", "b", false),
+                              lit("result", "c", true)]},
+                {"literals": [lit("arg1", "p", true), lit("result", "c", false)]},
+                {"literals": [lit("arg2", "p", false), lit("result", "c", false)]}
+            ]),
+        );
+        let op = &bank.ops[0];
+        let mut input = LitBits::new(2 * bank.n_props);
+        input.set(lit_code(0, true) as usize);
+        input.set(lit_code(1, true) as usize);
+        assert!(bank.check_image_sat(op, &input, 0, Some(&input), 0).is_ok());
+        let mut sat = bank.build_self_op_sat_template(op, 0, 0);
+        assert_eq!(
+            OperatorBank::check_image_sat_with_solver(&mut sat, bank.n_props, &input, None),
+            Err(vec![lit_code(0, true), lit_code(1, true)])
+        );
+    }
 
     #[test]
     fn tuple_index_matches_brute_force_mixed_arity() {

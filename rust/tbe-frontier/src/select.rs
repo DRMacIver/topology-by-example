@@ -169,6 +169,7 @@ pub struct SelectionMetrics {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SelectedPortfolio {
     pub kb_fingerprint: String,
+    pub pool_digest: String,
     pub zero_shadow: bool,
     pub config: SelectConfig,
     pub metrics: SelectionMetrics,
@@ -239,7 +240,10 @@ pub fn verify_portfolio(
 ) -> Result<(), String> {
     check_inputs(pool, reserve, dag)?;
     let cfg = &pf.config;
-    if pf.kb_fingerprint != pool.kb_fingerprint || pf.zero_shadow != dag.zero_shadow {
+    if pf.kb_fingerprint != pool.kb_fingerprint
+        || pf.pool_digest != reserve.pool_digest
+        || pf.zero_shadow != dag.zero_shadow
+    {
         return Err("portfolio provenance mismatch".into());
     }
     if pf.items.is_empty() || pf.items.len() != cfg.target_n {
@@ -473,6 +477,7 @@ fn check_inputs(
 ) -> Result<(), String> {
     if reserve.prop_ids != pool.prop_ids
         || reserve.kb_fingerprint != pool.kb_fingerprint
+        || reserve.pool_digest != pool.digest()
         || dag.kb_fingerprint != pool.kb_fingerprint
         || dag.n_triples != reserve.triples.len()
         || dag.reserve_digest != reserve.digest()
@@ -1063,6 +1068,7 @@ pub fn select_portfolio(
 
     Ok(SelectedPortfolio {
         kb_fingerprint: pool.kb_fingerprint.clone(),
+        pool_digest: reserve.pool_digest.clone(),
         zero_shadow: pool.zero_shadow && reserve.zero_shadow && dag.zero_shadow,
         config: cfg.clone(),
         metrics,
@@ -1351,6 +1357,7 @@ mod tests {
             nonempty_cond_idx: None,
             raw_profile_count: 0,
             inconsistent_skipped: vec![],
+            named_indices: BTreeMap::new(),
         };
         let triples: Vec<ScreenedTriple> = (0..n)
             .map(|i| ScreenedTriple {
@@ -1371,6 +1378,7 @@ mod tests {
             .collect();
         let reserve = ScreenedReserve {
             kb_fingerprint: "test".into(),
+            pool_digest: pool.digest(),
             zero_shadow: true,
             prop_ids,
             summary: ScreenSummary::default(),
@@ -1434,6 +1442,16 @@ mod tests {
     }
 
     #[test]
+    fn changing_supplemental_evidence_invalidates_the_reserve_and_graph() {
+        let (mut pool, mut reserve, dag) = dummy_pool_reserve_dag(2, &[0, 1], &[]);
+        check_inputs(&pool, &reserve, &dag).unwrap();
+        pool.op_cond_transfers.push(("op".into(), 0, 0));
+        assert!(check_inputs(&pool, &reserve, &dag).is_err());
+        reserve.pool_digest = pool.digest();
+        assert!(check_inputs(&pool, &reserve, &dag).is_err());
+    }
+
+    #[test]
     fn mistakes_in_model_and_graph_inputs_are_rejected() {
         let (pool, mut reserve, dag) = dummy_pool_reserve_dag(2, &[0, 1], &[]);
         let cfg = SelectConfig {
@@ -1455,6 +1473,7 @@ mod tests {
         let (mut pool, mut reserve, mut dag) = dummy_pool_reserve_dag(3, &[0, 0, 0], &[]);
         // p0 and p1 are equivalent, so p0 & p2 and p1 & p2 have the same closure.
         pool.zfc_clauses = vec![vec![1, 2], vec![0, 3]];
+        reserve.pool_digest = pool.digest();
         let mut sat = solver_from_clauses(6, &pool.zfc_clauses);
         reserve.triples[0].lits = vec![2, 4];
         reserve.triples[0].closure = exact_closure(&mut sat, 6, &[2, 4]).unwrap();

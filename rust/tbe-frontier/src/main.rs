@@ -86,6 +86,7 @@ fn load_checked_kb(rest: &[String], pool: &BuiltPool) -> Result<KnowledgeBase, S
 
 fn check_mined(mined: &MinedGaps, pool: &BuiltPool) -> Result<(), String> {
     if mined.kb_fingerprint != pool.kb_fingerprint
+        || mined.pool_digest != pool.digest()
         || mined.n_props != pool.prop_ids.len()
         || mined.n_profiles != pool.profiles.len()
         || mined.zero_shadow != pool.zero_shadow
@@ -344,6 +345,7 @@ fn run() -> Result<(), String> {
                 shuffle_indices(&mut order, seed.wrapping_add(i as u64));
                 let dest = combined.get_or_insert_with(|| MinedGaps {
                     kb_fingerprint: batch.kb_fingerprint.clone(),
+                    pool_digest: batch.pool_digest.clone(),
                     zero_shadow: batch.zero_shadow,
                     n_props: batch.n_props,
                     n_profiles: batch.n_profiles,
@@ -351,6 +353,7 @@ fn run() -> Result<(), String> {
                     queries: Vec::new(),
                 });
                 if dest.kb_fingerprint != batch.kb_fingerprint
+                    || dest.pool_digest != batch.pool_digest
                     || dest.n_props != batch.n_props
                     || dest.n_profiles != batch.n_profiles
                     || dest.zero_shadow != batch.zero_shadow
@@ -504,6 +507,7 @@ fn run() -> Result<(), String> {
             };
             let kb = load_checked_kb(rest, &pool)?;
             if pool.kb_fingerprint != reserve.kb_fingerprint
+                || pool.digest() != reserve.pool_digest
                 || pool.prop_ids != reserve.prop_ids
                 || pool.zero_shadow != reserve.zero_shadow
             {
@@ -816,14 +820,9 @@ fn run() -> Result<(), String> {
             };
             let pool: BuiltPool = load_bin(&pool_path)?;
             let pf: SelectedPortfolio = load_json(&pf_path)?;
-            if pf.kb_fingerprint != pool.kb_fingerprint || pf.zero_shadow != pool.zero_shadow {
-                return Err("portfolio does not match the export pool".into());
-            }
-            if has_flag(rest, "--reserve") || has_flag(rest, "--dag") {
-                let reserve = load_bin(&get_arg(rest, "--reserve").ok_or("missing --reserve")?)?;
-                let dag = load_bin(&get_arg(rest, "--dag").ok_or("missing --dag")?)?;
-                verify_portfolio(&pool, &reserve, &dag, &pf)?;
-            }
+            let reserve = load_bin(&get_arg(rest, "--reserve").ok_or("missing --reserve")?)?;
+            let dag = load_bin(&get_arg(rest, "--dag").ok_or("missing --dag")?)?;
+            verify_portfolio(&pool, &reserve, &dag, &pf)?;
             let pmeta: BTreeMap<String, PropertyExportMeta> = load_json(&meta_path)?;
             let man = export_bundle(&pf, &pool.prop_ids, &pmeta, &cfg, Path::new(&out_dir))?;
             eprintln!(

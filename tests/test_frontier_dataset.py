@@ -355,8 +355,9 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     run(*choose, "--holdout", holdout)
     assert json.loads(scored.read_text())["items"][0]["lits"] != preferred
 
-    export = ["export", "--pool", pool_p, "--portfolio", sel_p, "--prop-meta", pmeta_p,
+    export = ["export", *graph, "--portfolio", sel_p, "--prop-meta", pmeta_p,
               "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
+    assert "missing --reserve" in run(*export[:3], *export[7:], fail=True)
     run(*export)
     run("verify", "--dir", exp_dir)
     assert "empty directory" in run(*export, fail=True)
@@ -375,6 +376,19 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     unpinned.write_text(json.dumps({"strict_solve": dict(intercept=0, weights={})}))
     assert "release and pool do not match" in run(
         "score-release", "--dir", exp_dir, "--pool", wrong_pool, "--model-json", unpinned, fail=True,
+    )
+    # The same KB, property indices and profile count can still give a
+    # different pool, including when only a catalogue exclusion changes.
+    altered.write_text(json.dumps({"excluded_queries": [[["p0", True], ["p1", False]]]}))
+    run("build-pool", "--kb", kb_p, "--extra", altered, "--out", wrong_pool)
+    assert "mined candidates do not match" in run(
+        "filter-mined", "--pool", wrong_pool, "--mined", mined_p, "--out", limited, fail=True,
+    )
+    assert "pool, reserve and graph do not match" in run(
+        "verify-portfolio", "--pool", wrong_pool, *graph[2:], "--portfolio", sel_p, fail=True,
+    )
+    assert "release and pool do not match" in run(
+        "score-release", "--dir", exp_dir, "--pool", wrong_pool, "--model-json", model, fail=True,
     )
     # Must contain ONLY the clean standalone bundle files.
     assert sorted(p.name for p in exp_dir.iterdir()) == [

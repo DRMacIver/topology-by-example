@@ -84,6 +84,7 @@ pub struct ReleaseManifest {
     pub git_commit: String,
     pub mathlib_rev: String,
     pub kb_fingerprint: String,
+    pub pool_blake3: String,
     pub zero_shadow: bool,
     pub files_sha256: BTreeMap<String, String>,
 }
@@ -354,6 +355,7 @@ direction of David R. MacIver.
         git_commit: cfg.git_commit.clone(),
         mathlib_rev: cfg.mathlib_rev.clone(),
         kb_fingerprint: portfolio.kb_fingerprint.clone(),
+        pool_blake3: portfolio.pool_digest.clone(),
         zero_shadow: portfolio.zero_shadow,
         files_sha256,
     };
@@ -398,6 +400,8 @@ fn read_bundle(
     if !man.files_sha256.keys().map(String::as_str).eq(PAYLOAD)
         || !full_revision(&man.git_commit)
         || !full_revision(&man.mathlib_rev)
+        || man.pool_blake3.len() != 64
+        || !man.pool_blake3.bytes().all(|b| b.is_ascii_hexdigit())
     {
         return Err("invalid manifest file list or source revisions".into());
     }
@@ -469,7 +473,10 @@ pub fn score_release(
     scorer: &CompiledScorer,
 ) -> Result<Vec<ScoredQuestion>, String> {
     let (man, rows) = read_bundle(dir, true)?;
-    if !pool.zero_shadow || man.kb_fingerprint != pool.kb_fingerprint {
+    if !pool.zero_shadow
+        || man.kb_fingerprint != pool.kb_fingerprint
+        || man.pool_blake3 != pool.digest()
+    {
         return Err("release and pool do not match".into());
     }
     let n = pool.prop_ids.len();

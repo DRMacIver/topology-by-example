@@ -26,6 +26,7 @@ pub struct MinedGaps {
     pub by_arity: BTreeMap<usize, ArityStats>,
     /// All surviving mined minimal gaps (each sorted ascending by literal code).
     pub queries: Vec<Vec<u16>>,
+    pub pool_digest: String,
 }
 
 fn check_sat_cached(
@@ -122,6 +123,7 @@ pub fn remine_reserves(
     });
     Ok(MinedGaps {
         kb_fingerprint: pool.kb_fingerprint.clone(),
+        pool_digest: pool.digest(),
         zero_shadow: pool.zero_shadow,
         n_props: n,
         n_profiles: pool.profiles.len(),
@@ -278,6 +280,7 @@ fn mine_small(pool: &BuiltPool, max_arity: usize, filter: &MineFilter) -> MinedG
 
     MinedGaps {
         kb_fingerprint: pool.kb_fingerprint.clone(),
+        pool_digest: pool.digest(),
         zero_shadow: pool.zero_shadow,
         n_props,
         n_profiles: pool.profiles.len(),
@@ -845,6 +848,7 @@ pub fn mine_combined(
 
     MinedGaps {
         kb_fingerprint: pool.kb_fingerprint.clone(),
+        pool_digest: pool.digest(),
         zero_shadow: pool.zero_shadow,
         n_props,
         n_profiles: pool.profiles.len(),
@@ -1071,6 +1075,7 @@ pub fn filter_mined(
     }
     let out = MinedGaps {
         kb_fingerprint: mined.kb_fingerprint.clone(),
+        pool_digest: mined.pool_digest.clone(),
         zero_shadow: mined.zero_shadow && pool.zero_shadow,
         n_props: mined.n_props,
         n_profiles: mined.n_profiles,
@@ -1484,6 +1489,7 @@ mod tests {
         let q_missing_req = vec![lit_code(0, true)]; // does not imply p3
         let mined = MinedGaps {
             kb_fingerprint: pool.kb_fingerprint.clone(),
+            pool_digest: pool.digest(),
             zero_shadow: true,
             n_props: 6,
             n_profiles: 0,

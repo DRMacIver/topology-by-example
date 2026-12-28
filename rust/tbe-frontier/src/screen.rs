@@ -145,6 +145,7 @@ pub struct ScreenedReserve {
     pub summary: ScreenSummary,
     pub triples: Vec<ScreenedTriple>,
     pub theorem_opportunities: Vec<TheoremOpportunity>,
+    pub pool_digest: String,
 }
 
 impl ScreenedReserve {
@@ -152,6 +153,7 @@ impl ScreenedReserve {
     /// have the same length and still have entirely different edges.
     pub fn digest(&self) -> [u8; 32] {
         let mut hash = blake3::Hasher::new();
+        hash.update(self.pool_digest.as_bytes());
         bincode::serialize_into(&mut hash, &self.triples).expect("hashing an in-memory reserve");
         *hash.finalize().as_bytes()
     }
@@ -564,15 +566,13 @@ pub fn screen_triples(
                 let verdict = if let Some(cached) = sig_cache.get(&key) {
                     cached.clone()
                 } else {
-                    let sat = solvers
-                        .entry((c1, c2))
-                        .or_insert_with(|| op_bank.build_op_sat_template(op, c1, c2));
+                    let sat = solvers.entry((c1, c2)).or_insert_with(|| match *prog {
+                        OpProgram::BinarySelf(_) => op_bank.build_self_op_sat_template(op, c1, c2),
+                        _ => op_bank.build_op_sat_template(op, c1, c2),
+                    });
                     let res = match *prog {
-                        OpProgram::Unary(_) => {
+                        OpProgram::Unary(_) | OpProgram::BinarySelf(_) => {
                             OperatorBank::check_image_sat_with_solver(sat, n_props, cl, None)
-                        }
-                        OpProgram::BinarySelf(_) => {
-                            OperatorBank::check_image_sat_with_solver(sat, n_props, cl, Some(cl))
                         }
                         OpProgram::BinaryRightFixed(_, bi) => {
                             OperatorBank::check_image_sat_with_solver(
@@ -823,6 +823,7 @@ pub fn screen_triples(
 
     ScreenedReserve {
         kb_fingerprint: pool.kb_fingerprint.clone(),
+        pool_digest: pool.digest(),
         zero_shadow: pool.zero_shadow && mined.zero_shadow && pool.kb_fingerprint == kb.fingerprint,
         prop_ids: pool.prop_ids.clone(),
         summary,
@@ -852,6 +853,9 @@ pub fn merge_reserves(reserves: &[ScreenedReserve]) -> Result<ScreenedReserve, S
                 "reserve {idx} kb_fingerprint mismatch: {} != {kb_fingerprint}",
                 r.kb_fingerprint
             ));
+        }
+        if r.pool_digest != first.pool_digest {
+            return Err(format!("reserve {idx} pool digest mismatch"));
         }
         if r.zero_shadow != zero_shadow {
             return Err(format!(
@@ -935,6 +939,7 @@ pub fn merge_reserves(reserves: &[ScreenedReserve]) -> Result<ScreenedReserve, S
 
     Ok(ScreenedReserve {
         kb_fingerprint,
+        pool_digest: first.pool_digest.clone(),
         zero_shadow,
         prop_ids,
         summary,
@@ -1124,6 +1129,21 @@ mod tests {
     }
 
     #[test]
+    fn deduplicated_space_remains_available_as_a_fixed_argument() {
+        let mut kb = quotient_test_kb();
+        let mut alias = kb.spaces[0].clone();
+        alias.id = "another-name".into();
+        alias.name = "Another name".into();
+        kb.spaces.push(alias);
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        assert_eq!(pool.profiles.len(), 3);
+        let bases = ["another-name".into(), "s0".into()];
+        let bank = OperatorBank::build(&KbIndex::build(kb), &pool, &bases);
+        assert_eq!(bank.fixed_base_indices.len(), 1);
+        assert_eq!(pool.profiles[bank.fixed_base_indices[0]].id, "s0");
+    }
+
+    #[test]
     fn detects_operator_image_contradiction_and_clusters_core() {
         let kb = quotient_test_kb();
         let pool = build_pool(&kb, None, None, false).unwrap();
@@ -1139,6 +1159,7 @@ mod tests {
         );
         let mined = MinedGaps {
             kb_fingerprint: pool.kb_fingerprint.clone(),
+            pool_digest: pool.digest(),
             zero_shadow: true,
             n_props: 4,
             n_profiles: pool.profiles.len(),
@@ -1194,6 +1215,7 @@ mod tests {
         };
         let mut mined = MinedGaps {
             kb_fingerprint: pool.kb_fingerprint.clone(),
+            pool_digest: pool.digest(),
             zero_shadow: true,
             n_props: 4,
             n_profiles: pool.profiles.len(),
@@ -1252,6 +1274,7 @@ mod tests {
         };
         let r1 = ScreenedReserve {
             kb_fingerprint: "fp".into(),
+            pool_digest: "test-pool".into(),
             zero_shadow: true,
             prop_ids: vec!["a".into(), "b".into()],
             summary: ScreenSummary::default(),
@@ -1268,6 +1291,7 @@ mod tests {
         };
         let r2 = ScreenedReserve {
             kb_fingerprint: "fp".into(),
+            pool_digest: "test-pool".into(),
             zero_shadow: true,
             prop_ids: vec!["a".into(), "b".into()],
             summary: ScreenSummary::default(),
@@ -1293,6 +1317,9 @@ mod tests {
             merged.theorem_opportunities[0].sample_triples,
             vec!["t1", "t2"]
         );
+        let mut r_bad = merged.clone();
+        r_bad.pool_digest = "another-pool".into();
+        assert!(merge_reserves(&[merged.clone(), r_bad]).is_err());
         let mut r_bad = merged.clone();
         r_bad.zero_shadow = false;
         assert!(merge_reserves(&[merged, r_bad]).is_err());
