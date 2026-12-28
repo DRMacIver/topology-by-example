@@ -202,6 +202,8 @@ rules:
 - {rule: 'EG => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_escapingGuess}
 - {rule: 'EG => ~A', theorem: TopologyByExample.UniverseRules.EG_imp_not_A}
 - {rule: 'EG => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_escapingGuess}
+- {rule: 'SP => BL', theorem: TopologyByExample.ConeSpaces.SlalomProperty.boundedLocalization}
+- {rule: 'BL, dominating-number-aleph-one => SP', theorem: TopologyByExample.ConeSpaces.slalomProperty_of_boundedLocalization}
 - {rule: 'BL => LB', theorem: TopologyByExample.SetTheory.BoundedLocalization.oneBoundLocalization}
 - {rule: 'LB => ~Tr', theorem: TopologyByExample.OpenProblems.Solutions.RemainderSlaloms.exists_not_isTrivial_of_oneBoundLocalization}
 - {rule: 'SR => J', theorem: TopologyByExample.UniversePrinciple.SR_imp_J}
@@ -486,24 +488,27 @@ families:
   trees: [true, false]
   args: [power, tree]
   cases:
-  - {cell: '1', theorem: TopologyByExample.Forcing.exists_mathias_cohen_ladder, also: 'C2, UL'}
-  - {cell: '2B', theorem: TopologyByExample.Forcing.exists_mathias_ladder, also: 'C2, UL'}
-  - {cell: '3', theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_ladder, also: 'C2, UL'}
-  - {cell: '4', theorem: TopologyByExample.Forcing.exists_bigFamilies_ladder, also: 'C2, UL'}
-  - {cell: '5', theorem: TopologyByExample.Forcing.exists_hechler_ladder, also: 'C2, UL'}
-  - {cell: '6B', theorem: TopologyByExample.Forcing.exists_laver_ladder, also: 'C2, UL'}
-  - {cell: '7', theorem: TopologyByExample.Forcing.exists_narrow_ladder, also: 'C2, UL'}
-  - {cell: '8', theorem: TopologyByExample.Forcing.exists_cohen_ladder, also: 'C2, UL'}
-  - {cell: '10', theorem: TopologyByExample.Forcing.exists_miller_ladder, also: 'C2, UL'}
-  - {cell: '11', theorem: TopologyByExample.Forcing.exists_promise_wide_ladder, also: 'C2, UL'}
-  - {cell: '11P', theorem: TopologyByExample.Forcing.exists_wide_ladder, also: 'C2, UL'}
-  - {cell: '12', theorem: TopologyByExample.Forcing.exists_promise_ladder, also: 'C2, UL, SP'}
-  - {cell: '12P', theorem: TopologyByExample.Forcing.exists_sacks_ladder, also: 'C2, UL, SP'}
+  - {cell: '1', theorem: TopologyByExample.Forcing.exists_mathias_cohen_ladder, also: 'C2, UL, CD'}
+  - {cell: '2B', theorem: TopologyByExample.Forcing.exists_mathias_ladder, also: 'C2, UL, CD, BL'}
+  - {cell: '3', theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_ladder, also: 'C2, UL, CD'}
+  - {cell: '4', theorem: TopologyByExample.Forcing.exists_bigFamilies_ladder, also: 'C2, UL, CD'}
+  - {cell: '5', theorem: TopologyByExample.Forcing.exists_hechler_ladder, also: 'C2, UL, CD'}
+  - {cell: '6B', theorem: TopologyByExample.Forcing.exists_laver_ladder, also: 'C2, UL, CD, BL'}
+  - {cell: '7', theorem: TopologyByExample.Forcing.exists_narrow_ladder, also: 'C2, UL, CD'}
+  - {cell: '8', theorem: TopologyByExample.Forcing.exists_cohen_ladder, also: 'C2, UL, CD'}
+  - {cell: '9', theorem: TopologyByExample.Forcing.exists_splitting_miller_ladder, also: 'C2, UL, CD, LB'}
+  - {cell: '10', theorem: TopologyByExample.Forcing.exists_miller_ladder, also: 'C2, UL, CD, BL'}
+  - {cell: '11', theorem: TopologyByExample.Forcing.exists_promise_wide_ladder, also: 'C2, UL, CD'}
+  - {cell: '11P', theorem: TopologyByExample.Forcing.exists_wide_ladder, also: 'C2, UL, CD'}
+  - {cell: '12', theorem: TopologyByExample.Forcing.exists_promise_ladder, also: 'C2, UL, CD, SP'}
+  - {cell: '12P', theorem: TopologyByExample.Forcing.exists_sacks_ladder, also: 'C2, UL, CD, SP'}
 
 # A profile names all thirteen values. The switches in args use the actual
 # Boolean values of the exact properties, e.g. X for power and O for no tree.
 # Records without a profile claim just the explicit conjunction.
 joint:
+- {theorem: TopologyByExample.Forcing.exists_ch_tree_ladder, profile: realised_continuumHypothesis_tree, also: 'UL, CD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_predictions_separation, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_signed_qset_localization, profile: realised_signed_qset_noTree, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_random_qset_continuum, profile: realised_capture_random_qset, also: 'C2'}
 - {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'CV, C2', project: skipThird}

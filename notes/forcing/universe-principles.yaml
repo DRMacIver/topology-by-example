@@ -170,6 +170,8 @@ rules:
 - {rule: 'EG => ~K', kind: lean}
 - {rule: 'EG => ~N', kind: lean}
 - {rule: 'EG => SO', kind: lean}
+- {rule: 'SP => BL', kind: lean}
+- {rule: 'BL, dominating-number-aleph-one => SP', kind: lean}
 - {rule: 'BL => LB', kind: lean}
 - {rule: 'LB => ~Tr', kind: lean}
 - {rule: 'LS => ~MG', kind: lean}

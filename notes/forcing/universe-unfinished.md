@@ -186,9 +186,12 @@ sequence $y$ of coded reals. This needs a limit theorem with $y$ as a further pa
 ### Uniformising ladders with a Souslin tree
 
 The [preservation proof](../../lean/TopologyByExample/Forcing/LadderRows/Souslin.lean)
-now gives UL in the 26 T companions of the known S profiles. The
-[common schedule](../../lean/TopologyByExample/Forcing/LadderRows/TwoIterands.lean)
-also covers two companion iterands. The capture profiles require separate arguments.
+now gives UL and a countably compact dense system in both tree variants
+and both powers of fourteen cells, including
+[cell 9](../../lean/TopologyByExample/Forcing/LadderRows/Splitting.lean).
+The [iteration without new reals](../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
+also gives both principles with CH and a Souslin tree. The capture
+profiles require separate arguments.
 
 This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.

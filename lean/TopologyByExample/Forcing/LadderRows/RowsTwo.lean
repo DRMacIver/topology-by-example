@@ -13,9 +13,13 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.Souslin
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
+import TopologyByExample.Forcing.HitSystems.BigRows
+import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.WideRows
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
@@ -27,8 +31,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 /-!
 # Ladder uniformisation in models obtained from two iterands
 
-Each construction gives models of `𝔠 = ℵ₂` with ladder uniformisation for both values
-of Souslin's hypothesis and both values of `2^ℵ₁ > 𝔠`.
+Each construction gives models of `𝔠 = ℵ₂` with ladder uniformisation and a countably
+compact dense system for both values of Souslin's hypothesis and both values of `2^ℵ₁ > 𝔠`.
 
 * Mathias and Cohen forcing give `ℵ₁ < 𝔰, 𝔟, cov(ℳ)`.
 * Filter Miller and Cohen forcing give `𝔟 = ℵ₁ < 𝔰, cov(ℳ)`.
@@ -46,13 +50,14 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing RowHitting UniverseProfile
-  PartitionPromise PartitionForcing.Different LadderPoset
+  PartitionPromise PartitionForcing.Different LadderPoset SubOstaszewski
 
 /-- **Mathias and Cohen forcing with ladder uniformisation**. -/
 theorem exists_mathias_cohen_ladder (power tree : Bool) :
     ∃ N : CTM.{u},
       (withoutQSet power tree false true true true true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier := by
   obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder_two.{u} tree
     mathiasIterSpec (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias)
@@ -60,6 +65,7 @@ theorem exists_mathias_cohen_ladder (power tree : Bool) :
     (fun M ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ addsReal_mathias _)
     (fun _ ↦ supplies_mathias.mono fun N _ h ↦ h ▸ preservesSouslin_mathias N)
     (fun M ↦ supplies_cohen_preservesSouslin M _ _)
+    le_rfl (fun _ ↦ supplies_mathias_keepsHit) (fun _ ↦ supplies_cohen_keepsHit _ _)
     (fun M E L S hCH hAll G hG ↦ by
       have hb := hAll.not_bounding hG supplies_mathias_addsDominating.cofinally_limit
       have hs := hAll.not_splitting hG supplies_mathias_addsUnsplit.cofinally_limit
@@ -76,7 +82,8 @@ theorem exists_mathias_cohen_ladder (power tree : Bool) :
 theorem exists_bigFamilies_cohen_ladder (power tree : Bool) :
     ∃ N : CTM.{u},
       (withoutQSet power tree false false true true true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier := by
   obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder_two.{u} tree
     FilterMiller.iterSpec (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun _ ↦ FilterMiller.supplies_isPicIn) (fun M ↦ supplies_cohen_isPicIn M _ _)
@@ -84,6 +91,7 @@ theorem exists_bigFamilies_cohen_ladder (power tree : Bool) :
     (fun _ ↦ FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ fun _ hH _ hT hTS ↦
       FilterMiller.fmPoset_souslin N hT hTS hH)
     (fun M ↦ supplies_cohen_preservesSouslin M _ _)
+    le_top (fun _ ↦ supplies_fmPoset_keepsHit) (fun _ ↦ supplies_cohen_keepsHit _ _)
     (fun M E L S hCH hAll G hG ↦ by
       have hs := hAll.not_splitting hG FilterMiller.supplies_addsUnsplit.cofinally_limit
       have hcov := hAll.not_meagreCovering hG
@@ -108,7 +116,8 @@ theorem exists_bigFamilies_cohen_ladder (power tree : Bool) :
 theorem exists_promise_wide_ladder (power tree : Bool) :
     ∃ N : CTM.{u},
       (withoutQSet power tree true false false false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier := by
   obtain ⟨M, E, L, S, G, hG, N, -, -, -, h⟩ := LadderPoset.exists_ladder_two.{u} tree
     (fun M ↦ promiseSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ wideSpec M aleph2In_mem isOrdinal_aleph2In)
@@ -117,6 +126,8 @@ theorem exists_promise_wide_ladder (power tree : Bool) :
     (fun M ↦ (supplies_promise_finitelyDecisive M _ _).mono fun _ _ ↦
       preservesSouslin_of_finitelyDecisive)
     (fun M ↦ supplies_wide_preservesSouslin M _ _)
+    le_top (fun _ ↦ (supplies_promise_keepsFull _ _).mono fun _ _ ↦ keepsHit_top.mpr)
+    (fun _ ↦ (supplies_wide_keepsFull _ _).mono fun _ _ ↦ keepsHit_top.mpr)
     (fun M E L S hCH hAll G hG ↦ .of_dominating
       ((bounding_iteration hAll.proper (fun _ hγ _ hK _ hH ↦ S.mixedTwo_stage (Φ := GivesBounding)
         (supplies_promise_givesBounding M _ _) (supplies_wide_givesBounding M _ _)

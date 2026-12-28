@@ -822,8 +822,13 @@ def main():
         if not args.sections or "compact-inputs" in args.sections:
             mods = sorted(set(mods) | {compact_profiles.MODULE})
         if not args.sections or "universe-joint" in args.sections:
-            # The escaping-guess model is a solution module outside the main library.
-            mods = sorted(set(mods) | {"TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Model"})
+            # Some model statements live in solutions outside the main library.
+            mods = sorted(set(mods) | {
+                "TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Model",
+                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingHechlerRow",
+                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingNonMeagreRow",
+                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingRows",
+            })
         expected_dense = (
             {slice_lean_name(s): dense_inputs(c, s) for s in c.slices.values() if s.lean}
             if not args.sections and not args.only

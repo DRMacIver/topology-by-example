@@ -385,9 +385,9 @@ def test_joint_families(tables):
         assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
         assert check["target"].count("∃") == 1
     ladders = [lean.realised[key] for key in checks if "_ladder (" in key]
-    assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 52
-    assert all(m["UL"] and not m["F"] for m in ladders)
-    assert sum(not m["O"] and not m["Hp"] for m in ladders) == 26
+    assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 57
+    assert all(m["UL"] and m["CD"] and not m["F"] for m in ladders)
+    assert sum(not m["O"] and not m["Hp"] for m in ladders) == 29
     for check in checks.values():
         if "UnpredictabilityPrincipleIn" in check["target"]:
             assert "¬ TopologyByExample.Forcing.CoherentNormality.UnpredictabilityPrincipleIn" not in check["target"]
@@ -430,8 +430,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1218,
-        ("refuted", "checked"): 50,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1222,
+        ("refuted", "checked"): 46,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -457,12 +457,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15499, "ordinary": 11, "checked": 1438, "paper": 153,
+        "lean": 15601, "ordinary": 11, "checked": 1336, "paper": 153,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 939
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 425
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 433
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -514,7 +514,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 27, 3: 960}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 27, 3: 959}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
