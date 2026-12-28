@@ -22,8 +22,8 @@ result `𝔡 = non(ℳ) = ℵ₁`, the continuum is `ℵ₂`, and point-countabl
 omit points. A further extension by a Souslin tree removes the uncountable `Q`-sets, and it adds
 no partition of Cantor space into `ℵ₁` closed sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -65,21 +65,8 @@ theorem SouslinPairIn.exists_extension_noPartition (M : CTM.{u}) (h : SouslinPai
     ∃ N : CTM.{u}, RemovesQSets M.carrier N.carrier ∧ ¬ClosedPartitionIn N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
   obtain ⟨G, hG, -⟩ := exists_generic M (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
-  exact ⟨M.extend _ hG, {
-    ch := souslinTree_chIn_iff M hS hSS hG
-    power := souslinTree_powerAleph1EqContinuumIn_iff M hS hSS hG
-    splitting := souslinTree_splittingNumberEqAleph1In_iff M hS hSS hG
-    tower := souslinTree_towerNumberEqAleph1In M hS hSS hG
-    bounding := souslinTree_boundingNumberEqAleph1In_iff M hS hSS hG
-    dominating := souslinTree_dominatingNumberEqAleph1In_iff M hS hSS hG
-    covering := souslinTree_meagreCoveringEqAleph1In_iff M hS hSS hG
-    uniformity := souslinTree_meagreUniformityEqAleph1In_iff M hS hSS hG
-    noQSet := souslinTree_not_existsQSetIn M hS hSS hG
-    not_borel := fun h h' ↦ h (borelIn_of_souslinTree M hS hSS hG h')
-    borel := fun hb h ↦ souslinTree_borelIn M hS hSS hG h hb
-    souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT hTT hc hG⟩
-    partition := souslinTree_closedPartitionIn M hS hSS hG }, ha.not_closedPartitionIn M hS hSS hG⟩
+  exact ⟨M.extend _ hG, RemovesQSets.of_pair M hS hSS hG hT hTT hc,
+    ha.not_closedPartitionIn M hS hSS hG⟩
 
 namespace UniverseProfile
 

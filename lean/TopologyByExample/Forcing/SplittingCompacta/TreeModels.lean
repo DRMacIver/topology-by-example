@@ -24,8 +24,8 @@ trees whose product is ccc, by forcing with one of them. Take both trees in a co
 Then they belong to the ground model over which Cohen or random reals are added, and the
 extension by the tree has `𝔠` splitting reals with countable supports.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -81,21 +81,7 @@ theorem PairOver.exists_extension (V : CTM.{u}) (h : PairOver M V.carrier) (hMV 
     ∃ N : CTM.{u}, RemovesQSets V.carrier N.carrier ∧ SupportedSplittingIn N.carrier := by
   obtain ⟨S, hSM, T, hSc, hS, hT, hSS, hTT, hc⟩ := h
   obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
-  exact ⟨V.extend _ hG, {
-    ch := souslinTree_chIn_iff V hS hSS hG
-    power := souslinTree_powerAleph1EqContinuumIn_iff V hS hSS hG
-    splitting := souslinTree_splittingNumberEqAleph1In_iff V hS hSS hG
-    tower := souslinTree_towerNumberEqAleph1In V hS hSS hG
-    bounding := souslinTree_boundingNumberEqAleph1In_iff V hS hSS hG
-    dominating := souslinTree_dominatingNumberEqAleph1In_iff V hS hSS hG
-    covering := souslinTree_meagreCoveringEqAleph1In_iff V hS hSS hG
-    uniformity := souslinTree_meagreUniformityEqAleph1In_iff V hS hSS hG
-    noQSet := souslinTree_not_existsQSetIn V hS hSS hG
-    not_borel := fun h h' ↦ h (borelIn_of_souslinTree V hS hSS hG h')
-    borel := fun hb h ↦ souslinTree_borelIn V hS hSS hG h hb
-    souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree V _ hT hTT hc hG⟩
-    partition := souslinTree_closedPartitionIn V hS hSS hG },
+  exact ⟨V.extend _ hG, RemovesQSets.of_pair V hS hSS hG hT hTT hc,
     hs.souslinTree V hMV h1 hSM hSc hS hSS hG⟩
 
 /-- Adding `ℵ₂` random reals to a model with a code of a pair. -/
