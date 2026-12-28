@@ -12,9 +12,7 @@ import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.FiniteNorm.Localize
-import TopologyByExample.Forcing.FiniteNorm.Real
-import TopologyByExample.Forcing.FiniteNorm.Souslin
+import TopologyByExample.Forcing.FiniteNorm.Schedule
 import TopologyByExample.Forcing.HitSystems.CreatureRows
 import TopologyByExample.Forcing.HitSystems.GoodFamilies
 import TopologyByExample.Forcing.Universe.Partition
@@ -47,16 +45,9 @@ localize functions and keep full systems. -/
 theorem FiniteNorm.exists_unsplitIteration_keepsHit (M : CTM.{u}) :
     ∃ U : FiniteNorm.UnsplitIteration M (widths M.carrier) (CreatureQSet.Bound M.carrier),
       Supplies U.T (KeepsHit ⊤) := by
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  refine ⟨.ofDescribed (fkDescribed M.carrier) (fun t ht ↦ small_trans
-    (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular omega_mem_aleph2 omega_small) ht)
-    (hasInjectionIn_trans (finSeqs_mem_of_mem hω) hω aleph1In_mem isCountableIn_finSeqs_omega
-      (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)))
-    fun N hN _ _ _ _ ↦ ⟨fkPoset_isPicIn, fkPoset_almostBounding, fkPoset_souslin N,
-      fkPoset_localizes hN, fkPoset_addsUnsplit N⟩, ?_⟩
-  have h (N : CTM.{u}) : KeepsHit ⊤ N (fkPoset N.carrier) := fun T hT hd hf H hH ↦
+  refine ⟨FiniteNorm.unsplitIteration M, FiniteNorm.supplies_fk ?_⟩
+  exact fun N T hT hd hf H hH ↦
     isHitIn_top.mpr (fkPoset_isFullIn N hT hd (isHitIn_top.mp hf) hH)
-  exact (fkDescribed M.carrier).supplies_spec (empty_mem _) fun N _ _ _ _ _ ↦ h N
 
 /-- **An uncountable `Q`-set with `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, a Souslin tree and a countably compact
 dense system.** The model satisfies `𝔠 = ℵ₂`. -/

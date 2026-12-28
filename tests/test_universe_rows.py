@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 270, "±†": 1, "+": 103, "+†": 4, "−": 255, "?": 182,
+        "Y": 108, "N": 491, "±": 274, "±†": 1, "+": 103, "+†": 4, "−": 251, "?": 182,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}

@@ -587,6 +587,7 @@ families:
   - {cell: '2B', theorem: TopologyByExample.Forcing.exists_mathias_ladder, also: 'C2, UL, CD, BL'}
   - {cell: '3', theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_ladder, also: 'C2, UL, CD'}
   - {cell: '4', theorem: TopologyByExample.Forcing.exists_bigFamilies_ladder, also: 'C2, UL, CD'}
+  - {cell: '4', theorem: TopologyByExample.TrivialGluing.exists_unsplit_random, also: 'C2, AI'}
   - {cell: '5', theorem: TopologyByExample.Forcing.exists_hechler_ladder, also: 'C2, UL, CD'}
   - {cell: '6B', theorem: TopologyByExample.Forcing.exists_laver_ladder, also: 'C2, UL, CD, BL'}
   - {cell: '7', theorem: TopologyByExample.Forcing.exists_narrow_ladder, also: 'C2, UL, CD'}

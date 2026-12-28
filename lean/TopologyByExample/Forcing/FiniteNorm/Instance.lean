@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.AlternateTrees
-import TopologyByExample.Forcing.FiniteNorm.Localize
-import TopologyByExample.Forcing.FiniteNorm.Real
-import TopologyByExample.Forcing.FiniteNorm.Souslin
+public import TopologyByExample.Forcing.FiniteNorm.Schedule
 
 /-!
 # Unsplit reals and `Q`-sets
@@ -34,13 +32,7 @@ open CreatureTower CreatureQSet
 localize functions. -/
 theorem nonempty_unsplitIteration (M : CTM.{u}) :
     Nonempty (UnsplitIteration M (widths M.carrier) (CreatureQSet.Bound M.carrier)) := by
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  exact ⟨.ofDescribed (fkDescribed M.carrier) (fun t ht ↦ small_trans
-    (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular omega_mem_aleph2 omega_small) ht)
-    (hasInjectionIn_trans (finSeqs_mem_of_mem hω) hω aleph1In_mem isCountableIn_finSeqs_omega
-      (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)))
-    fun N hN _ _ _ _ ↦ ⟨fkPoset_isPicIn, fkPoset_almostBounding, fkPoset_souslin N,
-      fkPoset_localizes hN, fkPoset_addsUnsplit N⟩⟩
+  exact ⟨unsplitIteration M⟩
 
 /-- It is consistent that `𝔟 = cov(ℳ) = ℵ₁ < 𝔰` with `2^ℵ₁ = 𝔠`, and that there are an uncountable
 `Q`-set and a Souslin tree. -/
