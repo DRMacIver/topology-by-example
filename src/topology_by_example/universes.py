@@ -325,12 +325,16 @@ class Universe:
             if level(item) <= self.level:
                 add(item["id"], dict(self.literals(item["values"])))
         for item in self.tables.joint:
-            # The model of this theorem has the profile of another theorem and further values.
-            values = dict(found[item["profile"]])
+            # A partial statement can give principles without fixing a whole profile.
+            key = item["theorem"]
+            values = {}
+            if "profile" in item:
+                values = dict(found[item["profile"]])
+                key += f" ({item['profile']})"
             for code, sign in self.literals(item["also"]):
                 if values.setdefault(code, sign) != sign:
                     raise ValueError(f"{item['theorem']} reverses {code} in {item['profile']}")
-            add(f"{item['theorem']} ({item['profile']})", values)
+            add(key, values)
         return found
 
     @cached_property

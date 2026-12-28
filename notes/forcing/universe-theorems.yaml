@@ -101,6 +101,11 @@ rules:
 - {rule: 'D2 => S2', theorem: TopologyByExample.UniverseProperty.D2_imp_S2}
 - {rule: 'D2, Hu => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_Hu_imp_not_Mp}
 - {rule: 'D2, R => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_R_imp_not_Mp}
+- {rule: 'LS => RC', theorem: TopologyByExample.SplittingCompacta.SupportedSplitting.reapingNumber_eq}
+- {rule: 'RC, ~BN => ~MR', theorem: TopologyByExample.UniversePrinciple.RC_and_not_BN_imp_not_MR}
+- {rule: 'C2, ~MR => RC', theorem: TopologyByExample.UniversePrinciple.C2_and_not_MR_imp_RC}
+- {rule: 'BE => RC', theorem: TopologyByExample.UniversePrinciple.BE_imp_RC}
+- {rule: 'NE => RC', theorem: TopologyByExample.UniversePrinciple.NE_imp_RC}
 - {rule: 'RC => ~Mp', theorem: TopologyByExample.UniverseProperty.RC_imp_not_Mp}
 - {rule: 'T, V => ~Al', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Al}
 - {rule: 'T, V => ~Mp', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Mp}
@@ -585,8 +590,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_separation, profile: 'realised_hechler_power', also: 'C2, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_separation, profile: 'realised_all_large', also: 'C2, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_noTree_separation, profile: 'realised_all_large_noTree', also: 'C2, MG, GK, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_aleph2_splittingColumns, profile: '2', also: 'SC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_alephOmega_splittingColumns, profile: '3', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_aleph2_splittingColumns, also: '~BN, C2, ~X, D, ~Hu, ~C, ~TC, Me, R, ~M, ~Dia, ~O, LS, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_alephOmega_splittingColumns, also: '~BN, ~C2, ~X, ~Hu, ~C, ~TC, ~Dia, ~O, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_cohen_splittingColumns, profile: 'realised_cohen', also: 'SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_miller_splittingColumns, profile: '13', also: 'BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_sacks_splittingColumns, profile: 'B', also: 'SP, BL, SC'}
@@ -594,24 +599,24 @@ joint:
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_miller_noTree_splittingColumns, profile: 'realised_miller_noTree', also: 'C2, BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_sacks_splittingColumns, profile: 'realised_sacks', also: 'C2, SP, BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_sacks_noTree_splittingColumns, profile: 'realised_sacks_noTree', also: 'C2, SP, BL, SC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_principles, profile: realised_random, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_principles, profile: realised_random_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_principles, profile: realised_random_cohen, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_principles, profile: realised_random_cohen_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_principles, profile: realised_random_bounding, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_principles, profile: realised_random_bounding_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_principles, profile: realised_fsRandom, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_principles, profile: realised_fsRandom_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_not_principles, profile: realised_random, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_not_principles, profile: realised_random_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_not_principles, profile: realised_random_cohen, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_not_principles, profile: realised_random_cohen_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_not_principles, profile: realised_random_bounding, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_not_principles, profile: realised_random_bounding_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_not_principles, profile: realised_fsRandom, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_power_not_principles, profile: realised_fsRandom_power, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_not_principles, profile: realised_random_martin, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_not_principles, profile: realised_random_keeping, also: 'C2, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_principles, profile: realised_random, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_principles, profile: realised_random_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_principles, profile: realised_random_cohen, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_principles, profile: realised_random_cohen_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_principles, profile: realised_random_bounding, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_principles, profile: realised_random_bounding_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_principles, profile: realised_fsRandom, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_principles, profile: realised_fsRandom_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_not_principles, profile: realised_random, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_not_principles, profile: realised_random_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_not_principles, profile: realised_random_cohen, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_not_principles, profile: realised_random_cohen_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_not_principles, profile: realised_random_bounding, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_not_principles, profile: realised_random_bounding_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_not_principles, profile: realised_fsRandom, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_power_not_principles, profile: realised_fsRandom_power, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_not_principles, profile: realised_random_martin, also: 'C2, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_not_principles, profile: realised_random_keeping, also: 'C2, ~MG, ~MB, ~SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_not_principles, profile: realised_random_martin_power, also: '~C2, ~MG, ~SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_not_principles, profile: realised_random_keeping_power, also: '~C2, ~MG, ~SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_tree_grouping, profile: realised_laver, also: 'C2, BL, MG, SH'}
@@ -828,27 +833,27 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformisingTower, profile: realised_qSet_noPartition_uniformity, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_noSouslin, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_uniformity, also: 'C2, UT'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_randomReadings, profile: realised_random, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, RR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_randomReadings, profile: realised_random, also: 'C2, NE, ~MG, ~MB, ~SH, RR'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_noTree_smallHitting, profile: realised_laver_noTree, also: 'C2, BL, MG, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_noTree_smallHitting, profile: realised_laver_noTree_power, also: 'C2, BL, MG, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_smallHitting, profile: realised_hechler_noTree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_smallHitting, profile: realised_hechler_noTree_power, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_tree_smallHitting, profile: realised_hechler, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_tree_smallHitting, profile: realised_hechler_power, also: 'C2, SH'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_splittingDiamond, profile: realised_random, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_splittingDiamond, profile: realised_random_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_splittingDiamond, profile: realised_random_cohen, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_splittingDiamond, profile: realised_random_cohen_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_splittingDiamond, profile: realised_random_bounding, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_splittingDiamond, profile: realised_random_bounding_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_splittingDiamond, profile: realised_random, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_splittingDiamond, profile: realised_random_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_splittingDiamond, profile: realised_random_cohen, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_splittingDiamond, profile: realised_random_cohen_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_splittingDiamond, profile: realised_random_bounding, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_splittingDiamond, profile: realised_random_bounding_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_splittingDiamond, profile: realised_random_martin, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_splittingDiamond, profile: realised_random_keeping, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_splittingDiamond, profile: realised_random, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_splittingDiamond, profile: realised_random_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_splittingDiamond, profile: realised_random_cohen, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_splittingDiamond, profile: realised_random_cohen_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_splittingDiamond, profile: realised_random_bounding, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_splittingDiamond, profile: realised_random_bounding_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_splittingDiamond, profile: realised_random, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_splittingDiamond, profile: realised_random_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_splittingDiamond, profile: realised_random_cohen, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_splittingDiamond, profile: realised_random_cohen_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_splittingDiamond, profile: realised_random_bounding, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_splittingDiamond, profile: realised_random_bounding_power, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_splittingDiamond, profile: realised_random_martin, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_splittingDiamond, profile: realised_random_keeping, also: 'C2, NE, ~MG, ~MB, ~SH, DP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_splittingDiamond, profile: realised_random_martin_power, also: '~C2, NE, NU, ~MG, ~SH, DP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_splittingDiamond, profile: realised_random_keeping_power, also: '~C2, NE, NU, ~MG, ~SH, DP'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_noSouslin_cohen_towerFamily, profile: realised_noSouslin_cohen, also: 'C2, TF'}
@@ -860,10 +865,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_splitting_qset_noTree_filled, profile: realised_hechler_qset_noTree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_hechler_not_hitting, profile: realised_hechler_noTree, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_hechler_not_hitting, profile: realised_hechler_noTree_power, also: 'C2, ~HS'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_readings, profile: realised_random_cohen, also: '~C2, NE, ~NU, CR'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_readings, profile: realised_random_bounding, also: '~C2, NE, ~NU, CR'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_readings, profile: realised_random_martin, also: '~C2, NE, ~NU, CR'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_readings, profile: realised_random_keeping, also: '~C2, NE, ~NU, CR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_readings, profile: realised_random_cohen, also: '~C2, NE, NU, CR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_readings, profile: realised_random_bounding, also: '~C2, NE, NU, CR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_readings, profile: realised_random_martin, also: '~C2, NE, NU, CR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_readings, profile: realised_random_keeping, also: '~C2, NE, NU, CR'}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller, also: 'C2, BL, MR, MG, MB, SE, ~UC, SC, DP, FG'}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller_power, also: 'C2, BL, MR, MG, MB, SE, ~UC, ~SC, DP, FG'}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks, also: 'C2, SP, BL, SE, ~UC, SC, DP, FG'}
@@ -964,10 +969,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_noTree_automorphismsInduced, profile: realised_narrow_noTree_power, also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_tree_automorphismsInduced, profile: realised_fsRandom, also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_tree_automorphismsInduced, profile: realised_fsRandom_power, also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_noPartition_power_supportedSplitting, profile: realised_noPartition_uniformity_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_noPartition_supportedSplitting, profile: realised_noPartition_uniformity, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_noPartition_power_supportedSplitting, profile: realised_noPartition_uniformity_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_compactDenseSystem, profile: realised_hechler_qset_tree, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_qset_freeOrBounded, profile: realised_qset_narrow_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
@@ -1092,18 +1097,18 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_sacks_noTree_splittingDiamond, profile: realised_sacks_noTree_power, also: 'C2, DP, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_splittingDiamond, profile: realised_noPartition_noTree, also: 'C2, DP, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_splittingDiamond, profile: realised_noPartition_noTree_power, also: 'C2, DP, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_avoiding_readings, profile: realised_noPartition_uniformity, also: '~C2, NE, NU, CR'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.holds_noSouslin_narrow_compactLSpace, profile: realised_noSouslin_narrow, also: 'CL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree, also: 'C2, DP, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree_power, also: 'C2, DP, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree, also: 'C2, DP, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_miller_power_noTree_splittingDiamond, profile: realised_miller_noTree_power, also: 'C2, DP, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_noTree_splitting, profile: realised_laver_noTree, also: 'C2, LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_noTree_splitting, profile: realised_laver_noTree_power, also: 'C2, LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_reaping, profile: realised_filterMiller, also: 'C2, MR'}
@@ -1174,10 +1179,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_noTree_compact, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_noTree_compact, profile: realised_qSet_noPartition_noSouslin, also: 'C2, CD'}
 - {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_tree_towerFamily, profile: realised_hechler_qset_tree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_noTree_towerFamily, profile: realised_hechler_qset_noTree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_noTree_towerFamily, profile: realised_hechler_noTree, also: 'C2, TF'}

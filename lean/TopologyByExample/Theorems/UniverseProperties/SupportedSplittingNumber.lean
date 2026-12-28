@@ -9,14 +9,18 @@ public import TopologyByExample.Theorems.SplittingCompacta.Supports
 public import TopologyByExample.Axioms.SetTheoryFoundation
 
 /-!
-# The splitting principle and the splitting number
+# The splitting and reaping numbers from splitting reals with supports
 
 The principle `SupportedSplitting` implies that the splitting number is `ℵ₁`. Every infinite set of
 natural numbers is a set of first differences of countable data. The reals of the principle whose
 indices avoid the supports of these data split it, so any `ℵ₁` of the reals are a splitting family.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+For a family of fewer than continuum many infinite sets the union of all the exceptions has
+size less than the continuum. A real indexed outside it splits the entire family, so the
+reaping number is the continuum.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -74,5 +78,25 @@ theorem SupportedSplitting.splittingNumber_eq (h : SupportedSplitting) :
     have := (le_aleph0_iff_set_countable.mpr (hA.mono hc))
     exact aleph0_lt_aleph_one.not_ge (hT ▸ this)
   exact ⟨r i, mem_image_of_mem r hiT, hs i hiA⟩
+
+/-- Splitting reals with supports imply `𝔯 = 𝔠`, even when the continuum is singular. -/
+theorem SupportedSplitting.reapingNumber_eq (h : SupportedSplitting) :
+    reapingNumber = 𝔠 := by
+  obtain ⟨I, r, N, ⟨f, hf⟩, hN, hr, -⟩ := h
+  refine le_antisymm reapingNumber_le_continuum (le_of_not_gt fun hlt ↦ ?_)
+  obtain ⟨B, ⟨hinf, hR⟩, hB⟩ := reapingNumber_exists_witness
+  choose A hA hs using fun b : B ↦ exists_countable_splitsSet hN hr (hinf b b.property)
+  have hsmall : #(⋃ b : B, A b) < 𝔠 := (mk_iUnion_le A).trans_lt
+    (mul_lt_of_lt aleph0_le_continuum (hB.trans_lt hlt)
+      ((ciSup_le' fun b ↦ le_aleph0_iff_set_countable.mpr (hA b)).trans_lt aleph0_lt_continuum))
+  obtain ⟨i, hi⟩ : ∃ i : I, i ∉ ⋃ b : B, A b := by
+    by_contra! hall
+    rw [eq_univ_of_forall hall, mk_univ] at hsmall
+    exact hsmall.not_ge (mk_set_nat.symm.trans_le (mk_le_of_injective hf))
+  have split (b : Set ℕ) (hb : b ∈ B) : SplitsSet (r i) b :=
+    hs ⟨b, hb⟩ i fun h ↦ hi (mem_iUnion.mpr ⟨⟨b, hb⟩, h⟩)
+  obtain ⟨b, hb⟩ : B.Nonempty := mk_set_ne_zero_iff.mp
+    ((aleph0_pos.trans aleph0_lt_aleph_one).trans_le (aleph_one_le_reapingNumber.trans hB.ge)).ne'
+  exact hR ⟨r i, (split b hb).1.mono inter_subset_right, split⟩
 
 end TopologyByExample.SplittingCompacta
