@@ -1470,6 +1470,7 @@ public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Iteration
 public import TopologyByExample.Forcing.EfimovSpace.Model
 public import TopologyByExample.Forcing.EfimovSpace.Persist
+public import TopologyByExample.Forcing.EfimovSpace.QRows
 public import TopologyByExample.Forcing.EfimovSpace.Separate
 public import TopologyByExample.Forcing.EfimovSpace.SortedBook
 public import TopologyByExample.Forcing.EfimovSpace.SortedRows

@@ -1106,6 +1106,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_sorted, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_traces, profile: realised_noSouslin_cohen, also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_narrow, profile: realised_noSouslin_narrow, also: 'C2, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_labelled, profiles: [realised_qset_tree, realised_qset_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [M, O], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_tree, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_qSet, profile: realised_tower_qset_tree, also: 'C2, IS, RS'}
