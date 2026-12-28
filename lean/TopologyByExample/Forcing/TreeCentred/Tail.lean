@@ -1,0 +1,121 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.FreeHechler.Souslin
+public import TopologyByExample.Forcing.HereditaryRows.StageFilters
+public import TopologyByExample.Forcing.MixedIteration.CccOrder
+public import TopologyByExample.Forcing.TreeCentred.Obstacles
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.FormulaMeta.Lib
+import TopologyByExample.Forcing.FormulaMeta.Tactic
+import TopologyByExample.Forcing.HereditaryRows.FreeReduction
+import TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.SouslinFree.Ground
+
+/-!
+# Destroying a Souslin order with a free set forcing
+
+A Souslin order may have a root. Removing the pairs starting in a countable
+initial segment gives a thin subrelation, so the corresponding free set order
+is ccc. The uncountable free set it adds contains an uncountable antichain
+for the original order.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing.PnRows
+
+open TransitiveModel TreePoset FreePoset
+
+/-- A free set forcing for a nonempty thin subrelation agreeing with `S`
+above a countable initial segment. -/
+@[expose] def FreeTail (V : Set ZFSet.{u}) [TransitiveModel V] (R S : ZFSet.{u}) : Prop :=
+  ∃ T ∈ V, T ≠ ∅ ∧ T ⊆ S ∧ Thin V T ∧
+    (∃ γ ∈ aleph1In V, ∀ x ∈ aleph1In V, ∀ y ∈ aleph1In V,
+      x ∉ γ → ZFSet.pair x y ∈ S → ZFSet.pair x y ∈ T) ∧
+    ∃ e ∈ V, IsCopy (freeParts V T) (promises V T) R (aleph1In V) e
+
+theorem uniform_freeTail : Uniform.{u} fun V _ ρ ↦ FreeTail V (ρ 0) (ρ 1) := by
+  unfold FreeTail promises
+  uform_auto [uniform_isCopy, uniform_thin, term_free, term_bounded, term_fin]
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {R S : ZFSet.{u}}
+
+/-- Under CH every Souslin order admits a free set iteration step. -/
+theorem IsSouslinOrder.exists_freeTail (h : IsSouslinOrder V (aleph1In V) S)
+    (hS : S ∈ V) (hCH : CHIn V) :
+    ∃ R ∈ V, R ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧ FreeTail V R S := by
+  obtain ⟨T, ht, hts, z, hz, hzo, hzc, hst⟩ := exists_thin hS fun _ ↦ h.countable_bounded
+  obtain ⟨γ, hγ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hz hzo hzc
+  have tail : ∀ x ∈ aleph1In V, ∀ y ∈ aleph1In V, x ∉ γ → ZFSet.pair x y ∈ S →
+      ZFSet.pair x y ∈ T := fun x hx y hy hn hp ↦
+    hst x hx y hy (h.mem hp).2.2 (fun hz ↦ hn (hb x hz)) hp
+  obtain ⟨y, hy, -, hp⟩ := h.above γ hγ γ hγ
+  have hn : T ≠ ∅ := fun he ↦ ZFSet.notMem_empty _ (he ▸ tail γ hγ y hy (ZFSet.mem_irrefl γ) hp)
+  obtain ⟨R, hR, hs, hc⟩ := ht.exists_isCopy hCH
+  exact ⟨R, hR, hs, T, ht.mem, hn, hts, ht, ⟨γ, hγ, tail⟩, hc⟩
+
+/-- The free set order has a presentation with all obstructions chains of `S`. -/
+theorem FreeTail.presentation (h : FreeTail V R S) : ∃ z ∈ V, TreeCopy V S R z := by
+  obtain ⟨T, hT, hn, hs, ht, -, e, he, hc⟩ := h
+  have ha := freeParts_mem hT
+  have hb := promises_mem hT
+  exact ⟨_, pair_mem (pair_mem hT he) (pair_mem ha hb),
+    ⟨T, hT, e, he, _, ha, _, hb, rfl, .inr ⟨hn, ht, rfl, rfl, hc⟩⟩,
+    T, hT, e, he, _, ha, _, hb, rfl, hn, hs⟩
+
+theorem FreeTail.ccc (h : FreeTail V R S) (hs : R ⊆ ZFSet.prod (aleph1In V) (aleph1In V)) :
+    Book.IsCccOrder V (aleph1In V) R := by
+  obtain ⟨T, -, -, -, ht, -, e, he, hc⟩ := h
+  refine ⟨fun _ ↦ hc.refl, fun _ ↦ hc.le_zero, fun x y z hxy hyz ↦ ?_,
+    fun _ ↦ hc.countable_antichain ht he⟩
+  obtain ⟨hx, hy⟩ := ZFSet.pair_mem_prod.mp (hs hxy)
+  exact hc.trans hx hy (ZFSet.pair_mem_prod.mp (hs hyz)).2 hxy hyz
+
+variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+
+/-- Iterating free set orders on tails of all Souslin orders destroys all Souslin trees. -/
+theorem not_existsBinarySouslinTreeIn_of_freeTail
+    {Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → ZFSet.{u} → Prop}
+    (hB : B.SchedulesCompanions Q)
+    (hQ : ∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R S}, Q V R S →
+      IsSouslinOrder V (aleph1In V) S → FreeTail V R S)
+    (hg : ∀ α ∈ aleph2In M.carrier, B.Good α) (hG : IsGeneric (B.poset B.index_top) G) :
+    ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
+  rintro ⟨T, hT, hTS⟩
+  obtain ⟨S, hS, ht⟩ := exists_souslinOrder hT hTS
+  have h1 := B.aleph1_stage B.index_top hG
+  have hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := fun p hp ↦ by
+    obtain ⟨a, ha, b, hb, rfl, -⟩ := ht.lt p hp
+    exact h1 ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+  obtain ⟨α, hα, hK, -, -, hc⟩ := hB.exists_stage hG hS hSs hS hSs
+  have hm := Book.extend_mono B.index_top (B.index_lt hα)
+    (isOrdinal_aleph2In.isTransitive _ hα) hG hK
+  have ho := h1.trans (B.aleph1_stage (B.index_lt hα) hK).symm
+  obtain ⟨U, -, -, -, hu, ⟨γ, hγ, hsu⟩, e, he, hc⟩ := hQ hc (ho ▸ ht.anti hm)
+  obtain ⟨A, hA, hAO, hn, hf⟩ := Book.exists_free_set hG hα (hg α hα) hK hu he hc
+  rw [← ho] at hγ hsu
+  have hγ' := TransitiveModel.trans (aleph1In_mem (M := (M.extend _ hG).carrier)) hγ
+  have hd := sdiff_mem hA hγ'
+  have hd' := ht.countable_antichain hd (fun _ h ↦ hAO (ZFSet.mem_sdiff.mp h).1)
+    fun x hx y hy hp ↦ by
+      obtain ⟨hx, hnx⟩ := ZFSet.mem_sdiff.mp hx
+      have hy := (ZFSet.mem_sdiff.mp hy).1
+      exact hf _ hx _ hy (ht.mem hp).2.2 (hsu _ (hAO hx) _ (hAO hy) hnx hp)
+  refine hn (isCountableIn_of_subset hA (union_mem hd hγ') (fun x hx ↦ ?_)
+    (isCountableIn_union hd hγ' hd' (isCountableIn_of_mem_aleph1In hγ)))
+  by_cases h : x ∈ γ
+  exacts [ZFSet.mem_union.mpr (.inr h), ZFSet.mem_union.mpr (.inl (ZFSet.mem_sdiff.mpr ⟨hx, h⟩))]
+
+assert_standard_axioms IsSouslinOrder.exists_freeTail
+assert_standard_axioms not_existsBinarySouslinTreeIn_of_freeTail
+
+end TopologyByExample.Forcing.PnRows

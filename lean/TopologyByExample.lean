@@ -3545,6 +3545,7 @@ public import TopologyByExample.Forcing.TowerQSet.Realised
 public import TopologyByExample.Forcing.TowerQSet.Splitting
 public import TopologyByExample.Forcing.TowerQSet.Step
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
+public import TopologyByExample.Forcing.TreeCentred.Model
 public import TopologyByExample.Forcing.TreeNormality.AlephOneSeparated
 public import TopologyByExample.Forcing.TreeNormality.Canjar
 public import TopologyByExample.Forcing.TreeNormality.Extension

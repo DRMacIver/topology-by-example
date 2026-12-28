@@ -614,6 +614,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_ctm_diamondStat, also: 'DS', project: diamondStat}
 - {theorem: TopologyByExample.Forcing.OCAZFC.exists_ctm_oca_ma_aleph1, also: 'OC, MA, C2, ~X', project: openMartin}
 - {theorem: TopologyByExample.Forcing.exists_ctm_pfa_of_supercompact, also: 'PF, MA, O1, C2, ~X, TC', project: proper, supercompact: true}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_coveredNodes, profile: realised_hechler_noTree, also: 'C2, CV, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.exists_ch_ladder, profiles: [realised_continuumHypothesis_tree, realised_continuumHypothesis_souslinHypothesis], args: [O], also: 'UL, CD'}
