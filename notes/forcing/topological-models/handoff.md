@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 383 | Two models of the same exact profile with opposite signs |
-| One sign known | 277 | One model, including two conditional positive witnesses |
+| Independent | 384 | Two models of the same exact profile with opposite signs |
+| One sign known | 276 | One model, including two conditional positive witnesses |
 | Neither sign known | 155 | No witness recorded for either sign |
 
-All **982 of 1,414** settled questions have answers without a large
+All **983 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
 large tower number. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 432 gaps are. A fresh model in a column with one sign known
+show where the 431 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -59,8 +59,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 94 interpretation claims, 326 signed
-rules and 1,057 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 95 interpretation claims, 327 signed
+rules and 1,058 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -582,6 +582,52 @@ $R$ correctly is already bounded there. Indeed it remains an antichain
 in the final model and the bound there is a ground ordinal. Thus the
 test succeeds at a stage where $E$ is also available. The step generic
 meets all the sections, and its image generates the required filter.
+
+### A nonsequential compactum with Martin's axiom
+
+The [Dow compactum model](../../../lean/TopologyByExample/Forcing/DowCompacta/Models.lean)
+has $Co,C,K,N,¬A$ and $\mathfrak c=\aleph_2$. It supplies the opposite sign of A
+from the compact point model. The two constructions use different iterations.
+
+In the [space](../../../lean/TopologyByExample/Theorems/DowCompacta/Space.lean)
+there is a countable clopen neighbourhood $U_x$ for each $x<\omega_2$,
+containing only $x$ and earlier points. Removing a finite union of earlier
+neighbourhoods gives a local base. For each $y$, one can make such a removal
+so that every remaining point agrees with $x$ about membership in $U_y$.
+Induction gives compactness of each $U_x$. At the additional point $\infty$
+take complements of finite unions of these compact neighbourhoods.
+The original space is dense. No sequence of its points converges to
+$\infty$, since some $U_x$ meets every given countably infinite set in
+infinitely many points.
+
+To see [countable tightness](../../../lean/TopologyByExample/Theorems/DowCompacta/Pattern.lean)
+at $\infty$, suppose a set escapes every finite union but each countable
+subset is covered by one. Recursively take $x_i$ outside a finite union
+indexed by $F_i$ covering all the earlier $x_j$, for $i<\omega_1$. Choose
+a bounded initial segment containing the points and the indices. There
+is a countable colouring of the pairs $(x,y)$ with $x\notin U_y$ there.
+Two pairs $(x,y),(a,b)$ of the same colour satisfy $x\notin U_b$.
+At two different indices the same finite set of colours occurs on
+$\{(x_i,y):y\in F_i\}$. The later finite union then misses the earlier
+point, a contradiction.
+
+The [iteration](../../../lean/TopologyByExample/Forcing/DowCompacta/Acceptance.lean)
+interleaves three kinds of stages. Colouring stages specialise the earlier
+square at limits. Block stages give the next row from finite approximations
+with promises to avoid points or entire rows. The third kind handles all
+names needed for Martin's axiom. The last two kinds occur only at successors.
+The [limit argument](../../../lean/TopologyByExample/Forcing/DowCompacta/Limits.lean)
+uses a countable elementary submodel to reduce an escaping family of
+finite sets to a countable one. This is the hypothesis needed for the
+countable chain condition at the next colouring stage.
+
+To [capture a set](../../../lean/TopologyByExample/Forcing/DowCompacta/Requests.lean),
+bound it by a nonzero ordinal and encode it by a sequence of labels for
+test conditions at that ordinal. A nice name for this sequence has bounded
+support. A later block stage reads it with the same enumeration of labels.
+If no earlier row has infinite intersection with the set, every finite
+union misses a point. Dense requirements then give infinitely many
+points of the set in the new row.
 
 ### Large tower number without Martin's axiom
 

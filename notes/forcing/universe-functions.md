@@ -92,8 +92,8 @@ $\mathfrak t=\aleph_1$, to whether every perfectly normal countably compact
 space is compact exactly when every countably tight compact Hausdorff space
 is sequential. The [pointed family model](../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
 with an uncountable $Q$-set and no Souslin trees gives $¬C,A,N$ together.
-The input with only informal evidence is $C,¬A$, witnessed by
-[`oca-ma-B-not-A`](universe-principles/property-B-check-4.md).
+The [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
+gives $C,¬A,N$. Thus all four inputs for this equation have Lean witnesses.
 For $C,A$ the [large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
 and the [model of Martin's axiom](topological-models/handoff.md#martins-axiom-and-compact-points)
 give witnesses for both values of $Co$ without large cardinal assumptions.
@@ -112,7 +112,7 @@ equation alone would remove from 55,216. These counts overlap.
 | $I=BN$ | 2/2 | Lean | 19,372 |
 | $K=N ∧ Hp$ | 4/4 | Lean | 22,094 |
 | $K=L ∧ B$ | 4/4 | Lean | 21,924 |
-| $N=C ∨ A$ | 4/4 | Reviewed draft | 25,624 |
+| $N=C ∨ A$ | 4/4 | Lean | 25,624 |
 | $J=E ∨ B$ | 4/4 | Lean | 11,232 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 21,236 |
@@ -125,7 +125,7 @@ equation alone would remove from 55,216. These counts overlap.
 | $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 26,966 |
 | $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 26,966 |
 | $K=O ∧ B ∧ Hp$ | 8/8 | Lean | 22,220 |
-| $N=A ∨ (¬E ∧ T)$ | 8/8 | Reviewed draft | 26,264 |
+| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 26,264 |
 
 Among just the fourteen further properties the complete list is $K=N ∧ Hp$ and
 $K=L ∧ B$. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
@@ -229,7 +229,7 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 4 | 15 | 9 |
+| Lean only, all inputs witnessed | 2 | 13 | 10 |
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 9 |
 | All records, all inputs witnessed | 2 | 4 | 12 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 23 | 110 |

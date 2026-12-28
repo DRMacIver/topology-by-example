@@ -535,7 +535,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 383, "+": 81, "+†": 2, "−": 194, "?": 155,
+        "Y": 108, "N": 491, "±": 384, "+": 80, "+†": 2, "−": 194, "?": 155,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 20
     report = StringIO()
@@ -608,8 +608,8 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 161, "undetermined": 20}
-    assert len(pair_table.models) == 12
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 163, "undetermined": 18}
+    assert len(pair_table.models) == 13
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
         p, q = r["premise"], r["conclusion"]
@@ -719,7 +719,7 @@ def test_interpretation_claim_coverage(tables):
         "(Set.univ : Set ZFSet.{0})", ["not", "TopologyByExample.UniversePrinciple.UC"],
     ]
     assert {k for k, check in checks.items() if check["target"][0] == "implies"} == {
-        "CL", "CV", "FB", "FG", "GF", "SL", "SO",
+        "CL", "CV", "DW", "FB", "FG", "GF", "SL", "SO",
     }
 
 
@@ -986,8 +986,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1259,
-        ("refuted", "checked"): 9,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1263,
+        ("refuted", "checked"): 5,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -997,12 +997,14 @@ def test_signed_universe_table(tables):
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
     for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A", "~O, B",
-                    "~N, B", "~A, B", "N, I", "A, I", "B, I"):
+                    "~N, B", "~A, B", "K, ~A", "N, ~A", "N, I", "A, I", "B, I"):
         witness = pairs[tuple(u.literals(pattern))]
         assert witness.level == "lean" and not witness.large_cardinal
     assert {tool.show(p) for p, f in pairs.items() if f.level == "lean" and f.large_cardinal} == {
         "~O, A",
     }
+    dow = "TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)"
+    assert dict(Co=True, C=True, K=True, N=True, A=False, DW=True).items() <= u.realised[dow].items()
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     for name in ("N", "A", "B"):
@@ -1025,12 +1027,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16848, "checked": 288, "paper": 129,
+        "lean": 16933, "checked": 203, "paper": 129,
         "excluded": 3629, "undetermined": 2506,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 775
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 562
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 608
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1231,7 +1233,7 @@ def test_universe_functions(tables):
     assert candidate in groups[0]
     assert together(candidate) == 55216 - 22308
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
-        "lean": 6, "checked": 1, "paper": 1,
+        "lean": 7, "paper": 1,
     }
     assert all(rival in g and law not in g for g in groups)
 

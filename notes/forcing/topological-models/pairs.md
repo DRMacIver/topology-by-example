@@ -29,16 +29,16 @@ In a $Q$-set every subset is relatively $F_σ$.
 
 ## The implication table
 
-The rules imply 1 of the 182 implications. Countermodels refute 161, leaving 20 undecided.
+The rules imply 1 of the 182 implications. Countermodels refute 163, leaving 18 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 3 | 3 | 3 | 3 | 3 | 7 | 9 | 3 | ? | 7 | 3 | 3 | 9 |
-| N | 1 | — | 1 | 1 | ? | ? | 7 | 8 | 1 | 1 | 1 | 7 | 1 | 1 |
-| K | ? | ? | — | 7 | ? | ? | 7 | 8 | 7 | ? | 7 | 7 | 7 | 9 |
-| T | 2 | 2 | 2 | — | 2 | 2 | 10 | 2 | 2 | 6 | 6 | 4 | 2 | 2 |
+| L | — | 3 | 3 | 3 | 3 | 3 | 7 | 9 | 3 | ? | 7 | 3 | 3 | 10 |
+| N | 1 | — | 1 | 1 | 9 | ? | 7 | 8 | 1 | 1 | 1 | 7 | 1 | 1 |
+| K | ? | ? | — | 7 | 9 | ? | 7 | 8 | 7 | ? | 7 | 7 | 7 | 10 |
+| T | 2 | 2 | 2 | — | 2 | 2 | 11 | 2 | 2 | 6 | 6 | 4 | 2 | 2 |
 | A | 1 | ? | 1 | 1 | — | ? | ? | 8 | 1 | 1 | 1 | 8 | 1 | 1 |
 | B | 1 | 5 | 1 | 1 | 5 | — | ? | 5 | 1 | 1 | 1 | 5 | 1 | 1 |
 | J | 1 | 2 | 1 | 1 | 2 | 2 | — | 2 | 1 | 1 | 1 | 3 | 1 | 1 |
@@ -47,8 +47,8 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 | Hp | 2 | 2 | 2 | 3 | 2 | 2 | 7 | 2 | 2 | — | 7 | 3 | 2 | 2 |
 | F | 2 | 2 | 2 | 3 | 2 | 2 | Y | 2 | 2 | ? | — | 3 | 2 | 2 |
 | Mp | 1 | 2 | 1 | 1 | 2 | 2 | ? | 2 | 1 | 1 | 1 | — | 1 | 1 |
-| Al | 4 | 4 | 4 | 12 | 4 | ? | ? | 4 | 4 | 12 | 12 | 4 | — | 4 |
-| Tr | 11 | 11 | 11 | 12 | 11 | ? | ? | 8 | 11 | 12 | 8 | 8 | 8 | — |
+| Al | 4 | 4 | 4 | 13 | 4 | ? | ? | 4 | 4 | 13 | 13 | 4 | — | 4 |
+| Tr | 12 | 12 | 12 | 13 | 12 | ? | ? | 8 | 12 | 13 | 8 | 8 | 8 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -62,17 +62,21 @@ Each string uses the column order above. A question mark leaves that property un
 | 6 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 7 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
 | 8 | `?++++++-??---+` | `TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced (realised_largeTowerNumber_noTree)` |
-| 9 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
-| 10 | `++++??--?+---?` | `TopologyByExample.Forcing.exists_ctm_nsv_ma_aleph1` |
-| 11 | `---+-?+--??--+` | `TopologyByExample.Forcing.TrivialInPowerRows.exists_miller_measured (realised_miller_power)` |
-| 12 | `-?--??+?----++` | `TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced (realised_hechler_qset_tree)` |
+| 9 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
+| 10 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
+| 11 | `++++??--?+---?` | `TopologyByExample.Forcing.exists_ctm_nsv_ma_aleph1` |
+| 12 | `---+-?+--??--+` | `TopologyByExample.Forcing.TrivialInPowerRows.exists_miller_measured (realised_miller_power)` |
+| 13 | `-?--??+?----++` | `TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced (realised_hechler_qset_tree)` |
 
-The twelve records suffice for every refutation in the table, without
+The thirteen records suffice for every refutation in the table, without
 large cardinal assumptions. To check an entry, look up its number. The
 string has a plus at the premise and a minus at the conclusion. For
 example, $L ⇒ N$ fails in a model with $L$ and $¬N$. That same model
 also refutes $L ⇒ K$. The [self-projecting tree](../../../lean/TopologyByExample/Forcing/SelfTree/Model.lean)
 provides a single model with $B$, $¬N$ and $¬A$.
+The [Dow compactum model](handoff.md#a-nonsequential-compactum-with-martins-axiom)
+refutes both $N ⇒ A$ and $K ⇒ A$. Martin's axiom at $\aleph_1$ gives $K$
+and $N$ there. The compactum is countably tight and fails to be sequential.
 
 ## Where evidence is missing
 
@@ -81,7 +85,6 @@ They are separate from the Lean counts.
 
 | Implications | Proposed countermodel |
 |---|---|
-| $N ⇒ A$, $K ⇒ A$ | [Martin's axiom with restricted open colouring and a nonsequential compactum](../universe-principles/property-B-proof-side-2.md) |
 | $A ⇒ J$ | [A uniformised tower with the compact point construction, §8](../universe-principles/joint-values-1.md) |
 | $Al ⇒ B$ | [The Hechler model, §5](../universe-principles/property-B-2.md) |
 | $Tr ⇒ B$ | [The random real construction in cell 6, §1](../universe-principles/joint-values-1.md) |
