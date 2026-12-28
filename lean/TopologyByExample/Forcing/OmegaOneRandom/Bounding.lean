@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.OmegaOneRandom.Common
 public import TopologyByExample.Forcing.RandomTrees.Frame
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.JointProfiles.RandomValues
-import TopologyByExample.Forcing.RandomTrees.GroundModels
+import TopologyByExample.Forcing.OmegaOneRandom.Separation
 
 /-!
 # A small splitting number without Souslin trees
@@ -40,12 +39,9 @@ theorem exists_random_bounding_noTree_supportedSplitting (power : Bool) :
       SplittingDiamondIn N.carrier ∧ NullCoveringEqContinuumIn N.carrier ∧
       ¬ MillerGroupingIn N.carrier ∧ ¬ MillerApproximationIn N.carrier ∧
       ¬ SmallHittingIn N.carrier ∧ BorelGuessesMissedIn N.carrier := by
-  obtain ⟨W, hW, hb, hC⟩ := RandomTrees.exists_hechler_idealGround.{u}
-  obtain ⟨N, h, hc, hs, hd, hn, hm, hg⟩ :=
-    exists_randomAleph2_noTree W hW.principle hW.continuum hW.power
-      (fun _ hG ↦ randomPoset_values_of_not_covering W (iff_of_true rfl hb) hC
-        aleph2In_mem isOrdinal_aleph2In (omega_subset_alephNatIn 2) (fun _ h ↦ h) hG) power
-  exact ⟨N, h, hc, hs, hd, hn, hm.grouping, hm.approximation, hm.hitting, hg⟩
+  obtain ⟨N, h, hc, hs, hd, hn, hg, ha, hh, hb, _⟩ :=
+    exists_randomAleph2_bounding_principles.{u} power true
+  exact ⟨N, h, hc, hs, hd, hn, hg, ha, hh, hb⟩
 
 assert_standard_axioms exists_random_bounding_noTree_supportedSplitting
 

@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.CoherentNormality.Internal
+public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerSouslin.Model
@@ -16,14 +18,17 @@ import TopologyByExample.Forcing.FreeHechler.Iteration
 import TopologyByExample.Forcing.FreeHechler.NoQ
 import TopologyByExample.Forcing.FreeHechler.Souslin
 import TopologyByExample.Forcing.FreeHechler.Splitting
+import TopologyByExample.Forcing.FreeHechler.Separation
+import TopologyByExample.Forcing.FreeHechler.Unpredictability
 
 /-!
-# Free or bounded sets with small splitting and large bounding
+# Free or bounded sets, separation and unpredictability
 
 In the mixed iteration the Hechler stages raise the bounding and covering numbers. The free
 set stages give free or bounded sets, hence also Souslin's hypothesis. Pairs of filters
 agreeing on a countable elementary submodel keep the splitting number small and rule out
-uncountable Q-sets.
+uncountable Q-sets. Prescribing the height of that submodel gives both separation and
+unpredictability.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -34,13 +39,14 @@ universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile
 
-open TransitiveModel Hechler
+open TransitiveModel Hechler CoherentNormality
 
-/-- Free or bounded sets are consistent with Souslin's hypothesis, no uncountable Q-sets,
-`𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_hechler_noTree_freeOrBounded :
+/-- Free or bounded sets, separation and unpredictability are jointly consistent with
+Souslin's hypothesis, no uncountable Q-sets, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_hechler_noTree_freeOrBounded_separation :
     ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨B, A, h, hg, hcof, hf⟩ := Book.exists_free_hechler M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
@@ -61,8 +67,17 @@ theorem exists_hechler_noTree_freeOrBounded :
       (M.extend _ hG).carrier := by
     constructor <;> simp [withoutTree, withTree, *]
   exact ⟨M.extend _ hG, holds_of_cell hcell (by simp [withoutTree, hT])
-    (by simp [withoutTree, withTree, hQ]) (tower hQ) rfl rfl, hc, hF⟩
+    (by simp [withoutTree, withTree, hQ]) (tower hQ) rfl rfl, hc, hF,
+    h.separation hg hG, h.unpredictability hg hG⟩
 
-assert_standard_axioms exists_hechler_noTree_freeOrBounded
+assert_standard_axioms exists_hechler_noTree_freeOrBounded_separation
+
+/-- Free or bounded sets are consistent with Souslin's hypothesis, no uncountable Q-sets,
+`𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_hechler_noTree_freeOrBounded :
+    ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
+  obtain ⟨N, h, hc, hf, _⟩ := exists_hechler_noTree_freeOrBounded_separation.{u}
+  exact ⟨N, h, hc, hf⟩
 
 end TopologyByExample.Forcing.UniverseProfile

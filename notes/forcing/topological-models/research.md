@@ -72,6 +72,32 @@ mixing free sets and Hechler reals. Presentations of the individual
 orders suffice for the splitting and Q-set arguments. The enumeration
 of all thin relations still uses cardinal arithmetic in the ground.
 
+## Separation
+
+Two different constructions use the same observation. Suppose a
+normalising function has the same values below $δ$ in two extensions.
+Suppose also that the two test sets agree below $δ$ and differ at
+$γ≥δ$. Each $β<δ$ lies opposite $γ$ in one extension. By monotonicity
+the larger of the two function values at $γ$ separates $γ$ from all
+the earlier points. The argument is in
+[Prediction](../../../lean/TopologyByExample/Forcing/CoherentNormality/Prediction.lean).
+
+* In the mixed Hechler iteration, prescribe a condition on the left
+  forcing failure at a particular $γ$. Couple the two generics to
+  agree on the initial stage containing the relation and on a
+  countable elementary submodel with trace $δ$. The bits used for the
+  test differ at $γ$, contradicting that failure.
+* For random forcing one may flip any of uncountably many independent
+  bits. The relation uses at most $ℵ_1$ coordinates. Choose the test
+  bits outside these supports. Each value of the normalising function
+  has a witness with countable support. At a closure point $δ$ of the
+  bounds on these supports, changing bit $γ≥δ$ preserves every earlier
+  value. This gives separation and failure of the prediction principle
+  together in [sixteen models](../../../lean/TopologyByExample/Forcing/OmegaOneRandom/Separation.lean).
+
+The [large power argument](parcels/power-separation.md) and
+[random free sets](parcels/random-free.md) need separate checks.
+
 ## Organisation
 
 The coordinator owns shared interfaces,
