@@ -34,8 +34,38 @@ namespace TopologyByExample.Forcing.EfimovSpace.SortedSteps
 open TransitiveModel Book Hechler Sorted IndependentSplitting
 
 variable {M : CTM.{u}} {S : Setup M} {B : Book M} {G : Set ZFSet.{u}} {s : Bool}
-  {β : ZFSet.{u}} (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
-  (hG : IsGeneric (B.poset B.index_top) G)
+  {β : ZFSet.{u}} {L : Book.Rule M} (hG : IsGeneric (B.poset B.index_top) G)
+
+/-- Outside stages supplied by the given rule all iterands have countable traces. -/
+theorem traces_or_rule (hB : SortedSteps S s B L (SomeSet WithSort) ZFSet.omega)
+    (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
+    CountableTraces (aleph1In M.carrier) (B.rel hβ K) ∨
+      ∃ F ∈ fsNicePreorders M.carrier, L B F (apply B.f β) β hβ := by
+  by_cases hl : IsLim β
+  · exact .inl (countableTraces_cohen (hB.lim β hβ hl K hK))
+  rcases hB.succ β hβ hl with ⟨-, hs⟩ | ⟨F, hF, hc⟩
+  · obtain ⟨Y, -, h⟩ := hs K hK
+    exact .inl h.1.traces
+  exact .inr ⟨F, hF, hc⟩
+
+/-- A stage is sorted if it comes equipped with a sorting or a countable decomposition
+into linked sets. -/
+theorem sortedAt_of (hG : IsGeneric (B.poset B.index_top) G)
+    (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
+    (h : Sorts B hβ ∨ CentredAt hG hβ) : SortedAt hG hβ := by
+  have hi := B.index_lt hβ
+  have hK := res_gen hG hi
+  rcases h with hs | hc
+  · have h : SomeSet WithSort (St hG hi)
+        (FSBook.env (B.rel hβ (B.res G β)) (aleph1In M.carrier) ZFSet.omega) := hs _ hK
+    rw [← aleph1_st hG hi] at h
+    have hsort := isSorted_of_withSort h
+    rw [aleph1_st] at hsort
+    exact ⟨_, _, _, isGenExt_succ hG hβ hg, exists_filter_succ hG hβ, hsort⟩
+  exact sortedAt_of_centredAt hG hβ hg hc
+
+variable (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
 include hB
 
 /-- The two kinds of stages which preserve the splitting family. -/
@@ -44,28 +74,18 @@ theorem traces_or_avoiding (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     CountableTraces (aleph1In M.carrier) (B.rel hβ K) ∨
       ∃ X ∈ (M.extend _ hK).carrier, ∃ e ∈ (M.extend _ hK).carrier,
         Avoid.IsCopy (Avoid.small (M.extend _ hK).carrier S.fam X) (B.rel hβ K)
-          (aleph1In M.carrier) e := by
-  by_cases hl : IsLim β
-  · exact .inl (countableTraces_cohen (hB.lim β hβ hl K hK))
-  rcases hB.succ β hβ hl with ⟨-, hs⟩ | ⟨F, hF, hc⟩
-  · obtain ⟨Y, -, h⟩ := hs K hK
-    exact .inl h.1.traces
-  exact .inr ⟨_, B.listed_mem _ hF hK, hc K hK⟩
+          (aleph1In M.carrier) e :=
+  (hB.traces_or_rule hβ hK).imp_right fun ⟨_, hF, hc⟩ ↦
+    ⟨_, B.listed_mem _ hF hK, hc K hK⟩
 
 include hG
 
 /-- All steps admit sorted presentations. -/
 theorem sortedAt (hβ : β ∈ aleph2In M.carrier) : SortedAt hG hβ := by
-  have hi := B.index_lt hβ
-  have hK := res_gen hG hi
-  rcases hB.sort_or_centring hβ hK with ⟨-, hs⟩ | ⟨_, _, hc⟩
-  · have h : SomeSet WithSort (St hG hi)
-        (FSBook.env (B.rel hβ (B.res G β)) (aleph1In M.carrier) ZFSet.omega) := hs _ hK
-    rw [← aleph1_st hG hi] at h
-    have hsort := isSorted_of_withSort h
-    rw [aleph1_st] at hsort
-    exact ⟨_, _, _, isGenExt_succ hG hβ (hB.good hβ), exists_filter_succ hG hβ, hsort⟩
-  exact sortedAt_of_centredAt hG hβ (hB.good hβ) (hc.exists_map (ground_subset hG hi aleph1In_mem))
+  refine sortedAt_of hG hβ (hB.good hβ) ?_
+  rcases hB.sort_or_centring hβ (res_gen hG (B.index_lt hβ)) with ⟨-, hs⟩ | ⟨_, _, hc⟩
+  · exact .inl hs
+  exact .inr (hc.exists_map (ground_subset hG _ aleph1In_mem))
 
 /-- All steps preserve covering of the separation matrices. -/
 theorem preservesColumns (hβ : β ∈ aleph2In M.carrier) :

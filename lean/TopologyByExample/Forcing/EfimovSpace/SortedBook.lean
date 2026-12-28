@@ -93,11 +93,13 @@ theorem exists_isSortedBook (hCH : CHIn M.carrier) (hpow : HasInjectionIn M.carr
 
 namespace SortedSteps
 
-variable (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
-include hB
+variable {L : Book.Rule M} {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
 
-/-- All the names supplied by the iteration represent ccc preorders. -/
-theorem good (hα : α ∈ aleph2In M.carrier) : B.Good α := by
+/-- To check the ccc it remains to check stages supplied by the given rule. -/
+theorem good_of (hB : SortedSteps S s B L (SomeSet WithSort) ZFSet.omega)
+    (hα : α ∈ aleph2In M.carrier)
+    (hL : ∀ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα → B.Good α) :
+    B.Good α := by
   by_cases hl : IsLim α
   · refine (fsIter_good_of_sigmaCentred M B.mem B.func hα fun K hK ↦ ?_).choose
     have h : IsStage S (M.extend _ hK).carrier (genericSet (B.poset (B.index_lt hα)) K) α
@@ -109,23 +111,36 @@ theorem good (hα : α ∈ aleph2In M.carrier) : B.Good α := by
   rcases hB.succ α hα hl with ⟨-, hs⟩ | ⟨F, hF, hc⟩
   · exact FSBook.stageGood_of_always B.mem B.func (Φ := SomeSet WithSort)
       (fun _ _ ⟨_, _, h⟩ ↦ h.1.toBoundedPreorder) hα (Book.name_mem hα) hs
+  exact hL F hF hc
+
+/-- All the names supplied by the mixed iteration with avoiding orders represent ccc
+preorders. -/
+theorem good (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
+    (hα : α ∈ aleph2In M.carrier) : B.Good α := by
+  refine hB.good_of hα fun F hF hc ↦ ?_
   exact (Avoid.AlwaysCopy.stageGood M B.mem B.func S.codes.B_mem hF (Book.name_mem hα) hc).choose
 
-theorem cohenAt (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) : CohenAt B S.c hα :=
+theorem cohenAt (hB : SortedSteps S s B L Φ p) (hα : α ∈ aleph2In M.carrier)
+    (hl : IsLim α) : CohenAt B S.c hα :=
   fun K hK _ hξ _ hη _ hp _ hq h1 h2 ↦ (hB.lim α hα hl K hK).le_iff hξ hη hp hq h1 h2
 
-omit hB in
+/-- The Cohen limits have countable covers by directed sets. -/
+theorem cohenCentring (hB : SortedSteps S s B L Φ p) (hα : α ∈ aleph2In M.carrier)
+    (hl : IsLim α) {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
+    ∃ I W, IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
+  obtain ⟨I, W, hc⟩ := isCentring_cohen S.codes S.code.mem S.code.total S.code.surj
+    (hB.lim α hα hl K hK)
+  exact ⟨I, W, hc.up (subset_genericExtension _ hK.one_mem)⟩
+
 /-- The stages other than the optional ones come with countable covers by directed sets. -/
-theorem sort_or_centring {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
+theorem sort_or_centring
     (hB : SortedSteps S s B (avoiding S) Φ p) (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
     (s ∧ FSBook.Always M B.mem B.func Φ p (apply B.f α) hα) ∨ ∃ I W,
       IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
   have hN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   by_cases hl : IsLim α
-  · obtain ⟨I, W, hc⟩ := isCentring_cohen S.codes S.code.mem S.code.total S.code.surj
-      (hB.lim α hα hl K hK)
-    exact .inr ⟨I, W, hc.up hN⟩
+  · exact .inr (hB.cohenCentring hα hl hK)
   rcases hB.succ α hα hl with hs | ⟨F, hF, hc⟩
   · exact .inl hs
   obtain ⟨k, hk, h⟩ := hc K hK
