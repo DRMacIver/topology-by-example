@@ -9,12 +9,13 @@ public import TopologyByExample.Forcing.Cardinals.Reaching
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Square.Density
 
 /-!
 # Numbering the reals of an iteration by names
 
-Over a model `M` of GCH there are `ω₂` nice names for subsets of `ω` in finite support iterations of
+Over a model `M` of CH there are `ω₂` nice names for subsets of `ω` in finite support iterations of
 length `ω₂`. We fix an enumeration `E` of these names. Every sequence of length `ω₂` of subsets
 of `ω` in the extension is then given by a function from `ω₂` to `ω₂` in `M`: the sequence has one
 nice name, which is cut into names for its entries.
@@ -137,33 +138,26 @@ theorem pair_empty_mem_codeIndex (hn : n ∈ ZFSet.omega) : ZFSet.pair n ∅ ∈
   ZFSet.pair_mem_prod.mpr ⟨hn, mem_finSeqs.mpr ⟨zfNat 0, zfNat_mem_omega 0,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
 
-private theorem names_inj (hGCH : GCHIn M) : HasInjectionIn M (ocaNamesT M) (aleph2In M) := by
+private theorem names_inj (hCH : CHIn M) : HasInjectionIn M (ocaNamesT M) (aleph2In M) := by
   have h2 := aleph2In_mem (M := M)
   have hc := codeIndex_mem (M := M)
   have hD := fsDomain_mem h2
   have hK := cntSubsetsIn_mem hD
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hKi : HasInjectionIn M (cntSubsetsIn M (fsDomain M (aleph2In M))) (aleph2In M) :=
-    hasInjectionIn_cntSubsets_aleph2_of_gch hGCH hD (empty_mem_fsDomain h2)
-      hasInjectionIn_fsDomain_aleph2
+    size_countable_subsets 1 hCH hD hasInjectionIn_fsDomain_aleph2
   have hPi : HasInjectionIn M (ZFSet.prod codeIndex (cntSubsetsIn M (fsDomain M (aleph2In M))))
       (aleph2In M) :=
-    hasInjectionIn_trans (prod_mem hc hK) (prod_mem h2 h2) h2
-      (hasInjectionIn_prod_map hc hK h2 h2 (hasInjectionIn_trans hc hW h2
-        isCountableIn_codeIndex (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 2))) hKi)
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-  have h0 : (∅ : ZFSet.{u}) ∈ cntSubsetsIn M (fsDomain M (aleph2In M)) :=
-    (mem_cntSubsetsIn hD).mpr ⟨empty_mem M, ZFSet.empty_subset _,
-      hasInjectionIn_of_subset (empty_mem M) (ZFSet.empty_subset _)⟩
+    size_product 2 hc hK (hasInjectionIn_trans hc hW h2 isCountableIn_codeIndex
+      (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 2))) hKi
   refine hasInjectionIn_trans ocaNamesT_mem (cntSubsetsIn_mem (prod_mem hc hK)) h2
     (hasInjectionIn_of_subset ocaNamesT_mem fun r hr ↦ ?_)
-    (hasInjectionIn_cntSubsets_aleph2_of_gch hGCH (prod_mem hc hK)
-      (ZFSet.pair_mem_prod.mpr ⟨pair_empty_mem_codeIndex ZFSet.omega_zero, h0⟩) hPi)
+    (size_countable_subsets 1 hCH (prod_mem hc hK) hPi)
   obtain ⟨hrM, hrf⟩ := (mem_ocaNames hc).mp hr
   exact (mem_cntSubsetsIn (prod_mem hc hK)).mpr ⟨hrM, hrf.1, isCountableIn_ocaNamesT hr⟩
 
-/-- Under GCH the names can be enumerated in type `ω₂`. -/
-theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E := by
+/-- Under CH the names can be enumerated in type `ω₂`. -/
+theorem exists_realNames_of_ch (hCH : CHIn M) : ∃ E, RealNames M E := by
   have h2 := aleph2In_mem (M := M)
   have hc := codeIndex_mem (M := M)
   have h0 : ZFSet.prod codeIndex {∅} ∈ ocaNamesT M := by
@@ -174,9 +168,13 @@ theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E := by
     obtain rfl := ZFSet.mem_singleton.mp hv
     exact ZFSet.pair_mem_prod.mpr ⟨hk, (mem_cntSubsetsIn (fsDomain_mem h2)).mpr ⟨empty_mem M,
       ZFSet.empty_subset _, hasInjectionIn_of_subset (empty_mem M) (ZFSet.empty_subset _)⟩⟩
-  obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn ocaNamesT_mem h2 h0 (names_inj hGCH)
+  obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn ocaNamesT_mem h2 h0 (names_inj hCH)
   exact ⟨E, hE, hEf, fun r hr ↦ let ⟨i, hi, h⟩ := hEs r hr
     ⟨i, hi, apply_eq_of_mem (isFunction_of_isFunc hEf) h⟩⟩
+
+/-- Under GCH the names can be enumerated in type `ω₂`. -/
+theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E :=
+  exists_realNames_of_ch (gchIn_implies_chIn hGCH)
 
 variable (hE : RealNames M E)
 
