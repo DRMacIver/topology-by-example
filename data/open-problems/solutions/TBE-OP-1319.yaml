@@ -12,5 +12,7 @@ points: 30
 notes: >-
   Under CH a Luzin set has exact Borel order three. Its Borel subsets differ from relatively
   open sets by countable sets. The complement of a countable dense subset is not Fσ. Thus
-  the spectrum cannot omit three under CH. Omission together with attainment of order four
-  in other models remains unresolved. The existence of order three is a case of Miller’s Corollary 10.4.
+  the spectrum cannot omit three under CH. The omission of three together with attainment of
+  order four is consistent by the generalised form of Theorem 22 of Miller's 1979 paper On
+  the length of Borel hierarchies, which is not formalised here. The existence of order
+  three is a case of Miller’s Corollary 10.4.

@@ -331,4 +331,23 @@ def MaAlephOneScatteredCompactFiniteHeightLSigma : Prop :=
   SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) →
     Opit2Ch01To17.OkunevMaOmegaOneScatteredCompactHeightNLSigma
 
+open PorterWoodsMonkSetTheory in
+/-- An interior gap in the spectrum of Borel orders (Miller)
+[miller-1995-descriptive-set-theory-forcing, Question 10.5, p. 39; Type C (Consistency)].
+Is it consistent with ZFC that there are countable ordinals `3 ≤ γ < α < β` such that `γ` and
+`β` are exact Borel orders of separable metrizable spaces, while `α` is not? TBE-OP-0767 does
+not ask for an attained order below the gap. The index `i` stands for the class `Σ⁰_(1+i)`, so
+two predecessors of `γ` mean order at least three. -/
+def BorelOrderSpectrumHasInteriorGap : Prop :=
+  ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (γ α β : ι),
+    #ι ≤ ℵ₀ ∧ (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < γ) ∧ γ < α ∧ α < β ∧
+    let Attained (δ : ι) : Prop :=
+      ∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
+        SecondCountableTopology X ∧ MetrizableSpace X ∧
+        (∀ i, ∀ A : Set X, A ∈ L i ↔
+          IsOpen A ∨ ∃ f : ℕ → Set X, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+        (∀ B : Set X, IsBorelSet B → B ∈ L δ) ∧
+        (∀ j < δ, ∃ B : Set X, IsBorelSet B ∧ B ∉ L j)
+    Attained γ ∧ ¬ Attained α ∧ Attained β
+
 end TopologyByExample.OpenProblems.SourceVariants

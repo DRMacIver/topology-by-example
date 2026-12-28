@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1760
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinLevels.op1760
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Specialise Miller's construction in Descriptive Set Theory and Forcing, Theorem 13.3, to
+  the fourth level under CH, where the existence of every countable order is due to Kunen
+  (Corollary 10.4 there). Identifying the finite hierarchy with the corresponding initial
+  levels gives a second-countable metrizable space of exact Borel order four. Whether three
+  can consistently be the largest finite order is not settled by the sources consulted.

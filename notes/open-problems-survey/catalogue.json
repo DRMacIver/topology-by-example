@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11718,
+  "total_problems": 11719,
   "total_modules": 83,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 971,
+      "A": 972,
       "B": 5578,
       "C": 5073
     },
     "by_logical_type": {
-      "Type C (Consistency)": 897,
+      "Type C (Consistency)": 898,
       "Type A (ZFC)": 10704,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4877,
+      "literature": 4878,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -28,7 +28,7 @@
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1181,
-      "Wave 3 (Monographs)": 1028,
+      "Wave 3 (Monographs)": 1029,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
     "by_domain": {
@@ -58,7 +58,7 @@
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 287
+        "count": 288
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 22
+        "count": 23
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -25078,7 +25078,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Miller showed how to omit all orders below a given alpha < omega_1, leaving interior gaps in the Borel-order spectrum open.",
-      "status_notes": "Classic open problem on Borel-order spectra. Formalisation defect reported in issue #46 (0-based ordinal index required three predecessors below α, excluding Borel order 3) corrected on 2026-12-09: lowered the predecessor count below α from three to two (a₀ < a₁ < α), matching Borel order > 2 (i.e. ≥ 3).",
+      "status_notes": "A weak form of Miller's question on Borel-order spectra. Formalisation defect reported in issue #46 (0-based ordinal index required three predecessors below α, excluding Borel order 3) corrected on 2026-12-09: lowered the predecessor count below α from three to two (a₀ < a₁ < α), matching Borel order > 2 (i.e. ≥ 3). Under CH every such level is attained (Kunen; see Miller, Descriptive Set Theory and Forcing, Corollary 10.4 and Theorem 13.3), so the proposed gap cannot occur. The positive direction is known but not formalised here: the generalised form of Theorem 22 of A. W. Miller, On the length of Borel hierarchies, Ann. Math. Logic 16 (1979), 233–267, gives a model whose uncountable sets of reals have exactly the orders from 4 to ω₁, so 3 is omitted and 4 attained. The statement does not require an attained order of at least three below the gap; TBE-OP-11769 does.",
       "rank": 767,
       "id": "TBE-OP-0767"
     },
@@ -40681,7 +40681,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Concrete flagship instance of Miller's Borel-order spectrum question.",
-      "status_notes": "The spectrum contains order three under CH. The consistency of the indicated omission remains open. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
+      "status_notes": "The spectrum contains order three under CH. The omission is also known to be consistent, though this is not formalised here: by the generalised form of Theorem 22 of A. W. Miller, On the length of Borel hierarchies, Ann. Math. Logic 16 (1979), 233–267, the orders of uncountable sets of reals can be exactly those from 4 to ω₁. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
       "rank": 1319,
       "id": "TBE-OP-1319"
     },
@@ -53141,7 +53141,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Related to upper bounds on the set of attained countable Borel orders.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
+      "status_notes": "The negation holds under CH. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Miller's construction gives exact order four under CH, ruling out a maximum finite order of three in that case. The sources consulted do not settle positive consistency.",
       "rank": 1760,
       "id": "TBE-OP-1760"
     },
@@ -336539,6 +336539,36 @@
       "literature_search": "A brief search on 2026-12-28 found the diamond example of Kubiś, Okunev and Szeptycki and no answer under MA(ℵ₁).",
       "follow_up_to": "TBE-OP-3073",
       "model_question": "consistent_not"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.BorelOrderSpectrumHasInteriorGap",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 341,
+      "wave": "Wave 3 (Monographs)",
+      "title": "An interior gap in the spectrum of Borel orders of separable metrizable spaces",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Is it consistent with ZFC that there exist countable ordinals 3 ≤ γ < α < β such that γ and β are exact Borel orders of separable metrizable spaces, yet no separable metrizable space has exact Borel order α?",
+      "standing_assumptions": [
+        "ZFC consistency"
+      ],
+      "origin_authors": [
+        "Arnold W. Miller"
+      ],
+      "source_id": "miller-1995-descriptive-set-theory-forcing",
+      "locator": "Question 10.5, p. 39 (follow-up to TBE-OP-0767)",
+      "axioms_or_forcing_note": "A model question, answered by a model with such a gap. Under CH every countable order of at least three is attained, so there is no gap.",
+      "status_notes": "Follow-up to TBE-OP-0767, which does not ask for an attained order of at least three below the gap. The models in A. W. Miller, On the length of Borel hierarchies, Ann. Math. Logic 16 (1979), 233–267, omit only initial segments of the orders from three upwards.",
+      "rank": 11722,
+      "id": "TBE-OP-11769",
+      "literature_search": "A brief search on 2026-12-28 found no paper on interior gaps later than the source.",
+      "follow_up_to": "TBE-OP-0767",
+      "model_question": "consistent"
     }
   ],
   "legacy_points": {
