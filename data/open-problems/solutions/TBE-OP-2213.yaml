@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2213
+resolution: equivalent
+equivalent_to: TBE-OP-1297
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StarcompactMoore.op2213
+points: 60
+notes: >-
+  The two star conventions here both require finitely many members of the cover whose union
+  has star equal to the whole space. With the convention of TBE-OP-1297 corrected, the
+  statements are definitionally equal. Compactness of such a Moore space remains open in
+  ZFC.

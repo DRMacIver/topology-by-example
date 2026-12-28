@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0298
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WatsonComponents.op0298
+forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+points: 90
+notes: >-
+  Use Watson’s separation theorem under diamond for stationary systems. A right-separated
+  sequence of length ω₁ in a countably paracompact Moore space cannot have each noninitial
+  term in the closure of countable sets assigned earlier. Group the points by a development
+  level, separate each layer and press down. In the locally compact case successive
+  boundaries of separable neighbourhoods would give just such a sequence unless every point
+  has a separable clopen neighbourhood. The components are then Lindelöf. Local
+  connectedness makes them open, yielding metrizability. The ZFC problem remains open.

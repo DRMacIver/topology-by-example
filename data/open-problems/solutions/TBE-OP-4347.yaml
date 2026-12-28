@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4347
+resolution: equivalent
+equivalent_to: TBE-OP-11747
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowkerSquares.op4347
+points: 60
+notes: >-
+  The square of a T₁ space is T₁. Thus failure of the preservation assertion for a normal
+  square is exactly a Dowker square as in TBE-OP-11747. This identifies the unconditional
+  catalogue statements. The common question and the original version under MA and failure of
+  CH remain unanswered.
