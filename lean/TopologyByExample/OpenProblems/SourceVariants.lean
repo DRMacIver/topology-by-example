@@ -314,4 +314,12 @@ def NormalSquareCountablyParacompactOfMaNotCh : Prop :=
   MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
     PearlP38MaNotChNormalSquareCountablyParacompact
 
+/-- Separable locally connected Suslinian continua [pearl-2007-open-problems-ii, Ch. 65,
+Problem 5.5, p. 706, with the local connectedness assumed in the original question;
+Type A (ZFC)]. Is every separable locally connected Suslinian continuum hereditarily
+separable? -/
+def SeparableLocallyConnectedSuslinianContinuumHereditarilySeparable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], Opit2Ch57To70.IsSuslinianContinuum X →
+    SeparableSpace X → LocallyConnectedSpace X → HereditarilySeparableSpace X
+
 end TopologyByExample.OpenProblems.SourceVariants

@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11715,
+  "total_problems": 11716,
   "total_modules": 82,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5576,
+      "B": 5577,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 897,
-      "Type A (ZFC)": 10702,
+      "Type A (ZFC)": 10703,
       "Type B (Conditional)": 116
     },
     "by_provenance": {
-      "literature": 4874,
+      "literature": 4875,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1178,
+      "Wave 1 (OPIT I & II)": 1179,
       "Wave 3 (Monographs)": 1028,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2631
+        "count": 2632
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 20
+        "count": 21
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -49987,7 +49987,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 5.5, p. 706",
       "axioms_or_forcing_note": "ZFC (under the Souslin Hypothesis all Suslinian continua are metrizable, hence hereditarily separable).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable and hence hereditarily separable. If there is a Souslin line the statement fails, by Example 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202; this direction is not yet formalised here. Problem 3 of that paper asks the question for locally connected continua, which is TBE-OP-11766.",
       "rank": 1648,
       "id": "TBE-OP-1648"
     },
@@ -61811,7 +61811,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 5.6, p. 706",
       "axioms_or_forcing_note": "ZFC (under the Souslin Hypothesis all Suslinian continua are metrizable, hence Peano continua and arcwise connected).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable. Local connectedness then gives arcs through the specified points. No answer in ZFC was found.",
       "rank": 2066,
       "id": "TBE-OP-2066"
     },
@@ -122034,7 +122034,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 47, p. 286",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes, for every n ≥ 2, by A. Illanes and J. M. Martínez-Montejano, Zero-dimensional closed set aposyndesis and symmetric products, Houston J. Math. 37 (2011), 1333–1346. The formal proof shows that products of two nondegenerate continua have the avoidance property and passes to the symmetric product by the finite-to-one tuple map.",
       "rank": 4209,
       "id": "TBE-OP-4215"
     },
@@ -336438,6 +336438,39 @@
       "difficulty": "D3",
       "difficulty_reason": "Open in the source with no partial result; a countermodel would need MA + ¬CH together with a normal countably paracompact space whose square is Dowker.",
       "literature_search": "A brief search on 2026-12-28 found examples from the diamond principle and from CH, and no answer under MA + ¬CH."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.SeparableLocallyConnectedSuslinianContinuumHereditarilySeparable",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 321,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Hereditary separability of separable locally connected Suslinian continua",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is every separable locally connected Suslinian continuum hereditarily separable?",
+      "standing_assumptions": [
+        "Separable Suslinian continuum"
+      ],
+      "origin_authors": [
+        "D. Daniel",
+        "J. Nikiel",
+        "L. B. Treybig",
+        "H. M. Tuncali",
+        "E. D. Tymchatyn"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 65, Problem 5.5, p. 706 (with local connectedness, as in the original question; follow-up to TBE-OP-1648)",
+      "axioms_or_forcing_note": "Yes under the Suslin hypothesis, where every Suslinian continuum is metrizable.",
+      "status_notes": "Follow-up to TBE-OP-1648, which omits local connectedness. This is Problem 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202. A positive answer under Martin’s axiom at ℵ₁ follows from the proof for TBE-OP-1648.",
+      "rank": 11719,
+      "id": "TBE-OP-11766",
+      "literature_search": "A brief search on 2026-12-28 found the positive answer under the Suslin hypothesis and no answer in ZFC.",
+      "follow_up_to": "TBE-OP-1648"
     }
   ],
   "legacy_points": {

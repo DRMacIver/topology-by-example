@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1648
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Suslinian.op1648
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable. T. Banakh, V. V.
+  Fedorchuk, J. Nikiel and M. Tuncali prove this under the Suslin hypothesis
+  (arXiv:0903.0813, Corollary 4). In a nonmetrizable example, projections to countable
+  products supply a tree of nondegenerate continua ordered by reverse inclusion. The
+  countable chain condition and Knaster’s property, which follows from Martin’s axiom by a
+  lemma formalised by Evgenii Pavlov, would give an uncountable nested subfamily, whose
+  successive differences contain disjoint nondegenerate continua. A metrizable compactum is
+  hereditarily separable. The other direction is not formalised here. If there is a Souslin
+  line, Example 3 of D. Daniel, J. Nikiel, L. B. Treybig, H. M. Tuncali and E. D. Tymchatyn
+  (Canad. Math. Bull. 48 (2005), 195–202) is a separable Suslinian continuum containing it,
+  so the statement fails.
