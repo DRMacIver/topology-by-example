@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11258
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTree.op11258
+points: 60
+notes: >-
+  On finite labelled binary trees close the ideal under the matrix rule, starting with sets
+  of trees whose leftmost labels at each fixed left depth are small for a given free
+  ultrafilter. Pairing trees gives Fubini idempotence, and recursive embeddings preserving
+  the label condition give homogeneity on positive sets. The ultrafilter is a projection of
+  the resulting filter. If all these filters were isomorphic, one countable filter would
+  project onto every free ultrafilter, contradicting their cardinality. This adapts the
+  proof of TBE-OP-0738 by Evgenii Pavlov.

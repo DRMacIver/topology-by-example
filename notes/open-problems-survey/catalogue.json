@@ -100425,7 +100425,7 @@
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 12.5",
       "axioms_or_forcing_note": "ZFC C_p-duality question.",
-      "status_notes": "Open in Tsaban (2003). Lean statement corrected 2026-12-09 (reported in issue #46): the hypothesis was that C_p(X) is p-Frechet-Urysohn, which is stronger than Tsaban's p-sequential (Problem 12.5 of arXiv:math/0312182); it now says p-sequential (every non-closed set contains a sequence with a p-limit outside it), and the title and description were corrected. Issue #46 reports that with the old hypothesis the statement is a theorem of Garcia-Ferreira and Tamariz-Mascarua (Topology Appl. 58 (1994)), not checked here.",
+      "status_notes": "Tsaban (2003) asked this question. A countable family of scaled Urysohn functions proves the implication with p-sequentiality. Lean statement corrected 2026-12-09 (reported in issue #46): the hypothesis was that C_p(X) is p-Frechet-Urysohn, which is stronger than Tsaban's p-sequential (Problem 12.5 of arXiv:math/0312182); it now says p-sequential (every non-closed set contains a sequence with a p-limit outside it), and the title and description were corrected. Issue #46 reports that with the old hypothesis the statement is a theorem of Garcia-Ferreira and Tamariz-Mascarua (Topology Appl. 58 (1994)), not checked here.",
       "rank": 3440,
       "id": "TBE-OP-3440"
     },
@@ -322098,14 +322098,14 @@
       "importance_score": 76,
       "tier": "B",
       "difficulty": "D3",
-      "difficulty_reason": "TBE-J-00050 constructs one canonical idempotent homogeneous free filter via the minimal Fubini-closed ideal; whether a second non-isomorphic one exists in ZFC is open.",
+      "difficulty_reason": "The matrix construction must retain enough of the initial ultrafilter to distinguish filters while preserving homogeneity on every positive set.",
       "statement_prose": "Do there exist in ZFC two idempotent homogeneous free filters on N that are not isomorphic via any permutation of N?",
       "standing_assumptions": [
         "ZFC",
         "Free filters on N"
       ],
       "locator": "Ch. 2 (Steprans), Question 1.3, p. 16 (non-uniqueness; follow-up to TBE-OP-0738 / TBE-J-00050)",
-      "status_notes": "Follow-up to TBE-OP-0738 (resolved in TBE-J-00050 by the dual of the minimal Fubini-closed ideal). Literature searches through 2026 located no ZFC construction of two non-isomorphic idempotent homogeneous free filters on N.",
+      "status_notes": "Follow-up to TBE-OP-0738 (resolved in TBE-J-00050 by the dual of the minimal Fubini-closed ideal). Literature searches through 2026 located no ZFC construction of two non-isomorphic idempotent homogeneous free filters on N. The labelled-tree construction gives two such filters in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 249,
