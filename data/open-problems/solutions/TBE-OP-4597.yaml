@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4597
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-27"
 contributor: "Deklan Webster"
 github: deklanw
@@ -13,5 +14,8 @@ notes: >-
   of the pair can be cut into a disjoint open expansion of the tuple with the same union. If
   the tuple is essential by itself, different s give different pairs, so different pairs can
   be chosen for different tuples, and Borst's ordinals of the two families of essential sets
-  agree.
+  agree. The abstract of V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly
+  infinite-dimensional spaces and topological games (2008), doi:10.1016/j.topol.2007.11.007,
+  reports the equality of these dimensions; the detailed conventions of the paper were not
+  checked.
 points: 20

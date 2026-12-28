@@ -10,6 +10,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.IPolyhedronClasses.op4
 notes: >-
   A finite simplicial complex or compact polyhedron detects the transfinite large inductive
   dimension exactly when it is disconnected. So a complex whose realization is a
-  tr-I-polyhedron is a tr-I-complex. The classes were determined by V. V. Fedorchuk,
-  Dimensions K-Ind and L-Ind. Some answers, Topology Appl. 158 (2011).
+  tr-I-polyhedron is a tr-I-complex. According to its review, the classes were determined by
+  V. V. Fedorchuk, Dimensions K-Ind and L-Ind. Some answers, Topology Appl. 158 (2011). The
+  paper itself was not read here.
 points: 20

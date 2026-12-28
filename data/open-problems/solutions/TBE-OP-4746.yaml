@@ -11,5 +11,7 @@ notes: >-
   12 with the point 0. These two sets and their intersection are disconnected, and a
   disconnected compact polyhedron is ordinary, because a map to the two-point space detects
   weak infinite dimension. The arc is an absolute extensor for normal spaces, so the Hilbert
-  cube is weakly infinite-dimensional modulo the arc, and the arc is not ordinary.
+  cube is weakly infinite-dimensional modulo the arc, and the arc is not ordinary. In the
+  source paper, Proposition 3.2 (disconnected polyhedra are ordinary) and Theorem 3.13
+  (rationally acyclic ones are not) give this at once.
 points: 20

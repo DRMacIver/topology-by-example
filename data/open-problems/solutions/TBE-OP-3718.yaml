@@ -11,5 +11,6 @@ notes: >-
   base that is not a countable union of closed discrete sets. The underlying space consists
   of the countable limit ordinals, topologised by chosen sequences converging to them. The
   duplicate is normal with a point-countable base. The copy of the original space is closed
-  in it and is not a G_δ set.
+  in it and is not a G_δ set. Spaces of this kind are due to S. Todorčević (Partition
+  Problems in Topology, 1989).
 points: 60

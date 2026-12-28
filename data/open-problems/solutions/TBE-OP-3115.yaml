@@ -11,5 +11,5 @@ forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
 notes: >-
   Under diamond the Lindelöf space of Boolean rows has a compact subspace of its pointwise
   function space with uncountable tightness. The cardinal bound therefore fails already at
-  ℵ₀.
+  ℵ₀. Whether the bound for all infinite cardinals is consistent is not decided here.
 points: 30

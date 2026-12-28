@@ -13,5 +13,6 @@ notes: >-
   transfinite covering dimension exists. An argument with a free ultrafilter shows by
   induction that X has no transfinite small inductive dimension, and X is its own only
   Hausdorff compactification. The example is compact, so it settles the question as stated
-  for normal spaces and does not address metrizable spaces.
+  for normal spaces and does not address metrizable spaces. The question for metrizable
+  spaces is TBE-OP-11751.
 points: 60

@@ -10,10 +10,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectCp.op2314
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     notes: >-
-      Under PFA, Reznichenko’s finite block argument and countable tightness of the compactum’s
-      finite powers yield a countable set of evaluations separating its points. The compactum is
-      therefore second countable and hereditarily separable. Consistency here is relative to a
-      supercompact cardinal.
+      Under PFA, Reznichenko’s finite block argument and countable tightness of the
+      compactum’s finite powers yield a countable set of evaluations separating its points.
+      The compactum is therefore second countable and hereditarily separable. Consistency
+      here is relative to a supercompact cardinal. This follows O. Okunev and E.
+      Reznichenko, Topology Proceedings 31 (2007), Theorem 1.8.
     points: 30
   - resolution: consistent
     side: consistent_not

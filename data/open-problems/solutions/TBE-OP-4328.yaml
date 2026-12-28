@@ -14,5 +14,6 @@ notes: >-
   space has the cardinality of the continuum. Whenever a basic neighbourhood is assigned to
   every lower point, some upper point lies in the chosen neighbourhoods of two lower points
   with different first terms and the same colour for a given countable colouring. This
-  excludes a sigma-disjoint base.
+  excludes a sigma-disjoint base. A negative answer if a Q-set exists was already noted with
+  the question (Pearl, B18).
 points: 60

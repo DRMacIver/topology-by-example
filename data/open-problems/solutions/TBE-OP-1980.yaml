@@ -8,8 +8,8 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousNetwork.op1980
 notes: >-
   Take a Hausdorff topological group with a countable network whose small inductive
-  dimension and covering dimension differ (the example in this library which answers
-  Arhangel'skii's question on such groups), and its quotient by the trivial subgroup. The
-  group is regular and Lindelöf, hence normal, so its covering dimension is that of its
-  Stone–Čech compactification.
+  dimension and covering dimension differ (the example in this library, for TBE-OP-0081,
+  which answers Arhangel'skii's question on such groups), and its quotient by the trivial
+  subgroup. The group is regular and Lindelöf, hence normal, so its covering dimension is
+  that of its Stone–Čech compactification.
 points: 60

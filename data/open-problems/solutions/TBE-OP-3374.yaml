@@ -29,6 +29,7 @@ awards:
       comeagre set, so any nonmeagre set of predictors predicts every function and the
       prediction number, with predictors required to be right infinitely often, is at most
       non(M). If non(M) = ℵ₁ < cov(M), it is therefore less than the dominating number. The
-      hypothesis non(M) = ℵ₁ < cov(M) used here holds after adding ℵ₂ Cohen reals to a model of
-      the continuum hypothesis.
+      hypothesis non(M) = ℵ₁ < cov(M) used here holds after adding ℵ₂ Cohen reals to a model
+      of the continuum hypothesis. This concerns the notion of prediction in the statement,
+      which differs from Blass's.
     points: 30

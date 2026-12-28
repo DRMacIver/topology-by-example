@@ -20,5 +20,7 @@ notes: >-
   return; this changes z(u_N) only for N = j + 1. The limit of the end points of such paths
   is a point of the same component whose value z(u_N) differs from the initial one for all N
   >= 1. On a connected set of bounded height t_N is given by the height, so u_N = 0 and
-  z(u_N) is constant for large N. Hence no compact connected set contains both points.
+  z(u_N) is constant for large N. Hence no compact connected set contains both points. The
+  formal statement concerns S¹×Q and does not require the embedding to be essential; the
+  source also allows the figure eight in place of S¹.
 points: 60

@@ -11,5 +11,6 @@ notes: >-
   union of the arc and of the set of the three vertices, which is ordinary and meets the arc
   in the ordinary set of its two end points. The arc is an absolute extensor for normal
   spaces, so the Hilbert cube is weakly infinite-dimensional modulo the arc, and the arc is
-  not ordinary.
+  not ordinary. In the source paper, Proposition 3.2 (disconnected polyhedra are ordinary)
+  and Theorem 3.13 (rationally acyclic ones are not) give this at once.
 points: 20

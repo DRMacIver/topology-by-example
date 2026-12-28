@@ -11,4 +11,5 @@ forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
 notes: >-
   Under diamond a compact co-Lindelöf space maps continuously onto [0, ω₁], which is not
   co-Lindelöf. The map is perfect since the domain is compact and the range Hausdorff.
+  Whether a positive answer is consistent is not decided here.
 points: 30

@@ -15,5 +15,7 @@ notes: >-
   two-dimensional polyhedra, and the telescope of mapping cylinders of the inverse sequence,
   compactified by X, is a compact absolute retract of dimension at most three. Collapsing
   the fibres of the given map inside the telescope gives a cell-like quotient map whose
-  image contains the space of dimension at least four as a closed subset.
+  image contains the space of dimension at least four as a closed subset. The proof starts
+  from the cell-like resolution constructed in this library for TBE-OP-0087 (David R.
+  MacIver).
 points: 60

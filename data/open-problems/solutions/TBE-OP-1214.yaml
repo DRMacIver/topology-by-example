@@ -12,5 +12,6 @@ notes: >-
   the ray and the arc is chainable and hereditarily decomposable. If it had a map onto a
   dendroid with at most two points in each fibre, the ray would be folded in closed
   excursions between its late visits to an arc of the dendroid, and some excursion would
-  contain the mirror image of a double peak, which does not occur in the wave.
+  contain the mirror image of a double peak, which does not occur in the wave. Whether a
+  chainable continuum with such a map must be hereditarily decomposable is not settled here.
 points: 60

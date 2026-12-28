@@ -1,5 +1,5 @@
 problem_id: TBE-OP-3419
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-27"
 contributor: "Deklan Webster"
@@ -15,5 +15,8 @@ notes: >-
   rank below ω_{n+1} for almost all n form a subspace. The full power is Lindelöf in the
   finer topology, and the subspace is separable metrizable in the usual one. The product of
   these two spaces is linearly Lindelöf by the same fusion argument. It contains the
-  subspace with the finer topology as a closed diagonal, so it is not Lindelöf.
+  subspace with the finer topology as a closed diagonal, so it is not Lindelöf. Examples
+  under 𝔠 > ℵ_ω are due to J. T. Moore (Some of the combinatorics related to Michael's
+  problem, Proc. Amer. Math. Soc. 127 (1999), 2459–2467), as reported in Open Problems in
+  Topology II, p. 230. The case 𝔠 < ℵ_ω remains open here.
 points: 30

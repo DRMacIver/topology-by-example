@@ -11,5 +11,6 @@ notes: >-
   In a non-normal space some pair of disjoint closed sets has no separation at all, so the
   transfinite covering dimension of the product, as it is defined in the statement, has no
   value, while that of X has one. This answers the question as stated for all normal spaces
-  and leaves open the case in which the product with the Cantor set is normal.
+  and leaves open the case in which the product with the Cantor set is normal. The question
+  when the product is normal is TBE-OP-11750.
 points: 60

@@ -10,7 +10,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.IPolyhedronClasses.op4
 notes: >-
   A finite simplicial complex or compact polyhedron detects the large inductive dimension,
   with or without bounds, exactly when it is disconnected. So a complex whose realization is
-  an I^(p,q)-polyhedron is disconnected and is an I^(p,q)-complex. The classes were
-  determined by V. V. Fedorchuk, Dimensions K-Ind and L-Ind. Some answers, Topology Appl.
-  158 (2011).
+  an I^(p,q)-polyhedron is disconnected and is an I^(p,q)-complex. According to its review,
+  the classes were determined by V. V. Fedorchuk, Dimensions K-Ind and L-Ind. Some answers,
+  Topology Appl. 158 (2011). The paper itself was not read here.
 points: 20

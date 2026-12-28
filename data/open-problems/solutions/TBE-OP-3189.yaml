@@ -1,5 +1,5 @@
 problem_id: TBE-OP-3189
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-27"
 contributor: "Deklan Webster"
@@ -17,7 +17,9 @@ notes: >-
   pointwise topology on every compact subset of C_p(X); hence C_p(X) is jointly metrizable
   on compacta. Under the continuum hypothesis the real line is an increasing union of ω₁
   countable sets; the clopen sets given by compact sets of positive measure which avoid
-  these countable sets show that ω₁ is not a caliber of X. The question asks for an example
-  in ZFC. This shows only that a positive answer is consistent; whether such a space exists
-  in ZFC is not answered.
+  these countable sets show that ω₁ is not a caliber of X. That such a space exists under
+  the continuum hypothesis is due to V. V. Tkachuk (Function spaces jointly metrizable on
+  compacta, J. Math. Anal. Appl. 432 (2015), 1139–1147; Proposition 7.16 of his survey
+  Cp-theory in 2022), with a Corson compact example; the example here is different. The
+  question asks for an example in ZFC, and that remains unanswered.
 points: 30
