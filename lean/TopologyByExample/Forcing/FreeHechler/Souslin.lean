@@ -25,6 +25,20 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
+/-- A bounded set in a Souslin order is a chain, since any two of its members have
+a common strict upper bound. -/
+theorem PnRows.IsSouslinOrder.countable_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
+    {S A : ZFSet.{u}} (ht : PnRows.IsSouslinOrder N (aleph1In N) S)
+    (hA : A ∈ N) (hs : A ⊆ aleph1In N) (hb : BoundedSetIn N (aleph1In N) S A) :
+    IsCountableIn N A := by
+  refine ht.countable_chain hA hs fun x hx y hy hxy ↦ ?_
+  have hp := upair_mem (TransitiveModel.trans hA hx) (TransitiveModel.trans hA hy)
+  obtain ⟨z, hz, hc⟩ := hb {x, y} hp ((finitePartIn_iff hp).mpr
+    ⟨fun a ha ↦ (ZFSet.mem_pair.mp ha).elim (· ▸ hx) (· ▸ hy),
+      (Set.toFinite {x, y}).subset fun a ha ↦ by simpa using ha⟩)
+  exact ht.pred x (hs hx) y (hs hy) z hz (hc x (ZFSet.mem_pair.mpr (.inl rfl))).2
+    (hc y (ZFSet.mem_pair.mpr (.inr rfl))).2 hxy
+
 /-- Free or bounded sets exclude binary Souslin trees in any transitive model. -/
 theorem FreeOrBoundedIn.not_existsBinarySouslinTreeIn {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : FreeOrBoundedIn N) : ¬ ExistsBinarySouslinTreeIn N := by
@@ -32,13 +46,6 @@ theorem FreeOrBoundedIn.not_existsBinarySouslinTreeIn {N : Set ZFSet.{u}} [Trans
   obtain ⟨S, hS, ht⟩ := PnRows.exists_souslinOrder hT hTS
   obtain ⟨A, hA, hs, hu, hf | hb⟩ := h S hS
   · exact hu (ht.countable_antichain hA hs fun x hx y hy hxy ↦ hf x hx y hy (ht.mem hxy).2.2 hxy)
-  apply hu
-  refine ht.countable_chain hA hs fun x hx y hy hxy ↦ ?_
-  have hp := upair_mem (trans hA hx) (trans hA hy)
-  obtain ⟨z, hz, hc⟩ := hb {x, y} hp ((finitePartIn_iff hp).mpr
-    ⟨fun a ha ↦ (ZFSet.mem_pair.mp ha).elim (· ▸ hx) (· ▸ hy),
-      (Set.toFinite {x, y}).subset fun a ha ↦ by simpa using ha⟩)
-  exact ht.pred x (hs hx) y (hs hy) z hz (hc x (ZFSet.mem_pair.mpr (.inl rfl))).2
-    (hc y (ZFSet.mem_pair.mpr (.inr rfl))).2 hxy
+  · exact hu (ht.countable_bounded hA hs hb)
 
 end TopologyByExample.Forcing
