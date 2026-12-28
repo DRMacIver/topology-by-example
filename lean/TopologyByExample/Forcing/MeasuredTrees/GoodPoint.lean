@@ -94,7 +94,8 @@ private theorem Light.measure (h : Light W m δ) (hc : Closed₂ W) (hm : IsMass
   apply le_of_mul_le_mul_right _ h0
   linarith
 
-theorem exists_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → Prop} {y : ℕ → Bool}
+/-- At all sufficiently late stages, every prefix of the point sees almost all the mass. -/
+theorem eventually_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → Prop} {y : ℕ → Bool}
     (h : ArithClosed 𝒩) (ha : ArR 𝒩 fun p : ℕ × Str ↦ A p.1 p.2)
     (hm : ∀ i, IsMass (A i)) (h0 : ∀ i, 0 < A i [])
     (hf : Ar 𝒩 fun p : ℕ × Str × Str ↦ F p.1 p.2.1 p.2.2) (hc : ∀ i, Closed₂ (F i))
@@ -102,7 +103,7 @@ theorem exists_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → P
     (hlim : ∀ ε > 0, ∃ L, ∀ n, e (L + n) ≤ ε * 2⁻¹ ^ n)
     (hl : ∀ i, Light (F i) (A i) (e i))
     (hy : ∀ S : Set Str, (Ar 𝒩 fun s ↦ s ∈ S) → weight S ≠ ⊤ → Passes y S) (k : ℕ) :
-    ∃ i, ∀ n, A i [] ≤ seen (F i) (A i) (seg y n) + 2⁻¹ ^ k * A i [] := by
+    ∀ᶠ i in atTop, ∀ n, A i [] ≤ seen (F i) (A i) (seg y n) + 2⁻¹ ^ k * A i [] := by
   classical
   let ε := (2 : ℝ)⁻¹ ^ k
   have hε : 0 < ε := by unfold ε; positivity
@@ -131,6 +132,9 @@ theorem exists_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → P
     rw [ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_inv_of_pos two_pos, ENNReal.ofReal_ofNat]
   obtain ⟨i, hi⟩ := eventually_body h
     (ht.comp h (f := fun p : ℕ × Str ↦ (L + p.1, p.2)) (by arith h)) hsmall hy
-  exact ⟨L + i, hi i le_rfl⟩
+  change ∀ᶠ j in atTop, y ∈ body (T j)
+  filter_upwards [eventually_ge_atTop (L + i)] with j hj
+  have h' := hi (j - L) (by omega)
+  rwa [Nat.add_sub_of_le (show L ≤ j by omega)] at h'
 
 end TopologyByExample.MeasuredTrees

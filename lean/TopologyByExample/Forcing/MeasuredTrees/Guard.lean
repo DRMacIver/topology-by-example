@@ -104,7 +104,7 @@ theorem exists_guard (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     simp only [guard, eZ]
     simp only [listSet, Set.mem_ofPred_eq]
     arith hA [hZ, primrec_str]
-  obtain ⟨i, hi⟩ := exists_large_at hA (A := fun i ↦ mass (r i)) hA'
+  have hl := eventually_large_at hA (A := fun i ↦ mass (r i)) hA'
     (fun i ↦ ((mem_measured hV).mp (hr i)).2.nearlyFair.toIsMass)
     (fun i ↦ ((mem_measured hV).mp (hr i)).2.pos) (F := fun i ↦ K.guard (r i) c i)
     hf (fun _ ↦ K.closed_guard _ _ _) (e := fun i ↦ c * (2 * (2⁻¹ : ℝ) ^ i))
@@ -117,6 +117,7 @@ theorem exists_guard (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
         simp only [pow_add, ← mul_assoc]
         exact mul_le_mul_of_nonneg_right (by simpa [mul_assoc] using hL.le) (by positivity)⟩)
     (fun i ↦ K.light_guard (hr i) c i) hy k
+  obtain ⟨i, hi⟩ := hl.exists
   exact ⟨i, hf.comp hA (f := fun p : Str × Str ↦ (i, p)) (by arith hA), hi⟩
 
 end TopologyByExample.MeasuredTrees.Rows
