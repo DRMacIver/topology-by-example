@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4514
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuousChoice.op4514
+points: 20
+notes: >-
+  Remove the selected isolated points of each remainder, obtaining a rank with finite levels
+  and clopen inclusive initial segments. In a clopen region with one last point, compactness
+  of the hyperspace gives a monotone bound on selected ranks below the last rank. Lower
+  semicontinuity forces at most one point at limits closed under this bound. Inductively
+  order the intervening clopen pieces and concatenate at those cuts. The resulting
+  well-order has open rays and gives the topology by compactness. The upper semicontinuous
+  variant fails by TBE-OP-4515.

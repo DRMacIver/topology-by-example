@@ -130470,7 +130470,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.23 (Gutev Q2), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Stronger-hypothesis variant of Problem 3.22 requiring full Vietoris continuity of the zero multi-selection.",
+      "status_notes": "Full Vietoris continuity of a zero multiselection forces a compact Hausdorff space to be homeomorphic to an ordinal. Upper semicontinuity alone does not suffice, as shown in TBE-OP-4515.",
       "rank": 4508,
       "id": "TBE-OP-4514"
     },
