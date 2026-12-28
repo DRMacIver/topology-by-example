@@ -1324,6 +1324,18 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: davis-1980
+  kind: reference
+  authors: [S. W. Davis]
+  title: A nondevelopable Čech-complete space with a point-countable base
+  year: 1980
+  journal: Proceedings of the American Mathematical Society
+  volume: '78'
+  number: '1'
+  pages: '139–142'
+  doi: 10.2307/2043057
+  url: https://doi.org/10.2307/2043057
+
 - id: balogh-et-al-2000-weakly-uniform
   kind: reference
   authors: [Z. T. Balogh, S. W. Davis, W. Just, S. Shelah, P. J. Szeptycki]
