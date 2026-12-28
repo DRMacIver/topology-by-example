@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4393
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedMetacompact.op4393
+notes: >-
+  The special case for compact X of the result for all Tychonoff spaces: if C_p(X) and
+  C_p(C_p(X)) are hereditarily metacompact, then C_p(X) is hereditarily Lindelöf. An
+  uncountable point-finite family of nonempty open sets in C_p(X) would embed into
+  C_p(C_p(X)) a countable power of a one-point compactification with a subspace that is not
+  metacompact.
+points: 60

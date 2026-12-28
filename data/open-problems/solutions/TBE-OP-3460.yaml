@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3460
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeaklyPerfect.op3460
+notes: >-
+  Let F be closed in a subspace Y. A dense G_δ subset of the closure of F gives a decreasing
+  sequence of open sets of Y, each meeting F densely, whose intersection R lies in F. In
+  each convex component of these open sets the part of F outside the closure of R has
+  cofinal and coinitial subsets whose points have pairwise disjoint neighbourhoods. The
+  union of R with all these subsets is a G_δ set of Y that is dense in F.
+points: 60

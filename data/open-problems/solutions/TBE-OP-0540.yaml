@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0540
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op0540
+notes: >-
+  A recursion makes every closed set a zero set and separates every discrete family of
+  closed sets by clopen sets. The well-order gives a point-countable open cover. Countable
+  reflection produces a point in infinitely many members of any precise open refinement.
+points: 180

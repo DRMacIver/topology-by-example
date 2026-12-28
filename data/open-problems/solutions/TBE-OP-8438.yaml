@@ -17,15 +17,14 @@ awards:
       gives perfect normality. Finite tables on coordinates of the scale yield separability
       and hence ccc. Consistency of nonexistence remains open.
   - resolution: proved
-    date: '2026-12-28'
-    contributor: David R. MacIver
-    github: DRMacIver
-    agent: Codex
-    model: GPT-6
-    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.iterated
-    points: 5
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op8438
     notes: >-
-      The iterated coordinate space is perfectly normal and has the countable
-      chain condition. All countable subsets are closed. Countable tightness
-      would make it discrete, contrary to the failure of extremal
-      disconnectedness. This gives a ZFC witness.
+      Every countable set is closed in this perfectly normal example. Countable tightness would
+      therefore make every set closed, contradicting the countable chain condition on the
+      uncountable underlying set.
+    points: 5

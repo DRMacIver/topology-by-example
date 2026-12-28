@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4608
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinaryPolyhedra.op4608
+notes: >-
+  A normal space that is weakly infinite-dimensional modulo a compact polyhedron L is weakly
+  infinite-dimensional modulo the suspension of L. A map to the suspension is given by a
+  height and, away from the poles, a map to L; the maps to L are extended from the closed
+  sets of points of small height, and a pole is used where the height is large. As every
+  weakly infinite-dimensional space is weakly infinite-dimensional modulo each compact
+  polyhedron, L is ordinary if its suspension is ordinary.
+points: 20

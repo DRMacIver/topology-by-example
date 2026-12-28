@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4809
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpProjectiveClass.op4809
+notes: >-
+  Each application of the function space functor C_p raises the projective class by one. For
+  a locally compact Polish space K, the n-th iterated function space of K is a continuous
+  image of a boldface Sigma^1_n set, since a continuous function on a function space is
+  coded by the preimages of countably many basic open sets of the line. For an infinite
+  Tychonoff space Y with a countable network, the (n+1)-st iterated function space of Y is
+  not a continuous image of a Sigma^1_n set: a closed subset of E x K is the zero set of a
+  continuous function psi, and a point t is outside its projection exactly when some
+  continuous f on E satisfies f(z) psi(z,t) = 1 for all z. Taking K = Y = [0,1] shows that
+  the iterated function spaces of the unit interval with indices 2007 and 2009 are not
+  homeomorphic.
+points: 20

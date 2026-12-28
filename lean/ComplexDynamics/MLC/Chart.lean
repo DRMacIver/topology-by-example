@@ -104,9 +104,10 @@ lemma Koebe.quarter_unit (hK : Koebe) {f : ℂ → ℂ} (hf : DifferentiableOn �
       rw [mem_ball_iff_norm]
       simp only [γ, add_sub_cancel_left, norm_mul, hd', Complex.norm_real, Real.norm_of_nonneg ht.1]
       have : 0 < d := lt_of_le_of_ne dist_nonneg (Ne.symm h0)
-      nlinarith [ht.2]
+      nlinarith only [this, ht.2]
   set S : ℝ → ℝ := fun t => √(1 - 4 * (c * t))
-  have hSpos : ∀ t : ℝ, t ∈ Icc (0 : ℝ) 1 → 0 < 1 - 4 * (c * t) := fun t ht => by nlinarith [ht.1, ht.2]
+  have hSpos : ∀ t : ℝ, t ∈ Icc (0 : ℝ) 1 → 0 < 1 - 4 * (c * t) := fun t ht => by nlinarith only [hc2, hc0,
+      ht.2]
   set B : ℝ → ℝ := fun t => (1 - S t) / (1 + S t)
   have hSd : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt S (-(4 * c) / (2 * S t)) t := fun t ht => by
     have h1 : HasDerivAt (fun t : ℝ => 1 - 4 * (c * t)) (-(4 * c)) t := by
@@ -161,10 +162,10 @@ lemma Koebe.quarter_unit (hK : Koebe) {f : ℂ → ℂ} (hf : DifferentiableOn �
   have hS1 : 0 < S 1 := Real.sqrt_pos.2 (hSpos 1 (by simp))
   have hB1 : B 1 < 1 := by simp only [B]; rw [div_lt_one (by positivity)]; linarith
   have hBmono : ∀ t ∈ Ico (0 : ℝ) 1, B t ≤ B 1 := fun t ht => by
-    have h1 : S 1 ≤ S t := Real.sqrt_le_sqrt (by nlinarith [ht.2])
+    have h1 : S 1 ≤ S t := Real.sqrt_le_sqrt (by nlinarith only [hc0, ht.2])
     simp only [B]
     rw [div_le_div_iff₀ (by linarith) (by linarith)]
-    nlinarith
+    linarith only [h1]
   have hsubD : closedBall (0 : ℂ) (B 1) ⊆ D := closedBall_subset_ball hB1
   have hcomp : IsClosed (f '' closedBall 0 (B 1)) :=
     ((isCompact_closedBall _ _).image_of_continuousOn (hf.continuousOn.mono hsubD)).isClosed
@@ -246,7 +247,7 @@ lemma Koebe.dist (hK : Koebe) (hR : 0 < R) (hf : DifferentiableOn ℂ f (ball a 
   have q2 : (1 - ρ) ^ 3 / 8 ≤ (1 - ‖z‖) / (1 + ‖z‖) ^ 3 := by
     have c1 : (1 - ρ) ^ 3 ≤ 1 - ‖z‖ := by
       have : (1 - ρ) ^ 3 ≤ (1 - ‖z‖) ^ 3 := by gcongr
-      nlinarith [mul_nonneg h0 p2.le, mul_nonneg (mul_nonneg h0 p2.le) p2.le]
+      linarith only [this, mul_nonneg h0 p2.le, mul_nonneg (mul_nonneg h0 p2.le) p2.le]
     have c2 : (1 + ‖z‖) ^ 3 ≤ 8 := by
       calc (1 + ‖z‖) ^ 3 ≤ 2 ^ 3 := by gcongr; linarith
         _ = 8 := by norm_num
@@ -424,8 +425,8 @@ theorem lemma_2_2 (hK : Koebe) {κ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) :
   set C : ℝ := 8 * A ^ 3 / κ
   have hA13 : A ≤ A ^ 3 := le_self_pow₀ hA1 (by norm_num)
   have hC8 : 16 * A ^ 3 ≤ C := by
-    simp only [C]; rw [le_div_iff₀ h0]; nlinarith [pow_pos hA0 3]
-  have hCA : 2 * A ≤ C := by nlinarith
+    simp only [C]; rw [le_div_iff₀ h0]; nlinarith only [h1, pow_pos hA0 3]
+  have hCA : 2 * A ≤ C := by linarith only [hA0, hA13, hC8]
   have hC1 : 1 ≤ C := by linarith
   have hC0 : 0 < C := by linarith
   have hCκ : 8 * A / κ ≤ C := by simp only [C]; gcongr
@@ -469,7 +470,7 @@ theorem lemma_2_2 (hK : Koebe) {κ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) :
     refine key.trans ?_
     rw [mul_comm]
     gcongr
-    nlinarith
+    linarith only [hA0, hA13, hC8]
   · refine (ball_subset_ball ?_).trans (hcov ψ hψ ξ hξ (κ / 2) (by linarith) (by linarith))
     have e : κ / 2 * ‖deriv ψ 0‖ / (4 * A) = ‖deriv ψ 0‖ / (8 * A / κ) := by field_simp; ring
     rw [e]
@@ -568,7 +569,7 @@ lemma small_v (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 0 < C₁) {v : ℂ} (hv
       gcongr
       exact (by linarith : 4 * π / r₁ κ C₁ ≤ 4 * π / r₁ κ C₁ + 1).trans (le_max_right _ _)
     rw [mul_div_assoc', div_lt_iff₀ hr] at h2
-    nlinarith [Real.pi_pos]
+    nlinarith only [h2, Real.pi_pos]
   refine ⟨h1, ?_, by have := (r₁_le κ C₁).1; linarith [hκ.2]⟩
   have h3 : ‖v‖ * (2 * C₀ C₁) ≤ 2 * π :=
     (mul_le_mul_of_nonneg_left (le_max_left _ _) hn).trans hvR.le
@@ -790,7 +791,7 @@ theorem lemma_2_3 {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2 �
         rw [him] at h1
         by_contra hcon
         push Not at hcon
-        exact absurd h1 (not_le.2 (div_neg_of_neg_of_pos (by nlinarith [Real.pi_pos]) (by positivity)))
+        exact absurd h1 (not_le.2 (div_neg_of_neg_of_pos (by nlinarith only [hcon, Real.pi_pos]) (by positivity)))
       have hre2 : v.re ≤ C₀ C₁ / (2 * π) * ‖v‖ ^ 2 := by
         rw [him, div_le_iff₀ (by positivity)] at h2
         rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]; linarith
@@ -851,7 +852,7 @@ theorem lemma_2_4 {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2 �
   have hw : ∀ η : ℂ, ‖η‖ < 1 + 1 / C₁ → ‖w η‖ ≤ 1 / 2 := fun η hη => by
     rw [hwn, div_le_iff₀ (by positivity)]
     have := A.Z_bdd η hη
-    nlinarith
+    nlinarith only [hπ, hN1, hprod, this]
   have hw1 : ∀ η : ℂ, ‖η‖ < 1 + 1 / C₁ → 1 / 2 ≤ ‖1 + w η‖ := fun η hη => by
     have := norm_sub_norm_le (1 : ℂ) (-w η)
     rw [norm_one, norm_neg, sub_neg_eq_add] at this
@@ -903,8 +904,8 @@ theorem lemma_2_4 {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2 �
     have h1 := hw1 η hη
     have h2 := A.Z_bdd η hη
     rw [div_div, div_le_iff₀ (by positivity)]
-    have : 3 ≤ 2 * π * ‖1 + w η‖ := by nlinarith
-    nlinarith
+    have : 3 ≤ 2 * π * ‖1 + w η‖ := by nlinarith only [hπ, h1]
+    nlinarith only [hC0, h2, this]
   · have hη' : ‖η‖ < 1 + 1 / C₁ := by
       have := norm_add_le (η - 1) 1
       rw [sub_add_cancel, norm_one] at this; linarith
@@ -922,7 +923,7 @@ theorem lemma_2_4 {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2 �
     have f1 : ‖-(ZN η - (1 - η)) / (2 * π * I)‖ ≤ C₁ * ‖η - 1‖ ^ 2 := by
       rw [norm_div, norm_neg, hn2π, div_le_iff₀ (by positivity)]
       have : 0 ≤ C₁ * ‖η - 1‖ ^ 2 := by positivity
-      nlinarith
+      nlinarith only [hπ, hzn, this]
     have f2 : ‖(N : ℂ) * w η ^ 2 / (1 + w η)‖ ≤ ‖η - 1‖ ^ 2 := by
       rw [norm_div, norm_mul, norm_pow, Complex.norm_natCast, hwn, div_le_iff₀ (by linarith [hw1 η hη'])]
       have g1 : (N : ℝ) * (‖ZN η‖ / (2 * π * N)) ^ 2 = ‖ZN η‖ ^ 2 / (4 * π ^ 2 * N) := by
@@ -933,10 +934,10 @@ theorem lemma_2_4 {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2 �
           _ = _ := by ring
       have g3 : 4 ≤ ‖1 + w η‖ * (4 * π ^ 2 * N) := by
         have : 1 ≤ (N : ℝ) := by linarith
-        have g4 : 9 ≤ π ^ 2 := by nlinarith
+        have g4 : 9 ≤ π ^ 2 := by nlinarith only [hπ]
         have g5 : 9 * 1 ≤ π ^ 2 * N := mul_le_mul g4 this (by norm_num) (by positivity)
-        nlinarith [hw1 η hη']
-      nlinarith [sq_nonneg ‖η - 1‖]
+        nlinarith only [g5, hw1 η hη']
+      nlinarith only [g2, g3]
     linarith
 
 /-! ## Section 2.4: the copy near its root -/
@@ -1236,7 +1237,7 @@ theorem lemma_2_7_b {κ C₁ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hC : 2
       exact Or.inl (by linarith [hκ.2])
   have hpre := isPreconnected_connectedComponentIn.image _ hcont
   have hroot : 0 < (log (μ (ψ (e t)))).im := by
-    rw [S.μ_root, e, Complex.log_exp] <;> simp <;> nlinarith [Real.pi_pos, ht.1, ht.2]
+    rw [S.μ_root, e, Complex.log_exp] <;> simp <;> nlinarith only [Real.pi_pos, ht.1, ht.2]
   have hpos : 0 < (log (μ c)).im := by
     by_contra hcon
     push Not at hcon

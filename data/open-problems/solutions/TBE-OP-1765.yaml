@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1765
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedCovering.op1765
+notes: >-
+  The space is a twisted three-sheeted covering. Its base consists of isolated nodes,
+  indexed by finite binary words, and of limit points, each attached to an almost disjoint
+  chain of nodes; the sheets are glued along each chain by a function with values in the
+  integers modulo three. A clopen tournament on the space gives a continuous weak selection,
+  while a diagonal choice of chains makes every choice of one point from each fibre
+  discontinuous on the third symmetric product. The question is due to Gutev and Nogura.
+points: 60

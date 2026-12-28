@@ -96,7 +96,7 @@ theorem range2_key (H : Fam S r) (hL : Lg S L)
     have h1 : (J : ℝ) + l ≤ q := by
       have : c₂ * (q : ℝ) ≤ q / 400 := by
         have : c₂ ≤ 1 / 400 := by linarith
-        nlinarith
+        nlinarith only [this]
       linarith
     exact Nat.cast_le.1 (by push_cast; exact h1)
   -- the setting at this parameter
@@ -143,10 +143,10 @@ theorem range2_key (H : Fam S r) (hL : Lg S L)
   have hτJ : ‖τ‖ ≤ c₂ * J / 4 := by
     have : (q : ℝ) ^ (1 / 4 : ℝ) ≤ c₂ * J / 4 := by
       have := a7
-      have : c₂ / 16 * (q : ℝ) ^ (2 / 5 : ℝ) ≤ c₂ * J / 4 := by nlinarith
+      have : c₂ / 16 * (q : ℝ) ^ (2 / 5 : ℝ) ≤ c₂ * J / 4 := by nlinarith only [hJ0, hJq, this]
       linarith
     linarith
-  obtain ⟨-, hb⟩ := h169 i a3.1 q J l a4.1 hlJn hJq v τ hT (hτJ.trans (by nlinarith))
+  obtain ⟨-, hb⟩ := h169 i a3.1 q J l a4.1 hlJn hJq v τ hT (hτJ.trans (by nlinarith only [hJ0, hJq]))
   have hbb : ‖(S i).comp.b l v ((S i).ze v l s)‖ ≤ c₂ * l / 4 := by
     refine z2.trans ?_
     have : κ' * l ≤ c₂ / 4 * l := by gcongr
@@ -157,9 +157,9 @@ theorem range2_key (H : Fam S r) (hL : Lg S L)
     have := norm_le_norm_add_norm_sub' β τ
     have : c₂ * l / 2 ≤ J / 400 := by
       have : c₂ ≤ 1 / 400 := by linarith
-      nlinarith
+      nlinarith only [hlJ, this]
     have : ‖τ‖ ≤ J / 400 := by
-      have : c₂ * J / 4 ≤ J / 1600 := by nlinarith
+      have : c₂ * J / 4 ≤ J / 1600 := by nlinarith only [hc1, a7]
       linarith
     linarith
   obtain ⟨x1, x2⟩ := EJ.xin_spec hJ0 hJv hβJ
@@ -180,7 +180,7 @@ theorem range2_key (H : Fam S r) (hL : Lg S L)
       rw [div_le_iff₀ hl0]
       have : 2 * Cp / κ ≤ l := by linarith
       rw [div_le_iff₀ hκ] at this
-      nlinarith
+      nlinarith only [hCp, hl1, this]
     have : κ' * l ≤ κ / 2 * l := by gcongr
     linarith
   refine ⟨?_, hfin⟩
@@ -189,13 +189,13 @@ theorem range2_key (H : Fam S r) (hL : Lg S L)
     have h1 := norm_le_norm_add_norm_sub' β τ
     have h2 : c₂ * l / 2 ≤ J / 800 := by
       have : c₂ ≤ 1 / 400 := by linarith
-      nlinarith
-    have h3 : c₂ * J / 4 ≤ J / 1600 := by nlinarith
+      nlinarith only [hlJ, this]
+    have h3 : c₂ * J / 4 ≤ J / 1600 := by nlinarith only [hc1, a7]
     linarith
   have hpos := pos_of_A EJ hJ0 hJv hpP hβ2
   refine hpos.trans ?_
   rw [div_le_iff₀ (by positivity)]
-  nlinarith
+  nlinarith only [hπ]
 
 end
 

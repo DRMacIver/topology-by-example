@@ -1309,7 +1309,7 @@ theorem lemma_7_5 (hDC : DiskChart) (hCF : CollapseFact) {p : ℕ} (hp : 0 < p) 
       rw [norm_mul, norm_real, Real.norm_of_nonneg (by positivity)] at h5
       have h6 : 0 < ‖u‖ := norm_pos_iff.2 hu
       have h7 : ‖u‖ * RK 0 = ‖(t : ℂ) * g1‖ * ‖u‖ := by field_simp at h5; linarith
-      nlinarith
+      nlinarith only [h1, h6, h7]
     · have h3 : 1 - ‖u‖ / RK 0 ≤ 0 := by rw [sub_nonpos, one_le_div hRp]; exact not_lt.1 h2
       rw [max_eq_left h3] at h
       have h4 : u = (t : ℂ) * g1 := by push_cast at h; linear_combination h
@@ -2011,7 +2011,7 @@ lemma QR_near {A : ℂ →L[ℝ] ℂ} {e : ℝ} (he : e < 1 / 2) (hA : ‖A - Co
       refine (le_abs_self _).trans ?_
       rw [abs_mul]
       exact mul_le_mul (abs_le.2 b3) (abs_le.2 b2) (abs_nonneg _) he0
-    nlinarith
+    linarith only [c1, c2]
   have h2 : 0 < 1 - 2 * e := by linarith
   calc ‖A‖ ^ 2 ≤ (1 + e) ^ 2 := by gcongr
     _ = (1 + e) ^ 2 / (1 - 2 * e) * (1 - 2 * e) := (div_mul_cancel₀ _ h2.ne').symm

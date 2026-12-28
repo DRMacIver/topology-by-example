@@ -168,11 +168,11 @@ lemma HD_contr (hc : 0 < c) {u : ℂ} {r : ℝ} (hur : ‖u‖ ≤ r) (hr : r �
     have h3 : ‖deriv R u‖ ≤ t + s * ‖deriv g u‖ := by
       rw [hder]; refine (norm_add_le _ _).trans ?_; rw [norm_mul]
     have h4 := pos hu
-    nlinarith [mul_le_mul_of_nonneg_right h3 h4.le, mul_le_mul_of_nonneg_left h1 hs0]
+    nlinarith only [h1, hs0, mul_le_mul_of_nonneg_right h3 h4.le]
   have hRn : ‖R u‖ ^ 2 = s ^ 2 * t ^ 2 := by rw [hRg, norm_mul, mul_pow]
   have ht1 : t < 1 := by linarith
-  have hst : s * t < 1 := by nlinarith
-  have hden : 0 < 1 - s ^ 2 * t ^ 2 := by nlinarith [mul_nonneg hs0 ht0]
+  have hst : s * t < 1 := by nlinarith only [hu, hs0, ht1]
+  have hden : 0 < 1 - s ^ 2 * t ^ 2 := by nlinarith only [hst, mul_nonneg hs0 ht0]
   rw [HD, hRn, div_le_iff₀ hden]
   have h5 : (1 - r) * (c / k) ≤ (1 - s) * (1 - t) := mul_le_mul (by linarith) (by linarith) hck.le (by linarith)
   have h6 : t * (1 - s ^ 2) + s * (1 - t ^ 2) = (1 - s ^ 2 * t ^ 2) - (1 - s) * (1 - t) * (1 - s * t) := by ring
@@ -415,8 +415,8 @@ theorem sum_HD_far (hc : 0 < c) (hc1 : c ≤ 1) (hC₅ : 1 ≤ C₅) {A : ℝ} (
     exact le_of_mul_le_mul_right h4 (by positivity)
   have hHD : ∀ j ≤ n, HD R^[j] u ≤ 2 * M₁ * (A / k) / (1 - ‖R^[j] u‖) := fun j hj => by
     have h1 := H.iter_maps j hul
-    have h2 : 1 - ‖u‖ ^ 2 ≤ 2 * (A / k) := by nlinarith [norm_nonneg u]
-    have h3 : 1 - ‖R^[j] u‖ ≤ 1 - ‖R^[j] u‖ ^ 2 := by nlinarith [norm_nonneg (R^[j] u)]
+    have h2 : 1 - ‖u‖ ^ 2 ≤ 2 * (A / k) := by nlinarith only [huA, hul]
+    have h3 : 1 - ‖R^[j] u‖ ≤ 1 - ‖R^[j] u‖ ^ 2 := by nlinarith only [h1, norm_nonneg (R^[j] u)]
     rw [HD]
     refine div_le_div₀ (by positivity) ?_ (by linarith) h3
     calc _ ≤ M₁ * (2 * (A / k)) := mul_le_mul (hder j hj) h2 (pos hul).le hM₁0.le
@@ -475,7 +475,7 @@ theorem sum_HD_far (hc : 0 < c) (hc1 : c ≤ 1) (hC₅ : 1 ≤ C₅) {A : ℝ} (
         refine mul_le_mul_of_nonneg_right ((hHD n le_rfl).trans ?_) (H.HD_nonneg j (H.iter_maps n hul))
         rw [div_le_iff₀ (by linarith)]
         have : 0 ≤ M₁ * (A / k) := by positivity
-        nlinarith
+        nlinarith only [hnlt, this]
       refine (Finset.sum_le_sum h4).trans ?_
       rw [← Finset.mul_sum]
       exact mul_le_mul_of_nonneg_left h2 (by positivity)
@@ -515,9 +515,10 @@ theorem sum_HD (hc : 0 < c) (hc1 : c ≤ 1) (hC₅ : 1 ≤ C₅) {A : ℝ} (hA :
       have h2 := H.HD_contr hc hv le_rfl
       have h3 : (1 - (1 - 1 / k)) * (c / k) / 2 = c / (2 * k ^ 2) := by field_simp; ring
       rwa [h3] at h2
-    have h2 := H.sum_geom (q := c / (2 * k ^ 2)) (by positivity) (by rw [div_le_one (by positivity)]; nlinarith) h1 (by linarith) hu1 J
+    have h2 := H.sum_geom (q := c / (2 * k ^ 2)) (by positivity) (by rw [div_le_one (by positivity)]; nlinarith only [hc1,
+        hk2]) h1 (by linarith) hu1 J
     have h3 : 1 / (c / (2 * k ^ 2)) ≤ 2 * K₀ ^ 2 / c := by
-      rw [one_div_div]; exact div_le_div_of_nonneg_right (by nlinarith) hc.le
+      rw [one_div_div]; exact div_le_div_of_nonneg_right (by nlinarith only [hk2, hsmall]) hc.le
     calc _ ≤ 2 * K₀ ^ 2 / c := h2.trans h3
       _ ≤ (M + N + 2 * K₀ ^ 2 / c) * 1 := by linarith
       _ ≤ _ := mul_le_mul_of_nonneg_left hlog (by linarith)
@@ -546,7 +547,7 @@ theorem sum_HD (hc : 0 < c) (hc1 : c ≤ 1) (hC₅ : 1 ≤ C₅) {A : ℝ} (hA :
       have h1 := H.deficit hc hu1 N fun i hi => hhalf i hi.le
       have h2 : a / k ≤ c / (2 * k) * N := by
         rw [div_lt_iff₀ hc] at hN
-        rw [div_mul_eq_mul_div, div_le_div_iff₀ hk (by positivity)]; nlinarith
+        rw [div_mul_eq_mul_div, div_le_div_iff₀ hk (by positivity)]; nlinarith only [hN, hk2]
       linarith
     have h1 := hfar k R H (R^[N] u) hin (hnear N le_rfl) (hhalf N le_rfl)
     have h2 : ∑ j ∈ Finset.range J, HD R^[j] u ≤ N + ∑ j ∈ Finset.range J, HD R^[j] (R^[N] u) := by
@@ -564,7 +565,7 @@ theorem sum_HD (hc : 0 < c) (hc1 : c ≤ 1) (hC₅ : 1 ≤ C₅) {A : ℝ} (hA :
     have h3 := h1 J
     have h4 : (N : ℝ) ≤ N * Real.log (10 * k) := le_mul_of_one_le_right hNn hlog
     have h5 : 0 ≤ 2 * K₀ ^ 2 / c * Real.log (10 * k) := by positivity
-    nlinarith
+    linarith only [h2, h3, h4, h5]
 
 end Map
 end MLC.Arc

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2972
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCwh.op2972_not_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+notes: >-
+  Assume Fleissner's diamond for stationary systems and the generalized continuum
+  hypothesis, which hold in the constructible universe. Collapse each member of a discrete
+  family of compact sets in a normal first countable space to a point. The quotient is
+  normal, and its points have neighbourhood bases of size at most aleph_1, because a compact
+  first countable Hausdorff space has at most continuum many points. Fleissner's theorem
+  (Proc. Amer. Math. Soc. 46 (1974)) for normal spaces of character at most aleph_1
+  separates the points of the quotient that come from the compact sets, so the compact sets
+  are separated in the original space. No space of the kind asked for exists under these
+  hypotheses. This does not decide whether such a space can consistently exist.
+points: 30

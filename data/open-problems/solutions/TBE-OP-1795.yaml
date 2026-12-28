@@ -1,15 +1,38 @@
 problem_id: TBE-OP-1795
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.HomogeneousSeparableMA.op1795"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 30
-notes: >-
-  MA(ℵ₁) gives perfect normality for all hereditarily separable compact Hausdorff
-  spaces, including homogeneous ones. The consistency of a homogeneous counterexample
-  remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.HomogeneousSeparableMA.op1795"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 30
+    notes: >-
+      MA(ℵ₁) gives perfect normality for all hereditarily separable compact Hausdorff
+      spaces, including homogeneous ones. The consistency of a homogeneous counterexample
+      remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerHomogeneous.op1795_of_bounding
+    forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+    notes: >-
+      If the bounding number is ℵ₁, then Todorčević's locally compact, locally countable
+      refinement of a scale is a first countable space whose finite powers are hereditarily
+      separable and which is not Lindelöf. The closure of the graph of a continuous injection of
+      this space into the Cantor set, taken in the product of the Cantor set and the one-point
+      compactification, is a first countable zero-dimensional compactum with a dense set of
+      isolated points. Its countable power is hereditarily separable. Every nonempty open subset
+      of the power contains a clopen copy of the power, and this makes the power homogeneous. It
+      contains the original space, so it is not hereditarily Lindelöf, while perfectly normal
+      compacta are. The failure of the statement under the continuum hypothesis is due to R. de
+      la Vega and K. Kunen, A compact homogeneous S-space, Topology Appl. 136 (2004). Since the
+      statement follows from Martin's axiom for ℵ₁ dense sets, it is independent of ZFC.
+    points: 30

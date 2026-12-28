@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3115
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiamondCp.op3115
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Under diamond the Lindelöf space of Boolean rows has a compact subspace of its pointwise
+  function space with uncountable tightness. The cardinal bound therefore fails already at
+  ℵ₀. Whether the bound for all infinite cardinals is consistent is not decided here.
+points: 30

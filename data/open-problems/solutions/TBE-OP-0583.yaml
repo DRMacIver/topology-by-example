@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0583
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentEfimov.op0583
+forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+notes: >-
+  The space of Dow and Shelah (An Efimov space from Martin's Axiom, Houston J. Math. 39
+  (2013)) is the space of branches of a tree of coherent sequences of simple extensions. The
+  clopen sets belonging to the nodes of the tree are listed in an order extending the order
+  of the tree. Each of them splits only the class of the branches through its node, so the
+  space is the limit of a continuous inverse system of two-point simple extensions that
+  starts with a one-point space. If the bounding number is the continuum, in particular in
+  the model of Martin's axiom with 𝔠 = ℵ₂, it is infinite and has no nontrivial convergent
+  sequences. So the statement fails in this model. Counterexamples under CH were known
+  before. The question whether the statement holds in some model of ZFC, for example under
+  PFA, remains open.
+points: 90

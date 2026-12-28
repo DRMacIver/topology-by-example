@@ -1,0 +1,32 @@
+problem_id: TBE-OP-1103
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectCp.op1103
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under PFA, Reznichenko’s finite block argument and countable tightness in finite powers
+      give a countable set of evaluations separating the compactum. It follows that the
+      compactum is second countable and separable. Consistency here is relative to a
+      supercompact cardinal.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitCp.op1103
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH the product of two compactifications embeds by evaluation over a hereditarily
+      Lindelöf domain and has an uncountable discrete diagonal. Separability of every compact
+      subspace would force hereditary separability by the equivalence of TBE-OP-1465 and
+      TBE-OP-1103.
+    points: 30

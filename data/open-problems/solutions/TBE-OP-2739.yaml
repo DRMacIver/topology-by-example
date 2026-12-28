@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2739
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SokolovMonolithic.op2739
+notes: >-
+  Take aleph_2 functions from omega_1 to omega_1, any two of which agree only on a countable
+  set. The space consists of the isolated points of omega_1 x omega_1, one limit point for
+  each graph, and a point at infinity, with neighbourhoods obtained by removing countable
+  sets. It is a Sokolov space, but the closure of its aleph_1 isolated points has network
+  weight aleph_2, so it is not monolithic.
+points: 60

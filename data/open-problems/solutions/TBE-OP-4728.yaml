@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4728
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompositionApproachable.op4728
+notes: >-
+  Let Y be the Stone–Čech compactification of the disjoint sum of the intervals {k} × [0,1],
+  and extend the angle map (k,u) ↦ exp(iku) to Y. The map Φ on [0,1] sends x > 0 to the
+  fibre over exp(i/x) and 0 to all of Y, and Ψ sends z in [1,∞) to {1/z}. Both are
+  approachable, but an approximation of the composition would be a path in Y that follows
+  the angle z for all time, which is impossible: inside one interval the angle has bounded
+  lifts, and in the remainder there are no such paths. Here the target space and the
+  intermediate space are both compact. Upper semicontinuity is taken at each point with
+  respect to the uniformity of the target, as in the source. If the entourage can be chosen
+  independently of the point for Φ, the composition is always approachable (Proposition 8 of
+  the source).
+points: 20

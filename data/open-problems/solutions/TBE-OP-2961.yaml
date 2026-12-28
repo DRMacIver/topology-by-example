@@ -1,0 +1,34 @@
+problem_id: TBE-OP-2961
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DyadicAbsolute.op2961_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  It is consistent with ZFC that there is no such space: under the continuum hypothesis
+  every nonempty closed subspace X of βω whose copies in βω are all retracts of βω is the
+  absolute of a dyadic compactum. This answer essentially follows from published results
+  (the characterisation of absolute retracts of π-weight ω₁ by Bella, Błaszczyk and
+  Szymański, On absolute retracts of ω*, 1994, and the embedding theorem for
+  zero-dimensional F-spaces under CH, both quoted in the survey of Hart and van Mill,
+  Problems on βω); the proof given here does not use them. Such an X is extremally
+  disconnected with at most 𝔠 clopen subsets. A recursion of length ω₁ gives an embedding e
+  of X in βω and a continuous chain of countable algebras P_α of subsets of ω such that a
+  set N belongs to no ultrafilter e(x) if below every member of P_α in some e(x) there is
+  another one disjoint from N. A retraction for e gives a homomorphism i from the clopen
+  subsets of X to the subsets of ω. Let B_α be the algebra of clopen sets represented in
+  P_α. For a closed unbounded set of α the map i takes B_α into P_α, and then below every
+  nonempty clopen set c there is, up to B_α, a nonempty member of B_α; otherwise the
+  complement of the union of the sets i(b), for the members b of B_α disjoint from c, would
+  contradict the property of e. With these algebras one chooses a well-ordered family of
+  nonempty clopen sets which is dense in the algebra of clopen sets, and the map of X to the
+  Cantor cube given by this family is irreducible onto a dyadic space. Whether the existence
+  of such an X is consistent remains unanswered. The published result in question is in
+  particular Shapiro's theorem of 1985, reported in the survey of Hart and van Mill, that
+  there is no such space of weight at most ℵ₁, since closed subspaces of βω have weight at
+  most 𝔠.
+points: 30

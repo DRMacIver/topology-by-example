@@ -1,0 +1,26 @@
+problem_id: TBE-OP-0292
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeIndecomposable.op0292
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  Koszmider, Shelah and Świętek proved (There is no bound on sizes of indecomposable Banach
+  spaces, Adv. Math. 323 (2018), 745–783) that under the generalized continuum hypothesis
+  there are indecomposable Banach spaces C(K) of arbitrarily large density. The proof
+  formalized here is a variant with a simpler description of the space. Start with a cube
+  [0,1]^Ω, where Ω is a successor cardinal λ⁺ with λ^ω = λ and 2^λ = λ⁺, and define by
+  recursion one further function for every index α, built from pairwise disjoint earlier
+  functions and from the coordinates along a cofinal sequence in α, following a guessing
+  sequence. The space K is the closure of the image of the cube under the coordinates and
+  these functions. It is compact and connected, no two open sets have closures with a finite
+  nonempty intersection, and every bounded operator on C(K) is close to a multiplication on
+  disjoint sequences. It follows that for every bounded projection on C(K) the range or the
+  kernel has finite dimension, while the density of C(K) is greater than λ. So under the
+  generalized continuum hypothesis no cardinal bounds the densities of indecomposable Banach
+  spaces. Whether such a bound can exist in some model of set theory remains unanswered.
+points: 90

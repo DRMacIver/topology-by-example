@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1801
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofProducts.op1801
+notes: >-
+  Given a regular Lindelöf space Y, attach Y as the limit of a sequence of copies of its
+  Stone–Čech compactification. The product P of X with this space has a dense Lindelöf
+  subset, and P × βP is normal by the hypothesis. A separating function on P × βP, viewed as
+  a map into the metric space of continuous functions on βP as in Tamano's theorem, then
+  shows that P is Lindelöf, and X × Y is closed in P.
+points: 60

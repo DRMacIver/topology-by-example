@@ -1,0 +1,51 @@
+problem_id: TBE-OP-3450
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SokolovCompact.op3450_of_p22
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
+    notes: >-
+      It is consistent with ZFC that the answer is positive: under the P-ideal alternative for
+      stationary subsets of ω₁ (a principle of Dow and Tall), a compact Sokolov space X is
+      metrizable as soon as every point-finite family of nonempty open subsets of C_p(X) is
+      countable. A compact Sokolov space is countably tight and the closures of its countable
+      subsets are metrizable. If it is not metrizable, there are pairs of distinct points (y_α,
+      z_α), α < ω₁, which accumulate at the diagonal along every uncountable set of indices. The
+      countable index sets along which the pairs converge to the diagonal form a P-ideal, and
+      the principle gives an uncountable set E all of whose countable subsets are in it. The
+      sets of all f with f(y_α) < 0 and f(z_α) > 1, α in E, then form an uncountable
+      point-finite family. The hypotheses are those of a model constructed for another problem;
+      only the P-ideal alternative is used.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CptLadderSpace.op3450_of_diamond
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    notes: >-
+      It is consistent with ZFC that the answer is negative: the diamond principle gives a
+      counterexample. On the set ω₁ × ℕ a locally compact, locally countable Hausdorff topology
+      is constructed by recursion on the first coordinate, the level. At a level μ the diamond
+      sequence may guess a family of q-tuples of distinct points with levels approaching μ; then
+      a sequence of these tuples is made to converge to ((μ,0), …, (μ,q−1)). Otherwise the
+      points of the level are isolated, and the set of points below the level is clopen; this
+      happens at stationarily many levels. Let X be the one-point compactification. For a
+      trivial level δ the map which is the identity below δ and sends all other points to
+      infinity is continuous with countable range, and by the pressing-down lemma some such map
+      preserves countably many given closed sets in finite powers; so X is a Sokolov space (this
+      use of trivial levels is due to G. A. Sokolov). X is not metrizable. If there were an
+      uncountable point-finite family of nonempty open sets in C_p(X), then stationarily many of
+      its members would be determined by conditions with the same finite part of low level, the
+      same rational values and disjoint tuples of high level; a guessed sequence of these tuples
+      converges, and a function with suitable values at the limit belongs to infinitely many
+      members.
+    points: 30

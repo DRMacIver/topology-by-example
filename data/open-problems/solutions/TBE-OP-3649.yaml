@@ -1,15 +1,34 @@
 problem_id: TBE-OP-3649
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.finiteEvasionNumberEqualsNonMeagre_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1): diagonalizing against a single
-  finite predictor gives e_fin <= c = aleph_1, while a diagonal finite predictor captures
-  every countable family of sequences, giving aleph_1 <= e_fin = non(M).
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.finiteEvasionNumberEqualsNonMeagre_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1): diagonalizing against a single
+      finite predictor gives e_fin <= c = aleph_1, while a diagonal finite predictor captures
+      every countable family of sequences, giving aleph_1 <= e_fin = non(M).
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Predictors.op3649
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Predictors.categoryConsistent
+    notes: >-
+      For fewer than 𝔡 functions there is a function h not eventually dominated by any of
+      them, and the predictor that offers all values below h at each step is right
+      infinitely often for each of them; so the finite-set evasion number is at least 𝔡. If
+      non(M) = ℵ₁ < cov(M), then 𝔡 is larger than ℵ₁ and the two numbers differ. The
+      hypothesis non(M) = ℵ₁ < cov(M) used here holds after adding ℵ₂ Cohen reals to a model
+      of the continuum hypothesis. This concerns the notion of prediction in the statement,
+      which differs from Blass's.
+    points: 30

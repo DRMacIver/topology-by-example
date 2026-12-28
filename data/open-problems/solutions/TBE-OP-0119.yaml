@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0119
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pairing.op0119
+notes: >-
+  Following Sipacheva’s strategy, we embed a space with a clopen entourage basis and
+  positive large inductive dimension as a closed subspace of a group. Two rows of labels and
+  Wiman’s section argument supply the space. Greedy pairings give its free Boolean group a
+  metrizable topology with a clopen base in which the generators form the required closed
+  copy. See O. V. Sipacheva, Nonequality of dimensions for metric groups,
+  arXiv:math/0606146.
+points: 180

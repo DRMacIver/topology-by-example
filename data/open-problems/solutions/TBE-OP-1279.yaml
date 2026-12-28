@@ -1,18 +1,35 @@
 problem_id: TBE-OP-1279
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-18"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.BranchMetrization.not_op1279"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-points: 30
-notes: >-
-  Under the binary Souslin tree hypothesis, use the branch space from
-  TBE-OP-2130 (Gruenhage, Handbook of Set-Theoretic Topology, §7, p. 473).
-  Its cone base is point-countable. Regularity and hereditary Lindelöfness
-  give perfect normality, paracompactness and collectionwise normality.
-  The space is nonseparable and Lindelöf, so cannot be metrizable.
-  This establishes only consistency of a counterexample.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.BranchMetrization.not_op1279"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under the binary Souslin tree hypothesis, use the branch space from
+      TBE-OP-2130 (Gruenhage, Handbook of Set-Theoretic Topology, §7, p. 473).
+      Its cone base is point-countable. Regularity and hereditary Lindelöfness
+      give perfect normality, paracompactness and collectionwise normality.
+      The space is nonseparable and Lindelöf, so cannot be metrizable.
+      This establishes only consistency of a counterexample.
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderBranches.op1279
+    notes: >-
+      The points are the countable limit ordinals, each with a chosen increasing sequence
+      converging to it. A neighbourhood of a point consists of the points whose sequence begins
+      with the same n terms and is nowhere below. Pressing down shows that the space is
+      perfectly normal, paracompact and not metrizable, and it has a point-countable base.
+      Paracompact Hausdorff spaces are collectionwise normal. The existence of such a space in
+      ZFC is due to Todorčević.
+    points: 30

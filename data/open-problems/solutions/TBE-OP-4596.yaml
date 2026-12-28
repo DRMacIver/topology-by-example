@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4596
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4596
+notes: >-
+  Disjoint expansions of two closed pairs leave only a finite-dimensional remainder. This
+  bounds the weak binary rank by ω + 1, and equality of the weak ranks gives the same bound
+  at arity three. On the same compactum two ternary covers have essential extensions of
+  unbounded finite length.
+points: 20

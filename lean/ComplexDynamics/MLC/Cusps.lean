@@ -1298,15 +1298,15 @@ lemma band_ratio (h : CuspChart E e p) (h' : CuspChart E' e q) (hc : IsClosed E)
   have hb1 : ‖t * deriv g t‖ ≤ 3 * κ * Real.exp (-Y) := by
     rw [norm_mul]
     have h1 : 2 * κ / (1 - ‖t‖) ^ 2 ≤ 3 * κ := by
-      rw [div_le_iff₀ (by nlinarith)]
-      have : (2 : ℝ) / 3 ≤ (1 - ‖t‖) ^ 2 := by nlinarith
-      nlinarith
+      rw [div_le_iff₀ (by nlinarith only [ht1])]
+      have : (2 : ℝ) / 3 ≤ (1 - ‖t‖) ^ 2 := by nlinarith only [h8]
+      nlinarith only [hκ, this]
     calc _ ≤ Real.exp (-Y) * (3 * κ) := mul_le_mul ht.2.le (hg2.trans h1) (norm_nonneg _) (Real.exp_pos _).le
       _ = _ := by ring
   have hb2 : ‖g t - κ‖ ≤ κ / 3 := by
     refine hg1.trans ?_
     rw [div_le_iff₀ (by linarith)]
-    nlinarith
+    nlinarith only [hκ, h8]
   have hb3 := abs_le.1 ((Complex.abs_re_le_norm (g t - κ)).trans hb2)
   simp only [Complex.sub_re, Complex.ofReal_re] at hb3
   have hb4 : ‖1 - t * deriv g t‖ ≤ 1 + 3 * κ * Real.exp (-Y) := by
@@ -1324,7 +1324,7 @@ lemma band_ratio (h : CuspChart E e p) (h' : CuspChart E' e q) (hc : IsClosed E)
         have h4 : 12 * (y * Real.exp (-Y)) ≤ 1 := by
           have : y * Real.exp (-Y) ≤ 2 * Y * Real.exp (-Y) := by gcongr
           linarith [hY.small]
-        nlinarith
+        nlinarith only [hb3, h3, h4]
       have h5 : y + κ / 2 ≤ y + (g t).re := by linarith [hb3.1]
       exact mul_le_mul h2 h5 (by linarith) (by linarith)
     refine h1.trans ?_
@@ -1345,7 +1345,7 @@ lemma band_ratio (h : CuspChart E e p) (h' : CuspChart E' e q) (hc : IsClosed E)
     have h1 : 5 / 8 ≤ ‖1 - t * deriv g t‖ := by
       have : κ * Real.exp (-Y) ≤ 1 * (1 / 8) := mul_le_mul hκ1 hY.lt.le (Real.exp_pos _).le one_pos.le
       linarith
-    nlinarith [hb3.2]
+    nlinarith only [hY2, hy1, hb3, hκ1, h1]
 
 /-- The area of the band in the cusp, a lower bound. -/
 noncomputable def bandArea (Y : ℝ) : ℝ≥0∞ :=
@@ -1925,7 +1925,7 @@ theorem lemma_2_4_b (hU : Uniformization) :
     rw [hC.step, hC.step 0, add_sub_add_right_eq_sub]
     refine (norm_sub_le _ _).trans ?_
     rw [norm_pow, norm_pow, hj, hrL]
-    nlinarith [sq_nonneg ‖b 0‖, mul_nonneg (sub_nonneg.2 (one_le_pow₀ hL1' : 1 ≤ L ^ 2)) (sq_nonneg ‖b 0‖)]
+    linarith only [mul_nonneg (sub_nonneg.2 (one_le_pow₀ hL1' : 1 ≤ L ^ 2)) (sq_nonneg ‖b 0‖)]
   have hins : (orb n b ∪ {c} : Set ℂ) = insert c (orb n b : Set ℂ) := union_singleton
   have hsumκ : ∑ i ∈ Finset.range n, cost (orb n b) (orb n b ∪ {c}) (b i) =
       ∑ x ∈ orb n b, cost (orb n b) (orb n b ∪ {c}) x := by
@@ -1939,7 +1939,7 @@ theorem lemma_2_4_b (hU : Uniformization) :
       have h4 : Real.log 2 + 2 * Real.log L = Real.log (2 * L ^ 2) := by
         rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]; norm_num
       rw [h4, Real.posLog_def]
-      refine max_le (Real.log_nonneg (by nlinarith)) ?_
+      refine max_le (Real.log_nonneg (by nlinarith only [hL1'])) ?_
       refine Real.log_le_log (div_pos (spacing_pos (orb n b).finite_toSet hB _) (by rw [hc1]; positivity)) ?_
       rw [hc1, div_le_iff₀ (by positivity)]; exact hs1
     rw [hl2C]; linarith
@@ -1970,7 +1970,7 @@ theorem lemma_2_4_b (hU : Uniformization) :
       have h8 : L / (2 * C₀) ≤ rad (orb n b) (b 0) / rad (pre c (orb n b ∪ {c})) (b 0) := by
         rw [div_le_div_iff₀ (by positivity) h7]
         have h9 : rad (pre c (orb n b ∪ {c})) (b 0) ≤ C₀ * ‖b 0‖ := h3.trans (by gcongr)
-        have h10 : L * ‖b 0‖ ≤ 2 * rad (orb n b) (b 0) := by nlinarith
+        have h10 : L * ‖b 0‖ ≤ 2 * rad (orb n b) (b 0) := by nlinarith only [hL1, hrL, h2, h4, h6]
         calc _ ≤ L * (C₀ * ‖b 0‖) := by gcongr
           _ = C₀ * (L * ‖b 0‖) := by ring
           _ ≤ C₀ * (2 * rad (orb n b) (b 0)) := by gcongr
@@ -4400,8 +4400,8 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   have hρ1 : ρ < 1 := by linarith
   have hA0 := A₁_nonneg hρ
   have hA8 : A₁ ρ ≤ 8 * ρ := by
-    rw [A₁, div_le_iff₀ (by nlinarith)]
-    nlinarith [mul_nonneg hρ.le (by nlinarith : 0 ≤ (1 - ρ) ^ 2 - 1 / 4)]
+    rw [A₁, div_le_iff₀ (by nlinarith only [hρ1])]
+    linarith only [mul_nonneg hρ.le (by nlinarith only [hu1, l1] : 0 ≤ (1 - ρ) ^ 2 - 1 / 4)]
   have hW0 : 0 ≤ W := by positivity
   have hAW : A₁ ρ * W ≤ 1 / 8 := (mul_le_mul_of_nonneg_right hA8 hW0).trans l2
   set rc := 2 * T / L ^ 2 with hrc
@@ -4418,7 +4418,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       _ = _ := by ring
   have hrc1 : rc ≤ 1 := by
     have : 1 ≤ Real.exp (K + 1 / 8) := Real.one_le_exp (by positivity)
-    nlinarith
+    nlinarith only [hρ1, hrcρ, this]
   -- the steps
   have hsteps : ∀ l, l + 1 ≤ n → ∃ ζ Er, Steps c (pr (b 1)) (pr (b (1 + l))) l rc
       (∑ j ∈ Finset.range l, (κs (1 + j) - κ (1 + j + 1))) (A₁ ρ * ∑ j ∈ Finset.range l, (κs (1 + j) + κ (1 + j + 1))) ζ Er := by
@@ -4443,7 +4443,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
       have h4 : A₁ ρ * (∑ j ∈ Finset.range m, κs (1 + j) + κs (1 + m) + ∑ j ∈ Finset.range m, κ (1 + j + 1)) ≤ A₁ ρ * W := by
         gcongr; linarith
-      nlinarith
+      nlinarith only [hA0, hAW, h1, h2, h3]
   -- the modulus of the images in the charts
   have himg : ∀ l, l + 1 ≤ n → ∀ ζ Er, Steps c (pr (b 1)) (pr (b (1 + l))) l rc
       (∑ j ∈ Finset.range l, (κs (1 + j) - κ (1 + j + 1))) (A₁ ρ * ∑ j ∈ Finset.range l, (κs (1 + j) + κ (1 + j + 1))) ζ Er →
@@ -4464,7 +4464,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   have hne := hC.ne_zero_idx
   have hs1 : L ^ 2 * ‖b 0‖ ^ 2 / 2 ≤ spacing B (b 1) := spacing_b1 hC hn hr (by linarith) hrL
   have hTL : T * ‖b 0‖ ^ 2 ≤ L ^ 2 * ‖b 0‖ ^ 2 / 2 := by
-    have : T ≤ L ^ 2 / 2 := by nlinarith
+    have : T ≤ L ^ 2 / 2 := by nlinarith only [l3]
     calc _ ≤ L ^ 2 / 2 * ‖b 0‖ ^ 2 := by gcongr
       _ = _ := by ring
   have hs0 : 0 < spacing B (b 1) := lt_of_lt_of_le (by positivity) hs1
@@ -4517,7 +4517,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
     have h5 := norm_sub_norm_le (b (l + 1)) (b (l + 1) - w)
     rw [sub_sub_cancel, norm_sub_rev (b (l + 1)) w] at h5
     have h6 : (3 * T + 1) * ‖b 0‖ ≤ 2 * L * ‖b 0‖ := by gcongr; linarith
-    nlinarith
+    linarith only [hw, h1, h2, h3, h4, h5, h6]
 
 /-- **Proposition 2.6** (`d = 2`), for sequences of cycles; `L = r' / r → ∞`. The locally uniform convergence
 (2.6) is written with balls. -/

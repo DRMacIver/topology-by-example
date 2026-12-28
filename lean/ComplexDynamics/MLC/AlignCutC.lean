@@ -141,16 +141,16 @@ theorem run_split (hA : Leg Ω E A) (hB : Leg Ω E' B) (hcd : c < d) (hdc : d �
   have Φb : ∀ t ∈ Ioo (0 : ℝ) 1, Φ t ∈ Ioo (0 : ℝ) 1 ∧ Φ t ≤ 3 * t ∧ 1 - Φ t ≤ 3 * (1 - t) := fun t ht => by
     have ht0 := ht.1; have ht1 := ht.2
     simp only [Φ]; split_ifs with h h'
-    · refine ⟨⟨by positivity, ?_⟩, ?_, ?_⟩ <;> nlinarith
+    · refine ⟨⟨by positivity, ?_⟩, ?_, ?_⟩ <;> nlinarith only [hβ, a3, a4, a5, h, a7, ht0, a6, ht1]
     · have h3 : 0 ≤ 3 * t - 1 := by linarith [not_le.1 h]
       have h4 : 3 * t - 1 ≤ 1 := by linarith
       have h5 : 0 ≤ (3 * t - 1) * (1 - β - α) := mul_nonneg h3 (by linarith)
-      have h6 : (3 * t - 1) * (1 - β - α) ≤ 1 - β - α := by nlinarith
+      have h6 : (3 * t - 1) * (1 - β - α) ≤ 1 - β - α := by nlinarith only [a5, h4]
       exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · have h3 : 0 < 1 - t := by linarith
       have h5 : 0 < 3 * β * (1 - t) := by positivity
-      have h6 : 3 * β * (1 - t) ≤ β := by nlinarith [not_le.1 h']
-      refine ⟨⟨by linarith, by linarith⟩, by linarith [not_le.1 h'], by nlinarith⟩
+      have h6 : 3 * β * (1 - t) ≤ β := by nlinarith only [h', h3, h5]
+      refine ⟨⟨by linarith, by linarith⟩, by linarith [not_le.1 h'], by nlinarith only [a5, a6, h3]⟩
   have P := wr_path hA hB (by linarith) hg hm h1 h2
   have P' := P.reparam Φc.continuousOn (fun t ht => (Φb t ht).1) fun t ht => (Φb t ht).2
   -- the two cuts
@@ -162,7 +162,7 @@ theorem run_split (hA : Leg Ω E A) (hB : Leg Ω E' B) (hcd : c < d) (hdc : d �
       unfold ρ; split_ifs with h
       · exact ⟨h0, by linarith⟩
       · have h3 : 0 < 3 * β * t - 1 / 3 := by linarith [not_le.1 h]
-        have h4 : 3 * β * t ≤ β := by nlinarith [ht.2]
+        have h4 : 3 * β * t ≤ β := by nlinarith only [hκ, hk, ht.2]
         refine ⟨by positivity, ?_⟩
         have : (3 * β * t - 1 / 3) * κ ≤ (β - 1 / 3) * κ := mul_le_mul_of_nonneg_right (by linarith) hκ.le
         linarith
@@ -191,7 +191,7 @@ theorem run_split (hA : Leg Ω E A) (hB : Leg Ω E' B) (hcd : c < d) (hdc : d �
     rw [show φ' (1 / 3) = 2 / 3 from f4']; unfold AlignM.flip wr; rw [ite_eq_left (by norm_num), show (1 : ℝ) - 2 / 3 = 1 / 3 by norm_num, h3]
   have z1 : ∀ {t : ℝ}, t ∈ Ioo (0 : ℝ) 1 → t ≤ 1 / 3 → wr A g c e B (Φ t) = wr A g c d B₁ (φ t) := fun {t} ht h => by
     rw [show Φ t = 3 * α * t from ite_eq_left h]
-    have hv : 3 * α * t ≤ α := by nlinarith
+    have hv : 3 * α * t ≤ α := by nlinarith only [a6, h]
     show wr A g c e B (3 * α * t) = wr A g c d B₁ (ρ _ (3 * α * t))
     set v := 3 * α * t
     have hκ : 0 < (e - c) / (d - c) := div_pos hL (by linarith)
@@ -206,12 +206,12 @@ theorem run_split (hA : Leg Ω E A) (hB : Leg Ω E' B) (hcd : c < d) (hdc : d �
   have z2 : ∀ {t : ℝ}, 1 / 3 < t → t ≤ 2 / 3 → wr A g c e B (Φ t) = g (d + (3 * t - 1) * (c₂ - d)) := fun {t} h h' => by
     rw [show Φ t = α + (3 * t - 1) * (1 - β - α) from (ite_eq_right (not_le.2 h)).trans (ite_eq_left h')]
     have h5 : 0 ≤ (3 * t - 1) * (1 - β - α) := mul_nonneg (by linarith) (by linarith)
-    have h6 : (3 * t - 1) * (1 - β - α) ≤ 1 - β - α := by nlinarith
+    have h6 : (3 * t - 1) * (1 - β - α) ≤ 1 - β - α := by nlinarith only [h, h', h5]
     unfold wr; rw [ite_eq_right (by linarith), ite_eq_left (by linarith)]
     congr 1; linear_combination (1 - (3 * t - 1)) * a1' - (3 * t - 1) * a2'
   have z3 : ∀ {t : ℝ}, t ∈ Ioo (0 : ℝ) 1 → 2 / 3 < t → wr A g c e B (Φ t) = AlignM.flip (wr A₂ g c₂ e B) (φ' (1 - t)) := fun {t} ht h => by
     rw [show Φ t = 1 - 3 * β * (1 - t) from (ite_eq_right (not_le.2 (by linarith))).trans (ite_eq_right (not_le.2 h))]
-    have hv : 3 * β * (1 - t) < β := by nlinarith
+    have hv : 3 * β * (1 - t) < β := by nlinarith only [a7, h]
     show wr A g c e B (1 - 3 * β * (1 - t)) = wr A₂ g c₂ e B (1 - ρ _ (3 * β * (1 - t)))
     set v := 3 * β * (1 - t)
     have hκ : 0 < (e - c) / (e - c₂) := div_pos hL (by linarith)

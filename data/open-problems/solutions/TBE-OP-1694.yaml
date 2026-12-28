@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1694
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IrreduciblePoints.op1694
+notes: >-
+  A sequence dense in the Cantor cube of weight 𝔠 extends to a map from βℕ that sends the
+  remainder onto the cube. Every point of a closed subset of the remainder that is minimal
+  with this property is as required. Finite conditions given by minimality are thinned out
+  to 𝔠 coordinates, on which a compact subset of the given compactification maps onto a cube
+  of weight 𝔠, and βℕ lifts to it. The theorem is due to Dow and Zhou.
+points: 60

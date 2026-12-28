@@ -1,0 +1,44 @@
+problem_id: TBE-OP-0960
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LongChain.op0960_of_hypothesis
+    forcing_declaration: TopologyByExample.Forcing.LongChain.hypothesisConsistentWithZFC
+    notes: >-
+      Suppose that there is a sequence of length ω_ω of subsets of ℕ that increases strictly
+      modulo finite sets and that the real line is not the union of ℵ_ω meagre sets. The
+      rank of a set x ⊆ ℕ is the least index of a member of the sequence that almost
+      contains x. The rank gives a first countable zero-dimensional refinement of the
+      topology of the Cantor set, and in its countable power the sequences whose n-th rank
+      is below ω_{n+1} for almost all n form a linearly Lindelöf space that is not Lindelöf.
+      First countable spaces are sequential. The hypothesis holds after a ccc poset of
+      finite conditions that adds such a sequence, followed by adding ℵ_{ω+1} Cohen reals.
+      O. Pavlov (Topology Appl. 158 (2011)) constructed such a space from Martin's axiom and
+      ℵ_ω < 𝔠. A consistent sequential example, obtained from good scales by M. Kojman and
+      V. Lubitch, is reported by Pearl (p. 228). The source asks about sequentially linearly
+      Lindelöf spaces, a different property; that question is TBE-OP-3858.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialClosingOff.op0960_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH every sequential linearly Lindelöf Hausdorff space is Lindelöf. Given an open
+      cover, a closing-off argument of length ω₁ gives a sequentially closed, hence closed,
+      set of at most ℵ₁ points that contains a point outside each countable family of
+      selected members that does not cover the space. The argument is the usual one for
+      first countable spaces, a case due to Arhangel'skii and Buzyakova, with sequential
+      closures in place of closures. This shows that ZFC does not prove the existence of
+      such a space. The source asks about sequentially linearly Lindelöf spaces, a different
+      property; that question is TBE-OP-3858.
+    points: 30

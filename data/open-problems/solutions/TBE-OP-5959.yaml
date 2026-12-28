@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5959
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Squeeze.op5959
+notes: >-
+  Inversion of homeomorphisms of the butterfly space is not continuous in the compact-open
+  topology. For small m a piecewise linear homeomorphism moves the point (0, m^2)
+  horizontally to (m, m^2). It moves only points near the origin, and it moves points with a
+  nonpositive first coordinate only if they lie above the lines with slope 1 and -1 through
+  the origin. Near the origin a compact set that contains the origin lies below lines
+  through the origin with arbitrarily small slope, so these homeomorphisms converge to the
+  identity as m tends to 0. The points (m, m^2) converge to the origin in the butterfly
+  space, but their preimages do not.
+points: 20

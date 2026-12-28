@@ -1,12 +1,33 @@
 problem_id: TBE-OP-9572
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_9572"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-compactum`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_9572"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-compactum`)."
+    points: 10
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedPoints.op9572_not_of_pfa
+    forcing_declaration: TopologyByExample.Forcing.sequenceClosureModel
+    notes: >-
+      No such space exists in a model of the Proper Forcing Axiom in which the tower number is
+      the continuum and a restricted open colouring axiom holds. By a theorem of Nyikos, Soukup
+      and Veličković, compact completely normal Hausdorff spaces are then sequentially compact.
+      Completely normal spaces here need not be T₁. In a compact normal space the closure of
+      each point contains exactly one minimal nonempty closed set, and choosing a point in each
+      of these sets gives a continuous map onto a compact Hausdorff subspace. If a fibre of this
+      map is infinite, every sequence in it converges to its image, and otherwise the image is
+      infinite and contains an injective convergent sequence. The model is obtained relative to
+      a supercompact cardinal.
+    points: 10
