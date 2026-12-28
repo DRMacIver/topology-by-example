@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LadderRows.Chain
 public import TopologyByExample.Forcing.LadderRows.Supplies
 public import TopologyByExample.Forcing.NoNewReals.Closure
 import TopologyByExample.Forcing.NoNewReals.Successor
@@ -32,7 +33,8 @@ open TransitiveModel ProperIteration CaptureIteration NoNewReals
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {E L p β δ κ T : ZFSet.{u}}
 
-private def bounds : Requirement.{u} where
+/-- A common countable bound for the active colourings and progress up to the input. -/
+def ladderBounds : Requirement.{u} where
   test _ _ p β γ W := ∀ f c, ZFSet.pair f c ∈ p → ∀ y k, c = ZFSet.pair y k →
     y ∈ γ ∧ ∀ z ∈ β, ∃ i ∈ W, cell f z i ∈ p
   uniform := .bounded (.ball_pair_mem 0 (.ball_pair 0
@@ -41,7 +43,7 @@ private def bounds : Requirement.{u} where
 private theorem System.exists_bounded (S : System V E L) (hβ : β ∈ aleph1In V)
     (hp : p ∈ conds V (param (aleph1In V) E L)) :
     ∃ q, (ladderPoset V (param (aleph1In V) E L)).Le q p ∧
-      ∃ γ ∈ aleph1In V, bounds.test V q β γ ZFSet.omega := by
+      ∃ γ ∈ aleph1In V, ladderBounds.test V q β γ ZFSet.omega := by
   obtain ⟨hpV, hg, -⟩ := S.mem_conds.mp hp
   obtain ⟨Φ, hΦ, hΦc, hΦf, hm⟩ := S.exists_colours hp
   obtain ⟨γ, hγ, hh⟩ := S.exists_height hp
@@ -57,7 +59,7 @@ private theorem System.exists_bounded (S : System V E L) (hβ : β ∈ aleph1In 
 
 private theorem System.closedAt (S : System V E L) (hδ : δ ∈ aleph1In V)
     (hω : ZFSet.omega ∈ δ) (ho : δ ∉ E) :
-    ClosedAt (ladderPoset V (param (aleph1In V) E L)) bounds δ := by
+    ClosedAt (ladderPoset V (param (aleph1In V) E L)) ladderBounds δ := by
   intro x hx hc U hu hv hd hb
   have hg {p} (hp : p ∈ U) := (S.mem_conds.mp (hv p hp)).2.1
   have hs {p} (hp : p ∈ U) : p ⊆ x := fun _ ht ↦ (hu _).mpr ⟨p, hp, ht⟩
@@ -87,6 +89,53 @@ private theorem System.closedAt (S : System V E L) (hδ : δ ∈ aleph1In V)
     obtain ⟨m, hm, hv⟩ := (hg hr).guess f d hd ⟨y₀, hy₀, hdef y₀ hy₀⟩ hdef
     exact ⟨m, hm, fun i hi hmi y hy hL k hk hfk ↦ hs hr (hv i hi hmi y hy hL k hk hfk)⟩
 
+/-- The ordinary ladder order supplies simultaneous master conditions for a chain. -/
+theorem System.chainProper (S : System V E L) :
+    ChainProper (ladderPoset V (param (aleph1In V) E L)) := by
+  refine ⟨fun _ _ h h' ↦ ?_, fun hT ↦ S.exists_chain_generic hT⟩
+  exact (le_iff.mp h').2.2.antisymm (le_iff.mp h).2.2
+
+/-- Identify a ladder coordinate in a possibly mixed iteration. -/
+theorem System.eval_stage (S : System M.carrier E L) {A : CSIterSpec M κ} {ξ : ZFSet.{u}}
+    (hp : CSIterAllProper M A) (hξ : ξ ∈ κ) (hs : SameStage A (S.spec A.κ_mem A.κ_ord) ξ)
+    {G} (hG : IsGeneric (before A hξ) G) :
+    (csIterStageQ M A hξ).eval hG = ladderPoset (M.extend _ hG).carrier
+      (param (aleph1In (M.extend _ hG).carrier) E L) := by
+  rw [aleph1_stage hp _ hG]
+  exact (ladderIterand S.param_mem ⟨E, L, rfl⟩).eval_of_sameStage _ _ hs hξ hG
+
+/-- Closure at a single ladder coordinate, independently of the forcing used
+at any of the other coordinates. -/
+theorem System.unionStage (S : System M.carrier E L) {A : CSIterSpec M κ} {ξ : ZFSet.{u}}
+    (hp : CSIterAllProper M A) (hT : IsStationaryIn M.carrier T) (hTE : ∀ δ ∈ T, δ ∉ E)
+    (hξ : ξ ∈ κ) (hs : SameStage A (S.spec A.κ_mem A.κ_ord) ξ)
+    (hb : A.stageB ξ = (S.spec A.κ_mem A.κ_ord).stageB ξ) :
+    UnionStage A ladderBounds T hξ := by
+  have he {G} (hG : IsGeneric (before A hξ) G) := S.eval_stage hp hξ hs hG
+  have lift {G} (hG : IsGeneric (before A hξ) G) :
+      System (M.extend _ hG).carrier E L :=
+    S.up (subset_genericExtension _ hG.one_mem) (aleph1_stage hp _ hG)
+  constructor
+  · intro G hG
+    rw [he hG]
+    exact fun _ hx _ hy h ↦ le_iff.mpr ⟨hy, hx, h⟩
+  · intro X hX
+    rw [csIterStageQ_B, hb]
+    have hP := (before A hξ).P_mem
+    refine fun hs ↦ (Iterand.mem_powN hP (cellN_mem hP)).mpr ⟨sUnion_mem hX, fun _ ht ↦ ?_⟩
+    obtain ⟨τ, hτ, ht⟩ := ZFSet.mem_sUnion.mp ht
+    exact ((Iterand.mem_powN hP (cellN_mem hP)).mp (hs hτ)).2 ht
+  · intro G hG
+    rw [he hG]
+    exact fun _ hy ↦ ((lift hG).mem_conds.mp hy).2.2
+  · intro β hβ G hG
+    rw [he hG]
+    rw [← aleph1_stage hp _ hG] at hβ ⊢
+    exact fun _ hy ↦ (lift hG).exists_bounded hβ hy
+  · intro G hG δ hδ hω
+    rw [he hG]
+    exact (lift hG).closedAt ((aleph1_stage hp _ hG).symm ▸ hT.1 hδ) hω (hTE δ hδ)
+
 /-- Countable support iterations of the ladder poset on a costationary set have
 master conditions meeting all dense sets of a countable elementary submodel. -/
 theorem System.hasMasters (S : System M.carrier E L) (hκ : κ ∈ M.carrier)
@@ -97,33 +146,7 @@ theorem System.hasMasters (S : System M.carrier E L) (hκ : κ ∈ M.carrier)
     .constant (empty_mem _) fun _ hξ ↦ csIterStageQ_Qone _ hξ
   have hp : CSIterAllProper M A := fun ξ hξ G hG ↦
     ((S.supplies_totallyProper hκ ho).stage ξ hξ G hG).isProperIn
-  have he {ξ} (hξ : ξ ∈ κ) {G} (hG : IsGeneric (before A hξ) G) :
-      (csIterStageQ M A hξ).eval hG = ladderPoset (M.extend _ hG).carrier
-        (param (aleph1In (M.extend _ hG).carrier) E L) := by
-    rw [aleph1_stage hp _ hG]
-    exact (ladderIterand S.param_mem ⟨E, L, rfl⟩).stage_eval_eq hκ ho hξ hG
-  have lift {ξ} {hξ : ξ ∈ κ} {G} (hG : IsGeneric (before A hξ) G) :
-      System (M.extend _ hG).carrier E L :=
-    S.up (subset_genericExtension _ hG.one_mem) (aleph1_stage hp _ hG)
-  refine hasMasters_of_unions ht hT ?_ ?_ bounds ?_ ?_ ?_
-  · intro ξ hξ G hG
-    rw [he hξ hG]
-    exact fun _ hx _ hy h ↦ le_iff.mpr ⟨hy, hx, h⟩
-  · intro ξ hξ X hX
-    rw [csIterStageQ_B]
-    have hP := (before A hξ).P_mem
-    refine fun hs ↦ (Iterand.mem_powN hP (cellN_mem hP)).mpr ⟨sUnion_mem hX, fun _ ht ↦ ?_⟩
-    obtain ⟨τ, hτ, ht⟩ := ZFSet.mem_sUnion.mp ht
-    exact ((Iterand.mem_powN hP (cellN_mem hP)).mp (hs hτ)).2 ht
-  · intro ξ hξ G hG
-    rw [he hξ hG]
-    exact fun _ hy ↦ ((lift hG).mem_conds.mp hy).2.2
-  · intro ξ hξ β hβ G hG
-    rw [he hξ hG]
-    rw [← aleph1_stage hp _ hG] at hβ ⊢
-    exact fun _ hy ↦ (lift hG).exists_bounded hβ hy
-  · intro ξ hξ G hG δ hδ hω
-    rw [he hξ hG]
-    exact (lift hG).closedAt ((aleph1_stage hp _ hG).symm ▸ hT.1 hδ) hω (hTE δ hδ)
+  exact hasMasters_of_unions ht hT ladderBounds fun ξ hξ ↦
+    S.unionStage hp hT hTE hξ (.refl _ _) rfl
 
 end TopologyByExample.Forcing.LadderPoset
