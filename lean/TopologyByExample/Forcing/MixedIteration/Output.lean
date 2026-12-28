@@ -38,20 +38,36 @@ namespace TopologyByExample.Forcing.Filling
 
 open TransitiveModel
 
-/-- The joint conclusions in the final model for the same filling family. -/
-structure Output (N : CTM.{u}) (f : ZFSet.{u}) : Prop where
+/-- The consequences of scheduling the filling orders that do not depend on the size of the
+continuum. -/
+structure FilterProperty (N : CTM.{u}) (f : ZFSet.{u}) : Prop where
   /-- The family is still filling. -/
   fills : Fills N.carrier (aleph1In N.carrier) f
   /-- Every filling order of size at most ℵ₁ has the required filters. -/
   filters : ∀ Q : ForcingPoset N.carrier, HasInjectionIn N.carrier Q.P (aleph1In N.carrier) →
     FillsRel N.carrier (aleph1In N.carrier) f Q.P Q.le →
     HasFiltersFor N.carrier Q (aleph1In N.carrier)
-  /-- The σ-centred fragment of Martin's axiom. -/
-  sigma : MartinAxiomSigmaCentredIn N.carrier
   /-- Souslin's hypothesis. -/
   noTree : ¬ ExistsBinarySouslinTreeIn N.carrier
   /-- The family witnesses the failure of Martin's axiom at ℵ₁. -/
   not_martin : ¬ MartinAxiomAleph1In N.carrier
+
+/-- A recurrent filling family with the filter property separates the two axioms. -/
+theorem filterProperty_of_filters {N : CTM.{u}} {f : ZFSet.{u}} (hf : f ∈ N.carrier)
+    (hfi : IsFunction f) (hrec : Recurs (aleph1In N.carrier) f)
+    (h : Fills N.carrier (aleph1In N.carrier) f)
+    (hMA : ∀ Q : ForcingPoset N.carrier, HasInjectionIn N.carrier Q.P (aleph1In N.carrier) →
+      FillsRel N.carrier (aleph1In N.carrier) f Q.P Q.le →
+      HasFiltersFor N.carrier Q (aleph1In N.carrier)) : FilterProperty N f := by
+  refine ⟨h, hMA, ?_, not_martinAxiomAleph1In hf hfi h hrec⟩
+  rintro ⟨T, hTN, hT⟩
+  exact hT.not_hasFiltersFor hTN (hMA _ (souslinTree_empty_and_inj hTN hT).2
+    (fillsRel_souslinTree N hf h hTN hT))
+
+/-- The additional conclusions for the iteration of length `ω₂`. -/
+structure Output (N : CTM.{u}) (f : ZFSet.{u}) : Prop extends FilterProperty N f where
+  /-- The σ-centred fragment of Martin's axiom. -/
+  sigma : MartinAxiomSigmaCentredIn N.carrier
   /-- The continuum is ℵ₂. -/
   continuum : ContinuumEqAleph2In N.carrier
   /-- There are as many subsets of ω₁ as of ω. -/
@@ -89,11 +105,8 @@ theorem output_of_book (hrec : Recurs (aleph1In M.carrier) f) (B : Book M)
     hMA Q hQ (fillsRel_of_isSigmaCentredIn hNf hQs)
   obtain ⟨hc, hpow⟩ := ccc_continuum_and_power_of_pow1To2 hccc hasInjectionIn_fsDomain_aleph2
     hG hp hsc.not_chIn
-  refine ⟨hNf, hMA, ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, ?_,
-    not_martinAxiomAleph1In hfN hfi hNf (h1 ▸ hrec), hc, hpow⟩
-  rintro ⟨T, hTN, hT⟩
-  exact hT.not_hasFiltersFor hTN (hMA _ (souslinTree_empty_and_inj hTN hT).2
-    (fillsRel_souslinTree N hfN hNf hTN hT))
+  exact ⟨filterProperty_of_filters hfN hfi (h1 ▸ hrec) hNf hMA,
+    ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc, hpow⟩
 
 /-- Without reserved stages, the ordinary filtered iteration gives the output. -/
 theorem exists_output (hfill : Fills M.carrier (aleph1In M.carrier) f)

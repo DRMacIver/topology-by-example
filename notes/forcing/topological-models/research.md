@@ -370,6 +370,49 @@ and the old alternating construction is a special case. This gives FP
 and SQ again. In particular, none of the seven applications presupposes
 that the orders at reserved stages preserve a specified Souslin tree.
 
+## Filling posets at a larger continuum
+
+The order test in the coherent Souslin tree construction had two parts.
+First check for a ccc preorder on $ω_1$ with greatest element zero.
+Then check the chain condition for its product with the fixed tree.
+The [common construction](../../../lean/TopologyByExample/Forcing/Tall/Test.lean)
+accepts an arbitrary first-order test in the second part. A rejected
+proposal gives the full relation. To use this construction, give the
+formula with the order, the width and a ground parameter as arguments.
+For preservation show that the full relation also works. For the filter
+axiom show that the test reflects to earlier stages and that pulling
+an order back along a surjection preserves the required property.
+
+In the [filling application](../../../lean/TopologyByExample/Forcing/Tall/Filling.lean)
+the parameter is a family of functions $f_ξ$ for $ξ<ω_1$. For every
+unbounded set of indices and every $k$, some $n>k$ has all the values
+below $n$ represented at $n$. Regard each function as its graph,
+restricted to pairs $(n,v)$ with $v<n$. The condition is equivalent to
+the following one for every $k$. A subset of $ω×ω$ meeting each column
+$\{n\}×n$ for $n>k$ meets all the graphs from some index on. In one
+direction the missed graphs give a counterexample. In the other, take
+all the missing values in each column.
+
+To pass to forcing, suppose a name meets every required column but
+unboundedly many indices admit a condition below which its graph cannot
+be hit. The filling condition on the order gives a column and one such
+condition for each value in the column, all with a common refinement.
+Extend it to decide a hit in that column. The condition for that
+value gives a contradiction. This is precisely the hypothesis of the
+[finite support preservation theorem](../../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport/Kept.lean).
+The [result](../../../lean/TopologyByExample/Forcing/MixedIteration/Preserve.lean)
+works at every length and width.
+
+In the iteration of length $ω_3$ the filling orders include both the
+σ-centred orders and the orders of Souslin trees. A recurrent family
+witnesses the failure of Martin's axiom at $ℵ_1$. The
+[same support calculation](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallStage.lean)
+now serves the Martin, σ-centred, coherent tree and filling iterations.
+In particular the [last model](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallFilling.lean)
+has $𝔰≤ℵ_2<𝔠$, splitting columns, and the filling axiom. It gives
+$V,¬T,¬I$ together in tS. The smaller model with covered nodes gives
+$¬V,T$ there. The two models leave the positive sign of $I$ unanswered.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

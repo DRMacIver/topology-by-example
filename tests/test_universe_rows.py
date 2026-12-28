@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 287, "±†": 2, "+": 96, "+†": 3, "−": 254, "?": 173,
+        "Y": 108, "N": 491, "±": 289, "±†": 2, "+": 95, "+†": 3, "−": 254, "?": 172,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -629,12 +629,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16150, "ordinary": 2, "checked": 870, "paper": 140,
-        "excluded": 3629, "undetermined": 2609,
+        "lean": 16153, "ordinary": 2, "checked": 868, "paper": 140,
+        "excluded": 3629, "undetermined": 2608,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 878
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 521
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 877
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 520
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -668,6 +668,7 @@ def test_former_draft_witnesses_hold_jointly(tables):
     tree = "~D, Hu, R, WB, S2, P2, SL, ~Mp, V, SE, ~UC"
     for theorem, signs in {
         "exists_martin_columns": martin,
+        "exists_filling_columns": "C, O, ~Co, ~C2, FM, L, K, SC, S2, SL, P2, RC, V, ~T, ~I",
         "exists_martin_columns_nsv": martin + ", NT, NS, NM, ~J",
         "exists_sigma_columns_nsv": "C, ~O, NS, S2, P2, SL, ~Mp, V, ~J",
         "exists_tree_columns": tree + ", ~O",
@@ -686,7 +687,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 853}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 848}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
@@ -722,7 +723,7 @@ def test_universe_functions(tables):
     assert together(guarded, other, third) == 17232
     assert search.compatible([guarded, other, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
-    assert [len(g) for g in groups] == [9, 9, 9, 9]
+    assert [len(g) for g in groups] == [9, 9, 9]
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip
