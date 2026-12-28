@@ -461,18 +461,21 @@ fn run() -> Result<(), String> {
                 }
                 let batch: MinedGaps = load_bin(path)?;
                 check_mined(&batch, &pool)?;
-                batches.insert(dest, batch);
+                batches.insert(dest, (batch.queries.len(), batch));
             }
             let index = tbe_query_core::kb::KbIndex::build(kb);
             let bank = tbe_frontier::ops::OperatorBank::build(&index, &pool, &[]);
-            let outputs = tbe_frontier::screen::operator_columns(&pool, &bank, None);
-            eprintln!(
-                "sweep-mined: {} distinct operator outputs",
-                outputs.n_profiles
+            let outputs = tbe_frontier::screen::sweep_operators(
+                &pool,
+                &bank,
+                None,
+                &mut batches
+                    .values_mut()
+                    .map(|(_, batch)| &mut batch.queries)
+                    .collect::<Vec<_>>(),
             );
-            for (dest, mut batch) in batches {
-                let before = batch.queries.len();
-                tbe_frontier::screen::filter_witnessed(&mut batch.queries, &outputs);
+            eprintln!("sweep-mined: {outputs} distinct operator outputs");
+            for (dest, (before, mut batch)) in batches {
                 batch.by_arity.clear();
                 for q in &batch.queries {
                     batch.by_arity.entry(q.len()).or_default().after_excl += 1;
