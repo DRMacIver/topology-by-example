@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1302
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CommonRecurrence.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Preserve sets of times containing arbitrarily long lists b, 2b, …, nb with arbitrarily
+  large b. A multidimensional van der Waerden argument on a minimal subsystem gives
+  simultaneous returns along such lists. Baire category and diagonalization yield a common
+  point of recurrence along a thinner set. Under CH enumerate all commuting pairs of
+  continuous self-maps of Cantor space in type ω₁ and thin modulo finite sets. A free
+  ultrafilter containing all stages works for every pair. ZFC existence remains open.

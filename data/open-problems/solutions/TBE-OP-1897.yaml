@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1897
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HereditaryRows.op1897
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Use the hereditarily Lindelöf row space constructed under diamond for TBE-OP-2313. Its
+  pointwise function space cannot condense onto a countably tight Tychonoff space. A
+  hereditarily separable space is countably tight, giving the required consistency
+  direction. The ZFC question remains open.
