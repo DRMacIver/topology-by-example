@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3183
+resolution: equivalent
+equivalent_to: TBE-OP-0829
+date: '2026-12-28'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiLift.op3183
+points: 60
+notes: >-
+  Tkachuk’s σ-compact question is equivalent to the compact one. For a σ-compact Tychonoff
+  domain, realize it as the projection of countably many compact layers in its Stone–Čech
+  compactification times the discrete natural numbers. Apply the lifting theorem for
+  Lindelöf Σ-spaces. Every compact Hausdorff space is σ-compact and Tychonoff. The common
+  question, TBE-OP-0829, remains open.

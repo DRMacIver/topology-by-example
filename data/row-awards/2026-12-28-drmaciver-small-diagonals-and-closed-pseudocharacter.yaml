@@ -1,0 +1,18 @@
+id: 2026-12-28-drmaciver-small-diagonals-and-closed-pseudocharacter
+date: "2026-12-28"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-1830-b21a9cd89
+head_snapshot: 2026-12-28-0512-abc22e43a
+delta_bits_mature: 0.000888
+points: 2
+commit: "abc22e43a"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements (Codex),
+  #2134 and #2135, merged in #2181: small diagonals, discrete covers, category, closed
+  pseudocharacter and diagonal properties. The other pull requests merged in #2181 add Lean
+  solutions to open problems and change no content, and #2133 changes only the build. The
+  counting method did not change.

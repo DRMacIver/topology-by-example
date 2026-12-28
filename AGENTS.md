@@ -279,10 +279,11 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
   `main` directly. A request to merge covers only the pull requests it names. A request to run the
   [merge playbook](docs/agents/merge-open-prs.md) covers the batches that playbook describes.
 - **Before opening or updating a pull request, read [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md).**
-  In short: open it as a draft, watch its Checks, fix what fails, and mark it ready yourself once they are green.
-  Your task is not finished while the pull request is still a draft. After that push only fixes, and put further
-  work in a new pull request.
-- Work normally lands on `main` via a branch and pull request (`gh pr create --draft`). When the owner has asked for a
+  In short: keep it a draft while you still mean to change it, and mark it ready yourself as soon as the work is
+  finished and checked locally. Do not wait for green CI: small failures are fixed in the merge batch, which must
+  itself be green. Your task is not finished while the pull request is still a draft. After that push only fixes,
+  and put further work in a new pull request.
+- Work normally lands on `main` via a branch and pull request. When the owner has asked for a
   merge, wait for the Checks jobs
   ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") to go
   green and then merge manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
@@ -298,7 +299,7 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 - **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
   checkpoints (handbacks, later pushes, final handoff) without a blocking watch or idle polling
-  loop. When Checks are green, mark the pull request ready and leave it open, unless the owner asked you to merge it. Investigate failures and pause only work that depends on the failed result; unrelated
+  loop. Mark the pull request ready when the work is finished, without waiting for Checks, and leave it open unless the owner asked you to merge it. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
