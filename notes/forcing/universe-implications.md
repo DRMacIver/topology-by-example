@@ -417,7 +417,11 @@ $K ⇒ ¬F$, $A ⇒ ¬F$ and $F ⇒ ¬Tr$ is `pfa-tree-then-tree-F`.
 Run from the repository root. The pair CSV lists both directions of contraposition
 for every question, with a set of sufficient rules or one countermodel and
 the first level of evidence available. The triple CSV gives the number of
-full assignments, the first witness and evidence for each pair. Use
+full assignments, a witness and evidence for each pair. At a given level
+the search prefers witnesses without an explicit supercompact hypothesis.
+The `supercompact` field records that hypothesis for the selected theorem.
+The triple CSV gives the same information for the pairs in `ab_supercompact`,
+`ac_supercompact` and `bc_supercompact`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
 To reproduce the 863 cases, keep the gap entries in which none of

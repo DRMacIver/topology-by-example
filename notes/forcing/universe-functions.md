@@ -67,8 +67,11 @@ A model of $Hu,L,N,¬C$ would be a useful place to determine $K$.
 **$N$.** The known direction $C ⇒ N$ reduces the question, when
 $\mathfrak t=\aleph_1$, to whether every perfectly normal countably compact
 space is compact exactly when every countably tight compact Hausdorff space
-is sequential. I put this third because the crucial $¬C,A,N$ witnesses
-are informal. They include the [Miller and Laver arguments](universe-principles/joint-values-2.md).
+is sequential. The [pointed family model](../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
+with an uncountable $Q$-set and no Souslin trees gives $¬C,A,N$ together.
+The input with only informal evidence is $C,¬A$, witnessed by
+[`oca-ma-B-not-A`](universe-principles/property-B-check-4.md).
+For $C,A$ the Lean witness uses a supercompact cardinal.
 There are two distinct targets. Proving $A ⇒ N$ would remove 9,696 assignments.
 Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 15,928.
 
@@ -186,7 +189,10 @@ auxiliary principles. When testing a group, require one completion per
 record satisfying the whole group. Records contained in stronger records
 can be dropped for this test. A possible completion never counts as a witness.
 The CSV gives one witness at the earliest available level for each observed
-input and counts the assignments with the opposite answer.
+input and counts the assignments with the opposite answer. Within each
+level it prefers witnesses without an explicit supercompact hypothesis.
+A dagger in the text report and the `supercompact` column in the CSV
+identify uses of that hypothesis.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|

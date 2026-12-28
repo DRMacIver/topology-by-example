@@ -130,13 +130,26 @@ class Tables:
 
     def realised(self) -> Iterator[tuple[dict, Values]]:
         """Each listed combination of the exact properties, with enough values to determine it."""
+        exact = {item["code"] for item in self.classes if item["tier"] == "exact"}
+
+        def checked(item: dict, values: Values) -> tuple[dict, Values]:
+            # The kernel checks only the exact fields in a profile. Further signs must
+            # come from a joint theorem about a single witness of the profile.
+            if extra := sorted(values.keys() - exact):
+                raise ValueError(f"non-exact properties in profile {item.get('lean')}: {', '.join(extra)}")
+            if not all(isinstance(value, bool) for value in values.values()):
+                raise ValueError(f"non-Boolean value in profile {item.get('lean')}")
+            return item, values
+
         for item in self.combinations.get("special", []):
-            yield item, item["values"]
+            yield checked(item, item["values"])
         for item in self.combinations.get("realised", []):
-            yield item, self.cell(item["cell"], item["row"], item["souslin"])
+            yield checked(item, self.cell(item["cell"], item["row"], item["souslin"]))
 
     def cell(self, cell: str, row: str, souslin: bool) -> Values:
         """In every cell CH and MA(aleph_1) fail and t = aleph_1."""
+        if not isinstance(souslin, bool):
+            raise ValueError(f"non-Boolean Souslin flag for {cell}/{row}")
         base = {"BN": False, "Co": False, "C": False, "O": not souslin}
         return base | self.combinations["cells"][cell] | self.combinations["rows"][row]
 
@@ -352,14 +365,21 @@ class Universe:
                 if axiom in self.tables.aliases or (value and axiom in self.tables.bundles)
                 for item in self.literals(show([(axiom, value)]))
             ))
+        profiles = set()
         for item, values in self.tables.realised():
             if "lean" in item:
-                add(item["lean"].rsplit(".", 1)[-1], dict(values))
+                key = item["lean"].rsplit(".", 1)[-1]
+                profiles.add(key)
+                add(key, dict(values))
         for item in self.tables.variants:
             if level(item) <= self.level:
                 add(item["id"], dict(self.literals(item["values"])))
         for item in self.tables.joint:
             # A partial statement can give principles without fixing a whole profile.
+            if "profile" in item and item["profile"] not in profiles:
+                raise ValueError(f"{joint_label(item)} needs a named exact profile")
+            if not isinstance(item.get("supercompact", False), bool):
+                raise ValueError(f"non-Boolean supercompact flag for {joint_label(item)}")
             values = dict(found[item["profile"]]) if "profile" in item else {}
             for code, sign in self.literals(item["also"]):
                 if self.tables.interpretations:
@@ -399,6 +419,11 @@ class Universe:
         return result
 
     @cached_property
+    def supercompact(self) -> frozenset[str]:
+        """Joint claims with an explicit supercompact ground hypothesis."""
+        return frozenset(joint_label(item) for item in self.tables.joint if item.get("supercompact"))
+
+    @cached_property
     def realised(self) -> dict[str, Values]:
         """Use only claims sent to the kernel for Lean witnesses.
 
@@ -407,10 +432,17 @@ class Universe:
         statement before it can supply a witness at this level.
         """
         if self.level:
-            return self.models
-        keys = [item["lean"].rsplit(".", 1)[-1] for item, _ in self.tables.realised() if "lean" in item]
-        keys.extend(map(joint_label, self.tables.joint))
-        return self.closed({k: self.profiles[k] for k in keys})
+            models = self.models
+        else:
+            keys = [item["lean"].rsplit(".", 1)[-1] for item, _ in self.tables.realised() if "lean" in item]
+            keys.extend(map(joint_label, self.tables.joint))
+            models = self.closed({k: self.profiles[k] for k in keys})
+        # Prefer an unconditional witness at the same level of evidence.
+        return {key: models[key] for key in sorted(models, key=lambda k: k in self.supercompact)}
+
+    @cached_property
+    def _labels(self) -> tuple[str, ...]:
+        return tuple(self.realised)
 
     @cached_property
     def seen(self) -> dict[Literal, int]:
@@ -423,7 +455,7 @@ class Universe:
 
     def witnesses(self, pattern: Iterable[Literal]) -> int:
         """The models with all these values. An unknown value never counts."""
-        common = -1
+        common = (1 << len(self.realised)) - 1
         for item in pattern:
             common &= self.seen[item]
         return common
@@ -431,7 +463,7 @@ class Universe:
     def witness(self, pattern: Iterable[Literal]) -> str | None:
         """The first model with all these values."""
         common = self.witnesses(pattern)
-        return list(self.realised)[(common & -common).bit_length() - 1] if common else None
+        return self._labels[(common & -common).bit_length() - 1] if common else None
 
     def exclusion(self, pattern: Pattern) -> tuple[Clause, ...]:
         """A deletion-minimal set of clauses excluding the pattern."""
@@ -690,6 +722,12 @@ class Finding(NamedTuple):
     status: str
     level: str = ""
     evidence: str = ""
+    supercompact: bool = False
+
+    @property
+    def hypothesis(self) -> str:
+        """Leave the flag blank if no witness is cited."""
+        return str(self.supercompact).lower() if self.status in ("refuted", "witnessed") else ""
 
 
 class Triple(NamedTuple):
@@ -728,7 +766,7 @@ def audit(
             if not current.allows(pattern):
                 pairs[pattern] = Finding("implied", name, current.core(pattern))
             elif key := current.witness(pattern):
-                pairs[pattern] = Finding("refuted", name, key)
+                pairs[pattern] = Finding("refuted", name, key, key in current.supercompact)
         if triples:
             for pattern in patterns(names, 3):
                 if pattern in threes or any(pairs[p].status == "implied" for p in combinations(pattern, 2)):
@@ -772,7 +810,7 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
         for size in (2, 3):
             for pattern in patterns(names, size):
                 if pattern not in found and (key := current.witness(pattern)):
-                    found[pattern] = Finding("witnessed", name, key)
+                    found[pattern] = Finding("witnessed", name, key, key in current.supercompact)
 
     def classify(pattern: Pattern) -> Finding:
         if counts[pattern]:
@@ -787,21 +825,24 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
 
 def write_pairs(pairs: Mapping[Pattern, Finding]) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model"])
+    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model", "supercompact"])
     for (a, b), finding in pairs.items():
         for premise, (name, value) in ((a, b), (b, a)):
-            writer.writerow([show([premise]), show([(name, not value)]), *finding])
+            writer.writerow([show([premise]), show([(name, not value)]), finding.status,
+                             finding.level, finding.evidence, finding.hypothesis])
 
 
 def write_triples(table: Iterable[Triple], *, gaps: bool = False) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["a", "b", "c", "assignments", "status", "level", "model",
-                     "ab", "ab_model", "ac", "ac_model", "bc", "bc_model"])
+                     "ab", "ab_model", "ac", "ac_model", "bc", "bc_model",
+                     "supercompact", "ab_supercompact", "ac_supercompact", "bc_supercompact"])
     for pattern, number, finding, pairs in table:
         if gaps and finding.status != "undetermined":
             continue
-        writer.writerow([*(show([item]) for item in pattern), number, *finding,
-                         *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence))])
+        writer.writerow([*(show([item]) for item in pattern), number, finding.status, finding.level,
+                         finding.evidence, *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence)),
+                         finding.hypothesis, *(pair.hypothesis for pair in pairs)])
 
 
 # --- Boolean equations between the properties -------------------------------------------------
@@ -1026,7 +1067,8 @@ def models_command(universe: Universe, arguments: argparse.Namespace) -> int:
     for key, values in universe.realised.items():
         known = [(name, value) for name, value in values.items() if name in universe.properties]
         missing = [name for name in universe.properties if name not in values]
-        print(f"{key}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
+        note = " (requires a supercompact)" if key in universe.supercompact else ""
+        print(f"{key}{note}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
     return 0
 
 
@@ -1177,11 +1219,14 @@ def implications_command(universe: Universe, arguments: argparse.Namespace) -> i
             subsets = [pairs[p] for p in combinations(pattern, 2)]
             sharp += all(f.status == "refuted" for f in subsets)
             for p, f in zip(combinations(pattern, 2), subsets, strict=True):
-                print(f"  {show(p)}  {f.level or f.status} {f.evidence}".rstrip())
+                note = " (requires a supercompact)" if f.supercompact else ""
+                print(f"  {show(p)}  {f.level or f.status} {f.evidence}{note}".rstrip())
         print(f"{len(triples)} minimal exclusions, {sharp} with all three pairs witnessed")
     else:
         print(f"{len(universe.realised)} model records, {len(pairs)} pairs up to contraposition")
         print(dict(Counter(f.status for f in pairs.values())))
+        if conditional := sum(f.supercompact for f in pairs.values()):
+            print(f"{conditional} pairs use a countermodel requiring a supercompact cardinal")
         for status in ("implied", "refuted", "undetermined"):
             for name in (*LEVELS, ""):
                 found = [implication(negate(p)) for p, f in pairs.items() if (f.status, f.level) == (status, name)]
@@ -1212,16 +1257,20 @@ def functions_command(universe: Universe, arguments: argparse.Namespace) -> int:
             print(f"{len(group)} of {len(unique)}", *(eq.label() for eq in group))
     elif arguments.csv:
         writer = csv.writer(sys.stdout, lineterminator="\n")
-        writer.writerow(["output", "inputs", "table", "input", "prediction", "level", "witness", "excluded"])
+        writer.writerow(["output", "inputs", "table", "input", "prediction", "level", "witness", "excluded",
+                         "supercompact"])
         for eq in equations:
             for i, (name, key, excluded) in enumerate(search.evidence(eq)):
                 bits = format(i, f"0{len(eq.inputs)}b")
-                writer.writerow([eq.output, ",".join(eq.inputs), eq.table, bits, eq.table[i], name, key, excluded])
+                writer.writerow([eq.output, ",".join(eq.inputs), eq.table, bits, eq.table[i], name, key, excluded,
+                                 str(key in universe.supercompact).lower() if key else ""])
     else:
-        print("Equation             Evidence   Excluded   (L lean, O ordinary, C checked, P paper, ? missing)")
+        print("Equation             Evidence   Excluded   (L lean, O ordinary, C checked, P paper, ? missing,"
+              " † supercompact)")
         for eq in equations:
             rows = list(search.evidence(eq))
-            names = "".join(name[0].upper() for name, _, _ in rows)
+            names = "".join(name[0].upper() + ("†" if key in universe.supercompact else "")
+                            for name, key, _ in rows)
             print(f"{eq.label():21} {names:8} {sum(excluded for _, _, excluded in rows):8}")
     return 0
 

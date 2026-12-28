@@ -191,9 +191,16 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | [$\mathfrak t=\mathfrak b$](../../lean/TopologyByExample/Theorems/TowerAlpha.lean) | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
-The positive sides of A and B currently use a supercompact cardinal. Full OCA needs no large
-cardinal: [one model built from ZFC](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean), called
-Model 8a here, satisfies OCA, $\mathrm{MA}(\aleph_1)$ and $\mathfrak c=2^{\aleph_1}=\aleph_2$. So
+The PFA construction for A and B starts with a supercompact cardinal.
+There is also a [model with small meagre uniformity](../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/LargeCover.lean)
+that gives both conclusions without that hypothesis. Take
+`exists_qSet_smallUniformity_automorphismsInduced true`. Free sequences (FP)
+give SA, and SA together with the compact point principle (SQ) gives A.
+Inseparable steps (US) give J, so A and J give B.
+
+Full OCA also needs no large cardinal.
+[One model built from ZFC](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean),
+called Model 8a here, satisfies OCA, $\mathrm{MA}(\aleph_1)$ and $\mathfrak c=2^{\aleph_1}=\aleph_2$. So
 [Tr holds there](../../lean/TopologyByExample/OpenProblems/Resolved/RemainderTrivialUnderOCA.lean).
 J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
 and [OCA](../../content/theorems/oca-compact-t2-separable-completely-normal-countably-tight.md)

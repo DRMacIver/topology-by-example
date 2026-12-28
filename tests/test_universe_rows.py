@@ -44,6 +44,11 @@ def special(**profiles):
     return {"special": [{"lean": f"Name.{name}", "values": values} for name, values in profiles.items()]}
 
 
+def joint(**models):
+    """Models whose theorem gives an arbitrary conjunction of signed properties."""
+    return [{"theorem": name, "also": tool.show(values.items())} for name, values in models.items()]
+
+
 def holds(clause, point):
     return any(point[name] is value for name, value in clause)
 
@@ -130,9 +135,9 @@ def test_closure_and_names():
 
 def test_undecided():
     """The four numbers for each variable, against the same question asked of each combination."""
-    models = special(one={"P": True, "Q": True, "S": True}, two={"P": True, "Q": True, "S": False},
-                     three={"P": True, "Q": False, "U": True}, four={"Q": True, "U": False})
-    universe = Universe("lean", replace(TABLES, combinations=models))
+    models = joint(one={"P": True, "Q": True, "S": True}, two={"P": True, "Q": True, "S": False},
+                   three={"P": True, "Q": False, "U": True}, four={"Q": True, "U": False})
+    universe = Universe("lean", replace(TABLES, joint=models))
     points = allowed(universe)
     for name, numbers in tool.undecided(universe).items():
         expected = [0, 0, 0, 0]
@@ -202,16 +207,37 @@ def test_signed_implications(capsys):
     # may be filled in using a separate theorem, even one with a matching name.
     assert pairs[tuple(lean.literals("~Q, S"))].status == "undetermined"
     assert pairs[tuple(lean.literals("~P, ~Q"))].status == "implied"
-    assert pairs[tuple(lean.literals("P, ~Q"))] == ("refuted", "lean", "one")
+    assert pairs[tuple(lean.literals("P, ~Q"))] == tool.Finding("refuted", "lean", "one")
     paper, _ = tool.audit(Universe("paper", tables))
-    assert paper[tuple(lean.literals("~Q, S"))] == ("refuted", "ordinary", "one")
-    assert paper[tuple(lean.literals("~P, S"))] == ("refuted", "checked", "three")
+    assert paper[tuple(lean.literals("~Q, S"))] == tool.Finding("refuted", "ordinary", "one")
+    assert paper[tuple(lean.literals("~P, S"))] == tool.Finding("refuted", "checked", "three")
     assert paper[tuple(lean.literals("~P, ~S"))].level == "ordinary"
     tool.write_pairs(paper)
     result = list(csv.DictReader(capsys.readouterr().out.splitlines()))
     assert len(result) == 24
     directions = {(r["premise"], r["conclusion"]): r["rules_or_model"] for r in result}
     assert directions["~P", "S"] == directions["~S", "P"] == "~P => Q | Q => S"
+
+
+def test_supercompact_is_explicit_and_used_only_when_needed(capsys):
+    u = Universe("lean", replace(TABLES, joint=[
+        {"theorem": "strong", "also": "P, Q, S", "supercompact": True},
+        {"theorem": "weak", "also": "P, Q"},
+    ]))
+    assert u.witness(u.literals("P, Q")) == "weak"
+    pairs, _ = tool.audit(u)
+    tool.write_pairs(pairs)
+    rows = {(r["premise"], r["conclusion"]): r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert rows["P", "~Q"]["supercompact"] == "false"
+    assert rows["P", "~S"]["supercompact"] == "true"
+    assert rows["~P", "Q"]["supercompact"] == ""
+    tool.write_triples(tool.triple_table(u))
+    first = next(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert first["model"] == "strong"
+    assert first["supercompact"] == "true"
+    assert first["ab_model"] == "weak"
+    assert first["ab_supercompact"] == "false"
+    assert first["ac_supercompact"] == first["bc_supercompact"] == "true"
 
 
 def test_minimal_triples():
@@ -244,7 +270,7 @@ def test_triple_gaps(capsys):
     # At ordinary level Q implies S, so the first record now witnesses the whole triple.
     later = tool.triple_table(Universe("paper", tables))
     full = next(t for t in later if t.pattern == tuple(u.literals("P, Q, S")))
-    assert full.witness == ("witnessed", "ordinary", "first")
+    assert full.witness == tool.Finding("witnessed", "ordinary", "first")
 
 
 def test_commands(capsys):
@@ -268,7 +294,7 @@ def test_functions_preserve_auxiliary_constraints():
     theorems = [{"rule": "U, P => Q"}, {"rule": "U, Q => P"}]
 
     def search():
-        return Search(Universe("lean", replace(TABLES, theorems=theorems, combinations=special(**rows))))
+        return Search(Universe("lean", replace(TABLES, theorems=theorems, joint=joint(**rows))))
 
     xor = Equation("S", ("P", "Q"), "0110")
     partial = search()
@@ -330,6 +356,26 @@ def test_matrix(capsys):
     assert rows["F"]["status"] == "unknown"
     assert tool.main(["matrix", "--row", "other"], tables) == 1
     assert "unknown exact profile other" in capsys.readouterr().err
+
+
+def test_exact_profiles_cannot_supply_unchecked_signs():
+    for values, message in [({"P": True, "Q": True, "S": True}, "non-exact"), ({"P": "false"}, "non-Boolean")]:
+        u = Universe("lean", replace(TABLES, combinations=special(row=values)))
+        with pytest.raises(ValueError, match=message):
+            Matrix(u)
+        with pytest.raises(ValueError, match=message):
+            _ = u.realised
+    # A library record or a manuscript variant is not a checked exact profile.
+    u = Universe("lean", replace(TABLES, variants=[{"id": "summary", "kind": "lean", "values": "P, Q"}],
+                                 joint=[{"theorem": "joint", "profile": "summary", "also": "S"}]))
+    with pytest.raises(ValueError, match="named exact profile"):
+        _ = u.realised
+    with pytest.raises(ValueError, match="non-Boolean Souslin"):
+        TABLES.cell("c", "r", "false")
+    with pytest.raises(ValueError, match="non-Boolean supercompact"):
+        _ = Universe("lean", replace(TABLES, joint=[
+            {"theorem": "conditional", "also": "S", "supercompact": "false"},
+        ])).realised
 
 
 def test_matrix_exact_theorem_alone():
