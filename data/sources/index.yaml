@@ -4345,3 +4345,15 @@
   edition: arXiv version 1504.01785v2
   year: 2016
   url: https://arxiv.org/abs/1504.01785v2
+
+- id: okunev-tamano-1996
+  kind: reference
+  authors: [Oleg Okunev, Kenichi Tamano]
+  title: Lindelöf powers and products of function spaces
+  year: 1996
+  journal: Proceedings of the American Mathematical Society
+  volume: '124'
+  number: '9'
+  pages: 2905–2916
+  url: https://doi.org/10.1090/S0002-9939-96-03629-5
+  doi: 10.1090/S0002-9939-96-03629-5
