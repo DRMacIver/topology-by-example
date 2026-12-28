@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1283
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NoInaccessibles.products
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+points: 30
+notes: >-
+  The stated implication holds vacuously in a model without Grothendieck universes. An
+  uncountable regular strong limit cardinal θ would give such a universe V_θ. Whether
+  productivity of the θ-chain condition implies weak compactness at an actual inaccessible θ
+  remains open.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0728
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NoetherianBases.no_counterexample
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+points: 90
+notes: >-
+  Every strongly inaccessible cardinal κ gives a Grothendieck universe V_κ. In the certified
+  model without such universes, the size bound of Soukup and Szentmiklóssy used for
+  TBE-OP-2267 holds for every space. Thus every regular T₁ space has a Noetherian base
+  there. Existence of a counterexample in a model with inaccessible cardinals remains open.
