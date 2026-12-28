@@ -82,7 +82,7 @@ theorem Often.large (h : Often B (Canjar M A))
     h K hK (hu _ (B.index_lt hα) K hK)⟩
 
 /-- When the second choice is also Canjar, the family stays unbounded. -/
-theorem unbounded (h : PersistentBook mode B T (Alternate (Canjar M A) (Canjar M A)))
+theorem unbounded (h : PersistentBook mode B T (fun V _ ↦ Alternate (Canjar M A) (Canjar M A) V))
     (hA : A ∈ M.carrier) (hi : Increasing (aleph1In M.carrier) A)
     (hd : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
       ZFSet.pair ξ (ZFSet.pair n w) ∈ A) (hu : Unbounded M.carrier (aleph1In M.carrier) A) :
@@ -104,7 +104,7 @@ theorem unbounded (h : PersistentBook mode B T (Alternate (Canjar M A) (Canjar M
 
 theorem exists_iteration (mode : FreeScope) (T : ForcingPoset M.carrier)
     (hg : GCHIn M.carrier) (large : Bool) :
-    ∃ B : Book M, ∃ P Q, PersistentBook mode B T (Alternate P Q) ∧
+    ∃ B : Book M, ∃ P Q, PersistentBook mode B T (fun V _ ↦ Alternate P Q V) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G, Values large (M.extend _ hG).carrier := by
   have hch := gchIn_implies_chIn hg
   cases large

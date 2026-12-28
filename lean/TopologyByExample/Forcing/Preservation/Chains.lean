@@ -76,7 +76,7 @@ namespace KeepsBoundsCountable
 variable {V V' : Set ZFSet.{u}} {M : CTM.{u}} {P : ForcingPoset M.carrier}
   {O X L D : ZFSet.{u}}
 
-theorem anti [TransitiveModel V] [TransitiveModel V'] (h : KeepsBoundsCountable V O X L D)
+theorem anti [TransitiveModel V'] (h : KeepsBoundsCountable V O X L D)
     (hsub : V' ⊆ V) (ho : O ∈ V') : KeepsBoundsCountable V' O X L D := by
   intro W hw hu
   obtain ⟨c, hc, hs, hf, h⟩ := h W (hsub hw) hu

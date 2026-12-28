@@ -34,6 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {N θ p q D : ZFSet.{u}}
 depend on the column. By default the values are lists of strings of small weight. -/
 structure Rows (N : ZFSet.{u}) (Q : ForcingPoset V)
     (S : ℕ → ℕ → Prop := fun m a ↦ weight (listSet a) ≤ 2⁻¹ ^ m) where
+  /-- `K p e m a` means that `p` decides entry `(e,m)` to have value `a`. -/
   K : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
   form : ∀ i j k l, BDef N fun ρ ↦ K (ρ i) (ρ j) (ρ k) (ρ l)
   dense : ∀ p ∈ Q.P, ∀ e m : ℕ, ∃ q a, Q.Le q p ∧ K q (zfNat e) (zfNat m) (zfNat a)

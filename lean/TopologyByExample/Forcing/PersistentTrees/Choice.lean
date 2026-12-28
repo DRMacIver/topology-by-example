@@ -49,11 +49,11 @@ namespace PersistentTrees
 
 /-- Choose `P` for the empty proposal and `Q` for all other default stages. -/
 @[expose] def Alternate (P Q : Set ZFSet.{u} → ZFSet.{u} → Prop)
-    (V : Set ZFSet.{u}) [TransitiveModel V] (R S : ZFSet.{u}) : Prop :=
+    (V : Set ZFSet.{u}) (R S : ZFSet.{u}) : Prop :=
   (S = ∅ → P V R) ∧ (S ≠ ∅ → Q V R)
 
 theorem Alternate.formula (hp : CentredChoice M P) (hq : CentredChoice M Q) :
-    Book.CompanionFormula M (Alternate P Q) := by
+    Book.CompanionFormula M (fun V _ ↦ Alternate P Q V) := by
   obtain ⟨p, hp, Φ, hΦ, he⟩ := hp.companion
   obtain ⟨q, hq, Ψ, hΨ, hf⟩ := hq.companion
   let A (V : Set ZFSet.{u}) [TransitiveModel V] (R S O t : ZFSet.{u}) :=
@@ -63,7 +63,7 @@ theorem Alternate.formula (hp : CentredChoice M P) (hq : CentredChoice M Q) :
   · unfold A
     uform_auto [hΦ, hΨ]
   unfold A Alternate
-  dsimp only at he hf
+  dsimp only at he hf ⊢
   rw [← he V hv R S, ← hf V hv R S]
   constructor
   · rintro ⟨p', _, q', _, e, h⟩
@@ -74,7 +74,7 @@ theorem Alternate.formula (hp : CentredChoice M P) (hq : CentredChoice M Q) :
 /-- Interleave the two choices with all required free sets. -/
 theorem Alternate.exists_book (mode : FreeScope) (T : ForcingPoset M.carrier) (hg : GCHIn M.carrier)
     (hp : CentredChoice M P) (hq : CentredChoice M Q) :
-    ∃ B : Book M, PersistentBook mode B T (Alternate P Q) := by
+    ∃ B : Book M, PersistentBook mode B T (fun V _ ↦ Alternate P Q V) := by
   refine PersistentBook.exists_book mode T hg (formula hp hq) fun hv he hCH S _ ↦ ?_
   rw [he]
   by_cases hs : S = ∅
@@ -88,7 +88,7 @@ theorem Alternate.exists_book (mode : FreeScope) (T : ForcingPoset M.carrier) (h
   ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
     ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, P (M.extend _ hK).carrier (B.rel hα K)
 
-variable (h : PersistentBook mode B T (Alternate P Q))
+variable (h : PersistentBook mode B T (fun V _ ↦ Alternate P Q V))
 
 include h in
 theorem often_left : Often B P := by

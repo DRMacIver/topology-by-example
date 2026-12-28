@@ -39,7 +39,7 @@ def Aligned (D : Params M) (Y a : ZFSet.{u}) (l : ℕ) : Prop :=
 
 /-- Cover finite promises by countably many classes, with compatible signs
 for each pair of promises in a class. -/
-def SignCover (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V] (Y : ZFSet.{u}) : Prop :=
+def SignCover (D : Params M) (V : Set ZFSet.{u}) (Y : ZFSet.{u}) : Prop :=
   ∃ Z ∈ V, IsCountableIn V Z ∧ ∀ a ∈ V, a ⊆ aleph1In M → {z | z ∈ a}.Finite →
     ∃ B ∈ Z, a ∈ B ∧ ∃ k, ∀ b ∈ B, ∀ b' ∈ B, D.Aligned Y (b ∪ b') k
 

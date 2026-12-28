@@ -46,6 +46,7 @@ theorem ar_of_definable {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 
 
 /-- An enumeration of a countable set in the model. -/
 structure Numbering (V : Set ZFSet.{u}) (E : ZFSet.{u}) where
+  /-- The graph of the surjection from `ω` onto `E`. -/
   graph : ZFSet.{u}
   carrier : E ∈ V
   mem : graph ∈ V
