@@ -652,9 +652,9 @@ carries eventually. Choose a neighbourhood where the next multiple fails
 eventually and pass to a finite subcover. Among the retained centres outside
 $K$, disjoint neighbourhoods inside $D\setminus K$ give a lower bound on
 the omitted mass. The finite cover gives the corresponding upper bound
-on the mass of $D$. Approximate the retained weights from below with
-the remaining error $\varepsilon/2$. Points where some neighbourhood is
-eventually missed have weight zero. The construction permits a specified
+on the mass of $D$. Round the retained weights down with total
+error at most $\varepsilon/2$, then normalise if their sum is positive.
+Points where some neighbourhood is eventually missed have weight zero. The construction permits a specified
 spare point outside the forbidden set if all weights round to zero.
 
 For the [Souslin tree forcing](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Tree.lean)

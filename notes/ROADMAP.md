@@ -8,8 +8,8 @@ strategy and future volume prospectuses, see
 
 The [forcing library](../lean/TopologyByExample/Forcing/README.md) realises all 101 assignments to the thirteen exact
 [properties of a universe](#properties-of-universes), and contains Cichoń's maximum without large cardinals. The
-constructions for the other properties which are begun or planned are in
-[universe-unfinished.md](forcing/universe-unfinished.md).
+[construction guide](forcing/topological-models/handoff.md) links the proofs for the further properties,
+the current gaps and the commands for checking the model claims.
 
 ### Boolean completions
 
@@ -114,22 +114,25 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
-paper proofs which a second reader has confirmed. `uv run python -m topology_by_example.universes` counts the combinations
-and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
-84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 935 of the 1,414 questions.
+Of these, 599 follow from the rules and 336 have models of both signs. Two of the latter
+use a supercompact cardinal. Including drafts checked by a second reader gives 984.
+Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
+The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,247
+refutations from the Lean results, leaving 73 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 939 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 805 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
-[The unfinished Lean models](forcing/universe-unfinished.md) lists the next steps. The nearest is a
-countable-support iteration of the
-[joint poset for free sequences](../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean),
-which would give A, B and J in further assignments.
+Thirteen assignments have a single model witnessing all 27 signs.
+[Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
+give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
+For 319 of the remaining questions one sign is witnessed. For 160 neither sign is known.
+Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces
 
