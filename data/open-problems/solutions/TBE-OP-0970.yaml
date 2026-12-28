@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0970
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailPairs.normal_product
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take a hereditarily finally dense subgroup of the Boolean cube with full
+  countable projections as in TBE-OP-0869. Enlarge a disjoint translate by those members of
+  the original group nonzero somewhere on a fixed countably infinite coordinate set. Both
+  spaces are completely normal and countably compact. Their intersection is homeomorphic to
+  the closed diagonal in the product but has a countable coordinate cover with no finite
+  subcover. ZFC existence remains open.

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0869
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailPairs.pseudocompact
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH use Deklan Webster’s generic cube construction with paired generators. Full
+  countable projections and hereditary final density give countable compactness, hence
+  pseudocompactness, and hereditary separability gives countable tightness. The pairs come
+  arbitrarily close to zero in the square, but any countable collection of pairs has a
+  coordinate where no pair has two zeros. Thus even two copies of this group suffice. The
+  ZFC question remains open.

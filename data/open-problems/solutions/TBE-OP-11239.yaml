@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11239
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailPairs.square
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 60
+notes: >-
+  The paired generators of TBE-OP-0869 witness failure of countable tightness of the square
+  under CH. The group itself is countably compact by hereditary final density and full
+  countable projections, and countably tight by hereditary separability. Consistency of the
+  positive statement remains open.

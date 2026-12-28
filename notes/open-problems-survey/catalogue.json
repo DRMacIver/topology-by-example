@@ -27327,7 +27327,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.8, p. 651",
       "axioms_or_forcing_note": "Open in ZFC; known under MA + not-CH for first-countable K.",
-      "status_notes": "Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 61 (countable tightness case), p. 34).",
+      "status_notes": "Yes under CH by applying the independent-pair argument to the closure of the coordinates used to distinguish the pairs. The ZFC problem remains open. Also listed in qagt-v35n1-p1-tkachuk (Problem 61, countable tightness case, p. 34).",
       "rank": 847,
       "id": "TBE-OP-0847"
     },
@@ -27944,7 +27944,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.6, Open Problem 6.6.7, p. 377",
       "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes under CH, even with two copies of a single countably compact group as in TBE-OP-11239. Existence in ZFC remains open.",
       "rank": 869,
       "id": "TBE-OP-0869"
     },
@@ -30794,7 +30794,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem B15, p. 107",
       "axioms_or_forcing_note": "ZFC (consistent examples exist under MA by van Douwen; ZFC existence open)",
-      "status_notes": "Open in ZFC as of 2026. Van Douwen constructed two normal countably compact spaces with non-countably-compact product under MA, but a ZFC example remains open.",
+      "status_notes": "Yes under CH via a subgroup of the Boolean cube and an enlarged translate. Van Douwen obtained examples under MA. Existence in ZFC remains open.",
       "rank": 970,
       "id": "TBE-OP-0970",
       "difficulty": "D4",
@@ -34797,7 +34797,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.7, pp. 650-651",
       "axioms_or_forcing_note": "Open in ZFC; known under MA + not-CH when K is first-countable.",
-      "status_notes": "Published in Tkachenko and Tkachuk (2005).",
+      "status_notes": "Yes under CH by the countably tight case in TBE-OP-0847. The ZFC question remains open.",
       "rank": 1112,
       "id": "TBE-OP-1112"
     },
@@ -113580,7 +113580,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.1.11 (left-separated variant), p. 651",
       "axioms_or_forcing_note": "Open in ZFC; known when K is Corson compact.",
-      "status_notes": "Parenthetical left-separated variant of Open Problem 4.1.11 in Tkachenko and Tkachuk (2005).",
+      "status_notes": "Yes under CH. Compact left-separated spaces are countably tight, so TBE-OP-0847 applies. The ZFC question remains open.",
       "rank": 3909,
       "id": "TBE-OP-3915"
     },
@@ -321484,7 +321484,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L8, p. 40 (countable-tightness part; follow-up to TBE-OP-0677 / TBE-J-00046)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 by an omega-bounded Boolean group with t(G) <= c^{++} < c^{+++} = t(G x G)). Shakhmatov's Problem L8 in Pearl (2003, p. 40) explicitly asks this countable-tightness question separately; literature searches through 2026 located no ZFC resolution.",
+      "status_notes": "No under CH by the paired generators of TBE-OP-0869. The consistency of the positive assertion remains open. Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 by an omega-bounded Boolean group with t(G) <= c^{++} < c^{+++} = t(G x G)). Shakhmatov's Problem L8 in Pearl (2003, p. 40) explicitly asks this countable-tightness question separately; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 41,

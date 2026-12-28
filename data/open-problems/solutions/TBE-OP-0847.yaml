@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0847
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.op0847
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Using Deklan Webster and Evgenii Pavlov’s independent pairs in a nonmetrizable compact
+  image of Cₚ(K), CH gives continuum many such pairs. Countably supported pullbacks of real
+  functions separating the two sides of each pair use a set S of size at most continuum.
+  Countable tightness bounds the weight of its closure by continuum, since closures of
+  countable subsets of S form a network. Its continuous real functions cannot realize all
+  the binary patterns. The ZFC question remains open.
