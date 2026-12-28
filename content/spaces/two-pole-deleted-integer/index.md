@@ -32,7 +32,7 @@ and dense in the original space, so the extension is
 Arbitrary intersections of unions of blocks are again unions of blocks.
 The extension is therefore
 [Alexandrov](../../theorems/two-pole-extension-alexandrov.md)
-and hence [aspherical](../../theorems/alexandrov-nodec-imply-aspherical.md).
+and, by the nodec property, [aspherical](../../theorems/nodec-implies-aspherical.md).
 In the original space the blocks are clopen and indiscrete, hence
 are its path components. Its zeroth homology is infinitely generated. Thus the extension
 [does not have finitely generated total homology](../../theorems/two-pole-extension-finitely-generated-homology.md).
@@ -44,7 +44,7 @@ It is [path connected](../../theorems/two-pole-extension-path-connected.md),
 and each point has a contractible smallest neighbourhood, either
 an indiscrete block or the complement of the other pole.
 If its fundamental group were finitely generated, the
-[finite generation criterion](../../theorems/order-two-fg-submeta-path.md)
+[finite generation criterion](../../theorems/nodec-path-connected-finitely-generated-fundamental-group-imply-finitely-generated-homology.md)
 would give finitely generated total homology.
 Consequently the fundamental group is infinitely generated and
 [cannot be abelian](../../theorems/nodec-abelian-fundamental-group-imply-finitely-generated-fundamental-group.md).
