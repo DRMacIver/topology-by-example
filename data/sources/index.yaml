@@ -4369,3 +4369,11 @@
   pages: 2905–2916
   url: https://doi.org/10.1090/S0002-9939-96-03629-5
   doi: 10.1090/S0002-9939-96-03629-5
+
+- id: juhasz-et-al-2025-delta
+  kind: reference
+  authors: [István Juhász, Jan van Mill, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Some new results on Δ-spaces
+  edition: arXiv version 2510.04242v1
+  year: 2025
+  url: https://arxiv.org/abs/2510.04242v1
