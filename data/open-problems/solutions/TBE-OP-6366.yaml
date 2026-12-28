@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6366
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Reserve.op6366
+points: 60
+notes: >-
+  Extend the construction for TBE-OP-11501 with a reserve E on which each motion fixes all
+  but finitely many points. Every homeomorphism still has a fixed point. Making every subset
+  of the reserve closed destroys compactness and preserves the countable periodic group and
+  strong local homogeneity. Deleting all but at most one point of the reserve from an open
+  set gives compact open neighbourhoods. Periodicity then gives continuous group operations
+  in the compact-open topology.
