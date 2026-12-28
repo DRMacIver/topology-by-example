@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1246
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.countable_power
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  At 𝔟 = ℵ₁ the row space of TBE-OP-0353 has the pointed ccc even in its countable power.
+  Matching the finite row and column tests gives mutual incidence, ruling out both left- and
+  right-separated sequences of length ω₁. Thus the countable power is hereditarily separable
+  and hereditarily Lindelöf. Counterexamples were known under
+  CH (Michael), consistently with MA(ℵ₁) (Ciesielski) and whenever 𝔟 ≠ ℵ₂ (Todorčević,
+  Partition Problems in Topology, Section 3).
+  Consistency of the universal implication remains open.

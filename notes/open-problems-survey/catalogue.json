@@ -3,30 +3,30 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11710,
+  "total_problems": 11712,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5571,
+      "B": 5573,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 896,
-      "Type A (ZFC)": 10699,
+      "Type A (ZFC)": 10701,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4869,
+      "literature": 4871,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
     },
     "by_wave": {
-      "Core": 7478,
-      "Wave 4 (Recent Progress/EGT/HSTT)": 637,
+      "Core": 7479,
+      "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1177,
       "Wave 3 (Monographs)": 1028,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1390
@@ -54,7 +54,7 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 157
+        "count": 159
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 17
+        "count": 19
       }
     }
   },
@@ -13310,7 +13310,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, Statement (T); also van-mill-reed-1990-open-problems, Ch. 6, Question 3.1(d), p. 91",
       "axioms_or_forcing_note": "Todorčević proved under PFA that spaces whose finite powers all have the pointed ccc are cosmic; whether a single space having the pointed ccc suffices (Statement (T)) is open.",
-      "status_notes": "Open whether consistent.",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question for Statement (T) remains open.",
       "rank": 353,
       "id": "TBE-OP-0353"
     },
@@ -38582,7 +38582,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), Question 3.1(a), p. 91",
       "axioms_or_forcing_note": "Counterexamples exist under CH and MA(ω_1); consistency with PFA is open.",
-      "status_notes": "Open whether consistent. Issue #46 reports that the book credits this question to A. V. Arhangel'skii, who has been added to the authors (not re-checked here).",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question remains open. Issue #46 reports that the book credits this question to A. V. Arhangel'skii, who has been added to the authors (not re-checked here).",
       "rank": 1246,
       "id": "TBE-OP-1246"
     },
@@ -50944,7 +50944,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, p. 44",
       "axioms_or_forcing_note": "Finite-power version (W) of the weakly separated cosmic-space question, related to (T) and (G).",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "No under 𝔟 = ℵ₁ (Todorčević). He also states that the implication follows from PFA, so both directions are known in the literature. The positive direction is not yet formalised here.",
       "rank": 1682,
       "id": "TBE-OP-1682"
     },
@@ -54439,8 +54439,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "e-12 (Generalized Metric Spaces, Part I, Section 3), p. 273",
-      "axioms_or_forcing_note": "Consistent counterexamples exist under CH and under b = omega_2; consistency of a positive answer is open.",
-      "status_notes": "Open whether consistent with ZFC. Every cosmic space has hereditarily Lindelof and hereditarily separable finite powers; counterexamples are known under CH and b = omega_2.",
+      "axioms_or_forcing_note": "Consistent counterexamples exist under CH and under 𝔟 ≠ ω₂ (Todorčević); consistency of a positive answer is open.",
+      "status_notes": "Open whether consistent with ZFC. Every cosmic space has hereditarily Lindelof and hereditarily separable finite powers; counterexamples are known under CH and 𝔟 ≠ ω₂ (Todorčević).",
       "rank": 1806,
       "id": "TBE-OP-1806"
     },
@@ -62674,7 +62674,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), §3, p. 92",
       "axioms_or_forcing_note": "Consistent counterexamples exist under MA(ω_1), while PFA (or CSM) might imply finite productivity of the pointed ccc.",
-      "status_notes": "Open whether consistent.",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question for productivity remains open.",
       "rank": 2097,
       "id": "TBE-OP-2097"
     },
@@ -117772,9 +117772,9 @@
         "S. Todorcevic"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 6, p. 282",
+      "locator": "Ch. 6, Remark 9.15(vi), p. 289",
       "axioms_or_forcing_note": "Open in ZFC; arises in Todorcevic's analysis of Baumgartner's specialization of Aronszajn trees.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The tree branches above every node, so its off-diagonal product tests a genuine tree property. Issue #46 also suggests that the source's Baire ω₁-trees may have levels of size up to 𝔠 (the levels here are countable, which makes the bound on the cardinality automatic) and may be required to have no cofinal branch; this has not been checked against the Handbook here.",
+      "status_notes": "No under MA(ℵ₁) for the countable levels used here. The source records a positive answer under ◇ (Jensen–Johnsbråten), not yet formalised here. Formalization corrected on 2026-12-11 (issue #46). The tree branches above every node, so its off-diagonal product tests a genuine tree property. The source asks only for a Baire tree of size at most 𝔠, with no bound on the levels, which is TBE-OP-11762.",
       "rank": 4058,
       "id": "TBE-OP-4064"
     },
@@ -126265,7 +126265,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Problem 6.13, p. 784",
       "axioms_or_forcing_note": "ZFC question (nontrivial in models where Sierpiński sets exist, e.g., under CH).",
-      "status_notes": "Tests whether Sierpiński sets multiply cleanly with Hurewicz-like C-spaces.",
+      "status_notes": "Yes vacuously under MA(ℵ₁), which excludes Sierpiński sets. The product question when such sets exist remains open.",
       "rank": 4358,
       "id": "TBE-OP-4364"
     },
@@ -130060,7 +130060,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "d-4 (Pseudoradial Spaces), p. 167",
       "axioms_or_forcing_note": "Tests the interplay between pseudoradiality and monolithicity in pointwise function spaces C_p(X).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under CH by a Michael modification of a sparse tower. ZFC existence remains open. The source asks about R-monolithic rather than monolithic spaces, which is TBE-OP-11761.",
       "rank": 4494,
       "id": "TBE-OP-4500"
     },
@@ -335724,7 +335724,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 41,
+      "lean_line": 42,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
       "domain": "cp-theory-function-spaces",
@@ -335757,7 +335757,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 50,
+      "lean_line": 51,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
       "domain": "set-theoretic-topology",
@@ -335789,7 +335789,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 61,
+      "lean_line": 62,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Reducing 2^c in the countable-compactness test for products of families",
       "domain": "set-theoretic-topology",
@@ -335823,7 +335823,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 71,
+      "lean_line": 72,
       "wave": "Core",
       "title": "Countably paracompact normal space with a Dowker square in ZFC",
       "domain": "general-ordered-topology",
@@ -335856,7 +335856,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 78,
+      "lean_line": 79,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
       "domain": "set-theoretic-topology",
@@ -335887,7 +335887,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 106,
+      "lean_line": 107,
       "wave": "Wave 3 (Monographs)",
       "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
       "domain": "set-theoretic-topology",
@@ -335923,7 +335923,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 118,
+      "lean_line": 119,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
       "domain": "continua-dimension",
@@ -335955,7 +335955,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 128,
+      "lean_line": 129,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Metrizable spaces with trdim having no compactification with trind",
       "domain": "continua-dimension",
@@ -335986,7 +335986,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 144,
+      "lean_line": 145,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Compactness from alpha-normality of all powers",
       "domain": "general-ordered-topology",
@@ -336018,7 +336018,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 197,
+      "lean_line": 198,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Quasi-bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336052,7 +336052,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 204,
+      "lean_line": 205,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336085,7 +336085,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 212,
+      "lean_line": 213,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
       "domain": "general-ordered-topology",
@@ -336118,7 +336118,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableVietorisSelectionClopenPiBase",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 221,
+      "lean_line": 222,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Clopen π-bases of metrizable spaces with a Vietoris selection",
       "domain": "continua-dimension",
@@ -336151,7 +336151,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalManifoldEqualDimLargeIndGtNFromTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 231,
+      "lean_line": 232,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Normal n-manifold with dim(M) = Ind(M) > n for n at least 2",
       "domain": "continua-dimension",
@@ -336183,7 +336183,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NonstabilizingIntersectionCollapsesContinuum",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 246,
+      "lean_line": 247,
       "wave": "Wave 3 (Monographs)",
       "title": "Collapse of the continuum by nonstabilising intersections of ideals",
       "domain": "selection-principles-reals",
@@ -336216,7 +336216,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HrusakShibakovRegularSequentialCOmegaFiniteProducts",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 262,
+      "lean_line": 263,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Finite productivity of regular sequential c_ω-spaces",
       "domain": "general-ordered-topology",
@@ -336246,7 +336246,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HartVanMillSummableRemainderOpenMapOntoBetaNatRemainder",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 271,
+      "lean_line": 272,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Open continuous surjection from the F-space F_Σ onto N*",
       "domain": "beta-nat-ultrafilters",
@@ -336271,6 +336271,65 @@
       "id": "TBE-OP-11760",
       "follow_up_to": "TBE-OP-3013",
       "literature_search": "The source was read and web searches in December 2026 for the density-zero case found no answer; no separate search was made for the summable ideal."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpPseudoradialNotRMonolithic",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 282,
+      "wave": "Core",
+      "title": "Pseudoradial C_p(X) that is not R-monolithic",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a Tychonoff space X such that C_p(X) is pseudoradial yet not R-monolithic, that is, some subset B of the closure of a set A is closed under limits of well-ordered sequences of length at most |A| (or ℵ₀ if A is finite) but is not closed?",
+      "standing_assumptions": [
+        "Tychonoff (T3.5) base space X"
+      ],
+      "origin_authors": [
+        "A. Bella",
+        "J. Gerlits"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "d-4 (Pseudoradial Spaces), p. 167",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Follow-up to TBE-OP-4500, which asks about monolithic instead of R-monolithic spaces. A Fréchet–Urysohn C_p(X) is R-monolithic, so the CH example there does not answer this.",
+      "rank": 11714,
+      "id": "TBE-OP-11761",
+      "follow_up_to": "TBE-OP-4500",
+      "literature_search": "The source was read and web searches in December 2026 found no answer; this does not establish that the question is open."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ZfcBaireTreeWideLevelsSpecialOffDiagonal",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 294,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Baire tree of size at most c with wide levels and special off-diagonal square",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a Baire tree U of height at most omega_1 and cardinality at most c, branching above every node and with levels of any size, such that the off-diagonal tree product {(t, u) in U x U : ht(t) = ht(u), t != u} is a countable union of antichains?",
+      "standing_assumptions": [
+        "Baire omega_1-tree of cardinality <= c"
+      ],
+      "origin_authors": [
+        "S. Todorcevic"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 6, Remark 9.15(vi), p. 289",
+      "axioms_or_forcing_note": "Yes under ◇ according to the source; open there in ZFC.",
+      "status_notes": "Follow-up to TBE-OP-4064, which requires countable levels. The source records a positive answer under ◇ (Jensen–Johnsbråten). The branching condition excludes trees consisting of a single chain.",
+      "rank": 11715,
+      "id": "TBE-OP-11762",
+      "follow_up_to": "TBE-OP-4064",
+      "literature_search": "The source was read and web searches in December 2026 found no answer; this does not establish that the question is open."
     }
   ],
   "legacy_points": {

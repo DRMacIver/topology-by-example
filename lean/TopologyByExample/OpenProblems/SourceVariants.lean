@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
@@ -272,5 +273,35 @@ def HartVanMillSummableRemainderOpenMapOntoBetaNatRemainder : Prop :=
   let F : Set BetaNatRemainder :=
     {p | ∀ A ∈ p.val, ¬ Summable (fun k : A ↦ ((k : ℕ) : ℝ)⁻¹)}
   ∃ f : ↥F → BetaNatRemainder, Continuous f ∧ IsOpenMap f ∧ Surjective f
+
+open CardinalInvariantsAndPartitions in
+/-- Pseudoradial `C_p(X)` that is not R-monolithic [encyclopedia-general-topology, d-4, p. 167;
+Type A (ZFC)]. Is there a Tychonoff space `X` with `C_p(X)` pseudoradial for which some
+`B ⊆ closure A` is closed under limits of well-ordered sequences of length at most
+`max ℵ₀ #A` but is not closed? -/
+def CpPseudoradialNotRMonolithic : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T35Space X ∧ IsPseudoradialSpace (CpSpace X) ∧
+    ∃ A B : Set (CpSpace X), B ⊆ closure A ∧ ¬ IsClosed B ∧
+      ∀ (S : Set (CpSpace X)) (_ : Nonempty S) (_ : LinearOrder S) (_ : WellFoundedLT S)
+        (f : CpSpace X), S ⊆ B → #S ≤ max ℵ₀ #A →
+        Tendsto (Subtype.val : S → CpSpace X) atTop (𝓝 f) → f ∈ B
+
+/-- Baire tree of size at most `𝔠`, with levels of any size and special off-diagonal square
+[handbook-set-theoretic-topology, Ch. 6, Remark 9.15(vi), p. 289; Type A (ZFC)]. Does there
+exist in ZFC a branching Baire tree `U` of height at most `ω₁` and cardinality at most `𝔠` such
+that `{(t, u) ∈ U × U : ht t = ht u ∧ t ≠ u}` is a countable union of antichains? -/
+def ZfcBaireTreeWideLevelsSpecialOffDiagonal : Prop :=
+  ∃ (U : Type) (_ : PartialOrder U) (ht : U → (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType),
+    Nonempty U ∧ (∀ x y : U, y < x → ht y < ht x) ∧
+    (∀ x : U, ∀ β, β < ht x → ∃! y : U, y < x ∧ ht y = β) ∧
+    #U ≤ (Cardinal.continuum : Cardinal.{0}) ∧
+    (∀ x : U, ∃ y z : U, x ≤ y ∧ x ≤ z ∧ ¬ y ≤ z ∧ ¬ z ≤ y) ∧
+    (∀ D : ℕ → Set U,
+      (∀ n, (∀ x : U, ∃ y ∈ D n, x ≤ y) ∧ ∀ x ∈ D n, ∀ y : U, x ≤ y → y ∈ D n) →
+      ∀ x : U, ∃ y : U, x ≤ y ∧ ∀ n, y ∈ D n) ∧
+    ∃ f : {p : U × U // ht p.fst = ht p.snd ∧ p.fst ≠ p.snd} → ℕ,
+      ∀ p q, f p = f q → p ≠ q →
+        ¬ (p.val.fst ≤ q.val.fst ∧ p.val.snd ≤ q.val.snd)
 
 end TopologyByExample.OpenProblems.SourceVariants
