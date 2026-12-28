@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2564
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SingularCharacter.op2564
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Tall attributes the result under GCH on a tail of the cardinals below κ to Fleissner
+  (Proc. Amer. Math. Soc. 46 (1974), 294–298). The proof here assumes full GCH. For
+  uncountable cofinality it extends the singular step of Deklan Webster's proof for
+  TBE-OP-2972, itself adapted from the first countable case in this library, by enlarging
+  the level bounds to dominate the character as well as the cofinality. Countable cofinality
+  uses the countable expansion lemma and needs no GCH. The ZFC question for uncountable
+  cofinality remains open.

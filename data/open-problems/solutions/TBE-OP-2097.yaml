@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2097
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.product
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Todorčević, Partition Problems in Topology, remark after Theorem 3.5, p. 31. Under 𝔟 = ℵ₁
+  take two spaces of rows with different diagonal colours. Matching finite lists of rows and
+  columns gives the pointed ccc separately. In the product, test the two diagonal colours at
+  the same coordinate. The off-diagonal colours agree, so no pair can meet both tests. The
+  square of TodorcevicPairs.Threshold.Space 1, already in the library, fails the pointed ccc
+  in the same way. Consistency of productivity remains open.

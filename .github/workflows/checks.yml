@@ -976,7 +976,8 @@ jobs:
     needs: [lean-plan]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # A cold build takes nearly an hour here before it saves the build cache.
+    timeout-minutes: 90
     # `actions: read` lets a pull request look up main's build cache and Checks runs.
     permissions:
       contents: read

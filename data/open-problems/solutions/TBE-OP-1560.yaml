@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1560
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGroomed.op1560
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH there is a countable Fréchet Boolean group without a countable local base, built
+  from a γ-set on a group formalised by Lucas Wiman. It is strongly groomed. Every compact
+  subset is nowhere dense by Baire category. Strong Fréchet selection gives an injective
+  sequence avoiding its limit and eventually outside each member of a proposed determining
+  sequence of compact sets. Its range would then be closed. Countable Fréchet groups that
+  are not metrizable were known under CH, and the selection lemma is Lemma 6 of M. Hrušák
+  and A. Shibakov, Invariant Ideal Axiom, Forum Math. Sigma 10 (2022), e29. The requested
+  positive consistency remains open.

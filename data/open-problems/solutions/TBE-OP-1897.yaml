@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1897
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HereditaryRows.op1897
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points_waived: true
+points: 0
+notes: >-
+  Use the hereditarily Lindelöf row space constructed under diamond for TBE-OP-2313, which
+  adapts Deklan Webster’s tower from TBE-OP-0156. Its pointwise function space cannot
+  condense onto a countably tight Tychonoff space. A hereditarily separable space is
+  countably tight, giving the required consistency direction. This direction also follows
+  under CH from Webster’s compactum of uncountable spread for TBE-OP-2314, since a
+  condensation onto a hereditarily separable space would embed it there. The points are
+  waived because the direction is a short corollary of that result. The ZFC question
+  remains open.

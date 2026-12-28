@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0866
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalCube.op0866_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  M. G. Tkachenko, Countably compact and pseudocompact topologies on free abelian groups,
+  Izv. Vyssh. Uchebn. Zaved. Mat. 1990, no. 5, 68–75, Theorem 1, proves under CH that the
+  free abelian group of cardinality 𝔠 has a countably compact, hereditarily separable
+  Hausdorff group topology, which is therefore countably tight. The Lean proof chooses,
+  under CH, characters of the rational direct sum of rank ℵ₁ such that every infinite subset
+  is dense on some tail and the integer generators realise all countable initial
+  projections. Closing a countable initial segment under the thresholds for the finite tests
+  gives countable compactness and countable tightness for every subgroup between the
+  integral and rational sums. The recursion and the coding of initial projections use Deklan
+  Webster's GenericCube and FinallyDense modules. This award does not settle the ZFC
+  question.

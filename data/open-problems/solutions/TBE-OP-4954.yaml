@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4954
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileColumns.op4954
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH assign the members of a maximal almost disjoint family to columns. Protect
+  sequences of finite tuples in fresh columns. This makes all finite powers of a one-point
+  compactification of a Ψ-space Fréchet–Urysohn. In the countable power the points taking
+  the same index in every column accumulate at the constant infinity point, but maximality
+  prevents any sequence of them from converging to it. Gruenhage (A note on the product of
+  Fréchet spaces, 1978) splits a maximal almost disjoint family in a similar way to obtain a
+  countable, noncompact example under Martin’s axiom. Tamano’s 1986 paper on products of
+  compact Fréchet spaces was not available to check for a single compact example. The proof
+  uses Deklan Webster’s formalisation of Malyhin’s theorem on countable tightness of finite
+  powers. ZFC existence remains open.

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1849
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileEquivariant.op1849
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH construct a labelled MAD family equivariant under xor translations. Thin any set
+  escaping finite unions of old rows to meet both the old rows and its own nonzero
+  translates only finitely. Add the entire orbit with a prescribed label on the original
+  row. The translations now act transitively on the resulting van Douwen space by
+  homeomorphisms. Van Douwen (An anti-Hausdorff Fréchet space in which convergent sequences
+  have unique limits, Section 9) obtained a homogeneous example under 𝔞 = 𝔠 from an
+  invariant MAD family. Existence in ZFC remains open.

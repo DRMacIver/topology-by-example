@@ -92,11 +92,11 @@ theorem app_nat_pre {P : ℕ → Pre → ZFSet.{u} → Prop}
 
 /-- Derive definability over a transitive model from the shape of a predicate about pairs of sets of
 finite sets and about sets. The optional list gives further definability results. -/
-syntax "adef" ("[" term,* "]")? : tactic
+syntax "gdef" ("[" term,* "]")? : tactic
 
 macro_rules
-| `(tactic| adef) => `(tactic| adef [Term.natPair])
-| `(tactic| adef [$hs,*]) => `(tactic| pdef [$hs,*, DefTerm.const (by assumption),
+| `(tactic| gdef) => `(tactic| gdef [Term.natPair])
+| `(tactic| gdef [$hs,*]) => `(tactic| pdef [$hs,*, DefTerm.const (by assumption),
     DefTerm.const omega_mem, DefTerm.const (empty_mem _), DefTerm.pair, DefinablePred.mem',
     DefinablePred.subset', DefinablePred.ex', DefinablePred.all', DefinablePred.bex',
     DefinablePred.ball'])
@@ -166,7 +166,7 @@ theorem definable_good : DefinablePred V fun ρ ↦ Good V (dp (ρ 0)) (ρ 1) :=
   have h : DefinablePred V fun ρ ↦ Rows V (ρ 1) ∧ (∀ z ∈ (dp (ρ 0)).Z, z.Nonempty) ∧
       ∃ T, Real V T ∧ IsTest T (dp (ρ 0)).Z (ρ 1) := by
     unfold IsTest row
-    adef [h1.app, definable_pos]
+    gdef [h1.app, definable_pos]
   exact h.of_iff fun ρ hρ ↦ by
     rw [good_iff]
     exact ⟨fun h ↦ ⟨.dp (hρ 0), h⟩, fun h ↦ h.2⟩

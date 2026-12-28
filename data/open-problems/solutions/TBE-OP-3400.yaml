@@ -1,16 +1,30 @@
 problem_id: TBE-OP-3400
-resolution: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CoarseAlternatingPaths.comparison
-points: 30
-notes: Given countably many nontrivial cellular finitary entourages, choose vertex-disjoint edges and
-  link each entourage’s sequence of edges into an infinite path by one matching. No member can have a
-  cellular finitary upper bound together with the matching. This uncountable lower bound and the continuum
-  upper bound on the right refute the strict inequality under CH. Consistency of strict inequality remains
-  open.
-side: consistent_not
-forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+awards:
+  - resolution: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CoarseAlternatingPaths.comparison
+    points: 30
+    notes: Given countably many nontrivial cellular finitary entourages, choose vertex-disjoint edges and
+      link each entourage’s sequence of edges into an infinite path by one matching. No member can have a
+      cellular finitary upper bound together with the matching. This uncountable lower bound and the continuum
+      upper bound on the right refute the strict inequality under CH. Consistency of strict inequality remains
+      open.
+    side: consistent_not
+    forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DualCoarseLower.not_op3400
+    points: 30
+    notes: >-
+      Both ↓↑ and the dual sigma number equal cov(ℳ) by the arguments of TBE-OP-3396 and
+      TBE-OP-2107. This rules out strict inequality in ZFC, as also follows from Banakh's
+      inequalities and Brech, Brendle and Telles, Density cardinals, Corollary 14.

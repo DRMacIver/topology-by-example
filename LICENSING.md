@@ -151,7 +151,8 @@ their text is not reproduced.
   copied). Adapted: all 27 files of `lean/NonMRR/` as
   `lean/TopologyByExample/Theorems/RearrangementNumber/*.lean`. Their headers keep the original
   copyright holder and author and add the repository owner; each module docstring carries a
-  Provenance section. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
+  Provenance section. `OpenProblems/Resolved/CategoryEscape.lean` adapts two of these proofs
+  to the dual statement. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
   and to the module system; namespace `NonMRR` renamed `TopologyByExample.RearrangementNumber`;
   deprecated Mathlib names updated (`continuous_subtypeVal`, `Set.mem_ofPred_eq`, `Set.ofPred_exists`,
   `ite_eq_left`, `ite_eq_right`, `dite_eq_left`, `dite_eq_right`, `ite_true`, `ite_false`); minor

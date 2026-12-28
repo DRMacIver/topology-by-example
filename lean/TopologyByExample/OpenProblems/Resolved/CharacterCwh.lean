@@ -18,7 +18,8 @@ The library proves this for first countable spaces, following Tall's account
 (`TopologyByExample.Theorems.TinyBundle071` and
 `TopologyByExample.Theorems.FirstCountableNormalCwhSingular`, by David R. MacIver). The proofs
 here are adapted from those files: the neighbourhood bases are indexed by a set `W` of size at
-most `ℵ₁` in place of the natural numbers.
+most `ℵ₁` in place of the natural numbers. At a singular cardinal `κ` we allow any
+fixed index set of size below `κ`, by taking all level bounds at least that large.
 
 ## References
 
@@ -29,7 +30,8 @@ most `ℵ₁` in place of the natural numbers.
 
 The files adapted here were written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver. This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the
-direction of Deklan Webster.
+direction of Deklan Webster. The singular step was extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 open Set Filter Topology Cardinal Function Order
@@ -352,12 +354,13 @@ private theorem exists_lower_levels [WellFoundedLT Λ] (c d : Λ → Cardinal.{u
 
 end Thin
 
-/-- The step at singular cardinals of uncountable cofinality. -/
-private theorem isPointSeparated_of_singular [Nonempty W] (hW : #W ≤ ℵ₁) {N : X → W → Set X}
+/-- At a singular cardinal of uncountable cofinality, the GCH step works for any
+uniform bound on local base sizes strictly below the cardinal. -/
+public theorem isPointSeparated_of_singular [Nonempty W] {N : X → W → Set X}
     (hNo : ∀ x w, IsOpen (N x w)) (hNmem : ∀ x w, x ∈ N x w)
     (hNbase : ∀ x O, IsOpen O → x ∈ O → ∃ w, N x w ⊆ O)
     (hgch : ∀ μ : Cardinal.{u}, ℵ₀ ≤ μ → 2 ^ μ = Order.succ μ)
-    {κ : Cardinal.{u}} (hsg : κ.IsSingular) (hcof : ℵ₀ < κ.ord.cof)
+    {κ : Cardinal.{u}} (hsg : κ.IsSingular) (hcof : ℵ₀ < κ.ord.cof) (hW : #W < κ)
     [NormalSpace X]
     (h_lt : ∀ D' : Set X, IsClosed D' → IsDiscrete D' → #D' < κ → IsPointSeparated D')
     {Y : Set X} (hYc : IsClosed Y) (hYd : IsDiscrete Y) (hY : #Y ≤ κ) : IsPointSeparated Y := by
@@ -377,10 +380,12 @@ private theorem isPointSeparated_of_singular [Nonempty W] (hW : #W ≤ ℵ₁) {
   let g (ξ : Λ) : I := (eΛ ξ).val
   let m (ξ : Λ) : Cardinal.{u} := #(Iic (g ξ))
   have hm (ξ : Λ) : m ξ < κ := CompactHausdorff.mk_Iic_ord_lt_wf hsg.aleph0_le _
-  let c (ζ : Λ) : Cardinal.{u} := θ ⊔ ⨆ ξ : Iio ζ, m ξ
-  let d (ξ : Λ) : Cardinal.{u} := θ ⊔ m ξ
-  have hc0 (ζ : Λ) : ℵ₀ ≤ c ζ := hcof.le.trans le_sup_left
-  have hΛ (ζ : Λ) : #Λ ≤ c ζ := hΛcard.le.trans le_sup_left
+  let μ := θ ⊔ #W
+  let c (ζ : Λ) : Cardinal.{u} := μ ⊔ ⨆ ξ : Iio ζ, m ξ
+  let d (ξ : Λ) : Cardinal.{u} := μ ⊔ m ξ
+  have hθ (ζ : Λ) : θ ≤ c ζ := (le_sup_left : θ ≤ μ).trans le_sup_left
+  have hc0 (ζ : Λ) : ℵ₀ ≤ c ζ := hcof.le.trans (hθ ζ)
+  have hΛ (ζ : Λ) : #Λ ≤ c ζ := hΛcard.le.trans (hθ ζ)
   have hbdd (ζ : Λ) : BddAbove (range fun ξ : Iio ζ ↦ m ξ) :=
     Cardinal.bddAbove_of_small
   have hmc (ξ ζ : Λ) (h : ξ < ζ) : m ξ ≤ c ζ :=
@@ -388,16 +393,15 @@ private theorem isPointSeparated_of_singular [Nonempty W] (hW : #W ≤ ℵ₁) {
   have hd (ξ ζ : Λ) (h : ξ < ζ) : d ξ ≤ c ζ := sup_le le_sup_left (hmc ξ ζ h)
   have hcap (ζ : Λ) (hne : (Iio ζ).Nonempty) : c ζ ≤ sum fun ξ : Iio ζ ↦ d ξ := by
     obtain ⟨ξ₀, hξ₀⟩ := hne
-    refine sup_le ((le_sup_left : θ ≤ d ξ₀).trans
+    refine sup_le ((le_sup_left : μ ≤ d ξ₀).trans
       (Cardinal.le_sum (fun ξ : Iio ζ ↦ d ξ) ⟨ξ₀, hξ₀⟩)) ?_
     exact ciSup_le' fun ξ ↦ (le_sup_right : m ξ ≤ d ξ).trans (Cardinal.le_sum _ ξ)
   have hgch' (ζ : Λ) : 2 ^ c ζ = Order.succ (c ζ) := hgch _ (hc0 ζ)
   have hblock (ξ : Λ) : ∃ ζ, ξ < ζ ∧ c ζ < κ := by
     obtain ⟨ζ, hζ⟩ := exists_gt ξ
-    refine ⟨ζ, hζ, sup_lt_iff.2 ⟨hθκ, ?_⟩⟩
+    refine ⟨ζ, hζ, sup_lt_iff.2 ⟨sup_lt_iff.mpr ⟨hθκ, hW⟩, ?_⟩⟩
     exact Cardinal.iSup_lt_of_lt_cof_ord (CompactHausdorff.mk_Iio_ord_lt_wf ζ) fun ξ ↦ hm ξ
-  have hWc (ζ : Λ) : #W ≤ c ζ := hW.trans <| le_trans
-    (by rw [← succ_aleph0]; exact Order.succ_le_of_lt hcof) le_sup_left
+  have hWc (ζ : Λ) : #W ≤ c ζ := (le_sup_right : #W ≤ μ).trans le_sup_left
   have hScl (t : Set X) (ht : t ⊆ Y) : IsClosed t := isClosed_of_subset_of_isDiscrete hYc hYd ht
   -- The starting levels.
   obtain ⟨inj⟩ := (Cardinal.le_def _ _).1 (hIcard ▸ hY : #Y ≤ #I)
@@ -574,6 +578,8 @@ public theorem isPointSeparated (hdiam : DiamondForStationarySystemsUniv.{u})
         Ordinal.aleph0_le_cof_iff.2 (Ordinal.one_lt_cof_iff.2 (Cardinal.isSuccLimit_ord hκ.le))
       rcases hcof.eq_or_lt with hc | hc
       · exact isPointSeparated_of_cof_eq_aleph0 hc.symm h_lt hDc hDd hD
-      · exact isPointSeparated_of_singular hW hNo hNx hN hgch hsg hc h_lt hDc hDd hD
+      · have hWκ : #W < κ := hW.trans_lt (lt_of_le_of_lt
+          (by rw [← succ_aleph0]; exact Order.succ_le_of_lt hc) hsg.cof_ord_lt)
+        exact isPointSeparated_of_singular hNo hNx hN hgch hsg hc hWκ h_lt hDc hDd hD
 
 end TopologyByExample.OpenProblems.Resolved.CharacterCwh

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0977
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TowerClosures.good_not_splendid
+forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+points_waived: true
+points: 0
+notes: >-
+  In the Franklin–Rajagopalan construction under 𝔱 = ℵ₁ the tower has countable proper
+  initial segments, giving countable open neighbourhoods. The dense set of natural numbers
+  has uncountable closure, since a countable countably compact space is compact. This proves
+  consistency of a good space which is not splendid. Existence in ZFC remains open.
+  The same argument already appears in Deklan Webster’s proof for TBE-OP-2127
+  (FranklinGoodSpace.notSplendid), so the points are waived.

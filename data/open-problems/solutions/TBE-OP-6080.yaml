@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6080
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileAbelian.op6080
+points: 60
+notes: >-
+  The finite-orbit obstruction of TBE-OP-6078 requires no separability assumption. In the
+  weak mixing case one can choose finitely many motions at each stage and use a minimal
+  compact subsystem for the resulting semigroup. Thus the nonseparable case is excluded as
+  well.

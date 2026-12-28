@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0387
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteCH.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  In a separable Tychonoff space the dense open sets have a cofinal family for reverse
+  inclusion of size at most the continuum. Under CH, at each countable stage one can thin
+  the next dense open set while keeping a continuous real function unbounded on all finite
+  intersections of the earlier choices. A cluster point at infinity is remote. The CH
+  result is known (Fine and Gillman for normal spaces; Brown and Dow in general). Dow (1989)
+  is reported to have a model with a separable non-pseudocompact space without remote
+  points. That direction is not formalised here.

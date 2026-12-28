@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3449
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileJapanese.op3449
+points: 60
+notes: >-
+  In the countable power of the Alexandroff duplicate of Cantor space retain the sequences
+  with at least one outer coordinate, then compactify by one point. Weighted clopen
+  indicators give an Eberlein embedding. Only the added point has uncountable character.
+  Each of its neighbourhoods omits only points exhibiting one of finitely many outer
+  values. A finite-set selection, using the finite support lemma proved by Evgenii Pavlov
+  for function spaces, gives a sequence whose truncations contradict closure preservation
+  for any local open base there.

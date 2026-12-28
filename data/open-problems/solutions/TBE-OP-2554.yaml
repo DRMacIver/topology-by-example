@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2554
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.no_go
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  At 𝔟 = ℵ₁ the row space of TBE-OP-0353 is uncountable, hereditarily separable and
+  hereditarily Lindelöf. In a generalized ordered subspace refine the diagonal tests by
+  convex neighbourhoods. Points minimal or maximal in their own neighbourhoods form two weakly
+  separated sets, hence are countable. On an uncountable remainder, bracketing by pairs from
+  a countable dense set would yield uncountably many points in one another’s neighbourhoods,
+  contradicting matching with color 1. Positive consistency remains open.
