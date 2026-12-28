@@ -43,6 +43,18 @@ independent formal statement. For these, the check establishes that the named
 declaration exists and audits its axioms. It cannot verify the prose.
 The Mathlib crosswalk also checks declaration kinds and defining modules.
 
+For the forcing tables, `uv run python -m topology_by_example.catalogue
+universe-profiles universe-joint` checks the thirteen Boolean values of
+each exact profile and every listed joint model. A joint claim uses a
+single existential quantifier over countable transitive models. If it names
+a profile, all thirteen values and the listed extra principles must hold
+in that same model. A partial claim gives only the listed predicates.
+[The table](../notes/forcing/universe-theorems.yaml) records the arguments
+and any projection needed to select fields of a stronger theorem. A
+construction starting from a model with a supercompact cardinal retains
+this hypothesis in the checked claim. Computation of consequences from
+these inputs is external to Lean.
+
 [The award checker](../tools/check_awards.lean) compares the type of the
 actual solution with the catalogue statement, its recorded polarity, and
 any additional equivalence or consistency evidence. The Lean job includes

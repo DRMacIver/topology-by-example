@@ -24,8 +24,8 @@ confirmed, and ``paper`` the other drafts. This is the default, except for ``tab
 The thirteen *exact* properties are those equivalent to a statement about cardinals or trees. Each
 realised combination of them names its theorem in ``universe-combinations.yaml``;
 ``python -m topology_by_example.catalogue universe-profiles`` has the kernel confirm that the
-theorem realises that combination. The ``universe-joint`` section checks the full profile
-and the further principles of each parametrised family against one existential theorem.
+theorem realises that combination. The ``universe-joint`` section checks each simultaneous
+model statement, including every specialisation of a parametrised family.
 """
 
 from __future__ import annotations
@@ -102,6 +102,7 @@ class Tables:
     variants: list[dict] = field(default_factory=list)
     joint: list[dict] = field(default_factory=list)
     predicates: dict[str, str] = field(default_factory=dict)
+    projections: dict[str, str] = field(default_factory=dict)
     translations: list[dict] = field(default_factory=list)
     open: list[dict] = field(default_factory=list)
     #: ledger entries not yet put in a class
@@ -124,11 +125,18 @@ class Tables:
         return base | self.combinations["cells"][cell] | self.combinations["rows"][row]
 
 
-def joint_instances(families: Iterable[dict], combinations: Mapping[str, Any]) -> Iterator[dict]:
+def joint_instances(proved: Mapping[str, Any], combinations: Mapping[str, Any]) -> Iterator[dict]:
     """Apply each family at its listed cells and switches, keeping the theorem arguments."""
+    for record in proved["joint"]:
+        if "profiles" not in record:
+            yield record
+            continue
+        fields = {k: v for k, v in record.items() if k != "profiles"}
+        for profile in record["profiles"]:
+            yield fields | {"profile": profile}
     profiles = {(m["cell"], m["row"], m["souslin"]): m["lean"].split(".")[-1]
                 for m in combinations["realised"]}
-    for family in families:
+    for family in proved["families"]:
         for case in family["cases"]:
             for row, tree in product(family["rows"], family["trees"]):
                 profile = profiles[case["cell"], row, tree]
@@ -163,8 +171,9 @@ def load_tables() -> Tables:
         classes=properties["classes"],
         unclassified=properties["unclassified"],
         theorems=proved["rules"],
-        joint=proved["joint"] + list(joint_instances(proved["families"], combinations)),
+        joint=list(joint_instances(proved, combinations)),
         predicates=proved["predicates"],
+        projections=proved["projections"],
         translations=proved["translations"],
         aliases=extra["aliases"],
         bundles=extra["bundles"],
@@ -326,15 +335,11 @@ class Universe:
                 add(item["id"], dict(self.literals(item["values"])))
         for item in self.tables.joint:
             # A partial statement can give principles without fixing a whole profile.
-            key = item["theorem"]
-            values = {}
-            if "profile" in item:
-                values = dict(found[item["profile"]])
-                key += f" ({item['profile']})"
+            values = dict(found[item["profile"]]) if "profile" in item else {}
             for code, sign in self.literals(item["also"]):
                 if values.setdefault(code, sign) != sign:
-                    raise ValueError(f"{item['theorem']} reverses {code} in {item['profile']}")
-            add(key, values)
+                    raise ValueError(f"{joint_label(item)} reverses {code}")
+            add(joint_label(item), values)
         return found
 
     @cached_property
@@ -556,6 +561,11 @@ def profile_claims(_content: Any = None) -> Iterator[dict]:
         yield claim(name, [], f"TopologyByExample.Forcing.UniverseProfile.Realised {profile}", name)
 
 
+def joint_label(item: Mapping[str, Any]) -> str:
+    """The unique key shared by the row index and the kernel check."""
+    return item["theorem"] + (f" ({item['profile']})" if "profile" in item else "")
+
+
 def joint_claims(_content: Any = None) -> Iterator[dict]:
     """Check the named joint instances with their extra conclusions in the *same* CTM."""
     from .catalogue import claim
@@ -563,17 +573,33 @@ def joint_claims(_content: Any = None) -> Iterator[dict]:
     root = "TopologyByExample.Forcing"
     lean = Universe("lean")
     records = {name.split(".")[-1]: record for name, record in lean_profiles(lean)}
+    rows = {i["lean"].split(".")[-1]: lean.assignment(v) for i, v in lean.tables.realised()}
     for item in lean.tables.joint:
-        if "args" not in item:
-            continue
-        name, profile = item["theorem"], item["profile"]
-        target = (f"∃ N : {root}.CTM.{{u}}, {root}.UniverseProfile.Holds {records[profile]} N.carrier")
+        parts = []
+        row = {}
+        if "profile" in item:
+            profile = item["profile"]
+            parts.append(f"{root}.UniverseProfile.Holds {records[profile]} N.carrier")
+            row = rows[profile]
         for code, sign in lean.literals(item["also"]):
             # A few predicates name the negative property, e.g. unpredictability for ~UC.
             if f"~{code}" in lean.tables.predicates:
                 code, sign = f"~{code}", not sign
-            target += f" ∧ {'' if sign else '¬ '}{root}.{lean.tables.predicates[code]} N.carrier"
-        yield claim(f"{name} ({profile})", [], target, " ".join([name, *item["args"]]))
+            predicate = lean.tables.predicates[code]
+            if not predicate.startswith("TopologyByExample."):
+                predicate = f"{root}.{predicate}"
+            parts.append(f"{'' if sign else '¬ '}{predicate} N.carrier")
+        target = f"∃ N : {root}.CTM.{{u}}, " + " ∧ ".join(parts)
+        args = [str(row[arg]).lower() if arg in row else arg for arg in item.get("args", [])]
+        variables = []
+        if item.get("supercompact"):
+            variables = [f"(M : {root}.CTM.{{u}}) (κ : ZFSet.{{u}}) (h : {root}.IsSupercompactIn M.carrier κ)"]
+            args.extend(["M", "h"])
+        proof = " ".join([item["theorem"], *args])
+        if "project" in item:
+            projection = lean.tables.projections[item["project"]]
+            proof = f"({proof}).imp ({projection})"
+        yield claim(joint_label(item), variables, target, proof)
 
 
 # --- signed implications between the properties -----------------------------------------------

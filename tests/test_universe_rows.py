@@ -344,6 +344,34 @@ def test_named_theorems_exist(tables):
 
 
 @pytest.mark.integration
+def test_joint_claim_coverage(tables):
+    """Include partial results and retain hypotheses on conditional constructions."""
+    checks = {c["label"]: c for c in tool.joint_claims()}
+    assert len(checks) == len(tables.joint)
+    partial = set()
+    for item in tables.joint:
+        label = tool.joint_label(item)
+        check = checks[label]
+        if "profile" not in item:
+            partial.add(label)
+        assert ("UniverseProfile.Holds" in check["target"]) == ("profile" in item)
+        assert check["target"].startswith("∃ N : TopologyByExample.Forcing.CTM.")
+        assert check["proof"].lstrip("(").startswith(item["theorem"])
+        assert bool(check["vars"]) == item.get("supercompact", False)
+    assert "TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_alephOmega_splittingColumns" in partial
+    conditional = checks["TopologyByExample.Forcing.exists_ctm_properTreeAxiom (realised_largeTowerNumber_tree)"]
+    assert "IsSupercompactIn M.carrier κ" in " ".join(conditional["vars"])
+    assert "PW" in Universe("lean", tables).profiles[conditional["label"]]
+
+
+def test_joint_cannot_rewrite_its_exact_profile():
+    tables = replace(TABLES, combinations=special(known={"Q": True}),
+                     joint=[{"theorem": "joint", "profile": "known", "also": "~Q"}])
+    with pytest.raises(ValueError, match=r"joint \(known\) reverses Q"):
+        Universe("lean", tables).profiles
+
+
+@pytest.mark.integration
 def test_joint_families(tables):
     """The kernel gets the exact values and all extra principles in one existential claim."""
     lean = Universe("lean", tables)
