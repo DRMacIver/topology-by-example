@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11253
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileFunctional.op11253
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 60
+notes: >-
+  Under GCH an ω-bounded Hausdorff Boolean group can have tightness at most ℵ₁ and square of
+  tightness above ℵ₁. Adapt the matrix construction of TBE-OP-0677 to ω₂. At each column
+  meet ℵ₁ requirements from previously listed ω₁-sequences of countably supported additive
+  functionals. Finite tests in one copy then reduce to a common countable support or to
+  patterns realized on a tail. The paired rows in the square still require more than ℵ₁
+  witnesses. Existence in ZFC remains open.
