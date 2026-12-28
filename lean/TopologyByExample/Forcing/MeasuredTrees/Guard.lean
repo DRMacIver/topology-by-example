@@ -101,7 +101,8 @@ theorem exists_guard (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     simp only [h1, eB _ (hr _)]
     exact ⟨fun h ↦ ⟨_, str_num t, by rwa [str_num]⟩, fun ⟨_, e, h⟩ ↦ e ▸ h⟩
   have hf : Ar (reals N) fun p : ℕ × Str × Str ↦ K.guard (r p.1) c p.1 p.2.1 p.2.2 := by
-    simp only [guard, eZ, listSet, Set.mem_ofPred_eq]
+    simp only [guard, eZ]
+    simp only [listSet, Set.mem_ofPred_eq]
     arith hA [hZ, primrec_str]
   obtain ⟨i, hi⟩ := exists_large_at hA (A := fun i ↦ mass (r i)) hA'
     (fun i ↦ ((mem_measured hV).mp (hr i)).2.nearlyFair.toIsMass)

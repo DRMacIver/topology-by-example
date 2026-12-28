@@ -30,14 +30,16 @@ open SplittingTrees (str num str_num primrec_str)
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {N θ p q D : ZFSet.{u}}
   {M : CTM.{u}} {hV : M.carrier ⊆ V}
 
-/-- A uniformly bounded formula for rows of names of small lists of strings. -/
-structure Rows (N : ZFSet.{u}) (Q : ForcingPoset V) where
+/-- A uniformly bounded formula for rows of names. The constraint on values may
+depend on the column. By default the values are lists of strings of small weight. -/
+structure Rows (N : ZFSet.{u}) (Q : ForcingPoset V)
+    (S : ℕ → ℕ → Prop := fun m a ↦ weight (listSet a) ≤ 2⁻¹ ^ m) where
   K : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
   form : ∀ i j k l, BDef N fun ρ ↦ K (ρ i) (ρ j) (ρ k) (ρ l)
   dense : ∀ p ∈ Q.P, ∀ e m : ℕ, ∃ q a, Q.Le q p ∧ K q (zfNat e) (zfNat m) (zfNat a)
   down : ∀ ⦃p q e m a⦄, Q.Le q p → K p e m a → K q e m a
   uniq : ∀ ⦃p q e m a b⦄, Q.Compat p q → K p e m a → K q e m b → a = b
-  small : ∀ ⦃p e m a⦄, K p (zfNat e) (zfNat m) (zfNat a) → weight (listSet a) ≤ 2⁻¹ ^ m
+  small : ∀ ⦃p e m a⦄, K p (zfNat e) (zfNat m) (zfNat a) → S m a
 
 /-- Inclusion of the support above a node is bounded on condition codes. -/
 theorem bounded_below (h : ArithModel V θ N) :
@@ -54,7 +56,7 @@ theorem bounded_below (h : ArithModel V θ N) :
 
 namespace Rows
 
-variable (K : Rows N (measured hV))
+variable {S : ℕ → ℕ → Prop} (K : Rows N (measured hV) S)
 
 /-- The cone decides a value, witnessed by a condition above it. -/
 def Decides (p : ZFSet.{u}) (s : Str) (e m a : ℕ) :=
