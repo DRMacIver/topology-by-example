@@ -141524,8 +141524,8 @@
       ],
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 18, p. 90 (compact Hausdorff follow-up)",
-      "axioms_or_forcing_note": "ZFC vs. independence. Consistent compact examples exist under CH (Gruenhage) and MA (Todorcevic); a ZFC example remains open.",
-      "status_notes": "Compact Hausdorff follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
+      "axioms_or_forcing_note": "ZFC vs. independence. A compact example is known under MA, hence under CH (K. Tamano, 1986). Gruenhage’s 1978 example under MA is countable and not compact. A ZFC example remains open.",
+      "status_notes": "Yes under CH by taking a constant family as in TBE-OP-4954. Existence in ZFC remains open. Compact Hausdorff follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
       "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.NyikosZfcCountableProductCompactFrechetNotFrechet",
       "lean_line": 3018,
       "rank": 4906
@@ -141553,7 +141553,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 18, p. 90 (single compact space power follow-up)",
       "axioms_or_forcing_note": "ZFC vs. independence; single-space compact strengthening of TBE-OP-4953.",
-      "status_notes": "Single-space compact power follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
+      "status_notes": "Yes under CH using a maximal almost disjoint family whose members are assigned to columns. Existence in ZFC remains open. Single-space compact power follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
       "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.NyikosZfcCompactSpaceFinitePowersFrechetCountablePowerNotFrechet",
       "lean_line": 3029,
       "rank": 4907
