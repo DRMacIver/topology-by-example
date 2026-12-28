@@ -24,8 +24,8 @@ sequence of the model of the limit stage.
 The reflection and the last step follow the proof for the Miller iteration written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -64,7 +64,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 /-- For an assignment of sets of at most `ℵ₁` functions to the sequences of sets of naturals of
 the last model, some stage of uncountable cofinality contains all functions assigned to its
 sequences. -/
-theorem reflect_approximation (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem reflect_approximation_of_chStages (hAll : CHStages S)
     (hF : F ∈ (finalModel hG).carrier)
     (hFunc : ZFSet.IsFunc (funsIn (finalModel hG).carrier ZFSet.omega
       (powersetIn (finalModel hG).carrier ZFSet.omega))
@@ -92,15 +92,15 @@ theorem reflect_approximation (hAll : AllPic S) (hCH : CHIn M.carrier)
     · obtain ⟨a, ha, hr⟩ := he
       have hp (b) (hb : b ∈ apply F a) : ∃ β ∈ aleph2In M.carrier, P b β := by
         obtain ⟨hbm, hbf⟩ := mem_omegaFunsIn.mp ((hB a ha).2 hb)
-        exact appears hG hAll hCH hz hc hbm hbf.1
-      obtain ⟨α, hα, hαp⟩ := uniform hG hAll hCH (hB a ha).1 (hsmall a ha) hd hp
+        exact appears_of_chStages hG hAll hz hc hbm hbf.1
+      obtain ⟨α, hα, hαp⟩ := uniform_of_chStages hG hAll (hB a ha).1 (hsmall a ha) hd hp
         (fun _ _ _ _ h ↦ fun hy ↦ Appears.mono hy h)
       refine ⟨α, hα, fun a' ha' hr' B _ hb ↦ ?_⟩
       have heq := rows_unique ha ha' hr hr'
       subst a'
       exact apply_eq_of_mem (isFunction_of_isFunc hFunc) hb ▸ hαp
     · exact ⟨_, aleph1In_mem_aleph2In, fun a ha hr ↦ (he ⟨a, ha, hr⟩).elim⟩
-  obtain ⟨α, hα, hcb, ht⟩ := reflect hG hAll hCH hz hc hT hh
+  obtain ⟨α, hα, hcb, ht⟩ := reflect_of_chStages hG hAll hz hc hT hh
     (fun _ _ _ _ hs h a ha hr B hB he b hb ↦ Appears.mono (h a ha hr B hB he b hb) hs)
   refine ⟨α, hα, hcb, fun a ha ham b hb ↦ ?_⟩
   have haf := ((mem_funsIn omega_mem (powersetIn_mem omega_mem)).mp ha).2
@@ -108,6 +108,21 @@ theorem reflect_approximation (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hp := ht x hx a ha hr _ (apply_mem_codomain hFunc ha)
     (pair_apply_mem (isFunction_of_isFunc hFunc) ((dom_eq_of_isFunc hFunc).symm ▸ ha)) b hb
   exact (appears_iff hG hα hz (mem_omegaFunsIn.mp ((hB a ha).2 hb)).2.1).mp hp
+
+@[inherit_doc reflect_approximation_of_chStages]
+theorem reflect_approximation (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hF : F ∈ (finalModel hG).carrier)
+    (hFunc : ZFSet.IsFunc (funsIn (finalModel hG).carrier ZFSet.omega
+      (powersetIn (finalModel hG).carrier ZFSet.omega))
+      (powersetIn (finalModel hG).carrier (omegaFunsIn (finalModel hG).carrier)) F)
+    (hsmall : ∀ a ∈ funsIn (finalModel hG).carrier ZFSet.omega
+      (powersetIn (finalModel hG).carrier ZFSet.omega),
+      HasInjectionIn (finalModel hG).carrier (apply F a) (aleph1In (finalModel hG).carrier)) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∀ a ∈ funsIn (finalModel hG).carrier ZFSet.omega
+        (powersetIn (finalModel hG).carrier ZFSet.omega), a ∈ (stage hG hα).carrier →
+        ∀ b ∈ apply F a, b ∈ (stage hG hα).carrier :=
+  reflect_approximation_of_chStages hG (hAll.chStages hCH) hF hFunc hsmall
 
 end StageReflect
 
@@ -279,18 +294,18 @@ theorem millerIter_predictor (hG : IsGeneric (millerIterPoset M) G) {α : ZFSet.
   exists_stage_predictor allPic_miller.proper supplies_miller_hasLaverProperty.stage hG hα
     (supplies_miller_addsPredictor.stage α hα)
 
-/-- **Predictors at limit stages give simultaneous approximation**, if all iterands have the
+/-- **Predictors after limit stages give simultaneous approximation**, if all iterands have the
 Laver property. -/
-theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : CHIn M.carrier)
-    (hS : AtLimits S AddsPredictor)
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+theorem CHStages.millerApproximationIn (hAll : CHStages S) (hL : AllLaver S)
+    (hG : IsGeneric (full S) G) (hS : AfterLimits hG AddsPredictor) :
     MillerApproximationIn (M.extend _ hG).carrier := by
   intro F hF hFunc hsmall
-  obtain ⟨α, hα, hcb, href⟩ := reflect_approximation hG hAll hCH hF hFunc hsmall
+  obtain ⟨α, hα, hcb, href⟩ := reflect_approximation_of_chStages hG hAll hF hFunc hsmall
   have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
     (ground_subset hG (trans aleph2In_mem hα)) hcb
-  have hsub := stage_subset hG hα
-  obtain ⟨d, hd, hpred⟩ := exists_stage_predictor hAll.proper hL hG hα (hS α hα hl)
+  obtain ⟨β, hβ, hαβ, -, he, hβS⟩ := hS α hα hl
+  have hsub := stage_subset hG hβ
+  obtain ⟨d, hd, hpred⟩ := exists_stage_predictor hAll.proper hL hG hβ hβS
   obtain ⟨hdV, hdf⟩ := mem_omegaFunsIn.mp hd
   refine ⟨d, mem_omegaFunsIn.mpr ⟨stage_subset hG _ hdV, hdf⟩, fun x hx ↦ ?_⟩
   obtain ⟨a, ha, h⟩ := hpred x hx
@@ -301,10 +316,19 @@ theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : 
     obtain ⟨j, hj, z, hz, rfl⟩ := ZFSet.mem_prod.mp (haf.1 hp)
     obtain ⟨hzm, hzω⟩ := (mem_powersetIn omega_mem).mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hj, (mem_powersetIn omega_mem).mpr ⟨hsub hzm, hzω⟩⟩
+  rw [he] at ha
   have ham := ((mem_funsIn omega_mem (powersetIn_mem omega_mem)).mp ha).1
-  refine ⟨a, ha', fun b hb ↦ h b (mem_omegaFunsIn.mpr ⟨href a ha' ham b hb, ?_⟩)⟩
+  refine ⟨a, ha', fun b hb ↦ h b (mem_omegaFunsIn.mpr ⟨hαβ (href a ha' ham b hb), ?_⟩)⟩
   exact (mem_omegaFunsIn.mp
     (((mem_powersetIn omegaFunsIn_mem).mp (apply_mem_codomain hFunc ha')).2 hb)).2
+
+/-- **Predictors at limit stages give simultaneous approximation**, if all iterands have the
+Laver property. -/
+theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : CHIn M.carrier)
+    (hS : AtLimits S AddsPredictor)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    MillerApproximationIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).millerApproximationIn hL hG (hS.afterLimits hG)
 
 end ProperIteration
 

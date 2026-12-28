@@ -52,7 +52,7 @@ private theorem decisive_ladder_points (A : ∀ M : CTM.{u}, CSIterSpec M (aleph
   refine exists_ladder_points (J := fun N ↦ SlalomPropertyIn N.carrier) A hpic hsmall hreal
     (fun M ↦ (hdec M).mono fun _ _ h ↦
       IndexedRows.rowPreserving_of_meetsTraces (meetsTraces_of_finitelyDecisive h)) ?_
-  intro M hCH B b hb hB E L S ha G hG hn
+  intro M hCH B b hb hB _ E L S ha G hG hn
   have hsl : Supplies (interleave B hb S.smallSpec (A M)) fun N Q ↦
       ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier :=
     supplies_ladderPoints ((hdec M).mono fun _ _ h _ hH ↦ h.slalom hH)

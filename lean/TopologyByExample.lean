@@ -2133,6 +2133,7 @@ public import TopologyByExample.Forcing.JointProfiles.TowerRows
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.LadderDiamond.Preservation
+public import TopologyByExample.Forcing.LadderPoints.Miller
 public import TopologyByExample.Forcing.LadderPoints.Rows
 public import TopologyByExample.Forcing.LadderRows.Bounds
 public import TopologyByExample.Forcing.LadderRows.CH

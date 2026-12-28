@@ -20,8 +20,8 @@ In the iterations for sequentially compact families of points the stages of five
 * `exists_isPointBook`: there is such a function over a model of GCH.
 * `mix_comm`: two disjoint sets of stages can be filled in either order.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -87,8 +87,11 @@ private theorem fifth_succ (x : ZFSet.{u}) {y z : ZFSet.{u}}
   exact ⟨_, ZFSet.mem_insert _ _, last_succ _, _, ZFSet.mem_insert _ _, last_succ _, _,
     ZFSet.mem_insert _ _, last_succ _, _, ZFSet.mem_insert _ _, last_succ _, last_succ _⟩
 
-/-- **There is a bookkeeping function of this kind** over a model of GCH. -/
-theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPointBook M b := by
+/-- The first two unreserved stages after every limit can be kept free of tasks.
+Use the value of the original bookkeeping function seven steps earlier. -/
+theorem exists_isPointBook_clear (hGCH : GCHIn M.carrier) :
+    ∃ b ∈ M.carrier, IsPointBook M b ∧
+      ∀ β ∈ aleph2In M.carrier, β ∈ offsets M 5 ∨ β ∈ offsets M 6 → ZFSet.pair β ∅ ∈ b := by
   obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
   have h2 := aleph2In_mem (M := M.carrier)
   have h0 := empty_mem M.carrier
@@ -97,7 +100,10 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
   have e3 := thirds_mem (M := M)
   have e4 := fourths_mem (M := M)
   have e5 := fifths_mem (M := M)
-  let F (β γ : ZFSet.{u}) : Prop := IsFree M β ∧ Fifth β γ
+  have e6 := offsets_mem M 5
+  have e7 := offsets_mem M 6
+  let F (β γ : ZFSet.{u}) : Prop := IsFree M β ∧ ¬ (β ∈ offsets M 5 ∨ β ∈ offsets M 6) ∧
+    ∃ v ∈ β, Last β v ∧ ∃ w ∈ v, Last v w ∧ Fifth w γ
   let R (β z : ZFSet.{u}) : Prop := (∃ γ ∈ aleph2In M.carrier, F β γ ∧ ZFSet.pair γ z ∈ b) ∨
     ((∀ γ ∈ aleph2In M.carrier, ¬ F β γ) ∧ z = ∅)
   let b' := ZFSet.pairSep R (aleph2In M.carrier) (PartitionForcing.Small M.carrier)
@@ -106,8 +112,9 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
     pairSep_mem (by unfold R; zfdef [hF]) h2 PartitionForcing.small_mem
   have hm {β z : ZFSet.{u}} : ZFSet.pair β z ∈ b' ↔ β ∈ aleph2In M.carrier ∧
       z ∈ PartitionForcing.Small M.carrier ∧ R β z := pair_mem_pairSep
-  refine ⟨b', hb', ⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_, fun β hβ h ↦
-    hm.mpr ⟨hβ, PartitionForcing.small_empty, .inr ⟨fun _ _ h' ↦ h h'.1, rfl⟩⟩⟩
+  refine ⟨b', hb', ⟨⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_, fun β hβ h ↦
+    hm.mpr ⟨hβ, PartitionForcing.small_empty, .inr ⟨fun _ _ h' ↦ h h'.1, rfl⟩⟩⟩,
+    fun β hβ h ↦ hm.mpr ⟨hβ, PartitionForcing.small_empty, .inr ⟨fun _ _ h' ↦ h'.2.1 h, rfl⟩⟩⟩
   · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hβ, hx⟩
   · by_cases h : ∃ γ ∈ aleph2In M.carrier, F β γ
@@ -116,7 +123,11 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
       refine ⟨z, hm.mpr ⟨hβ, (ZFSet.pair_mem_prod.mp (hbf.1 hz)).2, .inl ⟨γ, hγ, h, hz⟩⟩,
         fun z' hz' ↦ ?_⟩
       rcases (hm.mp hz').2.2 with ⟨γ', -, h', hz'⟩ | ⟨h', -⟩
-      · exact hu z' (h.2.unique h'.2 ▸ hz')
+      · obtain ⟨v, -, hv, w, -, hw, hf⟩ := h.2.2
+        obtain ⟨v', -, hv', w', -, hw', hf'⟩ := h'.2.2
+        obtain rfl := hv.unique hv'
+        obtain rfl := hw.unique hw'
+        exact hu z' (hf.unique hf' ▸ hz')
       · exact (h' γ hγ h).elim
     · push Not at h
       refine ⟨∅, hm.mpr ⟨hβ, PartitionForcing.small_empty, .inr ⟨h, rfl⟩⟩, fun z' hz' ↦ ?_⟩
@@ -129,10 +140,23 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
     have h3 := insert_self_mem_aleph2In h2
     have h4 := insert_self_mem_aleph2In h3
     have h5 := insert_self_mem_aleph2In h4
-    exact ⟨_, h5, hαγ.trans ((hsub _).trans ((hsub _).trans ((hsub _).trans ((hsub _).trans
-      (hsub _))))), isFree_of_five h2 rfl h3 h4 rfl h5,
-        hm.mpr ⟨h5, hx, .inl ⟨γ, hγ, ⟨isFree_of_five h2 rfl h3 h4 rfl h5, fifth_succ γ rfl rfl⟩,
-          hγx⟩⟩⟩
+    have h6 := insert_self_mem_aleph2In h5
+    have h7 := insert_self_mem_aleph2In h6
+    have hf := isFree_of_five h4 rfl h5 h6 rfl h7
+    refine ⟨_, h7, hαγ.trans ((hsub _).trans ((hsub _).trans ((hsub _).trans ((hsub _).trans
+      ((hsub _).trans ((hsub _).trans (hsub _))))))), hf,
+      hm.mpr ⟨h7, hx, .inl ⟨γ, hγ, ⟨hf, ?_, _, ZFSet.mem_insert _ _, last_succ _,
+        _, ZFSet.mem_insert _ _, last_succ _, fifth_succ γ rfl rfl⟩, hγx⟩⟩⟩
+    rw [succ_mem_offsets h7 4, succ_mem_offsets h6 3, succ_mem_offsets h5 2,
+      succ_mem_offsets h4 1, succ_mem_offsets h3 0, succ_mem_offsets h7 5,
+      succ_mem_offsets h6 4, succ_mem_offsets h5 3, succ_mem_offsets h4 2,
+      succ_mem_offsets h3 1, succ_mem_offsets h2 0]
+    exact not_or.mpr ⟨succ_notMem_offsets_zero, succ_notMem_offsets_zero⟩
+
+/-- **There is a bookkeeping function of this kind** over a model of GCH. -/
+theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPointBook M b := by
+  obtain ⟨b, hb, hB, -⟩ := exists_isPointBook_clear hGCH
+  exact ⟨b, hb, hB⟩
 
 namespace IsPointBook
 

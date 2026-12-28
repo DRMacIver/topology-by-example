@@ -23,8 +23,8 @@ which alternates with another iterand, since limit ordinals are even.
 The argument is that for the Miller iteration written by Codex (OpenAI's AI model) under the
 direction of David R. MacIver, stated for all iterations of this kind.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -65,21 +65,44 @@ theorem Supplies.atLimits_limitMix (h : Supplies A Φ) :
   have he := mem_evens_of_isLimitOrdinal hβ hl
   exact SameStage.stage (.trans (.mix_left _ he) (.mix_left _ hs)) h hβ hK
 
+/-- For every limit stage there is a stage satisfying `Φ` whose model extends that
+of the limit with the same functions and sequences of sets of natural numbers. -/
+@[expose] def AfterLimits (hG : IsGeneric (full S) G)
+    (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) : Prop :=
+  ∀ α (hα : α ∈ aleph2In M.carrier), IsLimitOrdinal α →
+    ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, (stage hG hα).carrier ⊆ (stage hG hβ).carrier ∧
+      omegaFunsIn (stage hG hβ).carrier = omegaFunsIn (stage hG hα).carrier ∧
+      funsIn (stage hG hβ).carrier ZFSet.omega (powersetIn (stage hG hβ).carrier ZFSet.omega) =
+        funsIn (stage hG hα).carrier ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) ∧
+      ∀ K (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
+        Φ (M.extend _ hK) ((csIterStageQ M S hβ).eval hK)
+
+/-- The property is allowed to hold already at the limit. -/
+theorem AtLimits.afterLimits (hS : AtLimits S Φ) (hG : IsGeneric (full S) G) : AfterLimits hG Φ :=
+  fun α hα hl ↦ ⟨α, hα, fun _ h ↦ h, rfl, rfl, hS α hα hl⟩
+
+/-- **Grouping after limit stages gives the grouping principle.** -/
+theorem CHStages.millerGroupingIn (hAll : CHStages S) (hG : IsGeneric (full S) G)
+    (hS : AfterLimits hG AddsGrouping) :
+    MillerGroupingIn (M.extend _ hG).carrier := by
+  intro D hD hsmall h
+  obtain ⟨α, hα, hcb, href⟩ := reflect_grouping hG hAll hD hsmall h
+  have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
+    (ground_subset hG (trans aleph2In_mem hα)) hcb
+  obtain ⟨β, hβ, hαβ, he, -, hβS⟩ := hS α hα hl
+  obtain ⟨H, hH, hsub⟩ := exists_step hG hβ
+  obtain ⟨b, hb, hbi, hbE⟩ := hβS _ (generic_upTo hG hβ) H hH
+  refine ⟨b, hsub hb, hbi, fun d hd ↦ ?_⟩
+  obtain ⟨E, hE, hEd, hEω, hi⟩ := href d hd
+  obtain ⟨a, ha, hba⟩ := hbE E (hαβ hE)
+    (fun a ha ↦ ((mem_powersetIn omega_mem).mp (hEω ha)).2) (he.symm ▸ hi)
+  exact ⟨a, hEd ha, hba⟩
+
 /-- **Grouping at limit stages gives the grouping principle.** -/
 theorem AllPic.millerGroupingIn (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hS : AtLimits S AddsGrouping)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    MillerGroupingIn (M.extend _ hG).carrier := by
-  intro D hD hsmall h
-  obtain ⟨α, hα, hcb, href⟩ := reflect_grouping hG hAll hCH hD hsmall h
-  have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
-    (ground_subset hG (trans aleph2In_mem hα)) hcb
-  obtain ⟨H, hH, hsub⟩ := exists_step hG hα
-  obtain ⟨b, hb, hbi, hbE⟩ := hS α hα hl _ (generic_upTo hG hα) H hH
-  refine ⟨b, hsub hb, hbi, fun d hd ↦ ?_⟩
-  obtain ⟨E, hE, hEd, hEω, hi⟩ := href d hd
-  obtain ⟨a, ha, hba⟩ := hbE E hE
-    (fun a ha ↦ ((mem_powersetIn omega_mem).mp (hEω ha)).2) hi
-  exact ⟨a, hEd ha, hba⟩
+    MillerGroupingIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).millerGroupingIn hG (hS.afterLimits hG)
 
 end TopologyByExample.Forcing.ProperIteration

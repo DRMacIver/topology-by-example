@@ -84,8 +84,10 @@ theorem exists_ladder_points (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carr
     (hrow : ∀ M, Supplies (A M) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q)
     {s t d c a p : Bool} {J : CTM.{u} → Prop}
     (hv : ∀ (M : CTM.{u}), CHIn M.carrier → ∀ (B : FarRelationRows.Book M)
-      {b : ZFSet.{u}} (hb : b ∈ M.carrier), IsPointBook M b → ∀ {E L : ZFSet.{u}}
-      (S : System M.carrier E L), CHStages (interleave B hb S.smallSpec (A M)) →
+      {b : ZFSet.{u}} (hb : b ∈ M.carrier), IsPointBook M b →
+      (∀ β ∈ aleph2In M.carrier, β ∈ offsets M 5 ∨ β ∈ offsets M 6 → ZFSet.pair β ∅ ∈ b) →
+      ∀ {E L : ZFSet.{u}} (S : System M.carrier E L),
+        CHStages (interleave B hb S.smallSpec (A M)) →
       ∀ G (hG : IsGeneric (full (interleave B hb S.smallSpec (A M))) G),
         MeagreUniformityEqAleph1In (finalModel hG).carrier →
         InvariantValues (finalModel hG).carrier s t d c false a p ∧ J (finalModel hG)) :
@@ -98,7 +100,7 @@ theorem exists_ladder_points (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carr
   have hGCH := gchIn_of_satisfies_axL hL
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B⟩ := FarRelationRows.exists_book M hD
-  obtain ⟨b, hb, hB⟩ := exists_isPointBook hGCH
+  obtain ⟨b, hb, hB, hclear⟩ := exists_isPointBook_clear hGCH
   obtain ⟨E, L, l, T, S, hc, hl, he, ht, hs, hd⟩ :=
     LadderPoset.exists_ground (diamondIn_of_satisfies_axL hL)
   let I := interleave B hb S.smallSpec (A M)
@@ -110,7 +112,7 @@ theorem exists_ladder_points (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carr
   have hn := csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
     (fun γ hγ K hK ↦ RowHitting.RowPreserving.of_indexed (hr.stage γ hγ K hK))
     (ZFSet.mem_insert _ _) hG
-  obtain ⟨hv, hJ⟩ := hv M hCH B hb hB S ha G hG hn
+  obtain ⟨hv, hJ⟩ := hv M hCH B hb hB hclear S ha G hG hn
   obtain ⟨h, h2, hpp, hfp, hsq⟩ := interleave_profile_of_chStages hB hGCH (empty_mem _) ha hSm
     (hr.mono fun _ _ h ↦ h.chains) (hreal M) hG hv
   exact ⟨_, h, h2, hpp, hfp, hsq, (SplittingColumns.splittingColumnsIn_iff h2).mpr
