@@ -14,6 +14,7 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ2
 public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 
 /-!
 # Questions closer to their sources than the settled statements
@@ -263,5 +264,13 @@ def HrusakShibakovRegularSequentialCOmegaFiniteProducts : Prop :=
     T3Space X → T3Space Y → SequentialSpace X → SequentialSpace Y →
     QagtPartQ3.IsCOmegaSpace X → QagtPartQ3.IsCOmegaSpace Y →
     SequentialSpace (X × Y) ∧ QagtPartQ3.IsCOmegaSpace (X × Y)
+
+/-- Whether `F_Σ`, the set of free ultrafilters on `ℕ` none of whose members has a convergent
+sum of reciprocals, admits an open continuous surjection onto `ℕ*`
+[hart-van-mill-2025, Problem 18]. -/
+def HartVanMillSummableRemainderOpenMapOntoBetaNatRemainder : Prop :=
+  let F : Set BetaNatRemainder :=
+    {p | ∀ A ∈ p.val, ¬ Summable (fun k : A ↦ ((k : ℕ) : ℝ)⁻¹)}
+  ∃ f : ↥F → BetaNatRemainder, Continuous f ∧ IsOpenMap f ∧ Surjective f
 
 end TopologyByExample.OpenProblems.SourceVariants

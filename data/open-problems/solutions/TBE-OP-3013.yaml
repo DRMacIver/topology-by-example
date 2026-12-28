@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3013
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DensityRemainder.op3013
+points: 60
+notes: >-
+  No, in ZFC. At a free ultrafilter avoiding density-zero sets take a nested sequence of
+  clopen neighbourhoods in successively thinner residue classes. The closure of a union of
+  basic clopens chosen one inside each neighbourhood is clopen by a tail density estimate. A
+  continuous open map into ℕ* would let the images lie in successive differences of
+  descending clopens. Compactness and nonempty interior for nonempty Gδ sets in ℕ*
+  contradict density in the image of the closure. This excludes even a nonsurjective
+  continuous open map. Hart and van Mill (Problems on βℕ, arXiv:2205.11204, Question 18) ask
+  which compact zero-dimensional F-spaces admit an open map onto ℕ*, and name F_d and the
+  corresponding set F_Σ for the summable ideal as special cases. Only F_d is settled here.
+  The case of F_Σ is TBE-OP-11760.

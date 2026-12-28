@@ -3,23 +3,23 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11709,
+  "total_problems": 11710,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5570,
+      "B": 5571,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 896,
-      "Type A (ZFC)": 10698,
+      "Type A (ZFC)": 10699,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4868,
+      "literature": 4869,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 637,
       "Wave 1 (OPIT I & II)": 1177,
       "Wave 3 (Monographs)": 1028,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1389
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1390
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -46,7 +46,7 @@
       },
       "beta-nat-ultrafilters": {
         "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 173
+        "count": 174
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 16
+        "count": 17
       }
     }
   },
@@ -39815,8 +39815,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 14, p. 11",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "The construction uses ZFC.",
+      "status_notes": "Yes in ZFC. Adjoin a remote point to countably many copies of the rationals. This answers Question 14 of Hrušák and Shibakov, QAGT 41(1) (2023). The group question is TBE-OP-1564.",
       "rank": 1289,
       "id": "TBE-OP-1289"
     },
@@ -88492,8 +88492,8 @@
       ],
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 18",
-      "axioms_or_forcing_note": "ZFC question related to van Douwen's transfer method via open maps.",
-      "status_notes": "Open in Hart–van Mill (2025). Lean statement corrected 2026-12-09 (reported in issue #46): the space F was taken as the closure of the boundaries of countable discrete subsets of N*, which is all of N*, so the identity map settled it; F_d is now, as in Hart-van Mill (arXiv:2205.11204, comments to Question 17), the set of free ultrafilters all of whose members have positive upper density, and the description was corrected accordingly.",
+      "axioms_or_forcing_note": "The refutation uses ZFC. The question is related to van Douwen’s transfer method via open maps.",
+      "status_notes": "No, in ZFC. There is no continuous open map from F_d into ℕ*, surjective or not. Hart and van Mill’s Question 18 also asks about the set F_Σ for the summable ideal, which is TBE-OP-11760, and about compact zero-dimensional F-spaces in general. Lean statement corrected 2026-12-09 (reported in issue #46): the space F was taken as the closure of the boundaries of countable discrete subsets of N*, which is all of N*, so the identity map settled it; F_d is now, as in Hart-van Mill (arXiv:2205.11204, comments to Question 17), the set of free ultrafilters all of whose members have positive upper density, and the description was corrected accordingly.",
       "rank": 3013,
       "id": "TBE-OP-3013"
     },
@@ -335724,7 +335724,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 40,
+      "lean_line": 41,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
       "domain": "cp-theory-function-spaces",
@@ -335757,7 +335757,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 49,
+      "lean_line": 50,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
       "domain": "set-theoretic-topology",
@@ -335789,7 +335789,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 60,
+      "lean_line": 61,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Reducing 2^c in the countable-compactness test for products of families",
       "domain": "set-theoretic-topology",
@@ -335823,7 +335823,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 70,
+      "lean_line": 71,
       "wave": "Core",
       "title": "Countably paracompact normal space with a Dowker square in ZFC",
       "domain": "general-ordered-topology",
@@ -335856,7 +335856,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 77,
+      "lean_line": 78,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
       "domain": "set-theoretic-topology",
@@ -335887,7 +335887,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 105,
+      "lean_line": 106,
       "wave": "Wave 3 (Monographs)",
       "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
       "domain": "set-theoretic-topology",
@@ -335923,7 +335923,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 117,
+      "lean_line": 118,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
       "domain": "continua-dimension",
@@ -335955,7 +335955,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 127,
+      "lean_line": 128,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Metrizable spaces with trdim having no compactification with trind",
       "domain": "continua-dimension",
@@ -335986,7 +335986,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 143,
+      "lean_line": 144,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Compactness from alpha-normality of all powers",
       "domain": "general-ordered-topology",
@@ -336018,7 +336018,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 196,
+      "lean_line": 197,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Quasi-bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336052,7 +336052,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 203,
+      "lean_line": 204,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336085,7 +336085,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 211,
+      "lean_line": 212,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
       "domain": "general-ordered-topology",
@@ -336118,7 +336118,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableVietorisSelectionClopenPiBase",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 220,
+      "lean_line": 221,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Clopen π-bases of metrizable spaces with a Vietoris selection",
       "domain": "continua-dimension",
@@ -336151,7 +336151,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalManifoldEqualDimLargeIndGtNFromTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 230,
+      "lean_line": 231,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Normal n-manifold with dim(M) = Ind(M) > n for n at least 2",
       "domain": "continua-dimension",
@@ -336183,7 +336183,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NonstabilizingIntersectionCollapsesContinuum",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 245,
+      "lean_line": 246,
       "wave": "Wave 3 (Monographs)",
       "title": "Collapse of the continuum by nonstabilising intersections of ideals",
       "domain": "selection-principles-reals",
@@ -336216,7 +336216,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HrusakShibakovRegularSequentialCOmegaFiniteProducts",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 261,
+      "lean_line": 262,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Finite productivity of regular sequential c_ω-spaces",
       "domain": "general-ordered-topology",
@@ -336241,6 +336241,36 @@
       "id": "TBE-OP-11759",
       "follow_up_to": "TBE-OP-1840",
       "literature_search": "The source was read and two web searches in December 2026 found no answer for regular factors; this does not establish that the question is open."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HartVanMillSummableRemainderOpenMapOntoBetaNatRemainder",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 271,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Open continuous surjection from the F-space F_Σ onto N*",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does the compact zero-dimensional F-space F_Σ (the free ultrafilters on N none of whose members has a convergent sum of reciprocals) admit a continuous open surjection onto N*?",
+      "standing_assumptions": [
+        "Compact zero-dimensional F-spaces in N*"
+      ],
+      "origin_authors": [
+        "Klaas Pieter Hart",
+        "Jan van Mill"
+      ],
+      "source_id": "hart-van-mill-2025",
+      "locator": "Problem 18 (summable ideal)",
+      "axioms_or_forcing_note": "ZFC question. The answer is yes under CH, where F_Σ is homeomorphic to ℕ*.",
+      "status_notes": "Yes under CH, where F_Σ is homeomorphic to ℕ*. The ZFC question is not settled here. Follow-up to TBE-OP-3013, which has a negative answer for the density-zero ideal.",
+      "rank": 11713,
+      "id": "TBE-OP-11760",
+      "follow_up_to": "TBE-OP-3013",
+      "literature_search": "The source was read and web searches in December 2026 for the density-zero case found no answer; no separate search was made for the summable ideal."
     }
   ],
   "legacy_points": {
