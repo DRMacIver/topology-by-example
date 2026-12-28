@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0208
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileCorsonOperator.op208
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  The closed support of a bounded linear functional on C(K) satisfies the countable chain
+  condition. Under MA(ℵ₁) this gives a compact metrizable support when K is Corson. Apply
+  this to evaluations of the outputs of the operator. Only countably many monomials in the
+  Corson coordinates can have cozero sets meeting each support. By Stone–Weierstrass the
+  monomials span a dense algebra. Their images give a Corson embedding of L, even for a
+  bounded linear surjection. The ZFC question remains open.

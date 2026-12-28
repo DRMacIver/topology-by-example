@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2112
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinPart.of_tree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  Given a binary Souslin tree use a left-separated sequence of length ω₁ in a compact Suslin
+  interval. Any submetrizable subspace admits a coarser second countable metric topology.
+  Split its basic open sets into countably many relatively convex pieces and mark one point
+  per piece. Every triple has a mark between its extreme points. Beyond the countable bound
+  on mark indices each point has a convex neighborhood missing the marks, hence containing
+  at most two points of the subspace. Hereditary Lindelöfness makes that tail countable.
+  Positive consistency remains open.

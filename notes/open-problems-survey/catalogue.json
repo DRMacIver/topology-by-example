@@ -9143,7 +9143,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider, Compact spaces and Banach spaces C(K)), Question 1, p. 568",
       "axioms_or_forcing_note": "True for homeomorphism of C_p(K) (Ciesielski-Pol / Arhangel'skii) and true for Eberlein compacta under Banach isomorphism; open for Corson compacta.",
-      "status_notes": "Long-standing open problem at the interface of general topology and Banach space theory.",
+      "status_notes": "Yes under MA(ℵ₁), even for a bounded linear surjection from C(K) onto C(L). The ZFC question remains open.",
       "rank": 208,
       "id": "TBE-OP-0208"
     },
@@ -24608,7 +24608,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Problem 11.2, p. 216",
       "axioms_or_forcing_note": "ZFC (Shakhmatov 1992 built a consistent symmetrizable L-space by forcing; consistency of non-existence and ZFC existence remain open)",
-      "status_notes": "Open as of 2026; Moore's 2006 ZFC L-space is not symmetrizable, leaving Arhangel'skii's 1966 symmetrizable L-space problem open.",
+      "status_notes": "Equivalent in ZFC to TBE-OP-0416. Lindelöfness of a symmetrizable space already implies hereditary Lindelöfness. The separability question remains open.",
       "rank": 751,
       "id": "TBE-OP-0751",
       "difficulty": "D5",
@@ -51374,7 +51374,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 5.3, p. 173",
       "axioms_or_forcing_note": "Any first-countable L-space is a consistent example (e.g. under CH); ZFC existence is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes given a binary Souslin tree, by considering a compact Suslin interval. ZFC existence remains open.",
       "rank": 1697,
       "id": "TBE-OP-1697"
     },
@@ -63107,7 +63107,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), §1, Statement (δ), p. 89",
       "axioms_or_forcing_note": "Refuted by first-countable S- or L-spaces (e.g. under CH); under PFA equivalent to Gruenhage's basis problem (alpha) for first-countable spaces. Consistency is open.",
-      "status_notes": "Restricted to first-countable spaces (general case refuted by Moore's 2006 L-space). Formalization corrected on 2026-12-11 (issue #46). The coarser topology is compared explicitly with the ambient subspace topology. The neighborhood base consists of sets closed in the metrizable topology.",
+      "status_notes": "No given a binary Souslin tree. The positive consistency question remains open. Restricted to first-countable spaces (general case refuted by Moore's 2006 L-space). Formalization corrected on 2026-12-11 (issue #46). The coarser topology is compared explicitly with the ambient subspace topology. The neighborhood base consists of sets closed in the metrizable topology.",
       "rank": 2112,
       "id": "TBE-OP-2112",
       "difficulty": "D4",
@@ -92913,7 +92913,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 78, p. 46",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Yes in the absence of binary Souslin trees. The ZFC question remains open. See Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3172,
       "id": "TBE-OP-3172"
     },
@@ -139518,7 +139518,7 @@
       "source_id": "roitman-williams-2015-box-products",
       "locator": "Sections 1.1–1.4; content/problems/real-box-covering-properties.md",
       "axioms_or_forcing_note": "Holds under CH (via paracompactness); open in ZFC. Equivalent to full T_4 here since the space is T_1.",
-      "status_notes": "Recorded in content/problems/real-box-covering-properties.md; lies strictly between paracompactness and normality + countable paracompactness.",
+      "status_notes": "Equivalent in ZFC to TBE-OP-0095. For the Hausdorff box product, full normality and paracompactness coincide.",
       "rank": 4833,
       "id": "TBE-OP-4880"
     },
