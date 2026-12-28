@@ -59,7 +59,7 @@ theorem oneStepR_of_light {hw : M.carrier ⊆ W.carrier} (hi : T.IsIn W.carrier)
     (ZFSet.mem_sep.mp (g.hit i)).2
   choose ρ hρ hρ' using hrow
   let K i : Rows N (measured hw) (fun m a ↦ ZFSet.pair (zfNat m) (zfNat a) ∈ ρ i) :=
-    Rows.of_table ha (ZFSet.mem_sep.mp (g.hit i)).1 (hρ' i) (fun _ _ h ↦ h)
+    Rows.ofTable ha (ZFSet.mem_sep.mp (g.hit i)).1 (hρ' i) (fun _ _ h ↦ h)
   have hbad := hi.bad
   have hba : Ar (reals W.carrier) fun a ↦ a ∈ nums T.bad :=
     ar_mem (mem_reals (P := fun x ↦ x ∈ T.bad) (by zfdef) fun _ ↦ Iff.rfl)

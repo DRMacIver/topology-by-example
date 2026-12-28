@@ -94,7 +94,7 @@ theorem number_hits (h : ArithModel W θ N) (hp : Q.P ∈ N) (hi : (tests V y S 
 namespace Rows
 
 /-- A table of names on the natural numbers, with the rate recorded as a constraint. -/
-def of_table {A ρ X : ZFSet.{u}} {s : ℕ → ℕ → Prop} (ha : A ⊆ ZFSet.omega) (hx : X ∈ N)
+def ofTable {A ρ X : ZFSet.{u}} {s : ℕ → ℕ → Prop} (ha : A ⊆ ZFSet.omega) (hx : X ∈ N)
     (ht : Table Q ZFSet.omega A ρ X) (hs : ∀ m a, ZFSet.pair (zfNat m) (zfNat a) ∈ ρ → s m a) :
     Rows N Q s where
   K p _ m a := ZFSet.pair p (ZFSet.pair m a) ∈ X
@@ -112,7 +112,7 @@ def of_table {A ρ X : ZFSet.{u}} {s : ℕ → ℕ → Prop} (ha : A ⊆ ZFSet.o
 /-- Read a single table repeatedly. -/
 noncomputable def single (hd : D ∈ N)
     (ht : Table Q ZFSet.omega (tests V y S d).A (tests V y S d).W D) : Rows N Q :=
-  of_table (natSet_subset _) hd ht fun _ _ ha ↦ (mem_testsW.mp ha).2
+  ofTable (natSet_subset _) hd ht fun _ _ ha ↦ (mem_testsW.mp ha).2
 
 /-- Read a table indexed by pairs of natural numbers. -/
 def multiple (h : ArithModel W θ N) (hd : D ∈ N)
