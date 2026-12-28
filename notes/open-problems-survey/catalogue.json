@@ -26819,7 +26819,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 9, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). The Lindelöf Σ and σ-compact versions, TBE-OP-3168 and TBE-OP-3183, are equivalent to this question.",
       "rank": 829,
       "id": "TBE-OP-0829"
     },
@@ -34092,7 +34092,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 15, p. 8",
       "axioms_or_forcing_note": "Conditional on the Generalized Continuum Hypothesis (GCH).",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Originally posed conditionally on GCH; restated 2026-12-14 as the plain statement, for which a proof from GCH earns half credit as a consistency result.",
+      "status_notes": "Settled through its equivalence with TBE-OP-0305, which is refuted in ZFC. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Originally posed conditionally on GCH; restated 2026-12-14 as the plain statement, for which a proof from GCH earns half credit as a consistency result.",
       "rank": 1087,
       "id": "TBE-OP-1087"
     },
@@ -81178,7 +81178,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.3.3, p. 450",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled through its equivalence with TBE-OP-0305, which is refuted in ZFC.",
       "rank": 2754,
       "id": "TBE-OP-2754"
     },
@@ -91968,7 +91968,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 14, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3137,
       "id": "TBE-OP-3137"
     },
@@ -92805,7 +92805,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 12, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Equivalent to TBE-OP-0829, which remains open; the solution record describes the equivalence. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3168,
       "id": "TBE-OP-3168"
     },
@@ -93210,7 +93210,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 13, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Equivalent to TBE-OP-0829, which remains open; the solution record describes the equivalence. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3183,
       "id": "TBE-OP-3183"
     },
