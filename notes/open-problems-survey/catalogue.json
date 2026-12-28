@@ -27875,7 +27875,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.12, p. 691",
       "axioms_or_forcing_note": "ZFC (distinct from 9.12.4 without countable tightness, which was resolved in 2026 via groups without convergent sequences).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under CH the free abelian group of rank continuum admits a countably compact Hausdorff group topology of countable tightness (Tkachenko 1990, Theorem 1, where it is hereditarily separable). No answer in ZFC is recorded here.",
       "rank": 866,
       "id": "TBE-OP-0866"
     },
@@ -71015,8 +71015,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(i), p. 392",
-      "axioms_or_forcing_note": "ZFC open; consistent examples exist (even with D(G) not in P).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Posed as open in ZFC; consistent examples exist (even with D(G) not in P).",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have maximal divisible subgroup isomorphic to the additive rationals. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the rationals and a free abelian group of rank continuum; not yet formalised here.",
       "rank": 2394,
       "id": "TBE-OP-2394"
     },
@@ -71130,8 +71130,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(ii), p. 392",
-      "axioms_or_forcing_note": "ZFC open; consistent examples exist (even with R(H) not in P).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Posed as open in ZFC; consistent examples exist (even with R(H) not in P).",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have reduced quotient isomorphic to the additive integers. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the integers and a rational vector space of dimension continuum; not yet formalised here.",
       "rank": 2398,
       "id": "TBE-OP-2398"
     },
