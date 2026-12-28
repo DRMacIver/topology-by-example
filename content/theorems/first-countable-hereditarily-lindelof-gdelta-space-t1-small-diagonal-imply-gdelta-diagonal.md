@@ -8,6 +8,7 @@ lean: TopologyByExample.SmallDiagonal.isGdelta_of_hereditarilyLindelof
 references:
 - source: gruenhage-small-diagonal
   locator: Theorem 3.6
+  note: "Stated for regular T₁ spaces, where hereditary Lindelöfness makes every closed set a Gδ."
 ---
 ## Statement
 
