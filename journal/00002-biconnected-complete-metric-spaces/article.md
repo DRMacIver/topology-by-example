@@ -1,8 +1,10 @@
 A connected space $X$ with at least two points is *biconnected* if it cannot be partitioned into two disjoint nondegenerate connected subsets. The classic example—Knaster and Kuratowski's 1921 fan—achieves biconnectedness via a single *dispersion point* $p$ whose removal leaves $X \setminus \{p\}$ totally disconnected. In 1937, E. W. Miller used the continuum hypothesis ($\mathsf{CH}$) to construct a planar biconnected space with *no* dispersion point, and M. E. Rudin later gave a similar planar example, but neither construction is completely metrizable.
 
 This raised two closely linked questions of David S. Lipham:
-1. Does there exist a *completely metrizable* biconnected space without a dispersion point? (Lipham, 2016 dissertation, §2.2, Question 1; TBE-OP-0700.)
+1. Does there exist a *completely metrizable* biconnected space without a dispersion point? (Lipham, 2016 dissertation, §2.2, Question 1; TBE-OP-1186.)
 2. Does there exist a *Polish* (separable, completely metrizable) biconnected space without a dispersion point? (Lipham, 2018, *Fund. Math.*, §7, Question 1; TBE-OP-0169.)
+
+The first question now has a positive answer in $\mathsf{ZFC}$, given in [a later article](https://topologybyexample.com/journal/00075/). The second has a positive answer under $V = L$, proved here, and is open in $\mathsf{ZFC}$.
 
 ### Three results that fit together
 
@@ -14,4 +16,6 @@ This paper brings together three results that illuminate the exact boundary betw
 
 ### Open questions
 
-Presenting all three results together shows how a single complete-metric gluing mechanism produces both spaces—and leaves open the two cleanest remaining problems: whether a Polish biconnected space without a dispersion point exists under $\mathsf{CH}$ alone, or in $\mathsf{ZFC}$.
+The completely metrizable question is settled. In $\mathsf{ZFC}$ there is a [completely metrizable biconnected space](https://topologybyexample.com/journal/00075/) with the properties listed above for $X_{\mathsf{CH}}$, so $\mathsf{CH}$ is not needed for them. Like $X_{\mathsf{CH}}$, that space is not separable, so it does not answer the Polish question.
+
+Lipham's Polish question (TBE-OP-0169) remains open in two forms: whether a Polish biconnected space without a dispersion point exists under $\mathsf{CH}$ alone, and whether one exists in $\mathsf{ZFC}$.
