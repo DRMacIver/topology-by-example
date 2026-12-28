@@ -1152,6 +1152,8 @@ joint:
 - {theorem: TopologyByExample.TrivialGluing.exists_tree_partition, profiles: [realised_random, realised_random_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_measured_automorphismsInduced, profiles: [realised_qSet_measured, realised_qSet_splitting], args: [Z, O], also: 'C2, AI, US, ~MR, ~HS', project: six}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_measured_automorphismsInduced, profiles: [realised_qSet_measured_noSouslin, realised_qSet_splitting_noSouslin], args: [Z, O], also: 'C2, AI, US, ~MR, ~HS, TI, FP, SQ', project: sixConditional}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_unsplit_automorphismsInduced, profile: realised_qSet_unsplit, args: [O], also: 'C2, AI, US, ~MR, ~HS', project: six}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_unsplit_automorphismsInduced, profile: realised_qSet_unsplit_noSouslin, args: [O], also: 'C2, AI, US, ~MR, ~HS, TI, FP, SQ', project: sixConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_mathias_automorphismsInduced, profiles: [realised_tower_qset_tree, realised_tower_qset_noTree], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_freeSequences, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, US'}
 - {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset, profiles: [realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [O], also: 'C2, NA'}

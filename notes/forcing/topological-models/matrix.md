@@ -2,8 +2,8 @@
 
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation).
-The 599 forced answers and 324 pairs of opposite witnesses settle 923 questions.
-Two of the latter use the extra hypothesis marked below. The other 491 questions
+The 599 forced answers and 326 pairs of opposite witnesses settle 925 questions.
+Two of the latter use the extra hypothesis marked below. The other 489 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -51,8 +51,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_filterMiller` | `-----+-++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | ± | N | ± | 384 | 0 |
 | `realised_filterMiller_noTree_power` | `-+---+-++--+-` | ? | ± | N | Y | − | + | Y | N | ? | + | ± | ± | N | ± | 384 | 0 |
 | `realised_filterMiller_noTree` | `-----+-++--+-` | ? | ± | N | N | ± | + | Y | ? | ? | + | ± | ± | N | ± | 768 | 0 |
-| `realised_qSet_unsplit` | `-----+-+-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | − | 224 | 0 |
-| `realised_qSet_unsplit_noSouslin` | `-----+-+---+-` | ? | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | − | 896 | 0 |
+| `realised_qSet_unsplit` | `-----+-+-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |
+| `realised_qSet_unsplit_noSouslin` | `-----+-+---+-` | ? | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | ± | 896 | 0 |
 | `realised_hechler_power` | `-++-+++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | ± | ± | 48 | 0 |
 | `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 96 | 0 |
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | − | N | − | ± | Y | − | N | + | ± | − | ± | + | 1152 | 0 |

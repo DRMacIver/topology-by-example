@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 322 | Two models of the same exact profile with opposite signs |
+| Independent | 324 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 329 | One model, including three conditional positive witnesses |
+| One sign known | 327 | One model, including three conditional positive witnesses |
 | Neither sign known | 162 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **923 of 1,414**,
-or **921** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 491 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **925 of 1,414**,
+or **923** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 489 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -54,7 +54,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,015 joint model claims. Each record must use the same existential
+rules and 1,017 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -136,6 +136,16 @@ The [construction](research.md#one-schedule-for-6bq-and-9q) finishes the
   subfamilies. The [iteration lemmas](../../../lean/TopologyByExample/Forcing/CreatureModel/Iteration.lean)
   `last_model_of_avoiding` and `last_model_of_rows` isolate what is needed of
   the intermediate models. Neither requires localization by the measured tree order.
+
+### Trivial automorphisms in 4Q
+
+[SlottedUnsplit](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/SlottedUnsplit.lean)
+gives AI, US, ¬MR and ¬HS for `realised_qSet_unsplit` and
+`realised_qSet_unsplit_noSouslin`. Both have $2^{\aleph_1}=\mathfrak c=\aleph_2$.
+The second model also gives TI, FP and SQ. The
+[point tests](research.md#point-tests-with-a-large-splitting-number)
+permit unsplit reals at arbitrarily late stages. Thus Tr and J hold
+together in both profiles. The pointed families below give ¬Tr with J.
 
 ### Inseparable steps in 4Q and 9Q
 

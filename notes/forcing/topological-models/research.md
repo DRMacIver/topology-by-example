@@ -560,6 +560,51 @@ preserves the first two allocations. In the other case preserve a ground
 Souslin tree throughout. The [four models](handoff.md#trivial-automorphisms-in-6bq-and-9q)
 are obtained by varying these two choices independently.
 
+## Point tests with a large splitting number
+
+The [schedule](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/SlotSchedule.lean)
+for induced automorphisms leaves a choice of forcing on unboundedly many
+stages between the splitting tasks. Each property supplied at every stage
+of the chosen iteration then holds cofinally. In 4Q we use the forcing
+with good families. Its unsplit reals make the splitting number large.
+This precludes the value tests used for 6BQ and 9Q, which keep a small
+splitting family. The splitting tasks themselves only require eventual
+avoidance of narrow slaloms by a tail of the ground family.
+
+Write $k(q)$ for the prescribed length and $p(q)$ for the previous one,
+with $p(0)=0$. For each record in the ground family
+[code its forbidden digit](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Points/Code.lean)
+at place $q$ in bits $[p(q),k(q))$ of a point of Cantor space. Start with
+the low bit and pad the block with zeros. Two estimates relate the lists
+of strings tested at these lengths to the slaloms of the original construction.
+
+* [In the ground model](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Points/Ground.lean)
+  each string in a list of length-$k(q)$ strings can end in the code of
+  at most one digit. Form the tags of this digit in each of the $q+1$
+  slots. This costs a factor of at most $q+1$ in the list size, preserving
+  narrowness. Freeness eventually puts all these tags in the record's
+  slalom. This slalom omits the tag of the forbidden digit in the record’s
+  chosen slot, so the point eventually avoids the narrow lists from
+  the submodel over which the record is free.
+* [In the extension](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Points/Avoiding.lean)
+  take a narrow slalom in a suitable countable submodel and a record whose
+  point avoids the narrow lists there. For each value of the slalom take
+  its first $q+1$ digits, and for each digit list every string ending in
+  its code. There are at most $2^{p(q)}$ possible prefixes. The factor
+  $(q+1)2^{p(q)}$ is still narrow. Eventually the point misses the list,
+  so none of the selected digits is forbidden. The slalom is then
+  contained in the record's slalom place by place. All later functions
+  eventually avoid it.
+
+The [iteration](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Points/Stages.lean)
+supplies such submodels at every stage. The measured splitting tasks,
+Silver forcing, measured trees, totally proper stages and forcing with
+good families all preserve the point tests at these same lengths.
+The tasks therefore remain valid. In [4Q](handoff.md#trivial-automorphisms-in-4q)
+the stages are also almost bounding, so the ground reals stay unbounded.
+Consequently $\mathfrak b=\aleph_1<\mathfrak s$, and the splitting tasks
+give both the uncountable $Q$-set and the small meagre cover.
+
 ## Organisation
 
 The coordinator owns shared interfaces,
