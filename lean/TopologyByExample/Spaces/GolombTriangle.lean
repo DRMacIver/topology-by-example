@@ -47,7 +47,7 @@ private inductive Face
   | first
   | second
   | third
-  deriving Fintype, Inhabited
+  deriving Fintype, Nonempty
 
 open Face
 
