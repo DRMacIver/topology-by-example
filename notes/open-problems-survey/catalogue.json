@@ -130470,7 +130470,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.23 (Gutev Q2), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Stronger-hypothesis variant of Problem 3.22 requiring full Vietoris continuity of the zero multi-selection. The source reports that J. Pelant announced a positive solution in a letter; no published proof was found. The upper semicontinuous version, TBE-OP-4515, has a negative answer.",
+      "status_notes": "A compact Hausdorff space with a Vietoris continuous zero multiselection is homeomorphic to an ordinal. The source reports that J. Pelant announced a positive solution in a letter; no published proof was found. Upper semicontinuity alone does not suffice, as shown in TBE-OP-4515.",
       "rank": 4508,
       "id": "TBE-OP-4514"
     },
@@ -130497,7 +130497,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.22 (Gutev Q1), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Two copies of [0,ω₁] with the last points identified admit an upper semicontinuous zero multiselection but are not homeomorphic to an ordinal. This contradicts the positive answer that the source reports as announced by J. Pelant. The continuous case is TBE-OP-4514.",
+      "status_notes": "Two copies of [0,ω₁] with the last points identified admit an upper semicontinuous zero multiselection but are not homeomorphic to an ordinal. This contradicts the positive answer that the source reports as announced by J. Pelant. The continuous case, TBE-OP-4514, has a positive answer.",
       "rank": 4509,
       "id": "TBE-OP-4515"
     },

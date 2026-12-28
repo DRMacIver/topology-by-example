@@ -13,8 +13,8 @@ notes: >-
   by finiteness of the fibres and openness of initial segments. The branches below the
   common point are disjoint sequentially closed sets with intersecting closures. In an
   ordinal space an alternating increasing sequence would give a common point. This argument
-  concerns upper semicontinuity only; the continuous case is TBE-OP-4514. The source (p.
-  551) reports an announcement by J. Pelant of positive answers to both questions; this
-  example contradicts it for the upper semicontinuous case. The example agrees with Theorem
-  3.21 there, which characterises the compact scattered spaces with such a multiselection by
-  continuous finite-to-one maps onto successor ordinals.
+  concerns upper semicontinuity only; the continuous case, TBE-OP-4514, has a positive
+  answer. The source (p. 551) reports an announcement by J. Pelant of positive answers to
+  both questions; this example contradicts it for the upper semicontinuous case. The example
+  agrees with Theorem 3.21 there, which characterises the compact scattered spaces with such
+  a multiselection by continuous finite-to-one maps onto successor ordinals.
