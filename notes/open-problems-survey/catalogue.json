@@ -321945,7 +321945,7 @@
         "Hausdorff topological group"
       ],
       "locator": "Contributed Problems L8, p. 40 (aleph_1 threshold; follow-up to TBE-OP-0677 / TBE-J-00046)",
-      "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 at c^{++} -> c^{+++}). Literature searches through 2026 located no ZFC omega-bounded group with tightness jump at aleph_1.",
+      "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 at c^{++} -> c^{+++}). Yes under GCH, by an ω-bounded Boolean group built from a matrix indexed by ω₂. Existence in ZFC is not settled here. Literature searches through 2026 located no ZFC omega-bounded group with tightness jump at aleph_1.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 195,
