@@ -36021,8 +36021,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L10, p. 40",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L10, p. 40; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Independent of ZFC according to the literature. CH suffices for a counterexample.",
+      "status_notes": "Under CH a countable Hausdorff Boolean group can have all finite powers Fréchet–Urysohn while its countable power fails the property. The affirmative statement holds in the model of Hrušák and Ramos-García where every countable Fréchet group is metrizable, because the question reduces to countable subgroups, not yet formalised here. The second part of the source's question, for countably compact groups, is not covered by this entry.",
       "rank": 1155,
       "id": "TBE-OP-1155"
     },
