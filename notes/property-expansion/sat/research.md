@@ -400,5 +400,39 @@ The 576 clauses still give 718,264,653 candidates. Witnesses now fill
 The catalogue scan on 347 outstanding existence questions and 15
 individual values found no further exact matches.
 
+## Cantor subspaces, countable layers and compact witnesses
+
+The [layered real lines](../../../content/spaces/layered-real-lines/index.md)
+are uniquely homogeneous and contain a Cantor set. The construction
+is not T₁, so this leaves the embedding question for Tychonoff spaces
+(TBE-OP-3452) untouched. A Toronto space containing a Cantor set
+[must exceed the continuum](../../../content/theorems/toronto-cardinality-at-most-c-imply-not-contains-cantor-set.md).
+[Under GCH](../../../content/theorems/gch-toronto-implies-not-contains-cantor-set.md)
+there is no such space. In ZFC the general question remains unresolved here.
+
+The [countable cofinite layer](../../../content/operators/countable-cofinite-layer.md)
+preserves both the Q-space and Δ conditions. Countable deletions
+preserve [γ selection](../../../content/theorems/cocountable-refinement-gamma.md)
+and the [Gerlits–Nagy δ property](../../../content/theorems/cocountable-refinement-delta-space.md).
+Countable networks and countable compact subspaces give criteria for
+[selecting convergent subsequences from open sets](../../../content/theorems/weakly-compact-bounded-countable-compacta-imply-selectively-sequentially-pseudocompact.md).
+The [Katětov extension](../../../content/theorems/katetov-extension-has-cut-point.md)
+gives examples with cut points.
+
+The ZFC search still finds 12 impossible pairs, 3,228 witnessed pairs,
+193 unanswered single implications and 42 unanswered single exclusions.
+For pairs the figures are
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,676 | 1,155,164 | 12,536 |
+| Negative | 11,364 | 1,252,388 | 1,624 |
+
+The projection now has 583 clauses and 550,563,874 candidates, 1,238
+witnessed. The compact Hausdorff counts are unchanged at 439 candidates
+and 84 witnesses. After updating the catalogue through #2186 neither
+the scan of 339 existence questions and 15 individual values nor the
+conditional search found further solutions.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

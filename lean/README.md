@@ -231,6 +231,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   theorems. `Operators/DiscreteTailCovers` and `DiscreteTailDiagonals`
   transfer cover and diagonal properties.
 
+* `Theorems/TorontoCantor` uses the closed-subspace argument in
+  `LeafBundle004` to exclude a Cantor set from a Toronto space of
+  cardinality at most the continuum, and under GCH at any cardinality.
+  The `Spaces/LayeredLines` example is uniquely homogeneous with a
+  Cantor subspace.
+* `Theorems/GammaSize`, `Spaces/GammaSet`, `Operators/RefinedGamma`
+  and `RefinedHurewicz` study small spaces and countable deletions.
+  `Spaces/AlphaRoot` and `MatrixRoot` separate convergence properties.
+* `Operators/CountableCofiniteLayer` and `CofiniteLayerSelections`
+  complement `Spaces/CofiniteLevels` and `FinitePointSum`.
+  See `Operators/KatetovCuts` for connectedness and cut points.
+* `Spaces/CommonTrace`, `Theorems/CompactVisits`, `SigmaVisits` and
+  `DenseComponents` study compact witnesses for sequences of open sets.
+  `Spaces/DeletedRows` and `Theorems/AlmostDiscreteCovers` give closed
+  discrete covers.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
