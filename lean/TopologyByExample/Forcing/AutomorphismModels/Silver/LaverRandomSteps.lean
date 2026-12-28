@@ -6,14 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Borel
-public import TopologyByExample.Forcing.PointKept.Stage
+public import TopologyByExample.Forcing.PointKept.LaverSteps
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 public import TopologyByExample.Forcing.TrivialMiller.Systems
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverPoints
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomPoint
 import TopologyByExample.Forcing.AutomorphismModels.Silver.SplittingPoints
-import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.SuppliedRates.Large
 
 /-!
@@ -97,11 +96,6 @@ theorem splittingNumber_of_steps {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.car
 
 /-! ### All points -/
 
-/-- Proper posets with the Laver property have the one-step property for all points. -/
-theorem stageSteps_of_hasLaverProperty {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (h : HasLaverProperty Q) (hQ : IsProperIn N.carrier Q) : StageSteps N Q :=
-  fun _ _ hl hr h1 _ hy ↦ oneStepR_point_pair h hQ hy hl hr h1
-
 /-- Random forcing for one real has the one-step property for all points. -/
 theorem stageSteps_random (N : CTM.{u}) : StageSteps N (randomTrees N.carrier) := by
   intro k l hl hr h1 y hy θ K Y D r g c n
@@ -140,16 +134,6 @@ variable {M : CTM.{u}}
 /-- Random forcing has the one-step property for all points. -/
 theorem supplies_random_stageSteps : Supplies (randomSpec M) StageSteps :=
   (supplies_random M).mono fun N _ h ↦ h ▸ stageSteps_random N
-
-/-- Laver forcing has the one-step property for all points. -/
-theorem supplies_laver_stageSteps : Supplies (laverIterSpec M) StageSteps :=
-  supplies_laver.mono fun _ _ h ↦
-    h ▸ stageSteps_of_hasLaverProperty hasLaverProperty_laver laverPoset_isProper
-
-/-- Silver forcing has the one-step property for all points. -/
-theorem supplies_silver_stageSteps : Supplies (silverSpec M) StageSteps :=
-  (supplies_silver_hasLaverProperty.and supplies_silver_isPicIn).mono fun _ _ h ↦
-    stageSteps_of_hasLaverProperty h.1 h.2.proper
 
 /-- The posets destroying Souslin trees have the one-step property for all points. -/
 theorem supplies_treePoset_stageSteps {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
