@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1832
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PartitionDistributivity.op1832
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  For a decreasing sequence of partitions select a block from each which misses the initial
+  segment of corresponding length and is a union of blocks in each earlier partition. Thin
+  to pairwise disjoint blocks and add a single block for the remainder. This proves
+  countable closure for almost coarsening and gives equality with ordinary distributivity
+  under CH. The consistency of strict inequality remains open.
