@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3137
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiTree.op3137
+points: 60
+notes: >-
+  Negative in ZFC, even for σ-compact X. Use finite words over the reals
+  with the topology of ancestor indicators. Every neighbourhood of a node
+  contains all but finitely many of its immediate subtrees. Thus finite
+  truncations are compact, while no countable family of neighbourhoods
+  isolates the node in any dense subspace. For a continuous real function,
+  only finitely many edges at any fixed depth lead to a subtree containing
+  a value more than ε away from the value at the parent. Indeed the previous
+  edge would then have an excursion greater than ε/2. Integer bounds on
+  these counts and on absolute values at each level give a Lindelöf
+  Σ-presentation of the pointwise function space.
