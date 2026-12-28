@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsGrowth
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsPreserve
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import all TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import all TopologyByExample.Forcing.HechlerQSet.Separate
 import all TopologyByExample.Forcing.HechlerIteration.Poset

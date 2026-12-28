@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceAmalgamate
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Finitely many decisions and sufficiently large hulls

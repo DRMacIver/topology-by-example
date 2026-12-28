@@ -6,7 +6,12 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ChainPoset
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.Cohen.CCC
+import TopologyByExample.Forcing.Cohen.Poset
+import TopologyByExample.Forcing.Names.Valuation
+import TopologyByExample.Forcing.Poset.Generic
+import TopologyByExample.Forcing.Preservation.CCC
+import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Generic increasing sequences modulo finite sets

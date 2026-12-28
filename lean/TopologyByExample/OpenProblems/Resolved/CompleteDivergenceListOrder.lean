@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
-public import TopologyByExample.Forcing.Proper.Laver
+public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.CanjarIteration.Stage
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

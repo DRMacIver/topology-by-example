@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreePoset
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Forcing.Boolean.Label.Choice
+public import TopologyByExample.Forcing.Preservation.Closed
 import TopologyByExample.Forcing.NoNewReals.Chain
 
 /-!

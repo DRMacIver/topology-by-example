@@ -6,11 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceNames
-public import TopologyByExample.Forcing.Miller.Uniform
-import TopologyByExample.Forcing.PartitionForcing.Names
-import TopologyByExample.Forcing.Internal.PairSelector
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
+public import TopologyByExample.Forcing.Iteration.UniformForces
+public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Bookkeeping with orders computed in the intermediate models

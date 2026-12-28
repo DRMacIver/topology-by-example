@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceDecide
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceReflect
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Submodels.Elementary
 
 /-!
 # Simultaneous prefix decisions in a reflected condition

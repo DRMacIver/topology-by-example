@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.LaverHitting.Model
 import TopologyByExample.Forcing.ProperPreservation.Category
 import Mathlib.Tactic.Linarith
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
 import all TopologyByExample.Forcing.Miller.Uniformity
 
 /-!

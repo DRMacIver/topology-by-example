@@ -5,8 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonCohen
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # Many Cohen reals and covers by nowhere dense trees

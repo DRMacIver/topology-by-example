@@ -6,13 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.CohenPairs.Pairs
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 import TopologyByExample.Forcing.CohenPairs.Meeting
-import TopologyByExample.Forcing.Layer025
-import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.CohenPairs.Syntax
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # More than ℵ₁ Cohen reals meeting dense relations on pairs

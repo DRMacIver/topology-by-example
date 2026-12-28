@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeDensity
 public import TopologyByExample.OpenProblems.Resolved.TreeClosed
-import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # Guessing functions into `ω₁` on the generic tree

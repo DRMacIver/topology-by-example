@@ -6,9 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeDense
-public import TopologyByExample.Forcing.Bridge.Basic
-import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
+public import TopologyByExample.Forcing.Preservation.NiceNames
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 
 /-!
 # The existence of a Luzin tree with more than `ℵ₁` branches

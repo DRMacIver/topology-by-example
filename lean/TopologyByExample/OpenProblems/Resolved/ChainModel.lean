@@ -5,16 +5,17 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Principles.CantorTrees
+public import TopologyByExample.Forcing.Principles.SparseAgreement
+public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.OpenProblems.Resolved.ChainSpace
-import TopologyByExample.Forcing.AxiomConsistency
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer018
 import TopologyByExample.OpenProblems.Resolved.ChainGeneric
 import TopologyByExample.OpenProblems.Resolved.CohenCovering
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MeagreCovering
-import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
 
 /-!
 # A long increasing sequence modulo finite sets and a large covering number

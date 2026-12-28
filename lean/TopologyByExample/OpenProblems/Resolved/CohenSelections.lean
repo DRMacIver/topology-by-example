@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.PsiCohenIndependence
 public import TopologyByExample.Axioms.Independence.MeagreCovering
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Cohen.Covering
 import TopologyByExample.Theorems.GammaSelection
 import TopologyByExample.OpenProblems.Resolved.LambdaChains
 

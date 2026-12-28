@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenGaps
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Logic.Realize
+public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # A poset that adds long increasing sequences modulo finite sets

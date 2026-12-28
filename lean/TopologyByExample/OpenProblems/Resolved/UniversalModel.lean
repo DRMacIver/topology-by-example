@@ -9,8 +9,10 @@ public import TopologyByExample.OpenProblems.Resolved.UniversalSentence
 import TopologyByExample.OpenProblems.Resolved.UniversalBranches
 import TopologyByExample.OpenProblems.Resolved.UniversalGround
 import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Layer032
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.PowerFunction.PeakSecond
+public import TopologyByExample.Forcing.Preservation.CCC
 
 /-!
 # A model with many branches and a power of cofinality ω₂

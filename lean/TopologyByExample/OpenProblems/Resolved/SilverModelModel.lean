@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelGeneric
 public import TopologyByExample.OpenProblems.Resolved.SilverModelBridge
-import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.ProperIteration.Extension
 import TopologyByExample.OpenProblems.Resolved.SparseUltrafilter
 
 /-!

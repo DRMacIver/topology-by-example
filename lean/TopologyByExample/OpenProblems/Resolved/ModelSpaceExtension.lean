@@ -6,7 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ModelSpaceGeneric
-import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.LadderRows.Stationary
+import TopologyByExample.Forcing.Names.Valuation
+import TopologyByExample.Forcing.Poset.Generic
 
 /-!
 # The properties of the generic sets

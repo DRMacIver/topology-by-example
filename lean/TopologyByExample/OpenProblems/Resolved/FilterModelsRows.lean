@@ -8,8 +8,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsTests
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsWide
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Countable unions of almost disjoint families

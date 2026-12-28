@@ -11,8 +11,7 @@ public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.TreePoset.Stage
 

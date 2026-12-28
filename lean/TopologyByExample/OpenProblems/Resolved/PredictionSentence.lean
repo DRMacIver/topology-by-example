@@ -6,10 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.PredictionModel
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Boolean.Label.Choice
+public import TopologyByExample.Forcing.Principles.SparseAgreement
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Consistency of few predictors of binary sequences

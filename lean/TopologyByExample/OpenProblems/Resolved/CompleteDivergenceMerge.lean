@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Amalgamation by local comparisons in the prefix extensions

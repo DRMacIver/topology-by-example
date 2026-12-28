@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeGuess
 public import TopologyByExample.OpenProblems.Resolved.TreeChain
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Dense sets of nodes of the generic tree

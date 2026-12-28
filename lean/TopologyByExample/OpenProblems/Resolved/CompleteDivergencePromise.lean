@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.CanjarIteration.Stage
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

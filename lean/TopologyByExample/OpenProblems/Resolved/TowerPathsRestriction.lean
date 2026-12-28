@@ -5,11 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Layer028
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsNames
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Restricting a σ-centred order

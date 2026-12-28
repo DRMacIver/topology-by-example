@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceDecoder
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # A finite-support model and diagonalization for bounded exit sets

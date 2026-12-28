@@ -6,9 +6,11 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Truth
-public import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.Proper.Definition
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Submodels.BoundedSeparation
+public import TopologyByExample.Forcing.Submodels.Elementary
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Reflecting finite requests inside the generic filter

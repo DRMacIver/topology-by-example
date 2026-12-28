@@ -8,7 +8,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsSentence
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsTrace
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsGround
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Ground clubs suffice for separation in the growth extension

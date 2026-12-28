@@ -8,8 +8,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.SilverModelArithmetic
 public import TopologyByExample.OpenProblems.Resolved.SilverModelReals
 public import TopologyByExample.Forcing.PPoint.Basic
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # P-points and partitions by initial counts

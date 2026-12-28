@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Cardinals.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.Unions
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

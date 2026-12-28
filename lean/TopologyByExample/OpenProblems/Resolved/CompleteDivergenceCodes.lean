@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceStage
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -8,11 +8,9 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsPreserve
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.ProperIteration.Alternate
-public import TopologyByExample.Forcing.Miller.Uniform
-import TopologyByExample.Forcing.Miller.Stage
+public import TopologyByExample.Forcing.Boolean.Label.Choice
 import all TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.QSetIteration.Truth
-import all TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The forcing with big families and promises as an iterand

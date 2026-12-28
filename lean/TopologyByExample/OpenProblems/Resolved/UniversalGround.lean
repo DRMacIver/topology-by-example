@@ -5,12 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
-public import TopologyByExample.Forcing.Examples.PFAModelCore
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+public import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # A cardinal of cofinality ω₂ absorbing powers at ω₁

@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.PsiCohenSyntax
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.OpenColouring.CliqueMap
 public import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.PsiCohenSyntax
 
 /-!
 # A sentence about the branches of a tree of size ℵ₁
