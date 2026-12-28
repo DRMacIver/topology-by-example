@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.FilledTowers.Orbit.Separation
 import TopologyByExample.Forcing.FilledTowers.Orbit.Transport
 import TopologyByExample.Forcing.HechlerSplitting.Shift
 import TopologyByExample.Forcing.Preservation.CCC
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The early points form an uncountable `Q`-set
@@ -35,23 +36,10 @@ open Book Hechler
 
 namespace Follows
 
-variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {β R X : ZFSet.{u}}
+variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {β : ZFSet.{u}}
   {G : Set ZFSet.{u}} (h : Follows c B)
 
 include h
-
-private theorem identity (hβ : β ∈ aleph2In M.carrier)
-    (hg : IsGeneric (B.poset (B.index_lt hβ)) G)
-    (ht : c.Tables (B.ext β G) (aleph1In M.carrier) β (B.gset β G) R X)
-    {i : ZFSet.{u}} (hi : i ∈ aleph1In M.carrier) :
-    Sign R ∅ i ↔ ZFSet.pair ∅ i ∈ fsEvalRel M.carrier (c.proposal β) (B.gset β G) := by
-  have h0 := h.table.blocks.empty
-  have hm := h.carries β ∅ h0
-  obtain ⟨H, hh, hp⟩ := h.exists_image h0 hm (B.index_lt hβ) hg
-  obtain rfl := Config.eq_of_zero (B.index_lt hβ) hg hh hp
-  rw [ht.2.2.1 _ h0 _ hi, h.voted_iff hm (B.index_lt hβ) hg hg hp h0, mem_fsEvalRel,
-    and_iff_right (omega_subset_aleph1In ZFSet.omega_zero), and_iff_right hi]
-  rfl
 
 private theorem stable (hg : IsGeneric (B.poset B.index_top) G)
     (hβ : β ∈ aleph2In M.carrier) (ho : β ∉ aleph1In M.carrier)
@@ -89,17 +77,22 @@ theorem qSet (hg : IsGeneric (B.poset B.index_top) G) :
   have hu := B.subset_of_mem B.index_top hβ
   have hk := res_generic B.index_top hj hu hg
   have := ext_model hj hk
-  obtain ⟨R, hr, X, hx', hx, hw⟩ := h.coding _ hβ ⟨ht, ho, hq⟩ _ hk
+  have ht' : c.Task β := fun e ↦ empty_ne_zfNat_one (hq.symm.trans e)
+  obtain ⟨Y, hy, X, hx', hx, hw⟩ := h.coding _ hβ ⟨ht, ho, ht'⟩ _ hk
+  have hsp : ¬ c.Special β := fun h ↦ h.2 hq
+  let R := zeroth (aleph1In M.carrier) c.C Y
+  have hk' := subset_ext hj hk
+  have hr : R ∈ B.ext β (B.res G β) := zeroth_mem (hk' aleph1In_mem) (hk' h.group) hy
   have hX := h.layout.gives_iff.mp hx.2.2.2
   have hH := coord_generic B.index_top hg hβ (h.good hβ)
   refine ⟨_, selected_mem (hm aleph1In_mem) (hm h.group) (hm h.codes)
     (ext_res_subset B.index_top hj hu hg hr) (coord_mem_ext B.index_top hg hβ), fun i hi ↦ ?_⟩
   have hi' : i ∈ aleph1In M.carrier := e1 ▸ hi
   have e : ZFSet.pair ∅ i ∈ S ↔ Sign R ∅ i := by
-    rw [h.identity hβ hk hx hi', hf', ← hn β hβ hγβ]
+    rw [show Sign R ∅ i ↔ _ from sign_zeroth h.table.blocks.empty hi',
+      h.identity hβ hk hx (ZFSet.pair_mem_prod.mpr ⟨h.table.zero, hi'⟩), hf', ← hn β hβ hγβ]
     rfl
-  have hk' := subset_ext hj hk
-  rw [e, hw.separates h.table (ccc_aleph1In_eq M _ (B.hasCCC hj) hk).symm
+  rw [e, (hw.separate hsp).separates h.table (ccc_aleph1In_eq M _ (B.hasCCC hj) hk).symm
     (hk' h.group) (hk' h.codes) hr hx'
     h.layout (h.inside.up hk') (gset_mem_ext hj hk) hX hH hi']
   refine not_congr ⟨fun ht ↦ ht.mono fun k hk' e ↦ ⟨e.1, ?_⟩,

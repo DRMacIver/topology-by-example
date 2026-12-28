@@ -31,7 +31,12 @@ open TransitiveModel
 
 section Tables
 
-open TreePoset
+open TreePoset FSFrame CaptureFormula
+
+private theorem term_zeroth : Term.{u} fun _ _ ρ ↦ zeroth (ρ 0) (ρ 1) (ρ 2) := by
+  refine Term.of_mem (fun _ _ _ h ↦ zeroth_mem (h 0) (h 1) (h 2)) ?_
+  simp only [zeroth, ZFSet.mem_sep]
+  uform_auto [term_fst, term_snd]
 
 namespace Config
 
@@ -41,7 +46,7 @@ theorem Tables.unique (h : c.Tables V O α G R X) (h' : c.Tables V O α G R' X')
     R = R' ∧ X = X' := by
   constructor
   · refine ZFSet.ext fun z ↦ ?_
-    by_cases hmem : z ∈ ZFSet.prod c.C O
+    by_cases hmem : z ∈ ZFSet.prod c.C (ZFSet.prod O O)
     · obtain ⟨g, hg, i, hi, rfl⟩ := ZFSet.mem_prod.mp hmem
       exact (h.2.2.1 g hg i hi).trans (h'.2.2.1 g hg i hi).symm
     exact iff_of_false (fun hz ↦ hmem (h.1 hz)) (fun hz ↦ hmem (h'.1 hz))
@@ -71,14 +76,14 @@ def Tabulated (V : Set ZFSet.{u}) (r O α G R X : ZFSet.{u}) :=
 theorem uniform_tabulated : Uniform.{u} fun V _ ρ ↦
     Tabulated V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
   change Uniform.{u} fun V _ ρ ↦
-    ρ 4 ⊆ ZFSet.prod (Config.unpack (ρ 0)).C (ρ 1) ∧
+    ρ 4 ⊆ ZFSet.prod (Config.unpack (ρ 0)).C (ZFSet.prod (ρ 1) (ρ 1)) ∧
     ρ 5 ⊆ ZFSet.prod (ZFSet.prod (Config.unpack (ρ 0)).C (ρ 1)) ZFSet.omega ∧
-    (∀ g ∈ (Config.unpack (ρ 0)).C, ∀ i ∈ ρ 1,
-      Sign (ρ 4) g i ↔ Vote V (ρ 0) (ρ 1) (ρ 2) (ρ 3) g i) ∧
+    (∀ g ∈ (Config.unpack (ρ 0)).C, ∀ i ∈ ZFSet.prod (ρ 1) (ρ 1),
+      ZFSet.pair g i ∈ ρ 4 ↔ Vote V (ρ 0) (ρ 1) (ρ 2) (ρ 3) g i) ∧
     FitsTable (Config.unpack (ρ 0)).L.stage (Config.unpack (ρ 0)).L.tag
       (Config.unpack (ρ 0)).L.pack (Config.unpack (ρ 0)).L.place
       (Config.unpack (ρ 0)).L.number (ρ 1) (Config.unpack (ρ 0)).C (ρ 3) (ρ 5)
-  simp only [Sign, Config.unpack]
+  simp only [Config.unpack]
   uform_auto [term_fst, term_snd, uniform_fitsTable, uniform_vote]
 
 theorem Config.Valid.exists_tables {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -94,9 +99,9 @@ theorem Config.Valid.exists_tables {M : CTM.{u}} {V : Set ZFSet.{u}} [Transitive
   change Definable2 V ((Config.unpack c.pack).Voted V (aleph1In M.carrier) α G) at hd
   rw [Config.unpack_pack] at hd
   obtain ⟨X, hx, hs, he⟩ := Layout.exists_rows (h.inside.up hm) hG ho hc
-  refine ⟨_, pairSep_mem hd hc ho, X, hx, Filling.pairSep_subset, hs,
+  refine ⟨_, pairSep_mem hd hc (prod_mem ho ho), X, hx, Filling.pairSep_subset, hs,
     fun g hg i hi ↦ ?_, he⟩
-  simp only [Sign, pair_mem_pairSep, hg, hi, true_and]
+  simp only [pair_mem_pairSep, hg, hi, true_and]
 
 end Tables
 
@@ -111,12 +116,14 @@ private def Free (V : Set ZFSet.{u}) (r β G O i j : ZFSet.{u}) :=
   (β ∈ O → Coin.Le i j) ∧
   (β ∉ O → ¬ c.Task β → OrderAt c.A β G i j) ∧
   (β ∉ O → c.Task β → ∃ R ∈ V, ∃ X ∈ V,
-    Tabulated V r O β G R X ∧ Le O c.C R X (pos c.E i) (neg c.E i) (pos c.E j) (neg c.E j))
+    Tabulated V r O β G R X ∧ c.Compare V O β R X i j)
 
 theorem exists_book (h : c.Valid M) : ∃ B : Book M, Follows c B := by
   have hr := Book.followable_order h.pack_mem (fun V _ ↦ Free V) (by
-    simp only [Free, Config.Task, Coin.Le, pos, neg, Config.unpack]
-    uform_auto [term_fst, term_snd, uniform_orderAt, uniform_tabulated, uniform_le])
+    simp only [Free, Config.Compare, Config.Special, Config.Task, Coin.Le, pos, neg,
+      Config.unpack]
+    uform_auto [term_fst, term_snd, term_zeroth, uniform_orderAt, uniform_tabulated,
+      uniform_le, Forest.uniform_step])
   obtain ⟨B, ht, hB⟩ := exists_default_book h.ok hr
   refine ⟨B, h, ht, fun β hβ hn ho G hg i hi j hj ↦ ?_,
     fun β hβ hn ho hq G hg i hi j hj ↦ ?_, fun β hβ hq G hg ↦ ?_⟩

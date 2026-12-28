@@ -10,14 +10,17 @@ public import TopologyByExample.Forcing.FreeHechler.Submodel
 import TopologyByExample.Forcing.Boolean.Elementary.Relations
 import TopologyByExample.Forcing.FilledTowers.Orbit.Common
 import TopologyByExample.Forcing.FilledTowers.Hechler.Fixed
+import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Common
 
 /-!
 # Conditions in the submodel are fixed
 
-At a coding stage in the submodel the selected factors do not move.
-Every promise in a code of the submodel also has a label below the
-first block outside it. The translated code is therefore equivalent to
-the original one, though its finite sets of entries may differ.
+Take a countable submodel with height δ. At each task in the submodel
+the translated relations agree on pairs below δ when only block δ is
+changed. A code in the submodel therefore retains its interpretation.
+For a `Q`-set task this uses agreement on the zeroth rows and the fact
+that the promised branches have indices below δ. For specialisation all
+marks have height below δ, where changes on block δ are discarded.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -34,7 +37,7 @@ open Book
 
 section
 
-variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {α θ g K R X : ZFSet.{u}}
+variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {α θ K R X : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- Changes confined to the first block outside the submodel fix all its conditions. -/
@@ -43,15 +46,20 @@ def Config.Fixed (c : Config.{u}) (B : Book M) (K : ZFSet.{u}) {α : ZFSet.{u}} 
     ∀ {G H}, IsGeneric (B.poset hi) G → IsGeneric (B.poset hi) H →
     c.Paired B g α G H → ∀ p ∈ K, p ∈ G ↔ p ∈ H
 
-theorem Follows.same_factor (h : Follows c B) (k : B.Submodel c.A θ K)
+/-- The initial parts of all translated relations are unchanged by a
+change confined to the first block outside the submodel. -/
+theorem Follows.initial (h : Follows c B) (k : B.Submodel c.A θ K)
     (hn : c.raw ∈ K) (hk : α ∈ K) (hi : B.Index α) (hf : c.Fixed B K hi)
     (hg : IsGeneric (B.poset hi) G)
     (hr : c.Tables (B.ext α G) (aleph1In M.carrier) α (B.gset α G) R X)
-    (ho : Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) g ∅) :
-    Together (aleph1In M.carrier) c.C R g ∅ := by
+    (a) (ha : a ∈ c.C) (b) (hb : b ∈ c.C)
+    (e : Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) a b)
+    (i) (hi' : i ∈ K ∩ aleph1In M.carrier) (j) (hj : j ∈ K ∩ aleph1In M.carrier) :
+    ZFSet.pair a (ZFSet.pair i j) ∈ R ↔ ZFSet.pair b (ZFSet.pair i j) ∈ R := by
   have hc := h.table.blocks
-  refine hc.of_block k.inter_aleph1_isOrdinal.2 ho fun a ha b hb e i hv ↦ ?_
-  obtain ⟨hki, hui⟩ := ZFSet.mem_inter.mp hv
+  obtain ⟨hki, hui⟩ := ZFSet.mem_inter.mp hi'
+  obtain ⟨hkj, huj⟩ := ZFSet.mem_inter.mp hj
+  have hp := ZFSet.pair_mem_prod.mpr ⟨hui, huj⟩
   have ha' := h.carries α a ha
   have hb' := h.carries α b hb
   obtain ⟨L, hl, h₁⟩ := h.exists_image ha ha' hi hg
@@ -60,9 +68,9 @@ theorem Follows.same_factor (h : Follows c B) (k : B.Submodel c.A θ K)
     intro j hj hj' n hn
     simp only [mem_mix, e j hj hj' n hn, iff_self, not_true_eq_false, ZFSet.notMem_empty]
   have eq := hf _ (hc.add ha hb) hm hl ht (h.difference ha hi hg hl h₁ h₂)
-  have hu := k.lookup (k.lookup hn (k.sUnion_mem hk)) (k.pair k.empty hki)
+  have hu := k.lookup (k.lookup hn (k.sUnion_mem hk)) (k.pair hki hkj)
   have he := k.hits hk hi hl ht eq hu
-  rw [hr.2.2.1 _ ha _ hui, hr.2.2.1 _ hb _ hui, h.voted_iff ha' hi hg hl h₁ ha,
+  rw [hr.2.2.1 _ ha _ hp, hr.2.2.1 _ hb _ hp, h.voted_iff ha' hi hg hl h₁ ha,
     h.voted_iff hb' hi hg ht h₂ hb]
   simpa only [Value, Config.proposal, mem_gset hi hl, mem_gset hi ht, and_comm] using he
 
@@ -73,7 +81,27 @@ namespace Follows
 variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {α β θ K g i j : ZFSet.{u}}
   {H : Set ZFSet.{u}} (h : Follows c B) (k : B.Submodel c.A θ K)
   (hn : c.raw ∈ K) (hc : c.E ∈ K)
-include h k hn hc
+  (hd : invFunc (ZFSet.prod (aleph1In M.carrier) ZFSet.omega)
+    (aleph1In M.carrier) c.L.stage ∈ K)
+include h k hd
+
+private theorem level_below (i) (hi : i ∈ aleph1In M.carrier) (n) (hn : n ∈ ZFSet.omega)
+    (he : apply c.L.stage (ZFSet.pair i n) ∈ K ∩ aleph1In M.carrier) :
+    i ∈ K ∩ aleph1In M.carrier := by
+  obtain ⟨hx, hy⟩ := ZFSet.mem_inter.mp he
+  have hf := h.layout.stage
+  have hp := ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩
+  have e := k.lookup hd hx
+  rw [apply_eq_of_mem _ (pair_mem_invFunc.mpr ⟨hp, hy, pair_apply_mem_of_isFunc hf.1 hp⟩)] at e
+  · exact ZFSet.mem_inter.mpr ⟨(k.unpair e).1, hi⟩
+  refine ⟨fun _ h ↦ ?_, fun a x y h₁ h₂ ↦ ?_⟩
+  · obtain ⟨-, x, _, y, _, he, -⟩ := ZFSet.mem_sep.mp h
+    exact ⟨y, x, he⟩
+  obtain ⟨hx, ha, h₁⟩ := pair_mem_invFunc.mp h₁
+  obtain ⟨hy, -, h₂⟩ := pair_mem_invFunc.mp h₂
+  exact hf.2 x hx y hy a ha h₁ h₂
+
+include hn hc
 
 private theorem same_code (hi : B.Index α) (hh : IsGeneric (B.poset hi) H) (hβ : β ∈ α)
     (hk : β ∈ K) (hf : c.Fixed B K (B.index_of_mem hi hβ))
@@ -85,19 +113,43 @@ private theorem same_code (hi : B.Index α) (hh : IsGeneric (B.poset hi) H) (hβ
   have hu' := B.index_of_mem hi hβ
   have hh' := res_generic hi hu' (B.subset_of_mem hi hβ) hh
   obtain ⟨S, -, X, -, hs, hw⟩ := h.coding _ hβ' hq _ hh'
-  have hf' := h.same_factor k hn hk hu' hf hh' hs ho
+  have hf' := h.initial k hn hk hu' hf hh' hs
+  have h₀ := ZFSet.mem_inter.mpr ⟨k.empty, h.table.zero⟩
   obtain ⟨hki, hv⟩ := ZFSet.mem_inter.mp hu
   have ha := k.lookup hc hki
   rw [h.table.pair i hv] at ha
   have hb := (k.unpair ha).2
   have ht := k.countable_sub hb (isCountableIn_of_isFiniteIn (k.inside hb)
     (isFiniteIn_of_finite (k.inside hb) (h.table.right i hv).2))
-  have hr := (h.layout.gives_iff.mp hs.2.2.2).reads
-  obtain ⟨h₁, h₂⟩ := Le.fixed h.table.blocks h0 hf' k.inter_aleph1_isOrdinal.2 ho he.1 he.2 hr
-    fun _ _ _ hi hx ↦ ZFSet.mem_inter.mpr ⟨(k.unpair (ht hx)).2, hi⟩
+  have hl (a) (_ : a ∈ c.C) (x) (hx : x ∈ aleph1In M.carrier)
+      (he : ZFSet.pair a x ∈ neg c.E i) : x ∈ K ∩ aleph1In M.carrier :=
+    ZFSet.mem_inter.mpr ⟨(k.unpair (ht he)).2, hx⟩
   have hu := coord_generic hi hh hβ (h.good hβ')
-  exact ⟨fun hx ↦ hu.up _ hx _ ((hw _ hv _ hj).mpr h₁),
-    fun hx ↦ hu.up _ hx _ ((hw _ hj _ hv).mpr h₂)⟩
+  have he' : ZFSet.pair i j ∈ B.rel hβ' (B.res H β) ∧
+      ZFSet.pair j i ∈ B.rel hβ' (B.res H β) := by
+    by_cases hsp : c.Special β
+    · refine (hw.special hsp).fixed h0 ho h.layout.stage.1 h.table hv hj he hl
+        (h.level_below k hd) ?_
+      intro l hδ hn
+      obtain ⟨a, ha, b, hb, hm, y, hy, x, hx, hne⟩ := hn
+      have hd' := k.inter_aleph1_isOrdinal.1
+      have hy' : y ∈ K ∩ aleph1In M.carrier := (ZFSet.mem_insert_iff.mp hy).elim
+        (fun e ↦ e ▸ hδ) (hd'.isTransitive _ hδ ·)
+      have e := hf' a ha b hb hm
+      exact hne (and_congr (e x (hd'.isTransitive _ hy' hx) y hy')
+        (not_congr (e _ h₀ _ h₀)))
+    have hr := (h.layout.gives_iff.mp hs.2.2.2).reads
+    have ht' : Together (aleph1In M.carrier) c.C
+        (zeroth (aleph1In M.carrier) c.C S) g ∅ := by
+      refine h.table.blocks.of_block k.inter_aleph1_isOrdinal.2 ho ?_
+      intro a ha b hb he l hl
+      have hl' := (ZFSet.mem_inter.mp hl).2
+      rw [sign_zeroth ha hl', sign_zeroth hb hl']
+      exact hf' a ha b hb he _ h₀ _ hl
+    obtain ⟨h₁, h₂⟩ := Le.fixed h.table.blocks h0 ht' k.inter_aleph1_isOrdinal.2 ho
+      he.1 he.2 hr hl
+    exact ⟨(hw.separate hsp i hv j hj).mpr h₁, (hw.separate hsp j hj i hv).mpr h₂⟩
+  exact ⟨fun hx ↦ hu.up _ hx _ he'.1, fun hx ↦ hu.up _ hx _ he'.2⟩
 
 theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K)
     (hout : ∀ n ∈ ZFSet.omega, apply c.L.stage (ZFSet.pair (K ∩ aleph1In M.carrier) n) ∉ K)
@@ -121,7 +173,7 @@ theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K
     obtain ⟨hki, hv⟩ := ZFSet.mem_inter.mp hu
     by_cases hq : c.Coding (aleph1In M.carrier) β
     · obtain ⟨j, hν, he⟩ := h.table.total h0 hv
-      have e := h.same_code k hn hc hi hh hβ hk hf hq h0 ho hu hν he
+      have e := h.same_code k hn hc hd hi hh hβ hk hf hq h0 ho hu hν he
       exact (hp β hβ _ hv _ hν (by rwa [Config.Pair, ite_eq_left hq])).trans e.symm
     have heq := hf g h0 ho hg' hh' (hp.res hi hi' hs hg hh)
     refine hp β hβ i hv i hv ?_

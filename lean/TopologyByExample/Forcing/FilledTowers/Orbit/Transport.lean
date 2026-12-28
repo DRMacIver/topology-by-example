@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Compose
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Good
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Recover
+import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Transport
 
 /-!
 # Transport throughout the iteration
@@ -29,6 +30,13 @@ namespace TopologyByExample.Forcing.MixedTower.Orbit
 open TransitiveModel
 
 open Book Hechler
+
+theorem Table.shift_zeroth {O C E g R S : ZFSet.{u}} (ht : Table O C E)
+    (hg : g ∈ C) (h : Move C (ZFSet.prod O O) g R S) :
+    Shift C O (zeroth O C R) (zeroth O C S) g := by
+  intro a ha i hi
+  rw [sign_zeroth ha hi, sign_zeroth (ht.blocks.add ha hg) hi]
+  exact h a ha _ (ZFSet.pair_mem_prod.mpr ⟨ht.zero, hi⟩)
 
 namespace Follows
 
@@ -72,7 +80,8 @@ theorem tables (hall : ∀ a ∈ c.C, c.Carries B a α) (h0 : g ∈ c.C)
     (ho : α ∉ aleph1In M.carrier)
     (hr : c.Tables (B.ext α G) (aleph1In M.carrier) α (B.gset α G) R X)
     (hs : c.Tables (B.ext α H) (aleph1In M.carrier) α (B.gset α H) S Z) :
-    Shift c.C (aleph1In M.carrier) R S g ∧ MovesRows (aleph1In M.carrier) c.C X Z g := by
+    Move c.C (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) g R S ∧
+      MovesRows (aleph1In M.carrier) c.C X Z g := by
   have hc := h.table.blocks
   have he := h.acts hi hg hh hp (((B.index_ordinal hi).notMem_iff_subset isOrdinal_aleph1In).mp ho)
   refine ⟨fun a ha i hv ↦ ?_, (h.layout.gives_iff.mp hr.2.2.2).moves
@@ -105,7 +114,12 @@ private theorem step (hβ : β ∈ aleph2In M.carrier) (hall : ∀ a ∈ c.C, c.
     obtain ⟨S, -, Z, -, hs, hu⟩ := h.coding _ hβ hq H hh
     have ⟨he, hx⟩ := h.tables hi hg hh hp hall h0 hq.2.1 hr hs
     rw [Config.Pair, ite_eq_left hq]
-    exact hw.transport h.table h0 hu (rel_isPre hβ (h.good hβ) hh) he hx
+    have hpre := rel_isPre hβ (h.good hβ) hh
+    by_cases hs : c.Special β
+    · exact (hw.special hs).transport h.table h0 (hu.special hs) hpre
+        (h.recover (hall _ h0) hi hg hh hp h0).1 h.layout.stage.1 he
+    exact (hw.separate hs).transport h.table h0 (hu.separate hs) hpre
+      (h.table.shift_zeroth h0 he) hx
   obtain ⟨he, hr⟩ := h.recover (hall _ h0) hi hg hh hp h0
   rw [Config.Pair, ite_eq_right hq]
   unfold WithHechler.Pair
@@ -127,6 +141,30 @@ theorem difference {α a : ZFSet.{u}} {K : Set ZFSet.{u}} (h0 : g ∈ c.C)
     (hi : B.Index α) (hg : IsGeneric (B.poset hi) G) (hh : IsGeneric (B.poset hi) H)
     (hp : c.Paired B g α G H) (hq : c.Paired B a α G K) : c.Paired B (mix g a) α H K :=
   h.toValid.compose h0 (h.carries _ _ h0) hi hh hg ((h.carries _ _ h0).swap hp) hq
+
+/-- Every translate in a table reads the scheduled relation at the
+corresponding paired filter. -/
+theorem evaluated {R X z : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
+    (hg : IsGeneric (B.poset (B.index_lt hβ)) G)
+    (ht : c.Tables (B.ext β G) (aleph1In M.carrier) β (B.gset β G) R X)
+    (h0 : g ∈ c.C) (hh : IsGeneric (B.poset (B.index_lt hβ)) H)
+    (hp : c.Paired B g β G H) (hz : z ∈ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+    ZFSet.pair g z ∈ R ↔ z ∈ fsEvalRel M.carrier (c.proposal β) (B.gset β H) := by
+  rw [ht.2.2.1 _ h0 _ hz, h.voted_iff (h.carries β _ h0) (B.index_lt hβ) hg hh hp h0]
+  obtain ⟨i, hi, j, hj, rfl⟩ := ZFSet.mem_prod.mp hz
+  rw [mem_fsEvalRel, and_iff_right hi, and_iff_right hj]
+  rfl
+
+/-- The identity translate gives the ordinary value of the relation name. -/
+theorem identity {R X z : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
+    (hg : IsGeneric (B.poset (B.index_lt hβ)) G)
+    (ht : c.Tables (B.ext β G) (aleph1In M.carrier) β (B.gset β G) R X)
+    (hz : z ∈ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+    ZFSet.pair ∅ z ∈ R ↔ z ∈ fsEvalRel M.carrier (c.proposal β) (B.gset β G) := by
+  have h0 := h.table.blocks.empty
+  obtain ⟨H, hh, hp⟩ := h.exists_image h0 (h.carries β ∅ h0) (B.index_lt hβ) hg
+  obtain rfl := Config.eq_of_zero (B.index_lt hβ) hg hh hp
+  exact h.evaluated hβ hg ht h0 hg hp hz
 
 end Follows
 

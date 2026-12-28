@@ -10,13 +10,14 @@ public import TopologyByExample.Forcing.FilledTowers.Orbit.Config
 import TopologyByExample.Forcing.FilledTowers.Hechler.Bits
 import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.Model.Ordinals
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Choosing a cofinal schedule
 
-The fixed enumeration in the ground model suffices for the two late
-tasks. Every nice name for a subset of the first uncountable ordinal
-can be presented on a row of a name for a binary relation.
+Every late task can use the same ground enumeration of names for
+binary relations. The tag chooses between Hechler forcing, coding
+of a zeroth row and optional specialisation of a whole relation.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -31,8 +32,18 @@ open TransitiveModel
 
 open Hechler
 
-theorem exists_config (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier) :
-    ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier := by
+theorem exists_config_with (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier)
+    (sh : Bool) : ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier ∧
+      (c.switch ≠ ∅ ↔ sh = true) := by
+  let s : ZFSet.{u} := if sh then insert ∅ ∅ else ∅
+  have hs' : s ∈ M.carrier := by
+    unfold s
+    split
+    exacts [insert_mem (empty_mem _) (empty_mem _), empty_mem _]
+  have he' : s ≠ ∅ ↔ sh = true := by
+    cases sh
+    · exact iff_of_false (fun h ↦ h rfl) Bool.false_ne_true
+    exact iff_of_true empty_ne_zfNat_one.symm rfl
   obtain ⟨D, ht, ok, full⟩ := exists_code hch limitStages_mem limitStages_subset
     (fun _ ↦ exists_limitStage_above) fun _ ↦ exists_prev
   obtain ⟨A, ha⟩ := Hechler.exists_listing hch
@@ -42,8 +53,8 @@ theorem exists_config (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carri
   obtain ⟨raw, hr, tag, hq, -, -, hall⟩ := exists_tagged_listing
     fsNicePreorders_mem FSBook.empty_nice (hasInjectionIn_fsNicePreorders_aleph2_of_gch hgch)
     omega_mem ZFSet.omega_zero (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 2))
-  refine ⟨⟨D, L, A, C, E, raw, tag, fsDomain M.carrier (aleph2In M.carrier)⟩,
-    ⟨ok, full, ha, hl, hv, ?_, hc, hb, he, hu, hr, hq, rfl, ?_⟩, ht⟩
+  refine ⟨⟨D, L, A, C, E, raw, tag, fsDomain M.carrier (aleph2In M.carrier), s⟩,
+    ⟨ok, full, ha, hl, hv, ?_, hc, hb, he, hu, hr, hq, hs', rfl, ?_⟩, ht, he'⟩
   · simpa only [ht, e] using hs
   intro F hF t hτ α hα
   obtain ⟨δ, hδ, hαδ, ho⟩ : ∃ δ ∈ aleph2In M.carrier, α ∈ insert δ δ ∧
@@ -58,5 +69,10 @@ theorem exists_config (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carri
     ht ▸ insert_notMem_limitStages _, fun h ↦ ho (isOrdinal_aleph1In.isTransitive _ h
       (ZFSet.mem_insert_of_mem _ hδγ)), ?_⟩
   simpa only [Config.proposal, sUnion_insert_self (isOrdinal_aleph2In.mem hγ)] using And.intro hr hq
+
+theorem exists_config (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier) :
+    ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier := by
+  obtain ⟨c, hc, ht, -⟩ := exists_config_with M hch hgch false
+  exact ⟨c, hc, ht⟩
 
 end TopologyByExample.Forcing.MixedTower.Orbit

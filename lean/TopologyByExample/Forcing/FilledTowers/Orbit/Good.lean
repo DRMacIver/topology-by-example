@@ -8,14 +8,16 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Stages
 import TopologyByExample.Forcing.FilledTowers.Good
 import TopologyByExample.Forcing.FilledTowers.Orbit.Centring
+import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Colours
 import TopologyByExample.Forcing.Preservation.CCC
 
 /-!
-# Goodness of the stages and centredness of the free orders
+# Goodness of the stages of the iteration
 
-The coding stage is centred for an arbitrary sign table. In particular,
-admissibility of the iteration is independent of the existence of matching
-generics.
+All free stages except those reserved for specialisation are σ-centred.
+The specialisation stages instead use the thin order argument for the
+countable chain condition. Neither argument requires the existence or
+uniqueness of the translated filters.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -36,7 +38,7 @@ variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {β : ZFSet.{u}}
   (h : Follows c B)
 include h
 
-theorem centred (hβ : β ∈ aleph2In M.carrier) (ht : β ∉ c.D.T)
+theorem centred (hs : ¬ c.Special β) (hβ : β ∈ aleph2In M.carrier) (ht : β ∉ c.D.T)
     (hp : FSIsPreorder M.carrier β (fsIterLe M.carrier B.f β) (apply B.f β))
     (G) (hg : IsGeneric (B.poset (B.index_lt hβ)) G) :
     IsSigmaCentredIn (M.extend _ hg).carrier (fsStagePoset M B.mem B.func (B.index_lt hβ)
@@ -49,8 +51,8 @@ theorem centred (hβ : β ∈ aleph2In M.carrier) (ht : β ∉ c.D.T)
   · obtain ⟨R, hr, X, hx, -, hw⟩ := h.coding β hβ ⟨ht, ho, hq⟩ G hg
     have hm := subset_ext (B.index_lt hβ) hg
     have hi := (ccc_aleph1In_eq M _ (B.hasCCC (B.index_lt hβ)) hg).symm
-    obtain ⟨I, D, hd⟩ := hw.centring h.table hi (hm h.group) (hm h.codes) hr hx
-      (h.bound.mono hm)
+    obtain ⟨I, D, hd⟩ := (hw.separate hs).centring h.table hi (hm h.group) (hm h.codes)
+      (zeroth_mem (hm aleph1In_mem) (hm h.group) hr) hx (h.bound.mono hm)
     exact hd.isSigmaCentredIn rfl rfl
   obtain ⟨e, he, hc⟩ := h.always hβ ht ho hq G hg
   exact hc.isSigmaCentredIn rfl rfl he
@@ -66,12 +68,21 @@ theorem good (hβ : β ∈ aleph2In M.carrier) : B.Good β := by
     have hp : FSIsPreorder M.carrier β (fsIterLe M.carrier B.f β) (apply B.f β) := by
       refine (fsIter_isPreorder_iff M B.mem B.func hi hf).mpr fun G hg ↦ ?_
       obtain ⟨R, -, X, -, -, hw⟩ := h.coding β hβ ⟨ht, ho, hq⟩ G hg
-      have he := hw.pre h.table fun x h ↦
-        ZFSet.sep_subset (show x ∈ fsEvalRel M.carrier (apply B.f β) _ from h)
+      have he : Hechler.IsPre (aleph1In M.carrier) (B.rel hβ G) := by
+        by_cases hs : c.Special β
+        · exact (hw.special hs).pre h.table (B.rel_subset hβ G)
+        exact (hw.separate hs).pre h.table (B.rel_subset hβ G)
       exact ⟨he.refl, he.top, he.trans⟩
-    exact ⟨hp, (fsIter_isCCC_iff M B.mem B.func hi hf hp
-      (B.hasCCC hi)).mpr fun G hg ↦
-        isSigmaCentredIn_implies_hasCCC _ (h.centred hβ ht hp G hg)⟩
+    refine ⟨hp, (fsIter_isCCC_iff M B.mem B.func hi hf hp (B.hasCCC hi)).mpr ?_⟩
+    intro G hg
+    by_cases hs : c.Special β
+    · have := ext_model hi hg
+      obtain ⟨R, hr, X, -, -, hw⟩ := h.coding β hβ ⟨ht, ho, hq⟩ G hg
+      have hm := subset_ext hi hg
+      have h₁ := (ccc_aleph1In_eq M _ (B.hasCCC hi) hg).symm
+      exact (hw.special hs).ccc h.table h.layout.stage h₁ (hm h.group) (hm h.inside.stage)
+        (hm h.codes) hr _ rfl rfl
+    exact isSigmaCentredIn_implies_hasCCC _ (h.centred hs hβ ht hp G hg)
   exact (AlwaysCopy.stageGood M B.mem B.func (name_mem hβ) (h.always hβ ht ho hq)).choose
 
 end Follows

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Transport
 public import TopologyByExample.Forcing.HechlerSplitting.Joint
+import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Common
 import TopologyByExample.Forcing.FilledTowers.Orbit.Fresh
 
 /-!
@@ -56,7 +57,11 @@ private theorem start (hg' : g ∈ c.C) (ho : Only (aleph1In M.carrier) j g ∅)
     obtain ⟨S, -, Z, -, hs, hw'⟩ := h.coding _ hβ hq H hh
     have ⟨he, hx⟩ := h.tables hi hg hh hp (h.carries β) hg' hq.2.1 hr hs
     rw [Config.Pair, ite_eq_left hq]
-    exact hw.start h.table hg' hw' he hx ho hk ht hv hf'.1 hf'.2
+    by_cases hsp : c.Special β
+    · exact (hw.special hsp).start h.table hg' (hw'.special hsp)
+        (h.recover (h.carries β _ hg') hi hg hh hp hg').1 h.layout.stage.1 he ho ht hv hf'.2
+    exact (hw.separate hsp).start h.table hg' (hw'.separate hsp)
+      (h.table.shift_zeroth hg' he) hx ho hk ht hv hf'.1 hf'.2
   obtain ⟨he, hr'⟩ := h.recover (h.carries β _ hg') hi hg hh hp hg'
   rw [Config.Pair, ite_eq_right hq]
   unfold WithHechler.Pair
