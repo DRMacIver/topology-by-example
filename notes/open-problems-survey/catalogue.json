@@ -55109,8 +55109,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.5, p. 686",
-      "axioms_or_forcing_note": "ZFC (generalizes the Reed-Zenor theorem for normal Moore spaces and weakens Question 3.4's countable paracompactness hypothesis).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Model 7a supplies a Q-set of size ℵ₁. In ZFC normality in place of δ-normality gives metrizability (Reed–Zenor).",
+      "status_notes": "A Prüfer surface over an uncountable Q-set is a counterexample in Model 7a. The positive consistency direction is not settled here.",
       "rank": 1829,
       "id": "TBE-OP-1829"
     },
@@ -117365,7 +117365,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 4.7, p. 21",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Michael’s closed subspace of Bing’s Example G is hereditarily metacompact and has covering dimension zero, but fails property C.",
       "rank": 4043,
       "id": "TBE-OP-4049"
     },
@@ -132203,8 +132203,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 8, p. 639",
-      "axioms_or_forcing_note": "ZFC (holds for countably paracompact collectionwise normal spaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. Fedorchuk records the case of countably paracompact collectionwise normal spaces.",
+      "status_notes": "Every closed subspace of an sf-C space is lf-C. In particular the lf-C property passes to closed subspaces.",
       "rank": 4570,
       "id": "TBE-OP-4593"
     },
@@ -136835,7 +136835,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 4.4 (pf-C), p. 20",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Bing’s Example G is pf-C. Its closed Michael subspace is metacompact and fails property C, hence fails pf-C.",
       "rank": 4736,
       "id": "TBE-OP-4767"
     },
@@ -136863,7 +136863,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 4.4 (sf-C), p. 20",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Every closed subspace of an sf-C space is lf-C and hence sf-C.",
       "rank": 4737,
       "id": "TBE-OP-4768"
     },
