@@ -51,6 +51,25 @@ theorem exists_default_book (ok : D.Ok M.carrier) {L : Book.Rule M} (hL : L.Foll
     let ⟨F₀, hf, h⟩ := hb α hα
     ⟨F₀, hf, h.2 hn⟩⟩
 
+/-- Interleave a test for retaining proposed names with a pair of rules at
+the free stages, reserving the non-successors for the tower. -/
+theorem exists_scheduled_pair (hGCH : GCHIn M.carrier)
+    (ok : D.Ok M.carrier) (hT : D.T = limitStages M.carrier)
+    {U L R : Book.Rule M} (hU : Book.IsRule U) (hL : L.Followable) (hR : R.Followable) :
+    ∃ B : Book M, IsTower D B ∧ B.Visits (U.keep L) ∧ B.Visits L ∧ B.Visits R ∧
+      ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T →
+        ∃ F ∈ fsNicePreorders M.carrier,
+          U B F (apply B.f β) β hβ ∨ L B F (apply B.f β) β hβ ∨ R B F (apply B.f β) β hβ := by
+  obtain ⟨raw, hr, hrf⟩ := Book.exists_list M
+  obtain ⟨B, hv, hw, ha, hl, hs⟩ := Book.exists_keeping_reserved_pair
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
+    (followable_tower ok) hr hrf hL hR hU true
+  refine ⟨B, fun β ht hβ ↦ hl β hβ ?_, ha rfl, hv, hw, fun β hβ ht ↦ ?_⟩
+  · exact fun γ hγ he ↦ (ZFSet.mem_sep.mp (hT ▸ ht : β ∈ limitStages M.carrier)).2 ⟨γ, hγ, he⟩
+  · obtain ⟨γ, hγ, he⟩ := exists_eq_of_notMem_limitStages hβ (hT ▸ ht)
+    obtain ⟨F, hF, h⟩ := hs β hβ fun hn ↦ hn γ hγ he
+    exact ⟨F, hF, h.imp_left And.right⟩
+
 /-- Interleave a test for retaining proposed names with a given rule at
 the free stages, reserving the non-successors for the tower. -/
 theorem exists_scheduled (hGCH : GCHIn M.carrier)
@@ -60,15 +79,10 @@ theorem exists_scheduled (hGCH : GCHIn M.carrier)
       ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T →
         ∃ F ∈ fsNicePreorders M.carrier,
           U B F (apply B.f β) β hβ ∨ L B F (apply B.f β) β hβ := by
-  obtain ⟨raw, hr, hrf⟩ := Book.exists_list M
-  obtain ⟨B, hv, ha, hl, hs⟩ := Book.exists_keeping_reserved_rule
-    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
-    (followable_tower ok) hr hrf hL hU true
-  refine ⟨B, fun β ht hβ ↦ hl β hβ ?_, ha rfl, hv, fun β hβ ht ↦ ?_⟩
-  · exact fun γ hγ he ↦ (ZFSet.mem_sep.mp (hT ▸ ht : β ∈ limitStages M.carrier)).2 ⟨γ, hγ, he⟩
-  · obtain ⟨γ, hγ, he⟩ := exists_eq_of_notMem_limitStages hβ (hT ▸ ht)
-    obtain ⟨F, hF, h⟩ := hs β hβ fun hn ↦ hn γ hγ he
-    exact ⟨F, hF, h.imp_left And.right⟩
+  obtain ⟨B, ht, hu, hl, -, hb⟩ := exists_scheduled_pair hGCH ok hT hU hL hL
+  refine ⟨B, ht, hu, hl, fun β hβ hn ↦ ?_⟩
+  obtain ⟨F, hF, h⟩ := hb β hβ hn
+  exact ⟨F, hF, h.imp_right or_self_iff.mp⟩
 
 /-- Schedule the acceptable names cofinally often, leaving unused free
 stages inactive. Only active free stages must satisfy the test. -/

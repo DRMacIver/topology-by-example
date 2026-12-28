@@ -65,6 +65,48 @@ theorem followable_constant {R : ZFSet.{u}} (hR : R ∈ M.carrier)
   followable_has (PureDelta0.eq 0 2).toPureFormula hR fun _ _ _ _ hK ↦
     ⟨R, subset_genericExtension _ hK.one_mem hR, hRs, rfl⟩
 
+/-- Interleave two rules and an optional test for retaining the proposed
+name. The test may refer to the ordinal or to the earlier order. -/
+theorem exists_keeping_reserved_pair (hpow : HasInjectionIn M.carrier
+      (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier))
+    {T : Rule M} (hT : T.Followable) {rst : ZFSet.{u}} (hr : rst ∈ M.carrier)
+    (hrf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) rst)
+    {R : Rule M} (hL : L.Followable) (hR : R.Followable)
+    {U : Rule M} (hU : IsRule U) (s : Bool) :
+    ∃ B : Book M, B.Visits L ∧ B.Visits R ∧ (s → B.Visits (U.keep L)) ∧
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
+        T B (apply rst α) (apply B.f α) α hα) ∧
+      ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) →
+        ∃ F ∈ fsNicePreorders M.carrier,
+          (s ∧ U B F (apply B.f α) α hα) ∨
+            L B F (apply B.f α) α hα ∨ R B F (apply B.f α) α hα := by
+  let K : Fin 3 → Rule M := fun i ↦
+    if i = 0 ∧ s then U.keep L else if i = 2 then R else L
+  have hK (i : Fin 3) : (K i).Followable := by
+    unfold K
+    split
+    · exact hL.keep hU
+    split
+    · exact hR
+    · exact hL
+  obtain ⟨B, hl, hs, hv⟩ := exists_kinds_book_reserved hpow hK hT hr hrf
+  refine ⟨B, ?_, ?_, fun he ↦ ?_, hl, fun α hα hn ↦ ?_⟩
+  · have h : B.Visits (K 1) := hv 1
+    simpa [K] using h
+  · have h : B.Visits (K 2) := hv 2
+    simpa [K] using h
+  · have h : B.Visits (K 0) := hv 0
+    simpa [K, he] using h
+  obtain ⟨i, F, hF, h⟩ := hs α hα hn
+  refine ⟨F, hF, ?_⟩
+  unfold K at h
+  split at h
+  · rename_i he
+    exact (Rule.keep_or h).imp (fun h ↦ ⟨he.2, h⟩) Or.inl
+  split at h
+  · exact .inr (.inr h)
+  · exact .inr (.inl h)
+
 /-- Interleave a given rule and an optional test for retaining the proposed
 name. The test may refer to the ordinal or to the earlier order. -/
 theorem exists_keeping_reserved_rule (hpow : HasInjectionIn M.carrier
@@ -78,25 +120,11 @@ theorem exists_keeping_reserved_rule (hpow : HasInjectionIn M.carrier
       ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) →
         ∃ F ∈ fsNicePreorders M.carrier,
           (s ∧ U B F (apply B.f α) α hα) ∨ L B F (apply B.f α) α hα := by
-  let K : Fin 2 → Rule M := fun i ↦ if i = 0 ∧ s then U.keep L else L
-  have hK (i : Fin 2) : (K i).Followable := by
-    unfold K
-    split
-    · exact hL.keep hU
-    · exact hL
-  obtain ⟨B, hl, hs, hv⟩ := exists_kinds_book_reserved hpow hK hT hr hrf
-  refine ⟨B, ?_, fun he ↦ ?_, hl, fun α hα hn ↦ ?_⟩
-  · have h : B.Visits (K 1) := hv 1
-    simpa [K] using h
-  · have h : B.Visits (K 0) := hv 0
-    simpa [K, he] using h
-  obtain ⟨i, F, hF, h⟩ := hs α hα hn
-  refine ⟨F, hF, ?_⟩
-  unfold K at h
-  split at h
-  · rename_i he
-    exact (Rule.keep_or h).imp_left fun h ↦ ⟨he.2, h⟩
-  · exact .inr h
+  obtain ⟨B, hv, -, hu, hl, hs⟩ :=
+    exists_keeping_reserved_pair hpow hT hr hrf hL hL hU s
+  refine ⟨B, hv, hu, hl, fun α hα hn ↦ ?_⟩
+  obtain ⟨F, hF, h⟩ := hs α hα hn
+  exact ⟨F, hF, h.imp_right or_self_iff.mp⟩
 
 /-- Specialisation to a first-order property of the given name. -/
 theorem exists_keeping_reserved (hpow : HasInjectionIn M.carrier
