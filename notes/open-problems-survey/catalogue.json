@@ -10975,12 +10975,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 29, Problem 6.1, p. 255",
-      "axioms_or_forcing_note": "ZFC (consistent counterexamples exist under CH or MA; ZFC status is open)",
-      "status_notes": "Open in ZFC as of 2026. Hart-van Mill and Tomita constructed consistent counterexamples (even finite or countable powers under MA_countable / CH), while a ZFC counterexample of sequentially compact topological groups with non-countably compact product remains open.",
+      "axioms_or_forcing_note": "CH suffices for a counterexample to countable compactness of the arbitrary product.",
+      "status_notes": "Under CH the product can fail to be countably compact, even for Boolean groups, with one factor for each free ultrafilter. Finite and countable products of sequentially compact spaces are sequentially compact by diagonal extraction, so a counterexample needs uncountably many factors. The examples of Hart-van Mill and Tomita concern finite powers of countably compact groups and do not apply here. No ZFC counterexample and no proof that a positive answer is consistent is recorded here. A ZFC counterexample would also settle TBE-OP-0011.",
       "rank": 271,
       "id": "TBE-OP-0271",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open ZFC problem; Hart-van Mill and Tomita gave consistent counterexamples under CH/MA_countable.",
+      "difficulty_reason": "CH gives a counterexample. A counterexample in ZFC would also refute the Scarborough-Stone problem for Tychonoff spaces (TBE-OP-0011).",
       "bounty": 180
     },
     {
