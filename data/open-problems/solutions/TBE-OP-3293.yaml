@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3293
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.alpha_four_not_alpha
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The countably compact group of TBE-OP-1571 is pseudocompact. Under CH the construction
+  captures arrays with a common limit by sequences converging to that limit whose row
+  indices tend to infinity. This gives α₄, whereas the array of coordinate vectors witnesses
+  failure of α₁. The consistency of the positive statement remains open.

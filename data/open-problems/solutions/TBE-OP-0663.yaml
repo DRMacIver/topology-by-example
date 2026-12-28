@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0663
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.frechet_not_metrizable
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH take the graph of Boolean characters on the Cantor group and allow countably many
+  changes among the ω₁ output coordinates. Thin arrays of points while keeping infinitely
+  many finite linear forms on each row that annihilate any finite selection. The resulting
+  characters preserve designated subsequences. The group is countably compact and
+  Fréchet–Urysohn, and the graph on finitely supported vectors is dense. The supports on
+  coordinate vectors defeat every list of row cutoffs, precluding a countable neighbourhood
+  base. The consistency of the positive statement remains open.

@@ -22111,7 +22111,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (Fréchet-Urysohn case), p. 691",
       "axioms_or_forcing_note": "ZFC (countably compact restriction of Malykhin's problem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under CH by a Boolean group obtained by extending a graph by a Σ-product. The consistency of the affirmative statement remains open.",
       "rank": 663,
       "id": "TBE-OP-0663"
     },
@@ -27916,7 +27916,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (sequential case), p. 691",
       "axioms_or_forcing_note": "ZFC (distinct from Malykhin's problem due to the countably compact hypothesis).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under CH, even for the Fréchet–Urysohn group of TBE-OP-0663. The consistency of the affirmative statement remains open.",
       "rank": 868,
       "id": "TBE-OP-0868"
     },
@@ -47821,7 +47821,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Questions 4.2 and 4.3(a), p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether countable compactness collapses the alpha_i hierarchy in Frechet-Urysohn groups.",
+      "status_notes": "No under CH by the countably compact group of TBE-OP-0663. No sequence converging to zero captures the tails of all the coordinate rows. The consistency of the affirmative statement remains open.",
       "rank": 1571,
       "id": "TBE-OP-1571"
     },
@@ -96292,7 +96292,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 4.2(b), p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; probes the effect of pseudocompactness on alpha_i convergence properties in groups.",
+      "status_notes": "No under CH, even for the countably compact group of TBE-OP-1571, which satisfies α₄. The consistency of the affirmative statement remains open.",
       "rank": 3293,
       "id": "TBE-OP-3293"
     },
