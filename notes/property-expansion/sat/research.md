@@ -835,5 +835,71 @@ Of the 439 compact Hausdorff candidates 153 have unconditional witnesses.
 A second solver replayed 1,351 sums. No further exact catalogue
 resolution emerged.
 
+## Chain deletions and the final projection
+
+On the [tree with chain deletions](../../../content/spaces/chain-deletions/index.md)
+the complement of a neighbourhood of infinity is countable, even
+after passing to the Gδ modification. This gives Lindelöfness there.
+In the original topology an antichain converges to infinity in any
+injective enumeration. Selection along an ultrafilter gives the strong
+Fréchet property. A diagonal construction along a single chain rules
+out a countable network modulo a compact cover.
+
+For [weakly σ-discrete spaces of countable extent](../../../content/theorems/weakly-sigma-discrete-countable-extent-imply-rothberger.md),
+cover successive layers using disjoint infinite sets of innings.
+After the previous layers are covered, the remaining part of the next
+layer is closed discrete, hence countable. This gives the Rothberger
+property. Other results in this batch concern point-finite refinements,
+cut points, open fibres and covers of almost P-spaces.
+
+At `89cdc4b50f` with the [listed recipes](recipes.txt), 73,018 profiles
+leave 184 positive and 30 negative single implications unsettled. The
+3,228 compatible positive pairs leave 8,947 positive and 1,232 negative
+conclusions before case splits. In the [final table](README.md) these
+fall to 8,941 and 1,228. We replayed selected conditional examples and
+exclusions from earlier searches on the final inputs, including both
+branches of all ten [case splits](audit/cases.csv). An independent pass
+checked each table entry against the support sets, the original clauses
+and those splits. The search of 339 outstanding existence questions
+and 15 questions about individual values found no further exact match.
+The search for conditional catalogue solutions also returned no new lead.
+
+The 652 prime irredundant clauses admit 421,917,079 assignments.
+Counting before and after projection agrees in all four combinations
+of compactness and Hausdorffness. Direct examples and finite sums give
+432,665 different assignments, including 153 of the 439 compact
+Hausdorff possibilities. Each satisfies the projection. A second solver
+replayed 1,351 finite sums including all the compact Hausdorff sums.
+
+### Outstanding questions
+
+The [five single questions without conditional evidence](#discrete-covers-paths-and-the-remaining-single-implications)
+persist. The four Dowker questions occur in both orders in the table.
+Some other questions left open here are the following.
+
+* Does every Q-space have the van Douwen D-property? The
+  [coded left ray](../../../content/spaces/coded-left-ray-omega-one/index.md)
+  gives a conditional counterexample. A search for Q-spaces, sets
+  that are Gδ and the D-property did not yield a ZFC answer.
+* Must a Lindelöf Q-space have size strictly below the continuum?
+  [Ivanyos, Problem 1.3](https://math-projects.elte.hu/media/works/457/report/report_2025_Q-spaces_Ivanyos_Janos.pdf#page=1)
+  asks about hereditarily Lindelöf Q-spaces under a separation
+  assumption. A search for cardinal bounds did not settle the
+  question here, even with a Hurewicz, γ or powerfully Lindelöf
+  hypothesis.
+* Does productive Lindelöfness imply the Menger property, or even
+  the Hurewicz property, in ZFC? The
+  [conditional results](audit/single-open.csv) concern arbitrary
+  Lindelöf partners. Variants with restrictions on the space or
+  its partners require separate care.
+* Can a Toronto space contain a Cantor set? The
+  [cardinal bounds](#cantor-subspaces-countable-layers-and-compact-witnesses)
+  leave the unrestricted ZFC question open here.
+* Of the 286 unresolved compact Hausdorff assignments, 134 require a
+  small diagonal and forbid a regular Gδ-diagonal. Any such example
+  would answer the [compact small diagonal problem](../../../content/problems/compact-small-diagonal-metrization.md)
+  negatively. All 134 require that the Gδ modification fail to be
+  Lindelöf.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

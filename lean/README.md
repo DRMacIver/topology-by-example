@@ -431,6 +431,19 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   The `SplitOrdinal`, `SignedRanks` and `CodedRight` files separate
   cover, sequence and countability properties.
 
+* `Spaces/ChainDeletion` and `ChainDiagonal` separate strong Fréchet
+  selection and a Lindelöf Gδ modification from Lindelöf Σ.
+  `CantorCountableLayer`, `SignedExtensions`, `UntippedRightRays`,
+  `LowerTubes` and `LowerTubesLindelof` give further tests for
+  countable covers and refinements.
+* `Theorems/BasicSetCovers`, `AlmostPBasicCovers`, `AlmostPCompactOuter`,
+  `NodecBasicCovers`, `WeaklyDiscreteRothberger`, `PointFiniteDevelopment`,
+  `AntiUrysohnPartitions`, `CutPointCompacta` and `CutPointForks`
+  relate covering and separation conditions.
+  `Operators/UncountableDuplicateQuasiRegular` treats duplicates.
+  `Theorems/OpenFibres`, `OpenFibreActions` and `Spaces/GolombFibres`
+  study functions and homeomorphisms using open fibres.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
