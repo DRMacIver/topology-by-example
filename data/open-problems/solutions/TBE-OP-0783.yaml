@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0783
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileFourFibre.op783
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Use the CH pair of nonmetrizable split intervals from TBE-OP-0580. The product is
+  perfectly normal and projects to the plane with finite metrizable fibres. Curry any
+  continuous map into a metric space in each variable. Neither curried map can embed a
+  nonmetrizable compactum in a metrizable function space. Two pairs witnessing
+  noninjectivity give a four-point rectangle with constant image. This gives the negative CH
+  direction, also known from Filippov’s example, and leaves positive consistency open.
