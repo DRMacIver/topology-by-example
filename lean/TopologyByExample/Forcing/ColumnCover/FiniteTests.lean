@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ColumnCover.Supports
+public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.Model.Elements
 
@@ -16,6 +17,8 @@ Suppose every unbounded set of columns covers each finite test by a single colum
 after throwing out the rows met by a finite supplement. This is a catching property
 with spines, since the union of finitely many tests is again a test. We can therefore
 preserve it through extensions which preserve catching for such families.
+To allow stages adding Q-sets, we can also start with labelled columns. We then
+require a common supplement for all neighbourhoods of a single chosen label.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -29,7 +32,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
-  {W I r E A : ZFSet.{u}}
+  {W I r E A Z F : ZFSet.{u}}
 
 /-- Countable directed families of tests have spines. For each finite collection of
 tests we ask for one test whose occurrence in a row implies all their occurrences. -/
@@ -63,10 +66,30 @@ def CoversFinite (N : Set ZFSet.{u}) [TransitiveModel N] (W A : ZFSet.{u}) : Pro
     ∃ K ∈ finSubsetsIn N (aleph1In N), ∀ L ∈ finSubsetsIn N A,
       (∀ d ∈ L, ¬ MeetsColumn W d K) → ∃ b ∈ Y, ∀ d ∈ L, ZFSet.pair d b ∈ W
 
-/-- A preservation criterion for covering finite tests. -/
-theorem CoversFinite.of_keepsSpined (h : CoversFinite N W A) (hW : W ∈ N) (hA : A ∈ N)
+/-- Finite tests with a common supplement for a neighbourhood basis of a label. -/
+def CoversFiniteLabelled (N : Set ZFSet.{u}) [TransitiveModel N] (W A Z F : ZFSet.{u}) : Prop :=
+  ∀ Y ∈ N, Y ⊆ ZFSet.prod (aleph1In N) Z →
+    (∀ β ∈ aleph1In N, ∃ b y, ZFSet.pair b y ∈ Y ∧ β ∈ b) →
+    ∃ b y, ZFSet.pair b y ∈ Y ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
+      ∀ U ∈ F, Avoids U y → ∀ L ∈ finSubsetsIn N A, (∀ d ∈ L, ¬ MeetsColumn W d K) →
+        ∃ b' y', ZFSet.pair b' y' ∈ Y ∧ (∀ d ∈ L, ZFSet.pair d b' ∈ W) ∧ Avoids U y'
+
+/-- A spined family caught with labels is still caught in the larger model.
+We may forget the labels at the end. -/
+def KeepsSpinedLabels (N N' : Set ZFSet.{u}) [TransitiveModel N] (I Z F : ZFSet.{u}) : Prop :=
+  ∀ r ∈ N, ∀ E ∈ N, (∀ e ∈ E, e ⊆ I) → Spined N (aleph1In N) I r E →
+    CatchesLabelled (aleph1In N) Z F r E N → Catches (aleph1In N) r E N'
+
+omit [TransitiveModel N'] in
+theorem KeepsSpined.labels (h : KeepsSpined N N' I) (hZ : ∅ ∈ Z) (hF : ∅ ∈ F) :
+    KeepsSpinedLabels N N' I Z F :=
+  fun r hr E hE hEI hs hc ↦ h r hr E hE hEI hs (hc.catches hZ hF)
+
+/-- A labelled preservation criterion for covering finite tests. -/
+theorem CoversFiniteLabelled.of_keepsSpined (h : CoversFiniteLabelled N W A Z F)
+    (hW : W ∈ N) (hA : A ∈ N)
     (hAc : IsCountableIn N A) (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N)
-    (hp : KeepsSpined N N' (finSubsetsIn N A)) : CoversFinite N' W A := by
+    (hp : KeepsSpinedLabels N N' (finSubsetsIn N A) Z F) : CoversFinite N' W A := by
   let O := aleph1In N
   let I := finSubsetsIn N A
   let r := ZFSet.pairSep (fun b L ↦ ∀ d ∈ L, ZFSet.pair d b ∈ W) O I
@@ -96,17 +119,18 @@ theorem CoversFinite.of_keepsSpined (h : CoversFinite N W A) (hW : W ∈ N) (hA 
         ((hm d).mpr (Set.mem_biUnion hL hd))⟩⟩
     obtain ⟨L, hL, hd⟩ := Set.mem_iUnion₂.mp ((hm d).mp hd)
     exact (hK L (hSI L hL)).mp (hSe L hL) d hd
-  have hc : Catches O r E N := by
+  have hc : CatchesLabelled O Z F r E N := by
     intro Y hY hYO hYu
-    obtain ⟨K, hK, h⟩ := h Y hY hYO hYu
+    obtain ⟨b, y, hy, K, hK, h⟩ := h Y hY hYO hYu
     have hKN := trans hF hK
     let e := ZFSet.sep (fun L ↦ ∀ d ∈ L, ¬ MeetsColumn W d K) I
     have he : e ∈ N := sep_mem_of_definable (by unfold MeetsColumn; tvdef) hI
-    refine ⟨e, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hI).mpr ⟨he, ZFSet.sep_subset⟩, K, hK,
-      fun L hL ↦ ZFSet.mem_sep.trans (and_iff_right hL)⟩, fun L hL ↦ ?_⟩
+    refine ⟨b, y, hy, e, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hI).mpr
+      ⟨he, ZFSet.sep_subset⟩, K, hK, fun L hL ↦ ZFSet.mem_sep.trans (and_iff_right hL)⟩,
+        fun U hU ha L hL ↦ ?_⟩
     obtain ⟨hLI, hL⟩ := ZFSet.mem_sep.mp hL
-    obtain ⟨b, hb, h⟩ := h L hLI hL
-    exact ⟨b, hb, pair_mem_pairSep.mpr ⟨hYO hb, hLI, h⟩⟩
+    obtain ⟨b', y', hb, h, ha⟩ := h U hU ha L hLI hL
+    exact ⟨b', y', hb, pair_mem_pairSep.mpr ⟨(ZFSet.pair_mem_prod.mp (hYO hb)).1, hLI, h⟩, ha⟩
   unfold CoversFinite
   rw [h1, finSubsetsIn_eq_of_subset hN hO, finSubsetsIn_eq_of_subset hN hA]
   intro Y hY hYO hYu
@@ -115,6 +139,30 @@ theorem CoversFinite.of_keepsSpined (h : CoversFinite N W A) (hW : W ∈ N) (hA 
   refine ⟨K, hK, fun L hL havoid ↦ ?_⟩
   obtain ⟨b, hb, h⟩ := h L ((hKe L hL).mpr havoid)
   exact ⟨b, hb, (pair_mem_pairSep.mp h).2.2⟩
+
+/-- A single label imposes no extra condition on the supplement. -/
+theorem CoversFinite.with_empty_label (h : CoversFinite N W A) :
+    CoversFiniteLabelled N W A {∅} F := by
+  intro Y hY hYp hu
+  have h0 := empty_mem N
+  let U := ZFSet.sep (fun b ↦ ZFSet.pair b ∅ ∈ Y) (aleph1In N)
+  have hU : U ∈ N := sep_mem_of_definable (by tvdef) aleph1In_mem
+  have hu' (β) (hβ : β ∈ aleph1In N) : ∃ b ∈ U, β ∈ b := by
+    obtain ⟨b, y, hb, hβb⟩ := hu β hβ
+    obtain ⟨hbO, hy⟩ := ZFSet.pair_mem_prod.mp (hYp hb)
+    exact ⟨b, ZFSet.mem_sep.mpr ⟨hbO, ZFSet.mem_singleton.mp hy ▸ hb⟩, hβb⟩
+  obtain ⟨b, hb, -⟩ := hu' ∅ zero_mem_aleph1
+  obtain ⟨K, hK, h⟩ := h U hU ZFSet.sep_subset hu'
+  refine ⟨b, ∅, (ZFSet.mem_sep.mp hb).2, K, hK, fun _ _ ha L hL hl ↦ ?_⟩
+  obtain ⟨b', hb', hhit⟩ := h L hL hl
+  exact ⟨b', ∅, (ZFSet.mem_sep.mp hb').2, hhit, ha⟩
+
+/-- A preservation criterion for covering finite tests. -/
+theorem CoversFinite.of_keepsSpined (h : CoversFinite N W A) (hW : W ∈ N) (hA : A ∈ N)
+    (hAc : IsCountableIn N A) (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N)
+    (hp : KeepsSpined N N' (finSubsetsIn N A)) : CoversFinite N' W A :=
+  h.with_empty_label.of_keepsSpined hW hA hAc hN h1
+    (hp.labels (ZFSet.mem_singleton.mpr rfl) (ZFSet.mem_singleton.mpr (Eq.refl ∅)))
 
 /-- For a matrix with bounded misses, covering finite tests below each countable cut
 suffices for the full column covering property. -/
