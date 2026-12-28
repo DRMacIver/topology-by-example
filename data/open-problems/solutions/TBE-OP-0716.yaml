@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0716
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricQDiamond.op0716
+forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+points: 90
+notes: >-
+  Pearl notes a V=L result of Reed. Here diamond for stationary systems gives the stronger
+  conclusion of σ-closed-discreteness. At a regular cardinal predict closed-set labels on a
+  stationary set of bad initial segments and use pressing down. At a singular cardinal close
+  points under the centers of separating balls, producing small pieces with closed unions.
+  The ZFC question remains open.
