@@ -3496,6 +3496,7 @@ public import TopologyByExample.Forcing.TightnessModels.FamilyTasks
 public import TopologyByExample.Forcing.TightnessModels.IncreasingEnumeration
 public import TopologyByExample.Forcing.TightnessModels.Iterate
 public import TopologyByExample.Forcing.TightnessModels.IterateLines
+public import TopologyByExample.Forcing.TightnessModels.LargeCover
 public import TopologyByExample.Forcing.TightnessModels.LateSlaloms
 public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 public import TopologyByExample.Forcing.TightnessModels.LevelQSets
