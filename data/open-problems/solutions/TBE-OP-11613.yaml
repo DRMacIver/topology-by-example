@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11613
+resolution: proved
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenTree.op11613
+points: 180
+notes: >-
+  The construction adapts the idea of dense attachments in Deklan Webster’s
+  marker tree. To preserve total separation, label a point by the largest
+  m for which copies of the binary sequences with at most m ones can
+  converge uniformly into every clopen neighbourhood while avoiding an
+  ordinary neighbourhood. Two nested arrays of complete Erdős spaces
+  realize these labels. Only the outer roots have finite labels, and each
+  occurs exactly once. The roots are dense in a closed subspace of a
+  countable product of Polish spaces, so fixing them forces rigidity.

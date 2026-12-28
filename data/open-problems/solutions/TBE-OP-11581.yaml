@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11581
+resolution: equivalent
+equivalent_to: TBE-OP-0086
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11581
+points: 60
+notes: >-
+  Use one binary test per discrete closed family. The weak C property and weak infinite
+  dimension coincide for each factor and for their product. The partition version of weak
+  infinite dimension follows from the existing CoverTests comparison. The coincidence of the
+  classes w-m-C with weak infinite dimension is reported in the abstract of V. V. Fedorchuk
+  and E. V. Osipov (2008), doi:10.1016/j.topol.2007.11.007. The target question remains
+  open.

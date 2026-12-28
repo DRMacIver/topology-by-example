@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2376
+resolution: proved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BalancedCosets.op2376
+points: 60
+notes: >-
+  Yes in ZFC. This answers Arhangel'skii and Tkachenko, Topological
+  Groups and Related Structures (2008), Open Problem 10.3.5, p. 722.
+  The fibres of the perfect map to a metrizable space are countably
+  tight compacta. Lift their countable π-character to the coset
+  space. For each π-basic open set at the identity coset choose a
+  translate aU mapping into it. By ω-balance, countably many identity
+  neighbourhoods suffice to refine U under all conjugations. Varying
+  the π-basic set gives a common countable family whose translates
+  map to local bases everywhere. A Lindelöf argument now gives a
+  countable base.

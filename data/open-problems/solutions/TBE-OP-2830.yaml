@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2830
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DensityReduction.op2830
+points: 60
+notes: >-
+  Yes in ZFC. Apply the full bound of TBE-OP-1960. Cantor's theorem
+  gives α⁺ ≤ 2^α, so the same argument covers the successor case.
+  Source of the question, Comfort's Question 3H.1 (Tkachenko)
+  in Open Problems in Topology (1990), Ch. 21, p. 333.

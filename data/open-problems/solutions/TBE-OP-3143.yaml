@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3143
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiDouble.op3143
+points: 60
+notes: >-
+  The same ZFC example as in TBE-OP-0830 works for every positive even
+  iterate. The matching condition on X uses a sequence of points, a
+  sequence of continuous tests and a real code at each index. Pass it
+  to Cₚ(Cₚ(X)) by replacing the marked functions by evaluations, encoding
+  the new points by real codes and countable sequences of old points,
+  and determining the new tests at those points by countably many old
+  tests. Applying the obstruction after 1010 such steps rules out a
+  dense subspace of countable pseudocharacter in the 2022nd iterate.

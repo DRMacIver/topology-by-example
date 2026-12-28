@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1819
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Matveev.op1819
+points: 60
+notes: >-
+  Yes in ZFC. The boundary in the example for TBE-OP-1383 is itself
+  closed discrete of size continuum. The compact cube layers have
+  cardinality strictly above continuum, so the small ambient cardinality
+  restriction of Levy and Matveev, Weak extent in normal spaces,
+  Corollary 2 does not apply.

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0260
+resolution: equivalent
+equivalent_to: TBE-OP-0182
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Blumberg.op0260_iff_op0182
+points: 180
+notes: >-
+  Weiss's Questions A1 and A2 are equivalent for each infinite exponent.
+  An irreducible map of the Cantor space onto the unit interval gives
+  one direction by lifting dense sets along a section. For the reverse
+  direction, split a convergent sequence into a convergent subsequence
+  and a closed discrete summand. The continuous bijection back preserves
+  the same lifting property in all powers. Taking countable powers
+  gives Baire space over Cantor space. Baire space embeds densely in
+  the interval. The common existence question remains open here.

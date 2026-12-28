@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0816
+resolution: equivalent
+equivalent_to: TBE-OP-0041
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpDiagonal.equivalent
+points: 180
+notes: >-
+  Formalizes the compact case of V. V. Tkachuk, Small diagonal of X and
+  calibers of Cp(X), Topology and its Applications 251 (2019), 10–17,
+  DOI 10.1016/j.topol.2018.10.011. Caliber gives one continuous function
+  separating uncountably many pairs with a uniform gap. Conversely, fix
+  the finite list of rational targets on an uncountable subfamily of
+  basic open sets. Small diagonal and compactness let us thin it until
+  the different coordinate projections have disjoint closures. Urysohn's
+  lemma now interpolates all targets at once. This identifies the two
+  metrizability questions in ZFC. The survivor has a positive consistency
+  result under CH.
