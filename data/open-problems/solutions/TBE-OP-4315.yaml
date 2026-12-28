@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4315
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredMobi.op4315
+forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+points: 30
+notes: >-
+  Under diamond for stationary systems and GCH every normal T₁ scattered developable space
+  is metrizable. Partition it using a development into countably many closed discrete
+  layers. The first-countable collectionwise Hausdorff theorem and normality yield a
+  σ-discrete base. An open continuous image of a scattered metrizable space under a map with
+  compact fibres is scattered and developable. Induction makes every space in this MOBI
+  class metrizable and scattered. Its identity map witnesses membership in the first
+  generation. Bennett and Chaber already note that MOBI₄ is the class of metrizable spaces
+  if every normal Moore space is metrizable. The hypotheses here suffice for the scattered
+  class. The ZFC question remains open.

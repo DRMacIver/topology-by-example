@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0597
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileCdhSequence.op597
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points_waived: true
+points: 0
+notes: >-
+  Arhangel’skiĭ and van Mill (On the cardinality of countable dense homogeneous spaces,
+  Proc. Amer. Math. Soc. 141 (2013), p. 4032) state that every countable dense homogeneous
+  compactum is first countable if 2^ω < 2^ω₁, which answers the question under CH. The proof
+  here uses their bound of continuum on the cardinality of such spaces, formalised by Lucas
+  Wiman for TBE-OP-4305. Under CH the library bound for compact Hausdorff spaces failing
+  sequential compactness then gives sequential compactness. The points are waived since this
+  is a short corollary of that theorem. The ZFC question remains open.

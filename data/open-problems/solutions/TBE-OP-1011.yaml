@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1011
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileScatteredSquare.op1011
+points: 60
+notes: >-
+  Take the product of Cantor space with the double arrow. Distinct jump pairs in the square
+  of the double arrow form a discrete set. Tag compact scattered subspaces of Cantor space
+  of arbitrarily high countable rank by distinct such pairs. Their sum is locally compact
+  and scattered, with every countable derivative nonempty and empty derivative at ω₁. Each
+  point has countable rank. This refutes the single global bound even in the locally compact
+  case.
