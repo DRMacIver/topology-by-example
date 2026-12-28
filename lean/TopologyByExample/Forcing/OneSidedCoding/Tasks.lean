@@ -71,32 +71,26 @@ theorem taskPoset_subset {T : ZFSet.{u}} (hT : T ∈ (taskPoset W hI hB hA he hc
   · rw [taskPoset_code h] at hT; exact codeP_subset hT
   · rw [taskPoset_thin h] at hT; exact (thinPoset_mem.mp hT).subset
 
-/-- The forcing is row preserving. -/
-theorem taskPoset_rowPreserving (hi : IsIndex W I) :
-    RowPreserving W (taskPoset W hI hB hA he hc hg) := by
+/-- A task either uses the code of a tower of length `ω₁`, or has finite decisions.
+This includes the fallback when the index ordinal became countable. -/
+theorem taskPoset_cases (hi : IsIndex W I) {Φ : ForcingPoset W → Prop}
+    (hcode : ∀ Y : ZFSet.{u}, ∀ hY : Y ∈ W, Setting W B A e Y →
+      Φ (codePoset W aleph1In_mem hB hA he hY))
+    (hfin : ∀ Q, FinitelyDecisive W Q → Φ Q) : Φ (taskPoset W hI hB hA he hc hg) := by
   by_cases h : ∅ ∈ c
   · rw [taskPoset_code h]
     by_cases ht : IsCode e ∧ IsTower W I B A .unbounded
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
-      exact codePoset_rowPreserving
-    · exact PartitionPromise.rowPreserving_of_finitelyDecisive (codePoset_single ht)
+      exact hcode _ _ ⟨hB, hA, he, target_mem hI hc hg, ht.1, ht.2⟩
+    · exact hfin _ (codePoset_single ht)
   · rw [taskPoset_thin h]
-    exact PartitionPromise.rowPreserving_of_finitelyDecisive (thinPoset_finitelyDecisive _ _)
+    exact hfin _ (thinPoset_finitelyDecisive _ _)
 
-/-- The forcing gives bounding extensions. -/
-theorem taskPoset_bounding (hi : IsIndex W I) {Q : ForcingPoset W}
-    (hQ : Q = taskPoset W hI hB hA he hc hg) {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
-    Different.Bounding W (genericExtension W Q.P G) := by
-  by_cases h : ∅ ∈ c
-  · rw [taskPoset_code h] at hQ
-    subst hQ
-    by_cases ht : IsCode e ∧ IsTower W I B A .unbounded
-    · obtain rfl := ht.2.eq_aleph1 hI hB hi
-      exact codePoset_bounding hG
-    · exact ((codePoset_single ht).slalom hG).bounding
-  · rw [taskPoset_thin h] at hQ
-    subst hQ
-    exact ((thinPoset_finitelyDecisive _ _).slalom hG).bounding
+/-- The forcing is row preserving. -/
+theorem taskPoset_rowPreserving (hi : IsIndex W I) :
+    RowPreserving W (taskPoset W hI hB hA he hc hg) :=
+  taskPoset_cases hi (fun _ _ _ ↦ codePoset_rowPreserving)
+    fun _ ↦ PartitionPromise.rowPreserving_of_finitelyDecisive
 
 end Poset
 
@@ -222,6 +216,18 @@ theorem supplies_task {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
         Φ N ((taskData D).poset N.carrier hN hc hg)) : Supplies (taskSpec D hb) Φ :=
   (taskData D).supplies_spec hb fun _ hN ↦ h _ hN (isIndex_of_subset hN)
 
+/-- For a property shared by all finitely decisive forcings, it is enough to check the
+coding poset in each extension with a valid tower. -/
+theorem supplies_task_of_code {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hfin : ∀ N Q, FinitelyDecisive N.carrier Q → Φ N Q)
+    (hcode : ∀ N : CTM.{u}, ∀ Y, ∀ S : Setting N.carrier D.B D.A D.e Y,
+      Φ N (codePoset N.carrier aleph1In_mem S.memB S.memA S.meme S.memY)) :
+    Supplies (taskSpec D hb) Φ :=
+  supplies_task D hb fun N hN hi _ _ hc hg ↦
+    taskPoset_cases (hB := hN D.memB) (hA := hN D.memA) (he := hN D.meme)
+      (hI := hN aleph1In_mem) (hc := hc) (hg := hg) (Φ := Φ N) hi
+      (fun Y _ ↦ hcode N Y) (hfin N)
+
 /-- The iterands for the tasks are row preserving. -/
 theorem supplies_task_rowPreserving :
     Supplies (taskSpec D hb) fun N Q ↦ RowPreserving N.carrier Q :=
@@ -235,8 +241,8 @@ theorem supplies_task_isPicIn : Supplies (taskSpec D hb) fun N Q ↦ IsPicIn N.c
 
 /-- The iterands for the tasks give bounding extensions. -/
 theorem supplies_task_givesBounding : Supplies (taskSpec D hb) GivesBounding :=
-  supplies_task D hb fun _ _ hi _ _ hc hg _ hH ↦
-    taskPoset_bounding (hc := hc) (hg := hg) hi rfl hH
+  supplies_task_of_code D hb (fun _ _ hd _ h ↦ (hd.slalom h).bounding)
+    fun _ _ _ _ h ↦ codePoset_bounding h
 
 /-- The conditions of the iterands for the tasks are small. -/
 theorem supplies_task_small :

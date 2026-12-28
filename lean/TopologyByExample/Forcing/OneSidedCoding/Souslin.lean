@@ -66,7 +66,7 @@ private theorem exists_level_one {Q : ForcingPoset M.carrier}
     { le := fun a b ↦ a.val ⊆ b.val
       le_refl := fun _ _ h ↦ h
       le_trans := fun _ _ _ h k _ hz ↦ k (h hz) }
-  obtain ⟨y, -, t, ht, htr, htF, hdec⟩ := S.coding.exists_decided (σ := σ) (p := r)
+  obtain ⟨y, -, h⟩ := S.decide_front (σ := σ) (r := r)
     (Γ := fun y s ↦ ZFSet.pair s y.val ∈ E) (fun y s hs hsr ↦ by
       obtain ⟨t, ht, z, hz, hyz, h⟩ := hE.dense s ((hle _ _).mpr ⟨hs, hp, fun _ h ↦ hrp (hsr h)⟩)
         y.val y.property.1
@@ -74,12 +74,8 @@ private theorem exists_level_one {Q : ForcingPoset M.carrier}
       exact ⟨⟨z, hz, fun _ h ↦ hyz (y.property.2 h)⟩, hyz, t, ht, hts, h⟩)
     (fun y z s t h hyz ht hts ↦ hE.up _ _ _ z.property.1
       (hE.down _ _ _ h ((hle _ _).mpr ⟨ht, ((hle _ _).mp (Q.le_refl _ (hE.sub _ _ h).1)).1, hts⟩))
-        hyz) hr (fun _ h ↦ h) (front_mem S.meme hrV K) front_subset
-    (fun k hk ↦ (ZFSet.mem_sep.mp hk).2) ⟨x, hx, fun _ h ↦ h⟩
-  refine ⟨y.val, y.property.1, y.property.2, t, ht, htr, fun k hk hkK hf ↦ ?_,
-    fun s hs hst hsK ↦ hdec s hs hst hsK.front⟩
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  exact htF _ (mem_front.mpr ⟨zfNat_subset_iff.mp hkK, hf⟩)
+        hyz) hr K ⟨x, hx, fun _ h ↦ h⟩
+  exact ⟨y.val, y.property.1, y.property.2, h⟩
 
 /-- Beyond some countable level all nodes can be put into the set, for all numbers. -/
 private theorem exists_level_all {Q : ForcingPoset M.carrier}
@@ -145,7 +141,7 @@ private theorem exists_bounded {Q : ForcingPoset M.carrier}
   have hent (i : ℕ) : ZFSet.pair (zfNat i) (apply f (zfNat i)) ∈ f :=
     pair_apply_mem (isFunction_of_isFunc hL.func)
       ((dom_eq_of_isFunc hL.func).symm ▸ zfNat_mem_omega i)
-  obtain ⟨q, hq, hqp, -, hfus⟩ := S.fusion hm (hstep θ N hm (hN c₀ (by simp))) hR hp hpN
+  obtain ⟨q, hq, hqp, hfus⟩ := S.fusion_decided hm (hstep θ N hm (hN c₀ (by simp))) hdec hR hp hpN
     (fun i r hrN hr hrp ↦ by
       obtain ⟨γ, hγN, hγ⟩ := hm.pick (hlev [r] (.cons ⟨hrN, hr⟩ .nil)) (by
         obtain ⟨γ, hγ, h⟩ := S.exists_level_all hle hT hTS hE hp hr hrp
@@ -154,24 +150,15 @@ private theorem exists_bounded {Q : ForcingPoset M.carrier}
       obtain ⟨y, hyN, hyT, hye, hγy⟩ := hL.low γ hγN hγ1 i
       have heT := apply_mem_codomain hL.func (zfNat_mem_omega i)
       have hyE : sec (Cnd M.carrier B A e Y) E y ∈ N := hsec [y] (.cons ⟨hyN, hyT⟩ .nil)
-      have hDN : ZFSet.sep (fun z ↦ ∃ K ∈ ZFSet.omega.{u}, ∃ r ∈ Cnd M.carrier B A e Y,
-          z = ZFSet.pair K r ∧ Decides (Cnd M.carrier B A e Y) e
-            (sec (Cnd M.carrier B A e Y) E y) K r)
-          (ZFSet.prod ZFSet.omega (Cnd M.carrier B A e Y)) ∈ N :=
-        hdec [sec (Cnd M.carrier B A e Y) E y] (.cons ⟨hyE, (mem_powersetIn hC).mpr
-          ⟨hm.trans hyE, ZFSet.sep_subset⟩⟩ .nil)
-      refine ⟨_, hDN, ZFSet.sep_subset, fun K ↦ ?_,
-        fun K r' _ hr' _ ↦ ⟨0, fun s hs hsr hsK _ ↦ ?_⟩⟩
+      refine ⟨_, hyE, ZFSet.sep_subset, fun s hs ↦ ?_, fun K ↦ ?_⟩
+      · obtain ⟨hs, hsy⟩ := ZFSet.mem_sep.mp hs
+        exact hRi.mpr ⟨zfNat_mem_omega i, hs, _, heT, hent i, hE.up _ _ _ heT hsy hye⟩
       · obtain ⟨t, ht, h₁, h₂, h₃⟩ := hγ y hyT hγy _ (zfNat_mem_omega K)
-        exact ⟨t, ht, h₁, h₂, pair_mem_sec.mpr ⟨zfNat_mem_omega K, ht,
-          fun s hs hst hsK ↦ ZFSet.mem_sep.mpr ⟨hs, h₃ s hs hst hsK⟩⟩⟩
-      · exact hRi.mpr ⟨zfNat_mem_omega i, hs, _, heT, hent i, hE.up _ _ _ heT
-          (ZFSet.mem_sep.mp ((pair_mem_sec.mp hr').2.2 s hs hsr hsK)).2 hye⟩) 0
+        exact ⟨t, ht, h₁, h₂, fun s hs hst hsK ↦ ZFSet.mem_sep.mpr ⟨hs, h₃ s hs hst hsK⟩⟩)
   refine ⟨q, (hle _ _).mpr ⟨hq, hp, hqp⟩, δ, hL.level, hL.bounded hE fun i s hs ↦ ?_⟩
-  obtain ⟨m, r, -, -, hqr, -, hdec⟩ := hfus i
   obtain ⟨hs, -, hsq⟩ := (hle _ _).mp hs
-  obtain ⟨t, ht, hts, htm⟩ := S.exists_total_le hs m
-  obtain ⟨-, -, x, -, hx, h⟩ := hRi.mp (hdec t ht (fun _ h ↦ hqr (hsq (hts h))) htm)
+  obtain ⟨t, ht, hts, htR⟩ := hfus i s hs hsq
+  obtain ⟨-, -, x, -, hx, h⟩ := hRi.mp htR
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
   exact ⟨t, (hle _ _).mpr ⟨ht, hs, hts⟩, h⟩
 

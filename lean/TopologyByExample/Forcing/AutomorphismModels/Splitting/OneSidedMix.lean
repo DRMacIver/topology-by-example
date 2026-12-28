@@ -56,28 +56,10 @@ theorem supplies_task_keepsEscape :
     Supplies (taskSpec D hb) fun N Q ↦ KeepsEscape N.carrier Q :=
   (supplies_task_rowPreserving D hb).mono fun _ _ h ↦ h.keepsEscape
 
-/-- The forcing for a task preserves Souslin trees. -/
-theorem taskPoset_souslin (N : CTM.{u}) {I B A e c g W : ZFSet.{u}} {hI : I ∈ N.carrier}
-    (hi : BoundedQSet.IsIndex N.carrier I) {hB : B ∈ N.carrier} {hA : A ∈ N.carrier}
-    {he : e ∈ N.carrier} {hc : c ∈ N.carrier} {hg : g ∈ N.carrier} {Q : ForcingPoset N.carrier}
-    (hQ : Q = taskPoset N.carrier hI hB hA he hc hg) (hW : W ∈ N.carrier)
-    (hWS : IsBinarySouslinTreeIn N.carrier W) {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
-    IsBinarySouslinTreeIn (N.extend Q hH).carrier W := by
-  by_cases h : ∅ ∈ c
-  · rw [taskPoset_code h] at hQ
-    subst hQ
-    by_cases ht : BoundedQSet.IsCode e ∧ BoundedQSet.IsTower N.carrier I B A .unbounded
-    · obtain rfl := ht.2.eq_aleph1 hI hB hi
-      exact codePoset_souslin N hW hWS hH
-    · exact (codePoset_single ht).souslin N hW hWS hH
-  · rw [taskPoset_thin h] at hQ
-    subst hQ
-    exact (thinPoset_finitelyDecisive _ _).souslin N hW hWS hH
-
 /-- The iterands for the tasks preserve Souslin trees. -/
 theorem supplies_task_preservesSouslin : Supplies (taskSpec D hb) PreservesSouslin :=
-  supplies_task D hb fun N _ hi _ _ hc hg _ hH _ hW hWS ↦
-    taskPoset_souslin N hi (hc := hc) (hg := hg) rfl hW hWS hH
+  supplies_task_of_code D hb (fun N _ hd _ hH _ hW hWS ↦ hd.souslin N hW hWS hH)
+    fun N _ _ _ hH _ hW hWS ↦ codePoset_souslin N hW hWS hH
 
 /-- The iteration which uses the forcing for the task, with one-sided codes, at the stages with a
 task, and the iterands of `T` at the others. -/

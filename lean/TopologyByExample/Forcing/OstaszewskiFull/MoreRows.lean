@@ -15,7 +15,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.OstaszewskiFull.Meets
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 
@@ -42,12 +41,6 @@ open TransitiveModel SubOstaszewski ProperIteration PartitionForcing PartitionPr
   UniverseProfile
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}}
-
-/-- Finitely decisive posets keep full systems. -/
-theorem SubOstaszewski.keepsFull_of_finitelyDecisive {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (hQ : FinitelyDecisive N.carrier Q) : KeepsFull N Q :=
-  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense (FinitelyDecisive.meeting hQ) hT h hf hH
-    (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- The iterands of the forcing with promises keep full systems. -/
 theorem SubOstaszewski.supplies_promise_keepsFull (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
