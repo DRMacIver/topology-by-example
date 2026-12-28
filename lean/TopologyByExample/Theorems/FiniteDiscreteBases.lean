@@ -81,27 +81,4 @@ theorem noetherian_of_pointFinite (hb : HasPointFiniteBase X) : NoetherianSpace 
 
 end NoInfiniteDiscreteSubspace
 
-/-- All open sets are finite unions from a countable base. -/
-theorem countablyManyOpenSets_of_noetherian [NoetherianSpace X] [SecondCountableTopology X] :
-    CountablyManyOpenSets X := by
-  classical
-  let B := countableBasis X
-  have : Countable B := (countable_countableBasis X).to_subtype
-  let f : Finset B → Opens X := fun s ↦ ⟨⋃ b ∈ s, (b : Set X),
-    isOpen_biUnion fun b _ ↦ isOpen_of_mem_countableBasis b.property⟩
-  apply Surjective.countable (f := f)
-  intro U
-  let I := {b : B // (b : Set X) ⊆ U}
-  have hcov : (U : Set X) ⊆ ⋃ b : I, (b.val : Set X) := by
-    intro x hx
-    obtain ⟨A, ha, hxA, hs⟩ := (isBasis_countableBasis X).exists_subset_of_mem_open hx U.isOpen
-    exact mem_iUnion.mpr ⟨⟨⟨A, ha⟩, hs⟩, hxA⟩
-  obtain ⟨s, hs⟩ := (NoetherianSpace.isCompact (U : Set X)).elim_finite_subcover _
-    (fun b : I ↦ isOpen_of_mem_countableBasis b.val.property) hcov
-  refine ⟨s.image Subtype.val, SetLike.coe_injective (Subset.antisymm ?_ (hs.trans ?_))⟩
-  · refine iUnion₂_subset fun b h ↦ ?_
-    obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp h
-    exact a.property
-  exact iUnion₂_subset fun b h ↦ subset_biUnion_of_mem (Finset.mem_image_of_mem _ h)
-
 end TopologyByExample
