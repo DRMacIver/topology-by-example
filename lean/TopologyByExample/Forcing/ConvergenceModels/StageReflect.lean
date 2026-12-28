@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
+public import TopologyByExample.Forcing.Cardinals.Reaching
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.Proper.AlephTwoChain
@@ -328,13 +328,14 @@ theorem uniform_of_chStages (hAll : CHStages S) (ha : A ∈ (finalModel hG).carr
   exact hm x hx γ β ((isOrdinal_aleph2In.mem hb).isTransitive _ hg) ht
 
 /-- Reflect an increasing definable test on subsets of a countable ground set
-to a single initial stage of uncountable cofinality. -/
-theorem reflect_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
+to a stage of uncountable cofinality in any given reaching set. -/
+theorem reflect_on {R : ZFSet.{u}} (hAll : CHStages S)
+    (hR : TrivialGluing.Reaching (finalModel hG).carrier R) (hz : Z ∈ M.carrier)
     (hc : IsCountableIn M.carrier Z) (hd : Definable2 (finalModel hG).carrier T)
     (h : ∀ x ∈ powersetIn (finalModel hG).carrier Z, ∃ β ∈ aleph2In M.carrier, T x β)
     (hm : ∀ x ∈ powersetIn (finalModel hG).carrier Z,
       ∀ β γ : ZFSet.{u}, β ⊆ γ → T x β → T x γ) :
-    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, α ∈ R ∧ CountablyBounded (finalModel hG).carrier α ∧
       ∀ x ∈ powersetIn (stage hG hα).carrier Z, T x α := by
   let U := powersetIn (finalModel hG).carrier Z
   let P (β γ : ZFSet.{u}) := ∀ x ∈ U, Appears S G Z x β → T x γ
@@ -366,10 +367,13 @@ theorem reflect_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
     · exact ⟨_, isLimitOrdinal_aleph2In.2.2 β hb, ZFSet.mem_insert _ _,
         hmono _ _ _ (fun _ hh ↦ ZFSet.mem_insert_of_mem _
           ((isOrdinal_aleph2In.mem hb).isTransitive _ hl hh)) hpg⟩
-  obtain ⟨α, ha, hca, hhα⟩ := exists_closure (ground_subset hG aleph2In_mem)
-    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hP hh
-    (fun β _ γ _ δ hd hg ↦ hmono β γ δ ((isOrdinal_aleph2In.mem hd).isTransitive _ hg))
-  refine ⟨α, ha, hca, fun x hx ↦ ?_⟩
+  have htest : TrivialAutomorphisms.ClosureTest (finalModel hG).carrier P := by
+    refine ⟨hP, ?_, ?_⟩ <;> rw [length_eq_of_chStages hG hAll]
+    · exact hh
+    · exact fun β _ γ _ δ hd hg ↦ hmono β γ δ ((isOrdinal_aleph2In.mem hd).isTransitive _ hg)
+  obtain ⟨α, ha, hαR, hca, hhα⟩ := hR P htest
+  rw [length_eq_of_chStages hG hAll] at ha
+  refine ⟨α, ha, hαR, hca, fun x hx ↦ ?_⟩
   obtain ⟨hxa, hs⟩ := (mem_powersetIn (ground_stage hG ha hz)).mp hx
   have hxf := stage_subset hG ha hxa
   obtain ⟨β, hb, he⟩ := earlier hG (isOrdinal_aleph2In.isTransitive _ ha)
@@ -378,6 +382,18 @@ theorem reflect_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
   obtain ⟨γ, hg, hbg, hp⟩ := hhα β hb
   exact hp x ((mem_powersetIn hz').mpr ⟨hxf, hs⟩)
     (Appears.mono he (((isOrdinal_aleph2In.mem ha).mem hg).isTransitive _ hbg))
+
+/-- Reflect an increasing definable test on subsets of a countable ground set
+to a single initial stage of uncountable cofinality. -/
+theorem reflect_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
+    (hc : IsCountableIn M.carrier Z) (hd : Definable2 (finalModel hG).carrier T)
+    (h : ∀ x ∈ powersetIn (finalModel hG).carrier Z, ∃ β ∈ aleph2In M.carrier, T x β)
+    (hm : ∀ x ∈ powersetIn (finalModel hG).carrier Z,
+      ∀ β γ : ZFSet.{u}, β ⊆ γ → T x β → T x γ) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∀ x ∈ powersetIn (stage hG hα).carrier Z, T x α :=
+  let ⟨α, ha, _, h⟩ := reflect_on hG hAll TrivialGluing.reaching_aleph2 hz hc hd h hm
+  ⟨α, ha, h⟩
 
 variable (S) in
 /-- The ground relation between conditions and codes recording forced membership in σ. -/

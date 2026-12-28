@@ -44,36 +44,54 @@ theorem supplies_ladderPoints {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → 
   supplies_interleave (S.smallSpec_total.mono ht) hR ht
 
 /-- The restricted isomorphism condition yields CH at all proper initial stages. -/
-theorem chStages_ladderPoints (hCH : CHIn M.carrier) (hR : Supplies R fun N Q ↦ IsPicIn N.carrier Q)
+theorem chStages_ladderMix (hCH : CHIn M.carrier) (hR : Supplies R fun N Q ↦ IsPicIn N.carrier Q)
     (hT : T ∈ M.carrier) (hs : IsStationaryIn M.carrier T) (hd : ∀ δ ∈ T, δ ∉ E) :
-    CHStages (interleave B hb S.smallSpec R) := by
-  have hp : Supplies (interleave B hb S.smallSpec R) (PicStep M T) :=
-    supplies_mix _ (S.smallSpec_picStep hd) (supplies_mix _ (picStep_of_isPicIn hR T)
-      (picStep_of_isPicIn (isFiller_reserved isFiller_freeThirds).pic T))
-  have ha : PicAt (interleave B hb S.smallSpec R) T ∅ :=
+    CHStages (mix S.smallSpec R (tasks_mem hb)) := by
+  have hp : Supplies (mix S.smallSpec R (tasks_mem hb)) (PicStep M T) :=
+    supplies_mix _ (S.smallSpec_picStep hd) (picStep_of_isPicIn hR T)
+  have ha : PicAt (mix S.smallSpec R (tasks_mem hb)) T ∅ :=
     ⟨fun β hβ K hK ↦ (hp.stage β hβ K hK).1, hT, hs, empty_mem _,
       fun β hβ K hK ↦ (hp.stage β hβ K hK).2⟩
   exact ha.chStages hCH
 
+@[inherit_doc chStages_ladderMix]
+theorem chStages_ladderPoints (hCH : CHIn M.carrier) (hR : Supplies R fun N Q ↦ IsPicIn N.carrier Q)
+    (hT : T ∈ M.carrier) (hs : IsStationaryIn M.carrier T) (hd : ∀ δ ∈ T, δ ∉ E) :
+    CHStages (interleave B hb S.smallSpec R) :=
+  chStages_ladderMix (hb := hb) hCH
+    (supplies_mix _ hR (isFiller_reserved isFiller_freeThirds).pic) hT hs hd
+
 /-- The conditions of the entire iteration are small, so copies are available at its stages. -/
-theorem small_ladderPoints (hR : SmallNames R) (ha : CHStages (interleave B hb S.smallSpec R)) :
-    (full (interleave B hb S.smallSpec R)).P ⊆ PartitionForcing.Small M.carrier := by
+theorem small_ladderMix (hR : SmallNames R) (ha : CHStages (mix S.smallSpec R (tasks_mem hb))) :
+    (full (mix S.smallSpec R (tasks_mem hb))).P ⊆ PartitionForcing.Small M.carrier := by
   have hC : SmallNames S.smallSpec :=
     .of_forall (FarRelationRows.copyChoice _).orders.names_small
-  have hSm : SmallNames (interleave B hb S.smallSpec R) :=
-    hC.mix (hR.mix (.of_forall (isFiller_reserved isFiller_freeThirds).small) _) _
-  exact hSm.conditions_of_chStages ha _ (ZFSet.mem_insert _ _)
+  exact (hC.mix hR _).conditions_of_chStages ha _ (ZFSet.mem_insert _ _)
+
+@[inherit_doc small_ladderMix]
+theorem small_ladderPoints (hR : SmallNames R) (ha : CHStages (interleave B hb S.smallSpec R)) :
+    (full (interleave B hb S.smallSpec R)).P ⊆ PartitionForcing.Small M.carrier :=
+  small_ladderMix (hb := hb)
+    (hR.mix (.of_forall (isFiller_reserved isFiller_freeThirds).small) _) ha
 
 /-- The ladder forcing occurs cofinally often, with the same generic extensions as its copies. -/
-theorem cofinally_uniformises (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
-    (ha : CHStages (interleave B hb S.smallSpec R))
-    (hSm : (full (interleave B hb S.smallSpec R)).P ⊆ PartitionForcing.Small M.carrier) :
-    Cofinally (interleave B hb S.smallSpec R) fun N Q ↦
+theorem cofinally_uniformises_mix (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
+    (ha : CHStages (mix S.smallSpec R (tasks_mem hb)))
+    (hSm : (full (mix S.smallSpec R (tasks_mem hb))).P ⊆ PartitionForcing.Small M.carrier) :
+    Cofinally (mix S.smallSpec R (tasks_mem hb)) fun N Q ↦
       aleph1In N.carrier = aleph1In M.carrier → UniformisesStep E L N Q := by
   intro α hα
   obtain ⟨β, hβ, ht, hαβ⟩ := hB.cofinal_tasks α hα
   exact ⟨β, hβ, hαβ, fun hβ _ hK _ ↦ S.uniformisesStep_of_smallSpec ha hGCH hSm
     (.mix_left (tasks_mem hb) ht) hβ hK⟩
+
+@[inherit_doc cofinally_uniformises_mix]
+theorem cofinally_uniformises (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
+    (ha : CHStages (interleave B hb S.smallSpec R))
+    (hSm : (full (interleave B hb S.smallSpec R)).P ⊆ PartitionForcing.Small M.carrier) :
+    Cofinally (interleave B hb S.smallSpec R) fun N Q ↦
+      aleph1In N.carrier = aleph1In M.carrier → UniformisesStep E L N Q :=
+  cofinally_uniformises_mix (hb := hb) hB hGCH ha hSm
 
 /-- **Combining uniformisation and point principles.** An iterand preserving indexed rows
 gives splitting columns, as well as small category uniformity. It remains to determine the

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Reaching
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
@@ -37,21 +38,6 @@ open Forcing Forcing.TransitiveModel Forcing.Book Forcing.MillerReflect Forcing.
 section Tests
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ZFSet.{u} → ZFSet.{u} → Prop}
-
-/-- A closure test on `ω₂`: a definable relation which is monotone in the second place and has
-large witnesses. -/
-structure ClosureTest (M : Set ZFSet.{u}) [TransitiveModel M]
-    (P : ZFSet.{u} → ZFSet.{u} → Prop) : Prop where
-  /-- The test is definable. -/
-  definable : Definable2 M P
-  /-- Each ordinal is tested positively by a larger one. -/
-  cofinal : ∀ x ∈ aleph2In M, ∃ y ∈ aleph2In M, x ∈ y ∧ P x y
-  /-- Larger ordinals test positively. -/
-  mono : ∀ x ∈ aleph2In M, ∀ y ∈ aleph2In M, ∀ z ∈ aleph2In M, y ∈ z → P x y → P x z
-
-/-- The ordinal `α` is a limit of ordinals which `α` tests positively. -/
-@[expose] def ClosedFor (P : ZFSet.{u} → ZFSet.{u} → Prop) (α : ZFSet.{u}) : Prop :=
-  ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α
 
 theorem ClosedFor.mono {α : ZFSet.{u}} (h : ClosedFor P α) (hPQ : ∀ γ ∈ α, P γ α → Q γ α) :
     ClosedFor Q α := fun β hβ ↦ let ⟨γ, h1, h2, h3⟩ := h β hβ; ⟨γ, h1, h2, hPQ γ h1 h3⟩
