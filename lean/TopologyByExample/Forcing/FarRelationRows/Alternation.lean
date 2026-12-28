@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
 public import TopologyByExample.Forcing.Iteration.Iterand.Mix
+public import TopologyByExample.Forcing.ProperModels.Offsets
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.Proper.AlephTwoChain
@@ -58,54 +59,33 @@ def NoLast (β : ZFSet.{u}) : Prop := ∀ y ∈ β, ∃ z ∈ β, y ∈ z
 
 variable (M) in
 /-- The stages without a largest element. -/
-def limits : ZFSet.{u} := ZFSet.sep NoLast (aleph2In M.carrier)
+abbrev limits : ZFSet.{u} := offsets M 0
 
 variable (M) in
 /-- The successors of stages without a largest element. -/
-def nexts : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ α ∈ β, (∀ w ∈ β, w = α ∨ w ∈ α) ∧ NoLast α) (aleph2In M.carrier)
+abbrev nexts : ZFSet.{u} := offsets M 1
 
-theorem limits_mem : limits M ∈ M.carrier :=
-  sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
+theorem limits_mem : limits M ∈ M.carrier := offsets_mem M 0
 
-theorem nexts_mem : nexts M ∈ M.carrier :=
-  sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
+theorem nexts_mem : nexts M ∈ M.carrier := offsets_mem M 1
 
-theorem succ_notMem_limits {α : ZFSet.{u}} : insert α α ∉ limits M := by
-  intro h
-  obtain ⟨z, hz, hαz⟩ := (ZFSet.mem_sep.mp h).2 α (ZFSet.mem_insert _ _)
-  rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-  · exact ZFSet.mem_irrefl _ hαz
-  · exact ZFSet.mem_asymm hz hαz
+theorem succ_notMem_limits {α : ZFSet.{u}} : insert α α ∉ limits M :=
+  succ_notMem_offsets_zero
 
 theorem succ_mem_nexts {α : ZFSet.{u}} (hs : insert α α ∈ aleph2In M.carrier) :
     insert α α ∈ nexts M ↔ NoLast α := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨α, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw, h⟩⟩)
-  rintro ⟨α', hα', hm, h⟩
-  obtain rfl : α = α' := by
-    rcases ZFSet.mem_insert_iff.mp hα' with rfl | h'
-    · rfl
-    · rcases hm α (ZFSet.mem_insert _ _) with h | h
-      · exact h
-      · exact (ZFSet.mem_asymm h h').elim
-  exact h
+  rw [nexts, succ_mem_offsets hs 0, offsets]
+  exact ZFSet.mem_sep.trans (and_iff_right
+    (isOrdinal_aleph2In.isTransitive _ hs (ZFSet.mem_insert _ _)))
 
 /-- Above each stage there are two consecutive stages of the third kind. -/
 theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ (β ∉ limits M ∧ β ∉ nexts M) ∧
       insert β β ∉ limits M ∧ insert β β ∉ nexts M := by
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hn (x : ZFSet.{u}) : ¬NoLast (insert x x) := fun h ↦ by
-    obtain ⟨z, hz, hxz⟩ := h x (ZFSet.mem_insert _ _)
-    rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-    · exact ZFSet.mem_irrefl _ hxz
-    · exact ZFSet.mem_asymm hz hxz
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  exact ⟨_, h2, (hsub _).trans (hsub _), ⟨succ_notMem_limits, fun h ↦
-    hn _ ((succ_mem_nexts h2).mp h)⟩, succ_notMem_limits, fun h ↦
-      hn _ ((succ_mem_nexts (insert_self_mem_aleph2In h2)).mp h)⟩
+  obtain ⟨β, hβ, hs, ho, -⟩ := exists_offset hα 2
+  have h0 : β ∉ limits M := fun h ↦ (by decide : (2 : ℕ) ≠ 0) ((ho 0).mp h)
+  exact ⟨β, hβ, hs, ⟨h0, fun h ↦ (by decide : (2 : ℕ) ≠ 1) ((ho 1).mp h)⟩,
+    succ_notMem_limits, mt (succ_mem_offsets (insert_self_mem_aleph2In hβ) 0).mp h0⟩
 
 /-! ### The iteration -/
 

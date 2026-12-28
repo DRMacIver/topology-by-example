@@ -44,19 +44,12 @@ variable {M : CTM.{u}}
 
 variable (M) in
 /-- The stages which come four steps after a stage without a largest element. -/
-def fifths : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ γ ∈ fourths M, γ ∈ β ∧ ∀ w ∈ β, w = γ ∨ w ∈ γ) (aleph2In M.carrier)
+abbrev fifths : ZFSet.{u} := offsets M 4
 
-theorem fifths_mem : fifths M ∈ M.carrier := by
-  have h := fourths_mem (M := M)
-  exact sep_mem_of_definable (by zfdef) aleph2In_mem
+theorem fifths_mem : fifths M ∈ M.carrier := offsets_mem M 4
 
 theorem succ_mem_fifths {γ : ZFSet.{u}} (hs : insert γ γ ∈ aleph2In M.carrier) :
-    insert γ γ ∈ fifths M ↔ γ ∈ fourths M := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨γ, h, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw⟩⟩)
-  rintro ⟨γ', h, hγ, hm⟩
-  exact eq_of_last hγ hm ▸ h
+    insert γ γ ∈ fifths M ↔ γ ∈ fourths M := succ_mem_offsets hs 3
 
 variable (M) in
 /-- The stage is of none of the five reserved kinds. -/
@@ -85,14 +78,9 @@ theorem isFree_of_five {x : ZFSet.{u}}
 /-- Above each stage there is a stage which is of none of the five kinds. -/
 theorem exists_isFree {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ IsFree M β := by
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  have h3 := insert_self_mem_aleph2In h2
-  have h4 := insert_self_mem_aleph2In h3
-  have h5 := insert_self_mem_aleph2In h4
-  exact ⟨_, h5, (hsub _).trans ((hsub _).trans ((hsub _).trans ((hsub _).trans (hsub _)))),
-    isFree_of_five h2 rfl h3 h4 rfl h5⟩
+  obtain ⟨β, hβ, hs, ho, -⟩ := exists_offset hα 5
+  exact ⟨β, hβ, hs, ⟨(ho 0).not.mpr (by decide), (ho 1).not.mpr (by decide),
+    (ho 2).not.mpr (by decide)⟩, (ho 3).not.mpr (by decide), (ho 4).not.mpr (by decide)⟩
 
 /-! ### Earlier stages -/
 
