@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2736
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonolithicCube.disproved
+points: 60
+notes: >-
+  A ZFC counterexample to Tkachuk's Problem 14. Use a binary cube with
+  rows indexed by the third successor of the continuum. Columns isolate
+  every row within each bounded initial segment. Beyond each cutoff we
+  arrange countable dense samples on every projection of size at most
+  aleph-one, which gives caliber aleph-one. All bounded sets of rows
+  are closed and discrete. On unbounded sets, the block coloring from
+  Deklan Webster's solution of TBE-OP-0838 lets a finite set of row
+  indices code any singleton. The resulting finite network assignment
+  witnesses monotone monolithicity. The markers rule out separability.
