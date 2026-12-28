@@ -59,7 +59,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 98 interpretation claims, 334 signed
+Expect 101 exact profile claims, 98 interpretation claims, 335 signed
 rules and 1,068 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a

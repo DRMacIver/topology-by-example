@@ -106,6 +106,31 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | F | Hp |
 | Mp | J |
 
+### A restriction on a counterexample to Mp ⇒ J
+
+At continuum $\aleph_2$ the [Miller approximation principle](../../../lean/TopologyByExample/Theorems/MillerProductPrinciples.lean)
+alone [implies $J$](../../../lean/TopologyByExample/Theorems/UniverseProperties/TowerApproximation.lean).
+In particular the proof of $Mp$ from all three Miller principles cannot
+supply a counterexample at that continuum.
+
+To see this, suppose that $J$ fails and take an increasing tower with
+completely normal tower space. Given proposed approximations $a_n⊆\mathbb N$
+and a starting index $s$, choose $t>s$ so that for each $n$ the set $a_n$
+makes a mistake at or beyond $n$ in colouring the interval $(s,t]$ zero
+and $(t,t+1]$ one. Here an interval stands for the difference of the tower
+members at its endpoints. Each $n$ rules out at most one $t$, since the
+second interval for an earlier choice lies almost entirely in the first
+interval for a later choice.
+
+Use the first mistake plus one as the required length for each $s,n$.
+[Small predictors](../../../lean/TopologyByExample/Theorems/UniverseProperties/SmallPredictors.lean)
+give at most $\aleph_1$ sequences of approximations. Every set of integers
+agrees with one sequence up to the required lengths arbitrarily late for
+each $s$. Assign each sequence its own pair of intervals, above all the
+previous pairs. Complete normality gives a single set realising their
+colours up to finitely many errors on each interval. It defeats every
+approximating sequence at its assigned start.
+
 ## Reproduce the table
 
 ```sh

@@ -87,6 +87,7 @@ rules:
 - {rule: 'D2, R => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_R_imp_not_Mp}
 - {rule: 'LS => RC', theorem: TopologyByExample.SplittingCompacta.SupportedSplitting.reapingNumber_eq}
 - {rule: 'RC, ~BN => ~MR', theorem: TopologyByExample.UniversePrinciple.RC_and_not_BN_imp_not_MR}
+- {rule: 'C2, MB => J', theorem: TopologyByExample.UniversePrinciple.C2_and_MB_imp_J}
 - {rule: 'C2, ~MR => RC', theorem: TopologyByExample.UniversePrinciple.C2_and_not_MR_imp_RC}
 - {rule: 'BE => RC', theorem: TopologyByExample.UniversePrinciple.BE_imp_RC}
 - {rule: 'NE => RC', theorem: TopologyByExample.UniversePrinciple.NE_imp_RC}

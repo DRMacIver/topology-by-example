@@ -243,6 +243,7 @@ rules:
 - {rule: 'D2, R => ~Mp', kind: lean}
 - {rule: 'LS => RC', kind: lean}
 - {rule: 'RC, ~BN => ~MR', kind: lean}
+- {rule: 'C2, MB => J', kind: lean}
 - {rule: 'C2, ~MR => RC', kind: lean}
 - {rule: 'BE => RC', kind: lean}
 - {rule: 'NE => RC', kind: lean}
