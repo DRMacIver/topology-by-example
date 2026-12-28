@@ -13,10 +13,10 @@ import TopologyByExample.Forcing.TowerQSet.Splitting
 
 At the stage after a limit stage the iteration uses the Laver-Prikry poset of an ultrafilter. The
 values of its generic function are not split by any set of the preceding model. So the splitting
-number of the last model is not `ℵ₁`.
+number of the last model is not `ℵ₁`. We impose no condition on the other successor stages.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -47,7 +47,7 @@ private theorem IsUltraBase.good {N : Set ZFSet.{u}} {O U : ZFSet.{u}}
     exact ⟨j, hj', hj, ZFSet.pair_mem_prod.mpr ⟨hξ, hj'⟩⟩
 
 /-- The stage after the next one contains an infinite set which no set of a limit stage splits. -/
-private theorem exists_unsplit (hB : IsBook S B) (hCH : CHIn M.carrier)
+private theorem exists_unsplit (hB : LimitPairs S B) (hCH : CHIn M.carrier)
     (hdia : DiamondIn M.carrier) (hG : IsGeneric (B.poset B.index_top) G) {a : ZFSet.{u}}
     (ha : a ∈ aleph2In M.carrier) (hl : IsLim a) :
     ∃ x ∈ St hG B.index_top, x ⊆ ZFSet.omega ∧ Hechler.Often (· ∈ x) ∧
@@ -57,11 +57,10 @@ private theorem exists_unsplit (hB : IsBook S B) (hCH : CHIn M.carrier)
   have hbi := B.index_lt hb
   have hO := aleph1_st hG hbi
   have hN := ground_subset hG hbi
-  have hX := isGenExt_succ hG hb (hB.good hb)
+  obtain ⟨hg, U, hU, hu, k, hk, hcp⟩ := hB.exists_copy hG hCH hdia ha hl
+  have hbase := hu.ultra
+  have hX := isGenExt_succ hG hb hg
   obtain ⟨H, hH, hHm⟩ := exists_filter_succ hG hb
-  obtain ⟨U, hU, -, -, -, h4, k, hk, hcp⟩ := (hB _ hb _ (res_gen hG hbi)).of_succ_lim hl
-  have hbase := (h4 (hB.exists_isStageBase hG hCH hdia ha hl fun s hs r hr hsO hrO ↦
-    hB.stationaryCoveringIn hG hCH hdia hb a (ZFSet.mem_insert _ _) hl s hs r hr hsO hrO)).ultra
   have hgood := hbase.good (O := aleph1In M.carrier)
     ⟨_, omega_subset_aleph1In ZFSet.omega_zero⟩
   have hO1 := hN (aleph1In_mem (M := M.carrier))
@@ -85,7 +84,7 @@ private theorem exists_unsplit (hB : IsBook S B) (hCH : CHIn M.carrier)
     h1 j hj fun h2 ↦ h j h2 hjX⟩
 
 /-- **The splitting number of the last model is not `ℵ₁`.** -/
-theorem IsBook.not_splittingNumberEqAleph1In (hB : IsBook S B) (hCH : CHIn M.carrier)
+theorem LimitPairs.not_splittingNumberEqAleph1In (hB : LimitPairs S B) (hCH : CHIn M.carrier)
     (hdia : DiamondIn M.carrier) (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
   rw [← st_top hG]
@@ -102,5 +101,10 @@ theorem IsBook.not_splittingNumberEqAleph1In (hB : IsBook S B) (hCH : CHIn M.car
   · obtain ⟨j, hj, hcj⟩ := h1.2 c hc
     obtain ⟨hj, hjX⟩ := ZFSet.mem_inter.mp hj
     exact ZFSet.mem_asymm hcj (h j hj hjX)
+
+theorem IsBook.not_splittingNumberEqAleph1In (hB : IsBook S B) (hCH : CHIn M.carrier)
+    (hdia : DiamondIn M.carrier) (hG : IsGeneric (B.poset B.index_top) G) :
+    ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier :=
+  hB.limitPairs.not_splittingNumberEqAleph1In hCH hdia hG
 
 end TopologyByExample.IndependentSplitting

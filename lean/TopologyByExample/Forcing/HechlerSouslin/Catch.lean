@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.Iterate
 public import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
-import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
+import TopologyByExample.Forcing.SouslinFree.InternalCones
 
 /-!
 # Keeping a small nonmeagre set by countable traces
@@ -35,21 +35,12 @@ open TransitiveModel
 theorem Catches.cones_of_keep {K N : Set ZFSet.{u}} [TransitiveModel K] {r W : ZFSet.{u}}
     (h : Catches W r cones K) (keep : ∀ E ∈ K, (∀ e ∈ E, e ⊆ rndBinSeqs) →
       Catches W r E K → Catches W r E N) : Catches W r cones N := by
-  have hB := rndBinSeqs_mem (M := K)
-  let E := ZFSet.sep (fun e ↦ ∃ s ∈ rndBinSeqs, ∀ t ∈ rndBinSeqs, s ⊆ t → t ∈ e)
-    (powersetIn K rndBinSeqs)
-  have hE : E ∈ K := sep_mem_of_definable (by zfdef) (powersetIn_mem hB)
-  have hEc : E ⊆ cones := fun _ he ↦ ZFSet.mem_sep.mpr
-    ⟨ZFSet.mem_powerset.mpr ((mem_powersetIn hB).mp (ZFSet.mem_sep.mp he).1).2,
-      (ZFSet.mem_sep.mp he).2⟩
+  obtain ⟨E, hE, hEc, hcone⟩ := exists_cones_subfamily K
   have h' : Catches W r E K := by
     intro Y hY hYW hu
     obtain ⟨e, he, hc⟩ := h Y hY hYW hu
     obtain ⟨s, hs, hse⟩ := (ZFSet.mem_sep.mp he).2
-    have hsK := trans hB hs
-    have hC : ZFSet.sep (s ⊆ ·) rndBinSeqs ∈ K := sep_mem_of_definable (by zfdef) hB
-    refine ⟨_, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hB).mpr ⟨hC, ZFSet.sep_subset⟩, s, hs,
-      fun t ht hst ↦ ZFSet.mem_sep.mpr ⟨ht, hst⟩⟩, fun t ht ↦ ?_⟩
+    refine ⟨_, hcone s hs, fun t ht ↦ ?_⟩
     exact hc t ((ZFSet.mem_sep.mp ht).elim (hse t))
   intro Y hY hYW hu
   obtain ⟨e, he, hc⟩ := keep E hE (fun _ h ↦ subset_of_mem_cones (hEc h)) h' Y hY hYW hu

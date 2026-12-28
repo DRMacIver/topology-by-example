@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.EfimovSpace.Narrow
 public import TopologyByExample.Forcing.RandomTreeIteration.LabelBook
 import TopologyByExample.Forcing.EfimovSpace.Cohen
 import TopologyByExample.Forcing.IndependentSplitting.StageBook
-import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 import TopologyByExample.Forcing.MartinAxiom.CentredColours
 
 /-!
@@ -107,13 +106,7 @@ theorem of_narrow (hL : L ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)
 theorem of_cohen (hβ : β ∈ aleph2In M.carrier)
     (h : ∀ K, IsGeneric (B.poset (B.index_lt hβ)) K → IsCohenOrder M S.c (B.rel hβ K)) :
     B.CentredLabels d n hβ := by
-  obtain ⟨hg, hc⟩ := fsIter_good_of_sigmaCentred M B.mem B.func hβ fun K hK ↦ by
-    have ha : IsStage S (M.extend _ hK).carrier (genericSet (B.poset (B.index_lt hβ)) K) ∅
-        (B.rel hβ K) := .inl ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, h K hK⟩
-    obtain ⟨hr, ht, htr⟩ := ha.preorder (rel_subset B hβ K)
-    obtain ⟨_, _, hcent⟩ := ha.exists_centring (subset_genericExtension _ hK.one_mem)
-      (genericSet_mem_genericExtension _ hK.toIsFilter)
-    exact ⟨_, rfl, hr, ht, fun x _ y _ z _ ↦ htr x y z, fun _ ↦ hcent.isSigmaCentredIn⟩
+  obtain ⟨hg, hc⟩ := good_of_isCohenOrder hβ h
   exact ⟨hg, hc, fun K hK ↦ .inl (EfimovSpace.countableTraces_cohen (h K hK))⟩
 
 end CentredLabels

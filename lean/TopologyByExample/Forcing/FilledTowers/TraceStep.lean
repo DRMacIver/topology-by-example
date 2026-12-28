@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.CatchStep
-public import TopologyByExample.Forcing.QSetIteration.Start
-public import TopologyByExample.Forcing.RandomTreeIteration.TraceLabels
+public import TopologyByExample.Forcing.RandomTreeIteration.LabelBook
 
 /-!
 # Catching with labels at a tower or trace stage
@@ -47,18 +46,8 @@ theorem MixedTower.catches_step (ok : D.Ok M.carrier) (hd : D.Full M.carrier)
   have hi := B.index_lt hβ
   have hk := Book.res_generic (B.index_succ hβ) hi (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
   have hm : M.carrier ⊆ (M.extend _ hk).carrier := subset_genericExtension _ hk.one_mem
-  have hcc := fsIter_hasCCC M B.mem B.func _ hi
-  have h1 := ccc_aleph1In_eq M _ hcc hk
-  have hc := (fsIter_isCCC_iff M B.mem B.func hi (Book.name_mem hβ) hg.1 hcc).mp hg.2 _ hk
-  have htr := hf hn _ hk
-  have hcaught := ih β hi (fun _ h ↦ h) _ hk
-  refine Book.catchesLabelled_succ h.data.Z h.data.F hβ hg hG hk (hm hr) (hm he) ?_
-  rw [← h1] at htr hcaught ⊢
-  have ht := CountableTraces.hasCountableTraces (Q := fsStagePoset M B.mem B.func hi
-    (Book.name_mem hβ) hg.1 hk) h1.symm htr
-  have result := ht.keepsLabels hc (prod_mem omega_mem omega_mem) (hm h.data.Z) (hm h.data.F)
-    (h.isCountableIn_questions.imp fun _ h ↦ ⟨hm h.1, h.2⟩) (hm hr) he' hcaught
-  rw [h1] at result ⊢
-  exact result
+  exact Book.catchesLabelled_succ h.data.Z h.data.F hβ hg hG hk (hm hr) (hm he)
+    (Book.keepsLabels_of_traces hβ hg hk (hf hn _ hk) (prod_mem omega_mem omega_mem)
+      h.data.Z h.data.F h.isCountableIn_questions (hm hr) he' (ih β hi (fun _ h ↦ h) _ hk))
 
 end TopologyByExample.Forcing

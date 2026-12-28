@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.LabelBook
 public import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.SouslinFree.Catch
+import TopologyByExample.Forcing.SouslinFree.InternalCones
 
 /-!
 # Cardinal numbers from labelled catching
@@ -45,18 +45,10 @@ cones belonging to the ground model. -/
 theorem EscapeData.Escapes.exists_labelled_cones {N : Set ZFSet.{u}} [TransitiveModel N]
     (hd : d.In N) (h : d.Escapes N) :
     ∃ E ∈ N, E ⊆ cones ∧ CatchesLabelled d.W d.Z d.F (segments d.W d.l) E N := by
-  have hB := rndBinSeqs_mem (M := N)
-  let E := ZFSet.sep (fun e ↦ ∃ s ∈ rndBinSeqs, ∀ t ∈ rndBinSeqs, s ⊆ t → t ∈ e)
-    (powersetIn N rndBinSeqs)
-  have hE : E ∈ N := sep_mem_of_definable (by tvdef) (powersetIn_mem hB)
-  refine ⟨E, hE, fun _ he ↦ ZFSet.mem_sep.mpr
-    ⟨ZFSet.mem_powerset.mpr ((mem_powersetIn hB).mp (ZFSet.mem_sep.mp he).1).2,
-      (ZFSet.mem_sep.mp he).2⟩, fun _ hY hYs hu ↦ ?_⟩
+  obtain ⟨E, hE, hEc, hcone⟩ := exists_cones_subfamily N
+  refine ⟨E, hE, hEc, fun _ hY hYs hu ↦ ?_⟩
   obtain ⟨b, y, hy, s, hs, hdense⟩ := h.exists_dense hd hY hYs hu
-  have hsN := trans hB hs
-  have he : ZFSet.sep (s ⊆ ·) rndBinSeqs ∈ N := sep_mem_of_definable (by tvdef) hB
-  refine ⟨b, y, hy, _, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hB).mpr ⟨he, ZFSet.sep_subset⟩,
-    s, hs, fun t ht hst ↦ ZFSet.mem_sep.mpr ⟨ht, hst⟩⟩, fun U hU ha t ht ↦ ?_⟩
+  refine ⟨b, y, hy, _, hcone s hs, fun U hU ha t ht ↦ ?_⟩
   obtain ⟨ht, hst⟩ := ZFSet.mem_sep.mp ht
   obtain ⟨ξ, x, y', hξ, hx, htx, ha'⟩ := hdense U hU ha t ht hst
   exact ⟨ξ, y', hξ, mem_segments.mpr ⟨(ZFSet.pair_mem_prod.mp (hYs hξ)).1, ht, x, hx, htx⟩, ha'⟩

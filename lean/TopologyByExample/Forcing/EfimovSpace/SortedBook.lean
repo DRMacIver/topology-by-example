@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.HechlerQSet.Book
 public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 public import TopologyByExample.Forcing.MixedIteration.Reserve
 public import TopologyByExample.Forcing.Sorted.Witness
-import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -101,13 +100,7 @@ theorem good_of (hB : SortedSteps S s B L (SomeSet WithSort) ZFSet.omega)
     (hL : ∀ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα → B.Good α) :
     B.Good α := by
   by_cases hl : IsLim α
-  · refine (fsIter_good_of_sigmaCentred M B.mem B.func hα fun K hK ↦ ?_).choose
-    have h : IsStage S (M.extend _ hK).carrier (genericSet (B.poset (B.index_lt hα)) K) α
-        (B.rel hα K) := .inl ⟨hl, hB.lim α hα hl K hK⟩
-    obtain ⟨hr, ht, htr⟩ := h.preorder (rel_subset B hα K)
-    obtain ⟨_, _, hcent⟩ := h.exists_centring (subset_genericExtension _ hK.one_mem)
-      (genericSet_mem_genericExtension _ hK.toIsFilter)
-    exact ⟨_, rfl, hr, ht, fun x _ y _ z _ ↦ htr x y z, fun _ ↦ hcent.isSigmaCentredIn⟩
+  · exact (good_of_isCohenOrder hα (hB.lim α hα hl)).choose
   rcases hB.succ α hα hl with ⟨-, hs⟩ | ⟨F, hF, hc⟩
   · exact FSBook.stageGood_of_always B.mem B.func (Φ := SomeSet WithSort)
       (fun _ _ ⟨_, _, h⟩ ↦ h.1.toBoundedPreorder) hα (Book.name_mem hα) hs

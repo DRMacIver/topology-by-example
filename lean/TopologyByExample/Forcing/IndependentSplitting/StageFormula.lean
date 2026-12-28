@@ -24,14 +24,14 @@ import TopologyByExample.Forcing.IndependentSplitting.Internal
 # The iterands of the iteration
 
 At a limit stage the iteration uses the finite partial functions from `ω₁` to `2`. At the next
-stage it uses the Laver-Prikry poset of an ultrafilter which gives limits to the sequences of
-traces along all branches of the limit stage. At each other stage a function in the ground model
+stage it uses the Laver-Prikry poset of an ultrafilter which gives limits to covered sequences
+of traces along all branches of the limit stage. At each other stage a function in the ground model
 gives a name, and the iterand is the poset which avoids the ideal given by the relation with this
 name. This description is a first-order property of the iterand, of the generic
 filter, of the ordinal of the stage and of parameters in the ground model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -49,13 +49,13 @@ variable {M : CTM.{u}} {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-! ### The property -/
 
-/-- The set `U` is a base of an ultrafilter which gives limits along all branches of the stage
-`a`. -/
+/-- The set `U` generates an ultrafilter giving limits to covered sequences of traces
+along all branches of the stage `a`. -/
 structure IsStageBase (M : CTM.{u}) (N : Set ZFSet.{u}) [TransitiveModel N]
     (e d c g a U : ZFSet.{u}) : Prop where
   ultra : IsUltraBase N U
-  limits : ∀ s ∈ N, ∀ r ∈ N, s ⊆ aleph1In M.carrier → r ⊆ aleph1In M.carrier → Lives M g a s →
-    Lives M g a r → ∀ h ∈ N, IsDataSet M d c g s r h → HasLimits N e h U
+  alternatives : ∀ s ∈ N, ∀ r ∈ N, s ⊆ aleph1In M.carrier → r ⊆ aleph1In M.carrier →
+    Lives M g a s → Lives M g a r → ∀ h ∈ N, IsDataSet M d c g s r h → HasAlternatives N e h U
 
 /-- The relation `R` is a copy of the Laver-Prikry poset of a filter base, which is a base as
 above if there is one. -/
@@ -144,10 +144,15 @@ private def UltraRaw (T : Set ZFSet.{u}) (w U : ZFSet.{u}) : Prop :=
     (∀ D ∈ U, ∀ D' ∈ U, ∃ E ∈ U, E ⊆ D ∧ E ⊆ D') ∧
       ∀ X ∈ T, ∃ D ∈ U, (∀ k ∈ D, k ∈ X) ∨ ∀ k ∈ D, ¬ k ∈ X
 
+private def MissesRaw (T : Set ZFSet.{u}) (O w e h U V : ZFSet.{u}) : Prop :=
+  ∃ S ∈ T, StationaryAt T O S ∧ ∃ D ∈ U, ∃ m ∈ w, ∀ j ∈ w,
+    j ∈ D → m ∈ j → ∀ δ ∈ S, ¬ StrikeRaw O w e h V j δ
+
 private def BaseRaw (T : Set ZFSet.{u}) (P O A Q o d c w e g a U : ZFSet.{u}) : Prop :=
   UltraRaw T w U ∧ ∀ s ∈ T, ∀ r ∈ T, s ⊆ O → r ⊆ O → LivesRaw P O A g a s O →
     LivesRaw P O A g a r O → ∀ h ∈ T, DataRaw P O A Q o d c w g s r h →
-      ∀ V ∈ T, SeqRaw T O w e h V → ∃ β ∈ O, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ V
+      ∀ V ∈ T, SeqRaw T O w e h V → (∃ β ∈ O, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ V) ∨
+        MissesRaw T O w e h U V
 
 private theorem eq_def (i j : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦ ρ i = ρ j) :=
   (PureDelta0.eq i j).toPureFormula
@@ -213,11 +218,16 @@ private theorem ultraRaw_def (w U : ℕ) : PureFormula (fun (T : Set ZFSet.{u}) 
   unfold UltraRaw
   raw_terms []
 
+private theorem missesRaw_def (O w e h U V : ℕ) : PureFormula (fun (T : Set ZFSet.{u}) ρ ↦
+    MissesRaw T (ρ O) (ρ w) (ρ e) (ρ h) (ρ U) (ρ V)) := by
+  unfold MissesRaw
+  raw_terms [stationaryAt_def .., strikeRaw_def ..]
+
 private theorem baseRaw_def (P O A Q o d c w e g a U : ℕ) :
     PureFormula (fun (T : Set ZFSet.{u}) ρ ↦ BaseRaw T (ρ P) (ρ O) (ρ A) (ρ Q) (ρ o) (ρ d) (ρ c)
       (ρ w) (ρ e) (ρ g) (ρ a) (ρ U)) := by
   unfold BaseRaw
-  raw_terms [ultraRaw_def .., livesRaw_def .., dataRaw_def .., seqRaw_def ..]
+  raw_terms [ultraRaw_def .., livesRaw_def .., dataRaw_def .., seqRaw_def .., missesRaw_def ..]
 
 /-! ### Their meaning -/
 
@@ -244,19 +254,20 @@ private theorem dataRaw_iff : DataRaw (nameSets M) (aleph1In M.carrier) (aleph2I
 
 private theorem strikeRaw_iff (hi : IsIndexing (aleph1In N) e) {γ j : ZFSet.{u}}
     (hγ : γ ∈ aleph1In N) : StrikeRaw (aleph1In N) ZFSet.omega e h V j γ ↔
-      Strikes e h {x | x ∈ aleph1In N ∧ ZFSet.pair j x ∈ V} γ := by
+      Strikes e h {x | ZFSet.pair j x ∈ V} γ := by
   constructor
   · rintro ⟨η, h1, h2, h3, n, hn, h4, h5, h6⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain rfl := (hi.pair_mem_iff hγ h3).mp h4
-    refine ⟨η, ⟨h1, h2⟩, h3, h5, fun ζ ⟨h7, h8⟩ h9 ↦ le_of_not_gt fun h10 ↦ ?_⟩
-    exact h6 ζ h7 h8 h9 _ (zfNat_mem_iff.mpr h10) ((hi.pair_mem_iff hγ h9).mpr rfl)
-  · rintro ⟨η, ⟨h1, h2⟩, h3, h4, h5⟩
-    refine ⟨η, h1, h2, h3, _, zfNat_mem_omega _, (hi.pair_mem_iff hγ h3).mpr rfl, h4,
-      fun ζ h6 h7 h8 m hm h9 ↦ ?_⟩
+    refine ⟨η, h2, h3, h5, fun ζ h8 h9 ↦ le_of_not_gt fun h10 ↦ ?_⟩
+    exact h6 ζ (mem_aleph1_trans h9 hγ) h8 h9 _ (zfNat_mem_iff.mpr h10)
+      ((hi.pair_mem_iff hγ h9).mpr rfl)
+  · rintro ⟨η, h2, h3, h4, h5⟩
+    refine ⟨η, mem_aleph1_trans h3 hγ, h2, h3, _, zfNat_mem_omega _,
+      (hi.pair_mem_iff hγ h3).mpr rfl, h4, fun ζ _ h7 h8 m hm h9 ↦ ?_⟩
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega _) hm)
     obtain rfl := (hi.pair_mem_iff hγ h8).mp h9
-    exact (h5 ζ ⟨h6, h7⟩ h8).not_gt (zfNat_mem_iff.mp hm)
+    exact (h5 ζ h7 h8).not_gt (zfNat_mem_iff.mp hm)
 
 private theorem seqRaw_iff (hi : IsIndexing (aleph1In N) e) (hV : V ∈ N) :
     SeqRaw N (aleph1In N) ZFSet.omega e h V ↔ IsTraceSeq N e h ZFSet.omega V := by
@@ -264,17 +275,11 @@ private theorem seqRaw_iff (hi : IsIndexing (aleph1In N) e) (hV : V ∈ N) :
     trans (trans (trans hV h) (ZFSet.mem_pair.mpr (.inr rfl))) (ZFSet.mem_pair.mpr (.inr rfl))
   constructor
   · rintro ⟨h1, h2⟩
-    refine ⟨fun j hj ↦ ⟨fun x hx ↦ (h1 j hj).1 x (hm hx) hx, fun γ hγ hs ↦ (h1 j hj).2 γ hγ
-      ((strikeRaw_iff hi hγ).mpr ?_)⟩, fun j hj ↦ let ⟨β, _, h⟩ := h2 j hj; ⟨β, h⟩⟩
-    have : {x | x ∈ aleph1In N ∧ ZFSet.pair j x ∈ V} = {x | ZFSet.pair j x ∈ V} :=
-      Set.ext fun x ↦ ⟨And.right, fun h ↦ ⟨(h1 j hj).1 x (hm h) h, h⟩⟩
-    rwa [this]
+    exact ⟨fun j hj ↦ ⟨fun x hx ↦ (h1 j hj).1 x (hm hx) hx, fun γ hγ hs ↦ (h1 j hj).2 γ hγ
+      ((strikeRaw_iff hi hγ).mpr hs)⟩, fun j hj ↦ let ⟨β, _, h⟩ := h2 j hj; ⟨β, h⟩⟩
   · rintro ⟨h1, h2⟩
-    refine ⟨fun j hj ↦ ⟨fun η _ h ↦ (h1 j hj).subset h, fun γ hγ hs ↦ (h1 j hj).mem_of_hits γ hγ
-      ?_⟩, fun j hj ↦ let ⟨β, h⟩ := h2 j hj; ⟨β, hm h, h⟩⟩
-    have : {x | x ∈ aleph1In N ∧ ZFSet.pair j x ∈ V} = {x | ZFSet.pair j x ∈ V} :=
-      Set.ext fun x ↦ ⟨And.right, fun h ↦ ⟨(h1 j hj).subset h, h⟩⟩
-    exact this ▸ (strikeRaw_iff hi hγ).mp hs
+    exact ⟨fun j hj ↦ ⟨fun η _ h ↦ (h1 j hj).subset h, fun γ hγ hs ↦ (h1 j hj).mem_of_hits γ hγ
+      ((strikeRaw_iff hi hγ).mp hs)⟩, fun j hj ↦ let ⟨β, h⟩ := h2 j hj; ⟨β, hm h, h⟩⟩
 
 private theorem ultraRaw_iff (hU : U ∈ N) : UltraRaw N ZFSet.omega U ↔ IsUltraBase N U :=
   ⟨fun ⟨⟨D, _, h1⟩, h2, h3, h4⟩ ↦ ⟨⟨D, h1⟩, h2, h3, h4⟩,
@@ -289,14 +294,17 @@ private theorem baseRaw_iff (hO : aleph1In N = aleph1In M.carrier)
     rw [livesRaw_iff, show s ∩ aleph1In M.carrier = s from ZFSet.ext fun x ↦
       ZFSet.mem_inter.trans (and_iff_left_of_imp fun h ↦ hs h)]
   refine Iff.trans (and_congr (ultraRaw_iff hU) ?_)
-    ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.ultra, h.limits⟩⟩
+    ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.ultra, h.alternatives⟩⟩
   refine forall₂_congr fun s _ ↦ forall₂_congr fun r _ ↦ forall₂_congr fun hs hr ↦ ?_
   rw [hl hs, hl hr]
   refine forall₂_congr fun _ _ ↦ forall₂_congr fun h _ ↦ imp_congr dataRaw_iff ?_
-  rw [HasLimits, hO]
-  refine forall₂_congr fun V hV ↦ imp_congr_left ?_
+  rw [HasAlternatives]
   rw [← hO] at hi ⊢
-  exact seqRaw_iff hi hV
+  refine forall₂_congr fun V hV ↦ imp_congr (seqRaw_iff hi hV) (or_congr Iff.rfl ?_)
+  refine exists_congr fun S ↦ and_congr_right fun _ ↦ and_congr_right fun hS ↦
+    exists_congr fun D ↦ and_congr_right fun _ ↦ exists_congr fun m ↦ and_congr_right fun _ ↦
+      forall₂_congr fun j _ ↦ forall₂_congr fun _ _ ↦ forall₂_congr fun δ hδ ↦ ?_
+  exact not_congr (strikeRaw_iff hi (hS.1 hδ))
 
 /-! ### Tuples of parameters -/
 
