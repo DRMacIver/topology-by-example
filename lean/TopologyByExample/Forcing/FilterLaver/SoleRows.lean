@@ -137,9 +137,7 @@ Laver forcing at the stages without a task. -/
 private theorem last_model_sole (sh : Bool) (hGCH : GCHIn M.carrier) (hD : IsMeasured M U D)
     {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs)
     (hJ : J ∈ M.carrier) (hJc : IsCoding J) (hc : c ∈ M.carrier)
-    (hcs : ∀ F ∈ PartitionForcing.Small M.carrier, ∀ P, ClosureTest M.carrier P →
-      ∃ α ∈ aleph2In M.carrier, CountablyBounded M.carrier α ∧ ClosedFor P α ∧
-        entry c α = F)
+    (hcs : PartitionForcing.GuessesAtClosedStages M.carrier c)
     (hne : (aleph1In M.carrier).Nonempty) (hb : b ∈ M.carrier) (hB : IsBookkeeping M b)
     (hfree : SplitsFreeStages M b) {R : CSIterSpec M (aleph2In M.carrier)}
     (hT : F.IsLocalizing R)
