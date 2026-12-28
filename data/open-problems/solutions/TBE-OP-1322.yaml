@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1322
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NonproperIntersection.proved
+points: 60
+notes: >-
+  For each ideal the positive Borel conditions belonging to it form a dense open family in
+  the intersection forcing. A master condition would be covered modulo the intersection
+  ideal by countably many sets from each such family. Hence it would belong to every ideal,
+  contrary to positivity. This proves nonproperness in ZFC. A collapse of ω₁ is a stronger
+  conclusion and is not asserted by this proof.

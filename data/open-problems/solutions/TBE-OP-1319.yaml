@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1319
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinOrder.no_omission_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a Luzin set has exact Borel order three. Its Borel subsets differ from relatively
+  open sets by countable sets. The complement of a countable dense subset is not Fσ. Thus
+  the spectrum cannot omit three under CH. Omission together with attainment of order four
+  in other models remains unresolved.

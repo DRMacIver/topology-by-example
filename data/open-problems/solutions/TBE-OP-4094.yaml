@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4094
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SummableMajorants.proved
+points: 60
+notes: >-
+  Apply ΣΣ* to weighted increments of finite maxima approximating the truncated oscillation
+  of the tails. The common summable majorant gives continuous approximations with eventual
+  geometric error. A second application to the positive parts of successive differences
+  yields one rate of convergence working eventually at each point. The pointwise limit may
+  be arbitrary.

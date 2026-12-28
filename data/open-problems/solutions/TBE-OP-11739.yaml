@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11739
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealPremise.of_not_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 15
+notes: >-
+  The catalogue statement is an implication from CH. In a model of ¬CH it holds vacuously.
+  This is only a consistency result for the implication. It supplies no ideal under CH and
+  leaves the intended formalisation entirely open.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1763
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NullRectangles.disproved
+points: 60
+notes: >-
+  Use the Lebesgue null ideals on ℝ. The candidate product ideal contains only product null
+  sets by Fubini. Let K be compact of positive measure and disjoint from the rationals.
+  Pairs with difference in K form a positive closed set. Almost containment of a positive
+  rectangle forces the product of its supports to be contained in that set. Steinhaus then
+  gives an interval in K, a contradiction. This rules out the specified product ideal and
+  leaves the search for other forcing-free descriptions open.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1761
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BernsteinCapacity.disproved
+points: 60
+notes: >-
+  Under choice a Bernstein recursion splits every uncountable Borel set in ℝ³. One piece has
+  positive outer Newtonian capacity by the finite energy of normalized volume on a ball.
+  Every Borel subset of the piece is countable and has capacity zero. This verifies the
+  obstruction recorded in the issue #46 audit. It refutes the stated ZFC proposition only.
+  The source asks about equiconsistency over ZF with dependent choice and requires a
+  choice-free model framework.
