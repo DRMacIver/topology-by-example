@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
+import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.TreePoset.Properness
 

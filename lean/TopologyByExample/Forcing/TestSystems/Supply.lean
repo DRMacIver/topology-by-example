@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Successor
+import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.ProperPreservation.Stages

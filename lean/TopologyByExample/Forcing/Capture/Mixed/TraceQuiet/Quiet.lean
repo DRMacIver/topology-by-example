@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Start
-public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.NoNewReals.Criterion
+public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!
 # No new countable subsets in the mixed vertical iteration

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
-public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.NoNewReals.Total
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 import TopologyByExample.Forcing.PartitionQSet.Trees
@@ -127,18 +127,8 @@ theorem pair_nat {i m : ℕ} :
   ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
 
 /-- Totally proper posets have master conditions. -/
-theorem hasMasters_of_totallyProper (h : TotallyProper M.carrier Q) : HasMasters Q := by
-  intro q hq l hl
-  obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier)
-    (xs := Q.P :: Q.le :: q :: powersetIn M.carrier Q.P :: l) (by
-      simp only [List.mem_cons]
-      rintro x (rfl | rfl | rfl | rfl | hx)
-      exacts [Q.P_mem, Q.le_mem, trans Q.P_mem hq, powersetIn_mem Q.P_mem, hl x hx])
-  obtain ⟨r, hr, hd⟩ := h θ hm.mem hm.regular hm.large (hm.elem.2.2.1 (hN _ (by simp)))
-    N hm.elem (hN _ (by simp)) (hN _ (by simp)) q hq (hN _ (by simp))
-  refine ⟨θ, N, hm, fun x hx ↦ hN x (by simp [hx]), r, hr, fun D hD hs hden ↦ ?_⟩
-  obtain ⟨d, hd, -, hrd⟩ := hd D hD hs hden
-  exact ⟨d, hd, hrd⟩
+theorem hasMasters_of_totallyProper (h : TotallyProper M.carrier Q) : HasMasters Q :=
+  h.hasMasters
 
 /-- A function in the extended submodel belongs to the submodel if its domain is countable and the
 set of all such functions belongs to the submodel. -/

@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
-public import TopologyByExample.Forcing.NoNewReals.Limit
+public import TopologyByExample.Forcing.Model.Run
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!
 # Cofinal sequences inside the model
@@ -87,7 +88,7 @@ theorem ladder (hx : X ∈ V) (hc : IsCountableIn V X) (ha : a ∈ X)
     (ho : ∀ x ∈ X, ZFSet.IsOrdinal x) (hn : ∀ x ∈ X, ∃ y ∈ X, x ∈ y) :
     ∃ η, Ladder V (ZFSet.sUnion X) η ∧ η 0 = a ∧ ∀ n, η n ∈ X := by
   have hd : Definable3 V fun w x y ↦ x ∈ y ∧ w ∈ y := by zfdef
-  obtain ⟨F, hf, η, v, he, hv, h0, hs, hco⟩ := NoNewReals.exists_graph_run hx ha hx hc ha hd
+  obtain ⟨F, hf, η, v, he, hv, h0, hs, hco⟩ := TransitiveModel.exists_graph_run hx ha hx hc ha hd
     fun w hw x hx ↦ by
       rcases (ho x hx).subset_total (ho w hw) with h | h
       · obtain ⟨_, hy, hh⟩ := hn w hw
@@ -157,7 +158,7 @@ theorem exists_series {A x : ZFSet.{u}} (ha : A ∈ V) (hc : IsCountableIn V A) 
     ∃ η, Series V η ∧ (∀ n, η n ∈ A) ∧ ∀ x ∈ A, ∃ n, η n = x := by
   have hd : Definable3 V fun w _ y ↦ y = w := by zfdef
   obtain ⟨F, hf, η, v, he, hv, -, hs, hh⟩ :=
-    NoNewReals.exists_graph_run ha hx ha hc hx hd fun _ hw _ _ ↦ ⟨_, hw, rfl⟩
+    TransitiveModel.exists_graph_run ha hx ha hc hx hd fun _ hw _ _ ↦ ⟨_, hw, rfl⟩
   refine ⟨_, ⟨_, hf, he⟩, hv, fun x hx ↦ ?_⟩
   obtain ⟨n, -, hn⟩ := hh x hx 0
   exact ⟨_, (hs n).trans hn⟩
