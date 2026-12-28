@@ -1,5 +1,6 @@
 problem_id: TBE-OP-5548
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-27"
 contributor: "Deklan Webster"
 github: deklanw
@@ -12,6 +13,7 @@ notes: >-
   changes the first coordinate by at most 1/16, then it moves the points of the ray by at
   most 2 along the ray, and by density and compactness it moves every point along its
   composant. The homeomorphism group is separable, so an orbit contains only countably many
-  of the uncountably many points with first coordinate 1/2. The conclusion also follows from
-  the known description of the homeomorphisms up to isotopy, which is not used.
+  of the uncountably many points with first coordinate 1/2. The conclusion also follows at
+  once from the theorem of Aarts and others (1991) that every homeomorphism of this
+  continuum is isotopic to a power of the shift; the proof here is independent of it.
 points: 20

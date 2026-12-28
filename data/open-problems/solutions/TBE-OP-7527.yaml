@@ -22,7 +22,10 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSGroups.op7527_not
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     notes: >-
-      Under the Proper Forcing Axiom every regular space of countable spread is hereditarily
-      Lindelöf (Todorčević). So a hereditarily separable topological group is hereditarily
-      Lindelöf.
+      Under the Proper Forcing Axiom, which is consistent relative to a supercompact
+      cardinal, every regular space of countable spread is hereditarily Lindelöf
+      (Todorčević; formalised in this library by Evgenii Pavlov). So a hereditarily
+      separable topological group is hereditarily Lindelöf. With the earlier award under the
+      Continuum Hypothesis, both answers are now shown consistent, the negative one relative
+      to a supercompact cardinal.
     points: 15

@@ -2,15 +2,16 @@
 
 The [previous census](../coverage.md) checked 57,186 directed implications.
 The [list of properties](../properties.txt) fixes the 81 coordinates throughout
-this investigation. In the second calculation both hypotheses belong to this
-list and the conclusion ranges over the other 392 properties. In the final
+this investigation. For pairs of hypotheses, both belong to this list and the
+conclusion ranges over the 392 properties of the full vocabulary of 394 other
+than the two hypotheses. In the final
 projection compactness and Hausdorffness vary independently unless a hypothesis
 is specified.
 
 ## First parcels
 
-The [initial gaps](../conditional-and-open.csv) are computed. The following
-routes are proposals to check before using them.
+The [initial gaps](../conditional-and-open.csv) are computed. The first
+integration below started from the following proposed routes.
 
 * **Diagonals.** Test the cocountable limit obstruction on the Fort space and
   ordinal intervals. Look for examples separating a small diagonal from

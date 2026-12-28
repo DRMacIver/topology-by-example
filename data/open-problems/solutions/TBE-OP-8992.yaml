@@ -1,5 +1,5 @@
 problem_id: TBE-OP-8992
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-27"
 contributor: "Deklan Webster"
@@ -17,5 +17,8 @@ notes: >-
   at all large coordinates, so G is not Lindelof. Every subspace of a hereditarily
   paracompact space is metacompact, and a separable metacompact space is Lindelof, so G is
   not hereditarily paracompact. The method is that of A. Hajnal and I. Juhasz (General
-  Topology Appl. 6 (1976), 199-205). Whether such a group exists in ZFC is not decided here.
+  Topology Appl. 6 (1976), 199-205). The existence of such a group under the Continuum
+  Hypothesis also follows at once from the theorem of Hajnal and Juhasz, whose group is
+  hereditarily normal, hereditarily separable, countably compact and not compact. Whether
+  such a group exists in ZFC is not decided here.
 points: 5
