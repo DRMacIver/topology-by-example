@@ -71,5 +71,28 @@ difficulty, novelty or the status of a problem in the literature. Keep
 the key, individual attempts, reviews and proof terms outside the
 repository and the archive. Publish aggregate results only.
 
+## Checking and summarising the attempts
+
+Keep the first attempts in `ratings.json`, a JSON array with one
+`blind_id`, `answer` and Boolean `immediate` per question. Use `false` for
+UNSOLVED. Make a separate copy `submissions.json` with the same identifiers
+and answers, adding a `lean_proof` string wherever there is a reviewed
+term. Run the following from the repository root with `private` set to
+the local audit directory and `release` to the archive path.
+
+```sh
+uv run python -m topology_by_example.frontier_dataset verify-answers \
+  --questions "$release" --key "$private/key.json" \
+  --ratings "$private/submissions.json" --out "$private/checks.json"
+OPENBLAS_NUM_THREADS=1 uv run tools/frontier_calibration.py \
+  --items "$private/key.json" --ratings "$private/ratings.json" \
+  --out "$private/summary.json" audit --verification "$private/checks.json"
+```
+
+The second command checks that both files give the same answer for every
+identifier. The counts of missing and rejected proofs concern proposed
+answers only. Adding those counts to UNSOLVED gives the number without
+a verified resolution. Only the checker supplies verification flags.
+
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.

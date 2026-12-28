@@ -515,6 +515,36 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
             outcomes(list(key.values()), bad)
 
 
+def test_release_audit_preserves_first_attempts_and_counts_distinct_proof_outcomes():
+    calibration = runpy.run_path(str(REPO_ROOT / "tools" / "frontier_calibration.py"))
+    items = [dict(blind_id=i) for i in range(4)]
+    answers = ["NO", "YES", "UNSOLVED", "INDEPENDENT"]
+    ratings = [dict(blind_id=i, answer=a, immediate=i == 0, verified=True)
+               for i, a in enumerate(answers)]
+    checks = [dict(blind_id=i, answer=a, proof_supplied=i in (0, 1), verified=i == 1)
+              for i, a in enumerate(answers)]
+    outcomes = calibration["outcomes"]
+    labels = outcomes(items, ratings[::-1], checks[1:] + checks[:1])
+    assert labels["strict_solve"] == [True, True, False, True]
+    assert labels["verified_solve"] == [False, True, False, False]
+    assert calibration["audit_counts"](labels, range(4)) == dict(
+        yes=1, no=1, independent=1, immediate=1, missing_proof=1, rejected_proof=1,
+    )
+    assert calibration["audit_counts"](labels, [1, 2]) == dict(
+        yes=1, no=0, independent=0, immediate=0, missing_proof=0, rejected_proof=0,
+    )
+    for changes in (dict(answer="YES"), dict(blind_id=False), dict(proof_supplied=1)):
+        with pytest.raises(ValueError):
+            outcomes(items, ratings, [dict(checks[0], **changes), *checks[1:]])
+    for bad in (checks[1:], checks + checks[:1], [*checks[:3], dict(checks[3], verified=True)],
+                [*checks[:2], dict(checks[2], proof_supplied=True), checks[3]]):
+        with pytest.raises(ValueError):
+            outcomes(items, ratings, bad)
+    for immediate in (True, None):
+        with pytest.raises(ValueError):
+            outcomes(items, [*ratings[:2], dict(ratings[2], immediate=immediate), ratings[3]], checks)
+
+
 def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, version: str = "1.0.0") -> tuple[Path, Path]:
     evals_dir = tmp_path / "evaluations"
     ds_dir = evals_dir / "sample-eval"

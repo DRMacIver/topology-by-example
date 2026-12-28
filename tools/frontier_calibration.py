@@ -5,10 +5,10 @@
 """Fit the frontier selector on blinded attempts, or assess it on a fresh draw.
 
 Input items and ratings are JSON arrays keyed by blind_id. Each rating has an
-answer (YES, NO, INDEPENDENT or UNSOLVED). A separate verified boolean records
-whether a proposed resolution passed Lean. The two outcomes are never inferred
-from one another. Only the selection model, without individual labels, is
-needed to run the selector again.
+answer (YES, NO, INDEPENDENT or UNSOLVED). For the release audit, pass the
+locked ratings (including immediate booleans) and the separate verify-answers
+output via audit --verification. Keep the original answers even when Lean
+rejects a proof. For earlier runs with combined ratings, verified is a boolean.
 
 For a draw, --items may also name an unpacked release directory. In that
 case --pool and --model-json reconstruct the scores in release order.
@@ -98,15 +98,38 @@ def draw_rows(args, rows, kb, meta):
     (args.out / "key.json").write_text(json.dumps(key, indent=2) + "\n")
 
 
-def outcomes(items, ratings):
+def in_draw_order(items, ratings):
+    """Require a bijection, even when the files came from different readers."""
     by_id = {r["blind_id"]: r for r in ratings}
-    if (len(set(row["blind_id"] for row in items)) != len(items)
+    if (any(type(row["blind_id"]) is not int for row in (*items, *ratings))
+            or len(set(row["blind_id"] for row in items)) != len(items)
             or len(by_id) != len(ratings) or set(by_id) != {row["blind_id"] for row in items}):
         raise ValueError("expected exactly one rating for each blind ID")
-    rows = [by_id[item["blind_id"]] for item in items]
+    return [by_id[item["blind_id"]] for item in items]
+
+
+def outcomes(items, ratings, verification=None):
+    rows = in_draw_order(items, ratings)
     if any(r["answer"] not in {"YES", "NO", "INDEPENDENT", "UNSOLVED"} for r in rows):
         raise ValueError("unknown answer")
     labels = {"strict_solve": [r["answer"] != "UNSOLVED" for r in rows]}
+    if verification is not None:
+        checks = in_draw_order(items, verification)
+        for row, check in zip(rows, checks, strict=True):
+            if row["answer"] != check["answer"]:
+                raise ValueError("proof submission changed the original answer")
+            if (type(row.get("immediate")) is not bool
+                    or type(check.get("proof_supplied")) is not bool
+                    or type(check.get("verified")) is not bool):
+                raise ValueError("expected explicit immediate, proof_supplied and verified booleans")
+            if ((check["verified"] and not check["proof_supplied"])
+                    or (row["answer"] == "UNSOLVED" and (row["immediate"] or check["proof_supplied"]))):
+                raise ValueError("inconsistent response or proof status")
+        labels["immediate"] = [r["immediate"] for r in rows]
+        labels["proof_supplied"] = [r["proof_supplied"] for r in checks]
+        labels["answer"] = [r["answer"] for r in rows]
+        # Only the checker supplies the verdict. A first-attempt file cannot award credit.
+        rows = checks
     if any("verified" in r for r in rows):
         if any(type(r.get("verified")) is not bool for r in rows):
             raise ValueError("verified must be supplied as a boolean for every rating or omitted")
@@ -114,6 +137,22 @@ def outcomes(items, ratings):
         if any(r["verified"] and r["answer"] == "UNSOLVED" for r in rows):
             raise ValueError("an unsolved item cannot have a verified answer")
     return labels
+
+
+def audit_counts(labels, indices):
+    """Count missing and rejected proofs only among proposed answers."""
+    answers = Counter(labels["answer"][i] for i in indices)
+    proposed = len(indices) - answers["UNSOLVED"]
+    submitted = sum(labels["proof_supplied"][i] for i in indices)
+    accepted = sum(labels["verified_solve"][i] for i in indices)
+    return {
+        "yes": answers["YES"],
+        "no": answers["NO"],
+        "independent": answers["INDEPENDENT"],
+        "immediate": sum(labels["immediate"][i] for i in indices),
+        "missing_proof": proposed - submitted,
+        "rejected_proof": submitted - accepted,
+    }
 
 
 def features(prop_ids, queries, closures):
@@ -247,6 +286,7 @@ def assess(items, labels):
             "mean_predicted_unsolved": float(1 - pred[mask].mean()),
             "unsolved": int((~y[mask]).sum()),
             "verified": int(verified[mask].sum()),
+            **(audit_counts(labels, np.flatnonzero(mask)) if "answer" in labels else {}),
         }
 
     # The full fit describes this sample. Also test transfer to a reader whose
@@ -273,6 +313,8 @@ def assess(items, labels):
     else:
         slope = intercept = auc = fitted_brier = fitted_loss = None
     total = summary(np.ones(len(y), dtype=bool))
+    if "immediate" in total:
+        total["immediate_wilson95"] = wilson(total["immediate"], len(y))
     return {
         **total,
         "unsolved_wilson95": wilson(total["unsolved"], len(y)),
@@ -309,7 +351,8 @@ def main():
     sample.add_argument("--model-json", type=Path, help="fitted model for an unpacked release")
     sample.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     sample.add_argument("--seed", type=int, default=17732601)
-    modes.add_parser("audit")
+    audit = modes.add_parser("audit")
+    audit.add_argument("--verification", type=Path, help="separate JSON output of verify-answers")
     args = parser.parse_args()
     if args.mode == "draw":
         if args.items.is_dir():
@@ -324,7 +367,8 @@ def main():
     items = read(args.items)
     if not args.ratings:
         parser.error("--ratings is required for fit and audit")
-    labels = outcomes(items, read(args.ratings))
+    checks = read(args.verification) if args.mode == "audit" and args.verification else None
+    labels = outcomes(items, read(args.ratings), checks)
     result = fit_model(args, items, labels) if args.mode == "fit" else assess(items, labels)
     args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
