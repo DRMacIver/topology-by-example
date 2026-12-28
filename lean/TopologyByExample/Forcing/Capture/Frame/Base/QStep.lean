@@ -88,7 +88,7 @@ theorem qset (hmv : M ⊆ V) (h1 : aleph1In V = aleph1In M) (D : Params M)
 /-- The coding forcing and its one-step preservation properties. -/
 theorem coding_step {N : CTM.{u}} (hmn : M ⊆ N.carrier) (F : Frame N.carrier S X B)
     (hs : Stored N.carrier S B) (hl : Localizes M N.carrier S B)
-    (hv : D.Valid N.carrier) (hy : Y ∈ N.carrier) :
+    (hv : D.Valid N.carrier Num.s') (hy : Y ∈ N.carrier) :
     ∃ U, ∃ hu : NodeFilter M N.carrier S B U, let Q := CaptureFan.poset hu.mem hu.ultra
       IsSigmaCentredIn N.carrier Q ∧ AddsDominating N Q ∧ AddsUnsplit N Q ∧
       PreservesSouslin N Q ∧ ∀ G, ∀ hG : IsGeneric Q G,

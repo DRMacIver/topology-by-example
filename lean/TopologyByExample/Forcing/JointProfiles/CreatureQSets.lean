@@ -346,8 +346,8 @@ variable {sh} in
 theorem LaverAlternation.IsAlternation.holds {F : SplittingPoset M}
     {S : CSIterSpec M (aleph2In M.carrier)} (hS : LaverAlternation.IsAlternation F S)
     (hCH : CHIn M.carrier) {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier}
-    (hD : MeasuredModel.IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) {G : Set ZFSet.{u}}
+    (hD : MeasuredModel.IsMeasured M U D)
+    (hF : F.E = fullDescribed D) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
     (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
     ContinuumEqAleph2In (M.extend _ hG).carrier ∧
@@ -371,7 +371,7 @@ theorem exists_qSet_measured :
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
+  obtain ⟨U, D, F, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
   obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
   obtain ⟨T, -, hS, -, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

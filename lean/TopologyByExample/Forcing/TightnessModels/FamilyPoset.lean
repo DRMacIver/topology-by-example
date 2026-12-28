@@ -286,7 +286,7 @@ private theorem poset_congr {D : Params N} {T Y Y' : ZFSet.{u}} (hT : T ∈ N) (
   rfl
 
 /-- The formula describes the order of the posets. -/
-theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num.s' s)
+theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M K.D.guardWidth s)
     (hMN : M ⊆ N) (hc : c ∈ N) (hg : g ∈ N) {p q : ZFSet.{u}} (hp : p ∈ N) (hq : q ∈ N) :
     ClubOn N (Iterand.assign (K.consts σ s) c g p q) ↔ (K.clubPoset N hMN hc hg).Le p q := by
   have hI : aleph1In M ∈ N := hMN aleph1In_mem
@@ -326,7 +326,7 @@ theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num
   by_cases h : K.Good N c g
   · rw [or_iff_left (fun h' ↦ h'.1 h), and_iff_right h, clubPoset, dite_eq_left h]
     let D' := K.famParams hMN hc hg h
-    have hs' : Width N Num.s' s := ⟨hMN hs.mem, hs.func, hs.val⟩
+    have hs' : Width N D'.guardWidth s := ⟨hMN hs.mem, hs.func, hs.val⟩
     have h₁ := fullOn_iff D' hs' N subset_rfl hc hg hp hq
     have h₂ : fullPoset D' N subset_rfl hc hg = D'.poset subset_rfl (omega_mem (M := N)) hC :=
       poset_congr _ _ _ (by rw [h.1])
@@ -338,14 +338,13 @@ theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num
     interval_cases i <;> first | rfl | exact absurd rfl hi2
 
 /-- The posets, given by a formula. -/
-def described {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num.s' s) :
-    Iterand.Described M where
+def described {σ : ZFSet.{u}} (hσ : Width M Num.s σ) : Iterand.Described M where
   form := ClubOn
-  par := K.consts σ s
+  par := K.consts σ K.D.exists_guardWidth.choose
   X := K.D.full
   one := K.D.full
   pure := pure_clubOn
-  par_mem := K.consts_mem hσ.mem hs.mem
+  par_mem := K.consts_mem hσ.mem K.D.exists_guardWidth.choose_spec.mem
   X_mem := Params.full_mem
   one_mem := Params.full_mem
   one_subset := fun _ h ↦ h
@@ -358,7 +357,8 @@ def described {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num.s' s
     split at hp
     · exact ((Params.mem_conds subset_rfl).mp hp).2.elim (fun h ↦ h ▸ fun _ h ↦ h) fun h ↦ h.2.sub
     · exact ((Params.mem_conds hN).mp hp).2.elim (fun h ↦ h ▸ fun _ h ↦ h) fun h ↦ h.2.sub
-  form_iff := fun _ _ hN _ _ hc hg _ hp _ hq ↦ K.clubOn_iff hσ hs hN hc hg hp hq
+  form_iff := fun _ _ hN _ _ hc hg _ hp _ hq ↦
+    K.clubOn_iff hσ K.D.exists_guardWidth.choose_spec hN hc hg hp hq
 
 end ClubData
 
@@ -426,7 +426,7 @@ theorem splits (h : K.Good N.carrier c g) :
     rw [← Num.s'_mul]
     exact Nat.le_mul_of_pos_left _ ((Nat.succ_pos n).trans_le (Num.lt_s' n))
   obtain ⟨Δ, hΔ, -, h'⟩ := (treeFacts (K.famParams hMN hc hg h)).splits N subset_rfl _ _
-    ⟨rfl, h.2.mono hs⟩ hωi H hH
+    (.of_avoiding rfl (h.2.mono hs)) hωi H hH
   exact ⟨Δ, hΔ, fun l hl ↦ (h' l (h.1.symm ▸ hl)).mono fun j hj ↦ hj (zfNat_mem_omega j)⟩
 
 end ClubData

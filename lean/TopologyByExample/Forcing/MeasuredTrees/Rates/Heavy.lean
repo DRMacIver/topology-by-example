@@ -30,11 +30,6 @@ namespace TopologyByExample.MeasuredTrees
 open Forcing Forcing.TransitiveModel Forcing.PartitionTight Forcing.RandomGuess
 open Forcing.MeasuredQSet Filter
 
-theorem narrow_succ : Narrow fun q ↦ q + 1 :=
-  (narrow_two_pow 1).mono (.of_forall fun q ↦ by
-    rw [pow_one]
-    exact (Nat.le_succ _).trans Nat.lt_two_pow_self.le)
-
 theorem narrow_exp : Narrow fun q ↦ 2 ^ q :=
   (narrow_two_pow 1).mono (.of_forall fun _ ↦ Nat.pow_le_pow_right two_pos (by simp))
 

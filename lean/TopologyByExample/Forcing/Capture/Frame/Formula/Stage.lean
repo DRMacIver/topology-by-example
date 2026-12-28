@@ -175,7 +175,7 @@ theorem graphs_mem (P : Params M) : D.graphs P ∈ M :=
 /-- A graph-coding stage exists as long as the graph parameters remain valid. -/
 theorem serve_graph {P : Params M} (hmv : M ⊆ V) (h1 : aleph1In V = aleph1In M)
     (he : B = generated V S A) (F : Frame V S X B)
-    (hs : Stored V S B) (hl : Localizes M V S B) (hw : W ∈ V) (hv : P.Valid V) :
+    (hs : Stored V S B) (hl : Localizes M V S B) (hw : W ∈ V) (hv : P.Valid V Num.s') :
     ∃ U ∈ V, Narrow.IsUltra V U ∧ Stage graph V U (D.token (D.graphs P)) j W := by
   apply D.serve hmv h1 (D.graphs_mem P) he F hs hl hw
   intro _

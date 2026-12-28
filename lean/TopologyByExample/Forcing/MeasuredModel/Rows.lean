@@ -30,8 +30,8 @@ these properties, then in the last model there is an uncountable `Q`-set, Borel'
 `𝔰 = cov(ℳ) = ℵ₁`, and `𝔟`, `𝔡` and `non(ℳ)` are larger than `ℵ₁`. We may keep the Souslin trees of
 the first model or destroy all Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -116,15 +116,15 @@ theorem snd_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
 variable {M : CTM.{u}} {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carrier)}
   {G : Set ZFSet.{u}} {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier}
 
-theorem poset_eq {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}}
+theorem poset_eq
+    (hF : F.E = fullDescribed D) {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}}
     (hd : d ∈ N.carrier) (hg : g ∈ N.carrier) :
     F.E.poset N.carrier hN hd hg = fullPoset D N.carrier hN hd hg := by
   rw [hF]; rfl
 
 /-- All iterands have the one-step property for the tests with values of the ground model. -/
 theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBase M.carrier ι r U)
-    {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs) :
+    (hF : F.E = fullDescribed D) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → ∀ δ ∈ aleph1In M.carrier, ∀ l ∈ M.carrier,
         IsRegularCardinalIn N.carrier l → aleph1In N.carrier ∈ l →
@@ -148,8 +148,8 @@ theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBase M.car
   · exact oneStepR_of_trivial (fun p hp ↦ ZFSet.mem_singleton.mp hp) hI' _
 
 /-- All iterands have the one-step property for all points. -/
-theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
-    {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs) :
+theorem exists_points_step (hK : KeepsPoints M D)
+    (hF : F.E = fullDescribed D) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → ∀ l ∈ M.carrier,
         IsRegularCardinalIn N.carrier l → aleph1In N.carrier ∈ l →
@@ -174,13 +174,14 @@ theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
 
 /-- **The splitting number and Borel's conjecture after the alternation.** -/
 theorem splitting_and_borel (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
-    (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) (hS : IsAlternation F S)
+    (hD : IsMeasured M U D)
+    (hF : F.E = fullDescribed D) (hS : IsAlternation F S)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) :
     SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧ BorelIn (M.extend _ hG).carrier := by
   have hprop := hS.allPic.proper
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
-  obtain ⟨l, hl, -, h1, -, hlarge⟩ := SuppliedRates.exists_large hS (empty_mem _)
+  obtain ⟨l, hl, -, h1, -, hlarge⟩ :=
+    SuppliedRates.exists_large_of_proper F hprop (empty_mem _)
   obtain ⟨z₁, hz₁, h₁⟩ := exists_values_step (hK.values M U D hD) hD.base hF
   obtain ⟨z₂, hz₂, h₂⟩ := exists_points_step (hK.points M U D hD) hF
   have h1K {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
@@ -201,24 +202,32 @@ theorem splitting_and_borel (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
     have hQ := hS.stage γ hγ K hK
     exact ⟨hreg, h1', h₂ _ _ (h1K _ hK) l hl hreg h1' _ hQ (hprop γ hγ K hK) (hpow _ hQ)⟩
 
+/-- Use the functions of a given base, so that any extra properties of the base are retained. -/
+theorem IsBase.exists_measured {ι r : ZFSet.{u}} (hB : IsBase M.carrier ι r U) :
+    ∃ (D : Params M.carrier) (F : SplittingPoset M), IsMeasured M U D ∧ F.E = fullDescribed D ∧
+      F.x = functions M.carrier U ∧ F.s' = D.guardWidth ∧
+      F.𝒲 = CreatureQSet.widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier := by
+  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, h𝒲, h𝓑, hx, hs, hF⟩ :=
+    exists_measuredSplitting_of hB.isFamily hB.avoiding
+  exact ⟨D, F, ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩, hF, hx, hs, h𝒲, h𝓑⟩
+
 /-- There are splitting posets with measured creatures over each model of the continuum
 hypothesis, using the standard widths and bound for localisation. -/
 theorem exists_measured_with_bounds (hCH : CHIn M.carrier) : ∃ (U : ZFSet.{u} → Set ℕ)
-    (D : Params M.carrier) (F : SplittingPoset M) (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
-      IsMeasured M U D ∧ F.E = fullDescribed D hs ∧
+    (D : Params M.carrier) (F : SplittingPoset M),
+      IsMeasured M U D ∧ F.E = fullDescribed D ∧
         F.𝒲 = CreatureQSet.widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier := by
   obtain ⟨ι, r, U, hB⟩ := exists_isBase hCH
-  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, h𝒲, h𝓑, -, s, hs, hF⟩ :=
-    exists_measuredSplitting_of hB.isFamily hB.avoiding
-  exact ⟨U, D, F, s, hs, ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩, hF, h𝒲, h𝓑⟩
+  obtain ⟨D, F, hD, hF, -, -, h𝒲, h𝓑⟩ := hB.exists_measured (M := M)
+  exact ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩
 
 /-- There are splitting posets with measured creatures over each model of the continuum
 hypothesis. -/
 theorem exists_isMeasured (hCH : CHIn M.carrier) : ∃ (U : ZFSet.{u} → Set ℕ)
-    (D : Params M.carrier) (F : SplittingPoset M) (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
-      IsMeasured M U D ∧ F.E = fullDescribed D hs := by
-  obtain ⟨U, D, F, s, hs, hD, hF, -⟩ := exists_measured_with_bounds hCH
-  exact ⟨U, D, F, s, hs, hD, hF⟩
+    (D : Params M.carrier) (F : SplittingPoset M),
+      IsMeasured M U D ∧ F.E = fullDescribed D := by
+  obtain ⟨U, D, F, hD, hF, -⟩ := exists_measured_with_bounds hCH
+  exact ⟨U, D, F, hD, hF⟩
 
 /-- If the splitting posets have the one-step properties, then there is a model with the invariants
 of the last model of the alternation, with small splitting number, and with Borel's conjecture. The
@@ -228,7 +237,7 @@ theorem exists_ctm_measured (hK : SplittingKeeps.{u}) (sh : Bool) : ∃ N : CTM.
       (sh ↔ ¬ExistsBinarySouslinTreeIn N.carrier) := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := exists_isMeasured hCH
+  obtain ⟨U, D, F, hD, hF⟩ := exists_isMeasured hCH
   obtain ⟨S, hS, hT⟩ : ∃ S, IsAlternation F S ∧ ∀ G
       (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
         (sh ↔ ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by

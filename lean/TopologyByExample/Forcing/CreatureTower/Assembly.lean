@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.CreatureTower.Book
 public import TopologyByExample.Forcing.CreatureTower.QSet
 public import TopologyByExample.Forcing.CreatureTower.Spec
 import TopologyByExample.Forcing.CreatureModel.Covering
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.CreatureQSet.Budget
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
@@ -228,8 +228,6 @@ theorem avoiding (D : Params M.carrier)
     (hG : IsGeneric (csIterPoset M S hβ) G) :
     CreatureQSet.Avoiding (M.extend _ hG).carrier Num.s' D.x := by
   have hprop := hS.allPic.proper
-  obtain ⟨π, hπ⟩ := (bound_P (M := M.carrier)).1
-  obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
   have hL := localizesIn_iteration (𝒲 := widths M.carrier) (𝓑 := CreatureQSet.Bound M.carrier)
     (fun _ h ↦ h.1) (fun _ h ↦ h.pow) ⟨_, bound_P⟩ hprop (fun γ hγ K hK H hH ↦ by
       by_cases ho : γ ∈ E
@@ -239,9 +237,8 @@ theorem avoiding (D : Params M.carrier)
       · exact h _
       exact h _ fun b hb ↦ hb.prod_le.mono fun _ h _ ↦ h)
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
-  exact D.avoiding.extend D.family hπ (fun _ h ↦ h) (subset_genericExtension _ hG.one_mem)
-    (ProperIteration.iter_aleph1 hprop hβ hG) hL (fun _ h ↦ h.pow) bound_P hσ grows_s'
-      (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hσ fun n ↦ (Num.s'_mul n).le
+  have hMV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  exact (D.valid_of_localizes hMV (ProperIteration.iter_aleph1 hprop hβ hG) hL).avoiding
 
 /-- The splitting forcing treats every set of indices along some member
 of the tower. -/

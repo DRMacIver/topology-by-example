@@ -67,7 +67,7 @@ theorem exists_qSet_measured_localization (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true true true false true true false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨U, D, F, s, hs, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hM.ch
+  obtain ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hM.ch
   obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
   obtain ⟨T, -, hS, -, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

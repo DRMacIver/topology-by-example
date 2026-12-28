@@ -116,7 +116,7 @@ theorem enough_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
 
 /-- Largeness is a measurable positivity notion. -/
 theorem positive (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hv : D.Valid V) (hy : Y ∈ V) :
+    (hl : Localizes M V S B) (hv : D.Valid V Num.s') (hy : Y ∈ V) :
     Positive S B (Large D Y) where
   letters := F.naturals
   witness _ := Large.witness

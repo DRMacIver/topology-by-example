@@ -55,7 +55,7 @@ theorem exists_qSet_measured_points :
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   have hCH := gchIn_implies_chIn hGCH
   have hBk := hB.isClearBook.isBookkeeping
-  obtain ⟨U, D, F, s, hs, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hCH
+  obtain ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hCH
   let T := mix (laverIterSpec M) (ThinSets.schedule B) (available_mem hb)
   have hf := ThinSets.filler_schedule (B := B)
   have hT : F.IsLocalizing T :=

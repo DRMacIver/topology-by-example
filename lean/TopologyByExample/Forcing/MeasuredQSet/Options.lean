@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.First
+public import TopologyByExample.Forcing.MeasuredQSet.Combine
+public import TopologyByExample.Forcing.MeasuredQSet.Free
 import TopologyByExample.Forcing.Arithmetic.Choice
-import TopologyByExample.Forcing.MeasuredTrees.Rates.Heavy
 
 /-!
 # Avoiding finite lists of value tests
@@ -79,7 +79,7 @@ theorem Free.avoid_options (h : Free 𝒩 y S) (ha : ArithClosed 𝒩)
     (hs : ∀ i m, ∀ t ∈ B i m, Small e m t)
     (hb : ∀ i m, (B i m).encard ≤ (↑(m + 1) : ℕ∞)) :
     ∀ᶠ i in atTop, ∀ m ≥ 2 * i, ∀ t ∈ B (2 * i) m, ¬ Bad y S t := by
-  obtain ⟨d, he, hd⟩ := (MeasuredTrees.narrow_succ.mul (narrow_width e)).exists_le_width e
+  obtain ⟨d, he, hd⟩ := (narrow_succ.mul (narrow_width e)).exists_le_width e
   have hp (r : ℕ) (hr : r ≤ 1) : ∀ᶠ i in atTop, ∀ n ≥ i,
       ∀ t ∈ B (2 * i) (2 * n + r), ¬ Bad y S t := by
     let R (p : ℕ × ℕ) (t : Test) := Small d p.2 t ∧

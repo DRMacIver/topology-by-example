@@ -43,11 +43,6 @@ theorem capacity_lt (q : ℕ) : (q + 1) * capacity q < radix q := by
   rw [mul_comm]
   exact (Nat.div_mul_le_self _ _).trans_lt (Nat.sub_lt (radix_pos q) one_pos)
 
-theorem narrow_succ : Narrow fun q ↦ q + 1 :=
-  (narrow_two_pow 1).mono (.of_forall fun q ↦ by
-    rw [pow_one]
-    exact le_trans (by omega : q + 1 ≤ q + 2) Nat.lt_two_pow_self.le)
-
 /-- The digit alphabet grows faster than every narrow bound. -/
 theorem eventually_le_radix {f : ℕ → ℕ} (hf : Narrow f) :
     ∀ᶠ q in atTop, f q ≤ radix q := by

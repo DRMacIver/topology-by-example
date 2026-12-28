@@ -39,12 +39,8 @@ variable {W : Set ZFSet.{u}} [TransitiveModel W]
 
 /-- Localization for the ground bounds keeps the parameters valid for later coding. -/
 theorem valid (P : Params V) (hv : V ⊆ W) (h₁ : aleph1In W = aleph1In V)
-    (hl : LocalizesIn (widths V) (Bound V) V W) : P.Valid W := by
-  obtain ⟨π, hπ⟩ := (bound_P (M := V)).1
-  obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := V) Num.primrec_s'
-  exact ⟨h₁, P.avoiding.extend P.family hπ (fun _ h ↦ h) hv h₁ hl (fun _ h ↦ h.pow)
-    bound_P hσ grows_s' (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n))
-    wide_s' hσ fun n ↦ (Num.s'_mul n).le⟩
+    (hl : LocalizesIn (widths V) (Bound V) V W) : P.Valid W Num.s' :=
+  P.valid_of_localizes hv h₁ hl
 
 /-- The same localization suffices for a small meagre covering even in the
 absence of coding tasks. -/

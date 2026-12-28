@@ -68,8 +68,8 @@ each iterand is one of the iterands of the alternation or fills a family, that t
 conditions are small, and that Laver forcing is used arbitrarily late. Then `𝔰 = ℵ₁` and Borel's
 conjecture hold in the last model. -/
 theorem splitting_and_borel_of_sole (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
-    (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) (hAll : AllPic S) (hJ : J ∈ M.carrier) (hJc : IsCoding J)
+    (hD : IsMeasured M U D)
+    (hF : F.E = fullDescribed D) (hAll : AllPic S) (hJ : J ∈ M.carrier) (hJc : IsCoding J)
     (hB : Iterand.HasSmallNames S)
     (hstage : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
@@ -135,7 +135,7 @@ variable {M : CTM.{u}} {F : SplittingPoset M} {U : ZFSet.{u} → Set ℕ} {D : P
 /-- The properties of the last model. The iteration `R` agrees with the alternation of filling and
 Laver forcing at the stages without a task. -/
 private theorem last_model_sole (sh : Bool) (hGCH : GCHIn M.carrier) (hD : IsMeasured M U D)
-    {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs)
+    (hF : F.E = fullDescribed D)
     (hJ : J ∈ M.carrier) (hJc : IsCoding J) (hc : c ∈ M.carrier)
     (hcs : PartitionForcing.GuessesAtClosedStages M.carrier c)
     (hne : (aleph1In M.carrier).Nonempty) (hb : b ∈ M.carrier) (hB : IsBookkeeping M b)
@@ -188,7 +188,7 @@ private theorem realised_sole (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨M, hL, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   have hM : IsGround M.carrier false := ⟨hD, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
   have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := exists_isMeasured hCH
+  obtain ⟨U, D, F, hD, hF⟩ := exists_isMeasured hCH
   obtain ⟨c, hc, -, hcs⟩ := exists_stationary_book hGCH (diamondStatIn_of_satisfies_axL hL)
   obtain ⟨J, hJ, hJc⟩ := exists_isCoding M.carrier
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages hGCH

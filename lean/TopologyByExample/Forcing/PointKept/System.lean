@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.Narrow
+public import TopologyByExample.Forcing.PointKept.Widths
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Data.List.Permutation
@@ -141,23 +141,6 @@ theorem finite_isTest : {a | IsTest l e m a}.Finite := by
 theorem IsTest.mono {e' : ℕ} (h : IsTest l e m a) (he : e ≤ e') : IsTest l e' m a := by
   obtain ⟨t, h1, h2, h3, h4⟩ := h
   exact ⟨t, h1, h2, h3, h4.mono he⟩
-
-/-- The largest width which is narrow at `m` with the exponent `e`. -/
-def maxWidth (e m : ℕ) : ℕ := 2 ^ Nat.findGreatest (fun L ↦ L ^ (e + 1) ≤ Num.k m ^ e) (Num.k m)
-
-/-- The largest width is an upper bound. -/
-theorem le_maxWidth {w : ℕ} (h : NarrowAt e m w) : w ≤ maxWidth e m := by
-  obtain ⟨L, h1, h2⟩ := h
-  refine h1.trans (Nat.pow_le_pow_right two_pos (Nat.le_findGreatest ?_ h2))
-  by_contra hc
-  have h3 : Num.k m ^ (e + 1) < L ^ (e + 1) := Nat.pow_lt_pow_left (not_le.mp hc) (by omega)
-  have h4 : Num.k m ^ e ≤ Num.k m ^ (e + 1) := Nat.pow_le_pow_right (Num.k_pos m) (Nat.le_succ e)
-  omega
-
-/-- The largest widths are narrow. -/
-theorem narrow_maxWidth (e : ℕ) : Narrow (maxWidth e) := by
-  refine ⟨e, .of_forall fun m ↦ ⟨_, le_rfl, ?_⟩⟩
-  exact Nat.findGreatest_spec (P := fun L ↦ L ^ (e + 1) ≤ Num.k m ^ e) (Nat.zero_le _) (by simp)
 
 /-- A narrow width with an exponent allows all smaller widths. -/
 theorem _root_.TopologyByExample.Forcing.MeasuredQSet.NarrowAt.le {w w' : ℕ}

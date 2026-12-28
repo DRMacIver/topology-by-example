@@ -55,7 +55,7 @@ theorem exists_qSet_splitting_noTree_compactDenseSystem :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨D⟩ := exists_params hCH
-  obtain ⟨F, -, -, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed (CreatureTower.treeFacts D)
+  obtain ⟨F, -, -, -, -, hF⟩ := exists_splittingPoset_fullDescribed (CreatureTower.treeFacts D)
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   have hT := isPartner_alternate (isPartner_miller F) (isPartner_smallTree F)
   obtain ⟨hm, ht⟩ := hfree.cofinally fun β hβ h ↦
@@ -88,7 +88,7 @@ theorem exists_qSet_unsplit_noTree_compactDenseSystem :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨D⟩ := exists_params hCH
-  obtain ⟨F, h𝒲, h𝓑, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed
+  obtain ⟨F, h𝒲, h𝓑, -, -, hF⟩ := exists_splittingPoset_fullDescribed
     (CreatureTower.treeFacts D)
   obtain ⟨U, hUk⟩ : ∃ U : FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑, Supplies U.T (KeepsHit ⊤) := by
     rw [h𝒲, h𝓑]

@@ -31,6 +31,7 @@ def prior (i : ℕ) (R : ℕ → List ℕ → Set Str) (j : ℕ) (u : List ℕ) 
 variable {O : List ℕ → Finset ℕ} {R : ℕ → List ℕ → Set Str} {e w : ℕ → ℕ}
   {i j : ℕ} {σ : Str}
 
+/-- Restriction discards precisely the heavy strings at or beyond the current place. -/
 theorem heavy_prior_iff :
     Heavy O (prior i R) e i j σ ↔ j < i ∧ Heavy O R e i j σ := by
   by_cases hj : j < i
@@ -66,6 +67,7 @@ theorem eventually_prior_le (hw : Narrow w) :
   exact Nat.le_mul_of_pos_right _
     (Nat.mul_pos (Finset.prod_pos fun j _ ↦ labels_pos j) (Nat.succ_pos _))
 
+/-- With the tests truncated, it suffices to use a constant width. -/
 theorem Reads.prior (h : Reads O R e w) (hw : ∀ j < i, w j ≤ upTo nodes i) :
     Reads O (PointKept.prior i R) e (fun _ ↦ upTo nodes i) := by
   refine ⟨h.ne, fun j σ ↦ ?_, fun j u ↦ ?_⟩

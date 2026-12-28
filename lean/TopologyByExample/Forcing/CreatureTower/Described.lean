@@ -216,7 +216,7 @@ def treePoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
   D.poset hN (levels_mem hc hg) (indices_mem (hN (aleph1In_mem (M := M))) hc hg)
 
 /-- The formula describes the order of the posets of trees. -/
-theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
+theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M D.guardWidth s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
     TreeOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
@@ -237,7 +237,7 @@ theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
       empty_mem N, rfl, h⟩
 
 /-- The posets of trees, given by a formula. -/
-def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) :
+def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M D.guardWidth s) :
     Iterand.Described M where
   form := TreeOn
   par := treeConsts D s
@@ -276,7 +276,7 @@ structure TreeFacts {M : CTM.{u}} (D : Params M.carrier) : Prop where
 /-- The posets of trees can be used in the iteration. -/
 theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
     (h : TreeFacts D) : Nonempty (SplittingAlong D) := by
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
+  obtain ⟨s, hs⟩ := D.exists_guardWidth
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hF := finSeqs_mem_of_mem (M := M.carrier) hω
   have hI (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
@@ -297,13 +297,14 @@ theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
         rw [hct, levels_pair]
         exact h𝓑)
     meagre := fun N hN c g δ t hc hg hct h1 hx hT ↦
-      h.meagre N hN (levels_mem hc hg) (hI N hN hc hg) ⟨h1, hx⟩ (by
+      h.meagre N hN (levels_mem hc hg) (hI N hN hc hg) (.of_avoiding h1 hx) (by
         rw [hct, levels_pair]
         exact hT)
     splits := fun N hN c g δ t hc hg hct h1 hx hT H hH ↦ by
-      obtain ⟨Δ, hΔ, h'⟩ := h.splits N hN (levels_mem hc hg) (hI N hN hc hg) ⟨h1, hx⟩ (by
-        rw [hct, levels_pair]
-        exact hT) H hH
+      obtain ⟨Δ, hΔ, h'⟩ :=
+        h.splits N hN (levels_mem hc hg) (hI N hN hc hg) (.of_avoiding h1 hx) (by
+          rw [hct, levels_pair]
+          exact hT) H hH
       refine ⟨Δ, hΔ, ?_⟩
       rwa [hct, levels_pair, indices_pair] at h' }⟩
 

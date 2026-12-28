@@ -31,6 +31,7 @@ namespace TopologyByExample.MeasuredTrees
 
 open Forcing Forcing.TransitiveModel Forcing.PartitionTight Forcing.RandomGuess
 open Forcing.PointKept Forcing.MeasuredModel Encodable Filter
+open Forcing.MeasuredQSet (narrow_succ)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {N θ : ZFSet.{u}}
   {M W : CTM.{u}} {hV : M.carrier ⊆ V} {l : ℕ → ℕ} {x : ℕ → Bool} {e : ℕ}

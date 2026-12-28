@@ -160,7 +160,7 @@ theorem exists_qSet_measured_atLimits :
       AtLimits S AddsGrouping ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
+  obtain ⟨U, D, F, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
   obtain ⟨b, hb, hB, hl⟩ := exists_limitBook (hM.gch rfl)
   obtain ⟨T, -, hS, h, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

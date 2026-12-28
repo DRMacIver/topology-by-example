@@ -43,7 +43,7 @@ theorem splitting_miller : Construction.{u} true false true false true false fal
     (fun N ↦ OneBoundLocalizationIn N.carrier) := by
   intro M hCH
   obtain ⟨D⟩ := CreatureQSet.exists_params hCH
-  obtain ⟨F, h𝒲, h𝓑, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed
+  obtain ⟨F, h𝒲, h𝓑, -, -, hF⟩ := exists_splittingPoset_fullDescribed
     (CreatureTower.treeFacts D)
   have hb := empty_mem M.carrier
   have hp := isPartner_miller F

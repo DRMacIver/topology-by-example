@@ -55,7 +55,7 @@ variable (h : Base V X S) (F : Frame V S X (tests V X S)) (hs : Stored V S (test
 
 include h F hs hcc hmv h₁ he hl hj
 
-theorem serve_fan (hv : s.params.Valid V) (hw : W ∈ V) (ht : t ∈ V) :
+theorem serve_fan (hv : s.params.Valid V Num.s') (hw : W ∈ V) (ht : t ∈ V) :
     ∃ R ∈ V, NodeFilter M V S (tests V X S) (apply R ∅) ∧ fanAux s.device V R s.key j W t := by
   have hJ := apply_mem (hmv s.rows) (pair_mem hj ht)
   have hi : IsInjection (aleph1In V) X s.w := h₁.symm ▸ s.distinct

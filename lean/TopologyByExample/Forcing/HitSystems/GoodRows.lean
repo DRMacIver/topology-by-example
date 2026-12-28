@@ -57,7 +57,7 @@ theorem exists_qSet_unsplit_tree_compactDenseSystem :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨D⟩ := exists_params hCH
-  obtain ⟨F, h𝒲, h𝓑, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed (treeFacts D)
+  obtain ⟨F, h𝒲, h𝓑, -, -, hF⟩ := exists_splittingPoset_fullDescribed (treeFacts D)
   obtain ⟨U, hUk⟩ : ∃ U : FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑, Supplies U.T (KeepsHit ⊤) := by
     rw [h𝒲, h𝓑]
     exact FiniteNorm.exists_unsplitIteration_keepsHit M
