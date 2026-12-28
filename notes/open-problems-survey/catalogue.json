@@ -20118,7 +20118,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C37, p. 18",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C37, p. 18; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Yes under GCH (E. van Douwen, as reported in Pearl’s note to C37). Two factors suffice to refute productivity for regular infinite κ when 2^κ = κ⁺. For singular strong limits productivity holds in ZFC (Saks and Stephenson). Whether ZFC proves that productivity implies singular strong limit remains open.",
       "rank": 593,
       "id": "TBE-OP-0593"
     },
@@ -62990,7 +62990,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 13, Question 6.18, p. 611",
       "axioms_or_forcing_note": "Open in ZFC; Stephenson and Saks showed singular strong limit cardinals always have productive initial kappa-compactness (under GCH they are the only ones), while the ZFC converse remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-0593. Yes under GCH; open in ZFC.",
       "rank": 2108,
       "id": "TBE-OP-2108"
     },
@@ -100661,7 +100661,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 87, p. 42",
       "axioms_or_forcing_note": "ZFC. Scattered Eberlein compacta are Japanese (Theorem 9.12), while general Eberlein compacta need not be.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. A one-point compactification of an open subspace of a countable power of an Alexandroff duplicate gives a counterexample.",
       "rank": 3449,
       "id": "TBE-OP-3449"
     },
@@ -134014,7 +134014,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.7 (compact case), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes in ZFC. Hereditary submetacompactness of the second iterate already forces compact Hausdorff X to be metrizable.",
       "rank": 4635,
       "id": "TBE-OP-4660"
     },
@@ -137716,7 +137716,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.27 (compact case), p. 550",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes in ZFC. The argument for TBE-OP-4660 uses just the second iterate and proves hereditary Lindelöfness as well.",
       "rank": 4767,
       "id": "TBE-OP-4798"
     },
