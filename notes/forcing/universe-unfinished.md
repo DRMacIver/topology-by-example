@@ -190,7 +190,7 @@ sequence $y$ of coded reals. This needs a limit theorem with $y$ as a further pa
 The [preservation proof](../../lean/TopologyByExample/Forcing/LadderRows/Souslin.lean)
 now gives UL and a countably compact dense system in both tree variants
 and both powers of fourteen cells, including
-[cell 9](../../lean/TopologyByExample/Forcing/LadderRows/Splitting.lean).
+[cell 9](../../lean/TopologyByExample/Forcing/MixedRows/Splitting.lean).
 The [iteration without new reals](../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
 also gives both principles with CH and a Souslin tree. The capture
 profiles require separate arguments.

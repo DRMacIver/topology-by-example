@@ -315,6 +315,41 @@ the top conditions need not be constant. A
 for an order with a fixed ground parameter now gives both an
 iteration and its table of top names.
 
+With only these stages we obtain
+[CH with no Souslin tree](../../../lean/TopologyByExample/Forcing/ProtectedTree/Models.lean).
+First use the iteration to preserve CH and the coherent tree. Force
+with this tree to eliminate the last candidate for a Souslin tree.
+The branch gives separation and unpredictability, hence F and Hp.
+
+To change the cardinal characteristics, divide the even stages between
+two orders (possibly identical), each with the isomorphism condition
+and preserving Souslin trees. Compute the values for
+[arbitrary totally proper odd stages](../../../lean/TopologyByExample/Forcing/MixedRows/Construction.lean).
+This calculation only needs CH in the proper initial segments and the
+usual chain condition on the whole iteration. For each of fourteen
+choices, it now suffices to compute the values once. They apply to
+both [ladders](../../../lean/TopologyByExample/Forcing/LadderRows/General.lean)
+and [protected markings](../../../lean/TopologyByExample/Forcing/MixedRows/Protected.lean).
+The two choices using promises also record the stronger avoidance
+property, so their negative partition values survive forcing with the
+tree. In the branch extension the power of the first uncountable
+ordinal is still large. Collapse it when needed. The collapse adds
+no sequences of length $ω_1$, so both principles persist.
+
+## Permutations and category
+
+Two successive permutations can encode a Cohen real over the initial
+segment containing the first permutation. The proof uses the finite
+exchanges available to the second one. It works whenever the relevant
+pair occurs, even if other forcing intervenes between pairs. An
+$ℵ_1$-sized family of closed nowhere dense sets occurs in some initial
+segment. A later pair gives a real outside the union. This
+[category calculation](../../../lean/TopologyByExample/Forcing/TowerAutomorphisms/Category.lean)
+allows Canjar stages in the gaps. They preserve an unbounded family
+with labels while making the splitting number large. Keeping a
+Souslin tree and either value of the power parameter gives two
+models with a nontrivial automorphism.
+
 ## Compact points alongside Q-sets
 
 Reserve five stages for each compact point requirement. Restrict all

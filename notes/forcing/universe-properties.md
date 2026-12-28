@@ -395,20 +395,20 @@ neither is settled.
 | J | 15 | 66 | 16 | 4 |
 | V | 15 | 34 | 15 | 37 |
 | I | 0 | 68 | 6 | 27 |
-| Hp | 37 | 22 | 30 | 12 |
-| F | 48 | 35 | 16 | 2 |
+| Hp | 38 | 22 | 29 | 12 |
+| F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 38 | 2 | 54 | 7 |
+| Tr | 40 | 2 | 52 | 7 |
 
 For 108 pairs the profile implies the property and for 491 it implies its negation.
-There are 236 pairs with witnesses on both sides without a large cardinal hypothesis.
+There are 249 pairs with witnesses on both sides without a large cardinal hypothesis.
 For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
-the positive witness uses a supercompact cardinal. That gives 835 of the 1414
-answers without this extra hypothesis and 836 including it. The table includes
+the positive witness uses a supercompact cardinal. That gives 848 of the 1414
+answers without this extra hypothesis and 849 including it. The table includes
 four other positive witnesses using this hypothesis for which the opposite
 witness is missing. Including draft
-proofs which a second reader has confirmed brings the total to 969. A combination of all 27 properties
+proofs which a second reader has confirmed brings the total to 971. A combination of all 27 properties
 needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on

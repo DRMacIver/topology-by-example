@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.LadderRows.Hits
+public import TopologyByExample.Forcing.MixedRows.Construction
 import TopologyByExample.Forcing.LadderRows.Collapse
 import TopologyByExample.Forcing.LadderRows.Ground
 import TopologyByExample.Forcing.LadderRows.Stationary
@@ -67,79 +68,52 @@ theorem System.mixedTwo_tree (S : System M.carrier E L) (hM : DiamondIn M.carrie
       (hT.extend hTM (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hγ)) hK)
       H hH W (subset_genericExtension _ hK.one_mem hW)
 
-/-- **Ladder uniformisation over a given ground model.** The choice of companions may
-depend on parameters constructed in the model using the continuum hypothesis. -/
-theorem exists_ladder_two_of_ground {s b d c n P Q : Bool} {w : ℕ∞} (tree : Bool)
-    (hM : IsGround M.carrier true)
-    (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
-    (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q)
-    (hAr : Supplies A AddsReal)
-    (hAs : Supplies A PreservesSouslin) (hBs : Supplies B PreservesSouslin)
-    (hw : 1 ≤ w) (hAk : Supplies A (KeepsHit w)) (hBk : Supplies B (KeepsHit w))
-    (h : ∀ (E L : ZFSet.{u}) (S : System M.carrier E L),
-      CHStages (S.mixedTwo tree A B) → ∀ (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree A B) (ZFSet.mem_insert _ _)) G),
-      InvariantValues (M.extend _ hG).carrier s b d c n P Q) (power : Bool) :
-    ∃ (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree A B) (ZFSet.mem_insert _ _)) G)
-      (N : CTM.{u}), CHStages (S.mixedTwo tree A B) ∧ LastStep (M.extend _ hG) N ∧
-      (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier := by
+end TopologyByExample.Forcing.LadderPoset
+
+namespace TopologyByExample.Forcing.MixedRows
+
+open TransitiveModel ProperIteration UniverseProfile LadderPoset SubOstaszewski
+
+variable {s b d c n P Q : Bool} {J : CTM.{u} → Prop}
+
+/-- Use the odd stages for ladder uniformisation, optionally destroying
+all Souslin trees. The compact dense system survives both choices. -/
+theorem Construction.ladder_with (h : Construction s b d c n P Q J) (power tree : Bool) :
+    ∃ N : CTM.{u}, (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier ∧ J N := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} true
+  obtain ⟨A, B, w, ha, hr⟩ := h M hM.ch
   obtain ⟨E, L, l, T, S, hL, hl, hE, hTM, hT, hd⟩ := exists_ground hM.diamond
-  have hAll := S.mixedTwo_tame tree hM.ch hA hB hTM hT hd
+  have hAll := S.mixedTwo_tame tree hM.ch ha.picLeft ha.picRight hTM hT hd
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (S.mixedTwo tree A B)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hc := hAll.continuumEqAleph2In hG hAr.cofinally_limit
-  have ht := S.mixedTwo_tree hM.diamond hAs hBs hTM hT hd hAll hG
-  obtain ⟨N, hN, hWN, hh⟩ := (h E L S hAll G hG).exists_withoutQSet hc
+  have hc := hAll.continuumEqAleph2In hG ha.real.cofinally_limit
+  have ht := S.mixedTwo_tree hM.diamond ha.treesLeft ha.treesRight hTM hT hd hAll hG
+  let C := S.spec A.κ_mem A.κ_ord
+  let F := limitSuccMix C (if tree then C else TreePoset.iterSpec M A.κ_mem A.κ_ord)
+  have hf : TotalStages F := by
+    refine supplies_limitSuccMix (S.supplies_totallyProper _ _) ?_
+    split
+    · exact S.supplies_totallyProper _ _
+    · exact supplies_treePoset_totallyProper _ _
+  have hR := hr F hf hAll G hG
+  obtain ⟨N, hN, hWN, hh⟩ := hR.values.exists_withoutQSet hc
     (hAll.not_powerAleph1EqContinuumIn hG (hM.large rfl)) ht power
   have := (M.extend _ hG).model
-  exact ⟨E, L, S, G, hG, N, hAll, hN, hh, hN.continuumEqAleph2In hc,
+  exact ⟨N, hh, hN.continuumEqAleph2In hc,
     hWN.ladderUniformisationIn (ladderUniformisationIn_last hAll
       (S.supplies_uniformisesStep _ _).cofinally_limitSucc S.index_mem hl hE hL hG),
-    (hWN.existsHitSystemIn hw (existsHitSystemIn_iteration hw hM.diamond hAll.proper
-      (S.mixedTwo_keepsHit hAk hBk hTM hT hd hAll) hG)).existsCompactDenseSystemIn hw⟩
+    (hWN.existsHitSystemIn ha.width (existsHitSystemIn_iteration ha.width hM.diamond hAll.proper
+      (S.mixedTwo_keepsHit ha.hitsLeft ha.hitsRight hTM hT hd hAll) hG)).existsCompactDenseSystemIn
+        ha.width, hR.extra N hN.sameReals⟩
 
-/-- **Ladder uniformisation with two companion forcings.** The invariant calculation works
-uniformly for the two choices of Souslin's hypothesis and the two sizes of `2^ℵ₁`. -/
-theorem exists_ladder_two {s b d c n P Q : Bool} {w : ℕ∞} (tree : Bool)
-    (A B : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
-    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q)
-    (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
-    (hAr : ∀ M, Supplies (A M) AddsReal)
-    (hAs : ∀ M, Supplies (A M) PreservesSouslin) (hBs : ∀ M, Supplies (B M) PreservesSouslin)
-    (hw : 1 ≤ w) (hAk : ∀ M, Supplies (A M) (KeepsHit w)) (hBk : ∀ M, Supplies (B M) (KeepsHit w))
-    (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
-      CHStages (S.mixedTwo tree (A M) (B M)) → ∀ (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (B M)) (ZFSet.mem_insert _ _)) G),
-      InvariantValues (M.extend _ hG).carrier s b d c n P Q) (power : Bool) :
-    ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (B M)) (ZFSet.mem_insert _ _)) G)
-      (N : CTM.{u}), CHIn M.carrier ∧ CHStages (S.mixedTwo tree (A M) (B M)) ∧
-      LastStep (M.extend _ hG) N ∧
-      (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier := by
-  obtain ⟨M, hM⟩ := exists_isGround.{u} true
-  obtain ⟨E, L, S, G, hG, N, h⟩ := exists_ladder_two_of_ground tree hM (hA M) (hB M)
-    (hAr M) (hAs M) (hBs M) hw (hAk M) (hBk M) (fun E L S ↦ h M E L S hM.ch) power
-  exact ⟨M, E, L, S, G, hG, N, hM.ch, h⟩
+/-- Ladder uniformisation and a compact dense system with the prescribed profile. -/
+theorem Construction.ladder (h : Construction.{u} s b d c n P Q) (power tree : Bool) :
+    ∃ N : CTM.{u}, (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier := by
+  obtain ⟨N, hN, hc, hl, hd, -⟩ := h.ladder_with power tree
+  exact ⟨N, hN, hc, hl, hd⟩
 
-/-- **Ladder uniformisation with one companion forcing** at every even stage. -/
-theorem exists_ladder {s b d c n B P : Bool} {w : ℕ∞} (tree : Bool)
-    (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
-    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAr : ∀ M, Supplies (A M) AddsReal)
-    (hAs : ∀ M, Supplies (A M) PreservesSouslin)
-    (hw : 1 ≤ w) (hAk : ∀ M, Supplies (A M) (KeepsHit w))
-    (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
-      CHStages (S.mixedTwo tree (A M) (A M)) → ∀ (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (A M)) (ZFSet.mem_insert _ _)) G),
-      InvariantValues (M.extend _ hG).carrier s b d c n B P) (power : Bool) :
-    ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
-      (hG : IsGeneric (csIterPoset M (S.mixedTwo tree (A M) (A M)) (ZFSet.mem_insert _ _)) G)
-      (N : CTM.{u}), CHIn M.carrier ∧ CHStages (S.mixedTwo tree (A M) (A M)) ∧
-      LastStep (M.extend _ hG) N ∧
-      (withoutQSet power tree s b d c n B P).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier :=
-  exists_ladder_two tree A A hA hA hAr hAs hAs hw hAk hAk h power
-
-end TopologyByExample.Forcing.LadderPoset
+end TopologyByExample.Forcing.MixedRows

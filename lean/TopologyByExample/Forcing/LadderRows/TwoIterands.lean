@@ -122,30 +122,6 @@ theorem System.mixedTwo_tame (S : System M.carrier E L) (tree : Bool) (hCH : CHI
   · exact S.supplies_picStep _ _ hT
   · exact picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T
 
-variable {tree : Bool} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} {γ : ZFSet.{u}}
-  {K : Set ZFSet.{u}}
-
-/-- Anything supplied by both companions and every totally proper poset holds at all stages. -/
-theorem System.mixedTwo_stage (S : System M.carrier E L)
-    (hA : Supplies A Φ) (hB : Supplies B Φ)
-    (h : ∀ N (Q : ForcingPoset N.carrier), TotallyProper N.carrier Q → Φ N Q)
-    (hγ : γ ∈ aleph2In M.carrier)
-    (hK : IsGeneric (csIterPoset M (S.mixedTwo tree A B) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (S.mixedTwo tree A B) hγ).eval hK) := by
-  refine PartitionPromise.alternate_stage (supplies_limitMix hA hB)
-    (supplies_limitSuccMix ((S.supplies_totallyProper _ _).mono h) ?_) hγ hK
-  split
-  · exact (S.supplies_totallyProper _ _).mono h
-  · exact (supplies_treePoset_totallyProper _ _).mono h
-
-/-- The one-companion version, with that companion at every even stage. -/
-theorem System.mixed_stage (S : System M.carrier E L) (hA : Supplies A Φ)
-    (h : ∀ N (Q : ForcingPoset N.carrier), TotallyProper N.carrier Q → Φ N Q)
-    (hγ : γ ∈ aleph2In M.carrier)
-    (hK : IsGeneric (csIterPoset M (S.mixedTwo tree A A) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (S.mixedTwo tree A A) hγ).eval hK) :=
-  S.mixedTwo_stage hA hA h hγ hK
-
 end LadderPoset
 
 end TopologyByExample.Forcing
