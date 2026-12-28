@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Martin
+import TopologyByExample.Forcing.FilledTowers.Permutations
 import TopologyByExample.Forcing.TowerAutomorphisms.Category
 
 /-!
@@ -19,8 +20,8 @@ If tower forcings are used at all stages which are not successors, then in the l
 is larger than `ℵ₁`. For a family of `ℵ₁` sets of natural numbers belongs to an earlier stage, and
 two later consecutive permutations of the tower define a meagre set which contains the family.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -157,5 +158,22 @@ theorem not_meagreUniformity (hT : D.T = limitStages N.carrier) (ok : D.Ok N.car
   intro i j y hi h1 h2 b c hb hc
   have := (hl i b hb).trans ((hk i hi y j h1 h2).trans (hl j c hc).symm)
   cases b <;> cases c <;> simp_all
+
+/-- The free stages need not themselves add Cohen reals. -/
+theorem not_meagreCovering (hT : D.T = limitStages N.carrier)
+    (ok : D.Ok N.carrier) (ht : IsTower D B) :
+    ¬ MeagreCoveringEqAleph1In (N.extend _ hG).carrier := by
+  apply not_meagreCovering_of_cohen hG
+  intro γ hγ
+  obtain ⟨ζ, hζT, β, hγβ, hβ⟩ := exists_prev_above hT hγ
+  have hζ := ok.T_sub hζT
+  have hi := B.index_lt hζ
+  obtain ⟨_, hh⟩ := exists_perm ok ht hG hζT
+  refine ⟨ζ, hi, (B.index_ordinal hi).isTransitive _ hβ.2.1 hγβ, ?_⟩
+  exact hasCohen_of_stems (tow_mem_stage hG ok hi hβ.2.1)
+    (tow_mem_reals ok B.index_top hG (trans aleph2In_mem (ok.T_sub hβ.1)))
+    (tow_mem_reals ok B.index_top hG (trans aleph2In_mem hζ))
+    (fun _ _ _ h₁ h₂ ↦ ((hh _ _).mp h₁).symm.trans ((hh _ _).mp h₂))
+    (exists_stem hG ok ht hζT hβ)
 
 end TopologyByExample.Forcing.MixedTower

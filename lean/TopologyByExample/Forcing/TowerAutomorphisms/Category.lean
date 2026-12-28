@@ -10,9 +10,9 @@ public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
+public import TopologyByExample.Forcing.TowerAutomorphisms.Generic
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.TowerAutomorphisms.Generic
 import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 
 /-!
@@ -23,8 +23,8 @@ a family of `ℵ₁` sets of natural numbers, or of `ℵ₁` closed nowhere dens
 earlier stage, so we can use the Cohen real and the meagre set given by two consecutive permutations
 of the tower.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -224,21 +224,31 @@ theorem exists_stage_family {A 𝒜 : ZFSet.{u}} (hA : A ∈ N.carrier)
   exact ⟨β, hβ, fun X hX ↦ st_mono hG (B.index_succ hβ) (B.index_lt hβ)
     (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) (h X hX)⟩
 
-/-- **The covering number.** In the last model `ℵ₁` closed nowhere dense sets do not cover Cantor
-space. -/
-theorem not_meagreCovering_tower (ok : D.Ok N.carrier) (ht : IsTower D B) :
+/-- Cohen reals over arbitrarily late stages escape any proposed small cover. -/
+theorem not_meagreCovering_of_cohen (hc : ∀ β ∈ aleph2In N.carrier,
+    ∃ δ, ∃ hδ : B.Index δ, β ∈ δ ∧ HasCohen (St hG hδ) (N.extend _ hG).carrier) :
     ¬ MeagreCoveringEqAleph1In (N.extend _ hG).carrier := by
-  rintro ⟨ℱ, hℱ, hi, hn, hc⟩
+  rintro ⟨ℱ, hℱ, hi, hn, hcover⟩
   obtain ⟨β, hβ, h⟩ := exists_stage_family hG rndBinSeqs_mem isCountableIn_rndBinSeqs hℱ
     (fun T hT ↦ (hn T hT).1) hi
-  obtain ⟨S, hS, hST⟩ := exists_cohen hG ok ht hβ
+  obtain ⟨δ, hδ, hβδ, S, hS, hST⟩ := hc β hβ
+  have hsub : insert β β ⊆ δ := fun _ hz ↦
+    (ZFSet.mem_insert_iff.mp hz).elim (· ▸ hβδ) ((B.index_ordinal hδ).isTransitive _ hβδ ·)
   obtain ⟨x, hx, hxS⟩ := exists_point hS
-  obtain ⟨T, hT, hxT⟩ := hc x hx
-  obtain ⟨ρ, hρ, hρS⟩ := hST _ (ar_seq (h T hT)) fun σ ↦ by
+  obtain ⟨T, hT, hxT⟩ := hcover x hx
+  have ht : T ∈ St hG hδ := st_mono hG hδ (B.index_succ hβ) hsub (h T hT)
+  obtain ⟨ρ, hρ, hρS⟩ := hST _ (ar_seq ht) fun σ ↦ by
     obtain ⟨t, ht, hσt, htT⟩ := (hn T hT).2 _ (seq_mem σ)
     obtain ⟨ρ, rfl⟩ := exists_seq_eq ht
     exact ⟨ρ, seq_subset.mp hσt, htT⟩
   exact hρ ((inTreeBody_iff hxS).mp hxT ρ hρS)
+
+/-- **The covering number.** In the last model `ℵ₁` closed nowhere dense sets do not cover Cantor
+space. -/
+theorem not_meagreCovering_tower (ok : D.Ok N.carrier) (ht : IsTower D B) :
+    ¬ MeagreCoveringEqAleph1In (N.extend _ hG).carrier :=
+  not_meagreCovering_of_cohen hG fun _ hβ ↦
+    ⟨_, B.index_succ hβ, ZFSet.mem_insert _ _, exists_cohen hG ok ht hβ⟩
 
 /-- **The uniformity of the meagre ideal.** In the last model each set of `ℵ₁` elements of Cantor
 space is meagre. -/

@@ -34,8 +34,8 @@ tree, so that every increasing `ω₁`-tower has inseparable steps.
 If no Souslin trees are used, then all the posets are `σ`-centred, and a Souslin tree of the first
 model is preserved.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -83,18 +83,28 @@ theorem not_splitting {M : CTM.{u}} {B : Book M} {Q A : ZFSet.{u}}
 
 variable {M₀ M : CTM.{u}} {d : EscapeData.{u}} {A I : ZFSet.{u}} {B : Book M} {s : Prop}
 
+/-- An extension by `ℵ₁` Cohen reals satisfying CH has an increasing family
+unbounded with labels and bounded pointwise by the corresponding functions. -/
+theorem exists_input_of_ch (h : CohenExtension M₀ M d) (hCH : CHIn M.carrier) :
+    ∃ A, Input M₀ M d A ∧
+    LabelledUnbounded M.carrier (aleph1In M.carrier) A d.Z d.F ∧
+    ∃ T ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn M.carrier) T ∧ ∀ ξ n v,
+      ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
+        ξ ∈ aleph1In M.carrier ∧ v ∈ apply (apply T ξ) n := by
+  obtain ⟨A, hA, hu, hinc, hdown, hmono, hT⟩ := exists_labelled_family hCH
+    h.data h.index (fun x hx ↦ by
+      rw [h.points] at hx
+      exact isFunction_of_isFunc (mem_cantorRealsIn.mp hx).2) h.escapes h.isCountableIn_finite
+  exact ⟨A, ⟨h.sub, h.data, h.index, h.labels, h.finite, hA, hinc, hdown, hmono⟩, hu, hT⟩
+
 /-- An extension by `ℵ₁` Cohen reals has an increasing family which is unbounded with labels and
 consists of the sets below `ℵ₁` functions. -/
 theorem exists_input (h : CohenStart M₀ M d) : ∃ A, Input M₀ M d A ∧
     LabelledUnbounded M.carrier (aleph1In M.carrier) A d.Z d.F ∧
     ∃ T ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn M.carrier) T ∧ ∀ ξ n v,
       ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-        ξ ∈ aleph1In M.carrier ∧ v ∈ apply (apply T ξ) n := by
-  obtain ⟨A, hA, hu, hinc, hdown, hmono, hT⟩ := exists_labelled_family
-    (gchIn_implies_chIn h.gch) h.data h.index (fun x hx ↦ by
-      rw [h.points] at hx
-      exact isFunction_of_isFunc (mem_cantorRealsIn.mp hx).2) h.escapes h.isCountableIn_finite
-  exact ⟨A, ⟨h.sub, h.data, h.index, h.labels, h.finite, hA, hinc, hdown, hmono⟩, hu, hT⟩
+        ξ ∈ aleph1In M.carrier ∧ v ∈ apply (apply T ξ) n :=
+  exists_input_of_ch h.toCohenExtension (gchIn_implies_chIn h.gch)
 
 /-- Each stage of the iteration has a linked colouring, adds no new reals or keeps the family
 unbounded with labels. -/
@@ -135,7 +145,7 @@ theorem isSigmaCentredIn_of_nice_or_compatibleAt (hW : d.W = aleph1In M.carrier)
 
 /-- If the family stays unbounded with labels at all stages and labelled stages occur at arbitrarily
 late steps, then `𝔟 = ℵ₁ < 𝔰` in the last model. -/
-theorem bounding_and_not_splitting (h : CohenStart M₀ M d) {T : ZFSet.{u}} (hT : T ∈ M.carrier)
+theorem bounding_and_not_splitting (h : CohenExtension M₀ M d) {T : ZFSet.{u}} (hT : T ∈ M.carrier)
     (hTf : ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn M.carrier) T)
     (hAT : ∀ ξ n v, ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
       ξ ∈ aleph1In M.carrier ∧ v ∈ apply (apply T ξ) n)
@@ -187,7 +197,7 @@ theorem exists_book_inseparableSteps (h : CohenStart M₀ M d) (s : Prop) :
       exact .inl ⟨_, prod_mem (hMK hd.F) (hMK hd.F), V, hV,
         isCountableIn_prod (hMK hd.F) (hMK hd.F) hFK hFK, hL⟩
   refine ⟨B, h.ready h.questions_mem hRet, fun G hG ↦ ?_⟩
-  obtain ⟨hb, hs⟩ := bounding_and_not_splitting h hT hTf hAT hunb hBl hG
+  obtain ⟨hb, hs⟩ := bounding_and_not_splitting h.toCohenExtension hT hTf hAT hunb hBl hG
   exact ⟨hKeeps.inseparableStepsIn h.questions_mem (omega_injects_labelled hd.F h.zero_finite)
     (gchIn_implies_chIn h.gch) hG, hb, hs, fun hs T hT hST ↦
       fsIter_sigmaCentred_preserves_binarySouslinTree M B.mem B.func (fun β hβ _ K hK ↦
