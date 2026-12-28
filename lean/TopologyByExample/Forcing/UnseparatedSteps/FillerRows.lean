@@ -81,18 +81,41 @@ theorem sameStage_of_not_isFree (hB : IsPointBook M b) (β) (hf : ¬ IsFree M β
   (SameStage.mix_right _ fun h ↦ hf (hB.isFree_of_mem_tasks h)).trans
     (.mix_right _ fun h ↦ hf (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp h).1).2)
 
+/-- Keep `A` at limits outside `U`, reserving the other stages for `R` if requested. -/
+noncomputable abbrev besideReserved (A R : CSIterSpec M (aleph2In M.carrier))
+    (hU : U ∈ M.carrier) (sh : Bool) :=
+  mix A (if sh then R else A) (sdiff_mem (limits_mem (M := M)) hU)
+
+/-- A free stage is outside the prescribed limits. -/
+theorem besideReserved_free (hU : U ∈ M.carrier) (hs : sh = true) (β) (hβ : IsFree M β) :
+    SameStage (besideReserved A R hU sh) R β := by
+  subst sh
+  exact .mix_right _ fun h ↦ hβ.1.1 (ZFSet.mem_sdiff.mp h).1
+
+/-- Arbitrary changes at free stages preserve the two allocations. -/
+theorem besideReserved_stages (hU : U ∈ M.carrier)
+    (h : ∀ β, ¬ IsFree M β → SameStage S (besideReserved A R hU sh) β) :
+    (∀ α ∈ aleph2In M.carrier, IsLimitOrdinal α → α ∉ U → SameStage S A α) ∧
+      (sh = true → ∀ β, ¬ IsFree M β → (β ∈ limits M → β ∈ U) → SameStage S R β) := by
+  constructor
+  · intro α hα hl hu
+    have hx : α ∈ limits M :=
+      ZFSet.mem_sep.mpr ⟨hα, fun y hy ↦ ⟨_, hl.2.2 y hy, ZFSet.mem_insert _ _⟩⟩
+    exact (h _ fun hf ↦ hf.1.1 hx).trans (.mix_left _ (ZFSet.mem_sdiff.mpr ⟨hx, hu⟩))
+  · rintro rfl β hβ hu
+    exact (h β hβ).trans (.mix_right _ fun hx ↦
+      (ZFSet.mem_sdiff.mp hx).2 (hu (ZFSet.mem_sdiff.mp hx).1))
+
 /-- Use `A` at limits outside `U`. With Souslin's hypothesis, reserve the remaining
 stages for the point construction. Otherwise keep using `A`. -/
 noncomputable abbrev besidePoints (A : CSIterSpec M (aleph2In M.carrier))
     (B : FarRelationRows.Book M) (hU : U ∈ M.carrier) (sh : Bool) :=
-  mix A (if sh then reserved B (smallTreeSpec M) else A) (sdiff_mem (limits_mem (M := M)) hU)
+  besideReserved A (reserved B (smallTreeSpec M)) hU sh
 
 /-- At free stages the second branch supplies the small tree order. -/
 theorem besidePoints_free (hU : U ∈ M.carrier) (hs : sh = true) (β) (hβ : IsFree M β) :
-    SameStage (besidePoints A B hU sh) (smallTreeSpec M) β := by
-  subst sh
-  exact (SameStage.mix_right _ fun h ↦ hβ.1.1 (ZFSet.mem_sdiff.mp h).1).trans
-    (sameStage_reserved hβ)
+    SameStage (besidePoints A B hU sh) (smallTreeSpec M) β :=
+  (besideReserved_free hU hs β hβ).trans (sameStage_reserved hβ)
 
 /-- Arbitrary changes at free stages preserve the two allocations of limit stages. -/
 theorem besidePoints_stages (hU : U ∈ M.carrier)
@@ -100,14 +123,7 @@ theorem besidePoints_stages (hU : U ∈ M.carrier)
     (h : ∀ β, ¬ IsFree M β → SameStage S (besidePoints A B hU sh) β) :
     (∀ α ∈ aleph2In M.carrier, IsLimitOrdinal α → α ∉ U → SameStage S A α) ∧
       (sh = true → UsesPoints B S U) := by
-  constructor
-  · intro α hα hl hu
-    have hx : α ∈ limits M :=
-      ZFSet.mem_sep.mpr ⟨hα, fun y hy ↦ ⟨_, hl.2.2 y hy, ZFSet.mem_insert _ _⟩⟩
-    exact (h _ fun hf ↦ hf.1.1 hx).trans (.mix_left _ (ZFSet.mem_sdiff.mpr ⟨hx, hu⟩))
-  · rintro rfl
-    exact usesPoints_of_reserved_on isFiller_smallTree hB fun β hβ hu ↦
-      (h β hβ).trans (.mix_right _ fun hx ↦
-        (ZFSet.mem_sdiff.mp hx).2 (hu (ZFSet.mem_sdiff.mp hx).1))
+  obtain ⟨hl, hp⟩ := besideReserved_stages hU h
+  exact ⟨hl, fun hs ↦ usesPoints_of_reserved_on isFiller_smallTree hB (hp hs)⟩
 
 end TopologyByExample.Forcing.FarQSetRows

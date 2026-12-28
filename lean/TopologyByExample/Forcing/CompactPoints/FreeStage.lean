@@ -53,6 +53,19 @@ structure UsesPoints (B : FarRelationRows.Book M) (S : CSIterSpec M (aleph2In M.
   fifth : ∀ β ∉ limits M, β ∉ nexts M → β ∉ thirds M → β ∉ fourths M → β ∈ fifths M →
     ChosenAt S β (secondChoice B)
 
+/-- A nonempty decoded relation can occur only on the support of the guesses. -/
+theorem mem_of_mem_decodeRel {U α z : ZFSet.{u}} {G : Set ZFSet.{u}} (hU : UsesFree B U S)
+    (hG : IsGeneric (full S) G) (hα : α ∈ aleph2In M.carrier)
+    (hc : z ∈ decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G)
+      (guessName B α (poset (S := S) hα).P))) : α ∈ U := by
+  by_contra h
+  obtain ⟨-, _, -, _, -, -, _, -, _, -, hy, -⟩ := ZFSet.mem_sep.mp hc
+  obtain ⟨σ, q, hq, -, -⟩ := mem_val.mp hy
+  obtain ⟨-, -, -, _, -, -, _, -, -, _, -, -, _, -, -, f, -, hf, hf'⟩ :=
+    pair_mem_pairSep.mp hq
+  obtain rfl := (isFunction_of_isFunc B.guessing.1).2 _ _ _ hf (hU.empty α hα h)
+  exact ZFSet.notMem_empty _ hf'
+
 /-- **Free sequences for the guessed families.** If the relation guessed at a stage without a
 largest element describes a sequentially compact family which omits the point of an ultrafilter,
 then the relation of being far which it describes has a free sequence in the last model. -/
@@ -66,12 +79,7 @@ theorem UsesPoints.freesGuesses {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : 
     refine hS.not_point ⟨_, omega_reals, fun _ _ _ _ hR ↦ ?_⟩
     have hc := (mem_relOf.mp hR).2
     rw [hC] at hc
-    obtain ⟨-, _, -, _, -, -, _, -, _, -, hy, -⟩ := ZFSet.mem_sep.mp hc
-    obtain ⟨σ, q, hq, -, -⟩ := mem_val.mp hy
-    obtain ⟨-, -, -, _, -, -, _, -, -, _, -, -, _, -, -, f, -, hf, hf'⟩ :=
-      pair_mem_pairSep.mp hq
-    obtain rfl := (isFunction_of_isFunc B.guessing.1).2 _ _ _ hf (hU.empty α hα h)
-    exact (ZFSet.notMem_empty _ hf').elim
+    exact (h (mem_of_mem_decodeRel hU.toUsesFree hG hα hc)).elim
   have hlast : NoLast α := (ZFSet.mem_sep.mp hl).2
   have hs1 := insert_self_mem_aleph2In hα
   have hs2 := insert_self_mem_aleph2In hs1

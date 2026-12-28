@@ -79,15 +79,16 @@ theorem trace_later {V V' W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMode
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (ht hz)
   exact pair_mem (hmem ha (of_pair_mem hz').1) (hmem hb (of_pair_mem hz').2)
 
-/-- **Realising a single-step formula.** For any given relation in the last model,
-at some third stage the formula holds in the next model for its trace, provided
-some good poset makes it hold in all its generic extensions. -/
-theorem exists_trace_at_third (hAll : AllPic S) (hGCH : GCHIn M.carrier)
+/-- **Realising a single-step formula on the support of the guesses.** A pair from the
+ground model guarantees that the trace is nonempty. This suffices to leave limit stages
+outside the support available for other iterands. -/
+theorem exists_trace_at_third_on {U : ZFSet.{u}} (hAll : AllPic S) (hGCH : GCHIn M.carrier)
     (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier) (hG : IsGeneric (full S) G)
-    (hU : UsesFree B (aleph2In M.carrier) S)
+    (hU : UsesFree B U S)
     (hE : ∀ β, (∀ k, β ∈ offsets M k ↔ 2 = k) → ChosenAt S β (thirdChoice hΨ B))
     (hT : T ∈ (finalModel hG).carrier)
-    (ht : T ⊆ ZFSet.prod (realsIn (finalModel hG).carrier) (realsIn (finalModel hG).carrier)) :
+    (ht : T ⊆ ZFSet.prod (realsIn (finalModel hG).carrier) (realsIn (finalModel hG).carrier))
+    (h₀ : U = aleph2In M.carrier ∨ ∃ z ∈ M.carrier, z ∈ T) :
     ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, ∃ hs : insert β β ∈ aleph2In M.carrier,
       ∃ C ∈ (stage hG hβ).carrier, (∀ z, z ∈ C ↔ z ∈ T ∧ z ∈ (stage hG hβ).carrier) ∧
         let N := stage hG hβ
@@ -95,13 +96,19 @@ theorem exists_trace_at_third (hAll : AllPic S) (hGCH : GCHIn M.carrier)
         (∃ Q, GoodPoset N Q ∧ ∀ H (hH : IsGeneric Q H), Ψ (N.extend Q hH).carrier x) →
           Ψ (stage hG hs).carrier x := by
   obtain ⟨α, hα, hl, C, hc, he, ht'⟩ := exists_trace_at_limit B hAll hGCH hSm hG hT ht
+  have hu : α ∈ U := by
+    rcases h₀ with rfl | ⟨z, hz, hzt⟩
+    · exact hα
+    · have hz' := (ht' z).mpr ⟨hzt, ground_stage hG hα hz⟩
+      rw [he] at hz'
+      exact mem_of_mem_decodeRel hU hG hα hz'
   have h₁ := insert_self_mem_aleph2In hα
   have h₂ := insert_self_mem_aleph2In h₁
   have h₃ := insert_self_mem_aleph2In h₂
   have ho := offsets_limit hα hl
   have ho' := offsets_succ h₁ ho
   have hp := keepsRealsAt_of_totallyProper fun ha _ hK ↦
-    (hU.limit α ((ho 0).mpr rfl) hα).stage supplies_inf_totallyProper ha hK
+    (hU.limit α ((ho 0).mpr rfl) hu).stage supplies_inf_totallyProper ha hK
   have hq := keepsRealsAt_of_totallyProper fun hb _ hK ↦
     (hU.next _ succ_notMem_limits ((ho' 1).mpr rfl)).stage
       ((supplies_free_isPicIn B).mono fun _ _ h ↦ h.2) hb hK
@@ -117,5 +124,22 @@ theorem exists_trace_at_third (hAll : AllPic S) (hGCH : GCHIn M.carrier)
   simp only [sUnion_insert_self (isOrdinal_aleph2In.mem h₁),
     sUnion_insert_self (isOrdinal_aleph2In.mem hα),
     decode_later (B := B) hG hAll hGCH hSm hα h₂ hle, he]
+
+/-- **Realising a single-step formula.** For any given relation in the last model,
+at some third stage the formula holds in the next model for its trace, provided
+some good poset makes it hold in all its generic extensions. -/
+theorem exists_trace_at_third (hAll : AllPic S) (hGCH : GCHIn M.carrier)
+    (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier) (hG : IsGeneric (full S) G)
+    (hU : UsesFree B (aleph2In M.carrier) S)
+    (hE : ∀ β, (∀ k, β ∈ offsets M k ↔ 2 = k) → ChosenAt S β (thirdChoice hΨ B))
+    (hT : T ∈ (finalModel hG).carrier)
+    (ht : T ⊆ ZFSet.prod (realsIn (finalModel hG).carrier) (realsIn (finalModel hG).carrier)) :
+    ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, ∃ hs : insert β β ∈ aleph2In M.carrier,
+      ∃ C ∈ (stage hG hβ).carrier, (∀ z, z ∈ C ↔ z ∈ T ∧ z ∈ (stage hG hβ).carrier) ∧
+        let N := stage hG hβ
+        let x := ZFSet.pair (ZFSet.pair (aleph1In N.carrier) (realsIn N.carrier)) C
+        (∃ Q, GoodPoset N Q ∧ ∀ H (hH : IsGeneric Q H), Ψ (N.extend Q hH).carrier x) →
+          Ψ (stage hG hs).carrier x :=
+  exists_trace_at_third_on hΨ B hAll hGCH hSm hG hU hE hT ht (.inl rfl)
 
 end TopologyByExample.Forcing.CompactPoints
