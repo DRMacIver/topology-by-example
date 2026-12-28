@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3723
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongS.of_pfa
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points_waived: true
+points: 0
+notes: >-
+  A strong S-space has regular hereditarily separable one-coordinate power, hence
+  countable spread. Under PFA Todorčević’s theorem, formalised by Evgenii Pavlov, gives
+  hereditary Lindelöfness. Projection to the single coordinate contradicts failure of
+  Lindelöfness. This consistency result is relative to a supercompact cardinal. The source
+  already records that MA and the failure of CH exclude strong S-spaces (Kunen). The
+  points are waived because this is a short corollary of the formalised theorem, and
+  Deklan Webster’s NoSSpaces already contains the Lindelöf step. Existence of an
+  extremally disconnected strong S-space in another model remains open.
