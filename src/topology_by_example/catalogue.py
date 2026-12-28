@@ -670,10 +670,18 @@ def probe_passed_indices(checks, imports, lean_dir=LEAN_DIR) -> list[int]:
     return [int(i) for i in json.loads(lines[-1])] if lines else []
 
 
-def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR, *, public_imports=False):
-    """Check records, optionally against public imports, probe IDs, or read an expression index."""
+def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR, *, public_imports=False, import_all=()):
+    """Check records, probe IDs, or read an expression index.
+
+    With public_imports, use Lean's module system. A trusted proof probe can
+    also specify direct `import all` directives for individual modules.
+    """
     if mode not in {"check", "probe", "terms"}:
         raise ValueError(f"unknown check mode {mode}")
+    if import_all and (not public_imports or mode != "probe"):
+        raise ValueError("import all is only available for proof probes with module imports")
+    if any(not name or name.strip() != name for name in import_all):
+        raise ValueError("expected a module name for import all")
     if not checks:
         return {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -691,6 +699,7 @@ def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR, *, public_impor
                 modules_file,
                 mode,
                 *(["--public"] if public_imports else []),
+                *(f"--import-all={name}" for name in sorted(set(import_all))),
             ],
             cwd=lean_dir,
             text=True,

@@ -40,6 +40,17 @@ def test_public_question_check_rejects_a_reversed_sign():
         run_checks([claim("changed", [], ["=", changed, expected], "rfl")], public, public_imports=True)
 
 
+def test_trusted_probe_can_request_one_direct_import_all():
+    module = "TopologyByExample.Slices.Open"
+    proof = "TopologyByExample.Slices.Row.range_two_mul 0"
+    goal = "List.range (2 * 0) = (List.range 0).flatMap fun s => [Nat.bit false s, Nat.bit true s]"
+    checks = [claim("direct", [], goal, proof), claim("wrong", [], "False", proof)]
+    assert run_checks(checks, [module], "probe", public_imports=True) == {}
+    assert run_checks(checks, [module], "probe", public_imports=True, import_all=[module]) == {"direct": None}
+    with pytest.raises(ValueError, match="only available for proof probes"):
+        run_checks(checks, [module], public_imports=True, import_all=[module])
+
+
 def test_frontier_proofs_require_the_submitted_direction(tmp_path):
     from topology_by_example.frontier_dataset import verify_answers
 
@@ -73,6 +84,15 @@ def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
     modules.write_text(json.dumps([MODULE]))
     batches = [
         [claim("answer", [], "True", "by sorry")],
+        [
+            claim(
+                "unicode",
+                [],
+                "False",
+                "by\n  have hπ : True ∧ True := ⟨True.intro, True.intro⟩\n"
+                "  simp only [and_self, or_self] at hπ\n  exact hπ",
+            )
+        ],
         # Lean's suggested argument names refer to byte offsets in the proof.
         [claim("answer", [], "True ∧ True", "And.intro (typo := True.intro) True.intro")],
         [claim("answer", [], "True", "True.intro")],
@@ -87,9 +107,12 @@ def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
         capture_output=True,
     )
     assert result.returncode == 1
-    assert "Invalid argument name" in result.stderr
     assert "PANIC" not in result.stderr
+    assert "unicode: 4:3:" in result.stderr and "hπ" in result.stderr
+    assert "answer: 1:1:" in result.stderr
+    assert "Invalid argument name" in result.stderr
     assert [json.loads(line) for line in result.stdout.splitlines()] == [
+        {"failures": 1},
         {"failures": 1},
         {"failures": 1},
         ["answer", None],

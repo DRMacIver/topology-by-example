@@ -382,7 +382,9 @@ def typecheck_questions_lean(
     return 0
 
 
-def verify_answers(questions: Path, key: list[dict], ratings: list[dict], modules: list[str]) -> list[dict]:
+def verify_answers(
+    questions: Path, key: list[dict], ratings: list[dict], modules: list[str], *, import_all=(),
+) -> list[dict]:
     """Score trusted Lean proof terms against the release, independently of the raw answers.
 
     The key links blind IDs to the signed conditions and ranks. Only the released
@@ -423,7 +425,8 @@ def verify_answers(questions: Path, key: list[dict], ratings: list[dict], module
             elif answer == "INDEPENDENT":
                 target = ["apply", "Nonempty", ["apply", "TopologyByExample.Forcing.IndependentOfZFC", target]]
             checks.append(claim(str(bid), [], target, proof))
-    passed = run_checks(checks, modules or ["TopologyByExample"], mode="probe", public_imports=True)
+    imports = modules if modules or import_all else ["TopologyByExample"]
+    passed = run_checks(checks, imports, mode="probe", public_imports=True, import_all=import_all)
     for result in results:
         result["verified"] = str(result["blind_id"]) in passed
     return results
@@ -454,7 +457,10 @@ def main(argv: list[str] | None = None) -> int:
     p_answers.add_argument("--questions", type=Path, required=True)
     p_answers.add_argument("--key", type=Path, required=True)
     p_answers.add_argument("--ratings", type=Path, required=True, help="trusted JSON with optional lean_proof terms")
-    p_answers.add_argument("--module", action="append", default=[], help="compiled Lean module (repeatable)")
+    p_answers.add_argument("--module", action="append", default=[],
+                           help="ordinary import (repeatable, default TopologyByExample when no imports are given)")
+    p_answers.add_argument("--import-all", action="append", default=[], metavar="MODULE",
+                           help="use Lean's 'import all MODULE' for this direct import (repeatable)")
     p_answers.add_argument("--out", type=Path, required=True)
 
     p_pack = sub.add_parser("pack-tarball")
@@ -479,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     elif args.cmd == "verify-answers":
         results = verify_answers(args.questions, json.loads(args.key.read_bytes()),
-                                 json.loads(args.ratings.read_bytes()), args.module)
+                                 json.loads(args.ratings.read_bytes()), args.module, import_all=args.import_all)
         args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
         print(f"Lean verified {sum(r['verified'] for r in results)} of {len(results)} reviewed items.")
     elif args.cmd == "pack-tarball":

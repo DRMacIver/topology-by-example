@@ -363,9 +363,12 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
         dict(blind_id=3, answer="INDEPENDENT", lean_proof="incomplete"),
     ]
 
-    def check(checks, modules, mode, *, public_imports):
+    def check(checks, modules, mode, *, public_imports, import_all):
         assert public_imports
-        assert mode == "probe" and modules == ["TopologyByExample"]
+        assert mode == "probe"
+        assert (modules, import_all) in [
+            (["TopologyByExample"], ()), (["First"], ["Second"]), ([], ["Second"]),
+        ]
         assert checks == [
             catalogue.claim("1", [], "Goal4", "good"),
             catalogue.claim("2", [], ["not", "Goal3"], "bad"),
@@ -377,6 +380,8 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
 
     monkeypatch.setattr(catalogue, "run_checks", check)
     verdicts = frontier_dataset.verify_answers(path, key, ratings, [])
+    for ordinary in (["First"], []):
+        assert frontier_dataset.verify_answers(path, key, ratings, ordinary, import_all=["Second"]) == verdicts
     assert [r["verified"] for r in verdicts] == [True, False, False, False]
     assert [r["proof_supplied"] for r in verdicts] == [True, True, True, False]
     with pytest.raises(ValueError, match="one rating"):
@@ -732,6 +737,8 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     # Make sure the private key also replays without any selection diagnostics.
     with pytest.raises(ValueError, match="release order"):
         calibration["draw"](args, dict(portfolio, items=rows[::-1]))
+    with pytest.raises(ValueError, match="property codes"):
+        calibration["draw"](args, dict(portfolio, items=[dict(rows[0], lits=[False, 201]), *rows[1:]]))
     args.items = tmp_path / "release"
     args.items.mkdir()
     (args.items / "manifest.json").write_text(json.dumps({"kb_fingerprint": "test"}))
