@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1682
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.finite_powers
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  At 𝔟 = ℵ₁ use the noncosmic space of TBE-OP-0353. Matching the finite sets of rows and
+  columns defining neighborhoods gives mutual incidence in all finite powers, ruling out
+  uncountable weakly separated subspaces. Positive consistency remains open.

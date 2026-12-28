@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2097
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.product
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under 𝔟 = ℵ₁ take two spaces of rows with different diagonal colors. Matching finite lists
+  of rows and columns gives the pointed ccc separately. In the product, test the two
+  diagonal colors at the same coordinate. The off-diagonal colors agree so no pair can meet
+  both tests. This leaves consistency of productivity open.

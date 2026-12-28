@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4364
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SierpinskiProduct.of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  The definition of nullity by interval covers agrees with measure zero. A Sierpiński set
+  would force cov(ℳ) = ℵ₁, whereas MA(ℵ₁) makes this covering number larger. The implication
+  therefore holds vacuously. The product question for actual Sierpiński sets remains open.

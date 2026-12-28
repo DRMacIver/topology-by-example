@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0353
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.noncosmic
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 90
+notes: >-
+  At 𝔟 = ℵ₁ take the rows of the strong coloring at the bounding number with diagonal color
+  0. Matching finite tests gives mutual incidence for each neighborhood assignment indexed
+  by ω₁. A countable network would give uncountably many rows sharing a network member
+  subordinate to their diagonal neighborhoods. Matching with the spare color 1 rules this
+  out. Consistency of the universal implication remains open.

@@ -13310,7 +13310,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, Statement (T); also van-mill-reed-1990-open-problems, Ch. 6, Question 3.1(d), p. 91",
       "axioms_or_forcing_note": "Todorčević proved under PFA that spaces whose finite powers all have the pointed ccc are cosmic; whether a single space having the pointed ccc suffices (Statement (T)) is open.",
-      "status_notes": "Open whether consistent.",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question for Statement (T) remains open.",
       "rank": 353,
       "id": "TBE-OP-0353"
     },
@@ -38582,7 +38582,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), Question 3.1(a), p. 91",
       "axioms_or_forcing_note": "Counterexamples exist under CH and MA(ω_1); consistency with PFA is open.",
-      "status_notes": "Open whether consistent. Issue #46 reports that the book credits this question to A. V. Arhangel'skii, who has been added to the authors (not re-checked here).",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question remains open. Issue #46 reports that the book credits this question to A. V. Arhangel'skii, who has been added to the authors (not re-checked here).",
       "rank": 1246,
       "id": "TBE-OP-1246"
     },
@@ -50944,7 +50944,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, p. 44",
       "axioms_or_forcing_note": "Finite-power version (W) of the weakly separated cosmic-space question, related to (T) and (G).",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "No under 𝔟 = ℵ₁. The row space of TBE-OP-0353 works in every finite power. Positive consistency remains open.",
       "rank": 1682,
       "id": "TBE-OP-1682"
     },
@@ -62674,7 +62674,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), §3, p. 92",
       "axioms_or_forcing_note": "Consistent counterexamples exist under MA(ω_1), while PFA (or CSM) might imply finite productivity of the pointed ccc.",
-      "status_notes": "Open whether consistent.",
+      "status_notes": "No under 𝔟 = ℵ₁. The intended positive consistency question for productivity remains open.",
       "rank": 2097,
       "id": "TBE-OP-2097"
     },
@@ -117774,7 +117774,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 6, p. 282",
       "axioms_or_forcing_note": "Open in ZFC; arises in Todorcevic's analysis of Baumgartner's specialization of Aronszajn trees.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The tree branches above every node, so its off-diagonal product tests a genuine tree property. Issue #46 also suggests that the source's Baire ω₁-trees may have levels of size up to 𝔠 (the levels here are countable, which makes the bound on the cardinality automatic) and may be required to have no cofinal branch; this has not been checked against the Handbook here.",
+      "status_notes": "No under MA(ℵ₁) for the countable levels used here. Positive consistency remains open. Formalization corrected on 2026-12-11 (issue #46). The tree branches above every node, so its off-diagonal product tests a genuine tree property. Issue #46 also suggests that the source's Baire ω₁-trees may have levels of size up to 𝔠 (the levels here are countable, which makes the bound on the cardinality automatic) and may be required to have no cofinal branch; this has not been checked against the Handbook here.",
       "rank": 4058,
       "id": "TBE-OP-4064"
     },
@@ -126265,7 +126265,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Problem 6.13, p. 784",
       "axioms_or_forcing_note": "ZFC question (nontrivial in models where Sierpiński sets exist, e.g., under CH).",
-      "status_notes": "Tests whether Sierpiński sets multiply cleanly with Hurewicz-like C-spaces.",
+      "status_notes": "Yes vacuously under MA(ℵ₁), which excludes Sierpiński sets. The product question when such sets exist remains open.",
       "rank": 4358,
       "id": "TBE-OP-4364"
     },
@@ -130060,7 +130060,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "d-4 (Pseudoradial Spaces), p. 167",
       "axioms_or_forcing_note": "Tests the interplay between pseudoradiality and monolithicity in pointwise function spaces C_p(X).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under CH by a Michael modification of a sparse tower. ZFC existence remains open.",
       "rank": 4494,
       "id": "TBE-OP-4500"
     },

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4064
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireTree.of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  The countable levels give size at most ℵ₁. Under MA(ℵ₁) every cone without a cofinal chain
+  is special. For each color, splitting makes the nodes with no extension of that color
+  dense open. This contradicts Baireness. Cofinal chains in two incompatible cones yield an
+  uncountable chain of off-diagonal pairs, also impossible. Positive consistency and the
+  possible wider-level variant in issue #46 remain unanswered.
