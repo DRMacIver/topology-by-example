@@ -1,12 +1,25 @@
 problem_id: TBE-OP-8721
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8721"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-spine`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8721"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-spine`)."
+    points: 5
+  - resolution: proved
+    date: '2026-12-28'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.splitting
+    points: 5
+    notes: >-
+      The splitting compactum is compact, contains no copy of βℕ and fails
+      sequential compactness. These three properties of the same space give a
+      witness in ZFC.

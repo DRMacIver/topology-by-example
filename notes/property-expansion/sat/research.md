@@ -155,5 +155,26 @@ The new OCA result rules out a sequentially compact example under
 that hypothesis. The signed catalogue comparison found no additional
 resolutions. The compiled catalogue checked 62,531 claims.
 
+## Five existing questions
+
+Checking the named spaces and all the constructions against exact
+catalogue targets identified five unconditional witnesses. Each match
+was already present on `100bf0cf6f`. They therefore contribute no
+improvement to the comparison of implication counts. The
+[five direct proofs](../../../lean/TopologyByExample/OpenProblems/Resolved/ImplicationWitnesses.lean)
+check these matches against the open problems themselves.
+
+| Problem | Witness | Argument |
+| --- | --- | --- |
+| TBE-OP-8229 | [Line with countable left deletions](../../../content/spaces/left-countable-line/index.md) | Countable dense homogeneity and hereditary separability hold. Countable paracompactness would imply regularity by submetrizability. |
+| TBE-OP-8438 | [Iterated coordinate space](../../../content/spaces/iterated-bing/index.md) | A perfectly normal ccc space with closed countable sets would be discrete if it had countable tightness. This space fails extremal disconnectedness. |
+| TBE-OP-8721 | [Splitting compactum](../../../content/spaces/split-compactum/index.md) | It is compact, contains no copy of βℕ and fails sequential compactness. |
+| TBE-OP-9561 | [Analytic line with ascending grades](../../../content/spaces/trace-extension-ascending/index.md) | The extension is hereditarily separable, admits reflections and has a closed non-Lindelöf subspace. |
+| TBE-OP-11126 | [Binary tests on the power set of the reals](../../../content/spaces/finite-test-binary-giant/index.md) | Universality gives perfect normality, closed countable sets force convergent sequences to stabilise and the number of tips precludes submetrizability. |
+
+The last four questions already had consistency proofs. Each now has
+a ZFC proof of existence. The consistency awards keep their original
+credit.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

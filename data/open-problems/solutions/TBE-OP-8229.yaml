@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8229
+resolution: proved
+date: '2026-12-28'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.leftLine
+points: 10
+notes: >-
+  The line with countable left deletions is countable dense homogeneous and
+  hereditarily separable. It is submetrizable but fails regularity, so it
+  cannot be countably paracompact.

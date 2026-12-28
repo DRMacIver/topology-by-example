@@ -1,17 +1,31 @@
 problem_id: TBE-OP-8438
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op8438
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: Under CH take the pointwise group of continuous integer-valued functions on
-  Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
-  gives hereditary Lindelöfness of the function space. The constant one is in the
-  closure of the countably supported functions but of no countable subfamily. Regularity
-  gives perfect normality. Finite tables on coordinates of the scale yield separability
-  and hence ccc. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op8438
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: Under CH take the pointwise group of continuous integer-valued functions on
+      Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
+      gives hereditary Lindelöfness of the function space. The constant one is in the
+      closure of the countably supported functions but of no countable subfamily. Regularity
+      gives perfect normality. Finite tables on coordinates of the scale yield separability
+      and hence ccc. Consistency of nonexistence remains open.
+  - resolution: proved
+    date: '2026-12-28'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.iterated
+    points: 5
+    notes: >-
+      The iterated coordinate space is perfectly normal and has the countable
+      chain condition. All countable subsets are closed. Countable tightness
+      would make it discrete, contrary to the failure of extremal
+      disconnectedness. This gives a ZFC witness.

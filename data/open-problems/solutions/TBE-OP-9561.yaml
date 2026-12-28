@@ -1,13 +1,26 @@
 problem_id: TBE-OP-9561
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op9561
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH the free Boolean group from TBE-OP-7527 is hereditarily separable and fails Lindelöfness. Translations witness homogeneity. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op9561
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH the free Boolean group from TBE-OP-7527 is hereditarily separable and fails Lindelöfness. Translations witness homogeneity. Consistency of nonexistence remains open.
+  - resolution: proved
+    date: '2026-12-28'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.ascending
+    points: 5
+    notes: >-
+      The analytic trace extension of the ascending grading is hereditarily
+      separable. Reflections exchange points, and the closed copy of the grading
+      prevents Lindelöfness. This realises the triple in ZFC.
