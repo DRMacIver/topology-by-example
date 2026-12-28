@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0527
+resolution: equivalent
+equivalent_to: TBE-OP-0100
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScreenableRefinements.op0527_iff_not_op0100
+points: 180
+notes: >-
+  A σ-disjoint basis gives a σ-disjoint open refinement of any open cover. For countably
+  paracompact normal spaces, refine the countable cover by layer unions and shrink the
+  locally finite refinement. Splitting each shrunk set along its disjoint layer preserves
+  local finiteness. Thus a counterexample to TBE-OP-0100 would be a Dowker space, and
+  conversely. The existence of such a space remains open.

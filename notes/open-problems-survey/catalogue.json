@@ -6024,7 +6024,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, Conjecture 5, p. 187",
       "axioms_or_forcing_note": "ZFC (equivalent to non-existence of a Dowker space with a sigma-disjoint base)",
-      "status_notes": "Open in ZFC as of 2026. Also Problem 14 of pearl-2007-open-problems-ii (Ch. 27, p. 236). Since every space with a sigma-disjoint base is screenable and collectionwise normal screenable spaces are paracompact, this is equivalent to asking whether a normal space with a sigma-disjoint base can be non-collectionwise normal or Dowker.",
+      "status_notes": "Open in ZFC as of 2026. Also Problem 14 of pearl-2007-open-problems-ii (Ch. 27, p. 236). A normal countably paracompact screenable space is paracompact. Since a σ-disjoint basis gives screenability, the negation is equivalent to TBE-OP-0527.",
       "rank": 100,
       "id": "TBE-OP-0100"
     },
@@ -18251,7 +18251,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 17, p. 752",
       "axioms_or_forcing_note": "Open even consistently; Rudin noted there is no known example under any set-theoretic assumption.",
-      "status_notes": "Open as of 2026. Classic problem of M. E. Rudin on Dowker spaces with strong base properties.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0100. A normal countably paracompact screenable space is paracompact, and a σ-disjoint basis implies screenability. M. E. Rudin asked this question about Dowker spaces with strong base properties.",
       "rank": 527,
       "id": "TBE-OP-0527"
     },
@@ -100941,7 +100941,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 9 discussion, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Bennett and Chaber note that an affirmative answer already forces submetacompactness and implies developability of the second generation of MOBI_4.",
+      "status_notes": "Equivalent to TBE-OP-3060 because on perfectly normal spaces weak submetacompactness implies submetacompactness. Bennett and Chaber note that an affirmative answer already forces submetacompactness and implies developability of the second generation of MOBI_4.",
       "rank": 3459,
       "id": "TBE-OP-3459"
     },
@@ -110635,8 +110635,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
-      "axioms_or_forcing_note": "Open in ZFC; higher-cardinal counterpart of Ceder's M3 = M1 problem.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "A κ-stratification gives a clopen basis in κ closure-preserving families, hence the M₁ property. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 3803,
       "id": "TBE-OP-3809"
     },
@@ -118852,8 +118852,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
-      "axioms_or_forcing_note": "Open in ZFC; for kappa = omega, Gruenhage and Junnila proved M3 = M2, whereas the uncountable regular cardinal analogue remains open.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The clopen basis constructed from the stratification is also a closed quasi-base. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
       "rank": 4096,
       "id": "TBE-OP-4102"
     },
@@ -130757,8 +130757,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
-      "axioms_or_forcing_note": "Open in ZFC; relates higher-cardinal stratifiability to clopen closure-preserving bases.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The clopen basis follows from the stratification and κ-additivity alone. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4519,
       "id": "TBE-OP-4542"
     },
@@ -130785,8 +130785,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
-      "axioms_or_forcing_note": "Open in ZFC; open even though omega_mu-Nagata spaces are first-order generalizations of omega_mu-metric spaces.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The smaller neighbourhoods in a Nagata assignment yield a clopen basis in κ closure-preserving families. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4520,
       "id": "TBE-OP-4543"
     },
