@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3179
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileScatteredFrechet.op3179
+points: 60
+notes: >-
+  Build a pseudocompact scattered Tychonoff space with three levels. Isolated points encode
+  countable supports in a Cantor cube. A maximal almost disjoint family of convergent
+  sequences gives pseudocompactness, and a discrete third level represents individual
+  coordinates. Finite interpolation in a dense Fréchet subspace would give rows of functions
+  with peaks on specified blocks. Hajnal’s free set lemma yields independent blocks whose
+  peaks on a diagonal subsequence share a ground point, contradicting convergence.

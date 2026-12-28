@@ -93117,7 +93117,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 73, p. 45",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "A three-level scattered pseudocompact Tychonoff space gives a counterexample. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3179,
       "id": "TBE-OP-3179"
     },
@@ -93144,7 +93144,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 72, p. 45",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "The pseudocompact example in TBE-OP-3179 disproves the unrestricted scattered assertion. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3180,
       "id": "TBE-OP-3180"
     },
