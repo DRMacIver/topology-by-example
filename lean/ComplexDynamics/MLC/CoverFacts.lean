@@ -1627,7 +1627,7 @@ theorem Qs_compact : ∀ t > 0, ∀ ε > 0, ∃ κ₀ > 1, ∀ κ h₁ h₂ χ, 
       have h4 : (κ - 1) * b ≤ ε / 4 := by
         calc (κ - 1) * b ≤ ε / (4 * (b + 1)) * (b + 1) := by gcongr; linarith
           _ = ε / 4 := by field_simp
-      nlinarith
+      linarith only [hd0, hdε, h1, h2, h3, h4]
     · obtain ⟨y₂, hy₂, hc₂⟩ := circ t b (by linarith) (by rw [hb]; ring) le_rfl h
       have := X.homeo.below (hy₂.2.trans_lt h) (T := y₂ + ε / 2) (fun w hw => by have := (abs_le.1 (hc₂ w hw)).2; linarith) (z := z) (by rw [hz]; exact ht) (by rw [hz]; exact hy₂.1)
       linarith [hy₂.2]

@@ -195,7 +195,7 @@ theorem lipConv {G : ℂ → ℂ} {C : Set ℂ} {θ : ℝ} (hG : Self G) (hC : H
     have d2 : HasDerivAt (fun t => 1 - r * t) (-r) t := by simpa using ((hasDerivAt_id' t).const_mul r).const_sub 1
     have := ((d1.log p1.ne').sub (d2.log p2.ne')).const_mul θ'
     refine this.congr_deriv ?_
-    have p3 : 1 - r ^ 2 * t ^ 2 ≠ 0 := by have := mul_pos p1 p2; nlinarith
+    have p3 : 1 - r ^ 2 * t ^ 2 ≠ 0 := by have := mul_pos p1 p2; linarith only [this]
     have := p1.ne'; have := p2.ne'
     field_simp; ring
   have dB : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt B (θ' * r / (1 - r ^ 2 * t ^ 2) * (1 - B t ^ 2)) t := fun t ht => by
@@ -203,7 +203,7 @@ theorem lipConv {G : ℂ → ℂ} {C : Set ℂ} {θ : ℝ} (hG : Self G) (hC : H
     have := ((dX t ht).exp.sub_const 1).div ((dX t ht).exp.add_const 1) (by positivity)
     refine this.congr_deriv ?_
     obtain ⟨p1, p2⟩ := pos1 t ht
-    have p3 : 1 - r ^ 2 * t ^ 2 ≠ 0 := by have := mul_pos p1 p2; nlinarith
+    have p3 : 1 - r ^ 2 * t ^ 2 ≠ 0 := by have := mul_pos p1 p2; linarith only [this]
     have p4 : Real.exp (X t) + 1 ≠ 0 := by positivity
     simp only [B]; field_simp; ring
   have B1 : ∀ t, |B t| < 1 := fun t => by
@@ -221,7 +221,7 @@ theorem lipConv {G : ℂ → ℂ} {C : Set ℂ} {θ : ℝ} (hG : Self G) (hC : H
       unfold Ctr at k1
       have hn : ‖(t : ℂ) * v‖ ^ 2 = r ^ 2 * t ^ 2 := by rw [norm_mul, norm_real, mul_pow, Real.norm_eq_abs, sq_abs]; ring
       obtain ⟨p1, p2⟩ := pos1 t ht
-      have p3 : 0 < 1 - r ^ 2 * t ^ 2 := by have := mul_pos p1 p2; nlinarith
+      have p3 : 0 < 1 - r ^ 2 * t ^ 2 := by have := mul_pos p1 p2; linarith only [this]
       have k2 : 0 < 1 - B t ^ 2 := by have := B1 t; have := (sq_lt_one_iff_abs_lt_one (B t)).2 this; linarith
       rw [hn, heq] at k1
       rw [norm_mul, div_mul_eq_mul_div, lt_div_iff₀ p3]
@@ -238,7 +238,7 @@ theorem lipConv {G : ℂ → ℂ} {C : Set ℂ} {θ : ℝ} (hG : Self G) (hC : H
     have : ‖F v‖ * (Real.exp (X 1) + 1) ≤ Real.exp (X 1) - 1 := by
       have := mul_le_mul_of_nonneg_right key (by positivity : 0 ≤ Real.exp (X 1) + 1)
       simp only [B] at this; rwa [div_mul_cancel₀ _ (by positivity)] at this
-    nlinarith
+    linarith only [this]
   have g2 : X 1 = θ' * dd 0 v := by
     obtain ⟨p1, p2⟩ := pos1 1 (right_mem_Icc.2 zero_le_one)
     simp only [X, dd, pd_zero, ← hr]; rw [Real.log_div (by linarith) (by linarith)]; simp
@@ -415,8 +415,8 @@ theorem omit_pt (C : ℝ) : ∃ θ < 1, 0 ≤ θ ∧ ∀ (J : ℂ → ℂ) (w u 
     have hrs : r ≤ s := by
       have h1 : Real.exp (dd 0 (F u)) ≤ Real.exp (max C 0) := Real.exp_le_exp.2 (by
         rw [hF, ← dd_mob, dd_comm]; exact hd.trans (le_max_left _ _))
-      rw [exp_dd (by simp) (hFs.lt hu), pd_zero, e2, div_le_iff₀ (by nlinarith)] at h1
-      have h2 : r ^ 2 ≤ T := by rw [hT, le_div_iff₀ (by linarith)]; nlinarith
+      rw [exp_dd (by simp) (hFs.lt hu), pd_zero, e2, div_le_iff₀ (by nlinarith only [hr0, hr1])] at h1
+      have h2 : r ^ 2 ≤ T := by rw [hT, le_div_iff₀ (by linarith)]; linarith only [h1]
       rw [← hs2] at h2; exact le_of_sq_le_sq h2 hs0
     unfold Ctr
     rw [e1, e2, norm_mul, norm_mul, Complex.norm_ofNat]
@@ -425,9 +425,9 @@ theorem omit_pt (C : ℝ) : ∃ θ < 1, 0 ≤ θ ∧ ∀ (J : ℂ → ℂ) (w u 
       _ = 2 * r / (1 + r ^ 2) * (1 - (r ^ 2) ^ 2) := by field_simp; ring
       _ ≤ _ := by
         gcongr ?_ * _
-        · have : r ^ 2 ≤ 1 := by nlinarith
-          nlinarith [sq_nonneg r]
-        · rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith [mul_nonneg hr0 hs0, mul_nonneg (sub_nonneg.2 hrs) (show 0 ≤ 1 - r * s by nlinarith)]
+        · have : r ^ 2 ≤ 1 := by nlinarith only [hr0, hr1]
+          nlinarith only [this]
+        · rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith only [mul_nonneg (sub_nonneg.2 hrs) (show 0 ≤ 1 - r * s by nlinarith only [hs1, hr0, hr1])]
   have := hcF.post h0 hFs (self_mob hw) hu
   unfold Ctr at *
   have e3 : (fun x => mob w (F x)) =ᶠ[𝓝 u] J := by filter_upwards [isOpen_ball.mem_nhds hu'] with z hz using mob_neg_mob hw (hJ.lt (mem_ball1.1 hz))
@@ -508,13 +508,13 @@ theorem mid_sin (C m : ℝ) : ∃ k > 0, ∀ h, 0 < h → h ≤ m → ∀ q, Sb 
   have hl0 : 0 < l := Real.exp_pos _
   have hZ1 : exp (π * (z + 1) / h) = l * exp (π * z / h) := by
     rw [show (π * (z + 1) / h : ℂ) = ((π / h : ℝ) : ℂ) + π * z / h by push_cast; ring, exp_add, ofReal_exp]
-  have n0 : 0 < 1 - T ^ 2 := by nlinarith
+  have n0 : 0 < 1 - T ^ 2 := by nlinarith only [hk, hk0]
   have a1 := cs_mem hh hz; have a2 := cs_mem hh hz1
   have p1 := pd_lt_one (mem_ball1.1 a1) (mem_ball1.1 a2)
   have hpT : pd (cs h z) (cs h (z + 1)) ≤ T := by
     have h1 : Real.exp (dd (cs h z) (cs h (z + 1))) ≤ Real.exp (max C 0) := Real.exp_le_exp.2 (hd.trans (le_max_left _ _))
     rw [exp_dd (mem_ball1.1 a1) (mem_ball1.1 a2), div_le_iff₀ (by linarith)] at h1
-    rw [hT, le_div_iff₀ (by linarith)]; nlinarith
+    rw [hT, le_div_iff₀ (by linarith)]; linarith only [h1]
   have e1 : ‖exp (π * z / h) - exp (π * (z + 1) / h)‖ ^ 2 = R ^ 2 * (l - 1) ^ 2 := by
     rw [hZ1, hZ, Complex.sq_norm, normSq_apply]; simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
     linear_combination (R ^ 2 * (l - 1) ^ 2) * hcs
@@ -528,7 +528,7 @@ theorem mid_sin (C m : ℝ) : ∃ k > 0, ∀ h, 0 < h → h ≤ m → ∀ q, Sb 
     have h3 : (l - 1) ^ 2 ≤ T ^ 2 * ((l - 1) ^ 2 + 4 * l * σ ^ 2) := by
       have : R ^ 2 * (l - 1) ^ 2 ≤ R ^ 2 * (T ^ 2 * ((l - 1) ^ 2 + 4 * l * σ ^ 2)) := by linarith
       exact le_of_mul_le_mul_left this (by positivity)
-    have h4 : T ^ 2 * (4 * l * σ ^ 2) ≤ 1 * (4 * l * σ ^ 2) := by gcongr; nlinarith
+    have h4 : T ^ 2 * (4 * l * σ ^ 2) ≤ 1 * (4 * l * σ ^ 2) := by gcongr; linarith only [n0]
     linarith
   have g2 : (π / m) ^ 2 * l ≤ (l - 1) ^ 2 := by
     set y := Real.exp (π / h / 2) with hy
@@ -550,7 +550,7 @@ theorem mid_sin (C m : ℝ) : ∃ k > 0, ∀ h, 0 < h → h ≤ m → ∀ q, Sb 
         _ ≤ (l - 1) ^ 2 * (1 - T ^ 2) := by gcongr
         _ ≤ _ := by linarith
     have h2 := le_of_mul_le_mul_right h1 (by positivity)
-    nlinarith
+    nlinarith only [hσ0, hσ1, h2]
   exact g3
 
 /-- **[Blueprint, `Mid`]** -/
@@ -585,7 +585,7 @@ theorem cycL {n : ℕ} {G : ℂ → ℂ} {C θ : ℝ} {H : Set ℂ} {o : ℂ} {L
     have t5 := dd_tri hoB h00 eB
     rw [dd_comm o 0] at t5
     have t6 : θ * dd o e ≤ θ * (C + dd 0 e) := mul_le_mul_of_nonneg_left (by linarith) h0
-    have t7 : θ * C ≤ C := by nlinarith
+    have t7 : θ * C ≤ C := by nlinarith only [h1, hC]
     linarith
   -- backwards along the cycle
   have back : ∀ k i, ∀ e ∈ L (i + k), ∃ e' ∈ L i, dd 0 e' ≤ 3 * C / (1 - θ) + θ ^ k * dd 0 e := by

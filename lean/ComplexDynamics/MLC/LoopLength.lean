@@ -66,7 +66,7 @@ lemma norm_e_sub_one (t : ℝ) : ‖e t - 1‖ = 2 * |Real.sin (π * t)| := by
 lemma four_abs_le (t : ℝ) (ht : |t| ≤ 1 / 2) : 4 * |t| ≤ ‖1 - e t‖ := by
   rw [norm_sub_rev, norm_e_sub_one]
   have h0 : 0 ≤ π * |t| := by positivity
-  have h1 : π * |t| ≤ π / 2 := by nlinarith [pi_pos]
+  have h1 : π * |t| ≤ π / 2 := by nlinarith only [ht, pi_pos]
   have := mul_le_sin h0 h1
   have h2 : |Real.sin (π * t)| = Real.sin (π * |t|) := by
     have h3 : |Real.sin (π * t)| = |Real.sin (π * |t|)| := by
@@ -111,7 +111,7 @@ lemma Bp_le_rpow {θ : ℝ} (hθ : 0 < θ) {p : ℝ} (h10 : 10 ≤ p) (hpθ : Re
     have : 2 ≤ θ ^ 2 * u := by
       have := mul_le_mul_of_nonneg_left hu2 (sq_nonneg θ)
       rwa [mul_div_cancel₀ _ (by positivity)] at this
-    nlinarith
+    nlinarith only [hL, this]
   unfold Bp
   rw [Real.rpow_def_of_pos hp, mul_comm]
   exact Real.exp_le_exp.2 hsq
@@ -134,7 +134,7 @@ theorem case_one {Cs : ℝ} (hC : 1 ≤ Cs) : ∃ p₀ : ℝ, 1 ≤ p₀ ∧ ∀
   have hb0 : 0 < b := by positivity
   have hθ0 : 0 < θ := by positivity
   have hθb : θ ≤ b := by
-    rw [hθ, div_le_iff₀ (by positivity)]; nlinarith
+    rw [hθ, div_le_iff₀ (by positivity)]; nlinarith only [hC, hb0]
   have hb1 : b ≤ 1 / 10 := by
     rw [hb, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
   have hbC : b * Cs = 1 / 10 := by rw [hb]; field_simp
@@ -225,7 +225,7 @@ theorem case_two {Cs : ℝ} (hC : 1 ≤ Cs) {r₁ : ℝ} (hr₁ : 0 < r₁) : �
       have := norm_add_le (μ - e t) (e t - 1); rwa [sub_add_sub_cancel] at this
     have h2 : ‖e t - 1‖ ≤ 2 * π * |t| := by rw [norm_sub_rev]; exact norm_one_sub_e_le t
     have h3 : 2 * π * |t| ≤ 2 * π * p ^ (-b) := by gcongr
-    nlinarith [Real.pi_lt_d2]
+    nlinarith only [hμ, hpb, hr, h1, h2, h3, Real.pi_lt_d2]
   have hμr : ‖μ - 1‖ < r₁ := hμ1.trans_lt f1
   have hBd : Bd p (1 / k) ≤ 2 * p ^ θ := by
     unfold Bd; rw [one_div_one_div]; linarith
@@ -241,7 +241,7 @@ theorem case_two {Cs : ℝ} (hC : 1 ≤ Cs) {r₁ : ℝ} (hr₁ : 0 < r₁) : �
     have hZ' := hZ hμr
     rw [hμ' hμr]
     have hk2 : (1 : ℝ) ≤ ‖(k : ℂ) ^ 2‖ := by
-      rw [norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hk0]; nlinarith
+      rw [norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hk0]; nlinarith only [hk1]
     have hZk : ‖Z / (k : ℂ) ^ 2‖ ≤ ‖Z‖ := by
       rw [norm_div]; exact div_le_self (norm_nonneg _) hk2
     have hZ1 : ‖Z‖ ≤ 16 * p ^ (-b) := by rw [norm_sub_rev] at hZ'; linarith
@@ -291,7 +291,7 @@ theorem claim_13_2 {Cs : ℝ} (hC : 1 ≤ Cs) {C₃ : ℝ} (hC₃ : 0 ≤ C₃) 
   set b := 1 / (10 * Cs) with hb
   set θ := 1 / (30 * Cs ^ 2) with hθdef
   have hθb : θ ≤ b := by
-    rw [hθdef, hb, div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
+    rw [hθdef, hb, div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith only [hC]
   rcases le_or_gt (p ^ (-b)) |t| with htb | htb
   · -- the case `|t_j| ≥ p^{-b}`
     obtain ⟨e1, e2, e3, e4, e5⟩ := h1 p ((le_max_left _ _).trans hp) t ht htb _ rfl
@@ -299,7 +299,7 @@ theorem claim_13_2 {Cs : ℝ} (hC : 1 ≤ Cs) {C₃ : ℝ} (hC₃ : 0 ≤ C₃) 
     have key : C₃ * (1 + Lc) ≤ C₃ * (1 + 2 ^ Cs) * p ^ (1 / 10 : ℝ) := by
       rw [mul_assoc]; refine mul_le_mul_of_nonneg_left ?_ hC₃
       have : (0 : ℝ) < 2 ^ Cs := by positivity
-      nlinarith
+      linarith only [hp10, hL]
     exact h38a.trans (sub_le_sub_right (Real.exp_le_exp.2 (div_le_div_of_nonneg_right key hp0.le)) 1)
   · -- the case `|t_j| < p^{-b}`: then `k < p^θ`
     have hkθ : k < p ^ θ := by
@@ -318,7 +318,7 @@ theorem claim_13_2 {Cs : ℝ} (hC : 1 ≤ Cs) {C₃ : ℝ} (hC₃ : 0 ≤ C₃) 
         refine Real.rpow_le_rpow_of_exponent_le hp1 ?_
         rw [hθdef, div_add_div _ _ (by positivity) (by positivity), div_le_div_iff₀ (by positivity)
           (by norm_num)]
-        nlinarith
+        nlinarith only [hC]
       have hpθ : 1 ≤ p ^ θ := Real.one_le_rpow hp1 (by positivity)
       have hp30 : 1 ≤ p ^ (1 / (30 * Cs)) := Real.one_le_rpow hp1 (by positivity)
       have hLm0 : 0 ≤ 1 + Lm ∨ 1 + Lm < 0 := le_or_gt 0 (1 + Lm)
@@ -330,7 +330,7 @@ theorem claim_13_2 {Cs : ℝ} (hC : 1 ≤ Cs) {C₃ : ℝ} (hC₃ : 0 ≤ C₃) 
               exact this.trans (by positivity)
         _ ≤ C₃ * (1 + 2 ^ Cs) * (p ^ θ * p ^ (1 / (30 * Cs))) := by
             have : 0 ≤ C₃ * p ^ θ := by positivity
-            nlinarith [mul_le_mul_of_nonneg_left hp30 this]
+            linarith only [mul_le_mul_of_nonneg_left hp30 this]
         _ ≤ C₃ * (1 + 2 ^ Cs) * p ^ (1 / 10 : ℝ) := by gcongr
     exact h38b.trans (sub_le_sub_right (Real.exp_le_exp.2 (div_le_div_of_nonneg_right key hp0.le)) 1)
 
@@ -365,7 +365,7 @@ theorem mem_Pi {ζ : ℂ} (hζ : ‖ζ‖ = 1) {δ : ℝ} (hδ : 0 < δ) (hδ1 :
   rcases le_or_gt (δ / 2) (1 - r) with h | h
   · -- `|1 - rζ| ≥ 1 - r`
     have h2 : 1 - r ≤ ‖1 - (r : ℂ) * ζ‖ := by
-      have : (1 - r) ^ 2 ≤ ‖1 - (r : ℂ) * ζ‖ ^ 2 := by rw [key]; nlinarith [norm_nonneg (1 - ζ)]
+      have : (1 - r) ^ 2 ≤ ‖1 - (r : ℂ) * ζ‖ ^ 2 := by rw [key]; nlinarith only [hr0]
       exact (pow_le_pow_iff_left₀ (by linarith) hn two_ne_zero).1 this
     linarith
   · -- `r > 1/2`, so `|1 - rζ|² ≥ r δ² ≥ (δ/2)²`
@@ -373,7 +373,7 @@ theorem mem_Pi {ζ : ℂ} (hζ : ‖ζ‖ = 1) {δ : ℝ} (hδ : 0 < δ) (hδ1 :
       have : (δ / 2) ^ 2 ≤ ‖1 - (r : ℂ) * ζ‖ ^ 2 := by
         rw [key]
         have : δ ^ 2 ≤ ‖1 - ζ‖ ^ 2 := pow_le_pow_left₀ hδ.le hζδ 2
-        nlinarith
+        nlinarith only [hδ1, hζδ, hr1, h]
       exact (pow_le_pow_iff_left₀ (by linarith) hn two_ne_zero).1 this
     linarith
 
@@ -453,7 +453,7 @@ theorem lemma_12_2 {Cρ CA : ℝ} (hCρ : 0 ≤ Cρ) (hCA : 0 ≤ CA) (CE : ℕ)
     have h3 : Bδ ^ (2 * M) ≤ a := by
       refine le_trans ?_ ha
       have : 1 ≤ (1 + Λ) ^ 2 := one_le_pow₀ (by linarith)
-      nlinarith [pow_pos (by linarith : (0:ℝ) < Bδ) (2 * M)]
+      nlinarith only [this, pow_pos (by linarith : (0:ℝ) < Bδ) (2 * M)]
     linarith
   have hX := (hcross hin).trans (h123 hCAa)
   have hDΛ : ℓD ≤ 2 * Λ := hD.2.trans (log_modulus_le hr0 hr1 hmod.1 hmod.2)
@@ -461,7 +461,7 @@ theorem lemma_12_2 {Cρ CA : ℝ} (hCρ : 0 ≤ Cρ) (hCA : 0 ≤ CA) (CE : ℕ)
   have h4 : Cρ / Real.sqrt a * ℓD ≤ 2 * Cρ / Bδ ^ M := by
     rw [div_mul_eq_mul_div, div_le_div_iff₀ hsa0 hBM0]
     have : Cρ * ℓD * Bδ ^ M ≤ Cρ * (2 * Λ) * Bδ ^ M := by gcongr
-    have : Cρ * (2 * Λ) * Bδ ^ M ≤ 2 * Cρ * (Bδ ^ M * (1 + Λ)) := by nlinarith
+    have : Cρ * (2 * Λ) * Bδ ^ M ≤ 2 * Cρ * (Bδ ^ M * (1 + Λ)) := by nlinarith only [hCρ, hBM0]
     have : 2 * Cρ * (Bδ ^ M * (1 + Λ)) ≤ 2 * Cρ * Real.sqrt a := by gcongr
     linarith
   have h9 : 2 * Cρ / Bδ ^ M < Real.log 2 := by
@@ -471,7 +471,7 @@ theorem lemma_12_2 {Cρ CA : ℝ} (hCρ : 0 ≤ Cρ) (hCA : 0 ≤ CA) (CE : ℕ)
       have := Nat.le_ceil (3 * Cρ)
       have : (⌈3 * Cρ⌉₊ : ℝ) ≤ M := by exact_mod_cast (by omega : ⌈3 * Cρ⌉₊ ≤ M)
       linarith
-    nlinarith
+    nlinarith only [hBM, hM, hl, this]
   linarith
 
 /-! ## Section 12.2: the parameter path -/
@@ -493,7 +493,7 @@ theorem radial_steps {ρ₃ ϵ : ℝ} (hρ0 : 0 < ρ₃) (hρ1 : ρ₃ ≤ 1) (h
     have h3 : Real.log (16 / ϵ) ≤ max 0 (Real.log (16 / ϵ)) := le_max_right _ _
     have h4 : ρ₃ / 8 * (8 / ρ₃ * max 0 (Real.log (16 / ϵ))) = max 0 (Real.log (16 / ϵ)) := by
       field_simp
-    nlinarith
+    nlinarith only [hρ0, this, h3, h4]
   have h5 : Real.exp (-(ρ₃ / 8) * m) ≤ ϵ / 16 := by
     have : -(ρ₃ / 8) * m ≤ Real.log (ϵ / 16) := by
       rw [show ϵ / 16 = (16 / ϵ)⁻¹ by field_simp, Real.log_inv]; linarith
@@ -570,8 +570,8 @@ theorem constants_12 (C₂₁ : ℕ) {c₈ εF Cs : ℝ} (hc₈ : 0 < c₈) (hε
     have hu2 : 2 * C₂₂ + 2 ≤ u := Real.le_sqrt_of_sq_le hB1
     have h1 := log_le_two_sqrt hB0.le
     have hC0 : (0 : ℝ) ≤ C₂₂ := by positivity
-    have : 1 + Real.log 2 + C₂₂ * (2 * u) ≤ Bδ := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_left h1 hC0]
+    have : 1 + Real.log 2 + C₂₂ * (2 * u) ≤ Bδ := by nlinarith only [hlog2, hu, hu2]
+    linarith only [hlogN, this, mul_le_mul_of_nonneg_left h1 hC0]
   have hT0 : 0 ≤ Bδ + 1 + Real.log N := by
     have := Real.log_nonneg (show (1 : ℝ) ≤ N by linarith); linarith
   refine ⟨hT, ?_, ?_, ?_, ?_, ?_⟩
@@ -597,7 +597,7 @@ theorem constants_12 (C₂₁ : ℕ) {c₈ εF Cs : ℝ} (hc₈ : 0 < c₈) (hε
     have h4 : 4 * L ^ 2 + 11 ≤ X := by
       norm_num [Nat.factorial] at h2
       rcases le_or_gt 1 (L ^ 2) with h | h
-      · nlinarith
+      · linarith only [h1, h2, h]
       · linarith
     have h5 : (⌈4 * L ^ 2⌉₊ : ℝ) < 4 * L ^ 2 + 1 := Nat.ceil_lt_add_one (by positivity)
     have : ((⌈4 * L ^ 2⌉₊ + 10 : ℕ) : ℝ) ≤ N := by push_cast; linarith
@@ -614,17 +614,16 @@ theorem constants_12 (C₂₁ : ℕ) {c₈ εF Cs : ℝ} (hc₈ : 0 < c₈) (hε
     rw [hX3, div_div, inv_le_iff_one_le_mul₀ (by positivity), div_mul_eq_mul_div, le_div_iff₀
       (by positivity), one_mul]
     have h1 : 1024 ≤ εF * X := by
-      rw [div_le_iff₀ hεF] at hBε; nlinarith
+      rw [div_le_iff₀ hεF] at hBε; nlinarith only [hB15, hBε, hX1]
     have hX0 : 0 ≤ X := by positivity
-    nlinarith [mul_le_mul hNX2 hNX2 hN0.le (by positivity), mul_le_mul_of_nonneg_left h1
-      (sq_nonneg X)]
+    nlinarith only [h1, mul_le_mul hNX2 hNX2 hN0.le (by positivity)]
   · -- `3^{C(1 + log N)} ≤ B_δ^{2C(C₂₂+2)}`
     rw [Real.rpow_def_of_pos (by norm_num), Real.rpow_def_of_pos hB0]
     refine Real.exp_le_exp.2 ?_
     have hl3 : Real.log 3 ≤ 2 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 3); linarith
     have hl30 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
-    have h1 : 1 + Real.log N ≤ ((C₂₂ : ℝ) + 2) * Real.log Bδ := by nlinarith
+    have h1 : 1 + Real.log N ≤ ((C₂₂ : ℝ) + 2) * Real.log Bδ := by linarith only [hlogN, hlog2, hlogB]
     have h2 : 0 ≤ 1 + Real.log N := by
       have := Real.log_nonneg (show (1 : ℝ) ≤ N by linarith); linarith
     have hcast : ((2 * C₂₁ + 10 : ℕ) : ℝ) = C₂₂ := rfl
@@ -769,13 +768,13 @@ theorem round_disk_contraction {g : ℂ → ℂ} {α : ℂ} {s y : ℝ} (hs : 0 
   calc ‖g z - α‖ ≤ ‖deriv g α‖ * ρ / (1 - ρ / s) ^ 2 := hkoebe z hρs'
     _ ≤ (1 - 2 * y) * ρ / (1 - y / 4) ^ 2 := by
         gcongr
-        · nlinarith [norm_nonneg (deriv g α)]
+        · nlinarith only [hy, hρ0]
     _ ≤ (1 - y) * ρ := by
         rw [div_le_iff₀ h2]
         have : (1 - 2 * y) ≤ (1 - y) * (1 - y / 4) ^ 2 := by
-          have h3 : 0 ≤ y * (8 + 9 * y - y ^ 2) := mul_nonneg hy0 (by nlinarith)
-          nlinarith
-        nlinarith
+          have h3 : 0 ≤ y * (8 + 9 * y - y ^ 2) := mul_nonneg hy0 (by nlinarith only [hy0, hy])
+          linarith only [h3]
+        nlinarith only [hρ0, this]
 
 /-- Decreasing the radius by `e^{-β}` takes `m ≥ β/y` turns of the factor `1 - y`. -/
 lemma pow_le_exp_neg {y β : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {m : ℕ} (hm : β / y ≤ m) :
@@ -836,10 +835,10 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
     rcases le_or_gt L 1 with h | h
     · exact (Real.sqrt_le_one.2 h).trans hT1
     · have : Real.sqrt L ≤ L := by
-        rw [Real.sqrt_le_left (by linarith)]; nlinarith
-      nlinarith
+        rw [Real.sqrt_le_left (by linarith)]; nlinarith only [h]
+      nlinarith only [hLT, h, this]
   have hδ2 : (1 / δ) ^ 2 ≤ T ^ 2 := pow_le_pow_left₀ (by positivity) hδT 2
-  have hSle : S ≤ 2 * Cn * T := by nlinarith
+  have hSle : S ≤ 2 * Cn * T := by nlinarith only [hS0, hS, hT16]
   constructor
   · -- large `k`
     intro hkE a₁ a₁' aL aL' aL'' ha₁ ha₁' haL haL' haL''
@@ -851,7 +850,7 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
       have h1 : (1 + Λ) ^ 2 ≤ 16 * T ^ 2 := by
         have : 1 + Λ ≤ 4 * T := by linarith
         have h0 : 0 ≤ 1 + Λ := by linarith
-        nlinarith
+        nlinarith only [this, h0]
       calc Bδ ^ C₂₀ * (1 + Λ) ^ 2 ≤ T ^ C₂₀ * (16 * T ^ 2) :=
             mul_le_mul (hBpow C₂₀) h1 (by positivity) (by positivity)
         _ ≤ T ^ C₂₀ * (T * T ^ 2) := by gcongr
