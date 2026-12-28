@@ -4338,3 +4338,10 @@
   pages: 65–73
   url: https://www.sciencedirect.com/science/article/pii/0166864186900179
   doi: 10.1016/0166-8641(86)90017-9
+- id: gotchev-regular-diagonals
+  kind: reference
+  authors: [Ivan S. Gotchev]
+  title: 'Cardinalities of weakly Lindelöf spaces with regular $G_\kappa$-diagonals'
+  edition: arXiv version 1504.01785v2
+  year: 2016
+  url: https://arxiv.org/abs/1504.01785v2
