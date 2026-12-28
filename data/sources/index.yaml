@@ -4319,3 +4319,22 @@
   doi: 10.4064/fm191-1-5
   url: https://webpages.charlotte.edu/~adow/pfadiag.pdf
   notes: The numbering of results follows the authors’ version.
+
+- id: gruenhage-small-diagonal
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Spaces having a small diagonal
+  year: 1999
+  url: https://arxiv.org/abs/math/9910153
+
+- id: tkachuk-calibers-1986
+  kind: reference
+  authors: [Vladimir V. Tkachuk]
+  title: Calibers and point-finite cellularity of the space Cp(X) and some questions of S. Gul'ko and M. Husek
+  year: 1986
+  journal: Topology and its Applications
+  volume: '23'
+  number: '1'
+  pages: 65–73
+  url: https://www.sciencedirect.com/science/article/pii/0166864186900179
+  doi: 10.1016/0166-8641(86)90017-9
