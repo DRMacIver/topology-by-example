@@ -257,9 +257,9 @@ lemma SatFun.near_one {c C A x₀ x ρ K : ℝ} {Z : ℂ → ℂ} (hZ : SatFun c
     have hT7 : T ≤ 7 / N := by simp only [T]; gcongr; linarith [Real.pi_lt_d2]
     have hNN : (N : ℝ) ≤ N ^ 2 := by
       have : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
-      nlinarith
+      nlinarith only [this]
     have hs' : ‖s‖ ≤ 2 / N := s2.trans (by
-      rw [div_le_div_iff₀ (by positivity) hN0]; nlinarith)
+      rw [div_le_div_iff₀ (by positivity) hN0]; nlinarith only [hx1, hNN])
     set t : ℂ := T * I + s
     have ht : ‖t‖ ≤ 9 / N := by
       refine (norm_add_le _ _).trans ?_
@@ -303,7 +303,7 @@ lemma SatFun.near_one {c C A x₀ x ρ K : ℝ} {Z : ℂ → ℂ} (hZ : SatFun c
       by_contra hc; push Not at hc
       have := mul_nonpos_of_nonneg_of_nonpos (by positivity : 0 ≤ 4 * π ^ 2) hc
       linarith
-    have hpi2 : π ^ 2 ≤ 10 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
+    have hpi2 : π ^ 2 ≤ 10 := by nlinarith only [Real.pi_lt_d2, Real.pi_pos]
     have m8 : 4 * π ^ 2 * (-b.re) ≤ 40 * (-b.re) := by gcongr; linarith
     linarith
   have ht : ‖(τ : ℂ) * I‖ = |τ| := by simp
@@ -351,7 +351,7 @@ lemma SatFun.far {c C A x₀ x ρ K p₀ : ℝ} {Z : ℂ → ℂ} (hZ : SatFun c
     rw [hn, mul_comm D] at h4
     simp only [sub_re, add_re, re_ofReal_mul] at h4
     have h5 := hin v hv hv1
-    have h6 : v * D.re ≤ v * -(p₀ / 8) := by nlinarith
+    have h6 : v * D.re ≤ v * -(p₀ / 8) := by nlinarith only [hv, hvK, q1, h4, h5]
     exact le_of_mul_le_mul_left h6 hv
   -- the tangential derivative
   have hT : ∀ σ : ℝ, |σ| < ρ → 0 ≤ p - σ * D.im + K * σ ^ 2 := fun σ hσ => by
@@ -389,11 +389,11 @@ lemma SatFun.far {c C A x₀ x ρ K p₀ : ℝ} {Z : ℂ → ℂ} (hZ : SatFun c
     exact (abs_add_le _ _).trans (by gcongr; exact abs_im_le_norm s)
   have h6 := (abs_le.1 h5).1
   have hsre : 0 ≤ s.re := le_trans (by positivity) s1
-  have h7 : D.re * s.re ≤ -(p₀ / 8) * (x / (2 * r ^ 2)) := by nlinarith
+  have h7 : D.re * s.re ≤ -(p₀ / 8) * (x / (2 * r ^ 2)) := by nlinarith only [hp₀, hR, s1, hsre]
   have h8 : K * ‖t‖ ^ 2 ≤ K * (2 * |τ| ^ 2 + 2 * ‖s‖ ^ 2) := by
     gcongr
     have : ‖t‖ ^ 2 ≤ (|τ| + ‖s‖) ^ 2 := by gcongr
-    nlinarith [sq_nonneg (|τ| - ‖s‖)]
+    linarith only [this, sq_nonneg (|τ| - ‖s‖)]
   -- multiply by `r²`
   have m1 : (r : ℝ) ^ 2 * p ≤ p₀ * x / 128 := le_trans (by gcongr) q2
   have m2 : (r : ℝ) ^ 2 * (p₀ * x / 1152 * (|τ| + ‖s‖)) ≤ p₀ * x / 128 := by
@@ -407,7 +407,7 @@ lemma SatFun.far {c C A x₀ x ρ K p₀ : ℝ} {Z : ℂ → ℂ} (hZ : SatFun c
       _ = K * (98 / N ^ 2) + 8 * K * x ^ 2 * (1 / r ^ 2) := by field_simp; ring
       _ ≤ K * (98 / N) + 8 * K * x ^ 2 * 1 := by
           gcongr
-          · nlinarith
+          · nlinarith only [hN1]
           · exact (div_le_one (by positivity)).2 (one_le_pow₀ hr1)
       _ = _ := by ring
   have m5 : K * (98 / N) ≤ p₀ * x / 64 := by

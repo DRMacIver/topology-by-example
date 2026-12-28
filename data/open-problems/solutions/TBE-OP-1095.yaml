@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1095
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaNatCondensation.op1095
+notes: >-
+  There is a continuous bijection of C_p(βℕ) onto a countable power of the circle group ℝ/ℤ,
+  which is a metrizable compact space. The proof is elementary and works in ZFC. Divide ℕ
+  into one additional point and infinitely many infinite rows, with an ultrafilter on each
+  row. A continuous function f on βℕ is given by its value at the additional point, its
+  values t_j at the ultrafilters, and the differences y_{jk} between the k-th value in the
+  j-th row and t_j; these numbers depend continuously on f, they are bounded, and y_{jk}
+  converges to 0 along the j-th ultrafilter. The map assigns to f the classes of y_{jk} +
+  ρ_k(f) modulo 1, where ρ_k is a fixed sequence of continuous functions such that every
+  real-valued function of the data, continuous or not, is the pointwise limit of the
+  sequence (ρ_k) along some ultrafilter. By a suitable choice of the ultrafilters, one row
+  after the other, the limits of the rows of the image are codes for the value at the
+  additional point, for the numbers t_j and for the integers nearest to the y_{jk}. The
+  codes come from arbitrary bijections between sets of the size of the continuum, chosen in
+  such a way that every sequence of codes occurs. The fractional parts of the y_{jk} are
+  then determined by recursion, since ρ_k depends only on finitely many entries y_{il} which
+  come earlier. So every point of the power of ℝ/ℤ is the image of exactly one f.
+points: 60

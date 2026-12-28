@@ -1,0 +1,35 @@
+problem_id: TBE-OP-0962
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DisjointLimits.op0962_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH there are non-isomorphic selective ultrafilters, and a point of βℕ cannot be
+      a nontrivial limit of sequences along both. For each of the two ultrafilters add to ℕ
+      all nontrivial limits of sequences in βℕ along it. The two resulting spaces contain
+      the limits of their sequences along the respective ultrafilter, so all their powers
+      are countably compact. They meet in ℕ, so the diagonal of ℕ is an infinite closed
+      discrete subset of their product. The method goes back to Saks (1979).
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherence.op0962_not_of_miller
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    notes: >-
+      In Miller's model any two free ultrafilters on ℕ have the same image under a finite-to-one
+      map; this is Blass's theorem on near coherence of filters. A space with countably compact
+      powers contains the limits of its sequences along some free ultrafilter, by an argument of
+      Ginsburg and Saks, hence also along its images under finite-to-one maps. So two such
+      spaces have a common ultrafilter of this kind, and their product is countably compact.
+    points: 30

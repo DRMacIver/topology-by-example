@@ -1,13 +1,31 @@
 problem_id: TBE-OP-7898
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op7898
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The free Boolean group on the product contains a closed copy of it, and its word images yield hereditary separability. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op7898
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The free Boolean group on the product contains a closed copy of it, and its word images yield hereditary separability. Consistency of nonexistence remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSGroups.op7898_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the Proper Forcing Axiom, which is consistent relative to a supercompact
+      cardinal, every regular space of countable spread is hereditarily Lindelöf
+      (Todorčević; formalised in this library by Evgenii Pavlov). So a hereditarily
+      separable topological group is hereditarily Lindelöf, and a regular Lindelöf space is
+      normal. With the earlier award under the Continuum Hypothesis, both answers are now
+      shown consistent, the negative one relative to a supercompact cardinal.
+    points: 5

@@ -66,7 +66,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
   set μ := Cusp.mult p b
   have hb0 : b 0 = ‖b 0‖ * β := by rw [hβd]; field_simp
   have hDp : Dg c b p = ‖b 0‖ * ωp := by rw [hωpd]; field_simp
-  have hDpn : ‖Dg c b p‖ ≤ ‖b 0‖ := by rw [H.norm_Dg_p]; nlinarith
+  have hDpn : ‖Dg c b p‖ ≤ ‖b 0‖ := by rw [H.norm_Dg_p]; nlinarith only [hr, hμ]
   rcases hi.eq_or_lt with rfl | hip
   · -- the point `b_0`
     refine ⟨ωp, Or.inl hωp, fun w hw => ?_⟩
@@ -77,7 +77,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
     have hVn : ‖2 * β * w + w ^ 2‖ ≤ R₂ := by
       refine (norm_add_le _ _).trans ?_
       rw [norm_mul, norm_mul, norm_pow, hβ, Complex.norm_ofNat]
-      nlinarith [norm_nonneg w]
+      nlinarith only [hw, norm_nonneg w]
     have h3 := H.taylor hi1 le_rfl (v := 2 * β * w + w ^ 2) (by linarith)
     rw [hbp] at h3
     have h4 : (gg' c b i (2 * β * w + w ^ 2) - b 0) / (‖b 0‖ : ℂ) - (μ * w + ωp * w ^ 2) =
@@ -101,7 +101,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
     refine ⟨ωp ^ 2 / ω, Or.inr hκ, fun w hw => ?_⟩
     obtain ⟨v, hv, hgv⟩ := H.quarter hi1 hi hR0 (by linarith) (show b i + l * w ∈ ball (b i) (R * ‖Dg c b i‖ / 4) by
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg hl.le, ← hle, hR]
-      nlinarith)
+      nlinarith only [hl, hw])
     have hv' := mem_ball_zero_iff.1 hv
     have hv2 : ‖v‖ ^ 2 ≤ R ^ 2 := by gcongr
     set e : ℝ := 10 * R ^ 2 / T with he
@@ -143,7 +143,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
       refine (norm_add_le _ _).trans ?_
       rw [norm_mul, norm_mul, norm_pow, hβ, Complex.norm_ofNat]
       have : ‖ωp * v + e₂‖ ^ 2 ≤ (R + 1) ^ 2 := by gcongr
-      nlinarith
+      linarith only [n3, this]
     have t3 := H.taylor hi1 hi (v := V) (by linarith)
     set e₃ := (gg' c b i V - b i - Dg c b i * V) / (l : ℂ) with he₃
     have n4 : ‖e₃‖ ≤ 10 * R₂ ^ 2 / T := by
@@ -154,7 +154,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
         _ = _ := by ring
     have hret : (gg' c b i V - b i) / (l : ℂ) = e₃ + ω * V := by rw [he₃, hD]; field_simp; ring
     rw [model_algebra h2 hω0 hV (show w = ω * v + e₁ by rw [he₁]; ring) hret]
-    have hκ1 : ‖ωp ^ 2 / ω‖ ≤ 1 := by rw [hκ]; nlinarith [norm_nonneg μ]
+    have hκ1 : ‖ωp ^ 2 / ω‖ ≤ 1 := by rw [hκ]; nlinarith only [hμ, norm_nonneg μ]
     have hωv : ‖ω * v‖ ≤ R := by rw [norm_mul, hωn, one_mul]; exact hv'.le
     have hωpv : ‖ωp * v‖ ≤ R := by
       rw [norm_mul]
@@ -166,7 +166,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
       have q1 : 2 * ‖ωp * v‖ * ‖e₂‖ ≤ 2 * R * e := by gcongr
       have q2 : ‖e₂‖ ^ 2 ≤ e := by
         calc _ ≤ e ^ 2 := by gcongr
-          _ ≤ e := by nlinarith
+          _ ≤ e := by nlinarith only [he0, he1]
       linarith
     have m2 : ‖μ * e₁‖ ≤ 2 * e := by rw [norm_mul]; gcongr
     have m3 : ‖2 * (ω * v) * e₁ + e₁ ^ 2‖ ≤ (2 * R + 1) * e := by
@@ -175,7 +175,7 @@ theorem return_model {S : ℝ} (hS : 0 < S) : ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ 
       have q1 : 2 * ‖ω * v‖ * ‖e₁‖ ≤ 2 * R * e := by gcongr
       have q2 : ‖e₁‖ ^ 2 ≤ e := by
         calc _ ≤ e ^ 2 := by gcongr
-          _ ≤ e := by nlinarith
+          _ ≤ e := by nlinarith only [he0, he1]
       linarith
     have m4 : ‖ωp ^ 2 / ω * (2 * (ω * v) * e₁ + e₁ ^ 2)‖ ≤ (2 * R + 1) * e := by
       rw [norm_mul]

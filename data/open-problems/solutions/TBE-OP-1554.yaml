@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1554
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeFaces.op1554
+notes: >-
+  Let tau be uncountable and let X be a compact subspace of the cube I^tau. It is proved
+  that X is contained in a subspace homeomorphic to a topological group if and only if X
+  contains no nonempty intersection of fewer than tau open sets, which is what A. V.
+  Arhangel'skii and J. van Mill ask in Question 4.5 (Questions Answers Gen. Topology 40,
+  2022). If X contains no such intersection, then tau splits into sequences such that every
+  tail of each sequence contains the coordinates of a finite pattern omitted by X. The
+  projections of X to the corresponding Hilbert cubes are Z-sets, and homeomorphisms of
+  these Hilbert cubes given by a theorem of R. D. Anderson move X into the product of open
+  intervals, a copy of R^tau.
+points: 60

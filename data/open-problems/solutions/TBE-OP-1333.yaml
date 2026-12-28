@@ -1,0 +1,25 @@
+problem_id: TBE-OP-1333
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KatetovSquare.op1333_of_tree
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TreeIncidence.op4818Certificate
+notes: >-
+  In an extension by a Souslin tree of a model of a restricted form of Martin's axiom, every
+  compact Hausdorff space X with hereditarily normal square is metrizable, so the identity
+  map is as required. By Katětov's theorem X is perfectly normal, hence first countable. The
+  hypothesis used in the theorem consists of the arithmetic 2^ℵ₁ = 𝔠 = ℵ₂, a splitting
+  principle and a finite incidence principle on ω₁, which hold in the model and imply that
+  first countable hereditarily normal compacta are hereditarily paracompact. So the
+  complement of the diagonal in the square of X is paracompact. Then X is metrizable: only
+  countably many members of a suitable locally finite open cover of the complement meet a
+  given line {a} × X, a closing-off argument gives a countable dense set, and so the cover
+  is countable and the diagonal is a G_δ-set. The consistency of the stronger statement that
+  all these compacta are metrizable is due to P. Larson and S. Todorčević, Katětov's
+  problem, Trans. Amer. Math. Soc. 354 (2002), 1783–1791. Whether the statement can be
+  refuted in some model is not settled here.
+points: 30

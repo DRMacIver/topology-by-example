@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3785
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedTightness.op3785
+notes: >-
+  Let D be a discrete set of size ℵ_ω. The ultrafilters on D with a member of size less than
+  ℵ_ω form a locally compact space; take the point at infinity of its one-point
+  compactification. It is in the closure of D but of no countable, indeed no smaller, subset
+  of D. A closed set accumulating at infinity contains, for each n, an ultrafilter without
+  members of size at most ℵ_n, by a recursion of length ω_{n+1} and compactness, and such a
+  sequence accumulates at infinity. So the closed tightness at this point is countable and
+  the tightness is not.
+points: 60

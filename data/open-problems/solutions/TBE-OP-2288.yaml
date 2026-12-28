@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2288
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPairs.op2288
+notes: >-
+  The case of a compact space Y of the corresponding result for sigma-compact spaces: if
+  C_p(X) is omega-embedded in a compact Hausdorff space, then any continuum many pairs of
+  distinct points of the compact space X are split by countably many continuous functions,
+  and this forces X to be separable and metrizable, in ZFC.
+points: 60

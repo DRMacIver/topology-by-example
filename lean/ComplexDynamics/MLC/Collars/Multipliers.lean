@@ -183,7 +183,7 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
     have h6 : ‖D₀ ω₁‖ * ‖u‖ ≤ 4 * π * ‖u‖ := by gcongr
     have h7 : (4 * π + 1) * ‖u‖ ≤ (4 * π + 1) * (ε / (4 * π + 2)) := by gcongr; exact (hu.trans_le (min_le_right _ _)).le
     have h8 : (4 * π + 1) * (ε / (4 * π + 2)) < ε := by
-      rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; nlinarith
+      rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; linarith only [hε]
     linarith
   refine ⟨hs, ha, hac, hcb, ⟨κ, hκ, by linarith [hκs.trans_le (min_le_left _ _)],
     by linarith [hκs.trans_le (min_le_right _ _)], hκe⟩, ?_, hinv, ?_, ?_, ?_, ?_, ?_⟩
@@ -235,7 +235,7 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
     have e8 := hd'.trans_le (min_le_right _ _)
     rw [lt_div_iff₀ (by positivity)] at e8
     calc _ ≤ ‖Z.δ (i + m * Z.h) s‖ * ((L + 1) * ‖ω₂ - ω₁‖) := by gcongr
-      _ ≤ ‖ω₂ - ω₁‖ * (‖Z.δ (i + m * Z.h) s‖ * (L + 1) + 1) := by nlinarith [norm_nonneg (ω₂ - ω₁)]
+      _ ≤ ‖ω₂ - ω₁‖ * (‖Z.δ (i + m * Z.h) s‖ * (L + 1) + 1) := by linarith only [norm_nonneg (ω₂ - ω₁)]
       _ < ε := e8
   · -- the vertical line through the middle
     intro i lam hlam ε hε
@@ -249,7 +249,7 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
       show ((t : ℂ) * I).im = t by simp] at h3
     have hb : β ≤ 2 * π * (1 - Real.exp (-lam)) := by
       simp only [β]; gcongr; linarith [hlam.1]
-    have hb2 : 2 * π * (1 - Real.exp (-lam)) ≤ 2 * π := by nlinarith [Real.exp_pos (-lam)]
+    have hb2 : 2 * π * (1 - Real.exp (-lam)) ≤ 2 * π := by nlinarith only [hpi3, Real.exp_pos (-lam)]
     have h4 : min 1 (β / 2) * |t| ≤ β / 2 * |t| := by gcongr; exact min_le_right _ _
     have h4' : min 1 (β / 2) * |t| ≤ 1 * |t| := by gcongr; exact min_le_left _ _
     have h5 := abs_le.1 (h3.trans h4)
@@ -263,9 +263,9 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
       rw [abs_lt]
       rcases (abs_nonneg t).eq_or_lt with h0 | h0
       · rw [← h0] at h6 h9; constructor <;> linarith [h6.1, h6.2, h9.1, h9.2]
-      · constructor <;> nlinarith [h6.1, h6.2, h9.1, h9.2]
-    · rw [abs_of_pos ht0] at h5; nlinarith [h5.1]
-    · rw [abs_of_neg ht0] at h5; nlinarith [h5.2]
+      · constructor <;> linarith only [h7, h9, h0, h6.1, h6]
+    · rw [abs_of_pos ht0] at h5; nlinarith only [hβ, hb, h5, ht0]
+    · rw [abs_of_neg ht0] at h5; nlinarith only [hβ, hb, h5, ht0]
   · -- the direction of the arc at the middle
     intro i lam hlam
     have hc := (hx i).1.1.1.1.2
@@ -293,7 +293,8 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
     have e5 : min (1 / 100) (min d ((c - a) / (8 * (4 * π + 1)))) * |τ| ≤ 1 / 100 * |τ| := by gcongr; exact min_le_left _ _
     have hD2 : 1 / 10 ≤ 1 / (2 * π * (1 - Real.exp (-lam))) := by
       have g1 : β ≤ 2 * π * (1 - Real.exp (-lam)) := by simp only [β]; gcongr; linarith [hlam.1]
-      have g2 : 2 * π * (1 - Real.exp (-lam)) ≤ 10 := by nlinarith [Real.exp_pos (-lam), Real.pi_lt_d2]
+      have g2 : 2 * π * (1 - Real.exp (-lam)) ≤ 10 := by nlinarith only [hq1, hβ, Real.exp_pos (-lam),
+          Real.pi_lt_d2]
       exact one_div_le_one_div_of_le (hβ.trans_le g1) g2
     have e6 := abs_le.1 (e4.trans (show _ ≤ 1 / 50 * |τ| by simp only [q]; linarith))
     change 0 ≤ ((q (ω + τ) - q ω).re - τ / 100) * τ
@@ -335,7 +336,7 @@ theorem good_eventually (hC : 0 < C) (hS : Schottky) {a c b : ℝ} (ha : 0 < a) 
       have g5 := hc.trans ((min_le_right _ _).trans (min_le_right _ _))
       rw [le_div_iff₀ (by positivity)] at g5
       have : 0 < c - a := by linarith
-      nlinarith
+      linarith only [h2, g1, g2, g3, g4, g5, this]
     have h4' := abs_lt.1 h4
     refine ⟨(fun t : ℝ => Z.w i s + Z.δ i s * (t * I)) '' Icc 0 t₁, isPreconnected_Icc.image _ (by fun_prop),
       ⟨0, ⟨le_rfl, ht₁⟩, by simp⟩, ⟨ω', ⟨t₁, ⟨ht₁, le_rfl⟩, h3.symm⟩, by simp only [l₁] at h4'; linarith [h4'.1],

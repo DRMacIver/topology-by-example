@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2664
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofResolvable.op2664
+notes: >-
+  No. Closed discrete subsets of a Lindelöf space are countable, and nonempty open subsets
+  of an infinite connected regular Lindelöf T₁ space are uncountable, because a continuous
+  real-valued function that vanishes outside the open set and is not zero takes an interval
+  of values. By the theorem of Juhász, Soukup and Szentmiklóssy on regular spaces of small
+  extent (Fund. Math. 228, 2015, Theorem 3.1) such a space has infinitely many pairwise
+  disjoint dense subsets.
+points: 60

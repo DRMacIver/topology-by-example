@@ -1,0 +1,33 @@
+problem_id: TBE-OP-1238
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LightMaps.op1238
+notes: >-
+  The answer is no. Let Z be the product of spheres S_j of dimension 2^(j+3), j = 0, 1, 2,
+  ..., and let f be the map on Z that sends a point to all products of two coordinates of
+  the same factor. Two points have the same image exactly when their coordinates agree up to
+  signs, so the fibres are totally disconnected and f is light, also on each subspace. For k
+  >= 1 let s_k be a continuous real function on Z that is odd in S_k and even in all other
+  factors, and let X be the set of common zeros of all s_k. Then dim X > 2: a compact
+  metrizable space of dimension at most 2 with a fixed point free involution has six odd
+  functions without a common zero. Take these for the sign change in S_0, extend them to Z,
+  make the extensions odd in S_0, and split them into components that are odd or even in
+  each of finitely many factors. A Borsuk-Ulam type theorem for products of spheres, proved
+  by a combinatorial parity argument as in the earlier library proof by Lucas Wiman, gives a
+  common zero of these components and s_1, ..., s_N for each N; by compactness there is one
+  in X. The functions s_k are chosen by a diagonal argument. Countably many continuous
+  functions v_k with values in [0,1] on the image of f separate each two points by the
+  values 0 and 1. Where v_k(f(z)) = 1/(l+1), let s_k be a positive multiple of the l-th
+  member of a dense sequence of functions of norm at most 1 with the required symmetry. If f
+  were injective on a nondegenerate continuum C in X, then some v_k composed with f would
+  take all values in [0,1] on C, and by Urysohn's lemma there would be a function with the
+  required symmetry that is equal to 1 on C; a member of the dense sequence close to it
+  gives a point of C where s_k is not zero, a contradiction. Some component of X has
+  dimension greater than 2, because the dimension of a compact metrizable space is at most
+  the supremum of the dimensions of its components. This component is the required
+  continuum. It is not claimed to be finite-dimensional.
+points: 60

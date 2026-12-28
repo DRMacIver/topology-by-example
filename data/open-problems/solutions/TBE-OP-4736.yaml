@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4736
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinaryPolyhedra.op4736
+notes: >-
+  The disjoint union of an arc and a point is ordinary because it is disconnected. It is the
+  union of the arc and of the set of the three vertices, which is ordinary and meets the arc
+  in the ordinary set of its two end points. The arc is an absolute extensor for normal
+  spaces, so the Hilbert cube is weakly infinite-dimensional modulo the arc, and the arc is
+  not ordinary. In the source paper, Proposition 3.2 (disconnected polyhedra are ordinary)
+  and Theorem 3.13 (rationally acyclic ones are not) give this at once.
+points: 20

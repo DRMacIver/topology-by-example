@@ -1,13 +1,29 @@
 problem_id: TBE-OP-0534
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactCountablyCompactSubsets.op0534"
-forcing_declaration: "TopologyByExample.Forcing.weakSeparationModel"
-points: 90
-notes: >-
-  Under PFA with the tower number equal to the continuum, relative to a supercompact cardinal, the closedness of countably compact sets yields countable tightness and hence sequential compactness. The consistency of failure remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactCountablyCompactSubsets.op0534"
+    forcing_declaration: "TopologyByExample.Forcing.weakSeparationModel"
+    points: 90
+    notes: >-
+      Under PFA with the tower number equal to the continuum, relative to a supercompact cardinal, the closedness of countably compact sets yields countable tightness and hence sequential compactness. The consistency of failure remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Dow.op0534
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Dow.consistent
+    notes: >-
+      A finite support iteration of ccc orders gives a binary table following A. Dow, Compact
+      C-closed spaces need not be sequential, Theorem 3.1. The closure of its rows is compact
+      Hausdorff and every countably compact subset is compact. The sequence of rows has no
+      convergent subsequence.
+    points: 90

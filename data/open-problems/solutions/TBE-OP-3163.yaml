@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3163
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DuplicateMetrizable.op3163
+notes: >-
+  Let Z be an uncountable countably compact subspace of the Stone-Cech compactification of
+  the integers whose compact subsets are finite, and let X be its Alexandroff duplicate. The
+  compact subsets of X are finite, so the discrete metric shows that X is jointly metrizable
+  on compacta. The differences of the evaluations at the two copies of each point of Z,
+  together with zero, form in C_p(C_p(X)) the one-point compactification of an uncountable
+  discrete space, a compact set that is not metrizable.
+points: 60

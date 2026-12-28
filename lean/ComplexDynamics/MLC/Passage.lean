@@ -249,7 +249,7 @@ theorem lemma_16_1a {x : ℝ → ℂ} {g G : ℂ → ℂ} {s₁ ϱ Cg η d₀ N 
       set y := G^[m] y₀ with hy
       have hb : Real.exp (Cg * t) * (d₀ + t * (η + Cg ^ 2 / N))
           ≤ Real.exp Cg * (d₀ + η + Cg ^ 2 / N) := by
-        have h1 : Real.exp (Cg * t) ≤ Real.exp Cg := Real.exp_le_exp.2 (by nlinarith)
+        have h1 : Real.exp (Cg * t) ≤ Real.exp Cg := Real.exp_le_exp.2 (by nlinarith only [hCg0, ht1])
         have h2 : t * (η + Cg ^ 2 / N) ≤ 1 * (η + Cg ^ 2 / N) :=
           mul_le_mul_of_nonneg_right ht1 (by positivity)
         have : 0 ≤ t * (η + Cg ^ 2 / N) := by positivity
@@ -546,8 +546,8 @@ theorem lemma_16_6 : ∃ C : ℝ, 0 < C ∧ ∀ (F : ℂ → ℂ) (x₀ : ℂ) (
       linarith
     have h8 : ‖(s : ℂ) * (1 / 2 - s) * (p * p)‖ ≤ 4 * η ^ 2 := by
       rw [norm_mul, norm_mul, norm_mul]
-      have h9 : ‖(s : ℂ)‖ * ‖(1 / 2 - s : ℂ)‖ ≤ 1 := by nlinarith [norm_nonneg (s : ℂ), norm_nonneg (1 / 2 - s : ℂ)]
-      have h10 : ‖p‖ * ‖p‖ ≤ 4 * η ^ 2 := by nlinarith [norm_nonneg p]
+      have h9 : ‖(s : ℂ)‖ * ‖(1 / 2 - s : ℂ)‖ ≤ 1 := by nlinarith only [hs2, hs3, norm_nonneg (s : ℂ)]
+      have h10 : ‖p‖ * ‖p‖ ≤ 4 * η ^ 2 := by nlinarith only [hp2, norm_nonneg p]
       calc _ ≤ 1 * (4 * η ^ 2) := mul_le_mul h9 h10 (by positivity) zero_le_one
         _ = _ := by ring
     rw [e3, norm_div, div_le_iff₀ (norm_pos_iff.2 hA0)]
@@ -556,8 +556,8 @@ theorem lemma_16_6 : ∃ C : ℝ, 0 < C ∧ ∀ (F : ℂ → ℂ) (x₀ : ℂ) (
     have h12 : 1 / 2 ≤ ‖A‖ := hlow s hs
     calc _ ≤ ‖e2‖ + ‖e1 * (1 + (1 / 2 - (s : ℂ)) * p)‖ + ‖(s : ℂ) * (1 / 2 - s) * (p * p)‖ :=
           (norm_sub_le _ _).trans (add_le_add_left (norm_sub_le _ _) _)
-      _ ≤ 50 * η ^ 2 := by nlinarith
-      _ ≤ _ := by nlinarith [sq_nonneg η]
+      _ ≤ 50 * η ^ 2 := by nlinarith only [h4, h8, h11]
+      _ ≤ _ := by nlinarith only [h12]
   -- integrate
   have hc1 : ContinuousOn (fun s : ℝ => om F (x₀ + s * (F x₀ - x₀)) * (F x₀ - x₀)) (uIcc 0 1) := by
     rw [uIcc_of_le zero_le_one, hFx]
@@ -1007,7 +1007,7 @@ lemma e_div_d0 {K : Set ℂ} (hK : IsCompact K) (hKc : K ⊆ cover) {r' : ℝ} (
     rw [div_lt_iff₀ hηr] at h4
     by_contra h5
     push Not at h5
-    nlinarith
+    nlinarith only [h3, h4, h5]
   have hesr : ‖exp s‖ < r := hes.trans_le ((min_le_right _ _).trans (by linarith [H.r_pos]))
   have hd0 := H.d0_ne i s hesr
   obtain ⟨h3, h4⟩ := h1 i ((le_max_left _ _).trans hi) J hJ1 s hs j hj1 hj2
@@ -1098,7 +1098,7 @@ theorem prop_16_5a {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2 * π) (R : ℝ) {δ 
     rw [div_lt_iff₀ hηr] at h5
     by_contra h6
     push Not at h6
-    nlinarith
+    nlinarith only [hv, h5, h6]
   have hrr : min η (min 1 r) ≤ r := (min_le_right _ _).trans (min_le_right _ _)
   have hgood : ∀ v : ℂ, ‖(J : ℂ) * v‖ < 2 * π - ε / 2 → ‖v‖ < r ∧ (S i).e J v ≠ 0 := fun v hv =>
     ⟨(hsmall v (by linarith)).trans_le hrr, h1 i hi1 J hJ1 v hv.le⟩
@@ -3343,7 +3343,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
     rw [← hm] at this; linarith
   have m2 : (m : ℝ) ≤ ε * q := by rw [hm]; exact Nat.floor_le (by positivity)
   have m3 : 2 * m ≤ q := by
-    have : (2 * m : ℝ) ≤ q := by nlinarith
+    have : (2 * m : ℝ) ≤ q := by nlinarith only [hε1, m2]
     exact_mod_cast this
   have hmpos : (0 : ℝ) < m := by linarith
   -- the parameter
@@ -3352,15 +3352,15 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
   have t2 : (q : ℝ) / 2 ≤ ‖(q : ℂ) + τ‖ := by
     have := norm_sub_norm_le (q : ℂ) (-τ)
     rw [sub_neg_eq_add, norm_neg, Complex.norm_natCast] at this
-    nlinarith
+    nlinarith only [hκ1, hτ, this]
   have t3 : (q : ℂ) + τ ≠ 0 := norm_pos_iff.1 (by linarith)
   have hv0 : v ≠ 0 := by rw [hv]; exact div_ne_zero tpi_ne t3
   have v1 : ‖v‖ ≤ 4 * π / q := by
     rw [hv, norm_div, norm_tpi, div_le_div_iff₀ (by linarith) hqpos]
-    nlinarith
+    nlinarith only [hπ, t2]
   have v2 : ‖v‖ ≤ 1 / 4 := by
     refine v1.trans ?_
-    rw [div_le_iff₀ hqpos]; nlinarith [Real.pi_lt_d2]
+    rw [div_le_iff₀ hqpos]; linarith only [hq100, Real.pi_lt_d2]
   have hmv : ‖m * v‖ ≤ cw := by
     rw [norm_mul, Complex.norm_natCast]
     calc (m : ℝ) * ‖v‖ ≤ ε * q * (4 * π / q) := mul_le_mul m2 v1 (norm_nonneg _) (by positivity)
@@ -3383,7 +3383,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
     have h1 := Complex.norm_exp_sub_one_sub_id_le (x := v) (by linarith)
     have h2 := norm_le_norm_add_norm_sub' (μ - 1) v
     have h3 : 8 * π / q = 2 * (4 * π / q) := by ring
-    rw [h3]; nlinarith [norm_nonneg v]
+    rw [h3]; nlinarith only [v1, v2, h1, h2, norm_nonneg v]
   -- positions of the visits
   have hpos : ∀ j : ℕ, m ≤ j → j ≤ q - m → ((j : ℝ) / q) ∈ Icc (ε / 2) (1 - ε / 2) ∧
       ‖c.e j v / D - 1‖ ≤ d / 4 ∧ ‖(c.u j v - w) / D - gam ((j : ℝ) / q)‖ ≤ d / 2 := by
@@ -3411,7 +3411,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
       rw [hlog _ hJ0]
       exact (hK (τ / q) (by linarith) _ (hmem _ hJ le_rfl)).1) j (by
         have : ((q - m : ℕ) : ℝ) ≤ q := by exact_mod_cast Nat.sub_le q m
-        nlinarith) hj2
+        nlinarith only [b1, m1, hjm, hjq, this]) hj2
     rw [hes, hlog j hjpos] at h1
     have h2 := (hK (τ / q) (by linarith) _ (hmem j hj1 hj2)).2
     refine ⟨hmem j hj1 hj2, h1.1, ?_⟩
@@ -3518,12 +3518,12 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
       _ < d := by
         rw [div_mul_eq_mul_div, div_lt_iff₀ hqpos]
         have : 0 < π * L := by positivity
-        nlinarith
+        linarith only [b4, this]
   -- the two ends
   have hξ0 : ξ 0 = (m : ℝ) / q := by simp [hξ]
   have hξ0' : 0 < ξ 0 ∧ ξ 0 ≤ 1 / 500 := by
     rw [hξ0]; refine ⟨by positivity, ?_⟩
-    rw [div_le_iff₀ hqpos]; nlinarith
+    rw [div_le_iff₀ hqpos]; nlinarith only [hε1, m2]
   have hξn : ξ n = 1 - ξ 0 := by
     have : ((m + n : ℕ) : ℝ) = q - m := by push_cast; rw [hnq]; ring
     simp only [hξ, add_zero, this]; field_simp
@@ -3826,7 +3826,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
   have hjpos : (0 : ℝ) < j := by linarith
   have hjq' : (j : ℝ) ≤ q := by
     have : (0 : ℝ) ≤ q := Nat.cast_nonneg q
-    nlinarith
+    nlinarith only [hc1, hjq]
   have hqpos : (0 : ℝ) < q := by linarith
   have hlC : 1600 * (C₉ + 3 * C₈) ≤ l := hn₂.le.trans (by exact_mod_cast hl4)
   have hlκ : 2 * C₈ ≤ κ * l := by
@@ -3841,7 +3841,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
   obtain ⟨m1, m2, m3, hmid'⟩ := hmid i hi1 q (by
     have : j ≤ q := by exact_mod_cast hjq'
     omega) τ hτq v hv' m hm
-  have hjm' : (j : ℝ) ≤ m := by nlinarith
+  have hjm' : (j : ℝ) ≤ m := by nlinarith only [hc2, hjq, m1]
   have hjm : j ≤ m := by exact_mod_cast hjm'
   have hmpos : (0 : ℝ) < m := by linarith
   have hsmall : ∀ n : ℕ, n ≤ m → ‖(n : ℂ) * v‖ ≤ cw := by
@@ -3865,7 +3865,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
         = (S i).ch (n - 1) v ((S i).xout (n - 1) (β + (S i).chiM n β v) v))
   -- Step 2, incoming
   obtain ⟨βm, hβm, hPm⟩ := incoming hC₈ hTP (j := j) (m := m) (by omega) (by omega)
-    (by linarith) m3 (β := β) (by nlinarith) (m - j) (by omega)
+    (by linarith) m3 (β := β) (by nlinarith only [hc1, hβ]) (m - j) (by omega)
   have hjm2 : j + (m - j) = m := by omega
   rw [hjm2] at hβm hPm
   have hβm' : ‖βm - β‖ ≤ 2 * C₈ / j := by
@@ -3884,7 +3884,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
     rw [div_le_iff₀ hjpos]
     have : κ * l ≤ κ * m := mul_le_mul_of_nonneg_left (by linarith) hκ.le
     have h3 : 0 < κ * m := by positivity
-    nlinarith
+    nlinarith only [hl2', hlj', hlκ, this, h3]
   have hβmn : ‖βm‖ ≤ 2 * κ * m := by
     have h1 := norm_le_norm_add_norm_sub' βm β
     have h2 : c₂ * j ≤ κ * m := mul_le_mul hc3 hjm' hjpos.le hκ.le
@@ -3892,7 +3892,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
   have hβm100 : ‖βm‖ < m / 100 := by
     have h1 := norm_le_norm_add_norm_sub' βm β
     have h2 : 2 * C₈ / j ≤ 1 := by rw [div_le_iff₀ hjpos]; linarith
-    have h3 : 2 * C₈ / j ≤ m / 800 := by rw [div_le_iff₀ hjpos]; nlinarith
+    have h3 : 2 * C₈ / j ≤ m / 800 := by rw [div_le_iff₀ hjpos]; nlinarith only [hC₉, hl2', hlj', hlC, hjm']
     have h4 : c₂ * j ≤ 1 / 800 * m := mul_le_mul hc1 hjm' hjpos.le (by norm_num)
     linarith
   obtain ⟨hx1, hx2⟩ := hEm.xin_spec hmpos (by linarith) hβm100
@@ -3904,7 +3904,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
     have h2 : π * m * ‖x₀‖ ≤ π * m * κ := by
       refine (h1.trans hβmn).trans ?_
       have : 0 < κ * m := by positivity
-      nlinarith [Real.pi_gt_three]
+      nlinarith only [this, Real.pi_gt_three]
     exact le_of_mul_le_mul_left h2 (by positivity)
   -- the middle
   obtain ⟨y, hy, hFy, hby⟩ := hmid' x₀ hx₀n
@@ -3918,7 +3918,7 @@ lemma passage_a : ∃ c₂ C : ℝ, ∃ l₀ k₀ : ℕ, 0 < c₂ ∧ c₂ ≤ 1
     calc _ ≤ C₉ / l + 2 * C₈ / l := (norm_sub_le _ _).trans (add_le_add (hby.trans hql) (hβm'.trans hjl))
       _ = _ := by ring
   have hCl : (C₉ + 3 * C₈) / l ≤ l / 1600 := by
-    rw [div_le_iff₀ hlpos]; nlinarith
+    rw [div_le_iff₀ hlpos]; nlinarith only [hl2', hlC]
   have hCl' : (C₉ + 2 * C₈) / l ≤ l / 1600 :=
     (div_le_div_of_nonneg_right (by linarith) hlpos.le).trans hCl
   have hbn : ‖b‖ ≤ l / 400 := by

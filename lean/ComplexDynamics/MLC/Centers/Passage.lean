@@ -46,12 +46,14 @@ theorem pass (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) {κ εF : ℝ} (hκ : 
   refine ⟨CF * (2 * (2 * (2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4))) * (KD * (1 / εF) ^ ED)) * CE), 4 * EB + 8 + 2 * ED + 0, ?_, ?_⟩
   · have h1 : (1 : ℝ) ≤ 10000 ^ EB := one_le_pow₀ (by norm_num)
     have h2 : 1 ≤ KB * 10000 ^ EB := by nlinarith
-    have h3 : 1 ≤ CC * 100 ^ 4 := by nlinarith
-    have h4 : 1 ≤ KD * (1 / εF) ^ ED := by nlinarith
-    have h5 : 1 ≤ 2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4)) := by nlinarith
-    have h6 : 1 ≤ 2 * (2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4))) * (KD * (1 / εF) ^ ED) := by nlinarith
-    have h7 : 1 ≤ 2 * (2 * (2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4))) * (KD * (1 / εF) ^ ED)) * CE := by nlinarith
-    nlinarith
+    have h3 : 1 ≤ CC * 100 ^ 4 := by linarith only [hCC]
+    have h4 : 1 ≤ KD * (1 / εF) ^ ED := by nlinarith only [hKD, hε1']
+    have h5 : 1 ≤ 2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4)) := by nlinarith only [h2, h3]
+    have h6 : 1 ≤ 2 * (2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4))) * (KD * (1 / εF) ^ ED) := by nlinarith only [h4,
+        h5]
+    have h7 : 1 ≤ 2 * (2 * (2 * (KB * 10000 ^ EB) * (1 * (CC * 100 ^ 4))) * (KD * (1 / εF) ^ ED)) * CE := by nlinarith only [hCE,
+        h6]
+    nlinarith only [hCF, h7]
   intro Y hY ψp ψ nm k ξ hk hcp hcs hξ h11 ap Bp a B hBp hB B₀ hB₀ B₁ hB₁ ϑ x Φ₀ vs F d u₀ u₁ hd hu₀ hu₁ hl₀ hl₁ ℓ hℓ hS
   have hnm : 0 < nm := hcp.n_pos
   have hn : 0 < k * nm := by positivity
@@ -66,7 +68,7 @@ theorem pass (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) {κ εF : ℝ} (hκ : 
   have hGs : ∀ μ : ℂ, ‖μ‖ < 1 → Gr (ψ μ) 0 = 0 := fun μ hμ => G_zero hε0 h41 hcs hμ
   set q : ℝ := 1 / (100 * (k : ℝ) ^ 2) with hq
   have hq0 : 0 < q := by positivity
-  have hq1 : q ≤ 1 / 400 := by rw [hq]; apply one_div_le_one_div_of_le (by norm_num); nlinarith
+  have hq1 : q ≤ 1 / 400 := by rw [hq]; apply one_div_le_one_div_of_le (by norm_num); nlinarith only [hk0]
   have hq1' : q < 1 := by linarith
   have hqI : q ∈ Ioc 0 q := ⟨hq0, le_rfl⟩
   have hs1I : s1 ∈ Ioc 0 s1 := ⟨s1_pos, le_rfl⟩
@@ -101,12 +103,12 @@ theorem pass (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) {κ εF : ℝ} (hκ : 
       rw [hq, div_pow, one_pow]
       apply one_div_le_one_div_of_le (by positivity)
       have : (k : ℝ) ^ 4 ≤ (N : ℝ) ^ 4 := by gcongr
-      nlinarith
+      linarith only [this]
     have h2 : q ^ 2 ≤ 1 - rs q := by
       have : 1 - rs q = 2 * q ^ 2 / (1 + q ^ 2) := by rw [rs]; field_simp; ring
       rw [this, le_div_iff₀ (by positivity)]
       have : q ^ 2 ≤ 1 := pow_le_one₀ hq0.le hq1'.le
-      nlinarith [sq_nonneg q]
+      nlinarith only [this]
     linarith
   obtain ⟨ℓ₁, h10, h11', h12⟩ := sB Y hY κ ψp nm hκ hcp hGp ap Bp hBp B₀ hB₀ ξ hξ1 (rs q) ϑ d uB u₀ hr0 hr1 hu₀ hl₀ (fun ρ h1 h2 => by
     obtain ⟨h3, h4⟩ := huB ρ h1 h2
@@ -139,7 +141,7 @@ theorem pass (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) {κ εF : ℝ} (hκ : 
   have hNn : ((k * nm : ℕ) : ℝ) + d ≤ ((N * nm : ℕ) : ℝ) := by
     have h1 : d / nm ≤ ⌈d / nm⌉₊ := Nat.le_ceil _
     rw [div_le_iff₀ hnm0] at h1
-    rw [hN]; push_cast; nlinarith
+    rw [hN]; push_cast; linarith only [h1]
   have hheight : ∀ g : ℝ, g < ((2 : ℝ) ^ (N * nm))⁻¹ → 2 ^ (k * nm) * g < (2 : ℝ) ^ (-d) := fun g hg => by
     have h1 : (2 : ℝ) ^ (k * nm) * ((2 : ℝ) ^ (N * nm))⁻¹ ≤ (2 : ℝ) ^ (-d) := by
       rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_neg two_pos.le, ← Real.rpow_add two_pos]
@@ -149,7 +151,7 @@ theorem pass (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) {κ εF : ℝ} (hκ : 
   have hkN' : k * nm ≤ N * nm := Nat.mul_le_mul_right _ (by omega)
   have hkN'' : N * nm ≤ N * (k * nm) := Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ (by omega))
   have hrsq : 1 / 2 ≤ rs q := by
-    rw [rs, div_le_div_iff₀ two_pos (by positivity)]; nlinarith
+    rw [rs, div_le_div_iff₀ two_pos (by positivity)]; nlinarith only [hq0, hq1]
   have hxi : ∀ μ : ℂ, ‖μ * ξ‖ = ‖μ‖ := fun μ => by rw [norm_mul, hξ1, mul_one]
   have hξ0 : ξ ≠ 0 := norm_pos_iff.1 (by rw [hξ1]; exact one_pos)
   have hΦ : Phq (fun q => Bp (rs q * ξ) 0) Φ₀ 0 = Phq (fun q => B (rs q) 0) Φ₀ 0 := by

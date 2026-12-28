@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0118
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SquareTower.op0118
+notes: >-
+  A tower of finite graphs gives a homogeneous indecomposable metric continuum of covering
+  dimension at least two. The construction adapts the graph method of TBE-J-00009 by
+  requiring square labelings to lift through the bonding maps. Back and forth on marked
+  cliques gives homogeneity, and localized double covers force indecomposability.
+points: 180

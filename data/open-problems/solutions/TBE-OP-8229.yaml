@@ -1,13 +1,18 @@
 problem_id: TBE-OP-8229
 resolution: proved
-date: '2026-12-28'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.leftLine
-points: 10
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredTopology.op8229
 notes: >-
-  The line with countable left deletions is countable dense homogeneous and
-  hereditarily separable. It is submetrizable but fails regularity, so it
-  cannot be countably paracompact.
+  The proper closed subsets of the Cantor set in the new topology are the countable
+  scattered sets. Two countable nonscattered sets are exchanged by a bijection preserving
+  the ideal of scattered sets, by Sierpiński's theorem on the rationals and a
+  Schröder–Bernstein argument. This gives countable dense homogeneity. Every uncountable set
+  contains a countable nonscattered set, which gives hereditary separability. The
+  complements of the tails of an infinite discrete set form a countable open cover without a
+  point-finite open refinement. The space is T₁ but not Hausdorff: any two nonempty open
+  sets meet. The question for Hausdorff spaces is not addressed.
+points: 10

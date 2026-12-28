@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2031
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NooseSpan.op2031
+notes: >-
+  The example is a circle with an arc attached at one point, with a metric given by a finite
+  integer matrix. Its semispan is at least 200, because two points can walk around the
+  circle at this distance. A connected set of pairs at distance above 99 cannot have either
+  projection equal to the whole space, since it would have to cross a folded closed curve of
+  pairs at distance at most 99, so the surjective semispan is at most 99.
+points: 60

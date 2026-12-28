@@ -1,0 +1,28 @@
+problem_id: TBE-OP-3758
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RandomTowers.op3758
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH a decreasing sequence of length aleph_1 of compact sets of sequences of affine
+  maps x -> 2^n x + b is constructed, where a smaller set arises from a larger one by
+  coupling the choices at finitely many positions each. For the product of uniform measures
+  on finite sets that are almost invariant under right multiplication, a random coupling
+  avoids a given null set, and a Fubini argument shows that a measurable family of sets of
+  natural numbers that is a chain modulo finite sets has a countable subfamily that is
+  almost surely coinitial. This gives sets of reals Y contained in X. For each sequence of
+  countable Borel tau-covers of X one member of each can be selected so that the selected
+  sets form a gamma-cover, so X satisfies S_1(B_T, B_Gamma), hence also S_1(B_T, B_T) and
+  S_fin(B_T, B_T). The points of Y come from the leading letters of the couplings, and in
+  each of infinitely many columns of positions they form a chain for right divisibility at
+  almost all positions. This gives a sequence of clopen tau-covers of Y from which no finite
+  selections form a tau-cover, because for each choice two points of Y are separated by
+  infinitely many of the selected sets in both directions, or some point is in only finitely
+  many of them. So Y does not satisfy S_1(B_T, B_T), and this property is not hereditary
+  under CH. Nothing is claimed about other models.
+points: 30

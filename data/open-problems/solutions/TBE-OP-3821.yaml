@@ -1,16 +1,30 @@
 problem_id: TBE-OP-3821
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.compactLine
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 30
-notes: >-
-  MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
-  separable via the caliber of open sets. Thus the premise fails. The other direction
-  requires a model with a Souslin line but no compact hereditarily monotonically
-  Lindelöf Souslin line.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.compactLine
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
+      separable via the caliber of open sets. Thus the premise fails. The other direction
+      requires a model with a Souslin line but no compact hereditarily monotonically
+      Lindelöf Souslin line.
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinMonotone.op3821
+    notes: >-
+      The Dedekind completion of a Souslin line is a compact ordered space with countable
+      cellularity that is not separable. Every generalized ordered space with countable
+      cellularity is hereditarily monotonically Lindelöf, by a partition tree argument, so the
+      completion is as required. This holds in ZFC.
+    points: 30
