@@ -98,5 +98,38 @@ provided a further 39 counterexamples across the audit.
 The compiled catalogue checked 62,359 claims. The comparison of signed
 catalogue problems again found no additional resolutions.
 
+## Compact spaces and the Katětov extension
+
+There are now 72,571 profiles. The two additional named spaces are a
+left-ray refinement of a set of reals and copies of the Golomb space
+joined along the even integers. The ten additional constructions use
+the Katětov extension. For instance, starting with the Golomb space
+gives a locally countable, superconnected H-closed space.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,893 | 232 |
+| Two, positive conclusion | 96,446 | 1,148,325 | 20,605 |
+| Two, negative conclusion | 11,100 | 1,251,918 | 2,358 |
+
+Twelve positive pairs remain impossible. These three checkpoints all
+use the pair audit for comparability. The projection below uses the
+full counting theory, which also includes checked finite-space clauses
+and obstructions from operators.
+
+With compactness and Hausdorffness both assumed, 586 assignments to the
+81 properties survive, down from 932. Complete profiles of known spaces
+give 44 distinct assignments, up from 26. Among the restrictions used here
+are countable tightness for compact Hausdorff spaces with a small diagonal,
+ω-resolvability for crowded locally compact Hausdorff spaces and finiteness
+for sequentially pseudocompact functionally Hausdorff F-spaces.
+
+Of the remaining candidates, 216 have a small diagonal and are
+nonmetrizable. Any example in this group would answer TBE-OP-0041
+negatively. Its positive answer under CH already had credit. The
+catalogue notes now explain that adding countable tightness leaves
+the whole question. The signed catalogue comparison was unchanged,
+and the compiled catalogue checked 62,428 claims.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
