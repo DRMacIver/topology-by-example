@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.FiniteCellularity
-import all TopologyByExample.Theorems.AlphaProperties
+import TopologyByExample.Theorems.NodecW
 
 /-!
 # Convergence under finite cellularity
@@ -61,41 +61,9 @@ theorem SubmaximalSpace.no_sequence [CountablyManyRegularOpenSets X]
     obtain ⟨l, hl⟩ := (interior_subset hy').1
     exact hij (Nat.pair_eq_pair.mp (hi (hk.trans hl.symm))).1
 
-/-- A common open neighbourhood modulo finite sets suffices for α₁. -/
-private theorem alpha_one_of_minimal (h : ∀ x : X,
-    ∃ W ∈ 𝓝 x, ∀ V ∈ 𝓝 x, (W \ V).Finite) : Alpha.Space .one X := by
-  constructor
-  intro x s hs _
-  obtain ⟨W, hw, hm⟩ := h x
-  let A := (⋃ n, s n) ∩ W
-  have ha (n : ℕ) : (s n \ A).Finite :=
-    ((hs n).2.2 _ hw).subset fun _ hy ↦ ⟨hy.1, fun h ↦ hy.2 ⟨mem_iUnion.mpr ⟨n, hy.1⟩, h⟩⟩
-  refine ⟨A, inter_subset_left, (countable_iUnion fun n ↦ (hs n).1).mono inter_subset_left,
-    ?_, fun V hv ↦ (hm V hv).subset (sdiff_subset_sdiff_left inter_subset_right), ha⟩
-  refine ((hs 0).2.1.sdiff (ha 0)).mono ?_
-  intro y hy
-  by_contra hn
-  exact hy.2 ⟨hy.1, hn⟩
-
-/-- In a nodec space with finite discrete subsets only, the common regular open
-neighbourhood of a point is contained modulo a finite set in every neighbourhood. -/
-theorem NodecSpace.alpha_one [hf : NoInfiniteDiscreteSubspace X] (h : NodecSpace X) :
-    Alpha.Space .one X := by
-  have : CountablyManyRegularOpenSets X := NoInfiniteDiscreteSubspace.regularOpens
-  apply alpha_one_of_minimal
-  intro x
-  let R := {U : Set X | IsRegularOpen U ∧ x ∈ U}
-  have hr : R.Finite := CountablyManyRegularOpenSets.finite.subset fun _ h ↦ h.1
-  have ho : IsOpen (⋂₀ R) := hr.isOpen_sInter fun _ h ↦ h.1.isOpen
-  refine ⟨_, ho.mem_nhds (mem_sInter.mpr fun _ h ↦ h.2), fun V hv ↦ ?_⟩
-  obtain ⟨U, hs, hu, hx⟩ := mem_nhds_iff.mp hv
-  have hn : IsNowhereDense (frontier U) := by
-    rw [← frontier_compl]
-    exact isClosed_frontier.isNowhereDense_iff.mpr (interior_frontier hu.isClosed_compl)
-  have hm : interior (closure U) ∈ R :=
-    ⟨isRegularOpen_interior_closure _, interior_maximal subset_closure hu hx⟩
-  refine (hf.out _ (NodecSpace.iff_discrete.mp h _ hn)).subset fun y hy ↦ ?_
-  rw [hu.frontier_eq]
-  exact ⟨interior_subset (mem_sInter.mp hy.1 _ hm), fun h ↦ hy.2 (hs h)⟩
+/-- The W-space game implies the strongest α-property. -/
+theorem NodecSpace.alpha_one [NoInfiniteDiscreteSubspace X] (h : NodecSpace X) :
+    Alpha.Space .one X :=
+  @WSpace.alpha X _ h.wSpace
 
 end TopologyByExample
