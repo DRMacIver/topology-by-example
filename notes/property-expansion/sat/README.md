@@ -87,6 +87,12 @@ it intersects the witnesses for $P$, $Q$ and $\neg R$, so all three
 signs must hold on one space. If there is no witness, it checks whether
 the three signs together contradict the theory. The follow-up searches
 for conditional evidence, keeping distinct consistency hypotheses separate.
+It applies guarded implications to ordinary examples as well as spaces
+with additional facts under the given hypotheses. To reuse a calculation
+for one space in two contexts, discard any extra clause already satisfied
+by a known literal of the space. If the remaining clauses coincide, the
+two theories have exactly the same completions of that profile. The search
+checks these clauses jointly, including deductions that require a case split.
 
 The [projection](../../../src/topology_by_example/sat_projection.py)
 forgets one variable at a time. If its incident clauses are $x\lor A_i$
@@ -110,7 +116,10 @@ uv run python -m topology_by_example.implication_audit \
 
 This also produces `signed-pairs.csv` with all four signs for every pair,
 `open.csv` with the conditional evidence for every outstanding implication,
-and a witness index. To find a space refuting an implication, request
+and a witness index. For two premises, `paired-open.tsv` groups open
+conclusions by status and shows one example and one exclusion when
+available, each with its own assumptions. The full list of contexts
+is in `open.csv`. To find a space refuting an implication, request
 the premises and the negation of the conclusion. For instance,
 
 ```sh
