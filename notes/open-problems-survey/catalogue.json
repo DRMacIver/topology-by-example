@@ -72888,7 +72888,7 @@
         "J. de Groot"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section e-5, p. 238",
+      "locator": "Section e-4, p. 247",
       "axioms_or_forcing_note": "Open in ZFC; de Groot proved the characterization for compact metrizable spaces, while the general metrizable case remains open.",
       "status_notes": "Open in ZFC as of 2026.",
       "rank": 2460,
@@ -100815,7 +100815,7 @@
         "J. Nagata"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section e-5, p. 238",
+      "locator": "Section e-4, p. 247",
       "axioms_or_forcing_note": "Open in ZFC; closure-preserving open epsilon-ball families always exist for an appropriate compatible metric, while hereditarily closure-preserving remains open.",
       "status_notes": "Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880); full text audited. The solution record formalises a negative answer with a different witness.",
       "rank": 3454,
@@ -124730,9 +124730,9 @@
         "Y. Hattori"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section e-5, p. 238",
-      "axioms_or_forcing_note": "Open in ZFC; known when restricted to sequences bounded away from x by some delta > 0.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "locator": "Section e-4, p. 247",
+      "axioms_or_forcing_note": "ZFC. Hattori’s theorem, for sequences with infinitely many terms at distance at least some positive delta from x, is unaffected.",
+      "status_notes": "No. No compatible metric on the Hilbert cube satisfies the unrestricted condition, and the same holds for every strongly infinite-dimensional compact metrizable space. Hattori’s 2010 survey still listed the question as open.",
       "rank": 4303,
       "id": "TBE-OP-4309"
     },
