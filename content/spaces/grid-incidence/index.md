@@ -20,3 +20,9 @@ the graph of each function $\mathbb N\to\mathbb N$.
 The points of the space are the nonempty finite families of vertices
 having a common grid point. Open sets are upward closed under inclusion
 of families. Write $\uparrow s$ for the least open neighbourhood of $s$.
+
+## Description
+
+The space has a [point-finite base](point-finite-base.md). It is
+[weakly compact-bounded](weakly-compact-bounded.md) but not
+[compact-bounded](compact-bounded.md).

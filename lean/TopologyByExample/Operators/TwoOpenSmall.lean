@@ -28,19 +28,6 @@ open Set Topology TopologicalSpace Cardinal
 
 namespace TopologyByExample
 
-/-- Proper closed subspaces of a cofinite space are finite. -/
-theorem HasCofiniteTopology.completelyBaire {X : Type*} [TopologicalSpace X]
-    [HasCofiniteTopology X] [BaireSpace X] : CompletelyBaire X := by
-  intro F hf
-  by_cases he : F = Set.univ
-  · subst F
-    exact isOpen_univ.baireSpace
-  obtain ⟨x, hx⟩ := not_forall.mp (mt eq_univ_iff_forall.mpr he)
-  have h : F.Finite := by
-    simpa only [compl_compl] using (HasCofiniteTopology.out _).mp hf.isOpen_compl ⟨x, hx⟩
-  have := h.to_subtype
-  exact baire_of_finite
-
 namespace TwoOpenPoints
 
 variable {X : Type*} [TopologicalSpace X]

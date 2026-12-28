@@ -23,3 +23,9 @@ A nonempty set $U$ is open if it satisfies the following three conditions.
 These conditions persist under nonempty unions and under finite intersections
 that are nonempty. Each level has its original topology, since an open set in
 one level can be extended by including all other levels and no markers.
+
+## Description
+
+The space has [no infinite discrete subspace](no-infinite-discrete-subspace.md).
+It is of [pointwise countable type](pointwise-countable-type.md) but not of
+[countable type](countable-type.md).

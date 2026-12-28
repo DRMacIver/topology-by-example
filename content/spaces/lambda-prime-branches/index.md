@@ -22,3 +22,10 @@ $b\in 2^{\mathbb N}$ let $P_b$ be the set of its finite initial words.
 Basic open sets are obtained from $X$ by removing finitely many
 words and finitely many paths $P_b$ with $b\in H$.
 They include $X$ and are closed under finite intersections.
+
+## Description
+
+This [countable](countable.md) [$T_1$](t1.md) space has
+[no infinite discrete subspace](no-infinite-discrete-subspace.md). It is
+[strictly Fréchet–Urysohn](strictly-frechet-urysohn.md) but not
+[weakly first countable](weakly-first-countable.md).

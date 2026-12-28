@@ -32,3 +32,9 @@ A set $U$ is open if it satisfies the following conditions.
 These conditions persist under arbitrary unions and finite intersections.
 Each $C_\delta$ is closed. Distinct ladders meet in only finitely many
 rows since one lies entirely below the index of the other.
+
+## Description
+
+The space is a [$W$-space](w-space.md) with
+[no infinite discrete subspace](no-infinite-discrete-subspace.md), and
+[no nonempty compact subset has countable character](has-compact-set-of-countable-character.md).
