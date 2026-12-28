@@ -320,19 +320,25 @@ def test_measurable_examples_require_the_verified_declaration():
 def test_measurable_witnesses_preserve_their_own_conjunctions():
     cube = 'existence-cube-above-measurable'
     rigid = 'existence-rigid-above-measurable'
+    ultra = 'existence-ultrafilter-above-measurable'
     large = ('below-measurable', False)
     theorems = {
         cube: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_cube'),
         rigid: SimpleNamespace(status='lean', axioms=(), lean='TopologyByExample.BelowMeasurable.exists_rigid'),
+        ultra: SimpleNamespace(status='lean', axioms=(),
+                               lean='TopologyByExample.BelowMeasurable.exists_ultrafilter'),
     }
     content = SimpleNamespace(theorems=theorems)
     assert _measurable_examples(content) == {
         cube: {large, ('compact', True), ('t2', True), ('path-connected', True)},
         rigid: {large, ('rigid', True)},
+        ultra: {large, ('door', True), ('t1', True), ('hyperconnected', True),
+                ('p-space', True), ('compact-bounded', True)},
     }
     theorems[cube].lean = theorems[rigid].lean
     assert cube not in _measurable_examples(content)
     theorems[rigid].axioms = ('ch',)
+    theorems[ultra].status = 'draft'
     assert not _measurable_examples(content)
 
 

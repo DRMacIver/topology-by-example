@@ -578,6 +578,8 @@ _LARGE_SPACES = {
     'dyadic': ('BelowMeasurable.exists_dyadic', ('dyadic',)),
     'cube': ('BelowMeasurable.exists_cube', ('compact', 't2', 'path-connected')),
     'cofinite': ('BelowMeasurable.exists_cofinite', ('has-cofinite-topology',)),
+    'ultrafilter': ('BelowMeasurable.exists_ultrafilter',
+                    ('door', 't1', 'hyperconnected', 'p-space', 'compact-bounded')),
     'uniquely-homogeneous': ('SharpCayley.exists_not_below', ('uniquely-homogeneous',)),
 }
 
