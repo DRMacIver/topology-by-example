@@ -14,8 +14,8 @@ public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 We define the countable support iteration of length `ω₂` in which each stage forces with the
 poset for the task given by a bookkeeping function. The names of the conditions are small.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -54,18 +54,18 @@ theorem consts_mem (i : ℕ) : consts D i ∈ M := by
   exacts [D.memB, D.memA, D.meme, constants_mem aleph1In_mem i]
 
 /-- The forcings for the tasks, as posets given by a formula. -/
-def mixData (D : Ground M) : Iterand.Described M where
-  form := MixOn
+def mixData (D : Ground M) (mode : GapDemand := .rapid) : Iterand.Described M where
+  form := fun W ρ ↦ MixOn W ρ mode
   par := consts D
   X := rndBinSeqs
   one := rndBinSeqs
-  pure := pure_mixOn
+  pure := pure_mixOn mode
   par_mem := consts_mem D
   X_mem := rndBinSeqs_mem
   one_mem := rndBinSeqs_mem
   one_subset := fun _ h ↦ h
   poset := fun N _ hN _ _ hc hg ↦
-    mixPoset N (hN aleph1In_mem) (hN D.memB) (hN D.memA) (hN D.meme) hc hg
+    mixPoset N (hN aleph1In_mem) (hN D.memB) (hN D.memA) (hN D.meme) hc hg mode
   poset_one := fun _ _ _ _ _ _ _ ↦ mixPoset_one
   poset_subset := fun _ _ _ _ _ _ _ _ ↦ mixPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
@@ -82,16 +82,17 @@ variable (M : CTM.{u}) (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carr
 
 /-- The forcing used at stage `β`. -/
 abbrev stagePoset (P : ForcingPoset M.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (hb : b ∈ M.carrier) {β : ZFSet.{u}} (hβ : β ∈ M.carrier) :
+    (hb : b ∈ M.carrier) {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (mode : GapDemand := .rapid) :
     ForcingPoset (M.extend P hG).carrier :=
   mixPoset (M.extend P hG).carrier (subset_genericExtension P hG.one_mem aleph1In_mem)
     (subset_genericExtension P hG.one_mem D.memB) (subset_genericExtension P hG.one_mem D.memA)
     (subset_genericExtension P hG.one_mem D.meme)
     (subset_genericExtension P hG.one_mem (entry_mem hb hβ))
-    (genericSet_mem_genericExtension P hG.toIsFilter)
+    (genericSet_mem_genericExtension P hG.toIsFilter) mode
 
 /-- The iteration of length `ω₂` with bookkeeping function `b`. -/
-abbrev spec : CSIterSpec M (aleph2In M.carrier) := (mixData D).spec hb
+abbrev spec (mode : GapDemand := .rapid) : CSIterSpec M (aleph2In M.carrier) :=
+  (mixData D mode).spec hb
 
 /-- The names of the conditions are small. -/
 theorem mixData_small {P : ForcingPoset M.carrier} (hcc : HasAleph2CC M.carrier P)

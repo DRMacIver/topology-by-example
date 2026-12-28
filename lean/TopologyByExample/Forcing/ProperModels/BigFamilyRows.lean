@@ -174,7 +174,7 @@ private theorem TableAt.reach (hT : TableAt V J e T) {n : ZFSet.{u}} (hn : n ∈
   exact ⟨d, t, hd, hdt, hdp, d, hd, ⟨i, hi, hie, hai⟩, .refl d⟩
 
 /-- One number in a row precedes given numbers in the row. -/
-private theorem exists_common (h : DirectedRowsAt J e r) {n : ZFSet.{u}} (hn : n ∈ J)
+theorem exists_common (h : DirectedRowsAt J e r) {n : ZFSet.{u}} (hn : n ∈ J)
     (hne : ∃ i ∈ ZFSet.omega, ZFSet.pair n i ∈ e) {ι : Type*} (F : Finset ι)
     (Q : ι → ZFSet.{u} → Prop)
     (hF : ∀ x ∈ F, ∃ i ∈ ZFSet.omega, ZFSet.pair n i ∈ e ∧ ∀ j ∈ (ZFSet.omega : ZFSet.{u}),

@@ -19,8 +19,8 @@ longer than the values of any function in `N`. Consequently a condition of `N` c
 inside `N` so as to decide a set of `N` without defining it at the points of `B δ` beyond a certain
 number `m`, and with prescribed new values at the points of `B δ` below `m`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -57,7 +57,7 @@ structure StepClosed (V : Set ZFSet.{u}) [TransitiveModel V] (N C A B e : ZFSet.
       Bound V C A B e (ν 1) (ν 2) (ν 3) (ν 4) (ν 0) m z
   second : ClosedSections N (aleph1In V)
     [aleph1In V, C, powersetIn V ZFSet.omega, powersetIn V C, aleph1In V] fun ν ↦
-      Ev fun x ↦ ZFSet.pair (ν 0) x ∈ B → ∃ z ∈ ZFSet.omega.{u},
+      ∀ m ∈ ZFSet.omega.{u}, ∃ x ∈ ZFSet.omega.{u}, m ⊆ x ∧ ∃ z ∈ ZFSet.omega.{u},
         Bound V C A B e (ν 2) (ν 3) (ν 4) (ν 5) (ν 1) (insert x x) z ∧
           ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair (ν 0) y ∈ B → x ∈ y → z ⊆ y
   third : ClosedSections N C
@@ -83,7 +83,7 @@ theorem exists_stepCode {V : Set ZFSet.{u}} [TransitiveModel V] {C A B e : ZFSet
     (by unfold Bound Body Reaches Decided Follows Ev; zfdef [hh, hf])
   obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V) (domains := [aleph1In V, C,
       powersetIn V ZFSet.omega, powersetIn V C, aleph1In V]) h1 (by simp [hC, hPω, hPC, h1])
-    (R := fun ν ↦ Ev fun x ↦ ZFSet.pair (ν 0) x ∈ B → ∃ z ∈ ZFSet.omega.{u},
+    (R := fun ν ↦ ∀ m ∈ ZFSet.omega.{u}, ∃ x ∈ ZFSet.omega.{u}, m ⊆ x ∧ ∃ z ∈ ZFSet.omega.{u},
         Bound V C A B e (ν 2) (ν 3) (ν 4) (ν 5) (ν 1) (insert x x) z ∧
           ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair (ν 0) y ∈ B → x ∈ y → z ⊆ y)
     (by unfold Bound Body Reaches Decided Follows Ev; zfdef [hh, hf])
@@ -128,17 +128,19 @@ theorem uniform_nat {m : ℕ} {R : ZFSet.{u} → ℕ → Prop}
 
 namespace Setting
 
-variable (S : Setting V B A e Y)
+variable {mode : GapDemand} (S : Setting V B A e Y mode)
+
+local notation "𝒞" => Cnd V B A e Y mode
 
 include S
 
 /-- One index bounds the conditions reached with all finite sets of values. -/
-private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D ∈ V)
+private theorem exists_index (hp : p ∈ 𝒞) (hF : F ∈ V) (hD : D ∈ V)
     (hl : l ∈ aleph1In V) {m₀ : ℕ} (hFm : F ⊆ zfNat m₀)
     (h : ∀ m : ℕ, ∀ w ∈ powersetIn V ZFSet.omega.{u}, w ⊆ zfNat m →
-      ∃ r ∈ Cnd V B A e Y, Reaches (Cnd V B A e Y) e p F D (zfNat m) w r) :
+      ∃ r ∈ 𝒞, Reaches 𝒞 e p F D (zfNat m) w r) :
     ∃ i ∈ aleph1In V, ∀ m : ℕ, ∃ z : ℕ,
-      Bound V (Cnd V B A e Y) A B e p F D l i (zfNat m) (zfNat z) := by
+      Bound V 𝒞 A B e p F D l i (zfNat m) (zfNat z) := by
   have h1 := aleph1In_mem (M := V)
   have hω := omega_mem (M := V)
   have hn1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
@@ -150,7 +152,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
   have hh := definable_has S.meme
   have hf := definable_free S.meme
   have ho := isOrdinal_aleph1In (M := V)
-  let R m w i := ∃ r ∈ Cnd V B A e Y, Reaches (Cnd V B A e Y) e p F D m w r ∧
+  let R m w i := ∃ r ∈ 𝒞, Reaches 𝒞 e p F D m w r ∧
     (Ev fun k ↦ ZFSet.pair l k ∈ A → ¬Free e r k) ∧ Ev fun k ↦ ZFSet.pair i k ∈ B → Free e r k
   have hR : Definable3 V R := by unfold R Reaches Decided Follows Ev; zfdef [hh, hf]
   have hmono {m w i j} (hij : i ∈ j) (hj : j ∈ aleph1In V) (h : R m w i) : R m w j := by
@@ -183,8 +185,8 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
   refine ⟨α, hα, fun m ↦ ?_⟩
   obtain ⟨i, hi, hm⟩ := hb _ (zfNat_mem_omega m)
   have hmV : zfNat.{u} m ∈ V := trans hω (zfNat_mem_omega m)
-  obtain ⟨z, hz⟩ := (uniform_nat (V := V) (m := m) (R := fun w z ↦ ∃ r ∈ Cnd V B A e Y,
-    Body (Cnd V B A e Y) A B e p F D l α (zfNat m) (zfNat z) w r) fun w hw ↦ by
+  obtain ⟨z, hz⟩ := (uniform_nat (V := V) (m := m) (R := fun w z ↦ ∃ r ∈ 𝒞,
+    Body 𝒞 A B e p F D l α (zfNat m) (zfNat z) w r) fun w hw ↦ by
       obtain ⟨hwV, hwm⟩ := (mem_powersetIn hmV).mp hw
       obtain ⟨r, hr, h₁, h₂, h₃⟩ := hmono hi hα (hm w ((mem_powersetIn hω).mpr ⟨hwV, fun k hk ↦
         isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hwm hk)⟩) hwm)
@@ -198,13 +200,13 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
 /-- **The extension step.** If below all finite modifications of a condition `p` of the submodel `N`
 the set `D` can be decided, then beyond some number `m` this can be done in `N` without values on
 the row of the tower at the height of `N`, whatever values are prescribed on that row below `m`. -/
-theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
-    (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N) (hD : D ⊆ Cnd V B A e Y) (hDN : D ∈ N)
+theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N 𝒞 A B e)
+    (hp : p ∈ 𝒞) (hpN : p ∈ N) (hD : D ⊆ 𝒞) (hDN : D ∈ N)
     (hl : l ∈ aleph1In V) (hlN : l ∈ N) {m₀ : ℕ} (hF : F ∈ V) (hFm : F ⊆ zfNat m₀)
     (h : ∀ m : ℕ, ∀ w ∈ powersetIn V ZFSet.omega.{u}, w ⊆ zfNat m →
-      ∃ r ∈ Cnd V B A e Y, Reaches (Cnd V B A e Y) e p F D (zfNat m) w r) :
-    ∃ m : ℕ, ∀ t ∈ V, ∃ r ∈ N, r ∈ Cnd V B A e Y ∧ r ⊆ p ∧ (∀ k ∈ F, Free e r k) ∧
-      Decided (Cnd V B A e Y) e D F r ∧
+      ∃ r ∈ 𝒞, Reaches 𝒞 e p F D (zfNat m) w r) :
+    ∃ m : ℕ, ∀ t ∈ V, ∃ r ∈ N, r ∈ 𝒞 ∧ r ⊆ p ∧ (∀ k ∈ F, Free e r k) ∧
+      Decided 𝒞 e D F r ∧
       (∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ A → ¬Free e r (zfNat k)) ∧
       ∀ k : ℕ, ZFSet.pair (Model.height V N) (zfNat k) ∈ B → ¬Free e r (zfNat k) →
         k < m ∧ (Free e p (zfNat k) → Follows e r t (zfNat k)) := by
@@ -225,7 +227,7 @@ theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A 
   have hDV := hm.trans hDN
   have hFP := hsub hF hFm
   have hFN := hfin hFm
-  have hDP : D ∈ powersetIn V (Cnd V B A e Y) := (mem_powersetIn hC).mpr ⟨hDV, hD⟩
+  have hDP : D ∈ powersetIn V 𝒞 := (mem_powersetIn hC).mpr ⟨hDV, hD⟩
   have hδ := hm.height_mem
   -- the index of all conditions
   obtain ⟨i, hiN, hi⟩ := hm.pick (hcl.first [p, F, D, l] (.cons ⟨hpN, hp⟩ (.cons ⟨hFN, hFP⟩
@@ -237,7 +239,7 @@ theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A 
       exact ⟨_, zfNat_mem_omega z, hz⟩)
   obtain ⟨hi1, hi⟩ := ZFSet.mem_sep.mp hi
   replace hi : ∀ m ∈ ZFSet.omega.{u}, ∃ z ∈ ZFSet.omega.{u},
-    Bound V (Cnd V B A e Y) A B e p F D l i m z := hi
+    Bound V 𝒞 A B e p F D l i m z := hi
   -- a row with gaps longer than the bounds
   obtain ⟨j, hjN, hj⟩ := hm.pick (hcl.second [i, p, F, D, l] (.cons ⟨hiN, hi1⟩ (.cons ⟨hpN, hp⟩
     (.cons ⟨hFN, hFP⟩ (.cons ⟨hDN, hDP⟩ (.cons ⟨hlN, hl⟩ .nil)))))) (by
@@ -250,32 +252,25 @@ theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A 
       have hh := definable_has S.meme
       have hf := definable_free S.meme
       obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (P := fun x z ↦
-        Bound V (Cnd V B A e Y) A B e p F D l i (insert x x) z) hω hω
+        Bound V 𝒞 A B e p F D l i (insert x x) z) hω hω
         (by unfold Bound Body Reaches Decided Follows Ev; zfdef [hh, hf])
         fun x hx ↦ hi _ (ZFSet.omega_succ hx)
-      obtain ⟨j, hj, hjg⟩ := S.tower.2.2.2.2 g hg hgf
-      refine ⟨j, ZFSet.mem_sep.mpr ⟨hj, ?_⟩⟩
-      obtain ⟨m, hm, hjg⟩ := hjg
-      refine ⟨m, hm, fun x hx hmx hxB ↦ ⟨_, apply_mem_codomain hgf hx, hgs x hx,
-        fun y hy hyB hxy ↦ ?_⟩⟩
-      exact (isOrdinal_omega.mem hy).isTransitive _ (hjg x hx hmx hxB y hy hyB hxy _
+      obtain ⟨j, hj, hjg⟩ := S.tower.unbounded.2.2.2.2 g hg hgf
+      refine ⟨j, ZFSet.mem_sep.mpr ⟨hj, fun m hm ↦ ?_⟩⟩
+      obtain ⟨x, hx, hmx, hxg⟩ := hjg m hm
+      refine ⟨x, hx, hmx, _, apply_mem_codomain hgf hx, hgs x hx, fun y hy hyB hxy ↦ ?_⟩
+      exact (isOrdinal_omega.mem hy).isTransitive _ (hxg y hy hyB hxy _
         (apply_mem_codomain hgf hx) (pair_apply_mem (isFunction_of_isFunc hgf)
           ((dom_eq_of_isFunc hgf).symm ▸ hx))))
   obtain ⟨hj1, hj⟩ := ZFSet.mem_sep.mp hj
-  replace hj : Ev fun x ↦ ZFSet.pair j x ∈ B → ∃ z ∈ ZFSet.omega.{u},
-        Bound V (Cnd V B A e Y) A B e p F D l i (insert x x) z ∧
-          ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair j y ∈ B → x ∈ y → z ⊆ y := hj
-  -- a point of the row at the height of the submodel
+  -- A good cut past the exceptions for both earlier rows.
   have hrow {i} (hiN : i ∈ N) (hi : i ∈ aleph1In V) :=
     ev_iff.mp (S.tower.1 _ hδ i (ZFSet.mem_inter.mpr ⟨hiN, hi⟩))
-  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp ((hrow hiN hi1).and ((hrow hjN hj1).and
-    ((ev_iff.mp (S.tower.2.1 _ hδ)).and (ev_iff.mp hj))))
-  obtain ⟨x, hx, hax, hxA⟩ := S.tower.2.2.2.1 _ hδ _ (zfNat_mem_omega a)
+  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp ((hrow hiN hi1).and (hrow hjN hj1))
+  obtain ⟨x, hx, hax, z, hzω, hz, hgap⟩ := hj _ (zfNat_mem_omega a)
   obtain ⟨x, rfl⟩ := mem_omega_iff.mp hx
   have hax := zfNat_subset_iff.mp hax
-  obtain ⟨-, hxj, hxB, hz⟩ := ha x hax
-  obtain ⟨z, hzω, hz, hgap⟩ := hz (hxj (hxB hxA))
-  replace hz : Bound V (Cnd V B A e Y) A B e p F D l i (zfNat (x + 1)) z := hz
+  replace hz : Bound V 𝒞 A B e p F D l i (zfNat (x + 1)) z := hz
   refine ⟨x + 1, fun t ht ↦ ?_⟩
   have htV : t ∩ zfNat (x + 1) ∈ V :=
     TransitiveModel.inter_mem ht (trans hω (zfNat_mem_omega _))
@@ -295,7 +290,7 @@ theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A 
   have hkx : k < x + 1 := by
     by_contra hlt
     have hxk : x < k := by omega
-    obtain ⟨h₁, h₂, -, -⟩ := ha k (by omega)
+    obtain ⟨h₁, h₂⟩ := ha k (by omega)
     exact hkr (hrz _ (zfNat_mem_omega k) (hgap _ (zfNat_mem_omega k) (h₂ hkB)
       (zfNat_mem_iff.mpr hxk)) (h₁ hkB))
   refine ⟨hkx, fun hkp ↦ ?_⟩

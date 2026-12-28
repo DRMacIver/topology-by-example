@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Fillers
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.BoundedQSet.Realised
@@ -52,19 +53,6 @@ theorem holds_of_dominating (N : CTM.{u}) {n P sh : Bool}
   (InvariantValues.of_dominating hd hn hP).holds_withQSet hc hQ
     (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
       (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd)) hT
-
-/-- Iterands which preserve Souslin trees leave a Souslin tree of the ground model. -/
-theorem existsSouslinTree_of_stages {M : CTM.{u}} (hM : IsGround M.carrier false)
-    {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
-    (h : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
-      PreservesSouslin (M.extend _ hK) ((csIterStageQ M S hγ).eval hK)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
-  obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-  exact ⟨W, subset_genericExtension _ hG.one_mem hW, souslin_iteration_of_step hAll.proper
-    (fun γ hγ K hK H hH hTK ↦ h γ hγ K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK)
-    hW hWT _ (ZFSet.mem_insert _ _) G hG⟩
 
 variable (sh : Bool)
 

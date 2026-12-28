@@ -101,13 +101,18 @@ theorem small (h : IsMerger I b) :
     (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))
   exact niceN_small hcc hs (checkN_mem hw) h.1 h.2
 
-theorem isPartner (h : IsMerger I b) (F : SplittingPoset M) :
-    F.IsPartner (I.spec aleph2In_mem isOrdinal_aleph2In) where
-  pic := h.supplies fun _ _ _ hH ↦ isPicIn_of_countable (poset_isProper hH) fun _ hx ↦
+/-- The merging order satisfies the isomorphism condition at each stage. -/
+theorem pic (h : IsMerger I b) :
+    Supplies (I.spec aleph2In_mem isOrdinal_aleph2In) fun N Q ↦ IsPicIn N.carrier Q :=
+  h.supplies fun _ _ _ hH ↦ isPicIn_of_countable (poset_isProper hH) fun _ hx ↦
     subset_mem_heredCardLtIn_of_mem aleph1In_mem isCardinalIn_aleph1In
       (trans (poset hH).P_mem hx)
       (omega_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In)
       ((allowed_iff hH (trans (poset hH).P_mem hx)).mpr hx).1
+
+theorem isPartner (h : IsMerger I b) (F : SplittingPoset M) :
+    F.IsPartner (I.spec aleph2In_mem isOrdinal_aleph2In) where
+  pic := h.pic
   localizes := h.supplies fun _ hN _ hH _ hG ↦ (poset_localizes hN hH hG).localizesIn _ _
   small := h.small
   rows := fun _ _ _ ↦ h.supplies fun _ _ _ hH ↦ RowHitting.RowPreservingFor.on

@@ -74,7 +74,7 @@ theorem not_zeros (hp : p ∈ Cnd V B A e Y) (hl : l ∈ aleph1In V) (hy : l ∉
 theorem coding : BoundedQSet.RowCoding V B A e (Cnd V B A e Y) fun i T ↦
     (i ∈ Y → Ev fun k ↦ ZFSet.pair i k ∈ A → ¬Has e T k (zfNat 1)) ∧
       (i ∉ Y → Fr fun k ↦ ZFSet.pair i k ∈ A ∧ ¬Has e T k ∅) := by
-  refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower, S.mem_iff,
+  refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower.unbounded, S.mem_iff,
     mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩, fun l _ ↦ ?_⟩
   by_cases hl : l ∈ Y
   · refine ⟨∅, empty_mem_zfNat_two, fun p q hp h ↦ ⟨fun _ ↦ ev_iff.mpr ?_, fun h ↦ (h hl).elim⟩⟩
