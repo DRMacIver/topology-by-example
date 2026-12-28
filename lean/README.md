@@ -284,6 +284,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   and `NodecFirstHomology` give semilocal simple connectedness and free
   fundamental groups without assuming the Alexandrov property.
 
+* `Theorems/DiagonalCover` and `CorsonDiagonal` treat locally countable
+  families in the deleted square and countable sets of separating coordinates.
+  `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
+* `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
+  studies real images with countably many clopen cuts.
+* `Spaces/SequenceSelectionExamples`, `FenceFamilies`, `AlphaFence`,
+  `Operators/AlphaBases` and `Theorems/CompactLayerCount` treat selection
+  properties and bases. `Operators/TwoPoleDeleted` and `TwoPoleBounds`
+  treat the two-pole extension. `Spaces/RefinedOmegaOne` and
+  `RefinedOmegaObstructions` treat deletions at ordinal limits.
+* `Theorems/CubeSegments`, `NodecCubes`, `CommonHomology`, `NodecLayer`,
+  `NodecAspherical` and `NodecHomology` study higher homotopy and integral
+  homology of nodec spaces. `NodecCompact`, `NodecAlster`, `NodecRegularOpens`,
+  `NodecW` and `NodecAlpha` treat covers, orbits and convergence.
+* `Theorems/CompactClosedRefinements`, `CompactRefinementSequences` and
+  `CompactRefinementCovers` study compact spaces with closed refinements.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

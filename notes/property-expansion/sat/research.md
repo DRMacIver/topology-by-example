@@ -505,5 +505,43 @@ The 598 projected clauses leave 525,122,925 candidates, 1,257 witnessed,
 including 84 of 439 compact Hausdorff candidates. No further catalogue
 solutions emerged from the existence, individual value or forcing scans.
 
+## Coordinates, real cuts and higher homotopy
+
+In a compact space with a small diagonal, locally countable families
+of pairs in the deleted square are countable. In a Corson compactum
+take a maximal family of pairs with disjoint sets of differing
+coordinates. Each pair uses countably many coordinates. Their union
+is a countable separating set, giving metrizability. Jump pairs in
+the Helly space and the fibres of an uncountable duplicate give
+other obstructions.
+
+For a space with only countably many clopens, a real image misses
+at most countably many points of its closure. Indeed each missing
+point cuts out a clopen, and a single cut accounts for at most the
+two ends of a gap. Projectively Rothberger now forces functional
+countability. Completely regular basically disconnected almost
+P-spaces are P-spaces.
+
+The homotopy and homology arguments for nodec spaces extend to
+asphericity and torsion-free homology. The orbit calculation for
+nodec spaces with countably many regular opens identifies a previously
+undetermined sign for the open extension of the prime ideal space.
+In the H-space split of the Euler calculation the product with
+the marked sign triples now duplicates another input. Replaying the
+two matrices gives 1,184 inputs and 300 and 588 compressed terms.
+
+Over 72,887 profiles the unconditional calculation gives 3,072 single
+implications, 53,927 counterexamples and 187 gaps. There are 30 exclusion
+gaps. Of the positive pairs, 12 are impossible and 3,228 witnessed.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,215 | 1,155,949 | 11,212 |
+| Negative | 11,366 | 1,252,514 | 1,496 |
+
+The 597 projected clauses leave 481,915,417 candidates. We witness
+1,301, including 91 of 439 compact Hausdorff candidates. The scans
+of the catalogue and forcing results found no further solutions.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
