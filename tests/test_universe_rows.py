@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 229, "±†": 1, "+": 102, "+†": 4, "−": 284, "?": 195,
+        "Y": 108, "N": 491, "±": 229, "±†": 1, "+": 102, "+†": 4, "−": 286, "?": 193,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -529,9 +529,10 @@ def test_joint_families(tables):
         assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
         assert check["target"].count("∃") == 1
     ladders = [lean.realised[key] for key in checks if "_ladder (" in key]
-    assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 57
+    assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 58
     assert all(m["UL"] and m["CD"] and not m["F"] for m in ladders)
     assert sum(not m["O"] and not m["Hp"] for m in ladders) == 29
+    assert {m["O"] for m in ladders if m["BN"] and not m["Hp"]} == {False, True}
     for check in checks.values():
         if "UnpredictabilityPrincipleIn" in check["target"]:
             assert "¬ TopologyByExample.Forcing.CoherentNormality.UnpredictabilityPrincipleIn" not in check["target"]
@@ -601,12 +602,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15771, "ordinary": 5, "checked": 1193, "paper": 153,
-        "excluded": 3629, "undetermined": 2649,
+        "lean": 15775, "ordinary": 5, "checked": 1193, "paper": 153,
+        "excluded": 3629, "undetermined": 2645,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 918
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 440
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 914
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 436
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -658,7 +659,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 885}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 883}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

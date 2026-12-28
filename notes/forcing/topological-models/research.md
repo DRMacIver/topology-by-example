@@ -220,8 +220,10 @@ The induction for the tree order gives two different obligations.
   its height, and no ladder at that height has to be guessed.
   This gives a condition extending all the entries.
 
-The shared induction and the tree case compile. The second step
-for ladders and the resulting mixed model are targets.
+[Both cases](../../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
+compile. The two checked joint profiles contain UL and CD. The one
+with Souslin's hypothesis gives the missing negative witnesses for
+F and Hp under CH. Positive witnesses in this profile are still needed.
 
 ## Organisation
 

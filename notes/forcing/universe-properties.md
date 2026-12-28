@@ -395,8 +395,8 @@ neither is settled.
 | J | 15 | 66 | 16 | 4 |
 | V | 15 | 34 | 15 | 37 |
 | I | 0 | 68 | 6 | 27 |
-| Hp | 37 | 22 | 29 | 13 |
-| F | 48 | 35 | 15 | 3 |
+| Hp | 37 | 22 | 30 | 12 |
+| F | 48 | 35 | 16 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 38 | 2 | 54 | 7 |
@@ -415,7 +415,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 both sides. The [audit of signed implications](universe-implications.md) lists the 93 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 918 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 914 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).
