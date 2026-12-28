@@ -345,8 +345,8 @@ theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet.{u}} (h
   exacts [(h₃ (h₁ _ h)).elim, h, (hd' (h₄ _ h)).elim]
 
 /-- The stationary refinements and separation of sequences give a system of nodes. -/
-theorem refinedSplittingIn_of_separates {S : Setup M} (hM : IsNodeModel hG I S.d S.c)
-    (hsep : Separates S hG I) : RefinedSplittingIn (M.extend _ hG).carrier := by
+theorem refinedSplittingIn_of_separates (hM : IsNodeModel hG I d c)
+    (hsep : Separates d c hG I) : RefinedSplittingIn (M.extend _ hG).carrier := by
   rw [← st_top hG]
   have hN := ground_subset hG B.index_top
   have h1 := aleph1_st hG B.index_top
