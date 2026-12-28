@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Internal
+public import TopologyByExample.Forcing.Principles.SmallHitting
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
@@ -13,6 +14,7 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BranchingTower.KeptTowers
 import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -104,7 +106,8 @@ public section
 theorem exists_hechler_qSet_points : ∃ N : CTM.{u},
     (UniverseProfile.withQSet true true true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier ∧
+          SmallHittingIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨F⟩, hb, hbk⟩ := exists_ground.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨x, i, B, hx⟩ := Avoid.exists_codes (N := M.carrier)
@@ -149,7 +152,7 @@ theorem exists_hechler_qSet_points : ∃ N : CTM.{u},
       (iff_of_true rfl (noSouslinTree_withTree hA' hGCH hG)), hc,
     splittingFarHasFreeSequenceIn_withFree F (supplies_withTree_isPicIn hA') hGCH hG,
     seqCompactPointsFullIn_points hA hGCH hG,
-    unseparatedStepsIn_finalModel hAll hCH hpM hp hrow' hG⟩
+    unseparatedStepsIn_finalModel hAll hCH hpM hp hrow' hG, hAll.smallHittingIn hCH hrow hG⟩
 
 /-- **Sequentially compact families with an uncountable `Q`-set and `𝔱 = ℵ₁ < 𝔰`.** -/
 theorem exists_mathias_qSet_points : ∃ N : CTM.{u},

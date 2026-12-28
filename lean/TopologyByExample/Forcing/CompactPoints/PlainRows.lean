@@ -5,10 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedLocalization.Models
 public import TopologyByExample.Forcing.CompactPoints.Stages
+public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.FarRelationRows.Uniformity
+public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.ConvergenceModels.Iterations
+import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.FarRelationRows.TreePosets
 import TopologyByExample.Forcing.FarRelationRows.TreeRows
 import TopologyByExample.Forcing.JointProfiles.Category
@@ -35,8 +40,8 @@ classes of steps which no set separates.
 * `exists_sacks_points`: with Sacks forcing we get `𝔡 = ℵ₁` and a partition of Cantor space into
   `ℵ₁` closed sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -57,7 +62,8 @@ all its copies are row preserving. Suppose that `non(ℳ) = ℵ₁` implies in t
 into `ℵ₁` closed sets. Then the last model has the corresponding profile without Souslin trees and
 `Q`-sets, `2^ℵ₁ = 𝔠 = ℵ₂`, all splitting relations of being far have free sequences of length `ω₁`,
 the principle on sequentially compact families holds, and all increasing `ω₁`-towers have two
-classes of steps which no set separates. -/
+classes of steps which no set separates. The same row preservation supplies
+splitting columns and the small hitting principle. -/
 theorem points_profile (B : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In M.carrier)}
     (hGCH : GCHIn M.carrier) (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
     (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier) (hr : Supplies A AddsReal)
@@ -70,7 +76,9 @@ theorem points_profile (B : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In 
       ContinuumEqAleph2In (finalModel hG).carrier ∧
         SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
           SeqCompactPointsFullIn (finalModel hG).carrier ∧
-            UnseparatedStepsIn (finalModel hG).carrier := by
+            UnseparatedStepsIn (finalModel hG).carrier ∧
+            SplittingColumns.SplittingColumnsIn (finalModel hG).carrier ∧
+            SmallHittingIn (finalModel hG).carrier := by
   have hCH := gchIn_implies_chIn hGCH
   have hA' := supplies_withPoints_isPicIn (B := B) hA
   have hA'' := supplies_withTree_isPicIn (B := B) hA'
@@ -99,7 +107,11 @@ theorem points_profile (B : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In 
     hc, splittingFarHasFreeSequenceIn_withFree B hA'' hGCH hG,
     seqCompactPointsFullIn_points hA hGCH hG,
     FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp' (fun γ hγ K hK ↦
-      RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK) _) hG⟩
+      RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK) _) hG,
+    (SplittingColumns.splittingColumnsIn_iff hc).mpr
+      ⟨hp, SplittingColumns.smallTestsIn_iteration hAll hrows hCH hG⟩,
+    hAll.smallHittingIn hCH
+      (fun γ hγ K hK ↦ RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK) _) hG⟩
 
 private theorem exists_ground (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier)) :
     ∃ (M : CTM.{u}) (B : FarRelationRows.Book M) (G : Set ZFSet.{u}),
@@ -123,7 +135,8 @@ free sequence of length `ω₁`, and the principle on sequentially compact famil
 theorem exists_cohen_points : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree false true false true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier ∧
+        SplittingColumns.SplittingColumnsIn N.carrier ∧ SmallHittingIn N.carrier := by
   obtain ⟨M, B, G, hGCH, hG⟩ :=
     exists_ground fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In
   have hCH := gchIn_implies_chIn hGCH
@@ -141,8 +154,10 @@ theorem exists_cohen_points : ∃ N : CTM.{u},
 free sequence of length `ω₁`, and the principle on sequentially compact families holds. -/
 theorem exists_miller_points : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree false true false true false false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ BoundedLocalizationIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧
+        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier ∧
+        SplittingColumns.SplittingColumnsIn N.carrier ∧ SmallHittingIn N.carrier := by
   obtain ⟨M, B, G, hGCH, hG⟩ := exists_ground millerIterSpec
   have hCH := gchIn_implies_chIn hGCH
   have hA : Supplies (millerIterSpec M) fun N Q ↦ IsPicIn N.carrier Q :=
@@ -154,11 +169,13 @@ theorem exists_miller_points : ∃ N : CTM.{u},
     atStages_points B (Φ := fun _ Q ↦ HasLaverProperty Q)
       (fun _ _ ↦ hasLaverProperty_of_totallyProper)
       (supplies_miller_hasLaverProperty.mono fun _ _ ↦ copiesHave_laver)
-  exact ⟨_, points_profile B hGCH hA hs (supplies_miller.mono fun _ _ h ↦ h ▸ addsReal_miller _)
+  obtain ⟨hv, hc, hrest⟩ := points_profile B hGCH hA hs
+    (supplies_miller.mono fun _ _ h ↦ h ▸ addsReal_miller _)
     (supplies_miller.mono fun _ _ h ↦ h ▸ copiesHave_miller) hG fun hn ↦
       .of_miller hn (hL.meagreCoveringEqAleph1In hAll.proper hCH hG)
         (hAll.not_dominating hCH hG (cofinally_points hA hGCH hs supplies_miller_addsUnbounded
-          passesToCopies_addsUnbounded))⟩
+          passesToCopies_addsUnbounded))
+  exact ⟨_, hv, hc, hL.boundedLocalizationIn hAll hCH hG, hrest⟩
 
 /-- **Sacks reals.** There is a model without Souslin trees and uncountable `Q`-sets in which
 `𝔡 = non(ℳ) = ℵ₁`, `𝔠 = 2^ℵ₁ = ℵ₂`, Cantor space has a partition into `ℵ₁` closed sets, every
@@ -166,8 +183,10 @@ splitting relation of being far has a free sequence of length `ω₁`, and the p
 sequentially compact families holds. -/
 theorem exists_sacks_points : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree false true false false false false false true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ BoundedLocalizationIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧
+        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier ∧
+        SplittingColumns.SplittingColumnsIn N.carrier ∧ SmallHittingIn N.carrier := by
   obtain ⟨M, B, G, hGCH, hG⟩ := exists_ground sacksIterSpec
   have hCH := gchIn_implies_chIn hGCH
   have hA : Supplies (sacksIterSpec M) fun N Q ↦ IsPicIn N.carrier Q :=
@@ -180,9 +199,16 @@ theorem exists_sacks_points : ∃ N : CTM.{u},
       E.preservesLines (inSubmodels_sacks E) sacksPoset_isProper
         (PartitionTight.preservesLines_sacksPoset fun θ N' hN hX ↦
           (hL.params N.carrier θ N' hN hX).2.2))
-  exact ⟨_, points_profile B hGCH hA (supplies_sacks.mono fun _ _ h ↦ h ▸ sacks_small)
+  have hl : AllLaver (points B (sacksIterSpec M)) :=
+    atStages_points B (Φ := fun _ Q ↦ HasLaverProperty Q)
+      (fun _ _ ↦ hasLaverProperty_of_totallyProper)
+      (supplies_sacks_hasLaverProperty.mono fun _ _ ↦ copiesHave_laver)
+  have hAll := allPic_points (B := B) hA
+  obtain ⟨hv, hc, hrest⟩ := points_profile B hGCH hA
+    (supplies_sacks.mono fun _ _ h ↦ h ▸ sacks_small)
     (supplies_sacks.mono fun _ _ h ↦ h ▸ addsReal_sacks _)
     (supplies_sacks.mono fun _ _ h ↦ h ▸ copiesHave_sacks) hG fun hn ↦
-      .of_sacks hn (hL.closedPartitionIn (allPic_points (B := B) hA).proper hlines hG)⟩
+      .of_sacks hn (hL.closedPartitionIn hAll.proper hlines hG)
+  exact ⟨_, hv, hc, hl.boundedLocalizationIn hAll hCH hG, hrest⟩
 
 end TopologyByExample.Forcing.CompactPoints

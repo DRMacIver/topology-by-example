@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.JointProfiles.SlalomValues
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Realised
@@ -50,7 +51,8 @@ first argument says whether `non(ℳ) > ℵ₁`, and the second one whether ther
 trees. -/
 theorem exists_qSet_partition_uniformisingTower (n sh : Bool) : ∃ N : CTM.{u},
     (withQSet true false false false n false true sh).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ ExistsUniformisingTowerIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ ExistsUniformisingTowerIn N.carrier ∧
+      (n = false → SlalomPropertyIn N.carrier ∧ BoundedLocalizationIn N.carrier) := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨b, hb, b', hb', ⟨hbf, hbs⟩, hfree⟩ := exists_servesFreeStages (hM.gch rfl)
@@ -115,19 +117,15 @@ theorem exists_qSet_partition_uniformisingTower (n sh : Bool) : ∃ N : CTM.{u},
   have h1 := proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG
   have hbd := bounding_iteration hAll.proper fun γ hγ K hK H hH ↦
     PartitionQSet.withCodes_stage D hb (supplies_task_givesBounding D hb) hT.bounding hγ hK H hH
-  have hn : n ↔ ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier := by
-    cases n
-    · have hs := slalom_iteration_of_proper hAll.proper (fun γ hγ K hK H hH ↦
-        PartitionQSet.withCodes_stage D hb (supplies_task_slalom D hb) (hTs rfl) hγ hK H hH) _
-          (ZFSet.mem_insert _ _) G hG
-      exact iff_of_false Bool.false_ne_true (not_not_intro (hs.meagreUniformityEqAleph1In
-        (subset_genericExtension _ hG.one_mem) hCH h1))
-    · exact iff_of_true rfl (hAll.not_meagreUniformity hCH hG
-        (cofinally_of_sameStage_lines he hB hb' hfree hS (hWm rfl)))
+  obtain ⟨hn, hloc⟩ := hAll.uniformity_of_slalom_or_meagre hCH hG n
+    (fun h ↦ slalom_iteration_of_proper hAll.proper (fun γ hγ K hK H hH ↦
+      PartitionQSet.withCodes_stage D hb (supplies_task_slalom D hb) (hTs h) hγ hK H hH) _
+        (ZFSet.mem_insert _ _) G hG)
+    (fun h ↦ cofinally_of_sameStage_lines he hB hb' hfree hS (hWm h))
   exact ⟨_, holds_of_dominating _ hc hQ hd hn (iff_of_true rfl hP) (htree G hG), hc,
     existsUniformisingTowerIn_of_servesLines he hB hb' hAll.proper (hAll.aleph2CC hCH)
       (PartitionQSet.small_withCodes D hb hT hCH) (servesLines_of_sameStage he hB hb' hfree hS)
-      L.setting.code L.setting.tower hG h1 fun _ hf ↦ (hbd _ _ G hG).dominated hf⟩
+      L.setting.code L.setting.tower hG h1 (fun _ hf ↦ (hbd _ _ G hG).dominated hf), hloc⟩
 
 assert_standard_axioms exists_qSet_partition_uniformisingTower
 

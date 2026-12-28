@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
+public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 
 /-!
@@ -59,10 +60,12 @@ space is not a union of `ℵ₁` disjoint nonempty closed sets and each automorp
 are no Souslin trees. -/
 theorem exists_qSet_uniformity_automorphismsInduced (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true false false false true false false sh).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
+        UnseparatedStepsIn N.carrier := by
   obtain ⟨M, S, G, hG, h, hp⟩ := exists_prepared_qSet_noPartition_uniformity.{u} sh
   exact ⟨M.extend _ hG, hp, h.continuumEqAleph2In
-    fun hc ↦ Bool.false_ne_true (hp.ch.mpr hc), h.automorphismsInducedIn⟩
+    fun hc ↦ Bool.false_ne_true (hp.ch.mpr hc), h.automorphismsInducedIn,
+    FarQSetRows.unseparatedStepsIn_of_escapeStages h.pic h.ch h.escape hG⟩
 
 /-- **Trivial automorphisms with an uncountable `Q`-set and `𝔟 > ℵ₁`.** A model of
 `𝔠 = 2^ℵ₁ = ℵ₂` with `𝔰 = ℵ₁`, `𝔟 = cov(ℳ) = non(ℳ) = ℵ₂` and an uncountable `Q`-set, in which each
@@ -70,9 +73,11 @@ automorphism of the subsets of `ω` modulo finite sets is induced by a relation 
 The argument says whether there are no Souslin trees. -/
 theorem exists_qSet_hechler_automorphismsInduced (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true true true true true false false sh).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  obtain ⟨M, S, G, hG, h, hc, -, hp⟩ := exists_prepared_qSet_hechler.{u} sh
-  exact ⟨M.extend _ hG, hp, hc, h.automorphismsInducedIn⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
+        UnseparatedStepsIn N.carrier ∧ SmallHittingIn N.carrier := by
+  obtain ⟨M, S, G, hG, h, hc, hh, hp⟩ := exists_prepared_qSet_hechler.{u} sh
+  exact ⟨M.extend _ hG, hp, hc, h.automorphismsInducedIn,
+    FarQSetRows.unseparatedStepsIn_of_escapeStages h.pic h.ch h.escape hG, hh⟩
 
 assert_standard_axioms exists_qSet_uniformity_automorphismsInduced
 assert_standard_axioms exists_qSet_hechler_automorphismsInduced

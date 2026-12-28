@@ -100,16 +100,26 @@ theorem unseparatedStepsIn_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier) {
     exact ⟨k, hk, fun n hn hkn hn' ↦ h n hn hkn
       ⟨(hAi hβ hn).mp hn'.1, fun h ↦ hn'.2 ((hAi hα hn).mpr h)⟩⟩
 
-/-- Inseparable steps in an iteration preserving escaping pairs. -/
-theorem unseparatedStepsIn_of_keepsEscape {M : CTM.{u}}
+/-- The preservation hypothesis only needs to hold at actual stages. -/
+theorem unseparatedStepsIn_of_escapeStages {M : CTM.{u}}
     {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S) (hCH : CHIn M.carrier)
-    (h : Supplies S fun N Q ↦ TrivialInPowerRows.KeepsEscape N.carrier Q)
+    (h : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
+      (hK : IsGeneric (LaverHitting.Successor.stage S hγ) K),
+      TrivialInPowerRows.KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
     UnseparatedStepsIn (finalModel hG).carrier := by
   obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
   obtain ⟨c₀, -, c₁, -, hd, he⟩ := hp.exists_digits hpM
   refine unseparatedStepsIn_finalModel hAll hCH hpM hp ?_ hG
   rw [he]
-  exact fun γ hγ K hK ↦ h.stage γ hγ K hK c₀ c₁ hd
+  exact fun γ hγ K hK ↦ h γ hγ K hK c₀ c₁ hd
+
+/-- Inseparable steps in an iteration preserving escaping pairs. -/
+theorem unseparatedStepsIn_of_keepsEscape {M : CTM.{u}}
+    {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (h : Supplies S fun N Q ↦ TrivialInPowerRows.KeepsEscape N.carrier Q)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
+    UnseparatedStepsIn (finalModel hG).carrier :=
+  unseparatedStepsIn_of_escapeStages hAll hCH h.stage hG
 
 end TopologyByExample.Forcing.FarQSetRows
