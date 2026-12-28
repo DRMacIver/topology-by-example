@@ -62,6 +62,8 @@ def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
     modules.write_text(json.dumps([MODULE]))
     batches = [
         [claim("answer", [], "True", "by sorry")],
+        # Lean's suggested argument names refer to byte offsets in the proof.
+        [claim("answer", [], "True ∧ True", "And.intro (typo := True.intro) True.intro")],
         [claim("answer", [], "True", "True.intro")],
         [claim("answer", [], "False", "True.intro")],
         [],
@@ -74,7 +76,10 @@ def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
         capture_output=True,
     )
     assert result.returncode == 1
+    assert "Invalid argument name" in result.stderr
+    assert "PANIC" not in result.stderr
     assert [json.loads(line) for line in result.stdout.splitlines()] == [
+        {"failures": 1},
         {"failures": 1},
         ["answer", None],
         {"failures": 0},

@@ -141,8 +141,11 @@ private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Arra
     TermElabM Unit := do
   let expected ← elabType (← formula c.target)
   let pr ← proofTerm c
-  let e ← elabTermEnsuringType pr expected
-  synthesizeSyntheticMVarsNoPostponing
+  -- Suggested corrections use UTF-8 offsets into the parsed proof, even in probe mode.
+  let e ← withTheReader Core.Context ({ · with fileMap := c.proof.toFileMap }) do
+    let e ← elabTermEnsuringType pr expected
+    synthesizeSyntheticMVarsNoPostponing
+    pure e
   -- Check the expected type and its inhabitant together, in a closed context.
   let t ← instantiateMVars (← mkLambdaFVars xs (.letE `w expected e (.bvar 0) false))
   let t ← levelMVarToParam t
