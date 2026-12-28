@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2983
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSorgenfrey.op2983
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  The source, Problem F3 in Rudin's lecture notes, records a positive answer under Martin's
+  axiom and the failure of CH. The construction behind that remark was not consulted. In
+  Model 7a take the symmetric Sorgenfrey subspace used in TBE-OP-2982. It is paracompact and
+  its countable power is perfectly normal, by simultaneous control of the lower endpoints of
+  boxes. The power contains a closed copy of the nonparacompact square. Existence in ZFC,
+  which the source asks for, is not addressed here.
