@@ -496,9 +496,16 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     subprocess.run([str(bin_path), "mine", "--pool", str(pool_p), "--out", str(mined_p)], check=True)
     subprocess.run([str(bin_path), "screen", "--kb", str(kb_p), "--pool", str(pool_p), "--mined", str(mined_p), "--out", str(res_p), "--skip-query"], check=True)
     subprocess.run([str(bin_path), "dag", "--kb", str(kb_p), "--pool", str(pool_p), "--reserve", str(res_p), "--out", str(dag_p)], check=True)
-    subprocess.run([str(bin_path), "select", "--pool", str(pool_p), "--reserve", str(res_p), "--dag", str(dag_p), "--out", str(sel_p), "--target", "2"], check=True)
+    subprocess.run([
+        bin_path, "select", "--pool", pool_p, "--reserve", res_p, "--dag", dag_p,
+        "--out", sel_p, "--target", "2", "--distinct-property-sets",
+        "--max-near-jaccard-pct", "95",
+    ], check=True)
     sel = json.loads(sel_p.read_text(encoding="utf-8"))
     assert sel["metrics"]["comparable_pairs"] == 0
+    assert sel["config"]["distinct_property_sets"] is True
+    assert sel["config"]["max_near_jaccard_pct"] == 95
+    assert sel["metrics"]["property_set_count"] == 2
     assert sel["zero_shadow"] is True
     assert len(sel["items"]) == 2
     def run(*args, fail=False):
@@ -508,10 +515,14 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         return result.stderr
 
     graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
+    assert "Jaccard cap" in run("select", *graph, "--max-near-jaccard-pct", "101",
+                                "--out", tmp_path / "invalid.json", fail=True)
     run("verify-portfolio", *graph, "--portfolio", sel_p)
     deeper = ["screen", "--kb", kb_p, "--pool", pool_p, "--mined", mined_p,
               "--deep-query", "--query-timeout-ms", "0", "--out", tmp_path / "deeper.bin"]
     assert "conflicts" in run(*deeper, "--skip-query", fail=True)
+    assert "invalid --query-depth" in run(*deeper, "--query-depth", "bad", fail=True)
+    assert "duplicate --query-timeout-ms" in run(*deeper, "--query-timeout-ms", "2", fail=True)
     assert "err=0" in run(*deeper)
     # Both survive the deeper check. The default seed still swaps these two
     # rows, keeping selection order out of the released prefixes.
@@ -528,6 +539,12 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     )
     assert "invalid --min-p-unsolved" in run(
         "select", *graph, "--out", sel_p, "--min-p-unsolved", "invalid", fail=True,
+    )
+    assert "missing --property-cap" in run("select", *graph, "--out", sel_p, "--property-cap", fail=True)
+    assert "finite" in run("select", *graph, "--out", sel_p, "--w-near", "NaN", fail=True)
+    assert "invalid --timeout-ms" in run(
+        "deep-verify", *graph, "--kb", kb_p, "--portfolio", sel_p, "--out", deep,
+        "--timeout-ms", "-1", fail=True,
     )
     # Changing a stored question without changing its metrics must not pass verification.
     tampered = tmp_path / "tampered.json"
@@ -570,6 +587,13 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         assert json.loads(queries.read_text()) == [[0, 2, 4]]
     assert "after_exact=0" in run(*reuse, "--zero-compat-cov", "3")
     assert "invalid --zero-compat-cov" in run(*reuse, "--zero-compat-cov", "-1", fail=True)
+    for option in ("--exclude-mined", "--exclude-lits", "--exclude-closure-any"):
+        assert f"missing {option}" in run(*reuse, option, fail=True)
+        assert f"missing {option}" in run(*reuse, option, "--dedup-closures", fail=True)
+        assert f"duplicate {option}" in run(*reuse, option, "p1", option, "p2", fail=True)
+    assert "expected 2 <=" in run(
+        "mine", "--pool", pool_p, "--out", early, "--min-arity", "5", "--max-arity", "4", fail=True,
+    )
 
     # Exactly one minimal gap contains all of these signs. It should win both
     # the pre-screening limit and the probability threshold on the full DAG.
@@ -608,6 +632,19 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked["metrics"]["eligible_triples"] == 1
     assert ranked["items"][0]["lits"] == preferred
     run("verify-portfolio", *graph, "--portfolio", scored)
+    assert "duplicate --pool" in run(*choose, "--pool", pool_p, fail=True)
+    assert "missing --out" in run("select", *graph, "--out", "--seed", "1", fail=True)
+    assert "duplicate --model-json" in run(*choose, "--model-json", model, fail=True)
+
+    # A configuration sweep must see exactly the same pilot exclusions as select.
+    configs, summary = tmp_path / "configs.json", tmp_path / "summary.json"
+    configs.write_text(json.dumps([["test", ranked["config"]]]))
+    sweep = ["sweep", *graph, "--configs", configs, "--out", summary]
+    run(*sweep)
+    assert json.loads(summary.read_text())[0]["eligible_triples"] == 1
+    run(*sweep, "--holdout", holdout)
+    assert json.loads(summary.read_text())[0]["eligible_triples"] == 0
+
     check_pilots = [*graph, "--portfolio", scored, "--holdout", holdout]
     assert "supplied holdout" in run("verify-portfolio", *check_pilots, fail=True)
     assert "supplied holdout" in run("deep-verify", *check_pilots, "--kb", kb_p,
@@ -616,8 +653,16 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     tampered.write_text(json.dumps(ranked))
     assert "model score mismatch" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
     run(*choose, "--holdout", holdout)
-    assert json.loads(scored.read_text())["items"][0]["lits"] != preferred
+    unthresholded = json.loads(scored.read_text())
+    assert unthresholded["items"][0]["lits"] != preferred
     run("verify-portfolio", *check_pilots)
+    configs.write_text(json.dumps([["test", unthresholded["config"]]]))
+    run(*sweep, "--holdout", holdout)
+    eligible = json.loads(summary.read_text())[0]["eligible_triples"]
+    assert eligible == unthresholded["metrics"]["eligible_triples"] == sel["metrics"]["eligible_triples"] - 1
+    empty = tmp_path / "empty.json"
+    empty.write_text("[]")
+    assert "supplied holdout" in run(*sweep, "--holdout", empty, fail=True)
 
     export = ["export", *graph, "--portfolio", sel_p, "--prop-meta", pmeta_p,
               "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
@@ -629,7 +674,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     # Reconstruct the same scores from the archive, with no reserve or graph.
     replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
     scores = json.loads(subprocess.check_output([bin_path, *replay]))
-    for command in (choose, replay):
+    for command in (choose, sweep, replay):
         assert "missing --holdout path" in run(*command, "--holdout", fail=True)
         assert "missing --holdout path" in run(*command, "--holdout", "--seed", "5", fail=True)
         assert "duplicate --holdout" in run(*command, "--holdout", holdout, "--holdout", holdout, fail=True)
