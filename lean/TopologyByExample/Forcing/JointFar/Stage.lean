@@ -5,20 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.JointFar.Append
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.FarRelationRows.FreeForm
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 import TopologyByExample.Forcing.FarRelationRows.TotallyProper
-import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.JointFar.FreeSequence
 import TopologyByExample.Forcing.JointFar.Fusion
 import TopologyByExample.Forcing.JointFar.TameStage
 import TopologyByExample.Forcing.ProperIteration.AddTop
-import TopologyByExample.Forcing.ProperIteration.TwoStep
-import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 
 /-!
 # One poset for all relations of being far
@@ -41,8 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows.Joint
 
-open TransitiveModel TreePoset SymmetricSystems ProperIteration RowHitting NamedOrder
-  CanjarIteration
+open TransitiveModel TreePoset SymmetricSystems ProperIteration RowHitting
 
 /-- The poset frees the splitting relations of being far which belong to a smaller model. -/
 private def Frees (N K : CTM.{u}) (Q : ForcingPoset K.carrier) : Prop :=
@@ -96,15 +92,6 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
     exact ⟨Q, ho, hpic, ht,
       fun R hR hs hf hsp H hH ↦ hold (fun hn ↦ hne ⟨R, hfar hR hs hf hsp hn⟩) hH⟩
 
-/-- The formula for the second step. The variable `2` is a set of triples as in `HasFreeF`. -/
-private def SecondF (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  PicF T (ρ 0) (ρ 1) ∧ TotF T (ρ 0) (ρ 1) ∧
-    ∀ x ∈ T, x ∈ ρ 2 → ForcesFree T (ρ 0) (ρ 1) x
-
-private theorem pure_secondF : PureFormula SecondF.{u} :=
-  .and (pure_picF 0 1) (.and (pure_totF 0 1) (pure_all (.imp
-    (PureDelta0.mem 0 3).toPureFormula (pure_forcesFree 1 2 0))))
-
 private theorem empty_notMem_infs {V : Set ZFSet.{u}} [TransitiveModel V] : ∅ ∉ (infPoset V).P :=
   fun h ↦ let ⟨n, hn, _⟩ := (mem_infs.mp h).2.2 _ ZFSet.omega_zero
     ZFSet.notMem_empty n hn
@@ -119,14 +106,11 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
         IsFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R →
         IsSplittingFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R →
           ∀ H (hH : IsGeneric Q H), HasFreeSequenceOver N.carrier (N.extend Q hH).carrier R := by
-  have h1 := aleph1In_mem (M := N.carrier)
   have hP := realsIn_mem (V := N.carrier)
   let I := addTop (infPoset N.carrier) empty_notMem_infs
   have hI : TotallyProper N.carrier I :=
     totallyProper_addTop (totallyProper_of_isCountablyClosedIn infPoset_isCountablyClosed)
   -- the relations
-  let o := ZFSet.pair (aleph1In N.carrier) (realsIn N.carrier)
-  have ho : o ∈ N.carrier := pair_mem h1 hP
   let F := ZFSet.sep (fun R ↦ IsFarOn ZFSet.omega (realsIn N.carrier) R ∧
     IsSplittingFarOn ZFSet.omega (realsIn N.carrier) R)
     (powersetIn N.carrier (ZFSet.prod (realsIn N.carrier) (realsIn N.carrier)))
@@ -135,44 +119,16 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
     refine sep_mem_of_definable ?_ (powersetIn_mem hPP)
     unfold IsFarOn IsSplittingFarOn
     zfdef
-  let X := ZFSet.prod {o} F
-  have hX : X ∈ N.carrier := prod_mem (singleton_mem ho) hF
-  -- the name for the second step
-  obtain ⟨D, -, -, hD⟩ := exists_forcedPoset pure_secondF.{u} I (c := fun _ ↦ check I.one X)
-    (fun _ ↦ check_mem I.one_mem hX) (fun _ ↦ isName_check I.one_mem_P _) fun G hG ↦ by
+  obtain ⟨Q, ho, hp, ht, h⟩ := append_free (P := I) rfl (isPicIn_addTop isPicIn_infPoset) hI hF
+    fun G hG ↦ by
       obtain ⟨U, hU, he⟩ := exists_generic_of_addTop hG
       rw [he]
       obtain ⟨Q, hQo, hQ1, hQ2, hQ3⟩ := exists_second hCH hU
-      refine ⟨Q, hQo, (picF_iff Q).mpr hQ1, (totF_iff Q).mpr hQ2, fun x hx hxX ↦ ?_⟩
-      change x ∈ val G (check I.one X) at hxX
-      rw [val_check hG.one_mem] at hxX
-      obtain ⟨o', ho', R, hR, rfl⟩ := ZFSet.mem_prod.mp hxX
-      obtain rfl := ZFSet.mem_singleton.mp ho'
+      refine ⟨Q, hQo, hQ1, hQ2, fun R hR ↦ ?_⟩
       obtain ⟨hR, hRf, hRs⟩ := ZFSet.mem_sep.mp hR
       obtain ⟨hRN, hRP⟩ := (mem_powersetIn hPP).mp hR
-      exact (forcesFree_iff hQo (subset_genericExtension _ hU.one_mem) hRN).mpr
-        (hQ3 R hRN hRP hRf hRs)
-  have hD1 (G) (hG : IsGeneric I G) : IsPicIn (N.extend I hG).carrier (D.eval hG) :=
-    (picF_iff _).mp (hD G hG).2.1
-  have hD2 (G) (hG : IsGeneric I G) : TotallyProper (N.extend I hG).carrier (D.eval hG) :=
-    (totF_iff _).mp (hD G hG).2.2.1
-  have hpic : IsPicIn N.carrier (twoStepPoset N I D) :=
-    twoStep_isPicIn rfl (isPicIn_addTop isPicIn_infPoset) hD1
-  have h0 : ∅ ∉ (twoStepPoset N I D).P := fun h ↦ by
-    obtain ⟨x, -, y, -, h⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset (show ∅ ∈ twoStepP N I D from h))
-    exact pair_ne_empty _ _ h.symm
-  refine ⟨addTop _ h0, rfl, isPicIn_addTop hpic,
-    totallyProper_addTop (twoStep_totallyProper hI hD2 hpic.proper), fun R hR hRP hRf hRs H hH ↦ ?_⟩
-  obtain ⟨H', hH', he⟩ := exists_generic_of_addTop hH
-  obtain ⟨hG, hK⟩ := twoStep_generic_split N I D hH'
-  rw [he, ← extend_twoStep_eq hH' hG hK]
-  have hsub : N.carrier ⊆ (N.extend I hG).carrier := subset_genericExtension _ hG.one_mem
-  have hxX : ZFSet.pair o R ∈ X := ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl,
-    ZFSet.mem_sep.mpr ⟨(mem_powersetIn hPP).mpr ⟨hR, hRP⟩, hRf, hRs⟩⟩
-  have hx := hsub (pair_mem ho hR)
-  have h := (hD _ hG).2.2.2 _ hx (by
-    change _ ∈ val _ (check I.one X)
-    rwa [val_check hG.one_mem])
-  exact (forcesFree_iff (hD _ hG).1 hsub hR).mp h _ hK
+      exact hQ3 R hRN hRP hRf hRs
+  exact ⟨Q, ho, hp, ht, fun R hR hRP hRf hRs H hH ↦
+    (h H hH).2 R (ZFSet.mem_sep.mpr ⟨(mem_powersetIn hPP).mpr ⟨hR, hRP⟩, hRf, hRs⟩)⟩
 
 end TopologyByExample.Forcing.FarRelationRows.Joint
