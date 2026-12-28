@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2591
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StronglyMaximalFunctions.not_op2591
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH enumerate all sequences of functions on the naturals. When each member still
+  escapes every finite subfamily of the earlier functions infinitely often, cycle through
+  the sequence, agreeing with each member infinitely often on successively larger arguments.
+  On and off these arguments avoid increasing finite portions of the old family. The
+  resulting eventually different family is strongly maximal. The consistency of nonexistence
+  remains open.
