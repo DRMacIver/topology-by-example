@@ -232,6 +232,55 @@ def record(answers, theory, profiles, assumption='', *, check_exclusions=True):
     return keys, support
 
 
+class _ConditionalProfiles:
+    """Reclose unconditional profiles once per distinct set of relevant extra clauses.
+
+    A clause already true on a profile puts no constraint on its completions.
+    Other clauses must be considered jointly, even if none propagates by itself.
+    Only a strict extension of the original closure can answer a missing query.
+    """
+
+    def __init__(self, theory, closed, support):
+        self.base = frozenset(theory.rules)
+        self.closed = closed
+        self.support = support
+        self.bits = {}
+        self.relevant = [0] * len(closed)
+        self.cache = {}
+
+    def _bit(self, clause, literals):
+        if clause not in self.bits:
+            bit = self.bits[clause] = 1 << len(self.bits)
+            satisfied = 0
+            for n in clause:
+                satisfied |= self.support.get(literals[n], 0)
+            # Bit i in the support index refers to the ith unconditional profile.
+            packed = satisfied.to_bytes((len(self.closed) + 7) // 8, 'little')
+            for i in range(len(self.closed)):
+                if not packed[i // 8] & (1 << (i % 8)):
+                    self.relevant[i] |= bit
+        return self.bits[clause]
+
+    def strengthened(self, theory):
+        """Return only changes. Guarded facts about particular spaces are added separately."""
+        extra = 0
+        for clause in theory.rules.keys() - self.base:
+            extra |= self._bit(clause, theory.literals)
+        changes = {}
+        if extra:
+            for i, (key, facts) in enumerate(self.closed.items()):
+                active = self.relevant[i] & extra
+                if not active:
+                    continue
+                index = (i, active)
+                if index not in self.cache:
+                    inferred = theory.consequences(facts, key)
+                    self.cache[index] = inferred - facts if inferred != facts else None
+                if delta := self.cache[index]:
+                    changes[key] = facts | delta
+        return changes
+
+
 def _signed_solutions(entries, *directories):
     """Recover the polarity of older literature awards only from explicit signatures.
 
@@ -562,7 +611,6 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         keys, support = record(answers, theory, profiles)
         if inspect_profiles is not None:
             inspect_profiles(theory, keys, support, answers)
-        del keys, support
         if not conditional:
             link_open_questions(answers, content.open_problems.values())
             return answers
@@ -574,7 +622,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         # existence of a measurable cardinal has no relative consistency claim.
         record(remaining, theory, _measurable_profiles(content, theory, profiles),
                'measurable cardinal', check_exclusions=False)
-        closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
+        closed = {k: theory.consequences(profiles[k], k) for k in keys}
+        index = _ConditionalProfiles(theory, closed, support)
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
             record(remaining, sub, closed, '~measurable cardinal')
     guarded = conditional_profiles(content)
@@ -593,7 +642,7 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
                 for key, facts in rows.items():
                     changed.setdefault(key, set(closed.get(key, ()))).update(facts)
         relevant = [t for t in content.theorems.values() if t.axioms and set(t.axioms) <= axioms]
-        if not (changed or relevant or context in expressions or context[0] in guards):
+        if not (changed or relevant or context in expressions or axioms.intersection(guards)):
             continue
         _, more = canonical_rules(content, axioms) if relevant else (None, [])
         for ax in sorted(axioms):
@@ -601,9 +650,9 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         with closing(Theory(variables, rules + more)) as sub:
             available = closed | changed
             built = constructions(content, sub, available, expressions.get(context, ()), sorted(axioms))
-            # A guarded rule can strengthen even a completely unconditional profile.
-            support = available if context in {('ch',), ('~ch',)} else changed
-            record(remaining, sub, support | built, ','.join(context), check_exclusions=bool(more))
+            stronger = index.strengthened(sub)
+            record(remaining, sub, stronger | changed | built, ','.join(context),
+                   check_exclusions=bool(more))
     link_open_questions(remaining, content.open_problems.values())
     return answers
 
