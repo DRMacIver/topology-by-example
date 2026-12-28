@@ -1,0 +1,31 @@
+problem_id: TBE-OP-3522
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3522.not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a full Michael tower is a Tychonoff γ-space. Its function space is strictly
+      Fréchet and hence has α₂, giving the Ramsey property by TBE-OP-3191. The first-hit tests
+      refute α₁.₅ for that function space.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3522.of_laver
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      Under the Laver principles use the equivalence of the Ramsey property with α₂ on these
+      function spaces from TBE-OP-3191. Dow’s implication from α₂ to α₁ and the general
+      implications from α₁ to α₁.₅ to α₂ give the equivalence. Together with the CH example this
+      settles both consistency directions.

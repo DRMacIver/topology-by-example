@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1561
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGroomed.op1561
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  In the same countable groomed group under CH the invariant ideal of nowhere dense sets
+  defeats both alternatives. Strong Fréchet selection eventually avoids every member of any
+  countable subfamily. In the other alternative the interiors of the closures of the
+  positive sets would form a countable local π-base. Taking differences gives a countable
+  local base in a topological group. Positive consistency remains open.

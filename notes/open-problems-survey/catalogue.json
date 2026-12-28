@@ -47510,8 +47510,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 15, p. 11",
-      "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "CH gives a counterexample to the dichotomy.",
+      "status_notes": "A countable Fréchet Boolean group under CH is strongly groomed, fails first countability and is not k_ω. The requested consistency of the dichotomy remains open.",
       "rank": 1560,
       "id": "TBE-OP-1560"
     },
@@ -47538,8 +47538,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 4, p. 8",
-      "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "CH gives a counterexample for an invariant ideal.",
+      "status_notes": "Under CH the ideal of nowhere dense subsets of the group from TBE-OP-1560 refutes both alternatives. The requested positive consistency remains open.",
       "rank": 1561,
       "id": "TBE-OP-1561"
     },
@@ -102703,7 +102703,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 5.9(ii), p. 473",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Shakhmatov Question 5.9(i). Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
+      "status_notes": "The equivalence holds under the Laver principles and fails under CH, where the function space of a Michael tower has the Ramsey property and fails α₁.₅. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
       "rank": 3522,
       "id": "TBE-OP-3522"
     },

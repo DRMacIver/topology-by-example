@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1560
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGroomed.op1560
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the countable Fréchet Boolean group without a countable local base is strongly
+  groomed. Every compact subset is nowhere dense by Baire category. Strong Fréchet selection
+  gives an injective sequence avoiding its limit and eventually outside each member of a
+  proposed determining sequence of compact sets. Its range would then be closed. The
+  requested positive consistency remains open.
