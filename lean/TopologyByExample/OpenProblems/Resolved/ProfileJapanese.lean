@@ -17,12 +17,11 @@ import Mathlib.Tactic
 /-!
 # An Eberlein compactum that fails to be Japanese at one point
 
-Take a countable power of the Alexandroff duplicate of Cantor space. Keep
-the points with at least one outer coordinate and compactify by one point.
-Compact sets away from this point are covered by finitely many cylinders
-specifying an outer value. Evgenii Pavlov's finite support lemma from `CpJapaneseRoots` lets us choose one outer value
-for each coordinate so that truncations of the chosen sequence contradict closure
-preservation.
+Take a countable power of the Alexandroff duplicate of Cantor space. Keep the points with at
+least one outer coordinate and compactify by one point. Compact sets away from this point
+are covered by finitely many cylinders specifying an outer value. Evgenii Pavlov's finite
+support lemma from `CpJapaneseRoots` lets us choose one outer value for each coordinate so
+that truncations of the chosen sequence contradict closure preservation.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

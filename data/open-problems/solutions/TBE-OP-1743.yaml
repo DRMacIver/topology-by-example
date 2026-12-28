@@ -12,6 +12,6 @@ notes: >-
   Remote points lift along the Stone–Čech map of a dense embedding. Apply the realcompact
   case to the Hewitt realcompactification of a separable non-pseudocompact space.
   Conversely, a realcompact pseudocompact space is compact. The common question is
-  proved under CH in the solution of TBE-OP-0387. Dow is reported to have a model with a
-  separable non-pseudocompact space without remote points. That direction is not
-  formalised here.
+  not settled in this repository. Dow is reported to have a model with a separable
+  non-pseudocompact space without remote points, and CH is reported to imply a positive
+  answer. Neither result is formalised here.
