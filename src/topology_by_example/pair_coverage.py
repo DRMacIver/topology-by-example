@@ -397,6 +397,33 @@ def recipes(content):
     return result
 
 
+def _quotient_transfers(content, axioms):
+    """Which blow-ups preserve which properties via a common Kolmogorov quotient?
+
+    Use the same bridge as the counting engine. An equivalence with the
+    quotient transfers either sign even when the operand is not T₀. A
+    one-way theorem or a theorem with a side condition does not suffice.
+    """
+    from .profile_dag import SAME_QUOTIENT
+
+    bridge = content.theorems.get(SAME_QUOTIENT)
+    if (bridge is None or bridge.status != 'lean' or bridge.axioms or bridge.conditions
+            or bridge.lean != 'TopologyByExample.blowUps_separationQuotient'):
+        return set(), set()
+    operators = set(bridge.concerns.get('operators', ())) - {'kolmogorov-quotient'}
+    # The same equivalence can be written as an iff-all rule or as two
+    # clauses, sometimes in a theorem about several different properties.
+    clauses = {frozenset(clause)
+               for t in content.transfers('kolmogorov-quotient', axioms) if t.status == 'lean'
+               for clause in t.clauses if len(clause) == 2 and not t.clause_conditions(clause)}
+    properties = {
+        p for p, prop in content.properties.items() if prop.lean_invariant
+        and all(frozenset({('arg1', p, sign), ('result', p, not sign)}) in clauses
+                for sign in (True, False))
+    }
+    return operators, properties
+
+
 def constructions(content, theory, profiles, expressions, axioms=()):
     """Apply checked transfer clauses, taking consequences at every intermediate node.
 
@@ -407,6 +434,7 @@ def constructions(content, theory, profiles, expressions, axioms=()):
     from .construction_queries import parse_recipe
     from .frontier import Node, _Bits, _CandidateEvaluator
 
+    blowups, preserved = _quotient_transfers(content, axioms)
     bits = _Bits(content)
     evaluator = _CandidateEvaluator(content, tuple(axioms), 'lean', bits)
     positions = {(p, yes): 2 * i + int(not yes) for p, i in bits.prop.items() for yes in (True, False)}
@@ -424,10 +452,13 @@ def constructions(content, theory, profiles, expressions, axioms=()):
             operator = content.operators.get(op)
             if not operator or operator.stub or operator.arity != len(args):
                 raise ValueError(f'Invalid operator or arity in {expr}')
-            state = evaluator.apply(op, tuple(visit(arg)[0] for arg in args))
+            inputs = tuple(visit(arg) for arg in args)
+            state = evaluator.apply(op, tuple(node for node, _ in inputs))
             if state is None:
                 raise ValueError(f'Inconsistent or unsupported transfer for {expr}')
             facts = set()
+            if op in blowups and len(inputs) == 1:
+                facts.update(lit for lit in inputs[0][1] if lit[0] in preserved)
             while state:
                 bit = state & -state
                 facts.add(literals[bit.bit_length() - 1])

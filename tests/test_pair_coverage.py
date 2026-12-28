@@ -2,13 +2,14 @@
 
 import csv
 from contextlib import closing
+from dataclasses import replace
 from itertools import product
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from topology_by_example.content import load_content
+from topology_by_example.content import expand_rule, load_content
 from topology_by_example.pair_coverage import (
     Answer, Theory, _ConditionalProfiles, _consistency, _extra_facts, _measurable_examples,
     _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
@@ -164,6 +165,43 @@ def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
         for bad in ['sum(one)', 'sum(one, unknown)', 'invalid(one)']:
             with pytest.raises(ValueError):
                 constructions(c, theory, profiles, [bad])
+
+
+def test_common_quotient_preserves_both_signs_inside_nested_recipes():
+    from topology_by_example.profile_dag import SAME_QUOTIENT
+
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.operators['double'] = replace(c.operators['sum'], id='double', arity=1)
+    c.properties['alpha'].lean_invariant = 'alpha_invariant'
+    law = replace(c.theorems['sum-alpha'], status='lean', operator='kolmogorov-quotient',
+                  clauses=expand_rule('iff-all', 'alpha', 1))
+    bridge = replace(law, id=SAME_QUOTIENT, kind='general', rule=None, rule_property=None,
+                     operator=None, lean='TopologyByExample.blowUps_separationQuotient',
+                     concerns={'operators': ('kolmogorov-quotient', 'double')})
+    c.theorems = {'law': law, SAME_QUOTIENT: bridge}
+    v, rules = canonical_rules(c)
+    inputs = {'one': {('alpha', True)}, 'two': {('alpha', False)}}
+    yes, no = 'double(one)', 'double(double(two))'
+    with closing(Theory(v, rules)) as theory:
+        def replay(axioms=()):
+            return constructions(c, theory, inputs, (yes, no), axioms)
+
+        assert replay() == {yes: inputs['one'], no: inputs['two']}
+        c.theorems['law'] = replace(law, rule=None, rule_property=None)
+        assert replay() == {yes: inputs['one'], no: inputs['two']}
+        for changes in ({'rule': 'all-implies', 'clauses': law.clauses[:1]},
+                        {'conditions': (('arg1', 'nonempty'),)},
+                        {'status': 'proved'}, {'axioms': ('ch',)}):
+            c.theorems['law'] = replace(law, **changes)
+            assert not any(replay().values())
+        assert replay(('ch',))[no] == inputs['two']
+        c.theorems['law'] = law
+        for changes in ({'lean': 'other'}, {'status': 'proved'}, {'concerns': {}}):
+            c.theorems[SAME_QUOTIENT] = replace(bridge, **changes)
+            assert not any(replay().values())
+        c.theorems[SAME_QUOTIENT] = bridge
+        c.properties['alpha'].lean_invariant = None
+        assert not any(replay().values())
 
 
 def test_report_preserves_false_and_missing(tmp_path):
