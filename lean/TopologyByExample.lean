@@ -4261,6 +4261,7 @@ public import TopologyByExample.Forcing.FillingAxiom.Colouring
 public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
+public import TopologyByExample.Forcing.RandomFree.Models
 public import TopologyByExample.Forcing.ThinSets.Joint.Masters
 public import TopologyByExample.Forcing.ThinSets.Joint.Result
 public import TopologyByExample.Forcing.ThinSets.Joint.Stage
