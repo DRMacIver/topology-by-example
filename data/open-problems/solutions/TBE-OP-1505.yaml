@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1505
+resolution: proved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakPrecaliber.op1505
+points: 60
+notes: >-
+  Yes in ZFC. A countable compact covering supplies the network
+  needed for WeakPrecaliber.of_network with index cardinality ℵ₁.
+  Apply this theorem for n = 3. The proof controls witnesses for
+  intersections of pairs by group words and uses pressing down
+  on finite sets of earlier indices to extend pairs to triples.
+  Source of the question, Arhangel'skii and Tkachenko, Topological
+  Groups and Related Structures (2008), Open Problem 5.4.6, p. 323.

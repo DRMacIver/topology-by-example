@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11625
+resolution: disproved
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupCompactEmbeddings.op11625
+points: 180
+notes: >-
+  A locally connected Polish group is locally path connected. If it is not locally compact,
+  every compact metrizable space K embeds in it. Given a map on K, a small translation
+  outside the compact set of pairwise quotients moves its image off itself. Use a Urysohn
+  function and a path near the identity to apply the translation on one closed set while
+  fixing another. Baire category in the space of maps gives simultaneous separation for
+  countably many pairs, hence an embedding. Taking K to be the Hilbert cube contradicts weak
+  infinite dimension. Local compactness and second countability then give σ-compactness.
+  Gleason and Palais (1957) proved that finite-dimensional locally path-connected
+  topological groups are Lie groups, hence locally compact.
