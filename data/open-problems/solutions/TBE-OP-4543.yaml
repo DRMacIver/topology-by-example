@@ -13,3 +13,4 @@ notes: >-
   Iterating the neighbourhood choice countably often and bounding the indices by regularity
   gives a basis by κ-additivity. The smaller neighbourhoods in a Nagata assignment satisfy
   the intersection condition needed for the iteration.
+  The same argument proves TBE-OP-3809, TBE-OP-4102 and TBE-OP-4542.

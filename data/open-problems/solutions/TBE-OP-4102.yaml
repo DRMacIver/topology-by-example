@@ -13,3 +13,5 @@ notes: >-
   Iterating the neighbourhood choice countably often and bounding the indices by regularity
   gives a basis by κ-additivity. The resulting clopen basis serves as a closed quasi-base in
   the definition of M₂.
+  The source already states this case, for κ-additive spaces, as a theorem. The question it
+  leaves open, without additivity, is TBE-OP-11753.

@@ -13,3 +13,5 @@ notes: >-
   Iterating the neighbourhood choice countably often and bounding the indices by regularity
   gives a basis by κ-additivity. A stratification provides the assignment using the
   singleton expansions. Strong zero-dimensionality is unnecessary.
+  In fact it is automatic here, by TBE-OP-4436. The source also asks this without
+  additivity, which is TBE-OP-11755 for uncountable κ.

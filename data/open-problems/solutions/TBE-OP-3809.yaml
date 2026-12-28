@@ -13,3 +13,4 @@ notes: >-
   Iterating the neighbourhood choice countably often and bounding the indices by regularity
   gives a basis by κ-additivity. The resulting clopen basis is a union of κ
   closure-preserving families of open sets.
+  The source also asks this without additivity, which is TBE-OP-11754.

@@ -3,30 +3,30 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11702,
+  "total_problems": 11705,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5564,
-      "C": 5072
+      "B": 5566,
+      "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 895,
-      "Type A (ZFC)": 10692,
+      "Type A (ZFC)": 10695,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4861,
+      "literature": 4864,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
     },
     "by_wave": {
       "Core": 7478,
-      "Wave 4 (Recent Progress/EGT/HSTT)": 634,
+      "Wave 4 (Recent Progress/EGT/HSTT)": 637,
       "Wave 1 (OPIT I & II)": 1175,
       "Wave 3 (Monographs)": 1027,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1381
+        "count": 1384
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 9
+        "count": 12
       }
     }
   },
@@ -110636,7 +110636,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
       "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
-      "status_notes": "A κ-stratification gives a clopen basis in κ closure-preserving families, hence the M₁ property. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "status_notes": "A κ-stratification gives a clopen basis in κ closure-preserving families, hence the M₁ property. The source asks this also without additivity, which is TBE-OP-11754, and for κ = ω, which is TBE-OP-0002. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 3803,
       "id": "TBE-OP-3809"
     },
@@ -118853,7 +118853,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
       "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
-      "status_notes": "The clopen basis constructed from the stratification is also a closed quasi-base. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
+      "status_notes": "The clopen basis constructed from the stratification is also a closed quasi-base. The source already states this case, with additivity assumed, as a theorem. Its open question drops additivity, and is TBE-OP-11753. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4096,
       "id": "TBE-OP-4102"
     },
@@ -130758,7 +130758,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
       "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
-      "status_notes": "The clopen basis follows from the stratification and κ-additivity alone. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "status_notes": "The clopen basis follows from the stratification and κ-additivity alone, and the strong zero-dimensionality assumed here is automatic by TBE-OP-4436. The source asks this for every infinite cardinal and without additivity. TBE-OP-11755 is the question without additivity for uncountable κ. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4519,
       "id": "TBE-OP-4542"
     },
@@ -130786,7 +130786,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
       "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
-      "status_notes": "The smaller neighbourhoods in a Nagata assignment yield a clopen basis in κ closure-preserving families. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "status_notes": "The smaller neighbourhoods in a Nagata assignment yield a clopen basis in κ closure-preserving families. The argument is the one used for TBE-OP-3809, TBE-OP-4102 and TBE-OP-4542. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4520,
       "id": "TBE-OP-4543"
     },
@@ -336014,6 +336014,106 @@
       "literature_search": "The source was read and one web search was made when the original entry was reviewed; it found no answer to this form.",
       "difficulty": "D3",
       "difficulty_reason": "Only countably compact spaces remain, and the argument for beta-normality does not apply directly."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 193,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Quasi-bases of linearly stratifiable spaces without additivity",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "If an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving quasi-base with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index"
+      ],
+      "origin_authors": [
+        "P. Nyikos",
+        "H.-C. Reichel",
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-4102.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4102, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source.",
+      "rank": 11706,
+      "id": "TBE-OP-11753",
+      "follow_up_to": "TBE-OP-4102",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "The argument for additive spaces uses open intersections of fewer than kappa open sets, which are not available here."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 200,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Bases of linearly stratifiable spaces without additivity",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "If an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving base with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index"
+      ],
+      "origin_authors": [
+        "J. G. Ceder",
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-3809.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3809, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source. A positive answer implies one for TBE-OP-11753.",
+      "rank": 11707,
+      "id": "TBE-OP-11754",
+      "follow_up_to": "TBE-OP-3809",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "A positive answer also settles the question for quasi-bases, which is itself open without additivity."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 208,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 75,
+      "tier": "C",
+      "statement_prose": "If X is strongly zero-dimensional and an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving base of clopen sets with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index",
+        "X is strongly zero-dimensional"
+      ],
+      "origin_authors": [
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-4542.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4542, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source. The source asks this for every infinite cardinal, including the first.",
+      "rank": 11708,
+      "id": "TBE-OP-11755",
+      "follow_up_to": "TBE-OP-4542",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "Strong zero-dimensionality separates zero sets by clopen sets but does not give closure-preserving families without additivity."
     }
   ],
   "legacy_points": {

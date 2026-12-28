@@ -141,4 +141,73 @@ def AllPowersAlphaNormalImpliesCompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T1Space X → (∀ κ : Type, IsAlphaNormal (κ → X)) → CompactSpace X
 
+/-- A `T₁` space is *stratifiable over* `κ` if every open set `U` has open sets `S α U`, for
+`α < κ`, whose closures lie in `U` and whose union is `U`, monotone in `U` and in `α`. No
+additivity is assumed. -/
+def IsStratifiableOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  T1Space X ∧ ∃ S : κ.ord.ToType → Set X → Set X,
+    (∀ α U, IsOpen U → IsOpen (S α U) ∧ closure (S α U) ⊆ U) ∧
+    (∀ U, IsOpen U → ⋃ α, S α U = U) ∧
+    (∀ α U W, IsOpen U → IsOpen W → U ⊆ W → S α U ⊆ S α W) ∧
+    (∀ α β U, IsOpen U → α ≤ β → S α U ⊆ S β U)
+
+/-- A space is *linearly stratifiable of cardinality* `κ` if `κ` is the least infinite cardinal
+over which it is stratifiable. -/
+def IsLinearlyStratifiableAt (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  ℵ₀ ≤ κ ∧ IsStratifiableOver κ X ∧
+    ∀ μ : Cardinal.{0}, ℵ₀ ≤ μ → μ < κ → ¬ IsStratifiableOver μ X
+
+/-- A linearly ordered family of sets is *linearly closure-preserving* if closure commutes with
+the union over every set of indices that is bounded above. -/
+def IsLinearlyClosurePreserving {X I : Type} [TopologicalSpace X] [LinearOrder I]
+    (B : I → Set X) : Prop :=
+  ∀ J : Set I, BddAbove J → closure (⋃ i ∈ J, B i) = ⋃ i ∈ J, closure (B i)
+
+/-- A linear order has a cofinal subset of order type `κ`. -/
+def HasCofinalOrderType (κ : Cardinal.{0}) (I : Type) [LinearOrder I] : Prop :=
+  ∃ c : κ.ord.ToType → I, StrictMono c ∧ ∀ i, ∃ α, i ≤ c α
+
+/-- `M₂` *over* `κ`: a regular `T₁` space with a linearly closure-preserving quasi-base having a
+cofinal set of order type `κ`. -/
+def IsMTwoOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧
+      ∀ (x : X) (U : Set X), IsOpen U → x ∈ U → ∃ i, x ∈ interior (B i) ∧ B i ⊆ U
+
+/-- `M₁` *over* `κ`: a regular `T₁` space with a linearly closure-preserving base having a cofinal
+set of order type `κ`. -/
+def IsMOneOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧ IsTopologicalBasis (range B)
+
+/-- `M₀` *over* `κ`: a regular `T₁` space with a linearly closure-preserving base of clopen sets
+having a cofinal set of order type `κ`. -/
+def IsMZeroOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧ IsTopologicalBasis (range B) ∧
+      ∀ i, IsClopen (B i)
+
+/-- Quasi-bases of linearly stratifiable spaces without additivity [encyclopedia-general-topology,
+e-13, p. 282; Type A (ZFC)]: if an uncountable regular cardinal `κ` is the least infinite cardinal
+over which `X` is stratifiable, is `X` an `M₂`-space over `κ`? -/
+def LinearlyStratifiableImpliesMTwo : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X], IsLinearlyStratifiableAt κ X → IsMTwoOver κ X
+
+/-- Bases of linearly stratifiable spaces without additivity [encyclopedia-general-topology,
+e-13, p. 282; Type A (ZFC)]: if an uncountable regular cardinal `κ` is the least infinite cardinal
+over which `X` is stratifiable, is `X` an `M₁`-space over `κ`? -/
+def LinearlyStratifiableImpliesMOne : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X], IsLinearlyStratifiableAt κ X → IsMOneOver κ X
+
+/-- Clopen bases of strongly zero-dimensional linearly stratifiable spaces without additivity
+[encyclopedia-general-topology, e-13, p. 282; Type A (ZFC)]: if `X` is strongly zero-dimensional
+and an uncountable regular cardinal `κ` is the least infinite cardinal over which `X` is
+stratifiable, is `X` an `M₀`-space over `κ`? -/
+def StronglyZeroDimLinearlyStratifiableImpliesMZero : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X],
+      StronglyZeroDimensional X → IsLinearlyStratifiableAt κ X → IsMZeroOver κ X
+
 end TopologyByExample.OpenProblems.SourceVariants
