@@ -5564,6 +5564,7 @@ public import TopologyByExample.Theorems.FixedPointAmbientApprox
 public import TopologyByExample.Theorems.FixedPointBoxes
 public import TopologyByExample.Theorems.FixedPointCommonChart
 public import TopologyByExample.Theorems.FixedPointDense
+public import TopologyByExample.Theorems.FixedPointExactArc
 public import TopologyByExample.Theorems.FixedPointExterior
 public import TopologyByExample.Theorems.FixedPointGraphIsotopy
 public import TopologyByExample.Theorems.FixedPointMeagre
