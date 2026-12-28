@@ -19,3 +19,11 @@ $$
 with no comparisons between them. Add incomparable minimal points
 $v_n$ for $n\in\mathbb N$, with $v_n<a_m$ and $v_n<b_m$ exactly
 when $n\le m$. Give the resulting order the upper set topology.
+
+## Description
+
+The space is [path connected](path-connected.md) and has a
+[point-finite base](point-finite-base.md). Its
+[first homology group](results/first-homology.md) is not finitely generated,
+although it has only
+[countably many regular open sets](countably-many-regular-open-sets.md).

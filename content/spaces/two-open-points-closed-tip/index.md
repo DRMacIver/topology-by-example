@@ -19,3 +19,11 @@ with tip $p$ and ordinal part $\omega_1$. Form its
 [extension by two isolated points](../../operators/two-open-points.md),
 adjoining $b_0,b_1$. Every open set meeting $X$ contains both $b_0,b_1$
 and has open trace on $X$. Every subset of the added pair is open.
+
+## Description
+
+The added points are isolated and
+[dense](../../theorems/two-open-points-dense-isolated-points.md). Every
+neighbourhood of $p$ contains a loop that is not contractible in the whole
+space, so the space is
+[not semilocally simply connected](semilocally-simply-connected.md).
