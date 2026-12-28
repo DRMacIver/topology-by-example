@@ -13,7 +13,7 @@ from topology_by_example.content import expand_rule, load_content
 from topology_by_example.pair_coverage import (
     Answer, Theory, _ConditionalProfiles, _consistency, _extra_facts, _measurable_examples,
     _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
-    link_open_questions, named_profiles, record, write_csv,
+    link_open_questions, named_profiles, recipes, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -148,6 +148,27 @@ def test_named_sum_without_a_carrier_uses_both_operands_and_their_requirements()
     c.spaces['s001'].requires = ()
     c.operators['sum'].stub = True
     assert 'pair' not in dict(named_profiles(c))
+
+
+def test_extra_recipes_require_joint_consistency_and_stay_out_of_zfc():
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    c.slices.clear()
+    refs = [SimpleNamespace(note='consistency'), SimpleNamespace(note='consistency of the negation')]
+    for axiom in ('a', 'b'):
+        c.axioms[axiom] = SimpleNamespace(id=axiom, references=refs)
+    large = ('measurable cardinal',)
+    expr = 'sum(first,second)'
+    extra = [(('a',), expr), (('~a',), 'second'), (large, 'sum(first,large)')]
+    assert recipes(c, extra) == {key: {value} for key, value in extra}
+    for invalid in ((), ('bad',), ('a', 'a'), ('a', '~a'), ('a', 'b'), ('a', *large)):
+        with pytest.raises(ValueError):
+            recipes(c, [(invalid, expr)])
+    with pytest.raises(ValueError, match='syntax'):
+        recipes(c, [(('a',), 'sum(')])
+    v, rules = canonical_rules(c)
+    with closing(Theory(v, rules)) as theory:
+        with pytest.raises(ValueError, match='No witness for operand first'):
+            constructions(c, theory, {'second': set()}, [expr], ('~a',))
 
 
 def test_nested_recipe_uses_theory_and_checks_arity_and_existence():

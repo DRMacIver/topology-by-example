@@ -382,8 +382,13 @@ def supplemental_rules(variables, profiles, directory):
     return clauses
 
 
-def recipes(content):
-    """Unconditional and conditional study witnesses, deduplicated by hypothesis."""
+_MEASURABLE = ('measurable cardinal',)
+
+
+def recipes(content, conditional_extra=()):
+    """Study and extra witnesses, kept separate for each set of hypotheses."""
+    from .construction_queries import parse_recipe
+    from .content import axiom_closure, consistency_covered
     from .sparse_studies import solution_ids
     result = defaultdict(set)
     for study in content.slices.values():
@@ -394,6 +399,17 @@ def recipes(content):
                     result[()].add(key)
             for row in study.sparse.conditional_recipes:
                 result[tuple(sorted(row.axioms))].add(row.recipe)
+    for requirements, key in conditional_extra:
+        context = tuple(sorted(requirements))
+        if context != _MEASURABLE:
+            if (not context or len(set(context)) != len(context)
+                    or any(lit.removeprefix('~') not in content.axioms for lit in context)):
+                raise ValueError(f'Invalid assumptions for {key}: {context}')
+            axioms = axiom_closure(content, context)
+            if any('~' + a in axioms for a in axioms) or not consistency_covered(content, context):
+                raise ValueError(f'No joint consistency for {key}: {context}')
+        parse_recipe(key)
+        result[context].add(key)
     return result
 
 
@@ -590,7 +606,7 @@ def _measurable_examples(content):
     return examples
 
 
-def _measurable_profiles(content, theory, profiles):
+def _measurable_profiles(content, theory, profiles, extra=()):
     """Build in the measurable context without leaking the operands into ZFC."""
     examples = _measurable_examples(content)
     recipes = {
@@ -601,6 +617,7 @@ def _measurable_profiles(content, theory, profiles):
         'product(circle,existence-indiscrete-above-measurable)',
         'attached-lines(existence-cofinite-above-measurable)',
     }
+    recipes.update(extra)
     return examples | constructions(content, theory, profiles | examples, recipes)
 
 
@@ -614,7 +631,7 @@ def _counting_rules(variables, cnf):
 
 
 def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None,
-             counting=None, conditional=True):
+             counting=None, conditional=True, conditional_extra=()):
     """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs.
 
     Supply the counting CNF to include its checked facts (e.g. finite-space
@@ -632,7 +649,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
     possible, excluded = catalogue_evidence(content, variables, profiles, rules)
     if counting is not None:
         rules.extend(_counting_rules(variables, counting))
-    expressions = recipes(content)
+    expressions = recipes(content, conditional_extra)
+    large = expressions.pop(_MEASURABLE, ())
     expressions[()].update(extra)
     answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
     with closing(_joint_theory(content, variables, rules, guards)) as theory:
@@ -651,8 +669,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         small = variables['below-measurable']
         # The two directions of BelowMeasurable.iff_no_measurable_subset. The
         # existence of a measurable cardinal has no relative consistency claim.
-        record(remaining, theory, _measurable_profiles(content, theory, profiles),
-               'measurable cardinal', check_exclusions=False)
+        record(remaining, theory, _measurable_profiles(content, theory, profiles, large),
+               _MEASURABLE[0], check_exclusions=False)
         closed = {k: theory.consequences(profiles[k], k) for k in keys}
         index = _ConditionalProfiles(theory, closed, support)
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
