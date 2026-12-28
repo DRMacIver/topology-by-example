@@ -309,8 +309,8 @@ theorem RealNames.exists_code {h : ZFSet.{u}} (hh : h ∈ St hG B.index_top)
     have h1 := hN h2
     have h3 := powersetIn_mem (omega_mem (M := St hG B.index_top))
     exact sep_mem_of_definable (by zfdef) (hN hD)
-  obtain ⟨τ, hτ, -, hτv⟩ := exists_ocaNames_stage B.index_top (fun _ h ↦ h) (res_gen hG B.index_top)
-    hD hYm ZFSet.sep_subset
+  obtain ⟨τ, hτ, -, hτv⟩ := exists_ocaNames_stage (hBookM := B.mem) (hBookFunc := B.func)
+    B.index_top (fun _ h ↦ h) (res_gen hG B.index_top) hD hYm ZFSet.sep_subset
   obtain ⟨hτM, hτf⟩ := (mem_ocaNames hD).mp hτ
   have hd : Definable2 M.carrier (fun i η ↦ ∃ r ∈ ocaNamesT M.carrier, ZFSet.pair η r ∈ E ∧
       ∀ n ∈ (ZFSet.omega : ZFSet.{u}), ∀ v ∈ cntSubsetsIn M.carrier
@@ -382,8 +382,9 @@ theorem RealNames.realAt_stage (hα : α ∈ aleph2In M.carrier)
   simp only [realAt, ZFSet.mem_sep]
   refine and_congr_right fun hn ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
   have h1 := hs.mem_fsDomain codeIndex_mem hr hα (pair_empty_mem_codeIndex hn) ht
-  rw [mem_gs hG, mem_gs hG, and_iff_left h1,
-    and_iff_left (domain_mono B.index_top (B.index_lt hα) (B.index_subset (B.index_lt hα)) h1)]
+  rw [mem_gs hG, mem_gs hG]
+  have h2 := domain_mono B.index_top (B.index_lt hα) (B.index_subset (B.index_lt hα)) h1
+  exact (and_iff_left h1).trans (and_iff_left h2).symm
 
 /-- **Reals of a closed stage.** At a closed stage of uncountable cofinality the subsets of `ω`
 are given by the names with numbers below the stage. -/
@@ -396,8 +397,8 @@ theorem RealNames.exists_realAt_stage (hα : α ∈ aleph2In M.carrier)
   have hαs := B.index_subset (B.index_lt hα)
   have hY : ZFSet.sep (fun p ↦ ∃ n ∈ X, p = ZFSet.pair n ∅) codeIndex ∈ St hG (B.index_lt hα) :=
     sep_mem_of_definable (by zfdef) (ground_subset hG _ hc)
-  obtain ⟨r, hr, hrα, hrv⟩ := exists_ocaNames_stage (B.index_lt hα) hαs (res_gen hG (B.index_lt hα))
-    hc hY ZFSet.sep_subset
+  obtain ⟨r, hr, hrα, hrv⟩ := exists_ocaNames_stage (hBookM := B.mem) (hBookFunc := B.func)
+    (B.index_lt hα) hαs (res_gen hG (B.index_lt hα)) hc hY ZFSet.sep_subset
   obtain ⟨β, hβ, hs⟩ := exists_suppIn_of_countablyBounded hα hb hr hrα
   obtain ⟨γ, hγ, hβγ, h⟩ := hcl β hβ
   have hγo := isOrdinal_aleph2In.mem (hαs hγ)

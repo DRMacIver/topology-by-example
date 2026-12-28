@@ -63,7 +63,7 @@ private theorem presents_iff (hβ : β ∈ aleph2In M.carrier) {G : Set ZFSet.{u
   have hm (x : ZFSet.{u}) : x ∈ B.rel hβ G ↔
       x ∈ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
       ∃ t ∈ apply (apply B.f β) x, t ∈ genericSet (B.poset (B.index_lt hβ)) G := by
-    rw [rel, fsEvalRel, ZFSet.mem_sep]
+    rw [rel_standard, fsEvalRel, ZFSet.mem_sep]
   constructor
   · rintro ⟨R, hR, hh, h⟩
     have eq : R = B.rel hβ G := ZFSet.ext fun x ↦

@@ -165,7 +165,7 @@ theorem _root_.TopologyByExample.Forcing.Book.exists_rel_name (B : Book M)
   change val G (P.relationName X R) = _
   rw [ForcingPoset.val_relationName hG]
   ext x
-  rw [ForcingPoset.mem_readRelation hG.subset, Book.rel, fsEvalRel, ZFSet.mem_sep]
+  rw [ForcingPoset.mem_readRelation hG.subset, Book.rel_standard, fsEvalRel, ZFSet.mem_sep]
   refine and_congr_right fun h ↦ ?_
   simp only [R, pair_mem_pairSep, mem_genericSet hG.subset]
   exact ⟨fun ⟨p, hp, _, _, ht⟩ ↦ ⟨p, ht, hp⟩, fun ⟨p, ht, hp⟩ ↦
