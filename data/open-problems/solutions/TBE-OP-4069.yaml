@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4069
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BinaryBranches.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  The binary branches of length κ with the initial segment topology form a hereditarily
+  paracompact Hausdorff space. Under GCH there are at most κ basic sets and the weight is κ.
+  This leaves open existence for all κ without the cardinal arithmetic hypothesis.

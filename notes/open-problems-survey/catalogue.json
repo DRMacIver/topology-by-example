@@ -10468,7 +10468,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §13, p. 48; also encyclopedia-general-topology, a-3 §6, p. 16",
       "axioms_or_forcing_note": "De Groot's stronger question o(X) = 2^κ is independent of ZFC (Roitman), whereas whether o(X)^{ℵ_0} = o(X) holds for every infinite Hausdorff space remains open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The countable power identity holds under GCH. The general ZFC question remains open.",
       "rank": 254,
       "id": "TBE-OP-0254"
     },
@@ -50477,7 +50477,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 3, pp. 11-12",
       "axioms_or_forcing_note": "h <= par_GP <= min(b, s) in ZFC; whether par_GP < min(b, s) is consistent remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Equality holds under CH. The consistency of strict inequality remains open.",
       "rank": 1666,
       "id": "TBE-OP-1666"
     },
@@ -50799,7 +50799,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §12, p. 49",
       "axioms_or_forcing_note": "Holds for strongly Hausdorff / regular spaces (Juhász Theorem 12.5), for κ > c in ZFC, and for κ ≤ c under MA (Theorem 12.6); open in ZFC for arbitrary Hausdorff spaces with κ ≤ c.",
-      "status_notes": "Open in ZFC for Hausdorff spaces when κ ≤ c.",
+      "status_notes": "The strong limit case gives a positive answer under GCH. The Hausdorff case at countable cofinality remains open in ZFC when κ ≤ c.",
       "rank": 1677,
       "id": "TBE-OP-1677"
     },
@@ -50826,7 +50826,7 @@
       "source_id": "juhasz-1980-cardinal",
       "locator": "Ch. 4, p. 102",
       "axioms_or_forcing_note": "Open in ZFC; Juhasz resolved the corresponding sup = max problem for hL and (with Kunen-Roitman above c) for s at countable cofinality, leaving hd in T2 spaces open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under GCH the space itself attains its hereditary density. The ZFC question remains open.",
       "rank": 1678,
       "id": "TBE-OP-1678"
     },
@@ -62702,7 +62702,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §12, p. 48; Ch. 2 (Juhász), §8, p. 108",
       "axioms_or_forcing_note": "Holds at every singular strong limit cardinal (Juhász Theorem 12.3) and at countable cofinality (Theorem 12.5); Roitman's counterexample at ℵ_{ω_1} is zero-dimensional T_2 but noncompact, leaving the compact T_2 case open.",
-      "status_notes": "Open in ZFC when κ is a non-strong-limit singular cardinal of uncountable cofinality.",
+      "status_notes": "The strong limit case gives a positive answer under GCH. The ZFC question remains open at non-strong-limit singular cardinals of uncountable cofinality.",
       "rank": 2098,
       "id": "TBE-OP-2098",
       "difficulty": "D4",
@@ -62790,7 +62790,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2, p. 108",
       "axioms_or_forcing_note": "Open in ZFC; Roitman showed failure is consistent when c >= aleph_{omega_1}, while the regime 2^{aleph_0} < mu remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under GCH the spread is attained by the strong limit argument. The ZFC question above the continuum remains open.",
       "rank": 2101,
       "id": "TBE-OP-2101"
     },
@@ -86790,7 +86790,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, §1.3 Problem 2, p. 124",
       "axioms_or_forcing_note": "ZFC (cardinal inequality for compact radial spaces)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether density is always bounded by the successor of cellularity in compact radial spaces.",
+      "status_notes": "Under GCH the density of a compact radial Hausdorff space is at most the successor of its cellularity. The ZFC question remains open.",
       "rank": 2953,
       "id": "TBE-OP-2953"
     },
@@ -117914,7 +117914,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A15, p. 8",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems A15, p. 8; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "The initial segment topology on the binary branches gives an example at every infinite cardinal under GCH. The ZFC question remains open.",
       "rank": 4063,
       "id": "TBE-OP-4069"
     },
