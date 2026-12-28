@@ -47583,7 +47583,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(a), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Under V = L the implication holds because DIA fails, both with the catalogue coding topology induced by t on ℕ → ℕ and with ordinary Baire space. The catalogue coding makes every topology with two indistinguishable points projective, and an informal argument, not checked in Lean, then refutes the stated axiom in ZFC. A faithful version should use ordinary Baire space and Hausdorff spaces. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Example 21, give an analytic remotely sequential non-sequential group with k_ω sequential coreflection, which answers the source’s question negatively.",
       "rank": 1562,
       "id": "TBE-OP-1562"
     },
@@ -47612,7 +47612,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(b), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, prove the implication from strong grooming under large cardinals using a stronger dichotomy.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, prove the implication from strong grooming under large cardinals using a stronger dichotomy. Under V = L the implication holds because DIA fails, both with the catalogue coding topology and with ordinary Baire space. As explained at TBE-OP-1562, the stated axiom appears to be refutable in ZFC because of the coding topology. Whether a faithful form of DIA alone gives the conclusion was not determined.",
       "rank": 1563,
       "id": "TBE-OP-1563",
       "difficulty": "D4",
@@ -55138,9 +55138,9 @@
         "Lorenz J. Halbeisen"
       ],
       "source_id": "halbeisen-2025-combinatorial-set-theory",
-      "locator": "Ch. 26, Related Result 184, p. 564",
-      "axioms_or_forcing_note": "Analogous Delta^1_2 vs Sigma^1_2 questions for Baire property and Lebesgue measurability were settled by Judah-Shelah, whereas the Ramsey case remains open.",
-      "status_notes": "Surviving open problem.",
+      "locator": "Ch. 26, Related Result 184, p. 560",
+      "axioms_or_forcing_note": "Halbeisen records both the equivalence of Δ¹₂ and Σ¹₂ Ramsey regularity and its failure in L, citing Judah and Shelah, Theorem 2.7 and Lemma 2.2.",
+      "status_notes": "Under V = L there is a Δ¹₂ set that is not completely Ramsey, so the implication holds there by failure of its premise. The implication is a theorem of ZFC due to Judah and Shelah (Δ¹₂-sets of reals, 1989, Theorem 2.7), as Halbeisen records in Related Result 184. It has not been formalised here.",
       "rank": 1830,
       "id": "TBE-OP-1830"
     },
