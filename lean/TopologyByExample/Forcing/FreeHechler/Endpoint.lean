@@ -1,0 +1,68 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.FreeHechler.Iteration
+import TopologyByExample.Forcing.FreeHechler.NoQ
+import TopologyByExample.Forcing.FreeHechler.Souslin
+import TopologyByExample.Forcing.FreeHechler.Splitting
+
+/-!
+# Free or bounded sets with small splitting and large bounding
+
+In the mixed iteration the Hechler stages raise the bounding and covering numbers. The free
+set stages give free or bounded sets, hence also Souslin's hypothesis. Pairs of filters
+agreeing on a countable elementary submodel keep the splitting number small and rule out
+uncountable Q-sets.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing.UniverseProfile
+
+open TransitiveModel Hechler
+
+/-- Free or bounded sets are consistent with Souslin's hypothesis, no uncountable Q-sets,
+`𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_hechler_noTree_freeOrBounded :
+    ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
+  obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
+  obtain ⟨B, A, h, hg, hcof, hf⟩ := Book.exists_free_hechler M hGCH
+  obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
+  have hF := hf G hG
+  have hT := hF.not_existsBinarySouslinTreeIn
+  have hQ := h.noQ hg hG
+  have hs := h.splitting hg hG
+  obtain ⟨X, hX, hx⟩ := exists_eventuallySplits (gchIn_implies_chIn hGCH)
+  obtain ⟨hb, hcov⟩ := HechlerSouslin.not_bounding_and_not_meagreCovering M B.mem B.func
+    hX hx hcof hG
+  obtain ⟨hc, hp⟩ := B.cardinals_of_not_meagreCovering hGCH hG hcov
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
+  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
+  have hB := not_borelIn_of_not_meagreCoveringEqAleph1In hcov
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  have hcell : (withoutTree false true true true true true false false).Cell
+      (M.extend _ hG).carrier := by
+    constructor <;> simp [withoutTree, withTree, *]
+  exact ⟨M.extend _ hG, holds_of_cell hcell (by simp [withoutTree, hT])
+    (by simp [withoutTree, withTree, hQ]) (tower hQ) rfl rfl, hc, hF⟩
+
+assert_standard_axioms exists_hechler_noTree_freeOrBounded
+
+end TopologyByExample.Forcing.UniverseProfile

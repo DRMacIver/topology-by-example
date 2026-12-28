@@ -34,6 +34,9 @@ question asks for a single witness or an exclusion of each assignment.
   between model statements and what can be read from them.
 * **Separation.** Try the [small support argument](parcels/support-separation.md)
   for models with random reals and no Souslin tree.
+  Check [agreement of generic filters](parcels/separation.md) for other iterations.
+* **Closed partitions.** [Compare](parcels/partition.md) the topology of the interval
+  with the set-theoretic coding by trees.
 
 ## Reaping
 
@@ -51,8 +54,27 @@ conclusion. Its three fields give failure of grouping, approximation
 and small hitting. The extra reaping conclusion can be inferred for
 particular models using these rules when the hypotheses hold there.
 
-These are research targets. The two poset arguments and the anticipated
-coverage are unverified at the outset. The coordinator owns shared interfaces,
+## Free sets and Hechler reals
+
+The plain profile of cell 5 with no Souslin tree now has a
+[free-or-bounded model](../../../lean/TopologyByExample/Forcing/FreeHechler/Endpoint.lean).
+If a thin tree were Souslin, an uncountable free set would be an
+antichain, and an uncountable bounded set would be a chain, since every
+pair of its points has a common strict upper bound. Thus separate
+tree-destroying stages are unnecessary.
+
+The central abstraction is
+[`Book.Coupling`](../../../lean/TopologyByExample/Forcing/HechlerSplitting/Coupling.lean).
+The caller describes how to extend two filters together by one stage
+and which restrictions the conditions must satisfy. The limit argument
+applies both to the original coded Hechler forcings and to iterations
+mixing free sets and Hechler reals. Presentations of the individual
+orders suffice for the splitting and Q-set arguments. The enumeration
+of all thin relations still uses cardinal arithmetic in the ground.
+
+## Organisation
+
+The coordinator owns shared interfaces,
 model records, the per-profile report, integration and validation. For each
 parcel give a short mathematical argument first, then check the original
 claim against the compiled library. Reuse existing models, preserve their
