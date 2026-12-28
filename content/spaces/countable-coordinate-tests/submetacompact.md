@@ -24,4 +24,4 @@ Extend this row to a function $h:C\to\mathbb N$. At every stage
 $n$ the test $t(p,h)$ belongs to $V_{n,r}$ for all $r$ choosing
 that row. For fixed $n$ these sets are distinct, as each contains
 only one foot. Thus the test belongs to uncountably many members
-of every refinement in the sequence.
+of every refinement in the sequence. $\blacksquare$

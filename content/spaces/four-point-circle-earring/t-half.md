@@ -7,4 +7,4 @@ lean: TopologyByExample.FiniteCircleEarring.tHalf
 
 The singletons $\{a_n\}$ and $\{b_n\}$ are open. The singleton of
 $o$ and each $\{p_n\}$ are closed, since their complements are
-cofinite and contain all $a_k$ and $b_k$.
+cofinite and contain all $a_k$ and $b_k$. $\blacksquare$

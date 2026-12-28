@@ -11,4 +11,4 @@ interval and the unit square are locally path connected, so loops
 and based homotopies between them in the coarser topology are
 [continuous also in the original topology](results/maps.md).
 The original bouquet has a
-[fundamental group that is not finitely generated](../four-point-circle-earring/finitely-generated-fundamental-group.md).
+[fundamental group that is not finitely generated](../four-point-circle-earring/finitely-generated-fundamental-group.md). $\blacksquare$

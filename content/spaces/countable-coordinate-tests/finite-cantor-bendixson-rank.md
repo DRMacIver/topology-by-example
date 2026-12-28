@@ -7,4 +7,4 @@ lean: TopologyByExample.CoordinateTests.finiteRank
 
 The first derivative is contained in the set of feet. This subspace
 is discrete since $U(r,\varnothing)$ meets it only at $x_r$.
-Thus the second derivative is empty.
+Thus the second derivative is empty. $\blacksquare$
