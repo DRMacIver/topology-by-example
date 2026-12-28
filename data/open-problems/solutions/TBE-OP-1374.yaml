@@ -1,13 +1,28 @@
 problem_id: TBE-OP-1374
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparableExtentAndRadiality.op1374"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 30
-notes: >-
-  The Model 7a plane over a Q-set admits a countable dense star kernel for every open cover and has a closed discrete boundary of size ℵ₁. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparableExtentAndRadiality.op1374"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 30
+    notes: >-
+      The Model 7a plane over a Q-set admits a countable dense star kernel for every open cover and has a closed discrete boundary of size ℵ₁. Consistency of nonexistence remains open.
+  - resolution: proved
+    date: '2026-12-27'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Matveev.op1374
+    points: 30
+    notes: >-
+      Yes in ZFC. The space for TBE-OP-1383 consists of countably many compact cube layers
+      and a closed discrete boundary of cardinality continuum. It is normal and even
+      discretely star-Lindelöf. This removes the earlier Q-set assumption. Existence is
+      therefore a theorem of ZFC, so the direction left open by the earlier half award is
+      settled: nonexistence is not consistent.

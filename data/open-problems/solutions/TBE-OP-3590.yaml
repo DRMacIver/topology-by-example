@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3590
+resolution: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TightContinuity.op3590
+points: 60
+notes: >-
+  For separately continuous f on a product X × Y of feebly compact spaces with Y countably
+  tight and regular target, prove strong quasicontinuity. Countable tightness and open
+  accumulation in X separate ultrafilter traces of open sets with disjoint closures. Open
+  accumulation in Y then precludes a triangular array witnessing failure. Apply this to the
+  reversed multiplication and use the group criterion in Lucas Wiman's proof of TBE-OP-3592.
+  The group criterion is the one formalised for TBE-OP-3592, following E. Reznichenko,
+  arXiv:2611.04891. The k-space case, TBE-OP-3591, stays open.

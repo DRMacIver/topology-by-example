@@ -5,6 +5,10 @@ hypotheses: [compact, t2, small-diagonal, cardinality-aleph-one]
 conclusion: metrizable
 status: lean
 lean: TopologyByExample.SmallDiagonal.metrizable_of_aleph_one
+references:
+- source: dow-pavlov-2006
+  locator: Proposition 4
+  note: The authors attribute the result for weight at most $\aleph_1$ to Hušek.
 ---
 ## Statement
 

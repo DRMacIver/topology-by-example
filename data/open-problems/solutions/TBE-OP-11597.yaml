@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11597
+resolution: equivalent
+equivalent_to: TBE-OP-2637
+negated: true
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CdhWithoutPaths.op11597_iff_not_op2637
+points: 240
+notes: >-
+  Each component of a separable CDH space is CDH. Under a positive answer
+  to Fitzpatrick and Zhou, each component of a pathless Polish CDH space
+  would therefore be locally connected, hence a singleton. Total
+  disconnectedness implies total separation in this setting. Conversely,
+  a connected Polish CDH counterexample to local connectedness must be
+  punctiform by the homogeneous CDH criterion, so it witnesses TBE-OP-11597.

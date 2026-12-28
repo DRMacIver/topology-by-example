@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2862
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakPair.op2862
+points: 60
+notes: >-
+  No in ZFC. This answers Dikranjan and Megrelishvili, Minimality Conditions
+  in Topological Groups, Question 3.4, p. 244. Pair two copies of the
+  countably generated Boolean vector space with the same pair given the
+  coordinate topology. The resulting Heisenberg group is minimal by a
+  compact set of commutator tests. The inverse image of the graph of
+  (x,y) ↦ (y,0) is closed and super-normal. Erasing y from the discrete
+  row gives a continuous injective homomorphism of this subgroup which
+  fails to be an embedding.
