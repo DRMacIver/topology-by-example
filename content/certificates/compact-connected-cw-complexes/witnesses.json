@@ -1540,6 +1540,10 @@
     {
       "recipe": "triangle-fibre-product-manifold",
       "pattern": "0000110001101001011"
+    },
+    {
+      "recipe": "five-letter-surface-bundle",
+      "pattern": "0000110001000001010"
     }
   ]
 }
