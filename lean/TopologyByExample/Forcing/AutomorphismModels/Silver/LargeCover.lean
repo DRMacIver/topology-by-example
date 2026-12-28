@@ -12,12 +12,9 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.PairRows
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
-import TopologyByExample.Forcing.Constructible.DiamondStat.Model
-import TopologyByExample.Forcing.FilterLaver.StepFilled
 import TopologyByExample.Forcing.MergingFamilies.Schedule
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.SplittingTrees.Catching
-import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 
 /-!
 # Trivial automorphisms and filled pointed families with a Q-set
@@ -46,17 +43,7 @@ private theorem exists_trivial_of_largeCover (s n sh : Bool) (h : n = false → 
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
       MergeTree.PointedFilledIn N.carrier ∧ UnseparatedStepsIn N.carrier ∧
       (sh = true → SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier) := by
-  obtain ⟨M, hL, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
-  have hM : IsGround M.carrier false :=
-    ⟨hD, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
-  have hd := diamondStatIn_of_satisfies_axL hL
-  obtain ⟨U, disj, hu⟩ := exists_disjoint_guesses hd
-  obtain ⟨F⟩ := FarRelationRows.exists_book M hd
-  obtain ⟨g, hg, hgg, hG2⟩ := (hu 2).2.2
-  let B : FarRelationRows.Book M := { F with g := g, g_mem := hg, guessing := hgg }
-  obtain ⟨g', hg', hgg', hG3⟩ := (hu 3).2.2
-  obtain ⟨b, hb, -, hguess⟩ := FilterLaver.Iteration.exists_stationary_book_on hGCH hg' hgg' hG3
-  obtain ⟨I, hI⟩ := MergeTree.exists_isMerger (hasDefinableChoice_of_axL hL) hb
+  obtain ⟨M, hM, U, disj, hu, B, _, I, hG2, hguess, hI⟩ := MergeTree.exists_books.{u} 2 3
   let A := mix (silverSpec M) (mix (cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (I.spec aleph2In_mem isOrdinal_aleph2In) (hu 1).1) (hu 0).1
   have hpic : Supplies A (fun N Q ↦ IsPicIn N.carrier Q) :=
@@ -78,7 +65,7 @@ private theorem exists_trivial_of_largeCover (s n sh : Bool) (h : n = false → 
     hlim ξ hξ (isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
       (hsub (TransitiveModel.trans aleph2In_mem hξ)) h) (disj i 2 hi ξ ht)
   refine ⟨_, hp, hc, automorphismsInducedIn_of_silver hAll hM.ch he.stage hG
-    (hu 0).2.1 (hu 1).2.1 (fun ξ hξ ht h ↦ ?_) (fun ξ hξ ht h ↦ ?_),
+    (hu 0).2 (hu 1).2 (fun ξ hξ ht h ↦ ?_) (fun ξ hξ ht h ↦ ?_),
     hI.pointedFilledIn hguess hAll hM.ch hsmall (fun α hα hl ht ↦ ?_) hG
       (continuumEqAleph2In_implies_not_chIn hc),
     unseparatedStepsIn_of_keepsEscape hAll hM.ch he hG, hpoints⟩

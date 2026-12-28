@@ -99,15 +99,13 @@ theorem exists_qSet_largeCover_reserved (hM : IsGround M.carrier false)
   have hesc : Supplies S fun N Q ↦ KeepsEscape N.carrier Q :=
     supplies_mix _ (hJR.mono fun _ _ h ↦ h.keepsEscape)
       (supplies_mix _ hRE (hAr.mono fun _ _ h ↦ h.keepsEscape))
-  refine ⟨S, hAll, hSm, fun β hf ↦ ?_, hesc,
+  exact ⟨S, hAll, hSm, sameStage_of_not_isFree hb hB, hesc,
     fun _ hA hC hR hJ ↦ supplies_mix _ (supplies_mix _ (hJ D b hb) hC) (supplies_mix _ hR hA),
     G, hG,
     holds_qSet_largeCover_of_stages hAll hM.ch hG hQ htree hbnd hsplit h
       (hB.cofinally_uncoded hb (supplies_cohen_addsCohen M _ _))
       (hB.cofinally_mixed hb (tasks_mem hb) (fun β _ ↦ SameStage.refl A β)
         hB.isClearBook.notMem_tasks (.inl hR')) hrows⟩
-  exact (SameStage.mix_right _ fun hx ↦ hf (hB.isFree_of_mem_tasks hx)).trans
-    (.mix_right _ fun hx ↦ hf (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx).1).2)
 
 open FarRelationRows hiding withTree
 
@@ -130,8 +128,7 @@ theorem exists_qSet_largeCover_points_extension (hM : IsGround M.carrier false)
           (sh = true → SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
             SeqCompactPointsFullIn (finalModel hG).carrier) := by
   let T := if sh then reserved B (smallTreeSpec M) else A
-  have hW := sdiff_mem (limits_mem (M := M)) hU
-  let X := mix A T hW
+  let X := besidePoints A B hU sh
   have ht : Supplies T (fun N Q ↦ IsPicIn N.carrier Q) ∧
       (Supplies T fun N Q ↦ RowPreserving N.carrier Q) ∧ Iterand.HasSmallNames T := by
     cases sh
@@ -141,21 +138,13 @@ theorem exists_qSet_largeCover_points_extension (hM : IsGround M.carrier false)
   have hs (he : sh = false) : Supplies X PreservesSouslin := by
     subst sh
     exact supplies_mix _ hAS hAS
-  have hf (he : sh = true) (β) (hβ : IsFree M β) : SameStage X (smallTreeSpec M) β := by
-    subst sh
-    exact (SameStage.mix_right hW fun h ↦ hβ.1.1 (ZFSet.mem_sdiff.mp h).1).trans
-      (sameStage_reserved hβ)
+  have hf (he : sh = true) (β) (hβ : IsFree M β) : SameStage X (smallTreeSpec M) β :=
+    besidePoints_free hU he β hβ
   obtain ⟨S, hAll, hSm, hstage, hesc, -, G, hG, hp, hc⟩ :=
     exists_qSet_largeCover_reserved hM s n sh h (supplies_mix _ hAp ht.1)
       (supplies_mix _ hAr ht.2.1) (.mix _ ha ht.2.2) hs hf
-  refine ⟨S, hAll, hSm, ?_, hesc, G, hG, hp, hc, ?_⟩
-  · intro α hα hl hu
-    have hx : α ∈ limits M :=
-      ZFSet.mem_sep.mpr ⟨hα, fun y hy ↦ ⟨_, hl.2.2 y hy, ZFSet.mem_insert _ _⟩⟩
-    exact (hstage _ fun hf ↦ hf.1.1 hx).trans (.mix_left _ (ZFSet.mem_sdiff.mpr ⟨hx, hu⟩))
-  · rintro rfl
-    refine (usesPoints_of_reserved_on isFiller_smallTree hB ?_).last hAll (hM.gch rfl) hSm hG
-    exact fun β hβ hu ↦ (hstage _ hβ).trans (.mix_right _ fun hx ↦
-      (ZFSet.mem_sdiff.mp hx).2 (hu (ZFSet.mem_sdiff.mp hx).1))
+  obtain ⟨hl, hpoints⟩ := besidePoints_stages hU hB hstage
+  exact ⟨S, hAll, hSm, hl, hesc, G, hG, hp, hc,
+    fun h ↦ (hpoints h).last hAll (hM.gch rfl) hSm hG⟩
 
 end TopologyByExample.Forcing.FarQSetRows

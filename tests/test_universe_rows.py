@@ -629,7 +629,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15904, "ordinary": 5, "checked": 1091, "paper": 140,
+        "lean": 15906, "ordinary": 5, "checked": 1089, "paper": 140,
         "excluded": 3629, "undetermined": 2631,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
