@@ -629,12 +629,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15906, "ordinary": 5, "checked": 1089, "paper": 140,
-        "excluded": 3629, "undetermined": 2631,
+        "lean": 15911, "ordinary": 2, "checked": 1088, "paper": 140,
+        "excluded": 3629, "undetermined": 2630,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 900
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 436
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 899
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 435
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -686,7 +686,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 855}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 853}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

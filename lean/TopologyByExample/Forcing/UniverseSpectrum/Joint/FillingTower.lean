@@ -31,6 +31,8 @@ universe u
 
 namespace TopologyByExample.Forcing.Signed
 
+open TransitiveModel
+
 theorem builds_filling_automorphism :
     CTM.Builds Ground.{u} fun N ↦ FillingResult N ∧ NontrivialAutomorphismIn N.carrier := by
   refine CTM.Builds.single fun M hg ↦ ?_
@@ -49,7 +51,9 @@ theorem builds_filling_automorphism :
   obtain ⟨B, ht, hBs, hB⟩ := MixedTower.exists_active_book hg.1 ok hT hU
   refine CTM.Next.of_change M (B.poset B.index_top) (fun h ↦ h.1.not_ch hCH) fun _ hG ↦ ?_
   refine ⟨?_, MixedTower.nontrivialAutomorphismIn hG hT ok hD ht⟩
-  exact filling_values B hg.1 hf hff hrec
+  refine FillingResult.of_output (B := B) hf hff hG ?_
+  exact Filling.output_of_book (hg.1 _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
+    hf hfi hrec B
     (fun _ hα ↦ MixedTower.fillsRel_stages ok ht hfi hfill
       (fun β hβ hn hg ↦ (hBs β hβ hn hg).choose_spec.2) hα) hB hG
 
@@ -69,5 +73,13 @@ theorem exists_largeTowerNumber_noTree_nontrivialAutomorphism :
     ∃ N : CTM.{u}, (largeTowerNumber true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
   (Signed.byRecipe Signed.builds_largeTowerNumber_noTree_nontrivialAutomorphism).exists_model
+
+/-- The filling axiom holds in the very same model as the automorphism. -/
+theorem exists_largeTowerNumber_noTree_filling :
+    ∃ N : CTM.{u}, (largeTowerNumber true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier ∧
+      FillingMartinAxiomIn N.carrier :=
+  (Signed.byRecipe (Signed.builds_filling_automorphism.mono fun _ h ↦
+    ⟨h.1.profile, h.1.continuum, h.2, h.1.filling⟩)).exists_model
 
 end TopologyByExample.Forcing.UniverseProfile
