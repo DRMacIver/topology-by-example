@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.FilterLaver.Step
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.TowerQSet.Model
 import TopologyByExample.Forcing.TowerQSet.Splitting
 
@@ -128,10 +129,7 @@ theorem exists_filled_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier
   have hS := not_splittingNumberEqAleph1In M hCH hb hbf hA (fun α hα K hK ↦ hstage α _ K hK)
     hcofP hG
   have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
   have hU : (⟨b, hb, hbf⟩ : Book M).UsesStems := fun β hβ K hK ↦ by
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hBK := hsub hB.B_mem
@@ -150,9 +148,8 @@ theorem exists_filled_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier
       · exact .inr (.inr ⟨_, null_mem (hsub aleph1In_mem) hS,
           fun φ hφ ψ hψ ↦ union_null hs hφ hψ, h⟩)
       · exact .inr (.inl h)
-  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, sequentialFamiliesFilledIn hGCH ⟨b, hb, hbf⟩ hstat hG, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, ht, hS, hBn, hC,
+  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, sequentialFamiliesFilledIn hGCH ⟨b, hb, hbf⟩ hstat hG,
+    hc₂, hp₁, ht, hS, hBn, hC,
     Avoid.existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
     fun h ↦ Avoid.not_existsBinarySouslinTreeIn hb hbf h hhit hG, fun h ↦ ?_⟩
   by_contra hns

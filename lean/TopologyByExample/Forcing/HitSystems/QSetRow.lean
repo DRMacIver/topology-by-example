@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
+import TopologyByExample.Forcing.Preservation.Power
 
 /-!
 # A countably compact dense system with a `Q`-set, a Souslin tree and `𝔰 = ℵ₁ < 𝔟`
@@ -74,10 +75,7 @@ theorem exists_stemmed_extension (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   rw [← ccc_aleph1In_eq M P hccc hG] at hsplit
   obtain ⟨hBn, hC⟩ := HechlerSouslin.not_bounding_and_not_meagreCovering M hb hbf hA hs hcof hG
   have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
   have hU : (⟨b, hb, hbf⟩ : Book M).IsStemmed := fun β hβ _ K hK ↦ by
     have hF := apply_mem_codomain hbf hβ
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -89,9 +87,7 @@ theorem exists_stemmed_extension (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       exact ⟨(h.stageGood M hb hbf hB.B_mem hF₀ hF).2 K hK, _, _, e,
         Avoid.IsCopy.isStemCopy (hsub hB.B_mem) (fsEvalRel_mem_ext (N := (M.extend _ hK).carrier)
           hsub hF₀ (genericSet_mem_genericExtension _ hK.toIsFilter)) he hc⟩
-  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hBn, hC,
+  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, hc₂, hp₁, hsplit.splittingNumberEqAleph1In (hsN hA), hBn, hC,
     existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG, ?_⟩
   obtain ⟨T, hTM, hTS⟩ := hT
   refine ⟨T, hsN hTM, fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PnRows.CentredOrder
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Preservation.Power
 
 /-!
 # Martin's axiom for σ-centred posets in the last model
@@ -174,17 +175,10 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
           exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩
         exact ⟨η, hη, (ZFSet.mem_sep.mp hηE).2⟩
     exact ⟨H', hH', h3, h4, h5, h6, fun D hD ↦ h7 D (ZFSet.mem_union.mpr (.inl hD))⟩
-  have hCH : ¬ CHIn N := fun h ↦
-    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hc : ContinuumEqAleph2In N := ⟨h2, h3⟩
+  have hCH := hsc.not_chIn
+  obtain ⟨hc, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hCH
   exact ⟨ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h4 h2⟩
+    hp₁⟩
 
 assert_standard_axioms martinAxiom_of_centred_book
 

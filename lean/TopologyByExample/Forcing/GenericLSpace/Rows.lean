@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.GenericLSpace.NodeSystems
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.HechlerSouslin.Catch
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -145,13 +146,8 @@ theorem exists_ctm_nodeMartin :
       (starts_mem ZFSet.omega_zero) (spined_fitRows hFe) (h ∅ ZFSet.omega_zero)⟩
   obtain ⟨hb, hsp', hQ⟩ := Book.small_of_traced hCH (hBt _) hG
   have hnCH : ¬ CHIn N.carrier := mt chIn_implies_meagreCoveringEqAleph1In hcov
-  have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨N, S, hL, hM, hQ, hb, hsp', hnon, hcov, ⟨h2, h3⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h4 h2⟩
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
+  exact ⟨N, S, hL, hM, hQ, hb, hsp', hnon, hcov, hc₂, hp₁⟩
 
 /-- **A compact L-space with Souslin's hypothesis.** There is a model with a compact L-space in
 which there is no Souslin tree and no uncountable `Q`-set, `𝔟 = 𝔰 = ℵ₁`, `non(ℳ), cov(ℳ) > ℵ₁` and
