@@ -9,8 +9,7 @@ public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.FilledTowers.Exists
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.FilledTowers.NiceBook
 
 /-!
 # Tower forcings and all nice relations
@@ -19,8 +18,8 @@ Over a model of GCH there is a finite support iteration of length `ω₂` which 
 the stages which are not successors and nice relations at the successor stages. Every name which is
 forced to be nice at all late stages is used.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -40,26 +39,9 @@ theorem exists_nice_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : EscapeData.
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T → B.Good β → ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
           Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧ B.Returns d Fn I s := by
-  obtain ⟨T, ⟨φ, hφ⟩, hT⟩ := exists_test_formula.{u} s
-  replace hl : ∀ x ∈ testParams M.carrier d Fn I, x ∈ M.carrier := by
-    intro x hx
-    rcases List.mem_cons.mp hx with rfl | hx
-    exacts [prod_mem aleph1In_mem aleph1In_mem, hl x hx]
   obtain ⟨D, hDT, ok, hF⟩ := exists_code (gchIn_implies_chIn hGCH) limitStages_mem
     limitStages_subset (fun _ ↦ exists_limitStage_above) fun _ ↦ exists_prev
-  have hN := fsNicePreorders_mem (M := M.carrier)
-  obtain ⟨B, ht, hA, hB⟩ := exists_book ok hDT hGCH (A := fun α l F ↦
-      UniformForces M.carrier (fsDomain M.carrier α) l φ ∅
-        (testNames M.carrier d Fn I F (fsDomain M.carrier α))) (by
-    have h : Definable1 M.carrier fun F : ZFSet.{u} ↦ F ∈ fsNicePreorders M.carrier := by zfdef
-    exact ((definable3_test hl φ).and (h.reindex fun _ ↦ 2)).of_iff fun _ _ ↦
-      ⟨fun h ↦ ⟨h.1.1, h.2, h.1.2⟩, fun h ↦ ⟨⟨h.1, h.2.2⟩, h.2.1⟩⟩)
-  have htest {α F : ZFSet.{u}} (hα : B.Index α) (hF : F ∈ fsNicePreorders M.carrier) :=
-    Book.test_iff B hl hφ (fun N _ F g ↦ hT M.carrier d Fn I N F g) hα hF
-  refine ⟨D, B, hDT, ok, hF, ht, fun β hβ hβT hg K hK ↦
-    (htest (B.index_lt hβ) (Book.name_mem hβ)).mp (hA β hβ hβT hg) K hK, fun F hF γ hγ h ↦ ?_⟩
-  obtain ⟨α, hα, hγα, -, hαF⟩ := hB F hF γ hγ fun α hα hγα ↦
-    (htest (B.index_lt hα) hF).mpr (h α hα hγα)
-  exact ⟨α, hα, hγα, hαF⟩
+  obtain ⟨B, ht, hB, hr⟩ := exists_active_book hGCH ok hDT (isRule_nice s hl)
+  exact ⟨D, B, hDT, ok, hF, ht, fun β hβ hn hg ↦ (hB β hβ hn hg).choose_spec.2, hr⟩
 
 end TopologyByExample.Forcing.MixedTower

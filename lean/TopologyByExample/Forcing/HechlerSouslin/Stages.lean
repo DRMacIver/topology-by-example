@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.MixedIteration.NamedBook
+public import TopologyByExample.Forcing.MixedIteration.Reserve
+import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!
 # Iterations of σ-centred forcing and admissible orders
@@ -52,7 +54,7 @@ theorem centredStage_of_hechler {α F : ZFSet.{u}} {hα : α ∈ aleph2In M.carr
   obtain ⟨e, he, hc⟩ := h K hK
   exact hc.isSigmaCentredIn hQP hQl he
 
-private theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
     (h : FSBook.Always M hb hbf Adm S F hα ∨ CentredStage hb hbf F hα)
     (hP : HasCCC M.carrier (prodPoset (FSBook.before M hb hbf hα)
       (souslinTreePoset S hS hT))) (K : Set ZFSet.{u})
@@ -76,6 +78,26 @@ private theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
   · have hTt := thinIn_of_prod_hasCCC hPc (prod_hasCCC_comm hP) hK
     exact prod_hasCCC_of_sigmaCentred Q _ (h K hK Q hQP hQl)
       fun A hA h ↦ hTt A hA h.1 h.2
+
+/-- The proof of the trace axiom is independent of how the tree is preserved. -/
+theorem trace_axiom (hhit : Book.SchedulesNames (M := M) ⟨book, hb, hbf⟩ Adm S)
+    (hS : S ∈ M.carrier)
+    (hkeep : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∀ K,
+      ∀ hK : IsGeneric (FSBook.before M hb hbf hα) K,
+        IsBinarySouslinTreeIn (M.extend _ hK).carrier S)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    {hSN : S ∈ (M.extend _ hG).carrier} {hTN : IsBinarySouslinTreeIn (M.extend _ hG).carrier S} :
+    MartinAxiomTraces (M.extend _ hG).carrier (souslinTreePoset S hSN hTN) := by
+  intro Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d
+  exact FSBook.exists_filter_always hb hbf pureFormula_adm hS
+    (fun _ _ h ↦ Admissible.toBoundedPreorder h) (fun _ _ hN _ h ↦ Admissible.anti hN h)
+    (fun α hα _ hK h1 ↦ by
+      have h := admissible_full (N := (M.extend _ hK).carrier)
+        (subset_genericExtension _ hK.one_mem hS) (hkeep α hα _ hK)
+      rwa [h1] at h) hhit hG hQ
+    (fun _ _ hπ _ _ hπf hπ0 hπs hlπ ↦ admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ)
+    h𝒟 h𝒟i h𝒟d
 
 variable (hbook : ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
   FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α) →
@@ -131,13 +153,8 @@ theorem exists_filter
       (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧
       ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D :=
-  FSBook.exists_filter_always hb hbf pureFormula_adm hS
-    (fun _ _ h ↦ Admissible.toBoundedPreorder h) (fun _ _ hN _ h ↦ Admissible.anti hN h)
-    (fun α hα _ hK h1 ↦ by
-      have h := admissible_full (N := (M.extend _ hK).carrier)
-        (subset_genericExtension _ hK.one_mem hS)
-        (stage_souslin hb hbf hbook hS hT (ZFSet.mem_insert_of_mem _ hα) hK)
-      rwa [h1] at h) hhit hG hQ
-    (fun _ _ hπ _ _ hπf hπ0 hπs hlπ ↦ admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ) h𝒟 h𝒟i h𝒟d
+  trace_axiom hb hbf hhit hS
+    (fun _ hα _ hK ↦ stage_souslin hb hbf hbook hS hT (ZFSet.mem_insert_of_mem _ hα) hK)
+    (hSN := hSN) (hTN := hTN) hG Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d
 
 end TopologyByExample.Forcing.HechlerSouslin

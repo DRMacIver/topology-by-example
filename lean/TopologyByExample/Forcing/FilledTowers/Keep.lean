@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Order
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.ChainCondition
 import TopologyByExample.Forcing.FilledTowers.Fills
 import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
@@ -22,8 +24,8 @@ corresponding conditions of length `β` are.
 So if the free stages of the iteration use `σ`-centred posets, then the iteration keeps every
 Souslin tree of the ground model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -107,32 +109,18 @@ theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht
     ((prodPoset_compat_iff hp hs hp' hs').mpr ⟨hpp, hss⟩)
   exact hei _ hξ _ hξ' _ hz hpe (h ▸ hpe')
 
-/-- If the free stages of the iteration use `σ`-centred posets, then the product of each stage with
-a ccc poset is ccc. -/
-theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok : D.Ok N.carrier)
-    (ht : IsTower D B)
+/-- At a free stage one can use the chain condition of the earlier product. -/
+theorem prod_hasCCC_of_free (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T)
+    (ok : D.Ok N.carrier) (ht : IsTower D B)
     (hs : ∀ β, ∀ hβ : β ∈ aleph2In N.carrier, β ∉ D.T →
-      ∀ hg : FSStageGood N.carrier β (fsIterLe N.carrier B.f β) (apply B.f β),
-      ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-        IsSigmaCentredIn (N.extend _ hK).carrier (fsStagePoset N B.mem B.func (B.index_lt hβ)
-          (apply_mem_codomain B.func hβ) hg.1 hK)) {α : ZFSet.{u}} (hα : B.Index α) :
+      HasCCC N.carrier (prodPoset (B.poset (B.index_lt hβ)) T) →
+      (fsFrame N.carrier).StageCCC B.mem B.func T hβ) {α : ZFSet.{u}} (hα : B.Index α) :
     HasCCC N.carrier (prodPoset (B.poset hα) T) := by
   induction α using ZFSet.inductionOn with
   | _ α ih =>
     rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-    · let P := B.poset hα
-      have hP : IsSigmaCentredIn N.carrier P := by
-        refine ⟨{P.P}, singleton_mem P.P_mem, isCountableIn_of_isFiniteIn (singleton_mem P.P_mem)
-          (isFiniteIn_insert P.P_mem (empty_mem N.carrier) isFiniteIn_empty), fun C hC ↦ ?_,
-          fun p hp ↦ ⟨P.P, ZFSet.mem_singleton.mpr rfl, hp⟩⟩
-        rw [ZFSet.mem_singleton.mp hC]
-        refine ⟨fun _ h ↦ h, fun F _ hF _ ↦ ⟨∅, P.one_mem_P, fun p hp ↦ ?_⟩⟩
-        obtain rfl : p = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
-          obtain ⟨γ, hγ, -⟩ := ZFSet.mem_prod.mp
-            (((mem_fsDomain (empty_mem N.carrier)).mp (hF hp)).2.1 hz)
-          exact ZFSet.notMem_empty _ hγ
-        exact P.le_refl _ P.one_mem_P
-      exact prod_hasCCC_of_sigmaCentred P T hP hT
+    · exact (fsFrame N.carrier).prod_ccc B.mem B.func T hT _ hα
+        fun β _ h ↦ (ZFSet.notMem_empty β h).elim
     · have hβi := B.index_lt hβ
       by_cases hβT : β ∈ D.T
       · refine prod_hasCCC_tower T ok ht hβT (fun γ hγ hγβ ↦ ih γ ?_ hγ) hα
@@ -140,9 +128,22 @@ theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok :
         · exact ZFSet.mem_insert_of_mem _ h
         · exact ZFSet.mem_insert _ _
         · exact (ZFSet.mem_irrefl _ (hγβ h)).elim
-      · exact fsIter_prod_hasCCC_succ N T B.mem B.func hβ hα (ih β (ZFSet.mem_insert _ _) hβi)
-          (hs β hβ hβT)
+      · have hc := ih β (ZFSet.mem_insert _ _) hβi
+        exact (fsFrame N.carrier).prod_ccc_succ B.mem B.func T hβ hα (hs β hβ hβT hc) hc
     · exact fsIter_prod_hasCCC_limit T B.mem B.func hα h0 hlim fun β hβ ↦ ih β hβ _
+
+/-- σ-centred orders at free stages give a ccc product with every ccc poset. -/
+theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok : D.Ok N.carrier)
+    (ht : IsTower D B)
+    (hs : ∀ β, ∀ hβ : β ∈ aleph2In N.carrier, β ∉ D.T →
+      ∀ hg : FSStageGood N.carrier β (fsIterLe N.carrier B.f β) (apply B.f β),
+      ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+        IsSigmaCentredIn (N.extend _ hK).carrier (fsStagePoset N B.mem B.func (B.index_lt hβ)
+          (apply_mem_codomain B.func hβ) hg.1 hK)) {α : ZFSet.{u}} (hα : B.Index α) :
+    HasCCC N.carrier (prodPoset (B.poset hα) T) :=
+  prod_hasCCC_of_free T hT ok ht
+    (fun β hβ hβT _ ↦ (fsFrame N.carrier).stageCCC_of_sigmaCentred B.mem B.func T hβ
+      (hs β hβ hβT)) hα
 
 /-- If the free stages of the iteration use `σ`-centred posets, then every Souslin tree of the
 ground model is a Souslin tree in the extension by each stage. -/

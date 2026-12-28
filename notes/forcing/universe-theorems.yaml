@@ -789,6 +789,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_separation, profiles: [realised_random, realised_random_power], args: [X], also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_separation, profiles: [realised_random_cohen, realised_random_cohen_power], args: [X], also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_separation, profiles: [realised_fsRandom, realised_fsRandom_power], args: [X], also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_traces, profiles: [realised_bigFamilies_cohen_noTree, realised_noSouslin_narrow], args: [D], also: 'C2, NA, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_canjar_noTree_separation, profile: realised_bigFamilies_cohen_noTree, also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_noTree_separation, profile: realised_noSouslin_cohen, also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_canjar_separation, profiles: [realised_canjar, realised_canjar_power], args: [X], also: 'C2, SE, ~UC'}

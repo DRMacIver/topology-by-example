@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingValues
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
 import TopologyByExample.Forcing.FilledTowers.Automorphism
-import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.Fills
+import TopologyByExample.Forcing.FilledTowers.Schedule
 import TopologyByExample.Forcing.MixedIteration.Base
 
 /-!
@@ -40,15 +40,18 @@ theorem builds_filling_automorphism :
   obtain ⟨D, hT, ok, hD⟩ := MixedTower.exists_code hCH MixedTower.limitStages_mem
     MixedTower.limitStages_subset (fun _ ↦ MixedTower.exists_limitStage_above)
     fun _ ↦ MixedTower.exists_prev
-  obtain ⟨B, ht, hBs, hB⟩ :=
-    MixedTower.exists_book ok hT hg.1 (Filling.definable_stageFills hf)
+  have hU : Book.IsRule (M := M) fun B _ F α _ ↦
+      Filling.StageFills M.carrier f α (fsIterLe M.carrier B.f α) F :=
+    ⟨fun _ α l F ↦ α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier ∧
+      Filling.StageFills M.carrier f α l F,
+      (Filling.definable_stageFills hf).reindex (fun i ↦ i + 1),
+      fun _ _ _ _ hF _ hα ↦ (and_iff_right hα).trans (and_iff_right hF)⟩
+  obtain ⟨B, ht, hBs, hB⟩ := MixedTower.exists_active_book hg.1 ok hT hU
   refine CTM.Next.of_change M (B.poset B.index_top) (fun h ↦ h.1.not_ch hCH) fun _ hG ↦ ?_
   refine ⟨?_, MixedTower.nontrivialAutomorphismIn hG hT ok hD ht⟩
-  refine filling_values B hg.1 hf hff hrec
-    (fun _ hα ↦ MixedTower.fillsRel_stages ok ht hfi hfill hBs hα) ?_ hG
-  intro F hF α₀ hα₀ h
-  obtain ⟨α, hα, hlt, -, he⟩ := hB F hF α₀ hα₀ h
-  exact ⟨α, hα, hlt, he⟩
+  exact filling_values B hg.1 hf hff hrec
+    (fun _ hα ↦ MixedTower.fillsRel_stages ok ht hfi hfill
+      (fun β hβ hn hg ↦ (hBs β hβ hn hg).choose_spec.2) hα) hB hG
 
 theorem builds_largeTowerNumber_noTree_nontrivialAutomorphism :
     CTM.Builds Ground.{u} fun N ↦ (UniverseProfile.largeTowerNumber true).Holds N.carrier ∧

@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.FilledTowers.Exists
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.FilledTowers.Schedule
 
 /-!
 # An iteration of tower forcings which satisfies Martin's axiom
@@ -18,8 +17,8 @@ Over a model of GCH there is a finite support iteration of length `ω₂` which 
 the stages which are not successors and all ccc posets of size `ℵ₁` at the successor stages. Its
 final model satisfies Martin's axiom at `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -61,15 +60,8 @@ theorem exists_martinAxiom_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         MartinAxiomAleph1In (M.extend _ hG).carrier := by
   obtain ⟨D, hT, ok, hF⟩ := exists_code (gchIn_implies_chIn hGCH) limitStages_mem
     limitStages_subset (fun _ ↦ exists_limitStage_above) fun _ ↦ exists_prev
-  obtain ⟨B, ht, -, hB⟩ := exists_book ok hT hGCH (A := fun _ _ _ ↦ True) (by
-    have h2 := aleph2In_mem (M := M.carrier)
-    have hN := fsNicePreorders_mem (M := M.carrier)
-    have h : Definable2 M.carrier fun α F : ZFSet.{u} ↦
-        α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier := by zfdef
-    exact (h.reindex (fun | 0 => 0 | _ => 2)).of_iff fun _ _ ↦
-      ⟨fun h ↦ ⟨h.1, h.2, trivial⟩, fun h ↦ ⟨h.1, h.2.1⟩⟩)
-  exact ⟨D, B, hT, ok, hF, ht, fun G hG ↦ fsIter_satisfies_MA_aleph1 M B.mem B.func
-    (fun F hF α₀ hα₀ ↦ let ⟨α, hα, h, _, h'⟩ := hB F hF α₀ hα₀ fun _ _ _ ↦ trivial
-      ⟨α, hα, h, h'⟩) hG⟩
+  obtain ⟨B, ht, -, hB⟩ := exists_active_book hGCH ok hT Book.isRule_eq
+  exact ⟨D, B, hT, ok, hF, ht, fun _ hG ↦ fsIter_satisfies_MA_aleph1 M B.mem B.func
+    (fun F hF α₀ hα₀ ↦ hB F hF α₀ hα₀ fun _ _ _ ↦ rfl) hG⟩
 
 end TopologyByExample.Forcing.MixedTower

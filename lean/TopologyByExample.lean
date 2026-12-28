@@ -1586,7 +1586,6 @@ public import TopologyByExample.Forcing.FilledTowers.Follow
 public import TopologyByExample.Forcing.FilledTowers.Formula
 public import TopologyByExample.Forcing.FilledTowers.FreeBook
 public import TopologyByExample.Forcing.FilledTowers.Good
-public import TopologyByExample.Forcing.FilledTowers.GuessBook
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Bits
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Book
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Coin
@@ -1616,6 +1615,7 @@ public import TopologyByExample.Forcing.FilledTowers.Profiles
 public import TopologyByExample.Forcing.FilledTowers.QSetRows
 public import TopologyByExample.Forcing.FilledTowers.Step
 public import TopologyByExample.Forcing.FilledTowers.Thin
+public import TopologyByExample.Forcing.FilledTowers.TraceRows
 public import TopologyByExample.Forcing.FilledTowers.Unbounded
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
 public import TopologyByExample.Forcing.FillingAxiom.Consistent
