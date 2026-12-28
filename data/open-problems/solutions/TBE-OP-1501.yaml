@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1501
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op1501_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The countably compact group of sequential order two under CH in TBE-OP-0483 is normal.
+  Disjoint closed sets have disjoint ambient closures by separation in the fibers, so
+  normality follows from the compact ambient space. Positive consistency remains open.

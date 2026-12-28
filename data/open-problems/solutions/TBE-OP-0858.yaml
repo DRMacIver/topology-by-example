@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0858
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op0858_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The group for TBE-OP-0483 is countably compact. Each sequence has a subsequence converging
+  on the metrizable base and on all but countably many character coordinates, and a further
+  subsequence converges on the exceptional coordinates. The limit lies in the group.
+  Positive consistency remains open.

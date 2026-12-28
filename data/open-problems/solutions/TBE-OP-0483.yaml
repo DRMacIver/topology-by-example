@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0483
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op0483_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH construct a Boolean graph group with countably supported corrections. The
+  characters preserve selected limits off countably many exceptional coordinates. Sequential
+  limits in the fiber over a closure point accumulate at that point, and a second limit in
+  the Fréchet fiber suffices. A marked array witnesses failure of the Fréchet property. The
+  ZFC existence question remains open.
