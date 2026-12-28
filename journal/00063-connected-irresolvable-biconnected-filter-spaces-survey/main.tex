@@ -35,11 +35,14 @@ Cvid's question as recorded by Watson~\cite{Pearl2003}, together with a
 homogeneous example.
 We compare the three combinatorial engines---complete-metric amalgamations over
 countable cores, countable-projection preservation in Tychonoff cubes, and
-ranked-cut topologies from independent families---and map six surviving open
+ranked-cut topologies from independent families---and map five surviving open
 problems at the frontier of separation, compactness, metrizability, and
 set-theoretic independence
-(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232},
-\TbeOpNum{2664}, and \TbeOpNum{11246}).
+(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232}, and
+\TbeOpNum{11246}).
+We also record what is known against stronger irresolvable examples: no
+infinite connected regular Lindel\"of $T_1$ space is irresolvable, and under
+$\VL$ no infinite connected regular feebly compact $T_1$ space is.
 \end{abstract}
 
 \maketitle
@@ -53,7 +56,9 @@ set-theoretic independence
   the exclusion of local connectedness in \cref{prop:filter-not-lc} is by
   GPT-6.3 Astra, contributed by Deklan Webster. Evgenii Pavlov also contributed
   the filter space of \cref{thm:cvid-filter}, and Deklan Webster the
-  irresolvable space of \cref{thm:tychonoff-irres}; Vinicius de Oliveira
+  irresolvable space of \cref{thm:tychonoff-irres} and the formal proofs, by
+  Claude Opus~5.6, of \cref{thm:small-extent,thm:vl-baire} and of the Lindel\"of
+  case of \cref{thm:lindelof-resolvable}; Vinicius de Oliveira
   Rodrigues directed the Polish construction of \cref{thm:vl-polish}. They were
   not involved in authoring this paper. The survey was directed by
   David R.\ MacIver.
@@ -173,10 +178,10 @@ architectures.
 Section~\ref{sec:comparison} compares their combinatorial mechanisms and
 explains why extra set-theoretic axioms are used in the Polish setting but not
 in the nonseparable metric, Tychonoff, and countable constructions.
-Section~\ref{sec:open-problems} presents a structured catalogue of six
+Section~\ref{sec:open-problems} presents a structured catalogue of five
 surviving open problems
-(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232},
-\TbeOpNum{2664}, and \TbeOpNum{11246}).
+(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232}, and
+\TbeOpNum{11246}).
 
 \section{Biconnected completely metrizable and Polish spaces}
 \label{sec:biconnected}
@@ -397,12 +402,73 @@ realized in $X$, forcing $X$ to be dense and connected.
 Because $X$ is constructed as a dense subspace of $[0,1]^{2^{\cont}}$ of
 cardinality $\cont$ with weight $2^{\cont}$, it automatically inherits
 complete regularity, yet the construction provides no mechanism to ensure
-stronger global properties such as normality, Lindel\"ofness, feeble
-compactness, pseudocompactness, or submaximality (the MI-property).
+stronger global properties such as normality, feeble compactness,
+pseudocompactness, or submaximality (the MI-property).
 Each of these strengthenings corresponds to a surviving open question in
 Section~\ref{sec:open-problems}
-(\TbeOp{11246}, \TbeOpNum{2664}, \TbeOpNum{1372}, \TbeOpNum{2232}, and
-\TbeOpNum{1390}).
+(\TbeOp{11246}, \TbeOpNum{2232}, \TbeOpNum{1390}, and \TbeOpNum{1372}).
+Adding the Lindel\"of property, on the other hand, is impossible.
+
+\subsection{Obstructions to stronger examples}\label{subsec:obstructions}
+Pavlov's Question~2~\cite{Pavlov2007} asks for an infinite regular $T_1$
+connected Lindel\"of irresolvable space (\TbeOp{2664}). The answer is negative,
+and follows from known resolvability theorems. These involve the \emph{extent}
+$e(X)$, the supremum of $\omega$ and the cardinalities of the closed discrete
+subsets of $X$. Pavlov~\cite{Pavlov2002} proved that a regular $T_1$ space is
+$\omega$-resolvable if every nonempty open set has more than $e(X)^+$ points.
+Filatova~\cite{Filatova2005} proved that regular Lindel\"of spaces in which every
+nonempty open set is uncountable are resolvable, and Juh\'asz, Soukup and
+Szentmikl\'ossy~\cite{JSS2015} weakened Pavlov's bound to $e(X)$.
+
+\begin{theorem}[{Juh\'asz--Soukup--Szentmikl\'ossy~\cite{JSS2015}}]
+\label{thm:small-extent}
+If $X$ is a regular $T_1$ space and $\card{U} > e(X)$ for every nonempty open
+$U \subseteq X$, then $X$ is $\omega$-resolvable.
+\end{theorem}
+
+\begin{theorem}\label{thm:lindelof-resolvable}
+Let $X$ be an infinite connected normal $T_1$ space. If $X$ is irresolvable, then
+$e(X) \ge \cont$. In particular, every infinite connected regular Lindel\"of
+$T_1$ space is $\omega$-resolvable.
+\end{theorem}
+
+\begin{proof}
+Let $U \subseteq X$ be open and nonempty, and choose $x \in U$ and $y \neq x$.
+By Urysohn's lemma there is a continuous $f : X \to [0,1]$ with $f(x) = 1$ that
+vanishes on $(X \setminus U) \cup \{y\}$. Since $X$ is connected, $f$ takes
+every value in $(0,1]$, and it does so at points of $U$. Hence
+$\card{U} \ge \cont$. If $e(X) < \cont$, then $X$ is $\omega$-resolvable by
+\cref{thm:small-extent}. A regular Lindel\"of $T_1$ space is normal and its
+closed discrete subsets are countable, so its extent is $\omega < \cont$.
+\end{proof}
+
+For feebly compact spaces the obstruction depends on set theory. Recall that a
+space is \emph{feebly compact} if every locally finite family of nonempty open
+subsets is finite; for Tychonoff spaces, feeble compactness coincides with
+pseudocompactness (every continuous real-valued function is bounded).
+
+\begin{theorem}[{after Kunen, Szyma\'nski and Tall~\cite{KST1986}}]
+\label{thm:vl-baire}
+Assume $\VL$. Every nonempty crowded Baire space is resolvable. Consequently no
+infinite regular $T_1$ connected feebly compact space is irresolvable, and no
+infinite Tychonoff connected pseudocompact space is irresolvable.
+\end{theorem}
+
+The consequences follow because regular feebly compact spaces are Baire, as are
+Tychonoff pseudocompact spaces, and an infinite connected $T_1$ space is
+crowded. Thus $\ZFC$, if consistent, does not prove that the spaces requested in Pavlov's
+Questions~10 and~11 exist (\TbeOp{2232} and \TbeOpNum{1390}).
+Kunen, Szyma\'nski and Tall also showed that the existence of a crowded Baire
+irresolvable space is equiconsistent with the existence of a measurable
+cardinal, so any consistency proof for such spaces must start from at least a
+measurable cardinal.
+
+Juh\'asz, Soukup and Szentmikl\'ossy~\cite{JSS2018} treated feebly compact spaces
+directly. They proved that every crowded regular feebly compact space is
+$\cont$-resolvable under cardinal-arithmetic and square hypotheses that hold
+under $\VL$. They also showed in $\ZFC$ that such a space is $\cont$-resolvable
+if its cellularity is less than $\cont^{+\omega}$, so an irresolvable example must
+have large cellularity.
 
 \section{Countable connected filter spaces in $\ZFC$}
 \label{sec:filter}
@@ -508,10 +574,10 @@ the boundary of $c_i$. The sets $c_i^{-1}(0) \cap c_j^{-1}(0)$ and
 $c_i^{-1}(1) \cap c_j^{-1}(1)$ then have disjoint closures, since a common point
 of the closures would lie on both boundaries. This is why the space of
 \cref{thm:cvid-filter} is Urysohn, which settles the first strengthening of
-Cvid's question (\TbeOp{11245}, new). No countably infinite connected $T_1$
+Cvid's question (\TbeOp{11245}). No countably infinite connected $T_1$
 space is regular, so regularity cannot be added.
 
-Homogeneity can be added (\TbeOp{11252}, new).
+Homogeneity can be added (\TbeOp{11252}).
 
 \begin{theorem}[{\cite{TBEJ00054}}]\label{thm:homogeneous-filter}
 In $\ZFC$ there exists a countably infinite connected homogeneous Urysohn space
@@ -526,7 +592,7 @@ with the unions of two consecutive sides and the points between them. A point
 between the first two sides therefore has a neighbourhood missing the third, and
 the closures of the two outer sides are disjoint.
 
-Local connectedness, on the other hand, is excluded (\TbeOp{11251}, new).
+Local connectedness, on the other hand, is excluded (\TbeOp{11251}).
 
 \begin{proposition}\label{prop:filter-not-lc}
 No countably infinite connected Hausdorff space whose nondegenerate connected
@@ -592,7 +658,7 @@ set-theoretic assumptions.
 \section{Catalogue of surviving open problems}
 \label{sec:open-problems}
 
-We now organize the six surviving open problems highlighted by the anchor
+We now organize the five surviving open problems highlighted by the anchor
 articles into two thematic clusters.
 \Cref{tab:open-problems} summarizes their provenance and status.
 
@@ -606,11 +672,10 @@ articles into two thematic clusters.
 Problem ID & Topic & Origin & Status \\
 \midrule
 \TbeOp{0169} & Polish biconnected, no disp.\ pt. & Lipham~\cite{Lipham2018} & Open in $\ZFC$, $\CH$ ($\VL$: yes) \\
-\TbeOp{11246} (new) & Normal $T_1$ connected irresolvable & Follow-up to~\cite{TBEJ00032} & Open in $\ZFC$ \\
-\TbeOp{2664} & Regular connected Lindel\"of irresolvable & Pavlov~\cite{Pavlov2007}, Q2 & Open in $\ZFC$ \\
+\TbeOp{11246} & Normal $T_1$ connected irresolvable & Follow-up to~\cite{TBEJ00032} & Open in $\ZFC$ \\
 \TbeOp{1372} & Regular connected MI-space & Arhangel'skii--Collins; \cite{Pavlov2007}, Q3 & Open in $\ZFC$ \\
-\TbeOp{2232} & Regular connected feebly compact irres. & Pavlov~\cite{Pavlov2007}, Q10 & Open in $\ZFC$ \\
-\TbeOp{1390} & Tychonoff connected pseudocompact irres. & \cite{CGF1996}; \cite{Pavlov2007}, Q11 & Open in $\ZFC$ \\
+\TbeOp{2232} & Regular connected feebly compact irres. & Pavlov~\cite{Pavlov2007}, Q10 & Consistency open ($\VL$: no) \\
+\TbeOp{1390} & Tychonoff connected pseudocompact irres. & \cite{CGF1996}; \cite{Pavlov2007}, Q11 & Consistency open ($\VL$: no) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -639,10 +704,11 @@ Vidny\'anszky's coanalytic induction principle.
 
 Having established the existence of an infinite Tychonoff connected
 irresolvable space in $\ZFC$ (\cref{thm:tychonoff-irres}), the natural next
-questions ask which stronger separation, covering, compactness, or
-submaximality properties can coexist with connectedness and irresolvability.
+questions ask which stronger separation, compactness, or submaximality
+properties can coexist with connectedness and irresolvability.
+The Lindel\"of property cannot (\cref{thm:lindelof-resolvable}).
 
-\begin{openproblem}[\TbeOp{11246}, new; follow-up to~\cite{Pavlov2007,TBEJ00032}]
+\begin{openproblem}[\TbeOp{11246}; follow-up to~\cite{Pavlov2007,TBEJ00032}]
 Does there exist in $\ZFC$ an infinite normal $T_1$ connected irresolvable
 topological space?
 \end{openproblem}
@@ -653,14 +719,9 @@ disjoint closed subsets.
 Achieving normality in $\ZFC$ appears to require either a substantially
 smaller ambient space or a direct construction that controls closed subsets
 alongside two-colourings.
-
-\begin{openproblem}[\TbeOp{2664}; Pavlov~\cite{Pavlov2007}, Question~2]
-Does there exist in $\ZFC$ an infinite regular $T_1$ connected Lindel\"of
-irresolvable topological space?
-\end{openproblem}
-
-Since every regular Lindel\"of space is normal, a positive answer to
-\TbeOp{2664} would also resolve \TbeOp{11246}.
+By \cref{thm:lindelof-resolvable}, a normal example must have extent at least
+$\cont$. In particular it has an uncountable closed discrete subset, so it
+cannot be found among the Lindel\"of spaces.
 
 \begin{openproblem}[\TbeOp{1372}; Arhangel'skii--Collins~\cite{ArhangelskiiCollins1995}; Pavlov~\cite{Pavlov2007}, Question~3]
 Does there exist in $\ZFC$ an infinite regular $T_1$ connected MI-space
@@ -669,35 +730,35 @@ is open\textup{)}?
 \end{openproblem}
 
 Every MI-space is maximally irresolvable (in particular irresolvable), so an
-affirmative answer would strengthen \cref{thm:tychonoff-irres} dramatically.
+affirmative answer would strengthen the regular case of
+\cref{thm:tychonoff-irres} considerably.
 Submaximality forces every nowhere dense subset to be closed and discrete,
 which stands in sharp tension with connectedness in regular spaces.
 
 \begin{openproblem}[\TbeOp{2232}; Pavlov~\cite{Pavlov2007}, Question~10]
-Does there exist an infinite regular $T_1$ connected feebly compact
-irresolvable space?
+Is it consistent, relative to large cardinals, that there is an infinite regular
+$T_1$ connected feebly compact irresolvable space?
 \end{openproblem}
 
-Recall that a space is \emph{feebly compact} if every locally finite family of
-nonempty open subsets is finite; for Tychonoff spaces, feeble compactness
-coincides with pseudocompactness (every continuous real-valued function is
-bounded).
-This leads directly to the companion Tychonoff question.
+By \cref{thm:vl-baire} there is no such space under $\VL$. The same holds for
+the companion Tychonoff question.
 
 \begin{openproblem}[\TbeOp{1390}; Comfort--Garc\'ia-Ferreira~\cite{CGF1996}; Pavlov~\cite{Pavlov2007}, Question~11]
-Does there exist an infinite Tychonoff connected pseudocompact irresolvable
-space?
+Is it consistent, relative to large cardinals, that there is an infinite
+Tychonoff connected pseudocompact irresolvable space?
 \end{openproblem}
+
+A positive answer to the second question gives one to the first.
 
 Lipin~\cite{Lipin2024} constructed Tychonoff and regular pseudocompact
 connected spaces failing higher resolvability bounds under cardinal-arithmetic
 hypotheses, showing that cube-modification methods can interact with
 pseudocompactness.
-However, achieving full irresolvability (failure of $2$-resolvability)
-together with connectedness and feeble compactness or pseudocompactness remains
-open both in $\ZFC$ and as a consistency question.
+It remains open whether full irresolvability (failure of $2$-resolvability) can
+consistently occur together with connectedness and feeble compactness or
+pseudocompactness.
 
-\begin{thebibliography}{28}
+\begin{thebibliography}{33}
 
 \bibitem{ArhangelskiiCollins1995}
 A.\ V.\ Arhangel'skii and P.\ J.\ Collins, \emph{On submaximal spaces},
@@ -729,6 +790,11 @@ spaces}, Canad.\ Math.\ Bull.\ \textbf{64} (2021), no.~2, 429--441.
 R.\ Engelking and M.\ Kar\l{}owicz, \emph{Some theorems of set theory and their
 topological consequences}, Fund.\ Math.\ \textbf{57} (1965), 275--285.
 
+\bibitem{Filatova2005}
+M.\ A.\ Filatova, \emph{Resolvability of Lindel\"of spaces} (Russian),
+Fundam.\ Prikl.\ Mat.\ \textbf{11} (2005), no.~5, 225--231; English transl.,
+J.\ Math.\ Sci.\ (N.Y.) \textbf{146} (2007), no.~1, 5603--5607.
+
 \bibitem{Golomb1959}
 S.\ W.\ Golomb, \emph{A connected topology for the integers}, Amer.\ Math.\
 Monthly \textbf{66} (1959), 663--665.
@@ -742,6 +808,16 @@ cofinite sets}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{122} (1994), no.~3,
 E.\ Hewitt, \emph{A problem of set-theoretic topology}, Duke Math.\ J.\
 \textbf{10} (1943), no.~2, 309--333.
 
+\bibitem{JSS2015}
+I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy, \emph{Regular spaces of small
+extent are $\omega$-resolvable}, Fund.\ Math.\ \textbf{228} (2015), 27--46.
+
+\bibitem{JSS2018}
+I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy, \emph{Coloring Cantor sets and
+resolvability of pseudocompact spaces}, Comment.\ Math.\ Univ.\ Carolin.\
+\textbf{59} (2018), no.~4, 523--529;
+\href{https://arxiv.org/abs/1702.02454}{arXiv:1702.02454}.
+
 \bibitem{Kirch1969}
 A.\ M.\ Kirch, \emph{A countable, connected, locally connected Hausdorff
 space}, Amer.\ Math.\ Monthly \textbf{76} (1969), 169--171.
@@ -749,6 +825,10 @@ space}, Amer.\ Math.\ Monthly \textbf{76} (1969), 169--171.
 \bibitem{KnasterKuratowski1921}
 B.\ Knaster and C.\ Kuratowski, \emph{Sur les ensembles connexes}, Fund.\
 Math.\ \textbf{2} (1921), 206--255.
+
+\bibitem{KST1986}
+K.\ Kunen, A.\ Szyma\'nski, and F.\ Tall, \emph{Baire irresolvable spaces and
+ideal theory}, Ann.\ Math.\ Sil.\ \textbf{2(14)} (1986), 98--107.
 
 \bibitem{Lipham2016}
 D.\ S.\ Lipham, \emph{Connectedness and Compactifications}, Ph.D.\
@@ -770,6 +850,10 @@ E.\ W.\ Miller, \emph{Concerning biconnected sets}, Fund.\ Math.\ \textbf{29}
 \bibitem{Padmavally1953}
 K.\ Padmavally, \emph{An example of a connected irresolvable Hausdorff space},
 Duke Math.\ J.\ \textbf{20} (1953), 513--520.
+
+\bibitem{Pavlov2002}
+O.\ Pavlov, \emph{On resolvability of topological spaces}, Topology Appl.\
+\textbf{126} (2002), 37--47.
 
 \bibitem{Pavlov2007}
 O.\ I.\ Pavlov, \emph{Problems on (ir)resolvability}, in \emph{Open Problems in

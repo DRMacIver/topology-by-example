@@ -1,6 +1,6 @@
 Connectedness in general topology is often pictured through locally connected continua, yet some of the most delicate questions in the subject concern spaces whose connectedness is *fragile*: spaces that cannot be partitioned into two disjoint nondegenerate connected subsets (*biconnected* spaces), spaces that cannot be partitioned into two disjoint dense subsets (*irresolvable* connected spaces), and spaces whose nondegenerate connected subsets are closed under finite intersections and supersets (*filter-connected* spaces).
 
-This survey synthesizes four recent articles—TBE-J-00002, TBE-J-00075, TBE-J-00032, and TBE-J-00054—that advance all three fronts, explains how their combinatorial engines compare, and organizes six surviving open problems.
+This survey synthesizes four recent articles—TBE-J-00002, TBE-J-00075, TBE-J-00032, and TBE-J-00054—that advance all three fronts, explains how their combinatorial engines compare, and organizes five surviving open problems.
 
 ### The anchor developments
 
@@ -15,9 +15,11 @@ This survey synthesizes four recent articles—TBE-J-00002, TBE-J-00075, TBE-J-0
 
 ### The surviving frontier
 
-The anchor papers settle Pavlov's Question 1, Lipham's complete-metric question and Cvid's filter question in $\mathsf{ZFC}$, and realize Polish dispersion-free biconnectedness in $V = L$. Six central open problems remain:
+The anchor papers settle Pavlov's Question 1, Lipham's complete-metric question and Cvid's filter question in $\mathsf{ZFC}$, and realize Polish dispersion-free biconnectedness in $V = L$. Five central open problems remain:
 
 - **Dispersion-free biconnected Polish spaces:** existence in $\mathsf{ZFC}$, or under $\mathsf{CH}$, of a Polish biconnected space without a dispersion point (Lipham; TBE-OP-0169).
-- **Stronger connected irresolvable spaces:** infinite connected irresolvable spaces that are normal $T_1$ (TBE-OP-11246, new), regular Lindelöf (Pavlov; TBE-OP-2664), regular MI-spaces (Arhangel'skii–Collins; TBE-OP-1372), regular feebly compact (Pavlov; TBE-OP-2232), or Tychonoff pseudocompact (Comfort–García-Ferreira–Pavlov; TBE-OP-1390).
+- **Stronger connected irresolvable spaces:** infinite connected irresolvable spaces that are normal $T_1$ (TBE-OP-11246), regular MI-spaces (Arhangel'skii–Collins; TBE-OP-1372), regular feebly compact (Pavlov; TBE-OP-2232), or Tychonoff pseudocompact (Comfort–García-Ferreira–Pavlov; TBE-OP-1390). For the last two the question is whether such a space can consistently exist. There is none if $V = L$, by work of Kunen, Szymański and Tall (1986) and of Juhász, Soukup and Szentmiklóssy (2018).
 
-The accompanying PDF develops the mathematical connections among these three classes, reviews the key theorems and proof mechanisms in unified notation, and presents a detailed roadmap of the six open problems.
+Pavlov's question about regular Lindelöf spaces (TBE-OP-2664) has a negative answer. Every infinite connected regular Lindelöf $T_1$ space is resolvable, by theorems of Pavlov (2002), Filatova (2005) and Juhász, Soukup and Szentmiklóssy (2015). The same argument shows that a normal $T_1$ connected irresolvable space must have extent at least $\mathfrak{c}$, so it has an uncountable closed discrete subset.
+
+The accompanying PDF develops the mathematical connections among these three classes, reviews the key theorems and proof mechanisms in unified notation, and presents a detailed roadmap of the five open problems.
