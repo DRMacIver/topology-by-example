@@ -12,8 +12,9 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 # A good space with an uncountable closure of a countable set
 
 Following Deklan Webster's argument for TBE-OP-2127 in `Resolved/FranklinGoodSpace.lean`, take
-the Franklin–Rajagopalan space with tower number ℵ₁. Its tower has countable initial segments. The natural numbers are dense, and countable
-compactness together with noncompactness rules out a countable closure.
+the Franklin–Rajagopalan space with tower number ℵ₁. Its tower has countable initial segments.
+The natural numbers are dense, and countable compactness together with noncompactness rules out a
+countable closure.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
