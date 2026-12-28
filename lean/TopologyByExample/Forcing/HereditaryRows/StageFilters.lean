@@ -25,8 +25,8 @@ on `ω₁` there is an uncountable set which is free or all of whose finite subs
 * `Book.exists_stage_filter`: the filters added by the stages.
 * `Book.not_existsBinarySouslinTreeIn`, `Book.freeOrBoundedIn`: the two properties.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and revised by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -64,6 +64,54 @@ variable {M : CTM.{u}} {B : Book M} {I L : ZFSet.{u}} {G : Set ZFSet.{u}}
   ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
     ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ B.UsesCompanion I L F hα
 
+/-- At arbitrarily late stages, each listed relation `S` gets a companion order `R`
+with `Q V R S` in the intermediate model `V`. -/
+@[expose] def SchedulesCompanions (B : Book M)
+    (Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
+  ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
+    ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+      Q (M.extend _ hK).carrier (B.rel hα K) (B.listed (B.index_lt hα) F K)
+
+variable {Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → ZFSet.{u} → Prop}
+
+/-- Use a relation from the last model at some stage whose model already contains
+the relation and another specified set of pairs of countable ordinals. -/
+theorem SchedulesCompanions.exists_stage (hlate : B.SchedulesCompanions Q)
+    (hG : IsGeneric (B.poset B.index_top) G)
+    {S X : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).carrier)
+    (hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+    (hX : X ∈ (M.extend _ hG).carrier)
+    (hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, ∃ hK : IsGeneric (B.poset (B.index_lt hα)) (B.res G α),
+      S ∈ (M.extend _ hK).carrier ∧ X ∈ (M.extend _ hK).carrier ∧
+        Q (M.extend _ hK).carrier (B.rel hα (B.res G α)) S := by
+  have hW := aleph1In_mem (M := M.carrier)
+  have ho := isOrdinal_aleph2In (M := M.carrier)
+  obtain ⟨F, hF, -, hFS⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func
+      B.index_top (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hS hSs
+  obtain ⟨β, hβ, hFs⟩ := fsNicePreorder_support_bound hF
+  have hWW : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+      (aleph1In M.carrier) :=
+    hasInjectionIn_card_prod_self hW isCardinalIn_aleph1In omega_subset_aleph1In
+  obtain ⟨γ, hγ, h⟩ := Book.exists_stage_forall hG [S, X] fun Y hY ↦ by
+    rcases List.mem_cons.mp hY with rfl | hY
+    · exact ⟨hS, _, prod_mem hW hW, hWW, hSs⟩
+    · obtain rfl := List.mem_singleton.mp hY
+      exact ⟨hX, _, prod_mem hW hW, hWW, hXs⟩
+  obtain ⟨δ, hδ, hβδ, hγδ⟩ := exists_max hβ hγ
+  obtain ⟨α, hα, hδα, hc⟩ := hlate F hF δ hδ
+  have hδα' := (ho.mem hα).isTransitive _ hδα
+  have hK {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) :
+      IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ) :=
+    Book.res_generic B.index_top (B.index_lt hγ) (ho.isTransitive _ hγ) hG
+  have hm {Y : ZFSet.{u}} (hY : Y ∈ [S, X]) : Y ∈ (M.extend _ (hK hα)).carrier :=
+    Book.stage_mono (B.index_lt hα) (B.index_lt hγ) (fun _ h ↦ hδα' (hγδ h)) (hK hα) (hK hγ)
+      (h (hK hγ) Y hY)
+  have he : B.listed (B.index_lt hα) F (B.res G α) = S :=
+    (FilteredBook.evalRel_eq B.mem B.func hα hβ (fun _ h ↦ hδα' (hβδ h)) hFs hG (hK hα)
+      rfl).trans hFS
+  exact ⟨α, hα, hK hα, hm (.head _), hm (.tail _ (.head _)), he ▸ hc _ (hK hα)⟩
+
 /-- Each relation `S` on `ω₁` in the last model is used at some stage whose model contains `S` and a
 given set `X` of pairs of countable ordinals. -/
 theorem exists_late_companion (hB : B.UsesAll I L) (hG : IsGeneric (B.poset B.index_top) G)
@@ -73,33 +121,8 @@ theorem exists_late_companion (hB : B.UsesAll I L) (hG : IsGeneric (B.poset B.in
     (hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
     ∃ α, ∃ hα : α ∈ aleph2In M.carrier, ∃ hK : IsGeneric (B.poset (B.index_lt hα)) (B.res G α),
       S ∈ (M.extend _ hK).carrier ∧ X ∈ (M.extend _ hK).carrier ∧
-        Companion (M.extend _ hK).carrier I L (B.rel hα (B.res G α)) S := by
-  have hW := aleph1In_mem (M := M.carrier)
-  have ho := isOrdinal_aleph2In (M := M.carrier)
-  obtain ⟨F, hF, -, hFS⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func
-      B.index_top (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hS hSs
-  obtain ⟨β, hβ, hFs⟩ := fsNicePreorder_support_bound hF
-  have hWW : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
-      (aleph1In M.carrier) :=
-    hasInjectionIn_card_prod_self hW isCardinalIn_aleph1In omega_subset_aleph1In
-  obtain ⟨γ, hγ, h⟩ := exists_stage_forall hG [S, X] fun Y hY ↦ by
-    rcases List.mem_cons.mp hY with rfl | hY
-    · exact ⟨hS, _, prod_mem hW hW, hWW, hSs⟩
-    · obtain rfl := List.mem_singleton.mp hY
-      exact ⟨hX, _, prod_mem hW hW, hWW, hXs⟩
-  obtain ⟨δ, hδ, hβδ, hγδ⟩ := exists_max hβ hγ
-  obtain ⟨α, hα, hδα, hc⟩ := hB F hF δ hδ
-  have hδα' := (ho.mem hα).isTransitive _ hδα
-  have hK {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) :
-      IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ) :=
-    res_generic B.index_top (B.index_lt hγ) (ho.isTransitive _ hγ) hG
-  have hm {Y : ZFSet.{u}} (hY : Y ∈ [S, X]) : Y ∈ (M.extend _ (hK hα)).carrier :=
-    stage_mono (B.index_lt hα) (B.index_lt hγ) (fun _ h ↦ hδα' (hγδ h)) (hK hα) (hK hγ)
-      (h (hK hγ) Y hY)
-  have he : B.listed (B.index_lt hα) F (B.res G α) = S :=
-    (FilteredBook.evalRel_eq B.mem B.func hα hβ (fun _ h ↦ hδα' (hβδ h)) hFs hG (hK hα)
-      rfl).trans hFS
-  exact ⟨α, hα, hK hα, hm (.head _), hm (.tail _ (.head _)), he ▸ hc _ (hK hα)⟩
+        Companion (M.extend _ hK).carrier I L (B.rel hα (B.res G α)) S :=
+  SchedulesCompanions.exists_stage (Q := fun V _ ↦ Companion V I L) hB hG hS hSs hX hXs
 
 /-- A good stage adds a filter on `ω₁` for its relation, which meets all dense sets in the model of
 the stage. -/
@@ -192,23 +215,23 @@ theorem not_existsBinarySouslinTreeIn (hB : B.UsesAll I L)
   obtain rfl := hii D' hD' D hD _ hγW hγ' hγ
   exact ⟨p, apply_eq_of_mem hπi hξp ▸ hHH _ hξ, hpD⟩
 
-/-- **Free or bounded sets.** The generic filter for the poset of finite free sets of a thin
-relation gives an uncountable free set. -/
-theorem freeOrBoundedIn (hB : B.UsesAll I L) (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
-    (hG : IsGeneric (B.poset B.index_top) G) : FreeOrBoundedIn (M.extend _ hG).carrier := by
+/-- A stage using the free set order of a thin relation adds an uncountable free set. -/
+theorem exists_free_set (hG : IsGeneric (B.poset B.index_top) G)
+    {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hgood : B.Good α)
+    (hK : IsGeneric (B.poset (B.index_lt hα)) (B.res G α))
+    {S e : ZFSet.{u}} (hT : Thin (M.extend _ hK).carrier S) (he : e ∈ (M.extend _ hK).carrier)
+    (hc : IsCopy (freeParts (M.extend _ hK).carrier S) (promises (M.extend _ hK).carrier S)
+      (B.rel hα (B.res G α)) (aleph1In (M.extend _ hK).carrier) e) :
+    ∃ A ∈ (M.extend _ hG).carrier, A ⊆ aleph1In (M.extend _ hG).carrier ∧
+      ¬IsCountableIn (M.extend _ hG).carrier A ∧ ∀ x ∈ A, ∀ y ∈ A, x ∈ y → ZFSet.pair x y ∉ S := by
   let N := (M.extend _ hG).carrier
   have h1 : aleph1In N = aleph1In M.carrier := B.aleph1_stage B.index_top hG
   have hW := aleph1In_mem (M := N)
-  refine freeOrBoundedIn_of_thin fun S hS h0 ↦ ?_
-  have hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := fun p hp ↦ by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := hS.sub p hp
-    exact h1 ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  obtain ⟨α, hα, hK, hSK, -, hc⟩ := exists_late_companion hB hG hS.mem hSs hS.mem hSs
-  have hKN := extend_mono B.index_top (B.index_lt hα) (isOrdinal_aleph2In.isTransitive _ hα) hG hK
+  have hKN := Book.extend_mono B.index_top (B.index_lt hα)
+    (isOrdinal_aleph2In.isTransitive _ hα) hG hK
   have h1K := B.aleph1_stage (B.index_lt hα) hK
-  have hT : Thin (M.extend _ hK).carrier S := hS.anti hKN (h1.trans h1K.symm) hSK
-  obtain ⟨e, he, hc⟩ := hc.exists_isCopy h0 hT
-  obtain ⟨H, hH, hHW, -, hHd, hHm⟩ := exists_stage_filter hG hα (hgood α hα) hK
+  have hSK := hT.mem
+  obtain ⟨H, hH, hHW, -, hHd, hHm⟩ := Book.exists_stage_filter hG hα hgood hK
   rw [← h1K] at hHW hHm
   have hWK := aleph1In_mem (M := (M.extend _ hK).carrier)
   have hFr := freeParts_mem hSK
@@ -240,6 +263,31 @@ theorem freeOrBoundedIn (hB : B.UsesAll I L) (hgood : ∀ α ∈ aleph2In M.carr
     have hs' := ((hc.le_iff ζ (hHW hζ) ξ (hHW hξ) r hr s hs E hE F hF hζe hξe).mp h2).1
     have ht' := ((hc.le_iff ζ (hHW hζ) η (hHW hη) r hr t ht E hE P hP hζe hηe).mp h3).1
     exact (mem_freeParts.mp hr).2.2.2 a (hs' ha) b (ht' hb) hab h
+
+/-- **Free or bounded sets.** Schedule the free set order of each nonempty thin relation. -/
+theorem SchedulesCompanions.freeOrBoundedIn (hB : B.SchedulesCompanions Q)
+    (hfree : ∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R S}, Q V R S →
+      aleph1In V = aleph1In M.carrier → S ≠ ∅ → Thin V S →
+        ∃ e ∈ V, IsCopy (freeParts V S) (promises V S) R (aleph1In V) e)
+    (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
+    (hG : IsGeneric (B.poset B.index_top) G) : FreeOrBoundedIn (M.extend _ hG).carrier := by
+  have h1 := B.aleph1_stage B.index_top hG
+  refine freeOrBoundedIn_of_thin fun S hS h0 ↦ ?_
+  have hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := fun p hp ↦ by
+    obtain ⟨a, ha, b, hb, rfl, -⟩ := hS.sub p hp
+    exact h1 ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+  obtain ⟨α, hα, hK, hSK, -, hc⟩ := hB.exists_stage hG hS.mem hSs hS.mem hSs
+  have hKN := extend_mono B.index_top (B.index_lt hα) (isOrdinal_aleph2In.isTransitive _ hα) hG hK
+  have h1K := B.aleph1_stage (B.index_lt hα) hK
+  have hT : Thin (M.extend _ hK).carrier S := hS.anti hKN (h1.trans h1K.symm) hSK
+  obtain ⟨e, he, hc⟩ := hfree hc h1K h0 hT
+  exact exists_free_set hG hα (hgood α hα) hK hT he hc
+
+/-- Free or bounded sets for the iteration using all companions. -/
+theorem freeOrBoundedIn (hB : B.UsesAll I L) (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
+    (hG : IsGeneric (B.poset B.index_top) G) : FreeOrBoundedIn (M.extend _ hG).carrier :=
+  SchedulesCompanions.freeOrBoundedIn (Q := fun V _ ↦ Companion V I L) hB
+    (fun hc _ ↦ hc.exists_isCopy) hgood hG
 
 end Book
 
