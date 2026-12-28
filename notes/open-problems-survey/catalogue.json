@@ -49977,7 +49977,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 5.5, p. 706",
       "axioms_or_forcing_note": "ZFC (under the Souslin Hypothesis all Suslinian continua are metrizable, hence hereditarily separable).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable and hence hereditarily separable. The ZFC question remains open.",
       "rank": 1648,
       "id": "TBE-OP-1648"
     },
@@ -61801,7 +61801,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 5.6, p. 706",
       "axioms_or_forcing_note": "ZFC (under the Souslin Hypothesis all Suslinian continua are metrizable, hence Peano continua and arcwise connected).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable. Local connectedness then gives arcs through the specified points. The ZFC question remains open.",
       "rank": 2066,
       "id": "TBE-OP-2066"
     },
@@ -122024,7 +122024,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 47, p. 286",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes. The avoidance property holds for products of two nondegenerate continua and descends to the symmetric product by the finite-to-one tuple map.",
       "rank": 4209,
       "id": "TBE-OP-4215"
     },

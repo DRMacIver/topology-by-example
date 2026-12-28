@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2066
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Suslinian.op2066
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable. Otherwise projections
+  to countable products supply a tree of nondegenerate continua ordered by reverse
+  inclusion. The countable chain condition and Knaster’s property would give an uncountable
+  nested subfamily, whose successive differences contain disjoint nondegenerate continua. In
+  the locally connected case this yields arcs through the specified points by the Peano
+  continuum theorem. The ZFC question remains open.

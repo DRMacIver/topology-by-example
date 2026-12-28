@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4215
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Aposyndesis.op4215
+points: 60
+notes: >-
+  For two nondegenerate compact Hausdorff continua, a point in their product outside a
+  closed totally disconnected set has a compact connected neighbourhood missing that set. A
+  clopen separation of nearby sections would contradict the constancy of circle lifting
+  behaviour on a connected parameter space. The result descends along the finite-to-one
+  closed map sending an n-tuple to its underlying finite set.
