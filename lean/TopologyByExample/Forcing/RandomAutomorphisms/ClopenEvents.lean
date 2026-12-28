@@ -262,12 +262,12 @@ section Model
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {κ : ZFSet.{u}} {K : Set (ZFSet.{u} → Bool)}
 
 /-- The set `K` is the intersection of a sequence of clopen sets which belongs to `N`. -/
-def ClosedIn (N : Set ZFSet.{u}) [TransitiveModel N] (κ : ZFSet.{u})
+def ClosedIn (N : Set ZFSet.{u}) (κ : ZFSet.{u})
     (K : Set (ZFSet.{u} → Bool)) : Prop :=
   ∃ b, Coord N κ b ∧ ∃ s ∈ gen N (cyl b), K = ⋂ n, s n
 
 /-- The sequences of clopen sets which belong to `N`. -/
-def clopenSeqs (N : Set ZFSet.{u}) [TransitiveModel N] (κ : ZFSet.{u}) :
+def clopenSeqs (N : Set ZFSet.{u}) (κ : ZFSet.{u}) :
     Set (ℕ → Set (ZFSet.{u} → Bool)) :=
   {e | ∃ a, Coord N κ a ∧ e ∈ gen N (cyl a)}
 
@@ -277,6 +277,7 @@ theorem measurableSet_of_mem_gen {a : ℕ → ZFSet.{u}} {e : ℕ → Set (ZFSet
   obtain ⟨t, -, rfl⟩ := he
   exact measurableSet_trace (measurableSet_cyl a) _ fun v ↦ Coded.enc v ∈ (t n).2
 
+omit [TransitiveModel N] in
 theorem ClosedIn.measurableSet (hK : ClosedIn N κ K) : MeasurableSet K := by
   obtain ⟨b, -, s, hs, rfl⟩ := hK
   exact .iInter fun n ↦ measurableSet_of_mem_gen hs n
