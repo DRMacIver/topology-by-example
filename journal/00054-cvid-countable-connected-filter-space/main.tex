@@ -17,7 +17,7 @@ We construct in $\ZFC$ a countably infinite connected Hausdorff space $X$ in whi
 \end{abstract}
 \JournalMasthead{TBE-J-00054}{1.2.0}{2026-12-28}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI), revised and extended by Claude Opus 5.6 (AI); original proof and the homogeneous example of \cref{thm:homogeneous}, with their Lean~4 formalisations, by GPT-6, contributed by Evgenii Pavlov; proof that local connectedness is impossible by GPT-6.3 Astra, contributed by Deklan Webster; the proof of \cref{prop:urysohn} was directed by David R.\ MacIver. Settles \TbeOp{0622}; answers to \TbeOp{11245}, \TbeOpNum{11251} and \TbeOpNum{11252} are also described. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00054/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised and extended by Claude Opus 5.6 (AI); original proof and the homogeneous example of \cref{thm:homogeneous}, which settled \TbeOp{11245} and \TbeOpNum{11252}, with their Lean~4 formalisations, by GPT-6, contributed by Evgenii Pavlov; proof that local connectedness is impossible by GPT-6.3 Astra, contributed by Deklan Webster, which settled \TbeOp{11251}; later proof that the original space is Urysohn by Claude Opus 5.6, directed by David R.\ MacIver. Settles \TbeOp{0622}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00054/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -359,7 +359,7 @@ Let $x, y \in X$ be distinct. By~(1), $\emptyset \notin \F$, so~(4) gives $i \in
 These are open neighbourhoods of $x$ and $y$ by \cref{lem:cut-topology}. The sides $U_i(1)$ and $U_j(1)$ are open and disjoint from $U$, so they are disjoint from $\cl{U}$. Likewise $U_i(0)$ and $U_j(0)$ are disjoint from $\cl{V}$. A point $z \in \cl{U} \cap \cl{V}$ would therefore satisfy $c_i(z) = c_j(z) = \botval$. Then $z \in B_i$ and so $c_j(z) \in \{0, 1\}$, a contradiction. Hence $\cl{U}$ and $\cl{V}$ are disjoint closed neighbourhoods of $x$ and $y$. The last assertion follows from \cref{prop:exists-cuts}.
 \end{proof}
 
-This gives an affirmative answer to the Urysohn form of Cvid's question (\TbeOp{11245}, new). Local connectedness, by contrast, is impossible.
+The Urysohn form of Cvid's question (\TbeOp{11245}, new) therefore has an affirmative answer, which also follows from \cref{thm:homogeneous} below. Local connectedness, by contrast, is impossible.
 
 \begin{proposition}\label{prop:not-locally-connected}
 No countably infinite connected Hausdorff space whose nondegenerate connected subsets form a filter is locally connected.
@@ -436,13 +436,13 @@ If $K = \emptyset$ this holds because $S \neq \emptyset$. Otherwise choose $i \i
 \begin{equation}\label{eq:only-i}
   c_i(x) \cap c_i(y) = \emptyset.
 \end{equation}
-Given such a pair and $a \in \mathcal{P}$, choose $v$ as above for $Q$. By~(2) there is $z \in S$ with $c_i(z) = a$ and $c_t(z) = \{v(t)\}$ for all $t \in (K \cup L) \cap Q$. If $z \in U$, let $(z, M)$ be a patch for $U$. For $t \in M \cap L \cap Q$ we have $v(t) \in c_t(z) \cap c_t(y)$, so $(z, M)$ and $(y, L)$ are compatible on $Q$, and~\eqref{eq:only-i} gives $a \cap c_i(y) = \emptyset$. If $z \in U'$, let $(z, M)$ be a patch for $U'$. In the same way $(x, K)$ and $(z, M)$ are compatible on $Q$, and $a \cap c_i(x) = \emptyset$. In particular,
+Given such a pair and $a \in \mathcal{P}$, choose $v$ as above for $Q$. By~(2) there is $z \in S$ with $c_i(z) = a$ and $c_t(z) = \{v(t)\}$ for all $t \in (K \cup L) \cap Q$. If $z \in U$, let $(z, H)$ be a patch for $U$. For $t \in H \cap L \cap Q$ we have $v(t) \in c_t(z) \cap c_t(y)$, so $(z, H)$ and $(y, L)$ are compatible on $Q$, and~\eqref{eq:only-i} gives $a \cap c_i(y) = \emptyset$. If $z \in U'$, let $(z, H)$ be a patch for $U'$. In the same way $(x, K)$ and $(z, H)$ are compatible on $Q$, and $a \cap c_i(x) = \emptyset$. In particular,
 \begin{equation}\label{eq:no-face}
   \text{no } a \in \mathcal{P} \text{ meets both } c_i(x) \text{ and } c_i(y)
 \end{equation}
 whenever $(x, K)$ and $(y, L)$ are compatible on $Q$.
 
-Suppose now that some pair $(x, K)$, $(y, L)$ is compatible on $Q$. The argument just given, with $a = \{1\}$, replaces one patch of the pair by a patch $(z, M)$ with $c_i(z) = \{1\}$, and the new pair is again compatible on $Q$. Let $a'$ be the value of $c_i$ at the point of the patch that was kept, and choose $b \in \mathcal{P}$ with $a' \cap b \neq \emptyset$ and $1 \in b$. Then $b$ meets both values of $c_i$ for the new pair, contrary to~\eqref{eq:no-face}. This proves Claim~2.
+Suppose now that some pair $(x, K)$, $(y, L)$ is compatible on $Q$. The argument just given, with $a = \{1\}$, replaces one patch of the pair by a patch $(z, H)$ with $c_i(z) = \{1\}$, and the new pair is again compatible on $Q$. Let $a'$ be the value of $c_i$ at the point of the patch that was kept, and choose $b \in \mathcal{P}$ with $a' \cap b \neq \emptyset$ and $1 \in b$. Then $b$ meets both values of $c_i$ for the new pair, contrary to~\eqref{eq:no-face}. This proves Claim~2.
 
 The induction on rank in the proof of \cref{prop:preconnected} now applies without change, with Claims~1 and~2 in place of \cref{lem:first-conflict,lem:remove-cut}. It shows that $U$ and $U'$ conflict on $\{t \in I : r(t) \ge n\}$ for every $n \in \N$. Take a patch $(x, K)$ for $U$ with $x \in S \cap U$, a patch $(y, L)$ for $U'$ with $y \in S \cap U'$, and $n$ larger than all ranks of members of $K$. These patches are compatible on $\{t \in I : r(t) \ge n\}$, since no member of $K$ has rank at least $n$. This contradiction shows that $S$ is connected.
 

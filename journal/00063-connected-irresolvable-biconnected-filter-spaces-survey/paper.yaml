@@ -16,10 +16,13 @@ contributors:
     bib_role: "director"
   - name: "Evgenii Pavlov"
     github: "ep599"
-    role: "Contributed the homogeneous Urysohn filter space and its Lean 4 formalisation"
+    role: "Contributed the ZFC filter space and the homogeneous Urysohn filter space, with their Lean 4 formalisations"
   - name: "Deklan Webster"
     github: "deklanw"
-    role: "Contributed the proof that filter spaces are not locally connected"
+    role: "Contributed the connected irresolvable space and the proof that filter spaces are not locally connected"
+  - name: "Vinicius de Oliveira Rodrigues"
+    role: "Directed the V = L Polish construction"
+    bib_role: "director"
 open_problems: []
 spaces: []
 lean_declarations:

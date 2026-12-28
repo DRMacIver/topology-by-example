@@ -24,7 +24,7 @@ The construction separates cleanly into a general topological criterion and a se
 
 ### Stronger forms of the question
 
-No countably infinite regular $T_1$ space is connected, so the next separation axiom to ask for is Urysohn ($T_{2.5}$): distinct points should have disjoint closed neighbourhoods. The space constructed here already has this property, which answers TBE-OP-11245. To separate $x$ from $y$, take one cut $c_i$ between them. Its boundary is not a member of $\mathcal{F}$, so a second cut $c_j$ separates the same two points without omitting any point of that boundary. Intersecting the corresponding sides of the two cuts gives neighbourhoods whose closures are disjoint.
+No countably infinite regular $T_1$ space is connected, so the next separation axiom to ask for is Urysohn ($T_{2.5}$): distinct points should have disjoint closed neighbourhoods. Such a space exists (TBE-OP-11245), and in fact the space constructed here already has this property. To separate $x$ from $y$, take one cut $c_i$ between them. Its boundary is not a member of $\mathcal{F}$, so a second cut $c_j$ separates the same two points without omitting any point of that boundary. Intersecting the corresponding sides of the two cuts gives neighbourhoods whose closures are disjoint.
 
 The example cannot be made locally connected (TBE-OP-11251). In a locally connected Hausdorff space of this kind, two distinct points would have disjoint nondegenerate connected neighbourhoods, while the filter property makes any two nondegenerate connected subsets meet.
 

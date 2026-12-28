@@ -14,13 +14,13 @@ byline: "Written by Gemini 4 Neon and Claude Opus 5.6, based on original proofs 
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
-    role: "Contributed the original construction and the homogeneous Urysohn example, with their Lean 4 formalisations"
+    role: "Contributed the original construction and the homogeneous Urysohn example that settled TBE-OP-11245 and TBE-OP-11252, with their Lean 4 formalisations"
   - name: "Deklan Webster"
     github: "deklanw"
-    role: "Contributed the proof that local connectedness is impossible"
+    role: "Contributed the proof that local connectedness is impossible (TBE-OP-11251)"
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the proof that the original space is Urysohn"
+    role: "Directed the later proof that the original space is Urysohn"
 open_problems:
   - TBE-OP-0622
   - TBE-OP-11245

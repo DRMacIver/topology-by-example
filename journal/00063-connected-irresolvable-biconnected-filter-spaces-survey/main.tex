@@ -51,8 +51,12 @@ set-theoretic independence
   \texttt{TBE-J-00075}. The homogeneous Urysohn space of
   \cref{thm:homogeneous-filter} is by GPT-6, contributed by Evgenii Pavlov, and
   the exclusion of local connectedness in \cref{prop:filter-not-lc} is by
-  GPT-6.3 Astra, contributed by Deklan Webster; the survey was directed by
-  David R.\ MacIver. The contributors were not involved in authoring this paper.
+  GPT-6.3 Astra, contributed by Deklan Webster. Evgenii Pavlov also contributed
+  the filter space of \cref{thm:cvid-filter}, and Deklan Webster the
+  irresolvable space of \cref{thm:tychonoff-irres}; Vinicius de Oliveira
+  Rodrigues directed the Polish construction of \cref{thm:vl-polish}. They were
+  not involved in authoring this paper. The survey was directed by
+  David R.\ MacIver.
   Permanent link and BibTeX citation:
   \url{https://topologybyexample.com/journal/00063/}.
 }
@@ -494,7 +498,9 @@ uses $\mathsf{MA}$ to diagonalize), Cvid's question allows the filter $\F$ to
 be chosen maximally alongside the topology, eliminating extra axioms.
 
 The closures of the two open sides $c_i^{-1}(0)$ and $c_i^{-1}(1)$ of a single
-cut both contain the boundary $c_i^{-1}(\botval)$, so one cut does not separate
+cut both contain the boundary $c_i^{-1}(\botval)$, since a basic neighbourhood
+of a boundary point restricts only cuts other than $c_i$, and the whole space
+realizes every finite assignment. So one cut does not separate
 two points by disjoint closed neighbourhoods. Two cuts do. The boundary of
 $c_i$ is not in $\F$, because every member of $\F$ meets both sides. Hence there
 is a second cut $c_j$ separating the same two points and avoiding $\botval$ on
@@ -594,8 +600,8 @@ articles into two thematic clusters.
 \centering
 \caption{Surviving open problems surveyed in Section~\ref{sec:open-problems}.}
 \label{tab:open-problems}
-\small
-\begin{tabular}{@{}llll@{}}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
 \toprule
 Problem ID & Topic & Origin & Status \\
 \midrule
