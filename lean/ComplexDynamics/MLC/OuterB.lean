@@ -1159,14 +1159,14 @@ lemma wind_in [Finite ι] (H : Sys q ε V) {z : ℂ} (hz : z ∈ V) : wind (Jw q
     (fun t ht => by
       have a1 := (div_le_iff₀ hN).1 ht.1
       have a2 := (le_div_iff₀ hN).1 ht.2
-      rw [W.J_eq (k := 0) ⟨by rw [Nat.cast_zero, zero_div]; by_contra! h; nlinarith, by rw [le_div_iff₀ hN]; push_cast; linarith⟩]
+      rw [W.J_eq (k := 0) ⟨by rw [Nat.cast_zero, zero_div]; by_contra! h; nlinarith only [hδκ, a1, h], by rw [le_div_iff₀ hN]; push_cast; linarith⟩]
       simp only [hφ]
       congr 1
       have a3 : x 0 + (N * t - ((0 : ℕ) : ℝ)) * κ = θ + σ * (|κ| * (N * t - 1 / 2)) := by
         rw [← mul_assoc, hσκ, hθ]; push_cast; ring
       rw [a3]; push_cast; ring)
     (fun t ht hto h => hto (by
-      have h7 := W.Γ_once (k := 0) W.N_pos (s := 1 / 2) ⟨by norm_num, by norm_num⟩ (u := N * t) ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩
+      have h7 := W.Γ_once (k := 0) W.N_pos (s := 1 / 2) ⟨by norm_num, by norm_num⟩ (u := N * t) ⟨by nlinarith only [ht.1], by nlinarith only [ht.2]⟩
         (by rw [hΓθ]; simpa [hφ, Jw] using h.symm)
       push_cast at h7
       constructor
@@ -1334,9 +1334,9 @@ lemma circles_fin {b : ℂ} (hb : ‖b‖ < 1) (hb0 : b ≠ 0) {r : ℝ} (hr1 : 
     have e2 : ‖1 - z‖ ^ 2 = 1 + ‖z‖ ^ 2 - 2 * z.re := by
       simp only [Complex.sq_norm, normSq_apply]; simp; ring
     rw [e1, e2, hzn, hw] at h2
-    have h4 : 1 - r ^ 2 ≠ 0 := by nlinarith
+    have h4 : 1 - r ^ 2 ≠ 0 := by nlinarith only [hw, hw1, hr0]
     refine mul_right_cancel₀ h4 ?_
-    rw [ht₀]; nlinarith
+    rw [ht₀]; linarith only [h2]
   have h4 : z.im ^ 2 = (‖b‖ * r) ^ 2 - t₀ ^ 2 := by
     rw [← hzn, ← h3, Complex.sq_norm, normSq_apply]; ring
   have h5 : w = z / conj b := by rw [hz, mul_div_cancel_left₀ _ hcb]
@@ -1938,7 +1938,7 @@ lemma cap_cross {J : ℝ → ℂ} (hJ : ContinuousOn J (Icc 0 1)) (h01 : J 0 = J
       have h4 := abs_lt.1 ((abs_im_le_norm ζ).trans_lt (mem_ball_zero_iff.1 hζ))
       have h5 := abs_lt.1 ((abs_im_le_norm ζ').trans_lt (mem_ball_zero_iff.1 hζ'))
       have a1 : (-1 : ℝ) < n := by by_contra! hc; nlinarith
-      have a2 : (n : ℝ) < 1 := by by_contra! hc; nlinarith
+      have a2 : (n : ℝ) < 1 := by by_contra! hc; nlinarith only [hp, h3, h4, h5, hc]
       have b1 : -1 < n := by exact_mod_cast a1
       have b2 : n < 1 := by exact_mod_cast a2
       obtain rfl : n = 0 := by omega
@@ -2621,7 +2621,7 @@ theorem no_left (hJI : JordanIndex) {θ' φ' : ℝ} (hθ' : θ' ∈ Ioo a θ) (h
   have hexp : Real.exp (1 / 2) < 2 := by
     have h1 := Real.exp_one_lt_d9
     have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
-    nlinarith [Real.exp_pos (1 / 2)]
+    nlinarith only [h1, h2]
   have hun : ∀ ζ ∈ ball (0 : ℂ) (1 / 2), u ζ ∈ ball (0 : ℂ) 1 := fun ζ hζ => by
     have h1 := (abs_lt.1 ((abs_im_le_norm ζ).trans_lt (mem_ball_zero_iff.1 hζ))).1
     rw [mem_ball_zero_iff]

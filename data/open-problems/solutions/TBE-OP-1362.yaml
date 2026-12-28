@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1362
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EberleinMichael.op1362
+notes: >-
+  Let C be an uncountable subset of the unit interval containing no uncountable closed set.
+  Attach an isolated point to the interval over each point of C; this gives an Eberlein
+  compactum. The subspace consisting of the isolated points and of the points of the
+  interval outside C is Lindelöf. A Lindelöf Σ-structure on it would make its product with
+  the subspace C of the line Lindelöf, which is impossible, as in Michael's example of a
+  nonnormal product.
+points: 60

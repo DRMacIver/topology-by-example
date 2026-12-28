@@ -1,0 +1,44 @@
+problem_id: TBE-OP-3687
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeTails.op3687
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Assume the Proper Forcing Axiom and let T be a collectionwise Hausdorff omega_1-tree. A
+      forcing with countable sets of pairwise disjoint tails of branches and finite colourings
+      of excluded nodes satisfies Axiom A, so T is covered by pairwise disjoint tails of
+      uncountable branches and countably many antichains. In a collectionwise Hausdorff tree the
+      levels that meet an antichain are not stationary, so there is a closed unbounded set C of
+      levels all of whose nodes lie in the tails. Every tail is eventually contained in one
+      member of a given increasing open cover, and the parts of the tree between consecutive
+      levels of C are countable, open and zero-dimensional. This gives a locally constant choice
+      of members of the cover, and so a locally finite open refinement. The consistency of the
+      Proper Forcing Axiom is relative to a supercompact cardinal.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinTops.op3687_not_of_souslin
+    forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+    notes: >-
+      Suppose that there is a Souslin tree T. For every node s on a level lambda that is zero or
+      a limit, and every n, add a maximal node on level lambda + omega above a branch through s
+      that has no upper bound in T, with different branches for different n. The result is an
+      omega_1-tree that is collectionwise Hausdorff in the tree topology: a closed discrete set
+      contains only countably many nodes of T, and the added nodes have pairwise disjoint
+      neighbourhoods. The added nodes with index at least n form a decreasing sequence of closed
+      sets with empty intersection. Since T is a Souslin tree, any choice of open sets
+      containing them has a common point in the closures, so the tree is not countably
+      paracompact. Souslin trees consistently exist, so ZFC does not prove that collectionwise
+      Hausdorff omega_1-trees are countably paracompact.
+    points: 30

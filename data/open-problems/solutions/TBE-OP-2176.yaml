@@ -1,15 +1,28 @@
 problem_id: TBE-OP-2176
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaSelectionConsistency.hurewicz
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  An open τ-cover is an ω-cover. Thus the hypothesis implies Rothberger’s property
-  and, under Borel’s conjecture, countability. The resulting σ-compact space is
-  Hurewicz. A separating example is still needed for the opposite side.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaSelectionConsistency.hurewicz
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      An open τ-cover is an ω-cover. Thus the hypothesis implies Rothberger’s property
+      and, under Borel’s conjecture, countability. The resulting σ-compact space is
+      Hurewicz. A separating example is still needed for the opposite side.
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TauSelections.op2176
+    notes: >-
+      For sets of reals S_1(Omega, Tau) implies S_1(Omega, Gamma), by a separation argument for
+      tau-covers. This contains S_1(Gamma, Gamma), and Scheepers' argument passes from
+      S_1(Gamma, Gamma) to the Hurewicz property U_fin(O, Gamma).
+    points: 30

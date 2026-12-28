@@ -1,15 +1,30 @@
 problem_id: TBE-OP-0943
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_qPointWithoutPPointConsistent_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Consistent negative resolution under CH (half award; W. Rudin 1956): CH implies the
-  existence of a P-point ultrafilter on ℕ (SetTheory.existsPPointUltrafilter_of_ch),
-  refuting QPointWithoutPPointConsistent. Paired with Forcing.chIndependentOfZFC.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_qPointWithoutPPointConsistent_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Consistent negative resolution under CH (half award; W. Rudin 1956): CH implies the
+      existence of a P-point ultrafilter on ℕ (SetTheory.existsPPointUltrafilter_of_ch),
+      refuting QPointWithoutPPointConsistent. Paired with Forcing.chIndependentOfZFC.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Silver.op0943
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Silver.forcing0943
+    notes: >-
+      In the countable support Silver product of Chodounský and Guzmán, a fresh coordinate rules
+      out each proposed P-point. Fusion keeps the dominating number equal to ℵ₁, so Mathias's
+      theorem gives a Q-point.
+    points: 90

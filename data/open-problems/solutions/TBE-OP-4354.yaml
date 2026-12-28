@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4354
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DugundjiPolyhedra.op4354
+notes: >-
+  Upper semicontinuous maps Φ with nonempty infinitely proximally connected values from a
+  locally finite polyhedron P to a uniform space are approachable. Call a set of pairs (C,
+  G) of open sets a system if the sets C cover P and Φ x ⊆ G for x in C. As P is
+  paracompact, there is a sequence of systems such that all pairs of later systems whose
+  first members contain a given point lie in one pair (C, G) of the earlier system, and maps
+  of the boundary of a simplex into the union of their second members extend to maps of the
+  simplex into G. The approximation is then defined by induction on the skeletons of the
+  nerve of a locally finite cover of P. Although the dimension of P may be infinite, the
+  cover can be chosen so that its multiplicity on each member is bounded by a number that
+  belongs to a vertex of P and does not depend on the systems, and the induction uses a
+  later system the larger this number is. The cover consists of preimages of small cubes
+  under the barycentric coordinates of the star of a vertex, so no subdivision of P is
+  needed. A closely related approximation theorem, for domains including locally
+  finite-dimensional polyhedra, is in W. Kryszewski, Graph-approximation of set-valued maps
+  on noncompact domains, Topology Appl. 83 (1998), 1–21; its hypotheses on the values have
+  not been compared with those here.
+points: 60

@@ -1,18 +1,34 @@
 problem_id: TBE-OP-5922
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5922"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.ch_compact_t2_ccc_completelyNormal_countablyTight excludes
-  every such space, so the nonexistence is consistent (half award); whether such a space can exist
-  is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5922"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.ch_compact_t2_ccc_completelyNormal_countablyTight excludes
+      every such space, so the nonexistence is consistent (half award); whether such a space can exist
+      is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MaximalTraces.op5922
+    forcing_declaration: TopologyByExample.Forcing.Dow.IntervalOrder.certificate
+    notes: >-
+      Start with the σ-centred tower model of Nyikos, Soukup and Veličković and force once with
+      Dow’s growth order on consecutive tower differences. The growth real gives a countable
+      obstruction to radiality in the scattered compactification. Ground separators at finite
+      stems combine along the generic branch to preserve complete normality.
+    points: 60

@@ -2614,7 +2614,7 @@ theorem prop_7_1_unbounded (h52 : Prop52) {δ : ℝ} (hδ : 0 < δ) (c : ℕ →
         have h9 : 2 * ‖e‖ * l (φ₂ n) ≤ max 1 (2 * ‖e‖) * ((B (σ (φ₂ n))).unit i + l (φ₂ n)) :=
           mul_le_mul (le_max_right _ _) (by linarith) h7.le (by positivity)
         have h10 := h9.trans h5
-        nlinarith
+        nlinarith only [he0, h5, h6, h7, h9]
     · simp at hz
   -- limits of the returns
   set s : ℕ → ℕ := fun n => φ₂ n + n₀
@@ -3041,7 +3041,7 @@ lemma moduli (h26 : Prop26) {δ : ℝ} (hδ : 0 < δ) (c : ℕ → ℂ) (p : ℕ
     have h6 : Complex.normSq ξ = 1 := by rw [Complex.normSq_eq_norm_sq, hξ1]; norm_num
     rw [Complex.normSq_apply] at h5 h6
     simp at h5
-    have h7 : ξ.re = 1 := by nlinarith
+    have h7 : ξ.re = 1 := by linarith only [h6, h5]
     have h8 : ξ.im = 0 := by rw [h7] at h6; nlinarith
     exact hξn (Complex.ext h7 h8)
 
@@ -4128,7 +4128,7 @@ lemma Ext.near_boundary {p : ℕ} [NeZero p] {ψ : ℂ → ℂ} (hψ : MultChart
       rw [nw, show 1 - (1 - ρ / 4) = ρ / 4 by ring, mul_div_assoc]
       refine mul_le_mul_of_nonneg_left ?_ hD.le
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [pow_pos hρ 3, pow_pos hρ 4]
+      linarith only [pow_pos hρ 4]
     have h8 : D * s / 8 ≤ ‖deriv ψ b‖ := by
       refine le_trans ?_ h6
       have : (1 + ‖b‖) ^ 3 ≤ 8 := by
@@ -4177,7 +4177,7 @@ theorem chart_extension (h26 : Prop26) (h42 : Cor42) (h44 : Prop44) (h51 : Prop5
       · linarith
       · have e : (2 : ℝ) ^ 26 * (ρ ^ 5 / 2 ^ 27) / ρ ^ 3 = ρ ^ 2 / 2 := by field_simp
         rw [e] at h3
-        nlinarith [pow_pos hρ 2]
+        nlinarith only [hr0, hr1, h3]
     obtain ⟨B, hB⟩ := h.mult a (hsub ha)
     obtain ⟨W, hW⟩ := hψ.mult b hb
     obtain ⟨b1, b2⟩ := near_circle h1 h2 hR.quarter hm (hsub ha)
@@ -4463,7 +4463,7 @@ theorem Rad.limb {ε ρ : ℝ} (_hε : 0 < ε) (hR : Rad (4 * ε) ρ) {p : ℕ} 
       have hhalf := hR.half
       calc Real.exp x - 1 ≤ x * Real.exp x := hx3
         _ ≤ 2 * Real.log 2 * (p / t.den) * (9 / 8) := by gcongr; linarith
-        _ ≤ 2 * (p / t.den) := by nlinarith
+        _ ≤ 2 * (p / t.den) := by nlinarith only [hx0, hx1, hl, hl0]
     have h6 : ball ξ (ρ / 2) ⊆ ball ξ ρ := ball_subset_ball (by linarith)
     have h7 := (convex_ball ξ (ρ / 2)).norm_image_sub_le_of_norm_deriv_le (f := Ψ) (C := 65536 / ρ * σ)
       (fun z hz => hS.diff.differentiableAt (isOpen_ball.mem_nhds (h6 hz))) hder (mem_ball_self (by positivity))

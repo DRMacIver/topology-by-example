@@ -35,7 +35,7 @@ noncomputable def arm (i : ℤ) (s : ℝ) : ℂ := cay (D.η i) (D.y i) (D.zz i 
 lemma exp_lt {ζ : ℂ} (h : 0 < ζ.im) : ‖exp (2 * π * Complex.I * ζ)‖ < 1 := by
   rw [norm_exp, Real.exp_lt_one_iff]
   have : (2 * π * Complex.I * ζ).re = -(2 * π * ζ.im) := by simp [mul_re, mul_im]
-  rw [this]; have := Real.pi_pos; nlinarith [mul_pos this h]
+  rw [this]; have := Real.pi_pos; linarith only [mul_pos this h]
 
 lemma zz_im (i : ℤ) {ζ : ℂ} (h : 0 < ζ.im) : ζ.im ≤ (D.zz i ζ).im := by
   rw [zz, add_im]; linarith [D.τ_im i _ (exp_lt h)]
@@ -54,8 +54,8 @@ lemma cay_add {η z : ℂ} {y : ℝ} (hη : ‖η‖ = 1) (hy : 0 < y) (hz : 0 <
     rw [← norm_mul, this, norm_mul, hη, norm_mul, norm_mul, norm_I, norm_real, Real.norm_of_nonneg hy.le, Complex.norm_two]; ring
   · have h3 : 0 < 1 - ‖cay η y z‖ ^ 2 := by
       by_contra! h4
-      nlinarith [mul_pos hy hz, sq_nonneg ‖z + Complex.I * y‖, pow_pos h1 2]
-    nlinarith [norm_nonneg (cay η y z)]
+      nlinarith only [h2, h4, mul_pos hy hz]
+    nlinarith only [h3]
 
 lemma I_im' (s : ℝ) : (Complex.I * (s : ℂ)).im = s := by simp
 
@@ -119,7 +119,7 @@ lemma speed (i : ℤ) {s : ℝ} (hs : 0 < s) : ‖deriv (D.zz i) (Complex.I * s)
     rw [norm_div, div_le_one (norm_pos_iff.2 (hden u hu))]
     refine le_of_sq_le_sq ?_ (norm_nonneg _)
     simp only [Complex.sq_norm, normSq_apply, sub_re, sub_im, conj_re, conj_im]
-    nlinarith [mul_pos h1 hw0]
+    linarith only [mul_pos h1 hw0]
   have hP0 : P 0 = Complex.I * s := by simp [hP]
   have h1 := MLC.Arc.pick_deriv hGd hG1 (u := 0) (by simp)
   have h2 : deriv G 0 = deriv (D.zz i) (Complex.I * s) * s / w₀.im := by
@@ -132,7 +132,7 @@ lemma speed (i : ℤ) {s : ℝ} (hs : 0 < s) : ‖deriv (D.zz i) (Complex.I * s)
     ring_nf
   rw [h2, norm_div, norm_mul, norm_real, norm_real, Real.norm_of_nonneg hs.le, Real.norm_of_nonneg hw0.le] at h1
   have h3 : ‖deriv (D.zz i) (Complex.I * s)‖ * s / w₀.im ≤ 1 := by
-    have : 1 - ‖G 0‖ ^ 2 ≤ 1 := by nlinarith [sq_nonneg ‖G 0‖]
+    have : 1 - ‖G 0‖ ^ 2 ≤ 1 := by nlinarith only []
     simp only [norm_zero] at h1; linarith
   rwa [div_le_one hw0] at h3
 
@@ -176,9 +176,11 @@ lemma enter (hC : 1 ≤ C) {A B : ℝ} (hA : 1 ≤ A) (hB : 1 ≤ B) : ∃ (N : 
     | zero => exact ⟨A, hA, fun D i u _ h _ j hj => by rw [Nat.le_zero.1 hj]; exact h⟩
     | succ N ih =>
       obtain ⟨A₁, hA₁, h1⟩ := ih
-      refine ⟨4 * A₁ ^ 2 * B, by nlinarith [mul_le_mul (one_le_pow₀ hA₁ (n := 2)) hB zero_le_one (by positivity)], fun D i u hu hu1 hu2 j hj => ?_⟩
+      refine ⟨4 * A₁ ^ 2 * B, by linarith only [mul_le_mul (one_le_pow₀ hA₁ (n := 2)) hB zero_le_one (by positivity)], fun D i u hu hu1 hu2 j hj => ?_⟩
       have hk0 := D.k_pos
-      have hAA : A₁ ≤ 4 * A₁ ^ 2 * B := by nlinarith [mul_le_mul (le_self_pow₀ hA₁ (n := 2) (by norm_num)) hB zero_le_one (by positivity)]
+      have hAA : A₁ ≤ 4 * A₁ ^ 2 * B := by
+        have := mul_le_mul (le_self_pow₀ hA₁ (n := 2) (by norm_num)) hB zero_le_one (by positivity)
+        linarith only [hA₁, this]
       rcases Nat.lt_or_ge j (N + 1) with hlt | hge
       · exact (h1 D i u hu hu1 hu2 j (by omega)).trans (div_le_div_of_nonneg_right hAA hk0.le)
       · obtain rfl : j = N + 1 := by omega
@@ -197,10 +199,10 @@ lemma enter (hC : 1 ≤ C) {A B : ℝ} (hA : 1 ≤ A) (hB : 1 ≤ B) : ∃ (N : 
         have h7 : 1 - ‖D.R i v‖ ^ 2 ≤ 2 * X := by
           have := norm_sub_norm_le (D.η i) (D.R i v)
           rw [D.norm_η] at this
-          nlinarith [norm_nonneg (D.R i v)]
+          nlinarith only [hX0, this]
         have h8 : 1 / (B * D.k) ≤ 1 - ‖v‖ ^ 2 := by
           have : ‖v‖ ≤ ‖u‖ := h4
-          nlinarith [norm_nonneg v]
+          nlinarith only [hu, hu2, this, norm_nonneg v]
         have h9 : X ^ 2 * (1 / (B * D.k)) ≤ 2 * (A₁ / D.k) ^ 2 * (2 * X) := by
           calc _ ≤ X ^ 2 * (1 - ‖v‖ ^ 2) := mul_le_mul_of_nonneg_left h8 (sq_nonneg _)
             _ ≤ _ := h5
@@ -257,7 +259,7 @@ lemma stolz (hC : 1 ≤ C) {A B : ℝ} (hA : 1 ≤ A) (hB : 1 ≤ B) : ∃ K : �
   obtain ⟨N, A', hA', h1⟩ := enter hC hA hB
   obtain ⟨C₅, c, hC₅, hc, hc1, hmap⟩ := map hC
   have hT : 0 ≤ 2 * C₅ / c := by positivity
-  refine ⟨A' * B + 2 * C₅ / c + 4, by nlinarith, fun D i u hu hu1 hu2 j => ?_⟩
+  refine ⟨A' * B + 2 * C₅ / c + 4, by nlinarith only [hB, hA', hT], fun D i u hu hu1 hu2 j => ?_⟩
   have hk0 := D.k_pos
   have hM := hmap D i
   obtain ⟨h2, h3⟩ := h1 D i u hu hu1 hu2
@@ -292,7 +294,8 @@ lemma stolz (hC : 1 ≤ C) {A B : ℝ} (hA : 1 ≤ A) (hB : 1 ≤ B) : ∃ K : �
       refine (h5 m).trans ?_
       calc (A' + m * C₅) / D.k = A' * (1 / D.k) + 2 * C₅ / c * (c / (2 * D.k) * m) := by field_simp
         _ ≤ (A' * B + 2 * C₅ / c + 4) * (1 / D.k) + (A' * B + 2 * C₅ / c + 4) * (c / (2 * D.k) * m) :=
-          add_le_add (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (mul_le_mul_of_nonneg_right (by nlinarith) (by positivity))
+          add_le_add (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (mul_le_mul_of_nonneg_right (by nlinarith only [hB,
+              hA']) (by positivity))
         _ = (A' * B + 2 * C₅ / c + 4) * (1 / D.k + c / (2 * D.k) * m) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left h7 (by positivity)
     · push Not at hall
@@ -302,7 +305,7 @@ lemma stolz (hC : 1 ≤ C) {A B : ℝ} (hA : 1 ≤ A) (hB : 1 ≤ B) : ∃ K : �
         refine (norm_sub_le _ _).trans ?_
         rw [D.norm_η]; linarith [hM.iter_maps m hv1]
       have h6 : (0 : ℝ) ≤ A' * B := by positivity
-      nlinarith
+      nlinarith only [hA', hT, hAB, hl1, h4, h5]
 
 /-- the half-plane coordinate is `i s + O(1)` for `s ≥ 1/20` -/
 lemma zz_bound (hC : 1 ≤ C) : ∃ Q : ℝ, 1 ≤ Q ∧ ∀ (D : Data C) (i : ℤ) (s : ℝ), 1 / 20 ≤ s →
@@ -321,7 +324,7 @@ lemma zz_bound (hC : 1 ≤ C) : ∃ Q : ℝ, 1 ≤ Q ∧ ∀ (D : Data C) (i : �
   have hb1 : ‖b‖ ≤ 4 / 5 := by
     rw [hbn, Real.exp_neg]
     have h1 := Real.add_one_le_exp (2 * π * s)
-    have h2 : (5 : ℝ) / 4 ≤ Real.exp (2 * π * s) := by nlinarith [Real.pi_gt_three]
+    have h2 : (5 : ℝ) / 4 ≤ Real.exp (2 * π * s) := by nlinarith only [hs, h1, Real.pi_gt_three]
     calc (Real.exp (2 * π * s))⁻¹ ≤ (5 / 4)⁻¹ := inv_anti₀ (by norm_num) h2
       _ = _ := by norm_num
   have h1 := harnack_im (D.τ_diff i) (D.τ_im i) one_pos (u := b) (v := 1 / 2) (by linarith) (by norm_num)
@@ -333,12 +336,12 @@ lemma zz_bound (hC : 1 ≤ C) : ∃ Q : ℝ, 1 ≤ Q ∧ ∀ (D : Data C) (i : �
       refine (norm_sub_le _ _).trans ?_
       rw [norm_one, norm_mul, norm_conj]; norm_num; linarith
     have h6 := norm_pos_iff.2 (den_ne (a := 1 / 2) (z := b) (by norm_num) (by linarith))
-    have h7 : (1 : ℝ) - ‖b‖ ^ 2 ≥ 9 / 25 := by nlinarith [norm_nonneg b]
+    have h7 : (1 : ℝ) - ‖b‖ ^ 2 ≥ 9 / 25 := by nlinarith only [hb1, norm_nonneg b]
     have h8 : (1 : ℝ) - ‖(1 / 2 : ℂ)‖ ^ 2 = 3 / 4 := by norm_num
     have h9 : 27 / 196 ≤ 1 - ‖φ (1 / 2) b‖ ^ 2 := by
       rw [h3, h8, le_div_iff₀ (by positivity)]
-      nlinarith
-    nlinarith [norm_nonneg (φ (1 / 2) b)]
+      linarith only [h5, h7]
+    nlinarith only [h9]
   have h3 : 2 / (1 - ‖φ (1 / 2) b‖) ≤ 40 := by rw [div_le_iff₀ (by linarith)]; linarith
   have h4 : ‖D.τ i (1 / 2)‖ ≤ 110 * (1 + C₈) + 1 := by
     have h5 : D.τ i (1 / 2) = D.Z i - Complex.I * (Real.log 2 / (2 * π) : ℝ) := by rw [Z]; ring
@@ -360,7 +363,7 @@ lemma zz_bound (hC : 1 ≤ C) : ∃ Q : ℝ, 1 ≤ Q ∧ ∀ (D : Data C) (i : �
   constructor
   · refine (norm_add_le _ _).trans ?_
     rw [norm_mul, norm_I, one_mul, norm_real, Real.norm_of_nonneg hy.le]
-    nlinarith
+    nlinarith only [hs, hy, hY, h6, h7]
   · linarith
 
 /-- the points of the arm with `1/20 ≤ s ≤ 1` have deficit of the order `1/k` and are within `C/k` of the end -/
@@ -393,7 +396,7 @@ lemma arm_start (hC : 1 ≤ C) : ∃ A : ℝ, 1 ≤ A ∧ ∀ (D : Data C) (i : 
   · have h8 : ‖D.η i - D.arm i s‖ ≤ 40 * D.y i := by
       have := norm_nonneg (D.η i - D.arm i s)
       change ‖D.η i - D.arm i s‖ * W = 2 * D.y i at h2
-      nlinarith
+      nlinarith only [h5, this, h2]
     calc _ ≤ 40 * (C₈ / D.k) := h8.trans (by linarith)
       _ = 40 * C₈ / D.k := by ring
       _ ≤ _ := div_le_div_of_nonneg_right (by rw [hA]; linarith [show 0 ≤ 10 * P ^ 2 * C₈ by positivity]) hk0.le
@@ -404,9 +407,9 @@ lemma arm_start (hC : 1 ≤ C) : ∃ A : ℝ, 1 ≤ A ∧ ∀ (D : Data C) (i : 
         _ ≤ 4 * D.y i * (D.zz i (Complex.I * s)).im := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
         _ = _ := h3.symm
         _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h1.le h6 2) (pos h4).le
-    have h9 : 1 - ‖D.arm i s‖ ^ 2 ≤ 2 * (1 - ‖D.arm i s‖) := by nlinarith
+    have h9 : 1 - ‖D.arm i s‖ ^ 2 ≤ 2 * (1 - ‖D.arm i s‖) := by nlinarith only [h4]
     have hP0 : 0 < P := by linarith
-    have h10 : D.y i ≤ 10 * P ^ 2 * (1 - ‖D.arm i s‖) := by nlinarith [mul_le_mul_of_nonneg_right h9 (sq_nonneg P)]
+    have h10 : D.y i ≤ 10 * P ^ 2 * (1 - ‖D.arm i s‖) := by nlinarith only [h8, h9]
     have h11 : 1 / (A * D.k) ≤ 1 / (10 * P ^ 2) * (1 / (C₈ * D.k)) := by
       rw [one_div_mul_one_div]
       refine one_div_le_one_div_of_le (by positivity) ?_
@@ -588,7 +591,7 @@ theorem lemma_6_9c (hC : 1 ≤ C) : ∃ K : ℝ, 1 ≤ K ∧ ∀ (D : Data C) (i
         rw [add_comm, hH.HD_add j N hu]
         exact mul_le_of_le_one_right (hH.HD_nonneg j (hH.iter_maps N hu)) (hH.HD_le_one N hu)
       linarith
-    nlinarith
+    nlinarith only [hlog, h9, h10]
   have hint : ∀ a b : ℝ, 0 < a → 0 < b → IntervalIntegrable (D.vel i) volume a b := fun a b ha hb => by
     have h4 : uIcc a b ⊆ Ioi 0 := fun x hx => mem_Ioi.2 ((lt_min ha hb).trans_le hx.1)
     exact ((D.vel_cont i).mono h4).intervalIntegrable

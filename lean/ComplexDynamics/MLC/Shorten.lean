@@ -3156,7 +3156,7 @@ theorem exists_setup (hS : Schottky) (hC : 1 ≤ C) {C₈ : ℝ} (hC₈ : 0 < C�
   have hn' : (0 : ℝ) < (D.k * D.nm : ℕ) := by exact_mod_cast hn
   have hb0 : 0 < b := by linarith
   have hb2 : 100000 * b ≤ b ^ 2 := by rw [sq]; exact mul_le_mul_of_nonneg_right hb hb0.le
-  have hb3 : b ^ 2 ≤ B := by nlinarith
+  have hb3 : b ^ 2 ≤ B := by nlinarith only [hbB, hb0, hb2]
   have hB1 : 1 ≤ B := by linarith
   have hB0 : 0 < B := by linarith
   obtain ⟨s, hs⟩ : ∃ s : ℝ, s = 3 * τ / 4 * (D.k * D.nm : ℕ) := ⟨_, rfl⟩
@@ -3171,7 +3171,7 @@ theorem exists_setup (hS : Schottky) (hC : 1 ≤ C) {C₈ : ℝ} (hC₈ : 0 < C�
   choose g hg using hg
   have hpow : (2 : ℝ) ^ (τ - 1) = B ^ 4 / 2 := by
     rw [← h2τ, eq_div_iff two_ne_zero, ← pow_succ]; congr 1; omega
-  have hB20 : 2 * C₀ < B := by nlinarith
+  have hB20 : 2 * C₀ < B := by linarith only [hbC, hb0, hb2, hb3]
   refine ⟨s, _, B⁻¹, (b ^ 2)⁻¹, C₀, g, hτ1, by linarith, hC₀, fun i z z' => hroom D Y i z z', hg, by positivity, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact inv_anti₀ (by positivity) hb3
   · rw [one_div]; exact inv_anti₀ (by norm_num) (by linarith)
@@ -3192,14 +3192,14 @@ theorem exists_setup (hS : Schottky) (hC : 1 ≤ C) {C₈ : ℝ} (hC₈ : 0 < C�
     rw [e]
     have := le_self_pow₀ hB1 (n := 3) (by norm_num)
     linarith
-  · have h9 : 96 * (8 * K + 4 * τ + 30) + 8 ≤ b ^ 2 := by nlinarith
+  · have h9 : 96 * (8 * K + 4 * τ + 30) + 8 ≤ b ^ 2 := by nlinarith only [hKb, hτb, hb0, hb2]
     have e : (b ^ 2)⁻¹ = b ^ 2 * (b ^ 2 * b ^ 2)⁻¹ := by field_simp
     calc _ = (96 * (8 * K + 4 * τ + 30) + 8) * B⁻¹ := by ring
       _ ≤ b ^ 2 * B⁻¹ := mul_le_mul_of_nonneg_right h9 (by positivity)
       _ ≤ b ^ 2 * (b ^ 2 * b ^ 2)⁻¹ := mul_le_mul_of_nonneg_left (inv_anti₀ (by positivity) hbB) (by positivity)
       _ = _ := e.symm
   · rw [mul_right_comm, ← div_eq_mul_inv, div_le_iff₀ (by positivity)]
-    nlinarith
+    nlinarith only [hτb, hb0, hb2]
 
 /-! ## Lemma 9.4 -/
 
@@ -3609,7 +3609,7 @@ variable {C : ℝ} {D : Data C} (Y : Dyn D)
 /-! ## Heights on a geodesic (proof of Proposition 9.5(b)) -/
 
 /-- Points within distance `N` of an admissible point: heights and internal moduli. -/
-lemma room_far (hS : Schottky) (hC : 1 ≤ C) : ∃ A E : ℝ, 1 ≤ A ∧ 1 ≤ E ∧ ∀ (D : Data C) (Y : Dyn D) (i : ℤ) (N : ℕ) (z z' : ℍ), Y.Adm (Y.p i z') →
+lemma room_far (hS : Schottky) (_hC : 1 ≤ C) : ∃ A E : ℝ, 1 ≤ A ∧ 1 ≤ E ∧ ∀ (D : Data C) (Y : Dyn D) (i : ℤ) (N : ℕ) (z z' : ℍ), Y.Adm (Y.p i z') →
     dist z z' ≤ N → Gr Y.c (Y.p i z) ≤ E * A ^ N ∧ ∀ j, ∀ b : ℂ, ‖b‖ < 1 → Y.B j b = Y.p i z → Real.exp (-(E * A ^ N)) ≤ ‖b‖ := by
   obtain ⟨A, hA, hgr⟩ := growth_lp hS
   have hl2 : Real.log 2 ≤ 1 := log_two_le
@@ -3646,7 +3646,7 @@ lemma room_far (hS : Schottky) (hC : 1 ≤ C) : ∃ A E : ℝ, 1 ≤ A ∧ 1 ≤
     have h8 : Real.log (1 + ‖Y.c‖) ≤ Real.log 3 := Real.log_le_log (by positivity) (by linarith [Y.norm_c])
     have h9 : 0 ≤ (1 + lp (8 * C) + Real.log 16) * A ^ N := by positivity
     have h10 : 2 * Real.log 3 ≤ 2 * Real.log 3 * A ^ N := le_mul_of_one_le_right (by linarith) hAN
-    nlinarith
+    linarith only [h4, h5, h6, h8, h9, h10]
   · -- at `w_j`
     have hAN : 1 ≤ A ^ N := one_le_pow₀ hA
     have hb0 : 0 < ‖b‖ := norm_pos_iff.2 fun h => (Y.p_cov i).maps z ⟨j, by rw [← hbz, h, Y.B_zero]⟩
@@ -3675,23 +3675,23 @@ lemma room_far (hS : Schottky) (hC : 1 ≤ C) : ∃ A E : ℝ, 1 ≤ A ∧ 1 ≤
     have h3 := hgr _ hhol (fun v => ⟨div_ne_zero (norm_pos_iff.1 hwl) (hne v), fun h => (Y.p_cov i).maps v ⟨l, by
         rw [div_eq_one_iff_eq (hne v)] at h; linear_combination h⟩⟩) N z z' hzz
     have h4 : ‖(Y.w l - Y.w j) / (Y.p i z' - Y.w j)‖ ≤ 8 * C := by
-      rw [norm_div, div_le_iff₀ (by linarith)]; nlinarith
+      rw [norm_div, div_le_iff₀ (by linarith)]; nlinarith only [hsep, hr0, h2, hwl]
     have h5 := lp_mono h4
     have h6 := mul_le_mul_of_nonneg_left (show 1 + lp ‖(Y.w l - Y.w j) / (Y.p i z' - Y.w j)‖ ≤ 1 + lp (8 * C) by linarith) (by linarith : 0 ≤ A ^ N)
     have h7 : ‖Y.p i z - Y.w j‖ ≤ 4 * (r * ‖b‖) := by
       have := MLC.Koebe.growth (Y.B_diff j) (Y.B_inj j) hb
       rw [hbz, Y.B_zero, ← hr] at this
       refine this.trans ?_
-      rw [div_le_iff₀ (by nlinarith)]
-      have h10 : 1 / 4 ≤ (1 - ‖b‖) ^ 2 := by nlinarith
+      rw [div_le_iff₀ (by nlinarith only [hbb])]
+      have h10 : 1 / 4 ≤ (1 - ‖b‖) ^ 2 := by nlinarith only [hbb]
       have := mul_le_mul_of_nonneg_left h10 (mul_nonneg hr0.le (norm_nonneg b))
       linarith
     have h8 : 0 < ‖Y.p i z - Y.w j‖ := norm_pos_iff.2 (hne z)
     have h9 : 1 / (16 * ‖b‖) ≤ ‖(Y.w l - Y.w j) / (Y.p i z - Y.w j)‖ := by
-      rw [norm_div, div_le_div_iff₀ (by positivity) h8]; nlinarith
+      rw [norm_div, div_le_div_iff₀ (by positivity) h8]; nlinarith only [hr0, h1, h7, h8]
     have h10 := (Real.log_le_log (by positivity) h9).trans (log_le_lp (lt_of_lt_of_le (by positivity) h9))
     rw [one_div, Real.log_inv, Real.log_mul (by norm_num) hb0.ne'] at h10
-    nlinarith
+    nlinarith only [hAN, hEN, hE16, h3, h5, h10]
 
 /-- **Heights on the geodesic** with the same ends as an admissible path of length `ℓ`: at most a fixed power of `ℓ`. The paper has the bound
 `C (1 + K)`, from the cusp planes; a power suffices, as `τ ≥ B₀ log (2K)`. -/

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4223
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4223
+notes: >-
+  On a compact metrizable space obtained by attaching blocks to six glued products of
+  triangles, two binary cuts leave finite dimension. Hence dim₂ is at most ω + 1. A mod-two
+  square obstructs disjoint refinements of two ternary covers together with arbitrarily many
+  additional tests, so dim₃ exceeds ω + 1.
+points: 60

@@ -535,12 +535,12 @@ lemma green_lt (hC : 0 < C) (hS : Schottky) {R₀ M : ℝ} (hR : 0 < R₀) (hM :
   have hN1 : J * (M + δ) ≤ N := Nat.le_ceil _
   have hN2 : (N : ℝ) < J * (M + δ) + 1 := Nat.ceil_lt_add_one (by positivity)
   have hNJ : J₀ ≤ N := by
-    have : (J : ℝ) ≤ N := by nlinarith
+    have : (J : ℝ) ≤ N := by nlinarith only [hM, c1, hN1]
     exact hJ.1.trans (by exact_mod_cast this)
   have h2 := (H X.Y hk N hNJ v (by
     rw [norm_mul, norm_natCast] at hv ⊢
     have h3 : (N : ℝ) * ‖v‖ ≤ (J * (M + 2 * δ)) * ‖v‖ := by
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _); nlinarith
+      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _); linarith only [c1, hN2]
     have h4 : (J * (M + 2 * δ)) * ‖v‖ ≤ (M + 2 * δ) * R₀ := by
       rw [show (J * (M + 2 * δ)) * ‖v‖ = (M + 2 * δ) * (J * ‖v‖) by ring]
       exact mul_le_mul_of_nonneg_left hv (by positivity)
@@ -549,8 +549,8 @@ lemma green_lt (hC : 0 < C) (hS : Schottky) {R₀ M : ℝ} (hR : 0 < R₀) (hM :
   have hn : (1 : ℝ) ≤ X.n := by exact_mod_cast X.Y.n_pos
   have h5 : Cε < (2 : ℝ) ^ ((N * X.n : ℝ) - X.n * s) := by
     have h6 : Real.logb 2 (|Cε| + 1) < (N * X.n : ℝ) - X.n * s := by
-      have h7 : J * δ ≤ N - s := by nlinarith
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ X.n - 1) (by nlinarith : (0 : ℝ) ≤ N - s)]
+      have h7 : J * δ ≤ N - s := by linarith only [hs, hN1]
+      nlinarith only [c1, c2, hn, h7]
     rw [Real.logb_lt_iff_lt_rpow (by norm_num) (by positivity)] at h6
     linarith [le_abs_self Cε]
   have h8 : (0 : ℝ) < 2 ^ (-(N * X.n : ℝ)) := by positivity
@@ -2699,7 +2699,7 @@ theorem displacement (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ
   have hMK : 0 < M * (2 * K) := by positivity
   have dm : ∀ t : ℝ, 0 ≤ t → t ≤ K₄ + K₅ + A + 4 + (C₉ + C' + M * (2 * K) + 1) → t * X.U ≤ d ∧ t ≤ d := fun t ht0 ht => by
     have := (mul_le_mul_of_nonneg_right ht hU0.le).trans hd
-    exact ⟨this, by nlinarith⟩
+    exact ⟨this, by nlinarith only [hU, ht0, this]⟩
   have d4 : 4 ≤ d := (dm 4 (by norm_num) (by linarith)).2
   have hd0 : 0 < d := by linarith
   obtain ⟨hv0, hT⟩ := h12 X hX hk.2.2.1 d (dm K₄ (by linarith) (by linarith)).1 true
@@ -2734,7 +2734,7 @@ theorem displacement (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ
   set r₀ := ⌈K * X.U⌉₊
   have r1 : K * X.U ≤ r₀ := Nat.le_ceil _
   have r2 : (r₀ : ℝ) < K * X.U + 1 := Nat.ceil_lt_add_one (by positivity)
-  have r3 : (r₀ : ℝ) ≤ 2 * K * X.U := by nlinarith
+  have r3 : (r₀ : ℝ) ≤ 2 * K * X.U := by nlinarith only [hK0, hU, r2]
   have b1 : (2 * K + 1) * X.U ≤ ε * d := by
     have := (dm ((2 * K + 1) / ε) a1.le (by linarith)).1
     rw [div_mul_eq_mul_div, div_le_iff₀ hε0] at this; linarith
@@ -2745,12 +2745,12 @@ theorem displacement (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ
     have := (dm (4 / (c₂ * ε)) a3.le (by linarith)).2
     rw [div_le_iff₀ (by positivity)] at this; linarith
   have hr₀l : r₀ ≤ l := by
-    have : (r₀ : ℝ) < l + 1 := by nlinarith
+    have : (r₀ : ℝ) < l + 1 := by linarith only [hU0, l2, r3, b1]
     exact Nat.lt_succ_iff.1 (by exact_mod_cast this)
   have hl₀l : l₀ ≤ l := by
     have : (l₀ : ℝ) < l + 1 := by linarith
     exact Nat.lt_succ_iff.1 (by exact_mod_cast this)
-  have hKU : K ≤ r₀ := by nlinarith
+  have hKU : K ≤ r₀ := by nlinarith only [hU, r1]
   have hr₀J : J₁ ≤ r₀ := by
     have : (J₁ : ℝ) ≤ r₀ := by simp only [hK] at hKU; linarith
     exact_mod_cast this
@@ -2758,7 +2758,7 @@ theorem displacement (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ
     have : (2 : ℝ) ≤ r₀ := by simp only [hK] at hKU; linarith
     exact_mod_cast this
   have hr₀C : 2000 * Passage.C0 ≤ r₀ := by simp only [hK] at hKU; linarith
-  have hld : (l : ℝ) ≤ d / 2600 := by nlinarith
+  have hld : (l : ℝ) ≤ d / 2600 := by nlinarith only [ε3, q1, l1]
   have hlQ : 2 * l ≤ Q := by
     have : (2 * l : ℝ) < Q + 1 := by linarith
     exact Nat.lt_succ_iff.1 (by exact_mod_cast this)
@@ -3152,7 +3152,7 @@ theorem lemma_17_14 (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ)
   have hU := X.one_le
   have hU0 : 0 < X.U := by linarith
   have hKU : 0 ≤ 8 * π * K * X.U := by positivity
-  have hq' : K₁ * X.U + K₂ * X.U + 5 ≤ q := by nlinarith
+  have hq' : K₁ * X.U + K₂ * X.U + 5 ≤ q := by nlinarith only [hKp, hq, hU]
   have hK₁U : 0 ≤ K₁ * X.U := by positivity
   have hK₂U : 0 ≤ K₂ * X.U := by positivity
   obtain ⟨g1, g2⟩ := h1 X hX ((le_max_left _ _).trans hk) Φ ϑ₀ ϑ₁ a P Wa (q - 4) (by linarith)
@@ -3165,7 +3165,7 @@ theorem lemma_17_14 (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ)
   rw [lt_div_iff₀ (by positivity)] at v4
   have hn : (1 : ℝ) ≤ X.n := by exact_mod_cast X.Y.n_pos
   have hq1 : 1 ≤ (q : ℝ) - 4 := by linarith
-  have hnq : 1 ≤ X.n * ((q : ℝ) - 4) := by nlinarith
+  have hnq : 1 ≤ X.n * ((q : ℝ) - 4) := by nlinarith only [hn, hq1]
   -- the potential
   set G₀ : ℝ := (2 : ℝ) ^ (1 - X.n * ((q : ℝ) - 4)) with hG₀
   have hG0 : 0 < G₀ := by positivity
@@ -3178,7 +3178,7 @@ theorem lemma_17_14 (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ)
     rw [this] at g2; linarith
   have hvn := norm_pos_iff.2 hv0
   have hT0n : ‖2 * π * I / v‖ = 2 * π / ‖v‖ := by simp [abs_of_pos Real.pi_pos]
-  have hT0 : RT < ‖2 * π * I / v‖ := by rw [hT0n, lt_div_iff₀ hvn]; nlinarith
+  have hT0 : RT < ‖2 * π * I / v‖ := by rw [hT0n, lt_div_iff₀ hvn]; linarith only [hpi, v3]
   have e0 : 2 * π * I / (2 * π * I / v) = v := by
     have h1 := I_ne_zero
     have h2 : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
@@ -3201,7 +3201,7 @@ theorem lemma_17_14 (hC : 0 < C) (hS : Schottky) {𝓒 : Set (Near.Cyc.Sat C Λ)
       rw [show (((q : ℝ) - 4 : ℝ) : ℂ) - q = -4 by push_cast; ring]; norm_num
     have h4 := norm_sub_le_norm_sub_add_norm_sub (2 * π * I / v) (((q : ℝ) - 4 : ℝ) : ℂ) q
     rw [h3] at h4
-    have h5 : K₁ * X.U + 4 ≤ (K₁ + K₂ + 5 + 8 * π * K) * X.U := by nlinarith
+    have h5 : K₁ * X.U + 4 ≤ (K₁ + K₂ + 5 + 8 * π * K) * X.U := by linarith only [hU, hKU, hK₂U]
     linarith
   · have hx0 : |x - ϑ₀| ≤ (2 : ℝ) ^ (-(X.n * (q - 1) : ℝ)) := by
       rw [abs_of_nonneg (by linarith [hx.1])]; linarith [hx.2]

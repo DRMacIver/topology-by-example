@@ -1,0 +1,25 @@
+problem_id: TBE-OP-4298
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RimCompactLine.op4298
+notes: >-
+  Let X be a separable rim-compact metric space in which two distinct points have at most
+  one equidistant point. A small open set with compact boundary can be cut down by finitely
+  many half-spaces to one with finite boundary. If x and y lie in one quasi-component, then
+  so does their unique equidistant point, and it separates X between x and y. Bisecting
+  repeatedly between two disjoint closed parts of a quasi-component gives a monotone
+  sequence of cut points; such a sequence converges, by rim-finiteness and the Lindelöf
+  property, and since the distances to the two neighbours are equal the two parts have a
+  common limit. So the quasi-components are connected. For a point z outside a
+  quasi-component Q the distance to z is injective on Q, which makes Q homeomorphic to an
+  interval, and all points of Q except its ends are interior points of Q in X. For each of
+  the countably many nontrivial quasi-components this gives a continuous function on X which
+  is an embedding near Q and has isolated values off Q. These functions and the
+  characteristic functions of countably many clopen sets are combined into one embedding in
+  the line by successive small corrections with a uniform limit. For locally compact spaces
+  the result is due to Nadler; the question is due to Hattori and Ohta.
+points: 60

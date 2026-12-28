@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3306
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSplit.op3306
+notes: >-
+  The counterexample is the group of sequences of integers modulo two with the points of a
+  rigid subgroup doubled, a zero-dimensional homogeneous compact Hausdorff space. The rigid
+  subgroup is obtained by a recursion of length continuum. Continuous injections of clopen
+  sets do not decrease the Haar measure of the projection, so every continuous injection of
+  the space into itself is a homeomorphism. If finitely many left translates of a
+  neighbourhood of the identity covered the semigroup, the complement of the diagonal of the
+  square would be covered by a closed set that is disjoint from the diagonal.
+points: 60

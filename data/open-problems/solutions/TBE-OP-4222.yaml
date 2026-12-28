@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4222
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4222
+notes: >-
+  Attach compact blocks made from finite graphs and cubes to a base of six glued products of
+  triangles. Two successive binary cuts leave a finite-dimensional remainder, giving trInd
+  at most ω + 1. A mod-two cup square gives two fixed ternary covers with arbitrarily long
+  essential extensions, so dim∞ exceeds ω + 1.
+points: 60

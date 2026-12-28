@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3587
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocallyMinimalHomeo.op3587
+notes: >-
+  A homeomorphism group of a compact space is locally minimal if some real function on the
+  space and the homeomorphisms separate any two points by a fixed amount. The set of
+  homeomorphisms that move the function by less than a third is the required neighbourhood,
+  because finite intersections of its conjugates form a base at the identity. For the
+  Hilbert cube take the first coordinate, interchange of two coordinates, and a stretch of
+  the interval.
+points: 60

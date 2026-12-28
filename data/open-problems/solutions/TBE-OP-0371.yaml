@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0371
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Positional.op0371
+notes: >-
+  A block version of the construction of López-Abad and Todorcevic gives a weakly null
+  sequence of length ω₂ in a real Banach space. On every infinite subsequence, balanced
+  signs give sums of uniformly bounded norm while positive signs give arbitrarily large
+  norms.
+points: 180

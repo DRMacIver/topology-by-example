@@ -129,7 +129,8 @@ abbrev submeasureAutTopology (ρ : Finset ℕ → ℕ) : TopologicalSpace (Subme
 abbrev entourageBall {X : Type u} (U : Set (X × X)) (A : Set X) : Set X :=
   {y : X | ∃ x ∈ A, (x, y) ∈ U}
 
-/-- A set-valued map `Φ : X → Set Y` between uniform spaces is uniformly upper semicontinuous. -/
+/-- A set-valued map `Φ : X → Set Y` between uniform spaces is upper semicontinuous at each point
+with respect to the uniformity of `Y`. The neighbourhood depends on the point. -/
 abbrev IsUniformUsc {X Y : Type u} [UniformSpace X] [UniformSpace Y] (Φ : X → Set Y) : Prop :=
   ∀ (x : X) (V : Set (Y × Y)), V ∈ uniformity Y →
     ∃ U ∈ uniformity X, ∀ x' : X, (x, x') ∈ U → Φ x' ⊆ entourageBall V (Φ x)
@@ -1020,7 +1021,7 @@ def HrusakMezaUniversalSubmeasureAutExtremelyAmenable : Prop :=
 
 /-- Composition of approachable u.s.c. maps with compact intermediate space
 [qagt-v31n2-p71-ben-el-mechaiekh, Problem 5, p. 73; Type A (ZFC)]. For Hausdorff uniform spaces
-`X, Y, Z` with `X` compact, if `Φ : X → Set Y` and `Ψ : Z → Set X` are uniformly u.s.c.
+`X, Y, Z` with `X` compact, if `Φ : X → Set Y` and `Ψ : Z → Set X` are u.s.c. (`IsUniformUsc`)
 approachable maps with nonempty values (and `Ψ` compact-valued), must `Φ ∘ Ψ` be approachable? -/
 def BenElMechaiekhSaidiCompositionApproachableCompactMiddle : Prop :=
   ∀ (X Y Z : Type) [UniformSpace X] [UniformSpace Y] [UniformSpace Z],
@@ -1032,7 +1033,7 @@ def BenElMechaiekhSaidiCompositionApproachableCompactMiddle : Prop :=
 
 /-- Composition of approachable u.s.c. maps with compact target space
 [qagt-v31n2-p71-ben-el-mechaiekh, Problem 5, p. 73; Type A (ZFC)]. For Hausdorff uniform spaces
-`X, Y, Z` with `Y` compact, if `Φ : X → Set Y` and `Ψ : Z → Set X` are uniformly u.s.c.
+`X, Y, Z` with `Y` compact, if `Φ : X → Set Y` and `Ψ : Z → Set X` are u.s.c. (`IsUniformUsc`)
 approachable maps with nonempty values (and `Ψ` compact-valued), must `Φ ∘ Ψ` be approachable? -/
 def BenElMechaiekhSaidiCompositionApproachableCompactTarget : Prop :=
   ∀ (X Y Z : Type) [UniformSpace X] [UniformSpace Y] [UniformSpace Z],
