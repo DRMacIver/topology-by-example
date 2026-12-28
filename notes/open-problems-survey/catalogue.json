@@ -77527,8 +77527,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 12.7, Sec. 12, p. 20 (also pearl-2007-open-problems-ii, Ch. 9, Problem 12.7, p. 105)",
-      "axioms_or_forcing_note": "ZFC descriptive set theory problem motivated by the Bartoszyński–Miller theorem cov(M) ≤ max{non(M), d} and cof(M) = max{d, non(M)}.",
-      "status_notes": "Open in ZFC; a Borel-uniform strengthening of cof(M) = max{non(M), d}. Lean statement corrected 2026-12-18 (reported in issue #46): the vertical sections of H were not required to be meagre, so H = ℕ^ℕ × ℕ^ℕ satisfied the statement; the sections are now meagre.",
+      "axioms_or_forcing_note": "CH suffices for a counterexample to the uniform version of cof(M) = max{d, non(M)}.",
+      "status_notes": "This fails under CH. Positive consistency remains open. The assertion is a Borel-uniform strengthening of cof(M) = max{non(M), d}. Lean statement corrected 2026-12-18 (reported in issue #46): the vertical sections of H were not required to be meagre, so H = ℕ^ℕ × ℕ^ℕ satisfied the statement; the sections are now meagre.",
       "rank": 2624,
       "id": "TBE-OP-2624"
     },

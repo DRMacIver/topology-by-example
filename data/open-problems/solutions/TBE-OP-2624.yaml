@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2624
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCover.op2624
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH choose a Luzin set X and a dominating family Y with meagre image under every
+  Borel self-map of Baire space. For a Borel relation H with meagre vertical sections, pick
+  a point escaping all but countably many sections indexed by X using Kuratowski–Ulam. A
+  Borel selector outside the sections has meagre image on Y and the exceptional countable
+  subset of X. Adding the chosen point gives a meagre set contained in none of the sections
+  indexed by X ∪ Y. Positive consistency remains open.
