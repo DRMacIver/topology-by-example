@@ -6644,6 +6644,7 @@ public import TopologyByExample.Theorems.TowerCountablyCompact
 public import TopologyByExample.Theorems.TopologicalAlternatives
 public import TopologyByExample.Theorems.TowerUltrafilterPoints
 public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.TriangleGroups.Integral
 public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
