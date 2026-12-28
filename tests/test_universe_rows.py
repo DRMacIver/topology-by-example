@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 369, "+": 88, "+†": 3, "−": 199, "?": 156,
+        "Y": 108, "N": 491, "±": 371, "+": 88, "+†": 3, "−": 197, "?": 156,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 19
     report = StringIO()
@@ -945,12 +945,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16659, "checked": 461, "paper": 129,
-        "excluded": 3629, "undetermined": 2522,
+        "lean": 16667, "checked": 455, "paper": 129,
+        "excluded": 3629, "undetermined": 2520,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 791
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 509
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 789
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 507
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1021,6 +1021,21 @@ def test_ladder_points(tables):
     for model in (sacks, promise, miller, silver, cohen):
         assert all(model[k] for k in ("C2", "PP", "FP", "SQ", "SC", "UL", "O", "A", "B", "E", "J"))
         assert not model["Hp"] and not model["F"]
+
+
+@pytest.mark.integration
+def test_random_free_with_small_bounding_number(tables):
+    lean = Universe("lean", tables)
+    prefix = "TopologyByExample.Forcing."
+    for power in ("", "_power"):
+        suffix = f" (realised_random_keeping{power})"
+        free = lean.realised[prefix + "RandomFree.exists_keeping_free" + suffix]
+        compact = lean.realised[prefix + "UniverseProfile.realised_random_keeping_compactLSpace" + suffix]
+        assert dict(FB=True, L=True, Hp=True, Hu=False, M=True, O=True, C2=not power).items() <= free.items()
+        assert dict(CL=True, L=False, Hp=True).items() <= compact.items()
+        assert {k for k in lean.properties if k in free and k in compact and free[k] != compact[k]} == {"L"}
+    readings = lean.realised[prefix + "RandomFree.exists_keeping_readings_free (realised_random_keeping)"]
+    assert dict(C2=False, P2=True, CR=True, FB=True, L=True, V=True, Hp=True).items() <= readings.items()
 
 
 @pytest.mark.integration

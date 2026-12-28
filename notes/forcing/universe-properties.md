@@ -401,7 +401,7 @@ counts only profiles that force a sign. Run
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 7 | 64 | 6 | 24 |
+| L | 9 | 64 | 4 | 24 |
 | N | 51 | 26 | 18 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
@@ -415,22 +415,24 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 75 | 2 | 19 | 5 |
-| Total | 369 | 599 | 290 (3†) | 156 |
+| Total | 371 | 599 | 288 (3†) | 156 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 369 further pairs there are witnesses on both sides. In particular the
+For 371 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
-This gives **968 settled pairs without a large cardinal hypothesis**.
-Of the remaining 446 pairs, 290 have a witness on one side and 156 have neither.
+The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
+gives L in both random models with a small bounding number and no Souslin tree.
+This gives **970 settled pairs without a large cardinal hypothesis**.
+Of the remaining 444 pairs, 288 have a witness on one side and 156 have neither.
 Three of the one-sided results use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 986.
 
 A combination of all 27 properties needs all its values in one model.
-Fifteen of the 55,216 allowed assignments are realised in this sense in Lean.
+Nineteen of the 55,216 allowed assignments are realised in this sense in Lean.
 The [minimum clause basis](topological-models/basis.md) describes the current
 propositional constraints on these assignments.
 
@@ -438,7 +440,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 69 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 791 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 789 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

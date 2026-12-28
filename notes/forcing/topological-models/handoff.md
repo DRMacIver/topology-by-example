@@ -15,21 +15,21 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 369 | Two models of the same exact profile with opposite signs |
-| One sign known | 290 | One model, including three conditional positive witnesses |
+| Independent | 371 | Two models of the same exact profile with opposite signs |
+| One sign known | 288 | One model, including three conditional positive witnesses |
 | Neither sign known | 156 | No witness recorded for either sign |
 
-All **968 of 1,414** settled questions have answers without a large
+All **970 of 1,414** settled questions have answers without a large
 cardinal assumption. Only three one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
 large tower number, and A with Martin's axiom. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 446 gaps are. A fresh model in a column with one sign known
+show where the 444 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Fifteen have a single simultaneous model witness so
+total assignments. Nineteen have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -57,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 93 interpretation claims, 322 signed
-rules and 1,047 joint model claims. Each record must use the same existential
+rules and 1,050 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -263,6 +263,67 @@ and Souslin's hypothesis. Thus ¬N, ¬A and ¬K hold together with J.
 The positive witnesses for N in all four profiles and for A and K in
 the two profiles without Souslin trees give eight pairs of opposite signs.
 In the other two profiles ¬A is the only known sign for A.
+
+### Free sets with a small bounding number
+
+The [two random extensions](../../../lean/TopologyByExample/Forcing/RandomFree/Models.lean)
+over a model with $\mathfrak b=\aleph_1<\operatorname{cov}(\mathcal M)$
+give L for 9S and 9XS. In fact the same extension gives L and Hp.
+The [compact L-space constructions](../../../lean/TopologyByExample/Forcing/GenericLSpace/RandomRows.lean)
+give $¬L$ and Hp for the very same exact profiles. In 9S one can
+also combine L and V by adding $\aleph_3$ random reals.
+
+The point is to obtain the [free or bounded principle](../../../lean/TopologyByExample/Forcing/RandomFree/Free.lean)
+without making $\mathfrak b$ large. Write $W=\omega_1$. For a name for
+a relation and a condition $p$, forbid slot $n$ at $x$ in column $\beta$
+if $x<\beta$ and some condition below $p$ forces $x$ related to $\beta$
+with relative measure at least $1/(8\cdot 2^n)$. Call a subset of
+$W\times\omega$ approximated if each finite part lies in a single
+column. Unless there is a large set with bounds for its finite subsets,
+each approximated relation is supported on countably many points.
+Otherwise some slot occurs at unboundedly many points. The corresponding
+sets of columns have unbounded finite intersections, by adding a further
+point above any proposed bound. Extend them to a uniform ultrafilter and
+apply [sampling](../../../lean/TopologyByExample/Forcing/HereditaryRandom/Bounded.lean)
+with the two identity functions.
+
+A finite set is good if for each of its columns one can assign its points
+distinct slots avoiding the forbidden pairs. With these slots, the
+[sum of the measures](../../../lean/TopologyByExample/Forcing/RandomFree/Avoid.lean)
+of the related events below $p$ is less than half the measure of $p$.
+Here the passage from an event to a condition costs a factor of two.
+An unbounded set all of whose finite subsets are good now yields a
+large free set in a generic extension containing $p$.
+
+To [obtain good sets](../../../lean/TopologyByExample/Forcing/RandomFree/Selection.lean),
+use finite conditions and promises. A promise records an approximated
+relation, a finite set of exceptions and a lower bound for the slots.
+It requires an injective assignment of slots above this bound avoiding
+the relation, on all points of the condition outside the exceptions.
+The columns of points already chosen are promises with no exceptions.
+To add an arbitrarily high point, first pass above the supports of all
+current promises. Choose the column of the new point using a fixed
+uniform ultrafilter whose limiting relation misses every point in the
+tail where the conditions live.
+
+For the [preservation argument](../../../lean/TopologyByExample/Forcing/RandomFree/Limits.lean),
+thin to a delta system with a fixed number of promises and a common
+strict upper bound on the slots used. Take ultrafilter limits of the
+promises, with the root as exceptions and that upper bound as the new
+lower bound. The root with these promises has the property that every
+extension is compatible with almost all the original conditions for
+the ultrafilter. Indeed its new assignments work on almost all the
+corresponding promises. Their slots are disjoint from the old ones.
+The petals eventually miss the countable supports of the promises of
+the extension. This proves the countable chain condition, and choosing
+the ultrafilter to contain the high values at one coordinate of the
+unbounded family proves preservation of that family.
+
+The iteration handles both these orders and the ordinary requests for
+Martin's axiom restricted to orders preserving the family. The latter
+requests give the cardinal bounds and exclude Souslin trees after
+random forcing. The former suffice because each array and its table of
+good finite sets occur together at an earlier stage satisfying CH.
 
 ### Weak separation in 5Q
 

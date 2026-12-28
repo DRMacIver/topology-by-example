@@ -7,7 +7,11 @@ tuples, a model gives the answer predicted by the equation. Yet **the
 equation is false**. Two [random extensions of the same ground
 model](../../lean/TopologyByExample/Forcing/GenericLSpace/RandomRows.lean)
 give $M,O,Hp,¬L$, with either value of $X$. These are rows 9S and 9XS in
-the [matrix](universe-properties.md).
+the [matrix](topological-models/matrix.md). For each of these exact
+profiles, a [different ground model](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
+gives a random extension satisfying $M,O,Hp,L$. Thus both possible
+outputs occur with exactly the same values of the thirteen exact
+properties and of $Hp$.
 
 In these models every crowded separable metrizable space of size at most
 $\aleph_1$ is meagre in itself, Souslin's hypothesis holds and every

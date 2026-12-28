@@ -3,8 +3,8 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 369 pairs of opposite witnesses settle 968 questions
-without large cardinals. The other 446 questions remain unsettled. Signs in different columns can come from different extensions.
+The 599 forced answers and 371 pairs of opposite witnesses settle 970 questions
+without large cardinals. The other 444 questions remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -87,8 +87,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_noSouslin_cohen` | `--+--++-+--+-` | N | ± | N | N | ± | ± | Y | ± | N | ± | ± | − | N | ± | 192 | 1 |
 | `realised_random_cohen_power` | `-++--+-++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
 | `realised_random_cohen` | `--+--+-++----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
-| `realised_random_keeping_power` | `-++--+-++--+-` | − | ± | N | Y | ± | ± | Y | N | N | + | ± | − | N | ± | 192 | 0 |
-| `realised_random_keeping` | `--+--+-++--+-` | − | ± | N | N | ± | ± | Y | ± | N | + | ± | − | N | ± | 384 | 0 |
+| `realised_random_keeping_power` | `-++--+-++--+-` | ± | ± | N | Y | ± | ± | Y | N | N | + | ± | − | N | ± | 192 | 0 |
+| `realised_random_keeping` | `--+--+-++--+-` | ± | ± | N | N | ± | ± | Y | ± | N | + | ± | − | N | ± | 384 | 0 |
 | `realised_qSet_splitting` | `--+--+-+-----` | N | ± | N | N | − | ? | ± | ? | N | N | N | − | N | ± | 112 | 0 |
 | `realised_qSet_splitting_noSouslin` | `--+--+-+---+-` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | − | N | ± | 448 | 0 |
 | `realised_miller_power` | `-++--+--+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | ± | N | ± | 32 | 1 |

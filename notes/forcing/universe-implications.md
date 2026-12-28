@@ -74,15 +74,15 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,659 |
+| Witnessed in Lean | 16,667 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 461 |
+| Drafts checked by a second reader | 455 |
 | Drafts awaiting a second reading | 129 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 791 |
+| Unwitnessed, with every pair witnessed | 789 |
 
-The last line is where to look for questions specific to triples. In 509
-of these cases all three pairs have Lean witnesses. Restricting the 791
+The last line is where to look for questions specific to triples. In 507
+of these cases all three pairs have Lean witnesses. Restricting the 789
 to the fourteen further properties leaves 230. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
@@ -449,8 +449,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,047 [joint records](universe-theorems.yaml).
-These 1,148 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,050 [joint records](universe-theorems.yaml).
+These 1,151 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -458,8 +458,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,185 records. The two draft levels
-bring it to 1,874 and 1,958 respectively. All are kept separate from
+for named models, bringing the total to 1,188 records. The two draft levels
+bring it to 1,877 and 1,961 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The
