@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2619
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSelection.op2619
+notes: >-
+  A continuous weak selection is an open tournament. A compact set is cut successively at
+  the points of a countable dense set, each time keeping the lower or the upper part by a
+  rule that is stable under small changes in the Vietoris topology. What remains contains no
+  three points in increasing order, so it has a least element, and this element depends
+  continuously on the compact set. The question is due to Hrusak and Martinez-Ruiz, who
+  proved the result for finite sets.
+points: 60

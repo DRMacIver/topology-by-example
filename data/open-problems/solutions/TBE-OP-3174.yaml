@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3174
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactLine.op3174
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis there is a first countable compact Hausdorff space X which
+  is not scattered such that every dense subspace of C_p(X) contains a nontrivial convergent
+  sequence. The space consists of the extended real line and an uncountable, locally compact
+  and locally countable refinement S of the real line whose finite powers are hereditarily
+  separable, as constructed by Juhász, Kunen and Rudin; neighbourhoods of an extended real
+  number p contain the points of S near p outside a compact subset of S. Then C_p(X) is
+  hereditarily Lindelöf, and a dense subspace without nontrivial convergent sequences would
+  be a countable union of discrete subspaces, hence countable, which is impossible. This
+  shows that a negative answer is consistent; whether a positive answer is consistent is not
+  answered.
+points: 30

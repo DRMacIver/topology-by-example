@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2468
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InterlacedPairs.op2468
+notes: >-
+  The points of the space are the strictly increasing sequences of countable ordinals and
+  the isolated pairs of interlaced sequences; a pair lies in the basic neighbourhood of an
+  initial segment of length m of one of its members if m is at most a number attached to the
+  first terms of the two members. The space is regular, T1 and metacompact, and discrete
+  families of closed Lindelof sets are separated by disjoint open sets, by an argument with
+  a closed unbounded set of countable ordinals. A rank argument on finite sequences of
+  countable ordinals shows that a suitable open cover has no locally countable open
+  refinement.
+points: 60

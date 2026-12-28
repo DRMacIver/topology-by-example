@@ -1,0 +1,23 @@
+problem_id: TBE-OP-9143
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectGroup.op9143
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a subgroup G of the power of the two-element group
+  with exponent omega_1 which is hereditarily finally dense in the sense of Hajnal and
+  Juhasz and whose elements are determined by countably many coordinates. G is perfectly
+  normal and separable. For every countable ordinal it has infinitely many elements which
+  vanish between a fixed ordinal and the given one, but only finitely many elements vanish
+  at all large coordinates, so G is not Lindelof. A separable metacompact space is Lindelof,
+  so G is not metacompact. The method is that of A. Hajnal and I. Juhasz (General Topology
+  Appl. 6 (1976), 199-205). The existence of such a group under the Continuum Hypothesis
+  also follows at once from the theorem of Hajnal and Juhasz, whose group is hereditarily
+  normal, hereditarily separable, countably compact and not compact. Whether such a group
+  exists in ZFC is not decided here.
+points: 5

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5986
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Squeeze.op5986
+notes: >-
+  The homeomorphism group of the plane without the points with two rational coordinates is a
+  topological group in the compact-open topology. This holds for every locally connected
+  Hausdorff space in which each point has a base of open neighbourhoods with compact
+  boundaries: a homeomorphism close to the identity moves the compact boundary of a
+  neighbourhood only a little, and connected sets that do not meet the image of the boundary
+  stay on one side of it. In the space of the question the boundaries of rectangles with
+  irrational sides are compact. For locally compact locally connected spaces the theorem is
+  due to R. Arens (1946).
+points: 20

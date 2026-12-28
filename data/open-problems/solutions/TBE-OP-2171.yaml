@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2171
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedCovering.op2171
+notes: >-
+  A twisted three-sheeted covering with a continuous weak selection has no continuous
+  selection on its third symmetric product. This symmetric product embeds in the hyperspace
+  of nonempty compact subsets, so there is no continuous selection there either. The
+  question is due to Hrusak and Martinez-Ruiz.
+points: 60

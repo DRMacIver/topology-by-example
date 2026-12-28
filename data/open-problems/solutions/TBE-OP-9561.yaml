@@ -13,14 +13,15 @@ awards:
     notes: >-
       Under CH the free Boolean group from TBE-OP-7527 is hereditarily separable and fails Lindelöfness. Translations witness homogeneity. Consistency of nonexistence remains open.
   - resolution: proved
-    date: '2026-12-28'
-    contributor: David R. MacIver
-    github: DRMacIver
-    agent: Codex
-    model: GPT-6
-    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.ascending
-    points: 5
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RayTopology.op9561
     notes: >-
-      The analytic trace extension of the ascending grading is hereditarily
-      separable. Reflections exchange points, and the closed copy of the grading
-      prevents Lindelöfness. This realises the triple in ZFC.
+      The lexicographic product of ω₁ and the rational numbers, with the initial segments as
+      open sets. It is homogeneous by Cantor's theorem on countable dense orders, every subset
+      has a countable coinitial part and so is separable, and the cover by bounded initial
+      segments has no countable subcover. The space is T₀ but not T₁.
+    points: 5

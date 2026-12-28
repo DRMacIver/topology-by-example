@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2362
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HfdGroup.op2362_not
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a hereditarily separable countably compact
+  subgroup of the power of the two-element group with exponent omega_1 which contains, for
+  every countable ordinal, two elements that vanish up to it and have no common zero beyond
+  it. The coordinates then form an uncountable closed discrete subset of the space of
+  continuous real functions with the topology of pointwise convergence. This space is dense
+  in a separable power of the line, so it is not normal and not Lindelöf. The group is
+  countably tight, because it is hereditarily separable. Whether the function space can
+  consistently be Lindelöf for every such group is not treated.
+points: 30

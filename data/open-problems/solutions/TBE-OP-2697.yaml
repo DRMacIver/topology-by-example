@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2697
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SelfRemainder.op2697
+notes: >-
+  There is, in ZFC, a homogeneous, paracompact, nowhere locally compact Tychonoff space
+  which is not Lindelöf and which is homeomorphic to its remainder in some compactification.
+  The compactification is a clopen interval in the space of cuts of the lexicographically
+  ordered set of sequences of reals. A cut has a centre, a sequence which is followed as
+  long as the cut splits a cone, and is 0 from then on; the space consists of the cuts which
+  contain their centres. The reflection interchanges these cuts and the others. By the
+  decomposition method the good cuts in any two clopen intervals are homeomorphic, which
+  gives homogeneity. Every set of cuts has countable cofinality and coinitiality, which
+  gives paracompactness, and the cuts between two sequences with negative first terms are
+  partitioned into uncountably many open sets.
+points: 60

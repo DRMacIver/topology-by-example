@@ -1,0 +1,36 @@
+problem_id: TBE-OP-0468
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeCover.op0468
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Under the Generalized Continuum Hypothesis no power of the unit interval with an
+      uncountable exponent tau is the union of fewer than 2^tau topological groups. This follows
+      from a theorem of A. V. Arhangel'skii and J. van Mill (Topology and its Applications 281,
+      2020): such a cube is not the union of tau topological groups. The proof uses faces of the
+      cube: a face given by fewer than tau coordinates contains a face that is disjoint from a
+      given topological group and is given by fewer than tau coordinates.
+    points: 90
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeCover.op0468_not
+    forcing_declaration: TopologyByExample.Forcing.continuumGtAleph2IndependentOfZFC
+    notes: >-
+      If the continuum is greater than aleph_2, the power of the unit interval with exponent
+      omega_1 is the union of aleph_2 topological groups. The traces of the cosets of the
+      rational numbers on the unit interval are pairwise disjoint countable dense sets, and the
+      complement of each of them is homeomorphic to a countable power of the group of integers.
+      Take aleph_2 cosets. Each point of the cube belongs to all but at most aleph_1 of the
+      corresponding powers of the complements.
+    points: 90

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1280
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InterleavedSpace.op1280_of_ma
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+notes: >-
+  Assume Martin's axiom for σ-centred posets and the failure of the continuum hypothesis.
+  The space consists of two copies of the set of increasing sequences of countable ordinals
+  together with isolated points given by pairs of finite sequences that are interleaved and
+  close in a fixed coding of the countable ordinals by reals. The two copies are disjoint
+  closed sets that cannot be separated, by an argument with trees in which every node has
+  uncountably many successors. Every closed discrete set has a discrete open expansion,
+  because all finite powers of a set of ℵ₁ reals are Q-sets. That such spaces exist if there
+  is a Q-set is recorded in Problems from Topology Proceedings (note on Problem D22) with a
+  reference to C. Navy; the construction here is self-contained.
+points: 30

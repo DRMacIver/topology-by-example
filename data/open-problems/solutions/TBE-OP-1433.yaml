@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1433
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Lemniscate.op1433
+notes: >-
+  The map t -> (t/(1+t^4), t^3/(1+t^4)) is a continuous bijection of the real line onto a
+  compact figure eight in the plane. Its power is a continuous bijection of the space of all
+  real functions on the discrete space omega_1 onto a compact Hausdorff space, in ZFC. This
+  settles the statement as catalogued. The source (Arhangel'skii and Pavlov, Comment. Math.
+  Univ. Carolin. 43 (2002), Problem 11) means by D the two-point discrete space, so that its
+  question concerns C_p({0,1}^{omega_1}), the function space of the Cantor cube, which this
+  proof does not address; that question is TBE-OP-11744.
+points: 60

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4479
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallTest.op4479
+notes: >-
+  For each n there is a compact Hausdorff space of covering dimension at most one and small
+  inductive dimension at least n; such spaces are due to P. Vopenka (1958). The Stone-Cech
+  compactification X of their topological sum has covering dimension at most one, so its
+  transfinite covering dimension exists. An argument with a free ultrafilter shows by
+  induction that X has no transfinite small inductive dimension, and X is its own only
+  Hausdorff compactification. The example is compact, so it settles the question as stated
+  for normal spaces and does not address metrizable spaces. The question for metrizable
+  spaces is TBE-OP-11751.
+points: 60

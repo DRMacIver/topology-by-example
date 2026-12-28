@@ -177,21 +177,21 @@ theorem lemma_20_6 (H : Fam S r) (hL : Lg S L)
     a1 m ρ t (v t) (τ t) hm (hρ1.trans hρ2) hρ3 (hpath t ht).1 (hpath t ht).2.1 (hpath t ht).2.2 h4
       (ht.2.trans hs₁) h1 h2
   have hκc : κ'' * l ≤ c₂ * l / 4 := by
-    have : κ'' ≤ c₂ / 4 := min_le_right _ _
-    have : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
-    nlinarith
+    have hκ4 : κ'' ≤ c₂ / 4 := min_le_right _ _
+    have hl0 : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
+    nlinarith only [hκ4, hl0]
   -- the conclusion at a depth where the strict conditions hold
   have hconc : ∀ t ∈ Icc (-ρ') s₁, -4 ≤ t → ‖f₁ t‖ < 1 / 200 → ‖f₂ t‖ < c₂ * l / 2 →
       ‖f₁ t‖ < 1 / 50 ∧ ‖f₂ t‖ ≤ κ * l ∧ ‖f₂ t‖ ≤ 2 * ρ' ∧ |(f₂ t).im| ≤ l := by
     intro t ht h4 h1 h2
     obtain ⟨c1, c2⟩ := hstrict t ht h4 h1 h2
     have c3 : κ'' * l ≤ κ * l := by
-      have : κ'' ≤ κ := min_le_left _ _
-      have : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
-      nlinarith
+      have hκ1 : κ'' ≤ κ := min_le_left _ _
+      have hl0 : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
+      nlinarith only [hκ1, hl0]
     have c4 : c₂ * (l : ℝ) / 4 ≤ l := by
       have : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
-      nlinarith
+      nlinarith only [hc₂1]
     refine ⟨by linarith, c2.trans c3, by linarith, (Complex.abs_im_le_norm _).trans (by linarith)⟩
   rcases lt_or_ge t (-4) with h4 | h4
   · obtain ⟨c1, c2, c3, c4⟩ := hfirst' t ht h4.le
@@ -256,13 +256,13 @@ theorem lemma_20_6 (H : Fam S r) (hL : Lg S L)
         (τ (-4))
       have h5 : c₂ * (l : ℝ) / 4 ≤ J / 1600 := by
         have : 0 ≤ (l : ℝ) := Nat.cast_nonneg _
-        nlinarith
+        nlinarith only [hc₂1, hlJ]
       have : ‖f₂ (-4)‖ = ‖(S i).comp.A J (v (-4)) ((S i).z (v (-4)) ((S i).n * (m * q + J))) - τ (-4)‖ := rfl
       linarith
     have := pos_of_A E hJ0 hJv (by rw [mem_ball, dist_zero_right]; exact c1) hA
     refine this.trans ?_
     rw [div_le_iff₀ (by positivity)]
-    nlinarith
+    nlinarith only [hπ]
   -- openness to the right
   have hgt : ∀ x ∈ Sg ∩ Ico (-4 : ℝ) s₁, Sg ∈ 𝓝[>] x := by
     intro x ⟨hxSg, hx⟩

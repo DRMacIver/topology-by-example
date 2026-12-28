@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1451
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaCp.op1451
+notes: >-
+  Every dense family separates points, since agreement at two fixed points is a closed
+  condition. The continuous surjection from βℕ onto the binary cube indexed by Cantor space
+  precludes a Lindelöf point-separating family by a compactness argument with finite binary
+  prefixes.
+points: 60

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2584
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op2584
+notes: >-
+  Initial segment restrictions give a left-separating well-order, and the later coordinates
+  make each closed set a zero set. A clopen partition would induce an open partition on a
+  space of real parameters with countably many observed coordinates. Its initial segment
+  projections have connected fibres, ruling out such a partition.
+points: 60

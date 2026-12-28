@@ -49,7 +49,7 @@ lemma log_growth {l : ℂ → ℂ} {m : ℝ} (hm : 0 < m) (hl : DifferentiableOn
       (hl.differentiableAt (isOpen_ball.mem_nhds (by simpa using (hin t ht).trans_lt hz))).hasDerivAt
     have h2 : HasDerivAt (fun t : ℝ => (t : ℂ) * z) z t := by simpa using (hasDerivAt_id t).ofReal_comp.mul_const z
     exact h1.comp t h2
-  have hpos : ∀ t ∈ Icc (0 : ℝ) 1, 0 < 1 - t * ‖z‖ := fun t ht => by nlinarith [norm_nonneg z, ht.1, ht.2]
+  have hpos : ∀ t ∈ Icc (0 : ℝ) 1, 0 < 1 - t * ‖z‖ := fun t ht => by nlinarith only [hz, norm_nonneg z, ht.2]
   have key := image_norm_le_of_norm_deriv_right_le_deriv_boundary' (a := (0 : ℝ)) (b := 1)
     (f := fun t : ℝ => l (t * z)) (f' := fun t => deriv l (t * z) * z)
     (B := fun t => -(6 * m * Real.log (1 - t * ‖z‖))) (B' := fun t => 6 * m * ‖z‖ / (1 - t * ‖z‖))
@@ -107,12 +107,12 @@ lemma upper {j : ℕ} (hj : j ≤ k) {u : ℂ} (hu : ‖u‖ < 1 - A₀ / k) : �
     (by rw [H.zero j hj]; exact (H.maps j hj).mono_right ball_subset_closedBall) (z := u) (by simpa using hu)
   rw [H.zero j hj, dist_zero_right, dist_zero_right] at h3
   refine h3.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-  rw [div_le_iff₀ (by linarith)]; nlinarith
+  rw [div_le_iff₀ (by linarith)]; nlinarith only [h1, h2]
 
 lemma lt_of_lt {j : ℕ} (hj : j ≤ k) {u : ℂ} {a : ℝ} (hu : ‖u‖ < 1 - a) (ha : A₀ / k ≤ a) : ‖J j u‖ < 1 - a + 2 * (A₀ / k) := by
   have h1 := H.eps_pos
   have := H.upper hj (hu.trans_le (by linarith))
-  nlinarith [norm_nonneg u]
+  nlinarith only [hu, ha, h1, this]
 
 /-- composition on a definite disk -/
 lemma comp {i j : ℕ} (hij : i + j ≤ k) {u : ℂ} (hu : ‖u‖ < 1 - 8 * (A₀ / k)) : J i (J j u) = J (i + j) u := by
@@ -165,7 +165,7 @@ lemma lower {j : ℕ} (hj : j ≤ k) {u : ℂ} (hu : ‖u‖ < 1 - 8 * (A₀ / k
   by_contra! hc
   have h11 : (1 + 2 * (A₀ / k)) * ‖J j u‖ < (1 + 2 * (A₀ / k)) * ((1 - 4 * (A₀ / k)) * ‖u‖) :=
     mul_lt_mul_of_pos_left hc (by linarith)
-  nlinarith [mul_nonneg (sq_nonneg (A₀ / k)) h8]
+  linarith only [h10, h11, mul_nonneg (sq_nonneg (A₀ / k)) h8]
 
 lemma deriv_J {j : ℕ} (hj : j ≤ k) : HasDerivAt (J j) (deriv (J 1) 0 ^ j) 0 := by
   have h1 := H.eps
@@ -196,7 +196,7 @@ lemma pow_bounds (hC : 1 ≤ Cξ) (hk : 4 * Cξ ≤ k) {j : ℕ} (hj : j ≤ k) 
     rw [this]; exact mul_le_mul_of_nonneg_left H.one_div_le (by linarith)
   have he0 : 0 < e := by positivity
   have he2 : e ≤ 1 / 8 := by
-    rw [he, div_le_iff₀ (by positivity)]; nlinarith
+    rw [he, div_le_iff₀ (by positivity)]; nlinarith only [hC, hk]
   have h1 : |‖lam‖ - 1| ≤ e := by rw [← hζ]; exact (abs_norm_sub_norm_le _ _).trans H.der
   obtain ⟨h1a, h1b⟩ := abs_le.1 h1
   have hj' : (j : ℝ) ≤ k := by exact_mod_cast hj
@@ -204,7 +204,7 @@ lemma pow_bounds (hC : 1 ≤ Cξ) (hk : 4 * Cξ ≤ k) {j : ℕ} (hj : j ≤ k) 
     rw [abs_le]; constructor
     · have := Real.one_sub_inv_le_log_of_pos (show 0 < ‖lam‖ by linarith)
       have h2 : ‖lam‖⁻¹ ≤ 1 + 2 * e := by
-        rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith
+        rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith only [he2, h1a, h1b]
       linarith
     · have := Real.log_le_sub_one_of_pos (show 0 < ‖lam‖ by linarith)
       linarith
@@ -220,7 +220,7 @@ lemma pow_bounds (hC : 1 ≤ Cξ) (hk : 4 * Cξ ≤ k) {j : ℕ} (hj : j ≤ k) 
       have h5 : i * e ≤ 1 / 4 := by
         have : k * e = Cξ / k := by rw [he]; field_simp
         have h6 : Cξ / k ≤ 1 / 4 := by rw [div_le_iff₀ hk0]; linarith
-        nlinarith
+        nlinarith only [h1a, h1b, hi', this, h6]
       have h7 : Real.exp (i * e) ≤ Real.exp (1 / 4) := Real.exp_le_exp.2 h5
       have h8 : Real.exp (1 / 4) ≤ 2 := by
         have := Real.exp_bound_div_one_sub_of_interval (x := 1 / 4) (by norm_num) (by norm_num)
@@ -240,7 +240,7 @@ lemma pow_bounds (hC : 1 ≤ Cξ) (hk : 4 * Cξ ≤ k) {j : ℕ} (hj : j ≤ k) 
         push_cast; linarith [ih (by omega)]
     calc ‖lam ^ j - ζ ^ j‖ ≤ j * (2 * e) := h9 j hj
       _ ≤ k * (2 * e) := by gcongr
-      _ ≤ _ := by nlinarith [H.eps_pos]
+      _ ≤ _ := by nlinarith only [hke, he0]
 
 lemma one_le_L : 1 ≤ L := by
   refine le_trans ?_ H.hL
@@ -307,7 +307,7 @@ theorem rot (hC : 1 ≤ Cξ) (hs : 60 * Cξ * (A₀ / k * L) ≤ 1) {j : ℕ} (h
       have h7 : -(8 * (A₀ / k)) ≤ Real.log ‖q z‖ := by
         have h8 := Real.one_sub_inv_le_log_of_pos (norm_pos_iff.2 (hqne z hz))
         have h9 : ‖q z‖⁻¹ ≤ 1 + 8 * (A₀ / k) := by
-          rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith
+          rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith only [hR0, h4, h5]
         linarith
       obtain ⟨h10, h11⟩ := abs_le.1 hlog
       have h12 : A₀ / k ≤ Cξ * (A₀ / k) := le_mul_of_one_le_left h1.le hC
@@ -320,7 +320,7 @@ theorem rot (hC : 1 ≤ Cξ) (hs : 60 * Cξ * (A₀ / k * L) ≤ 1) {j : ℕ} (h
   have hRz : (R : ℂ) * z = u := by rw [hz, mul_div_cancel₀ _ hRC]
   have hz0 : z ≠ 0 := div_ne_zero hu0 (by exact_mod_cast hR0.ne')
   have hzn : ‖z‖ ≤ 1 - 8 * (A₀ / k) := by
-    rw [hz, norm_div, norm_real, Real.norm_of_nonneg hR0.le, div_le_iff₀ hR0]; nlinarith
+    rw [hz, norm_div, norm_real, Real.norm_of_nonneg hR0.le, div_le_iff₀ hR0]; nlinarith only [hu, h1]
   have hz1 : ‖z‖ < 1 := by linarith
   have hzb : z ∈ ball (0 : ℂ) 1 := by simpa using hz1
   have hlz : ‖l z‖ ≤ 60 * Cξ * (A₀ / k * L) := by
@@ -334,7 +334,7 @@ theorem rot (hC : 1 ≤ Cξ) (hs : 60 * Cξ * (A₀ / k * L) ≤ 1) {j : ℕ} (h
       rw [one_div, Real.log_inv] at h7
       linarith [H.hL]
     have h8 : 0 ≤ 6 * (10 * Cξ * (A₀ / k)) := by positivity
-    nlinarith
+    nlinarith only [h3, h4, h8]
   have hexp := Complex.norm_exp_sub_one_le (hlz.trans hs)
   rw [hle z hzb, hq0, hqv z hz0, hRz] at hexp
   have h3 : J j u - ζ ^ j * u = lj * u * (J j u / u / lj - 1) + (lj - ζ ^ j) * u := by field_simp; ring
@@ -514,7 +514,7 @@ theorem second (hC : 1 ≤ Cξ) (hs : 60 * Cξ * (A₀ / k * L) ≤ 1) {u : ℂ}
           have h7 := MLC.Near.osc (g := e) (a := ζ ^ j * (ζ ^ m * u)) (ρ := d / 2) (C := 2 * ε) (z := ζ ^ j * w)
             (hed.mono fun w hw => by rw [mem_ball_zero_iff]; linarith [hsub _ h5 w hw])
             (fun w hw => heb w (by rw [mem_ball_zero_iff]; linarith [hsub _ h5 w hw]))
-            (by rw [mem_ball_iff_norm]; exact h6.trans_lt (by nlinarith))
+            (by rw [mem_ball_iff_norm]; exact h6.trans_lt (by nlinarith only [hpi4, h1, hd1]))
           refine h7.trans ?_
           calc 2 * (2 * ε) / (d / 2) * ‖ζ ^ j * w - ζ ^ j * (ζ ^ m * u)‖ ≤ 2 * (2 * ε) / (d / 2) * (2 * π * ε) := by gcongr
             _ = 16 * π * (ε ^ 2 / d) := by field_simp; ring
@@ -571,7 +571,7 @@ theorem lemma_6_6 {Cξ : ℝ} (hC : 1 ≤ Cξ) : ∃ c₆ C₆ : ℝ, 0 < c₆ �
   have hq : 0 < (A₀ / k) ^ 2 * L := by positivity
   rcases le_or_gt (1 / 2) ‖u‖ with h | h
   · refine (H.second hC hs hu2).trans ?_
-    have h3 : (1 : ℝ) / 4 ≤ ‖u‖ ^ 2 := by nlinarith
+    have h3 : (1 : ℝ) / 4 ≤ ‖u‖ ^ 2 := by nlinarith only [h]
     calc K * ((A₀ / k) ^ 2 * L / (1 - ‖u‖)) = 4 * K * ((A₀ / k) ^ 2 * L * (1 / 4) / (1 - ‖u‖)) := by ring
       _ ≤ 8 * K * ((A₀ / k) ^ 2 * L * ‖u‖ ^ 2 / (1 - ‖u‖)) := by gcongr; linarith
   · set G := fun v => J k v - deriv (J 1) 0 ^ k * v with hG

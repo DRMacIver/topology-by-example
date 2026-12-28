@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5110
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidHomeo.op5110
+notes: >-
+  The space is the group of sequences of integers modulo two with the points of a rigid
+  subgroup doubled and one point removed. It is locally compact and zero-dimensional, and no
+  homeomorphism maps a compact open set onto a proper subset of itself, since continuous
+  injections of clopen sets do not decrease the Haar measure of the projection. It follows
+  that inversion is continuous in the compact-open topology. Two different points can be
+  interchanged by a homeomorphism that fixes all points outside given neighbourhoods, which
+  gives strong 2-homogeneity.
+points: 20

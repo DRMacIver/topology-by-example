@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4650
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InverselyLindelof.op4650
+notes: >-
+  A space is inversely Lindelöf if and only if for every open cover there are disjoint
+  countable sets A and B of indices such that no point lies in all members with index in A
+  and in no member with index in B. For an open cover of the sum, a recursion of length ω₁
+  gives such pairs for the second space in which B contains all indices used before. The
+  unions over the resulting countable blocks of indices form a cover of the first space, and
+  a pair for this cover can be combined with one of the pairs for the second space. No
+  separation axioms are needed.
+points: 20

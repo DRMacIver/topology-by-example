@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2291
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneSquare.op2291
+notes: >-
+  The space X is a union of omega_2 copies of the plane in a product of planes, built from a
+  colouring of pairs; the hereditary Lindelöf degree of C_p(X) is at most aleph_1. Maps of X
+  to the plane realising each finite system of rational conditions, corrected on separate
+  coordinates, form a dense countable union of discrete sets in the square of C_p(X). Such a
+  dense set in C_p(X) itself would have size at most aleph_1 and would yield aleph_2
+  functions forming a discrete set, which is impossible.
+points: 60

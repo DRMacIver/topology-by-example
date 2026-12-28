@@ -212,7 +212,7 @@ lemma leg_far {L₀ : ℂ} (h1 : ‖exp L₀ - 1 / 3‖ ≤ 1 / 50) (h2 : |L₀.
     rw [norm_one, norm_sub_rev] at h8; linarith
   · have h6 := abs_le.1 h2
     have h7 : Real.cos (ell L₀ θ t).im ≤ 0 := by
-      refine Real.cos_nonpos_of_pi_div_two_le_of_le ?_ ?_ <;> rw [him] <;> nlinarith
+      refine Real.cos_nonpos_of_pi_div_two_le_of_le ?_ ?_ <;> rw [him] <;> nlinarith only [h, h6, ht]
     have h8 : (exp (ell L₀ θ t) - 1).re ≤ -1 := by
       rw [sub_re, exp_re, one_re]; nlinarith [Real.exp_pos (ell L₀ θ t).re]
     have h9 := abs_re_le_norm (exp (ell L₀ θ t) - 1)
@@ -320,11 +320,11 @@ lemma bs_le {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveRoot ξ k) {q 
     have h5 : 2 * (k : ℝ) * (j - 1) * q ^ 2 ≤ q / 50 := by
       have hj' : (j : ℝ) ≤ k := by exact_mod_cast hj
       have : 2 * (k : ℝ) * (j - 1) * q ^ 2 ≤ 2 * k * k * q ^ 2 := by gcongr; linarith
-      nlinarith
+      nlinarith only [h0, hqk, this]
     rw [h2]
     rw [h4] at h3
     have h6 : b0 q ^ 2 ≤ (1 - q) ^ 2 := by gcongr
-    nlinarith
+    nlinarith only [h0, hq1, hb0, hb1, h1, h3, h5]
 
 lemma continuousOn_of_local {W : Set ℂ} {R : ℂ → ℂ} (h : ∀ z ∉ W, ∃ M : ℝ≥0, ∃ s ∈ 𝓝 z, LipschitzOnWith M R s) : ContinuousOn R Wᶜ := fun z hz => by
   obtain ⟨M, s, hs, hM⟩ := h z hz
@@ -427,7 +427,7 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
           rw [kap, chi_chi h0 h1.le (norm_exp_le (ell_re hLre t.2.1).2), ← kap] at h4
           have h5 := norm_sub_le_norm_sub_add_norm_sub (exp (ell L₀ θ t)) (chi q (bs ξ q j)) 1
           have h6 : 1 / 4 ≤ ‖exp (ell L₀ θ t) - chi q (bs ξ q j)‖ := by linarith
-          nlinarith
+          nlinarith only [hq3, h4, h6]
         · have h2 : ‖kap q L₀ θ t‖ = 1 := by
             rw [kap]; refine norm_chi_eq h0 h1.le ?_
             rw [ell_second ht, norm_exp_ofReal_mul_I]
