@@ -4,6 +4,11 @@ This directory holds the forcing used for the consistency and independence resul
 extensions, iterations, Boolean completions, tools for definability, and the models. The arguments, plans and
 inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 
+For the models realising additional properties over the 101 exact profiles,
+see the [construction guide](../../../notes/forcing/topological-models/handoff.md).
+It links the joint model statements, the reusable preservation lemmas for
+measured trees and finitely decisive orders, and the checks for model data.
+
 ## General theory
 
 ### `Iteration/`

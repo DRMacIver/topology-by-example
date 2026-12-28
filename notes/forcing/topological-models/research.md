@@ -1,7 +1,10 @@
 # Further properties over the 101 profiles
 
+See the [handoff](handoff.md) for the current counts, proof interfaces and
+remaining constructions. The notes below follow the investigation in order.
+
 The starting point is the table of [profiles](../universe-combinations.yaml) at
-`a0bf2c0975`. The [existing count](../universe-properties.md) reports 746
+`a0bf2c0975`. The initial count reported 746
 settled questions out of 1,414. Each question asks what one exact profile
 says about **one** further property. A positive and a negative answer in
 different extensions of the same ground, with the same exact profile, suffice

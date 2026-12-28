@@ -1,5 +1,9 @@
 # Universe properties: unfinished Lean work
 
+This is a historical inventory at the base of the branch. Some constructions
+have since been integrated or replaced. Consult the [current handoff](topological-models/handoff.md)
+and [matrix](topological-models/matrix.md) before restoring old files.
+
 All 101 assignments to the thirteen exact [properties of a universe](universe-properties.md) are realised in
 Lean. This note is about the fourteen further properties. It lists the constructions which were begun in Lean and
 stop before a theorem about a row of the table, and those which are planned but not begun.
