@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3775
+resolution: disproved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IsolatedArrows.op3775
+points: 60
+notes: >-
+  No in ZFC. For Banakh, Bokalo, Guran, Radul and Zarichnyi, Open Problems in Topology II
+  (2007), Chapter 60, Question 3.1(d), pp. 658–659, use the symmetric inverse monoid on each
+  of continuum many pairs. Take all global coordinatewise permutations, the empty map and
+  the singleton restrictions of the permutations. The centralizer of all idempotents embeds
+  in a real product with finite support, hence is Eberlein and Corson. The units contain the
+  Cantor cube of weight continuum, preventing Corson compactness. The centralizer convention
+  is that of Banakh and Bokalo (2003), On cardinal invariants and metrizability of
+  topological inverse semigroups, pp. 4–5. The units lie in the union of all maximal
+  subgroups, so this example does not answer the question if the Clifford part is read as
+  that union.

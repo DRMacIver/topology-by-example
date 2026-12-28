@@ -29,6 +29,6 @@ since the ladder space [fails countable metacompactness](../stationary-ladders/c
 and [every $\Delta$-space is countably metacompact](../../theorems/delta-set-space-implies-countably-metacompact.md).
 
 The ladder space is [countably pracompact](../stationary-ladders/countably-pracompact.md)
-and is noncompact, since a finite subcover would be point-finite.
+and is noncompact, since every compact space is countably metacompact.
 Hence the compactification
 [fails to be Fréchet–Urysohn](../../theorems/one-point-compactification-countably-pracompact-frechet-urysohn.md).

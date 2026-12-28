@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4424
+resolution: proved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TernaryCover.op4424
+points: 60
+notes: >-
+  Yes in ZFC. This answers Banakh, Bokalo, Guran, Radul and Zarichnyi, Open Problems in
+  Topology II (2007), Chapter 60, Question 3.1(b), p. 659. Pull
+  back closures of basic open sets in the square of the idempotent
+  space by x ↦ (x⁻¹x, xx⁻¹). On a common compact piece both xy⁻¹y
+  and yy⁻¹x stay in the chosen neighbourhood of x. Finite covers
+  and pressing down then give a ternary product in two distinct
+  members of any uncountable family of nonempty open sets.

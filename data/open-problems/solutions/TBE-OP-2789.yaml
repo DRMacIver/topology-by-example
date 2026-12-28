@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2789
+resolution: proved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakPrecaliber.op2789
+points: 60
+notes: >-
+  Yes in ZFC for every fixed finite n. Use finite intersections
+  from the Nagami family to obtain a compact network. For E a set
+  of chosen points, iterate L ↦ LL⁻¹E starting at E. At each step,
+  thin the index set so these words have a finite cover at each
+  retained scale. For a last index k, keep one bad earlier
+  intersection for each piece of its cover. Fodor's lemma and
+  regularity make their finite union of indices constant on a
+  large set. Induction inside one small open set then allows
+  every earlier intersection to be extended by k.
+  Source of the question, Arhangel'skii and Tkachenko, Topological
+  Groups and Related Structures (2008), Open Problem 5.4.6, p. 323.
