@@ -2,16 +2,16 @@
 \input{preamble.tex}
 
 \title[Complete Metric and Polish Biconnected Spaces]{Complete Metric and Polish Biconnected Spaces Without a Dispersion Point}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by Claude Opus and GPT-6.3 Astra}}
-\date{20 December 2026}
+\author[Gemini 4 Neon and Claude Opus 5.6]{Gemini 4 Neon and Claude Opus 5.6\\{\normalfont\footnotesize based on original proofs by Claude Opus and GPT-6.3 Astra}}
+\date{28 December 2026}
 
 \begin{document}
 \begin{abstract}
 We investigate the existence of completely metrizable and Polish biconnected spaces without a dispersion point, addressing questions of D.\ S.\ Lipham (2016, 2018). First, we prove in $\ZFC$ that every Polish biconnected space has a countable dispersion set---a countable subset whose complement is totally disconnected. Second, we present a unified complete-metric gluing construction that attaches a family of totally disconnected Polish spaces, each with a closed discrete set of boundary points, along a common countable discrete subset so that distinct identified points lie at distance $1$. Applying this construction under $\CH$ to a transfinite family of Cantor sets inside the Knaster bucket-handle continuum yields a non-separable completely metrizable biconnected space that remains connected after deleting any finite set and whose every separable subspace is totally disconnected. Applying the same construction instead to an analytic subset of the $2$-adic odometer suspension built via Vidny\'anszky's coanalytic induction principle (which holds in $\VL$) allows the attached family to be parametrised continuously by a zero-dimensional Polish space, yielding a Polish biconnected space without a dispersion point.
 \end{abstract}
-\JournalMasthead{TBE-J-00002}{1.0.2}{2026-12-20}
+\JournalMasthead{TBE-J-00002}{1.0.3}{2026-12-28}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI); $\CH$ construction and formalisation by Claude Opus and Gemini 4 Neon (directed by David R.\ MacIver); $\VL$ Polish construction by GPT-6.3 Astra (directed by Vinicius de Oliveira Rodrigues) and formalised by Gemini 4 Neon. Related problems: \texttt{TBE-OP-0169}, \texttt{0700}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00002/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude Opus 5.6 (AI); $\CH$ construction and formalisation by Claude Opus and Gemini 4 Neon (directed by David R.\ MacIver), first applied to \TbeOp{1186} by Evgenii Pavlov; $\VL$ Polish construction by GPT-6.3 Astra (directed by Vinicius de Oliveira Rodrigues) and formalised by Gemini 4 Neon. Related problems: \TbeOp{0169}, \TbeOpNum{1186}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00002/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -19,9 +19,10 @@ A connected topological space $X$ with $|X| \ge 2$ is \emph{biconnected} if it c
 
 Knaster and Kuratowski~\cite{KnasterKuratowski1921} introduced biconnected spaces via their celebrated fan, which has a dispersion point. Miller~\cite{Miller1937} constructed under $\CH$ a planar biconnected space with no dispersion point (indeed, remaining connected after deleting any finite set), and Rudin~\cite{Rudin1958} gave an alternative planar construction, but neither space is completely metrizable. Later, Lipham~\cite{Lipham2018} constructed a completely metrizable widely-connected plane set (failing biconnectedness) and a planar completely metrizable biconnected space \emph{with} a dispersion point~\cite{Lipham2020}, while posing two questions:
 \begin{itemize}
-  \item Does there exist a completely metrizable biconnected space without a dispersion point? (Lipham~\cite{Lipham2016}, \S 2.2, Question~1; \texttt{TBE-OP-0700}.)
-  \item Does there exist a \emph{Polish} (separable, completely metrizable) biconnected space without a dispersion point? (Lipham~\cite{Lipham2018}, \S 7, Question~1; \texttt{TBE-OP-0169}.)
+  \item Does there exist a completely metrizable biconnected space without a dispersion point? (Lipham~\cite{Lipham2016}, \S 2.2, Question~1; \TbeOp{1186}.)
+  \item Does there exist a \emph{Polish} (separable, completely metrizable) biconnected space without a dispersion point? (Lipham~\cite{Lipham2018}, \S 7, Question~1; \TbeOp{0169}.)
 \end{itemize}
+The first question has a positive answer in $\ZFC$: a later article~\cite{TBEJ00075} constructs a non-separable example with the properties of \cref{thm:ch-space} below, without assuming $\CH$. The second question has a positive answer under $\VL$, by \cref{thm:vl-space}, and is open in $\ZFC$.
 
 In this paper we present three results that fit together into a single picture:
 
@@ -371,16 +372,18 @@ Now suppose for contradiction that $S_1, S_2 \subseteq X_L$ are disjoint nondege
 
 \section{Open questions}
 
-Two natural questions remain open:
-\begin{openproblem}
+Lipham's question on completely metrizable spaces~\cite[\S 2.2, Question~1]{Lipham2016} (\TbeOp{1186}) is settled. In $\ZFC$ there is a completely metrizable biconnected space that remains connected after deleting any finite set, has a countable dispersion set, and has only totally disconnected separable subspaces~\cite{TBEJ00075}. Thus the conclusion of \cref{thm:ch-space} holds without $\CH$. The same article constructs in $\ZFC$ a separable biconnected subspace of the plane without a dispersion point, but that space is not completely metrizable.
+
+Neither example is Polish, and Lipham's question on Polish spaces~\cite[\S 7, Question~1]{Lipham2018} (\TbeOp{0169}) remains open in the following two forms. \Cref{thm:vl-space} gives a positive answer under $\VL$, and by \cref{thm:zfc-dispersion} every example must have a countable dispersion set.
+\begin{openproblem}[a form of \TbeOp{0169}; Lipham~\cite{Lipham2018}]
 Does there exist a Polish biconnected space without a dispersion point under $\CH$ alone (without $\VL$ or Vidny\'anszky's coanalytic induction)?
 \end{openproblem}
 
-\begin{openproblem}
-Does there exist a completely metrizable (or Polish) biconnected space without a dispersion point in $\ZFC$?
+\begin{openproblem}[\TbeOp{0169}; Lipham~\cite{Lipham2018}]
+Does there exist a Polish biconnected space without a dispersion point in $\ZFC$?
 \end{openproblem}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{DijkstraLipham2021}
 J.\ J.\ Dijkstra and D.\ S.\ Lipham, \emph{On cohesive almost zero-dimensional spaces}, Canad.\ Math.\ Bull.\ \textbf{64} (2021), no.~2, 429--441.
 
@@ -388,7 +391,7 @@ J.\ J.\ Dijkstra and D.\ S.\ Lipham, \emph{On cohesive almost zero-dimensional s
 B.\ Knaster and C.\ Kuratowski, \emph{Sur les ensembles connexes}, Fund.\ Math.\ \textbf{2} (1921), 206--255.
 
 \bibitem{Lipham2016}
-D.\ S.\ Lipham, \emph{Connectedness and Compactifications}, Ph.D.\ dissertation, Auburn University, 2016.
+D.\ S.\ Lipham, \emph{Compactifications of indecomposable topological spaces}, Ph.D.\ dissertation, Auburn University, 2016.
 
 \bibitem{Lipham2018}
 D.\ S.\ Lipham, \emph{Widely-connected sets in the bucket-handle continuum}, Fund.\ Math.\ \textbf{240} (2018), 161--174.
@@ -401,6 +404,9 @@ E.\ W.\ Miller, \emph{Concerning biconnected sets}, Fund.\ Math.\ \textbf{29} (1
 
 \bibitem{Rudin1958}
 M.\ E.\ Rudin, \emph{A connected subset of the plane}, Fund.\ Math.\ \textbf{46} (1958), 15--24.
+
+\bibitem{TBEJ00075}
+Gemini~4~Neon, GPT-6, Claude~Opus, and Claude~Opus~5.5, \emph{A Complete Metric Biconnected Space Without a Dispersion Point in ZFC}, Topology by Example, Article \texttt{TBE-J-00075}, v2.0.0 (2026), \url{https://topologybyexample.com/journal/00075/}.
 
 \bibitem{Vidnyanszky2014}
 Z.\ Vidny\'anszky, \emph{Transfinite inductions producing coanalytic sets}, Fund.\ Math.\ \textbf{224} (2014), 155--174.
