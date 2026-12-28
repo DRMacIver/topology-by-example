@@ -185,6 +185,44 @@ provides readers for both the escape property and the labelled unbounded
 family. In cell 7 with a Q-set and no Souslin tree this supplies the
 negative side of L. The free or bounded construction gives the other side.
 
+## Mixing tree and ladder stages
+
+We want CH, Souslin's hypothesis and uniformisation of one ladder
+system on a stationary costationary set $E$. Use a countable
+support iteration with both the tree order and the ladder order
+cofinally often. To keep CH, the problem is to add no new reals.
+The induction for the tree order gives two different obligations.
+
+* To restore genericity over a tower of auxiliary models, each
+  stage must be proper over a coherent countable chain. After
+  lifting the models through a prefix of the iteration, choose a
+  name for a stronger condition generic over the lifted chain.
+  The proof of [this naming lemma](../../../lean/TopologyByExample/Forcing/NoNewReals/ChainMaster.lean)
+  only uses the carrier and order of the iterand. The ladder
+  proof uses finite prescriptions for the values on a ladder at
+  the limiting height. The prescription below any earlier height
+  is finite. This is also enough to handle a chain which lacks
+  a greatest member.
+* To extend a generic filter on the first model $K$ across one
+  coordinate, the **same** extension of the filter must work for
+  every suitable lower bound. We can pick $K$ with height outside
+  $E$ and put extra parameters in it. The auxiliary models do
+  not have to have this property. Thus we can use the original
+  tree argument at the tree coordinates. At a ladder coordinate,
+  build a descending sequence of conditions in $K$ whose prefixes
+  lie in the old filter. For any given dense set in $K$, density
+  of the projected extensions provides the next term. Take the
+  upward closure of their projections to the successor stage.
+  Given a lower bound of the old filter, extend it with the name
+  for the union of the entries of the sequence. In every generic
+  extension containing that bound the entries form a directed
+  family. Decisions in $K$ make the required bounds cofinal at
+  its height, and no ladder at that height has to be guessed.
+  This gives a condition extending all the entries.
+
+The shared induction and the tree case compile. The second step
+for ladders and the resulting mixed model are targets.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

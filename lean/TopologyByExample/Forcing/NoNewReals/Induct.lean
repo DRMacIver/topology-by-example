@@ -6,17 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Limit
-import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
-# Iterations of the tree poset add no reals
+# Iterations with uniform extensions of filters add no reals
 
 By induction on the length, filters have uniform extensions between any two stages of an iteration
-of the tree poset, and the stages add no countable subsets of sets of the ground model.
+satisfying the fusion hypotheses. The stages add no countable subsets of sets of the ground
+model. In particular this applies to the iteration of the tree poset.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -31,10 +30,10 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ θ₀ K X Z n a b c f o p q r : ZFSet.{u}}
 
 /-- Towers exist, with given parameters in the first submodel. -/
-theorem exists_ctx (hS : TreeIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier) :
+theorem exists_ctx (hS : FusionIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier) :
     ∃ θ₀ θ K X n, Ctx S o θ₀ θ K X n ∧ ∀ x ∈ l, x ∈ K := by
   have hPw := powersetIn_mem (M := M.carrier) (full S).P_mem
-  obtain ⟨θ₀, K, hK, hKl⟩ := exists_model_list (V := M.carrier) ([(full S).P, (full S).le,
+  obtain ⟨θ₀, K, hK, hKl, hf⟩ := hS.setup ([(full S).P, (full S).le,
     powersetIn M.carrier (full S).P, o, binPairs M.carrier] ++ l) (by
       intro x hx
       rcases List.mem_append.mp hx with hx | hx
@@ -56,13 +55,14 @@ theorem exists_ctx (hS : TreeIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := hXl
   obtain ⟨n, hn⟩ := exists_tower hX.mem hX.regular hX.large S.κ_mem S.κ_ord hKM hK.elem.2.1
     (hX.hered h₅) hX.elem.1 hX.elem.2.1 hX.elem.2.2.1
-  exact ⟨θ₀, θ, K, X, n, ⟨hS, ⟨hK, hKl _ (by simp), hKl _ (by simp), hK.hered (hKl _ (by simp)),
+  exact ⟨θ₀, θ, K, X, n, ⟨hS.toChainIter, hf,
+    ⟨hK, hKl _ (by simp), hKl _ (by simp), hK.hered (hKl _ (by simp)),
     hKl _ (by simp), hKl _ (by simp)⟩, hn, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩,
       fun x hx ↦ hKl x (List.mem_append.mpr (.inr hx))⟩
 
 /-- The stage `a` has master conditions if filters have uniform extensions from the first stage to
 the stage `a`. -/
-theorem hasMasters_of_step (hS : TreeIter S o) (ha : a ∈ insert κ κ)
+theorem hasMasters_of_step (hS : FusionIter S o) (ha : a ∈ insert κ κ)
     (h : ∀ θ₀ θ K X n, Ctx S o θ₀ θ K X n → a ∈ K → ∅ ∈ K → Step S K n ∅ a) :
     HasMasters (csIterPoset M S ha) := by
   intro q hq l hl
@@ -125,7 +125,7 @@ theorem empty_stage (S : CSIterSpec M κ) : ∅ ∈ insert κ κ :=
     (ZFSet.empty_subset κ)))
 
 /-- **Uniform extensions** exist between any two stages. -/
-theorem TreeIter.step (hS : TreeIter S o) (a : ZFSet.{u}) (ha : a ∈ insert κ κ) :
+theorem FusionIter.step (hS : FusionIter S o) (a : ZFSet.{u}) (ha : a ∈ insert κ κ) :
     ∀ θ₀ θ K X n, Ctx S o θ₀ θ K X n → a ∈ K → ∀ b ∈ K, b ∈ insert κ κ → b ⊆ a →
       Step S K n b a := by
   induction a using ZFSet.inductionOn with
@@ -161,9 +161,19 @@ theorem TreeIter.step (hS : TreeIter S o) (a : ZFSet.{u}) (ha : a ∈ insert κ 
     exact (((ZFSet.isOrdinal_succ (hao.mem hc)).subset_iff_eq_or_mem hao).mp hs).resolve_left
       fun h ↦ hsucc ⟨c, hc, h.symm⟩
 
-/-- **Iterations of the tree poset add no countable sets** of elements of the ground model. -/
-theorem TreeIter.noNew (hS : TreeIter S o) (ha : a ∈ insert κ κ) : NoNew (csIterPoset M S ha) :=
+/-- Uniform extensions of filters imply that no countable subsets of ground sets are added. -/
+theorem FusionIter.noNew (hS : FusionIter S o) (ha : a ∈ insert κ κ) : NoNew (csIterPoset M S ha) :=
   (hasMasters_of_step hS ha fun θ₀ θ K X n hC haK h0 ↦
     hS.step a ha θ₀ θ K X n hC haK ∅ h0 (empty_stage S) (ZFSet.empty_subset _)).noNew
+
+/-- In the homogeneous tree iteration, every first model suffices. -/
+theorem TreeIter.fusion (hS : TreeIter S o) : FusionIter S o := by
+  refine ⟨hS.chainIter, fun l hl ↦ ?_⟩
+  obtain ⟨θ, K, hm, hk⟩ := exists_model_list l hl
+  exact ⟨θ, K, hm, hk, fun c hc ↦ (hS.stage c).extendsFilters hc⟩
+
+/-- Iterations of the tree poset add no countable subsets of ground sets. -/
+theorem TreeIter.noNew (hS : TreeIter S o) (ha : a ∈ insert κ κ) : NoNew (csIterPoset M S ha) :=
+  hS.fusion.noNew ha
 
 end TopologyByExample.Forcing.NoNewReals

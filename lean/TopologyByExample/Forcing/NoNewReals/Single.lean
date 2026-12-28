@@ -11,11 +11,11 @@ public import TopologyByExample.Forcing.NoNewReals.Filter
 /-!
 # Filters on submodels at a single step
 
-A generic filter on a submodel of a stage `c` of an iteration of the tree poset is extended to the
-stage `c + 1`, such that every suitable lower bound extends to a lower bound of the new filter.
+At a tree stage `c`, extend a generic filter on a submodel to stage `c + 1` so that
+every suitable lower bound extends to a lower bound of the new filter.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -38,13 +38,26 @@ structure Params (S : CSIterSpec M κ) (o θ K : ZFSet.{u}) : Prop where
   top : o ∈ K
   pairs : binPairs M.carrier ∈ K
 
+/-- The local fusion hypothesis at a successor stage. Extend the filter first.
+The same extension must work for every suitable lower bound of the old filter. -/
+@[expose] def ExtendsFilters (S : CSIterSpec M κ) (o θ K : ZFSet.{u}) {c : ZFSet.{u}} (hc : c ∈ κ) :
+    Prop :=
+  ∀ {θ' N g p}, NoNew (before S hc) → Params S o θ K → Params S o θ' N → K ∈ N → c ∈ K →
+    powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
+      (binPairs M.carrier)))) ∈ N → g ∈ M.carrier → Filt S K c g →
+    p ∈ (full S).P → p ∈ K → dom p ⊆ insert c c → restrict p c ∈ g →
+    (∃ q ∈ (full S).P, dom q ⊆ c ∧ LB S q g ∧ GenAt S c N q) →
+    ∃ g' ∈ M.carrier, Filt S K (insert c c) g' ∧ p ∈ g' ∧ ∀ q ∈ (full S).P, dom q ⊆ c →
+      LB S q g → GenAt S c N q → ∃ r ∈ (full S).P, dom r ⊆ insert c c ∧ restrict r c = q ∧
+        LB S r g'
+
 /-- The elements of the canonical name for the set of conditions at the coordinate `c`. -/
 def IsConds (S : CSIterSpec M κ) (hc : c ∈ κ) (C : ZFSet.{u}) : Prop :=
   ∀ z, z ∈ C ↔ ∃ a b, ZFSet.pair a b ∈ twoStepP M (before S hc) (csIterStageQ M S hc) ∧
     z = ZFSet.pair b a
 
 /-- The parameters of the stage before `c` belong to the submodel. -/
-theorem Params.base (hS : TreeIter S o) (hK : Params S o θ K) (hc : c ∈ κ) (hcK : c ∈ K) :
+theorem Params.base (hS : TreeStage S o c) (hK : Params S o θ K) (hc : c ∈ κ) (hcK : c ∈ K) :
     ∃ C, IsConds S hc C ∧ IsName (before S hc).P C ∧
       (∀ G (hG : IsGeneric (before S hc) G),
         val G C = conds (M.extend (before S hc) hG).carrier) ∧ Base (before S hc) C θ K := by
@@ -57,12 +70,12 @@ theorem Params.base (hS : TreeIter S o) (hK : Params S o θ K) (hc : c ∈ κ) (
       h.omega hκI hK.pow h.elem hK.P_mem hK.le_mem hc hcK).1
   refine ⟨C, hCm, hn, fun G hG ↦ ?_, h, h₁, h₂, elemSubmodel_empty_mem h.mem h.regular h.omega
     h.elem.2.2 ⟨_, hcK⟩, h₃, hCK, hK.pairs⟩
-  rw [hv G hG, hS.eval c hc G hG]
+  rw [hv G hG, hS.eval hc G hG]
   rfl
 
 section Step
 
-variable (hS : TreeIter S o) (hc : c ∈ κ)
+variable (hS : TreeStage S o c) (hc : c ∈ κ)
 
 include hS hc
 
@@ -82,7 +95,7 @@ theorem val_entry_conds (hp : p ∈ (full S).P) (hG : IsGeneric (before S hc) G)
     (hpG : restrict p c ∈ G) :
     val G (entryAt o c p) ∈ conds (M.extend (before S hc) hG).carrier := by
   have := val_entryAt_mem hS.top hc hp hG hpG
-  rwa [hS.eval c hc G hG] at this
+  rwa [hS.eval hc G hG] at this
 
 /-- The description of an entry by a bounded formula. -/
 theorem entry_iff (hp : p ∈ (full S).P) {σ : ZFSet.{u}} :
@@ -165,16 +178,9 @@ private theorem pureDelta0_values : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ �
     (.bex_pair_mem 5 (((PureDelta0.pair_mem 6 1 2).or ((PureDelta0.mem_dom 6 2).not.and
       (PureDelta0.eq 1 8))).and (PureDelta0.eq 0 3))))
 
-/-- **Single steps.** Extension of filters. -/
-theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
-    (hN : Params S o θ' N) (hKN : K ∈ N) (hcK : c ∈ K)
-    (hU : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
-      (binPairs M.carrier)))) ∈ N) (hgM : g ∈ M.carrier) (hg : Filt S K c g)
-    (hp : p ∈ (full S).P) (hpK : p ∈ K) (hpc : dom p ⊆ insert c c) (hpg : restrict p c ∈ g)
-    (hq₀ : ∃ q ∈ (full S).P, dom q ⊆ c ∧ LB S q g ∧ GenAt S c N q) :
-    ∃ g' ∈ M.carrier, Filt S K (insert c c) g' ∧ p ∈ g' ∧ ∀ q ∈ (full S).P, dom q ⊆ c →
-      LB S q g → GenAt S c N q → ∃ r ∈ (full S).P, dom r ⊆ insert c c ∧ restrict r c = q ∧
-        LB S r g' := by
+/-- The branch and promise argument gives uniform extensions at a tree stage. -/
+theorem TreeStage.extendsFilters : ExtendsFilters S o θ K hc := by
+  intro θ' N g p hnn hK hN hKN hcK hU hgM hg hp hpK hpc hpg hq₀
   have hcI := ZFSet.mem_insert_of_mem κ hc
   have hsI := succ_stage hc S
   have hcM := TransitiveModel.trans S.κ_mem hc
@@ -318,7 +324,7 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
       CondLe (ρ 0) x) (.ball_pair_mem 1 (pureDelta0_condLe 2 0)) [Y] (by simpa using hK₁.trans hY)
         (by simpa using hYn) hqP fun G hG hqG ↦ by
           obtain ⟨ρ, hρ, hρl⟩ := hWl G (suits_of hc hg hG hqG hq hqc hql hqN)
-          refine ⟨ρ, by rwa [hS.eval c hc G hG], fun π x h ↦ ?_⟩
+          refine ⟨ρ, by rwa [hS.eval hc G hG], fun π x h ↦ ?_⟩
           obtain ⟨π', hπ, h⟩ := (hYv G hG _).mp h
           obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
           exact hρl π hπ
@@ -326,35 +332,17 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
     obtain ⟨hr, hrd⟩ := (mem_stage hsI).mp hr
     refine ⟨_, hr, hrd, hrr, fun t ht ↦ ?_⟩
     obtain ⟨⟨htK, ht⟩, htc, htg, x, hx, hle⟩ := hgm'.mp ht
-    obtain ⟨hz, hzr, hzt, -⟩ := splice_spec hcI ht hqc (hql _ htg)
-    have hzd : dom (splice q c t) ⊆ insert c c := fun y hy ↦ by
-      rcases mem_dom_splice.mp hy with h | h
-      exacts [ZFSet.mem_insert_of_mem _ (hqc h), htc h.1]
-    have hze : entryAt o c (splice q c t) = entryAt o c t := by
-      refine entryAt_of hS.top hc hz ((entryAt_eq hS.top hc ht).imp (fun h ↦ ?_) fun h ↦
-        ⟨fun h' ↦ ?_, h.2⟩)
-      · exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr
-          ⟨h, _, _, rfl, ZFSet.mem_irrefl _⟩))
-      · rcases mem_dom_splice.mp h' with h' | h'
-        exacts [ZFSet.mem_irrefl _ (hqc h'), h.1 h'.1]
     have hσM := TransitiveModel.trans Q.B_mem hσ
-    have heB := entryAt_B hS.top hc ht
-    have hins := insert_le hS.top hc hz hzd hσ (by rwa [hzr]) (by
-      rw [hzr, hze]
-      refine (forcesMem_iff_forall_generic M P hqP (opairName_mem (empty_mem _) hσM
-        (TransitiveModel.trans Q.B_mem heB)) Q.Q_le_mem (isName_opairName P.one_mem_P
-          (Q.B_names _ hσ) (Q.B_names _ heB)) Q.Q_le_name).mpr fun G hG hqG ↦ ?_
-      have hs := suits_of hc hg hG hqG hq hqc hql hqN
-      have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-      rw [val_opairName (show ∅ ∈ G from hG.one_mem), ← Q.eval_le hG, hS.eval c hc G hG]
-      refine le_iff.mpr ⟨?_, val_entry_conds hS hc ht hG (hs.sub _ htg), ?_⟩
-      · have := (truth_mem hG hσM Q.Q_P_mem (Q.B_names _ hσ) Q.Q_P_name).mpr ⟨_, hqG, hσf⟩
-        rwa [← Q.eval_P hG, hS.eval c hc G hG] at this
-      · refine (hσR G hG hqG x _ ((hYv G hG _).mpr ⟨x, hx, rfl⟩)).trans ?_
-        exact (hKb.transfer hG₀ hG (hs₀.agree hs hgm) (pureDelta0_condLe 0 1)
-          [x, entryAt o c t] (by simp [hWK hx, hnm ht htK])).mp hle)
-    rw [hzr] at hins
-    exact hins.trans hzt
+    refine insert_le_of_eval hS.top hc ht htc hqc (hql _ htg) hσ hσf fun G hG hqG ↦ ?_
+    have hs := suits_of hc hg hG hqG hq hqc hql hqN
+    have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
+    rw [hS.eval hc G hG]
+    refine le_iff.mpr ⟨?_, val_entry_conds hS hc ht hG (hs.sub _ htg), ?_⟩
+    · have := (truth_mem hG hσM Q.Q_P_mem (Q.B_names _ hσ) Q.Q_P_name).mpr ⟨_, hqG, hσf⟩
+      rwa [← Q.eval_P hG, hS.eval hc G hG] at this
+    · refine (hσR G hG hqG x _ ((hYv G hG _).mpr ⟨x, hx, rfl⟩)).trans ?_
+      exact (hKb.transfer hG₀ hG (hs₀.agree hs hgm) (pureDelta0_condLe 0 1)
+        [x, entryAt o c t] (by simp [hWK hx, hnm ht htK])).mp hle
 
 end Step
 

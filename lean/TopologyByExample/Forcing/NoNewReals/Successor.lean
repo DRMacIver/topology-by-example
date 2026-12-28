@@ -5,20 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.ChainMaster
 public import TopologyByExample.Forcing.NoNewReals.Extension
-public import TopologyByExample.Forcing.NoNewReals.MixName
 public import TopologyByExample.Forcing.NoNewReals.NameChain
 public import TopologyByExample.Forcing.NoNewReals.TreeChain
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 
 /-!
-# Single steps of the iteration of the tree poset
+# Extending conditions along a chain at a successor stage
 
-At a single coordinate of the iteration, the chain properness of the tree poset gives extensions
-which are generic for all members of a chain of submodels.
+Chain properness of the individual iterands suffices to extend conditions over a chain
+of submodels. The iterand may change at every stage. The tree poset is one example.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -32,7 +32,21 @@ open TransitiveModel CSIter PPointLimit TreePoset
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ T N K X a b c d o p q r s t v w x y : ZFSet.{u}}
 
-/-- An iteration of the tree poset, with the name `o` for the largest condition. -/
+/-- An iteration with a table of largest conditions and chain proper iterands. -/
+structure ChainIter (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop where
+  top : TopName S o
+  proper : CSIterAllProper M S
+  chain : ∀ c (hc : c ∈ κ) G (hG : IsGeneric (before S hc) G),
+    ChainProper ((csIterStageQ M S hc).eval hG)
+
+/-- Just the coordinate at `c` must be the tree forcing. -/
+structure TreeStage (S : CSIterSpec M κ) (o c : ZFSet.{u}) : Prop where
+  top : TopName S o
+  proper : CSIterAllProper M S
+  eval : ∀ (hc : c ∈ κ) G (hG : IsGeneric (before S hc) G),
+    (csIterStageQ M S hc).eval hG = treePoset (M.extend _ hG).carrier
+
+/-- An iteration of the tree poset, with table `o` of names for the largest conditions. -/
 structure TreeIter (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop where
   top : TopName S o
   proper : CSIterAllProper M S
@@ -266,8 +280,26 @@ private theorem exists_generic_le {V : Set ZFSet.{u}} [TransitiveModel V] (hT : 
     (B := ∅) (mem_fins.mpr ⟨by simp, by simp⟩) (by simp) (by simp [Free])
   exact ⟨_, h₁, h₂, h₃⟩
 
+/-- Jensen's tree forcing is proper over countable chains. -/
+theorem chainProper_treePoset {V : Set ZFSet.{u}} [TransitiveModel V] :
+    ChainProper (treePoset V) := by
+  refine ⟨fun _ _ ↦ treePoset_antisymm, ?_⟩
+  intro θ T p hT hne hP hp hpT
+  obtain ⟨q, hq, hle, hg⟩ := exists_generic_le hT hne hP hp hpT
+  exact ⟨q, le_iff.mpr ⟨hq, hp, hle⟩, fun N hN ↦ (gen_iff hq).mp (hg N hN)⟩
+
+/-- The tree iteration has chain proper iterands. -/
+theorem TreeIter.chainIter (h : TreeIter S o) : ChainIter S o := by
+  refine ⟨h.top, h.proper, fun c hc G hG ↦ ?_⟩
+  rw [h.eval c hc G hG]
+  exact chainProper_treePoset
+
+/-- Every coordinate of the homogeneous tree iteration is a tree stage. -/
+theorem TreeIter.stage (h : TreeIter S o) (c : ZFSet.{u}) : TreeStage S o c :=
+  ⟨h.top, h.proper, h.eval c⟩
+
 /-- **Single steps.** The set `X` contains the parameters of the iteration. -/
-theorem extends_succ (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).le ∈ X)
+theorem extends_succ (hS : ChainIter S o) (hP : (full S).P ∈ X) (hl : (full S).le ∈ X)
     (hpow : powersetIn M.carrier (full S).P ∈ X) (hoX : o ∈ X) (hc : c ∈ κ)
     (hT : IsChain M.carrier θ T) : Extends S X (insert c c) c T := by
   intro hX q hL hq hqc hg
@@ -304,27 +336,23 @@ theorem extends_succ (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).
     (mem_dom_pad_self hS.top hc)
   rw [restrict_pad] at hef
   set e := entryAt o c q
-  have hPo : P.one ∈ P.P := P.one_mem_P
-  have hR : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ (∀ N ∈ ρ 2, Gen (ρ 1) N (ρ 0)) ∧
-      CondLe (ρ 0) (ρ 3) :=
-    (PureDelta0.ball 2 (pureDelta0_gen 2 0 1)).and (pureDelta0_condLe 0 3)
   have heM := TransitiveModel.trans Q.B_mem heB
   have hvY {G} (hG : IsGeneric P G) := val_canonSet hG hYm
-  obtain ⟨σ, hσ, hσf, hσR⟩ := exists_mix_name Q hR [Q.qP, Y, e]
-    (by simpa [Q.Q_P_mem, hK.trans hY] using heM)
-    (by simpa [Q.Q_P_name] using ⟨isName_canonSet hYm, Q.B_names _ heB⟩) hqr fun G hG hqG ↦ by
+  obtain ⟨σ, hσ, hσf, hle, hσR⟩ := exists_master_name Q (hK.trans hY)
+    (isName_canonSet hYm) heB hqr fun G hG hqG ↦ by
       have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-      have heval : Q.eval hG = treePoset (M.extend P hG).carrier := hS.eval c hc G hG
+      have hQ := hS.chain c hc G hG
       have h1 := aleph1_stage hS.proper hcI hG
       obtain ⟨T', hT', hTm⟩ := exists_chain_extend hG h1 hT (fun N hN ↦ (hst N hN).1)
         (fun N hN ↦ (hst N hN).2.1) (fun N hN ↦ elemSubmodel_empty_mem (hT.model N hN).mem
           (hT.model N hN).regular (hT.model N hN).omega (hT.model N hN).elem.2.2 ⟨_, hcN N hN⟩)
         (fun N hN ↦ (hst N hN).2.2) fun N hN ↦ ⟨_, hqG, hgen N hN⟩
       have hT'Y : val G Y = T' := ZFSet.ext fun x ↦ (hvY hG x).trans (hTm x).symm
-      have heP : val G e ∈ conds (M.extend P hG).carrier := by
-        have := (truth_mem hG heM Q.Q_P_mem (Q.B_names _ heB) Q.Q_P_name).mpr ⟨_, hqG, hef⟩
-        rwa [← Q.eval_P hG, heval] at this
-      obtain ⟨y, hy, hye, hyg⟩ := exists_generic_le hT' (by
+      have heP : val G e ∈ (Q.eval hG).P := by
+        rw [Q.eval_P hG]
+        exact (truth_mem hG heM Q.Q_P_mem (Q.B_names _ heB) Q.Q_P_name).mpr ⟨_, hqG, hef⟩
+      rw [hT'Y]
+      refine hQ.master hT' (by
         obtain ⟨N, hN⟩ := hne
         exact ⟨_, (hTm _).mpr ⟨N, hN, rfl⟩⟩) (fun x hx ↦ by
           obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
@@ -332,31 +360,11 @@ theorem extends_succ (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).
           obtain ⟨A, -, hAn, -, -, hA, -, hAv⟩ := twoStep_canonical_QP_name M P Q h.mem h.regular
             h.omega h.elem (hts N hN).1
           refine (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨A, hA, hAn, ?_⟩
-          rw [hAv G hG, heval]
-          rfl) heP fun x hx ↦ by
-            obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
-            refine val_entry_mem hS.top hc (hT.model N hN) (hXN hoX N hN) (hcN N hN) hqc
-              (hL N hN) hG hqG fun x y hxy hyx ↦ ?_
-            rw [heval] at hxy hyx
-            exact treePoset_antisymm hxy hyx
-      refine ⟨y, by rw [heval]; exact hy, ?_, hye⟩
-      change ∀ N ∈ val G Y, Gen (val G Q.qP) N y
-      rw [hT'Y, ← Q.eval_P hG, heval]
-      exact hyg
-  have hmem {G} (hG : IsGeneric P G) (hqG : restrict q c ∈ G) :
-      val G σ ∈ conds (M.extend P hG).carrier := by
-    have := (truth_mem hG (TransitiveModel.trans Q.B_mem hσ) Q.Q_P_mem (Q.B_names _ hσ)
-      Q.Q_P_name).mpr ⟨_, hqG, hσf⟩
-    rwa [← Q.eval_P hG, hS.eval c hc G hG] at this
-  have hle : ForcesMem P (restrict q c) (opairName ∅ σ e) Q.qLe := by
-    refine (forcesMem_iff_forall_generic M P hqr (opairName_mem (empty_mem _)
-      (TransitiveModel.trans Q.B_mem hσ) heM) Q.Q_le_mem (isName_opairName hPo (Q.B_names _ hσ)
-        (Q.B_names _ heB)) Q.Q_le_name).mpr fun G hG hqG ↦ ?_
-    have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-    have heP := (truth_mem hG heM Q.Q_P_mem (Q.B_names _ heB) Q.Q_P_name).mpr ⟨_, hqG, hef⟩
-    rw [← Q.eval_P hG, hS.eval c hc G hG] at heP
-    rw [val_opairName (show ∅ ∈ G from hG.one_mem), ← Q.eval_le hG, hS.eval c hc G hG]
-    exact le_iff.mpr ⟨hmem hG hqG, heP, (hσR G hG hqG).2⟩
+          exact hAv G hG) heP ?_
+      intro x hx
+      obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
+      exact val_entry_mem hS.top hc (hT.model N hN) (hXN hoX N hN) (hcN N hN) hqc
+        (hL N hN) hG hqG hQ.antisymm
   have hpair : ZFSet.pair (restrict q c) σ ∈ twoStepP M P Q := mem_twoStepP.mpr ⟨hqr, hσ, hσf⟩
   obtain ⟨hr, hrr, hra⟩ := csIter_succ_insert S hc hsI hpair
   refine ⟨_, insert_le hS.top hc hq hqc hσ hσf hle, hrr, ((mem_stage hsI).mp hr).2,
@@ -367,14 +375,10 @@ theorem extends_succ (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).
   refine twoStep_isNGeneric_of_forced M P Q h.mem h.regular h.omega (hts N hN).2.2 h.elem
     (hst N hN).1 (hst N hN).2.1 hpair (hgen N hN) fun G hG hqG ↦ ?_
   have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-  have h₁ := (hσR G hG hqG).1 (genericSubmodel P N G) ((hvY hG _).mpr ⟨N, hN, rfl⟩)
-  change Gen (val G Q.qP) _ _ at h₁
-  rw [← Q.eval_P hG, hS.eval c hc G hG] at h₁
-  rw [hS.eval c hc G hG]
-  exact (gen_iff (hmem hG hqG)).mp h₁
+  exact hσR G hG hqG (genericSubmodel P N G) ((hvY hG _).mpr ⟨N, hN, rfl⟩)
 
-/-- **Extension of generic conditions** for the iteration of the tree poset. -/
-theorem TreeIter.extends (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).le ∈ X)
+/-- Extension of generic conditions in a countable support iteration. -/
+theorem ChainIter.extends (hS : ChainIter S o) (hP : (full S).P ∈ X) (hl : (full S).le ∈ X)
     (hpow : powersetIn M.carrier (full S).P ∈ X) (hoX : o ∈ X) (ha : a ∈ insert κ κ)
     (hb : b ∈ insert a a) (hT : IsChain M.carrier θ T) : Extends S X a b T :=
   extends_of_succ hS.top hP hl (fun _ hc _ hT ↦ extends_succ hS hP hl hpow hoX hc hT) ha hb hT

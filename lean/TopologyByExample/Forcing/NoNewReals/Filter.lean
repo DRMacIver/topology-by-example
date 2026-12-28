@@ -14,8 +14,8 @@ public import TopologyByExample.Forcing.NoNewReals.Successor
 A filter on a countable elementary submodel `K` which meets all dense subsets in `K` of a stage of
 an iteration, and conditions which are lower bounds of such filters.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -111,14 +111,50 @@ theorem val_entryAt_mem (hp : p ∈ (full S).P) {G : Set ZFSet.{u}}
 
 end Entry
 
-/-- The order of the values of the entries at `c`, for an iteration of the tree poset. -/
-theorem TreeIter.entry_condLe (hS : TreeIter S o) (hc : c ∈ κ) (h : (full S).Le p q)
+/-- The order of the values of the entries at `c`, for a tree stage. -/
+theorem TreeStage.entry_condLe (hS : TreeStage S o c) (hc : c ∈ κ) (h : (full S).Le p q)
     (hqc : dom q ⊆ insert c c) {G : Set ZFSet.{u}} (hG : IsGeneric (before S hc) G)
     (hpG : restrict p c ∈ G) : CondLe (val G (entryAt o c p)) (val G (entryAt o c q)) := by
   have hcI := ZFSet.mem_insert_of_mem κ hc
   have := le_entry hS.top hc h.mem_left h.mem_right hqc (t := restrict p c) dom_restrict_subset
     (.refl (restrict_mem_P hcI h.mem_left)) (restrict_le hcI h) (fun w hw _ _ ↦ hw.trans h) hG hpG
-  rw [hS.eval c hc G hG] at this
+  rw [hS.eval hc G hG] at this
   exact (le_iff.mp this).2.2
+
+/-- Extend a condition at a successor by checking the order of a single entry
+in every intermediate extension containing the stronger prefix. -/
+theorem insert_le_of_eval (ho : TopName S o) (hc : c ∈ κ) (ht : t ∈ (full S).P)
+    (htc : dom t ⊆ insert c c) (hqc : dom q ⊆ c) (hqt : (full S).Le q (restrict t c))
+    {σ : ZFSet.{u}} (hσ : σ ∈ (csIterStageQ M S hc).B)
+    (hf : ForcesMem (before S hc) q σ (csIterStageQ M S hc).qP)
+    (hle : ∀ G (hG : IsGeneric (before S hc) G), q ∈ G →
+      ((csIterStageQ M S hc).eval hG).Le (val G σ) (val G (entryAt o c t))) :
+    (full S).Le (insert (ZFSet.pair c σ) q) t := by
+  have hcI := ZFSet.mem_insert_of_mem κ hc
+  let P := before S hc
+  let Q := csIterStageQ M S hc
+  have hqP : q ∈ P.P := (mem_stage hcI).mpr ⟨hqt.mem_left, hqc⟩
+  obtain ⟨hz, hzr, hzt, -⟩ := splice_spec hcI ht hqc hqt
+  have hzd : dom (splice q c t) ⊆ insert c c := fun y hy ↦ by
+    rcases mem_dom_splice.mp hy with h | h
+    exacts [ZFSet.mem_insert_of_mem _ (hqc h), htc h.1]
+  have hze : entryAt o c (splice q c t) = entryAt o c t := by
+    refine entryAt_of ho hc hz ((entryAt_eq ho hc ht).imp (fun h ↦ ?_) fun h ↦
+      ⟨fun h' ↦ ?_, h.2⟩)
+    · exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr
+        ⟨h, _, _, rfl, ZFSet.mem_irrefl _⟩))
+    · rcases mem_dom_splice.mp h' with h' | h'
+      exacts [ZFSet.mem_irrefl _ (hqc h'), h.1 h'.1]
+  have hσM := TransitiveModel.trans Q.B_mem hσ
+  have heB := entryAt_B ho hc ht
+  have hins := insert_le ho hc hz hzd hσ (by rwa [hzr]) (by
+    rw [hzr, hze]
+    refine (forcesMem_iff_forall_generic M P hqP (opairName_mem (empty_mem _) hσM
+      (TransitiveModel.trans Q.B_mem heB)) Q.Q_le_mem (isName_opairName P.one_mem_P
+        (Q.B_names _ hσ) (Q.B_names _ heB)) Q.Q_le_name).mpr fun G hG hqG ↦ ?_
+    rw [val_opairName (show ∅ ∈ G from hG.one_mem), ← Q.eval_le hG]
+    exact hle G hG hqG)
+  rw [hzr] at hins
+  exact hins.trans hzt
 
 end TopologyByExample.Forcing.NoNewReals

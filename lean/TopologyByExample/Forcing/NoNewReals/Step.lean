@@ -17,8 +17,8 @@ that each lower bound which is generic for the tower in `[b, a)` extends to a lo
 new filter. We show that generic lower bounds can be restored, and that uniform extensions can be
 composed.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -32,9 +32,16 @@ open TransitiveModel CSIter PPointLimit TreePoset
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ θ₀ K N X n a b c d f g g' o p q r s t v w x y ξ : ZFSet.{u}}
 
-/-- The data of a tower for an iteration of the tree poset. The set `X` contains the parameters. -/
+/-- Chain properness handles the auxiliary models in a tower. The stronger
+filter extension property is needed only at the first model `K`. -/
+structure FusionIter (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop extends ChainIter S o where
+  setup : ∀ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ M.carrier) →
+    ∃ θ K, Model M.carrier θ K ∧ (∀ x ∈ l, x ∈ K) ∧ ∀ c (hc : c ∈ κ), ExtendsFilters S o θ K hc
+
+/-- Data of a tower for an iteration. The set `X` contains the parameters. -/
 structure Ctx (S : CSIterSpec M κ) (o θ₀ θ K X n : ZFSet.{u}) : Prop where
-  iter : TreeIter S o
+  iter : ChainIter S o
+  filters : ∀ c (hc : c ∈ κ), ExtendsFilters S o θ₀ K hc
   base : Params S o θ₀ K
   tower : Tower M.carrier θ κ X K n
   P_mem : (full S).P ∈ X
@@ -333,7 +340,7 @@ theorem Ctx.step_succ (hc : c ∈ κ) (hcK : c ∈ K) (hnn : NoNew (before S hc)
   have hs := h.tower.sub _ _ hN
   have hgen {q} (hq : Suit S n c (insert c c) g q) : GenAt S c N q :=
     hq.2.2.2 c N hN (fun _ h ↦ h) (ZFSet.mem_insert _ _)
-  obtain ⟨g', h₁, h₂, h₃, h₄⟩ := exists_filter_succ h.iter hc hnn h.base (h.params hN) (hs h.K_mem)
+  obtain ⟨g', h₁, h₂, h₃, h₄⟩ := h.filters c hc hnn h.base (h.params hN) (hs h.K_mem)
     hcK (hs h.codes_mem) ((h.params hN).model.trans (hgt N hN)) hg hp hpK hpa hpg
       ⟨q, hq.1, hq.2.1, hq.2.2.1, hgen hq⟩
   exact ⟨g', h₁, h₂, h₃, fun q hqP hq ↦ h₄ q hqP hq.2.1 hq.2.2.1 (hgen hq)⟩
