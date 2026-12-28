@@ -95508,8 +95508,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.10(b), p. 385",
-      "axioms_or_forcing_note": "ZFC open; consistent examples exist (Comfort-Dikranjan), whereas every compact abelian group satisfies ed(G) = td(G).",
-      "status_notes": "Open in ZFC; companion to the countably compact Question 5.10(a) already in the catalogue.",
+      "axioms_or_forcing_note": "ZFC suffices. Earlier consistent examples are due to Comfort and Dikranjan, whereas every compact abelian group satisfies ed(G) = td(G).",
+      "status_notes": "Yes in ZFC. A dense essential Σ-product has size continuum, while every totally dense subgroup projects onto a Boolean cube of size 2^𝔠. The countably compact case is TBE-OP-2449.",
       "rank": 3265,
       "id": "TBE-OP-3265"
     },

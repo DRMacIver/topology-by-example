@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3265
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Essential.op3265
+points: 60
+notes: >-
+  Take the Σ-product of continuum many copies of the circle times a two-element group and
+  adjoin a lift of each Boolean pattern. The Σ-product has size continuum and is dense
+  countably compact, so the larger group is pseudocompact. For a nonsparse element of a
+  closed subgroup, doubling and simultaneous approximation isolate a nonzero circle
+  coordinate outside the countable correction. Compactness lifts the limit to a nonzero
+  Σ-product element, proving essentiality. Total density forces surjectivity onto the
+  Boolean cube, whose cardinality is strictly larger. The countably compact variant
+  TBE-OP-2449 remains open.
