@@ -19,5 +19,8 @@ notes: >-
   belongs to a vertex of P and does not depend on the systems, and the induction uses a
   later system the larger this number is. The cover consists of preimages of small cubes
   under the barycentric coordinates of the star of a vertex, so no subdivision of P is
-  needed.
+  needed. A closely related approximation theorem, for domains including locally
+  finite-dimensional polyhedra, is in W. Kryszewski, Graph-approximation of set-valued maps
+  on noncompact domains, Topology Appl. 83 (1998), 1–21; its hypotheses on the values have
+  not been compared with those here.
 points: 60

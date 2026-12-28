@@ -15,5 +15,6 @@ notes: >-
   it. The coordinates then form an uncountable closed discrete subset of the space of
   continuous real functions with the topology of pointwise convergence. This space is dense
   in a separable power of the line, so it is not normal. The group is countably tight,
-  because it is hereditarily separable.
+  because it is hereditarily separable. Whether the function space can consistently be
+  normal for every such group is not treated.
 points: 30

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-3827
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-27"
 contributor: "Deklan Webster"
 github: deklanw
@@ -11,5 +12,8 @@ notes: >-
   every open cover has a finite set of integers whose second star is the whole space. Its
   locally finite families of open sets are finite, and giving a separate member of the
   family to each finite set of points produces an open cover for which finitely many stars
-  of members never cover the space.
+  of members never cover the space. That this space is 2-starcompact but not 1½-starcompact
+  is Example 2.2.5 of E. K. van Douwen, G. M. Reed, A. W. Roscoe and I. J. Tree, Star
+  covering properties, Topology Appl. 39 (1991). The source asks for which n there is an
+  n-sr-paracompact space that is not (n−½)-sr-paracompact; only n = 2 is treated here.
 points: 60

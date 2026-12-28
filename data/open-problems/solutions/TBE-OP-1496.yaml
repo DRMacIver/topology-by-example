@@ -11,5 +11,7 @@ forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompa
 notes: >-
   Under the Proper Forcing Axiom a regular space without uncountable discrete subspaces is
   hereditarily Lindelöf (Todorčević). A countably compact group with this property is
-  compact with a G-delta identity, so it is metrizable.
+  compact with a G-delta identity, so it is metrizable. The Proper Forcing Axiom is
+  certified consistent relative to a supercompact cardinal. Whether the statement can fail
+  in a model of ZFC is not treated.
 points: 30

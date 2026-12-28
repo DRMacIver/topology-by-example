@@ -13,5 +13,8 @@ notes: >-
   approachable, but an approximation of the composition would be a path in Y that follows
   the angle z for all time, which is impossible: inside one interval the angle has bounded
   lifts, and in the remainder there are no such paths. Here the target space and the
-  intermediate space are both compact.
+  intermediate space are both compact. Upper semicontinuity is taken at each point with
+  respect to the uniformity of the target, as in the source. If the entourage can be chosen
+  independently of the point for Φ, the composition is always approachable (Proposition 8 of
+  the source).
 points: 20

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-2788
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-27"
 contributor: "Deklan Webster"
 github: deklanw
@@ -9,5 +10,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.PengWuSquare.op2788
 notes: >-
   The group of Peng and Wu (Adv. Math. 325 (2018)) is hereditarily Lindelöf and its square
   is not Lindelöf. Every subspace of the group is Lindelöf, and so is every continuous image
-  of a subspace. So no subspace of the group maps continuously onto the square.
+  of a subspace. So no subspace of the group maps continuously onto the square. The group
+  and its two properties are taken from David R. MacIver's formalisation,
+  TopologyByExample.PengWuPowers.
 points: 60

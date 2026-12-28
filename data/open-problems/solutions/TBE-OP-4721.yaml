@@ -15,5 +15,6 @@ notes: >-
   is the least argument at which f and g differ; p is constructed by a recursion of length
   2^κ which uses up an independent family, as in K. Kunen's construction of weak P-points. A
   diagonal argument then shows that no filter with a base of κ sets on the space converges
-  to p.
+  to p. Other singular cardinals, in particular those that are not strong limits, are not
+  addressed.
 points: 20

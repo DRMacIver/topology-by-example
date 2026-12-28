@@ -10320,7 +10320,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 15 (?453), p. 308",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. One of the three pillars of Rogers's classification conjecture for homogeneous 1-dimensional continua.",
+      "status_notes": "Settled; the solution record describes the answer. One of the three pillars of Rogers's classification conjecture for homogeneous 1-dimensional continua.",
       "rank": 249,
       "id": "TBE-OP-0249"
     },
@@ -11497,7 +11497,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 14, p. 575",
       "axioms_or_forcing_note": "Gowers refuted the Schroeder-Bernstein property for general Banach spaces; whether it fails inside the class of C(K) spaces is open.",
-      "status_notes": "Major open problem for C(K) spaces. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Piotr Koszmider, A C(K) Banach space which does not have the Schroeder-Bernstein property, Studia Math. 212(2) (2012) 95-117, arXiv:1106.2917; main result Corollary 6.4 (with Lemma 3.11 for the complementations); full text audited; not yet formalised here.",
+      "status_notes": "A major problem for C(K) spaces, now settled. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Piotr Koszmider, A C(K) Banach space which does not have the Schroeder-Bernstein property, Studia Math. 212(2) (2012) 95-117, arXiv:1106.2917; main result Corollary 6.4 (with Lemma 3.11 for the complementations); full text audited; formalised here with a variant of the construction.",
       "rank": 290,
       "id": "TBE-OP-0290"
     },
@@ -12127,7 +12127,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.2.1, Sec. 4.2, p. 230",
       "axioms_or_forcing_note": "ZFC (consistent examples exist under extra set-theoretic assumptions, while a ZFC example remains open).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Holds under CH and fails under PFA.",
       "rank": 312,
       "id": "TBE-OP-0312"
     },
@@ -15163,11 +15163,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Galway Topology Colloquium), Question 3.8, p. 686",
       "axioms_or_forcing_note": "Consistent examples exist; a ZFC example remains open.",
-      "status_notes": "Open in ZFC. Rudin's ZFC Dowker space has non-normal square; constructing a ZFC normal space with a Dowker square remains open.",
+      "status_notes": "Resolved: M. E. Rudin's Dowker space has a clopen subspace that is a copy of its square, so its square is Dowker (normality of the square is credited to K. P. Hart). An earlier version of this note wrongly said that the square is not normal. The variant with a countably paracompact factor is TBE-OP-11747.",
       "rank": 418,
       "id": "TBE-OP-0418",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open ZFC/consistency problem; Rudin's ZFC Dowker space fails to have a normal square.",
+      "difficulty_reason": "The square of Rudin's ZFC Dowker space is a Dowker space.",
       "bounty": 180
     },
     {
@@ -16564,7 +16564,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 88,
       "tier": "A",
-      "statement_prose": "For every uncountable index type τ, can I^τ be covered by fewer than 2^#τ subspaces each homeomorphic to a topological group?",
+      "statement_prose": "For uncountable τ, must every cover of I^τ by fewer than 2^τ subspaces have a member that is not homeomorphic to a topological group?",
       "standing_assumptions": [
         "Tychonoff cubes I^tau and the Hilbert cube I^omega"
       ],
@@ -20623,7 +20623,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Galway Topology Colloquium), Question 3.11, p. 686",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Any Dowker space with a normal square has a Dowker square, since countable paracompactness passes to closed factors.",
+      "status_notes": "Settled; the solution record describes the answer. Any Dowker space with a normal square has a Dowker square, since countable paracompactness passes to closed factors.",
       "rank": 611,
       "id": "TBE-OP-0611"
     },
@@ -23386,7 +23386,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 4, p. 164",
       "axioms_or_forcing_note": "ZFC problem; open even for n = 3; a positive example would refute the van Mill-Wattel weak selection conjecture.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Question 4, p. 164).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Question 4, p. 164).",
       "rank": 708,
       "id": "TBE-OP-0708"
     },
@@ -24431,7 +24431,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Arhangel'skii), p. 155",
       "axioms_or_forcing_note": "ZFC (holds under CH since |X| <= c in ZFC by Arhangel'skii-Buzyakova)",
-      "status_notes": "Open in ZFC as of 2026. Known under CH; whether first-countable linearly Lindelof Tychonoff spaces are always Lindelof in ZFC remains open.",
+      "status_notes": "Settled; the solution record describes the answer. Known under CH; whether first-countable linearly Lindelof Tychonoff spaces are always Lindelof in ZFC remains open.",
       "rank": 745,
       "id": "TBE-OP-0745",
       "difficulty": "D4",
@@ -27262,7 +27262,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.8.4, p. 554",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1992b); consistent examples exist.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1992b); consistent examples exist.",
       "rank": 845,
       "id": "TBE-OP-0845",
       "difficulty": "D4",
@@ -30031,7 +30031,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9 & 11, pp. 65, 82",
       "axioms_or_forcing_note": "P-point without Q-point holds in the Laver model; the reverse separation remains open.",
-      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, There are no Q-points in Laver's model for the Borel conjecture, Proc. Amer. Math. Soc. 78 (1980) 103-106, DOI 10.1090/S0002-9939-1980-0548093-2, Theorem 2 (Mathias, Taylor) and closing Remark (4); full text audited; not yet formalised here.",
+      "status_notes": "Settled; the solution record describes the answer. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, There are no Q-points in Laver's model for the Borel conjecture, Proc. Amer. Math. Soc. 78 (1980) 103-106, DOI 10.1090/S0002-9939-1980-0548093-2, Theorem 2 (Mathias, Taylor) and closing Remark (4); full text audited; not yet formalised here.",
       "rank": 943,
       "id": "TBE-OP-0943"
     },
@@ -30511,7 +30511,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26 (Pearl), Question 2, p. 228",
       "axioms_or_forcing_note": "ZFC (consistent examples exist from good (aleph_omega, aleph_{omega+1})-scales; ZFC existence open)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Both answers are consistent for the statement here. The source asks about sequentially linearly Lindelöf spaces, a different property; see TBE-OP-3858.",
       "rank": 960,
       "id": "TBE-OP-0960"
     },
@@ -34310,7 +34310,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.8, p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1992b). Also listed in qagt-v35n1-p1-tkachuk (Problem 69, p. 36).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1992b). Also listed in qagt-v35n1-p1-tkachuk (Problem 69, p. 36).",
       "rank": 1095,
       "id": "TBE-OP-1095"
     },
@@ -34536,7 +34536,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.16 (separable), p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b); known when all finite powers of X are hereditarily Lindelof.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b); known when all finite powers of X are hereditarily Lindelof.",
       "rank": 1103,
       "id": "TBE-OP-1103",
       "difficulty": "D3",
@@ -34593,7 +34593,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.8.2 (square), p. 554",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b); known when X is a Lindelof Sigma-space.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b); known when X is a Lindelof Sigma-space.",
       "rank": 1105,
       "id": "TBE-OP-1105",
       "difficulty": "D3",
@@ -35135,7 +35135,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.2.2, Sec. 4.2, p. 230",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1124,
       "id": "TBE-OP-1124"
     },
@@ -36758,8 +36758,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 6, p. 270",
-      "axioms_or_forcing_note": "ZFC open; continuous self-maps can be fixed-point free (Young 1946), open for homeomorphisms",
-      "status_notes": "Open in ZFC; known for plane uniquely arcwise connected continua in some subclasses, open in general.",
+      "axioms_or_forcing_note": "A ZFC theorem for homeomorphisms; continuous self-maps can be fixed-point free (Young 1946).",
+      "status_notes": "The source chapter reports an affirmative answer by L. Mohler.",
       "rank": 1182,
       "id": "TBE-OP-1182",
       "difficulty": "D3",
@@ -37655,7 +37655,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 19, p. 326",
       "axioms_or_forcing_note": "ZFC (Minc proved every chainable continuum admits a <= 3-to-1 map onto a dendroid)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 324 to p. 326 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 324 to p. 326 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 1214,
       "id": "TBE-OP-1214"
     },
@@ -38345,7 +38345,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Pol), p. 160",
       "axioms_or_forcing_note": "ZFC (positive when codomain is finite-dimensional; infinite-dimensional target open)",
-      "status_notes": "Open in ZFC as of 2026. Pol's problem on nondegenerate subcontinua on which a light map is injective.",
+      "status_notes": "Settled; the solution record describes the answer. Pol's problem on nondegenerate subcontinua on which a light map is injective.",
       "rank": 1238,
       "id": "TBE-OP-1238"
     },
@@ -38515,7 +38515,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 8 (Dydak-Koyama), Problem 3.27, p. 372",
       "axioms_or_forcing_note": "ZFC question; proved for 2-dimensional compact ANRs (Sieklucki) and for 3-dimensional compact manifolds (Kozlowski-Walsh).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1244,
       "id": "TBE-OP-1244"
     },
@@ -38690,7 +38690,7 @@
       "source_id": "kunen-2011-set-theory",
       "locator": "Ch. V, Sec. 5, p. 362",
       "axioms_or_forcing_note": "Captures the classic open problem of finding an omega_1-analog of random-real forcing preserving omega_1-bounding and cardinals.",
-      "status_notes": "Surviving open problem. Reported in issue #46 (not checked against Kunen's text here): the listed conditions are met by the regular open algebra of a normal ℵ₂-Suslin tree, which exists in L, so the question as formalised is settled and probably omits a condition of the source. Adding only that the algebra adds a new subset of ω₁ does not help, since the regular open algebra of a Suslin tree in a model of ¬CH meets that condition too; the intended property needs Kunen's definition.",
+      "status_notes": "Settled; the solution record describes the answer. Reported in issue #46 (not checked against Kunen's text here): the listed conditions are met by the regular open algebra of a normal ℵ₂-Suslin tree, which exists in L, so the question as formalised is settled and probably omits a condition of the source. Adding only that the algebra adds a new subset of ω₁ does not help, since the regular open algebra of a Suslin tree in a model of ¬CH meets that condition too; the intended property needs Kunen's definition.",
       "rank": 1250,
       "id": "TBE-OP-1250"
     },
@@ -38832,7 +38832,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 10, p. 461",
       "axioms_or_forcing_note": "Consistency question; consistent counterexamples exist under Souslin-line / special-set hypotheses, while consistency of a positive answer remains open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1255,
       "id": "TBE-OP-1255"
     },
@@ -39521,7 +39521,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D11(2), p. 110",
       "axioms_or_forcing_note": "Consistency (fails if there is a Souslin line; consistency of positive answer open)",
-      "status_notes": "Open as of 2026. Todorcevic refuted the non-CWN version in ZFC, while consistency of metrizability under collectionwise normality remains open.",
+      "status_notes": "Refuted in ZFC, also for collectionwise normal spaces.",
       "rank": 1279,
       "id": "TBE-OP-1279",
       "difficulty": "D4",
@@ -40098,7 +40098,7 @@
       "source_id": "moore-l-space-problem",
       "locator": "Question 5.7",
       "axioms_or_forcing_note": "Consistency / PFA question from Moore's L-space paper.",
-      "status_notes": "Open in Moore (2006).",
+      "status_notes": "Refuted in ZFC by Peng and Wu (Adv. Math. 325 (2018), Theorem 2).",
       "rank": 1299,
       "id": "TBE-OP-1299"
     },
@@ -41626,7 +41626,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 4 Notes, p. 130",
       "axioms_or_forcing_note": "ZFC (conjecture of P. Simon noted under Arhangel'skii Open Problem 4)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every compactification of N with no convergent sequence from N to the remainder maps its remainder onto [0,1]^{omega_1}.",
+      "status_notes": "Settled; the solution record describes the answer. Asks whether every compactification of N with no convergent sequence from N to the remainder maps its remainder onto [0,1]^{omega_1}.",
       "rank": 1353,
       "id": "TBE-OP-1353"
     },
@@ -41877,7 +41877,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 55, p. 29",
       "axioms_or_forcing_note": "ZFC. True (even sigma-compact) when K is scattered Eberlein compact (Theorem 5.39).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1362,
       "id": "TBE-OP-1362"
     },
@@ -42459,7 +42459,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 20 (first part), p. 6",
       "axioms_or_forcing_note": "Consistency / ZFC structure problem linking Aronszajn lines, Lindelofness, and Souslin lines.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 20 (first part), p. 6). Lean statement corrected 2026-12-18 (reported in issue #46): a copy of a Souslin line was a subset that is a ccc non-separable LOTS in the subspace topology; it is now a subset that is a Souslin line in the open interval topology of its induced order.",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 20 (first part), p. 6). Lean statement corrected 2026-12-18 (reported in issue #46): a copy of a Souslin line was a subset that is a ccc non-separable LOTS in the subspace topology; it is now a subset that is a Souslin line in the open interval topology of its induced order.",
       "rank": 1382,
       "id": "TBE-OP-1382"
     },
@@ -44430,7 +44430,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.13 (Lindelof), p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1451,
       "id": "TBE-OP-1451"
     },
@@ -44796,7 +44796,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.16 (countable spread), p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b).",
       "rank": 1464,
       "id": "TBE-OP-1464"
     },
@@ -44850,7 +44850,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.8.3, p. 554",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b); known when X is a Lindelof Sigma-space.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b); known when X is a Lindelof Sigma-space.",
       "rank": 1466,
       "id": "TBE-OP-1466",
       "difficulty": "D3",
@@ -44879,7 +44879,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.8.2 (finite powers), p. 554",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b).",
       "rank": 1467,
       "id": "TBE-OP-1467"
     },
@@ -46851,7 +46851,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 39, p. 447",
       "axioms_or_forcing_note": "ZFC open; nonseparable counterpart of Bekka's property (T) theorem for U(l^2).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1537,
       "id": "TBE-OP-1537"
     },
@@ -49496,7 +49496,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 45, p. 333",
       "axioms_or_forcing_note": "ZFC (known to exist for smooth dendroids and uniformly arcwise connected dendroids)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 1631,
       "id": "TBE-OP-1631"
     },
@@ -49525,7 +49525,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 46, p. 333",
       "axioms_or_forcing_note": "ZFC (known for smooth fans; no universal element exists for all dendroids)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 1632,
       "id": "TBE-OP-1632"
     },
@@ -49553,7 +49553,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Conjecture 23, p. 261",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026. Equivalent to TBE-OP-3364: the statements differ only in the order of the hypotheses (reported in issue #46).",
+      "status_notes": "Settled; the solution record describes the answer. Equivalent to TBE-OP-3364: the statements differ only in the order of the hypotheses (reported in issue #46).",
       "rank": 1633,
       "id": "TBE-OP-1633"
     },
@@ -51076,7 +51076,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 10, p. 461",
       "axioms_or_forcing_note": "Consistency question; strengthens the paracompact variant by dropping paracompactness.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1687,
       "id": "TBE-OP-1687"
     },
@@ -51134,7 +51134,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 12, p. 571",
       "axioms_or_forcing_note": "Open in ZFC; Saks showed 2^c cannot be lowered under MA or GCH up to 2^c, while a ZFC answer remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Both answers are consistent for powers of one space. The source asks the question for products of arbitrary families of spaces (Theorem 4.10, p. 587); that form is TBE-OP-11746.",
       "rank": 1689,
       "id": "TBE-OP-1689"
     },
@@ -51281,7 +51281,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 29, p. 108",
       "axioms_or_forcing_note": "True for all p in Malykhin's Cohen model (1987); fails for simple P-points (Ryll-Nardzewski and Telgarsky 1970). ZFC existence of at least one such p is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1694,
       "id": "TBE-OP-1694"
     },
@@ -54117,7 +54117,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 3.12, p. 15",
       "axioms_or_forcing_note": "ZFC question; closely linked to Problem 3.11 and Fedorchuk-type non-homogeneous S-compacta.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1795,
       "id": "TBE-OP-1795"
     },
@@ -54291,7 +54291,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 18, Problem 6, p. 800",
       "axioms_or_forcing_note": "Open in ZFC; probes the exact boundary between normality and the Lindelof property in products of Lindelof spaces.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1801,
       "id": "TBE-OP-1801"
     },
@@ -54778,7 +54778,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 12, p. 5",
       "axioms_or_forcing_note": "ZFC existence problem; affirmative under CH or b = omega_1 (Bennett-Lutzer 1997).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 12, p. 5).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 12, p. 5).",
       "rank": 1818,
       "id": "TBE-OP-1818"
     },
@@ -56657,7 +56657,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.17 (countable spread), p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b); known when all finite powers of X have countable spread.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b); known when all finite powers of X have countable spread.",
       "rank": 1884,
       "id": "TBE-OP-1884",
       "difficulty": "D3",
@@ -56686,7 +56686,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.17 (separable), p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b).",
       "rank": 1885,
       "id": "TBE-OP-1885"
     },
@@ -56713,7 +56713,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.14 (Lindelof), p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1886,
       "id": "TBE-OP-1886"
     },
@@ -56907,7 +56907,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.2.3, p. 541",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Tkachuk and Yaschenko (2001); C_p(R^omega) is known not to be Whyburn.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Tkachuk and Yaschenko (2001); C_p(R^omega) is known not to be Whyburn.",
       "rank": 1893,
       "id": "TBE-OP-1893"
     },
@@ -57695,7 +57695,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.2.3, Sec. 4.2, p. 230",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1921,
       "id": "TBE-OP-1921"
     },
@@ -58005,7 +58005,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.3, Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC (true for compact groups by Problem 4.1.F).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1932,
       "id": "TBE-OP-1932"
     },
@@ -59391,7 +59391,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 1.10, p. 713",
       "axioms_or_forcing_note": "ZFC (intermediate between Charalambous's cosmic example and Arhangel'skii's question for topological groups with a countable network).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1980,
       "id": "TBE-OP-1980"
     },
@@ -60688,7 +60688,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 144 (part 2), p. 387",
       "axioms_or_forcing_note": "ZFC / consistency problem; Fleissner–Reed asked for an honest ZFC example of size ω₁.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2026,
       "id": "TBE-OP-2026"
     },
@@ -60716,7 +60716,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 144 (part 1), p. 387",
       "axioms_or_forcing_note": "ZFC / consistency problem; consistent examples exist under extra axioms, while a ZFC example of size ℵ₁ remains open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2027,
       "id": "TBE-OP-2027"
     },
@@ -60825,7 +60825,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 83 (part 2), p. 380",
       "axioms_or_forcing_note": "ZFC open problem; part (1) σ(X) ≤ 2 σ*(X) is already in the catalogue.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2031,
       "id": "TBE-OP-2031"
     },
@@ -61461,7 +61461,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 37 (Prajs), Question 27, p. 354",
       "axioms_or_forcing_note": "ZFC (Prajs-Whittington proved A(X) is an AR)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2054,
       "id": "TBE-OP-2054"
     },
@@ -63598,7 +63598,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27 (Szeptycki), Problem 20, p. 238",
       "axioms_or_forcing_note": "ZFC (consistent examples constructed by Aldaz 1997; ZFC existence open)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2129,
       "id": "TBE-OP-2129"
     },
@@ -66320,7 +66320,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 21, p. 6",
       "axioms_or_forcing_note": "ZFC metrization problem weakening continuous separating families on LOTS.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 21, p. 6).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 21, p. 6).",
       "rank": 2227,
       "id": "TBE-OP-2227"
     },
@@ -66845,7 +66845,7 @@
       "source_id": "qagt-v32n1-p5-arhangelskii",
       "locator": "Problem 3.4, p. 14",
       "axioms_or_forcing_note": "ZFC. Fedorchuk proved every paracompact space with a sigma-locally countable base is metrizable, and Fleissner-Reed showed subparacompact ones are Moore spaces.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2246,
       "id": "TBE-OP-2246"
     },
@@ -68027,7 +68027,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 79, p. 40",
       "axioms_or_forcing_note": "ZFC vs. independence. Holds under CH (Corollary 9.5) and for Corson compacta (Corollary 9.6).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2288,
       "id": "TBE-OP-2288"
     },
@@ -68108,7 +68108,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 75, p. 38",
       "axioms_or_forcing_note": "ZFC. Fails for general spaces (Moore's ZFC counterexample), open for C_p(X).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2291,
       "id": "TBE-OP-2291"
     },
@@ -68360,7 +68360,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.13 (hereditarily Lindelof), p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2300,
       "id": "TBE-OP-2300"
     },
@@ -68753,7 +68753,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.18, p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1998b).",
       "rank": 2314,
       "id": "TBE-OP-2314"
     },
@@ -68894,7 +68894,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.2.11 (homeomorphism), p. 449",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1988a). Also listed in tkachuk-2016-cp-theory-vol4 (Vol. 4, Open Problem 4.5.12, p. 659).",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1988a). Also listed in tkachuk-2016-cp-theory-vol4 (Vol. 4, Open Problem 4.5.12, p. 659).",
       "rank": 2319,
       "id": "TBE-OP-2319"
     },
@@ -73064,7 +73064,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 145, p. 387",
       "axioms_or_forcing_note": "ZFC open problem on combining base properties.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2467,
       "id": "TBE-OP-2467"
     },
@@ -73092,7 +73092,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 142, p. 387",
       "axioms_or_forcing_note": "ZFC open problem in covering properties and collectionwise separation.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2468,
       "id": "TBE-OP-2468"
     },
@@ -73787,7 +73787,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 49, p. 333",
       "axioms_or_forcing_note": "ZFC (Lelek proved every planar dendroid has G_{delta sigma delta} endpoint set)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 2493,
       "id": "TBE-OP-2493"
     },
@@ -73895,7 +73895,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 42, p. 332",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 330 to p. 332 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 330 to p. 332 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 2497,
       "id": "TBE-OP-2497"
     },
@@ -73924,7 +73924,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 45, p. 333",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 331 to p. 333 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 2498,
       "id": "TBE-OP-2498"
     },
@@ -74118,7 +74118,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 1.10, p. 713",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2505,
       "id": "TBE-OP-2505"
     },
@@ -75353,9 +75353,9 @@
         "P. J. Nyikos"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 14, Problem 4.19, p. 643",
+      "locator": "Ch. 14, Problem 4.19, p. 661",
       "axioms_or_forcing_note": "Consistency question; linked to PFA and non-metrizable manifold classification.",
-      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ in which the manifold dichotomy holds.",
+      "status_notes": "The statement here is refuted in ZFC by a Prüfer-type surface. The source (Nyikos, Problem 4.19) has 'developable' where the statement here has 'metrizable'; the question in that form is TBE-OP-11745.",
       "rank": 2549,
       "id": "TBE-OP-2549"
     },
@@ -76248,7 +76248,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26 (Pearl), Question 20, p. 230",
       "axioms_or_forcing_note": "ZFC (Karpov proved countable products of Cech-complete linearly Lindelof spaces are linearly Lindelof)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The statement here, as printed in the source, is refuted by Kunen's space. The version whose conclusion asks for a linearly Lindelöf product is TBE-OP-11748.",
       "rank": 2579,
       "id": "TBE-OP-2579"
     },
@@ -76388,7 +76388,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 11 Notes, p. 130",
       "axioms_or_forcing_note": "ZFC (consistent example under CH by Juhasz-Yakovlev; ZFC existence open)",
-      "status_notes": "Open in ZFC as of 2026. Tkachenko built Tychonoff examples in ZFC, and Juhasz-Yakovlev built a normal example under CH; ZFC existence remains open.",
+      "status_notes": "Settled; the solution record describes the answer. Tkachenko built Tychonoff examples in ZFC, and Juhasz-Yakovlev built a normal example under CH; ZFC existence remains open.",
       "rank": 2584,
       "id": "TBE-OP-2584",
       "difficulty": "D4",
@@ -78030,7 +78030,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.8, p. 682",
       "axioms_or_forcing_note": "Consistency (a consistent example exists with hereditarily separable parameterizing space; the printed statement of Q1.8 repeats 'hereditarily separable' by typo after explicitly noting that hereditarily Lindelof is the open case).",
-      "status_notes": "Open as of 2026. Formalizes the intended hereditarily Lindelof question clearly indicated by the text preceding Q1.8.",
+      "status_notes": "Settled; the solution record describes the answer. Formalizes the intended hereditarily Lindelof question clearly indicated by the text preceding Q1.8.",
       "rank": 2642,
       "id": "TBE-OP-2642"
     },
@@ -78059,7 +78059,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.11, p. 683",
       "axioms_or_forcing_note": "Consistency (true in ZFC for every finite Borel level Sigma^0_n, while a consistent non-metrizable compactum exists for Sigma^0_omega).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2643,
       "id": "TBE-OP-2643"
     },
@@ -78278,7 +78278,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 3, p. 6",
       "axioms_or_forcing_note": "ZFC. FC(K) is dense and Baire (Proposition 3.6), while it need not have a dense Cech-complete subspace.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2651,
       "id": "TBE-OP-2651"
     },
@@ -78480,7 +78480,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8, p. 4",
       "axioms_or_forcing_note": "Open in ZFC; closely related to the existence of monotonically Lindelof Souslin lines.",
-      "status_notes": "Open. Bennett, Lutzer, and Matveev proved the converse: every separable GO-space is hereditarily monotonically Lindelof.",
+      "status_notes": "Settled; the solution record describes the answer. Bennett, Lutzer, and Matveev proved the converse: every separable GO-space is hereditarily monotonically Lindelof.",
       "rank": 2658,
       "id": "TBE-OP-2658",
       "difficulty": "D3",
@@ -78647,7 +78647,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 2, p. 52",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Strengthens Question 1 by adding the Lindelof property (and hence normality).",
+      "status_notes": "Settled; the solution record describes the answer. Strengthens Question 1 by adding the Lindelof property (and hence normality).",
       "rank": 2664,
       "id": "TBE-OP-2664"
     },
@@ -78792,7 +78792,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8 (second part), p. 4",
       "axioms_or_forcing_note": "Consistent counterexamples arise from Souslin lines; whether ZFC rules out non-separable examples without Souslin lines remains studied.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (second part), p. 4).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (second part), p. 4).",
       "rank": 2669,
       "id": "TBE-OP-2669"
     },
@@ -78931,7 +78931,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 19(1), p. 31",
       "axioms_or_forcing_note": "ZFC product tightness problem connected to b = omega_1 characterizations.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 19(1), p. 31).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 19(1), p. 31).",
       "rank": 2674,
       "id": "TBE-OP-2674"
     },
@@ -79577,7 +79577,7 @@
       "source_id": "qagt-v32n1-p5-arhangelskii",
       "locator": "Problem 2.18, p. 12",
       "axioms_or_forcing_note": "ZFC. The Sorgenfrey line is homogeneous, paracompact, Lindelof, and nowhere locally compact and equals its own remainder in the Double Arrow; Arhangel'skii and Tokgoz constructed non-homogeneous non-Lindelof examples.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2697,
       "id": "TBE-OP-2697"
     },
@@ -79714,7 +79714,7 @@
       "source_id": "qagt-v35n1-p49-cao",
       "locator": "Question 4.8, p. 56",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2702,
       "id": "TBE-OP-2702"
     },
@@ -79856,7 +79856,7 @@
       "source_id": "qagt-v32n2-p93-tartir",
       "locator": "Question 14, p. 94",
       "axioms_or_forcing_note": "ZFC. Originally posed by Hechler (1975).",
-      "status_notes": "Open as of 2026. Literature check 2026-12-09: A. V. Arhangel'skii and I. V. Yaschenko, Comment. Math. Univ. Carolin. 37(2) (1996) 343-348, Example 1.10 claims a ZFC counterexample, but full-text audit found an apparent gap in Lemma 1.8 (requiring complete separation of F_1 from Y \\ U_1 and F_2 from Y \\ U_2, contradicting their Claim 1.9); consistent with Tartir (2014) listing the question as open.",
+      "status_notes": "Literature check 2026-12-09: A. V. Arhangel'skii and I. V. Yaschenko, Comment. Math. Univ. Carolin. 37(2) (1996) 343-348, Example 1.10 claims a ZFC counterexample, but full-text audit found an apparent gap in Lemma 1.8 (requiring complete separation of F_1 from Y \\ U_1 and F_2 from Y \\ U_2, contradicting their Claim 1.9); Tartir (2014) lists the question as open. Answered in the negative by K. P. Hart and J. Vermeer (Proc. Amer. Math. Soc. 89 (1983)); a different counterexample is formalised here.",
       "rank": 2707,
       "id": "TBE-OP-2707"
     },
@@ -80534,7 +80534,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 80, p. 40",
       "axioms_or_forcing_note": "ZFC vs. independence. Holds under CH (Corollary 9.5); open in ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2731,
       "id": "TBE-OP-2731"
     },
@@ -80750,7 +80750,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 26, p. 20",
       "axioms_or_forcing_note": "ZFC. Every Sokolov space is omega-monolithic.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
+      "status_notes": "Settled; the solution record describes the answer. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
       "rank": 2739,
       "id": "TBE-OP-2739",
       "difficulty": "D4",
@@ -81064,7 +81064,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.14 (hereditarily Lindelof), p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2750,
       "id": "TBE-OP-2750"
     },
@@ -82123,7 +82123,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.4.1, Sec. 5.4, p. 322",
       "axioms_or_forcing_note": "ZFC (G x G need not be a continuous image of G itself, Problem 5.4.B).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2788,
       "id": "TBE-OP-2788"
     },
@@ -82685,7 +82685,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.8 (Lindelöf case), p. 633",
       "axioms_or_forcing_note": "ZFC (C_p-theory of topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2808,
       "id": "TBE-OP-2808"
     },
@@ -82712,7 +82712,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.8 (normal case), p. 633",
       "axioms_or_forcing_note": "ZFC (C_p-theory of topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2809,
       "id": "TBE-OP-2809"
     },
@@ -86538,7 +86538,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 8 (Dydak-Koyama), Sec. 6.2, p. 381",
       "axioms_or_forcing_note": "ZFC question; dim_W <= Ind and dim_W <= dim_C are known, and Radul bounded dim_C(X) by a strictly increasing function h(Ind(X)).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2944,
       "id": "TBE-OP-2944"
     },
@@ -87011,7 +87011,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 24, p. 107",
       "axioms_or_forcing_note": "Shapiro (1985) proved no such space has weight <= aleph_1; general case is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Nonexistence is consistent; whether such a space can exist is unanswered here.",
       "rank": 2961,
       "id": "TBE-OP-2961"
     },
@@ -87563,7 +87563,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27 (Szeptycki), Problem 21, p. 238",
       "axioms_or_forcing_note": "ZFC (any example is necessarily Dowker by Marik's theorem; consistent examples exist by Aldaz 1997)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2980,
       "id": "TBE-OP-2980"
     },
@@ -88705,7 +88705,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 8.1(2), p. 99",
       "axioms_or_forcing_note": "ZFC implication problem in the splittability diagram.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.1(2), p. 99).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.1(2), p. 99).",
       "rank": 3021,
       "id": "TBE-OP-3021"
     },
@@ -89291,7 +89291,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.9, p. 682",
       "axioms_or_forcing_note": "Consistency (known to be consistent for zero-dimensional compacta by Gartside-Lo 2003).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3042,
       "id": "TBE-OP-3042"
     },
@@ -90386,7 +90386,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Ludwig), Question 6, p. 158",
       "axioms_or_forcing_note": "ZFC (Noble proved all powers normal implies compact)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether Noble's power-normality compactness theorem extends to beta-normality.",
+      "status_notes": "Settled for β-normality. The source also asks the question for α-normality; that form is TBE-OP-11752.",
       "rank": 3081,
       "id": "TBE-OP-3081"
     },
@@ -90415,7 +90415,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem A1, p. 103",
       "axioms_or_forcing_note": "ZFC (pure general topology; open since Katetov)",
-      "status_notes": "Open in ZFC as of 2026. Discussed by Z. Balogh in Pearl's New Classic Problems; asks whether belonging to the sigma-algebra of clopen sets forces every zero set to be a countable intersection of clopen sets.",
+      "status_notes": "Settled; the solution record describes the answer. Discussed by Z. Balogh in Pearl's New Classic Problems; asks whether belonging to the sigma-algebra of clopen sets forces every zero set to be a countable intersection of clopen sets.",
       "rank": 3082,
       "id": "TBE-OP-3082"
     },
@@ -94039,7 +94039,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.2.11 (linear homeomorphism), p. 449",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1988a); linear-homeomorphism variant of Open Problem 4.2.11.",
+      "status_notes": "Settled; the solution record describes the answer. Published in Arhangel'skii (1988a); linear-homeomorphism variant of Open Problem 4.2.11.",
       "rank": 3213,
       "id": "TBE-OP-3213"
     },
@@ -96462,7 +96462,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.30, p. 263",
       "axioms_or_forcing_note": "ZFC question; Uspenskij proved M-compactness (in fact total minimality) for all h-homogeneous zero-dimensional compacta.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3299,
       "id": "TBE-OP-3299"
     },
@@ -97551,7 +97551,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 43, p. 332",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Page number corrected 2026-12-18 from p. 330 to p. 332 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Settled; the solution record describes the answer. Page number corrected 2026-12-18 from p. 330 to p. 332 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 3338,
       "id": "TBE-OP-3338"
     },
@@ -97912,7 +97912,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 29(1), p. 643",
       "axioms_or_forcing_note": "ZFC (generalizing Borst's question for dim_2(X x I) = dim_2(X) + 1).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3351,
       "id": "TBE-OP-3351"
     },
@@ -98543,7 +98543,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 10, p. 79",
       "axioms_or_forcing_note": "Dual to the evasion number e; Blass notes prediction cardinals remain largely open relative to Cichon invariants.",
-      "status_notes": "Surviving open problem. This statement is a variation of the source's question (reported in issue #46): a predictor here is a single function that guesses f(n) from f↾n at every n and predicts f if it is right infinitely often, while Blass's predictors (as described in the issue) guess only on an infinite set D and must be right at almost all n ∈ D. With the notion used here the number lies between ℵ₁ and non(M) (constant guesses taken from a family witnessing non(M) suffice), so it equals 𝔡 under CH and is below 𝔡 = 𝔠 in the Cohen model. The source's formulation has not been checked here, so no follow-up with it has been added yet.",
+      "status_notes": "Settled; the solution record describes the answer. This statement is a variation of the source's question (reported in issue #46): a predictor here is a single function that guesses f(n) from f↾n at every n and predicts f if it is right infinitely often, while Blass's predictors (as described in the issue) guess only on an infinite set D and must be right at almost all n ∈ D. With the notion used here the number lies between ℵ₁ and non(M) (constant guesses taken from a family witnessing non(M) suffice), so it equals 𝔡 under CH and is below 𝔡 = 𝔠 in the Cohen model. The source's formulation has not been checked here, so no follow-up with it has been added yet.",
       "rank": 3374,
       "id": "TBE-OP-3374"
     },
@@ -99614,7 +99614,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §3.2, p. 126",
       "axioms_or_forcing_note": "Conditional on MA + not-CH (generalizes Shapirovskii's theorem for compacta)",
-      "status_notes": "Open as of 2026. Asks whether Shapirovskii's separability theorem under MA + not-CH extends from compacta to Lindelof p-spaces. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The negation is consistent (a compact Souslin interval, from a Souslin tree); the remaining side is the consistency of the statement, the source's question (Arhangel'skii asks whether Shapirovskii's MA + ¬CH theorem for compacta extends to Lindelöf p-spaces).",
+      "status_notes": "Settled; the solution record describes the answer. Asks whether Shapirovskii's separability theorem under MA + not-CH extends from compacta to Lindelof p-spaces. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The negation is consistent (a compact Souslin interval, from a Souslin tree); the remaining side is the consistency of the statement, the source's question (Arhangel'skii asks whether Shapirovskii's MA + ¬CH theorem for compacta extends to Lindelöf p-spaces).",
       "rank": 3412,
       "id": "TBE-OP-3412",
       "difficulty": "D3",
@@ -99709,7 +99709,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 8.4, p. 660; Ch. 9 Problem 9K(4) Notes, p. 761",
       "axioms_or_forcing_note": "Known for compact quasi-F-spaces; open in the non-compact Tychonoff category ziTYCH.",
-      "status_notes": "Surviving open problem on quasi-F covers and projectivity.",
+      "status_notes": "The statement here lets the map to be lifted be any continuous map, and is refuted. In the source projectivity is taken in a category whose maps are all z-irreducible; that form is TBE-OP-11749.",
       "rank": 3415,
       "id": "TBE-OP-3415"
     },
@@ -100182,7 +100182,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.5 (U_fin(𝒪, Τ) part), p. 98",
       "axioms_or_forcing_note": "ZFC additivity problem; U_fin(O, Tau) is consistently sigma-additive (Zdomskyy).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.5 (U_fin(𝒪, Τ) part), p. 98).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.5 (U_fin(𝒪, Τ) part), p. 98).",
       "rank": 3432,
       "id": "TBE-OP-3432"
     },
@@ -100570,7 +100570,7 @@
       "source_id": "marciszewski-2021-eberlein-problems",
       "locator": "Marciszewski (2021), On two problems concerning Eberlein compacta (arXiv:2103.03153)",
       "axioms_or_forcing_note": "Consistent yes by Marciszewski (2021); open whether it holds in ZFC.",
-      "status_notes": "Consistent positive answer shown in Marciszewski (2021); ZFC answer open.",
+      "status_notes": "Both answers are consistent (Marciszewski, arXiv:2103.03153, Corollaries 4.9 and 4.14).",
       "rank": 3446,
       "id": "TBE-OP-3446",
       "difficulty": "D4",
@@ -100683,7 +100683,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 35, p. 22",
       "axioms_or_forcing_note": "ZFC. True for Corson compacta (Kalamidas-Spiliopoulos).",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
+      "status_notes": "Settled; the solution record describes the answer. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
       "rank": 3450,
       "id": "TBE-OP-3450"
     },
@@ -100965,7 +100965,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 17, p. 6",
       "axioms_or_forcing_note": "ZFC problem on heredity of weak perfection in ordered spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 17, p. 6).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 17, p. 6).",
       "rank": 3460,
       "id": "TBE-OP-3460"
     },
@@ -102422,7 +102422,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 74, p. 37",
       "axioms_or_forcing_note": "ZFC. Holds if X actually contains a discrete subspace of size iw(X) (Theorem 8.1).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3512,
       "id": "TBE-OP-3512"
     },
@@ -102584,7 +102584,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 33, p. 21",
       "axioms_or_forcing_note": "ZFC. Consequence of a positive answer to Problem 32.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
+      "status_notes": "Settled; the solution record describes the answer. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
       "rank": 3518,
       "id": "TBE-OP-3518"
     },
@@ -104518,7 +104518,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Problem 7.51 (Hilbert cube), p. 305",
       "axioms_or_forcing_note": "ZFC local-minimality relaxation of Uspenskij's Question 4.32.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3587,
       "id": "TBE-OP-3587"
     },
@@ -106222,7 +106222,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 10, pp. 72-79",
       "axioms_or_forcing_note": "e_fin <= non(M) holds in ZFC; consistency of strict inequality e_fin < non(M) is open.",
-      "status_notes": "Surviving open problem. This statement is a variation of the source's question (reported in issue #46): f evades a predictor here when the predicted finite sets miss f(n) for all large n, while evasion in Blass's sense only requires the predictor to fail infinitely often. With the notion used here e_fin ≥ cov(M) (a single guess sequence agrees infinitely often with every member of a family of size below cov(M)), so e_fin = 𝔠 > non(M) in the Cohen model, while both equal ℵ₁ under CH. The source's formulation has not been checked here, so no follow-up with it has been added yet.",
+      "status_notes": "Settled; the solution record describes the answer. This statement is a variation of the source's question (reported in issue #46): f evades a predictor here when the predicted finite sets miss f(n) for all large n, while evasion in Blass's sense only requires the predictor to fail infinitely often. With the notion used here e_fin ≥ cov(M) (a single guess sequence agrees infinitely often with every member of a family of size below cov(M)), so e_fin = 𝔠 > non(M) in the Cohen model, while both equal ℵ₁ under CH. The source's formulation has not been checked here, so no follow-up with it has been added yet.",
       "rank": 3649,
       "id": "TBE-OP-3649"
     },
@@ -107330,7 +107330,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 31, p. 47",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3687,
       "id": "TBE-OP-3687"
     },
@@ -108220,7 +108220,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems D21, p. 23",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems D21, p. 23; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Settled in ZFC; the solution record describes the answer.",
       "rank": 3718,
       "id": "TBE-OP-3718"
     },
@@ -108802,7 +108802,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.5 (S₁(Γ, Τ) part), p. 98",
       "axioms_or_forcing_note": "ZFC additivity problem for tau-cover selection principles.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.5 (S₁(Γ, Τ) part), p. 98).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.5 (S₁(Γ, Τ) part), p. 98).",
       "rank": 3739,
       "id": "TBE-OP-3739"
     },
@@ -108884,7 +108884,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 8.6, p. 100",
       "axioms_or_forcing_note": "ZFC heredity problem for Borel splittability.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.6, p. 100). Lean statement corrected 2026-12-09 (reported in issue #46): the Borel cover families did not require covers to be countable (Tsaban uses countable Borel covers) and, unlike the open cover families, admitted degenerate covers of the empty space, which decided several of the statements for those reasons; Borel covers are now countable, nonempty and do not contain the whole space, as for the open cover families.",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.6, p. 100). Lean statement corrected 2026-12-09 (reported in issue #46): the Borel cover families did not require covers to be countable (Tsaban uses countable Borel covers) and, unlike the open cover families, admitted degenerate covers of the empty space, which decided several of the statements for those reasons; Borel covers are now countable, nonempty and do not contain the whole space, as for the open cover families.",
       "rank": 3742,
       "id": "TBE-OP-3742"
     },
@@ -108911,7 +108911,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 8.7 (Split(Τ, Τ) part), p. 100",
       "axioms_or_forcing_note": "ZFC finite-power preservation problem for tau-cover splittability.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.7 (Split(Τ, Τ) part), p. 100).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 8.7 (Split(Τ, Τ) part), p. 100).",
       "rank": 3743,
       "id": "TBE-OP-3743"
     },
@@ -110224,7 +110224,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §1.3, p. 124",
       "axioms_or_forcing_note": "ZFC (convergence properties of alpha-left compacta)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every alpha-expanded compact Hausdorff space is pseudoradial.",
+      "status_notes": "Settled; the solution record describes the answer. Asks whether every alpha-expanded compact Hausdorff space is pseudoradial.",
       "rank": 3789,
       "id": "TBE-OP-3795"
     },
@@ -110279,7 +110279,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 158, p. 181",
       "axioms_or_forcing_note": "ZFC (known in the metrizable case; non-metric Hausdorff case open)",
-      "status_notes": "Open in ZFC as of 2026. Non-metric problem asking whether almost connectedness im kleinen everywhere forces a point of connectedness im kleinen.",
+      "status_notes": "Settled; the solution record describes the answer. Non-metric problem asking whether almost connectedness im kleinen everywhere forces a point of connectedness im kleinen.",
       "rank": 3791,
       "id": "TBE-OP-3797"
     },
@@ -110962,7 +110962,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4",
       "axioms_or_forcing_note": "Conditional on the existence of a Souslin line (negation of Souslin's Hypothesis).",
-      "status_notes": "MA(ℵ₁) precludes Souslin lines. A countermodel must have a Souslin line but no compact hereditarily monotonically Lindelöf Souslin line. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4).",
+      "status_notes": "Settled in ZFC; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, a), p. 4).",
       "rank": 3815,
       "id": "TBE-OP-3821"
     },
@@ -111128,7 +111128,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 7, p. 12",
       "axioms_or_forcing_note": "ZFC separation problem for Ponomarev's sr-paracompactness hierarchy.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 7, p. 12).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 7, p. 12).",
       "rank": 3821,
       "id": "TBE-OP-3827"
     },
@@ -112747,7 +112747,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 81, p. 40",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3879,
       "id": "TBE-OP-3885"
     },
@@ -117224,7 +117224,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 10, p. 79",
       "axioms_or_forcing_note": "For evasion, Con(e < e_2) is known (Blass Thm. 10.3); the dual question for prediction numbers v_2 vs v is open.",
-      "status_notes": "Surviving open problem. Formalization corrected on 2026-12-11 (issue #46). The predictor is eventually correct. Lean statement corrected 2026-12-18 (reported in issue #46): the 2026-12-11 correction made the predictors correct at all but finitely many n, so each predictor predicts only countably many functions and both numbers equal 𝔠, making the statement trivially true; predictors now carry an infinite set D and need only be correct at all but finitely many n ∈ D, as in Blass's definition (recalled, not re-read here).",
+      "status_notes": "Settled; the solution record describes the answer. Formalization corrected on 2026-12-11 (issue #46). The predictor is eventually correct. Lean statement corrected 2026-12-18 (reported in issue #46): the 2026-12-11 correction made the predictors correct at all but finitely many n, so each predictor predicts only countably many functions and both numbers equal 𝔠, making the statement trivially true; predictors now carry an infinite set D and need only be correct at all but finitely many n ∈ D, as in Blass's definition (recalled, not re-read here).",
       "rank": 4039,
       "id": "TBE-OP-4045"
     },
@@ -118987,7 +118987,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4",
       "axioms_or_forcing_note": "Conditional on the existence of a Souslin line.",
-      "status_notes": "MA(ℵ₁) precludes Souslin lines. A countermodel must have a Souslin line and make every Souslin line monotonically Lindelöf. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4).",
+      "status_notes": "Both answers are consistent. MA(ℵ₁) precludes Souslin lines. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 8 (third part, b), p. 4).",
       "rank": 4101,
       "id": "TBE-OP-4107"
     },
@@ -120339,7 +120339,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.10 (general case), p. 548",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4149,
       "id": "TBE-OP-4155"
     },
@@ -122200,7 +122200,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 30, p. 643",
       "axioms_or_forcing_note": "ZFC (Fedorchuk strengthened Borst's inequality dim_2 <= trInd to dim_{w infty} <= trInd).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4216,
       "id": "TBE-OP-4222"
     },
@@ -122227,7 +122227,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 23, p. 642",
       "axioms_or_forcing_note": "ZFC (an affirmative answer implies Question 2 via Fedorchuk's characterization Theorem 4).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4217,
       "id": "TBE-OP-4223"
     },
@@ -124899,7 +124899,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5",
       "axioms_or_forcing_note": "Consistency question in models with Souslin lines.",
-      "status_notes": "MA(ℵ₁) precludes Souslin lines. The consistency of a Souslin line with hereditarily paracompact off-diagonal remains open. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5).",
+      "status_notes": "Both answers are consistent. MA(ℵ₁) precludes Souslin lines. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 13 (second part), p. 5).",
       "rank": 4310,
       "id": "TBE-OP-4316"
     },
@@ -125967,7 +125967,7 @@
       "source_id": "qagt-v31n2-p71-ben-el-mechaiekh",
       "locator": "Problem 15, p. 77",
       "axioms_or_forcing_note": "ZFC. Known for finite polyhedra (Theorem 13) and compact AANR(K) domains; open for non-compact locally finite polyhedra.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4348,
       "id": "TBE-OP-4354"
     },
@@ -127066,7 +127066,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.10 (compact case), p. 548",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4387,
       "id": "TBE-OP-4393"
     },
@@ -128129,7 +128129,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Problem 7.51 (unit square), p. 305",
       "axioms_or_forcing_note": "ZFC question; Gamarnik proved Homeo([0, 1]^2) is not minimal.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4425,
       "id": "TBE-OP-4431"
     },
@@ -128980,7 +128980,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 29(2), p. 643",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4456,
       "id": "TBE-OP-4462"
     },
@@ -129007,7 +129007,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 33, p. 644",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4457,
       "id": "TBE-OP-4463"
     },
@@ -129444,7 +129444,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems R8, p. 52",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems R8, p. 52; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Settled by a compact Hausdorff space. The source asks for a normal (or metrizable) space; the metrizable case is TBE-OP-11751.",
       "rank": 4473,
       "id": "TBE-OP-4479"
     },
@@ -129472,7 +129472,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems R9, p. 52",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems R9, p. 52; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Refuted by a normal space whose product with the Cantor set is not normal, so that the transfinite dimension of the product has no value. The source notes that the answer is positive if trdim of the product is at least omega^2. The question for normal products is TBE-OP-11750.",
       "rank": 4474,
       "id": "TBE-OP-4480"
     },
@@ -130824,7 +130824,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 7 remark, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. For i >= 3 every space in MOBI_i(separable) is metrizable, leaving i = 1, 2 open.",
+      "status_notes": "Settled; the solution record describes the answer. For i >= 3 every space in MOBI_i(separable) is metrizable, leaving i = 1, 2 open.",
       "rank": 4522,
       "id": "TBE-OP-4545",
       "difficulty": "D4",
@@ -132197,7 +132197,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 31, p. 643",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4571,
       "id": "TBE-OP-4594"
     },
@@ -132251,7 +132251,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 28, p. 643",
       "axioms_or_forcing_note": "ZFC (coupled with Question 27 via Borst's space E_{omega_0}).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4573,
       "id": "TBE-OP-4596"
     },
@@ -132278,7 +132278,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 26, p. 643",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4574,
       "id": "TBE-OP-4597"
     },
@@ -132305,7 +132305,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 32, p. 644",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4575,
       "id": "TBE-OP-4598"
     },
@@ -133285,7 +133285,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 13, Question 6.5, p. 608",
       "axioms_or_forcing_note": "Open in ZFC; singular-cardinal counterpart of Stephenson's productivity theory.",
-      "status_notes": "Open in ZFC as of 2026. Formalisation defect reported in issue #46, noted 2026-12-09: as encoded, totally initially kappa-compact already implies kappa-total (the filter base may contain open supersets of the compact set), which settles TBE-OP-4721 and affects the related statements; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). Both notions use Stephenson’s total filters, with the size bound also imposed on the finer filter base in total initial compactness.",
+      "status_notes": "Settled; the solution record describes the answer. Formalisation defect reported in issue #46, noted 2026-12-09: as encoded, totally initially kappa-compact already implies kappa-total (the filter base may contain open supersets of the compact set), which settles TBE-OP-4721 and affects the related statements; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). Both notions use Stephenson’s total filters, with the size bound also imposed on the finer filter base in total initial compactness.",
       "rank": 4610,
       "id": "TBE-OP-4635"
     },
@@ -133313,7 +133313,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 9, p. 5",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. A positive answer to Question 8 (separability) would imply a positive answer here via the Bennett-Lutzer-Matveev theorem.",
+      "status_notes": "Settled; the solution record describes the answer. A positive answer to Question 8 (separability) would imply a positive answer here via the Bennett-Lutzer-Matveev theorem.",
       "rank": 4611,
       "id": "TBE-OP-4636"
     },
@@ -133429,7 +133429,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 7 remark, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Noted by Bennett and Chaber as the i = 1 analogue of Problem 7.",
+      "status_notes": "Settled; the solution record describes the answer. Noted by Bennett and Chaber as the i = 1 analogue of Problem 7.",
       "rank": 4615,
       "id": "TBE-OP-4640"
     },
@@ -133458,7 +133458,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 7 remark, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4616,
       "id": "TBE-OP-4641"
     },
@@ -133711,7 +133711,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Matveev), Problem 6, p. 158",
       "axioms_or_forcing_note": "ZFC (finite-sum permanence of inverse Lindelofness)",
-      "status_notes": "Open in ZFC as of 2026. Matveev's Problem 6 on whether the disjoint sum of two inversely Lindelof spaces is inversely Lindelof.",
+      "status_notes": "Settled; the solution record describes the answer. Matveev's Problem 6 on whether the disjoint sum of two inversely Lindelof spaces is inversely Lindelof.",
       "rank": 4625,
       "id": "TBE-OP-4650"
     },
@@ -135692,7 +135692,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 13, Question 6.6, p. 608",
       "axioms_or_forcing_note": "Open in ZFC; known for regular cardinals, open for singular cardinals.",
-      "status_notes": "Open in ZFC as of 2026. Formalisation defect reported in issue #46, noted 2026-12-09: as encoded, totally initially kappa-compact already implies kappa-total (the filter base may contain open supersets of the compact set), which settles TBE-OP-4721 and affects the related statements; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). Both notions use Stephenson’s total filters, with the size bound also imposed on the finer filter base in total initial compactness.",
+      "status_notes": "Settled; the solution record describes the answer. Formalisation defect reported in issue #46, noted 2026-12-09: as encoded, totally initially kappa-compact already implies kappa-total (the filter base may contain open supersets of the compact set), which settles TBE-OP-4721 and affects the related statements; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). Both notions use Stephenson’s total filters, with the size bound also imposed on the finer filter base in total initial compactness.",
       "rank": 4696,
       "id": "TBE-OP-4721"
     },
@@ -135802,7 +135802,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 7 remark, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4700,
       "id": "TBE-OP-4725"
     },
@@ -135848,10 +135848,10 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 73,
       "tier": "C",
-      "statement_prose": "Let X, Y, Z be Hausdorff uniform spaces with X compact. If Phi : X => Y is uniformly u.s.c. and approachable with nonempty values and Psi : Z => X is uniformly u.s.c. and approachable with nonempty compact values, must the composition Phi o Psi : Z => Y be approachable?",
+      "statement_prose": "Let X, Y, Z be Hausdorff uniform spaces with X compact. If Phi : X => Y is u.s.c. with respect to the uniformities (for each point x and entourage V there is a neighbourhood U of x with Phi(U) contained in V[Phi(x)]) and approachable with nonempty values and Psi : Z => X is u.s.c. in the same sense and approachable with nonempty compact values, must the composition Phi o Psi : Z => Y be approachable?",
       "standing_assumptions": [
         "Separated (Hausdorff) uniform spaces X, Y, Z",
-        "Uniformly u.s.c. approachable set-valued maps with nonempty (and compact) values"
+        "Approachable set-valued maps, u.s.c. at each point with respect to the uniformities, with nonempty (and compact) values"
       ],
       "origin_authors": [
         "Hichem Ben-El-Mechaiekh",
@@ -135860,7 +135860,7 @@
       "source_id": "qagt-v31n2-p71-ben-el-mechaiekh",
       "locator": "Problem 5 (intermediate space X compact), p. 73",
       "axioms_or_forcing_note": "ZFC. Known to hold when the domain Z is compact (Proposition 4); the case where the intermediate space X is compact instead of Z is open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4702,
       "id": "TBE-OP-4727"
     },
@@ -135877,10 +135877,10 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 73,
       "tier": "C",
-      "statement_prose": "Let X, Y, Z be Hausdorff uniform spaces with Y compact. If Phi : X => Y is uniformly u.s.c. and approachable with nonempty values and Psi : Z => X is uniformly u.s.c. and approachable with nonempty compact values, must the composition Phi o Psi : Z => Y be approachable?",
+      "statement_prose": "Let X, Y, Z be Hausdorff uniform spaces with Y compact. If Phi : X => Y is u.s.c. with respect to the uniformities (for each point x and entourage V there is a neighbourhood U of x with Phi(U) contained in V[Phi(x)]) and approachable with nonempty values and Psi : Z => X is u.s.c. in the same sense and approachable with nonempty compact values, must the composition Phi o Psi : Z => Y be approachable?",
       "standing_assumptions": [
         "Separated (Hausdorff) uniform spaces X, Y, Z",
-        "Uniformly u.s.c. approachable set-valued maps with nonempty (and compact) values"
+        "Approachable set-valued maps, u.s.c. at each point with respect to the uniformities, with nonempty (and compact) values"
       ],
       "origin_authors": [
         "Hichem Ben-El-Mechaiekh",
@@ -135889,7 +135889,7 @@
       "source_id": "qagt-v31n2-p71-ben-el-mechaiekh",
       "locator": "Problem 5 (target space Y compact), p. 73",
       "axioms_or_forcing_note": "ZFC. Variant of Proposition 4 replacing compactness of the domain Z with compactness of the codomain Y.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4703,
       "id": "TBE-OP-4728"
     },
@@ -136027,7 +136027,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.19 (general case), p. 549",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4708,
       "id": "TBE-OP-4733"
     },
@@ -136245,7 +136245,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.12, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes.",
       "rank": 4716,
       "id": "TBE-OP-4741"
     },
@@ -136299,7 +136299,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.10, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes.",
       "rank": 4718,
       "id": "TBE-OP-4743"
     },
@@ -136326,7 +136326,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.13, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes.",
       "rank": 4719,
       "id": "TBE-OP-4744"
     },
@@ -136662,7 +136662,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.19 (compact case), p. 549",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4731,
       "id": "TBE-OP-4762"
     },
@@ -136857,7 +136857,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.5, p. 20",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean and EfdClass.lean (TBE-OP-4739 and related); the answer is no. No solution is recorded yet.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean and EfdClass.lean (TBE-OP-4739 and related); the answer is no.",
       "rank": 4738,
       "id": "TBE-OP-4769"
     },
@@ -136938,7 +136938,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.5, p. 12",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes.",
       "rank": 4741,
       "id": "TBE-OP-4772"
     },
@@ -138001,7 +138001,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.9.5, p. 461",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4778,
       "id": "TBE-OP-4809"
     },
@@ -335700,6 +335700,300 @@
       "difficulty": "D2",
       "difficulty_reason": "The published proof proceeds by cardinal induction and passes from finite families of disjoint dense sets to a countable family. Formalising the inductive construction remains substantial.",
       "bounty": 30
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 37,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
+      "domain": "cp-theory-function-spaces",
+      "domain_label": "C_p-Theory & Function Spaces",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Does C_p({0,1}^{omega_1}) condense (map continuously and bijectively) onto a compact Hausdorff space in ZFC?",
+      "standing_assumptions": [
+        "The Cantor cube {0,1}^{omega_1}"
+      ],
+      "origin_authors": [
+        "A. V. Arhangel'skii",
+        "O. I. Pavlov",
+        "Vladimir V. Tkachuk"
+      ],
+      "source_id": "qagt-v35n1-p1-tkachuk",
+      "locator": "Problem 68, p. 36",
+      "axioms_or_forcing_note": "Yes under CH, by Theorem 10 of Arhangel'skii and Pavlov, Comment. Math. Univ. Carolin. 43 (2002).",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-1433, which was settled in a form that differs from this question.",
+      "rank": 11697,
+      "id": "TBE-OP-11744",
+      "follow_up_to": "TBE-OP-1433",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D4",
+      "difficulty_reason": "A bijective compact image must separate all continuous functions on a nonseparable-weight cube, so the coordinatewise argument for real powers does not apply."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 46,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with not CH that every connected general topological n-manifold (n >= 1) of weight less than c either is developable or contains an embedded copy of omega_1?",
+      "standing_assumptions": [
+        "not CH",
+        "Connected general topological n-manifold of weight < c"
+      ],
+      "origin_authors": [
+        "P. J. Nyikos"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 14, Problem 4.19, p. 661",
+      "axioms_or_forcing_note": "CH contradicts the cardinal requirement, so the negation is consistent.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-2549, which was settled in a form that differs from this question.",
+      "rank": 11698,
+      "id": "TBE-OP-11745",
+      "follow_up_to": "TBE-OP-2549",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D4",
+      "difficulty_reason": "A positive answer needs a model controlling all manifolds of small weight; a negative one needs a nondevelopable manifold in ZFC without a copy of omega_1."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 57,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Reducing 2^c in the countable-compactness test for products of families",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Does there exist a cardinal kappa < 2^c such that a product of Tychonoff spaces is countably compact whenever all its subproducts of at most kappa factors are?",
+      "standing_assumptions": [
+        "Tychonoff spaces",
+        "Cardinal kappa < 2^c"
+      ],
+      "origin_authors": [
+        "J. E. Vaughan",
+        "V. Saks",
+        "J. Ginsburg"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 12, Theorem 4.10 and the question following it, p. 587",
+      "axioms_or_forcing_note": "Fails under CH, since it already fails for powers of one space (TBE-OP-1689).",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-1689, which was settled in a form that differs from this question.",
+      "rank": 11699,
+      "id": "TBE-OP-11746",
+      "follow_up_to": "TBE-OP-1689",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D4",
+      "difficulty_reason": "The argument that settles powers of one space in the Miller model does not carry over directly to families."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 67,
+      "wave": "Core",
+      "title": "Countably paracompact normal space with a Dowker square in ZFC",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 88,
+      "tier": "A",
+      "statement_prose": "Does ZFC prove the existence of a normal, countably paracompact T1 space whose square is a Dowker space?",
+      "standing_assumptions": [
+        "Normal countably paracompact T1 space X",
+        "X x X is normal and not countably paracompact"
+      ],
+      "origin_authors": [
+        "P. Szeptycki",
+        "C. Good et al."
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 63 (Galway Topology Colloquium), Question 3.8, p. 686",
+      "axioms_or_forcing_note": "The printed question was not re-read here for the hypothesis on the factor.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-0418, which was settled in a form that differs from this question.",
+      "rank": 11700,
+      "id": "TBE-OP-11747",
+      "follow_up_to": "TBE-OP-0418",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D4",
+      "difficulty_reason": "The ZFC example for the original statement is itself a Dowker space; a countably paracompact factor needs a different construction."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 74,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is the product of any two linearly Lindelöf Tychonoff p-spaces linearly Lindelöf?",
+      "standing_assumptions": [
+        "Two linearly Lindelöf Tychonoff p-spaces"
+      ],
+      "origin_authors": [
+        "A. V. Arhangel'skii"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 26 (Pearl), Question 20, p. 230",
+      "axioms_or_forcing_note": "A variant of the printed question, whose conclusion is that the product is Lindelöf.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-2579, which was settled in a form that differs from this question.",
+      "rank": 11701,
+      "id": "TBE-OP-11748",
+      "follow_up_to": "TBE-OP-2579",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D3",
+      "difficulty_reason": "The product with a one-point space, which refutes the original statement, gives nothing here."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 102,
+      "wave": "Wave 3 (Monographs)",
+      "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Is every Tychonoff quasi-F-space projective in the category of Tychonoff spaces and z-irreducible maps?",
+      "standing_assumptions": [
+        "X, Y, Z are Tychonoff",
+        "All maps, the lift included, are z-irreducible: perfect irreducible surjections for which taking images is a bijection between the closures of interiors of zero sets"
+      ],
+      "origin_authors": [
+        "F. Dashiell",
+        "Anthony W. Hager",
+        "Melvin Henriksen",
+        "Jack R. Porter",
+        "R. Grant Woods"
+      ],
+      "source_id": "porter-woods-1988-extensions-absolutes",
+      "locator": "Sec. 8.4, p. 660; Ch. 9 Problem 9K(4) Notes, p. 761",
+      "axioms_or_forcing_note": "The definition of z-irreducible is stated from the description of Problem 9K of the source.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3415, which was settled in a form that differs from this question.",
+      "rank": 11702,
+      "id": "TBE-OP-11749",
+      "follow_up_to": "TBE-OP-3415",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D3",
+      "difficulty_reason": "The compact theory of quasi-F covers is known; the question is the extension to all Tychonoff spaces."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 114,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "If X is a T1 space and both X and X x 2^N are normal, does trdim(X) <= alpha hold if and only if trdim(X x 2^N) <= alpha, for every ordinal alpha?",
+      "standing_assumptions": [
+        "X is normal T1",
+        "X x 2^N is normal"
+      ],
+      "origin_authors": [
+        "V. A. Chatyrko"
+      ],
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "locator": "Contributed Problems R9, p. 52",
+      "axioms_or_forcing_note": "The source notes that the answer is positive if trdim(X x 2^N) is at least omega^2.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4480, which was settled in a form that differs from this question.",
+      "rank": 11703,
+      "id": "TBE-OP-11750",
+      "follow_up_to": "TBE-OP-4480",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D3",
+      "difficulty_reason": "The counterexample to the original statement uses a non-normal product."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 124,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Metrizable spaces with trdim having no compactification with trind",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a metrizable space X possessing trdim such that no Hausdorff compactification of X possesses trind?",
+      "standing_assumptions": [
+        "Metrizable space"
+      ],
+      "origin_authors": [
+        "T. Kimura"
+      ],
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "locator": "Contributed Problems R8, p. 52",
+      "axioms_or_forcing_note": "The metrizable half of the source question.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4479, which was settled in a form that differs from this question.",
+      "rank": 11704,
+      "id": "TBE-OP-11751",
+      "follow_up_to": "TBE-OP-4479",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D3",
+      "difficulty_reason": "The compact example for the original statement is not metrizable, and compact metrizable spaces behave differently."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 140,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Compactness from alpha-normality of all powers",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "If every power X^kappa of a T1 space X is alpha-normal, must X be compact?",
+      "standing_assumptions": [
+        "T1 space X"
+      ],
+      "origin_authors": [
+        "A. V. Arhangel'skii",
+        "L. Ludwig"
+      ],
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "locator": "Oxford 2000 (Ludwig), Question 6, p. 158",
+      "axioms_or_forcing_note": "X must be countably compact, by a theorem of D. K. Burke and L. D. Ludwig on alpha-normal products.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
+      "rank": 11705,
+      "id": "TBE-OP-11752",
+      "follow_up_to": "TBE-OP-3081",
+      "literature_search": "The source and a small number of web searches were consulted when the original entry was reviewed; no answer to this form was found.",
+      "difficulty": "D3",
+      "difficulty_reason": "Only countably compact spaces remain, and the argument for beta-normality does not apply directly."
     }
   ],
   "legacy_points": {

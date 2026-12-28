@@ -26,8 +26,9 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     notes: >-
       Under the Proper Forcing Axiom hereditarily normal countably compact spaces are
-      sequentially compact (Nyikos, Soukup and Veličković). So an infinite group of this kind
-      has a nontrivial convergent sequence, its identity is a G-delta point by an argument of
-      Katětov, and the group is metrizable and compact. Compare R. Buzyakova, Fund. Math. 219
-      (2012).
+      sequentially compact (Nyikos, Soukup and Veličković). So an infinite group of this
+      kind has a nontrivial convergent sequence, its identity is a G-delta point by an
+      argument of Katětov, and the group is metrizable and compact. Compare R. Buzyakova,
+      Fund. Math. 219 (2012). The Proper Forcing Axiom is certified consistent relative to a
+      supercompact cardinal.
     points: 90

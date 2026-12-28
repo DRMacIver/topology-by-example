@@ -13,5 +13,7 @@ notes: >-
   not compact, take a family of closed sets with the finite intersection property and empty
   intersection, and points in its finite intersections made isolated by an extra coordinate.
   A sequence of finite index sets then has a cluster point in the closures of both open
-  sets. The part of the question about α-normality is not addressed.
+  sets. That X must be countably compact already follows from a theorem of D. K. Burke and
+  L. D. Ludwig on α-normal products. The source also asks the question for α-normality
+  (TBE-OP-11752), which is not addressed; there only countably compact X remain.
 points: 60

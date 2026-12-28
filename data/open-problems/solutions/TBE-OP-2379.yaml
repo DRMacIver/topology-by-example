@@ -14,5 +14,6 @@ notes: >-
   powers are hereditarily separable. The group is countably compact and not compact, so it
   is not metrizable. By a theorem of Velichko and Zenor its space of continuous real
   functions with the topology of pointwise convergence is hereditarily Lindelöf, so it is
-  Lindelöf.
+  Lindelöf. Whether every such group can consistently be metrizable is not treated.
+  TBE-OP-2797 is equivalent to this problem.
 points: 30

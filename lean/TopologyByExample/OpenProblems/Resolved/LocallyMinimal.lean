@@ -24,7 +24,8 @@ coordinate, interchange that coordinate with the first one. Then stretch the fir
 increasing homeomorphism of the interval that carries two given different points to points at
 distance at least `1/2`.
 
-This answers both parts of Problem 7.51 in the survey of Dikranjan and Megrelishvili.
+These are two cases of Problem 7.51 in the survey of Dikranjan and Megrelishvili, which asks for
+a study of the compact spaces with this property.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

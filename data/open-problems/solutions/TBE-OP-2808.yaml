@@ -13,7 +13,8 @@ awards:
       Under the Proper Forcing Axiom a hereditarily separable countably compact group is
       hereditarily Lindelöf (Todorčević), so it is compact with a G-delta identity and hence
       metrizable. Its space of continuous real functions with the topology of pointwise
-      convergence has a countable network, so it is Lindelöf.
+      convergence has a countable network, so it is Lindelöf. The Proper Forcing Axiom is
+      certified consistent relative to a supercompact cardinal.
     points: 30
   - resolution: consistent
     side: consistent_not

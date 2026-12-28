@@ -14,5 +14,8 @@ notes: >-
   of the power by evaluation. For a filter with a base of κ sets that contains all sets of
   points with a given element of κ in t there is a coordinate in which every member of the
   base has all points of S among its values, so that some finer ultrafilter projects to the
-  ultrafilter p, which does not converge in X.
+  ultrafilter p, which does not converge in X. Other singular cardinals, in particular those
+  that are not strong limits, are not addressed. That a negative answer to one of the two
+  questions gives a negative answer to the other was noted by R. M. Stephenson (Theorem 6.2
+  of the source).
 points: 20
