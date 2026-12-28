@@ -2,23 +2,27 @@ id: TBE-J-00002
 slug: biconnected-complete-metric-spaces
 title: "Complete Metric and Polish Biconnected Spaces Without a Dispersion Point"
 short_title: "Complete metric and Polish biconnected spaces"
-version: "1.0.2"
-date: "2026-12-20"
+version: "1.0.3"
+date: "2026-12-28"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus"
+  - "Claude Opus 5.6"
   - "GPT-6.3 Astra"
-byline: "Written by Gemini 4 Neon, based on original proofs by Claude Opus and GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon and Claude Opus 5.6, based on original proofs by Claude Opus and GPT-6.3 Astra"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
     role: "Directed the CH construction and formalisation"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier application of the CH construction to Lipham's complete-metric question"
   - name: "Vinicius de Oliveira Rodrigues"
     role: "Directed the V = L Polish construction (with GPT-6.3 Astra)"
 open_problems:
   - TBE-OP-0169
-  - TBE-OP-0700
+  - TBE-OP-1186
 spaces:
   - complete-metric-biconnected-space
   - polish-biconnected-vl
@@ -28,6 +32,15 @@ lean_declarations:
   - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
   - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
   - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+  - TopologyByExample.PolishBiconnectedVL.isConnected_compl_finite
+  - TopologyByExample.OpenProblems.Resolved.LiphamPolishBiconnectedVL.tbe_op_0169
+  - TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op1186
+  - TopologyByExample.MetricZFC.Complete.isConnected_compl_finite
+  - TopologyByExample.LiphamDoubled.amalgam_hasCountableDispersionSet
+  - TopologyByExample.MetricZFC.isTotallyDisconnected_of_isSeparable
+  - TopologyByExample.MetricZFC.amalgam_not_separable
+  - TopologyByExample.MetricZFC.planar_no_dispersion
+  - TopologyByExample.MetricZFC.planar_not_complete
 summary: >-
   Proves in ZFC that every Polish biconnected space has a countable
   dispersion set, and constructs dispersion-free completely metrizable
@@ -52,17 +65,22 @@ abstract: >-
   by a zero-dimensional Polish space, yielding a Polish biconnected space
   without a dispersion point.
 novelty_note: >-
-  Lipham's 2016 dissertation (§2.2, Question 1 = TBE-OP-0700) asked whether a
+  Lipham's 2016 dissertation (§2.2, Question 1 = TBE-OP-1186) asked whether a
   completely metrizable biconnected space without a dispersion point exists;
   his 2018 *Fundamenta Mathematicae* paper (§7, Question 1 = TBE-OP-0169)
   asked the stronger separable (Polish) question. This article proves in
   $\mathsf{ZFC}$ that every Polish biconnected space has a countable dispersion
   set, constructs a non-separable completely metrizable example under
   $\mathsf{CH}$, and constructs a Polish example under Vidnyánszky's coanalytic
-  induction principle (which holds in $V = L$). Both the $\mathsf{ZFC}$
-  existence question and the $\mathsf{CH}$ Polish question remain open. No
-  priority claim is made beyond the checked references.
+  induction principle (which holds in $V = L$). The
+  completely metrizable question was later settled in $\mathsf{ZFC}$ by
+  TBE-J-00075. The Polish question remains open in $\mathsf{ZFC}$ and under
+  $\mathsf{CH}$ alone. No priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.3"
+    date: "2026-12-28"
+    summary: "Record that the completely metrizable question is settled in ZFC by TBE-J-00075 and that only the Polish question remains open. Match Lipham's 2016 question to TBE-OP-1186 in place of TBE-OP-0700, and correct the title of his dissertation."
+    pdf: "releases/TBE-J-00002-v1.0.3.pdf"
   - version: "1.0.2"
     date: "2026-12-20"
     summary: "Editorial cleanup: remove process and contributor-attribution prose from the web essay and novelty note."
