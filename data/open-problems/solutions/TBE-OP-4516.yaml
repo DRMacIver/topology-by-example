@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4516
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JumpBlocks.op4516
+points: 20
+notes: >-
+  Include a first endpoint of every jump in a countable dense set. Use countably many clopen
+  tests from cyclic intervals, complements and relative cuts. Agreement on the tests gives
+  transitive blocks with uniform external comparisons, and no test splits a jump. Compare
+  blocks by lexicographic sequences of signed ultrametric distances to dense pivots, then
+  use the selection order within each block. Each nonsingleton block contains a pivot, which
+  ensures openness of the rays even for within-block comparisons. All jump pairs remain
+  adjacent.

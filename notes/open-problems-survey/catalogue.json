@@ -130525,7 +130525,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.48 (Gutev–Nogura Q8), p. 567",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Strengthens weak orderability by demanding preservation of all selection-induced jumps.",
+      "status_notes": "A countable clopen partition scheme respecting the jumps gives a weak order preserving their adjacency. Openness of the strict selection rays suffices.",
       "rank": 4510,
       "id": "TBE-OP-4516"
     },
