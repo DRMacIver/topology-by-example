@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0975
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op975
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The tight uniform MAD family constructed under CH for TBE-OP-2139 is Katětov-maximal. For
+  a reduction to a second MAD ideal, tightness forces all but finitely many rows of the
+  second family to have small images. Discard the exceptions, select preimages on the
+  remaining positive image, and use uniformity to reverse the reduction. This uses Lucas
+  Wiman’s ideal lemmas from TBE-OP-0201. The ZFC question remains open.

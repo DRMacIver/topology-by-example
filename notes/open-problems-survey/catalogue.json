@@ -30938,7 +30938,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(1), p. 621",
       "axioms_or_forcing_note": "ZFC question; exists under CH or b = c.",
-      "status_notes": "First part of Hrušák's Problem 7.15 on the Katětov order among MAD families.",
+      "status_notes": "Every tight Katětov-uniform MAD family is Katětov-maximal. Such a family exists under CH by the construction for TBE-OP-2139. The first part of Hrušák’s Problem 7.15 remains open in ZFC.",
       "rank": 975,
       "id": "TBE-OP-0975"
     },
@@ -31191,7 +31191,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H10, p. 36",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H10, p. 36; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Under CH a chain of clopen subsets of ℕ* whose differences form a π-base yields an irreducible map onto a continuum. Van Douwen’s question in ZFC remains open.",
       "rank": 984,
       "id": "TBE-OP-0984"
     },
@@ -52124,7 +52124,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 8.5, p. 622",
       "axioms_or_forcing_note": "ZFC question; consistent under CH or selective/Ramsey assumptions.",
-      "status_notes": "Connects pseudocompactness of Vietoris hyperspaces (Ginsburg's problem) directly to combinatorial properties of MAD families.",
+      "status_notes": "Under CH a free P-point gives a MAD family whose Ψ-space has pseudocompact Vietoris hyperspace. The ZFC question remains open.",
       "rank": 1723,
       "id": "TBE-OP-1723"
     },
@@ -63880,7 +63880,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(2), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Second part of Problem 7.15.",
+      "status_notes": "Under CH a tight Katětov-uniform MAD family exists. This answers the second part of Hrušák’s Problem 7.15 under CH. The ZFC question remains open.",
       "rank": 2139,
       "id": "TBE-OP-2139"
     },

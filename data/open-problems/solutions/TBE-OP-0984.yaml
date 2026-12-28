@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0984
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderChain.op984
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH insert a pair of clopen cuts in a chain for each nonempty basic open set of ℕ*.
+  The almost P-space property gives a patch in the set on which all earlier cuts are
+  constant. Use Deklan Webster’s clopen separation lemma to interpolate the cuts. In any
+  compact Hausdorff space without isolated points such a chain gives an irreducible
+  surjection onto a continuum by identifying points separated by fewer than two cuts. The
+  ZFC question remains open.

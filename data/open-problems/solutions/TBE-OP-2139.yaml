@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2139
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op2139
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH construct a tight MAD family with finite-to-one maps preserving the ideal under
+  images and preimages. For each positive set one map has range in that set. When adjoining
+  a set orthogonal to the earlier rows, close it under the countably many maps in both
+  directions and remove the finitely many predecessors from each set in this enumeration.
+  The resulting disjoint pieces preserve the generated ideal. This gives Katětov uniformity.
+  ZFC existence remains open.
