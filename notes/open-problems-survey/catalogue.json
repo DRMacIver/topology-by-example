@@ -18278,7 +18278,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section j-6, p. 422",
       "axioms_or_forcing_note": "Open in ZFC; consistent relative to a proper class of measurable cardinals, with no known consistency proof of its negation.",
-      "status_notes": "Open as of 2026. One of the central conjectures in topological game theory.",
+      "status_notes": "Equivalent to TBE-OP-0142. The uniform exponent can be obtained by classifying spaces by their patterns of membership in a π-base. The conjecture remains open.",
       "rank": 528,
       "id": "TBE-OP-0528"
     },
@@ -49000,8 +49000,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167",
-      "axioms_or_forcing_note": "ZFC problem; Questions 12 and 13 are equivalent by Gutev (2006).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167).",
+      "axioms_or_forcing_note": "Refuted in ZFC. The recorded equivalence of Questions 12 and 13 is due to Gutev (2006).",
+      "status_notes": "A refinement of the double arrow topology has a Vietoris selection but no clopen π-base. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167).",
       "rank": 1613,
       "id": "TBE-OP-1613"
     },
@@ -96976,8 +96976,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 87, p. 380",
-      "axioms_or_forcing_note": "ZFC open problem in Moore space theory.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "There is a regularly submetrizable Moore space in which a point cannot be separated from a closed set by a continuous real function. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
       "rank": 3317,
       "id": "TBE-OP-3317"
     },
@@ -105705,8 +105705,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 7 remark, p. 628",
-      "axioms_or_forcing_note": "Consistency / ZFC (known CH examples with dim > n also have dim < Ind).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The universal assertion fails in ZFC. The known CH examples cited in the original note have dim < Ind.",
+      "status_notes": "Refuted in dimension one. The proof does not address any higher dimension.",
       "rank": 3630,
       "id": "TBE-OP-3630"
     },
@@ -127191,7 +127191,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3109 since the square is a pointwise function space on a disjoint sum and TBE-OP-3534 applies to both.",
       "rank": 4391,
       "id": "TBE-OP-4397"
     },
@@ -131412,7 +131412,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (hereditarily orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3905. The argument identifying metacompactness and orthocompactness in pointwise function spaces also works for the hereditary properties.",
       "rank": 4542,
       "id": "TBE-OP-4565"
     },
@@ -336006,14 +336006,14 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Ludwig), Question 6, p. 158",
-      "axioms_or_forcing_note": "X must be countably compact, by a theorem of D. K. Burke and L. D. Ludwig on alpha-normal products.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "All powers are normal by applying α-normality with additional binary coordinates. Compactness follows from the β-normal case. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
       "rank": 11705,
       "id": "TBE-OP-11752",
       "follow_up_to": "TBE-OP-3081",
       "literature_search": "The source was read and one web search was made when the original entry was reviewed; it found no answer to this form.",
       "difficulty": "D3",
-      "difficulty_reason": "Only countably compact spaces remain, and the argument for beta-normality does not apply directly."
+      "difficulty_reason": "The β-normal argument requires disjoint closures. A sufficiently large extra Cantor cube turns α-normality of the product into normality of the factor."
     }
   ],
   "legacy_points": {

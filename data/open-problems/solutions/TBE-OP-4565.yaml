@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4565
+resolution: equivalent
+equivalent_to: TBE-OP-3905
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquareCovers.op4565_iff_op3905
+points: 20
+notes: >-
+  Extend an open cover of a subspace to a cover of an open neighbourhood in the pointwise
+  function space. There the finite-coordinate argument yields a point-finite refinement,
+  which can be restricted to the subspace. This gives the hereditary version of the
+  equivalence as well. Preservation by squaring remains open.

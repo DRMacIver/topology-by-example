@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1613
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LowerArrow.not_op1613
+points: 60
+notes: >-
+  Declare the lower copy of the double arrow open. Closed nonempty sets still have minima
+  and the minimum selector is Vietoris continuous. The open lower copy contains no nonempty
+  clopen set, since none of its nonempty open subsets has a least point. The example is
+  totally separated and Hausdorff.
