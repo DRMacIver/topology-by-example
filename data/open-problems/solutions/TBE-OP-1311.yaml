@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1311
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CellularHigson.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Repeat a countable dense sequence in the compact metric space infinitely often. In an
+  inseparated cellular finitary coarse structure keep the entourages on which all but
+  finitely many edges have length below ε for each ε > 0. Uniform bounds on class sizes keep
+  equivalence closures controlled. Inseparation identifies free ultrafilters tending to the
+  same point, realizing the prescribed corona. This gives a ZFC implication from
+  TBE-OP-1684, whose hypothesis holds under CH. ZFC existence remains open.

@@ -1,15 +1,31 @@
 problem_id: TBE-OP-2107
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.not_banakhProtasovStrictInequalitiesDualSigmaHatDeltaHat_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1): the Baire Category
-  Theorem on R yields aleph_1 <= cov(M), while r = aleph_1 under CH, refuting
-  cov(M) < sigmaHat < deltaHat <= min(d, r, non(N)).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.not_banakhProtasovStrictInequalitiesDualSigmaHatDeltaHat_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1): the Baire Category
+      Theorem on R yields aleph_1 <= cov(M), while r = aleph_1 under CH, refuting
+      cov(M) < sigmaHat < deltaHat <= min(d, r, non(N)).
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DualCoarseLower.not_op2107
+    points: 30
+    notes: >-
+      The first strict inequality already fails. The dual coarse sigma number equals cov(ℳ). Use
+      a family of functions eventually escaping finite sets to produce sparse orbits, and a
+      category argument with matchings for the reverse bound. This gives the ZFC consequence of
+      Brech, Brendle and Telles, Density cardinals, Corollary 14, independent of the remaining
+      inequalities.
