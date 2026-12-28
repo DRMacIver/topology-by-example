@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2439
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Probe.op2439
+points: 60
+notes: >-
+  No in ZFC. Adapt the Heisenberg strategy from Dikranjan and Megrelishvili,
+  Minimality Conditions in Topological Groups, Example 8.30, to answer
+  Question 8.28(a), p. 312. Rows form the complete integer lattice at
+  scales 1/(n+1) in ℓ¹. A rational matrix on labelled trees supplies
+  a center and a column group whose convergent sequences are eventually
+  constant. Clopens separate points and the group is sequentially complete.
+  Every continuous injective homomorphism into a Hausdorff group induces
+  a bounded neighbourhood on the lattice, which has no bounded clopen
+  neighbourhood. Thus the target cannot be zero-dimensional.
