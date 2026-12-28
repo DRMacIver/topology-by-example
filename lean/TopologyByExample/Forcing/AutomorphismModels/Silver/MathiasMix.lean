@@ -170,11 +170,6 @@ theorem exists_prepared_qSet_of_iterand (C : ∀ M : CTM.{u}, CSIterSpec M (alep
       (fun _ hβ h ↦ sameStage_withTrees hb hk hBk hβ h) hG
       (iff_of_true rfl (hR.no_souslinTree hB hb hk hkf hCH hBk.1 hBk.2 hG))⟩
 
-/-- The Mathias iteration is slight. -/
-theorem isSlight_mathias (M : CTM.{u}) : IsSlight (mathiasIterSpec M) where
-  pic := supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias
-  small := fun _ _ hcc hs _ h ↦ Iterand.small_niceName hcc hs h
-
 /-- **An uncountable `Q`-set with `𝔱 = ℵ₁` and `𝔰 = 𝔟 = cov(ℳ) = ℵ₂` in the last model of a prepared
 iteration.** There are models with and without Souslin trees; in both `𝔠 = 2^ℵ₁ = ℵ₂`. -/
 theorem exists_prepared_qSet_mathias (sh : Bool) :

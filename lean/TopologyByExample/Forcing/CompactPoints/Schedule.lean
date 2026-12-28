@@ -84,13 +84,23 @@ theorem usesPoints_of_reserved (hA : IsFiller A)
 
 variable {b : ZFSet.{u}}
 
-/-- The unreserved stages with empty value. -/
-def available (M : CTM.{u}) (b : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ZFSet.pair β ∅ ∈ b) (freeStages M)
+/-- Unreserved stages with a specified bookkeeping value. -/
+def availableWith (M : CTM.{u}) (b x : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun β ↦ ZFSet.pair β x ∈ b) (freeStages M)
 
-theorem available_mem (hb : b ∈ M.carrier) : available M b ∈ M.carrier := by
-  have h := empty_mem M.carrier
-  exact sep_mem_of_definable (by zfdef) freeStages_mem
+theorem availableWith_mem (hb : b ∈ M.carrier) {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
+    availableWith M b x ∈ M.carrier :=
+  sep_mem_of_definable (by zfdef) freeStages_mem
+
+theorem availableTagged_mem (hb : b ∈ M.carrier) :
+    availableWith M b (ZFSet.pair ∅ ∅) ∈ M.carrier :=
+  availableWith_mem hb (pair_mem (empty_mem _) (empty_mem _))
+
+/-- The unreserved stages with empty value. -/
+abbrev available (M : CTM.{u}) (b : ZFSet.{u}) : ZFSet.{u} := availableWith M b ∅
+
+theorem available_mem (hb : b ∈ M.carrier) : available M b ∈ M.carrier :=
+  availableWith_mem hb (empty_mem _)
 
 /-- The five prescribed stages, `R` at available stages, and `A` at the other free stages. -/
 abbrev scheduled (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
@@ -107,6 +117,16 @@ theorem usesPoints_scheduled (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
   usesPoints_of_reserved hA fun β hf ↦ (SameStage.mix_right hs fun hx ↦ hf (h β hx)).trans
     (.mix_right _ fun hx ↦ hf (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx).1).2)
 
+/-- A property supplied at every free stage with one specified value occurs cofinally. -/
+theorem IsPointBook.cofinally_of_value (hB : IsPointBook M b) {x : ZFSet.{u}}
+    (hx : x ∈ PartitionForcing.Small M.carrier)
+    (h : ∀ β ∈ aleph2In M.carrier, IsFree M β → ZFSet.pair β x ∈ b → SameStage S A β)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) :
+    Cofinally S Φ := by
+  intro α hα
+  obtain ⟨β, hβ, hαβ, hf, hx⟩ := hB.late x hx α hα
+  exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ (h β hβ hf hx).stage hA hβ hK⟩
+
 /-- Each of the two free iterands occurs cofinally when empty and tagged values
 require no task. The iteration at reserved stages is unrestricted. -/
 theorem IsPointBook.cofinally_mixed (hB : IsPointBook M b) (hb : b ∈ M.carrier)
@@ -114,21 +134,46 @@ theorem IsPointBook.cofinally_mixed (hB : IsPointBook M b) (hb : b ∈ M.carrier
     (h : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ ∨ Supplies A Φ) :
     Cofinally (mix C (mix R S (available_mem hb)) hs) Φ := by
-  intro α hα
   rcases hR with hR | hA
-  · obtain ⟨β, hβ, hαβ, hf, hx⟩ := hB.late ∅ small_empty α hα
-    have ha : β ∈ available M b := ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨hβ, hf⟩, hx⟩
-    exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
-      ((SameStage.mix_right hs (h β hβ _ hx (.inl rfl))).trans
-        (.mix_left _ ha)).stage hR hβ hK⟩
-  · obtain ⟨β, hβ, hαβ, hf, hx⟩ := hB.late (ZFSet.pair ∅ ∅) (small_pair small_empty small_empty)
-      α hα
+  · refine hB.cofinally_of_value small_empty (fun β hβ hf hx ↦ ?_) hR
+    exact (SameStage.mix_right hs (h β hβ _ hx (.inl rfl))).trans
+      (.mix_left _ (ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨hβ, hf⟩, hx⟩))
+  · refine hB.cofinally_of_value (small_pair small_empty small_empty) (fun β hβ hf hx ↦ ?_) hA
     have ht : tag.{u} ∈ ZFSet.pair ∅ ∅ := ZFSet.mem_pair.mpr (.inl rfl)
     have ha : β ∉ available M b := fun ha ↦ ZFSet.notMem_empty tag
       (((isFunction_of_isFunc hB.func).2 _ _ _ hx (ZFSet.mem_sep.mp ha).2).subset ht)
-    exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
-      ((SameStage.mix_right hs (h β hβ _ hx (.inr ht))).trans
-        ((SameStage.mix_right _ ha).trans (hS _ hf))).stage hA hβ hK⟩
+    exact (SameStage.mix_right hs (h β hβ _ hx (.inr ht))).trans
+      ((SameStage.mix_right _ ha).trans (hS _ hf))
+
+/-- At the free stages still unused after tasks, use the three indicated iterands cofinally. -/
+theorem IsPointBook.cofinally_three {L : CSIterSpec M (aleph2In M.carrier)}
+    (hB : IsPointBook M b) (hb : b ∈ M.carrier)
+    (hs : s ∈ M.carrier) (hS : ∀ β, IsFree M β → SameStage S A β)
+    (h : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hR : Supplies R Φ ∨ Supplies L Φ ∨ Supplies A Φ) :
+    Cofinally (mix C (mix R (mix L S (available_mem hb)) (availableTagged_mem hb)) hs) Φ := by
+  have he := (isFunction_of_isFunc hB.func).2
+  have ht : tag.{u} ∈ ZFSet.pair ∅ ∅ := ZFSet.mem_pair.mpr (.inl rfl)
+  have h0 := small_empty (V := M.carrier)
+  rcases hR with hR | hL | hA
+  · refine hB.cofinally_of_value (small_pair h0 h0) (fun β hβ hf hx ↦ ?_) hR
+    exact (SameStage.mix_right hs (h β hβ _ hx (.inr ht))).trans
+      (.mix_left _ (ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨hβ, hf⟩, hx⟩))
+  · refine hB.cofinally_of_value h0 (fun β hβ hf hx ↦ ?_) hL
+    have hn : β ∉ availableWith M b (ZFSet.pair ∅ ∅) := fun hy ↦
+      ZFSet.notMem_empty tag ((he _ _ _ (ZFSet.mem_sep.mp hy).2 hx).subset ht)
+    exact (SameStage.mix_right hs (h β hβ _ hx (.inl rfl))).trans
+      ((SameStage.mix_right _ hn).trans
+        (.mix_left _ (ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨hβ, hf⟩, hx⟩)))
+  · refine hB.cofinally_of_value (small_pair h0 (small_pair h0 h0)) (fun β hβ hf hx ↦ ?_) hA
+    have ht' : tag.{u} ∈ ZFSet.pair ∅ (ZFSet.pair ∅ ∅) := ZFSet.mem_pair.mpr (.inl rfl)
+    have hn : β ∉ availableWith M b (ZFSet.pair ∅ ∅) := fun hy ↦ ZFSet.notMem_empty tag
+      ((ZFSet.pair_inj.mp (he _ _ _ hx (ZFSet.mem_sep.mp hy).2)).2.subset ht)
+    have ha : β ∉ available M b := fun hy ↦
+      ZFSet.notMem_empty tag ((he _ _ _ hx (ZFSet.mem_sep.mp hy).2).subset ht')
+    exact (SameStage.mix_right hs (h β hβ _ hx (.inr ht'))).trans
+      ((SameStage.mix_right _ hn).trans ((SameStage.mix_right _ ha).trans (hS _ hf)))
 
 /-- Each of the other two iterands occurs cofinally, provided that an empty or tagged value
 requires no task. -/

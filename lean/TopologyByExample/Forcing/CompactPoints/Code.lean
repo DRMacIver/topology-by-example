@@ -20,8 +20,8 @@ numbers, then the parts of the restriction are the restrictions of the parts.
 
 We also give the formula which says that the first part has a free sequence of length `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -260,22 +260,33 @@ def RelF (w p C R : ZFSet.{u}) : Prop :=
   (∀ z ∈ R, ∃ a ∈ p, ∃ b ∈ p, z = ZFSet.pair a b) ∧ ∀ a ∈ p, ∀ b ∈ p, ∀ a' ∈ p, ∀ b' ∈ p,
     IsShift w a a' → IsShift w b b' → (ZFSet.pair a b ∈ R ↔ ZFSet.pair a' b' ∈ C)
 
-/-- The set `x` consists of a cardinal, a set of sets of natural numbers and a relation, and the
-first part of the relation has a free sequence. -/
-def CodedFreeF (T : Set ZFSet.{u}) (x : ZFSet.{u}) : Prop :=
-  ∃ o ∈ T, ∃ p ∈ T, ∃ q ∈ T, ∃ C ∈ T, q = ZFSet.pair o p ∧ x = ZFSet.pair q C ∧
-    ∃ w ∈ T, w = ZFSet.omega ∧ ∃ R ∈ T, RelF w p C R ∧ ∃ y ∈ T, y = ZFSet.pair q R ∧ HasFreeF T y
+variable {Ψ : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
-theorem pure_codedFreeF : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ CodedFreeF T (ρ 0) := by
+/-- Apply `Ψ` to `ω`, the ground reals, the ground parameters and the decoded first relation. -/
+def CodedF (Ψ : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)
+    (T : Set ZFSet.{u}) (x : ZFSet.{u}) : Prop :=
+  ∃ o ∈ T, ∃ p ∈ T, ∃ q ∈ T, ∃ C ∈ T, q = ZFSet.pair o p ∧ x = ZFSet.pair q C ∧
+    ∃ w ∈ T, w = ZFSet.omega ∧ ∃ R ∈ T, RelF w p C R ∧ Ψ T w p q R
+
+theorem pure_codedF (hΨ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ Ψ T (ρ 1) (ρ 4) (ρ 3) (ρ 0)) :
+    PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ CodedF Ψ T (ρ 0) := by
   have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ RelF (ρ 1) (ρ 4) (ρ 2) (ρ 0) :=
     .and (.ball 0 (.bex 5 (.bex 6 (.isPair 1 0 2)))) (.ball 4 (.ball 5 (.ball 6 (.ball 7
       (.imp (delta0_isShift 5 3 1) (.imp (delta0_isShift 5 2 0)
         (.iff (.pair_mem 3 2 4) (.pair_mem 1 0 6))))))))
-  unfold CodedFreeF
+  unfold CodedF
   exact pure_ex (pure_ex (pure_ex (pure_ex ((PureDelta0.isPair 3 2 1).toPureFormula.and
     ((PureDelta0.isPair 1 0 4).toPureFormula.and (pure_ex ((PureDelta0.isOmega 0).toPureFormula.and
-      (pure_ex (h.toPureFormula.and (pure_ex ((PureDelta0.isPair 4 1 0).toPureFormula.and
-        (pure_hasFreeF.reindex fun _ ↦ 0))))))))))))
+      (pure_ex (h.toPureFormula.and hΨ)))))))))
+
+/-- The set `x` consists of a cardinal, a set of sets of natural numbers and a relation, and the
+first part of the relation has a free sequence. -/
+def CodedFreeF : Set ZFSet.{u} → ZFSet.{u} → Prop :=
+  CodedF (fun T _ _ q R ↦ ∃ y ∈ T, y = ZFSet.pair q R ∧ HasFreeF T y)
+
+theorem pure_codedFreeF : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ CodedFreeF T (ρ 0) :=
+  pure_codedF (Ψ := fun T _ _ q R ↦ ∃ y ∈ T, y = ZFSet.pair q R ∧ HasFreeF T y)
+    (pure_ex ((PureDelta0.isPair 4 1 0).toPureFormula.and (pure_hasFreeF.reindex fun _ ↦ 0)))
 
 theorem relF_iff {V : Set ZFSet.{u}} [TransitiveModel V] :
     RelF ZFSet.omega (powersetIn V ZFSet.omega) C R ↔ R = relOf (powersetIn V ZFSet.omega) C := by
@@ -299,6 +310,23 @@ theorem relF_iff {V : Set ZFSet.{u}} [TransitiveModel V] :
       exact ⟨a, ha, b, hb, h⟩
     · rw [isShift_iff.mp h, isShift_iff.mp h', mem_relOf, and_iff_right ⟨ha, hb⟩]
 
+/-- The meaning of a coded formula in any larger transitive model. -/
+theorem codedF_iff {V T : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel T] (hV : V ⊆ T)
+    {C : ZFSet.{u}} (hC : C ∈ V) :
+    CodedF Ψ T (ZFSet.pair (ZFSet.pair (aleph1In V) (powersetIn V ZFSet.omega)) C) ↔
+      Ψ T ZFSet.omega (powersetIn V ZFSet.omega)
+        (ZFSet.pair (aleph1In V) (powersetIn V ZFSet.omega))
+        (relOf (powersetIn V ZFSet.omega) C) := by
+  have ho := hV (aleph1In_mem (M := V))
+  have hp := hV (powersetIn_mem (omega_mem (M := V)))
+  constructor
+  · rintro ⟨o', -, p', -, _, -, C', -, rfl, h, _, -, rfl, R, -, hR, h'⟩
+    obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
+    exact relF_iff.mp hR ▸ h'
+  · exact fun h ↦ ⟨_, ho, _, hp, _, pair_mem ho hp, C, hV hC, rfl, rfl, _, omega_mem, rfl,
+      _, hV (relOf_mem hC), relF_iff.mpr rfl, h⟩
+
 /-- **The meaning of the formula.** -/
 theorem codedFreeF_iff {V T : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel T] (hV : V ⊆ T)
     (hC : C ∈ V) :
@@ -307,13 +335,10 @@ theorem codedFreeF_iff {V T : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMode
   have ho := hV (aleph1In_mem (M := V))
   have hP := hV (powersetIn_mem (omega_mem (M := V)))
   have hR := hV (relOf_mem hC)
+  rw [CodedFreeF, codedF_iff hV hC]
   constructor
-  · rintro ⟨o', -, p', -, _, -, C', -, rfl, h, _, -, rfl, R, -, hR', _, -, rfl, h'⟩
-    obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-    obtain rfl := relF_iff.mp hR'
+  · rintro ⟨_, -, rfl, h'⟩
     exact (hasFreeF_iff ho hP hR).mp h'
-  · exact fun h ↦ ⟨_, ho, _, hP, _, pair_mem ho hP, C, hV hC, rfl, rfl, _, omega_mem, rfl, _, hR,
-      relF_iff.mpr rfl, _, pair_mem (pair_mem ho hP) hR, rfl, (hasFreeF_iff ho hP hR).mpr h⟩
+  · exact fun h ↦ ⟨_, pair_mem (pair_mem ho hP) hR, rfl, (hasFreeF_iff ho hP hR).mpr h⟩
 
 end TopologyByExample.Forcing.CompactPoints

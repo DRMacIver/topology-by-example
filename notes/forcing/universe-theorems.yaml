@@ -171,6 +171,7 @@ rules:
 - {rule: 'LS => CD', theorem: TopologyByExample.UniversePrinciple.LS_imp_CD}
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
 - {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
+- {rule: 'A, Hu, TI => K', theorem: TopologyByExample.UniverseRules.A_and_Hu_and_TI_imp_K}
 - {rule: 'CP, UF => K', theorem: TopologyByExample.UniverseProperty.K_of_families}
 - {rule: 'BN, ~O => ~N', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_N}
 - {rule: 'SO => ~K', theorem: TopologyByExample.UniverseRules.SO_imp_not_K}
@@ -358,6 +359,7 @@ statements:
   SO: TopologyByExample.ExistsSubOstaszewskiSpace
   SP: TopologyByExample.ConeSpaces.SlalomProperty
   SQ: TopologyByExample.SeqCompactPointsFull
+  TI: TopologyByExample.ThinSetPrinciple
   TS: TopologyByExample.EfimovTree.TreeSplitting
   UF: TopologyByExample.UncoveredFamiliesSeparated
   UL: TopologyByExample.ConeSpaces.LadderUniformisation
@@ -447,6 +449,7 @@ interpretations:
   SU: {predicate: SelectivePseudointersectionsIn, proof: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
   TC: {predicate: TowerNumberEqContinuumIn, proof: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
   TF: {predicate: TowerFamily.LargeTowerFamilyIn, proof: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
+  TI: {predicate: ThinSetPrincipleIn, proof: TopologyByExample.Forcing.ThinSetPrincipleIn.univ_iff}
   TT: {predicate: ExistsTowerTreeIn, proof: TopologyByExample.Forcing.existsTowerTreeIn_univ_iff}
   ~UC: {predicate: CoherentNormality.UnpredictabilityPrincipleIn, proof: TopologyByExample.UniversePrinciple.unpredictable_iff_not_UC}
   UF: {predicate: UncoveredFamiliesSeparatedIn, proof: TopologyByExample.Forcing.UncoveredFamiliesSeparatedIn.univ_iff}
@@ -1112,8 +1115,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_tree, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_qSet, profile: realised_tower_qset_tree, also: 'C2, IS, RS'}
-- {theorem: TopologyByExample.Forcing.CompactPoints.exists_hechler_qSet_points, profile: realised_hechler_qset_noTree, also: 'C2, FP, SQ, US, SH'}
-- {theorem: TopologyByExample.Forcing.CompactPoints.exists_mathias_qSet_points, profile: realised_tower_qset_noTree, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_hechler_qSet_points, profile: realised_hechler_qset_noTree, also: 'C2, TI, FP, SQ, US, NP, SH'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_mathias_qSet_points, profile: realised_tower_qset_noTree, also: 'C2, TI, FP, SQ, US, NP'}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition, args: [M, Pa, O], also: 'C2, AI, US', project: four}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition, args: [M, Pa, O], also: 'C2, AI, US', project: four}
@@ -1124,9 +1127,9 @@ joint:
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants, profiles: [realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profiles: [realised_noPartition, realised_noPartition_power], args: [X], also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_points, profile: realised_qSet_measured_noSouslin, also: 'C2, LB, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_points, profile: realised_qSet_measured_noSouslin, also: 'C2, LB, ~HS, TI, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_points, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, SQ, US'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, TI, FP, SQ'}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profiles: [realised_sacks_noTree, realised_sacks_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profiles: [realised_sacks, realised_sacks_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_uniformity_automorphismsInduced, profiles: [realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity], args: [O], also: 'C2, AI, US'}

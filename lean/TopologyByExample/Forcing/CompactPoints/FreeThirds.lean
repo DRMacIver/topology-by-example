@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.FilledThirds
 public import TopologyByExample.Forcing.FreePoints.Delay
 public import TopologyByExample.Forcing.FreePoints.Iterand
-public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
 
 /-!
@@ -36,13 +36,12 @@ variable {M : CTM.{u}} {B : FarRelationRows.Book M} {b : ZFSet.{u}} {hb : b ∈ 
 
 /-- Use the freeing order two steps after each limit and the small tree order elsewhere. -/
 abbrev freeThirds (M : CTM.{u}) :=
-  mix (freeingChoice M).orders.spec (smallTreeSpec M) thirds_mem
+  filledThirds (freeingChoice M).orders.spec
 
 /-- Replacing the third stage by the freeing order keeps the filler totally proper. -/
-theorem isFiller_freeThirds : IsFiller (freeThirds M) where
-  pic := supplies_mix _ (isFreeing_freeingChoice M).pic isFiller_smallTree.pic
-  total := supplies_mix _ (isFreeing_freeingChoice M).total isFiller_smallTree.total
-  small := .mix _ (isFreeing_freeingChoice M).small isFiller_smallTree.small
+theorem isFiller_freeThirds : IsFiller (freeThirds M) :=
+  let h := isFreeing_freeingChoice M
+  isFiller_filledThirds ⟨h.pic, h.total, h.small⟩
 
 /-- Use `C` at task stages, `R` at available stages and the joint filler elsewhere. -/
 abbrev interleave (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
@@ -68,7 +67,7 @@ theorem points_of_freeThirds (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
   have hA := isFiller_freeThirds (M := M)
   refine ⟨not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦
     hB.cofinally_mixed hb (tasks_mem hb)
-      (fun _ hf ↦ (sameStage_reserved hf).trans (.mix_right _ hf.1.2.2))
+      (fun _ ↦ sameStage_tree_of_free)
       hB.isClearBook.notMem_tasks (.inr h)) hG, ?_,
     (usesPoints_scheduled B hb (tasks_mem hb) (fun _ ↦ hB.isFree_of_mem_tasks) hA).last
       hAll hGCH hSm hG⟩
@@ -85,8 +84,6 @@ theorem points_of_freeThirds (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
     have ht : β ∈ thirds M := (ho 2).mpr rfl
     refine (isFreeing_freeingChoice M).addsFreeSets hAll hCH hSm hβ
       ((sameStage_of_not_isFree hb hB β (fun hf ↦ hf.1.2.2 ht)).trans ?_) (generic_upTo hG hβ)
-    exact (sameStage_rest B ((ho 0).not.mpr (by decide)) ((ho 1).not.mpr (by decide))).trans
-      ((SameStage.mix_right _ ((ho 3).not.mpr (by decide))).trans
-        ((SameStage.mix_right _ ((ho 4).not.mpr (by decide))).trans (.mix_left _ ht)))
+    exact sameStage_third ho
 
 end TopologyByExample.Forcing.CompactPoints

@@ -397,7 +397,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 304, "±†": 2, "+": 94, "+†": 3, "−": 244, "?": 168,
+        "Y": 108, "N": 491, "±": 306, "±†": 2, "+": 96, "+†": 3, "−": 242, "?": 166,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -658,8 +658,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1239,
-        ("refuted", "checked"): 29,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1244,
+        ("refuted", "checked"): 24,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -689,12 +689,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16166, "ordinary": 2, "checked": 862, "paper": 140,
-        "excluded": 3629, "undetermined": 2601,
+        "lean": 16279, "ordinary": 2, "checked": 757, "paper": 139,
+        "excluded": 3629, "undetermined": 2594,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 870
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 513
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 863
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 533
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -747,18 +747,25 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 848}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 846}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
-    assert Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111") in full
+    former = Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111")
+    assert former not in full
     law = Equation("L", ("M", "O", "Hp"), "00000001")
     # All eight predictions have witnesses, yet the random extensions
     # of the node model refute the last prediction for either power.
     assert law not in partial
     verified = Universe("lean", tables)
     assert not Search(verified).compatible([law])
+    # The Mathias model with thin sets has no strong P-points
+    # and has compact points. The law would force T on these inputs.
+    key = ("TopologyByExample.Forcing.CompactPoints.exists_mathias_qSet_points"
+           " (realised_tower_qset_noTree)")
+    assert dict(X=False, Hu=True, B=True, Al=False, T=False).items() <= verified.realised[key].items()
+    assert not Search(verified).fits([former], key)
     for suffix in ("", "_power"):
         key = ("TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_compactLSpace"
                f" (realised_random_keeping{suffix})")
@@ -783,7 +790,7 @@ def test_universe_functions(tables):
     assert together(guarded, other, third) == 17232
     assert search.compatible([guarded, other, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
-    assert [len(g) for g in groups] == [9, 9, 9]
+    assert [len(g) for g in groups] == [9, 9]
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip

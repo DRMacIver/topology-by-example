@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Delayed
-public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+public import TopologyByExample.Forcing.ThinSets.Schedule
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Gaps
@@ -74,27 +74,24 @@ theorem IsFiller.runsTower (hT : IsFiller T) {D : Params M.carrier} (F : Splitti
       isLimitOrdinal_aleph2In.2.2 α hα
     exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ h, hmem⟩
 
-/-- A model of Borel's conjecture with an uncountable `Q`-set, no Souslin trees,
-`cov(ℳ) = ℵ₁ < 𝔰, 𝔟`, free sequences for splitting far relations, and points for
-sequentially compact families. -/
+/-- Three compactness principles with Borel's conjecture, a Q-set and large splitting. -/
 theorem exists_qSet_borel_points :
     ∃ N : CTM.{u}, (withQSet false true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier ∧
-      SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
+      ThinSetPrincipleIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+      SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, hL, hD, -⟩ := exists_ctm_diamondStat.{u}
   have hGCH := gchIn_of_satisfies_axL hL
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B⟩ := FarRelationRows.exists_book M hD
   obtain ⟨b, hb, hf, hlate, hfree⟩ := exists_delayed hGCH
   obtain ⟨D, ⟨F⟩⟩ := exists_splittingAlong M hGCH
-  let T := reserved B (smallTreeSpec M)
-  let S := mix (towerSpec M towerStages_mem) (F.oddSpec hb T) towerStages_mem
+  let S := mix (towerSpec M towerStages_mem) (F.oddSpec hb (ThinSets.schedule B)) towerStages_mem
   have hS : RunsTower S (towerStages M) (towerStages M) :=
-    (isFiller_reserved isFiller_smallTree).runsTower F hb hf
+    (ThinSets.filler_schedule (B := B)).runsTower F hb hf
   obtain ⟨G, hG, -⟩ := exists_generic M (full S) (ForcingPoset.one_mem_P _)
-  have hu : UsesPoints B S := by
-    refine usesPoints_of_reserved isFiller_smallTree fun β hn ↦
-      (SameStage.mix_right _ ?_).trans (.mix_right _ ?_)
+  have hu : ∀ β, ¬ IsFree M β → SameStage S (ThinSets.schedule B) β := by
+    refine fun β hn ↦ (SameStage.mix_right _ ?_).trans (.mix_right _ ?_)
     · exact fun h ↦ hn (isFree_of_mem_towerStages h)
     · intro h
       obtain ⟨-, x, -, hx, -⟩ := ZFSet.mem_sep.mp h
@@ -104,8 +101,8 @@ theorem exists_qSet_borel_points :
       obtain ⟨β, hβ, hαβ, ho, hx⟩ := hlate ∅ small_empty α hα
       have ht := fun h ↦ ((mem_tasks hf.func hβ hx).mp h).1 rfl
       exact ⟨β, hβ, hαβ, fun hβ K hK ↦ SameStage.stage
-        (.trans (.mix_right _ ho) (.trans (.mix_right _ ht) (sameStage_reserved (hfree _ _ hx))))
-          hΦ hβ hK⟩) hG
+        (.trans (.mix_right _ ho)
+          (.trans (.mix_right _ ht) (sameStage_tree_of_free (hfree _ _ hx)))) hΦ hβ hK⟩) hG
   obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ :=
     hS.last_model hGCH (hf.runsTasks hb towerStages_mem hlate) hG
   have h0 := continuumEqAleph2In_implies_not_chIn hc
@@ -115,7 +112,7 @@ theorem exists_qSet_borel_points :
   refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
     (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
     hS.oneBoundLocalizationIn ⟨β, hβ, ho⟩ hS.allPic hCH hG (hS.capturesTower hS.outside hG),
-    hu.last hS.allPic hGCH (hS.small_conditions hCH) hG⟩
+    ThinSets.points hS.allPic hGCH (hS.small_conditions hCH) hG hu⟩
   constructor <;> simp [withQSet, withTree, *]
 
 end TopologyByExample.Forcing.FarQSetRows

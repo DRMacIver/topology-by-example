@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
+public import TopologyByExample.Forcing.AlphaModels.QSetHitting
+public import TopologyByExample.Forcing.ThinSets.Schedule
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.FreePoints.MeasuredRow
 import TopologyByExample.Forcing.HitSystems.SmallTree
@@ -46,25 +46,31 @@ open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}}
 
-/-- **Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`.**
-The model has no Souslin trees. -/
+/-- Three compactness principles with Borel's conjecture, a Q-set and small splitting. -/
 theorem exists_qSet_measured_points :
     ∃ N : CTM.{u}, (withQSet true true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier ∧
+      ¬ SmallHittingSubfamiliesIn N.carrier ∧ ThinSetPrincipleIn N.carrier ∧
       SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   have hCH := gchIn_implies_chIn hGCH
   have hBk := hB.isClearBook.isBookkeeping
   obtain ⟨U, D, F, s, hs, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hCH
-  let T := scheduled B hb (laverIterSpec M) (smallTreeSpec M)
-  have hf := isFiller_reserved (B := B) isFiller_smallTree
+  let T := mix (laverIterSpec M) (ThinSets.schedule B) (available_mem hb)
+  have hf := ThinSets.filler_schedule (B := B)
   have hT : F.IsLocalizing T :=
     .mix (available_mem hb) (isLocalizing_laver F) (hf.isPartner F).toIsLocalizing
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.withSplitting hb T)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic hb
-  have hL := cofinally_scheduled (C := F.E.spec hb) (B := B) hb hB supplies_laver
-  obtain ⟨htree, hpoints⟩ := points_of_tasks hb hB hGCH hAll (hT.small_conditions hb hCH) hG
+  have hcof {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+      (h : Supplies (laverIterSpec M) Φ ∨ Supplies (smallTreeSpec M) Φ) :
+      Cofinally (F.withSplitting hb T) Φ :=
+    hB.cofinally_mixed hb (tasks_mem hb) (fun _ hf ↦ sameStage_tree_of_free hf)
+      hB.isClearBook.notMem_tasks h
+  have hL := hcof (.inl supplies_laver)
+  have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH
+    (fun _ h ↦ hcof (.inr h)) hG
   have hI : Supplies T fun N Q ↦ ∀ hN : M.carrier ⊆ N.carrier,
       IsIterand F N hN Q ∨ RowHitting.TotallyProper N.carrier Q :=
     supplies_mix (available_mem hb)
@@ -86,14 +92,18 @@ theorem exists_qSet_measured_points :
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
     (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
-    hT.oneBoundLocalizationIn h𝒲 h𝓑 hCH hb hG, hpoints⟩
+    hT.oneBoundLocalizationIn h𝒲 h𝓑 hCH hb hG,
+    hAll.not_smallHittingSubfamiliesIn hCH hG (ar_labels D)
+      (hT.cofinally_avoidsThin hb hBk h𝒲 h𝓑 hF),
+    ThinSets.points (B := B) hAll hGCH (hT.small_conditions hb hCH) hG
+      (sameStage_of_not_isFree hb hB)⟩
   constructor <;> simp [withQSet, withTree, *]
 
 /-- Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`. -/
 theorem exists_qSet_measured_free :
     ∃ N : CTM.{u}, (withQSet true true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier :=
-  let ⟨N, h, hc, _, hf, _⟩ := exists_qSet_measured_points.{u}
+  let ⟨N, h, hc, _, _, _, hf, _⟩ := exists_qSet_measured_points.{u}
   ⟨N, h, hc, hf⟩
 
 assert_standard_axioms exists_qSet_measured_points

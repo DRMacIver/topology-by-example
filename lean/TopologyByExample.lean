@@ -3471,6 +3471,7 @@ public import TopologyByExample.Forcing.TestSystems.Successor
 public import TopologyByExample.Forcing.TestSystems.Supply
 public import TopologyByExample.Forcing.TestSystems.Tables
 public import TopologyByExample.Forcing.TestSystems.TotallyProper
+public import TopologyByExample.Forcing.ThinSets.Universe
 public import TopologyByExample.Forcing.TightnessKept.Continuum
 public import TopologyByExample.Forcing.TightnessKept.HechlerRows
 public import TopologyByExample.Forcing.TightnessKept.InseparableSteps
@@ -4374,6 +4375,7 @@ public import TopologyByExample.Theorems.RaySpaceTopology
 public import TopologyByExample.Theorems.RelativeSpecialization
 public import TopologyByExample.Theorems.SmallPathThreshold
 public import TopologyByExample.Theorems.SymmetricSquareCircle
+public import TopologyByExample.Theorems.ThinSets.Normality
 public import TopologyByExample.Theorems.TorontoCompactImages
 public import TopologyByExample.Theorems.TorontoHomotopyConsequences
 public import TopologyByExample.Theorems.UnstablePointCompression
