@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0271
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileEscape.op271
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, for each free ultrafilter construct a sequentially compact Boolean group
+  containing a sequence with no limit along that ultrafilter. At a countable stage capture a
+  subsequence in a compact metrizable subgroup and adjoin countably many characters to
+  exclude the designated limit. The diagonal sequence in the product over all free
+  ultrafilters has no cluster point. Whether there is a ZFC counterexample remains open.
