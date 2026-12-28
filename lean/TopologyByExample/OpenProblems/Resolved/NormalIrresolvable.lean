@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.StrictExtent
 import TopologyByExample.OpenProblems.Resolved.ExtentOmega
 import Mathlib.Analysis.Real.Cardinality
