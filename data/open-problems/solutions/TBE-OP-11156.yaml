@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11156
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGap.op11156
+points: 60
+notes: >-
+  Form a countable Fréchet–Urysohn wedge from a Hausdorff gap. Enlarge one side by the sets
+  meeting each paired layer only finitely. The paired unions are tall and countably directed
+  modulo finite, by considering separately the cases where the bounding number is ℵ₁ and
+  where it is larger. In any Hausdorff group containing the wedge, quotients of matched
+  points accumulate at the identity. Their range together with the closures of the
+  individual layers is sequentially closed and omits the identity, ruling out a sequential
+  group.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11240
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileVaughan.op11240
+points: 120
+notes: >-
+  Every ω-bounded subspace of a Hausdorff group of countable tightness is normal. For
+  disjoint closed sets the identity misses the closure of each countable family of
+  quotients, since the representatives on each side have disjoint compact closures.
+  Countable tightness then gives separation. Vaughan's first-countable Tychonoff ω-bounded
+  space is nonnormal, so it cannot embed in a Hausdorff sequential group.
