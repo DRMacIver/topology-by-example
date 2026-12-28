@@ -25,7 +25,7 @@ awards:
       real line. Together with the nonmetrizable example under Martin's axiom this shows that
       the statement is independent of ZFC.
     points: 30
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -35,12 +35,15 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaUniversal.op2643_of_ma
     forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
     notes: >-
-      Assume Martin's axiom for ℵ₁ dense sets and 𝔠 = ℵ₂. Then there is an uncountable set A of
-      reals all of whose subsets are relative G_δ-sets (a Q-set; Martin and Solovay). Let X be
-      the one-point compactification of the discrete space A. It is compact Hausdorff and not
-      metrizable. A subset of X is described by a code for a G_δ-set of reals, that is, a matrix
-      of bits, and by one more bit for the point at infinity. The codes form a second countable
-      zero-dimensional space Y, and the set of all pairs (code, point of the coded set) is the
-      union of a G_δ-set and a closed set in Y × X, because every set of points of A is open in
-      X. So this is a Σ⁰_ω universal for X parameterized by a second countable space.
+      Assume Martin's axiom for ℵ₁ dense sets and 𝔠 = ℵ₂. Then there is an uncountable set A
+      of reals all of whose subsets are relative G_δ-sets (a Q-set; Martin and Solovay). Let
+      X be the one-point compactification of the discrete space A. It is compact Hausdorff
+      and not metrizable. A subset of X is described by a code for a G_δ-set of reals, that
+      is, a matrix of bits, and by one more bit for the point at infinity. The codes form a
+      second countable zero-dimensional space Y, and the set of all pairs (code, point of
+      the coded set) is the union of a G_δ-set and a closed set in Y × X, because every set
+      of points of A is open in X. So this is a Σ⁰_ω universal for X parameterized by a
+      second countable space. A consistent example of this kind, parametrized by the Cantor
+      set, is due to P. Gartside and J. T. H. Lo, The hierarchy of Borel universal sets,
+      Topology Appl. 119 (2002).
     points: 30

@@ -10,10 +10,12 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherence.op1689_of_miller
     forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
     notes: >-
-      In Miller's model any two free ultrafilters on ℕ have the same image under a finite-to-one
-      map (Blass). It follows that a space whose 𝔠-th power is countably compact contains the
-      limits of all its sequences along one free ultrafilter, so all its powers are countably
-      compact. Thus κ = 𝔠 works, and 𝔠 < 2^𝔠.
+      In Miller's model any two free ultrafilters on ℕ have the same image under a
+      finite-to-one map (Blass). It follows that a space whose 𝔠-th power is countably
+      compact contains the limits of all its sequences along one free ultrafilter, so all
+      its powers are countably compact. Thus κ = 𝔠 works, and 𝔠 < 2^𝔠. The source asks this
+      for products of arbitrary families of spaces (Theorem 4.10, p. 587); only powers of
+      one space are treated here. The question for families is TBE-OP-11746.
     points: 30
   - resolution: literature_resolution
     side: consistent_not

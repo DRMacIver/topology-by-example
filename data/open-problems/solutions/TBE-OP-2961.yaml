@@ -27,5 +27,8 @@ notes: >-
   contradict the property of e. With these algebras one chooses a well-ordered family of
   nonempty clopen sets which is dense in the algebra of clopen sets, and the map of X to the
   Cantor cube given by this family is irreducible onto a dyadic space. Whether the existence
-  of such an X is consistent remains unanswered.
+  of such an X is consistent remains unanswered. The published result in question is in
+  particular Shapiro's theorem of 1985, reported in the survey of Hart and van Mill, that
+  there is no such space of weight at most ℵ₁, since closed subspaces of βω have weight at
+  most 𝔠.
 points: 30

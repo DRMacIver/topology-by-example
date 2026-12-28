@@ -16,5 +16,5 @@ notes: >-
   functions with values in [-1,2], so that for a point chosen in each member of the locally
   finite family the points at distance greater than 2 are those of the corresponding open
   set. TBE-OP-3386 states the same question for another presentation of the hyperspace and
-  is known to be equivalent.
+  was shown equivalent in this library (`WijsmanBaireTransfer.equivalent`).
 points: 60

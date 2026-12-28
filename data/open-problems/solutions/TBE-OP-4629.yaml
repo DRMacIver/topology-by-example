@@ -1,6 +1,6 @@
 problem_id: TBE-OP-4629
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -10,13 +10,14 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerSplitting.op4629
     forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
     notes: >-
-      Assume that there is a reaping family of size at most ℵ₁ and that the grouping principle
-      for ℵ₁ families holds; both are true in the Miller model. Then a set of reals satisfies
-      Split(Λ, Λ) if and only if it has the Hurewicz property, an equivalence obtained under the
-      inequality u < g by L. Zdomskyy, A semifilter approach to selection principles, Comment.
-      Math. Univ. Carolin. 46 (2005), 525-539. The product of a Hurewicz space with a compact
-      space is Hurewicz, and Hurewicz spaces satisfy Split(Λ, Λ), so a positive answer is
-      consistent with ZFC.
+      Assume that there is a reaping family of size at most ℵ₁ and that the grouping
+      principle for ℵ₁ families holds; both are true in the Miller model. Then a set of
+      reals satisfies Split(Λ, Λ) if and only if it has the Hurewicz property, an
+      equivalence obtained under the inequality u < g by L. Zdomskyy, A semifilter approach
+      to selection principles, Comment. Math. Univ. Carolin. 46 (2005), 525-539. The product
+      of a Hurewicz space with a compact space is Hurewicz, and Hurewicz spaces satisfy
+      Split(Λ, Λ), so a positive answer is consistent with ZFC. The positive answer follows
+      at once from the equivalence of Zdomskyy.
     points: 10
   - resolution: consistent
     side: consistent_not

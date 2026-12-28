@@ -14,5 +14,7 @@ notes: >-
   compactification of ℕ. No sequence of integers converges to a point of the remainder.
   Finitely many members of the tree, m in number, generate at most m+1 infinite atoms, so
   the remainder carries no uncountable independent family of pairs of disjoint closed sets.
-  Hence the remainder does not map onto the cube with exponent ω₁.
+  Hence the remainder does not map onto the cube with exponent ω₁. A compactification with
+  these properties also seems to be given by P. Simon, An honest stiff tree-like algebra,
+  Algebra Universalis 36 (1996), 450–456 (not checked in full).
 points: 60

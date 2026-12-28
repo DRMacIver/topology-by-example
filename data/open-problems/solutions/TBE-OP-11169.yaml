@@ -12,6 +12,6 @@ notes: >-
   Tychonoff space whose function space has countable spread is separable: a left-separated
   omega_1-sequence of points would give, by the usual centred-subset and delta-system
   argument, an uncountable discrete set of functions. So such a space is countably tight.
-  Results of this kind are due to Todorcevic (Some partitions of three-dimensional
-  combinatorial cubes, 1994).
+  This is contained in Theorem 19 of S. Todorcevic, Some applications of S and L
+  combinatorics, Ann. New York Acad. Sci. 705 (1993), 130-167.
 points: 60

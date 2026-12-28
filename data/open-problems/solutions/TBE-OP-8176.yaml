@@ -13,5 +13,6 @@ notes: >-
   Schröder–Bernstein argument. This gives countable dense homogeneity. Every uncountable set
   contains a countable nonscattered set, which gives hereditary separability. The
   complements of the tails of an infinite discrete set form a countable open cover without a
-  point-finite open refinement.
+  point-finite open refinement. The space is T₁ but not Hausdorff: any two nonempty open
+  sets meet. The question for Hausdorff spaces is not addressed.
 points: 10

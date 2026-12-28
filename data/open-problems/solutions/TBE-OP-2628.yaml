@@ -1,6 +1,6 @@
 problem_id: TBE-OP-2628
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -10,19 +10,25 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverSelections.op2628
     forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
     notes: >-
-      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
-      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
-      Laver's model. A set of reals avoids sequences if for every sequence of points there are
-      positive radii such that each point of the set lies in only finitely many of the
-      corresponding punctured intervals. For such a set, the index sets of intervals that cover
-      at most aleph_1 of its points infinitely often form an omega-hitting family, so the set
-      has at most aleph_1 < b points. A hereditarily Hurewicz set avoids sequences: remove the
-      sequence from the set and apply the Hurewicz property to the covers by complements of
-      closed neighbourhoods of the removed points. Hence it has fewer than b points, and every
-      subset of it satisfies S_1(Gamma, Gamma). The connection between Laver's model and sets of
-      size less than b is due to A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver
-      model, Proc. Amer. Math. Soc. 138 (2010), 3313-3321. Only the consistency of a positive
-      answer is proved here.
+      The hypothesis says that every omega-hitting family contains an omega-hitting
+      subfamily of size at most aleph_1 and that the bounding number b is larger than
+      aleph_1; it holds in Laver's model. A set of reals avoids sequences if for every
+      sequence of points there are positive radii such that each point of the set lies in
+      only finitely many of the corresponding punctured intervals. For such a set, the index
+      sets of intervals that cover at most aleph_1 of its points infinitely often form an
+      omega-hitting family, so the set has at most aleph_1 < b points. A hereditarily
+      Hurewicz set avoids sequences: remove the sequence from the set and apply the Hurewicz
+      property to the covers by complements of closed neighbourhoods of the removed points.
+      Hence it has fewer than b points, and every subset of it satisfies S_1(Gamma, Gamma).
+      The connection between Laver's model and sets of size less than b is due to A. W.
+      Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc.
+      138 (2010), 3313-3321. Only the consistency of a positive answer is proved here. That
+      a positive answer is consistent also follows from published results: a hereditarily
+      Hurewicz set of reals is a sigma-set (D. H. Fremlin and A. W. Miller, On some
+      properties of Hurewicz, Menger, and Rothberger, Fund. Math. 129 (1988), 17-33), and it
+      is consistent that all sigma-sets of reals are countable (A. W. Miller, On the length
+      of Borel hierarchies, Ann. Math. Logic 16 (1979), 233-267). The proof here uses
+      Laver's model instead.
     points: 30
   - resolution: consistent
     side: consistent_not

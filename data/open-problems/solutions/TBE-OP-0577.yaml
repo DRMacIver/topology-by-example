@@ -34,16 +34,19 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverSelections.op0577
     forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
     notes: >-
-      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
-      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
-      Laver's model. A set of reals avoids sequences if for every sequence of points there are
-      positive radii such that each point of the set lies in only finitely many of the
-      corresponding punctured intervals. For such a set, the index sets of intervals that cover
-      at most aleph_1 of its points infinitely often form an omega-hitting family, so the set
-      has at most aleph_1 < b points. If C_p(X) satisfies S_1(Gamma_0, Gamma_0), then by Dow's
-      argument it is an alpha_1-space, and functions with a peak at a prescribed distance from a
-      point show that X avoids sequences; since X then has fewer than b points, it satisfies
-      S_1(Gamma, Gamma). The other implication is Scheepers's theorem and needs no hypothesis.
-      For zero-dimensional sets this is due to A. W. Miller and B. Tsaban, Point-cofinite covers
-      in the Laver model, Proc. Amer. Math. Soc. 138 (2010), 3313-3321.
+      The hypothesis says that every omega-hitting family contains an omega-hitting
+      subfamily of size at most aleph_1 and that the bounding number b is larger than
+      aleph_1; it holds in Laver's model. A set of reals avoids sequences if for every
+      sequence of points there are positive radii such that each point of the set lies in
+      only finitely many of the corresponding punctured intervals. For such a set, the index
+      sets of intervals that cover at most aleph_1 of its points infinitely often form an
+      omega-hitting family, so the set has at most aleph_1 < b points. If C_p(X) satisfies
+      S_1(Gamma_0, Gamma_0), then by Dow's argument it is an alpha_1-space, and functions
+      with a peak at a prescribed distance from a point show that X avoids sequences; since
+      X then has fewer than b points, it satisfies S_1(Gamma, Gamma). The other implication
+      is Scheepers's theorem and needs no hypothesis. For zero-dimensional sets this is due
+      to A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer.
+      Math. Soc. 138 (2010), 3313-3321. See also B. Tsaban and L. Zdomskyy, Hereditarily
+      Hurewicz spaces and Arhangel'skii sheaf amalgamations, J. Eur. Math. Soc., Corollary
+      24, which derives this from Dow's theorem.
     points: 90

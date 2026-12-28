@@ -16,7 +16,7 @@ awards:
       Their closure is zero-dimensional and nonmetrizable. This gives the positive answer under
       MA(ℵ₁).
     points: 30
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -26,9 +26,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.EberleinSubspaces.op1799_of_ch
     forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
     notes: >-
-      Under CH there is a Luzin subset X of the unit interval. Attach an isolated point to the
-      interval over each point of X, with these points converging to the interval; the result is
-      an Eberlein compactum of weight ℵ₁. A closed subspace containing uncountably many of the
-      isolated points contains an interval, so every closed zero-dimensional subspace is
-      metrizable. So the statement fails under CH.
+      Under CH there is a Luzin subset X of the unit interval. Attach an isolated point to
+      the interval over each point of X, with these points converging to the interval; the
+      result is an Eberlein compactum of weight ℵ₁. A closed subspace containing uncountably
+      many of the isolated points contains an interval, so every closed zero-dimensional
+      subspace is metrizable. So the statement fails under CH. The example is Example 4.7
+      and Corollary 4.8 of W. Marciszewski, On two problems concerning Eberlein compacta,
+      arXiv:2103.03153.
     points: 30

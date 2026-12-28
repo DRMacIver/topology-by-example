@@ -18,7 +18,7 @@ awards:
       points of the closures of initial segments gives a discrete subspace of the square, and
       the pressing-down lemma shows that its points do not have disjoint open neighbourhoods.
     points: 90
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -28,9 +28,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.HausdorffSquares.op0590_of_diamond
     forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
     notes: >-
-      Assume ◇. There is a compact Hausdorff space of size greater than that of the continuum
-      whose square is hereditarily separable (Ivanov, after Fedorchuk). All discrete subspaces
-      of the square are countable, and in a regular space the points of a countable closed
-      discrete set can be separated by pairwise disjoint open sets, so every subspace of the
-      square is collectionwise Hausdorff, while the space is not metrizable.
+      Assume ◇. There is a compact Hausdorff space of size greater than that of the
+      continuum whose square is hereditarily separable (Ivanov, after Fedorchuk). All
+      discrete subspaces of the square are countable, and in a regular space the points of a
+      countable closed discrete set can be separated by pairwise disjoint open sets, so
+      every subspace of the square is collectionwise Hausdorff, while the space is not
+      metrizable. That the statement fails under CH is credited to K. Kunen in Pearl (2003),
+      Contributed Problems C19(2). The example here uses ◇ instead.
     points: 90

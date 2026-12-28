@@ -1,5 +1,6 @@
 problem_id: TBE-OP-1299
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-27"
 contributor: "Deklan Webster"
 github: deklanw
@@ -11,5 +12,7 @@ notes: >-
   simultaneous oscillation theorem of Peng and Wu, which extends Moore's work on his L
   space. That theorem realises every pattern of a point against a pair on uncountable
   families, so no uncountable family avoids a pattern. This holds in ZFC, hence also under
-  the proper forcing axiom.
+  the proper forcing axiom. Peng and Wu, A Lindelöf group with non-Lindelöf square (Adv.
+  Math. 325 (2018)), Theorem 2, answer Moore's Question 5.7; the argument here uses the
+  library's formalisation of their simultaneous oscillation theorem.
 points: 60

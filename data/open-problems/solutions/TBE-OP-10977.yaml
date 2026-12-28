@@ -23,5 +23,5 @@ awards:
       every infinite set, with a coarser topology in which an open set contains with a point of
       the remainder all points of the remainder that belong to fewer members of the tree. It is
       compact and hereditarily separable, and no subsequence of the sequence of natural numbers
-      converges. It is T₀ and not T₁.
+      converges. It is T₀ and not T₁, so the question for Hausdorff spaces is not addressed.
     points: 5

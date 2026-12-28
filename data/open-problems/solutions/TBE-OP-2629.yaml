@@ -10,18 +10,21 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverSelections.op2629
     forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
     notes: >-
-      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
-      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
-      Laver's model. A set of reals avoids sequences if for every sequence of points there are
-      positive radii such that each point of the set lies in only finitely many of the
-      corresponding punctured intervals. For such a set, the index sets of intervals that cover
-      at most aleph_1 of its points infinitely often form an omega-hitting family, so the set
-      has at most aleph_1 < b points. By Dow's argument, a set of reals with S_1(Gamma, Gamma)
-      avoids sequences, so it has fewer than b points, and on such a small set pointwise
-      convergence of continuous functions to zero is quasi-normal by the definition of b. The
-      bound on the size is a theorem of A. W. Miller and B. Tsaban, Point-cofinite covers in the
-      Laver model, Proc. Amer. Math. Soc. 138 (2010), 3313-3321. Only the consistency of a
-      positive answer is proved here.
+      The hypothesis says that every omega-hitting family contains an omega-hitting
+      subfamily of size at most aleph_1 and that the bounding number b is larger than
+      aleph_1; it holds in Laver's model. A set of reals avoids sequences if for every
+      sequence of points there are positive radii such that each point of the set lies in
+      only finitely many of the corresponding punctured intervals. For such a set, the index
+      sets of intervals that cover at most aleph_1 of its points infinitely often form an
+      omega-hitting family, so the set has at most aleph_1 < b points. By Dow's argument, a
+      set of reals with S_1(Gamma, Gamma) avoids sequences, so it has fewer than b points,
+      and on such a small set pointwise convergence of continuous functions to zero is
+      quasi-normal by the definition of b. The bound on the size is a theorem of A. W.
+      Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc.
+      138 (2010), 3313-3321. Only the consistency of a positive answer is proved here. See
+      also B. Tsaban and L. Zdomskyy, Hereditarily Hurewicz spaces and Arhangel'skii sheaf
+      amalgamations, J. Eur. Math. Soc., Corollary 24, which derives this from Dow's
+      theorem.
     points: 30
   - resolution: consistent
     side: consistent_not

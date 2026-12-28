@@ -24,8 +24,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinMonotone.op2658
     forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
     notes: >-
-      A binary Souslin tree gives a compact connected Souslin line. Every generalized ordered
-      space with countable cellularity is hereditarily monotonically Lindelöf, by a partition
-      tree argument in ZFC, so this line is perfect and monotonically Lindelöf but not
-      separable. The existence of a binary Souslin tree is consistent with ZFC.
+      A binary Souslin tree gives a compact connected Souslin line. Every generalized
+      ordered space with countable cellularity is hereditarily monotonically Lindelöf, by a
+      partition tree argument in ZFC, so this line is perfect and monotonically Lindelöf but
+      not separable. The existence of a binary Souslin tree is consistent with ZFC. H. R.
+      Bennett, D. J. Lutzer and M. Matveev (Topology Appl. 151 (2005)) study the relation of
+      this question to Souslin's problem; whether their examples already give this was not
+      checked.
     points: 30

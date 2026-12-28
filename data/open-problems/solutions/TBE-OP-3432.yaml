@@ -1,6 +1,6 @@
 problem_id: TBE-OP-3432
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -10,15 +10,18 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverChains.op3432
     forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
     notes: >-
-      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
-      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
-      Laver's model. Under it, for every chain of infinite sets of natural numbers, ordered by
-      inclusion modulo finite sets, there is one function g such that each member of the chain
-      meets almost all intervals [N, g(N)): otherwise the sets that are almost disjoint from
-      some member would form an omega-hitting family without a small omega-hitting subfamily.
-      Applied to the sets of rounds in which the points are covered, this shows that U_fin(O, T)
-      is the Hurewicz property, which is preserved by countable unions. Only the consistency of
-      a positive answer is proved here.
+      The hypothesis says that every omega-hitting family contains an omega-hitting
+      subfamily of size at most aleph_1 and that the bounding number b is larger than
+      aleph_1; it holds in Laver's model. Under it, for every chain of infinite sets of
+      natural numbers, ordered by inclusion modulo finite sets, there is one function g such
+      that each member of the chain meets almost all intervals [N, g(N)): otherwise the sets
+      that are almost disjoint from some member would form an omega-hitting family without a
+      small omega-hitting subfamily. Applied to the sets of rounds in which the points are
+      covered, this shows that U_fin(O, T) is the Hurewicz property, which is preserved by
+      countable unions. The consistency of a positive answer is due to L. Zdomskyy, A
+      semifilter approach to selection principles II: tau*-covers, Comment. Math. Univ.
+      Carolin. 47 (2006), 539-547, Corollary 2. Only the consistency of a positive answer is
+      proved in this award; the negative side is the other award.
     points: 30
   - resolution: consistent
     side: consistent_not

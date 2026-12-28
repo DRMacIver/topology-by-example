@@ -11,5 +11,7 @@ forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
 notes: >-
   Under diamond the pointwise function space of a Lindelöf space contains a compactum of
   uncountable tightness. A continuous injection into a Hausdorff space embeds this
-  compactum, whereas countable tightness passes to subspaces.
+  compactum, whereas countable tightness passes to subspaces. This shows that a negative
+  answer is consistent; whether a positive answer is consistent, and the question in ZFC,
+  are not settled here.
 points: 30

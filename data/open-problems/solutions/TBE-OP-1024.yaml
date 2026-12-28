@@ -14,7 +14,7 @@ awards:
       CH excludes uncountable exponents below the continuum, so the universal statement holds
       vacuously. It remains open whether a power of the real line with such an exponent can
       consistently fail countable dense homogeneity.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -24,11 +24,17 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPowers.op1024
     forcing_declaration: TopologyByExample.Forcing.sacksTopologicalHypotheses
     notes: >-
-      If there is a Luzin set, then some exponent of size ℵ₁ has the following property: every
-      separable Hausdorff space with at least two points has a countable dense subset of its
-      power containing no nontrivial convergent sequence. It is read off from an uncountable
-      subset of the Luzin set in which every finite partial assignment of values is realized
-      infinitely often. Another countable dense set does contain a convergent sequence, so the
-      power is not countable dense homogeneous. Together with 𝔠 = ℵ₂ this refutes the statement
-      for the real line. Both hypotheses hold in the iterated Sacks model.
+      If there is a Luzin set, then some exponent of size ℵ₁ has the following property:
+      every separable Hausdorff space with at least two points has a countable dense subset
+      of its power containing no nontrivial convergent sequence. It is read off from an
+      uncountable subset of the Luzin set in which every finite partial assignment of values
+      is realized infinitely often. Another countable dense set does contain a convergent
+      sequence, so the power is not countable dense homogeneous. Together with 𝔠 = ℵ₂ this
+      refutes the statement for the real line. Both hypotheses hold in the iterated Sacks
+      model. The failure also follows from a published theorem: for 𝔭 ≤ κ ≤ 𝔠 no product of
+      κ separable metrizable spaces with at least two points each is countable dense
+      homogeneous (A. Medini and J. Steprāns, Countable dense homogeneity in large products
+      of Polish spaces, arXiv:2510.25322, Theorem 8.1, after M. Hrušák and B. Zamora Avilés,
+      Proc. Amer. Math. Soc. 133 (2005), 3429–3435, Theorem 3.3). The proof here uses a
+      Luzin set.
     points: 30

@@ -11,5 +11,9 @@ notes: >-
   L space problem, JAMS 19, 2006), given by the oscillation colouring and by the same
   colouring shifted by one. Every continuous image of it with a weaker second countable
   topology is countable, so it is omega-stable, and it is Lindelöf; but its square has a
-  closed subspace covered by omega_1 open sets with no countable subcover.
+  closed subspace covered by omega_1 open sets with no countable subcover. The space and the
+  failure of the Lindelöf property in its square were already in this library (PairedMoore,
+  D. R. MacIver); the step added here is omega-stability. Y. Peng (An L space with
+  non-Lindelöf square, Topology Proc. 46 (2015), 233-242) proved that the square of Moore's
+  original L space is not Lindelöf.
 points: 60

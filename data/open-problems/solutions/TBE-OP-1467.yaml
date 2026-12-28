@@ -8,5 +8,9 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreStable.op1467
 notes: >-
   The disjoint sum of two versions of J. T. Moore's L space (A solution to the L space
-  problem, JAMS 19, 2006) is Lindelöf and omega-stable, and its square is not Lindelöf.
+  problem, JAMS 19, 2006) is Lindelöf and omega-stable, and its square is not Lindelöf. The
+  space and the failure of the Lindelöf property in its square were already in this library
+  (PairedMoore, D. R. MacIver); the step added here is omega-stability. Y. Peng (An L space
+  with non-Lindelöf square, Topology Proc. 46 (2015), 233-242) proved that the square of
+  Moore's original L space is not Lindelöf.
 points: 60

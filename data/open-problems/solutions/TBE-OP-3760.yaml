@@ -20,6 +20,9 @@ notes: >-
   tau-groupable subcovers, and let G be the largest open set on which a given sequence of
   open covers is bounded. Outside G, sets defined by continuous functions that control the
   covers form a large cover in which each point lies in at most two sets of each row, and a
-  tau-groupable subcover gives a bound there too. Only the consistency of a positive answer
-  is proved here.
+  tau-groupable subcover gives a bound there too. The consistency of U_fin(O, T) = U_fin(O,
+  Gamma) is due to L. Zdomskyy (Comment. Math. Univ. Carolin. 47 (2006), 539-547), and the
+  equivalence of the Hurewicz property with the gamma-groupable form is quoted in a 2003
+  paper of B. Tsaban; the positive answer follows quickly from these two results. Only the
+  consistency of a positive answer is proved here.
 points: 30

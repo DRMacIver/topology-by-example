@@ -14,7 +14,7 @@ awards:
       CH excludes uncountable exponents below the continuum, so the universal statement holds
       vacuously. It remains open whether a power of the space of irrationals with such an exponent can
       consistently fail countable dense homogeneity.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -24,11 +24,15 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPowers.op3802
     forcing_declaration: TopologyByExample.Forcing.sacksTopologicalHypotheses
     notes: >-
-      If there is a Luzin set, then some exponent of size ℵ₁ has the following property: every
-      separable Hausdorff space with at least two points has a countable dense subset of its
-      power containing no nontrivial convergent sequence. It is read off from an uncountable
-      subset of the Luzin set in which every finite partial assignment of values is realized
-      infinitely often. Another countable dense set does contain a convergent sequence, so the
-      power is not countable dense homogeneous. Together with 𝔠 = ℵ₂ this refutes the statement
-      for the space of irrational numbers. Both hypotheses hold in the iterated Sacks model.
+      If there is a Luzin set, then some exponent of size ℵ₁ has the following property:
+      every separable Hausdorff space with at least two points has a countable dense subset
+      of its power containing no nontrivial convergent sequence. It is read off from an
+      uncountable subset of the Luzin set in which every finite partial assignment of values
+      is realized infinitely often. Another countable dense set does contain a convergent
+      sequence, so the power is not countable dense homogeneous. Together with 𝔠 = ℵ₂ this
+      refutes the statement for the space of irrational numbers. Both hypotheses hold in the
+      iterated Sacks model. This side also follows from Theorem 8.1 of A. Medini and J.
+      Steprāns, Countable dense homogeneity in large products of Polish spaces,
+      arXiv:2510.25322, applied with exponent ℵ₁ in a model of 𝔭 = ℵ₁ < 𝔠. The proof given
+      here uses a Luzin set instead.
     points: 30

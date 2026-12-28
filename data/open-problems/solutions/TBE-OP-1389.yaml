@@ -21,5 +21,6 @@ notes: >-
   suitable point of countably many functions on X, and the values of those among them which
   are locally constant on a dense open set. Only the consistency of the negation is shown;
   whether the existence of such a space is consistent relative to large cardinals is not
-  addressed.
+  addressed. Such a space would be a Baire irresolvable space, whose existence is
+  equiconsistent with a measurable cardinal, so the positive side needs large cardinals.
 points: 30

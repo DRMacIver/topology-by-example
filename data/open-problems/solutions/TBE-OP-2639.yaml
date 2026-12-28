@@ -22,5 +22,6 @@ notes: >-
   contains at most ℵ₁ branches. Hence no closure of a discrete subset of X has the
   cardinality of X. The space is due to A. Dow, Closures of discrete sets in compact spaces,
   Studia Sci. Math. Hungar. 42 (2005), 227–234. Whether the statement is consistent is not
-  settled here.
+  settled here. Question 7 of Hart asks for which compact spaces such a set exists. The
+  universal statement here is stronger, and its failure does not answer that question.
 points: 30
