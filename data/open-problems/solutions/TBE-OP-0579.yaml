@@ -1,16 +1,41 @@
 problem_id: TBE-OP-0579
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderUniversality.universal
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH, resolve a compactum of weight at most continuum by a closed subspace of a
-  Cantor cube of weight at most ℵ₁. Parovičenko’s theorem gives a surjection from ℕ*
-  for every nonempty such compactum. Pullback embeds each C(K) isometrically in C(ℕ*).
-  The opposite side requires a model with no universal C(K) at this weight.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderUniversality.universal
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH, resolve a compactum of weight at most continuum by a closed subspace of a
+      Cantor cube of weight at most ℵ₁. Parovičenko’s theorem gives a surjection from ℕ*
+      for every nonempty such compactum. Pullback embeds each C(K) isometrically in C(ℕ*).
+      The opposite side requires a model with no universal C(K) at this weight.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalCompacta.op0579
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.UniversalCompacta.hypothesisConsistent
+    notes: >-
+      Brech and Koszmider proved (On universal Banach spaces of density continuum, Israel J.
+      Math. 190 (2012), 93–110) that consistently no Banach space of density 𝔠 contains
+      isomorphic copies of all Banach spaces of density at most 𝔠. This is a different model and
+      a counting argument. The hypothesis is that 𝔠 = ℵ₂ and that some tree of size ℵ₁ has at
+      least 2^ℵ₁ > ℵ₂ branches whose set is a union of ℵ₂ smaller sets. It holds after adding κ
+      subsets of ω₁ and then ℵ₂ Cohen reals to a constructible model, where κ is the cardinality
+      of the stage V_ω₂. A set of branches of size 𝔠 gives a compact space L of weight 𝔠 whose
+      clopen sets come from the branches and the initial segments of the tree. An embedding of
+      C(L) into C(K) is determined, up to ℵ₁ many branches, by its values on the ℵ₁ many initial
+      segments, by Hahn–Banach extensions of the point evaluations. There are at most 2^ℵ₁ such
+      descriptions, each covers at most 𝔠 branches, and a diagonalization over ℵ₂ pieces gives a
+      space L with no embedding. Under CH a universal compact space exists, so the statement is
+      independent of ZFC.
+    points: 90

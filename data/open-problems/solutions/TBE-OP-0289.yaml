@@ -1,15 +1,35 @@
 problem_id: TBE-OP-0289
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumPremises.efimov
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  CH rules out the premise MA together with the failure of CH, so the implication
-  holds. The other side requires a model of MA and the failure of CH with a
-  counterexample to the conclusion.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumPremises.efimov
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      CH rules out the premise MA together with the failure of CH, so the implication
+      holds. The other side requires a model of MA and the failure of CH with a
+      counterexample to the conclusion.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentEfimov.op0289
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+    notes: >-
+      Dow and Shelah proved (An Efimov space from Martin's Axiom, Houston J. Math. 39 (2013))
+      that if the bounding number equals the continuum, then there is an infinite compact
+      Hausdorff space without nontrivial convergent sequences and without copies of βℕ. Their
+      construction by a tree of coherent sequences of simple extensions is carried out here with
+      a simplified bookkeeping of the saturated partitions. Martin's axiom gives that the
+      bounding number is the continuum, so in the model of Martin's axiom with 𝔠 = ℵ₂ such a
+      space exists and the implication fails. In fact it fails whenever Martin's axiom and the
+      negation of CH hold.
+    points: 90

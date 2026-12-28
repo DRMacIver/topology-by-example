@@ -1,0 +1,46 @@
+problem_id: TBE-OP-2643
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaUniversalTree.op2643_of_tree
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
+    notes: >-
+      The hypotheses hold together in a forcing extension by a countable support iteration
+      followed by a coherent Souslin tree. Let X be a compact Hausdorff space with a Σ⁰_ω
+      universal parameterized by a second countable space. The universal set is built from
+      countably many open subsets of the product, so there is a countable family of open subsets
+      of X whose generated σ-algebra contains every open subset of X. If X had a discrete
+      subspace of size ℵ₁, a countably generated σ-algebra on ω₁ would contain all subsets of
+      ω₁; since ℵ₁ < 𝔟, every member of such a σ-algebra is a countable union of countable
+      intersections of generators, and this contradicts a combinatorial principle true after
+      forcing with a Souslin tree. So X has countable spread. In the model every compact
+      Hausdorff space of countable spread is hereditarily Lindelöf (by the dichotomy for
+      P-ideals and the method of Dow and Tall). So X is perfectly normal, the countable family
+      consists of cozero sets which separate points, and X embeds into a countable power of the
+      real line. Together with the nonmetrizable example under Martin's axiom this shows that
+      the statement is independent of ZFC.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaUniversal.op2643_of_ma
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+    notes: >-
+      Assume Martin's axiom for ℵ₁ dense sets and 𝔠 = ℵ₂. Then there is an uncountable set A of
+      reals all of whose subsets are relative G_δ-sets (a Q-set; Martin and Solovay). Let X be
+      the one-point compactification of the discrete space A. It is compact Hausdorff and not
+      metrizable. A subset of X is described by a code for a G_δ-set of reals, that is, a matrix
+      of bits, and by one more bit for the point at infinity. The codes form a second countable
+      zero-dimensional space Y, and the set of all pairs (code, point of the coded set) is the
+      union of a G_δ-set and a closed set in Y × X, because every set of points of A is open in
+      X. So this is a Σ⁰_ω universal for X parameterized by a second countable space.
+    points: 30
