@@ -1471,6 +1471,7 @@ public import TopologyByExample.Forcing.EfimovSpace.Frames
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Iteration
 public import TopologyByExample.Forcing.EfimovSpace.Model
+public import TopologyByExample.Forcing.EfimovSpace.Old
 public import TopologyByExample.Forcing.EfimovSpace.Persist
 public import TopologyByExample.Forcing.EfimovSpace.QRows
 public import TopologyByExample.Forcing.EfimovSpace.Separate
@@ -2265,12 +2266,14 @@ public import TopologyByExample.Forcing.MeasuredModel.Point
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
+public import TopologyByExample.Forcing.MeasuredModel.Slots.Separation
 public import TopologyByExample.Forcing.MeasuredModel.Stage
 public import TopologyByExample.Forcing.MeasuredModel.Transfer
 public import TopologyByExample.Forcing.MeasuredQSet.Arith
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
 public import TopologyByExample.Forcing.MeasuredQSet.Combine
 public import TopologyByExample.Forcing.MeasuredQSet.Creature
+public import TopologyByExample.Forcing.MeasuredQSet.Decisive
 public import TopologyByExample.Forcing.MeasuredQSet.Density
 public import TopologyByExample.Forcing.MeasuredQSet.Families
 public import TopologyByExample.Forcing.MeasuredQSet.Family
@@ -2299,6 +2302,8 @@ public import TopologyByExample.Forcing.MeasuredQSet.Thread
 public import TopologyByExample.Forcing.MeasuredQSet.Tree
 public import TopologyByExample.Forcing.MeasuredTrees.Fusion
 public import TopologyByExample.Forcing.MeasuredTrees.Mass
+public import TopologyByExample.Forcing.MeasuredTrees.Rates.Points
+public import TopologyByExample.Forcing.MeasuredTrees.Rates.Values
 public import TopologyByExample.Forcing.MeasuredTrees.Section
 public import TopologyByExample.Forcing.MergingFamilies.Models
 public import TopologyByExample.Forcing.MergingFamilies.Principle
