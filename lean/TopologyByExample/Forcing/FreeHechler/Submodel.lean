@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FreeHechler.Stage
 import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Boolean.Elementary.Components
+import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
 import TopologyByExample.Forcing.Definability.PurePairs
 
 /-!
@@ -42,7 +43,7 @@ structure Submodel (B : Book M) (A θ K : ZFSet.{u}) : Prop
   last : aleph2In M.carrier ∈ K
 
 /-- A single parameter ensures closure under the iteration data and inclusion of `l`. -/
-theorem HasPresentations.submodel_parameter (h : B.HasPresentations A) (l : List ZFSet.{u})
+theorem submodel_parameter (B : Book M) (ha : A ∈ M.carrier) (l : List ZFSet.{u})
     (hl : ∀ x ∈ l, x ∈ M.carrier) :
     ∃ z ∈ M.carrier, ∀ θ K, PPointLimit.Model M.carrier θ K → z ∈ K →
       B.Submodel A θ K ∧ ∀ x ∈ l, x ∈ K := by
@@ -52,7 +53,7 @@ theorem HasPresentations.submodel_parameter (h : B.HasPresentations A) (l : List
   obtain ⟨z, hz, hz'⟩ := PPointLimit.exists_parameter (V := M.carrier)
     (xs := A :: Hechler.FS :: B.f :: L :: P.P :: powersetIn M.carrier P.P ::
       aleph2In M.carrier :: l) (by
-        simpa [h.mem, Hechler.FS_mem, B.mem, hL, P.P_mem, powersetIn_mem P.P_mem,
+        simpa [ha, Hechler.FS_mem, B.mem, hL, P.P_mem, powersetIn_mem P.P_mem,
           aleph2In_mem] using hl)
   refine ⟨z, hz, fun θ K hm hzK ↦ ?_⟩
   have he := CountableElemModel.ofIsCountableElemSubmodel
@@ -81,13 +82,32 @@ theorem HasPresentations.submodel_parameter (h : B.HasPresentations A) (l : List
   exact he.lookup ha (he.pair hs.points (he.pair hs.order (he.lookup hf hβ)))
 
 /-- Include any given finite list of extra parameters. -/
-theorem HasPresentations.exists_submodel (h : B.HasPresentations A) (l : List ZFSet.{u})
+theorem exists_submodel (B : Book M) (ha : A ∈ M.carrier) (l : List ZFSet.{u})
     (hl : ∀ x ∈ l, x ∈ M.carrier) :
     ∃ θ K, B.Submodel A θ K ∧ ∀ x ∈ l, x ∈ K := by
-  obtain ⟨z, hz, hmodel⟩ := h.submodel_parameter l hl
+  obtain ⟨z, hz, hmodel⟩ := B.submodel_parameter ha l hl
   obtain ⟨θ, K, hm, hzk⟩ := PPointLimit.exists_model (singleton_mem hz) (isCountableIn_singleton hz)
   obtain ⟨hs, hL⟩ := hmodel θ K hm (hzk (ZFSet.mem_singleton.mpr rfl))
   exact ⟨θ, K, hs, hL⟩
+
+
+/-- Two generic filters agreeing on conditions in the submodel hit the same old families
+in the submodel. This does not require the families themselves to be countable. -/
+theorem Submodel.hits (k : B.Submodel A θ K) (hβ : β ∈ K) (hi : B.Index β)
+    (hg : IsGeneric (B.poset hi) G) (hh : IsGeneric (B.poset hi) H)
+    (he : ∀ p ∈ K, p ∈ G ↔ p ∈ H) {D : ZFSet.{u}} (hd : D ∈ K) :
+    (∃ p ∈ G, p ∈ D) ↔ ∃ p ∈ H, p ∈ D := by
+  have hp := k.stage β hβ hi
+  have hc := fsIter_hasCCC M B.mem B.func β hi
+  constructor
+  · intro h
+    obtain ⟨p, ⟨h₁, h₂⟩, hd'⟩ := (hp.generic hc hg).meets_in_model hp.toElemModel hp.points hp.order
+      hg (fun _ h ↦ h.1) hd h
+    exact ⟨p, (he p h₂).mp h₁, hd'⟩
+  intro h
+  obtain ⟨p, ⟨h₁, h₂⟩, hd'⟩ := (hp.generic hc hh).meets_in_model hp.toElemModel hp.points hp.order
+    hh (fun _ h ↦ h.1) hd h
+  exact ⟨p, (he p h₂).mpr h₁, hd'⟩
 
 /-- It suffices to test membership of the conditions coded in the model at each coordinate. -/
 theorem Submodel.transfer (k : B.Submodel A θ K) (hα : B.Index α)

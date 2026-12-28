@@ -80,38 +80,42 @@ private theorem generic (hr : IsPre O R) (s : ℕ → ZFSet.{u}) (hs : ∀ n, s 
   · obtain ⟨n, hn⟩ := hd ⟨D, hD, hd'⟩
     exact ⟨_, he n, hn⟩
 
-omit [TransitiveModel V] in
-private theorem transfer (h : Projects V O R S K C) (ho : O ∈ W) (hs : S ∈ W) (hr : IsPre O S)
+/-- Whenever the left side forces the test `i`, the right side is compatible with `j`. -/
+def Test (O R S : ZFSet.{u}) (C : ZFSet.{u} → ZFSet.{u} → Prop) (i j : ZFSet.{u}) : Prop :=
+  ∀ p ∈ O, ∀ q ∈ O, C p q → ZFSet.pair p i ∈ R → ∃ b, ZFSet.pair b q ∈ S ∧ ZFSet.pair b j ∈ S
+
+private theorem transfer_test (ho : O ∈ W) (hs : S ∈ W) (hr : IsPre O S)
     (a b : ℕ → ZFSet.{u}) (ha : ∀ n, a n ∈ O) (hb : ∀ n, b n ∈ O) (hc : ∀ n, C (a n) (b n))
     (hr' : IsPre O R)
     (chain : ∀ m n, m ≤ n → ZFSet.pair (a n) (a m) ∈ R ∧ ZFSet.pair (b n) (b m) ∈ S)
-    (hd : IsGenericSet W O S (generated O S b)) {i : ZFSet.{u}} (hi : i ∈ K)
-    (hi' : i ∈ O) (hi'' : i ∈ generated O R a) : i ∈ generated O S b := by
-  obtain ⟨m, hm⟩ := (ZFSet.mem_sep.mp hi'').2
-  have hiv := trans ho hi'
-  let D := ZFSet.sep (fun x ↦ ZFSet.pair x i ∈ S ∨
-    ¬∃ y ∈ O, ZFSet.pair y x ∈ S ∧ ZFSet.pair y i ∈ S) O
+    (hd : IsGenericSet W O S (generated O S b)) {i j : ZFSet.{u}} (hj : j ∈ O)
+    (ht : Test O R S C i j) (hi : i ∈ generated O R a) : j ∈ generated O S b := by
+  obtain ⟨m, hm⟩ := (ZFSet.mem_sep.mp hi).2
+  have hjv := trans ho hj
+  let D := ZFSet.sep (fun x ↦ ZFSet.pair x j ∈ S ∨
+    ¬∃ y ∈ O, ZFSet.pair y x ∈ S ∧ ZFSet.pair y j ∈ S) O
   have hD : D ∈ W := sep_mem_of_definable (by zfdef) ho
   obtain ⟨x, hx, hxD⟩ := hd.meets D hD fun z hz ↦ by
-    by_cases he : ∃ y ∈ O, ZFSet.pair y z ∈ S ∧ ZFSet.pair y i ∈ S
+    by_cases he : ∃ y ∈ O, ZFSet.pair y z ∈ S ∧ ZFSet.pair y j ∈ S
     · obtain ⟨y, hy, h1, h2⟩ := he
       exact ⟨y, ZFSet.mem_sep.mpr ⟨hy, .inl h2⟩, h1⟩
     · exact ⟨z, ZFSet.mem_sep.mpr ⟨hz, .inr he⟩, hr.refl _ hz⟩
   refine hd.up _ hx _ ((ZFSet.mem_sep.mp hxD).2.resolve_right fun hn ↦ ?_)
   obtain ⟨n, hn'⟩ := (ZFSet.mem_sep.mp hx).2
-  obtain ⟨y, hy, hyi⟩ := h.test _ (ha (max m n)) _ (hb _) (hc _) _ hi
+  obtain ⟨y, hy, hyi⟩ := ht _ (ha (max m n)) _ (hb _) (hc _)
     (hr'.trans _ _ _ (chain _ _ (le_max_left m n)).1 hm)
   exact hn ⟨y, hr.left hy, hr.trans _ _ _ hy
     (hr.trans _ _ _ (chain _ _ (le_max_right m n)).2 hn'), hyi⟩
 
-/-- A pair of generic filters agreeing on all tests in `K`. -/
-theorem exists_generics (hv : V.Countable) (hw : W.Countable)
+/-- Two generic filters simultaneously passing all tests in both directions. -/
+theorem exists_tested (hv : V.Countable) (hw : W.Countable)
     (hov : O ∈ V) (how : O ∈ W) (hrv : R ∈ V) (hsw : S ∈ W)
-    (hr : IsPre O R) (hs : IsPre O S) (hk : K ⊆ O)
+    (hr : IsPre O R) (hs : IsPre O S)
     (h : Projects V O R S K C) (h' : Projects W O S R K (flip C))
     (hp : p ∈ O) (hq : q ∈ O) (hc : C p q) :
     ∃ g g', IsGenericSet V O R g ∧ IsGenericSet W O S g' ∧ p ∈ g ∧ q ∈ g' ∧
-      ∀ i ∈ K, i ∈ g ↔ i ∈ g' := by
+      (∀ i, ∀ j ∈ O, Test O R S C i j → i ∈ g → j ∈ g') ∧
+      (∀ i, ∀ j ∈ O, Test O S R (flip C) i j → i ∈ g' → j ∈ g) := by
   let X := {x : ZFSet.{u} × ZFSet.{u} // x.1 ∈ O ∧ x.2 ∈ O ∧ C x.1 x.2}
   let L (x y : X) := ZFSet.pair x.val.1 y.val.1 ∈ R ∧ ZFSet.pair x.val.2 y.val.2 ∈ S
   have : Countable (Dense V O R) :=
@@ -141,12 +145,71 @@ theorem exists_generics (hv : V.Countable) (hw : W.Countable)
     fun d ↦ hh (.inl d)
   obtain ⟨hg', hgb⟩ := generic hs b hb (fun _ _ h ↦ (hchain _ _ h).2) (V := W)
     fun d ↦ hh (.inr d)
-  refine ⟨_, _, hg, hg', ?_, ?_, fun i hi ↦ ⟨?_, ?_⟩⟩
+  refine ⟨_, _, hg, hg', ?_, ?_, fun _ _ hj ↦ ?_, fun _ _ hj ↦ ?_⟩
   · simpa only [a, h0] using hga 0
   · simpa only [b, h0] using hgb 0
-  · exact transfer h how hsw hs a b ha hb (fun n ↦ (s n).property.2.2) hr hchain hg' hi (hk hi)
-  · exact transfer h' hov hrv hr b a hb ha (fun n ↦ (s n).property.2.2) hs
-      (fun _ _ h ↦ (hchain _ _ h).symm) hg hi (hk hi)
+  · exact transfer_test how hsw hs a b ha hb (fun n ↦ (s n).property.2.2) hr hchain hg' hj
+  · exact transfer_test hov hrv hr b a hb ha (fun n ↦ (s n).property.2.2) hs
+      (fun _ _ h ↦ (hchain _ _ h).symm) hg hj
+
+/-- A pair of generic filters agreeing on all tests in `K`. -/
+theorem exists_generics (hv : V.Countable) (hw : W.Countable)
+    (hov : O ∈ V) (how : O ∈ W) (hrv : R ∈ V) (hsw : S ∈ W)
+    (hr : IsPre O R) (hs : IsPre O S) (hk : K ⊆ O)
+    (h : Projects V O R S K C) (h' : Projects W O S R K (flip C))
+    (hp : p ∈ O) (hq : q ∈ O) (hc : C p q) :
+    ∃ g g', IsGenericSet V O R g ∧ IsGenericSet W O S g' ∧ p ∈ g ∧ q ∈ g' ∧
+      ∀ i ∈ K, i ∈ g ↔ i ∈ g' := by
+  obtain ⟨g, g', hg, hg', hp', hq', hl, hr⟩ :=
+    exists_tested hv hw hov how hrv hsw hr hs h h' hp hq hc
+  exact ⟨g, g', hg, hg', hp', hq', fun i hi ↦
+    ⟨hl i i (hk hi) (fun _ ha _ hb hc ↦ h.test _ ha _ hb hc i hi),
+      hr i i (hk hi) (fun _ ha _ hb hc ↦ h'.test _ ha _ hb hc i hi)⟩⟩
+
+/-- One way of matching conditions of two preorders. A refinement in the first order
+can be matched while retaining the old partner as an upper bound in the second. -/
+structure Transport (O R S : ZFSet.{u}) (C : ZFSet.{u} → ZFSet.{u} → Prop) : Prop where
+  total : ∀ p ∈ O, ∃ q ∈ O, C p q
+  extend : ∀ p ∈ O, ∀ q ∈ O, C p q → ∀ i ∈ O, ∀ j ∈ O, C i j → ZFSet.pair p i ∈ R →
+    ∃ b, ZFSet.pair b q ∈ S ∧ ZFSet.pair b j ∈ S ∧ C p b
+
+/-- Equality of semantic values across two presentations gives transport immediately
+when it respects the order on the nose. -/
+theorem Transport.of_le (hs : IsPre O S) (ht : ∀ p ∈ O, ∃ q ∈ O, C p q)
+    (h : ∀ p ∈ O, ∀ q ∈ O, C p q → ∀ i ∈ O, ∀ j ∈ O, C i j → ZFSet.pair p i ∈ R →
+      ZFSet.pair q j ∈ S) : Transport O R S C :=
+  ⟨ht, fun p hp q hq hc i hi j hj hf he ↦
+    ⟨q, hs.refl q hq, h p hp q hq hc i hi j hj hf he, hc⟩⟩
+
+omit [TransitiveModel V] in
+private theorem Transport.projects (h : Transport O R S C) (hr : IsPre O R) :
+    Projects V O R S ∅ C where
+  meet i hi j hj hc D _ hd := by
+    obtain ⟨p, hp, hpi⟩ := hd i hi
+    obtain ⟨q, hq, hf⟩ := h.total p (hr.left hpi)
+    obtain ⟨b, -, hb, hg⟩ := h.extend p (hr.left hpi) q hq hf i hi j hj hc hpi
+    exact ⟨p, hp, b, hpi, hb, hg⟩
+  test _ _ _ _ _ _ hi := (ZFSet.notMem_empty _ hi).elim
+
+private theorem Transport.test (h : Transport O R S C) (hp : p ∈ O) (hq : q ∈ O)
+    (hc : C p q) : Test O R S C p q := fun i hi j hj hf he ↦
+  let ⟨b, h1, h2, _⟩ := h.extend i hi j hj hf p hp q hq hc he
+  ⟨b, h1, h2⟩
+
+/-- A pair of generic filters agreeing on every pair of matching codes. -/
+theorem Transport.exists_pair (h : Transport O R S C) (h' : Transport O S R (flip C))
+    (hv : V.Countable) (hw : W.Countable)
+    (hov : O ∈ V) (how : O ∈ W) (hrv : R ∈ V) (hsw : S ∈ W)
+    (hr : IsPre O R) (hs : IsPre O S)
+    (start : ∃ i j, ZFSet.pair i p ∈ R ∧ ZFSet.pair j q ∈ S ∧ C i j) :
+    ∃ g g', IsGenericSet V O R g ∧ IsGenericSet W O S g' ∧ p ∈ g ∧ q ∈ g' ∧
+      ∀ i ∈ O, ∀ j ∈ O, C i j → (i ∈ g ↔ j ∈ g') := by
+  obtain ⟨i, j, hip, hjq, hc⟩ := start
+  obtain ⟨g, g', hg, hg', hi, hj, hl, hr⟩ :=
+    exists_tested hv hw hov how hrv hsw hr hs (h.projects hr) (h'.projects hs)
+      (hr.left hip) (hs.left hjq) hc
+  exact ⟨g, g', hg, hg', hg.up i hi p hip, hg'.up j hj q hjq, fun a ha b hb hm ↦
+    ⟨hl a b hb (h.test ha hb hm), hr b a ha (h'.test hb ha hm)⟩⟩
 
 end Pairing
 end TopologyByExample.Forcing

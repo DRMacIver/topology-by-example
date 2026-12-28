@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilledTowers.Formula
 public import TopologyByExample.Forcing.FilledTowers.Order
 public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.FilledTowers.Exists
@@ -33,7 +34,7 @@ variable {D : Code.{u}} {N : CTM.{u}}
 
 /-- One first-order property with a parameter in the ground model describes the orders of the tower
 forcings at all stages, and there are relations with this property. -/
-private theorem exists_order_property (ok : D.Ok N.carrier) : ∃ c ∈ N.carrier, ∀ (B : Book N)
+theorem exists_order_property (ok : D.Ok N.carrier) : ∃ c ∈ N.carrier, ∀ (B : Book N)
     (α : ZFSet.{u}) (hα : α ∈ aleph2In N.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K),
       (∀ R, OrderF (N.extend _ hK).carrier R (genericSet (B.poset (B.index_lt hα)) K)

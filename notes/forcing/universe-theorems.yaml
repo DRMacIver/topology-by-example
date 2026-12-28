@@ -515,6 +515,7 @@ families:
   cases:
   - {cell: '2', theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_separation, also: 'C2, LB, SE, ~UC'}
   - {cell: '3', theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_canjar_tree, also: 'C2, NA'}
+  - {cell: '5', theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_hechler_tree, also: 'C2, NA'}
   - {cell: '6', theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_separation, also: 'C2, LS, SE, ~UC'}
 - rows: [plain, power]
   trees: [false]

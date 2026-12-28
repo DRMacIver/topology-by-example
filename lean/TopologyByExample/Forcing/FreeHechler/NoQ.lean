@@ -149,7 +149,7 @@ theorem HasPresentations.noQ (h : B.HasPresentations A) (good : ∀ β ∈ aleph
     simp only [forcing_simps, heq] at hc
     exact hc ⟨hcc, hcode⟩
   obtain ⟨p, hp, hf⟩ := hforce
-  obtain ⟨θ, K, k, hk⟩ := h.exists_submodel [τ.code, rndBinSeqs] (by simp [τ.mem, hd])
+  obtain ⟨θ, K, k, hk⟩ := B.exists_submodel h.mem [τ.code, rndBinSeqs] (by simp [τ.mem, hd])
   simp only [List.forall_mem_cons] at hk
   obtain ⟨L, R, hl, hr, hpl, hpr, heq', hm, D, hD, hflip⟩ := h.flip k good hj (hg.subset hp)
   obtain ⟨i, hi', hik, hiD⟩ := fresh he hei k.internal k.countable hD

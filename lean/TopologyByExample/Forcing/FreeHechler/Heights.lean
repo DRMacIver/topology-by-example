@@ -36,7 +36,7 @@ theorem HasPresentations.heights (h : B.HasPresentations A) (hg : IsGeneric (B.p
     ∃ f ∈ (M.extend _ hg).carrier, ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) f ∧
       ∀ d ∈ aleph1In M.carrier, ClosedUnder (aleph1In M.carrier) f d → ∃ θ K,
         B.Submodel A θ K ∧ (∀ i ∈ aleph1In M.carrier, i ∈ K ↔ i ∈ d) ∧ ∀ x ∈ l, x ∈ K := by
-  obtain ⟨z, hz, hmodel⟩ := h.submodel_parameter l hl
+  obtain ⟨z, hz, hmodel⟩ := B.submodel_parameter h.mem l hl
   have hcc : HasAleph2CC M.carrier (B.poset B.index_top) := fun X hX ha ↦
     hasInjectionIn_trans hX omega_mem aleph1In_mem
       (fsIter_hasCCC M B.mem B.func _ B.index_top X hX ha)

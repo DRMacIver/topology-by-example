@@ -47,9 +47,21 @@ private theorem avoid {X : ZFSet.{u}} (hx : IsInfiniteSubOmega X) (e : ZFSet.{u}
       exact ZFSet.mem_irrefl _ (eq ▸ hnk)
     exact ⟨n, hn, hmn, by simp [ha, hd]⟩
 
-private theorem HasPresentations.colours (h : B.HasPresentations A)
-    (good : ∀ β ∈ aleph2In M.carrier, B.Good β)
-    (k : B.Submodel A θ K) (hf : f ∈ M.carrier)
+/-- The coordinates indexed by `f` can be flipped off a submodel containing the parameters,
+up to finitely many exceptions depending on the condition. -/
+@[expose] def FlipsOn (B : Book M) (A f : ZFSet.{u}) (xs : List ZFSet.{u}) :=
+  ∀ θ K, B.Submodel A θ K → (∀ x ∈ xs, x ∈ K) →
+    ∀ p ∈ fsDomain M.carrier (aleph2In M.carrier),
+    ∃ L R, IsGeneric (B.poset B.index_top) L ∧ IsGeneric (B.poset B.index_top) R ∧
+      p ∈ L ∧ p ∈ R ∧ (∀ q ∈ K, q ∈ L ↔ q ∈ R) ∧
+      ∃ D : Set ZFSet.{u}, D.Finite ∧ ∀ ξ ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega,
+        let β := apply f (ZFSet.pair ξ n)
+        β ∉ K → β ∉ D → ¬ (B.StageBit L β ↔ B.StageBit R β)
+
+variable {xs : List ZFSet.{u}}
+
+private theorem FlipsOn.colours (h : B.FlipsOn A f xs)
+    (k : B.Submodel A θ K) (hk : ∀ x ∈ xs, x ∈ K) (hf : f ∈ M.carrier)
     (hi : IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f)
     (hξ : ξ ∈ aleph1In M.carrier) (hout : ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair ξ n) ∉ K)
     (hg : IsGeneric (B.poset B.index_top) G) (τ : (B.poset B.index_top).Name)
@@ -72,9 +84,7 @@ private theorem HasPresentations.colours (h : B.HasPresentations A)
     simp only [forcing_simps] at hcone
     exact hcone ⟨hx, fun _ hn hmn hh ↦ hno ⟨_, hn, hmn, hh⟩⟩
   obtain ⟨p, hp, hbad⟩ := bad
-  have h0 : B.Index ∅ := B.index_lt (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
-    (omega_subset_aleph1In ZFSet.omega_zero))
-  obtain ⟨L, R, hl, hr, hpl, hpr, -, heq, D, hd, hflip⟩ := h.flip k good h0 (hg.subset hp)
+  obtain ⟨L, R, hl, hr, hpl, hpr, heq, D, hd, hflip⟩ := h θ K k hk p (hg.subset hp)
   have hc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
   obtain ⟨u, huv, -⟩ := (k.stage _ k.last B.index_top).exists_bridge hc hl hr
     fun q hq ↦ (heq _ hq).mp
@@ -92,22 +102,21 @@ private theorem HasPresentations.colours (h : B.HasPresentations A)
   have hbn := hbl n hn hmn
   have hβ := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
     (apply_mem_codomain hi.1 (hpair hn'))
-  refine hflip _ hβ (ZFSet.empty_subset _) (hout n hn') hnD ?_
+  refine hflip ξ hξ n hn' (hout n hn') hnD ?_
   rw [← B.mem_bitName hl hβ, ← B.mem_bitName hr hβ]
   unfold e at hbn hbr
   tauto
 
-/-- The first `ω₁` bits of the iteration yield a splitting family. -/
-theorem HasPresentations.splitting (h : B.HasPresentations A)
-    (good : ∀ β ∈ aleph2In M.carrier, B.Good β)
+/-- Indexed bits which can be flipped give a splitting family. -/
+theorem FlipsOn.splitting (h : B.FlipsOn A f xs)
+    (ha : A ∈ M.carrier) (hxs : ∀ x ∈ xs, x ∈ M.carrier) (hf : f ∈ M.carrier)
+    (hi : IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f)
     (hg : IsGeneric (B.poset B.index_top) G) :
     SplittingNumberEqAleph1In (M.extend _ hg).carrier := by
   let V := (M.extend _ hg).carrier
   let O := aleph1In M.carrier
   have ho : O ∈ M.carrier := aleph1In_mem
   have hsub : M.carrier ⊆ V := subset_ext B.index_top hg
-  obtain ⟨f, hf, hi⟩ := hasInjectionIn_infinite_ord_prod_omega ho
-    isOrdinal_aleph1In omega_subset_aleph1In
   let R (i : ZFSet.{u}) (S : ZFSet.{u}) :=
     ∀ n ∈ ZFSet.omega, n ∈ S ↔ apply f (ZFSet.pair i n) ∈ B.bitName.eval hg
   have hv : f ∈ V := hsub hf
@@ -127,10 +136,10 @@ theorem HasPresentations.splitting (h : B.HasPresentations A)
       (hasInjectionIn_ran_of_func (hsub ho) hF hFf)
   obtain ⟨τ, rfl⟩ := (Name.mem_extension_iff hg).mp ((mem_powersetIn omega_mem).mp hx).1
   have hp := prod_mem ho (omega_mem (M := M.carrier))
-  obtain ⟨θ, K, k, hk⟩ := h.exists_submodel [τ.code, f, ZFSet.prod O ZFSet.omega]
-    (by simp [τ.mem, hf, hp])
+  obtain ⟨θ, K, k, hk⟩ := B.exists_submodel ha (τ.code :: f :: ZFSet.prod O ZFSet.omega :: xs)
+    (by simpa [τ.mem, hf, hp] using hxs)
   simp only [List.forall_mem_cons] at hk
-  obtain ⟨hτ, hfk, hpk, -⟩ := hk
+  obtain ⟨hτ, hfk, hpk, hk⟩ := hk
   let ξ := K ∩ O
   have hξ : ξ ∈ O := k.inter_aleph1_isOrdinal.2
   have hout (n) (hn : n ∈ ZFSet.omega) : apply f (ZFSet.pair ξ n) ∉ K := by
@@ -143,7 +152,7 @@ theorem HasPresentations.splitting (h : B.HasPresentations A)
     obtain rfl := hi.2 _ h1 _ hi' _ (apply_mem_codomain hi.1 hi') h2
       (pair_apply_mem_of_isFunc hi.1 hi')
     exact ZFSet.mem_irrefl ξ (ZFSet.mem_inter.mpr ⟨(k.unpair hx).1, hξ⟩)
-  have col := h.colours good k hf hi hξ hout hg τ hτ hX
+  have col := h.colours k hk hf hi hξ hout hg τ hτ hX
   let S := apply F ξ
   have hm : S ∈ ran F := mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hFf hξ⟩
   have hS : S ⊆ ZFSet.omega := ((mem_powersetIn omega_mem).mp (apply_mem_codomain hFf hξ)).2
@@ -159,5 +168,20 @@ theorem HasPresentations.splitting (h : B.HasPresentations A)
   refine ⟨n, ZFSet.mem_sdiff.mpr ⟨hn, fun hs ↦ ?_⟩, hmn⟩
   exact one_ne_zero (zfNat_injective (show zfNat.{u} 1 = zfNat 0 from
     he.mp ((hR _ hξ n (hX.1 hn)).mp hs)))
+
+/-- The first `ω₁` bits of the iteration yield a splitting family. -/
+theorem HasPresentations.splitting (h : B.HasPresentations A)
+    (good : ∀ β ∈ aleph2In M.carrier, B.Good β)
+    (hg : IsGeneric (B.poset B.index_top) G) :
+    SplittingNumberEqAleph1In (M.extend _ hg).carrier := by
+  obtain ⟨f, hf, hi⟩ := hasInjectionIn_infinite_ord_prod_omega (aleph1In_mem (M := M.carrier))
+    isOrdinal_aleph1In omega_subset_aleph1In
+  refine FlipsOn.splitting (xs := []) ?_ h.mem (by simp) hf hi hg
+  intro θ K k _ p hp
+  have h0 : B.Index ∅ := B.index_lt (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+  obtain ⟨L, R, hl, hr, hpl, hpr, -, he, D, hd, hflip⟩ := h.flip k good h0 hp
+  exact ⟨L, R, hl, hr, hpl, hpr, he, D, hd, fun ξ hξ n hn ↦
+    hflip _ (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
+      (apply_mem_codomain hi.1 (ZFSet.pair_mem_prod.mpr ⟨hξ, hn⟩))) (ZFSet.empty_subset _)⟩
 
 end TopologyByExample.Forcing.Book
