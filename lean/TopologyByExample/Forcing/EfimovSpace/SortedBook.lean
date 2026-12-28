@@ -41,29 +41,46 @@ def avoiding (S : Setup M) : Book.Rule M := fun B F₀ F _ hα ↦
 def Sorts (B : Book M) (hα : α ∈ aleph2In M.carrier) : Prop :=
   FSBook.Always M B.mem B.func (SomeSet WithSort) ZFSet.omega (apply B.f α) hα
 
-/-- Cohen stages at limits, with optional sorted stages interleaved with a given rule. -/
-structure SortedSchedule (S : Setup M) (s : Bool) (B : Book M) (L : Book.Rule M) : Prop where
-  uses : s → B.SchedulesNames (SomeSet WithSort) ZFSet.omega
+/-- The local requirements on the stages. Preservation of old families depends only
+on these requirements, even when the bookkeeping for a forcing axiom is lost. -/
+structure SortedSteps (S : Setup M) (s : Bool) (B : Book M) (L : Book.Rule M)
+    (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (p : ZFSet.{u}) : Prop where
   lim : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, IsLim α →
     ∀ K, IsGeneric (B.poset (B.index_lt hα)) K → IsCohenOrder M S.c (B.rel hα K)
   succ : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ IsLim α →
-    (s ∧ Sorts B hα) ∨ ∃ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα
+    (s ∧ FSBook.Always M B.mem B.func Φ p (apply B.f α) hα) ∨
+      ∃ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα
+
+/-- Cohen stages at limits, with optional sorted stages interleaved with a given rule. -/
+structure SortedSchedule (S : Setup M) (s : Bool) (B : Book M) (L : Book.Rule M) : Prop
+    extends SortedSteps S s B L (SomeSet WithSort) ZFSet.omega where
+  uses : s → B.SchedulesNames (SomeSet WithSort) ZFSet.omega
 
 /-- Use the given rule cofinally often on each input, reserving limits for Cohen. -/
-theorem exists_sortedSchedule (hpow : HasInjectionIn M.carrier
+theorem exists_sortedSteps (hpow : HasInjectionIn M.carrier
     (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (S : Setup M) (s : Bool)
-    {L : Book.Rule M} (hL : L.Followable) :
-    ∃ B : Book M, SortedSchedule S s B L ∧ B.Visits L := by
+    {L : Book.Rule M} (hL : L.Followable)
+    {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
+    (hΦ : PureFormula Φ) (hp : p ∈ M.carrier) :
+    ∃ B : Book M, SortedSteps S s B L Φ p ∧ (s → B.SchedulesNames Φ p) ∧ B.Visits L := by
   obtain ⟨R, hR, hRs, hc⟩ := exists_cohenOrder S.code.mem
   obtain ⟨B, hv, hu, hl, hs⟩ := Book.exists_keeping_reserved hpow
     (Book.followable_constant hR hRs) S.raw_mem S.raw_func
-    hL (Φ := SomeSet WithSort) pureFormula_withSort.ex omega_mem s
-  refine ⟨B, ⟨hu, fun α hα h K hK ↦ ?_, fun α hα h ↦ hs α hα ?_⟩, hv⟩
+    hL hΦ hp s
+  refine ⟨B, ⟨fun α hα h K hK ↦ ?_, fun α hα h ↦ hs α hα ?_⟩, hu, hv⟩
   · have he : B.rel hα K = R := hl α hα (fun γ hγ hαγ ↦
       not_isLim_succ (a := γ) (hαγ ▸ h)) K hK
     rwa [he]
   · obtain ⟨a, ha, he⟩ := (isLim_or_succ (isOrdinal_aleph2In.mem hα)).resolve_left h
     exact fun hn ↦ hn a ha he
+
+theorem exists_sortedSchedule (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (S : Setup M) (s : Bool)
+    {L : Book.Rule M} (hL : L.Followable) :
+    ∃ B : Book M, SortedSchedule S s B L ∧ B.Visits L := by
+  obtain ⟨B, hB, hu, hv⟩ :=
+    exists_sortedSteps hpow S s hL (Φ := SomeSet WithSort) pureFormula_withSort.ex omega_mem
+  exact ⟨B, ⟨hB, hu⟩, hv⟩
 
 /-- The sorted and Cohen stages may be interleaved with avoiding orders. -/
 abbrev IsSortedBook (S : Setup M) (s : Bool) (B : Book M) := SortedSchedule S s B (avoiding S)
@@ -74,9 +91,9 @@ theorem exists_isSortedBook (hCH : CHIn M.carrier) (hpow : HasInjectionIn M.carr
     ∃ B : Book M, IsSortedBook S s B ∧ B.Visits (avoiding S) :=
   exists_sortedSchedule hpow S s (Avoid.followable_alwaysCopy M hCH S.codes.B_mem)
 
-namespace IsSortedBook
+namespace SortedSteps
 
-variable (hB : IsSortedBook S s B)
+variable (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
 include hB
 
 /-- All the names supplied by the iteration represent ccc preorders. -/
@@ -97,10 +114,12 @@ theorem good (hα : α ∈ aleph2In M.carrier) : B.Good α := by
 theorem cohenAt (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) : CohenAt B S.c hα :=
   fun K hK _ hξ _ hη _ hp _ hq h1 h2 ↦ (hB.lim α hα hl K hK).le_iff hξ hη hp hq h1 h2
 
+omit hB in
 /-- The stages other than the optional ones come with countable covers by directed sets. -/
-theorem sort_or_centring (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+theorem sort_or_centring {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
+    (hB : SortedSteps S s B (avoiding S) Φ p) (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
-    (s ∧ Sorts B hα) ∨ ∃ I W,
+    (s ∧ FSBook.Always M B.mem B.func Φ p (apply B.f α) hα) ∨ ∃ I W,
       IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
   have hN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   by_cases hl : IsLim α
@@ -114,6 +133,6 @@ theorem sort_or_centring (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (B.listed_mem _ hF hK)) Avoid.empty_small (fun _ h _ h' ↦ Avoid.union_small h h')
       (hN aleph1In_mem) hk⟩
 
-end IsSortedBook
+end SortedSteps
 
 end TopologyByExample.Forcing.EfimovSpace

@@ -29,12 +29,13 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.EfimovSpace.IsSortedBook
+namespace TopologyByExample.Forcing.EfimovSpace.SortedSteps
 
 open TransitiveModel Book Hechler Sorted IndependentSplitting
 
 variable {M : CTM.{u}} {S : Setup M} {B : Book M} {G : Set ZFSet.{u}} {s : Bool}
-  {β : ZFSet.{u}} (hB : IsSortedBook S s B) (hG : IsGeneric (B.poset B.index_top) G)
+  {β : ZFSet.{u}} (hB : SortedSteps S s B (avoiding S) (SomeSet WithSort) ZFSet.omega)
+  (hG : IsGeneric (B.poset B.index_top) G)
 include hB
 
 /-- The two kinds of stages which preserve the splitting family. -/
@@ -99,4 +100,4 @@ theorem refinedSplittingIn (hCH : CHIn M.carrier) :
   refinedSplittingIn_of_columns hG hCH S (fun _ ↦ hB.good) (fun _ ↦ hB.sortedAt hG)
     (fun _ ↦ hB.cohenAt) (fun _ hβ _ ↦ hB.preservesColumns hG hβ)
 
-end TopologyByExample.Forcing.EfimovSpace.IsSortedBook
+end TopologyByExample.Forcing.EfimovSpace.SortedSteps

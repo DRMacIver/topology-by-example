@@ -475,6 +475,40 @@ interval tests giving the small invariants. The same schedule gives all
 three conclusions. With larger power, the simpler iteration freeing
 point families gives N in 9XS. The proof there does not give A or B.
 
+## Trivial automorphisms with small category covering
+
+Use Miller and Silver forcing together with a third order that catches
+names. Miller stages give large dominating number. Silver and the third
+order supply the two stationary sets of stages for the automorphism
+argument. To keep category covering small it suffices to preserve
+randomness of a suitable ground point over each countable submodel.
+The [common argument](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/MillerMix.lean)
+separates this requirement from the uniformity calculation.
+
+* In 9 the third order adds a random real, making the old reals meagre.
+  Preserving interval tests controls the bounding and splitting numbers.
+* In 10 the third order uses nearly fair measures on binary trees.
+  Its [fusion](../../../lean/TopologyByExample/Forcing/MeasuredTrees/PointFusion.lean)
+  keeps a positive section at a random point while meeting the required
+  dense sets. It preserves rows, so uniformity remains small.
+
+The proof that the generic branch catches names uses the closure of
+the family of splitting trees under cones. This
+[branch argument](../../../lean/TopologyByExample/Forcing/SplittingTrees/Branch.lean)
+also applies to the original splitting order.
+
+## Refining splitting after a branch
+
+For 5S keep a coherent Souslin tree through the iteration and force
+with it at the end. The colour orders needed to rule out a Souslin
+tree after the branch admit sorting witnesses and have ccc product
+with the preserved tree. The
+[filter argument](../../../lean/TopologyByExample/Forcing/Sorted/Filters.lean)
+accepts the extra product requirement, while the calculation of
+refined splitting uses only the individual stages. The resulting
+model has RS and hence refutes B. A different model with compact
+points witnesses B in this same profile.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

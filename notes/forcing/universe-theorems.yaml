@@ -607,6 +607,8 @@ families:
   - {cell: '7', theorem: TopologyByExample.Forcing.exists_narrow_ladder, also: 'C2, UL, CD'}
   - {cell: '8', theorem: TopologyByExample.Forcing.exists_cohen_ladder, also: 'C2, UL, CD'}
   - {cell: '9', theorem: TopologyByExample.Forcing.exists_splitting_miller_ladder, also: 'C2, UL, CD, LB'}
+  - {cell: '9', theorem: TopologyByExample.TrivialGluing.exists_miller_random, also: 'C2, AI'}
+  - {cell: '10', theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_miller_measured, also: 'C2, AI'}
   - {cell: '10', theorem: TopologyByExample.Forcing.exists_miller_ladder, also: 'C2, UL, CD, BL'}
   - {cell: '11', theorem: TopologyByExample.Forcing.exists_promise_wide_ladder, also: 'C2, UL, CD'}
   - {cell: '11P', theorem: TopologyByExample.Forcing.exists_wide_ladder, also: 'C2, UL, CD'}
@@ -1100,6 +1102,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_compactDenseSystem, profile: realised_hechler_qset_tree, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_qset_freeOrBounded, profile: realised_qset_narrow_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree, profile: realised_hechler_noTree, also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_sorted, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_traces, profile: realised_noSouslin_cohen, also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}
@@ -1134,8 +1137,6 @@ joint:
 - {theorem: TopologyByExample.TrivialGluing.exists_tree_uniformity, profiles: [realised_noPartition_uniformity, realised_noPartition_uniformity_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.TrivialGluing.exists_noTree_partition, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.TrivialGluing.exists_tree_partition, profiles: [realised_random, realised_random_power], args: [X], also: 'C2, AI'}
-- {theorem: TopologyByExample.TrivialGluing.exists_noTree_miller_random, profiles: [realised_random_keeping, realised_random_keeping_power], args: [X], also: 'C2, AI'}
-- {theorem: TopologyByExample.TrivialGluing.exists_tree_miller_random, profiles: [realised_random_cohen, realised_random_cohen_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_mathias_automorphismsInduced, profiles: [realised_tower_qset_tree, realised_tower_qset_noTree], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_freeSequences, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, US'}
 - {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset, profiles: [realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [O], also: 'C2, NA'}

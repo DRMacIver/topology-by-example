@@ -243,7 +243,8 @@ theorem mem_row {P A e p m a : ZFSet.{u}}
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hs⟩, p, hp, m, hm, a, ha, _, hs, _, hx,
       rfl, rfl, rfl, h⟩
 
-private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
+/-- Restrict a table indexed by pairs to a single row. -/
+theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
     (hD : Table Q natPairs T.A (wide T.A T.W) D) (e : ℕ) :
     Table Q ZFSet.omega T.A T.W (row Q.P T.A D (zfNat e)) := by
   have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub

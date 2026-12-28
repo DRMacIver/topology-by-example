@@ -49,7 +49,7 @@ theorem exists_sortedBook_traces {M : CTM.{u}} (hpow : HasInjectionIn M.carrier
   obtain ⟨B, hB, -⟩ := exists_sortedSchedule hpow S true hL
   have hs (β) (hβ : β ∈ aleph2In M.carrier) (hl : ¬ IsLim β) : Sorts B hβ := by
     rcases hB.succ β hβ hl with ⟨-, h⟩ | ⟨_, _, h⟩ <;> exact h
-  refine ⟨B, ⟨hB.uses, hB.lim, fun β hβ hl ↦ .inl ⟨rfl, hs β hβ hl⟩⟩, fun β hβ K hK ↦ ?_⟩
+  refine ⟨B, ⟨⟨hB.lim, fun β hβ hl ↦ .inl ⟨rfl, hs β hβ hl⟩⟩, hB.uses⟩, fun β hβ K hK ↦ ?_⟩
   by_cases hl : IsLim β
   · exact countableTraces_cohen (hB.lim β hβ hl K hK)
   obtain ⟨_, _, h⟩ := hs β hβ hl K hK

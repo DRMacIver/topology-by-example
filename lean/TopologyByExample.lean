@@ -316,6 +316,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasRow
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasRows
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.MeasuredRows
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.MillerRandomRows
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.PartitionRows
@@ -1475,6 +1476,7 @@ public import TopologyByExample.Forcing.EfimovSpace.SortedRows
 public import TopologyByExample.Forcing.EfimovSpace.SortedStages
 public import TopologyByExample.Forcing.EfimovSpace.Space
 public import TopologyByExample.Forcing.EfimovSpace.TraceRows
+public import TopologyByExample.Forcing.EfimovSpace.TreeRows
 public import TopologyByExample.Forcing.EfimovTree.Bridge
 public import TopologyByExample.Forcing.EfimovTree.Codes
 public import TopologyByExample.Forcing.EfimovTree.CofinalTests

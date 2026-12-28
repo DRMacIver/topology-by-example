@@ -76,7 +76,7 @@ theorem num_str (n : ℕ) : num (str n) = n := by
 instance : Coded (List Bool) := ⟨num, str, str_num, num_str⟩
 
 /-- The enumeration of the sequences is primitive recursive. -/
-private theorem primrec_str : Primrec str := by
+theorem primrec_str : Primrec str := by
   let g (_ : Unit) (l : List (List Bool)) : Option (List Bool) :=
     some (if l.length = 0 then [] else (l.length - 1).bodd :: l.getD (l.length - 1).div2 [])
   have hp : Primrec fun p : Unit × List (List Bool) ↦ p.2.length - 1 :=
