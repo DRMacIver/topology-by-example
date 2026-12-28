@@ -52,15 +52,23 @@ private def Small (s : State) := s.1.Countable ∧ s.2.Countable
 
 variable {A : Family} {M : Maps} {Y : Set ℕ}
 
-private theorem orbit (hm : M.Countable) (h : Valid A M) (hy : ∀ a ∈ A, (Y ∩ a).Finite) :
-    ∃ O : Family, O.Countable ∧ Y ∈ O ∧
+private theorem orbit (hm : M.Countable) (h : Valid A M) (hy : ∀ a ∈ A, (Y ∩ a).Finite)
+    {P : Set ℕ → Prop} (hp : P Y) (stable : ∀ Z, P Z → ∀ f ∈ M, P (f '' Z) ∧ P (f ⁻¹' Z)) :
+    ∃ O : Family, O.Countable ∧ Y ∈ O ∧ (∀ Z ∈ O, P Z) ∧
       (∀ Z ∈ O, ∀ a ∈ A, (Z ∩ a).Finite) ∧
       ∀ Z ∈ O, ∀ f ∈ M, f '' Z ∈ O ∧ f ⁻¹' Z ∈ O := by
   let T (p : M × Bool) (Z : Set ℕ) :=
     if p.2 then p.1.val '' Z else p.1.val ⁻¹' Z
   let R (w : List (M × Bool)) := w.foldr T Y
   have : Countable M := hm
-  refine ⟨range R, countable_range _, ⟨[], rfl⟩, ?_, ?_⟩
+  refine ⟨range R, countable_range _, ⟨[], rfl⟩, ?_, ?_, ?_⟩
+  · rintro _ ⟨w, rfl⟩
+    induction w with
+    | nil => exact hp
+    | cons p w ih =>
+      rcases p with ⟨⟨f, hf⟩, _ | _⟩
+      · exact (stable _ ih f hf).2
+      exact (stable _ ih f hf).1
   · rintro _ ⟨w, rfl⟩
     induction w with
     | nil => exact hy
@@ -78,10 +86,12 @@ private theorem orbit (hm : M.Countable) (h : Valid A M) (hy : ∀ a ∈ A, (Y �
   rintro _ ⟨w, rfl⟩ f hf
   exact ⟨⟨(⟨f, hf⟩, true) :: w, rfl⟩, ⟨(⟨f, hf⟩, false) :: w, rfl⟩⟩
 
-private theorem enlarge (hc : A.Countable) (hm : M.Countable) (h : Valid A M)
-    (hy : ∀ a ∈ A, (Y ∩ a).Finite) :
-    ∃ B, A ⊆ B ∧ B.Countable ∧ Valid B M ∧ InIdeal B Y := by
-  obtain ⟨O, ho, hyO, hort, closed⟩ := orbit hm h hy
+private theorem enlarge_with (hc : A.Countable) (hm : M.Countable) (h : Valid A M)
+    (hy : ∀ a ∈ A, (Y ∩ a).Finite) {P : Set ℕ → Prop} (hp : P Y)
+    (stable : ∀ Z, P Z → ∀ f ∈ M, P (f '' Z) ∧ P (f ⁻¹' Z))
+    (down : ∀ s t, s ⊆ t → P t → P s) :
+    ∃ B, A ⊆ B ∧ B.Countable ∧ Valid B M ∧ InIdeal B Y ∧ ∀ b ∈ B, b ∈ A ∨ P b := by
+  obtain ⟨O, ho, hyO, hpO, hort, closed⟩ := orbit hm h hy hp stable
   obtain ⟨e, he⟩ := ho.exists_surjective ⟨Y, hyO⟩
   let b := fun n ↦ (e n).val
   let c := disjointed b
@@ -101,8 +111,12 @@ private theorem enlarge (hc : A.Countable) (hm : M.Countable) (h : Valid A M)
     exact hi.mono (le_partialSups b n)
   have ht (i) (a) (ha : a ∈ A) : (c i ∩ a).Finite :=
     (hort _ (e i).property a ha).subset (inter_subset_inter_left _ (disjointed_le b i))
+  have inherit_rows : ∀ a ∈ B, a ∈ A ∨ P a := by
+    rintro a (ha | ⟨⟨i, rfl⟩, _⟩)
+    · exact Or.inl ha
+    exact Or.inr (down _ _ (disjointed_le b i) (hpO _ (e i).property))
   refine ⟨B, sub, hc.union ((countable_range c).mono fun _ hs ↦ hs.1),
-    ⟨⟨?_, ?_⟩, h.seed.trans sub, ?_⟩, small Y hyO⟩
+    ⟨⟨?_, ?_⟩, h.seed.trans sub, ?_⟩, small Y hyO, inherit_rows⟩
   · rintro x (hx | hx)
     · exact h.ad.1 _ hx
     exact hx.2
@@ -122,6 +136,13 @@ private theorem enlarge (hc : A.Countable) (hm : M.Countable) (h : Valid A M)
   obtain ⟨h1, h2⟩ := closed _ (e i).property f hf
   exact ⟨(small _ h1).mono (image_mono (disjointed_le b i)),
     (small _ h2).mono (preimage_mono (disjointed_le b i))⟩
+
+private theorem enlarge (hc : A.Countable) (hm : M.Countable) (h : Valid A M)
+    (hy : ∀ a ∈ A, (Y ∩ a).Finite) :
+    ∃ B, A ⊆ B ∧ B.Countable ∧ Valid B M ∧ InIdeal B Y := by
+  obtain ⟨B, hs, hb, hv, hi, _⟩ := enlarge_with hc hm h hy (P := fun _ ↦ True)
+    trivial (by simp) (by simp)
+  exact ⟨B, hs, hb, hv, hi⟩
 
 private def TightAt (A : Family) (I : Task) : Prop :=
   (∀ i, ¬ InIdeal A (I i)) → ∃ Y, InIdeal A Y ∧ ∀ i, (Y ∩ I i).Infinite

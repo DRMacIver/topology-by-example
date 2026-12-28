@@ -39942,7 +39942,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Sec. 7 (before Theorem 7.9), p. 621",
       "axioms_or_forcing_note": "ZFC question; consistent under s = b or b = c.",
-      "status_notes": "Weakly tight MAD families bridge tight MAD families and Katětov-maximal MAD families; ZFC existence remains open.",
+      "status_notes": "Every tight MAD family is weakly tight, and a weakly tight Katětov-uniform MAD family is Katětov-maximal. Under diamond a Katětov-maximal MAD family need not be weakly tight (TBE-OP-2590). Existence of a weakly tight MAD family in ZFC remains open.",
       "rank": 1293,
       "id": "TBE-OP-1293"
     },
@@ -76555,7 +76555,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(3) (tight case), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Second subquestion of Problem 7.15(3). Guzmán (Katětov order on MAD families, Corollary 88) constructed a weakly tight Katětov-maximal MAD family that is not tight under 𝔥 = 𝔠, so a positive answer is not provable in ZFC. This has not been formalised here.",
+      "status_notes": "Second subquestion of Problem 7.15(3). Guzmán (Katětov order on MAD families, Corollary 88 and the answer to Problem 89) constructed a weakly tight Katětov-maximal MAD family that is not tight under 𝔥 = 𝔠. Under diamond a Katětov-maximal MAD family that is not even weakly tight is formalised (TBE-OP-2590). It remains open whether it is consistent that every Katětov-maximal MAD family is tight.",
       "rank": 2589,
       "id": "TBE-OP-2589"
     },
@@ -76582,7 +76582,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(3) (weakly tight case), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "First subquestion of Problem 7.15(3).",
+      "status_notes": "First subquestion of Problem 7.15(3), restated as Problem 102 of Guzmán (Katětov order on MAD families). Under diamond a Katětov-maximal MAD family need not be weakly tight. It remains open whether it is consistent that every Katětov-maximal MAD family is weakly tight. This would follow from the consistency of there being no Katětov-maximal MAD families, which is also open.",
       "rank": 2590,
       "id": "TBE-OP-2590"
     },

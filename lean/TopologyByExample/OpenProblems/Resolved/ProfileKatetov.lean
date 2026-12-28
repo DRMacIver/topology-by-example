@@ -103,6 +103,30 @@ private theorem except_finite (ha : IsTightMAD A) (hb : IsMADFamily B)
   rintro _ ⟨hy, k, hk, rfl⟩
   exact ⟨k, ⟨hy, hk⟩, rfl⟩
 
+/-- Reverse a reduction using a positive image on which every row maps into the ideal. -/
+theorem reverse_on (hu : IsKatetovUniformMAD A) {D : Set ℕ} (hp : ¬ InIdeal A (f '' D))
+    (hrow : ∀ b ∈ B, InIdeal A (f '' (b ∩ D))) : IsKatetovBelowAd B A := by
+  let X := f '' D
+  have small (s) (hs : InIdeal B s) : InIdeal A (f '' (s ∩ D)) := by
+    apply ideal_induction (P := fun s ↦ InIdeal A (f '' (s ∩ D))) hs
+    · exact fun _ h ↦ inIdeal_of_finite ((h.subset inter_subset_left).image f)
+    · intro a ha
+      exact hrow a ha
+    · exact fun _ _ h hh ↦ hh.mono (image_mono (inter_subset_inter_left _ h))
+    intro s t hs ht
+    rw [union_inter_distrib_right, image_union]
+    exact hs.union ht
+  have pick (x : ℕ) : ∃ n, x ∈ X → n ∈ D ∧ f n = x := by
+    by_cases hx : x ∈ X
+    · obtain ⟨n, hn, rfl⟩ := hx
+      exact ⟨n, fun _ ↦ ⟨hn, rfl⟩⟩
+    exact ⟨0, fun h ↦ (hx h).elim⟩
+  choose g hg using pick
+  obtain ⟨w, hw⟩ := hu.2 X hp
+  refine ⟨g ∘ w, fun Y hy ↦ hw (g ⁻¹' Y) ?_⟩
+  apply (small Y hy).mono
+  exact fun x hx ↦ ⟨g x, ⟨hx.1, (hg x hx.2).1⟩, (hg x hx.2).2⟩
+
 /-- A tight, uniform MAD family is maximal in the Katětov order. -/
 theorem maximal (ha : IsTightMAD A) (hu : IsKatetovUniformMAD A) :
     IsKatetovMaximalMAD A := by
@@ -120,40 +144,24 @@ theorem maximal (ha : IsTightMAD A) (hu : IsKatetovUniformMAD A) :
     have hs' : InIdeal B (⋃ b ∈ E, b) :=
       small_union (u := id) he (fun _ h ↦ inIdeal_of_mem h.1)
     exact mad_not_inIdeal_univ hb ((hs.union hs').mono (by unfold D; rw [compl_union_self]))
-  have small (s) (hs : InIdeal B s) : InIdeal A (f '' (s ∩ D)) := by
-    apply ideal_induction (P := fun s ↦ InIdeal A (f '' (s ∩ D))) hs
-    · exact fun _ h ↦ inIdeal_of_finite ((h.subset inter_subset_left).image f)
-    · intro a ha
-      by_cases h : InIdeal A (f '' a)
-      · exact h.mono (image_mono inter_subset_left)
-      have hn : a ∈ E := ⟨ha, h⟩
-      have hem : a ∩ D = ∅ := eq_empty_of_forall_notMem fun _ hx ↦
-        hx.2 (mem_iUnion₂.mpr ⟨a, hn, hx.1⟩)
-      rw [hem, image_empty]
-      exact inIdeal_of_finite finite_empty
-    · exact fun _ _ h hh ↦ hh.mono (image_mono (inter_subset_inter_left _ h))
-    intro s t hs ht
-    rw [union_inter_distrib_right, image_union]
-    exact hs.union ht
-  have pick (x : ℕ) : ∃ n, x ∈ X → n ∈ D ∧ f n = x := by
-    by_cases hx : x ∈ X
-    · obtain ⟨n, hn, rfl⟩ := hx
-      exact ⟨n, fun _ ↦ ⟨hn, rfl⟩⟩
-    exact ⟨0, fun h ↦ (hx h).elim⟩
-  choose g hg using pick
-  obtain ⟨w, hw⟩ := hu.2 X hp
-  refine ⟨g ∘ w, fun Y hy ↦ hw (g ⁻¹' Y) ?_⟩
-  apply (small Y hy).mono
-  exact fun x hx ↦ ⟨g x, ⟨hx.1, (hg x hx.2).1⟩, (hg x hx.2).2⟩
+  apply reverse_on hu hp
+  intro a ha
+  by_cases h : InIdeal A (f '' a)
+  · exact h.mono (image_mono inter_subset_left)
+  have hn : a ∈ E := ⟨ha, h⟩
+  have hem : a ∩ D = ∅ := eq_empty_of_forall_notMem fun _ hx ↦
+    hx.2 (mem_iUnion₂.mpr ⟨a, hn, hx.1⟩)
+  rw [hem, image_empty]
+  exact inIdeal_of_finite finite_empty
 
 open Filter
 
 /-- Countable families admit maps into every set meeting infinitely many rows
 infinitely often. Rank each point by the first finite approximation that contains it.
 Send each rank into one fixed row outside its approximation. -/
-theorem countable_map (hc : A.Countable) (ha : PairwiseAD A)
+theorem countable_injection (hc : A.Countable) (ha : PairwiseAD A)
     (hx : {a ∈ A | (a ∩ x).Infinite}.Infinite) :
-    ∃ f : ℕ → ℕ, Good A f ∧ range f ⊆ x := by
+    ∃ f : ℕ → ℕ, Good A f ∧ range f ⊆ x ∧ Function.Injective f := by
   classical
   let E := hc.finiteExhaustion
   let H := fun n ↦ Iic n ∪ ⋃ a ∈ E n, a
@@ -178,11 +186,15 @@ theorem countable_map (hc : A.Countable) (ha : PairwiseAD A)
   choose b hb hi using pick
   have all (i : ℕ) : ∃ n, i ∈ H n := ⟨i, Or.inl (mem_Iic.mpr le_rfl)⟩
   let r := fun i ↦ Nat.find (all i)
-  choose f hf hs using fun i ↦ (hi (r i)).exists_gt i
-  refine ⟨f, ⟨?_, ?_⟩, range_subset_iff.mpr fun i ↦ (hf i).1.2⟩
-  · intro s h
-    apply (h.biUnion fun n _ ↦ finite_Iic n).subset
-    exact fun i h ↦ mem_iUnion₂.mpr ⟨f i, h, (hs i).le⟩
+  choose next mem gt using fun i k ↦ (hi (r i)).exists_gt k
+  let f : ℕ → ℕ := Nat.rec (next 0 0) (fun i a ↦ next (i + 1) a)
+  have hf (i) : f i ∈ (b (r i) ∩ x) \ H (r i) := by
+    cases i with
+    | zero => exact mem 0 0
+    | succ i => exact mem (i + 1) (f i)
+  have hmono : StrictMono f := strictMono_nat_of_lt_succ fun i ↦ gt (i + 1) (f i)
+  refine ⟨f, ⟨fun _ h ↦ h.preimage hmono.injective.injOn, ?_⟩,
+    range_subset_iff.mpr fun i ↦ (hf i).1.2, hmono.injective⟩
   intro a ha
   obtain ⟨n, h⟩ := cov a ha
   constructor
@@ -193,5 +205,12 @@ theorem countable_map (hc : A.Countable) (ha : PairwiseAD A)
   intro i hi
   have hri : r i ≤ n := le_of_not_gt (fun hl ↦ (hf i).2 (hm hl.le (h hi)))
   exact hm hri (Nat.find_spec (all i))
+
+/-- The map can be used without the injectivity requirement. -/
+theorem countable_map (hc : A.Countable) (ha : PairwiseAD A)
+    (hx : {a ∈ A | (a ∩ x).Infinite}.Infinite) :
+    ∃ f : ℕ → ℕ, Good A f ∧ range f ⊆ x := by
+  obtain ⟨f, hf, hr, _⟩ := countable_injection hc ha hx
+  exact ⟨f, hf, hr⟩
 
 end TopologyByExample.OpenProblems.Resolved.ProfileKatetov
