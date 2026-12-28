@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 
 /-!
 # Single-Real Random Tree Names and Forcing Semantics for FS-Iterated Random Forcing
@@ -19,8 +16,8 @@ This module provides the first-order forcing semantics over `fsIterPoset M book 
 random forcing (pruned positive-measure binary trees `T ⊆ 2^{<ω}`, ordered by inclusion `⊆`, with
 top element `2^{<ω}`):
 
-* **Finite-subset construction (`finset_image_mem_b3FinSubsetsIn`)**: any external finite set of
-  elements of `X ∈ M` belongs to `b3FinSubsetsIn M X`.
+* **Finite-subset construction (`finset_image_mem_finSubsetsIn`)**: any external finite set of
+  elements of `X ∈ M` belongs to `finSubsetsIn M X`.
 * **Nice tree names (`fsRndTreeNames M α`)**: functions `2^{<ω} → cntSubsetsIn M (fsDomain M α)`,
   evaluated by `fsRndEvalTree τ GSet`.
 * **Syntactic forcing predicates**: `fsRndTreeMem`, `fsRndTreeGood`, `fsRndEffMem`, and
@@ -46,11 +43,11 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-! ## Section 1: Finite Subset Helper & Tree Name Primitives -/
 
 /-- Any `ZFSet` whose elements are enumerated by a `Finset` inside `X ∈ M` belongs to
-`b3FinSubsetsIn M X`. -/
-theorem finset_image_mem_b3FinSubsetsIn {ι : Type*}
+`finSubsetsIn M X`. -/
+theorem finset_image_mem_finSubsetsIn {ι : Type*}
     {X A : ZFSet.{u}} (hXM : X ∈ M) (S : Finset ι) (g : ι → ZFSet.{u})
     (hgX : ∀ i ∈ S, g i ∈ X) (hEq : ∀ z, z ∈ A ↔ ∃ i ∈ S, g i = z) :
-    A ∈ b3FinSubsetsIn M X := by
+    A ∈ finSubsetsIn M X := by
   classical
   have hAux : ∀ T : Finset ι, (∀ i ∈ T, g i ∈ X) →
       ∀ B : ZFSet.{u}, (∀ z, z ∈ B ↔ ∃ i ∈ T, g i = z) →
@@ -88,7 +85,7 @@ theorem finset_image_mem_b3FinSubsetsIn {ι : Type*}
       rcases ZFSet.mem_insert_iff.mp hz with rfl | hz'
       · exact haX
       · exact hB'Sub hz'
-  exact (mem_b3FinSubsetsIn hXM).mpr (hAux S hgX A hEq)
+  exact (mem_finSubsetsIn hXM).mpr (hAux S hgX A hEq)
 
 /-- The set of nice `P_α`-names for subsets of `2^{<ω}` in `M`. -/
 def fsRndTreeNames (M : Set ZFSet.{u}) [TransitiveModel M] (α : ZFSet.{u}) : ZFSet.{u} :=
@@ -147,10 +144,10 @@ def fsRndTreeMem (Pα leα τ p s : ZFSet.{u}) : Prop :=
 
 /-- Ground-model container for all finite partial injections `2^{<ω} ⇀ ω × 2^{<ω}`. -/
 def fsRndFinInjSet (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  b3FinSubsetsIn M (ZFSet.prod rndBinSeqs.{u} (ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}))
+  finSubsetsIn M (ZFSet.prod rndBinSeqs.{u} (ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}))
 
 theorem fsRndFinInjSet_mem : fsRndFinInjSet M ∈ M :=
-  b3FinSubsetsIn_mem (TransitiveModel.prod_mem rndBinSeqs_mem
+  finSubsetsIn_mem (TransitiveModel.prod_mem rndBinSeqs_mem
     (TransitiveModel.prod_mem TransitiveModel.omega_mem rndBinSeqs_mem))
 
 /-- Purely bounded predicate: `f` is an injection `rndLevel n ↪ (k + 1) × rndLevel n`. -/
@@ -212,7 +209,7 @@ def fsRndEffSub (M : Set ZFSet.{u}) [TransitiveModel M]
 def fsRndMeas (T : ZFSet.{u}) : ℝ :=
   ⨅ n : ℕ, ((cantorLevelSet T n).card : ℝ) / (2 : ℝ) ^ n
 
-private theorem fsRndMeas_eq_rndMeas (T : ZFSet.{u}) : fsRndMeas T = rndMeas T := by
+theorem fsRndMeas_eq_rndMeas (T : ZFSet.{u}) : fsRndMeas T = rndMeas T := by
   unfold fsRndMeas rndMeas rndDensity
   congr 1; funext n
   have hEq : cantorLevelSet T n = rndLevelSet T n := by
@@ -294,7 +291,7 @@ theorem pureDelta0_fsRndIsLevelInj :
 /-- Helper: `DefinablePred M` for `ZFSet.pair (ρ 0) (ρ 1) ∈ c` for a constant `c ∈ M`. -/
 theorem definablePred_pair_mem_const {c : ZFSet.{u}} (hc : c ∈ M) :
     DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ c) :=
-  ((b3_pureDelta0_toDefinablePred (PureDelta0.pair_mem 1 2 0)).spec hc).of_iff fun _ _ => by
+  ((PureDelta0.toDefinablePred (PureDelta0.pair_mem 1 2 0)).spec hc).of_iff fun _ _ => by
     simp only [envCons_zero, envCons_succ]
 
 /-- `DefinablePred` for `fsRndIsLevelInj (ρ 0) (ρ 1) (ρ 2)`. -/
@@ -328,7 +325,7 @@ theorem definablePred_fsRndIsLevelInj :
 theorem definablePred_mem_fsDomain_raw :
     DefinablePred M (fun ρ => ρ 0 ∈ fsDomain M (aleph2In M) ∧ dom (ρ 0) ⊆ ρ 1) :=
   (DefinablePred.mem_const (fsDomain_mem aleph2In_mem) 0).and
-    (b3_pureDelta0_toDefinablePred (PureDelta0.ball_dom 0 (PureDelta0.mem 0 2)))
+    (PureDelta0.toDefinablePred (PureDelta0.ball_dom 0 (PureDelta0.mem 0 2)))
 
 /-- `apply`-free form of `fsRndTreeMem` on `(α, leα, τ, p, s)`. -/
 def fsRndTreeMemRaw (M : Set ZFSet.{u}) [TransitiveModel M]
@@ -468,7 +465,7 @@ theorem definablePred_fsRndInjInTreeRaw :
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hTMDef := definablePred_fsRndTreeMemRaw (M := M)
   have hPrEq : DefinablePred M (fun ρ => ρ 3 = ZFSet.pair (ρ 2) (ZFSet.pair (ρ 1) (ρ 0))) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.bex_pair 3
+    PureDelta0.toDefinablePred (PureDelta0.bex_pair 3
       ((PureDelta0.eq 1 4).and (PureDelta0.isPair 3 2 0)) |>.of_iff fun ρ =>
         ⟨fun ⟨x, y, hxy, hx, hy⟩ => by
           simp only [envCons_zero, envCons_succ] at hx hy; rw [hxy, hx, hy],
@@ -477,7 +474,7 @@ theorem definablePred_fsRndInjInTreeRaw :
     (hTMDef.reindex (fun | 0 => 4 | 1 => 5 | 2 => 6 | 3 => 7 | _ => 0)))).ex
   have hExA := ((DefinablePred.mem_const hW 0).and hExT).ex
   have hExS := ((DefinablePred.mem_const hB 0).and hExA).ex
-  exact ((b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 5)).imp hExS).all.of_iff fun ρ hρ => by
+  exact ((PureDelta0.toDefinablePred (PureDelta0.mem 0 5)).imp hExS).all.of_iff fun ρ hρ => by
     simp only [envCons_zero, envCons_succ]
     refine forall_congr' fun pr => ⟨fun h hpr => by
       obtain ⟨s, _, hs, a, _, ha, t, _, ht, hEq, hTm⟩ :=
@@ -498,11 +495,11 @@ theorem definablePred_fsRndTreeGoodRaw :
   have hTMDef := definablePred_fsRndTreeMemRaw (M := M)
   have hMemDom := definablePred_mem_fsDomain_raw (M := M)
   have hPairMem : DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.pair_mem 0 1 2)
+    PureDelta0.toDefinablePred (PureDelta0.pair_mem 0 1 2)
   have hDomEq : DefinablePred M (fun ρ => dom (ρ 0) = ρ 1) :=
-    b3_pureDelta0_toDefinablePred (rnd_pureDelta0_domEq 0 1)
+    PureDelta0.toDefinablePred (rnd_pureDelta0_domEq 0 1)
   have hSub : DefinablePred M (fun ρ => ρ 0 ⊆ ρ 1) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.subset 0 1)
+    PureDelta0.toDefinablePred (PureDelta0.subset 0 1)
   have hC1 : DefinablePred M (fun ρ => fsRndTreeMemRaw M (ρ 0) (ρ 1) (ρ 2) (ρ 3) ∅) :=
     ((DefinablePred.eq_const h0M 0).and
       (hTMDef.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | _ => 0))).ex.of_iff fun _ _ => by
@@ -521,7 +518,7 @@ theorem definablePred_fsRndTreeGoodRaw :
       ((hPairMem.reindex (fun | 0 => 0 | 1 => 6 | _ => 4)).imp
         ((hTMDef.reindex (fun | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | _ => 2)).imp hExR))).all
     have hMSub : DefinablePred M (fun ρ => ∀ i ∈ ρ 0, i ∈ dom (ρ 1)) :=
-      b3_pureDelta0_toDefinablePred (PureDelta0.ball 0 (PureDelta0.mem_dom 0 2))
+      PureDelta0.toDefinablePred (PureDelta0.ball 0 (PureDelta0.mem_dom 0 2))
     have hAllM := ((DefinablePred.mem_const hW 0).imp (hMSub.imp hAllQ)).all
     refine ((DefinablePred.mem_const hB 0).imp hAllM).all.of_iff fun _ _ => ?_
     simp only [envCons_zero, envCons_succ]
@@ -544,7 +541,7 @@ theorem definablePred_fsRndTreeGoodRaw :
     have hExtCond : DefinablePred M (fun ρ =>
         (∀ i ∈ dom (ρ 0), i ∈ ρ 3 ∨ i = ρ 3) ∧ (∀ i ∈ ρ 3, i ∈ dom (ρ 0)) ∧
         ρ 3 ∈ dom (ρ 0) ∧ ρ 4 ⊆ ρ 0) :=
-      b3_pureDelta0_toDefinablePred
+      PureDelta0.toDefinablePred
         ((PureDelta0.ball_dom 0 ((PureDelta0.mem 0 4).or (PureDelta0.eq 0 4))).and
           ((PureDelta0.ball 3 (PureDelta0.mem_dom 0 1)).and
             ((PureDelta0.mem_dom 3 0).and (PureDelta0.subset 4 0))))
@@ -664,9 +661,9 @@ theorem definablePred_fsRndEffMemRaw :
   have hGoodDef := definablePred_fsRndTreeGoodRaw (M := M)
   have hTMDef := definablePred_fsRndTreeMemRaw (M := M)
   have hPairMem : DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.pair_mem 0 1 2)
+    PureDelta0.toDefinablePred (PureDelta0.pair_mem 0 1 2)
   have hMemRan : DefinablePred M (fun ρ => ρ 0 ∈ ran (ρ 1)) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.mem_ran 0 1)
+    PureDelta0.toDefinablePred (PureDelta0.mem_ran 0 1)
   have hAllU := ((hMemDom.reindex (fun | 0 => 0 | _ => 4)).imp
     ((hPairMem.reindex (fun | 0 => 0 | 1 => 2 | _ => 5)).imp
       (hGoodDef.reindex (fun | 0 => 4 | 1 => 5 | 2 => 1 | _ => 0)).not)).all
@@ -721,7 +718,7 @@ theorem definablePred_fsRndEffSubRaw :
   have hMemDom := definablePred_mem_fsDomain_raw (M := M)
   have hEffDef := definablePred_fsRndEffMemRaw (M := M)
   have hPairMem : DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.pair_mem 0 1 2)
+    PureDelta0.toDefinablePred (PureDelta0.pair_mem 0 1 2)
   have hAllQ := ((hMemDom.reindex (fun | 0 => 0 | _ => 2)).imp
     ((hPairMem.reindex (fun | 0 => 0 | 1 => 5 | _ => 3)).imp
       ((hEffDef.reindex (fun | 0 => 2 | 1 => 3 | 2 => 4 | 3 => 0 | 4 => 6 | _ => 1)).imp
@@ -845,7 +842,7 @@ private theorem fsRnd_posMeas_iff_finInj {N : Set ZFSet.{u}} [TransitiveModel N]
         exact ⟨v, Finset.mem_univ v, by simp only [g, hyEq]⟩
       · rintro ⟨v, _, rfl⟩; exact hgIn v
     have hfFin : f ∈ fsRndFinInjSet M :=
-      finset_image_mem_b3FinSubsetsIn hProdM Finset.univ g (fun v _ => hfSub (hgIn v)) hfEq
+      finset_image_mem_finSubsetsIn hProdM Finset.univ g (fun v _ => hfSub (hgIn v)) hfEq
     refine ⟨f, hfFin, ⟨fun pr hpr => ?_, h2, h3, h4⟩, fun pr hpr => ?_⟩
     · obtain ⟨s, hs, y, hy, hprEq, hdom, a, ha, t, htT, hyEq, hak, hdomT⟩ := h1 pr hpr
       exact ⟨s, hs, y, hy, hprEq, hdom, a, ha, t, hTSub htT, hyEq, hak, hdomT⟩
@@ -854,7 +851,7 @@ private theorem fsRnd_posMeas_iff_finInj {N : Set ZFSet.{u}} [TransitiveModel N]
   · rintro ⟨k, hk, hAll⟩
     refine ⟨k, hk, fun n hn => ?_⟩
     obtain ⟨f, hfF, hInj, hIn⟩ := hAll n hn
-    obtain ⟨hfM, hfSub, _⟩ := (mem_b3FinSubsetsIn hProdM).mp hfF
+    obtain ⟨hfM, hfSub, _⟩ := (mem_finSubsetsIn hProdM).mp hfF
     refine ⟨f, (TransitiveModel.mem_powersetIn (hSub hProdM)).mpr ⟨hSub hfM, hfSub⟩,
       fun pr hpr => ?_, hInj.2.1, hInj.2.2.1, hInj.2.2.2⟩
     obtain ⟨s, hs, y, hy, hprEq, hdomS, a, ha, t, _, hyEq, hak, hdomT⟩ := hInj.1 pr hpr
@@ -880,7 +877,7 @@ private theorem exists_cond_forcing_injInTree (M : CTM.{u}) {book α τ w f : ZF
       fsRndInjInTree (fsDomain M.carrier α) (fsIterLe M.carrier book α) τ u f := by
   let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hα
   have hFin : IsFiniteIn M.carrier f :=
-    ((mem_b3FinSubsetsIn (TransitiveModel.prod_mem rndBinSeqs_mem
+    ((mem_finSubsetsIn (TransitiveModel.prod_mem rndBinSeqs_mem
       (TransitiveModel.prod_mem TransitiveModel.omega_mem rndBinSeqs_mem))).mp hf).2.2
   obtain ⟨m, bij, _, hBij⟩ := hFin
   have hAux : ∀ k : ℕ, ∀ g : ZFSet.{u}, g ⊆ f →
@@ -982,11 +979,11 @@ private theorem exists_cond_forcing_pref (M : CTM.{u}) {book α τ : ZFSet.{u}}
       ((((definablePred_fsRndTreeMemRaw (M := M.carrier)).spec hαM).spec Pα.le_mem).spec hτM)
         |>.of_iff fun _ _ => by simp only [envCons_zero, envCons_succ]
     have hDomEq : DefinablePred M.carrier (fun ρ => dom (ρ 0) = ρ 1) :=
-      b3_pureDelta0_toDefinablePred (rnd_pureDelta0_domEq 0 1)
+      PureDelta0.toDefinablePred (rnd_pureDelta0_domEq 0 1)
     have hSub : DefinablePred M.carrier (fun ρ => ρ 0 ⊆ ρ 1) :=
-      b3_pureDelta0_toDefinablePred (PureDelta0.subset 0 1)
+      PureDelta0.toDefinablePred (PureDelta0.subset 0 1)
     have hMSub : DefinablePred M.carrier (fun ρ => ∀ i ∈ ρ 0, i ∈ dom (ρ 1)) :=
-      b3_pureDelta0_toDefinablePred (PureDelta0.ball 0 (PureDelta0.mem_dom 0 2))
+      PureDelta0.toDefinablePred (PureDelta0.ball 0 (PureDelta0.mem_dom 0 2))
     have hExR := ((DefinablePred.mem_const hB 0).and
       ((hDomEq.reindex (fun | 0 => 0 | _ => 2)).and
         ((hSub.reindex (fun | 0 => 0 | _ => 3)).and
@@ -1126,11 +1123,11 @@ private theorem exists_cond_forcing_ext (M : CTM.{u}) {book α τ : ZFSet.{u}}
       ((((definablePred_fsRndTreeMemRaw (M := M.carrier)).spec hαM).spec Pα.le_mem).spec hτM)
         |>.of_iff fun _ _ => by simp only [envCons_zero, envCons_succ]
     have hDomEq : DefinablePred M.carrier (fun ρ => dom (ρ 0) = ρ 1) :=
-      b3_pureDelta0_toDefinablePred (rnd_pureDelta0_domEq 0 1)
+      PureDelta0.toDefinablePred (rnd_pureDelta0_domEq 0 1)
     have hExtCond : DefinablePred M.carrier (fun ρ =>
         (∀ i ∈ dom (ρ 0), i ∈ ρ 1 ∨ i = ρ 1) ∧ (∀ i ∈ ρ 1, i ∈ dom (ρ 0)) ∧
         ρ 1 ∈ dom (ρ 0) ∧ ρ 2 ⊆ ρ 0) :=
-      b3_pureDelta0_toDefinablePred
+      PureDelta0.toDefinablePred
         ((PureDelta0.ball_dom 0 ((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2))).and
           ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and
             ((PureDelta0.mem_dom 1 0).and (PureDelta0.subset 2 0))))

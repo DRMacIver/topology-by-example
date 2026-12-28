@@ -49,7 +49,7 @@ def Solves (Q : ForcingPoset M.carrier) : Prop :=
     ∀ K, ∀ hk : IsGeneric P K,
     ∀ (ht : E.T ∈ ((M.extend _ hg).extend _ hk).carrier)
       (hs : IsBinarySouslinTreeIn ((M.extend _ hg).extend _ hk).carrier E.T),
-    ∀ H, ∀ hh : IsGeneric (b3SouslinTreePoset E.T ht hs) H,
+    ∀ H, ∀ hh : IsGeneric (souslinTreePoset E.T ht hs) H,
     let W := (((M.extend _ hg).extend _ hk).extend _ hh).carrier
     ∀ S J, J ∈ W → IdealAt W ZFSet.omega S J → E.domain H ⊆ S → E.ideal H ⊆ J →
       Outcome W ZFSet.omega (aleph1In W) S J

@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Ground
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CanjarIteration.Book
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Cardinal characteristics after the iteration
@@ -37,14 +38,14 @@ section Filter
 variable {O Q B R H : ZFSet.{u}} {N K : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel K]
 
 /-- A filter of the extension that meets the dense sets of the model. -/
-private structure Generic (N K : Set ZFSet.{u}) (O R H : ZFSet.{u}) : Prop where
+structure Generic (N K : Set ZFSet.{u}) (O R H : ZFSet.{u}) : Prop where
   mem : H ∈ K
   sub : H ⊆ O
   dir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R
   gen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D
 
 /-- The generic set of a stage is not split by a set of the model. -/
-private theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R ∈ N)
+theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R ∈ N)
     (hNK : N ⊆ K) (hH : Generic N K O R H) :
     ∃ x ∈ powersetIn K ZFSet.omega, IsInfiniteSubOmega x ∧ ∀ A ∈ N, A ⊆ ZFSet.omega →
       IsInfiniteSubOmega (x ∩ A) → IsInfiniteSubOmega (x \ A) → False := by
@@ -55,14 +56,14 @@ private theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) 
   let x := ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ e) ZFSet.omega
   have hx : x ∈ K := by
     refine sep_mem' omega_mem ?_
-    definable_terms
+    zfdef
   refine ⟨x, (mem_powersetIn omega_mem).mpr ⟨hx, ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset,
     fun n hn ↦ ?_⟩, fun A hA hAω h1 h2 ↦ ?_⟩
   · have hn' := TransitiveModel.trans hω (ZFSet.omega_succ hn)
     let D := ZFSet.sep (fun η ↦ ∃ a ∈ ZFSet.omega.{u}, insert n n ⊆ a ∧ ZFSet.pair η a ∈ e) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hinf ξ hξ _ (ZFSet.omega_succ hn)
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -74,7 +75,7 @@ private theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) 
         ¬ a ∈ A)) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hdec A hA hAω ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -108,12 +109,12 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
   let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ZFSet.pair ξ s ∈ c) rndBinSeqs
   have hS : S ∈ K := by
     refine sep_mem' hQK ?_
-    definable_terms
+    zfdef
   have hmeets (T : ZFSet.{u}) (hT : T ∈ N) (hTn : IsNowhereDenseTree T) : ∃ t ∈ S, t ∉ T := by
     let D := ZFSet.sep (fun η ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair η t ∈ c ∧ ¬ t ∈ T) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hmeet T hT hTn.2 ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -128,7 +129,7 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
       ¬ ∃ θ ∈ O, ZFSet.pair θ η ∈ R ∧ ZFSet.pair θ ζ ∈ R) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       by_cases hcomp : ∃ θ ∈ O, ZFSet.pair θ ξ ∈ R ∧ ZFSet.pair θ ζ ∈ R
       · obtain ⟨θ, hθ, h1, h2⟩ := hcomp
@@ -163,7 +164,7 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
       let T := ZFSet.sep (fun s ↦ ¬ n ∈ dom s) rndBinSeqs
       have hT : T ∈ N := by
         refine sep_mem' hQ ?_
-        definable_terms
+        zfdef
       obtain ⟨s, hs, hsT⟩ := hmeets T hT ⟨ZFSet.sep_subset, fun r hr ↦ by
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
         obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)
@@ -237,7 +238,7 @@ theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
       ∃ x ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
         IsNowhereDenseTree T → ¬ InTreeBody x T := by
     obtain ⟨hgood, -⟩ := stageGood M hb hbf hβ (hbook β hβ)
-    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hβ hgood hG
+    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hR := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub (apply_mem_codomain hbf hβ)
       (genericSet_mem_genericExtension _ hK.toIsFilter)

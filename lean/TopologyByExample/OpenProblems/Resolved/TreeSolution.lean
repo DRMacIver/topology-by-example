@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.LuzinTree
 public import TopologyByExample.OpenProblems.Resolved.TreeSentence
 public import TopologyByExample.OpenProblems.Resolved.KurepaPairs
-import TopologyByExample.Forcing.Layer011
+import TopologyByExample.Forcing.Poset.Automorphism
 
 /-!
 # A compactum larger than the closures of its discrete subsets

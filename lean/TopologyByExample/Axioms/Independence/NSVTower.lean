@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.OCAZFC.Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!
@@ -15,8 +15,8 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 The forcing library expresses the Nyikos–Soukup–Veličković tower principle (`NSV`) by the closed
 first-order sentence `existsNSVTowerSentence` (`ExistsNSVTowerIn M`), and proves its full
-syntactic independence of ZFC using Model 6 (`exists_ctm_model6_nsv_ma_aleph1`, where `MA(ℵ₁)` and
-`NSV` hold together) and Model 8 (`exists_ctm_model8_oca_aleph1_ma_aleph1`, where `OCA(ℵ₁)` and
+syntactic independence of ZFC using Model 6 (`exists_ctm_nsv_ma_aleph1`, where `MA(ℵ₁)` and
+`NSV` hold together) and Model 8 (`exists_ctm_oca_aleph1_ma_aleph1`, where `OCA(ℵ₁)` and
 `MA(ℵ₁)` hold and `NSV` fails). Elsewhere `NSV` is the Lean proposition
 `TopologyByExample.OrdinalCombinatorics.ExistsNSVTower`.
 
@@ -29,7 +29,7 @@ This file proves that the two agree in the ambient universe `Set.univ : Set ZFSe
 
 What these bundles certify is the consistency or independence of the set-theoretic sentences; they
 do not certify the independence of any statement merely proved in Lean from those propositions
-(see `TopologyByExample.Forcing.Bridge.Basic`).
+(see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -240,12 +240,12 @@ theorem mem_codeNsvFinset_iff {C : Set TopologyByExample.OmegaOne}
   rw [codeNsvFinset, ZFSet.mem_range]
   exact ⟨fun ⟨⟨t, ht⟩, h⟩ => ⟨t, ht, h⟩, fun ⟨t, ht, h⟩ => ⟨⟨t, ht⟩, h⟩⟩
 
-theorem codeNsvFinset_mem_nsvFinSubsetsIn {C : Set TopologyByExample.OmegaOne}
+theorem codeNsvFinset_mem_finSubsetsIn {C : Set TopologyByExample.OmegaOne}
     (F : Finset (OrdinalCombinatorics.nsvTriples C)) :
     codeNsvFinset F ∈
-      nsvFinSubsetsIn (Set.univ : Set ZFSet.{0})
+      finSubsetsIn (Set.univ : Set ZFSet.{0})
         (nsvTriplesIn (Set.univ : Set ZFSet.{0}) (codeSpaceClub C)) := by
-  refine (mem_nsvFinSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, fun x hx => ?_, ?_⟩
+  refine (mem_finSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, fun x hx => ?_, ?_⟩
   · obtain ⟨t, -, rfl⟩ := mem_codeNsvFinset_iff.mp hx
     exact codeNsvTriple_mem t
   · rw [isFiniteIn_univ_iff]
@@ -364,11 +364,11 @@ def nsvPosetOrderIso (A : TopologyByExample.OmegaOne → Set ℕ)
       exact Set.disjoint_left.mp (h t₀ ht₀ t₁ ht₁)
         (zfNat_mem_codeSetNat_iff.mp hz₀) (zfNat_mem_codeSetNat_iff.mp hz₁)
   have hDecodeFin : ∀ (F : ZFSet.{0}),
-      F ∈ nsvFinSubsetsIn (Set.univ : Set ZFSet.{0})
+      F ∈ finSubsetsIn (Set.univ : Set ZFSet.{0})
           (nsvTriplesIn (Set.univ : Set ZFSet.{0}) (codeSpaceClub C)) →
       ∃ G : Finset (OrdinalCombinatorics.nsvTriples C), codeNsvFinset G = F := by
     intro F hF
-    obtain ⟨-, hFsub, hFfin⟩ := (mem_nsvFinSubsetsIn (Set.mem_univ _)).mp hF
+    obtain ⟨-, hFsub, hFfin⟩ := (mem_finSubsetsIn (Set.mem_univ _)).mp hF
     have hFin : (F : Set ZFSet.{0}).Finite := isFiniteIn_univ_iff.mp hFfin
     let S : Set (OrdinalCombinatorics.nsvTriples C) := {t | codeNsvTriple t ∈ F}
     have hSfin : S.Finite := hFin.preimage fun t₁ _ t₂ _ h => codeNsvTriple_injective h
@@ -384,8 +384,8 @@ def nsvPosetOrderIso (A : TopologyByExample.OmegaOne → Set ℕ)
   let toFun : OrdinalCombinatorics.nsvPoset A C → poset.Conditions := fun p =>
     ⟨ZFSet.pair (codeNsvFinset p.val.1) (codeNsvFinset p.val.2),
       (mem_nsvPoset_P (Set.mem_univ _) (Set.mem_univ _)).mpr
-        ⟨_, codeNsvFinset_mem_nsvFinSubsetsIn p.val.1,
-         _, codeNsvFinset_mem_nsvFinSubsetsIn p.val.2,
+        ⟨_, codeNsvFinset_mem_finSubsetsIn p.val.1,
+         _, codeNsvFinset_mem_finSubsetsIn p.val.2,
          rfl, (hDisjIff p.val.1 p.val.2).mpr p.property⟩⟩
   have hbij : Function.Bijective toFun := by
     constructor
@@ -480,11 +480,11 @@ def existsNSVTowerIndependentOfZFC :
   isSentence := isSentence_existsNSVTowerSentence
   faithful := satisfies_existsNSVTowerSentence_univ_iff
   model := by
-    obtain ⟨M, -, -, -, -, -, -, -, -, -, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+    obtain ⟨M, -, -, -, -, -, -, -, -, -, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
     exact ⟨M, satisfies_existsNSVTowerSentence.mpr hNSV⟩
   model_not := by
     obtain ⟨M, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hNotNSV⟩ :=
-      exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+      exists_ctm_oca_aleph1_ma_aleph1.{0}
     exact ⟨M, fun h => hNotNSV (satisfies_existsNSVTowerSentence.mp h)⟩
 
 /-- **Model 6 (`MA(ℵ₁) + NSV`)**: `MartinsAxiomKappa (Cardinal.aleph 1)` and
@@ -495,7 +495,7 @@ def model6MAAndNSVConsistentWithZFC :
   martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC.and
     existsNSVTowerIndependentOfZFC.toConsistentWithZFC
     (by
-      obtain ⟨M, hMA, -, -, -, -, -, -, -, -, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+      obtain ⟨M, hMA, -, -, -, -, -, -, -, -, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
       exact ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
         satisfies_existsNSVTowerSentence.mpr hNSV⟩)
 

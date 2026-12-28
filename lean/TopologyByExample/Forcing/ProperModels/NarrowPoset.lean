@@ -8,12 +8,9 @@ module
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
-import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Definability.Tail
 import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import all TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
 /-!
 # The poset which makes the old reals meagre as an iterand
@@ -141,10 +138,10 @@ theorem exists_isCopy_narrow : ∃ e ∈ V, IsCopy V ZFSet.omega FS L
     q = ZFSet.pair s Y ∧ x = s ∪ Y) Q.P (ZFSet.prod FS (powersetIn V ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2
-    definable_terms) hP (prod_mem hF hp)
+    zfdef) hP (prod_mem hF hp)
   have hm {x s Y : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s Y) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ Y ∈ powersetIn V ZFSet.omega ∧ x = s ∪ Y := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, Y', hY, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hY, hx⟩
@@ -213,8 +210,9 @@ theorem levels_binCode_mem (M : CTM.{u}) : levels (binCode M) ∈ M.carrier := b
       (∀ m ∈ ρ 1, m ∈ dom t) ∧ ∀ m ∈ dom t, m ∈ ρ 1 :=
     .bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2 (.mem_dom 0 1)).and
       (.ball_dom 0 (.mem 0 3))))
-  exact pairSep_mem ((h.toDefinablePred.spec_tail 2 (ν := fun | 0 => rndBinSeqs | _ => binCode M)
-    fun i ↦ by rcases i with _ | i <;> assumption).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
+  exact pairSep_mem ((DefinablePred.spec_tail h.toDefinablePred 2
+    (ν := fun | 0 => rndBinSeqs | _ => binCode M) fun i ↦ by
+      rcases i with _ | i <;> assumption).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
 
 section Spec
 

@@ -184,7 +184,7 @@ structure IsTree (κ E : ℕ) (σ : Stage) : Prop where
   unique : ∀ {u m t t'}, σ.S u → σ.dec u m t → σ.dec u m t' → t = t'
   light : ∀ {u m t}, σ.S u → σ.dec u m t → weight {s | s ∈ t.1} ≤ κ * 2⁻¹ ^ m
   level : ∀ {u m t q s v}, σ.S u → σ.dec u m t → (q, s, v) ∈ t.2 → m ≤ q ∧ v < Num.P q
-  width : ∀ {u m t}, σ.S u → σ.dec u m t → ∀ q ≥ E, ∀ w, (fib t q w).encard ≤ width E q
+  width : ∀ {u m t}, σ.S u → σ.dec u m t → ∀ q ≥ E, ∀ w, (fib t q w).encard ≤ maxWidth E q
   total : ∀ m, ∃ e, ∀ u, σ.S u → e ≤ u.length → ∃ t, σ.dec u m t
 
 /-- The requirements for a stage. -/
@@ -432,7 +432,7 @@ theorem Extends.rd_iff (h : Extends E' σ S' D' (σ.lv L)) {w : List ℕ} (hw : 
 
 /-- There is a rate for the tests of the next stage. -/
 theorem exists_width (E E' : ℕ) : ∃ E'' ≥ max E E', ∀ q ≥ E'',
-    MeasuredQSet.width E q + MeasuredQSet.width E' q ≤ MeasuredQSet.width E'' q :=
+    maxWidth E q + maxWidth E' q ≤ maxWidth E'' q :=
   ((narrow_width E).add (narrow_width E')).exists_le_width _
 
 private theorem fib_append (t₀ t₁ : Test) (q : ℕ) (w : Str) :
@@ -443,7 +443,7 @@ private theorem fib_append (t₀ t₁ : Test) (q : ℕ) (w : Str) :
 /-- **The next stage.** -/
 theorem Ok.step (h : σ.Ok κ E) (h' : Extends E' σ S' D' (σ.lv L)) (hL : σ.l ≤ L)
     (hκ : κ + 1 ≤ 2 ^ L) {E'' : ℕ} (hE : max E E' ≤ E'')
-    (hw : ∀ q ≥ E'', MeasuredQSet.width E q + MeasuredQSet.width E' q ≤ MeasuredQSet.width E'' q) :
+    (hw : ∀ q ≥ E'', maxWidth E q + maxWidth E' q ≤ maxWidth E'' q) :
     (σ.step B S' D' L).Ok (κ + 1) E'' where
   down := h'.down
   next := h'.next

@@ -5,11 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+public import TopologyByExample.Forcing.Cichon.FourModels
 public import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.Random.AvoidanceDense
+public import TopologyByExample.Forcing.Random.AvoidanceMeasure
+public import TopologyByExample.Forcing.Random.Complement
+public import TopologyByExample.Forcing.Random.ExhaustionSequence
+public import TopologyByExample.Forcing.Random.NullAvoidance
+public import TopologyByExample.Forcing.Random.Predense
+public import TopologyByExample.Forcing.Random.Sierpinski
+public import TopologyByExample.Forcing.Random.Uniformity
+import TopologyByExample.Forcing.Examples.StemForcing.Model
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
@@ -42,11 +49,11 @@ section Arithmetic
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- If `𝔠 ≤ ℵ₂`, there are at most `ℵ₂` countable sequences in `ℵ₂`. -/
-private theorem hasInjectionIn_omega_aleph2
+theorem hasInjectionIn_omega_aleph2
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
   by_cases hCH : CHIn M
-  · exact b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
+  · exact hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := powersetIn_mem hW
   have hWW := prod_mem hW hW
@@ -58,21 +65,6 @@ private theorem hasInjectionIn_omega_aleph2
       (hasInjectionIn_funsIn_powersetIn hW hW)
       (hasInjectionIn_trans (powersetIn_mem hWW) hP aleph2In_mem
         (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega) hc))
-
-/-- If `2^ℵ₁ ≤ ℵ₂`, there are at most `ℵ₂` sequences of length `ℵ₁` in `ℵ₂`. -/
-private theorem hasInjectionIn_aleph1_aleph2
-    (hc : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M)) :
-    HasInjectionIn M (funsIn M (aleph1In M) (aleph2In M)) (aleph2In M) := by
-  have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hP := powersetIn_mem h1
-  have h11 := prod_mem h1 h1
-  exact hasInjectionIn_trans (funsIn_mem h1 aleph2In_mem) (funsIn_mem h1 hP) aleph2In_mem
-    (hasInjectionIn_funsIn_of_codomain h1 aleph2In_mem hP (hasInjectionIn_cardSuccIn_powersetIn h1))
-    (hasInjectionIn_trans (funsIn_mem h1 hP) (powersetIn_mem h11) aleph2In_mem
-      (hasInjectionIn_funsIn_powersetIn h1 h1)
-      (hasInjectionIn_trans (powersetIn_mem h11) hP aleph2In_mem
-        (hasInjectionIn_powersetIn_of_hasInjectionIn h11 h1
-          (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)) hc))
 
 /-- The poset adding `ℵ₂` random reals has size at most `ℵ₂` when `𝔠 ≤ ℵ₂`. -/
 private theorem randomPoset_card_le
@@ -99,21 +91,12 @@ private theorem randomPoset_card_le
       (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
 
 /-- A ccc poset of size `ℵ₂` has at most `ℵ₂` antichains when `𝔠 ≤ ℵ₂`. -/
-private theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
+theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
     (hP : HasInjectionIn M P.P (aleph2In M))
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
-    HasInjectionIn M (antichainsIn M P) (aleph2In M) := by
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2 : aleph2In M ∈ M := aleph2In_mem
-  have hA := antichainsIn_mem P
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hccc h2 he hei
-  have hF := funsIn_mem hW (insert_mem h2 h2)
-  exact hasInjectionIn_trans hA hD h2 (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF h2 (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF (funsIn_mem hW h2) h2
-        (b3_ch_ccc_funs_k1_inj h2 (b3_card_insert_self_inj h2 (omega_subset_alephNatIn 2)))
-        (hasInjectionIn_omega_aleph2 hc)))
+    HasInjectionIn M (antichainsIn M P) (aleph2In M) :=
+  hasInjectionIn_antichains_of_countable_power aleph2In_mem isCardinalIn_aleph2In
+    (omega_subset_alephNatIn 2) (hasInjectionIn_omega_aleph2 hc) P hccc hP
 
 end Arithmetic
 
@@ -136,7 +119,7 @@ theorem randomAleph2_continuum
     exact randomPoset_adds_kappa_reals M _ _ (hasInjectionIn_infinite_ord_prod_omega aleph2In_mem
       isOrdinal_aleph2In (omega_subset_alephNatIn 2)) hG
   · rw [h2]
-    exact b3_ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
+    exact ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
       (hasInjectionIn_omega_aleph2 hc) (randomPoset_card_le hc) hG
 
 /-- After adding `ℵ₂` random reals to a model of `𝔠 ≤ ℵ₂`, the equation `2^ℵ₁ = 𝔠` holds
@@ -164,7 +147,7 @@ theorem randomAleph2_power_iff
     obtain ⟨e, he, hei⟩ := hasInjectionIn_trans hF (funsIn_mem h1 h2) h2
       (hasInjectionIn_funsIn_of_codomain h1 hA h2
         (antichains_card_le _ hccc (randomPoset_card_le hc) hc))
-      (hasInjectionIn_aleph1_aleph2 hp)
+      (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 hp)
     have hle : HasInjectionIn N (powersetIn N (aleph1In N)) (aleph2In N) := by
       rw [h1e, h2e]
       exact hasInjectionIn_trans (powersetIn_mem (hs h1)) (hs hF) (hs h2)
@@ -226,7 +209,7 @@ theorem exists_random_extension (M : CTM.{u})
     randomPoset_boundingNumberEqAleph1In_iff M _ _ hG,
     randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG, randomAleph2_power_iff M hG hc⟩
 
-private theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
     (hc : ContinuumEqAleph2In M) : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M) ↔
       PowerAleph1EqContinuumIn M :=
   ⟨fun h ↦ hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
@@ -238,7 +221,7 @@ private theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
 theorem exists_ctm_random_over_large_bounding :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hS, -, -, hc, hp, -, -, hb, -⟩ := exists_ctm_model7a_st_ma_sigma_centred.{u}
+  obtain ⟨M, hS, -, -, hc, hp, -, -, hb, -⟩ := exists_ctm_st_ma_sigma_centred.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
@@ -248,7 +231,7 @@ theorem exists_ctm_random_over_large_bounding :
 theorem exists_ctm_random_over_large_bounding_large_power :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hS, -, hb, hc, -, hp, -⟩ := exists_ctm_model7b_st_not_s1_large_2aleph1.{u}
+  obtain ⟨M, hS, -, hb, hc, -, hp, -⟩ := exists_ctm_st_not_s1_large_2aleph1.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
@@ -258,7 +241,7 @@ theorem exists_ctm_random_over_large_bounding_large_power :
 theorem exists_ctm_random_over_cohen :
     ∃ N : CTM.{u}, RandomProfile N ∧ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, -, hc, hp, -, -, hS, hb, hd, -⟩ := exists_ctm_model2_cohen_cichon_profile.{u}
+  obtain ⟨M, -, hc, hp, -, -, hS, hb, hd, -⟩ := exists_ctm_cohen_cichon_profile.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, hbN.mpr hb, fun h ↦ hd (hdN.mp h),
     hpN.mpr ((power_iff_of_continuum hc).mpr hp)⟩

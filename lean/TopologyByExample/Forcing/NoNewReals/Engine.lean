@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!
@@ -96,10 +97,10 @@ theorem exists_lower {a F : ℕ → ZFSet.{u}} (hR : R ∈ V)
 
 /-- Finite sets of pairs of a tree and a countable binary sequence. -/
 @[expose] def fbr (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod (trees V) (binPairs V))
+  finSubsetsIn V (ZFSet.prod (trees V) (binPairs V))
 
 /-- The set `fbr V` belongs to the model. -/
-theorem fbr_mem : fbr V ∈ V := b3FinSubsetsIn_mem (prod_mem trees_mem binPairs_mem)
+theorem fbr_mem : fbr V ∈ V := finSubsetsIn_mem (prod_mem trees_mem binPairs_mem)
 
 /-- The defining property of `fbr V`. -/
 theorem mem_fbr : B ∈ fbr V ↔ B ⊆ ZFSet.prod (trees V) (binPairs V) ∧ Set.Finite {x | x ∈ B} :=
@@ -110,7 +111,7 @@ theorem fbr_of_fins (hs : s ∈ fins V) : s ∈ fbr V := by
   obtain ⟨h, hf⟩ := mem_fins.mp hs
   refine mem_fbr.mpr ⟨fun c hc ↦ ?_, hf⟩
   obtain ⟨T, hT, x, hx, rfl⟩ := mem_nodes.mp (h hc)
-  exact ZFSet.pair_mem_prod.mpr ⟨hT, (pair_mem_sep.mp (h hc)).2.1⟩
+  exact ZFSet.pair_mem_prod.mpr ⟨hT, (pair_mem_pairSep.mp (h hc)).2.1⟩
 
 /-- Being free is a bounded relation. -/
 theorem pureDelta0_keeps (t δ p B : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
@@ -173,7 +174,7 @@ theorem exists_good_run (hA : A ∈ V) (hAc : A ⊆ conds V) (hδ : δ ∈ V) (h
   let T := insert ∅ (W ∪ 𝒴)
   have hU := union_mem hW h𝒴
   have hT : T ∈ V := insert_mem (empty_mem V) hU
-  have hTc := insert_countable (empty_mem V) hU (isCountableIn_union hW h𝒴 hWc h𝒴c)
+  have hTc := isCountableIn_insert (empty_mem V) hU (isCountableIn_union hW h𝒴 hWc h𝒴c)
   have hSd : Definable3 V (Step A W 𝒴 H) := by
     -- `C = 0`, `q = 1`, `B = 2`, `p = 3`, `w = 4`, `x = 5`, `y = 6`, `𝒴 = 7`
     have hR := PureDelta0.bex_pair 1 (.bex_pair 4 ((pureDelta0_condLe 1 3).and
@@ -189,7 +190,7 @@ theorem exists_good_run (hA : A ∈ V) (hAc : A ⊆ conds V) (hδ : δ ∈ V) (h
     have h₂ := DefinablePred.bex_const trans hA ((hP.reindex (fun | 0 => 3 | _ => 0)).and
       (hH.reindex (fun | 0 => 1 | _ => 0)))
     exact (h₁.and ((hW'.reindex (fun _ ↦ 0)).imp h₂)).of_iff fun _ _ ↦ Iff.rfl
-  have hSm {p B} : ZFSet.pair p B ∈ 𝒮 ↔ p ∈ A ∧ B ∈ fbr V ∧ Keeps V δ p B := pair_mem_sep
+  have hSm {p B} : ZFSet.pair p B ∈ 𝒮 ↔ p ∈ A ∧ B ∈ fbr V ∧ Keeps V δ p B := pair_mem_pairSep
   obtain ⟨f, hf, hfA, x, v, hran, hxA, hx0, hxR, hv⟩ := exists_run h𝒮 (hSm.mpr ⟨hp, hB, hpB⟩) hT
     hTc (ZFSet.mem_insert _ _) hSd fun w _ x hx ↦ by
       obtain ⟨p, -, B, -, rfl, -⟩ := ZFSet.mem_pairSep.mp hx

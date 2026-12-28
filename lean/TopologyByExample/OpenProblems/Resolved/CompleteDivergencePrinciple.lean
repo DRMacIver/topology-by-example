@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceTest
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Bridge.Basic
 
 /-!
 # An internal principle for Dow's example

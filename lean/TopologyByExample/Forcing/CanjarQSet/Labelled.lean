@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Bounding
+public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Unbounded families with labels
@@ -41,11 +38,6 @@ open TransitiveModel CanjarIteration
 @[expose] def At (F D y n v : ZFSet.{u}) : Prop :=
   ∃ O ∈ F, (∀ k ∈ O, k ∉ y) ∧ ZFSet.pair n (ZFSet.pair v O) ∈ D
 
-/-- The section of `B` at `ρ` meets the relation `P` infinitely often. -/
-@[expose] def Hits (B ρ : ZFSet.{u}) (P : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u},
-    P n v ∧ ZFSet.pair ρ (ZFSet.pair n v) ∈ B
-
 /-- For every code in the model, one section of `B` meets infinitely often all the relations
 given by labels for which the relation is total. -/
 @[expose] def LabelledUnbounded (N : Set ZFSet.{u}) (O B Z F : ZFSet.{u}) : Prop :=
@@ -53,17 +45,6 @@ given by labels for which the relation is total. -/
     Hits B ρ (At F D y)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B Z F : ZFSet.{u}}
-
-/-- Larger sections meet the same relations. -/
-theorem Hits.up {ξ η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop} (hB : Increasing O B)
-    (hξ : ξ ∈ O) (hη : η ∈ O) (hlt : ξ ∈ η) (h : Hits B ξ P) : Hits B η P := by
-  intro m hm
-  obtain ⟨k, hk, hkB⟩ := hB ξ hξ η hη hlt
-  obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨b, rfl⟩ := mem_omega_iff.mp hk
-  obtain ⟨n, hn, hmn, v, hv, hP, h⟩ := h _ (zfNat_mem_omega (max a b))
-  exact ⟨n, hn, (zfNat_subset_iff.mpr (le_max_left a b)).trans hmn, v, hv, hP,
-    hkB n hn ((zfNat_subset_iff.mpr (le_max_right a b)).trans hmn) v h⟩
 
 /-- An unbounded family catches the rows, with labels. -/
 theorem LabelledUnbounded.catches {N₀ : Set ZFSet.{u}} [TransitiveModel N₀]
@@ -81,7 +62,7 @@ theorem LabelledUnbounded.catches {N₀ : Set ZFSet.{u}} [TransitiveModel N₀]
         (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F))
   have hD : D ∈ N := by
     refine sep_mem' (prod_mem hω (prod_mem hω hF)) ?_
-    definable_terms
+    zfdef
   obtain ⟨ρ, hρ, hD'⟩ := h D hD
   obtain ⟨η, y, hηy, hρη⟩ := hu ρ hρ
   obtain ⟨hη, hy⟩ := ZFSet.pair_mem_prod.mp (hYs hηy)
@@ -127,7 +108,7 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
       ∀ n ∈ ZFSet.omega.{u}, k ⊆ n → ∀ v ∈ ZFSet.omega.{u}, At F D y n v →
         ZFSet.pair ξ (ZFSet.pair n v) ∉ B) := by
     unfold Definable2 At
-    definable_terms
+    zfdef
   obtain ⟨k, hk, hu⟩ := exists_unbounded_piece hω isCountableIn_omega h1 hR
     (fun β hβ ↦ ⟨insert β β, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
     fun ξ hξ ↦ by
@@ -143,16 +124,42 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
         ZFSet.pair ξ (ZFSet.pair n v) ∉ B) (aleph1In N) Z
   have hY : Y ∈ N := pairSep_mem (by
     unfold Definable2 At
-    definable_terms) h1 hZ
+    zfdef) h1 hZ
   obtain ⟨η, y, hηy, e, he, hc⟩ := h k hk Y hY (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, hξ, ⟨y, hy, h⟩, hβξ⟩ := hu β hβ
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
   obtain ⟨n, hn, hkn, h2, -⟩ := (ZFSet.mem_sep.mp he).2
-  obtain ⟨-, -, ht, -⟩ := Filling.pair_mem_pairSep.mp hηy
+  obtain ⟨-, -, ht, -⟩ := pair_mem_pairSep.mp hηy
   obtain ⟨v, hv, U, hU, hUy, hUD⟩ := ht n hn
   obtain ⟨ξ, y', h3, h4, h5⟩ := hc U hU hUy _ (h2 v hv)
-  exact (Filling.pair_mem_pairSep.mp h3).2.2.2 n hn hkn v hv ⟨U, hU, h5, hUD⟩ h4
+  exact (pair_mem_pairSep.mp h3).2.2.2 n hn hkn v hv ⟨U, hU, h5, hUD⟩ h4
+
+/-- Keeping the empty label suffices for ordinary unboundedness. -/
+theorem LabelledUnbounded.unbounded {N : Set ZFSet.{u}} [TransitiveModel N]
+    {O B Z F : ZFSet.{u}} (h : LabelledUnbounded N O B Z F)
+    (hZ : ∅ ∈ Z) (hF : ∅ ∈ F) : Unbounded N O B := by
+  intro D hD htot
+  have hw : ZFSet.omega.{u} ∈ N := omega_mem
+  have hF0 : ({∅} : ZFSet.{u}) ∈ N := singleton_mem (empty_mem _)
+  have hD' : ZFSet.sep (fun x ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
+      x = ZFSet.pair n (ZFSet.pair v ∅) ∧ ZFSet.pair n v ∈ D)
+        (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega {∅})) ∈ N := by
+    have h0 := empty_mem N
+    refine sep_mem' (prod_mem hw (prod_mem hw hF0)) ?_
+    zfdef
+  obtain ⟨ρ, hρ, h⟩ := h _ hD'
+  refine ⟨ρ, hρ, fun m hm ↦ ?_⟩
+  obtain ⟨n, hn, hmn, v, hv, ⟨U, -, -, hU⟩, hB⟩ := h ∅ hZ (fun n hn ↦ by
+    obtain ⟨v, hv, h⟩ := htot n hn
+    exact ⟨v, hv, ∅, hF, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
+      ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr
+        ⟨hv, ZFSet.mem_singleton.mpr rfl⟩⟩, n, hn, v, hv, rfl, h⟩⟩) m hm
+  obtain ⟨-, n', -, v', -, he, h⟩ := ZFSet.mem_sep.mp hU
+  obtain ⟨h2, he⟩ := ZFSet.pair_inj.mp he
+  obtain ⟨h3, -⟩ := ZFSet.pair_inj.mp he
+  subst h2 h3
+  exact ⟨n, hn, hmn, v, hv, h, hB⟩
 
 end TopologyByExample.Forcing.CanjarQSet

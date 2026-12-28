@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Early
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Stages
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Early
 
 /-!
 # Bounding witness stages for countable tests

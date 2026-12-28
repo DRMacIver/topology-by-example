@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.RandomGuess.Stage
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.TestSystems.Basic
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The system of tests given by a point and a set of strings
@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomGuess
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet PPointLimit Encodable
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet Encodable
 open scoped ENNReal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {y : ℕ → Bool} {S : Set Str} {d : ZFSet.{u}}
@@ -41,16 +41,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {y : ℕ → Bool} {S : Set Str
 /-- Different sets of natural numbers give different sets. -/
 theorem natSet_injective : Function.Injective natSet.{u} := fun S T h ↦ Set.ext fun n ↦ by
   rw [← zfNat_mem_natSet.{u} (S := S), h, zfNat_mem_natSet]
-
-/-- Pairs in a set of pairs given by a relation. -/
-theorem pair_mem_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b A B : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep P A B ↔ a ∈ A ∧ b ∈ B ∧ P a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨_, h₁, _, h₂, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨h₁, h₂, h⟩
-  · exact fun ⟨h₁, h₂, h⟩ ↦ ⟨_, h₁, _, h₂, rfl, h⟩
 
 /-- The members of the list with a given code. -/
 def listSet (a : ℕ) : Set Str := {s | ∃ l : List Str, encode l = a ∧ s ∈ l}
@@ -146,7 +136,7 @@ theorem isIn_tests (hy : {i | y i = true} ∈ reals V) (hS : Ar (reals V) fun s 
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
     have key : (∃ q ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat a) (zfNat n)) q ∈ φ ∧
         P (natSet ∅) (natSet ∅) q) ↔ weight (listSet a) ≤ 2⁻¹ ^ n := by
-      simp only [exists_nat, hp, exists_eq_left, h _ _ h0 h0, ← le_iff]
+      simp only [exists_mem_omega, hp, exists_eq_left, h _ _ h0 h0, ← le_iff]
       constructor
       · rintro ⟨p, hp, hle⟩
         obtain rfl : p = (a, n) := by simpa [decode_prod_val, eq_comm] using hp

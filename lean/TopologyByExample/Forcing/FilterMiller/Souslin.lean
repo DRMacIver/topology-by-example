@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+import TopologyByExample.Forcing.Definability.Tail
 
 /-!
 # The forcing with big families preserves Souslin trees
@@ -36,7 +38,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {T E x : ZFSet.{u}} {p q d : Pr
 theorem ev_pick_set {A : ZFSet.{u}} (hA : A ∈ V) {R : Pre → Finset ℕ → ZFSet.{u} → Prop}
     (hR : DefinablePred V (fun ρ ↦ R (dp (ρ 1)) (de (Finset ℕ) (ρ 2)) (ρ 0))) :
     Ev V (fun N ↦ ∀ p t, cd p ∈ N → (∃ y ∈ A, R p t y) → ∃ y ∈ N, y ∈ A ∧ R p t y) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   obtain ⟨T, hT, h⟩ := code_sections (V := V) (domains := [powersetIn V (finSeqs ZFSet.omega),
     ZFSet.omega]) hA (by simp [powersetIn_mem hF, omega_mem])
     (R := fun ν ↦ R (dp (ν 1)) (de (Finset ℕ) (ν 2)) (ν 0)) hR
@@ -152,10 +154,10 @@ theorem exists_bounded (M : CTM.{u}) (hT : T ∈ M.carrier)
       obtain ⟨d, hd, h, h'⟩ := h
       exact ⟨d, hd, hE.up _ _ _ hy h hxy, h'⟩
     have hputs' : DefinablePred M.carrier (fun ρ ↦ Puts M.carrier E p' t (ρ 0)) := by
-      have h := hputs.fix (ρ := fun | 0 => cd p' | _ => en t) (by
+      have h := DefinablePred.spec_tail hputs 1 (ν := fun | 0 => cd p' | _ => en t) (by
         rintro (_ | _)
         · exact hcl.trans hp'
-        · exact trans omega_mem (en_mem_omega t)) 1
+        · exact trans omega_mem (en_mem_omega t))
       refine h.of_iff fun ρ _ ↦ ?_
       change Puts M.carrier E (dp (cd p')) (de (Finset ℕ) (en t)) (ρ 0) ↔ _
       rw [dp_cd, de_en]

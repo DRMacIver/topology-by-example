@@ -5,8 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Syntax
-public import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.Cardinals.Countable
 
 /-!
 # A first-order form of simultaneous splitting

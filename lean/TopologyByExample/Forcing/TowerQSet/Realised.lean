@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.TowerQSet.Model
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

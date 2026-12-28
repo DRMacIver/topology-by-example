@@ -5,9 +5,22 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer043
 public import Mathlib.SetTheory.ZFC.Basic
-import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer043
+import TopologyByExample.Forcing.Random.Bounding
+import TopologyByExample.Forcing.Random.BoundingTree
+import TopologyByExample.Forcing.Random.ChainCondition
+import TopologyByExample.Forcing.Random.Counting
+import TopologyByExample.Forcing.Random.Definable
+import TopologyByExample.Forcing.Random.Exhaustion
+import TopologyByExample.Forcing.Random.Levels
+import TopologyByExample.Forcing.Random.Merge
+import TopologyByExample.Forcing.Random.Model
+import TopologyByExample.Forcing.Random.Poset
+import TopologyByExample.Forcing.Random.Pullback
+import TopologyByExample.Forcing.Random.Reals
+import TopologyByExample.Forcing.Random.Supports
+import TopologyByExample.Forcing.Random.TreeMeasure
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer044`
@@ -170,7 +183,7 @@ theorem resolution_of_splitting (h : SplittingNumberEqAleph1In M) : HasResolutio
 
 /-- In Model 9 the compact resolution witnesses failure of the cube-image sentence. -/
 theorem model9_refutes : ∃ N : CTM.{0}, ¬ Satisfies N.carrier sentence := by
-  obtain ⟨N, -, -, -, -, -, hpow, -, -, hs, -⟩ := exists_ctm_model9_random_aleph2.{0}
+  obtain ⟨N, -, -, -, -, -, hpow, -, -, hs, -⟩ := exists_ctm_random_aleph2.{0}
   exact ⟨N, not_satisfies_sentence_of_resolution hpow (resolution_of_splitting hs)⟩
 
 /-- The CH model and Model 9 disagree on the topological sentence. -/

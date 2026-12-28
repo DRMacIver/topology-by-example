@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.SouslinTree
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.SouslinTree
 import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Profiles
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.WeissCountablyCompact
-import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # A small Efimov compactum together with a binary Souslin tree

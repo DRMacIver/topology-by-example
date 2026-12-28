@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureModel.Interface
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CreatureModel.Covering
+public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureModel.LocalTests
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 
 /-!
 # The iteration of splitting posets with another iterand
@@ -50,9 +50,7 @@ structure IsLocalizing (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   localizes : Supplies T fun N Q ↦ ∀ H (hH : IsGeneric Q H),
     LocalizesIn F.𝒲 F.𝓑 N.carrier (N.extend Q hH).carrier
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- The iterands of `T` can be used at the stages without a task, and they preserve the sets of
 intervals which are closed under shrinking. -/
@@ -67,9 +65,8 @@ theorem withSplitting_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pr
     (h : Supplies (F.E.spec hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (F.withSplitting hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ tasks M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (F.withSplitting hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- At a stage with a task the iterand is the splitting poset. -/
 theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
@@ -78,10 +75,7 @@ theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In 
     (csIterStageQ M (F.withSplitting hb T) hβ).eval hK =
       F.E.stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hd).mpr ⟨h0, h1⟩
-  refine F.E.eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
+  exact F.E.eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 namespace IsLocalizing
 
@@ -96,13 +90,9 @@ theorem allPic : AllPic (F.withSplitting hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem small_conditions (hCH : CHIn M.carrier) :
     (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withSplitting, mix, ite_eq_left h]
-    exact F.E.names_small hcc hs F.small F.size
-  · simp only [withSplitting, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hT.allPic hb).aleph2CC hCH)
+    (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small) _ _
 
 /-- The family avoids slaloms at all stages of the iteration. -/
 theorem avoiding {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
@@ -110,7 +100,7 @@ theorem avoiding {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (ale
     CreatureQSet.Avoiding (M.extend _ hG).carrier F.s' F.x := by
   have hprop := (hT.allPic hb).proper
   refine F.avoiding_extend (subset_genericExtension _ hG.one_mem)
-    (PartitionForcing.iter_aleph1 hprop hβ hG)
+    (ProperIteration.iter_aleph1 hprop hβ hG)
     (localizesIn_iteration F.bound_width F.bound_pow ⟨_, F.bound_P⟩ hprop (fun γ hγ K hK H hH ↦
       F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.localizes N hN hd hg)
         hT.localizes hγ hK H hH)
@@ -127,57 +117,21 @@ theorem splits (hCH : CHIn M.carrier)
     ∃ D ∈ (M.extend _ hG).carrier, Splits (aleph1In M.carrier) F.x D Y := by
   have hAll := hT.allPic hb
   have hprop := hAll.proper
-  have h1 := aleph1In_mem (M := M.carrier)
-  have h2 := aleph2In_mem (M := M.carrier)
-  have hs0 : ({∅} : ZFSet.{u}) ∈ M.carrier := singleton_mem (empty_mem M.carrier)
-  have hp0 := prod_mem h1 hs0
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hsm {i} (hi : i ∈ aleph1In M.carrier) : i ∈ PartitionForcing.Small M.carrier :=
-    ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
-      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-  have hX : ZFSet.prod (ZFSet.sep (· ∈ Y) (aleph1In M.carrier)) {∅} ∈ (M.extend _ hG).carrier :=
-    prod_mem (sep_mem_of_definable (by zfdef) (hsub h1)) (hsub hs0)
-  have hinj : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) {∅})
-      (aleph1In M.carrier) := by
-    refine hasInjectionIn_trans hp0 (prod_mem h1 h1) h1 (hasInjectionIn_of_subset hp0 ?_)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
-    intro z hz
-    obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mp hx ▸
-      omega_subset_alephNatIn 1 ZFSet.omega_zero⟩
-  obtain ⟨E, hE, ⟨-, hE1⟩, α, hα, hEY⟩ := exists_taskName (hAll.aleph2CC hCH)
-    (hT.small_conditions hb hCH) hG hp0 (fun z hz ↦ by
-      obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-      exact small_pair (hsm hi) (ZFSet.mem_singleton.mp hx ▸ small_empty)) hinj hX
-  have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
-  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
-  have hK := PartitionForcing.generic_upTo hG hβ
-  let P := csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := PartitionForcing.upTo (S := F.withSplitting hb T) β G
-  have hen : entry b β = insert ∅ E := entry_eq (isFunction_of_isFunc hbf) hbβ
-  have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
-  have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
-    have : ({p} : ZFSet.{u}) ∈ ZFSet.pair p (ZFSet.pair i ∅) := ZFSet.mem_pair.mpr (.inl rfl)
-    exact ZFSet.notMem_empty _ (h ▸ this)
-  have ht {i} (hi : i ∈ aleph1In M.carrier) :
-      i ∈ target (aleph1In M.carrier) (entry b β) (genericSet P K) ↔ i ∈ Y := by
-    refine (ZFSet.mem_sep.trans (and_iff_right hi)).trans ?_
-    have := hEY β hβ hαβ (ZFSet.pair i ∅)
-      (ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mpr rfl⟩)
-    rw [ZFSet.pair_mem_prod, ZFSet.mem_sep] at this
-    simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
-    rw [this, hen]
-    exact exists_congr fun p ↦ and_congr hgK (ZFSet.mem_insert_iff.trans (or_iff_right hpair))
-  obtain ⟨H, hH, hsubW⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hAll.aleph2CC hCH)
+    (hT.small_conditions hb hCH) hG hY
+  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs c hc α hα
+  obtain rfl := entry_eq (isFunction_of_isFunc hbf) hbβ
+  have hK := ProperIteration.generic_upTo hG hβ
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
   have hev := F.eval_task hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
-    (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
-    (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) hK
+    (fun h ↦ ZFSet.notMem_empty _ (h ▸ h0)) hc1 hK
   revert hH
   rw [hev]
   intro hH hsubW
-  obtain ⟨D, hD, hs⟩ := F.splits (M.extend P hK) _ _ _ (PartitionForcing.iter_aleph1 hprop _ hK)
+  obtain ⟨D, hD, hs⟩ := F.splits (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
     (hT.avoiding hb _ hK) H hH
-  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦ (h a ha).trans (ht hi)⟩
+  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦
+    (h a ha).trans (hcY β hβ hαβ i hi)⟩
 
 /-- If CH fails in the last model of the mixed iteration over a model of GCH, then this model has an
 uncountable `Q`-set, `cov(ℳ) = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`. -/
@@ -194,7 +148,7 @@ theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
   have hAll := hT.allPic hb
   have hprop := hAll.proper
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   have hx := F.family.extend hsub h1
   have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
     aleph1In_mem h
@@ -205,6 +159,14 @@ theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
         (hT.small_conditions hb hCH) hG) hc⟩
   obtain ⟨a, -, ha⟩ := hx.val l hl j
   exact ⟨a, (ha _).mpr rfl⟩
+
+omit hT in
+/-- Two iterations of localizing posets can be mixed. -/
+theorem mix {A B : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}} (hE : E ∈ M.carrier)
+    (hA : F.IsLocalizing A) (hB : F.IsLocalizing B) : F.IsLocalizing (mix A B hE) where
+  pic := supplies_mix _ hA.pic hB.pic
+  localizes := supplies_mix _ hA.localizes hB.localizes
+  small := .mix _ hA.small hB.small
 
 end IsLocalizing
 
@@ -236,7 +198,7 @@ theorem last_model (hGCH : GCHIn M.carrier)
     refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
     rw [F.eval_task hb hf hβ hβb tag_ne_empty
       (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
-    exact F.meagre (M.extend _ hK) _ _ _ (PartitionForcing.iter_aleph1 hprop _ hK)
+    exact F.meagre (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
       (hT.avoiding hb _ hK)
   obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
   obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hprop isLimitOrdinal_aleph2In.2.2 hpM hp

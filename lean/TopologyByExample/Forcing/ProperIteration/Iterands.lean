@@ -5,13 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Sacks.Spec
+import TopologyByExample.Forcing.Laver.DominatingReal
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
-import all TopologyByExample.Forcing.Sacks.Cardinals
+import TopologyByExample.Forcing.Sacks.ThinTrees
 
 /-!
 # Laver, Miller, Sacks and Mathias forcing as iterands
@@ -73,42 +75,21 @@ theorem addsReal_of_function {N : CTM.{u}} {Q : ForcingPoset N.carrier}
   exact sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.pair_mem 1 0 3)).toDefinable1
     (M := N.carrier) [x, c] (by simp [hx, hc])).of_iff fun _ _ ↦ Iff.rfl) hww
 
-/-- Posets with the same conditions, order and greatest element are equal. -/
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : ForcingPoset V}
-    (h₁ : Q.P = Q'.P) (h₂ : Q.le = Q'.le) (h₃ : Q.one = Q'.one) : Q = Q' := by
-  cases Q; cases Q'
-  simp only at h₁ h₂ h₃
-  subst h₁ h₂ h₃
-  rfl
-
 /-- The Laver iterand is Laver forcing. -/
-theorem supplies_laver : Supplies (laverIterSpec M) fun N Q ↦ Q = laverPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_laverStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_laverStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_laver : Supplies (laverIterSpec M) fun N Q ↦ Q = laverPoset N.carrier :=
+  (laverDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Miller iterand is Miller forcing. -/
-theorem supplies_miller : Supplies (millerIterSpec M) fun N Q ↦ Q = millerPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_millerStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_millerStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_miller : Supplies (millerIterSpec M) fun N Q ↦ Q = millerPoset N.carrier :=
+  (millerDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Sacks iterand is Sacks forcing. -/
-theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_sacksStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_sacksStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N.carrier :=
+  (sacksDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Mathias iterand is Mathias forcing. -/
-theorem supplies_mathias :
-    Supplies (mathiasIterSpec M) fun N Q ↦ Q = mathiasPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_mathiasStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_mathiasStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_mathias : Supplies (mathiasIterSpec M) fun N Q ↦ Q = mathiasPoset N.carrier :=
+  (mathiasDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 section Pic
 
@@ -134,6 +115,26 @@ theorem isPicIn_mathias : IsPicIn V (mathiasPoset V) :=
 
 end Pic
 
+/-- The iterands of the Laver iteration satisfy the isomorphism condition. -/
+theorem allPic_laver : AllPic (laverIterSpec M) :=
+  (supplies_laver.mono (Φ := fun N Q ↦ Q = laverPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_laver).stage
+
+/-- The iterands of the Mathias iteration satisfy the isomorphism condition. -/
+theorem allPic_mathias : AllPic (mathiasIterSpec M) :=
+  (supplies_mathias.mono (Φ := fun N Q ↦ Q = mathiasPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_mathias).stage
+
+/-- The iterands of the Miller iteration satisfy the isomorphism condition. -/
+theorem allPic_miller : AllPic (millerIterSpec M) :=
+  (supplies_miller.mono (Φ := fun N Q ↦ Q = millerPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_miller).stage
+
+/-- The iterands of the Sacks iteration satisfy the isomorphism condition. -/
+theorem allPic_sacks : AllPic (sacksIterSpec M) :=
+  (supplies_sacks.mono (Φ := fun N Q ↦ Q = sacksPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_sacks).stage
+
 variable (N : CTM.{u})
 
 /-- Laver forcing adds a real. -/
@@ -148,9 +149,12 @@ theorem addsReal_miller : AddsReal N (millerPoset N.carrier) :=
     isFunc_millerReal hH, millerReal_not_mem_ground hH⟩
 
 /-- Sacks forcing adds a real. -/
-theorem addsReal_sacks : AddsReal N (sacksPoset N.carrier) := fun _ hH ↦
-  let ⟨h, hn⟩ := sacks_generic_new_subset N hH
-  ⟨_, h, ZFSet.sep_subset, hn⟩
+theorem addsReal_sacks : AddsReal N (sacksPoset N.carrier) :=
+  addsReal_of_function fun _ hH ↦ by
+    obtain ⟨y, hy, hf, hn⟩ := sacks_exists_new_point N hH
+    refine ⟨y, hy, ⟨fun z hz ↦ ?_, hf.2⟩, hn⟩
+    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb⟩
 
 /-- Mathias forcing adds a real. -/
 theorem addsReal_mathias : AddsReal N (mathiasPoset N.carrier) :=

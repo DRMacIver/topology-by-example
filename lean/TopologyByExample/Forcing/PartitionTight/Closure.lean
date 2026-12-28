@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Computability.PartrecCode
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
-public import Mathlib.Computability.PartrecCode
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Closure of elementary submodels under bounded definitions
@@ -131,7 +132,7 @@ theorem ball (ht : BTerm N t) {Q : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (h : BDef N (fun ρ ↦ Q (ρ 0) (fun i ↦ ρ (i + 1)))) : BDef N (fun ρ ↦ ∀ x ∈ t ρ, Q x ρ) :=
   (bex ht (Q := fun x ρ ↦ ¬ Q x ρ) h.not).not.of_iff fun _ ↦ by simp
 
-private theorem atom {A : ℕ → ℕ → ℕ → ℕ → (ℕ → ZFSet.{u}) → Prop}
+theorem atom {A : ℕ → ℕ → ℕ → ℕ → (ℕ → ZFSet.{u}) → Prop}
     {B : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (hA : ∀ i j k l, PureDelta0 (A i j k l)) (hB : ∀ i j k l ρ, A i j k l ρ ↔
       B (ρ i) (ρ j) (ρ k) (ρ l)) (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r)
@@ -187,6 +188,12 @@ theorem tripleMem (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r) (hc : BTerm
     · change _ ∈ ZFSet.pair _ _
       simp [ZFSet.pair]
     · exact ZFSet.mem_pair.mpr (.inr rfl)
+
+/-- Appending a value to a sequence is a bounded operation. -/
+theorem isSnoc (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r) :
+    BDef N (fun ρ ↦ t ρ = snoc (s ρ) (r ρ)) :=
+  BDef.atom (B := fun a b c _ ↦ a = snoc b c) (fun i j k _ ↦ PureDelta0.isSnoc j k i)
+    (fun _ _ _ _ _ ↦ Iff.rfl) ht hs hr ht
 
 end BDef
 
@@ -340,7 +347,7 @@ theorem primSet_mem : primSet.{u} ∈ V := by
   unfold primSet
   congr 1
   funext z
-  simp only [exists_nat, hpi]
+  simp only [exists_mem_omega, hpi]
   refine propext (exists_congr fun c ↦ exists_congr fun n ↦ exists_congr fun m ↦
     and_congr_right fun _ ↦ ?_)
   rw [Nat.Partrec.Code.evaln_complete]
@@ -397,7 +404,7 @@ theorem arithClosed (h : ArithModel V θ N) : ArithClosed (reals N) := by
     have hcN := h.nat c
     have := h.real (R := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, y ∈ natSet S ∧
       ZFSet.pair (zfNat c) (ZFSet.pair x y) ∈ primSet) (by bdef hne)
-    simpa only [exists_nat, hc, zfNat_mem_natSet, exists_eq_right] using this
+    simpa only [exists_mem_omega, hc, zfNat_mem_natSet, exists_eq_right] using this
   refine ⟨?_, fun {S} hS ↦ ?_, fun {S T} hS hT ↦ ?_, fun {S} hS ↦ ?_, fun hS hf ↦ hcomap hS hf⟩
   · have := h.real (R := fun x ↦ ∀ y ∈ x, ¬ y = y) (by bdef hne)
     convert this using 1
@@ -423,7 +430,7 @@ theorem arithClosed (h : ArithModel V θ N) : ArithClosed (reals N) := by
     have hcN := h.nat c
     have := h.real (R := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, y ∈ natSet S ∧
       ZFSet.pair (zfNat c) (ZFSet.pair y x) ∈ primSet) (by bdef hne)
-    simp only [exists_nat, hc, zfNat_mem_natSet] at this
+    simp only [exists_mem_omega, hc, zfNat_mem_natSet] at this
     convert this using 1
     ext n
     exact ⟨fun ⟨m, hm⟩ ↦ ⟨_, hm, by simp⟩, fun ⟨q, hq, hn⟩ ↦ ⟨q.unpair.2, by

@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
@@ -47,7 +51,7 @@ def Good (a F : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph1In V, (∀ c ∈ a, LevLe c α) ∧ Spread V a F α
 
 /-- The countable subsets of `X`. -/
-def ctbl (X : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (IsCountableIn V) (powersetIn V X)
+abbrev ctbl (X : ZFSet.{u}) : ZFSet.{u} := cntSubsetsIn V X
 
 /-- The set of conditions. -/
 def conds : ZFSet.{u} := ZFSet.pairSep (Good V) (ctbl V (nodes V)) (ctbl V (proms V))
@@ -107,12 +111,11 @@ theorem proms_mem : proms V ∈ V :=
       (powersetIn_mem prod_mem')
 
 /-- The elements of `ctbl V X` are the countable subsets of `X` in the model. -/
-theorem mem_ctbl (hX : X ∈ V) : a ∈ ctbl V X ↔ a ∈ V ∧ a ⊆ X ∧ IsCountableIn V a := by
-  rw [ctbl, ZFSet.mem_sep, mem_powersetIn hX, and_assoc]
+theorem mem_ctbl (hX : X ∈ V) : a ∈ ctbl V X ↔ a ∈ V ∧ a ⊆ X ∧ IsCountableIn V a :=
+  mem_cntSubsetsIn hX
 
 /-- The set of countable subsets is in the model. -/
-theorem ctbl_mem (hX : X ∈ V) : ctbl V X ∈ V :=
-  sep_mem_of_definable definable1_isCountableIn (powersetIn_mem hX)
+theorem ctbl_mem (hX : X ∈ V) : ctbl V X ∈ V := cntSubsetsIn_mem hX
 
 /-- The relation between the two parts of a condition is definable. -/
 theorem definable2_good : Definable2 V (Good V) := by
@@ -134,7 +137,7 @@ theorem conds_mem : conds V ∈ V :=
 /-- The defining property of the conditions. -/
 theorem pair_mem_conds : ZFSet.pair a F ∈ conds V ↔ (a ∈ V ∧ a ⊆ nodes V ∧ IsCountableIn V a) ∧
     (F ∈ V ∧ F ⊆ proms V ∧ IsCountableIn V F) ∧ Good V a F := by
-  rw [conds, pair_mem_sep, mem_ctbl nodes_mem, mem_ctbl proms_mem]
+  rw [conds, pair_mem_pairSep, mem_ctbl nodes_mem, mem_ctbl proms_mem]
 
 /-- A condition is a pair. -/
 theorem exists_of_mem_conds (hp : p ∈ conds V) : ∃ a F, p = ZFSet.pair a F := by
@@ -157,14 +160,10 @@ theorem CondLe.trans (h : CondLe p q) (h' : CondLe q r) : CondLe p r := by
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   exact condLe_pair.mpr ⟨fun _ h ↦ h₁ (h₃ h), fun _ h ↦ h₂ (h₄ h)⟩
 
-/-- The empty set is countable in the model. -/
-theorem empty_countable : IsCountableIn V (∅ : ZFSet.{u}) :=
-  isCountableIn_of_subset (empty_mem V) omega_mem (ZFSet.empty_subset _) isCountableIn_omega
-
 /-- The pair of empty sets is a condition. -/
 theorem one_mem_conds : ZFSet.pair ∅ ∅ ∈ conds V :=
-  pair_mem_conds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
-    ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
+  pair_mem_conds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
+    ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     ZFSet.omega, omega_mem_aleph1In, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
@@ -185,18 +184,18 @@ def treePoset : ForcingPoset V where
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   le_refl := fun p hp ↦ by
     obtain ⟨a, F, rfl⟩ := exists_of_mem_conds hp
-    exact pair_mem_sep.mpr ⟨hp, hp, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
+    exact pair_mem_pairSep.mpr ⟨hp, hp, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩⟩
   le_trans := fun p q r h h' ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_sep.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_sep.mp h'
-    exact pair_mem_sep.mpr ⟨hp, hr, h₁.trans h₂⟩
+    obtain ⟨hp, -, h₁⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h₂⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, h₁.trans h₂⟩
   le_one := fun p hp ↦ by
     obtain ⟨a, F, rfl⟩ := exists_of_mem_conds hp
-    exact pair_mem_sep.mpr ⟨hp, one_mem_conds,
+    exact pair_mem_pairSep.mpr ⟨hp, one_mem_conds,
       condLe_pair.mpr ⟨ZFSet.empty_subset _, ZFSet.empty_subset _⟩⟩
 
 /-- The order of the poset is `CondLe` between conditions. -/
-theorem le_iff : (treePoset V).Le p q ↔ p ∈ conds V ∧ q ∈ conds V ∧ CondLe p q := pair_mem_sep
+theorem le_iff : (treePoset V).Le p q ↔ p ∈ conds V ∧ q ∈ conds V ∧ CondLe p q := pair_mem_pairSep
 
 /-! ### Extending conditions -/
 
@@ -214,7 +213,7 @@ theorem NodeLe.eq (h : NodeLe c d) (hd : d ∈ nodes V) (hl : Lev c γ) (hle : L
     c = d := by
   obtain ⟨T, x, rfl, _, y, rfl, rfl, hs⟩ := h
   have hf := tree_isFunction (mem_trees.mp (pair_mem_nodes.mp hd).1).2 (pair_mem_nodes.mp hd).2
-  have h' := subset_of_dom hf (fun _ h ↦ h) hs ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)
+  have h' := subset_of_dom_subset hf (fun _ h ↦ h) hs ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)
   exact congrArg _ (ZFSet.ext fun _ ↦ ⟨fun h ↦ hs h, fun h ↦ h' h⟩)
 
 /-- Refining a free set of nodes keeps it free, if it lies above the antichain. -/
@@ -235,16 +234,6 @@ theorem Spread.raise (h : Spread V a F α) (hF : F ⊆ proms V) (hα : α ∈ al
   obtain ⟨c, hc, hcd⟩ := hts d hd
   exact hsE c hc (mem_cut.mpr ⟨(mem_fins.mp hsf).1 hc, hl c hc, d, hdE, hcd⟩)
 
-/-- A common bound for two countable ordinals. -/
-theorem exists_max (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
-    ∃ γ ∈ aleph1In V, α ⊆ γ ∧ β ⊆ γ :=
-  ⟨α ∪ β, union_mem_of_isOrdinal isOrdinal_aleph1In hα hβ, fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
-    fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
-
-/-- Adding one element preserves countability in the model. -/
-theorem insert_countable (hx : x ∈ V) (ha : a ∈ V) (hc : IsCountableIn V a) :
-    IsCountableIn V (insert x a) := isCountableIn_insert hx ha hc
-
 /-- A nonempty promise all of whose high members are free can be added to a condition. -/
 theorem insert_promise (hp : ZFSet.pair a F ∈ conds V) (hZ : Z ∈ proms V) (hne : ∃ z, z ∈ Z)
     (hα : α ∈ aleph1In V) (hf : ∀ β ∈ aleph1In V, α ⊆ β → ∀ s ∈ fins V, ZFSet.pair β s ∈ Z →
@@ -252,10 +241,10 @@ theorem insert_promise (hp : ZFSet.pair a F ∈ conds V) (hZ : Z ∈ proms V) (h
   obtain ⟨ha, ⟨hFV, hFp, hFc⟩, h₁, h₂, α₁, hα₁, hl, hs⟩ := pair_mem_conds.mp hp
   obtain ⟨hZV, hZs, hZp⟩ := mem_proms.mp hZ
   obtain ⟨α₂, hα₂, hsp⟩ := exists_spread hZV hZs hZp hne
-  obtain ⟨β, hβ, h13, h23⟩ := exists_max hα₁ hα₂
-  obtain ⟨γ, hγ, hβγ, hαγ⟩ := exists_max hβ hα
+  obtain ⟨β, hβ, h13, h23⟩ := exists_aleph1In_upper hα₁ hα₂
+  obtain ⟨γ, hγ, hβγ, hαγ⟩ := exists_aleph1In_upper hβ hα
   refine pair_mem_conds.mpr ⟨ha, ⟨insert_mem hZV hFV, fun Y hY ↦ ?_,
-    insert_countable hZV hFV hFc⟩, h₁, fun c hc ↦ ?_, γ, hγ, fun c hc ↦
+    isCountableIn_insert hZV hFV hFc⟩, h₁, fun c hc ↦ ?_, γ, hγ, fun c hc ↦
       (hl c hc).mono fun _ h ↦ hβγ (h13 h), fun Y hY ↦ ?_⟩
   · rcases ZFSet.mem_insert_iff.mp hY with rfl | hY
     exacts [hZ, hFp hY]
@@ -282,7 +271,7 @@ def single (V : Set ZFSet.{u}) [TransitiveModel V] (T : ZFSet.{u}) : ZFSet.{u} :
 /-- The defining property of `single`. -/
 theorem mem_single (hT : T ∈ trees V) : ZFSet.pair β s ∈ single V T ↔
     ∃ x ∈ T, dom x = β ∧ s = {ZFSet.pair T x} := by
-  rw [single, pair_mem_sep]
+  rw [single, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, x, hx, hd, c, hc, rfl, h⟩
     refine ⟨x, hx, hd, ZFSet.ext fun d ↦ ?_⟩
@@ -310,7 +299,7 @@ theorem single_mem (hT : T ∈ trees V) : single V T ∈ proms V := by
     refine ⟨fun c hc ↦ ZFSet.mem_singleton.mp hc ▸ lev_pair.mpr rfl, fun γ hγ hxγ ↦ ?_⟩
     obtain ⟨y, hy, hd, hxy⟩ := hS.2.2.2.2.1 x hx γ hγ hxγ
     have hm := (mem_single hT).mpr ⟨y, hy, hd, rfl⟩
-    exact ⟨_, (pair_mem_sep.mp hm).2.1, hm, fun d hd ↦ ⟨_, ZFSet.mem_singleton.mpr rfl,
+    exact ⟨_, (pair_mem_pairSep.mp hm).2.1, hm, fun d hd ↦ ⟨_, ZFSet.mem_singleton.mpr rfl,
       ZFSet.mem_singleton.mp hd ▸ nodeLe_pair.mpr ⟨rfl, hxy⟩⟩⟩
 
 /-- Every condition can be extended so as to watch a given tree. -/
@@ -347,7 +336,7 @@ theorem exists_node (hp : p ∈ conds V) (hT : T ∈ trees V) (hβ : β ∈ alep
   obtain ⟨a, F, rfl⟩ := exists_of_mem_conds hp
   obtain ⟨G, hFG, hq, Z, hZ, hw⟩ := exists_watch hp hT
   obtain ⟨⟨haV, han, hac⟩, hG, h₁, h₂, α₁, hα₁, hl, hs⟩ := pair_mem_conds.mp hq
-  obtain ⟨α, hα, h1α, hβα⟩ := exists_max hα₁ hβ
+  obtain ⟨α, hα, h1α, hβα⟩ := exists_aleph1In_upper hα₁ hβ
   have hl' (c) (hc : c ∈ a) : LevLe c α := (hl c hc).mono h1α
   have hs' := hs.raise hG.2.1 hα₁ hl hα h1α
   obtain ⟨s, hsf, hsZ, -, hsa⟩ := hs' Z hZ ∅ empty_mem_fins
@@ -360,7 +349,8 @@ theorem exists_node (hp : p ∈ conds V) (hT : T ∈ trees V) (hβ : β ∈ alep
   have hdV := trans nodes_mem hdn
   set d := ZFSet.pair T x with hdd
   have hr : ZFSet.pair (insert d a) G ∈ conds V := by
-    refine pair_mem_conds.mpr ⟨⟨insert_mem hdV haV, fun c hc ↦ ?_, insert_countable hdV haV hac⟩,
+    refine pair_mem_conds.mpr ⟨⟨insert_mem hdV haV, fun c hc ↦ ?_, isCountableIn_insert hdV haV
+      hac⟩,
       hG, fun c hc e he hce ↦ ?_, fun c hc ↦ ?_, α, hα, fun c hc ↦ ?_, fun Y hY E hE ↦ ?_⟩
     · rcases ZFSet.mem_insert_iff.mp hc with rfl | hc
       exacts [hdn, han hc]

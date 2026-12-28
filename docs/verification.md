@@ -14,8 +14,10 @@ uv run tools/check_awards.py
 (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
 uv run python -m topology_by_example.study_replay
 uv run pytest
-(cd lean && lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems TopologyByExample.StudyCertificates)
 ```
+
+Continuous integration also runs Batteries' environment linters on the library. Linting all of it at
+once can crash a desktop machine, so `lake lint` accepts only selected modules.
 
 The library build checks handwritten mathematics. It does not read the
 Markdown records. The catalogue and award tests run against the resulting

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsRows
 public import TopologyByExample.Forcing.TreePoset.Definable
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A small ultrafilter base and no small maximal almost disjoint family

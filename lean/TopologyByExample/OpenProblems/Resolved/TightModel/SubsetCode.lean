@@ -5,11 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Axioms.Independence.Club
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Principles.Coding
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Ideal
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 
 /-!
 # Transporting subsets of a coded type
@@ -28,7 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.StationaryIdeal
 
 
-open Set Cardinal TightReflection CohenSymmetry
+open Set Cardinal TightReflection
 
 /-- The universe in the faithfulness interpretation. -/
 abbrev U := (Set.univ : Set ZFSet.{0})
@@ -86,8 +86,8 @@ theorem finite_code {s : Set X} :
     FiniteAt U ZFSet.omega (c.subsetCode s) ↔ s.Finite := by
   rw [finite_iff]
   have he : {z | z ∈ c.subsetCode s} = c.enc '' s := Set.ext fun _ ↦ c.mem_subsetCode
-  exact ⟨fun h ↦ (finite_image_iff c.inj.injOn).mp (he ▸ finite_out h),
-    fun h ↦ finite_in (mem_univ _) (he.symm ▸ h.image c.enc)⟩
+  exact ⟨fun h ↦ (finite_image_iff c.inj.injOn).mp (he ▸ IsFiniteIn.finite h),
+    fun h ↦ isFiniteIn_of_finite (mem_univ _) (he.symm ▸ h.image c.enc)⟩
 
 /-- Inclusion up to a finite set is preserved in both directions. -/
 theorem almost_code {s t : Set X} :
@@ -98,7 +98,7 @@ theorem almost_code {s t : Set X} :
       rintro _ ⟨x, ⟨hx, hn⟩, rfl⟩
       exact h _ (c.enc_mem.mpr hx) (fun hm ↦ hn (c.enc_mem.mp hm))
     exact (finite_image_iff c.inj.injOn).mp
-      ((finite_out ((finite_iff _ _).mp hf)).subset hsub)
+      ((IsFiniteIn.finite ((finite_iff _ _).mp hf)).subset hsub)
   intro h
   refine ⟨_, mem_univ _, (finite_code c).mpr h, fun x hx hn ↦ ?_⟩
   obtain ⟨a, ha, rfl⟩ := c.mem_subsetCode.mp hx

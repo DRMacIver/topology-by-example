@@ -145,7 +145,7 @@ theorem add_tuple (hr : T.Regular) (hs : T.Safe) (hd : T.Decreasing) (hp : p ∈
   refine ⟨β, hb, fun Y hy hf hfit ↦ ?_⟩
   obtain ⟨hv, hsub⟩ := T.scheme.mem_sets.mp hy
   obtain ⟨hm, hps, hc, ht⟩ := T.scheme.system.mem_conds.mp hp
-  have hcy := isCountableIn_of_isFiniteIn hv (CohenSymmetry.finite_in hv hf)
+  have hcy := isCountableIn_of_isFiniteIn hv (isFiniteIn_of_finite hv hf)
   refine T.scheme.system.le_iff.mpr ⟨T.scheme.system.mem_conds.mpr ⟨union_mem hm hv, ?_,
     isCountableIn_union hm hv hc hcy, ?_⟩, hp, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩
   · intro x hx

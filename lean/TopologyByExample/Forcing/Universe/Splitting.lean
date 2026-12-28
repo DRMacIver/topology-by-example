@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.RandomExtension.Splitting
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 
 /-!
@@ -31,18 +32,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- An injective definable correspondence gives an injection. -/
-private theorem injects_of_rel {R : ZFSet.{u} → ZFSet.{u} → Prop} {C X : ZFSet.{u}} (hC : C ∈ M)
-    (hX : X ∈ M) (hR : Definable2 M R) (h : ∀ A ∈ C, ∃ x ∈ X, R A x)
-    (hinj : ∀ A ∈ C, ∀ B ∈ C, ∀ x, R A x → R B x → A = B) : HasInjectionIn M C X := by
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hC hX hR h
-  refine ⟨F, hF, hFf, fun A hA B hB x _ hAx hBx ↦ ?_⟩
-  have hAe := hFs A hA
-  have hBe := hFs B hB
-  rw [apply_eq_of_mem (isFunction_of_isFunc hFf) hAx] at hAe
-  rw [apply_eq_of_mem (isFunction_of_isFunc hFf) hBx] at hBe
-  exact hinj A hA B hB x hAe hBe
 
 /-- `T` is the set of finite sequences with the constant value `b` on `A` from `N` onwards. -/
 private def ConstTree (A b T N : ZFSet.{u}) : Prop :=
@@ -70,7 +59,7 @@ private theorem exists_const_family {A b : ZFSet.{u}} (hA : A ∈ M) (hi : IsInf
   have hℱ : ℱ ∈ M := sep_mem_of_definable
     ((DefinablePred.bex_const trans omega_mem
       (hR.reindex (fun | 0 => 1 | _ => 0))).of_iff fun _ _ ↦ Iff.rfl) hP
-  refine ⟨ℱ, hℱ, injects_of_rel hℱ omega_mem hR (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
+  refine ⟨ℱ, hℱ, hasInjectionIn_of_rel hℱ omega_mem hR (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
     fun S hS T hT N h h' ↦ ?_, fun T hT ↦ ?_, fun N hN ↦ ?_⟩
   · have hS := ((mem_powersetIn rndBinSeqs_mem).mp (ZFSet.mem_sep.mp hS).1).2
     have hT := ((mem_powersetIn rndBinSeqs_mem).mp (ZFSet.mem_sep.mp hT).1).2
@@ -134,7 +123,7 @@ theorem meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In
       (definable2_eq_ones.reindex (fun | 0 => 1 | _ => 0)))).of_iff fun _ _ ↦ Iff.rfl)
         (powersetIn_mem hW)
   have hCX : HasInjectionIn M C X := by
-    refine injects_of_rel hC hX definable2_eq_ones (fun _ h ↦ (ZFSet.mem_sep.mp h).2.2)
+    refine hasInjectionIn_of_rel hC hX definable2_eq_ones (fun _ h ↦ (ZFSet.mem_sep.mp h).2.2)
       fun A hA B hB x hAx hBx ↦ ?_
     have hAs := (ZFSet.mem_sep.mp hA).2.1.1
     have hBs := (ZFSet.mem_sep.mp hB).2.1.1
@@ -152,22 +141,22 @@ theorem meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In
     fun T hT ↦ (ZFSet.mem_union.mp hT).elim (h𝒰n T) (h𝒱n T)
   have hxC := hXC hxX
   have hxF := (mem_cantorRealsIn.mp hxC).2
-  have hin : IsInfiniteSubOmega (A ∩ ones x) := by
+  have hin : IsInfiniteSubOmega (A ∩ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_inter.mp h).1, fun N hN ↦ ?_⟩
     obtain ⟨n, hn, hNn, v, hv, hvx, hvb⟩ := exists_other_value h𝒰N
       (fun T hT ↦ hx T (ZFSet.mem_union.mpr (.inl hT))) hN hi.1
     rcases eq_zero_or_one_of_mem_two hv with rfl | rfl
     · exact (hvb rfl).elim
-    · exact ⟨n, ZFSet.mem_inter.mpr ⟨hn, mem_ones.mpr ⟨hi.1 hn, hvx⟩⟩, hNn⟩
-  have hout : IsInfiniteSubOmega (A \ ones x) := by
+    · exact ⟨n, ZFSet.mem_inter.mpr ⟨hn, mem_onesOf.mpr ⟨hi.1 hn, hvx⟩⟩, hNn⟩
+  have hout : IsInfiniteSubOmega (A \ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_sdiff.mp h).1, fun N hN ↦ ?_⟩
     obtain ⟨n, hn, hNn, v, hv, hvx, hvb⟩ := exists_other_value h𝒱N
       (fun T hT ↦ hx T (ZFSet.mem_union.mpr (.inr hT))) hN hi.1
     exact ⟨n, ZFSet.mem_sdiff.mpr ⟨hn, fun ho ↦ hvb
-      ((hxF.2 n (hi.1 hn)).unique hvx (mem_ones.mp ho).2)⟩, hNn⟩
-  refine ⟨ones x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
-    ⟨ones_mem (trans hX hxX), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
-      fun n hn ↦ by simp only [mem_ones, hn, true_and]⟩, hin, hout⟩
+      ((hxF.2 n (hi.1 hn)).unique hvx (mem_onesOf.mp ho).2)⟩, hNn⟩
+  refine ⟨onesOf x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
+    ⟨onesOf_mem (trans hX hxX), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
+      fun n hn ↦ by simp only [mem_onesOf, hn, true_and]⟩, hin, hout⟩
   obtain ⟨n, hn, hNn⟩ := hin.2 N hN
   exact ⟨n, (ZFSet.mem_inter.mp hn).2, hNn⟩
 

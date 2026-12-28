@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.NoNewReals.Codes
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.NoNewReals.Run
+public import TopologyByExample.Forcing.NoNewReals.Transfer
 import Mathlib.Data.Set.Finite.Range
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Comparing codes in two generic extensions
@@ -43,7 +46,7 @@ theorem Agree.symm (h : Agree P K G G') : Agree P K G' G := fun D hD hs hd ↦ b
 /-- The branches described by the codes for `ζ` in `𝒴`. -/
 @[expose] def branches (V : Set ZFSet.{u}) [TransitiveModel V] (G : Set ZFSet.{u})
     (b ζ 𝒴 : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun t ↦ ∃ B, ZFSet.pair ζ B ∈ 𝒴 ∧ Ev G B t) (b3FinSubsetsIn V (ZFSet.prod (trees V) b))
+  ZFSet.sep (fun t ↦ ∃ B, ZFSet.pair ζ B ∈ 𝒴 ∧ Ev G B t) (finSubsetsIn V (ZFSet.prod (trees V) b))
 
 section Agree
 
@@ -80,7 +83,7 @@ include hqK hqK'
 theorem valid_branches (hζ : ζ ∈ names P K)
     (hu : Used (conds (M.extend P hG').carrier) (val G' ζ))
     (h𝒴 : ∀ ζ B, ZFSet.pair ζ B ∈ 𝒴 ↔ ζ ∈ names P K ∧
-      B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
+      B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
         IsCode (M.extend P hG).carrier G (Model.height M.carrier K) ζ B) :
     Valid (M.extend P hG').carrier (genericSubmodel P K G') (Model.height M.carrier K) (val G' ζ)
       (branches (M.extend P hG').carrier G' (binPairs M.carrier) ζ 𝒴) := by
@@ -114,7 +117,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
   have hsG : val G σ ∈ genericSubmodel P K G :=
     (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨σ, hσK, hσn, rfl⟩
   have hsub := hKG.countable_subset hsG (isCountableIn_of_isFiniteIn (hKG.trans hsG)
-    (CohenSymmetry.finite_in (hKG.trans hsG) (mem_fins.mp hsf).2))
+    (isFiniteIn_of_finite (hKG.trans hsG) (mem_fins.mp hsf).2))
   -- the codes of the elements of `t`
   have hcode (c : {c // c ∈ t}) : ∃ τ x y, τ ∈ names P K ∧ x ∈ binPairs M.carrier ∧
       c = ZFSet.pair (val G τ) x ∧ ZFSet.pair (val G τ) y ∈ val G σ ∧ y ∈ K ∧ y ⊆ x := by
@@ -125,7 +128,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
     exact ⟨τ, x, y, mem_names.mpr ⟨hτK, hτn⟩, hS.tree_mem hG hcn.1 hcn.2, hc, hd, hy, hyx⟩
   choose τ x y hτ hx hc hy hyK hyx using hcode
   have hfin : Finite {c // c ∈ t} := (mem_fins.mp ht).2.to_subtype
-  obtain ⟨B, hBM, -, hB⟩ := CohenSymmetry.realise_finite (M := M.carrier)
+  obtain ⟨B, hBM, -, hB⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
     (Set.finite_range fun c ↦ ZFSet.pair (τ c) (x c)) (by
       rintro _ ⟨c, rfl⟩
       exact pair_mem (TransitiveModel.trans hAM (hτ c)) (TransitiveModel.trans binPairs_mem (hx c)))
@@ -133,11 +136,11 @@ theorem valid_branches (hζ : ζ ∈ names P K)
     subset_genericExtension P hG'.one_mem hz
   have hx' (c) : x c ∈ (M.extend P hG').carrier :=
     hMV (TransitiveModel.trans binPairs_mem (hx c))
-  obtain ⟨t', ht'V, -, ht'⟩ := CohenSymmetry.realise_finite (M := (M.extend P hG').carrier)
+  obtain ⟨t', ht'V, -, ht'⟩ := exists_isFiniteIn_of_finite (M := (M.extend P hG').carrier)
     (Set.finite_range fun c ↦ ZFSet.pair (val G' (τ c)) (x c)) (by
       rintro _ ⟨c, rfl⟩
       exact pair_mem ⟨_, TransitiveModel.trans hAM (hτ c), (mem_names.mp (hτ c)).2, rfl⟩ (hx' c))
-  have hBf : B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) := by
+  have hBf : B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) := by
     refine (mem_finSubsetsIn_iff (prod_mem hAM binPairs_mem)).mpr ⟨fun b hb ↦ ?_,
       (Set.finite_range _).subset fun b hb ↦ (hB b).mp hb⟩
     obtain ⟨c, rfl⟩ := (hB b).mp hb

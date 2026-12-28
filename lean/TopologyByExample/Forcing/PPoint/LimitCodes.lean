@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-public import TopologyByExample.Forcing.PPoint.LimitCofinal
+public import TopologyByExample.Forcing.PPoint.LimitRelations
 
 /-!
 # The four relations reflected into the elementary submodel

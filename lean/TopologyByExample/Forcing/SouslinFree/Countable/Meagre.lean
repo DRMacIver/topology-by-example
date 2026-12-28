@@ -5,16 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Proper.CountableWitnesses
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Boolean.Minimality
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Sets which are not meagre in countable support iterations
@@ -73,11 +78,6 @@ variable (hci : IsInjection rndBinSeqs ZFSet.omega c)
 
 include hci
 
-private theorem code_unique {s s' m : ZFSet.{u}} (hs : ZFSet.pair s m ∈ c)
-    (hs' : ZFSet.pair s' m ∈ c) : s = s' :=
-  hci.2 s (ZFSet.pair_mem_prod.mp (hci.1.1 hs)).1 s' (ZFSet.pair_mem_prod.mp (hci.1.1 hs')).1 m
-    (ZFSet.pair_mem_prod.mp (hci.1.1 hs)).2 hs hs'
-
 /-- Every row contains the codes of all extensions of some sequence. -/
 private theorem exists_cone {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) : ∃ s ∈ rndBinSeqs,
     ∀ t i, ZFSet.pair t i ∈ c → s ⊆ t → ZFSet.pair m i ∈ coneRows c := by
@@ -85,7 +85,7 @@ private theorem exists_cone {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) : ∃ s ∈
   by_cases h : ∃ s, ZFSet.pair s m ∈ c
   · obtain ⟨s, hs⟩ := h
     exact ⟨s, (hp hs).1, fun t i ht hst ↦ mem_coneRows.mpr ⟨hm, (hp ht).2, fun s' _ hs' ↦
-      ⟨t, (hp ht).1, ht, code_unique hci hs hs' ▸ hst⟩⟩⟩
+      ⟨t, (hp ht).1, ht, IsInjection.eq_of_pair_mem hci hs hs' ▸ hst⟩⟩⟩
   exact ⟨∅, empty_mem_rndBinSeqs, fun t i ht _ ↦ mem_coneRows.mpr ⟨hm, (hp ht).2,
     fun s' _ hs' ↦ (h ⟨s', hs'⟩).elim⟩⟩
 
@@ -196,7 +196,7 @@ private theorem notMeagre_of_catches (hc : c ∈ V) (hF : ∀ b ∈ F, ∃ x ∈
     have hi := (ZFSet.pair_mem_prod.mp (hci.1.1 hti)).2
     refine ⟨i, hi, hsc t i hti hst, ZFSet.mem_pairSep.mpr ⟨n, hn, i, hi, rfl,
       fun T' h1 h2 t' _ ht' ↦ ?_⟩⟩
-    rw [hTu T' h1 h2, code_unique hci ht' hti]
+    rw [hTu T' h1 h2, IsInjection.eq_of_pair_mem hci ht' hti]
     exact htT
   obtain ⟨x, hx, hxb⟩ := hF b hb
   refine ⟨x, hx, fun T hT' hxT ↦ ?_⟩

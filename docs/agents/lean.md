@@ -19,7 +19,8 @@ the normal check: Lake replays the stored messages of every up-to-date module, s
 fails it as a new one does (verified 2026-12-05, below). Rebuild our library from scratch
 (`rm -rf lean/.lake/build`; Mathlib's cache is elsewhere and untouched) only after changing the
 toolchain, the manifest or the lakefile, or when a build behaves unexpectedly. `lake lint` runs the
-environment linters (`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
+environment linters (`docBlame`, `simpNF`, ...), which `lake build` does not. Run it on the modules you
+changed; linting the whole library is blocked (see "Environment lint" below).
 
 **Incremental builds and CI.** Until 2026-12-05 CI rebuilt the library from scratch on every run
 (about 17–20 minutes), because on 2026-11-29 an incremental build hid header warnings that a clean
@@ -46,7 +47,7 @@ when newer pushes arrive. Superseded runs on the same PR still cancel.
 
 On a pull request the Lean job builds and lints only when the diff from the merge commit's first
 parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build, lint, sharding and
-verifier scripts (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`,
+verifier scripts (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_lint_guard.py`,
 `tools/lean_ci_shards.py`, `tools/check_awards.py`, and the `.lean` verifier scripts under `tools/`),
 `.github/actions/restore-lean-deps/`, `checks.yml`, or the catalogue, crosswalk and solution inputs.
 After the build the job checks these inputs against the compiled declarations.
@@ -90,13 +91,13 @@ a bad cache entry, delete it (`gh cache list`, `gh cache delete <key>`) or, for 
 workflow on main with `clean=true` (its result becomes main's newest entry).
 
 Keep the own-library cache during ordinary development and build changed module endpoints.
-A full `lake build --wfail` and lint belong to a completed integration batch with changed Lean
-inputs, not each lemma. Reuse the recorded result when sources, original catalogue claims,
+A full `lake build --wfail` and a lint of the changed modules belong to a completed integration
+batch with changed Lean inputs, not each lemma. Reuse the recorded result when sources, original catalogue claims,
 build/lint configuration and pinned dependencies are unchanged (for example, Python-only
 or plan-only work). The [validation matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
 sets the cadence. After a targeted build, endpoint environment lint is
 `lake lint -- --no-build TopologyByExample.Wip.<Endpoint>`; only arguments after `--`
-reach Batteries' configured lint driver. Never clear a shared cache during worker builds.
+reach the lint driver. Never clear a shared cache during worker builds.
 
 **Warm builds in a new worktree (`tools/lean_cache.py`).** Each git worktree has its own
 `lean/.lake`, so a new one starts cold. `uv run tools/lean_cache.py seed` fills a worktree that
@@ -173,16 +174,17 @@ proofs synchronously. This reduces nested scheduling overhead. The editor's
 options remain asynchronous. The standalone study verifier uses the same build
 options, checked by `test_verifier_options_match_the_pinned_package_options`.
 
-After a complete build, reproduce the clean CI environment lint from the repository root.
+**Environment lint.** Only CI lints the whole library: the changed modules on a warm run, and every module
+on a cold one, which happens at least weekly. A linter process maps the compiled files of every
+module it imports, and each worktree has its own copy of them. On 2026-12-28 full lints running in several
+worktrees filled the macOS vnode table, which stopped `launchd` and panicked the kernel. `lake lint` therefore
+runs `tools/lean_lint_guard.py` first. It refuses a lint with no targets, or whose targets load more than 2500
+library modules counting imports. Vendored libraries are not counted. Any single module except the root is well within that. If your changed modules
+exceed it together, lint the ones most likely to fail and leave the rest to CI. Do not work through the library
+in smaller pieces or call `runLinter` directly.
 
-```sh
-cd lean
-lake lint -- --no-build TopologyByExample || exit
-lake env python3 ../tools/lean_solution_lint.py
-```
-
-The root runs alone. Each temporary import module collects up to 600 modules
-under the same `TopologyByExample` package root so Batteries checks their
+CI lints with `tools/lean_solution_lint.py`, which the same guard limits outside GitHub Actions. Each run
+imports up to 600 modules together under the `TopologyByExample` package root so Batteries checks their
 declarations and shared dependencies together. This bounds memory and avoids
 reloading the same dependencies thousands of times. Each group has a combined
 environment, so global linters such as `simpNF` can see declarations from other

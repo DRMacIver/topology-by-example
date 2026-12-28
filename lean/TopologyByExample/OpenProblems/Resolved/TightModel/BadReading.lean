@@ -52,7 +52,7 @@ structure Example (E : Reading M.carrier) (H : Set ZFSet.{u}) (hh : IsGeneric E.
 /-- Existence on the branch under consideration. The incidence table
 can be arbitrary on the other branches. -/
 theorem on_branch (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T)
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H) (hp : PowBound (M.extend _ hh).carrier)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H) (hp : PowBound (M.extend _ hh).carrier)
     (hn : ¬ SmallCompact.InModel (M.extend _ hh).carrier) :
     ∃ E : Reading M.carrier, E.T = T ∧ ∃ he : IsGeneric E.poset H, Example E H he := by
   let V := (M.extend _ hh).carrier
@@ -70,7 +70,7 @@ theorem on_branch (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T
     exact ⟨_, hdb hu, ha', hh⟩
   have ho : aleph1In V = aleph1In M.carrier := souslinTree_aleph1In_eq M ht hs hh
   have hk : aleph2In V = aleph2In M.carrier :=
-    ccc_aleph2In_eq M _ (b3SouslinTreePoset_hasCCC T ht hs) hh
+    ccc_aleph2In_eq M _ (souslinTreePoset_hasCCC T ht hs) hh
   obtain ⟨d⟩ := labels hX (hB.sub hd hdb) hgood
   rw [ho, hk] at d
   let Q (i a : ZFSet.{u}) := apply d.q a ∈ apply d.g i

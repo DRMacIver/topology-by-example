@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Reorder
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -31,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 /-! ### Definability -/
 
@@ -120,7 +120,7 @@ private theorem full_mem_fusionTasks {θ : ZFSet.{u}} (A : ArithModel V θ N) (h
     (hd : ∀ m : ℕ, ∀ r ∈ Q.P, ∃ d ∈ D, ZFSet.pair (zfNat m) (ZFSet.pair d r) ∈ L) :
     ZFSet.pair (ZFSet.prod Q.P ZFSet.omega) D ∈ fusionTasks Q C Ω L N := by
   have hm := A.model
-  have hX := prod_mem_submodel hm hP A.omega
+  have hX := Model.prod_mem hm hP A.omega
   have hin {r : ZFSet.{u}} (hr : r ∈ Q.P) (w : Node) :
       ZFSet.pair r (nd w) ∈ ZFSet.prod Q.P ZFSet.omega :=
     ZFSet.pair_mem_prod.mpr ⟨hr, nd_mem_omega w⟩
@@ -198,7 +198,7 @@ private theorem exists_run (A : ArithModel V θ N) (h : Fusing V Q L K I) (hP : 
   -- Enumerate the tasks.
   have hTk : fusionTasks Q C Ω L N ∈ V := by
     have hS := definable_strongF (V := V) hst hc hi hZ hPV hlV hLV
-    have h0 : nd.{u} [] ∈ V := nat_mem _
+    have h0 : nd.{u} [] ∈ V := zfNat_mem _
     exact sep_mem_of_definable (by zfdef [hS]) hNV
   have ht := full_mem_fusionTasks (C := C) (Ω := Ω) A h hP hP fun m r hr ↦ ⟨r, hr, h.refl m r hr⟩
   obtain ⟨e, he, hen⟩ := hasSurjectionIn_of_hasInjectionIn hTk omega_mem ht
@@ -336,7 +336,7 @@ private theorem finite_under (s : Node) : {t | Under 0 t s}.Finite := by
     simp
 
 /-- If a tree has long nodes under nodes on the line above `s`, then it meets the line. -/
-private theorem exists_meets {T : Set Node} {s : Node}
+theorem exists_meets {T : Set Node} {s : Node}
     (h : ∀ l, ∃ v, s <+: v ∧ On C ℓ s.length v ∧ l ≤ v.length ∧ ∃ t ∈ T, Under 0 t v) :
     ∃ t, Meets C ℓ T t := by
   choose v h1 h2 h3 t h4 h5 using h
@@ -369,12 +369,12 @@ private theorem exists_meets {T : Set Node} {s : Node}
 
 /-- The conditions `c` such that the pieces of `c` which are below members of `D` are predense
 below `c`. -/
-private def pieceSet (Q : ForcingPoset V) (K I D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def pieceSet (Q : ForcingPoset V) (K I D : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun c ↦ ∀ r ∈ Q.P, ZFSet.pair r c ∈ Q.le → ∃ t ∈ I, ∃ a ∈ Q.P,
     ZFSet.pair t (ZFSet.pair a c) ∈ K ∧ (∃ d ∈ D, ZFSet.pair a d ∈ Q.le) ∧
       ∃ r' ∈ Q.P, ZFSet.pair r' r ∈ Q.le ∧ ZFSet.pair r' a ∈ Q.le) Q.P
 
-private theorem exists_pieceSet (h : Fusing V Q L K I) (hDV : D ∈ V)
+theorem exists_pieceSet (h : Fusing V Q L K I) (hDV : D ∈ V)
     (hD : ∀ r ∈ Q.P, ∃ d ∈ D, Q.Le d r) (n : ℕ) {r : ZFSet.{u}} (hr : r ∈ Q.P) :
     ∃ c ∈ pieceSet Q K I D, ZFSet.pair (zfNat n) (ZFSet.pair c r) ∈ L := by
   have hP := Q.P_mem

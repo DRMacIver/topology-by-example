@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.SouslinExtension.Basic
+public import TopologyByExample.Forcing.QSetIteration.Preserve
+public import TopologyByExample.Forcing.QSetIteration.Start
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Universe.QSet
-import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # An uncountable `Q`-set with `cov(ℳ) > ℵ₁` and `non(ℳ) = ℵ₁`
@@ -28,6 +18,8 @@ using all posets of size `ℵ₁` which have a countable directed colouring with
 the last model the reals of the first model form an uncountable `Q`-set, `cov(ℳ) = 𝔠 = ℵ₂`, and
 the `ω₁` Cohen reals are not meagre, so that `non(ℳ) = ℵ₁`.
 
+* `CohenStart.exists_tame_book`, `exists_qset_iteration`: the iteration with its data, from which
+  further properties of the last model can be derived.
 * `exists_ctm_qset_souslinTree`: the posets are `σ`-centred, so a Souslin tree of the first model
   is preserved.
 * `exists_ctm_qset_not_souslinTree`: if the iteration also uses all Souslin trees, then the last
@@ -73,23 +65,8 @@ private theorem exists_linked_of_countable {N : Set ZFSet.{u}} [TransitiveModel 
   · obtain rfl := hci q hpq.mem_right r hr n hn hqn hrn
     exact ⟨p, hpq.mem_left, Q.le_refl p hpq.mem_left, hpq⟩
 
-/-- A Souslin tree settles all questions in a countable set. -/
-private theorem souslinTree_settling {N : Set ZFSet.{u}} [TransitiveModel N] {S I : ZFSet.{u}}
-    (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) (hI : I ∈ N) (hc : IsCountableIn N I) :
-    SettlingPoset I (b3SouslinTreePoset S hS hT) := by
-  intro E hE hmono p hp
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hS hT
-  have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
-    ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
-      fun _ _ ↦ Iff.rfl
-  obtain ⟨x, hx, hpx, h⟩ := hT.exists_settling hS hI hc hP
-    (fun i hi y hy z hz hyz h ↦ hmono z y (hle.mpr ⟨hz, hy, hyz⟩) i hi h) hp
-  exact ⟨x, hle.mpr ⟨hx, hp, hpx⟩, fun i hi ↦ (h i hi).imp id fun h r hr ↦
-    h r (hle.mp hr).1 (hle.mp hr).2.2⟩
-
 /-- A filter on a Souslin tree does not meet all levels. -/
-private theorem souslinTree_no_filter {N : Set ZFSet.{u}} [TransitiveModel N] {T H : ZFSet.{u}}
+theorem souslinTree_no_filter {N : Set ZFSet.{u}} [TransitiveModel N] {T H : ZFSet.{u}}
     (hT : T ∈ N) (hST : IsBinarySouslinTreeIn N T) (hH : H ∈ N) (hHT : H ⊆ T)
     (hdir : ∀ s ∈ H, ∀ t ∈ H, ∃ r ∈ H, s ⊆ r ∧ t ⊆ r)
     (hmeet : ∀ α ∈ aleph1In N, ∃ s ∈ H, α ∈ dom s) : False := by
@@ -164,15 +141,15 @@ theorem not_existsBinarySouslinTreeIn (hr : B.Ready d I s) (hs : s) (hI : IsCoun
   rintro ⟨T, hT, hST⟩
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 := aleph1In_mem (M := (M.extend _ hG).carrier)
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hST
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hST
   have hIN : IsCountableIn (M.extend _ hG).carrier I := hI.in_larger_model hMN
   have hR : Definable2 (M.extend _ hG).carrier (fun α t ↦ α ∈ dom t) :=
     ((PureDelta0.mem_dom 0 1).toDefinable2 (M := (M.extend _ hG).carrier) [] (by simp)).of_iff
       fun _ _ ↦ Iff.rfl
-  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := hr.exists_filter hG (b3SouslinTreePoset T hT hST)
-    (b3SouslinTreePoset_hasCCC T hT hST) (souslinTree_empty_and_inj hT hST).2
-    (.inr ⟨hs, souslinTree_settling hT hST (hMN hr.questions) hIN⟩) h1
+  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := hr.exists_filter hG (souslinTreePoset T hT hST)
+    (souslinTreePoset_hasCCC T hT hST) (souslinTree_empty_and_inj hT hST).2
+    (.inr ⟨hs, settlingPoset_souslinTree hT hST (hMN hr.questions) hIN⟩) h1
     (hasInjectionIn_of_subset h1 fun _ h ↦ h) (pairSep_mem hR h1 hT) fun α hα t ht ↦ by
       have hα1 := isLimitOrdinal_aleph1In.2.2 α hα
       obtain ⟨γ, hγ, htf⟩ := hST.1 t ht
@@ -209,125 +186,73 @@ theorem cardinals (hr : B.Ready d I s) (hGCH : GCHIn M.carrier)
 
 end Book.Ready
 
-/-- A poset on `ω₁` with centred colour classes is `σ`-centred. -/
-private theorem isSigmaCentredIn_of_colours {N M : Set ZFSet.{u}} [TransitiveModel N]
-    [TransitiveModel M] (Q : ForcingPoset N) (hQ : Q.P ∈ M) {c : ZFSet.{u}} (hc : c ∈ N)
-    (hcf : ZFSet.IsFunc Q.P ZFSet.omega c)
-    (h : CentredColours Q.P (b3FinSubsetsIn M Q.P) Q.le c) : IsSigmaCentredIn N Q := by
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hR : Definable2 N (fun n C ↦ ∀ ξ ∈ Q.P, ξ ∈ C ↔ ZFSet.pair ξ n ∈ c) :=
-    ((PureDelta0.ball 2 ((PureDelta0.mem 0 2).iff (PureDelta0.pair_mem 0 1 4))).toDefinable2
-      (M := N) [Q.P, c] (by simp [Q.P_mem, hc])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨F, hF, hFf, hFR⟩ := exists_selector_of_definable hω (powersetIn_mem Q.P_mem) hR
-    fun n hn ↦ ⟨ZFSet.sep (fun ξ ↦ ZFSet.pair ξ n ∈ c) Q.P, (mem_powersetIn Q.P_mem).mpr
-      ⟨sep_mem_of_definable (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := N) [n, c]
-        (by simp [trans hω hn, hc])).of_iff fun _ _ ↦ Iff.rfl) Q.P_mem, ZFSet.sep_subset⟩,
-          fun ξ hξ ↦ by simp [ZFSet.mem_sep, hξ]⟩
-  have hFF := isFunction_of_isFunc hFf
-  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran_of_func hω hF hFf, fun C hC ↦ ?_, fun p hp ↦ ?_⟩
-  · obtain ⟨n, hn⟩ := mem_ran.mp hC
-    obtain ⟨hnω, hCP⟩ := ZFSet.pair_mem_prod.mp (hFf.1 hn)
-    have hCP := ((mem_powersetIn Q.P_mem).mp hCP).2
-    have hCn := hFR n hnω
-    rw [apply_eq_of_mem hFF hn] at hCn
-    refine ⟨hCP, fun A hA hAC hAf ↦ h n hnω A ?_ fun ξ hξ ↦ (hCn ξ (hCP (hAC hξ))).mp (hAC hξ)⟩
-    exact b3_finSubset_mem_ground hQ hA (fun _ h ↦ hCP (hAC h)) hAf
-  · obtain ⟨n, hn, -⟩ := hcf.2 p hp
-    have hnω := (ZFSet.pair_mem_prod.mp (hcf.1 hn)).2
-    exact ⟨_, mem_ran.mpr ⟨n, pair_apply_mem hFF (dom_eq_of_isFunc hFf ▸ hnω)⟩,
-      (hFR n hnω p hp).mpr hn⟩
-
-/-- The iteration over a model `M₀` of `GCH`. If the parameter `s` is false, then the iteration
-preserves the Souslin trees of `M₀`; if it is true, then the last model has no Souslin trees. -/
-private theorem exists_model (s : Prop) (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier) :
-    ∃ N : CTM.{u}, M₀.carrier ⊆ N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
-      ExistsQSetIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
-      MeagreUniformityEqAleph1In N.carrier ∧ (s → ¬ ExistsBinarySouslinTreeIn N.carrier) ∧
-      (¬ s → ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
-        IsBinarySouslinTreeIn N.carrier T) := by
-  obtain ⟨G₀, hG₀, -⟩ := exists_generic M₀ (addOne M₀) (addOne M₀).one_mem_P
-  have hsub₀ : M₀.carrier ⊆ (M₀.extend _ hG₀).carrier := subset_genericExtension _ hG₀.one_mem
-  have hccc₀ : HasCCC M₀.carrier (addOne M₀) := cohenPoset_hasCCC aleph1In_mem
-  have h1₀ : aleph1In (M₀.extend _ hG₀).carrier = aleph1In M₀.carrier :=
-    ccc_aleph1In_eq M₀ _ hccc₀ hG₀
-  have hGCH := ccc_small_preserves_gchIn M₀ (addOne M₀) hccc₀
-    (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In
-      (omega_subset_alephNatIn 1)) hGCH₀ hG₀
-  have hd := cohenData_in hG₀
-  have hesc := cohenData_escapes hG₀
-  obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hG₀
-  have hdW := cohenData_W hG₀
-  have hdL := cohenData_L hG₀
-  have hdZ := cohenData_Z hG₀
-  have hdF := cohenData_F hG₀
-  have hTree₀ : ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
-      IsBinarySouslinTreeIn (M₀.extend _ hG₀).carrier T := fun T hT hST ↦
-    cohenPoset_preserves_binarySouslinTree M₀ aleph1In_mem hG₀ hT hST
-  generalize cohenData hG₀ = d at *
-  generalize M₀.extend _ hG₀ = M at *
-  have hω₀ : ZFSet.omega.{u} ∈ M₀.carrier := omega_mem
-  have hCH₀ := gchIn_implies_chIn hGCH₀
-  have hS₀ : rndBinSeqs.{u} ∈ M₀.carrier := rndBinSeqs_mem
-  have hF₀ := b3FinSubsetsIn_mem hω₀
-  have hFc₀ : IsCountableIn M₀.carrier (b3FinSubsetsIn M₀.carrier ZFSet.omega) :=
-    b3_hasInjectionIn_finSubsetsIn hω₀ hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      isCountableIn_omega
-  have hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs d.F) := by
-    rw [hdF]
-    exact (isCountableIn_prod hS₀ hF₀ isCountableIn_rndBinSeqs hFc₀).in_larger_model hsub₀
-  have hW : d.W = aleph1In M.carrier := hdW.trans h1₀.symm
+/-- **The iteration.** The model `M` is an extension of `M₀` by `ω₁` Cohen reals, with the data `d`
+of the corresponding escaping sequence. Each stage is linked or settles all questions, so that the
+Cohen reals are not meagre in the last model. If the parameter `s` is false, then the iteration
+preserves all Souslin trees; if it is true, then all of them are used. -/
+theorem CohenStart.exists_tame_book {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : CohenStart M₀ M d)
+    (s : Prop) : ∃ B : Book M, B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧
+      B.Tame d (ZFSet.prod rndBinSeqs d.F) ∧ ∀ G (hG : IsGeneric (B.poset B.index_top) G),
+        MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
+        (¬ s → ∀ T ∈ M.carrier, IsBinarySouslinTreeIn M.carrier T →
+          IsBinarySouslinTreeIn (M.extend _ hG).carrier T) := by
+  have hd := h.data
+  have hW := h.index
   have hI := prod_mem (rndBinSeqs_mem (M := M.carrier)) hd.F
   have h1 := aleph1In_mem (M := M.carrier)
   obtain ⟨B, hNice, hRet⟩ := Book.exists_nice (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := ZFSet.prod rndBinSeqs d.F) M hGCH s
-      (by
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := ZFSet.prod rndBinSeqs d.F)
+    M h.gch s (by
         simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
           forall_eq]
-        exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
+        exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
           prod_mem hd.W hI⟩)
-  have hr : B.Ready d (ZFSet.prod rndBinSeqs d.F) s := by
-    refine ⟨hd, hW, ?_, ?_, ?_, hI, hRet⟩
-    · rw [hdZ, h1₀]
-      exact HasInjectionIn.in_larger_model hCH₀ hsub₀
-    · rw [hdZ]
-      exact (mem_powersetIn hω₀).mpr ⟨empty_mem _, ZFSet.empty_subset _⟩
-    · rw [hdF]
-      exact empty_mem_finSubsetsIn hω₀
-  obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
-  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-  obtain ⟨hc, hp⟩ := hr.cardinals hGCH hG
-  have hX₀ := cantorRealsIn_mem (M := M₀.carrier)
-  refine ⟨M.extend _ hG, hsub₀.trans hMN, hc, hp, ⟨cantorRealsIn M₀.carrier, hMN (hsub₀ hX₀),
-    fun h ↦ ?_, ?_⟩, hr.not_meagreCoveringEqAleph1In hG, ?_,
-    fun hs ↦ hr.not_existsBinarySouslinTreeIn hs hFc hG, fun hs T hT hST ↦ ?_⟩
-  · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
-      not_isCountableIn_cantorRealsIn).in_larger_model (hsub₀.trans hMN)
-    rw [← h1₀, ← h1N] at hinj
-    exact not_isCountableIn_aleph1In
-      (hasInjectionIn_trans aleph1In_mem (hMN (hsub₀ hX₀)) omega_mem hinj h)
-  · refine hr.isQSetIn hG hsub₀ hdZ hdF hX₀ (fun _ h ↦ h) ?_
-    rw [h1₀]
-    exact (hasInjectionIn_trans hX₀ (powersetIn_mem hω₀) aleph1In_mem
-      hasInjectionIn_cantorRealsIn_powerset_omega hCH₀).in_larger_model hsub₀
-  · have hTame : B.Tame d (ZFSet.prod rndBinSeqs d.F) := by
-      intro β hβ hg K hK
-      obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg K hK
-      exact h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ hW ▸ h.2
-    have h := Book.escapes_extend hd hW (hsub₀ hj) hJ hFc hTame hesc _ B.index_top G hG
-    refine h.meagreUniformityEqAleph1In (hd.mono hMN) (hW.trans h1N.symm) ?_ hr.zero_label
-      hr.zero_finite
-    rw [hdL]
+  have hTame : B.Tame d (ZFSet.prod rndBinSeqs d.F) := by
+    intro β hβ hg K hK
+    obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg K hK
+    exact h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ hW ▸ h.2
+  refine ⟨B, h.ready hI hRet, hTame, fun G hG ↦ ⟨?_, fun hs T hT hST ↦ ?_⟩⟩
+  · have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+    have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
+      ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
+    obtain ⟨j, hj, hJ⟩ := h.join
+    refine (Book.escapes_extend hd hW hj hJ (h.isCountableIn_prod_finite rndBinSeqs_mem
+      isCountableIn_rndBinSeqs) hTame h.escapes _ B.index_top G hG).meagreUniformityEqAleph1In
+        (hd.mono hMN) (hW.trans h1N.symm) ?_ h.zero_label h.zero_finite
+    rw [h.points]
     exact fun x hx ↦ have h := mem_cantorRealsIn.mp hx; mem_cantorRealsIn.mpr ⟨hMN h.1, h.2⟩
   · refine fsIter_sigmaCentred_preserves_binarySouslinTree M B.mem B.func
-      (fun β hβ hg K hK ↦ ?_) B.index_top hG (hsub₀ hT) (hTree₀ T hT hST)
+      (fun β hβ hg K hK ↦ ?_) B.index_top hG hT hST
     obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg K hK
     obtain ⟨hL, hC⟩ := h.resolve_right fun h ↦ hs h.1
     have hcf := hL.colour
     rw [hW] at hcf hC
     exact isSigmaCentredIn_of_colours (M := M.carrier) _ h1 hc hcf hC
+
+/-- **The last model over a model `M₀` of `GCH`, with its data.** The labels are the sets of natural
+numbers of `M₀`. If the parameter `s` is false, then the iteration preserves the Souslin trees of
+`M₀`; if it is true, then the last model has no Souslin trees. -/
+theorem exists_qset_iteration (s : Prop) (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier) :
+    ∃ (M : CTM.{u}) (d : EscapeData.{u}) (B : Book M) (G : Set ZFSet.{u})
+      (hG : IsGeneric (B.poset B.index_top) G),
+      (CohenStart M₀ M d ∧ B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧
+        B.Tame d (ZFSet.prod rndBinSeqs d.F)) ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier ∧ ExistsQSetIn (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
+      MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
+      (s → ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) ∧
+      (¬ s → ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
+        IsBinarySouslinTreeIn (M.extend _ hG).carrier T) := by
+  obtain ⟨M, d, h, hTree⟩ := exists_cohenStart M₀ hGCH₀
+  obtain ⟨B, hr, hTame, hB⟩ := h.exists_tame_book s
+  obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
+  obtain ⟨hc, hp⟩ := hr.cardinals h.gch hG
+  obtain ⟨hn, hT⟩ := hB G hG
+  exact ⟨M, d, B, G, hG, ⟨h, hr, hTame⟩, hc, hp, h.existsQSetIn hr hG,
+    hr.not_meagreCoveringEqAleph1In hG, hn, fun hs ↦ hr.not_existsBinarySouslinTreeIn hs
+      (h.isCountableIn_prod_finite rndBinSeqs_mem isCountableIn_rndBinSeqs) hG,
+    fun hs T hT₀ hST ↦ hT hs T (h.sub hT₀) (hTree T hT₀ hST)⟩
 
 /-- There is a model with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set, `cov(ℳ) > ℵ₁`,
 `non(ℳ) = ℵ₁` and a Souslin tree. -/
@@ -336,8 +261,10 @@ theorem exists_ctm_qset_souslinTree : ∃ N : CTM.{u},
     ExistsQSetIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
     MeagreUniformityEqAleph1In N.carrier ∧ ExistsBinarySouslinTreeIn N.carrier := by
   obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨N, hsub, h1, h2, h3, h4, h5, -, h6⟩ := exists_model False M₀ hGCH
-  exact ⟨N, h1, h2, h3, h4, h5, T, hsub hT, h6 id T hT hST⟩
+  obtain ⟨M, d, B, G, hG, ⟨h, -⟩, h1, h2, h3, h4, h5, -, h6⟩ :=
+    exists_qset_iteration False M₀ hGCH
+  exact ⟨_, h1, h2, h3, h4, h5, T, subset_genericExtension _ hG.one_mem (h.sub hT),
+    h6 id T hT hST⟩
 
 /-- There is a model with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set, `cov(ℳ) > ℵ₁`,
 `non(ℳ) = ℵ₁` and no Souslin tree. -/
@@ -346,7 +273,7 @@ theorem exists_ctm_qset_not_souslinTree : ∃ N : CTM.{u},
     ExistsQSetIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
     MeagreUniformityEqAleph1In N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier := by
   obtain ⟨M₀, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨N, -, h1, h2, h3, h4, h5, h6, -⟩ := exists_model True M₀ hGCH
-  exact ⟨N, h1, h2, h3, h4, h5, h6 trivial⟩
+  obtain ⟨M, d, B, G, hG, -, h1, h2, h3, h4, h5, h6, -⟩ := exists_qset_iteration True M₀ hGCH
+  exact ⟨_, h1, h2, h3, h4, h5, h6 trivial⟩
 
 end TopologyByExample.Forcing

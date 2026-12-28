@@ -47,7 +47,8 @@ theorem exists_glue {q b : ℕ → ZFSet.{u}} (hR : R ∈ M.carrier) (hRc : IsCo
   have hrm {m n : ℕ} (h : m ≤ n) : restrict (q n) (b m) = restrict (q m) (b m) := by
     induction n, h using Nat.le_induction with
     | base => rfl
-    | succ n hmn ih => rw [← ih, ← restrict_two (hbm hmn), hr n, restrict_two (hbm hmn)]
+    | succ n hmn ih => rw [← ih, ← restrict_restrict_of_subset (hbm hmn), hr n,
+    restrict_restrict_of_subset (hbm hmn)]
   have hrP (n) : restrict (q n) (b n) ∈ (full S).P := restrict_mem_P (hb n) (hqP n)
   -- pairs of the sequence below a stage are pairs of the condition of that stage
   have hpair {m n x y} (h : ZFSet.pair x y ∈ q m) (hxm : x ∈ b m) (hxn : x ∈ b n) :

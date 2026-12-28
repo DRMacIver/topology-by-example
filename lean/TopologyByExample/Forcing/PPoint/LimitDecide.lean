@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.PPoint.Limit
 
 /-!
 # Reading initial segments of a name over a shorter generic

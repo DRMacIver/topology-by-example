@@ -6,9 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelProduct
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 
 /-!
 # The ℵ₂ chain condition for the Silver product under CH

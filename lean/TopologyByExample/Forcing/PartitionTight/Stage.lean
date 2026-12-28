@@ -67,7 +67,7 @@ structure IsStage (G U : Set ℕ) : Prop where
 
 omit [TransitiveModel V] in
 /-- A uniformly arithmetical property as an unspecified predicate. -/
-private theorem UAr.name {α : Type*} [Primcodable α] {R : Set ℕ → Set ℕ → α → Prop} (h : UAr V R) :
+theorem UAr.name {α : Type*} [Primcodable α] {R : Set ℕ → Set ℕ → α → Prop} (h : UAr V R) :
     ∃ Q : Set ℕ → Set ℕ → α → Prop, UAr V Q ∧ ∀ G U a, R G U a ↔ Q G U a :=
   ⟨R, h, fun _ _ _ ↦ Iff.rfl⟩
 
@@ -75,7 +75,7 @@ private theorem uar_pointAt : UAr V fun _ _ (p : ℕ × Str) ↦ PointAt p.1 p.2
   simp only [PointAt, PointTree, Set.mem_ofPred_eq]
   uarith [Primrec₂.natPair]
 
-private theorem uar_setsOf : UAr V fun G _ (p : ℕ × Str) ↦ p.2 ∈ setsOf G p.1 := by
+theorem uar_setsOf : UAr V fun G _ (p : ℕ × Str) ↦ p.2 ∈ setsOf G p.1 := by
   obtain ⟨Q, hQ, h⟩ := (uar_pointAt (V := V)).name
   have h (G U : Set ℕ) (i : ℕ) (s : Str) : PointAt i s ↔ Q G U (i, s) := h G U (i, s)
   refine UAr.of_iff (R := fun G U (p : ℕ × Str) ↦ Q G U (p.1.unpair.2, p.2) ∨
@@ -105,7 +105,7 @@ private theorem uar_valid :
     fun G U p ↦ by simp only [← h, ← hE']; rfl
   uarith [hQ, hE, Primrec₂.natPair, Primrec.unpair]
 
-private theorem uar_stageSet :
+theorem uar_stageSet :
     UAr V fun G U (p : ℕ × Str) ↦ p.2 ∈ stageSet (setsOf G) (Bound U) p.1 := by
   obtain ⟨Q, hQ, h⟩ := (uar_pointAt (V := V)).name
   have h (G U : Set ℕ) (i : ℕ) (s : Str) : PointAt i s ↔ Q G U (i, s) := h G U (i, s)
@@ -135,7 +135,7 @@ theorem uar_avoids :
   uarith [hQ, primrec_mark, primrec_strs]
 
 /-- The step in the construction of the line is arithmetical. -/
-private theorem uar_advance : UAr V fun G _ (p : ℕ × ℕ × ℕ) ↦ Advance (setsOf G) (treesOf G) p.1
+theorem uar_advance : UAr V fun G _ (p : ℕ × ℕ × ℕ) ↦ Advance (setsOf G) (treesOf G) p.1
     p.2.1.unpair.2 p.2.2.unpair.1 p.2.2.unpair.2 := by
   obtain ⟨Q, hQ, h⟩ := (uar_avoids (V := V)).name
   have h (G U : Set ℕ) (i m x : ℕ) : Avoids (setsOf G i) m x ↔ Q G U (i, m, x) := h G U (i, m, x)
@@ -180,11 +180,12 @@ theorem definable_isStage : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2
 
 /-! ### Existence -/
 
-/-- **There is a stage for all data in the model**, with marks from any given infinite set in the
-model. -/
+/-- **There is a stage for all data in the model**, such that the marks are taken from the rows of a
+given set in the model. -/
 theorem exists_isStage {G y : Set ℕ} (hG : G ∈ reals V) (hyV : y ∈ reals V)
-    (hy : ∀ m, ∃ k ∈ y, m ≤ k) :
-    ∃ U ∈ reals V, IsStage G U ∧ ∀ j v, InRow U 0 (j + 1) v → v.unpair.1 ∈ y := by
+    (hy : ∀ j m : ℕ, ∃ k ∈ {k | Nat.pair j k ∈ y}, m ≤ k) :
+    ∃ U ∈ reals V, IsStage G U ∧ ∀ j v, InRow U 0 (j + 1) v →
+      Nat.pair j v.unpair.1 ∈ y := by
   have hA := arithClosed_reals (V := V)
   have hyA : Ar (reals V) (fun n : ℕ ↦ n ∈ y) := by
     unfold Ar; simpa using hyV
@@ -192,9 +193,9 @@ theorem exists_isStage {G y : Set ℕ} (hG : G ∈ reals V) (hyV : y ∈ reals V
       (treesOf G) i m.unpair.2 x.unpair.1 x.unpair.2 ↔ Q (i, m, x) :=
     ⟨_, uar_advance.ar hG hG, fun _ _ _ ↦ Iff.rfl⟩
   obtain ⟨f, hf0, hf, hfA⟩ := Ar.exists_seq hA
-    (R := fun j v v' ↦ v'.unpair.1 ∈ y ∧ Q (j, v, v'))
-    (by arith hA [hQ, hyA, Primrec.unpair]) fun j v ↦ by
-      obtain ⟨z, B, hz, hs⟩ := exists_advance (setsOf G) (treesOf G) hy j v.unpair.2
+    (R := fun j v v' ↦ Nat.pair j v'.unpair.1 ∈ y ∧ Q (j, v, v'))
+    (by arith hA [hQ, hyA, Primrec₂.natPair, Primrec.unpair]) fun j v ↦ by
+      obtain ⟨z, B, hz, hs⟩ := exists_advance (setsOf G) (treesOf G) (hy j) j v.unpair.2
       exact ⟨Nat.pair z B, by simpa using hz, (h _ _ _).mp (by simpa using hs)⟩
   obtain ⟨F, hF, hFf⟩ : ∃ F : ℕ × ℕ → Prop, Ar (reals V) F ∧ ∀ j v, f j = v ↔ F (j, v) :=
     ⟨_, hfA, fun _ _ ↦ Iff.rfl⟩

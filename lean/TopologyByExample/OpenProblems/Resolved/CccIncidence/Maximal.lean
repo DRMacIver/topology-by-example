@@ -6,8 +6,9 @@ Authors: Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ban
 public import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ban
 
 /-!
 # Internal maximal families of finite character

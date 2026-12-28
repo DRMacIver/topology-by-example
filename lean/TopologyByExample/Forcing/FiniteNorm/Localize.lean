@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FiniteNorm.Bounding
 public import TopologyByExample.Forcing.CreatureQSet.Localize
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.FiniteNorm.Count
+public import TopologyByExample.Forcing.FiniteNorm.Bounding
 import Mathlib.Data.List.GetD
+import TopologyByExample.Forcing.FiniteNorm.Count
 
 /-!
 # Localization for the forcing with good families
@@ -33,7 +32,7 @@ namespace TopologyByExample.Forcing.FiniteNorm
 open TransitiveModel
 open FilterMiller hiding Good par par_mem CondOn OrderOn condOn_iff orderOn_iff condOn_pure
   orderOn_pure IsStep stepGraph mem_stepGraph cond_top realP_top le_top definable_order mem_P_iff
-  cd_mem_P realP_of_mem exists_cond le_iff env env_mem
+  cd_mem_P realP_of_mem exists_cond le_iff env
 open PartitionForcing
 open CreatureQSet (Saturated exists_saturated_table tower Bound widths LocalizesIn)
 

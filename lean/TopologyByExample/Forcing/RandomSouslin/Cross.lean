@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.Tree
 import Mathlib.Algebra.BigOperators.Field
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Large values of a forced Souslin relation
@@ -176,7 +176,7 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
   {p₀ E f g J U : ZFSet.{u}}
 
 /-- The condition `p` forces the relation of `f ξ` and `g η`. -/
-private def Cr (W E f g p ξ η : ZFSet.{u}) : Prop :=
+@[expose] def Cr (W E f g p ξ η : ZFSet.{u}) : Prop :=
   ∃ z ∈ ZFSet.prod W W, ZFSet.pair p z ∈ E ∧ ∃ a ∈ W, ∃ b ∈ W, z = ZFSet.pair a b ∧
     ZFSet.pair ξ a ∈ f ∧ ZFSet.pair η b ∈ g
 
@@ -191,7 +191,7 @@ private theorem definable3_cr {W : ZFSet.{u}} (hW : W ∈ M.carrier) (hE : E ∈
   exact (h.toDefinable3 (M := M.carrier) [ZFSet.prod W W, E, W, f, g]
     (by simp [prod_mem hW hW, hE, hW, hf, hg])).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem cr_iff {W : ZFSet.{u}} (hf : ZFSet.IsFunc W W f) (hg : ZFSet.IsFunc W W g)
+theorem cr_iff {W : ZFSet.{u}} (hf : ZFSet.IsFunc W W f) (hg : ZFSet.IsFunc W W g)
     {p ξ η : ZFSet.{u}} (hξ : ξ ∈ W) (hη : η ∈ W) :
     Cr W E f g p ξ η ↔ ZFSet.pair p (ZFSet.pair (apply f ξ) (apply g η)) ∈ E := by
   have h1 := pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hξ)
@@ -205,21 +205,21 @@ private theorem cr_iff {W : ZFSet.{u}} (hf : ZFSet.IsFunc W W f) (hg : ZFSet.IsF
   · exact fun h ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨h3, h4⟩, h, _, h3, _, h4, rfl, h1, h2⟩
 
 /-- A proportion `1 / R` of `q` forces the relation of `f ξ` and `g η`. -/
-private def Part (E f g : ZFSet.{u}) (R : ℕ) (q ξ η : ZFSet.{u}) : Prop :=
+@[expose] def Part (E f g : ZFSet.{u}) (R : ℕ) (q ξ η : ZFSet.{u}) : Prop :=
   ∃ r ∈ P.P, P.Le r q ∧ Cr (aleph1In M.carrier) E f g r ξ η ∧
     q ∈ P.P ∧ r ∈ P.P ∧ ((1 : ℕ) : ℝ) * m.μ.real (m.c q) ≤ R * m.μ.real (m.c r)
 
 /-- A proportion `1 / R` of `q` forces the relation of `f ξ` and `g η` for almost all `η`. -/
-private def Most (E f g U : ZFSet.{u}) (R : ℕ) (q ξ : ZFSet.{u}) : Prop :=
+@[expose] def Most (E f g U : ZFSet.{u}) (R : ℕ) (q ξ : ZFSet.{u}) : Prop :=
   ∃ V ∈ U, ∀ η ∈ V, Part m E f g R q ξ η
 
-private theorem definable3_part (hE : E ∈ M.carrier) (hf : f ∈ M.carrier) (hg : g ∈ M.carrier)
+theorem definable3_part (hE : E ∈ M.carrier) (hf : f ∈ M.carrier) (hg : g ∈ M.carrier)
     (R : ℕ) : Definable3 M.carrier (Part m E f g R) :=
   (DefinablePred.bex_const trans P.P_mem ((P.delta0_le 0 1).toDefinable.and
     (((definable3_cr aleph1In_mem hE hf hg).reindex (fun | 0 => 0 | 1 => 2 | _ => 3)).and
       ((m.definable_le 1 R).reindex (fun | 0 => 1 | _ => 0))))).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem definable2_most (hE : E ∈ M.carrier) (hf : f ∈ M.carrier) (hg : g ∈ M.carrier)
+theorem definable2_most (hE : E ∈ M.carrier) (hf : f ∈ M.carrier) (hg : g ∈ M.carrier)
     (hU : U ∈ M.carrier) (R : ℕ) : Definable2 M.carrier (Most m E f g U R) :=
   (DefinablePred.bex_const trans hU (DefinablePred.ball trans 0
     ((definable3_part m hE hf hg R).reindex (fun | 0 => 2 | 1 => 3 | _ => 0)))).of_iff

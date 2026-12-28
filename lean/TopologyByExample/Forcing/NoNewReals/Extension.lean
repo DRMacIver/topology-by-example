@@ -222,7 +222,7 @@ theorem extends_limit (ho : TopName S o) (hP : (full S).P ∈ X) (hle : (full S)
     (restrict q₂ b') (fun K hK ↦ loc_restrict ho (hT.model K (hNK hK).1) hbI hbb
       ((hNK hK).2 hbN') (hL₂.mono (hNK hK).2)) (restrict_mem_P hbI hL₂.1) dom_restrict_subset
     fun K hK ↦ by
-      rw [restrict_two hbb, hr₂, hr₁]
+      rw [restrict_restrict_of_subset hbb, hr₂, hr₁]
       refine h.2.2.2.2.1 K (hNK hK).1 ?_
       rcases hNN' with rfl | hNN'
       · exact (ZFSet.mem_sep.mp hK).2
@@ -235,7 +235,7 @@ theorem extends_limit (ho : TopName S o) (hP : (full S).P ∈ X) (hle : (full S)
       fun hwN ↦ ?_⟩
   · rw [hr₃]
     exact hsg K (ZFSet.mem_sep.mpr ⟨hK, hKN⟩)
-  · rw [← restrict_two hbb, hr₃, hsb, restrict_two hbb, hr₂, hr₁]
+  · rw [← restrict_restrict_of_subset hbb, hr₃, hsb, restrict_restrict_of_subset hbb, hr₂, hr₁]
   · rcases hwK with h | rfl
     · exact .inl (hKsub h)
     · exact hKN'.symm
@@ -290,7 +290,7 @@ theorem extends_of_succ (ho : TopName S o) (hP : (full S).P ∈ X) (hle : (full 
     (fun N hN ↦ ⟨(hX N hN).1, hcN hN, (hX N hN).2.2⟩) (restrict q c)
     (fun N hN ↦ loc_restrict ho (hT.model N hN) (haI hc) hbcs (hcN hN) (hL N hN))
     (restrict_mem_P (haI hc) hq) dom_restrict_subset
-    fun N hN ↦ by rw [restrict_two hbcs]; exact hg N hN
+    fun N hN ↦ by rw [restrict_restrict_of_subset hbcs]; exact hg N hN
   obtain ⟨hu, hur, huq, -⟩ := splice_spec (haI hc) hq hsd hs
   have hLu N (hN : N ∈ T) := loc_extend (haI hba) (haI hc) hbcs hcas (hL N hN) hs hsd
   have hsc := hsucc c (stage_subset S ha hc) T hT
@@ -300,6 +300,6 @@ theorem extends_of_succ (ho : TopName S o) (hP : (full S).P ∈ X) (hle : (full 
       rcases mem_dom_splice.mp hx with h | h
       exacts [hcas (hsd h), hqa h.1]) fun N hN ↦ by rw [hur]; exact hsg N hN
   refine ⟨r, hr.trans huq, ?_, hra, hrg⟩
-  rw [← restrict_two hbcs, hrc, hur, hsb, restrict_two hbcs]
+  rw [← restrict_restrict_of_subset hbcs, hrc, hur, hsb, restrict_restrict_of_subset hbcs]
 
 end TopologyByExample.Forcing.NoNewReals

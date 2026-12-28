@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ModelSpaceSets
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Model.Countable
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 import TopologyByExample.OpenProblems.Resolved.ModelSpaceUnbounded
 import TopologyByExample.OpenProblems.Resolved.ModelSpaceExtension

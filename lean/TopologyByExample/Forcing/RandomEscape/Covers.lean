@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomEscape.SuccessorCovers
 public import TopologyByExample.Forcing.RandomEscape.Order
-public import TopologyByExample.Forcing.RandomEscape.Projections
+public import TopologyByExample.Forcing.Square.Poset
 
 /-!
 # Transporting finite covers across an earlier change of bits
@@ -31,11 +32,11 @@ variable {M : CTM.{u}} {β x y u u' w w' s S T U m K : ZFSet.{u}}
 
 private theorem finite_image {A : ZFSet.{u}} (hs : IsFiniteIn M.carrier S) (ha : A ∈ M.carrier)
     {f : ZFSet.{u} → ZFSet.{u}} (hf : ∀ x ∈ S, f x ∈ A) :
-    ∃ V ∈ b3FinSubsetsIn M.carrier A, ∀ y, y ∈ V ↔ ∃ x ∈ S, f x = y := by
-  obtain ⟨V, hV, hv, he⟩ := realise_finite ((finite_out hs).image f) (M := M.carrier) (by
+    ∃ V ∈ finSubsetsIn M.carrier A, ∀ y, y ∈ V ↔ ∃ x ∈ S, f x = y := by
+  obtain ⟨V, hV, hv, he⟩ := exists_isFiniteIn_of_finite (hs.finite.image f) (M := M.carrier) (by
     rintro _ ⟨x, hx, rfl⟩
     exact trans ha (hf x hx))
-  refine ⟨V, (mem_b3FinSubsetsIn ha).mpr ⟨hV, ?_, hv⟩, he⟩
+  refine ⟨V, (mem_finSubsetsIn ha).mpr ⟨hV, ?_, hv⟩, he⟩
   intro y hy
   obtain ⟨x, hx, rfl⟩ := (he y).mp hy
   exact hf x hx
@@ -104,9 +105,9 @@ theorem succ_covers (hβ : β ∈ aleph2In M.carrier) (hd : c.atStage ∈ β)
     (hinv : ∀ k ∈ ZFSet.omega, ∀ r ∈ fsDomain M.carrier (insert β β), ∀ r',
       c.Links r r' → ZFSet.pair (ZFSet.pair m k) r ∈ U → ZFSet.pair (ZFSet.pair m k) r' ∈ U)
     (hK : K ∈ ZFSet.omega)
-    (h : fsRndSuccCoversAt M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
+    (h : SuccCovers M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
       c.e β U s m K w) :
-    fsRndSuccCoversAt M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
+    SuccCovers M.carrier (fsIterLe M.carrier c.book (aleph2In M.carrier))
       c.e β U s m K w' := by
   have ha : Stage M β := ZFSet.mem_insert_of_mem _ hβ
   have hb : Stage M (insert β β) := ZFSet.mem_insert_of_mem _ (zfSucc_mem_aleph2In hβ)
@@ -116,8 +117,8 @@ theorem succ_covers (hβ : β ∈ aleph2In M.carrier) (hd : c.atStage ∈ β)
     have hf := (ZFSet.mem_sep.mp hF).1
     rw [powersetIn, dite_eq_right hu] at hf
     exact ZFSet.notMem_empty _ hf
-  have hFU := ((mem_b3FinSubsetsIn hU).mp hF).2.1
-  obtain ⟨_, hsub, hfin⟩ := (mem_b3FinSubsetsIn aleph1In_mem).mp hS
+  have hFU := ((mem_finSubsetsIn hU).mp hF).2.1
+  obtain ⟨_, hsub, hfin⟩ := (mem_finSubsetsIn aleph1In_mem).mp hS
   have pick (x) (hx : x ∈ S) : ∃ y t, y ∈ aleph1In M.carrier ∧ t ∈ U ∧ c.Twin β x y ∧
       ∃ k ∈ K, ∃ r ∈ fsDomain M.carrier (insert β β), t = ZFSet.pair (ZFSet.pair m k) r ∧
         ZFSet.pair w' (restrict r β) ∈ fsIterLe M.carrier c.book (aleph2In M.carrier) ∧

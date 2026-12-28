@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals
-public import TopologyByExample.Forcing.Universe.Splitting
-public import TopologyByExample.Forcing.LargePower.Ground
+public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Models with a small bounding number and a large splitting number
@@ -34,7 +31,7 @@ namespace TopologyByExample.Forcing.CanjarIteration
 open TransitiveModel
 
 /-- The iteration over a model of the continuum hypothesis. -/
-private theorem exists_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
+theorem exists_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
     ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
       HasCCC M.carrier P ∧ HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧
       ContinuumEqAleph2In (M.extend P hG).carrier ∧
@@ -61,8 +58,8 @@ private theorem exists_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
   have hnCH : ¬ CHIn N := fun h ↦ hC (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In
     (chIn_implies_dominatingNumberEqAleph1In h))
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
-    b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+    ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   exact ⟨P, G, hG, hccc, hasInjectionIn_fsDomain_aleph2,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH,
       hle⟩, boundingNumberEqAleph1In hsub e1 (hU _ hκ G hG) hS hSf hBS, hs, hC,

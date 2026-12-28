@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.ProperPreservation.ClosedFamily
-public import TopologyByExample.Forcing.ProperPreservation.Splitting
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Reals which are constant on intervals
@@ -56,13 +56,13 @@ abbrev IsTripleCode (p : ZFSet.{u}) : Prop :=
 theorem mem_intervalRows {p m i : ZFSet.{u}} : ZFSet.pair m i ∈ intervalRows p ↔
     m ∈ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ∃ c ∈ zfNat.{u} 2, m ∈ l ∧ Codes p l k c i :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 theorem mem_shrinking {p i j : ZFSet.{u}} : ZFSet.pair i j ∈ shrinking p ↔
     i ∈ ZFSet.omega ∧ j ∈ ZFSet.omega ∧ ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ∃ l' ∈ ZFSet.omega.{u}, ∃ k' ∈ ZFSet.omega.{u}, ∃ c ∈ zfNat.{u} 2, l ⊆ l' ∧ k' ⊆ k ∧
         Codes p l k c i ∧ Codes p l' k' c j :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 section Model
 
@@ -174,21 +174,21 @@ private theorem exists_constant (hpW : p ∈ W) (hp : IsTripleCode p)
             (ZFSet.mem_insert _ _)
       refine ⟨i, hi, mem_intervalRows.mpr ⟨hm₀, hi, l, hlω, _, ZFSet.omega_succ hU, c, hc2,
         mem_of_subset_of_mem hm₀ hlω (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hl, hci⟩,
-        Filling.pair_mem_pairSep.mpr ⟨hn, hi, fun m' _ c' _ h' ↦ ?_⟩⟩
+        pair_mem_pairSep.mpr ⟨hn, hi, fun m' _ c' _ h' ↦ ?_⟩⟩
       obtain ⟨rfl, -, rfl⟩ := hp.inj hc h'
       exact ⟨l, hlA, mem_of_subset_of_mem hm hlω (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hl, _,
         ZFSet.omega_succ hU, hin hlω hU fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
         ⟨_, hin hy hU fun _ h ↦ ZFSet.mem_union.mpr (.inr h), pair_apply_mem
           (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hlω)⟩, hci⟩
     · obtain ⟨i, hi, h⟩ := (nonemptyRows_intervalRows hp).2 m₀ hm₀
-      exact ⟨i, hi, h, Filling.pair_mem_pairSep.mpr ⟨hn, hi,
+      exact ⟨i, hi, h, pair_mem_pairSep.mpr ⟨hn, hi,
         fun m _ c _ h' ↦ (hc ⟨m, c, h'⟩).elim⟩⟩
   obtain ⟨-, x, hx, hxB⟩ := mem_decided.mp hB
   refine ⟨x, hx, fun m hm c hc ↦ ?_⟩
   obtain ⟨n, hn, hcn⟩ := hp.exists_code hm hm hc
   obtain ⟨i, hi, hiD, hiB⟩ := hBD n hn
   obtain ⟨l, hl, hml, k, hk, hlk, ⟨y, hy, hly⟩, hci⟩ :=
-    (Filling.pair_mem_pairSep.mp hiD).2.2 m hm c hc hcn
+    (pair_mem_pairSep.mp hiD).2.2 m hm c hc hcn
   obtain ⟨t, -, htx, ht⟩ := (hxB i hi).mp hiB
   exact ⟨l, hl, hml, k, hk, hlk, (apply_eq_of_mem (isFunction_of_isFunc hff) hly).symm ▸ hy,
     fun j hj hjl ↦ htx (ht l (hAi.1 hl) k hk c hc hci j hj hjl)⟩
@@ -212,7 +212,7 @@ private theorem splitting_of_constant
     ((mem_powersetIn hω).mp (ZFSet.mem_sep.mp ha).1).2
   refine ⟨𝒮, hVW h𝒮, fun a ha ↦ ⟨hsub ha, (ZFSet.mem_sep.mp ha).2.1⟩, ?_, fun A hA hAi ↦ ?_⟩
   · obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans h𝒮 hX aleph1In_mem
-      (hasInjectionIn_of_determined h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
+      (hasInjectionIn_of_selector h𝒮 hX hR (fun a ha ↦ (ZFSet.mem_sep.mp ha).2.2)
         fun a ha a' ha' x _ h h' ↦ ZFSet.ext fun j ↦ ⟨fun hj ↦
           (h' j (hsub ha hj)).mpr ((h j (hsub ha hj)).mp hj), fun hj ↦
           (h j (hsub ha' hj)).mpr ((h' j (hsub ha' hj)).mp hj)⟩) hXc
@@ -232,7 +232,7 @@ private theorem splitting_of_constant
     ZFSet.mem_sep.trans (and_iff_right hj)
   have h1' : IsInfiniteSubOmega (A ∩ a) := ⟨fun j hj ↦ hAi.1 (ZFSet.mem_inter.mp hj).1,
     fun N hN ↦ by
-      obtain ⟨j, hj, hNj, k, -, hjk, -, hjx⟩ := key N hN _ one_mem_zfNat_two
+      obtain ⟨j, hj, hNj, k, -, hjk, -, hjx⟩ := key N hN _ zfNat_one_mem_two
       exact ⟨j, ZFSet.mem_inter.mpr ⟨hj, (hma (hAi.1 hj)).mpr
         (hjx j hjk (ZFSet.mem_irrefl _))⟩, hNj⟩⟩
   refine ⟨a, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hω).mpr ⟨ha, ZFSet.sep_subset⟩, fun N hN ↦ ?_,
@@ -259,7 +259,7 @@ private theorem bounding_of_constant
   refine ⟨𝒢, hVW h𝒢, ?_, fun g hg ↦ mem_omegaFunsIn.mpr ⟨hVW (hfun hg).1, (hfun hg).2⟩,
     fun f hf ↦ ?_⟩
   · obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans h𝒢 hX aleph1In_mem
-      (hasInjectionIn_of_determined h𝒢 hX hR (fun g hg ↦ (ZFSet.mem_sep.mp hg).2)
+      (hasInjectionIn_of_selector h𝒢 hX hR (fun g hg ↦ (ZFSet.mem_sep.mp hg).2)
         fun g hg g' hg' x _ h h' ↦ by
           have key {g g' : ZFSet.{u}} (hg : g ∈ 𝒢) (h : R g x) (h' : R g' x) : g ⊆ g' :=
             fun z hz ↦ by
@@ -277,7 +277,7 @@ private theorem bounding_of_constant
   have hmg {n y : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) (hy : y ∈ ZFSet.omega.{u}) :
       ZFSet.pair n y ∈ g ↔ (n ⊆ y ∧ ZFSet.pair y ∅ ∈ x) ∧
         ∀ j ∈ y, ¬ (n ⊆ j ∧ ZFSet.pair j ∅ ∈ x) :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hn, hy, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hn, hy, h⟩⟩
   have hgs : g ⊆ ZFSet.prod ZFSet.omega ZFSet.omega := fun z hz ↦ by
     obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
@@ -293,7 +293,7 @@ private theorem bounding_of_constant
     exacts [(hmin z h hnz).elim, h, (hmin' y h hny).elim]
   refine ⟨g, ZFSet.mem_sep.mpr ⟨mem_omegaFunsIn.mpr ⟨hg, hgf⟩, x, hx, fun n hn y hy ↦ hmg hn hy⟩,
     fun ⟨N, hN, hle⟩ ↦ ?_⟩
-  obtain ⟨l, hl, hNl, k, hk, -, hfk, hlx⟩ := key N hN _ one_mem_zfNat_two
+  obtain ⟨l, hl, hNl, k, hk, -, hfk, hlx⟩ := key N hN _ zfNat_one_mem_two
   have hy := apply_mem_codomain hgf hl
   have hgl := (hmg hl hy).mp
     (pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸ hl))

@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Below
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # Diagonal bounds for the orthogonal ideal of a table
@@ -29,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Columns
 
-open TransitiveModel StageReflection CohenSymmetry
+open TransitiveModel StageReflection
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {κ T γ R c i g : ZFSet.{u}}
@@ -68,7 +66,7 @@ private theorem bound_finite {s : Set ZFSet.{u}} (hs : s.Finite)
 private theorem finite_nat {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
     Set.Finite {i | i ∈ n} := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  exact finite_out (isFiniteIn_zfNat (M := Set.univ) k)
+  exact IsFiniteIn.finite (isFiniteIn_zfNat (M := Set.univ) k)
 
 private theorem column_bound (ht : T ∈ V) (hr : R ∈ V) (hγ : γ ∈ V)
     (hc : c ∈ V) (hf : ZFSet.IsFunc γ ZFSet.omega c)

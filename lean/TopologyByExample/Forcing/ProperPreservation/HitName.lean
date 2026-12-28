@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 public import TopologyByExample.Forcing.PartitionForcing.Table
-import TopologyByExample.Forcing.PPoint.LimitDense
+public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 
 /-!
 # Tables of decisions and names for slaloms
@@ -118,6 +117,13 @@ theorem Covers.shrink {Z' : ZFSet.{u}} (h : Covers Q X r Z T n)
     (hZ : ∀ a, ZFSet.pair n a ∈ Z' → ZFSet.pair n a ∈ Z) : Covers Q X r Z' T n :=
   fun s hs hsr x hx v hv hvZ hsv ↦ h s hs hsr x hx v hv (hZ _ hvZ) hsv
 
+/-- Covering is transitive. -/
+theorem Covers.trans {T' : ZFSet.{u}} (h : Covers Q X r Z T n) (h' : Covers Q X r T T' n) :
+    Covers Q X r Z T' n := fun s hs hsr x hx v hv hvZ hsv ↦ by
+  obtain ⟨t, ht, hts, w, hw, hwT, htw⟩ := h s hs hsr x hx v hv hvZ hsv
+  obtain ⟨t', ht', htt, h⟩ := h' t ht (hts.trans hsr) x hx w hw hwT htw
+  exact ⟨t', ht', htt.trans hts, h⟩
+
 /-- Hitting a name passes to every name covering it. -/
 theorem HitName.covers (h : HitName Q X D r Z n) (hD : Table Q p X D)
     (hc : Covers Q X r Z T n) : HitName Q X D r T n := fun s hs hsr ↦ by
@@ -139,10 +145,20 @@ theorem Under.reads (h : Under R X B Z) (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSe
   obtain ⟨v, hv, hvB, huv⟩ := h n h'.1 u (hG.subset hu) x (ZFSet.pair_mem_prod.mp h'.2).2 hx
   exact ⟨v, hG.upward hu hv huv, hvB⟩
 
+/-- Mixtures of names under `B` lie under `B`. -/
+theorem Under.mixture {Z₁ Z₂ : ZFSet.{u}} {A : ZFSet.{u} → Prop} (h₁ : Under Q X B Z₁)
+    (h₂ : Under Q X B Z₂) (h : ∀ n ∈ ZFSet.omega.{u}, ∀ a,
+      (A n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
+      (¬ A n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂))) : Under Q X B Z :=
+  fun n hn w hw x hx hZ ↦ by
+    by_cases hA : A n
+    exacts [h₁ n hn w hw x hx (((h n hn _).1 hA).mp hZ),
+      h₂ n hn w hw x hx (((h n hn _).2 hA).mp hZ)]
+
 /-- The part of a name lying under `B`. -/
-theorem exists_named (h : Small R X (Narrow V ρ) Z) (hX : X ∈ V) (hB : B ∈ V)
-    (hG : IsGeneric R G) :
-    ∃ Z', Named R X ρ B Z' ∧ ∀ n x, Reads G Z n x → Reads G B n x → Reads G Z' n x := by
+theorem Small.exists_under {A : ZFSet.{u} → ZFSet.{u} → Prop} (h : Small R X A Z) (hX : X ∈ V)
+    (hB : B ∈ V) (hG : IsGeneric R G) : ∃ Z', (Small R X A Z' ∧ Under R X B Z') ∧
+      ∀ n x, Reads G Z n x → Reads G B n x → Reads G Z' n x := by
   have hP := R.P_mem
   have hle := definable_le R
   have hZ := h.mem
@@ -175,6 +191,12 @@ theorem exists_named (h : Small R X (Narrow V ρ) Z) (hX : X ∈ V) (hB : B ∈ 
     have h' := ZFSet.pair_mem_prod.mp (h.sub hux)
     exact ⟨r, hr, hi.mpr ⟨h'.1, hG.subset hr, (ZFSet.pair_mem_prod.mp h'.2).2,
       ⟨u, hG.subset hu, hux, hru⟩, v, hG.subset hv, hvx, hrv⟩⟩
+
+/-- The part of a name for a slalom lying under `B`. -/
+theorem exists_named (h : Small R X (Narrow V ρ) Z) (hX : X ∈ V) (hB : B ∈ V)
+    (hG : IsGeneric R G) :
+    ∃ Z', Named R X ρ B Z' ∧ ∀ n x, Reads G Z n x → Reads G B n x → Reads G Z' n x :=
+  h.exists_under hX hB hG
 
 /-- Inclusions between the relations in the extension are forced by a single condition. -/
 theorem exists_covers (hG : IsGeneric Q G) (hX : X ∈ V) (hZ : Z ∈ V) (hT : T ∈ V)

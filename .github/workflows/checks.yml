@@ -171,7 +171,7 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
-          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
+          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/(open-problems-survey/catalogue\.json|forcing/universe-(combinations|properties|theorems)\.yaml)$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_lint_guard|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
           not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           library_paths='^(rust/(tbe-query-core/|Cargo\.)|content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'

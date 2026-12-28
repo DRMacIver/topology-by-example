@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+public import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # An increasing tower with a maximal trace and interval separation

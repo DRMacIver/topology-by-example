@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-public import TopologyByExample.Forcing.ProperModels.Reals
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.TreeIteration.Laver
-import TopologyByExample.Forcing.TreeIteration.Miller
+public import TopologyByExample.Forcing.ProperModels.TreeIterand
+public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
+import TopologyByExample.Forcing.Laver.TreeFusion
+import TopologyByExample.Forcing.Mathias.CoidealLaver
+import TopologyByExample.Forcing.Miller.TreeFusion
 import TopologyByExample.Forcing.ProperPreservation.Category
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
-import all TopologyByExample.Forcing.ProperModels.TreeIterand
 
 /-!
 # The Laver property of alternating iterations
@@ -41,38 +38,22 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- Laver forcing has the Laver property. -/
 theorem hasLaverProperty_laver : HasLaverProperty (laverPoset V) :=
-  let _ := laverTreeIteration.{u}
+  let _ := laverTreeFusion.{u}
   hasLaverProperty_poset
 
 /-- Miller forcing has the Laver property. -/
 theorem hasLaverProperty_miller : HasLaverProperty (millerPoset V) :=
-  let _ := millerTreeIteration.{u}
+  let _ := millerTreeFusion.{u}
   hasLaverProperty_poset
 
 /-- Mathias forcing has the Laver property. -/
 theorem hasLaverProperty_mathias : HasLaverProperty (mathiasPoset V) :=
-  let _ := mathiasTreeIteration.{u}
-  hasLaverProperty_poset
-
-/-- A poset with one condition is totally proper. -/
-theorem totallyProper_of_subsingleton {Q : ForcingPoset V} (h : ∀ p ∈ Q.P, p = Q.one) :
-    TotallyProper V Q := by
-  intro θ _ _ _ _ N _ _ _ T hT hTN
-  refine ⟨T, Q.le_refl _ hT, fun D _ hs hd ↦ ?_⟩
-  obtain ⟨d, hd, -⟩ := hd T hT
-  obtain rfl : d = T := (h d (hs hd)).trans (h T hT).symm
-  exact ⟨d, hd, hTN, Q.le_refl _ hT⟩
+  Mathias.coidealPoset_parts (N := V) ▸ Mathias.hasLaverProperty_coidealPoset Mathias.coideal_parts
 
 /-- The tree poset has the Laver property. -/
 theorem hasLaverProperty_orderPoset (w : ZFSet.{u}) :
-    HasLaverProperty (TreePoset.orderPoset V w) := by
-  by_cases hw : w = aleph1In V
-  · rw [hw, TreePoset.orderPoset_aleph1]
-    exact hasLaverProperty_of_totallyProper totallyProper_treePoset
-  · have h {p} (hp : p ∈ (TreePoset.orderPoset V w).P) : p = ZFSet.pair ∅ ∅ :=
-      ZFSet.mem_singleton.mp (orderPoset_eq hw ▸ hp)
-    exact hasLaverProperty_of_totallyProper <| totallyProper_of_subsingleton fun p hp ↦
-      (h hp).trans (h (TreePoset.orderPoset V w).one_mem_P).symm
+    HasLaverProperty (TreePoset.orderPoset V w) :=
+  hasLaverProperty_of_totallyProper (totallyProper_orderPoset w)
 
 end OneStep
 
@@ -112,17 +93,6 @@ theorem allLaver_alternate {A B : CSIterSpec M (aleph2In M.carrier)}
   intro γ hγ K hK
   by_cases hs : γ ∈ evens (aleph2In M.carrier)
   exacts [mix_of_mem _ hA hγ hs hK, mix_of_notMem _ hB hγ hs hK]
-
-/-- Stage zero of an iteration adds nothing. -/
-theorem extend_zero {κ : ZFSet.{u}} {S : CSIterSpec M κ} (h : ∅ ∈ insert κ κ) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (P S h) G) : (M.extend _ hG).carrier = M.carrier := by
-  refine (genericExtension_subset_of_mem _ hG.subset (fun _ h ↦ h) ?_).antisymm
-    (subset_genericExtension _ hG.one_mem)
-  have he : genericSet (P S h) G = (P S h).P := ZFSet.ext fun p ↦ by
-    rw [mem_genericSet hG.subset]
-    exact ⟨fun hp ↦ hG.subset hp, fun hp ↦
-      ((stage_zero hp).trans (stage_zero (P S h).one_mem_P).symm) ▸ hG.one_mem⟩
-  exact he ▸ (P S h).P_mem
 
 /-- The extension by a countable support iteration of proper posets with the Laver property has
 the Laver property. -/

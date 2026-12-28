@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Incidence
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # Column thinning in the ambient universe

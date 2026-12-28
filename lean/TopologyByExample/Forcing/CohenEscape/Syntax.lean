@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Statement
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Constructible.Condensation
-import all TopologyByExample.Forcing.CohenSymmetry.Syntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A closed sentence for escape from finite positive observations
@@ -41,25 +39,26 @@ private theorem record_def (R a n k s : ℕ) :
     exact h
   exact fun h ↦ ⟨_, _, h, rfl, _, _, rfl, rfl, rfl⟩
 
-private def OfferAt (T : Set ZFSet.{u}) (w R X a n k : ZFSet.{u}) : Prop :=
+/-- The rule `R` offers the value `k` at `(a, n)` for some finite subset of `a` and `X`. -/
+@[expose] public def OfferAt (T : Set ZFSet.{u}) (w R X a n k : ZFSet.{u}) : Prop :=
   ∃ s ∈ T, (∃ m ∈ w, HasBijectionIn T m s) ∧ s ⊆ a ∧ s ⊆ X ∧
     ZFSet.pair a (ZFSet.pair n (ZFSet.pair k s)) ∈ R
 
-private theorem offer_def (w R X a n k : ℕ) :
+public theorem offer_def (w R X a n k : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       OfferAt T (ρ w) (ρ R) (ρ X) (ρ a) (ρ n) (ρ k)) :=
   PureFormula.ex ((CohenSymmetry.finite_def (w + 1) 0).and
     ((subset 0 (a + 1)).and ((subset 0 (X + 1)).and
       (record_def (R + 1) (a + 1) (n + 1) (k + 1) 0))).toPureFormula)
 
-private theorem offer_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R X a n k : ZFSet.{u}}
+public theorem offer_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R X a n k : ZFSet.{u}}
     (ha : a ∈ aleph1In T) : OfferAt T ZFSet.omega R X a n k ↔ Offers R X a n k := by
   constructor
   · rintro ⟨s, _, hf, h⟩
-    exact ⟨s, CohenSymmetry.finite_out ((CohenSymmetry.finite_iff T s).mp hf), h⟩
+    exact ⟨s, IsFiniteIn.finite ((CohenSymmetry.finite_iff T s).mp hf), h⟩
   rintro ⟨s, hf, hs, h⟩
   have ham := TransitiveModel.trans (M := T) aleph1In_mem ha
-  obtain ⟨z, hz, hzfin, he⟩ := CohenSymmetry.realise_finite hf
+  obtain ⟨z, hz, hzfin, he⟩ := exists_isFiniteIn_of_finite hf
     (fun _ hx ↦ TransitiveModel.trans ham (hs hx))
   obtain rfl : z = s := ZFSet.ext he
   exact ⟨z, hz, (CohenSymmetry.finite_iff T z).mpr hzfin, hs, h⟩
@@ -71,15 +70,16 @@ private theorem closed_def (κ b a : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ClosedAt (ρ κ) (ρ b) (ρ a)) :=
   ball a (ball (κ + 1) ((pair_mem 1 0 (b + 2)).imp (mem 0 (a + 2))))
 
-private def AboveAt (w W g a n k : ZFSet.{u}) : Prop :=
+/-- The value at `n` of the function which `g` assigns to `a` is above `k`. -/
+@[expose] public def AboveAt (w W g a n k : ZFSet.{u}) : Prop :=
   ∀ f ∈ W, ZFSet.pair a f ∈ g → ∀ y ∈ w, ZFSet.pair n y ∈ f → k ∈ y
 
-private theorem above_def (w W g a n k : ℕ) :
+public theorem above_def (w W g a n k : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ AboveAt (ρ w) (ρ W) (ρ g) (ρ a) (ρ n) (ρ k)) :=
   ball W ((pair_mem (a + 1) 0 (g + 1)).imp
     (ball (w + 1) ((pair_mem (n + 2) 0 1).imp (mem (k + 2) 0))))
 
-private theorem above_iff {T : Set ZFSet.{u}} [TransitiveModel T] {g a n k : ZFSet.{u}}
+public theorem above_iff {T : Set ZFSet.{u}} [TransitiveModel T] {g a n k : ZFSet.{u}}
     (hg : ZFSet.IsFunc (aleph1In T) (omegaFunsIn T) g)
     (ha : a ∈ aleph1In T) (hn : n ∈ ZFSet.omega) :
     AboveAt ZFSet.omega (omegaFunsIn T) g a n k ↔ k ∈ apply (apply g a) n := by

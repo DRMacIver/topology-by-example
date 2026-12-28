@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Filter
 public import TopologyByExample.Forcing.NoNewReals.Complete
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.NoNewReals.Filter
 
 /-!
 # Filters on submodels at a single step
@@ -169,7 +168,7 @@ private theorem pureDelta0_values : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ �
 /-- **Single steps.** Extension of filters. -/
 theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
     (hN : Params S o θ' N) (hKN : K ∈ N) (hcK : c ∈ K)
-    (hU : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+    (hU : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
       (binPairs M.carrier)))) ∈ N) (hgM : g ∈ M.carrier) (hg : Filt S K c g)
     (hp : p ∈ (full S).P) (hpK : p ∈ K) (hpc : dom p ⊆ insert c c) (hpg : restrict p c ∈ g)
     (hq₀ : ∃ q ∈ (full S).P, dom q ⊆ c ∧ LB S q g ∧ GenAt S c N q) :

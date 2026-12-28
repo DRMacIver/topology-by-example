@@ -10,6 +10,7 @@ import all TopologyByExample.OpenProblems.Resolved.TowerPathsDiagonal
 import all TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import all TopologyByExample.Forcing.HechlerQSet.Separate
 import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Model.Functions
 
 /-!
 # Avoidance and maximality for the same set of walk codes
@@ -108,23 +109,23 @@ theorem create_range (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le P.P
   intro x hx hsx ho
   obtain ⟨Y, hy⟩ := table hG omega_mem hx
   let Γ := ZFSet.pairSep (fun j q ↦ ZFSet.pair q j ∈ Y ∧ Occurs F e q j) ZFSet.omega P.P
-  have hm : Γ ∈ N := pairSep_mem ((((PureDelta0.pair_mem 1 0 2).and (PureDelta0.bex 3
-    (PureDelta0.bex 5 ((code 3 1 0 7).and (PureDelta0.mem_ran 2 1))))).toDefinable2
-      (M := N) [Y, FS, F, e] (by simp [hy.mem, FS_mem, hF, he])).of_iff fun _ _ ↦ Iff.rfl)
-        omega_mem P.P_mem
+  have hm : Γ ∈ N := by
+    have hY := hy.mem
+    have hS := FS_mem (N := N)
+    exact pairSep_mem (by unfold Occurs; zfdef) omega_mem P.P_mem
   have eval (j) (hj : j ∈ ZFSet.omega.{u}) : j ∈ x ↔ ∃ q ∈ G, ZFSet.pair j q ∈ Γ := by
     constructor
     · intro hjx
       obtain ⟨p, hp, hpy⟩ := (hy.eval j hj).mp hjx
       obtain ⟨-, q, hq, hq'⟩ := ZFSet.mem_sep.mp (hsx hjx)
       obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp (eq.mp hq)
-      exact ⟨r, hr, Filling.pair_mem_pairSep.mpr ⟨hj, hG.subset hr, hy.down p r j hrp hpy,
+      exact ⟨r, hr, pair_mem_pairSep.mpr ⟨hj, hG.subset hr, hy.down p r j hrp hpy,
         occurs_mono hc hrq hq'⟩⟩
     rintro ⟨r, hr, hrj⟩
-    exact (hy.eval j hj).mpr ⟨r, hr, (Filling.pair_mem_pairSep.mp hrj).2.2.1⟩
+    exact (hy.eval j hj).mpr ⟨r, hr, (pair_mem_pairSep.mp hrj).2.2.1⟩
   obtain ⟨ξ, hξ, h⟩ := hit hG hb hc he hB hT hm Filling.pairSep_subset
     (ho.mono fun j hj ↦ (eval j hj).mp)
-    (.inr ⟨ha, fun _ _ h ↦ (Filling.pair_mem_pairSep.mp h).2.2.2⟩)
+    (.inr ⟨ha, fun _ _ h ↦ (pair_mem_pairSep.mp h).2.2.2⟩)
   have hη := isLimitOrdinal_aleph1In.2.2 ξ hξ
   exact ⟨_, hη, (h _ hη (ZFSet.mem_insert _ _)).mono fun j hj h ↦
     ⟨(eval j hj).mpr h.2, (ht _ hη j hj).mp h.1⟩⟩

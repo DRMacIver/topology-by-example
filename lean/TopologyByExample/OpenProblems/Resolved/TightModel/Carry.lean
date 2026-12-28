@@ -41,7 +41,7 @@ theorem Lift.effect (l : Lift V W) (ht : T ∈ V) (hm : Marked x T)
     rw [l.one] at hδ
     obtain ⟨a, ha, hh, F, hm, hfin, h⟩ := hc _ hδ
     exact ⟨a, l.sub ha, l.one.symm ▸ hh, F, l.sub hm,
-      CohenSymmetry.finite_in (l.sub hm) (CohenSymmetry.finite_out hfin), h⟩
+      isFiniteIn_of_finite (l.sub hm) (IsFiniteIn.finite hfin), h⟩
   obtain ⟨A, ha, hu, h⟩ := hs hf
   unfold Scattered
   rw [l.one]
@@ -83,7 +83,7 @@ theorem IdealGuess.outcome {D : Data V} (d : IdealGuess D x)
   have ht' := (hh _).mp ht
   rw [he] at hbit
   obtain ⟨A, ha, hta, h⟩ := d.sound a t (hG _ ht') hbit
-  refine ⟨A, hy (mem_trace.mpr ⟨ha, t, ht', hta⟩), (CohenSymmetry.finite_out hf).subset ?_⟩
+  refine ⟨A, hy (mem_trace.mpr ⟨ha, t, ht', hta⟩), (IsFiniteIn.finite hf).subset ?_⟩
   rintro i ⟨hi, hn⟩
   obtain ⟨hi, hi'⟩ := ZFSet.mem_inter.mp hi
   by_contra hn'

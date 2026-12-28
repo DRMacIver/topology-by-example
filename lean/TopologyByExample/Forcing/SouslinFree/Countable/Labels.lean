@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Projection
+public import TopologyByExample.Forcing.LaverHitting.LimitFusion
+public import TopologyByExample.Forcing.PPoint.LimitMixture
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-public import TopologyByExample.Forcing.LaverHitting.Labels
+public import TopologyByExample.Forcing.SouslinFree.Countable.Projection
 
 /-!
 # Recording labels with their hitting witnesses
@@ -27,12 +28,12 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open PPointLimit PPointLimit.Setup TransitiveModel
 open LaverHitting (empty_app)
 
-variable {M : CTM.{u}} {κ k l β θ N E A D X r s t q i f F q' n a : ZFSet.{u}}
+variable {M : CTM.{u}} {J κ k l β θ N E A D X r s t q i f F q' n a : ZFSet.{u}}
   {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
 
 /-- Select the next continuation for the current table below any prefix. -/
@@ -40,11 +41,11 @@ theorem next_useful (hm : Model M.carrier θ N) (hkb : k ⊆ β) (hlb : l ⊆ β
     (hl : l ∈ insert κ κ) (hkN : k ∈ N)
     (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N)
     (hK : (P S hk).P ∈ N) (hKl : (P S hk).le ∈ N) (hd : D ∈ N)
-    (hg : IsNGenericIn M.carrier (P S hk) N q) (hE : Rows S hk N E)
-    (hguard : Guard (P S hk) N E X q)
+    (hg : IsNGenericIn M.carrier (P S hk) N q) (hE : Rows J S hk N E)
+    (hguard : Guard J (P S hk) N E X q)
     (hv : Valid (P S hβ) ∅ ∅ N ∅ k n q F) (ht : (P S hk).Le t q) :
     ∃ w, (P S hk).Le w t ∧ ∃ s ∈ (P S hβ).P,
-      Next (P S hβ) ∅ ∅ N ∅ k l (insert n n) q F w s ∧ Useful (P S hβ) E X D w s := by
+      Next (P S hβ) ∅ ∅ N ∅ k l (insert n n) q F w s ∧ Useful J (P S hβ) E X D w s := by
   obtain ⟨a, ha, r, hr, har⟩ := (dense_iff hk hkb hg.1).mp hv.dense _ ht
   have ha' := lift_le hβ hkb ha
   obtain ⟨haR, hrN, hrp, -⟩ := hv.labels a ha'.mem_left r hr har
@@ -57,9 +58,9 @@ theorem next_useful (hm : Model M.carrier θ N) (hkb : k ⊆ β) (hlb : l ⊆ β
     (res_self ha.mem_left).symm, har, hsr⟩, hh⟩
 
 /-- All recorded pairs meet the specified requirement. -/
-def Recorded {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+def Recorded (J : ZFSet.{u}) {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     (E X D F : ZFSet.{u}) : Prop :=
-  ∀ a ∈ Q.P, ∀ s ∈ Q.P, ZFSet.pair a s ∈ F → Useful Q E X D a s
+  ∀ a ∈ Q.P, ∀ s ∈ Q.P, ZFSet.pair a s ∈ F → Useful J Q E X D a s
 
 /-- Record the mixed tail labels, retaining the chosen hits. -/
 theorem record_useful (hkl : k ⊆ l) (hlb : l ⊆ β)
@@ -67,11 +68,11 @@ theorem record_useful (hkl : k ⊆ l) (hlb : l ⊆ β)
     (hA : A ∈ M.carrier) (ha : (P S hk).IsAntichain A) (hd : IsPredenseBelow (P S hk) A q)
     (hf : f ∈ M.carrier) (hF : ZFSet.IsFunc A (P S hβ).P f)
     (hnext : ∀ a ∈ A, Next (P S hβ) ∅ ∅ N ∅ k l n q F a (apply f a) ∧
-      Useful (P S hβ) E X D a (apply f a))
+      Useful J (P S hβ) E X D a (apply f a))
     (hbranch : ∀ v, (P S hl).Le v q' → ∀ a ∈ A, (P S hl).Le v a →
         (P S hl).Le v (restrict (apply f a) l)) :
     ∃ F' ∈ Pool S hβ, Valid (P S hβ) ∅ ∅ N ∅ l n q' F' ∧
-      Progress (P S hβ) k l q F q' F' ∧ Recorded (P S hβ) E X D F' := by
+      Progress (P S hβ) k l q F q' F' ∧ Recorded J (P S hβ) E X D F' := by
   let L := P S hl
   let Q := P S hβ
   have hkb : k ⊆ β := fun _ h ↦ hlb (hkl h)
@@ -134,4 +135,4 @@ theorem record_useful (hkl : k ⊆ l) (hlb : l ⊆ β)
   obtain ⟨b, hb, i, hi, hab, hh⟩ := (hnext a ha').2 hu
   exact ⟨b, hb, i, hi, (lift_le hβ hlb hva).trans hab, hh⟩
 
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
 public import TopologyByExample.Forcing.ProperIteration.Stages
-import TopologyByExample.Forcing.Iteration.SmallFamilies
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
 
 /-!
 # Recognising intermediate subsets in the last extension

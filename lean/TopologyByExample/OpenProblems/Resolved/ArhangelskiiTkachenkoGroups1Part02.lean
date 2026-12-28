@@ -5,6 +5,7 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov
 -/
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.GroupTheory.FreeGroup.Basic
@@ -3383,7 +3384,7 @@ fails in another (`independentOfZFC`). What is certified is precisely this: the 
 which in `ZFSet.{0}` is equivalent to `𝔠 = ℵ₁`, is independent of ZFC; and
 `iff_continuumHypothesis` is a theorem of Lean's type theory linking the topological statement to
 CH. No first-order encoding of the topological statement itself is given, and the equivalence is
-not a derivation in ZFC (see `TopologyByExample.Forcing.Bridge.Basic`).
+not a derivation in ZFC (see `TopologyByExample.Forcing.Certificates.Basic`).
 
 No published source recording this equivalence was found, and it is not claimed as new. The
 equivalence and its Lean proof were written by an AI model (OpenAI's Codex, GPT-6.2 Astra), and

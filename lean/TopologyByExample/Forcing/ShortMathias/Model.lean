@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.CompactnessFails.WideLevels
+public import TopologyByExample.Forcing.ShortMathias.Book
+public import TopologyByExample.Forcing.ShortMathias.Tower
+
+/-!
+# The short iteration of Hechler and Mathias forcing
+
+Over a model of `𝔠 = 2^ℵ₁ = ℵ₂` the iteration of length `ω₁` which uses Hechler forcing at the limit
+stages and Mathias forcing for ultrafilters at the other stages preserves Souslin trees. The Hechler
+stages give `𝔡 = non(ℳ) = ℵ₁` and the other stages give an ultrafilter tower.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing.ShortMathias
+
+open TransitiveModel UniverseProfile CompactnessFails
+
+/-- The short iteration which alternates Hechler reals at limit stages with Mathias reals at the
+other stages. It is ccc, has size at most `ℵ₂` and preserves Souslin trees, and in each extension
+every level below `ω₁` is followed by the reals for its kind of stage. -/
+theorem mixed_poset (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+    (hp : PowerAleph1EqContinuumIn M.carrier) :
+    ∃ P : ForcingPoset M.carrier, HasCCC M.carrier P ∧
+      HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧
+      ∀ G (hG : IsGeneric P G), ∃ V : ZFSet.{u} → Set ZFSet.{u},
+        (∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W →
+          IsBinarySouslinTreeIn (M.extend P hG).carrier W) ∧
+        IsLevels M.carrier (M.extend P hG).carrier V ∧
+        ∀ β ∈ aleph1In (M.extend P hG).carrier,
+          FSFrame.AddsReals (V β) (M.extend P hG).carrier β := by
+  let I := FSFrame.short M.carrier
+  have hL : I.L = aleph1In M.carrier := rfl
+  have hLi := ZFSet.mem_insert I.L I.L
+  have hpow := hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
+    aleph2In_mem hp hc.2
+  obtain ⟨book, hb, hbf, h⟩ := I.exists_hechler_mathias_book (omega_subset_alephNatIn 2)
+    (hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
+    fun book hb hbf α hα hP K hK ↦ by
+      have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hP
+        (FSFrame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
+      rwa [ccc_aleph2In_eq M _ hP hK] at h
+  have hall (α) (hα : α ∈ insert I.L I.L) :=
+    I.ccc hb hbf α hα fun β hβ _ ↦ (h β hβ).2.1 _
+  have hccc := hall _ hLi
+  refine ⟨I.poset book hb hbf I.L hLi, hccc, FSFrame.hasInjectionIn_conds_short hLi, fun G hG ↦ ?_⟩
+  have h1 : aleph1In (M.extend _ hG).carrier = I.L := ccc_aleph1In_eq M _ hccc hG
+  refine ⟨I.level G, fun W hW hWT ↦ ?_, I.isLevels hb hbf hL hall hG, ?_⟩
+  · exact prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hW hWT
+      (I.prod_ccc hb hbf _ (souslinTreePoset_hasCCC W hW hWT) _ hLi
+        fun β hβ _ ↦ (h β hβ).2.1 _) hG
+  rw [h1]
+  intro β hβ
+  have hs : insert β β ∈ I.L := (isLimitOrdinal_aleph1In (M := M.carrier)).2.2 β hβ
+  have hsi := ZFSet.mem_insert_of_mem I.L hs
+  have hβi := ZFSet.mem_insert_of_mem I.L hβ
+  have hK := I.iter_generic_restrict hb hbf hLi hsi (I.stage_subset hsi) hG
+  have hK' := I.iter_generic_restrict hb hbf hLi hβi (I.stage_subset hβi) hG
+  have hr : I.res (I.res G (insert β β)) β = I.res G β := by
+    ext p
+    exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hβ)
+      (trans I.L_mem hs) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) h.2⟩, h.2⟩⟩
+  have hK'' : IsGeneric (I.before hb hbf hβ) (I.res (I.res G (insert β β)) β) := hr ▸ hK'
+  have hsub : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
+    I.extend_subset hb hbf hLi hsi (I.stage_subset hsi) hK hG rfl
+  have hlev : (M.extend _ hK'').carrier = I.level G β := by
+    change genericExtension _ _ _ = genericExtension _ _ _
+    rw [hr]
+    rfl
+  have hadd := h.exists_reals hβ hsi hK hK''
+  rw [← hlev]
+  constructor
+  · intro hl
+    obtain ⟨⟨g, hg, h1⟩, c, hc, h2⟩ := hadd.1 hl
+    obtain ⟨hgN, hgf⟩ := mem_omegaFunsIn.mp hg
+    obtain ⟨hcN, hcf⟩ := mem_cantorRealsIn.mp hc
+    exact ⟨⟨g, mem_omegaFunsIn.mpr ⟨hsub hgN, hgf⟩, h1⟩, c,
+      mem_cantorRealsIn.mpr ⟨hsub hcN, hcf⟩, h2⟩
+  · intro hn
+    obtain ⟨Y, hY, hu⟩ := hadd.2 hn
+    exact ⟨Y, hsub hY, hu⟩
+
+/-- If the reals of both kinds appear after each level, then each level is followed by a dominating
+function and by a real outside all its closed nowhere dense sets, and there is an ultrafilter
+tower. -/
+theorem cofinal {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+    {V : ZFSet.{u} → Set ZFSet.{u}} (hV : IsLevels M N V)
+    (h : ∀ β ∈ aleph1In N, FSFrame.AddsReals (V β) N β) :
+    (∀ β ∈ aleph1In N, ∃ g ∈ omegaFunsIn N, ∀ f ∈ V β,
+      ZFSet.IsFunc ZFSet.omega ZFSet.omega f → EventuallyLe f g) ∧
+    (∀ β ∈ aleph1In N, ∃ c ∈ cantorRealsIn N, ∀ T ∈ V β,
+      IsNowhereDenseTree T → ¬ InTreeBody c T) ∧ UltrafilterTowerIn N := by
+  have above (β) (hβ : β ∈ aleph1In N) :
+      ∃ γ ∈ aleph1In N, β ∈ γ ∧ FSFrame.LimitStage γ := by
+    obtain ⟨γ, hγ, hβγ⟩ := (isClubIn_limitPoints aleph1In_mem (fun _ h ↦ h)
+      not_isCountableIn_aleph1In).2.2.1 β hβ
+    obtain ⟨hγ, hl, -⟩ := ZFSet.mem_sep.mp hγ
+    exact ⟨γ, hγ, hβγ, fun ξ hξ ↦ ⟨_, hl.2.2 ξ hξ, ZFSet.mem_insert _ _⟩⟩
+  refine ⟨fun β hβ ↦ ?_, fun β hβ ↦ ?_, ultrafilterTowerIn_of_levels hV fun β hβ ↦ ?_⟩
+  · obtain ⟨γ, hγ, hβγ, hl⟩ := above _ hβ
+    obtain ⟨g, hg, hd⟩ := ((h γ hγ).1 hl).1
+    exact ⟨_, hg, fun f hf ↦ hd f (hV.mono _ hγ _ hβγ hf)⟩
+  · obtain ⟨γ, hγ, hβγ, hl⟩ := above _ hβ
+    obtain ⟨c, hc, hr⟩ := ((h γ hγ).1 hl).2
+    exact ⟨_, hc, fun T hT ↦ hr T (hV.mono _ hγ _ hβγ hT)⟩
+  · have hs := isLimitOrdinal_aleph1In.2.2 _ hβ
+    obtain ⟨Y, hY, hi, hu⟩ := (h _ hs).2 fun hl ↦ by
+      obtain ⟨η, hη, hβη⟩ := hl _ (ZFSet.mem_insert _ _)
+      rcases ZFSet.mem_insert_iff.mp hη with rfl | hη
+      · exact ZFSet.mem_irrefl _ hβη
+      · exact ZFSet.mem_asymm hβη hη
+    exact ⟨_, hY, hi, fun X hX ↦ hu X (hV.mono _ hs _ (ZFSet.mem_insert _ _) hX)⟩
+
+end TopologyByExample.Forcing.ShortMathias

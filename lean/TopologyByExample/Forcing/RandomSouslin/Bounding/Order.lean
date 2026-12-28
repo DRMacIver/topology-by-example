@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Thin
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Keep
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
+public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 
 /-!
 # The poset of points with thresholds
@@ -25,7 +21,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u v
 
@@ -47,9 +43,9 @@ noncomputable def thresholdPoset (h₀ : IsForcedRelation M P p₀ E) (s₀ : ZF
         ⟨fun h x hx ↦ let ⟨_, hy, he⟩ := h x hx; (show _ = x from he) ▸ hy,
           fun h x hx ↦ ⟨x, h hx, rfl⟩⟩).toDefinablePred
   have hQ : ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier)) ∈
-      M.carrier := sep_mem' hF (definable_and
-        ((definable1_adm m h₀.mem h₀.mem_P).app_term (.var 0))
-        (hle.app_term (.var 0) (.const (trans hF hs₀.1))))
+      M.carrier := sep_mem' hF (DefinablePred.and
+        ((definable1_adm m h₀.mem h₀.mem_P).app (.var 0))
+        (hle.app (.var 0) (.const (trans hF hs₀.1))))
   { P := ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier))
     le := ZFSet.pairSep (fun s t ↦ ran t ⊆ ran s)
       (ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier)))
@@ -131,7 +127,7 @@ theorem thresholdPoset_compat {s t : ZFSet.{u}} (hs : s ∈ (thresholdPoset m h�
       (thresholdPoset_le m h₀ hs₀).mpr ⟨hwQ, ht, fun x hx ↦ (hwr x).mpr (.inr hx)⟩⟩
 
 /-- A small loss of measure is covered by the distance between two fractions. -/
-private theorem margin {c d c' d' : ℕ} {μ r r' e : ℝ} (hμ : 0 < μ) (h1 : c * d' < c' * d)
+theorem margin {c d c' d' : ℕ} {μ r r' e : ℝ} (hμ : 0 < μ) (h1 : c * d' < c' * d)
     (h2 : c' * μ < d' * r) (h3 : r ≤ r' + e) (h4 : d * d' * e ≤ μ) : c * μ < d * r' := by
   have hd : (0 : ℝ) < d := by
     have : 0 < d := Nat.pos_of_ne_zero fun h ↦ by simp [h] at h1
@@ -148,7 +144,7 @@ private theorem margin {c d c' d' : ℕ} {μ r r' e : ℝ} (hμ : 0 < μ) (h1 : 
   have h8 : d' * (c * μ) < d' * (d * r') := by nlinarith
   exact lt_of_mul_lt_mul_left h8 hd'.le
 
-private theorem apply_mem_aleph {f ξ : ZFSet.{u}}
+theorem apply_mem_aleph {f ξ : ZFSet.{u}}
     (hf : ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) f)
     (hξ : ξ ∈ aleph1In M.carrier) : apply f ξ ∈ aleph1In M.carrier := apply_mem_codomain hf hξ
 

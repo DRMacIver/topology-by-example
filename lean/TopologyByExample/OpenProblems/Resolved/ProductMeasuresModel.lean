@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ProductMeasuresReflect
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 
 /-!
 # A model in which every set has finite control
@@ -38,7 +39,7 @@ theorem exists_model (M : CTM.{u}) {κ : ZFSet.{u}} (h : IsSupercompactIn M.carr
   obtain ⟨G, hG, _⟩ := exists_generic M P P.one_mem_P
   refine ⟨M.extend P hG, fun A hA ↦ ?_⟩
   have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  obtain ⟨γ, hγ, hγo, hb⟩ := exists_ordinal_hasBijectionIn hA
+  obtain ⟨γ, hγ, hγo, hb⟩ := exists_hasBijectionIn_ordinal hA
   have hγM : γ ∈ M.carrier := (isOrdinal_mem_genericExtension_iff hG hγo).mp hγ
   have hl : γ ∪ κ ∈ M.carrier := union_mem hγM hκ
   have hκl : κ ⊆ γ ∪ κ := fun _ hx ↦ ZFSet.mem_union.mpr (.inr hx)

@@ -38,12 +38,12 @@ theorem table_set (hi : I ∈ V) (hg : g ∈ V) (ho : ZFSet.IsOrdinal I) :
     ∃ T : SpaceData V, T.I = I ∧ Tables V I g T.core T.ideal T.rules T.inner := by
   let X := ZFSet.prod I (aleph1In V)
   let Z := powersetIn V X
-  let S := b3FinSubsetsIn V I
+  let S := finSubsetsIn V I
   let Y := ZFSet.prod (aleph1In V) (aleph1In V)
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hw : ZFSet.omega ∈ V := omega_mem
   have hz : Z ∈ V := powersetIn_mem (prod_mem hi h1)
-  have hs : S ∈ V := b3FinSubsetsIn_mem hi
+  have hs : S ∈ V := finSubsetsIn_mem hi
   have hy : Y ∈ V := prod_mem h1 h1
   have hb : bases V ∈ V := bases_mem
   have hf : filters V ∈ V := filters_mem

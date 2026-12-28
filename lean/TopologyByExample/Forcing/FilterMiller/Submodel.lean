@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Poset
-public import TopologyByExample.Forcing.FilterMiller.Param
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Skeletons over countable elementary submodels
@@ -72,7 +72,7 @@ theorem _root_.TopologyByExample.Forcing.DefTerm.cd {P : (ℕ → ZFSet.{u}) →
     h.shift.shift.S
   have hs1 : DefTerm V (fun ρ ↦ snoc ∅ (ρ 0)) := .snoc (.const (empty_mem _)) (.var 0)
   have hs2 : DefTerm V (fun ρ ↦ snoc tag (ρ 0)) := .snoc (.const tag_mem_model) (.var 0)
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have h1 : DefinablePred V (fun ρ ↦ ∀ y ∈ V, y ∈ ρ 0 ↔ y ∈ finSeqs ZFSet.omega ∧
       ((∃ s ∈ (ZFSet.omega : ZFSet.{u}), de (Finset ℕ) s ∈ (P (fun n ↦ ρ (n + 1))).Z ∧
         y = snoc ∅ s) ∨ ∃ s ∈ (ZFSet.omega : ZFSet.{u}),
@@ -90,7 +90,7 @@ theorem _root_.TopologyByExample.Forcing.DefTerm.cd {P : (ℕ → ZFSet.{u}) →
     ext y
     constructor
     · exact fun hy ↦ (hi y).mpr ((h y (trans (hρ 0) hy)).mp hy)
-    · exact fun hy ↦ (h y (trans finSeqs_omega_mem (cd_subset _ hy))).mpr ((hi y).mp hy)
+    · exact fun hy ↦ (h y (trans natSeqs_mem (cd_subset _ hy))).mpr ((hi y).mp hy)
   · intro h y _
     rw [h]
     exact hi y
@@ -100,7 +100,7 @@ two pairs and a finite set. -/
 theorem ev_op {F : Pre → Pre → Finset ℕ → Pre}
     (h : PTerm V (fun ρ ↦ F (dp (ρ 0)) (dp (ρ 1)) (de (Finset ℕ) (ρ 2)))) :
     Ev V (fun N ↦ ∀ p q t, cd p ∈ N → cd q ∈ N → cd (F p q t) ∈ N) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have h' : PTerm V (fun ρ ↦ F (dp (ρ 1)) (dp (ρ 2)) (de (Finset ℕ) (ρ 3))) := h.shift
   have hc := DefTerm.cd h'
   obtain ⟨T, hT, h⟩ := code_sections (V := V) (domains := [powersetIn V (finSeqs ZFSet.omega),
@@ -127,7 +127,7 @@ theorem ev_pick {W : ZFSet.{u}} (hW : W ∈ V) {R : ZFSet.{u} → Pre → Finset
     (hR : DefinablePred V (fun ρ ↦ R (ρ 0) (dp (ρ 1)) (de (Finset ℕ) (ρ 2)) (dp (ρ 3)))) :
     Ev V (fun N ↦ ∀ e ∈ N, e ∈ W → ∀ p t, cd p ∈ N → (∃ d, RealP V d ∧ R e p t d) →
       ∃ d, cd d ∈ N ∧ R e p t d) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have hR' : DefinablePred V (fun ρ ↦ R (ρ 1) (dp (ρ 2)) (de (Finset ℕ) (ρ 3)) (dp (ρ 0))) :=
     (hR.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
   have hc : DefTerm V (fun ρ ↦ cd (dp (ρ 0))) := .cd (.dp (.var 0))
@@ -175,10 +175,6 @@ theorem Closed.mem (h : Closed V N) : N ∈ V := let ⟨_, hm⟩ := h.model; hm.
 
 /-- Pairs with a code in the submodel belong to the model. -/
 theorem Closed.real (h : Closed V N) (hp : cd p ∈ N) : RealP V p := realP_iff.mpr (h.trans hp)
-
-/-- Nonempty members of the submodel have elements in it. -/
-theorem Closed.pick (h : Closed V N) (hx : x ∈ N) (hne : ∃ y, y ∈ x) : ∃ y ∈ N, y ∈ x :=
-  let ⟨_, hm⟩ := h.model; hm.pick hx hne
 
 /-- If a condition of the submodel has an extension in `D j` with a given stem, then it has an
 extension in `R j` with that stem in the submodel. -/

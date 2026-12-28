@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SouslinExtension.Basic
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IndexUniform
 
 /-!
@@ -31,7 +33,7 @@ namespace Requests
 variable {M : CTM.{u}} {T I s t r x i : ZFSet.{u}} (hT : T ∈ M.carrier)
   (ht : IsBinarySouslinTreeIn M.carrier T)
   {P Q : ZFSet.{u} → ZFSet.{u} → Prop} {G : Set ZFSet.{u}}
-  (hg : IsGeneric (b3SouslinTreePoset T hT ht) G)
+  (hg : IsGeneric (souslinTreePoset T hT ht) G)
 
 /-- Each request made on a subcone admits an answer further up. -/
 def Answers (T I : ZFSet.{u}) (P Q : ZFSet.{u} → ZFSet.{u} → Prop) (s : ZFSet.{u}) :=
@@ -49,7 +51,7 @@ theorem solved (hi : I ∈ M.carrier) (hd : Definable2 M.carrier Q)
     (hs : s ∈ G) (h : Answers T I P Q s) : Solved I P Q G := by
   intro t htg i hii hx
   obtain ⟨v, hv, hvs, hvt⟩ := hg.directed hs htg
-  have le := @souslinTreePoset_le_iff M T hT ht
+  have le := @souslinTreePoset_le_iff _ _ T hT ht
   have hv' : i ∈ M.carrier := trans hi hii
   obtain ⟨r, hr, hr', -⟩ := hg.meets_definable_denseBelow hv
     (Q := fun r ↦ Q r i) (by zfdef [hd]) (by
@@ -69,7 +71,7 @@ theorem responds (hi : I ∈ M.carrier) (hp : Definable2 M.carrier P)
   let F (s : ZFSet.{u}) := Answers T I P Q s ∨
     ∃ i ∈ I, P s i ∧ ∀ r ∈ T, s ⊆ r → ¬ Q r i
   have hf : Definable1 M.carrier F := by unfold F Answers; zfdef [hp, hd]
-  have le := @souslinTreePoset_le_iff M T hT ht
+  have le := @souslinTreePoset_le_iff _ _ T hT ht
   obtain ⟨s, hs, hF, -⟩ := hg.meets_definable_denseBelow hg.one_mem hf (by
     intro t ht' _
     by_cases ha : Answers T I P Q t

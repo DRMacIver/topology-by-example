@@ -24,6 +24,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.InaccessibleContinuum
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry CohenMatch
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- For every family of functions indexed by an element of `κ` one function agrees with each
 member of the family at some place. -/

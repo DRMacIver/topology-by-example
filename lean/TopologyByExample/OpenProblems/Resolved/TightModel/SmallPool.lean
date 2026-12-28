@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Names.Pools
 public import TopologyByExample.OpenProblems.Resolved.TightModel.LabelGraph
-public import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # An ambient pool of at most ℵ₂ names

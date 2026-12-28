@@ -44,6 +44,13 @@ theorem pos_univ (h : Big Z) : Pos Z univ := h.mono fun _ h ↦ ⟨h, fun _ _ �
 theorem Pos.union (h : Pos Z (X ∪ Y)) (hne : ∀ z ∈ Z, z.Nonempty) : Pos Z X ∨ Pos Z Y :=
   Big.inside_union h (.refl _) (.refl _) hne hne
 
+/-- A big family stays big when each member is replaced by a nonempty subset. -/
+theorem Big.of_refine (h : Big Z') (hZ : Refine Z' Z) (hne : ∀ z ∈ Z, z.Nonempty) : Big Z :=
+  fun k c hc m ↦ by
+    obtain ⟨z', hz', -, h1, v, h2⟩ := h k c hc m
+    obtain ⟨z, hz, hs⟩ := hZ z' hz'
+    exact ⟨z, hz, hne z hz, fun a ha ↦ h1 a (hs ha), v, fun a ha ↦ h2 a (hs ha)⟩
+
 /-- Positive sets stay positive for coarser families. -/
 theorem Pos.refine (h : Pos Z' X) (hZ : Refine Z' Z) (hne : ∀ z ∈ Z, z.Nonempty) : Pos Z X := by
   refine Big.of_refine h (fun z hz ↦ ?_) fun z hz ↦ hne z hz.1

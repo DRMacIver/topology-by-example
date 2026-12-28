@@ -61,7 +61,7 @@ theorem start (hm : Merging D.T) (hc : c ∈ level D.T α)
   let R := {i | i ∈ q ∧ ¬ A.ht i ⊆ α}
   have hf : R.Finite := (A.mem_lists.mp hq).2.1.subset fun _ h ↦ h.1
   have hu : ∀ i ∈ R, A.label i ∈ Λ.L := fun _ h ↦ Λ.deck_member hτ (A.entry hq h.1)
-  obtain ⟨Y, hy, _, he⟩ := CohenSymmetry.realise_finite (M := V) (hf.image A.label)
+  obtain ⟨Y, hy, _, he⟩ := exists_isFiniteIn_of_finite (M := V) (hf.image A.label)
     (by rintro _ ⟨i, hi, rfl⟩; exact trans Λ.labels (hu i hi))
   have hY : Y ∈ powersetIn V Λ.L := by
     refine (mem_powersetIn Λ.labels).mpr ⟨hy, fun l hl ↦ ?_⟩

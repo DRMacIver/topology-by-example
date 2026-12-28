@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Iteration.MixName
 public import TopologyByExample.Forcing.Iteration.Splice
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # A uniform selection predicate for names in a countable support iteration

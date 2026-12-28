@@ -26,6 +26,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The finite subsets of a set in the model. -/
 def finSets (M : Set ZFSet.{u}) [TransitiveModel M] (lam : ZFSet.{u}) : ZFSet.{u} :=
@@ -108,8 +109,9 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
   -- finite sections for all the ground model small sets at once
   obtain ⟨Φ, hΦ, hΦf, hΦs⟩ := exists_sections (hsub hI) (hsub hl) hT (hsub hnM) (hsub hW)
     (fun F hF hf ↦ by
-      obtain ⟨v, hv, hvf, hvF⟩ := realise_finite (M := M.carrier) (s := {x | x ∈ F ∧ x ∈ lam})
-        ((finite_out hf).subset fun x hx ↦ hx.1) fun x hx ↦ ht hl hx.2
+      obtain ⟨v, hv, hvf, hvF⟩ :=
+        exists_isFiniteIn_of_finite (M := M.carrier) (K := {x | x ∈ F ∧ x ∈ lam})
+        ((IsFiniteIn.finite hf).subset fun x hx ↦ hx.1) fun x hx ↦ ht hl hx.2
       exact ⟨v, (mem_finSets hl).mpr ⟨hv, fun x hx ↦ ((hvF x).mp hx).2, hvf⟩,
         fun x hx hxF ↦ (hvF x).mpr ⟨hxF, hx⟩⟩)
     (fun S hS ↦ by
@@ -233,7 +235,7 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
   refine ⟨_, pairSep_mem hQ (hsub hl) (hsub hl), fun y hy ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨_, v, _, hv, _, hz⟩ := hval y hy
     have hvE := hsub (ht hW hv)
-    exact ⟨v, hvE, finite_in hvE (finite_out ((mem_finSets hl).mp hv).2.2),
+    exact ⟨v, hvE, isFiniteIn_of_finite hvE (IsFiniteIn.finite ((mem_finSets hl).mp hv).2.2),
       fun x hx ↦ (hz x hx).mp⟩
   -- the points assigned to `i` and conditions deciding them
   have hpt : ∀ j : Fin N, ∃ x ∈ lam, ∃ y ∈ lam, ∃ a ∈ G,
@@ -259,7 +261,8 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
       · exact hr j)
   have hgs' {q : ZFSet.{u}} (hq : q ∈ insert p₀ (Set.range a ∪ Set.range r)) : q ⊆ g :=
     (hle.mp (hgs q hq)).2.2
-  obtain ⟨X, _, hXf, hX⟩ := realise_finite (M := M.carrier) ((Set.finite_range x).insert i) (by
+  obtain ⟨X, _, hXf, hX⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
+    ((Set.finite_range x).insert i) (by
     rintro q (rfl | ⟨j, rfl⟩)
     · exact ht hl hi
     · exact ht hl (hx j))
@@ -267,7 +270,7 @@ theorem reflectIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting M.
     (fun j ↦ hgs' (.inr (.inr ⟨j, rfl⟩))) (fun q hq ↦ by
       rcases (hX q).mp hq with rfl | ⟨j, rfl⟩
       · exact hi
-      · exact hx j) (finite_out hXf)
+      · exact hx j) (IsFiniteIn.finite hXf)
   have hpq : p₀ ⊆ q := fun _ hz ↦ hgq (hgs' (Set.mem_insert _ _) hz)
   have hnb := (hno hq hpq).2
   have hiS : i ∈ S := hXS ((hX i).mpr (Set.mem_insert _ _))

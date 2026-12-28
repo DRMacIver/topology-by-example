@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
-public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import Mathlib.MeasureTheory.Measure.AEMeasurable
 
 /-!

@@ -4,6 +4,38 @@ Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For mo
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
+## Forcing
+
+The [forcing library](../lean/TopologyByExample/Forcing/README.md) realises all 101 assignments to the thirteen exact
+[properties of a universe](#properties-of-universes), and contains Cichoń's maximum without large cardinals. The
+constructions for the other properties which are begun or planned are in
+[universe-unfinished.md](forcing/universe-unfinished.md).
+
+### Boolean completions
+
+The [guide](forcing/boolean/README.md) describes the Boolean completions of the library, and
+[another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues. Three
+things are open.
+
+1. **The density of a finite-support iteration.** The successor estimate in Rodrigues's Lemma 16.3.7 is proved
+   (`twoStep_dense_bound_of_size`), but [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
+   is not. If the infinite cardinal $\kappa$ bounds the density of each iterand, the aim is
+   $\max(\kappa,|\gamma|)$ at stage $\gamma$. Relate the actual successor orders to `twoStepPoset`. At a limit,
+   assemble one ground family of dense sets from the earlier stages, prove that the union of their images is dense, and
+   bound it in the ground. An external choice of one set for each stage does not suffice, since the family has to be
+   coded in the ground. Start with the finite-support order of the library.
+2. **Capturing families in the bookkeeping.** The random and Mathias iterations use `StageCapture`. An iteration whose
+   bookkeeping needs a whole family can pass the family returned by `finiteSupport_family` or
+   `countableSupport_family` to the next step. State whether the stage is chosen after the generic is known: the
+   proofs for Cichoń's maximum need a stage chosen uniformly for the name. At countable cofinality, check first that
+   the support is bounded. Restriction and splicing lemmas could be shared between ideals of supports, but a change of
+   the prefix in the countable-support order can invalidate a later coordinate, so the hypotheses on supports and
+   preservation have to stay visible.
+3. **What a search for models can use.** Index each constructor by its hypotheses on the ground, its named witnesses,
+   its preservation results, the hypotheses at limits, and any dense set or symmetry proof. Dense homogeneity rules out
+   two profiles over the same ground, and signed conditions about one witness can be tested by a joint meet on one run.
+   A good test is to hide one recipe, reconstruct its profile from shorter constructors, and let Lean check the result.
+
 ## Algebraic topology, 27 December
 
 The [survey](algebraic-topology/README.md) connects the library and
@@ -35,9 +67,8 @@ Tier-2 textbook lemma pool.
 
 The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
 and named-space facts, recomputes the study and catalogue consequences and
-emits Lean proofs. The [theory guide](../docs/theory-pipeline.md#ask-what-would-change)
-ranks conjectures, follows both signs of catalogue answers and simulates
-extra assumptions. See the [measurements](theory-pipeline.md#closing-the-theory-and-testing-conjectures)
+emits Lean proofs. The [theory guide](../docs/theory-pipeline.md)
+describes the commands. See the [measurements](theory-pipeline.md#closing-the-theory-and-testing-conjectures)
 for counterexample screening and verification inputs. The [partial reasoning audit](theory-pipeline.md#how-far-partial-understanding-gets-us)
 tracks exact and one-way deductions on the original 3,903 opaque questions.
 
@@ -61,9 +92,9 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - The [web companion](https://topologybyexample.com/cardinals/classic-six.html) and the book use the same checked list of 2,854 orders. Exactly 304 occur under GCH. We have unconditional examples for 303. The simultaneous counts of 2,822, 2,850 and 2,854 have distinct hypotheses. See [the model arguments](cardinal-functions/spectrum/) for the two relative results.
    - TBE-OP-11191 asks for the remaining unconditional construction. TBE-OP-11192 covers the formalisation of the common ground model for the 32 high-power cases. TBE-OP-11193 through TBE-OP-11199 cover specific space calculations and model questions. See [the calculations](cardinal-functions/examples/).
 5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.2`):
-   - Backed by `lean/TopologyByExample/Forcing/` (51 files, 187,380 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
+   - Backed by `lean/TopologyByExample/Forcing/` (about 5,200 files, 961,000 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
    - Covers 22 set-theoretic axioms + supercompact cardinals, van Douwen's diagram, $\Delta$-system lemma, $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's preservation theorem and $\aleph_2$-p.i.c., and internal ultrapowers with Laver's diamond.
-   - Constructs **15 countable transitive models of ZFC** (within Lean's universe hierarchy, including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves unprovability in the library's first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences** plus relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml` (see `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
+   - Constructs **15 countable transitive models of ZFC** (within Lean's universe hierarchy, including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves unprovability in the library's first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences** plus relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml` (see `Forcing/Certificates/Basic.lean` for the exact scope of these certificates).
 6. **Work-in-progress monographs (`monographs/wip/`):**
    - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.11.1`, `ambient: [t0]`) studies 23 properties of $T_0$ spaces, **1,494 / 1,498 (99.7%)** witnessed in ZFC with **0** unresolved pairs and 8 complete layers (finite, Hausdorff, Alexandrov, algebraic domains, continuous domains, spectral spaces, stably compact spaces, Noetherian), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem. A [coherent core-compact Scott dcpo is sober](../content/theorems/coherent-core-compact-scott-d-space-implies-sober.md). The [four remaining profiles](../content/slices/non-hausdorff-domain-theory.md) are equivalent. They ask whether a first-countable locally compact Scott dcpo can fail sobriety (He, [Problem 4.6](https://arxiv.org/abs/2612.04077v1)). Such a dcpo has [at least $\mathfrak{c}$ points](../content/theorems/small-locally-compact-scott-d-space-implies-sober.md).
    - ***Polish Spaces*** (`polish-spaces`, `v0.29.0`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,317** candidates, **1,177** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, [countable dispersion and dimension in locally connected contractible spaces](../content/theorems/polish-locally-connected-contractible-dispersion-dimension.md), [countable dispersion under the fixed-point property](../journal/00081-polish-trees/article.md), clopen separators in CDH spaces and rigid attachments over bases with cut points, [open endpoint maps in path connected Polish groups](../content/theorems/polish-group-path-connected-implies-locally-path-connected.md), [recognition of the line at a cut point](../content/theorems/homogeneous-polish-cut-point-characterisation.md), [recognition of the line in dimension one](../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md), [strong 2-homogeneity for connected CDH spaces](../content/theorems/connected-polish-cdh-implies-strongly-2-homogeneous.md), [point swaps in homogeneous CDH spaces](../content/theorems/homogeneous-polish-cdh-implies-bihomogeneous.md), [arcs](../content/theorems/locally-compact-group-arc.md) and [Hilbert cubes](../content/theorems/locally-compact-group-hilbert-cube.md) in locally compact groups, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, the [arcless frame](../content/spaces/arcless-frame/index.md), [doubles away from dispersion points](../content/operators/dispersion-double.md), [marked railway trees](../content/operators/marked-railway.md), [dispersion cycles](../content/operators/dispersion-cycle.md), [rigid trees of pseudo-arcs](../content/operators/arcless-attachment.md), [frame attachments](../content/operators/frame-attachment.md) and their [nowhere locally compact variants](../content/operators/pruned-frame-attachment.md), [compatible groups under countable dispersion](../content/theorems/homogeneous-polish-dispersion-admits-group.md), the [complete rationally branching tree](../content/spaces/complete-q-branching-tree/index.md), [repeated dense attachments](../content/operators/dense-attachment.md), Rubin–Schori–Walsh, Pol’s compactum, its [arcless resolution](../content/spaces/arcless-pol-compactum/index.md) and [Peano extension](../content/spaces/peano-pol-compactum/index.md), and [weak infinite dimension in products](../content/theorems/product-weakly-infinite-dimensional-countable-dimensional.md).
@@ -77,6 +108,28 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Covers and Domains*** (`covers-and-domains`, `v0.1.0`): 20 properties, **3,336** candidates, all with unconditional examples ([notes](covers-and-domains/research.md)).
    - ***Sequences and Compact Covers*** (`sequences-and-k-covers`, `v0.2.0`): 20 properties, **20,736** candidates, all with unconditional examples. A second projection, with cardinality at most $\mathfrak c$ in place of strong zero-dimensionality, has between 20,464 and 20,592 combinations, exactly 20,464 if $2^{\aleph_1}>\mathfrak c$ and at least 20,512 if $2^{\aleph_1}=\mathfrak c$ ([notes](sequences-and-k-covers/research.md)). A third projection (`sign-separation-and-cardinality`) is settled for all **15,744** candidates, with **15,648** ZFC examples and **96** that occur exactly when $2^{\aleph_1}=\mathfrak c$.
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **4,311** ZFC witnesses and **1,457** conditional ones among **8,272** candidates. The strategically $k$-Menger $k_1$-spaces failing $k$-Rothberger are classified for these properties. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
+
+### Properties of universes
+
+[Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
+which are independent of ZFC. All 101 assignments to the thirteen exact properties have
+[models in Lean](forcing/universe-combinations.md). For the other
+fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
+paper proofs which a second reader has confirmed. `uv run python -m topology_by_example.universes` counts the combinations
+and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
+84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
+Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 939 unwitnessed, allowed triples with every pair witnessed, including drafts.
+The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
+witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
+The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
+give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
+[Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
+give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
+[The unfinished Lean models](forcing/universe-unfinished.md) lists the next steps. The nearest is a
+countable-support iteration of the
+[joint poset for free sequences](../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean),
+which would give A, B and J in further assignments.
 
 ### Artinian spaces
 
@@ -191,7 +244,7 @@ witnesses are computed and have no Lean certificates.
 
 ## Verification cadence
 
-One full finishing gate covers each substantial integrated batch: `uv run pytest` (which includes canonical content validation, generated-Lean freshness, monograph generated-file freshness, and strict/draft site builds), `lake build --wfail`, and `lake lint` when Lean inputs change. Use `uv run pytest -m 'not integration'` for fast development checks. After local verification and a push, open a PR with auto-merge and continue unrelated work while monitoring CI asynchronously.
+One full finishing gate covers each substantial integrated batch: `uv run pytest` (which includes canonical content validation, generated-Lean freshness, monograph generated-file freshness, and strict/draft site builds), `lake build --wfail`, and, when Lean inputs change, `lake lint -- --no-build` on the changed modules. Use `uv run pytest -m 'not integration'` for fast development checks. After local verification and a push, open a PR with auto-merge and continue unrelated work while monitoring CI asynchronously.
 
 ## Reference and historical records
 

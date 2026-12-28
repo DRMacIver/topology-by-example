@@ -5,11 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Interval.Set.Infinite
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 
 /-!
 # Constant finite choices on a normal ultrafilter
@@ -29,7 +29,8 @@ universe u
 
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
-open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open Forcing Forcing.TransitiveModel
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ lam U W : ZFSet.{u}}
 
@@ -310,7 +311,7 @@ theorem hasInjectionIn_zfNat {A : ZFSet.{u}} (hA : A ∈ M) {k : ℕ} :
       ((Set.ncard_image_le (Set.finite_lt_nat k)).trans ?_)
     exact (hI k).le
   · rintro ⟨hfin, hc⟩
-    obtain ⟨n, hb⟩ := finite_in hA hfin
+    obtain ⟨n, hb⟩ := isFiniteIn_of_finite hA hfin
     have hn := key hb
     have hM (j : ℕ) : zfNat.{u} j ∈ M := trans omega_mem (zfNat_mem_omega j)
     obtain ⟨f, hf, hi, _⟩ := hasBijectionIn_symm (hM n) hA hb
@@ -424,7 +425,7 @@ theorem Selects.finite (h : Setting M κ lam U) {On : ZFSet.{u} → ZFSet.{u} �
   obtain ⟨n, hnω, hn'⟩ := h.integer dInj (by
     refine h.mono hS (DefinablePred.bex_const ht hw (dInj.reindex (fun | 0 => 1 | _ => 0))) ?_
     rintro S _ ⟨z, hz, hf, ho', hr⟩
-    exact ⟨_, zfNat_mem_omega _, z, hz, (hasInjectionIn_zfNat hz).mpr ⟨finite_out hf, le_rfl⟩,
+    exact ⟨_, zfNat_mem_omega _, z, hz, (hasInjectionIn_zfNat hz).mpr ⟨hf.finite, le_rfl⟩,
       ho', hr⟩)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hnω
   exact main k R hR hn'

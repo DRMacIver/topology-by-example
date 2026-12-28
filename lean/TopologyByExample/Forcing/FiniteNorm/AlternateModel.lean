@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FiniteNorm.Iterand
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.FiniteNorm.Alternate
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 
@@ -43,32 +41,25 @@ open CreatureQSet hiding Avoiding
 variable {M : CTM.{u}} {F : SplittingPoset M} {b k : ZFSet.{u}}
 
 /-- Iterands which add unsplit reals can be used together with splitting posets. -/
-private theorem isCompanion_unsplit (U : UnsplitIteration M F.𝒲 F.𝓑) : IsCompanion F U.T where
+theorem isCompanion_unsplit (U : UnsplitIteration M F.𝒲 F.𝓑) : IsCompanion F U.T where
   pic := U.supplies.mono fun _ _ h ↦ h.isPicIn
   localizes := U.supplies.mono fun _ _ h ↦ h.localizes
   almostBounding := U.supplies.mono fun _ _ h ↦ h.almostBounding
   small := U.small
 
+/-- Souslin trees can be used together with a companion of the splitting posets. -/
+theorem _root_.TopologyByExample.Forcing.isCompanion_withTrees (hb : b ∈ M.carrier)
+    (hk : k ∈ M.carrier) {A : CSIterSpec M (aleph2In M.carrier)} (hA : IsCompanion F A) :
+    IsCompanion F (withTrees hb hk A) where
+  toIsLocalizing := isLocalizing_withTrees hb hk hA.toIsLocalizing
+  almostBounding := supplies_withTrees hb hk
+    ((supplies_tree_givesBounding M hk hb).mono fun _ _ ↦ .of_givesBounding) hA.almostBounding
+
 /-- Souslin trees and iterands which add unsplit reals can be used together with splitting
 posets. -/
-private theorem isCompanion_trees (U : UnsplitIteration M F.𝒲 F.𝓑) (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsCompanion F (withTrees hb hk U.T) where
-  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) (isCompanion_unsplit U).pic
-  localizes := by
-    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦ ?_)
-      (isCompanion_unsplit U).localizes
-    exact localizesIn_of_slalom (V := (M.extend P hK).carrier)
-      (subset_genericExtension P hK.one_mem)
-      (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _
-  almostBounding := supplies_withTrees hb hk
-    ((supplies_tree_givesBounding M hk hb).mono fun _ _ ↦ .of_givesBounding)
-    (isCompanion_unsplit U).almostBounding
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact U.small γ P hcc hs
+theorem isCompanion_trees (U : UnsplitIteration M F.𝒲 F.𝓑) (hb : b ∈ M.carrier)
+    (hk : k ∈ M.carrier) : IsCompanion F (withTrees hb hk U.T) :=
+  isCompanion_withTrees hb hk (isCompanion_unsplit U)
 
 /-- The statements about both models apart from Souslin trees. -/
 private def Holds (N : CTM.{u}) : Prop :=
@@ -103,40 +94,17 @@ private theorem exists_ctm_noSouslin (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
   obtain ⟨F, ⟨U⟩⟩ := hF M hGCH
   obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hf := isFunction_of_isFunc hbf
   have hT := isCompanion_trees U hb hk
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (F.withSplitting hb (withTrees hb hk U.T)) (ZFSet.mem_insert _ _))
       (ForcingPoset.one_mem_P _)
   refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-    (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG,
+    (hT.small_conditions hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs hG,
     hT.last_model hb hGCH hbf hbs (fun α hα ↦ ?_) hG⟩
-  · have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-    have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-    refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-  · obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-    have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-    refine (U.supplies β hβ _ rfl _ ?_ ?_ ?_ K hK).unsplit
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
+  obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
+  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_withSplitting hb ⟨hbf, hbs⟩ hβ hβb).trans
+    (sameStage_withTrees hb hk ⟨hbf, hbs⟩ hβ hβb)).stage
+      (U.supplies.mono fun _ _ h ↦ h.unsplit) hβ hK⟩
 
 private theorem Holds.realised {N : CTM.{u}} (h : Holds N) {sh : Bool}
     (hT : sh ↔ ¬ExistsBinarySouslinTreeIn N.carrier) :

@@ -5,13 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.Miller.Tree
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.RandomGuess.Switch
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
-import TopologyByExample.Forcing.RandomGuess.Names
-public import TopologyByExample.Forcing.RandomGuess.Merge
-public import TopologyByExample.Forcing.Miller.Poset
-import TopologyByExample.Forcing.RandomGuess.Limit
+import TopologyByExample.Forcing.TestSystems.Limit
+import TopologyByExample.Forcing.TestSystems.Names
 
 /-!
 # Miller forcing has the one-step property
@@ -49,10 +51,6 @@ private theorem dat_inj {c W D Z g c' W' D' Z' g' : ZFSet.{u}} :
     dat c W D Z g = dat c' W' D' Z' g' ↔ c = c' ∧ W = W' ∧ D = D' ∧ Z = Z' ∧ g = g' := by
   simp only [dat, ZFSet.pair_inj]
 
-private theorem state_inj {v C z v' C' z' : ZFSet.{u}} (h : state v C z = state v' C' z') :
-    v = v' ∧ C = C' ∧ z = z' := by
-  simpa only [state, ZFSet.pair_inj] using h
-
 private structure IsState (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSystem.{u})
     (N v C : ZFSet.{u}) (c : ℕ) (W D Z g : ZFSet.{u}) : Prop where
   C_mem : C ∈ N
@@ -64,7 +62,7 @@ private structure IsState (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSyste
   node : v ∈ C
   comp : ∀ t ∈ C, t ⊆ v ∨ v ⊆ t
   rated : Rated {T.W} W
-  table : Table (millerPoset V) grid T.A W D
+  table : Table (millerPoset V) natPairs T.A W D
   values : Values T.A W g
   demand : Demand (zfNat c) Z
   reads : ReadsF T.A (millerPoset V) g D C
@@ -77,8 +75,8 @@ private def StateR (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSystem.{u})
     (∀ t ∈ C, (∀ y ∈ t, y ∈ v) ∨ ∀ y ∈ v, y ∈ t) ∧
     (∀ e ∈ ZFSet.omega, ∀ m ∈ V, ∀ a ∈ V, ZFSet.pair (ZFSet.pair e m) a ∈ W →
       ZFSet.pair m a ∈ T.W) ∧
-    TableR (millerPoset V).P (millerPoset V).le grid T.A W D ∧
-    g ⊆ ZFSet.prod grid T.A ∧ ValB T.A W g ∧
+    TableR (millerPoset V).P (millerPoset V).le natPairs T.A W D ∧
+    g ⊆ ZFSet.prod natPairs T.A ∧ ValB T.A W g ∧
     ((∀ z ∈ Z, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, z = ZFSet.pair e m ∧ e ∈ c) ∧
       ∀ e ∈ c, ∃ k ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, (ZFSet.pair e m ∈ Z ↔ m ∉ k)) ∧
     ReadsF T.A (millerPoset V) g D C ∧ ∀ z ∈ Z, ∀ a ∈ V, ZFSet.pair z a ∈ g → a ∉ T.bad
@@ -92,18 +90,13 @@ private noncomputable def stateSet (V : Set ZFSet.{u}) [TransitiveModel V] (T : 
     (N : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (StateR V T N) (ZFSet.prod (finSeqs ZFSet.omega) (ZFSet.prod (millerP V) (dats N)))
 
-private theorem pairs_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h1 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  have h2 := trans h h1
-  exact ⟨trans h2 (by simp), trans h2 (by simp)⟩
-
 private theorem stateSet_mem (hI : T.IsIn V) (hN : N ∈ V) : stateSet V T N ∈ V := by
   obtain ⟨hA, hW, hbad, -⟩ := hI
   have hω := omega_mem (M := V)
   have hF := finSeqs_mem_of_mem hω
   have hP := (millerPoset V).P_mem
   have hl := (millerPoset V).le_mem
-  have hgr : grid ∈ V := prod_mem hω hω
+  have hgr : natPairs ∈ V := prod_mem hω hω
   have hGA := prod_mem hgr hA
   have hd : dats N ∈ V := prod_mem hω (prod_mem hN (prod_mem hN (prod_mem hN hN)))
   refine sep_mem_of_definable ?_ (prod_mem hF (prod_mem hP hd))
@@ -121,9 +114,10 @@ private theorem mem_stateSet (hN : N ∈ V) {z : ZFSet.{u}} : state v C z ∈ st
     obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
     refine ⟨c, W, D, Z, g, rfl, h1, h2, h3, h4, h5, h6, h7, h8, fun e he ↦
       ⟨_, ZFSet.mem_singleton.mpr rfl, fun m a h ↦ ?_⟩, tableR_iff.mp h10, (valB_iff h11).mp h12,
-      demand_iff.mpr h13, h14, fun z hz a ha ↦ h15 z hz a (pairs_mem (trans (trans hN h5) ha)).2 ha⟩
-    obtain ⟨a1, a2⟩ := pairs_mem (trans (trans hN h2) h)
-    exact h9 e he m (pairs_mem a1).2 a a2 h
+      demand_iff.mpr h13, h14, fun z hz a ha ↦ h15 z hz a (of_pair_mem (trans (trans hN h5) ha)).2
+      ha⟩
+    obtain ⟨a1, a2⟩ := of_pair_mem (trans (trans hN h2) h)
+    exact h9 e he m (of_pair_mem a1).2 a a2 h
   · rintro ⟨c, W, D, Z, g, rfl, h⟩
     have hv := (mem_millerP.mp h.cond).2.1 h.node
     have hc := zfNat_mem_omega.{u} c
@@ -178,8 +172,8 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
         Done T {T.W} (millerPoset V) t (zfNat i) (zfNat c) D' C' := by
   have hs {r y a D₁ : ZFSet.{u}} (hD : D₁ ∈ N) (hr : ZFSet.pair r (ZFSet.pair y a) ∈ D₁) :
       r ∈ V ∧ y ∈ V ∧ a ∈ V := by
-    obtain ⟨h1, h2⟩ := pairs_mem (trans (trans hN hD) hr)
-    exact ⟨h1, pairs_mem h2⟩
+    obtain ⟨h1, h2⟩ := of_pair_mem (trans (trans hN hD) hr)
+    exact ⟨h1, of_pair_mem h2⟩
   constructor
   · rintro ⟨v₁, -, C₁, -, c₁, -, W₁, -, D₁, -, Z₁, -, g₁, -, he, v₂, -, C₂, -, W₂, -, D₂, -, Z₂, -,
       g₂, -, he', h1, h2, h3, t, ht, h4, h5, h6, h7⟩
@@ -192,10 +186,10 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
     · constructor
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h.D_mem hr
-        exact (h2 r a1 e he m (pairs_mem a2).2 a a3).mp hr
+        exact (h2 r a1 e he m (of_pair_mem a2).2 a a3).mp hr
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h'.D_mem hr
-        exact (h2 r a1 e he m (pairs_mem a2).2 a a3).mpr hr
+        exact (h2 r a1 e he m (of_pair_mem a2).2 a a3).mpr hr
     · obtain ⟨a, -, h⟩ := h3 e he m hm hz
       exact ⟨a, h⟩
     · obtain rfl := ZFSet.mem_singleton.mp hρ
@@ -203,7 +197,7 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
       constructor
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs h'.D_mem hr
-        exact (h8 r a1 m (pairs_mem a2).2 a a3).mp hr
+        exact (h8 r a1 m (of_pair_mem a2).2 a a3).mp hr
       · intro hr
         obtain ⟨a1, a2, a3⟩ := hs ht hr
         exact (h8 r a1 m a2 a a3).mpr hr
@@ -221,7 +215,7 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
 
 /-- States have successors. -/
 private theorem exists_next (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT : T.Mem N)
-    (hG : T.Good N) (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod grid T.A) ∈ N)
+    (hG : T.Good N) (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod natPairs T.A) ∈ N)
     (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e) (i : ℕ)
     (h : IsState V T N v C c W D Z g) :
     ∃ u ∈ finSeqs ZFSet.omega, v ⊆ u ∧ ∀ n ∈ ZFSet.omega, ∃ j ∈ ZFSet.omega, n ∈ j ∧ ∃ C' z',
@@ -262,7 +256,7 @@ variable {M : CTM.{u}} {T : TestSystem.{u}} {θ N D g r O J z : ZFSet.{u}} {c : 
 
 /-- Demands on finitely many rows belong to the submodel. -/
 private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Model V θ N)
-    (hω : ZFSet.omega ∈ N) (n : ℕ → ℕ) (c : ℕ) : ∃ Z ∈ N, Z ⊆ grid ∧ ∀ e m : ℕ,
+    (hω : ZFSet.omega ∈ N) (n : ℕ → ℕ) (c : ℕ) : ∃ Z ∈ N, Z ⊆ natPairs ∧ ∀ e m : ℕ,
       ZFSet.pair (zfNat e) (zfNat m) ∈ Z ↔ e < c ∧ n e ≤ m := by
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hs : ZFSet.omega.{u} ⊆ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
@@ -275,7 +269,8 @@ private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Mode
     have h1 := hs (zfNat_mem_omega c)
     have h2 := hs (zfNat_mem_omega (n c))
     refine ⟨ZFSet.sep (fun z ↦ z ∈ Z ∨ ∃ m ∈ ZFSet.omega, m ∉ zfNat (n c) ∧
-      z = ZFSet.pair (zfNat c) m) grid, sep_mem_model hm (prod_in hm hω hω) (by bdef hne),
+      z = ZFSet.pair (zfNat c) m) natPairs, sep_mem_model hm (Model.prod_mem hm hω hω)
+      (by bdef hne),
         ZFSet.sep_subset, fun e m ↦ ?_⟩
     rw [ZFSet.mem_sep, h, and_iff_right (ZFSet.pair_mem_prod.mpr
       ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)]
@@ -292,9 +287,10 @@ private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Mode
 
 /-- A table with an interpretation of its first `c` rows can be changed in the other rows such that
 the whole table is interpreted. -/
-private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ N)
-    (hQN : Has N Q) (hT : T.Mem N) (hDN : D ∈ N) (hD : NameTable T Q D) (hgN : g ∈ N)
-    (h : Interprets T Q D c r g) : ∃ D' ∈ N, Table Q grid T.A (wide T.A T.W) D' ∧
+theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ N)
+    (hQN : Has N Q) (hT : T.Mem N) (hDN : D ∈ N) (hD : Table Q natPairs T.A (wide T.A T.W) D)
+    (hgN : g ∈ N) (h : InterpretsR T {T.W} Q D c r g) :
+    ∃ D' ∈ N, Table Q natPairs T.A (wide T.A T.W) D' ∧
       SameRows (zfNat c) D D' ∧ Values T.A (wide T.A T.W) g ∧
       ReadsF T.A Q g D' (apply r (zfNat 0)) := by
   have hω := omega_in hm hQN
@@ -313,12 +309,12 @@ private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.ca
       ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
   have hga (e m : ℕ) : apply g (ZFSet.pair (zfNat e) (zfNat m)) ∈ T.A :=
     apply_mem_codomain hgf (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
-  let D' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ y ∈ ZFSet.prod grid T.A, x = ZFSet.pair p y ∧
-    ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ grid, s = ZFSet.pair e m ∧ ∃ a ∈ T.A,
+  let D' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ y ∈ ZFSet.prod natPairs T.A, x = ZFSet.pair p y ∧
+    ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ natPairs, s = ZFSet.pair e m ∧ ∃ a ∈ T.A,
       y = ZFSet.pair s a ∧ ((e ∈ zfNat c ∧ x ∈ D) ∨ (e ∉ zfNat c ∧ y ∈ g)))
-    (ZFSet.prod Q.P (ZFSet.prod grid T.A))
-  have hgA := prod_in hm hgr hA
-  have hD' : D' ∈ N := sep_mem_model hm (prod_in hm hP hgA) (by bdef hne)
+    (ZFSet.prod Q.P (ZFSet.prod natPairs T.A))
+  have hgA := Model.prod_mem hm hgr hA
+  have hD' : D' ∈ N := sep_mem_model hm (Model.prod_mem hm hP hgA) (by bdef hne)
   have hmem {p a : ZFSet.{u}} {e m : ℕ} : ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m))
       a) ∈ D' ↔ (e < c ∧ ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ D) ∨
         (c ≤ e ∧ p ∈ Q.P ∧ ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a ∈ g) := by
@@ -337,7 +333,7 @@ private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.ca
         · obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (hD.sub h1)
           exact ⟨h1, (ZFSet.pair_mem_prod.mp h2).2⟩
         · exact ⟨h1, (ZFSet.pair_mem_prod.mp (hgf.1 h2)).2⟩
-      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ grid :=
+      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩
       have h3 := ZFSet.pair_mem_prod.mpr ⟨h2, h1.2⟩
       refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1.1, h3⟩, p, h1.1, _, h3, rfl, _,
@@ -370,16 +366,16 @@ private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.ca
   · obtain ⟨e, m, rfl, ha⟩ := hsub hx
     refine mem_wide.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m, ha, ?_⟩
     rcases hmem.mp hx with ⟨-, h4⟩ | ⟨-, -, h4⟩
-    · exact hD.small h4
+    · exact (mem_wide.mp (hD.small h4)).2.2.2
     · exact hsm h4
   · obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     rcases Nat.lt_or_ge e c with hec | hec
-    · obtain ⟨q, a, h1, h2⟩ := hD.dense p hp e m
+    · obtain ⟨q, a, h1, h2⟩ := hD.dense p hp _ hx
       exact ⟨q, a, h1, hmem.mpr (.inl ⟨hec, h2⟩)⟩
     · exact ⟨p, _, .refl hp, hmem.mpr (.inr ⟨hec, hp, hgm e m⟩)⟩
-  · obtain ⟨e, hec, rfl⟩ := mem_zfNat.mp he
+  · obtain ⟨e, hec, rfl⟩ := mem_zfNat_nat_iff.mp he
     constructor
     · intro hx
       obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (hD.sub hx)
@@ -397,25 +393,12 @@ private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.ca
     exact mem_wide.mpr ⟨he, hm, ha, hsm hx⟩
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     refine ⟨apply r (zfNat i), (h.below i).mem_left, h.below i, fun e he m hm ↦ ?_⟩
-    obtain ⟨e, -, rfl⟩ := mem_zfNat.mp he
-    obtain ⟨m, hmi, rfl⟩ := mem_zfNat.mp hm
+    obtain ⟨e, -, rfl⟩ := mem_zfNat_nat_iff.mp he
+    obtain ⟨m, hmi, rfl⟩ := mem_zfNat_nat_iff.mp hm
     refine ⟨_, hga e m, hgm e m, hmem.mpr ?_⟩
     rcases Nat.lt_or_ge e c with hec | hec
     · exact .inl ⟨hec, h.decides i e hec m hmi⟩
     · exact .inr ⟨hec, (h.below i).mem_left, hgm e m⟩
-
-/-- The weakest condition of Miller forcing belongs to the submodel. -/
-private theorem one_mem_of_has (hm : Model M.carrier θ N) (hQN : Has N (millerPoset M.carrier)) :
-    (millerPoset M.carrier).one ∈ N := by
-  have hP := hQN.carrier
-  have hne : ∃ a, a ∈ N := ⟨_, hP⟩
-  obtain ⟨F, hF, h⟩ := hm.pick (sep_mem_model hm hP (R := fun F ↦ ∀ p ∈ (millerPoset M.carrier).P,
-    ∀ t ∈ p, t ∈ F) (by bdef hne)) ⟨(millerPoset M.carrier).one, ZFSet.mem_sep.mpr
-      ⟨(millerPoset M.carrier).one_mem_P, fun p hp t ht ↦ (mem_millerP.mp hp).2.1 ht⟩⟩
-  obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp h
-  suffices he : (millerPoset M.carrier).one = F from he ▸ hF
-  exact ZFSet.ext fun t ↦ ⟨h2 _ (millerPoset M.carrier).one_mem_P t,
-    fun h ↦ (mem_millerP.mp h1).2.1 h⟩
 
 /-- The run of the process in a generic extension. -/
 private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ → ZFSet.{u}}
@@ -423,8 +406,9 @@ private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ �
     (hs : ∀ k, s k ∈ stateSet M.carrier T N ∧ (∃ v C z, s k = state v C z ∧ C ∈ G) ∧
       Next M.carrier T N e (zfNat k) (s k) (s (k + 1))) (_ : q ∈ G) :
     ∃ C W' D' Z' t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ,
-      Thread T {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧ (∀ i, C i ∈ N) ∧ D' 0 = D ∧
-        Z' 0 = Z ∧ ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
+      Relative.Thread T (fun _ a ↦ a ∈ T.bad) {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧
+        (∀ i, C i ∈ N) ∧ D' 0 = D ∧ Z' 0 = Z ∧
+          ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
   choose h1 h2 h3 using hs
   choose v C x hx hC using h2
   have h4 (k : ℕ) := (mem_stateSet hN).mp (hx k ▸ h1 k)
@@ -439,16 +423,19 @@ private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ �
   obtain ⟨-, h12⟩ := ZFSet.pair_inj.mp h12
   obtain ⟨-, -, hD, hZ, -⟩ := dat_inj.mp (ZFSet.pair_inj.mp h12).2
   refine ⟨C, W', D', Z', t, d, ⟨hC, fun i ↦ (hst i).table, fun i ↦ (hst i).demand, fun i ↦ ?_, h7,
-    h8, h9, h11⟩, fun i ↦ (hst i).C_mem, hD, hZ, h10⟩
-  exact zfNat_injective (h6 i : zfNat.{u} (d (i + 1)) = zfNat (d i + 1))
+    h8, fun i e he m hm hz ↦ ?_, h11⟩, fun i ↦ (hst i).C_mem, hD, hZ, h10⟩
+  · exact zfNat_injective (h6 i : zfNat.{u} (d (i + 1)) = zfNat (d i + 1))
+  · obtain ⟨a, ha, h⟩ := h9 i _ (zfNat_mem_iff.mpr he) _ (zfNat_mem_iff.mpr hm) hz
+    exact ⟨a, h, fun _ _ ↦ ha⟩
 
 /-- **Miller forcing has the one-step property** for systems of tests which can be merged, if each
 good submodel which contains the parameter satisfies Fatou's lemma. -/
 theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
     (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → T.Mem N → T.Good N →
-      O ∈ N ∧ J ∈ N ∧ powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N ∧ FatouAt T N) :
+      O ∈ N ∧ J ∈ N ∧ powersetIn M.carrier (ZFSet.prod natPairs T.A) ∈ N ∧ FatouAt T N) :
     OneStep M T (millerPoset M.carrier) z := by
-  intro θ N D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hG hDN hD hrN hgN hint hfree
+  intro θ N W₀ D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hR hG hDN _ hD₀ hW₀ hrN hgN hint hfree
+  have hD := hD₀.widen hW₀
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hNe⟩
   have hQN : Has N (millerPoset M.carrier) := ⟨hP, hl⟩
   have hN := hm.elem.1
@@ -459,8 +446,8 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
   obtain ⟨hO, hJN, hB, hF⟩ := hz hm hzN hT hG
   obtain ⟨D₀, hD₀, h1, h2, h3, h4⟩ := exists_start_table hm hQN hT hDN hD hgN hint
   obtain ⟨Z, hZN, hZg, hZ⟩ := exists_demand hm hω n c
-  have hwN : wide T.A T.W ∈ N :=
-    sep_mem_model hm (prod_in hm (grid_in hm hQN) hA) (by have hgr := grid_in hm hQN; bdef hne)
+  have hgr := grid_in hm hQN
+  have hwN : wide T.A T.W ∈ N := sep_mem_model hm (hm.prod_mem hgr hA) (by bdef hne)
   have hC : apply r (zfNat 0) ∈ (millerPoset M.carrier).P := (hint.below 0).mem_left
   have hCN : apply r (zfNat 0) ∈ N := by
     have hs : ZFSet.omega.{u} ⊆ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
@@ -475,7 +462,7 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
       obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       exact zfNat_mem_iff.mpr ((hZ e m).mp h).1
-    · obtain ⟨e, hec, rfl⟩ := mem_zfNat.mp he
+    · obtain ⟨e, hec, rfl⟩ := mem_zfNat_nat_iff.mp he
       refine ⟨_, zfNat_mem_omega (n e), fun m hm ↦ ?_⟩
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       rw [hZ, zfNat_notMem, and_iff_right hec]
@@ -505,17 +492,14 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
     ((mem_stateSet hN).mpr ⟨_, _, _, _, _, rfl, hst⟩)
   have hthread (G) (hGg : IsGeneric (millerPoset M.carrier) G) (hqG : q ∈ G) :
       ∃ C W' D' Z' t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ,
-        Thread T {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧ (∀ i, C i ∈ N) ∧ D' 0 = D₀ ∧
-          Z' 0 = Z ∧ ∀ K ∈ N, ∀ k : ℕ, ∃ i ≥ k, t i = K := by
+        Relative.Thread T (fun _ a ↦ a ∈ T.bad) {T.W} (millerPoset M.carrier) G C W' D' Z' t d ∧
+          (∀ i, C i ∈ N) ∧ D' 0 = D₀ ∧ Z' 0 = Z ∧ ∀ K ∈ N, ∀ k : ℕ, ∃ i ≥ k, t i = K := by
     obtain ⟨s, h5, h6⟩ := hrun G hGg hqG
     obtain ⟨C, W', D', Z', t, d, h7, h8, h9, h10, h11⟩ := exists_run hN h5 h6 hqG
     refine ⟨C, W', D', Z', t, d, h7, h8, h9, h10, fun K hK k ↦ ?_⟩
     obtain ⟨i, hi, j, -, hj⟩ := exists_task hen hK k
     obtain ⟨j', -, hj'⟩ := h11 i
     exact ⟨i, hi, (ZFSet.pair_inj.mp ((isFunction_of_isFunc hen.1).2 _ _ _ hj' hj)).1⟩
-  have hR : ({T.W} : ZFSet.{u}) ∈ N := by
-    have := elemSubmodel_upair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hT.W hT.W
-    simpa using this
   have hgen : IsNGenericIn M.carrier (millerPoset M.carrier) N q := by
     refine isNGeneric_of_generic hm hQN hq.mem_left fun G hGg hqG X hX hXd ↦ ?_
     obtain ⟨C, W', D', Z', t, d, h, hCN, -, -, ht⟩ := hthread G hGg hqG
@@ -530,8 +514,8 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
     · obtain ⟨C, W', D', Z', t, d, h, -, -, -, ht⟩ := hthread G hGg hqG
       obtain ⟨i, hik, hi⟩ := ht K hK k
       exact h.catch_ hi hik hKt
-  refine ⟨q, hq, hgen, fun G hGg hqG ↦ ⟨goodR_singleton.mp (goodR_of_goodAt hm hpow hQN
-    (one_mem_of_has hm hQN) hT hI hR hG.trace hgen hgood hGg hqG), fun e he m hm p hp a ha ↦ ?_⟩⟩
+  refine ⟨q, hq, hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm hpow hQN hT hI hR
+    hG.trace hgen hgood hGg hqG, fun e he m hm p hp a ha ↦ ?_⟩⟩
   obtain ⟨C, W', D', Z', t, d, h, -, rfl, rfl, -⟩ := hthread G hGg hqG
   exact h.free hGg 0 ((hZ e m).mpr ⟨he, hm⟩) hp ((h2 p _ (zfNat_mem_iff.mpr he) _ a).mp ha)
 

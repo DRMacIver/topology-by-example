@@ -5,17 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
-import TopologyByExample.Forcing.PPoint.LimitDense
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+public import TopologyByExample.Forcing.Souslin.Levels
+import TopologyByExample.Forcing.Souslin.Submodel
 
 /-!
-# Iterations of finitely decisive posets preserve Souslin trees
+# Posets meeting dense sets of a submodel preserve Souslin trees
 
 Let `N` be a countable elementary submodel, `δ` its first uncountable ordinal level, and list the
 nodes of a Souslin tree at level `δ`. Every condition of `N` has an extension in `N` which puts
-a given node of the list into a named dense upward closed set. Fusion then gives a condition
-which puts all nodes at level `δ` into the set.
+a given node of the list into a named dense upward closed set. If countably many sets which are
+dense in `N` are predense below some condition, then this condition puts all nodes at level `δ`
+into the set.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionForcing
 
-open TransitiveModel PPointLimit PPointLimit.Setup
+open TransitiveModel PPointLimit
 
 /-- A list, in the model, of nodes such that each node of large height is above one of them, and
 each of them has in `N` a predecessor of any height belonging to `N`. -/
@@ -46,7 +49,7 @@ theorem exists_nodeList (M : CTM.{u}) {T : ZFSet.{u}} (hT : T ∈ M.carrier)
   obtain ⟨C, hC, hcl⟩ := code_sections (V := M.carrier) (domains := [aleph1In M.carrier]) hT
     (by simp [h1M]) (R := fun ν ↦ dom (ν 0) = ν 1) (by zfdef)
   refine ⟨C, hC, fun θ N hm hN ↦ ?_⟩
-  obtain ⟨-, -, hδ, -, e, he, hef, hes⟩ := treeIter_souslin_level_enum M hT hTS hm
+  obtain ⟨-, -, hδ, -, e, he, hef, hes⟩ := exists_enumeration_souslin_level M hT hTS hm
   have hei (i : ℕ) := ZFSet.mem_sep.mp (apply_mem_codomain hef (zfNat_mem_omega i))
   refine ⟨_, e, he, hδ, ⟨fun z hz ↦ ?_, hef.2⟩, fun x hx hδx ↦ ?_, fun γ hγN hγ i ↦ ?_⟩
   · obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hef.1 hz)
@@ -82,10 +85,9 @@ theorem NodeList.bounded (h : NodeList V T N δ e) (hE : Marks Q p T E)
   obtain ⟨t, ht, htE⟩ := hq i s hs
   exact ⟨t, ht, hE.up _ _ _ hx htE hi⟩
 
-/-- A named dense upward closed set can be decided on a whole level by a finitely decisive
-poset. -/
-theorem FinitelyDecisive.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
-    (hQ : FinitelyDecisive M.carrier Q) (hT : T ∈ M.carrier)
+/-- A named dense upward closed set can be decided on a whole level by a meeting poset. -/
+theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : Meeting M.carrier Q) (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E) (hp : p ∈ Q.P) :
     ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ := by
   have hP := Q.P_mem
@@ -144,7 +146,7 @@ theorem FinitelyDecisive.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrie
       ⟨s, ZFSet.mem_sep.mpr ⟨hs, hsr, h⟩⟩
     obtain ⟨-, hsr, h⟩ := ZFSet.mem_sep.mp hs
     exact ⟨s, hsN, hsr, hE.up _ _ _ (apply_mem_codomain hL.func (zfNat_mem_omega i)) h hae⟩
-  obtain ⟨q, hqp, A', -, hAD, hA'⟩ := hQ θ N hm hPN (hN Q.le (by simp)) D hD
+  obtain ⟨q, hqp, hA'⟩ := hQ θ N hm hPN (hN Q.le (by simp)) D hD
     (fun n a h ↦ ⟨(hDi.mp h).2.2.1, (hDi.mp h).2.1⟩) (fun n hn r hrN hr ↦ by
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
       by_cases h : ∃ t ∈ Q.P, Q.Le t r ∧ Q.Le t p
@@ -157,18 +159,40 @@ theorem FinitelyDecisive.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrie
           hat.trans htr⟩
       · exact ⟨r, hDi.mpr ⟨hn, hr, hrN, .inl h⟩, .refl hr⟩) p hpN hp
   refine ⟨q, hqp, δ, hL.level, hL.bounded hE fun i s hs ↦ ?_⟩
-  obtain ⟨a, ha, v, hv, hvs, hva⟩ := (hA' i).2 s hs
-  obtain ⟨-, -, -, h | ⟨x, -, hx, h⟩⟩ := hDi.mp (hAD ha)
+  obtain ⟨a, ha, v, hv, hvs, hva⟩ := hA' i s hs
+  obtain ⟨-, -, -, h | ⟨x, -, hx, h⟩⟩ := hDi.mp ha
   · exact (h ⟨v, hv, hva, hvs.trans (hs.trans hqp)⟩).elim
   · obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
     exact ⟨v, hvs, hE.down _ _ _ h hva⟩
+
+/-- A named dense upward closed set can be decided on a whole level by a finitely decisive
+poset. -/
+theorem FinitelyDecisive.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : FinitelyDecisive M.carrier Q) (hT : T ∈ M.carrier)
+    (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E) (hp : p ∈ Q.P) :
+    ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ :=
+  hQ.meeting.exists_bounded M hT hTS hE hp
+
+/-- Meeting posets preserve Souslin trees. -/
+theorem Meeting.souslin (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : Meeting M.carrier Q) (hT : T ∈ M.carrier)
+    (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
+    IsBinarySouslinTreeIn (M.extend Q hG).carrier T :=
+  souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M Q hQ.isProper hG)
+    fun _ _ hE hp ↦ hQ.exists_bounded M hT hTS hE hp
+
+/-- Finitely meeting posets preserve Souslin trees. -/
+theorem FinitelyMeeting.souslin (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : FinitelyMeeting M.carrier Q) (hT : T ∈ M.carrier)
+    (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
+    IsBinarySouslinTreeIn (M.extend Q hG).carrier T :=
+  hQ.meeting.souslin M hT hTS hG
 
 /-- Finitely decisive posets preserve Souslin trees. -/
 theorem FinitelyDecisive.souslin (M : CTM.{u}) {Q : ForcingPoset M.carrier}
     (hQ : FinitelyDecisive M.carrier Q) (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
     IsBinarySouslinTreeIn (M.extend Q hG).carrier T :=
-  souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M Q hQ.isProper hG)
-    fun _ _ hE hp ↦ hQ.exists_bounded M hT hTS hE hp
+  hQ.meeting.souslin M hT hTS hG
 
 end TopologyByExample.Forcing.PartitionForcing

@@ -1,0 +1,116 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Axioms.Independence.Witnesses
+public import TopologyByExample.Forcing.FarRelationRows.CopyRows
+public import TopologyByExample.Forcing.FarRelationRows.Uniformity
+public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
+public import TopologyByExample.Theorems.QSetExtent
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.SequentialModels.QSetSentence
+import TopologyByExample.Forcing.SequentialModels.SizeBound
+import TopologyByExample.Forcing.Universe.Partition
+
+/-!
+# Free sequences with Cohen reals and without Souslin trees and `Q`-sets
+
+* `exists_cohen_freeSequences_profile`: a model in which every splitting relation of being far has a
+  free sequence of length `ω₁`, there are no uncountable `Q`-set and no Souslin tree,
+  `𝔠 = 2^ℵ₁ = ℵ₂`, `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡 = cov(ℳ) = ℵ₂`. The other values of the profile
+  are determined by these.
+* `cohenFreeSequenceHypothesesConsistentWithZFC`: the same statement about the universe is
+  consistent with ZFC.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.FarRelationRows
+
+open TransitiveModel ProperIteration StageReflect CardinalCharacteristics SetTheory
+open scoped Cardinal
+
+/-- **Free sequences, Cohen reals, no Souslin trees and no `Q`-sets.** There is a model with the
+profile of the Cohen model without Souslin trees, in which `2^ℵ₁ = 𝔠 = ℵ₂` and every splitting
+relation of being far has a free sequence of length `ω₁`. -/
+theorem exists_cohen_freeSequences_profile : ∃ N : CTM.{u},
+    (UniverseProfile.withoutTree false true false true true false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier := by
+  obtain ⟨M, B, G, hG, hGCH, hfree, hT, hc, hn, hs, hb, hcov, hd⟩ :=
+    exists_cohen_freeSequences_noTree.{u}
+  have hCH := gchIn_implies_chIn hGCH
+  have hA := supplies_cohen_isPicIn M aleph2In_mem isOrdinal_aleph2In
+  have hA' := supplies_withTree_isPicIn (B := B) hA
+  have hAll := allPic_withFree B hA'
+  have hQ := not_existsQSetIn_withTree B hCH hA
+    (supplies_cohen_countable.mono fun _ _ h ↦ .inr h) hG
+  have hp : PowerAleph1EqContinuumIn (finalModel hG).carrier :=
+    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
+      (powersetIn_aleph1_le_of_size M _ hGCH (hAll.isProper_stage (ZFSet.mem_insert _ _))
+        (hAll.aleph2CC hCH) (hasInjectionIn_trans (ForcingPoset.P_mem _)
+          PartitionForcing.small_mem aleph2In_mem (hasInjectionIn_of_subset
+            (ForcingPoset.P_mem _) (small_withFree B hA' hGCH)) (PartitionForcing.small_card hGCH))
+        hG) hc.1
+  have hv : InvariantValues (finalModel hG).carrier true false true true false false false :=
+    { splitting := iff_of_true rfl hs
+      bounding := iff_of_false Bool.false_ne_true (not_not_intro hb)
+      dominating := iff_of_true rfl hd
+      covering := iff_of_true rfl hcov
+      uniformity := iff_of_false Bool.false_ne_true (not_not_intro hn)
+      borel := iff_of_false Bool.false_ne_true (not_borelIn_of_boundingNumberEqAleph1In hb)
+      partition := iff_of_false Bool.false_ne_true
+        (not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd) }
+  exact ⟨_, UniverseProfile.holds_withoutTree (hv.cell_withoutTree false hc
+    (iff_of_false Bool.false_ne_true (not_not_intro hp))) hT hQ, hc, hfree⟩
+
+/-! ### The universe -/
+
+/-- Free sequences for all splitting relations of being far, without uncountable `Q`-sets and
+Souslin trees, together with the cardinal arithmetic and the cardinal characteristics of the Cohen
+model. -/
+@[expose] def CohenFreeSequenceHypotheses : Prop :=
+  (SplittingFarHasFreeSequence ∧ ¬ ∃ Q : Set (ℕ → Bool), ¬ Q.Countable ∧ IsQSubset Q) ∧
+    ((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
+    (splittingNumber = ℵ₁ ∧ boundingNumber = ℵ₁ ∧ meagreUniformityNumber = ℵ₁) ∧
+    (dominatingNumber ≠ ℵ₁ ∧ meagreCoveringNumber ≠ ℵ₁) ∧ ¬ SuslinLine.ExistsBinarySouslinTree
+
+private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses CohenFreeSequenceHypotheses := by
+  obtain ⟨M, hM, hc, hfree⟩ := exists_cohen_freeSequences_profile.{0}
+  have hp : PowerAleph1EqContinuumIn M.carrier := by
+    by_contra h
+    exact absurd (hM.largePower.mpr h) (by decide)
+  have hb : BoundingNumberEqAleph1In M.carrier := by
+    by_contra h
+    exact absurd (hM.largeBounding.mpr h) (by decide)
+  have hn : MeagreUniformityEqAleph1In M.carrier := by
+    by_contra h
+    exact absurd (hM.largeUniformity.mpr h) (by decide)
+  exact ⟨M, .and (.and
+      (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
+        splittingFarHasFreeSequenceIn_univ_iff hfree)
+      (.of_sentence (.not UniverseProfile.existsQSet_sentence) (not_congr existsQSetIn_univ_iff)
+        (hM.noQSet.mp rfl)))
+    (.and (.arithmetic hc hp) (.and
+      (.and (.splitting_eq (hM.smallSplitting.mp rfl)) (.and (.bounding_eq hb) (.uniformity_eq hn)))
+      (.and (.and (.dominating_ne (hM.largeDominating.mp rfl))
+          (.covering_ne (hM.largeCovering.mp rfl)))
+        (.noSouslinTree (hM.souslinHypothesis.mp rfl)))))⟩
+
+/-- **Free sequences for all splitting relations of being far are consistent with ZFC** together
+with the absence of uncountable `Q`-sets and Souslin trees, `𝔠 = 2^ℵ₁ = ℵ₂`,
+`𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`. -/
+def cohenFreeSequenceHypothesesConsistentWithZFC :
+    ConsistentWithZFC CohenFreeSequenceHypotheses :=
+  Classical.choice (let ⟨_, h⟩ := exists_witness; h.consistent)
+
+end TopologyByExample.Forcing.FarRelationRows

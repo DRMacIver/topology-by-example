@@ -80,14 +80,14 @@ def Witness (a b E m k : ZFSet.{u}) :=
 /-- The requested finite agreements can be forced in the hull. -/
 theorem large_rows : W.Large fun N ↦
     ∀ a ∈ W.κ, a ∈ N → ∀ b ∈ W.κ, b ∈ N →
-    ∀ E ∈ b3FinSubsetsIn W.M.carrier W.O, E ∈ N → ∀ m ∈ ZFSet.omega,
+    ∀ E ∈ finSubsetsIn W.M.carrier W.O, E ∈ N → ∀ m ∈ ZFSet.omega,
     (∃ k ∈ ZFSet.omega, W.Witness a b E m k) →
       ∃ k ∈ ZFSet.omega, W.Secures N.toSet (fun U ↦ U.Witness a b E m k) := by
   have hh := W.large_handles
     (Z := ZFSet.prod (ZFSet.prod W.κ W.κ)
-      (ZFSet.prod (b3FinSubsetsIn W.M.carrier W.O) ZFSet.omega)) (X := ZFSet.omega)
+      (ZFSet.prod (finSubsetsIn W.M.carrier W.O) ZFSet.omega)) (X := ZFSet.omega)
     (prod_mem (prod_mem aleph2In_mem aleph2In_mem)
-      (prod_mem (b3FinSubsetsIn_mem aleph1In_mem) omega_mem)) omega_mem
+      (prod_mem (finSubsetsIn_mem aleph1In_mem) omega_mem)) omega_mem
     (PureFormula.bex_pair 1 (PureFormula.bex_pair 1 (PureFormula.bex_pair 2
       ((delta_column 13 9 2 6 0).toPureFormula.and ((PureDelta0.mem 0 6).toPureFormula.and
         (PureFormula.ball 1 (rowFormula 11 10 12 4 7 0)))))))

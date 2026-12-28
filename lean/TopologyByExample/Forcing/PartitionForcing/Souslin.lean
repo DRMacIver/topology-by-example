@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.PPoint.LimitDense
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Souslin trees and finitely decisive posets
@@ -29,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionForcing
 
-open TransitiveModel PPointLimit PPointLimit.Setup
+open TransitiveModel PPointLimit
 
 /-- A relation between conditions and nodes of `T`, naming a dense upward closed set. -/
 structure Marks {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (p T E : ZFSet.{u}) :
@@ -39,6 +40,49 @@ structure Marks {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (p 
   down : ∀ s t x, ZFSet.pair s x ∈ E → Q.Le t s → ZFSet.pair t x ∈ E
   up : ∀ s x, ∀ y ∈ T, ZFSet.pair s x ∈ E → x ⊆ y → ZFSet.pair s y ∈ E
   dense : ∀ s, Q.Le s p → ∀ x ∈ T, ∃ t, Q.Le t s ∧ ∃ y ∈ T, x ⊆ y ∧ ZFSet.pair t y ∈ E
+
+/-- Marks which are dense below a condition can be extended to marks which are dense everywhere,
+without new marks below the condition. -/
+theorem Marks.exists_extend {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    {p S E : ZFSet.{u}} (hE : Marks Q p S E) (hS : S ∈ V) : ∃ E', (∀ p', Marks Q p' S E') ∧
+      ∀ s x, Q.Le s p → ZFSet.pair s x ∈ E' → ZFSet.pair s x ∈ E := by
+  have hP := Q.P_mem
+  have hle := definable_le Q
+  have hEV := hE.mem
+  by_cases hp : p ∈ Q.P
+  swap
+  · have hsub (s x) (h : ZFSet.pair s x ∈ ZFSet.prod Q.P S) := ZFSet.pair_mem_prod.mp h
+    exact ⟨ZFSet.prod Q.P S, fun p' ↦ ⟨prod_mem hP hS, hsub,
+      fun s t x h hts ↦ ZFSet.pair_mem_prod.mpr ⟨hts.mem_left, (hsub _ _ h).2⟩,
+      fun s x y hy h _ ↦ ZFSet.pair_mem_prod.mpr ⟨(hsub _ _ h).1, hy⟩,
+      fun s hs x hx ↦ ⟨s, .refl hs.mem_left, x, hx, fun _ h ↦ h,
+        ZFSet.pair_mem_prod.mpr ⟨hs.mem_left, hx⟩⟩⟩, fun s x h _ ↦ (hp h.mem_right).elim⟩
+  have hpV := trans hP hp
+  let E' := ZFSet.pairSep (fun s x ↦ ZFSet.pair s x ∈ E ∨ ∀ r ∈ Q.P, Q.Le r s → ¬Q.Le r p) Q.P S
+  have hE' : E' ∈ V := pairSep_mem (by zfdef [hle]) hP hS
+  have hi {s x} : ZFSet.pair s x ∈ E' ↔ s ∈ Q.P ∧ x ∈ S ∧
+      (ZFSet.pair s x ∈ E ∨ ∀ r ∈ Q.P, Q.Le r s → ¬Q.Le r p) := by
+    constructor
+    · intro h
+      obtain ⟨_, hs, _, hx, he, h⟩ := ZFSet.mem_pairSep.mp h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact ⟨hs, hx, h⟩
+    · rintro ⟨hs, hx, h⟩
+      exact ZFSet.mem_pairSep.mpr ⟨_, hs, _, hx, rfl, h⟩
+  refine ⟨E', fun p' ↦ ⟨hE', fun s x h ↦ ⟨(hi.mp h).1, (hi.mp h).2.1⟩, fun s t x h hts ↦ ?_,
+    fun s x y hy h hxy ↦ ?_, fun s hs x hx ↦ ?_⟩, fun s x hsp h ↦ ?_⟩
+  · obtain ⟨-, hx, h⟩ := hi.mp h
+    exact hi.mpr ⟨hts.mem_left, hx, h.imp (fun h ↦ hE.down _ _ _ h hts)
+      fun h r hr hrt ↦ h r hr (hrt.trans hts)⟩
+  · obtain ⟨hs, -, h⟩ := hi.mp h
+    exact hi.mpr ⟨hs, hy, h.imp_left fun h ↦ hE.up _ _ _ hy h hxy⟩
+  · by_cases h : ∃ r ∈ Q.P, Q.Le r s ∧ Q.Le r p
+    · obtain ⟨r, -, hrs, hrp⟩ := h
+      obtain ⟨t, htr, y, hy, hxy, h⟩ := hE.dense r hrp x hx
+      exact ⟨t, htr.trans hrs, y, hy, hxy, hi.mpr ⟨htr.mem_left, hy, .inl h⟩⟩
+    · push Not at h
+      exact ⟨s, .refl hs.mem_left, x, hx, fun _ h ↦ h, hi.mpr ⟨hs.mem_left, hx, .inr h⟩⟩
+  · exact (hi.mp h).2.2.resolve_right fun h ↦ h s hsp.mem_left (.refl hsp.mem_left) hsp
 
 /-- All nodes above level `γ` belong to the set named by `E`, as forced by `q`. -/
 def Bounded {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (T E q γ : ZFSet.{u}) :

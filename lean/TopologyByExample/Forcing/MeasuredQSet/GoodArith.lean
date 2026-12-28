@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Supply
-import TopologyByExample.Forcing.RandomGuess.Merge
-import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.PointKept.Enumerate
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Enumerations of a submodel in a larger one
@@ -77,7 +75,7 @@ theorem bdef_good {E : Env.{u}} {φ ψ : ZFSet.{u}} (h : E.In {x | x ∈ N}) (hn
 
 /-- **Good steps are arithmetical.** -/
 theorem ar_goodStep (h : Setting D V T Y H θ N l) (ha : Family N Ba fa a)
-    (hB : powersetIn V Seqs.{u} ∈ N) (has : ∀ n, a n ⊆ aleph1In M) (hK : Family N Bk fk K)
+    (hB : powersetIn V natSeqs.{u} ∈ N) (has : ∀ n, a n ⊆ aleph1In M) (hK : Family N Bk fk K)
     {X : ℕ → Set ℕ}
     (hX : Ar (reals N) fun p : ℕ × ℕ ↦ p.2 ∈ X p.1) :
     Ar (reals N) fun p : ℕ × ℕ × ℕ × ℕ ↦ GoodStep D V T Y a K p.1 p.2.1 (codeTree (X p.2.2.1))
@@ -87,17 +85,17 @@ theorem ar_goodStep (h : Setting D V T Y H θ N l) (ha : Family N Ba fa a)
   have hω := hN.omega
   have h𝒩 := hN.arithClosed
   have hF := seqs_mem hN
-  have hFV : Seqs.{u} ∈ V := hN.model.trans hF
+  have hFV : natSeqs.{u} ∈ V := hN.model.trans hF
   have hXt : Ar (reals N) fun p : ℕ × List ℕ ↦ codeTree (X p.1) p.2 :=
     hX.comp h𝒩 (f := fun p : ℕ × List ℕ ↦ (p.1, Nat.pair 0 (encode p.2)))
       (by have := Primrec₂.natPair; arith h𝒩 [this])
   have hXV (i : ℕ) : tset (codeTree (X i)) ∈ V := hN.model.trans (tset_mem hN
     (hXt.comp h𝒩 (f := fun u : List ℕ ↦ (i, u)) (by arith h𝒩)))
-  have hsub (i : ℕ) : tset (codeTree (X i)) ∈ powersetIn V Seqs.{u} :=
+  have hsub (i : ℕ) : tset (codeTree (X i)) ∈ powersetIn V natSeqs.{u} :=
     (mem_powersetIn hFV).mpr ⟨hXV i, tset_sub _⟩
   obtain ⟨f, hf⟩ := exists_family hN hXt hB hsub
   have h1 := hf.ar_val hN hK hB fun i v hv ↦ (mem_powersetIn hFV).mpr
-    ⟨cone_mem (hXV i) (trans (hXV i) hv), fun _ h ↦ tset_sub _ (cone_sub h)⟩
+    ⟨subtreeAt_mem (hXV i) (trans (hXV i) hv), fun _ h ↦ tset_sub _ (subtreeAt_subset h)⟩
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun p n k ↦ ∃ y : ℕ × ℕ,
     encode (n, k, y) = p) (by arith h𝒩)
   obtain ⟨ψ, hψ, hψi⟩ := exists_rel_model hN (R := fun p x y ↦ ∃ n k : ℕ,
@@ -208,9 +206,9 @@ theorem denseRow_mem (hN : ArithModel V θ N) {P : ForcingPoset V} (hP : P.P ∈
   have hne := hN.nonempty
   have hω := hN.omega
   have hc := hN.nat (encode (([], []) : Test))
-  have hωω := prod_mem_submodel hN.model hω hω
+  have hωω := PPointLimit.Model.prod_mem hN.model hω hω
   refine Eq.mp (congrArg (· ∈ N) (ZFSet.ext fun z ↦ ?_)) (sep_mem_model hN.model
-    (prod_mem_submodel hN.model hP hωω) (R := fun z ↦ ∃ p ∈ P.P,
+    (PPointLimit.Model.prod_mem hN.model hP hωω) (R := fun z ↦ ∃ p ∈ P.P,
       ∃ q ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, z = ZFSet.pair p q ∧
         (∃ d ∈ X, ZFSet.pair p d ∈ P.le) ∧ ∃ m ∈ ZFSet.omega.{u},
           q = ZFSet.pair m (zfNat (encode (([], []) : Test)))) (by bdef hne))
@@ -287,7 +285,8 @@ theorem le_mem_model (h : Setting D V T Y H θ N l) :
   have hne := hN.nonempty
   have hP : D.conds V T Y ∈ N := h.env.C
   refine Eq.mp (congrArg (· ∈ N) (ZFSet.ext fun z ↦ ?_)) (sep_mem_model hN.model
-    (prod_mem_submodel hN.model hP hP) (R := fun z ↦ ∃ p ∈ D.conds V T Y, ∃ q ∈ D.conds V T Y,
+    (PPointLimit.Model.prod_mem hN.model hP hP) (R :=
+    fun z ↦ ∃ p ∈ D.conds V T Y, ∃ q ∈ D.conds V T Y,
       z = ZFSet.pair p q ∧ ∀ x ∈ p, x ∈ q) (by bdef hne))
   rw [ZFSet.mem_sep]
   refine Iff.trans ⟨And.right, fun h ↦ ⟨?_, h⟩⟩ ZFSet.mem_pairSep.symm
@@ -343,7 +342,7 @@ private theorem exists_firsts (h : Setting D V T Y H θ N l) (hδ : δ ∈ aleph
 theorem exists_enums (h : Setting D V T Y H θ N l) (hδ : δ ∈ aleph1In V)
     (hδN : ∀ x ∈ aleph1In V, x ∈ N ↔ x ∈ δ) {Z₀ : Set ℕ} (hZ : Z₀ ∈ reals N)
     {xs : List ZFSet.{u}} (hxs : ∀ x ∈ xs, x ∈ V) :
-    ∃ θ' N', Setting D V T Y H θ' N' l ∧ (∀ x ∈ xs, x ∈ N') ∧ powersetIn V Seqs.{u} ∈ N' ∧
+    ∃ θ' N', Setting D V T Y H θ' N' l ∧ (∀ x ∈ xs, x ∈ N') ∧ powersetIn V natSeqs.{u} ∈ N' ∧
       ∃ a K e X, X 0 = Z₀ ∧
         Enums (D.poset h.sub h.T_mem h.Y_mem) (aleph1In M) N N' δ a K e X := by
   classical
@@ -373,9 +372,10 @@ theorem exists_enums (h : Setting D V T Y H θ N l) (hδ : δ ∈ aleph1In V)
     ZFSet.mem_sep.mpr ⟨(mem_powersetIn hω).mpr ⟨hVt hZ, natSet_subset _⟩, hZ⟩
   obtain ⟨e₃, he₃, E₃, hE₃, h3i, h3s⟩ := exists_enum hNω (isCountableIn_of_subset hNω hNV
     (fun x hx ↦ (ZFSet.mem_sep.mp hx).2) hN.model.elem.2.1) hZ'
-  have hPS : powersetIn V Seqs.{u} ∈ V := powersetIn_mem (hVt (seqs_mem hN))
+  have hPS : powersetIn V natSeqs.{u} ∈ V := powersetIn_mem (hVt (seqs_mem hN))
   obtain ⟨θ', N', h', hN'⟩ := h.exists_larger (xs := [fa, powersetIn V δ, e₂, 𝒯, e₃,
-    ZFSet.sep (fun x ↦ x ∈ N) (powersetIn V ZFSet.omega), powersetIn V Seqs.{u}, natSet Z₀] ++ xs)
+    ZFSet.sep (fun x ↦ x ∈ N) (powersetIn V ZFSet.omega), powersetIn V natSeqs.{u}, natSet Z₀] ++
+    xs)
     (by
       simp only [List.cons_append, List.nil_append, List.forall_mem_cons]
       exact ⟨hfa, hPδ, he₂, h𝒯, he₃, hNω, hPS, hVt hZ, hxs⟩)
@@ -406,7 +406,7 @@ theorem exists_enums (h : Setting D V T Y H θ N l) (hδ : δ ∈ aleph1In V)
     have hF : Family N' _ e₃ E₃ := ⟨g5, g6, hE₃, h3i⟩
     obtain ⟨A, hA, hAi⟩ : ∃ A : ℕ × ℕ → Prop, Ar (reals N') A ∧ ∀ i n,
         zfNat n ∈ E₃ i ↔ A (i, n) := ⟨_, hF.ar_nat h'.model, fun _ _ ↦ Iff.rfl⟩
-    have hB := MeasuredQSet.ar_mem (𝒩 := reals N') g8
+    have hB := ar_mem (𝒩 := reals N') g8
     have : Ar (reals N') fun p : ℕ × ℕ ↦ (p.1 = 0 ∧ p.2 ∈ Z₀) ∨ (¬ p.1 = 0 ∧ A (p.1 - 1, p.2)) := by
       obtain ⟨B, hB', hBi⟩ : ∃ B : ℕ → Prop, Ar (reals N') B ∧ ∀ n, n ∈ Z₀ ↔ B n :=
         ⟨_, hB, fun _ ↦ Iff.rfl⟩

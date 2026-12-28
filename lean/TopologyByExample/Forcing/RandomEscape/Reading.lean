@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Offers
-public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Records
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.RandomEscape.Offers
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Reading offers in a generic filter
@@ -64,14 +64,14 @@ theorem offers_iff {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
       obtain ⟨t, ht, htG⟩ := (hh i (isOrdinal_aleph1In.isTransitive _ ha (hsa hi))).mp (hsX hi)
       exact ⟨t, htG, ht⟩
     obtain ⟨q, hq, hqr, hbits⟩ :=
-      b3_filter_finite_lower_bound P hG.toIsFilter aleph1In_mem hobs hrG heach
+      filter_finite_lower_bound P hG.toIsFilter aleph1In_mem hobs hrG heach
     refine ⟨q, hq, s, hobs, hsa, ⟨r, hr, hqr⟩, fun i hi ↦ ?_⟩
     obtain ⟨t, _, ht, hqt⟩ := hbits i hi
     exact ⟨t, ht, hqt⟩
   rintro ⟨q, hq, s, hs, hsa, ⟨r, hr, hqr⟩, hbits⟩
   have up {t : ZFSet.{u}} (ht : P.Le q t) : t ∈ G := hG.upward hq ht.mem_right ht
-  obtain ⟨_, hsub, hfin⟩ := (mem_b3FinSubsetsIn aleph1In_mem).mp hs
-  refine ⟨s, CohenSymmetry.finite_out hfin, hsa, ?_,
+  obtain ⟨_, hsub, hfin⟩ := (mem_finSubsetsIn aleph1In_mem).mp hs
+  refine ⟨s, IsFiniteIn.finite hfin, hsa, ?_,
     (hf _ (CohenEscape.record_mem ha hm hk hs)).mpr ⟨r, hr, up hqr⟩⟩
   intro i hi
   obtain ⟨t, ht, hqt⟩ := hbits i hi

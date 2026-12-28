@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Chain
-public import TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Cichon.Renumber.Countable
 import TopologyByExample.Forcing.Proper.CountableWitnesses
-public import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Towers of countable elementary submodels
@@ -28,7 +26,8 @@ universe u
 
 namespace TopologyByExample.Forcing.NoNewReals
 
-open TransitiveModel CSIter PPointLimit
+open TransitiveModel PPointLimit
+open Reflection (graph_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ κ X K N N' n a b η ξ : ZFSet.{u}}
 
@@ -43,13 +42,6 @@ structure Tower (V : Set ZFSet.{u}) [TransitiveModel V] (θ κ X K n : ZFSet.{u}
   sub : ∀ ξ N, ZFSet.pair ξ N ∈ n → X ⊆ N
   part : ∀ ξ N, ZFSet.pair ξ N ∈ n → restrict n ξ ∈ N
 
-private theorem countable_function (hf : n ∈ V) (hfn : IsFunction n)
-    (hc : IsCountableIn V (dom n)) : IsCountableIn V n := by
-  refine isCountableIn_of_subset hf (prod_mem (dom_mem hf) (ran_mem hf)) (fun p hp ↦ ?_)
-    (isCountableIn_prod (dom_mem hf) (ran_mem hf) hc (countable_ran_of_isFunction hf hfn hc))
-  obtain ⟨x, y, rfl⟩ := hfn.1 p hp
-  exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨_, hp⟩, mem_ran.mpr ⟨_, hp⟩⟩
-
 /-- **Existence of towers.** -/
 theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : aleph1In V ∈ θ)
     (hκ : κ ∈ V) (hκo : κ.IsOrdinal) (hKV : K ∈ V) (hKc : IsCountableIn V K)
@@ -62,7 +54,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
   obtain ⟨R, hR, hWO⟩ := exists_strictWellOrder_mem (M := V) hH
   let G (_ r : ZFSet.{u}) := skolemHull H R (insert (restrict r K) X)
   have hG : ∀ x ∈ V, ∀ r ∈ V, G x r ∈ V := fun _ _ r hr ↦
-    skolemHull_mem_general hH hR (insert_mem (restrict_mem hr hKV) hXV)
+    skolemHull_mem hH hR (insert_mem (restrict_mem hr hKV) hXV)
   have hGd : Definable3 V fun x r y ↦ y = G x r := by
     have h : Definable3 V fun s r y ↦ s = insert (restrict r K) X ∧ y = skolemHull H R s := by
       refine DefinablePred.and ?_
@@ -98,7 +90,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
   have hgf (ξ) : IsFunction (g ξ) := ⟨fun p hp ↦ hgp hp, fun x y z hy hz ↦ by
     rw [(hgm.mp hy).2.2, (hgm.mp hz).2.2]⟩
   have hgc {ξ} (hξ : ξ ∈ V) : IsCountableIn V (g ξ) := by
-    refine countable_function (hgV hξ) (hgf ξ) (isCountableIn_of_subset (dom_mem (hgV hξ)) hKV
+    refine graph_countable (hgV hξ) (hgf ξ) (isCountableIn_of_subset (dom_mem (hgV hξ)) hKV
       (fun x hx ↦ ?_) hKc)
     obtain ⟨y, hy⟩ := mem_dom.mp hx
     exact (hgm.mp hy).2.1
@@ -113,7 +105,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
     have hsV := insert_mem (hgV hξ) hXV
     have hb := skolemHull_subset_base (R := R) hs
     rw [hrec]
-    exact ⟨⟨hθ, hr, h1, skolemHull_mem_general hH hR hsV, isCountableIn_skolemHull hH hR hsV hs hWO
+    exact ⟨⟨hθ, hr, h1, skolemHull_mem hH hR hsV, isCountableIn_skolemHull hH hR hsV hs hWO
       (isCountableIn_insert (hgV hξ) hXV hXc), skolemHull_subset_ambient,
         fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩,
       fun x hx ↦ hb (ZFSet.mem_insert_of_mem _ hx), hb (ZFSet.mem_insert _ _)⟩

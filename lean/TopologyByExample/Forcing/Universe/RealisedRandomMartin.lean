@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.RandomSouslin.Models
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!
@@ -28,7 +27,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel
 
-private theorem random_martin_cell {N : CTM.{u}} (hs : SplittingNumberEqAleph1In N.carrier)
+theorem random_martin_cell {N : CTM.{u}} (hs : SplittingNumberEqAleph1In N.carrier)
     (hb : ¬ BoundingNumberEqAleph1In N.carrier) (hn : ¬ MeagreUniformityEqAleph1In N.carrier)
     (hc : MeagreCoveringEqAleph1In N.carrier) (hB : ¬ BorelIn N.carrier)
     (p : Bool) (hp : p ↔ ¬ PowerAleph1EqContinuumIn N.carrier) :

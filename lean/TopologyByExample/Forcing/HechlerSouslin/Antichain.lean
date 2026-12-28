@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CoherentTree.Specialise
 
 /-!
 # The auxiliary order of a Souslin tree has no uncountable antichain
@@ -62,14 +58,14 @@ variable {E s₀ : ZFSet.{u}} {R : Set ZFSet.{u} → ZFSet.{u}}
 
 /-- The first node can be chosen to force that the order has no uncountable antichain. -/
 private theorem Reading.exists_noAntichain (r : Reading N hS hT E s₀ R)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
     (ha : ∀ A ∈ (N.extend _ hb).carrier, A ⊆ aleph1In N.carrier →
       ¬ IsCountableIn (N.extend _ hb).carrier A → ∃ α ∈ A, ∃ β ∈ A, ZFSet.pair α β ∈ R b) :
     ∃ s₁ ∈ b, Reading N hS hT E s₁ R ∧
-      ∀ b' (hb' : IsGeneric (b3SouslinTreePoset S hS hT) b'), s₁ ∈ b' →
+      ∀ b' (hb' : IsGeneric (souslinTreePoset S hS hT) b'), s₁ ∈ b' →
         ∀ A ∈ (N.extend _ hb').carrier, A ⊆ aleph1In N.carrier →
           (∀ α ∈ A, ∀ β ∈ A, ZFSet.pair α β ∉ R b') → IsCountableIn (N.extend _ hb').carrier A := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let κ := aleph1In N.carrier
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => gDot P.P P.one | 1 => check P.one E | 2 => check P.one κ | _ => check P.one ZFSet.omega
@@ -121,7 +117,7 @@ private theorem Reading.card_X (r : Reading N hS hT E s₀ R) :
 
 /-- The auxiliary set is uncountable. -/
 private theorem Reading.not_countable_X (r : Reading N hS hT E s₀ R)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b) :
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b) :
     ¬ IsCountableIn N.carrier r.X := by
   intro h
   refine not_isCountableIn_aleph1In (M := N.carrier) (SouslinPair.countable_of_relation aleph1In_mem
@@ -135,7 +131,7 @@ private theorem Reading.not_countable_X (r : Reading N hS hT E s₀ R)
 
 /-- A set of pairwise incomparable elements of the auxiliary order is countable. -/
 private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
-    (ha : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), s₀ ∈ b →
+    (ha : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), s₀ ∈ b →
       ∀ A ∈ (N.extend _ hb).carrier, A ⊆ aleph1In N.carrier →
         (∀ α ∈ A, ∀ β ∈ A, ZFSet.pair α β ∉ R b) → IsCountableIn (N.extend _ hb).carrier A)
     {A : ZFSet.{u}} (hA : A ∈ N.carrier) (hAX : A ⊆ r.X)
@@ -155,8 +151,8 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact ⟨ha, hc, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨ξ, ha, s, hb, rfl, h⟩⟩
   -- a branch through uncountably many first coordinates
-  obtain ⟨b, hb, hbu⟩ := Filling.exists_generic_unbounded N (b3SouslinTreePoset S hS hT)
-    (b3SouslinTreePoset_hasCCC S hS hT) (pairSep_mem hQ hκN hS) fun γ hγ ↦ by
+  obtain ⟨b, hb, hbu⟩ := Filling.exists_generic_unbounded N (souslinTreePoset S hS hT)
+    (souslinTreePoset_hasCCC S hS hT) (pairSep_mem hQ hκN hS) fun γ hγ ↦ by
       by_contra hno
       refine hu (SouslinPair.countable_of_relation hA (trans hκN (isLimitOrdinal_aleph1In.2.2 γ hγ))
         (isCountableIn_of_mem_aleph1In (isLimitOrdinal_aleph1In.2.2 γ hγ))
@@ -170,14 +166,14 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
       rcases (ord hξκ).mem_trichotomous (ord hγ) with h | h | h
       · exact ZFSet.mem_insert_of_mem _ h
       · exact h ▸ ZFSet.mem_insert _ _
-      obtain ⟨s, β, rfl⟩ := nodes_cases (hAX hx)
-      obtain ⟨hs, hβ, -⟩ := mem_nodes.mp (hAX hx)
+      obtain ⟨s, β, rfl⟩ := specialNodes_cases (hAX hx)
+      obtain ⟨hs, hβ, -⟩ := mem_specialNodes.mp (hAX hx)
       exact (hno ⟨ξ, hξκ, s, hs, h, hW.mpr ⟨hξκ, hs, _, hx, β, hβ, rfl, hξ⟩⟩).elim
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK hκN
-  let g := genericSet (b3SouslinTreePoset S hS hT) b
+  let g := genericSet (souslinTreePoset S hS hT) b
   have hg : g ∈ K := genericSet_mem_genericExtension _ hb.toIsFilter
   have hgm {z} : z ∈ g ↔ z ∈ b := mem_genericSet hb.subset
   have hbr := isBranch_of_isGeneric hS hT hb
@@ -192,7 +188,7 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
   have h₀ : s₀ ∈ b := by
     obtain ⟨ξ, -, s, hs, -, h⟩ := hbu ∅ (omega_subset_aleph1In ZFSet.omega_zero)
     obtain ⟨-, -, _, hx, β, -, rfl, -⟩ := hW.mp h
-    exact hbr.down s hs _ r.node (mem_nodes.mp (hAX hx)).2.2.1.1
+    exact hbr.down s hs _ r.node (mem_specialNodes.mp (hAX hx)).2.2.1.1
   have hCc : IsCountableIn K C := ha b hb h₀ C hC ZFSet.sep_subset fun α hα β hβ h ↦ by
     obtain ⟨-, s, hs, _, hx, rfl⟩ := ZFSet.mem_sep.mp hα
     obtain ⟨-, s', hs', _, hy, rfl⟩ := ZFSet.mem_sep.mp hβ
@@ -209,8 +205,10 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
     have hx := hAX (ZFSet.mem_sep.mp hx).1
     have hy := hAX (ZFSet.mem_sep.mp hy).1
     have hc := hbr.chain s (hgm.mp hs) s' (hgm.mp hs')
-    have h₁ := r.sub_of_le hx (mem_nodes.mp hy).1 (mem_nodes.mp hy).2.2.1 (fun _ h ↦ h) hc
-    have h₂ := r.sub_of_le hy (mem_nodes.mp hx).1 (mem_nodes.mp hx).2.2.1 (fun _ h ↦ h) hc.symm
+    have h₁ := r.sub_of_le hx (mem_specialNodes.mp hy).1 (mem_specialNodes.mp hy).2.2.1
+      (fun _ h ↦ h) hc
+    have h₂ := r.sub_of_le hy (mem_specialNodes.mp hx).1 (mem_specialNodes.mp hx).2.2.1
+      (fun _ h ↦ h) hc.symm
     rw [ZFSet.ext fun z ↦ ⟨fun h ↦ h₁ h, fun h ↦ h₂ h⟩]
   obtain ⟨α, hα, hbd⟩ := exists_countable_bound hB hBc (R := fun x ξ ↦ ZFSet.pair x ξ ∈ i)
     ((Delta0Pred.pair_mem_const trans nonempty (hNK hi) 0 1).toDefinable.of_iff
@@ -227,15 +225,15 @@ a Souslin tree, then the ground model has an uncountable set `X` of size ℵ₁ 
 which is thin in every extension by a branch of `S`, and for which every set of pairwise
 incomparable elements in the ground model is countable. -/
 theorem exists_thinOrder_antichain (hc : Coherent S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+    (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
     ∃ X ∈ N.carrier, ∃ D ∈ N.carrier, HasInjectionIn N.carrier X (aleph1In N.carrier) ∧
       ¬ IsCountableIn N.carrier X ∧
-      (∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b),
+      (∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b),
         ThinOrder (N.extend _ hb).carrier X D) ∧
       ∀ A ∈ N.carrier, A ⊆ X → (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D) →
         IsCountableIn N.carrier A := by
-  obtain ⟨E, s₀, R, r, h₀, ha⟩ := exists_reading hb hsou
+  obtain ⟨E, s₀, R, r, h₀, ha⟩ := exists_reading_of_isGeneric hb hsou
   obtain ⟨s₁, h₁, r', ha'⟩ := r.exists_noAntichain hb h₀ ha
   exact ⟨r'.X, r'.X_mem, r'.D, r'.D_mem, r'.card_X, r'.not_countable_X hb h₁,
     fun b hb ↦ r'.thin hc hb, fun A hA hAX h ↦ r'.antichain_countable ha' hA hAX h⟩

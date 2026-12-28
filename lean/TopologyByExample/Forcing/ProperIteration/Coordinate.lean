@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Lift
 public import TopologyByExample.Forcing.ProperIteration.Names
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.LaverHitting.Names
 
 /-!
 # A name for a generic condition moving the filter of the iterand
@@ -33,7 +33,7 @@ namespace TopologyByExample.Forcing.ProperIteration
 open TransitiveModel
 
 /-- A generic condition below `T` which moves the filter along the relation `g`. -/
-private def Good {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+def Good {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     (N S T g : ZFSet.{u}) : Prop :=
   IsNGenericIn V Q N S ∧ Q.Le S T ∧ ∀ a b, ZFSet.pair a b ∈ g → a ∈ Q.P →
     ∀ v ∈ Q.P, Q.Le v S → Q.Le v a → Q.Le v b
@@ -97,7 +97,7 @@ private theorem args_name (N : ZFSet.{u}) (ht : IsName P.P T) (hg : IsName P.P g
   rcases i with _ | _ | _ | _ | _ | _
   exacts [Q.Q_P_name, Q.Q_le_name, isName_genericSubmodelName P N, Q.B_names _ hs, ht, hg]
 
-private theorem mix (hn : N ∈ M.carrier) (ht : T ∈ M.carrier) (htn : IsName P.P T)
+theorem exists_mixed_good (hn : N ∈ M.carrier) (ht : T ∈ M.carrier) (htn : IsName P.P T)
     (hgm : g ∈ M.carrier) (hgn : IsName P.P g) (hq : q ∈ P.P)
     (h : ∀ G (hg : IsGeneric P G), q ∈ G → ∃ y,
       Good (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G g)) :
@@ -154,7 +154,7 @@ private theorem mix (hn : N ∈ M.carrier) (ht : T ∈ M.carrier) (htn : IsName 
   exact (hfinal G hg hqg).1.1
 
 /-- A name for the relation between the values of a name in `K₁` and of its image. -/
-private theorem lift_name {θ K₁ K₂ h : ZFSet.{u}} (H : IsoPair M.carrier θ K₁ K₂ h)
+theorem lift_name {θ K₁ K₂ h : ZFSet.{u}} (H : IsoPair M.carrier θ K₁ K₂ h)
     (hP : P.P ∈ K₁) (hhP : apply h P.P = P.P) :
     ∃ g ∈ M.carrier, IsName P.P g ∧ ∀ G, IsGeneric P G → ∀ x y, ZFSet.pair x y ∈ val G g ↔
       ∃ σ ∈ K₁, IsName P.P σ ∧ x = val G σ ∧ y = val G (apply h σ) := by
@@ -216,9 +216,16 @@ private theorem lift_name {θ K₁ K₂ h : ZFSet.{u}} (H : IsoPair M.carrier θ
     · rintro ⟨σ, hσ, hn, rfl, rfl⟩
       exact ⟨_, _, (hgi' _).mpr ⟨σ, hσ, hn, rfl⟩, hG.one_mem, val_opairName hG.one_mem⟩
 
+/-- The conclusion of the isomorphism condition for a single isomorphism `h` with domain `K`. -/
+def PicFor {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (θ K h : ZFSet.{u}) :
+    Prop :=
+  powersetIn V Q.P ∈ heredCardLtIn V θ → Q.P ∈ K → Q.le ∈ K → apply h Q.P = Q.P →
+    apply h Q.le = Q.le → ∀ p ∈ Q.P, p ∈ K → ∃ q, Q.Le q p ∧ IsNGenericIn V Q K q ∧ Moves Q K h q
+
 /-- **The coordinate theorem.** Below a generic condition moving the generic filter, there is a
-name for a generic condition of the iterand moving its generic filter. -/
-theorem exists_coord {θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrier θ K₁ K₂ h)
+name for a generic condition of the iterand moving its generic filter. It suffices that the
+iterand satisfies the isomorphism condition for the lifted isomorphisms. -/
+theorem exists_coord {q θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrier θ K₁ K₂ h)
     (ho : P.one = ∅)
     (hpow : powersetIn M.carrier (twoStepP M P Q) ∈ heredCardLtIn M.carrier θ)
     (hP : P.P ∈ K₁) (hL : P.le ∈ K₁) (hhP : apply h P.P = P.P) (hhL : apply h P.le = P.le)
@@ -229,7 +236,10 @@ theorem exists_coord {θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrier �
     (hτ₀ : τ₀ ∈ Q.B)
     (hτ₀N : ∀ G, IsGeneric P G → q ∈ G → val G τ₀ ∈ genericSubmodel P K₁ G)
     (hqτ₀ : ForcesMem P q τ₀ Q.qP)
-    (hQ : ∀ G (hG : IsGeneric P G), q ∈ G → IsPicIn (M.extend P hG).carrier (Q.eval hG)) :
+    (hQ : ∀ G (hG : IsGeneric P G), q ∈ G → ∀ g', IsoPair (M.extend P hG).carrier θ
+      (genericSubmodel P K₁ G) (genericSubmodel P K₂ G) g' →
+      (∀ σ ∈ K₁, IsName P.P σ → apply g' (val G σ) = val G (apply h σ)) →
+      PicFor (Q.eval hG) θ (genericSubmodel P K₁ G) g') :
     ∃ τ ∈ Q.B, ForcesMem P q τ Q.qP ∧
       ForcesMem P q (opairName P.one τ τ₀) Q.qLe ∧
       IsNGenericIn M.carrier (twoStepPoset M P Q) K₁ (ZFSet.pair q τ) ∧
@@ -246,7 +256,7 @@ theorem exists_coord {θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrier �
   obtain ⟨g, hgM, hgn, hgv⟩ := lift_name M P H hP hhP
   have hτ₀M : τ₀ ∈ M.carrier := trans Q.B_mem hτ₀
   have hAM := ((mem_heredCardLtIn H.mem H.regular.1).mp (H.left.2.2.1 hAK)).1
-  obtain ⟨τ, hτ, hτF, hall⟩ := mix M P Q H.left.1 hτ₀M (Q.B_names _ hτ₀) hgM hgn hqP
+  obtain ⟨τ, hτ, hτF, hall⟩ := exists_mixed_good M P Q H.left.1 hτ₀M (Q.B_names _ hτ₀) hgM hgn hqP
     fun G hG hqG ↦ by
       let N := (M.extend P hG).carrier
       have : TransitiveModel N := (M.extend P hG).model
@@ -262,7 +272,7 @@ theorem exists_coord {θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrier �
       have hτ₀P : val G τ₀ ∈ (Q.eval hG).P := by
         rw [Q.eval_P hG]
         exact (truth_mem hG hτ₀M Q.Q_P_mem (Q.B_names τ₀ hτ₀) Q.Q_P_name).mpr ⟨q, hqG, hqτ₀⟩
-      obtain ⟨y, hy, hyg, hym⟩ := hQ G hG hqG θ _ _ g' H' hpowQ hAN hLN
+      obtain ⟨y, hy, hyg, hym⟩ := hQ G hG hqG g' H' hg' hpowQ hAN hLN
         (by rw [← hAv G hG, hg' A hAK hAn, hhA]) (by rw [← hLv G hG, hg' L hLK hLn, hhL'])
         _ hτ₀P (hτ₀N G hG hqG)
       refine ⟨y, hyg, hy, fun a b hab haP v _ hvy hva ↦ ?_⟩

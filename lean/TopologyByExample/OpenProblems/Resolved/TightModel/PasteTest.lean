@@ -85,7 +85,7 @@ theorem patch_mem (hw : W ∈ V) (hh : H ∈ V) (ha : A ∈ V) (hδ : δ ∈ ale
 
 /-- All positive answers persist. -/
 theorem patch_up (hh : D.Full W b H) (hi : D.Increasing W b A)
-    (hF : ZFSet.IsFunc (level D.T δ) (b3FinSubsetsIn V H) f) :
+    (hF : ZFSet.IsFunc (level D.T δ) (finSubsetsIn V H) f) :
     D.Increasing W b (D.patch W H A δ f) := by
   intro t ht hbt r hr htr x hx h
   obtain ⟨-, -, s, hs, hst, hp, hn⟩ := mem_relation.mp h
@@ -96,7 +96,7 @@ theorem patch_up (hh : D.Full W b H) (hi : D.Increasing W b A)
 
 /-- The pasted predicate at a fixed node is closed under joint limits. -/
 theorem patch_sealed (hh : D.Full W b H)
-    (hF : ZFSet.IsFunc (level D.T δ) (b3FinSubsetsIn V H) f) :
+    (hF : ZFSet.IsFunc (level D.T δ) (finSubsetsIn V H) f) :
     D.Sealed W b (D.patch W H A δ f) := by
   rintro t ht hbt g hg B hb z hz h ⟨n, hn, he⟩
   obtain ⟨k, hk, hnk⟩ := (Indices.mem_pool.mp hb).2.2 n hn

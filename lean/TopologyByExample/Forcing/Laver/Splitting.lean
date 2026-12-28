@@ -5,15 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SplittingTower
+public import TopologyByExample.Forcing.Cardinals.UnderCH
+public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.LaverHitting.Model
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Sacks.Tree
-import TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The splitting number in the Laver model
@@ -65,21 +74,20 @@ private theorem put_def (w o e Q ι s i : ℕ) : PureDelta0
       ((code_def (Q + 1) (ι + 1) 0 (o + 1) (i + 1)).imp
         (PureDelta0.pair_mem 0 (e + 1) (s + 1))))
 
-private abbrev Sq : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
 private theorem code_iff {ι a z i : ZFSet.{u}} (ha : a ∈ ZFSet.omega) (hz : z ∈ ZFSet.omega) :
-    Code Sq ι a z i ↔ ZFSet.pair (ZFSet.pair a z) i ∈ ι :=
+    Code natPairs ι a z i ↔ ZFSet.pair (ZFSet.pair a z) i ∈ ι :=
   ⟨fun ⟨_, _, h, h'⟩ ↦ h ▸ h', fun h ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨ha, hz⟩, rfl, h⟩⟩
 
-private theorem code_inj {ι a z b y i : ZFSet.{u}} (hι : IsInjection Sq ZFSet.omega ι)
-    (h : Code Sq ι a z i) (h' : Code Sq ι b y i) : a = b ∧ z = y := by
+private theorem code_inj {ι a z b y i : ZFSet.{u}} (hι : IsInjection natPairs ZFSet.omega ι)
+    (h : Code natPairs ι a z i) (h' : Code natPairs ι b y i) : a = b ∧ z = y := by
   obtain ⟨_, hq, rfl, hi⟩ := h
   obtain ⟨_, hq', rfl, hi'⟩ := h'
   exact ZFSet.pair_inj.mp (hι.2 _ hq _ hq' i (ZFSet.pair_mem_prod.mp (hι.1.1 hi)).2 hi hi')
 
 /-- Only finitely many numbers code pairs whose first member is below `k`. -/
-private theorem code_bound {ι : ZFSet.{u}} (hι : IsInjection Sq ZFSet.omega ι) (k : ℕ) :
-    ∃ b : ℕ, ∀ a z i : ZFSet.{u}, a ∈ zfNat k → z ∈ zfNat 2 → Code Sq ι a z i → i ∈ zfNat b := by
+private theorem code_bound {ι : ZFSet.{u}} (hι : IsInjection natPairs ZFSet.omega ι) (k : ℕ) :
+    ∃ b : ℕ, ∀ a z i : ZFSet.{u}, a ∈ zfNat k → z ∈ zfNat 2 → Code natPairs ι a z i →
+    i ∈ zfNat b := by
   have h (p : Fin k × Fin 2) : ∃ b : ℕ,
       apply ι (ZFSet.pair (zfNat p.1.val) (zfNat p.2.val)) = zfNat.{u} b :=
     mem_omega_iff.mp (apply_mem_codomain hι.1
@@ -94,9 +102,9 @@ private theorem code_bound {ι : ZFSet.{u}} (hι : IsInjection Sq ZFSet.omega ι
 /-- The binary sequences which put nothing above `m` from the `n`-th row of `D`. -/
 private def tree (ι D n m : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ∀ i ∈ ZFSet.omega, m ∈ i → ZFSet.pair n i ∈ D →
-    ¬ Put ZFSet.omega (zfNat 1) ∅ Sq ι s i) rndBinSeqs
+    ¬ Put ZFSet.omega (zfNat 1) ∅ natPairs ι s i) rndBinSeqs
 
-private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection Sq ZFSet.omega ι)
+private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection natPairs ZFSet.omega ι)
     (hm : m ∈ ZFSet.omega)
     (hD : ∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, m ∈ i ∧ ZFSet.pair n i ∈ D) :
     IsNowhereDenseTree (tree ι D n m) := by
@@ -113,18 +121,18 @@ private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection Sq Z
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     exact zfNat_mem_iff.mpr ((le_max_left _ _).trans_lt (zfNat_mem_iff.mp hbi))
   have hlate (a z : ZFSet.{u}) (ha : a ∈ ZFSet.omega) (hz : z ∈ zfNat 2)
-      (hc : Code Sq ι a z i) : a ∉ dom s := fun has ↦ by
+      (hc : Code natPairs ι a z i) : a ∉ dom s := fun has ↦ by
     have h := hb a z i ((dom_eq_of_isFunc hf) ▸ has) hz hc
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     have h₁ := zfNat_mem_iff.mp h
     have h₂ := zfNat_mem_iff.mp hbi
     omega
-  have key : ∃ t ∈ rndBinSeqs.{u}, s ⊆ t ∧ Put ZFSet.omega (zfNat 1) ∅ Sq ι t i := by
-    by_cases h : ∃ a ∈ ZFSet.omega, ∃ z ∈ zfNat 2, Code Sq ι a z i
+  have key : ∃ t ∈ rndBinSeqs.{u}, s ⊆ t ∧ Put ZFSet.omega (zfNat 1) ∅ natPairs ι t i := by
+    by_cases h : ∃ a ∈ ZFSet.omega, ∃ z ∈ zfNat 2, Code natPairs ι a z i
     · obtain ⟨a, ha, z, hz, hc⟩ := h
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp ha
       rcases mem_zfNat_two_iff.mp hz with rfl | rfl
-      · obtain ⟨t, ht, hst, hd, hfill⟩ := extend_const_mem_rndBinSeqs hs one_mem_zfNat_two (j + 1)
+      · obtain ⟨t, ht, hst, hd, hfill⟩ := extend_const_mem_rndBinSeqs hs zfNat_one_mem_two (j + 1)
         have hp := hfill _ (hd (zfNat_mem_iff.mpr j.lt_succ_self)) (hlate _ _ ha hz hc)
         refine ⟨t, ht, hst, fun b _ ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩⟩
         · exact (code_inj hι hc h).1 ▸ hp
@@ -137,28 +145,29 @@ private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection Sq Z
         · exact (code_inj hι hc h).1 ▸ hp
     · push Not at h
       exact ⟨s, hs, fun _ h ↦ h, fun a ha ↦ ⟨fun hc ↦ (h a ha _ empty_mem_zfNat_two hc).elim,
-        fun hc ↦ (h a ha _ one_mem_zfNat_two hc).elim⟩⟩
+        fun hc ↦ (h a ha _ zfNat_one_mem_two hc).elim⟩⟩
   obtain ⟨t, ht, hst, hp⟩ := key
   exact ⟨t, ht, hst, fun h ↦ (ZFSet.mem_sep.mp h).2 i hi hmi hid hp⟩
 
 /-- A sufficiently generic Cantor real puts infinitely many members of every row. -/
-private theorem exists_real {ι D : ZFSet.{u}} (hιM : ι ∈ M) (hι : IsInjection Sq ZFSet.omega ι)
+private theorem exists_real {ι D : ZFSet.{u}} (hιM : ι ∈ M)
+    (hι : IsInjection natPairs ZFSet.omega ι)
     (hDM : D ∈ M) (hD : ∀ n ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega,
       ∃ i ∈ ZFSet.omega, m ∈ i ∧ ZFSet.pair n i ∈ D) :
     ∃ x ∈ cantorRealsIn M, ∀ n ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, m ∈ i ∧
-      ZFSet.pair n i ∈ D ∧ Put ZFSet.omega (zfNat 1) ∅ Sq ι x i := by
+      ZFSet.pair n i ∈ D ∧ Put ZFSet.omega (zfNat 1) ∅ natPairs ι x i := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  have hQ : Sq.{u} ∈ M := prod_mem hw hw
+  have hQ : natPairs.{u} ∈ M := prod_mem hw hw
   have ho : zfNat.{u} 1 ∈ M := trans hw (zfNat_mem_omega 1)
   have he : (∅ : ZFSet.{u}) ∈ M := empty_mem M
-  let l : List ZFSet.{u} := [ZFSet.omega, zfNat 1, ∅, Sq, ι, D, rndBinSeqs]
+  let l : List ZFSet.{u} := [ZFSet.omega, zfNat 1, ∅, natPairs, ι, D, rndBinSeqs]
   have hl : ∀ p ∈ l, p ∈ M := by
     simp only [l, List.mem_cons, List.not_mem_nil, or_false]
     rintro p (rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> assumption
   let R (q T : ZFSet.{u}) := ∃ n ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, q = ZFSet.pair n m ∧
     ∀ s ∈ rndBinSeqs, s ∈ T ↔ ∀ i ∈ ZFSet.omega, m ∈ i → ZFSet.pair n i ∈ D →
-      ¬ Put ZFSet.omega (zfNat 1) ∅ Sq ι s i
+      ¬ Put ZFSet.omega (zfNat 1) ∅ natPairs ι s i
   have hR : Definable2 M R := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ n ∈ ρ 2, ∃ m ∈ ρ 2, ρ 0 = ZFSet.pair n m ∧
         ∀ s ∈ ρ 8, s ∈ ρ 1 ↔ ∀ i ∈ ρ 2, m ∈ i → ZFSet.pair n i ∈ ρ 7 →
@@ -225,18 +234,18 @@ private theorem exists_real {ι D : ZFSet.{u}} (hιM : ι ∈ M) (hι : IsInject
 theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAleph1In M := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hPw := powersetIn_mem hw
-  have hQ : Sq.{u} ∈ M := prod_mem hw hw
+  have hQ : natPairs.{u} ∈ M := prod_mem hw hw
   have ho : zfNat.{u} 1 ∈ M := trans hw (zfNat_mem_omega 1)
   have ho' : zfNat.{u} 1 ∈ ZFSet.omega := zfNat_mem_omega 1
   have he : (∅ : ZFSet.{u}) ∈ M := empty_mem M
   have he' : (∅ : ZFSet.{u}) ∈ ZFSet.omega := zfNat_mem_omega 0
   obtain ⟨ι, hιM, hι⟩ := hasInjectionIn_omega_prod_omega (M := M)
-  let l : List ZFSet.{u} := [ZFSet.omega, zfNat 1, ∅, Sq, ι]
+  let l : List ZFSet.{u} := [ZFSet.omega, zfNat 1, ∅, natPairs, ι]
   have hl : ∀ p ∈ l, p ∈ M := by
     simp only [l, List.mem_cons, List.not_mem_nil, or_false]
     rintro p (rfl | rfl | rfl | rfl | rfl) <;> assumption
   let Thin (B : ZFSet.{u}) := ∀ a ∈ ZFSet.omega, ∀ i ∈ B, ∀ j ∈ B,
-    Code Sq ι a ∅ i → ¬ Code Sq ι a (zfNat 1) j
+    Code natPairs ι a ∅ i → ¬ Code natPairs ι a (zfNat 1) j
   have hThin : Definable1 M Thin := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ a ∈ ρ 1, ∀ i ∈ ρ 0, ∀ j ∈ ρ 0,
         Code (ρ 4) (ρ 5) a (ρ 3) i → ¬ Code (ρ 4) (ρ 5) a (ρ 2) j) :=
@@ -252,7 +261,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     intro D hDM hD
     obtain ⟨x, hx, hr⟩ := exists_real hιM hι hDM hD
     obtain ⟨hxM, hxF⟩ := mem_cantorRealsIn.mp hx
-    let B := ZFSet.sep (Put ZFSet.omega (zfNat 1) ∅ Sq ι x) ZFSet.omega
+    let B := ZFSet.sep (Put ZFSet.omega (zfNat 1) ∅ natPairs ι x) ZFSet.omega
     have hBM : B ∈ M := by
       refine sep_mem_of_definable (((put_def 1 2 3 4 5 6 0).toDefinable1 (l ++ [x]) ?_).of_iff
         fun _ _ ↦ Iff.rfl) hw
@@ -269,7 +278,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     · obtain ⟨i, hi, hmi, hd, hp⟩ := hr n hn m hm
       exact ⟨i, hi, hmi, hd, ZFSet.mem_sep.mpr ⟨hi, hp⟩⟩
   obtain ⟨G, hG, hGH, hGs, hGh⟩ := h H hH (fun B hB ↦ (ZFSet.mem_sep.mp hB).2.1) hHit
-  let P (B S : ZFSet.{u}) := ∀ n ∈ ZFSet.omega, n ∈ S ↔ ∃ i ∈ B, Code Sq ι n ∅ i
+  let P (B S : ZFSet.{u}) := ∀ n ∈ ZFSet.omega, n ∈ S ↔ ∃ i ∈ B, Code natPairs ι n ∅ i
   have hP : Definable2 M P := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ n ∈ ρ 2, n ∈ ρ 1 ↔
         ∃ i ∈ ρ 0, Code (ρ 5) (ρ 6) n (ρ 4) i) :=
@@ -279,7 +288,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     intro B hB
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ i ∈ ρ 6, Code (ρ 4) (ρ 5) (ρ 0) (ρ 3) i) :=
       PureDelta0.bex 6 (code_def 5 6 1 4 0)
-    have hd : Definable1 M (fun n ↦ ∃ i ∈ B, Code Sq ι n ∅ i) := by
+    have hd : Definable1 M (fun n ↦ ∃ i ∈ B, Code natPairs ι n ∅ i) := by
       refine (h.toDefinable1 (l ++ [B]) fun p hp ↦ ?_).of_iff fun _ _ ↦ Iff.rfl
       rcases List.mem_append.mp hp with hp | hp
       · exact hl p hp
@@ -295,7 +304,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
         (hasInjectionIn_ran_of_func hG hF hf) hGs), fun A hA hAi ↦ ?_⟩
   have hAM := ((mem_powersetIn hw).mp hA).1
   let E (q : ZFSet.{u}) := ∃ n ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, q = ZFSet.pair n i ∧
-    ∃ a ∈ A, (n = ∅ ∧ Code Sq ι a ∅ i) ∨ (n ≠ ∅ ∧ Code Sq ι a (zfNat 1) i)
+    ∃ a ∈ A, (n = ∅ ∧ Code natPairs ι a ∅ i) ∨ (n ≠ ∅ ∧ Code natPairs ι a (zfNat 1) i)
   have hE : Definable1 M E := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ n ∈ ρ 1, ∃ i ∈ ρ 1, ρ 0 = ZFSet.pair n i ∧
         ∃ a ∈ ρ 6, (n = ρ 3 ∧ Code (ρ 4) (ρ 5) a (ρ 3) i) ∨
@@ -308,12 +317,12 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     · exact hl p hp
     exact List.mem_singleton.mp hp ▸ hAM
   have late (z : ZFSet.{u}) (hz : z ∈ zfNat 2) (m : ZFSet.{u}) (hm : m ∈ ZFSet.omega) :
-      ∃ i ∈ ZFSet.omega, m ∈ i ∧ ∃ a ∈ A, Code Sq ι a z i := by
+      ∃ i ∈ ZFSet.omega, m ∈ i ∧ ∃ a ∈ A, Code natPairs ι a z i := by
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     have hzw := isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hz
     by_contra hc
     push Not at hc
-    have hv (a : ZFSet.{u}) (ha : a ∈ A) : ∃ i : ℕ, i < m + 1 ∧ Code Sq ι a z (zfNat i) := by
+    have hv (a : ZFSet.{u}) (ha : a ∈ A) : ∃ i : ℕ, i < m + 1 ∧ Code natPairs ι a z (zfNat i) := by
       have hq := ZFSet.pair_mem_prod.mpr ⟨hAi.1 ha, hzw⟩
       have hv := apply_mem_codomain hι.1 hq
       have hp := pair_apply_mem (isFunction_of_isFunc hι.1) ((dom_eq_of_isFunc hι.1).symm ▸ hq)
@@ -336,22 +345,22 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
       Subtype.ext (zfNat_injective (code_inj (y := z) hι (hgc _ x.property) ?_).1)
     rw [show g _ x.property = g _ y.property from congrArg Fin.val hxy]
     exact hgc _ y.property
-  let D := ZFSet.sep E Sq
+  let D := ZFSet.sep E natPairs
   obtain ⟨B, hB, hBh⟩ := hGh D (sep_mem_of_definable hE hQ) (by
     intro n hn m hm
     by_cases h0 : n = ∅
     · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ empty_mem_zfNat_two m hm
       exact ⟨i, hi, hmi, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩,
         n, hn, i, hi, rfl, a, ha, .inl ⟨h0, hc⟩⟩⟩
-    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ one_mem_zfNat_two m hm
+    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ zfNat_one_mem_two m hm
       exact ⟨i, hi, hmi, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩,
         n, hn, i, hi, rfl, a, ha, .inr ⟨h0, hc⟩⟩⟩)
   have hThinB := (ZFSet.mem_sep.mp (hGH hB)).2.2
   -- Large codes belong to pairs with large first member.
   have big (z : ZFSet.{u}) (hz : z ∈ zfNat 2) (n : ZFSet.{u}) (hn : n ∈ ZFSet.omega)
-      (hnz : ∀ i, ZFSet.pair n i ∈ D → ∃ a ∈ A, Code Sq ι a z i)
+      (hnz : ∀ i, ZFSet.pair n i ∈ D → ∃ a ∈ A, Code natPairs ι a z i)
       (N : ZFSet.{u}) (hN : N ∈ ZFSet.omega) :
-      ∃ a ∈ A, N ∈ a ∧ ∃ i ∈ B, Code Sq ι a z i := by
+      ∃ a ∈ A, N ∈ a ∧ ∃ i ∈ B, Code natPairs ι a z i := by
     obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
     obtain ⟨b, hb⟩ := code_bound hι (N + 1)
     obtain ⟨i, _, hbi, hd, hiB⟩ := hBh n hn _ (zfNat_mem_omega b)
@@ -364,7 +373,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     obtain ⟨_, _, _, _, hq, a, ha, h⟩ := (ZFSet.mem_sep.mp hd).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     exact ⟨a, ha, (h.resolve_right fun h ↦ h.1 rfl).2⟩)
-  have row1 := big _ one_mem_zfNat_two _ ho' fun i hd ↦ (by
+  have row1 := big _ zfNat_one_mem_two _ ho' fun i hd ↦ (by
     obtain ⟨_, _, _, _, hq, a, ha, h⟩ := (ZFSet.mem_sep.mp hd).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     exact ⟨a, ha, (h.resolve_left fun h ↦ empty_ne_zfNat_one h.1.symm).2⟩)

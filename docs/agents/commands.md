@@ -34,8 +34,10 @@ uv run python -m topology_by_example.rows project --properties p1,p2,... [--ambi
 uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
+uv run python -m topology_by_example.catalogue universe-profiles   # ... only the theorems realising the combinations in universe-combinations.yaml
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
+uv run python -m topology_by_example.universes count | coverage | table | models | remaining | undecided | targets | unproved | definitions | implications | functions | check  # combinations of properties of ZFC universes
 uv run tools/scoring.py check | leaderboard | diff | snapshot   # combinatorial bounds snapshots & row-resolution scoring
 tools/bounds_gain.py implication | values | sum-rule | rank | free   # exact gain of a proposed result on the bounds (Python 3.13 + pyganak; invocation in its docstring)
 uv run tools/check_solution_points.py --base origin/main        # verify awards, bonuses, and row awards against a base ref
@@ -75,7 +77,7 @@ uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
 (cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
-(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
+(cd lean && lake lint -- --no-build <Module> ...)      # environment linters, on changed modules only (full lints are blocked)
 uv run tools/lean_cache.py seed [--from PATH] [--dry-run] [--copy-mode plain]   # warm lean/.lake for a new worktree, cloned from the closest checkout
 uv run tools/lean_cache.py build [lake build args] [--no-publish]   # lake build --wfail via the shared artifact cache; publish our modules only if green
 uv run tools/lean_cache.py status | prune | clean      # the shared Lake artifact cache: size, unlinked artifacts, delete

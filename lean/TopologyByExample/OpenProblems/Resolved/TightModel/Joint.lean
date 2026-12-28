@@ -6,15 +6,12 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.TailModel
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
-import all TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
+public import TopologyByExample.OpenProblems.Resolved.TightModel.TailModel
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Iteration.Continuum
+import all TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
 
 /-!
 # Two partition principles and two cardinal bounds in one extension
@@ -38,7 +35,6 @@ namespace TopologyByExample.TightReflection
 
 open CardinalCharacteristics Forcing Forcing.TransitiveModel Forcing.CoherentTree
 
-
 /-- The four inputs obtained in the finite support model followed by the tree. -/
 def TreeInputs : Prop :=
   ℵ₁ < boundingNumber ∧ ℵ₁ < splittingNumber ∧ RowEscape ∧
@@ -56,7 +52,7 @@ def splitCert : ConsistentWithZFC (ℵ₁ < splittingNumber) :=
 
 private theorem in_extension (N : CTM.{0}) {S : ZFSet.{0}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{0}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (hb : ¬ BoundingNumberEqAleph1In N.carrier)
     (hs : ¬ SplittingNumberEqAleph1In N.carrier)
     (hc : ContinuumEqAleph2In N.carrier) (hp : PowerAleph1EqContinuumIn N.carrier) :
@@ -69,7 +65,7 @@ private theorem in_extension (N : CTM.{0}) {S : ZFSet.{0}} (hS : S ∈ N.carrier
   have h2 : ContinuumEqAleph2In (N.extend _ hG).carrier := by
     unfold ContinuumEqAleph2In
     rw [souslinTree_powersetIn_omega_eq N hS hT hG,
-      ccc_aleph2In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hG]
+      ccc_aleph2In_eq N _ (souslinTreePoset_hasCCC S hS hT) hG]
     have h := @souslinTree_hasInjectionIn_iff N S hS hT G hG
     exact ⟨(h aleph2In_mem (powersetIn_mem omega_mem)).mpr hc.1,
       (h (powersetIn_mem omega_mem) aleph2In_mem).mpr hc.2⟩
@@ -93,18 +89,18 @@ theorem joint :
       Satisfies M.carrier powerAleph1EqContinuumSentence ∧
       Satisfies M.carrier continuumEqAleph2Sentence := by
   obtain ⟨N, S, hS, hT, -, hMA, hCH, hc2, hpow⟩ := exists_ctm_martinAxiomFor_merging.{0}
-  let P := b3SouslinTreePoset S hS hT
-  have hP : HasCCC N.carrier P := b3SouslinTreePoset_hasCCC S hS hT
-  have hMAs : b3MAaleph1SigmaCentred N.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ hP)
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
+  let P := souslinTreePoset S hS hT
+  have hP : HasCCC N.carrier P := souslinTreePoset_hasCCC S hS hT
+  have hMAs : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ hP)
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
   have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
   obtain ⟨G, hG, -⟩ := exists_generic N P P.one_mem_P
   exact ⟨N.extend P hG, in_extension N hS hT hG
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
     (fun h ↦ ht (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In h)) hc2 hpow⟩
 
 /-- One countable transitive model satisfies the four sentences, including both
@@ -134,7 +130,7 @@ extension whose ground model has the two strict bounds and the two power
 equalities. Thus the certificate can also be used after a proper iteration. -/
 theorem satisfies_arithmetic (N : CTM.{0}) {S : ZFSet.{0}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{0}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (hb : ¬ BoundingNumberEqAleph1In N.carrier)
     (hs : ¬ SplittingNumberEqAleph1In N.carrier)
     (hc : ContinuumEqAleph2In N.carrier) (hp : PowerAleph1EqContinuumIn N.carrier) :

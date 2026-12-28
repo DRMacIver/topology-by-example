@@ -6,11 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Labels
-import all TopologyByExample.Forcing.ProperIteration.Coordinate
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # The successor coordinate with common labels
@@ -65,7 +61,7 @@ theorem exists_coord_on {θ K₁ K₂ h τ₀ : ZFSet.{u}} (H : IsoPair M.carrie
   obtain ⟨g, hgM, hgn, hgv⟩ := lift_name M P H hP hhP
   have hτ₀M : τ₀ ∈ M.carrier := trans Q.B_mem hτ₀
   have hAM := ((mem_heredCardLtIn H.mem H.regular.1).mp (H.left.2.2.1 hAK)).1
-  obtain ⟨τ, hτ, hτF, hall⟩ := mix M P Q H.left.1 hτ₀M (Q.B_names _ hτ₀) hgM hgn hqP
+  obtain ⟨τ, hτ, hτF, hall⟩ := exists_mixed_good M P Q H.left.1 hτ₀M (Q.B_names _ hτ₀) hgM hgn hqP
     fun G hG hqG ↦ by
       let N := (M.extend P hG).carrier
       have : TransitiveModel N := (M.extend P hG).model

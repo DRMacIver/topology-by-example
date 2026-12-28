@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelSchedule
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Choosing the Silver fusion sequence in the ground model

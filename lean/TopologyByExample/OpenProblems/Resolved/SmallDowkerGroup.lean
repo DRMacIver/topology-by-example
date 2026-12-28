@@ -8,13 +8,13 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
-import TopologyByExample.Forcing.Layer024
+public import TopologyByExample.Theorems.FortSpaces
+import Mathlib.SetTheory.Cardinal.Free
 import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.MarkovFree
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.TinyBundle011
-import Mathlib.SetTheory.Cardinal.Free
 
 /-!
 # A small topological group which is neither normal nor countably metacompact

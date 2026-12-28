@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Entries
+public import TopologyByExample.Forcing.CohenSymmetry.Maps
 
 /-!
 # Finite tests in the ambient universe

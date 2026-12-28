@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.CreatureQSet.Class
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Families avoiding small slaloms under CH, and in extensions
@@ -85,7 +83,7 @@ private theorem slimly_iff (hσ : Width V s σ) {S : ZFSet.{u}} (hS : S ∈ V)
 
 /-- The step of the recursion: the function `f` is bounded, and it avoids the slaloms with numbers
 in `α` and the previous functions. -/
-private def Step (T F φ π α r f : ZFSet.{u}) : Prop :=
+@[expose] def Step (T F φ π α r f : ZFSet.{u}) : Prop :=
   (∀ z ∈ f, ∀ j ∈ ZFSet.omega.{u}, ∀ a ∈ ZFSet.omega.{u}, z = ZFSet.pair j a →
     ∀ b ∈ ZFSet.omega.{u}, ZFSet.pair j b ∈ π → a ∈ b) ∧
   (∀ β ∈ α, ∀ S ∈ T, ZFSet.pair β S ∈ φ → ∃ m ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, m ⊆ j →
@@ -93,7 +91,7 @@ private def Step (T F φ π α r f : ZFSet.{u}) : Prop :=
   ∀ β ∈ α, ∀ g ∈ F, ZFSet.pair β g ∈ r → ∃ m ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, m ⊆ j →
     ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair j a ∈ f → ZFSet.pair j a ∉ g
 
-private theorem exists_step {T φ α r : ZFSet.{u}} (hπ : Width V P π) (hT : T ∈ V)
+theorem exists_step {T φ α r : ZFSet.{u}} (hπ : Width V P π) (hT : T ∈ V)
     (hTs : ∀ S ∈ T, Slim V ZFSet.omega s S) (hφ : φ ∈ V)
     (hφu : ∀ β ∈ α, ∀ S S', ZFSet.pair β S ∈ φ → ZFSet.pair β S' ∈ φ → S = S')
     (hP : ∀ j, (j + 1) * (s j + 1) < P j) (hα : α ∈ V) (hαc : IsCountableIn V α) (hr : r ∈ V)

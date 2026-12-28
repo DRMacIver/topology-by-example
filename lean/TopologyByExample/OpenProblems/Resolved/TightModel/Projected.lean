@@ -70,7 +70,7 @@ theorem record_probe (hm : Merging D.T) (hb : b ∈ D.T) (ha : α ∈ aleph1In V
     (hu : ∀ d ∈ D.T, ∀ e ∈ D.T, d ⊆ e → ∀ Y, ZFSet.pair d Y ∈ P → ZFSet.pair e Y ∈ P) :
     Filters.Record D α (D.probe L α b P) := by
   constructor
-  · refine (mem_powersetIn (prod_mem D.tree (b3FinSubsetsIn_mem D.partials_mem))).mpr
+  · refine (mem_powersetIn (prod_mem D.tree (finSubsetsIn_mem D.partials_mem))).mpr
       ⟨hk, fun p h ↦ ?_⟩
     unfold probe relation at h
     obtain ⟨t, ht, X, hx, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp h).1

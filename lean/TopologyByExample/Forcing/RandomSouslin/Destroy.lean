@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.Unrelated
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # No Souslin tree in a measure extension of a model of Martin's axiom
@@ -259,12 +255,13 @@ theorem IsForcedRelation.exists_unbounded_acceptable (h₀ : IsForcedRelation M 
     obtain ⟨s, hs, h⟩ := this
     exact ⟨s, (hQm.mp (hHQ hs)).1, h⟩
 
-/-- Under Martin's axiom for `ℵ₁` no condition of a ccc poset represented by sets of positive
-measure forces a relation to be a Souslin relation. -/
-theorem IsForcedRelation.false_of_martinAxiom (h₀ : IsForcedRelation M P p₀ E)
-    (hP : HasCCC M.carrier P) (hMA : MartinAxiomAleph1In M.carrier) : False := by
+/-- There is no unbounded set of countable ordinals whose finite subsets are contained in ranges of
+acceptable sequences. -/
+theorem IsForcedRelation.false_of_unbounded_acceptable (h₀ : IsForcedRelation M P p₀ E)
+    (hP : HasCCC M.carrier P) {A : ZFSet.{u}} (hA : A ∈ M.carrier) (hAs : A ⊆ aleph1In M.carrier)
+    (hAu : IsCofinalAleph1In M.carrier A) (hfin : ∀ F : Finset ZFSet.{u}, (∀ a ∈ F, a ∈ A) →
+      ∃ s, Acceptable m p₀ E s ∧ ∀ a ∈ F, a ∈ ran s) : False := by
   classical
-  obtain ⟨A, hA, hAs, hAu, hfin⟩ := h₀.exists_unbounded_acceptable m hP hMA
   let W := aleph1In M.carrier
   have hW : W ∈ M.carrier := aleph1In_mem
   have hp₀ := h₀.mem_P
@@ -442,6 +439,13 @@ theorem IsForcedRelation.false_of_martinAxiom (h₀ : IsForcedRelation M P p₀ 
     (hw.symm ▸ fun _ h ↦ hAs (hYm.mp h).1) hYu
   exact (hYm.mp hb).2 ⟨r, hr, (hK (hYm.mp hb).1).mpr
     ⟨a, (hYm.mp ha).1, hrel.lt a b ⟨r, hr, hrE⟩, hrE⟩⟩
+
+/-- Under Martin's axiom for `ℵ₁` no condition of a ccc poset represented by sets of positive
+measure forces a relation to be a Souslin relation. -/
+theorem IsForcedRelation.false_of_martinAxiom (h₀ : IsForcedRelation M P p₀ E)
+    (hP : HasCCC M.carrier P) (hMA : MartinAxiomAleph1In M.carrier) : False :=
+  let ⟨_, hA, hAs, hAu, hfin⟩ := h₀.exists_unbounded_acceptable m hP hMA
+  h₀.false_of_unbounded_acceptable m hP hA hAs hAu hfin
 
 /-- A generic extension of a countable transitive model of Martin's axiom for `ℵ₁` by a ccc poset
 represented by sets of positive measure has no Souslin tree. -/

@@ -7,12 +7,15 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Layer025
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!
 # From lines to a partition
@@ -27,7 +30,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -43,7 +46,7 @@ def nodesOf (x : ℕ → Bool) : Set Node :=
     ∀ (i : ℕ) (b : Bool), t[i]? = some b → (b = true ↔ i ∈ {i | x i = true})}
 
 /-- Initial segments in terms of the set of ones. -/
-private theorem eq_seg_of_bits {t : Str}
+theorem eq_seg_of_bits {t : Str}
     (h : ∀ (i : ℕ) (b : Bool), t[i]? = some b → (b = true ↔ i ∈ {i | x i = true})) :
     t = seg x t.length := by
   refine List.ext_getElem? fun i ↦ ?_
@@ -72,7 +75,7 @@ theorem ar_nodesOf (hx : {i | x i = true} ∈ reals W) : Ar (reals W) (· ∈ no
   exact iff_def.symm
 
 /-- The strings of a label are bounded by the label. -/
-private theorem le_of_mem_strs {s l : ℕ} (h : s ∈ strs l) : s ≤ l := by
+theorem le_of_mem_strs {s l : ℕ} (h : s ∈ strs l) : s ≤ l := by
   have hle (L : List ℕ) : ∀ s ∈ L, s ≤ encode L := by
     induction L with
     | nil => simp
@@ -258,23 +261,5 @@ theorem hasInjectionIn_index : HasInjectionIn W (Index W) (aleph1In W) :=
     omega_mem (hasInjectionIn_refl aleph1In_mem)
     (hasInjectionIn_of_subset omega_mem
       fun _ h ↦ isOrdinal_aleph1In.isTransitive.mem_trans h omega_mem_aleph1In)
-
-/-- Under the continuum hypothesis the family constructed in the ground model is a partition of the
-Cantor space of the ground model. -/
-theorem closedPartitionIn_of_chIn (hCH : CHIn W) : ClosedPartitionIn W := by
-  obtain ⟨C, hC, B, A, e, hd, -, X, hX, h⟩ := exists_ground hCH
-  refine closedPartitionIn_of_meets hC (prod_mem aleph1In_mem omega_mem) hd hasInjectionIn_index
-    fun S hS hpos ↦ ?_
-  have hS' : natSet.{u} (encode '' S) ∈ W := ar_iff.mp hS
-  obtain ⟨θ, N, hm, hN⟩ := TreePoset.exists_model_list (V := W) [X, natSet (encode '' S)]
-    fun x hx ↦ by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl
-      · exact hX
-      · exact hS'
-  obtain ⟨-, -, -, -, -, -, ℓ, hℓ, -⟩ := h θ N hm (hN _ (by simp))
-  obtain ⟨w₀, -, hw₀⟩ := hℓ.fast S
-    (hN (natSet (encode '' S)) (List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl))) hpos
-  exact ⟨ℓ, w₀, hℓ.covers, hw₀⟩
 
 end TopologyByExample.Forcing.PartitionTight

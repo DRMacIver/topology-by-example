@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Tree
+public import TopologyByExample.Forcing.StringMeasure.Points
 
 /-!
 # Fusion for the coding forcing

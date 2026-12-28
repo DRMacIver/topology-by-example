@@ -8,11 +8,9 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsSentence
 import TopologyByExample.OpenProblems.Resolved.FilterModelsCatch
 import TopologyByExample.OpenProblems.Resolved.FilterModelsFamily
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # A model with a small ultrafilter base and no small maximal almost disjoint family

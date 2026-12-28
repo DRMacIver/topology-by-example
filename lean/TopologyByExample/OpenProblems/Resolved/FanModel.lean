@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cohen.Power
+public import TopologyByExample.Forcing.Cohen.Size
 public import TopologyByExample.OpenProblems.Resolved.FanReflect
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # A model of the reflection principle

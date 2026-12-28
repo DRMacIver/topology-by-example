@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealBounds
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -26,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TreePromises
 
-open TransitiveModel CohenSymmetry StationaryIdeal
+open TransitiveModel StationaryIdeal
 
 namespace IdealRead
 
@@ -41,10 +44,11 @@ theorem almost_iff (ha : A ∈ V) (hb : B ∈ V) :
     Almost V ZFSet.omega A B ↔ AlmostSub A B := by
   constructor
   · rintro ⟨F, _, hf, h⟩
-    exact (finite_out ((finite_iff _ _).mp hf)).subset fun _ hi ↦ h _ hi.1 hi.2
+    exact (IsFiniteIn.finite ((finite_iff _ _).mp hf)).subset fun _ hi ↦ h _ hi.1 hi.2
   intro h
   have hm : ZFSet.sep (fun i ↦ i ∉ B) A ∈ V := sep_mem_of_definable (by zfdef) ha
-  exact ⟨_, hm, (finite_iff _ _).mpr (finite_in hm (h.subset fun _ hi ↦ ZFSet.mem_sep.mp hi)),
+  exact ⟨_, hm, (finite_iff _ _).mpr (isFiniteIn_of_finite hm
+    (h.subset fun _ hi ↦ ZFSet.mem_sep.mp hi)),
     fun _ hi hn ↦ ZFSet.mem_sep.mpr ⟨hi, hn⟩⟩
 
 /-- Almost inclusion is first order for internal parameters. -/
@@ -63,7 +67,7 @@ private theorem finite_nat (hi : i ∈ ZFSet.omega) : Set.Finite {j | j ∈ i} :
 
 private theorem initial_finite (hf : IsInjection X ZFSet.omega f) (hi : i ∈ ZFSet.omega) :
     Set.Finite {x | x ∈ X ∧ ∃ j ∈ i, ZFSet.pair x j ∈ f} := by
-  apply finite_relation (finite_nat hi) (fun j x ↦ ZFSet.pair x j ∈ f)
+  apply finite_of_relation (finite_nat hi) (fun j x ↦ ZFSet.pair x j ∈ f)
   · intro j hj x y hx hy
     exact hf.2 x (ZFSet.pair_mem_prod.mp (hf.1.1 hx)).1 y
       (ZFSet.pair_mem_prod.mp (hf.1.1 hy)).1 j (isOrdinal_omega.isTransitive _ hi hj) hx hy

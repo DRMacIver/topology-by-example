@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FiniteNorm.Proper
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+import TopologyByExample.Forcing.Definability.Tail
 import TopologyByExample.Forcing.FiniteNorm.Bounding
 import TopologyByExample.Forcing.FilterMiller.Souslin
 
@@ -95,10 +96,10 @@ private theorem Adds.up (h : Adds V E C t x) (hy : y ∈ T) (hxy : x ⊆ y) : Ad
   ⟨d, h1, h2, h3, fun u hu hut ↦ Puts.up hE (h4 u hu hut) hy hxy⟩
 
 private theorem def_adds_fixed (hC : RealP V C) (t : Finset ℕ) : Definable1 V (Adds V E C t) := by
-  refine ((def_adds hE.mem).fix (ρ := fun | 0 => cd C | _ => en t) (by
+  refine (DefinablePred.spec_tail (def_adds hE.mem) 1 (ν := fun | 0 => cd C | _ => en t) (by
     rintro (_ | _)
     · exact hC.cd
-    · exact trans omega_mem (en_mem_omega t)) 1).of_iff fun ρ _ ↦ ?_
+    · exact trans omega_mem (en_mem_omega t))).of_iff fun ρ _ ↦ ?_
   change Adds V E (dp (cd C)) (de (Finset ℕ) (en t)) (ρ 0) ↔ _
   rw [dp_cd, de_en]
 

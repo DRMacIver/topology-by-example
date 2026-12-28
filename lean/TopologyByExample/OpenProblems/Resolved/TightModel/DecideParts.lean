@@ -77,7 +77,7 @@ theorem shorter_mem (ha : α ∈ V) (hr : R ∈ V) : S.shorter α R ∈ V := by
 /-- The shortened relation can be shortened again. -/
 theorem shorter_record (ha : α ∈ aleph1In V) (hr : R ∈ V) : Record D α (S.shorter α R) := by
   constructor
-  · refine (mem_powersetIn (prod_mem D.tree (b3FinSubsetsIn_mem D.partials_mem))).mpr
+  · refine (mem_powersetIn (prod_mem D.tree (finSubsetsIn_mem D.partials_mem))).mpr
       ⟨S.shorter_mem (trans aleph1In_mem ha) hr, fun p h ↦ ?_⟩
     unfold shorter relation at h
     obtain ⟨-, t, ht, X, hx, rfl, -⟩ := ZFSet.mem_sep.mp h

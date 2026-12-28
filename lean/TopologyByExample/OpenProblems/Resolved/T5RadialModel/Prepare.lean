@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Tall
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Below
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Diagonal
-import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Tall
 
 /-!
 # Preparing a tall orthogonal ideal at a high limit

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.ValuationGraph
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.Iteration.SuccFilter
+public import TopologyByExample.Forcing.Iteration.ValuationGraph
 
 /-!
 # Recovering both generics at a successor stage

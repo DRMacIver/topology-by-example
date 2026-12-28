@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
-import all TopologyByExample.Forcing.RandomGuess.CodePoset
+public import TopologyByExample.Forcing.RandomGuess.CodeStep
 
 /-!
 # The branch which codes a set of ordinals
@@ -83,7 +83,7 @@ private theorem ar_of_code (hT : codeT.{u} T ∈ W) : Ar (reals W) fun s ↦ s �
     Primrec.encode).of_iff fun s ↦ ?_
   exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
 
-private theorem restrict_mem (hT : codeT.{u} T ∈ W) (s : Seq) : codeT (restrict T s) ∈ W := by
+theorem restrict_mem (hT : codeT.{u} T ∈ W) (s : Seq) : codeT (restrict T s) ∈ W := by
   have hA := arithClosed_reals (V := W)
   have h := ar_of_code hT
   refine code_mem ?_
@@ -110,13 +110,9 @@ private theorem avoid_mem (hT : codeT.{u} T ∈ W) {y : ℕ → Bool}
 
 /-! ### Definability -/
 
-private theorem uar_pre (k : ℕ) : UAr V fun _ U (c : Str) ↦ Pre (row U k) c := by
-  simp only [Pre, row, Set.mem_ofPred_eq]
-  uarith [Primrec₂.natPair]
-
 /-- The tree has a long stem which ends with an initial segment of the point. -/
 private theorem uar_hit (n : ℕ) : UAr V fun G U (_ : ℕ) ↦ ∃ t : Seq, n ≤ t.length ∧
-    Stem (dec G) (t ++ [lab (ptX U) t.length]) := by
+    Stem (treeOf G) (t ++ [lab (ptX U) t.length]) := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, UAr V Q ∧
     ∀ G U s, Pre (row U 2) s ↔ Q G U s := ⟨_, uar_pre 2, fun _ _ _ ↦ Iff.rfl⟩
   refine UAr.of_iff (R := fun G U (_ : ℕ) ↦ ∃ t : Seq, n ≤ t.length ∧ ∃ v : Str,
@@ -127,7 +123,8 @@ private theorem uar_hit (n : ℕ) : UAr V fun G U (_ : ℕ) ↦ ∃ t : Seq, n �
   uarith [hQ, primrec_len]
 
 /-- From some level on the nodes of the tree avoid the point. -/
-private theorem uar_miss : UAr V fun G U (_ : ℕ) ↦ ∃ n : ℕ, dec G ⊆ avoid (dec G) (ptX U) n := by
+private theorem uar_miss : UAr V fun G U (_ : ℕ) ↦
+    ∃ n : ℕ, treeOf G ⊆ avoid (treeOf G) (ptX U) n := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, UAr V Q ∧
     ∀ G U s, Pre (row U 2) s ↔ Q G U s := ⟨_, uar_pre 2, fun _ _ _ ↦ Iff.rfl⟩
   refine UAr.of_iff (R := fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s : Seq, encode s ∈ G → ∀ i : ℕ, n ≤ i →
@@ -137,9 +134,9 @@ private theorem uar_miss : UAr V fun G U (_ : ℕ) ↦ ∃ n : ℕ, dec G ⊆ av
   uarith [hQ, primrec_len]
 
 /-- The terms of the branch. -/
-private theorem uar_term : UAr V fun G _ (p : ℕ × Str) ↦ ∃ s : Seq, Stem (dec G) s ∧
+private theorem uar_term : UAr V fun G _ (p : ℕ × Str) ↦ ∃ s : Seq, Stem (treeOf G) s ∧
     s[p.1]? = some p.2 := by
-  simp only [Stem, dec, Set.mem_ofPred_eq]
+  simp only [Stem, treeOf, Set.mem_ofPred_eq]
   uarith
 
 /-! ### The branch -/
@@ -151,25 +148,16 @@ variable {N : CTM.{u}} (h : IsGround V ι r U) (hVN : V ⊆ N.carrier) (hY : Y �
 
 include h in
 omit [TransitiveModel W] in
-private theorem ar_point (hVN : V ⊆ W) (hl : l ∈ aleph1In V) :
+theorem ar_point (hVN : V ⊆ W) (hl : l ∈ aleph1In V) :
     Ar (reals W) fun i ↦ ptX (U l) i = true :=
   ar_mem (S := {i | ptX (U l) i = true}) (hVN (h.ones_mem hl))
-
-include h in
-private theorem points_injective : Function.Injective (points V U) := by
-  rintro ⟨a, ha⟩ ⟨b, hb⟩ he
-  have ho := isOrdinal_aleph1In (M := V)
-  rcases (ho.mem ha).mem_trichotomous (ho.mem hb) with hlt | rfl | hlt
-  · exact (h.ptX_ne hb hlt he.symm).elim
-  · rfl
-  · exact (h.ptX_ne ha hlt he).elim
 
 /-- Generic filters contain codes with a property which is dense and arithmetical in the code of a
 stage. -/
 private theorem exists_generic (hc : Catching V N.carrier U)
     (hH : IsGeneric (codePoset h hVN hY) H) (hl : l ∈ aleph1In V) {R : Set Seq → Prop}
     {R' : Set ℕ → Set ℕ → Prop} (hR : UAr N.carrier fun G U (_ : ℕ) ↦ R' G U)
-    (hRR : ∀ G, R' G (U l) ↔ R (dec G))
+    (hRR : ∀ G, R' G (U l) ↔ R (treeOf G))
     (hd : ∀ T, IsCode V U Y T → codeT.{u} T ∈ N.carrier → ∃ T' ⊆ T, IsCode V U Y T' ∧
       codeT.{u} T' ∈ N.carrier ∧ R T') : ∃ T, codeT T ∈ H ∧ R T := by
   obtain ⟨P, hP, hPR⟩ := hR.definable
@@ -224,7 +212,7 @@ theorem exists_code (hc : Catching V N.carrier U) (hH : IsGeneric (codePoset h h
     (fun l hl ↦ exists_generic h hVN hY hc hH l.property uar_miss (fun _ ↦ Iff.rfl)
       fun T hT hN ↦ by
         obtain ⟨n, hn⟩ := hT.exists_avoid arithClosed_reals
-          (fun l ↦ ar_point h (fun _ h ↦ h) l.property) (points_injective h) hl
+          (fun l ↦ ar_point h (fun _ h ↦ h) l.property) (IsGround.points_injective h) hl
         exact ⟨avoid T (ptX (U l)) n, fun _ h ↦ And.left h, hn n le_rfl,
           avoid_mem hN (ar_point h hVN l.property) n, n, fun t ht ↦ ⟨ht, ht.2⟩⟩)
   have hreal {T : Set Seq} (hT : codeT.{u} T ∈ H) :

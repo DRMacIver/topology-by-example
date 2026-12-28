@@ -43,7 +43,7 @@ def Shut (κ D K : ZFSet.{u}) : Prop := ∀ x ∈ κ, x ∉ K → Miss D K x
 
 /-- No finite collection of basic sets covers K. -/
 def Big (V : Set ZFSet.{u}) [TransitiveModel V] (D K : ZFSet.{u}) : Prop :=
-  ∀ a ∈ b3FinSubsetsIn V D, ∃ y ∈ K, ∀ U ∈ a, y ∉ U
+  ∀ a ∈ finSubsetsIn V D, ∃ y ∈ K, ∀ U ∈ a, y ∉ U
 
 /-- Each point belongs to some member of the base. -/
 theorem cover (h : BasicSpace V D) (hx : x ∈ aleph1In V) : ∃ U ∈ D, x ∈ U := by

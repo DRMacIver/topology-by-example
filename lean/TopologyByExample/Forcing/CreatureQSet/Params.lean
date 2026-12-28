@@ -6,16 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.System
+public import TopologyByExample.Forcing.Model.Elements
+import Mathlib.Computability.Primrec.List
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import TopologyByExample.Forcing.CreatureQSet.Family
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MeasuredQSet.Instances
-import Mathlib.Computability.Primrec.List
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The parameters in the ground model
@@ -29,7 +30,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -40,7 +41,7 @@ open TransitiveModel PartitionForcing
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The numbers in a set. -/
-@[expose] def nums (O : ZFSet.{u}) : Set ℕ := {d | zfNat d ∈ O}
+def nums (O : ZFSet.{u}) : Set ℕ := {d | zfNat d ∈ O}
 
 /-- The data in the ground model which define the poset. -/
 structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
@@ -73,11 +74,11 @@ structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
     ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a
 
 /-- The bounds in the model below towers of a fixed height over the numbers of points. -/
-@[expose] def Bound (M : Set ZFSet.{u}) (b : ℕ → ℕ) : Prop :=
+def Bound (M : Set ZFSet.{u}) (b : ℕ → ℕ) : Prop :=
   (∃ φ, Width M b φ) ∧ ∃ a, ∀ᶠ j in Filter.atTop, b j ≤ tower a (Num.P j)
 
 /-- The widths for which some power exceeds the numbers of points. -/
-@[expose] def Wide (c : ℕ → ℕ) : Prop := ∃ i, ∀ᶠ j in Filter.atTop, Num.P j ≤ c j ^ i
+def Wide (c : ℕ → ℕ) : Prop := ∃ i, ∀ᶠ j in Filter.atTop, Num.P j ≤ c j ^ i
 
 /-- The class of bounds is closed under exponentiation. -/
 theorem Bound.pow {b : ℕ → ℕ} (h : Bound M b) : Bound M fun n ↦ 2 ^ b n := by
@@ -90,7 +91,7 @@ theorem Bound.pow {b : ℕ → ℕ} (h : Bound M b) : Bound M fun n ↦ 2 ^ b n 
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair n a ∈ φ ∧
     ZFSet.pair a m ∈ γ) (by zfdef) fun n m ↦ ?_
-  simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+  simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
   simp
 
 /-- The number of points is a bound. -/
@@ -115,7 +116,7 @@ variable (D : Params M)
 
 /-- The number of nodes of length `j + 1`, multiplied by a bound for the number of fixed points
 and by `j + 1`. -/
-@[expose] def W (j : ℕ) : ℕ := (∏ i ∈ Finset.range (j + 1), D.N i) * D.sys.fix j * (j + 1)
+def W (j : ℕ) : ℕ := (∏ i ∈ Finset.range (j + 1), D.N i) * D.sys.fix j * (j + 1)
 
 /-- The number of nodes has a power below the width of the slaloms avoided in larger models. -/
 theorem pow_W_le (j : ℕ) : ((j + 1) * D.W j) ^ (j + 2) ≤ Num.s' j := D.pow_le j
@@ -166,7 +167,7 @@ def widths (M : Set ZFSet.{u}) [TransitiveModel M] : WidthClass M where
     obtain ⟨ρ, hρ⟩ := exists_width (V := M) (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u},
       ZFSet.pair n a ∈ γ ∧ ZFSet.pair a m ∈ φ) (by zfdef) (c := fun n ↦ (e n).sqrt.sqrt)
       fun n m ↦ by
-        simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+        simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
         simp
     have key (n : ℕ) : n.sqrt.sqrt ^ 4 ≤ n := by
       calc _ = (n.sqrt.sqrt * n.sqrt.sqrt) * (n.sqrt.sqrt * n.sqrt.sqrt) := by ring
@@ -205,7 +206,7 @@ private def RichIn (M : Set ZFSet.{u}) [TransitiveModel M] (A K X R O : ZFSet.{u
 private theorem exists_set (s : Set ℕ) (hs : s.Finite) :
     ∃ y ∈ M, y ⊆ ZFSet.omega ∧ ∀ a : ℕ, zfNat.{u} a ∈ y ↔ a ∈ s := by
   obtain ⟨y, hy, h⟩ := finite_mem (V := M) (hs.image zfNat.{u})
-    (Set.image_subset_iff.mpr fun n _ ↦ nat_mem n)
+    (Set.image_subset_iff.mpr fun n _ ↦ zfNat_mem n)
   refine ⟨y, hy, fun z hz ↦ ?_, fun a ↦ (h _).trans zfNat_injective.mem_set_image⟩
   obtain ⟨n, -, rfl⟩ := (h z).mp hz
   exact zfNat_mem_omega n
@@ -220,7 +221,7 @@ private theorem size_eq {y : ZFSet.{u}} (hy : y ⊆ ZFSet.omega) : size y = (num
 
 private theorem injection_iff {y : ZFSet.{u}} (hy : y ∈ M) (hyω : y ⊆ ZFSet.omega) (K : ℕ) :
     HasInjectionIn M y (zfNat K) ↔ (nums y).encard ≤ K := by
-  rw [hasInjectionIn_iff_size hy (nat_mem K) (size_zfNat K ▸ ENat.natCast_ne_top K), size_zfNat,
+  rw [hasInjectionIn_iff_size hy (zfNat_mem K) (size_zfNat K ▸ ENat.natCast_ne_top K), size_zfNat,
     size_eq hyω]
 
 private theorem richIn_iff {P K : ℕ} {X R O : ZFSet.{u}} {r : ℕ → ℕ → Prop}
@@ -283,7 +284,7 @@ private theorem exists_rich : ∃ ρ ∈ M, ∃ r : ℕ → ℕ → ℕ → Prop
   have hQ : Definable2 M Q := by unfold Q RichIn; zfdef [hi]
   have hQi (j : ℕ) (R : ZFSet.{u}) : Q (zfNat j) R ↔ RichOff (Num.P j)
       (fun d a ↦ ZFSet.pair (zfNat d) (zfNat a) ∈ R) (Num.m j + 1) ∅ {d | d < Num.N j} := by
-    simp only [Q, exists_nat, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ]
+    simp only [Q, exists_mem_omega, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ]
     rw [← nums_zfNat, ← richIn_iff (M := M) (X := ∅) (R := R)
       (fun z hz ↦ isOrdinal_omega.isTransitive.mem_trans hz (zfNat_mem_omega _))
       (fun a ↦ iff_of_false (ZFSet.notMem_empty _) (Finset.notMem_empty _))
@@ -300,7 +301,7 @@ private theorem exists_rich : ∃ ρ ∈ M, ∃ r : ℕ → ℕ → ℕ → Prop
           exact ⟨(d, a), ⟨hd, ha⟩, rfl⟩)
     obtain ⟨R, hR, hRi⟩ := finite_mem (V := M) hfin (by
       rintro _ ⟨d, -, a, -, rfl, -⟩
-      exact pair_mem (nat_mem d) (nat_mem a))
+      exact pair_mem (zfNat_mem d) (zfNat_mem a))
     refine ⟨R, (mem_powersetIn hp).mpr ⟨hR, fun z hz ↦ ?_⟩, (hQi j R).mpr fun s hs hsE hsc σ ↦ ?_⟩
     · obtain ⟨d, -, a, -, rfl, -⟩ := (hRi z).mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega d, zfNat_mem_omega a⟩
@@ -364,7 +365,8 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
     q = ZFSet.pair n O ∧ T j n O) (by zfdef [hT]) hω (prod_mem hω hpw), fun j n O ↦ ?_⟩
   have key (hO : O ∈ M) : T (zfNat j) (zfNat n) O ↔
       O ⊆ zfNat (Num.N j) ∧ Big (Num.P j) (r j) (Num.C j) (Num.m j) n (nums O) := by
-    simp only [T, exists_nat, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ, hκi, hφi]
+    simp only [T, exists_mem_omega, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ, hκi,
+    hφi]
     have hF {X : ZFSet.{u}} (hOω : O ⊆ ZFSet.omega) (hX : F (zfNat j) O (zfNat (Num.P j)) X)
         (a : ℕ) : zfNat a ∈ X ↔ a ∈ fixed (Num.P j) (r j) (nums O) := by
       rw [hX _ (zfNat_mem_omega a), mem_fixed, zfNat_mem_iff]
@@ -401,7 +403,8 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
       have hn : nums X = fixed (Num.P j) (r j) (nums O) := Set.ext hXi
       refine ⟨_, _, _, _, _, rfl, rfl, rfl, rfl, rfl, hON, zfNat_mem_iff.mpr (by omega), X,
         (mem_powersetIn hω).mpr ⟨hX, hXω⟩, fun a ha ↦ ?_, (injection_iff hX hXω _).mpr ?_,
-        part ρ (zfNat j), part_mem hρ (nat_mem j), fun z hz ↦ mem_part.trans (and_iff_right hz), ?_⟩
+        part ρ (zfNat j), part_mem hρ (zfNat_mem j), fun z hz ↦ mem_part.trans (and_iff_right hz),
+        ?_⟩
       · obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
         rw [hXi, Finset.mem_coe, mem_fixed, zfNat_mem_iff]
         refine and_congr_right fun _ ↦ ⟨fun h d hd d' hd' ↦ ?_, fun h d hd d' hd' ↦ ?_⟩
@@ -462,7 +465,7 @@ theorem exists_params_of_family {x : ZFSet.{u}} (hx : IsFamily M Num.P x)
       (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat j) n ∈ ν ∧ zfNat d ∈ n) ∧
         ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) a) ∈ ρ) ↔
       ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a := by
-    simp only [exists_nat, Width.pair_iff hν, hr, exists_eq_left, zfNat_mem_iff]
+    simp only [exists_mem_omega, Width.pair_iff hν, hr, exists_eq_left, zfNat_mem_iff]
   rw [← key, ZFSet.mem_pairSep]
   constructor
   · rintro ⟨_, -, _, -, he, _, -, _, -, he', h⟩

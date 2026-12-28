@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.PartitionForcing.Rows

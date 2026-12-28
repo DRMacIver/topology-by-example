@@ -8,9 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.LaverAlternation.Souslin
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
@@ -45,8 +43,8 @@ inductive IsIterand (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) (Q : ForcingPos
   | split {d g : ZFSet.{u}} (hd : d ∈ N.carrier) (hg : g ∈ N.carrier)
       (h : Q = F.E.poset N.carrier hN hd hg)
   | tree {T : ZFSet.{u}} (hT : T ∈ N.carrier) (hTS : IsBinarySouslinTreeIn N.carrier T)
-      (h : Q = b3SouslinTreePoset T hT hTS)
-  | one (h : Q = onePoset N.carrier)
+      (h : Q = souslinTreePoset T hT hTS)
+  | one (h : Q = pointPoset N.carrier)
 
 /-- The properties of the last model of the iteration. -/
 structure LastModel (N : CTM.{u}) : Prop where
@@ -80,39 +78,21 @@ theorem isLocalizing_laver : F.IsLocalizing (laverIterSpec M) where
   localizes β hβ P ho Q h₁ h₂ h₃ K hK H hH :=
     ((supplies_laver_hasLaverProperty β hβ P ho Q h₁ h₂ h₃ K hK H hH).of_subset
       (subset_genericExtension P hK.one_mem)).localizesIn _ _
-  small _ _ hcc hs _ hτ := small_niceName hcc hs hτ
+  small _ _ hcc hs _ hτ := Iterand.small_niceName hcc hs hτ
 
 /-- Souslin trees and Laver forcing can be used at the stages without a task. -/
 theorem isLocalizing_laverTrees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
-    F.IsLocalizing (withTrees hb hk (laverIterSpec M)) where
-  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) (isLocalizing_laver F).pic
-  localizes := by
-    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦ ?_)
-      (isLocalizing_laver F).localizes
-    exact localizesIn_of_slalom (V := (M.extend P hK).carrier)
-      (subset_genericExtension P hK.one_mem)
-      (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact (isLocalizing_laver F).small γ P hcc hs
+    F.IsLocalizing (withTrees hb hk (laverIterSpec M)) :=
+  isLocalizing_withTrees hb hk (isLocalizing_laver F)
 
 variable {F} {T : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The iteration of splitting posets and suitable iterands is of the required kind if Laver forcing
 is used at the stages where the bookkeeping gives the empty set. -/
 private theorem isAlternation (hT : F.IsLocalizing T) (hb : b ∈ M.carrier)
-    (hGCH : GCHIn M.carrier)
-    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
-    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
-      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
+    (hGCH : GCHIn M.carrier) (hB : IsBookkeeping M b)
     (hTI : Supplies T fun N Q ↦ ∀ hN : M.carrier ⊆ N.carrier, IsIterand F N hN Q)
-    (hTL : ∀ β (hβ : β ∈ aleph2In M.carrier), ZFSet.pair β ∅ ∈ b → ∀ K
-      (hK : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)) K),
-        (csIterStageQ M (F.withSplitting hb T) hβ).eval hK =
-          laverPoset (M.extend _ hK).carrier) :
+    (hTL : UsesAtEmpty b T (laverIterSpec M)) :
     IsAlternation F (F.withSplitting hb T) := by
   have hCH := gchIn_implies_chIn hGCH
   have hAll := hT.allPic hb
@@ -120,8 +100,9 @@ private theorem isAlternation (hT : F.IsLocalizing T) (hb : b ∈ M.carrier)
       (hK : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)) K),
         (csIterStageQ M (F.withSplitting hb T) hβ).eval hK =
           laverPoset (M.extend _ hK).carrier := fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-    exact ⟨β, hβ, hαβ, hTL β hβ hβb⟩
+    obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 ∅ small_empty α hα
+    exact ⟨β, hβ, hαβ, fun K hK ↦
+      ((sameStage_withSplitting hb hB hβ hβb).trans (hTL β hβ hβb)).stage supplies_laver hβ hK⟩
   refine ⟨hAll, fun γ hγ K hK ↦ F.withSplitting_stage hb (F.E.supplies_spec hb
     fun N hN _ _ hd hg _ ↦ .split hd hg rfl) hTI hγ hK _, hL, fun β hβ G hG ↦ hT.avoiding hb hβ hG,
     fun G hG ↦ ?_⟩
@@ -130,22 +111,20 @@ private theorem isAlternation (hT : F.IsLocalizing T) (hb : b ∈ M.carrier)
     exact ⟨β, hβ, hαβ, fun _ K hK ↦ h K hK ▸ addsDominating_laver⟩
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd
-  obtain ⟨hQ, hcov, hc, hp⟩ := hT.last_model_of_not_ch hb hGCH hbf hbs hG fun h ↦
+  obtain ⟨hQ, hcov, hc, hp⟩ := hT.last_model_of_not_ch hb hGCH hB.1 hB.2 hG fun h ↦
     hn (exists_notMeagre h)
   exact ⟨hQ, hcov, hbd, hd, hn, hc, hp⟩
 
 /-- **The iteration of Laver forcing and splitting posets.** All Souslin trees of the first model
 are Souslin trees in the last model. -/
-theorem exists_alternation_souslin (hGCH : GCHIn M.carrier) (F : SplittingPoset M) :
-    ∃ S, IsAlternation F S ∧ ∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → ∀ G
-      (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
-        IsBinarySouslinTreeIn (M.extend _ hG).carrier W := by
-  obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
+theorem isAlternation_laver (hGCH : GCHIn M.carrier) (F : SplittingPoset M) (hb : b ∈ M.carrier)
+    (hB : IsBookkeeping M b) : IsAlternation F (F.withSplitting hb (laverIterSpec M)) ∧
+      ∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → ∀ G
+        (hG : IsGeneric (csIterPoset M (F.withSplitting hb (laverIterSpec M))
+          (ZFSet.mem_insert _ _)) G), IsBinarySouslinTreeIn (M.extend _ hG).carrier W := by
   have hT := isLocalizing_laver F
-  refine ⟨F.withSplitting hb (laverIterSpec M), isAlternation hT hb hGCH hbf hbs
-    (supplies_laver.mono fun _ _ h _ ↦ .laver h) (fun β hβ hβb K hK ↦ mix_of_notMem _
-      supplies_laver hβ (fun hs ↦ ((mem_tasks (isFunction_of_isFunc hbf) hβ hβb).mp hs).1 rfl) hK),
-    fun W hW hWT G hG ↦ ?_⟩
+  refine ⟨isAlternation hT hb hGCH hB (supplies_laver.mono fun _ _ h _ ↦ .laver h)
+    fun _ _ _ ↦ .refl _ _, fun W hW hWT G hG ↦ ?_⟩
   exact souslin_iteration_of_step (hT.allPic hb).proper (fun γ hγ K hK H hH hTK ↦
     F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.souslin N hN hd hg)
       (supplies_laver.mono fun N _ h ↦ h ▸ preservesSouslin_laver N) hγ hK H hH W
@@ -153,49 +132,43 @@ theorem exists_alternation_souslin (hGCH : GCHIn M.carrier) (F : SplittingPoset 
 
 /-- **The iteration of Laver forcing, splitting posets and Souslin trees.** There are no Souslin
 trees in the last model. -/
+theorem isAlternation_laverTrees (hGCH : GCHIn M.carrier) (F : SplittingPoset M)
+    (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
+    (hkf : IsInjection (digits M.carrier) (aleph1In M.carrier) k) (hB : IsBookkeeping M b) :
+    IsAlternation F (F.withSplitting hb (withTrees hb hk (laverIterSpec M))) ∧ ∀ G
+      (hG : IsGeneric (csIterPoset M (F.withSplitting hb (withTrees hb hk (laverIterSpec M)))
+        (ZFSet.mem_insert _ _)) G), ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
+  have hT := isLocalizing_laverTrees F hb hk
+  have hCH := gchIn_implies_chIn hGCH
+  refine ⟨isAlternation hT hb hGCH hB (supplies_withTrees hb hk
+    ((treeData M hk).supplies_spec hb fun N hN c g hc hg _ ↦ ?_)
+      (supplies_laver.mono fun _ _ h _ ↦ .laver h)) fun _ ↦ sameStage_withTrees hb hk hB,
+    fun G hG ↦ not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
+      (hT.small_conditions hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hB.1)) hB.1 hB.2 hG⟩
+  by_cases h : IsTask N.carrier (aleph1In M.carrier)
+      (treeOf N.carrier (digits M.carrier) (aleph1In M.carrier) k c g)
+  · exact .tree (treeOf_mem (hN digits_mem) (hN aleph1In_mem) (hN hk) hc hg) h.2
+      (treeStage_tree (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk) (hc := hc)
+        (hg := hg) h)
+  · exact .one (treeStage_one (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk)
+      (hc := hc) (hg := hg) h)
+
+/-- There is an iteration of Laver forcing and splitting posets which keeps all Souslin trees of the
+first model. -/
+theorem exists_alternation_souslin (hGCH : GCHIn M.carrier) (F : SplittingPoset M) :
+    ∃ S, IsAlternation F S ∧ ∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → ∀ G
+      (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
+        IsBinarySouslinTreeIn (M.extend _ hG).carrier W :=
+  let ⟨_, hb, hB⟩ := PartitionForcing.exists_book hGCH
+  ⟨_, isAlternation_laver hGCH F hb hB⟩
+
+/-- There is an iteration of Laver forcing, splitting posets and Souslin trees with no Souslin trees
+in the last model. -/
 theorem exists_alternation_noSouslin (hGCH : GCHIn M.carrier) (F : SplittingPoset M) :
     ∃ S, IsAlternation F S ∧ ∀ G (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
-      ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
-  obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hf := isFunction_of_isFunc hbf
-  have hT := isLocalizing_laverTrees F hb hk
-  refine ⟨F.withSplitting hb (withTrees hb hk (laverIterSpec M)), isAlternation hT hb hGCH hbf hbs
-    (supplies_withTrees hb hk ((treeData M hk).supplies_spec hb fun N hN c g hc hg _ ↦ ?_)
-      (supplies_laver.mono fun _ _ h _ ↦ .laver h)) (fun β hβ hβb K hK ↦ ?_), fun G hG ↦
-    not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-      (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG⟩
-  · by_cases h : IsTask N.carrier (aleph1In M.carrier)
-        (treeOf N.carrier (digits M.carrier) (aleph1In M.carrier) k c g)
-    · exact .tree (treeOf_mem (hN digits_mem) (hN aleph1In_mem) (hN hk) hc hg) h.2
-        (treeStage_tree (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk) (hc := hc)
-          (hg := hg) h)
-    · exact .one (treeStage_one (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk)
-        (hc := hc) (hg := hg) h)
-  · have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-    have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-    refine supplies_laver β hβ _ rfl _ ?_ ?_ ?_ K hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-  · have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-    have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-    refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
+      ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  let ⟨_, hb, hB⟩ := PartitionForcing.exists_book hGCH
+  let ⟨_, hk, hkf⟩ := exists_digitCode M.carrier
+  ⟨_, isAlternation_laverTrees hGCH F hb hk hkf hB⟩
 
 end TopologyByExample.Forcing.LaverAlternation

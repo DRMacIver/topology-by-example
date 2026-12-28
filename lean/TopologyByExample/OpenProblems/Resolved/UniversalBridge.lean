@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.UniversalSentence
 public import TopologyByExample.OpenProblems.Resolved.UniversalTree
-public import TopologyByExample.Forcing.Layer013
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.Forcing.Ambient.Order
+public import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # The meaning of the tree sentence in the universe of sets

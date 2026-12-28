@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Uniform
-public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.RandomGuess.Recursion
+public import TopologyByExample.Forcing.StringMeasure.Points
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
@@ -237,12 +237,6 @@ theorem image_mem {T : Set Str} (h : Ar (reals V) fun s ↦ s ∈ T) :
   unfold Ar at this
   simpa using this
 
-omit [TransitiveModel V] in
-/-- A set of natural numbers in the model is arithmetical. -/
-theorem ar_mem {S : Set ℕ} (hS : S ∈ reals V) : Ar (reals V) fun n : ℕ ↦ n ∈ S := by
-  unfold Ar
-  simpa using hS
-
 /-- **There is a stage for all data in the model.** -/
 theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, IsStage G U := by
   have hA := arithClosed_reals (V := V)
@@ -323,5 +317,11 @@ theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, I
   · rw [h0, hs]
     exact fun i hi s h ↦ ⟨i, le_iff.mpr hi, h⟩
   · rw [h1, h2]; exact hxG
+
+/-- The compatibility of a string with a row is arithmetic. -/
+theorem uar_pre (k : ℕ) :
+    UAr V fun _ U (c : Str) ↦ Pre (row U k) c := by
+  simp only [Pre, row, Set.mem_ofPred_eq]
+  uarith [Primrec₂.natPair]
 
 end TopologyByExample.Forcing.RandomGuess

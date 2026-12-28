@@ -59,7 +59,7 @@ private theorem exists_graph {P : ZFSet.{0} → Prop} :
   refine ⟨?_, fun ⟨f, h⟩ ↦ ⟨_, mem_univ _, t.isFunc_graph c f, h⟩⟩
   rintro ⟨f, hf, hff, h⟩
   obtain ⟨g, rfl⟩ := ((t.maps c).mem_iff f).mp
-    ((mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
+    ((TransitiveModel.mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
   exact ⟨g, h⟩
 
 /-- Sequential compactness on a coded basis. -/

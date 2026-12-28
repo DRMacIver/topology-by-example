@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Hit
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # A forcing axiom in the last model
@@ -40,7 +40,7 @@ structure Book.Ready {M : CTM.{u}} (B : Book M) (d : EscapeData.{u}) (I : ZFSet.
   zero_label : ∅ ∈ d.Z
   zero_finite : ∅ ∈ d.F
   questions : I ∈ M.carrier
-  returns : B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s
+  returns : B.ReturnsValues d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s
 
 /-- A countable colouring `c` of a poset with directed colour classes and a labelling `e` for which
 compatibility is an open condition on labels. -/
@@ -85,7 +85,7 @@ section Pullback
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {W P : ZFSet.{u}} {π : ZFSet.{u}}
 
 /-- Composition of functions in a model. -/
-private theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet.IsFunc W P π)
+theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet.IsFunc W P π)
     {Y c : ZFSet.{u}} (hY : Y ∈ N) (hc : c ∈ N) (hcf : ZFSet.IsFunc P Y c) :
     ∃ c' ∈ N, ZFSet.IsFunc W Y c' ∧
       ∀ ξ ∈ W, ∀ y, ZFSet.pair ξ y ∈ c' ↔ ZFSet.pair (apply π ξ) y ∈ c := by
@@ -111,39 +111,8 @@ private theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf
   · obtain ⟨y, hy, hu⟩ := hcf.2 _ (apply_mem_codomain hπf hξ)
     exact ⟨y, (hm ξ hξ y).mpr hy, fun y' hy' ↦ hu y' ((hm ξ hξ y').mp hy')⟩
 
-/-- Finite sets of one colour have lower bounds when the colour classes are directed. -/
-private theorem centredColours_of_directed {R c Fn : ZFSet.{u}} (h0 : ∅ ∈ W)
-    (hFn : ∀ A ∈ Fn, A ⊆ W ∧ Set.Finite {x | x ∈ A}) (hrefl : ∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R)
-    (htrans : ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R →
-      ZFSet.pair ξ ζ ∈ R)
-    (h : ∀ n ∈ ZFSet.omega, ∀ ξ ∈ W, ∀ η ∈ W, ZFSet.pair ξ n ∈ c → ZFSet.pair η n ∈ c →
-      ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) :
-    CentredColours W Fn R c := by
-  intro n hn A hA hAc
-  obtain ⟨hAW, hAf⟩ := hFn A hA
-  have key : ∀ S : Set ZFSet.{u}, S.Finite → (∀ ξ ∈ S, ξ ∈ W ∧ ZFSet.pair ξ n ∈ c) →
-      S = ∅ ∨ ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ∀ ξ ∈ S, ZFSet.pair ζ ξ ∈ R := by
-    intro S hS
-    induction S, hS using Set.Finite.induction_on with
-    | empty => exact fun _ ↦ .inl rfl
-    | @insert x S _ _ ih =>
-      intro hall
-      obtain ⟨hx, hxn⟩ := hall x (Set.mem_insert _ _)
-      right
-      rcases ih fun ξ hξ ↦ hall ξ (Set.mem_insert_of_mem _ hξ) with rfl | ⟨ζ, hζ, hζn, hb⟩
-      · refine ⟨x, hx, hxn, fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [hrefl _ hx, hξ.elim]
-      · obtain ⟨ζ', hζ', hn', h1, h2⟩ := h n hn x hx ζ hζ hxn hζn
-        refine ⟨ζ', hζ', hn', fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [h1, htrans _ hζ' _ hζ _ (hall ξ (Set.mem_insert_of_mem _ hξ)).1 h2 (hb ξ hξ)]
-  rcases key _ hAf fun ξ hξ ↦ ⟨hAW hξ, hAc ξ hξ⟩ with he | ⟨ζ, hζ, -, h⟩
-  · exact ⟨∅, h0, fun ξ hξ ↦ ((Set.ext_iff.mp he ξ).mp hξ).elim⟩
-  · exact ⟨ζ, hζ, h⟩
-
 /-- A poset which is the image of `ω₁` gives a relation on `ω₁` which belongs to the class. -/
-private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
+theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
     (hW : d.W = aleph1In N) (hFn : ∀ A ∈ Fn, A ⊆ d.W ∧ Set.Finite {x | x ∈ A}) (hI : I ∈ N)
     (Q : ForcingPoset N) (hccc : HasCCC N Q)
     (hQ : (∃ c ∈ N, ∃ e ∈ N, LinkedPoset d Q c e) ∨ (s ∧ SettlingPoset I Q))
@@ -225,7 +194,7 @@ private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Pro
   · obtain ⟨c', hc', hcf, hcm⟩ := exists_comp hd.W Q.P_mem hπ hπf omega_mem hc hL.colour
     obtain ⟨e', he', hef, hem⟩ := exists_comp hd.W Q.P_mem hπ hπf hd.Z he hL.label
     refine ⟨c', hc', hcf.1, e', he', hef.1, hpre, .inl ⟨⟨hcf, hef,
-      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed h0 hFn hrefl htrans
+      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed ⟨∅, h0⟩ hFn hrefl htrans
         fun n hn ξ hξ η hη h1 h2 ↦ ?_⟩⟩
     · obtain ⟨O, hO, hOz, h⟩ := hL.compat _ _ ((hR ζ hζ η hη).mp hle) n hn ((hcm η hη n).mp hηn) z
         hz ((hem η hη z).mp hηz)
@@ -265,49 +234,8 @@ private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Pro
 
 end Pullback
 
-/-- A poset of size at most `ℵ₁` is the image of `ω₁` by a function taking `∅` to the largest
-condition. -/
-private theorem exists_enumeration {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
-    (hQ : HasInjectionIn N Q.P (aleph1In N)) :
-    ∃ π ∈ N, ZFSet.IsFunc (aleph1In N) Q.P π ∧ apply π ∅ = Q.one ∧
-      ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p := by
-  have hW := aleph1In_mem (M := N)
-  obtain ⟨e, he, ⟨hef, hinj⟩, he1⟩ := fsIter_swap_inj Q hQ
-  let R (ξ p : ZFSet.{u}) := ZFSet.pair p ξ ∈ e ∨ ((∀ q ∈ Q.P, ZFSet.pair q ξ ∉ e) ∧ p = Q.one)
-  have hR : Definable2 N R :=
-    (((PureDelta0.pair_mem 1 0 3).or ((PureDelta0.ball 2 (PureDelta0.pair_mem 0 1 4).not).and
-      (PureDelta0.eq 1 4))).toDefinable2 (M := N) [Q.P, e, Q.one]
-        (by simp [Q.P_mem, he, Q.one_mem])).of_iff fun _ _ ↦ Iff.rfl
-  have hm (ξ p : ZFSet.{u}) : ZFSet.pair ξ p ∈ ZFSet.pairSep R (aleph1In N) Q.P ↔
-      ξ ∈ aleph1In N ∧ p ∈ Q.P ∧ R ξ p := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨a, ha, b, hb, h, hab⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-      exact ⟨ha, hb, hab⟩
-    · exact fun ⟨h1, h2, h⟩ ↦ ⟨ξ, h1, p, h2, rfl, h⟩
-  have hf : ZFSet.IsFunc (aleph1In N) Q.P (ZFSet.pairSep R (aleph1In N) Q.P) := by
-    refine ⟨fun z hz ↦ ?_, fun ξ hξ ↦ ?_⟩
-    · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-    · by_cases h : ∃ q ∈ Q.P, ZFSet.pair q ξ ∈ e
-      · obtain ⟨q, hq, hqe⟩ := h
-        refine ⟨q, (hm ξ q).mpr ⟨hξ, hq, .inl hqe⟩, fun p hp ↦ ?_⟩
-        obtain ⟨-, hp, h | h⟩ := (hm ξ p).mp hp
-        exacts [hinj p hp q hq ξ hξ h hqe, (h.1 q hq hqe).elim]
-      · push Not at h
-        refine ⟨Q.one, (hm ξ _).mpr ⟨hξ, Q.one_mem_P, .inr ⟨h, rfl⟩⟩, fun p hp ↦ ?_⟩
-        obtain ⟨-, hp, h' | h'⟩ := (hm ξ p).mp hp
-        exacts [(h p hp h').elim, h'.2]
-  have hff := isFunction_of_isFunc hf
-  refine ⟨_, pairSep_mem hR hW Q.P_mem, hf, apply_eq_of_mem hff ((hm _ _).mpr
-    ⟨(ZFSet.pair_mem_prod.mp (hef.1 he1)).2, Q.one_mem_P, .inl he1⟩), fun p hp ↦ ?_⟩
-  obtain ⟨ξ, hξ, -⟩ := hef.2 p hp
-  have hξ1 := (ZFSet.pair_mem_prod.mp (hef.1 hξ)).2
-  exact ⟨ξ, hξ1, apply_eq_of_mem hff ((hm _ _).mpr ⟨hξ1, hp, .inl hξ⟩)⟩
-
 /-- The image of a filter for the pulled-back relation generates a filter on the poset. -/
-private theorem exists_push {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
+theorem exists_push {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
     {W R π H' : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc W Q.P π) (hπ0 : apply π ∅ = Q.one)
     (hR : ∀ ξ ∈ W, ∀ η ∈ W, ZFSet.pair ξ η ∈ R ↔ Q.Le (apply π ξ) (apply π η))
     (hH' : H' ∈ N) (hHW : H' ⊆ W) (h0 : ∅ ∈ H')
@@ -360,11 +288,11 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   have hdN := hr.data.mono hMN
-  have hFin (A : ZFSet.{u}) (hA : A ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier)) :
+  have hFin (A : ZFSet.{u}) (hA : A ∈ finSubsetsIn M.carrier (aleph1In M.carrier)) :
       A ⊆ d.W ∧ Set.Finite {x | x ∈ A} := by
-    obtain ⟨-, hA, hf⟩ := (mem_b3FinSubsetsIn hW).mp hA
-    exact ⟨hr.index ▸ hA, CohenSymmetry.finite_out hf⟩
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_enumeration Q hQ1
+    obtain ⟨-, hA, hf⟩ := (mem_finSubsetsIn hW).mp hA
+    exact ⟨hr.index ▸ hA, IsFiniteIn.finite hf⟩
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQ1
   have hWN : d.W = aleph1In (M.extend _ hG).carrier := hr.index.trans h1.symm
   rw [← hWN] at hπf hπs
   obtain ⟨R, hR, hRs, hRm, c, hc, hcs, e, he, hes, hnice⟩ :=
@@ -384,17 +312,17 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
     rw [hr.index]
     exact hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In (omega_subset_alephNatIn 1) hW hW
       h h
-  have hl : ∀ x ∈ niceParams d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I,
+  have hl : ∀ x ∈ niceParams d (finSubsetsIn M.carrier (aleph1In M.carrier)) I,
       x ∈ M.carrier := by
     simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨hr.data.W, hr.data.Z, hr.data.F, b3FinSubsetsIn_mem hW, hr.questions, omega_mem,
+    exact ⟨hr.data.W, hr.data.Z, hr.data.F, finSubsetsIn_mem hW, hr.questions, omega_mem,
       empty_mem M.carrier, prod_mem hr.data.W hr.questions⟩
   obtain ⟨α, hα, hgood, hrel, hXα⟩ := exists_stage hr.data hr.index hr.small hr.zero_label
     hr.zero_finite (fun A hA ↦ (hFin A hA).1) hl hr.returns hG hR hRs hc hcs he hes hnice hX
     (fun z hz ↦ by
       obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩) (prod_mem hr.data.W hr.data.W) hWW
-  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := b3_fsIter_stage_filter_basic M B.mem B.func hα hgood hG
+  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := fsIter_stage_filter_basic M B.mem B.func hα hgood hG
   change ∀ ξ ∈ _, ∀ η ∈ _, ∃ ζ ∈ _, ZFSet.pair ζ ξ ∈ B.rel hα (B.res G α) ∧
     ZFSet.pair ζ η ∈ B.rel hα (B.res G α) at hHd
   rw [hrel] at hHd
@@ -439,5 +367,20 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
   refine ⟨_, hHm _ (ZFSet.mem_sep.mpr ⟨hξ, q, (mem_genericSet hG.subset).mpr hq.1,
     (dom_apply hα1 hq.2 hqd).2⟩), ?_⟩
   rwa [apply_eq_of_mem hff h2]
+
+/-- A Souslin tree settles countably many questions. -/
+theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
+    (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hI : I ∈ N) (hc : IsCountableIn N I) :
+    SettlingPoset I (souslinTreePoset T hTN hT) := by
+  intro E hE hm p hp
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
+  have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
+    ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
+      fun _ _ ↦ Iff.rfl
+  obtain ⟨x, hx, hpx, h⟩ := hT.exists_settling hTN hI hc hP
+    (fun i hi y hy z hz hyz h ↦ hm z y ((hle z y).mpr ⟨hz, hy, hyz⟩) i hi h) hp
+  refine ⟨x, (hle x p).mpr ⟨hx, hp, hpx⟩, fun i hi ↦ (h i hi).imp id fun h r hr ↦ ?_⟩
+  obtain ⟨hr, -, hxr⟩ := (hle r x).mp hr
+  exact h r hr hxr
 
 end TopologyByExample.Forcing

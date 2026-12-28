@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverDecision
-import all TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Hitting a name on a pure Laver extension
@@ -157,25 +156,5 @@ theorem definable2_color (hT : IsLaverTree M T) (hD : D ∈ M) :
     (fun | 0 => 1 | _ => 0)).and (hp.reindex (fun | 0 => 0 | _ => 2)))).of_iff fun _ _ ↦ ?_
   exact ⟨fun ⟨S, _, ⟨h, hs⟩, hd⟩ ↦ ⟨S, h, hs, hd⟩, fun ⟨S, h, hs, hd⟩ ↦
     ⟨S, (laverPoset_le_iff.mp h).1.1, ⟨h, hs⟩, hd⟩⟩
-
-/-- For an internal table with arbitrarily high indices densely possible
-below T, hitting the infinite tests gives a pure extension making a hit predense. -/
-theorem pure (hT : IsLaverTree M T) (hs : IsLaverStem T s) (hD : D ∈ M) (hH : H ∈ M)
-    (hunb : ∀ R, (laverPoset M).Le R T → ∀ m ∈ ZFSet.omega,
-      ∃ i ∈ ZFSet.omega, m ∈ i ∧
-        ∃ a ∈ column (laverPoset M) D i, (laverPoset M).Compat R a)
-    (hstem : HitsTest H (fun i ↦ LaverHasColor M T (column (laverPoset M) D i) s))
-    (htests : ∀ t ∈ T, s ⊆ t → ∀ b ∈ ZFSet.omega,
-      HitsTest H (ChildTest M T (column (laverPoset M) D) t b)) :
-    LaverHasColor M T (choices (laverPoset M) D H) s := by
-  have hc := choices_mem (laverPoset M) hD hH
-  refine of_hits hT hs (fun _ hi ↦ column_mem _ hD
-    (TransitiveModel.trans TransitiveModel.omega_mem hi)) (definable2_color hT hD) hunb
-    hstem htests (definable1_laverHasColor hT hc) ?_
-    (fun _ ht _ ↦ LaverHasColor.of_succ hT hc ht)
-  rintro t _ _ i _ hi ⟨S, hS, ht, hp⟩
-  refine ⟨S, hS, ht, fun R hr ↦ ?_⟩
-  obtain ⟨a, ha, hh⟩ := hp R hr
-  exact ⟨a, ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp ha).1, i, hi, (ZFSet.mem_sep.mp ha).2⟩, hh⟩
 
 end TopologyByExample.Forcing.LaverHitting

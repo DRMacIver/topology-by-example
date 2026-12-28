@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Iteration
 public import TopologyByExample.Forcing.FilterMiller.Prune
-public import TopologyByExample.Forcing.Miller.Reaping
-public import TopologyByExample.Forcing.PPoint.LimitPreservation
+public import TopologyByExample.Forcing.PPoint.CH
+public import TopologyByExample.Forcing.PPoint.Iteration
+public import TopologyByExample.Forcing.PPoint.Proper
 
 /-!
 # P-points along the iteration of the forcing with big families
@@ -26,16 +27,16 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterMiller
 
-open TransitiveModel PPointLimit PPointLimit.Setup PartitionForcing
+open TransitiveModel PPointLimit PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D E U : ZFSet.{u}}
 
 /-- A table holds densely below a pair at a number. -/
-private def Dense (V : Set ZFSet.{u}) (D : ZFSet.{u}) (i : ℕ) (p : Pre) : Prop :=
+@[expose] def Dense (V : Set ZFSet.{u}) (D : ZFSet.{u}) (i : ℕ) (p : Pre) : Prop :=
   ∀ r u, RealP V r → Cond r u → Below' r p →
     ∃ d t, RealP V d ∧ Cond d t ∧ Below' d r ∧ ZFSet.pair (cd d) (zfNat i) ∈ D
 
-private theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
+theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
   defn := by
     have h0 : DefinablePred V (fun ρ ↦ ZFSet.pair (cd (dp (ρ 1))) (zfNat (de ℕ (ρ 4))) ∈ D) := by
       have h1 : DefTerm V (fun ρ ↦ cd (dp (ρ 2))) := .cd (.dp (.var 2))
@@ -61,7 +62,7 @@ private theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
     obtain ⟨d', t', h1, h2, h3, h4⟩ := h d t hd hdt (.refl d)
     exact ⟨d', t', h1, h2, h3.trans hdr, h4⟩
 
-private theorem Dense.of_table (hD : Table (fmPoset V) D) {p : Pre} {o : Finset ℕ} {i : ℕ}
+theorem Dense.of_table (hD : Table (fmPoset V) D) {p : Pre} {o : Finset ℕ} {i : ℕ}
     (hp : RealP V p) (hpo : Cond p o) (h : ZFSet.pair (cd p) (zfNat i) ∈ D) : Dense V D i p :=
   fun r u hr hu hle ↦ ⟨r, u, hr, hu, .refl r, hD.mono (cd_le hr hp hu hpo hle) h⟩
 
@@ -99,17 +100,10 @@ theorem iter_generates (M : CTM.{u}) (hu : IsPPointIn M.carrier U) :
     ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (iterSpec M) hβ) G),
       Generates (M.extend _ hG).carrier U := by
-  refine stage_induction (fun h _ hG ↦ csIter_pPoint_zero (iterSpec M) hu h hG)
-    (fun γ hγ h ih J hJ ↦ ?_) (fun β hβ hne hl ih G hG ↦ csIter_pPoint_limit (iterSpec M)
-      (iterSpec_allProper M) hu hβ hne hl (fun k hk _ hK ↦ ih k hk _ _ hK) hG) (iterSpec M)
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have hp := csIter_isProper_of_shelahIH (iterSpec M) (ZFSet.mem_insert_of_mem _ hγ)
-    (csIter_shelah_extension (iterSpec M) (iterSpec_allProper M) (ZFSet.mem_insert_of_mem _ hγ))
-  have hk := hu.extend hp hK (ih K hK)
+  refine ProperIteration.csIter_generates (iterSpec_allProper M) (fun γ hγ K hK U hU H hH ↦ ?_) hu
   revert H
   rw [iterStageQ_eval M hγ hK]
-  exact fun H hH _ ↦ (hk.extend_fm hH).generates_of_generated
+  exact fun H hH ↦ generates_of_decisions hU (fun _ _ h _ hx ↦ decisions hU h hx) hH
 
 /-- Over a model of CH, the iteration has a reaping family of size at most `ℵ₁`. -/
 theorem iter_reaping (M : CTM.{u}) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}

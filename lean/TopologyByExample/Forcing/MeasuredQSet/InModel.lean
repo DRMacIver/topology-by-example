@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.MeasuredQSet.Arith
 public import TopologyByExample.Forcing.MeasuredQSet.Numbers
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.PartitionTight.Row
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Computability.Primrec.List
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Measured creatures in transitive models
@@ -33,8 +31,6 @@ namespace TopologyByExample.Forcing.MeasuredQSet
 open PartitionTight TransitiveModel PartitionForcing CreatureQSet Encodable
 
 variable {γ : Type*} [Primcodable γ] {𝒩 : Set (Set ℕ)}
-
-private theorem primrec_pow₂ : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
 
 /-- The number of labels in a given set with a behaviour given by a list is arithmetical. -/
 private theorem ar_sel (h𝒩 : ArithClosed 𝒩) {Q : γ → ℕ → Prop} {R : γ → ℕ → ℕ → Prop}
@@ -91,7 +87,7 @@ private theorem ar_uniform (h𝒩 : ArithClosed 𝒩) :
       (∀ p : ℕ, p ∈ s → p < Num.P q.1) → K (s, c) → c ≤ patt q.1 → S (q, s, t, c') →
         2 ^ (q.1 + 6) * labels q.1 ≤ 2 ^ (q.1 + 6) * (2 ^ c * c') + labels q.1 ∧
         2 ^ (q.1 + 6) * (2 ^ c * c') ≤ (2 ^ (q.1 + 6) + 1) * labels q.1 := by
-    arith h𝒩 [hS, hK, hP, hN, hM, Primrec.nat_mul, primrec_pow₂]
+    arith h𝒩 [hS, hK, hP, hN, hM, Primrec.nat_mul, CreatureQSet.Num.primrec_pow]
   refine this.of_iff fun ⟨j, L⟩ ↦ ?_
   simp only [hSi, hKi]
   constructor
@@ -190,7 +186,7 @@ theorem ar_creature (h𝒩 : ArithClosed 𝒩) {r : ℕ → ℕ → ℕ → Prop
     refine ⟨fun q ↦ ∀ (s t : List ℕ) (c₁ c₂ : ℕ), (∀ p : ℕ, p ∈ s → p < Num.P q.1.1.1 ∧
       ¬ p ∈ q.1.2) → K (s, c₁) → c₁ ≤ q.1.1.1 → S' ((q.1.1.1, q.1.1.2), s, t, c₂) →
         q.2 ≤ 2 * 2 ^ c₁ * c₂, ?_, fun _ _ _ _ ↦ Iff.rfl⟩
-    arith h𝒩 [hS', hK, hP, Primrec.nat_mul, primrec_pow₂]
+    arith h𝒩 [hS', hK, hP, Primrec.nat_mul, CreatureQSet.Num.primrec_pow]
   obtain ⟨B, hB, hBi⟩ : ∃ B : ((ℕ × ℕ × List ℕ) × List ℕ) × ℕ → Prop, Ar 𝒩 B ∧ ∀ j n l f c,
       B (((j, n, l), f), c) ↔ ∀ d : ℕ, d ∈ l → ∀ (t : List ℕ) (c₂ : ℕ),
         (∀ p : ℕ, p ∈ f → (R (j, d, p) ↔ p ∈ t)) → S (j, f, t, c₂) →
@@ -199,7 +195,7 @@ theorem ar_creature (h𝒩 : ArithClosed 𝒩) {r : ℕ → ℕ → ℕ → Prop
       (R (q.1.1.1, d, p) ↔ p ∈ t)) → S (q.1.1.1, q.1.2, t, c₂) →
         c₂ ≤ Num.C q.1.1.1 ^ (2 * (q.1.1.1 - q.1.1.2.1)) * q.2, ?_, fun _ _ _ _ _ ↦ Iff.rfl⟩
     simp only [iff_def]
-    arith h𝒩 [hR, hS, hC, Primrec.nat_mul, primrec_pow₂]
+    arith h𝒩 [hR, hS, hC, Primrec.nat_mul, CreatureQSet.Num.primrec_pow]
   have : Ar 𝒩 fun q : ℕ × ℕ × List ℕ ↦ (∀ d : ℕ, d ∈ q.2.2 → d < labels q.1) ∧
       (∃ d : ℕ, d ∈ q.2.2) ∧ q.2.1 ≤ q.1 ∧ ∃ f : List ℕ, F ((q.1, q.2.2), f) ∧
       (∃ c : ℕ, K (f, c) ∧ c ≤ (q.1 - q.2.1) * Num.C q.1) ∧ ∃ c : ℕ, K (q.2.2, c) ∧

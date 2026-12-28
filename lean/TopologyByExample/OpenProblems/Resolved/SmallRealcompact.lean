@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Forcing.SmallCategory
-import TopologyByExample.Spaces.DisjointTranslates
 import TopologyByExample.Spaces.CarvalhoRodriguesDowker
+import TopologyByExample.Spaces.DisjointTranslates
 import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.TinyBundle011
 

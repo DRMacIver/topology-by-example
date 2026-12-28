@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Model
-import TopologyByExample.Forcing.CreatureTower.Facts
+public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.CreatureTower.Model
 
 /-!
 # Borel's conjecture with an uncountable `Q`-set
@@ -26,10 +26,16 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel CreatureTower CreatureQSet
 
-private theorem exists_splittingAlong (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
-    ∃ D : Params M.carrier, Nonempty (SplittingAlong D) := by
-  obtain ⟨D⟩ := exists_params (gchIn_implies_chIn hGCH)
-  exact ⟨D, (treeFacts D).nonempty_splittingAlong⟩
+/-- If the splitting posets exist over models of GCH, then it is consistent that
+`cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)` with `2^ℵ₁ = 𝔠` and Borel's conjecture, and that there are an
+uncountable `Q`-set and a Souslin tree. -/
+theorem realised_qSet_borel_of (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
+      ∃ D : Params M.carrier, Nonempty (SplittingAlong D)) :
+    (withQSet false true true false true true false false).Realised.{u} := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} false
+  obtain ⟨D, ⟨F⟩⟩ := hF M (hM.gch rfl)
+  obtain ⟨b, hb, T, G, hG, -, -, -, h⟩ := F.exists_holds false hM
+  exact ⟨_, h⟩
 
 /-- It is consistent that `cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)` with `2^ℵ₁ = 𝔠` and Borel's conjecture, and
 that there are an uncountable `Q`-set and a Souslin tree. -/
@@ -41,6 +47,7 @@ theorem realised_qSet_borel :
 that there is an uncountable `Q`-set and there are no Souslin trees. -/
 theorem realised_qSet_borel_noSouslin :
     (withQSet false true true false true true false true).Realised.{u} :=
-  realised_qSet_borel_noSouslin_of exists_splittingAlong
+  let ⟨_, _, _, _, _, _, _, _, _, _, _, _, h⟩ := exists_qSet_borel true
+  ⟨_, h⟩
 
 end TopologyByExample.Forcing.UniverseProfile

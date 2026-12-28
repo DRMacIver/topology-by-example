@@ -5,10 +5,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.TowerQSet.Poset
-public import TopologyByExample.Forcing.TowerQSet.Narrow
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+public import TopologyByExample.Forcing.HechlerIteration.Step
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The growth sets in Dow's forcing

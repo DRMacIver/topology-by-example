@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.TupleWitness
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Maximal
+public import TopologyByExample.OpenProblems.Resolved.TightModel.TupleWitness
 
 /-!
 # Maximal extension of a family with a finite character condition
@@ -35,7 +36,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- A restriction specified on every finite subset of the family. -/
 def Safe (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u})
     (P : ZFSet.{u} → Prop) (B : ZFSet.{u}) :=
-  ∀ a ∈ b3FinSubsetsIn V X, a ⊆ B → P a
+  ∀ a ∈ finSubsetsIn V X, a ⊆ B → P a
 
 /-- Old elements together with those reached at selected indices. -/
 def Added (B f J x : ZFSet.{u}) := x ∈ B ∨ ∃ i ∈ J, ZFSet.pair i x ∈ f
@@ -43,7 +44,7 @@ def Added (B f J x : ZFSet.{u}) := x ∈ B ∨ ∃ i ∈ J, ZFSet.pair i x ∈ f
 /-- A finite family uses only finitely many of the new indices. -/
 theorem lift_finite (hi : I ∈ V) (hj : J ⊆ I)
     (ha : Set.Finite {x | x ∈ a}) (h : ∀ x ∈ a, Added B f J x) :
-    ∃ F ∈ b3FinSubsetsIn V I, F ⊆ J ∧ ∀ x ∈ a, Added B f F x := by
+    ∃ F ∈ finSubsetsIn V I, F ⊆ J ∧ ∀ x ∈ a, Added B f F x := by
   let S := {x | x ∈ a ∧ x ∉ B}
   have hs : S.Finite := ha.subset fun _ h ↦ h.1
   have : Finite S := hs.to_subtype
@@ -67,11 +68,11 @@ theorem extend (hx : X ∈ V) (hb : B ∈ V) (hsub : B ⊆ X) {P : ZFSet.{u} →
     (hd : Definable1 V P) (hs : Safe V X P B) :
     ∃ Y ∈ V, B ⊆ Y ∧ Y ⊆ X ∧ Safe V X P Y ∧ ∀ x ∈ X, Safe V X P (insert x Y) → x ∈ Y := by
   obtain ⟨I, hi, ho, f, hf, hF, hsur⟩ := TransitiveModel.choice hx
-  have hfin := b3FinSubsetsIn_mem hx
-  let Bad (F : ZFSet.{u}) := ∃ a ∈ b3FinSubsetsIn V X, (∀ x ∈ a, Added B f F x) ∧ ¬ P a
-  let Z := ZFSet.sep Bad (b3FinSubsetsIn V I)
+  have hfin := finSubsetsIn_mem hx
+  let Bad (F : ZFSet.{u}) := ∃ a ∈ finSubsetsIn V X, (∀ x ∈ a, Added B f F x) ∧ ¬ P a
+  let Z := ZFSet.sep Bad (finSubsetsIn V I)
   have hz : Z ∈ V :=
-    sep_mem_of_definable (by unfold Bad Added; zfdef [hd]) (b3FinSubsetsIn_mem hi)
+    sep_mem_of_definable (by unfold Bad Added; zfdef [hd]) (finSubsetsIn_mem hi)
   have ne : ∅ ∉ Z := by
     intro h
     obtain ⟨-, a, ha, hh, hn⟩ := ZFSet.mem_sep.mp h

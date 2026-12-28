@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureTower.Described
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureTower.Described
 
 /-!
 # The posets of trees with big sets of labels at all levels
@@ -53,7 +51,7 @@ theorem pure_fullOn : PureFormula (FullOn.{u}) := by
     | with_reducible exact (PureDelta0.isFunc _ _ _).toPureFormula
     | with_reducible exact (delta0_snoc_mem _ _ _).toPureFormula
     | with_reducible exact (PureDelta0.isPair _ _ _).toPureFormula
-    | with_reducible exact (delta0_triple_mem _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine pure_ex ?_
     | with_reducible refine pure_all ?_
     | with_reducible refine pure_bex _ ?_
@@ -82,16 +80,16 @@ def fullPoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
 theorem fullOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
-    FullOn N (assign (treeConsts D s) c g σ τ) ↔ (fullPoset D N hN hc hg).Le σ τ := by
+    FullOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (fullPoset D N hN hc hg).Le σ τ := by
   have hI : aleph1In M ∈ N := hN aleph1In_mem
   have hi {l : ZFSet.{u}} (hl : l ∈ aleph1In M) :
-      IndexOn N (assign (treeConsts D s) c g σ τ) l ↔ l ∈ target (aleph1In M) c g := by
+      IndexOn N (Iterand.assign (treeConsts D s) c g σ τ) l ↔ l ∈ target (aleph1In M) c g := by
     rw [target, ZFSet.mem_sep, and_iff_right hl]
     constructor
     · rintro ⟨z, -, rfl, q, -, rfl, h⟩
       exact h
     · exact fun h ↦ ⟨∅, empty_mem N, rfl, _, pair_mem (trans hI hl) (empty_mem N), rfl, h⟩
-  have hm {p : ZFSet.{u}} (hp : p ∈ N) : MemOn N (assign (treeConsts D s) c g σ τ) ∅ p ↔
+  have hm {p : ZFSet.{u}} (hp : p ∈ N) : MemOn N (Iterand.assign (treeConsts D s) c g σ τ) ∅ p ↔
       p ∈ D.conds N ZFSet.omega (target (aleph1In M) c g) := by
     rw [Params.mem_conds hN, and_iff_right hp]
     exact or_congr Iff.rfl (and_congr (Params.validOn_iff hN hs)
@@ -104,7 +102,7 @@ theorem fullOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
   · exact fun h ↦ ⟨∅, empty_mem N, rfl, h⟩
 
 /-- The posets of trees for all levels, given by a formula. -/
-def fullDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) : Described M where
+def fullDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) : Iterand.Described M where
   form := FullOn
   par := treeConsts D s
   X := D.full

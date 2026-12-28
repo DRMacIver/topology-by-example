@@ -6,9 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Transfer
-import all TopologyByExample.Forcing.Constructible.DiamondStat
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A sentence for higher diamond
@@ -27,8 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.HighDiamond
 
-
-open PureDelta0 TransitiveModel SparseAgreementIn
+open PureDelta0 TransitiveModel
 
 /-- A sequence cofinal strictly below its cut. -/
 def Approachable (V : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=
@@ -52,11 +50,12 @@ private theorem regular_def :
   refine pureFormula_isRegularUncountable.of_iff fun T _ ρ _ ↦ ?_
   constructor
   · rintro ⟨ho, hc, ⟨_, hw, rfl⟩, hr⟩
-    refine ⟨⟨ho, fun b hb ⟨f, hf, hi⟩ ↦ hc b hb f hf hi⟩, hw, fun d hd f hf ht ↦ ?_⟩
+    refine ⟨⟨⟨ho, fun b hb ⟨f, hf, hi⟩ ↦ hc b hb f hf hi⟩, ho.isTransitive _ hw,
+      fun d hd f hf ht ↦ ?_⟩, hw⟩
     obtain ⟨b, hb, h⟩ := hr d hd f hf ht
     exact ⟨b, hb, fun x hx ↦ h x hx _ (apply_mem_codomain ht hx)
       (pair_apply_mem (isFunction_of_isFunc ht) ((dom_eq_of_isFunc ht).symm ▸ hx))⟩
-  rintro ⟨⟨ho, hc⟩, hw, hr⟩
+  rintro ⟨⟨⟨ho, hc⟩, -, hr⟩, hw⟩
   refine ⟨ho, fun b hb f hf hi ↦ hc b hb ⟨f, hf, hi⟩, ⟨_, hw, rfl⟩, fun d hd f hf ht ↦ ?_⟩
   obtain ⟨b, hb, h⟩ := hr d hd f hf ht
   exact ⟨b, hb, fun x hx y _ he ↦ apply_eq_of_mem (isFunction_of_isFunc ht) he ▸ h x hx⟩
@@ -82,8 +81,8 @@ private theorem restricted_def (w t : ℕ) :
 theorem sentence_exists : ∃ σ : ZFFormula, σ.IsSentence ∧
     ∀ V : Set ZFSet.{0}, ∀ [TransitiveModel V], Satisfies V σ ↔ HigherIn V := by
   refine MillerSyntax.closed (E := fun T w a _ _ _ _ ↦
-    ∃ b ∈ T, AlephAt T a b ∧ Restricted T w b)
-    (PureFormula.ex ((aleph_def 5 0).and (restricted_def 6 0))) HigherIn ?_
+    ∃ b ∈ T, PureFormula.AlephAt T a b ∧ Restricted T w b)
+    (PureFormula.ex ((PureFormula.alephAt 5 0).and (restricted_def 6 0))) HigherIn ?_
   intro V _
   constructor
   · rintro ⟨b, _, ⟨ho, hn, hm⟩, h⟩

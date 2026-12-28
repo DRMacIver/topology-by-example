@@ -5,11 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Layer028
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsNames
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.MartinAxiom.Centred
 
 /-!
 # Restricting a σ-centred order
@@ -55,8 +52,8 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {P : ForcingPoset N} {S A C X Y
 
 private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
     (hr : ∀ q ∈ P.P, ∃ r ∈ S, ∀ p ∈ S, P.Le q p → P.Le r p)
-    (hc : nsvIsSigmaCentredIn N P) : IsSigmaCentredIn N (suborder P S hm hs ht) := by
-  obtain ⟨c, hcm, hcf, h⟩ := hc
+    (hc : IsSigmaCentredIn N P) : IsSigmaCentredIn N (suborder P S hm hs ht) := by
+  obtain ⟨c, hcm, hcf, h⟩ := isSigmaCentredIn_iff_exists_colouring.mp hc
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hd : Definable2 N (fun n B ↦ ∀ p ∈ S, p ∈ B ↔ ZFSet.pair p n ∈ c) := by zfdef
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable hw (powersetIn_mem hm) hd
@@ -73,7 +70,7 @@ private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
     have hbn := he n hnw
     rw [apply_eq_of_mem hfn hn] at hbn
     refine ⟨hbs, fun F hF hfb hfin ↦ ?_⟩
-    obtain ⟨q, hq, hl⟩ := h n hnw F ((mem_nsvFinSubsetsIn P.P_mem).mpr
+    obtain ⟨q, hq, hl⟩ := h n hnw F ((mem_finSubsetsIn P.P_mem).mpr
       ⟨hF, (hfb.trans hbs).trans hs, hfin⟩) fun p hp ↦ (hbn p (hbs (hfb hp))).mp (hfb hp)
     obtain ⟨r, hsr, hrl⟩ := hr q hq
     exact ⟨r, hsr, fun p hp ↦ ZFSet.mem_inter.mpr
@@ -89,25 +86,25 @@ private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
 
 /-- The restricted order, with the description used for density and filter arguments. -/
 theorem restrict_order (ha : A ∈ N) (hc : C ∈ N) (hx : X ∈ N) (hy : Y ∈ N)
-    (hsc : nsvIsSigmaCentredIn N (nsvPoset N A C ha hc)) :
+    (hsc : IsSigmaCentredIn N (nsvPoset N A C ha hc)) :
     ∃ Q : ForcingPoset N, IsSigmaCentredIn N Q ∧
-      (∀ p, p ∈ Q.P ↔ ∃ F ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-        ∃ G ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
+      (∀ p, p ∈ Q.P ↔ ∃ F ∈ finSubsetsIn N (nsvTriplesIn N C),
+        ∃ G ∈ finSubsetsIn N (nsvTriplesIn N C),
           p = ZFSet.pair F G ∧ NSVDisjoint A F G ∧ Allowed X F ∧ Allowed Y G) ∧
       ∀ F G H J, ZFSet.pair F G ∈ Q.P → ZFSet.pair H J ∈ Q.P →
         (Q.Le (ZFSet.pair F G) (ZFSet.pair H J) ↔ H ⊆ F ∧ J ⊆ G) := by
   let P := nsvPoset N A C ha hc
-  let L := nsvFinSubsetsIn N (nsvTriplesIn N C)
+  let L := finSubsetsIn N (nsvTriplesIn N C)
   let S := ZFSet.sep (fun p ↦ ∃ F ∈ L, ∃ G ∈ L, p = ZFSet.pair F G ∧
     Allowed X F ∧ Allowed Y G) P.P
   have hT := nsvTriplesIn_mem hc
-  have hL : L ∈ N := nsvFinSubsetsIn_mem hT
+  have hL : L ∈ N := finSubsetsIn_mem hT
   have hx' := prod_mem hx omega_mem
   have hy' := prod_mem hy omega_mem
   have hm : S ∈ N := sep_mem_of_definable (by unfold Allowed; zfdef) P.P_mem
   have hs : S ⊆ P.P := ZFSet.sep_subset
   have ht : P.one ∈ S := by
-    have hz : ∅ ∈ L := (mem_nsvFinSubsetsIn hT).mpr
+    have hz : ∅ ∈ L := (mem_finSubsetsIn hT).mpr
       ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩
     exact ZFSet.mem_sep.mpr ⟨P.one_mem_P, ∅, hz, ∅, hz, rfl, ZFSet.empty_subset _,
       ZFSet.empty_subset _⟩
@@ -116,9 +113,9 @@ theorem restrict_order (ha : A ∈ N) (hc : C ∈ N) (hx : X ∈ N) (hy : Y ∈ 
   · intro q hq
     obtain ⟨F, hf, G, hg, rfl, hd⟩ := (mem_nsvPoset_P ha hc).mp hq
     have aux {Z U : ZFSet.{u}} (hz : Z ∈ N) (hu : U ∈ L) : U ∩ Z ∈ L := by
-      obtain ⟨hu, hs, hf⟩ := (mem_nsvFinSubsetsIn hT).mp hu
+      obtain ⟨hu, hs, hf⟩ := (mem_finSubsetsIn hT).mp hu
       have hi : U ∩ Z ⊆ U := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-      exact (mem_nsvFinSubsetsIn hT).mpr ⟨inter_mem hu hz, hi.trans hs,
+      exact (mem_finSubsetsIn hT).mpr ⟨inter_mem hu hz, hi.trans hs,
         isFiniteIn_of_subset (inter_mem hu hz) hu hi hf⟩
     have h1 := aux hx' hf
     have h2 := aux hy' hg

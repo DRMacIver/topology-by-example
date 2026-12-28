@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchMarks
-public import TopologyByExample.Forcing.Proper.Basic
+public import TopologyByExample.Forcing.Forces.Semantic
 
 /-!
 # Reading a putative injection by its name
@@ -35,7 +35,7 @@ theorem assignment_relation (hd : D ∈ M.carrier) (hi : I ∈ M.carrier)
     DefinablePred.bex_const TransitiveModel.trans hd
       (DefinablePred.bex_const TransitiveModel.trans hi
         ((Delta0Pred.isPair TransitiveModel.trans nonempty 1 0 3).toDefinable.and
-          ((definable3_forcesPairMem_public p ht).reindex
+          ((definable3_forcesPairMem p ht).reindex
             (fun | 0 => 2 | 1 => 1 | 2 => 0 | n => n))))
   refine ⟨_, pairSep_mem hdef p.P_mem (prod_mem hd hi), ?_⟩
   intro q hq b hb i hi'

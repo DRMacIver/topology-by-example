@@ -108,6 +108,13 @@ theorem second : Delta X := by sorry
     assert second.context_variables == ("[Alpha X] [Beta X] [Gamma X]",)
 
 
+def test_parse_lean_file_closes_part_of_a_compound_namespace(tmp_path):
+    path = tmp_path / "Example.lean"
+    path.write_text("namespace A.B.C\n\ntheorem one : True := trivial\n\nend C\n\nnamespace D\n\n"
+                    "theorem two : True := trivial\n\nend D\n\nend A.B\n\ntheorem three : True := trivial\n")
+    assert [d.name for d in parse_lean_file(path, lean_root=tmp_path).decls] == ["A.B.C.one", "A.B.D.two", "three"]
+
+
 def test_parse_lean_file_extracts_signatures_scopes_and_flags(tmp_path):
     lean_root = tmp_path / "lean"
     mod_file = lean_root / "TopologyByExample" / "Theorems" / "Sample.lean"

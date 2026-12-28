@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
-public import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Proper.Basic
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # Finite incidence in the language of set theory
@@ -27,7 +26,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 /-- Sets of the universe used for the certificate. -/
 abbrev Z := ZFSet.{0}

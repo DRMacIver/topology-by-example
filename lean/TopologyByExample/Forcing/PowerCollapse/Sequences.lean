@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Extensions with no new `ω₁`-sequences
@@ -39,21 +39,22 @@ structure NoNewAleph1Sequences (M N : Set ZFSet.{u}) [TransitiveModel M] : Prop 
   subset : M ⊆ N
   mem : ∀ Z ∈ M, ∀ f ∈ N, ZFSet.IsFunc (aleph1In M) Z f → f ∈ M
 
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
+theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
     ZFSet.pair x (apply f x) ∈ f :=
   pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
 /-- The graph of a function has at most as many elements as its domain. -/
-private theorem graph_le {N : Set ZFSet.{u}} [TransitiveModel N] {a b f : ZFSet.{u}} (ha : a ∈ N)
+theorem graph_le {N : Set ZFSet.{u}} [TransitiveModel N] {a b f : ZFSet.{u}} (ha : a ∈ N)
     (hf : f ∈ N) (hfb : ZFSet.IsFunc a b f) : HasInjectionIn N f a := by
   have hP : Definable2 N (fun x p ↦ ∃ y ∈ ran f, p = ZFSet.pair x y) :=
     (DefinablePred.bex_const trans (ran_mem hf) (PureDelta0.isPair 1 0 2).toDefinablePred).of_iff
       fun _ _ ↦ Iff.rfl
   obtain ⟨F, hF, hFf, h⟩ := exists_selector_of_definable ha hf hP fun x hx ↦
-    ⟨_, pair_apply hfb hx, apply f x, mem_ran.mpr ⟨x, pair_apply hfb hx⟩, rfl⟩
+    ⟨_, pair_apply_mem_of_isFunc hfb hx, apply f x,
+      mem_ran.mpr ⟨x, pair_apply_mem_of_isFunc hfb hx⟩, rfl⟩
   refine hasInjectionIn_of_hasSurjectionIn hf ha ⟨F, hF, hFf, fun p hp ↦ ?_⟩
   obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hfb.1 hp)
-  have hm := pair_apply hFf hx
+  have hm := pair_apply_mem_of_isFunc hFf hx
   obtain ⟨z, -, he⟩ := h x hx
   have hz := (ZFSet.pair_mem_prod.mp (hFf.1 hm)).2
   rw [he] at hz hm
@@ -86,10 +87,6 @@ private theorem exists_traces {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet
     ⟨_, (mem_powersetIn hB).mpr ⟨inter_mem (trans hF hT) hB,
       fun s hs ↦ (ZFSet.mem_inter.mp hs).2⟩, rfl⟩
 
-private theorem ran_subset {a b f : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) : ran f ⊆ b := fun _ hy ↦
-  let ⟨_, h⟩ := mem_ran.mp hy
-  (ZFSet.pair_mem_prod.mp (hf.1 h)).2
-
 private theorem surj_ran {N : Set ZFSet.{u}} {a b f : ZFSet.{u}} (hf : f ∈ N)
     (hfb : ZFSet.IsFunc a b f) : HasSurjectionIn N a (ran f) := by
   refine ⟨f, hf, ⟨fun p hp ↦ ?_, hfb.2⟩, fun y hy ↦ ?_⟩
@@ -98,13 +95,7 @@ private theorem surj_ran {N : Set ZFSet.{u}} {a b f : ZFSet.{u}} (hf : f ∈ N)
   · obtain ⟨x, h⟩ := mem_ran.mp hy
     exact ⟨x, (ZFSet.pair_mem_prod.mp (hfb.1 h)).1, h⟩
 
-private theorem small_of_countable {N : Set ZFSet.{u}} [TransitiveModel N] {a : ZFSet.{u}}
-    (ha : a ∈ N) (hc : IsCountableIn N a) :
-    HasInjectionIn N a (aleph1In N) :=
-  hasInjectionIn_trans ha omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
-
-private theorem omega_small {N : Set ZFSet.{u}} [TransitiveModel N] :
+theorem hasInjectionIn_omega_aleph1In {N : Set ZFSet.{u}} [TransitiveModel N] :
     HasInjectionIn N ZFSet.omega.{u} (aleph1In N) :=
   hasInjectionIn_of_subset omega_mem omega_subset_aleph1In
 
@@ -138,7 +129,7 @@ private theorem small_mem' (hY : Y ∈ N) (hZ : Z ∈ M) (hYZ : Y ⊆ Z)
   have he : Y = ran g := by
     ext y
     exact ⟨fun hy ↦ let ⟨n, _, h⟩ := hgs y hy
-      mem_ran.mpr ⟨n, h⟩, fun hy ↦ ran_subset hgf hy⟩
+      mem_ran.mpr ⟨n, h⟩, fun hy ↦ ran_subset_of_isFunc hgf hy⟩
   have hYM : Y ∈ M := he ▸ ran_mem hgM
   exact ⟨hYM, hasInjectionIn_of_hasSurjectionIn hYM aleph1In_mem ⟨g, hgM, hgf, hgs⟩⟩
 
@@ -185,7 +176,7 @@ theorem func_mem (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z �
 there. -/
 theorem countable_mem (hY : Y ∈ N) (hZ : Z ∈ M) (hYZ : Y ⊆ Z) (hc : IsCountableIn N Y) :
     Y ∈ M ∧ IsCountableIn M Y := by
-  have hs := small_of_countable hY hc
+  have hs := smallIn_of_isCountableIn hY hc
   have hYM := (h.small_mem hY hZ hYZ hs).1
   exact ⟨hYM, h.inj_down' hYM omega_mem (h.aleph1In_eq ▸ hs) hc⟩
 
@@ -198,7 +189,7 @@ theorem powersetIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) :
   exact hasInjectionIn_trans hx (h.subset ha) aleph1In_mem (hasInjectionIn_of_subset hx hxa) hs
 
 /-- The two models have the same functions from a countable set to a given set. -/
-private theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z ∈ M) :
+theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z ∈ M) :
     funsIn N a Z = funsIn M a Z := by
   ext x
   rw [mem_funsIn (h.subset ha) (h.subset hZ), mem_funsIn ha hZ]
@@ -206,7 +197,7 @@ private theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) 
 
 /-- The two models have the same subsets of `ω`. -/
 theorem powersetIn_omega_eq : powersetIn N ZFSet.omega = powersetIn M ZFSet.omega :=
-  h.powersetIn_eq omega_mem omega_small
+  h.powersetIn_eq omega_mem hasInjectionIn_omega_aleph1In
 
 /-- The two models have the same subsets of `ω₁`. -/
 theorem powersetIn_aleph1In_eq :
@@ -219,17 +210,17 @@ theorem powersetIn_aleph1In_eq :
 theorem omegaFunsIn_eq : omegaFunsIn N = omegaFunsIn M := by
   ext x
   rw [mem_omegaFunsIn, mem_omegaFunsIn]
-  exact ⟨fun ⟨hx, hf⟩ ↦ ⟨h.func_mem omega_mem omega_small omega_mem hx hf, hf⟩,
+  exact ⟨fun ⟨hx, hf⟩ ↦ ⟨h.func_mem omega_mem hasInjectionIn_omega_aleph1In omega_mem hx hf, hf⟩,
     fun ⟨hx, hf⟩ ↦ ⟨h.subset hx, hf⟩⟩
 
 /-- The two models have the same points of Cantor space. -/
 theorem cantorRealsIn_eq : cantorRealsIn N = cantorRealsIn M :=
-  h.funsIn_eq omega_mem omega_small (trans omega_mem (zfNat_mem_omega 2))
+  h.funsIn_eq omega_mem hasInjectionIn_omega_aleph1In (trans omega_mem (zfNat_mem_omega 2))
 
 private theorem powersetIn_binSeqs_eq : powersetIn N rndBinSeqs = powersetIn M rndBinSeqs :=
-  h.powersetIn_eq rndBinSeqs_mem (small_of_countable rndBinSeqs_mem isCountableIn_rndBinSeqs)
+  h.powersetIn_eq rndBinSeqs_mem (smallIn_of_isCountableIn rndBinSeqs_mem isCountableIn_rndBinSeqs)
 
-private theorem small_up (hs : HasInjectionIn M a (aleph1In M)) :
+theorem small_up (hs : HasInjectionIn M a (aleph1In M)) :
     HasInjectionIn N a (aleph1In N) :=
   h.aleph1In_eq ▸ h.up hs
 
@@ -328,7 +319,7 @@ theorem existsBinarySouslinTreeIn_iff :
       obtain ⟨α, hα, hf⟩ := hS.1 t ht
       have hα' : α ∈ aleph1In M := h.aleph1In_eq ▸ hα
       have htM := h.func_mem (trans h1 hα')
-        (small_of_countable (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα)) h2
+        (smallIn_of_isCountableIn (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα)) h2
         (trans hT ht) hf
       refine (mem_powersetIn (prod_mem h1 h2)).mpr ⟨htM, fun p hp ↦ ?_⟩
       obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
@@ -360,7 +351,7 @@ theorem closedPartitionIn_iff : ClosedPartitionIn N ↔ ClosedPartitionIn M := b
     obtain ⟨t, ht, htf, htT⟩ := exists_traces hK
     have hR := ran_mem ht
     have htr {T : ZFSet.{u}} (hT : T ∈ K) : ZFSet.pair T (T ∩ rndBinSeqs) ∈ t :=
-      htT T hT ▸ pair_apply htf hT
+      htT T hT ▸ pair_apply_mem_of_isFunc htf hT
     have hran {S : ZFSet.{u}} (hS : S ∈ ran t) : ∃ T ∈ K, S = T ∩ rndBinSeqs := by
       obtain ⟨T, hp⟩ := mem_ran.mp hS
       have hT := (ZFSet.pair_mem_prod.mp (htf.1 hp)).1
@@ -376,7 +367,7 @@ theorem closedPartitionIn_iff : ClosedPartitionIn N ↔ ClosedPartitionIn M := b
         exact (hK' x hx).unique ⟨hT₁, hxT⟩
           ⟨hT₂, inTreeBody_inter.mp (he ▸ inTreeBody_inter.mpr hxT)⟩
     obtain ⟨hRM, h1M⟩ := h.small_mem hR (powersetIn_mem rndBinSeqs_mem)
-      (h.powersetIn_binSeqs_eq ▸ ran_subset htf) (hasInjectionIn_trans hR hK aleph1In_mem
+      (h.powersetIn_binSeqs_eq ▸ ran_subset_of_isFunc htf) (hasInjectionIn_trans hR hK aleph1In_mem
         (hasInjectionIn_of_hasSurjectionIn hR hK (surj_ran ht htf)) h1)
     refine ⟨ran t, hRM, h1M, fun hc ↦ hu (isCountableIn_of_hasInjectionIn hK hR hinj (h.up hc)),
       fun S hS ↦ ?_, fun x hx ↦ ?_⟩
@@ -396,7 +387,7 @@ theorem existsQSetIn (hQ : ExistsQSetIn N) : ExistsQSetIn M := by
   obtain ⟨X, hX, hXu, hXC, hQ⟩ := hQ
   have h1 : aleph1In N ∈ N := aleph1In_mem
   obtain ⟨e, he, hef, hei⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hX hXu
-  have hsub : ran e ⊆ X := ran_subset hef
+  have hsub : ran e ⊆ X := ran_subset_of_isFunc hef
   have hR := ran_mem he
   have hunc : ¬ IsCountableIn N (ran e) := fun hc ↦ not_isCountableIn_aleph1In (M := N)
     (isCountableIn_of_hasInjectionIn h1 hR ⟨e, he, ⟨fun p hp ↦ by
@@ -411,11 +402,11 @@ theorem existsQSetIn (hQ : ExistsQSetIn N) : ExistsQSetIn M := by
   obtain ⟨t, ht, htf, htT⟩ := exists_traces hF
   have hT := ran_mem ht
   obtain ⟨hTM, hTc⟩ := h.countable_mem hT (powersetIn_mem rndBinSeqs_mem)
-    (h.powersetIn_binSeqs_eq ▸ ran_subset htf)
+    (h.powersetIn_binSeqs_eq ▸ ran_subset_of_isFunc htf)
     (isCountableIn_of_hasSurjectionIn hT hF (surj_ran ht htf) hFc)
   refine ⟨ran t, hTM, hTc, fun x hx ↦ (hFA x (hsub hx)).trans ⟨?_, ?_⟩⟩
   · rintro ⟨T, hT, hxT⟩
-    exact ⟨T ∩ rndBinSeqs, mem_ran.mpr ⟨T, htT T hT ▸ pair_apply htf hT⟩,
+    exact ⟨T ∩ rndBinSeqs, mem_ran.mpr ⟨T, htT T hT ▸ pair_apply_mem_of_isFunc htf hT⟩,
       inTreeBody_inter.mpr hxT⟩
   · rintro ⟨S, hS, hxS⟩
     obtain ⟨T, hp⟩ := mem_ran.mp hS

@@ -5,10 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Axioms.MeagreCovering
+public import TopologyByExample.Forcing.Ambient.Poset
+public import TopologyByExample.Forcing.CohenSymmetry.Coding
 public import TopologyByExample.OpenProblems.Resolved.InaccessibleModel
 public import TopologyByExample.OpenProblems.Resolved.ScheepersInaccessible
-public import TopologyByExample.Axioms.MeagreCovering
-public import TopologyByExample.Forcing.CohenSymmetry.Coding
 
 /-!
 # The regular limit continuum with matching, in the universe

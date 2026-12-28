@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Truth
-public import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.CoherentTree.Antichains
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 
 /-!
 # One node on every level of a Souslin tree
@@ -80,7 +77,7 @@ theorem IndexTree.pureFormula (k r w : ℕ) :
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {T : ZFSet.{u}}
 
 /-- A Souslin tree has no uncountable chain. -/
-private theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K T) {C f : ZFSet.{u}}
+theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K T) {C f : ZFSet.{u}}
     (hC : C ∈ K) (hf : f ∈ K) (hfT : ZFSet.IsFunc (aleph1In K) T f)
     (hd : ∀ α x, ZFSet.pair α x ∈ f → dom x = α) (hCκ : C ⊆ aleph1In K)
     (hc : ∀ α ∈ C, ∀ β ∈ C, ∀ x y, ZFSet.pair α x ∈ f → ZFSet.pair β y ∈ f → α ∈ β → x ⊆ y) :
@@ -105,8 +102,8 @@ private theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K
   -- two nodes below a common node are comparable
   have hbelow {s t x} (hs : s ∈ T) (ht' : t ∈ T) (hx : x ∈ T) (hsx : s ⊆ x) (htx : t ⊆ x) :
       s ⊆ t ∨ t ⊆ s :=
-    b3_souslin_compat_comparable hT hS ⟨x, hx, (b3SouslinTreePoset_le_iff hT hS).mpr ⟨hx, hs, hsx⟩,
-      (b3SouslinTreePoset_le_iff hT hS).mpr ⟨hx, ht', htx⟩⟩
+    souslin_compat_comparable hT hS ⟨x, hx, (souslinTreePoset_le_iff hT hS).mpr ⟨hx, hs, hsx⟩,
+      (souslinTreePoset_le_iff hT hS).mpr ⟨hx, ht', htx⟩⟩
   have hchain {s t} (hs : s ∈ B) (ht' : t ∈ B) : s ⊆ t ∨ t ⊆ s := by
     obtain ⟨hs, α, hα, x, hx, hαx, hsx⟩ := ZFSet.mem_sep.mp hs
     obtain ⟨ht', β, hβ, y, hy, hβy, hty⟩ := ZFSet.mem_sep.mp ht'
@@ -129,8 +126,8 @@ private theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K
     have h0 := hS.2.2.2.1 p hp _ hz
     have h1 := hS.2.2.2.1 p hp _ ho
     have hs {c} (h : insert (ZFSet.pair (dom p) c) p ∈ T) :
-        (b3SouslinTreePoset T hT hS).Le (insert (ZFSet.pair (dom p) c) p) p :=
-      (b3SouslinTreePoset_le_iff hT hS).mpr ⟨h, hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩
+        (souslinTreePoset T hT hS).Le (insert (ZFSet.pair (dom p) c) p) p :=
+      (souslinTreePoset_le_iff hT hS).mpr ⟨h, hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩
     by_cases h0B : insert (ZFSet.pair (dom p) ∅) p ∈ B
     · refine ⟨_, ZFSet.mem_sdiff.mpr ⟨h1, fun h1B ↦ ?_⟩, hs h1⟩
       have hne : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := zfNat_ne_of_ne (show 0 ≠ 1 by decide)
@@ -171,8 +168,8 @@ theorem exists_indexTree (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K T) :
       exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨_, ha, _, hb, rfl, h⟩⟩
   have hcomp {α β x y z} (hx : x ∈ T) (hy : y ∈ T) (hz : z ∈ T) (hαx : ZFSet.pair α x ∈ f)
       (hβy : ZFSet.pair β y ∈ f) (hαβ : α ∈ β) (hxz : x ⊆ z) (hyz : y ⊆ z) : x ⊆ y := by
-    have hle := @b3SouslinTreePoset_le_iff K _ T hT hS
-    rcases b3_souslin_compat_comparable hT hS ⟨z, hz, hle.mpr ⟨hz, hx, hxz⟩,
+    have hle := @souslinTreePoset_le_iff K _ T hT hS
+    rcases souslin_compat_comparable hT hS ⟨z, hz, hle.mpr ⟨hz, hx, hxz⟩,
       hle.mpr ⟨hz, hy, hyz⟩⟩ with h | h
     · exact h
     have hd : dom y ⊆ dom x := fun ξ hξ ↦ by

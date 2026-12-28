@@ -67,7 +67,7 @@ private theorem filter (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
 /-- Separation of all ground families with almost disjoint opposite traces. -/
 theorem separate (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
     (ha : A ∈ N) (hc : C ∈ N) (hi : I ∈ N) (hk : K ∈ N)
-    (hsc : nsvIsSigmaCentredIn N (nsvPoset N A C ha hc))
+    (hsc : IsSigmaCentredIn N (nsvPoset N A C ha hc))
     (hsub : I ⊆ ZFSet.prod (aleph1In N) (aleph1In N)) (h : Codes N A C I K)
     (hr : ∀ i j, ZFSet.pair i j ∈ R →
       ∃ b ∈ ZFSet.omega, ∀ n, ZFSet.pair i n ∈ K → ZFSet.pair j n ∈ K → n ∈ b) :
@@ -78,8 +78,8 @@ theorem separate (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
     obtain ⟨b, hb, h⟩ := hd i hi j hj
     exact ⟨b, hb, fun n h₁ h₂ ↦ h n h₂ h₁⟩
   obtain ⟨Q, hQ, hmem, hle⟩ := restrict_order ha hc hx hy hsc
-  let L := nsvFinSubsetsIn N (nsvTriplesIn N C)
-  have hL : L ∈ N := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hc)
+  let L := finSubsetsIn N (nsvTriplesIn N C)
+  have hL : L ∈ N := finSubsetsIn_mem (nsvTriplesIn_mem hc)
   let D i p := ∃ F ∈ L, ∃ G ∈ L, p = ZFSet.pair F G ∧
     (i ∈ X → Has i F) ∧ (i ∈ Y → Has i G)
   have hdef : Definable2 N D := by unfold D Has; zfdef

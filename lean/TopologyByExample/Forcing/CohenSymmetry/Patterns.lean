@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Rows
 public import TopologyByExample.Forcing.CohenSymmetry.Thinning
 
 /-!
@@ -41,7 +40,7 @@ theorem Large.same_two (h : Large M J) (hCH : CHIn M)
     DefinablePred.bex_const ht ha (DefinablePred.bex_const ht hb
       ((Delta0Pred.isPair ht hn 1 0 3).toDefinable.and
         (hr.reindex (fun | 0 => 2 | 1 => 1 | _ => 0))))
-  obtain ⟨K, hk, hl, he⟩ := h.same_set hCH (prod_mem ha hb) (countable_prod ha hb hc hd) defn
+  obtain ⟨K, hk, hl, he⟩ := h.same_set hCH (prod_mem ha hb) (isCountableIn_prod ha hb hc hd) defn
   refine ⟨K, hk, hl, fun i hi j hj a ha b hb ↦ ?_⟩
   have eq (i : ZFSet.{u}) : C i (ZFSet.pair a b) ↔ R i a b := by
     constructor

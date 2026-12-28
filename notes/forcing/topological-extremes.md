@@ -230,7 +230,7 @@ for O. This route needs no large cardinal.
 **Why pick PFA?** Seven answers leave a great deal undecided. In Model 6,
 even with the same seven successes, the [Nyikos–Soukup–Veličković compactum](../../content/spaces/nsv-gamma-n-compact/index.md)
 is separable and completely normal and fails countable tightness. Model 8
-already rules out [the tower used to build it](../../lean/TopologyByExample/Forcing/Examples/OCAModel.lean#L10195).
+already rules out [the tower used to build it](../../lean/TopologyByExample/Forcing/OCAZFC/Independence.lean#L36).
 PFA gives much broader theorems. It rules out S-spaces and makes every
 countably tight compact Hausdorff space sequential, as reviewed in
 [Dow, pp. 1–2](https://webpages.charlotte.edu/~adow/pfaSMoore.pdf).
@@ -711,8 +711,8 @@ and C. E was checked above.
 
 For T in both Miller and Laver use $2^{\aleph_1}=\mathfrak c=\aleph_2$.
 Over GCH, all stages have the $\aleph_2$ chain condition
-([Miller](../../lean/TopologyByExample/Forcing/Miller/ChainCondition.lean),
-[Laver](../../lean/TopologyByExample/Forcing/Examples/LaverModel.lean)).
+([Miller](../../lean/TopologyByExample/Forcing/ProperIteration/Iterands.lean),
+[Laver](../../lean/TopologyByExample/Forcing/Laver/Iteration.lean)).
 Inductively each stage has a dense presentation of size at most $\aleph_2$.
 Names for trees on a countable set need at most $\aleph_1$ conditions each,
 by using deciding antichains at the earlier stage. There are at most
@@ -739,13 +739,13 @@ corresponding choices and fill in unused indices arbitrarily.
 
 ### What changing the arithmetic buys
 
-In Models [1](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean#L4699)
-and [5a](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean#L3898)
+In Models [1](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean#L47)
+and [5a](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean#L60)
 use CH and diamond. The small cardinal characteristics and the Luzin set
 follow from CH. Diamond gives the tree. Both T and E hold since
 $2^{\aleph_1}>\mathfrak c$.
 
-For the Cohen models 2, 3 and [5b](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean#L3999)
+For the Cohen models 2, 3 and [5b](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean#L162)
 the first $\aleph_1$ Cohen reals form a Luzin set. A Borel meagre hull
 depends on only countably many coordinates, and all the other Cohen reals
 avoid it. The same support argument gives
@@ -754,23 +754,23 @@ the supports of $\aleph_1$ codes. The ground Souslin tree survives, since
 the product of Cohen forcing with the tree is ccc by the finite
 $\Delta$-system argument. A cofinal branch in a splitting tree would also
 give an uncountable antichain. The difference lies in T. In
-[2 and 3](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean#L4735)
+[2 and 3](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean#L82)
 the cube $2^{\omega_1}$ has size continuum. In 5b it is larger, and
 [$2^{\aleph_1}>\mathfrak c$ gives T](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-card-at-most-c-implies-sequentially-compact.md).
 
-In [6b](../../lean/TopologyByExample/Forcing/Examples/SuslinNSVModel.lean#L4720)
-and [7a](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7a.lean)
+In [6b](../../lean/TopologyByExample/Forcing/NSVTower/CentredModel.lean#L169)
+and [7a](../../lean/TopologyByExample/Forcing/MartinAxiom/CentredModel.lean)
 the $\sigma$-centred axiom with $\mathfrak c=\aleph_2$ gives W, C, R, M
 and [T](../../content/theorems/ma-sigma-centred-compact-t2-card-at-most-c-implies-sequentially-compact.md)
 as in the ground of the Souslin-tree extension. The tree refutes K and O.
-[Model 7b](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7b.lean#L7361)
+[Model 7b](../../lean/TopologyByExample/Forcing/Examples/StemForcing/Model.lean#L7361)
 keeps a tree and has $\mathfrak s=\mathfrak b=\aleph_2$, giving W and M.
 Now $2^{\aleph_1}>\mathfrak c$ gives E and T, so C fails.
 
 For R in 7b, any $\aleph_1$ meagre Borel codes occur by a bounded stage
 by ccc and finite supports. Use a fresh block of $\omega$ stages beyond
 it. Read one bit per stage, the parity of the first entry of the second
-stem. The [stage conditions](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7b.lean#L1763)
+stem. The [stage conditions](../../lean/TopologyByExample/Forcing/Examples/StemForcing/Model.lean#L1763)
 ensure both one-entry stems are available by surjectivity of the decoding,
 having an entry is dense, and stronger conditions preserve that entry.
 Given a condition on this block, pick a finite length beyond its support,
@@ -843,13 +843,13 @@ many points.
 * The forcing library supplies [simultaneous internal profiles for the four
   category models](../../lean/TopologyByExample/Forcing/Sacks/Model.lean),
   including [small splitting in A](../../lean/TopologyByExample/Forcing/FSRandom/Splitting.lean),
-  and separately [the Martin’s axiom model](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean)
-  and [the PFA model from a supercompact](../../lean/TopologyByExample/Forcing/Examples/PFAModel.lean).
+  and separately [the Martin’s axiom model](../../lean/TopologyByExample/Forcing/Cichon/FourModels.lean)
+  and [the PFA model from a supercompact](../../lean/TopologyByExample/Forcing/ProperForcingAxiom/Model.lean).
 * The first-order interpretations cover the [covering number](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean)
   and [uniformity number at $\aleph_1$ and the existence of a Luzin set](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean). The [joint consistency certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
   give opposite answers to T under hypotheses with the same two powers,
   and the four possible combinations of R and M with the same six failures.
-  The [bridge conventions](../../lean/TopologyByExample/Forcing/Bridge/Basic.lean)
+  The [bridge conventions](../../lean/TopologyByExample/Forcing/Certificates/Basic.lean)
   distinguish internal hypotheses from implications in the ambient theory.
 * The full table is a mathematical synthesis. The Dow–Tall and Judah–Shelah
   forcing constructions, the extra preservation and trace arguments above,

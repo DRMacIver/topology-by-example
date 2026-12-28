@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Preserve
 
 /-!
@@ -99,7 +101,7 @@ def Strong (p q : ZFSet.{u}) :=
   D.Keeps p q ∧ D.Tracks p q ∧ ∀ x ∈ D.X, D.Fits x p → D.Fits x q
 
 /-- The available finite lists. -/
-def lists := ZFSet.sep (fun p ↦ ∀ x ∈ p, D.Fits x p) (b3FinSubsetsIn V D.X)
+def lists := ZFSet.sep (fun p ↦ ∀ x ∈ p, D.Fits x p) (finSubsetsIn V D.X)
 
 /-- Exact admission criterion. -/
 theorem mem_lists : p ∈ D.lists ↔ p ⊆ D.X ∧ {x | x ∈ p}.Finite ∧ ∀ x ∈ p, D.Fits x p := by
@@ -108,7 +110,7 @@ theorem mem_lists : p ∈ D.lists ↔ p ⊆ D.X ∧ {x | x ∈ p}.Finite ∧ ∀
 /-- The list space is internal. -/
 theorem lists_mem : D.lists ∈ V := by
   have hc := D.pairs
-  exact sep_mem_of_definable (by unfold Fits Link; zfdef) (b3FinSubsetsIn_mem D.entries)
+  exact sep_mem_of_definable (by unfold Fits Link; zfdef) (finSubsetsIn_mem D.entries)
 
 /-- Each entry in a list belongs to the ground set. -/
 theorem entry (hp : p ∈ D.lists) (hx : x ∈ p) : x ∈ D.X := (D.mem_lists.mp hp).1 hx

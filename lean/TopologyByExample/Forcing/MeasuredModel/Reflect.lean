@@ -6,14 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
-public import TopologyByExample.Forcing.RandomGuess.Successor
-import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.MeasuredModel.Largest
+public import TopologyByExample.Forcing.TestSystems.Successor
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import TopologyByExample.Forcing.SuppliedRates.Hereditary
-import all TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # The iteration theorem for a point given at an early stage
@@ -34,7 +29,6 @@ universe u
 namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess PointKept
-open ProperIteration (prod_mem_submodel)
 open LaverHitting.Successor (stage)
 
 /-- The iterands from the stage `β₀` on have the one-step property for all points and all lengths,
@@ -74,7 +68,7 @@ theorem ar_values {V : CTM.{u}} {Q : ForcingPoset V.carrier} {K : Set ZFSet.{u}}
   have h𝒩 := hm'.arithClosed
   have hne := hm'.nonempty
   have hω := hm'.omega
-  have hωω := prod_mem_submodel hm'.model hω hω
+  have hωω := Model.prod_mem hm'.model hω hω
   have hD := sub_extend' hm hQ hK hDN
   obtain ⟨Γ, hΓ, hΓK⟩ := exists_genericSet hm hQ hK
   have h1 := ar_of_bdef hm' (R := fun j v _ _ _ ↦ ∃ t ∈ Γ, ∃ y ∈ ZFSet.prod ZFSet.omega ZFSet.omega,

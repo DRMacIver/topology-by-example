@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.TaggedRowsRepresented
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # The matrix extension has the row principle

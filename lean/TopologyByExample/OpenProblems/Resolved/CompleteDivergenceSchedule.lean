@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceNames
 public import TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Scheduling all requests from the final extension
@@ -96,7 +97,7 @@ theorem Schedule.often (S : Schedule M) (hG : IsGeneric (B.poset B.index_top) G)
   have hi := B.index_lt hγ
   have hk := Book.res_generic B.index_top hi (B.index_subset hi) hG
   obtain ⟨F, hf, hdom, hval⟩ := supported hγ hk (hxy hk X (by simp))
-  obtain ⟨δ, hδ, hβδ, hγδ⟩ := Book.exists_max hβ hγ
+  obtain ⟨δ, hδ, hβδ, hγδ⟩ := FilteredBook.exists_max hβ hγ
   obtain ⟨α, hα, hδα, ha⟩ := S.repeats F hf δ hδ
   have hγa : γ ⊆ α := fun _ h ↦ (isOrdinal_aleph2In.mem hα).isTransitive _ hδα (hγδ h)
   have hm := Book.domain_mono (B.index_lt hα) hi hγa

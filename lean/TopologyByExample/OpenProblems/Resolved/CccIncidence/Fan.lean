@@ -5,10 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # Choosing colours after deciding a row
@@ -63,18 +65,18 @@ theorem fans (hS : S ∈ M) (hT : IsBinarySouslinTreeIn M S) (hE : E ∈ M)
   have h0 : zfNat.{u} 0 ∈ M := trans omega_mem (zfNat_mem_omega 0)
   have hD : Definable2 M (Fan (aleph1In M) S E) := by
     unfold Definable2 Fan Settled Step
-    definable_terms
+    zfdef
   refine Singular.select_rel hS (funsIn_mem omega_mem hS) hD fun q hq ↦ ?_
   obtain ⟨a, ha, hqa⟩ := hT.1 q hq
   have haM := trans (aleph1In_mem (M := M)) ha
   have hP : Definable2 M (fun i r ↦ ZFSet.pair r (ZFSet.pair a i) ∈ E) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨r, hr, hqr, hs⟩ := hT.exists_settling hS haM
     (isCountableIn_of_mem_aleph1In ha) hP (fun _ _ y hy z hz hyz ↦ hm y hy z hz hyz _) hq
   have hR : Definable3 M (fun _ x y ↦ Step (aleph1In M) x y) := by
     unfold Definable3 Step
-    definable_terms
+    zfdef
   obtain ⟨f, hf, hff, hfr, hstep⟩ := exists_sequence_of_definable hS hr hR fun _ _ x hx ↦ by
     have hy := hT.2.2.2.1 x hx (zfNat 0) (zfNat_mem_iff.mpr (by decide))
     obtain ⟨b, hb, hxb⟩ := hT.1 x hx

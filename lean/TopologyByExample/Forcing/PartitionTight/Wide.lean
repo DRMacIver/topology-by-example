@@ -5,12 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import all TopologyByExample.Forcing.PartitionForcing.Different.Code
-import all TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Wide trees preserve lines
@@ -32,8 +38,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit PartitionForcing PartitionForcing.Different
-open ProperIteration (BoundedPoset Supplies prod_mem_submodel)
-open CreatureQSet (nat_mem)
+open ProperIteration (BoundedPoset Supplies)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J d f p q s t v x y D N θ : ZFSet.{u}} {m n : ℕ}
 
@@ -106,7 +111,7 @@ theorem sucSet_mem : sucSet.{u} ∈ V := by
 /-! ### Formulas for the orders -/
 
 /-- The tree with the code `x` has at least `k` immediate successors at `s`. -/
-def SplitF (J x k s : ZFSet.{u}) : Prop := ∃ f ∈ finSeqs Seqs.{u},
+def SplitF (J x k s : ZFSet.{u}) : Prop := ∃ f ∈ finSeqs natSeqs.{u},
   (∀ i ∈ k, ∃ v ∈ full.{u}, Keeps J x v ∧ ZFSet.pair i v ∈ f ∧ ZFSet.pair s v ∈ sucSet.{u}) ∧
     ∀ i ∈ k, ∀ j ∈ k, ∀ v ∈ full.{u}, Keeps J x v → ZFSet.pair i v ∈ f → ZFSet.pair j v ∈ f → i = j
 
@@ -150,9 +155,6 @@ private theorem splitF_iff (hw : IsWide V (treeOf J x)) (hs : s ∈ treeOf J x) 
   rintro ⟨_, -, _, -, h1, rfl, h2⟩
   exact zfNat_injective (h2.trans h1)
 
-private theorem mem_omega_of_mem (h : s ∈ zfNat.{u} n) : s ∈ ZFSet.omega :=
-  isOrdinal_omega.isTransitive.mem_trans h (zfNat_mem_omega n)
-
 private theorem forall_len (ht : t ∈ full.{u}) :
     (∀ i ∈ zfNat.{u} m, ZFSet.pair i t ∈ lenSet.{u}) ↔ m ≤ lh t := by
   constructor
@@ -160,7 +162,7 @@ private theorem forall_len (ht : t ∈ full.{u}) :
     by_contra hc
     exact lt_irrefl _ ((mem_lenSet ht).mp (h _ (zfNat_mem_iff.mpr (not_le.mp hc))))
   · intro h i hi
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hi)
+    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hi)
     exact (mem_lenSet ht).mpr ((zfNat_mem_iff.mp hi).trans_le h)
 
 private theorem boundF_iff (hw : IsWide V (treeOf J x)) :
@@ -254,7 +256,7 @@ private theorem orderF_iff (h : IsCoded V Q J) (hab : IsPrograms.{u} a b) (hy : 
       (hab n _).2.mpr rfl, _, zfNat_mem_omega (level n (treeOf J x)),
       (boundF_iff hwx).mpr (isBound_level hwx n), fun j hj hb ↦ ?_, fun t h7 h8 hl ↦ ?_,
       fun t h7 h8 hl ↦ ?_⟩
-    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem hj)
+    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hj)
       exact (zfNat_mem_iff.mp hj).not_ge (level_le ((boundF_iff hwx).mp hb))
     · rw [mem_lenSet h7] at hl
       exact (mem_treeOf.mp (hF.low t (mem_treeOf.mpr ⟨h7, h8⟩) (not_lt.mp hl))).2
@@ -279,10 +281,10 @@ theorem mem_orderSet (h : IsCoded V Q J) (hab : IsPrograms.{u} a b) :
 /-- The triples in the set of cones. -/
 theorem mem_coneSet (h : IsCoded V Q J) (ht : t ∈ full.{u}) :
     ZFSet.pair t (ZFSet.pair d q) ∈ coneSet Q.P Q.le J ↔
-      d ∈ Q.P ∧ q ∈ Q.P ∧ treeOf J d = cone (treeOf J q) t := by
-  have key : ConeF J t d q ↔ treeOf J d = cone (treeOf J q) t := by
+      d ∈ Q.P ∧ q ∈ Q.P ∧ treeOf J d = subtreeAt (treeOf J q) t := by
+  have key : ConeF J t d q ↔ treeOf J d = subtreeAt (treeOf J q) t := by
     rw [ZFSet.ext_iff]
-    simp only [mem_cone, mem_treeOf]
+    simp only [mem_subtreeAt, mem_treeOf]
     refine forall_congr' fun s ↦ ?_
     change (_ → (_ → _ ∧ (s ⊆ t ∨ t ⊆ s)) ∧ (_ ∧ (s ⊆ t ∨ t ⊆ s) → _)) ↔ _
     tauto
@@ -293,10 +295,10 @@ theorem mem_coneSet (h : IsCoded V Q J) (ht : t ∈ full.{u}) :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
     exact ⟨hd, hq, key.mp h3⟩
   · rintro ⟨hd, hq, h3⟩
-    have he : Q.Le d q := (h.le d hd q hq).mpr (h3 ▸ cone_sub)
+    have he : Q.Le d q := (h.le d hd q hq).mpr (h3 ▸ subtreeAt_subset)
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ht, he⟩, t, ht, _, he, d, hd, q, hq, rfl, rfl, key.mpr h3⟩
 
-private theorem finSeqs_mem' : finSeqs Seqs.{u} ∈ V :=
+private theorem finSeqs_mem' : finSeqs natSeqs.{u} ∈ V :=
   finSeqs_mem_of_mem (finSeqs_mem_of_mem omega_mem)
 
 /-- The set of orders belongs to the model. -/
@@ -308,8 +310,8 @@ theorem orderSet_mem (hJ : J ∈ V) : orderSet Q.P Q.le J (zfNat a) (zfNat b) �
   have h3 := sucSet_mem (V := V)
   have h4 := primSet_mem (V := V)
   have h5 := finSeqs_mem' (V := V)
-  have h6 : zfNat.{u} a ∈ V := nat_mem _
-  have h7 : zfNat.{u} b ∈ V := nat_mem _
+  have h6 : zfNat.{u} a ∈ V := zfNat_mem _
+  have h7 : zfNat.{u} b ∈ V := zfNat_mem _
   have hω := omega_mem (M := V)
   refine sep_mem_of_definable ?_ (prod_mem hω hl)
   unfold OrderF BoundF SplitF Keeps
@@ -334,17 +336,17 @@ theorem wide_mem_submodel (A : ArithModel V θ N) (hP : Q.P ∈ N) (hl : Q.le �
   have hp := A.prim
   have h6 := A.nat a
   have h7 := A.nat b
-  have hS : Seqs.{u} ∈ N :=
+  have hS : natSeqs.{u} ∈ N :=
     elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hω hω
-  have hF : finSeqs Seqs.{u} ∈ N :=
+  have hF : finSeqs natSeqs.{u} ∈ N :=
     elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hS hω
   have h1 : full.{u} ∈ N := by
     refine sep_mem_model hm hS (R := fun s ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u},
       ZFSet.pair n v ∈ s → ∀ a ∈ v, a ∈ n) (by bdef hne)
-  have h2 : lenSet.{u} ∈ N := sep_mem_model hm (prod_mem_submodel hm hω h1) (by bdef hne)
-  have h3 : sucSet.{u} ∈ N := sep_mem_model hm (prod_mem_submodel hm h1 h1) (by bdef hne)
-  refine ⟨sep_mem_model hm (prod_mem_submodel hm hω hl) ?_,
-    sep_mem_model hm (prod_mem_submodel hm h1 hl) ?_, h1, fun t ht ↦
+  have h2 : lenSet.{u} ∈ N := sep_mem_model hm (Model.prod_mem hm hω h1) (by bdef hne)
+  have h3 : sucSet.{u} ∈ N := sep_mem_model hm (Model.prod_mem hm h1 h1) (by bdef hne)
+  refine ⟨sep_mem_model hm (Model.prod_mem hm hω hl) ?_,
+    sep_mem_model hm (Model.prod_mem hm h1 hl) ?_, h1, fun t ht ↦
       elemSubmodel_countable_subset hm.mem hm.regular hm.omega hm.elem.2.2 h1
         (isCountableIn_of_subset full_mem (finSeqs_mem_of_mem omega_mem)
           (fun _ h ↦ full_sub h) isCountableIn_finSeqs_omega) ht⟩
@@ -383,7 +385,7 @@ private theorem fusing_fin (h : IsCoded V Q J) (hD : D ∈ V) (hDP : D ⊆ Q.P)
     (hdown : ∀ d ∈ D, ∀ r, Q.Le r d → r ∈ D) (hp : p ∈ Q.P)
     (hdense : ∀ r, Q.Le r p → ∃ d ∈ D, Q.Le d r) (n : ℕ) :
     ∃ q ∈ Q.P, Fuses n (treeOf J q) (treeOf J p) ∧ ∃ E : Set ZFSet.{u}, E.Finite ∧
-      (∀ d ∈ E, d ∈ D ∧ ∃ t ∈ full.{u}, treeOf J d = cone (treeOf J q) t) ∧
+      (∀ d ∈ E, d ∈ D ∧ ∃ t ∈ full.{u}, treeOf J d = subtreeAt (treeOf J q) t) ∧
         ∀ r, Q.Le r q → ∃ d ∈ E, ∃ r', Q.Le r' r ∧ Q.Le r' d := by
   have hJ := h.mem
   have hwp := h.wide p hp
@@ -417,7 +419,7 @@ private theorem fusing_fin (h : IsCoded V Q J) (hD : D ∈ V) (hDP : D ⊆ Q.P)
       exact ⟨t, h1 ht, h2, h3⟩
   obtain ⟨hq, hqU⟩ := h.code U hU.wide
   refine ⟨codeOf J U, hq, hqU.symm ▸ ⟨hU.sub, hU.low, hU.thick⟩,
-    (fun t ↦ codeOf J (cone U t)) '' {t | t ∈ U ∧ lh t = l},
+    (fun t ↦ codeOf J (subtreeAt U t)) '' {t | t ∈ U ∧ lh t = l},
     Set.Finite.image _ ((finite_level l).subset fun t ht ↦
       ⟨hU.wide.sub ht.1, ht.2⟩), ?_, fun r hr ↦ ?_⟩
   · rintro _ ⟨t, ⟨ht, hl⟩, rfl⟩
@@ -430,8 +432,8 @@ private theorem fusing_fin (h : IsCoded V Q J) (hD : D ∈ V) (hDP : D ⊆ Q.P)
     obtain ⟨t, ht, -, hl⟩ := hwr.exists_above hwr.empty_mem (n := l) (lh_empty ▸ Nat.zero_le _)
     obtain ⟨h1, h2⟩ := h.code _ (hU.wide.cone (hrU ht))
     obtain ⟨h3, h4⟩ := h.code _ (hwr.cone ht)
-    exact ⟨_, ⟨t, ⟨hrU ht, hl⟩, rfl⟩, _, (h.le _ h3 r hrP).mpr (h4.symm ▸ cone_sub),
-      (h.le _ h3 _ h1).mpr (by rw [h4, h2]; exact cone_mono hrU)⟩
+    exact ⟨_, ⟨t, ⟨hrU ht, hl⟩, rfl⟩, _, (h.le _ h3 r hrP).mpr (h4.symm ▸ subtreeAt_subset),
+      (h.le _ h3 _ h1).mpr (by rw [h4, h2]; exact subtreeAt_mono hrU)⟩
 
 /-- **The forcing with wide trees allows fusion.** -/
 theorem IsCoded.fusing (h : IsCoded V Q J) (hab : IsPrograms.{u} a b) :
@@ -467,7 +469,7 @@ theorem supplies_wide_preservesLines (M : CTM.{u}) {κ C Ω B X : ZFSet.{u}} (h�
       ArithModel W θ N → X ∈ N → nodeCode M ∈ N) :
     Supplies (wideSpec M hκ ho) fun N Q ↦ PreservesLines N.carrier Q C Ω B X := by
   obtain ⟨a, b, hab⟩ := exists_programs.{u}
-  refine supplies_niceSpec _ hκ ho fun N hN ↦ ?_
+  refine BoundedPoset.supplies _ hκ ho fun N hN ↦ ?_
   have h := isCoded (isInjection_nodeCode M) (nodeCode_mem M) hN
   exact preservesLines_of_fusing (h.fusing hab) fun θ N' A hP hl hXN ↦
     wide_mem_submodel A hP hl (hX _ θ N' A hXN)

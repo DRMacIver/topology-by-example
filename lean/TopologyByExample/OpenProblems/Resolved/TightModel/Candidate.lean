@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Mandate
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.OpenProblems.Resolved.TightModel.PicSyntax
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # Choosing an order by its forced effect

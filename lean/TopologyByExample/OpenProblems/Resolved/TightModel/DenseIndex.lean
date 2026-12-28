@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Reflect
 public import TopologyByExample.OpenProblems.Resolved.TightModel.StationaryMarks
 import TopologyByExample.Forcing.LaverHitting.Names
-import TopologyByExample.Forcing.Proper.CountableGeneric
 
 /-!
 # Numbering a predense family from inside a ground submodel

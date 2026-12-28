@@ -5,10 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.Resolved.LeastUniverse
 public import TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable
+public import TopologyByExample.Theorems.BelowMeasurable
 import TopologyByExample.OpenProblems.Resolved.MeasurableIndependence
 
 /-!

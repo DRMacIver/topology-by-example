@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile
 
-private theorem splittingKeeps : MeasuredModel.SplittingKeeps.{u} :=
+theorem splittingKeeps : MeasuredModel.SplittingKeeps.{u} :=
   ⟨fun _ _ _ h ↦ MeasuredQSet.keepsValues h, fun _ _ _ h ↦ PointKept.keepsPoints h⟩
 
 /-- It is consistent that `𝔰 = cov(ℳ) = ℵ₁ < 𝔟, 𝔡, non(ℳ)` with `2^ℵ₁ = 𝔠`, and that there are an

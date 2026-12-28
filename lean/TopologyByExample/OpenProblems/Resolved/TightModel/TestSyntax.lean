@@ -78,7 +78,7 @@ theorem def_safe : Definable3 V (fun W b H ↦
   unfold Centered.Safe Frequent tuples Passes
   zfdef [D.def_tests, def_fin (V := V), def_funcs (V := V)]
   all_goals first
-    | exact fun _ h ↦ b3FinSubsetsIn_mem h
+    | exact fun _ h ↦ finSubsetsIn_mem h
     | exact fun _ ha _ hb ↦ D.tests_mem ha hb
     | exact fun _ ha _ hb ↦ funsIn_mem ha hb
 

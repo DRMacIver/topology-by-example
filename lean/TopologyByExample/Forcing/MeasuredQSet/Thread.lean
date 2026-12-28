@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.Fuse
 public import TopologyByExample.Forcing.MeasuredQSet.GoodArith
+public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PointKept.Fix
-import TopologyByExample.Forcing.RandomGuess.Merge
-import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # The limit of a sequence of good steps
@@ -242,14 +238,14 @@ theorem generic (t : Thread h δ y W a K e w σ G) :
   have hne := h.model.nonempty
   obtain ⟨a, haN, ha⟩ := hN.pick (sep_mem_model hN hdN (R := fun a ↦ ∀ x ∈ tset (σ (n + 1)).S,
     ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x) → x ∈ a) (by bdef hne))
-    ⟨a, ZFSet.mem_sep.mpr ⟨ha, fun x hx h1 ↦ hva (mem_cone.mpr ⟨hx, h1.imp
+    ⟨a, ZFSet.mem_sep.mpr ⟨ha, fun x hx h1 ↦ hva (mem_subtreeAt.mpr ⟨hx, h1.imp
       (fun h _ h' ↦ h _ h') fun h _ h' ↦ h _ h'⟩)⟩⟩
   obtain ⟨ha, hSa⟩ := ZFSet.mem_sep.mp ha
   have hcC := cone_mem_conds h.sub h.valid hrC hvr
-  refine ⟨a, ZFSet.mem_inter.mpr ⟨ha, haN⟩, cone r v, hcC,
-    (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hrC, cone_sub⟩,
+  refine ⟨a, ZFSet.mem_inter.mpr ⟨ha, haN⟩, subtreeAt r v, hcC,
+    (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hrC, subtreeAt_subset⟩,
     (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hds ha, fun x hx ↦ ?_⟩⟩
-  obtain ⟨hx, hxv⟩ := mem_cone.mp hx
+  obtain ⟨hx, hxv⟩ := mem_subtreeAt.mp hx
   exact hSa x (hrS hx) (hxv.imp (fun h _ h' ↦ h h') fun h _ h' ↦ h h')
 
 /-- **No condition below the limit decides a bad test** for a name in the submodel, from some place
@@ -273,9 +269,9 @@ theorem not_bad_row (t : Thread h δ y W a K e w σ G) {R : ZFSet.{u}} (hR : R �
   have hSc := ((mem_conds_of_valid h.sub h.valid).mp (t.stage_mem (n + 1))).2
   have hcp := cone_mem_conds h.sub h.valid hpC hvp
   have h1 := hRr.down ((poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcp,
-    cone_mem_conds h.sub h.valid (t.stage_mem (n + 1)) huS, fun x hx ↦ mem_cone.mpr
-      ⟨t.sub _ (hpq (mem_cone.mp hx).1), (mem_cone.mp hx).2⟩⟩) hs'.2
-  have h2 := hRr.down ((poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcp, hpC, cone_sub⟩) hs
+    cone_mem_conds h.sub h.valid (t.stage_mem (n + 1)) huS, fun x hx ↦ mem_subtreeAt.mpr
+      ⟨t.sub _ (hpq (mem_subtreeAt.mp hx).1), (mem_subtreeAt.mp hx).2⟩⟩) hs'.2
+  have h2 := hRr.down ((poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcp, hpC, subtreeAt_subset⟩) hs
   obtain rfl := encode_injective (zfNat_injective (hRr.unique h1 h2))
   exact hF.not_bad_row (fixes_fixedPts t.fix T) (thins_bigIn t.thins T)
     (node_mem_tset.mp (hpq hvp)) hm (((t.good n).iff _ _ _).mpr hs')

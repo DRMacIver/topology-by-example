@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
-public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Extending coding conditions inside a countable submodel
@@ -155,25 +155,26 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
   have hR : Definable3 V R := by unfold R Reaches Decided Follows Ev; zfdef [hh, hf]
   have hmono {m w i j} (hij : i ∈ j) (hj : j ∈ aleph1In V) (h : R m w i) : R m w j := by
     obtain ⟨r, hr, h₁, h₂, h₃⟩ := h
-    exact ⟨r, hr, h₁, h₂, ev_iff.mpr (S.index_mono hj (.inr hij) (ev_iff.mp h₃))⟩
+    exact ⟨r, hr, h₁, h₂, ev_iff.mpr (S.coding.index_mono hj (.inr hij) (ev_iff.mp h₃))⟩
   have hstep (m : ℕ) : ∃ i ∈ aleph1In V, ∀ w ∈ powersetIn V (zfNat.{u} m), R (zfNat m) w i := by
     have hmV : zfNat.{u} m ∈ V := trans hω (zfNat_mem_omega m)
     have hPm := powersetIn_mem hmV
-    obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) hPm
+    obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) hPm
       (countable_of_size hPm (size_subsets m)) (R := R (zfNat m)) (by zfdef [hR]) fun w hw ↦ by
         obtain ⟨hwV, hwm⟩ := (mem_powersetIn hmV).mp hw
         obtain ⟨r, hr, hrp, hrF, hrD, hrw⟩ := h m w ((mem_powersetIn hω).mpr ⟨hwV, fun k hk ↦
           isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hwm hk)⟩) hwm
-        obtain ⟨q, hq, hqr, hqF, hql⟩ := S.exists_decide hr hF hl hFm
+        obtain ⟨q, hq, hqr, hqF, hql⟩ := S.coding.exists_decide hr hF hl hFm
         obtain ⟨i, hi, hiq⟩ := (S.mem_iff.mp hq).2.2.2.2.1
-        exact ⟨i, hi, q, hq, ⟨fun _ h ↦ hrp (hqr h), fun k hk ↦ hqF k hk (hrF k hk),
+        exact ⟨i, hi, q, hq, ⟨fun _ h ↦ hrp (hqr h), fun k hk ↦ hqF k
+            (isOrdinal_omega.isTransitive _ (zfNat_mem_omega _) (hFm hk)) (fun _ ↦ hk) (hrF k hk),
           fun t ht htq ↦ hrD t ht fun _ h ↦ hqr (htq h), fun k hk hkF hkp ↦
             ⟨fun h ↦ ((hrw k hk hkF hkp).1 h).mono hqr, fun h ↦ ((hrw k hk hkF hkp).2 h).mono hqr⟩⟩,
           ev_iff.mpr hql, hiq⟩
     exact ⟨α, hα, fun w hw ↦ by
       obtain ⟨i, hi, h⟩ := hb w hw
       exact hmono hi hα h⟩
-  obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) hω isCountableIn_omega
+  obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) hω isCountableIn_omega
     (R := fun m i ↦ ∀ w ∈ powersetIn V ZFSet.omega.{u}, w ⊆ m → R m w i)
     (by have := powersetIn_mem hω; zfdef [hR]) fun m hm ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm

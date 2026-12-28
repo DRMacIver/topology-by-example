@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.PairSelector
+public import TopologyByExample.Forcing.Combinatorics.DiamondCH
+public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Combinatorics.DiamondStar
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.LimitRelations
+import TopologyByExample.Forcing.Square.ChainStep
 
 /-!
 # A coherent Souslin tree from diamond
@@ -89,7 +87,7 @@ theorem Bin.mem_of_subset (hx : Bin α x) (hy : Bin β y) (h : x ⊆ y) (hξ : �
 /-- Domains of a binary sequence are unique. -/
 theorem Bin.dom_eq (hx : Bin α x) : dom x = α := dom_eq_of_isFunc hx
 
-private theorem mem_cut (hx : Bin α x) :
+theorem mem_cut (hx : Bin α x) :
     ZFSet.pair ξ b ∈ restrictBin x β ↔ ZFSet.pair ξ b ∈ x ∧ ξ ∈ β := by
   rw [mem_restrictBin]
   constructor
@@ -121,7 +119,7 @@ private theorem Near.union (hx : Near x w) (hy : Near y w) (hz : z ⊆ x ∪ y) 
 private theorem near_left (hx : Bin α x) (hu : Bin β u) (hw : Bin γ w) (h : α ⊆ β)
     (hxw : Near x w) (huw : Near u w) : Near x u := by
   have hf : Set.Finite {z | z ∈ x ∧ z ∈ w ∧ z ∉ u} := by
-    refine CohenSymmetry.finite_relation huw
+    refine finite_of_relation huw
       (fun p q ↦ ∃ ξ b c, p = ZFSet.pair ξ b ∧ q = ZFSet.pair ξ c ∧ q ∈ x) ?_ ?_
     · rintro _ - _ _ ⟨ξ, b, c, rfl, rfl, hc⟩ ⟨η, b', c', he, rfl, hc'⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -143,60 +141,47 @@ private theorem near_iff (hx : x ∈ M) (hw : w ∈ M) : IsFiniteIn M (x \ w) �
     exact ZFSet.mem_sdiff
   constructor
   · intro h
-    have := CohenSymmetry.finite_out h
+    have := IsFiniteIn.finite h
     rwa [he] at this
-  exact fun h ↦ CohenSymmetry.finite_in (sdiff_mem hx hw) (he ▸ h)
+  exact fun h ↦ isFiniteIn_of_finite (sdiff_mem hx hw) (he ▸ h)
 
 private theorem near_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Near (ρ i) (ρ j)) :=
   (PPointLimit.def_sdiff (V := M) (R := fun ρ ↦ IsFiniteIn M (ρ 0))
     definable1_isFiniteIn i j).of_iff fun _ hρ ↦ near_iff (hρ i) (hρ j)
 
-private theorem two_mem : zfNat.{u} 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
-
-private theorem bin_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Bin (ρ i) (ρ j)) :=
-  ((delta0Pred_isFunc (two_mem (M := M))).toDefinable.reindex
+theorem bin_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Bin (ρ i) (ρ j)) :=
+  ((delta0Pred_isFunc (zfNat_two_mem (M := M))).toDefinable.reindex
     (fun | 0 => i | _ => j)).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Membership in the set of countable binary sequences. -/
 theorem mem_binSeqsIn : x ∈ binSeqsIn M ↔ x ∈ M ∧ ∃ α ∈ aleph1In M, Bin α x := by
   unfold binSeqsIn
-  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem aleph1In_mem two_mem)]
+  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem aleph1In_mem zfNat_two_mem)]
   refine ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun ⟨h, α, hα, hx⟩ ↦ ⟨⟨h, fun z hz ↦ ?_⟩, α, hα, hx⟩⟩
   obtain ⟨ξ, hξ, b, hb, rfl⟩ := hx.cases hz
   exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_aleph1In.isTransitive.mem_trans hξ hα, hb⟩
 
-/-- A definable injective total relation into a countable set shows countability. -/
-theorem countable_of_relation {P Q : ZFSet.{u}} (hP : P ∈ M) (hQ : Q ∈ M)
-    (hc : IsCountableIn M Q) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
-    (ht : ∀ p ∈ P, ∃ q ∈ Q, R p q) (hi : ∀ p ∈ P, ∀ p' ∈ P, ∀ q ∈ Q, R p q → R p' q → p = p') :
-    IsCountableIn M P := by
-  obtain ⟨F, hF, hf, hs⟩ := exists_selector_of_definable hP hQ hR ht
-  refine isCountableIn_of_hasInjectionIn hP hQ ⟨F, hF, hf, ?_⟩ hc
-  intro p hp p' hp' q hq h h'
-  have e := apply_eq_of_mem (isFunction_of_isFunc hf) h
-  have e' := apply_eq_of_mem (isFunction_of_isFunc hf) h'
-  exact hi p hp p' hp' q hq (e ▸ hs p hp) (e' ▸ hs p' hp')
-
 /-! ### Splicing -/
 
-private def splice (β v y : ZFSet.{u}) : ZFSet.{u} := v ∪ (y \ restrictBin y β)
+/-- The sequence `y` with its values below `β` replaced by `v`. -/
+@[expose] def splice (β v y : ZFSet.{u}) : ZFSet.{u} := v ∪ (y \ restrictBin y β)
 
-private theorem mem_splice (hy : Bin γ y) : ZFSet.pair ξ b ∈ splice β v y ↔
+theorem mem_splice (hy : Bin γ y) : ZFSet.pair ξ b ∈ splice β v y ↔
     ZFSet.pair ξ b ∈ v ∨ (ZFSet.pair ξ b ∈ y ∧ ξ ∉ β) := by
   rw [splice, ZFSet.mem_union, ZFSet.mem_sdiff, mem_cut hy]
   tauto
 
-private theorem splice_mem (hv : v ∈ M) (hy : y ∈ M) (hβ : β ∈ M) : splice β v y ∈ M :=
+theorem splice_mem (hv : v ∈ M) (hy : y ∈ M) (hβ : β ∈ M) : splice β v y ∈ M :=
   union_mem hv (sdiff_mem hy (restrictBin_mem hy hβ))
 
-private theorem splice_subset : splice β v y ⊆ v ∪ y := by
+theorem splice_subset : splice β v y ⊆ v ∪ y := by
   intro z hz
   rw [splice, ZFSet.mem_union, ZFSet.mem_sdiff] at hz
   exact ZFSet.mem_union.mpr (hz.imp_right And.left)
 
 private theorem subset_splice : v ⊆ splice β v y := fun _ hz ↦ ZFSet.mem_union.mpr (Or.inl hz)
 
-private theorem splice_bin (hv : Bin β v) (hy : Bin γ y) (h : β ⊆ γ) :
+theorem splice_bin (hv : Bin β v) (hy : Bin γ y) (h : β ⊆ γ) :
     Bin γ (splice β v y) := by
   refine .mk (fun z hz ↦ ?_) (fun ξ hξ ↦ ?_) fun ξ b c hb hc ↦ ?_
   · rcases ZFSet.mem_union.mp (splice_subset hz) with hz | hz
@@ -239,12 +224,12 @@ private theorem lower_countable {r : ZFSet.{u}} (hα : α ∈ aleph1In M) (hr : 
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have ha := ht aleph1In_mem hα
-  have hA := prod_mem ha (two_mem (M := M))
+  have hA := prod_mem ha (zfNat_two_mem (M := M))
   have hAc : IsCountableIn M (ZFSet.prod α (zfNat.{u} 2)) :=
-    isCountableIn_prod ha two_mem (isCountableIn_of_mem_aleph1In hα)
-      (hasInjectionIn_of_subset two_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
-  let F := nsvFinSubsetsIn M (ZFSet.prod α (zfNat.{u} 2))
-  have hF : F ∈ M := nsvFinSubsetsIn_mem hA
+    isCountableIn_prod ha zfNat_two_mem (isCountableIn_of_mem_aleph1In hα)
+      (hasInjectionIn_of_subset zfNat_two_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
+  let F := finSubsetsIn M (ZFSet.prod α (zfNat.{u} 2))
+  have hF : F ∈ M := finSubsetsIn_mem hA
   let R (x p : ZFSet.{u}) := ∃ β ∈ α, ∃ v ∈ binSeqsIn M, ∃ a ∈ F, p = ZFSet.pair β a ∧
     ZFSet.pair β v ∈ r ∧ Bin β x ∧ (∀ z ∈ a, z ∈ x ∧ z ∉ v) ∧ ∀ z ∈ x, z ∉ v → z ∈ a
   have hR : Definable2 M R := by
@@ -257,13 +242,13 @@ private theorem lower_countable {r : ZFSet.{u}} (hα : α ∈ aleph1In M) (hr : 
               (DefinablePred.mem hn 0 1)))))))))).of_iff fun _ _ ↦ Iff.rfl
   refine countable_of_relation (lower_mem ha hr) (prod_mem ha hF)
     (isCountableIn_prod ha hF (isCountableIn_of_mem_aleph1In hα)
-      (isCountableIn_nsvFinSubsetsIn hA hAc)) hR ?_ ?_
+      (isCountableIn_finSubsetsIn hA hAc)) hR ?_ ?_
   · intro x hx
     obtain ⟨hx, β, hβ, v, hv, hr, hb, hnear⟩ := ZFSet.mem_sep.mp hx
     have hxM := ht binSeqsIn_mem hx
     have hvM := ht binSeqsIn_mem hv
     have h : x \ v ∈ F := by
-      refine (mem_nsvFinSubsetsIn hA).mpr ⟨sdiff_mem hxM hvM, fun z hz ↦ ?_,
+      refine (mem_finSubsetsIn hA).mpr ⟨sdiff_mem hxM hvM, fun z hz ↦ ?_,
         (near_iff hxM hvM).mpr hnear⟩
       obtain ⟨ξ, hξ, b, hb', rfl⟩ := hb.cases (ZFSet.mem_sdiff.mp hz).1
       exact ZFSet.pair_mem_prod.mpr
@@ -324,7 +309,7 @@ private theorem exists_limit_branch {f : ZFSet.{u} → ZFSet.{u}} {P D : ZFSet.{
   obtain ⟨e, he, hes⟩ := exists_surjection_omega_of_isCountableIn hP hP (fun _ h ↦ h) hPc
     ⟨_, hfP h0⟩
   replace he := (mem_funsIn omega_mem hP).mp he
-  have h2 := two_mem (M := M)
+  have h2 := zfNat_two_mem (M := M)
   let R (k x y : ZFSet.{u}) : Prop := (∀ z ∈ x, z ∈ y) ∧ ∃ v ∈ P, ZFSet.pair k v ∈ e ∧
     ∃ β ∈ α, Bin β v ∧ ∃ γ ∈ α, Bin γ y ∧ (∀ ξ ∈ β, ξ ∈ γ) ∧ ∃ d ∈ D, ∀ z ∈ d, z ∈ v ∨
       (z ∈ y ∧ ¬ ∃ ξ ∈ β, ∃ b ∈ zfNat.{u} 2, z = ZFSet.pair ξ b)
@@ -501,22 +486,13 @@ private theorem guess_def (hD : D ∈ M) (he : e ∈ M) (i j k : ℕ) :
           ((Delta0Pred.pair_mem_const ht hn hD (i + 2) 0).toDefinable.and
             (DefinablePred.mem hn 1 0)))))).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem limit_def (i : ℕ) : DefinablePred M (fun ρ ↦ IsLimitOrdinal (ρ i)) := by
-  have ht := TransitiveModel.trans (M := M)
-  have hn := TransitiveModel.nonempty (M := M)
-  refine ((Delta0Pred.isOrdinal ht hn i).and ((Delta0Pred.isEmpty ht hn i).not.and
-    (Delta0Pred.ball ht i (Delta0Pred.bex ht (i + 1)
-      (Delta0Pred.isSucc ht hn 1 0))))).toDefinable.of_iff fun ρ _ ↦ ?_
-  exact and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall_congr' fun β ↦
-    imp_congr_right fun _ ↦ ⟨fun ⟨s, hs, h⟩ ↦ h ▸ hs, fun hs ↦ ⟨insert β β, hs, rfl⟩⟩
-
 private theorem good_def (hD : D ∈ M) (he : e ∈ M) : Definable3 M (Good M D e) := by
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have hb := binSeqsIn_mem (M := M)
   exact ((bin_def 0 2).and ((DefinablePred.ball ht 0 (DefinablePred.ball_const ht hb
     ((Delta0Pred.pair_mem ht hn 1 0 3).toDefinable.imp (near_def 0 4)))).and
-    ((limit_def 0).imp ((DefinablePred.ball_const ht hb
+    ((definablePred_isLimitOrdinal 0).imp ((DefinablePred.ball_const ht hb
       ((below_def.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).imp
         (DefinablePred.bex_const ht hb ((guess_def hD he 2 3 0).and
           ((DefinablePred.ball ht 0 (DefinablePred.mem hn 0 2)).or
@@ -782,7 +758,7 @@ theorem diamondIn_exists_merging_souslin (h : DiamondIn M) :
   · obtain ⟨htM, α, hα, hb', h⟩ := (hWm t).mp htW
     rw [hb'.dom_eq]
     have hs := isLimitOrdinal_aleph1In.2.2 α hα
-    refine (hWm _).mpr ⟨insert_mem (pair_mem (ht h1 hα) (ht two_mem hb)) htM, _, hs,
+    refine (hWm _).mpr ⟨insert_mem (pair_mem (ht h1 hα) (ht zfNat_two_mem hb)) htM, _, hs,
       insert_bin_isFunc (ho.mem hα) hb' hb, ?_⟩
     refine ((Set.finite_singleton (ZFSet.pair α b)).union
       (h.trans (hfn hs hα fun _ h ↦ ZFSet.mem_insert_of_mem _ h))).subset ?_
@@ -793,7 +769,7 @@ theorem diamondIn_exists_merging_souslin (h : DiamondIn M) :
     exact ⟨_, (hWm _).mpr ⟨splice_mem htM (ht hB (hf β hβ).1) (ht h1 hα), β, hβ, hs,
       (hn.trans (hfn hβ hα h)).union (near_of_subset fun _ h ↦ h) splice_subset⟩,
       hs.dom_eq, subset_splice⟩
-  · obtain ⟨A', hA', hAA', hm⟩ := exists_maxAntichain_extending hW hWB he hei hA hAW hAa
+  · obtain ⟨A', hA', hAA', hm⟩ := exists_maxAntichain_extending hW hA hAW hAa
     obtain ⟨hC, hCc⟩ := exists_sealing_club hW hWB (fun _ ↦ hlc) he hei hA' hm
     let X := ZFSet.sep (fun ξ ↦ ∃ a ∈ A', ZFSet.pair a ξ ∈ e) (aleph1In M)
     have hX : X ∈ M := sep_mem_of_definable ((DefinablePred.bex_const ht hA'

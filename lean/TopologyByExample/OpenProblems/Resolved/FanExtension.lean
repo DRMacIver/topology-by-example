@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Preservation.NiceNames
 public import TopologyByExample.OpenProblems.Resolved.FanStable
 
 /-!

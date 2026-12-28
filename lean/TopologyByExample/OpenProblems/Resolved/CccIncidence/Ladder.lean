@@ -64,14 +64,14 @@ def points := ZFSet.prod T.I (aleph1In V)
 theorem points_mem : T.points ∈ V := prod_mem T.labels aleph1In_mem
 
 /-- The family of possible supports. -/
-def supports := b3FinSubsetsIn V T.I
+def supports := finSubsetsIn V T.I
 
 /-- The set of supports belongs to the model. -/
-theorem supports_mem : T.supports ∈ V := b3FinSubsetsIn_mem T.labels
+theorem supports_mem : T.supports ∈ V := finSubsetsIn_mem T.labels
 
 /-- Almost inclusion of a whole coordinate of p in the ladder term at α. -/
 def Covered (p i α : ZFSet.{u}) : Prop :=
-  ∃ e ∈ b3FinSubsetsIn V (aleph1In V), ∀ x ∈ aleph1In V,
+  ∃ e ∈ finSubsetsIn V (aleph1In V), ∀ x ∈ aleph1In V,
     ZFSet.pair i x ∈ p → x ∈ e ∨ T.Has i α x
 
 /-- The local test on a positive entry. -/
@@ -124,7 +124,7 @@ theorem isBan_iff (hz : z ⊆ T.points) : T.IsBan u α e z ↔ z = T.ban u α e 
 /-- The rule table contains all finite omissions on every finite support. -/
 def rules := ZFSet.sep (fun t ↦ ∃ u ∈ T.supports, ∃ α ∈ aleph1In V,
     ∃ z ∈ powersetIn V T.points, t = ZFSet.pair u (ZFSet.pair α z) ∧
-    ∃ e ∈ b3FinSubsetsIn V (aleph1In V), T.IsBan u α e z)
+    ∃ e ∈ finSubsetsIn V (aleph1In V), T.IsBan u α e z)
   (ZFSet.prod T.supports (ZFSet.prod (aleph1In V) (powersetIn V T.points)))
 
 /-- The rule table belongs to the model. -/
@@ -134,14 +134,14 @@ theorem rules_mem : T.rules ∈ V := by
   have hu := T.supports_mem
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hx := powersetIn_mem T.points_mem
-  have hf := b3FinSubsetsIn_mem ho
+  have hf := finSubsetsIn_mem ho
   refine sep_mem_of_definable ?_ (prod_mem hu (prod_mem ho hx))
   unfold IsBan Has
   zfdef
 
 /-- All possible rows have exactly the prescribed form. -/
 theorem of_rule (hr : ZFSet.pair u (ZFSet.pair α z) ∈ T.rules) :
-    ∃ e ∈ b3FinSubsetsIn V (aleph1In V), z = T.ban u α e := by
+    ∃ e ∈ finSubsetsIn V (aleph1In V), z = T.ban u α e := by
   obtain ⟨-, v, -, β, -, y, hy, he, e, hf, hb⟩ := ZFSet.mem_sep.mp hr
   obtain ⟨rfl, he'⟩ := ZFSet.pair_inj.mp he
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
@@ -149,10 +149,10 @@ theorem of_rule (hr : ZFSet.pair u (ZFSet.pair α z) ∈ T.rules) :
 
 /-- Each prescribed finite omission is allowed. -/
 theorem rule (hu : u ∈ T.supports) (ha : α ∈ aleph1In V)
-    (he : e ∈ b3FinSubsetsIn V (aleph1In V)) :
+    (he : e ∈ finSubsetsIn V (aleph1In V)) :
     T.ban u α e ∈ powersetIn V T.points ∧ ZFSet.pair u (ZFSet.pair α (T.ban u α e)) ∈ T.rules := by
   have hz := (mem_powersetIn T.points_mem).mpr ⟨T.ban_mem (trans T.supports_mem hu)
-    (trans aleph1In_mem ha) (trans (b3FinSubsetsIn_mem aleph1In_mem) he), T.ban_subset⟩
+    (trans aleph1In_mem ha) (trans (finSubsetsIn_mem aleph1In_mem) he), T.ban_subset⟩
   exact ⟨hz, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hu,
     ZFSet.pair_mem_prod.mpr ⟨ha, hz⟩⟩, u, hu, α, ha, _, hz, rfl, e, he,
     (T.isBan_iff T.ban_subset).mpr rfl⟩⟩
@@ -173,7 +173,7 @@ def scheme : Scheme V where
     have hi := T.labels
     have hg := T.mem
     have ho : aleph1In V ∈ V := aleph1In_mem
-    have hf := b3FinSubsetsIn_mem ho
+    have hf := finSubsetsIn_mem ho
     unfold Small Covered Has
     zfdef
   mono := by

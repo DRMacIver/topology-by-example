@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.TaggedRowsBridge
 public import TopologyByExample.Forcing.Examples.TaggedRowsModel
 public import TopologyByExample.Forcing.Examples.TaggedRowsExtension
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 
 /-!
 # A consistency certificate for the large family of rows

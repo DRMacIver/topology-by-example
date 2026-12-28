@@ -5,17 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitDense
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.PPoint.LimitDense
 
 /-!
 # Tables of decisions and the slalom property
 
 A function on the natural numbers in a generic extension is described in the ground model by the
-table of the values decided by the conditions. The slalom property of the extension amounts to
-the existence of slaloms of the ground model which are hit by such tables. Finitely decisive
-posets have extensions with the slalom property.
+table of the values decided by the conditions. If slaloms of the ground model are hit by such
+tables below each condition, then the extension has the slalom property.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -214,57 +212,5 @@ theorem slalom_of_hit (hG : IsGeneric Q G)
   refine ⟨S, hS, fun z hz ↦ ?_⟩
   obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
   exact hD.captured hS.mem hG hfun hs hq (hhit n hn) hz
-
-/-- Over an extension with the slalom property, slaloms are hit by a table. -/
-theorem Slalom.exists_hit {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
-    (h : Slalom V (genericExtension V Q.P G))
-    (hD : Table Q p X D) (hp : p ∈ G) {c : ℕ → ℕ} {γ : ZFSet.{u}} (hc : Width V c γ)
-    (hg : Grows c) (h1 : ∀ n, 1 ≤ c n) :
-    ∃ q ∈ G, Q.Le q p ∧ ∃ S, Slim V X c S ∧ ∀ n ∈ ZFSet.omega, Hit Q D q S n := by
-  have hD' := hD.mem
-  have hX := hD.set
-  have hP := Q.P_mem
-  let W := genericExtension V Q.P G
-  have hW : TransitiveModel W := transitiveModel_genericExtension hG
-  have hVW : V ⊆ W := subset_genericExtension Q hG.one_mem
-  have hDW := hVW hD'
-  have hXW := hVW hX
-  have hGW : genericSet Q G ∈ W := genericSet_mem_genericExtension Q hG.toIsFilter
-  have hgs {t} : t ∈ genericSet Q G ↔ t ∈ G := mem_genericSet hG.subset
-  let f := ZFSet.pairSep (fun n x ↦ ∃ t ∈ genericSet Q G, ZFSet.pair t (ZFSet.pair n x) ∈ D)
-    ZFSet.omega X
-  have hfW : f ∈ W := pairSep_mem (by zfdef) omega_mem hXW
-  have hiff {n x} : ZFSet.pair n x ∈ f ↔ ∃ t ∈ G, ZFSet.pair t (ZFSet.pair n x) ∈ D := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, t, ht, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact ⟨t, hgs.mp ht, h⟩
-    · rintro ⟨t, ht, h⟩
-      exact ZFSet.mem_pairSep.mpr ⟨_, (hD.sub _ _ _ h).2.1, _, (hD.sub _ _ _ h).2.2, rfl,
-        t, hgs.mpr ht, h⟩
-  have hfun : ZFSet.IsFunc ZFSet.omega X f := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ?_⟩
-    · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-    · have hnV : n ∈ V := TransitiveModel.trans omega_mem hn
-      obtain ⟨q, hq, ⟨x, -, hx⟩, -⟩ := hG.meets_definable_denseBelow hp
-        (Q := fun q ↦ ∃ x ∈ X, ZFSet.pair q (ZFSet.pair n x) ∈ D) (by zfdef) (fun v _ hv ↦ by
-          obtain ⟨t, ht, x, hx⟩ := hD.dense n hn v hv
-          exact ⟨t, ht.mem_left, ht, x, (hD.sub _ _ _ hx).2.2, hx⟩)
-      refine ⟨x, hiff.mpr ⟨q, hq, hx⟩, fun y hy ↦ ?_⟩
-      obtain ⟨t, ht, hy⟩ := hiff.mp hy
-      obtain ⟨u, -, h₁, h₂⟩ := hG.directed hq ht
-      exact hD.uniq u n _ _ (hD.down _ _ _ _ hy h₂) (hD.down _ _ _ _ hx h₁)
-  obtain ⟨S, hS, hfS⟩ := h c γ hc hg h1 X hX f hfW hfun
-  have hSm := hS.mem
-  have hdec := hD.definable_decides
-  obtain ⟨q, hq, hqp, hh⟩ := simultaneous_dense (R := Decides D S) hG hp omega_mem
-    (by zfdef [hdec])
-    (fun n _ t ⟨x, h, h'⟩ s hs ↦ ⟨x, hD.down _ _ _ _ h hs, h'⟩) (fun n hn ↦ by
-      obtain ⟨x, hx, -⟩ := hfun.2 n hn
-      obtain ⟨t, ht, h⟩ := hiff.mp hx
-      exact ⟨t, ht, x, h, hfS hx⟩)
-  exact ⟨q, hq, hqp, S, hS, hh⟩
 
 end TopologyByExample.Forcing.PartitionForcing

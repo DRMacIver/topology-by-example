@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.PartitionTight.System
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # A partition of the Cantor space which is met by all countable submodels
@@ -80,7 +80,7 @@ structure IsGoodLine (V : Set ZFSet.{u}) (C Ω N : ZFSet.{u}) (ℓ : Line.{u}) :
 
 /-- A point in a set of a stage lies in the tree of an eventually vanishing point or in a new
 piece. -/
-private theorem stageSet_cases {c : ℕ → Set Str} {β : ℕ → ℕ → Prop} {i : ℕ} {x : ℕ → Bool}
+theorem stageSet_cases {c : ℕ → Set Str} {β : ℕ → ℕ → Prop} {i : ℕ} {x : ℕ → Bool}
     (h : InBody (stageSet c β i) x) :
     (∃ (k : ℕ) (σ : Str), i = Nat.pair 0 k ∧ decode k = some σ ∧
       stageSet c β i = PointTree σ) ∨
@@ -134,7 +134,7 @@ private theorem exists_bound_eq (h : System V E ι C B G U) (hα : α ∈ aleph1
   simp [eq_comm]
 
 /-- The members of the family are pairwise disjoint. -/
-private theorem isDisjoint (h : System V E ι C B G U) : IsDisjoint C (Index V) := by
+theorem isDisjoint (h : System V E ι C B G U) : IsDisjoint C (Index V) := by
   have ho := isOrdinal_aleph1In (M := V)
   have hnew {α : ZFSet.{u}} (hα : α ∈ aleph1In V) {n σ x}
       (hx : InBody (Piece (setsOf (G α)) (Bound (U α)) n σ) x) :
@@ -203,7 +203,7 @@ private theorem isDisjoint (h : System V E ι C B G U) : IsDisjoint C (Index V) 
 
 /-- **There is a good line for every countable elementary submodel which contains the numbering of
 the sets of natural numbers.** -/
-private theorem exists_isGoodLine (h : System V E ι C B G U) (hm : Model V θ N) (hι : ι ∈ N)
+theorem exists_isGoodLine (h : System V E ι C B G U) (hm : Model V θ N) (hι : ι ∈ N)
     (h1 : aleph1In V ∈ N) : ∃ ℓ, IsGoodLine V C (Index V) N ℓ ∧
       ∀ k : ℕ, ZFSet.pair (N ∩ aleph1In V) (zfNat k) ∈ B ↔ ∃ j, ℓ.num j = k := by
   have hδ : N ∩ aleph1In V ∈ aleph1In V := hm.height_mem

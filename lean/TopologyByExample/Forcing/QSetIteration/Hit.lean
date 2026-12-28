@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Limit
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Every relation of the class is used
@@ -30,6 +29,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open FilteredBook (exists_max)
 
 variable {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop}
 
@@ -62,20 +62,6 @@ private theorem nice_prod {N : Set ZFSet.{u}} [TransitiveModel N] (hd : d.In N)
     · exact ((hA p hp).2 ξ hξ hpξ ⟨∅, h0W, ZFSet.pair_mem_prod.mpr ⟨h0W, (hA p hp).1⟩,
         ZFSet.pair_mem_prod.mpr ⟨h0W, (hA ξ hξ).1⟩⟩).elim
   · exact ⟨∅, h0W, fun ξ hξ ↦ (h ⟨ξ, hξ⟩).elim⟩
-
-private theorem isName_mono {P Q τ : ZFSet.{u}} (h : P ⊆ Q) (hτ : IsName P τ) : IsName Q τ := by
-  have h' : ∀ (o : Ordinal.{u}) (τ : ZFSet.{u}), τ.rank = o → IsName P τ → IsName Q τ := by
-    intro o
-    induction o using WellFoundedLT.induction with | _ o ih
-    intro τ hr hτ
-    refine isName_iff.mpr fun z hz ↦ ?_
-    obtain ⟨σ, p, rfl, hp, hσ⟩ := isName_iff.mp hτ z hz
-    refine ⟨σ, p, rfl, h hp, ih σ.rank ?_ σ rfl hσ⟩
-    have h1 : σ ∈ ({σ} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
-    have h2 : ({σ} : ZFSet.{u}) ∈ ZFSet.pair σ p := by unfold ZFSet.pair; simp
-    exact hr ▸ ((ZFSet.rank_lt_of_mem h1).trans (ZFSet.rank_lt_of_mem h2)).trans
-      (ZFSet.rank_lt_of_mem hz)
-  exact h' _ τ rfl hτ
 
 namespace Book
 
@@ -120,14 +106,6 @@ theorem stage_mono {β γ : ZFSet.{u}} (hγ : B.Index γ) (hβ : B.Index β) (hs
     (hK : IsGeneric (B.poset hγ) (B.res G γ)) (hK' : IsGeneric (B.poset hβ) (B.res G β)) :
     (M.extend _ hK').carrier ⊆ (M.extend _ hK).carrier :=
   fsIter_extend_subset B.mem B.func hγ hβ hs hK' hK (res_res hγ hβ hs)
-
-/-- Two proper stages have a common upper bound. -/
-theorem exists_max {β γ : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hγ : γ ∈ aleph2In M.carrier) :
-    ∃ δ ∈ aleph2In M.carrier, β ⊆ δ ∧ γ ⊆ δ := by
-  have ho := isOrdinal_aleph2In (M := M.carrier)
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hβ) (ho.mem hγ) with h | rfl | h
-  exacts [⟨γ, hγ, (ho.mem hγ).isTransitive _ h, fun _ h ↦ h⟩, ⟨β, hβ, fun _ h ↦ h, fun _ h ↦ h⟩,
-    ⟨β, hβ, fun _ h ↦ h, (ho.mem hβ).isTransitive _ h⟩]
 
 /-- Finitely many sets of size at most `ℵ₁` belong to a common proper initial extension. -/
 theorem exists_stage_forall (hG : IsGeneric (B.poset B.index_top) G) (l : List ZFSet.{u})
@@ -230,21 +208,31 @@ private theorem exists_conditioned_name {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In 
     rw [← hval K hK a ha, hFτ a ha K hK]
     exact exists_congr fun t ↦ and_congr_right fun _ ↦ mem_genericSet hK.subset
 
-/-- The conclusion about the bookkeeping function in `Book.exists_nice`. -/
-@[expose] def Returns (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u}) (s : Prop) : Prop :=
+/-- Semantic bookkeeping. A returned name need only agree with the requested name
+in every generic extension of the chosen stage. -/
+@[expose] def ReturnsValues (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u}) (s : Prop) :
+    Prop :=
   ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
     (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
       ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
         Nice d Fn I s (M.extend _ hK).carrier
           (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
-    ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
+      IsGeneric (B.poset (B.index_lt hα)) K →
+        B.rel hα K = fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K)
+
+/-- Returning the same name suffices to return its value. -/
+theorem Returns.values (h : B.Returns d Fn I s) : B.ReturnsValues d Fn I s := by
+  intro F hF γ hγ hn
+  obtain ⟨α, hα, hγα, he⟩ := h F hF γ hγ hn
+  exact ⟨α, hα, hγα, fun _ _ ↦ by rw [rel, he]⟩
 
 /-- Every relation of the class in the last model is used at some stage, and the stage may be taken
 so late that a given set `X` of size at most `ℵ₁` belongs to the previous extension. -/
 theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
     (hZ : HasInjectionIn M.carrier d.Z (aleph1In M.carrier)) (h0Z : ∅ ∈ d.Z) (h0F : ∅ ∈ d.F)
     (hFn : ∀ A ∈ Fn, A ⊆ d.W) (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier)
-    (hB : B.Returns d Fn I s) (hG : IsGeneric (B.poset B.index_top) G) {R c e X J : ZFSet.{u}}
+    (hB : B.ReturnsValues d Fn I s) (hG : IsGeneric (B.poset B.index_top) G) {R c e X J : ZFSet.{u}}
     (hR : R ∈ (M.extend _ hG).carrier) (hRs : R ⊆ ZFSet.prod d.W d.W)
     (hc : c ∈ (M.extend _ hG).carrier) (hcs : c ⊆ ZFSet.prod d.W ZFSet.omega)
     (he : e ∈ (M.extend _ hG).carrier) (hes : e ⊆ ZFSet.prod d.W d.Z)
@@ -288,7 +276,8 @@ theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
   obtain ⟨E, hE, hEf, hEt⟩ := exists_forcing_relation M (B.poset B.index_top)
     (names := [ρ, ω, ε]) hT' (insert_mem (empty_mem M.carrier) (empty_mem M.carrier)) (by
       simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨⟨hρ, isName_mono hPs hρn⟩, ⟨hω, isName_mono hPs hωn⟩, ⟨hε, isName_mono hPs hεn⟩⟩) hl
+      exact ⟨⟨hρ, isName_of_subset hPs hρn⟩, ⟨hω, isName_of_subset hPs hωn⟩, ⟨hε, isName_of_subset
+        hPs hεn⟩⟩) hl
   have h0 : (∅ : ZFSet.{u}) ∈ (insert ∅ ∅ : ZFSet.{u}) := ZFSet.mem_insert _ _
   obtain ⟨p₁, hp₁G, hp₁E⟩ := (hEt G hG ∅ h0).mp ⟨(hTi G hG).mpr (by
     rw [hv hρn, hv hωn, hv hεn, hρR, hωc, hεe]
@@ -309,7 +298,7 @@ theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
   have hp₁δ : p₁ ∈ fsDomain M.carrier δ := (mem_fsDomain_iff_dom_subset (B.index_mem hδi) h2
     (hsub hδ)).mpr ⟨hp₁, fun x hx ↦ hγ'δ (hp₁γ' hx)⟩
   obtain ⟨F, hF, hFδ, hFval⟩ := exists_conditioned_name (B := B) hδ hρ
-    (isName_mono (domain_mono hδi (B.index_lt hγ) hγδ) hρn) hp₁δ
+    (isName_of_subset (domain_mono hδi (B.index_lt hγ) hγδ) hρn) hp₁δ
   -- The value of the conditioned name at later stages.
   have hFval' {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hδα : δ ⊆ α) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) (a : ZFSet.{u}) :
@@ -351,8 +340,8 @@ theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
         rw [← hvH hρn] at h
         exact hW ▸ ZFSet.mem_prod.mpr (hfH.2 a h)
       rw [hRe]
-      exact ⟨_, ⟨ω, hω, isName_mono hPα hωn, (hvH hωn).symm⟩, _,
-        ⟨ε, hε, isName_mono hPα hεn, (hvH hεn).symm⟩, hNH.anti hs⟩
+      exact ⟨_, ⟨ω, hω, isName_of_subset hPα hωn, (hvH hωn).symm⟩, _,
+        ⟨ε, hε, isName_of_subset hPα hεn, (hvH hεn).symm⟩, hNH.anti hs⟩
     · have hRe : fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K) =
           ZFSet.prod d.W d.W := by
         ext a
@@ -365,10 +354,13 @@ theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
   have hK := res_generic B.index_top (B.index_lt hα) (hsub hα) hG
   refine ⟨α, hα, ?_, ?_, fun hK ↦ stage_mono (B.index_lt hα) (B.index_lt hγ)
     (fun x hx ↦ hδα' (hγδ hx)) hK hKγ hXγ⟩
-  · rw [Good, hFα]
-    exact good_of_nice hW (B.index_lt hα) hF (hnice α hα hδα)
+  · refine good_of_nice (Fn := Fn) (I := I) (s := s) hW (B.index_lt hα)
+      (name_mem (B := B) hα) fun K hK ↦ ?_
+    change Nice d Fn I s _ (B.rel hα K)
+    rw [hFα K hK]
+    exact hnice α hα hδα K hK
   · ext a
-    rw [rel, hFα, hFval' hα hδα' _ hK]
+    rw [hFα _ hK, hFval' hα hδα' _ hK]
     have hp : p₁ ∈ B.res G α := ⟨hp₁G, domain_mono (B.index_lt hα) hδi hδα' hp₁δ⟩
     have hval : val (B.res G α) ρ = R := by
       rw [hv hρn, res_res (B.index_lt hα) (B.index_lt hγ) fun x hx ↦ hδα' (hγδ hx), hρR]

@@ -69,7 +69,7 @@ theorem stationary (hg : IsGeneric P G) (hpr : IsProperIn M.carrier P)
   have := M.model
   have h1 := proper_preserves_aleph1 M P hpr hg
   refine ⟨h1.symm ▸ hs, fun C hC hcl ↦ ?_⟩
-  unfold IsClubIn at hcl
+  unfold IsClubIn IsClubInAt at hcl
   rw [h1] at hcl
   have ho : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   obtain ⟨R, hr, he⟩ := HighDiamond.ground_relation hg ho hC hcl.1

@@ -31,7 +31,7 @@ variable (W : Run.{u}) {i j k r : ZFSet.{u}}
 
 /-- The parameters in the final model. -/
 abbrev chart : Chart.{u} :=
-  ⟨W.N.carrier, ZFSet.omega, W.O, b3FinSubsetsIn W.N.carrier W.O,
+  ⟨W.N.carrier, ZFSet.omega, W.O, finSubsetsIn W.N.carrier W.O,
     W.D.S.f, W.D.L, W.D.e, W.D.A, W.g⟩
 
 /-- The height is in the extension. -/
@@ -47,9 +47,9 @@ theorem base : W.chart.Base := by
   · change ∀ i ∈ W.O, IsCountableIn W.N.carrier i
     rw [← W.omega_one]
     exact fun _ hi ↦ isCountableIn_of_mem_aleph1In hi
-  · change s ∈ b3FinSubsetsIn W.N.carrier W.O ↔ s ⊆ W.O ∧
+  · change s ∈ finSubsetsIn W.N.carrier W.O ↔ s ⊆ W.O ∧
       ∃ n ∈ ZFSet.omega, HasBijectionIn W.N.carrier n s
-    rw [finite_iff, mem_b3FinSubsetsIn W.height_mem, and_iff_right (show s ∈ W.N.carrier from hs)]
+    rw [finite_iff, mem_finSubsetsIn W.height_mem, and_iff_right (show s ∈ W.N.carrier from hs)]
 
 /-- The internal agreement predicate for any input. -/
 theorem exit_miss (hj : j ∈ W.O) :
@@ -130,10 +130,10 @@ theorem chart_selects (hr : W.Branch r) : W.chart.Selects r := by
   obtain ⟨Z, hz, hzy, hi, ht⟩ := W.diagonalizes hr.1 hr.2 hd (inter_mem hy hd')
     (fun _ h ↦ (ZFSet.mem_inter.mp h).2) hh
   refine ⟨_, hz, fun _ h ↦ (ZFSet.mem_inter.mp (hzy h)).1,
-    fun h ↦ hi (((mem_b3FinSubsetsIn W.height_mem).mp h).2.2), fun j hj ↦ ?_⟩
+    fun h ↦ hi (((mem_finSubsetsIn W.height_mem).mp h).2.2), fun j hj ↦ ?_⟩
   obtain ⟨s, hm, hv⟩ := ht j hj
-  obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hd').mp hm
-  exact ⟨_, (mem_b3FinSubsetsIn W.height_mem).mpr ⟨h1, fun _ h ↦
+  obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hd').mp hm
+  exact ⟨_, (mem_finSubsetsIn W.height_mem).mpr ⟨h1, fun _ h ↦
     isOrdinal_aleph1In.isTransitive _ hd (h2 h), h3⟩, fun i hi hn ↦
       (relation_iff W.D (hs (ZFSet.mem_inter.mp (hzy hi)).1) hj).mp (hv i hi hn)⟩
 

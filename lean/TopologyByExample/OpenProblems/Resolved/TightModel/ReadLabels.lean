@@ -96,13 +96,13 @@ theorem mem_switches : ZFSet.pair b (ZFSet.pair t d) ∈ D.switches ↔
 
 /-- Precompute the test on all possible blocks and sets of labels. -/
 def diagram (L : ZFSet.{u}) :=
-  relation (ZFSet.prod D.T D.T) (ZFSet.prod (b3FinSubsetsIn V D.partials) (powersetIn V L))
+  relation (ZFSet.prod D.T D.T) (ZFSet.prod (finSubsetsIn V D.partials) (powersetIn V L))
     fun c p ↦ D.Reads c (left p) (right p)
 
 /-- This diagram too belongs to the model. -/
 theorem diagram_mem (hl : L ∈ V) : D.diagram L ∈ V := by
   apply relation_mem (prod_mem D.tree D.tree)
-    (prod_mem (b3FinSubsetsIn_mem D.partials_mem) (powersetIn_mem hl))
+    (prod_mem (finSubsetsIn_mem D.partials_mem) (powersetIn_mem hl))
   zfdef [D.reads_def, Kit.fst_def (V := V), Kit.snd_def (V := V)]
   all_goals first | exact fun _ ha ↦ (closed ha).1 | exact fun _ ha ↦ (closed ha).2
 

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsDiagonal
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Ground requests for a pair of names

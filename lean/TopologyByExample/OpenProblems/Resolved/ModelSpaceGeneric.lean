@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ModelSpaceSets
-public import TopologyByExample.Forcing.Layer014
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Forcing.Extension.Decisions
+public import TopologyByExample.Forcing.Forces.Atomic
+public import TopologyByExample.Forcing.Poset.Generic
 
 /-!
 # The generic sets

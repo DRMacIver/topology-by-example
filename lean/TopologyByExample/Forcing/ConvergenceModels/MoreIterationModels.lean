@@ -1,0 +1,108 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.ConvergenceModels.Iterations
+public import TopologyByExample.Forcing.ConvergenceModels.LastStep
+public import TopologyByExample.Forcing.PartitionPromise.Iterand
+public import TopologyByExample.Forcing.ProperModels.Cohen
+import TopologyByExample.Forcing.JointProfiles.NoPartition
+import TopologyByExample.Forcing.JointProfiles.SmallInvariants
+import TopologyByExample.Forcing.JointProfiles.SouslinFree
+import TopologyByExample.Forcing.PartitionPromise.Rows
+
+/-!
+# The splitting columns condition in further models
+
+Finitely decisive posets have conditions which meet countably many sets that are dense in a
+countable elementary submodel, so they are row preserving for all index sets. Countable posets are
+row preserving as well. Hence in the iteration of the forcing with promises, with or without Souslin
+trees, and in the iteration of Cohen forcing without Souslin trees, every free filter and every
+dense family of infinite sets of naturals are tested by at most `ℵ₁` sets. If moreover `2^ℵ₁ = 𝔠`
+then the splitting columns condition holds. We realise it together with the profiles of these
+models, and in the first two of them with the slalom property and bounded localisation.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel ProperIteration PartitionForcing PartitionPromise ProperPreservation
+
+namespace SplittingColumns
+
+variable {M : CTM.{u}} {G : Set ZFSet.{u}} {κ : ZFSet.{u}}
+
+/-- The iterands of the forcing with promises are row preserving for all index sets. -/
+theorem supplies_promise_rowPreserving (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
+    Supplies (promiseSpec M hκ ho) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q :=
+  (supplies_promise_finitelyDecisive M hκ ho).mono fun _ _ h ↦
+    IndexedRows.rowPreserving_of_meetsTraces (meetsTraces_of_finitelyDecisive h)
+
+/-- The Cohen iterands are row preserving for all index sets. -/
+theorem supplies_cohen_rowPreserving (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
+    Supplies (cohenSpec M hκ ho) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q :=
+  (cohenBounded M).supplies hκ ho fun _ hN ↦ IndexedRows.rowPreserving_of_countable <| by
+    rw [cohenBounded_P hN]
+    exact isCountableIn_rndBinSeqs
+
+open UniverseProfile
+
+/-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < cov(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no Souslin trees and the splitting columns
+condition. -/
+theorem realised_cohen_noTree_splittingColumns :
+    ∃ N : CTM.{u}, (withoutTree false true false true true false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SplittingColumnsIn N.carrier := by
+  obtain ⟨M, G, hG, N, hM, hc, hN, h⟩ := exists_cohen_noTree.{u} false
+  exact ⟨N, h, hN.continuumEqAleph2In hc, LastStep.splittingColumnsIn_of_holds hN hc
+    (smallTestsIn_souslinFree (supplies_cohen_isPicIn M _ _)
+      (supplies_cohen_rowPreserving _ _) hM.ch hG) h rfl⟩
+
+/-- `𝔡 = non(ℳ) = ℵ₁` without a partition of Cantor space into `ℵ₁` closed sets, with
+`2^ℵ₁ = 𝔠 = ℵ₂`, a Souslin tree, the slalom property, bounded localisation and the splitting columns
+condition. -/
+theorem realised_noPartition_splittingColumns :
+    ∃ N : CTM.{u}, (withTree false true false false false false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SlalomPropertyIn N.carrier ∧
+      BoundedLocalizationIn N.carrier ∧ SplittingColumnsIn N.carrier := by
+  obtain ⟨M, G, hG, N, hM, hs, hc, hN, h⟩ := exists_noPartition_tree.{u} false
+  have hAll := (supplies_promise_isPicIn M aleph2In_mem isOrdinal_aleph2In).stage
+  obtain ⟨hSP, hBL⟩ := AllPic.principles_of_slalom hAll hM.ch hG hs
+  exact ⟨N, h, hN.continuumEqAleph2In hc, hN.slalomPropertyIn hSP, hN.boundedLocalizationIn hBL,
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_iteration hAll
+      (supplies_promise_rowPreserving _ _).stage hM.ch hG) h rfl⟩
+
+/-- `𝔡 = non(ℳ) = ℵ₁` without a partition of Cantor space into `ℵ₁` closed sets, with
+`2^ℵ₁ = 𝔠 = ℵ₂`, no Souslin trees, the slalom property, bounded localisation and the splitting
+columns condition. -/
+theorem realised_noPartition_noTree_splittingColumns :
+    ∃ N : CTM.{u}, (withoutTree false true false false false false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SlalomPropertyIn N.carrier ∧
+      BoundedLocalizationIn N.carrier ∧ SplittingColumnsIn N.carrier := by
+  obtain ⟨M, G, hG, N, hM, hs, hc, hN, h⟩ := exists_noPartition_noTree.{u} false
+  have hA := supplies_promise_isPicIn M aleph2In_mem isOrdinal_aleph2In
+  obtain ⟨hSP, hBL⟩ := AllPic.principles_of_slalom (allPic_souslinFree hA) hM.ch hG hs
+  exact ⟨N, h, hN.continuumEqAleph2In hc, hN.slalomPropertyIn hSP, hN.boundedLocalizationIn hBL,
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_souslinFree hA
+      (supplies_promise_rowPreserving _ _) hM.ch hG) h rfl⟩
+
+end SplittingColumns
+
+end TopologyByExample.Forcing
+
+assert_standard_axioms
+  TopologyByExample.Forcing.PartitionPromise.meetsTraces_of_finitelyDecisive
+assert_standard_axioms
+  TopologyByExample.Forcing.SplittingColumns.realised_cohen_noTree_splittingColumns
+assert_standard_axioms
+  TopologyByExample.Forcing.SplittingColumns.realised_noPartition_splittingColumns
+assert_standard_axioms
+  TopologyByExample.Forcing.SplittingColumns.realised_noPartition_noTree_splittingColumns

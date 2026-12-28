@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
-public import TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The first-order property of the Laver-Prikry iterands
@@ -145,7 +143,7 @@ theorem preorder (h : Prikry N A R O) (hRO : R ⊆ ZFSet.prod O O) :
 theorem isSigmaCentredIn (h : Prikry N A R O) {P : ForcingPoset N} (hP : P.P = O)
     (hR : P.le = R) : IsSigmaCentredIn N P := by
   obtain ⟨U, hU, h1, h2, -, e, he, h⟩ := h
-  exact isSigmaCentredIn_of_copy h (dual_mem hU) (empty_dual h1)
+  exact h.isSigmaCentredIn_of_union (dual_mem hU) (empty_dual h1)
     (fun φ hφ ψ hψ ↦ union_dual h2 hφ hψ) hP hR he
 
 end Prikry

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Capture
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Late
-import all TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Compatibility of two finite colour conditions
@@ -26,11 +26,11 @@ open CoherentTree
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "ℙ" => b3SouslinTreePoset S hS hT
+local notation "ℙ" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
-variable {G : Set Z} (hg : IsGeneric (b3SouslinTreePoset S hS hT) G)
-local notation "K" => CTM.carrier (N.extend (b3SouslinTreePoset S hS hT) hg)
+variable {G : Set Z} (hg : IsGeneric (souslinTreePoset S hS hT) G)
+local notation "K" => CTM.carrier (N.extend (souslinTreePoset S hS hT) hg)
 
 variable {σ r f R B A u v : Z} {k : ℕ} {g : ℕ → Z}
 local notation "X" => Sites S (aleph1In N.carrier) f r
@@ -53,7 +53,7 @@ private theorem root_level (d : System N hS hT σ r f R) (c : Packet K X B A u v
     obtain ⟨b, hb⟩ := mem_dom.mp hi
     exact (ZFSet.pair_mem_prod.mp (hs hb)).1
   obtain ⟨δ, hδ, hr, hle⟩ := finite_bound (hT.isOrdinal_dom d.root)
-    ((CohenSymmetry.finite_domain hf).image (fun i ↦ insert i i)) (by
+    ((finite_dom hf).image (fun i ↦ insert i i)) (by
       rintro _ ⟨i, hi, rfl⟩
       exact isLimitOrdinal_aleph1In.2.2 i (hdom i hi))
   refine ⟨hf, δ, hδ, hr, fun z hz ↦ ?_⟩
@@ -103,7 +103,7 @@ theorem compatible (hm : Merging S) (d : System N hS hT σ r f R)
     obtain ⟨hθt, hdev⟩ := hlate t b i hy hu
     obtain ⟨n, hn, hs⟩ := late_safe N hS hT hg d c hx hzf (hcap _ ht hrt hθt hdev)
     exact ⟨n, hn, fun m hm hnm p h ↦ hs m hm hnm p h i⟩
-  obtain ⟨n, hn, hs'⟩ := common_cutoff (CohenSymmetry.finite_out (c.fin _ hq)) hs
+  obtain ⟨n, hn, hs'⟩ := common_cutoff (IsFiniteIn.finite (c.fin _ hq)) hs
   have hm' := isLimitOrdinal_omega.2.2 n hn
   obtain ⟨p, hp, -⟩ := hzf.2 _ hm'
   obtain ⟨hne, hpq⟩ := he _ _ hp

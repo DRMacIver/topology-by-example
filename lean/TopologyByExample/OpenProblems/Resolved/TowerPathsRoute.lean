@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsRange
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # A single maximal trace on codes of finite paths

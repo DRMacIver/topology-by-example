@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceSelect
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceBook
+import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
 
 /-!
 # The promise stages in a finite-support book
@@ -72,10 +73,10 @@ theorem final_selection (hα : α ∈ aleph2In M.carrier) (hd : d ∈ aleph1In M
     (hy : Y ∈ (M.extend _ hK).carrier) (hys : Y ⊆ d)
     (hpos : Positive (M.extend _ hK).carrier (aleph1In M.carrier) R Y) :
     ∃ Z ∈ (M.extend _ hG).carrier, Z ⊆ Y ∧ ¬IsFiniteIn (M.extend _ hG).carrier Z ∧
-      ∀ j ∈ aleph1In M.carrier, ∃ s ∈ b3FinSubsetsIn (M.extend _ hG).carrier d,
+      ∀ j ∈ aleph1In M.carrier, ∃ s ∈ finSubsetsIn (M.extend _ hG).carrier d,
         ∀ i ∈ Z, i ∉ s → ZFSet.pair i j ∈ R := by
   obtain ⟨H, hH, hs, -, -, hdir, hmeet⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (good hα hl) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (good hα hl) hG
   have hg : Generic (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα (B.res G α)) H :=
     ⟨hs, hdir, hmeet⟩
   have hw : M.carrier ⊆ (M.extend _ hK).carrier :=

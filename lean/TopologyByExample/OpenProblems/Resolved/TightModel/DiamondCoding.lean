@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Bits
 public import TopologyByExample.Axioms.Independence.DiamondStat
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
+public import TopologyByExample.Forcing.Principles.Coding
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Bits
+public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
 
 /-!
 # Reading the higher diamond sentence in the universe
@@ -47,7 +47,7 @@ theorem approach_iff {o : Ordinal.{0}} {a : o.ToType} :
   constructor
   · rintro ⟨f, hf, hff, h⟩
     obtain ⟨u, rfl⟩ := ((c.maps d).mem_iff f).mp
-      ((mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
+      ((TransitiveModel.mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
     refine ⟨u, fun b hb ↦ ?_⟩
     obtain ⟨n, hn, y, -, he, hy⟩ := h _ (toZFSetOrderIso_mem_iff.mpr hb)
     obtain ⟨i, rfl⟩ := (c.mem_iff n).mp hn

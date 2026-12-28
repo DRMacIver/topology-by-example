@@ -45,17 +45,17 @@ abbrev partials := powersetIn V (ZFSet.prod D.T D.Y)
 theorem partials_mem : D.partials ∈ V := powersetIn_mem (prod_mem D.tree D.names)
 
 /-- The possible finite sets of rows at one level. -/
-abbrev blocks (α : ZFSet.{u}) := b3FinSubsetsIn V (D.rows α)
+abbrev blocks (α : ZFSet.{u}) := finSubsetsIn V (D.rows α)
 
 /-- A uniform domain for relations on finite sets of rows. -/
-abbrev records := powersetIn V (ZFSet.prod D.T (b3FinSubsetsIn V D.partials))
+abbrev records := powersetIn V (ZFSet.prod D.T (finSubsetsIn V D.partials))
 
 /-- The domain of relations is internal. -/
 theorem records_mem : D.records ∈ V :=
-  powersetIn_mem (prod_mem D.tree (b3FinSubsetsIn_mem D.partials_mem))
+  powersetIn_mem (prod_mem D.tree (finSubsetsIn_mem D.partials_mem))
 
 /-- The block space is internal. -/
-theorem blocks_mem (ha : α ∈ V) : D.blocks α ∈ V := b3FinSubsetsIn_mem (D.rows_at ha)
+theorem blocks_mem (ha : α ∈ V) : D.blocks α ∈ V := finSubsetsIn_mem (D.rows_at ha)
 
 /-- Definability of the block space. -/
 theorem def_blocks : Definable2 V (fun x α ↦ x = D.blocks α) := by
@@ -65,13 +65,13 @@ theorem def_blocks : Definable2 V (fun x α ↦ x = D.blocks α) := by
 
 /-- Every block belongs to the common bound on blocks. -/
 theorem block_sub (ha : α ∈ aleph1In V) (hx : X ∈ D.blocks α) :
-    X ∈ b3FinSubsetsIn V D.partials := by
+    X ∈ finSubsetsIn V D.partials := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff (D.rows_mem ha)).mp hx
   exact (mem_finSubsetsIn_iff D.partials_mem).mpr ⟨fun _ h ↦ D.row_sub ha (hs h), hf⟩
 
 /-- The empty block. -/
 theorem empty_block (ha : α ∈ aleph1In V) : ∅ ∈ D.blocks α :=
-  (mem_b3FinSubsetsIn (D.rows_mem ha)).mpr ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
+  (mem_finSubsetsIn (D.rows_mem ha)).mpr ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
 
 /-- Adjoin one additional row. -/
 theorem insert_block (ha : α ∈ aleph1In V) (hx : X ∈ D.blocks α) (hy : y ∈ D.rows α) :

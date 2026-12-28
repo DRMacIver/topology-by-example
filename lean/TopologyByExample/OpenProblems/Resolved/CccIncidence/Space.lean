@@ -62,10 +62,10 @@ namespace SpaceData
 variable (T : SpaceData V) {i j x y s t u v p q a b z r f g m n w α β γ δ ε : ZFSet.{u}}
 
 /-- Finite subsets of the coordinate set. -/
-def supports := b3FinSubsetsIn V T.I
+def supports := finSubsetsIn V T.I
 
 /-- The finite subsets form a set in the model. -/
-theorem supports_mem : T.supports ∈ V := b3FinSubsetsIn_mem T.labels
+theorem supports_mem : T.supports ∈ V := finSubsetsIn_mem T.labels
 
 /-- The points at all coordinates. -/
 def points := ZFSet.prod T.I (aleph1In V)

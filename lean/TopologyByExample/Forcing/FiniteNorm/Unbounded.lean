@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.PartitionForcing.LabelFusion
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # The ground reals stay unbounded in countable support iterations
@@ -51,10 +50,6 @@ def Below (D h m t : ZFSet.{u}) : Prop :=
 /-- Below `q` the function `h` exceeds the named function infinitely often. -/
 def Exceeds (Q : ForcingPoset V) (D h q : ZFSet.{u}) : Prop :=
   ∀ m ∈ ZFSet.omega.{u}, ∀ s ∈ Q.P, Q.Le s q → ∃ t ∈ Q.P, Q.Le t s ∧ Below D h m t
-
-private theorem pair_apply_omega (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
-    (hm : m ∈ ZFSet.omega) : ZFSet.pair m (apply f m) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hm)
 
 private theorem mem_or_subset (hm : m ∈ ZFSet.omega.{u}) (hk : k ∈ ZFSet.omega.{u}) :
     m ∈ k ∨ k ⊆ m := by
@@ -111,7 +106,8 @@ theorem AlmostBounding.isUnboundedIn {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     refine hgh ⟨_, ZFSet.omega_succ hm, fun n hn hmn ↦ ?_⟩
     refine (mem_or_subset (apply_mem_codomain hgf hn) (apply_mem_codomain hhf hn)).resolve_left
       fun hlt ↦ hno ⟨n, ZFSet.mem_sep.mpr ⟨hn, _, apply_mem_codomain hgf hn, _,
-        apply_mem_codomain hhf hn, pair_apply_omega hgf hn, pair_apply_omega hhf hn, hlt⟩,
+        apply_mem_codomain hhf hn, pair_apply_mem_of_isFunc hgf hn, pair_apply_mem_of_isFunc hhf hn,
+        hlt⟩,
         hmn (ZFSet.mem_insert _ _)⟩⟩
   refine ⟨h, hh, q, hq, fun m hm s _ hs ↦ ?_⟩
   obtain ⟨t, ht, n, hnA, hmn, x, hx, hxg⟩ := hd m hm s hs
@@ -162,7 +158,7 @@ theorem exists_dominating {V : Set ZFSet.{u}} [TransitiveModel V] {C : ZFSet.{u}
   obtain ⟨i, hi, -⟩ := hinj.1.2 g hg
   have hiω := (ZFSet.pair_mem_prod.mp (hinj.1.1 hi)).2
   exact ⟨_, ZFSet.omega_succ hiω, fun n hn hin ↦ hhs n hn g hg i (hin (ZFSet.mem_insert _ _)) hi _
-    (apply_mem_codomain hgf hn) (pair_apply_omega hgf hn)⟩
+    (apply_mem_codomain hgf hn) (pair_apply_mem_of_isFunc hgf hn)⟩
 
 /-! ### Limit stages -/
 
@@ -281,7 +277,7 @@ private theorem exists_surpass (hkb : k ⊆ β) (hD : Table (P S hβ) p ZFSet.om
       refine (mem_or_subset (apply_mem_codomain hff hn)
         (apply_mem_codomain hgfun hn)).resolve_left fun hlt ↦ hno ⟨_, hrG, r, hr, hrs,
           .refl (hG.subset hrG), n, hn, hmn, _, apply_mem_codomain hff hn, _,
-          apply_mem_codomain hgfun hn, h, pair_apply_omega hgfun hn, hlt⟩)
+          apply_mem_codomain hgfun hn, h, pair_apply_mem_of_isFunc hgfun hn, hlt⟩)
   have hpre {t} := prefix_iff (S := S) (hβ := hβ) (t := t) hk hkb
   refine ⟨u, hu, g, hg', fun m hm v hv hvk hvu ↦ ?_⟩
   obtain ⟨w, hwv, r, hr, hrs, hwr, h⟩ := hd m hm v
@@ -361,7 +357,7 @@ private theorem next_value (hkb : k ⊆ β) (hD : Table (P S hβ) p ZFSet.omega 
   have hrk := res_mem (S := S) (hβ := hβ) hk hrP
   refine ⟨r, hrN, hrs, hG.upward hwG hrk ((hle (hG.subset hwG) hrk).mp hwr),
     n, hn, fun _ hz ↦ hmn (him hz), x, hx, _, apply_mem_codomain hh hn, hxD,
-    pair_apply_omega hh hn, hgh n hn hmn ?_⟩
+    pair_apply_mem_of_isFunc hh hn, hgh n hn hmn ?_⟩
   exact (apply_eq_of_mem (isFunction_of_isFunc hgf) hyg).symm ▸ hxy
 
 /-- **Limit stages.** If the functions of the first model are unbounded at all earlier stages of a
@@ -427,18 +423,12 @@ theorem isUnboundedIn_omegaFunsIn {V : Set ZFSet.{u}} [TransitiveModel V] :
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := V) hω hω
     (P := fun n y ↦ ∃ x ∈ ZFSet.omega.{u}, ZFSet.pair n x ∈ g ∧ x ∈ y) (by zfdef) fun n hn ↦
       ⟨_, ZFSet.omega_succ (apply_mem_codomain hgf hn), _, apply_mem_codomain hgf hn,
-        pair_apply_omega hgf hn, ZFSet.mem_insert _ _⟩
+        pair_apply_mem_of_isFunc hgf hn, ZFSet.mem_insert _ _⟩
   refine ⟨f, mem_omegaFunsIn.mpr ⟨hf, hff⟩, fun ⟨m, hm, h⟩ ↦ ?_⟩
   obtain ⟨x, -, hx, hxf⟩ := hfs m hm
   have := h m hm (fun _ h ↦ h) hxf
   rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hx] at this
   exact ZFSet.mem_irrefl x this
-
-private theorem isUnboundedIn_congr {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    {F : ZFSet.{u}} (h : W = V) (hF : IsUnboundedIn V F) : IsUnboundedIn W F := by
-  subst h
-  exact ⟨fun f hf ↦ mem_omegaFunsIn.mpr (mem_omegaFunsIn.mp (hF.1 hf)),
-    fun g hg ↦ hF.2 g (mem_omegaFunsIn.mpr (mem_omegaFunsIn.mp hg))⟩
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
@@ -448,14 +438,12 @@ theorem unbounded_iteration (hprop : CSIterAllProper M S)
     (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
       AlmostBounding (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK)) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsUnboundedIn (M.extend _ hG).carrier (omegaFunsIn M.carrier) := by
-  refine stage_induction (fun h G hG ↦ ?_) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ unbounded_limit hprop hne hl
-      (fun k hk hk' ↦ ih k hk hk') hG) S
-  · exact isUnboundedIn_congr (ProperPreservation.extend_zero h hG) isUnboundedIn_omegaFunsIn
-  · obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-    exact isUnboundedIn_congr he ((hS γ hγ K hK).isUnboundedIn
-      (subset_genericExtension _ hK.one_mem omegaFunsIn_mem) (ih K hK) hH)
+      IsUnboundedIn (M.extend _ hG).carrier (omegaFunsIn M.carrier) :=
+  ProperPreservation.extension_induction
+    (C := fun N ↦ IsUnboundedIn N.carrier (omegaFunsIn M.carrier)) isUnboundedIn_omegaFunsIn
+    (fun γ hγ K hK h _ hH ↦ (hS γ hγ K hK).isUnboundedIn
+      (subset_genericExtension _ hK.one_mem omegaFunsIn_mem) h hH)
+    fun _ _ hne hl ih _ hG ↦ unbounded_limit hprop hne hl ih hG
 
 /-- Under CH there are at most `ℵ₁` functions on the natural numbers. -/
 private theorem hasInjectionIn_omegaFunsIn {V : Set ZFSet.{u}} [TransitiveModel V]

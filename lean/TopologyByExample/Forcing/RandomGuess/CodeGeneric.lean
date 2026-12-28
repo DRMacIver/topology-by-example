@@ -15,7 +15,9 @@ Let `N` be a countable elementary submodel, and let `S` be a light set of the gr
 catches the sequences of light sets in `N` and controls the points of the forcing which do not
 belong to `N`. For each condition in `N` and each sequence of requirements which are met densely
 often, there is a stronger condition whose restrictions to long nodes are stronger than conditions
-in `N` which meet the requirements.
+in `N` which meet the requirements (`Lists.exists_generic`). In the more general form
+`Lists.exists_generic_of_steps` the steps of the fusion are given by a hypothesis, so that the nodes
+chosen in a step need not be given by a sequence in `N`; only the conditions belong to `N`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -158,6 +160,23 @@ theorem Lists.exists_finite (h : Lists V W N P x Y S z z' f e e' b) (k : ℕ) : 
     rw [hgx]
     exact h.real j j.property
 
+/-- The big node `u` of the condition with number `c` lies above the node of the state `s`. All
+successors of `u` give states at the time `k + 1` with the light set with number `a`. The terms of
+`u` above the node of `s` and the missing successors belong to `S`, and they are no initial segments
+of the first points of the sequence `z`. The first points of the sequence `z'` are kept. -/
+structure StepTo (V : Set ZFSet.{u}) [TransitiveModel V] (P : ZFSet.{u}) (S : Set Str)
+    (z z' : ℕ → ℕ → Bool) (f e : ℕ → Prop) (b : Set ℕ) (k : ℕ) (s : CodeState) (c a : ℕ)
+    (u : Seq) : Prop where
+  le : row b c ⊆ row b s.1
+  above : s.2.2 <+: u
+  big : Big (treeOf (row b c)) u
+  next : ∀ w, u ++ [w] ∈ treeOf (row b c) → CodeCarries V P S z f b (k + 1) (c, a, u ++ [w])
+  term : ∀ (n : ℕ) (v : Str), s.2.2.length ≤ n → u[n]? = some v →
+    v ∈ S ∧ ∀ j < k, f j → v ≠ lab (z j) n
+  miss : ∀ v : Str, v.length = len u.length → u ++ [v] ∉ treeOf (row b c) →
+    v ∈ S ∧ ∀ j < k, f j → v ≠ lab (z j) u.length
+  keep : ∀ j < k, e j → u ++ [lab (z' j) u.length] ∈ treeOf (row b c)
+
 variable (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : P ∈ N)
   (hVN : powersetIn V ZFSet.omega ∈ N) (h : Lists V W N P x Y S z z' f e e' b)
 
@@ -218,7 +237,7 @@ theorem CodeCarries.exists_step {k : ℕ} {s : CodeState} (hs : CodeCarries V P 
     h6 r hr (le_trans (by simp) hl), hw, fun v hv hl ↦ h11 (.inr ⟨hv, le_trans (by simp) hl⟩),
     fun v hv hl j hj hfj ↦ h12 j hj hfj v (.inr ⟨hv, le_trans (by simp) hl⟩) _⟩,
     fun n v hn hv ↦ ?_, fun v hv hn ↦ ?_, fun j hj hej ↦ ?_⟩
-  · have hvl := hcF.length_term h7 hv
+  · have hvl := hcF.length_get h7 hv
     rcases Nat.lt_or_ge n (t i).length with h13 | h13
     · have h14 : (t i)[n]? = some v := by
         obtain ⟨r, rfl⟩ := h9
@@ -261,13 +280,22 @@ theorem Lists.exists_state {G : Set ℕ} (hG : G ∈ reals N) (hGP : natSet G �
   exact ⟨(c, a, u), ⟨h1, h4, h5, h6, h7, fun v hv hl ↦ h11 (.inr ⟨hv, hl⟩),
     fun _ _ _ j hj ↦ absurd hj (Nat.not_lt_zero j)⟩, h3⟩
 
-/-- **A generic condition.** The restrictions of the new condition to its long nodes are contained
-in conditions in `N` which meet the requirements. -/
-theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
-    (hR : ∀ k, ∀ G ∈ reals N, natSet G ∈ P → ∃ K : ZFSet.{u} → ZFSet.{u} → Prop,
-      BDef N (fun ρ ↦ K (ρ 0) (ρ 1)) ∧ (∀ i : ℕ, ∀ t ∈ treeOf G, ∃ F, natSet F ∈ P ∧
-        treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F)) ∧
-      ∀ i ≥ k, ∀ F, natSet F ∈ P → K (zfNat i) (natSet F) → R k F)
+/-- The steps for requirements which are met densely often and are definable in the submodel. -/
+theorem CodeCarries.exists_stepTo {k : ℕ} {s : CodeState} (hs : CodeCarries V P S z f b k s)
+    {K : ZFSet.{u} → Prop} (hK : BDef N fun ρ ↦ K (ρ 1))
+    (hKd : ∀ p ∈ P, ∃ p' ∈ P, p' ⊆ p ∧ K p') :
+    ∃ c a u, StepTo V P S z z' f e b k s c a u ∧ K (natSet (row b c)) := by
+  obtain ⟨-, -, c, a, u, h1, h2, h3, -, h5, h6, h7, h8, h9⟩ :=
+    hs.exists_step hm hP hPN hVN h (K := fun _ ↦ K) hK
+      (fun _ t ht ↦ hP.dense_restrict hs.mem hKd ht) 0
+  exact ⟨c, a, u, ⟨h2, h3, h5, h6, h7, h8, h9⟩, h1⟩
+
+/-- **A generic condition given by steps.** If for each state there is a step to a condition which
+meets the next requirement, then below each condition in `N` there is a condition whose restrictions
+to long nodes are contained in conditions in `N` which meet the requirements. -/
+theorem Lists.exists_generic_of_steps {R : ℕ → Set ℕ → Prop}
+    (hstep : ∀ k s, CodeCarries V P S z f b k s → (∀ j, k = j + 1 → R j (row b s.1)) →
+      ∃ c a u, StepTo V P S z z' f e b k s c a u ∧ R k (row b c))
     (hRb : Ar (reals W) fun p : ℕ × ℕ ↦ R p.1 (row b p.2))
     (hRe : ∀ j, e' j → ∀ F, natSet F ∈ P → R j F → ∃ m, treeOf F ⊆ avoid (treeOf F) (z' j) m)
     {G₀ : Set ℕ} (hG₀ : G₀ ∈ reals N) (hGP : natSet G₀ ∈ P) :
@@ -331,9 +359,7 @@ theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
     exact ⟨hs₀, fun j hj ↦ absurd hj (Nat.not_lt_zero j), fun j hj ↦ by omega⟩
   have hplan (k n : ℕ) (hn : O k (stateOf n)) : ∃ B, Plans nd (fun k n ↦ O k (stateOf n))
       (fun n j ↦ row b (stateOf j).1 ⊆ row b (stateOf n).1) S z f z' e k n B := by
-    obtain ⟨K, hK, hKd, hKR⟩ := hR k _ ((h.rows _).mpr ⟨_, rfl⟩) hn.1.mem
-    obtain ⟨i, hi, c, a, u, h1, h2, h3, -, h5, h6, h7, h8, h9⟩ :=
-      hn.1.exists_step hm hP hPN hVN h hK hKd k
+    obtain ⟨c, a, u, ⟨h2, h3, h5, h6, h7, h8, h9⟩, h1⟩ := hstep k _ hn.1 hn.2.2
     have hP' : natSet (row b c) ∈ P := by
       obtain ⟨v, -, -, hv, -⟩ := h5
       exact (h6 v hv).mem
@@ -365,9 +391,9 @@ theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
       · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
         · obtain ⟨m, hm'⟩ := hn.2.1 j hj hej
           exact ⟨m, fun s hs ↦ ⟨hs, (hm' (h2 hs)).2⟩⟩
-        · exact hRe j hej _ hP' (hKR i hi _ hP' h1)
+        · exact hRe j hej _ hP' h1
       · obtain rfl : k = j := by omega
-        exact hKR i hi _ hP' h1
+        exact h1
     · obtain ⟨v, w, hvw, hv, hw⟩ := h5
       exact ⟨v, w, _, _, hvw, hl.mpr ⟨hv, rfl⟩, hl.mpr ⟨hw, rfl⟩⟩
     · exact (hl.mp hj).2.trans (hl.mp hm').2.symm
@@ -396,5 +422,25 @@ theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
     rcases hs.2 with h1 | h1
     · exact mem_of_isPrefix (fun r v hr ↦ ((hcond hv).tree r v hr).1) (hR'.mem_cn hn ht hnt) h1
     · exact hR'.mem_cn hn hs.1 (hnt.trans h1)
+
+/-- **A generic condition.** The restrictions of the new condition to its long nodes are contained
+in conditions in `N` which meet the requirements. -/
+theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
+    (hR : ∀ k, ∀ G ∈ reals N, natSet G ∈ P → ∃ K : ZFSet.{u} → ZFSet.{u} → Prop,
+      BDef N (fun ρ ↦ K (ρ 0) (ρ 1)) ∧ (∀ i : ℕ, ∀ t ∈ treeOf G, ∃ F, natSet F ∈ P ∧
+        treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F)) ∧
+      ∀ i ≥ k, ∀ F, natSet F ∈ P → K (zfNat i) (natSet F) → R k F)
+    (hRb : Ar (reals W) fun p : ℕ × ℕ ↦ R p.1 (row b p.2))
+    (hRe : ∀ j, e' j → ∀ F, natSet F ∈ P → R j F → ∃ m, treeOf F ⊆ avoid (treeOf F) (z' j) m)
+    {G₀ : Set ℕ} (hG₀ : G₀ ∈ reals N) (hGP : natSet G₀ ∈ P) :
+    ∃ G ∈ reals W, natSet G ∈ P ∧ G ⊆ G₀ ∧ ∀ k, ∃ m, ∀ t ∈ treeOf G, m ≤ t.length →
+      ∃ F ∈ reals N, natSet F ∈ P ∧ R k F ∧ restrict (treeOf G) t ⊆ treeOf F :=
+  h.exists_generic_of_steps hm hP hPN hVN (fun k s hs _ ↦ by
+    obtain ⟨K, hK, hKd, hKR⟩ := hR k _ ((h.rows _).mpr ⟨_, rfl⟩) hs.mem
+    obtain ⟨i, hi, c, a, u, h1, h2, h3, -, h5, h6, h7, h8, h9⟩ :=
+      hs.exists_step hm hP hPN hVN h hK hKd k
+    obtain ⟨v, -, -, hv, -⟩ := id h5
+    exact ⟨c, a, u, ⟨h2, h3, h5, h6, h7, h8, h9⟩, hKR i hi _ (h6 v hv).mem h1⟩)
+    hRb hRe hG₀ hGP
 
 end TopologyByExample.Forcing.RandomGuess

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Independent
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # The matrix principle in the Cohen extension
@@ -49,7 +50,7 @@ theorem independent_submatrix (M : CTM.{u}) (hCH : CHIn M.carrier)
   obtain ⟨τ, hτ, hname, rfl⟩ := hx
   obtain ⟨F, hf, _, heval⟩ :=
     ccc_nice_antichain_map M (Add M.carrier) (prod_mem hk hd) hτ hname
-  obtain ⟨J, R, S, h⟩ := large_twins hCH hd (countable_prod hc hw hcc isCountableIn_omega) hf
+  obtain ⟨J, R, S, h⟩ := large_twins hCH hd (isCountableIn_prod hc hw hcc isCountableIn_omega) hf
   have hff := ((mem_funsIn (prod_mem hk hd) (antichainsIn_mem (Add M.carrier))).mp hf).2
   have he (i : ZFSet.{u}) (hi : i ∈ κ) (c : ZFSet.{u}) (hc : c ∈ C) (n : ZFSet.{u})
       (hn : n ∈ ZFSet.omega) : Matrix (val G τ) i c n ↔ Entry F G i c n := by

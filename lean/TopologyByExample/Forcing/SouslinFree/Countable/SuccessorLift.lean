@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTransfer
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTable
-public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTransfer
 
 /-!
 # Lifting the hitting and master properties through a successor stage
@@ -31,39 +29,40 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting.Successor
+namespace TopologyByExample.Forcing.IndexedRows.Successor
 
 open TransitiveModel PPointLimit
 open LaverHitting (reads_later positive_mem pair_positive)
 open LaverHitting.Successor (stage steps project insert_le)
 
-variable {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ) (hγ : γ ∈ κ)
+variable {M : CTM.{u}} {J κ γ : ZFSet.{u}} (spec : CSIterSpec M κ) (hγ : γ ∈ κ)
   (hγ1 : insert γ γ ∈ insert κ κ) {θ N q S T H E ε β p r : ZFSet.{u}}
 
 theorem hit (h : Model M.carrier θ N)
     (hp : powersetIn M.carrier (P spec hγ1).P ∈ heredCardLtIn M.carrier θ)
     (hgn : γ ∈ N) (ha : (P spec hγ1).P ∈ N) (hl : (P spec hγ1).le ∈ N)
     (hb : (steps spec hγ).P ∈ N) (hh : H ∈ M.carrier) (hn : IsName (stage spec hγ).P H)
-    (hE : Rows spec (ZFSet.mem_insert_of_mem κ hγ) N E)
-    (hP : (stage spec hγ).P ∈ N) (hPl : (stage spec hγ).le ∈ N)
-    (hε : ∀ K, IsGeneric (stage spec hγ) K → ∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
+    (hE : Rows J spec (ZFSet.mem_insert_of_mem κ hγ) N E)
+    (hε : ∀ K, IsGeneric (stage spec hγ) K → ∀ m ∈ J, ∀ i ∈ ZFSet.omega,
       ZFSet.pair m i ∈ val K ε ↔ ∃ c ∈ K, ZFSet.pair c (ZFSet.pair m i) ∈ E)
     (hpair : ZFSet.pair q S ∈ (steps spec hγ).P)
     (hg : ∀ K (hk : IsGeneric (stage spec hγ) K), q ∈ K →
-      Good ((csIterStageQ M spec hγ).eval hk) (genericSubmodel (stage spec hγ) N K)
+      Good J ((csIterStageQ M spec hγ).eval hk) (genericSubmodel (stage spec hγ) N K)
         (val K S) (val K T) (val K H) (val K ε)) :
-    HitAt M (P spec hγ1) N E H (insert (ZFSet.pair γ S) q) := by
+    HitAt J M (P spec hγ1) N E H (insert (ZFSet.pair γ S) q) := by
   have hsub : γ ⊆ insert γ γ := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have ho : (stage spec hγ).one ∈ N :=
     elemSubmodel_empty_mem h.mem h.regular h.omega h.elem.2.2 ⟨_, ha⟩
   have hE' := hE.later hγ1 hsub
-  refine Guard.hitAt ?_ h hp ha hl rfl hE.mem hE'.full hE'.sub (positive_mem (stage spec hγ) hh)
+  refine Guard.hitAt ?_ h hp ha hl rfl hE.index hE.mem hE'.full hE'.sub (positive_mem
+    (stage spec hγ) hh)
     (reads_later hsub hh hn)
   intro D hd hu v _ hv
   obtain ⟨F, hf, hs, hfu, hfi⟩ := pullback spec hγ hγ1 h hgn ha hb hd hE hu
   obtain ⟨hle, he⟩ := project spec hγ hγ1 hv hpair
   obtain ⟨u, σ, a, b, i, huv, hua, hif, hui⟩ :=
-    transfer (csIterStageQ M spec hγ) h ho hb hP hPl hE.mem hε hf hs hfu hh hn hg hle
+    transfer (csIterStageQ M spec hγ) h ho (h.trans hE.index)
+      (h.trans hE.mem) hε hf hs hfu hh hn hg hle
   have hv' := insert_le spec hγ hγ1 huv
   rw [he] at hv'
   have ha' := insert_le spec hγ hγ1 hua
@@ -79,7 +78,7 @@ theorem master (h : Model M.carrier θ N) (hgn : γ ∈ N) (hb : (steps spec hγ
     (ht : γ ∈ dom p → T = apply p γ) (hpair : ZFSet.pair q S ∈ (steps spec hγ).P)
     (hgen : IsNGenericIn M.carrier (steps spec hγ) N (ZFSet.pair q S))
     (hg : ∀ K (hk : IsGeneric (stage spec hγ) K), q ∈ K →
-      Good ((csIterStageQ M spec hγ).eval hk) (genericSubmodel (stage spec hγ) N K)
+      Good J ((csIterStageQ M spec hγ).eval hk) (genericSubmodel (stage spec hγ) N K)
         (val K S) (val K T) (val K H) (val K ε)) :
     Master (P spec hγ1) N β r p (insert (ZFSet.pair γ S) q) := by
   have hi := ZFSet.mem_insert_of_mem κ hγ
@@ -108,4 +107,4 @@ theorem master (h : Model M.carrier θ N) (hgn : γ ∈ N) (hb : (steps spec hγ
   exact (truth_mem hk (trans Q.B_mem ha) Q.Q_P_mem (Q.B_names _ ha) Q.Q_P_name).mpr
     ⟨_, hpk, hf⟩
 
-end TopologyByExample.Forcing.RowHitting.Successor
+end TopologyByExample.Forcing.IndexedRows.Successor

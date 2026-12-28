@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealLetters
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IndexedTests
 
 /-!
 # Three closure tests for ideal readings
@@ -129,7 +130,7 @@ theorem before {n : Numbers (M.extend _ hg).carrier} {E : Data (M.extend _ hg).c
     exact ⟨Or.inr, fun h ↦ h.resolve_left fun he ↦ ZFSet.mem_irrefl _ (he ▸ hi)⟩
   have hn := n.lt ha'
   rw [h2] at hn
-  obtain ⟨a, had, B, hb, he', hb'⟩ := h.1 _ ht _ (b3_empty_mem_souslin_tree E.souslin)
+  obtain ⟨a, had, B, hb, he', hb'⟩ := h.1 _ ht _ (empty_mem_souslinTree E.souslin)
     ⟨n.num A, hn, _, ha', rfl, hu⟩
   have hab : A = B := ZFSet.ext fun i ↦ ⟨fun hi ↦ by
       have ht := ((mem_cntSubsetsIn aleph1In_mem).mp ha').2.1 hi

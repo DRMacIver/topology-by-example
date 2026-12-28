@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
-public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.CreatureQSet.Decide
 
 /-!
 # Souslin trees and the poset of trees
@@ -34,54 +32,11 @@ namespace TopologyByExample.Forcing.PartitionForcing
 
 open TransitiveModel
 
-/-- Marks which are dense below a condition can be extended to marks which are dense everywhere,
-without new marks below the condition. -/
-theorem Marks.exists_extend {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    {p S E : ZFSet.{u}} (hE : Marks Q p S E) (hS : S ∈ V) : ∃ E', (∀ p', Marks Q p' S E') ∧
-      ∀ s x, Q.Le s p → ZFSet.pair s x ∈ E' → ZFSet.pair s x ∈ E := by
-  have hP := Q.P_mem
-  have hle := definable_le Q
-  have hEV := hE.mem
-  by_cases hp : p ∈ Q.P
-  swap
-  · have hsub (s x) (h : ZFSet.pair s x ∈ ZFSet.prod Q.P S) := ZFSet.pair_mem_prod.mp h
-    exact ⟨ZFSet.prod Q.P S, fun p' ↦ ⟨prod_mem hP hS, hsub,
-      fun s t x h hts ↦ ZFSet.pair_mem_prod.mpr ⟨hts.mem_left, (hsub _ _ h).2⟩,
-      fun s x y hy h _ ↦ ZFSet.pair_mem_prod.mpr ⟨(hsub _ _ h).1, hy⟩,
-      fun s hs x hx ↦ ⟨s, .refl hs.mem_left, x, hx, fun _ h ↦ h,
-        ZFSet.pair_mem_prod.mpr ⟨hs.mem_left, hx⟩⟩⟩, fun s x h _ ↦ (hp h.mem_right).elim⟩
-  have hpV := trans hP hp
-  let E' := ZFSet.pairSep (fun s x ↦ ZFSet.pair s x ∈ E ∨ ∀ r ∈ Q.P, Q.Le r s → ¬Q.Le r p) Q.P S
-  have hE' : E' ∈ V := pairSep_mem (by zfdef [hle]) hP hS
-  have hi {s x} : ZFSet.pair s x ∈ E' ↔ s ∈ Q.P ∧ x ∈ S ∧
-      (ZFSet.pair s x ∈ E ∨ ∀ r ∈ Q.P, Q.Le r s → ¬Q.Le r p) := by
-    constructor
-    · intro h
-      obtain ⟨_, hs, _, hx, he, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨hs, hx, h⟩
-    · rintro ⟨hs, hx, h⟩
-      exact ZFSet.mem_pairSep.mpr ⟨_, hs, _, hx, rfl, h⟩
-  refine ⟨E', fun p' ↦ ⟨hE', fun s x h ↦ ⟨(hi.mp h).1, (hi.mp h).2.1⟩, fun s t x h hts ↦ ?_,
-    fun s x y hy h hxy ↦ ?_, fun s hs x hx ↦ ?_⟩, fun s x hsp h ↦ ?_⟩
-  · obtain ⟨-, hx, h⟩ := hi.mp h
-    exact hi.mpr ⟨hts.mem_left, hx, h.imp (fun h ↦ hE.down _ _ _ h hts)
-      fun h r hr hrt ↦ h r hr (hrt.trans hts)⟩
-  · obtain ⟨hs, -, h⟩ := hi.mp h
-    exact hi.mpr ⟨hs, hy, h.imp_left fun h ↦ hE.up _ _ _ hy h hxy⟩
-  · by_cases h : ∃ r ∈ Q.P, Q.Le r s ∧ Q.Le r p
-    · obtain ⟨r, -, hrs, hrp⟩ := h
-      obtain ⟨t, htr, y, hy, hxy, h⟩ := hE.dense r hrp x hx
-      exact ⟨t, htr.trans hrs, y, hy, hxy, hi.mpr ⟨htr.mem_left, hy, .inl h⟩⟩
-    · push Not at h
-      exact ⟨s, .refl hs.mem_left, x, hx, fun _ h ↦ h, hi.mpr ⟨hs.mem_left, hx, .inr h⟩⟩
-  · exact (hi.mp h).2.2.resolve_right fun h ↦ h s hsp.mem_left (.refl hsp.mem_left) hsp
-
 end TopologyByExample.Forcing.PartitionForcing
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit PPointLimit.Setup
+open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit
 open ProperIteration
 
 namespace Params
@@ -113,16 +68,16 @@ private theorem definable_good (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (
   have hPV := powersetIn_mem hCV
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hβ := hMV D.β_mem
-  have hn := nat_mem (V := V) n₀
+  have hn := zfNat_mem (M := V) n₀
   have h : Definable2 V fun t x ↦ ∃ 𝒟 ∈ powersetIn V (D.conds V T Y),
       (∀ r ∈ D.conds V T Y, r ∈ 𝒟 ↔ ZFSet.pair r x ∈ E) ∧ ∃ r ∈ D.conds V T Y, t ∈ r ∧
-        r ⊆ cone p t ∧ FrontedOn D T 𝒟 (zfNat n₀) t r := by
+        r ⊆ subtreeAt p t ∧ FrontedOn D T 𝒟 (zfNat n₀) t r := by
     unfold FrontedOn
     zfdef
     all_goals first
       | exact .lab (.var _) (.var _)
-      | exact .cone (.var _) (.var _)
-      | exact .cone (.const hpV) (.var _)
+      | exact .subtreeAt (.var _) (.var _)
+      | exact .subtreeAt (.const hpV) (.var _)
   refine h.of_iff fun ρ hρ ↦ ?_
   have hxV : ρ 1 ∈ V := hρ 1
   have hm : marking (D.conds V T Y) E (ρ 1) ∈ powersetIn V (D.conds V T Y) :=
@@ -144,7 +99,7 @@ private theorem definable_good (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (
 def StepMarks (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V] (T Y E p a n l x : ZFSet.{u}) :
     Prop :=
   ∃ q ∈ D.conds V T Y, D.StepOn V T Y p a n l q ∧ ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L →
-    ZFSet.pair (cone q v) x ∈ E
+    ZFSet.pair (subtreeAt q v) x ∈ E
 
 private theorem definable_stepMarks (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hE : E ∈ V) :
     DefinablePred V fun ρ ↦ D.StepMarks V T Y E (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
@@ -153,7 +108,7 @@ private theorem definable_stepMarks (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V
   have hst := definable_stepOn (D := D) hMV hT hY
   refine DefinablePred.bex' (.const hC) (.and ?_ (DefinablePred.bex' (.const hω)
     (DefinablePred.ball' (.var 1) (.imp (by zfdef) (DefinablePred.mem'
-      (.pair (.cone (.var 2) (.var 0)) (.var 7)) (.const hE))))))
+      (.pair (.subtreeAt (.var 2) (.var 0)) (.var 7)) (.const hE))))))
   exact (hst.reindex fun | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | _ => 0).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Above each node of the Souslin tree there is one which is marked by a step. -/
@@ -185,8 +140,8 @@ private theorem IsCond.exists_stepMarks (hp : D.IsCond T Y p) (hv : D.Valid V) (
       obtain ⟨t, htq, y, hy, hxy, hty⟩ := (hE q).dense q (.refl hqC) x hx
       obtain ⟨htC, -, htq⟩ := (poset_le hMV hT hY).mp htq
       obtain ⟨v, hvt, hvl, hg⟩ := (hop hy).exists_good (ZFSet.mem_sep.mpr ⟨htC, hty⟩)
-        (fun _ h ↦ cone_sub (hqs (htq h))) n (lh s)
-      have hvr := cone_sub (hqs (htq hvt))
+        (fun _ h ↦ subtreeAt_subset (hqs (htq h))) n (lh s)
+      have hvr := subtreeAt_subset (hqs (htq hvt))
       exact (hset v hvr).elim (hall v (htq hvt) hvl) fun h ↦ h y hy hxy hg
   have hst := hr.trans hq hqr hql hqb
   refine ⟨q, (mem_conds_of_valid hMV hv).mpr ⟨hqV, hq⟩, (stepOn_iff hv hMV hp.tree).mpr ⟨hqV, hst⟩,
@@ -207,8 +162,8 @@ private theorem IsCond.exists_level (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV 
     ∃ γ ∈ aleph1In V, Level D V T Y S E γ p a (zfNat n) := by
   obtain ⟨l₀, h⟩ := hp.exists_stepMarks hv hMV hT hY hpV hS hST hE haV ha haf n
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hl₀ := nat_mem (V := V) l₀
-  have hnV := nat_mem (V := V) n
+  have hl₀ := zfNat_mem (M := V) l₀
+  have hnV := zfNat_mem (M := V) n
   have hd0 := definable_stepMarks (D := D) hMV hT hY (hE p).mem
   let hsm (l x : ZFSet.{u}) : Prop := D.StepMarks V T Y E p a (zfNat n) l x
   have hd1 : Definable2 V hsm := by
@@ -270,11 +225,11 @@ private theorem exists_bounded (N : CTM.{u}) (hMV : M ⊆ N.carrier) (hT : T ∈
   have hA := powersetIn_mem hI
   let Γ := ZFSet.pairSep (fun c y ↦ ∃ l ∈ ZFSet.omega.{u}, ∃ q ∈ D.conds N.carrier T Y,
     y = ZFSet.pair l q ∧ ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L →
-      ZFSet.pair (cone q v) c ∈ E') S (ZFSet.prod ZFSet.omega (D.conds N.carrier T Y))
+      ZFSet.pair (subtreeAt q v) c ∈ E') S (ZFSet.prod ZFSet.omega (D.conds N.carrier T Y))
   have hΓ : Γ ∈ N.carrier := by
     refine pairSep_mem ?_ hS (prod_mem hω hCV)
     zfdef
-    exact .cone (.var _) (.var _)
+    exact .subtreeAt (.var _) (.var _)
   obtain ⟨π, hπV, hπ⟩ := exists_fusion_param (D := D) hv hMV hT hY hS hΓ
   obtain ⟨C, hC, hnodes⟩ := exists_nodeList N hS hST
   have hsm := definable_stepMarks (D := D) hMV hT hY hEV
@@ -333,15 +288,16 @@ private theorem exists_bounded (N : CTM.{u}) (hMV : M ⊆ N.carrier) (hT : T ∈
   obtain ⟨v, hvs, -, hvl⟩ := hsc.tree.exists_above hsc.ne (n := L) (by rw [lh_empty]; omega)
   have hvr := h.sub (n + 1) (hsq hvs)
   have hmark := hfr v hvr (by rw [dom_eq (hsc.tree.seq hvs), hvl])
-  have hcC := (mem_conds_of_valid hMV hv).mpr ⟨cone_mem hsV (trans hsV hvs), hsc.isCond_cone hvs⟩
-  have hcs : (D.poset hMV hT hY).Le (cone s v) s :=
-    (poset_le hMV hT hY).mpr ⟨hcC, hsC, cone_sub⟩
-  refine ⟨cone s v, hcs, hEE _ _ ((hcs.trans hs).trans hqp) ?_⟩
+  have hcC := (mem_conds_of_valid hMV hv).mpr ⟨subtreeAt_mem hsV (trans hsV hvs),
+    hsc.isCond_cone hvs⟩
+  have hcs : (D.poset hMV hT hY).Le (subtreeAt s v) s :=
+    (poset_le hMV hT hY).mpr ⟨hcC, hsC, subtreeAt_subset⟩
+  refine ⟨subtreeAt s v, hcs, hEE _ _ ((hcs.trans hs).trans hqp) ?_⟩
   rw [apply_eq_of_mem hef hnx]
   refine (hE p).up _ _ _ hx ((hE p).down _ _ _ hmark ((poset_le hMV hT hY).mpr
     ⟨hcC, ((hE p).sub _ _ hmark).1, fun y hy ↦ ?_⟩)) hcx
-  obtain ⟨hy, hyv⟩ := mem_cone.mp hy
-  exact mem_cone.mpr ⟨h.sub _ (hsq hy), hyv⟩
+  obtain ⟨hy, hyv⟩ := mem_subtreeAt.mp hy
+  exact mem_subtreeAt.mpr ⟨h.sub _ (hsq hy), hyv⟩
 
 /-- **Souslin trees remain Souslin after forcing with the poset of trees.** -/
 theorem poset_souslin (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)

@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.TowerQSet.Book
-import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Separate
 
 /-!
 # The splitting number after Laver-Prikry forcing
@@ -38,7 +33,7 @@ open TransitiveModel Hechler Avoid
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {A O U R e H X : ZFSet.{u}}
 
 /-- The generic values are infinitely many. -/
-private theorem often_values (h : IsCopy (dual N U) R O e) (hUN : U ∈ N) (hU : Good N A O U)
+theorem often_values (h : IsCopy (dual N U) R O e) (hUN : U ∈ N) (hU : Good N A O U)
     (hO : O ∈ N) (he : e ∈ N)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
     Often (· ∈ values (dual N U) e H) := by
@@ -48,7 +43,7 @@ private theorem often_values (h : IsCopy (dual N U) R O e) (hUN : U ∈ N) (hU :
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ∃ k ∈ ZFSet.omega.{u}, m ∈ k ∧ k ∈ ran s) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      ((code 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
+      ((pair_pair_mem 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
         (PureDelta0.mem_ran 0 2)))))).toDefinable1 (M := N)
         [FS, dual N U, e, ZFSet.omega, m] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -67,7 +62,7 @@ private theorem often_values (h : IsCopy (dual N U) R O e) (hUN : U ∈ N) (hU :
   exact ⟨k, hk, hmk, ZFSet.mem_sep.mpr ⟨hk, ζ, hζ, s, hs, φ, hφ, hc, hks⟩⟩
 
 /-- The generic values are almost contained in each member of the ultrafilter. -/
-private theorem values_almost_subset (h : IsCopy (dual N U) R O e) (hUN : U ∈ N)
+theorem values_almost_subset (h : IsCopy (dual N U) R O e) (hUN : U ∈ N)
     (hU : Good N A O U) (hO : O ∈ N) (he : e ∈ N) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D)
@@ -78,12 +73,12 @@ private theorem values_almost_subset (h : IsCopy (dual N U) R O e) (hUN : U ∈ 
   have hψN : ψ ∈ N := pairSep_mem (((PureDelta0.mem 1 2).not.toDefinable2 (M := N) [X]
     (by simp [trans hUN hX])).of_iff fun _ _ ↦ Iff.rfl) FS_mem hw
   have hψ : ψ ∈ dual N U := mem_dual.mpr ⟨hψN, Filling.pairSep_subset, fun u _ ↦
-    ⟨X, hX, fun k hk hp ↦ (Filling.pair_mem_pairSep.mp hp).2.2 hk⟩⟩
+    ⟨X, hX, fun k hk hp ↦ (pair_mem_pairSep.mp hp).2.2 hk⟩⟩
   let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ dual N U,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ψ ⊆ φ) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      ((code 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
+      ((pair_pair_mem 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
         [FS, dual N U, e, ψ] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl
@@ -107,7 +102,7 @@ private theorem values_almost_subset (h : IsCopy (dual N U) R O e) (hUN : U ∈ 
   rcases value_cases hs hr h1.1 hkr with hks | ⟨v, hv, hsv, hvr⟩
   · exact hb k hks
   · exact (h1.2.2 v hv k hk hsv hvr
-      (hψφ (Filling.pair_mem_pairSep.mpr ⟨hv, hk, hkX⟩))).elim
+      (hψφ (pair_mem_pairSep.mpr ⟨hv, hk, hkX⟩))).elim
 
 /-- If copies of the Laver-Prikry posets are used cofinally often, and the sequence `A` is narrow at
 every stage, then the splitting number is not `ℵ₁`. -/
@@ -139,7 +134,7 @@ theorem not_splittingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier) {book
         fsDomain_mono (trans aleph2In_mem hβ) (trans aleph2In_mem hα) hss h.2⟩, h.2⟩⟩)
   have hbα := apply_mem_codomain hbf hα
   obtain ⟨U, hUN, hU, e, he, h⟩ := hc.exists_good M hb hbf hCH hA hK (hs α hα _ hK)
-  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hα
+  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hα
     (hc.stageGood M hb hbf hbα).1 hG
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hNK : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=

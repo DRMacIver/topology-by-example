@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!
 # Codes for finite sequences of labels
@@ -33,7 +31,7 @@ open TransitiveModel CanjarIteration
 
 /-- The subsets of `ω` in a model code their finite sequences. -/
 theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N₀ ⊆ N) :
-    ∃ p, Sections N (powersetIn N₀ ZFSet.omega) (b3FinSubsetsIn N₀ ZFSet.omega) p := by
+    ∃ p, Sections N (powersetIn N₀ ZFSet.omega) (finSubsetsIn N₀ ZFSet.omega) p := by
   have hω : ZFSet.omega.{u} ∈ N₀ := omega_mem
   have hZ := powersetIn_mem hω
   obtain ⟨e, he, hef, hei⟩ := hasInjectionIn_omega_prod_omega (M := N₀)
@@ -44,7 +42,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
     (ZFSet.prod (powersetIn N₀ ZFSet.omega) (ZFSet.prod ZFSet.omega (powersetIn N₀ ZFSet.omega)))
   have hp : p ∈ N₀ := by
     refine sep_mem' (prod_mem hZ (prod_mem hω hZ)) ?_
-    definable_terms
+    zfdef
   have hpm {w i y : ZFSet.{u}} : ZFSet.pair w (ZFSet.pair i y) ∈ p ↔
       w ∈ powersetIn N₀ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ y ∈ powersetIn N₀ ZFSet.omega ∧
         ∀ m ∈ ZFSet.omega.{u}, m ∈ y ↔ ∃ n ∈ w, ZFSet.pair (ZFSet.pair i m) n ∈ e := by
@@ -61,7 +59,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
   · obtain ⟨-, -, hyZ, hy⟩ := hpm.mp hwy
     obtain ⟨hUω, hUf⟩ := (mem_finSubsetsIn_iff hω).mp hU
     let V := ZFSet.sep (fun n ↦ ∃ m ∈ U, ZFSet.pair (ZFSet.pair i m) n ∈ e) ZFSet.omega
-    have hV : V ∈ b3FinSubsetsIn N₀ ZFSet.omega := by
+    have hV : V ∈ finSubsetsIn N₀ ZFSet.omega := by
       refine (mem_finSubsetsIn_iff hω).mpr ⟨ZFSet.sep_subset, (hUf.image
         fun m ↦ apply e (ZFSet.pair i m)).subset fun n hn ↦ ?_⟩
       obtain ⟨-, m, hm, h⟩ := ZFSet.mem_sep.mp hn
@@ -74,7 +72,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
       let y' := ZFSet.sep (fun m ↦ ∃ n ∈ w', ZFSet.pair (ZFSet.pair i m) n ∈ e) ZFSet.omega
       have hy' : y' ∈ powersetIn N₀ ZFSet.omega := by
         refine (mem_powersetIn hω).mpr ⟨sep_mem' hω ?_, ZFSet.sep_subset⟩
-        definable_terms
+        zfdef
       refine ⟨y', hy', hpm.mpr ⟨hw', hi, hy', fun m hm ↦ ZFSet.mem_sep.trans (and_iff_right hm)⟩,
         fun m hm hmy ↦ ?_⟩
       obtain ⟨-, n, hn, h⟩ := ZFSet.mem_sep.mp hmy
@@ -98,7 +96,7 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
           ZFSet.omega
         have hx : x ∈ N₀ := by
           refine sep_mem' hω ?_
-          definable_terms
+          zfdef
         refine ⟨w ∪ x, (mem_powersetIn hω).mpr ⟨union_mem (TransitiveModel.trans hZ hw) hx,
           fun n hn ↦ (ZFSet.mem_union.mp hn).elim (hsub hw ·) (ZFSet.sep_subset ·)⟩, fun n ↦ ?_⟩
         rw [ZFSet.mem_union, h n]
@@ -122,8 +120,9 @@ theorem exists_sections {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] (hN : N�
       exact hm'
 
 /-- In a model of the continuum hypothesis, a family which is unbounded with labels in a smaller
-model admits a stage. -/
-theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
+model stays so for some ultrafilter, and the order of pairs of a stem and a member of this
+ultrafilter is a stage. -/
+theorem exists_labelled_order {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
     (hN : N₀ ⊆ N) (hch : CHIn N) {B : ZFSet.{u}} (hB : B ∈ N)
     (hinc : Increasing (aleph1In N) B)
     (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
@@ -131,18 +130,20 @@ theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [Tr
     (hmono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
       ZFSet.pair ξ (ZFSet.pair k v) ∈ B)
     (hu : LabelledUnbounded N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
-      (b3FinSubsetsIn N₀ ZFSet.omega)) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
-      (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
-        (b3FinSubsetsIn N₀ ZFSet.omega) R := by
+      (finSubsetsIn N₀ ZFSet.omega)) :
+    ∃ U e R, Preserving N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
+        (finSubsetsIn N₀ ZFSet.omega) (finSubsetsIn N₀ ZFSet.omega) U ∧
+      Order N (finSubsetsIn N₀ ZFSet.omega) U e R ∧ LabelledStage N (aleph1In N)
+        (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
+          (finSubsetsIn N₀ ZFSet.omega) R := by
   have hω₀ : ZFSet.omega.{u} ∈ N₀ := omega_mem
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hF₀ := b3FinSubsetsIn_mem hω₀
+  have hF₀ := finSubsetsIn_mem hω₀
   have hF := hN hF₀
   have hZ := hN (powersetIn_mem hω₀)
-  have hFc : IsCountableIn N (b3FinSubsetsIn N₀ ZFSet.omega.{u}) :=
-    (b3_hasInjectionIn_finSubsetsIn hω₀ hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  have hFc : IsCountableIn N (finSubsetsIn N₀ ZFSet.omega.{u}) :=
+    (hasInjectionIn_finSubsetsIn hω₀ hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega).in_larger_model hN
   have hX := prod_mem hF (prod_mem hω (prod_mem hω hF))
   obtain ⟨C, hC, hcodes⟩ := exists_enumeration hch hX (isCountableIn_prod hF
@@ -151,10 +152,10 @@ theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [Tr
   obtain ⟨p, hp⟩ := exists_sections hN
   have h0 : (∅ : ZFSet.{u}) ∈ powersetIn N₀ ZFSet.omega :=
     (mem_powersetIn hω₀).mpr ⟨empty_mem _, ZFSet.empty_subset _⟩
-  have hfin (t : ZFSet.{u}) : t ∈ b3FinSubsetsIn N₀ ZFSet.omega ↔
+  have hfin (t : ZFSet.{u}) : t ∈ finSubsetsIn N₀ ZFSet.omega ↔
       t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t} := mem_finSubsetsIn_iff hω₀
-  let d : Frame.{u} := ⟨aleph1In N, B, powersetIn N₀ ZFSet.omega, b3FinSubsetsIn N₀ ZFSet.omega,
-    b3FinSubsetsIn N₀ ZFSet.omega, C, p⟩
+  let d : Frame.{u} := ⟨aleph1In N, B, powersetIn N₀ ZFSet.omega, finSubsetsIn N₀ ZFSet.omega,
+    finSubsetsIn N₀ ZFSet.omega, C, p⟩
   have hd : d.In N :=
     { index := rfl
       B := hB
@@ -182,6 +183,24 @@ theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [Tr
       (hasInjectionIn_of_subset hZ fun x hx ↦ by
         obtain ⟨hx, hxω⟩ := (mem_powersetIn hω₀).mp hx
         exact (mem_powersetIn hω).mpr ⟨hN hx, hxω⟩)))
-  exact hU.exists_stage hch hinc hB hZ hF hF hFc hfin
+  obtain ⟨e, R, h⟩ := hU.exists_order hch hF hFc (empty_mem_finSubsetsIn hω₀)
+  exact ⟨U, e, R, hU, h, h.labelledStage hU hinc hB hZ hF hF hFc hfin⟩
+
+/-- In a model of the continuum hypothesis, a family which is unbounded with labels in a smaller
+model admits a stage. -/
+theorem exists_labelledStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [TransitiveModel N]
+    (hN : N₀ ⊆ N) (hch : CHIn N) {B : ZFSet.{u}} (hB : B ∈ N)
+    (hinc : Increasing (aleph1In N) B)
+    (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ZFSet.pair ξ (ZFSet.pair n w) ∈ B)
+    (hmono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ZFSet.pair ξ (ZFSet.pair k v) ∈ B)
+    (hu : LabelledUnbounded N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
+      (finSubsetsIn N₀ ZFSet.omega)) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
+      (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
+        (finSubsetsIn N₀ ZFSet.omega) R := by
+  obtain ⟨_, _, R, -, h, hR⟩ := exists_labelled_order hN hch hB hinc hdown hmono hu
+  exact ⟨R, h.rel, h.sub, hR⟩
 
 end TopologyByExample.Forcing.CanjarQSet

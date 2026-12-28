@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
-public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-public import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.PartitionForcing.Different.Real
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.Proper.Laver
+public import TopologyByExample.Forcing.ProperModels.Reals
 
 /-!
 # The forcing with wide trees as an iterand
@@ -109,23 +107,23 @@ variable (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsO
 
 /-- **The forcing with wide trees as an iterand.** The conditions have nice names, so that the
 conditions of an iteration are small. -/
-def wideSpec : CSIterSpec M κ := niceSpec (wideBounded M (nodeCode_mem M)) hκ ho
+def wideSpec : CSIterSpec M κ := (wideBounded M (nodeCode_mem M)).spec hκ ho
 
 /-- The iterands with wide trees satisfy the isomorphism condition. -/
 theorem supplies_wide_isPicIn : Supplies (wideSpec M hκ ho) fun N Q ↦ IsPicIn N.carrier Q :=
-  supplies_niceSpec _ hκ ho fun _ hN ↦ isPicIn_code (isInjection_nodeCode M) _ hN
+  BoundedPoset.supplies _ hκ ho fun _ hN ↦ isPicIn_code (isInjection_nodeCode M) _ hN
 
 /-- The extensions by the iterands with wide trees are bounding. -/
 theorem supplies_wide_givesBounding : Supplies (wideSpec M hκ ho) GivesBounding :=
-  supplies_niceSpec _ hκ ho fun _ hN ↦ givesBounding_code hN
+  BoundedPoset.supplies _ hκ ho fun _ hN ↦ givesBounding_code hN
 
 /-- The iterands with wide trees preserve Souslin trees. -/
 theorem supplies_wide_preservesSouslin : Supplies (wideSpec M hκ ho) PreservesSouslin :=
-  supplies_niceSpec _ hκ ho fun _ hN ↦ preservesSouslin_code hN
+  BoundedPoset.supplies _ hκ ho fun _ hN ↦ preservesSouslin_code hN
 
 /-- The iterands with wide trees make the reals of the preceding extension meagre. -/
 theorem supplies_wide_makesMeagre : Supplies (wideSpec M hκ ho) MakesMeagre :=
-  supplies_niceSpec _ hκ ho fun _ hN ↦ makesMeagre_code hN
+  BoundedPoset.supplies _ hκ ho fun _ hN ↦ makesMeagre_code hN
 
 end Spec
 

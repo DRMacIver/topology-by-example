@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsCode
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsSkeleton
+import TopologyByExample.Forcing.Cardinals.FiniteSequences
 
 /-!
 # The forcing with big families and promises
@@ -113,6 +114,35 @@ theorem uniform_definable {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ
   rw [realize_reindex, show interleave ρ (fun _ ↦ ∅) ∘ (2 * ·) = ρ from
     funext fun i ↦ interleave_even ρ (fun _ ↦ ∅) i]
   exact (hφ V ρ hρ).symm
+
+/-- All but the first `k` variables of a definable predicate can be replaced by members of the
+model. -/
+theorem _root_.TopologyByExample.Forcing.DefinablePred.fix {N : Set ZFSet.{u}}
+    {P : (ℕ → ZFSet.{u}) → Prop}
+    (h : DefinablePred N P) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ N) (k : ℕ) :
+    DefinablePred N (fun ν ↦ P (fun n ↦ if n < k then ν n else ρ (n - k))) := by
+  obtain ⟨φ, σ, hσ, h⟩ := h
+  refine ⟨φ.reindex fun n ↦ if n % 2 = 0 then (if n / 2 < k then n else 4 * (n / 2 - k) + 1)
+    else 4 * (n / 2) + 3, interleave ρ σ, interleave_mem hρ hσ, fun ν hν ↦ ?_⟩
+  have hm (i : ℕ) : (if i < k then ν i else ρ (i - k)) ∈ N := by
+    split_ifs
+    exacts [hν _, hρ _]
+  refine (h _ hm).trans ?_
+  rw [realize_reindex]
+  apply Iff.of_eq
+  congr 1
+  funext n
+  obtain ⟨m, rfl | rfl⟩ : ∃ m, n = 2 * m ∨ n = 2 * m + 1 := ⟨n / 2, by omega⟩
+  · rw [interleave_even]
+    simp only [Function.comp_apply, Nat.mul_mod_right, ite_true,
+      Nat.mul_div_cancel_left m Nat.two_pos]
+    split_ifs with hm
+    · rw [interleave_even]
+    · rw [show 4 * (m - k) + 1 = 2 * (2 * (m - k)) + 1 by omega, interleave_odd, interleave_even]
+  · rw [interleave_odd]
+    simp only [Function.comp_apply, show (2 * m + 1) % 2 = 1 by omega, one_ne_zero, ite_false,
+      show (2 * m + 1) / 2 = m by omega]
+    rw [show 4 * m + 3 = 2 * (2 * m + 1) + 1 by omega, interleave_odd, interleave_odd]
 
 /-! ### The meaning of the formula -/
 
@@ -259,13 +289,14 @@ theorem mem_conds : x ∈ conds V ↔ ∃ p 𝒜, x = code' p 𝒜 ∧ Full V p 
   constructor
   · rintro ⟨hx, h⟩
     have hxV : x ∈ V := by
-      refine trans (prod_mem (powersetIn_mem finSeqs_omega_mem) (prod_mem ?_ promises_mem)) hx
+      refine trans (prod_mem (powersetIn_mem (finSeqs_mem_of_mem omega_mem))
+        (prod_mem ?_ promises_mem)) hx
       exact singleton_mem con_mem
     obtain ⟨q, ℬ, -, -, h1, -, h2, -⟩ := (leU_iff hxV hxV).mp h
     exact ⟨q, ℬ, h1, h2⟩
   · rintro ⟨p, 𝒜, rfl, h⟩
     have hV := code'_mem h.good.real h.good.rows.mem
-    refine ⟨ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn finSeqs_omega_mem).mpr
+    refine ⟨ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn (finSeqs_mem_of_mem omega_mem)).mpr
       ⟨h.good.real.cd, cd_subset p⟩, ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl,
         h.good.rows.mem_promises⟩⟩, (leU_iff hV hV).mpr ⟨p, 𝒜, p, 𝒜, rfl, rfl, h, h, .refl p 𝒜⟩⟩
 
@@ -273,7 +304,7 @@ theorem mem_conds : x ∈ conds V ↔ ∃ p 𝒜, x = code' p 𝒜 ∧ Full V p 
 theorem conds_mem : conds V ∈ V := by
   have h := definable_leU (V := V)
   have h' : Definable1 V fun x ↦ LeU V (env' x x) := h.app (.var 0) (.var 0)
-  exact sep_mem_of_definable h' (prod_mem (powersetIn_mem finSeqs_omega_mem)
+  exact sep_mem_of_definable h' (prod_mem (powersetIn_mem (finSeqs_mem_of_mem omega_mem))
     (prod_mem (singleton_mem con_mem) promises_mem))
 
 /-- The code of a pair with a promise is a condition. -/

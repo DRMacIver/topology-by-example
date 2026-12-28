@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.Finite
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Finite sets and widths in a transitive model
@@ -113,37 +114,6 @@ theorem hasInjectionIn_iff_size (hA : A ∈ V) (hB : B ∈ V) (hfin : size B ≠
 theorem size_ne_top_of_le {n : ℕ} (h : size A ≤ n) : size A ≠ ⊤ :=
   ne_top_of_le_ne_top (ENat.natCast_ne_top n) h
 
-/-- The existence of an injection in the model is definable. -/
-theorem definable_hasInjectionIn : Definable2 V (HasInjectionIn V) := by
-  unfold HasInjectionIn IsInjection
-  zfdef
-
-/-- Products of definable terms are definable terms. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.prod
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
-    DefTerm V (fun ρ ↦ ZFSet.prod (t ρ) (s ρ)) := by
-  refine .app2 ?_ (fun _ ha _ hb ↦ prod_mem ha hb) ht hs
-  have h : Definable3 V fun y a b ↦ (∀ z ∈ y, ∃ x ∈ a, ∃ w ∈ b, z = ZFSet.pair x w) ∧
-      ∀ x ∈ a, ∀ w ∈ b, ZFSet.pair x w ∈ y := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h₁, h₂⟩ ↦ ZFSet.ext fun z ↦ ?_, fun h ↦ ?_⟩
-  · refine Iff.trans ⟨h₁ z, ?_⟩ ZFSet.mem_prod.symm
-    rintro ⟨x, hx, w, hw, rfl⟩
-    exact h₂ x hx w hw
-  · rw [h]
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun x hx w hw ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hw⟩⟩
-
-/-- The power set in the model of a definable term is a definable term. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.powersetIn
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) :
-    DefTerm V (fun ρ ↦ powersetIn V (t ρ)) := by
-  refine .app1 ?_ (fun _ ha ↦ powersetIn_mem ha) ht
-  have h : Definable2 V fun y a ↦ ∀ z ∈ V, z ∈ y ↔ z ⊆ a := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ⟨fun h ↦ ZFSet.ext fun z ↦ ?_, fun h z hz ↦ ?_⟩
-  · exact ⟨fun hz ↦ (mem_powersetIn (hρ 1)).mpr ⟨trans (hρ 0) hz, (h z (trans (hρ 0) hz)).mp hz⟩,
-      fun hz ↦ (h z ((mem_powersetIn (hρ 1)).mp hz).1).mpr ((mem_powersetIn (hρ 1)).mp hz).2⟩
-  · rw [h, mem_powersetIn (hρ 1)]
-    exact and_iff_right hz
-
 /-- The power set of the natural number `n` has `2 ^ n` elements. -/
 theorem size_powersetIn (n : ℕ) : size (TransitiveModel.powersetIn V (zfNat.{u} n)) = 2 ^ n := by
   have hn : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
@@ -194,10 +164,6 @@ structure Width (V : Set ZFSet.{u}) (c : ℕ → ℕ) (γ : ZFSet.{u}) : Prop wh
   mem : γ ∈ V
   func : ZFSet.IsFunc ZFSet.omega ZFSet.omega γ
   val : ∀ n, ZFSet.pair (zfNat n) (zfNat (c n)) ∈ γ
-
-/-- Different natural numbers are represented by different sets. -/
-theorem zfNat_injective : Function.Injective (zfNat.{u}) := fun _ _ h ↦
-  le_antisymm (zfNat_subset_iff.mp (h ▸ fun _ h ↦ h)) (zfNat_subset_iff.mp (h ▸ fun _ h ↦ h))
 
 omit [TransitiveModel V] in
 /-- The set representing a width has only the values of the function. -/
@@ -321,5 +287,70 @@ theorem Width.exists_log {c : ℕ → ℕ} {γ : ZFSet.{u}} (hc : Width V c γ) 
   refine ⟨r, ρ, hr, fun k ↦ ?_, h₁⟩
   obtain ⟨m, hm⟩ := hg (2 ^ k)
   exact ⟨m, fun n hn ↦ h₂ n k (hm n hn)⟩
+
+/-! ### Where a width is above a number -/
+
+/-- From the index `n` on, the values of the width `ρ` are larger than `j`. -/
+def Thr (ρ j n : ZFSet.{u}) : Prop :=
+  ∀ m ∈ ZFSet.omega.{u}, n ⊆ m → ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair m a ∈ ρ → j ∈ a
+
+section Threshold
+
+variable {ρ : ZFSet.{u}} {c : ℕ → ℕ}
+
+/-- The threshold relation of a width is definable. -/
+theorem definable_thr (hρ : ρ ∈ V) : Definable2 V (Thr ρ) := by
+  unfold Thr
+  zfdef
+
+omit [TransitiveModel V] in
+/-- The threshold relation in terms of the function represented by the width. -/
+theorem Width.thr_iff (hc : Width V c ρ) (j n : ℕ) :
+    Thr ρ (zfNat j) (zfNat n) ↔ ∀ m, n ≤ m → j < c m := by
+  constructor
+  · intro h m hm
+    obtain ⟨i, hi, he⟩ := mem_zfNat_nat_iff.mp
+      (h _ (zfNat_mem_omega m) (zfNat_subset_iff.mpr hm) _ (zfNat_mem_omega _) (hc.val m))
+    exact zfNat_injective he ▸ hi
+  · intro h m hm hnm a _ hma
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain rfl := hc.eq hma
+    exact mem_zfNat_nat_iff.mpr ⟨j, h m (zfNat_subset_iff.mp hnm), rfl⟩
+
+end Threshold
+
+/-- Two families of sets `Z₁` and `Z₂` indexed by `ω` have a mixture in the model which agrees with
+`Z₁` where the width is above `j` and with `Z₂` elsewhere. -/
+theorem exists_mixture_of_subset {V : Set ZFSet.{u}} [TransitiveModel V] {Y ρ j Z₁ Z₂ : ZFSet.{u}}
+    (hY : Y ∈ V) (hρ : ρ ∈ V) (hj : j ∈ V) (hm₁ : Z₁ ∈ V) (hm₂ : Z₂ ∈ V)
+    (h₁ : Z₁ ⊆ ZFSet.prod ZFSet.omega Y) (h₂ : Z₂ ⊆ ZFSet.prod ZFSet.omega Y) :
+    ∃ Z ∈ V, Z ⊆ ZFSet.prod ZFSet.omega Y ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ x,
+      (Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₁)) ∧
+      (¬ Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₂)) := by
+  have ht := definable_thr hρ
+  let R n x := (Thr ρ j n ∧ ZFSet.pair n x ∈ Z₁) ∨ (¬ Thr ρ j n ∧ ZFSet.pair n x ∈ Z₂)
+  have hi {n x} : ZFSet.pair n x ∈ ZFSet.pairSep R ZFSet.omega Y ↔ R n x := by
+    rw [pair_mem_pairSep]
+    refine ⟨And.right ∘ And.right, fun h ↦ ?_⟩
+    have := ZFSet.pair_mem_prod.mp (h.elim (fun h ↦ h₁ h.2) fun h ↦ h₂ h.2)
+    exact ⟨this.1, this.2, h⟩
+  refine ⟨_, pairSep_mem (by unfold R; zfdef [ht]) omega_mem hY, fun z hz ↦ ?_, fun n _ x ↦
+    ⟨fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (·.2) fun h' ↦ (h'.1 h).elim, fun h' ↦ .inl ⟨h, h'⟩⟩,
+      fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (fun h' ↦ (h h'.1).elim) (·.2), fun h' ↦ .inr ⟨h, h'⟩⟩⟩⟩
+  obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+  exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+
+/-- Each function of the model on the natural numbers has a width. -/
+theorem exists_width_of_mem {γ : ZFSet.{u}} (h : γ ∈ omegaFunsIn V) : ∃ c, Width V c γ := by
+  obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp h
+  choose c hc using fun n ↦ mem_omega_iff.mp (apply_mem_codomain hf (zfNat_mem_omega n))
+  exact ⟨c, hm, hf, fun n ↦ hc n ▸ pair_apply_mem (isFunction_of_isFunc hf)
+    ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega n)⟩
+
+omit [TransitiveModel V] in
+/-- The values of the function given by a set. -/
+theorem Width.apply_eq {c : ℕ → ℕ} {γ : ZFSet.{u}} (h : Width V c γ) (n : ℕ) :
+    apply γ (zfNat n) = zfNat (c n) :=
+  apply_eq_of_mem (isFunction_of_isFunc h.func) (h.val n)
 
 end TopologyByExample.Forcing.PartitionForcing

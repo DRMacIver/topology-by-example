@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreePoset
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Layer020
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
+import TopologyByExample.Forcing.OpenColouring.Statement
+import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # The generic tree of subsets of `ω₁`

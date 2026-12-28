@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitCodes
+public import TopologyByExample.Forcing.PPoint.LimitCofinal
 
 /-!
 # Reflecting a cofinal family of choices into the elementary submodel

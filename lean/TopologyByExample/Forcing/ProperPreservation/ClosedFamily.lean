@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 
 /-!
 # Families of closed sets in countable support iterations
@@ -37,14 +35,6 @@ open LaverHitting.Successor (stage)
 
 variable {M : CTM.{u}} {κ α e r F : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- All generic sets for stage zero are the same. -/
-private theorem generic_zero (h : ∅ ∈ insert κ κ) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (P S h) K) : K = {∅} := by
-  ext p
-  refine ⟨fun hp ↦ stage_zero (hK.subset hp), ?_⟩
-  rintro rfl
-  exact hK.one_mem
-
 /-- **Families of closed sets.** A countable support iteration of proper posets which preserve the
 sets closed under `r` keeps every family of such sets in the ground model which catches the rows
 of `e`. -/
@@ -70,7 +60,8 @@ theorem catchesRows_iterate_on (hproper : CSIterAllProper M S) (hlim : ∀ γ �
   by_contra hfail
   obtain ⟨p, hpG, hbad⟩ := localize
     (R := fun _ w e F D _ ↦ Sequence w e D ∧ ¬ ∃ B ∈ F, MeetsAll w D B) hG he hσ hnσ hd hnd
-    hσ hnσ ((def_sequence 3 4 1).and (PureDelta0.bex 0 (def_meetsAll 4 2 0)).not).toPureFormula
+    hσ hnσ ((IndexedRows.def_sequence 3 3 4 1).and
+      (PureDelta0.bex 0 (IndexedRows.def_meetsAll 4 2 0)).not).toPureFormula
       ⟨htests, by rwa [hvσ hG]⟩
   -- Put the relations into the submodel together with the name for the sequence.
   obtain ⟨θ, N, h⟩ := exists_parameters M P Q (csIter_mem_M S h0) (hG.subset hpG)
@@ -88,19 +79,16 @@ theorem catchesRows_iterate_on (hproper : CSIterAllProper M S) (hlim : ∀ γ �
     (genericSubmodel_mem P h.elem.1 hL) (genericSubmodel_isCountableIn P h.elem.1 h.elem.2.1 hL)
   have hBM := trans hF hB
   have hτ : check (∅ : ZFSet.{u}) B ∈ M.carrier := check_mem (empty_mem _) hBM
-  have hrows : Rows S h0 N (constTable e) := by
-    refine ⟨hEN, fun c m i hc ↦ by
-      rw [(pair_constTable.mp hc).1]; exact P.one_mem_P, fun R hR m hm ↦ ?_⟩
-    obtain ⟨i, hi, hie⟩ := hne.2 m hm
-    exact ⟨i, hi, R, .refl hR, _, P.one_mem_P, P.le_one R hR, pair_constTable.mpr ⟨rfl, hie⟩⟩
-  have hext : At.ExtendsAt M S (constTable e) r (check ∅ B) hα :=
+  have hrows := rows_constTable S h0 hne
+    (elemSubmodel_omega_mem h.mem h.regular hw h.elem.2.2 ⟨_, hEN⟩) hEN
+  have hext : IndexedRows.ExtendsAt ZFSet.omega M S (constTable e) r (check ∅ B) hα :=
     At.conditionalExtension_of_rows S hproper hlim (fun γ hγ K hK e' hev ↦ by
       rw [evaluates_constTable hne hK.one_mem hev, val_check (show ∅ ∈ K from hK.one_mem)]
       exact hrow γ hγ K hK B (subset_genericExtension _ hK.one_mem hBM) (hFc B hB)) hα
   obtain ⟨s, ⟨hsq, hng, hs⟩, hkeep⟩ := hext h.mem h.regular h.large h.power h.elem
     h.fullSet h.fullOrder hrN h0 h0α h.index hrows hq hgen hτ (isName_check P.one_mem_P _)
     (fun K hK hk W hW hWm ↦ by
-      obtain rfl : K = L := (generic_zero h0 hK).trans (generic_zero h0 hL).symm
+      obtain rfl : K = L := (generic_stage_zero hK).trans (generic_stage_zero hL).symm
       rw [val_check (show ∅ ∈ K from hK.one_mem)]
       exact hit W hW ((meetsRows_constTable hK.one_mem).mp hWm)) h.cond (hG.subset hpG)
   have hss := csIter_le_restrict_self S h0 hα h0α hng.1
@@ -115,7 +103,7 @@ theorem catchesRows_iterate_on (hproper : CSIterAllProper M S) (hlim : ∀ γ �
     h.fullSet h.fullOrder hng hK hsK
   have hreg := isRegularCardinalIn_of_mem_heredCardLtIn M Q h.mem h.regular hw
     (h.elem.2.2.1 h.fullSet) hK
-  obtain ⟨i, hi, hiB⟩ := hkeep K hK hsK _ (row_mem (V := (M.extend Q hK).carrier)
+  obtain ⟨i, hi, hiB⟩ := hkeep K hK hsK _ (IndexedRows.row_mem (V := (M.extend Q hK).carrier)
     (subset_genericExtension Q hK.one_mem h.mem) hreg hw hel
     ((mem_genericSubmodel_iff Q hK.one_mem).mpr ⟨_, hdN, hnd, rfl⟩) hn)
     ((meetsRows_constTable hK.one_mem).mpr ⟨ZFSet.sep_subset, fun m hm ↦ by

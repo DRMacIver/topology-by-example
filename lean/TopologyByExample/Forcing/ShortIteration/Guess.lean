@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Layer020
-public import TopologyByExample.Forcing.Layer028
-public import TopologyByExample.Forcing.Proper.Laver
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.ShortIteration.Strategy
 
 /-!
@@ -36,9 +37,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 @[expose] def Guess (K δ n β b : ZFSet.{u}) : Prop :=
   ZFSet.pair (ZFSet.pair δ n) (ZFSet.pair β b) ∈ K
 
-private theorem omega_subset_aleph1 : ZFSet.omega.{u} ⊆ aleph1In M := fun _ h ↦
-  isOrdinal_aleph1In.isTransitive.mem_trans h omega_mem_aleph1In
-
 private theorem hasInjectionIn_codes :
     HasInjectionIn M (ZFSet.prod (finSeqs (aleph1In M)) ZFSet.omega) (aleph1In M) := by
   have h1 := aleph1In_mem (M := M)
@@ -46,9 +44,9 @@ private theorem hasInjectionIn_codes :
   have hf := finSeqs_mem_of_mem h1
   exact hasInjectionIn_trans (prod_mem hf hw) (prod_mem h1 h1) h1
     (hasInjectionIn_prod_map hf hw h1 h1
-      (hasInjectionIn_finSeqs_card h1 isCardinalIn_aleph1In omega_subset_aleph1 hf)
-      (hasInjectionIn_of_subset hw omega_subset_aleph1))
-    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1)
+      (hasInjectionIn_finSeqs_card h1 isCardinalIn_aleph1In omega_subset_aleph1In hf)
+      (hasInjectionIn_of_subset hw omega_subset_aleph1In))
+    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
 
 private theorem isClubIn_nonempty :
     ZFSet.sep (fun α ↦ ∅ ∈ α) (aleph1In M) ∈ M ∧
@@ -58,7 +56,7 @@ private theorem isClubIn_nonempty :
     ZFSet.sep_subset, fun α hα ↦ ?_, fun α hα hne h ↦ ZFSet.mem_sep.mpr ⟨hα, ?_⟩⟩
   · have hs := isLimitOrdinal_aleph1In.2.2 α hα
     refine ⟨_, ZFSet.mem_sep.mpr ⟨hs, ?_⟩, ZFSet.mem_insert _ _⟩
-    have h0 : ZFSet.IsOrdinal ∅ := ho.mem (omega_subset_aleph1 ZFSet.omega_zero)
+    have h0 : ZFSet.IsOrdinal ∅ := ho.mem (omega_subset_aleph1In ZFSet.omega_zero)
     rcases h0.mem_trichotomous (ho.mem hα) with h | rfl | h
     · exact ZFSet.mem_insert_of_mem _ h
     · exact ZFSet.mem_insert _ _
@@ -139,7 +137,7 @@ private theorem exists_closure {w : ZFSet.{u}} (hw : w ∈ M)
     (pair_apply_mem (isFunction_of_isFunc hwf) ((dom_eq_of_isFunc hwf).symm ▸ hσ))⟩
 
 /-- Enumerations of all nonempty countable ordinals, chosen in the model. -/
-private theorem exists_enumerations :
+theorem exists_enumerations :
     ∃ e ∈ M, IsFunction e ∧ ∀ δ ∈ aleph1In M, ∅ ∈ δ → δ ∈ dom e ∧ apply e δ ∈ M ∧
       apply e δ ∈ powersetIn M (ZFSet.prod ZFSet.omega (aleph1In M)) ∧
       IsSurjection ZFSet.omega δ (apply e δ) := by

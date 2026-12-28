@@ -5,12 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
-public import TopologyByExample.Forcing.Examples.PFAModelCore
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+public import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+import all TopologyByExample.Forcing.LargeCardinals.StageClosure
 
 /-!
 # A cardinal of cofinality ω₂ absorbing powers at ω₁
@@ -99,6 +98,14 @@ theorem not_hasInjectionIn_stage {i : ZFSet.{u}} (hi : i ∈ aleph2In M) :
     (hasInjectionIn_trans hP (vStageIn_mem h2) hV
       (hasInjectionIn_of_subset hP hsub) h))
 
+private theorem hasInjectionIn_aleph2_powersetIn_aleph1 :
+    HasInjectionIn M (aleph2In M) (powersetIn M (aleph1In M)) := by
+  have h1 : aleph1In M ∈ M := aleph1In_mem
+  have hP := powersetIn_mem (M := M) h1
+  exact hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP h1 fun h ↦
+    not_hasSurjectionIn_powersetIn h1 (hasSurjectionIn_of_hasInjectionIn hP h1
+      ((mem_powersetIn h1).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩) h)
+
 /-- There is a cardinal above ℵ₂ which absorbs powers at ℵ₁ and is a union of ω₂ sets of smaller
 cardinality. -/
 theorem exists_cardinal (M : Set ZFSet.{u}) [TransitiveModel M] :
@@ -108,7 +115,7 @@ theorem exists_cardinal (M : Set ZFSet.{u}) [TransitiveModel M] :
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have hr := regular_aleph2 (M := M)
   have hW : vStageIn M (aleph2In M) ∈ M := vStageIn_mem h2
-  obtain ⟨γ, hγM, hγ, hb⟩ := exists_ordinal_hasBijectionIn (M := M) hW
+  obtain ⟨γ, hγM, hγ, hb⟩ := exists_hasBijectionIn_ordinal (M := M) hW
   have hγW : HasInjectionIn M γ (vStageIn M (aleph2In M)) :=
     ⟨hb.choose, hb.choose_spec.1, hb.choose_spec.2.1⟩
   have hWγ : HasInjectionIn M (vStageIn M (aleph2In M)) γ :=

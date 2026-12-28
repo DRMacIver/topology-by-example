@@ -242,9 +242,9 @@ search gains, replay the relevant certificates or unseeded search and compare mi
 with the previous result. Several new assignments can complete just one face.
 
 ```sh
-# 1. Build Lean and lint
+# 1. Build Lean and lint the changed modules (CI lints the rest; full lints are blocked)
 uv run tools/lean_cache.py build
-(cd lean && lake lint)
+(cd lean && lake lint -- --no-build <Module> ...)
 
 # 2. Check open-problem awards, pinned points, and Wip imports
 uv run tools/check_awards.py

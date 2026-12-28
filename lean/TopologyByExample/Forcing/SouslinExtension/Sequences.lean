@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinExtension.QSet
-public import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
+public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree
@@ -96,17 +97,17 @@ theorem ccc_hasInjectionIn_iff (M : CTM.{u}) (P : ForcingPoset M.carrier)
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 include hT in
 /-- Forcing with a Souslin tree adds no sequence of ground-model elements. -/
 theorem souslinTree_sequence_mem {Z f : ZFSet.{u}} (hZ : Z ∈ M.carrier)
-    (hf : f ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)
+    (hf : f ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier)
     (hfZ : ZFSet.IsFunc ZFSet.omega Z f) : f ∈ M.carrier := by
   let W := ZFSet.prod ZFSet.omega.{u} Z
   have hW : W ∈ M.carrier := prod_mem omega_mem hZ
   obtain ⟨E, hE, hmono, hfE⟩ := exists_decisions M _ hG hf hW
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   let R (n t : ZFSet.{u}) := ∃ x ∈ Z, ∃ z ∈ W, z = ZFSet.pair n x ∧ ZFSet.pair t z ∈ E
   have hR : Definable2 M.carrier R := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
@@ -144,8 +145,8 @@ theorem souslinTree_sequence_mem {Z f : ZFSet.{u}} (hZ : Z ∈ M.carrier)
 include hT in
 /-- Forcing with a Souslin tree adds no countable set of ground-model elements. -/
 theorem souslinTree_countable_mem {Y Z : ZFSet.{u}} (hZ : Z ∈ M.carrier)
-    (hY : Y ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)
-    (hc : IsCountableIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier Y) (hYZ : Y ⊆ Z) :
+    (hY : Y ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier)
+    (hc : IsCountableIn (M.extend (souslinTreePoset S hS hT) hG).carrier Y) (hYZ : Y ⊆ Z) :
     Y ∈ M.carrier ∧ IsCountableIn M.carrier Y := by
   by_cases hne : ∃ y, y ∈ Y
   swap

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTable
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
+public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
+import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 
 /-!
 # Passing a successor table to the two-step order
@@ -28,12 +28,12 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting.Successor
+namespace TopologyByExample.Forcing.IndexedRows.Successor
 
 open TransitiveModel PPointLimit
 open LaverHitting.Successor (stage steps project)
 
-variable {θ N γ E D : ZFSet.{u}}
+variable {J θ N γ E D : ZFSet.{u}}
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ) (hγ : γ ∈ κ)
   (hγ1 : insert γ γ ∈ insert κ κ)
@@ -41,9 +41,9 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ) (hγ : γ ∈ �
 /-- Pull back a row table along insertion of the last coordinate. -/
 theorem pullback (h : Model M.carrier θ N) (hg : γ ∈ N) (ha : (P spec hγ1).P ∈ N)
     (hb : (steps spec hγ).P ∈ N) (hd : D ∈ N)
-    (hE : Rows spec (ZFSet.mem_insert_of_mem κ hγ) N E) (hu : RowTable (P spec hγ1) E D) :
+    (hE : Rows J spec (ZFSet.mem_insert_of_mem κ hγ) N E) (hu : RowTable J (P spec hγ1) E D) :
     ∃ F ∈ N, F ⊆ ZFSet.prod (steps spec hγ).P ZFSet.omega ∧
-      TwoTable (csIterStageQ M spec hγ) E F ∧
+      TwoTable (csIterStageQ M spec hγ) J E F ∧
       ∀ u σ i, ZFSet.pair (ZFSet.pair u σ) i ∈ F →
         ZFSet.pair (insert (ZFSet.pair γ σ) u) i ∈ D := by
   refine ⟨_, LaverHitting.Successor.pullback_mem h hg ha hb hd, ?_, ?_, ?_⟩
@@ -71,4 +71,4 @@ theorem pullback (h : Model M.carrier θ N) (hg : γ ∈ N) (ha : (P spec hγ1).
     exact ⟨hx x, fun hor ↦ hor.elim (fun heq ↦ heq ▸ hb') (ha' x)⟩
   rwa [← hep]
 
-end TopologyByExample.Forcing.RowHitting.Successor
+end TopologyByExample.Forcing.IndexedRows.Successor

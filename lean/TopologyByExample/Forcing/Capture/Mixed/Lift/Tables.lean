@@ -1,0 +1,96 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
+public import TopologyByExample.Forcing.Model.Elements
+import TopologyByExample.Forcing.ProperModels.TraceReflect
+
+/-!
+# The size of the ground tables
+
+Finite packets labelled by members of a countable model, and the
+pairs indexing their entries, use no more space than the power set
+of the binary relation space on the first uncountable ordinal.
+Consequently the required power set of entries is available in an
+outer model of the indicated size.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureLift
+
+open TransitiveModel PPointLimit TreePoset
+open CaptureCuts CaptureThreads CaptureStages CaptureNoNew
+open NoNewReals (Suits names mem_names)
+
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {A C K N T : ZFSet.{u}}
+  {f g i n p u x y z θ θ' : ZFSet.{u}} {t₀ : Presented R i} {S : CaptureMarks.Scope P C θ θ' K N g}
+
+/-- Natural numbers inject into the possible binary relations. -/
+theorem omega_pairs : HasInjectionIn V ZFSet.omega (binPairs V) := by
+  have hx : ZFSet.prod (aleph1In V) (zfNat 2) ∈ V :=
+    prod_mem aleph1In_mem (zfNat_mem 2)
+  refine hasInjectionIn_trans omega_mem hx binPairs_mem ?_ (hasInjectionIn_self_powersetIn hx)
+  have h₀ : zfNat 0 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by decide)
+  have h₀v := zfNat_mem (M := V) 0
+  have hd : Definable2 V (fun n p ↦ p = ZFSet.pair n (zfNat 0)) := by zfdef
+  obtain ⟨f, hf, hff, hh⟩ := exists_selector_of_definable omega_mem hx hd fun _ h ↦
+    ⟨_, ZFSet.pair_mem_prod.mpr ⟨omega_subset_aleph1In h, h₀⟩, rfl⟩
+  refine ⟨_, hf, hff, fun x hx y hy z _ he he' ↦ ?_⟩
+  have hx' := (apply_eq_of_mem (isFunction_of_isFunc hff) he).symm.trans (hh _ hx)
+  have hy' := (apply_eq_of_mem (isFunction_of_isFunc hff) he').symm.trans (hh _ hy)
+  exact (ZFSet.pair_inj.mp (hx'.symm.trans hy')).1
+
+/-- Products and finite packets indexed by a countable set use at most
+the cardinal of an infinite alphabet. -/
+theorem packets_size (ha : A ∈ V) (hi : HasInjectionIn V ZFSet.omega A)
+    (hk : K ∈ V) (hc : IsCountableIn V K) :
+    HasInjectionIn V (ZFSet.prod K (finSubsetsIn V (ZFSet.prod K A))) A := by
+  have hp := prod_mem hk ha
+  have hki := hasInjectionIn_trans hk omega_mem ha hc hi
+  have hpi := hasInjectionIn_prod_of_infinite ha hi hk ha hki (hasInjectionIn_refl ha)
+  have hκ := cardIn_mem ha
+  refine hasInjectionIn_prod_of_infinite ha hi hk (finSubsetsIn_mem hp) hki ?_
+  exact hasInjectionIn_trans (finSubsetsIn_mem hp) hκ ha
+    (hasInjectionIn_finSubsetsIn hp hκ (isCardinalIn_cardIn ha) (omega_subset_cardIn ha hi)
+      (hasInjectionIn_trans hp ha hκ hpi (hasInjectionIn_cardIn ha)))
+    (hasInjectionIn_cardIn_rev ha)
+
+/-- The table set used by the uniform marking argument belongs to
+the outer model. -/
+theorem tables_mem (hn : Model V θ N) (hk : K ∈ N) (hc : IsCountableIn V K)
+    (hb : binPairs V ∈ N) (hh : powersetIn V (binPairs V) ∈ heredCardLtIn V θ) :
+    CaptureMarks.tablesIn V K ∈ N :=
+  ProperIteration.powerset_mem hn binPairs_mem hh
+    (Model.prod_mem hn hk (model_finSubsets_mem hn (Model.prod_mem hn hk hb)))
+    (packets_size binPairs_mem omega_pairs (hn.trans hk) hc)
+
+/-- The power set of a countable member is likewise available. -/
+theorem power_mem (hn : Model V θ N) (hk : K ∈ N) (hc : IsCountableIn V K)
+    (hh : powersetIn V (binPairs V) ∈ heredCardLtIn V θ) : powersetIn V K ∈ N :=
+  ProperIteration.powerset_mem hn binPairs_mem hh hk
+    (hasInjectionIn_trans (hn.trans hk) omega_mem binPairs_mem hc omega_pairs)
+
+/-- One-step extension using a single outer model and the ambient size
+bound on binary relations. -/
+theorem successor (h : Tagged t₀ θ K) (hk : Parameters P θ K) (hn : Parameters P θ' N)
+    (hh : powersetIn M.carrier (binPairs M.carrier) ∈ heredCardLtIn M.carrier θ')
+    (hkn : K ∈ N) (hN : N ∈ T) (hP : Normal P) (hf : CaptureMarks.Quiet P) (hr : Marking R)
+    (ht : Trace P K g) (hm : g ∈ M.carrier) (hpos : Positive P T g)
+    (hp : p ∈ t₀.poset.P) (hpk : p ∈ K) (hw : Ready P t₀.poset g p) :
+    ∃ f, Extends P t₀.poset K T g p f := by
+  have hu := tables_mem hn.model hkn hk.model.elem.2.1 hn.pairs hh
+  obtain ⟨C, S, he⟩ := scope h hk hn hf hr hkn hu ht
+  exact extend h hP he ht hm hN hpos hp hpk hw
+
+end TopologyByExample.Forcing.CaptureLift

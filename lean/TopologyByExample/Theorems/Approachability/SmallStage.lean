@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.Forcing.Constructible.CondensationHull
 
 /-!
 # Small transitive sets in the constructible universe

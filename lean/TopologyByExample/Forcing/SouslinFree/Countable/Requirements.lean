@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.LaverHitting.Master
-import all TopologyByExample.Forcing.LaverHitting.Master
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Iterands which meet countably many dense sets of a submodel
@@ -31,9 +30,6 @@ universe u
 
 namespace TopologyByExample.Forcing.RowHitting
 
-open TransitiveModel
-open LaverHitting (choices choices_mem)
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- Below each condition of a countable elementary submodel N there is a condition below which
@@ -46,13 +42,29 @@ def MeetsTraces (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : P
     (∀ E ∈ A, ∀ W ∈ N, W ∈ Q.P → ∃ X ∈ N, X ∈ E ∧ Q.Le X W) →
     T ∈ N → T ∈ Q.P → ∃ S, Q.Le S T ∧ ∀ E ∈ A, IsPredenseBelow Q E S
 
-variable {Q : ForcingPoset V} {θ N e H T D : ZFSet.{u}}
+/-- A condition settles a table if each number which can be put into the named set by some
+extension is put into it already. -/
+def Settles (Q : ForcingPoset V) (D T : ZFSet.{u}) : Prop :=
+  ∀ i ∈ ZFSet.omega, (∃ a ∈ Q.P, Q.Le T a ∧ ZFSet.pair a i ∈ D) ∨
+    ∀ a ∈ Q.P, Q.Le a T → ZFSet.pair a i ∉ D
+
+end TopologyByExample.Forcing.RowHitting
+
+namespace TopologyByExample.Forcing.IndexedRows
+
+open TransitiveModel
+open LaverHitting (choices choices_mem)
+open RowHitting (MeetsTraces)
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
+
+variable {Q : ForcingPoset V} {J θ N e H T D : ZFSet.{u}}
 
 /-- Some element of H can be put into the set named by a table D of N, by a condition of N
 below a given one. -/
 theorem choice_below (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (hw : ZFSet.omega ∈ θ)
     (hn : IsCountableElemSubmodel V N (heredCardLtIn V θ)) (hP : Q.P ∈ N) (hl : Q.le ∈ N)
-    (hit : ∀ W ∈ N, MeetsSet e W → ∃ i ∈ W, i ∈ H) (hD : D ∈ N) (h : SetTable Q e D)
+    (hit : ∀ W ∈ N, MeetsSet J e W → ∃ i ∈ W, i ∈ H) (hD : D ∈ N) (h : SetTable J Q e D)
     (hT : T ∈ N) (hTP : T ∈ Q.P) : ∃ X ∈ N, ∃ i ∈ ZFSet.omega, i ∈ H ∧
       ZFSet.pair X i ∈ D ∧ Q.Le X T := by
   have hwN := elemSubmodel_omega_mem hθ hr hw hn.2.2 ⟨_, hP⟩
@@ -83,20 +95,20 @@ theorem choice_below (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (hw : ZFSe
   obtain ⟨-, hXT, hXD⟩ := ZFSet.mem_sep.mp hXC'
   exact ⟨X, hX, i, hiw, hiH, hXD, hXT⟩
 
-private theorem definable_setTable (he : e ∈ V) : Definable1 V (SetTable Q e) := by
+private theorem definable_setTable (hj : J ∈ V) (he : e ∈ V) : Definable1 V (SetTable J Q e) := by
   have ht := trans (M := V)
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  exact (Delta0Pred.ball_const ht Q.P_mem (Delta0Pred.ball_const ht hw
+  exact (Delta0Pred.ball_const ht Q.P_mem (Delta0Pred.ball_const ht hj
     (Delta0Pred.bex_const ht hw ((Delta0Pred.pair_mem_const ht nonempty he 1 0).and
       (Delta0Pred.bex_const ht Q.P_mem ((Q.delta0_le 0 3).and
         (Delta0Pred.pair_mem ht nonempty 0 1 4))))))).toDefinable
 
-private theorem collect_setTables (hn : N ∈ V) (hc : IsCountableIn V N) (he : e ∈ V)
+private theorem collect_setTables (hn : N ∈ V) (hc : IsCountableIn V N) (hj : J ∈ V) (he : e ∈ V)
     (hh : H ∈ V) :
     ∃ A ∈ V, IsCountableIn V A ∧
-      ∀ E, E ∈ A ↔ ∃ D ∈ N, SetTable Q e D ∧ E = choices Q D H := by
+      ∀ E, E ∈ A ↔ ∃ D ∈ N, SetTable J Q e D ∧ E = choices Q D H := by
   have ht := trans (M := V)
-  refine LaverHitting.collect hn hc (powersetIn_mem Q.P_mem) (definable_setTable he)
+  refine LaverHitting.collect hn hc (powersetIn_mem Q.P_mem) (definable_setTable hj he)
     (fun D ↦ choices Q D H)
     (fun D hd _ ↦ (mem_powersetIn Q.P_mem).mpr
       ⟨choices_mem Q (ht hn hd) hh, ZFSet.sep_subset⟩) ?_
@@ -107,12 +119,12 @@ private theorem collect_setTables (hn : N ∈ V) (hc : IsCountableIn V N) (he : 
   exact iff_congr Iff.rfl ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨ha, h⟩, fun h ↦ (ZFSet.mem_sep.mp h).2⟩
 
 /-- A poset with conditions meeting countably many traces is row preserving. -/
-theorem MeetsTraces.rowPreserving (h : MeetsTraces V Q) : RowPreserving V Q := by
-  intro e θ N H T hθ hr h1 hp hn hP hl he _ hH hit hT hTP
+theorem rowPreserving_of_meetsTraces (h : MeetsTraces V Q) : RowPreserving V Q := by
+  intro J e θ N H T hθ hr h1 hp hn hP hl hj he _ hH hit hT hTP
   have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   have heV := trans hn.1 he
   obtain ⟨A, ha, hca, hA⟩ := LaverHitting.collect_dense Q hn.1 hn.2.1
-  obtain ⟨B, hb, hcb, hB⟩ := collect_setTables (Q := Q) hn.1 hn.2.1 heV hH
+  obtain ⟨B, hb, hcb, hB⟩ := collect_setTables (Q := Q) hn.1 hn.2.1 (trans hn.1 hj) heV hH
   obtain ⟨S, hs, hp⟩ := h hθ hr hw hn hP hl (union_mem ha hb)
     (isCountableIn_union ha hb hca hcb) (fun E hE W hW hWP ↦ by
       rcases ZFSet.mem_union.mp hE with hE | hE
@@ -126,37 +138,16 @@ theorem MeetsTraces.rowPreserving (h : MeetsTraces V Q) : RowPreserving V Q := b
     (ZFSet.mem_union.mpr (.inl ((hA _).mpr ⟨D, hd, ⟨hsub, hden⟩, rfl⟩)))⟩,
     fun D hd hu ↦ hp _ (ZFSet.mem_union.mpr (.inr ((hB _).mpr ⟨D, hd, hu, rfl⟩)))⟩
 
-/-- Row preserving posets are proper. -/
-theorem RowPreserving.isProperIn (h : RowPreserving V Q) : IsProperIn V Q := by
-  intro θ hθ hr h1 hp N hn hP hl T hT hTN
-  have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
-  have hwN := elemSubmodel_omega_mem hθ hr hw hn.2.2 ⟨_, hP⟩
-  have he := LaverHitting.reflect_relation hθ hr hw hn.2.2 hwN hwN
-    (P := fun a _ ↦ a = a) (Delta0Pred.eq nonempty 0 0).toDefinable
-    (PureDelta0.eq 1 1).toPureFormula (ρ := fun _ ↦ Q.P) (fun _ ↦ hP) fun _ _ _ _ ↦ Iff.rfl
-  obtain ⟨S, hS, hg, -⟩ := h _ hθ hr h1 hp hn hP hl he
-    ⟨fun _ h ↦ h, fun m hm ↦ ⟨m, hm, ZFSet.mem_pairSep.mpr ⟨m, hm, m, hm, rfl, rfl⟩⟩⟩
-    omega_mem (fun W _ hW ↦ by
-      obtain ⟨i, hi, -⟩ := hW.2 ∅ ZFSet.omega_zero
-      exact ⟨i, hi, hW.1 hi⟩) hTN hT
-  exact ⟨S, hS.mem_left, hS, hg⟩
-
-/-- A condition settles a table if each number which can be put into the named set by some
-extension is put into it already. -/
-def Settles (Q : ForcingPoset V) (D T : ZFSet.{u}) : Prop :=
-  ∀ i ∈ ZFSet.omega, (∃ a ∈ Q.P, Q.Le T a ∧ ZFSet.pair a i ∈ D) ∨
-    ∀ a ∈ Q.P, Q.Le a T → ZFSet.pair a i ∉ D
-
 /-- A proper poset adding no sets of natural numbers is row preserving: the submodel contains a
 dense set of conditions settling each table. -/
 theorem rowPreserving_of_settles (hproper : IsProperIn V Q)
-    (h : ∀ D ∈ V, ∀ T ∈ Q.P, ∃ S, Q.Le S T ∧ Settles Q D S) : RowPreserving V Q := by
-  intro e θ N H T hθ hr h1 hp hn hP hl he _ hH hit hT hTP
+    (h : ∀ D ∈ V, ∀ T ∈ Q.P, ∃ S, Q.Le S T ∧ RowHitting.Settles Q D S) : RowPreserving V Q := by
+  intro J e θ N H T hθ hr h1 hp hn hP hl _ he _ hH hit hT hTP
   have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   obtain ⟨S, -, hST, hg⟩ := hproper θ hθ hr h1 hp N hn hP hl T hTP hT
   refine ⟨S, hST, hg, fun D hD ht r hr' ↦ ?_⟩
   have hwN := elemSubmodel_omega_mem hθ hr hw hn.2.2 ⟨_, hP⟩
-  let Z := ZFSet.sep (Settles Q D) Q.P
+  let Z := ZFSet.sep (RowHitting.Settles Q D) Q.P
   have hZ : Z ∈ N := by
     refine elemSubmodel_sep_mem_of_pureDelta0 hθ hr hw hn hP
       (PureDelta0.ball 4 ((PureDelta0.bex 2 ((PureDelta0.pair_mem 2 0 4).and
@@ -174,5 +165,32 @@ theorem rowPreserving_of_settles (hproper : IsProperIn V Q)
     fun h ↦ h X hXa.mem_left hXa hiD
   obtain ⟨s, hs, hsr, hsa⟩ := hca
   exact ⟨b, ZFSet.mem_sep.mpr ⟨hb, i, hi, hbD⟩, s, hs, hsr, hsa.trans hab⟩
+
+end TopologyByExample.Forcing.IndexedRows
+
+namespace TopologyByExample.Forcing.RowHitting
+
+open TransitiveModel
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+
+/-- A poset with conditions meeting countably many traces is row preserving. -/
+theorem MeetsTraces.rowPreserving (h : MeetsTraces V Q) : RowPreserving V Q :=
+  .of_indexed (IndexedRows.rowPreserving_of_meetsTraces h)
+
+/-- Row preserving posets are proper. -/
+theorem RowPreserving.isProperIn (h : RowPreserving V Q) : IsProperIn V Q := by
+  intro θ hθ hr h1 hp N hn hP hl T hT hTN
+  have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  have hwN := elemSubmodel_omega_mem hθ hr hw hn.2.2 ⟨_, hP⟩
+  have he := LaverHitting.reflect_relation hθ hr hw hn.2.2 hwN hwN
+    (P := fun a _ ↦ a = a) (Delta0Pred.eq nonempty 0 0).toDefinable
+    (PureDelta0.eq 1 1).toPureFormula (ρ := fun _ ↦ Q.P) (fun _ ↦ hP) fun _ _ _ _ ↦ Iff.rfl
+  obtain ⟨S, hS, hg, -⟩ := h _ hθ hr h1 hp hn hP hl he
+    ⟨fun _ h ↦ h, fun m hm ↦ ⟨m, hm, ZFSet.mem_pairSep.mpr ⟨m, hm, m, hm, rfl, rfl⟩⟩⟩
+    omega_mem (fun W _ hW ↦ by
+      obtain ⟨i, hi, -⟩ := hW.2 ∅ ZFSet.omega_zero
+      exact ⟨i, hi, hW.1 hi⟩) hTN hT
+  exact ⟨S, hS.mem_left, hS, hg⟩
 
 end TopologyByExample.Forcing.RowHitting

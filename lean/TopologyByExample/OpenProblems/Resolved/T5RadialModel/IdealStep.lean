@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Columns
 
-open TransitiveModel StageReflection ProperIteration CohenSymmetry
+open TransitiveModel StageReflection ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {κ T R B i : ZFSet.{u}}
 
@@ -60,7 +60,7 @@ theorem Hits.tall (h : Hits V (aleph1In V) R) (D : ENS.Ladder V)
   intro B hm hs hu
   obtain ⟨δ, hd, hi⟩ := h B hm ⟨hs, hu⟩
   refine ⟨δ, hd, fun e he' ↦ ?_⟩
-  have hf := finite_out ((mem_b3FinSubsetsIn aleph1In_mem).mp he').2.2
+  have hf := IsFiniteIn.finite ((mem_finSubsetsIn aleph1In_mem).mp he').2.2
   by_contra! hn
   exact hi (hf.subset fun x hx ↦ hn x hx.1 ((he _ hd x (hs hx.1)).mpr hx.2))
 

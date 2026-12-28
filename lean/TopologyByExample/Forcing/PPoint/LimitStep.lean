@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitGeneric
+public import TopologyByExample.Forcing.PPoint.LimitMixture
 public import TopologyByExample.Forcing.PPoint.LimitSetup
 
 /-!

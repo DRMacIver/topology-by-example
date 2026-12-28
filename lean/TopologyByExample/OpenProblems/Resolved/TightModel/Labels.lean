@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BranchChange
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ConeTrace
 
 /-!
 # Changing the labels of a tree name
@@ -21,6 +23,7 @@ universe u
 namespace TopologyByExample.Forcing.TightIteration
 
 open TransitiveModel ProperIteration
+open Iterand (checkN mem_checkN checkN_mem isName_checkN)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset M.carrier}
   {A B C L f κ σ τ r p q i j X Y : ZFSet.{u}} {G : Set ZFSet.{u}}

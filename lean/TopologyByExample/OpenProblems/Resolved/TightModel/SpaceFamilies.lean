@@ -39,7 +39,7 @@ open Requests SouslinPair
 
 /-- No finite list of basic opens covers on any generic branch. -/
 def NoFinite :=
-  ∀ G, IsGeneric E.poset G → ∀ A ∈ b3FinSubsetsIn M.carrier E.I,
+  ∀ G, IsGeneric E.poset G → ∀ A ∈ finSubsetsIn M.carrier E.I,
     ∃ x ∈ E.X, ∀ i ∈ A, ¬ E.InOpen G x i
 
 /-- A ground name witnessing noncoverage can be used on an entire cone. -/
@@ -48,7 +48,7 @@ theorem escapes (he : E.NoFinite) : E.chart.Escapes := by
   obtain ⟨G, hg, htg⟩ := exists_generic M E.poset ht
   obtain ⟨x, hx, hm⟩ := he G hg A ha
   obtain ⟨y, hy, hv⟩ := E.constant hx
-  obtain ⟨ha', hs, -⟩ := (mem_b3FinSubsetsIn E.opens).mp ha
+  obtain ⟨ha', hs, -⟩ := (mem_finSubsetsIn E.opens).mp ha
   have hr := E.chart.incidences
   have hy' : y ∈ M.carrier := trans E.codes_mem hy
   have hd : Definable2 M.carrier (E.chart.Hit y) := by unfold Chart.Hit; zfdef
@@ -58,7 +58,7 @@ theorem escapes (he : E.NoFinite) : E.chart.Escapes := by
   obtain ⟨s, hsg, hh⟩ := responds E.tree E.souslin hg ha' hd (by zfdef)
     (fun _ _ _ _ _ _ _ h ↦ h) hu
   obtain ⟨d, hdg, hdt, hds⟩ := hg.directed htg hsg
-  have le := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have le := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   refine ⟨d, hg.subset hdg, (le.mp hdt).2.2, y, hy, fun i hi r hr hdr h ↦ ?_⟩
   obtain ⟨_, -, -, hf⟩ := hh r hr (fun _ h ↦ hdr ((le.mp hds).2.2 h)) i hi h
   exact hf

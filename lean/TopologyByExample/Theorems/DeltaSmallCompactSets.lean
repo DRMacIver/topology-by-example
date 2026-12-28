@@ -8,13 +8,11 @@ module
 public import TopologyByExample.Theorems.DeltaSetSpaceLocal
 public import TopologyByExample.Theorems.CountableCompactSubsets
 public import TopologyByExample.Theorems.SmallDiagonalTree
-import TopologyByExample.Theorems.LeafBundle022
 
 /-!
 # Countability tests for compact subsets of Δ-spaces
 
-Gδ points suffice in the Hausdorff case. A small diagonal is enough
-without separation, by the closed binary splitting obstruction.
+A small diagonal suffices without separation by the closed binary splitting obstruction.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -28,15 +26,6 @@ open Cardinal hiding univ
 namespace TopologyByExample.DeltaSetSpace
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- Compact scattered spaces with Gδ points are countable. -/
-theorem compactSetsCountable_of_gdeltaPoints [T2Space X] (hd : DeltaSetSpace X)
-    (hg : ∀ x : X, IsGδ ({x} : Set X)) : CompactSetsCountable X := by
-  intro K hk
-  have := isCompact_iff_compactSpace.mp hk
-  have := hd.compact_scattered hk
-  exact countable_coe_iff.mp (countable_of_scattered_gdelta
-    (gdeltaPoints_of_injective continuous_subtypeVal Subtype.val_injective hg))
 
 /-- The tree of uncountable closed sets would have disjoint branches. -/
 theorem countable_of_smallDiagonal [CompactSpace X] (hd : DeltaSetSpace X)

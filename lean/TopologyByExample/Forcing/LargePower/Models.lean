@@ -12,11 +12,10 @@ public import TopologyByExample.Forcing.Laver.SparseAgreement
 public import TopologyByExample.Forcing.LaverHitting.Model
 public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Forcing.Miller.Souslin
-public import TopologyByExample.Forcing.Sacks.Model
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Iteration.Continuum
+public import TopologyByExample.Forcing.Sacks.Cardinals
+public import TopologyByExample.Forcing.Sacks.Souslin
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Laver.Model
 
 /-!
 # Iterated models with 2^ℵ₁ > 𝔠
@@ -60,8 +59,8 @@ theorem exists_ctm_fsRandom_large_power :
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
   have e2 : aleph2In N = aleph2In M.carrier := ccc_aleph2In_eq M P hccc hG
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
-    b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+    ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   have hge : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
     hasInjectionIn_trans aleph2In_mem cantorRealsIn_mem (powersetIn_mem omega_mem)
       (e2.symm ▸ fsRndReal_inj_aleph2 M hb hbf hef hw hgd hi hif his hG)

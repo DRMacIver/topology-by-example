@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Mix
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Projecting a row table to a prefix
@@ -27,12 +27,12 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open PPointLimit TransitiveModel
 open LaverHitting (reflect_relation)
 
-variable {M : CTM.{u}} {κ k l β θ N E A D X r s t q i : ZFSet.{u}} {S : CSIterSpec M κ}
+variable {M : CTM.{u}} {J κ k l β θ N E A D X r s t q i : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
 
 /-- Conditions at stage k which guarantee that a given continuation
@@ -79,9 +79,9 @@ theorem projection_mem (hm : Model M.carrier θ N) (hkN : k ∈ N)
     (and_congr Iff.rfl ?_)
   exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, res_mem hk hu, rfl, h⟩⟩
 
-theorem projection_meets (hE : Rows S hk N E) (hkb : k ⊆ β) (hr : r ∈ (P S hβ).P)
-    (hu : RowTable (P S hβ) E D) (ht : (P S hk).Le t (restrict r k)) :
-    ¬ MissesAt (P S hk) E (projection S hk hβ r D) t := by
+theorem projection_meets (hE : Rows J S hk N E) (hkb : k ⊆ β) (hr : r ∈ (P S hβ).P)
+    (hu : RowTable J (P S hβ) E D) (ht : (P S hk).Le t (restrict r k)) :
+    ¬ MissesAt J (P S hk) E (projection S hk hβ r D) t := by
   rintro ⟨m, hm, h⟩
   obtain ⟨hv, he, hvr, _⟩ := csIterConcat_props S hk hβ hkb ht.mem_left hr ht
   obtain ⟨i, hi, u, hu', huv, hrow, hd⟩ := hu _ hv m hm
@@ -141,25 +141,25 @@ private theorem internal_label (hm : Model M.carrier θ N) (hkN : k ∈ N)
   exact ⟨s, hs, (ZFSet.mem_sep.mp hh).2⟩
 
 /-- A prefix and a continuation jointly address the given requirement. -/
-def Useful {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+def Useful (J : ZFSet.{u}) {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     (E X D t s : ZFSet.{u}) : Prop :=
-  RowTable Q E D → ∃ b ∈ Q.P, ∃ i ∈ ZFSet.omega, Q.Le t b ∧
+  RowTable J Q E D → ∃ b ∈ Q.P, ∃ i ∈ ZFSet.omega, Q.Le t b ∧
     ZFSet.pair s i ∈ D ∧ ZFSet.pair b i ∈ X
 
 theorem projected_choice (hm : Model M.carrier θ N) (hkb : k ⊆ β) (hkN : k ∈ N)
     (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N)
     (hK : (P S hk).P ∈ N) (hKl : (P S hk).le ∈ N) (hr : r ∈ N) (hd : D ∈ N)
     (hr' : r ∈ (P S hβ).P) (hg : IsNGenericIn M.carrier (P S hk) N q)
-    (hE : Rows S hk N E)
-    (hguard : Guard (P S hk) N E X q) (ht : (P S hk).Le t q)
+    (hE : Rows J S hk N E)
+    (hguard : Guard J (P S hk) N E X q) (ht : (P S hk).Le t q)
     (htr : (P S hk).Le t (restrict r k)) :
     ∃ w, (P S hk).Le w t ∧ ∃ s ∈ N, (P S hβ).Le s r ∧
-      (P S hk).Le w (restrict s k) ∧ Useful (P S hβ) E X D w s := by
-  by_cases hu : RowTable (P S hβ) E D
+      (P S hk).Le w (restrict s k) ∧ Useful J (P S hβ) E X D w s := by
+  by_cases hu : RowTable J (P S hβ) E D
   · let K := P S hk
     let Z := projection S hk hβ r D
     have he : Z ∈ N := projection_mem hm hkN hP hL hK hKl hr hd
-    have hc := complete_submodel hm hK hKl hE.mem he
+    have hc := complete_submodel hm hE.index hK hKl hE.mem he
     obtain ⟨v, -, hvt, a, _, b, -, i, hi, hva, hvb, ha, hbx⟩ :=
       hguard _ hc (rowTable_complete hE.full Z) t ht.mem_left ht
     have hav : ZFSet.pair a i ∈ Z := (pair_complete.mp ha).2.2.resolve_right (by
@@ -177,4 +177,4 @@ theorem projected_choice (hm : Model M.carrier θ N) (hkb : k ⊆ β) (hkN : k �
       ⟨b, hwb.mem_right, i, hi, hwb, hsi, hbx⟩⟩
   exact ⟨t, .refl ht.mem_left, r, hr, .refl hr', htr, fun h ↦ (hu h).elim⟩
 
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

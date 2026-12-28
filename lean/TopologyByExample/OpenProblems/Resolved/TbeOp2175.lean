@@ -53,7 +53,7 @@ set theory:
 
 As for every `SplitByConsistentHypotheses` bundle, this certifies Lean-level implications from two
 ZFC-consistent hypotheses; it is not a proof that a set-theoretic sentence expressing the statement
-is independent of ZFC (see `TopologyByExample.Forcing.Bridge.Basic`).
+is independent of ZFC (see `TopologyByExample.Forcing.Certificates.Basic`).
 
 ## Main results
 

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
 
 /-!
 # Complementing the bits of binary strings
@@ -191,33 +189,6 @@ private theorem flip_restrict (s m : ZFSet.{u}) : flip (restrict s m) = restrict
   · exact fun _ hp ↦ flip_sub s (mem_restrict.mp hp).1
   intro j hj c hc
   rw [pair_mem_flip hj hc, pair_mem_restrict, pair_mem_restrict, pair_mem_flip hj hc]
-
-/-- The tree obtained by complementing every string in a tree. -/
-def flipTree (T : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun s ↦ ∃ t ∈ T, ZFSet.pair t s ∈ flipGraph) rndBinSeqs
-
-/-- A transitive model containing the tree also contains its image. -/
-theorem flipTree_mem {M : Set ZFSet.{u}} [TransitiveModel M] (hT : T ∈ M) : flipTree T ∈ M := by
-  have h := (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 3)).toDefinable1 (M := M)
-    [T, flipGraph] (by
-      simp only [List.mem_cons, List.not_mem_nil, or_false]
-      rintro x (rfl | rfl)
-      · exact hT
-      exact flipGraph_mem)
-  refine sep_mem_of_definable (h.of_iff fun _ _ ↦ ?_) rndBinSeqs_mem
-  simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-
-/-- The complemented tree contains precisely the complements of the original strings. -/
-theorem mem_iff_flip_mem_flipTree (hs : s ∈ rndBinSeqs) :
-    s ∈ T ↔ flip s ∈ flipTree T := by
-  constructor
-  · intro h
-    exact ZFSet.mem_sep.mpr ⟨flip_mem hs, s, h, pair_mem_flipGraph.mpr ⟨hs, rfl⟩⟩
-  intro h
-  obtain ⟨t, ht, hg⟩ := (ZFSet.mem_sep.mp h).2
-  obtain ⟨hb, he⟩ := pair_mem_flipGraph.mp hg
-  have he' : s = t := (flip_flip hs).symm.trans ((congrArg flip he).trans (flip_flip hb))
-  exact he'.symm ▸ ht
 
 /-- The relation saying the two trees correspond under complementation is symmetric. -/
 theorem flip_symm (h : ∀ s ∈ rndBinSeqs, s ∈ T ↔ flip s ∈ U) :

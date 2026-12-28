@@ -51,7 +51,7 @@ theorem coordinates : Coordinates T.scheme T.I := by
 /-- If a promise still has unboundedly many rows, then unboundedly many of them
 are protected by the same finite omission below δ. -/
 theorem secure (hd : δ ∈ aleph1In V) (hp : p ∈ V) (ht : T.scheme.Test (T.scheme.promise u f a) p) :
-    ∃ e ∈ b3FinSubsetsIn V δ, ∀ b, Avoid p b (T.ban u δ e) → T.scheme.Live f a b := by
+    ∃ e ∈ finSubsetsIn V δ, ∀ b, Avoid p b (T.ban u δ e) → T.scheme.Live f a b := by
   obtain ⟨hu, hf, ha, hl, live⟩ := T.scheme.promise_iff.mp ht
   let R (β e : ZFSet.{u}) := ∃ z ∈ T.scheme.sets, ZFSet.pair β z ∈ f ∧ Avoid a p z ∧
     ∃ y ∈ T.scheme.sets, T.IsBan u δ e y ∧ z ⊆ y
@@ -67,7 +67,7 @@ theorem secure (hd : δ ∈ aleph1In V) (hp : p ∈ V) (ht : T.scheme.Test (T.sc
     unfold R IsBan Has Avoid
     zfdef
   have supply : ∀ α ∈ aleph1In V, ∃ β ∈ aleph1In V, α ∈ β ∧
-      ∃ e ∈ b3FinSubsetsIn V δ, R β e := by
+      ∃ e ∈ finSubsetsIn V δ, R β e := by
     intro α hα
     obtain ⟨γ, hγ, h₁, h₂⟩ : ∃ γ ∈ aleph1In V,
         (α = γ ∨ α ∈ γ) ∧ (δ = γ ∨ δ ∈ γ) := by
@@ -94,7 +94,7 @@ theorem secure (hd : δ ∈ aleph1In V) (hp : p ∈ V) (ht : T.scheme.Test (T.sc
 
 /-- The restrictions used at a fixed height δ. -/
 def masks (δ : ZFSet.{u}) := ZFSet.sep (fun z ↦ ∃ u ∈ T.supports,
-    ∃ e ∈ b3FinSubsetsIn V δ, T.IsBan u δ e z) T.scheme.sets
+    ∃ e ∈ finSubsetsIn V δ, T.IsBan u δ e z) T.scheme.sets
 
 /-- The family of restrictions belongs to the model. -/
 theorem masks_mem (hd : δ ∈ aleph1In V) : T.masks δ ∈ V := by
@@ -103,13 +103,13 @@ theorem masks_mem (hd : δ ∈ aleph1In V) : T.masks δ ∈ V := by
   have hg := T.mem
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hδ := trans ho hd
-  have hf := b3FinSubsetsIn_mem hδ
+  have hf := finSubsetsIn_mem hδ
   refine sep_mem_of_definable ?_ T.scheme.sets_mem
   unfold IsBan Has
   zfdef
 
 /-- Every finite restriction occurs. -/
-theorem mask (hd : δ ∈ aleph1In V) (hu : u ∈ T.supports) (he : e ∈ b3FinSubsetsIn V δ) :
+theorem mask (hd : δ ∈ aleph1In V) (hu : u ∈ T.supports) (he : e ∈ finSubsetsIn V δ) :
     T.ban u δ e ∈ T.masks δ := by
   have he' := fin_mono (trans aleph1In_mem hd) aleph1In_mem
     (isOrdinal_aleph1In.isTransitive _ hd) he
@@ -117,7 +117,7 @@ theorem mask (hd : δ ∈ aleph1In V) (hu : u ∈ T.supports) (he : e ∈ b3FinS
 
 /-- Every restriction is given by finite data. -/
 theorem of_mask (hz : z ∈ T.masks δ) :
-    ∃ u ∈ T.supports, ∃ e ∈ b3FinSubsetsIn V δ, z = T.ban u δ e := by
+    ∃ u ∈ T.supports, ∃ e ∈ finSubsetsIn V δ, z = T.ban u δ e := by
   obtain ⟨hx, u, hu, e, he, h⟩ := ZFSet.mem_sep.mp hz
   exact ⟨u, hu, e, he, (T.isBan_iff (T.scheme.mem_sets.mp hx).2).mp h⟩
 

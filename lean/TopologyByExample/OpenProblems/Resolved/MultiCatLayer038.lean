@@ -57,7 +57,6 @@ public section
 
 open Set Topology Filter TopologyByExample.OpenProblems.Opit2Ch38To55
 open TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-open scoped Pointwise
 
 namespace TopologyByExample.Glasner
 

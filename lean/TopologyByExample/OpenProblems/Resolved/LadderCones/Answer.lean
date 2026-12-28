@@ -203,19 +203,19 @@ theorem exists_ladders_at {O Q : ZFSet.{0}} (h : LadderAt univ ZFSet.omega O Q) 
   have hc : ∀ {b a : A} {β k n}, R b a β k n → _ := fun {b a β k n} hr ↦
     hcoh _ (he b.val) _ (he a.val) _ (he β) _ (hnn k) _ (hnn n) hr
   refine ⟨A, R, ⟨⟨Subtype.val, Subtype.val_injective⟩⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact fun hr ↦ Forcing.zfNat_mem_zfNat_iff _ _ |>.1 (hc hr).1
+  · exact fun hr ↦ Forcing.zfNat_mem_iff.1 (hc hr).1
   · exact fun hr ↦ (hc hr).2.2.1
   · exact fun hr hr' ↦ Subtype.ext (hinj ((hc hr).2.2.2.1 _ (he _) hr'))
   · intro b a β k n hr c m
     refine ((hc hr).2.2.2.2 _ (he c.val) _ (hnn m)).trans (and_congr_right fun _ ↦ ?_)
-    rw [Forcing.zfNat_mem_zfNat_iff, nat_inj, le_iff_lt_or_eq]
+    rw [Forcing.zfNat_mem_iff, nat_inj, le_iff_lt_or_eq]
   · exact fun {a β β' k} hr hr' ↦ hinj (hfunc _ (he a.val) _ (he β) _ (hnn k) _ (he β')
       ((hlev a β k).2 hr) ((hlev a β' k).2 hr'))
   · intro a l
     obtain ⟨β, hβ, k, hk, hlk, hl⟩ := hunb _ (he a.val) a.property _ (hnn l)
     obtain ⟨β, rfl⟩ := hsurj β hβ
     obtain ⟨k, rfl⟩ := Forcing.mem_omega_iff.1 hk
-    exact ⟨β, k, ((Forcing.zfNat_mem_zfNat_iff _ _).1 hlk).le, (hlev a β k).1 hl⟩
+    exact ⟨β, k, (Forcing.zfNat_mem_iff.1 hlk).le, (hlev a β k).1 hl⟩
   · intro S
     obtain ⟨F, -, hF, hF'⟩ := hsel (ZFSet.sep (fun x ↦ ∃ a ∈ S, e a.val = x) O) trivial
     have hS : ∀ a : A, e a.val ∈ ZFSet.sep (fun x ↦ ∃ a ∈ S, e a.val = x) O ↔ a ∈ S := by
@@ -227,7 +227,7 @@ theorem exists_ladders_at {O Q : ZFSet.{0}} (h : LadderAt univ ZFSet.omega O Q) 
     obtain ⟨l, hl, h⟩ := hF' _ (he a.val)
     obtain ⟨l, rfl⟩ := Forcing.mem_omega_iff.1 hl
     refine ⟨l + 1, fun β k hlk hr ↦ ?_⟩
-    obtain ⟨h₁, h₂⟩ := h _ (he β) _ (hnn k) ((Forcing.zfNat_mem_zfNat_iff _ _).2 hlk)
+    obtain ⟨h₁, h₂⟩ := h _ (he β) _ (hnn k) (Forcing.zfNat_mem_iff.2 hlk)
       ((hlev a β k).2 hr)
     refine ⟨fun ha ↦ ?_, fun ha b ↦ h₂ (fun h ↦ ha ((hS a).1 h)) _ (he b.val)⟩
     obtain ⟨x, -, hxS, hxF, hx⟩ := h₁ ((hS a).2 ha)

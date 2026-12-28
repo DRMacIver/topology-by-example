@@ -7,7 +7,6 @@ module
 
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Safe
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Thinning to a common restriction
@@ -103,7 +102,7 @@ theorem tuple (C : T.Chain K L δ R) (hu : u ∈ T.supports) (hk : u ⊆ K) (hγ
   have hsub : (fun i ↦ ZFSet.pair i (d i)) '' {i | i ∈ u} ⊆ {x | x ∈ T.points} := by
     rintro _ ⟨i, hi, rfl⟩
     exact ZFSet.pair_mem_prod.mpr ⟨hs hi, hd i hi⟩
-  obtain ⟨Y, hy, -, hmem⟩ := CohenSymmetry.realise_finite
+  obtain ⟨Y, hy, -, hmem⟩ := exists_isFiniteIn_of_finite
     (M := V) (hf.image (fun i ↦ ZFSet.pair i (d i))) (fun _ hx ↦ trans T.points_mem (hsub hx))
   have eq (i x) (h : ZFSet.pair i x ∈ Y) : x = d i := by
     obtain ⟨j, -, e⟩ := (hmem _).mp h

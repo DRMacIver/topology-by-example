@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchForcing
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # The sparse-family principle in the generic extension

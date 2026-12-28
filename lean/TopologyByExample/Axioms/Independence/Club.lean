@@ -6,7 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Forcing.Layer013
+public import TopologyByExample.Forcing.Ambient.Order
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 
 /-!
 # Clubs and stationary sets: the forcing library against Mathlib
@@ -103,7 +104,8 @@ Neumann `ω₁` is a club in the sense of the forcing library, computed in the u
 theorem isClubIn_univ_iff {C : Set OmegaOne} :
     IsClubIn (Set.univ : Set ZFSet.{0}) (setEquivSubset omegaOneOrd C : ZFSet.{0}) ↔
       IsClub C := by
-  rw [IsClubIn, aleph1In_univ_eq_omegaOneOrd, and_iff_right (setEquivSubset omegaOneOrd C).property,
+  rw [IsClubIn, IsClubInAt, aleph1In_univ_eq_omegaOneOrd,
+    and_iff_right (setEquivSubset omegaOneOrd C).property,
     isClub_iff, dirSupClosed_iff_forall_isCofinal_Iio, cofinal_iff, closed_iff, and_comm]
 
 /-- A `ZFSet` is a club of the universe iff it is a subset of the von Neumann `ω₁` whose
@@ -127,8 +129,8 @@ von Neumann `ω₁` is stationary in the sense of the forcing library, computed 
 theorem isStationaryIn_univ_iff {S : Set OmegaOne} :
     IsStationaryIn (Set.univ : Set ZFSet.{0}) (setEquivSubset omegaOneOrd S : ZFSet.{0}) ↔
       IsStationary S := by
-  rw [IsStationaryIn, aleph1In_univ_eq_omegaOneOrd,
-    and_iff_right (setEquivSubset omegaOneOrd S).property]
+  rw [IsStationaryIn, IsStationaryInAt, and_iff_right
+    (by rw [aleph1In_univ_eq_omegaOneOrd]; exact (setEquivSubset omegaOneOrd S).property)]
   constructor
   · intro h D hD
     obtain ⟨α, hαS, hαD⟩ := h _ (Set.mem_univ _) (isClubIn_univ_iff.2 hD)

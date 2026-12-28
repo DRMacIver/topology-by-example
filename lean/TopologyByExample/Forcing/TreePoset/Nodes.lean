@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
-import TopologyByExample.Forcing.RandomSouslin.Tree
+public import TopologyByExample.Forcing.Submodels.CountableModel
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Nodes of the Souslin trees of a model
@@ -44,21 +45,14 @@ def Lev (c β : ZFSet.{u}) : Prop := ∃ T x, c = ZFSet.pair T x ∧ dom x = β
 /-- The node `c` has height at most `β`. -/
 def LevLe (c β : ZFSet.{u}) : Prop := ∃ T x, c = ZFSet.pair T x ∧ dom x ⊆ β
 
+/-- Membership of a pair in a separated product. -/
+alias pair_mem_sep := pair_mem_pairSep
+
 /-- Every node of `t` extends a node of `s`. -/
 def Above (t s : ZFSet.{u}) : Prop := ∀ d ∈ t, ∃ c ∈ s, NodeLe c d
 
 /-- No node of `s` extends a node of `a`. -/
 def Free (s a : ZFSet.{u}) : Prop := ∀ c ∈ s, ∀ e ∈ a, ¬ NodeLe e c
-
-/-- Membership of a pair in a separated product. -/
-theorem pair_mem_sep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩
-  · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩
 
 section Basic
 
@@ -105,11 +99,6 @@ theorem NodeLe.trans (h : NodeLe c d) (h' : NodeLe d e) : NodeLe c e := by
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   exact nodeLe_pair.mpr ⟨h₁.trans h₃, fun _ h ↦ h₄ (h₂ h)⟩
 
-/-- Comparable nodes are in the same tree. -/
-theorem NodeLe.sameTree (h : NodeLe c d) : SameTree c d := by
-  obtain ⟨T, x, rfl, S, y, rfl, h₁, -⟩ := h
-  exact sameTree_pair.mpr h₁
-
 /-- A node of level `β` has level at most `β`. -/
 theorem Lev.le (h : Lev c β) : LevLe c β := by
   obtain ⟨T, x, rfl, rfl⟩ := h
@@ -119,23 +108,6 @@ theorem Lev.le (h : Lev c β) : LevLe c β := by
 theorem LevLe.mono (h : LevLe c β) (hs : β ⊆ γ) : LevLe c γ := by
   obtain ⟨T, x, rfl, h⟩ := h
   exact levLe_pair.mpr fun _ hx ↦ hs (h hx)
-
-/-- The level is monotone in the node. -/
-theorem NodeLe.level_subset (h : NodeLe c d) (hc : Lev c β) (hd : Lev d γ) : β ⊆ γ := by
-  obtain ⟨T, x, rfl, S, y, rfl, h₁, h₂⟩ := h
-  rw [← lev_pair.mp hc, ← lev_pair.mp hd]
-  intro z hz
-  obtain ⟨b, hb⟩ := mem_dom.mp hz
-  exact mem_dom.mpr ⟨b, h₂ hb⟩
-
-/-- The relation `Above` is transitive. -/
-theorem Above.trans (h : Above r t) (h' : Above t s) : Above r s := fun d hd ↦ by
-  obtain ⟨c, hc, hcd⟩ := h d hd
-  obtain ⟨b, hb, hbc⟩ := h' c hc
-  exact ⟨b, hb, hbc.trans hcd⟩
-
-/-- `Free` is antitone in the second set. -/
-theorem Free.mono (h : Free s a) (hc : c ⊆ a) : Free s c := fun x hx e he ↦ h x hx e (hc he)
 
 /-- `Free` is antitone in the first set. -/
 theorem Free.of_subset (h : Free s a) (hc : c ⊆ s) : Free c a := fun x hx ↦ h x (hc hx)
@@ -156,13 +128,10 @@ def trees : ZFSet.{u} := ZFSet.sep (IsBinarySouslinTreeIn V) (powersetIn V (binP
 def nodes : ZFSet.{u} := ZFSet.pairSep (fun T x ↦ x ∈ T) (trees V) (binPairs V)
 
 /-- The set of finite sets of nodes. -/
-abbrev fins : ZFSet.{u} := b3FinSubsetsIn V (nodes V)
+abbrev fins : ZFSet.{u} := finSubsetsIn V (nodes V)
 
 variable {V}
 variable {T S x y c d e s t r a α β γ δ X θ K : ZFSet.{u}}
-
-/-- Natural numbers are in the model. -/
-theorem zfNat_mem (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
 
 /-- The set of binary relations on `ω₁ × 2` is in the model. -/
 theorem binPairs_mem : binPairs V ∈ V := powersetIn_mem (prod_mem aleph1In_mem (zfNat_mem 2))
@@ -192,7 +161,7 @@ theorem trees_mem : trees V ∈ V :=
 
 /-- A pair is a node if its second component is in its first, a Souslin tree. -/
 theorem pair_mem_nodes : ZFSet.pair T x ∈ nodes V ↔ T ∈ trees V ∧ x ∈ T := by
-  rw [nodes, pair_mem_sep]
+  rw [nodes, pair_mem_pairSep]
   refine ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
   exact ((mem_powersetIn binPairs_mem).mp (ZFSet.mem_sep.mp h.1).1).2 h.2
 
@@ -210,7 +179,7 @@ theorem nodes_mem : nodes V ∈ V :=
   pairSep_mem ((DefinablePred.mem nonempty 1 0).of_iff fun _ _ ↦ Iff.rfl) trees_mem binPairs_mem
 
 /-- The set of finite sets of nodes is in the model. -/
-theorem fins_mem : fins V ∈ V := b3FinSubsetsIn_mem nodes_mem
+theorem fins_mem : fins V ∈ V := finSubsetsIn_mem nodes_mem
 
 /-- The elements of `fins V` are the finite sets of nodes. -/
 theorem mem_fins : s ∈ fins V ↔ s ⊆ nodes V ∧ Set.Finite {x | x ∈ s} :=
@@ -223,19 +192,15 @@ theorem tree_isFunction (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) : IsFunc
   obtain ⟨α, -, hf⟩ := hT.1 x hx
   exact isFunction_of_isFunc hf
 
-/-- Two subsets of a function are comparable when their domains are. -/
-theorem subset_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x ⊆ dom y) :
-    x ⊆ y := by
-  intro p hp
-  obtain ⟨a, b, rfl⟩ := hf.1 p (hx hp)
-  obtain ⟨b', hb'⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨b, hp⟩))
-  exact hf.2 _ _ _ (hx hp) (hy hb') ▸ hb'
-
 /-- Two restrictions of a function with the same domain are equal. -/
 theorem eq_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x = dom y) :
     x = y :=
-  ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom hf hx hy (fun _ h ↦ hd ▸ h) h,
-    fun h ↦ subset_of_dom hf hy hx (fun _ h ↦ hd ▸ h) h⟩
+  ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom_subset hf hx hy (fun _ h ↦ hd ▸ h) h,
+    fun h ↦ subset_of_dom_subset hf hy hx (fun _ h ↦ hd ▸ h) h⟩
+
+/-- Parts of a function are ordered by inclusion as their domains are. -/
+theorem subset_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x ⊆ dom y) :
+    x ⊆ y := subset_of_dom_subset hf hx hy hd
 
 /-- Every node has a predecessor at every lower height. -/
 theorem exists_restrict (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) (hγ : γ ∈ aleph1In V)
@@ -389,6 +354,7 @@ theorem nodeLe_of_level (hX : Funs X) (hd : d ∈ X) (he : NodeLe e d) (hc : Nod
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   obtain ⟨T₂, z, rfl, _, _, h, rfl, h₂⟩ := hc
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-  exact nodeLe_pair.mpr ⟨rfl, subset_of_dom hx h₁ h₂ ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)⟩
+  exact nodeLe_pair.mpr ⟨rfl,
+    subset_of_dom_subset hx h₁ h₂ ((lev_pair.mp hl).symm ▸ levLe_pair.mp hle)⟩
 
 end TopologyByExample.Forcing.TreePoset

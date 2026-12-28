@@ -5,12 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Regular
+public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-public import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Reflection points of uncountable cofinality below the second uncountable ordinal

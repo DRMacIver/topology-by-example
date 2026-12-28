@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.Chain
 public import TopologyByExample.Forcing.NoNewReals.Glue
 import TopologyByExample.Forcing.TreePoset.Fusion
 
