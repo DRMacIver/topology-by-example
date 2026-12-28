@@ -8,8 +8,9 @@ lean: TopologyByExample.HasSigmaDisjointBase.countablyManyClopens
 ---
 ## Statement
 
-A quasi-H-closed space with a σ-disjoint base has at most
-countably many clopen sets.
+A [quasi-H-closed](../properties/quasi-h-closed.md) space with a
+[σ-disjoint base](../properties/sigma-disjoint-base.md) has at most
+[countably many clopen sets](../properties/countably-many-clopen-sets.md).
 
 ## Proof
 

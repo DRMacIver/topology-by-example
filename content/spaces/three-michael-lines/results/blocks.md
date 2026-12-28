@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.PowerThreshold.exists_blocks
 order: 1
 references:
-  - {source: okunev-tamano-1996, locator: 'Theorem 1.5', note: 'Disjoint sets for Michael lines with Lindelöf powers.'}
+  - {source: okunev-tamano-1996, locator: 'Theorem 1.5', note: 'Disjoint sets for Michael lines with Lindelöf powers. The theorem numbers have not been checked against the paper.'}
 ---
 ## Statement
 

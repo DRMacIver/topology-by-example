@@ -8,7 +8,9 @@ lean: TopologyByExample.SigmaClosedDiscreteSpace.developable
 ---
 ## Statement
 
-Every first-countable σ-closed-discrete space is developable.
+Every [first-countable](../properties/first-countable.md)
+[σ-closed-discrete](../properties/sigma-closed-discrete.md) space is
+[developable](../properties/developable.md).
 
 ## Proof
 

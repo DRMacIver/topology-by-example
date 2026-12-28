@@ -24,8 +24,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.lindelof_perfectlyNormal_not_countablyTight
     points: 5
     notes: >-
-      The SAT audit matched the hereditarily Lindelöf group of uncountable tightness
-      in Deklan Webster’s ZFC solution of TBE-OP-9221. Topological groups are regular,
-      so hereditary Lindelöfness gives both Lindelöfness and perfect normality.
-      This removes CH from the existence statement and also answers TBE-OP-8566
-      by Evgenii Pavlov’s recorded equivalence.
+      The hereditarily Lindelöf group of uncountable tightness in Deklan Webster’s ZFC
+      solution of TBE-OP-9221 already has the required properties, and the solution of
+      TBE-OP-10812 there proves the same group perfectly normal. This award records the
+      resulting answer here, which removes CH from the existence statement. By Evgenii
+      Pavlov’s equivalence it also answers TBE-OP-8566 positively.

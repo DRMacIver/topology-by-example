@@ -28,3 +28,6 @@ awards:
       gives hereditary Lindelöfness. Such a space is perfectly normal and hence
       countably paracompact, so it is countably metacompact. Consistency of this
       negative answer is relative to a supercompact cardinal.
+      Deklan Webster used the same argument earlier for realcompact spaces and topological
+      groups (TBE-OP-7612 and TBE-OP-7761). The theorem on countable paracompactness proved
+      there already implies this statement.

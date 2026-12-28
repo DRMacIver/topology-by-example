@@ -10,7 +10,7 @@ lean:
 forms:
   subject: the sum of countably many Michael lines
 references:
-  - {source: okunev-tamano-1996, locator: 'Theorems 1.5, 1.12 and 1.13', note: 'Disjoint sets of reals and the separation of Lindelöf powers.'}
+  - {source: okunev-tamano-1996, locator: 'Theorems 1.5, 1.12 and 1.13', note: 'Disjoint sets of reals and the separation of Lindelöf powers. The theorem numbers have not been checked against the paper.'}
 ---
 ## Definition
 

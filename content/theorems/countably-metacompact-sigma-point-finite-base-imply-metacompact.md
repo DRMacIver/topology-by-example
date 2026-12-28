@@ -8,8 +8,9 @@ lean: TopologyByExample.HasSigmaPointFiniteBase.metacompact
 ---
 ## Statement
 
-Every countably metacompact space with a σ-point-finite base
-is metacompact.
+Every [countably metacompact](../properties/countably-metacompact.md) space with a
+[σ-point-finite base](../properties/sigma-point-finite-base.md) is
+[metacompact](../properties/metacompact.md).
 
 ## Proof
 

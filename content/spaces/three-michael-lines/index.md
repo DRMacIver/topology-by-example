@@ -10,7 +10,7 @@ lean:
 forms:
   subject: the sum of three Michael lines
 references:
-  - {source: okunev-tamano-1996, locator: 'Theorems 1.5, 1.12 and 1.13', note: 'The disjoint sets, the criterion for finite powers and related examples.'}
+  - {source: okunev-tamano-1996, locator: 'Theorems 1.5, 1.12 and 1.13', note: 'The disjoint sets, the criterion for finite powers and related examples. The theorem numbers have not been checked against the paper.'}
 ---
 ## Definition
 

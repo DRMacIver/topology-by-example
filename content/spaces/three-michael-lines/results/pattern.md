@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.PowerThreshold.lindelof_pattern
 order: 2
 references:
-  - {source: okunev-tamano-1996, locator: 'Theorem 1.12', note: 'Criterion for Lindelöf powers of a real line with extra isolated points.'}
+  - {source: okunev-tamano-1996, locator: 'Theorem 1.12', note: 'Criterion for Lindelöf powers of a real line with extra isolated points. The theorem numbers have not been checked against the paper.'}
 ---
 ## Statement
 

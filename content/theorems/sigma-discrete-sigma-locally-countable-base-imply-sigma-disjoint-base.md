@@ -8,8 +8,9 @@ lean: TopologyByExample.HasSigmaLocallyCountableBase.sigmaDisjoint
 ---
 ## Statement
 
-Every σ-discrete space with a σ-locally countable base has a
-σ-disjoint base.
+Every [σ-discrete](../properties/sigma-discrete.md) space with a
+[σ-locally countable base](../properties/sigma-locally-countable-base.md) has a
+[σ-disjoint base](../properties/sigma-disjoint-base.md).
 
 ## Proof
 

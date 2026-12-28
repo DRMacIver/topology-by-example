@@ -142,14 +142,4 @@ theorem powerfully (h : PowerfullyLindelof (CocountableRefinement X)) :
 
 end CocountableRefinement
 
-/-- If every compact set is finite, k-covers and ω-covers coincide. -/
-theorem CoverGames.countableSubcover_compact_of_anticompact {X : Type*} [TopologicalSpace X]
-    [AnticompactSpace X] (h : CountableSubcover .omega X) : CountableSubcover .compact X := by
-  constructor
-  intro U hu
-  have hl : Legal .omega U := ⟨hu.1, hu.2.1, fun _ ↦ hu.2.2.1 (by intro h; cases h),
-    fun s hs ↦ hu.2.2.2 s (Set.Finite.isCompact hs)⟩
-  obtain ⟨V, hv, hc, he⟩ := h.out U hl
-  exact ⟨V, hv, hc, fun s hs ↦ he s (AnticompactSpace.finite_of_isCompact s hs)⟩
-
 end TopologyByExample
