@@ -642,6 +642,8 @@ fn run() -> Result<(), String> {
             cfg.bucket_cap = number(rest, "--bucket-cap")?.unwrap_or(cfg.bucket_cap);
             cfg.property_cap = number(rest, "--property-cap")?.unwrap_or(cfg.property_cap);
             cfg.pair_cap = number(rest, "--pair-cap")?.unwrap_or(cfg.pair_cap);
+            cfg.triple_cap = number(rest, "--triple-cap")?.unwrap_or(cfg.triple_cap);
+            cfg.face_cap = number(rest, "--face-cap")?.unwrap_or(cfg.face_cap);
             cfg.tournament_k = number(rest, "--tournament-k")?.unwrap_or(cfg.tournament_k);
             cfg.w_near = number(rest, "--w-near")?.unwrap_or(cfg.w_near);
             cfg.w_cone = number(rest, "--w-cone")?.unwrap_or(cfg.w_cone);

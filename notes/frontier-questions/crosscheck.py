@@ -159,7 +159,7 @@ def check_release(work, bundle, binary, pool, solver, held_out):
     cols, high = profile_columns(pool, 340)
     excluded = set(map(tuple, pool["excluded_queries"]))
     vocabulary = set(model["count_properties"])
-    frequencies, pairs = Counter(), Counter()
+    frequencies, pairs, triples, faces = Counter(), Counter(), Counter(), Counter()
     closures = []
     for i, (q, result, row) in enumerate(zip(queries, expected, scores, strict=True), 1):
         props = [l // 2 for l in q]
@@ -176,12 +176,16 @@ def check_release(work, bundle, binary, pool, solver, held_out):
             raise ValueError(f"score mismatch at rank {i}")
         frequencies.update(props)
         pairs.update(combinations(props, 2))
+        triples.update(combinations(props, 3))
+        faces.update(combinations(q, len(q) - 1))
         closures.append(cl)
     other = read(work / "exclusions.json")["incomparable_to"]
     check_antichain(queries, closures, len(ids), other, held_out)
     print(f"Checked {len(queries)} questions, {sum(map(len, queries))} faces, "
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
-          f"maximum pair frequency {max(pairs.values())}.")
+          f"maximum pair frequency {max(pairs.values())}, "
+          f"maximum triple frequency {max(triples.values())}, "
+          f"maximum signed face frequency {max(faces.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
 
 

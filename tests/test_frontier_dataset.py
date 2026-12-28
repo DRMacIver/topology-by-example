@@ -630,7 +630,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked_holdout.read_bytes() == sample.read_bytes()
     scored = tmp_path / "scored.json"
     choose = ["select", *graph, "--model-json", model, "--out", scored, "--target", "1"]
-    for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap"):
+    for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap", "--triple-cap", "--face-cap"):
         assert f"invalid {option}" in run(*choose, option, "typo", fail=True)
         assert f"missing {option}" in run(*choose, option, fail=True)
     assert "non-finite" in run(*choose, "--w-cone", "NaN", fail=True)
