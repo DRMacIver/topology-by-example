@@ -1,5 +1,8 @@
 # Pairs and triples involving the additional properties
 
+For later results see the [directed implication audit and compact
+Hausdorff projection](sat/README.md).
+
 The [81 properties](properties.md) extend a vocabulary of 313.
 The audit at `f5b1a893e` uses all 394, including the properties omitted
 from the bounds. The empty space is allowed.
