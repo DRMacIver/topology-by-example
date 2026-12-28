@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3176
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaProjective.op3176
+points: 60
+notes: >-
+  From a base of cardinality at most continuum form all countable intersections of unions of
+  two basic opens. Choose a pair of distinct points in each member admitting one. A
+  continuous map into a second countable Tychonoff space separating all the chosen points is
+  injective. Indeed each fibre is a Gδ and any two points in it lie in a member contained in
+  that fibre. Restrict the map to its image.

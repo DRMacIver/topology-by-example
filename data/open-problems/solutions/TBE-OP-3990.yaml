@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3990
+resolution: equivalent
+equivalent_to: TBE-OP-2533
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VietorisComplete.op3990_iff_op2533
+points: 60
+notes: >-
+  A metrizable space with a continuous Vietoris selector is completely metrizable by the
+  theorem of van Mill, Pelant and Pol, stated in Gutev, Extension of hyperspace selections,
+  arXiv:2310.19085v2, Theorem 2.17. The proof here constructs a strong Choquet strategy.
+  Gutev and Nogura recall this theorem immediately before stating the question, so the
+  equivalence is already implicit in the source. Existence with the indicated dimension gap
+  remains open.

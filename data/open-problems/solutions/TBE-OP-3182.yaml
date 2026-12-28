@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3182
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExponentialDensity.op3182
+points: 60
+notes: >-
+  Suppose X is nonseparable. For each sequence choose a closed set with nonempty interior
+  missing the closure of its range. Close off a set D of size at most continuum by meeting
+  finite intersections of these sets for sequences in D on each compact piece. Exponential
+  ω-density supplies countably many points meeting all the interiors. Compactness gives
+  corresponding points of the closure of D in all the required closed sets. Countable
+  tightness gives a single sequence in D accumulating at each such point, contradicting its
+  own closed set.
