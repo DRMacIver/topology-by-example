@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 377 | Two models of the same exact profile with opposite signs |
-| One sign known | 283 | One model, including two conditional positive witnesses |
+| Independent | 378 | Two models of the same exact profile with opposite signs |
+| One sign known | 282 | One model, including two conditional positive witnesses |
 | Neither sign known | 155 | No witness recorded for either sign |
 
-All **976 of 1,414** settled questions have answers without a large
+All **977 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
 large tower number. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 438 gaps are. A fresh model in a column with one sign known
+show where the 437 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -57,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 94 interpretation claims, 326 signed
-rules and 1,052 joint model claims. Each record must use the same existential
+rules and 1,053 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -391,6 +391,34 @@ Martin's axiom restricted to orders preserving the family. The latter
 requests give the cardinal bounds and exclude Souslin trees after
 random forcing. The former suffice because each array and its table of
 good finite sets occur together at an earlier stage satisfying CH.
+
+### An automorphism in 5Q
+
+The [permutation tower](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Model.lean)
+gives a nontrivial automorphism, hence $¬Tr$, in the Hechler profile
+with a Q-set and a Souslin tree. This model has continuum $\aleph_2$.
+The weak separation witness below is a different extension.
+
+Interleave Cohen bits with the tower. Each point of the Q-set encodes
+its index and all blocks of bits up to that index. Allow finitely many
+blocks to change by a finite or cofinite set of bits. For each name
+marking the points, evaluate it on the translated generics. A block
+is good if changing it preserves every earlier mark on every translate.
+Group the translates into cosets modulo changes on good blocks. Within
+each coset identical points have identical marks, so they can be
+[separated](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Separation.lean)
+by the same code. The resulting order is $\sigma$-centred.
+
+To see that the blocks still split, take a countable elementary
+submodel containing a name for an infinite set of integers. Changes
+at its first omitted ordinal fix the name. Even given an arbitrary
+condition one can complement cofinitely many bits in that block and
+[keep the two conditions compatible](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Start.lean).
+Leave the finitely many specified bits alone. One more exception can
+be chosen fresh so that at any coding stage where the block is bad the
+occupied cosets and their translates are disjoint. At a good block
+translation preserves the cosets. The two generics now read the same
+infinite set and almost complementary splitters.
 
 ### Weak separation in 5Q
 

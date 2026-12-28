@@ -998,6 +998,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_narrow, profile: realised_qset_narrow_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_hechler_qset_tree, profile: realised_hechler_qset_tree, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_noTree_inseparableSteps, profile: realised_hechler_qset_noTree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_qset_narrow_tree_inseparableSteps, profile: realised_qset_narrow_tree, also: 'C2, IP'}

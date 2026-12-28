@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Stage
-import TopologyByExample.Forcing.HechlerSplitting.Twin
+public import TopologyByExample.Forcing.HechlerSplitting.Matched
 import TopologyByExample.Forcing.FormulaMeta.Parameters
 import TopologyByExample.Forcing.FormulaMeta.Lib
 
@@ -30,23 +30,30 @@ open TransitiveModel Hechler Book Tower
 variable {M : CTM.{u}} {B : Book M} {D : MixedTower.Code.{u}} {A J α β i j g g' : ZFSet.{u}}
   {G H : Set ZFSet.{u}} {V : Set ZFSet.{u}}
 
-private def Covers (V : Set ZFSet.{u}) (E β g g' i j : ZFSet.{u}) :=
+/-- Every promise has a counterpart with the same value in the other filter. -/
+def Covers (V : Set ZFSet.{u}) (E β g g' i j : ZFSet.{u}) :=
   ∀ ζ ∈ V, ∀ ν ∈ V, ZFSet.pair β (ZFSet.pair i (ZFSet.pair ζ ν)) ∈ E →
     ∃ μ ∈ V, ZFSet.pair β (ZFSet.pair j (ZFSet.pair ζ μ)) ∈ E ∧ ∀ n ∈ ZFSet.omega,
       (∃ p ∈ g, ZFSet.pair n p ∈ ν) ↔ ∃ p ∈ g', ZFSet.pair n p ∈ μ
 
-private def Test (V : Set ZFSet.{u}) (S E T A O J β g g' i j : ZFSet.{u}) :=
+/-- The matching test on codes, evaluated on two sets of conditions. -/
+def Test (V : Set ZFSet.{u}) (S E T A O J β g g' i j : ZFSet.{u}) :=
   (β ∈ T → (∀ n ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega,
     ZFSet.pair β (ZFSet.pair i (ZFSet.pair n m)) ∈ S ↔
     ZFSet.pair β (ZFSet.pair j (ZFSet.pair n m)) ∈ S) ∧
     Covers V E β g g' i j ∧ Covers V E β g' g j i) ∧
   (β ∉ T → (β ∈ O → Coin.Match (β ∈ J) i j) ∧ (β ∉ O → Correspond A β g g' i j))
 
-private theorem read_bound (h : WithHechler D B A) (hβ : β ∈ aleph2In M.carrier)
+theorem uniform_test : TreePoset.Uniform.{u} fun V _ ρ ↦
+    Test V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8) (ρ 9) (ρ 10) := by
+  unfold Test Covers Coin.Match Correspond
+  uform_auto [term_headAt, term_readBound, term_nameAt]
+
+private theorem read_bound (ha : Listing M.carrier A) (hβ : β ∈ aleph2In M.carrier)
     (hi : i ∈ aleph1In M.carrier) (hr : ∀ p ∈ fsDomain M.carrier β, p ∈ g ↔ p ∈ G) :
     readBound g (nameAt A β i) = readBound (B.gset β (B.res G β)) (nameAt A β i) := by
   have hu := ((mem_cntSubsetsIn (prod_mem (fsDomain_mem (trans aleph2In_mem hβ))
-    (prod_mem FS_mem omega_mem))).mp (h.list.at_index hβ hi).2).2.1
+    (prod_mem FS_mem omega_mem))).mp (ha.at_index hβ hi).2).2.1
   have he : graph g (nameAt A β i) = graph (B.gset β (B.res G β)) (nameAt A β i) := by
     refine ZFSet.ext fun x ↦ ZFSet.mem_sep.trans (Iff.trans (and_congr_right fun _ ↦ ?_)
       ZFSet.mem_sep.symm)
@@ -89,7 +96,9 @@ private theorem covers_iff (ok : D.Ok M.carrier) (ht : β ∈ D.T) (hm : M.carri
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   rw [val hg hi (pr.mp hx), val hh hj hμ, he]
 
-private theorem test_iff (h : WithHechler D B A) (hβ : β ∈ aleph2In M.carrier)
+/-- Only the restrictions to the earlier stages matter in the matching test. -/
+theorem test_iff (ok : D.Ok M.carrier) (ha : Listing M.carrier A)
+    (hβ : β ∈ aleph2In M.carrier)
     (hm : M.carrier ⊆ V) (hi : i ∈ aleph1In M.carrier) (hj : j ∈ aleph1In M.carrier)
     (hg : ∀ p ∈ fsDomain M.carrier β, p ∈ g ↔ p ∈ G)
     (hh : ∀ p ∈ fsDomain M.carrier β, p ∈ g' ↔ p ∈ H) :
@@ -97,7 +106,7 @@ private theorem test_iff (h : WithHechler D B A) (hβ : β ∈ aleph2In M.carrie
       Pair D B A J β (B.res G β) (B.res H β) i j := by
   by_cases ht : β ∈ D.T
   · simp only [Test, Pair, ht, true_implies, not_true_eq_false, false_implies, and_true, ↓reduceIte,
-      covers_iff (B := B) h.ok ht hm hi hj hg hh, covers_iff (B := B) h.ok ht hm hj hi hh hg]
+      covers_iff (B := B) ok ht hm hi hj hg hh, covers_iff (B := B) ok ht hm hj hi hh hg]
     constructor
     · exact fun ⟨hs, hf, hb⟩ ↦ ⟨funext fun n ↦ funext fun m ↦ propext
         (hs _ (zfNat_mem_omega n) _ (zfNat_mem_omega m)), hf, hb⟩
@@ -108,7 +117,42 @@ private theorem test_iff (h : WithHechler D B A) (hβ : β ∈ aleph2In M.carrie
     exact iff_of_eq (congrFun (congrFun ha.stem n) m)
   by_cases ho : β ∈ aleph1In M.carrier
   · simp [Test, Pair, ht, ho]
-  simp [Test, Pair, ht, ho, Correspond, read_bound h hβ hi hg, read_bound h hβ hj hh]
+  simp [Test, Pair, ht, ho, Correspond, read_bound (B := B) ha hβ hi hg,
+    read_bound (B := B) ha hβ hj hh]
+
+/-- Recover extensions and tower permutations by induction for any symmetric
+matching that uses the ordinary tower matches. The induction step need only
+recover one inclusion of the current extensions. -/
+theorem recover_of_match {R : CoordinateMatch.{u}} (ok : D.Ok M.carrier) (full : D.Full M.carrier)
+    (tower : IsTower D B) (hi : B.Index α) (hg : IsGeneric (B.poset hi) G)
+    (hh : IsGeneric (B.poset hi) H) (hp : B.Matched R α G H)
+    (symm : ∀ {β G H i j}, R β G H i j → R β H G j i)
+    (matchTower : ∀ β ∈ D.T, ∀ {G H i j}, Match D β G H i j → R β G H i j)
+    (read : ∀ δ, δ ⊆ α → ∀ hj : B.Index δ, ∀ {G H}, IsGeneric (B.poset hj) G →
+      IsGeneric (B.poset hj) H → B.Matched R δ G H →
+      (∀ β ∈ δ, B.ext β (B.res G β) = B.ext β (B.res H β)) →
+      (∀ β ∈ δ, Related D B β (B.res G β) (B.res H β)) → B.ext δ H ⊆ B.ext δ G) :
+    B.ext α G = B.ext α H ∧ Related D B α G H := by
+  induction α using ZFSet.inductionOn generalizing G H with
+  | _ α ih =>
+  have step (β) (hβ : β ∈ α) :=
+    have hj := B.index_of_mem hi hβ
+    have hs := B.subset_of_mem hi hβ
+    ih β hβ hj (res_generic hi hj hs hg) (res_generic hi hj hs hh) (hp.res hi hj hs hg hh)
+      (fun δ hδ ↦ read δ (hδ.trans hs))
+  have hs : B.Matched R α H G :=
+    fun β hβ i hi j hj e ↦ (hp β hβ j hj i hi (symm e)).symm
+  have he := Set.Subset.antisymm
+    (read α (fun _ h ↦ h) hi hh hg hs (fun _ hβ ↦ (step _ hβ).1.symm)
+      fun _ hβ ↦ (step _ hβ).2.symm)
+    (read α (fun _ h ↦ h) hi hg hh hp (fun _ hβ ↦ (step _ hβ).1) fun _ hβ ↦ (step _ hβ).2)
+  refine ⟨he, fun γ ht hs ↦ ?_, fun β ht hβ ↦ (step β hβ).2.tow_eq ok ht tower hi hβ hg hh
+    full (fun i hi j hj hm ↦ hp β hβ i hi j hj (matchTower β ht hm))⟩
+  rcases ((B.index_ordinal (B.index_lt (ok.T_sub ht))).mem_trichotomous
+    (B.index_ordinal hi)) with hm | rfl | hm
+  · exact (step γ hm).1
+  · rwa [res_self hi hg, res_self hi hh]
+  exact (ZFSet.mem_irrefl _ (hs hm)).elim
 
 variable (h : WithHechler D B A) (hJ : J ∈ M.carrier) (hi : B.Index α)
   (hg : IsGeneric (B.poset hi) G) (hh : IsGeneric (B.poset hi) H)
@@ -117,14 +161,6 @@ include h hJ hg hh hp
 
 private theorem ext_sub (he : ∀ β ∈ α, B.ext β (B.res G β) = B.ext β (B.res H β))
     (hr : ∀ β ∈ α, Related D B β (B.res G β) (B.res H β)) : B.ext α H ⊆ B.ext α G := by
-  by_cases h0 : α = ∅
-  · subst α
-    have he : G = H := by
-      have all {K} (hk : IsGeneric (B.poset hi) K) {p} (h : p ∈ fsDomain M.carrier ∅) : p ∈ K :=
-        (mem_iff_coord hi hk h).mpr fun β _ hx ↦
-          (ZFSet.notMem_empty β (pair_mem_condition hi h hx).1).elim
-      exact Set.ext fun _ ↦ ⟨fun hx ↦ all hh (hg.subset hx), fun hx ↦ all hg (hh.subset hx)⟩
-    exact he ▸ Set.Subset.rfl
   have := ext_model hi hg
   have hm := subset_ext hi hg
   let R (S β j : ZFSet.{u}) := ∃ i ∈ aleph1In M.carrier,
@@ -138,45 +174,25 @@ private theorem ext_sub (he : ∀ β ∈ α, B.ext β (B.res G β) = B.ext β (B
     have hO := hm (aleph1In_mem (M := M.carrier))
     have hG := gset_mem_ext hi hg
     have hJ := hm hJ
-    unfold Definable3 R Test Covers Coin.Match Correspond
-    zfparams [hO, hG, hS, hE, hT, hA, hJ] using [term_headAt, term_readBound, term_nameAt]
-  refine ext_subset_of_read hi (empty_mem_of_isOrdinal (B.index_ordinal hi) h0) hg hh
-    (fun β hβ _ ↦ he β hβ) hd fun β hβ _ j hj S hs ↦ ?_
-  have hβ' := B.index_subset hi hβ
-  have hf {i} (hv : i ∈ aleph1In M.carrier) := test_iff (J := J) h hβ' hm hv hj
-    (fun _ _ ↦ mem_gset hi hg) hs
-  constructor
-  · rintro ⟨i, hv, ⟨p, h₁, h₂⟩, ht⟩
-    exact (hp β hβ i hv j hj ((hf hv).mp ht)).mp
-      (mem_coord.mpr ⟨hv, p, (mem_gset hi hg).mp h₁, h₂⟩)
-  intro hj'
-  have hjb := B.index_lt hβ'
-  have hsub := B.subset_of_mem hi hβ
-  obtain ⟨i, hv, hm⟩ := (h.transport hβ' (res_generic hi hjb hsub hh)
-    (res_generic hi hjb hsub hg) (he β hβ).symm (hr β hβ).symm J).total _ hj
-  obtain ⟨-, p, h₁, h₂⟩ := mem_coord.mp ((hp β hβ i hv j hj hm.symm).mpr hj')
-  exact ⟨i, hv, ⟨p, (mem_gset hi hg).mpr h₁, h₂⟩, (hf hv).mpr hm.symm⟩
+    unfold Definable3 R
+    zfparams [hO, hG, hS, hE, hT, hA, hJ] using [uniform_test]
+  have hp' : B.Matched (Pair D B A J) α G H := hp
+  refine hp'.ext_sub hi hg hh he (fun β hβ j hj ↦ ?_) hd (fun β hβ j hj S hs ↦ ?_)
+  · have hβ' := B.index_subset hi hβ
+    have hjb := B.index_lt hβ'
+    have hsub := B.subset_of_mem hi hβ
+    obtain ⟨i, hv, hu⟩ := (h.transport hβ' (res_generic hi hjb hsub hh)
+      (res_generic hi hjb hsub hg) (he β hβ).symm (hr β hβ).symm J).total _ hj
+    exact ⟨_, hv, hu.symm⟩
+  refine exists_congr fun i ↦ and_congr_right fun hv ↦ and_congr ?_
+    (test_iff h.ok h.list (B.index_subset hi hβ) hm hv hj (fun _ _ ↦ mem_gset hi hg) hs)
+  simp only [mem_coord, hv, true_and, mem_gset hi hg]
 
 /-- Paired filters give the same extensions and the same tower permutations. -/
 theorem recover :
-    B.ext α G = B.ext α H ∧ Related D B α G H := by
-  induction α using ZFSet.inductionOn generalizing G H with
-  | _ α ih =>
-  have step (β) (hβ : β ∈ α) :=
-    have hj := B.index_of_mem hi hβ
-    have hs := B.subset_of_mem hi hβ
-    ih β hβ hj (res_generic hi hj hs hg) (res_generic hi hj hs hh)
-      ((paired_res hi hj hs hg hh).mpr fun _ hγ ↦ hp _ (hs hγ))
-  have he := Set.Subset.antisymm
-    (ext_sub h hJ hi hh hg hp.symm (fun _ hβ ↦ (step _ hβ).1.symm)
-      fun _ hβ ↦ (step _ hβ).2.symm)
-    (ext_sub h hJ hi hg hh hp (fun _ hβ ↦ (step _ hβ).1) fun _ hβ ↦ (step _ hβ).2)
-  refine ⟨he, fun γ ht hs ↦ ?_, fun β ht hβ ↦ (step β hβ).2.tow_eq h.ok ht h.tower hi hβ hg hh
-    h.full (fun i hi j hj hm ↦ hp β hβ i hi j hj (by simpa only [Pair, ht, ↓reduceIte]))⟩
-  rcases ((B.index_ordinal (B.index_lt (h.ok.T_sub ht))).mem_trichotomous
-    (B.index_ordinal hi)) with hm | rfl | hm
-  · exact (step γ hm).1
-  · rwa [res_self hi hg, res_self hi hh]
-  exact (ZFSet.mem_irrefl _ (hs hm)).elim
+    B.ext α G = B.ext α H ∧ Related D B α G H :=
+  recover_of_match (R := Pair D B A J) h.ok h.full h.tower hi hg hh hp Pair.symm
+    (fun _ ht _ _ _ _ he ↦ by simpa only [Pair, ht, ↓reduceIte]) fun _ _ hj _ _ h₁ h₂ ht ↦
+      ext_sub h hJ hj h₁ h₂ ht
 
 end TopologyByExample.Forcing.MixedTower.WithHechler

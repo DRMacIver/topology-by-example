@@ -58,16 +58,29 @@ up to finitely many exceptions depending on the condition. -/
         let β := apply f (ZFSet.pair ξ n)
         β ∉ K → β ∉ D → ¬ (B.StageBit L β ↔ B.StageBit R β)
 
+/-- It suffices to flip a single row, the first one outside the submodel.
+The finite exceptional set may depend on the condition. -/
+@[expose] def FlipsAt (B : Book M) (A f : ZFSet.{u}) (xs : List ZFSet.{u}) :=
+  ∀ θ K, B.Submodel A θ K → (∀ x ∈ xs, x ∈ K) →
+    (∀ n ∈ ZFSet.omega, apply f (ZFSet.pair (K ∩ aleph1In M.carrier) n) ∉ K) →
+    ∀ p ∈ fsDomain M.carrier (aleph2In M.carrier),
+    ∃ L R, IsGeneric (B.poset B.index_top) L ∧ IsGeneric (B.poset B.index_top) R ∧
+      p ∈ L ∧ p ∈ R ∧ (∀ q ∈ K, q ∈ L ↔ q ∈ R) ∧
+      ∃ D : Set ZFSet.{u}, D.Finite ∧ ∀ n ∈ ZFSet.omega,
+        let β := apply f (ZFSet.pair (K ∩ aleph1In M.carrier) n)
+        β ∉ D → ¬ (B.StageBit L β ↔ B.StageBit R β)
+
 variable {xs : List ZFSet.{u}}
 
-private theorem FlipsOn.colours (h : B.FlipsOn A f xs)
+private theorem FlipsAt.colours (h : B.FlipsAt A f xs)
     (k : B.Submodel A θ K) (hk : ∀ x ∈ xs, x ∈ K) (hf : f ∈ M.carrier)
     (hi : IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f)
-    (hξ : ξ ∈ aleph1In M.carrier) (hout : ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair ξ n) ∉ K)
+    (eξ : ξ = K ∩ aleph1In M.carrier) (hout : ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair ξ n) ∉ K)
     (hg : IsGeneric (B.poset B.index_top) G) (τ : (B.poset B.index_top).Name)
     (ht : τ.code ∈ K) (hx : IsInfiniteSubOmega (τ.eval hg)) (m b : ZFSet.{u})
     (hm : m ∈ ZFSet.omega) (hb : b ∈ ZFSet.omega) :
     ∃ n ∈ τ.eval hg, m ∈ n ∧ (apply f (ZFSet.pair ξ n) ∈ B.bitName.eval hg ↔ b = ∅) := by
+  have hξ : ξ ∈ aleph1In M.carrier := eξ.symm ▸ k.inter_aleph1_isOrdinal.2
   let P := B.poset B.index_top
   let e (n) := apply f (ZFSet.pair ξ n)
   by_contra hno
@@ -84,7 +97,9 @@ private theorem FlipsOn.colours (h : B.FlipsOn A f xs)
     simp only [forcing_simps] at hcone
     exact hcone ⟨hx, fun _ hn hmn hh ↦ hno ⟨_, hn, hmn, hh⟩⟩
   obtain ⟨p, hp, hbad⟩ := bad
-  obtain ⟨L, R, hl, hr, hpl, hpr, heq, D, hd, hflip⟩ := h θ K k hk p (hg.subset hp)
+  have hflip := h θ K k hk
+  rw [← eξ] at hflip
+  obtain ⟨L, R, hl, hr, hpl, hpr, heq, D, hd, hflip⟩ := hflip hout p (hg.subset hp)
   have hc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
   obtain ⟨u, huv, -⟩ := (k.stage _ k.last B.index_top).exists_bridge hc hl hr
     fun q hq ↦ (heq _ hq).mp
@@ -102,13 +117,13 @@ private theorem FlipsOn.colours (h : B.FlipsOn A f xs)
   have hbn := hbl n hn hmn
   have hβ := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
     (apply_mem_codomain hi.1 (hpair hn'))
-  refine hflip ξ hξ n hn' (hout n hn') hnD ?_
+  refine hflip n hn' hnD ?_
   rw [← B.mem_bitName hl hβ, ← B.mem_bitName hr hβ]
   unfold e at hbn hbr
   tauto
 
-/-- Indexed bits which can be flipped give a splitting family. -/
-theorem FlipsOn.splitting (h : B.FlipsOn A f xs)
+/-- Flipping the first row outside each submodel gives a splitting family. -/
+theorem FlipsAt.splitting (h : B.FlipsAt A f xs)
     (ha : A ∈ M.carrier) (hxs : ∀ x ∈ xs, x ∈ M.carrier) (hf : f ∈ M.carrier)
     (hi : IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f)
     (hg : IsGeneric (B.poset B.index_top) G) :
@@ -152,7 +167,7 @@ theorem FlipsOn.splitting (h : B.FlipsOn A f xs)
     obtain rfl := hi.2 _ h1 _ hi' _ (apply_mem_codomain hi.1 hi') h2
       (pair_apply_mem_of_isFunc hi.1 hi')
     exact ZFSet.mem_irrefl ξ (ZFSet.mem_inter.mpr ⟨(k.unpair hx).1, hξ⟩)
-  have col := h.colours k hk hf hi hξ hout hg τ hτ hX
+  have col := h.colours k hk hf hi (ξ := ξ) rfl hout hg τ hτ hX
   let S := apply F ξ
   have hm : S ∈ ran F := mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hFf hξ⟩
   have hS : S ⊆ ZFSet.omega := ((mem_powersetIn omega_mem).mp (apply_mem_codomain hFf hξ)).2
@@ -168,6 +183,18 @@ theorem FlipsOn.splitting (h : B.FlipsOn A f xs)
   refine ⟨n, ZFSet.mem_sdiff.mpr ⟨hn, fun hs ↦ ?_⟩, hmn⟩
   exact one_ne_zero (zfNat_injective (show zfNat.{u} 1 = zfNat 0 from
     he.mp ((hR _ hξ n (hX.1 hn)).mp hs)))
+
+/-- Indexed bits which can be flipped give a splitting family. -/
+theorem FlipsOn.splitting (h : B.FlipsOn A f xs)
+    (ha : A ∈ M.carrier) (hxs : ∀ x ∈ xs, x ∈ M.carrier) (hf : f ∈ M.carrier)
+    (hi : IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f)
+    (hg : IsGeneric (B.poset B.index_top) G) :
+    SplittingNumberEqAleph1In (M.extend _ hg).carrier := by
+  refine FlipsAt.splitting ?_ ha hxs hf hi hg
+  intro θ K k hk hout p hp
+  obtain ⟨L, R, hl, hr, hpl, hpr, he, D, hd, hf⟩ := h θ K k hk p hp
+  exact ⟨L, R, hl, hr, hpl, hpr, he, D, hd,
+    fun n hn ↦ hf _ k.inter_aleph1_isOrdinal.2 n hn (hout _ hn)⟩
 
 /-- The first `ω₁` bits of the iteration yield a splitting family. -/
 theorem HasPresentations.splitting (h : B.HasPresentations A)

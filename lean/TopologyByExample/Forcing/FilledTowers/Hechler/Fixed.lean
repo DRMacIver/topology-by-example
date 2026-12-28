@@ -32,9 +32,12 @@ variable {M : CTM.{u}} {B : Book M} {D : MixedTower.Code.{u}} {A J α β i K θ 
   {G H : Set ZFSet.{u}} (h : WithHechler D B A) (k : B.Submodel A θ K)
   (hA : A ∈ K) (hE : D.E ∈ K) (hX : ZFSet.sUnion D.X ∈ K) (hJ : ∀ β ∈ K, β ∉ J)
 
-include h k hA hE hX hJ
+include k hA hE hX hJ
 
-private theorem fixed (hβ : β ∈ aleph2In M.carrier) (hk : β ∈ K) (hki : i ∈ K)
+/-- The local fixed point argument uses only the listings and membership of the
+stage and code in the submodel. -/
+theorem fixed (ok : D.Ok M.carrier) (ha : Listing M.carrier A)
+    (hβ : β ∈ aleph2In M.carrier) (hk : β ∈ K) (hki : i ∈ K)
     (hi : i ∈ aleph1In M.carrier) (hg : IsGeneric (B.poset (B.index_lt hβ)) G)
     (hh : IsGeneric (B.poset (B.index_lt hβ)) H) (he : ∀ p ∈ K, p ∈ G ↔ p ∈ H) :
     Pair D B A J β G H i i := by
@@ -43,7 +46,7 @@ private theorem fixed (hβ : β ∈ aleph2In M.carrier) (hk : β ∈ K) (hki : i
   · have hp : D.pr β i ∈ K := k.sep (pair_pair_mem 1 2 0 3) [β, i, D.E]
       (by simp [hk, hki, hE]) hX fun _ _ ↦ Iff.rfl
     have hs := k.countable_sub hp (isCountableIn_of_isFiniteIn (k.inside hp)
-      (isFiniteIn_of_finite (k.inside hp) (h.ok.finite _ (h.ok.prom β hβ i hi).1)))
+      (isFiniteIn_of_finite (k.inside hp) (ok.finite _ (ok.prom β hβ i hi).1)))
     have eq (ζ ν) (hx : ZFSet.pair ζ ν ∈ D.pr β i) : ev G ν = ev H ν := by
       have hn := (k.unpair (hs hx)).2
       refine Set.ext fun n ↦ ?_
@@ -63,7 +66,7 @@ private theorem fixed (hβ : β ∈ aleph2In M.carrier) (hk : β ∈ K) (hki : i
     exact ⟨rfl, fun ζ ν hx ↦ ⟨ν, hx, eq ζ ν hx⟩, fun ζ ν hx ↦ ⟨ν, hx, (eq ζ ν hx).symm⟩⟩
   · exact Coin.Match.refl (hJ β hk) i
   have hl := k.lookup (k.lookup hA hk) hki
-  obtain ⟨s, -, ν, hn, hν⟩ := h.list.total β hβ i hi
+  obtain ⟨s, -, ν, hn, hν⟩ := ha.total β hβ i hi
   rw [hν] at hl
   have hm := ((mem_cntSubsetsIn (prod_mem (fsDomain_mem (trans aleph2In_mem hβ))
     (prod_mem FS_mem omega_mem))).mp hn).2.2
@@ -74,6 +77,8 @@ private theorem fixed (hβ : β ∈ aleph2In M.carrier) (hk : β ∈ K) (hki : i
     exact exists_congr fun p ↦ and_congr_left fun hx ↦
       (mem_gset _ hg).trans ((he p (k.unpair (hsub hx)).1).trans (mem_gset _ hh).symm)
   exact ⟨rfl, by rw [nameAt, hν, FSFrame.pairSnd_pair, readBound, hgr]; rfl⟩
+
+include h
 
 /-- Conditions in the submodel belong to the two filters simultaneously. -/
 theorem transfer (hi : B.Index α) (hg : IsGeneric (B.poset hi) G)
@@ -88,7 +93,8 @@ theorem transfer (hi : B.Index α) (hg : IsGeneric (B.poset hi) G)
     have hh' := res_generic hi hj hs hh
     have he := ih β hβ hj hg' hh' ((paired_res hi hj hs hg hh).mpr fun _ hδ ↦ hp _ (hs hδ))
     obtain ⟨hki, hv⟩ := ZFSet.mem_inter.mp hki
-    exact hp β hβ i hv i hv (h.fixed k hA hE hX hJ (B.index_subset hi hβ) hk hki hv hg' hh' he)
+    exact hp β hβ i hv i hv (fixed k hA hE hX hJ h.ok h.list
+      (B.index_subset hi hβ) hk hki hv hg' hh' he)
   exact fun p hk ↦ ⟨k.transfer hi hg hh (fun _ hβ hk i hi ↦ (eq _ hβ hk i hi).mp) p hk,
     k.transfer hi hh hg (fun _ hβ hk i hi ↦ (eq _ hβ hk i hi).mpr) p hk⟩
 

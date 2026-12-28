@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 377, "+": 83, "+†": 2, "−": 198, "?": 155,
+        "Y": 108, "N": 491, "±": 378, "+": 82, "+†": 2, "−": 198, "?": 155,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 20
     report = StringIO()
@@ -738,6 +738,12 @@ def test_joint_families(tables):
         assert dict(O=sh, C2=True, TF=True, NS=True, WO=True, RS=True, Hu=True,
                     J=False, B=False, F=False, Al=False, HS=False).items() <= lean.realised[key].items()
         assert checks[key]["target"].count("∃") == 1
+    key = ("TopologyByExample.Forcing.exists_nontrivialAutomorphism_hechler_qset_tree"
+           " (realised_hechler_qset_tree)")
+    orbit = lean.realised[key]
+    assert dict(O=False, NA=True, C2=True, Tr=False).items() <= orbit.items()
+    assert set(lean.properties) - orbit.keys() == {"N", "A", "B", "J", "V", "Al"}
+    assert checks[key]["target"].count("∃") == 1
     for theorem, suffix in (("realised_all_large_borelGuessesMissed", ""),
                             ("exists_all_large_noTree_free", "_noTree")):
         key = f"TopologyByExample.Forcing.UniverseProfile.{theorem} (realised_all_large{suffix})"

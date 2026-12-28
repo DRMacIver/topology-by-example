@@ -35,7 +35,8 @@ open TransitiveModel Hechler Book
 
 variable {M : CTM.{u}} {B : Book M} {D : Code.{u}} {A β R g : ZFSet.{u}} {G : Set ZFSet.{u}}
 
-private theorem bit_iff (h : Coin.Order (aleph1In M.carrier) R) :
+/-- The bit read by the splitting argument is the choice of the first atom. -/
+theorem bit_iff (h : Coin.Order (aleph1In M.carrier) R) :
     FilterBit (aleph1In M.carrier) R g ↔ zfNat 1 ∈ g := by
   have hw : ZFSet.omega.{u} ⊆ aleph1In M.carrier := omega_subset_aleph1In
   have h1 := hw (zfNat_mem_omega 1)
@@ -59,7 +60,8 @@ private theorem bit_iff (h : Coin.Order (aleph1In M.carrier) R) :
   rcases (isOrdinal_aleph1In.mem hi).mem_trichotomous (isOrdinal_aleph1In.mem h1) with e | e | e
   exacts [(hn e hc).elim, e ▸ hi', (hl _ e ha).elim]
 
-private theorem coordinates (M : CTM.{u}) : ∃ f ∈ M.carrier,
+/-- Partition some early free stages into disjoint countable blocks. -/
+theorem coordinates (M : CTM.{u}) : ∃ f ∈ M.carrier,
     IsInjection (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (aleph1In M.carrier) f ∧
     ∀ i ∈ ZFSet.prod (aleph1In M.carrier) ZFSet.omega,
       apply f i ∉ limitStages M.carrier := by
@@ -103,15 +105,11 @@ theorem splitting (h : WithHechler D B A) (ht : D.T = limitStages M.carrier)
   have ho : β ∈ aleph1In M.carrier := apply_mem_codomain hi.1 hξm
   have hβ := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In ho
   have hj := B.index_lt hβ
-  have hj' := B.index_succ hβ
   have hc := h.coin β hβ hn ho
   have hhg := res_generic B.index_top hj (B.index_subset hj) hH
   have hcg := hc _ (res_generic B.index_top hj (B.index_subset hj) hG)
   have hch := hc _ hhg
-  have h' := coord_isGenericSet hβ (h.good hβ)
-    (res_generic B.index_top hj' (B.index_subset hj') hH)
-  rw [res_res hj' hj (subset_insert_self β), coord_res B.index_top hj'
-    (B.index_subset hj') hH (ZFSet.mem_insert _ _)] at h'
+  have h' := coord_generic B.index_top hH hβ (h.good hβ)
   have := ext_model hj hhg
   intro hv hd hbit
   have hb : β ∈ J := ZFSet.mem_sep.mpr ⟨ho, hv, hd⟩
