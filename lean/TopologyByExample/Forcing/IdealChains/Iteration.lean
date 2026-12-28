@@ -70,7 +70,7 @@ theorem noNew_idealSpec (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
   have h : ChainIter S (ZFSet.prod κ {stageOne}) := by
     refine ⟨ht, hp, fun c hc G hG ↦ ?_⟩
     rw [he c hc G hG]
-    exact chainProper
+    exact ChainMasters.withParams chainProper.masters
   exact (h.fusion_of_uniform fun c hc _ _ ↦
     (uniform ht hp (he c)).extendsFilters hc).noNew (ZFSet.mem_insert _ _)
 
