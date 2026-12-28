@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4090
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BallProjection.op4090
+points: 60
+notes: >-
+  Equip a space of real numbers with sequences of rational approximations with a metric
+  recording both displacement and the distance from the boundary of the allowed intervals at
+  changed labels. This zero-dimensional Polish space projects onto the line, taking every
+  closed ball onto the corresponding closed interval. The fibers give a continuous map into
+  the hyperspace with the ball topology. A selection would give a continuous section of the
+  projection, contradicting connectedness of the line.
