@@ -492,7 +492,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 324, "±†": 2, "+": 96, "+†": 3, "−": 228, "?": 162,
+        "Y": 108, "N": 491, "±": 326, "±†": 2, "+": 96, "+†": 3, "−": 226, "?": 162,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 8
     report = StringIO()
@@ -733,15 +733,15 @@ def test_joint_families(tables):
         assert dict(D=False, Z=True, US=True, J=True, LB=True, Tr=False).items() <= model.items()
         if suffix:
             assert all(model[k] for k in ("TI", "FP", "SQ", "A", "B", "K"))
-        for cell in ("measured", "splitting", "unsplit"):
-            variant = "unsplit" if cell == "unsplit" else "measured"
+        for cell in ("measured", "splitting", "unsplit", "borel"):
+            variant = "measured" if cell == "splitting" else cell
             key = (f"TopologyByExample.Forcing.BranchingTower.exists_qSet_{variant}_automorphismsInduced"
                    f" (realised_qSet_{cell}{suffix})")
             model = lean.realised[key]
             assert dict(AI=True, US=True, J=True, Tr=True, MR=False, HS=False).items() <= model.items()
             if suffix:
                 assert all(model[k] for k in ("TI", "FP", "SQ", "A", "B"))
-                assert model["K"] == (cell == "measured")
+                assert model["K"] == (cell in ("measured", "borel"))
         for cell in ("splitting", "unsplit"):
             key = ("TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn"
                    f" (realised_qSet_{cell}{suffix})")

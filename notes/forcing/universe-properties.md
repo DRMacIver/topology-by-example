@@ -413,15 +413,15 @@ neither is settled.
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 72 | 2 | 22 | 5 |
+| Tr | 74 | 2 | 20 | 5 |
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 324 further pairs there are witnesses on both sides without a large cardinal
+For 326 further pairs there are witnesses on both sides without a large cardinal
 hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
 Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
-This gives **923 settled pairs without the extra hypothesis and 925 including it**.
-Of the remaining 489 pairs, 327 have a witness on one side and 162 have neither.
+This gives **925 settled pairs without the extra hypothesis and 927 including it**.
+Of the remaining 487 pairs, 325 have a witness on one side and 162 have neither.
 Three of the one-sided results also use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 984.
 

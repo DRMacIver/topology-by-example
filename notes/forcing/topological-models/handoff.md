@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 324 | Two models of the same exact profile with opposite signs |
+| Independent | 326 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 327 | One model, including three conditional positive witnesses |
+| One sign known | 325 | One model, including three conditional positive witnesses |
 | Neither sign known | 162 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **925 of 1,414**,
-or **923** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 489 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **927 of 1,414**,
+or **925** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 487 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -55,7 +55,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,017 joint model claims. Each record must use the same existential
+rules and 1,019 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -165,7 +165,16 @@ filtration and, in the case $2^{\aleph_1}=\mathfrak c$, its splitting columns
 survive. Together with the support, separation and unpredictability facts this
 determines all 27 signs in each of `realised_cohen` and `realised_cohen_power`.
 
-### Inseparable steps with large splitting and Borel's conjecture
+### Two choices of automorphisms in 2BQ
+
+[SlottedBorel](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/SlottedBorel.lean)
+uses two kinds of free stage. Mathias forcing adds unsplit reals at the
+tagged stages. Laver forcing occurs at arbitrarily late stages with empty
+bookkeeping value. The [point tests](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/PointSteps.lean)
+are now preserved at every sequence of lengths, enough to give Borel's
+conjecture. The fixed sequence used in 4Q still validates the splitting
+tasks. This gives J and Tr for both `realised_qSet_borel` and
+`realised_qSet_borel_noSouslin`. In the latter model A, B and K also hold.
 
 In [2BQ](../../../lean/TopologyByExample/Forcing/UnseparatedSteps/TowerRow.lean)
 Mathias forcing along a tower gives large splitting. The preservation of

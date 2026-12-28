@@ -2,8 +2,8 @@
 
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation).
-The 599 forced answers and 326 pairs of opposite witnesses settle 925 questions.
-Two of the latter use the extra hypothesis marked below. The other 489 questions
+The 599 forced answers and 328 pairs of opposite witnesses settle 927 questions.
+Two of the latter use the extra hypothesis marked below. The other 487 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -41,8 +41,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_mathias` | `----++-+++---` | N | N | N | − | N | ? | Y | ? | ? | ± | ± | − | − | ± | 320 | 0 |
 | `realised_mathias_noTree_power` | `-+--++-+++-+-` | ? | ± | − | Y | − | + | Y | N | ? | + | ± | − | − | ± | 1152 | 0 |
 | `realised_mathias_noTree` | `----++-+++-+-` | ? | ± | − | − | − | + | Y | ? | ? | + | ± | − | − | ± | 3840 | 0 |
-| `realised_qSet_borel` | `----++-+-+---` | N | + | N | ? | ? | ? | ± | ? | ? | N | N | − | − | − | 560 | 0 |
-| `realised_qSet_borel_noSouslin` | `----++-+-+-+-` | ? | + | + | ? | + | + | ± | ? | ? | ? | N | − | − | − | 4480 | 0 |
+| `realised_qSet_borel` | `----++-+-+---` | N | + | N | ? | ? | ? | ± | ? | ? | N | N | − | − | ± | 560 | 0 |
+| `realised_qSet_borel_noSouslin` | `----++-+-+-+-` | ? | + | + | ? | + | + | ± | ? | ? | ? | N | − | − | ± | 4480 | 0 |
 | `realised_canjar_power` | `-+---++++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | − | N | ± | 64 | 0 |
 | `realised_canjar` | `-----++++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | − | N | ± | 384 | 0 |
 | `realised_qset_largeSplitting_tree` | `-----+++-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |
