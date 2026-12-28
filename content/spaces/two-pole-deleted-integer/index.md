@@ -37,12 +37,9 @@ In the original space the blocks are clopen and indiscrete, hence
 are its path components. Its zeroth homology is infinitely generated. Thus the extension
 [does not have finitely generated total homology](../../theorems/two-pole-extension-finitely-generated-homology.md).
 
-The extension is [compact](../../theorems/two-pole-extension-compact.md),
-hence submetacompact, and has
-[dimension at most one](../../theorems/two-pole-extension-dim-at-most-one.md).
-It is [path connected](../../theorems/two-pole-extension-path-connected.md),
-and each point has a contractible smallest neighbourhood, either
-an indiscrete block or the complement of the other pole.
+The extension is [compact](../../theorems/two-pole-extension-compact.md), has
+[dimension at most one](../../theorems/two-pole-extension-dim-at-most-one.md)
+and is [path connected](../../theorems/two-pole-extension-path-connected.md).
 If its fundamental group were finitely generated, the
 [finite generation criterion](../../theorems/nodec-path-connected-finitely-generated-fundamental-group-imply-finitely-generated-homology.md)
 would give finitely generated total homology.
