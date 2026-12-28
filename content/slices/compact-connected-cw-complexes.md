@@ -95,6 +95,17 @@ This time [two commuting translations give a class of order two](../spaces/seife
 in degree two. A [translation along the fibres](../spaces/seifert-torus-bundle/homeomorphism-fixed-point-property.md)
 moves every point of the total space.
 
+A free involution can occur even when the Euler characteristic is nonzero.
+The [octagon of pages](../spaces/octagon-of-pages/index.md) is an
+[aspherical six-manifold](../spaces/octagon-of-pages/aspherical.md)
+of [Euler characteristic $-4$](../spaces/octagon-of-pages/euler-characteristic-zero.md)
+with [trivial first homology](../spaces/octagon-of-pages/trivial-first-homology.md)
+and [torsion-free integral homology](../spaces/octagon-of-pages/torsion-free-homology.md).
+Its [involution](../spaces/octagon-of-pages/homeomorphism-fixed-point-property.md)
+exchanges opposite sectors. On their common face $F\times F$ it adds a
+half-turn to the angular coordinate on the annuli of the first factor
+and fixes the second factor.
+
 The [pentagon-heptagon small cover](../spaces/pentagon-heptagon-small-cover/index.md)
 is an aspherical four-manifold with the
 [fixed-point property](../spaces/pentagon-heptagon-small-cover/fixed-point-property.md).

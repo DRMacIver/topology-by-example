@@ -1532,6 +1532,10 @@
     {
       "recipe": "pentagon-heptagon-small-cover",
       "pattern": "0000110000001001011"
+    },
+    {
+      "recipe": "octagon-of-pages",
+      "pattern": "0000110001100001010"
     }
   ]
 }

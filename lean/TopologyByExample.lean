@@ -1869,6 +1869,7 @@ public import TopologyByExample.Spaces.MarkedBaloghLines
 public import TopologyByExample.Spaces.MetricAmalgamSize
 public import TopologyByExample.Spaces.MetricBridgeBouquetValues
 public import TopologyByExample.Spaces.MisraLimitDispersion
+public import TopologyByExample.Spaces.Octagon.Witness
 public import TopologyByExample.Spaces.OctonionProducts.Products
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.OdSpace.Approximation
