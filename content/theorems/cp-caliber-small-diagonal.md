@@ -7,8 +7,9 @@ concerns:
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.caliber_iff_smallDiagonal
 references:
-- source: tkachuk-calibers-1986
+- source: tkachuk-small-diagonal-2019
   locator: Abstract
+  note: 'Proved there for Lindelöf spaces and every regular uncountable cardinal. This is the compact case at $\aleph_1$.'
 ---
 ## Statement
 
