@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11241
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTwist.op11241
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 60
+notes: >-
+  Under diamond put two points over each countable ordinal and assign locally compatible
+  labels on initial segments, alternating along correctly guessed cofinal sequences.
+  Unbounded closed sets contain full fibers over stationarily many countable ordinals, so
+  one of any two disjoint closed sets is bounded. Compactness of bounded segments and
+  countable tightness force the quotients of opposite labels away from the identity in any
+  proposed group embedding. Small closed translates then have bounded preimages,
+  contradicting continuity at a limit ordinal closed under these bounds. Existence in ZFC
+  remains open.

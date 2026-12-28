@@ -321551,7 +321551,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 20(c), p. 41 (normal variant; follow-up to TBE-OP-0891 / TBE-J-00042)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Follow-up to TBE-OP-0891 (resolved in TBE-J-00042 by a non-Tychonoff regular first-countable space). Explicitly noted as remaining open in TBE-J-00042; literature searches through 2026 located no ZFC resolution.",
+      "status_notes": "Diamond supplies a first-countable normal Hausdorff space admitting no continuous injection into a Hausdorff topological group of countable tightness. This gives a positive consistency answer to this follow-up to TBE-OP-0891. The ZFC question remains open.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 60,
