@@ -12,4 +12,5 @@ notes: >-
   stable under deletion of a single point. Translating finite sets and translating the
   selected points back gives continuous finite-valued maps separating points. Varying a
   single member of a finite test then gives clopen neighbourhoods inside any prescribed
-  neighbourhood. The discrete case is immediate.
+  neighbourhood. The discrete case is immediate. The source also
+  asks for a characterisation of the groups with such a selection, which is not addressed.

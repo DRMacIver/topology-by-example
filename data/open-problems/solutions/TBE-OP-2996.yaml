@@ -11,4 +11,4 @@ points: 60
 notes: >-
   Apply the compact case to βX and lift a remote point along the map induced by the dense
   embedding of D × X into D × βX. The converse follows by restriction. Whether a suitable
-  discrete factor always exists remains open.
+  discrete factor always exists remains open in ZFC.
