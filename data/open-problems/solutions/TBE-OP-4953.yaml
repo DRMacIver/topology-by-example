@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4953
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileColumns.op4953
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Take a constant family of copies of the compact Hausdorff space constructed under CH for
+  TBE-OP-4954. Reindex finite subproducts as finite powers. This proves the CH case
+  attributed in the catalogue to Gruenhage. ZFC existence remains open.
