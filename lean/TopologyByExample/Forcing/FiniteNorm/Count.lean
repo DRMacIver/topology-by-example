@@ -35,27 +35,20 @@ private theorem pow_le_tower {X Y e : ℕ} (hX : X ≤ Y) (he : e ≤ Y * Y * Y)
     X ^ e ≤ tower 3 Y :=
   (Nat.pow_le_pow_left (hX.trans (Nat.le_succ Y)) e).trans (pow_le_tower_three he)
 
-private theorem mul_le_of_eq {j e n k : ℕ} (h : k = 2 ^ 2 ^ n) (h1 : 4 * j + 4 ≤ n)
-    (he : e ≤ j) : 2 * (j + 1) * e ≤ k := by
-  have h2 : n < 2 ^ n := Nat.lt_two_pow_self
-  have h3 : n * n ≤ 2 ^ n * 2 ^ n := Nat.mul_le_mul h2.le h2.le
-  have h4 : 2 ^ n * 2 ^ n = 2 ^ (n + n) := (pow_add 2 n n).symm
-  have h5 : n + n ≤ 2 ^ n := by
-    obtain ⟨l, rfl⟩ : ∃ l, n = l + 1 := ⟨n - 1, by omega⟩
-    have : l < 2 ^ l := Nat.lt_two_pow_self
+/-- The logarithm of the number of points pays for all the old nodes in the window. -/
+private theorem pow_mul_le_k {j e : ℕ} (he : e ≤ j) : 2 ^ (2 * (j + 1) * e) ≤ Num.k j := by
+  have h : 2 * (j + 1) ≤ 2 ^ (j + 1) := by
     rw [pow_succ]
+    have : j < 2 ^ j := Nat.lt_two_pow_self
     omega
-  have h6 : 2 ^ (n + n) ≤ 2 ^ 2 ^ n := Nat.pow_le_pow_right two_pos h5
-  have h7 : 2 * (j + 1) * e ≤ n * n := Nat.mul_le_mul (by omega) (by omega)
-  rw [h]
+  rw [Num.k_eq]
+  refine Nat.pow_le_pow_right two_pos ((Nat.mul_le_mul h ((he.trans (Nat.le_succ j)).trans
+    (Nat.lt_two_pow_self.le))).trans ?_)
+  rw [← pow_add]
+  refine Nat.pow_le_pow_right two_pos ?_
+  have := Num.add_two_le_C j
+  change (j + 1) + (j + 1) ≤ 8 * (Num.C j + Num.m j) + 16
   omega
-
-/-- The logarithm of the number of points exceeds small polynomials of the place. -/
-private theorem mul_le_k {j e : ℕ} (he : e ≤ j) : 2 * (j + 1) * e ≤ Num.k j :=
-  mul_le_of_eq (Num.k_eq j) (by
-    have := Num.add_two_le_C j
-    change 4 * j + 4 ≤ 8 * (Num.C j + Num.m j) + 16
-    omega) he
 
 /-- **Few values.** If the family `N` has a large norm at the base `b ≥ w`, then it has a subfamily
 with a prescribed norm for which the numbers of values at all places from `w` on are small. -/
@@ -65,11 +58,11 @@ theorem Nor.few_values {m a e w b w' : ℕ} {N T : Finset (Finset ℕ)}
     (hg : ∀ u j, w ≤ j → j < w' → g u j < tower a (Num.k j)) :
     ∃ N' ⊆ N, Nor m b N' ∧ ∀ j, w ≤ j → j < w' →
       ((T.image fun t ↦ g t j) ∪ (T ×ˢ N').image fun x ↦ g (x.1 ∪ y x.1 x.2) j).card ^ e ≤
-        Num.P j := by
+        Num.k j := by
   classical
   obtain ⟨n, hn⟩ : ∃ n, n = max m (a + 2 * e + 4) := ⟨_, rfl⟩
   rw [← hn] at h
-  have hP (j : ℕ) : 0 < Num.P j := Nat.two_pow_pos _
+  have hP (j : ℕ) : 0 < Num.k j := Num.k_pos j
   -- all values, extended by zero
   let v (u : Finset ℕ) (j : ℕ) : ℕ := if w ≤ j ∧ j < w' then g u j else 0
   have hv (u j) : v u j < tower a (Num.k j) := by
@@ -108,19 +101,19 @@ theorem Nor.few_values {m a e w b w' : ℕ} {N T : Finset (Finset ℕ)}
         exact tower_mono_left (by omega) _)
   refine ⟨N', hN', hnor.anti (by omega), fun j hwj hjw ↦ ?_⟩
   have hvg (u) : v u j = g u j := ite_eq_left ⟨hwj, hjw⟩
-  have hk := mul_le_k (hw.trans hwj)
+  have hk := pow_mul_le_k (hw.trans hwj)
   rcases Nat.eq_zero_or_pos e with rfl | he
   · simpa using Nat.succ_le_of_lt (hP j)
   -- it is enough to bound the number of values by `2 ^ (w + 1) * r`
-  suffices hr : ∃ r, r ^ (2 * e) ≤ Num.P j ∧ ((T.image fun t ↦ g t j) ∪
+  suffices hr : ∃ r, r ^ (2 * e) ≤ Num.k j ∧ ((T.image fun t ↦ g t j) ∪
       (T ×ˢ N').image fun x ↦ g (x.1 ∪ y x.1 x.2) j).card ≤ 2 ^ (w + 1) * r by
     obtain ⟨r, hr, hc⟩ := hr
     refine (Nat.pow_le_pow_left hc e).trans ((Nat.pow_le_pow_iff_left two_ne_zero).mp ?_)
     calc ((2 ^ (w + 1) * r) ^ e) ^ 2 = 2 ^ (2 * (w + 1) * e) * r ^ (2 * e) := by
           rw [mul_pow, mul_pow]
           congr 1 <;> simp only [← pow_mul] <;> congr 1 <;> ring
-      _ ≤ Num.P j * Num.P j := Nat.mul_le_mul (Nat.pow_le_pow_right two_pos
-          ((Nat.mul_le_mul_right e (by omega)).trans hk)) hr
+      _ ≤ Num.k j * Num.k j := Nat.mul_le_mul
+          ((Nat.pow_le_pow_right two_pos (Nat.mul_le_mul_right e (by omega))).trans hk) hr
       _ = _ := (sq _).symm
   have hold : (T.image fun t ↦ g t j).card ≤ 2 ^ w := Finset.card_image_le.trans hT
   obtain ⟨z₀, hz₀⟩ := hnor.nonempty
