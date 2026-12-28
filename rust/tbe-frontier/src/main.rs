@@ -135,7 +135,7 @@ fn check_mined(mined: &MinedGaps, pool: &BuiltPool) -> Result<(), String> {
     {
         return Err("mined candidates do not match the pool".into());
     }
-    Ok(())
+    mined.validate_queries()
 }
 
 fn parse_lit(pool: &BuiltPool, raw: &str) -> Result<u16, String> {
@@ -380,6 +380,7 @@ fn run() -> Result<(), String> {
             let mut combined: Option<MinedGaps> = None;
             for (i, path) in paths.split(',').enumerate() {
                 let mut batch: MinedGaps = load_bin(path.trim())?;
+                batch.validate_queries()?;
                 let mut order: Vec<_> = (0..batch.queries.len()).collect();
                 shuffle_indices(&mut order, seed.wrapping_add(i as u64));
                 let dest = combined.get_or_insert_with(|| MinedGaps {

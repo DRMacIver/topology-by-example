@@ -237,8 +237,35 @@ impl ProfileColumns {
         false
     }
 
-    #[inline]
+    // The operator sweep tests millions of profiles per query. Intersect
+    // whole blocks before branching so the compiler can vectorize the
+    // common case of a query without a witness.
+    fn any_match_fixed<const N: usize>(&self, lits: [u16; N]) -> bool {
+        const BLOCK: usize = 16;
+        let cols = lits.map(|lit| self.col(lit as usize));
+        let full = (self.n_profiles / 64) / BLOCK * BLOCK;
+        for start in (0..full).step_by(BLOCK) {
+            let mut hits = 0;
+            for w in start..start + BLOCK {
+                hits |= cols.iter().fold(u64::MAX, |m, col| m & col[w]);
+            }
+            if hits != 0 {
+                return true;
+            }
+        }
+        (full..self.n_words).any(|w| cols.iter().fold(self.word_mask(w), |m, col| m & col[w]) != 0)
+    }
+
+    /// Is there a profile recording every sign in the query?
     pub fn any_match_slice(&self, lits: &[u16]) -> bool {
+        match *lits {
+            [a, b] => return self.any_match_fixed([a, b]),
+            [a, b, c] => return self.any_match_fixed([a, b, c]),
+            [a, b, c, d] => return self.any_match_fixed([a, b, c, d]),
+            [a, b, c, d, e] => return self.any_match_fixed([a, b, c, d, e]),
+            [a, b, c, d, e, f] => return self.any_match_fixed([a, b, c, d, e, f]),
+            _ => {}
+        }
         for w in 0..self.n_words {
             let mut m = self.word_mask(w);
             for &l in lits {
@@ -369,6 +396,32 @@ impl ProfileColumns {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn witness_search_handles_block_boundaries_and_padding() {
+        let lits = [0, 3, 4, 7, 9, 10, 13];
+        let empty = LitBits::new(14);
+        for n in [0, 1, 63, 64, 65, 1023, 1024, 1025, 2048, 2053] {
+            let mut cols = ProfileColumns::from_bitsets(14, std::iter::repeat_n(&empty, n));
+            if n > 0 {
+                let last = cols.n_words - 1;
+                // Padding bits should never supply a witness, even when set.
+                for &l in &lits {
+                    cols.cols[l as usize * cols.n_words + last] = !cols.word_mask(last);
+                }
+            }
+            for (i, &l) in lits.iter().enumerate() {
+                let q = &lits[..=i];
+                assert!(!cols.any_match_slice(q));
+                if n > 0 {
+                    let w = l as usize * cols.n_words + cols.n_words - 1;
+                    cols.cols[w] |= 1 << ((n - 1) % 64);
+                    assert!(cols.any_match_slice(q));
+                    assert_eq!(cols.matching_indices(q), vec![n as u32 - 1]);
+                }
+            }
+        }
+    }
 
     #[test]
     fn bitset_and_columns_roundtrip() {

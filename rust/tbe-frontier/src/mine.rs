@@ -29,6 +29,21 @@ pub struct MinedGaps {
     pub pool_digest: String,
 }
 
+impl MinedGaps {
+    /// Check saved query shapes before indexing the pool's literal columns.
+    pub fn validate_queries(&self) -> Result<(), String> {
+        for (i, q) in self.queries.iter().enumerate() {
+            if !(2..=6).contains(&q.len())
+                || q.iter().any(|&l| lit_prop(l) >= self.n_props)
+                || q.windows(2).any(|p| lit_prop(p[0]) >= lit_prop(p[1]))
+            {
+                return Err(format!("invalid mined query at position {}", i + 1));
+            }
+        }
+        Ok(())
+    }
+}
+
 fn check_sat_cached(
     sat: &mut SatSolver,
     models: &mut Vec<LitBits>,
@@ -1110,6 +1125,32 @@ mod tests {
     use tbe_query_core::kb::{
         ImplicationDef, KnowledgeBase, PropForms, PropertyDef, SpaceDef, KB_VERSION,
     };
+
+    #[test]
+    fn saved_queries_require_distinct_in_range_properties_in_order() {
+        let mut batch = MinedGaps {
+            kb_fingerprint: String::new(),
+            zero_shadow: true,
+            n_props: 7,
+            n_profiles: 0,
+            by_arity: BTreeMap::new(),
+            queries: vec![vec![1, 2], vec![0, 2, 4, 6, 9, 13]],
+            pool_digest: String::new(),
+        };
+        batch.validate_queries().unwrap();
+        for bad in [
+            vec![],
+            vec![1],
+            vec![0, 1],
+            vec![1, 1],
+            vec![4, 3],
+            vec![1, 14],
+            vec![0, 2, 4, 6, 8, 10, 12],
+        ] {
+            batch.queries[1] = bad;
+            assert!(batch.validate_queries().unwrap_err().contains("position 2"));
+        }
+    }
 
     fn make_prop(i: usize) -> PropertyDef {
         PropertyDef {
