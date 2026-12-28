@@ -1583,8 +1583,6 @@ public import TopologyByExample.Forcing.FilledTowers.Exists
 public import TopologyByExample.Forcing.FilledTowers.Extend
 public import TopologyByExample.Forcing.FilledTowers.Fills
 public import TopologyByExample.Forcing.FilledTowers.Follow
-public import TopologyByExample.Forcing.FilledTowers.Formula
-public import TopologyByExample.Forcing.FilledTowers.FreeBook
 public import TopologyByExample.Forcing.FilledTowers.Good
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Bits
 public import TopologyByExample.Forcing.FilledTowers.Hechler.Book
@@ -1603,7 +1601,6 @@ public import TopologyByExample.Forcing.FilledTowers.Hechler.Values
 public import TopologyByExample.Forcing.FilledTowers.Keep
 public import TopologyByExample.Forcing.FilledTowers.Limit
 public import TopologyByExample.Forcing.FilledTowers.Martin
-public import TopologyByExample.Forcing.FilledTowers.Meaning
 public import TopologyByExample.Forcing.FilledTowers.Merge
 public import TopologyByExample.Forcing.FilledTowers.Nice
 public import TopologyByExample.Forcing.FilledTowers.NiceBook
@@ -2365,6 +2362,7 @@ public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.MixedIteration.CccOrder
 public import TopologyByExample.Forcing.MixedIteration.Model
 public import TopologyByExample.Forcing.MixedIteration.NamedBook
+public import TopologyByExample.Forcing.MixedIteration.Order
 public import TopologyByExample.Forcing.MixedIteration.Posets
 public import TopologyByExample.Forcing.MixedIteration.Reserve
 public import TopologyByExample.Forcing.MixedIteration.Rule
@@ -3519,6 +3517,7 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 public import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
 public import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
+public import TopologyByExample.Forcing.TowerAutomorphisms.Presentation
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 public import TopologyByExample.Forcing.TowerAutomorphisms.Rows
 public import TopologyByExample.Forcing.TowerAutomorphisms.Stems

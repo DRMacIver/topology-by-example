@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Book
-public import TopologyByExample.Forcing.FilledTowers.FreeBook
+public import TopologyByExample.Forcing.FilledTowers.Exists
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 public import TopologyByExample.Forcing.MixedIteration.Reserve
 
@@ -37,10 +37,10 @@ def towerRule (D : Code.{u}) : Book.Rule M := fun B _ F β hβ ↦
       ZFSet.pair a b ∈ B.listed (B.index_lt hβ) F K ↔ Rel D K β a b
 
 theorem followable_tower (ok : D.Ok M.carrier) : (towerRule (M := M) D).Followable := by
-  obtain ⟨c, hc, h⟩ := exists_order_property ok
-  refine (Book.followable_filter orderF_def hc
-    (fun B α hα K hk ↦ (h B α hα K hk).2)).congr fun B _ _ F _ α hα ↦ ?_
-  exact forall₂_congr fun K hk ↦ (h B α hα K hk).1 _
+  refine (ok.valid.followable ok.T_mem (fun T β ↦ β ∩ T)
+    (FormulaMeta.term_inter (.var 1) (.var 0))).congr fun B _ _ F _ β hβ ↦ ?_
+  simp only [towerRule, Tower.Presentation.Rel, Tower.Presentation.Act, ZFSet.mem_inter, and_assoc]
+  rfl
 
 /-- A mixed tower with a prescribed rule at each free stage. -/
 theorem exists_default_book (ok : D.Ok M.carrier) {L : Book.Rule M} (hL : L.Followable) :

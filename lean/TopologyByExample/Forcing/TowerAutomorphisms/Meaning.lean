@@ -14,10 +14,12 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 # The meaning of the formula for the order of a tower forcing
 
 In a transitive model which contains the filter, the coding and the set of normal conditions, the
-formula for the order of a stage defines this order.
+formula for the order of a stage defines this order. The interpretation uses the normal
+conditions to read off the earlier permutations, allowing the same proof for pure towers
+and for towers interleaved with other iterands.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -28,18 +30,43 @@ namespace TopologyByExample.Forcing.Tower
 
 open TransitiveModel
 
-variable {T : Set ZFSet.{u}} [TransitiveModel T] {D : Code.{u}} {K : Set ZFSet.{u}}
-  {G Q β a b ζ ν L : ZFSet.{u}} {i j k : ℕ} {f : ZFSet.{u} → ZFSet.{u} → Prop}
+/-- To read off permutations we need the code and a notion of normal condition. -/
+structure Presentation extends Code.{u} where
+  normal : ZFSet.{u} → Prop
+
+namespace Presentation
+
+/-- Read the permutation of level `ζ` from the normal conditions in `K`. -/
+@[expose] def tow (D : Presentation.{u}) (K : Set ZFSet.{u}) (ζ : ZFSet.{u}) (i j : ℕ) : Prop :=
+  ∃ p ∈ K, D.normal p ∧ ζ ∈ dom p ∧ D.st ζ (apply p ζ) i j
+
+/-- The permutation keeps the promises in `L` from `k` onwards. -/
+@[expose] def Keeps (D : Presentation.{u}) (K : Set ZFSet.{u}) (α L : ZFSet.{u}) (k : ℕ) : Prop :=
+  Cut (D.tow K α) k ∧ ∀ ζ ν, ZFSet.pair ζ ν ∈ L → Follows k (D.tow K α) (D.tow K ζ) (ev K ν)
+
+/-- Coherence may be witnessed by any earlier tower stage in `I`. -/
+@[expose] def Act (D : Presentation.{u}) (K : Set ZFSet.{u}) (I β a : ZFSet.{u}) : Prop :=
+  ∃ k, IsStem k (D.st β a) ∧ (D.pr β a = ∅ ∨ ∃ α ∈ I, D.Keeps K α (D.pr β a) k)
+
+/-- The order read from the code, on the designated earlier tower stages. -/
+@[expose] def Rel (D : Presentation.{u}) (K : Set ZFSet.{u}) (I β a b : ZFSet.{u}) : Prop :=
+  D.Act K I β b →
+    (∃ k, IsStem k (D.st β b) ∧ (∀ i j, D.st β b i j → D.st β a i j) ∧ D.pr β b ⊆ D.pr β a ∧
+      ∀ ζ ν, ZFSet.pair ζ ν ∈ D.pr β b → Follows k (D.st β a) (D.tow K ζ) (ev K ν)) ∧
+    (D.Act K I β a ∨ (∀ i j, ¬ D.st β b i j) ∧ D.pr β b = ∅)
+
+variable {T : Set ZFSet.{u}} [TransitiveModel T] {D : Presentation.{u}} {K : Set ZFSet.{u}}
+  {G Q I β a b ζ ν L : ZFSet.{u}} {i j k : ℕ} {f : ZFSet.{u} → ZFSet.{u} → Prop}
   {g : ℕ → ℕ → Prop}
 
 /-- The model `T` contains the filter `G` with the members of `K` and the set `Q` of normal
 conditions. -/
-structure Holds (T : Set ZFSet.{u}) (D : Code.{u}) (K : Set ZFSet.{u}) (G Q : ZFSet.{u}) :
+structure Holds (T : Set ZFSet.{u}) (D : Presentation.{u}) (K : Set ZFSet.{u}) (G Q : ZFSet.{u}) :
     Prop where
   filter : ∀ x, x ∈ G ↔ x ∈ K
   func : ∀ p ∈ K, IsFunction p
   sub : K ⊆ T
-  normal : ∀ p ∈ K, p ∈ Q ↔ Normal D p
+  normal : ∀ p ∈ K, p ∈ Q ↔ D.normal p
   X_mem : D.X ∈ T
   E_sub : ∀ β a x, ZFSet.pair β (ZFSet.pair a x) ∈ D.E → x ∈ ZFSet.sUnion D.X
 
@@ -152,7 +179,7 @@ private theorem empty_iff (h : Holds T D K G Q)
 
 private theorem actF_iff (h : Holds T D K G Q)
     (hp : ∀ x ∈ D.pr β a, ∃ ζ ν, x = ZFSet.pair ζ ν) :
-    ActF T G Q D.S D.E ZFSet.omega β a ↔ Act D K β a := by
+    ActF T G Q D.S D.E ZFSet.omega I β a ↔ Act D K I β a := by
   have hk (α : ZFSet.{u}) (k : ℕ) : (CutF (TowF T G Q D.S α) (zfNat k) ∧ ∀ ζ ∈ T, ∀ ν ∈ T,
       PrF T D.E β a ζ ν → FollowsF T G Q D.S ZFSet.omega (TowF T G Q D.S α) (zfNat k) ζ ν) ↔
         Keeps D K α (D.pr β a) k := by
@@ -174,7 +201,7 @@ private theorem actF_iff (h : Holds T D K G Q)
 theorem relF_iff (h : Holds T D K G Q)
     (ha : ∀ x ∈ D.pr β a, ∃ ζ ν, x = ZFSet.pair ζ ν)
     (hb : ∀ x ∈ D.pr β b, ∃ ζ ν, x = ZFSet.pair ζ ν) :
-    RelF T G Q D.S D.E ZFSet.omega β a b ↔ Rel D K β a b := by
+    RelF T G Q D.S D.E ZFSet.omega I β a b ↔ Rel D K I β a b := by
   refine imp_congr (actF_iff h hb) (and_congr ⟨?_, ?_⟩ (or_congr (actF_iff h ha)
     (and_congr ⟨fun h' i j hs ↦ ?_, fun h' i hi j hj hs ↦ ?_⟩ (empty_iff h hb))))
   · rintro ⟨n, hn, h1, h2, h3, h4⟩
@@ -201,5 +228,7 @@ theorem relF_iff (h : Holds T D K G Q)
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
     exact h' i j (stF_iff.mp hs)
+
+end Presentation
 
 end TopologyByExample.Forcing.Tower
