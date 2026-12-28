@@ -987,6 +987,9 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_qSet_towerFamily, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_splitting_noSouslin, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilled_largeCover, profiles: [realised_qset_largeSplitting_tree, realised_qset_largeSplitting_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, PD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilled_smallUniformity, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, PD'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_tree, realised_qset_largeSplitting_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallUniformity_automorphismsInduced, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_tree_filled, profile: realised_tower_qset_tree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_noTree_filled, profile: realised_tower_qset_noTree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_splitting_qset_tree_filled, profile: realised_hechler_qset_tree, also: 'C2, SF, IP'}
