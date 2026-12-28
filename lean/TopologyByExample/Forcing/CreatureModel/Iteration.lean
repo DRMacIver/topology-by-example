@@ -14,15 +14,17 @@ public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 /-!
 # The iteration of splitting posets with another iterand
 
-We iterate `ω₂` times with countable support. A bookkeeping function gives sets of indices, and the
-splitting posets are used for them. At the other stages we use the iterands of an arbitrary
-iteration which localizes functions. Then the family of functions avoids slaloms at all stages, and
-the graphs form an uncountable `Q`-set in the last model. Moreover `cov(ℳ) = ℵ₁ < non(ℳ)`, and
-`2^ℵ₁ = 𝔠 = ℵ₂`. If the other iterands preserve the sets of intervals which are closed under
-shrinking, then `𝔰 = 𝔟 = ℵ₁`.
+We iterate `ω₂` times with countable support over a model of GCH. A bookkeeping function gives
+each small code arbitrarily late, and the splitting posets are used for the sets of indices
+these codes describe. Suppose the iterands satisfy the isomorphism condition, the conditions
+are small, and the family of functions avoids slaloms at every stage. If CH fails in the last
+model, the graphs form an uncountable `Q`-set, `cov(ℳ) = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+Localization of functions suffices to preserve avoidance. If the other iterands also preserve
+the sets of intervals which are closed under shrinking, then `𝔰 = 𝔟 = ℵ₁ < non(ℳ)`.
+
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -77,6 +79,71 @@ theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In 
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hd).mpr ⟨h0, h1⟩
   exact F.E.eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
+section
+
+variable (hAll : AllPic (F.withSplitting hb T))
+  (hSm : (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)).P ⊆
+    PartitionForcing.Small M.carrier)
+  (hA : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) G
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) hβ) G),
+      CreatureQSet.Avoiding (M.extend _ hG).carrier F.s' F.x)
+
+include hAll hSm hA
+
+/-- If the bookkeeping takes all small values arbitrarily late, then the graphs of the functions are
+split for each set of indices in the last model. -/
+theorem splits_of_avoiding (hCH : CHIn M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
+    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G)
+    {Y : ZFSet.{u}} (hY : Y ∈ (M.extend _ hG).carrier) :
+    ∃ D ∈ (M.extend _ hG).carrier, Splits (aleph1In M.carrier) F.x D Y := by
+  have hprop := hAll.proper
+  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hAll.aleph2CC hCH) hSm hG hY
+  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs c hc α hα
+  obtain rfl := entry_eq (isFunction_of_isFunc hbf) hbβ
+  have hK := ProperIteration.generic_upTo hG hβ
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
+  have hev := F.eval_task hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
+    (fun h ↦ ZFSet.notMem_empty _ (h ▸ h0)) hc1 hK
+  revert hH
+  rw [hev]
+  intro hH hsubW
+  obtain ⟨D, hD, hs⟩ := F.splits (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
+    (hA _ _ _ hK) H hH
+  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦
+    (h a ha).trans (hcY β hβ hαβ i hi)⟩
+
+/-- If CH fails in the last model of the mixed iteration over a model of GCH, then this model has an
+uncountable `Q`-set, `cov(ℳ) = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`. -/
+theorem last_model_of_avoiding (hGCH : GCHIn M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
+    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G)
+    (h : ¬CHIn (M.extend _ hG).carrier) :
+    ExistsQSetIn (M.extend _ hG).carrier ∧ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
+  have hCH := gchIn_implies_chIn hGCH
+  have hprop := hAll.proper
+  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have hx := F.family.extend hsub h1
+  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
+    aleph1In_mem h
+  refine ⟨hx.existsQSetIn fun Z hZ _ ↦
+      h1.symm ▸ F.splits_of_avoiding hb hAll hSm hA hCH hbf hbs hG hZ,
+    (hA _ _ _ hG).meagreCoveringEqAleph1In F.one_le_s' hx.mem fun l hl j ↦ ?_,
+    ⟨hc, hAll.continuum_le hCH hG⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
+      aleph2In_mem (powersetIn_mem omega_mem)
+      (powerset_aleph1_le hGCH hprop (hAll.aleph2CC hCH) hSm hG) hc⟩
+  obtain ⟨a, -, ha⟩ := hx.val l hl j
+  exact ⟨a, (ha _).mpr rfl⟩
+
+end
+
 namespace IsLocalizing
 
 variable {F} (hT : F.IsLocalizing T)
@@ -106,35 +173,18 @@ theorem avoiding {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (ale
         hT.localizes hγ hK H hH)
       (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG)
 
-/-- If the bookkeeping takes all small values arbitrarily late, then the graphs of the functions are
-split for each set of indices in the last model. -/
+/-- In a localizing iteration, every set of indices in the last model is split. -/
 theorem splits (hCH : CHIn M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
     (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
       ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
     (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G)
     {Y : ZFSet.{u}} (hY : Y ∈ (M.extend _ hG).carrier) :
-    ∃ D ∈ (M.extend _ hG).carrier, Splits (aleph1In M.carrier) F.x D Y := by
-  have hAll := hT.allPic hb
-  have hprop := hAll.proper
-  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hAll.aleph2CC hCH)
-    (hT.small_conditions hb hCH) hG hY
-  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs c hc α hα
-  obtain rfl := entry_eq (isFunction_of_isFunc hbf) hbβ
-  have hK := ProperIteration.generic_upTo hG hβ
-  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
-  have hev := F.eval_task hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
-    (fun h ↦ ZFSet.notMem_empty _ (h ▸ h0)) hc1 hK
-  revert hH
-  rw [hev]
-  intro hH hsubW
-  obtain ⟨D, hD, hs⟩ := F.splits (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
-    (hT.avoiding hb _ hK) H hH
-  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦
-    (h a ha).trans (hcY β hβ hαβ i hi)⟩
+    ∃ D ∈ (M.extend _ hG).carrier, Splits (aleph1In M.carrier) F.x D Y :=
+  F.splits_of_avoiding hb (hT.allPic hb) (hT.small_conditions hb hCH)
+    (fun _ hβ _ hK ↦ hT.avoiding hb hβ hK) hCH hbf hbs hG hY
 
-/-- If CH fails in the last model of the mixed iteration over a model of GCH, then this model has an
-uncountable `Q`-set, `cov(ℳ) = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`. -/
+/-- The last model of a localizing iteration over a model of GCH, if CH fails there. -/
 theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
     (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
@@ -143,22 +193,9 @@ theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
     (h : ¬CHIn (M.extend _ hG).carrier) :
     ExistsQSetIn (M.extend _ hG).carrier ∧ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
-      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hAll := hT.allPic hb
-  have hprop := hAll.proper
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
-  have hx := F.family.extend hsub h1
-  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
-    aleph1In_mem h
-  refine ⟨hx.existsQSetIn fun Z hZ _ ↦ h1.symm ▸ hT.splits hb hCH hbf hbs hG hZ,
-    (hT.avoiding hb _ hG).meagreCoveringEqAleph1In F.one_le_s' hx.mem fun l hl j ↦ ?_,
-    ⟨hc, hAll.continuum_le hCH hG⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
-      aleph2In_mem (powersetIn_mem omega_mem) (powerset_aleph1_le hGCH hprop (hAll.aleph2CC hCH)
-        (hT.small_conditions hb hCH) hG) hc⟩
-  obtain ⟨a, -, ha⟩ := hx.val l hl j
-  exact ⟨a, (ha _).mpr rfl⟩
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier :=
+  F.last_model_of_avoiding hb (hT.allPic hb) (hT.small_conditions hb (gchIn_implies_chIn hGCH))
+    (fun _ hβ _ hK ↦ hT.avoiding hb hβ hK) hGCH hbf hbs hG h
 
 omit hT in
 /-- Two iterations of localizing posets can be mixed. -/
