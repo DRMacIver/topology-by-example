@@ -4377,3 +4377,22 @@
   edition: arXiv version 2510.04242v1
   year: 2025
   url: https://arxiv.org/abs/2510.04242v1
+
+- id: nyikos-2020-classic-iii
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: Classic Problems III
+  year: 2020
+  journal: Topology and its Applications
+  volume: '284'
+  pages: '107340'
+  url: https://people.math.sc.edu/nyikos/ClassicIII.pdf
+  doi: 10.1016/j.topol.2020.107340
+
+- id: leiderman-szeptycki-2023-delta
+  kind: reference
+  authors: [Arkady Leiderman, Paul Szeptycki]
+  title: On Δ-spaces
+  edition: arXiv version 2307.16047v1
+  year: 2023
+  url: https://arxiv.org/abs/2307.16047v1
