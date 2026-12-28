@@ -111,22 +111,27 @@ equation alone would remove from 55,216. These counts overlap.
 |---|---:|---|---:|
 | $I=BN$ | 2/2 | Lean | 19,372 |
 | $K=N ∧ Hp$ | 4/4 | Lean | 22,094 |
-| $K=B ∧ Hp$ | 4/4 | Lean | 23,362 |
 | $K=L ∧ B$ | 4/4 | Lean | 21,924 |
 | $N=C ∨ A$ | 4/4 | Reviewed draft | 25,624 |
 | $J=E ∨ B$ | 4/4 | Lean | 11,232 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
-| $B=A ∨ (¬X ∧ T)$ | 6/6 | Reviewed draft | 21,236 |
+| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 21,236 |
+| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 26,268 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
 | $K=Hp ∧ (C ∨ A)$ | 8/8 | Unreviewed draft | 21,412 |
 | $K=Hp ∧ (¬E ∨ A)$ | 8/8 | Unreviewed draft | 22,308 |
 | $K=Co ∨ (A ∧ Hp)$ | 6/6 | Unreviewed draft | 21,412 |
-| $N=B ∧ (¬E ∨ O)$ | 8/8 | Reviewed draft | 26,464 |
+| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 26,464 |
+| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 26,966 |
+| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 26,966 |
+| $K=O ∧ B ∧ Hp$ | 8/8 | Lean | 22,220 |
 | $N=A ∨ (¬E ∧ T)$ | 8/8 | Reviewed draft | 26,264 |
 
-Among just the fourteen further properties the complete list is $K=N ∧ Hp$,
-$K=B ∧ Hp$ and $K=L ∧ B$. No four-input equation meets these tests
-on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
+Among just the fourteen further properties the complete list is $K=N ∧ Hp$ and
+$K=L ∧ B$. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
+gives $B,Hp,¬O$, hence $¬K$, disproving $K=B ∧ Hp$. Its variant with
+$O$ as a third factor survives. No four-input equation meets these
+tests on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
 Both `OCAZFC.exists_ctm_oca_ma_aleph1` and
 `CompactPoints.exists_mathias_qSet_points` give $¬X,Hu,B,¬Al$ in one
 model each. The former gives $T$ and the latter gives $¬T$.
@@ -169,15 +174,14 @@ $N,Hp$. This is the ambiguity between the short and long versions.
 
 **Model 6 separates two families.** It has $K,L,N,T,¬J,¬X,¬V$ by the
 [model analysis](universe-implications.md#which-would-i-try-to-prove). If $B$
-holds, $J=E ∨ B$ fails. If $¬B$ holds, five equations in the complete
-shortlist fail. These are both formulas for $K$ using $B$, the formula
-for $N$ using $B$, and the displayed formulas for $B$ and $T$.
+holds, $J=E ∨ B$ fails. If $¬B$ holds, eight equations in the complete
+shortlist fail. These are both formulas for $K$ using $B$, the three
+formulas for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 
-Of the fourteen guesses in the table, at most **eleven** fit together with
-the Lean records. Both groups of eleven omit the $J$ and $T$ equations.
-One also omits $K=B ∧ Hp$, the other $B=A ∨ (¬X ∧ T)$.
-Including all the drafts, the maximum falls to **ten**.
-The unique group of ten also omits $B=A ∨ (¬X ∧ T)$ and $N=B ∧ (¬E ∨ O)$.
+Of the seventeen guesses in the table, at most **fifteen** fit together with
+the Lean records. The unique group of fifteen omits the $J$ and $T$ equations.
+Including all the drafts, the maximum falls to **twelve**.
+The unique group of twelve also omits $K=L ∧ B$, $N=C ∨ A$ and $N=A ∨ (¬E ∧ T)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
 
@@ -225,11 +229,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 8 | 14 | 2 |
-| Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
-| All records, all inputs witnessed | 2 | 5 | 8 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 113 |
-| All records, allowing guesses (`--include-partial`) | 2 | 25 | 634 |
+| Lean only, all inputs witnessed | 4 | 15 | 9 |
+| Through reviewed drafts, all inputs witnessed | 2 | 9 | 9 |
+| All records, all inputs witnessed | 2 | 4 | 12 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 23 | 110 |
+| All records, allowing guesses (`--include-partial`) | 2 | 24 | 551 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

@@ -114,17 +114,17 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 977 of the 1,414 questions.
-Of these, 599 follow from the rules and 378 have models of both signs. All 977
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 982 of the 1,414 questions.
+Of these, 599 follow from the rules and 383 have models of both signs. All 982
 are settled without large cardinals.
-Including drafts checked by a second reader gives 994.
+Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J, and eleven models refute 159 others.
-The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,251
-refutations from the Lean results, leaving 69 gaps up to contraposition.
+topological properties the rules give F ⇒ J, and twelve models refute 161 others.
+The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,259
+refutations from the Lean results, leaving 61 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 786 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 775 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)

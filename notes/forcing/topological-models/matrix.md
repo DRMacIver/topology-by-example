@@ -3,8 +3,8 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 378 pairs of opposite witnesses settle 977 questions
-without large cardinals. The other 437 questions remain unsettled. Signs in different columns can come from different extensions.
+The 599 forced answers and 383 pairs of opposite witnesses settle 982 questions
+without large cardinals. The other 432 questions remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -21,12 +21,12 @@ Allowed counts the assignments to all further properties consistent with the rul
 | Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Allowed | Full |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 8 | 2 |
-| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | − | Y | N | Y | ± | ± | N | N | N | 24 | 1 |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | ± | N | Y | ± | ± | Y | N | Y | ± | ± | N | N | N | 24 | 1 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | + | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | + | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 96 | 0 |
-| `realised_all_large` | `----+++++----` | N | N | N | ± | N | − | Y | ± | − | ± | ± | − | − | ± | 320 | 0 |
+| `realised_all_large` | `----+++++----` | N | N | N | ± | N | ± | Y | ± | − | ± | ± | − | − | ± | 320 | 0 |
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 3840 | 0 |
 | `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | + | ? | − | N | N | − | − | + | 560 | 0 |
 | `realised_tower_qset_noTree` | `----++++---+-` | − | ± | ± | − | ± | ± | + | ? | ? | − | N | − | − | + | 4480 | 0 |
@@ -59,7 +59,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 96 | 0 |
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | ± | N | ± | ± | Y | − | N | + | ± | − | ± | + | 1152 | 0 |
 | `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | ± | ± | 168 | 0 |
-| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | + | 1344 | 0 |
+| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | ± | 1344 | 0 |
 | `realised_hechler_noTree_power` | `-++-+++++--+-` | ? | ± | ± | Y | ± | + | Y | N | N | + | ± | − | ± | + | 576 | 0 |
 | `realised_random_bounding_power` | `-++-++-++----` | N | N | N | Y | N | − | Y | N | N | + | + | − | − | ? | 48 | 0 |
 | `realised_random_bounding` | `--+-++-++----` | N | N | N | N | N | − | Y | ± | N | + | + | − | − | ? | 96 | 0 |

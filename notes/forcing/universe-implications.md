@@ -24,11 +24,11 @@ of letters gives four questions. Both signs of every single letter are witnessed
 | Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
-| One of each | 36 | 664 | 8 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 321 | 14 | 27 | 364 |
-| All pairs | 84 | 1,251 | 22 | 47 | 1,404 |
+| One of each | 36 | 667 | 5 | 20 | 728 |
+| Two of the fourteen further properties | 2 | 326 | 9 | 27 | 364 |
+| All pairs | 84 | 1,259 | 14 | 47 | 1,404 |
 
-There are **69 gaps using only the Lean results**, of which 22 have proposed
+There are **61 gaps using only the Lean results**, of which 14 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -78,20 +78,21 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,670 |
+| Witnessed in Lean | 16,848 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 455 |
+| Drafts checked by a second reader | 288 |
 | Drafts awaiting a second reading | 129 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 786 |
+| Unwitnessed, with every pair witnessed | 775 |
 
-The last line is where to look for questions specific to triples. In 504
-of these cases all three pairs have Lean witnesses. Restricting the 786
-to the fourteen further properties leaves 230. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 562
+of these cases all three pairs have Lean witnesses. Restricting the 775
+to the fourteen further properties leaves 221. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
-**Joint proofs in Lean.** In the
+**Joint proofs in Lean.** The [two chain constructions](topological-models/handoff.md#point-families-under-ch)
+give $N,I$ and $A,B,I$ respectively. In the
 [Miller iteration with ladder uniformisation](../../lean/TopologyByExample/Forcing/LadderPoints/Miller.lean),
 the point and sequence principles give $N,A,B$ while the Miller principles give
 $Mp$. Thus each of $N ⇒ ¬Mp$, $A ⇒ ¬Mp$ and $B ⇒ ¬Mp$ has a counterexample.
@@ -401,24 +402,20 @@ $2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
 already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
 thus has size at most the continuum and fails sequential compactness.
 
-## The 22 gaps with proposed countermodels
+## The 14 gaps with proposed countermodels
 
-Of these, 17 first have a countermodel at the level of drafts checked by a second reader.
+Of these, nine first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
-| BN | ~N, ~A, ~B |
 | C | A |
 | ~Me | ~L |
 | Co | A |
 | Pa | ~L |
-| N | A, ~I |
-| ~N | ~B |
+| N | A |
 | K | A |
-| ~A | ~B |
-| A | J, ~I |
+| A | J |
 | ~B | ~Al, ~Tr |
-| B | ~I |
 
 The final five depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
 is `laver-mathias-no-compact-l-space`. The proposed witness against $N ⇒ ¬F$,
@@ -434,15 +431,16 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, a witness and evidence for each pair. At a given level
 the search prefers witnesses without a recorded large cardinal assumption.
 The `large_cardinal` field gives the hypothesis for the selected construction.
-In the Lean results only two pairs, $¬O,A$ and $¬O,B$, still require
-a supercompact cardinal. There are 80 such triples. The
+Among the Lean results only $¬O,A$ and 59 triples still require
+a supercompact cardinal. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
+gives $¬O,B$ without that assumption. The
 [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 supplies $Co,A$ without this assumption. Some of the drafts assume a Mahlo or an inaccessible cardinal. The triple CSV gives the
 same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 786 cases, keep the gap entries in which none of
+To reproduce the 775 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -455,7 +453,7 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,053 [joint records](universe-theorems.yaml).
+The Lean level uses 101 exact profiles and 1,057 [joint records](universe-theorems.yaml).
 These 1,154 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on

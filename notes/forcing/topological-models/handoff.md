@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 378 | Two models of the same exact profile with opposite signs |
-| One sign known | 282 | One model, including two conditional positive witnesses |
+| Independent | 383 | Two models of the same exact profile with opposite signs |
+| One sign known | 277 | One model, including two conditional positive witnesses |
 | Neither sign known | 155 | No witness recorded for either sign |
 
-All **977 of 1,414** settled questions have answers without a large
+All **982 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
 large tower number. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 437 gaps are. A fresh model in a column with one sign known
+show where the 432 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -40,24 +40,27 @@ Lean checks cover the original statements used as input. The
 Use the pinned toolchain and cached Mathlib as in [the Lean guide](../../../docs/agents/lean.md).
 Run these from the repository root. On a fresh checkout fetch the Mathlib
 cache before building. On a machine with limited resources run the Lean
-build, lint and catalogue checks sequentially.
+build, lint and catalogue checks sequentially. Choose local lint targets within
+the [import budget](../../../docs/agents/lean.md). The example
+below checks the tree construction. CI covers the full change.
 
 ```sh
 uv sync
 (cd lean && lake exe cache get && lake build --wfail)
-(cd lean && lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems TopologyByExample.StudyCertificates)
+(cd lean && lake lint -- --no-build TopologyByExample.Forcing.SelfTree.Model)
 uv run python -m topology_by_example.catalogue universe-profiles universe-interpretations universe-rules universe-joint
 uv run python -m topology_by_example.universes matrix
 uv run python -m topology_by_example.universes matrix --summary
 uv run python -m topology_by_example.universes matrix --row realised_all_large_noTree --csv
 uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis
+uv run python -m topology_by_example.universes pairs --csv
 uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 94 interpretation claims, 326 signed
-rules and 1,053 joint model claims. Each record must use the same existential
+rules and 1,057 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -255,6 +258,54 @@ a row, since membership and the conditions for avoidance transfer
 between realisations. The names chosen in the resulting descending
 sequence therefore work simultaneously.
 
+### Point families under CH
+
+Two more iterations have CH and no Souslin tree. In the
+[point family model](../../../lean/TopologyByExample/Forcing/PointChains/Result.lean)
+each relevant family has an uncountable free subfamily, giving $N$.
+The [compact point model](../../../lean/TopologyByExample/Forcing/CompactChains/Result.lean)
+has both free sequence principles FP and SQ, giving $A$. Because CH gives
+$J$, this model also has $B$. Both have $I$. These arguments leave open
+whether the witnesses for $N$ and $A$ under these hypotheses can coincide.
+
+Both iterations interleave the requirements on points with steps to
+kill Souslin trees. The master conditions for chains of countable models
+and the simultaneous choices of names keep the reals unchanged. In the
+compact point argument a splitting relation and a failure of fullness
+are handled at paired stages. In the splitting case start a list with
+the principal ultrafilters. For each sequence already listed, the sets
+belonging to all sufficiently late terms form a proper filter. Extend
+it to an ultrafilter. Each set in that ultrafilter belongs to arbitrarily
+late terms, so the extension gives the required cluster point. CH allows
+these requirements to be met in a list of length $\omega_1$.
+
+### A Souslin tree after adding a branch
+
+The [tree model](../../../lean/TopologyByExample/Forcing/SelfTree/Model.lean)
+for `realised_all_large` has $B,¬N,¬A$. It also gives $B$ with a Souslin
+tree without a large cardinal hypothesis. The iteration preserving $S$
+makes FP hold after forcing with $S$. In the extension WB gives $E$,
+hence $J$, so FP gives $SA$ and together they yield $B$. The same WB
+with the surviving Souslin tree gives $¬N,¬A$.
+
+Start with diamond and construct a binary Souslin tree $S$ closed under
+replacing initial segments. At height $2·α$ let $π$ and $ρ$ read the odd
+and even bits respectively, with $2·α$ an ordinal product. Arrange that
+$π$ maps into $S$ and that every extension of $π y$ in $S$ lifts to an
+extension of $y$. At limit levels close a countable family of branches
+under these operations while meeting the guessed maximal antichain.
+
+For a branch $b$ added by $S$, take the
+[quotient](../../../lean/TopologyByExample/Forcing/SelfTree/Quotient.lean)
+whose nodes at level $α$ are $ρ y$ with $π y=b↾α$. Lifting gives
+extensions, and the free even bits give splitting. For an antichain name
+below a condition $p$, consider ground model nodes $y$ with $π y$ below
+$p$ forcing some initial segment of $ρ y$ to be in the antichain.
+Comparable nodes witness the same initial segment. Choosing one node for
+each different witness thus gives an antichain of $S$, which is countable.
+Every actual member is witnessed, by lifting a stronger condition deciding
+its membership. This proves the quotient is still Souslin.
+
 ### Five complete assignments without Souslin trees
 
 The [ladder book](../../../lean/TopologyByExample/Forcing/LadderPoints/Interleave.lean)
@@ -395,9 +446,9 @@ good finite sets occur together at an earlier stage satisfying CH.
 ### An automorphism in 5Q
 
 The [permutation tower](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Model.lean)
-gives a nontrivial automorphism, hence $¬Tr$, in the Hechler profile
-with a Q-set and a Souslin tree. This model has continuum $\aleph_2$.
-The weak separation witness below is a different extension.
+gives a nontrivial automorphism, hence $¬Tr$, in both Hechler profiles
+with a Q-set. Both have continuum $\aleph_2$. The weak separation
+witnesses below are different extensions.
 
 Interleave Cohen bits with the tower. Each point of the Q-set encodes
 its index and all blocks of bits up to that index. Allow finitely many
@@ -419,6 +470,18 @@ be chosen fresh so that at any coding stage where the block is bad the
 occupied cosets and their translates are disjoint. At a good block
 translation preserves the cosets. The two generics now read the same
 infinite set and almost complementary splitters.
+
+To remove Souslin trees, evaluate each proposed tree name at all the
+translated generics. Glue the trees into a forest. At height $i$ retain
+only the flags at blocks up to $i$ and those whose change can affect the
+relation up to $i$. These finite labels are nested along a chain, so
+only countably many occur on the chain. The section at any one label
+is countable by the corresponding tree property. A single finite
+colouring order can therefore specialise the trees simultaneously.
+Translation respects this order. If two translated prescriptions were
+to conflict at comparable nodes, the fresh flag would have to be
+discarded at the lower rank. The lower node then did not move, giving
+a conflict in a single prescription.
 
 ### Weak separation in 5Q
 

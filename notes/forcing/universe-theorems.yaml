@@ -689,6 +689,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_ctm_pfa_of_supercompact, also: 'PF, MA, O1, C2, ~X, TC', project: proper, supercompact: true}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_coveredNodes, profile: realised_hechler_noTree, also: 'C2, CV, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_ch_pointFamiliesFreeIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'FP, SQ'}
 - {theorem: TopologyByExample.Forcing.RandomTrees.IdealChains.exists_ch_ranked, profile: realised_continuumHypothesis_souslinHypothesis, also: 'RK, DP, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points, profile: realised_noSouslin_cohen, also: 'C2, PP, FP, SQ, SC, UL, AI'}
@@ -998,7 +1000,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_narrow, profile: realised_qset_narrow_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
-- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_hechler_qset_tree, profile: realised_hechler_qset_tree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_hechler_qset, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: ['O'], also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_noTree_inseparableSteps, profile: realised_hechler_qset_noTree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_qset_narrow_tree_inseparableSteps, profile: realised_qset_narrow_tree, also: 'C2, IP'}
@@ -1135,6 +1137,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noSouslin_cohen_tracedFiltration, profile: realised_noSouslin_cohen, also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'S2, SL, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_separation, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_free, profile: realised_all_large, also: 'C2, FP, MG, SE, ~UC, WB, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB, WB, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, ~HS'}
