@@ -71,6 +71,14 @@ def test_one_question_three_readings_and_conditional_evidence(tmp_path):
         with (tmp_path / 'open.csv').open() as f:
             unanswered = list(csv.DictReader(f))
         assert any(r['counterexample_status'] == 'conditional witness' for r in unanswered)
+        with (tmp_path / 'single-open.csv').open() as f:
+            singles = list(csv.DictReader(f))
+        assert singles == [r for r in unanswered if ' ' not in r['premises']]
+        with (tmp_path / 'cases.csv').open() as f:
+            assert list(csv.reader(f))[1:] == [
+                ['a b c', 'witness by cases', 'ch', '"x"', '"y"'],
+                ['a b ~d', 'impossible by cases', 'ch', '["rule"]', '["lemma"]'],
+            ]
 
 
 def test_counting_clause_remapping_and_complete_witnesses(tmp_path):

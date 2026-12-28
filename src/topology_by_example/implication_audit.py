@@ -85,6 +85,20 @@ def _resolve_cases(row: Row, answers: Mapping[Assignment, Answer]) -> Row:
     return Row(row.premises, row.impossible, row.witnessed, forced, pending)
 
 
+def _case_evidence(path: Path, answers: Mapping[Assignment, Answer]) -> None:
+    """Save the actual pair of opposite assumptions used for each proof by cases."""
+    with path.open('w', encoding='utf8', newline='') as out:
+        writer = csv.writer(out, lineterminator='\n')
+        writer.writerow(['assignment', 'result', 'assumption', 'if_true', 'if_false'])
+        for q, a in sorted(answers.items()):
+            if a.status not in ('witness by cases', 'impossible by cases'):
+                continue
+            data = a.examples if a.status == 'witness by cases' else a.refutations
+            ax = min(k for k in data if k and ',' not in k and '~' + k in data)
+            writer.writerow([' '.join(map(_name, q)), a.status, ax,
+                             json.dumps(data[ax]), json.dumps(data['~' + ax])])
+
+
 def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, Answer],
            properties: Iterable[str], focus: Sequence[str]) -> dict:
     """Record signed consequences as increments over single-premise consequences."""
@@ -92,6 +106,7 @@ def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, An
     selected = set(focus)
     n = len(set(properties))
     totals = Counter()
+    _case_evidence(directory / 'cases.csv', answers)
     with (directory / 'implications.tsv').open('w', encoding='utf8', newline='') as out, \
             (directory / 'open.csv').open('w', encoding='utf8', newline='') as gaps:
         writer = csv.writer(out, delimiter='\t', lineterminator='\n')
@@ -128,6 +143,10 @@ def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, An
                 questions.writerow([names, _name(lit), a.status, json.dumps(a.examples, sort_keys=True),
                                     json.dumps(a.refutations, sort_keys=True), ' '.join(a.open_problems),
                                     ' '.join(a.literature)])
+    with (directory / 'open.csv').open(encoding='utf8', newline='') as source, \
+            (directory / 'single-open.csv').open('w', encoding='utf8', newline='') as out:
+        csv.writer(out, lineterminator='\n').writerows(
+            row for row in csv.reader(source) if ' ' not in row[0])
     return dict(sorted(totals.items()))
 
 
