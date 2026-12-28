@@ -3,7 +3,7 @@ name: A closed discrete remainder in the Katětov extension
 kind: general
 concerns: {operators: [katetov-extension]}
 status: lean
-lean: TopologyByExample.KatetovExtension.discrete_remainder
+lean: TopologyByExample.KatetovExtension.closed_discrete_remainder
 ---
 ## Statement
 
