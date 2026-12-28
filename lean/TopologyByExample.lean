@@ -1927,6 +1927,7 @@ public import TopologyByExample.Spaces.SuccessorEdgePlank
 public import TopologyByExample.Spaces.SuccessorEdgePlank.Basic
 public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.TriangleIncidenceCardinals
+public import TopologyByExample.Spaces.TrianglePair.Properties
 public import TopologyByExample.Spaces.TwoCardinalNeighbourhoods
 public import TopologyByExample.Spaces.UncountableStrata
 public import TopologyByExample.Spaces.UpperLexChain

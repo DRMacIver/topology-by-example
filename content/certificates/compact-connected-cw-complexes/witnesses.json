@@ -1536,6 +1536,10 @@
     {
       "recipe": "octagon-of-pages",
       "pattern": "0000110001100001010"
+    },
+    {
+      "recipe": "triangle-fibre-product-manifold",
+      "pattern": "0000110001101001011"
     }
   ]
 }

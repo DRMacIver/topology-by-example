@@ -116,6 +116,17 @@ determine a basis in which the
 has [even numerator and odd denominator](../theorems/commuting-pairs-trace.md). Thus the degree-two term of
 the Lefschetz number cannot cancel the contribution from degree zero.
 
+The [triangle fibre product four-manifold](../spaces/triangle-fibre-product-manifold/index.md)
+also has the [fixed-point property](../spaces/triangle-fibre-product-manifold/fixed-point-property.md).
+Its [fundamental group](../spaces/triangle-fibre-product-manifold/results/fundamental-group.md)
+is infinite and perfect, and every endomorphism of that group is
+[trivial or inner](../theorems/triangle-fibre-product-endomorphisms.md).
+Consequently each self-map is
+[homotopic to a constant or to the identity](../spaces/triangle-fibre-product-manifold/results/self-maps.md).
+The two Lefschetz numbers are $1$ and
+[$2+\dim_{\mathbb Q}H_2(M;\mathbb Q)$](../spaces/triangle-fibre-product-manifold/euler-characteristic-zero.md),
+where $M$ denotes this manifold.
+
 ## Fixed points on H-spaces
 
 A compact connected CW-complex admitting an H-space structure has the
