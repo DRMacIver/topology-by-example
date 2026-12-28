@@ -322,4 +322,13 @@ def SeparableLocallyConnectedSuslinianContinuumHereditarilySeparable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], Opit2Ch57To70.IsSuslinianContinuum X →
     SeparableSpace X → LocallyConnectedSpace X → HereditarilySeparableSpace X
 
+/-- `LΣ`-degree of scattered compacta of size `ℵ₁` and finite height under `MA(ℵ₁)`
+[pearl-2007-open-problems-ii, Ch. 6, Problem 7, p. 48; Type B (Conditional)]. Does `MA(ℵ₁)`
+imply that every scattered compact Hausdorff space of cardinality `ℵ₁` and finite
+Cantor–Bendixson height `n` belongs to `LΣ(≤ n + 1)`? TBE-OP-3073 states the conclusion alone.
+It is a model question: a model of `MA(ℵ₁)` in which the conclusion fails answers it. -/
+def MaAlephOneScatteredCompactFiniteHeightLSigma : Prop :=
+  SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) →
+    Opit2Ch01To17.OkunevMaOmegaOneScatteredCompactHeightNLSigma
+
 end TopologyByExample.OpenProblems.SourceVariants

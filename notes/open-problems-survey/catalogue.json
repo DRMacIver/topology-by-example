@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11717,
+  "total_problems": 11718,
   "total_modules": 83,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 971,
-      "B": 5577,
+      "B": 5578,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 897,
       "Type A (ZFC)": 10704,
-      "Type B (Conditional)": 116
+      "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4876,
+      "literature": 4877,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1180,
+      "Wave 1 (OPIT I & II)": 1181,
       "Wave 3 (Monographs)": 1028,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1385
+        "count": 1386
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 21
+        "count": 22
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -76944,9 +76944,9 @@
         "A. W. Miller"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 5, p. 220",
-      "axioms_or_forcing_note": "Consistency question; no sigma-set can contain a Cantor set, yet whether a sigma-set can map continuously onto R remains open.",
-      "status_notes": "Open as of 2026.",
+      "locator": "Ch. 5, p. 225",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "No, by a theorem of I. Recław published by A. W. Miller (Ann. Pure Appl. Logic 50 (1990), 53–69): a second-countable space that maps continuously onto the real line has Borel order ω₁, so it has a Gδ subset that is not Fσ.",
       "rank": 2603,
       "id": "TBE-OP-2603"
     },
@@ -90184,7 +90184,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 6 (Okunev), Problem 7, p. 48",
       "axioms_or_forcing_note": "Conditional on MA(aleph_1); proved for n = 3 in Kubis-Okunev-Szeptycki (2006).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 6 (Okunev), Problem 7, p. 48). Originally posed conditionally on MA(ℵ₁); restated 2026-12-14 as the plain statement, for which a proof from MA(ℵ₁) earns half credit as a consistency result.",
+      "status_notes": "Surveyed in Open Problems in Topology II (Ch. 6 (Okunev), Problem 7, p. 48). Originally posed conditionally on MA(ℵ₁); restated 2026-12-14 as the plain statement, for which a proof from MA(ℵ₁) earns half credit as a consistency result. Diamond gives a counterexample of height three to the plain statement (Kubiś, Okunev and Szeptycki, Topology Appl. 153 (2006), Example 6.6). The intended positive direction under MA(ℵ₁) remains the target. TBE-OP-11768 states the question with that hypothesis.",
       "rank": 3073,
       "id": "TBE-OP-3073"
     },
@@ -336509,6 +336509,36 @@
       "difficulty": "D4",
       "difficulty_reason": "A filament composant is meagre, but the category argument only controls one filament through a fixed point. Even two intersecting filaments suffice to reach any point in the product example where additivity fails.",
       "bounty": 180
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MaAlephOneScatteredCompactFiniteHeightLSigma",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 330,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "LΣ-degree of scattered compacta of size ℵ₁ and finite height (as posed)",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does MA(ℵ₁) imply that every scattered compact Hausdorff space of cardinality ℵ₁ and finite Cantor–Bendixson height n belongs to LΣ(≤ n + 1)?",
+      "standing_assumptions": [
+        "Scattered compact Hausdorff space of size aleph_1 and finite height n under MA(aleph_1)"
+      ],
+      "origin_authors": [
+        "O. Okunev"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 6, Problem 7, p. 48 (the question as posed; follow-up to TBE-OP-3073)",
+      "axioms_or_forcing_note": "Stated as the implication from MA(ℵ₁); a model question, answered by a model of MA(ℵ₁) in which the conclusion fails.",
+      "status_notes": "Follow-up to TBE-OP-3073, which states the conclusion alone and fails under diamond. This entry is the source’s question, answered by a proof of the implication or by a model of MA(ℵ₁) in which the conclusion fails.",
+      "rank": 11721,
+      "id": "TBE-OP-11768",
+      "literature_search": "A brief search on 2026-12-28 found the diamond example of Kubiś, Okunev and Szeptycki and no answer under MA(ℵ₁).",
+      "follow_up_to": "TBE-OP-3073",
+      "model_question": "consistent_not"
     }
   ],
   "legacy_points": {
