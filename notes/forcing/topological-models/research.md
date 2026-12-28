@@ -315,6 +315,26 @@ the top conditions need not be constant. A
 for an order with a fixed ground parameter now gives both an
 iteration and its table of top names.
 
+## Compact points alongside Q-sets
+
+Reserve five stages for each compact point requirement. Restrict all
+other tasks to the remaining stages. Cofinal repetition lets each name
+wait for such a stage. The same
+[schedule](../../../lean/TopologyByExample/Forcing/CompactPoints/Schedule.lean)
+works with the two splitting alternatives, the measured order, the
+coding order and both partition alternatives. Each extension has FP and
+SQ. FP gives SA, which together with SQ gives A. The last three
+extensions have US too, so they also satisfy J and B.
+
+For the Borel tower one task depends on its immediate predecessor.
+Assign each task to a free even stage with a free odd stage immediately
+before it. Shifting the odd bookkeeping by five provides these pairs
+cofinally. The tower construction only uses the parameter of the task
+and the preceding stage. Its proof therefore works on a partial schedule,
+and the old alternating construction is a special case. This gives FP
+and SQ again. In particular, none of the seven applications presupposes
+that the orders at reserved stages preserve a specified Souslin tree.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

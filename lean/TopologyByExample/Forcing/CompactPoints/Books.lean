@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
+import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+import TopologyByExample.Forcing.FarRelationRows.Guess
 
 /-!
 # Bookkeeping beside five reserved kinds of stages
@@ -172,5 +174,13 @@ theorem mix_withPoints (F : FarRelationRows.Book M) {s : ZFSet.{u}} (hs : s ∈ 
 theorem withPoints_of_isFree (F : FarRelationRows.Book M) (A : CSIterSpec M (aleph2In M.carrier))
     {β : ZFSet.{u}} (h : IsFree M β) : SameStage (withPoints F A) A β :=
   (SameStage.mix_right _ h.2.1).trans (.mix_right _ h.2.2)
+
+/-- The ground model, the guesses and bookkeeping away from the five reserved stages. -/
+theorem exists_pointGround : ∃ (M : CTM.{u}) (b : ZFSet.{u}), GCHIn M.carrier ∧
+    Nonempty (FarRelationRows.Book M) ∧ b ∈ M.carrier ∧ IsPointBook M b := by
+  obtain ⟨M, hL, hD, -⟩ := exists_ctm_diamondStat.{u}
+  have hGCH := gchIn_of_satisfies_axL hL
+  obtain ⟨b, hb, hB⟩ := exists_isPointBook hGCH
+  exact ⟨M, b, hGCH, FarRelationRows.exists_book M hD, hb, hB⟩
 
 end TopologyByExample.Forcing.CompactPoints

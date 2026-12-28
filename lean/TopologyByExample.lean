@@ -1239,6 +1239,7 @@ public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.CompactPoints.Proper
 public import TopologyByExample.Forcing.CompactPoints.QSetRows
 public import TopologyByExample.Forcing.CompactPoints.Reflect
+public import TopologyByExample.Forcing.CompactPoints.Schedule
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.CompactPoints.Small
 public import TopologyByExample.Forcing.CompactPoints.Stages
@@ -3693,6 +3694,7 @@ public import TopologyByExample.Forcing.UnseparatedSteps.QSetHechlerRow
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 public import TopologyByExample.Forcing.UnseparatedSteps.SetNames
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
+public import TopologyByExample.Forcing.UnseparatedSteps.TowerRow
 public import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
 public import TopologyByExample.Operators.BasisMultiplicityCompactPoint
 public import TopologyByExample.Operators.BasisMultiplicityExceptions

@@ -390,7 +390,7 @@ neither is settled.
 | N | 39 | 26 | 25 | 11 |
 | K | 1 | 82 | 12 | 6 |
 | T | 2 | 86 | 7 | 6 |
-| A | 7 | 23 | 55 | 16 |
+| A | 12 | 23 | 52 | 14 |
 | B | 6 | 0 | 59 | 36 |
 | J | 15 | 66 | 16 | 4 |
 | V | 15 | 34 | 15 | 37 |
@@ -402,20 +402,20 @@ neither is settled.
 | Tr | 38 | 2 | 54 | 7 |
 
 For 108 pairs the profile implies the property and for 491 it implies its negation.
-There are 231 pairs with witnesses on both sides without a large cardinal hypothesis.
+There are 236 pairs with witnesses on both sides without a large cardinal hypothesis.
 For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
-the positive witness uses a supercompact cardinal. That gives 830 of the 1414
-answers without this extra hypothesis and 831 including it. The table includes
+the positive witness uses a supercompact cardinal. That gives 835 of the 1414
+answers without this extra hypothesis and 836 including it. The table includes
 four other positive witnesses using this hypothesis for which the opposite
 witness is missing. Including draft
 proofs which a second reader has confirmed brings the total to 969. A combination of all 27 properties
 needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 93 implications
+both sides. The [audit of signed implications](universe-implications.md) lists the 91 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 914 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 913 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).

@@ -90,6 +90,13 @@ structure IsCopy (R Q : ForcingPoset V) (π : ZFSet.{u}) : Prop where
 
 namespace IsCopy
 
+/-- The identity witnesses that an order is a copy of itself. -/
+theorem refl (P : ForcingPoset V) : IsCopy P P (idFunc P.P) where
+  mem := idFunc_mem P.P_mem
+  func := (isBijection_idFunc _).1.1
+  onto a ha := ⟨a, ha, apply_idFunc ha⟩
+  le_iff a ha b hb := by rw [apply_idFunc ha, apply_idFunc hb]
+
 variable {R Q : ForcingPoset V} {π : ZFSet.{u}} (C : IsCopy R Q π)
 
 include C

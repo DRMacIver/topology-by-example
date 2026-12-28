@@ -202,14 +202,23 @@ theorem splitting_and_borel (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
     exact ⟨hreg, h1', h₂ _ _ (h1K _ hK) l hl hreg h1' _ hQ (hprop γ hγ K hK) (hpow _ hQ)⟩
 
 /-- There are splitting posets with measured creatures over each model of the continuum
+hypothesis, using the standard widths and bound for localisation. -/
+theorem exists_measured_with_bounds (hCH : CHIn M.carrier) : ∃ (U : ZFSet.{u} → Set ℕ)
+    (D : Params M.carrier) (F : SplittingPoset M) (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
+      IsMeasured M U D ∧ F.E = fullDescribed D hs ∧
+        F.𝒲 = CreatureQSet.widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier := by
+  obtain ⟨ι, r, U, hB⟩ := exists_isBase hCH
+  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, h𝒲, h𝓑, -, s, hs, hF⟩ :=
+    exists_measuredSplitting_of hB.isFamily hB.avoiding
+  exact ⟨U, D, F, s, hs, ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩, hF, h𝒲, h𝓑⟩
+
+/-- There are splitting posets with measured creatures over each model of the continuum
 hypothesis. -/
 theorem exists_isMeasured (hCH : CHIn M.carrier) : ∃ (U : ZFSet.{u} → Set ℕ)
     (D : Params M.carrier) (F : SplittingPoset M) (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
       IsMeasured M U D ∧ F.E = fullDescribed D hs := by
-  obtain ⟨ι, r, U, hB⟩ := exists_isBase hCH
-  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, -, -, -, s, hs, hF⟩ :=
-    exists_measuredSplitting_of hB.isFamily hB.avoiding
-  exact ⟨U, D, F, s, hs, ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩, hF⟩
+  obtain ⟨U, D, F, s, hs, hD, hF, -⟩ := exists_measured_with_bounds hCH
+  exact ⟨U, D, F, s, hs, hD, hF⟩
 
 /-- If the splitting posets have the one-step properties, then there is a model with the invariants
 of the last model of the alternation, with small splitting number, and with Borel's conjecture. The

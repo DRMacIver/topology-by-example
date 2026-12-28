@@ -1040,6 +1040,11 @@ joint:
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants, profiles: [realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profiles: [realised_noPartition, realised_noPartition_power], args: [X], also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_creature_points, profiles: [realised_qSet_splitting_noSouslin, realised_qSet_unsplit_noSouslin], args: [D], also: 'C2, LB, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_points, profile: realised_qSet_measured_noSouslin, also: 'C2, LB, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_points, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_points, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_freeSequences, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, FP, US'}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profiles: [realised_sacks_noTree, realised_sacks_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profiles: [realised_sacks, realised_sacks_power], args: [X], also: 'C2, AI'}

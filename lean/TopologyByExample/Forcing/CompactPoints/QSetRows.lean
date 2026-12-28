@@ -47,14 +47,6 @@ open RowHitting (RowPreserving RowPreservingFor)
 
 variable {M : CTM.{u}}
 
-/-- The ground model, the guesses and the bookkeeping. -/
-private theorem exists_ground : ∃ (M : CTM.{u}) (b : ZFSet.{u}), GCHIn M.carrier ∧
-    Nonempty (FarRelationRows.Book M) ∧ b ∈ M.carrier ∧ IsPointBook M b := by
-  obtain ⟨M, hL, hD, -⟩ := exists_ctm_diamondStat.{u}
-  have hGCH := gchIn_of_satisfies_axL hL
-  obtain ⟨b, hb, hB⟩ := exists_isPointBook hGCH
-  exact ⟨M, b, hGCH, FarRelationRows.exists_book M hD, hb, hB⟩
-
 /-- The iterands for sequentially compact families do not change the stages with a task. -/
 private theorem usesTaskSpec_withPoints (F : FarRelationRows.Book M)
     {D : BoundedQSet.Ground M.carrier} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
@@ -67,7 +59,7 @@ theorem exists_qSet_points : ∃ N : CTM.{u},
     (UniverseProfile.withQSet true false false false false false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
         SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
-  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hbk⟩ := exists_ground.{u}
+  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hbk⟩ := exists_pointGround.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B, A, e, C⟩ := BoundedQSet.exists_setting hCH
   let D : BoundedQSet.Ground M.carrier := ⟨B, A, e, C.memB, C.memA, C.meme⟩
@@ -101,7 +93,7 @@ theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
     (UniverseProfile.withQSet true false false false true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
         SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
-  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hbk⟩ := exists_ground.{u}
+  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hbk⟩ := exists_pointGround.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B, A, e, C⟩ := BoundedQSet.exists_setting hCH
   obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
@@ -148,3 +140,20 @@ theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
     unseparatedStepsIn_finalModel hAll hCH hpM hp hrow hG⟩
 
 end TopologyByExample.Forcing.CompactPoints
+
+namespace TopologyByExample.Forcing.FarQSetRows
+
+open UniverseProfile
+
+/-- Free sequences with an uncountable `Q`-set and small dominating number, without a partition of
+Cantor space into `ℵ₁` nonempty closed sets. -/
+theorem exists_qSet_noPartition_free (n : Bool) :
+    ∃ N : CTM.{u}, (withQSet true false false false n false false true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier := by
+  cases n
+  · obtain ⟨N, h, hc, hf, -⟩ := CompactPoints.exists_qSet_points.{u}
+    exact ⟨N, h, hc, hf⟩
+  · obtain ⟨N, h, hc, hf, -⟩ := CompactPoints.exists_qSet_points_uniformity.{u}
+    exact ⟨N, h, hc, hf⟩
+
+end TopologyByExample.Forcing.FarQSetRows
