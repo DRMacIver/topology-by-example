@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3469
+resolution: disproved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Galway.op3469
+points: 60
+notes: >-
+  No in ZFC. Galway Topology Colloquium, Open Problems in Topology II,
+  chapter 63, question 1.4. Every developable space has a compactly
+  parametrized open Fσ universal. In a Boolean cube take the closure
+  of the codes marking the development members contained in each open
+  set. The codes remain downward closed. Membership in a marked member
+  is jointly open. For each level, the condition that every member of
+  that level containing the point is marked is jointly closed. These
+  conditions cover the open relation by the development property.
+  Apply this to the separable, nonnormal Niemytzki plane. Metacompactness
+  would make it Lindelöf and hence normal.

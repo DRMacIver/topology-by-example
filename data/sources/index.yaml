@@ -4297,3 +4297,25 @@
   notes: >-
     Published in Indagationes Mathematicae 34 (2023), 1237–1253, doi
     10.1016/j.indag.2023.04.002. Page numbers refer to the preprint.
+
+- id: dow-hart-2012
+  kind: reference
+  authors: [Alan Dow, Klaas Pieter Hart]
+  title: Elementary chains and compact spaces with a small diagonal
+  year: 2012
+  journal: Indagationes Mathematicae
+  volume: 23
+  pages: 438–447
+  doi: 10.1016/j.indag.2012.02.008
+
+- id: dow-pavlov-2006
+  kind: reference
+  authors: [Alan Dow, Oleg Pavlov]
+  title: More about spaces with a small diagonal
+  year: 2006
+  journal: Fundamenta Mathematicae
+  volume: 191
+  pages: 67–80
+  doi: 10.4064/fm191-1-5
+  url: https://webpages.charlotte.edu/~adow/pfadiag.pdf
+  notes: The numbering of results follows the authors’ version.

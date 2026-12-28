@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1430
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Galway.op1430
+points: 60
+notes: >-
+  Yes, and X is second countable. Galway Topology Colloquium,
+  Open Problems in Topology II, chapter 63, question 1.7. Lift the
+  universal to a closed subspace of K × M and pull back a countable
+  base of M. Choose countably many samples realizing finite lists
+  of local oscillation, bound and comparison tests over these sets.
+  A sequence of samples approximating all the tests at x is eventually
+  bounded under every continuous function. If x lay outside the closure
+  of the samples, the comparisons with earlier samples would give the
+  sequence locally finite neighborhoods, permitting unbounded spikes.
+  The samples are therefore dense and the uniform comparisons centred
+  at them supply a countable base.

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3302
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Solenoid.op3302
+points: 60
+notes: >-
+  No in ZFC for the hereditarily disconnected case of Dikranjan and
+  Megrelishvili, Minimality Conditions in Topological Groups, Question
+  8.28(b), p. 312. Use a power of the universal solenoid with independent
+  reflections. On each cell of a countable family of tests, require the
+  projected rotations to come from a continuous character on a fixed
+  torus and the reflection bit to be constant. Baire's theorem yields
+  sequential completeness, axis commutators yield minimality, and
+  torsion labels force connected subsets to be singletons. A solenoid
+  curve visible in every countable projection prevents clopens from
+  separating its two return points. The quasi-component is nontrivial,
+  so this does not resolve TBE-OP-2867 or TBE-OP-2439.

@@ -1,0 +1,145 @@
+# Implications and projections for the 81 additional properties
+
+The [implication table](audit/implications.tsv) answers questions in both
+directions between the [81 additions](../properties.md) and all 394
+properties, and from each pair of additions to every other property.
+The [projected CNF](audit/projection.cnf) describes the surviving assignments
+to the 81 properties, compactness and Hausdorffness. The empty space is allowed.
+
+These files are a snapshot of the mathematical inputs at `b6a2cdd958`. No
+automatic check compares them with later content. Later results can settle
+entries listed here as open, so [rerun the audit](#checking-and-reproducing-the-results)
+before working on one. TBE-OP-8976 and TBE-OP-10104, for example, already answer
+`weight-at-most-c` for `almost-lindelof` and `almost-hereditarily-lindelof` with
+`regular-gdelta-diagonal`.
+
+## Reading the table
+
+Find a premise in the first column. For a pair use alphabetical order.
+An unadorned name means the property is true, and `~` negates it.
+In the last two columns a dash means the list is empty.
+
+* A single addition has 393 possible conclusions of each sign. For an
+  older property the table gives just the 81 additions as conclusions.
+* A pair has 392 possible conclusions of each sign. Take the union of
+  the consequences of each premise and the additional consequences on
+  the pair's line. Discard the premises themselves. For example, countable
+  pracompactness and a regular Gδ-diagonal together imply separability.
+* The last column lists **all open conclusions** for the given premises.
+  Any eligible conclusion of either sign that is neither forced nor
+  listed as open has a counterexample. The counterexample can depend
+  on a case split, as recorded in [cases.csv](audit/cases.csv).
+* An impossible pair is marked separately. Every other positive pair
+  has a common witness. All twelve impossible pairs include a copy of
+  the Cantor set as one requirement.
+
+The [summary](audit/summary.json) records counts. The single-premise
+positive row counts each ordered pair of distinct properties once.
+The two-premise rows exclude the 12 incompatible pairs. For example,
+there are $(3240-12)\cdot392=1{,}265{,}376$ positive conclusions to test.
+
+| Premises | Conclusion | Forced | Counterexample | Open in this audit |
+| --- | --- | ---: | ---: | ---: |
+| One | Positive | 3,061 | 53,895 | 230 |
+| One | Negative | 262 | 56,876 | 48 |
+| Two | Positive | 96,494 | 1,150,639 | 18,243 |
+| Two | Negative | 11,156 | 1,252,039 | 2,181 |
+
+The [open single-premise questions](audit/single-open.csv) give
+conditional evidence for the *counterexample* assignment. For the 230
+positive conclusions, there are 135 with evidence on both sides under
+different assumptions, 40 with a conditional counterexample alone, 15
+with a conditional exclusion alone and 40 with neither. For positive
+conclusions from two premises the corresponding counts are 3,771,
+1,381, 950 and 12,141.
+
+The status `both conditional` does not certify independence. For
+example, counterexamples assuming a measurable cardinal need an
+existence hypothesis with no relative consistency proof here.
+An open entry asks for a proof or an example. Some could be settled
+by identifying another property of a known space. Only questions
+investigated individually are candidates for the problem catalogue.
+
+## Projected theory
+
+The [DIMACS file](audit/projection.cnf) gives each property ID on a
+comment line beside its variable number. A positive integer asserts the
+property, a negative integer denies it, and zero ends the disjunction.
+All 536 clauses must hold. The listed clauses are prime implicates,
+and removing any one enlarges the set of models. Their conjunction
+captures every consequence of the counting theory on these coordinates.
+
+| Compact | Hausdorff | Admitted by the clauses |
+| --- | --- | ---: |
+| Yes | Yes | 520 |
+| Yes | No | 533,364 |
+| No | Yes | 164,865,670 |
+| No | No | 1,336,252,915 |
+| **Total** | | **1,501,652,469** |
+
+Of these, [1,041 profiles](audit/witnesses.csv) have complete witnesses.
+The [compact Hausdorff table](audit/slice.csv) lists all 520 candidates
+in the first line and gives a witness for each of the 47 realised profiles.
+The other 473 are open in this calculation. A partial profile cannot
+supply an example for an arbitrarily chosen completion. The open
+assignments across all four lines are specified exactly by the CNF
+with the complete profiles removed.
+
+## Checking and reproducing the results
+
+The audit uses the [pair search](../../../src/topology_by_example/pair_coverage.py)
+together with the [counting theory](../../../src/topology_by_example/profile_dag.py).
+It takes consequences at every step of a construction. For $P \land Q \Rightarrow R$
+it intersects the witnesses for $P$, $Q$ and $\neg R$, so all three
+signs must hold on one space. If there is no witness, it checks whether
+the three signs together contradict the theory. The follow-up searches
+for conditional evidence, keeping distinct consistency hypotheses separate.
+
+The [projection](../../../src/topology_by_example/sat_projection.py)
+forgets one variable at a time. If its incident clauses are $x\lor A_i$
+and $\neg x\lor B_j$, the remaining assignment extends precisely when
+every $A_i\lor B_j$ holds. This also works when one list is empty.
+Removing redundant clauses along the way preserves the set of extensions.
+The tool checks the final clauses against the original theory with
+a second solver. It enumerates the compact Hausdorff assignments from
+each formula and compares them. As a further check, counting directly
+with pyganak on the original variables and counting on the reduced
+formula gave the same numbers in all four cases.
+
+From the repository root, after the usual catalogue checks, run
+
+```sh
+uv run python -m topology_by_example.implication_audit \
+  --properties notes/property-expansion/properties.txt \
+  --recipes notes/property-expansion/sat/recipes.txt \
+  --split compact t2 --out work/recent-audit
+```
+
+This also produces `signed-pairs.csv` with all four signs for every pair,
+`open.csv` with the conditional evidence for every outstanding implication,
+and a witness index. To find a space refuting an implication, request
+the premises and the negation of the conclusion. For instance,
+
+```sh
+uv run python -m topology_by_example.implication_audit \
+  --out work/recent-audit --example sigma-discrete-base '~para-lindelof'
+```
+
+returns the Sierpiński levels. The index contains only unconditional
+profiles. Consult [cases.csv](audit/cases.csv) for examples obtained by
+splitting on a hypothesis and its negation. For a faster calculation use
+`--zfc-only` to omit this follow-up, or compute just the projection with
+
+```sh
+uv run python -m topology_by_example.sat_projection \
+  --properties notes/property-expansion/properties.txt \
+  --split compact t2 --out work/recent-audit/projection.cnf
+```
+
+The [research log](research.md) gives earlier counts on the pair theory
+alone. Relative to its fourth calculation, the counting theory adds the
+incompatibility of quasi-H-closedness, a Cantor set and a real vector
+topology. The case splits supply a further 16 counterexamples.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.

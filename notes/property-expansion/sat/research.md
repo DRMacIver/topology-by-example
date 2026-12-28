@@ -99,5 +99,62 @@ provided a further 39 counterexamples across the audit.
 The compiled catalogue checked 62,359 claims. The comparison of signed
 catalogue problems again found no additional resolutions.
 
+## Compact spaces and the Katětov extension
+
+There are now 72,571 profiles. The two additional named spaces are a
+left-ray refinement of a set of reals and copies of the Golomb space
+joined along the even integers. The ten additional constructions use
+the Katětov extension. For instance, starting with the Golomb space
+gives a locally countable, superconnected H-closed space.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,893 | 232 |
+| Two, positive conclusion | 96,446 | 1,148,325 | 20,605 |
+| Two, negative conclusion | 11,100 | 1,251,918 | 2,358 |
+
+Twelve positive pairs remain impossible. These three checkpoints all
+use the pair audit for comparability. The projection below uses the
+full counting theory, which also includes checked finite-space clauses
+and obstructions from operators.
+
+With compactness and Hausdorffness both assumed, 586 assignments to the
+81 properties survive, down from 932. Complete profiles of known spaces
+give 44 distinct assignments, up from 26. Among the restrictions used here
+are countable tightness for compact Hausdorff spaces with a small diagonal,
+ω-resolvability for crowded locally compact Hausdorff spaces and finiteness
+for sequentially pseudocompact functionally Hausdorff F-spaces.
+
+Of the remaining candidates, 216 have a small diagonal and are
+nonmetrizable. Any example in this group would answer TBE-OP-0041
+negatively. Its positive answer under CH already had credit. The
+catalogue notes now explain that adding countable tightness leaves
+the whole question. The signed catalogue comparison was unchanged,
+and the compiled catalogue checked 62,428 claims.
+
+## Star covers, diagonals and sequence selection
+
+The fourth calculation uses 72,663 profiles, including eight new spaces
+and 84 further constructions. The Sierpiński levels have a σ-discrete
+base and a σ-disjoint base, yet fail to be para-Lindelöf. These give
+the two new one-premise counterexamples. For countable pracompactness
+and a regular Gδ-diagonal together, 50 signed conclusions remain
+unanswered, down from 165. In particular the space must be separable.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,895 | 230 |
+| Two, positive conclusion | 96,494 | 1,150,629 | 18,253 |
+| Two, negative conclusion | 11,155 | 1,252,033 | 2,188 |
+
+Twelve positive pairs remain impossible. The compact Hausdorff
+projection now has 520 candidates, of which 47 are witnessed.
+For example the Franklin compactum is a Δ-space that fails the
+Fréchet–Urysohn property. Of the candidates, 176 would still give
+a nonmetrizable compact Hausdorff space with a small diagonal.
+The new OCA result rules out a sequentially compact example under
+that hypothesis. The signed catalogue comparison found no additional
+resolutions. The compiled catalogue checked 62,531 claims.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2687
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Galway.op2687
+points: 60
+notes: >-
+  Yes in ZFC. Galway Topology Colloquium, Open Problems in Topology II,
+  chapter 63, question 1.5. Curry the function defining the universal
+  to a continuous map G from X × M into the metric space C(K, ℝ).
+  For each nonempty basic open B of M and basic open U of the target,
+  take the interior of the set of points x with G(x, B) contained in U.
+  These form a base by joint continuity and the zero-set condition.
+  For any one m in B, the set lies in the preimage of U under G(·, m),
+  so locally finite layers remain locally finite. Apply Nagata–Smirnov.

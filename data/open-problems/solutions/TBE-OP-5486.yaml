@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5486
+resolution: proved
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedGroups.op5486
+points: 180
+notes: >-
+  A strongly infinite-dimensional Polish abelian group is built by
+  representing the essential closed pairs of the Rubin–Schori–Walsh–Pol
+  space using real homomorphisms. Integer homomorphisms separate points
+  of the group, so the empty set is a dispersion set. Translations on
+  open cosets give countable dense homogeneity by uniform back-and-forth.

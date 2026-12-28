@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4236
+resolution: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StarInd.op4236
+points: 60
+notes: >-
+  Prove the stronger property C by induction on the small inductive
+  dimension of closed sets. Enumerate neighbourhoods of lower boundary
+  rank separately on the clopen components of each star-finite cover.
+  The tail of the cover sequence handles these boundaries by induction.
+  On the closed remainder the first successful label gives a clopen
+  partition, which expands disjointly inside the first open cover by
+  collectionwise normality. Apply the existing binary screening theorem
+  for weak infinite dimension.

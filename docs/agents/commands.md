@@ -52,6 +52,9 @@ uv run python -m topology_by_example.property_clamp --at-fixed-size N        # c
 uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
 uv run tools/theory_pipeline.py update --audit         # recheck harvested rules, replay proofs and compare with cold SAT
 uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
+uv run python -m topology_by_example.implication_audit --properties notes/property-expansion/properties.txt --recipes notes/property-expansion/sat/recipes.txt --split compact t2 --out work/recent-audit
+uv run python -m topology_by_example.implication_audit --out work/recent-audit --example sigma-discrete-base '~para-lindelof'
+uv run python -m topology_by_example.sat_projection --properties notes/property-expansion/properties.txt --split compact t2 --out work/recent-audit/projection.cnf
 uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw textbook imports under lean/Textbooks/
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner

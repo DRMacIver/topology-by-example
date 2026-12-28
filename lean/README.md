@@ -98,6 +98,31 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   and `DeltaSetSpaceCopies` apply these criteria to the extensions.
 * `Spaces/OrdinalDiscreteCovers`, `ClosedIncidenceCycles`, `ThreeColourDelta`
   and `ArithProgSuperconnected` supply individual examples.
+* `Theorems/SmallDiagonalScattered`, `SmallDiagonalCH`,
+  `SmallDiagonalPiWeight` and `SmallDiagonalTight` study condensation
+  points, small separating families, ccc images and countable tightness.
+* `Theorems/CompactOmegaResolvable`, `SequentialFSpaces` and
+  `AlmostPCountability` give disjoint dense sets and restrictions on
+  continuous images. `Spaces/RemainderAlmostP` treats the remainder of ℕ.
+* `Theorems/SmallQSpaces`, `PracompactQSpaces`, `DoorSigmaDiscrete` and
+  `WeaklySigmaDiscreteParacompact` give cardinal and covering criteria.
+  `Spaces/CodedLeftRay`, `BaloghSigmaDiscrete` and `DeltaCentres` study
+  the effect of a finer topology or a discrete cover.
+* `Operators/KatetovExtension` and `KatetovTransfers` construct a dense
+  open embedding into a quasi-H-closed space and compare the properties
+  of the two spaces. `Spaces/GolombSheets` joins copies of the Golomb
+  space along the even integers.
+* `Theorems/SmallDiagonalOCA`, `SmallDiagonalBetaNat`, `TightAlmostP` and
+  `FeebleDiagonalConsequences` treat the Open Coloring Axiom, copies of βℕ,
+  countable tightness and semiregularization.
+* `Theorems/PracompactCompression`, `PracompactImages`, `LocalCountableBases`
+  and `NodecConvergence` concern images, neighbourhoods and sequence
+  selection. `Spaces/CantorTraceSelections`, `DiscreteSierpinskiLevels`,
+  `StationaryLadders` and `FranklinDiscreteCovers` apply these tests or
+  separate the properties.
+* `Spaces/CofiniteRowLimits`, `CofiniteRowExamples`, `CofiniteRowProperties`,
+  `SequenceIncidence` and `ExclusionFamilies` give examples for star covers,
+  base multiplicity and compact-boundedness.
 
 ### Quadratic dynamics and plane continua
 
