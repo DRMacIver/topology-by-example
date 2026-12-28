@@ -3,23 +3,23 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11708,
+  "total_problems": 11709,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5569,
+      "B": 5570,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 896,
-      "Type A (ZFC)": 10697,
+      "Type A (ZFC)": 10698,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4867,
+      "literature": 4868,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 637,
       "Wave 1 (OPIT I & II)": 1177,
       "Wave 3 (Monographs)": 1028,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1389
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1384
+        "count": 1385
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 15
+        "count": 16
       }
     }
   },
@@ -12441,7 +12441,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 19 (general), p. 13",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023). TBE-OP-0683 is equivalent to the negation of this statement. The Invariant Ideal Axiom implies a positive answer (Theorem 36 of the source); this is not formalised here.",
       "rank": 323,
       "id": "TBE-OP-0323"
     },
@@ -22678,8 +22678,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 18, p. 12",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "The equivalence with the negation of TBE-OP-0323 holds in ZFC.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0323, by the characterisation in Corollary 7 (p. 31) of Hrušák and Shibakov: a countable sequential Hausdorff topological group is Fréchet–Urysohn exactly when it contains no closed copy of the fan. By their Theorem 36 the Invariant Ideal Axiom implies that every precompact sequential group is Fréchet–Urysohn, so under that axiom there is no such group.",
       "rank": 683,
       "id": "TBE-OP-0683"
     },
@@ -55406,7 +55406,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 1, p. 4",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "False for Hausdorff factors, by two quotients of Vaughan’s space. Hausdorff is the standing assumption on p. 30 of Hrušák and Shibakov, QAGT 41(1), 2023. The remark before Question 1, that products of countably compact sequential spaces are sequential, also fails at this generality, so regularity may have been intended. The version for regular factors is TBE-OP-11759.",
       "rank": 1840,
       "id": "TBE-OP-1840"
     },
@@ -172249,7 +172249,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000001110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Impossible by the finiteness theorem for compact Hausdorff spaces with finitely many orbits and abelian periodic homeomorphism group. Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
       "rank": 6031,
       "id": "TBE-OP-6078",
       "difficulty": "D3"
@@ -172277,7 +172277,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000001111000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty. Impossible, by equivalence with TBE-OP-6078.",
       "rank": 6032,
       "id": "TBE-OP-6079",
       "difficulty": "D3"
@@ -172305,7 +172305,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000101110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Impossible by the same finiteness theorem as TBE-OP-6078, which does not require separability. Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
       "rank": 6033,
       "id": "TBE-OP-6080",
       "difficulty": "D3"
@@ -172333,7 +172333,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000101111000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty. Impossible, by equivalence with TBE-OP-6080.",
       "rank": 6034,
       "id": "TBE-OP-6081",
       "difficulty": "D3"
@@ -172361,7 +172361,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001010001110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A singleton orbit would give the fixed points. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A singleton orbit would give the fixed points. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty. Impossible, by equivalence with TBE-OP-6078.",
       "rank": 6035,
       "id": "TBE-OP-6082",
       "difficulty": "D3"
@@ -172417,7 +172417,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001010101110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A singleton orbit would give the fixed points. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A singleton orbit would give the fixed points. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty. Impossible, by equivalence with TBE-OP-6080.",
       "rank": 6037,
       "id": "TBE-OP-6084",
       "difficulty": "D3"
@@ -335725,7 +335725,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 39,
+      "lean_line": 40,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
       "domain": "cp-theory-function-spaces",
@@ -335758,7 +335758,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 48,
+      "lean_line": 49,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
       "domain": "set-theoretic-topology",
@@ -335790,7 +335790,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 59,
+      "lean_line": 60,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Reducing 2^c in the countable-compactness test for products of families",
       "domain": "set-theoretic-topology",
@@ -335824,7 +335824,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 69,
+      "lean_line": 70,
       "wave": "Core",
       "title": "Countably paracompact normal space with a Dowker square in ZFC",
       "domain": "general-ordered-topology",
@@ -335857,7 +335857,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 76,
+      "lean_line": 77,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
       "domain": "set-theoretic-topology",
@@ -335888,7 +335888,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 104,
+      "lean_line": 105,
       "wave": "Wave 3 (Monographs)",
       "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
       "domain": "set-theoretic-topology",
@@ -335924,7 +335924,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 116,
+      "lean_line": 117,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
       "domain": "continua-dimension",
@@ -335956,7 +335956,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 126,
+      "lean_line": 127,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Metrizable spaces with trdim having no compactification with trind",
       "domain": "continua-dimension",
@@ -335987,7 +335987,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 142,
+      "lean_line": 143,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Compactness from alpha-normality of all powers",
       "domain": "general-ordered-topology",
@@ -336019,7 +336019,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 195,
+      "lean_line": 196,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Quasi-bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336053,7 +336053,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 202,
+      "lean_line": 203,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336086,7 +336086,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 210,
+      "lean_line": 211,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
       "domain": "general-ordered-topology",
@@ -336119,7 +336119,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableVietorisSelectionClopenPiBase",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 219,
+      "lean_line": 220,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Clopen π-bases of metrizable spaces with a Vietoris selection",
       "domain": "continua-dimension",
@@ -336152,7 +336152,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalManifoldEqualDimLargeIndGtNFromTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 229,
+      "lean_line": 230,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Normal n-manifold with dim(M) = Ind(M) > n for n at least 2",
       "domain": "continua-dimension",
@@ -336184,7 +336184,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NonstabilizingIntersectionCollapsesContinuum",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 244,
+      "lean_line": 245,
       "wave": "Wave 3 (Monographs)",
       "title": "Collapse of the continuum by nonstabilising intersections of ideals",
       "domain": "selection-principles-reals",
@@ -336212,6 +336212,36 @@
       "literature_search": "The source was read and one web search in December 2026 found no answer in ZFC.",
       "difficulty": "D4",
       "difficulty_reason": "The argument for nonproperness covers only countably many ground model reals at a time, which suffices for a collapse only under CH."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HrusakShibakovRegularSequentialCOmegaFiniteProducts",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 261,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Finite productivity of regular sequential c_ω-spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is the product X × Y of any two regular Hausdorff sequential c_ω-spaces a sequential c_ω-space?",
+      "standing_assumptions": [
+        "Regular Hausdorff sequential spaces"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 1, p. 4 (regular variant; follow-up to TBE-OP-1840)",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Follow-up to TBE-OP-1840, which fails for Hausdorff factors. The counterexample there uses quotients that are not both regular.",
+      "rank": 11712,
+      "id": "TBE-OP-11759",
+      "follow_up_to": "TBE-OP-1840",
+      "literature_search": "The source was read and two web searches in December 2026 found no answer for regular factors; this does not establish that the question is open."
     }
   ],
   "legacy_points": {

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0683
+resolution: equivalent
+equivalent_to: TBE-OP-0323
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialGroupFan.op0683_iff_not_op0323
+points: 180
+notes: >-
+  This formalises a known characterisation. Corollary 7 of Hrušák and Shibakov, QAGT 41(1),
+  2023, p. 31, derived there from results of Nyikos and Tanaka, says that a countable
+  sequential topological group is Fréchet–Urysohn exactly when it contains no closed copy of
+  the sequential fan. In a Fréchet group, translating the rows of a fan to converge to
+  successive terms of one row produces a convergent diagonal. Conversely a failure of the
+  Fréchet property in a sequential group gives an array tending to the identity with no
+  convergent diagonal there. Countability permits thinning the rows to an injective array
+  with no diagonal converging anywhere, giving a closed embedding of the fan. The
+  equivalence does not decide either question.

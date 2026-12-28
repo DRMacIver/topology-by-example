@@ -13,6 +13,7 @@ public import TopologyByExample.OpenProblems.Opit2Ch57To70
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ2
+public import TopologyByExample.OpenProblems.QagtPartQ3
 
 /-!
 # Questions closer to their sources than the settled statements
@@ -253,5 +254,14 @@ def NonstabilizingIntersectionCollapsesContinuum : Prop :=
     ∃ E : ℕ → (ℕ → Bool) → Set (IdealPoset X I),
       (∀ n x y, x ≠ y → ∀ p ∈ E n x, ∀ q ∈ E n y, p.val ∩ q.val ∈ I) ∧
       ∀ x (p : IdealPoset X I), ∃ n, ∃ q ∈ E n x, p.val ∩ q.val ∉ I
+
+/-- Finite productivity of regular sequential `c_ω`-spaces [qagt-v41n1-p29-hrusak, Question 1,
+p. 4 (regular variant); Type A (ZFC)]. Is the product `X × Y` of any two regular Hausdorff
+sequential `c_ω`-spaces a sequential `c_ω`-space? -/
+def HrusakShibakovRegularSequentialCOmegaFiniteProducts : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+    T3Space X → T3Space Y → SequentialSpace X → SequentialSpace Y →
+    QagtPartQ3.IsCOmegaSpace X → QagtPartQ3.IsCOmegaSpace Y →
+    SequentialSpace (X × Y) ∧ QagtPartQ3.IsCOmegaSpace (X × Y)
 
 end TopologyByExample.OpenProblems.SourceVariants
