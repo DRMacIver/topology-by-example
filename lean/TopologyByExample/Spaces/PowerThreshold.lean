@@ -339,4 +339,3 @@ theorem zero_dimensional (J : Type) [Countable J] : ZeroDimensionalSpace (Space 
   exact ⟨_, ⟨hc, isOpen_singleton hm⟩, rfl, singleton_subset_iff.mpr hx⟩
 
 end TopologyByExample.PowerThreshold
-
