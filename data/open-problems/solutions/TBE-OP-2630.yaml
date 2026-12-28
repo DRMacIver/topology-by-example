@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2630
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KalendaQSet.op2630
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a the target is a Q-set. If no fiber has interior, every nonempty open set has
+  uncountable image by Baire category. Recursively choose two fresh values on each nonempty
+  basic open set to split the target into two sets with dense preimages. Both preimages are
+  Gδ, a contradiction. This works without perfect meagreness in that model. The ZFC question
+  remains open.

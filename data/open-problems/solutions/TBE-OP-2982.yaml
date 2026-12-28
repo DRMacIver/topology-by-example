@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2982
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSorgenfrey.op2982
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  Under Martin's axiom for σ-centred partial orders together with the failure of CH, every
+  subspace of the Sorgenfrey line of cardinality at most ℵ₁ has perfectly normal countable
+  power. Take the square of a symmetric subspace of size ℵ₁ containing a countable dense
+  set. Its antidiagonal prevents paracompactness, and interleaving coordinates gives perfect
+  normality of its countable power. ZFC existence remains open.

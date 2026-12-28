@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1330
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KalendaQSet.op1330
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  Label the pieces of the proposed partition by distinct points of a Q-set of size ℵ₁ in
+  Model 7a. Every preimage has the Baire property, so the labeling is continuous on a dense
+  Gδ subspace. The local constancy argument for TBE-OP-2630 produces a nonempty relatively
+  open set there in one fiber. Such a fiber cannot be meagre. Positive consistency remains
+  open.

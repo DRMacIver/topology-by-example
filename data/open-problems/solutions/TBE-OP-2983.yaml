@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2983
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSorgenfrey.op2983
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a take the symmetric Sorgenfrey subspace used in TBE-OP-2982. It is paracompact
+  and its countable power is perfectly normal by simultaneous control of the lower endpoints
+  of boxes. The power contains a closed copy of the nonparacompact square. ZFC existence
+  remains open.
