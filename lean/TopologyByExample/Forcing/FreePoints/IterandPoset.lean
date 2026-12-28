@@ -26,8 +26,8 @@ and the power set of `ω₁` injects into `κ`.
 * `fams_all`: the table of all point families.
 * `exists_order_all`: the copy.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -169,35 +169,35 @@ theorem fms_small {X : ZFSet.{u}} (hX : X ∈ V) (hXs : X ⊆ Sm) : fms V X ⊆ 
   obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp (h1 hz)
   exact ZFSet.pair_mem_prod.mpr ⟨h b hb ξ hξ A hA hz, hA⟩
 
-/-- The hereditary elements of the poset for all point families inject into `κ`. -/
-theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.pair a b ∈ κ)
-    (hpw : HasInjectionIn V (powersetIn V (aleph1In V)) κ) {J : ZFSet.{u}}
-    (S : Setting V (allFams V) (allPoints V) (allCovers V) J) :
+/-- The hereditary elements of the poset inject into `κ` if the indices
+are small and the cover table consists of pairs of indices and reals. -/
+theorem code_inject_of_small (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.pair a b ∈ κ)
+    (hpw : HasInjectionIn V (powersetIn V (aleph1In V)) κ) {X τ φ J : ZFSet.{u}}
+    (S : Setting V X τ φ J) (hXs : X ⊆ Sm) (hcover : φ ⊆ ZFSet.prod X (realsIn V)) :
     HasInjectionIn V (tc ({code S.poset} : ZFSet.{u})) κ := by
   obtain ⟨l, hl, hr, hω, hSm, hlt⟩ := exists_large hκ hpair hpw
   have hH {a : ZFSet.{u}} (ha : a ∈ V) (h : a ⊆ Sm) : a ∈ heredCardLtIn V l :=
     subset_mem_heredCardLtIn_of_mem hl hr.1 ha hSm h
   have hp {a b : ZFSet.{u}} (ha : a ∈ heredCardLtIn V l) (hb : b ∈ heredCardLtIn V l) :
       ZFSet.pair a b ∈ heredCardLtIn V l := pair_mem_heredCardLtIn hl hr hω ha hb
-  have hX := allFams_mem (V := V)
-  have hXs := allFams_small hCH
+  have hX := S.fams.index_mem
   have hfs := fms_small hCH hX hXs
   have hR := reals_small hCH
   have hR2 := small_rlsq hCH
-  have hτ : allPoints V ⊆ Sm := fun z hz ↦ by
-    obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+  have hτ : τ ⊆ Sm := fun z hz ↦ by
+    obtain ⟨ξ, hξ, t, ht, rfl⟩ := ZFSet.mem_prod.mp (S.fams.points_sub hz)
     exact small_pair (hXs hξ) (small_trans hR2 ht)
-  have hφ : allCovers V ⊆ Sm := fun z hz ↦ by
-    obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+  have hφ : φ ⊆ Sm := fun z hz ↦ by
+    obtain ⟨ξ, hξ, t, ht, rfl⟩ := ZFSet.mem_prod.mp (hcover hz)
     exact small_pair (hXs hξ) (small_trans hR ht)
-  have hb : bxs V (allFams V) ⊆ Sm := fun b hb ↦ by
+  have hb : bxs V X ⊆ Sm := fun b hb ↦ by
     obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff (prod_mem hX realsIn_mem)).mp hb
     refine small_countable (trans (bxs_mem hX) hb)
       (isCountableIn_of_isFiniteIn (trans (bxs_mem hX) hb)
         ((mem_finSubsetsIn (prod_mem hX realsIn_mem)).mp hb).2.2) (h1.trans fun z hz ↦ ?_)
     obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
     exact small_pair (hXs hξ) (small_trans hR hA)
-  have hpars : pars V (allFams V) (allPoints V) (allCovers V) J ∈ heredCardLtIn V l :=
+  have hpars : pars V X τ φ J ∈ heredCardLtIn V l :=
     hp (hp (hp (hH hX hXs) (hH S.fams.points_mem hτ)) (hp (hH S.fams.cover_mem hφ)
       (hH S.ideal.mem (S.ideal.sub.trans hfs)))) (hp (hp (hH realsIn_mem fun _ h ↦ small_trans hR h)
         (hH rlsq_mem fun _ h ↦ small_trans hR2 h)) (hH (bxs_mem hX) hb))
@@ -210,14 +210,16 @@ theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.
     rw [eq_mk hp]
     exact ZFSet.pair_mem_prod.mpr ⟨small_pair (small_countable h3 h5 (h4.trans hτ))
       (small_countable h6 h8 fun O hO ↦ hfs (mem_proms.mp (h7 hO)).1), ZFSet.mem_singleton.mpr rfl⟩
-  have hle : S.poset.le ∈ heredCardLtIn V l := subset_mem_heredCardLtIn_of_mem hl hr.1
-    S.poset.le_mem (prod_mem_heredCardLtIn hl hr hω hP hP) S.poset.le_subset
-  have ho := heredCardLtIn_isTransitive hl hr.1 _ hP S.poset.one_mem_P
-  have hn (n : ℕ) : zfNat.{u} n ∈ heredCardLtIn V l :=
-    heredCardLtIn_isTransitive hl hr.1 _ (omega_mem_heredCardLtIn hl hr.1 hω) (zfNat_mem_omega n)
-  exact hlt _ (singleton_mem_heredCardLtIn hl hr hω (insert_mem_heredCardLtIn hl hr hω
-    (hp (hn 0) hP) (insert_mem_heredCardLtIn hl hr hω (hp (hn 1) hle)
-      (singleton_mem_heredCardLtIn hl hr hω (hp (hn 2) ho)))))
+  exact tc_injection hl hr hω hlt hP
+
+/-- The hereditary elements of the poset for all point families inject into `κ`. -/
+theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.pair a b ∈ κ)
+    (hpw : HasInjectionIn V (powersetIn V (aleph1In V)) κ) {J : ZFSet.{u}}
+    (S : Setting V (allFams V) (allPoints V) (allCovers V) J) :
+    HasInjectionIn V (tc ({code S.poset} : ZFSet.{u})) κ :=
+  code_inject_of_small hCH hκ hpair hpw S (allFams_small hCH) fun _ h ↦ by
+    obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp h
+    exact ZFSet.pair_mem_prod.mpr ⟨hξ, ht⟩
 
 end Size
 

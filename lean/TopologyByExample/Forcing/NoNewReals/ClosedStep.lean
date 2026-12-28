@@ -100,7 +100,7 @@ theorem ChainIter.fusion_of_unions (h : ChainIter S o) (hT : IsStationaryIn M.ca
     simpa [hC] using hl)
   refine ⟨θ, K, hK, fun x hx ↦ hlK x (.tail _ hx), fun c hc ↦ ?_⟩
   rcases hs c hc with hf | hu
-  · exact hf θ K
-  · exact hu.extendsFilters h.top hKT (he θ K hK (hlK C (.head _)))
+  · exact .inl (hf θ K)
+  · exact .inl (hu.extendsFilters h.top hKT (he θ K hK (hlK C (.head _))))
 
 end TopologyByExample.Forcing.NoNewReals

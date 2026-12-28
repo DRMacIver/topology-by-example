@@ -53,8 +53,11 @@ theorem exists_ctx (hS : FusionIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l,
             powersetIn_mem hKM, hc])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hXl
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := hXl
-  obtain ⟨n, hn⟩ := exists_tower hX.mem hX.regular hX.large S.κ_mem S.κ_ord hKM hK.elem.2.1
+  obtain ⟨m, hm⟩ := exists_tower hX.mem hX.regular hX.large
+    (succ_ordinal_mem (succ_ordinal_mem S.κ_mem))
+    (ZFSet.isOrdinal_succ (ZFSet.isOrdinal_succ S.κ_ord)) hKM hK.elem.2.1
     (hX.hered h₅) hX.elem.1 hX.elem.2.1 hX.elem.2.2.1
+  obtain ⟨n, hn⟩ := PairTower.of_tower S.κ_mem S.κ_ord hK h₅ hm
   exact ⟨θ₀, θ, K, X, n, ⟨hS.toChainIter, hf,
     ⟨hK, hKl _ (by simp), hKl _ (by simp), hK.hered (hKl _ (by simp)),
     hKl _ (by simp), hKl _ (by simp)⟩, hn, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩,
@@ -167,11 +170,16 @@ theorem FusionIter.noNew (hS : FusionIter S o) (ha : a ∈ insert κ κ) : NoNew
     hS.step a ha θ₀ θ K X n hC haK ∅ h0 (empty_stage S) (ZFSet.empty_subset _)).noNew
 
 /-- If all first models work, no stationary choice of the first model is needed. -/
-theorem ChainIter.fusion_of_uniform (hS : ChainIter S o)
-    (h : ∀ c (hc : c ∈ κ), ∀ θ K, ExtendsFilters S o θ K hc) : FusionIter S o := by
+theorem ChainIter.fusion_of_steps (hS : ChainIter S o)
+    (h : ∀ c (hc : c ∈ κ), ∀ θ K, ExtendsAt S o θ K hc) : FusionIter S o := by
   refine ⟨hS, fun l hl ↦ ?_⟩
   obtain ⟨θ, K, hm, hk⟩ := exists_model_list l hl
   exact ⟨θ, K, hm, hk, fun c hc ↦ h c hc θ K⟩
+
+/-- It also suffices to have the one-model criterion at every step. -/
+theorem ChainIter.fusion_of_uniform (hS : ChainIter S o)
+    (h : ∀ c (hc : c ∈ κ), ∀ θ K, ExtendsFilters S o θ K hc) : FusionIter S o :=
+  hS.fusion_of_steps fun c hc θ K ↦ .inl (h c hc θ K)
 
 /-- In the homogeneous tree iteration, every first model suffices. -/
 theorem TreeIter.fusion (hS : TreeIter S o) : FusionIter S o :=

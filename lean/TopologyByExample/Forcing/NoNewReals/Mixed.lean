@@ -81,7 +81,8 @@ theorem noNew_mix_tree (A : CSIterSpec M κ) (hI : I ∈ M.carrier)
       refine ⟨fun G hG ↦ ?_, .inl fun _ _ ↦ htree.extendsFilters hξ⟩
       rw [htree.eval hξ G hG]
       exact chainProper_treePoset
-  have hc : ChainIter S o := ⟨ht, hp, fun ξ hξ ↦ (hstage ξ hξ).1⟩
+  have hc : ChainIter S o :=
+    ⟨ht, hp, fun ξ hξ G hG ↦ ChainMasters.withParams ((hstage ξ hξ).1 G hG).masters⟩
   exact (hc.fusion_of_unions hT R fun ξ hξ ↦ (hstage ξ hξ).2).noNew (ZFSet.mem_insert _ _)
 
 end TopologyByExample.Forcing.NoNewReals

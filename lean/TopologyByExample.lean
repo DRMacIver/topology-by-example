@@ -4251,6 +4251,7 @@ public import TopologyByExample.Cardinals.UnionsOfImages
 public import TopologyByExample.Cardinals.WeakCoverDegrees
 public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
+public import TopologyByExample.Forcing.CompactChains.Result
 public import TopologyByExample.Forcing.DenseChains.Bridge
 public import TopologyByExample.Forcing.FanGuides.Bridge
 public import TopologyByExample.Forcing.FanGuides.Concrete
@@ -4264,6 +4265,7 @@ public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.MartinPoints.Models
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
+public import TopologyByExample.Forcing.PointChains.Result
 public import TopologyByExample.Forcing.RandomFree.Models
 public import TopologyByExample.Forcing.RankedSplitting.Bridge
 public import TopologyByExample.Forcing.SelfTree.Model

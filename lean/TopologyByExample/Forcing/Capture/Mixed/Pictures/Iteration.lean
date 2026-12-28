@@ -70,7 +70,9 @@ theorem CaptureLift.Marking.common (hr : CaptureLift.Marking R) :
 of old sets. The guide and the family may vary with the stage and the generic. -/
 theorem CaptureMarks.noNew_of_guided (ht : TopName S o) (hp : CSIterAllProper M S)
     (hm : Supplies S Guided) : NoNew (full S) := by
-  have h : ChainIter S o := ⟨ht, hp, fun c hc G hG ↦ (hm.stage c hc G hG).chainProper⟩
+  have h : ChainIter S o :=
+    ⟨ht, hp, fun c hc G hG ↦
+      ChainMasters.withParams (hm.stage c hc G hG).chainProper.masters⟩
   refine FusionIter.noNew (h.fusion_of_uniform ?_) (ZFSet.mem_insert _ _)
   intro c hc θ K
   have hs : UniformStage S o c Further := by

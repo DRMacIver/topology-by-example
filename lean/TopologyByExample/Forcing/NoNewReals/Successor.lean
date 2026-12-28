@@ -32,12 +32,40 @@ open TransitiveModel CSIter PPointLimit TreePoset
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ T N K X a b c d o p q r s t v w x y : ZFSet.{u}}
 
+/-- Existence of generic extensions for chains. The order need only be a
+preorder and may be used as a parameter in each model. -/
+@[expose] def ChainMasters {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
+  ∀ {θ T p}, IsChain V θ T → (∃ N, N ∈ T) → (∀ N ∈ T, Q.P ∈ N) →
+    (∀ N ∈ T, Q.le ∈ N) → p ∈ Q.P → (∀ N ∈ T, p ∈ N) →
+      ∃ q, Q.Le q p ∧ ∀ N ∈ T, IsNGenericIn V Q N q
+
+theorem ChainProper.masters {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    (h : ChainProper Q) : ChainMasters Q :=
+  fun hT hne hP _ ↦ h.master hT hne hP
+
+/-- The chain argument can use parameters available in every lifted model. -/
+@[expose] def ChainMastersWith {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+    (B : ZFSet.{u} → Prop) : Prop :=
+  ∀ {θ T p}, IsChain V θ T → (∃ N, N ∈ T) → (∀ N ∈ T, Q.P ∈ N) →
+    (∀ N ∈ T, Q.le ∈ N) → (∀ N ∈ T, B N) → p ∈ Q.P → (∀ N ∈ T, p ∈ N) →
+      ∃ q, Q.Le q p ∧ ∀ N ∈ T, IsNGenericIn V Q N q
+
+theorem ChainMasters.withParams {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    {B : ZFSet.{u} → Prop} (h : ChainMasters Q) : ChainMastersWith Q B :=
+  fun ht hn hp hl _ ↦ h ht hn hp hl
+
+/-- A lifted model contains the value of every name available from the
+table and the coordinate in each ground model under consideration. -/
+@[expose] def StageParameters (P : ForcingPoset M.carrier) (o c : ZFSet.{u})
+    (G : Set ZFSet.{u}) (N : ZFSet.{u}) : Prop :=
+  ∀ τ, IsName P.P τ → (∀ θ K, Model M.carrier θ K → o ∈ K → c ∈ K → τ ∈ K) → val G τ ∈ N
+
 /-- An iteration with a table of largest conditions and chain proper iterands. -/
 structure ChainIter (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop where
   top : TopName S o
   proper : CSIterAllProper M S
   chain : ∀ c (hc : c ∈ κ) G (hG : IsGeneric (before S hc) G),
-    ChainProper ((csIterStageQ M S hc).eval hG)
+    ChainMastersWith ((csIterStageQ M S hc).eval hG) (StageParameters (before S hc) o c G)
 
 /-- Just the coordinate at `c` must be the tree forcing. -/
 structure TreeStage (S : CSIterSpec M κ) (o c : ZFSet.{u}) : Prop where
@@ -155,13 +183,13 @@ theorem le_entry (hp : p ∈ (full S).P) (hq : q ∈ (full S).P)
         ⟨t, htG, he⟩
   rwa [val_opairName (show ∅ ∈ G from hG.one_mem), ← Q.eval_le hG] at this
 
-/-- The value of the entry of a local condition belongs to the extension of the submodel. -/
-theorem val_entry_mem (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
+/-- A local entry is equivalent to a representative in the extended model. -/
+theorem exists_val_entry (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
     (hqc : dom q ⊆ insert c c) (hL : Loc S (insert c c) q N c) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (before S hc) G) (hqG : restrict q c ∈ G)
-    (hanti : ∀ x y, ZFSet.pair x y ∈ ((csIterStageQ M S hc).eval hG).le →
-      ZFSet.pair y x ∈ ((csIterStageQ M S hc).eval hG).le → x = y) :
-    val G (entryAt o c q) ∈ genericSubmodel (before S hc) N G := by
+    (hG : IsGeneric (before S hc) G) (hqG : restrict q c ∈ G) :
+    ∃ x ∈ genericSubmodel (before S hc) N G,
+      ((csIterStageQ M S hc).eval hG).Le x (val G (entryAt o c q)) ∧
+      ((csIterStageQ M S hc).eval hG).Le (val G (entryAt o c q)) x := by
   have hcI := ZFSet.mem_insert_of_mem κ hc
   obtain ⟨hC, hCκ, hCc⟩ := pad_args hc S.κ_mem
   obtain ⟨hq, -, -, hL⟩ := hL
@@ -193,7 +221,7 @@ theorem val_entry_mem (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
     (fun w hw hwu _ ↦ hn.1 w hw (hwu.trans hut')) hG huG
   have h₂ := le_entry ho hc hp hq hqc huc hup huq'
     (fun w hw hwu ↦ hn.2 w hw (hwu.trans hut')) hG huG
-  rw [hanti _ _ h₁ h₂]
+  refine ⟨_, ?_, h₂, h₁⟩
   have hpp := pad_le ho hC hCκ hCc hcI hp
   refine (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨entryAt o c p, ?_,
     (csIterStageQ M S hc).B_names _ (entry hpp.mem_left hc (mem_dom_pad_self ho hc)).1, rfl⟩
@@ -204,6 +232,16 @@ theorem val_entry_mem (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
     exact elemSubmodel_apply_mem h.mem h.regular h.elem.2.2 hpN hcN (spec_of hp).2.1 hcd
   · rw [entryAt, ← apply_eq_of_mem ho.func h'.2.2.2]
     exact elemSubmodel_apply_mem h.mem h.regular h.elem.2.2 hoN hcN ho.func (ho.dom_subset hc)
+
+/-- For an antisymmetric order the entry itself belongs to the extended model. -/
+theorem val_entry_mem (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
+    (hqc : dom q ⊆ insert c c) (hL : Loc S (insert c c) q N c) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (before S hc) G) (hqG : restrict q c ∈ G)
+    (hanti : ∀ x y, ZFSet.pair x y ∈ ((csIterStageQ M S hc).eval hG).le →
+      ZFSet.pair y x ∈ ((csIterStageQ M S hc).eval hG).le → x = y) :
+    val G (entryAt o c q) ∈ genericSubmodel (before S hc) N G := by
+  obtain ⟨x, hx, h₁, h₂⟩ := exists_val_entry ho hc h hoN hcN hqc hL hG hqG
+  exact hanti _ _ h₁ h₂ ▸ hx
 
 end Entry
 
@@ -292,7 +330,7 @@ theorem chainProper_treePoset {V : Set ZFSet.{u}} [TransitiveModel V] :
 theorem TreeIter.chainIter (h : TreeIter S o) : ChainIter S o := by
   refine ⟨h.top, h.proper, fun c hc G hG ↦ ?_⟩
   rw [h.eval c hc G hG]
-  exact chainProper_treePoset
+  exact ChainMasters.withParams chainProper_treePoset.masters
 
 /-- Every coordinate of the homogeneous tree iteration is a tree stage. -/
 theorem TreeIter.stage (h : TreeIter S o) (c : ZFSet.{u}) : TreeStage S o c :=
@@ -332,39 +370,48 @@ theorem extends_succ (hS : ChainIter S o) (hP : (full S).P ∈ X) (hl : (full S)
   obtain ⟨Y, hY, hYm⟩ := exists_canonSet P hK (hKl _ (by simp)) (hKl _ (by simp))
     (hKl T (by simp)) hT.countable
   have hC := pad_args hc S.κ_mem
-  obtain ⟨heB, hef⟩ := entry (pad_le hS.top hC.1 hC.2.1 hC.2.2 hcI hq).mem_left hc
+  obtain ⟨heB, -⟩ := entry (pad_le hS.top hC.1 hC.2.1 hC.2.2 hcI hq).mem_left hc
     (mem_dom_pad_self hS.top hc)
-  rw [restrict_pad] at hef
-  set e := entryAt o c q
-  have heM := TransitiveModel.trans Q.B_mem heB
   have hvY {G} (hG : IsGeneric P G) := val_canonSet hG hYm
   obtain ⟨σ, hσ, hσf, hle, hσR⟩ := exists_master_name Q (hK.trans hY)
     (isName_canonSet hYm) heB hqr fun G hG hqG ↦ by
       have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-      have hQ := hS.chain c hc G hG
+      have hQ : ChainMastersWith (Q.eval hG) (StageParameters P o c G) := hS.chain c hc G hG
       have h1 := aleph1_stage hS.proper hcI hG
       obtain ⟨T', hT', hTm⟩ := exists_chain_extend hG h1 hT (fun N hN ↦ (hst N hN).1)
         (fun N hN ↦ (hst N hN).2.1) (fun N hN ↦ elemSubmodel_empty_mem (hT.model N hN).mem
           (hT.model N hN).regular (hT.model N hN).omega (hT.model N hN).elem.2.2 ⟨_, hcN N hN⟩)
         (fun N hN ↦ (hst N hN).2.2) fun N hN ↦ ⟨_, hqG, hgen N hN⟩
       have hT'Y : val G Y = T' := ZFSet.ext fun x ↦ (hvY hG x).trans (hTm x).symm
-      have heP : val G e ∈ (Q.eval hG).P := by
-        rw [Q.eval_P hG]
-        exact (truth_mem hG heM Q.Q_P_mem (Q.B_names _ heB) Q.Q_P_name).mpr ⟨_, hqG, hef⟩
-      rw [hT'Y]
-      refine hQ.master hT' (by
+      have hne' : ∃ N, N ∈ T' := by
         obtain ⟨N, hN⟩ := hne
-        exact ⟨_, (hTm _).mpr ⟨N, hN, rfl⟩⟩) (fun x hx ↦ by
-          obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
-          have h := hT.model N hN
-          obtain ⟨A, -, hAn, -, -, hA, -, hAv⟩ := twoStep_canonical_QP_name M P Q h.mem h.regular
-            h.omega h.elem (hts N hN).1
-          refine (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨A, hA, hAn, ?_⟩
-          exact hAv G hG) heP ?_
-      intro x hx
+        exact ⟨_, (hTm _).mpr ⟨N, hN, rfl⟩⟩
+      have hmem (x) (hx : x ∈ T') : (Q.eval hG).P ∈ x ∧ (Q.eval hG).le ∈ x := by
+        obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
+        have h := hT.model N hN
+        have hoN : P.one ∈ N := elemSubmodel_empty_mem h.mem h.regular h.omega h.elem.2.2
+          ⟨_, hcN N hN⟩
+        obtain ⟨A, -, hAn, -, -, hA, hAm, hAv⟩ := twoStep_canonical_QP_name M P Q h.mem h.regular
+          h.omega h.elem (hts N hN).1
+        obtain ⟨L, -, -, hLn, hL, hLv⟩ := twoStep_canonical_Qle_name M P Q h.mem h.regular
+          h.omega h.elem (hts N hN).2.1 hoN P.one_mem_P P.le_one hAm hAv
+        rw [mem_genericSubmodel_iff P hG.one_mem, mem_genericSubmodel_iff P hG.one_mem]
+        exact ⟨⟨A, hA, hAn, hAv G hG⟩, ⟨L, hL, hLn, hLv G hG⟩⟩
+      -- A representative from the first model belongs to every later one.
+      obtain ⟨x, hx, hfirst⟩ := hT'.exists_least hne'
       obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
-      exact val_entry_mem hS.top hc (hT.model N hN) (hXN hoX N hN) (hcN N hN) hqc
-        (hL N hN) hG hqG hQ.antisymm
+      obtain ⟨z, hz, hze, -⟩ := exists_val_entry hS.top hc (hT.model N hN) (hXN hoX N hN)
+        (hcN N hN) hqc (hL N hN) hG hqG
+      have hpar (x) (hx : x ∈ T') : StageParameters P o c G x := by
+        obtain ⟨N, hN, rfl⟩ := (hTm x).mp hx
+        intro τ hτ hm
+        exact (mem_genericSubmodel_iff P hG.one_mem).mpr
+          ⟨τ, hm _ _ (hT.model N hN) (hXN hoX N hN) (hcN N hN), hτ, rfl⟩
+      obtain ⟨r, hr, hg⟩ := hQ hT' hne' (fun x hx ↦ (hmem x hx).1)
+        (fun x hx ↦ (hmem x hx).2) hpar hze.mem_left fun x hx' ↦
+          (hfirst x hx').elim (fun he ↦ he.symm ▸ hz) fun h ↦ hT'.subset hx hx' h hz
+      rw [hT'Y]
+      exact ⟨r, hr.trans hze, hg⟩
   have hpair : ZFSet.pair (restrict q c) σ ∈ twoStepP M P Q := mem_twoStepP.mpr ⟨hqr, hσ, hσf⟩
   obtain ⟨hr, hrr, hra⟩ := csIter_succ_insert S hc hsI hpair
   refine ⟨_, insert_le hS.top hc hq hqc hσ hσf hle, hrr, ((mem_stage hsI).mp hr).2,

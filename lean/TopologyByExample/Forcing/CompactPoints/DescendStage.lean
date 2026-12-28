@@ -23,11 +23,11 @@ suppose that `R` has no free sequence of length `ω₁`.
 
 * `descend_totallyProper`, `descend_isPicIn`: the poset of countable sets of points with `z` in
   their closures is totally proper and satisfies the isomorphism condition.
-* `exists_pointSetting`: in the extension by this poset there is a decreasing sequence of length
+* `exists_closed_pointSetting`: in this extension there is a decreasing sequence of length
   `ω₁` of closed sets of points which satisfies all hypotheses of the second step.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -111,18 +111,24 @@ theorem PointList.extend (S : PointList M.carrier R k) {P : ForcingPoset M.carri
     rw [h1, hr]
     exact ⟨E, hsub hE, hEs, hEc.in_larger_model hsub, h⟩
 
+/-- Each level contains every listed point in its closure. -/
+@[expose] def LevelClosed (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : Prop :=
+  ∀ α ∈ aleph1In V, ∀ x ∈ aleph1In V,
+    Adh V R k (ZFSet.sep (fun ξ ↦ At I ξ α) (aleph1In V)) (In k x) → At I x α
+
 /-- **The model after the first step.** Let `R` be a relation of being far with a countably compact
 list of points in a model of the continuum hypothesis, and let `z` be an ultrafilter such that each
 point of the list has a member far from a member of `z`. If there is no free sequence, then the
 extension by the poset of countable sets of points with `z` in their closures has a decreasing
 sequence of closed sets of points as in the definition of `PointSetting`, and all hypotheses of the
 second step on this sequence are satisfied. -/
-theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
+theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     (hz : z ∈ M.carrier) (hzu : IsUltra M.carrier (· ∈ z))
     (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ realsIn M.carrier, In k ξ A ∧
       ∃ a ∈ realsIn M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
     (hG : IsGeneric (descend S hz hzu) G) :
-    ∃ I, PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
+    ∃ I, PointList (M.extend _ hG).carrier R k ∧ LevelClosed (M.extend _ hG).carrier R k I ∧
+      PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
       Close (M.extend _ hG).carrier R k I ∧ Pointed (M.extend _ hG).carrier R k I ∧
         Supplied (M.extend _ hG).carrier R k I := by
   have hP := descend_isCountablyClosed S hz hzu hF
@@ -229,8 +235,12 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     · rw [co_co (sub_omega hW)]
       exact S.symm hA hW hW1
     · exact hdb η (h1 ▸ hη) (h η hηγ)
-  refine ⟨I, hS, countablyClosed_preserves_chIn M _ hP hG hCH, fun H hH hHs hHI ↦ ?_, hpt,
-    fun δ hδ ↦ ?_⟩
+  have hlevel : LevelClosed (M.extend _ hG).carrier R k I := by
+    intro α hα ξ hξ h
+    refine hat.mpr ⟨h1 ▸ hξ, h1 ▸ hα, (adh_iff hr).mp (S'.adh_trans ZFSet.sep_subset ?_ h)⟩
+    exact fun η hη ↦ (adh_iff hr).mpr (hat.mp (ZFSet.mem_sep.mp hη).2).2.2
+  refine ⟨I, S', hlevel, hS, countablyClosed_preserves_chIn M _ hP hG hCH,
+    fun H hH hHs hHI ↦ ?_, hpt, hS.supplied hpt⟩
   · -- a set of points which meets all sets of the sequence
     rw [h1] at hHs hHI
     obtain ⟨D, hD, hDm, hDH⟩ := exists_monotone_relation M _ hG h1M hH
@@ -254,9 +264,17 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
       exact ⟨c, hsub hcM, fun ξ hξ ↦ (hDH ξ (hcs hξ)).mpr ⟨b, hb, hcD ξ hξ⟩,
         hcc.in_larger_model hsub, β, hβ, fun ξ _ hξβ ↦
           S.adh_trans ((mem_closers aleph1In_mem).mp (hG.subset hb)).2.1 hcb (hβb ξ hξβ)⟩
-  · -- a point of a late set shows that a set around it is good
-    obtain ⟨ξ, hξ, hξδ⟩ := hS.exists_at hδ
-    obtain ⟨W, hW, hWξ, hb⟩ := hpt ξ hξ
-    exact ⟨W, hW, PointSetting.good_of_inside hξ hWξ fun α hα ↦ hanti hα hξδ, hb⟩
+
+/-- The point setting with the hypotheses for the second forcing. -/
+theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
+    (hz : z ∈ M.carrier) (hzu : IsUltra M.carrier (· ∈ z))
+    (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ realsIn M.carrier, In k ξ A ∧
+      ∃ a ∈ realsIn M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
+    (hG : IsGeneric (descend S hz hzu) G) :
+    ∃ I, PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
+      Close (M.extend _ hG).carrier R k I ∧ Pointed (M.extend _ hG).carrier R k I ∧
+        Supplied (M.extend _ hG).carrier R k I := by
+  obtain ⟨I, -, -, h⟩ := exists_closed_pointSetting hCH S hz hzu haway hF hG
+  exact ⟨I, h⟩
 
 end TopologyByExample.Forcing.CompactPoints

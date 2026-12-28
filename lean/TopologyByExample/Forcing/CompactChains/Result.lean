@@ -1,0 +1,46 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.CompactChains.Last.Compact
+public import TopologyByExample.Forcing.CompactChains.Last.Splitting
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Crosswalk.AssertDecl
+
+/-!
+# Two free sequence principles under CH and Souslin's hypothesis
+
+Run the paired iteration over a constructible ground model. The last
+model has CH, no Souslin trees, and both principles on far relations.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing.UniverseProfile
+
+open TransitiveModel CompactPoints.Cells
+
+/-- The two principles on far relations hold together with CH and Souslin's hypothesis. -/
+theorem exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn :
+    ∃ N : CTM.{u}, (continuumHypothesis true).Holds N.carrier ∧
+      SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
+  obtain ⟨M, -, hg, -⟩ := exists_ctm_constructible.{u}
+  obtain ⟨b, hb, hl⟩ := exists_pairBook hg
+  obtain ⟨G, hG, -⟩ := exists_generic M
+    (csIterPoset M (iteration hb) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
+  have hch := gchIn_implies_chIn hg
+  obtain ⟨hc, ht⟩ := last_model hb hch hG
+  exact ⟨_, holds_continuumHypothesis hc true (iff_of_true rfl ht),
+    splitting hb hch hl hG, compact hb hch hl hG⟩
+
+assert_standard_axioms exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn
+
+end TopologyByExample.Forcing.UniverseProfile
