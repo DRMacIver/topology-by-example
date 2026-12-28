@@ -147,9 +147,14 @@ theorem Separated.signCover (h : D.Separated P) (hP : P ∈ M) (hMV : M ⊆ V) (
     (hu j (by omega) α) (hv j (by omega) α)
   rw [← sign α hα, ← sign β hβ, he]
 
+/-- Coding along any set of levels for a separated family preserves escapes. -/
+theorem Separated.keepsEscape_levels {T : ZFSet.{u}} (h : D.Separated P) (hP : P ∈ M)
+    (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) : KeepsEscape V (D.poset hMV hT hY) :=
+  poset_keepsEscape_levels hMV hT hY (h.signCover hP hMV hY)
+
 /-- Full-level coding for a separated family preserves escapes. -/
 theorem Separated.keepsEscape (h : D.Separated P) (hP : P ∈ M) (hMV : M ⊆ V) (hY : Y ∈ V) :
     KeepsEscape V (D.poset hMV omega_mem hY) :=
-  poset_keepsEscape hMV hY (h.signCover hP hMV hY)
+  h.keepsEscape_levels hP hMV omega_mem hY
 
 end TopologyByExample.Forcing.CreatureQSet.Params

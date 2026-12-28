@@ -21,8 +21,8 @@ and use the poset of trees with big sets of labels at the levels in the set of t
 is given by one formula in all models. So the properties of the posets of trees give the structure
 which is used in the iteration.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -273,10 +273,10 @@ structure TreeFacts {M : CTM.{u}} (D : Params M.carrier) : Prop where
       ∀ H (hH : IsGeneric (D.poset hN hT hY) H), ∃ Δ ∈ (N.extend _ hH).carrier,
         SplitsAlong T (aleph1In M.carrier) D.x Δ Y
 
-/-- The posets of trees can be used in the iteration. -/
-theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
-    (h : TreeFacts D) : Nonempty (SplittingAlong D) := by
-  obtain ⟨s, hs⟩ := D.exists_guardWidth
+/-- Retain the description so that other properties of these trees can be used. -/
+theorem TreeFacts.exists_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
+    (h : TreeFacts D) {s : ZFSet.{u}} (hs : Width M.carrier D.guardWidth s) :
+    ∃ F : SplittingAlong D, F.E = treeDescribed D hs := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hF := finSeqs_mem_of_mem (M := M.carrier) hω
   have hI (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
@@ -306,6 +306,13 @@ theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
           rw [hct, levels_pair]
           exact hT) H hH
       refine ⟨Δ, hΔ, ?_⟩
-      rwa [hct, levels_pair, indices_pair] at h' }⟩
+      rwa [hct, levels_pair, indices_pair] at h' }, rfl⟩
+
+/-- The posets of trees can be used in the iteration. -/
+theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
+    (h : TreeFacts D) : Nonempty (SplittingAlong D) := by
+  obtain ⟨_, hs⟩ := D.exists_guardWidth
+  obtain ⟨F, -⟩ := h.exists_splittingAlong hs
+  exact ⟨F⟩
 
 end TopologyByExample.Forcing.CreatureTower

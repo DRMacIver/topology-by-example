@@ -30,7 +30,7 @@ open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit
 open RowHitting PartitionTight
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
-  {D : Params M} {p Y N θ E H C X : ZFSet.{u}}
+  {D : Params M} {p T Y N θ E H C X : ZFSet.{u}}
 
 /-- Witnesses for a report can be taken inside the submodel. -/
 theorem Reports.reflect {v i : ZFSet.{u}} (h : Reports C X p v i)
@@ -52,22 +52,22 @@ theorem Reports.reflect {v i : ZFSet.{u}} (h : Reports C X p v i)
 
 /-- Use the larger model only to run the fusion. The outputs at the individual
 steps and the witnesses for all hits stay in the original submodel. -/
-theorem exists_hitting (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V)
-    (hm : Model V θ N) (hCN : D.conds V ZFSet.omega Y ∈ N)
+theorem exists_hitting (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hm : Model V θ N) (hCN : D.conds V T Y ∈ N)
     (hE : E ∈ V) (hne : MeetsSet E ZFSet.omega) (hH : H ∈ V) (hpN : p ∈ N)
-    (hp : D.IsCond ZFSet.omega Y p)
-    (hstep : ∀ S ∈ N, D.IsCond ZFSet.omega Y S → ∀ X ∈ N,
-      X ⊆ ZFSet.prod (D.conds V ZFSet.omega Y) ZFSet.omega →
-      SetTable (D.poset hMV omega_mem hY) E X → ∀ n : ℕ,
+    (hp : D.IsCond T Y p)
+    (hstep : ∀ S ∈ N, D.IsCond T Y S → ∀ X ∈ N,
+      X ⊆ ZFSet.prod (D.conds V T Y) ZFSet.omega →
+      SetTable (D.poset hMV hT hY) E X → ∀ n : ℕ,
       ∀ a ∈ V, a ⊆ aleph1In M → {z | z ∈ a}.Finite → ∃ k, ∀ l ≥ k, ∃ p ∈ N,
-        D.Layer ZFSet.omega Y S a n l p ∧ Got (D.conds V ZFSet.omega Y) X H p) :
-    ∃ q, (D.poset hMV omega_mem hY).Le q p ∧ ∀ X ∈ N,
-      X ⊆ ZFSet.prod (D.conds V ZFSet.omega Y) ZFSet.omega →
-      SetTable (D.poset hMV omega_mem hY) E X → ∀ r, (D.poset hMV omega_mem hY).Le r q →
-        ∃ i ∈ H, ∃ b ∈ N, b ∈ D.conds V ZFSet.omega Y ∧ ZFSet.pair b i ∈ X ∧
-          (D.poset hMV omega_mem hY).Compat r b := by
-  let C := D.conds V ZFSet.omega Y
-  let Q := D.poset hMV omega_mem hY
+        D.Layer T Y S a n l p ∧ Got (D.conds V T Y) X H p) :
+    ∃ q, (D.poset hMV hT hY).Le q p ∧ ∀ X ∈ N,
+      X ⊆ ZFSet.prod (D.conds V T Y) ZFSet.omega →
+      SetTable (D.poset hMV hT hY) E X → ∀ r, (D.poset hMV hT hY).Le r q →
+        ∃ i ∈ H, ∃ b ∈ N, b ∈ D.conds V T Y ∧ ZFSet.pair b i ∈ X ∧
+          (D.poset hMV hT hY).Compat r b := by
+  let C := D.conds V T Y
+  let Q := D.poset hMV hT hY
   let A := ZFSet.sep (fun X ↦ X ⊆ ZFSet.prod C ZFSet.omega ∧ SetTable Q E X) N
   have hC : C ∈ V := hm.trans hCN
   have hN : N ∈ V := hm.elem.1
@@ -105,7 +105,7 @@ theorem exists_hitting (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e'
     exact h
-  obtain ⟨π, hπ, h⟩ := exists_layer_fusion_param hv hMV omega_mem hY hA hΓ
+  obtain ⟨π, hπ, h⟩ := exists_layer_fusion_param hv hMV hT hY hA hΓ
   obtain ⟨θ', N', hm', hs⟩ := PartitionForcing.exists_model (V := V) (xs := [π, N]) (by
     simp only [List.mem_cons, List.not_mem_nil]
     rintro _ (rfl | rfl | h)
@@ -125,14 +125,14 @@ theorem exists_hitting (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V)
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega l, hsC⟩, rfl, _, zfNat_mem_omega l,
       s, hsC, rfl, hsN, hg⟩⟩)
   have hqp : q ⊆ p := hF.zero ▸ hF.sub 0
-  refine ⟨q, (poset_le hMV omega_mem hY).mpr ⟨(mem_conds_of_valid hMV hv).mpr ⟨hqV, hq⟩,
+  refine ⟨q, (poset_le hMV hT hY).mpr ⟨(mem_conds_of_valid hMV hv).mpr ⟨hqV, hq⟩,
     (mem_conds_of_valid hMV hv).mpr ⟨hm.trans hpN, hp⟩, hqp⟩, fun X hXN hX ht r hr ↦ ?_⟩
   obtain ⟨n, -, hn⟩ := hsurj X (ZFSet.mem_sep.mpr ⟨hXN, hX, ht⟩) 0
   obtain ⟨c, hc, hg⟩ := hF.req n
   have he := (isFunction_of_isFunc hf).2 _ _ _ hc hn
   subst c
   obtain ⟨hsN, K, hgot⟩ := hget hg
-  obtain ⟨hrC, -, hrq⟩ := (poset_le hMV omega_mem hY).mp hr
+  obtain ⟨hrC, -, hrq⟩ := (poset_le hMV hT hY).mp hr
   obtain ⟨hrV, hrc⟩ := (mem_conds_of_valid hMV hv).mp hrC
   obtain ⟨v, hvr, -, hvK⟩ := hrc.tree.exists_above (n := K) hrc.ne (by rw [lh_empty]; omega)
   have hrs : r ⊆ T (n+1) := fun _ h ↦ hF.sub _ (hrq h)
@@ -142,8 +142,8 @@ theorem exists_hitting (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V)
   obtain ⟨hbC, hbN⟩ := ZFSet.mem_inter.mp hb
   have hcone := (mem_conds_of_valid hMV hv).mpr
     ⟨subtreeAt_mem hrV (trans hrV hvr), hrc.isCond_cone hvr⟩
-  exact ⟨i, hi, b, hbN, hbC, hbi, _, hcone, (poset_le hMV omega_mem hY).mpr
-    ⟨hcone, hrC, subtreeAt_subset⟩, (poset_le hMV omega_mem hY).mpr
+  exact ⟨i, hi, b, hbN, hbC, hbi, _, hcone, (poset_le hMV hT hY).mpr
+    ⟨hcone, hrC, subtreeAt_subset⟩, (poset_le hMV hT hY).mpr
       ⟨hcone, hbC, fun _ h ↦ hb' (subtreeAt_mono hrs h)⟩⟩
 
 end TopologyByExample.Forcing.CreatureQSet.Params

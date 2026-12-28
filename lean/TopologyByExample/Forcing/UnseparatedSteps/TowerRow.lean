@@ -7,20 +7,32 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Delayed
 public import TopologyByExample.Forcing.ThinSets.Schedule
+public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
+import TopologyByExample.Forcing.CreatureTower.Escape
 import TopologyByExample.Forcing.CreatureTower.Gaps
 import TopologyByExample.Forcing.CreatureTower.Model
 import TopologyByExample.Forcing.HitSystems.SmallTree
+import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Forcing.JointProfiles.OneBoundTower
 import TopologyByExample.Forcing.NoNewReals.Total
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
+import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!
-# Free sequences with Borel's conjecture, a Q-set and a large splitting number
+# Unseparated steps with Borel's conjecture, a Q-set and a large splitting number
 
-In each block reserve the first five stages for the compactness
+In both models the splitting posets use a family with a reserved digit
+for separating indices, so they preserve escapes. The Mathias forcing
+relative to the coideal of the tower also preserves escapes. With a
+Souslin tree use Miller forcing at the remaining stages. For the model
+without a Souslin tree we also obtain three compactness principles.
+
+For this second case, in each block reserve the first five stages for the compactness
 principles and use the subsequent odd stages for Mathias forcing over
 the tower. Splitting tasks at the intervening unreserved even stages
 can then read the previous coordinate. All other stages are totally
@@ -74,18 +86,63 @@ theorem IsFiller.runsTower (hT : IsFiller T) {D : Params M.carrier} (F : Splitti
       isLimitOrdinal_aleph2In.2.2 α hα
     exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ h, hmem⟩
 
-/-- Three compactness principles with Borel's conjecture, a Q-set and large splitting. -/
-theorem exists_qSet_borel_points :
+private theorem tower_steps {S : CSIterSpec M (aleph2In M.carrier)}
+    {E O : ZFSet.{u}} {D : Params M.carrier} {F : SplittingAlong D} {hb : b ∈ M.carrier}
+    (hS : RunsTower S E O) (hGCH : GCHIn M.carrier) (ht : RunsTasks S E F hb)
+    (he : Supplies S fun N Q ↦ TrivialInPowerRows.KeepsEscape N.carrier Q)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) {sh : Bool}
+    (htree : sh ↔ ¬ ExistsBinarySouslinTreeIn (finalModel hG).carrier) :
+    (withQSet false true true false true true false sh).Holds (finalModel hG).carrier ∧
+      ContinuumEqAleph2In (finalModel hG).carrier ∧ OneBoundLocalizationIn (finalModel hG).carrier ∧
+      UnseparatedStepsIn (finalModel hG).carrier := by
+  have hCH := gchIn_implies_chIn hGCH
+  obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ := hS.last_model hGCH ht hG
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  obtain ⟨β, hβ, -, ho⟩ := hS.cofinal _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+  refine ⟨holds_withQSet ?_ htree hQ
+    (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
+    hS.oneBoundLocalizationIn ⟨β, hβ, ho⟩ hS.allPic hCH hG (hS.capturesTower hS.outside hG),
+    unseparatedStepsIn_of_keepsEscape hS.allPic hCH he hG⟩
+  constructor <;> simp [withQSet, withTree, *]
+
+/-- Unseparated steps with a Souslin tree, Borel's conjecture, a Q-set and large splitting. -/
+theorem exists_qSet_borel_tree_steps :
+    ∃ N : CTM.{u}, (withQSet false true true false true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier ∧
+      UnseparatedStepsIn N.carrier := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} false
+  obtain ⟨D, F, hesc⟩ := exists_escaping_tower (M := M) hM.ch
+  obtain ⟨b, hb, hbf, hbs, -⟩ := exists_oddBook_empty (hM.gch rfl)
+  have hT := SplittingAlong.isPartner_miller (M := M)
+  have hA := isEvenPart_towerSpec (M := M)
+  have hf := isFunction_of_isFunc hbf
+  have hS := hA.runsTower (F := F) hb hT hf
+  have ht := (IsEvenPart.follows (M := M) hf).runsTasks (F := F) (T := millerIterSpec M)
+    (A := towerSpec M (evens_mem aleph2In_mem)) hb (evens_mem aleph2In_mem) hbs
+  have he := hesc (evens_mem aleph2In_mem) hb (T := millerIterSpec M)
+    (supplies_miller.mono fun _ _ h ↦ h ▸ RowHitting.rowPreserving_miller.keepsEscape)
+  obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
+  obtain ⟨G, hG, -⟩ := exists_generic M (full (F.iter hb (millerIterSpec M)))
+    (ForcingPoset.one_mem_P _)
+  exact ⟨_, tower_steps hS (hM.gch rfl) ht he hG (iff_of_false Bool.false_ne_true
+    (not_not_intro ⟨W, ground_subset hG hW, hA.preserves_souslin hb hT
+      supplies_miller_preservesSouslin hG hW hWT⟩))⟩
+
+/-- Unseparated steps and three compactness principles under Souslin's hypothesis,
+with Borel's conjecture, a Q-set and large splitting. -/
+theorem exists_qSet_borel_points_steps :
     ∃ N : CTM.{u}, (withQSet false true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier ∧
-      ThinSetPrincipleIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-      SeqCompactPointsFullIn N.carrier := by
+      UnseparatedStepsIn N.carrier ∧ ThinSetPrincipleIn N.carrier ∧
+      SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, hL, hD, -⟩ := exists_ctm_diamondStat.{u}
   have hGCH := gchIn_of_satisfies_axL hL
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B⟩ := FarRelationRows.exists_book M hD
   obtain ⟨b, hb, hf, hlate, hfree⟩ := exists_delayed hGCH
-  obtain ⟨D, ⟨F⟩⟩ := exists_splittingAlong M hGCH
+  obtain ⟨D, F, hesc⟩ := exists_escaping_tower (M := M) hCH
   let S := mix (towerSpec M towerStages_mem) (F.oddSpec hb (ThinSets.schedule B)) towerStages_mem
   have hS : RunsTower S (towerStages M) (towerStages M) :=
     (ThinSets.filler_schedule (B := B)).runsTower F hb hf
@@ -103,16 +160,23 @@ theorem exists_qSet_borel_points :
       exact ⟨β, hβ, hαβ, fun hβ K hK ↦ SameStage.stage
         (.trans (.mix_right _ ho)
           (.trans (.mix_right _ ht) (sameStage_tree_of_free (hfree _ _ hx)))) hΦ hβ hK⟩) hG
-  obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ :=
-    hS.last_model hGCH (hf.runsTasks hb towerStages_mem hlate) hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  obtain ⟨β, hβ, -, ho⟩ := hS.cofinal _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)
-  refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
-    (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
-    hS.oneBoundLocalizationIn ⟨β, hβ, ho⟩ hS.allPic hCH hG (hS.capturesTower hS.outside hG),
-    ThinSets.points hS.allPic hGCH (hS.small_conditions hCH) hG hu⟩
-  constructor <;> simp [withQSet, withTree, *]
+  have he := hesc towerStages_mem hb (T := ThinSets.schedule B)
+    ((ThinSets.filler_schedule (B := B)).total.mono fun _ _ h ↦
+      (RowHitting.TotallyProper.rowPreserving h).keepsEscape)
+  obtain ⟨h, hc, hl, hu'⟩ := tower_steps hS hGCH (hf.runsTasks hb towerStages_mem hlate)
+    he hG (sh := true) (iff_of_true rfl htree)
+  exact ⟨_, h, hc, hl, hu', ThinSets.points hS.allPic hGCH (hS.small_conditions hCH) hG hu⟩
+
+/-- Three compactness principles with Borel's conjecture, a Q-set and large splitting. -/
+theorem exists_qSet_borel_points :
+    ∃ N : CTM.{u}, (withQSet false true true false true true false true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier ∧
+      ThinSetPrincipleIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+      SeqCompactPointsFullIn N.carrier := by
+  obtain ⟨N, h, hc, hl, -, hp⟩ := exists_qSet_borel_points_steps.{u}
+  exact ⟨N, h, hc, hl, hp⟩
+
+assert_standard_axioms exists_qSet_borel_tree_steps
+assert_standard_axioms exists_qSet_borel_points_steps
 
 end TopologyByExample.Forcing.FarQSetRows

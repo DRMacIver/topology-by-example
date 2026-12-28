@@ -32,15 +32,15 @@ open TransitiveModel PartitionForcing PPointLimit PartitionTight RowHitting Triv
 open LaverHitting (choices)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
-  {p Y N θ E H q : ZFSet.{u}}
+  {p T Y N θ E H q : ZFSet.{u}}
 
 namespace CreatureQSet.Params
 
 /-- **Two-sided coding preserves escapes** if finite promises can be covered
 by countably many classes with pairwise consistent signs at all late levels. -/
-theorem poset_keepsEscape {D : Params M} (hMV : M ⊆ V) (hY : Y ∈ V) (hs : D.SignCover V Y) :
-    KeepsEscape V (D.poset hMV omega_mem hY) := by
-  let Q := D.poset hMV omega_mem hY
+theorem poset_keepsEscape_levels {D : Params M} (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hs : D.SignCover V Y) : KeepsEscape V (D.poset hMV hT hY) := by
+  let Q := D.poset hMV hT hY
   by_cases hcount : IsCountableIn V Q.P
   · exact (rowPreserving_of_countable (Q := Q) hcount).keepsEscape
   by_cases hv : D.Valid V
@@ -60,13 +60,18 @@ theorem poset_keepsEscape {D : Params M} (hMV : M ⊆ V) (hY : Y ∈ V) (hs : D.
   swap
   · intro _ _ _ _ hN _ _ hEN
     exact (hE (trans hN.1 hEN)).elim
-  obtain ⟨π, hπ, h⟩ := exists_hit_param hv hMV hY hs hc hE
+  obtain ⟨π, hπ, h⟩ := exists_hit_param hv hMV hT hY hs hc hE
   refine (ProperIteration.rowPreservingOn_of_param (Q := Q) (e := c₀ ∪ c₁) (r := ∅) hinj hπ
     ?_).rowPreservingFor
   intro θ N hm hπN hCN _ _ _ H hH _ hit p hpN hp
-  obtain ⟨q, hq, h⟩ := exists_hitting hv hMV hY hm hCN hE hne hH hpN
+  obtain ⟨q, hq, h⟩ := exists_hitting hv hMV hT hY hm hCN hE hne hH hpN
     ((mem_conds_of_valid hMV hv).mp hp).2 (h θ N hm hπN H hit)
   exact ⟨q, hq, generic_of_tables hm hCN hne hq.mem_left h⟩
+
+/-- The full set of levels is allowed. -/
+theorem poset_keepsEscape {D : Params M} (hMV : M ⊆ V) (hY : Y ∈ V) (hs : D.SignCover V Y) :
+    KeepsEscape V (D.poset hMV omega_mem hY) :=
+  poset_keepsEscape_levels hMV omega_mem hY hs
 
 end CreatureQSet.Params
 

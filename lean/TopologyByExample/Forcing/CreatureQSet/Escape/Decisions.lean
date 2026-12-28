@@ -27,26 +27,27 @@ namespace TopologyByExample.Forcing.CreatureQSet.Params
 open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
-  {D : Params M} {p B Y C X u i Z : ZFSet.{u}} {l n : ℕ}
+  {D : Params M} {p B T Y C X u i Z : ZFSet.{u}} {l n : ℕ}
 
 private def ReliableOn (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V]
-    (Y C X p u B n l i : ZFSet.{u}) : Prop :=
-  ∀ a ∈ B, (∀ t ∈ p, l ⊆ dom t → ∀ α ∈ a, ∃ d ∈ lab p t,
+    (T Y C X p u B n l i : ZFSet.{u}) : Prop :=
+  ∀ a ∈ B, (∀ t ∈ p, l ⊆ dom t → dom t ∈ T → ∀ α ∈ a, ∃ d ∈ lab p t,
     ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y) →
   ∃ L ∈ ZFSet.omega, l ∈ L ∧ ∃ G ∈ powersetIn V (ZFSet.prod D.full ZFSet.omega),
     (∀ t ∈ p, l ⊆ dom t → dom t ∈ L → sectionOf G t ⊆ lab p t ∧
+      (∃ d ∈ sectionOf G t, d ∈ ZFSet.omega) ∧ (dom t ∈ T →
       ZFSet.pair (dom t) (ZFSet.pair n (sectionOf G t)) ∈ D.β ∧
-      ∀ d ∈ sectionOf G t, ∀ α ∈ a, ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y) ∧
+      ∀ d ∈ sectionOf G t, ∀ α ∈ a, ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y)) ∧
     ∀ v ∈ p, dom v = L → u ⊆ v →
       (∀ s ∈ p, u ⊆ s → ∀ d ∈ ZFSet.omega, snoc s d ⊆ v → ZFSet.pair s d ∈ G) →
       Reports C X p v i
 
 private theorem reliableOn_iff (hp : D.IsTree p) :
-    D.ReliableOn V Y C X p u B (zfNat n) (zfNat l) i ↔ D.Reliable V Y C X p u B n l i := by
+    D.ReliableOn V T Y C X p u B (zfNat n) (zfNat l) i ↔ D.Reliable V T Y C X p u B n l i := by
   refine forall₂_congr fun a _ ↦ imp_congr ?_ ?_
   · refine forall₂_congr fun t ht ↦ ?_
     rw [dom_eq (hp.seq ht), zfNat_subset_iff]
-    refine imp_congr_right fun _ ↦ forall₂_congr fun α _ ↦ ?_
+    refine imp_congr_right fun _ ↦ imp_congr_right fun _ ↦ forall₂_congr fun α _ ↦ ?_
     refine ⟨fun ⟨d, hd, hr⟩ ↦ ?_, fun ⟨d, hd, hr⟩ ↦ ⟨_, hd, hr⟩⟩
     obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hd).1
     exact ⟨d, hd, hr⟩
@@ -60,6 +61,7 @@ private theorem reliableOn_iff (hp : D.IsTree p) :
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (hs hd)).1
       exact zfNat_mem_iff.mpr (lt_of_lab hp.sub ht (hs hd))
     rw [and_iff_right hc]
+    refine and_congr_right fun _ ↦ imp_congr_right fun _ ↦ ?_
     refine and_congr_right fun _ ↦ ⟨fun h d hd ↦ h _ hd, fun h d hd ↦ ?_⟩
     obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (hs hd)).1
     exact h d hd
@@ -72,11 +74,11 @@ private theorem reliableOn_iff (hp : D.IsTree p) :
 
 /-- A single parameter provides the reliable sets for all the trees and
 tables in each elementary submodel. -/
-theorem exists_reliable_param (D : Params M) (hMV : M ⊆ V) (hY : Y ∈ V)
+theorem exists_reliable_param (D : Params M) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
     (hC : C ∈ V) (hZ : Z ∈ V) :
     ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N → ∀ p ∈ N, p ∈ C → D.IsTree p →
       ∀ X ∈ N, X ⊆ ZFSet.prod C ZFSet.omega → ∀ B ∈ N, B ∈ Z → ∀ u ∈ N, u ∈ p →
-      ∀ n l, ZFSet.sep (D.Reliable V Y C X p u B n l) ZFSet.omega ∈ N := by
+      ∀ n l, ZFSet.sep (D.Reliable V T Y C X p u B n l) ZFSet.omega ∈ N := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hβ := hMV D.β_mem
   have hE := hMV D.E_mem
@@ -90,7 +92,7 @@ theorem exists_reliable_param (D : Params M) (hMV : M ⊆ V) (hY : Y ∈ V)
   let R (x i : ZFSet.{u}) : Prop := ∃ p ∈ C, ∃ X ∈ A, ∃ B ∈ Z, ∃ u ∈ D.full,
     ∃ n ∈ ZFSet.omega, ∃ l ∈ ZFSet.omega, x =
       ZFSet.pair p (ZFSet.pair X (ZFSet.pair B (ZFSet.pair u (ZFSet.pair n l)))) ∧
-      D.ReliableOn V Y C X p u B n l i
+      D.ReliableOn V T Y C X p u B n l i
   have hR : Definable2 V R := by
     unfold R ReliableOn Reports
     zfdef [definable_snoc]

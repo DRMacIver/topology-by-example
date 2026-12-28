@@ -29,29 +29,29 @@ open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit Row
 open TrivialInPowerRows
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
-  {D : Params M} {S p Y a C E X c₀ c₁ : ZFSet.{u}}
+  {D : Params M} {S p T Y a C E X c₀ c₁ : ZFSet.{u}}
 
 /-- Continuously read all the rows of a table in one strong step. -/
-theorem IsCond.exists_row_step (hS : D.IsCond ZFSet.omega Y S) (hv : D.Valid V)
-    (hMV : M ⊆ V) (hY : Y ∈ V) (hSV : S ∈ V) (hE : E ∈ V) (hX : X ∈ V)
-    (ht : SetTable (D.poset hMV omega_mem hY) E X)
+theorem IsCond.exists_row_step (hS : D.IsCond T Y S) (hv : D.Valid V)
+    (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hSV : S ∈ V) (hE : E ∈ V) (hX : X ∈ V)
+    (ht : SetTable (D.poset hMV hT hY) E X)
     (haV : a ∈ V) (ha : a ⊆ aleph1In M) (haf : {z | z ∈ a}.Finite) (n : ℕ) :
-    ∃ k, ∀ l ≥ k, ∃ p ∈ V, D.Step ZFSet.omega Y S a n l p ∧
-      ReadsRows (D.conds V ZFSet.omega Y) E X p := by
-  let C := D.conds V ZFSet.omega Y
+    ∃ k, ∀ l ≥ k, ∃ p ∈ V, D.Step T Y S a n l p ∧
+      ReadsRows (D.conds V T Y) E X p := by
+  let C := D.conds V T Y
   let R := ZFSet.pairSep (fun m r ↦ ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ E ∧ ZFSet.pair r i ∈ X)
     ZFSet.omega C
-  have hC : C ∈ V := D.conds_mem hMV omega_mem hY
+  have hC : C ∈ V := D.conds_mem hMV hT hY
   have hR : R ∈ V := pairSep_mem (by zfdef) omega_mem hC
   have hd (m) (hm : m ∈ ZFSet.omega) (r) (hr : r ∈ C) : ∃ b ∈ C, b ⊆ r ∧ ZFSet.pair m b ∈ R := by
     obtain ⟨i, hi, hmi, b, hb, hbr, hbi⟩ := ht r hr m hm
-    exact ⟨b, hb, ((poset_le hMV omega_mem hY).mp hbr).2.2,
+    exact ⟨b, hb, ((poset_le hMV hT hY).mp hbr).2.2,
       ZFSet.mem_pairSep.mpr ⟨m, hm, b, hb, rfl, i, hi, hmi, hbi⟩⟩
-  obtain ⟨k, hk⟩ := hS.exists_step hv hMV omega_mem hY hSV haV ha haf n
+  obtain ⟨k, hk⟩ := hS.exists_step hv hMV hT hY hSV haV ha haf n
   refine ⟨k, fun l hl ↦ ?_⟩
   obtain ⟨r, hrV, hr⟩ := hk l hl
   have hrC := (mem_conds_of_valid hMV hv).mpr ⟨hrV, hr.cond⟩
-  obtain ⟨p, hpC, hpr, hpl, hpb, h⟩ := exists_levels_dense hv hMV omega_mem hY hR hd hrC hr.big
+  obtain ⟨p, hpC, hpr, hpl, hpb, h⟩ := exists_levels_dense hv hMV hT hY hR hd hrC hr.big
   obtain ⟨hpV, hp⟩ := (mem_conds_of_valid hMV hv).mp hpC
   refine ⟨p, hpV, hr.trans hp hpr hpl hpb, fun m hm j ↦ ?_⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
@@ -77,18 +77,18 @@ private theorem readsRows_iff (hp : D.IsTree p) :
 
 /-- Use a reading tree in the submodel that offers right labels also
 for the prescribed ordinals outside the submodel. -/
-theorem exists_reader_param (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V) (hE : E ∈ V) :
+theorem exists_reader_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hE : E ∈ V) :
     ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N →
-      ∀ S ∈ N, D.IsCond ZFSet.omega Y S → ∀ X ∈ N,
-        X ⊆ ZFSet.prod (D.conds V ZFSet.omega Y) ZFSet.omega →
-        SetTable (D.poset hMV omega_mem hY) E X → ∀ n : ℕ,
+      ∀ S ∈ N, D.IsCond T Y S → ∀ X ∈ N,
+        X ⊆ ZFSet.prod (D.conds V T Y) ZFSet.omega →
+        SetTable (D.poset hMV hT hY) E X → ∀ n : ℕ,
         ∀ a : ZFSet.{u}, a ⊆ aleph1In M → {z | z ∈ a}.Finite → ∃ k, ∀ l ≥ k, ∃ p ∈ N,
-          D.Layer ZFSet.omega Y S a n l p ∧ ReadsRows (D.conds V ZFSet.omega Y) E X p := by
-  let C := D.conds V ZFSet.omega Y
+          D.Layer T Y S a n l p ∧ ReadsRows (D.conds V T Y) E X p := by
+  let C := D.conds V T Y
   let A := powersetIn V (ZFSet.prod C ZFSet.omega)
   let Γ := ZFSet.pairSep (fun X e ↦ ∃ l ∈ ZFSet.omega, ∃ p ∈ C, e = ZFSet.pair l p ∧
     ReadsRows C E X p) A (ZFSet.prod ZFSet.omega C)
-  have hC : C ∈ V := D.conds_mem hMV omega_mem hY
+  have hC : C ∈ V := D.conds_mem hMV hT hY
   have hA : A ∈ V := powersetIn_mem (prod_mem hC omega_mem)
   have hΓ : Γ ∈ V := by
     refine pairSep_mem ?_ hA (prod_mem omega_mem hC)
@@ -98,12 +98,12 @@ theorem exists_reader_param (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V) (hE 
     unfold Reports
     zfdef
     exact .subtreeAt (.var _) (.var _)
-  obtain ⟨π, hπ, h⟩ := exists_offer_param hv hMV omega_mem hY hA hΓ
+  obtain ⟨π, hπ, h⟩ := exists_offer_param hv hMV hT hY hA hΓ
   refine ⟨π, hπ, fun θ N hm hπN S hSN hS X hXN hX ht n a ha haf ↦ ?_⟩
   have hXA := (mem_powersetIn (prod_mem hC omega_mem)).mpr ⟨hm.trans hXN, hX⟩
   obtain ⟨k, hk⟩ := h θ N hm hπN S hSN hS X hXN hXA n (by
     intro b hbV hb hbf
-    obtain ⟨k, hk⟩ := hS.exists_row_step hv hMV hY (hm.trans hSN) hE (hm.trans hXN)
+    obtain ⟨k, hk⟩ := hS.exists_row_step hv hMV hT hY (hm.trans hSN) hE (hm.trans hXN)
       ht hbV hb hbf n
     refine ⟨k, fun l hl ↦ ?_⟩
     obtain ⟨p, hpV, hp, hr⟩ := hk l hl
@@ -120,18 +120,19 @@ theorem exists_reader_param (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V) (hE 
 
 /-- Every hit required by the submodel can be achieved by a single layer
 in it, even when the finite set of promises is external. -/
-theorem exists_hit_param (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V) (hs : D.SignCover V Y)
+theorem exists_hit_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hs : D.SignCover V Y)
     (hc : Digits c₀ c₁) (hE : c₀ ∪ c₁ ∈ V) :
     ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N → ∀ H : ZFSet.{u},
       (∀ W ∈ N, MeetsSet (c₀ ∪ c₁) W → ∃ i ∈ W, i ∈ H) →
-      ∀ S ∈ N, D.IsCond ZFSet.omega Y S → ∀ X ∈ N,
-        X ⊆ ZFSet.prod (D.conds V ZFSet.omega Y) ZFSet.omega →
-        SetTable (D.poset hMV omega_mem hY) (c₀ ∪ c₁) X → ∀ n : ℕ,
+      ∀ S ∈ N, D.IsCond T Y S → ∀ X ∈ N,
+        X ⊆ ZFSet.prod (D.conds V T Y) ZFSet.omega →
+        SetTable (D.poset hMV hT hY) (c₀ ∪ c₁) X → ∀ n : ℕ,
         ∀ a ∈ V, a ⊆ aleph1In M → {z | z ∈ a}.Finite → ∃ k, ∀ l ≥ k, ∃ p ∈ N,
-          D.Layer ZFSet.omega Y S a n l p ∧ Got (D.conds V ZFSet.omega Y) X H p := by
+          D.Layer T Y S a n l p ∧ Got (D.conds V T Y) X H p := by
   obtain ⟨Z, hZ, hZc, hs⟩ := hs
-  obtain ⟨π, hπ, hread⟩ := exists_reader_param hv hMV hY hE
-  obtain ⟨ρ, hρ, hw⟩ := D.exists_reliable_param hMV hY (D.conds_mem hMV omega_mem hY) hZ
+  obtain ⟨π, hπ, hread⟩ := exists_reader_param hv hMV hT hY hE
+  obtain ⟨ρ, hρ, hw⟩ := D.exists_reliable_param hMV hT hY (D.conds_mem hMV hT hY) hZ
   refine ⟨_, pair_mem hπ (pair_mem hρ hZ), fun θ N hm h H hit S hSN hS X hXN hX ht n a
     haV ha haf ↦ ?_⟩
   obtain ⟨hπN, h⟩ := hm.unpair h
@@ -148,8 +149,7 @@ theorem exists_hit_param (hv : D.Valid V) (hMV : M ⊆ V) (hY : Y ∈ V) (hs : D
   have hW := hw θ N hm hρN p hpN hpC hp.cond.tree X hXN hX B (hm.countable_subset hZN hZc hB)
     hB u (hp.cond.tree.sub_model hm hpN hu) hu n l
   obtain ⟨i, hi, hiH⟩ := hit _ hW (reliable_meets hc hMV (hm.trans hpN) hp.cond hu hul (by omega)
-    (fun t ht h ↦ hp.big _ ht h (zfNat_mem_omega _)) hal hr)
-  exact ⟨i, hiH, (ZFSet.mem_sep.mp hi).2 _ haB
-    (fun t ht h ↦ hp.offers _ ht h (zfNat_mem_omega _))⟩
+    hp.big hal hr)
+  exact ⟨i, hiH, (ZFSet.mem_sep.mp hi).2 _ haB hp.offers⟩
 
 end TopologyByExample.Forcing.CreatureQSet.Params

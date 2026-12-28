@@ -111,10 +111,10 @@ def Got (C X H q : ZFSet.{u}) : Prop :=
   ∃ K : ℕ, ∀ v ∈ q, lh v = K → ∃ i ∈ H, Reports C X q v i
 
 /-- Glue the separate decisions above every node of the starting level. -/
-theorem Layer.glue (h : D.Layer ZFSet.omega Y S a (n + 3) l p)
+theorem Layer.glue (h : D.Layer T Y S a (n + 3) l p)
     (hm : Model V θ N) (hpN : p ∈ N)
-    (hcan : ∀ u ∈ p, lh u = l → ∃ i ∈ H, D.Can V Y C X p u a n l i) :
-    ∃ q ∈ N, D.Layer ZFSet.omega Y S a n l q ∧ Got C X H q := by
+    (hcan : ∀ u ∈ p, lh u = l → ∃ i ∈ H, D.Can V T Y C X p u a n l i) :
+    ∃ q ∈ N, D.Layer T Y S a n l q ∧ Got C X H q := by
   classical
   have hp := h.cond.tree
   unfold Can at hcan
@@ -129,16 +129,19 @@ theorem Layer.glue (h : D.Layer ZFSet.omega Y S a (n + 3) l p)
   let A (t : ZFSet.{u}) := if l ≤ lh t ∧ lh t < L (w t) then nums (sectionOf (G (w t)) t)
     else nums (lab p t)
   have big (t) (ht : t ∈ p) (h₁ : l ≤ lh t) :
-      A t ⊆ nums (lab p t) ∧ D.BigAt (lh t) n (A t) ∧
-        ∀ α ∈ a, ∃ d ∈ A t, D.Right Y α (lh t) d := by
+      (A t).Nonempty ∧ A t ⊆ nums (lab p t) ∧
+        (zfNat (lh t) ∈ T → D.BigAt (lh t) n (A t) ∧
+          ∀ α ∈ a, ∃ d ∈ A t, D.Right Y α (lh t) d) := by
     unfold A
     split
     · next h₂ =>
-      obtain ⟨hsub, hb, hri⟩ := hg _ (hw t ht h₁) (he t ht h₁) _ ht h₁ h₂.2
-      obtain ⟨d, hd⟩ := hb.nonempty
-      exact ⟨fun _ h ↦ hsub h, hb, fun α hα ↦ ⟨d, hd, hri d hd α hα⟩⟩
-    · exact ⟨Set.Subset.rfl, (h.big _ ht h₁ (zfNat_mem_omega _)).mono (by omega),
-        h.offers _ ht h₁ (zfNat_mem_omega _)⟩
+      obtain ⟨hsub, ⟨d, hd, hdω⟩, hri⟩ := hg _ (hw t ht h₁) (he t ht h₁) _ ht h₁ h₂.2
+      obtain ⟨d, rfl⟩ := mem_omega_iff.mp hdω
+      exact ⟨⟨d, hd⟩, fun _ h ↦ hsub h, fun hT ↦ ⟨(hri hT).1, fun α hα ↦
+        ⟨d, hd, (hri hT).2 d hd α hα⟩⟩⟩
+    · obtain ⟨d, hd⟩ := hp.next t ht
+      exact ⟨⟨d, mem_nums_lab.mpr hd⟩, Set.Subset.rfl, fun hT ↦
+        ⟨(h.big _ ht h₁ hT).mono (by omega), h.offers _ ht h₁ hT⟩⟩
   have small (t) (ht : t ∈ p) (hs : lh t < l ∨ K ≤ lh t) : A t = nums (lab p t) :=
     ite_eq_right fun ⟨h₁, h₂⟩ ↦ by have := hmax _ (hw t ht h₁) (he t ht h₁); omega
   obtain ⟨q, hqN, hq, hqp, hql, ha⟩ := h.cond.prune_finite hm hpN A (fun t ht ↦ by
@@ -146,13 +149,13 @@ theorem Layer.glue (h : D.Layer ZFSet.omega Y S a (n + 3) l p)
     · rw [small t ht (.inl h₁)]
       obtain ⟨d, hd⟩ := hp.next t ht
       exact ⟨⟨d, mem_nums_lab.mpr hd⟩, Set.Subset.rfl⟩
-    · exact ⟨(big t ht h₁).2.1.nonempty, (big t ht h₁).1⟩) small
-  refine ⟨q, hqN, ⟨h.toStep.trans hq hqp hql (fun t ht h₁ _ ↦ ?_),
-    fun t ht h₁ _ ↦ ?_⟩, K, fun v hv hvK ↦ ?_⟩
+    · exact ⟨(big t ht h₁).1, (big t ht h₁).2.1⟩) small
+  refine ⟨q, hqN, ⟨h.toStep.trans hq hqp hql (fun t ht h₁ hT ↦ ?_),
+    fun t ht h₁ hT ↦ ?_⟩, K, fun v hv hvK ↦ ?_⟩
   · rw [ha t ht]
-    exact (big _ (hqp ht) h₁).2.1
+    exact ((big _ (hqp ht) h₁).2.2 hT).1
   · rw [ha t ht]
-    exact (big _ (hqp ht) h₁).2.2
+    exact ((big _ (hqp ht) h₁).2.2 hT).2
   have hlv : l ≤ lh v := hvK ▸ le_max_left _ _
   have hu := hw v (hqp hv) hlv
   have hul := he v (hqp hv) hlv
