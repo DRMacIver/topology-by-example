@@ -319,6 +319,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/ScatteredDoubleSelections` and `Operators/SuperconnectedSuspensions`
   concern compact sets, density and selection properties.
 
+* `Theorems/SmallDiagonalPieces`, `Operators/ConeSmallDiagonal` and
+  `Spaces/RemainderDiagonal` study diagonals under decompositions and
+  compactifications. `Spaces/MetricFanCap` and `MetricFanCapGroup`
+  treat a compact fan and its homeomorphism group.
+* `Theorems/NodecParacompact`, `WeakFiniteRemainders`, `NodecWeak`,
+  `NodecSplitting`, `NodecSigma`, `SigmaRothberger` and `NodecStrategy`
+  address local bases and covers. `NodecPaths`, `FiniteChartIncrements`
+  and `NodecGeneration` control generators of fundamental groups.
+  `Spaces/CoDiscreteCodes` and `CoDiscreteObstructions` test K-analyticity.
+* `Theorems/PiBaseResolvability`, `SubmaximalCharacter`, `SubmaximalStarCovers`,
+  `SubmaximalStrongStars`, `SubmaximalConsequences`, `SubmaximalExtent`
+  and `SubmaximalLocal` study discrete sets and isolated points.
+* `Spaces/OverlappingShifts`, `CofiniteEarringGroups`, `Operators/DiscreteTailGroups`
+  and `Theorems/DiscreteTailOrder` treat homotopy and discrete tails.
+  `Spaces/FiniteChainSum`, `CofiniteLeftRays`, `Theorems/CountableSaturations`
+  and `FiniteDiscreteFan` study spaces without infinite discrete subspaces.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

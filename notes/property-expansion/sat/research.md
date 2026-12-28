@@ -584,5 +584,52 @@ The 592 clauses admit 478,031,473 assignments on the 83 properties.
 Of the 1,331 complete witnesses, 92 are among the 439 compact Hausdorff
 assignments. No further catalogue resolutions emerged.
 
+## Discrete covers, paths and the remaining single implications
+
+The previous checkpoint's search by cases supplied another 17 positive
+and four negative paired counterexamples. Among single implications
+and exclusions, five questions lacked even conditional evidence.
+One asks whether a productively Lindelöf space has Lindelöf countable
+power. Here both quantifiers for products range over arbitrary spaces.
+TBE-OP-0186 restricts the class of spaces. The other four concern Dowker
+spaces with point-countable, σ-disjoint, σ-point-finite or σ-locally
+countable bases. TBE-OP-0527 already asks the σ-disjoint question.
+See the [product](../../../content/problems/productive-lindelof-countable-power.md)
+and [base](../../../content/problems/dowker-point-countable-bases.md)
+questions, including the [local variant](../../../content/problems/dowker-sigma-locally-countable-base.md).
+
+Three compact Hausdorff questions track groups of assignments in the
+projection. They concern [small diagonals](../../../content/problems/compact-small-diagonal-metrization.md)
+(TBE-OP-0041), [discrete covers of Δ-spaces](../../../content/problems/compact-delta-discrete-cover.md)
+and [closed initial unions](../../../content/problems/compact-sigma-discrete-filtration.md).
+
+Compact nodec spaces are hereditarily paracompact. In the absence of
+infinite discrete subspaces, nodec spaces are weakly first countable
+and have finitely generated fundamental groups. In submaximal spaces
+countable extent or strong star-Lindelöfness gives σ-discreteness.
+On the example side, spaces with the same Kolmogorov quotient now
+share each sign of a property proved equivalent to that of the quotient.
+This uses both directions and the homeomorphism invariant.
+
+On 72,907 unconditional profiles there remain 187 single positive gaps
+and 30 exclusion gaps. The 12 impossible positive pairs are unchanged.
+Before taking cases the other 3,228 pairs give the following counts.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,612 | 1,156,295 | 10,469 |
+| Negative | 11,376 | 1,252,516 | 1,484 |
+
+The 581 projected clauses admit 462,937,270 assignments. There are
+1,385 complete witnesses, 94 among the 439 compact Hausdorff candidates.
+Both counters agree on each of the four slices by compactness and
+Hausdorffness. No additional catalogue resolutions emerged.
+
+The [conditional constructions](conditional-recipes.tsv) record one
+context per recipe. On the previous conditional evidence restricted to
+the remaining questions, these give examples for 288 further signed
+triples and one complete compact Hausdorff assignment. A measurable
+cardinal labels a hypothesis here, without a consistency claim.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
