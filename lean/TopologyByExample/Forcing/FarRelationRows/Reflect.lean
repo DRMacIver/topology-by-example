@@ -194,7 +194,7 @@ theorem exists_stage_relation (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSe
     fun c hc h1 h2 ↦ (h c hc h1 h2).mono hy
   have hUe (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, U ρ y := by
     have hA' : A ∈ N := ⟨σ, hσ, hσn, hσA⟩
-    refine exists_bound_reals hG hAll hCH (T := fun c y ↦ c ∈ A → Trace S G σ c y)
+    refine exists_bound_reals hG (hAll.chStages hCH) (T := fun c y ↦ c ∈ A → Trace S G σ c y)
       (by zfdef [trace_def hG hσ]) (fun c y y' hy h hc ↦ (h hc).mono hy) (fun c hc ↦ ?_) hρ
     by_cases h : c ∈ A
     · obtain ⟨y, hy, h'⟩ := trace_eventually hG hAll hCH hσ hσn (hσA ▸ h) hc
@@ -263,8 +263,9 @@ theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : 
             (powersetIn (stage hG hα).carrier ZFSet.omega) ∧
         IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
         IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
-  obtain ⟨α, hα, hαb, ⟨R', hR'V, hαR⟩, h⟩ := exists_stage_far_of_closed hG hAll hCH hR hF hsp
-    (exists_stage_relation hG hAll hCH hR hRs)
+  obtain ⟨α, hα, hαb, ⟨R', hR'V, hαR⟩, h⟩ :=
+    exists_stage_far_of_closed hG (hAll.chStages hCH) hR hF hsp
+      (exists_stage_relation hG hAll hCH hR hRs)
   refine ⟨α, hα, hαb, R', hR'V, fun z hz ↦ ((hαR z).mp hz).1, fun z hz ↦ ?_, h R' hαR⟩
   obtain ⟨hzR, hzV⟩ := (hαR z).mp hz
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hRs hzR)
