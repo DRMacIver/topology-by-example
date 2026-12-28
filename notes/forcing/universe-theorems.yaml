@@ -20,6 +20,7 @@ rules:
 - {rule: 'MA => N', theorem: TopologyByExample.UniverseProperty.MA1_imp_N}
 - {rule: 'Dia => ~N', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_N}
 - {rule: 'MA => K', theorem: TopologyByExample.UniverseProperty.MA1_imp_K}
+- {rule: 'DC => T', theorem: TopologyByExample.DenseChains.seqCompactSpace}
 - {rule: 'TC => T', theorem: TopologyByExample.UniverseProperty.TC_imp_T}
 - {rule: 'D, ~X => ~T', theorem: TopologyByExample.UniverseRules.D_and_not_X_imp_not_T}
 - {rule: 'PF, TC => A', theorem: TopologyByExample.UniverseProperty.PF_and_TC_imp_A}
@@ -198,6 +199,7 @@ rules:
 - {rule: 'C2, NE => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_Al}
 - {rule: 'SP => CN', theorem: TopologyByExample.UniverseRules.SP_imp_CN}
 - {rule: 'C2, ~X, NP => ~T', theorem: TopologyByExample.UniversePrinciple.C2_and_not_X_and_noStrongPPoint_imp_not_T}
+- {rule: 'TF, HS => X', theorem: TopologyByExample.UniversePrinciple.TF_and_HS_imp_X}
 - {rule: 'TF => ~V', theorem: TopologyByExample.UniversePrinciple.TF_imp_not_V}
 - {rule: 'NM => NS', theorem: TopologyByExample.OrdinalCombinatorics.ExistsMartinNSVTower.existsSigmaCentredNSVTower}
 - {rule: 'DP => ~A', theorem: TopologyByExample.UniverseRules.DP_imp_not_A}
@@ -261,6 +263,7 @@ rules:
 - {rule: 'RR, C2, ~X => V', theorem: TopologyByExample.UniverseRules.RR_and_C2_and_not_X_imp_V}
 - {rule: 'CR => V', theorem: TopologyByExample.Forcing.ContinuumReadingsIn.separableSeqCompactCardinality}
 - {rule: 'RR, C2, ~X => CR', theorem: TopologyByExample.UniverseRules.RR_and_C2_and_not_X_imp_CR}
+- {rule: 'FM => GK', theorem: TopologyByExample.FillingAxiom.FillingMartinAxiom.colouringPrinciple}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.UniverseRules.not_O_imp_SO}
@@ -336,6 +339,7 @@ statements:
   CR: 'TopologyByExample.Forcing.ContinuumReadingsIn (Set.univ : Set ZFSet.{0})'
   CV: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple
   D2: 'TopologyByExample.CardinalCharacteristics.dominatingNumber ≤ (Cardinal.aleph 2 : Cardinal.{0})'
+  DC: TopologyByExample.DenseChains
   EG: TopologyByExample.EscapingGuess
   FB: TopologyByExample.OrdinalCombinatorics.FreeOrBounded
   FM: TopologyByExample.FillingAxiom.FillingMartinAxiom
@@ -393,6 +397,7 @@ interpretations:
   Co: {predicate: MartinAxiomAleph1In, proof: TopologyByExample.UniverseProperty.martin_iff_Co}
   D: {predicate: SplittingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.splitting_iff_D}
   D2: {predicate: DominatingNumberLeAleph2In, proof: TopologyByExample.Forcing.dominatingNumberLeAleph2In_univ_iff}
+  DC: {predicate: DenseChain.PrincipleIn, proof: TopologyByExample.Forcing.DenseChain.PrincipleIn.univ_iff}
   DL: {predicate: ClubDominatingContinuumIn, proof: TopologyByExample.Forcing.clubDominatingContinuumIn_univ_iff}
   DP: {predicate: SplittingDiamondIn, proof: TopologyByExample.Forcing.splittingDiamondIn_univ_iff}
   DS: {predicate: DiamondStatIn, proof: TopologyByExample.Forcing.diamondStatIn_univ_iff}
@@ -1110,7 +1115,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noSouslin_cohen_tracedFiltration, profile: realised_noSouslin_cohen, also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'S2, SL, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_separation, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB, WB, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen_power, args: [X], also: 'C2, AI, SH', project: four}
@@ -1129,7 +1134,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_canjar_borelGuessesMissed, profiles: [realised_canjar, realised_canjar_power], args: [X], also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_borelGuessesMissed, profiles: [realised_hechler, realised_hechler_power], args: [X], also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_borelGuessesMissed, profile: realised_random_bounding, also: 'C2, WB, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_borelGuessesMissed, profile: realised_all_large, also: 'C2, WB, MG, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_borelGuessesMissed, profile: realised_all_large, also: 'C2, WB, MG, SE, ~UC, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qset_martinTower, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_tree_martinTower, profile: realised_qset_tree, also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_noTree_martinTower, profile: realised_qset_noTree, also: 'C2, NM'}

@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 363 | Two models of the same exact profile with opposite signs |
+| Independent | 366 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 294 | One model, including three conditional positive witnesses |
+| One sign known | 291 | One model, including three conditional positive witnesses |
 | Neither sign known | 156 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **964 of 1,414**,
-or **962** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 450 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **967 of 1,414**,
+or **965** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 447 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -55,7 +55,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 92 interpretation claims, 319 signed
+Expect 101 exact profile claims, 93 interpretation claims, 322 signed
 rules and 1,042 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
@@ -337,5 +337,40 @@ axiom would give a selector eventually avoiding each member of the
 ground family. Apply the preserved property to its countably many finite
 modifications. For the partial selector meeting them all, change the finitely
 many agreements to obtain a disjoint modification, a contradiction.
+
+### Chains and colourings
+
+In both all-large models, [DC](../../../lean/TopologyByExample/Theorems/UniverseProperties/DenseChains.lean)
+says that one chain of infinite subsets of $\omega$, ordered by almost
+inclusion, meets any given continuum many dense families for inclusion.
+This gives T. For a sequence without a convergent subsequence and a
+point $x$, the sets of indices whose images miss a neighbourhood of $x$
+are dense. Otherwise the sequence restricted to some infinite set converges
+to $x$. If there are at most continuum many points, take a chain meeting
+all these families. The tail cluster sets along the members of the chain
+are nonempty, closed and nested. A point in their intersection contradicts
+the choice of the chain.
+
+For the [preservation argument](../../../lean/TopologyByExample/Forcing/DenseChains/Extension.lean)
+start with $\mathfrak t=\mathfrak c=\aleph_2$. The final tree forcing
+has size at most $\mathfrak c$ and adds no reals. In the ground model,
+enumerate pairs of conditions and real indices. At each stage take a
+pseudointersection of the earlier sets. Refine it to a member of the
+indexed family forced by some stronger condition if possible. Otherwise
+keep the pseudointersection. In the latter case no stronger condition
+can give a hit below it. Since every infinite subset in the extension
+is a ground real, density rules out this alternative in the generic
+filter.
+
+In the two models of the filling axiom, [FM gives GK](../../../lean/TopologyByExample/Forcing/FillingAxiom/Colouring.lean)
+and hence Hp. Conditions are finite sets of triples $(\alpha,n,m)$
+with compatible choices at each colour $n$. Each ordinal occurs at some
+colour. The dense requirements for that colour give arbitrarily large
+$m$, since a blocker would conflict with the original choice.
+
+Finally [TF and HS imply X](../../../lean/TopologyByExample/Theorems/UniverseProperties/HittingChains.lean).
+In the two refined Hechler models with a Q-set, TF and the failure of X
+therefore give the failure of HS. Together with $\mathfrak c=\aleph_2$
+this gives $¬Al$ in the very extension witnessing $¬B,¬J,¬F$.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

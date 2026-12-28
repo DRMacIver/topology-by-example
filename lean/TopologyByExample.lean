@@ -4251,10 +4251,12 @@ public import TopologyByExample.Cardinals.UnionsOfImages
 public import TopologyByExample.Cardinals.WeakCoverDegrees
 public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
+public import TopologyByExample.Forcing.DenseChains.Bridge
 public import TopologyByExample.Forcing.FanGuides.Bridge
 public import TopologyByExample.Forcing.FanGuides.Concrete
 public import TopologyByExample.Forcing.FanGuides.Rows
 public import TopologyByExample.Forcing.FanGuides.Size
+public import TopologyByExample.Forcing.FillingAxiom.Colouring
 public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
@@ -9591,3 +9593,4 @@ public import TopologyByExample.Spaces.UltrafilterSelection
 public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
+public import TopologyByExample.Theorems.UniverseProperties.HittingChains

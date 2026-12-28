@@ -74,16 +74,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,640 |
+| Witnessed in Lean | 16,653 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 472 |
+| Drafts checked by a second reader | 461 |
 | Drafts awaiting a second reading | 129 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 799 |
+| Unwitnessed, with every pair witnessed | 797 |
 
-The last line is where to look for questions specific to triples. In 517
-of these cases all three pairs have Lean witnesses. Restricting the 799
-to the fourteen further properties leaves 238. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 515
+of these cases all three pairs have Lean witnesses. Restricting the 797
+to the fourteen further properties leaves 236. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 

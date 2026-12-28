@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 363, "±†": 2, "+": 88, "+†": 3, "−": 203, "?": 156,
+        "Y": 108, "N": 491, "±": 366, "±†": 2, "+": 88, "+†": 3, "−": 200, "?": 156,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 15
     report = StringIO()
@@ -733,7 +733,18 @@ def test_joint_families(tables):
         key = ("TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_refined"
                f" (realised_hechler_qset_{tree})")
         assert dict(O=sh, C2=True, TF=True, NS=True, WO=True, RS=True, Hu=True,
-                    J=False, B=False, F=False).items() <= lean.realised[key].items()
+                    J=False, B=False, F=False, Al=False, HS=False).items() <= lean.realised[key].items()
+        assert checks[key]["target"].count("∃") == 1
+    for theorem, suffix in (("realised_all_large_borelGuessesMissed", ""),
+                            ("exists_all_large_noTree_free", "_noTree")):
+        key = f"TopologyByExample.Forcing.UniverseProfile.{theorem} (realised_all_large{suffix})"
+        assert dict(DC=True, TF=True, V=False, T=True, SE=True, UC=False, WB=True,
+                    O=bool(suffix)).items() <= lean.realised[key].items()
+        assert checks[key]["target"].count("∃") == 1
+    for theorem, c2 in (("Tall.exists_filling_columns", False),
+                        ("UniverseProfile.exists_largeTowerNumber_noTree_filling", True)):
+        key = f"TopologyByExample.Forcing.{theorem} (realised_largeTowerNumber_noTree)"
+        assert dict(C2=c2, FM=True, GK=True, Hp=True).items() <= lean.realised[key].items()
         assert checks[key]["target"].count("∃") == 1
     for power in ("", "_power"):
         key = ("TopologyByExample.Forcing.FanIteration.exists_noPartition_guided"
@@ -913,15 +924,16 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16640, "checked": 472, "paper": 129,
-        "excluded": 3629, "undetermined": 2530,
+        "lean": 16653, "checked": 461, "paper": 129,
+        "excluded": 3629, "undetermined": 2528,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 799
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 517
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 797
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 515
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
+    assert by_pattern["~B, ~J, ~Al"].witness.level == "lean"
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
         assert all(p.level == "lean" for p in by_pattern[pattern].pairs)
@@ -1008,7 +1020,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 658}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 652}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 5, 3: 8}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
