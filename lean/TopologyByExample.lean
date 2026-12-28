@@ -1574,6 +1574,7 @@ public import TopologyByExample.Forcing.FilledTowers.CanjarRows
 public import TopologyByExample.Forcing.FilledTowers.CatchStep
 public import TopologyByExample.Forcing.FilledTowers.Catching
 public import TopologyByExample.Forcing.FilledTowers.Category
+public import TopologyByExample.Forcing.FilledTowers.CentredRows
 public import TopologyByExample.Forcing.FilledTowers.Chain
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Covers

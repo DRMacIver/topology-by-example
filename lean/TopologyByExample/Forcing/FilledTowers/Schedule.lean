@@ -84,6 +84,19 @@ theorem exists_scheduled (hGCH : GCHIn M.carrier)
   obtain ⟨F, hF, h⟩ := hb β hβ hn
   exact ⟨F, hF, h.imp_right or_self_iff.mp⟩
 
+/-- Follow a single rule on every free stage, visiting every proposed
+name cofinally often. The input name may affect the chosen order. -/
+theorem exists_visiting (hGCH : GCHIn M.carrier)
+    (ok : D.Ok M.carrier) (hT : D.T = limitStages M.carrier)
+    {L : Book.Rule M} (hL : L.Followable) :
+    ∃ B : Book M, IsTower D B ∧ B.Visits L ∧
+      ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T →
+        ∃ F ∈ fsNicePreorders M.carrier, L B F (apply B.f β) β hβ := by
+  obtain ⟨B, ht, -, hv, hB⟩ := exists_scheduled hGCH ok hT hL.isRule hL
+  refine ⟨B, ht, hv, fun β hβ hn ↦ ?_⟩
+  obtain ⟨F, hF, h⟩ := hB β hβ hn
+  exact ⟨F, hF, or_self_iff.mp h⟩
+
 /-- Schedule the acceptable names cofinally often, leaving unused free
 stages inactive. Only active free stages must satisfy the test. -/
 theorem exists_active_book (hGCH : GCHIn M.carrier)
