@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1562
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1562
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V=L, coanalytic induction gives a projective topology and an ideal of sets of
+  bounded width on disjoint finite levels. Each countable collection in the ideal misses a
+  converging selector modulo finite sets. Each countable family of positive sets has
+  positive intersections with the complement of one neighborhood. This refutes the Definable
+  Ideal Axiom and proves consistency of the implication vacuously. The conclusion for
+  remotely sequential groups under DIA remains open.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1830
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileRamsey.op1830
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V=L a coanalytic family of records chooses two fresh infinite subsets of each
+  infinite set and decides whether each input is ever a first choice. The set of first
+  choices and its complement are projections of coanalytic sets. Every infinite set admits
+  both kinds of subsets. Thus the Δ¹₂ Ramsey hypothesis fails, giving consistency of the
+  implication vacuously. What follows from the Ramsey hypothesis remains open.

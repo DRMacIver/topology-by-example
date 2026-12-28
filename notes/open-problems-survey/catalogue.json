@@ -47568,7 +47568,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(a), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Under V=L the implication holds because DIA fails. The same counterexample works both with the catalogue coding topology induced by t on ℕ → ℕ and with ordinary Baire space. The intended question assuming DIA remains open.",
       "rank": 1562,
       "id": "TBE-OP-1562"
     },
@@ -47597,7 +47597,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(b), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, prove the implication from strong grooming under large cardinals using a stronger dichotomy.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, prove the implication from strong grooming under large cardinals using a stronger dichotomy. Under V=L the implication holds because DIA fails. The same counterexample works both with the catalogue coding topology induced by t on ℕ → ℕ and with ordinary Baire space. The intended question assuming DIA remains open.",
       "rank": 1563,
       "id": "TBE-OP-1563",
       "difficulty": "D4",
@@ -55125,7 +55125,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 26, Related Result 184, p. 564",
       "axioms_or_forcing_note": "Analogous Delta^1_2 vs Sigma^1_2 questions for Baire property and Lebesgue measurability were settled by Judah-Shelah, whereas the Ramsey case remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Under V=L there is a Δ¹₂ set that is not completely Ramsey. This gives consistency of the implication by failure of its premise. The question with the Ramsey hypothesis in force remains open.",
       "rank": 1830,
       "id": "TBE-OP-1830"
     },

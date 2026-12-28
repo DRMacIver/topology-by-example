@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1563
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1563
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  The projective topology from TBE-OP-1562 refutes the Definable Ideal Axiom under V=L. This
+  proves consistency of the implication by failure of the premise. The question about
+  strongly groomed groups under DIA remains open.
