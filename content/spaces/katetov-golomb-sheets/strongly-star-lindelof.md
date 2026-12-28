@@ -5,8 +5,8 @@ lean: TopologyByExample.GolombSheets.extension_not_stronglyStarLindelof
 ---
 ## Proof
 
-The [Golomb space](../golomb-space/index.md) is
-[not feebly compact](../golomb-sheets/feebly-compact.md).
+The [Golomb space](../golomb-space/index.md) is not feebly compact,
+[as shown for the joined sheets](../golomb-sheets/feebly-compact.md).
 Choose a locally finite sequence of nonempty open sets $U_n$ in it.
 The odd numbers are dense, since the closure of the progression
 $1\bmod 2$ [contains every multiple of $2$](../golomb-space/results/multiples-in-closure.md).

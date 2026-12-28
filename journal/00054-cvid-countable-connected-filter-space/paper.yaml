@@ -2,26 +2,47 @@ id: TBE-J-00054
 slug: cvid-countable-connected-filter-space
 title: "A Countable Connected Hausdorff Space Whose Nondegenerate Connected Subsets Form a Filter"
 short_title: "Countable connected Hausdorff filter space"
-version: "1.1.1"
-date: "2026-12-17"
+version: "1.2.0"
+date: "2026-12-28"
 domain: "General Topology"
 models:
   - "Gemini 4 Neon"
+  - "Claude Opus 5.6"
   - "GPT-6"
-byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon and Claude Opus 5.6, based on original proofs by GPT-6 and GPT-6.3 Astra"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
-    role: "Contributed the proof and Lean 4 formalisation"
+    role: "Contributed the original construction and the homogeneous Urysohn example that settled TBE-OP-11245 and TBE-OP-11252, with their Lean 4 formalisations"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the proof that local connectedness is impossible (TBE-OP-11251)"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the later proof that the original space is Urysohn"
 open_problems:
   - TBE-OP-0622
+  - TBE-OP-11245
+  - TBE-OP-11251
+  - TBE-OP-11252
 spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
   - TopologyByExample.FilterCuts.exists_cuts
   - TopologyByExample.FilterCuts.topology_of_cuts
+  - TopologyByExample.FilterCuts.urysohn_topology_of_cuts
+  - TopologyByExample.FilterCuts.exists_urysohn_filter
+  - TopologyByExample.FilterCuts.dense_of_mem_connected_filter
+  - TopologyByExample.FilterCuts.not_ultrafilter_connected
+  - TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.not_filter
+  - TopologyByExample.FilterCuts.Path.topology_of_cuts
+  - TopologyByExample.FilterCuts.Translation.exists_cuts
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.exists_homogeneous_urysohn_filter
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11245
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11252
 summary: >-
-  Constructs in ZFC a countably infinite connected Hausdorff space whose
+  Constructs in ZFC a countably infinite connected Urysohn space whose
   nondegenerate connected subsets form a filter, answering Cvid's problem
   recorded by Watson (2003).
 abstract: >-
@@ -43,7 +64,10 @@ abstract: >-
   cut while prescribing sides at finitely many cuts of at least its rank; an inductive
   conflict argument shows that this forces every member of $\mathcal{F}$ to be
   connected. This answers a question of S. F. Cvid recorded by S. Watson in
-  *Problems from Topology Proceedings* (2003).
+  *Problems from Topology Proceedings* (2003). The space $X$ is moreover Urysohn.
+  We also show that no countably infinite connected Hausdorff space with this
+  filter property is locally connected, and construct a homogeneous Urysohn
+  example.
 novelty_note: >-
   This gives a self-contained $\mathsf{ZFC}$ affirmative answer to S. F. Cvid's
   question (TBE-OP-0622) as recorded by S. Watson in the Notes to Problem 10 of
@@ -57,8 +81,14 @@ novelty_note: >-
   axioms (including a countable Hausdorff example under Martin's Axiom). Literature
   searches through 2026 located no published $\mathsf{ZFC}$ resolution of Cvid's
   filter question; we make no priority claim and present this self-contained
-  construction as an independently verified proof.
+  construction as an independently verified proof. The Urysohn, locally connected
+  and homogeneous forms (TBE-OP-11245, TBE-OP-11251 and TBE-OP-11252) were first
+  posed in connection with this article.
 versions:
+  - version: "1.2.0"
+    date: "2026-12-28"
+    summary: "Proved that the space is Urysohn, that no locally connected example exists and that the filter is never an ultrafilter; added the construction of a homogeneous Urysohn example; corrected the statement that TBE-OP-11245, TBE-OP-11251 and TBE-OP-11252 were open."
+    pdf: "releases/TBE-J-00054-v1.2.0.pdf"
   - version: "1.1.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
