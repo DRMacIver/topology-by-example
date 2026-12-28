@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3722
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Yamazaki.op3722
+points: 60
+notes: >-
+  Yes in ZFC for the stratifiable case of Kaori Yamazaki's question D44,
+  Problems from Topology Proceedings (2003), p. 26. For a discrete closed
+  family, shrink the cover formed by stratifying the vertical sides of
+  rectangles meeting at most one member. At each level and height, project
+  from all nearby heights and take closures inside the shrunken slice.
+  These closed projections are discrete in X, so collectionwise normality
+  expands them there. The stratification also gives countably many levels
+  of disjoint open cells with labels in any prescribed neighbourhood.
+  Taking products and shrinking once more combines the levels into one
+  disjoint open expansion. The proof needs no further separation axiom on X.

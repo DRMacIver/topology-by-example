@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11583
+resolution: equivalent
+equivalent_to: TBE-OP-1644
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11583
+points: 60
+notes: >-
+  For every m at least two the weak m-C condition on compact metrizable spaces is equivalent
+  to weak infinite dimension. Consequently passing from weak m-C to m-C for all m gives each
+  successive open-cover implication. Conversely iterate those implications starting at 2-C.
+  The coincidence of the classes w-m-C with weak infinite dimension is reported in the
+  abstract of V. V. Fedorchuk and E. V. Osipov (2008), doi:10.1016/j.topol.2007.11.007. The
+  target question remains open.

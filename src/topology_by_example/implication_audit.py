@@ -219,6 +219,8 @@ def witness(path: Path, literals: Sequence[str]) -> str | None:
     data = json.loads(path.read_text())
     hits = (1 << len(data['examples'])) - 1
     for lit in literals:
+        if lit not in data['support']:
+            raise SystemExit(f'Unknown literal {lit}')
         hits &= int(data['support'][lit], 16)
     return data['examples'][(hits & -hits).bit_length() - 1] if hits else None
 

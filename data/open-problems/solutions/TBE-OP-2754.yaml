@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2754
+resolution: equivalent
+equivalent_to: TBE-OP-0305
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpPsiQuestion.op2754_iff_op0305
+points: 60
+notes: >-
+  Tkachuk's 2011 Problem 4.3.3 asks for a dense subspace of Cp(X) with countable
+  pseudocharacter. Problem 6 of Cp-theory in 2022 asks whether Cp(X) is ψ-separable, which
+  means exactly this. Both versions assume X is Tychonoff and require pointwise density. The
+  identification does not itself decide the question. The common statement is refuted in ZFC
+  in the record for TBE-OP-0305.

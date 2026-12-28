@@ -1,0 +1,39 @@
+problem_id: TBE-OP-3063
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: '2026-12-28'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongExtra.not_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    points: 30
+    notes: >-
+      Under GCH every crowded strongly extraresolvable Hausdorff space
+      is maximally resolvable. García-Ferreira and Hrušák, On resolvability
+      and extraresolvability (2012), Lemma 3.7 and Corollary 3.9, establish
+      nwd(X) = Δ(X) and the regular case. For singular Δ(X), a strong
+      limit, group the dense sets into blocks of cofinal sizes by a
+      representative construction and the pair Erdős–Rado theorem.
+      Bounded intersections with each earlier block and the current
+      block allow disjoint thinning without destroying density.
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-28'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongExtra.of_flat_power
+    forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+    points: 30
+    notes: >-
+      Under 2^ℵ₁ = 𝔠 take the rows of a maximal binary matrix in which each finite pattern
+      occurs uncountably often. Add a countable subset of the ambient cube containing
+      continuum many pairwise almost disjoint dense sets. This crowded Tychonoff space has
+      dispersion character ℵ₁ and is strongly extraresolvable. Any ℵ₁ disjoint dense sets
+      would permit another column splitting every pattern, contrary to maximality. With the
+      GCH award this settles the question both ways: the existence of such a space is
+      consistent, and so is its non-existence.
