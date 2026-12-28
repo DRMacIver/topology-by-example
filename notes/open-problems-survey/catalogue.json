@@ -3,23 +3,23 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11705,
+  "total_problems": 11707,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5566,
+      "B": 5568,
       "C": 5073
     },
     "by_logical_type": {
-      "Type C (Consistency)": 895,
-      "Type A (ZFC)": 10695,
+      "Type C (Consistency)": 896,
+      "Type A (ZFC)": 10696,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4864,
+      "literature": 4866,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7478,
       "Wave 4 (Recent Progress/EGT/HSTT)": 637,
-      "Wave 1 (OPIT I & II)": 1175,
+      "Wave 1 (OPIT I & II)": 1177,
       "Wave 3 (Monographs)": 1027,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
     },
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2629
+        "count": 2631
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 12
+        "count": 14
       }
     }
   },
@@ -7246,7 +7246,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 1, p. 78",
       "axioms_or_forcing_note": "ZFC conjecture; consistent relative to a proper class of measurable cardinals (Magidor).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 1, p. 78).",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 1, p. 78). TBE-OP-0528, the form asking only that every box power of X be Baire, is equivalent.",
       "rank": 142,
       "id": "TBE-OP-0142"
     },
@@ -18278,7 +18278,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section j-6, p. 422",
       "axioms_or_forcing_note": "Open in ZFC; consistent relative to a proper class of measurable cardinals, with no known consistency proof of its negation.",
-      "status_notes": "Open as of 2026. One of the central conjectures in topological game theory.",
+      "status_notes": "Equivalent to TBE-OP-0142. The uniform exponent can be obtained by classifying spaces by their patterns of membership in a π-base. The conjecture remains open.",
       "rank": 528,
       "id": "TBE-OP-0528"
     },
@@ -49000,8 +49000,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167",
-      "axioms_or_forcing_note": "ZFC problem; Questions 12 and 13 are equivalent by Gutev (2006).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167).",
+      "axioms_or_forcing_note": "Refuted in ZFC. The recorded equivalence of Questions 12 and 13 is due to Gutev (2006).",
+      "status_notes": "A refinement of the double arrow topology has a Vietoris selection but no clopen π-base. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167). The example is totally separated, as the source requires, but not regular. The metrizable case is not addressed and is TBE-OP-11756.",
       "rank": 1613,
       "id": "TBE-OP-1613"
     },
@@ -91191,7 +91191,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 5, p. 596",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6.",
+      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent.",
       "rank": 3109,
       "id": "TBE-OP-3109"
     },
@@ -96976,8 +96976,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 87, p. 380",
-      "axioms_or_forcing_note": "ZFC open problem in Moore space theory.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "There is a regularly submetrizable Moore space in which a point cannot be separated from a closed set by a continuous real function. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
       "rank": 3317,
       "id": "TBE-OP-3317"
     },
@@ -105705,8 +105705,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 7 remark, p. 628",
-      "axioms_or_forcing_note": "Consistency / ZFC (known CH examples with dim > n also have dim < Ind).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The universal assertion fails in ZFC. The known CH examples cited in the original note have dim < Ind.",
+      "status_notes": "Refuted at n = 1, where every normal connected manifold is orderable or a circle and so has covering dimension at most one. The source asks for such a manifold for each n and states no lower bound on n, but its remark concerns dimensions two and above. Those cases are not addressed and are TBE-OP-11757.",
       "rank": 3630,
       "id": "TBE-OP-3630"
     },
@@ -113305,7 +113305,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.9 (general case), p. 548",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. TBE-OP-4565, the same question for hereditary orthocompactness, is equivalent.",
       "rank": 3899,
       "id": "TBE-OP-3905"
     },
@@ -127191,7 +127191,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3109 since the square is a pointwise function space on a disjoint sum and TBE-OP-3534 applies to both. Preservation by squaring remains open. The source prints the conclusion as hereditarily orthocompact in both versions of the question. This entry takes the plain version to ask for orthocompactness of the square, in parallel with the hereditary version TBE-OP-4565.",
       "rank": 4391,
       "id": "TBE-OP-4397"
     },
@@ -131412,7 +131412,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (hereditarily orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3905. The argument identifying metacompactness and orthocompactness in pointwise function spaces also works for the hereditary properties. Preservation by squaring remains open.",
       "rank": 4542,
       "id": "TBE-OP-4565"
     },
@@ -335725,7 +335725,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 37,
+      "lean_line": 39,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
       "domain": "cp-theory-function-spaces",
@@ -335758,7 +335758,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 46,
+      "lean_line": 48,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
       "domain": "set-theoretic-topology",
@@ -335790,7 +335790,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 57,
+      "lean_line": 59,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Reducing 2^c in the countable-compactness test for products of families",
       "domain": "set-theoretic-topology",
@@ -335824,7 +335824,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 67,
+      "lean_line": 69,
       "wave": "Core",
       "title": "Countably paracompact normal space with a Dowker square in ZFC",
       "domain": "general-ordered-topology",
@@ -335857,7 +335857,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 74,
+      "lean_line": 76,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
       "domain": "set-theoretic-topology",
@@ -335888,7 +335888,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 102,
+      "lean_line": 104,
       "wave": "Wave 3 (Monographs)",
       "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
       "domain": "set-theoretic-topology",
@@ -335924,7 +335924,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 114,
+      "lean_line": 116,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
       "domain": "continua-dimension",
@@ -335956,7 +335956,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 124,
+      "lean_line": 126,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Metrizable spaces with trdim having no compactification with trind",
       "domain": "continua-dimension",
@@ -335987,7 +335987,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 140,
+      "lean_line": 142,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Compactness from alpha-normality of all powers",
       "domain": "general-ordered-topology",
@@ -336006,20 +336006,20 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Ludwig), Question 6, p. 158",
-      "axioms_or_forcing_note": "X must be countably compact, by a theorem of D. K. Burke and L. D. Ludwig on alpha-normal products.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "All powers are normal by applying α-normality with additional binary coordinates. Compactness follows from the β-normal case. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
       "rank": 11705,
       "id": "TBE-OP-11752",
       "follow_up_to": "TBE-OP-3081",
       "literature_search": "The source was read and one web search was made when the original entry was reviewed; it found no answer to this form.",
       "difficulty": "D3",
-      "difficulty_reason": "Only countably compact spaces remain, and the argument for beta-normality does not apply directly."
+      "difficulty_reason": "The β-normal argument requires disjoint closures. A sufficiently large extra Cantor cube turns α-normality of the product into normality of the factor."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 193,
+      "lean_line": 195,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Quasi-bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336053,7 +336053,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 200,
+      "lean_line": 202,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Bases of linearly stratifiable spaces without additivity",
       "domain": "general-ordered-topology",
@@ -336086,7 +336086,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 208,
+      "lean_line": 210,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
       "domain": "general-ordered-topology",
@@ -336114,6 +336114,71 @@
       "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
       "difficulty": "D4",
       "difficulty_reason": "Strong zero-dimensionality separates zero sets by clopen sets but does not give closure-preserving families without additivity."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableVietorisSelectionClopenPiBase",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 219,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Clopen π-bases of metrizable spaces with a Vietoris selection",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Must every infinite metrizable space with a continuous Vietoris selection, in which each point is an intersection of clopen sets, have a clopen π-base?",
+      "standing_assumptions": [
+        "Infinite metrizable space in which each point is an intersection of clopen sets",
+        "A continuous Vietoris selection on the nonempty closed subsets"
+      ],
+      "origin_authors": [
+        "V. Gutev",
+        "T. Nogura"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-1613, which was settled by a space that is not regular.",
+      "rank": 11709,
+      "id": "TBE-OP-11756",
+      "difficulty": "D3",
+      "difficulty_reason": "The Hausdorff counterexample to the original statement is not regular, so it gives nothing here.",
+      "literature_search": "V. Gutev (arXiv:2606.01431v3, November 2026) states the question as open even for separable metrizable spaces.",
+      "follow_up_to": "TBE-OP-1613"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalManifoldEqualDimLargeIndGtNFromTwo",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 229,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Normal n-manifold with dim(M) = Ind(M) > n for n at least 2",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "For every integer n >= 2, does there exist a normal connected topological n-manifold M with dim(M) = Ind(M) finite and greater than n?",
+      "standing_assumptions": [
+        "Normal connected Hausdorff topological n-manifold",
+        "n >= 2"
+      ],
+      "origin_authors": [
+        "V. A. Chatyrko"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 57 (Chatyrko), Question 7 remark, p. 628",
+      "axioms_or_forcing_note": "The known examples under CH have dim < Ind.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3630, which fails only at n = 1.",
+      "rank": 11710,
+      "id": "TBE-OP-11757",
+      "difficulty": "D4",
+      "difficulty_reason": "The case n = 2 contains TBE-OP-1642 and the case n = 3 contains TBE-OP-2059.",
+      "literature_search": "One web search in December 2026 found only examples under CH with dim < Ind.",
+      "follow_up_to": "TBE-OP-3630"
     }
   ],
   "legacy_points": {

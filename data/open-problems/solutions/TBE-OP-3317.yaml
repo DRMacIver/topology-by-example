@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3317
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreTails.not_op3317
+points: 60
+notes: >-
+  The counterexample uses levels with irrational labels, isolated edges and a point above
+  the levels. Real coordinates witness regular submetrizability. A Baire category argument
+  propagates bounds for continuous real functions down the levels, so no continuous function
+  separates the upper point from the closed bottom level.

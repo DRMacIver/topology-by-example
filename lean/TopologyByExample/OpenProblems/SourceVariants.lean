@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
+public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
+public import TopologyByExample.OpenProblems.Opit2Ch57To70
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ2
@@ -209,5 +211,26 @@ def StronglyZeroDimLinearlyStratifiableImpliesMZero : Prop :=
   ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
     ∀ (X : Type) [TopologicalSpace X],
       StronglyZeroDimensional X → IsLinearlyStratifiableAt κ X → IsMZeroOver κ X
+
+/-- Clopen `π`-bases of metrizable spaces with a Vietoris selection [pearl-2007-open-problems-ii,
+Ch. 17, Questions 12 and 13, p. 167; Type A (ZFC)]: must every infinite metrizable space in which
+each point is an intersection of clopen sets, and which has a continuous Vietoris selection,
+have a clopen `π`-base? -/
+def MetrizableVietorisSelectionClopenPiBase : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    Infinite X → MetrizableSpace X → TotallySeparatedSpace X →
+      Opit2Ch01To17.HasVietorisSelection X →
+        ∀ U : Set X, IsOpen U → U.Nonempty → ∃ V : Set X, IsClopen V ∧ V.Nonempty ∧ V ⊆ U
+
+/-- Normal manifolds of dimension at least two whose covering and large inductive dimensions
+agree and exceed the manifold dimension [pearl-2007-open-problems-ii, Ch. 57, Question 7 remark,
+p. 628; Type C (Consistency)]: for every `n ≥ 2`, is there a normal connected `n`-manifold `M`
+with `dim M = Ind M` finite and greater than `n`? -/
+def NormalManifoldEqualDimLargeIndGtNFromTwo : Prop :=
+  ∀ n : ℕ, 2 ≤ n →
+    ∃ (M : Type) (_ : TopologicalSpace M) (k : ℕ),
+      Opit2Ch57To70.IsTopManifold n M ∧ NormalSpace M ∧ n < k ∧
+      CoveringDimLe k M ∧ ¬ CoveringDimLe (k - 1) M ∧
+      LargeInductiveDimLe k M ∧ ¬ LargeInductiveDimLe (k - 1) M
 
 end TopologyByExample.OpenProblems.SourceVariants
