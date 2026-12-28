@@ -5,11 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.First
+public import TopologyByExample.Forcing.MeasuredQSet.Codes
+public import TopologyByExample.Forcing.MeasuredQSet.Tests
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.PartitionTight.Pieces
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.Submodel
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Two consequences of avoiding all value tests
@@ -19,18 +22,84 @@ of values with narrow width are eventually contained in the prescribed
 slalom at every prefix of the point. The lists can depend on a bounded
 but unspecified number of bits at each place.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
+
+universe u
 
 namespace TopologyByExample.Forcing.MeasuredQSet
 
-open PartitionTight CreatureQSet RandomGuess RandomKept Encodable Filter
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet
+open RandomGuess RandomKept Encodable Filter
 open scoped ENNReal
 
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N δ : ZFSet.{u}} {W : ℕ → Set ℕ}
 variable {𝒩 : Set (Set ℕ)} {y : ℕ → Bool} {S : ℕ → Set ℕ}
 
+/-- Small tests in double sequences in the submodel are not bad from some place on. -/
+def Free (𝒩 : Set (Set ℕ)) (y : ℕ → Bool) (W : ℕ → Set ℕ) : Prop :=
+  ∀ (E : ℕ) (t : ℕ → ℕ → Test), Ar 𝒩 (fun p : (ℕ × ℕ) × Test ↦ t p.1.1 p.1.2 = p.2) →
+    (∀ L i, Small E i (t L i)) → ∃ k, ∀ L ≥ k, ∀ i ≥ L, ¬ Bad y W (t L i)
+
+/-- **Good submodels are free.** -/
+theorem free_of_goodR (hN : ArithModel V θ N) (hg : GoodR (valueTests V y W δ) rates N) :
+    Free (reals N) y W := by
+  intro E t ht hE
+  have hne := hN.nonempty
+  have hω := hN.omega
+  have h𝒩 := hN.arithClosed
+  obtain ⟨A, hA, hAi⟩ : ∃ A : (ℕ × ℕ) × Test → Prop, Ar (reals N) A ∧ ∀ i m s,
+      t i m = s ↔ A ((i, m), s) := ⟨_, ht, fun _ _ _ ↦ Iff.rfl⟩
+  obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun i m n ↦ ∃ s : Test, encode s = n ∧
+    A ((i, m), s)) (by arith h𝒩 [hA])
+  simp only [← hAi] at hφi
+  have hgr := PPointLimit.Model.prod_mem hN.model hω hω
+  have hgN := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hgr hω) (R := fun z ↦
+    ∃ i ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u},
+      ∃ x ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, x = ZFSet.pair i m ∧ z = ZFSet.pair x n ∧
+        ZFSet.pair i (ZFSet.pair m n) ∈ φ) (by bdef hne)
+  set g := ZFSet.sep (fun z ↦
+    ∃ i ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u},
+      ∃ x ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, x = ZFSet.pair i m ∧ z = ZFSet.pair x n ∧
+        ZFSet.pair i (ZFSet.pair m n) ∈ φ)
+      (ZFSet.prod (ZFSet.prod ZFSet.omega.{u} ZFSet.omega) ZFSet.omega) with hgd
+  have hgi (i m : ℕ) (b : ZFSet.{u}) : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) b ∈ g ↔
+      b = zfNat (encode (t i m)) := by
+    rw [hgd, ZFSet.mem_sep]
+    constructor
+    · rintro ⟨-, i', -, m', -, n, hn, _, -, rfl, he, h⟩
+      obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp he
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
+      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+      obtain ⟨s, rfl, rfl⟩ := (hφi _ _ _).mp h
+      rfl
+    · rintro rfl
+      have h1 := ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega.{u} i, zfNat_mem_omega.{u} m⟩
+      exact ⟨ZFSet.pair_mem_prod.mpr ⟨h1, zfNat_mem_omega _⟩, _, zfNat_mem_omega i, _,
+        zfNat_mem_omega m, _, zfNat_mem_omega _, _, h1, rfl, rfl, (hφi _ _ _).mpr ⟨_, rfl, rfl⟩⟩
+  have hf : ZFSet.IsFunc natPairs (valueTests V y W δ).A g := by
+    refine ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩
+    · obtain ⟨-, i, hi, m, hm, n, -, _, h1, rfl, rfl, -⟩ := ZFSet.mem_sep.mp hz
+      obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+      exact ZFSet.pair_mem_prod.mpr ⟨h1, mem_valueTests_A.mpr ⟨_, (hgi _ _ _).mp hz⟩⟩
+    · obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
+      obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+      exact ⟨_, (hgi _ _ _).mpr rfl, fun b hb ↦ (hgi _ _ _).mp hb⟩
+  have hap (i m : ℕ) : apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat (encode (t i m)) :=
+    apply_eq_of_mem (isFunction_of_isFunc hf) ((hgi _ _ _).mpr rfl)
+  obtain ⟨k, hk⟩ := hg.avoid _ (mem_rates.mpr ⟨E, rfl⟩) g hgN hf fun i m ↦ by
+    rw [hap]
+    exact mem_rate.mpr (hE i m)
+  refine ⟨k, fun L hL i hi hb ↦ hk L hL i hi ?_⟩
+  rw [hap]
+  exact mem_valueTests_bad.mpr hb
+
+/-- The string part of the tests detects every arithmetical set of finite weight. -/
 theorem Free.passes (h : Free 𝒩 y S) (ha : ArithClosed 𝒩) (E : Set Str)
     (hE : Ar 𝒩 fun s ↦ s ∈ E) (hw : weight E ≠ ∞) : Passes y E := by
   obtain ⟨a, har, hcode, hw, hpass⟩ := exists_pieces ha hE hw
@@ -78,6 +147,7 @@ private theorem exists_cover {H : Str → Set ℕ} {q e : ℕ}
     simp [fib, ht, h]
   exact ⟨w.take L, (ht _ _ _).mpr ⟨rfl, by simp, hL _ hv⟩, List.take_prefix _ _⟩
 
+/-- Eventually the value part of the tests captures every bounded family along the point. -/
 theorem Free.eventually_subset (h : Free 𝒩 y S) (ha : ArithClosed 𝒩)
     {H : ℕ → ℕ → Str → Set ℕ}
     (hH : Ar 𝒩 fun p : ℕ × ℕ × Str × ℕ ↦ p.2.2.2 ∈ H p.1 p.2.1 p.2.2.1)
