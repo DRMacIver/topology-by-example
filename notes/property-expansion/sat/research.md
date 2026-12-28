@@ -156,5 +156,97 @@ The new OCA result rules out a sequentially compact example under
 that hypothesis. The signed catalogue comparison found no additional
 resolutions. The compiled catalogue checked 62,531 claims.
 
+## Five existing questions
+
+Checking the named spaces and all the constructions against exact
+catalogue targets identified five unconditional witnesses. Each match
+was already present on `100bf0cf6f`. They therefore contribute no
+improvement to the comparison of implication counts. The
+[five direct proofs](../../../lean/TopologyByExample/OpenProblems/Resolved/ImplicationWitnesses.lean)
+check these matches against the open problems themselves.
+
+Deklan Webster had already supplied ZFC proofs for all five targets
+in [#2129](https://github.com/DRMacIver/topology-by-example/pull/2129)
+and [#2132](https://github.com/DRMacIver/topology-by-example/pull/2132).
+Those submissions retain the awards. The following are alternative
+witnesses obtained from the earlier space profiles.
+
+| Problem | Witness | Argument |
+| --- | --- | --- |
+| TBE-OP-8229 | [Line with countable left deletions](../../../content/spaces/left-countable-line/index.md) | Countable dense homogeneity and hereditary separability hold. Countable paracompactness would imply regularity by submetrizability. |
+| TBE-OP-8438 | [Iterated coordinate space](../../../content/spaces/iterated-bing/index.md) | A perfectly normal ccc space with closed countable sets would be discrete if it had countable tightness. This space fails extremal disconnectedness. |
+| TBE-OP-8721 | [Splitting compactum](../../../content/spaces/split-compactum/index.md) | It is compact, contains no copy of βℕ and fails sequential compactness. |
+| TBE-OP-9561 | [Analytic line with ascending grades](../../../content/spaces/trace-extension-ascending/index.md) | The extension is hereditarily separable, admits reflections and has a closed non-Lindelöf subspace. |
+| TBE-OP-11126 | [Binary tests on the power set of the reals](../../../content/spaces/finite-test-binary-giant/index.md) | Universality gives perfect normality, closed countable sets force convergent sequences to stabilise and the number of tips precludes submetrizability. |
+
+The last four questions already had consistency proofs. Each now has
+a ZFC proof of existence. The consistency awards keep their original
+credit.
+
+## Further examples and compact spaces
+
+For a space with a point-countable base but no σ-point-finite base, take
+the [row incidence space](../../../content/spaces/countable-support-row-incidence/index.md).
+The [prefix example](../../../content/spaces/finite-height-prefixes/index.md)
+has a σ-locally countable base and lacks even a σ-locally finite
+$k$-network. Together they decide six more single-premise questions.
+
+The [full binary tree](../../../content/spaces/compact-psi-full-tree/index.md)
+gives a compact Hausdorff Δ-space which is strongly Fréchet–Urysohn
+and fails strict selection. An [uncountable
+duplicate](../../../content/operators/uncountable-duplicate.md) adds
+dense isolated points to a range of compact examples. In the other
+direction, a σ-discrete $T_0$ Δ-space is weakly σ-discrete. Thus for
+compact Hausdorff Δ-spaces the two discrete cover questions coincide.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,901 | 224 |
+| One, negative conclusion | 262 | 56,876 | 48 |
+| Two, positive conclusion | 96,726 | 1,151,963 | 16,687 |
+| Two, negative conclusion | 11,199 | 1,252,122 | 2,055 |
+
+Of the 224 positive questions, 34 still have no conditional evidence.
+The 542 clauses of the projection admit 911,847,808 assignments.
+Of these 1,104 have complete witnesses. Among compact Hausdorff spaces
+the corresponding numbers are 439 and 57. A further 134 of these
+439 assignments would give a nonmetrizable example with a small diagonal.
+The two counts agree with a direct projected count before elimination.
+The scan of outstanding assignments and individual values found no
+further direct solutions after the five above.
+
+## Caliber and the compact small diagonal problem
+
+The [caliber criterion](../../../content/theorems/cp-caliber-small-diagonal.md)
+identifies the metrizability question TBE-OP-0816 about $C_p(X)$ with
+TBE-OP-0041. Evgenii Pavlov's [earlier proof](https://github.com/DRMacIver/topology-by-example/pull/2160)
+of the equivalence has priority for TBE-OP-0816. The proof here
+supplies a general criterion in the main library. Whether every compact
+Hausdorff space with a small diagonal is metrizable remains open in ZFC.
+The other assignment and individual value targets yielded no further
+solutions. The ten remaining conditional leads were unchanged.
+
+A σ-locally finite base gives a [σ-disjoint base](../../../content/theorems/sigma-locally-finite-base-implies-sigma-disjoint-base.md).
+The [edge fans](../../../content/spaces/edge-fans/index.md) show why
+σ-discreteness is a different question. A [cardinality bound](../../../content/theorems/lindelof-sigma-t1-compact-sets-countable-imply-cardinality-at-most-c.md)
+rules out the Lindelöf Σ property on the [ultrafilter levels](../../../content/spaces/ultrafilter-levels/index.md),
+separating it from σ-relative compactness and two Markov strategies.
+Cut-point spaces can be neither anti-Urysohn nor superconnected.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,905 | 219 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 96,804 | 1,152,635 | 15,937 |
+| Two, negative conclusion | 11,344 | 1,252,167 | 1,865 |
+
+For the 219 positive questions there are conditional witnesses and
+exclusions in 135 cases, just witnesses in 40, just exclusions in 16 and
+neither in 28. The 556 clauses of the projection admit 890,435,341
+assignments, with complete examples for 1,128. Of 439 compact Hausdorff
+assignments, 64 have examples, including three additional products in
+the [recipe list](recipes.txt). Both counts of assignments agree with a
+direct projected count before elimination.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
