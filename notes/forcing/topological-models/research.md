@@ -299,6 +299,22 @@ model already has a tree which stays branchless in every branch
 extension. This avoids having to represent the levels of a
 name by decisions at exactly the same height.
 
+For iteration the extra condition on a stage can be expressed by
+[common names](../../../lean/TopologyByExample/Forcing/NoNewReals/UniformStage.lean).
+Fix the generic trace on a countable model. Choose names for conditions
+meeting its dense sets in one realisation, including the prescribed
+starting entry. The names must have a lower bound in every suitable
+realisation. The order test between the names is absolute. The
+successor step can then be shared by both orders. For the
+[guided order](../../../lean/TopologyByExample/Forcing/Capture/Mixed/Pictures/Iteration.lean),
+use its existing reservation argument in the reference extension
+and its product masters on the auxiliary models. This proves that
+the iteration adds no countable subsets of old sets. The names for
+the top conditions need not be constant. A
+[formula recipe](../../../lean/TopologyByExample/Forcing/Capture/Mixed/Canonical/Instance.lean)
+for an order with a fixed ground parameter now gives both an
+iteration and its table of top names.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

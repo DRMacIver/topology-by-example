@@ -685,6 +685,7 @@ public import TopologyByExample.Forcing.Capture.Localize.Words.Wide
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Iteration
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Models.Joint
 public import TopologyByExample.Forcing.Capture.Models.Result
@@ -2932,6 +2933,7 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
+public import TopologyByExample.Forcing.ProtectedTree.Last
 public import TopologyByExample.Forcing.PsiCohen.Hit
 public import TopologyByExample.Forcing.PsiCohen.Matrix
 public import TopologyByExample.Forcing.PsiCohen.Principle

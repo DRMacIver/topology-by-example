@@ -166,11 +166,16 @@ theorem FusionIter.noNew (hS : FusionIter S o) (ha : a ∈ insert κ κ) : NoNew
   (hasMasters_of_step hS ha fun θ₀ θ K X n hC haK h0 ↦
     hS.step a ha θ₀ θ K X n hC haK ∅ h0 (empty_stage S) (ZFSet.empty_subset _)).noNew
 
-/-- In the homogeneous tree iteration, every first model suffices. -/
-theorem TreeIter.fusion (hS : TreeIter S o) : FusionIter S o := by
-  refine ⟨hS.chainIter, fun l hl ↦ ?_⟩
+/-- If all first models work, no stationary choice of the first model is needed. -/
+theorem ChainIter.fusion_of_uniform (hS : ChainIter S o)
+    (h : ∀ c (hc : c ∈ κ), ∀ θ K, ExtendsFilters S o θ K hc) : FusionIter S o := by
+  refine ⟨hS, fun l hl ↦ ?_⟩
   obtain ⟨θ, K, hm, hk⟩ := exists_model_list l hl
-  exact ⟨θ, K, hm, hk, fun c hc ↦ (hS.stage c).extendsFilters hc⟩
+  exact ⟨θ, K, hm, hk, fun c hc ↦ h c hc θ K⟩
+
+/-- In the homogeneous tree iteration, every first model suffices. -/
+theorem TreeIter.fusion (hS : TreeIter S o) : FusionIter S o :=
+  hS.chainIter.fusion_of_uniform fun c hc _ _ ↦ (hS.stage c).extendsFilters hc
 
 /-- Iterations of the tree poset add no countable subsets of ground sets. -/
 theorem TreeIter.noNew (hS : TreeIter S o) (ha : a ∈ insert κ κ) : NoNew (csIterPoset M S ha) :=

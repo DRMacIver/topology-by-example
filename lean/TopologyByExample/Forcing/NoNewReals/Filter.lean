@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.NoNewReals
 
-open TransitiveModel CSIter PPointLimit TreePoset
+open TransitiveModel CSIter PPointLimit
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ N K a b c g o p q r s t v w x y : ZFSet.{u}}
@@ -111,15 +111,14 @@ theorem val_entryAt_mem (hp : p ∈ (full S).P) {G : Set ZFSet.{u}}
 
 end Entry
 
-/-- The order of the values of the entries at `c`, for a tree stage. -/
-theorem TreeStage.entry_condLe (hS : TreeStage S o c) (hc : c ∈ κ) (h : (full S).Le p q)
+/-- The order of the values of the entries at a successor stage. -/
+theorem val_entryAt_le (ho : TopName S o) (hc : c ∈ κ) (h : (full S).Le p q)
     (hqc : dom q ⊆ insert c c) {G : Set ZFSet.{u}} (hG : IsGeneric (before S hc) G)
-    (hpG : restrict p c ∈ G) : CondLe (val G (entryAt o c p)) (val G (entryAt o c q)) := by
+    (hpG : restrict p c ∈ G) :
+    ((csIterStageQ M S hc).eval hG).Le (val G (entryAt o c p)) (val G (entryAt o c q)) := by
   have hcI := ZFSet.mem_insert_of_mem κ hc
-  have := le_entry hS.top hc h.mem_left h.mem_right hqc (t := restrict p c) dom_restrict_subset
+  exact le_entry ho hc h.mem_left h.mem_right hqc (t := restrict p c) dom_restrict_subset
     (.refl (restrict_mem_P hcI h.mem_left)) (restrict_le hcI h) (fun w hw _ _ ↦ hw.trans h) hG hpG
-  rw [hS.eval hc G hG] at this
-  exact (le_iff.mp this).2.2
 
 /-- Extend a condition at a successor by checking the order of a single entry
 in every intermediate extension containing the stronger prefix. -/
