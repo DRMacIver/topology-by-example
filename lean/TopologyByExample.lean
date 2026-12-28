@@ -4266,6 +4266,8 @@ public import TopologyByExample.Forcing.FilledTowers.Orbit.Model
 public import TopologyByExample.Forcing.FillingAxiom.Colouring
 public import TopologyByExample.Forcing.IdealChains.Models
 public import TopologyByExample.Forcing.JointFar.Miller
+public import TopologyByExample.Forcing.LabelledPairs.Model
+public import TopologyByExample.Forcing.LabelledPairs.Sentence
 public import TopologyByExample.Forcing.MartinPoints.Models
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
@@ -9608,6 +9610,7 @@ public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.DowCompacta.Space
 public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
+public import TopologyByExample.Theorems.SequentialB.LabelledCrossing
 public import TopologyByExample.Theorems.ThinSets.Free
 public import TopologyByExample.Theorems.ThinSets.Perfect
 public import TopologyByExample.Theorems.UniverseProperties.HittingChains

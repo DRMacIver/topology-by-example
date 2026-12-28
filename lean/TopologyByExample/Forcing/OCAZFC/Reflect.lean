@@ -24,8 +24,8 @@ the sequence with index below `α`.
 * `OCAClosed`: the closure test, with `closed_cofinal` and `closed_mono`.
 * `not_sigmaK1HomIn_stage`: the reals with index below `α` are not `σ`-`K₁`-homogeneous.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -103,9 +103,9 @@ theorem isCountableIn_codeIndex : IsCountableIn M codeIndex.{u} := by
       (hasInjectionIn_finSeqs_card hW (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hFS))
     hasInjectionIn_omega_prod_omega
 
-/-- A name for a tree code is a countable set. -/
-theorem isCountableIn_ocaNamesT {r : ZFSet.{u}} (hr : r ∈ ocaNamesT M) : IsCountableIn M r := by
-  have hc := codeIndex_mem (M := M)
+/-- A nice name on a countable domain is a countable set. -/
+theorem isCountableIn_ocaNames {D r : ZFSet.{u}} (hc : D ∈ M) (hD : IsCountableIn M D)
+    (hr : r ∈ ocaNames M D) : IsCountableIn M r := by
   obtain ⟨hrM, hrf⟩ := (mem_ocaNames hc).mp hr
   have hd : Definable2 M (fun k y ↦ ∃ v ∈ M, y = ZFSet.pair k v) := by zfdef
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hc hrM hd fun k hk ↦
@@ -113,13 +113,17 @@ theorem isCountableIn_ocaNamesT {r : ZFSet.{u}} (hr : r ∈ ocaNamesT M) : IsCou
       (TransitiveModel.trans hrM ((pair_mem_iff_eq_apply hrf hk).mpr rfl)), rfl⟩
   refine hasInjectionIn_trans hrM hc omega_mem
     (hasInjectionIn_of_hasSurjectionIn hrM hc ⟨F, hF, hFf, fun y hy ↦ ?_⟩)
-    isCountableIn_codeIndex
+    hD
   obtain ⟨k, hk, v, -, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hy)
   obtain ⟨v', -, he⟩ := hFs k hk
   have hm := apply_mem_codomain hFf hk
   rw [he] at hm
   refine ⟨k, hk, (pair_mem_iff_eq_apply hFf hk).mpr ?_⟩
   rw [he, hrf.2 k hk |>.unique hy hm]
+
+/-- A name for a tree code is a countable set. -/
+theorem isCountableIn_ocaNamesT {r : ZFSet.{u}} (hr : r ∈ ocaNamesT M) : IsCountableIn M r :=
+  isCountableIn_ocaNames codeIndex_mem isCountableIn_codeIndex hr
 
 /-- The names for tree codes supported in `β`. -/
 def namesBelow (M : Set ZFSet.{u}) [TransitiveModel M] (β : ZFSet.{u}) : ZFSet.{u} :=
@@ -157,20 +161,20 @@ theorem namesBelow_small (hCH : CHIn M) {β : ZFSet.{u}} (hβ : β ∈ aleph2In 
   refine ZFSet.pair_mem_prod.mpr ⟨hk, (mem_cntSubsetsIn hD).mpr ⟨hvM, fun t ht ↦ ?_, hvc⟩⟩
   exact hrs.mem_fsDomain hc hrT hβ hk ((pair_mem_iff_eq_apply hrf hk).mp hp ▸ ht)
 
-/-- A name for a tree code over a countably bounded stage is supported below that stage. -/
-theorem exists_suppIn_of_countablyBounded {α r : ZFSet.{u}} (hα : α ∈ aleph2In M)
-    (hb : CountablyBounded M α) (hr : r ∈ ocaNamesT M)
-    (hrα : ∀ k ∈ codeIndex, ∀ t ∈ apply r k, t ∈ fsDomain M α) :
+/-- A nice name on a countable domain over a countably bounded stage is supported
+below that stage. -/
+theorem exists_suppIn_countable {α D r : ZFSet.{u}} (hα : α ∈ aleph2In M)
+    (hb : CountablyBounded M α) (hc : D ∈ M) (hD : IsCountableIn M D)
+    (hr : r ∈ ocaNames M D) (hrα : ∀ k ∈ D, ∀ t ∈ apply r k, t ∈ fsDomain M α) :
     ∃ β ∈ α, SuppIn M r β := by
   have h2 := aleph2In_mem (M := M)
   have hαM := TransitiveModel.trans h2 hα
   have hαo := isOrdinal_aleph2In.mem hα
-  have hc := codeIndex_mem (M := M)
   obtain ⟨hrM, hrf⟩ := (mem_ocaNames hc).mp hr
   have hd₁ : Definable2 M (fun t y ↦ dom t ⊆ y) := by zfdef
   have hd₂ : Definable2 M (fun p y ↦ ∀ k ∈ M, ∀ v ∈ M, p = ZFSet.pair k v →
       ∀ t ∈ v, dom t ⊆ y) := by zfdef
-  obtain ⟨β, hβ, h⟩ := hb.bound hαM hrM (isCountableIn_ocaNamesT hr) hd₂ fun p hp ↦ by
+  obtain ⟨β, hβ, h⟩ := hb.bound hαM hrM (isCountableIn_ocaNames hc hD hr) hd₂ fun p hp ↦ by
     obtain ⟨k, hk, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hp)
     obtain ⟨hvM, -, hvc⟩ := (mem_cntSubsetsIn (fsDomain_mem h2)).mp hv
     obtain ⟨β, hβ, h⟩ := hb.bound hαM hvM hvc hd₁ fun t ht ↦ by
@@ -186,6 +190,13 @@ theorem exists_suppIn_of_countablyBounded {α r : ZFSet.{u}} (hα : α ∈ aleph
   refine ⟨β, hβ, fun k hk v hv hp t ht x hx ↦ ?_⟩
   obtain ⟨y, hy, hty⟩ := h _ hp
   exact (hαo.mem hβ).isTransitive _ hy (hty k hk v hv rfl t ht hx)
+
+/-- A name for a tree code over a countably bounded stage is supported below that stage. -/
+theorem exists_suppIn_of_countablyBounded {α r : ZFSet.{u}} (hα : α ∈ aleph2In M)
+    (hb : CountablyBounded M α) (hr : r ∈ ocaNamesT M)
+    (hrα : ∀ k ∈ codeIndex, ∀ t ∈ apply r k, t ∈ fsDomain M α) :
+    ∃ β ∈ α, SuppIn M r β :=
+  exists_suppIn_countable hα hb codeIndex_mem isCountableIn_codeIndex hr hrα
 
 /-- The closure test: `α` bounds the data `b`, `τ`, `p₁`, `τB` for names supported in `β` and
 indices below `β`. -/

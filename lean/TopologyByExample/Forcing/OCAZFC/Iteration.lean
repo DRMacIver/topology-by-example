@@ -23,8 +23,8 @@ by the iteration adds such a set as well.
 
 * `exists_iteration`: the iteration, with these two properties.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -35,9 +35,22 @@ namespace TopologyByExample.Forcing.OCAZFC
 
 open TransitiveModel
 
+/-- Restricting a generic filter to an initial segment does not affect names supported
+on that segment. -/
+theorem nameValue_res {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+    {α D τ : ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
+    (hα : α ∈ aleph2In M.carrier) (h : ∀ k ∈ D, ∀ t ∈ apply τ k, t ∈ fsDomain M.carrier α) :
+    nameValue D τ (genericSet (B.poset (B.index_lt hα)) (B.res G α)) =
+      nameValue D τ (genericSet (B.poset B.index_top) G) := by
+  have hK := B.res_generic B.index_top (B.index_lt hα) (B.subset_of_mem B.index_top hα) hG
+  refine ZFSet.ext fun k ↦ mem_ocaVal.trans (Iff.trans ?_ mem_ocaVal.symm)
+  refine and_congr_right fun hk ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
+  rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
+  exact ⟨And.left, fun h' ↦ ⟨h', h k hk t ht⟩⟩
+
 /-- The coloured pairs of indices are those of distinct reals which form a pair of the first
 colour. -/
-private theorem sectionPair_iff {N : Set ZFSet.{u}} [TransitiveModel N]
+theorem sectionPair_iff {N : Set ZFSet.{u}} [TransitiveModel N]
     {EX EB x O W ξ η : ZFSet.{u}} (hW : ∀ y ∈ W, ZFSet.IsFunc ZFSet.omega ZFSet.omega y)
     (hEX : EX ⊆ ZFSet.prod O (ZFSet.prod ZFSet.omega ZFSet.omega))
     (hEB : EB ⊆ ZFSet.prod (finSeqs ZFSet.omega) (finSeqs ZFSet.omega)) (hx : ZFSet.IsFunc O W x)
@@ -64,6 +77,37 @@ private theorem sectionPair_iff {N : Set ZFSet.{u}} [TransitiveModel N]
   · obtain ⟨hs', ht'⟩ := ZFSet.pair_mem_prod.mp (hEB hst)
     exact ⟨s, hs', t, ht', hst, h1, h2⟩
 
+/-- Represent a subfamily of the sections by distinct indices, retaining the edges. -/
+theorem exists_section_codes {N : Set ZFSet.{u}} [TransitiveModel N]
+    {EX EB x Y : ZFSet.{u}} (hY : Y ∈ N) (hs : Y ⊆ ran x)
+    (hEX : EX ⊆ ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
+    (hEB : EB ⊆ ZFSet.prod (finSeqs ZFSet.omega) (finSeqs ZFSet.omega)) (hx : x ∈ N)
+    (hxf : ZFSet.IsFunc (aleph1In N) (omegaFunsIn N) x)
+    (h : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
+      ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply x a)
+    : ∃ idx ∈ N, IsInjection Y (aleph1In N) idx ∧
+      ∀ y ∈ Y, ∀ z ∈ Y, y ≠ z → OCAOpenPair EB y z →
+        ZFSet.pair (apply idx y) (apply idx z) ∈ colouredPairs N (aleph1In N) EX EB := by
+  have h1 := aleph1In_mem (M := N)
+  have hxi := isFunction_of_isFunc hxf
+  obtain ⟨idx, hi, hif, his⟩ := exists_selector_of_definable hY h1
+    (P := fun y ξ ↦ ZFSet.pair ξ y ∈ x) (by zfdef) fun y hy ↦ by
+      obtain ⟨ξ, hξ⟩ := mem_ran.mp (hs hy)
+      exact ⟨ξ, (ZFSet.pair_mem_prod.mp (hxf.1 hξ)).1, hξ⟩
+  have hiv {y : ZFSet.{u}} (hy : y ∈ Y) : apply x (apply idx y) = y :=
+    apply_eq_of_mem hxi (his y hy)
+  have hii : IsInjection Y (aleph1In N) idx := by
+    refine ⟨hif, fun y hy z hz ξ _ hyξ hzξ ↦ ?_⟩
+    rw [← hiv hy, ← hiv hz, apply_eq_of_mem (isFunction_of_isFunc hif) hyξ,
+      apply_eq_of_mem (isFunction_of_isFunc hif) hzξ]
+  refine ⟨idx, hi, hii, fun y hy z hz hne hyz ↦ ?_⟩
+  have h5 := apply_mem_codomain hif hy
+  have h6 := apply_mem_codomain hif hz
+  refine mem_colouredPairs.mpr ⟨h5, h6, (sectionPair_iff
+    (fun y hy ↦ (mem_omegaFunsIn.mp hy).2) hEX hEB hxf h h5 h6).mpr ?_⟩
+  rw [hiv hy, hiv hz]
+  exact ⟨hne, hyz⟩
+
 /-- Under `CH`, if the sections of `EX` are not a countable union of sets without pairs of the first
 colour, then each order which answers `EX` and `EB` has a clique map. -/
 private theorem IsAnswer.exists_cliqueMap_of_not {N : Set ZFSet.{u}} [TransitiveModel N]
@@ -75,33 +119,14 @@ private theorem IsAnswer.exists_cliqueMap_of_not {N : Set ZFSet.{u}} [Transitive
       ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply x a)
     (hsymm : OCABasisSymm EB) (hnot : ¬ OCASigmaK1HomIn N (ran x) EB) :
     ∃ e ∈ N, IsCliqueMap (aleph1In N) (colouredPairs N (aleph1In N) EX EB) R e := by
-  have h1 := aleph1In_mem (M := N)
   have hX := ran_mem hx
-  have hxi := isFunction_of_isFunc hxf
-  obtain ⟨idx, hi, hif, his⟩ := exists_selector_of_definable hX h1
-    (P := fun y ξ ↦ ZFSet.pair ξ y ∈ x) (by zfdef) fun y hy ↦ by
-      obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
-      exact ⟨ξ, (ZFSet.pair_mem_prod.mp (hxf.1 hξ)).1, hξ⟩
-  have hiv {y : ZFSet.{u}} (hy : y ∈ ran x) : apply x (apply idx y) = y :=
-    apply_eq_of_mem hxi (his y hy)
-  have hii : IsInjection (ran x) (aleph1In N) idx := by
-    refine ⟨hif, fun y hy z hz ξ _ hyξ hzξ ↦ ?_⟩
-    rw [← hiv hy, ← hiv hz, apply_eq_of_mem (isFunction_of_isFunc hif) hyξ,
-      apply_eq_of_mem (isFunction_of_isFunc hif) hzξ]
+  obtain ⟨idx, hi, hii, hc⟩ := exists_section_codes hX (fun _ hy ↦ hy) hEX hEB hx hxf h
   obtain ⟨R', hR', h2, h3, h4⟩ := exists_isCccOrder_cliqueMap hCH hX hB
-    (A := colouredPairs N (aleph1In N) EX EB) (fun y hy ↦ by
-      obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
-      exact (ZFSet.pair_mem_prod.mp (hxf.1 hξ)).2) hi hii hsymm hnot fun y hy z hz hne hyz ↦ by
-        have h5 := apply_mem_codomain hif hy
-        have h6 := apply_mem_codomain hif hz
-        refine mem_colouredPairs.mpr ⟨h5, h6, (sectionPair_iff
-          (fun y hy ↦ (mem_omegaFunsIn.mp hy).2) hEX hEB hxf h h5 h6).mpr ?_⟩
-        rw [hiv hy, hiv hz]
-        exact ⟨hne, hyz⟩
+    (A := colouredPairs N (aleph1In N) EX EB) (ran_subset_of_isFunc hxf) hi hii hsymm hnot hc
   exact hR.exists_cliqueMap ⟨R', hR', h2, h3, h4⟩
 
 /-- An uncountable set of indices with coloured pairs gives an uncountable set of reals. -/
-private theorem exists_homogeneous {N : Set ZFSet.{u}} [TransitiveModel N]
+theorem exists_homogeneous {N : Set ZFSet.{u}} [TransitiveModel N]
     {O W B x J : ZFSet.{u}} (hx : x ∈ N) (hxf : ZFSet.IsFunc O W x) (hJ : J ∈ N) (hJO : J ⊆ O)
     (hJu : ¬ IsCountableIn N J) (hJB : ∀ ξ ∈ J, ∀ η ∈ J, ξ ≠ η →
       apply x ξ ≠ apply x η ∧ OCAOpenPair B (apply x ξ) (apply x η)) :
@@ -189,10 +214,7 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
       nameValue D τ (genericSet (B.poset (B.index_lt hα)) (B.res G α)) =
         nameValue D τ (genericSet
           (fsIterPoset M.carrier B.f B.mem B.func (aleph2In M.carrier) B.index_top) G) := by
-    refine ZFSet.ext fun k ↦ mem_ocaVal.trans (Iff.trans ?_ mem_ocaVal.symm)
-    refine and_congr_right fun hk ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
-    rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
-    exact ⟨And.left, fun h' ↦ ⟨h', h k hk t ht⟩⟩
+    exact nameValue_res (B := B) hG hα h
   rw [← hval hBα]
   rw [← hval hXα] at hxE
   let EX := nameValue (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
