@@ -15,7 +15,7 @@ public import TopologyByExample.Forcing.SequentialModels.Restrict
 Consider a countable support iteration of length `ω₂` over a model with `CH`, whose iterands satisfy
 the isomorphism condition, and a sequence of names which anticipates the relations between sets of
 natural numbers in the last model. Let `T` be a tree in the ground model which is closed under
-merging and remains a Souslin tree in the last model and in the models of all stages.
+prefix replacement and remains a Souslin tree at all stages and in the final model.
 
 Suppose that the iteration has the following property at each stage `α` whose countable subsets are
 bounded. If the anticipated relation is a splitting relation of being far in the model of the stage
@@ -283,8 +283,7 @@ free sequences in the extensions by a branch of the tree receives a free sequenc
 iteration. Then in the last model every relation of being far which splits all infinite
 subsets of some infinite set has free sequences in all extensions by a branch of the tree. -/
 theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier) {T ν : ZFSet.{u}}
-    (hTM : T ∈ M.carrier) (hTs : IsBinarySouslinTreeIn M.carrier T)
-    (hm : ClosedUnderMerging M.carrier T)
+    (hTM : T ∈ M.carrier) (hm : SelfTree.Patching T)
     (hTst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier T)
     (hTN : IsBinarySouslinTreeIn (finalModel hG).carrier T) (hν : Anticipates hG ν)
     (hνc : ∀ α (hα : α ∈ aleph2In M.carrier),
@@ -318,10 +317,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
     have hbr := isBranch_of_isGeneric (ground_subset hG hTM) hTN hb
     have hbV : IsGeneric PV b :=
       IsBranch.isGeneric hTV (hTst α hα) ⟨hbr.subset, hbr.chain, hbr.down, h1 ▸ hbr.cofinal⟩
-    have hm' : ClosedUnderMerging V.carrier T := hm.mono hTM hTs
-      (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hα))
-        (generic_upTo hG hα))
-    have h' := h.all_branches V hTV (hTst α hα) hm' hR' hd hbV
+    have h' := h.all_branches V hTV (hTst α hα) hm hR' hd hbV
     refine h'.lift hVN (subset_genericExtension _ hbV.one_mem) ?_ h1 hsub
     exact genericExtension_subset_of_mem PV hbV.subset (N := (N.extend _ hb).carrier)
       (hVN.trans hNb) (genericSet_mem_genericExtension _ hb.toIsFilter)
@@ -332,8 +328,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
 `ℵ₁` in the last model, then in each extension of the last model by a branch of the tree every
 splitting relation of being far has a free sequence of length `ω₁`. -/
 theorem splittingFarHasFreeSequenceIn_of_step (hAll : AllPic S) (hCH : CHIn M.carrier)
-    {T ν : ZFSet.{u}} (hTM : T ∈ M.carrier) (hTs : IsBinarySouslinTreeIn M.carrier T)
-    (hm : ClosedUnderMerging M.carrier T)
+    {T ν : ZFSet.{u}} (hTM : T ∈ M.carrier) (hm : SelfTree.Patching T)
     (hTst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier T)
     (hTN : IsBinarySouslinTreeIn (finalModel hG).carrier T) (hν : Anticipates hG ν)
     (hνc : ∀ α (hα : α ∈ aleph2In M.carrier),
@@ -349,7 +344,7 @@ theorem splittingFarHasFreeSequenceIn_of_step (hAll : AllPic S) (hCH : CHIn M.ca
     (hb : IsGeneric (souslinTreePoset T (ground_subset hG hTM) hTN) b) :
     SplittingFarHasFreeSequenceIn ((finalModel hG).extend _ hb).carrier :=
   splittingFarHasFreeSequenceIn_extend _ _ _ ht
-    (farSequencesOverTree_finalModel hG hAll hCH hTM hTs hm hTst hTN hν hνc hstep) hb
+    (farSequencesOverTree_finalModel hG hAll hCH hTM hm hTst hTN hν hνc hstep) hb
 
 end StageReflect
 
