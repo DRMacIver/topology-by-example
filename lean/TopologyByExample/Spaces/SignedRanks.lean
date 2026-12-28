@@ -28,7 +28,9 @@ namespace TopologyByExample.SignedRanks
 /-- A real may occur on at most one of the two sides. -/
 @[ext]
 structure Space where
+  /-- The ranks and real labels on the positive side. -/
   pos : Set (ℕ × ℝ)
+  /-- The ranks and real labels on the negative side. -/
   neg : Set (ℕ × ℝ)
   fp : pos.Finite
   fn : neg.Finite
