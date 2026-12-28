@@ -16,6 +16,7 @@ from topology_by_example import universes as tool
 from topology_by_example.lean_index import parse_lean_file
 from topology_by_example.universe_basis import basis
 from topology_by_example.universe_matrix import Matrix
+from topology_by_example.universe_pairs import PairTable
 from topology_by_example.universes import Equation, Search, Tables, Universe, negate
 
 LEAN = REPO_ROOT / "lean" / "TopologyByExample"
@@ -337,6 +338,36 @@ def test_basis_certificate():
         replace(result, obstructions=result.obstructions * 2).verify(u, u.properties)
 
 
+def test_directed_implications(capsys):
+    tables = Tables(
+        classes=[{"code": "P", "tier": "exact"},
+                 *({"code": s, "tier": "further"} for s in "ABCD")],
+        theorems=[{"rule": "A => P", "theorem": "first"}, {"rule": "P => B", "theorem": "second"}],
+        joint=[{"theorem": "conditional", "also": "A, ~C, ~D", "supercompact": True},
+               {"theorem": "ordinary", "also": "A, ~C"},
+               {"theorem": "other", "also": "C"}],
+        variants=[{"kind": "lean", "id": "summary", "values": "B, ~A"}],
+    )
+    with pytest.raises(ValueError, match="Lean evidence"):
+        PairTable(Universe("ordinary", tables))
+    assert tool.main(["pairs", "--csv"], tables) == 0
+    rows = {(r["premise"], r["conclusion"]): r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert set(rows) == set(itertools.permutations("ABCD", 2))
+    assert rows["A", "B"]["status"] == "implied"
+    assert set(rows["A", "B"]["rules"].split(" | ")) == {"first", "second"}
+    assert rows["B", "A"]["status"] == "undetermined"
+    assert rows["C", "D"]["status"] == "undetermined"
+    # The conditional record on its own would give a smaller cover, but would
+    # introduce an unnecessary hypothesis for the implication from B to C.
+    assert rows["B", "C"]["countermodel"] == "ordinary"
+    assert not rows["B", "C"]["large_cardinal"]
+    assert rows["A", "D"]["countermodel"] == "conditional"
+    assert rows["A", "D"]["large_cardinal"] == "supercompact cardinal"
+    assert tool.main(["pairs"], tables) == 0
+    assert "`conditional` (supercompact cardinal)" in capsys.readouterr().out
+    assert not PairTable(Universe("lean", replace(tables, joint=[]))).models
+
+
 def test_matrix(capsys):
     tables = Tables(
         classes=[{"code": "P", "tier": "exact"},
@@ -565,6 +596,36 @@ def test_matrix_proofs(tables):
         label = r["witness"]
         assert (r["supercompact"] == "true") == claims.get(label, {}).get("supercompact", False)
         replay(matrix.direct[label], r["rules"], exact | further)
+
+    pair_table = PairTable(u)
+    report = StringIO()
+    pair_table.write_table(report)
+    page = REPO_ROOT / "notes/forcing/topological-models/pairs.md"
+    assert report.getvalue().strip() in page.read_text(), "Refresh the directed table with universes pairs"
+    out = StringIO()
+    pair_table.write_csv(out)
+    out.seek(0)
+    answers = list(csv.DictReader(out))
+    assert len(answers) == 182
+    assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 159, "undetermined": 22}
+    assert len(pair_table.models) == 11
+    assert not any(r["large_cardinal"] for r in answers)
+    for r in answers:
+        p, q = r["premise"], r["conclusion"]
+        target = {p: True, q: False}
+        if r["status"] == "refuted":
+            label = r["countermodel"]
+            assert label == pair_table.models[int(r["number"]) - 1].label
+            assert not claims.get(label, {}).get("supercompact")
+            replay(matrix.direct[label], r["rules"], target)
+        elif r["status"] == "implied":
+            assert (p, q) == ("F", "J")
+            assert not r["countermodel"]
+            replay({p: True}, r["rules"], {q: True})
+        else:
+            assert not r["rules"] and not r["countermodel"]
+            assert u.allows(target.items()) and not u.witnesses(target.items())
 
 
 @pytest.mark.integration

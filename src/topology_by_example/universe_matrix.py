@@ -54,33 +54,28 @@ class Profile:
     complete: dict[tuple[bool, ...], Witness]
 
 
-class Matrix:
-    """Use only named profile and joint claims submitted to the kernel checker.
-
-    A rule may force a value on the entire row. Otherwise the same existential
-    claim must supply all exact values and the further sign, after deduction.
-    Do not mix library summaries, separate claims or possible SAT completions.
-    """
+class ModelEvidence:
+    """Named claims, their separate consequences and the rules needed to replay them."""
 
     def __init__(self, universe: Universe):
         if universe.level:
-            raise ValueError("the profile matrix requires Lean evidence")
+            raise ValueError("model claims require Lean evidence")
         self.universe = u = universe
         self.further = studied(u, further=True)
         # A named profile is checked with all exact values, even if the YAML
         # uses a shorter description from which the others follow.
         self.profiles: dict[str, Profile] = {}
         self.direct: dict[str, Values] = {}
-        by_row = {}
+        self.by_row: dict[tuple[bool, ...], Profile] = {}
         for item, values in u.tables.realised():
             if "lean" not in item:
                 continue
             name = item["lean"].rsplit(".", 1)[-1]
             exact = u.assignment(values)
             signs = tuple(exact.values())
-            if name in self.profiles or signs in by_row:
+            if name in self.profiles or signs in self.by_row:
                 raise ValueError(f"duplicate exact profile {name}")
-            self.profiles[name] = by_row[signs] = Profile(item["lean"], exact, {}, {})
+            self.profiles[name] = self.by_row[signs] = Profile(item["lean"], exact, {}, {})
             self.direct[item["lean"]] = exact
 
         witnesses = [Witness(label) for label in self.direct]
@@ -95,29 +90,8 @@ class Matrix:
             witnesses.append(Witness(label, item.get("supercompact", False)))
         # A conditional construction counts only when no unconditional one suffices.
         witnesses.sort(key=lambda w: w.supercompact)
-        closed = u.closed(self.direct)
-        found: dict[tuple[str, Literal], Witness] = {}
-        for witness in witnesses:
-            known = closed[witness.label]
-            if not all(k in known for k in u.exact):
-                continue
-            profile = by_row[tuple(known[k] for k in u.exact)]
-            for k in self.further:
-                if k in known:
-                    found.setdefault((profile.theorem, (k, known[k])), witness)
-            if all(k in known for k in self.further):
-                profile.complete.setdefault(tuple(known[k] for k in self.further), witness)
-
-        for profile in self.profiles.values():
-            forced = closed[profile.theorem]
-            for k in self.further:
-                if k in forced:
-                    profile.answers[k] = Answer(forced[k])
-                else:
-                    profile.answers[k] = Answer(
-                        positive=found.get((profile.theorem, (k, True))),
-                        negative=found.get((profile.theorem, (k, False))),
-                    )
+        self.witnesses = witnesses
+        self.known = u.closed(self.direct)
 
     def rules(self, facts: Values, conclusions: Values) -> list[str]:
         """Named rules which, with the recorded facts, imply all the conclusions."""
@@ -129,6 +103,40 @@ class Matrix:
             for clause in core:
                 names[self.universe.theorem_names[clause]] = None
         return list(names)
+
+
+class Matrix(ModelEvidence):
+    """Use only named profile and joint claims submitted to the kernel checker.
+
+    A rule may force a value on the entire row. Otherwise the same existential
+    claim must supply all exact values and the further sign, after deduction.
+    Do not mix library summaries, separate claims or possible SAT completions.
+    """
+
+    def __init__(self, universe: Universe):
+        super().__init__(universe)
+        found: dict[tuple[str, Literal], Witness] = {}
+        for witness in self.witnesses:
+            known = self.known[witness.label]
+            if not all(k in known for k in universe.exact):
+                continue
+            profile = self.by_row[tuple(known[k] for k in universe.exact)]
+            for k in self.further:
+                if k in known:
+                    found.setdefault((profile.theorem, (k, known[k])), witness)
+            if all(k in known for k in self.further):
+                profile.complete.setdefault(tuple(known[k] for k in self.further), witness)
+
+        for profile in self.profiles.values():
+            forced = self.known[profile.theorem]
+            for k in self.further:
+                if k in forced:
+                    profile.answers[k] = Answer(forced[k])
+                else:
+                    profile.answers[k] = Answer(
+                        positive=found.get((profile.theorem, (k, True))),
+                        negative=found.get((profile.theorem, (k, False))),
+                    )
 
     def selected(self, name: str | None) -> Iterator[tuple[str, Profile]]:
         if name is None:

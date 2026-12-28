@@ -10,6 +10,7 @@
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
+    uv run python -m topology_by_example.universes pairs [--csv]         # directed implications among the fourteen
     uv run python -m topology_by_example.universes functions [--joint lean]
     uv run python -m topology_by_example.universes check                  # the classification against the ledger
 
@@ -23,7 +24,8 @@ the recorded models, not with the number of combinations.
 ``--level`` chooses the evidence. ``lean`` uses only the implications with a named Lean theorem, and
 counts a combination as realised only if one theorem gives one model with all of it. ``ordinary``
 adds short consequences and published theorems, ``checked`` the drafts that a second reader has
-confirmed, and ``paper`` the other drafts. This is the default, except for ``table``: ``ordinary``.
+confirmed, and ``paper`` the other drafts. The default for commands accepting ``--level`` is ``paper``,
+except for ``table``, which defaults to ``ordinary``. The matrix, pairs and basis use Lean evidence.
 
 The thirteen *exact* properties are those equivalent to a statement about cardinals or trees. Each
 realised combination of them names its theorem in ``universe-combinations.yaml``;
@@ -1159,6 +1161,16 @@ def matrix_command(universe: Universe, arguments: argparse.Namespace) -> int:
     return 0
 
 
+def pairs_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """show the proof or a simultaneous countermodel for each implication between further properties"""
+    from .universe_pairs import PairTable
+
+    pairs = PairTable(universe)
+    write = pairs.write_csv if arguments.csv else pairs.write_table
+    write(sys.stdout)
+    return 0
+
+
 def basis_command(universe: Universe, arguments: argparse.Namespace) -> int:
     """project the Lean rules onto the properties and check bounds on the fewest clauses"""
     from .universe_basis import basis
@@ -1297,12 +1309,12 @@ COMMANDS = {
     function.__name__.removesuffix("_command"): function
     for function in (
         count_command, coverage_command, table_command, models_command, remaining_command, undecided_command,
-        matrix_command, basis_command,
+        matrix_command, pairs_command, basis_command,
         targets_command, unproved_command, definitions_command, implications_command, functions_command, check_command,
     )
 }
 #: the commands about the tables themselves, which have no level
-UNLEVELLED = ("coverage", "definitions", "check", "matrix", "basis")
+UNLEVELLED = ("coverage", "definitions", "check", "matrix", "pairs", "basis")
 
 
 def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int:
@@ -1317,6 +1329,9 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
                                        help="the weakest evidence used (default: %(default)s)")
     parsers["table"].set_defaults(level="ordinary")
     parsers["matrix"].set_defaults(level="lean")
+    parsers["pairs"].set_defaults(level="lean")
+    parsers["pairs"].add_argument("--csv", action="store_true",
+                                  help="one row per direction with the named rules and countermodel")
     parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
     view = parsers["matrix"].add_mutually_exclusive_group()
     view.add_argument("--full", action="store_true", help="only complete assignments witnessed by one model")

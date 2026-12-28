@@ -4,6 +4,10 @@ Which implications hold between two of the [27 properties](universe-properties.m
 exclusions of three? This note counts what the recorded [theorems](universe-theorems.yaml),
 [rules and values](universe-principles.yaml) decide, and discusses the questions which are left.
 
+The [directed table](topological-models/pairs.md) treats all 182 implications
+between distinct members of the fourteen further properties, with both
+letters positive. It gives a countermodel or the proof for each settled case.
+
 The [search for Boolean equations](universe-functions.md) tests whether these
 properties might be functions of up to three others and identifies models
 where the candidate equations make conflicting predictions.
