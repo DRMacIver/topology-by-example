@@ -1,5 +1,5 @@
 problem_id: TBE-OP-1678
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-28"
 contributor: "David R. MacIver"
@@ -12,4 +12,5 @@ points: 30
 notes: >-
   Under GCH a singular hereditary density κ of countable cofinality is a strong limit. A
   smaller dense set would give cardinality below κ by Pospíšil’s bound. Hence the whole
-  space attains the hereditary density. The ZFC question remains open.
+  space attains the hereditary density. The opposite half is
+  reported in the literature (Juhász 1980) but not yet formalised here.

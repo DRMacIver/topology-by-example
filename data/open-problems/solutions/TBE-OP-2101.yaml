@@ -14,4 +14,7 @@ notes: >-
   increasing size. Each later block has constant membership in the neighbourhoods separating
   pairs of earlier points. Linked families of traces bound the number of points to discard
   from each block, leaving a discrete union of the required size. This establishes
-  consistency of attainment above the continuum. The non-strong-limit case is unresolved.
+  consistency of attainment above the continuum. The opposite
+  half is reported in the literature (Juhász 1980) but not yet formalised here.
+  The same theorem gives TBE-OP-1677, TBE-OP-2098 and TBE-OP-2101. The strong limit case is
+  due to Hajnal and Juhász (Handbook of Set-Theoretic Topology, Ch. 1, Theorem 12.3).
