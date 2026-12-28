@@ -47,4 +47,4 @@ If its fundamental group were finitely generated, the
 [finite generation criterion](../../theorems/order-two-fg-submeta-path.md)
 would give finitely generated total homology.
 Consequently the fundamental group is infinitely generated and
-[cannot be abelian](../../theorems/alexandrov-nodec-abelian-fundamental-group-imply-finitely-generated-fundamental-group.md).
+[cannot be abelian](../../theorems/nodec-abelian-fundamental-group-imply-finitely-generated-fundamental-group.md).
