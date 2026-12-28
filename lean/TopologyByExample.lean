@@ -5561,6 +5561,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPointBoxes
 public import TopologyByExample.Theorems.FixedPointDense
 public import TopologyByExample.Theorems.FixedPointExterior
+public import TopologyByExample.Theorems.FixedPointGraphIsotopy
 public import TopologyByExample.Theorems.FixedPointMeagre
 public import TopologyByExample.Theorems.FixedPointPlacement
 public import TopologyByExample.Theorems.FixedSpecializations
