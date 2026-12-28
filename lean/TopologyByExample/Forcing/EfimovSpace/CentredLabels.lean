@@ -37,7 +37,8 @@ the branch construction. -/
 theorem IndependentSplitting.centredAt_of_sigmaCentred
     (hG : IsGeneric (B.poset B.index_top) G) (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
     (hc : IsSigmaCentredIn (St hG (B.index_lt hβ))
-      (fsStagePoset M B.mem B.func (B.index_lt hβ) (name_mem hβ) hg.1 (res_gen hG _))) :
+      (fsStagePoset M B.mem B.func (B.index_lt hβ) (name_mem hβ) hg.1
+        (res_gen hG (B.index_lt hβ)))) :
     CentredAt hG hβ := by
   let N := St hG (B.index_lt hβ)
   let W := aleph1In M.carrier
