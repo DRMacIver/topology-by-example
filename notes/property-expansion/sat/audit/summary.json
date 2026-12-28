@@ -1,39 +1,47 @@
 {
+  "conditional_scope": "selected evidence replayed on the current theory",
   "conditional_search": true,
   "implications": {
-    "1 negative open": 48,
-    "1 negative proved": 262,
-    "1 negative refuted": 56876,
-    "1 positive open": 230,
-    "1 positive proved": 3061,
-    "1 positive refuted": 53895,
+    "1 negative open": 30,
+    "1 negative proved": 266,
+    "1 negative refuted": 56890,
+    "1 positive open": 184,
+    "1 positive proved": 3072,
+    "1 positive refuted": 53930,
     "2 impossible": 12,
-    "2 negative open": 2181,
-    "2 negative proved": 11156,
-    "2 negative refuted": 1252039,
-    "2 positive open": 18243,
-    "2 positive proved": 96494,
-    "2 positive refuted": 1150639
+    "2 negative open": 1228,
+    "2 negative proved": 11488,
+    "2 negative refuted": 1252660,
+    "2 positive open": 8941,
+    "2 positive proved": 99402,
+    "2 positive refuted": 1157033
   },
-  "profiles": 72663,
+  "profiles": 73018,
   "projection": {
-    "candidates": 1501652469,
-    "clauses": 536,
-    "complete": 1041,
+    "candidates": 421917079,
+    "clauses": 652,
+    "complete": 1466,
     "coordinates": 83,
     "slice": [
       "compact",
       "t2"
     ],
-    "slice_candidates": 520,
-    "slice_complete": 47
+    "slice_candidates": 439,
+    "slice_complete": 150
   },
   "signed_pairs": {
-    "both conditional": 216,
-    "conditional exclusion": 16,
-    "conditional witness": 49,
-    "impossible": 3401,
-    "missing": 55,
-    "witness": 110635
+    "both conditional": 222,
+    "conditional exclusion": 12,
+    "conditional witness": 41,
+    "impossible": 3414,
+    "open": 5,
+    "witness": 110678
+  },
+  "slice_evidence": {
+    "both conditional": 23,
+    "conditional exclusion": 143,
+    "conditional witness": 11,
+    "missing": 112,
+    "witness": 150
   }
 }
