@@ -4125,6 +4125,7 @@ public import TopologyByExample.Spaces.PointedTelescope
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PolishInterlace
+public import TopologyByExample.Spaces.PolygonCover.Properties
 public import TopologyByExample.Spaces.PorcupineExamples
 public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Spaces.PostOfficeMetric

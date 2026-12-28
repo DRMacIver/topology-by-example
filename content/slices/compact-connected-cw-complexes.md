@@ -95,6 +95,16 @@ This time [two commuting translations give a class of order two](../spaces/seife
 in degree two. A [translation along the fibres](../spaces/seifert-torus-bundle/homeomorphism-fixed-point-property.md)
 moves every point of the total space.
 
+The [pentagon-heptagon small cover](../spaces/pentagon-heptagon-small-cover/index.md)
+is an aspherical four-manifold with the
+[fixed-point property](../spaces/pentagon-heptagon-small-cover/fixed-point-property.md).
+Its second rational homology has dimension two.
+Two [pairs of commuting loops](../spaces/pentagon-heptagon-small-cover/results/edge-loops.md)
+determine a basis in which the
+[trace of a self-map](../spaces/pentagon-heptagon-small-cover/results/rational-homology.md)
+has [even numerator and odd denominator](../theorems/commuting-pairs-trace.md). Thus the degree-two term of
+the Lefschetz number cannot cancel the contribution from degree zero.
+
 ## Fixed points on H-spaces
 
 A compact connected CW-complex admitting an H-space structure has the

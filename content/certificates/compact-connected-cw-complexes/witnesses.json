@@ -1528,6 +1528,10 @@
     {
       "recipe": "seifert-torus-bundle",
       "pattern": "0000110001010001010"
+    },
+    {
+      "recipe": "pentagon-heptagon-small-cover",
+      "pattern": "0000110000001001011"
     }
   ]
 }
