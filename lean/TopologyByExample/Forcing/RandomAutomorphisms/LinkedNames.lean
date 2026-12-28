@@ -42,9 +42,11 @@ variable {U V : Set ZFSet.{u}} [TransitiveModel U] [TransitiveModel V]
 conditions leaving a row free can be extended to prescribe any admissible value there. -/
 structure Rows (U : Set ZFSet.{u}) [TransitiveModel U] (P R : ZFSet.{u})
     (H : Set ZFSet.{u}) (x : ℕ → Finset ℕ) (A : Set (Finset ℕ)) where
+  /-- The row is available for a common extension to prescribe its value. -/
   free : ZFSet.{u} → ℕ → Prop
   def_free : ∀ {p j}, DefTerm U p → Term U j → DefinablePred U fun ρ ↦ free (p ρ) (j ρ)
   free_late : ∀ p ∈ P, ∀ᶠ j in atTop, free p j
+  /-- The condition prescribes the indicated finite set as the value of the row. -/
   sets : ZFSet.{u} → ℕ → Finset ℕ → Prop
   def_sets : ∀ {p j b}, DefTerm U p → Term U j → Term U b →
     DefinablePred U fun ρ ↦ sets (p ρ) (j ρ) (b ρ)
