@@ -544,6 +544,13 @@ families:
   - {cell: '4', theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_joint, also: 'C2, FP'}
   - {cell: '5', theorem: TopologyByExample.Forcing.FarRelationRows.exists_hechler_joint, also: 'C2, FP, US'}
   - {cell: '6B', theorem: TopologyByExample.Forcing.FarRelationRows.exists_laver_joint, also: 'C2, FP'}
+- rows: [power]
+  trees: [false]
+  args:
+  - TopologyByExample.Forcing.FarRelationRows.hasJointIterands_splittingFar
+  - power
+  - (Or.inr TopologyByExample.Forcing.FarRelationRows.keptByLastStep_splittingFar)
+  cases:
   - {cell: '7', theorem: TopologyByExample.Forcing.FarRelationRows.exists_narrow_joint, also: 'C2, FP'}
   - {cell: '8', theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint, also: 'C2, FP, US'}
   - {cell: '10', theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint, also: 'C2, FP, US'}
@@ -551,6 +558,14 @@ families:
   - {cell: '11P', theorem: TopologyByExample.Forcing.FarRelationRows.exists_wide_joint, also: 'C2, FP'}
   - {cell: '12', theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_joint, also: 'C2, FP, US'}
   - {cell: '12P', theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_joint, also: 'C2, FP, US'}
+- rows: [plain]
+  trees: [false]
+  args: []
+  cases:
+  - {cell: '7', theorem: TopologyByExample.Forcing.CompactPoints.exists_narrow_points, also: 'C2, FP, SQ'}
+  - {cell: '11', theorem: TopologyByExample.Forcing.CompactPoints.exists_promise_wide_points, also: 'C2, FP, SQ'}
+  - {cell: '11P', theorem: TopologyByExample.Forcing.CompactPoints.exists_wide_points, also: 'C2, FP, SQ'}
+  - {cell: '12', theorem: TopologyByExample.Forcing.CompactPoints.exists_promise_points, also: 'C2, FP, SQ, US'}
 - rows: [plain, power]
   trees: [true, false]
   args: [power, tree]

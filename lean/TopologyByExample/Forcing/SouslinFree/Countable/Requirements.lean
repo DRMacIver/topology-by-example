@@ -20,8 +20,8 @@ of various kinds has this property by fusion.
 The collection of the dense sets and tables follows the construction of a master condition
 for Laver forcing written by Codex (OpenAI's AI model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -103,7 +103,8 @@ private theorem definable_setTable (hj : J ∈ V) (he : e ∈ V) : Definable1 V 
       (Delta0Pred.bex_const ht Q.P_mem ((Q.delta0_le 0 3).and
         (Delta0Pred.pair_mem ht nonempty 0 1 4))))))).toDefinable
 
-private theorem collect_setTables (hn : N ∈ V) (hc : IsCountableIn V N) (hj : J ∈ V) (he : e ∈ V)
+/-- Collect the sets of answers to all the tables in the submodel. -/
+theorem collect_setTables (hn : N ∈ V) (hc : IsCountableIn V N) (hj : J ∈ V) (he : e ∈ V)
     (hh : H ∈ V) :
     ∃ A ∈ V, IsCountableIn V A ∧
       ∀ E, E ∈ A ↔ ∃ D ∈ N, SetTable J Q e D ∧ E = choices Q D H := by

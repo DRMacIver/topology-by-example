@@ -1219,6 +1219,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.CompactPoints.AvoidRows
 public import TopologyByExample.Forcing.CompactPoints.Books
+public import TopologyByExample.Forcing.CompactPoints.BoundingRows
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 public import TopologyByExample.Forcing.CompactPoints.ClosedTower
 public import TopologyByExample.Forcing.CompactPoints.Code
@@ -1229,11 +1230,13 @@ public import TopologyByExample.Forcing.CompactPoints.DescendStage
 public import TopologyByExample.Forcing.CompactPoints.Family
 public import TopologyByExample.Forcing.CompactPoints.FreeSequence
 public import TopologyByExample.Forcing.CompactPoints.FreeStage
+public import TopologyByExample.Forcing.CompactPoints.Interleave
 public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.CompactPoints.Iterand
 public import TopologyByExample.Forcing.CompactPoints.JointPoints
 public import TopologyByExample.Forcing.CompactPoints.Model
 public import TopologyByExample.Forcing.CompactPoints.ModelPoints
+public import TopologyByExample.Forcing.CompactPoints.NarrowRow
 public import TopologyByExample.Forcing.CompactPoints.OneStep
 public import TopologyByExample.Forcing.CompactPoints.PlainRows
 public import TopologyByExample.Forcing.CompactPoints.Poset
@@ -2682,6 +2685,7 @@ public import TopologyByExample.Forcing.PartitionQSet.Trees
 public import TopologyByExample.Forcing.PartitionQSet.Uniformity
 public import TopologyByExample.Forcing.PartitionQSet.Walk
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
+public import TopologyByExample.Forcing.PartitionTight.Chains
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.PartitionTight.Cover
 public import TopologyByExample.Forcing.PartitionTight.Extension
@@ -2689,6 +2693,7 @@ public import TopologyByExample.Forcing.PartitionTight.Force
 public import TopologyByExample.Forcing.PartitionTight.ForceMix
 public import TopologyByExample.Forcing.PartitionTight.Forced
 public import TopologyByExample.Forcing.PartitionTight.Fusion
+public import TopologyByExample.Forcing.PartitionTight.FusionSteps
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.PartitionTight.Iterate
 public import TopologyByExample.Forcing.PartitionTight.Join
@@ -3271,6 +3276,7 @@ public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
 public import TopologyByExample.Forcing.SouslinFree.Catch
+public import TopologyByExample.Forcing.SouslinFree.Countable.Chains
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand

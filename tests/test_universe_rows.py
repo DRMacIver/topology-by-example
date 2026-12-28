@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 250, "±†": 1, "+": 101, "+†": 4, "−": 268, "?": 191,
+        "Y": 108, "N": 491, "±": 254, "±†": 1, "+": 101, "+†": 4, "−": 264, "?": 191,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -520,12 +520,21 @@ def test_joint_families(tables):
     """The kernel gets the exact values and all extra principles in one existential claim."""
     lean = Universe("lean", tables)
     checks = {c["label"]: c for c in tool.joint_claims()}
-    free = {key: c for key, c in checks.items() if ".FarRelationRows." in key and "_joint (" in key}
+    # On the non-Q-set rows prefer a single witness for free sequences and compact points
+    # whenever available. Keep the general iteration for the remaining power choices.
+    free = {
+        key: c for key, c in checks.items()
+        if (".FarRelationRows." in key and "_joint (" in key)
+        or (".CompactPoints." in key and lean.realised[key]["E"])
+    }
     assert len(free) == 26
     assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 26
     assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
     for key, check in free.items():
-        assert "hasJointIterands_splittingFar" in check["proof"]
+        if ".CompactPoints." in key:
+            assert "SeqCompactPointsFullIn N.carrier" in check["target"]
+        else:
+            assert "hasJointIterands_splittingFar" in check["proof"]
         assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
         assert check["target"].count("∃") == 1
     ladders = [lean.realised[key] for key in checks if "_ladder (" in key]
@@ -602,7 +611,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15842, "ordinary": 5, "checked": 1134, "paper": 146,
+        "lean": 15843, "ordinary": 5, "checked": 1133, "paper": 146,
         "excluded": 3629, "undetermined": 2644,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]

@@ -21,8 +21,8 @@ which meets those which meet all rows also meets `x`. If the poset satisfies the
 condition then it preserves the closed sets which meet all sets in a countable elementary submodel
 which meet all rows.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -74,31 +74,41 @@ theorem RowPreservingOn.rowPreservingFor (h : RowPreservingOn V Q e ∅) :
   exact h H hH (closedUnder_empty H) h1 h2 h3 h4 h5 h6 h7 h8
     (elemSubmodel_empty_mem h1 h2 hω h5.2.2 ⟨_, h6⟩) h9 hit
 
+end TopologyByExample.Forcing.ProperPreservation
+
+namespace TopologyByExample.Forcing.IndexedRows
+
+open TransitiveModel ProperPreservation
+open LaverHitting (choices)
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {J e r H : ZFSet.{u}}
+
 /-- For each table there is a countable family of tests, given as the sections of a set `U`. Every
 closed set meeting all tests which meet all rows meets the set named by the table. -/
-def HasTests (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) (e r : ZFSet.{u}) :
+def HasTests (J : ZFSet.{u}) (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V)
+    (e r : ZFSet.{u}) :
     Prop :=
-  ∀ D ∈ V, SetTable Q e D → ∃ I ∈ V, IsCountableIn V I ∧ ∃ U ∈ V, ∀ H ∈ V, ClosedUnder r H →
-    (∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H) →
+  ∀ D ∈ V, SetTable J Q e D → ∃ I ∈ V, IsCountableIn V I ∧ ∃ U ∈ V, ∀ H ∈ V, ClosedUnder r H →
+    (∀ a ∈ I, MeetsSet J e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H) →
     ∀ ξ ∈ Q.P, ∃ a ∈ choices Q D H, Q.Compat ξ a
 
 /-- The set `B` codes a sequence of tests. -/
-private def Tests (T : Set ZFSet.{u}) (w P le D e r B : ZFSet.{u}) : Prop :=
+private def Tests (T : Set ZFSet.{u}) (w J P le D e r B : ZFSet.{u}) : Prop :=
   ∀ H ∈ T, H ⊆ w → (∀ i ∈ w, ∀ j ∈ w, ZFSet.pair i j ∈ r → i ∈ H → j ∈ H) →
-    (∀ n ∈ w, (∀ m ∈ w, ∃ i ∈ w, ZFSet.pair m i ∈ e ∧ ZFSet.pair n i ∈ B) →
+    (∀ n ∈ w, (∀ m ∈ J, ∃ i ∈ w, ZFSet.pair m i ∈ e ∧ ZFSet.pair n i ∈ B) →
       ∃ i ∈ w, ZFSet.pair n i ∈ B ∧ i ∈ H) →
     ∀ ξ ∈ P, ∃ d ∈ P, ∃ i ∈ H, ZFSet.pair d i ∈ D ∧
       ∃ t ∈ P, ZFSet.pair t ξ ∈ le ∧ ZFSet.pair t d ∈ le
 
 private theorem pure_tests : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-    Tests T (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 0) := by
+    Tests T (ρ 1) (ρ 7) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 0) := by
   unfold Tests
   open CanjarIteration in pure_terms
 
 /-- The tests can be indexed by the natural numbers. -/
-private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD : D ∈ V)
-    (ht : SetTable Q e D) : ∃ B ∈ V, B ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ∀ T ⊆ V,
-      Tests T ZFSet.omega Q.P Q.le D e r B := by
+private theorem HasTests.exists_code (h : HasTests J V Q e r) {D : ZFSet.{u}} (hD : D ∈ V)
+    (ht : SetTable J Q e D) : ∃ B ∈ V, B ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ∀ T ⊆ V,
+      Tests T ZFSet.omega J Q.P Q.le D e r B := by
   obtain ⟨I, hI, ⟨g, hg, hgi⟩, U, hU, h⟩ := h D hD ht
   let B := ZFSet.pairSep (fun n i ↦ ∀ a ∈ I, ZFSet.pair a n ∈ g → ZFSet.pair a i ∈ U)
     ZFSet.omega ZFSet.omega
@@ -106,7 +116,7 @@ private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD 
     fun T hT H hH hHω hHc hit ξ hξ ↦ ?_⟩
   · obtain ⟨n, hn, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩
-  suffices h' : ∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H by
+  suffices h' : ∀ a ∈ I, MeetsSet J e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H by
     obtain ⟨a, ha, hc⟩ := h H (hT hH) hHc h' ξ hξ
     obtain ⟨haP, i, hi, hai⟩ := ZFSet.mem_sep.mp ha
     exact ⟨a, haP, i, hi, hai, hc⟩
@@ -124,9 +134,9 @@ private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD 
 
 /-- **Preservation from countably many tests.** A poset with the countable chain condition and with
 countably many tests for each table preserves the closed sets. -/
-theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
-    RowPreservingOn V Q e r := by
-  intro H hH hHc θ N T hθ hreg h1 _ hN hP hle he hrN _ hit hT hTP
+theorem HasTests.retains (hccc : HasCCC V Q) (h : HasTests J V Q e r) (hHc : ClosedUnder r H) :
+    Retains J V Q e r H := by
+  intro θ N T hθ hreg h1 _ hN hP hle hJ he hrN _ hH hit hT hTP
   have hω := hreg.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   have hwN := elemSubmodel_omega_mem hθ hreg hω hN.2.2 ⟨_, hP⟩
   have hωN := elemSubmodel_omega_subset hθ hreg hω hN.2.2 ⟨_, hP⟩
@@ -146,19 +156,19 @@ theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
   obtain ⟨B, hB, hBs, hBt⟩ := h.exists_code (hHV (hN.2.2.1 hD)) ht
   obtain ⟨φ, hφ⟩ := pure_tests.{u}
   let ρ : ℕ → ZFSet.{u} := fun
-    | 0 => ZFSet.omega | 1 => Q.P | 2 => Q.le | 3 => D | 4 => e | _ => r
-  have hρ (i) : ρ i ∈ N := by rcases i with _ | _ | _ | _ | _ | i <;> assumption
+    | 0 => ZFSet.omega | 1 => Q.P | 2 => Q.le | 3 => D | 4 => e | 5 => r | _ => J
+  have hρ (i) : ρ i ∈ N := by rcases i with _ | _ | _ | _ | _ | _ | i <;> assumption
   have hφ' {X : ZFSet.{u}} (hX : X ∈ heredCardLtIn V θ) :=
     hφ {z | z ∈ heredCardLtIn V θ} (fun _ _ hu hv ↦ htr _ hu hv) (envCons X ρ)
       fun i ↦ by cases i <;> [exact hX; exact hN.2.2.1 (hρ _)]
   have hBθ : B ∈ heredCardLtIn V θ := subset_mem_heredCardLtIn_of_mem hθ hreg.1 hB
     (prod_mem_heredCardLtIn hθ hreg hω (hN.2.2.1 hwN) (hN.2.2.1 hwN)) hBs
   obtain ⟨C, hC, hCt⟩ := elemSubmodel_witness hN.2.2 hρ ⟨B, hBθ, (hφ' hBθ).mpr (hBt _ fun _ ↦ hHV)⟩
-  have hCt : Tests {z | z ∈ heredCardLtIn V θ} ZFSet.omega Q.P Q.le D e r C :=
+  have hCt : Tests {z | z ∈ heredCardLtIn V θ} ZFSet.omega J Q.P Q.le D e r C :=
     (hφ' (hN.2.2.1 hC)).mp hCt
   have hHω : H ∩ ZFSet.omega ∈ heredCardLtIn V θ := subset_mem_heredCardLtIn_of_mem hθ hreg.1
     (inter_mem hH omega_mem) (hN.2.2.1 hwN) fun _ h ↦ (ZFSet.mem_inter.mp h).2
-  suffices h' : ∀ n ∈ ZFSet.omega, (∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ e ∧
+  suffices h' : ∀ n ∈ ZFSet.omega, (∀ m ∈ J, ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ e ∧
       ZFSet.pair n i ∈ C) → ∃ i ∈ ZFSet.omega, ZFSet.pair n i ∈ C ∧ i ∈ H ∩ ZFSet.omega by
     obtain ⟨d, hd, i, hi, hdi, hc⟩ := hCt _ hHω (fun _ h ↦ (ZFSet.mem_inter.mp h).2)
       (fun i hi j hj hij hiH ↦ ZFSet.mem_inter.mpr
@@ -176,5 +186,32 @@ theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
     exact ⟨i, mem_natSection.mpr ⟨hi, hni⟩, hie⟩⟩
   obtain ⟨hi, hni⟩ := mem_natSection.mp hi
   exact ⟨i, hi, hni, ZFSet.mem_inter.mpr ⟨hiH, hi⟩⟩
+
+end TopologyByExample.Forcing.IndexedRows
+
+namespace TopologyByExample.Forcing.ProperPreservation
+
+open TransitiveModel RowHitting
+open LaverHitting (choices)
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {e r : ZFSet.{u}}
+
+/-- For each table there is a countable family of tests, given as the sections of a set `U`. Every
+closed set meeting all tests which meet all rows meets the set named by the table. -/
+def HasTests (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) (e r : ZFSet.{u}) :
+    Prop :=
+  ∀ D ∈ V, SetTable Q e D → ∃ I ∈ V, IsCountableIn V I ∧ ∃ U ∈ V, ∀ H ∈ V, ClosedUnder r H →
+    (∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H) →
+    ∀ ξ ∈ Q.P, ∃ a ∈ choices Q D H, Q.Compat ξ a
+
+/-- **Preservation from countably many tests.** A poset with the countable chain condition and with
+countably many tests for each table preserves the closed sets. -/
+theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
+    RowPreservingOn V Q e r := by
+  intro H hH hHc θ N T hθ hreg h1 hp hN hP hle he hrN hmeet hit hT hTP
+  have hω := hreg.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  have hwN := elemSubmodel_omega_mem hθ hreg hω hN.2.2 ⟨_, hP⟩
+  exact IndexedRows.HasTests.retains (J := ZFSet.omega) hccc h hHc hθ hreg h1 hp hN hP hle
+    hwN he hrN hmeet hH hit hT hTP
 
 end TopologyByExample.Forcing.ProperPreservation
