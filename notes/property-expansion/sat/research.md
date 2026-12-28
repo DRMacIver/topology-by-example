@@ -72,5 +72,31 @@ the compiled catalogue check. Comparing the signed problem search
 before and after this integration found no additional problem IDs or
 directions. The award check found no orphaned solution declarations.
 
+## Extension laws and closed pseudocharacter
+
+The second integration adds [15 construction expressions](recipes.txt)
+and the closed extension of the incidence space of six sequences, producing
+72,559 profiles. The extension has countably many endomorphisms but is
+not a Δ-space. A compact-bounded space of countable closed pseudocharacter
+is ω-bounded. A feebly compact space with a regular Gδ-diagonal is
+submetrizable and quasi-H-closed.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,893 | 232 |
+| Two, positive conclusion | 96,418 | 1,146,947 | 22,011 |
+| Two, negative conclusion | 11,059 | 1,251,822 | 2,495 |
+
+Twelve positive pairs are impossible and excluded from the last two
+rows. Among spaces that are almost P and contain a Cantor set, the number
+of remaining signed questions fell from 710 to 48. For instance, the
+Alexandroff duplicate of the Cantor cube of weight continuum is almost P
+by homogeneity of the cube and the absence of Gδ points. Its inner copy
+contains a Cantor set. Taking the nowhere dense refinement of the duplicate
+provided a further 39 counterexamples across the audit.
+
+The compiled catalogue checked 62,359 claims. The comparison of signed
+catalogue problems again found no additional resolutions.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
