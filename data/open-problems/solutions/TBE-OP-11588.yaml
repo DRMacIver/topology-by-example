@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11588
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11588
+points: 20
+notes: >-
+  Send each closed system of positive finite arity to its binary test.
+  If two tests agree, nested normal shrinkings give two expansions
+  already covering the space. Thus the test map is injective on every
+  essential family. Its image remains essential, so induction on the
+  binary rank gives the same ordinal bound for positive finite arities.
