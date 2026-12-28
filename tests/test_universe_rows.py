@@ -535,9 +535,9 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 384, "+": 80, "+†": 2, "−": 194, "?": 155,
+        "Y": 108, "N": 491, "±": 384, "+": 81, "+†": 2, "−": 194, "?": 154,
     }
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 20
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 21
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -587,7 +587,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 20
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 21
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -608,7 +608,7 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 164, "undetermined": 17}
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 165, "undetermined": 16}
     assert len(pair_table.models) == 14
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
@@ -986,9 +986,9 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1264,
-        ("refuted", "checked"): 4,
-        ("refuted", "paper"): 5, ("undetermined", ""): 47,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1266,
+        ("refuted", "checked"): 3,
+        ("refuted", "paper"): 4, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
@@ -1009,6 +1009,9 @@ def test_signed_universe_table(tables):
         assert dict(A=True, N=True, J=False, UT=True, O=True).items() <= m.items()
     dow = "TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)"
     assert dict(Co=True, C=True, K=True, N=True, A=False, DW=True).items() <= u.realised[dow].items()
+    induced = "TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced"
+    model = u.realised[f"{induced} (realised_random_bounding)"]
+    assert dict(Tr=True, B=False, F=True, AI=True, C2=False, P2=True).items() <= model.items()
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     for name in ("N", "A", "B"):
@@ -1031,12 +1034,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16966, "checked": 180, "paper": 129,
-        "excluded": 3629, "undetermined": 2496,
+        "lean": 17033, "checked": 152, "paper": 102,
+        "excluded": 3629, "undetermined": 2484,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 765
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 614
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 753
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 629
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1175,7 +1178,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 24, 3: 550}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 24, 3: 544}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 4, 3: 12}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

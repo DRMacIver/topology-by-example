@@ -16,8 +16,8 @@ The unit of the first question is one exact profile and one further property.
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 384 | Two models of the same exact profile with opposite signs |
-| One sign known | 276 | One model, including two conditional positive witnesses |
-| Neither sign known | 155 | No witness recorded for either sign |
+| One sign known | 277 | One model, including two conditional positive witnesses |
+| Neither sign known | 154 | No witness recorded for either sign |
 
 All **983 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
@@ -29,7 +29,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Twenty have a single simultaneous model witness so
+total assignments. Twenty-one have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -60,7 +60,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 95 interpretation claims, 327 signed
-rules and 1,062 joint model claims. Each record must use the same existential
+rules and 1,063 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -192,6 +192,17 @@ fixed bound. The resulting LB gives ¬Tr. The two choices of splitting
 number and the two choices about Souslin trees all give US, hence J.
 When there are no Souslin trees, FP and SQ give A and, together with J, give B. In
 particular both signs of Tr occur **with J** in each 9Q profile.
+
+### Tr without B
+
+[Induced automorphisms in a random extension](../../../lean/TopologyByExample/Forcing/RandomAutomorphisms/Model.lean)
+give a complete assignment in the profile `realised_random_bounding`.
+Start with the finite support iteration for independent splitting, using
+empty bookkeeping. The intermediate Cohen stages and linked orders
+supply the rigidity argument for the extension by $\aleph_3$ random
+reals. The automorphisms are induced, giving Tr. In the same extension
+supported splitting gives ¬B, and F holds as well. In particular this
+one model refutes both $Tr ⇒ B$ and $F ⇒ ¬Tr$.
 
 ### A without J
 

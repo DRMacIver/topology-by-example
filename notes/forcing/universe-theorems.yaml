@@ -750,6 +750,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_splitting, profile: realised_random_power, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_splitting, profile: realised_random_cohen, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_splitting, profile: realised_random_cohen_power, also: 'LS'}
+- {theorem: TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced, profile: realised_random_bounding, also: 'AI, ~C2, P2, CR, LS, NE, ~MG, ~SH, NU, DP, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_splitting, profile: realised_random_bounding, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_splitting, profile: realised_random_bounding_power, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_splitting, profile: realised_fsRandom, also: 'LS'}

@@ -120,18 +120,18 @@ are settled without large cardinals.
 Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J, and fourteen models refute 164 others.
-The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,264
-refutations from the Lean results, leaving 56 gaps up to contraposition.
+topological properties the rules give F ⇒ J, and fourteen models refute 165 others.
+The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,266
+refutations from the Lean results, leaving 54 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 775 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 753 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
-Twenty assignments have a single model witnessing all 27 signs.
+Twenty-one assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
 [Weak separation](forcing/topological-models/handoff.md#weak-separation-in-5q) gives the missing
@@ -155,7 +155,9 @@ gives A without a supercompact cardinal.
 gives a complete assignment with CH and no Souslin trees, including a counterexample to B.
 [A permutation tower with Q-set coding](forcing/topological-models/handoff.md#an-automorphism-in-5q)
 gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tree.
-For 282 of the remaining questions one sign is witnessed. For 155 neither sign is known.
+[Induced automorphisms in a random extension](forcing/topological-models/handoff.md#tr-without-b)
+give a complete assignment with Tr, F and ¬B.
+For 277 of the remaining questions one sign is witnessed. For 154 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces
