@@ -6650,6 +6650,7 @@ public import TopologyByExample.Theorems.TowerCountablyCompact
 public import TopologyByExample.Theorems.TopologicalAlternatives
 public import TopologyByExample.Theorems.TowerUltrafilterPoints
 public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.TriangleGroups.Dual.SurfaceLefschetz
 public import TopologyByExample.Theorems.TriangleGroups.ProductClass
 public import TopologyByExample.Theorems.TriangleGroups.Wreath
 public import TopologyByExample.Theorems.TriangleGroups.Integral
