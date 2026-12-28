@@ -4,6 +4,7 @@
     uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
     uv run python -m topology_by_example.universes coverage               # the exact combinations, all realised?
     uv run python -m topology_by_example.universes matrix [--csv]         # one question per profile and property
+    uv run python -m topology_by_example.universes basis [--further]      # clauses with no auxiliary principles
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
@@ -254,6 +255,15 @@ class Universe:
             item for item in self.tables.rules if self.level and level(item) <= self.level
         ]
         return {clause for item in items for clause in self.rule(item["rule"])}
+
+    @cached_property
+    def theorem_names(self) -> dict[Clause, str]:
+        """One checked Lean statement for each named rule."""
+        sources: dict[Clause, str] = {}
+        for item in self.tables.theorems:
+            for clause in self.rule(item["rule"]):
+                sources.setdefault(clause, item["theorem"])
+        return sources
 
     def number(self, item: Literal) -> int:
         return self.index[item[0]] * (1 if item[1] else -1)
@@ -1090,6 +1100,32 @@ def matrix_command(universe: Universe, arguments: argparse.Namespace) -> int:
     return 0
 
 
+def basis_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """project the Lean rules onto the properties and check bounds on the fewest clauses"""
+    from .universe_basis import basis
+
+    names = universe.exact if arguments.exact else studied(universe, further=arguments.further)
+    result = basis(universe, names)
+    if arguments.obstructions:
+        for point in result.obstructions:
+            print(show(point))
+    elif arguments.csv:
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["implication", "excluded", "arity", "in_basis", "rules"])
+        for c in result.primes:
+            excluded = tuple(sorted(negate(c)))
+            rules = (universe.theorem_names[d] for d in universe.exclusion(excluded))
+            writer.writerow([implication(c), show(excluded), len(c), str(c in result.clauses).lower(),
+                             " | ".join(rules)])
+    else:
+        print(f"{len(names)} properties, {len(result.primes)} prime implicates")
+        lo, hi = len(result.obstructions), len(result.clauses)
+        print(f"Minimum clause count {lo}" if lo == hi else f"Clause count between {lo} and {hi}")
+        for c in result.primes if arguments.all else result.clauses:
+            print(implication(c))
+    return 0
+
+
 def targets_command(universe: Universe, arguments: argparse.Namespace) -> int:
     """rank the implications, refuted by no model, which would exclude most combinations"""
     names = universe.properties
@@ -1194,12 +1230,12 @@ COMMANDS = {
     function.__name__.removesuffix("_command"): function
     for function in (
         count_command, coverage_command, table_command, models_command, remaining_command, undecided_command,
-        matrix_command,
+        matrix_command, basis_command,
         targets_command, unproved_command, definitions_command, implications_command, functions_command, check_command,
     )
 }
 #: the commands about the tables themselves, which have no level
-UNLEVELLED = ("coverage", "definitions", "check", "matrix")
+UNLEVELLED = ("coverage", "definitions", "check", "matrix", "basis")
 
 
 def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int:
@@ -1216,6 +1252,14 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
     parsers["matrix"].set_defaults(level="lean")
     parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
     parsers["matrix"].add_argument("--csv", action="store_true", help="one line per question with proof references")
+    parsers["basis"].set_defaults(level="lean")
+    scope = parsers["basis"].add_mutually_exclusive_group()
+    scope.add_argument("--exact", action="store_true", help="only the properties with exact translations")
+    scope.add_argument("--further", action="store_true", help="only the remaining properties")
+    output = parsers["basis"].add_mutually_exclusive_group()
+    output.add_argument("--all", action="store_true", help="list all prime implicates")
+    output.add_argument("--csv", action="store_true", help="all prime implicates with supporting theorems")
+    output.add_argument("--obstructions", action="store_true", help="excluded points proving the lower bound")
     parsers["count"].add_argument("--assume", help="a comma-separated conjunction such as 'S2, ~P2'")
     parsers["targets"].add_argument("--size", type=int, default=2, help="the most literals in a target")
     parsers["targets"].add_argument("--limit", type=int, default=30)

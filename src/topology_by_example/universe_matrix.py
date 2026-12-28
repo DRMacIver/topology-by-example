@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TextIO
 
-from .universes import Clause, Literal, Universe, Values, joint_label, show, studied
+from .universes import Literal, Universe, Values, joint_label, show, studied
 
 
 @dataclass(frozen=True)
@@ -81,10 +81,6 @@ class Matrix:
                 raise ValueError(f"duplicate exact profile {name}")
             self.profiles[name] = by_row[signs] = Profile(item["lean"], exact, {}, set())
             self.direct[item["lean"]] = exact
-        self.sources: dict[Clause, str] = {}
-        for item in u.tables.theorems:
-            for clause in u.rule(item["rule"]):
-                self.sources.setdefault(clause, item["theorem"])
 
         witnesses = [Witness(label) for label in self.direct]
         for item in u.tables.joint:
@@ -130,7 +126,7 @@ class Matrix:
                 continue
             core = self.universe.exclusion((*facts.items(), (key, not sign)))
             for clause in core:
-                names[self.sources[clause]] = None
+                names[self.universe.theorem_names[clause]] = None
         return list(names)
 
     def selected(self, name: str | None) -> Iterator[tuple[str, Profile]]:

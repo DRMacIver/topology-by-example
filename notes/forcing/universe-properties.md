@@ -352,6 +352,10 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
 
 * `count` gives the number of combinations which the implications allow, and `--level lean` uses only
   those proved in Lean.
+* `basis` projects the Lean rules onto the 27 properties and checks a
+  [minimum clause basis](topological-models/basis.md). Use `--exact` or
+  `--further` for either group alone. Use `--csv` for every minimal
+  excluded combination and its supporting Lean theorems.
 * `targets` ranks the possible further implications by the number of combinations they would exclude,
   leaving out those which a known model refutes. `undecided` lists the assignments to the thirteen
   exact properties for which a value of another property is unknown.

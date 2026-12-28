@@ -14,6 +14,7 @@ from pysat.solvers import Solver
 from topology_by_example import REPO_ROOT
 from topology_by_example import universes as tool
 from topology_by_example.lean_index import parse_lean_file
+from topology_by_example.universe_basis import basis
 from topology_by_example.universe_matrix import Matrix
 from topology_by_example.universes import Equation, Search, Tables, Universe, negate
 
@@ -85,6 +86,16 @@ def test_solver_agrees_with_enumeration(seed):
     names = universe.properties
     assert universe.count() == len(points)
     assert universe.count(names=names) == len(restrictions(points, names))
+    # Include exclusions obtained by resolving through both hidden variables.
+    projection = basis(universe, names)
+    possible = {frozenset((n, p[n]) for n in names) for p in points}
+    minimal = set()
+    for k in range(len(names) + 1):
+        for p in tool.patterns(names, k):
+            forbidden = frozenset(p)
+            if not any(forbidden <= q for q in possible) and not any(d <= forbidden for d in minimal):
+                minimal.add(forbidden)
+    assert {negate(c) for c in projection.primes} == minimal
     for name in "STUV":
         both = [{p[:3] for p in restrictions(points, ["P", "Q", "R", name]) if p[3] is value} for value in (True, False)]
         assert universe.undetermined(name) == len(both[0] & both[1])
@@ -274,6 +285,16 @@ def test_functions_preserve_auxiliary_constraints():
     assert not tool.essential("0011")
 
 
+def test_basis_certificate():
+    u = Universe("lean", TABLES)
+    result = basis(u, u.properties)
+    assert len(result.clauses) == len(result.obstructions) == 1
+    with pytest.raises(ValueError, match="more assignments"):
+        replace(result, clauses=[]).verify(u, u.properties)
+    with pytest.raises(ValueError, match="two obstructions"):
+        replace(result, obstructions=result.obstructions * 2).verify(u, u.properties)
+
+
 def test_matrix(capsys):
     tables = Tables(
         classes=[{"code": "P", "tier": "exact"},
@@ -329,6 +350,44 @@ def test_matrix_exact_theorem_alone():
 @pytest.fixture(scope="module")
 def tables():
     return tool.load_tables()
+
+
+@pytest.mark.integration
+def test_projected_basis(tables, capsys):
+    """Both bounds use the signed theory alone. No model or draft enters this calculation."""
+    u = Universe("lean", tables)
+    for names, sizes, count in (
+        (u.exact, {2: 46}, 18),
+        (tool.studied(u, True), {2: 2, 3: 4}, 5),
+        (u.properties, {2: 84, 3: 83, 4: 53}, 47),
+    ):
+        result = basis(u, names)
+        assert Counter(map(len, result.primes)) == sizes
+        assert len(result.clauses) == len(result.obstructions) == count
+        for clause in result.primes:
+            assert not u.allows(negate(clause))
+            assert all(u.allows(negate(clause - {lit})) for lit in clause)
+    assert tool.main(["basis", "--further"], tables) == 0
+    assert set(capsys.readouterr().out.splitlines()[2:]) == {
+        "A, J => B", "F => J", "Al => ~Mp", "Mp, T => ~V", "Al, T => ~V",
+    }
+    assert tool.main(["basis", "--csv"], tables) == 0
+    rows = list(csv.DictReader(StringIO(capsys.readouterr().out)))
+    assert len(rows) == 220
+    assert sum(row["in_basis"] == "true" for row in rows) == 47
+    for c in result.clauses:
+        if len(c) == 4:
+            # Each of the two four-literal clauses is essential even among all 220 primes.
+            rest = [list(map(u.number, other)) for other in result.primes if other != c]
+            with Solver(bootstrap_with=rest) as solver:
+                assert solver.solve(assumptions=list(map(u.number, negate(c))))
+    sources = {name: tuple(map(u.number, c)) for c, name in u.theorem_names.items()}
+    for row in rows:
+        bad = u.literals(row["excluded"])
+        assert len(bad) == int(row["arity"])
+        assert tool.implication(negate(bad)) == row["implication"]
+        with Solver(bootstrap_with=[sources[n] for n in row["rules"].split(" | ")]) as solver:
+            assert not solver.solve(assumptions=list(map(u.number, bad)))
 
 
 @pytest.mark.integration
