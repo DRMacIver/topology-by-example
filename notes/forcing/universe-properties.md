@@ -390,39 +390,45 @@ neither is settled.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 4 | 64 | 6 | 27 |
-| N | 39 | 26 | 25 | 11 |
-| K | 1 | 82 | 12 | 6 |
-| T | 2 | 86 | 7 | 6 |
-| A | 12 | 23 | 52 | 14 |
-| B | 6 | 0 | 59 | 36 |
-| J | 15 | 66 | 16 | 4 |
-| V | 15 | 34 | 15 | 37 |
-| I | 0 | 68 | 6 | 27 |
+| L | 7 | 64 | 6 | 24 |
+| N | 47 | 26 | 22 | 6 |
+| K | 3 | 82 | 12 | 4 |
+| T | 3 | 86 | 6 | 6 |
+| A | 22 | 23 | 47 | 9 |
+| B | 14 | 0 | 55 | 32 |
+| J | 17 | 66 | 14 | 4 |
+| V | 16 | 34 | 17 | 34 |
+| I | 0 | 68 | 7 | 26 |
 | Hp | 38 | 22 | 29 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 40 | 2 | 52 | 7 |
+| Tr | 66 | 2 | 28 | 5 |
 
-For 108 pairs the profile implies the property and for 491 it implies its negation.
-There are 249 pairs with witnesses on both sides without a large cardinal hypothesis.
-For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
-the positive witness uses a supercompact cardinal. That gives 848 of the 1414
-answers without this extra hypothesis and 849 including it. The table includes
-four other positive witnesses using this hypothesis for which the opposite
-witness is missing. Including draft
-proofs which a second reader has confirmed brings the total to 971. A combination of all 27 properties
-needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
+The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
+gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
+For 309 further pairs there are witnesses on both sides without a large cardinal
+hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
+Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
+This gives **908 settled pairs without the extra hypothesis and 910 including it**.
+Of the remaining 504 pairs, 338 have a witness on one side and 166 have neither.
+Three of the one-sided results also use a supercompact cardinal.
+Including drafts checked by a second reader brings the total to 981.
 
-Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 91 implications
-still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
-undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 913 signed triples
+A combination of all 27 properties needs all its values in one model.
+Only 5 of the 55,216 allowed assignments are realised in this sense in Lean.
+The [minimum clause basis](topological-models/basis.md) describes the current
+propositional constraints on these assignments.
+
+Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
+have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
+leaves 76 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 47 remain undecided even with the drafts. The
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 863 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
-Unfinished Lean work is described in [a separate note](universe-unfinished.md).
+The [handoff](topological-models/handoff.md) describes the next constructions and
+links to the relevant Lean modules.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.

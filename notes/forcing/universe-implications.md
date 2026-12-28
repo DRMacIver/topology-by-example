@@ -20,11 +20,11 @@ of letters gives four questions. Both signs of every single letter are witnessed
 | Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
-| One of each | 36 | 650 | 22 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 300 | 35 | 27 | 364 |
-| All pairs | 84 | 1,216 | 57 | 47 | 1,404 |
+| One of each | 36 | 661 | 11 | 20 | 728 |
+| Two of the fourteen further properties | 2 | 317 | 18 | 27 | 364 |
+| All pairs | 84 | 1,244 | 29 | 47 | 1,404 |
 
-There are **104 gaps using only the Lean results**, of which 57 have proposed
+There are **76 gaps using only the Lean results**, of which 29 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -74,16 +74,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 15,390 |
-| Ordinary model arguments | 12 |
-| Drafts checked by a second reader | 1,546 |
-| Drafts awaiting a second reading | 153 |
+| Witnessed in Lean | 16,280 |
+| Ordinary model arguments | 2 |
+| Drafts checked by a second reader | 756 |
+| Drafts awaiting a second reading | 139 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 939 |
+| Unwitnessed, with every pair witnessed | 863 |
 
-The last line is where to look for questions specific to triples. In 416
-of these cases all three pairs have Lean witnesses. Restricting the 939
-to the fourteen further properties leaves 282. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 533
+of these cases all three pairs have Lean witnesses. Restricting the 863
+to the fourteen further properties leaves 267. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -387,34 +387,26 @@ $2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
 already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
 thus has size at most the continuum and fails sequential compactness.
 
-## The 57 gaps with proposed countermodels
+## The 29 gaps with proposed countermodels
 
-Of these, 52 first have a countermodel at the level of drafts checked by a second reader.
+Of these, 24 first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
-| BN | ~N, ~A, ~B, Hp, F |
-| X | ~L, ~K, ~A, ~B |
-| D | ~K |
-| V | ~Tr |
-| K | C, R, A, ~Al |
+| BN | ~N, ~A, ~B |
+| X | ~K, ~A |
 | C | A |
-| L | Me, R, N, A, B |
+| ~Me | ~L |
 | E | ~K |
-| Z | ~K, ~A, ~B |
 | Co | A |
 | Pa | ~L |
-| N | A, ~Al |
-| B | N, A, ~V, Tr |
-| ~N | J |
-| I | ~N, ~A, ~B, Hp, F |
-| Mp | ~N, ~A, ~B |
-| A | J, ~V, ~Al, Tr |
-| ~A | J |
-| ~B | J |
-| Al | B, ~Tr |
-| Tr | B |
-| ~J | Tr |
+| N | A, ~I, ~Mp |
+| ~N | ~B |
+| K | A |
+| ~A | ~B |
+| A | J, ~I, ~Mp |
+| ~B | J, ~Al, ~Tr |
+| B | ~I, ~Mp |
 
 The final five depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
 is `laver-mathias-no-compact-l-space`. The witness against each of $N ⇒ ¬F$,
@@ -428,7 +420,7 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, the first witness and evidence for each pair. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 939 cases, keep the gap entries in which none of
+To reproduce the 863 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -441,20 +433,17 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
-101 exact profiles, 886 [joint records](universe-theorems.yaml) and 9 further Lean
-variants. These 1,024 records overlap. A partial assignment with an unknown
-value gives no witness for either choice of that value. Each Lean countermodel
-must force all specified values from one profile. As in the
-[universe calculation](universe-properties.md#combinations-of-all-the-properties),
-the Lean level uses recorded correspondences to Lean declarations and external
-propositional deduction. It does not certify the transcription of a rule in Lean.
-Consistency conclusions retain the hypotheses of the construction, including
-large cardinals where used.
+The Lean level uses 101 exact profiles and 1,009 [joint records](universe-theorems.yaml).
+These 1,110 records overlap. The [catalogue checker](../../docs/verification.md)
+checks the statements of the profile theorems, interpretations, rules and joint
+model witnesses against the compiled declarations. Propositional deduction on
+these inputs is external. A counterexample needs all the requested signs from
+a single model. Consistency conclusions retain the hypotheses of the construction,
+including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models. The two draft levels then add 705 and 84 model variants respectively
-and the rules and values recorded at those levels. All are kept separate from
+for named models, bringing the total to 1,147 records. The two draft levels
+bring it to 1,836 and 1,920 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

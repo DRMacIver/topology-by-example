@@ -90,14 +90,18 @@ equation alone would remove from 55,216. These counts overlap.
 | $J=B ∨ F$ | 4/4 | Reviewed draft | 16,234 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Reviewed draft | 21,236 |
-| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Reviewed draft | 17,440 |
+| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
 | $K=Hp ∧ (C ∨ A)$ | 8/8 | Unreviewed draft | 21,412 |
 | $K=Co ∨ (A ∧ Hp)$ | 6/6 | Unreviewed draft | 21,412 |
 | $N=B ∧ (¬E ∨ O)$ | 8/8 | Reviewed draft | 26,464 |
+| $N=A ∨ (¬E ∧ T)$ | 8/8 | Reviewed draft | 26,264 |
 
 Among just the fourteen further properties the complete list is $K=N ∧ Hp$,
-$K=B ∧ Hp$, $K=L ∧ B$ and $J=B ∨ F$. On the full list of 27, one four-input equation also survives. Its table
-for $T$ with inputs $X,Hu,B,Al$ is `0-0-00101-1-1111`.
+$K=B ∧ Hp$, $K=L ∧ B$ and $J=B ∨ F$. No four-input equation meets these tests
+on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
+Both `OCAZFC.exists_ctm_oca_ma_aleph1` and
+`CompactPoints.exists_mathias_qSet_points` give $¬X,Hu,B,¬Al$ in one
+model each. The former gives $T$ and the latter gives $¬T$.
 
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
@@ -136,12 +140,12 @@ the formula for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 I would try to decide $B$ here before pursuing the two $J$ formulas.
 The stronger one, $J=B ∨ F$, implies $J=E ∨ B$ since $F ⇒ E ⇒ J$.
 
-Of the thirteen guesses in the table, at most **ten** fit together even with
-just the Lean records. The unique group of ten omits both $J$ equations
-and the $T$ equation. Including all the drafts, the maximum falls to **eight**.
-All three groups of eight share $I=BN$, $N=C ∨ A$, $K=N ∧ Hp$, and the
-three ternary formulas for $K$. The remaining two places are taken by both
-$J$ formulas, both binary $K$ formulas using $B$, or the $B$ and $T$ formulas.
+Of the fourteen guesses in the table, at most **eleven** fit together even with
+just the Lean records. The unique group of eleven omits both $J$ equations
+and the $T$ equation. Including all the drafts, the maximum falls to **nine**.
+Both groups of nine share $I=BN$, $N=C ∨ A$, $N=A ∨ (¬E ∧ T)$, $K=N ∧ Hp$,
+and the three ternary formulas for $K$. The remaining two places are taken
+by both $J$ formulas or both binary $K$ formulas using $B$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
 
@@ -186,11 +190,11 @@ input and counts the assignments with the opposite answer.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 8 | 24 | 3 |
-| Through reviewed drafts, all inputs witnessed | 2 | 10 | 5 |
-| All records, all inputs witnessed | 2 | 6 | 6 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 25 | 115 |
-| All records, allowing guesses (`--include-partial`) | 2 | 26 | 875 |
+| Lean only, all inputs witnessed | 8 | 22 | 3 |
+| Through reviewed drafts, all inputs witnessed | 2 | 10 | 7 |
+| All records, all inputs witnessed | 2 | 6 | 7 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 25 | 116 |
+| All records, allowing guesses (`--include-partial`) | 2 | 26 | 846 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

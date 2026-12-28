@@ -1,0 +1,123 @@
+# What each exact profile decides
+
+The [key to the properties](../universe-properties.md) gives the statements and
+the [summary by column](../universe-properties.md#the-state-of-the-calculation).
+The 599 forced answers and 311 pairs of opposite witnesses settle 910 questions.
+Two of the latter use the extra hypothesis marked below. The other 504 questions
+remain unsettled. Signs in different columns can come from different extensions.
+
+Run `uv run python -m topology_by_example.universes matrix` for the table below.
+Add `--csv` for the model declarations and the rules supporting each answer, or
+`--row realised_hechler_noTree` to select one row. See the
+[handoff](handoff.md) for checking the underlying claims.
+
+The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
+Y and N mean implied and refuted. ± means both signs have witnesses. + and − give the only witnessed sign. ? means neither sign has a witness. † marks a witness requiring a supercompact cardinal.
+
+Allowed counts the assignments to all further properties consistent with the rules. Full counts those witnessed by a single model.
+
+| Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Allowed | Full |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 8 | 1 |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | ? | Y | N | Y | ± | ± | N | N | N | 24 | 0 |
+| `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | +† | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
+| `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ±† | ± | − | N | N | − | N | ±† | 196 | 0 |
+| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ? | ? | ± | ± | − | − | N | − | N | − | 1568 | 0 |
+| `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 96 | 0 |
+| `realised_all_large` | `----+++++----` | N | N | N | − | N | − | Y | ± | − | ± | ± | − | − | ± | 320 | 0 |
+| `realised_all_large_noTree` | `----+++++--+-` | ± | ± | − | − | − | + | Y | ± | − | + | ± | − | − | ± | 3840 | 0 |
+| `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | + | ? | − | N | N | − | − | + | 560 | 0 |
+| `realised_tower_qset_noTree` | `----++++---+-` | − | ± | ± | − | ± | ± | + | ? | ? | − | N | − | − | + | 4480 | 0 |
+| `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | ? | ± | − | Y | − | + | Y | N | ? | + | ± | − | − | + | 1152 | 0 |
+| `realised_capture_power` | `-+--++-++----` | N | N | N | Y | N | ? | Y | N | ? | + | + | − | − | − | 96 | 0 |
+| `realised_capture_power_noTree` | `-+--++-++--+-` | ? | ? | ? | Y | ? | ? | Y | N | ? | ? | ? | − | − | − | 1152 | 0 |
+| `realised_capture_plain` | `----++-++----` | N | N | N | ? | N | ? | Y | ? | ? | + | + | − | − | − | 320 | 0 |
+| `realised_capture_plain_noTree` | `----++-++--+-` | ? | ? | ? | ? | ? | ? | Y | ? | ? | ? | ? | − | − | − | 3840 | 0 |
+| `realised_capture_qset` | `----++-+-----` | N | ? | N | ? | ? | ? | ? | ? | ? | N | N | − | − | − | 560 | 0 |
+| `realised_capture_qset_noTree` | `----++-+---+-` | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | N | − | − | − | 4480 | 0 |
+| `realised_mathias_power` | `-+--++-+++---` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | − | − | ± | 96 | 0 |
+| `realised_mathias` | `----++-+++---` | N | N | N | − | N | ? | Y | ? | ? | ± | ± | − | − | ± | 320 | 0 |
+| `realised_mathias_noTree_power` | `-+--++-+++-+-` | ? | ± | − | Y | − | + | Y | N | ? | + | ± | − | − | ± | 1152 | 0 |
+| `realised_mathias_noTree` | `----++-+++-+-` | ? | ± | − | − | − | + | Y | ? | ? | + | ± | − | − | ± | 3840 | 0 |
+| `realised_qSet_borel` | `----++-+-+---` | N | + | N | ? | ? | ? | − | ? | ? | N | N | − | − | − | 560 | 0 |
+| `realised_qSet_borel_noSouslin` | `----++-+-+-+-` | ? | + | + | ? | + | ? | − | ? | ? | ? | N | − | − | − | 4480 | 0 |
+| `realised_canjar_power` | `-+---++++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | − | N | ± | 64 | 0 |
+| `realised_canjar` | `-----++++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | − | N | ± | 384 | 0 |
+| `realised_qset_largeSplitting_tree` | `-----+++-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |
+| `realised_qset_largeSplitting_noTree` | `-----+++---+-` | ± | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | ± | 896 | 0 |
+| `realised_bigFamilies_cohen_noTree_power` | `-+---++++--+-` | ? | ± | N | Y | − | + | Y | N | ? | + | ± | − | N | + | 384 | 0 |
+| `realised_bigFamilies_cohen_noTree` | `-----++++--+-` | ± | ± | N | N | ± | + | Y | ? | ? | + | ± | − | N | ± | 768 | 0 |
+| `realised_filterMiller_power` | `-+---+-++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | ± | N | ± | 64 | 0 |
+| `realised_filterMiller` | `-----+-++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | ± | N | ± | 384 | 0 |
+| `realised_filterMiller_noTree_power` | `-+---+-++--+-` | ? | ± | N | Y | − | + | Y | N | ? | + | ± | ± | N | ± | 384 | 0 |
+| `realised_filterMiller_noTree` | `-----+-++--+-` | ? | ± | N | N | ± | + | Y | ? | ? | + | ± | ± | N | ± | 768 | 0 |
+| `realised_qSet_unsplit` | `-----+-+-----` | N | ± | N | N | − | ? | − | ? | ? | N | N | − | N | − | 224 | 0 |
+| `realised_qSet_unsplit_noSouslin` | `-----+-+---+-` | ? | ± | N | N | ± | ? | − | ? | ? | ? | N | − | N | − | 896 | 0 |
+| `realised_hechler_power` | `-++-+++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | ± | ± | 48 | 0 |
+| `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 96 | 0 |
+| `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | − | N | − | ± | Y | − | N | + | ± | − | ± | + | 1152 | 0 |
+| `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | + | − | N | N | N | − | ± | + | 168 | 0 |
+| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | + | − | N | − | N | − | ± | + | 1344 | 0 |
+| `realised_hechler_noTree_power` | `-++-+++++--+-` | ? | ± | − | Y | − | + | Y | N | N | + | ± | − | ± | + | 576 | 0 |
+| `realised_random_bounding_power` | `-++-++-++----` | N | N | N | Y | N | − | Y | N | N | + | + | − | − | ? | 48 | 0 |
+| `realised_random_bounding` | `--+-++-++----` | N | N | N | N | N | − | Y | ± | N | + | + | − | − | ? | 96 | 0 |
+| `realised_random_martin_power` | `-++-++-++--+-` | + | − | − | Y | − | − | Y | N | N | + | + | − | − | ? | 576 | 0 |
+| `realised_random_martin` | `--+-++-++--+-` | + | − | − | N | − | − | Y | ± | N | + | + | − | − | ? | 1152 | 0 |
+| `realised_capture_random_qset` | `--+-++-+-----` | N | ? | N | N | ? | ? | ? | ? | N | N | N | − | ? | ? | 168 | 0 |
+| `realised_signed_qset_noTree` | `--+-++-+---+-` | ? | ? | ? | N | ? | ? | ? | ? | N | ? | N | − | ? | − | 1344 | 0 |
+| `realised_laver_power` | `-++-++-+++---` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | ± | ± | 48 | 0 |
+| `realised_laver` | `--+-++-+++---` | N | N | N | N | N | − | Y | + | N | ± | ± | − | ± | ± | 96 | 0 |
+| `realised_laver_noTree_power` | `-++-++-+++-+-` | ? | ± | − | Y | − | ± | Y | N | N | + | ± | − | ± | ± | 576 | 0 |
+| `realised_laver_noTree` | `--+-++-+++-+-` | ? | ± | − | N | − | ± | Y | + | N | + | ± | − | ± | ± | 1152 | 0 |
+| `realised_qSet_measured` | `--+-++-+-+---` | N | + | N | N | ? | ? | − | ? | N | N | N | − | − | − | 168 | 0 |
+| `realised_qSet_measured_noSouslin` | `--+-++-+-+-+-` | ? | + | + | N | + | ? | − | ? | N | ? | N | − | − | − | 1344 | 0 |
+| `realised_fsRandom_power` | `-++--++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
+| `realised_fsRandom` | `--+--++++----` | N | − | N | N | − | − | Y | − | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_noSouslin_narrow` | `--+--++++--+-` | ± | ± | N | N | ± | ± | Y | − | N | + | ± | − | N | ± | 384 | 0 |
+| `realised_qset_narrow_tree` | `--+--+++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | N | ± | 112 | 0 |
+| `realised_qset_narrow_noTree` | `--+--+++---+-` | ± | ± | N | N | ± | ± | ± | − | N | ? | N | − | N | ± | 448 | 0 |
+| `realised_narrow_noTree_power` | `-++--++++--+-` | ? | ± | N | Y | − | + | Y | N | N | + | ± | − | N | + | 192 | 0 |
+| `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | − | N | + | 96 | 0 |
+| `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
+| `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_qset_tree` | `--+--++------` | N | ± | N | N | − | − | ± | ± | N | N | N | − | N | + | 112 | 0 |
+| `realised_qset_noTree` | `--+--++----+-` | N | ± | N | N | ± | ± | ± | ± | N | N | N | − | N | + | 112 | 0 |
+| `realised_noSouslin_cohen` | `--+--++-+--+-` | N | ± | N | N | ± | ± | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_random_cohen_power` | `-++--+-++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
+| `realised_random_cohen` | `--+--+-++----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_random_keeping_power` | `-++--+-++--+-` | − | ± | N | Y | − | − | Y | N | N | + | ± | − | N | ± | 192 | 0 |
+| `realised_random_keeping` | `--+--+-++--+-` | − | ± | N | N | ± | ± | Y | ± | N | + | ± | − | N | ± | 384 | 0 |
+| `realised_qSet_splitting` | `--+--+-+-----` | N | ± | N | N | − | ? | − | ? | N | N | N | − | N | − | 112 | 0 |
+| `realised_qSet_splitting_noSouslin` | `--+--+-+---+-` | ? | ± | N | N | ± | ? | − | ? | N | ? | N | − | N | − | 448 | 0 |
+| `realised_miller_power` | `-++--+--+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | ± | N | ± | 32 | 1 |
+| `realised_miller` | `--+--+--+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | ± | N | ± | 192 | 1 |
+| `realised_noPartition_uniformity_power` | `-++----++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 0 |
+| `realised_noPartition_uniformity` | `--+----++----` | N | − | N | N | − | − | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_qSet_noPartition_uniformity` | `--+----+-----` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_noPartition_uniformity_noTree_power` | `-++----++--+-` | ? | ± | N | Y | − | ± | Y | N | N | + | ± | N | N | ± | 96 | 0 |
+| `realised_noPartition_uniformity_noTree` | `--+----++--+-` | ? | ± | N | N | ± | ± | Y | + | N | + | ± | N | N | ± | 192 | 0 |
+| `realised_qSet_noPartition_noSouslin_uniformity` | `--+----+---+-` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
+| `realised_random_power` | `-++----++---+` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 0 |
+| `realised_random` | `--+----++---+` | N | − | N | N | − | − | Y | ± | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_partition_uniformity_noTree_power` | `-++----++--++` | ? | ± | N | Y | − | ± | Y | N | N | + | ± | N | N | ± | 96 | 0 |
+| `realised_partition_uniformity_noTree` | `--+----++--++` | ? | ± | N | N | ± | ± | Y | + | N | + | ± | N | N | ± | 192 | 0 |
+| `realised_qSet_partition_uniformity` | `--+----+----+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_qSet_partition_noSouslin_uniformity` | `--+----+---++` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
+| `realised_miller_noTree_power` | `-++--+--+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | ± | N | ± | 96 | 0 |
+| `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | ± | N | ± | 192 | 0 |
+| `realised_qSet_coding` | `--+--+-------` | N | − | N | N | − | ? | + | ? | N | N | N | ± | N | ± | 112 | 0 |
+| `realised_qSet_coding_noSouslin` | `--+--+-----+-` | N | ± | N | N | ± | + | + | ? | N | N | N | ± | N | ± | 112 | 0 |
+| `realised_noPartition_power` | `-++-----+----` | N | N | N | Y | N | ? | Y | N | N | ± | ± | N | N | ± | 16 | 0 |
+| `realised_noPartition` | `--+-----+----` | N | − | N | N | − | ? | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_qSet_noPartition` | `--+----------` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_noPartition_noTree_power` | `-++-----+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
+| `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_qSet_noPartition_noSouslin` | `--+--------+-` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_sacks_power` | `-++-----+---+` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 1 |
+| `realised_sacks` | `--+-----+---+` | N | − | N | N | − | − | Y | ± | N | ± | ± | N | N | ± | 96 | 1 |
+| `realised_qSet_partition` | `--+---------+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_qSet_partition_noSouslin` | `--+--------++` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
+| `realised_sacks_noTree_power` | `-++-----+--++` | N | ± | N | Y | − | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
+| `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

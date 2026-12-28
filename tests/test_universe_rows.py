@@ -400,6 +400,10 @@ def test_matrix_proofs(tables):
         "Y": 108, "N": 491, "±": 309, "±†": 2, "+": 93, "+†": 3, "−": 242, "?": 166,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
+    report = StringIO()
+    matrix.write_table(report)
+    page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
+    assert report.getvalue().strip() in page.read_text(), "Refresh the table with the universes matrix command"
     rules = {}
     for item in tables.theorems:
         for clause in u.rule(item["rule"]):
