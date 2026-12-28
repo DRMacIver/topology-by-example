@@ -110800,8 +110800,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 3, p. 36",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Companion concrete test space to the Sorgenfrey plane for C*-embedding versus C-embedding in first-countable Tychonoff spaces.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every C*-embedded subspace of the product of the Michael line and the irrationals is C-embedded. The argument uses Baire category on the ordinary product and continuity at the rational points of the line.",
       "rank": 3809,
       "id": "TBE-OP-3815"
     },

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3815
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MichaelExtension.op3815
+points: 60
+notes: >-
+  On the product of the Michael line with the irrationals, extend a bounded transform of the
+  given function and correct the denominator at the endpoint set. If this fails, Baire
+  category gives patches of controlled oscillation outside horizontal exceptional sets.
+  Alternating large values on the patches gives a bounded continuous function whose
+  extension would violate that control. Thus every C*-embedded subspace is C-embedded.
