@@ -22575,7 +22575,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L15, p. 41",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "Independent of ZFC: such a group exists under CH, and none exists in the model of Hrušák and Ramos-García.",
       "status_notes": "Under CH there is a countable Fréchet Boolean group failing α₃. Consistent examples were known (Shakhmatov 1990 with Cohen reals; Shibakov, arXiv:1903.09236, under ♦). There is no ZFC example: in the model of Hrušák and Ramos-García every separable Fréchet group is metrizable, so applying this to countable subgroups shows that every Fréchet–Urysohn group is α₁. That side is not yet formalised here.",
       "rank": 679,
       "id": "TBE-OP-0679"
