@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3407
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplittingCube.op3407
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the splitting number is the continuum. Well-order the functions on ℕ with
+  countable proper initial segments and at each coordinate choose a function eventually
+  bounding all earlier ones. Replace coordinates of a dense sequence by zero until the
+  prescribed thresholds are passed. Each row recovers the corresponding dense point in the
+  limit. Along a subsequence with strictly increasing row indices all but countably many
+  coordinates tend to zero, so compact metrizability on the rest supplies convergence. ZFC
+  existence remains open.
