@@ -45,7 +45,7 @@ above a countable initial segment. -/
 
 theorem uniform_freeTail : Uniform.{u} fun V _ ρ ↦ FreeTail V (ρ 0) (ρ 1) := by
   unfold FreeTail promises
-  uform_auto [uniform_isCopy, uniform_thin, term_free, term_bounded, term_fin]
+  uform_auto [uniform_isCopy, uniform_thin, term_free, term_bounded]
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R S : ZFSet.{u}}
 

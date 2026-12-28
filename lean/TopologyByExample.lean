@@ -3471,6 +3471,7 @@ public import TopologyByExample.Forcing.TestSystems.Successor
 public import TopologyByExample.Forcing.TestSystems.Supply
 public import TopologyByExample.Forcing.TestSystems.Tables
 public import TopologyByExample.Forcing.TestSystems.TotallyProper
+public import TopologyByExample.Forcing.ThinSets.Sentence
 public import TopologyByExample.Forcing.ThinSets.Universe
 public import TopologyByExample.Forcing.TightnessKept.Continuum
 public import TopologyByExample.Forcing.TightnessKept.HechlerRows

@@ -85,7 +85,7 @@ principles:
 - {code: CV, name: the covered nodes principle, lean: CompactLSpaces.CoveredNodesPrinciple, model: CoveredNodesIn.exists_sentence}
 - {code: NA, name: a nontrivial automorphism from a tower, lean: SetTheory.NontrivialAutomorphism, model: NontrivialAutomorphismIn.exists_sentence}
 - {code: SQ, name: sequentially closed families have compact points, lean: SeqCompactPointsFull, model: SeqCompactPointsFullIn.exists_sentence}
-- {code: TI, name: the thin set principle, lean: ThinSetPrinciple, model: ThinSetPrincipleIn}
+- {code: TI, name: the thin set principle, lean: ThinSetPrinciple, model: ThinSetPrincipleIn.exists_sentence}
 - {code: TS, name: splitting along the nodes of a tree, lean: EfimovTree.TreeSplitting, model: TreeSplittingIn.exists_sentence}
 - {code: PP, name: families of points with free sequences, lean: PointFamiliesFree, model: PointFamiliesFreeIn.exists_sentence}
 - {code: RS, name: refined splitting along the nodes of a tree, lean: Forcing.EfimovSpace.RefinedSplittingIn, model: RefinedSplittingIn.exists_sentence}

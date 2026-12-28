@@ -39,7 +39,7 @@ theorem uniform_centredOrder : Uniform.{u} fun V _ ρ ↦ IsCentredOrder V (ρ 0
         (∀ x ∈ ρ 0, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ E) ∧
         ∀ n ∈ ZFSet.omega, ∀ F ∈ finSubsetsIn V (ρ 0), (∀ x ∈ F, ZFSet.pair x n ∈ E) →
           ∃ z ∈ ρ 0, ∀ x ∈ F, ZFSet.pair z x ∈ ρ 1 := by
-    uform_auto [FreePoset.term_fin]
+    uform_auto
   refine h.of_iff fun V _ ρ hρ ↦ ?_
   constructor
   · rintro ⟨hs, hr, ht, htr, E, he, hes, htot, hb⟩

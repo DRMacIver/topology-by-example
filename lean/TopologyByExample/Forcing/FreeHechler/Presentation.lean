@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.SmallSubsets
 public import TopologyByExample.Forcing.FreeHechler.Free
 public import TopologyByExample.Forcing.FreeHechler.Hechler
 public import TopologyByExample.Forcing.Definability.Uniform
-import TopologyByExample.Forcing.FormulaMeta.Tactic
-import TopologyByExample.Forcing.FormulaMeta.Lib
-import TopologyByExample.Forcing.Capture.Frame.Formula.Membership
 import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
 
 /-!
@@ -73,18 +71,11 @@ theorem uniform_isCopy : Uniform.{u} fun _ _ ρ ↦ IsCopy (ρ 0) (ρ 1) (ρ 2) 
   exact h.of_iff fun _ _ _ _ ↦
     ⟨fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩, fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩⟩
 
-/-- The finite subsets of a parameter are given by a uniform term. -/
-theorem term_fin : Term.{u} fun V _ ρ ↦ finSubsetsIn V (ρ 0) := by
-  refine Term.of_mem (fun _ _ _ h ↦ finSubsetsIn_mem (h 0)) ?_
-  refine Uniform.of_iff (P := fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsFiniteIn V (ρ 0)) (by uform_auto)
-    fun V _ ρ hρ ↦ ?_
-  exact ((mem_finSubsetsIn (hρ 1)).trans (and_iff_right (hρ 0))).symm
-
 /-- A uniform term for the finite free subsets of a relation. -/
 theorem term_free : Term.{u} fun V _ ρ ↦ freeParts V (ρ 0) := by
   refine Term.of_mem (fun _ _ _ h ↦ freeParts_mem (h 0)) ?_
   simp only [freeParts, ZFSet.mem_sep]
-  uform_auto [term_fin]
+  uform_auto
 
 /-- A uniform term for the bounded subsets of a relation. -/
 theorem term_bounded : Term.{u} fun V _ ρ ↦ boundedSets V (ρ 0) := by
@@ -121,7 +112,7 @@ namespace Book
 theorem uniform_presentation : Uniform.{u} fun V _ ρ ↦ Presentation V (ρ 1) (ρ 0) := by
   unfold Presentation Hechler.FS FreePoset.promises
   uform_auto [Hechler.uniform_isCopy, FreePoset.uniform_isCopy, FreePoset.uniform_thin,
-    FreePoset.term_free, FreePoset.term_bounded, FreePoset.term_fin, CaptureIteration.words_term]
+    FreePoset.term_free, FreePoset.term_bounded, CaptureIteration.words_term]
 
 end Book
 end TopologyByExample.Forcing
