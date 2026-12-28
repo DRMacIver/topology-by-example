@@ -37094,8 +37094,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 138, p. 386",
-      "axioms_or_forcing_note": "ZFC open problem; Przymusiński constructed spaces for k = m (and consistent examples), while the general ZFC pair (k, m) remains open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The construction works in ZFC for every such pair.",
+      "status_notes": "For all positive integers k ≤ m there is a Tychonoff space whose Lindelöf powers among the positive finite powers stop at k and whose paracompact powers stop at m.",
       "rank": 1194,
       "id": "TBE-OP-1194"
     },
