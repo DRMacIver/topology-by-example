@@ -16,8 +16,8 @@ values up to `K`, for all values up to `K`. One level serves for all numbers `K`
 belongs to a countable elementary submodel, then the level is below the height of the submodel. So
 by fusion a single condition decides all nodes at this height.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -183,7 +183,7 @@ theorem codePoset_souslin (M : CTM.{u}) {hB : B ∈ M.carrier} {hA : A ∈ M.car
     (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}}
     (hG : IsGeneric (codePoset M.carrier aleph1In_mem hB hA he hY) G) :
     IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  by_cases h : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A
+  by_cases h : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A .unbounded
   · have S : Setting M.carrier B A e Y := ⟨⟨hB, hA, he, hY, h.1, h.2⟩⟩
     exact souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ codePoset_isProper hG)
       fun _ _ hE hp ↦ S.exists_bounded (fun _ _ ↦ codePoset_le) hT hTS hE hp

@@ -22,8 +22,8 @@ of the corresponding forcing is given by one formula in all models, so the forci
 of a countable support iteration. All these forcings are row preserving, satisfy the isomorphism
 condition and have bounding extensions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -76,7 +76,7 @@ theorem taskPoset_rowPreserving (hi : IsIndex W I) :
     RowPreserving W (taskPoset W hI hB hA he hc hg) := by
   by_cases h : ∅ ∈ c
   · rw [taskPoset_code h]
-    by_cases ht : IsCode e ∧ IsTower W I B A
+    by_cases ht : IsCode e ∧ IsTower W I B A .unbounded
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact codePoset_rowPreserving
     · exact PartitionPromise.rowPreserving_of_finitelyDecisive (codePoset_single ht)
@@ -90,7 +90,7 @@ theorem taskPoset_bounding (hi : IsIndex W I) {Q : ForcingPoset W}
   by_cases h : ∅ ∈ c
   · rw [taskPoset_code h] at hQ
     subst hQ
-    by_cases ht : IsCode e ∧ IsTower W I B A
+    by_cases ht : IsCode e ∧ IsTower W I B A .unbounded
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact codePoset_bounding hG
     · exact ((codePoset_single ht).slalom hG).bounding
@@ -115,8 +115,8 @@ def OneSidedOn (ρ : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
 
 /-- The formula for the order. -/
 def TaskOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ OneSidedOn ρ (ρ 0)) ∧
-    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ OneSidedOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
+  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ .unbounded) ∧ OneSidedOn ρ (ρ 0)) ∧
+    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ .unbounded) ∧ OneSidedOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
   (ρ 3 ∉ ρ 9 → OrderOn W ρ)
 
 open CanjarIteration in
@@ -140,7 +140,7 @@ private theorem pure_oneSidedOn (k : ℕ) :
 /-- The order is given by a formula. -/
 theorem pure_taskOn : PureFormula (TaskOn.{u}) := by
   have h (k : ℕ) := ((PureDelta0.eq.{u} k 2).toPureFormula.or
-    ((BoundedQSet.pure_codeOn.and BoundedQSet.pure_towerOn).and (pure_oneSidedOn k)))
+    ((BoundedQSet.pure_codeOn.and (BoundedQSet.pure_towerOn .unbounded)).and (pure_oneSidedOn k)))
   exact ((PureDelta0.mem 3 9).toPureFormula.imp ((h 0).and ((h 1).and
     (PureDelta0.subset 0 1).toPureFormula))).and
       ((PureDelta0.mem 3 9).toPureFormula.not.imp pure_orderOn)
@@ -159,7 +159,7 @@ theorem taskOn_iff {W : Set ZFSet.{u}} [TransitiveModel W] {I : ZFSet.{u}} {ρ :
   have h8 : ρ 8 = zfNat 2 := hρ 8 (by decide) (by decide)
   have hho T k b : HasOn ρ T k b ↔ Has (ρ 13) T k b := by unfold HasOn Has; rw [h2]
   have hcode : CodeOn ρ ↔ IsCode (ρ 13) := by unfold CodeOn IsCode; rw [h2, h7, h8]
-  have htower : TowerOn W ρ ↔ IsTower W I (ρ 11) (ρ 12) := by
+  have htower : TowerOn W ρ .unbounded ↔ IsTower W I (ρ 11) (ρ 12) .unbounded := by
     unfold TowerOn IsTower Ev; rw [h6, h7]
   have hcoding T : OneSidedOn ρ T ↔ IsCoding I (ρ 11) (ρ 12) (ρ 13)
       (· ∈ target I (ρ 9) (ρ 10)) T := by

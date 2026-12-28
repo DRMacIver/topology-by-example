@@ -66,7 +66,7 @@ theorem taskPoset_souslin (N : CTM.{u}) {I B A e c g W : ZFSet.{u}} {hI : I ∈ 
   by_cases h : ∅ ∈ c
   · rw [taskPoset_code h] at hQ
     subst hQ
-    by_cases ht : BoundedQSet.IsCode e ∧ BoundedQSet.IsTower N.carrier I B A
+    by_cases ht : BoundedQSet.IsCode e ∧ BoundedQSet.IsTower N.carrier I B A .unbounded
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact codePoset_souslin N hW hWS hH
     · exact (codePoset_single ht).souslin N hW hWS hH
