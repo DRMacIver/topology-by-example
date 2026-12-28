@@ -1553,6 +1553,14 @@
   notes: Hardcover printing of the Pure and Applied Mathematics series volume; no edition statement is
     printed in the pages seen.
 
+- id: halbeisen-2011-combinatorial-set-theory
+  kind: reference
+  authors: [Lorenz J. Halbeisen]
+  title: 'Combinatorial Set Theory: With a Gentle Introduction to Forcing'
+  edition: Author's manuscript dated 17 November 2011
+  year: 2011
+  url: https://people.math.ethz.ch/~halorenz/publications/pdf/cst.pdf
+
 - id: halbeisen-2025-combinatorial-set-theory
   kind: reference
   authors:
