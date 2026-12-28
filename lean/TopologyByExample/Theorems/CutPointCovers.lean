@@ -69,11 +69,13 @@ theorem escaping [CutPointSpace X] :
   obtain ⟨n, rfl⟩ := (show j ∈ range f from heq ▸ hj)
   exact hi (hj'.1 (hg' n (u n) (mem_iInter.mp hx (n + 1))))
 
+omit [WeaklyLindelofSpace X] in
 /-- In a feebly compact space, the interiors along the escaping chain would
 have a common accumulation point. -/
-theorem not_of_feeblyCompact (h : FeeblyCompactSpace X) : ¬CutPointSpace X := by
-  intro hcut
-  obtain ⟨F, ho, hs, he⟩ := escaping (X := X)
+theorem not_feeblyCompact_of_escaping (F : ℕ → Set X)
+    (ho : ∀ n, IsClosed (F n) ∧ (interior (F n)).Nonempty)
+    (hs : ∀ n, F (n + 1) ⊆ interior (F n)) (he : ⋂ n, F n = ∅) : ¬FeeblyCompactSpace X := by
+  intro h
   have hm : Antitone F := antitone_nat_of_succ_le fun n ↦ (hs n).trans interior_subset
   obtain ⟨x, hx⟩ := h (fun n ↦ interior (F n)) (fun _ ↦ isOpen_interior)
     (fun n ↦ (ho n).2)
@@ -83,12 +85,14 @@ theorem not_of_feeblyCompact (h : FeeblyCompactSpace X) : ¬CutPointSpace X := b
     ((hx (F n)ᶜ ((ho n).1.isOpen_compl.mem_nhds hn)).and_eventually (eventually_ge_atTop n)).exists
   exact hy (hm hnm (interior_subset hy'))
 
+omit [WeaklyLindelofSpace X] in
 /-- Bands about successive levels form an open cover for which every
 finite selection has a star missing a whole far side. -/
-theorem not_of_starCompact (h : StarCompact X) : ¬CutPointSpace X := by
+theorem not_starCompact_of_escaping (F : ℕ → Set X)
+    (ho : ∀ n, IsClosed (F n) ∧ (interior (F n)).Nonempty)
+    (hs : ∀ n, F (n + 1) ⊆ interior (F n)) (he : ⋂ n, F n = ∅) : ¬StarCompact X := by
   classical
-  intro hcut
-  obtain ⟨F, ho, hs, he⟩ := escaping (X := X)
+  intro h
   have hm : Antitone F := antitone_nat_of_succ_le fun n ↦ (hs n).trans interior_subset
   let U : ℕ → Set X
     | 0 => (F 1)ᶜ
@@ -121,5 +125,17 @@ theorem not_of_starCompact (h : StarCompact X) : ¬CutPointSpace X := by
   cases i with
   | zero => omega
   | succ i => exact misses j hy' (hm (show j + 1 ≤ i by omega) (interior_subset hy.1))
+
+/-- A feebly compact weakly Lindelöf space cannot consist of cut points. -/
+theorem not_of_feeblyCompact (h : FeeblyCompactSpace X) : ¬CutPointSpace X := by
+  intro hcut
+  obtain ⟨F, ho, hs, he⟩ := escaping (X := X)
+  exact not_feeblyCompact_of_escaping F ho hs he h
+
+/-- A star-compact weakly Lindelöf space cannot consist of cut points. -/
+theorem not_of_starCompact (h : StarCompact X) : ¬CutPointSpace X := by
+  intro hcut
+  obtain ⟨F, ho, hs, he⟩ := escaping (X := X)
+  exact not_starCompact_of_escaping F ho hs he h
 
 end TopologyByExample.CutPointSpace
