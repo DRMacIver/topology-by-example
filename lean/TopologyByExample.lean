@@ -4253,6 +4253,9 @@ public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Forcing.CompactChains.Result
 public import TopologyByExample.Forcing.DenseChains.Bridge
+public import TopologyByExample.Forcing.DowCompacta.Bridge
+public import TopologyByExample.Forcing.DowCompacta.Models
+public import TopologyByExample.Forcing.DowCompacta.Sentence
 public import TopologyByExample.Forcing.FanGuides.Bridge
 public import TopologyByExample.Forcing.FanGuides.Concrete
 public import TopologyByExample.Forcing.FanGuides.LadderRows
@@ -9601,5 +9604,6 @@ public import TopologyByExample.Spaces.RationalKTopologyGames
 public import TopologyByExample.Spaces.UltrafilterSelection
 public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
+public import TopologyByExample.Theorems.DowCompacta.Space
 public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
 public import TopologyByExample.Theorems.UniverseProperties.HittingChains
