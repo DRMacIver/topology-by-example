@@ -34,7 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 local notation "W" => aleph1In V
 
 /-- Every uniform ultrafilter on the chosen subsequence gives a limit condition. -/
-def Limits (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
+@[expose] def Limits (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
   ∀ q ∈ V, ZFSet.IsFunc (aleph1In V) Q.P q → ∀ J ∈ V, J ⊆ aleph1In V →
     IsCofinalAleph1In V J → ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
       ∀ U, IsUniformUltrafilterIn V U → K ∈ U →

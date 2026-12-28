@@ -36,7 +36,7 @@ local notation "W" => aleph1In V
 variable {B K m : ZFSet.{u}}
 
 /-- The vertical sections of each graph are initial segments of the natural numbers. -/
-def Downward (B : ZFSet.{u}) : Prop :=
+@[expose] def Downward (B : ZFSet.{u}) : Prop :=
   ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
     ZFSet.pair ξ (ZFSet.pair n w) ∈ B
 
