@@ -124716,8 +124716,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-5, p. 238",
-      "axioms_or_forcing_note": "Open in ZFC; known when restricted to sequences bounded away from x by some delta > 0.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The result for sequences bounded away from x by a positive distance is unaffected.",
+      "status_notes": "No compatible metric on the Hilbert cube satisfies the unrestricted condition. This holds for every strongly infinite-dimensional compact metrizable space.",
       "rank": 4303,
       "id": "TBE-OP-4309"
     },
