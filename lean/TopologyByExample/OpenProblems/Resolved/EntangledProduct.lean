@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 import TopologyByExample.OpenProblems.Resolved.EntangledSet
-import TopologyByExample.OpenProblems.Resolved.SplitUniversal
+public import TopologyByExample.OpenProblems.Resolved.SplitUniversal
 import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
 import TopologyByExample.Theorems.Separation
 
@@ -81,20 +81,19 @@ private theorem two_parts : Nonempty ((Bool × OmegaOne) ↪ OmegaOne) := by
   exact mul_le_of_le (aleph0_le_mk _) ((lt_aleph0_of_finite _).le.trans (aleph0_le_mk _))
     le_rfl
 
-/-- The known negative consistency direction of TBE-OP-0580. -/
-public theorem of_ch (h : 𝔠 = (ℵ₁ : Cardinal.{0})) :
-    ¬ PrzymusinskiPerfectCompactProductMetrizableFactor := by
+/-- Under CH, split two intervals at uncountably many points each while keeping
+the product perfectly normal. -/
+public theorem exists_split_pair (h : 𝔠 = (ℵ₁ : Cardinal.{0})) :
+    ∃ u : Bool → OmegaOne → ℝ, (∀ b i, u b i ∈ Ioo (0 : ℝ) 1) ∧
+      (∀ b, Function.Injective (u b)) ∧
+      PerfectlyNormalSpace (Split (u false) × Split (u true)) := by
   classical
   obtain ⟨s, hs, hu, ent⟩ := EntangledSet.exists_entangled h
   obtain ⟨p⟩ := two_parts
   let u (b : Bool) (i : OmegaOne) := s (p (b, i))
   have hi (b : Bool) : Function.Injective (u b) := fun _ _ he ↦
     (Prod.mk.inj (p.injective (hs he))).2
-  have hm (b : Bool) : ¬MetrizableSpace (Split (u b)) :=
-    not_metrizable (fun i ↦ hu (p (b, i))) (hi b)
-  intro H
-  refine (H (Split (u false)) (Split (u true)) inferInstance inferInstance inferInstance
-    inferInstance ?_).elim (hm false) (hm true)
+  refine ⟨u, fun b i ↦ hu (p (b, i)), hi, ?_⟩
   refine @perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace _ _ _ ?_
   refine Solutions.MooreLSpace.hereditarilyLindelofSpace_of_forall_not_rightSeparated
     isTopologicalBasis_opens fun x W hW hx ↦ ?_
@@ -120,5 +119,14 @@ public theorem of_ch (h : 𝔠 = (ℵ₁ : Cardinal.{0})) :
   simp only [t, Bool.false_eq_true, ↓reduceIte, ← ha₁, ← ha₂] at h₁ h₂
   exact ⟨a, z, haz, sub a ⟨hU a _ hc'.1 (same_side (hi false) (hc a) hc' h₁),
     hV a _ hd'.1 (same_side (hi true) (hd a) hd' h₂)⟩⟩
+
+/-- The known negative consistency direction of TBE-OP-0580. -/
+public theorem of_ch (h : 𝔠 = (ℵ₁ : Cardinal.{0})) :
+    ¬ PrzymusinskiPerfectCompactProductMetrizableFactor := by
+  obtain ⟨u, hu, hi, hp⟩ := exists_split_pair h
+  have hm (b : Bool) : ¬MetrizableSpace (Split (u b)) := not_metrizable (hu b) (hi b)
+  intro H
+  exact (H (Split (u false)) (Split (u true)) inferInstance inferInstance inferInstance
+    inferInstance hp).elim (hm false) (hm true)
 
 end TopologyByExample.OpenProblems.Resolved.EntangledProduct

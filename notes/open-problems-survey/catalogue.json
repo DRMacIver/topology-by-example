@@ -25525,7 +25525,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 16 (Gruenhage-Moore), Question 8, p. 153",
       "axioms_or_forcing_note": "Consistency question (Woodin's Axiom (*)); Filippov's CH example has metric fibers but is not premetric of order 2.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 16 (Gruenhage-Moore), Question 8, p. 153).",
+      "status_notes": "No under CH, by taking the product in TBE-OP-0580. Every continuous map of this product to a metrizable space is constant on a four-point rectangle. The consistency of the positive answer asked in Gruenhage and Moore’s Question 8 remains open.",
       "rank": 783,
       "id": "TBE-OP-0783"
     },
