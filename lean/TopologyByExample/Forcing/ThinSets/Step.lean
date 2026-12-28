@@ -45,6 +45,24 @@ theorem HasThinSet.mono (h : HasThinSet V X R) (hVW : V ⊆ W)
     not_isCountableIn_of_aleph1_eq hVW h1 hb hu, ?_⟩
   rwa [finSubsetsIn_eq_of_subset hVW hX]
 
+/-- Every row is orthogonal to the ideal, so a set orthogonal to all old
+orthogonal sets is thin. -/
+theorem hasThinSet_of_orthogonal {b : ZFSet.{u}} (hVW : V ⊆ W)
+    (hX : X ∈ V) (hR : R ∈ V) (hb : b ∈ W) (hbs : b ⊆ X) (hc : ¬ IsCountableIn W b)
+    (h : ∀ A ∈ V, A ⊆ X → (∀ a ∈ ideal V X R, a ∩ A ∈ finSubsetsIn V X) →
+      b ∩ A ∈ finSubsetsIn V X) : HasThinSet W X R := by
+  refine ⟨_, (mem_powersetIn (hVW hX)).mpr ⟨hb, hbs⟩, hc, ?_⟩
+  rw [finSubsetsIn_eq_of_subset hVW hX]
+  intro i hi
+  let A := ZFSet.sep (fun x ↦ ZFSet.pair i x ∈ R) X
+  have him := trans hX hi
+  have hA : A ∈ V := sep_mem_of_definable (by zfdef) hX
+  refine ⟨_, h A hA ZFSet.sep_subset (fun a ha ↦ ?_), fun x hx hr ↦
+    ZFSet.mem_inter.mpr ⟨hx, ZFSet.mem_sep.mpr ⟨hbs hx, hr⟩⟩⟩
+  obtain ⟨t, ht, h⟩ := ((mem_ideal hX).mp ha).2.2.2 _ hi
+  exact mem_finSubsetsIn_of_subset hX ht fun x hx ↦ h _ (ZFSet.mem_inter.mp hx).1
+    (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hx).2).2
+
 /-- **One step.** Use the ideal of countable thin sets. Every row is
 orthogonal to the ideal, so the generic union meets it finitely. -/
 theorem Admits.exists_step {N : CTM.{u}} (h : Admits N.carrier X R)
@@ -59,17 +77,7 @@ theorem Admits.exists_step {N : CTM.{u}} (h : Admits N.carrier X R)
   obtain ⟨b, hb, hbs, hc, h⟩ := S.exists_uncountable
     (fun _ hx ↦ PartitionForcing.real_mem_heredCardLtIn (hs hx)) hu (h.orthogonal hX) hH
   have hNW : N.carrier ⊆ (N.extend _ hH).carrier := subset_genericExtension _ hH.one_mem
-  refine ⟨_, (mem_powersetIn (hNW hX)).mpr ⟨hb, hbs⟩, hc, ?_⟩
-  rw [finSubsetsIn_eq_of_subset hNW hX]
-  intro i hi
-  let A := ZFSet.sep (fun x ↦ ZFSet.pair i x ∈ R) X
-  have him := trans hX hi
-  have hA : A ∈ N.carrier := sep_mem_of_definable (by zfdef) hX
-  refine ⟨_, h A hA (fun a ha ↦ ?_), fun x hx hr ↦
-    ZFSet.mem_inter.mpr ⟨hx, ZFSet.mem_sep.mpr ⟨hbs hx, hr⟩⟩⟩
-  obtain ⟨t, ht, h⟩ := ((mem_ideal hX).mp ha).2.2.2 _ hi
-  exact mem_finSubsetsIn_of_subset hX ht fun x hx ↦ h _ (ZFSet.mem_inter.mp hx).1
-    (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hx).2).2
+  exact hasThinSet_of_orthogonal hNW hX hR hb hbs hc fun _ hA _ ↦ h _ hA
 
 /-- Record a given relation and witnesses for its countable tests in a single
 binary relation. Any model with the trace can perform the forcing step. -/

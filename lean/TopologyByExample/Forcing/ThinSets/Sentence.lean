@@ -33,7 +33,8 @@ private theorem term_ideal : Term.{u} fun V _ ρ ↦ ideal V (ρ 0) (ρ 1) := by
   simp only [ideal, ZFSet.mem_sep, Thin]
   uform_auto
 
-private theorem uniform_admits : Uniform.{u} fun V _ ρ ↦ Admits V (ρ 0) (ρ 1) := by
+/-- The hypotheses on a relation for adding an uncountable thin set. -/
+theorem uniform_admits : Uniform.{u} fun V _ ρ ↦ Admits V (ρ 0) (ρ 1) := by
   have h : Uniform.{u} fun V _ ρ ↦
       (∀ i ∈ ρ 0, ZFSet.pair i i ∈ ρ 1) ∧
       (∀ A ∈ cntSubsetsIn V (ideal V (ρ 0) (ρ 1)),

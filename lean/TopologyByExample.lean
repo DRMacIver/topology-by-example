@@ -4256,6 +4256,7 @@ public import TopologyByExample.Forcing.FanGuides.Size
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
 public import TopologyByExample.Forcing.ThinSets.Joint.Masters
+public import TopologyByExample.Forcing.ThinSets.Joint.Stage
 public import TopologyByExample.Spaces.OrientationConnected
 public import TopologyByExample.Spaces.OrientationDegrees
 public import TopologyByExample.Spaces.OrientationLayers
