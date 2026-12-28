@@ -72582,8 +72582,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40, Question 5.10(a), p. 385",
-      "axioms_or_forcing_note": "Every compact abelian group has ed(G) = td(G). A pseudocompact example with ed(G) < td(G) exists in ZFC (TBE-OP-3265). The source asks for a countably compact example in ZFC or under additional axioms.",
-      "status_notes": "Open. The pseudocompact variant, Question 5.10(b), has a positive answer in ZFC (TBE-OP-3265).",
+      "axioms_or_forcing_note": "CH suffices for a countably compact example. Every compact abelian group has ed(G) = td(G). A pseudocompact example with ed(G) < td(G) exists in ZFC (TBE-OP-3265). The source asks for a countably compact example in ZFC or under additional axioms.",
+      "status_notes": "Yes under CH: a countably compact Hausdorff abelian group can have essential density strictly below total density. Existence in ZFC is not settled here. The pseudocompact variant, Question 5.10(b), has a positive answer in ZFC (TBE-OP-3265).",
       "rank": 2449,
       "id": "TBE-OP-2449"
     },
@@ -104507,9 +104507,9 @@
         "M. Megrelishvili"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Ch. 6 (Dikranjan-Megrelishvili), Remark 9.18, p. 319",
-      "axioms_or_forcing_note": "ZFC question; proved for omega-bounded nilpotent groups via Theorem 9.16.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "locator": "Ch. 6 (Dikranjan-Megrelishvili), Remark 9.18, pp. 313–314",
+      "axioms_or_forcing_note": "CH gives an abelian counterexample. The source proves the statement for omega-bounded nilpotent groups via Theorem 9.16.",
+      "status_notes": "No under CH, already for abelian groups: the projection to the circle coordinates of the group in TBE-OP-2449 has a proper totally dense countably compact subgroup. The consistency of the positive statement is not settled here.",
       "rank": 3586,
       "id": "TBE-OP-3586"
     },
