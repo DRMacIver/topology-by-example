@@ -339,7 +339,8 @@ jobs:
     needs: [lean-plan]
     if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.workers_matrix != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    # Workers in the last wave can spend nearly 50 minutes building and waiting at barriers.
+    timeout-minutes: 65
     permissions:
       contents: read
       actions: read
@@ -976,7 +977,8 @@ jobs:
     needs: [lean-plan]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # A cold run waits for the workers before checking claims, emitted proofs and lint.
+    timeout-minutes: ${{ needs.lean-plan.outputs.cold == 'true' && 90 || 60 }}
     # `actions: read` lets a pull request look up main's build cache and Checks runs.
     permissions:
       contents: read
