@@ -142,6 +142,43 @@ theorem last_model_of_avoiding (hGCH : GCHIn M.carrier)
   obtain ⟨a, -, ha⟩ := hx.val l hl j
   exact ⟨a, (ha _).mpr rfl⟩
 
+/-- If the other iterands preserve interval tests, bounding and splitting stay small.
+The splitting tasks also make old reals meagre. -/
+theorem last_model_of_rows (hrows : ∀ p ∈ M.carrier, IsTripleCode p → Supplies T fun N Q ↦
+      RowPreservingOn N.carrier Q (intervalRows p) (shrinking p))
+    (hGCH : GCHIn M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
+    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G) :
+    ExistsQSetIn (M.extend _ hG).carrier ∧ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
+      ¬MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
+      BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
+  have hCH := gchIn_implies_chIn hGCH
+  have hprop := hAll.proper
+  have hf := isFunction_of_isFunc hbf
+  have hn := hAll.not_meagreUniformity hCH hG fun α hα ↦ by
+    obtain ⟨β, hβ, hαβ, hβb⟩ := hbs {∅} (small_insert small_empty small_empty) α hα
+    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
+    rw [F.eval_task hb hf hβ hβb tag_ne_empty
+      (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
+    exact F.meagre (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
+      (hA _ _ _ hK)
+  obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
+  obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hprop isLimitOrdinal_aleph2In.2.2 hpM hp
+    (fun γ hγ K hK ↦ F.withSplitting_stage hb (Φ := fun N Q ↦ p ∈ N.carrier →
+        RowPreservingOn N.carrier Q (intervalRows p) (shrinking p))
+      (F.E.supplies_spec hb fun N hN _ _ hd hg hpN ↦
+        rowPreservingOn_intervals (F.isPicIn N hN hd hg).proper (F.bounding N hN hd hg) hpN hp)
+      ((hrows p hpM hp).mono fun _ _ h _ ↦ h) hγ hK
+      (subset_genericExtension _ hK.one_mem hpM)) (ZFSet.mem_insert _ _) hG
+  obtain ⟨hQ, hcov, hc, hp⟩ :=
+    F.last_model_of_avoiding hb hAll hSm hA hGCH hbf hbs hG fun h ↦ hn (exists_notMeagre h)
+  exact ⟨hQ, hcov, hn, hbd, hsp, hc, hp⟩
+
 end
 
 namespace IsLocalizing
@@ -225,29 +262,9 @@ theorem last_model (hGCH : GCHIn M.carrier)
       BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
-      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hAll := hT.allPic hb
-  have hprop := hAll.proper
-  have hf := isFunction_of_isFunc hbf
-  have hn := hAll.not_meagreUniformity hCH hG fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, hβb⟩ := hbs {∅} (small_insert small_empty small_empty) α hα
-    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    rw [F.eval_task hb hf hβ hβb tag_ne_empty
-      (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
-    exact F.meagre (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
-      (hT.avoiding hb _ hK)
-  obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
-  obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hprop isLimitOrdinal_aleph2In.2.2 hpM hp
-    (fun γ hγ K hK ↦ F.withSplitting_stage hb (Φ := fun N Q ↦ p ∈ N.carrier →
-        RowPreservingOn N.carrier Q (intervalRows p) (shrinking p))
-      (F.E.supplies_spec hb fun N hN _ _ hd hg hpN ↦
-        rowPreservingOn_intervals (F.isPicIn N hN hd hg).proper (F.bounding N hN hd hg) hpN hp)
-      ((hT.rows p hpM hp).mono fun _ _ h _ ↦ h) hγ hK
-      (subset_genericExtension _ hK.one_mem hpM)) (ZFSet.mem_insert _ _) hG
-  obtain ⟨hQ, hcov, hc, hp⟩ := hT.last_model_of_not_ch hb hGCH hbf hbs hG
-    fun h ↦ hn (exists_notMeagre h)
-  exact ⟨hQ, hcov, hn, hbd, hsp, hc, hp⟩
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier :=
+  F.last_model_of_rows hb (hT.allPic hb) (hT.small_conditions hb (gchIn_implies_chIn hGCH))
+    (fun _ hβ _ hK ↦ hT.avoiding hb hβ hK) hT.rows hGCH hbf hbs hG
 
 end IsPartner
 
