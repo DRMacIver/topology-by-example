@@ -75,13 +75,13 @@ with `Q V R S` in the intermediate model `V`. -/
 variable {Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Use a relation from the last model at some stage whose model already contains
-the relation and another specified set of pairs of countable ordinals. -/
-theorem SchedulesCompanions.exists_stage (hlate : B.SchedulesCompanions Q)
+the relation and a given subset of a ground set of size at most `ℵ₁`. -/
+theorem SchedulesCompanions.exists_stage_subset (hlate : B.SchedulesCompanions Q)
     (hG : IsGeneric (B.poset B.index_top) G)
-    {S X : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).carrier)
+    {S X Y : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).carrier)
     (hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
     (hX : X ∈ (M.extend _ hG).carrier)
-    (hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+    (hY : Y ∈ M.carrier) (hi : HasInjectionIn M.carrier Y (aleph1In M.carrier)) (hXs : X ⊆ Y) :
     ∃ α, ∃ hα : α ∈ aleph2In M.carrier, ∃ hK : IsGeneric (B.poset (B.index_lt hα)) (B.res G α),
       S ∈ (M.extend _ hK).carrier ∧ X ∈ (M.extend _ hK).carrier ∧
         Q (M.extend _ hK).carrier (B.rel hα (B.res G α)) S := by
@@ -93,11 +93,11 @@ theorem SchedulesCompanions.exists_stage (hlate : B.SchedulesCompanions Q)
   have hWW : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
       (aleph1In M.carrier) :=
     hasInjectionIn_card_prod_self hW isCardinalIn_aleph1In omega_subset_aleph1In
-  obtain ⟨γ, hγ, h⟩ := Book.exists_stage_forall hG [S, X] fun Y hY ↦ by
-    rcases List.mem_cons.mp hY with rfl | hY
+  obtain ⟨γ, hγ, h⟩ := Book.exists_stage_forall hG [S, X] fun Z hZ ↦ by
+    rcases List.mem_cons.mp hZ with rfl | hZ
     · exact ⟨hS, _, prod_mem hW hW, hWW, hSs⟩
-    · obtain rfl := List.mem_singleton.mp hY
-      exact ⟨hX, _, prod_mem hW hW, hWW, hXs⟩
+    · obtain rfl := List.mem_singleton.mp hZ
+      exact ⟨hX, _, hY, hi, hXs⟩
   obtain ⟨δ, hδ, hβδ, hγδ⟩ := exists_max hβ hγ
   obtain ⟨α, hα, hδα, hc⟩ := hlate F hF δ hδ
   have hδα' := (ho.mem hα).isTransitive _ hδα
@@ -111,6 +111,20 @@ theorem SchedulesCompanions.exists_stage (hlate : B.SchedulesCompanions Q)
     (FilteredBook.evalRel_eq B.mem B.func hα hβ (fun _ h ↦ hδα' (hβδ h)) hFs hG (hK hα)
       rfl).trans hFS
   exact ⟨α, hα, hK hα, hm (.head _), hm (.tail _ (.head _)), he ▸ hc _ (hK hα)⟩
+
+/-- Use a relation from the last model at some stage whose model already contains
+the relation and another specified set of pairs of countable ordinals. -/
+theorem SchedulesCompanions.exists_stage (hlate : B.SchedulesCompanions Q)
+    (hG : IsGeneric (B.poset B.index_top) G)
+    {S X : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).carrier)
+    (hSs : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+    (hX : X ∈ (M.extend _ hG).carrier)
+    (hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, ∃ hK : IsGeneric (B.poset (B.index_lt hα)) (B.res G α),
+      S ∈ (M.extend _ hK).carrier ∧ X ∈ (M.extend _ hK).carrier ∧
+        Q (M.extend _ hK).carrier (B.rel hα (B.res G α)) S :=
+  hlate.exists_stage_subset hG hS hSs hX (prod_mem aleph1In_mem aleph1In_mem)
+    (hasInjectionIn_card_prod_self aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hXs
 
 /-- Each relation `S` on `ω₁` in the last model is used at some stage whose model contains `S` and a
 given set `X` of pairs of countable ordinals. -/
