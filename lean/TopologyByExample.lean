@@ -1843,6 +1843,7 @@ public import TopologyByExample.Forcing.HechlerSplitting.TestSets
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
 public import TopologyByExample.Forcing.HechlerSplitting.Twin
 public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
+public import TopologyByExample.Forcing.HereditaryRandom.Successor
 public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
 public import TopologyByExample.Forcing.HereditaryRows.CoherentRow
 public import TopologyByExample.Forcing.HereditaryRows.CoherentSplittingRow

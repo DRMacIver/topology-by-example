@@ -597,6 +597,9 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_splitting, profile: realised_random_bounding_power, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_splitting, profile: realised_fsRandom, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_fsRandom_power_splitting, profile: realised_fsRandom_power, also: 'LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_freeOrBounded, profile: realised_random_martin, also: 'C2, LS, NE, ~MG, ~MB, ~SH, TF, NU, DP, SE, ~UC, FB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_freeOrBounded, profile: realised_random_martin_power, also: '~C2, LS, NE, ~MG, ~SH, WB, NU, DP, SE, ~UC, FB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_readings_freeOrBounded, profile: realised_random_martin, also: '~C2, CR, LS, NE, ~MG, ~SH, NU, DP, SE, ~UC, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_splitting, profile: realised_random_martin, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_splitting, profile: realised_random_martin_power, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_splitting, profile: realised_random_keeping, also: 'LS'}

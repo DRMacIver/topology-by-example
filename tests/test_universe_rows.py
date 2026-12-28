@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 228, "±†": 1, "+": 101, "+†": 4, "−": 284, "?": 197,
+        "Y": 108, "N": 491, "±": 228, "±†": 1, "+": 103, "+†": 4, "−": 284, "?": 195,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -548,8 +548,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1222,
-        ("refuted", "checked"): 46,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1227,
+        ("refuted", "checked"): 41,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -575,12 +575,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15628, "ordinary": 9, "checked": 1323, "paper": 153,
-        "excluded": 3629, "undetermined": 2658,
+        "lean": 15771, "ordinary": 5, "checked": 1193, "paper": 153,
+        "excluded": 3629, "undetermined": 2649,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 927
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 421
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 918
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 440
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -632,7 +632,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 923}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 885}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

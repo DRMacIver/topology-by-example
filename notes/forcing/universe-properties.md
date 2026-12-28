@@ -383,7 +383,7 @@ neither is settled.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 3 | 64 | 5 | 29 |
+| L | 3 | 64 | 7 | 27 |
 | N | 37 | 26 | 27 | 11 |
 | K | 1 | 82 | 12 | 6 |
 | T | 2 | 86 | 7 | 6 |
@@ -409,10 +409,10 @@ proofs which a second reader has confirmed brings the total to 969. A combinatio
 needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 98 implications
+both sides. The [audit of signed implications](universe-implications.md) lists the 93 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 927 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 918 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).

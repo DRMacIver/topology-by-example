@@ -148,6 +148,33 @@ does not by itself preserve a stationary set of failures defined
 from the original generic. This leaves the separation question at
 large power open by this method.
 
+## Random reals and free sets
+
+In a model of Martin's axiom at $ℵ_1$, add more than $ℵ_1$ random
+reals. For a name for a relation on $ω_1$, call a finite sequence
+acceptable if for each term some condition of relative measure
+greater than one half forces that no smaller term is related to it.
+The condition may depend on the term. If the order of acceptable
+sequences is ccc, Martin's axiom gives an unbounded family and hence
+an uncountable free set. Otherwise thinning produces a reindexing
+with a uniform positive lower bound on the probability of a pair
+being related. Sample the limiting law along a uniform ultrafilter
+to get an uncountable set in which each finite subset has a strict
+bound. The two alternatives are also useful for ruling out a Souslin
+tree in a measure extension.
+
+The [sampling interface](../../../lean/TopologyByExample/Forcing/RandomSampling/Context.lean)
+requires a condition and a family of events to stay readable on a
+small support. The events used to test the law need not be the ones
+being sampled. This distinction allows the reindexing. The
+[application](../../../lean/TopologyByExample/Forcing/HereditaryRandom/Principle.lean)
+needs only a ccc representation with enough independent thresholds.
+For random forcing a support for $ℵ_1$ antichains leaves fresh
+coordinates. The argument does not cover a forcing with only $ℵ_1$
+coordinates. The resulting free or bounded principle gives L for
+cell 6 without a Souslin tree or Q-set at both powers. It also holds
+simultaneously with random readings in a model with $𝔠=ℵ_3$.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

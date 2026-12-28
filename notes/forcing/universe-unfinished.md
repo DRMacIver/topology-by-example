@@ -16,6 +16,9 @@ rests on them**. The arguments behind them are drafts in
 that there is a Souslin tree or none, "power" that $2^{\aleph_1}>\mathfrak c$, Q that there is an uncountable
 $Q$-set, and "plain" that neither holds.
 
+The [random real construction](topological-models/research.md#random-reals-and-free-sets)
+now gives L in cell 6, plain S and power S.
+
 ## Constructions begun in Lean
 
 Names of directories are relative to `lean/TopologyByExample/Wip/` at that commit. Where the finished part of the same
@@ -29,7 +32,6 @@ construction is in the library, it is linked.
 | N in cells 9 and 4 Q, T rows | `MergingFamilies` | the poset and its one-step mathematics | the iterand with its guesses, and the rows: steps 7 and 8 of the [plan](universe-principles/n-souslin-lean-plan.md) |
 | N in cells 8, 7 and 3 Q, S rows | `TowerCoding` | the poset for coding along the rows of a relation, and the guess | that coding keeps the guess, the iteration, the ground model, the rows ([notebook](universe-principles/notebooks/filter-laver.md)) |
 | K in S rows | `CountableTightness` (finished part: [`Forcing/CountableTightness`](../../lean/TopologyByExample/Forcing/CountableTightness)) | the relevant code of a space, and local $\pi$-bases of countable size | the iterand with names of ultrafilters, coherent ultrafilters, the reflection described [below](#k-reflecting-a-counterexample), the rows ([plan](universe-principles/k-lean-plan.md)) |
-| L in cell 6, S rows | `HereditaryRandom` | the one-step mathematics for "free or bounded" over random reals | the supports, which are the five steps at the end of the [notebook](universe-principles/notebooks/hereditary-random.md), and the assembly |
 | L in cell 5, power S | [FreeHechler](../../lean/TopologyByExample/Forcing/FreeHechler/Endpoint.lean) | The mixed iteration gives FB and the full plain S profile, including $\mathfrak s=\aleph_1$. | The power row has more names for thin relations than there are stages of the iteration. See [Theorem 1.6](universe-principles/perfect-normality-20.md). |
 | A and B fail in cell 7 Q T | `LabelledCovering` | the labelled property implies the unlabelled one; it is kept by linked posets, by the poset for narrow sets, by Cohen stages with new branches, and at limits | the bookkeeping, the induction over the stages, the rows ([sections 3.1 to 3.3](universe-principles/property-B-8.md)); cell 8 Q T is done in the library |
 | B fails in cells 5, 7 and 8, S rows | `PermutedTrees` | the properties of the sorted relations | that $\sigma$-centred posets are sorted, reflection along the iteration, the models ([plan](universe-principles/ml-b-lean-plan.md)) |
