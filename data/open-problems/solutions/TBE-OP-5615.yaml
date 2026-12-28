@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5615
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Squeeze.op5615
+notes: >-
+  The homeomorphism group of the half-disc space is a topological group in the compact-open
+  topology. Homeomorphisms preserve the axis, whose points are the points without compact
+  neighbourhoods. The half-circles centred at a point of the axis are compact and separate
+  the space, and the sets inside and outside them are controlled by connectedness for
+  homeomorphisms close to the identity.
+points: 20

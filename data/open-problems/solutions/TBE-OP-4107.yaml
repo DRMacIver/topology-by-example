@@ -1,16 +1,32 @@
 problem_id: TBE-OP-4107
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.nonMonotone
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 30
-notes: >-
-  MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
-  separable via the caliber of open sets. Thus the premise fails. The other direction
-  requires a model with a Souslin line but no Souslin line failing monotone
-  Lindelöfness.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinLineCellularity.nonMonotone
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      MA(ℵ₁) makes every linearly ordered topological space of countable cellularity
+      separable via the caliber of open sets. Thus the premise fails. The other direction
+      requires a model with a Souslin line but no Souslin line failing monotone
+      Lindelöfness.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinMonotone.op4107
+    forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+    notes: >-
+      Every Souslin line has countable cellularity and is therefore monotonically Lindelöf, by a
+      partition tree argument in ZFC. If there is a binary Souslin tree, then Souslin lines
+      exist and none of them fails to be monotonically Lindelöf, so the implication asked for is
+      false. The existence of a binary Souslin tree is consistent with ZFC.
+    points: 30

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0418
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowkerPowers.op0418
+notes: >-
+  The space is M. E. Rudin's Dowker space. Interleaving the coordinates of two points gives
+  a homeomorphism of its square onto a basic clopen box of the space, because the bounds on
+  the coordinates increase. So the square is normal, and it is not countably paracompact
+  because it contains a closed copy of the space. The normality of the square is known and
+  is credited to K. P. Hart. The factor is itself a Dowker space, so the variant asking for
+  a countably paracompact factor is not addressed.
+points: 180

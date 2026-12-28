@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3410
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GenericRank.op3410
+forcing_declaration: TopologyByExample.Forcing.continuumGeAlephOmegaIndependentOfZFC
+notes: >-
+  Assume ℵ_ω ≤ 𝔠. A function from the Cantor set to the ordinals up to ω_ω is built by a
+  recursion of length 𝔠 that meets 𝔠 many tests, and it refines the topology of the
+  countable power of the Cantor set by clopen sets. The points whose n-th coordinate has
+  rank below ω_{n+1} for almost all n form a subspace. A fusion argument shows that it is
+  linearly Lindelöf. It is not Lindelöf and has countable pseudocharacter. The case 𝔠 < ℵ_ω
+  remains open here. Consistency was known: O. Pavlov (Topology Appl. 158 (2011))
+  constructed a first countable example from Martin's axiom and ℵ_ω < 𝔠. The proof here
+  needs only ℵ_ω ≤ 𝔠.
+points: 30

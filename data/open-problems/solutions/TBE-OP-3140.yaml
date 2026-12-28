@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3140
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ChainCompactum.op3140
+notes: >-
+  The space of chains of nonempty countable subsets of a set of size aleph_2, a closed
+  subspace of a Cantor cube, is compact Hausdorff. In the game at the empty chain where one
+  player chooses open sets and the other picks points in them, the first player wins by
+  always asking for a singleton not covered so far, since then the chosen points converge to
+  the empty chain. The empty chain has no countable local pi-base.
+points: 60

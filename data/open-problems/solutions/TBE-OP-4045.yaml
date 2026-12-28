@@ -1,15 +1,34 @@
 problem_id: TBE-OP-4045
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablePredictionFamilies.binary
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  For each predictor and threshold in a countable family assign a distinct coordinate beyond the
-  threshold, then disagree at each assigned coordinate. Every nontrivial countable alphabet thus
-  has prediction number ℵ₁ under CH. Consistency of unequal prediction numbers remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablePredictionFamilies.binary
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      For each predictor and threshold in a countable family assign a distinct coordinate beyond the
+      threshold, then disagree at each assigned coordinate. Every nontrivial countable alphabet thus
+      has prediction number ℵ₁ under CH. Consistency of unequal prediction numbers remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BinaryPrediction.op4045
+    forcing_declaration: TopologyByExample.Forcing.SmallPrediction.fewBinaryPredictorsConsistent
+    notes: >-
+      The two prediction numbers differ in the iterated Laver extension of a model of the
+      continuum hypothesis. A finite set of binary sequences splits on fewer levels than it has
+      members, so under the Laver property each binary sequence of the extension is predicted by
+      a predictor of the ground model, and ℵ₁ predictors suffice for binary sequences. The
+      bounding number is at most the prediction number for sequences of natural numbers and is
+      larger than ℵ₁ in this model. The properties of the Laver model used here go back to Laver
+      (1976).
+    points: 30

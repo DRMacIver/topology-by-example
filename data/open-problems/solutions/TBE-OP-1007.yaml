@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1007
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoanalyticMenger.op1007
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis there is a co-analytic Menger space that is not σ-compact.
+  Take a Luzin set L and a countable dense set D in the unit interval, and in the
+  Alexandroff duplicate of the interval consider the inner points over D together with the
+  outer points over L. This space is Menger because all but countably many points lie in any
+  given neighbourhood of the countable set of inner points, it is not σ-compact because L is
+  uncountable, and its complement in the compact space formed by all inner points and the
+  outer points over L is a copy of the complement of D. That a negative answer is consistent
+  was known: A. W. Miller and D. H. Fremlin, On some properties of Hurewicz, Menger, and
+  Rothberger, Fund. Math. 129 (1988), 17-33, obtain a co-analytic Menger set of reals that
+  is not σ-compact in the constructible universe. Whether a positive answer is consistent
+  for the class of spaces in the statement is not settled here.
+points: 30

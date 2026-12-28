@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4805
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlockSequences.op4805
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH a recursion of length aleph_1 gives families T of infinite sets of natural
+  numbers, linearly ordered by almost inclusion and closed under finite changes, such that
+  no infinite set is almost contained in all members and every sequence of open subsets of
+  the Cantor space that contains each finite part of T infinitely often has a subsequence
+  whose traces are infinite on the even and on the odd indices and linearly ordered by
+  almost inclusion. The recursion uses descending block sequences and an ultrafilter on the
+  finite sets that is idempotent for unions. Copied into the real line, such a family is a
+  set in which every open omega-cover splits into two families that contain tau-covers,
+  while the coordinate sets form an open tau-cover without a gamma-subcover. So Split(Omega,
+  T) does not imply Split(T, Gamma) under CH. Nothing is claimed about other models.
+points: 10

@@ -1,15 +1,36 @@
 problem_id: TBE-OP-0784
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.koszmider
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  CH rules out the required condition 𝔠 ≥ ℵ₂. This proves consistency of the negation.
-  It remains to establish consistency of the full conjunction, including this cardinal
-  requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.koszmider
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      CH rules out the required condition 𝔠 ≥ ℵ₂. This proves consistency of the negation.
+      It remains to establish consistency of the full conjunction, including this cardinal
+      requirement.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalChains.op0784
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalChains.cohenPrincipleConsistent
+    notes: >-
+      In the model obtained by adding ℵ₂ Cohen reals to a model of GCH the continuum is ℵ₂ and
+      the two-column matrix principle of Juhász, Soukup and Szentmiklóssy holds. From these two
+      statements it is shown that no bounded linear map that is bounded below exists from
+      C([0,ω₂]) into C(ω*): the images of the characteristic functions of initial segments have
+      bounded variation at every point of ω*, the matrix principle then gives a finite clopen
+      cover on which cofinally many of them are nearly constant from either side, and averages
+      over two long rounds of ordinals contradict the lower bound. The result is Theorem 3.4 of
+      C. Brech and P. Koszmider, On universal Banach spaces of density continuum, Israel J.
+      Math. 190 (2012); the argument here differs from theirs.
+    points: 90

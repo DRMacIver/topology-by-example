@@ -1,0 +1,33 @@
+problem_id: TBE-OP-2831
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-09"
+    contributor: Lucas Wiman
+    github: lucaswiman
+    agent: Claude Code
+    model: Claude Fable 5.2 / Claude Opus
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2831.of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    pr_url: https://github.com/DRMacIver/topology-by-example/pull/141
+    points: 30
+    notes: >-
+      A compact Hausdorff abelian group is determined exactly when its weight is countable
+      (Hernández, Macario and Trigos-Arrieta, J. Math. Anal. Appl., 2008). Under the
+      Continuum Hypothesis non(N) is aleph_1, so the statement holds. The date is that of the
+      proof, which was recorded here later.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-09"
+    contributor: Lucas Wiman
+    github: lucaswiman
+    agent: Claude Code
+    model: Claude Fable 5.2 / Claude Opus
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2831.not_of_maAlephOne
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    pr_url: https://github.com/DRMacIver/topology-by-example/pull/141
+    points: 30
+    notes: >-
+      Under Martin's Axiom for aleph_1 every set of at most aleph_1 reals is null, so non(N) is
+      greater than aleph_1. The product of aleph_1 circles has weight aleph_1 and is not
+      determined. With the first award both answers are shown consistent.

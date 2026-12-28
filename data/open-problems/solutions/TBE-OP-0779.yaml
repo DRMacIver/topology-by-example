@@ -1,16 +1,32 @@
 problem_id: TBE-OP-0779
-resolution: literature_resolution
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSequenceBounds.op0779
-forcing_declaration: TopologyByExample.Forcing.weakSeparationModel
-points: 90
-notes: >-
-  In a countably compact space the union of the closures of the countable subsets
-  of any set is countably compact. Thus C-closedness gives countable tightness.
-  Apply Balogh's sequentiality conclusion in the joint model of PFA and 𝔱 = 𝔠,
-  relative to a supercompact cardinal.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSequenceBounds.op0779
+    forcing_declaration: TopologyByExample.Forcing.weakSeparationModel
+    points: 90
+    notes: >-
+      In a countably compact space the union of the closures of the countable subsets
+      of any set is countably compact. Thus C-closedness gives countable tightness.
+      Apply Balogh's sequentiality conclusion in the joint model of PFA and 𝔱 = 𝔠,
+      relative to a supercompact cardinal.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Dow.op0779
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Dow.consistent
+    notes: >-
+      A finite support iteration of ccc orders gives the table for a compact Hausdorff example
+      following A. Dow, Compact C-closed spaces need not be sequential, Theorem 3.1. Every
+      countably compact subset is closed, but the sequence of rows has no convergent
+      subsequence. Sequentiality would imply sequential compactness in this space.
+    points: 90

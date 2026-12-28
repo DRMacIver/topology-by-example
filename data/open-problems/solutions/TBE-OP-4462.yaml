@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4462
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GapProduct.op4462
+notes: >-
+  A compact metrizable space built over the reduced words of length at most two on the
+  two-sphere has weak binary dimension at most ω + 1. On its cylinder, a cochain obstruction
+  modulo three gives three disjoint closed pairs with arbitrarily long essential extensions.
+  Their rank exceeds ω + 2, disproving the interval formula.
+points: 60

@@ -1,0 +1,26 @@
+problem_id: TBE-OP-0776
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinTree.op0776_of_tree
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.LuzinTree.treeConsistent
+notes: >-
+  The countably closed forcing with countable approximations to a tree of subsets of ω₁,
+  over a model of the continuum hypothesis, adds a Kurepa tree with ℵ₂ branches with three
+  properties. Every node lies on one of ℵ₁ fixed branches. Whenever a countable ordinal is
+  assigned to each branch, there is a level at which every node lies on a branch of value
+  less than that level. Every dense set of nodes is met by all but ℵ₁ of the branches.
+  Represent the paths of the tree as points of a power of the two-point space and consider
+  the closure X of the set of branches all of whose nodes lie on more than ℵ₁ branches. The
+  branches in X are more than ℵ₁ many, and the other points of X are countable paths, of
+  which there are at most ℵ₁ by the continuum hypothesis. The space X has no isolated
+  points, so the closure of a discrete set is nowhere dense, and by the third property it
+  contains at most ℵ₁ branches. Hence the cardinality of X, which is at least ℵ₂, is larger
+  than the supremum ℵ₁ of the cardinalities of the closures of its discrete subsets. The
+  space is due to A. Dow, Closures of discrete sets in compact spaces, Studia Sci. Math.
+  Hungar. 42 (2005), 227–234. Whether the statement is consistent is not settled here.
+points: 90

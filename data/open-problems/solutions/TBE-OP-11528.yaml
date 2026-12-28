@@ -1,0 +1,21 @@
+problem_id: TBE-OP-11528
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidLadder.op11528
+notes: >-
+  Take the compact group of sequences of integers modulo two with the points of a rigid
+  subgroup doubled. The space consists of one copy of this space for each countable ordinal
+  and one further point for each countable limit ordinal d; the neighbourhoods of the
+  further point contain almost all members of a sequence of clopen sets lying in copies
+  whose indices increase to d. The space is locally compact, zero-dimensional, Hausdorff and
+  homogeneous. The sum of the measures of the parts of a compact open set in the copies is
+  finite and preserved by homeomorphisms, so no homeomorphism maps a compact open set onto a
+  proper subset of itself, and hence the homeomorphism group is a topological group in the
+  compact-open topology. For every homeomorphism h there is a countable limit ordinal d such
+  that h preserves the set of points with index less than d; the boundary of this set is the
+  single point that belongs to d, so h fixes that point.
+points: 10

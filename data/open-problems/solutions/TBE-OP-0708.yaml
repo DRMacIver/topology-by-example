@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0708
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedCovering.op0708
+notes: >-
+  The twisted three-sheeted covering of a tree-like Hausdorff space, whose sheets are glued
+  along almost disjoint chains of nodes by functions with values in the integers modulo
+  three, is infinite, has a continuous weak selection given by a clopen tournament, and has
+  no continuous selection on its third symmetric product. The question is due to Gutev and
+  Nogura.
+points: 180

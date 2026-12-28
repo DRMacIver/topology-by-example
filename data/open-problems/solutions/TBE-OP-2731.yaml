@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2731
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPairs.op2731
+notes: >-
+  By the Baire category theorem a compact subset of Y contains a ball of the Banach space
+  C(X). The separability of cubes with at most continuum many factors then shows that at
+  most continuum many pairs of distinct points of X can be split by countably many
+  continuous functions. Hence closures of countable subsets of X are metrizable, and a
+  left-separated omega_1-sequence in X would be mapped injectively, with the closures of its
+  initial segments, into a separable metrizable space, which is impossible. So X is
+  separable and metrizable, in ZFC.
+points: 60

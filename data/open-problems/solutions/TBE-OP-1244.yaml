@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1244
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CellLikeAnr.op1244
+notes: >-
+  There is a cell-like map from a compact metrizable absolute retract of covering dimension
+  at most three onto a compact metrizable space of dimension greater than three. Start from
+  a cell-like map of a two-dimensional compactum X onto a space of dimension at least four,
+  as in J. Dydak and J. J. Walsh, Infinite dimensional compacta having cohomological
+  dimension two, Topology 32 (1993), 93-104. The space X is an inverse limit of
+  two-dimensional polyhedra, and the telescope of mapping cylinders of the inverse sequence,
+  compactified by X, is a compact absolute retract of dimension at most three. Collapsing
+  the fibres of the given map inside the telescope gives a cell-like quotient map whose
+  image contains the space of dimension at least four as a closed subset. The proof starts
+  from the cell-like resolution constructed in this library for TBE-OP-0087 (David R.
+  MacIver).
+points: 60

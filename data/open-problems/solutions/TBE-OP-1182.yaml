@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1182
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniqueArcHomeos.op1182
+notes: >-
+  If a homeomorphism h of such a continuum had no fixed point, some arc from a point x to
+  h(x) would meet its image only at h(x), and the iterates of that arc would form a line on
+  which h acts as the unit translation. Every point is joined to exactly one point of the
+  line by an arc that meets the line only at its end, which splits the space into disjoint
+  analytic, hence Borel, sets indexed by the integers and shifted by h. An invariant
+  probability measure gives these sets equal measure, which is impossible. The theorem is
+  due to L. Mohler (1975).
+points: 60

@@ -48,7 +48,7 @@ lemma kappa_bound {q J R π' : ℝ} (hR : 0 < R) (hJ : 1 ≤ J) (hJq : J ≤ q) 
   constructor
   · rw [div_mul_eq_mul_div, div_le_one (by positivity)]; nlinarith
   · rw [div_le_iff₀ (by positivity)]
-    have : 128 * (1 + R) ≤ K := by rw [hK]; nlinarith
+    have : 128 * (1 + R) ≤ K := by rw [hK]; nlinarith only [hR, hπ]
     nlinarith
 
 section

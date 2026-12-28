@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11743
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExtentResolvability.op11743
+notes: >-
+  Yes. This is the theorem of Juhász, Soukup and Szentmiklóssy from Regular spaces of small
+  extent are ω-resolvable (Fund. Math. 228, 2015, Theorem 3.1), applied with the successor
+  of the extent. The proof is an induction on the number of points that produces n+1
+  disjoint dense subsets from n, and it uses the theorems of Elkin and Illanes on
+  resolvability. A step on spaces without large discrete subsets, from an earlier paper of
+  the same authors, is proved with clubs and nonstationary sets.
+points: 30

@@ -383,6 +383,8 @@ etc.):
    - After large Lean additions or refactors, refresh `tools/lean_ci_timings.json` from a clean CI
      log if shard balance drifts, and always run `uv run pytest -n 0 tests/test_lean_ci_shards.py`
      after changing any sharder or workflow logic.
+   - In a long proof, give a slow `nlinarith` the facts it needs with `nlinarith only [...]`. Without
+     `only` it tries the product of every pair of facts in scope, which can take ten seconds or more.
 
 ### Integrating solved open problems into the main theory
 

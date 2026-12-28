@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2674
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeterminedSquare.op2674
+notes: >-
+  The counterexample is the topological sum of the sequential fan and a second space, which
+  has a base point, points indexed by pairs of a number and a function, and a sequence of
+  isolated points converging to each of the latter. Both summands are determined by
+  countably many closed metrizable subspaces. In the product of the two summands some set
+  accumulates at the pair of base points while none of its countable subsets does, by a
+  domination argument.
+points: 60

@@ -16,16 +16,15 @@ awards:
       open set separates only countably many of the pairs, ruling out a coarser metrizable
       topology. Consistency of nonexistence remains open.
   - resolution: proved
-    date: '2026-12-28'
-    contributor: David R. MacIver
-    github: DRMacIver
-    agent: Codex
-    model: GPT-6
-    lean_declaration: TopologyByExample.OpenProblems.Resolved.ImplicationWitnesses.tests
-    points: 5
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op11126
     notes: >-
-      The binary tests on the power set of the reals give a perfectly normal
-      space with all countable subsets closed. Convergent sequences therefore
-      stabilise. Since the tests have countable range, a coarser metrizable
-      topology would bound the number of tips by the continuum, contradicting
-      Cantor’s theorem. This gives a ZFC witness.
+      Every countable subset is closed, so every convergent sequence is eventually constant. For
+      any countable list of open neighbourhoods of the diagonal, two distinct generic points
+      form a pair in their intersection. This excludes a Gδ diagonal and hence any coarser
+      metrizable topology.
+    points: 5

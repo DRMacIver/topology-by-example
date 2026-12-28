@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3756
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlockSequences.op3756
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH there is a family T of infinite sets of natural numbers that is a chain modulo
+  finite sets, is closed under finite changes, has no infinite pseudointersection, and is
+  such that every open omega-cover of T, as a subspace of the Cantor space, contains two
+  disjoint tau-covers. So the corresponding set X of reals satisfies S_fin(Omega, T). For
+  each n let U_n be the clopen set of all triples (r, s, t) in the cube of T with n in r,
+  and n in t if n is in s. These sets form an omega-cover, because a finite set of members
+  of T has a least member modulo finite sets. If infinitely many U_n with n in P formed a
+  tau-cover, then P would meet each member of T in an infinite set, so there would be t_0,
+  t_1, t_2 in T, decreasing modulo finite sets, for which P meets both t_0 minus t_1 and t_1
+  minus t_2 in infinite sets. Then the triples (t_0, t_0, t_1) and (t_0, t_1, t_2) are
+  separated in both directions by infinitely many U_n with n in P, a contradiction. So the
+  cube of X does not satisfy S_fin(Omega, T), and this property is not preserved by finite
+  powers under CH. Nothing is claimed about other models, or about squares.
+points: 30

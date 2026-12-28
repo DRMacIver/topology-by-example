@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3040
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LexicographicContinuum.op3040
+notes: >-
+  Let Λ be the initial ordinal of the successor of 𝔠. A closed interval of the
+  lexicographically ordered set of all sequences in Λ is a connected compact Hausdorff space
+  in which every interval contains more than 𝔠 disjoint nonempty open sets. A retract of a
+  connected space is connected, so every infinite retract contains an interval and has
+  weight greater than 𝔠. The proof uses only ZFC. The space has nontrivial convergent
+  sequences, and its space of continuous functions has complemented copies of c₀, so it says
+  nothing about Banach spaces without complemented subspaces of density at most 𝔠, which
+  motivated the question.
+points: 60

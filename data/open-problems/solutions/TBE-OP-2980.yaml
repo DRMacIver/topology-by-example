@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2980
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelExtendable.op2980
+notes: >-
+  The space is M. E. Rudin's Dowker space, whose Baire sets are its clopen sets. The points
+  all of whose coordinates have cofinality ω₁ form a dense subspace T, and countable
+  intersections of closed subsets of T commute with the closure in the realcompactification,
+  which is paracompact. Hence a finite Baire measure induces a Borel measure on T, and its
+  image in the whole space extends the given measure. The two-valued measure given by the
+  point with coordinates ω_{n+1} in the realcompactification has no closed-regular
+  extension: such an extension would take the value 1 on every member of Rudin's decreasing
+  sequence of closed sets with empty intersection. The paper Borel extensions of Baire
+  measures in ZFC of M. Kojman and H. Michalewski (Fund. Math. 211 (2011), 197-223) proves
+  the extension property for this space when the continuum is not real-valued measurable,
+  and for the Kojman-Shelah Dowker space in ZFC. J. M. Aldaz (1997) gave a consistent
+  example under the club principle.
+points: 60
