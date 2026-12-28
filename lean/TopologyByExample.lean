@@ -1396,6 +1396,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Class
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Decide
+public import TopologyByExample.Forcing.CreatureQSet.Escape.Separation
 public import TopologyByExample.Forcing.CreatureQSet.Family
 public import TopologyByExample.Forcing.CreatureQSet.Fusion
 public import TopologyByExample.Forcing.CreatureQSet.Generic
