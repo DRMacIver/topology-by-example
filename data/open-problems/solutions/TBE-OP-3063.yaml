@@ -30,10 +30,10 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
     points: 30
     notes: >-
-      Under 2^ℵ₁ = 𝔠 take the rows of a maximal binary matrix in which
-      each finite pattern occurs uncountably often. Add a countable
-      subset of the ambient cube containing continuum many pairwise
-      almost disjoint dense sets. This crowded Tychonoff space has
-      dispersion character ℵ₁ and is strongly extraresolvable. Any ℵ₁
-      disjoint dense sets would permit another column splitting every
-      pattern, contrary to maximality.
+      Under 2^ℵ₁ = 𝔠 take the rows of a maximal binary matrix in which each finite pattern
+      occurs uncountably often. Add a countable subset of the ambient cube containing
+      continuum many pairwise almost disjoint dense sets. This crowded Tychonoff space has
+      dispersion character ℵ₁ and is strongly extraresolvable. Any ℵ₁ disjoint dense sets
+      would permit another column splitting every pattern, contrary to maximality. With the
+      GCH award this settles the question both ways: the existence of such a space is
+      consistent, and so is its non-existence.

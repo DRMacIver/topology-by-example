@@ -1,5 +1,6 @@
 problem_id: TBE-OP-3580
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-28"
 contributor: Evgenii Pavlov
 github: ep599
@@ -8,10 +9,15 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupRemainders.op3580
 points: 60
 notes: >-
-  Refine a cover of the remainder by traces of open sets whose closures
-  miss the identity. A countable subcover or the Burke–Davis recursion
-  in Blair, Topology Proceedings 11 (1986), Theorem 5.5, produces open
-  sets escaping the remainder. Take simultaneous compactification limits
-  of aₙ and aₙ y inside these sets. Their quotient supplies a cluster
-  point in the group. Shrink the resulting complete sequence to obtain
-  a compact subgroup with metrizable coset space.
+  Refine a cover of the remainder by traces of open sets whose closures miss the identity. A
+  countable subcover or the Burke–Davis recursion in Blair, Topology Proceedings 11 (1986),
+  Theorem 5.5, produces open sets escaping the remainder. Take simultaneous compactification
+  limits of aₙ and aₙ y inside these sets. Their quotient supplies a cluster point in the
+  group. Shrink the resulting complete sequence to obtain a compact subgroup with metrizable
+  coset space. The answer also follows at once from published theorems. By A. V.
+  Arhangel'skii, Two types of remainders of topological groups, Comment. Math. Univ.
+  Carolin. 49 (2008), Theorem 2.4, a remainder of a topological group is pseudocompact or
+  Lindelöf. A Tychonoff pseudocompact σ-para-Lindelöf space is compact (Burke and Davis;
+  Blair, Theorem 1.2), so the remainder is Lindelöf in both cases, and Theorem 2.5 of the
+  same paper makes the group a paracompact p-space. The Lean proof is a direct argument
+  which does not use the dichotomy.

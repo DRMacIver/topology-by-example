@@ -21,7 +21,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.Matveev.op1374
     points: 30
     notes: >-
-      Yes in ZFC. The space for TBE-OP-1383 consists of countably many
-      compact cube layers and a closed discrete boundary of cardinality
-      continuum. It is normal and even discretely star-Lindelöf. This
-      removes the earlier Q-set assumption.
+      Yes in ZFC. The space for TBE-OP-1383 consists of countably many compact cube layers
+      and a closed discrete boundary of cardinality continuum. It is normal and even
+      discretely star-Lindelöf. This removes the earlier Q-set assumption. Existence is
+      therefore a theorem of ZFC, so the direction left open by the earlier half award is
+      settled: nonexistence is not consistent.

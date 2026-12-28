@@ -16,6 +16,8 @@ In any coarser Hausdorff group topology, all commutators of a sufficiently
 small element with the compact set of tests vanish at once. This recovers
 the discrete row. Commutators with fixed rows recover the weak column.
 Removing the column then leaves just a central bit.
+The compact test argument is adapted from `TransversalHeisenberg`, in the
+solutions file `TopologicalGroups.lean`.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the
 direction of Evgenii Pavlov.

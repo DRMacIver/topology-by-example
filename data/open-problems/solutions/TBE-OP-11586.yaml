@@ -9,7 +9,9 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11586
 points: 60
 notes: >-
-  A nonempty closed system of at most m members can be tested by a
-  single pair. Thus the weak m-C hypotheses and conclusion all express
-  weak infinite dimension. The reverse implication only needs the
-  product assertion at m equal to three.
+  A nonempty closed system of at most m members can be tested by a single pair. Thus the
+  weak m-C hypotheses and conclusion all express weak infinite dimension. The reverse
+  implication only needs the product assertion at m equal to three. The coincidence of the
+  classes w-m-C with weak infinite dimension is reported in the abstract of V. V. Fedorchuk
+  and E. V. Osipov (2008), doi:10.1016/j.topol.2007.11.007. The target question remains
+  open.

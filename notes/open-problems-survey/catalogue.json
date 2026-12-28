@@ -11932,7 +11932,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 6, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 305,
       "id": "TBE-OP-0305"
     },
@@ -26841,7 +26841,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 8, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 830,
       "id": "TBE-OP-0830"
     },
@@ -27659,7 +27659,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.7, Sec. 4.7, p. 282",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 859,
       "id": "TBE-OP-0859"
     },
@@ -35220,7 +35220,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.4, Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC (true for hereditarily Lindelof Lindelof Sigma-groups by Problem 5.3.J).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1127,
       "id": "TBE-OP-1127"
     },
@@ -42219,7 +42219,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 4, p. 10",
       "axioms_or_forcing_note": "Consistent examples exist under MA + not CH (and in first-countable case V = L forces countable extent, Xuan 2017); ZFC existence without first-countability remains open.",
-      "status_notes": "Open in ZFC. Tychonoff star-Lindelof spaces can have arbitrarily large extent, whereas normality strongly constrains closed discrete subsets.",
+      "status_notes": "Settled; the solution record describes the answer. Tychonoff star-Lindelof spaces can have arbitrarily large extent, whereas normality strongly constrains closed discrete subsets.",
       "rank": 1374,
       "id": "TBE-OP-1374",
       "difficulty": "D4",
@@ -42487,7 +42487,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 4(1), p. 11",
       "axioms_or_forcing_note": "ZFC existence problem; extent <= c in ZFC (Matveev), and extent = c is consistent.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 4(1), p. 11).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 4(1), p. 11).",
       "rank": 1383,
       "id": "TBE-OP-1383"
     },
@@ -43839,7 +43839,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.7, p. 682",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1430,
       "id": "TBE-OP-1430"
     },
@@ -45808,7 +45808,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.6.1, Sec. 4.6, p. 272",
       "axioms_or_forcing_note": "ZFC (a sharpening of grasping metrizability theorems in Sec. 4.6).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1500,
       "id": "TBE-OP-1500"
     },
@@ -45951,7 +45951,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.4.6 (sigma-compact, tau = aleph_0), Sec. 5.4, p. 323",
       "axioms_or_forcing_note": "ZFC (by Shakhmatov, Problem 5.4.H, full precaliber aleph_1 for sigma-compact groups is independent of ZFC, while (aleph_1, 2) holds in ZFC).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1505,
       "id": "TBE-OP-1505"
     },
@@ -54806,7 +54806,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 4(2), p. 11",
       "axioms_or_forcing_note": "Consistency / ZFC attainment problem for closed discrete sets of full cardinality c.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 4(2), p. 11).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 4(2), p. 11).",
       "rank": 1819,
       "id": "TBE-OP-1819"
     },
@@ -58820,7 +58820,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 3H.1 (general alpha, ?518), p. 333",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Holds when G is compact (since G is dyadic); the countable case alpha = aleph_0 is already in the catalogue, while general infinite alpha is open.",
+      "status_notes": "Settled; the solution record describes the answer. Holds when G is compact, since G is then dyadic.",
       "rank": 1960,
       "id": "TBE-OP-1960"
     },
@@ -59817,7 +59817,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.10, p. 43",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; if the Dieudonne completion carries a compatible group structure (as for Moscow/PT groups) it is homogeneous, but homogeneity in general is open.",
+      "status_notes": "Settled; the solution record describes the answer. If the Dieudonné completion carries a compatible group structure (as for Moscow/PT groups) it is homogeneous.",
       "rank": 1995,
       "id": "TBE-OP-1995"
     },
@@ -69789,7 +69789,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.4.6 (n = 3), Sec. 5.4, p. 323",
       "axioms_or_forcing_note": "ZFC (for n = 2, (tau^+, 2) is a weak precaliber by Theorem 5.4.7).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2351,
       "id": "TBE-OP-2351"
     },
@@ -70488,7 +70488,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 10, §10.3, Open Problem 10.3.5, p. 722",
       "axioms_or_forcing_note": "ZFC (extends Corollary 10.3.11 from compact spaces to Lindelöf p-spaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2376,
       "id": "TBE-OP-2376"
     },
@@ -71738,7 +71738,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 5.5, p. 96",
       "axioms_or_forcing_note": "ZFC vs. independence. Holds under CH (via countable pi-base at a); open in ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2420,
       "id": "TBE-OP-2420"
     },
@@ -78820,7 +78820,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 6, p. 11",
       "axioms_or_forcing_note": "ZFC existence problem; a Psi-space provides a consistent example.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 6, p. 11).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), Question 6, p. 11).",
       "rank": 2670,
       "id": "TBE-OP-2670"
     },
@@ -79295,7 +79295,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.5, p. 681",
       "axioms_or_forcing_note": "ZFC (metrizability holds when the parameterizing space is compact or second-countable alone, but fails for general Lindelof Sigma-spaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2687,
       "id": "TBE-OP-2687"
     },
@@ -80669,7 +80669,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 14, p. 14",
       "axioms_or_forcing_note": "ZFC. Holds for Collins-Roscoe spaces (Theorem 4.30) and when C_p(X) is Lindelof Sigma.",
-      "status_notes": "Open as of 2026. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Gruenhage, Generalized Metrizable Spaces, Sec. 15 (after Theorem 15.5), p. 490).",
+      "status_notes": "Settled; the solution record describes the answer. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Gruenhage, Generalized Metrizable Spaces, Sec. 15 (after Theorem 15.5), p. 490).",
       "rank": 2736,
       "id": "TBE-OP-2736"
     },
@@ -82153,7 +82153,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.4.6 (all n >= 2), Sec. 5.4, p. 323",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2789,
       "id": "TBE-OP-2789"
     },
@@ -83303,7 +83303,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 3H.1 (w(X) <= alpha^+ case, ?518), p. 333",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Weakened weight threshold variant of Tkachenko's Question 3H.1.",
+      "status_notes": "Settled; the solution record describes the answer. Weakened weight threshold variant of Tkachenko's Question 3H.1.",
       "rank": 2830,
       "id": "TBE-OP-2830"
     },
@@ -84210,7 +84210,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.4, p. 244",
       "axioms_or_forcing_note": "ZFC question; generalizes both closed central subgroups and direct factors, while index-2 non-central normal subgroups can fail minimality.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2862,
       "id": "TBE-OP-2862"
     },
@@ -84266,7 +84266,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 8.22(3) (retract, minimal), p. 311",
       "axioms_or_forcing_note": "ZFC countably compact analogue of Megrelishvili's Theorem 5.38.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2864,
       "id": "TBE-OP-2864"
     },
@@ -84722,7 +84722,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 3H.1, p. 333",
       "axioms_or_forcing_note": "Generalizes the Marczewski-Pondiczery-Hewitt separability theorem for dyadic compacta of weight <= c.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 2880,
       "id": "TBE-OP-2880"
     },
@@ -89884,7 +89884,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 26, p. 56",
       "axioms_or_forcing_note": "Consistency / ZFC problem; the non-strong version has a consistent positive solution.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 26, p. 56). Lean definition IsStronglyExtraresolvable corrected on 2026-12-09: changed pairwise intersection cardinality bound from ≤ #A to strict < #A.",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 26, p. 56). Lean definition IsStronglyExtraresolvable corrected on 2026-12-09: changed pairwise intersection cardinality bound from ≤ #A to strict < #A.",
       "rank": 3063,
       "id": "TBE-OP-3063"
     },
@@ -91990,7 +91990,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 11, p. 7",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3138,
       "id": "TBE-OP-3138"
     },
@@ -92125,7 +92125,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 17, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Settled; the solution record describes the answer. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3143,
       "id": "TBE-OP-3143"
     },
@@ -95871,7 +95871,7 @@
       "source_id": "qagt-v32n1-p5-arhangelskii",
       "locator": "Problem 2.19, p. 12",
       "axioms_or_forcing_note": "ZFC. By a theorem of Arhangel'skii, a topological group with a paracompact remainder is a paracompact p-space.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3278,
       "id": "TBE-OP-3278"
     },
@@ -96553,7 +96553,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 8.28(b) (hereditarily disconnected), p. 312",
       "axioms_or_forcing_note": "ZFC strengthening of Question 8.28(b) from trivial quasicomponent to hereditary disconnectedness.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3302,
       "id": "TBE-OP-3302"
     },
@@ -99054,7 +99054,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Matveev), Problem 7, p. 158",
       "axioms_or_forcing_note": "ZFC (star-Lindelof analogue of Jones's lemma)",
-      "status_notes": "Open in ZFC as of 2026. Matveev's Problem 7 bounding 2^|K| by chi(X)^{St-l(X)} in normal spaces. Formalization corrected on 2026-12-11 (issue #46). The right-hand invariants use the infinite-cardinal convention.",
+      "status_notes": "Settled; the solution record describes the answer. Matveev's Problem 7 bounding 2^|K| by chi(X)^{St-l(X)} in normal spaces. Formalization corrected on 2026-12-11 (issue #46). The right-hand invariants use the infinite-cardinal convention.",
       "rank": 3392,
       "id": "TBE-OP-3392"
     },
@@ -101217,7 +101217,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.4, p. 681",
       "axioms_or_forcing_note": "ZFC (every such space is developable, and every Tychonoff metacompact developable space has such a universal).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3469,
       "id": "TBE-OP-3469"
     },
@@ -104008,7 +104008,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.8, Open Problem 6.8.4, p. 388",
       "axioms_or_forcing_note": "ZFC (known when H is pseudocompact by Problem 6.8.E).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3569,
       "id": "TBE-OP-3569"
     },
@@ -104319,7 +104319,7 @@
       "source_id": "qagt-v32n1-p5-arhangelskii",
       "locator": "Problem 2.20, p. 12",
       "axioms_or_forcing_note": "ZFC. Strengthening of Problem 2.19.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3580,
       "id": "TBE-OP-3580"
     },
@@ -108335,7 +108335,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems D44, p. 26",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems D44, p. 26; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Settled; the solution record describes the answer. Listed in Pearl (2003), Contributed Problems D44, p. 26.",
       "rank": 3722,
       "id": "TBE-OP-3722"
     },
@@ -108393,7 +108393,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Ludwig), Question 2, p. 157",
       "axioms_or_forcing_note": "ZFC (cardinal-invariant problem on normal right-separated spaces)",
-      "status_notes": "Open in ZFC as of 2026. Ludwig's Question 2 from Oxford 2000.",
+      "status_notes": "Settled; the solution record describes the answer. Ludwig's Question 2 from Oxford 2000.",
       "rank": 3724,
       "id": "TBE-OP-3724"
     },
@@ -109634,12 +109634,15 @@
       ],
       "origin_authors": [
         "T. Banakh",
-        "I. Guran"
+        "B. Bokalo",
+        "I. Guran",
+        "T. Radul",
+        "M. Zarichnyi"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.1(d), p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3769,
       "id": "TBE-OP-3775"
     },
@@ -109662,12 +109665,15 @@
       ],
       "origin_authors": [
         "T. Banakh",
-        "I. Guran"
+        "B. Bokalo",
+        "I. Guran",
+        "T. Radul",
+        "M. Zarichnyi"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.1(d), p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 3770,
       "id": "TBE-OP-3776"
     },
@@ -117792,7 +117798,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.10, p. 682",
       "axioms_or_forcing_note": "ZFC (consistent examples exist; hL(X) <= hd(Y) always holds in ZFC).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4059,
       "id": "TBE-OP-4065"
     },
@@ -117821,7 +117827,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.10, p. 682",
       "axioms_or_forcing_note": "ZFC (consistent examples exist).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4060,
       "id": "TBE-OP-4066"
     },
@@ -120979,12 +120985,15 @@
       ],
       "origin_authors": [
         "T. Banakh",
-        "I. Guran"
+        "B. Bokalo",
+        "I. Guran",
+        "T. Radul",
+        "M. Zarichnyi"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.1(a), p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4172,
       "id": "TBE-OP-4178"
     },
@@ -121007,12 +121016,15 @@
       ],
       "origin_authors": [
         "T. Banakh",
-        "I. Guran"
+        "B. Bokalo",
+        "I. Guran",
+        "T. Radul",
+        "M. Zarichnyi"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.1(a), p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4173,
       "id": "TBE-OP-4179"
     },
@@ -122589,7 +122601,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 2.5, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; Levshenko proved the corresponding implication for strongly paracompact spaces. Lean statement corrected 2026-12-18 (reported in issue #46): only the Hausdorff property was assumed, and a countable non-regular Hausdorff space with ind at most 1 is completely paracompact but not normal, hence not weakly infinite-dimensional; the space is now also regular, the usual setting of complete paracompactness (a regular completely paracompact space is paracompact).",
+      "status_notes": "Settled; the solution record describes the answer. Levshenko proved the corresponding implication for strongly paracompact spaces. Lean statement corrected 2026-12-18 (reported in issue #46): only the Hausdorff property was assumed, and a countable non-regular Hausdorff space with ind at most 1 is completely paracompact but not normal, hence not weakly infinite-dimensional; the space is now also regular, the usual setting of complete paracompactness (a regular completely paracompact space is paracompact).",
       "rank": 4230,
       "id": "TBE-OP-4236"
     },
@@ -127703,7 +127715,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.4, Open Problem 6.4.7, p. 365",
       "axioms_or_forcing_note": "ZFC (generalizing Theorem 6.4.20 for topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4410,
       "id": "TBE-OP-4416"
     },
@@ -127926,12 +127938,15 @@
       ],
       "origin_authors": [
         "T. Banakh",
-        "I. Guran"
+        "B. Bokalo",
+        "I. Guran",
+        "T. Radul",
+        "M. Zarichnyi"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.1(b), p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 4418,
       "id": "TBE-OP-4424"
     },
@@ -331276,7 +331291,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 11, p. 639",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "A family containing the empty set has an index at which an open expansion can be chosen. The empty family has no such index. This version rules out sequences with only one nonempty family, so the clopen separation argument in TBE-OP-3632 no longer applies.",
+      "status_notes": "Settled; the solution record describes the answer. A family containing the empty set has an index at which an open expansion can be chosen. The empty family has no such index. This version rules out sequences with only one nonempty family, so the clopen separation argument in TBE-OP-3632 no longer applies.",
       "rank": 11535,
       "id": "TBE-OP-11582",
       "follow_up_to": "TBE-OP-3632",

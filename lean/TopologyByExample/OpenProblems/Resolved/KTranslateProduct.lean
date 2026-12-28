@@ -16,11 +16,12 @@ family of compact sets with dense union. The preceding translation
 argument now applies to the whole product.
 
 A. V. Arhangel'skii, *Moscow spaces and topological groups*, Topology
-Proceedings 25, Theorem 3.19, pp. 410–411, states the result for groupy
-spaces. The cellularity result invoked there is stated for topological
-groups. Here the translation argument works directly for paratopological
-groups, as asked in Arhangel'skii and Tkachenko, *Topological Groups and
-Related Structures*, Problem 6.4.7.
+Proceedings 25, Theorem 3.19, pp. 410–411, already states this conclusion,
+since a groupy space there is a dense subspace of a paratopological group.
+The printed proof cites a cellularity theorem for topological groups only.
+Here the translation argument works directly for paratopological groups, as
+asked in Arhangel'skii and Tkachenko, *Topological Groups and Related
+Structures*, Problem 6.4.7.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the
 direction of Evgenii Pavlov.

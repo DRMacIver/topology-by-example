@@ -9,13 +9,13 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakExtent.op3392
 points: 60
 notes: >-
-  Yes in ZFC. Use the maximal disjoint family proof of Levy and Matveev,
-  Weak extent in normal spaces, Comment. Math. Univ. Carolin. 46 (2005),
-  497–501, Proposition 3 and Corollary 4. For a subset A of the closed
-  discrete set D, take a neighbourhood of A whose closure avoids the rest
-  of D. A maximal disjoint family of basic open sets inside it meeting A
-  recovers A by closure. Its cardinality is bounded by the star-Lindelöf
-  number, using the cover obtained by adding the complement of the points
-  of D it covers. Write θ for the proposed bound. For |D| ≤ θ this gives
-  at most θ codes. A larger D would have a subset of cardinality θ to which
-  the same argument applies, contradicting Cantor's theorem.
+  Yes in ZFC. Use the maximal disjoint family proof of Levy and Matveev, Weak extent in
+  normal spaces, Comment. Math. Univ. Carolin. 46 (2005), 497–501, Proposition 3 and
+  Corollary 4. For a subset A of the closed discrete set D, take a neighbourhood of A whose
+  closure avoids the rest of D. A maximal disjoint family of basic open sets inside it
+  meeting A recovers A by closure. Its cardinality is bounded by the star-Lindelöf number,
+  using the cover obtained by adding the complement of the points of D it covers. Write θ
+  for the proposed bound. For |D| ≤ θ this gives at most θ codes. A larger D would have a
+  subset of cardinality θ to which the same argument applies, contradicting Cantor's
+  theorem. Corollary 4 is stated there for star-Lindelöf spaces of character at most 𝔠; the
+  same argument gives the bound for every star-Lindelöf number.

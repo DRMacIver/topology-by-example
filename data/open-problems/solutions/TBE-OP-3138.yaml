@@ -8,14 +8,13 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiLabels.op3138
 points: 60
 notes: >-
-  Yes in ZFC. Tkachuk, Cₚ-theory in 2022, Problem 11, p. 81. Extend
-  Deklan Webster’s formalization of Gul’ko’s separating systems to
-  Tychonoff domains. Choose pairs of points agreeing on all tests carried
-  by earlier endpoints. Lindelöfness of the square implies that each
-  function separates only countably many pairs. Encode a function by a
-  sequence of pair indices and one real. A small perturbation using the
-  Baire theorem makes the signed differences on these designated pairs
-  unique. A small constant shift encodes the differences, the real and
-  the required precision at a fixed point. Countably many evaluations
-  now identify each approximation. The countable initial weight case
-  needs only the shift.
+  Yes in ZFC. Tkachuk, Cₚ-theory in 2022, Problem 11, p. 81. Extend Deklan Webster’s
+  formalization of Gul’ko’s separating systems to Tychonoff domains. Choose pairs of points
+  agreeing on all tests carried by earlier endpoints. Lindelöfness of the square implies
+  that each function separates only countably many pairs. Encode a function by a sequence of
+  pair indices and one real. A small perturbation using the Baire theorem makes the signed
+  differences on these designated pairs unique. A small constant shift encodes the
+  differences, the real and the required precision at a fixed point. Countably many
+  evaluations now identify each approximation. The countable initial weight case needs only
+  the shift. The version assuming only that X is a Lindelöf Σ-space, TBE-OP-3168, remains
+  open.

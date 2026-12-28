@@ -9,11 +9,12 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.DispersionSpheres.op11592_iff_op6548
 points: 360
 notes: >-
-  Choose a countable base of balls whose boundary spheres miss the
-  countable dispersion set. The complement of all the spheres has
-  a clopen base. If the whole space is not countable-dimensional,
-  some closed sphere is not countable-dimensional either. This gives
-  a totally disconnected Polish subspace inheriting weak infinite
-  dimension. Apply Deklan Webster's PolishDispersionTree construction
-  and the equivalence for TBE-OP-6559. The reverse implication follows
-  by forgetting properties. Existence remains open for TBE-OP-6548.
+  Choose a countable base of balls whose boundary spheres miss the countable dispersion set.
+  The complement of all the spheres has a clopen base. If the whole space is not
+  countable-dimensional, some closed sphere is not countable-dimensional either. This gives
+  a totally disconnected Polish subspace inheriting weak infinite dimension. Apply Deklan
+  Webster's PolishDispersionTree construction and the equivalence for TBE-OP-6559. The
+  reverse implication follows by forgetting properties. TBE-OP-6548 is proved in VanMillPol,
+  so the answer here is also yes. The empty set is a dispersion set in a totally
+  disconnected space, so the hereditarily disconnected example of J. van Mill and R. Pol,
+  Israel J. Math. 154 (2006), 209–220, Example 1.1, also answers this question directly.

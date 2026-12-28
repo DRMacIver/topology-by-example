@@ -9,10 +9,10 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscreteCp.op3125_iff_op1432
 points: 60
 notes: >-
-  Tkachuk's Problems 99 and 95 are equivalent. Split off one real
-  coordinate by subtracting the value at a fixed point. If the
-  function space is normal, the remaining factor has normal product
-  with the real line, so is countably paracompact. It inherits discrete
-  Lindelöfness as a closed subspace and is therefore Lindelöf by
-  Arhangel'skii's argument for increasing covers. Conversely, regular
-  Lindelöf spaces are normal. The common question remains open.
+  Tkachuk's Problems 99 and 95 are equivalent. Split off one real coordinate by subtracting
+  the value at a fixed point. If the function space is normal, the remaining factor has
+  normal product with the real line, so is countably paracompact. It inherits discrete
+  Lindelöfness as a closed subspace and is therefore Lindelöf by Arhangel'skii's argument
+  for increasing covers. Conversely, regular Lindelöf spaces are normal. The countable
+  paracompactness of normal function spaces is a theorem of Tkachuk; the proof here combines
+  it with Arhangel'skii's argument. The common question remains open.

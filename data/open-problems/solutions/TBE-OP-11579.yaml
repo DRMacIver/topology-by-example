@@ -9,8 +9,9 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11579
 points: 60
 notes: >-
-  Reduce each nonempty discrete closed family to a pair consisting of
-  its union and the exterior of disjoint open neighbourhoods. A disjoint
-  open expansion of the pair lifts to one of the original family with
-  the same union. Thus the weak C hypothesis is exactly weak infinite
-  dimension on compact metrizable spaces.
+  Reduce each nonempty discrete closed family to a pair consisting of its union and the
+  exterior of disjoint open neighbourhoods. A disjoint open expansion of the pair lifts to
+  one of the original family with the same union. Thus the weak C hypothesis is exactly weak
+  infinite dimension on compact metrizable spaces. The coincidence of the classes w-m-C with
+  weak infinite dimension is reported in the abstract of V. V. Fedorchuk and E. V. Osipov
+  (2008), doi:10.1016/j.topol.2007.11.007. The target question remains open.

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-3278
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-28"
 contributor: Evgenii Pavlov
 github: ep599
@@ -8,7 +9,7 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupRemainders.op3278
 points: 60
 notes: >-
-  The σ-para-Lindelöf remainder theorem proved for TBE-OP-3580 applies
-  by repeating the same locally countable refinement at every index.
-  Its compact subgroup quotient gives a perfect map onto a metrizable
-  space.
+  The σ-para-Lindelöf remainder theorem proved for TBE-OP-3580 applies by repeating the same
+  locally countable refinement at every index. Its compact subgroup quotient gives a perfect
+  map onto a metrizable space. As noted there, the answer also follows from theorems of
+  Arhangel'skii (2008) and Burke and Davis.

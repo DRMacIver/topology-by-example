@@ -9,7 +9,9 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11585
 points: 60
 notes: >-
-  Each positive-arity weak m-C test with m at least two characterizes
-  weak infinite dimension on compact metrizable spaces. Hence assuming
-  all these weak tests is equivalent to assuming any one. Apply the
-  successive m-C comparison of TBE-OP-11583.
+  Each positive-arity weak m-C test with m at least two characterizes weak infinite
+  dimension on compact metrizable spaces. Hence assuming all these weak tests is equivalent
+  to assuming any one. Apply the successive m-C comparison of TBE-OP-11583. The coincidence
+  of the classes w-m-C with weak infinite dimension is reported in the abstract of V. V.
+  Fedorchuk and E. V. Osipov (2008), doi:10.1016/j.topol.2007.11.007. The target question
+  remains open.

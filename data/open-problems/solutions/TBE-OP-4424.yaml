@@ -8,7 +8,7 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TernaryCover.op4424
 points: 60
 notes: >-
-  Yes in ZFC. This answers Banakh and Guran, Open Problems in
+  Yes in ZFC. This answers Banakh, Bokalo, Guran, Radul and Zarichnyi, Open Problems in
   Topology II (2007), Chapter 60, Question 3.1(b), p. 659. Pull
   back closures of basic open sets in the square of the idempotent
   space by x ↦ (x⁻¹x, xx⁻¹). On a common compact piece both xy⁻¹y
