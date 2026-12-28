@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 258, "±†": 1, "+": 101, "+†": 4, "−": 260, "?": 191,
+        "Y": 108, "N": 491, "±": 260, "±†": 1, "+": 101, "+†": 4, "−": 258, "?": 191,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -584,8 +584,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1229,
-        ("refuted", "checked"): 39,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1230,
+        ("refuted", "checked"): 38,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -597,6 +597,10 @@ def test_signed_universe_table(tables):
     assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
+    # Pairs are the simultaneous signs of a countermodel to the corresponding clause.
+    failure = pairs[tuple(u.literals("B, ~Tr"))]
+    assert (failure.status, failure.level) == ("refuted", "lean")
+    assert u.realised[failure.evidence]["B"] and not u.realised[failure.evidence]["Tr"]
     lean = Universe("lean", tables)
     assert lean.count(names=lean.properties) == 55216
     assert lean.count(lean.literals("S2"), lean.properties) == 43688
@@ -611,12 +615,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15846, "ordinary": 5, "checked": 1130, "paper": 146,
+        "lean": 15867, "ordinary": 5, "checked": 1109, "paper": 146,
         "excluded": 3629, "undetermined": 2644,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 913
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 448
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 449
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -668,7 +672,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 879}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 876}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

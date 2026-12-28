@@ -204,14 +204,19 @@ def HasTests (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) (e r :
     (∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H) →
     ∀ ξ ∈ Q.P, ∃ a ∈ choices Q D H, Q.Compat ξ a
 
+/-- When the indices are natural numbers the index set is in every relevant submodel. -/
+theorem RowPreservingOn.of_retains
+    (h : ∀ H, ClosedUnder r H → IndexedRows.Retains ZFSet.omega V Q e r H) :
+    RowPreservingOn V Q e r := by
+  intro H hH hHc θ N T hθ hreg h1 hpow hN hP hle he hr hm hit ht htP
+  have hw := hreg.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  have hωN := elemSubmodel_omega_mem hθ hreg hw hN.2.2 ⟨_, hP⟩
+  exact h H hHc hθ hreg h1 hpow hN hP hle hωN he hr hm hH hit ht htP
+
 /-- **Preservation from countably many tests.** A poset with the countable chain condition and with
 countably many tests for each table preserves the closed sets. -/
 theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
-    RowPreservingOn V Q e r := by
-  intro H hH hHc θ N T hθ hreg h1 hp hN hP hle he hrN hmeet hit hT hTP
-  have hω := hreg.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
-  have hwN := elemSubmodel_omega_mem hθ hreg hω hN.2.2 ⟨_, hP⟩
-  exact IndexedRows.HasTests.retains (J := ZFSet.omega) hccc h hHc hθ hreg h1 hp hN hP hle
-    hwN he hrN hmeet hH hit hT hTP
+    RowPreservingOn V Q e r :=
+  .of_retains fun _ ↦ IndexedRows.HasTests.retains hccc h
 
 end TopologyByExample.Forcing.ProperPreservation

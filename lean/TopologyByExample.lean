@@ -1218,6 +1218,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.CompactPoints.AvoidRows
+public import TopologyByExample.Forcing.CompactPoints.BigRows
 public import TopologyByExample.Forcing.CompactPoints.Books
 public import TopologyByExample.Forcing.CompactPoints.BoundingRows
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
@@ -2084,6 +2085,7 @@ public import TopologyByExample.Forcing.JointProfiles.QSetMeasured
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 public import TopologyByExample.Forcing.JointProfiles.RandomValues
+public import TopologyByExample.Forcing.JointProfiles.Reaping
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition

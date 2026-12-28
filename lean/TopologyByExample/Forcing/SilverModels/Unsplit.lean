@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.FiniteNorm.Unbounded
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
@@ -85,11 +86,8 @@ theorem last_model_unsplit_silver (hCH : CHIn M.carrier) (hAll : AllPic S)
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h hβ K hK).not_split⟩
   have hbd := FiniteNorm.boundingNumberEqAleph1In_iteration hCH hAll.proper hb
     (ZFSet.mem_insert _ _) hG
-  refine ⟨.of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hbd))
-      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll.proper hL hG)))
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-      (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-      (not_borelIn_of_boundingNumberEqAleph1In hbd),
+  refine ⟨.of_bounding hs hbd
+      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll.proper hL hG))),
     hAll.continuumEqAleph2In hCH hG fun α hα ↦ ?_, hAll.not_millerReaping hCH hG hr,
     SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG⟩
   obtain ⟨β, hβ, hαβ, h⟩ := hr α hα

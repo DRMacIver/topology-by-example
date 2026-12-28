@@ -52,6 +52,15 @@ abbrev interleave (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
     (C R : CSIterSpec M (aleph2In M.carrier)) :=
   mix C (scheduled B hb R (smallTreeSpec M)) (tasks_mem hb)
 
+/-- The properties supplied at task stages also occur cofinally. -/
+theorem IsPointBook.cofinally_tasks {b : ZFSet.{u}} {B : FarRelationRows.Book M}
+    {C R : CSIterSpec M (aleph2In M.carrier)} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hB : IsPointBook M b) (hb : b ∈ M.carrier) (hC : Supplies C Φ) :
+    Cofinally (interleave B hb C R) Φ := by
+  intro α hα
+  obtain ⟨β, hβ, ht, hαβ⟩ := hB.cofinal_tasks α hα
+  exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ mix_of_mem (BoundedQSet.tasks_mem hb) hC hβ ht hK⟩
+
 /-- A property preserved by the two iterands and totally proper forcings holds throughout. -/
 theorem supplies_interleave {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (hC : Supplies C Φ) (hR : Supplies R Φ)

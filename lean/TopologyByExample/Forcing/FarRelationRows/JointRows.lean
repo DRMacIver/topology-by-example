@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Joint
 public import TopologyByExample.Forcing.JointProfiles.Iterations
-public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.JointProfiles.Reaping
 public import TopologyByExample.Forcing.PartitionPromise.Uniformity
 public import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
@@ -46,8 +46,8 @@ these posets. If `2^ℵ₁ = 𝔠`, then we need that `Ψ` is kept by the last s
 In the models for Cohen, Miller, Sacks and Hechler forcing and for the forcing with promises, every
 increasing `ω₁`-tower has two classes of steps which no set separates.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -286,13 +286,7 @@ theorem exists_filterMiller_joint : ∃ N : CTM.{u},
   have hr := souslinFree_reaping hCH (hJ.supplies_isPicIn FilterMiller.supplies_isPicIn)
     (hJ.supplies (Φ := PreservesPPoints) (fun _ _ h ↦ h.preservesPPoints)
       FilterMiller.supplies_preservesPPoints) hG
-  have hb := hr.boundingNumberEqAleph1In
-  have hf := Bool.false_ne_true
-  exact .of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hb))
-    (iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In))
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_reaping hs hr
 
 /-- **Narrow sets.** The profile with `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)`. -/
 theorem exists_narrow_joint : ∃ N : CTM.{u},
@@ -377,11 +371,7 @@ theorem exists_filterMiller_cohen_joint : ∃ N : CTM.{u},
         FilterMiller.fmPoset_rowPreservingOn directedRows lowerRight_mem)
       ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ RowPreservingFor.on (h _)) hγ hK)
     (ZFSet.mem_insert _ _) hG
-  exact .of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_bounding hs hb (iff_of_true rfl hcov)
 
 /-- **Forcing with promises and wide trees.** The profile with `𝔡 = ℵ₁ < non(ℳ)` and without
 partitions of Cantor space into `ℵ₁` closed sets. -/

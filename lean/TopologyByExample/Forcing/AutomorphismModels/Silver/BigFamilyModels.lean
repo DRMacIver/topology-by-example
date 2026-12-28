@@ -8,13 +8,11 @@ module
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
-import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.TrivialInPowerRows.BigFamilyEscape
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Trivial automorphisms with the forcing with big families
@@ -62,11 +60,7 @@ private theorem givesValues_bigFamilies {C : Iterands.{u}}
   have hs := hAll.not_splitting hCH hG FilterMiller.supplies_addsUnsplit.cofinally_nonlimit
   have hcov := hAll.not_meagreCovering hCH hG
     (cofinally_silverMix_left hT hTr (supplies_cohen_addsCohen M _ _))
-  exact .of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_bounding hs hb (iff_of_true rfl hcov)
 
 /-- A model of `𝔟 = ℵ₁` and `𝔰 = cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂`, with either value of `2^ℵ₁ > 𝔠`,
 without Souslin trees, in which each automorphism of the subsets of `ω` modulo finite sets is
