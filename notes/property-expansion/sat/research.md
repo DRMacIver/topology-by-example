@@ -361,5 +361,44 @@ earlier example under diamond this settles both consistency directions.
 The negative direction uses consistency relative to a supercompact
 cardinal. Repeating the search after recording it gave no further leads.
 
+## Cover games, Luzin sets and countable products
+
+A winning strategy for the second player in the Menger game makes
+a space both [productively Lindelöf](../../../content/theorems/strategically-menger-implies-productively-lindelof.md)
+and [powerfully Lindelöf](../../../content/theorems/strategically-menger-implies-powerfully-lindelof.md).
+This resolves six implications at once, including the cases of
+2-Markov Menger and strategically k-Menger spaces. In fact an arbitrary
+[countable product of strategically Menger spaces](../../../content/theorems/strategically-menger-countable-products.md)
+is Lindelöf. The key is that at some history one can adjoin the unions
+of all possible next responses to a given proper countably complete
+filter and preserve both properties. Otherwise countably many bad
+moves per history would build a countable tree on which the strategy
+can be made to miss a point.
+
+[Luzin sets in perfect Polish spaces](../../../content/theorems/luzin-not-hurewicz.md)
+fail the Hurewicz property. This applies to six examples under CH and
+gives four failures of projective Hurewicz selection via the identity
+map from a countable-deletion refinement. On the
+[interval with extra points](../../../content/spaces/dense-interval-tips/index.md)
+small diagonal and strong star-compactness each depend on a category
+hypothesis. The [flagged cube](../../../content/spaces/flagged-prefix-cube/index.md)
+separates two sequential selection properties in the compact Hausdorff
+almost P case.
+
+Before the conditional search, 12 premise pairs are impossible and the
+other 3,228 have witnesses. The counts for individual conclusions are
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,068 | 53,925 | 193 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,601 | 1,155,021 | 12,754 |
+| Two, negative conclusion | 11,364 | 1,252,328 | 1,684 |
+
+The 576 clauses still give 718,264,653 candidates. Witnesses now fill
+1,204 profiles, including 84 of the 439 compact Hausdorff profiles.
+The catalogue scan on 347 outstanding existence questions and 15
+individual values found no further exact matches.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

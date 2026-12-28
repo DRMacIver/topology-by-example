@@ -212,6 +212,25 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Theorems/LocallyCountableStars` give tests for `Spaces/KatetovPowerSet`,
   `CountableTraces`, `CountableTracesStars`, `LimitRows` and `KatetovLimitRows`.
 
+* `Theorems/StrategicLindelof` proves productive and powerful Lindelöfness
+  from the Menger game. The filter criteria in `FilterLindelof` also
+  apply in `AlsterProducts` and `LindelofRelativePowers`. See
+  `LuzinHurewicz`, `CrowdedLuzin`, `UncountablePairColour`,
+  `PracompactDiagonal` and `StrongStarExtent` for applications of
+  category and cardinal bounds.
+* `Spaces/DenseIntervalTips`, `DenseIntervalStars`, `DenseIntervalDiagonal`
+  and `CountableTracesDiagonal` complement `Operators/KatetovDiagonal`.
+  `Spaces/FlaggedCube`, `FlaggedAlmostP` and `FlaggedSelections` study
+  sequence selection in compact almost P-spaces.
+* `Operators/PrivateLoops`, `UncountableDuplicateGroups` and `SequenceWedge`
+  concern connectedness and homotopy. See `Spaces/SequenceWedgeExamples`,
+  `CofiniteBranchTree`, `CofiniteRowsApexCut`, `PartialFunctionLine` and
+  `TraceQColours` and the tests `Theorems/IsolatedCozero` and
+  `SubmaximalPunctiform`.
+* `Theorems/ClosedCoverRefinements` gives countable closed union
+  theorems. `Operators/DiscreteTailCovers` and `DiscreteTailDiagonals`
+  transfer cover and diagonal properties.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
