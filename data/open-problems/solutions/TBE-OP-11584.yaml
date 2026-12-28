@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11584
+resolution: equivalent
+equivalent_to: TBE-OP-0253
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11584
+points: 60
+notes: >-
+  The binary test for discrete closed families identifies weak C with
+  weak infinite dimension. Compact Hausdorff fibers are totally
+  disconnected exactly when they are zero-dimensional. Apply the
+  CoverTests equivalence of TBE-OP-0699 with TBE-OP-0253.
