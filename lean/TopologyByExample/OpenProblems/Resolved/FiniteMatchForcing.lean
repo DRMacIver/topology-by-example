@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CohenMatch
+public import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Matching small families of finite conditions in a Cohen extension
@@ -83,16 +84,17 @@ theorem exists_condition {κ : ZFSet.{u}} (hκ : κ ∈ M) {A B : Set ZFSet.{u}}
       x ∈ ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) := by
     rcases hx with ⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩
     · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hAκ a ha, zfNat_mem_omega 0⟩,
-        (zfNat_mem_zfNat_iff _ _).mpr (by decide)⟩
+        zfNat_mem_iff.mpr (by decide)⟩
     · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hBκ a ha, zfNat_mem_omega 0⟩,
-        (zfNat_mem_zfNat_iff _ _).mpr (by decide)⟩
+        zfNat_mem_iff.mpr (by decide)⟩
   have hprod : ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) ∈ M :=
     prod_mem (prod_mem hκ omega_mem) (trans omega_mem (zfNat_mem_omega 2))
   have hfin : T.Finite := (hA.image _).union (hB.image _)
-  obtain ⟨e, he, _, hmem⟩ := realise_finite (M := M) hfin fun x hx ↦ trans hprod (hTP hx)
+  obtain ⟨e, he, _, hmem⟩ := exists_isFiniteIn_of_finite (M := M) hfin fun x hx ↦
+    trans hprod (hTP hx)
   refine ⟨e, (mem_cohenPoset_P hκ).mpr ⟨he, fun x hx ↦ hTP ((hmem x).mp hx),
     ⟨fun x hx ↦ ?_, fun x y z hy hz ↦ ?_⟩,
-    finite_in (dom_mem he) (finite_domain (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
+    isFiniteIn_of_finite (dom_mem he) (finite_dom (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
     fun i n b ↦ (hmem _).trans hT⟩
   · rcases (hmem x).mp hx with ⟨a, _, rfl⟩ | ⟨a, _, rfl⟩
     · exact ⟨_, _, rfl⟩

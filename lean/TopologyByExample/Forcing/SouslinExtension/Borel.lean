@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.RandomExtension.Bounding
-import all TopologyByExample.Forcing.SouslinExtension.Cardinals
+import TopologyByExample.Forcing.RandomExtension.Bounding
 
 /-!
 # Borel's conjecture after forcing with a Souslin tree
@@ -39,11 +40,6 @@ private def Caught (f g h x : ZFSet.{u}) : Prop :=
   ∀ k ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, k ⊆ m ∧ ∃ a ∈ ZFSet.omega, ∃ b ∈ ZFSet.omega,
     ZFSet.pair m a ∈ f ∧ ZFSet.pair a b ∈ x ∧ (ZFSet.pair m b ∈ g ∨ ZFSet.pair m b ∈ h)
 
-private theorem pair_mem_iff {f n a : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
-    (hn : n ∈ ZFSet.omega) : ZFSet.pair n a ∈ f ↔ apply f n = a := by
-  have hi := isFunction_of_isFunc hf
-  exact ⟨apply_eq_of_mem hi, fun h ↦ h ▸ pair_apply_mem hi ((dom_eq_of_isFunc hf).symm ▸ hn)⟩
-
 private theorem caught_iff {f g h x : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
     (hg : ZFSet.IsFunc ZFSet.omega ZFSet.omega g) (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h)
     (hx : ZFSet.IsFunc ZFSet.omega ZFSet.omega x) :
@@ -53,16 +49,16 @@ private theorem caught_iff {f g h x : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega 
     and_congr_right fun hm ↦ and_congr_right fun _ ↦ ?_
   constructor
   · rintro ⟨a, ha, b, hb, h1, h2, h3⟩
-    rw [pair_mem_iff hf hm] at h1
+    rw [pair_mem_iff_apply_eq hf hm] at h1
     subst h1
-    rw [pair_mem_iff hx ha] at h2
-    rw [pair_mem_iff hg hm, pair_mem_iff hh hm] at h3
+    rw [pair_mem_iff_apply_eq hx ha] at h2
+    rw [pair_mem_iff_apply_eq hg hm, pair_mem_iff_apply_eq hh hm] at h3
     exact h2 ▸ h3.imp Eq.symm Eq.symm
   · intro h
     have ha := apply_mem_codomain hf hm
-    refine ⟨_, ha, _, apply_mem_codomain hx ha, (pair_mem_iff hf hm).mpr rfl,
-      (pair_mem_iff hx ha).mpr rfl, ?_⟩
-    rw [pair_mem_iff hg hm, pair_mem_iff hh hm]
+    refine ⟨_, ha, _, apply_mem_codomain hx ha, (pair_mem_iff_apply_eq hf hm).mpr rfl,
+      (pair_mem_iff_apply_eq hx ha).mpr rfl, ?_⟩
+    rw [pair_mem_iff_apply_eq hg hm, pair_mem_iff_apply_eq hh hm]
     exact h.imp Eq.symm Eq.symm
 
 /-- Some node above `t` puts `x` in the set named by `E`. -/
@@ -168,16 +164,16 @@ private theorem exists_determined {r f f' g' : ZFSet.{u}} (hr : r ∈ M) (hrf : 
     · obtain ⟨w, hw, hsub, hwr⟩ := h
       refine ⟨w, hw, ?_⟩
       rintro a - a' - b - ha ha' hb - v - _ - _ - rfl rfl hv
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hf).2 hn] at ha
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hf').2 hn] at ha'
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hg').2 hn] at hb
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hf).2 hn] at ha
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hf').2 hn] at ha'
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hg').2 hn] at hb
       subst ha ha' hb
       exact hrf _ _ _ _ _ hsub hv hwr
     · refine ⟨∅, ZFSet.omega_zero, ?_⟩
       rintro a - a' - b - ha ha' hb hsub v hv' _ - _ - rfl rfl hv
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hf).2 hn] at ha
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hf').2 hn] at ha'
-      rw [pair_mem_iff (mem_omegaFunsIn.mp hg').2 hn] at hb
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hf).2 hn] at ha
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hf').2 hn] at ha'
+      rw [pair_mem_iff_apply_eq (mem_omegaFunsIn.mp hg').2 hn] at hb
       subst ha ha' hb
       exact (h ⟨v, hv', hsub, hv⟩).elim
   exact ⟨g, mem_omegaFunsIn.mpr ⟨hg, hgf⟩, hgs⟩
@@ -194,7 +190,7 @@ private theorem countable_of_catch (hB : BorelIn M) {r W : ZFSet.{u}} (hr : r �
     (mem_omegaFunsIn.mp (ZFSet.mem_sep.mp (hWs hx)).1).2
   have hob (x) (hx : x ∈ W) : Obeys r x := (ZFSet.mem_sep.mp (hWs hx)).2
   have hval (x) (hx : x ∈ W) (i) (hi : i ∈ ZFSet.omega) : ZFSet.pair i (apply x i) ∈ x :=
-    (pair_mem_iff (hfun x hx) hi).mpr rfl
+    (pair_mem_iff_apply_eq (hfun x hx) hi).mpr rfl
   refine hB W hW (fun x hx ↦ (ZFSet.mem_sep.mp (hWs hx)).1) h1
     (fun x hx i hi ↦ (hob x hx).2 i hi _ (apply_mem_codomain (hfun x hx) hi) (hval x hx i hi))
     (fun x hx y hy i hi j hj hij he ↦ ?_) fun f hf ↦ ?_
@@ -220,8 +216,9 @@ private theorem countable_of_catch (hB : BorelIn M) {r W : ZFSet.{u}} (hr : r �
       (he : apply x (apply f' m) = apply k m) : apply x (apply f m) = apply l m := by
     have hk' := (mem_omegaFunsIn.mp hk).2
     have hb := apply_mem_codomain hk' hm
-    exact hl m hm _ ha _ ha' _ hb ((pair_mem_iff hff hm).mpr rfl) ((pair_mem_iff hff' hm).mpr rfl)
-      ((pair_mem_iff hk' hm).mpr rfl) hsub _ hxa _ (ZFSet.pair_mem_prod.mpr ⟨ha', hb⟩) _
+    exact hl m hm _ ha _ ha' _ hb ((pair_mem_iff_apply_eq hff hm).mpr rfl)
+      ((pair_mem_iff_apply_eq hff' hm).mpr rfl)
+      ((pair_mem_iff_apply_eq hk' hm).mpr rfl) hsub _ hxa _ (ZFSet.pair_mem_prod.mpr ⟨ha', hb⟩) _
       (ZFSet.pair_mem_prod.mpr ⟨ha, hxa⟩) rfl rfl
       (he ▸ (hob x hx).1 _ (hval x hx _ ha') _ (hval x hx _ ha))
   exact ⟨m, hm, fun _ hz ↦ hNm (zfNat_subset_iff.mpr (le_max_right N₀ N) hz),
@@ -265,13 +262,13 @@ end Ground
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- If Borel's conjecture holds after forcing with a Souslin tree, it held before. -/
 theorem borelIn_of_souslinTree
-    (h : BorelIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) : BorelIn M.carrier := by
+    (h : BorelIn (M.extend (souslinTreePoset S hS hT) hG).carrier) : BorelIn M.carrier := by
   intro X hX hXs h1 hb hn hc
-  have hs : M.carrier ⊆ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier :=
+  have hs : M.carrier ⊆ (M.extend (souslinTreePoset S hS hT) hG).carrier :=
     subset_genericExtension _ hG.one_mem
   have hF := souslinTree_omegaFunsIn_eq M hS hT hG
   refine (souslinTree_hasInjectionIn_iff M hS hT hG hX omega_mem).mp
@@ -288,7 +285,7 @@ private theorem exists_catching_node {E C X f : ZFSet.{u}} (hE : E ∈ M.carrier
       ∃ h ∈ omegaFunsIn M.carrier, ∀ x ∈ X, Caught f g h x) :
     ∃ t ∈ G, CatchAt (omegaFunsIn M.carrier) S E C t f := by
   obtain ⟨g, hg, h, hh, hc⟩ := hX
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   obtain ⟨t, htG, ht, -⟩ := hG.meets_definable_denseBelow hG.one_mem (definable1_decides hS hE hC
     (mem_omegaFunsIn.mp hf).1 (mem_omegaFunsIn.mp hg).1 (mem_omegaFunsIn.mp hh).1) fun q hq _ ↦ by
       by_cases hall : ∀ x ∈ C, Possible S E q x → Caught f g h x
@@ -303,8 +300,8 @@ private theorem exists_catching_node {E C X f : ZFSet.{u}} (hE : E ∈ M.carrier
 /-- Forcing with a Souslin tree preserves Borel's conjecture if `𝔟 > ℵ₁`. -/
 theorem souslinTree_borelIn (hB : BorelIn M.carrier)
     (hb : ¬ BoundingNumberEqAleph1In M.carrier) :
-    BorelIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+    BorelIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   intro X hX hXs h1 hbd hn hc
   have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
@@ -339,17 +336,17 @@ theorem souslinTree_borelIn (hB : BorelIn M.carrier)
     obtain ⟨-, -, y, hy, hyj, hyi⟩ := (hrm _ _).mp h'
     have hjω := (ZFSet.pair_mem_prod.mp hj).1
     have hiω := (ZFSet.pair_mem_prod.mp hi).1
-    rw [pair_mem_iff (hfun x hx) hjω] at hxj
-    rw [pair_mem_iff (hfun x hx) hiω] at hxi
-    rw [pair_mem_iff (hfun y hy) hjω] at hyj
-    rw [pair_mem_iff (hfun y hy) hiω] at hyi
+    rw [pair_mem_iff_apply_eq (hfun x hx) hjω] at hxj
+    rw [pair_mem_iff_apply_eq (hfun x hx) hiω] at hxi
+    rw [pair_mem_iff_apply_eq (hfun y hy) hjω] at hyj
+    rw [pair_mem_iff_apply_eq (hfun y hy) hiω] at hyi
     exact hxi ▸ hyi ▸ hn x hx y hy i hiω j hjω hij (hxj.trans hyj.symm)
-  obtain ⟨C, hC, hC1, hCZ, hXC⟩ := ccc_exists_ground_cover M P (b3SouslinTreePoset_hasCCC S hS hT)
+  obtain ⟨C, hC, hC1, hCZ, hXC⟩ := ccc_exists_ground_cover M P (souslinTreePoset_hasCCC S hS hT)
     hG hX (obeying_mem hr) (fun x hx ↦ ZFSet.mem_sep.mpr ⟨hXs hx, fun p hp q hq ↦
       (hrm p q).mpr ⟨(hfun x hx).1 hp, (hfun x hx).1 hq, x, hx, hp, hq⟩, fun i hi a _ h ↦
-        (pair_mem_iff (hfun x hx) hi).mp h ▸ hbd x hx i hi⟩) h1
+        (pair_mem_iff_apply_eq (hfun x hx) hi).mp h ▸ hbd x hx i hi⟩) h1
   obtain ⟨E, hE, hmono, hXE⟩ := exists_decisions M P hG hX hC
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hGN : genericSet P G ∈ N := genericSet_mem_genericExtension P hG.toIsFilter
   have hG1 : HasInjectionIn N (genericSet P G) (aleph1In N) :=
     hasInjectionIn_trans hGN (hs hS) aleph1In_mem

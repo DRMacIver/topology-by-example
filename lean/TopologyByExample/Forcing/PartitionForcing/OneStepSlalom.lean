@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!
@@ -30,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {X D p s : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The condition `s` decides all values of index below `m` for which the predicate holds. -/
-private theorem Table.decide_many (hD : Table Q p X D) (hs : Q.Le s p) (m : ℕ) :
+theorem Table.decide_many (hD : Table Q p X D) (hs : Q.Le s p) (m : ℕ) :
     ∃ t, Q.Le t s ∧ ∀ i < m, ∃ x, ZFSet.pair t (ZFSet.pair (zfNat i) x) ∈ D := by
   induction m with
   | zero => exact ⟨s, .refl hs.mem_left, fun i hi ↦ (Nat.not_lt_zero i hi).elim⟩

@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
 
 /-!

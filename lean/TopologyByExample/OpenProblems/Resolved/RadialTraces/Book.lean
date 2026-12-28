@@ -5,10 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Property
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Bookkeeping for growth families
@@ -56,7 +54,7 @@ theorem schedule (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
       ((Delta0Pred.pair_mem_const trans nonempty hr 1 0).toDefinable.and
         (FSBook.definable_loc_pair θ hcM 1 2 3 0))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
+  obtain ⟨book, hb, hbf, hbC⟩ := exists_dynamic_fsBook hC hu
   let b : Book M := ⟨book, hb, hbf⟩
   have hpM {F₀ : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier) :
       ZFSet.pair F₀ FS ∈ M.carrier := pair_mem (trans hNM hF₀) hcM

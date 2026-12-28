@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.Sacks.Tree
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Codes for unions of countably many closed sets

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomEscape.Relation
 public import TopologyByExample.Forcing.RandomEscape.Strings
 public import TopologyByExample.Forcing.CohenSymmetry.Rows
@@ -65,7 +66,7 @@ private theorem image_countable (hp : P ∈ M) (hf : f ∈ M) (hff : ZFSet.IsFun
     ran (restrict f A) ∈ cntSubsetsIn M P := by
   obtain ⟨hm, hs, hc⟩ := (mem_cntSubsetsIn hp).mp ha
   have hr := restrict_mem hf hm
-  have hrf := restrict_func hff hs
+  have hrf := isFunc_restrict_of_subset hff hs
   refine (mem_cntSubsetsIn hp).mpr ⟨ran_mem hr, ?_,
     isCountableIn_of_hasInjectionIn (ran_mem hr) hm (hasInjectionIn_ran_of_func hm hr hrf) hc⟩
   intro y hy
@@ -95,8 +96,9 @@ private theorem map_rows (hd : d ∈ M) (hi : i ∈ M)
     intro t ht' hr A _ hA
     rw [← (relabel_iff hs).mp hr, apply_eq_of_mem (isFunction_of_isFunc htf) hA])
   exact ⟨U, (mem_funsIn hb hc).mpr ⟨hum, huf⟩, fun s hs ↦
-    he _ _ (graph huf hs) _ (twist_mem hs) ((relabel_iff hs).mpr rfl)
-      _ (mem_ran.mpr ⟨_, graph htf (twist_mem hs)⟩) (graph htf (twist_mem hs))⟩
+    he _ _ (pair_apply_mem_of_isFunc huf hs) _ (twist_mem hs) ((relabel_iff hs).mpr rfl)
+      _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc htf (twist_mem hs)⟩)
+      (pair_apply_mem_of_isFunc htf (twist_mem hs))⟩
 
 /-- Any total symmetric internal correspondence on the earlier conditions
 translates a tree name, in both directions. -/
@@ -118,10 +120,10 @@ theorem translate_name (hd : d ∈ M) (hi : i ∈ M) (hr : R ∈ M)
   · intro s A hA t B hB hst p hpA
     obtain ⟨hs, ha⟩ := ZFSet.pair_mem_prod.mp (htf.1 hA)
     have hpp := ((mem_cntSubsetsIn hp).mp ha).2.1 hpA
-    refine ⟨_, ?_, he _ _ (graph hff hpp)⟩
+    refine ⟨_, ?_, he _ _ (pair_apply_mem_of_isFunc hff hpp)⟩
     rw [← apply_eq_of_mem (isFunction_of_isFunc huf) hB, (relabel_iff hs).mp hst,
       hmap _ (twist_mem hs), twist_twist hs, apply_eq_of_mem (isFunction_of_isFunc htf) hA]
-    exact mem_ran.mpr ⟨_, pair_mem_restrict.mpr ⟨graph hff hpp, hpA⟩⟩
+    exact mem_ran.mpr ⟨_, pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hff hpp, hpA⟩⟩
   intro s A hA t B hB hst p hpA
   have hs := (ZFSet.pair_mem_prod.mp (huf.1 hA)).1
   rw [← apply_eq_of_mem (isFunction_of_isFunc huf) hA, hmap s hs,

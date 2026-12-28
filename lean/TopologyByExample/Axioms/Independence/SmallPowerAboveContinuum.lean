@@ -5,8 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Collapse.CH
+public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.Sentences.Blocks
+import TopologyByExample.Forcing.Ambient.Cardinals
+import TopologyByExample.Forcing.Examples.StemForcing.Model
 
 /-!
 # A cardinal below the continuum with more than continuum many subsets
@@ -22,7 +27,7 @@ language of set theory, and in the universe `ZFSet.{0}` it is equivalent to the 
 `∃ κ : Cardinal.{0}, κ < 𝔠 ∧ 𝔠 < 2 ^ κ`.
 
 As for every bundle of this kind, what is certified is the independence of the set-theoretic
-sentence; see `TopologyByExample.Forcing.Bridge.Basic`.
+sentence; see `TopologyByExample.Forcing.Certificates.Basic`.
 
 ## Main results
 
@@ -124,7 +129,7 @@ theorem not_smallPowerAboveContinuumIn_of_chIn {M : Set ZFSet.{u}} [TransitiveMo
 continuum many subsets. -/
 theorem exists_ctm_smallPowerAboveContinuum :
     ∃ M : CTM.{u}, SmallPowerAboveContinuumIn M.carrier := by
-  obtain ⟨M, -, -, -, -, hNotCH, hNotPow, -⟩ := exists_ctm_model7b_st_not_s1_large_2aleph1.{u}
+  obtain ⟨M, -, -, -, -, hNotCH, hNotPow, -⟩ := exists_ctm_st_not_s1_large_2aleph1.{u}
   exact ⟨M, aleph1In M.carrier, aleph1In_mem, hNotCH, hNotPow⟩
 
 /-- The sentence `smallPowerAboveContinuumSentence`, which in the universe `ZFSet.{0}` says that
@@ -139,7 +144,7 @@ def smallPowerAboveContinuumIndependentOfZFC :
   faithful := satisfies_smallPowerAboveContinuumSentence_univ_iff
   model := let ⟨M, h⟩ := exists_ctm_smallPowerAboveContinuum.{0}
     ⟨M, satisfies_smallPowerAboveContinuumSentence_iff.mpr h⟩
-  model_not := let ⟨M, h⟩ := exists_ctm_CH.{0}
+  model_not := let ⟨M, h⟩ := exists_ctm_ch_constructible.{0}
     ⟨M, fun hs ↦ not_smallPowerAboveContinuumIn_of_chIn h
       (satisfies_smallPowerAboveContinuumSentence_iff.mp hs)⟩
 

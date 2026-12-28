@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.CreatureTower.Assembly
+public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.FilterLaver.CoidealTree
 
 /-!
 # The posets of trees along the sets of a tower, given by a formula
@@ -79,19 +79,6 @@ theorem delta0_snoc_mem (t d p : ℕ) :
   (PureDelta0.bex p (PureDelta0.isSnoc (t + 1) (d + 1) 0)).of_iff fun ρ ↦
     ⟨fun ⟨_, h, he⟩ ↦ (show _ = snoc (ρ t) (ρ d) from he) ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩
 
-/-- Membership of a triple is given by a bounded formula. -/
-theorem delta0_triple_mem (a b c r : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ r) := by
-  refine (PureDelta0.bex r (PureDelta0.bex 0 (PureDelta0.bex 0
-    ((PureDelta0.isPair (b + 3) (c + 3) 0).and (PureDelta0.isPair (a + 3) 0 2))))).of_iff fun ρ ↦
-      ⟨?_, fun h ↦ ⟨_, h, {ρ a, ZFSet.pair (ρ b) (ρ c)}, ?_, ZFSet.pair (ρ b) (ρ c), ?_, rfl, rfl⟩⟩
-  · rintro ⟨u, hu, v, -, q, -, hq, h⟩
-    have hq' : q = ZFSet.pair (ρ b) (ρ c) := hq
-    have h' : u = ZFSet.pair (ρ a) q := h
-    exact hq' ▸ h' ▸ hu
-  · exact ZFSet.mem_pair.mpr (.inr rfl)
-  · exact ZFSet.mem_pair.mpr (.inr rfl)
-
 open CanjarIteration in
 /-- The order is given by a formula. -/
 theorem pure_treeOn : PureFormula (TreeOn.{u}) := by
@@ -100,7 +87,7 @@ theorem pure_treeOn : PureFormula (TreeOn.{u}) := by
     | with_reducible exact (PureDelta0.isFunc _ _ _).toPureFormula
     | with_reducible exact (delta0_snoc_mem _ _ _).toPureFormula
     | with_reducible exact (PureDelta0.isPair _ _ _).toPureFormula
-    | with_reducible exact (delta0_triple_mem _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine pure_ex ?_
     | with_reducible refine pure_all ?_
     | with_reducible refine pure_bex _ ?_
@@ -120,16 +107,12 @@ section Meaning
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {c g : ZFSet.{u}}
 
-private theorem pair_right_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ N) : a ∈ N ∧ b ∈ N := by
-  have h2 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact ⟨trans (trans h h2) (by simp), trans (trans h h2) (by simp)⟩
-
 /-- The set of the tower belongs to the model. -/
 theorem levels_mem (hc : c ∈ N) (hg : g ∈ N) : levels c g ∈ N := by
   by_cases h : ∃ δ t, c = ZFSet.pair δ t
   · obtain ⟨δ, t, rfl⟩ := h
     rw [levels_pair]
-    have h1 := (pair_right_mem hc).1
+    have h1 := (of_pair_mem hc).1
     have h2 := omega_mem (M := N)
     have hd := definable_coordSet hg
     obtain ⟨T, hT⟩ : ∃ T ∈ N, ∀ n, n ∈ T ↔ n ∈ ZFSet.omega ∧ Value g δ n := by
@@ -162,7 +145,7 @@ theorem indices_mem {I : ZFSet.{u}} (hI : I ∈ N) (hc : c ∈ N) (hg : g ∈ N)
   by_cases h : ∃ δ t, c = ZFSet.pair δ t
   · obtain ⟨δ, t, rfl⟩ := h
     rw [indices_pair]
-    exact target_mem hI (pair_right_mem hc).2 hg
+    exact target_mem hI (of_pair_mem hc).2 hg
   · have : indices I c g = ∅ := (ZFSet.eq_empty _).mpr fun n hn ↦ by
       obtain ⟨-, δ, t, h', -⟩ := ZFSet.mem_sep.mp hn
       exact h ⟨δ, t, h'⟩
@@ -182,7 +165,7 @@ private theorem levelsOn_iff {T : ZFSet.{u}} (hc : c ∈ N) (hg : g ∈ N)
     · rintro ⟨δ, -, t, -, h⟩
       exact ⟨δ, t, h⟩
     · rintro ⟨δ, t, rfl, h⟩
-      exact ⟨δ, (pair_right_mem hc).1, t, (pair_right_mem hc).2, rfl, h⟩
+      exact ⟨δ, (of_pair_mem hc).1, t, (of_pair_mem hc).2, rfl, h⟩
   simp only [key]
   constructor
   · rintro ⟨h, h'⟩
@@ -199,7 +182,7 @@ private theorem indexOn_iff {I l : ZFSet.{u}} (hl : l ∈ I) (hI : I ∈ N) (hc 
   · rintro ⟨δ, -, t, -, h, z, -, rfl, q, -, rfl, h'⟩
     exact ⟨δ, t, h, h'⟩
   · rintro ⟨δ, t, rfl, h'⟩
-    exact ⟨δ, (pair_right_mem hc).1, t, (pair_right_mem hc).2, rfl, ∅, empty_mem N, rfl, _,
+    exact ⟨δ, (of_pair_mem hc).1, t, (of_pair_mem hc).2, rfl, ∅, empty_mem N, rfl, _,
       pair_mem (trans hI hl) (empty_mem N), rfl, h'⟩
 
 end Meaning
@@ -236,10 +219,10 @@ def treePoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
 theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
-    TreeOn N (assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
+    TreeOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
   have hI : aleph1In M ∈ N := hN aleph1In_mem
   have hm {p : ZFSet.{u}} (hp : p ∈ N) :
-      MemOn N (assign (treeConsts D s) c g σ τ) (levels c g) ∅ p ↔
+      MemOn N (Iterand.assign (treeConsts D s) c g σ τ) (levels c g) ∅ p ↔
         p ∈ D.conds N (levels c g) (indices (aleph1In M) c g) := by
     rw [Params.mem_conds hN, and_iff_right hp]
     exact or_congr Iff.rfl (and_congr (Params.validOn_iff hN hs)
@@ -255,7 +238,7 @@ theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
 
 /-- The posets of trees, given by a formula. -/
 def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) :
-    Described M where
+    Iterand.Described M where
   form := TreeOn
   par := treeConsts D s
   X := D.full

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Meeting dense sets of a submodel by finite sets
@@ -30,22 +31,10 @@ open TransitiveModel PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
 
-/-- The set of second members of the pairs in `D` with first member `n`. -/
-noncomputable def sec (D n : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun a ↦ ZFSet.pair n a ∈ D) (ran D)
-
-/-- Membership in a section. -/
-theorem mem_sec {D a n : ZFSet.{u}} : a ∈ sec D n ↔ ZFSet.pair n a ∈ D :=
-  ZFSet.mem_sep.trans ⟨And.right, fun h ↦ ⟨mem_ran.mpr ⟨n, h⟩, h⟩⟩
-
-/-- Sections belong to the model. -/
-theorem sec_mem {D n : ZFSet.{u}} (hD : D ∈ V) (hn : n ∈ V) : sec D n ∈ V :=
-  sep_mem_of_definable (by zfdef) (ran_mem hD)
-
 /-- Countably many open dense sets belonging to a countable elementary submodel `N` are met below
 some condition by finite subsets of `N`. -/
 def Reflecting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V, (∀ n : ℕ, sec D (zfNat n) ∈ N) →
+  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V, (∀ n : ℕ, sectionOf D (zfNat n) ∈ N) →
     (∀ n a, ZFSet.pair n a ∈ D → a ∈ Q.P) →
     (∀ n a b, ZFSet.pair n a ∈ D → Q.Le b a → ZFSet.pair n b ∈ D) →
     (∀ (n : ℕ), ∀ r ∈ Q.P, ∃ a, ZFSet.pair (zfNat n) a ∈ D ∧ Q.Le a r) →
@@ -53,9 +42,9 @@ def Reflecting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Pr
       ∀ n : ℕ, {a | ZFSet.pair (zfNat n) a ∈ A}.Finite ∧
         ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ A ∧ Q.Compat r a
 
-/-- Finitely decisive posets are reflecting. -/
-theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.reflecting
-    (hQ : FinitelyDecisive V Q) : Reflecting V Q := by
+/-- Finitely meeting posets are reflecting. -/
+theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyMeeting.reflecting
+    (hQ : FinitelyMeeting V Q) : Reflecting V Q := by
   intro θ N hm hP hL D hD hDN hDP _ hdense p hpN hp
   have hNV := hm.elem.1
   let D' := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ a ∈ N, z = ZFSet.pair n a) D
@@ -68,11 +57,13 @@ theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.refle
       obtain ⟨a, ha, haN, har⟩ := elemSubmodel_dense_witness hm.mem hm.regular hm.elem.2.2 Q hP hL
         (hDN n) (fun r hr ↦ by
           obtain ⟨a, ha, h⟩ := hdense n r hr
-          exact ⟨a, mem_sec.mpr ha, h⟩) hr hrN
-      exact ⟨a, ZFSet.mem_sep.mpr ⟨mem_sec.mp ha, _, hn, a, haN, rfl⟩, har⟩) p hpN hp
-  refine ⟨q, hqp, A, hA, fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).1, fun n a h ↦ hDi (hAD h),
-    fun n ↦ ⟨Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top ?_ (h n).1), (h n).2⟩⟩
-  exact_mod_cast ENat.natCast_ne_top (2 ^ n)
+          exact ⟨a, mem_sectionOf.mpr ha, h⟩) hr hrN
+      exact ⟨a, ZFSet.mem_sep.mpr ⟨mem_sectionOf.mp ha, _, hn, a, haN, rfl⟩, har⟩) p hpN hp
+  exact ⟨q, hqp, A, hA, fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).1, fun n a h ↦ hDi (hAD h), h⟩
+
+/-- Finitely decisive posets are reflecting. -/
+theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.reflecting
+    (hQ : FinitelyDecisive V Q) : Reflecting V Q := hQ.finitelyMeeting.reflecting
 
 /-- Reflecting posets are proper. -/
 theorem Reflecting.isProper (hQ : Reflecting V Q) : IsProperIn V Q := by
@@ -102,18 +93,18 @@ theorem Reflecting.isProper (hQ : Reflecting V Q) : IsProperIn V Q := by
   obtain ⟨q, hqp, A, -, hAD, hAN, hA⟩ := hQ θ N hm hP hL D hD (fun n ↦ by
       obtain ⟨d, hdN, hd, huniq⟩ := hent n
       by_cases hden : Dense d
-      · have : sec D (zfNat n) = ZFSet.sep (fun a ↦ ∃ x ∈ d, Q.Le a x) Q.P := by
+      · have : sectionOf D (zfNat n) = ZFSet.sep (fun a ↦ ∃ x ∈ d, Q.Le a x) Q.P := by
           ext a
-          rw [mem_sec, hDi, ZFSet.mem_sep]
+          rw [mem_sectionOf, hDi, ZFSet.mem_sep]
           exact ⟨fun h ↦ ⟨h.2.1, h.2.2 d hdN hd hden⟩, fun h ↦ ⟨zfNat_mem_omega n, h.1,
             fun d' _ h' _ ↦ huniq d' h' ▸ h.2⟩⟩
         rw [this]
         exact elemSubmodel_sep_mem_of_pureDelta0 hθ hr hm.omega hel hP
           (PureDelta0.bex 1 (PureDelta0.pair_mem 1 0 3)) [d, Q.le] (by simp [hdN, hL])
           fun _ _ ↦ Iff.rfl
-      · have : sec D (zfNat n) = Q.P := by
+      · have : sectionOf D (zfNat n) = Q.P := by
           ext a
-          rw [mem_sec, hDi]
+          rw [mem_sectionOf, hDi]
           exact ⟨fun h ↦ h.2.1, fun h ↦ ⟨zfNat_mem_omega n, h,
             fun d' _ h' h'' ↦ (hden (huniq d' h' ▸ h'')).elim⟩⟩
         exact this ▸ hP)

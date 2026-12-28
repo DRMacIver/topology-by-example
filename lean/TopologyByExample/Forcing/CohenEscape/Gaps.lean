@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Density
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Model.FunctionValues
+import TopologyByExample.Forcing.Cohen.Gaps
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # A sequence of Cohen gap functions
@@ -40,7 +41,7 @@ private theorem hit_iff {π F i n k : ZFSet.{u}}
   constructor
   · rintro ⟨t, _, ht, h⟩
     rwa [apply_eq_of_mem (isFunction_of_isFunc hinj.1) ht]
-  exact fun h ↦ ⟨_, apply_mem_codomain hinj.1 hnk, graph hinj.1 hnk, h⟩
+  exact fun h ↦ ⟨_, apply_mem_codomain hinj.1 hnk, pair_apply_mem_of_isFunc hinj.1 hnk, h⟩
 
 private def tracks (κ j π F a f : ZFSet.{u}) : Prop :=
   ∀ i ∈ κ, ZFSet.pair a i ∈ j → ∀ n ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega,
@@ -102,7 +103,7 @@ theorem gap_sequence (M : CTM.{u}) {j π : ZFSet.{u}} (hj : j ∈ M.carrier)
     obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hi.1) hai
     have heq := he n hn k hk ((hit_iff hinj hn hk).mp hh) fun r hr hr1 ↦
       hm r hr ((hit_iff hinj hn (isOrdinal_omega.isTransitive _ hk hr)).mpr hr1)
-    exact heq ▸ graph (mem_omegaFunsIn.mp hf).2 hn
+    exact heq ▸ pair_apply_mem_of_isFunc (mem_omegaFunsIn.mp hf).2 hn
   have hω₁ : aleph1In M.carrier ∈ E := hsub aleph1In_mem
   obtain ⟨g, hg, hgf, ht⟩ := exists_selector_of_definable hω₁ omegaFunsIn_mem
     (tracks_definable (hsub aleph2In_mem) (hsub hj) (hsub hπ) hF) hex
@@ -112,7 +113,7 @@ theorem gap_sequence (M : CTM.{u}) {j π : ZFSet.{u}} (hj : j ∈ M.carrier)
     ZFSet.mem_sUnion.mpr ⟨p, (mem_genericSet hG.subset).mpr hp, hz⟩
   have hf := (mem_omegaFunsIn.mp (apply_mem_codomain hgf ha)).2
   apply apply_eq_of_mem (isFunction_of_isFunc hf)
-  refine ht a ha _ (apply_mem_codomain hi.1 ha) (graph hi.1 ha) n hn k hk
+  refine ht a ha _ (apply_mem_codomain hi.1 ha) (pair_apply_mem_of_isFunc hi.1 ha) n hn k hk
     ((hit_iff hinj hn hk).mpr (hup h1)) ?_
   intro r hr h
   have hr1 := (hit_iff hinj hn (isOrdinal_omega.isTransitive _ hk hr)).mp h

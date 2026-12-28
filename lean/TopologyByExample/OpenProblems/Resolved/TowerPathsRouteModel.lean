@@ -7,6 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsRoute
 import all TopologyByExample.OpenProblems.Resolved.TowerPathsModel
+import TopologyByExample.Forcing.Preservation.SouslinProduct
+import TopologyByExample.Forcing.Preservation.SigmaCentred
+import TopologyByExample.Forcing.Souslin.Poset
+import TopologyByExample.Forcing.NSVTower.CentredModel
 
 /-!
 # The growth extension on finite paths
@@ -89,7 +93,7 @@ private theorem realize (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le 
 /-- The tower with paths and the Souslin tree coexist in a single model. -/
 theorem model : ∃ V : CTM.{u}, Routed V.carrier ∧ ExistsBinarySouslinTreeIn V.carrier := by
   obtain ⟨M, ⟨S, hs, hst⟩, hma, hch, hsize, -, A, ha, hA, hsc⟩ :=
-    exists_ctm_model6b_st_ma_sigma_centred_nsv.{u}
+    exists_ctm_st_ma_sigma_centred_nsv.{u}
   obtain ⟨_, -, T, ht, -, -, -, hm, -⟩ := Crossing.differences ha hA
   have h := IntervalOrder.strict hA hm
   obtain ⟨W, hw, hl⟩ := lists M.carrier
@@ -101,8 +105,8 @@ theorem model : ∃ V : CTM.{u}, Routed V.carrier ∧ ExistsBinarySouslinTreeIn 
   let : TransitiveModel (genericExtension M.carrier P.P G) := V.model
   have h1 : aleph1In V.carrier = _ := ccc_aleph1In_eq M P hccc hG
   obtain ⟨hwide, hwalk⟩ := realize hG hc he hb hp ht hw hl h hrow hr
-  have hst' := b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hs hst
-    (b3_prod_hasCCC_of_sigmaCentred P _ hσ (b3SouslinTreePoset_hasCCC S hs hst)) hG
+  have hst' := prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hs hst
+    (prod_hasCCC_of_sigmaCentred P _ hσ (souslinTreePoset_hasCCC S hs hst)) hG
   refine ⟨V, ⟨T, subset_genericExtension P hG.one_mem ht, ?_,
     IntervalOrder.split hG hccc hc he hb hwide hma hch ha hA ht hsc hm, ?_⟩, S,
     subset_genericExtension P hG.one_mem hs, hst'⟩

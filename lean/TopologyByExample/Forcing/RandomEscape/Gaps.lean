@@ -6,10 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.FSRandom.Cichon
 
 /-!
 # Column gaps from the first bits of iterated random reals
@@ -30,7 +32,8 @@ namespace TopologyByExample.Forcing.RandomEscape
 
 open TransitiveModel CohenSymmetry
 
-private def hit (κ l j bit z o p a n k : ZFSet.{u}) : Prop :=
+/-- The bit `o` at the place `z` of the real with the index `j (a, n, k)` belongs to `p`. -/
+@[expose] def hit (κ l j bit z o p a n k : ZFSet.{u}) : Prop :=
   ∃ β ∈ κ, ZFSet.pair (ZFSet.pair a (ZFSet.pair n k)) β ∈ j ∧
     ∃ ξ ∈ l, ZFSet.pair (ZFSet.pair β (ZFSet.pair z o)) ξ ∈ bit ∧
       ZFSet.pair β ξ ∈ p
@@ -47,7 +50,7 @@ private theorem triple_pair_mem (a n k b j : ℕ) :
     exact h
   exact fun h ↦ ⟨_, _, h, rfl, _, _, rfl, rfl, rfl⟩
 
-private theorem hit_delta (κ l j bit z o p a n k : ℕ) :
+theorem hit_delta (κ l j bit z o p a n k : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       hit (ρ κ) (ρ l) (ρ j) (ρ bit) (ρ z) (ρ o) (ρ p) (ρ a) (ρ n) (ρ k)) :=
   PureDelta0.bex κ ((triple_pair_mem (a + 1) (n + 1) (k + 1) 0 (j + 1)).and
@@ -108,7 +111,7 @@ private theorem gaps_of_hits {E : Set ZFSet.{u}} [TransitiveModel E]
   obtain ⟨g, hg, hgf, hgr⟩ := exists_selector_of_definable hl omegaFunsIn_mem hr hex
   refine ⟨g, (mem_funsIn hl omegaFunsIn_mem).mpr ⟨hg, hgf⟩, fun a ha n hn ↦ ?_⟩
   have hf := (mem_omegaFunsIn.mp (apply_mem_codomain hgf ha)).2
-  exact hgr a ha n hn _ (apply_mem_codomain hf hn) (graph hf hn)
+  exact hgr a ha n hn _ (apply_mem_codomain hf hn) (pair_apply_mem_of_isFunc hf hn)
 
 private theorem fresh_position {M : Set ZFSet.{u}} [TransitiveModel M]
     {p j a n : ZFSet.{u}} (hp : p ∈ fsDomain M (aleph2In M))
@@ -122,7 +125,7 @@ private theorem fresh_position {M : Set ZFSet.{u}} [TransitiveModel M]
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega i⟩⟩)
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega k⟩⟩) h
     exact zfNat_injective (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp he).2).2
-  have hf := finite_out ((mem_fsDomain aleph2In_mem).mp hp).2.2.2
+  have hf := IsFiniteIn.finite ((mem_fsDomain aleph2In_mem).mp hp).2.2.2
   obtain ⟨m, hm⟩ := (hf.preimage hinj.injOn).bddAbove
   exact ⟨_, zfNat_mem_omega (m + 1), fun h ↦ Nat.not_succ_le_self m
     (hm (show m + 1 ∈ f ⁻¹' {x | x ∈ dom p} from h))⟩
@@ -174,8 +177,8 @@ private theorem column_hit (M : CTM.{u}) {book bit j a n : ZFSet.{u}}
       ⟨zfNat_mem_omega 0, zfNat_mem_iff.mpr (show 1 < 2 from by decide)⟩⟩
     have hξ := apply_mem_codomain hbit hdb
     obtain ⟨hq, hqp, _⟩ := fsIter_insert_fresh_le M hbm hbf hgood hp hβ hξ hfree
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨hq, k, hk, _, hβ, graph hi.1 hdj, _, hξ,
-      graph hbit hdb, ZFSet.mem_insert _ _⟩, hqp⟩
+    exact ⟨_, ZFSet.mem_sep.mpr ⟨hq, k, hk, _, hβ, pair_apply_mem_of_isFunc hi.1 hdj, _, hξ,
+      pair_apply_mem_of_isFunc hbit hdb, ZFSet.mem_insert _ _⟩, hqp⟩
   obtain ⟨p, hpg, hps⟩ := hG.meets_dense _ (sep_mem_of_definable hd P.P_mem) dense
   obtain ⟨k, hk, β, hβ, hβj, ξ, hξ, hξb, hh⟩ := (ZFSet.mem_sep.mp hps).2
   exact ⟨k, hk, β, hβ, hβj, ξ, hξ, hξb,

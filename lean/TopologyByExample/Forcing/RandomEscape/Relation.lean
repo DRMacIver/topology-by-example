@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Spec
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+public import Mathlib.Data.Rat.Floor
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.FSRandom.Spec
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Matching conditions after a change at one stage
@@ -26,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomEscape
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e d σ R p q : ZFSet.{u}}
 

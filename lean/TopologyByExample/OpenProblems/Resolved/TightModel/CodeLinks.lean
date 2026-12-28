@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Decoded
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadBits
 
 /-!

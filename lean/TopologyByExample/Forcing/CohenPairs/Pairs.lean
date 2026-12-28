@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.CohenSymmetry.Rename
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 
 /-!
 # A family meeting dense sets of pairs of binary strings

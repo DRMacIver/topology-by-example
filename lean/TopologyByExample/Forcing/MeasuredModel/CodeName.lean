@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Coded
-public import TopologyByExample.Forcing.RandomGuess.Extension
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.TestSystems.Stages
 
 /-!
 # A name for the bad tests

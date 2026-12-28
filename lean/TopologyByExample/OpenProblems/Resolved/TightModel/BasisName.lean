@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Stage
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadRegular
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ThinLabels
 
 /-!
@@ -21,6 +23,7 @@ universe u
 namespace TopologyByExample.Forcing.TightIteration
 
 open TransitiveModel ProperIteration
+open Iterand (checkN mem_checkN checkN_mem isName_checkN)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset M.carrier}
   {A B C L f κ σ τ r p q i j X Y : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -89,7 +92,7 @@ theorem openName_value (hh : IsGeneric D.poset H) : val H (openName D i) = D.bas
 theorem basis_name : ∃ σ ∈ V, IsName D.T σ ∧ ∀ H, IsGeneric D.poset H → val H σ = D.basis H := by
   obtain ⟨B, hb, he⟩ := replacement_of_definable (openName_def D) D.opens fun i hi ↦
     ⟨_, ⟨openName_mem D (trans D.opens hi), rfl⟩, fun _ h ↦ h.2⟩
-  have h0 := b3_empty_mem_souslin_tree D.souslin
+  have h0 := empty_mem_souslinTree D.souslin
   refine ⟨_, prod_mem hb (singleton_mem (empty_mem _)), isName_iff.mpr ?_, fun H hh ↦ ?_⟩
   · intro z hz
     obtain ⟨σ, hσ, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz

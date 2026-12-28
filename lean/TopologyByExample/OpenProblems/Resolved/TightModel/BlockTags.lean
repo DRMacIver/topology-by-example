@@ -106,7 +106,7 @@ structure Equipped (K : ZFSet.{u}) : Prop extends S.Prepared K where
 /-- The entire package can be imposed by one tag. -/
 theorem tagged_equipped : Tagged V S.Equipped := by
   have h₁ := Tagged.binary (aleph1In_mem (M := V)) D.records_mem S.def_shorter
-  have h₂ := Tagged.binary D.records_mem (b3FinSubsetsIn_mem D.partials_mem) D.def_part
+  have h₂ := Tagged.binary D.records_mem (finSubsetsIn_mem D.partials_mem) D.def_part
   apply ((((S.tagged_prepared.both D.tagged_supported).both h₁).both h₂).both S.tagged_tables).imp
   rintro θ K N ⟨⟨⟨⟨hp, hs⟩, h₁⟩, h₂⟩, hc⟩
   refine ⟨hp, hs, ?_, ?_, hc⟩

@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Principles.SparseAgreement
+public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.Model
-public import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Mathias.Slalom
 import TopologyByExample.Forcing.Laver.AgreementSlalom
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.Mathias.Slalom
+import TopologyByExample.Forcing.Principles.BorelConjecture
 
 /-!
 # Borel's conjecture in alternating iterations
@@ -65,137 +66,12 @@ theorem addsAvoiding_mathias (N : CTM.{u}) : AddsAvoiding N (mathiasPoset N.carr
     let ⟨C, hC, _, hi, h⟩ := Mathias.avoid N hH hX hs hbd hsep hA ha hd hw hsl
     ⟨C, hC, hi, h⟩⟩
 
-section Slalom
-
-variable {L V W : Set ZFSet.{u}} [TransitiveModel L] [TransitiveModel V] [TransitiveModel W]
-
-/-- The Laver property in terms of functions whose values are finite sets. -/
-theorem Localizes.exists_slalom (hVW : V ⊆ W) (h : Localizes L V W) :
-    ∃ w ∈ omegaFunsIn L, ∀ r ∈ omegaFunsIn V, ∀ g ∈ omegaFunsIn W,
-      ∃ A ∈ V, IsFunction A ∧ dom A = ZFSet.omega ∧ ∀ n ∈ ZFSet.omega,
-        apply A n ⊆ insert (apply r n) (apply r n) ∧ HasInjectionIn V (apply A n) (apply w n) ∧
-          (apply g n ⊆ apply r n → apply g n ∈ apply A n) := by
-  have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hωW : ZFSet.omega.{u} ∈ W := omega_mem
-  obtain ⟨γ, hγ⟩ : ∃ γ, Width L (fun n ↦ n + 1) γ :=
-    exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
-      ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
-  refine ⟨γ, mem_omegaFunsIn.mpr ⟨hγ.mem, hγ.func⟩, fun r hr g hg ↦ ?_⟩
-  obtain ⟨hrV, hrf⟩ := mem_omegaFunsIn.mp hr
-  obtain ⟨hgW, hgf⟩ := mem_omegaFunsIn.mp hg
-  have hri := isFunction_of_isFunc hrf
-  have hgi := isFunction_of_isFunc hgf
-  let F := ZFSet.pairSep (fun n k ↦ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair n m ∈ r ∧ k ⊆ m)
-    ZFSet.omega ZFSet.omega
-  have hF : F ∈ V := pairSep_mem (by zfdef) hω hω
-  have hFW := hVW hF
-  have hFs : F ⊆ ZFSet.prod ZFSet.omega ZFSet.omega := fun z hz ↦ by
-    obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  have hrn {n} (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair n (apply r n) ∈ r :=
-    pair_apply_mem hri ((dom_eq_of_isFunc hrf).symm ▸ hn)
-  have hgn {n} (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair n (apply g n) ∈ g :=
-    pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hn)
-  have hFi {n k} : ZFSet.pair n k ∈ F ↔ n ∈ ZFSet.omega ∧ k ∈ ZFSet.omega ∧ k ⊆ apply r n := by
-    constructor
-    · intro h
-      obtain ⟨_, hn, _, hk, heq, m, -, hm, hkm⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact ⟨hn, hk, apply_eq_of_mem hri hm ▸ hkm⟩
-    · exact fun ⟨hn, hk, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, hn, _, hk, rfl, _,
-        apply_mem_codomain hrf hn, hrn hn, h⟩
-  let f := ZFSet.pairSep (fun n k ↦ (ZFSet.pair n k ∈ g ∧ ZFSet.pair n k ∈ F) ∨
-    (k = ∅ ∧ ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair n y ∈ g → ZFSet.pair n y ∉ F))
-    ZFSet.omega ZFSet.omega
-  have hf : f ∈ W := by
-    have he := empty_mem W
-    exact pairSep_mem (by zfdef) hωW hωW
-  have hfi {n k} : ZFSet.pair n k ∈ f ↔ n ∈ ZFSet.omega ∧ k ∈ ZFSet.omega ∧
-      ((ZFSet.pair n k ∈ g ∧ ZFSet.pair n k ∈ F) ∨
-        (k = ∅ ∧ ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair n y ∈ g → ZFSet.pair n y ∉ F)) := by
-    constructor
-    · intro h
-      obtain ⟨_, hn, _, hk, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact ⟨hn, hk, h⟩
-    · exact fun ⟨hn, hk, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, hn, _, hk, rfl, h⟩
-  have hff : ZFSet.IsFunc ZFSet.omega ZFSet.omega f := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ?_⟩
-    · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-    by_cases hc : ZFSet.pair n (apply g n) ∈ F
-    · refine ⟨_, hfi.mpr ⟨hn, apply_mem_codomain hgf hn, .inl ⟨hgn hn, hc⟩⟩, fun y hy ↦ ?_⟩
-      obtain ⟨-, -, h | h⟩ := hfi.mp hy
-      · exact (apply_eq_of_mem hgi h.1).symm
-      · exact (h.2 _ (apply_mem_codomain hgf hn) (hgn hn) hc).elim
-    · refine ⟨∅, hfi.mpr ⟨hn, ZFSet.omega_zero, .inr ⟨rfl, fun y _ hy ↦ ?_⟩⟩, fun y hy ↦ ?_⟩
-      · exact apply_eq_of_mem hgi hy ▸ hc
-      obtain ⟨-, -, h | h⟩ := hfi.mp hy
-      · exact (hc (apply_eq_of_mem hgi h.1 ▸ h.2)).elim
-      · exact h.1
-  have hfF : f ⊆ F := fun z hz ↦ by
-    obtain ⟨n, hn, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
-    obtain ⟨-, -, h | ⟨rfl, -⟩⟩ := hfi.mp hz
-    exacts [h.2, hFi.mpr ⟨hn, hy, ZFSet.empty_subset _⟩]
-  obtain ⟨S, hS, hfS⟩ := h _ γ hγ (fun k ↦ ⟨k, fun n hn ↦ by omega⟩) (fun n ↦ by omega) _
-    omega_mem F hF hFs (fun n ↦ by
-      obtain ⟨m, hm⟩ := mem_omega_iff.mp (apply_mem_codomain hrf (zfNat_mem_omega n))
-      refine ((Set.finite_le_nat m).image zfNat).subset fun k hk ↦ ?_
-      obtain ⟨-, hk, hkm⟩ := hFi.mp hk
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-      exact ⟨k, zfNat_subset_iff.mp (hm ▸ hkm), rfl⟩) f hf hff hfF
-  have hSm := hS.mem
-  have hPw : TransitiveModel.powersetIn V ZFSet.omega.{u} ∈ V := powersetIn_mem hω
-  let sl (n : ZFSet.{u}) := ZFSet.sep (fun k ↦ ZFSet.pair n k ∈ S ∧ ZFSet.pair n k ∈ F) ZFSet.omega
-  have hsl {n} (hn : n ∈ ZFSet.omega.{u}) : sl n ∈ TransitiveModel.powersetIn V ZFSet.omega := by
-    have hnV := TransitiveModel.trans hω hn
-    exact (mem_powersetIn hω).mpr ⟨sep_mem_of_definable (by zfdef) hω, ZFSet.sep_subset⟩
-  let A := ZFSet.pairSep (fun n y ↦ ∀ k ∈ ZFSet.omega.{u}, k ∈ y ↔
-    (ZFSet.pair n k ∈ S ∧ ZFSet.pair n k ∈ F)) ZFSet.omega
-    (TransitiveModel.powersetIn V ZFSet.omega)
-  have hAi {n y} : ZFSet.pair n y ∈ A ↔ n ∈ ZFSet.omega ∧ y = sl n := by
-    constructor
-    · intro h
-      obtain ⟨_, hn, _, hy, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      have hyω := ((mem_powersetIn hω).mp hy).2
-      exact ⟨hn, ZFSet.ext fun k ↦ ⟨fun hk ↦ ZFSet.mem_sep.mpr ⟨hyω hk, (h k (hyω hk)).mp hk⟩,
-        fun hk ↦ (h k (ZFSet.mem_sep.mp hk).1).mpr (ZFSet.mem_sep.mp hk).2⟩⟩
-    · rintro ⟨hn, rfl⟩
-      exact ZFSet.mem_pairSep.mpr ⟨_, hn, _, hsl hn, rfl, fun k hk ↦
-        ZFSet.mem_sep.trans (and_iff_right hk)⟩
-  have hAf : ZFSet.IsFunc ZFSet.omega (TransitiveModel.powersetIn V ZFSet.omega) A := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨_, hAi.mpr ⟨hn, rfl⟩, fun y hy ↦ (hAi.mp hy).2⟩⟩
-    obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  refine ⟨A, pairSep_mem (by zfdef) hω hPw, isFunction_of_isFunc hAf, dom_eq_of_isFunc hAf,
-    fun n hn ↦ ?_⟩
-  have hAn : apply A n = sl n := apply_eq_of_mem (isFunction_of_isFunc hAf) (hAi.mpr ⟨hn, rfl⟩)
-  rw [hAn]
-  refine ⟨fun k hk ↦ ?_, ?_, fun h ↦ ?_⟩
-  · obtain ⟨-, hk, hkr⟩ := hFi.mp (ZFSet.mem_sep.mp hk).2.2
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    obtain ⟨m, hm⟩ := mem_omega_iff.mp (apply_mem_codomain hrf hn)
-    rw [hm] at hkr ⊢
-    exact (zfNat_mem_iff (n := m + 1)).mpr (Nat.lt_succ_of_le (zfNat_subset_iff.mp hkr))
-  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    rw [apply_eq_of_mem (isFunction_of_isFunc hγ.func) (hγ.val n)]
-    refine (hasInjectionIn_iff_size (TransitiveModel.trans hPw (hsl hn))
-      (TransitiveModel.trans hω (zfNat_mem_omega _))
-      (size_zfNat _ ▸ ENat.natCast_ne_top _)).mpr ?_
-    rw [size_zfNat]
-    exact (Set.encard_le_encard fun k hk ↦ (ZFSet.mem_sep.mp hk).2.1).trans (hS.bound n)
-  · have hF' := hFi.mpr ⟨hn, apply_mem_codomain hgf hn, h⟩
-    exact ZFSet.mem_sep.mpr ⟨apply_mem_codomain hgf hn, hfS (hfi.mpr ⟨hn,
-      apply_mem_codomain hgf hn, .inl ⟨hgn hn, hF'⟩⟩), hF'⟩
-
-end Slalom
-
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- A family of at most `ℵ₁` subsets of a small set of the ground model belongs to the models of
 all late enough stages. -/
-theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem _root_.TopologyByExample.Forcing.ProperIteration.CHStages.exists_stage_family
+    (hAll : CHStages S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {a F : ZFSet.{u}}
     (ha : a ∈ M.carrier) (ha1 : HasInjectionIn M.carrier a (aleph1In M.carrier))
     (hF : F ∈ (M.extend _ hG).carrier) (hs : ∀ X ∈ F, X ⊆ a)
@@ -217,7 +93,7 @@ theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) a := fun z hz ↦ by
     obtain ⟨ξ, hξ, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hn⟩
-  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG hp
+  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset (hAll.aleph2CC) hG hp
     (hasInjectionIn_trans hp (prod_mem h1 h1) h1
       (hasInjectionIn_prod_map h1 ha h1 h1 (hasInjectionIn_refl h1) ha1)
       (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))
@@ -263,14 +139,14 @@ theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
 
 /-- **Sparse agreement.** If all iterands have the Laver property and avoiding reals are added
 cofinally often, then the last model has the sparse agreement property. -/
-theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : CHStages S)
     (hav : Cofinally S AddsAvoiding)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     SparseAgreementIn (M.extend _ hG).carrier := by
   intro X hX hs hi hbd hsep
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hw hw
-  obtain ⟨α, hα, hαX⟩ := exists_stage_family hAll hCH hG hww
+  obtain ⟨α, hα, hαX⟩ := hAll.exists_stage_family hG hww
     (hasInjectionIn_trans hww hw aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hs hf)).2.1) hi
@@ -306,6 +182,15 @@ theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CH
   rw [he]
   exact (hsl n hn).2.2 (he ▸ hbd x hx _ (apply_mem_codomain hrf hn))
 
+/-- **Borel's conjecture.** Let a countable support iteration of length `ω₂` have proper iterands
+with the Laver property, the `ℵ₂`-chain condition and CH at every stage before the last. If avoiding
+reals are added cofinally often, then Borel's conjecture holds in the last model. -/
+theorem AllLaver.borelIn_of_chStages (hS : AllLaver S) (hAll : CHStages S)
+    (hav : Cofinally S AddsAvoiding)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    BorelIn (M.extend _ hG).carrier :=
+  BorelIn.of_sparseAgreement (hS.sparseAgreementIn hAll hav hG)
+
 /-- **Borel's conjecture.** Over a model of CH, let the iterands of a countable support iteration
 of length `ω₂` satisfy the isomorphism condition and have the Laver property. If avoiding reals
 are added cofinally often, then Borel's conjecture holds in the last model. -/
@@ -313,7 +198,7 @@ theorem AllLaver.borelIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carri
     (hav : Cofinally S AddsAvoiding)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     BorelIn (M.extend _ hG).carrier :=
-  BorelIn.of_sparseAgreement (hS.sparseAgreementIn hAll hCH hav hG)
+  hS.borelIn_of_chStages (hAll.chStages hCH) hav hG
 
 /-- The Laver iterand adds an avoiding real. -/
 theorem supplies_laver_addsAvoiding : Supplies (laverIterSpec M) AddsAvoiding :=

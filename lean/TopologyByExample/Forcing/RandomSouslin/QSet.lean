@@ -5,18 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Random.FairCoin
+public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.Universe.Rows
-public import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Adding random reals removes the uncountable `Q`-sets
@@ -81,10 +78,10 @@ private theorem measurePreserving_flip (γ : ZFSet.{u}) :
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 
 /-- The coordinate `γ` belongs to the support of the condition `p`. -/
-private def Supp (M : Set ZFSet.{u}) (γ p : ZFSet.{u}) : Prop :=
+@[expose] def Supp (M : Set ZFSet.{u}) (γ p : ZFSet.{u}) : Prop :=
   ∃ e ∈ M, ∃ T ∈ M, p = ZFSet.pair e T ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair n γ ∈ e
 
-private theorem definable2_supp : Definable2 M (Supp M) :=
+theorem definable2_supp : Definable2 M (Supp M) :=
   DefinablePred.ex (DefinablePred.ex ((PureDelta0.isPair 1 0 3).toDefinablePred.and
     (DefinablePred.bex_const trans omega_mem (PureDelta0.pair_mem 0 3 2).toDefinablePred)))
 
@@ -100,7 +97,7 @@ private theorem flip_mem_randomSet (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {
 /-! ### Deciding conditions -/
 
 /-- The condition `p` decides whether `z` belongs to the set named by `E`. -/
-private def Dec (P le E z p : ZFSet.{u}) : Prop :=
+@[expose] def Dec (P le E z p : ZFSet.{u}) : Prop :=
   ZFSet.pair p z ∈ E ∨ ∀ r ∈ P, ZFSet.pair r p ∈ le → ¬ ZFSet.pair r z ∈ E
 
 /-- The conditions which decide `z` and whose support omits `γ` are predense. -/
@@ -239,11 +236,11 @@ private theorem ae_flip_iff (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω : ZFSet.
 /-! ### The condition for one coin -/
 
 /-- The condition `p` says that the coin at `γ` is `1`. -/
-private def IsCoin (M : Set ZFSet.{u}) (γ p : ZFSet.{u}) : Prop :=
+@[expose] def IsCoin (M : Set ZFSet.{u}) (γ p : ZFSet.{u}) : Prop :=
   ∃ e ∈ M, ∃ T ∈ M, p = ZFSet.pair e T ∧ ∃ i ∈ ZFSet.omega, ZFSet.pair i γ ∈ e ∧
     ∀ t ∈ rndBinSeqs, t ∈ T ↔ (i ∈ dom t → ZFSet.pair i (zfNat 1) ∈ t)
 
-private theorem definable2_isCoin : Definable2 M (IsCoin M) := by
+theorem definable2_isCoin : Definable2 M (IsCoin M) := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ZFSet.pair (ρ 0) (ρ 6) ∈ ρ 5 ∧
       ∀ t ∈ ρ 1, t ∈ ρ 4 ↔ (ρ 0 ∈ dom t → ZFSet.pair (ρ 0) (ρ 2) ∈ t)) :=
     (PureDelta0.pair_mem 0 6 5).and (PureDelta0.ball 1 ((PureDelta0.mem 0 5).iff
@@ -256,9 +253,6 @@ private theorem definable2_isCoin : Definable2 M (IsCoin M) := by
       (trans omega_mem (zfNat_mem_omega 1))).of_iff fun _ _ ↦ Iff.rfl
   exact DefinablePred.ex (DefinablePred.ex ((PureDelta0.isPair 1 0 3).toDefinablePred.and
     (DefinablePred.bex_const trans omega_mem h')))
-
-private theorem zfNat_one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦
-  one_ne_zero (zfNat_injective (show zfNat.{u} 1 = zfNat 0 from h))
 
 private theorem branches_coin {e T γ : ZFSet.{u}} {k : ℕ} (hk : place e k = γ)
     (h : ∀ t ∈ rndBinSeqs, t ∈ T ↔ (zfNat k ∈ dom t → ZFSet.pair (zfNat k) (zfNat 1) ∈ t)) :
@@ -283,7 +277,7 @@ private theorem branches_coin {e T γ : ZFSet.{u}} {k : ℕ} (hk : place e k = �
     simp only [hk]
     exact (ite_eq_left hx).symm
 
-private theorem IsCoin.randomSet (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ p : ZFSet.{u}}
+theorem IsCoin.randomSet (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ p : ZFSet.{u}}
     (hp : p ∈ (randomPoset M κ hκ hω).P) (h : IsCoin M γ p) :
     randomSet p = {x | x γ = true} := by
   obtain ⟨_, -, _, -, rfl, hi, -⟩ := (mem_randomPoset_P hκ hω).mp hp
@@ -293,7 +287,7 @@ private theorem IsCoin.randomSet (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ
   exact (randomSet_pair _ _).trans
     (branches_coin (apply_eq_of_mem (isFunction_of_isFunc hi.1) hiγ) h)
 
-private theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : ZFSet.{u}} (hγ : γ ∈ κ) :
+theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : ZFSet.{u}} (hγ : γ ∈ κ) :
     ∃ p ∈ (randomPoset M κ hκ hω).P, IsCoin M γ p := by
   have hγM := trans hκ hγ
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
@@ -354,51 +348,6 @@ private theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : 
 
 /-! ### `Q`-sets -/
 
-/-- A bounded statement about the generic filter and parameters of the model which is true in one
-generic extension is forced by a condition. -/
-private theorem exists_forces_delta0 {M : CTM.{u}} {P : ForcingPoset M.carrier}
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G) {φ : (ℕ → ZFSet.{u}) → Prop} (hφ : PureDelta0 φ)
-    (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier)
-    (h : φ (envCons (genericSet P G) fun i ↦ l.getD i ∅)) :
-    ∃ p ∈ G, ∀ G', IsGeneric P G' → p ∈ G' →
-      φ (envCons (genericSet P G') fun i ↦ l.getD i ∅) := by
-  obtain ⟨ψ, hψ⟩ := hφ.toPureFormula
-  have hl' (i : ℕ) : l.getD i ∅ ∈ M.carrier := by
-    rw [List.getD_eq_getElem?_getD]
-    cases h : l[i]? with
-    | none => exact empty_mem _
-    | some x => exact hl x (List.mem_of_getElem? h)
-  let ρ : ℕ → ZFSet.{u} := envCons (gDot P.P P.one) fun i ↦ check P.one (l.getD i ∅)
-  have hρ : ∀ i, ρ i ∈ M.carrier := by
-    rintro (_ | i)
-    · exact gDot_mem P
-    · exact check_mem P.one_mem (hl' i)
-  have hρn : ∀ i, IsName P.P (ρ i) := by
-    rintro (_ | i)
-    · exact isName_gDot P.one_mem_P
-    · exact isName_check P.one_mem_P _
-  have hreal (G' : Set ZFSet.{u}) (hG' : IsGeneric P G') :
-      Realize (genericExtension M.carrier P.P G') ψ (val G' ∘ ρ) ↔
-        φ (envCons (genericSet P G') fun i ↦ l.getD i ∅) := by
-    refine (hψ _ (M.extend P hG').model.trans _ fun i ↦ ⟨_, hρ i, hρn i, rfl⟩).trans ?_
-    have : val G' ∘ ρ = envCons (genericSet P G') fun i ↦ l.getD i ∅ := by
-      funext i
-      cases i with
-      | zero => exact val_gDot hG'.toIsFilter
-      | succ i => exact val_check hG'.one_mem _
-    exact this ▸ Iff.rfl
-  obtain ⟨p, hp, hpf⟩ := (truth_lemma hG ψ hρ hρn).mp ((hreal G hG).mpr h)
-  exact ⟨p, hp, fun G' hG' hp' ↦ (hreal G' hG').mp ((truth_lemma hG' ψ hρ hρn).mpr ⟨p, hp', hpf⟩)⟩
-
-private theorem exists_above {α β : ZFSet.{u}} (hα : α ∈ aleph1In M) (hβ : β ∈ aleph1In M) :
-    ∃ γ ∈ aleph1In M, α ∈ γ ∧ β ∈ γ := by
-  have ho := isOrdinal_aleph1In (M := M)
-  have hl := (isLimitOrdinal_aleph1In (M := M)).2.2
-  rcases (ho.mem hα).mem_trichotomous (ho.mem hβ) with h | h | h
-  · exact ⟨_, hl β hβ, ZFSet.mem_insert_of_mem _ h, ZFSet.mem_insert _ _⟩
-  · exact ⟨_, hl β hβ, h ▸ ZFSet.mem_insert _ _, ZFSet.mem_insert _ _⟩
-  · exact ⟨_, hl α hα, ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ h⟩
-
 /-- For all `ξ`, the coin at `g(ξ)` is `1` if and only if the point named at `ξ` by `E₁` lies in
 the union with the code named by `E₂`. Here `D` is the set of conditions for single coins. -/
 private def Agrees (Γ w g D n B Z₁ E₁ Z₂ E₂ : ZFSet.{u}) : Prop :=
@@ -456,7 +405,7 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
     obtain ⟨β, hβ, h⟩ := exists_omits_bound hκ hω hE₁ hI
       (isCountableIn_prod (singleton_mem hξM) hB (isCountableIn_singleton hξM)
         isCountableIn_rndBinSeqs)
-    obtain ⟨γ, hγ, hβγ, hξγ⟩ := exists_above hβ hξ
+    obtain ⟨γ, hγ, hβγ, hξγ⟩ := exists_mem_aleph1In_above hβ hξ
     exact ⟨γ, hγ, hξγ, fun s hs z _ hz ↦ h γ hγ hβγ z
       (hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hs⟩)⟩
   -- the subset of `X` given by the coins
@@ -518,8 +467,8 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
     refine h3.trans ((hAℱ x hxX).trans ((hrow x).trans ?_))
     exact exists_congr fun k ↦ and_congr_right fun hk ↦ forall₂_congr fun s hs ↦
       imp_congr (h1 s hs).symm (h2 k s hk hs).symm
-  obtain ⟨p₀, hp₀, hforce⟩ := exists_forces_delta0 hG pureDelta0_agrees
-    [W, g, D, ZFSet.omega, rndBinSeqs, Z₁, E₁, Z₂, E₂]
+  obtain ⟨p₀, hp₀, hforce⟩ := pureDelta0_agrees.exists_condition hG
+    (l := [W, g, D, ZFSet.omega, rndBinSeqs, Z₁, E₁, Z₂, E₂])
     (by simp [hW, hg, hD, omega_mem (M := M.carrier), hB, hZ₁, hE₁, hZ₂, hE₂]) hagree
   have hp₀P : p₀ ∈ P.P := hG.subset hp₀
   -- an index `β` beyond the supports of the code and of the condition
@@ -533,7 +482,7 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
       ZFSet.sep_subset (fun γ hγ ↦ (ZFSet.mem_sep.mp hγ).2) fun β hβ ↦ ?_
     obtain ⟨γ, hγ, hβγ, h⟩ := hno β hβ
     exact ⟨γ, ZFSet.mem_sep.mpr ⟨hγ, h⟩, hβγ⟩
-  obtain ⟨ξ, hξ, hβξ₁, hβξ₂⟩ := exists_above hβ₁ hβ₂
+  obtain ⟨ξ, hξ, hβξ₁, hβξ₂⟩ := exists_mem_aleph1In_above hβ₁ hβ₂
   obtain ⟨γ, hξγ, -⟩ := hgf.2 ξ hξ
   have hγ : γ ∈ W := (ZFSet.pair_mem_prod.mp (hgf.1 hξγ)).2
   have hγM := trans hW hγ

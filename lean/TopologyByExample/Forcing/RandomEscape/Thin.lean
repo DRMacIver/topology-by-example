@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.CohenSymmetry.Rows
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Preservation.CCC
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Thinning predense relations in ccc forcing
@@ -76,7 +78,8 @@ private theorem thin_row (hccc : HasCCC M P) (hU : U ∈ M) {m : ZFSet.{u}}
     obtain ⟨t, ht, w, hw, hwq, hwt⟩ :=
       hmax q (ZFSet.mem_sep.mpr ⟨hq, r, hr, hqr, hans⟩)
     obtain ⟨hle, htans⟩ := hsel t ht
-    exact ⟨_, mem_ran.mpr ⟨_, graph hff ht⟩, ⟨w, hw, hwq.trans hqp, hwt.trans hle⟩, htans⟩
+    exact ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff ht⟩,
+      ⟨w, hw, hwq.trans hqp, hwt.trans hle⟩, htans⟩
 
 /-- A ground-model relation offering predense answers to every natural input contains
 a countable ground-model subrelation offering predense answers to every input. -/
@@ -114,10 +117,11 @@ theorem thin_predense (hccc : HasCCC M P) (hU : U ∈ M)
     obtain ⟨y, hy, r, hr, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_inter.mp hx).2
     exact ZFSet.pair_mem_prod.mpr ⟨hy, hsub hr⟩
   · exact isCountableIn_of_subset hV hprod (fun _ hx ↦ (ZFSet.mem_inter.mp hx).2)
-      (countable_prod (prod_mem hω hω) hB hasInjectionIn_omega_prod_omega hc)
+      (isCountableIn_prod (prod_mem hω hω) hB hasInjectionIn_omega_prod_omega hc)
   · intro m hm p hp
     obtain ⟨r, hr, hpr, k, hk, hmem⟩ := hcov m hm p hp
-    have hrB : r ∈ B := ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hFf hm⟩, hr⟩
+    have hrB : r ∈ B := ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hFf hm⟩,
+      hr⟩
     exact ⟨k, hk, r, hsub hrB, ZFSet.mem_inter.mpr ⟨hmem,
       ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, hk⟩, hrB⟩⟩, hpr⟩
 

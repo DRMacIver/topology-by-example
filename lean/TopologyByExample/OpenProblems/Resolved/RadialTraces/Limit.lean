@@ -5,15 +5,11 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Hit
+public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Preserve
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.TowerQSet.Narrow
 
 /-!
 # Narrow families from an intermediate stage
@@ -50,7 +46,7 @@ private theorem projected_mem {N : Set ZFSet.{u}} [TransitiveModel N]
       (PureDelta0.bex 5 (delta0_isRestrict 0 1 2)))).toDefinable2 (M := N) [P, F, g]
         (by simp [hP, hF, hg])).of_iff fun _ _ ↦ Iff.rfl
   refine ⟨_, pairSep_mem hd hK omega_mem, fun β hβ j hj ↦
-    Filling.pair_mem_pairSep.trans ?_⟩
+    pair_mem_pairSep.trans ?_⟩
   constructor
   · rintro ⟨-, -, q, hq, hqF, r, hr, he⟩
     obtain rfl := isRestrict_iff.mp he
@@ -97,7 +93,7 @@ private theorem projection_hit (hα : b.Index α) (hG : IsGeneric (b.poset hα) 
       [ZFSet.omega, m, P.P, F, P.le, fsDomain M.carrier δ, D] ?_).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨hw, trans hw hm, P.P_mem, hF, P.le_mem, (b.poset hi).P_mem, hd⟩
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun r hr hrG ↦ by
       obtain ⟨-, j, hj, hmj, ⟨q, hq, hqF, hrq⟩, s, hs, hsD, hrs⟩ := ZFSet.mem_sep.mp hr
       have hsG := hG.upward hrG (domain_mono hα hi (b.subset_of_mem hα hδ) hs) hrs

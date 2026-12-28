@@ -6,6 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Poset
 import Mathlib.Data.Fintype.Order
 
@@ -88,7 +91,7 @@ private theorem high_dense (z) (hz : z ∈ Tokens X) (p) (hp : p ∈ (poset hx h
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hm
     exact ⟨i, fun _ _ h ↦ (ZFSet.pair_inj.mp h).2.symm⟩
   choose! f hf using hex
-  obtain ⟨l, hl⟩ := ((CohenSymmetry.finite_out hpf).image f).exists_le
+  obtain ⟨l, hl⟩ := ((IsFiniteIn.finite hpf).image f).exists_le
   let k := max j l + 1
   let a := ZFSet.pair x (zfNat k)
   have ha : a ∈ K := TransitiveModel.pair_mem (trans hx hxx) (trans omega_mem (zfNat_mem_omega _))
@@ -110,8 +113,8 @@ private theorem high_dense (z) (hz : z ∈ Tokens X) (p) (hp : p ∈ (poset hx h
 each column at every label. The set of labels need not be single-valued. -/
 theorem labels (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hm : Merging S) {G : Set Z}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT))
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT))
     (hX : X ∈ N.carrier) (hR : R ∈ N.carrier)
     (hsize : HasInjectionIn N.carrier X (aleph1In N.carrier))
     (hc : ThinIn (N.extend _ hG).carrier (poset hX hR)) :
@@ -124,7 +127,7 @@ theorem labels (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
     small_prod hX omega_mem hsize (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
   have hq : HasInjectionIn N.carrier Q.P (aleph1In N.carrier) := by
     rw [show Q.P = _ from poset_carrier]
-    exact b3_hasInjectionIn_finSubsetsIn ht aleph1In_mem isCardinalIn_aleph1In
+    exact hasInjectionIn_finSubsetsIn ht aleph1In_mem isCardinalIn_aleph1In
       omega_subset_aleph1In hi
   obtain ⟨F, hf, hfi, hd, he⟩ := dense_family ht Q _ (high_def hX) high_dense
   obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := ground_filter_of_thinIn N hS hT hm hG hMA Q hc hq hf
@@ -140,7 +143,7 @@ theorem labels (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
   · obtain ⟨p, hp, m, hm, -, h⟩ := hh x hx _ ZFSet.omega_zero
     exact ⟨m, hm, ZFSet.mem_sUnion.mpr ⟨p, hp, h⟩⟩
   obtain ⟨p, hp, m, hm, hnm, hym⟩ := hh y hy n hn
-  apply ((CohenSymmetry.finite_out (mem_poset.mp (hHP hp)).2.2).preimage
+  apply ((IsFiniteIn.finite (mem_poset.mp (hHP hp)).2.2).preimage
     (f := fun x ↦ ZFSet.pair x n) (fun _ _ _ _ h ↦ (ZFSet.pair_inj.mp h).1)).subset
   rintro x ⟨hx, hxn, hxy⟩
   obtain ⟨q, hq, hq'⟩ := ZFSet.mem_sUnion.mp hxn

@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Basic
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Fan
 
 /-!
@@ -137,7 +139,7 @@ private theorem def_wins {D} (hS : S ∈ V) (hE : E ∈ V) (hD : D ∈ V)
   have h1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   unfold Definable1 Wins Label Settled Test
-  definable_terms
+  zfdef
 
 private theorem chosen_mem {D B} (hw : w ∈ V) (hS : S ∈ V) (hB : B ∈ V)
     (hD : D ∈ V) (hd : d ∈ V) :
@@ -146,7 +148,7 @@ private theorem chosen_mem {D B} (hw : w ∈ V) (hS : S ∈ V) (hB : B ∈ V)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   refine pairSep_mem ?_ hw omega_mem
   unfold Definable2 Chosen Label
-  definable_terms
+  zfdef
 
 private theorem same_node {a x y} (hx : Bin a x) (hy : Bin a y) (ht : t ∈ S)
     (hT : IsBinarySouslinTreeIn V S) (hxt : x ⊆ t) (hyt : y ⊆ t) : x = y := by
@@ -163,15 +165,15 @@ private theorem same_node {a x y} (hx : Bin a x) (hy : Bin a y) (ht : t ∈ S)
 /-- The colouring principle in any extension by a binary Souslin tree. -/
 theorem tree_escape (M : CTM.{u}) (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     EscapeAt (M.extend _ hG).carrier ZFSet.omega (aleph1In (M.extend _ hG).carrier) := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let κ := aleph1In M.carrier
   let N := (M.extend P hG).carrier
   have hκ : κ ∈ M.carrier := aleph1In_mem
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have hle := @souslinTreePoset_le_iff M S hS hT
-  have heq : aleph1In N = κ := ccc_aleph1In_eq M P (b3SouslinTreePoset_hasCCC S hS hT) hG
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
+  have heq : aleph1In N = κ := ccc_aleph1In_eq M P (souslinTreePoset_hasCCC S hS hT) hG
   change EscapeAt N _ (aleph1In N)
   rw [heq]
   intro R hR

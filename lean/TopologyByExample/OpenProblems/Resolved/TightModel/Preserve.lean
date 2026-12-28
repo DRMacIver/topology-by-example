@@ -70,7 +70,7 @@ theorem insert_master {θ K : ZFSet.{u}} (H : Model V θ K)
   have hv := trans B.points hx
   have hs := B.supply C (singleton_mem hv) hE hE
   obtain ⟨s, -, i, hi, rfl⟩ := ZFSet.mem_prod.mp (B.sub hx)
-  have he : ({i} : ZFSet) ∈ b3FinSubsetsIn V (aleph1In V) := by
+  have he : ({i} : ZFSet) ∈ finSubsetsIn V (aleph1In V) := by
     refine (mem_finSubsetsIn_iff aleph1In_mem).mpr
       ⟨fun j hj ↦ (ZFSet.mem_singleton.mp hj).symm ▸ hi, ?_⟩
     exact (Set.finite_singleton i).subset fun _ h ↦ ZFSet.mem_singleton.mp h

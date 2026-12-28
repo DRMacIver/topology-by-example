@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.MixedIteration.Stages
-import all TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Martin's axiom for filling posets

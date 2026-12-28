@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Twins
 
 /-!
@@ -35,9 +36,11 @@ private theorem finite_bound {s : Set ZFSet.{u}} (hf : s.Finite)
     (hs : ∀ x ∈ s, x ∈ aleph2In M) :
     ∃ β ∈ aleph2In M, ∀ x ∈ s, x ∈ β := by
   have hk : aleph2In M ∈ M := aleph2In_mem
-  obtain ⟨b, hb, hfin, he⟩ := realise_finite hf (M := M) (fun x hx ↦ trans hk (hs _ hx))
+  obtain ⟨b, hb, hfin, he⟩ := exists_isFiniteIn_of_finite hf (M := M)
+    (fun x hx ↦ trans hk (hs _ hx))
   obtain ⟨β, hβ, h⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hb
-    (fun x hx ↦ hs x ((he x).mp hx)) (small_of_countable hb (isCountableIn_of_isFiniteIn hb hfin))
+    (fun x hx ↦ hs x ((he x).mp hx))
+    (smallIn_of_isCountableIn hb (isCountableIn_of_isFiniteIn hb hfin))
   exact ⟨β, hβ, fun x hx ↦ h ((he x).mpr hx)⟩
 
 namespace Twins
@@ -51,7 +54,7 @@ theorem fresh {U : Set ZFSet.{u}} (hu : U.Finite) (hγ : γ ∈ aleph2In M) :
   let T (y j : ZFSet.{u}) := j ∈ J ∧ y ∈ support (row F D j) ∧ y ∉ R
   let bad := {j | ∃ y ∈ U, T y j}
   have hfin : bad.Finite := by
-    refine finite_relation hu T ?_ (fun _ h ↦ h)
+    refine finite_of_relation hu T ?_ (fun _ h ↦ h)
     rintro y _ a b ⟨ha, hy, hn⟩ ⟨hb, hy', _⟩
     by_contra he
     exact hn (h.delta _ ha _ hb he ▸ ZFSet.mem_inter.mpr ⟨hy, hy'⟩)
@@ -70,7 +73,7 @@ private theorem copy_late (hi : i ∈ J) (hγ : γ ∈ aleph2In M)
     ∃ r ∈ (Add M).P, (Add M).Le r q ∧ ∃ j ∈ J, γ ∈ j ∧ Copies (Link S i j) p r := by
   have hk : aleph2In M ∈ M := aleph2In_mem
   have hq := hqp.mem_left
-  have ht := finite_domain (finite_domain (finite_bits hk hq))
+  have ht := finite_dom (finite_dom (finite_bits hk hq))
   obtain ⟨j, hj, hγj, havoid⟩ := h.fresh ht hγ
   have hr := h.transport i hi j hj
   have agree : Agree (Link S i j) p q := by

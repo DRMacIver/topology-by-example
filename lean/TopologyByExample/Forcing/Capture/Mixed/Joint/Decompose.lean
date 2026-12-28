@@ -1,0 +1,73 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
+public import TopologyByExample.Forcing.Capture.Mixed.Joint.Pair
+
+/-!
+# Generics of a normalized product
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureJoint
+
+open TransitiveModel CapturePatterns CaptureCuts CaptureIteration
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
+  {P Q : ForcingPoset V} {G J : Set ZFSet.{u}} {H I e p q u x y : ZFSet.{u}}
+
+/-- Normalization gives an internal order isomorphism. -/
+theorem matching (P Q : ForcingPoset V) :
+    OrderMatch (prodPoset P Q) (product P Q)
+      (fun x y ↦ ∃ p ∈ P.P, ∃ q ∈ Q.P, x = ZFSet.pair p q ∧ y = pack p q) := by
+  refine ⟨?_, ?_, ?_, ⟨_, P.one_mem_P, _, Q.one_mem_P, rfl, rfl⟩, ?_⟩
+  · have hp := P.P_mem
+    have hq := Q.P_mem
+    zfdef [pack_def (V := V), pack_internal (V := V)]
+  · intro x hx
+    obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp hx
+    refine ⟨_, ⟨mem_product.mpr ⟨hp, hq⟩, _, hp, _, hq, rfl, rfl⟩, ?_⟩
+    rintro _ ⟨-, _, -, _, -, he, rfl⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    rfl
+  · intro x hx
+    obtain ⟨p, hp, q, hq, rfl⟩ := mem_points.mp hx
+    refine ⟨_, ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩, _, hp, _, hq, rfl, rfl⟩, ?_⟩
+    rintro _ ⟨-, _, -, _, -, rfl, he⟩
+    obtain ⟨rfl, rfl⟩ := pack_eq.mp he
+    rfl
+  rintro _ _ _ _ _ _ _ _ ⟨_, -, _, -, rfl, rfl⟩ ⟨_, -, _, -, rfl, rfl⟩
+  rw [prodPoset_le_iff, product_le]
+
+/-- Each generic splits, and the projections generate the same universe. -/
+theorem split_generic (hg : IsGeneric (product P Q) G) :
+    ∃ I J, IsGeneric P I ∧ IsGeneric Q J ∧ IsGeneric (prodPoset P Q) (joint I J) ∧
+      genericExtension V (prodPoset P Q).P (joint I J) = genericExtension V (product P Q).P G ∧
+      ∀ p ∈ P.P, ∀ q ∈ Q.P, pack p q ∈ G ↔ p ∈ I ∧ q ∈ J := by
+  let e := matching P Q
+  have h := e.embedding.preimage_isGeneric hg
+  obtain ⟨I, J, hi, hj, he⟩ := Product.exists_eq_joint h
+  rw [he] at h
+  refine ⟨I, J, hi, hj, h, e.extension_eq h hg ?_, ?_⟩
+  · intro x hx y hy hxy
+    rw [← he]
+    exact e.preimage_iff hx hy hxy
+  intro p hp q hq
+  have ht := e.preimage_iff (H := G) (ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩)
+    (mem_product.mpr ⟨hp, hq⟩) ⟨_, hp, _, hq, rfl, rfl⟩
+  rw [he, mem_joint] at ht
+  exact ht.symm
+
+end TopologyByExample.Forcing.CaptureJoint

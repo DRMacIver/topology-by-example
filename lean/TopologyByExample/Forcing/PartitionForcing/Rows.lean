@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Partitions of Cantor space and perfect trees
@@ -100,7 +99,7 @@ theorem exists_partitions (h : ClosedPartitionIn K) : ∃ R T, Partitions K R T 
   have key {t} (ht : t ∈ T) {γ} (hγ : γ ∈ aleph1In K) : ∃ x ∈ K, IsPoint x ∧ t ⊆ x ∧
       (∀ u ∈ rndBinSeqs.{u}, u ⊆ x → u ∈ T) ∧ ∀ i ∈ γ, ¬RowBranch R i x := by
     obtain ⟨htB, hnt⟩ := ZFSet.mem_sep.mp ht
-    obtain ⟨δ, hδ, hb⟩ := exists_countable_bound (N := K) hB isCountableIn_rndBinSeqs
+    obtain ⟨δ, hδ, hb⟩ := exists_countable_bound (M := K) hB isCountableIn_rndBinSeqs
       (R := fun t γ ↦ (∃ γ ∈ aleph1In K, Low t γ) → Low t γ) (by zfdef [hLow]) fun t _ ↦ by
         by_cases h : ∃ γ ∈ aleph1In K, Low t γ
         · obtain ⟨γ, hγ, h⟩ := h
@@ -153,7 +152,7 @@ theorem exists_partitions (h : ClosedPartitionIn K) : ∃ R T, Partitions K R T 
     obtain ⟨v, hv, hvx, hvy⟩ : ∃ v ∈ rndBinSeqs.{u}, v ⊆ x ∧ ¬v ⊆ y := by
       by_contra! h
       exact hxy (point_eq hxp hyp h)
-    obtain ⟨n, hn, -⟩ := node_isFunc hv
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hv
     obtain ⟨w, hw, hwy, hnw, htw⟩ := exists_node_above hyp (hTB ht) n
     obtain ⟨v', hv', hvx', hnv', htv'⟩ := exists_node_above hxp (hTB ht) n
     have hxf := isFunction_of_isFunc hxp
@@ -219,7 +218,7 @@ theorem Avoiding.not_ch (h : Avoiding K) : ¬CHIn K := by
   have hthin : IsThin K (aleph1In K) R rndBinSeqs.{u} := by
     refine ⟨rndBinSeqs_isSacksTree, fun i hi t ht ↦ ?_⟩
     have h0 := snoc_mem_rndBinSeqs ht empty_mem_zfNat_two
-    have h1 := snoc_mem_rndBinSeqs ht one_mem_zfNat_two
+    have h1 := snoc_mem_rndBinSeqs ht zfNat_one_mem_two
     have hsub (b : ZFSet.{u}) : t ⊆ snoc t b := fun _ h ↦ mem_snoc.mpr (.inr h)
     by_cases h : ZFSet.pair i (snoc t ∅) ∈ R
     · refine ⟨_, h1, hsub _, fun h' ↦ ?_⟩

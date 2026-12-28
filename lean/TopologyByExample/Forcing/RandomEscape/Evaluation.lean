@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Total
+public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.RandomEscape.Book
+public import TopologyByExample.Forcing.RandomEscape.Names
 
 /-!
 # Evaluation at corresponding filters
@@ -49,9 +51,10 @@ theorem Twin.rows (h : c.Twin i x y) (hi : i ∈ aleph2In M.carrier)
     (hx : x ∈ aleph1In M.carrier) (hy : y ∈ aleph1In M.carrier) (hx0 : x ≠ ∅) :
     Rows c.atStage flipGraph c.rel i (apply (apply c.e i) x) (apply (apply c.e i) y) := by
   have hf := (c.stage i hi).2.2.1
-  exact h.1.2 hx0 _ (mem_ran.mpr ⟨_, graph c.enum hi⟩) (graph c.enum hi)
-    _ (mem_ran.mpr ⟨_, graph hf hx⟩) (graph hf hx)
-    _ (mem_ran.mpr ⟨_, graph hf hy⟩) (graph hf hy)
+  exact h.1.2 hx0 _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc c.enum hi⟩)
+    (pair_apply_mem_of_isFunc c.enum hi)
+    _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf hx⟩) (pair_apply_mem_of_isFunc hf hx)
+    _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hf hy⟩) (pair_apply_mem_of_isFunc hf hy)
 
 private theorem eval_map (h : c.Twin i x y) (hi : i ∈ aleph2In M.carrier)
     (hx : x ∈ aleph1In M.carrier) (hy : y ∈ aleph1In M.carrier) (hx0 : x ≠ ∅)
@@ -65,7 +68,8 @@ private theorem eval_map (h : c.Twin i x y) (hi : i ∈ aleph2In M.carrier)
   have ht := ((mem_funsIn rndBinSeqs_mem (cntSubsetsIn_mem hm)).mp (apply_mem_codomain hf hx)).2
   have hu := ((mem_funsIn rndBinSeqs_mem (cntSubsetsIn_mem hm)).mp (apply_mem_codomain hf hy)).2
   have ht' := twist_mem (d := c.atStage) (i := i) hs
-  obtain ⟨q, hq, hl⟩ := h.rows hi hx hy hx0 _ _ (graph ht hs) _ _ (graph hu ht')
+  obtain ⟨q, hq, hl⟩ :=
+    h.rows hi hx hy hx0 _ _ (pair_apply_mem_of_isFunc ht hs) _ _ (pair_apply_mem_of_isFunc hu ht')
     ((relabel_iff hs).mpr rfl) p hp
   have hg' := (mem_genericSet hg.subset).mp hpg
   exact mem_fsRndEvalTree.mpr ⟨ht', q, hq, (mem_genericSet hh.subset).mpr

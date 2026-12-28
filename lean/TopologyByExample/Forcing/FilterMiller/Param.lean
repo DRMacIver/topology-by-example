@@ -6,15 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-public import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Proper.ClubWitness
+public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+public import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+public import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Properness for submodels with a parameter
 
 To prove that a poset is proper, it is enough to consider countable elementary submodels which
 contain a fixed parameter. The proof builds a closure function whose closed sets are the traces
-of such submodels. It is adapted from the proof without a parameter in `Forcing/Examples/PFADefs`,
+of such submodels. It is adapted from the proof without a parameter in `Forcing/Proper/ClubWitness`,
 which was written by Gemini and Antigravity (Google's AI models).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -121,10 +124,10 @@ private theorem exists_witness (poset : ForcingPoset M) {c : ZFSet.{u}} (hc : c 
     · intro hEq
       have hUM : ran (ρ 0) ∪ B ∈ M := TransitiveModel.union_mem (ran_mem (hρ 0)) hBM
       exact ⟨ran (ρ 0) ∪ B, hUM, rfl, skolemHull H R (ran (ρ 0) ∪ B),
-        skolemHull_mem_general hHM hRM hUM, rfl, hEq⟩
+        skolemHull_mem hHM hRM hUM, rfl, hEq⟩
   obtain ⟨g, hgM, hgFn, hgDom, hgApp⟩ := mkFuncIn_mem hFSμM
     (fun s hs => TransitiveModel.inter_mem
-      (skolemHull_mem_general hHM hRM (TransitiveModel.union_mem (ran_mem (hTrans hFSμM hs)) hBM))
+      (skolemHull_mem hHM hRM (TransitiveModel.union_mem (ran_mem (hTrans hFSμM hs)) hBM))
       hμM) hAppDef
   refine ⟨g, hgM, hgFn, hgDom, fun s hs => ?_, fun X hXM hXSub hXCnt hXCl p hpP hpX => ?_⟩
   · rw [hgApp s hs]
@@ -153,13 +156,13 @@ private theorem exists_witness (poset : ForcingPoset M) {c : ZFSet.{u}} (hc : c 
       (fun h => hμH (hRanSubμ h)) (fun h => hBH h)
     have hSkCnt := isCountableIn_skolemHull hHM hRM hUM hUH hWO hUcnt
     exact ⟨fun _ hz => (ZFSet.mem_inter.mp hz).2,
-      isCountableIn_of_subset (TransitiveModel.inter_mem (skolemHull_mem_general hHM hRM hUM) hμM)
-        (skolemHull_mem_general hHM hRM hUM) (fun _ hz => (ZFSet.mem_inter.mp hz).1) hSkCnt⟩
+      isCountableIn_of_subset (TransitiveModel.inter_mem (skolemHull_mem hHM hRM hUM) hμM)
+        (skolemHull_mem hHM hRM hUM) (fun _ hz => (ZFSet.mem_inter.mp hz).1) hSkCnt⟩
   · let N := skolemHull H R (X ∪ B)
     have hXBM : X ∪ B ∈ M := TransitiveModel.union_mem hXM hBM
     have hXBH : X ∪ B ⊆ H := fun z hz => (ZFSet.mem_union.mp hz).elim
       (fun h => hμH (hXSub h)) (fun h => hBH h)
-    have hNM : N ∈ M := skolemHull_mem_general hHM hRM hXBM
+    have hNM : N ∈ M := skolemHull_mem hHM hRM hXBM
     have hNEl : IsCountableElemSubmodel M N H :=
       ⟨hNM, isCountableIn_skolemHull hHM hRM hXBM hXBH hWO
         (isCountableIn_union hXM hBM hXCnt (isCountableIn_upair poset.P_mem hbM)),

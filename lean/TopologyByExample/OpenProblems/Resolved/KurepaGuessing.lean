@@ -50,22 +50,21 @@ theorem isCardinalIn_omega : IsCardinalIn (univ : Set ZFSet.{0}) ZFSet.omega :=
   isCardinalIn_alephNatIn 0
 
 /-- A countable subset of a level is contained in a countable elementary subset. -/
-theorem exists_countable_elem (hL : SatisfiesAxLProp (univ : Set ZFSet.{0})) {X : ZFSet.{0}}
-    (hX : X ⊆ lStage lam) (hc : {y | y ∈ X}.Countable) :
+theorem exists_countable_elem {X : ZFSet.{0}} (hX : X ⊆ lStage lam) (hc : {y | y ∈ X}.Countable) :
     ∃ K, Elem K {x | x ∈ lStage lam} ∧ {y | y ∈ X} ⊆ K ∧ K.Countable := by
   have hWO := isStrictWellOrder_lOrder lam
   refine ⟨{y | y ∈ skolemHull (lStage lam) (lOrder lam) X},
     ⟨fun y hy ↦ skolemHull_subset_ambient hy, fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩,
     fun y hy ↦ skolemHull_subset_base hX hy, ?_⟩
   refine countable_coe ?_
-  have h := hasInjectionIn_skolemHull (M := univ) hL (mem_univ (lStage lam)) (mem_univ (lOrder lam))
+  have h := hasInjectionIn_skolemHull (M := univ) (mem_univ (lStage lam)) (mem_univ (lOrder lam))
     (mem_univ X) hX hWO (mem_univ ZFSet.omega) isCardinalIn_omega (fun _ h ↦ h)
     (hasInjectionIn_univ_iff.mpr ((card_le_of_countable hc).trans_eq card_omega.symm))
   exact (hasInjectionIn_univ_iff.mp h).trans_eq card_omega
 
 /-- The traces form a club. -/
-theorem isClub_trace (hL : SatisfiesAxLProp (univ : Set ZFSet.{0}))
-    (hp : ∀ i, params D i ∈ lStage lam) : IsClub {a | Trace {x | x ∈ lStage lam} (params D) a} := by
+theorem isClub_trace (hp : ∀ i, params D i ∈ lStage lam) :
+    IsClub {a | Trace {x | x ∈ lStage lam} (params D) a} := by
   constructor
   · intro d hd hne _ a ha
     by_cases had : a ∈ d
@@ -95,7 +94,7 @@ theorem isClub_trace (hL : SatisfiesAxLProp (univ : Set ZFSet.{0}))
           · rintro (h | h | h | h | h) <;> exact ⟨_, h⟩
         simp only [X, ZFSet.mem_insert_iff, h5, or_assoc]
       have hT := isTransitive_lStage lam
-      obtain ⟨K, h1, h2, h3⟩ := exists_countable_elem (lam := lam) hL (X := X) (fun y hy ↦ by
+      obtain ⟨K, h1, h2, h3⟩ := exists_countable_elem (lam := lam) (X := X) (fun y hy ↦ by
         rcases (hXmem y).mp hy with ⟨i, rfl⟩ | hy
         · exact hp i
         · obtain ⟨c, -, rfl⟩ := exists_ord_of_mem hy
@@ -178,7 +177,7 @@ theorem exists_pairs (hAx : Satisfies (univ : Set ZFSet.{0}) axL.{0}) :
     · exact h1
     · exact h2
     · exact h3
-  refine ⟨_, isClub_trace hL hp, fun δ hδ ↦ ?_⟩
+  refine ⟨_, isClub_trace hp, fun δ hδ ↦ ?_⟩
   obtain ⟨H, hH, hpH, hc⟩ := Trace.exists_elem hLim hW hδ
   have hExt := hH.isExtensionalIn hN
   let π := mostowskiCollapse H
@@ -231,7 +230,7 @@ theorem exists_pairs (hAx : Satisfies (univ : Set ZFSet.{0}) axL.{0}) :
       simp only [ρ]
       split_ifs
       exacts [hpH 1, hpH 2, hg]
-    have h := (pure_iff hN hH hi hm hT (pureDelta0_isInjection 0 1 2) hρ).mp (by
+    have h := (pure_iff hN hH hi hm hT (PureDelta0.isInjection 0 1 2) hρ).mp (by
       change IsInjection (π (aleph1In univ)) (π ZFSet.omega) (π g)
       rw [hπ1, hπω, hgf]
       exact hfi δ)

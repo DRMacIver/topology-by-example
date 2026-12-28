@@ -6,10 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Spec
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.Random.CantorReals
+public import TopologyByExample.Forcing.Random.Cylinders
+public import TopologyByExample.Forcing.Random.FiniteExhaustion
+public import TopologyByExample.Forcing.Random.MeasureAlgebra
+public import TopologyByExample.Forcing.Random.SouslinTrees
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Stage Random Reals and Cylinder Measure in FS-Iterated Random Forcing
@@ -160,9 +163,9 @@ private theorem mem_rndLevelSet_cyl_iff {m k : ℕ} (hmk : m ≤ k) (v : Fin m �
       cases hw : w ⟨j.val, lt_of_lt_of_le j.isLt hmk⟩ <;> cases hv : v j
       · rfl
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb).elim
+        exact (zfNat_zero_ne_zfNat_one hb).elim
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb.symm).elim
+        exact (zfNat_zero_ne_zfNat_one hb.symm).elim
       · rfl
     · have hMem : ZFSet.pair (zfNat.{u} i.val) (if v i then zfNat.{u} 1 else ∅) ∈
           rndOfFinBool.{u} w :=
@@ -173,9 +176,9 @@ private theorem mem_rndLevelSet_cyl_iff {m k : ℕ} (hmk : m ≤ k) (v : Fin m �
       cases hw : w ⟨i.val, lt_of_lt_of_le i.isLt hmk⟩ <;> cases hv : v i
       · rfl
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb.symm).elim
+        exact (zfNat_zero_ne_zfNat_one hb.symm).elim
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb).elim
+        exact (zfNat_zero_ne_zfNat_one hb).elim
       · rfl
   · intro hExt
     right; intro pr hpr
@@ -442,7 +445,7 @@ theorem fsRndMeas_fsRndBitTree (n : ℕ) {b : ZFSet.{u}} (hb2 : b ∈ zfNat.{u} 
   have hFlag : (if flag then zfNat.{u} 1 else ∅) = b := by
     rcases eq_zero_or_one_of_mem_two hb2 with rfl | rfl
     · simp [flag]
-    · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_one.symm
+    · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_zfNat_one.symm
       simp [flag, hne]
   have hTerm : ∀ v : Fin (n + 1) → Bool,
       fsRndMeas (fsRndBitTree (zfNat.{u} n) b ∩ fsRndCylTree (rndOfFinBool.{u} v)) =
@@ -487,8 +490,8 @@ theorem fsRndMeas_fsRndBitTree (n : ℕ) {b : ZFSet.{u}} (hb2 : b ∈ zfNat.{u} 
         cases hw0 : w ⟨n, Nat.lt_succ_self n⟩ <;> cases hf0 : flag <;>
           simp only [hw0, hf0, Bool.false_eq_true, Bool.true_eq_false, ↓reduceIte] at hbEq hv
         · exact (hv trivial).elim
-        · exact zfNat_zero_ne_one hbEq.symm
-        · exact zfNat_zero_ne_one hbEq
+        · exact zfNat_zero_ne_zfNat_one hbEq.symm
+        · exact zfNat_zero_ne_zfNat_one hbEq
         · exact (hv trivial).elim
       unfold rndDensity at hLe; rw [hEmp, Finset.card_empty] at hLe; simpa using hLe
   simp_rw [hTerm]
@@ -532,7 +535,7 @@ theorem fsRndMeas_fsRndBitTree_disjoint (n : ℕ) :
     rintro ⟨h0, h1⟩
     have hnDom : zfNat.{u} n ∈ dom (rndOfFinBool.{u} w) := by
       rw [dom_eq_of_isFunc (rndOfFinBool_isFunc w)]; exact zfNat_mem_iff.mpr (Nat.lt_succ_self n)
-    exact zfNat_zero_ne_one ((isFunction_of_isFunc (rndOfFinBool_isFunc w)).2 _ _ _
+    exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc (rndOfFinBool_isFunc w)).2 _ _ _
       ((ZFSet.mem_sep.mp h0).2 hnDom) ((ZFSet.mem_sep.mp h1).2 hnDom))
   unfold rndDensity at hLe; rw [hEmp, Finset.card_empty] at hLe; simpa using hLe
 
@@ -1065,164 +1068,9 @@ theorem fsIter_stage_H_meets_dense (M : CTM.{u}) {book α : ZFSet.{u}}
         (fun _ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ) hG)).carrier,
       (∀ ξ ∈ aleph1In M.carrier, ∃ η ∈ D, η ∈ aleph1In M.carrier ∧ ZFSet.pair η ξ ∈ Rα) →
       ∃ ξ ∈ H, ξ ∈ D := by
-  let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let hαIns : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert_of_mem _ hα2
-  let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-  let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hαIns
-  have hω1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hω2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have h01 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
-  have hαM : α ∈ M.carrier := TransitiveModel.trans hω2M hα2
-  have hαSub : α ⊆ aleph2In M.carrier := fun γ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ
-  have hαIns2 : insert α α ∈ aleph2In M.carrier := succ_mem_aleph2In hα2
-  let hα1Ins : insert α α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert_of_mem _ hαIns2
-  have hα1M : insert α α ∈ M.carrier := TransitiveModel.insert_mem hαM hαM
-  have hα1Sub : insert α α ⊆ aleph2In M.carrier :=
-    fun γ hγ => isOrdinal_aleph2In.isTransitive _ hαIns2 hγ
-  let Pα1 := fsIterPoset M.carrier book hBookM hBookFunc (insert α α) hα1Ins
-  let Gα : Set ZFSet.{u} := { p | p ∈ G ∧ p ∈ fsDomain M.carrier α }
-  let Gα1 : Set ZFSet.{u} := { p | p ∈ G ∧ p ∈ fsDomain M.carrier (insert α α) }
-  have hGα : IsGeneric Pα Gα := fsIter_generic_restrict hBookM hBookFunc hω2Ins hαIns hαSub hG
-  have hGα1 : IsGeneric Pα1 Gα1 :=
-    fsIter_generic_restrict hBookM hBookFunc hω2Ins hα1Ins hα1Sub hG
-  have hCCCα : HasCCC M.carrier Pα := fsIter_hasCCC M hBookM hBookFunc α hαIns
-  let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
-  obtain ⟨_, _, _, _, _, hRestrGα⟩ :=
-    b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 hGood hG
-  have hMemH : ∀ ξ, ξ ∈ H ↔ ξ ∈ aleph1In M.carrier ∧ ∃ p ∈ G, ZFSet.pair α ξ ∈ p := fun ξ => by
-    simp only [H, ZFSet.mem_sep]
-    exact and_congr_right fun _ => exists_congr fun p =>
-      and_congr_left fun _ => mem_genericSet hG.toIsFilter.subset
-  dsimp only
-  intro D hDM hDDense
-  obtain ⟨τ, hτM, hτName, hDeq⟩ := hDM
-  obtain ⟨g, hgFuns, _, hgIff⟩ := ccc_nice_antichain_map M Pα hω1M hτM hτName
-  obtain ⟨hgM, hgFunc⟩ := (TransitiveModel.mem_funsIn hω1M
-    (antichainsIn_mem (M := M.carrier) (poset := Pα))).mp hgFuns
-  have hgCnt : g ∈ fsCntFuns M.carrier := by
-    refine (TransitiveModel.mem_funsIn hω1M (cntSubsetsIn_mem P₂.P_mem)).mpr
-      ⟨hgM, fun pr hpr => ?_, hgFunc.2⟩
-    obtain ⟨ξ, hξ, S, hSAnt, rfl⟩ := ZFSet.mem_prod.mp (hgFunc.1 hpr)
-    obtain ⟨hSM, hSA⟩ := (mem_antichainsIn (M := M.carrier) (poset := Pα)).mp hSAnt
-    exact ZFSet.pair_mem_prod.mpr ⟨hξ, (mem_cntSubsetsIn P₂.P_mem).mpr
-      ⟨hSM, fun t ht => fsDomain_mono hαM hω2M hαSub (hSA.1 ht), hCCCα S hSM hSA⟩⟩
-  have hDeval : ∀ ξ ∈ aleph1In M.carrier,
-      ξ ∈ D ↔ ξ ∈ fsEvalSet M.carrier g (genericSet Pα Gα) := by
-    intro ξ hξ; rw [mem_fsEvalSet, ← hDeq]
-    exact ⟨fun h => let ⟨t, htg, htG⟩ := (hgIff ξ hξ Gα hGα).mp h
-        ⟨hξ, t, htg, (mem_genericSet hGα.toIsFilter.subset).mpr htG⟩,
-      fun ⟨_, t, htg, htG⟩ => (hgIff ξ hξ Gα hGα).mpr
-        ⟨t, htg, (mem_genericSet hGα.toIsFilter.subset).mp htG⟩⟩
-  let UD := ZFSet.sep (fun q =>
-      (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
-      (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
-        ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P
-  have hUDM : UD ∈ M.carrier := b3_fsIter_stage_ud_mem M hBookM hBookFunc hα2 hαIns2 hgCnt
-  have hUDDense : Pα1.IsDense UD := by
-    classical
-    intro w hw
-    let ξ := if α ∈ dom w then apply w α else ∅
-    have hξ1 : ξ ∈ aleph1In M.carrier := by
-      dsimp only [ξ]; split_ifs with h
-      · exact (ZFSet.pair_mem_prod.mp (((mem_fsDomain hα1M).mp hw).2.1
-          (pair_apply_mem ((mem_fsDomain hα1M).mp hw).2.2.1 h))).2
-      · exact h01
-    by_cases hHit : ∃ r ∈ Pα.P, Pα.Le r (restrict w α) ∧ ∃ η ∈ aleph1In M.carrier,
-        FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η
-    · obtain ⟨r, hrPα, hrw, η, hη1, hMem, hInA⟩ := hHit
-      let q := insert (ZFSet.pair α η) r
-      obtain ⟨hrM, hrSub, hrFn, hrFin⟩ := (mem_fsDomain hαM).mp hrPα
-      have hqP : q ∈ Pα1.P := by
-        refine (mem_fsDomain hα1M).mpr ⟨TransitiveModel.insert_mem
-          (TransitiveModel.pair_mem hαM (TransitiveModel.trans hω1M hη1)) hrM,
-          fun z hz => (ZFSet.mem_insert_iff.mp hz).elim
-            (fun h => h ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, hη1⟩)
-            (fun h => let ⟨γ, hγ, ζ, hζ, hE⟩ := ZFSet.mem_prod.mp (hrSub h)
-              hE ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hγ, hζ⟩),
-          ⟨fun z hz => (ZFSet.mem_insert_iff.mp hz).elim (fun h => ⟨α, η, h⟩) (hrFn.1 z),
-           fun γ ζ₁ ζ₂ h1 h2 => by
-            rcases ZFSet.mem_insert_iff.mp h1 with h1' | h1r <;>
-              rcases ZFSet.mem_insert_iff.mp h2 with h2' | h2r
-            · exact (ZFSet.pair_inj.mp (h1'.trans h2'.symm)).2
-            · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h1'
-              exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (hrSub h2r)).1).elim
-            · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h2'
-              exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (hrSub h1r)).1).elim
-            · exact hrFn.2 γ ζ₁ ζ₂ h1r h2r⟩, ?_⟩
-        have hdom : dom q = insert α (dom r) := by
-          ext γ; simp only [mem_dom, ZFSet.mem_insert_iff]
-          exact ⟨fun ⟨ζ, h⟩ => (ZFSet.mem_insert_iff.mp h).elim
-              (fun hE => Or.inl (ZFSet.pair_inj.mp hE).1) (fun h' => Or.inr ⟨ζ, h'⟩),
-            fun h => h.elim (fun hE => hE ▸ ⟨η, ZFSet.mem_insert _ _⟩)
-              (fun ⟨ζ, h'⟩ => ⟨ζ, ZFSet.mem_insert_of_mem _ h'⟩)⟩
-        rw [hdom]; exact isFiniteIn_insert hαM (dom_mem hrM) hrFin
-      have hRestrQ : restrict q α = r := by
-        ext z; constructor
-        · intro hz; obtain ⟨hzq, γ, hγα, ζ, rfl⟩ := mem_restrict.mp hz
-          rcases ZFSet.mem_insert_iff.mp hzq with hEq | hzr
-          · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hEq; exact (ZFSet.mem_irrefl γ hγα).elim
-          · exact hzr
-        · intro hzr; obtain ⟨γ, hγα, ζ, _, rfl⟩ := ZFSet.mem_prod.mp (hrSub hzr)
-          exact mem_restrict.mpr ⟨ZFSet.mem_insert_of_mem _ hzr, γ, hγα, ζ, rfl⟩
-      have hAppQ : apply q α = η :=
-        apply_eq_of_mem ((mem_fsDomain hα1M).mp hqP).2.2.1 (ZFSet.mem_insert _ _)
-      have hqw : Pα1.Le q w := by
-        change ZFSet.pair q w ∈ fsIterLe M.carrier book (insert α α)
-        rw [mem_fsIterLe_iff hα1Sub hα1M]
-        have hrw' := (mem_fsIterLe_iff hαSub hαM).mp hrw
-        have hwFn := ((mem_fsDomain hα1M).mp hw).2.2.1
-        have hqFn := ((mem_fsDomain hα1M).mp hqP).2.2.1
-        refine ⟨hqP, hw, fun γ hγ => ?_, fun γ hγ hG' => ?_⟩
-        · have hγ1 := ((mem_fsDomain_iff_dom_subset hα1M hω2M hα1Sub).mp hw).2 hγ
-          rcases ZFSet.mem_insert_iff.mp hγ1 with rfl | hγα
-          · exact mem_dom.mpr ⟨η, ZFSet.mem_insert _ _⟩
-          · obtain ⟨ζ, hγζ⟩ := mem_dom.mp
-              (hrw'.2.2.1 (dom_restrict ▸ ZFSet.mem_inter.mpr ⟨hγ, hγα⟩))
-            exact mem_dom.mpr ⟨ζ, ZFSet.mem_insert_of_mem _ hγζ⟩
-        · have hγ1 := ((mem_fsDomain_iff_dom_subset hα1M hω2M hα1Sub).mp hw).2 hγ
-          rcases ZFSet.mem_insert_iff.mp hγ1 with rfl | hγα
-          · rw [hRestrQ, hAppQ]
-            have hξEq : ξ = apply w γ := by dsimp only [ξ]; split_ifs; rfl
-            exact hξEq ▸ hMem
-          · have hγSubα : γ ⊆ α := fun δ hδ => (isOrdinal_aleph2In.mem hα2).isTransitive _ hγα hδ
-            have hγrw : γ ∈ dom (restrict w α) := dom_restrict ▸ ZFSet.mem_inter.mpr ⟨hγ, hγα⟩
-            have hγr : γ ∈ dom r := hrw'.2.2.1 hγrw
-            have hγq : γ ∈ dom q := let ⟨ζ, h⟩ := mem_dom.mp hγr
-              mem_dom.mpr ⟨ζ, ZFSet.mem_insert_of_mem _ h⟩
-            rw [← restrict_restrict_of_subset hγSubα, hRestrQ,
-              ← apply_restrict hqFn hγq hγα, hRestrQ, ← apply_restrict hwFn hγ hγα]
-            exact hrw'.2.2.2 γ hγrw hG'
-      exact ⟨q, ZFSet.mem_sep.mpr ⟨hqP, Or.inl ⟨mem_dom.mpr ⟨η, ZFSet.mem_insert _ _⟩,
-        by rw [hRestrQ, hAppQ]; exact hInA⟩⟩, hqw⟩
-    · exact ⟨w, ZFSet.mem_sep.mpr ⟨hw, Or.inr ⟨ξ, hξ1, fun r hr hrw η hη ⟨h1, h2⟩ =>
-        hHit ⟨r, hr, hrw, η, hη, h1, h2⟩⟩⟩, Pα1.le_refl w hw⟩
-  obtain ⟨q, hqGα1, hqUD⟩ := hGα1.meets_dense UD hUDM hUDDense
-  rcases (ZFSet.mem_sep.mp hqUD).2 with ⟨hαq, hInA⟩ | ⟨ξ, hξ1, hFail⟩
-  · have hαζ := pair_apply_mem ((mem_fsDomain hα1M).mp hqGα1.2).2.2.1 hαq
-    have hζ1 : apply q α ∈ aleph1In M.carrier :=
-      (ZFSet.pair_mem_prod.mp (((mem_fsDomain hα1M).mp hqGα1.2).2.1 hαζ)).2
-    have hqrGα : restrict q α ∈ Gα := hRestrGα q hqGα1.1
-    exact ⟨apply q α, (hMemH _).mpr ⟨hζ1, q, hqGα1.1, hαζ⟩,
-      (hDeval (apply q α) hζ1).mpr
-        ((fsInA_iff_forall_generic M hBookM hBookFunc hαIns hgCnt hqrGα.2 hζ1).mp
-          hInA Gα hGα hqrGα)⟩
-  · obtain ⟨η, hηD, hη1, hηξ⟩ := hDDense ξ hξ1
-    obtain ⟨_, _, t₁, ht₁F, ht₁G⟩ := mem_fsEvalRel.mp hηξ
-    obtain ⟨_, t₂, ht₂g, ht₂G⟩ := mem_fsEvalSet.mp ((hDeval η hη1).mp hηD)
-    have ht₁Gα := (mem_genericSet hGα.toIsFilter.subset).mp ht₁G
-    have ht₂Gα := (mem_genericSet hGα.toIsFilter.subset).mp ht₂G
-    have hqrGα : restrict q α ∈ Gα := hRestrGα q hqGα1.1
-    obtain ⟨u, huGα, huq, hut₁⟩ := hGα.toIsFilter.directed hqrGα ht₁Gα
-    obtain ⟨r, hrGα, hru, hrt₂⟩ := hGα.toIsFilter.directed huGα ht₂Gα
-    have hrPα := hGα.toIsFilter.subset hrGα
-    exact (hFail r hrPα (Pα.le_trans hru huq) η hη1
-      ⟨fun w hw hwr => ⟨w, hw, Pα.le_refl w hw, t₁, ht₁F, hGα.toIsFilter.subset ht₁Gα,
-        Pα.le_trans hwr (Pα.le_trans hru hut₁)⟩,
-       fun w hw hwr => ⟨w, hw, Pα.le_refl w hw, t₂, ht₂g, hGα.toIsFilter.subset ht₂Gα,
-        Pα.le_trans hwr hrt₂⟩⟩).elim
+  intro hω2Ins _ _ _ _ _ _
+  exact ((fsFrame M.carrier).stage_filter (hb := hBookM) (hbf := hBookFunc) hα2 hω2Ins hα2 hGood hG
+    _).2.2.2.2.2
 
 /-- Helper: if `ξ ∈ H_α`, then `InTreeBody r_α (fsRndEffTree e_α G_α ξ)`. -/
 private theorem fsRndReal_inTreeBody_aux {eBook bitIdx α GαSet H : ZFSet.{u}}
@@ -1395,7 +1243,7 @@ theorem fsRndReal_mem_cantorRealsIn (M : CTM.{u}) {book eBook bitIdx α : ZFSet.
   have hRαMGα : Rα ∈ MGα := fsEvalRel_mem_ext hSubMGα (apply_mem_codomain hBookFunc hα2) hGαSet
   let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
   obtain ⟨_, hHSub, _, hHUp, hHDir, _⟩ :=
-    b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG
+    fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG
   have hHDense := fsIter_stage_H_meets_dense M hBookM hBookFunc hα2 (hAllGood α hα2) hG
   let r := fsRndReal bitIdx (genericSet P₂ G) α
   have hrMG : r ∈ MG := fsRndReal_mem_ext hSubMG hBitM hBitFunc hα2 hGSetMG

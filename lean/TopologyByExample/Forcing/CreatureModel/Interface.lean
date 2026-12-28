@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.CreatureModel.QSet
-public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 
 /-!
 # Posets which split the graphs of a family of functions
@@ -36,7 +37,7 @@ open CreatureQSet hiding Avoiding
 according to a set of indices. -/
 structure SplittingPoset (M : CTM.{u}) where
   /-- The poset, for a set given by a bookkeeping function and a generic filter. -/
-  E : Described M.carrier
+  E : Iterand.Described M.carrier
   /-- The class of the widths of slaloms. -/
   𝒲 : WidthClass M.carrier
   /-- The class of the bounds of functions. -/

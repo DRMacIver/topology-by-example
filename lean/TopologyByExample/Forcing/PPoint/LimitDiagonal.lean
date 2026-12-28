@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitRelations
+public import TopologyByExample.Forcing.PPoint.LimitColour
 public import TopologyByExample.Forcing.PPoint.Proper
 import TopologyByExample.Forcing.PPoint.Diagonal
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Diagonalization in an intermediate extension

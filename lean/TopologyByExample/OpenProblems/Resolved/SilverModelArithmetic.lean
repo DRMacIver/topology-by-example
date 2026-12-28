@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Counting initial segments inside a transitive model
@@ -105,7 +106,7 @@ theorem ar_pair {P : ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable2 M P) :
         exact ⟨(i, j), triple_mem.mp h, hp⟩
       rintro ⟨⟨i,j⟩, e, h⟩
       exact ⟨_, zfNat_mem_omega i, _, zfNat_mem_omega j, triple_mem.mpr e, h⟩
-    refine ((MeasuredQSet.ar_mem hr).comp hA (f := fun p : ℕ × ℕ ↦ encode p)
+    refine ((RandomGuess.ar_mem hr).comp hA (f := fun p : ℕ × ℕ ↦ encode p)
       Primrec.encode).of_iff fun p ↦ ?_
     exact ⟨fun ⟨_, e, h⟩ ↦ encode_injective e ▸ h, fun h ↦ ⟨p, rfl, h⟩⟩
 

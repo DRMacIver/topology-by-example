@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Density
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Coding tests and branches by antichains
@@ -30,7 +30,7 @@ open TransitiveModel CohenSymmetry
 
 /-- All possible finite positive observations. -/
 abbrev observations (M : Set ZFSet.{u}) [TransitiveModel M] :=
-  nsvFinSubsetsIn M (aleph1In M)
+  finSubsetsIn M (aleph1In M)
 
 /-- The ground set of all possible records, including the stage, input and answer. -/
 def records (M : Set ZFSet.{u}) [TransitiveModel M] :=
@@ -40,30 +40,28 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {s a n k : ZFSet.{u}}
 
 /-- All records form a set in the ground model. -/
 theorem records_mem : records M ∈ M :=
-  prod_mem aleph1In_mem (prod_mem omega_mem (prod_mem omega_mem (nsvFinSubsetsIn_mem aleph1In_mem)))
+  prod_mem aleph1In_mem (prod_mem omega_mem (prod_mem omega_mem (finSubsetsIn_mem aleph1In_mem)))
 
 /-- The possible records can be enumerated using at most ℵ₁ indices. -/
-theorem records_small : Small M (records M) := by
+theorem records_small : SmallIn M (records M) := by
   have h : aleph1In M ∈ M := aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hs := nsvFinSubsetsIn_mem h
+  have hs := finSubsetsIn_mem h
   have hw' := hasInjectionIn_of_subset hw (omega_subset_aleph1In (M := M))
-  have prod {A B : ZFSet.{u}} (ha : A ∈ M) (hb : B ∈ M)
-      (hi : Small M A) (hj : Small M B) : Small M (ZFSet.prod A B) :=
-    hasInjectionIn_prod_of_bounds h isCardinalIn_aleph1In omega_subset_aleph1In ha hb hi hj
-  exact prod h (prod_mem hw (prod_mem hw hs)) (hasInjectionIn_refl h)
-    (prod hw (prod_mem hw hs) hw' (prod hw hs hw'
-      (hasInjectionIn_nsvFinSubsetsIn h h isCardinalIn_aleph1In omega_subset_aleph1In
+  exact smallIn_prod h (prod_mem hw (prod_mem hw hs)) (hasInjectionIn_refl h)
+    (smallIn_prod hw (prod_mem hw hs) hw' (smallIn_prod hw hs hw'
+      (hasInjectionIn_finSubsetsIn h h isCardinalIn_aleph1In omega_subset_aleph1In
         (hasInjectionIn_refl h))))
 
 /-- Finite observations below a stage are available even in the ground model. -/
 theorem observation_mem (ha : a ∈ aleph1In M) (hs : Set.Finite {i | i ∈ s}) (hsa : s ⊆ a) :
     s ∈ observations M := by
   have hsub : s ⊆ aleph1In M := fun i hi ↦ isOrdinal_aleph1In.isTransitive _ ha (hsa hi)
-  obtain ⟨t, ht, hf, he⟩ := realise_finite hs (M := M) (fun _ hi ↦ trans aleph1In_mem (hsub hi))
+  obtain ⟨t, ht, hf, he⟩ := exists_isFiniteIn_of_finite hs (M := M)
+    (fun _ hi ↦ trans aleph1In_mem (hsub hi))
   have heq : t = s := ZFSet.ext he
   subst t
-  exact (mem_nsvFinSubsetsIn aleph1In_mem).mpr ⟨ht, hsub, hf⟩
+  exact (mem_finSubsetsIn aleph1In_mem).mpr ⟨ht, hsub, hf⟩
 
 /-- Construct a record in the ground set. -/
 theorem record_mem (ha : a ∈ aleph1In M) (hn : n ∈ ZFSet.omega) (hk : k ∈ ZFSet.omega)

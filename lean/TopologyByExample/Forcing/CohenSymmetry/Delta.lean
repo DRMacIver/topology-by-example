@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Closure
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countable Δ-systems inside a model of CH
@@ -68,7 +70,7 @@ theorem exists_root (hCH : CHIn M) (hf : f ∈ M)
     (mem_cntSubsetsIn hk).mpr ⟨hRM, fun _ hx ↦ hsub (ZFSet.mem_inter.mp hx).1,
       isCountableIn_of_subset hRM hsm (fun _ hx ↦ (ZFSet.mem_inter.mp hx).1) hcnt⟩
   have hbδ := hd _ hR (fun _ hx ↦ (ZFSet.mem_inter.mp hx).2)
-  refine hb _ _ (graph hbf hR) δ hδ hbδ (fun S _ hpair ↦ ?_)
+  refine hb _ _ (pair_apply_mem_of_isFunc hbf hR) δ hδ hbδ (fun S _ hpair ↦ ?_)
   rw [← apply_eq_of_mem (isFunction_of_isFunc h) hpair]
   exact ⟨fun _ hx ↦ (ZFSet.mem_inter.mp hx).1, fun _ hx hxb ↦
     ZFSet.mem_inter.mpr ⟨hx, (isOrdinal_aleph2In.mem hδ).isTransitive _ hbδ hxb⟩⟩
@@ -89,15 +91,17 @@ private theorem support_bounds (hf : f ∈ M)
     intro i hi
     obtain ⟨hsm, hs, hsc⟩ := (mem_cntSubsetsIn hk).mp (apply_mem_codomain h hi)
     obtain ⟨β, hβ, hb⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hsm hs
-      (small_of_countable hsm hsc)
+      (smallIn_of_isCountableIn hsm hsc)
     exact ⟨β, hβ, fun _ _ hp ↦ apply_eq_of_mem (isFunction_of_isFunc h) hp ▸ hb⟩)
-  exact ⟨b, hbm, hbf, fun i hi ↦ hb _ _ (graph hbf hi) _ (apply_mem_codomain h hi) (graph h hi)⟩
+  exact ⟨b, hbm, hbf, fun i hi ↦
+    hb _ _ (pair_apply_mem_of_isFunc hbf hi) _ (apply_mem_codomain h hi)
+      (pair_apply_mem_of_isFunc h hi)⟩
 
 /-- A countable family of coordinates at each of ω₂ positions has a Δ-system
 of size ω₂ in the model, assuming CH there. Repeated supports are allowed. -/
 theorem countable_delta_system (hCH : CHIn M) (hf : f ∈ M)
     (h : ZFSet.IsFunc (aleph2In M) (cntSubsetsIn M (aleph2In M)) f) :
-    ∃ R ∈ cntSubsetsIn M (aleph2In M), ∃ J ∈ M, J ⊆ aleph2In M ∧ ¬Small M J ∧
+    ∃ R ∈ cntSubsetsIn M (aleph2In M), ∃ J ∈ M, J ⊆ aleph2In M ∧ ¬SmallIn M J ∧
       (∀ i ∈ J, R ⊆ apply f i) ∧ ∀ i ∈ J, ∀ j ∈ J, i ≠ j → apply f i ∩ apply f j = R := by
   let κ := aleph2In M
   have hk : κ ∈ M := aleph2In_mem
@@ -115,24 +119,24 @@ theorem countable_delta_system (hCH : CHIn M) (hf : f ∈ M)
     have hik := hr hi
     obtain ⟨ξ, hξ, rfl⟩ := (range_iff hgf).mp hi
     obtain ⟨_, _, _, _, hp, _⟩ := hg ξ hξ
-    exact (hp _ (apply_mem_codomain h hik) (graph h hik)).1
+    exact (hp _ (apply_mem_codomain h hik) (pair_apply_mem_of_isFunc h hik)).1
   have hsep (ξ η : ZFSet.{u}) (hη : η ∈ κ) (hlt : ξ ∈ η) :
       apply f (apply g ξ) ∩ apply f (apply g η) = R := by
     have hξ := ho.isTransitive η hη hlt
     have hi := apply_mem_codomain hgf hξ
     have hj := apply_mem_codomain hgf hη
     obtain ⟨β, hβ, _, _, hp, hs⟩ := hg η hη
-    have hpet := hp _ (apply_mem_codomain h hj) (graph h hj)
+    have hpet := hp _ (apply_mem_codomain h hj) (pair_apply_mem_of_isFunc h hj)
     ext x
     rw [ZFSet.mem_inter]
     exact ⟨fun hx ↦ hpet.2 x hx.2 ((ho.mem hβ).isTransitive _ (hs _ hlt).2 (hb _ hi hx.1)),
-      fun hx ↦ ⟨hroot _ (mem_ran.mpr ⟨ξ, graph hgf hξ⟩) hx, hpet.1 hx⟩⟩
+      fun hx ↦ ⟨hroot _ (mem_ran.mpr ⟨ξ, pair_apply_mem_of_isFunc hgf hξ⟩) hx, hpet.1 hx⟩⟩
   refine ⟨R, hR, ran g, ran_mem hgm, hr, ?_, hroot, ?_⟩
   · intro hsmall
     obtain ⟨ξ, hξ, hlt⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hgm) hr hsmall
     obtain ⟨β, _, hξβ, hβi, _⟩ := hg ξ hξ
     exact ZFSet.mem_irrefl ξ ((ho.mem hξ).isTransitive _
-      (hlt (mem_ran.mpr ⟨ξ, graph hgf hξ⟩))
+      (hlt (mem_ran.mpr ⟨ξ, pair_apply_mem_of_isFunc hgf hξ⟩))
       ((ho.mem (apply_mem_codomain hgf hξ)).isTransitive _ hβi hξβ))
   intro i hi j hj hne
   obtain ⟨ξ, hξ, rfl⟩ := (range_iff hgf).mp hi

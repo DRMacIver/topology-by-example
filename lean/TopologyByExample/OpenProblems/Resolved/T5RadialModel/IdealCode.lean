@@ -32,9 +32,9 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {I g R C L : ZFSet.{u}}
 
 /-- The finite omissions allowed on each finite support. -/
 def Rules (V : Set ZFSet.{u}) [TransitiveModel V] (I g R : ZFSet.{u}) : Prop :=
-  ∀ t ∈ V, t ∈ R ↔ ∃ u ∈ b3FinSubsetsIn V I, ∃ α ∈ aleph1In V,
+  ∀ t ∈ V, t ∈ R ↔ ∃ u ∈ finSubsetsIn V I, ∃ α ∈ aleph1In V,
     ∃ z ∈ powersetIn V (ZFSet.prod I (aleph1In V)), t = ZFSet.pair u (ZFSet.pair α z) ∧
-    ∃ e ∈ b3FinSubsetsIn V (aleph1In V), ∀ i ∈ I, ∀ x ∈ aleph1In V,
+    ∃ e ∈ finSubsetsIn V (aleph1In V), ∀ i ∈ I, ∀ x ∈ aleph1In V,
       ZFSet.pair i x ∈ z ↔ i ∈ u ∧ (x ∈ e ∨ ZFSet.pair i (ZFSet.pair α x) ∉ g)
 
 /-- The rule table is uniquely determined. -/
@@ -53,10 +53,10 @@ theorem rules_iff (T : ENS.Ladder V) (hr : R ∈ V) :
 
 /-- Description for a fixed pair of tables. -/
 def Order (V : Set ZFSet.{u}) [TransitiveModel V] (I g R C L : ZFSet.{u}) : Prop :=
-  Describes V (ZFSet.prod I (aleph1In V)) (b3FinSubsetsIn V I) R
+  Describes V (ZFSet.prod I (aleph1In V)) (finSubsetsIn V I) R
     (ZFSet.pair (powersetIn V (ZFSet.prod I (aleph1In V))) (ZFSet.pair R (ZFSet.pair I g)))
     (fun t p ↦ ∃ i ∈ I, ∃ x ∈ aleph1In V, t = ZFSet.pair i x ∧
-      ∃ α ∈ aleph1In V, ∃ e ∈ b3FinSubsetsIn V (aleph1In V),
+      ∃ α ∈ aleph1In V, ∃ e ∈ finSubsetsIn V (aleph1In V),
         ∀ y ∈ aleph1In V, ZFSet.pair i y ∈ p → y ∈ e ∨ ZFSet.pair i (ZFSet.pair α y) ∈ g) C L
 
 /-- The description with its tables existentially quantified. -/

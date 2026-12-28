@@ -7,13 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # No partition into `ℵ₁` closed sets with `2^ℵ₁ > 𝔠`
@@ -61,7 +59,7 @@ theorem PartitionPromise.exists_ctm_noPartition_large_power :
     hAll.continuumEqAleph2In hCH hG fun α hα ↦ ⟨α, hα, fun _ h ↦ h, fun hβ K hK ↦
       hs (supplies_promise_addsReal M hκ ho) α hβ K hK⟩,
     hAll.not_powerAleph1EqContinuumIn hCH hG hp, hsl.dominatingNumberEqAleph1In hsub hCH h1,
-    hsl.meagreUniformityEqAleph1In hsub hCH h1, not_closedPartitionIn_of_avoiding
+    hsl.meagreUniformityEqAleph1In hsub hCH h1, BoundedQSet.not_closedPartitionIn_of_avoiding
       ((promiseStages_promiseSpec hκ ho).avoiding hCH hAll hG)⟩
 
 namespace UniverseProfile

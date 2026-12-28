@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelFresh
 public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Assigning and freeing one bit in a Silver product

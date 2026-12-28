@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Decide
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Steps of a fusion
@@ -128,7 +128,7 @@ theorem IsCond.exists_step (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
 theorem IsCond.exists_step_decide (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
     (hT : T ∈ V) (hY : Y ∈ V) (hpV : p ∈ V) (haV : a ∈ V) (ha : a ⊆ aleph1In M)
     (haf : {z | z ∈ a}.Finite) (n : ℕ) : ∃ l₀, ∀ l ≥ l₀, ∀ 𝒟, D.OpenDense V T Y 𝒟 →
-      ∃ q ∈ V, D.Step T Y p a n l q ∧ ∃ L ≥ l, ∀ v ∈ q, lh v = L → cone q v ∈ 𝒟 := by
+      ∃ q ∈ V, D.Step T Y p a n l q ∧ ∃ L ≥ l, ∀ v ∈ q, lh v = L → subtreeAt q v ∈ 𝒟 := by
   obtain ⟨l₀, h⟩ := hp.exists_step hv hMV hT hY hpV haV ha haf (n + 1)
   refine ⟨l₀, fun l hl 𝒟 h𝒟 ↦ ?_⟩
   obtain ⟨r, hrV, hr⟩ := h l hl

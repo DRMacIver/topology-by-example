@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Candidate
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Maximum
-public import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Uniform
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Candidate
 
 /-!
 # Deciding ordinal labels for names

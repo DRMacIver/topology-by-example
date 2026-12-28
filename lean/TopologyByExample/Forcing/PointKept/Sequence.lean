@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Fix
-public import TopologyByExample.Forcing.PointKept.Patch
-public import TopologyByExample.Forcing.PointKept.Cover
+public import TopologyByExample.Forcing.MeasuredQSet.Params
+public import TopologyByExample.Forcing.PointKept.Steps
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of conditions in a submodel
@@ -112,8 +110,8 @@ theorem exists_seq_mem {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
   have hne := hN.nonempty
   have hω := hN.omega
   have hE : ZFSet.prod (D.conds V T Y) H ∈ N := h.env.entry
-  have hp1 := prod_mem_submodel hN.model hω hE
-  have hp2 := prod_mem_submodel hN.model hω hp1
+  have hp1 := PPointLimit.Model.prod_mem hN.model hω hE
+  have hp2 := PPointLimit.Model.prod_mem hN.model hω hp1
   have hf : BDef N fun ρ ↦ (PointKept.env D V T Y H).Fun (ρ 0) := by
     unfold Env.Fun
     dsimp only [PointKept.env]

@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Forcing with a Souslin tree is row preserving
@@ -32,10 +29,10 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
 
 /-- Forcing with a Souslin tree is row preserving. -/
 theorem rowPreserving_souslinTree (hS : S ∈ V) (hT : IsBinarySouslinTreeIn V S) :
-    RowPreserving V (b3SouslinTreePoset S hS hT) := by
-  refine rowPreserving_of_settles
-    (isProperIn_of_hasCCC _ (b3SouslinTreePoset_hasCCC S hS hT)) fun D hD x hx ↦ ?_
-  have hle (s t : ZFSet.{u}) := b3SouslinTreePoset_le_iff hS hT (s := s) (t := t)
+    RowPreserving V (souslinTreePoset S hS hT) := by
+  refine .of_indexed <| IndexedRows.rowPreserving_of_settles
+    (isProperIn_of_hasCCC _ (souslinTreePoset_hasCCC S hS hT)) fun D hD x hx ↦ ?_
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hS hT (s := s) (t := t)
   have hP : Definable2 V (fun i x ↦ ∃ a ∈ S, a ⊆ x ∧ ZFSet.pair a i ∈ D) :=
     DefinablePred.bex_const trans hS ((PureDelta0.subset 0 2).toDefinablePred.and
       (Delta0Pred.pair_mem_const trans nonempty hD 0 1).toDefinable)

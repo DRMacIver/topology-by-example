@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Rows
-import TopologyByExample.Forcing.MeasuredQSet.Narrow
 import TopologyByExample.Forcing.PointKept.OneStep
 
 /-!

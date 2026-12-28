@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Axioms.Independence.PFA
-import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Theorems.BelowMeasurable
 
 /-!
 # A supercompact cardinal gives a measurable cardinal

@@ -1080,6 +1080,11 @@ def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys, case):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
+    # When the library outgrows the budget grid, the fallback dumps the remaining modules into
+    # one unbounded last wave and never considers rejoining, even with enough idle time.
+    for plan in (init_plan, p0, p1, p2):
+        assert plan["chosen_params"]["mode"] == "cp_first_autotune"
+
     # HSFormal rejoins at Wave 6 exactly when its worker is expected to be done by then. Which
     # machine gets the silo, and so whether that happens, depends on the size of the library when
     # the speeds are mixed; with only fast machines it always happens. Vaught never rejoins.
@@ -1129,6 +1134,19 @@ def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
     assert post == {"TopologyByExample.OpenProblems.Solutions"}
     assert pre.isdisjoint(post)
     assert pre | post == set(plan["merge"]["lint_modules"])
+
+
+def test_header_scan_accepts_a_comment_after_module(tmp_path: Path):
+    shards = _load_shards_module()
+    source = b"/- licence -/\nmodule -- a note\n\npublic import Foo.Bar\nimport Baz\n\npublic section\n"
+    assert shards._scan_header_imports(source) == ({"Foo.Bar", "Baz"}, True)
+    assert shards._file_is_lean_module(source)
+    if shards._NATIVE_SCAN_HEADERS is not None:
+        path = tmp_path / "Header.lean"
+        path.write_bytes(source)
+        for want_lines in (False, True):
+            [(imports, _)] = shards._NATIVE_SCAN_HEADERS([str(path)], [want_lines])
+            assert sorted(imports) == ["Baz", "Foo.Bar"]
 
 
 def test_plan_scans_full_root_imports_past_8kb():

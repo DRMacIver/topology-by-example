@@ -5,18 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SplittingTower
+public import TopologyByExample.Forcing.Cardinals.UnderCH
+public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SuppliedRates.Base
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-import TopologyByExample.Forcing.RandomGuess.RealChoice
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import TopologyByExample.Forcing.RandomGuess.Tree
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.RandomGuess.RealChoice
+import TopologyByExample.Forcing.RandomGuess.Submodel
+import TopologyByExample.Forcing.RandomGuess.Tree
 
 /-!
 # A splitting family from good submodels
@@ -89,7 +90,7 @@ private theorem weight_constant_le (A : Set ℕ) (b : Bool) (m k : ℕ) :
 
 /-- For an infinite set there are small tests which contain all strings that are constant on the
 elements of the set from `m` on, for some length. -/
-private theorem exists_test {A : Set ℕ} (hA : A.Infinite) (m : ℕ) :
+theorem exists_test {A : Set ℕ} (hA : A.Infinite) (m : ℕ) :
     ∃ t : List Str, Small 0 m (t, []) ∧ ∃ k : ℕ, ∀ s : Str, s.length = k →
       (∃ b : Bool, ∀ i : ℕ, i ∈ A → m ≤ i → i < k → s[i]? = some b) → s ∈ t := by
   classical
@@ -159,7 +160,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
   have h1 := aleph1In_mem (M := V)
   have hp := powersetIn_mem hω
   have hr := h.mem
-  have h0 : zfNat.{u} 0 ∈ V := nat_mem 0
+  have h0 : zfNat.{u} 0 ∈ V := zfNat_mem 0
   obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
   have hrow {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V) : natSet (row (U δ) 0) ∈
       powersetIn V ZFSet.omega := (mem_powersetIn hω).mpr
@@ -174,7 +175,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
     rw [(h.real δ hδ).2] at hpr
     have hv (n : ℕ) : (∃ q ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat 0) (zfNat n)) q ∈ π ∧
         q ∈ natSet (U δ)) ↔ n ∈ row (U δ) 0 := by
-      simp [exists_nat, hpi, row]
+      simp [exists_mem_omega, hpi, row]
     constructor
     · rintro ⟨w, -, hw, hn⟩
       obtain rfl := hf.2 _ _ _ hw hpr
@@ -207,7 +208,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
   exact ⟨_, hf, hfun, fun δ hδ ↦ apply_eq_of_mem (isFunction_of_isFunc hfun) (hfm.mpr ⟨hδ, rfl⟩)⟩
 
 /-- Infinite sets of natural numbers. -/
-private theorem infinite_iff {A : Set ℕ} : IsInfiniteSubOmega (natSet.{u} A) ↔ A.Infinite := by
+theorem infinite_iff {A : Set ℕ} : IsInfiniteSubOmega (natSet.{u} A) ↔ A.Infinite := by
   rw [Set.infinite_iff_exists_gt]
   refine ⟨fun h n ↦ ?_, fun h ↦ ⟨natSet_subset _, fun n hn ↦ ?_⟩⟩
   · obtain ⟨k, hk, hnk⟩ := h.2 _ (zfNat_mem_omega n)

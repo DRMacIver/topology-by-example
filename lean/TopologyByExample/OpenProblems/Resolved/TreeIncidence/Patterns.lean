@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.EscapeTruth
 public import Mathlib.Data.Set.Finite.Powerset
-import all TopologyByExample.Forcing.CoherentTree.Branches
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.EscapeTruth
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
 
 /-!
 # Finitely many prefixes suffice for compatibility
@@ -27,7 +26,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 open CoherentTree SouslinPair
 

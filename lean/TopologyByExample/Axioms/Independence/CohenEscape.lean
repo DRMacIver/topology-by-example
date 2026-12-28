@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Axioms.Independence.MeagreCovering
 public import TopologyByExample.Forcing.CohenEscape.Bounding
 public import TopologyByExample.Forcing.CohenEscape.Bridge
 public import TopologyByExample.Forcing.CohenEscape.Model
 public import TopologyByExample.Forcing.CohenEscape.Syntax
+public import TopologyByExample.Spaces.PoolExample
 public import TopologyByExample.Spaces.PoolRothberger
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # A joint Cohen hypothesis for stationary escape and large category covering

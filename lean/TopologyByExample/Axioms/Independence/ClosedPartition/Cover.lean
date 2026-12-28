@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
 # A new tree disjoint from countably many trees

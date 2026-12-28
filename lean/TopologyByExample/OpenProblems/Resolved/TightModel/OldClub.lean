@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.ClubAt
+public import TopologyByExample.Forcing.Forces.Truth
 public import TopologyByExample.Forcing.NoNewReals.Base
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ClubAt
 
 /-!
 # Ground witnesses to clubs after small forcing
@@ -65,9 +66,9 @@ theorem old_club (hk : κ ∈ V) (hr : IsRegularUncountableIn V κ)
   have ht : Definable3 V T := by unfold T; zfdef
   obtain ⟨D, hd, hD, h⟩ := club_witnesses hk hr h1 Q.P_mem hm hs ht
   refine ⟨D, hd, hD, fun a ha ↦ hclub.2.2 a (hD.1 ha) (h a ha).1 fun x hx ↦ ?_⟩
-  obtain ⟨y, hy, hxy⟩ := hclub.2.1 x (hr.1.1.isTransitive _ (hD.1 ha) hx)
+  obtain ⟨y, hy, hxy⟩ := hclub.2.1 x (hr.1.1.1.isTransitive _ (hD.1 ha) hx)
   obtain ⟨hyκ, p, hp, hpy⟩ := (he y).mp hy
   obtain ⟨z, hz, hxz, hpz⟩ := (h a ha).2 x hx p (hG.subset hp) ⟨y, hyκ, hxy, hpy⟩
-  exact ⟨z, (he z).mpr ⟨hr.1.1.isTransitive _ (hD.1 ha) hz, p, hp, hpz⟩, hxz, hz⟩
+  exact ⟨z, (he z).mpr ⟨hr.1.1.1.isTransitive _ (hD.1 ha) hz, p, hp, hpz⟩, hxz, hz⟩
 
 end TopologyByExample.Forcing.HighDiamond

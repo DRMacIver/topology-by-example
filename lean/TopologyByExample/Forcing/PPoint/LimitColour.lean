@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.PPoint.LimitDecide
+public import TopologyByExample.Forcing.PPoint.LimitDense
 
 /-!
 # Reduction to one color on a tail of the iteration

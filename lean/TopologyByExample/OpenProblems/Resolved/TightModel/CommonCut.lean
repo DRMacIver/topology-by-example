@@ -64,8 +64,8 @@ theorem common_cut (hm : Merging D.T)
     exact ⟨α, hα, fun _ he ↦ he.symm ▸ h⟩)
   have hw' : ∀ w ∈ W, w ∈ V :=
     fun _ h ↦ trans (level_mem D.tree N.height_mem) (hw _ h)
-  obtain ⟨U, _, _, hU⟩ := CohenSymmetry.realise_finite (M := V) hW hw'
-  have hv : U ∈ b3FinSubsetsIn V (level D.T (Model.height V K)) :=
+  obtain ⟨U, _, _, hU⟩ := exists_isFiniteIn_of_finite (M := V) hW hw'
+  have hv : U ∈ finSubsetsIn V (level D.T (Model.height V K)) :=
     (mem_finSubsetsIn_iff (level_mem D.tree N.height_mem)).mpr
       ⟨fun _ h ↦ hw _ ((hU _).mp h), hW.subset fun _ h ↦ (hU _).mp h⟩
   obtain ⟨γ, hγ, hd⟩ := (D.bare hm).differences N ht' hv ht

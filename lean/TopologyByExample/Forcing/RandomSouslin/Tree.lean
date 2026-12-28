@@ -5,19 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.Souslin.Poset
+import TopologyByExample.Forcing.Cardinals.Cardinality
+import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # The order of a Souslin tree on countable ordinals
 
 Choose a node of each countable height in a Souslin tree. The end-extension order of the chosen
-nodes is a relation on `ω₁`. The predecessors of a point are related to each other; every
+nodes is a transitive relation on `ω₁`. The predecessors of a point are related to each other; every
 unbounded set contains a related pair, and finite sequences of any length without related pairs.
 
 If a ccc extension of a countable transitive model has a Souslin tree, then some condition forces
@@ -52,31 +52,6 @@ section Tree
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}}
 
-/-- The empty sequence is a node of every binary Souslin tree. -/
-theorem IsBinarySouslinTreeIn.empty_mem (hT : IsBinarySouslinTreeIn N S) : ∅ ∈ S := by
-  obtain ⟨t, ht⟩ := (ZFSet.eq_empty_or_nonempty S).resolve_left hT.2.1
-  obtain ⟨α, hα, hf⟩ := hT.1 t ht
-  have hd := dom_eq_of_isFunc hf
-  by_cases h0 : ∅ ∈ α
-  · have := hT.2.2.1 t ht ∅ (hd.symm ▸ h0)
-    convert this
-    ext p
-    simp [ZFSet.mem_sep]
-  · have : α = ∅ := by
-      by_contra hne
-      obtain ⟨x, hx⟩ := (ZFSet.eq_empty_or_nonempty α).resolve_left hne
-      rcases ZFSet.isOrdinal_empty.mem_trichotomous (isOrdinal_aleph1In.mem hα) with h | h | h
-      · exact h0 h
-      · exact hne h.symm
-      · exact ZFSet.notMem_empty _ h
-    subst this
-    have : t = ∅ := by
-      ext p
-      refine ⟨fun hp ↦ ?_, fun hp ↦ (ZFSet.notMem_empty _ hp).elim⟩
-      obtain ⟨a, ha, -⟩ := ZFSet.mem_prod.mp (hf.1 hp)
-      exact (ZFSet.notMem_empty _ ha).elim
-    exact this ▸ ht
-
 /-- Two nodes below a common node are ordered by their heights. -/
 theorem IsBinarySouslinTreeIn.subset_of_subset (hT : IsBinarySouslinTreeIn N S)
     {x y z : ZFSet.{u}} (hx : x ∈ S) (hz : z ∈ S) (hxz : x ⊆ z) (hyz : y ⊆ z)
@@ -88,16 +63,17 @@ theorem IsBinarySouslinTreeIn.subset_of_subset (hT : IsBinarySouslinTreeIn N S)
   obtain ⟨b', hb'⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨b, hp⟩))
   exact (isFunction_of_isFunc hg).2 _ _ _ (hxz hp) (hyz hb') ▸ hb'
 
-/-- A Souslin tree gives a Souslin relation on `ω₁`. -/
+/-- A Souslin tree gives a transitive Souslin relation on `ω₁`. -/
 theorem IsBinarySouslinTreeIn.exists_relation (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
-      IsSouslinRelation N (fun a b ↦ ZFSet.pair a b ∈ R) := by
+      IsSouslinRelation N (fun a b ↦ ZFSet.pair a b ∈ R) ∧
+        ∀ a b c, ZFSet.pair a b ∈ R → ZFSet.pair b c ∈ R → ZFSet.pair a c ∈ R := by
   have hW : aleph1In N ∈ N := aleph1In_mem
   have ho := isOrdinal_aleph1In (M := N)
   obtain ⟨t, ht, htf, hts⟩ := Singular.select_rel hW hS (R := fun α s ↦ dom s = α)
     (((pureDelta0_dom_eq 0 1).toDefinablePred.reindex (fun | 0 => 1 | _ => 0)).of_iff
       fun _ _ ↦ Iff.rfl) fun α hα ↦ by
-      obtain ⟨s, hs, hd, -⟩ := hT.2.2.2.2.1 ∅ hT.empty_mem α hα fun x hx ↦ by
+      obtain ⟨s, hs, hd, -⟩ := hT.2.2.2.2.1 ∅ (empty_mem_souslinTree hT) α hα fun x hx ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hx
         exact (ZFSet.notMem_empty _ hy).elim
       exact ⟨s, hs, hd⟩
@@ -125,7 +101,7 @@ theorem IsBinarySouslinTreeIn.exists_relation (hS : S ∈ N) (hT : IsBinarySousl
       rwa [← apply_eq_of_mem hti hx, ← apply_eq_of_mem hti hy] at h
     · exact fun h ↦ ⟨_, hnS a ha, hn a ha, _, hnS b hb, hn b hb, h⟩
   refine ⟨_, pairSep_mem hQ hW hW, fun p hp ↦ ?_, ⟨fun a b h ↦ ((hR a b).mp h).2.2.1,
-    fun a a' b haa h h' ↦ ?_, fun Y hY hYs hYu ↦ ?_, fun Y hY hYs hYu ↦ ?_⟩⟩
+    fun a a' b haa h h' ↦ ?_, fun Y hY hYs hYu ↦ ?_, fun Y hY hYs hYu ↦ ?_⟩, fun a b c h h' ↦ ?_⟩
   · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   · obtain ⟨ha, hb, -, h1⟩ := (hR _ _).mp h
@@ -258,20 +234,23 @@ theorem IsBinarySouslinTreeIn.exists_relation (hS : S ∈ N) (hT : IsBinarySousl
     obtain ⟨a, ha, h⟩ := key m x hx (fun _ h ↦ h) _ omega_mem_aleph1In
     exact ⟨a, fun i hi ↦ (ha i hi).1, fun i j hij hj ↦ ⟨(h i j hij hj).1, fun h' ↦
       (h i j hij hj).2 ((hR _ _).mp h').2.2.2⟩⟩
+  · obtain ⟨ha, -, h1, h2⟩ := (hR _ _).mp h
+    obtain ⟨-, hc, h3, h4⟩ := (hR _ _).mp h'
+    exact (hR _ _).mpr ⟨ha, hc, (ho.mem hc).isTransitive _ h3 h1, fun _ h ↦ h4 (h2 h)⟩
 
 end Tree
 
 /-! ### The forced relation -/
 
 /-- The properties of a Souslin relation, for a model `T` and `W = ω₁`. -/
-private def Special (T : Set ZFSet.{u}) (R W Fs w : ZFSet.{u}) : Prop :=
+@[expose] def Special (T : Set ZFSet.{u}) (R W Fs w : ZFSet.{u}) : Prop :=
   (∀ b ∈ W, ∀ a ∈ W, ZFSet.pair a b ∈ R → a ∈ b ∧
     ∀ a' ∈ W, a ∈ a' → ZFSet.pair a' b ∈ R → ZFSet.pair a a' ∈ R) ∧
   ∀ Y ∈ T, Y ⊆ W → (∀ γ ∈ W, ∃ ξ ∈ Y, γ ∈ ξ) → (∃ a ∈ Y, ∃ b ∈ Y, ZFSet.pair a b ∈ R) ∧
     ∀ m ∈ w, ∃ s ∈ Fs, ∀ i ∈ m, ∃ a ∈ Y, ZFSet.pair i a ∈ s ∧ ∀ j ∈ m, i ∈ j →
       ∀ b ∈ Y, ZFSet.pair j b ∈ s → a ∈ b ∧ ¬ ZFSet.pair a b ∈ R
 
-private theorem pureFormula_special : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦
+theorem pureFormula_special : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦
     Special T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
   have h1 : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ b ∈ ρ 1, ∀ a ∈ ρ 1, ZFSet.pair a b ∈ ρ 0 →
       a ∈ b ∧ ∀ a' ∈ ρ 1, a ∈ a' → ZFSet.pair a' b ∈ ρ 0 → ZFSet.pair a a' ∈ ρ 0) :=
@@ -290,7 +269,7 @@ private theorem pureFormula_special : PureFormula (fun T (ρ : ℕ → ZFSet.{u}
               (PureDelta0.pair_mem 2 0 7).not))))))))))))
   exact h1.toPureFormula.and (PureFormula.all h2.toPureFormula)
 
-private theorem special_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R : ZFSet.{u}}
+theorem special_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R : ZFSet.{u}}
     (hR : R ⊆ ZFSet.prod (aleph1In N) (aleph1In N)) :
     Special N R (aleph1In N) (finSeqs (aleph1In N)) ZFSet.omega ↔
       IsSouslinRelation N (fun a b ↦ ZFSet.pair a b ∈ R) := by
@@ -304,12 +283,12 @@ private theorem special_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R : ZFSet.{
     have hex (i : ℕ) : ∃ a, i < m → a ∈ Y ∧ ZFSet.pair (zfNat i) a ∈ s ∧ ∀ j ∈ zfNat m,
         zfNat i ∈ j → ∀ b ∈ Y, ZFSet.pair j b ∈ s → a ∈ b ∧ ¬ ZFSet.pair a b ∈ R := by
       by_cases hi : i < m
-      · obtain ⟨a, ha⟩ := h _ ((zfNat_mem_zfNat_iff i m).mpr hi)
+      · obtain ⟨a, ha⟩ := h _ (zfNat_mem_iff.mpr hi)
         exact ⟨a, fun _ ↦ ha⟩
       · exact ⟨∅, fun h ↦ (hi h).elim⟩
     choose a ha using hex
     exact ⟨a, fun i hi ↦ (ha i hi).1, fun i j hij hj ↦ (ha i (by omega)).2.2 _
-      ((zfNat_mem_zfNat_iff j m).mpr hj) ((zfNat_mem_zfNat_iff i j).mpr hij) _ (ha j hj).1
+      (zfNat_mem_iff.mpr hj) (zfNat_mem_iff.mpr hij) _ (ha j hj).1
         (ha j hj).2.1⟩
   · intro h
     refine ⟨fun b _ a _ hab ↦ ⟨h.lt a b hab, fun a' _ haa h' ↦ h.linear a a' b haa hab h'⟩,
@@ -319,27 +298,41 @@ private theorem special_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R : ZFSet.{
     obtain ⟨s, hs, hsa⟩ := exists_finSeq_isFunc m a fun i hi ↦ hYs (ha i hi)
     refine ⟨s, mem_finSeqs.mpr ⟨_, zfNat_mem_omega m, hs⟩, fun i hi ↦ ?_⟩
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hi hm)
-    have hi := (zfNat_mem_zfNat_iff i m).mp hi
+    have hi := zfNat_mem_iff.mp hi
     refine ⟨a i, ha i hi, hsa i hi, fun j hj hij b hb hjb ↦ ?_⟩
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hj hm)
-    have hj := (zfNat_mem_zfNat_iff j m).mp hj
+    have hj := zfNat_mem_iff.mp hj
     rw [← (isFunction_of_isFunc hs).2 _ _ _ (hsa j hj) hjb]
-    exact h i j ((zfNat_mem_zfNat_iff i j).mp hij) hj
+    exact h i j (zfNat_mem_iff.mp hij) hj
 
-/-- If a ccc extension has a Souslin tree, some condition forces a relation decided in the model
-to be a Souslin relation. -/
-theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
+/-- The properties of a transitive Souslin relation, for a model `T` and `W = ω₁`. -/
+private def SpecialT (T : Set ZFSet.{u}) (R W Fs w : ZFSet.{u}) : Prop :=
+  Special T R W Fs w ∧ ∀ a ∈ W, ∀ b ∈ W, ∀ c ∈ W, ZFSet.pair a b ∈ R → ZFSet.pair b c ∈ R →
+    ZFSet.pair a c ∈ R
+
+private theorem pureFormula_specialT : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦
+    SpecialT T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=
+  pureFormula_special.and (PureDelta0.ball 1 (PureDelta0.ball 2 (PureDelta0.ball 3
+    ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 1 0 3).imp
+      (PureDelta0.pair_mem 2 0 3)))))).toPureFormula
+
+/-- If a ccc extension has a Souslin tree, some condition forces a relation decided in the
+model to be a transitive Souslin relation. -/
+theorem exists_forced_transitive_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (hP : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     (h : ExistsBinarySouslinTreeIn (M.extend P hG).carrier) :
     ∃ p₀ ∈ P.P, ∃ E ∈ M.carrier, (∀ z, IsRegularSet P fun p ↦ ZFSet.pair p z ∈ E) ∧
       ∀ G' (hG' : IsGeneric P G'), p₀ ∈ G' →
         IsSouslinRelation (M.extend P hG').carrier
-          (fun a b ↦ ∃ p ∈ G', ZFSet.pair p (ZFSet.pair a b) ∈ E) := by
+          (fun a b ↦ ∃ p ∈ G', ZFSet.pair p (ZFSet.pair a b) ∈ E) ∧
+        ∀ a b c, (∃ p ∈ G', ZFSet.pair p (ZFSet.pair a b) ∈ E) →
+          (∃ p ∈ G', ZFSet.pair p (ZFSet.pair b c) ∈ E) →
+            ∃ p ∈ G', ZFSet.pair p (ZFSet.pair a c) ∈ E := by
   let W := aleph1In M.carrier
   have hW : W ∈ M.carrier := aleph1In_mem
   have hWW : ZFSet.prod W W ∈ M.carrier := prod_mem hW hW
   obtain ⟨S, hS, hT⟩ := h
-  obtain ⟨R, hR, hRs, hRR⟩ := hT.exists_relation hS
+  obtain ⟨R, hR, hRs, hRR, hRt⟩ := hT.exists_relation hS
   obtain ⟨σ, hσ, hσn, rfl⟩ := hR
   let Q (p z : ZFSet.{u}) := z ∈ ZFSet.prod W W ∧ ForcesMem P p (check P.one z) σ
   have hQ : Definable2 M.carrier Q :=
@@ -350,7 +343,7 @@ theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
       z ∈ ZFSet.prod W W ∧ ForcesMem P p (check P.one z) σ := by
     rw [pair_mem_pairSep]
     exact ⟨fun h ↦ h.2.2, fun h ↦ ⟨h.2.1, h.1, h⟩⟩
-  obtain ⟨φ, hφ⟩ := pureFormula_special.{u}
+  obtain ⟨φ, hφ⟩ := pureFormula_specialT.{u}
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => σ | 1 => check P.one W | 2 => check P.one (finSeqs W) | _ => check P.one ZFSet.omega
   have hρ : ∀ i, ρ i ∈ M.carrier := by
@@ -365,13 +358,14 @@ theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
     all_goals exact isName_check P.one_mem_P _
   have hreal (G' : Set ZFSet.{u}) (hG' : IsGeneric P G') :
       Realize (M.extend P hG').carrier φ (val G' ∘ ρ) ↔
-        Special (M.extend P hG').carrier (val G' σ) W (finSeqs W) ZFSet.omega := by
+        SpecialT (M.extend P hG').carrier (val G' σ) W (finSeqs W) ZFSet.omega := by
     refine (hφ _ (M.extend P hG').model.trans _ fun i ↦ ⟨_, hρ i, hρn i, rfl⟩).trans ?_
     simp only [ρ, val_check hG'.one_mem]
   have hw := ccc_aleph1In_eq M P hP hG
   obtain ⟨p₀, hp₀G, hp₀⟩ := (truth_lemma hG φ hρ hρn).mp ((hreal G hG).mpr (by
     have := (special_iff hRs).mpr hRR
-    rwa [hw] at this))
+    rw [hw] at this
+    exact ⟨this, fun a _ b _ c _ ↦ hRt a b c⟩))
   refine ⟨p₀, hG.subset hp₀G, _, hE, fun z ↦ ⟨?_, fun p q hqp h ↦ ?_, fun p hp h ↦ ?_⟩,
     fun G' hG' hp ↦ ?_⟩
   · by_cases hz : z ∈ ZFSet.prod W W
@@ -385,7 +379,7 @@ theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
     exact (hmem p z).mpr ⟨((hmem r z).mp hr).1, .of_dense hp fun q _ hqp ↦ by
       obtain ⟨r, hrq, hr⟩ := h q hqp
       exact ⟨r, hrq.mem_left, hrq, ((hmem r z).mp hr).2⟩⟩
-  · have hS := (hreal G' hG').mp ((truth_lemma hG' φ hρ hρn).mpr ⟨p₀, hp, hp₀⟩)
+  · obtain ⟨hS, hSt⟩ := (hreal G' hG').mp ((truth_lemma hG' φ hρ hρn).mpr ⟨p₀, hp, hp₀⟩)
     have hw := ccc_aleph1In_eq M P hP hG'
     -- only the pairs of countable ordinals matter
     let R := val G' σ ∩ ZFSet.prod W W
@@ -416,7 +410,22 @@ theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
         rw [ht, and_iff_left hz]
         exact exists_congr fun p ↦ and_congr_right fun _ ↦ (hmem _ _).trans (and_iff_right hz)
       · exact ⟨fun ⟨p, _, h⟩ ↦ (hz ((hmem _ _).mp h).1).elim, fun h ↦ (hz h.2).elim⟩
-    rw [he]
-    exact hR'
+    have he' (a b : ZFSet.{u}) : (∃ p ∈ G', ZFSet.pair p (ZFSet.pair a b) ∈
+        ZFSet.pairSep Q P.P (ZFSet.prod W W)) ↔ ZFSet.pair a b ∈ R := iff_of_eq (congrFun₂ he a b)
+    refine ⟨by rw [he]; exact hR', fun a b c h h' ↦ ?_⟩
+    rw [he', ZFSet.mem_inter, ZFSet.pair_mem_prod] at h h' ⊢
+    exact ⟨hSt a h.2.1 b h.2.2 c h'.2.2 h.1 h'.1, h.2.1, h'.2.2⟩
+
+/-- If a ccc extension has a Souslin tree, some condition forces a relation decided in the model
+to be a Souslin relation. -/
+theorem exists_forced_relation (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    (hP : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+    (h : ExistsBinarySouslinTreeIn (M.extend P hG).carrier) :
+    ∃ p₀ ∈ P.P, ∃ E ∈ M.carrier, (∀ z, IsRegularSet P fun p ↦ ZFSet.pair p z ∈ E) ∧
+      ∀ G' (hG' : IsGeneric P G'), p₀ ∈ G' →
+        IsSouslinRelation (M.extend P hG').carrier
+          (fun a b ↦ ∃ p ∈ G', ZFSet.pair p (ZFSet.pair a b) ∈ E) :=
+  let ⟨p₀, hp₀, E, hE, hr, h⟩ := exists_forced_transitive_relation M P hP hG h
+  ⟨p₀, hp₀, E, hE, hr, fun G' hG' hp ↦ (h G' hG' hp).1⟩
 
 end TopologyByExample.Forcing

@@ -6,15 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-public import TopologyByExample.Forcing.QSetIteration.Escape
-public import TopologyByExample.Forcing.QSetIteration.Step
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.NoNew
-import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.SouslinFree.Preserve
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.HechlerIteration.Cond
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Kept
+import TopologyByExample.Forcing.Extension.Decisions
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Catching families of sets with labels
@@ -28,6 +25,14 @@ neighbourhood cover `e`.
 This property is stronger than catching without labels. It is preserved by finite support iterations
 of posets with clustered colourings, posets with linked colourings and labels, and posets which add
 no reals. The posets which make a set of reals a `Q`-set belong to the second class.
+
+* `CatchesLabelled.of_tables`: a generic filter of a poset keeps the property if densely many
+  conditions decide each name in one of two ways.
+* `Clustered.exists_covers_or_bounds`, `Linked.exists_covers_or_bounds`: this holds for the first
+  two kinds of posets.
+* `FSFrame.catchesLabelled_extend_of_succ`, `Book.catchesLabelled_extend_of_succ`: a finite support
+  iteration keeps the property if its successor stages do.
+* `Book.catchesLabelled_extend`: the preservation theorem.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -68,50 +73,50 @@ theorem CatchesLabelled.catches (h : CatchesLabelled W Z F r E N) (hZ : ∅ ∈ 
   exact ⟨ξ, (ZFSet.pair_mem_prod.mp hy).1, hr⟩
 
 /-- The pairs `(i, O)` such that some row with label in the neighbourhood `O` contains `i`. -/
-private noncomputable def code (W Z F I r Y : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def labelCode (W Z F I r Y : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun i O ↦ ∃ ξ ∈ W, ∃ y ∈ Z, ZFSet.pair ξ y ∈ Y ∧ ZFSet.pair ξ i ∈ r ∧
     ∀ n ∈ O, n ∉ y) I F
 
-private theorem code_mem {Y : ZFSet.{u}} (hW : W ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
-    (hr : r ∈ N) (hY : Y ∈ N) : code W Z F I r Y ∈ N :=
+theorem code_mem {Y : ZFSet.{u}} (hW : W ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
+    (hr : r ∈ N) (hY : Y ∈ N) : labelCode W Z F I r Y ∈ N :=
   pairSep_mem (by
     unfold Definable2
-    definable_terms) hI hF
+    zfdef) hI hF
 
 /-- If the countable set `code` belongs to a model in which `E` is caught, then `E` is caught by the
 given set, which need not be in the model. -/
-private theorem CatchesLabelled.of_code (h : CatchesLabelled W Z F r E N) (hW : W ∈ N) (hZ : Z ∈ N)
+theorem CatchesLabelled.of_code (h : CatchesLabelled W Z F r E N) (hW : W ∈ N) (hZ : Z ∈ N)
     (hF : F ∈ N) (hI : I ∈ N) (hr : r ∈ N) (hE : E ∈ N) (hEI : ∀ e ∈ E, e ⊆ I) {Y : ZFSet.{u}}
-    (hY : code W Z F I r Y ∈ N) (hYs : Y ⊆ ZFSet.prod W Z)
+    (hY : labelCode W Z F I r Y ∈ N) (hYs : Y ⊆ ZFSet.prod W Z)
     (hu : ∀ β ∈ W, ∃ ξ y, ZFSet.pair ξ y ∈ Y ∧ β ∈ ξ) : Caught F r E Y := by
   by_contra hno
-  obtain ⟨U, hU⟩ : ∃ U, U = code W Z F I r Y := ⟨_, rfl⟩
+  obtain ⟨U, hU⟩ : ∃ U, U = labelCode W Z F I r Y := ⟨_, rfl⟩
   have hUm {i O : ZFSet.{u}} : ZFSet.pair i O ∈ U ↔ i ∈ I ∧ O ∈ F ∧
       ∃ ξ ∈ W, ∃ y ∈ Z, ZFSet.pair ξ y ∈ Y ∧ ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ O, n ∉ y :=
-    hU ▸ Filling.pair_mem_pairSep
+    hU ▸ pair_mem_pairSep
   rw [← hU] at hY
   let Y' := ZFSet.pairSep (fun ξ y ↦ (∀ i ∈ I, ∀ O ∈ F, ZFSet.pair ξ i ∈ r → (∀ n ∈ O, n ∉ y) →
     ZFSet.pair i O ∈ U) ∧ ¬ ∃ e ∈ E, ∀ O ∈ F, (∀ n ∈ O, n ∉ y) → ∀ i ∈ e, ZFSet.pair i O ∈ U) W Z
   have hY' : Y' ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hW hZ
+    zfdef) hW hZ
   obtain ⟨η, y, hy, e, he, hc⟩ := h Y' hY' (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, y, hξy, hβξ⟩ := hu β hβ
       obtain ⟨hξ, hy⟩ := ZFSet.pair_mem_prod.mp (hYs hξy)
-      refine ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨hξ, hy, fun i hi O hO hr ha ↦
+      refine ⟨ξ, y, pair_mem_pairSep.mpr ⟨hξ, hy, fun i hi O hO hr ha ↦
         hUm.mpr ⟨hi, hO, ξ, hξ, y, hy, hξy, hr, ha⟩, ?_⟩, hβξ⟩
       rintro ⟨e, he, h⟩
       refine hno ⟨ξ, y, hξy, e, he, fun O hO ha i hi ↦ ?_⟩
       obtain ⟨-, -, ξ', -, y', -, h1, h2, h3⟩ := hUm.mp (h O hO ha i hi)
       exact ⟨ξ', y', h1, h2, h3⟩
-  refine (Filling.pair_mem_pairSep.mp hy).2.2.2 ⟨e, he, fun O hO ha i hi ↦ ?_⟩
+  refine (pair_mem_pairSep.mp hy).2.2.2 ⟨e, he, fun O hO ha i hi ↦ ?_⟩
   obtain ⟨ξ, y', h1, h2, h3⟩ := hc O hO ha i hi
-  exact (Filling.pair_mem_pairSep.mp h1).2.2.1 i (hEI e he hi) O hO h2 h3
+  exact (pair_mem_pairSep.mp h1).2.2.1 i (hEI e he hi) O hO h2 h3
 
 /-- An extension without new subsets of `I × F` keeps the property. -/
-private theorem CatchesLabelled.of_no_new {N' : Set ZFSet.{u}} [TransitiveModel N']
+theorem CatchesLabelled.of_no_new {N' : Set ZFSet.{u}} [TransitiveModel N']
     (h : CatchesLabelled W Z F r E N) (hN : N ⊆ N') (hW : W ∈ N) (hZ : Z ∈ N)
     (hF : F ∈ N) (hI : I ∈ N) (hr : r ∈ N) (hE : E ∈ N) (hEI : ∀ e ∈ E, e ⊆ I)
     (hn : ∀ C ∈ N', C ⊆ ZFSet.prod I F → C ∈ N) : CatchesLabelled W Z F r E N' :=
@@ -122,35 +127,87 @@ private theorem CatchesLabelled.of_no_new {N' : Set ZFSet.{u}} [TransitiveModel 
 
 section Table
 
-/-- The condition `q` forces that the set of pairs named by the table `T` catches `E`. -/
-private def CoversAt (W Z F r E R T q : ZFSet.{u}) : Prop :=
-  ∃ η ∈ W, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair η y) ∈ T ∧ ∃ e ∈ E, ∀ O ∈ F, (∀ n ∈ O, n ∉ y) →
-    ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧
-      ∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair ρ (ZFSet.pair ξ y') ∈ T ∧ ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ O, n ∉ y'
+/-- The condition `q` forces that the set of pairs named by the table `T` catches `E`. Here `O` is
+the set of conditions. -/
+@[expose] def LabelCoversAt (O W Z F r E R T q : ZFSet.{u}) : Prop :=
+  ∃ η ∈ W, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair η y) ∈ T ∧ ∃ e ∈ E, ∀ V ∈ F, (∀ n ∈ V, n ∉ y) →
+    ∀ i ∈ e, ∀ q' ∈ O, ZFSet.pair q' q ∈ R → ∃ ρ ∈ O, ZFSet.pair ρ q' ∈ R ∧
+      ∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair ρ (ZFSet.pair ξ y') ∈ T ∧ ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ V, n ∉ y'
 
 /-- The condition `q` forces the indices in the set named by the table `T` to be bounded. -/
-private def BoundsAt (W Z R T q : ZFSet.{u}) : Prop :=
-  ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ∀ y ∈ Z, ZFSet.pair ζ (ZFSet.pair ξ y) ∈ T →
+@[expose] def LabelBoundsAt (O W Z R T q : ZFSet.{u}) : Prop :=
+  ∃ γ ∈ W, ∀ ζ ∈ O, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ∀ y ∈ Z, ZFSet.pair ζ (ZFSet.pair ξ y) ∈ T →
     γ ∉ ξ
 
-variable {R T c : ZFSet.{u}}
+variable {O R T c : ZFSet.{u}}
+
+/-- An extension by a filter `H` in which all sets of pairs have tables keeps the property if
+densely many conditions decide each table. -/
+theorem CatchesLabelled.of_tables {N' : Set ZFSet.{u}} {H : ZFSet.{u}} (hO : O ∈ N) (hR : R ∈ N)
+    (hW : W ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (hr : r ∈ N) (hE : E ∈ N) (hHO : H ⊆ O)
+    (hrefl : ∀ ζ ∈ O, ZFSet.pair ζ ζ ∈ R)
+    (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
+    (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
+    (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D)
+    (htab : ∀ Y ∈ N', ∃ T ∈ N,
+      (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) ∧
+      ∀ i ∈ ZFSet.prod W Z, i ∈ Y ↔ ∃ ζ ∈ H, ZFSet.pair ζ i ∈ T)
+    (h : ∀ T ∈ N, (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) →
+      ∀ η ∈ O, ∃ q ∈ O, ZFSet.pair q η ∈ R ∧
+        (LabelCoversAt O W Z F r E R T q ∨ LabelBoundsAt O W Z R T q)) :
+    CatchesLabelled W Z F r E N' := by
+  intro Y hY hYs hu
+  obtain ⟨T, hT, hTd, hTY⟩ := htab Y hY
+  obtain ⟨q, hqH, hqD⟩ := hgen (ZFSet.sep (fun q ↦
+      LabelCoversAt O W Z F r E R T q ∨ LabelBoundsAt O W Z R T q) O) (sep_mem' hO (by
+      unfold LabelCoversAt LabelBoundsAt
+      zfdef)) fun η hη ↦ by
+    obtain ⟨q, hq, hqη, h⟩ := h T hT hTd η hη
+    exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩, hq, hqη⟩
+  obtain ⟨hqO, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
+  swap
+  · obtain ⟨ξ, y, hξy, hγξ⟩ := hu γ hγ
+    obtain ⟨hξ, hy⟩ := ZFSet.pair_mem_prod.mp (hYs hξy)
+    obtain ⟨p, hp, hpT⟩ := (hTY _ (hYs hξy)).mp hξy
+    obtain ⟨v, hv, hvp, hvq⟩ := hdir p hp q hqH
+    exact (hq _ (hHO hv) hvq ξ hξ y hy (hTd _ _ _ hvp hpT) hγξ).elim
+  obtain ⟨η, hη, y, hy, hqT, e, he, hq⟩ := hq
+  refine ⟨η, y, (hTY _ (ZFSet.pair_mem_prod.mpr ⟨hη, hy⟩)).mpr ⟨q, hqH, hqT⟩, e, he,
+    fun V hV ha i hie ↦ ?_⟩
+  have hiN := trans (trans hE he) hie
+  have hVN := trans hF hV
+  have hqN := trans hO hqO
+  obtain ⟨p, hpH, hpD⟩ := hgen (ZFSet.sep (fun θ ↦
+      (∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair θ (ZFSet.pair ξ y') ∈ T ∧
+        ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ V, n ∉ y') ∨
+      ¬ ∃ ρ ∈ O, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ q ∈ R) O) (sep_mem' hO (by zfdef))
+      fun ζ hζ ↦ by
+    by_cases hcomp : ∃ ρ ∈ O, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ q ∈ R
+    · obtain ⟨ρ, hρ, hρζ, hρq⟩ := hcomp
+      obtain ⟨σ, hσ, hσρ, h2⟩ := hq V hV ha i hie ρ hρ hρq
+      exact ⟨σ, ZFSet.mem_sep.mpr ⟨hσ, .inl h2⟩, hσ, htr _ _ _ hσρ hρζ⟩
+    · exact ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, .inr hcomp⟩, hζ, hrefl ζ hζ⟩
+  rcases (ZFSet.mem_sep.mp hpD).2 with ⟨ξ, hξ, y', hy', h2, h3, h4⟩ | h2
+  · exact ⟨ξ, y', (hTY _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy'⟩)).mpr ⟨p, hpH, h2⟩, h3, h4⟩
+  · obtain ⟨v, hv, hvp, hvq⟩ := hdir p hpH q hqH
+    exact (h2 ⟨_, hHO hv, hvp, hvq⟩).elim
 
 /-- If a condition does not force the indices to be bounded, then the conditions of some colour
 below it name unboundedly many indices. -/
-private theorem exists_colour (hW : W = aleph1In N) (hZ : Z ∈ N) (hR : R ∈ N) (hT : T ∈ N)
-    (hc : c ∈ N) (hcf : ZFSet.IsFunc W ZFSet.omega c) {η : ZFSet.{u}} (hη : η ∈ W)
-    (hno : ¬ BoundsAt W Z R T η) :
-    ∃ n ∈ ZFSet.omega.{u}, ∀ β ∈ W, ∃ ξ ∈ W, β ∈ ξ ∧ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z n ∈ c ∧
+private theorem exists_colour (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z ∈ N) (hR : R ∈ N)
+    (hT : T ∈ N) (hc : c ∈ N) (hcf : ZFSet.IsFunc O ZFSet.omega c) {η : ZFSet.{u}} (hη : η ∈ O)
+    (hno : ¬ LabelBoundsAt O W Z R T η) :
+    ∃ n ∈ ZFSet.omega.{u}, ∀ β ∈ W, ∃ ξ ∈ W, β ∈ ξ ∧ ∃ y ∈ Z, ∃ z ∈ O, ZFSet.pair z n ∈ c ∧
       ZFSet.pair z η ∈ R ∧ ZFSet.pair z (ZFSet.pair ξ y) ∈ T := by
   have hWN : W ∈ N := hW ▸ aleph1In_mem
-  have hηN := trans hWN hη
-  let A := ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z η ∈ R ∧
+  have hηN := trans hO hη
+  let A := ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ∃ z ∈ O, ZFSet.pair z η ∈ R ∧
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W
-  have hA : A ∈ N := sep_mem' hWN (by definable_terms)
-  have hRn : Definable2 N (fun n ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η ∈ R ∧
+  have hA : A ∈ N := sep_mem' hWN (by zfdef)
+  have hRn : Definable2 N (fun n ξ ↦ ∃ y ∈ Z, ∃ z ∈ O, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η ∈ R ∧
       ZFSet.pair z (ZFSet.pair ξ y) ∈ T) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨n, hn, h⟩ := exists_unbounded_piece (N := N) omega_mem isCountableIn_omega hA hRn
     (fun β hβ ↦ by
       by_contra! hb
@@ -164,34 +221,35 @@ private theorem exists_colour (hW : W = aleph1In N) (hZ : Z ∈ N) (hR : R ∈ N
   exact ⟨ξ, (ZFSet.mem_sep.mp hξ).1, hβξ, h⟩
 
 /-- For a clustered colouring, densely many conditions decide the name in one of the two ways. -/
-private theorem Clustered.exists_covers_or_bounds (hW : W = aleph1In N) (hZ : Z ∈ N) (hr : r ∈ N)
-    (hR : R ∈ N) (hT : T ∈ N) (hc : c ∈ N)
+theorem Clustered.exists_covers_or_bounds (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z ∈ N)
+    (hr : r ∈ N) (hR : R ∈ N) (hT : T ∈ N) (hc : c ∈ N)
     (hFb : ∀ O ∈ F, ∃ k ∈ ZFSet.omega.{u}, O ⊆ k)
     (hFs : ∀ y ∈ Z, ∀ k ∈ ZFSet.omega.{u}, k \ y ∈ F)
-    (hrefl : ∀ ζ ∈ W, ZFSet.pair ζ ζ ∈ R)
+    (hrefl : ∀ ζ ∈ O, ZFSet.pair ζ ζ ∈ R)
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
     (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
-    (hcol : Clustered N W R c) (hs : Spined N W I r E) (h : CatchesLabelled W Z F r E N)
-    {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ W) :
-    ∃ q ∈ W, ZFSet.pair q η₀ ∈ R ∧ (CoversAt W Z F r E R T q ∨ BoundsAt W Z R T q) := by
-  by_cases hno : BoundsAt W Z R T η₀
+    (hcol : Clustered N O R c) (hs : Spined N W I r E) (h : CatchesLabelled W Z F r E N)
+    {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ O) :
+    ∃ q ∈ O, ZFSet.pair q η₀ ∈ R ∧
+      (LabelCoversAt O W Z F r E R T q ∨ LabelBoundsAt O W Z R T q) := by
+  by_cases hno : LabelBoundsAt O W Z R T η₀
   · exact ⟨η₀, hη₀, hrefl _ hη₀, .inr hno⟩
-  obtain ⟨n, hn, hu⟩ := exists_colour hW hZ hR hT hc hcol.func hη₀ hno
+  obtain ⟨n, hn, hu⟩ := exists_colour hO hW hZ hR hT hc hcol.func hη₀ hno
   have hWN : W ∈ N := hW ▸ aleph1In_mem
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hηN := trans hWN hη₀
+  have hηN := trans hO hη₀
   have hnN := trans hω hn
-  let A := ZFSet.pairSep (fun ξ y ↦ ∃ z ∈ W, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η₀ ∈ R ∧
+  let A := ZFSet.pairSep (fun ξ y ↦ ∃ z ∈ O, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η₀ ∈ R ∧
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZ
+    zfdef) hWN hZ
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, hξ, hβξ, y, hy, h⟩ := hu β hβ
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
-  obtain ⟨hη, hy, z₀, hz₀, hz₀n, hz₀η, hz₀T⟩ := Filling.pair_mem_pairSep.mp hηy
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
+  obtain ⟨hη, hy, z₀, hz₀, hz₀n, hz₀η, hz₀T⟩ := pair_mem_pairSep.mp hηy
   obtain ⟨σ, hσ, hσf, hσe, hσs⟩ := hs e he
   have hyN := trans hZ hy
   have hσp {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) : ZFSet.pair j (apply σ j) ∈ σ :=
@@ -202,11 +260,11 @@ private theorem Clustered.exists_covers_or_bounds (hW : W = aleph1In N) (hZ : Z 
       ZFSet.pair z (ZFSet.pair ξ y') ∈ T ∧ (∃ i ∈ ran σ, ZFSet.pair j i ∈ σ ∧ ZFSet.pair ξ i ∈ r) ∧
         ∀ m ∈ j, m ∉ y → m ∉ y') := by
     unfold Definable2
-    definable_terms
-  obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable hω hWN hP fun j hj ↦ by
+    zfdef
+  obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable hω hO hP fun j hj ↦ by
     obtain ⟨ξ, y', h1, h2, h3⟩ := hcov _ (hFs y hy j hj) (fun m hm ↦ (ZFSet.mem_sdiff.mp hm).2) _
       (hσe j hj)
-    obtain ⟨hξ, hy', z, hz, h4, -, h5⟩ := Filling.pair_mem_pairSep.mp h1
+    obtain ⟨hξ, hy', z, hz, h4, -, h5⟩ := pair_mem_pairSep.mp h1
     exact ⟨z, hz, h4, ξ, hξ, y', hy', h5, ⟨_, mem_ran.mpr ⟨j, hσp hj⟩, hσp hj, h2⟩,
       fun m hm hmy ↦ h3 m (ZFSet.mem_sdiff.mpr ⟨hm, hmy⟩)⟩
   obtain ⟨q, hq, hqz, hqc⟩ := hcol.cluster z hz hzf n hn z₀ hz₀ hz₀n fun j hj ↦ (hzs j hj).1
@@ -226,17 +284,17 @@ private theorem Clustered.exists_covers_or_bounds (hW : W = aleph1In N) (hZ : Z 
   rwa [(isFunction_of_isFunc hσf).2 _ _ _ (hσp hj) hi']
 
 /-- For a linked colouring, densely many conditions decide the name in one of the two ways. -/
-private theorem Linked.exists_covers_or_bounds {d : EscapeData.{u}} (hd : d.In N)
+theorem Linked.exists_covers_or_bounds {d : EscapeData.{u}} (hd : d.In N)
     (hW : d.W = aleph1In N) {j l : ZFSet.{u}} (hj : j ∈ N) (hJ : IsJoin d j) (hR : R ∈ N)
     (hT : T ∈ N) (hc : c ∈ N) (hl : l ∈ N) (hrefl : ∀ ζ ∈ d.W, ZFSet.pair ζ ζ ∈ R)
     (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
     (hL : Linked d R c l) (h : CatchesLabelled d.W d.Z d.F r E N)
     {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ d.W) :
     ∃ q ∈ d.W, ZFSet.pair q η₀ ∈ R ∧
-      (CoversAt d.W d.Z d.F r E R T q ∨ BoundsAt d.W d.Z R T q) := by
-  by_cases hno : BoundsAt d.W d.Z R T η₀
+      (LabelCoversAt d.W d.W d.Z d.F r E R T q ∨ LabelBoundsAt d.W d.W d.Z R T q) := by
+  by_cases hno : LabelBoundsAt d.W d.W d.Z R T η₀
   · exact ⟨η₀, hη₀, hrefl _ hη₀, .inr hno⟩
-  obtain ⟨n, hn, hu⟩ := exists_colour hW hd.Z hR hT hc hL.colour hη₀ hno
+  obtain ⟨n, hn, hu⟩ := exists_colour hd.W hW hd.Z hR hT hc hL.colour hη₀ hno
   have hWN := hd.W
   have hZN := hd.Z
   have hηN := trans hd.W hη₀
@@ -246,7 +304,7 @@ private theorem Linked.exists_covers_or_bounds {d : EscapeData.{u}} (hd : d.In N
       ZFSet.pair (ZFSet.pair y v) w ∈ j) d.W d.Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZN
+    zfdef) hWN hZN
   obtain ⟨η, w, hηw, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -254,132 +312,79 @@ private theorem Linked.exists_covers_or_bounds {d : EscapeData.{u}} (hd : d.In N
       obtain ⟨v, hv, -⟩ := hL.label.2 z hz
       have hvZ := (ZFSet.pair_mem_prod.mp (hL.label.1 hv)).2
       obtain ⟨w, hw, -⟩ := hJ.func.2 _ (ZFSet.pair_mem_prod.mpr ⟨hy, hvZ⟩)
-      exact ⟨ξ, w, Filling.pair_mem_pairSep.mpr ⟨hξ, (ZFSet.pair_mem_prod.mp (hJ.func.1 hw)).2,
+      exact ⟨ξ, w, pair_mem_pairSep.mpr ⟨hξ, (ZFSet.pair_mem_prod.mp (hJ.func.1 hw)).2,
         z, hz, y, hy, v, hvZ, h1, h2, h3, hv, hw⟩, hβξ⟩
-  obtain ⟨hη, -, q, hq, y, hy, v, hv, hqn, hqη, hqT, hqv, hw⟩ := Filling.pair_mem_pairSep.mp hηw
+  obtain ⟨hη, -, q, hq, y, hy, v, hv, hqn, hqη, hqT, hqv, hw⟩ := pair_mem_pairSep.mp hηw
   refine ⟨q, hq, hqη, .inl ⟨η, hη, y, hy, hqT, e, he, fun O hO ha i hi q' hq' hle ↦ ?_⟩⟩
   obtain ⟨U, hU, hUv, hcomp⟩ := hL.compat q' hq' q hq hle n hn hqn v hv hqv
   obtain ⟨V, hV, hVw, hVr⟩ := hJ.refine y v w hw O hO U hU ha hUv
   obtain ⟨ξ, w', h1, hri, hVw'⟩ := hcov V hV hVw i hi
-  obtain ⟨hξ, -, z, hz, y', hy', v', hv', hzn, -, hzT, hzv, hw'⟩ := Filling.pair_mem_pairSep.mp h1
+  obtain ⟨hξ, -, z, hz, y', hy', v', hv', hzn, -, hzT, hzv, hw'⟩ := pair_mem_pairSep.mp h1
   obtain ⟨hOy', hUv'⟩ := hVr y' v' w' hw' hVw'
   obtain ⟨ρ, hρ, hρq, hρz⟩ := hcomp z hz hzn v' hv' hzv hUv'
   exact ⟨ρ, hρ, hρq, ξ, hξ, y', hy', hTd _ _ _ hρz hzT, hri, hOy'⟩
 
 end Table
 
-namespace Book
+namespace FSFrame
 
-variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
+  {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- A successor stage keeps the property if densely many conditions decide each name. -/
-private theorem catchesLabelled_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
-    (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
-    (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
-    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
-    (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier)
-    (h : ∀ T ∈ (M.extend _ hK).carrier, (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ B.rel hβ (B.res G β) →
-        ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) → ∀ η ∈ aleph1In M.carrier,
-      ∃ q ∈ aleph1In M.carrier, ZFSet.pair q η ∈ B.rel hβ (B.res G β) ∧
-        (CoversAt (aleph1In M.carrier) Z F r E (B.rel hβ (B.res G β)) T q ∨
-          BoundsAt (aleph1In M.carrier) Z (B.rel hβ (B.res G β)) T q)) :
+theorem catchesLabelled_succ {β : ZFSet.{u}} (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
+    (hβ : β ∈ I.L) (hα : insert β β ∈ insert I.L I.L)
+    (hgood : I.Good β (I.le book β) (apply book β)) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf (insert β β) hα) G)
+    (hK : IsGeneric (I.before hb hbf hβ) (I.res G β))
+    (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier) {R : ZFSet.{u}}
+    (hR : R = I.eval (apply book β) (genericSet (I.before hb hbf hβ) (I.res G β)))
+    (h : ∀ T ∈ (M.extend _ hK).carrier,
+      (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) →
+      ∀ η ∈ I.W, ∃ q ∈ I.W, ZFSet.pair q η ∈ R ∧
+        (LabelCoversAt I.W (aleph1In M.carrier) Z F r E R T q ∨
+          LabelBoundsAt I.W (aleph1In M.carrier) Z R T q)) :
     CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier := by
-  intro Y hY hYs hu
-  have hi := B.index_succ hβ
-  have hil := B.index_lt hβ
-  have hsub : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hW := aleph1In_mem (M := M.carrier)
+  subst hR
   have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  obtain ⟨R, hRe⟩ : ∃ R, R = B.rel hβ (B.res G β) := ⟨_, rfl⟩
-  have hR : R ∈ (M.extend _ hK).carrier := hRe ▸
-    fsEvalRel_mem_ext hMN (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
-  obtain ⟨hrefl, -, htr⟩ := (fsIter_isPreorder_iff M B.mem B.func hil (name_mem hβ)).mp hgood.1 _ hK
-  change ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ B.rel hβ (B.res G β) at hrefl
-  change ∀ ξ η ζ, ZFSet.pair ξ η ∈ B.rel hβ (B.res G β) → ZFSet.pair η ζ ∈
-    B.rel hβ (B.res G β) → ZFSet.pair ξ ζ ∈ B.rel hβ (B.res G β) at htr
-  obtain ⟨T, hT, hTd, hTY⟩ := exists_succ_table hβ hgood hG hK (prod_mem hW hZ) hY
-  replace h := h T hT hTd
-  -- Two coordinates of the generic filter have a common extension.
-  have hcommon {p q : ZFSet.{u}} (hp : p ∈ G) (hpd : β ∈ dom p) (hq : q ∈ G) (hqd : β ∈ dom q) :
-      ∃ v ∈ G, β ∈ dom v ∧ apply v β ∈ aleph1In M.carrier ∧
-        ZFSet.pair (apply v β) (apply p β) ∈ B.rel hβ (B.res G β) ∧
-        ZFSet.pair (apply v β) (apply q β) ∈ B.rel hβ (B.res G β) := by
-    obtain ⟨u, hu, hup, huq⟩ := hG.directed hp hq
-    obtain ⟨v, hv, hvd, hvu⟩ := exists_top hβ hG hu
-    have hvK := restrict_mem_res hi hil hsub hG hv
-    exact ⟨v, hv, hvd, (dom_apply hi (hG.subset hv) hvd).1,
-      rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu hup) hpd hvK,
-      rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu huq) hqd hvK⟩
-  rw [← hRe] at h hrefl htr hTd hcommon
-  have hWN := hMN hW
-  have hZN := hMN hZ
-  have hFN := hMN hF
-  obtain ⟨q, hqG, hqd, hqD⟩ := exists_top_mem hβ hG hK (D := ZFSet.sep (fun q ↦
-      CoversAt (aleph1In M.carrier) Z F r E R T q ∨ BoundsAt (aleph1In M.carrier) Z R T q)
-        (aleph1In M.carrier)) (sep_mem' hWN (by
-      unfold CoversAt BoundsAt
-      definable_terms)) fun η hη ↦ by
-    obtain ⟨q, hq, hqη, h⟩ := h η hη
-    exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩, hq, hRe ▸ hqη⟩
-  obtain ⟨hqW, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
-  swap
-  · obtain ⟨ξ, y, hξy, hγξ⟩ := hu γ hγ
-    obtain ⟨hξ, hy⟩ := ZFSet.pair_mem_prod.mp (hYs hξy)
-    obtain ⟨p, hp, hpd, hpT⟩ := (hTY _ (hYs hξy)).mp hξy
-    obtain ⟨v, hv, hvd, hvW, hvp, hvq⟩ := hcommon hp hpd hqG hqd
-    exact (hq _ hvW hvq ξ hξ y hy (hTd _ _ _ hvp hpT) hγξ).elim
-  obtain ⟨η, hη, y, hy, hqT, e, he, hq⟩ := hq
-  refine ⟨η, y, (hTY _ (ZFSet.pair_mem_prod.mpr ⟨hη, hy⟩)).mpr ⟨q, hqG, hqd, hqT⟩, e, he,
-    fun O hO ha i hie ↦ ?_⟩
-  have hiN := trans (trans hE he) hie
-  have hON := trans hFN hO
-  have hqN := trans hWN hqW
-  obtain ⟨p, hpG, hpd, hpD⟩ := exists_top_mem hβ hG hK (D := ZFSet.sep (fun θ ↦
-      (∃ ξ ∈ aleph1In M.carrier, ∃ y' ∈ Z, ZFSet.pair θ (ZFSet.pair ξ y') ∈ T ∧
-        ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ O, n ∉ y') ∨
-      ¬ ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R)
-        (aleph1In M.carrier)) (sep_mem' hWN (by definable_terms)) fun ζ hζ ↦ by
-    rw [← hRe]
-    by_cases hcomp : ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R
-    · obtain ⟨ρ, hρ, hρζ, hρq⟩ := hcomp
-      obtain ⟨σ, hσ, hσρ, h2⟩ := hq O hO ha i hie ρ hρ hρq
-      exact ⟨σ, ZFSet.mem_sep.mpr ⟨hσ, .inl h2⟩, hσ, htr _ _ _ hσρ hρζ⟩
-    · exact ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, .inr hcomp⟩, hζ, hrefl ζ hζ⟩
-  rcases (ZFSet.mem_sep.mp hpD).2 with ⟨ξ, hξ, y', hy', h2, h3, h4⟩ | h2
-  · exact ⟨ξ, y', (hTY _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy'⟩)).mpr ⟨p, hpG, hpd, h2⟩, h3, h4⟩
-  · obtain ⟨v, hv, hvd, hvW, hvp, hvq⟩ := hcommon hpG hpd hqG hqd
-    exact (h2 ⟨_, hvW, hvp, hvq⟩).elim
+  let Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hgood hK
+  obtain ⟨-, hdir, hgen⟩ := I.coord_succ (hβ := hβ) hgood hG hK
+  exact .of_tables (hMN I.W_mem) Q.le_mem (hMN aleph1In_mem) (hMN hZ) (hMN hF) hr hE
+    ZFSet.sep_subset Q.le_refl (fun _ _ _ h h' ↦ Q.le_trans h h') hdir hgen
+    (fun Y hY ↦ I.exists_succ_table hgood hG hK (prod_mem aleph1In_mem hZ) hY) h
 
 /-- A limit with a countable cofinal set keeps the property. -/
-private theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier) (hα : B.Index α)
+theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier)
+    (hα : α ∈ insert I.L I.L) (hccc : HasCCC M.carrier (I.poset book hb hbf α hα))
     (h0 : α ≠ ∅) (hlim : ∀ β ∈ α, insert β β ∈ α) (hK : K ∈ M.carrier)
     (hKc : IsCountableIn M.carrier K) (hKα : K ⊆ α) (hcof : ∀ γ ∈ α, ¬ K ⊆ γ)
-    (hG : IsGeneric (B.poset hα) G)
-    (h : ∀ β, ∀ hβ : β ∈ α, ∀ hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β),
-      CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hK).carrier) :
+    {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf α hα) G)
+    (h : ∀ β, ∀ hβ : β ∈ α,
+      ∀ hK : IsGeneric (I.poset book hb hbf β (I.stage_of_mem hα hβ)) (I.res G β),
+        CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hK).carrier) :
     CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier := by
   intro Y hY hYs hu
-  have hαM := B.index_mem hα
-  have hαo := B.index_ordinal hα
+  have hαM := I.stage_mem hα
+  have hαo := I.ordinal hα
   have hW := aleph1In_mem (M := M.carrier)
   have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG
+  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
   obtain ⟨D, hD, -, hYD⟩ := exists_decisions M _ hG hY (prod_mem hW hZ)
   have hWG := hMG hW
   have hZG := hMG hZ
   have hDG := hMG hD
   have hαG := hMG hαM
-  obtain ⟨g, hg⟩ : ∃ g, g = genericSet (B.poset hα) G := ⟨_, rfl⟩
+  have hIG := hMG I.W_mem
+  obtain ⟨g, hg⟩ : ∃ g, g = genericSet (I.poset book hb hbf α hα) G := ⟨_, rfl⟩
   have hgG : g ∈ (M.extend _ hG).carrier := hg ▸ genericSet_mem_genericExtension _ hG.toIsFilter
   have hgm {p : ZFSet.{u}} : p ∈ g ↔ p ∈ G := hg ▸ mem_genericSet hG.subset
   have hR : Definable2 (M.extend _ hG).carrier (fun β ξ ↦ ∃ p ∈ g,
-      (∀ x ∈ α, ∀ ζ ∈ aleph1In M.carrier, ZFSet.pair x ζ ∈ p → x ∈ β) ∧
+      (∀ x ∈ α, ∀ ζ ∈ I.W, ZFSet.pair x ζ ∈ p → x ∈ β) ∧
         ∃ y ∈ Z, ZFSet.pair p (ZFSet.pair ξ y) ∈ D) := by
     unfold Definable2
-    definable_terms
+    zfdef
   have hA : ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ZFSet.pair ξ y ∈ Y) (aleph1In M.carrier) ∈
-      (M.extend _ hG).carrier := sep_mem' hWG (by definable_terms)
+      (M.extend _ hG).carrier := sep_mem' hWG (by zfdef)
   obtain ⟨β, hβK, hβu⟩ := exists_unbounded_piece (N := (M.extend _ hG).carrier) (hMG hK)
     (hKc.in_larger_model hMG) hA hR (fun β hβ ↦ by
       obtain ⟨ξ, y, hξy, hβξ⟩ := hu β (h1 ▸ hβ)
@@ -387,7 +392,7 @@ private theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier) 
       exact ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, y, hy, hξy⟩, hβξ⟩) (h1.symm ▸ ZFSet.sep_subset) fun ξ hξ ↦ by
       obtain ⟨hξ, y, hy, hξy⟩ := ZFSet.mem_sep.mp hξ
       obtain ⟨p, hp, hpD⟩ := (hYD _ (hYs hξy)).mp hξy
-      obtain ⟨-, hps, -, hpf⟩ := (mem_fsDomain hαM).mp (hG.subset hp)
+      obtain ⟨-, hps, -, hpf⟩ := (I.mem_conds hαM).mp (hG.subset hp)
       obtain ⟨γ, hγ, hpγ⟩ := exists_bound_finite_subset_limit hαo h0 hlim (fun x hx ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hx
         exact (ZFSet.pair_mem_prod.mp (hps hy)).1) hpf
@@ -400,39 +405,195 @@ private theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier) 
       exact ⟨β, hβK, p, hgm.mpr hp, fun x _ ζ _ hx ↦ hγβ (hpγ (mem_dom.mpr ⟨ζ, hx⟩)), y, hy, hpD⟩
   rw [h1] at hβu
   have hβ := hKα hβK
-  have hβi := B.index_of_mem hα hβ
-  have hs := B.subset_of_mem hα hβ
-  have hKβ := res_generic hα hβi hs hG
+  have hβi := I.stage_of_mem hα hβ
+  have hs : β ⊆ α := hαo.isTransitive _ hβ
+  have hKβ := I.iter_generic_restrict hb hbf hα hβi hs hG
   have hMK : M.carrier ⊆ (M.extend _ hKβ).carrier := subset_genericExtension _ hKβ.one_mem
   have hWK := hMK hW
   have hZK := hMK hZ
   have hDK := hMK hD
-  obtain ⟨k, hk⟩ : ∃ k, k = genericSet (B.poset hβi) (B.res G β) := ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ k, k = genericSet (I.poset book hb hbf β hβi) (I.res G β) := ⟨_, rfl⟩
   have hkK : k ∈ (M.extend _ hKβ).carrier := hk ▸ genericSet_mem_genericExtension _ hKβ.toIsFilter
-  have hkm {p : ZFSet.{u}} : p ∈ k ↔ p ∈ B.res G β := hk ▸ mem_genericSet hKβ.subset
+  have hkm {p : ZFSet.{u}} : p ∈ k ↔ p ∈ I.res G β := hk ▸ mem_genericSet hKβ.subset
   let A := ZFSet.pairSep (fun ξ y ↦ ∃ p ∈ k, ZFSet.pair p (ZFSet.pair ξ y) ∈ D)
     (aleph1In M.carrier) Z
   have hA : A ∈ (M.extend _ hKβ).carrier := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWK hZK
+    zfdef) hWK hZK
   have hAY {ξ y : ZFSet.{u}} (h : ZFSet.pair ξ y ∈ A) : ZFSet.pair ξ y ∈ Y := by
-    obtain ⟨hξ, hy, p, hp, hpD⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨hξ, hy, p, hp, hpD⟩ := pair_mem_pairSep.mp h
     exact (hYD _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩)).mpr ⟨p, (hkm.mp hp).1, hpD⟩
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h β hβ hKβ A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun b hb ↦ by
       obtain ⟨ξ, hξ, ⟨p, hp, hpd, y, hy, hpD⟩, hbξ⟩ := hβu b hb
       have hpG := hgm.mp hp
-      have hpβ := (mem_fsDomain_iff_dom_subset (B.index_mem hβi) hαM hs).mpr
+      have hpβ : p ∈ I.conds β := (I.mem_conds_iff (I.stage_mem hβi) hαM hs).mpr
         ⟨hG.subset hpG, fun x hx ↦ by
           obtain ⟨ζ, hx⟩ := mem_dom.mp hx
-          have h := ZFSet.pair_mem_prod.mp (((mem_fsDomain hαM).mp (hG.subset hpG)).2.1 hx)
+          have h := ZFSet.pair_mem_prod.mp (((I.mem_conds hαM).mp (hG.subset hpG)).2.1 hx)
           exact hpd x h.1 ζ h.2 hx⟩
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, p,
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, p,
         hkm.mpr ⟨hpG, hpβ⟩, hpD⟩, hbξ⟩
   refine ⟨η, y, hAY hηy, e, he, fun O hO ha i hi ↦ ?_⟩
   obtain ⟨ξ, y', h1, h2⟩ := hcov O hO ha i hi
   exact ⟨ξ, y', hAY h1, h2⟩
+
+/-- **The induction on the stages.** Suppose that the rows of each `r i` catch the family `E i` of
+subsets of `X` in the ground model, with labels, and that the successor of each stage whose name is
+used keeps this if all stages up to it do. Then the rows catch the families at all stages of a ccc
+iteration. -/
+theorem catchesLabelled_extend_of_succ {ι : Type*} {r E : ι → ZFSet.{u}} {X : ZFSet.{u}}
+    (hccc : ∀ (α : ZFSet.{u}) (hα : α ∈ insert I.L I.L),
+      HasCCC M.carrier (I.poset book hb hbf α hα))
+    (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hX : X ∈ M.carrier)
+    (hXc : IsCountableIn M.carrier (ZFSet.prod X F)) (hr : ∀ i, r i ∈ M.carrier)
+    (hE : ∀ i, E i ∈ M.carrier) (hEX : ∀ i, ∀ e ∈ E i, e ⊆ X)
+    (h : ∀ i, CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) M.carrier)
+    (hsucc : ∀ (β : ZFSet.{u}) (_ : β ∈ I.L), I.Good β (I.le book β) (apply book β) →
+      (∀ γ, γ ⊆ β → ∀ (hγ : γ ∈ insert I.L I.L) (K : Set ZFSet.{u})
+        (hK : IsGeneric (I.poset book hb hbf γ hγ) K) (i : ι),
+          CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hK).carrier) →
+      ∀ (hα : insert β β ∈ insert I.L I.L) (G : Set ZFSet.{u})
+        (hG : IsGeneric (I.poset book hb hbf (insert β β) hα) G) (i : ι),
+          CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hG).carrier)
+    (α : ZFSet.{u}) :
+    ∀ (hα : α ∈ insert I.L I.L) (G : Set ZFSet.{u})
+      (hG : IsGeneric (I.poset book hb hbf α hα) G) (i : ι),
+      CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hG).carrier := by
+  induction α using ZFSet.inductionOn with | _ α ih
+  intro hα G hG i
+  have hαo := I.ordinal hα
+  have hW := aleph1In_mem (M := M.carrier)
+  have hXF := prod_mem hX hF
+  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  by_cases h0 : α = ∅
+  · subst h0
+    exact (h i).of_no_new hMG hW hZ hF hX (hr i) (hE i) (hEX i) fun C hC hCX ↦
+      I.no_new_zero hα hG hXF hC hCX
+  by_cases hlim : ∀ β ∈ α, insert β β ∈ α
+  · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
+    · intro Y hY hYs hu
+      obtain ⟨β, hβ, hK, hC⟩ := I.no_new_limit hα (hccc α hα) h0 hlim omega_mem (fun _ h ↦ h) hno
+        hG hXF hXc (code_mem (hMG hW) (hMG hZ) (hMG hF) (hMG hX) (hMG (hr i)) hY) fun z hz ↦ by
+          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
+      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+      exact (ih β hβ _ _ hK i).of_code (hMK hW) (hMK hZ) (hMK hF) (hMK hX) (hMK (hr i))
+        (hMK (hE i)) (hEX i) hC hYs hu
+    · push Not at hno
+      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
+      exact catchesLabelled_limit hZ hα (hccc α hα) h0 hlim hK hKc hKα hcof hG
+        fun β hβ hK ↦ ih β hβ _ _ hK i
+  · push Not at hlim
+    obtain ⟨β, hβ, hno⟩ := hlim
+    obtain rfl : insert β β = α := by
+      rcases ZFSet.mem_insert_iff.mp (FSCond.succ_mem_insert hαo hβ) with h | h
+      exacts [h, (hno h).elim]
+    have hβL := I.stage_subset hα hβ
+    by_cases hgood : I.Good β (I.le book β) (apply book β)
+    · refine hsucc β hβL hgood (fun γ hγβ hγ ↦ ih γ ?_ hγ) hα G hG i
+      rcases (I.ordinal hγ).mem_trichotomous (hαo.mem hβ) with h | rfl | h
+      exacts [ZFSet.mem_insert_of_mem _ h, hβ, (ZFSet.mem_irrefl _ (hγβ h)).elim]
+    · have hK := I.iter_generic_restrict hb hbf hα (ZFSet.mem_insert_of_mem _ hβL)
+        (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+      exact (ih β hβ _ _ hK i).of_no_new (I.extend_subset hb hbf hα (ZFSet.mem_insert_of_mem _ hβL)
+          (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hK hG rfl) (hMK hW) (hMK hZ) (hMK hF)
+        (hMK hX) (hMK (hr i)) (hMK (hE i)) (hEX i) fun C hC hCX ↦
+          I.no_new_bad (hβ := hβL) hgood hG hK hXF hC hCX
+
+end FSFrame
+
+namespace Book
+
+variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
+
+/-- A successor stage keeps the property if densely many conditions decide each name. -/
+theorem catchesLabelled_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
+    (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
+    (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
+    (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier)
+    (h : ∀ T ∈ (M.extend _ hK).carrier, (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ B.rel hβ (B.res G β) →
+        ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) → ∀ η ∈ aleph1In M.carrier,
+      ∃ q ∈ aleph1In M.carrier, ZFSet.pair q η ∈ B.rel hβ (B.res G β) ∧
+        (LabelCoversAt (aleph1In M.carrier) (aleph1In M.carrier) Z F r E
+            (B.rel hβ (B.res G β)) T q ∨
+          LabelBoundsAt (aleph1In M.carrier) (aleph1In M.carrier) Z (B.rel hβ (B.res G β)) T q)) :
+    CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier :=
+  FSFrame.catchesLabelled_succ (I := fsFrame M.carrier) (hb := B.mem) (hbf := B.func) hZ hF hβ
+    (B.index_succ hβ) hgood hG hK hr hE rfl h
+
+/-- A successor stage which settles all relations with values in `I × F` keeps the property. -/
+theorem catchesLabelled_succ_of_settles (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
+    (hI : I ∈ M.carrier) (hEI : ∀ e ∈ E, e ⊆ I) (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
+    (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
+    (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier)
+    (hS : Settles (M.extend _ hK).carrier (aleph1In M.carrier) (ZFSet.prod I F)
+      (B.rel hβ (B.res G β)))
+    (h : CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hK).carrier) :
+    CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier := by
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  exact h.of_no_new (fsIter_extend_subset B.mem B.func (B.index_succ hβ) (B.index_lt hβ)
+    (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hK hG rfl) (hMK aleph1In_mem) (hMK hZ) (hMK hF)
+      (hMK hI) hr hE hEI fun C hC hCI ↦ no_new_settles hβ hgood hG hK (prod_mem hI hF) hS hC hCI
+
+/-- **The induction on the stages.** Suppose that the rows of each `r i` catch the family `E i` of
+subsets of `I` in the ground model, with labels, and that the successor of each stage whose name is
+used keeps this if all stages up to it do. Then the rows catch the families at all stages. -/
+theorem catchesLabelled_extend_of_succ {ι : Type*} {r E : ι → ZFSet.{u}}
+    (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hI : I ∈ M.carrier)
+    (hIc : IsCountableIn M.carrier (ZFSet.prod I F)) (hr : ∀ i, r i ∈ M.carrier)
+    (hE : ∀ i, E i ∈ M.carrier) (hEI : ∀ i, ∀ e ∈ E i, e ⊆ I)
+    (h : ∀ i, CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) M.carrier)
+    (hsucc : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β →
+      (∀ γ, γ ⊆ β → ∀ hγ : B.Index γ, ∀ K, ∀ hK : IsGeneric (B.poset hγ) K, ∀ i,
+        CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hK).carrier) →
+      ∀ G, ∀ hG : IsGeneric (B.poset (B.index_succ hβ)) G, ∀ i,
+        CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hG).carrier)
+    (α : ZFSet.{u}) :
+    ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G, ∀ i,
+      CatchesLabelled (aleph1In M.carrier) Z F (r i) (E i) (M.extend _ hG).carrier :=
+  FSFrame.catchesLabelled_extend_of_succ (I := fsFrame M.carrier) (hb := B.mem) (hbf := B.func)
+    (fun _ hα ↦ fsIter_hasCCC M B.mem B.func _ hα) hZ hF hI hIc hr hE hEI h
+    (fun β hβ hgood ih _ ↦ hsucc β hβ hgood ih) α
+
+/-- A successor stage keeps the property if its relation has a clustered colouring, or a linked
+colouring with labels, or settles relations with values in `I × F`. -/
+theorem catchesLabelled_succ_of_tempered {d : EscapeData.{u}} (hd : d.In M.carrier)
+    (hW : d.W = aleph1In M.carrier) {j : ZFSet.{u}} (hj : j ∈ M.carrier) (hJ : IsJoin d j)
+    (hFb : ∀ O ∈ d.F, ∃ k ∈ ZFSet.omega.{u}, O ⊆ k)
+    (hFs : ∀ y ∈ d.Z, ∀ k ∈ ZFSet.omega.{u}, k \ y ∈ d.F) (hI : I ∈ M.carrier)
+    (hr : r ∈ M.carrier) (hE : E ∈ M.carrier) (hEI : ∀ e ∈ E, e ⊆ I)
+    (hs : Spined M.carrier (aleph1In M.carrier) I r E) (hβ : β ∈ aleph2In M.carrier)
+    (hgood : B.Good β) (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
+    (hB : (∃ c ∈ (M.extend _ hK).carrier, Clustered (M.extend _ hK).carrier (aleph1In M.carrier)
+        (B.rel hβ (B.res G β)) c) ∨
+      (∃ c ∈ (M.extend _ hK).carrier, ∃ e ∈ (M.extend _ hK).carrier,
+        Linked d (B.rel hβ (B.res G β)) c e) ∨
+      Settles (M.extend _ hK).carrier (aleph1In M.carrier) (ZFSet.prod I d.F)
+        (B.rel hβ (B.res G β)))
+    (h : CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hK).carrier) :
+    CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier := by
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
+  have hR : B.rel hβ (B.res G β) ∈ (M.extend _ hK).carrier :=
+    fsEvalRel_mem_ext hMK (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
+  obtain ⟨hrefl, -, htr⟩ :=
+    (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ) (name_mem hβ)).mp hgood.1 _ hK
+  rcases hB with ⟨c, hc, hcol⟩ | ⟨c, hc, e, he, hL⟩ | hS
+  · exact catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE) fun T hT hTd η hη ↦
+      hcol.exists_covers_or_bounds (hMK aleph1In_mem) h1.symm (hMK hd.Z) (hMK hr) hR hT hc hFb hFs
+        hrefl htr hTd (hs.mono hMK) h hη
+  · refine catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE) fun T hT hTd η hη ↦ ?_
+    have := hL.exists_covers_or_bounds (hd.mono hMK) (hW.trans h1.symm) (hMK hj) hJ hR hT hc he
+      (hW.symm ▸ hrefl) hTd (hW.symm ▸ h) (hW.symm ▸ hη)
+    rwa [hW] at this
+  · exact catchesLabelled_succ_of_settles hd.Z hd.F hI hEI hβ hgood hG hK (hMK hr) (hMK hE) hS h
 
 /-- The relation used at every stage has a clustered colouring, or a linked colouring with labels,
 or settles relations with values in `I`. -/
@@ -456,57 +617,13 @@ theorem catchesLabelled_extend {d : EscapeData.{u}} (hd : d.In M.carrier)
     (hEI : ∀ e ∈ E, e ⊆ I) (hs : Spined M.carrier (aleph1In M.carrier) I r E)
     (h : CatchesLabelled (aleph1In M.carrier) d.Z d.F r E M.carrier) (α : ZFSet.{u}) :
     ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
-      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier := by
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hα G hG
-  have hW1 := aleph1In_mem (M := M.carrier)
-  have hIF := prod_mem hI hd.F
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  -- No new subsets of `I × F` since an earlier stage.
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier, C ⊆ ZFSet.prod I d.F → C ∈ (M.extend _ hK).carrier) :
-      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact (ih β hβ _ _ hK).of_no_new (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ)
-      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI) (hMK hr)
-        (hMK hE) hEI hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact h.of_no_new hMG hW1 hd.Z hd.F hI hr hE hEI fun C hC hCI ↦ no_new_zero hG hIF hC hCI
-  · have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-        ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
-      have hR : B.rel hβ (B.res G β) ∈ (M.extend _ hK).carrier :=
-        fsEvalRel_mem_ext hMK (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
-      obtain ⟨hrefl, -, htr⟩ :=
-        (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ) (name_mem hβ)).mp hgood.1 _ hK
-      have hβc := ih β hm (B.index_lt hβ) _ hK
-      rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | ⟨c, hc, e, he, hL⟩ | hS
-      · exact catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE) fun T hT hTd η hη ↦
-          hcol.exists_covers_or_bounds h1.symm (hMK hd.Z) (hMK hr) hR hT hc hFb hFs hrefl htr hTd
-            (hs.mono hMK) hβc hη
-      · refine catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE)
-          fun T hT hTd η hη ↦ ?_
-        have := hL.exists_covers_or_bounds (hd.mono hMK) (hW.trans h1.symm) (hMK hj) hJ hR hT hc he
-          (hW.symm ▸ hrefl) hTd (hW.symm ▸ hβc) (hW.symm ▸ hη)
-        rwa [hW] at this
-      · exact hnn β hm hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hIF hS hC hCI
-    · exact hnn β hm hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hIF hC hCI
-  · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYs hu
-      obtain ⟨β, hβ, hK, hC⟩ := no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hIF hIc
-        (code_mem (hMG hW1) (hMG hd.Z) (hMG hd.F) (hMG hI) (hMG hr) hY) fun z hz ↦ by
-          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      exact (ih β hβ _ _ hK).of_code (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI) (hMK hr) (hMK hE) hEI
-        hC hYs hu
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact catchesLabelled_limit hd.Z hα h0 hlim hK hKc hKα hcof hG fun β hβ hK ↦ ih β hβ _ _ hK
+      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier :=
+  fun hα G hG ↦ catchesLabelled_extend_of_succ (ι := Unit) hd.Z hd.F hI hIc (fun _ ↦ hr)
+    (fun _ ↦ hE) (fun _ ↦ hEI) (fun _ ↦ h) (fun β hβ hgood ih _ hG _ ↦
+      have hK := res_generic (B.index_succ hβ) (B.index_lt hβ)
+        (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+      catchesLabelled_succ_of_tempered hd hW hj hJ hFb hFs hI hr hE hEI hs hβ hgood hG hK
+        (hB β hβ hgood _ hK) (ih β (fun _ h ↦ h) (B.index_lt hβ) _ hK ())) α hα G hG ()
 
 end Book
 

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.RandomGuess.Submodel
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Points which avoid the narrow slaloms of a submodel

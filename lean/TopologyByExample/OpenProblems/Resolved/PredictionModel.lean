@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.LaverHitting.Model
 import TopologyByExample.Forcing.ProperPreservation.Category
 import Mathlib.Tactic.Linarith
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Miller.Uniformity
+public import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.ProperPreservation.Localize
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Few predictors of binary sequences in the Laver model
@@ -32,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallPrediction
 
-open TransitiveModel PartitionForcing ProperPreservation MillerUniformity
+open TransitiveModel PartitionForcing ProperPreservation BinarySequence
 
 /-- The value of `x` at `i` is not zero. -/
 @[expose] def OneAt (w x i : ZFSet.{u}) : Prop := ∃ v ∈ w, ZFSet.pair i v ∈ x ∧ ∃ u ∈ w, u ∈ v

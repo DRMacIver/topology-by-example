@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Model.Countable
 
 /-!
 # A model of set theory without Grothendieck universes

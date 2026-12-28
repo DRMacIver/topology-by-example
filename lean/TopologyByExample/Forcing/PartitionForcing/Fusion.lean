@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.PartitionForcing.Ray
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Fusion of thin trees
@@ -44,7 +46,7 @@ private theorem Ray.trim (hE : Pool V I R E D) (h : Ray E D T y) (hT : T ∈ V) 
   obtain ⟨s, hs, hts, hsy, a, haD, ha⟩ := h.cones _ (zfNat_mem_omega n) t ht hty
   have haT := (hE.thin a (hE.req _ _ haD)).1
   have hsT := h.branch s hs hsy
-  refine ⟨_, laverSubtree_mem hT (trans hT hsT), ZFSet.sep_subset, a,
+  refine ⟨_, subtreeAt_mem hT (trans hT hsT), ZFSet.sep_subset, a,
     ⟨h.point, fun _ h' ↦ h.sub (ZFSet.mem_sep.mp h').1, ?_, ?_, ?_, ?_, ?_⟩, haD, ?_,
       s, hs, hsy, fun _ h ↦ finSeqs_subset_dom_of_subset hts (hd ▸ h),
       fun v hv ↦ (ZFSet.mem_sep.mp hv).2⟩
@@ -97,7 +99,7 @@ private theorem exists_leave (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V)
     fun i hi hb ↦ hav i hi (hall i hi hb), hl⟩
   rintro rfl
   have huB := h.sub hu
-  obtain ⟨m, hm, -⟩ := node_isFunc huB
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
   obtain ⟨t, ht, hty, hd⟩ := exists_node h.point m
   have := hcomp t (hTr (hray.branch t ht hty))
   exact hny fun _ h ↦ hty (subset_of_comparable huB ht this.symm (hm ▸ hd ▸ fun _ h ↦ h) h)
@@ -356,9 +358,9 @@ private theorem exists_levels (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V
 
 omit [TransitiveModel V] in
 /-- If finitely many trees cover a perfect tree, one of them contains a cone of it. -/
-private theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
+theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
     (hK : K.Finite) (hpre : ∀ S ∈ K, ∀ v ∈ S, ∀ w ∈ rndBinSeqs.{u}, w ⊆ v → w ∈ S)
-    (hc : ∀ u ∈ T, ∃ S ∈ K, u ∈ S) : ∃ S ∈ K, ∃ u ∈ T, sacksSubtree T u ⊆ S := by
+    (hc : ∀ u ∈ T, ∃ S ∈ K, u ∈ S) : ∃ S ∈ K, ∃ u ∈ T, subtreeAt T u ⊆ S := by
   by_contra hno
   push Not at hno
   have key : ∀ K' : Set ZFSet.{u}, K'.Finite → K' ⊆ K → ∃ u ∈ T, ∀ S ∈ K', u ∉ S := by
@@ -369,7 +371,7 @@ private theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSe
       intro hs
       obtain ⟨u, hu, hn⟩ := ih fun _ h ↦ hs (.inr h)
       have h := hno S (hs (.inl rfl)) u hu
-      obtain ⟨v, hv, hvS⟩ : ∃ v ∈ sacksSubtree T u, v ∉ S := by
+      obtain ⟨v, hv, hvS⟩ : ∃ v ∈ subtreeAt T u, v ∉ S := by
         by_contra h'
         push Not at h'
         exact h h'
@@ -388,7 +390,7 @@ private theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSe
 
 /-- The part of a thin tree around one of its nodes is thin. -/
 theorem IsThin.subtree {t : ZFSet.{u}} (h : IsThin V I R T) (ht : t ∈ T) :
-    IsThin V I R (sacksSubtree T t) := by
+    IsThin V I R (subtreeAt T t) := by
   refine ⟨h.1.subtree ht, fun i hi v hv ↦ ?_⟩
   obtain ⟨hvT, hvt | htv⟩ := ZFSet.mem_sep.mp hv
   · obtain ⟨s, hs, hts, hn⟩ := h.2 i hi t ht
@@ -478,7 +480,7 @@ theorem exists_fusion (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V)
       ∃ T' y' a', tri T' y' a' ∈ L (n + 1) ∧ u ⊆ y' ∧ y' ≠ y ∧
         ∀ i ∈ I, RowBranch R i y → ¬RowBranch R i y' := by
     have huB := hsub hu
-    obtain ⟨n, hn, -⟩ := node_isFunc huB
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
     obtain ⟨T, y, a, h, huT⟩ := ((hq u).mp hu).2 n
     obtain ⟨hray, -, -, t, ht, hty, hd, hct⟩ := H.level _ _ _ _ h
     have hut : u ⊆ t := subset_of_comparable huB ht (hct u huT) (hn ▸ hd)
@@ -486,7 +488,7 @@ theorem exists_fusion (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V)
     obtain ⟨T', y', a', hs, hne, hav, h'⟩ := H.leave _ _ _ _ h
     refine ⟨T', y', a', h', ?_, hne, hav⟩
     have hray' := (H.level _ _ _ _ h').1
-    obtain ⟨m, hm, -⟩ := node_isFunc ht
+    obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
     obtain ⟨s, hs', hsy, hsd⟩ := exists_node hray'.point m
     exact fun _ h ↦ hsy (subset_of_comparable ht hs'
       (hct s (hs (hray'.branch s hs' hsy))).symm (hm ▸ hsd ▸ fun _ h ↦ h) (hut h))
@@ -508,14 +510,14 @@ theorem exists_fusion (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V)
         by_contra hno
         push Not at hno
         exact hne (point_eq hp hp' hno).symm
-      obtain ⟨s', hs', hsy', hd⟩ := exists_node hp' (node_isFunc hs).choose
+      obtain ⟨s', hs', hsy', hd⟩ := exists_node hp' (exists_isFunc_of_mem_rndBinSeqs hs).choose
       obtain ⟨v, hv, huv, hsv, hvy⟩ := hext h (hsub hu) hs huy hsy
       obtain ⟨v', hv', huv', hsv', hvy'⟩ := hext h' (hsub hu) hs' huy' hsy'
       refine split_of_incomparable hpre hsub (hsub hu) hv hv' huv huv'
         (fun h ↦ hn fun _ h' ↦ hvy' (h (hsv h'))) fun hvv ↦ hn ?_
       have h₁ : s' ⊆ y := fun _ h ↦ hvy (hvv (hsv' h))
       have h₂ := node_subset (isFunction_of_isFunc hp) hs hsy h₁
-        ((node_isFunc hs).choose_spec.1 ▸ hd ▸ fun _ h ↦ h)
+        ((exists_isFunc_of_mem_rndBinSeqs hs).choose_spec.1 ▸ hd ▸ fun _ h ↦ h)
       exact fun _ h ↦ hsy' (h₂ h)
     · obtain ⟨n, T, y, a, h, huy, T', y', a', h', huy', hne, hav⟩ := hnear u hu
       have key {n T y a} (h : tri T y a ∈ L n) (huy : u ⊆ y) (hb : ¬RowBranch R i y) :

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Examples.TaggedRowsStatement
 public import TopologyByExample.Forcing.Examples.ThinBranchRelations
 public import TopologyByExample.Spaces.PLots
+public import TopologyByExample.Forcing.Ambient.Order
+public import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # Coding ordinal labels and the second uncountable cardinal

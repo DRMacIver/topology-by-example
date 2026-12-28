@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
-public import TopologyByExample.Forcing.RandomKept.Values
-public import TopologyByExample.Forcing.RandomGuess.Merge
-public import TopologyByExample.Forcing.RandomGuess.System
-import all TopologyByExample.Forcing.RandomGuess.MergeTests
-import all TopologyByExample.Forcing.RandomGuess.PureArith
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PointKept.System
+public import TopologyByExample.Forcing.StemForcing.Values
+public import TopologyByExample.Forcing.StringMeasure.Weight
+public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.MeasuredQSet.Arith
+import TopologyByExample.Forcing.RandomGuess.MergeTests
 
 /-!
 # Tests with values and their rates
@@ -41,11 +41,8 @@ open scoped ENNReal
 
 /-! ### The largest narrow width -/
 
-/-- The largest width which is narrow at the place `q` with the exponent `e`. -/
-def width (e q : ℕ) : ℕ := 2 ^ Nat.findGreatest (fun L ↦ L ^ (e + 1) ≤ Num.k q ^ e) (Num.k q)
-
 /-- Narrow widths are the numbers up to the largest one. -/
-theorem narrowAt_iff {e q c : ℕ} : NarrowAt e q c ↔ c ≤ width e q := by
+theorem narrowAt_iff {e q c : ℕ} : NarrowAt e q c ↔ c ≤ PointKept.maxWidth e q := by
   have hk := Num.k_pos q
   constructor
   · rintro ⟨L, h1, h2⟩
@@ -58,12 +55,12 @@ theorem narrowAt_iff {e q c : ℕ} : NarrowAt e q c ↔ c ≤ width e q := by
     exact Nat.findGreatest_spec (P := fun L ↦ L ^ (e + 1) ≤ Num.k q ^ e) (Nat.zero_le _) (by simp)
 
 /-- The largest widths are narrow. -/
-theorem narrow_width (e : ℕ) : Narrow (width e) :=
+theorem narrow_width (e : ℕ) : Narrow (PointKept.maxWidth e) :=
   ⟨e, .of_forall fun _ ↦ narrowAt_iff.mpr le_rfl⟩
 
 /-- Every narrow width is bounded by one of the largest widths. -/
 theorem Narrow.exists_le_width {f : ℕ → ℕ} (hf : Narrow f) (e : ℕ) :
-    ∃ e' ≥ e, ∀ q ≥ e', f q ≤ width e' q := by
+    ∃ e' ≥ e, ∀ q ≥ e', f q ≤ PointKept.maxWidth e' q := by
   obtain ⟨e₁, h⟩ := hf
   obtain ⟨n, hn⟩ := eventually_atTop.mp h
   refine ⟨max e (max e₁ n), le_max_left _ _, fun q hq ↦ narrowAt_iff.mp ((hn q ?_).mono ?_)⟩ <;>
@@ -75,7 +72,7 @@ theorem Narrow.exists_le_width {f : ℕ → ℕ} (hf : Narrow f) (e : ℕ) :
 structure Small (e m : ℕ) (t : Test) : Prop where
   weight : weight {s | s ∈ t.1} ≤ 2⁻¹ ^ m
   level : ∀ q s v, (q, s, v) ∈ t.2 → m ≤ q ∧ v < Num.P q
-  width : ∀ q ≥ e, ∀ w, (fib t q w).encard ≤ width e q
+  width : ∀ q ≥ e, ∀ w, (fib t q w).encard ≤ PointKept.maxWidth e q
 
 /-- The test is bad for the point `a` and the sequence `S` of sets. -/
 def Bad (a : ℕ → Bool) (S : ℕ → Set ℕ) (t : Test) : Prop :=
@@ -156,8 +153,6 @@ private theorem finite_fib (t : Test) (q : ℕ) (w : Str) : (fib t q w).Finite :
   rintro v ⟨s, h, -⟩
   exact ⟨_, h, rfl⟩
 
-private theorem primrec_pow₂ : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 /-- The bound for the weight of a list is arithmetical. -/
 theorem ar_weight_le {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
     Ar 𝒩 fun p : List Str × ℕ ↦ RandomGuess.weight {s | s ∈ p.1} ≤ 2⁻¹ ^ p.2 := by
@@ -166,7 +161,7 @@ theorem ar_weight_le {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
         ∀ i j : ℕ, i < j → j < L.length → ¬ L[i]? = L[j]? := by arith h𝒩
     exact this.of_iff fun L ↦ List.nodup_iff_getElem?_ne_getElem?.symm
   simp only [← le_iff, Le, Set.mem_ofPred_eq]
-  arith h𝒩 [hn, primrec_cost, Primrec.nat_mul, primrec_pow₂]
+  arith h𝒩 [hn, primrec_cost, Primrec.nat_mul, CreatureQSet.Num.primrec_pow]
 
 /-- **Being a small test is arithmetical.** -/
 theorem ar_small {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
@@ -186,10 +181,10 @@ theorem ar_small {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
       ∀ q : ℕ, p.1 ≤ q → ∀ w : Str, ∃ c L : ℕ, HasCard (fib p.2.2 q w) c ∧ c ≤ 2 ^ L ∧
         L ^ (p.1 + 1) ≤ Num.k q ^ p.1 := by
     simp only [hAi, hBi]
-    arith h𝒩 [hA, hB, hP, hk, primrec_pow₂]
+    arith h𝒩 [hA, hB, hP, hk, CreatureQSet.Num.primrec_pow]
   refine this.of_iff fun ⟨e, m, t⟩ ↦ ?_
   have key (q : ℕ) (w : Str) : (∃ c L : ℕ, HasCard (fib t q w) c ∧ c ≤ 2 ^ L ∧
-      L ^ (e + 1) ≤ Num.k q ^ e) ↔ (fib t q w).encard ≤ width e q := by
+      L ^ (e + 1) ≤ Num.k q ^ e) ↔ (fib t q w).encard ≤ PointKept.maxWidth e q := by
     have hf := finite_fib t q w
     have h3 (c : ℕ) : HasCard (fib t q w) c ↔ hf.toFinset.card = c :=
       hasCard_iff fun x ↦ hf.mem_toFinset
@@ -220,7 +215,7 @@ theorem rates_mem (V : Set ZFSet.{u}) [TransitiveModel V] : rates ∈ V := by
   have hp := powersetIn_mem (prod_mem hω hω)
   have hr (e : ℕ) : rate e ∈ V := by
     have h1 := pairSep_mem (P := fun m n ↦ ZFSet.pair (zfNat e) (ZFSet.pair m n) ∈ ρ) (M := V)
-      (by have he : zfNat e ∈ V := nat_mem e; zfdef) hω hω
+      (by have he : zfNat e ∈ V := zfNat_mem e; zfdef) hω hω
     refine Eq.mp (congrArg (· ∈ V) (ZFSet.ext fun z ↦ ?_)) h1
     rw [rate, ZFSet.mem_pairSep, ZFSet.mem_pairSep]
     refine exists_congr fun m ↦ and_congr_right fun hm ↦ exists_congr fun n ↦
@@ -344,7 +339,8 @@ theorem exists_mergesR (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ O ∈ V, �
         have := (hlev q s v hs).1
         omega
       simp [this]
-    · refine (encard_flatMap_le (f := fun p ↦ (t p).2) (c := width e q) (pairs m) fun p hp ↦
+    · refine (encard_flatMap_le (f := fun p ↦ (t p).2) (c :=
+        PointKept.maxWidth e q) (pairs m) fun p hp ↦
         (ht p hp).2.width q (hee.trans hq) w).trans ?_
       refine Nat.cast_le.mpr (le_trans (Nat.mul_le_mul_right _ (hlen.trans ?_)) (he' q hq))
       exact Nat.pow_le_pow_right two_pos (by rw [pow_one]; omega)

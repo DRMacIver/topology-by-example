@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # The forcing with big families preserves closed sets
@@ -98,10 +99,10 @@ private theorem def_stage (hr : r ∈ V) : DefinablePred V (fun ρ ↦
   pdef [STerm.window, h1]
 
 /-- The subsets of the product of the poset with `ω`. -/
-private noncomputable def tables (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+@[expose] noncomputable def tables (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   powersetIn V (ZFSet.prod (fmPoset V).P ZFSet.omega)
 
-private theorem tables_mem : tables V ∈ V :=
+theorem tables_mem : tables V ∈ V :=
   powersetIn_mem (prod_mem (fmPoset V).P_mem omega_mem)
 
 /-- Submodels with a suitable parameter contain the possible results of the steps. -/
@@ -128,7 +129,7 @@ private theorem ev_stage (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tab
 private theorem ev_numbers (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ tables V → ∀ p, cd p ∈ N →
     ∀ k m o, ZFSet.sep (fun x ↦ ∃ d, RealP V d ∧ Stage V r T p (de ℕ x) k m o d)
       ZFSet.omega ∈ N) := by
-  have hF := finSeqs_omega_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have h2 : DefinablePred V (fun ρ ↦ Stage V r (ρ 2) (dp (ρ 3)) (de ℕ (ρ 1)) (de ℕ (ρ 4))
       (de ℕ (ρ 5)) (de (Finset ℕ) (ρ 6)) (dp (ρ 0))) :=
     ((def_stage hr).reindex
@@ -153,7 +154,7 @@ private theorem ev_numbers (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ t
   rw [dp_cd, de_en, de_en, de_en]
 
 /-- The table puts numbers of every row into the set below each condition. -/
-private def Table (V : Set ZFSet.{u}) [TransitiveModel V] (e T : ZFSet.{u}) : Prop :=
+@[expose] def Table (V : Set ZFSet.{u}) [TransitiveModel V] (e T : ZFSet.{u}) : Prop :=
   T ⊆ ZFSet.prod (fmPoset V).P ZFSet.omega ∧ SetTable (fmPoset V) e T
 
 private theorem Table.reach (hT : Table V e T) {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega)
@@ -412,7 +413,7 @@ private theorem exists_reaching {θ : ZFSet.{u}} (hm : Model V θ N) (hP : (fmPo
   exact ⟨t, ht, ((hR l).2.2.2.2 t htP h3 h4 x hx T hT hl hxT hTt).mono hle'⟩
 
 /-- Natural numbers inject into the conditions. -/
-private theorem omega_injects : HasInjectionIn V ZFSet.omega (fmPoset V).P := by
+theorem omega_injects : HasInjectionIn V ZFSet.omega (fmPoset V).P := by
   let c (m : ℕ) : Pre := ⟨{z | z.Nonempty ∧ ∀ a ∈ z, m ≤ a}, {_s | True}⟩
   have hc : PTerm V (fun ρ ↦ c (de ℕ (ρ 0))) := by
     unfold c
@@ -481,7 +482,7 @@ theorem fmPoset_rowPreservingOn (hdir : DirectedRows e r) (hr : r ∈ V) :
   refine ⟨cd q, cd_le hq hp hqo hpo hqp, ⟨cd_mem_P hq hqo, fun E hE hEP hEd v hv ↦ ?_⟩,
     fun D hD hDt v hv ↦ ?_⟩
   · obtain ⟨a, i, haN, -, hai, haP, hva⟩ := key (T := ZFSet.prod E ZFSet.omega)
-      (ProperIteration.prod_mem_submodel hm hE hω) ⟨fun z hz ↦ by
+      (Model.prod_mem hm hE hω) ⟨fun z hz ↦ by
         obtain ⟨a, ha, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hEP ha, hi⟩, fun x hx n hn ↦ by
         obtain ⟨i, hi, hie⟩ := hne.2 n hn

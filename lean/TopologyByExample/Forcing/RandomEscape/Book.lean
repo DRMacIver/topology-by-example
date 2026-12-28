@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Names
+public import TopologyByExample.Forcing.RandomEscape.Relation
+public import TopologyByExample.Forcing.RandomEscape.Strings
 
 /-!
 # The iteration and its changes of coordinates
@@ -23,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomEscape
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 /-- A presentation of the finite-support random iteration. -/
 structure Book (M : CTM.{u}) where

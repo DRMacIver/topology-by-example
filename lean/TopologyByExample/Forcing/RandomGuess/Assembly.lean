@@ -7,19 +7,15 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
-public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
-public import TopologyByExample.Forcing.RandomGuess.Supply
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.TestSystems.Supply
 import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Fatou
-import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
-import TopologyByExample.Forcing.RandomGuess.Uniformity
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # The iteration of coding posets with another iterand
@@ -44,6 +40,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open PartitionTight PPointLimit Encodable IsGround
+open SuppliedRates (Family supplied_iterate)
 open RowHitting (TotallyProper)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ι r O J p₀ : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
@@ -55,7 +52,7 @@ sequences of tests which are needed for the one-step properties. -/
 def Suits (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) (O J p₀ : ZFSet.{u})
     (N : Set ZFSet.{u}) [TransitiveModel N] (z : ZFSet.{u}) : Prop :=
   ∀ θ K, Model N θ K → z ∈ K → (O ∈ K ∧ J ∈ K ∧ primSet ∈ K ∧ p₀ ∈ K) ∧
-    powersetIn N (ZFSet.prod grid (sys V U ∅).A) ∈ K ∧
+    powersetIn N (ZFSet.prod natPairs (sys V U ∅).A) ∈ K ∧
       powersetIn N (ZFSet.prod ZFSet.omega (sys V U ∅).B) ∈ K
 
 /-- There are parameters which consist of a set of the ground model and of the power set of another
@@ -67,7 +64,7 @@ theorem exists_suits (h : IsGround V ι r U) (hO : O ∈ V) (hJ : J ∈ V) (hp :
     omega_mem_aleph1In
   have hi := h.isIn ⟨∅, h0, rfl⟩
   have hω := omega_mem (M := V)
-  let a := ZFSet.prod grid (sys V U ∅).A
+  let a := ZFSet.prod natPairs (sys V U ∅).A
   let b := ZFSet.prod ZFSet.omega (sys V U ∅).B
   have ha : a ∈ V := prod_mem (prod_mem hω hω) hi.A
   have hb : b ∈ V := prod_mem hω hi.B
@@ -99,7 +96,7 @@ def CodeStep (h : IsGround V ι r U) (p₀ : ZFSet.{u}) : Prop :=
   ∀ (N : CTM.{u}) (hVN : V ⊆ N.carrier), Supplied N.carrier (systems V U) →
     ∀ T ∈ systems V U, ∀ (Y : ZFSet.{u}) (hY : Y ∈ N.carrier) (z : ZFSet.{u}),
       (∀ θ K, Model N.carrier θ K → z ∈ K →
-        p₀ ∈ K ∧ powersetIn N.carrier (ZFSet.prod grid T.A) ∈ K) →
+        p₀ ∈ K ∧ powersetIn N.carrier (ZFSet.prod natPairs T.A) ∈ K) →
         OneStep N T (codePoset h hVN hY) z
 
 /-- The one-step property for all systems of the ground model and all suitable parameters. -/
@@ -107,17 +104,12 @@ def SystemSteps (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set �
     (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
   V ⊆ N.carrier → ∀ T ∈ systems V U, ∀ z, Suits V U O J p₀ N.carrier z → OneStep N T Q z
 
-omit [TransitiveModel V] in
-/-- Systems of the ground model belong to larger models. -/
-private theorem isIn_of_subset {T : TestSystem.{u}} {W : Set ZFSet.{u}} (hT : T.IsIn V)
-    (hVW : V ⊆ W) : T.IsIn W :=
-  ⟨hVW hT.A, hVW hT.W, hVW hT.bad, hVW hT.B, hVW hT.U, hVW hT.hit, hVW hT.X, hVW hT.K⟩
-
 /-- Miller forcing has the one-step property for the systems of the ground model. -/
 theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merges O J)
     (N : CTM.{u}) : SystemSteps V U O J p₀ N (millerPoset N.carrier) := by
   intro hVN T hT z hz
-  refine oneStep_miller (isIn_of_subset (h.isIn hT) hVN) (hm T hT) fun {θ K} hK hzK hTK hG ↦ ?_
+  refine oneStep_miller (TestSystem.IsIn.mono (h.isIn hT) hVN) (hm T hT) fun {θ K} hK hzK hTK hG ↦
+    ?_
   obtain ⟨⟨h1, h2, h3, -⟩, h4, -⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2, h4, IsGround.fatouAt hK h3 ⟨δ, hδ, rfl⟩ hTK hG⟩
@@ -126,35 +118,17 @@ theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merg
 theorem steps_totallyProper (h : IsGround V ι r U) {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : SystemSteps V U O J p₀ N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (TestSystem.IsIn.mono (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
-
-/-- The trivial poset is totally proper. -/
-private theorem totallyProper_onePoset (N : Set ZFSet.{u}) [TransitiveModel N] :
-    TotallyProper N (onePoset N) := by
-  intro θ _ _ _ _ K _ _ _ t ht htK
-  refine ⟨t, (onePoset N).le_refl t ht, fun D hD hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, hdt⟩ := hd t ht
-  obtain rfl : d = t := (ZFSet.mem_singleton.mp (hs hdD)).trans (ZFSet.mem_singleton.mp ht).symm
-  exact ⟨d, hdD, htK, hdt⟩
 
 /-- The iterands for decoded trees have the one-step property for the systems of the ground
 model. -/
 theorem supplies_tree_steps {M : CTM.{u}} (h : IsGround V ι r U) {k b : ZFSet.{u}}
     (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
     Supplies (treeSpec M hk hb) (SystemSteps V U O J p₀) :=
-  (treeData M hk).supplies_spec hb fun N hN c g hc hg ↦ by
-    refine steps_totallyProper h ?_
-    change TotallyProper N.carrier
-      (treeStage N.carrier (hN digits_mem) (hN aleph1In_mem) (hN hk) hc hg)
-    by_cases ht : BoundedQSet.IsTask N.carrier (aleph1In M.carrier)
-      (BoundedQSet.treeOf N.carrier (digits M.carrier) (aleph1In M.carrier) k c g)
-    · rw [treeStage_tree ht]
-      exact PartitionQSet.totallyProper_souslinTree _ ht.2
-    · rw [treeStage_one ht]
-      exact totallyProper_onePoset _
+  (PartitionQSet.supplies_tree_totallyProper M hk hb).mono fun _ _ hQ ↦ steps_totallyProper h hQ
 
 /-! ### The iteration -/
 
@@ -171,9 +145,7 @@ structure IsCompanion (M : CTM.{u}) (U : ZFSet.{u} → Set ℕ) (O J p₀ : ZFSe
     (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   steps : Supplies T (SystemSteps M.carrier U O J p₀)
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 variable {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
@@ -184,10 +156,7 @@ theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In 
     (csIterStageQ M (withCodes h hb T) hβ).eval hK =
       (codeDescribed h).stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hd).mpr ⟨h0, h1⟩
-  refine (codeDescribed h).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
+  exact (codeDescribed h).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- The iterands for tasks are coding posets. -/
 theorem supplies_code : Supplies ((codeDescribed h).spec hb) fun N Q ↦
@@ -210,14 +179,11 @@ theorem allPic : AllPic (withCodes h hb T) :=
 theorem small_conditions (hCH : CHIn M.carrier) :
     (csIterPoset M (withCodes h hb T) (ZFSet.mem_insert _ _)).P ⊆
       PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic h hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h' : γ ∈ tasks M b
-  · simp only [withCodes, mix, ite_eq_left h']
-    have hX : codeT.{u} fullTree ⊆ ZFSet.omega := natSet_subset _
-    refine (codeDescribed h).names_small hcc hs (fun x hx ↦ small_trans omega_small (hX hx)) ?_
-    exact hasInjectionIn_of_subset fullTree_mem fun x hx ↦ omega_subset_alephNatIn 1 (hX hx)
-  · simp only [withCodes, mix, ite_eq_right h']
-    exact hT.small γ P hcc hs
+  refine Iterand.small_conditions_of_stage _ ((hT.allPic h hb).aleph2CC hCH)
+    (.mix _ (fun _ _ hcc hs ↦ ?_) hT.small) _ _
+  have hX : codeT.{u} fullTree ⊆ ZFSet.omega := natSet_subset _
+  refine (codeDescribed h).names_small hcc hs (fun x hx ↦ small_trans omega_small (hX hx)) ?_
+  exact hasInjectionIn_of_subset fullTree_mem fun x hx ↦ omega_subset_alephNatIn 1 (hX hx)
 
 /-- **There are good submodels at all stages of the iteration.** -/
 theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.carrier)
@@ -227,21 +193,24 @@ theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.
     Supplied (M.extend _ hG).carrier (systems M.carrier U) := by
   obtain ⟨z₀, hz₀, C, hC, hz⟩ := exists_suits h hO hJ hp
   obtain ⟨F, hF, hFc⟩ := h.exists_systemCodes
-  obtain ⟨g, hg, hgd⟩ := exists_double_systems M.carrier U
   obtain ⟨z₁, hz₁, hzg⟩ := h.exists_param ∅ (empty_mem _)
   have h0 : ∅ ∈ aleph1In M.carrier := isOrdinal_aleph1In.isTransitive.mem_trans ZFSet.omega_zero
     omega_mem_aleph1In
-  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) F O J g z₁ :=
+  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) {(sys M.carrier U ∅).W} F O J
+      (zfNat (encode ([] : List PartitionTight.Str))) z₁ :=
     { set_mem := hF
       coded := hFc
       eq := by rintro _ ⟨δ, hδ, rfl⟩; rfl
       isIn := fun _ hT ↦ h.isIn hT
       isIn' := h.isIn ⟨∅, h0, rfl⟩
+      rates_mem := singleton_mem (h.isIn ⟨∅, h0, rfl⟩).W
       up_mem := hO
       index_mem := hJ
-      merges := hm
-      double_mem := hg
-      double := hgd
+      merges := by
+        rintro _ ⟨δ, hδ, rfl⟩
+        exact hm _ ⟨δ, hδ, rfl⟩
+      test_mem := nil_mem_sys _ _ _
+      test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light _ _ _⟩
       param_mem := hz₁
       good := fun θ N hN hzN ↦ by
         obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN

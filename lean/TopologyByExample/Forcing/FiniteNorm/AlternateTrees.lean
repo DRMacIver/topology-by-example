@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.FiniteNorm
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open CreatureTower CreatureQSet CreatureModel
 
-private theorem exists_pair (hU : ∀ M : CTM.{u}, GCHIn M.carrier →
+theorem exists_pair (hU : ∀ M : CTM.{u}, GCHIn M.carrier →
     Nonempty (UnsplitIteration M (widths M.carrier) (CreatureQSet.Bound M.carrier))) (M : CTM.{u})
     (hGCH : GCHIn M.carrier) : ∃ F : SplittingPoset M, Nonempty (UnsplitIteration M F.𝒲 F.𝓑) := by
   obtain ⟨D⟩ := exists_params (gchIn_implies_chIn hGCH)

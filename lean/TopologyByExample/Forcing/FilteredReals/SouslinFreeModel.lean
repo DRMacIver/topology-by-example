@@ -1,0 +1,124 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.FilteredReals.Internal
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
+import TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
+import TopologyByExample.Forcing.FilteredReals.MildIterations
+import TopologyByExample.Forcing.SouslinFree.Ground
+
+/-!
+# Souslin's hypothesis with a filtration of the reals
+
+Iterate countable posets and Souslin trees with finite supports in `ω₂` steps over the constructible
+universe. In the last model there is no Souslin tree and no uncountable `Q`-set, the first Cohen
+reals remain nonmeagre, and `cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. The subsets of `ω` have a filtration of
+length `ω₂` with countable traces. The iteration is the one of
+`TopologyByExample.Forcing.SouslinFree.Model`, with questions about all finite binary sequences and
+all natural numbers.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel UniverseProfile
+
+/-- There is a model of Souslin's hypothesis without uncountable `Q`-sets in which
+`non(ℳ) = ℵ₁`, `cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`, and in which the subsets of `ω` have a
+filtration of length `ω₂` with countable traces. -/
+theorem exists_ctm_noSouslin_noQSet_tracedFiltration :
+    ∃ N : CTM.{u}, ¬ ExistsBinarySouslinTreeIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
+      MeagreUniformityEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
+      TracedFiltrationIn N.carrier := by
+  obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
+  have hCH := gchIn_implies_chIn hGCH
+  let d := plainData M.carrier
+  let I : ZFSet.{u} := rndBinSeqs ∪ ZFSet.omega
+  have hW := aleph1In_mem (M := M.carrier)
+  have hS := rndBinSeqs_mem (M := M.carrier)
+  have hSc := isCountableIn_rndBinSeqs (M := M.carrier)
+  have hI : I ∈ M.carrier := union_mem hS omega_mem
+  have hIc : IsCountableIn M.carrier I :=
+    isCountableIn_union hS omega_mem hSc isCountableIn_omega
+  have hSI : rndBinSeqs.{u} ⊆ I := fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
+  have hωI : ZFSet.omega.{u} ⊆ I := fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
+  have hd : d.In M.carrier := plainData_in
+  have h1W : ({∅} : ZFSet.{u}) ⊆ aleph1In M.carrier := fun x hx ↦
+    (ZFSet.mem_singleton.mp hx) ▸ omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
+  obtain ⟨B, hBn, hBr⟩ := Book.exists_nice (d := d)
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH True (by
+      simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+      exact ⟨hW, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, empty_mem _, prod_mem hW hI⟩)
+  have hready : B.Ready d I True :=
+    { data := hd
+      index := rfl
+      small := hasInjectionIn_of_subset hd.Z h1W
+      zero_label := ZFSet.mem_singleton.mpr rfl
+      zero_finite := ZFSet.mem_singleton.mpr rfl
+      questions := hI
+      returns := Book.Returns.values hBr }
+  have hmild (J : ZFSet.{u}) (hJ : J ⊆ I) : B.Mild J := fun β hβ hg K hK ↦ by
+    obtain ⟨c, hc, e, -, -, h⟩ := hBn β hβ hg K hK
+    exact h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) fun h ↦ Settles.of_subset h.2 hJ
+  let P := B.poset B.index_top
+  have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
+  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  let N := M.extend P hG
+  have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
+  have h0 : ∅ ∈ aleph2In M.carrier := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
+  have hcatch {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
+      (hK : IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ)) {r E : ZFSet.{u}}
+      (hE : ∀ e ∈ E, e ⊆ rndBinSeqs) (hr : r ∈ (M.extend _ hK).carrier)
+      (h : Catches (aleph1In (M.extend _ hK).carrier) r E (M.extend _ hK).carrier) :
+      Catches (aleph1In (M.extend _ hK).carrier) r E N.carrier := by
+    rw [B.aleph1_stage] at h ⊢
+    exact Book.catches_extend hS hSc (hmild _ hSI) hE (B.index_lt hγ) hK hr h _
+      (isOrdinal_aleph2In.isTransitive _ hγ) B.index_top G hG rfl
+  have h0s := isOrdinal_aleph2In.isTransitive _ h0
+  have hK := Book.res_generic B.index_top (B.index_lt h0) h0s hG
+  have hnon : MeagreUniformityEqAleph1In N.carrier :=
+    meagreUniformityEqAleph1In_of_catches (B.chIn_stage hCH h0 hK)
+      (Book.extend_mono B.index_top (B.index_lt h0) h0s hG hK)
+      ((B.aleph1_stage B.index_top hG).trans (B.aleph1_stage _ hK).symm)
+      fun r hr ↦ hcatch h0 hK (fun _ ↦ subset_of_mem_cones) hr
+  have hQ : ¬ ExistsQSetIn N.carrier := Book.not_existsQSetIn_of_keepsSpined hCH hG
+    fun γ hγ hK r hr E _ hE _ ↦ hcatch hγ hK hE hr
+  obtain ⟨hc, hp⟩ := hready.cardinals hGCH hG
+  exact ⟨N, hready.not_existsBinarySouslinTreeIn trivial hIc hG, hQ, hnon,
+    hready.not_meagreCoveringEqAleph1In hG, hc, hp,
+    Book.tracedFiltrationIn hCH (hmild _ hωI) hG⟩
+
+/-- The profile with `𝔰 = 𝔟 = non(ℳ) = ℵ₁`, `𝔡 = cov(ℳ) = 2^ℵ₁ = 𝔠 = ℵ₂`, Souslin's hypothesis and
+no uncountable `Q`-set, together with a filtration of the reals of length `ω₂` with countable
+traces. -/
+theorem UniverseProfile.exists_noSouslin_cohen_tracedFiltration : ∃ N : CTM.{u},
+    (withoutTree false true false true true false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ TracedFiltrationIn N.carrier := by
+  obtain ⟨M, hST, hQ, hn, hcov, hc, hp, hA⟩ := exists_ctm_noSouslin_noQSet_tracedFiltration.{u}
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hs := meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn
+  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
+  have hd : ¬ DominatingNumberEqAleph1In M.carrier := fun h ↦ hcov
+    (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In h)
+  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨M, holds_withoutTree ?_ hST hQ, hc, hA⟩
+  constructor <;> simp [withoutTree, withTree, *]
+
+end TopologyByExample.Forcing

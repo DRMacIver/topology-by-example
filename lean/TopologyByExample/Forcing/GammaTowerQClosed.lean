@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.CantorTreeCoding
+public import TopologyByExample.Forcing.Principles.CantorTrees
 
 /-!
 # Closed sets as bodies of binary trees

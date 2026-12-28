@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Avoid
+public import TopologyByExample.Forcing.Mathias.CoidealAvoid
 public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.CreatureQSet.Class
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Localization along a generic set and sparse agreement
@@ -30,6 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PartitionForcing ProperPreservation CreatureQSet
+open Filling (pairSep_subset)
 
 /-- The set `j` is the least element of `T` after `k`. -/
 @[expose] def Next (T k j : ZFSet.{u}) : Prop := j ∈ T ∧ k ∈ j ∧ ∀ i ∈ T, k ∈ i → j ⊆ i
@@ -77,24 +79,6 @@ theorem CapturesAlong.of_localizesIn {L V W : Set ZFSet.{u}} [TransitiveModel L]
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hFs hm)).2
   exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (zfNat_subset_iff.mp hmj'))
 
-/-- Localization in the sense of the Laver property. -/
-theorem CapturesAlong.of_localizes {L V W : Set ZFSet.{u}} [TransitiveModel L]
-    {T : ZFSet.{u}} (h : Localizes L V W) (hT : IsInfiniteSubOmega T) :
-    CapturesAlong L V W T := by
-  obtain ⟨γ, hγ⟩ : ∃ γ, Width L (fun n ↦ n + 1) γ :=
-    exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
-      ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
-  exact .of_localizesIn (𝒲 := ⟨fun _ ↦ True, fun hc hg h1 _ ↦
-      let ⟨r, ρ, h1, h2, h3, h4⟩ := hc.exists_root hg h1
-      ⟨r, ρ, h1, h2, h3, trivial, h4⟩⟩) (𝓑 := fun _ ↦ True)
-    (h.localizesIn _ _) hT hγ (fun k ↦ ⟨k, fun n hn ↦ by omega⟩) (fun n ↦ by omega) trivial
-      fun _ _ ↦ trivial
-
-private theorem pairSep_sub {p : ZFSet.{u} → ZFSet.{u} → Prop} {a b : ZFSet.{u}} :
-    ZFSet.pairSep p a b ⊆ ZFSet.prod a b := fun z hz ↦ by
-  obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-
 /-- A function on finite sequences which gives the width at the last term. -/
 private theorem exists_stemWidth {V : Set ZFSet.{u}} [TransitiveModel V] {c : ℕ → ℕ}
     {γ : ZFSet.{u}} (hγ : Width V c γ) :
@@ -130,7 +114,7 @@ private theorem exists_stemWidth {V : Set ZFSet.{u}} [TransitiveModel V] {c : �
     hUi.mpr ⟨ht, zfNat_mem_omega _, .inr ⟨_, zfNat_mem_omega i, hd, _, zfNat_mem_omega k, hk,
       hγ.val k⟩⟩
   have hUf : ZFSet.IsFunc (finSeqs ZFSet.omega) ZFSet.omega U := by
-    refine ⟨pairSep_sub, fun t ht ↦ ?_⟩
+    refine ⟨pairSep_subset, fun t ht ↦ ?_⟩
     rcases key ht with hn | ⟨n, k, hn, hk⟩
     · refine ⟨∅, hUi.mpr ⟨ht, ZFSet.omega_zero, .inl ⟨hn, rfl⟩⟩, fun b hb ↦ ?_⟩
       obtain ⟨-, -, ⟨-, h⟩ | ⟨i, -, hi, -⟩⟩ := hUi.mp hb
@@ -150,7 +134,7 @@ section Sparse
 
 variable (N : CTM.{u}) {L W : Set ZFSet.{u}} [TransitiveModel L] [TransitiveModel W]
   {H : ZFSet.{u}} {hH : Coideal N.carrier H} {G : Set ZFSet.{u}}
-  (hG : IsGeneric (towerPoset hH) G) {𝒳 g : ZFSet.{u}}
+  (hG : IsGeneric (coidealPoset hH) G) {𝒳 g : ZFSet.{u}}
 
 omit [TransitiveModel L] in
 /-- **Sparse agreement.** If a larger model localizes functions along the generic set, then the
@@ -166,8 +150,8 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
       ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n →
         apply x (apply (real N.carrier G) n) ≠ apply g n := by
   have hω : ZFSet.omega.{u} ∈ W := omega_mem
-  have hrV := (mem_omegaFunsIn.mp (real_mem_extend N hH hG)).1
-  have hrf := isFunc_real hG
+  have hrV := (mem_omegaFunsIn.mp (Coideal.real_mem_omegaFunsIn N hH hG)).1
+  have hrf := Coideal.isFunc_real hG
   have hrW := hNW hrV
   have hri := isFunction_of_isFunc hrf
   obtain ⟨hgW, hgf⟩ := mem_omegaFunsIn.mp hg
@@ -180,7 +164,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
   choose ρ hρ using hrn
   have hρa (n : ℕ) : apply r (zfNat n) = zfNat (ρ n) := apply_eq_of_mem hri (hρ n)
   have hρm : StrictMono ρ := strictMono_nat_of_lt_succ fun n ↦ by
-    have := real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
+    have := Coideal.real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
     rw [hρa, hρa] at this
     exact zfNat_mem_iff.mp this
   have hρi {n a : ZFSet.{u}} (h : ZFSet.pair n a ∈ r) : ∃ i : ℕ, n = zfNat i ∧ a = zfNat (ρ i) := by
@@ -216,7 +200,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
     obtain rfl := hρm.injective (zfNat_injective (hi.symm.trans hi'))
     exact hgi.2 _ _ _ h.2.1 h'.2.1
   have hff : ZFSet.IsFunc ZFSet.omega ZFSet.omega f := by
-    refine ⟨pairSep_sub, fun k hk ↦ ?_⟩
+    refine ⟨pairSep_subset, fun k hk ↦ ?_⟩
     by_cases h : ∃ n ∈ ZFSet.omega, ∃ m' ∈ ZFSet.omega, Q n k m'
     · obtain ⟨n, hn, m, hm, h⟩ := h
       refine ⟨m, hfi.mpr ⟨hk, hm, .inl ⟨n, hn, h⟩⟩, fun m' hm' ↦ ?_⟩
@@ -233,7 +217,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
   have hF : F ∈ V := by
     have he := empty_mem V
     exact pairSep_mem (by zfdef) hωV hωV
-  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_sub (fun k m hkm ↦ by
+  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_subset (fun k m hkm ↦ by
     obtain ⟨_, hk, _, -, he, h⟩ := ZFSet.mem_pairSep.mp hkm
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rcases h with rfl | ⟨n, -, hnk, j, -, hj, hmj⟩
@@ -277,7 +261,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
     ⟨fun h ↦ (hAi.mp (mem_dom.mp h).choose_spec).1, fun h ↦ mem_dom.mpr ⟨_, hAi.mpr ⟨h, rfl⟩⟩⟩
   have hAa {n} (hn : n ∈ ZFSet.omega) : apply A n = sl n := apply_eq_of_mem hAf (hAi.mpr ⟨hn, rfl⟩)
   obtain ⟨U, hU, hUf, hUv⟩ := exists_stemWidth (V := N.carrier) ⟨hLN hγ.mem, hγ.func, hγ.val⟩
-  obtain ⟨C, hC, -, hCc, hav⟩ := avoid N hG h𝒳 hsub hbd hsep hA hAf hAd hU hUf fun n hn ↦ by
+  obtain ⟨C, hC, -, hCc, hav⟩ := Coideal.avoid N hG h𝒳 hsub hbd hsep hA hAf hAd hU hUf fun n hn ↦ by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     rw [hAa hn]
     refine ⟨fun m hm ↦ ?_, fun t ht hd htr ↦ ?_⟩

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorMix
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
+import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
 
 /-!
 # Pulling a hit back to the two-step order
@@ -27,22 +27,22 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting.Successor
+namespace TopologyByExample.Forcing.IndexedRows.Successor
 
 open TransitiveModel PPointLimit
 open LaverHitting (positive pair_positive)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
-  {θ N q S T H E ε F u d : ZFSet.{u}}
+  {J θ N q S T H E ε F u d : ZFSet.{u}}
 /-- Densely below the chosen two-step condition one can witness a hit. -/
-theorem transfer (h : Model M.carrier θ N) (ho : P.one ∈ N) (ha : twoStepP M P Q ∈ N)
-    (hP : P.P ∈ N) (hl : P.le ∈ N) (hE : E ∈ N)
-    (hε : ∀ K, IsGeneric P K → ∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
+theorem transfer (h : Model M.carrier θ N) (ho : P.one ∈ N) (hj : J ∈ M.carrier)
+    (hE : E ∈ M.carrier)
+    (hε : ∀ K, IsGeneric P K → ∀ m ∈ J, ∀ i ∈ ZFSet.omega,
       ZFSet.pair m i ∈ val K ε ↔ ∃ c ∈ K, ZFSet.pair c (ZFSet.pair m i) ∈ E)
     (hf : F ∈ N) (hs : F ⊆ ZFSet.prod (twoStepP M P Q) ZFSet.omega)
-    (hu : TwoTable Q E F) (hh : H ∈ M.carrier) (hn : IsName P.P H)
+    (hu : TwoTable Q J E F) (hh : H ∈ M.carrier) (hn : IsName P.P H)
     (hg : ∀ K (hk : IsGeneric P K), q ∈ K →
-      Good (Q.eval hk) (genericSubmodel P N K) (val K S) (val K T) (val K H) (val K ε))
+      Good J (Q.eval hk) (genericSubmodel P N K) (val K S) (val K T) (val K H) (val K ε))
     (hle : (twoStepPoset M P Q).Le (ZFSet.pair u d) (ZFSet.pair q S)) :
     ∃ p σ a b i, (twoStepPoset M P Q).Le (ZFSet.pair p σ) (ZFSet.pair u d) ∧
       (twoStepPoset M P Q).Le (ZFSet.pair p σ) (ZFSet.pair a b) ∧
@@ -58,7 +58,7 @@ theorem transfer (h : Model M.carrier θ N) (ho : P.one ∈ N) (ha : twoStepP M 
     exact (truth_mem hk (opairName_mem P.one_mem (trans Q.B_mem hd) (trans Q.B_mem hS))
       Q.Q_le_mem (isName_opairName P.one_mem_P (Q.B_names _ hd) (Q.B_names _ hS))
       Q.Q_le_name).mpr ⟨u, huk, hds⟩
-  obtain ⟨Z, he, heu, heq⟩ := quotient Q h ho ha hP hl hE hf hs hu hk (hε K hk)
+  obtain ⟨Z, he, heu, heq⟩ := quotient Q h ho hj hE hf hs hu hk (hε K hk)
   obtain ⟨x, hx, hc⟩ := (hg K hk hqk).2.2 Z he heu _ hval
   obtain ⟨-, i, hi, hxi⟩ := ZFSet.mem_sep.mp hx
   obtain ⟨a, hak, b, hfi, rfl⟩ := heq x i hxi
@@ -67,4 +67,4 @@ theorem transfer (h : Model M.carrier θ N) (ho : P.one ∈ N) (ha : twoStepP M 
   exact ⟨p, σ, a, b, i, hp, hpa, hfi,
     pair_positive.mpr ⟨(mem_twoStepP.mp hp.mem_left).1, hi', hpos⟩⟩
 
-end TopologyByExample.Forcing.RowHitting.Successor
+end TopologyByExample.Forcing.IndexedRows.Successor

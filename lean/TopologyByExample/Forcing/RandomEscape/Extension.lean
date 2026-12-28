@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Induction
 public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.RandomEscape.Evaluation
+public import TopologyByExample.Forcing.RandomEscape.Induction
 import TopologyByExample.Forcing.RandomEscape.Gaps
 import TopologyByExample.Forcing.RandomEscape.Invariance
 import TopologyByExample.Forcing.RandomEscape.Meeting

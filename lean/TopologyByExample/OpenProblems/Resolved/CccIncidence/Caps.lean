@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 
+public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
-public import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!
 # Simultaneous bounds on two isomorphic conditions

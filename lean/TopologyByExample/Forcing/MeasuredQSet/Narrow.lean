@@ -167,78 +167,7 @@ theorem Narrow.eventually_pow_le (hf : Narrow f) (t : ℕ) :
     exact Nat.mul_le_mul h2 h4
   exact absurd h3 (not_lt.mpr h5)
 
-/-- **Unions of narrow slaloms of increasing exponents.** For countably many narrow widths, the
-sum of the first `h j` of them is at most the width of the slaloms avoided in larger models, if `h`
-tends to infinity slowly. -/
-theorem exists_slow {F : ℕ → ℕ → ℕ} (hF : ∀ n, Narrow (F n)) :
-    ∃ h : ℕ → ℕ, Monotone h ∧ Tendsto h atTop atTop ∧
-      ∀ᶠ j in atTop, ∑ n ∈ Finset.range (h j), F n j ≤ Num.s' j := by
-  have key (n : ℕ) : ∀ᶠ j in atTop, ∑ i ∈ Finset.range n, F i j ≤ Num.s' j := by
-    have : Narrow fun j ↦ ∑ i ∈ Finset.range n, F i j := by
-      induction n with
-      | zero => exact (narrow_two_pow 0).mono (.of_forall fun j ↦ by simp)
-      | succ n ih =>
-        simp only [Finset.sum_range_succ]
-        exact ih.add (hF n)
-    simpa using this.eventually_pow_le 0
-  choose a ha using fun n ↦ eventually_atTop.mp (key n)
-  classical
-  let h (j : ℕ) : ℕ := Nat.findGreatest (fun n ↦ ∀ i ≤ n, a i ≤ j) j
-  refine ⟨h, fun i j hij ↦ ?_, tendsto_atTop.mpr fun n ↦ ?_, ?_⟩
-  · refine Nat.findGreatest_mono (fun n hn l hl ↦ (hn l hl).trans hij) hij
-  · filter_upwards [eventually_ge_atTop (max n (∑ i ∈ Finset.range (n + 1), a i))] with j hj
-    refine Nat.le_findGreatest ((le_max_left _ _).trans hj) fun i hi ↦ ?_
-    exact (Finset.single_le_sum (f := a) (fun _ _ ↦ Nat.zero_le _)
-      (Finset.mem_range.mpr (by omega))).trans ((le_max_right _ _).trans hj)
-  · filter_upwards [eventually_ge_atTop (a 0)] with j hj
-    exact ha _ _ (Nat.findGreatest_spec (P := fun n ↦ ∀ i ≤ n, a i ≤ j) (Nat.zero_le j)
-      (fun i hi ↦ (Nat.le_zero.mp hi) ▸ hj) _ le_rfl)
-
 /-! ### The estimates in the preservation theorems -/
-
-/-- Narrow widths are smaller than all widths of which some power exceeds the number of points. -/
-theorem Narrow.eventually_le {c : ℕ → ℕ} (hf : Narrow f) {i : ℕ}
-    (hc : ∀ᶠ j in atTop, Num.P j ≤ c j ^ i) : ∀ᶠ j in atTop, f j ≤ c j := by
-  filter_upwards [hf.eventually_pow_le 1, hc, eventually_ge_atTop i] with j h1 h2 hij
-  by_contra h
-  have h3 : c j ^ i ≤ f j ^ i := Nat.pow_le_pow_left (not_le.mp h).le i
-  have h4 : f j ^ i ≤ f j ^ (j + 2) ^ 1 := Nat.pow_le_pow_right (by omega) (by rw [pow_one]; omega)
-  have h5 := Num.mul_s_lt j
-  have h6 : Num.s' j ≤ Num.s j := Num.s'_mul j ▸ Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)
-  have h7 : Num.s j + 1 ≤ (j + 1) * (Num.s j + 1) := Nat.le_mul_of_pos_left _ (Nat.succ_pos j)
-  omega
-
-/-- **Fixed points of all possible prunings.** At the place `j` there are at most
-`nodes j * patt j` fixed points in one tree. The number of trees which depend on `2 * j + 2`
-entries from `(j + 1) * (m + 1)` sets of the narrow size `f j`, and on `j + 4` further numbers
-below `j + 2`, is narrow, too. -/
-theorem Narrow.fixed_points (hf : Narrow f) (m : ℕ) : Narrow fun j ↦
-    nodes j * patt j * (j + 2) ^ (j + 4) * ((j + 1) * (m + 1) * f j) ^ (2 * j + 2) := by
-  have hj : Narrow fun j ↦ j + 2 :=
-    (narrow_two_pow 1).mono (.of_forall fun j ↦ by rw [pow_one]; exact Nat.lt_two_pow_self.le)
-  have hm : Narrow fun _ ↦ m + 1 := by
-    refine (narrow_two_pow 1).mono ?_
-    filter_upwards [eventually_ge_atTop m] with j h
-    rw [pow_one]
-    exact (by omega : m + 1 ≤ j + 2).trans Nat.lt_two_pow_self.le
-  have hp : Narrow patt := narrow_nodes.mono (.of_forall fun j ↦ by
-    have h1 := one_le_nodes j
-    have h2 : 0 < (∏ i ∈ Finset.range (j + 1), labels i) * (j + 1) :=
-      Nat.pos_of_ne_zero fun h ↦ by
-        rw [nodes, mul_right_comm, h, zero_mul] at h1
-        omega
-    rw [nodes, mul_right_comm]
-    exact Nat.le_mul_of_pos_left _ h2)
-  have h1 := (hj.pow 2).mul (((hj.mul hm).mul (hf.add (narrow_two_pow 0))).pow 2)
-  refine ((narrow_nodes.mul hp).mul h1).mono (.of_forall fun j ↦ ?_)
-  rw [mul_assoc (nodes j * patt j)]
-  refine Nat.mul_le_mul_left _ (Nat.mul_le_mul ?_ ?_)
-  · exact Nat.pow_le_pow_right (by omega) (by nlinarith)
-  · have h2 : 1 ≤ (j + 2) * (m + 1) * (f j + 2 ^ (j + 2) ^ 0) := Nat.mul_pos (by positivity)
-      (Nat.add_pos_right _ (Nat.two_pow_pos _))
-    have h3 : (j + 1) * (m + 1) * f j ≤ (j + 2) * (m + 1) * (f j + 2 ^ (j + 2) ^ 0) :=
-      Nat.mul_le_mul (Nat.mul_le_mul_right _ (by omega)) (Nat.le_add_right _ _)
-    exact (Nat.pow_le_pow_left h3 _).trans (Nat.pow_le_pow_right h2 (by nlinarith))
 
 /-- **Strings which have a large measure above some node.** Their number is narrow if the measure
 is at least `2 ^ (-√k)`. -/

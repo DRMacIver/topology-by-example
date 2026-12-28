@@ -5,10 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Submodel
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-import TopologyByExample.Forcing.NoNewReals.NameChain
+public import TopologyByExample.Forcing.PartitionTight.Quotient
+public import TopologyByExample.Forcing.PartitionTight.Reading
 import TopologyByExample.Forcing.NoNewReals.Eval
+import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -58,8 +61,8 @@ private theorem definable_step (Q : ForcingPoset V.carrier) (hO : lineRel C ℓ 
     Definable1 V.carrier (fun u' ↦ ∃ r ∈ Q.P, Q.Le u' r ∧ ∃ w' ∈ ZFSet.omega.{u},
       ZFSet.pair r w' ∈ D ∧ ZFSet.pair (nd w) w' ∈ lineRel C ℓ ∧
         ZFSet.pair (nd x) w' ∈ longRel) := by
-  have h1 : nd w ∈ V.carrier := nat_mem _
-  have h2 : nd x ∈ V.carrier := nat_mem _
+  have h1 : nd w ∈ V.carrier := zfNat_mem _
+  have h2 : nd x ∈ V.carrier := zfNat_mem _
   have h3 : longRel ∈ V.carrier := longRel_mem
   have hP := Q.P_mem
   have hL := definable_le Q
@@ -84,7 +87,7 @@ theorem exists_forceMeet (hO : lineRel C ℓ ∈ V.carrier) (hD : D ∈ V.carrie
       ForceMeet Q.P Q.le (lineRel C ℓ) longRel ZFSet.omega D (nd w) u := by
   let W (x u' : ZFSet.{u}) := ∃ r ∈ Q.P, Q.Le u' r ∧ ∃ w' ∈ ZFSet.omega.{u},
     ZFSet.pair r w' ∈ D ∧ ZFSet.pair (nd w) w' ∈ lineRel C ℓ ∧ ZFSet.pair x w' ∈ longRel
-  have h1 : nd w ∈ V.carrier := nat_mem _
+  have h1 : nd w ∈ V.carrier := zfNat_mem _
   have h3 : longRel ∈ V.carrier := longRel_mem
   have hP := Q.P_mem
   have hL := definable_le Q
@@ -155,7 +158,7 @@ theorem FullTable.positive (hD : FullTable Q C Ω D) (hs : stepSet C Ω ∈ V.ca
     (hDV : D ∈ V.carrier) (hG : IsGeneric Q G) : Positive C Ω (genTree G D) [] := by
   have hP := Q.P_mem
   have hone {r : ZFSet.{u}} (hr : r ∈ Q.P) : ZFSet.pair r Q.one ∈ Q.le := Q.le_one r hr
-  have h0 : nd [] ∈ V.carrier := nat_mem _
+  have h0 : nd [] ∈ V.carrier := zfNat_mem _
   refine ⟨?_, fun w x _ ⟨r, hr, h⟩ ↦ ⟨r, hr, hD.table.closed r (hG.subset hr) w x
     (hone (hG.subset hr)) List.nil_prefix h⟩, fun w ⟨r, hr, h⟩ _ b hb m ↦ ?_⟩
   · obtain ⟨r, hr, h, -⟩ := hG.meets_definable_denseBelow hG.one_mem
@@ -168,7 +171,7 @@ theorem FullTable.positive (hD : FullTable Q C Ω D) (hs : stepSet C Ω ∈ V.ca
       have h1 : ZFSet.pair (ZFSet.pair b (zfNat m)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
           stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
       exact fst_mem (TransitiveModel.trans hs h1)
-    have hw : nd w ∈ V.carrier := nat_mem _
+    have hw : nd w ∈ V.carrier := zfNat_mem _
     obtain ⟨r', hr', ⟨u, hu, h1, h2⟩, -⟩ := hG.meets_definable_denseBelow hr
       (Q := fun r ↦ ∃ u ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair b (zfNat m))
         (ZFSet.pair (nd w) u) ∈ stepSet C Ω ∧ ZFSet.pair r u ∈ D) (by zfdef) fun r₁ hr₁ hle ↦ by
@@ -274,7 +277,7 @@ theorem PreservesLines.exists_good (hQ : PreservesLines V.carrier Q C Ω B X)
     by_cases h : Meets C ℓ (treeAt Q.P Q.le T p) w₀
     · exact ⟨T, hT, w₀, hpos p hp, h, fun _ ↦ ⟨rfl, rfl⟩⟩
     · obtain ⟨w₁, h1⟩ := exists_meets_univ A.arithClosed hF
-      refine ⟨ZFSet.prod Q.P ZFSet.omega, prod_mem_submodel hm hP A.omega, w₁,
+      refine ⟨ZFSet.prod Q.P ZFSet.omega, Model.prod_mem hm hP A.omega, w₁,
         posTable_full Q.le_refl fun _ h ↦ h, fun l ↦ ?_, fun h' ↦ (h h').elim⟩
       obtain ⟨w, -, h2⟩ := h1 l
       exact ⟨w, ⟨p, hp, Q.le_refl p hp, ZFSet.pair_mem_prod.mpr ⟨hp, nd_mem_omega w⟩⟩, h2⟩

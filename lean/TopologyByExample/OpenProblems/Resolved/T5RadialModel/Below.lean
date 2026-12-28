@@ -6,9 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Early
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Schedule
 import TopologyByExample.Forcing.CreatureTower.Selective
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Domination below a reflection stage
@@ -78,14 +78,9 @@ theorem dominates_below (hG : FinalGeneric (schedule I X) G)
   have hβ := isOrdinal_aleph2In.isTransitive _ hd hb
   have ht := hl.2.2 _ hb
   have ht' := isOrdinal_aleph2In.isTransitive _ hd ht
-  have hadd : AddsDominating (stage hG hβ) (step hG hβ) := by
-    refine supplies_mathias_addsDominating (M := M) β hβ _ rfl _ ?_ ?_ ?_ _ (generic_upTo hG hβ)
-    · exact (csIterStageQ_QP _ hβ).trans
-        (by simp only [schedule, alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans
-        (by simp only [schedule, alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans
-        (by simp only [schedule, alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
+  have hadd : AddsDominating (stage hG hβ) (step hG hβ) :=
+    SameStage.stage (.trans (.mix_left _ he) (.mix_right _ hs)) supplies_mathias_addsDominating hβ
+      (generic_upTo hG hβ)
   obtain ⟨H, hH, hh⟩ := successor hG hβ ht'
   obtain ⟨g, hg, hdom⟩ := hadd H hH
   obtain ⟨hgm, hgf⟩ := mem_omegaFunsIn.mp hg

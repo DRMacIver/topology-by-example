@@ -63,10 +63,10 @@ variable {E : Data M.carrier}
 /-- The concrete order and its selected stationary set give the required effect. -/
 theorem realizes (d : IdealGuess E x) (hv : E.Valid) (u : Schedule E f g C)
     (hg : IsGeneric u.ladder.poset G)
-    (hh : IsGeneric (b3SouslinTreePoset E.T (u.ladder.tree_mem hg)
+    (hh : IsGeneric (souslinTreePoset E.T (u.ladder.tree_mem hg)
       (u.ladder.souslin_extension hg)) H) :
     Positive ((M.extend _ hg).extend _ hh).carrier (genericSet
-      (b3SouslinTreePoset E.T (u.ladder.tree_mem hg) (u.ladder.souslin_extension hg)) H) x E.T := by
+      (souslinTreePoset E.T (u.ladder.tree_mem hg) (u.ladder.souslin_extension hg)) H) x E.T := by
   let N := M.extend _ hg
   let W := N.extend _ hh
   have hn : M.carrier ⊆ N.carrier := subset_genericExtension _ hg.one_mem
@@ -86,7 +86,7 @@ theorem realizes (d : IdealGuess E x) (hv : E.Valid) (u : Schedule E f g C)
   have hh' : IsGeneric E.treePoset H := restrict_generic hn E.tree E.souslin hh
   obtain ⟨hb, t, ht, hy⟩ := mem_trace.mp (u.on_branch hh' hs)
   obtain ⟨a, ha, hbit, hc⟩ := d.complete _ hb t (hh.subset ht) hy
-  obtain ⟨F, hf, hfin, hm'⟩ := CohenSymmetry.realise_finite (M := W.carrier) hcov
+  obtain ⟨F, hf, hfin, hm'⟩ := exists_isFiniteIn_of_finite (M := W.carrier) hcov
     (fun _ h ↦ trans hm (ZFSet.mem_inter.mp h.1).1)
   refine ⟨a, hw (hn ha), ⟨t, (mem_genericSet hh.subset).mpr ht, ?_⟩,
     F, hf, hfin, fun i hi hid hif ↦ (hc i (mem_trace.mp hi).1).mpr ?_⟩

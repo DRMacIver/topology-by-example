@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerIteration.Preserve
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The reals added by Hechler forcing
@@ -38,7 +34,7 @@ open TransitiveModel
 
 namespace Hechler
 
-private theorem finSeqs_induction {P : ∀ t : ZFSet.{u}, t ∈ FS → Prop}
+theorem finSeqs_induction {P : ∀ t : ZFSet.{u}, t ∈ FS → Prop}
     (h0 : P ∅ empty_mem_finSeqs_omega)
     (hs : ∀ r (hr : r ∈ FS.{u}) k (hk : k ∈ ZFSet.omega.{u}), P r hr →
       P (snoc r k) (snoc_mem_finSeqs hr hk)) {t : ZFSet.{u}} (ht : t ∈ FS.{u}) : P t ht := by
@@ -61,7 +57,7 @@ private theorem finSeqs_induction {P : ∀ t : ZFSet.{u}, t ∈ FS → Prop}
   exact aux n t ht (hn ▸ fun _ h ↦ h)
 
 /-- The binary sequence `t` records which values of `s` lie in `E`. -/
-private def IsPar (E s t : ZFSet.{u}) : Prop :=
+@[expose] def IsPar (E s t : ZFSet.{u}) : Prop :=
   ∀ i ∈ ZFSet.omega.{u}, (i ∈ dom s ↔ i ∈ dom t) ∧ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ s →
     (ZFSet.pair i ∅ ∈ t ↔ k ∈ E)
 
@@ -75,7 +71,7 @@ where
   trans_omega {s i : ZFSet.{u}} (hs : s ∈ FS.{u}) (hi : i ∈ dom s) : i ∈ ZFSet.omega.{u} :=
     isOrdinal_omega.isTransitive _ (finSeqs_dom_mem_omega hs) hi
 
-private theorem IsPar.snoc {E s t k b : ZFSet.{u}} (h : IsPar E s t) (hs : s ∈ FS.{u})
+theorem IsPar.snoc {E s t k b : ZFSet.{u}} (h : IsPar E s t) (hs : s ∈ FS.{u})
     (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) (hb : b ∈ ZFSet.omega.{u})
     (hkb : b = ∅ ↔ k ∈ E) : IsPar E (snoc s k) (snoc t b) := by
   have hd := h.dom_eq hs ht
@@ -94,7 +90,7 @@ private theorem IsPar.snoc {E s t k b : ZFSet.{u}} (h : IsPar E s t) (hs : s ∈
 private theorem two_sub {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) : b ∈ ZFSet.omega.{u} :=
   isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb
 
-private theorem exists_par (E : ZFSet.{u}) {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
+theorem exists_par (E : ZFSet.{u}) {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
     ∃ t ∈ rndBinSeqs.{u}, IsPar E s t := by
   induction hs using finSeqs_induction with
   | h0 => exact ⟨∅, empty_mem_rndBinSeqs, fun i _ ↦ ⟨Iff.rfl, fun k _ h ↦
@@ -104,7 +100,7 @@ private theorem exists_par (E : ZFSet.{u}) {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
     by_cases hE : k ∈ E
     · exact ⟨_, snoc_mem_rndBinSeqs ht empty_mem_zfNat_two, h.snoc hr
         (rndBinSeqs_subset_finSeqs ht) hk ZFSet.omega_zero (iff_of_true rfl hE)⟩
-    · exact ⟨_, snoc_mem_rndBinSeqs ht one_mem_zfNat_two, h.snoc hr
+    · exact ⟨_, snoc_mem_rndBinSeqs ht zfNat_one_mem_two, h.snoc hr
         (rndBinSeqs_subset_finSeqs ht) hk (zfNat_mem_omega 1)
           (iff_of_false empty_ne_zfNat_one.symm hE)⟩
 
@@ -136,7 +132,7 @@ private theorem exists_extension {E φ s r t : ZFSet.{u}} (hE : Often (· ∈ E)
           (snoc_mem_finSeqs hs' hk) hs'⟩
 
 /-- The stems of the conditions in a filter. -/
-private structure IsStems (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) : Prop where
+structure IsStems (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) : Prop where
   sub : S ⊆ FS.{u}
   directed : ∀ s ∈ S, ∀ t ∈ S, ∃ r ∈ S, s ⊆ r ∧ t ⊆ r
   meets : ∀ D ∈ N, (∀ s ∈ FS.{u}, ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ∃ t ∈ D, t ∈ FS.{u} ∧
@@ -144,7 +140,7 @@ private structure IsStems (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}
   bound : ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ∃ r ∈ S, ∀ s ∈ S, ∀ v ∈ FS.{u},
     ∀ k ∈ ZFSet.omega.{u}, r ⊆ v → snoc v k ⊆ s → apply φ v ⊆ k
 
-private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R ∈ N) (hO : O ∈ N)
+theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R ∈ N) (hO : O ∈ N)
     (he : e ∈ N) {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K) (hH : H ∈ K) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
@@ -155,7 +151,8 @@ private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R 
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) FS
   have hS : S ∈ K := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      (code 1 2 0 5))).toDefinable1 (M := K) [H, funsIn N FS ZFSet.omega, e] fun z hz ↦ ?_).of_iff
+      (pair_pair_mem 1 2 0 5))).toDefinable1 (M := K) [H, funsIn N FS ZFSet.omega, e] fun z hz ↦
+        ?_).of_iff
         fun _ _ ↦ Iff.rfl) (hNK hFS)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl
@@ -172,7 +169,7 @@ private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R 
       ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧ s ∈ D) O
     have hD' : D' ∈ N := by
       refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-        ((code 2 1 0 5).and (PureDelta0.mem 1 6)))).toDefinable1 (M := N)
+        ((pair_pair_mem 2 1 0 5).and (PureDelta0.mem 1 6)))).toDefinable1 (M := N)
           [FS, funsIn N FS ZFSet.omega, e, D] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;> assumption
@@ -188,7 +185,7 @@ private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R 
       ZFSet.pair ξ η ∈ R) O
     have hD' : D' ∈ N := by
       refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-        ((code 0 1 5 6).and (PureDelta0.pair_mem 2 0 7)))).toDefinable1 (M := N)
+        ((pair_pair_mem 0 1 5 6).and (PureDelta0.pair_mem 2 0 7)))).toDefinable1 (M := N)
           [FS, O, φ, e, R] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl | rfl
@@ -214,7 +211,7 @@ private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N R O e) (hR : R 
     exact (h1.trans hrs hq hr).2.2 v hv k hk (hrs.1.trans hrv) (hvt.trans h2.1)
 
 /-- The union of the stems is a total function. -/
-private theorem IsStems.isFunc {S E : ZFSet.{u}} (h : IsStems N S) (hE : Often (· ∈ E))
+theorem IsStems.isFunc {S E : ZFSet.{u}} (h : IsStems N S) (hE : Often (· ∈ E))
     (hE' : Often (· ∉ E)) : ZFSet.IsFunc ZFSet.omega ZFSet.omega (ZFSet.sUnion S) := by
   have hpair {i k : ZFSet.{u}} (hik : ZFSet.pair i k ∈ ZFSet.sUnion S) :
       k ∈ ZFSet.omega.{u} := by
@@ -243,7 +240,7 @@ private theorem IsStems.isFunc {S E : ZFSet.{u}} (h : IsStems N S) (hE : Often (
     exact (finSeqs_isFunction (h.sub hr)).2 _ _ _ (htr hl) (hsr hk)
 
 /-- The generic function dominates the functions of the ground model. -/
-private theorem IsStems.dominates {S E f : ZFSet.{u}} (h : IsStems N S) (hE : Often (· ∈ E))
+theorem IsStems.dominates {S E f : ZFSet.{u}} (h : IsStems N S) (hE : Often (· ∈ E))
     (hE' : Often (· ∉ E)) (hf : f ∈ omegaFunsIn N) : EventuallyLe f (ZFSet.sUnion S) := by
   obtain ⟨hfN, hff⟩ := mem_omegaFunsIn.mp hf
   have hh := h.isFunc hE hE'
@@ -306,43 +303,40 @@ private theorem IsStems.dominates {S E f : ZFSet.{u}} (h : IsStems N S) (hE : Of
       exact hts hnt
     · exact (mem_restrict.mp hz).1
 
-/-- The parities of the generic function avoid the nowhere dense trees of the ground model. -/
-private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
-    (hE : Often (· ∈ E)) (hE' : Often (· ∉ E)) {K : Set ZFSet.{u}} [TransitiveModel K]
-    (hNK : N ⊆ K) (hS : S ∈ K) :
+/-- Suppose that the union of `S` is a function from `ω` to `ω` and that `S` meets the
+sets of the ground model which contain, for a suitable extension `t` of each binary sequence `r`,
+all sequences with parities `t`. Then the parities of the union form a real which avoids the
+nowhere dense trees of the ground model. -/
+theorem exists_cohen_of_meets {S E : ZFSet.{u}}
+    (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega (ZFSet.sUnion S)) (hEN : E ∈ N)
+    (hmeets : ∀ D ∈ N, (∀ r ∈ rndBinSeqs.{u}, ∃ t ∈ rndBinSeqs.{u}, r ⊆ t ∧
+      ∀ s ∈ FS.{u}, IsPar E s t → s ∈ D) → ∃ s ∈ S, s ∈ D)
+    {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K) (hSK : S ∈ K) :
     ∃ c ∈ cantorRealsIn K, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T := by
-  have hh := h.isFunc hE hE'
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have h2 : zfNat.{u} 2 ∈ N := TransitiveModel.trans hw (zfNat_mem_omega 2)
-  have h0 : (∅ : ZFSet.{u}) ∈ N := empty_mem N
-  let c := ZFSet.sep (fun p ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2, p = ZFSet.pair i b ∧
-    ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E))
-    (ZFSet.prod ZFSet.omega (zfNat 2))
-  have hcK : c ∈ K := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.bex 3 ((PureDelta0.pair_mem 2 0 6).and
-        ((PureDelta0.eq 1 7).iff (PureDelta0.mem 0 8))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := K) [ZFSet.omega, zfNat 2,
-      ZFSet.sUnion S, ∅, E] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl)
-        (prod_mem (hNK hw) (hNK h2))
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [hNK hw, hNK h2, sUnion_mem hS, hNK h0, hNK hEN]
+  have hB : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
+  have h2K := hNK h2
+  have hEK := hNK hEN
+  have hgK := sUnion_mem hSK
+  let c := ZFSet.pairSep (fun i b ↦ ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧
+    (b = ∅ ↔ k ∈ E)) ZFSet.omega (zfNat 2)
+  have hcK : c ∈ K := pairSep_mem (by
+    unfold Definable2
+    zfdef) omega_mem h2K
   have hcm {i b : ZFSet.{u}} : ZFSet.pair i b ∈ c ↔ i ∈ ZFSet.omega.{u} ∧ b ∈ zfNat.{u} 2 ∧
-      ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) := by
-    refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hi, hb, hk⟩ ↦
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩, i, hi, b, hb, rfl, hk⟩⟩
-    rintro ⟨-, i', hi, b', hb, hp, hk⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    exact ⟨hi, hb, hk⟩
+      ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) :=
+    pair_mem_pairSep
   have hcf : ZFSet.IsFunc ZFSet.omega (zfNat 2) c := by
-    refine ⟨ZFSet.sep_subset, fun i hi ↦ ?_⟩
+    refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
+    · obtain ⟨i, hi, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩
     obtain ⟨k, hk, hu⟩ := hh.2 i hi
     have hkw := (ZFSet.pair_mem_prod.mp (hh.1 hk)).2
     obtain ⟨b, hb, hbk⟩ : ∃ b ∈ zfNat.{u} 2, (b = ∅ ↔ k ∈ E) := by
       by_cases hkE : k ∈ E
       · exact ⟨∅, empty_mem_zfNat_two, iff_of_true rfl hkE⟩
-      · exact ⟨zfNat 1, one_mem_zfNat_two, iff_of_false empty_ne_zfNat_one.symm hkE⟩
+      · exact ⟨zfNat 1, zfNat_one_mem_two, iff_of_false empty_ne_zfNat_one.symm hkE⟩
     refine ⟨b, hcm.mpr ⟨hi, hb, k, hkw, hk, hbk⟩, fun d hd ↦ ?_⟩
     obtain ⟨-, hd, l, -, hl, hdl⟩ := hcm.mp hd
     obtain rfl := hu l hl
@@ -350,25 +344,14 @@ private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : 
     rcases mem_zfNat_two_iff.mp hb with rfl | rfl
     · exact hdb.mpr rfl
     · exact (mem_zfNat_two_iff.mp hd).resolve_left fun h ↦ empty_ne_zfNat_one (hdb.mp h).symm
-  refine ⟨c, (mem_funsIn (hNK hw) (hNK h2)).mpr ⟨hcK, hcf⟩, fun T hT hTn hbody ↦ ?_⟩
+  refine ⟨c, mem_cantorRealsIn.mpr ⟨hcK, hcf⟩, fun T hT hTn hbody ↦ ?_⟩
   let D := ZFSet.sep (fun s ↦ ∃ t ∈ rndBinSeqs.{u}, (∀ i ∈ ZFSet.omega.{u},
     (i ∈ dom s ↔ i ∈ dom t) ∧ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ s →
       (ZFSet.pair i ∅ ∈ t ↔ k ∈ E)) ∧ t ∉ T) FS
-  have hD : D ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 ((PureDelta0.ball 3
-      (((PureDelta0.mem_dom 0 2).iff (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball 4
-        ((PureDelta0.pair_mem 1 0 3).imp ((PureDelta0.pair_mem 1 6 2).iff
-          (PureDelta0.mem 0 7)))))).and (PureDelta0.mem 0 6).not)
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [rndBinSeqs, ZFSet.omega, ∅, E, T]
-      fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) FS_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [rndBinSeqs_mem, hw, h0, hEN, hT]
-  obtain ⟨s, hs, hsD⟩ := h.meets D hD fun s hs φ hφ ↦ by
-    obtain ⟨r, hr, hsr⟩ := exists_par E hs
-    obtain ⟨t, ht, hrt, htT⟩ := hTn.2 r hr
-    obtain ⟨s', hs', hp, hle⟩ := exists_extension hE hE' hφ hs hr hsr ht hrt
-    exact ⟨s', ZFSet.mem_sep.mpr ⟨hs', t, ht, hp, htT⟩, hs', hle⟩
+  have hD : D ∈ N := sep_mem_of_definable (by unfold Definable1; zfdef) FS_mem
+  obtain ⟨s, hs, hsD⟩ := hmeets D hD fun r hr ↦
+    let ⟨t, ht, hrt, htT⟩ := hTn.2 r hr
+    ⟨t, ht, hrt, fun s hs hp ↦ ZFSet.mem_sep.mpr ⟨hs, t, ht, hp, htT⟩⟩
   obtain ⟨hsF, t, ht, hp, htT⟩ := ZFSet.mem_sep.mp hsD
   refine htT (hbody t ht fun z hz ↦ ?_)
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp ht
@@ -381,16 +364,16 @@ private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : 
   rw [← (hp i hiw).2 k hkw hk]
   exact ⟨fun h ↦ h ▸ hz, fun h ↦ (isFunction_of_isFunc hf).2 _ _ _ hz h⟩
 
-private theorem succ_mem_aleph1 {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
-    insert ξ ξ ∈ aleph1In N := by
-  have hLim := isSuccLimit_rank_of_isCardinalIn aleph1In_mem (isCardinalIn_aleph1In (M := N))
-    omega_subset_aleph1In
-  have ho : ZFSet.IsOrdinal (aleph1In N) := isOrdinal_aleph1In
-  have hlt : ξ.rank < (aleph1In N).rank := by
-    rw [← Ordinal.toZFSet_mem_toZFSet_iff, (ho.mem hξ).toZFSet_rank_eq, ho.toZFSet_rank_eq]
-    exact hξ
-  rw [← ho.toZFSet_rank_eq, ← (ho.mem hξ).toZFSet_rank_eq, ← toZFSet_succ]
-  exact Ordinal.toZFSet_mem_toZFSet_iff.mpr (hLim.succ_lt hlt)
+/-- The parities of the generic function avoid the nowhere dense trees of the ground model. -/
+theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N S) (hEN : E ∈ N)
+    (hE : Often (· ∈ E)) (hE' : Often (· ∉ E)) {K : Set ZFSet.{u}} [TransitiveModel K]
+    (hNK : N ⊆ K) (hS : S ∈ K) :
+    ∃ c ∈ cantorRealsIn K, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T :=
+  exists_cohen_of_meets (h.isFunc hE hE') hEN (fun D hD hd ↦ h.meets D hD fun _ hs _ hφ ↦
+    let ⟨r, hr, hsr⟩ := exists_par E hs
+    let ⟨_, ht, hrt, hd⟩ := hd r hr
+    let ⟨s', hs', hp, hle⟩ := exists_extension hE hE' hφ hs hr hsr ht hrt
+    ⟨s', hd s' hs' hp, hs', hle⟩) hNK hS
 
 /-- An eventually splitting sequence of length `ω₁` gives a splitting family of size `ℵ₁`. -/
 theorem EventuallySplits.splittingNumberEqAleph1In {A : ZFSet.{u}} (hA : A ∈ N)
@@ -424,6 +407,19 @@ theorem EventuallySplits.splittingNumberEqAleph1In {A : ZFSet.{u}} (hA : A ∈ N
     · obtain ⟨j, hj, hmj, hjA, hjx⟩ := h2 m hm'
       exact ⟨j, ZFSet.mem_sdiff.mpr ⟨hjx, fun h ↦ hjA ((hm hj).mp h)⟩, hmj⟩
 
+/-- An eventually splitting sequence has a section which is infinite and has an infinite
+complement. -/
+theorem EventuallySplits.exists_often {A : ZFSet.{u}} (hA : A ∈ N)
+    (h : EventuallySplits N A (aleph1In N)) : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
+  have hw : ZFSet.omega.{u} ∈ N := omega_mem
+  obtain ⟨ξ, hξ, h⟩ := h _ hw fun m hm ↦
+    ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
+  have hη := succ_mem_aleph1 hξ
+  obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
+  exact ⟨_, sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
+    h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,
+    h2.mono fun j hj h h' ↦ h.1 (ZFSet.mem_sep.mp h').2⟩
+
 section Iteration
 
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -431,7 +427,7 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- The next real after a stage of the iteration dominates the functions of that stage, and its
 parities avoid the nowhere dense trees of that stage. -/
-private theorem exists_reals {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
+theorem exists_reals {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
     (hgood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
     (hcopy : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (FSBook.before M hb hbf hβ) K),
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier
@@ -445,7 +441,7 @@ private theorem exists_reals {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier
       EventuallyLe f h) ∧
     ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
       IsNowhereDenseTree T → ¬ InTreeBody c T := by
-  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hβ hgood hG
+  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
   obtain ⟨e, he, hc⟩ := hcopy _ hK
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hR := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub (apply_mem_codomain hbf hβ)
@@ -456,6 +452,57 @@ private theorem exists_reals {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier
   obtain ⟨S, hS, h⟩ := exists_stems hc hR (hsub aleph1In_mem) he hNK hH hHO hdir hgen
   exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
     h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
+
+/-- **Dominating reals and Cohen reals over the stages.** Suppose that over cofinally many stages of
+an iteration of length `ω₂` the last model has a function which dominates the functions of the stage
+and a real which avoids its nowhere dense trees. Then neither the bounding number nor the covering
+number of the meagre ideal is `ℵ₁`. -/
+theorem not_bounding_and_not_meagreCovering_of_reals
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    (hcof : ∀ β ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), β ⊆ α ∧
+      ∀ hK : IsGeneric (FSBook.before M hb hbf hα) (FSCond.res M.carrier G α),
+        (∃ h ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
+          EventuallyLe f h) ∧
+        ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
+          IsNowhereDenseTree T → ¬ InTreeBody c T) :
+    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
+  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
+      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
+    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
+  have hK {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
+      IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β) :=
+    fsIter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
+      (isOrdinal_aleph2In.isTransitive _ hβ) hG
+  have hmono {β α : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hα : α ∈ aleph2In M.carrier)
+      (hs : β ⊆ α) : (M.extend _ (hK hβ)).carrier ⊆ (M.extend _ (hK hα)).carrier :=
+    fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα) (ZFSet.mem_insert_of_mem _ hβ) hs
+      (hK hβ) (hK hα) (Set.ext fun p ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, fsDomain_mono
+        (trans aleph2In_mem hβ) (trans aleph2In_mem hα) hs h.2⟩, h.2⟩⟩)
+  constructor
+  · rintro ⟨F, hF, hFi, hFs, hFu⟩
+    have hww := prod_mem hw hw
+    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
+      (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
+      (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
+        (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
+    obtain ⟨α, hα, hs, h⟩ := hcof β hβ
+    obtain ⟨⟨h, hh, hd⟩, -⟩ := h (hK hα)
+    obtain ⟨f, hf, hn⟩ := hFu h hh
+    exact hn (hd f (mem_omegaFunsIn.mpr ⟨hmono hβ hα hs (hFβ f hf),
+       (mem_omegaFunsIn.mp (hFs hf)).2⟩))
+  · rintro ⟨F, hF, hFi, hFn, hFc⟩
+    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
+      (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
+      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
+        (hFn T hT).1⟩) hFi
+    obtain ⟨α, hα, hs, h⟩ := hcof β hβ
+    obtain ⟨-, c, hc, hd⟩ := h (hK hα)
+    obtain ⟨T, hT, hcT⟩ := hFc c hc
+    exact hd T (hmono hβ hα hs (hFβ T hT)) (hFn T hT) hcT
 
 /-- In an iteration of Hechler forcing of length `ω₂` neither the bounding number nor the covering
 number of the meagre ideal is `ℵ₁`. -/
@@ -471,39 +518,9 @@ theorem not_bounding_and_not_meagreCovering {A : ZFSet.{u}} (hA : A ∈ M.carrie
       (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
-  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨E, hEM, hE, hE'⟩ : ∃ E ∈ M.carrier, Often (· ∈ E) ∧ Often (· ∉ E) := by
-    obtain ⟨ξ, hξ, h⟩ := hs _ hw fun m hm ↦
-      ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
-    have hη := succ_mem_aleph1 hξ
-    obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
-    exact ⟨_, sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
-      h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,
-      h2.mono fun j hj h h' ↦ h.1 (ZFSet.mem_sep.mp h').2⟩
-  have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
-      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
-    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
-  constructor
-  · rintro ⟨F, hF, hFi, hFs, hFu⟩
-    have hww := prod_mem hw hw
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
-      (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
-      (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
-        (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
-    obtain ⟨⟨h, hh, hd⟩, -⟩ := exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE'
-      hG _
-    obtain ⟨f, hf, hn⟩ := hFu h hh
-    exact hn (hd f (mem_omegaFunsIn.mpr ⟨hFβ f hf, (mem_omegaFunsIn.mp (hFs hf)).2⟩))
-  · rintro ⟨F, hF, hFi, hFn, hFc⟩
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
-      (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
-      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
-        (hFn T hT).1⟩) hFi
-    obtain ⟨-, c, hc, hd⟩ := exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE'
-      hG _
-    obtain ⟨T, hT, hcT⟩ := hFc c hc
-    exact hd T (hFβ T hT) (hFn T hT) hcT
+  obtain ⟨E, hEM, hE, hE'⟩ := hs.exists_often hA
+  exact not_bounding_and_not_meagreCovering_of_reals M hb hbf hG fun β hβ ↦ ⟨β, hβ, fun _ h ↦ h,
+    exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE' hG⟩
 
 end Iteration
 

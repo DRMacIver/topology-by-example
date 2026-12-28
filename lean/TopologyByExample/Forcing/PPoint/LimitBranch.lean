@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitChoice
 public import TopologyByExample.Forcing.PPoint.LimitState
-import TopologyByExample.Forcing.Layer018
 
 /-!
 # An antichain carrying the new continuations

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionQSet.Formula
-import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.PartitionQSet.Stage
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The sequence of stages
@@ -27,10 +27,10 @@ universe u
 namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
-  ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {θ N C Ω B A e Y P D T l p p' U U' g g' H H' O : ZFSet.{u}}
+  {θ N C Ω B A e P le D T l p p' U U' g g' H H' O : ZFSet.{u}}
+  {W : ZFSet.{u} → ZFSet.{u} → Prop}
   {w w' : Node} {F F' : List ℕ} {ℓ : Line.{u}}
 
 /-- The marks of a line are arithmetical in the model. -/
@@ -144,7 +144,7 @@ theorem exists_stageF (h : ArithModel V θ N) (hP : Params N P A e) (hℓ : IsLi
     .and (by zfdef) (.and (by zfdef [hE]) (.and (by unfold IsCond; zfdef) h1)), ?_⟩
   rintro p hp w U hU g hg H hH ρ rfl h2 rfl rfl rfl
   have hc : (∀ a ∈ ZFSet.omega.{u}, ∃ r ∈ P, IsCond (ρ 3) a r) ↔ ∀ a, cond (ρ 3) a ∈ P := by
-    refine forall_num.trans (forall_congr' fun a ↦ ⟨?_, fun h ↦
+    refine forall_mem_omega.trans (forall_congr' fun a ↦ ⟨?_, fun h ↦
       ⟨_, h, (isCond_iff (hP.sub _ h)).mpr rfl⟩⟩)
     rintro ⟨r, hr, h⟩
     exact (isCond_iff (hP.sub r hr)).mp h ▸ hr
@@ -186,7 +186,7 @@ theorem exists_marksF (hℓ : IsLine V C Ω B N ℓ) (hB : B ∈ V) (hN : N ∈ 
       (mem_nodeRel.mpr ⟨hwu, hon⟩)
     exact ⟨mem_nodeRel.mp h1, fun j hj hju ↦ (hEi _ _ _).mp h2 j _ hj hju rfl⟩
   · intro h
-    refine forall_node.mpr fun u ↦ forall_num.mpr fun a ↦ forall_node.mpr fun F' hu hO ↦ ?_
+    refine forall_node.mpr fun u ↦ forall_mem_omega.mpr fun a ↦ forall_node.mpr fun F' hu hO ↦ ?_
     obtain ⟨h1, h2⟩ := mem_nodeRel.mp hO
     obtain ⟨h3, h4⟩ := h u (a, F') hu h1 h2
     exact ⟨mem_nodeRel.mpr h3, (hEi _ _ _).mpr fun j k hj hju hk ↦ hk ▸ h4 j hj hju⟩
@@ -262,18 +262,18 @@ theorem code_inj (h : code p w U g H = code p' w' U' g' H') :
   exact ⟨h1, nd_injective h2, h3, ZFSet.pair_inj.mp h⟩
 
 /-- A task consists of a dense open set, a positive table and an index of a row. -/
-structure IsTask (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N D T l : ZFSet.{u}) :
+structure IsTask (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω P le N D T l : ZFSet.{u}) :
     Prop where
   /-- The dense set belongs to the submodel. -/
   memD : D ∈ N
   /-- The set `D` is open and dense. -/
-  dense : BoundedQSet.Open (Cnd V B A e Y) rndBinSeqs D
+  dense : BoundedQSet.Open P rndBinSeqs D
   /-- The table belongs to the submodel. -/
   memT : T ∈ N
   /-- The table is positive. -/
-  table : PosTable C Ω (Cnd V B A e Y) (codeLe V (aleph1In V) B A e Y) T rndBinSeqs []
+  table : PosTable C Ω P le T rndBinSeqs []
   /-- Each condition has an extension which is paired with the root. -/
-  root : ∀ s ∈ Cnd V B A e Y, ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ ZFSet.pair s' (nd []) ∈ T
+  root : ∀ s ∈ P, ∃ s' ∈ P, s' ⊆ s ∧ ZFSet.pair s' (nd []) ∈ T
   /-- The index belongs to the submodel. -/
   meml : l ∈ N
   /-- The index is a countable ordinal. -/
@@ -351,16 +351,17 @@ theorem exists_transF (h : ArithModel V θ N) (hP : Params N P A e) (hℓ : IsLi
 
 /-- **The sequence of stages.** For each list of tasks in the model there is a sequence of stages
 which treats all tasks, and the intersection of its conditions belongs to the model. -/
-theorem exists_run (S : Setting V B A e Y) (h : ArithModel V θ N)
-    (hP : Params N (Cnd V B A e Y) A e) (hB : B ∈ N) (hC : C ∈ N) (hΩ : Ω ∈ N)
+theorem exists_run (S : RowCoding V B A e P W)
+    (hle : ∀ a ∈ P, ∀ b ∈ P, ZFSet.pair a b ∈ le ↔ a ⊆ b) (h : ArithModel V θ N)
+    (hP : Params N P A e) (hB : B ∈ N) (hC : C ∈ N) (hΩ : Ω ∈ N)
     (hℓ : IsLine V C Ω B N ℓ) (hF : Fast C Ω ℓ (reals N)) {τ : ZFSet.{u}} (hτ : τ ∈ V)
-    {D T l : ℕ → ZFSet.{u}} (hD : ∀ n, IsTask V C Ω B A e Y N (D n) (T n) (l n))
+    {D T l : ℕ → ZFSet.{u}} (hD : ∀ n, IsTask V C Ω P le N (D n) (T n) (l n))
     (hτi : ∀ n t, ZFSet.pair (zfNat n) t ∈ τ ↔ t = ZFSet.pair (D n) (ZFSet.pair (T n) (l n)))
-    (hs : Stage C Ω (Cnd V B A e Y) e N ℓ p w U g (famOf H)) (hH : H ∈ N) :
+    (hs : Stage C Ω P e N ℓ p w U g (famOf H)) (hH : H ∈ N) :
     ∃ (r : ℕ → ZFSet.{u}) (v : ℕ → Node) (K a G : ℕ → ZFSet.{u}) (E : ℕ → List ℕ),
       r 0 = p ∧ v 0 = w ∧ K 0 = U ∧
-      (∀ n, Stage C Ω (Cnd V B A e Y) e N ℓ (r n) (v n) (K n) (a n) (famOf (G n))) ∧
-      (∀ n, Next C Ω (Cnd V B A e Y) A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n) (G n) (r (n + 1))
+      (∀ n, Stage C Ω P e N ℓ (r n) (v n) (K n) (a n) (famOf (G n))) ∧
+      (∀ n, Next C Ω P A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n) (G n) (r (n + 1))
         (v (n + 1)) (K (n + 1)) (a (n + 1)) (G (n + 1)) (E (n + 1))) ∧
       ∃ q ∈ V, ∀ s, s ∈ q ↔ s ∈ rndBinSeqs.{u} ∧ ∀ n, s ∈ r n := by
   have hm := h.model
@@ -368,7 +369,7 @@ theorem exists_run (S : Setting V B A e Y) (h : ArithModel V θ N)
   have hω := omega_mem (M := V)
   have hpair {a b : ZFSet.{u}} (ha : a ∈ N) (hb : b ∈ N) : ZFSet.pair a b ∈ N :=
     elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2 ha hb
-  have hcode {p w U g H} (hs : Stage C Ω (Cnd V B A e Y) e N ℓ p w U g (famOf H)) (hH : H ∈ N) :
+  have hcode {p w U g H} (hs : Stage C Ω P e N ℓ p w U g (famOf H)) (hH : H ∈ N) :
       code p w U g H ∈ N :=
     hpair hs.mem (hpair (h.nat _) (hpair hs.table (hpair hs.list hH)))
   have hcode' {p w U g H} (hs : code p w U g H ∈ N) : H ∈ N :=
@@ -381,11 +382,11 @@ theorem exists_run (S : Setting V B A e Y) (h : ArithModel V θ N)
     rw [hfx] at this
     exact (ZFSet.pair_mem_prod.mp this).1
   -- All members of the sequence are stages.
-  have hnext (n : ℕ) {p w U g H} (hs : Stage C Ω (Cnd V B A e Y) e N ℓ p w U g (famOf H))
-      (hx : x n = code p w U g H) : Trans C Ω (Cnd V B A e Y) A e N ℓ
+  have hnext (n : ℕ) {p w U g H} (hs : Stage C Ω P e N ℓ p w U g (famOf H))
+      (hx : x n = code p w U g H) : Trans C Ω P A e N ℓ
         (ZFSet.pair (D n) (ZFSet.pair (T n) (l n))) (x n) (x (n + 1)) (y (n + 1)) := by
     have ht := hD n
-    obtain ⟨p', w', U', g', G', F', h1, h2, h3, h4, h5, h6⟩ := hs.next S h hP hB hℓ hF ht.memD
+    obtain ⟨p', w', U', g', G', F', h1, h2, h3, h4, h5, h6⟩ := hs.next S hle h hP hB hℓ hF ht.memD
       ht.dense ht.memT ht.table ht.root ht.meml ht.index
     have hG := famSet_mem h h1.family
     rw [← famOf_famSet.{u} G'] at h1 h2
@@ -395,7 +396,7 @@ theorem exists_run (S : Setting V B A e Y) (h : ArithModel V θ N)
           w', U', g', _, F', rfl, hx, rfl, rfl, h1, h2, h3, h4, h5, h6⟩⟩)
     rwa [(hτi _ _).mp h7] at h8
   have hall (n : ℕ) : ∃ p w U g H, x n = code p w U g H ∧
-      Stage C Ω (Cnd V B A e Y) e N ℓ p w U g (famOf H) := by
+      Stage C Ω P e N ℓ p w U g (famOf H) := by
     induction n with
     | zero => exact ⟨p, w, U, g, H, hx0, hs⟩
     | succ n ih =>
@@ -404,7 +405,7 @@ theorem exists_run (S : Setting V B A e Y) (h : ArithModel V θ N)
       exact ⟨p', w', U', g', H', h3, h4.stage⟩
   choose r v K a G hxc hst using hall
   have h0 := code_inj ((hxc 0).symm.trans hx0)
-  have hE (n : ℕ) : ∃ F, Next C Ω (Cnd V B A e Y) A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n)
+  have hE (n : ℕ) : ∃ F, Next C Ω P A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n)
       (G n) (r (n + 1)) (v (n + 1)) (K (n + 1)) (a (n + 1)) (G (n + 1)) F := by
     obtain ⟨D', T', l', p, w, U, g, H, p', w', U', g', H', F', h1, h2, h3, -, h4⟩ :=
       hnext n (hst n) (hxc n)

@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.FanModel
-public import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.CohenSymmetry.Matrix
+public import TopologyByExample.OpenProblems.Resolved.FanModel
 
 /-!
 # Matching small families of functions in a Cohen extension
@@ -29,6 +29,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.CohenMatch
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega zfNat_mem_iff)
 
 section Ground
 
@@ -97,12 +98,12 @@ theorem exists_condition {j n : ZFSet.{u}} (hj : IsInjection ZFSet.omega κ j)
     ZFSet.pair (ZFSet.pair (apply j (zfNat k)) n) (zfNat (if k = m then 1 else 0))
   have hF (k : ℕ) : F k ∈ ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) := by
     refine ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr
-      ⟨apply_mem_codomain hj.1 (zfNat_mem_omega k), hn⟩, (zfNat_mem_zfNat_iff _ _).mpr ?_⟩
+      ⟨apply_mem_codomain hj.1 (zfNat_mem_omega k), hn⟩, zfNat_mem_iff.mpr ?_⟩
     split_ifs <;> decide
   have hprod : ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) ∈ M :=
     prod_mem (prod_mem hκ omega_mem) (trans omega_mem (zfNat_mem_omega 2))
   have hfin : (F '' {k | k ≤ m}).Finite := (Set.finite_le_nat m).image F
-  obtain ⟨e, he, _, hmem⟩ := realise_finite (M := M) hfin (by
+  obtain ⟨e, he, _, hmem⟩ := exists_isFiniteIn_of_finite (M := M) hfin (by
     rintro _ ⟨k, _, rfl⟩
     exact trans hprod (hF k))
   have hjinj {k l : ℕ} (h : apply j (zfNat k) = apply j (zfNat l)) : k = l :=
@@ -110,7 +111,8 @@ theorem exists_condition {j n : ZFSet.{u}} (hj : IsInjection ZFSet.omega κ j)
       (apply_mem_codomain hj.1 (zfNat_mem_omega k)) (graph hj.1 (zfNat_mem_omega k))
       (h ▸ graph hj.1 (zfNat_mem_omega l)))
   refine ⟨e, (mem_cohenPoset_P hκ).mpr ⟨he, fun x hx ↦ ?_, ⟨fun x hx ↦ ?_, fun x y z hy hz ↦ ?_⟩,
-    finite_in (dom_mem he) (finite_domain (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩, ?_, ?_, ?_⟩
+    isFiniteIn_of_finite (dom_mem he) (finite_dom (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
+    ?_, ?_, ?_⟩
   · obtain ⟨k, _, rfl⟩ := (hmem x).mp hx
     exact hF k
   · obtain ⟨k, _, rfl⟩ := (hmem x).mp hx

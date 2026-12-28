@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchStatement
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # Ground-model data for forcing sparseness

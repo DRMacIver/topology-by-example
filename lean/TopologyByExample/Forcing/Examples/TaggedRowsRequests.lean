@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.TaggedRowsFormulas
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Formulas for density requirements on countable assignments

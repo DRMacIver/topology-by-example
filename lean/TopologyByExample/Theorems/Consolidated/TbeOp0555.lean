@@ -5,8 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.Collapse.CH
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
+public import TopologyByExample.Forcing.Sentences.Blocks
 public import TopologyByExample.Theorems.SparseTwin010
 import Mathlib.Tactic.TypeStar
 
@@ -39,6 +43,7 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555.FilterModel
 
 open Forcing
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The set ω in the universe used for the forcing certificate. -/
 abbrev natDomain : ZFSet.{0} := ZFSet.omega
@@ -155,7 +160,6 @@ def poset (M : Set ZFSet.{0}) [TransitiveModel M] : ForcingPoset M where
 theorem le_iff {p q : ZFSet.{0}} : (poset M).Le p q ↔
     p ∈ conditions M ∧ q ∈ conditions M ∧ decode p ⊆* decode q := order_iff
 
-
 /-- A candidate above the index that meets the preceding finitely many tests. -/
 def hits (M : Set ZFSet.{0}) [TransitiveModel M] (s k m : ZFSet.{0}) : Prop :=
   k ∈ m ∧ ∀ j ∈ k, ∃ V ∈ conditions M, ZFSet.pair j V ∈ s ∧ m ∈ V
@@ -263,7 +267,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 /-- A coded ternary relation. -/
 def Trip (R a x y : ZFSet.{0}) : Prop :=
@@ -442,7 +445,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 open ZFFormula
 
@@ -814,7 +816,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 namespace Code
 
@@ -1532,7 +1533,7 @@ theorem group_of_ch (h : DiagonalBase M U) (hch : CHIn M) : ExistsGroup M :=
 
 /-- The generic extension of a model of CH has the required group. -/
 theorem group_model : ∃ N : CTM.{0}, ExistsGroup N.carrier := by
-  obtain ⟨M, hch⟩ := exists_ctm_CH.{0}
+  obtain ⟨M, hch⟩ := exists_ctm_ch_constructible.{0}
   obtain ⟨G, h, _⟩ := exists_generic M (poset M.carrier) (poset M.carrier).one_mem_P
   exact ⟨_, group_of_ch (generic_diagonal M h) (countablyClosed_preserves_chIn M _
     ((isCountablyClosedIn_iff_isSigmaClosed _).mpr sigmaClosed) h hch)⟩

@@ -8,8 +8,7 @@ module
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 public import TopologyByExample.OpenProblems.Resolved.LargeLuzinModel
 import all TopologyByExample.Forcing.CohenPairs.Bridge
-import all TopologyByExample.Forcing.Bridge.CantorTreeCoding
-import TopologyByExample.Forcing.Layer011
+import TopologyByExample.Forcing.Principles.CantorTrees
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 import TopologyByExample.OpenProblems.Resolved.EberleinLuzin
 import TopologyByExample.OpenProblems.Resolved.BinaryExpansion

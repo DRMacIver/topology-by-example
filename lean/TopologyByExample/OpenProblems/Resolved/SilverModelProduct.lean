@@ -6,6 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Cardinals.Countable
+import TopologyByExample.Forcing.Cardinals.Unions
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # The countable support product of Silver forcings
@@ -74,8 +77,15 @@ def conditions (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) : ZFSet.
 theorem conditions_mem (hk : κ ∈ M) : conditions M κ ∈ M := by
   have htwo : zfNat.{u} 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
   have hd : Definable1 M (Valid M κ) := by
+    have hc : Definable1 M fun p ↦ IsCountableIn M (dom p) :=
+      (DefinablePred.ex ((Delta0Pred.isDom trans nonempty 1 0).toDefinable.and
+        definable1_isCountableIn)).of_iff fun ρ hρ ↦
+        ⟨fun ⟨_, _, hd, h⟩ ↦ by
+          simp only [envCons_zero, envCons_succ] at hd h
+          change IsCountableIn M (dom (ρ 0))
+          exact hd ▸ h, fun h ↦ ⟨dom (ρ 0), dom_mem (hρ 0), rfl, h⟩⟩
     unfold Valid Free
-    zfdef [definable1_isCountableIn (M := M)]
+    zfdef [hc]
   exact sep_mem_of_definable hd (powersetIn_mem (prod_mem hk entries_mem))
 
 /-- The empty assignment is a condition. -/

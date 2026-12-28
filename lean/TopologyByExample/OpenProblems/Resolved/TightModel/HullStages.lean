@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Submodels.SkolemHull
 public import TopologyByExample.OpenProblems.Resolved.TightModel.MasterFilter
 import TopologyByExample.OpenProblems.Resolved.TightModel.TestSyntax
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The continuous family of hulls and its definitions in an extension

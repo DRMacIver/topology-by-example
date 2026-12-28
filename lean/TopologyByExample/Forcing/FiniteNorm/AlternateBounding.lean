@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
-public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Bounding posets are almost bounding

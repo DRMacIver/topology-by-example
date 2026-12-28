@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Stem
-public import TopologyByExample.Forcing.Miller.Poset
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.RandomGuess.Switch
-import all TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Miller.Definable
 
 /-!
 # Fans of interpreted Miller trees
@@ -39,17 +36,12 @@ open TransitiveModel PPointLimit PartitionTight
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {T : TestSystem.{u}}
   {θ N A W D g p v Z f : ZFSet.{u}}
 
-private theorem bdef_isSnoc {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : BTerm N t)
-    (hs : BTerm N s) (hr : BTerm N r) : BDef N (fun ρ ↦ t ρ = snoc (s ρ) (r ρ)) :=
-  BDef.atom (B := fun a b c _ ↦ a = snoc b c) (fun i j k _ ↦ PureDelta0.isSnoc j k i)
-    (fun _ _ _ _ _ ↦ Iff.rfl) ht hs hr ht
-
 private theorem bs (h : ∃ a, a ∈ N) (i j k : ℕ) : BDef N (fun ρ ↦ ρ i = snoc (ρ j) (ρ k)) :=
-  bdef_isSnoc (.var h _) (.var h _) (.var h _)
+  BDef.isSnoc (.var h _) (.var h _) (.var h _)
 
 private theorem bs' (h : ∃ a, a ∈ N) {u : ZFSet.{u}} (hu : u ∈ N) (i k : ℕ) :
     BDef N (fun ρ ↦ ρ i = snoc u (ρ k)) :=
-  bdef_isSnoc (.var h _) (.const hu) (.var h _)
+  BDef.isSnoc (.var h _) (.const hu) (.var h _)
 
 /-- Being an element of an element of a pair. -/
 private theorem mem_mem_pair {a b : ZFSet.{u}} : ∃ y ∈ ZFSet.pair a b, a ∈ y ∧ b ∈ y :=
@@ -87,10 +79,10 @@ private theorem bq (h : ∃ a, a ∈ N) {s r : (ℕ → ZFSet.{u}) → ZFSet.{u}
 
 /-- Functions with small values, by a bounded formula. -/
 def ValB (A W f : ZFSet.{u}) : Prop := (∀ z ∈ f, z ∈ W) ∧
-  ∀ x ∈ grid, ∃ a ∈ A, ZFSet.pair x a ∈ f ∧ ∀ b ∈ A, ZFSet.pair x b ∈ f → b = a
+  ∀ x ∈ natPairs, ∃ a ∈ A, ZFSet.pair x a ∈ f ∧ ∀ b ∈ A, ZFSet.pair x b ∈ f → b = a
 
 /-- The bounded formula describes functions with small values. -/
-theorem valB_iff (hf : f ⊆ ZFSet.prod grid A) : ValB A W f ↔ Values A W f := by
+theorem valB_iff (hf : f ⊆ ZFSet.prod natPairs A) : ValB A W f ↔ Values A W f := by
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨⟨hf, fun x hx ↦ ?_⟩, h1⟩
@@ -114,9 +106,9 @@ private def Branch (A : ZFSet.{u}) (Q : ForcingPoset V) (W D l r u f C : ZFSet.{
 
 /-- The sequence `h` consists of interpretations above successors of splitting nodes. -/
 private def Family (A : ZFSet.{u}) (Q : ForcingPoset V) (B W g D p v h : ZFSet.{u}) : Prop :=
-  (∀ x ∈ grid, ∃ f ∈ B, ZFSet.pair x f ∈ h ∧ ∀ f' ∈ B, ZFSet.pair x f' ∈ h → f' = f) ∧
+  (∀ x ∈ natPairs, ∃ f ∈ B, ZFSet.pair x f ∈ h ∧ ∀ f' ∈ B, ZFSet.pair x f' ∈ h → f' = f) ∧
   ∀ i ∈ ZFSet.omega, ∃ r ∈ Q.P, ∃ u ∈ r, Root A Q g D p v i r u ∧
-    ∀ l ∈ ZFSet.omega, ∃ x ∈ grid, x = ZFSet.pair i l ∧ ∃ f ∈ B, ZFSet.pair x f ∈ h ∧
+    ∀ l ∈ ZFSet.omega, ∃ x ∈ natPairs, x = ZFSet.pair i l ∧ ∃ f ∈ B, ZFSet.pair x f ∈ h ∧
       ∃ C ∈ Q.P, Branch A Q W D l r u f C
 
 /-- A node which is comparable with all nodes of a tree belongs to all stronger trees. -/
@@ -135,15 +127,15 @@ private theorem exists_root (hr : ReadsF A (millerPoset V) g D p) (hv : v ∈ p)
   exact ⟨r, hrP, u, hu, ⟨h1, hvu, h2⟩, hs⟩
 
 private theorem exists_family (hA : A ∈ V) (hW : W ∈ V) (hg : g ∈ V) (hp : p ∈ (millerPoset V).P)
-    (hD : Table (millerPoset V) grid A W D) (hDV : D ∈ V)
+    (hD : Table (millerPoset V) natPairs A W D) (hDV : D ∈ V)
     (hr : ReadsF A (millerPoset V) g D p) (hv : v ∈ p) (hc : ∀ t ∈ p, t ⊆ v ∨ v ⊆ t) :
-    ∃ h ∈ V, ZFSet.IsFunc grid (powersetIn V (ZFSet.prod grid A)) h ∧
-      Family A (millerPoset V) (powersetIn V (ZFSet.prod grid A)) W g D p v h := by
+    ∃ h ∈ V, ZFSet.IsFunc natPairs (powersetIn V (ZFSet.prod natPairs A)) h ∧
+      Family A (millerPoset V) (powersetIn V (ZFSet.prod natPairs A)) W g D p v h := by
   have hω := omega_mem (M := V)
   have hF := finSeqs_mem_of_mem hω
   have hP := (millerPoset V).P_mem
   have hl := (millerPoset V).le_mem
-  have hgr : grid ∈ V := prod_mem hω hω
+  have hgr : natPairs ∈ V := prod_mem hω hω
   have hGA := prod_mem hgr hA
   have hB := powersetIn_mem hGA
   have hpV := trans hP hp
@@ -178,7 +170,7 @@ private theorem exists_family (hA : A ∈ V) (hW : W ∈ V) (hg : g ∈ V) (hp :
         he ▸ hFm hi, _, hle.mem_left, j, hj, hlj, hle, ⟨_, ZFSet.mem_sep.mpr ⟨hw, .inl fun _ h ↦ h⟩,
           rfl, fun t ht ↦ (ZFSet.mem_sep.mp ht).2⟩, (valB_iff hsub).mpr h3, h4⟩
   have hhfn := isFunction_of_isFunc hhf
-  have hhm {x : ZFSet.{u}} (hx : x ∈ grid) : ZFSet.pair x (apply h x) ∈ h :=
+  have hhm {x : ZFSet.{u}} (hx : x ∈ natPairs) : ZFSet.pair x (apply h x) ∈ h :=
     pair_apply_mem hhfn ((dom_eq_of_isFunc hhf).symm ▸ hx)
   refine ⟨h, hh, hhf, fun x hx ↦ ⟨_, apply_mem_codomain hhf hx, hhm hx, fun f _ hf ↦
     (apply_eq_of_mem hhfn hf).symm⟩, fun i hi ↦ ?_⟩
@@ -192,7 +184,7 @@ private theorem exists_family (hA : A ∈ V) (hW : W ∈ V) (hg : g ∈ V) (hp :
   exact h4
 
 /-- Interpretations which are free from an index on and agree before this index are free. -/
-private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q grid A W D)
+private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q natPairs A W D)
     (hZ : Demand (zfNat c) Z) (hfree : FreeF B g Z) (hci : c ≤ i)
     (hroot : ∀ e ∈ zfNat i, ∀ m ∈ zfNat i, ∃ a ∈ A, ZFSet.pair (ZFSet.pair e m) a ∈ g ∧
       ZFSet.pair r (ZFSet.pair (ZFSet.pair e m) a) ∈ D)
@@ -200,7 +192,7 @@ private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q grid
     (hF : ∀ e < c, ∀ m ≥ i, apply f (ZFSet.pair (zfNat e) (zfNat m)) ∉ B) : FreeF B f Z := by
   intro z hz a ha
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
-  obtain ⟨e', hec, rfl⟩ := mem_zfNat.mp (hZ.row _ _ hz)
+  obtain ⟨e', hec, rfl⟩ := mem_zfNat_nat_iff.mp (hZ.row _ _ hz)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have hfn := isFunction_of_isFunc hf.func
   rcases Nat.lt_or_ge m i with hmi | hmi
@@ -217,8 +209,8 @@ private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q grid
 /-- **Fans.** Above some node there are infinitely many immediate successors with stronger trees and
 interpretations which avoid the bad tests in the given places. -/
 theorem exists_successors (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT : T.Mem N)
-    (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod grid T.A) ∈ N) {c : ℕ}
-    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table (millerPoset V) grid T.A W D) (hDN : D ∈ N)
+    (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod natPairs T.A) ∈ N) {c : ℕ}
+    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table (millerPoset V) natPairs T.A W D) (hDN : D ∈ N)
     (hgN : g ∈ N) (hZ : Demand (zfNat c) Z)
     (hp : p ∈ (millerPoset V).P) (hpN : p ∈ N) (hr : ReadsF T.A (millerPoset V) g D p)
     (hfree : FreeF T.bad g Z) (hv : v ∈ p) (hc : ∀ t ∈ p, t ⊆ v ∨ v ⊆ t) :
@@ -271,23 +263,24 @@ theorem exists_successors (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT 
     · exact finSeqs_eq_of_subset_dom_eq (hpT.2.1 hv) (hpT.2.1 hxp) h he.symm ▸ hx
     · exact finSeqs_eq_of_subset_dom_eq (hpT.2.1 hxp) (hpT.2.1 hv) h he ▸ hx
   -- A family of interpretations in the submodel.
-  obtain ⟨h, hhN, hhB, hh⟩ : ∃ h ∈ N, h ⊆ ZFSet.prod grid (powersetIn V (ZFSet.prod grid T.A)) ∧
-      Family T.A (millerPoset V) (powersetIn V (ZFSet.prod grid T.A)) W g D p v h := by
+  obtain ⟨h, hhN, hhB, hh⟩ : ∃ h ∈ N,
+    h ⊆ ZFSet.prod natPairs (powersetIn V (ZFSet.prod natPairs T.A)) ∧
+      Family T.A (millerPoset V) (powersetIn V (ZFSet.prod natPairs T.A)) W g D p v h := by
     obtain ⟨h₀, h1, h2, h3⟩ := exists_family (hm.trans hA) (hm.trans hWN) (hm.trans hgN) hp hD
       (hm.trans hDN) hr hv hc
-    have hU := prod_in hm hgr hB
+    have hU := Model.prod_mem hm hgr hB
     obtain ⟨h, h4, h5, h6⟩ := exists_mem_model hm hU (R := fun h ↦
-      (∀ z ∈ h, z ∈ ZFSet.prod grid (powersetIn V (ZFSet.prod grid T.A))) ∧
-      Family T.A (millerPoset V) (powersetIn V (ZFSet.prod grid T.A)) W g D p v h)
+      (∀ z ∈ h, z ∈ ZFSet.prod natPairs (powersetIn V (ZFSet.prod natPairs T.A))) ∧
+      Family T.A (millerPoset V) (powersetIn V (ZFSet.prod natPairs T.A)) W g D p v h)
       (by unfold Family Root Branch ValB ReadsF; bdef hne [bs hne _ _ _,
         bt hne (.const hgN) _ _ _, bt hne (.var hne _) _ _ _,
         bq hne (.const hDN) (.var hne _) _ _ _]) h1 h2.1 ⟨fun _ hz ↦ h2.1 hz, h3⟩
     exact ⟨h, h4, fun _ hz ↦ h5 _ hz, h6⟩
-  have hhf : ZFSet.IsFunc grid (powersetIn V (ZFSet.prod grid T.A)) h := ⟨hhB, fun x hx ↦ by
+  have hhf : ZFSet.IsFunc natPairs (powersetIn V (ZFSet.prod natPairs T.A)) h := ⟨hhB, fun x hx ↦ by
     obtain ⟨f, -, h1, h2⟩ := hh.1 x hx
     exact ⟨f, h1, fun f' h3 ↦ h2 f' (ZFSet.pair_mem_prod.mp (hhB h3)).2 h3⟩⟩
   have hhfn := isFunction_of_isFunc hhf
-  have hval {x f : ZFSet.{u}} (hf : f ∈ powersetIn V (ZFSet.prod grid T.A))
+  have hval {x f : ZFSet.{u}} (hf : f ∈ powersetIn V (ZFSet.prod natPairs T.A))
       (h1 : ZFSet.pair x f ∈ h) (h2 : ValB T.A W f) : Values T.A W (apply h x) := by
     rw [apply_eq_of_mem hhfn h1]
     exact (valB_iff ((mem_powersetIn hGA).mp hf).2).mp h2
@@ -305,8 +298,8 @@ theorem exists_successors (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT 
   have hi := zfNat_mem_omega.{u} i
   have hiN := hωs hi
   let Ψ (r u : ZFSet.{u}) : Prop := Root T.A (millerPoset V) g D p v (zfNat i) r u ∧
-    ∀ l ∈ ZFSet.omega, ∃ x ∈ grid, x = ZFSet.pair (zfNat i) l ∧
-      ∃ f ∈ powersetIn V (ZFSet.prod grid T.A), ZFSet.pair x f ∈ h ∧
+    ∀ l ∈ ZFSet.omega, ∃ x ∈ natPairs, x = ZFSet.pair (zfNat i) l ∧
+      ∃ f ∈ powersetIn V (ZFSet.prod natPairs T.A), ZFSet.pair x f ∈ h ∧
         ∃ C ∈ (millerPoset V).P, Branch T.A (millerPoset V) W D l r u f C
   obtain ⟨r, hrN, hr'⟩ := hm.pick (sep_mem_model hm hP (R := fun r ↦ ∃ u ∈ r, Ψ r u) (by
       unfold Ψ Root Branch ValB ReadsF

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Cardinality
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.RandomSouslin.Cross
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.RandomSouslin.Cross
 
 /-!
 # Finite sets of probably unrelated points
@@ -60,19 +60,20 @@ theorem exists_bound_finset {ι : Type*} (F : Finset ι) (d : ι → ZFSet.{u})
     · exact h ξ hξ (hlt α hα fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) j hj
 
 /-- The function `h` is constant on `J` or tends to infinity there. -/
-private def Settled (M : Set ZFSet.{u}) [TransitiveModel M] (h J : ZFSet.{u}) : Prop :=
+@[expose] def ConstantOrUnbounded (M : Set ZFSet.{u}) [TransitiveModel M] (h J : ZFSet.{u}) :
+    Prop :=
   (∃ c, ∀ ξ ∈ J, apply h ξ = c) ∨
     ∀ γ ∈ aleph1In M, ∃ δ ∈ aleph1In M, ∀ ξ ∈ J, δ ∈ ξ → γ ∈ apply h ξ
 
-private theorem Settled.mono {h J K : ZFSet.{u}} (hJ : Settled M h J) (hK : K ⊆ J) :
-    Settled M h K :=
+private theorem ConstantOrUnbounded.mono {h J K : ZFSet.{u}} (hJ : ConstantOrUnbounded M h J)
+    (hK : K ⊆ J) : ConstantOrUnbounded M h K :=
   hJ.imp (fun ⟨c, h⟩ ↦ ⟨c, fun ξ hξ ↦ h ξ (hK hξ)⟩) fun h γ hγ ↦
     let ⟨δ, hδ, h⟩ := h γ hγ; ⟨δ, hδ, fun ξ hξ ↦ h ξ (hK hξ)⟩
 
 private theorem IsCofinalAleph1In.exists_settled {J h : ZFSet.{u}} (hJ : IsCofinalAleph1In M J)
     (hJM : J ∈ M) (hJs : J ⊆ aleph1In M) (hh : h ∈ M)
     (hf : ZFSet.IsFunc (aleph1In M) (aleph1In M) h) :
-    ∃ K ∈ M, K ⊆ J ∧ IsCofinalAleph1In M K ∧ Settled M h K := by
+    ∃ K ∈ M, K ⊆ J ∧ IsCofinalAleph1In M K ∧ ConstantOrUnbounded M h K := by
   have hW : aleph1In M ∈ M := aleph1In_mem
   have hhi := isFunction_of_isFunc hf
   have hp (ξ : ZFSet.{u}) (hξ : ξ ∈ J) : ZFSet.pair ξ (apply h ξ) ∈ h :=
@@ -110,10 +111,10 @@ private theorem IsCofinalAleph1In.exists_settled {J h : ZFSet.{u}} (hJ : IsCofin
     · exact (hn (h ▸ ZFSet.mem_insert _ _)).elim
     · exact (hn (ZFSet.mem_insert_of_mem _ h)).elim
 
-private theorem IsCofinalAleph1In.exists_settled_all {J : ZFSet.{u}} (hJ : IsCofinalAleph1In M J)
+theorem IsCofinalAleph1In.exists_settled_all {J : ZFSet.{u}} (hJ : IsCofinalAleph1In M J)
     (hJM : J ∈ M) (hJs : J ⊆ aleph1In M) (h : ℕ → ZFSet.{u}) (hh : ∀ i, h i ∈ M)
     (hf : ∀ i, ZFSet.IsFunc (aleph1In M) (aleph1In M) (h i)) (n : ℕ) :
-    ∃ K ∈ M, K ⊆ J ∧ IsCofinalAleph1In M K ∧ ∀ i < n, Settled M (h i) K := by
+    ∃ K ∈ M, K ⊆ J ∧ IsCofinalAleph1In M K ∧ ∀ i < n, ConstantOrUnbounded M (h i) K := by
   induction n with
   | zero => exact ⟨J, hJM, fun _ h ↦ h, hJ, by simp⟩
   | succ n ih =>
@@ -131,14 +132,14 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
 
 /-- For each term `a` of `s` some condition below `p₀`, with excess of measure given by `k`, forces
 that no smaller term is related to `a`. -/
-private def Slack (p₀ E s k : ZFSet.{u}) : Prop :=
+@[expose] def Slack (p₀ E s k : ZFSet.{u}) : Prop :=
   ∀ a ∈ ran s, ∃ p ∈ P.P, P.Le p p₀ ∧ (p₀ ∈ P.P ∧ p ∈ P.P ∧ ∃ i j : ℕ,
     insert k k = zfNat i ∧ k = zfNat j ∧
       (i : ℝ) * m.μ.real (m.c p₀) ≤ (2 : ℕ) * j * m.μ.real (m.c p)) ∧
     ∀ a' ∈ ran s, a' ∈ a → ∀ q ∈ P.P, P.Le q p → ¬ ZFSet.pair q (ZFSet.pair a' a) ∈ E
 
 /-- The acceptable finite sequences of countable ordinals. -/
-def Acceptable (p₀ E s : ZFSet.{u}) : Prop :=
+@[expose] def Acceptable (p₀ E s : ZFSet.{u}) : Prop :=
   s ∈ finSeqs (aleph1In M.carrier) ∧ ∃ k ∈ ZFSet.omega, Slack m p₀ E s k
 
 variable {m} in
@@ -474,9 +475,9 @@ theorem isCountableIn_of_acceptable (h₀ : IsForcedRelation M P p₀ E) (hP : H
     · rintro ⟨i, hi⟩
       have hid : i ∈ zfNat n := hd ▸ mem_dom.mpr ⟨a, hi⟩
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hid hn)
-      exact ⟨i, (zfNat_mem_zfNat_iff i n).mp hid, (hfa i ξ (hJs hξ) a hi).symm⟩
+      exact ⟨i, zfNat_mem_iff.mp hid, (hfa i ξ (hJs hξ) a hi).symm⟩
     · rintro ⟨i, hi, rfl⟩
-      obtain ⟨a, ha⟩ := mem_dom.mp (hd ▸ (zfNat_mem_zfNat_iff i n).mpr hi :
+      obtain ⟨a, ha⟩ := mem_dom.mp (hd ▸ zfNat_mem_iff.mpr hi :
         zfNat i ∈ dom (apply F ξ))
       exact ⟨zfNat i, (hfa i ξ (hJs hξ) a ha).symm ▸ ha⟩
   let I := (Finset.range n).filter fun i ↦ ∀ γ ∈ W, ∃ δ ∈ W, ∀ ξ ∈ J, δ ∈ ξ → γ ∈ apply (f i) ξ

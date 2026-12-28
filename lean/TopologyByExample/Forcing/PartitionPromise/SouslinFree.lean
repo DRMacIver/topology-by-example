@@ -4,15 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
 public import TopologyByExample.Forcing.ProperModels.Assembly
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # No partition into `ℵ₁` closed sets with Souslin's hypothesis
@@ -37,42 +35,32 @@ namespace PartitionPromise
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 
-/-- An iteration which agrees with that of the forcing with promises at cofinally many stages, the
-set of which belongs to the ground model. -/
-theorem PromiseStages.of_eq (hE : E ∈ M.carrier)
+/-- An iteration which agrees at cofinally many stages, the set of which belongs to the ground
+model, with one whose iterands are the forcing with promises. -/
+theorem PromiseStages.of_eq {A : CSIterSpec M (aleph2In M.carrier)}
+    (hA : Supplies A fun N Q ↦ Q = promisePoset N.carrier) (hE : E ∈ M.carrier)
     (hc : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β)
-    (hκ : aleph2In M.carrier ∈ M.carrier) (ho : ZFSet.IsOrdinal (aleph2In M.carrier))
-    (h : ∀ β ∈ E, S.stageB β = (promiseSpec M hκ ho).stageB β ∧
-      S.stageQP β = (promiseSpec M hκ ho).stageQP β ∧
-      S.stageQle β = (promiseSpec M hκ ho).stageQle β ∧
-      S.stageQone β = (promiseSpec M hκ ho).stageQone β) : PromiseStages S E where
+    (h : ∀ β ∈ E, SameStage S A β) : PromiseStages S E where
   mem := hE
   cofinal := hc
-  pool := fun β hβ P le ↦ congrFun (congrFun (h β hβ).1 P) le
-  eval := fun β hβE hβ K hK ↦ supplies_promise M hκ ho β hβ _ rfl _
-    ((csIterStageQ_QP _ hβ).trans (congrFun (congrFun (h β hβE).2.1 _) _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun (congrFun (h β hβE).2.2.1 _) _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun (congrFun (h β hβE).2.2.2 _) _)) K hK
+  eval := fun β hβE hβ _ hK ↦ (h β hβE).stage hA hβ hK
 
 /-- When the forcing with promises alternates with another iterand, it is used at the even
 stages. -/
 theorem promiseStages_alternate (hκ : aleph2In M.carrier ∈ M.carrier)
     (ho : ZFSet.IsOrdinal (aleph2In M.carrier)) (B : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate (promiseSpec M hκ ho) B) (evens (aleph2In M.carrier)) := by
-  refine .of_eq (evens_mem hκ) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
-  · obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).1
-    exact ⟨β, hβ, he, hαβ⟩
-  · simp only [alternate, mix, ite_eq_left hβ, and_self]
+  refine .of_eq (supplies_promise M hκ ho) (evens_mem hκ) (fun α hα ↦ ?_) fun _ hβ ↦ .mix_left _ hβ
+  obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).1
+  exact ⟨β, hβ, he, hαβ⟩
 
 /-- What both iterands supply holds at every stage of an alternating iteration. -/
 theorem alternate_stage {A B : CSIterSpec M (aleph2In M.carrier)}
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (alternate A B) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (alternate A B) hγ).eval hK) := by
-  by_cases he : γ ∈ evens (aleph2In M.carrier)
-  · exact mix_of_mem (evens_mem A.κ_mem) hA hγ he hK
-  · exact mix_of_notMem (evens_mem A.κ_mem) hB hγ he hK
+    Φ (M.extend _ hK) ((csIterStageQ M (alternate A B) hγ).eval hK) :=
+  (supplies_mix _ hA hB).stage _ hγ _ hK
 
 /-- Two iterands which give bounding extensions give `𝔡 = ℵ₁` when they alternate. -/
 theorem alternate_dominatingNumberEqAleph1In {A B : CSIterSpec M (aleph2In M.carrier)}
@@ -114,7 +102,7 @@ theorem UniverseProfile.realised_noSouslin_noPartition (power : Bool) :
   have hd := alternate_dominatingNumberEqAleph1In hCH hAll (supplies_promise_givesBounding M hκ ho)
     (supplies_treePoset_givesBounding _ _) hG
   have hn := souslinFree_meagreUniformityEqAleph1In hCH (supplies_promise_rowPreserving M hκ ho) hG
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG)
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd

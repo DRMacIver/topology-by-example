@@ -62,10 +62,10 @@ def Tables (V : Set ZFSet.{u}) [TransitiveModel V] (J g C E R L : ZFSet.{u}) : P
     ZFSet.pair i t ∈ C ↔ Read V g i fun _ F _ ↦ t ∈ F) ∧
   (∀ i ∈ J, ∀ s ∈ sections V,
     ZFSet.pair i s ∈ E ↔ Read V g i fun D F _ ↦ Tiny (aleph1In V) D F s) ∧
-  (∀ u ∈ b3FinSubsetsIn V J, ∀ β ∈ aleph1In V,
+  (∀ u ∈ finSubsetsIn V J, ∀ β ∈ aleph1In V,
     ∀ z ∈ powersetIn V (ZFSet.prod J (aleph1In V)),
       ZFSet.pair u (ZFSet.pair β z) ∈ R ↔ Allowed V g u β z) ∧
-  ∀ u ∈ b3FinSubsetsIn V J, ∀ β ∈ aleph1In V, ∀ n ∈ ZFSet.omega,
+  ∀ u ∈ finSubsetsIn V J, ∀ β ∈ aleph1In V, ∀ n ∈ ZFSet.omega,
     ∀ z ∈ powersetIn V (ZFSet.prod J (aleph1In V)),
       ZFSet.pair (ZFSet.pair u β) (ZFSet.pair n z) ∈ L ↔ Specified V g u β n z
 

@@ -8,11 +8,14 @@ module
 public import TopologyByExample.Cardinals.LargePowerPeak
 public import TopologyByExample.Cardinals.LargePowerPeakApex
 public import TopologyByExample.Cardinals.LargePowerPeakCone
-public import TopologyByExample.Cardinals.SparseTwin004
 public import TopologyByExample.Cardinals.LargePowerPlateauRecipes
+public import TopologyByExample.Cardinals.SparseTwin004
 public import TopologyByExample.Cardinals.SpectrumRelative
 public import TopologyByExample.Cardinals.StandardOrdinals
-public import TopologyByExample.Forcing.Layer039
+public import TopologyByExample.Forcing.CountablePower.Exact
+public import TopologyByExample.Forcing.CountablePower.PeakGap
+public import TopologyByExample.Forcing.PowerFunction.CHLargePower
+public import TopologyByExample.Forcing.PowerFunction.TwoGaps
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 
@@ -1488,7 +1491,7 @@ private theorem old_double_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [Tra
   · rw [he]
   have hi := (hasInjectionIn_of_mem_cardSuccIn hm h).in_larger_model hMN
   exact (not_hasInjectionIn_cardSuccIn hn (hasInjectionIn_trans (cardSuccIn_mem hn) (hMN hm)
-    hn hi (hasInjectionIn_of_subset (hMN hm) (old_successor_subset hMN hκ)))).elim
+    hn hi (hasInjectionIn_of_subset (hMN hm) (cardSuccIn_subset_of_subset hMN hκ)))).elim
 
 private theorem old_double_extension {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
     (ho : OldDoubleBound M) (hMN : M ⊆ N) {κ : ZFSet.{u}} (hκ : κ ∈ M)

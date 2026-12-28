@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.OldClub
-import all TopologyByExample.Forcing.Constructible.DiamondStat
 
 /-!
 # Ground stationary sets inside new stationary sets
@@ -57,7 +56,7 @@ private theorem avoids (hk : κ ∈ V) (hr : IsRegularUncountableIn V κ)
   obtain ⟨hclub, hmiss⟩ := hsel p hpp ⟨E, (mem_powersetIn hk).mpr ⟨he, hE.1⟩, htE⟩
   apply hmiss a _ hpa
   refine hclub.2.2 a (hD.1 ha) (hd' a ha).1 fun x hx ↦ ?_
-  obtain ⟨y, hy, hxy⟩ := hclub.2.1 x (hr.1.1.isTransitive _ (hD.1 ha) hx)
+  obtain ⟨y, hy, hxy⟩ := hclub.2.1 x (hr.1.1.1.isTransitive _ (hD.1 ha) hx)
   have hfun := isFunction_of_isFunc hff
   have hpy : Q x p y := ⟨hxy, _, apply_mem_codomain hff hpp,
     pair_apply_mem hfun ((dom_eq_of_isFunc hff).symm ▸ hpp), hy⟩

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.PartitionTight.Join
 public import TopologyByExample.Forcing.PartitionTight.Reading
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.PartitionQSet.Preserve
@@ -105,7 +104,7 @@ theorem preservesLines_of_totallyProper (h : TotallyProper M.carrier Q) :
     sep_mem_model hm hP (by unfold Dec; bdef hne)
   -- A condition in the submodel which decides the tree such that the decided tree meets the line.
   obtain ⟨r, hrN, hr, hrD, hrp, w, s, h0w, -, hon, -, hrw, -, hmw⟩ := join A hF hℓ.steep
-    ⟨_, hℓ.idx 0⟩ (preord_poset Q) hP hL hT (ProperIteration.prod_mem_submodel hm hP hω) (hdec hT)
+    ⟨_, hℓ.idx 0⟩ (preord_poset Q) hP hL hT (Model.prod_mem hm hP hω) (hdec hT)
     (fun _ h ↦ h) hp hpN hpos hmeet (posTable_full Q.le_refl fun _ h ↦ h)
     (fun r hr _ ↦ ⟨r, hr, Q.le_refl r hr, ZFSet.pair_mem_prod.mpr ⟨hr, nd_mem_omega _⟩⟩)
     (fun r hr hrp ↦ by

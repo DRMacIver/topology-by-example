@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.RandomGuess.Ground
-public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-import all TopologyByExample.Forcing.PartitionTight.Strings
+public import TopologyByExample.Forcing.StringMeasure.Guesses
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The meagre ideal in extensions with good submodels
@@ -38,10 +38,8 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {ι r δ 
 /-! ### Sequences in the model -/
 
 omit [TransitiveModel W] in
-private theorem mem_of_ar {S : Set ℕ} (h : Ar (reals W) fun n : ℕ ↦ n ∈ S) : natSet S ∈ W := by
-  unfold Ar at h
-  have : S ∈ reals W := by simpa using h
-  exact this
+private theorem natSet_mem_of_ar {S : Set ℕ} (h : Ar (reals W) fun n : ℕ ↦ n ∈ S) :
+    natSet S ∈ W := mem_of_ar h
 
 /-- An arithmetical sequence gives a double sequence with equal rows. -/
 private theorem exists_double {a : ℕ → ℕ} (ha : Ar (reals W) fun p : ℕ × ℕ ↦ a p.1 = p.2)
@@ -52,7 +50,7 @@ private theorem exists_double {a : ℕ → ℕ} (ha : Ar (reals W) fun p : ℕ �
   have h𝒲 := arithClosed_reals (V := W)
   obtain ⟨φ, hφ, hp⟩ := exists_graph_of_primrec (V := W) (f := Nat.pair) Primrec₂.natPair
   have hG : natSet.{u} {q | a q.unpair.1 = q.unpair.2} ∈ W :=
-    mem_of_ar (ha.comp h𝒲 (f := fun q : ℕ ↦ (q.unpair.1, q.unpair.2)) (by
+    natSet_mem_of_ar (ha.comp h𝒲 (f := fun q : ℕ ↦ (q.unpair.1, q.unpair.2)) (by
       arith h𝒲 [Primrec.unpair]))
   generalize hGe : {q : ℕ | a q.unpair.1 = q.unpair.2} = G at hG
   have hGm (m v : ℕ) : Nat.pair m v ∈ G ↔ a m = v := by simp [← hGe]
@@ -91,7 +89,7 @@ private theorem exists_single {τ : ℕ → Set ℕ} (hτ : Ar (reals W) fun p :
   have h𝒲 := arithClosed_reals (V := W)
   obtain ⟨φ, hφ, hp⟩ := exists_graph_of_primrec (V := W) (f := Nat.pair) Primrec₂.natPair
   have hG : natSet.{u} {q | q.unpair.2 ∈ τ q.unpair.1} ∈ W :=
-    mem_of_ar (hτ.comp h𝒲 (f := fun q : ℕ ↦ (q.unpair.1, q.unpair.2)) (by
+    natSet_mem_of_ar (hτ.comp h𝒲 (f := fun q : ℕ ↦ (q.unpair.1, q.unpair.2)) (by
       arith h𝒲 [Primrec.unpair]))
   generalize hGe : {q : ℕ | q.unpair.2 ∈ τ q.unpair.1} = G at hG
   have hGm (m v : ℕ) : Nat.pair m v ∈ G ↔ v ∈ τ m := by simp [← hGe]
@@ -102,11 +100,11 @@ private theorem exists_single {τ : ℕ → Set ℕ} (hτ : Ar (reals W) fun p :
     · intro h
       ext v
       have := h _ (zfNat_mem_omega v)
-      simp only [exists_nat, hp, zfNat_mem_natSet, exists_eq_left, hGm] at this
+      simp only [exists_mem_omega, hp, zfNat_mem_natSet, exists_eq_left, hGm] at this
       exact this
     · rintro rfl v hv
       obtain ⟨v, rfl⟩ := mem_omega_iff.mp hv
-      simp only [exists_nat, hp, zfNat_mem_natSet, exists_eq_left, hGm]
+      simp only [exists_mem_omega, hp, zfNat_mem_natSet, exists_eq_left, hGm]
   have hf : ZFSet.IsFunc ZFSet.omega B (ZFSet.pairSep R ZFSet.omega B) := by
     refine ⟨fun z hz ↦ ?_, fun n hn ↦ ?_⟩
     · obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -235,7 +233,7 @@ theorem guesses (h : IsGround V ι r U) (hVW : V ⊆ W) (hs : Supplied W (system
         P (p.1, v) ∧ Q ((p.1, v), s) := by arith h𝒲 [hQ, hP]
       exact this.of_iff fun p ↦ by simp [← hP', ← hQ', τ]
     have hτV (n : ℕ) : natSet.{u} (τ n) ∈ powersetIn V ZFSet.omega := by
-      refine (mem_powersetIn omega_mem).mpr ⟨mem_of_ar ?_, natSet_subset _⟩
+      refine (mem_powersetIn omega_mem).mpr ⟨natSet_mem_of_ar ?_, natSet_subset _⟩
       have hF := hF.comp h𝒱 (f := fun s : Str ↦ ((n, g n), s)) (Primrec.pair (.const _) .id)
       obtain ⟨Q, hQ, hQ'⟩ : ∃ Q : Str → Prop, Ar (reals V) Q ∧ ∀ s, s ∈ F n (g n) ↔ Q s :=
         ⟨_, hF, fun _ ↦ Iff.rfl⟩
@@ -268,7 +266,7 @@ theorem guesses (h : IsGround V ι r U) (hVW : V ⊆ W) (hs : Supplied W (system
 /-! ### The invariants -/
 
 /-- The set of finite binary sequences given by a set of strings. -/
-private theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ T) :
+theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ T) :
     ∃ e ∈ V, e ⊆ rndBinSeqs ∧ ∀ s : Str, toSet s ∈ e ↔ s ∈ T := by
   obtain ⟨K, hK, hKs⟩ := exists_coding (W := V)
   have hS : natSet.{u} {n | ∃ s : Str, encode s = n ∧ s ∈ T} ∈ V := image_mem hT
@@ -276,17 +274,19 @@ private theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ 
     n ∈ natSet {n | ∃ s : Str, encode s = n ∧ s ∈ T}) rndBinSeqs,
     sep_mem_of_definable (by zfdef) rndBinSeqs_mem, ZFSet.sep_subset, fun s ↦ ?_⟩
   rw [ZFSet.mem_sep, and_iff_right (toSet_mem s)]
-  simp only [exists_nat, hKs, exists_eq_left', zfNat_mem_natSet]
+  simp only [exists_mem_omega, hKs, exists_eq_left', zfNat_mem_natSet]
   constructor
   · rintro ⟨s', he, hs⟩
     exact encode_injective he ▸ hs
   · exact fun h ↦ ⟨s, rfl, h⟩
 
-/-- **The covering number.** -/
-theorem meagreCoveringEqAleph1In (h : IsGround V ι r U) (hVW : V ⊆ W)
-    (hs : Supplied W (systems V U)) (h1 : aleph1In V = aleph1In W) :
+/-- If each point of `W` belongs to a nowhere dense tree of `V`, then the covering number of `W` is
+`ℵ₁`. -/
+theorem meagreCoveringEqAleph1In_of_trees (h : IsGround V ι r U) (hVW : V ⊆ W)
+    (h1 : aleph1In V = aleph1In W)
+    (ht : ∀ z : ℕ → Bool, (Ar (reals W) fun i ↦ z i = true) → ∃ T : Set Str,
+      (Ar (reals V) fun s ↦ s ∈ T) ∧ (∀ s, ∃ t, s <+: t ∧ t ∉ T) ∧ ∀ k, seg z k ∈ T) :
     MeagreCoveringEqAleph1In W := by
-  have hg := guesses h hVW hs
   have hB := rndBinSeqs_mem (M := V)
   have hP := powersetIn_mem hB
   let ℱ := ZFSet.sep (fun T ↦ ∀ s ∈ rndBinSeqs, ∃ t ∈ rndBinSeqs, s ⊆ t ∧ t ∉ T)
@@ -302,7 +302,7 @@ theorem meagreCoveringEqAleph1In (h : IsGround V ι r U) (hVW : V ⊆ W)
   · obtain ⟨h2, h3⟩ := ZFSet.mem_sep.mp hT
     exact ⟨((mem_powersetIn hB).mp h2).2, h3⟩
   · obtain ⟨z, hz, hzx⟩ := exists_real hx
-    obtain ⟨T, hT, hTn, hzT⟩ := hg.exists_tree (ar_mem hz)
+    obtain ⟨T, hT, hTn, hzT⟩ := ht z (ar_mem hz)
     obtain ⟨e, he, heB, heT⟩ := exists_treeSet hT
     refine ⟨e, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hB).mpr ⟨he, heB⟩, fun s hs ↦ ?_⟩,
       fun s hs hsx ↦ ?_⟩
@@ -313,14 +313,20 @@ theorem meagreCoveringEqAleph1In (h : IsGround V ι r U) (hVW : V ⊆ W)
       rw [heT, (hzx s).mp hsx]
       exact hzT _
 
+/-- **The covering number.** -/
+theorem meagreCoveringEqAleph1In (h : IsGround V ι r U) (hVW : V ⊆ W)
+    (hs : Supplied W (systems V U)) (h1 : aleph1In V = aleph1In W) :
+    MeagreCoveringEqAleph1In W :=
+  meagreCoveringEqAleph1In_of_trees h hVW h1 fun _ ↦ (guesses h hVW hs).exists_tree
+
 /-- A point whose set of ones belongs to the model is given by a member of the Cantor space. -/
-private theorem exists_point {x : ℕ → Bool} (hx : Ar (reals V) fun i ↦ x i = true) :
+theorem exists_point {x : ℕ → Bool} (hx : Ar (reals V) fun i ↦ x i = true) :
     ∃ X ∈ cantorRealsIn V, ∀ s : Str, toSet s ⊆ X ↔ s = seg x s.length := by
   have hω := omega_mem (M := V)
   have h2 : zfNat.{u} 2 ∈ V := trans hω (zfNat_mem_omega 2)
   have h1 : zfNat.{u} 1 ∈ V := trans hω (zfNat_mem_omega 1)
   have h0 : zfNat.{u} 0 ∈ V := trans hω (zfNat_mem_omega 0)
-  have hS : natSet.{u} {i | x i = true} ∈ V := mem_of_ar hx
+  have hS : natSet.{u} {i | x i = true} ∈ V := natSet_mem_of_ar hx
   let R (i c : ZFSet.{u}) : Prop := (c = zfNat 1 ∧ i ∈ natSet {i | x i = true}) ∨
     (c = zfNat 0 ∧ ¬ i ∈ natSet {i | x i = true})
   have hR (i : ℕ) (b : Bool) : R (zfNat i) (bit b) ↔ b = x i := by

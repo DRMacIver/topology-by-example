@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Master
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The `ℵ₂`-chain condition from the isomorphism condition
@@ -80,11 +79,23 @@ theorem Frame.map_apply {spec : CSIterSpec M (aleph2In M.carrier)} {θ N₁ N₂
   simp only [F.map, F.fix e h₁ h₂] at hp
   exact ⟨hv, (apply_eq_of_mem he hp).symm⟩
 
-/-- **The `ℵ₂`-chain condition from Shelah's isomorphism condition.** Over a model of the
-continuum hypothesis, a countable support iteration of length `ω₂` whose iterands satisfy the
-isomorphism condition has the `ℵ₂`-chain condition. -/
-theorem csIter_hasAleph2CC (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHIn M.carrier)
-    (hAll : AllPic spec) :
+/-- Every element of the ground model belongs to both submodels of some frame in which the iterands
+satisfy the isomorphism condition for the lifted isomorphisms. -/
+def HasFrames (spec : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+  ∀ x ∈ M.carrier, ∃ θ N₁ N₂ h i j, Frame spec θ N₁ N₂ h i j ∧ LiftsPic spec θ N₁ N₂ h i ∧
+    x ∈ N₁ ∧ x ∈ N₂ ∧ ∀ γ ∈ N₁, γ ∈ aleph2In M.carrier → γ ∈ j
+
+/-- Under the continuum hypothesis there are frames for all iterations whose iterands satisfy the
+isomorphism condition. -/
+theorem AllPic.hasFrames {spec : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic spec)
+    (hCH : CHIn M.carrier) : HasFrames spec := fun _ hx ↦
+  let ⟨θ, N₁, N₂, h, i, j, F, hF⟩ := exists_frame hCH spec hx
+  ⟨θ, N₁, N₂, h, i, j, F, hAll.lifts, hF⟩
+
+/-- **The `ℵ₂`-chain condition.** A countable support iteration of length `ω₂` whose iterands are
+proper and satisfy the isomorphism condition in enough frames has the `ℵ₂`-chain condition. -/
+theorem HasFrames.hasAleph2CC {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasFrames spec)
+    (hprop : CSIterAllProper M spec) :
     HasKappaCC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)) (aleph2In M.carrier) := by
   have := M.model
   have hω := isOrdinal_aleph2In (M := M.carrier)
@@ -93,7 +104,7 @@ theorem csIter_hasAleph2CC (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHI
   intro A hAM hA
   by_contra hNo
   obtain ⟨e, heM, he⟩ := hasInjectionIn_of_not_exists_lt_card h2M isCardinalIn_aleph2In hAM hNo
-  obtain ⟨θ, N₁, N₂, h, i, j, F, h₁, h₂, hsub⟩ := exists_frame hCH spec heM
+  obtain ⟨θ, N₁, N₂, h, i, j, F, hL, h₁, h₂, hsub⟩ := hS e heM
   have hf := isFunction_of_isFunc he.1
   have hd := dom_eq_of_isFunc he.1
   obtain ⟨hpN, hhp⟩ := F.map_apply hf hd h₁ h₂
@@ -105,7 +116,7 @@ theorem csIter_hasAleph2CC (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHI
   have hiIn := ZFSet.mem_insert_of_mem (aleph2In M.carrier) F.left
   have hRN := elemSubmodel_restrict_mem F.iso.mem F.iso.regular F.iso.left hpN F.left_mem
     (trans hAM hp₁A) hiM
-  obtain ⟨r, hr, -, hm⟩ := F.exists_master hAll (ZFSet.mem_insert i i) F.left_mem F.left
+  obtain ⟨r, hr, -, hm⟩ := F.exists_master hprop hL (ZFSet.mem_insert i i) F.left_mem F.left
     (csIterP_restrict_mem spec F.ord_i hiM h2M hp₁) hRN
   have hr₂ := F.le_image hpN hp₁ hm hr
   rw [hhp] at hr₂
@@ -119,5 +130,13 @@ theorem csIter_hasAleph2CC (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHI
   have hij : i = j := he.2 i F.left j F.right _ hp₂A
     (hEq ▸ pair_apply_mem hf (hd ▸ F.left)) (pair_apply_mem hf (hd ▸ F.right))
   exact hij ▸ F.lt
+
+/-- **The `ℵ₂`-chain condition from Shelah's isomorphism condition.** Over a model of the
+continuum hypothesis, a countable support iteration of length `ω₂` whose iterands satisfy the
+isomorphism condition has the `ℵ₂`-chain condition. -/
+theorem csIter_hasAleph2CC (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHIn M.carrier)
+    (hAll : AllPic spec) :
+    HasKappaCC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)) (aleph2In M.carrier) :=
+  (hAll.hasFrames hCH).hasAleph2CC hAll.proper
 
 end TopologyByExample.Forcing.ProperIteration

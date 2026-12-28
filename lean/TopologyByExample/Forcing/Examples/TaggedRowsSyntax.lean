@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.TaggedRowsRequests
 public import TopologyByExample.Forcing.Examples.TaggedRowsSentence
 public import TopologyByExample.Forcing.Examples.ThinBranchSyntax
+public import TopologyByExample.Forcing.Model.Countable
 
 /-!
 # Reflecting the frame into a countable transitive model
@@ -74,10 +75,7 @@ private theorem frame_def (w : ℕ) :
 theorem ground_of_frame (h : Frame Set.univ ZFSet.omega) :
     ∃ M : CTM.{0}, Frame M.carrier ZFSet.omega := by
   obtain ⟨φ, hφ, hr⟩ := sentence_of (P := Frame) (frame_def 0)
-  obtain ⟨S, hS⟩ := exists_countable_elementarySubstructure.{0}
-  have hM : TransitiveModel (mostowskiCollapse (S : Set ZFSet.{0}) '' (S : Set ZFSet.{0})) :=
-    transitiveModel_mostowskiCollapse_elementarySubstructure S
-  exact ⟨⟨_, hS.image _⟩, (hr _).mp
-    ((satisfies_mostowskiCollapse_image_iff S hφ).mpr ((hr _).mpr h))⟩
+  obtain ⟨M, hM⟩ := exists_ctm_equiv (Set.univ : Set ZFSet.{0})
+  exact ⟨M, (hr _).mp ((hM φ hφ).mpr ((hr _).mpr h))⟩
 
 end TopologyByExample.Forcing.TaggedRows

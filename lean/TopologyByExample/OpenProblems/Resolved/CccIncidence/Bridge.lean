@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Syntax
+public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Anti
-import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Syntax
 import TopologyByExample.Forcing.CoherentTree.Models
 
 /-!
@@ -150,7 +150,7 @@ def consistent : ConsistentWithZFC TopologyByExample.RowEscape where
   faithful := (sentence_exists.choose_spec.2 U).trans univ_iff
   model := by
     obtain ⟨N, S, hS, hT, -⟩ := CoherentTree.exists_ctm_martinAxiomFor_coherent.{0}
-    let P := b3SouslinTreePoset S hS hT
+    let P := souslinTreePoset S hS hT
     obtain ⟨G, hG, -⟩ := exists_generic N P P.one_mem_P
     exact ⟨N.extend P hG, (sentence_exists.choose_spec.2 _).mpr (tree_escape N hS hT hG)⟩
 

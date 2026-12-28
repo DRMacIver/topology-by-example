@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.CoherentTree.Poset
 
 /-!
 # Martin's axiom for posets with countable traces, and Souslin trees
@@ -35,7 +35,7 @@ open TransitiveModel CoherentTree
 with `T` is ccc. -/
 @[expose] def MartinAxiomTraces (N : Set ZFSet.{u}) [TransitiveModel N] (T : ForcingPoset N) :
     Prop :=
-  ∀ Q : ForcingPoset N, HasCCC N (b3ProdPoset Q T) → HasCountableTraces N Q →
+  ∀ Q : ForcingPoset N, HasCCC N (prodPoset Q T) → HasCountableTraces N Q →
     HasInjectionIn N Q.P (aleph1In N) → ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) →
       (∀ D ∈ 𝒟, Q.IsDense D) → ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧
         (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
@@ -43,7 +43,7 @@ with `T` is ccc. -/
         ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D
 
 /-- The family of the sets of conditions which colour a given element. -/
-private theorem exists_family {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
+theorem exists_family {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
     (hX : X ∈ N) (hD : D ∈ N) (hXi : HasInjectionIn N X (aleph1In N)) :
     ∃ F ∈ N, HasInjectionIn N F (aleph1In N) ∧ (∀ x ∈ X, coloured N X D x ∈ F) ∧
       ∀ A ∈ F, ∃ x ∈ X, A = coloured N X D x := by
@@ -76,15 +76,15 @@ at `ℵ₁` holds for the posets with countable traces and a ccc product with `S
 Souslin tree in the extension by `S`. -/
 theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
-    (hMA : MartinAxiomTraces N.carrier (b3SouslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hMA : MartinAxiomTraces N.carrier (souslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ¬ ExistsBinarySouslinTreeIn (N.extend _ hb).carrier := by
   intro hsou
   obtain ⟨X, hX, D, hD, hXi, hXu, hthin, hanti⟩ := exists_thinOrder_antichain hc hb hsou
   let Q := colourPoset N.carrier X D hX hD
   have hO := hthin b hb
-  have hprod : HasCCC N.carrier (b3ProdPoset Q (b3SouslinTreePoset S hS hT)) :=
-    prod_hasCCC_of_thinIn (b3SouslinTreePoset_hasCCC S hS hT) fun H hH ↦
+  have hprod : HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) :=
+    prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC S hS hT) fun H hH ↦
       (hthin H hH).thinIn (subset_genericExtension _ hH.one_mem)
   have hpred (y) (hy : y ∈ X) :
       IsCountableIn N.carrier (ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ D) X) :=

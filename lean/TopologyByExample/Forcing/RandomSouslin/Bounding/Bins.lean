@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.RandomSouslin.Cross
+public import TopologyByExample.Forcing.RandomSouslin.Unrelated
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Definability of approximate measures
@@ -36,64 +38,12 @@ section Definable
 
 variable {N : Set ZFSet.{u}}
 
-/-- A definable property of terms is definable. -/
-theorem Definable1.app_term {Q : ZFSet.{u} → Prop} (hQ : Definable1 N Q)
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) : DefinablePred N (fun ρ ↦ Q (t ρ)) :=
-  Term.subst (Q := fun x _ ↦ Q x) ht (hQ.of_iff fun _ _ ↦ Iff.rfl)
-
-/-- A definable relation between terms is definable. -/
-theorem Definable2.app_term {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q)
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) (hs : Term N s) :
-    DefinablePred N (fun ρ ↦ Q (t ρ) (s ρ)) :=
-  Term.subst (Q := fun x ρ ↦ Q x (s ρ)) ht (Term.subst (Q := fun y ρ ↦ Q (ρ 0) y) (hs.lift 1)
-    ((hQ.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl))
-
-/-- A definable ternary relation between terms is definable. -/
-theorem Definable3.app_term {Q : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable3 N Q)
-    {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) (hs : Term N s) (hr : Term N r) :
-    DefinablePred N (fun ρ ↦ Q (t ρ) (s ρ) (r ρ)) :=
-  Term.subst (Q := fun x ρ ↦ Q x (s ρ) (r ρ)) ht
-    (Term.subst (Q := fun y ρ ↦ Q (ρ 0) y (r (fun i ↦ ρ (i + 1)))) (hs.lift 1)
-      (Term.subst (Q := fun z ρ ↦ Q (ρ 1) (ρ 0) z) (hr.lift 2)
-        ((hQ.reindex (fun | 0 => 2 | 1 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl)))
-
-/-- Membership in the range of a term is definable. -/
-theorem definable_inRan [TransitiveModel N] {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t)
-    (hs : Term N s) : DefinablePred N (fun ρ ↦ t ρ ∈ ran (s ρ)) := by
-  have h : Definable2 N (fun x s ↦ x ∈ ran s) :=
-    ((PureDelta0.bex_ran 1 (PureDelta0.eq 0 1)).of_iff (Q := fun ρ : ℕ → ZFSet.{u} ↦
-      ρ 0 ∈ ran (ρ 1)) fun ρ ↦ ⟨fun ⟨x, hx, h⟩ ↦ (show x = ρ 0 from h) ▸ hx,
-        fun h ↦ ⟨_, h, rfl⟩⟩).toDefinablePred
-  exact h.app_term ht hs
-
-/-- Quantification over the range of a term keeps definability. -/
-theorem definable_ballRan [TransitiveModel N] {s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : Term N s)
-    {Q : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hQ : DefinablePred N (fun ρ ↦ Q (ρ 0) (fun i ↦ ρ (i + 1)))) :
-    DefinablePred N (fun ρ ↦ ∀ x ∈ ran (s ρ), Q x ρ) :=
-  (definable_all (Q := fun x ρ ↦ x ∈ ran (s ρ) → Q x ρ)
-    (definable_imp (definable_inRan (.var 0) (hs.lift 1)) hQ)).of_iff fun ρ hρ ↦
-      ⟨fun h x hx ↦ h x (trans (ran_mem (hs.mem ρ hρ)) hx) hx, fun h x _ hx ↦ h x hx⟩
-
-/-- Existential quantification over the range of a term keeps definability. -/
-theorem definable_bexRan [TransitiveModel N] {s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : Term N s)
-    {Q : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hQ : DefinablePred N (fun ρ ↦ Q (ρ 0) (fun i ↦ ρ (i + 1)))) :
-    DefinablePred N (fun ρ ↦ ∃ x ∈ ran (s ρ), Q x ρ) :=
-  (definable_ballRan (Q := fun x ρ ↦ ¬ Q x ρ) hs hQ.not).not.of_iff fun ρ _ ↦ by simp
-
-/-- A proposition without variables is definable. -/
-theorem definable_prop [TransitiveModel N] (p : Prop) : DefinablePred N (fun _ ↦ p) := by
-  by_cases h : p
-  · exact ((Term.var (N := N) 0).eq (.var 0)).of_iff fun _ _ ↦ by simp [h]
-  · exact ((Term.var (N := N) 0).eq (.var 0)).not.of_iff fun _ _ ↦ by simp [h]
-
 /-- Finite disjunctions of definable predicates are definable. -/
 theorem definable_finset_ex [TransitiveModel N] {α : Type*} (F : Finset α)
     {Q : α → (ℕ → ZFSet.{u}) → Prop} (hQ : ∀ a ∈ F, DefinablePred N (Q a)) :
     DefinablePred N (fun ρ ↦ ∃ a ∈ F, Q a ρ) := by
   induction F using Finset.cons_induction with
-  | empty => exact (definable_prop False).of_iff fun _ _ ↦ by simp
+  | empty => exact (DefinablePred.prop' False).of_iff fun _ _ ↦ by simp
   | cons a F _ ih =>
     exact ((hQ a (Finset.mem_cons_self _ _)).or
       (ih fun b hb ↦ hQ b (Finset.mem_cons_of_mem hb))).of_iff fun _ _ ↦ by simp
@@ -209,22 +159,6 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
 
 include m
 
-/-- The weakest condition represents a set of measure one. -/
-theorem measure_one : m.μ.real (m.c P.one) = 1 := by
-  refine le_antisymm measureReal_le_one
-    (le_of_forall_pos_lt_add fun ε hε ↦ ?_)
-  obtain ⟨Q, hQ, h⟩ := m.exhaust {P.one} (singleton_mem P.one_mem)
-    (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P)
-    ⟨fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P, fun p hp q hq hne ↦
-      (hne ((ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm)).elim⟩
-    (fun p hp ↦ ⟨_, ZFSet.mem_singleton.mpr rfl, p, hp, .refl hp, P.le_one p hp⟩) ε hε
-  have h1 : (⋃ q ∈ Q, m.c q) ⊆ m.c P.one :=
-    Set.iUnion₂_subset fun q hq ↦ (ZFSet.mem_singleton.mp (hQ q hq) ▸ subset_rfl)
-  have h2 := (measureReal_mono (μ := m.μ) (Set.compl_subset_compl.mpr h1)).trans_lt h
-  rw [measureReal_compl (m.meas _ P.one_mem_P)] at h2
-  simp only [probReal_univ] at h2
-  linarith
-
 /-- The union of a regular set lies in the set of the weakest condition. -/
 theorem event_subset_one (S : ZFSet.{u} → Prop) : m.event S ⊆ m.c P.one :=
   Set.iUnion₂_subset fun q hq ↦ m.mono _ _ (P.le_one q hq.1)
@@ -291,8 +225,8 @@ theorem definable_bins {ι : Type*} [Finite ι] (K : ℕ)
   have h1 := P.one_mem
   have hle : Definable1 M.carrier (fun p ↦ ¬ (p ∈ P.P ∧ P.one ∈ P.P ∧
       (K : ℝ) * m.μ.real (m.c p) ≤ j * m.μ.real (m.c P.one))) :=
-    (Definable2.app_term (m.definable_le K j) (.var 0) (.const h1)).not
-  refine (Term.bex (Q := fun p ρ ↦ S i ρ p ∧ ¬ (p ∈ P.P ∧ P.one ∈ P.P ∧
+    (Definable2.app (m.definable_le K j) (.var 0) (.const h1)).not
+  refine (DefinablePred.bex' (P := fun p ρ ↦ S i ρ p ∧ ¬ (p ∈ P.P ∧ P.one ∈ P.P ∧
     (K : ℝ) * m.μ.real (m.c p) ≤ j * m.μ.real (m.c P.one))) (.const hP)
       ((hS i).and hle)).of_iff fun ρ hρ ↦ ?_
   rw [bin, Nat.lt_ceil, m.lt_prob_iff (hreg i ρ hρ)]

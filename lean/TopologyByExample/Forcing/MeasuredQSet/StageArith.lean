@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Stages
-public import TopologyByExample.Forcing.MeasuredQSet.Arith
 
 /-!
 # The complexity of stages
@@ -23,6 +22,7 @@ David R. MacIver.
 namespace TopologyByExample.Forcing.MeasuredQSet
 
 open PartitionTight CreatureQSet RandomKept PointKept Encodable
+open RandomGuess (primrec_two_pow)
 
 variable {ι β : Type*} [Primcodable ι] [Primcodable β] {𝒜 : Set (Set ℕ)}
 
@@ -57,9 +57,6 @@ theorem ar_sInf (h𝒜 : ArithClosed 𝒜) {X : ι → Set ℕ} (hX : Ar 𝒜 fu
 /-- Adding a label at the end is primitive recursive. -/
 theorem primrec_app : Primrec₂ app :=
   Primrec.list_append.comp .fst (Primrec.list_cons.comp .snd (.const []))
-
-private theorem primrec_two_pow : Primrec fun a : ℕ ↦ 2 ^ a :=
-  Primrec₂.comp (Primrec₂.unpaired'.mp Nat.Primrec.pow) (.const 2) .id
 
 /-- The function `gro` is primitive recursive. -/
 theorem primrec_gro : Primrec gro := by

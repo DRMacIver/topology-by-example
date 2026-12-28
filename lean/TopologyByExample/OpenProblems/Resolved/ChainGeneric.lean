@@ -6,7 +6,12 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ChainPoset
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.Cohen.CCC
+import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Names.Valuation
+public import TopologyByExample.Forcing.Poset.Generic
+public import TopologyByExample.Forcing.Preservation.CCC
+import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Generic increasing sequences modulo finite sets
@@ -25,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LongChain
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 /-- The set `X` codes a sequence of subsets of `ω`, indexed by `κ`, that increases strictly modulo
 finite sets. -/
@@ -112,7 +117,7 @@ theorem exists_ext (hp : p ∈ conds M κ hκ) (hα : α ∈ κ) (hβ : β ∈ �
   have hβκ : β ∈ κ := ho.isTransitive.mem_trans hβ hα
   let F₀ : Set ZFSet.{u} := {ξ | ξ ∈ κ ∧ D p ξ 0}
   have hF₀ : F₀.Finite := by
-    refine (finite_domain (finite_out ((mem_cohenPoset_P _).mp hpC).2.2.2)).subset ?_
+    refine (finite_dom (IsFiniteIn.finite ((mem_cohenPoset_P _).mp hpC).2.2.2)).subset ?_
     rintro ξ ⟨-, h | h⟩ <;> exact mem_dom.mpr ⟨_, mem_dom.mpr ⟨_, h⟩⟩
   let N := max k n
   obtain ⟨q, hq, -, hv⟩ := exists_cond (hκ := hκ) (F := F₀ ∪ {β, α})

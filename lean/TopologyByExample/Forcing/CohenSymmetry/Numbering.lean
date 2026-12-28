@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Rows
 public import TopologyByExample.Forcing.CohenSymmetry.Rename
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Numbering a family of countable sets
@@ -70,8 +71,9 @@ theorem numbering (hk : κ ∈ M) (hu : U ∈ M) (ha : Internal M A)
     intro z hz
     obtain ⟨a, ha, n, hn, rfl⟩ := ZFSet.mem_prod.mp (hgi.1.1 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hsub ha, hn⟩)
-  exact ⟨E, he, isFunction_of_isFunc hef, fun _ hi ↦ mem_dom.mpr ⟨_, graph hef hi⟩,
-    fun _ hi ↦ hinj _ _ (graph hef hi)⟩
+  exact ⟨E, he, isFunction_of_isFunc hef, fun _ hi ↦
+    mem_dom.mpr ⟨_, pair_apply_mem_of_isFunc hef hi⟩,
+      fun _ hi ↦ hinj _ _ (pair_apply_mem_of_isFunc hef hi)⟩
 
 namespace Numbering
 
@@ -83,7 +85,7 @@ theorem read (hi : i ∈ κ) (hx : x ∈ A i) :
     ∃ n ∈ ZFSet.omega, Tag E i x n := by
   have hg := pair_apply_mem h.func (h.domain hi)
   exact ⟨_, apply_mem_codomain (h.inj i hi).1 hx,
-    _, mem_ran.mpr ⟨i, hg⟩, hg, graph (h.inj i hi).1 hx⟩
+    _, mem_ran.mpr ⟨i, hg⟩, hg, pair_apply_mem_of_isFunc (h.inj i hi).1 hx⟩
 
 /-- A tag is a pair of the selected numbering. -/
 theorem pair (hx : Tag E i x n) : ZFSet.pair x n ∈ apply E i := by

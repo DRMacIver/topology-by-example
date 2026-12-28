@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.CohenPairs.Strings
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 
 /-!
 # Fresh pairs of Cohen reals meet dense relations
@@ -94,7 +95,8 @@ public theorem hit_of_fresh :
   obtain ⟨hf', hff⟩ := (mem_funsIn hd' (antichainsIn_mem P)).mp hf
   have hd₁ := success_def (trans hk hi) (trans hk hj) hf'
   obtain ⟨q, hq, s, hs, t, ht, hw, hw', A, -, hpair, u, hu, hqu⟩ :=
-    meets_of_cofinal hG hd₁ (fun _ hp ↦ success_cofinal N hk hG hi hj hij hf he hi' hj' hd hp)
+    IsGeneric.meets_of_refinements hG hd₁ (fun _ hp ↦
+      success_cofinal N hk hG hi hj hij hf he hi' hj' hd hp)
   have hm := ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩
   have huf : u ∈ apply F (ZFSet.pair s t) :=
     (apply_eq_of_mem (isFunction_of_isFunc hff) hpair).symm ▸ hu

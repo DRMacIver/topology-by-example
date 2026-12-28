@@ -91,7 +91,7 @@ theorem stationary (hS : S ∈ (M.extend _ (generic hg hβ)).carrier)
   have hsub : S ⊆ aleph1In M.carrier := h₀ ▸ hs.1
   obtain ⟨B, hb, he⟩ := HighDiamond.ground_relation hj ho hS hsub
   refine ⟨h₁.symm ▸ hsub, fun C hC hcl ↦ ?_⟩
-  unfold IsClubIn at hcl
+  unfold IsClubIn IsClubInAt at hcl
   rw [h₁] at hcl
   obtain ⟨R, hr, he'⟩ := HighDiamond.ground_relation hg ho hC hcl.1
   obtain ⟨p, hpg, hh⟩ := hits_in_filter Q hg hr (by

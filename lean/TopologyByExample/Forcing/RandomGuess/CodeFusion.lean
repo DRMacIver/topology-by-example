@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeCatch
 public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
+public import TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!
 # Fusion for the forcing which codes a set
@@ -39,27 +40,6 @@ abbrev indices (V : Set ZFSet.{u}) [TransitiveModel V] (Y : ZFSet.{u}) :
 theorem ptX_iff {S : Set ℕ} {i : ℕ} : ptX S i = true ↔ Nat.pair 2 i ∈ S := by
   simp only [ptX, pt, row, Set.mem_ofPred_eq]
   classical exact decide_eq_true_iff
-
-/-- The strings which are used at a level for the point of a stage. -/
-theorem eq_lab_iff {S : Set ℕ} {v : Str} {j : ℕ} :
-    v = lab (ptX S) j ↔ Pre (row S 2) v ∧ v.length = len j := by
-  rw [pre_iff]
-  constructor
-  · rintro rfl
-    rw [length_lab]
-    exact ⟨rfl, rfl⟩
-  · rintro ⟨h, h'⟩
-    rw [h, h']
-    rfl
-
-/-- Different countable ordinals give different points. -/
-theorem IsGround.injective (h : IsGround V ι r U) : Function.Injective (points V U) := by
-  rintro ⟨a, ha⟩ ⟨b, hb⟩ he
-  have ho := isOrdinal_aleph1In (M := V)
-  rcases (ho.mem ha).mem_trichotomous (ho.mem hb) with hlt | rfl | hlt
-  · exact (h.ptX_ne hb hlt he.symm).elim
-  · rfl
-  · exact (h.ptX_ne ha hlt he).elim
 
 /-- The stages with indices in the submodel belong to the submodel. -/
 theorem IsGround.stage_mem (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr : r ∈ N)
@@ -192,7 +172,7 @@ theorem par_avoid : PAr.{u} fun G F (_ : ℕ) ↦
   refine PAr.of_iff (R := fun G F (_ : ℕ) ↦ ∃ m : ℕ, ∀ t : Seq, encode t ∈ F → ∀ i : ℕ, m ≤ i →
     ∀ v : Str, Q G F v ∧ v.length = len i → ¬ t[i]? = some v) ?_ fun G F _ ↦ ?_
   · parith [hQ, primrec_len]
-  · simp only [← h G F, ← eq_lab_iff, forall_eq]
+  · simp only [← h G F, ← lab_iff, forall_eq]
     exact exists_congr fun m ↦ forall₂_congr fun t ht ↦ (and_iff_right ht).symm
 
 /-- Each condition has a stronger condition which avoids a given point outside `Y`. -/
@@ -202,7 +182,7 @@ theorem exists_avoiding (h : IsGround V ι r U) (hP : IsCodes V W (points V U) (
   have hAW := arithClosed_reals (V := W)
   have hAV := arithClosed_reals (V := V)
   obtain ⟨hFW, -, hFc⟩ := (hP.mem F).mp hF
-  obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point h.injective (l := ⟨l, hl⟩) hlY
+  obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point (IsGround.points_injective h) (l := ⟨l, hl⟩) hlY
   let F' : Set ℕ := {m | ∃ s ∈ avoid (treeOf F) (ptX (U l)) n, encode s = m}
   have hF't : treeOf F' = avoid (treeOf F) (ptX (U l)) n := by
     ext s

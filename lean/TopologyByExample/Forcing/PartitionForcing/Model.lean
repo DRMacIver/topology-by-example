@@ -7,22 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.NoPartition
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.SouslinExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinExtension.QSet
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # A model in which Cantor space has no partition into `ℵ₁` closed sets
@@ -75,7 +64,7 @@ theorem SouslinPairIn.exists_extension_noPartition (M : CTM.{u}) (h : SouslinPai
     (ha : Avoiding M.carrier) :
     ∃ N : CTM.{u}, RemovesQSets M.carrier N.carrier ∧ ¬ClosedPartitionIn N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
-  obtain ⟨G, hG, -⟩ := exists_generic M (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic M (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨M.extend _ hG, {
     ch := souslinTree_chIn_iff M hS hSS hG
     power := souslinTree_powerAleph1EqContinuumIn_iff M hS hSS hG
@@ -89,7 +78,7 @@ theorem SouslinPairIn.exists_extension_noPartition (M : CTM.{u}) (h : SouslinPai
     not_borel := fun h h' ↦ h (borelIn_of_souslinTree M hS hSS hG h')
     borel := fun hb h ↦ souslinTree_borelIn M hS hSS hG h hb
     souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT hTT hc hG⟩
+      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT hTT hc hG⟩
     partition := souslinTree_closedPartitionIn M hS hSS hG }, ha.not_closedPartitionIn M hS hSS hG⟩
 
 namespace UniverseProfile

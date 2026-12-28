@@ -6,12 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Proper.Laver
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Step
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PPoint.Basic
+import TopologyByExample.Forcing.CanjarIteration.Step
+import TopologyByExample.Forcing.Souslin.Levels
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Promises with labels
@@ -205,18 +204,6 @@ private theorem Hit.cont (hd : d.In N) {j σ w i t n v : ZFSet.{u}} (hw : w ∈ 
   obtain ⟨y', hy', hwy', hUy'⟩ := h w' hw' hVw'
   exact ⟨hmn, c, hc, hic, γ, hγ, o, ho, hj, y', hy', hwy', ⟨U, hU, hUy', hUC⟩, hcap⟩
 
-omit [TransitiveModel N] in
-private theorem finite_subsets {L : ZFSet.{u}} (hL : Set.Finite {x | x ∈ L}) :
-    Set.Finite {t : ZFSet.{u} | t ⊆ L} := by
-  refine (hL.finite_subsets.preimage (f := fun t : ZFSet.{u} ↦ {x | x ∈ t})
-    fun a _ b _ h ↦ ?_).subset fun t ht x hx ↦ ht hx
-  exact ZFSet.ext fun x ↦ Set.ext_iff.mp h x
-
-private theorem finite_zfNat (n : ℕ) : Set.Finite {x | x ∈ zfNat.{u} n} := by
-  refine ((Finset.range n).finite_toSet.image zfNat.{u}).subset fun x hx ↦ ?_
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hx)
-  exact ⟨i, by simpa using zfNat_mem_iff.mp hx, rfl⟩
-
 /-- Finitely many open conditions on a label hold on a common neighbourhood. -/
 private theorem exists_common (hd : d.In N) {ι : Type*} {J : Set ι} (hJ : J.Finite)
     {P : ι → ZFSet.{u} → Prop} {w : ZFSet.{u}} (h : ∀ x ∈ J, P x w → ∃ V ∈ d.F, (∀ k ∈ V, k ∉ w) ∧
@@ -251,7 +238,7 @@ private theorem Bound.cont (hd : d.In N) {j σ L w : ZFSet.{u}} (hw : w ∈ d.Z)
     exact finite_zfNat k
   obtain ⟨V, hV, hVw, hs⟩ := exists_common hd
     (P := fun x w ↦ Hit d j σ m w x.1 x.2.1 x.2.2.1 x.2.2.2)
-    (hkf.prod ((finite_subsets hLf).prod (hLf.prod hLf))) (w := w) fun x hx hP ↦
+    (hkf.prod ((BinarySequence.finite_subsets hLf).prod (hLf.prod hLf))) (w := w) fun x hx hP ↦
       hP.cont hd hw (isOrdinal_omega.isTransitive _ hk hx.1)
   refine ⟨V, hV, hVw, fun w' hw' hVw' k' hk' hkσ' g hg hgf ↦ ?_⟩
   obtain rfl : k' = k := (dom_eq_of_isFunc hkσ').symm.trans (dom_eq_of_isFunc hkσ)
@@ -285,7 +272,7 @@ private theorem exists_bound (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V)
       (∀ x ∈ t, x ∈ L ∧ ZFSet.pair x i ∈ h) ∧ ∃ n ∈ L, ∃ v ∈ L, Hit d j σ m w i t n v)
     hω (funsIn_mem hω hkN) (by
       unfold Definable2 Hit Rel Cap
-      definable_terms) fun L hL ↦ by
+      zfdef) fun L hL ↦ by
       have := hno L hL
       unfold Bound at this
       push Not at this
@@ -329,7 +316,7 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
         Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
       unfold Definable2 Hits Bound Hit Rel Cap
-      definable_terms) fun σ hσ ↦ by
+      zfdef) fun σ hσ ↦ by
       have hσN := trans hSω hσ
       let D := ZFSet.sep (fun x ↦ ∃ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, ∃ V ∈ d.F,
         x = ZFSet.pair m (ZFSet.pair L V) ∧ ∀ w ∈ d.Z, (∀ k ∈ V, k ∉ w) → Bound d N j σ m L w)
@@ -337,7 +324,7 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
       have hD : D ∈ N := by
         refine sep_mem' (prod_mem hω (prod_mem hω hF)) ?_
         unfold Bound Hit Rel Cap
-        definable_terms
+        zfdef
       have hAt {w m L : ZFSet.{u}} (hw : w ∈ d.Z) (hm : m ∈ ZFSet.omega.{u})
           (hL : L ∈ ZFSet.omega.{u}) : At d.F D w m L ↔ Bound d N j σ m L w := by
         constructor
@@ -375,7 +362,7 @@ private theorem exists_unbounded_code (hd : d.In N) : ∃ γ ∈ d.O, (∀ A ⊆
       (ZFSet.prod d.S (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega d.F)))
   have hD : D ∈ N := by
     refine sep_mem' (prod_mem hS (prod_mem hω (prod_mem hω hF))) ?_
-    definable_terms
+    zfdef
   obtain ⟨γ, hγ, h⟩ := hd.codes D hD ZFSet.sep_subset
   refine ⟨γ, hγ, fun A hA m _ ⟨x, hx, hmx⟩ ↦ ?_, fun y t n v ⟨U, _, _, hr⟩ ↦ ?_⟩
   swap
@@ -467,10 +454,10 @@ theorem In.exists_promise (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V) {K
   obtain ⟨w, hw, hwy⟩ := hd.p.tuple k (fun i ↦ (x i).2.1) fun i hi ↦ (hP i hi).2.1
   let σ := ZFSet.pairSep (fun a b ↦ ∃ i < k, a = zfNat i ∧ b = c i) (zfNat k) ZFSet.omega
   have hσm {i : ℕ} {b : ZFSet.{u}} (h : ZFSet.pair (zfNat i) b ∈ σ) : b = c i := by
-    obtain ⟨-, -, i', -, h1, h2⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨-, -, i', -, h1, h2⟩ := pair_mem_pairSep.mp h
     rw [h2, zfNat_injective h1]
   have hσi {i : ℕ} (hi : i < k) : ZFSet.pair (zfNat i) (c i) ∈ σ :=
-    Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_iff.mpr hi, (hP i hi).2.2.2.1, i, hi, rfl, rfl⟩
+    pair_mem_pairSep.mpr ⟨zfNat_mem_iff.mpr hi, (hP i hi).2.2.2.1, i, hi, rfl, rfl⟩
   have hget {i : ZFSet.{u}} (hi : i ∈ zfNat.{u} k) : ∃ i' < k, i = zfNat i' := by
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hk hi)
     exact ⟨i, zfNat_mem_iff.mp hi, rfl⟩

@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionQSet.System
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.BoundedQSet.Decide
-import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -32,7 +31,8 @@ namespace TopologyByExample.Forcing.PartitionQSet
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
   ProperIteration
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N C Ω B A e Y P D T l p p' U U' g : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N C Ω B A e P le D T l p p' U U' g : ZFSet.{u}}
+  {W : ZFSet.{u} → ZFSet.{u} → Prop}
   {w w' : Node} {G : Set (Node × St)} {F : List ℕ} {ℓ : Line.{u}}
 
 /-- A stage of the fusion below the condition `p` above the node `w`. -/
@@ -136,14 +136,14 @@ theorem both_mem (h : ArithModel V θ N) (hP : Params N P A e) (hU : U ∈ N) (h
 
 /-- Nodes in a positive table can be found for all extensions of a condition which are defined on
 a finite set, with a bound for their codes. These extensions also belong to a dense open set. -/
-theorem exists_enter (S : Setting V B A e Y) {n : ℕ} {r : ZFSet.{u}} {u : Node}
-    (hU : Tab C Ω (Cnd V B A e Y) U n p) (hr : r ∈ Cnd V B A e Y) (hrp : r ⊆ p) (hf : Off e r F)
-    (hd : Dcd e (Cnd V B A e Y) U r F u) (hD : BoundedQSet.Open (Cnd V B A e Y) p D)
-    (hT : ∀ s ∈ Cnd V B A e Y, s ⊆ p → ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ ∃ v : Node,
+theorem exists_enter (S : RowCoding V B A e P W) {n : ℕ} {r : ZFSet.{u}} {u : Node}
+    (hU : Tab C Ω P U n p) (hr : r ∈ P) (hrp : r ⊆ p) (hf : Off e r F)
+    (hd : Dcd e P U r F u) (hD : BoundedQSet.Open P p D)
+    (hT : ∀ s ∈ P, s ⊆ p → ∃ s' ∈ P, s' ⊆ s ∧ ∃ v : Node,
       v.length = u.length ∧ ZFSet.pair s' (nd v) ∈ T)
-    (hTd : ∀ s ∈ Cnd V B A e Y, ∀ s' ∈ Cnd V B A e Y, s' ⊆ s → ∀ v : Node,
+    (hTd : ∀ s ∈ P, ∀ s' ∈ P, s' ⊆ s → ∀ v : Node,
       ZFSet.pair s (nd v) ∈ T → ZFSet.pair s' (nd v) ∈ T) (hl : l ∈ aleph1In V) :
-    ∃ K, ∃ t ∈ Cnd V B A e Y, Reach (Cnd V B A e Y) A e
+    ∃ K, ∃ t ∈ P, Reach P A e
       (U ∩ ZFSet.prod D ZFSet.omega) T l r F u u.length K t := by
   obtain ⟨K, -, t, ht, h1, h2, h3⟩ := exists_off S (σ := ℕ) (Γ := fun K s ↦
     ZFSet.pair s (nd u) ∈ U ∧ s ∈ D ∧ ∃ v : Node, v.length = u.length ∧ encode v ≤ K ∧
@@ -188,38 +188,36 @@ theorem ar_walkFam {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {Q : Sys}
   exact h1.and h𝒩 (.eq h𝒩 .snd h2)
 
 /-- **The next stage.** -/
-theorem Stage.next (S : Setting V B A e Y) (h : ArithModel V θ N)
-    (hP : Params N (Cnd V B A e Y) A e) (hB : B ∈ N) (hℓ : IsLine V C Ω B N ℓ)
-    (hF : Fast C Ω ℓ (reals N)) (hs : Stage C Ω (Cnd V B A e Y) e N ℓ p w U g G)
-    (hDN : D ∈ N) (hD : BoundedQSet.Open (Cnd V B A e Y) (rndBinSeqs.{u}) D) (hTN : T ∈ N)
-    (hT : PosTable C Ω (Cnd V B A e Y) (codeLe V (aleph1In V) B A e Y) T rndBinSeqs [])
-    (hT0 : ∀ s ∈ Cnd V B A e Y, ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ ZFSet.pair s' (nd []) ∈ T)
+theorem Stage.next (S : RowCoding V B A e P W)
+    (hle : ∀ a ∈ P, ∀ b ∈ P, ZFSet.pair a b ∈ le ↔ a ⊆ b) (h : ArithModel V θ N)
+    (hP : Params N P A e) (hB : B ∈ N) (hℓ : IsLine V C Ω B N ℓ)
+    (hF : Fast C Ω ℓ (reals N)) (hs : Stage C Ω P e N ℓ p w U g G)
+    (hDN : D ∈ N) (hD : BoundedQSet.Open P (rndBinSeqs.{u}) D) (hTN : T ∈ N)
+    (hT : PosTable C Ω P le T rndBinSeqs [])
+    (hT0 : ∀ s ∈ P, ∃ s' ∈ P, s' ⊆ s ∧ ZFSet.pair s' (nd []) ∈ T)
     (hlN : l ∈ N) (hl : l ∈ aleph1In V) :
-    ∃ p' w' U' g' G' F', Stage C Ω (Cnd V B A e Y) e N ℓ p' w' U' g' G' ∧ Marks C ℓ w' F' G' ∧
-      p' ⊆ p ∧ U' ⊆ U ∧ Treat (Cnd V B A e Y) A e D T l p' F' w' U' ∧ Leads C ℓ w G w' F' := by
+    ∃ p' w' U' g' G' F', Stage C Ω P e N ℓ p' w' U' g' G' ∧ Marks C ℓ w' F' G' ∧
+      p' ⊆ p ∧ U' ⊆ U ∧ Treat P A e D T l p' F' w' U' ∧ Leads C ℓ w G w' F' := by
   have hne := h.nonempty
   have h𝒩 := h.arithClosed
-  have hle : ∀ a ∈ Cnd V B A e Y, ∀ b ∈ Cnd V B A e Y,
-      ZFSet.pair a b ∈ codeLe V (aleph1In V) B A e Y ↔ a ⊆ b :=
-    fun a ha b hb ↦ pair_mem_codeLe.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨ha, hb, h⟩⟩
-  have hone : rndBinSeqs.{u} ∈ Cnd V B A e Y := mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩
-  have hord : Preord (Cnd V B A e Y) (codeLe V (aleph1In V) B A e Y) :=
+  have hone := S.one_mem
+  have hord : Preord P le :=
     ⟨fun a ha ↦ (hle a ha a ha).mpr fun _ h ↦ h, fun a ha b hb c hc h1 h2 ↦ (hle a ha c hc).mpr
       fun _ h ↦ (hle b hb c hc).mp h2 ((hle a ha b hb).mp h1 h)⟩
-  have hD' : BoundedQSet.Open (Cnd V B A e Y) p D :=
-    ⟨hD.sub, hD.down, fun r hr _ ↦ hD.dense r hr (codeP_subset hr)⟩
+  have hD' : BoundedQSet.Open P p D :=
+    ⟨hD.sub, hD.down, fun r hr _ ↦ hD.dense r hr (S.sub_one hr)⟩
   set U₁ := U ∩ ZFSet.prod D ZFSet.omega with hU₁
   have hU₁N : U₁ ∈ N := by
     have := h.omega
-    have h1 := prod_mem_submodel h.model hDN this
+    have h1 := h.model.prod_mem hDN this
     have h2 := hs.table
     have h3 := sep_mem_model h.model h2 (R := fun z ↦ z ∈ ZFSet.prod D ZFSet.omega) (by bdef hne)
     convert h3 using 1
     ext z
     rw [ZFSet.mem_inter, ZFSet.mem_sep]
-  have hU₁t : Tab C Ω (Cnd V B A e Y) U₁ w.length p := hs.tab.restrict hD.down
-  have hTt (n c : ℕ) : Tab C Ω (Cnd V B A e Y) (shade (Cnd V B A e Y) T [] n c) n p :=
-    (tab_shade hle hone hT).below (codeP_subset hs.cnd)
+  have hU₁t : Tab C Ω P U₁ w.length p := hs.tab.restrict hD.down
+  have hTt (n c : ℕ) : Tab C Ω P (shade P T [] n c) n p :=
+    (tab_shade hle hone hT).below (S.sub_one hs.cnd)
   -- A closed list of conditions, a row, and the tree of walks.
   obtain ⟨g', hg', hcl⟩ := exists_closed h hP hU₁N hTN hlN hs.list hs.conds
   obtain ⟨i, hiN, hi1, hi⟩ := exists_index S h hP hB hg' hcl.mem
@@ -228,8 +226,8 @@ theorem Stage.next (S : Setting V B A e Y) (h : ArithModel V θ N)
   have hrow (j : ℕ) (hj : L ≤ j) : ZFSet.pair i (zfNat (ℓ.num j)) ∈ B :=
     hL _ (hj.trans (hℓ.mono.le_apply)) ((hℓ.marks _).mpr ⟨j, rfl⟩)
   have hO : Ar (reals N) (· ∈ {u | ∃ s, (u, s) ∈ G}) := .ex h𝒩 hs.family
-  have hdec : ∀ u x y s, w <+: u → PartitionTight.Part x y → entOf (Cnd V B A e Y) A e U₁ T l g g'
-      {q | q ∈ G ∧ w <+: q.1} (u ++ [x]) s y → decOf (Cnd V B A e Y) e U₁ T p g' (u.length + 1) y s
+  have hdec : ∀ u x y s, w <+: u → PartitionTight.Part x y → entOf P A e U₁ T l g g'
+      {q | q ∈ G ∧ w <+: q.1} (u ++ [x]) s y → decOf P e U₁ T p g' (u.length + 1) y s
         (u ++ [y]) ∧ ∀ k ∈ s.2, ¬ (sysOf B e i g').dom s.1 k := by
     rintro u x y s hwu hxy ⟨a, ⟨ha, h0⟩, h1⟩
     refine ⟨⟨fun _ h ↦ (hs.att _ _ ha h0).1 (h1.sub h), fun t ht hts hf ↦ ?_⟩,
@@ -257,10 +255,10 @@ theorem Stage.next (S : Setting V B A e Y) (h : ArithModel V θ N)
         (fun s hs' hsp ↦ by
           obtain ⟨s₁, hs₁, h5, h6⟩ := hT0 s hs'
           obtain ⟨s₂, hs₂, h7, v, hv, h8⟩ := hT.exists_length hord hone ⟨b, hb⟩ hs₁
-            ((hle _ hs₁ _ hone).mpr (codeP_subset hs₁)) h6 (u ++ [x]).length
+            ((hle _ hs₁ _ hone).mpr (S.sub_one hs₁)) h6 (u ++ [x]).length
           exact ⟨s₂, hs₂, fun _ h ↦ h5 ((hle _ hs₂ _ hs₁).mp h7 h), v, hv, h8⟩)
         (fun s hs' s' hs'' hss v ↦ hT.down s hs' s' hs'' v
-          ((hle _ hs' _ hone).mpr (codeP_subset hs')) ((hle _ hs'' _ hs').mpr hss)) hl
+          ((hle _ hs' _ hone).mpr (S.sub_one hs')) ((hle _ hs'' _ hs').mpr hss)) hl
       obtain ⟨a₁, ha₁⟩ := hcl.old a
       obtain ⟨a', ha'⟩ := hcl.ext a₁ F (u ++ [x]) (u ++ [x]).length K ⟨t, ht, ha₁ ▸ h4⟩
       exact ⟨x, hx, ⟨_, hG⟩, (a', F), K, a, ⟨hG, hwx⟩, ha₁ ▸ ha'⟩) (max L w.length)
@@ -270,14 +268,14 @@ theorem Stage.next (S : Setting V B A e Y) (h : ArithModel V θ N)
   have hlen : (w₁ ++ [y]).length = w₁.length + 1 := by simp
   have hwn : w.length ≤ w₁.length + 1 := h1.length_le.trans (Nat.le_succ _)
   have hstate {u : Node} (hu : u ∈ walk (sysOf B e i g')
-      (decOf (Cnd V B A e Y) e U₁ T p g' (w₁.length + 1) y) (st y) (w₁ ++ [y])) :=
+      (decOf P e U₁ T p g' (w₁.length + 1) y) (st y) (w₁ ++ [y])) :=
     walk_state hu hd1 hd2
   have hwle {u : Node} (hu : u ∈ walk (sysOf B e i g')
-      (decOf (Cnd V B A e Y) e U₁ T p g' (w₁.length + 1) y) (st y) (w₁ ++ [y])) :=
+      (decOf P e U₁ T p g' (w₁.length + 1) y) (st y) (w₁ ++ [y])) :=
     walk_le hu (fun _ _ h ↦ h) fun _ _ _ h h' _ hx ↦ h' (h hx)
   have hpos := (hrich _ y hwn).positive hlen.ge hd1 hd2
-  refine ⟨cond g' (st y).1, w₁ ++ [y], both (Cnd V B A e Y) U₁ T (w₁.length + 1) y, g',
-    walkFam (sysOf B e i g') (decOf (Cnd V B A e Y) e U₁ T p g' (w₁.length + 1) y) (st y)
+  refine ⟨cond g' (st y).1, w₁ ++ [y], both P U₁ T (w₁.length + 1) y, g',
+    walkFam (sysOf B e i g') (decOf P e U₁ T p g' (w₁.length + 1) y) (st y)
       (w₁ ++ [y]), (st y).2,
     ⟨?_, hcl.mem _, both_mem h hP hU₁N hTN _ _, hg', ?_, ?_, hcl.mem, ?_, ?_, ?_, ?_⟩, ?_, hd1.1,
     ?_, ⟨hr.off, hr.alm, hd1.2, ?_, y, ?_⟩, ?_⟩

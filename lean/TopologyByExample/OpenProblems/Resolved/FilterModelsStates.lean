@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsGood
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsRun
 import TopologyByExample.Forcing.FiniteNorm.Decide
+import TopologyByExample.Forcing.Cardinals.FiniteSequences
 
 /-!
 # Skeletons with promises in a transitive model
@@ -138,14 +139,14 @@ theorem exists_states {𝒳 : Pre → ZFSet.{u} → Prop}
       (∀ n, R n (P n) (B n) (P (n + 1)) (B (n + 1))) ∧ PTerm V (fun ρ ↦ P (de ℕ (ρ 0))) ∧
       DefTerm V fun ρ ↦ B (de ℕ (ρ 0)) := by
   let C := powersetIn V (finSeqs ZFSet.omega)
-  have hC : C ∈ V := powersetIn_mem finSeqs_omega_mem
+  have hC : C ∈ V := powersetIn_mem (finSeqs_mem_of_mem omega_mem)
   let A := ZFSet.sep (fun x ↦ 𝒳 (dp (left x)) (right x)) (ZFSet.prod C (promises V))
   have h2 : Definable2 V fun x y ↦ 𝒳 (dp x) y := h𝒳
   have hA : A ∈ V := sep_mem_of_definable
     ((h2.app (defTerm_left (.var 0)) (defTerm_right (.var 0))).of_iff fun _ _ ↦ Iff.rfl)
     (prod_mem hC promises_mem)
   have hcd {p : Pre} {𝒜 : ZFSet.{u}} (h : 𝒳 p 𝒜) : ZFSet.pair (cd p) 𝒜 ∈ A :=
-    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn finSeqs_omega_mem).mpr
+    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn (finSeqs_mem_of_mem omega_mem)).mpr
       ⟨(hG _ _ h).real.cd, cd_subset p⟩, (hG _ _ h).rows.mem_promises⟩, by simpa using h⟩
   obtain ⟨f, hf, hF, h0', h1⟩ := exists_sequence_of_definable hA (hcd h0)
     (R := fun k x y ↦ R (de ℕ k) (dp (left x)) (right x) (dp (left y)) (right y))

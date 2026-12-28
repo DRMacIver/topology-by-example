@@ -5,20 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Nodes
-import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.MixedIteration.Basic
+import Mathlib.Order.Interval.Set.Infinite
+import TopologyByExample.Forcing.ProperPreservation.Category
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.Miller.Uniformity
-import all TopologyByExample.Forcing.ProperPreservation.Category
 
 /-!
 # Families avoiding slaloms and coverings of Cantor space
@@ -38,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureModel
 
-open TransitiveModel PartitionForcing ProperPreservation CreatureQSet MillerUniformity
+open TransitiveModel PartitionForcing ProperPreservation CreatureQSet BinarySequence
 
 /-- The sequence `s` describes the value `a` at the place `j`: in the part of `s` with number `j`,
 the first value different from zero occurs at `a`. -/
@@ -142,7 +140,7 @@ theorem _root_.TopologyByExample.Forcing.CreatureQSet.Avoiding.meagreCoveringEqA
   have hsub {T} (hT : T ∈ ℱ) : T ⊆ rndBinSeqs :=
     ((mem_powersetIn hB).mp (ZFSet.mem_sep.mp hT).1).2
   refine ⟨ℱ, hℱ, ?_, fun T hT ↦ ?_, fun y hy ↦ ?_⟩
-  · refine hasInjectionIn_trans hℱ hI h1 (hasInjectionIn_of_determined hℱ hI hR
+  · refine hasInjectionIn_trans hℱ hI h1 (hasInjectionIn_of_selector hℱ hI hR
       (fun T hT ↦ (ZFSet.mem_sep.mp hT).2) fun T hT T' hT' z _ hz hz' ↦ ?_)
       (hasInjectionIn_trans hI (prod_mem h1 h1) h1 (hasInjectionIn_of_subset hI fun z hz ↦ ?_)
         (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))
@@ -163,7 +161,7 @@ theorem _root_.TopologyByExample.Forcing.CreatureQSet.Avoiding.meagreCoveringEqA
     let S := ZFSet.pairSep (Hit c y) ZFSet.omega ZFSet.omega
     have hS : S ∈ V := pairSep_mem (by unfold Hit; zfdef) hω hω
     have hSi {j a} : ZFSet.pair j a ∈ S ↔ j ∈ ZFSet.omega ∧ a ∈ ZFSet.omega ∧ Hit c y j a :=
-      Filling.pair_mem_pairSep
+      pair_mem_pairSep
     have hlt {j a a' : ZFSet.{u}} (hj : j ∈ ZFSet.omega) (ha' : a' ∈ ZFSet.omega)
         (h : Hit c y j a) (h' : Hit c y j a') : a' ∉ a := fun haa ↦ by
       obtain ⟨k, hk, -⟩ := hc.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hj, ha'⟩)

@@ -7,11 +7,12 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Poset.Product
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Preservation.ProductCCC
 
 /-!
 # Destroying the Souslin trees of an extension
@@ -43,7 +44,7 @@ section Colour
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {X D x y n p q : ZFSet.{u}}
 
 /-- Comparability of elements of one colour. -/
-def colourOrder (X D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def colourOrder (X D : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.prod X ZFSet.omega, ∃ b ∈ ZFSet.prod X ZFSet.omega,
     z = ZFSet.pair a b ∧ ∃ x ∈ X, ∃ y ∈ X, ∃ n ∈ ZFSet.omega, a = ZFSet.pair x n ∧
       b = ZFSet.pair y n ∧ ZFSet.pair x y ∈ D)
@@ -142,38 +143,32 @@ theorem thinOrder_colourOrder (T : ThinOrder K X D) (hX : X ∈ K) (hD : D ∈ K
     rwa [(ZFSet.pair_inj.mp he).1, (ZFSet.pair_inj.mp he').1]
 
 /-- Finite sets of coloured elements without comparable elements of one colour. -/
-def colourConditions (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def colourConditions (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) :
+    ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∀ a ∈ p, ∀ b ∈ p, ZFSet.pair a b ∉ colourOrder X D)
-    (b3FinSubsetsIn K (ZFSet.prod X ZFSet.omega))
+    (finSubsetsIn K (ZFSet.prod X ZFSet.omega))
 
 /-- Membership in the set of conditions. -/
 theorem mem_colourConditions (hX : X ∈ K) : p ∈ colourConditions K X D ↔
     p ∈ K ∧ p ⊆ ZFSet.prod X ZFSet.omega ∧ IsFiniteIn K p ∧
       ∀ a ∈ p, ∀ b ∈ p, ZFSet.pair a b ∉ colourOrder X D := by
   refine ZFSet.mem_sep.trans ?_
-  rw [mem_b3FinSubsetsIn (prod_mem hX omega_mem)]
+  rw [mem_finSubsetsIn (prod_mem hX omega_mem)]
   tauto
 
 /-- The set of conditions belongs to the model. -/
 theorem colourConditions_mem (hX : X ∈ K) (hD : D ∈ K) : colourConditions K X D ∈ K :=
   sep_mem_of_definable ((DefinablePred.ball trans 0 (DefinablePred.ball trans 1
     (Delta0Pred.pair_mem_const trans nonempty (colourOrder_mem hX hD) 1 0).toDefinable.not)).of_iff
-      fun _ _ ↦ Iff.rfl) (b3FinSubsetsIn_mem (prod_mem hX omega_mem))
+      fun _ _ ↦ Iff.rfl) (finSubsetsIn_mem (prod_mem hX omega_mem))
 
-private theorem empty_mem_colourConditions (hX : X ∈ K) :
+theorem empty_mem_colourConditions (hX : X ∈ K) :
     (∅ : ZFSet.{u}) ∈ colourConditions K X D :=
   (mem_colourConditions hX).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
-private theorem pair_mem_reverse {P : ZFSet.{u}} :
-    ZFSet.pair p q ∈ ZFSet.pairSep (fun p q ↦ q ⊆ p) P P ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p := by
-  rw [ZFSet.mem_pairSep]
-  exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨_, ha, _, hb, rfl, h⟩⟩
-
 /-- **The specialising poset** of an order `D` on `X`. -/
-def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
+@[expose] def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
     (hD : D ∈ K) : ForcingPoset K where
   P := colourConditions K X D
   le := ZFSet.pairSep (fun p q ↦ q ⊆ p) (colourConditions K X D) (colourConditions K X D)
@@ -186,18 +181,18 @@ def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : 
   le_subset z hz := by
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl p hp := pair_mem_reverse.mpr ⟨hp, hp, fun _ h ↦ h⟩
+  le_refl p hp := pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
   le_trans p q r h h' := by
-    obtain ⟨hp, -, h⟩ := pair_mem_reverse.mp h
-    obtain ⟨-, hr, h'⟩ := pair_mem_reverse.mp h'
-    exact pair_mem_reverse.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
-  le_one p hp := pair_mem_reverse.mpr ⟨hp, empty_mem_colourConditions hX, ZFSet.empty_subset _⟩
+    obtain ⟨hp, -, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
+  le_one p hp := pair_mem_pairSep.mpr ⟨hp, empty_mem_colourConditions hX, ZFSet.empty_subset _⟩
 
 variable {hX : X ∈ K} {hD : D ∈ K}
 
 /-- The order of the specialising poset is reverse inclusion. -/
 theorem colourPoset_le_iff : (colourPoset K X D hX hD).Le p q ↔
-    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p := pair_mem_reverse
+    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p := pair_mem_pairSep
 
 /-- The specialising poset of a set of size ℵ₁ has size ℵ₁. -/
 theorem hasInjectionIn_colourPoset (h : HasInjectionIn K X (aleph1In K)) :
@@ -209,10 +204,10 @@ theorem hasInjectionIn_colourPoset (h : HasInjectionIn K X (aleph1In K)) :
   have hi : HasInjectionIn K (ZFSet.prod X ZFSet.omega) (aleph1In K) :=
     hasInjectionIn_trans hY (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hX hw h1 h1 h
       (hasInjectionIn_of_subset hw hs)) (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hs)
-  exact hasInjectionIn_trans (colourConditions_mem hX hD) (b3FinSubsetsIn_mem hY) h1
+  exact hasInjectionIn_trans (colourConditions_mem hX hD) (finSubsetsIn_mem hY) h1
     (hasInjectionIn_of_subset (colourConditions_mem hX hD) fun p h ↦
       (ZFSet.mem_sep.mp (show p ∈ colourConditions K X D from h)).1)
-      (b3_hasInjectionIn_finSubsetsIn hY h1 isCardinalIn_aleph1In hs hi)
+      (hasInjectionIn_finSubsetsIn hY h1 isCardinalIn_aleph1In hs hi)
 
 /-- A model in which the order is thin has no uncountable antichain of the specialising poset. -/
 theorem ThinOrder.thinIn {N : Set ZFSet.{u}} [TransitiveModel N] (hKN : K ⊆ N)
@@ -241,7 +236,7 @@ theorem ThinOrder.thinIn {N : Set ZFSet.{u}} [TransitiveModel N] (hKN : K ⊆ N)
     colourPoset_le_iff.mpr ⟨hu, hAP hq, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
 
 /-- Conditions giving a colour to `x`. -/
-def coloured (K : Set ZFSet.{u}) [TransitiveModel K] (X D x : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def coloured (K : Set ZFSet.{u}) [TransitiveModel K] (X D x : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) (colourConditions K X D)
 
 /-- The set of conditions giving a colour to an element belongs to the model. -/
@@ -263,7 +258,7 @@ theorem coloured_dense (hx : x ∈ X) (hirr : ZFSet.pair x x ∉ D) :
     choose f hf using h
     refine Set.infinite_range_of_injective (f := fun n ↦ ZFSet.pair (f n) (zfNat.{u} n))
       (fun m n h ↦ zfNat_injective (ZFSet.pair_inj.mp h).2)
-        ((CohenSymmetry.finite_out hpf).subset ?_)
+        ((IsFiniteIn.finite hpf).subset ?_)
     rintro _ ⟨n, rfl⟩
     exact hf n
   have hnw := zfNat_mem_omega.{u} n
@@ -289,7 +284,7 @@ end Colour
 
 /-- Martin's axiom at ℵ₁ for the posets of size at most ℵ₁ whose product with `T` is ccc. -/
 @[expose] def MartinAxiomFor (N : Set ZFSet.{u}) [TransitiveModel N] (T : ForcingPoset N) : Prop :=
-  ∀ poset : ForcingPoset N, HasCCC N (b3ProdPoset poset T) →
+  ∀ poset : ForcingPoset N, HasCCC N (prodPoset poset T) →
     HasInjectionIn N poset.P (aleph1In N) → ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) →
       (∀ D ∈ 𝒟, poset.IsDense D) → ∃ H ∈ N, H ⊆ poset.P ∧ poset.one ∈ H ∧
         (∀ p ∈ H, ∀ q ∈ poset.P, poset.Le p q → q ∈ H) ∧
@@ -301,59 +296,24 @@ at ℵ₁ holds for the posets with a ccc product with `S`, then there is no Sou
 extension by `S`. -/
 theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ¬ ExistsBinarySouslinTreeIn (N.extend _ hb).carrier := by
   intro hsou
   obtain ⟨X, hX, D, hD, hXi, hthin, hcol⟩ := exists_thinOrder hc hb hsou
   have h1 := aleph1In_mem (M := N.carrier)
   let Q := colourPoset N.carrier X D hX hD
-  have hprod : HasCCC N.carrier (b3ProdPoset Q (b3SouslinTreePoset S hS hT)) :=
-    prod_hasCCC_of_thinIn (b3SouslinTreePoset_hasCCC S hS hT) fun H hH ↦
+  have hprod : HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) :=
+    prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC S hS hT) fun H hH ↦
       (hthin H hH).thinIn (subset_genericExtension _ hH.one_mem)
-  -- the dense sets of conditions which colour a given element
-  let F := ZFSet.sep (fun A ↦ ∃ x ∈ X, (∀ p ∈ A, p ∈ Q.P ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) ∧
-    ∀ p ∈ Q.P, (∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) → p ∈ A) (powersetIn N.carrier Q.P)
-  have hin (x p : ℕ) : DefinablePred N.carrier (fun ρ ↦ ∃ n ∈ ZFSet.omega,
-      ZFSet.pair (ρ x) n ∈ ρ p) := (Delta0Pred.bex_const trans omega_mem
-    (Delta0Pred.pair_mem trans nonempty (x + 1) 0 (p + 1))).toDefinable
-  have hF : F ∈ N.carrier := sep_mem_of_definable ((DefinablePred.bex_const trans hX
-    ((DefinablePred.ball trans 1 ((DefinablePred.mem_const Q.P_mem 0).and (hin 1 0))).and
-      (DefinablePred.ball_const trans Q.P_mem ((hin 1 0).imp
-        (DefinablePred.mem nonempty 0 2))))).of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem Q.P_mem)
-  have hFm {A} (h : A ∈ F) : ∃ x ∈ X, A = coloured N.carrier X D x := by
-    obtain ⟨-, x, hx, h₁, h₂⟩ := ZFSet.mem_sep.mp h
-    exact ⟨x, hx, ZFSet.ext fun p ↦ ⟨fun hp ↦ ZFSet.mem_sep.mpr (h₁ p hp), fun hp ↦
-      h₂ p (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hp).2⟩⟩
-  have hFx {x} (hx : x ∈ X) : coloured N.carrier X D x ∈ F :=
-    ZFSet.mem_sep.mpr ⟨(mem_powersetIn Q.P_mem).mpr ⟨coloured_mem hX hD (trans hX hx),
-      ZFSet.sep_subset⟩, x, hx, fun p hp ↦ ZFSet.mem_sep.mp hp, fun p hp h ↦
-        ZFSet.mem_sep.mpr ⟨hp, h⟩⟩
-  have hFi : HasInjectionIn N.carrier F (aleph1In N.carrier) := by
-    refine hasInjectionIn_trans hF hX h1 (hasInjectionIn_of_hasSurjectionIn hF hX ?_) hXi
-    let R (x A : ZFSet.{u}) := (∀ p ∈ A, p ∈ Q.P ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) ∧
-      ∀ p ∈ Q.P, (∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) → p ∈ A
-    have hR : Definable2 N.carrier R :=
-      ((DefinablePred.ball trans 1 ((DefinablePred.mem_const Q.P_mem 0).and (hin 1 0))).and
-        (DefinablePred.ball_const trans Q.P_mem ((hin 1 0).imp
-          (DefinablePred.mem nonempty 0 2)))).of_iff fun _ _ ↦ Iff.rfl
-    have he {x A} (h : R x A) : A = coloured N.carrier X D x :=
-      ZFSet.ext fun p ↦ ⟨fun hp ↦ ZFSet.mem_sep.mpr (h.1 p hp), fun hp ↦
-        h.2 p (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hp).2⟩
-    obtain ⟨g, hg, hgf, hgs⟩ := Singular.select_rel hX hF hR fun x hx ↦
-      ⟨_, hFx hx, fun p hp ↦ ZFSet.mem_sep.mp hp, fun p hp h ↦ ZFSet.mem_sep.mpr ⟨hp, h⟩⟩
-    refine ⟨g, hg, hgf, fun A hA ↦ ?_⟩
-    obtain ⟨x, hx, rfl⟩ := hFm hA
-    obtain ⟨A, hA, -⟩ := hgf.2 x hx
-    exact ⟨x, hx, he (hgs x A hA) ▸ hA⟩
   have hirr (x) : ZFSet.pair x x ∉ D := (hthin b hb).irrefl x
-  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := hMA Q hprod (hasInjectionIn_colourPoset hXi) F hF hFi
-    fun A hA ↦ by
-      obtain ⟨x, hx, rfl⟩ := hFm hA
-      exact coloured_dense hx (hirr x)
+  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := HasFiltersFor.exists_filter (hMA Q hprod
+    (hasInjectionIn_colourPoset hXi)) h1 hX hXi
+    (R := fun x p ↦ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) (by zfdef) fun x hx p hp ↦
+      have ⟨q, hq, hle⟩ := coloured_dense hx (hirr x) p hp
+      ⟨q, hle, (ZFSet.mem_sep.mp hq).2⟩
   obtain ⟨x, hx, y, hy, n, hn, hxc, hyc, hxy⟩ := hcol _ (sUnion_mem hH) fun x hx ↦ by
-    obtain ⟨p, hp, h⟩ := hmeet _ (hFx hx)
-    obtain ⟨-, n, hn, h⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨p, hp, n, hn, h⟩ := hmeet x hx
     exact ⟨n, hn, ZFSet.mem_sUnion.mpr ⟨p, hp, h⟩⟩
   obtain ⟨p, hp, hxp⟩ := ZFSet.mem_sUnion.mp hxc
   obtain ⟨q, hq, hyq⟩ := ZFSet.mem_sUnion.mp hyc

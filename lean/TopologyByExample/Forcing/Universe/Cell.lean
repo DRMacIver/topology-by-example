@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Assembling a universe profile

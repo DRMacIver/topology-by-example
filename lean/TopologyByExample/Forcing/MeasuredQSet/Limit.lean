@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.First
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PointKept.Choose
-import TopologyByExample.Forcing.PointKept.Enumerate
-import TopologyByExample.Forcing.PointKept.System
 
 /-!
 # Generic conditions below which no test is bad
@@ -67,7 +66,7 @@ theorem exists_limit (h : Setting D V T Y H θ N l) (hfix : ∀ i, D.sys.fix i �
     (hδN : ∀ x ∈ aleph1In V, x ∈ N ↔ x ∈ δ)
     (havoid : ∀ α ∈ aleph1In M, α ∉ δ → ∀ᶠ j in atTop, D.pt α j ∉ W j)
     (hy : {i | y i = true} ∈ reals V) (hW : Ar (reals V) fun p : ℕ × ℕ ↦ p.2 ∈ W p.1)
-    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) grid testCodes Λ Γ) (hΓN : Γ ∈ N)
+    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) natPairs testCodes Λ Γ) (hΓN : Γ ∈ N)
     (hR : Rated rates Λ) (hr : r ∈ N) (hrf : ZFSet.IsFunc ZFSet.omega (D.conds V T Y) r) (c : ℕ) :
     ∃ (j : ℕ) (s q : ZFSet.{u}), s ∈ D.conds V T Y ∧ s ⊆ apply r (zfNat j) ∧ q ⊆ s ∧
       (∀ m, ∃ k, DecidesVal s (combRow (D.poset h.sub h.T_mem h.Y_mem) Γ c) m k) ∧
@@ -99,9 +98,9 @@ theorem exists_limit (h : Setting D V T Y H θ N l) (hfix : ∀ i, D.sys.fix i �
   obtain ⟨hWN', hyN'⟩ := hxs
   have h𝒱 := h'.model.arithClosed
   have hyA : Ar (reals N') fun n : ℕ ↦ y n = true :=
-    MeasuredQSet.ar_mem (𝒩 := reals N') (A := {i | y i = true}) hyN'
+    ar_mem (𝒩 := reals N') (S := {i | y i = true}) hyN'
   have hWA : Ar (reals N') fun p : ℕ × ℕ ↦ p.2 ∈ W p.1 := by
-    refine ((MeasuredQSet.ar_mem (𝒩 := reals N') (A := W') hWN').comp h𝒱
+    refine ((ar_mem (𝒩 := reals N') (S := W') hWN').comp h𝒱
       (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2) (by
         have := Primrec₂.natPair; arith h𝒱 [this])).of_iff fun p ↦ ?_
     constructor
@@ -139,7 +138,7 @@ theorem exists_limit (h : Setting D V T Y H θ N l) (hfix : ∀ i, D.sys.fix i �
       fun n ↦ (hst n).2.2.2.1, fun n ↦ ?_, ?_⟩
     · refine tset_mem h.model ((arStage_codeStage h𝒩 (X := fun _ : ℕ ↦ X (f n)) ?_).S.comp h𝒩
         (f := fun u : List ℕ ↦ (0, u)) (by arith h𝒩))
-      exact (MeasuredQSet.ar_mem (hen.real (f n))).comp h𝒩 (f := fun p : ℕ × ℕ ↦ p.2)
+      exact (ar_mem (hen.real (f n))).comp h𝒩 (f := fun p : ℕ × ℕ ↦ p.2)
         (by arith h𝒩)
     · exact h'.model.model.trans (tset_mem h'.model (ar_limit h𝒱 hB' hyA hσ w))
   have hS0 : (codeStage (X (f 0))).S = fun u ↦ node u ∈ s := by rw [hf, hZS]

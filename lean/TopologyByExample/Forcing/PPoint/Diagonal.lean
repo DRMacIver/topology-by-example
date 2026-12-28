@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.Basic
-import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Model.ChoiceRecursion
 
 /-!
 # Diagonalization at a P-point

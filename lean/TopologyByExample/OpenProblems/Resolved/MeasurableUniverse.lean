@@ -5,12 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.OpenProblems.Resolved.LeastUniverse
 public import Mathlib.SetTheory.ZFC.VonNeumann
-import TopologyByExample.Theorems.CardinalBoundTransfers
-import all TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.OpenProblems.Resolved.LeastUniverse
+public import TopologyByExample.Theorems.BelowMeasurable
 import Mathlib.SetTheory.Cardinal.Regular
+import TopologyByExample.Theorems.CardinalBoundTransfers
 
 /-!
 # A measurable cardinal gives a Grothendieck universe

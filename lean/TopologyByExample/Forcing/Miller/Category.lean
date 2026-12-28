@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
+public import TopologyByExample.Forcing.Principles.Miller
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Covering Cantor space by the monochromatic trees of a reaping family

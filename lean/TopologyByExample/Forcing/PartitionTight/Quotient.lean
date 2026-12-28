@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Sets
-public import TopologyByExample.Forcing.PPoint.LimitState
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PPoint.Limit
-public import TopologyByExample.Forcing.PPoint.LimitMaster
-public import TopologyByExample.Forcing.LaverHitting.Names
-import TopologyByExample.Forcing.NoNewReals.NameChain
+public import TopologyByExample.Forcing.PPoint.LimitCofinal
+public import TopologyByExample.Forcing.PartitionTight.Sets
+public import TopologyByExample.Forcing.PartitionTight.Uniform
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Tables at the stages of an iteration
@@ -82,11 +83,6 @@ theorem quot_upward (hK : IsGeneric (P S hk) K) (hr : r ∈ quot S hβ k K)
   have h1 := csIter_le_restrict S hk hβ h
   exact mem_quot.mpr ⟨h.mem_right, hK.upward (mem_quot.mp hr).2 h1.mem_right h1⟩
 
-private theorem fst_mem {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : a ∈ V := by
-  have h1 : ({a} : ZFSet.{u}) ∈ V := TransitiveModel.trans h (ZFSet.mem_pair.mpr (.inl rfl))
-  exact TransitiveModel.trans h1 (ZFSet.mem_singleton.mpr rfl)
-
 /-- Positive tables remain positive for the conditions with generic restriction. -/
 theorem PosTable.quot (h : PosTable C Ω (P S hβ).P (P S hβ).le T p w₀) (hkb : k ⊆ β)
     (hK : IsGeneric (P S hk) K) (hs : stepSet C Ω ∈ M.carrier) (hT : T ∈ M.carrier)
@@ -97,9 +93,9 @@ theorem PosTable.quot (h : PosTable C Ω (P S hβ).P (P S hβ).le T p w₀) (hkb
     obtain ⟨x, hx⟩ := exists_good C b m
     have : ZFSet.pair (ZFSet.pair b (zfNat m)) (ZFSet.pair (nd ([] : Node)) (nd ([] ++ [x]))) ∈
       stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
-    exact fst_mem (fst_mem (M.model.trans hs this))
-  have hzM : ZFSet.pair b (zfNat m) ∈ M.carrier := pair_mem hbM (nat_mem _)
-  have hwM : nd w ∈ M.carrier := nat_mem _
+    exact oca_fst_mem_of_pair_mem (oca_fst_mem_of_pair_mem (M.model.trans hs this))
+  have hzM : ZFSet.pair b (zfNat m) ∈ M.carrier := pair_mem hbM (zfNat_mem _)
+  have hwM : nd w ∈ M.carrier := zfNat_mem _
   obtain ⟨r', hr', h1, u, hu, h2, h3⟩ := quot_dense hkb hK (R := fun r' ↦ ∃ u ∈ ZFSet.omega.{u},
     ZFSet.pair (ZFSet.pair b (zfNat m)) (ZFSet.pair (nd w) u) ∈ stepSet C Ω ∧
       ZFSet.pair r' u ∈ T) (by zfdef) hr fun r₁ hr₁ ↦ by
@@ -209,8 +205,8 @@ theorem MeetP.meets (h : MeetP S hβ (lineRel C ℓ) k T p (nd w) v) (hO : lineR
     (hT : T ∈ M.carrier) (hp : p ∈ (P S hβ).P) (hK : IsGeneric (P S hk) K) (hv : v ∈ K) :
     Meets C ℓ (treeAt (quot S hβ k K) (P S hβ).le T p) w := by
   intro l
-  have hx : nd (List.replicate l 0) ∈ M.carrier := nat_mem _
-  have hwM : nd w ∈ M.carrier := nat_mem _
+  have hx : nd (List.replicate l 0) ∈ M.carrier := zfNat_mem _
+  have hwM : nd w ∈ M.carrier := zfNat_mem _
   have hW := definable_wit (S := S) (hβ := hβ) hO (csIter_mem_M S hk) hT
     (M.model.trans (P S hβ).P_mem hp) hwM
   have hd : Definable1 M.carrier
@@ -238,7 +234,7 @@ theorem exists_meetP (hO : lineRel C ℓ ∈ M.carrier) (hT : T ∈ M.carrier) (
     (hK : IsGeneric (P S hk) K)
     (h : Meets C ℓ (treeAt (quot S hβ k K) (P S hβ).le T p) w) (hv : v ∈ K) :
     ∃ u ∈ K, (P S hk).Le u v ∧ MeetP S hβ (lineRel C ℓ) k T p (nd w) u := by
-  have hwM : nd w ∈ M.carrier := nat_mem _
+  have hwM : nd w ∈ M.carrier := zfNat_mem _
   have hd := definable_wit (S := S) (hβ := hβ) hO (csIter_mem_M S hk) hT
     (M.model.trans (P S hβ).P_mem hp) hwM
   let W (x u) := Wit S hβ (lineRel C ℓ) k T p (nd w) x u

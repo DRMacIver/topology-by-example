@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Meeting
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Flip
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Meeting
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Poset
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 
 /-!
 # Lifting columns of a name to deciding nodes

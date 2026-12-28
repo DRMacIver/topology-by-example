@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.Forcing.Forces.Semantic
 
 /-!
 # The forcing relation of a formula as a set of the ground model
@@ -33,7 +35,7 @@ generic filter, the values of some names, and some ground-model parameters. -/
     (names consts : List ZFSet.{u}) : ℕ → ZFSet.{u} :=
   envCons z (envCons (ZFSet.sep (· ∈ G) P) (envOfList (names.map (val G) ++ consts)))
 
-private theorem val_comp_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
+theorem val_comp_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
     val G ∘ envOfList l = envOfList (l.map (val G)) := by
   induction l with
   | nil => funext i; exact val_empty G
@@ -53,7 +55,7 @@ private theorem envOfList_forall {Q : ZFSet.{u} → Prop} (h0 : Q ∅) :
 
 variable (M : CTM.{u}) (P : ForcingPoset M.carrier)
 
-private theorem definable_forces_cons (φ : ZFFormula) {ν : ℕ → ZFSet.{u}}
+theorem definable_forces_cons (φ : ZFFormula) {ν : ℕ → ZFSet.{u}}
     (hν : ∀ i, ν i ∈ M.carrier) :
     Definable2 M.carrier (fun p c ↦ Forces P φ p (envCons c ν)) := by
   obtain ⟨ψ, σ, hσ, hψ⟩ := definable_forces P φ

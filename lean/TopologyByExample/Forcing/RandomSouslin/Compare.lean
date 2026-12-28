@@ -5,10 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.Random.Bounding
+public import TopologyByExample.Forcing.Random.BoundingTree
+public import TopologyByExample.Forcing.Random.ChainCondition
+public import TopologyByExample.Forcing.Random.Counting
+public import TopologyByExample.Forcing.Random.Definable
+public import TopologyByExample.Forcing.Random.Exhaustion
+public import TopologyByExample.Forcing.Random.Levels
+public import TopologyByExample.Forcing.Random.Merge
+public import TopologyByExample.Forcing.Random.Model
+public import TopologyByExample.Forcing.Random.Poset
+public import TopologyByExample.Forcing.Random.Pullback
+public import TopologyByExample.Forcing.Random.Reals
+public import TopologyByExample.Forcing.Random.Supports
+public import TopologyByExample.Forcing.Random.TreeMeasure
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Comparison of the measures of random conditions in the model
@@ -22,7 +33,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -30,95 +41,21 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- A set of the model given by a definable function of the parameters. -/
-private def DefTerm (M : Set ZFSet.{u}) (t : (ℕ → ZFSet.{u}) → ZFSet.{u}) : Prop :=
-  DefinablePred M (fun ρ ↦ ρ 0 = t fun i ↦ ρ (i + 1)) ∧ ∀ ρ, (∀ i, ρ i ∈ M) → t ρ ∈ M
-
 section Terms
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem DefTerm.var (i : ℕ) : DefTerm M fun ρ ↦ ρ i :=
-  ⟨(PureDelta0.eq 0 (i + 1)).toDefinablePred, fun _ h ↦ h i⟩
-
-private theorem DefTerm.const {c : ZFSet.{u}} (hc : c ∈ M) : DefTerm M fun _ ↦ c :=
-  ⟨((PureDelta0.eq 0 1).toDefinable1 (M := M) [c] (by simp [hc])).of_iff fun _ _ ↦ Iff.rfl,
-    fun _ _ ↦ hc⟩
-
-omit [TransitiveModel M] in
-private theorem DefTerm.app {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
-    (hs : DefTerm M s) {op : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
-    (hop : Definable3 M fun z x y ↦ z = op x y) (hopM : ∀ x ∈ M, ∀ y ∈ M, op x y ∈ M) :
-    DefTerm M fun ρ ↦ op (t ρ) (s ρ) := by
-  have h : DefinablePred M (fun ρ ↦ ∃ x ∈ M, x = t (fun i ↦ ρ (i + 1)) ∧
-      ∃ y ∈ M, y = s (fun i ↦ ρ (i + 1)) ∧ ρ 0 = op x y) :=
-    DefinablePred.ex ((ht.1.reindex fun | 0 => 0 | i + 1 => i + 2).and
-      (DefinablePred.ex ((hs.1.reindex fun | 0 => 0 | i + 1 => i + 3).and
-        (hop.reindex fun | 0 => 2 | 1 => 1 | _ => 0))))
-  refine ⟨h.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ?_⟩, fun ρ hρ ↦ hopM _ (ht.2 ρ hρ) _ (hs.2 ρ hρ)⟩
-  · rintro ⟨x, -, rfl, y, -, rfl, h⟩
-    exact h
-  · exact ⟨_, ht.2 _ fun i ↦ hρ _, rfl, _, hs.2 _ fun i ↦ hρ _, rfl, h⟩
-
-omit [TransitiveModel M] in
-private theorem DefTerm.subst {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
-    (hs : DefTerm M s) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R) :
-    DefinablePred M fun ρ ↦ R (t ρ) (s ρ) := by
-  have h : DefinablePred M (fun ρ ↦ ∃ x ∈ M, x = t ρ ∧ ∃ y ∈ M, y = s ρ ∧ R x y) :=
-    DefinablePred.ex (ht.1.and (DefinablePred.ex
-      ((hs.1.reindex fun | 0 => 0 | i + 1 => i + 2).and (hR.reindex fun | 0 => 1 | _ => 0))))
-  refine h.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ⟨_, ht.2 _ hρ, rfl, _, hs.2 _ hρ, rfl, h⟩⟩
-  rintro ⟨x, -, rfl, y, -, rfl, h⟩
-  exact h
-
-private theorem DefTerm.prod {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
-    (hs : DefTerm M s) : DefTerm M fun ρ ↦ ZFSet.prod (t ρ) (s ρ) := by
-  refine ht.app hs (op := ZFSet.prod) ?_ fun x hx y hy ↦ prod_mem hx hy
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      (∀ z ∈ ρ 0, ∃ x ∈ ρ 1, ∃ y ∈ ρ 2, z = ZFSet.pair x y) ∧
-        ∀ x ∈ ρ 1, ∀ y ∈ ρ 2, ∃ z ∈ ρ 0, z = ZFSet.pair x y) :=
-    (PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.bex 4 (PureDelta0.isPair 1 0 2)))).and
-      (PureDelta0.ball 1 (PureDelta0.ball 3 (PureDelta0.bex 2 (PureDelta0.isPair 2 1 0))))
-  refine h.toDefinablePred.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun z ↦ ?_, fun h ↦ ?_⟩
-  · rw [ZFSet.mem_prod]
-    constructor
-    · intro hz
-      obtain ⟨x, hx, y, hy, h⟩ := h1 z hz
-      exact ⟨x, hx, y, hy, h⟩
-    · rintro ⟨x, hx, y, hy, rfl⟩
-      obtain ⟨z, hz, rfl⟩ := h2 x hx y hy
-      exact hz
-  · rw [h]
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun x hx y hy ↦
-      ⟨_, ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩, rfl⟩⟩
-
-private theorem DefTerm.succ {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) :
-    DefTerm M fun ρ ↦ insert (t ρ) (t ρ) :=
-  ht.app ht (op := fun x y ↦ insert x y) (PureDelta0.isInsert 1 2 0).toDefinablePred
-    fun _ hx _ hy ↦ insert_mem hx hy
-
 /-- The members of `T` of length `n`. -/
-private def lvl (T n : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun s ↦ dom s = n) T
+def lvl (T n : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun s ↦ dom s = n) T
 
 private theorem DefTerm.lvl {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
-    (hs : DefTerm M s) : DefTerm M fun ρ ↦ lvl (t ρ) (s ρ) := by
-  refine ht.app hs (op := Forcing.lvl) ?_ fun x hx y hy ↦ sep_mem_of_definable
-    (((pureDelta0_dom_eq 0 1).toDefinablePred.reindex (fun | 0 => 1 | _ => 0)).spec hy
-      |>.of_iff fun _ _ ↦ Iff.rfl) hx
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ z ∈ ρ 0, z ∈ ρ 1 ∧ dom z = ρ 2) ∧
-      ∀ z ∈ ρ 1, dom z = ρ 2 → z ∈ ρ 0) :=
-    (PureDelta0.ball 0 ((PureDelta0.mem 0 2).and (pureDelta0_dom_eq 0 3))).and
-      (PureDelta0.ball 1 ((pureDelta0_dom_eq 0 3).imp (PureDelta0.mem 0 1)))
-  refine h.toDefinablePred.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun z ↦ ?_, fun h ↦ ?_⟩
-  · rw [Forcing.lvl, ZFSet.mem_sep]
-    exact ⟨h1 z, fun h ↦ h2 z h.1 h.2⟩
-  · rw [h]
-    exact ⟨fun z hz ↦ ZFSet.mem_sep.mp hz, fun z hz hd ↦ ZFSet.mem_sep.mpr ⟨hz, hd⟩⟩
+    (hs : DefTerm M s) : DefTerm M fun ρ ↦ lvl (t ρ) (s ρ) :=
+  .sep ht (.eq' (DefTerm.var 0).dom hs.shift)
 
 end Terms
 
 /-- The set `X` has exactly `a` elements. -/
-private def HasCard (X : ZFSet.{u}) (a : ℕ) : Prop :=
+def HasCard (X : ZFSet.{u}) (a : ℕ) : Prop :=
   ∃ f : Fin a → ZFSet.{u}, Function.Injective f ∧ ∀ x, x ∈ X ↔ ∃ i, f i = x
 
 private theorem HasCard.of_equiv {ι : Type*} [Fintype ι] {X : ZFSet.{u}} (f : ι → ZFSet.{u})
@@ -127,7 +64,7 @@ private theorem HasCard.of_equiv {ι : Type*} [Fintype ι] {X : ZFSet.{u}} (f : 
   ⟨f ∘ e, hf.comp e.injective, fun x ↦ (h x).trans
     ⟨fun ⟨i, hi⟩ ↦ ⟨e.symm i, by simpa using hi⟩, fun ⟨i, hi⟩ ↦ ⟨e i, hi⟩⟩⟩
 
-private theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) :
+theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) :
     HasCard (ZFSet.prod X Y) (a * b) := by
   obtain ⟨f, hf, hfX⟩ := hX
   obtain ⟨g, hg, hgY⟩ := hY
@@ -145,7 +82,7 @@ private theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (h
       exact ⟨_, (hfX _).mpr ⟨_, rfl⟩, _, (hgY _).mpr ⟨_, rfl⟩, rfl⟩
   simpa using this
 
-private theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
+theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
   ⟨fun i ↦ zfNat i, fun i j h ↦ Fin.ext (zfNat_injective h), fun x ↦ by
     constructor
     · intro hx
@@ -154,7 +91,7 @@ private theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
     · rintro ⟨i, rfl⟩
       exact zfNat_mem_iff.mpr i.isLt⟩
 
-private theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
+theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
     HasCard (lvl T (zfNat n)) (rndLevelSet T n).card := by
   have := HasCard.of_equiv (X := lvl T (zfNat n))
     (fun v : { v : Fin n → Bool // v ∈ rndLevelSet T n } ↦ rndOfFinBool v.val)
@@ -170,14 +107,14 @@ private theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
       exact ⟨mem_rndLevelSet.mp v.property, dom_eq_of_isFunc (rndOfFinBool_isFunc _)⟩
   simpa using this
 
-private theorem HasCard.hasInjectionIn_iff {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem HasCard.hasInjectionIn_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) (hXM : X ∈ M) (hYM : Y ∈ M) :
     HasInjectionIn M X Y ↔ a ≤ b := by
   obtain ⟨f, hf, hfX⟩ := hX
   obtain ⟨g, hg, hgY⟩ := hY
   exact rnd_hasInjectionIn_of_fin_card hXM hYM f hf hfX g hg hgY
 
-private theorem rndLevelSet_rndBinSeqs (n : ℕ) :
+theorem rndLevelSet_rndBinSeqs (n : ℕ) :
     (rndLevelSet rndBinSeqs.{u} n).card = 2 ^ n := by
   have : rndLevelSet rndBinSeqs.{u} n = Finset.univ := by
     ext v
@@ -243,7 +180,7 @@ def randomSet (p : ZFSet.{u}) : Set (ZFSet.{u} → Bool) :=
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 
 /-- The measure of a tree is a definable function of the tree, up to comparison of multiples. -/
-private theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) (B : ℕ) :
+theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) (B : ℕ) :
     DefinablePred M (fun ρ ↦ ρ 0 ∈ (randomPoset M κ hκ hω).P ∧ ρ 1 ∈ (randomPoset M κ hκ hω).P ∧
       ∃ a b : ℕ, ρ 2 = zfNat a ∧ ρ 3 = zfNat b ∧ ∃ e S e' T, ρ 0 = ZFSet.pair e S ∧
         ρ 1 = ZFSet.pair e' T ∧ (a : ℝ) * rndMeas S ≤ B * b * rndMeas T) := by
@@ -256,11 +193,11 @@ private theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆
         (ZFSet.prod (lvl (ρ 5) (ρ 0)) (lvl rndBinSeqs (ρ 2)))))
       (ZFSet.prod (ZFSet.prod (zfNat B) (ρ 10)) (ZFSet.prod (insert (ρ 1) (ρ 1))
         (ZFSet.prod (lvl (ρ 3) (ρ 2)) (lvl rndBinSeqs (ρ 0)))))) :=
-    DefTerm.subst ((DefTerm.var 9).prod ((DefTerm.var 1).prod
-      (((DefTerm.var 5).lvl (DefTerm.var 0)).prod ((DefTerm.const hB).lvl (DefTerm.var 2)))))
+    Definable2.app (DefinablePred.ex (Delta0Pred.isInjection trans nonempty 1 2 0).toDefinable)
+      ((DefTerm.var 9).prod ((DefTerm.var 1).prod
+        (((DefTerm.var 5).lvl (DefTerm.var 0)).prod ((DefTerm.const hB).lvl (DefTerm.var 2)))))
       (((DefTerm.const (hnat B)).prod (DefTerm.var 10)).prod ((DefTerm.var 1).succ.prod
         (((DefTerm.var 3).lvl (DefTerm.var 2)).prod ((DefTerm.const hB).lvl (DefTerm.var 0)))))
-      (DefinablePred.ex (Delta0Pred.isInjection trans nonempty 1 2 0).toDefinable)
   have h2 : DefinablePred M (fun ρ ↦ ∃ e ∈ M, ∃ S ∈ M, ρ 0 = ZFSet.pair e S ∧
       ∃ e' ∈ M, ∃ T ∈ M, ρ 1 = ZFSet.pair e' T ∧ ∀ n ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega,
         ∃ m ∈ ZFSet.omega, HasInjectionIn M
@@ -281,7 +218,7 @@ private theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆
   have heM := ((mem_funsIn omega_mem hκ).mp he).1
   have heM' := ((mem_funsIn omega_mem hκ).mp he').1
   have hlM (R : ZFSet.{u}) (hR : R ∈ M) (n : ℕ) : lvl R (zfNat n) ∈ M :=
-    ((DefTerm.const hR).lvl (DefTerm.const (hnat n))).2 (fun _ ↦ zfNat 0) fun _ ↦ hnat 0
+    ((DefTerm.const hR).lvl (DefTerm.const (hnat n))).mem (fun _ ↦ zfNat 0) fun _ ↦ hnat 0
   have key (a b : ℕ) : (∀ n ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega,
       HasInjectionIn M
         (ZFSet.prod (zfNat a) (ZFSet.prod k (ZFSet.prod (lvl S m) (lvl rndBinSeqs n))))

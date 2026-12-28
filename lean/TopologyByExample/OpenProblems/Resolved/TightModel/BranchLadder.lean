@@ -5,10 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Local
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Finite
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Local
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Merging
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
-import all TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Increasing bounds along branches
@@ -130,13 +131,13 @@ def Covered (p d e : ZFSet.{u}) : Prop :=
 
 /-- Dense coverage is the positive admission test. -/
 def Small (p : ZFSet.{u}) : Prop :=
-  ∀ s ∈ B.T, ∃ d ∈ B.T, s ⊆ d ∧ ∃ e ∈ b3FinSubsetsIn V (aleph1In V), B.Covered p d e
+  ∀ s ∈ B.T, ∃ d ∈ B.T, s ⊆ d ∧ ∃ e ∈ finSubsetsIn V (aleph1In V), B.Covered p d e
 
 /-- The smallness test is internal. -/
 theorem small_def : Definable1 V B.Small := by
   have ht := B.tree
   have ho : aleph1In V ∈ V := aleph1In_mem
-  have hf := b3FinSubsetsIn_mem ho
+  have hf := finSubsetsIn_mem ho
   have ha := B.graph
   have hx := B.points
   unfold Small Covered Match

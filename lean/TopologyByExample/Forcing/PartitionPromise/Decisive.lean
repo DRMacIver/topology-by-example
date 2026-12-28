@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
@@ -38,7 +38,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {F T K K₁ K₂ N t θ h : ZFS
 /-- Cones of conditions of a submodel are in it. -/
 theorem cone_mem (hm : Model V θ N) (hr : ZFSet.pair T F ∈ N)
     (hc : ZFSet.pair T F ∈ (promisePoset V).P) (ht : t ∈ T) :
-    ZFSet.pair (sacksSubtree T t) F ∈ N := by
+    ZFSet.pair (subtreeAt T t) F ∈ N := by
   obtain ⟨hT, hF⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hr
   have h := (mem_iff.mp hc).2.1
   have htN : t ∈ N := elemSubmodel_countable_subset hm.mem hm.regular hm.omega hm.elem.2.2 hT

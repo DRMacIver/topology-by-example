@@ -47,7 +47,7 @@ theorem small_insert (hp : p ∈ T.poset.P) (hx : x ∈ aleph1In V) (ht : t ∈ 
     T.Small t (insert (ZFSet.pair i x) p) := by
   obtain ⟨j, hj, y, hy, rfl⟩ := ZFSet.mem_prod.mp ht
   obtain ⟨α, ha, e, he, hc⟩ := T.coordinate hp hj
-  have hfx : ({x} : ZFSet.{u}) ∈ b3FinSubsetsIn V (aleph1In V) := by
+  have hfx : ({x} : ZFSet.{u}) ∈ finSubsetsIn V (aleph1In V) := by
     refine (mem_finSubsetsIn_iff aleph1In_mem).mpr ⟨?_, ?_⟩
     · intro z hz
       rwa [ZFSet.mem_singleton.mp hz]

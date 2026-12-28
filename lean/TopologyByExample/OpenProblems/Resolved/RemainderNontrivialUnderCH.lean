@@ -38,10 +38,11 @@ theorem exists_map_of_isTrivial {h : BetaNatRemainder ≃ₜ BetaNatRemainder}
     simpa using ha
   · exact ⟨⟨n, h2⟩, by simpa [h2] using h1, rfl⟩
 
-/-- Assuming CH, not every autohomeomorphism of `ℕ*` is trivial. -/
-theorem exists_not_isTrivial_of_ch (hCH : continuum.{0} = aleph 1) :
+/-- An autohomeomorphism of the space of free ultrafilters which is not induced by any self-map of
+`ℕ` gives an autohomeomorphism of `ℕ*` which is not trivial. -/
+theorem exists_not_isTrivial_of_not_map {h : StoneCechRemainder ≃ₜ StoneCechRemainder}
+    (hh : ∀ g : ℕ → ℕ, ∃ u : StoneCechRemainder, (h u).val ≠ u.val.map g) :
     ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, ¬IsTrivialBetaNatAutohomeo h := by
-  obtain ⟨h, hh⟩ := StoneCechRemainder.exists_homeomorph_not_map_of_ch hCH
   let r := TbeOp2653.remainderHomeomorph
   refine ⟨(r.trans h).trans r.symm, fun ht ↦ ?_⟩
   obtain ⟨g, hg⟩ := exists_map_of_isTrivial ht
@@ -50,5 +51,11 @@ theorem exists_not_isTrivial_of_ch (hCH : continuum.{0} = aleph 1) :
   have := hg (r.symm u)
   simp only [Homeomorph.trans_apply, r.apply_symm_apply] at this
   exact this
+
+/-- Assuming CH, not every autohomeomorphism of `ℕ*` is trivial. -/
+theorem exists_not_isTrivial_of_ch (hCH : continuum.{0} = aleph 1) :
+    ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, ¬IsTrivialBetaNatAutohomeo h :=
+  let ⟨_, hh⟩ := StoneCechRemainder.exists_homeomorph_not_map_of_ch hCH
+  exists_not_isTrivial_of_not_map hh
 
 end TopologyByExample.OpenProblems.Solutions.RemainderCH

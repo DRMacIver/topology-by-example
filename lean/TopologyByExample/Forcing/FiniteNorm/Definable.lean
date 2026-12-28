@@ -56,18 +56,6 @@ theorem Nor.image {y : Finset ℕ → Finset ℕ} (h : Nor m b N) (hy : ∀ z �
     · rw [Finset.image_image]
       exact hv j hj
 
-/-- A set of nonempty finite sets refined by a good set is good. -/
-theorem Good.of_refine (h : Good Z') (hZ : Refine Z' Z) (hne : ∀ z ∈ Z, z.Nonempty) : Good Z := by
-  classical
-  intro m b₀
-  obtain ⟨b, hb, N, hN, hN', h⟩ := h m b₀
-  choose! y hy hyz using hZ
-  refine ⟨b, hb, N.image y, fun z hz ↦ ?_, fun z hz ↦ ?_, h.image fun z hz ↦ hyz z (hN z hz)⟩
-  · obtain ⟨z, hzK, rfl⟩ := Finset.mem_image.mp hz
-    exact hy z (hN z hzK)
-  · obtain ⟨z, hzK, rfl⟩ := Finset.mem_image.mp hz
-    exact ⟨hne _ (hy z (hN z hzK)), fun x hx ↦ (hN' z hzK).2 x (hyz z (hN z hzK) hx)⟩
-
 /-- The members of a good set beyond a bound form a good set. -/
 theorem Good.tail (h : Good Z) (w : ℕ) : Good {z ∈ Z | ∀ a ∈ z, w ≤ a} := fun m b₀ ↦ by
   obtain ⟨b, hb, N, hN, hN', h⟩ := h m (max b₀ w)

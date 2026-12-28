@@ -6,6 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Mathias.Order
+import TopologyByExample.Forcing.HigherSouslin.Cardinals
+import TopologyByExample.Forcing.HigherSouslin.Chains
+import TopologyByExample.Forcing.HigherSouslin.Distributive
+import TopologyByExample.Forcing.HigherSouslin.GenericTree
+import TopologyByExample.Forcing.HigherSouslin.LowerBounds
+import TopologyByExample.Forcing.HigherSouslin.Model
+import TopologyByExample.Forcing.HigherSouslin.Poset
+import TopologyByExample.Forcing.HigherSouslin.PosetSize
+import TopologyByExample.Forcing.HigherSouslin.Sealing
+import TopologyByExample.Forcing.HigherSouslin.Sentence
+import TopologyByExample.Forcing.HigherSouslin.Sequences
+import TopologyByExample.Forcing.HigherSouslin.SmallForcing
+import TopologyByExample.Forcing.HigherSouslin.Souslin
 
 /-!
 # Finitely many pieces of a Mathias condition
@@ -126,7 +139,7 @@ theorem keep_pieces {ι : Type*} [Preorder ι] {P : ι → ZFSet.{u} → Prop}
     have hBo := hB₂.inf.1
     rcases ht.eq_or_first with rfl | ⟨k, hk, hka, ht'⟩
     · have hY : Cond N t (tail (snoc t a) X) := hX.shrink
-        (tail_mem (snoc_mem' (trans (finSeqs_mem_of_mem omega_mem) h.seq) (trans h.mem haA))
+        (tail_mem (extBin_mem (trans (finSeqs_mem_of_mem omega_mem) h.seq) (trans h.mem haA))
           hX.mem) (inf_tail hc.seq hc.incr hX.inf) (tail_subset _ _)
       refine hl₁ hY .base (fun k hk ↦ ?_) (hX.le_shrink hY (tail_subset _ _))
       obtain ⟨h1, h2⟩ := mem_tail.mp hk
@@ -189,32 +202,6 @@ theorem axiomA_compat {W : ZFSet.{u}} (hp : p ∈ (mathiasPoset N).P) (n : ℕ) 
   obtain ⟨haW, r, -, h1, h2⟩ := ZFSet.mem_sep.mp haC
   obtain ⟨r', h3, k, h4⟩ := hr r h1
   exact hs k (ZFSet.mem_sep.mpr ⟨haW, r', h3.mem_left, h4, h3.trans h2⟩)
-
-/-- An `n`-extension meets at most `2 ^ n` colours and countably many members of a predense
-antichain. -/
-theorem narrow {W : ZFSet.{u}} (hp : p ∈ (mathiasPoset N).P) (n : ℕ) (hW : W ∈ N)
-    (ha : (mathiasPoset N).IsAntichain W) (hd : IsPredenseBelow (mathiasPoset N) W p)
-    {ι : Type*} [Finite ι] (E : ι → ZFSet.{u}) (hE : ∀ i, E i ∈ N) (hEW : ∀ i, E i ⊆ W)
-    (hcov : ∀ a ∈ W, ∃ i, a ∈ E i) :
-    ∃ q, LeAt N (zfNat n) q p ∧ ∃ C ∈ N, IsCountableIn N C ∧ ∃ f : Fin (2 ^ n) → ι,
-      ∀ a ∈ W, (mathiasPoset N).Compat q a → a ∈ C ∧ ∃ j, a ∈ E (f j) := by
-  obtain ⟨s, A, h, rfl⟩ := mem_mathiasP.mp hp
-  obtain ⟨-, -, B, hB, hBA, hk, F, hF, hr⟩ := keep_pieces (ι := Unit)
-    (P := fun _ q ↦ (q ∈ (mathiasPoset N).P ∧ IsCountableIn N (compatible N W q)) ∧
-      ∃ i, ∀ a ∈ W, (mathiasPoset N).Compat q a → a ∈ E i)
-    (fun _ _ _ _ h ↦ h) n h (fun _ t X ht hX hXA ↦ by
-      obtain ⟨Y, hY, hYX, i, hi⟩ := exists_colour hX ha
-        (predense_mono _ hd (code_le_code h hX ht hXA)) E hE hEW hcov
-      obtain ⟨Z, hZ, hZY, hc⟩ := exists_countable hY hW ha
-      exact ⟨(), le_refl _, Z, hZ, fun _ h ↦ hYX (hZY h), ⟨code_mem_P hZ, hc⟩, i,
-        fun a haW ⟨r, hr, h1, h2⟩ ↦ hi a haW ⟨r, hr, h1.trans (hY.le_shrink hZ hZY), h2⟩⟩) ()
-  obtain ⟨U, hU, hUc, hs⟩ := exists_countable_cover (fun k ↦ compatible N W (F k))
-    (fun k ↦ compatible_mem hW (hF k).1.1) fun k ↦ (hF k).1.2
-  choose f hf using fun k ↦ (hF k).2
-  refine ⟨_, (leAt_code_iff h hB).mpr ⟨hBA, hk⟩, U, hU, hUc, f, fun a haW ⟨r, _, h1, h2⟩ ↦ ?_⟩
-  obtain ⟨r', h3, k, h4⟩ := hr r h1
-  have hc : (mathiasPoset N).Compat (F k) a := ⟨r', h3.mem_left, h4, h3.trans h2⟩
-  exact ⟨hs k (ZFSet.mem_sep.mpr ⟨haW, hc⟩), k, hf k a haW hc⟩
 
 /-- The pairs in the `n`-th fusion order. -/
 noncomputable def leAtSet (N : Set ZFSet.{u}) [TransitiveModel N] (n : ZFSet.{u}) : ZFSet.{u} :=

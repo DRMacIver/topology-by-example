@@ -39,12 +39,12 @@ variable {F H J C d e v w : ZFSet.{u}}
 
 /-- Every finite set of basic opens can be avoided densely. -/
 def Escapes :=
-  ∀ t ∈ D.T, ∀ A ∈ b3FinSubsetsIn V D.I,
+  ∀ t ∈ D.T, ∀ A ∈ finSubsetsIn V D.I,
     ∃ d ∈ D.T, t ⊆ d ∧ ∃ x ∈ D.Y, ∀ i ∈ A, D.Miss d x i
 
 /-- There must be a point if even the empty cover can be avoided. -/
 theorem has_point (he : D.Escapes) : ∃ x, x ∈ D.Y := by
-  have h : ∅ ∈ b3FinSubsetsIn V D.I := (mem_b3FinSubsetsIn D.opens).mpr
+  have h : ∅ ∈ finSubsetsIn V D.I := (mem_finSubsetsIn D.opens).mpr
     ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
   obtain ⟨_, _, _, x, hx, -⟩ := he _ (ZFSet.mem_sep.mp D.root).1 ∅ h
   exact ⟨x, hx⟩
@@ -81,7 +81,7 @@ theorem initial (he : D.Escapes) (hb : b ∈ V) :
     let I := {x | x ∈ J}
     have : Finite I := ((mem_finSubsetsIn_iff ht).mp hj).2.to_subtype
     choose j hji hjx using fun x : I ↦ (ZFSet.mem_sep.mp (hsub x.property)).2
-    have ha : ZFSet.range j ∈ b3FinSubsetsIn V D.I := by
+    have ha : ZFSet.range j ∈ finSubsetsIn V D.I := by
       refine (mem_finSubsetsIn_iff hi).mpr ⟨?_, (Set.finite_univ.image j).subset ?_⟩
       · intro i h
         obtain ⟨x, rfl⟩ := ZFSet.mem_range.mp h

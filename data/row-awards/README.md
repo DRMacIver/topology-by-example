@@ -128,7 +128,8 @@ awards. A warning leaves the snapshot workflow free to publish the measurement.
    or row-equivalence reductions in `lean/TopologyByExample/` and wire them into
    `content/`, verifying locally:
    ```sh
-   cd lean && lake exe cache get && lake build --wfail && lake lint
+   cd lean && lake exe cache get && lake build --wfail
+   lake lint -- --no-build TopologyByExample.<Changed.Module>  # never the whole library
    cd ..
    uv run python -m topology_by_example.content check
    uv run python -m topology_by_example.catalogue

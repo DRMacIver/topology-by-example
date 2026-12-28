@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Calculus
-public import TopologyByExample.Forcing.Mathias.Basic
 
 /-!
 # Conditions in a transitive model

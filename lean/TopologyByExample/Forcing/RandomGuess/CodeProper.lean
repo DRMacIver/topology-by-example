@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterMiller.Param
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 public import TopologyByExample.Forcing.RandomGuess.CodeSouslin
-public import TopologyByExample.Forcing.FilterMiller.Param
-public import TopologyByExample.Forcing.ProperIteration.Pic
 
 /-!
 # The forcing which codes a set is proper

@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Spec
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
+public import TopologyByExample.Forcing.RandomEscape.SuccessorCovers
 
 /-!
 # Carrying a condition through one random stage
@@ -21,10 +17,8 @@ positive intersection with one of these answers. Appending a label for
 the pruned intersection retains every requirement on the preceding stage
 that persists under strengthening and decreasing the answer.
 
-This file adapts the proof of `fsRndEscapes_succ` written by Gemini
-(Google's AI model) working under the direction of David R. MacIver.
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -146,7 +140,9 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
       ∀ w ∈ fsDomain M.carrier β, ∀ q ∈ fsDomain M.carrier (insert β β),
       ZFSet.pair q w ∈ fsIterLe M.carrier book (aleph2In M.carrier) → C m K w → D m k q)
     (hSuccCov : ∀ s ∈ rndBinSeqs, ∃ V,
-      fsRndSuccCovers M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) eBook β U s V ∧
+      (∀ m ∈ ZFSet.omega, ∀ K ∈ ZFSet.omega, ∀ w ∈ fsDomain M.carrier β,
+        ZFSet.pair (ZFSet.pair m K) w ∈ V →
+          SuccCovers M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) eBook β U s m K w) ∧
       Hits M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) β V C) :
     Hits M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) (insert β β) U D := by
   classical
@@ -196,7 +192,7 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   obtain ⟨m, hm, hNm, K₀, hK₀, wV, hwV, hInV, w₁, hw₁, hw₁w₀, hw₁wV, hc⟩ :=
     hhit w₀ hw₀ N hNW
   obtain ⟨F, hFFin, S, hSFin, hSFromF, hWCov⟩ := hV m hm K₀ hK₀ wV hwV hInV
-  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_b3FinSubsetsIn aleph1In_mem).mp hSFin
+  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_finSubsetsIn aleph1In_mem).mp hSFin
   have h₁₀ := (mem_fsIterLe_iff_aleph2 hβSub hβM hw₁ hw₀).mpr hw₁w₀
   have h₁V := (mem_fsIterLe_iff_aleph2 hβSub hβM hw₁ hwV).mpr hw₁wV
   -- In a generic extension through w₁ both covers hold on the same cylinder.
@@ -208,7 +204,7 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   obtain ⟨ξ, hξS, hμ⟩ := overlap (e := apply eBook β) (G := genericSet P K') (ξ := ξp)
     hs hSFinIn hMeasP hMeasS
   obtain ⟨k, hk, r, hr, hInF, hwVr, hξr⟩ := hSFromF ξ hξS
-  have hInU := ((mem_b3FinSubsetsIn hUM).mp hFFin).2.1 hInF
+  have hInU := ((mem_finSubsetsIn hUM).mp hFFin).2.1 hInF
   obtain ⟨ζ, hζ, v, hv, hvp, hvξ⟩ := common_label M hBookM hBookFunc hβ2 (apply_mem heBookM hβM)
     (heBookSpec β hβ2) hξp (hSSub hξS) hK' hμ
   -- Append the common label below w₁. The resulting condition also extends p and r.
@@ -217,7 +213,13 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   have hw₂p := P.le_trans hw₂w₁ (P.le_trans h₁₀ hw₀p)
   have hw₂r := P.le_trans hw₂w₁ (P.le_trans h₁V
     ((mem_fsIterLe_iff_aleph2 hβSub hβM hwV (restrict_mem_fsDomain hSuccM hβM hsub hr)).mpr hwVr))
-  obtain ⟨hq, hle⟩ := fsIter_succ_extend_le (book := book) hβ2 hw₂ hζ
+  obtain ⟨hq, -, hle'⟩ := fsIter_insert_spec (book := book) hβ2 hw₂ hζ
+  have hle (x) (hx : x ∈ fsDomain M.carrier (insert β β))
+      (h : ZFSet.pair w₂ (restrict x β) ∈ fsIterLe M.carrier book β)
+      (h' : β ∈ dom x → FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier book β)
+        (apply book β) w₂ ζ (apply x β)) := (mem_fsIterLe_iff_aleph2
+      (isOrdinal_aleph2In.isTransitive _ (succ_mem_aleph2In hβ2)) hSuccM hq hx).mp
+        (hle' x hx h fun _ ↦ h')
   let q := insert (ZFSet.pair β ζ) w₂
   have hqp : ZFSet.pair q p ∈ le₂ := hle p hp hw₂p fun hβp ↦ by
     have he : ξp = apply p β := ite_eq_left hβp

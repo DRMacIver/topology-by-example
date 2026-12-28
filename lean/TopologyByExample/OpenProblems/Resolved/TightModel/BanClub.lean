@@ -61,7 +61,7 @@ theorem undo (hv : v ∈ B.T) (hc : c ∈ B.T) (he : dom v = dom c)
 
 /-- A live row pulled back from above a fixed node covers all its
 rejected ordinals in the bound with finitely many exceptions. -/
-theorem finite_block (hu : u ∈ b3FinSubsetsIn V B.T) (hv : v ∈ u)
+theorem finite_block (hu : u ∈ finSubsetsIn V B.T) (hv : v ∈ u)
     (hc : c ∈ B.T) (he : dom v = dom c)
     (hl : B.table.toScheme.Legal u f) (hm : B.table.Live b f a p) (ht : t ∈ B.T) :
     Set.Finite {i | i ∈ aleph1In V ∧ ZFSet.pair t i ∈ B.A ∧

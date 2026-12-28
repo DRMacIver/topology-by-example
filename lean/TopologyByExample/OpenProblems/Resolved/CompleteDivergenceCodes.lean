@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceStage
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -36,10 +36,10 @@ private def Valid (O F d e : ZFSet.{u}) : Prop :=
     (∀ s ∈ F, s ⊆ d → ∀ H ∈ F, ∃ p ∈ O, At e p s H)
 
 private theorem valid_iff (hd : d ∈ aleph1In V) (he : e ∈ V) :
-    Valid (aleph1In V) (b3FinSubsetsIn V (aleph1In V)) d e ↔ Codes V (aleph1In V) d e := by
+    Valid (aleph1In V) (finSubsetsIn V (aleph1In V)) d e ↔ Codes V (aleph1In V) d e := by
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hm := trans ho hd
-  have hs {s} : s ∈ b3FinSubsetsIn V d ↔ s ∈ b3FinSubsetsIn V (aleph1In V) ∧ s ⊆ d := by
+  have hs {s} : s ∈ finSubsetsIn V d ↔ s ∈ finSubsetsIn V (aleph1In V) ∧ s ⊆ d := by
     rw [mem_finSubsetsIn_iff ho, mem_finSubsetsIn_iff hm]
     exact ⟨fun ⟨h, hf⟩ ↦ ⟨⟨fun _ hx ↦ isOrdinal_aleph1In.isTransitive _ hd (h hx), hf⟩, h⟩,
       fun ⟨⟨_, hf⟩, h⟩ ↦ ⟨h, hf⟩⟩
@@ -67,10 +67,10 @@ theorem all_codes (V : Set ZFSet.{u}) [TransitiveModel V] :
     ∃ E ∈ V, IsFunction E ∧ dom E = aleph1In V ∧
       ∀ d ∈ aleph1In V, Codes V (aleph1In V) d (apply E d) := by
   have ho := aleph1In_mem (M := V)
-  have hf := b3FinSubsetsIn_mem ho
+  have hf := finSubsetsIn_mem ho
   have hp := prod_mem hf hf
   have hb := prod_mem ho hp
-  have hv : Definable2 V (Valid (aleph1In V) (b3FinSubsetsIn V (aleph1In V))) := by
+  have hv : Definable2 V (Valid (aleph1In V) (finSubsetsIn V (aleph1In V))) := by
     unfold Valid At
     zfdef
   obtain ⟨E, he, hE, ht⟩ := exists_selector_of_definable ho (powersetIn_mem hb) hv (by

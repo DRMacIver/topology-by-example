@@ -29,7 +29,7 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {θ N T H : ZFSet.{u}}
 
-private theorem collect {B Z : ZFSet.{u}} (hn : N ∈ M) (hc : IsCountableIn M N) (hb : B ∈ M)
+theorem collect {B Z : ZFSet.{u}} (hn : N ∈ M) (hc : IsCountableIn M N) (hb : B ∈ M)
     {P : ZFSet.{u} → Prop} (hp : Definable1 M P) (F : ZFSet.{u} → ZFSet.{u})
     (hF : ∀ D ∈ N, P D → F D ∈ B)
     (hd : Definable2 M (fun D E ↦ ∀ a ∈ Z, a ∈ E ↔ a ∈ F D))
@@ -83,7 +83,7 @@ private theorem collect_tables (Q : ForcingPoset M) (hn : N ∈ M) (hc : IsCount
       fun _ _ ↦ forall_congr' fun _ ↦ imp_congr_right fun ha ↦ ?_
   exact iff_congr Iff.rfl ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨ha, h⟩, fun h ↦ (ZFSet.mem_sep.mp h).2⟩
 
-private theorem collect_dense (Q : ForcingPoset M) (hn : N ∈ M) (hc : IsCountableIn M N) :
+theorem collect_dense (Q : ForcingPoset M) (hn : N ∈ M) (hc : IsCountableIn M N) :
     ∃ A ∈ M, IsCountableIn M A ∧
       ∀ E, E ∈ A ↔ ∃ D ∈ N, (D ⊆ Q.P ∧ Q.IsDense D) ∧ E = D ∩ N := by
   have ht := trans (M := M)

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.Cichon
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Theorems.TopologicalAlternatives
 import TopologyByExample.Forcing.Sacks.Model
 
@@ -31,52 +30,25 @@ namespace TopologyByExample.Forcing
 open CardinalCharacteristics SetTheory TopologicalAlternatives
 open scoped Cardinal
 
-/- For conjunctions keep the witnessing model fixed until the last step. -/
-private def Witnessed (M : CTM.{0}) (P : Prop) : Prop :=
-  ∃ h : ConsistentWithZFC P, Satisfies M.carrier h.sentence
-
-private theorem Witnessed.and {M : CTM.{0}} {P Q : Prop}
-    (hp : Witnessed M P) (hq : Witnessed M Q) : Witnessed M (P ∧ Q) := by
-  obtain ⟨p, h⟩ := hp
-  obtain ⟨q, k⟩ := hq
-  exact ⟨p.and q ⟨M, h, k⟩, h, k⟩
-
-private theorem Witnessed.consistent {M : CTM.{0}} {P : Prop} (hp : Witnessed M P) :
-    Nonempty (ConsistentWithZFC P) :=
-  hp.elim fun h _ ↦ ⟨h⟩
-
-private theorem arithmetic {M : CTM.{0}} (hc : ContinuumEqAleph2In M.carrier)
-    (hp : PowerAleph1EqContinuumIn M.carrier) :
-    Witnessed M ((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) := by
-  apply Witnessed.and
-  · exact ⟨continuumEqAleph2IndependentOfZFC.toConsistentWithZFC,
-      satisfies_continuumEqAleph2Sentence_iff.mpr hc⟩
-  exact ⟨powerAleph1EqContinuumIndependentOfZFC.toConsistentWithZFC,
-    satisfies_powerAleph1EqContinuumSentence_iff.mpr hp⟩
-
 /-- Model 4 witnesses the common arithmetic and Martin's axiom at ℵ₁ together. -/
 public def maTopologicalHypotheses :
     ConsistentWithZFC (((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
       MartinsAxiomKappa ℵ₁) :=
   Classical.choice (by
-    obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, h⟩ := exists_ctm_model4_ma_aleph1_profile.{0}
-    exact ((arithmetic (M := M) hc hp).and ⟨martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_martinAxiomAleph1Sentence_iff.mpr h⟩).consistent)
+    obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, h⟩ := exists_ctm_ma_aleph1_profile.{0}
+    exact ((CTM.Witnesses.arithmetic (M := M) hc hp).and
+      ⟨martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC,
+        satisfies_martinAxiomAleph1Sentence_iff.mpr h⟩).consistent)
 
 /-- Model B witnesses the same arithmetic and the hypotheses for eight failures together. -/
 public def sacksTopologicalHypotheses :
     ConsistentWithZFC (((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
       dominatingNumber = ℵ₁ ∧ ExistsLuzinSet ∧ SuslinLine.ExistsBinarySouslinTree) :=
   Classical.choice (by
-    obtain ⟨M, -, hc, hp, -, hd, -, -, -, -, -, hl, -, hs⟩ := exists_ctm_modelB_sacks.{0}
-    apply Witnessed.consistent (M := M)
-    refine (arithmetic hc hp).and (Witnessed.and ?_ (Witnessed.and ?_ ?_))
-    · exact ⟨dominatingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-        satisfies_dominatingNumberEqAleph1Sentence_iff.mpr hd⟩
-    · exact ⟨existsLuzinSetIndependentOfZFC.toConsistentWithZFC,
-        satisfies_existsLuzinSetSentence_iff.mpr hl⟩
-    exact ⟨binarySouslinTreeIndependentOfZFC.toConsistentWithZFC,
-      satisfies_existsBinarySouslinTreeSentence_iff.mpr hs⟩)
+    obtain ⟨M, -, hc, hp, -, hd, -, -, -, -, -, hl, -, hs⟩ := exists_ctm_sacks.{0}
+    exact (CTM.Witnesses.and (M := M) (.arithmetic hc hp)
+      (.and (.dominating_eq hd) (.and ⟨existsLuzinSetIndependentOfZFC.toConsistentWithZFC,
+        satisfies_existsLuzinSetSentence_iff.mpr hl⟩ (.souslinTree hs)))).consistent)
 
 /-- The same arithmetic permits opposite answers about compact Hausdorff spaces of
 cardinality at most the continuum. -/
@@ -113,27 +85,12 @@ private theorem category_witness {M : CTM.{0}} {r m : Bool}
     (hm : if m then ¬MeagreUniformityEqAleph1In M.carrier
       else MeagreUniformityEqAleph1In M.carrier) :
     Nonempty (ConsistentWithZFC (CategoryHypotheses r m)) := by
-  apply Witnessed.consistent (M := M)
-  refine (arithmetic hc hp).and (Witnessed.and ?_ (Witnessed.and ?_
-    (Witnessed.and ?_ (Witnessed.and ?_ (Witnessed.and ?_ ?_)))))
-  · exact ⟨boundingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_boundingNumberEqAleph1Sentence_iff.mpr hb⟩
-  · exact ⟨splittingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_splittingNumberEqAleph1Sentence_iff.mpr hs⟩
-  · exact ⟨towerNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_towerNumberEqAleph1Sentence_iff.mpr ht⟩
-  · exact ⟨binarySouslinTreeIndependentOfZFC.toConsistentWithZFC,
-      satisfies_existsBinarySouslinTreeSentence_iff.mpr ho⟩
+  refine (CTM.Witnesses.and (M := M) (.arithmetic hc hp) (.and (.bounding_eq hb) (.and
+    (.splitting_eq hs) (.and (.tower_eq ht) (.and (.souslinTree ho) (.and ?_ ?_)))))).consistent
   · cases r
-    · exact ⟨meagreCoveringEqAleph1IndependentOfZFC.toConsistentWithZFC,
-        (meagreCoveringEqAleph1Sentence_iff _).mpr hr⟩
-    exact ⟨meagreCoveringEqAleph1IndependentOfZFC.consistentNot,
-      fun h ↦ hr ((meagreCoveringEqAleph1Sentence_iff _).mp h)⟩
-  cases m
-  · exact ⟨meagreUniformityEqAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_meagreUniformityEqAleph1Sentence_iff.mpr hm⟩
-  exact ⟨meagreUniformityEqAleph1IndependentOfZFC.consistentNot,
-    fun h ↦ hm (satisfies_meagreUniformityEqAleph1Sentence_iff.mp h)⟩
+    exacts [.covering_eq hr, .covering_ne hr]
+  · cases m
+    exacts [.uniformity_eq hm, .uniformity_ne hm]
 
 /-- Cohen, random, the finite-support random iteration and the Sacks iteration supply
 the four combinations of the two hypotheses at the same cardinal arithmetic. -/

@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.PartitionPromise.Poset
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Conditions around a point
@@ -35,7 +37,7 @@ structure Pool (V : Set ZFSet.{u}) [TransitiveModel V] (E D : ZFSet.{u}) : Prop 
   mem : E ∈ V
   req_mem : D ∈ V
   cond : ∀ r ∈ E, r ∈ (promisePoset V).P
-  cone : ∀ T F, ZFSet.pair T F ∈ E → ∀ t ∈ T, ZFSet.pair (sacksSubtree T t) F ∈ E
+  cone : ∀ T F, ZFSet.pair T F ∈ E → ∀ t ∈ T, ZFSet.pair (subtreeAt T t) F ∈ E
   dense : ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ E, ∃ a, ZFSet.pair n a ∈ D ∧ (promisePoset V).Le a r
   req : ∀ n a, ZFSet.pair n a ∈ D → a ∈ E
 
@@ -49,7 +51,7 @@ structure Ray (V : Set ZFSet.{u}) [TransitiveModel V] (E D T F y : ZFSet.{u}) : 
   split : ∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ u ∈ T, t ⊆ u ∧ ¬u ⊆ y
   cones : ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ s ∈ rndBinSeqs.{u},
     t ⊆ s ∧ s ⊆ y ∧ ∃ a ∈ E, ZFSet.pair n a ∈ D ∧
-      (promisePoset V).Le (ZFSet.pair (sacksSubtree T s) F) a
+      (promisePoset V).Le (ZFSet.pair (subtreeAt T s) F) a
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E D F F' S T T' a e r t x y : ZFSet.{u}}
 
@@ -221,8 +223,8 @@ private theorem exists_glued {f T₀ F₀ : ZFSet.{u}} {T F t : ℕ → ZFSet.{u
     induction j with
     | zero => exact fun _ h ↦ (ZFSet.notMem_empty _ h).elim
     | succ j ih =>
-      obtain ⟨m, hm, -⟩ := node_isFunc (htB j)
-      obtain ⟨n, hn, -⟩ := node_isFunc (htB (j+1))
+      obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs (htB j)
+      obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (htB (j+1))
       rw [hn]
       rw [hm] at ih
       refine zfNat_subset_iff.mpr (Nat.succ_le_of_lt (lt_of_le_of_lt (zfNat_subset_iff.mp ih) ?_))
@@ -265,7 +267,7 @@ private theorem exists_glued {f T₀ F₀ : ZFSet.{u}} {T F t : ℕ → ZFSet.{u
       _, zfNat_mem_omega j, _, H.pool j, _, htB j, H.entry j, hp⟩⟩
     · obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       exact ⟨j, (huniq hab).2 ▸ hp⟩
-    · obtain ⟨n, -, hn⟩ := node_isFunc (htB j)
+    · obtain ⟨n, -, hn⟩ := exists_isFunc_of_mem_rndBinSeqs (htB j)
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hn.1 hp)
       exact ZFSet.pair_mem_prod.mpr
         ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha, hb⟩
@@ -274,7 +276,7 @@ private theorem exists_glued {f T₀ F₀ : ZFSet.{u}} {T F t : ℕ → ZFSet.{u
   refine ⟨T', cuts V X, y, sep_mem_of_definable (by zfdef)
     (prod_mem omega_mem (trans omega_mem (zfNat_mem_omega 2))), hyp, hty, fun u hu h ↦ ?_,
     fun u ↦ ?_, sep_mem_of_definable (by zfdef) hbV, rows_cuts hX hXc fun c hc ↦ ?_, fun b ↦ ?_⟩
-  · obtain ⟨n, hn, -⟩ := node_isFunc hu
+  · obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hu
     exact ⟨n, node_subset (isFunction_of_isFunc hyp) hu h (hty n) (hn ▸ hlen n)⟩
   · refine ZFSet.mem_sep.trans (and_congr_right fun _ ↦ ⟨fun h j hj ↦ ?_,
       fun h j hj a _ b _ hab hb ↦ ?_⟩)
@@ -336,7 +338,7 @@ theorem exists_ray (hE : Pool V E D) (hr : ZFSet.pair T F ∈ E) (heV : e ∈ V)
     have hex : ∃ k, ¬t k ⊆ u := by
       by_contra h
       push Not at h
-      obtain ⟨n, hn, -⟩ := node_isFunc huB
+      obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
       obtain ⟨w, hw, hwy, hd⟩ := exists_node hG.point (n + 1)
       obtain ⟨j, hj⟩ := hG.init w hw hwy
       have := finSeqs_subset_dom_of_subset fun _ h' ↦ h j (hj h')
@@ -362,7 +364,7 @@ theorem exists_ray (hE : Pool V E D) (hr : ZFSet.pair T F ∈ E) (heV : e ∈ V)
         ∀ S, S ⊆ T₁ → Thin V F₁ S → Thin V F' S := by
     have huB := hT'B hu
     obtain ⟨j, huj, hj⟩ := hoff u hu hny
-    refine ⟨sacksSubtree (T j) u, F j, hE.cone _ _ (H.pool j) u huj,
+    refine ⟨subtreeAt (T j) u, F j, hE.cone _ _ (H.pool j) u huj,
       ZFSet.mem_sep.mpr ⟨huj, .inl fun _ h ↦ h⟩, fun v hv ↦ ?_, fun v hv ↦ (ZFSet.mem_sep.mp hv).2,
       (hcond j).2.subtree huj, fun S hS ht ↦ ⟨ht.1, fun b hb v₀ hv₀ ↦ ?_⟩⟩
     · obtain ⟨hvj, h | h⟩ := ZFSet.mem_sep.mp hv

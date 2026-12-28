@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Sets
-public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -75,7 +76,7 @@ theorem filled_mem (h : ArithModel V θ N) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (h
   have h1 := h.stepSet_mem hC hΩ
   have h2 := h.oneStep_mem
   have h3 := h.initial_mem
-  have h4 := prod_mem_submodel h.model hΩ hω
+  have h4 := Model.prod_mem h.model hΩ hω
   have h5 : nd [] ∈ N := h.nat _
   have h6 : posSet Q C Ω X ∈ N := by
     have := sep_mem_model h.model hP (R := fun r ↦ PosF (stepSet C Ω) oneStep initial
@@ -84,7 +85,7 @@ theorem filled_mem (h : ArithModel V θ N) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (h
     convert this using 1
     unfold posSet
     simp only [posF_iff]
-  exact sep_mem_model h.model (prod_mem_submodel h.model hP hω) (by
+  exact sep_mem_model h.model (Model.prod_mem h.model hP hω) (by
     unfold Avoid ForcingPoset.Le
     bdef hne)
 
@@ -129,7 +130,7 @@ theorem exists_mem_posSet (hd : Decides Q X) (hG : IsGeneric Q G) (hs : stepSet 
     (hS : Positive C Ω {w | ∃ r ∈ G, ZFSet.pair r (nd w) ∈ X} []) :
     ∃ r ∈ G, r ∈ posSet Q C Ω X := by
   by_contra! hno
-  have hne : nd [] ∈ V := nat_mem _
+  have hne : nd [] ∈ V := zfNat_mem _
   have hP := Q.P_mem
   have hL := definable_le Q
   have h1 : oneStep ∈ V := by

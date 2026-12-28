@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelCount
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Refining a single row of a Silver product
@@ -56,9 +57,9 @@ theorem row (hk : κ ∈ M) (hi : i ∈ κ) (hp : Cond M κ p) :
   have h₂ := trans (omega_mem (M := M)) (zfNat_mem_omega 2)
   refine ⟨{n | Free p i (zfNat n)}, {n | pair i (pair (zfNat n) (zfNat 1)) ∈ p},
     ⟨fun _ ↦ Iff.rfl, fun _ ↦ Iff.rfl⟩, ?_, ?_, fun n ↦ ?_⟩
-  · exact MeasuredQSet.ar_mem (mem_reals (P := Free p i) (by unfold Free; zfdef)
+  · exact RandomGuess.ar_mem (mem_reals (P := Free p i) (by unfold Free; zfdef)
       (fun _ ↦ Iff.rfl))
-  · exact MeasuredQSet.ar_mem (mem_reals (P := fun k ↦ pair i (pair k (zfNat 1)) ∈ p)
+  · exact RandomGuess.ar_mem (mem_reals (P := fun k ↦ pair i (pair k (zfNat 1)) ∈ p)
       (by zfdef) (fun _ ↦ Iff.rfl))
   obtain ⟨k, hk, hlt, hf⟩ := hp.free i _ (zfNat_mem_omega n)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk

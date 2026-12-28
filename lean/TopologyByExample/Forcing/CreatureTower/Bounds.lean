@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Borel
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 public import TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureTower.Selective
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.CreatureTower.Laver
-import TopologyByExample.Forcing.QSetIteration.Truth
+public import TopologyByExample.Forcing.CreatureTower.Borel
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Bounds given by the sets of a tower
@@ -244,17 +239,24 @@ colours. -/
           LocalizesIn (widths M.carrier) 𝓑 (M.extend _ hK).carrier
             ((M.extend _ hK).extend _ hH).carrier
 
-variable (hS : UsesTower S E) (hE : Spaced (aleph2In M.carrier) E)
+variable {O : ZFSet.{u}} (hS : UsesSteps S E O) (hE : SpacedBy (aleph2In M.carrier) E O)
 
 include hS hE
+
+/-- At the stages in `E` the iterand prolongs the tower. -/
+theorem UsesSteps.stage {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hβE : β ∈ E)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    Prolongs (M.extend _ hK) ((csIterStageQ M S hβ).eval hK)
+      (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem _ hβ)) K)) :=
+  hS.step β hβ hβE K hK (selectiveAt hS hE β hβ hβE K hK)
 
 /-- The decoded sets are infinite. -/
 theorem coordSet_infinite {ξ γ : ZFSet.{u}} {hγ : γ ∈ insert (aleph2In M.carrier) _}
     (hξγ : ξ ∈ γ) (hξE : ξ ∈ E) {G : Set ZFSet.{u}} (hG : IsGeneric (P S hγ) G) :
     IsInfiniteSubOmega (coordSet (genericSet (P S hγ) G) ξ) := by
   have hξ := csIter_subset_kappa S hγ hξγ
-  obtain ⟨H, hH, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (selectiveAt hS hE ξ hξ hξE)
-  exact he ▸ towerSet_inf hH
+  obtain ⟨H, hH, hP, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (selectiveAt hS hE ξ hξ hξE)
+  exact he ▸ hP.inf _ hH
 
 /-- **Localization along a tower.** If the iterands outside `E` localize functions for the bounds
 given by the last set of the tower, then the last model localizes functions along each set of the
@@ -272,11 +274,8 @@ theorem capturesTower (hB : LocalizesBelow S E) {G : Set ZFSet.{u}}
     have hξγ : ξ ∈ γ := hdγ hξs
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     by_cases hγE : γ ∈ E
-    · revert H
-      rw [hS.eval γ hγ hγE K hK, stepPoset_pos (selectiveAt hS hE γ hγ hγE K hK)]
-      intro H hH
-      refine Localizes.localizesIn (fun c γ hc hg h1 X hX ↦ ?_) _ _
-      exact hasLaverProperty_towerPoset _ H hH c γ ⟨hMK hc.mem, hc.func, hc.val⟩ hg h1 X (hMK hX)
+    · refine Localizes.localizesIn (fun c γ hc hg h1 X hX ↦ ?_) _ _
+      exact (hS.stage hE hγ hγE hK).laver H hH c γ ⟨hMK hc.mem, hc.func, hc.val⟩ hg h1 X (hMK hX)
     · obtain ⟨δ, hδγ, hδE, hmax, h⟩ := hB γ hγ hγE K hK H hH
       refine h _ fun b hb ↦ ?_
       have hb : Bounding (coordSet (genericSet (P S hs) {p | p ∈ (P S hs).P ∧ p ∈ K}) ξ) b := hb

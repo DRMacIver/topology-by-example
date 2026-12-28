@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
+public import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Dependent choice at one node of a Souslin tree

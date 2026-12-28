@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FiniteNorm.Conditions
-public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.FilterMiller.Submodel
+public import TopologyByExample.Forcing.FiniteNorm.Conditions
 import TopologyByExample.Forcing.FiniteNorm.Merge
-public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The forcing with good families
@@ -31,7 +32,8 @@ namespace TopologyByExample.Forcing.FiniteNorm
 open TransitiveModel
 open FilterMiller hiding par par_mem CondOn OrderOn condOn_iff orderOn_iff condOn_pure orderOn_pure
   IsStep stepGraph mem_stepGraph cond_top realP_top le_top definable_order mem_P_iff cd_mem_P
-  realP_of_mem exists_cond le_iff env env_mem
+  realP_of_mem exists_cond le_iff env
+open FilterMiller (realP_top)
 
 variable {N : Set ZFSet.{u}} {p q r : Pre} {o s t : Finset ℕ} {x y : ZFSet.{u}}
 
@@ -126,11 +128,11 @@ theorem orderOn_pure : PureDelta0 (OrderOn.{u}) := by
 
 /-- The environment with two given sets and the parameters. -/
 noncomputable def env (q p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons ∅ (BoundedQSet.assign par ∅ ∅ q p)
+  envCons ∅ (Iterand.assign par ∅ ∅ q p)
 
 /-- The bookkeeping sets are not used in the formula. -/
 theorem orderOn_assign (c g q p : ZFSet.{u}) :
-    OrderOn (envCons ∅ (BoundedQSet.assign par c g q p)) ↔ OrderOn (env q p) := Iff.rfl
+    OrderOn (envCons ∅ (Iterand.assign par c g q p)) ↔ OrderOn (env q p) := Iff.rfl
 
 /-- The meaning of `CondOn` with the intended parameters. -/
 theorem condOn_iff {q p : ZFSet.{u}} :
@@ -296,7 +298,7 @@ noncomputable def fkP : ZFSet.{u} :=
 
 /-- The members of the poset are the codes of conditions in the model. -/
 theorem mem_fkP : x ∈ fkP N ↔ ∃ p o, RealP N p ∧ FCond p o ∧ x = cd p := by
-  rw [fkP, ZFSet.mem_sep, mem_powersetIn finSeqs_omega_mem, orderOn_iff]
+  rw [fkP, ZFSet.mem_sep, mem_powersetIn natSeqs_mem, orderOn_iff]
   constructor
   · rintro ⟨⟨hx, -⟩, ⟨⟨o, ho⟩, h⟩, -⟩
     exact ⟨_, o, .dp hx, ho, h⟩
@@ -313,7 +315,7 @@ theorem fkP_mem : fkP N ∈ N := by
   have h : DefinablePred N (fun ρ ↦ OrderOn (env (ρ 0) (ρ 0))) := by
     have := definable_order (N := N)
     zfdef [this]
-  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem finSeqs_omega_mem)
+  exact sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem natSeqs_mem)
 
 variable (N) in
 /-- The order of the conditions belonging to a transitive model. -/
@@ -356,9 +358,6 @@ theorem cond_top : FCond topPre ∅ where
   step s _ := by
     obtain ⟨m, hm⟩ := exists_bound s
     exact ⟨m, fun z hz hge ↦ ⟨z, subset_rfl, hz, below_of_forall_ge hm hge, trivial⟩⟩
-
-/-- The largest pair belongs to the model. -/
-theorem realP_top : RealP N topPre := FilterMiller.realP_top
 
 /-- Every condition is below the largest one. -/
 theorem le_top (h : FCond p o) : FLe p topPre :=
@@ -413,7 +412,7 @@ theorem cd_le (hq : RealP N q) (hp : RealP N p) (hqo : FCond q o) (hpt : FCond p
 
 /-- The forcing with good families is given by one formula in all models. -/
 noncomputable def fkDescribed (M : Set ZFSet.{u}) [TransitiveModel M] :
-    BoundedQSet.Described M where
+    Iterand.Described M where
   form := OrderForm
   par := par
   X := finSeqs ZFSet.omega
@@ -423,7 +422,7 @@ noncomputable def fkDescribed (M : Set ZFSet.{u}) [TransitiveModel M] :
     exact CanjarIteration.pure_ex ((PureDelta0.isEmpty 0).toPureFormula.and
       orderOn_pure.toPureFormula)
   par_mem := par_mem
-  X_mem := finSeqs_omega_mem
+  X_mem := natSeqs_mem
   one_mem := realP_top.cd
   one_subset := cd_subset _
   poset := fun N _ _ _ _ _ _ ↦ fkPoset N

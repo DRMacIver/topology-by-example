@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Forcing.Constructible.DiamondStat
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 
 /-!
@@ -40,7 +39,7 @@ This file proves that the two agree in the ambient universe `Set.univ : Set ZFSe
 
 What these bundles certify is the independence of the set-theoretic sentence `diamondStatSentence`.
 They do not certify the independence of any statement merely proved in Lean from
-`DiamondForStationarySystems` (see `TopologyByExample.Forcing.Bridge.Basic`).
+`DiamondForStationarySystems` (see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -53,6 +52,8 @@ universe u
 open scoped Cardinal Ordinal
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel (funsIn funsIn_mem mem_funsIn powersetIn powersetIn_mem mem_powersetIn)
 
 open OrdinalCombinatorics
 
@@ -214,14 +215,15 @@ theorem isRegularUncountableIn_univ_iff {x : ZFSet.{0}} :
     IsRegularUncountableIn (Set.univ : Set ZFSet.{0}) x ↔
       ∃ κ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) < κ ∧ κ.IsRegular ∧ x = κ.ord.toZFSet := by
   constructor
-  · rintro ⟨hCard, hOm, hReg⟩
+  · rintro ⟨⟨hCard, -, hReg⟩, hOm⟩
     obtain ⟨κ, rfl⟩ := isCardinalIn_univ_iff.mp hCard
     have hκ : (ℵ₀ : Cardinal.{0}) < κ := omega_mem_toZFSet_ord_iff.mp hOm
     refine ⟨κ, hκ, (isRegular_iff_bounded_zfFunc hκ).mpr
       fun δ hδ f hf => hReg δ hδ f (Set.mem_univ _) hf, rfl⟩
   · rintro ⟨κ, hκ, hReg, rfl⟩
-    exact ⟨isCardinalIn_univ_iff.mpr ⟨κ, rfl⟩, omega_mem_toZFSet_ord_iff.mpr hκ,
-      fun δ hδ f _ hf => (isRegular_iff_bounded_zfFunc hκ).mp hReg δ hδ f hf⟩
+    have hOm := omega_mem_toZFSet_ord_iff.mpr hκ
+    exact ⟨⟨isCardinalIn_univ_iff.mpr ⟨κ, rfl⟩, (ZFSet.isOrdinal_toZFSet _).isTransitive _ hOm,
+      fun δ hδ f _ hf => (isRegular_iff_bounded_zfFunc hκ).mp hReg δ hδ f hf⟩, hOm⟩
 
 /-! ### Coding functions, stationary systems, and guessing sequences on `κ.ord.ToType` -/
 
@@ -320,7 +322,7 @@ theorem apply_codeGuessSeq_isFunc (κ : Cardinal.{0})
 theorem isFunc_codeGuessSeq (κ : Cardinal.{0})
     (g : (α : κ.ord.ToType) → (Set.Iio α → κ.ord.ToType)) :
     ZFSet.IsFunc κ.ord.toZFSet
-      (TransitiveModel.powersetIn (Set.univ : Set ZFSet.{0})
+      (powersetIn (Set.univ : Set ZFSet.{0})
         (ZFSet.prod κ.ord.toZFSet κ.ord.toZFSet))
       (codeGuessSeq κ g) := by
   refine isFunc_funGraph fun x => ?_
@@ -510,12 +512,6 @@ theorem satisfies_diamondStatSentence_univ_iff :
 
 /-! ### `DiamondStatIn M → DiamondIn M` and ZFC independence -/
 
-/-- In every transitive model `M`, `ω₁^M` is a regular uncountable cardinal in the sense of
-`IsRegularUncountableIn`. -/
-theorem isRegularUncountableIn_aleph1In {M : Set ZFSet.{u}} [TransitiveModel M] :
-    IsRegularUncountableIn M (aleph1In M) :=
-  ⟨isRegularCardinalIn_aleph1In.1, omega_mem_aleph1In, isRegularCardinalIn_aleph1In.2.2⟩
-
 private theorem diamondStat_indicator_exists {M : Set ZFSet.{u}} [TransitiveModel M]
     {A : ZFSet.{u}} (hAM : A ∈ M) :
     ∃ f ∈ M, ZFSet.IsFunc (aleph1In M) (aleph1In M) f ∧
@@ -571,18 +567,18 @@ private theorem diamondStat_indicator_exists {M : Set ZFSet.{u}} [TransitiveMode
 private theorem diamondStat_extract_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     {g : ZFSet.{u}} (hgM : g ∈ M)
     (hgFunc : ZFSet.IsFunc (aleph1In M)
-      (TransitiveModel.powersetIn M (ZFSet.prod (aleph1In M) (aleph1In M))) g) :
-    ∃ D ∈ M, ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M (aleph1In M)) D ∧
+      (powersetIn M (ZFSet.prod (aleph1In M) (aleph1In M))) g) :
+    ∃ D ∈ M, ZFSet.IsFunc (aleph1In M) (powersetIn M (aleph1In M)) D ∧
       ∀ α ∈ aleph1In M, apply D α = ZFSet.sep (fun β => ZFSet.pair β ∅ ∈ apply g α) α := by
   let w1 := aleph1In M
   have hω₁M : w1 ∈ M := aleph1In_mem
   have hω₁Ord : ZFSet.IsOrdinal w1 := isOrdinal_aleph1In
-  have hPowM : TransitiveModel.powersetIn M w1 ∈ M := TransitiveModel.powersetIn_mem hω₁M
-  let D : ZFSet.{u} := ZFSet.sep (fun p => ∃ α ∈ w1, ∃ B ∈ TransitiveModel.powersetIn M w1,
+  have hPowM : powersetIn M w1 ∈ M := powersetIn_mem hω₁M
+  let D : ZFSet.{u} := ZFSet.sep (fun p => ∃ α ∈ w1, ∃ B ∈ powersetIn M w1,
       p = ZFSet.pair α B ∧
       (∀ β ∈ B, β ∈ α ∧ ∃ h ∈ ran g, ZFSet.pair α h ∈ g ∧ ZFSet.pair β ∅ ∈ h) ∧
       (∀ β ∈ α, (∃ h ∈ ran g, ZFSet.pair α h ∈ g ∧ ZFSet.pair β ∅ ∈ h) → β ∈ B))
-    (ZFSet.prod w1 (TransitiveModel.powersetIn M w1))
+    (ZFSet.prod w1 (powersetIn M w1))
   have hDM : D ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ α ∈ ρ 1, ∃ B ∈ ρ 2, ρ 0 = ZFSet.pair α B ∧
@@ -596,7 +592,7 @@ private theorem diamondStat_extract_seq {M : Set ZFSet.{u}} [TransitiveModel M]
           ((PureDelta0.pair_mem 3 0 7).and (PureDelta0.pair_mem 1 8 0))).imp
           (PureDelta0.mem 0 1))))))
     have hDef := hRaw.toDefinable1 (M := M)
-      [w1, TransitiveModel.powersetIn M w1, g, ∅] (fun z hz => by
+      [w1, powersetIn M w1, g, ∅] (fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl
       · exact hω₁M
@@ -622,11 +618,11 @@ private theorem diamondStat_extract_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     exact TransitiveModel.sep_mem_of_definable (hDef.of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
       hαM
-  have hDFunc : ZFSet.IsFunc w1 (TransitiveModel.powersetIn M w1) D := by
+  have hDFunc : ZFSet.IsFunc w1 (powersetIn M w1) D := by
     refine ⟨fun _ hp => (ZFSet.mem_sep.mp hp).1, fun α hα => ?_⟩
     let B := ZFSet.sep (fun β => ZFSet.pair β ∅ ∈ apply g α) α
-    have hBPow : B ∈ TransitiveModel.powersetIn M w1 :=
-      (TransitiveModel.mem_powersetIn hω₁M).mpr
+    have hBPow : B ∈ powersetIn M w1 :=
+      (mem_powersetIn hω₁M).mpr
         ⟨hSliceM α hα, fun β hβ => hω₁Ord.isTransitive _ hα (ZFSet.mem_sep.mp hβ).1⟩
     have hPairG : ZFSet.pair α (apply g α) ∈ g :=
       pair_apply_mem (isFunction_of_isFunc hgFunc)
@@ -647,8 +643,8 @@ private theorem diamondStat_extract_seq {M : Set ZFSet.{u}} [TransitiveModel M]
       fun ⟨hβα, h0⟩ => h2 β hβα ((hExistsIff β).mpr h0)⟩
   refine ⟨D, hDM, hDFunc, fun α hα => ?_⟩
   let B := ZFSet.sep (fun β => ZFSet.pair β ∅ ∈ apply g α) α
-  have hBPow : B ∈ TransitiveModel.powersetIn M w1 :=
-    (TransitiveModel.mem_powersetIn hω₁M).mpr
+  have hBPow : B ∈ powersetIn M w1 :=
+    (mem_powersetIn hω₁M).mpr
       ⟨hSliceM α hα, fun β hβ => hω₁Ord.isTransitive _ hα (ZFSet.mem_sep.mp hβ).1⟩
   have hPairG : ZFSet.pair α (apply g α) ∈ g :=
     pair_apply_mem (isFunction_of_isFunc hgFunc)
@@ -671,11 +667,11 @@ theorem diamondStatIn_implies_diamondIn {M : Set ZFSet.{u}} [TransitiveModel M]
   have hω₁Ord : ZFSet.IsOrdinal w1 := isOrdinal_aleph1In
   have h0Mem : (∅ : ZFSet.{u}) ∈ w1 := omega_subset_aleph1In (zfNat_mem_omega 0)
   have hFunsM : funsIn M w1 w1 ∈ M := funsIn_mem hω₁M hω₁M
-  have hω₁Pow : w1 ∈ TransitiveModel.powersetIn M w1 :=
-    (TransitiveModel.mem_powersetIn hω₁M).mpr ⟨hω₁M, fun _ hx => hx⟩
+  have hω₁Pow : w1 ∈ powersetIn M w1 :=
+    (mem_powersetIn hω₁M).mpr ⟨hω₁M, fun _ hx => hx⟩
   let S : ZFSet.{u} := ZFSet.prod (funsIn M w1 w1) {w1}
   have hSM : S ∈ M := TransitiveModel.prod_mem hFunsM (TransitiveModel.singleton_mem hω₁M)
-  have hSFunc : ZFSet.IsFunc (funsIn M w1 w1) (TransitiveModel.powersetIn M w1) S := by
+  have hSFunc : ZFSet.IsFunc (funsIn M w1 w1) (powersetIn M w1) S := by
     refine ⟨fun p hp => ?_, fun f hf =>
       ⟨w1, ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.mem_singleton.mpr rfl⟩,
        fun y hy => ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
@@ -696,7 +692,7 @@ theorem diamondStatIn_implies_diamondIn {M : Set ZFSet.{u}} [TransitiveModel M]
   refine ⟨D, hDM, hDFunc, fun α hα => ?_, fun A hAPow => ?_⟩
   · rw [hDApp α hα]
     exact ZFSet.sep_subset
-  · obtain ⟨hAM, _⟩ := (TransitiveModel.mem_powersetIn hω₁M).mp hAPow
+  · obtain ⟨hAM, _⟩ := (mem_powersetIn hω₁M).mp hAPow
     obtain ⟨f, hfM, hfFunc, hf0⟩ := diamondStat_indicator_exists hAM
     have hfMem : f ∈ funsIn M w1 w1 := (mem_funsIn hω₁M hω₁M).mpr ⟨hfM, hfFunc⟩
     have hstat := hgStat f hfMem

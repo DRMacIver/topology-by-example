@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Coding
+public import TopologyByExample.Forcing.CohenSymmetry.Statement
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Coding functions and linear orders
@@ -49,8 +51,7 @@ theorem relation_func (f : α → β) : ZFSet.IsFunc a b (e.relation d f) := by
 theorem read_func {g : ZFSet.{0}} (hg : ZFSet.IsFunc a b g) :
     ∃ f : α → β, ∀ x, ZFSet.pair (e.enc x) (d.enc (f x)) ∈ g := by
   choose f hf using fun x ↦ d.onto _ (apply_mem_codomain hg (e.mem x))
-  exact ⟨f, fun x ↦ by rw [hf x]; exact graph hg (e.mem x)⟩
-
+  exact ⟨f, fun x ↦ by rw [hf x]; exact pair_apply_mem_of_isFunc hg (e.mem x)⟩
 
 include e d in
 /-- Coded injections are equivalent to ordinary embeddings. -/
@@ -91,7 +92,6 @@ theorem mem_order (x y : α) : ZFSet.pair (e.enc x) (e.enc y) ∈ e.order ↔ x 
     obtain rfl := e.inj (ZFSet.pair_inj.mp he).2
     exact hij
   exact fun h ↦ ZFSet.mem_range.mpr ⟨⟨(x, y), h⟩, rfl⟩
-
 
 theorem orderOn_order : OrderOn a e.order := by
   refine ⟨fun i hi j hj ↦ ?_, fun i hi j hj ↦ ?_, fun i hi j hj k hk ↦ ?_⟩

@@ -65,7 +65,7 @@ def Solves (Q : ForcingPoset M.carrier) : Prop :=
     ∀ N : CTM.{u}, (M.extend _ hg).carrier ⊆ N.carrier →
     aleph1In N.carrier = aleph1In M.carrier →
     ∀ (ht : E.T ∈ N.carrier) (hu : IsBinarySouslinTreeIn N.carrier E.T),
-    ∀ H, ∀ hh : IsGeneric (b3SouslinTreePoset E.T ht hu) H,
+    ∀ H, ∀ hh : IsGeneric (souslinTreePoset E.T ht hu) H,
     ∀ X B, E.Traces H X B → ¬ ThinAt (N.extend _ hh).carrier ZFSet.omega X B
 
 /-- The master construction applies to every such name. -/

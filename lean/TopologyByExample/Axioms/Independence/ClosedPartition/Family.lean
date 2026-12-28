@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Cover
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-public import TopologyByExample.Forcing.Internal.HTheta
-public import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 
 /-!
 # Countable families of disjoint trees

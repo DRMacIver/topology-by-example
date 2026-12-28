@@ -57,8 +57,8 @@ theorem decode (a : ZFSet.{u}) (hv : v ∈ W.O) :
 
 /-- The two components are finite subsets of their domains. -/
 theorem finite_parts (hp : p ∈ W.G) (h : W.last a ∈ dom p) :
-    W.points p a ∈ b3FinSubsetsIn W.M.carrier (W.bound a) ∧
-      W.levels p a ∈ b3FinSubsetsIn W.M.carrier W.O :=
+    W.points p a ∈ finSubsetsIn W.M.carrier (W.bound a) ∧
+      W.levels p a ∈ finSubsetsIn W.M.carrier W.O :=
   (W.codes_spec a).parts (W.decode _ (W.code_mem hp h))
 
 /-- Stem points lie below the bound. -/

@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Step
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # Fusion in countable elementary submodels
@@ -333,8 +330,8 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
   let KK := ZFSet.pairSep (fun m y ↦ ∃ z ∈ IN, ZFSet.pair m z ∈ ν ∧ D.InSteps V T Y 𝔉 z y)
     ZFSet.omega (ZFSet.prod ZFSet.omega (ZFSet.prod D.full ZFSet.omega))
   have hKK : KK ∈ V := pairSep_mem (by zfdef [hd]) hω hFV
-  have hKs (m : ℕ) : sec KK (zfNat m) = D.stepLabels V T Y 𝔉 (apply ν (zfNat m)) := by
-    refine ZFSet.ext fun y ↦ mem_sec.trans ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩
+  have hKs (m : ℕ) : sectionOf KK (zfNat m) = D.stepLabels V T Y 𝔉 (apply ν (zfNat m)) := by
+    refine ZFSet.ext fun y ↦ mem_sectionOf.trans ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩
     · obtain ⟨_, -, _, hy, he', z, hz, hmz, h⟩ := ZFSet.mem_pairSep.mp hy
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
       rw [(isFunction_of_isFunc hνf).2 _ _ _ (hνr m).1 hmz]
@@ -457,7 +454,7 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
     rw [hk] at hkg
     have hbig := (hstep n).big t ht hl hjT
     have hSC := (mem_conds_of_valid hMV hv).mpr ⟨hN.trans (h𝒯N (n + 1)), h𝒯 (n + 1)⟩
-    have he : labels (sec KK (zfNat m)) (ℓ (n + 1)) t = nums (lab (𝒯 (n + 1)) t) := by
+    have he : labels (sectionOf KK (zfNat m)) (ℓ (n + 1)) t = nums (lab (𝒯 (n + 1)) t) := by
       rw [hKs]
       exact Set.ext fun d ↦ (mem_stepLabels hMV hv hfn hSC hS' d).trans ⟨fun h ↦ h.2.1,
         fun h ↦ ⟨ht, h, hbig.mono (Nat.zero_le _)⟩⟩

@@ -6,11 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceNames
-public import TopologyByExample.Forcing.Miller.Uniform
-import TopologyByExample.Forcing.PartitionForcing.Names
-import TopologyByExample.Forcing.Internal.PairSelector
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
+public import TopologyByExample.Forcing.Iteration.UniformForces
+public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Bookkeeping with orders computed in the intermediate models
@@ -80,7 +79,7 @@ private theorem definable (hc : c ∈ V) (φ : ZFFormula) :
     funext i
     rcases i with _ | _ | _ | _ | _ | i <;> rfl
   have hP := (Delta0Pred.isDom (trans (M := V)) nonempty 2 0).toDefinable
-  have hg := PartitionForcing.definable_gDot (M := V)
+  have hg := Iterand.definable_gDot (M := V)
   have hb := (definable2_check h0).reindex (fun | 0 => 3 | _ => 0)
   have ha := (definable2_check h0).reindex (fun | 0 => 6 | _ => 0)
   exact (DefinablePred.ex (hP.and (DefinablePred.ex (hg.and
@@ -203,7 +202,7 @@ theorem exists_book (hGCH : GCHIn M.carrier) (hc : c ∈ M.carrier) (hΦ : PureF
   have hdd := prod_mem hd hd
   obtain ⟨D, hh, hu, hm⟩ := total aleph2In_mem (powersetIn_mem hdd) fsNicePreorders_mem
     (apply_mem_codomain hf h0) (definable hc φ)
-  obtain ⟨book, hb, hbook, hD⟩ := b3_exists_dynamic_fsBook hh hu
+  obtain ⟨book, hb, hbook, hD⟩ := exists_dynamic_fsBook hh hu
   let B : Book M := ⟨book, hb, hbook⟩
   refine ⟨B, ?_⟩
   intro α hα K hK z hz

@@ -19,7 +19,7 @@ Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogu
   `H → P` paired with a `forcing_declaration` certifying `H` as `ConsistentWithZFC H`,
   `IndependentOfZFC H` (or `IndependentOfZFC H'` with `H = ¬ H'`), or
   `ConsistentRelativeToSupercompact H` (PFA and the like count the same). Note the metamathematical
-  caveat in `lean/TopologyByExample/Forcing/Bridge/Basic.lean`: a Lean proof of `H → P` is a
+  caveat in `lean/TopologyByExample/Forcing/Certificates/Basic.lean`: a Lean proof of `H → P` is a
   theorem of Lean's type theory rather than a syntactic derivation of a first-order sentence for
   `P` from ZFC plus `H`, so combining two such half awards yields a split by certified consistent
   hypotheses rather than a mechanised syntactic independence proof of `P` itself.
@@ -119,7 +119,7 @@ note: >-                           # mandatory: why the bonus exists
    with zero `sorry` and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
    For consistency or independence results, build on the CTM forcing library under
    `lean/TopologyByExample/Forcing/` (its `ConsistentWithZFC` and `IndependentOfZFC` bundles in
-   `Forcing/Bridge/Basic.lean`) and/or `lean/Textbooks/Halbeisen/`.
+   `Forcing/Certificates/Basic.lean`) and/or `lean/Textbooks/Halbeisen/`.
    - Use **your own name** in `Copyright` and `Authors:`, and an honest AI disclosure in the
      module docstring naming the AI system and the human who directed it (see `AGENTS.md`).
    - Do **not** edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`:

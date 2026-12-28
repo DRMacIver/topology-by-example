@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsModel
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsTower
 public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
+public import TopologyByExample.Forcing.Principles.Coding
 
 /-!
 # Reading the maximal trace and interval assertions on ordinary ordinals

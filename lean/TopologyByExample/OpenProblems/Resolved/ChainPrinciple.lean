@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Axioms.Independence.CohenTwoColumns
 public import TopologyByExample.Axioms.Independence.CH
-import TopologyByExample.Forcing.Layer018
 import all TopologyByExample.Theorems.Consolidated.GeneralLayer025
 import Mathlib.SetTheory.Cardinal.Regular
 

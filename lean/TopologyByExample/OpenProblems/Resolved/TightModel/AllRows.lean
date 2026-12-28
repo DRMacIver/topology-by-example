@@ -74,7 +74,7 @@ theorem fixed_block (N : IsoPair V θ K L h) (ha : α ∈ Model.height V K)
   have hk := block_inside N.model₁ ha hx hs
   have hv := N.model₁.trans hk
   have hc := isCountableIn_of_isFiniteIn hv
-    ((mem_b3FinSubsetsIn (D.rows_mem (ZFSet.mem_inter.mp ha).2)).mp hx).2.2
+    ((mem_finSubsetsIn (D.rows_mem (ZFSet.mem_inter.mp ha).2)).mp hx).2.2
   ext x
   rw [N.mem_image hk hc]
   constructor

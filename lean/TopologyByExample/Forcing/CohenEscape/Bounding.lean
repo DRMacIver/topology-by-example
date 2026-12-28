@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Records
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Finite observations give an unbounded family in the model
@@ -44,13 +44,13 @@ private theorem closed_stage {b : ZFSet.{u}} (hb : b ∈ M)
     aleph1In_mem hd (by
       intro x hx
       obtain ⟨n, _, i, hi, rfl⟩ := ZFSet.mem_prod.mp hx
-      exact ⟨_, apply_mem_codomain hf hi, n, i, rfl, graph hf hi⟩)
+      exact ⟨_, apply_mem_codomain hf hi, n, i, rfl, pair_apply_mem_of_isFunc hf hi⟩)
   obtain ⟨_, hc⟩ := isClubIn_closedUnder_omega_prod hp hpf
   obtain ⟨a, ha, hwa⟩ := hc.2.1 _ omega_mem_aleph1In
   refine ⟨a, hc.1 ha, hwa, ?_⟩
   intro i hi
   have hi' := isOrdinal_aleph1In.isTransitive _ (hc.1 ha) hi
-  obtain ⟨n, j, h, hj⟩ := he _ _ (graph hpf
+  obtain ⟨n, j, h, hj⟩ := he _ _ (pair_apply_mem_of_isFunc hpf
     (ZFSet.pair_mem_prod.mpr ⟨ZFSet.omega_zero, hi'⟩))
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   rw [apply_eq_of_mem (isFunction_of_isFunc hf) hj]
@@ -101,14 +101,15 @@ theorem bounding (h : EscapeIn M) : BoundingNumberEqAleph1In M := by
     let i := apply π (ZFSet.pair n (apply f n))
     have hia : i ∈ a := (isOrdinal_aleph1In.mem ha).isTransitive _ hw
       (apply_mem_codomain hinj.1 hi)
-    have hix : i ∈ X := mem_ran.mpr ⟨_, pair_mem_restrict.mpr ⟨graph hinj.1 hi, graph hff hn⟩⟩
+    have hix : i ∈ X := mem_ran.mpr ⟨_, pair_mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hinj.1 hi,
+      pair_apply_mem_of_isFunc hff hn⟩⟩
     have hs : ({i} : ZFSet.{u}) ⊆ a := fun j hj ↦ (ZFSet.mem_singleton.mp hj).symm ▸ hia
     have hfin : Set.Finite {j | j ∈ ({i} : ZFSet.{u})} := by
       exact (Set.finite_singleton i).subset fun _ hj ↦ ZFSet.mem_singleton.mp hj
     exact ⟨_, hk, {i}, hfin, hs, fun j hj ↦ (ZFSet.mem_singleton.mp hj).symm ▸ hix,
       (hR _ _ _ _).mpr ⟨record_mem ha hn hk (observation_mem ha hfin hs),
-        i, ZFSet.mem_singleton.mpr rfl, graph hinj.1 hi⟩⟩
-  refine ⟨_, mem_ran.mpr ⟨a, graph hgf ha⟩, ?_⟩
+        i, ZFSet.mem_singleton.mpr rfl, pair_apply_mem_of_isFunc hinj.1 hi⟩⟩
+  refine ⟨_, mem_ran.mpr ⟨a, pair_apply_mem_of_isFunc hgf ha⟩, ?_⟩
   rintro ⟨N, hN, hbound⟩
   obtain ⟨n, hn, hnN, k, hk, ⟨s, _, _, hs, hrec⟩, hlt⟩ := hbe a ha hc total N hN
   obtain ⟨i, his, hi⟩ := ((hR _ _ _ _).mp hrec).2

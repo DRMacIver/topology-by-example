@@ -85,7 +85,7 @@ theorem protect (C : Limits B.table.forcing θ K L h (B.masks (Model.height V K)
   obtain ⟨ht, hd⟩ := ZFSet.mem_sep.mp ht
   have hδ := C.iso.model₁.height_mem
   obtain ⟨u, hu, hut⟩ := B.restrict ht hδ (hd.symm ▸ hγ)
-  have hw : ({u} : ZFSet) ∈ b3FinSubsetsIn V (level B.T (Model.height V K)) := by
+  have hw : ({u} : ZFSet) ∈ finSubsetsIn V (level B.T (Model.height V K)) := by
     refine (mem_finSubsetsIn_iff (level_mem B.tree hδ)).mpr
       ⟨fun x hx ↦ (ZFSet.mem_singleton.mp hx).symm ▸ hu, ?_⟩
     exact (Set.finite_singleton u).subset fun _ h ↦ ZFSet.mem_singleton.mp h
@@ -99,7 +99,7 @@ theorem protect (C : Limits B.table.forcing θ K L h (B.masks (Model.height V K)
 a prescribed set using only finitely many extra ordinals. -/
 theorem traceTests (C : Limits B.table.forcing θ K L h (B.masks (Model.height V K)))
     (hy : IsCountableIn V Y) (hyx : Y ⊆ B.X)
-    (he : e ∈ b3FinSubsetsIn V (aleph1In V)) (hf : ∀ s i, ZFSet.pair s i ∈ Y → i ∈ e)
+    (he : e ∈ finSubsetsIn V (aleph1In V)) (hf : ∀ s i, ZFSet.pair s i ∈ Y → i ∈ e)
     (hγ : γ ∈ aleph1In V) (hδγ : Model.height V K ⊆ γ) :
     B.table.TraceTests K L h (B.masks (Model.height V K)) Y γ
       (B.BranchTest (Model.height V K)) := by

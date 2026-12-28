@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1656
+resolution: equivalent
+equivalent_to: TBE-OP-0341
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorActions.op1656_iff_op0341
+points: 60
+notes: >-
+  The countable power of any nontrivial compact metrizable zero-dimensional group is
+  homeomorphic to Cantor space. Restrict its effective action to the diagonal subgroup. The
+  trivial group acts effectively by the identity. Conversely a Cantor group already meets
+  the hypotheses of TBE-OP-0341. The existence of the actions remains open.

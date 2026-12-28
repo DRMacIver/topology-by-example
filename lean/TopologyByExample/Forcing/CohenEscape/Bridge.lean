@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Spaces.PoolBounds
-import TopologyByExample.Forcing.Layer011
 
 /-!
 # From finite positive observations to escape on stationary sets
@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CohenEscape
 open LabelledLadders TransitiveModel Set Order Filter
 open scoped Cardinal
 
-private abbrev U := (Set.univ : Set ZFSet.{0})
 private abbrev Query := Finset I × ℕ
 private abbrev Code := Query × (I × ℕ × ℕ) ↪ I
 
@@ -62,26 +61,29 @@ private theorem closed_queries (y : Query → I) :
   rw [Finset.subtype_map_of_mem hsub] at h
   exact h
 
-private def level (a : I) : ZFSet.{0} := (toZFSetOrderIso _ a).val
+/-- The countable ordinal in the universe of sets which corresponds to `a`. -/
+@[expose] def level (a : I) : ZFSet.{0} := (toZFSetOrderIso _ a).val
 
-private theorem aleph_one : aleph1In U = (Ordinal.omega (((0 : ℕ) : Ordinal.{0}) + 1)).toZFSet := by
+private theorem aleph_one :
+    aleph1In univ = (Ordinal.omega (((0 : ℕ) : Ordinal.{0}) + 1)).toZFSet := by
   rw [aleph1In_univ, Nat.cast_zero, zero_add]
 
-private theorem level_mem (a : I) : level a ∈ aleph1In U := by
+theorem level_mem (a : I) : level a ∈ aleph1In univ := by
   rw [aleph_one]
   exact (toZFSetOrderIso _ a).property
 
-private theorem exists_level {x : ZFSet.{0}} (hx : x ∈ aleph1In U) : ∃ i : I, level i = x := by
+theorem exists_level {x : ZFSet.{0}} (hx : x ∈ aleph1In univ) : ∃ i : I, level i = x := by
   rw [aleph_one] at hx
   exact exists_toZFSetOrderIso_eq hx
 
-private theorem level_lt {a b : I} : level a ∈ level b ↔ a < b :=
+theorem level_lt {a b : I} : level a ∈ level b ↔ a < b :=
   toZFSetOrderIso_mem_iff
 
-private theorem level_inj : Function.Injective level :=
+theorem level_inj : Function.Injective level :=
   fun _ _ h ↦ toZFSetOrderIso_injective h
 
-private theorem closed_levels {b : ZFSet.{0}} (hb : ZFSet.IsFunc (aleph1In U) (aleph1In U) b) :
+private theorem closed_levels {b : ZFSet.{0}}
+    (hb : ZFSet.IsFunc (aleph1In univ) (aleph1In univ) b) :
     ∃ C : Set I, IsClub C ∧ ∀ a ∈ C, ∀ i ∈ level a, apply b i ∈ level a := by
   choose f hf using fun i : I ↦ exists_level (apply_mem_codomain hb (level_mem i))
   refine ⟨_, IsClub.diag cof_ne (fun i ↦ isClub_Ioi (f i)), ?_⟩
@@ -93,7 +95,7 @@ private theorem closed_levels {b : ZFSet.{0}} (hb : ZFSet.IsFunc (aleph1In U) (a
 private def branch (e : Code) (t : Table) : ZFSet.{0} :=
   ZFSet.range fun q : Query ↦ level (e (q, t q))
 
-private theorem branch_subset (e : Code) (t : Table) : branch e t ⊆ aleph1In U := by
+private theorem branch_subset (e : Code) (t : Table) : branch e t ⊆ aleph1In univ := by
   intro i hi
   obtain ⟨q, rfl⟩ := ZFSet.mem_range.mp hi
   exact level_mem _
@@ -104,7 +106,6 @@ private structure Observation (T : I → Table → ℕ → ℕ) where
   t : Table
   s : Finset Query
   determines : ∀ u : Table, (∀ q ∈ s, u q = t q) → T a u n = T a t n
-
 
 private def tests (e : Code) (T : I → Table → ℕ → ℕ) : ZFSet.{0} :=
   ZFSet.range fun r : Observation T ↦ ZFSet.pair (level r.a)
@@ -156,7 +157,7 @@ theorem stationaryEscape (h : EscapeIn (Set.univ : Set ZFSet.{0})) : StationaryE
   intro S hS T hT
   obtain ⟨e⟩ := has_code
   obtain ⟨g, hg, he⟩ := h (tests e T) (mem_univ _)
-  have hgf := ((mem_funsIn (M := U) aleph1In_mem omegaFunsIn_mem).mp hg).2
+  have hgf := ((mem_funsIn (M := univ) aleph1In_mem omegaFunsIn_mem).mp hg).2
   choose v hv using fun (a : I) (n : ℕ) ↦ mem_omega_iff.mp
     (apply_mem_codomain (mem_omegaFunsIn.mp (apply_mem_codomain hgf (level_mem a))).2
       (zfNat_mem_omega n))

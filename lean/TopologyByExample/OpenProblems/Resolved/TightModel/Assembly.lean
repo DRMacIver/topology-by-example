@@ -60,7 +60,7 @@ def consistentOfJoint (h : ∃ M : CTM.{0}, JointModel M) :
 /-- Sufficient conditions immediately before and after the final tree. -/
 theorem joint_of_tree (N : CTM.{0}) {S : ZFSet.{0}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{0}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (hb : ¬ BoundingNumberEqAleph1In N.carrier)
     (hs : ¬ SplittingNumberEqAleph1In N.carrier)
     (hc : ContinuumEqAleph2In N.carrier) (hp : PowerAleph1EqContinuumIn N.carrier)

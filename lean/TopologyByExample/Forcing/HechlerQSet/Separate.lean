@@ -6,19 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Reals
-import all TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.Sequence.Binary
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # An uncountable `Q`-set from the avoiding posets
@@ -46,7 +41,7 @@ namespace Avoid
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {R O B S F e : ZFSet.{u}}
 
 /-- The numbers below a value of a finite sequence. -/
-private theorem exists_bound_ran {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
+theorem exists_bound_ran {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
     ∃ c ∈ ZFSet.omega.{u}, ∀ k ∈ ran s, k ∈ c := by
   induction hs using finSeqs_induction with
   | h0 => exact ⟨∅, ZFSet.omega_zero, fun k hk ↦
@@ -60,7 +55,7 @@ private theorem exists_bound_ran {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
     · exact ZFSet.mem_union.mpr (.inl (h j (mem_ran.mpr ⟨i, hi⟩)))
 
 /-- A value of an extension is an old value or is added at a node above the old sequence. -/
-private theorem value_cases {s r k : ZFSet.{u}} (hs : s ∈ FS.{u}) (hr : r ∈ FS.{u}) (hsr : s ⊆ r)
+theorem value_cases {s r k : ZFSet.{u}} (hs : s ∈ FS.{u}) (hr : r ∈ FS.{u}) (hsr : s ⊆ r)
     (hk : k ∈ ran r) : k ∈ ran s ∨ ∃ v ∈ FS.{u}, s ⊆ v ∧ snoc v k ⊆ r := by
   induction hr using finSeqs_induction with
   | h0 => exact (let ⟨_, h⟩ := mem_ran.mp hk; (ZFSet.notMem_empty _ h).elim)
@@ -75,21 +70,21 @@ private theorem value_cases {s r k : ZFSet.{u}} (hs : s ∈ FS.{u}) (hr : r ∈ 
         ⟨v, hv, h1, h2.trans (subset_snoc _ _)⟩
 
 /-- The values of the sequences of the conditions in `H`. -/
-private noncomputable def values (F e H : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def values (F e H : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun k ↦ ∃ ξ ∈ H, ∃ s ∈ FS.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧ k ∈ ran s)
     ZFSet.omega
 
-private theorem values_mem {H : ZFSet.{u}} (hF : F ∈ N) (he : e ∈ N) (hH : H ∈ N) :
+theorem values_mem {H : ZFSet.{u}} (hF : F ∈ N) (he : e ∈ N) (hH : H ∈ N) :
     values F e H ∈ N := by
   refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3 (PureDelta0.bex 5
-    ((code 2 1 0 7).and (PureDelta0.mem_ran 3 1))))).toDefinable1 (M := N) [H, FS, F, e]
+    ((pair_pair_mem 2 1 0 7).and (PureDelta0.mem_ran 3 1))))).toDefinable1 (M := N) [H, FS, F, e]
       fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
   rcases hz with rfl | rfl | rfl | rfl
   exacts [hH, FS_mem, hF, he]
 
 /-- The generic values are almost disjoint from the sections to be avoided. -/
-private theorem not_often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S ∈ N)
+theorem not_often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S ∈ N)
     (hO : O ∈ N) (he : e ∈ N) {H ξ : ZFSet.{u}} (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D)
@@ -109,7 +104,7 @@ private theorem not_often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N)
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ψ ⊆ φ) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      ((code 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
+      ((pair_pair_mem 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
         [FS, small N B S, e, ψ] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl
@@ -137,7 +132,7 @@ private theorem not_often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N)
 
 /-- The generic values meet each other section infinitely often, if it is almost disjoint from the
 sections to be avoided. -/
-private theorem often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S ∈ N)
+theorem often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S ∈ N)
     (hO : O ∈ N) (he : e ∈ N) {H ξ : ZFSet.{u}} (hξN : ξ ∈ N)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D)
     (hξ : Often fun k ↦ ZFSet.pair ξ k ∈ B)
@@ -151,7 +146,7 @@ private theorem often_values (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS
       ZFSet.pair ξ k ∈ B) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      ((code 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
+      ((pair_pair_mem 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
         ((PureDelta0.mem_ran 0 2).and (PureDelta0.pair_mem 9 0 10))))))).toDefinable1 (M := N)
         [FS, small N B S, e, ZFSet.omega, m, ξ, B] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -238,7 +233,7 @@ private theorem dom_segment {y : ZFSet.{u}} (hy : ZFSet.IsFunc ZFSet.omega (zfNa
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp (restrict_mem_rndLevel_of_cantor hy n))
 
 /-- The codes of a real are infinitely many. -/
-private theorem often {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
+theorem often {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
     Often fun k ↦ ZFSet.pair ξ k ∈ B := by
   have hx := h.isFunc_real hξ
   by_contra hno
@@ -259,7 +254,7 @@ private theorem often {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
   exact ZFSet.mem_irrefl _ this
 
 /-- The codes of different reals are almost disjoint. -/
-private theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N)
+theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N)
     (hne : ξ ≠ η) : ¬ Often fun k ↦ ZFSet.pair ξ k ∈ B ∧ ZFSet.pair η k ∈ B := by
   have hx := h.isFunc_real hξ
   have hy := h.isFunc_real hη
@@ -300,7 +295,7 @@ private theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (h
 
 /-- A set of numbers in a larger model which is almost disjoint from the codes of the reals in `A`
 and from no other codes shows that `A` is a relative `F_σ` set. -/
-private theorem exists_family {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
+theorem exists_family {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
     {L A : ZFSet.{u}} (hL : L ∈ K) (hA : ∀ ξ ∈ aleph1In N, apply x ξ ∈ A ↔
       ¬ Often fun k ↦ k ∈ L ∧ ZFSet.pair ξ k ∈ B) :
     ∃ ℱ ∈ K, IsCountableIn K ℱ ∧ ∀ y ∈ ran x, y ∈ A ↔ ∃ T ∈ ℱ, InTreeBody y T := by
@@ -339,21 +334,24 @@ private theorem exists_family {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N �
 
 end Codes
 
-/-- If copies of the avoiding posets are used after each stage for all nontrivial names of relations
-`{∅} × A`, then the coded reals form an uncountable `Q`-set in the final model. -/
-theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
+/-- Suppose that for each name of a nonempty relation `{∅} × A` there is a late stage at which a
+copy of the poset avoiding this relation is used. Then the coded reals form an uncountable `Q`-set
+in the final model. -/
+theorem existsQSetIn_of_late (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hB : Codes M.carrier x i B) {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
-    (hΨ : ∀ T R, Ψ T (FSBook.env R (aleph1In M.carrier) p) →
-      ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ R)
-    (hhit : ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        ¬ FSBook.Always M hb hbf Ψ p F₀ hα ∧ ∃ K, IsGeneric (FSBook.before M hb hbf hα) K ∧
-          fsEvalRel M.carrier F₀ (genericSet (FSBook.before M hb hbf hα) K) ≠ ∅) →
+    (hB : Codes M.carrier x i B) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    (hhit : ∀ S, S ≠ ∅ → S ⊆ ZFSet.prod {∅} (aleph1In M.carrier) →
+      ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
+      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α → fsEvalRel M.carrier F₀
+        (genericSet (FSBook.before M hb hbf hα) {p | p ∈ G ∧ p ∈ fsDomain M.carrier α}) = S) →
       ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
-        AlwaysCopy M hb hbf B F₀ (apply book α) hα)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
+        FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α) ∧
+        ∃ e ∈ (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier,
+          IsCopy (small (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier B S)
+            (fsEvalRel M.carrier (apply book α) (genericSet (FSBook.before M hb hbf hα)
+              {p | p ∈ G ∧ p ∈ fsDomain M.carrier α})) (aleph1In M.carrier) e) :
     ExistsQSetIn (M.extend _ hG).carrier := by
   let N := (M.extend _ hG).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
@@ -398,18 +396,12 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
       fun _ _ _ _ ↦ iff_of_true rfl trivial) (fun _ ↦ empty_mem M.carrier) (fun _ _ _ _ _ h ↦
       h) (fun _ _ _ _ ↦ trivial) hG hS
       Filling.pairSep_subset trivial
-  have h1ne : zfNat.{u} 1 ∈ aleph1In M.carrier := hw1 (zfNat_mem_omega 1)
-  obtain ⟨α, hα, hα₀α, hcopy⟩ := hhit F₀ hF₀ α₀ hα₀ fun α hα h ↦ by
-    have hK := FilteredBook.isGeneric_stage M hb hbf hα hG
-    have he := (hF₀α α hα h).2
-    refine ⟨fun hA ↦ ?_, _, hK, fun h' ↦ hS0 (he ▸ h')⟩
-    have := hΨ _ _ (hA _ hK) _ h1ne
-    rw [show fsEvalRel M.carrier F₀ _ = S from he] at this
-    exact empty_ne_zfNat_one (pair_mem_pairSep.mp this).2.2.1.symm
+  obtain ⟨α, hα, hα₀α, hgood, e, heK, hc⟩ := hhit S hS0
+    (fun z hz ↦ let ⟨_, _, b, hb, hz, ha, _⟩ := ZFSet.mem_pairSep.mp hz
+      hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr ha, hb⟩)
+    F₀ hF₀ α₀ hα₀ fun α hα h ↦ (hF₀α α hα h).2
   have hK := FilteredBook.isGeneric_stage M hb hbf hα hG
   have he := (hF₀α α hα hα₀α).2
-  obtain ⟨e, heK, hc⟩ := hcopy _ hK
-  rw [show fsEvalRel M.carrier F₀ _ = S from he] at hc
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hSK : S ∈ (M.extend _ hK).carrier := he ▸
     fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsK hF₀
@@ -417,8 +409,7 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
   have hKN : (M.extend _ hK).carrier ⊆ N :=
     fsIter_extend_subset hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hα)
       (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hα h) hK hG rfl
-  obtain ⟨hgood, -⟩ := hcopy.stageGood M hb hbf hB.B_mem hF₀ (apply_mem_codomain hbf hα)
-  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hα hgood hG
+  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hα hgood hG
   have hBK := hsK hB.B_mem
   refine hB.exists_family hsub (values_mem (hKN (small_mem hBK hSK)) (hKN heK) hH) fun ξ hξ ↦ ?_
   rw [← hSm hξ]
@@ -426,6 +417,31 @@ theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.car
   by_contra hξS
   refine hno (often_values hc hBK hSK (hsK h1M) heK (hsK (trans h1M hξ)) hgen (hB.often hξ)
     fun η hη ↦ hB.almost_disjoint hξ (pair_mem_pairSep.mp hη).2.1 fun he ↦ hξS (he ▸ hη))
+
+/-- If copies of the avoiding posets are used after each stage for all names of relations
+`{∅} × A`, then the coded reals form an uncountable `Q`-set in the final model. -/
+theorem existsQSetIn (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book ∈ M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (hB : Codes M.carrier x i B) {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {p : ZFSet.{u}}
+    (hΨ : ∀ T R, Ψ T (FSBook.env R (aleph1In M.carrier) p) →
+      ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ R)
+    (hhit : ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
+      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
+        ¬ FSBook.Always M hb hbf Ψ p F₀ hα) →
+      ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
+        AlwaysCopy M hb hbf B F₀ (apply book α) hα)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G) :
+    ExistsQSetIn (M.extend _ hG).carrier := by
+  refine existsQSetIn_of_late M hb hbf hB hG fun S _ hS F₀ hF₀ α₀ hα₀ hF₀α ↦ ?_
+  have h1 : zfNat.{u} 1 ∈ aleph1In M.carrier := omega_subset_aleph1In (zfNat_mem_omega 1)
+  obtain ⟨α, hα, hα₀α, hcopy⟩ := hhit F₀ hF₀ α₀ hα₀ fun α hα h hA ↦
+    empty_ne_zfNat_one (ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (hS (hF₀α α hα h ▸
+      hΨ _ _ (hA _ (FilteredBook.isGeneric_stage M hb hbf hα hG)) _ h1))).1).symm
+  have hc := hcopy _ (FilteredBook.isGeneric_stage M hb hbf hα hG)
+  rw [hF₀α α hα hα₀α] at hc
+  exact ⟨α, hα, hα₀α,
+    (hcopy.stageGood M hb hbf hB.B_mem hF₀ (apply_mem_codomain hbf hα)).1, hc⟩
 
 end Avoid
 

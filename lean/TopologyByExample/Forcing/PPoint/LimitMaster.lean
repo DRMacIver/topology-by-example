@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitOrder
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # A master condition with a conditional comparison

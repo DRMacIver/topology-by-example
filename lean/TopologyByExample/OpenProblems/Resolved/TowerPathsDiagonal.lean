@@ -6,8 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Poset
+public import TopologyByExample.Forcing.HechlerQSet.Poset
 import all TopologyByExample.Forcing.HechlerQSet.Separate
 import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!
 # A diagonal argument for Dow's growth forcing
@@ -58,10 +60,12 @@ private theorem meet (hG : IsGeneric P G)
     ∃ p ∈ G, ∃ t ∈ FS.{u}, ∃ ψ ∈ blocks N O B, ZFSet.pair p (ZFSet.pair t ψ) ∈ e ∧ φ ⊆ ψ := by
   let D := ZFSet.sep (fun p ↦ ∃ t ∈ FS.{u}, ∃ ψ ∈ blocks N O B,
     ZFSet.pair p (ZFSet.pair t ψ) ∈ e ∧ φ ⊆ ψ) P.P
-  have hm : D ∈ N := sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.bex 3
-    ((code 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
-    [FS, blocks N O B, e, φ] (by simp [FS_mem, blocks_mem hO hB, he, (mem_blocks.mp hφ).1])
-    ).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
+  have hm : D ∈ N := by
+    have hF := FS_mem (N := N)
+    have hb := blocks_mem hO hB
+    have hφN := (mem_blocks.mp hφ).1
+    refine CanjarIteration.sep_mem' P.P_mem ?_
+    zfdef
   obtain ⟨p, hp, hd⟩ := hG.meets_dense D hm fun q hq ↦ by
     obtain ⟨s, hs, ψ, hψ, hcq⟩ := hc.total q hq
     have hu := union_blocks hψ hφ

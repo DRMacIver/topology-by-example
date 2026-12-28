@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.CohenSymmetry.Cover
 public import TopologyByExample.Forcing.CohenSymmetry.Selections
+public import TopologyByExample.Forcing.Constructible.Consequences
 
 /-!
 # The internal hypothesis in a Cohen model

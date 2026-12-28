@@ -6,9 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Limit
-import TopologyByExample.Forcing.QSetIteration.Limit
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Preserving the new sets through the iteration
@@ -108,12 +107,12 @@ theorem preserve_inside (hb : Stages b) (hδ : b.Index δ)
     · obtain ⟨ξ, hξ, ht⟩ := hn _ (inter_mem hx hc) (fun _ h ↦ (ZFSet.mem_inter.mp h).2)
         (h.mono fun _ _ h ↦ ZFSet.mem_inter.mpr h)
       exact ⟨ξ, hξ, fun η hη hl ↦ (ht η hη hl).mono fun _ hj h ↦
-        ⟨Filling.pair_mem_pairSep.mpr ⟨hη, hj, .inl h.1⟩, (ZFSet.mem_inter.mp h.2).1⟩⟩
+        ⟨pair_mem_pairSep.mpr ⟨hη, hj, .inl h.1⟩, (ZFSet.mem_inter.mp h.2).1⟩⟩
     · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun η hη _ ↦ h.mono fun _ hj h ↦
-        ⟨Filling.pair_mem_pairSep.mpr ⟨hη, hj, .inr h.2⟩, h.1⟩⟩
+        ⟨pair_mem_pairSep.mpr ⟨hη, hj, .inr h.2⟩, h.1⟩⟩
   intro x hx hs ho
   obtain ⟨ξ, hξ, ht⟩ := preserve hb hδ hD hE hn' _ (b.index_subset hδ) b.index_top _ hG rfl x hx ho
   exact ⟨ξ, hξ, fun η hη hl ↦ (ht η hη hl).mono fun _ _ h ↦
-    ⟨(Filling.pair_mem_pairSep.mp h.1).2.2.resolve_right (fun h' ↦ h' (hs h.2)), h.2⟩⟩
+    ⟨(pair_mem_pairSep.mp h.1).2.2.resolve_right (fun h' ↦ h' (hs h.2)), h.2⟩⟩
 
 end TopologyByExample.Forcing.Dow

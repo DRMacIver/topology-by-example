@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.CanjarIteration.Ground
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.CanjarIteration.Ground
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.Combinatorics.Scales
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # An unbounded family with labels
@@ -31,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CanjarQSet
 
-open TransitiveModel CanjarIteration
+open TransitiveModel CanjarIteration Scale
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
@@ -64,7 +63,7 @@ private theorem gaps_mem {d : EscapeData.{u}} (hd : d.In N) : gaps d ∈ N := by
   have h1 : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
   refine sep_mem' (prod_mem hW (prod_mem omega_mem omega_mem)) ?_
   unfold Gap
-  definable_terms
+  zfdef
 
 /-- The gaps catch the rows, with labels. -/
 private theorem catches_gaps {d : EscapeData.{u}} (hd : d.In N) (h : d.Escapes N) {k : ZFSet.{u}}
@@ -85,10 +84,11 @@ private theorem catches_gaps {d : EscapeData.{u}} (hd : d.In N) (h : d.Escapes N
   · exact ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
   · exact ⟨m, hm, rfl⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨t, ht, hst, hmt, htc⟩ := exists_const_extension hs (zfNat_mem_iff.mpr zero_lt_two)
+  obtain ⟨t, ht, hst, hmt, htc⟩ := extend_const_mem_rndBinSeqs hs (zfNat_mem_iff.mpr zero_lt_two)
     (max (max k l) (m + 1))
   obtain ⟨p, hp⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (rndBinSeqs_subset_finSeqs ht))
-  obtain ⟨t', ht', htt', hmt', htc'⟩ := exists_const_extension ht (zfNat_mem_iff.mpr one_lt_two)
+  obtain ⟨t', ht', htt', hmt', htc'⟩ := extend_const_mem_rndBinSeqs ht (zfNat_mem_iff.mpr
+    one_lt_two)
     (p + 1)
   rw [hp] at hmt htc' htc
   have hmp := zfNat_subset_iff.mp hmt
@@ -118,7 +118,7 @@ private theorem exists_function {d : EscapeData.{u}} (hd : d.In N) (hW : d.W = a
     (P := fun n b ↦ ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair ρ (ZFSet.pair n v) ∈ gaps d → v ∈ b) hω hω
     (by
       unfold Definable2
-      definable_terms) fun n hn ↦ by
+      zfdef) fun n hn ↦ by
       by_cases hv : ∃ v, ZFSet.pair ρ (ZFSet.pair n v) ∈ gaps d
       · obtain ⟨v, hv⟩ := hv
         obtain ⟨-, -, -, x, hxL, hx, m, hm, -, hnm, hmx, hmi⟩ := mem_gaps.mp hv
@@ -126,7 +126,7 @@ private theorem exists_function {d : EscapeData.{u}} (hd : d.In N) (hW : d.W = a
         obtain ⟨-, -, -, x', -, hx', m', hm', hvm', hnm', hmx', hmi'⟩ := mem_gaps.mp hv'
         obtain rfl := (isFunction_of_isFunc hd.func).2 _ _ _ hx hx'
         have hne {a : ZFSet.{u}} (h : ZFSet.pair a (zfNat 1) ∈ x) (h' : ZFSet.pair a ∅ ∈ x) :
-            False := zfNat_zero_ne_one ((hL x hxL).2 _ _ _ h' h)
+            False := zfNat_zero_ne_zfNat_one ((hL x hxL).2 _ _ _ h' h)
         rcases (isOrdinal_omega.mem hm).mem_trichotomous (isOrdinal_omega.mem hm') with h | rfl | h
         · exact (hne hmx (hmi' m h hnm)).elim
         · exact hvm'
@@ -153,7 +153,7 @@ private theorem exists_mono {h : ZFSet.{u}} (hh : h ∈ omegaFunsIn N) : ∃ h' 
       ∀ x ∈ b, ∃ i ∈ insert n n, ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair i a ∈ h ∧ x ∈ a) hω hω
     (by
       unfold Definable2
-      definable_terms) fun n hn ↦ by
+      zfdef) fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       induction n with
       | zero =>
@@ -196,35 +196,20 @@ private theorem exists_scale_above {f : ZFSet.{u}} (hf : f ∈ N)
     ∀ η ∈ aleph1In N, Below (apply f η) (apply T η) ∧ Mono (apply T η) := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hF : omegaFunsIn N ∈ N := funsIn_mem hω hω
-  have h01 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  have hval {F ξ : ZFSet.{u}} (hFf : ZFSet.IsFunc (aleph1In N) (omegaFunsIn N) F)
-      (hξ : ξ ∈ aleph1In N) : ZFSet.pair ξ (apply F ξ) ∈ F :=
-    pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hξ)
-  obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable
-    (R := fun η r h ↦ Step (omegaFunsIn N) f η r h ∧ Mono h) h1 isOrdinal_aleph1In hF
-    (apply_mem_codomain hff h01) (definable_and (definable_step hF hf) (by
-      unfold Mono
-      definable_terms))
-  have key (η : ZFSet.{u}) (hη : η ∈ aleph1In N) : Step (omegaFunsIn N) f η (restrict T η)
-      (apply T η) ∧ Mono (apply T η) := by
-    obtain ⟨h, hh, h2, h3⟩ := exists_next hη hT hTf hf hff
-    obtain ⟨h', hh', hm, hle⟩ := exists_mono hh
-    have hb {g : ZFSet.{u}} (hg : Below g h) : Below g h' := by
-      obtain ⟨m, hm, hg⟩ := hg
-      refine ⟨m, hm, fun n hn hmn a ha hna b hb hnb ↦ ?_⟩
-      have hhf := ((mem_funsIn hω hω).mp hh).2
-      have hn' := apply_mem_codomain hhf hn
-      have hnh : ZFSet.pair n (apply h n) ∈ h :=
-        pair_apply_mem (isFunction_of_isFunc hhf) ((dom_eq_of_isFunc hhf).symm ▸ hn)
-      exact hle n hn _ hn' hnh b hb hnb (hg n hn hmn a ha hna _ hn' hnh)
-    exact hTs η hη ⟨h', hh', ⟨fun ξ hξ g hg hξg ↦ hb (h2 ξ hξ g hg (mem_restrict.mp hξg).1),
-      fun g hg hηg ↦ hb (h3 g hg hηg)⟩, hm⟩
-  refine ⟨T, hT, hTf, fun η hη ξ hξ ↦ ?_, fun η hη ↦ ⟨(key η hη).1.2 _
-    (apply_mem_codomain hff hη) (hval hff hη), (key η hη).2⟩⟩
-  have hξ1 : ξ ∈ aleph1In N := isOrdinal_aleph1In.isTransitive _ hη hξ
-  exact (key η hη).1.1 ξ hξ _ (apply_mem_codomain hTf hξ1)
-    (mem_restrict.mpr ⟨hval hTf hξ1, ξ, hξ, _, rfl⟩)
+  refine exists_increasing_above h1 isOrdinal_aleph1In (omega_subset_aleph1In ZFSet.omega_zero) hf
+    hff (by unfold Definable1 Mono; zfdef) fun η hη t ht htf ↦ ?_
+  have hη' := succ_mem_aleph1 hη
+  obtain ⟨h, hh, hth⟩ := exists_below_of_isCountableIn (trans h1 hη')
+    (isCountableIn_of_mem_aleph1In hη') ht htf
+  obtain ⟨h', hh', hm, hle⟩ := exists_mono hh
+  refine ⟨h', hh', hm, fun ξ hξ ↦ ?_⟩
+  obtain ⟨m, hm, hg⟩ := hth ξ hξ
+  refine ⟨m, hm, fun n hn hmn a ha hna b hb hnb ↦ ?_⟩
+  have hhf := ((mem_funsIn hω hω).mp hh).2
+  have hn' := apply_mem_codomain hhf hn
+  have hnh : ZFSet.pair n (apply h n) ∈ h :=
+    pair_apply_mem (isFunction_of_isFunc hhf) ((dom_eq_of_isFunc hhf).symm ▸ hn)
+  exact hle n hn _ hn' hnh b hb hnb (hg n hn hmn a ha hna _ hn' hnh)
 
 /-- Under the continuum hypothesis an escaping sequence gives an increasing family of monotone
 functions which is unbounded with labels. The sections of `B` are the sets below the graphs. -/
@@ -253,13 +238,13 @@ theorem exists_labelled_family (hCH : CHIn N) {d : EscapeData.{u}} (hd : d.In N)
         (∃ O ∈ d.F, (∀ k ∈ O, k ∉ y) ∧ ZFSet.pair α (ZFSet.pair n (ZFSet.pair v O)) ∈ C) ∧
           ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ g ∧ v ∈ b) h1 hF (by
       unfold Definable2
-      definable_terms) fun α hα ↦ by
+      zfdef) fun α hα ↦ by
       have hαN := trans h1 hα
       let D := ZFSet.sep (fun x ↦ ZFSet.pair α x ∈ C)
         (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega d.F))
       have hD : D ∈ N := by
         refine sep_mem' hX ?_
-        definable_terms
+        zfdef
       have hAt {y n v : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) (hv : v ∈ ZFSet.omega.{u}) :
           At d.F D y n v ↔ ∃ O ∈ d.F, (∀ k ∈ O, k ∉ y) ∧
             ZFSet.pair α (ZFSet.pair n (ZFSet.pair v O)) ∈ C :=
@@ -272,34 +257,15 @@ theorem exists_labelled_family (hCH : CHIn N) {d : EscapeData.{u}} (hd : d.In N)
         let ⟨v, hv, ha⟩ := ht n hn; ⟨v, hv, (hAt hn hv).mpr ha⟩) m hm
       exact ⟨n, hn, hmn, v, hv, (hAt hn hv).mp ha, hb⟩
   obtain ⟨T, hT, hTf, hTi, hTb⟩ := exists_scale_above hf hff
-  have hfn {F ξ : ZFSet.{u}} (hF : ZFSet.IsFunc (aleph1In N) (omegaFunsIn N) F)
-      (hξ : ξ ∈ aleph1In N) := ((mem_funsIn hω hω).mp (apply_mem_codomain hF hξ)).2
+  have hfn {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :=
+    ((mem_funsIn hω hω).mp (apply_mem_codomain hTf hξ)).2
   have hval {F ξ a b : ZFSet.{u}} (hFf : ZFSet.IsFunc a b F) (hξ : ξ ∈ a) :
       ZFSet.pair ξ (apply F ξ) ∈ F :=
     pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hξ)
-  let B := ZFSet.sep (fun x ↦ ∃ ξ ∈ aleph1In N, ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
-    x = ZFSet.pair ξ (ZFSet.pair n v) ∧ ∃ g ∈ omegaFunsIn N, ZFSet.pair ξ g ∈ T ∧
-      ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ g ∧ v ∈ b)
-    (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
-  have hB : B ∈ N := by
-    refine sep_mem' (prod_mem h1 (prod_mem hω hω)) ?_
-    definable_terms
-  have hBm {ξ n v : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n v) ∈ B ↔ ξ ∈ aleph1In N ∧
-      n ∈ ZFSet.omega.{u} ∧ v ∈ apply (apply T ξ) n := by
-    refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hξ, hn, hv⟩ ↦ ?_⟩
-    · rintro ⟨-, ξ', hξ, n', hn, v', -, he, g, hg, hξg, b, -, hnb, hvb⟩
-      obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
-      obtain ⟨h2, h3⟩ := ZFSet.pair_inj.mp h2
-      subst h1 h2 h3
-      refine ⟨hξ, hn, ?_⟩
-      rwa [apply_eq_of_mem (isFunction_of_isFunc hTf) hξg,
-        apply_eq_of_mem (isFunction_of_isFunc ((mem_funsIn hω hω).mp hg).2) hnb]
-    · have hb := apply_mem_codomain (hfn hTf hξ) hn
-      have hv' := isOrdinal_omega.isTransitive _ hb hv
-      exact ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.pair_mem_prod.mpr ⟨hn, hv'⟩⟩, ξ, hξ, n, hn, v, hv',
-        rfl, _, apply_mem_codomain hTf hξ, hval hTf hξ, _, hb, hval (hfn hTf hξ) hn, hv⟩
-  refine ⟨B, hB, fun D hD ↦ ?_, fun ξ hξ η hη hlt ↦ ?_, fun ξ n v w hwv h ↦ ?_,
-    fun ξ n k v hk hnk h ↦ ?_, T, hT, hTf, fun ξ n v h ↦ ⟨(hBm.mp h).1, (hBm.mp h).2.2⟩⟩
+  obtain ⟨B, hB, hinc, hdown, hBm⟩ := exists_family_of_sequence h1 hT hTf hTi
+  replace hBm {ξ n v : ZFSet.{u}} := hBm ξ n v
+  refine ⟨B, hB, fun D hD ↦ ?_, hinc, hdown, fun ξ n k v hk hnk h ↦ ?_, T, hT, hTf,
+    fun ξ n v h ↦ ⟨(hBm.mp h).1, (hBm.mp h).2.2⟩⟩
   · obtain ⟨α, hα, hαD⟩ := henum _ (inter_mem hD hX) fun _ h ↦ (ZFSet.mem_inter.mp h).2
     have hAt {y n v : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) (hv : v ∈ ZFSet.omega.{u}) :
         At d.F D y n v ↔ ∃ O ∈ d.F, (∀ k ∈ O, k ∉ y) ∧
@@ -313,22 +279,13 @@ theorem exists_labelled_family (hCH : CHIn N) {d : EscapeData.{u}} (hd : d.In N)
     obtain ⟨b, rfl⟩ := mem_omega_iff.mp hk
     obtain ⟨n, hn, hmn, v, hv, ha, c, hc, hnc, hvc⟩ := hfs α hα y hy (fun n hn ↦
       let ⟨v, hv, ha⟩ := ht n hn; ⟨v, hv, (hAt hn hv).mp ha⟩) _ (zfNat_mem_omega (max a b))
-    have hn' := apply_mem_codomain (hfn hTf hα) hn
+    have hn' := apply_mem_codomain (hfn hα) hn
     exact ⟨n, hn, (zfNat_subset_iff.mpr (le_max_left a b)).trans hmn, v, hv, (hAt hn hv).mpr ha,
       hBm.mpr ⟨hα, hn, (isOrdinal_omega.mem hn').isTransitive _
         (hkb n hn ((zfNat_subset_iff.mpr (le_max_right a b)).trans hmn) c hc hnc _ hn'
-          (hval (hfn hTf hα) hn)) hvc⟩⟩
-  · obtain ⟨m, hm, h⟩ := hTi η hη ξ hlt
-    refine ⟨m, hm, fun n hn hmn v hv ↦ hBm.mpr ⟨hη, hn, ?_⟩⟩
-    have hb := apply_mem_codomain (hfn hTf hη) hn
-    exact (isOrdinal_omega.mem hb).isTransitive _ (h n hn hmn _
-      (apply_mem_codomain (hfn hTf hξ) hn) (hval (hfn hTf hξ) hn) _ hb (hval (hfn hTf hη) hn))
-        (hBm.mp hv).2.2
+          (hval (hfn hα) hn)) hvc⟩⟩
   · obtain ⟨hξ, hn, hv⟩ := hBm.mp h
-    exact hBm.mpr ⟨hξ, hn, (isOrdinal_omega.mem
-      (apply_mem_codomain (hfn hTf hξ) hn)).isTransitive _ hv hwv⟩
-  · obtain ⟨hξ, hn, hv⟩ := hBm.mp h
-    exact hBm.mpr ⟨hξ, hk, (hTb ξ hξ).2 n hn k hk hnk _ (apply_mem_codomain (hfn hTf hξ) hn) _
-      (apply_mem_codomain (hfn hTf hξ) hk) (hval (hfn hTf hξ) hn) (hval (hfn hTf hξ) hk) hv⟩
+    exact hBm.mpr ⟨hξ, hk, (hTb ξ hξ).2 n hn k hk hnk _ (apply_mem_codomain (hfn hξ) hn) _
+      (apply_mem_codomain (hfn hξ) hk) (hval (hfn hξ) hn) (hval (hfn hξ) hk) hv⟩
 
 end TopologyByExample.Forcing.CanjarQSet

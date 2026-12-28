@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Trees with growing splitting
@@ -36,7 +38,7 @@ structure IsWide (V : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop where
   mem : T ∈ V
   sub : T ⊆ full.{u}
   ne : ∃ s, s ∈ T
-  down : ∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T
+  down : ∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T
   next : ∀ s ∈ T, ∃ t, t ∈ succs T s
   wide : ∀ k : ℕ, ∃ m : ℕ, ∀ s ∈ T, m ≤ lh s → Splits k T s
 
@@ -73,7 +75,7 @@ theorem Splits.enlarge (h : Splits k S s) (hS : S ⊆ T) : Splits k T s :=
 
 /-- A form of the definition of wide trees for the model. -/
 theorem isWide_iff (hT : T ∈ V) : IsWide V T ↔ T ⊆ full.{u} ∧ (∃ s ∈ T, s ∈ T) ∧
-    (∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ s ∈ T, ∃ t ∈ T, t ∈ succs T s) ∧
+    (∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ s ∈ T, ∃ t ∈ T, t ∈ succs T s) ∧
       ∀ k ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∀ s ∈ T, m ⊆ dom s →
         HasInjectionIn V k (succs T s) := by
   constructor
@@ -97,10 +99,10 @@ theorem isWide_iff (hT : T ∈ V) : IsWide V T ↔ T ⊆ full.{u} ∧ (∃ s ∈
 /-- Being a wide tree is definable. -/
 theorem definable_isWide : Definable1 V (IsWide V) := by
   have hf := full_mem (V := V)
-  have hS : Seqs.{u} ∈ V := finSeqs_mem_of_mem omega_mem
+  have hS : natSeqs.{u} ∈ V := finSeqs_mem_of_mem omega_mem
   have hi := definable_hasInjectionIn (V := V)
   have h : Definable1 V fun T ↦ T ⊆ full.{u} ∧ (∃ s ∈ T, s ∈ T) ∧
-      (∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ s ∈ T, ∃ t ∈ T, t ∈ succs T s) ∧
+      (∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ s ∈ T, ∃ t ∈ T, t ∈ succs T s) ∧
       ∀ k ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∀ s ∈ T, m ⊆ dom s →
         HasInjectionIn V k (succs T s) := by
     zfdef [hi, DefTerm.succs (.var _) (.var _)]
@@ -110,7 +112,7 @@ namespace IsWide
 
 omit [TransitiveModel V] in
 /-- The nodes of a wide tree are finite sequences. -/
-theorem seq (h : IsWide V T) (hs : s ∈ T) : s ∈ Seqs.{u} := full_sub (h.sub hs)
+theorem seq (h : IsWide V T) (hs : s ∈ T) : s ∈ natSeqs.{u} := full_sub (h.sub hs)
 
 omit [TransitiveModel V] in
 /-- Immediate successors in a wide tree. -/
@@ -142,48 +144,24 @@ theorem isWide_full : IsWide V full.{u} where
   next := fun _ hs ↦ ⟨_, snoc_full hs (Nat.zero_le _)⟩
   wide := fun k ↦ ⟨k, fun _ hs h ↦ (Nat.cast_le.mpr (by omega)).trans (le_succs_full hs)⟩
 
-/-- The nodes of `T` comparable with `t`. -/
-noncomputable def cone (T t : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun s ↦ s ⊆ t ∨ t ⊆ s) T
-
-/-- Membership in the set of nodes comparable with `t`. -/
-theorem mem_cone : s ∈ cone T t ↔ s ∈ T ∧ (s ⊆ t ∨ t ⊆ s) := ZFSet.mem_sep
-
-/-- The set of nodes comparable with `t` is contained in the tree. -/
-theorem cone_sub : cone T t ⊆ T := ZFSet.sep_subset
-
-/-- The set of nodes comparable with a node belongs to the model. -/
-theorem cone_mem (hT : T ∈ V) (ht : t ∈ V) : cone T t ∈ V := sep_mem_of_definable (by zfdef) hT
-
-/-- The set of nodes comparable with a given one is a definable term. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.cone
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
-    DefTerm V (fun ρ ↦ cone (t ρ) (s ρ)) := by
-  refine .app2 ?_ (fun _ ha _ hb ↦ cone_mem ha hb) ht hs
-  have h : Definable3 V fun y T s ↦ (∀ x ∈ y, x ∈ T ∧ (x ⊆ s ∨ s ⊆ x)) ∧
-      ∀ x ∈ T, (x ⊆ s ∨ s ⊆ x) → x ∈ y := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h₁, h₂⟩ ↦ ZFSet.ext fun z ↦ ?_, fun h ↦ ?_⟩
-  · rw [mem_cone]
-    exact ⟨h₁ z, fun h ↦ h₂ z h.1 h.2⟩
-  · rw [h]
-    exact ⟨fun z hz ↦ mem_cone.mp hz, fun z h h' ↦ mem_cone.mpr ⟨h, h'⟩⟩
-
 /-- Above `t` nothing is removed. -/
-theorem succs_cone (h : t ⊆ s) : succs (cone T t) s = succs T s := by
+theorem succs_cone (h : t ⊆ s) : succs (subtreeAt T t) s = succs T s := by
   refine ZFSet.ext fun x ↦ ?_
-  rw [succs, succs, ZFSet.mem_sep, ZFSet.mem_sep, mem_cone]
+  rw [succs, succs, ZFSet.mem_sep, ZFSet.mem_sep, mem_subtreeAt]
   exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h' ↦ ⟨⟨h'.1, .inr fun _ hx ↦ h'.2.1 (h hx)⟩, h'.2⟩⟩
 
 /-- The nodes comparable with a node of a wide tree form a wide tree. -/
-theorem IsWide.cone (h : IsWide V T) (ht : t ∈ T) : IsWide V (cone T t) := by
+theorem IsWide.cone (h : IsWide V T) (ht : t ∈ T) : IsWide V (subtreeAt T t) := by
   have ht' := h.seq ht
-  refine ⟨cone_mem h.mem (trans h.mem ht), fun _ hs ↦ h.sub (cone_sub hs),
-    ⟨t, mem_cone.mpr ⟨ht, .inl fun _ h ↦ h⟩⟩, fun s hs v hv hvs ↦ ?_, fun s hs ↦ ?_, fun k ↦ ?_⟩
-  · obtain ⟨hs, hc⟩ := mem_cone.mp hs
-    refine mem_cone.mpr ⟨h.down s hs v hv hvs, ?_⟩
+  refine ⟨subtreeAt_mem h.mem (trans h.mem ht), fun _ hs ↦ h.sub (subtreeAt_subset hs),
+    ⟨t, mem_subtreeAt.mpr ⟨ht, .inl fun _ h ↦ h⟩⟩, fun s hs v hv hvs ↦ ?_, fun s hs ↦ ?_, fun k ↦
+    ?_⟩
+  · obtain ⟨hs, hc⟩ := mem_subtreeAt.mp hs
+    refine mem_subtreeAt.mpr ⟨h.down s hs v hv hvs, ?_⟩
     rcases hc with hc | hc
     · exact .inl fun _ h ↦ hc (hvs h)
     · exact finSeqs_prefix_linear hv ht' (h.seq hs) hvs hc
-  · obtain ⟨hs, hc⟩ := mem_cone.mp hs
+  · obtain ⟨hs, hc⟩ := mem_subtreeAt.mp hs
     by_cases hts : t ⊆ s
     · rw [succs_cone hts]
       exact h.next s hs
@@ -194,15 +172,11 @@ theorem IsWide.cone (h : IsWide V T) (ht : t ∈ T) : IsWide V (cone T t) := by
       obtain ⟨v, hv, hsv, hvt, hlv⟩ := exists_between (h.seq hs) ht' hst hl
       have hvT := h.down t ht v hv hvt
       obtain ⟨-, -, hd⟩ := ZFSet.mem_sep.mp ((h.mem_succs hs).mpr ⟨hvT, hsv, hlv⟩)
-      exact ⟨v, ZFSet.mem_sep.mpr ⟨mem_cone.mpr ⟨hvT, .inl hvt⟩, hsv, hd⟩⟩
+      exact ⟨v, ZFSet.mem_sep.mpr ⟨mem_subtreeAt.mpr ⟨hvT, .inl hvt⟩, hsv, hd⟩⟩
   · obtain ⟨m, hm⟩ := h.wide k
     refine ⟨max m (lh t), fun s hs hl ↦ ?_⟩
-    obtain ⟨hs, hc⟩ := mem_cone.mp hs
+    obtain ⟨hs, hc⟩ := mem_subtreeAt.mp hs
     rw [Splits, succs_cone (sub_of_comparable ht' (h.seq hs) hc.symm (by omega))]
     exact hm s hs (by omega)
-
-/-- Cones of a smaller tree are smaller. -/
-theorem cone_mono (h : S ⊆ T) : cone S t ⊆ cone T t := fun _ hs ↦
-  mem_cone.mpr ⟨h (mem_cone.mp hs).1, (mem_cone.mp hs).2⟩
 
 end TopologyByExample.Forcing.PartitionForcing.Different

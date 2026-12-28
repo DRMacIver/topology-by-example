@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Combinatorics.Club
 
 /-!
 # Doubling countable ordinals

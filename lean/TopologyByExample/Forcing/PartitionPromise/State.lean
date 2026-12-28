@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Ray
-public import TopologyByExample.Forcing.PartitionPromise.Doubling
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -91,7 +92,7 @@ def Step (V : Set ZFSet.{u}) [TransitiveModel V] (E D n x z₀ z₁ : ZFSet.{u})
       Splits V T F y T₀ T₁ F₁ y₁ ∧ IsState V E D (insert n n) z₀ ∧ IsState V E D (insert n n) z₁
 
 omit [TransitiveModel V] in
-private theorem laver_eq {T s C : ZFSet.{u}} : C = laverSubtree T s ↔
+private theorem laver_eq {T s C : ZFSet.{u}} : C = subtreeAt T s ↔
     (∀ v ∈ C, v ∈ T ∧ (v ⊆ s ∨ s ⊆ v)) ∧ ∀ v ∈ T, v ⊆ s ∨ s ⊆ v → v ∈ C :=
   ⟨fun h ↦ h ▸ ⟨fun _ hv ↦ ZFSet.mem_sep.mp hv, fun _ hv h ↦ ZFSet.mem_sep.mpr ⟨hv, h⟩⟩,
     fun ⟨h, h'⟩ ↦ ZFSet.ext fun v ↦ ⟨fun hv ↦ ZFSet.mem_sep.mpr (h v hv), fun hv ↦
@@ -104,7 +105,7 @@ private theorem definable_ray (hE : E ∈ V) (hD : D ∈ V) : Definable3 V (Ray 
   have h₂ := families_mem (V := V)
   have hP := (promisePoset V).P_mem
   have hl := definable_le (promisePoset V)
-  have hs : Definable3 V fun C T s ↦ C = laverSubtree T s := by
+  have hs : Definable3 V fun C T s ↦ C = subtreeAt T s := by
     have h : Definable3 V fun C T s ↦ (∀ v ∈ C, v ∈ T ∧ (v ⊆ s ∨ s ⊆ v)) ∧
       ∀ v ∈ T, v ⊆ s ∨ s ⊆ v → v ∈ C := by zfdef
     exact h.of_iff fun _ _ ↦ laver_eq.symm
@@ -115,9 +116,9 @@ private theorem definable_ray (hE : E ∈ V) (hD : D ∈ V) : Definable3 V (Ray 
       (∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ u ∈ T, t ⊆ u ∧ ¬u ⊆ y) ∧
       ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ s ∈ rndBinSeqs.{u},
         t ⊆ s ∧ s ⊆ y ∧ ∃ a ∈ E, ZFSet.pair n a ∈ D ∧
-          (promisePoset V).Le (ZFSet.pair (laverSubtree T s) F) a := by
+          (promisePoset V).Le (ZFSet.pair (subtreeAt T s) F) a := by
     zfdef [hl, hs]
-    exact fun _ h _ h' ↦ laverSubtree_mem h h'
+    exact fun _ h _ h' ↦ subtreeAt_mem h h'
   exact h.of_iff fun _ _ ↦ ⟨fun ⟨a, b, c, d, e, f⟩ ↦ ⟨a, b, c, d, e, f⟩,
     fun h ↦ ⟨h.cond, h.point, h.branch, h.off, h.split, h.cones⟩⟩
 
@@ -184,7 +185,7 @@ theorem Ray.congr (h : Ray V E D T F y)
 the point. -/
 theorem Ray.trim (h : Ray V E D T F y) (hy : y ∈ V) (n k : ℕ) :
     ∃ s ∈ rndBinSeqs.{u}, s ⊆ y ∧ zfNat k ⊆ dom s ∧ ∃ a ∈ E,
-      Level V E D (zfNat n) (sacksSubtree T s) F y a := by
+      Level V E D (zfNat n) (subtreeAt T s) F y a := by
   have hyf := isFunction_of_isFunc h.point
   have hT := (mem_iff.mp h.cond).2
   obtain ⟨t, ht, hty, hd⟩ := exists_node h.point (max n k)
@@ -216,7 +217,7 @@ theorem Ray.trim (h : Ray V E D T F y) (hy : y ∈ V) (n k : ℕ) :
     obtain ⟨s', hs', hws, hsy', b, hbE, hb, hb'⟩ := h.cones m hm w hw hwy
     refine ⟨s', hs', hws, hsy', b, hbE, hb, .trans ?_ hb'⟩
     have hs'T := h.branch s' hs' hsy'
-    have hs'S : s' ∈ sacksSubtree T s :=
+    have hs'S : s' ∈ subtreeAt T s :=
       ZFSet.mem_sep.mpr ⟨hs'T, node_comparable hyf hs' hs hsy' hsy⟩
     exact le_of_subset (cone_le h.cond hs'T).mem_left (mem_iff.mp h.cond).1
       ((hT.subtree hsT).subtree hs'S) (fun v hv ↦ ZFSet.mem_sep.mpr
@@ -255,10 +256,10 @@ theorem Ray.exists_splits (hE : Pool V E D) (h : Ray V E D T F y) (hy : y ∈ V)
   have hray' : Ray V E D T₁ (F₁ ∪ F) y₁ := hray.congr
     (le_of_subset hray.cond hr ht (fun _ h ↦ h) fun _ h ↦ ZFSet.mem_union.mpr (.inl h))
     (le_iff.mpr ⟨⟨hr₁, ht₁⟩, ⟨hr, ht⟩, fun _ h ↦ h, fun S hS hS' ↦ hS'.union (hb S hS hS')⟩)
-  obtain ⟨m, hm, -⟩ := node_isFunc huB
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
   obtain ⟨s₁, -, -, -, a₁, ha₁, hL₁⟩ := hray'.trim hy₁ n 0
   obtain ⟨s₀, hs₀, hs₀y, hd₀, a₀, ha₀, hL₀⟩ := h.trim hy n m
-  obtain ⟨k, hk, -⟩ := node_isFunc hs₀
+  obtain ⟨k, hk, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs₀
   have hs₁ := (le_iff.mp hl₁).2.2.1
   refine ⟨_, a₀, _, _, y₁, a₁, ha₀, ha₁, ⟨ZFSet.sep_subset, fun _ h ↦ hs (ZFSet.mem_sep.mp h).1,
     fun _ h ↦ ZFSet.mem_union.mpr (.inr h), ?_, fun b hb hby ↦ ?_, zfNat k, zfNat_mem_omega k,

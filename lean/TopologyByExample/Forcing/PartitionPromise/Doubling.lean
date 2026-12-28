@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Binary trees of choices inside a transitive model

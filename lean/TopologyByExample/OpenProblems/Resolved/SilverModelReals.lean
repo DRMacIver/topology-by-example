@@ -6,8 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelFusion
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # The generic Silver reals

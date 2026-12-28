@@ -138,7 +138,7 @@ theorem exists_stable (h : Setting M κ lam U)
     obtain ⟨r, hr, hpr, hro, v, hv, hf, hvS, hc⟩ :=
       exists_chainIn h.lambda hD hS h.small_mem hSl hy hp hp₀ hSp n
     have hrM := ht hP hr
-    exact ⟨r, hrM, finite_in hrM (finite_bits h.lambda hr),
+    exact ⟨r, hrM, isFiniteIn_of_finite hrM (finite_bits h.lambda hr),
       fun z hz ↦ ⟨((mem_cohenPoset_P h.lambda).mp hr).2.1 hz, hro z hz⟩, ⟨hr, hpr⟩,
       v, hv, hf, fun x hx ↦ ⟨hSl (hvS x hx), hvS x hx⟩, hc⟩)
   obtain ⟨_, _, _, hrP, _⟩ := h.exists_mem hr'

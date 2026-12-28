@@ -5,21 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.LaverHitting.Decision
+public import TopologyByExample.Forcing.SouslinFree.Countable.Table
 
 /-!
 # Iterands preserving sets which meet rows
 
-A set H of natural numbers may meet every member of a countable elementary submodel N which
-meets all rows of a relation e in N. An iterand is row preserving if below each condition of
-N there is an N-generic condition forcing H to keep this property for N[G]. For a poset this
-is the requirement that countably many subsets of the poset, given outside N by the tables in
-N and the set H, be predense below one N-generic condition.
+A set H of natural numbers may meet every member of a countable elementary submodel N which meets
+all rows of a relation e in N between a set J and ω. An iterand is row preserving if below each
+condition of N there is an N-generic condition forcing H to keep this property for N[G]. For a
+poset this is the requirement that countably many subsets of the poset, given outside N by the
+tables in N and the set H, be predense below one N-generic condition.
 
 The relation named by a table on the preceding stage has a name in the submodel. The
 construction of that name adapts the reading of tables for the Laver model written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
+
+For relations between natural numbers the notions have shorter names in the namespace `RowHitting`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -29,43 +31,43 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open TransitiveModel ZFFormula PPointLimit
 open LaverHitting (choices reflect_relation)
 
 /-- The set W of natural numbers meets every row of the relation e. -/
-def MeetsSet (e W : ZFSet.{u}) : Prop :=
-  W ⊆ ZFSet.omega ∧ ∀ m ∈ ZFSet.omega, ∃ i ∈ W, ZFSet.pair m i ∈ e
+def MeetsSet (J : ZFSet.{u}) (e W : ZFSet.{u}) : Prop :=
+  W ⊆ ZFSet.omega ∧ ∀ m ∈ J, ∃ i ∈ W, ZFSet.pair m i ∈ e
 
 /-- Below every condition some element of each row of e can be put into the set named by D. -/
-def SetTable {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+def SetTable (J : ZFSet.{u}) {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     (e D : ZFSet.{u}) : Prop :=
-  ∀ R ∈ Q.P, ∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ e ∧
+  ∀ R ∈ Q.P, ∀ m ∈ J, ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ e ∧
     ∃ a ∈ Q.P, Q.Le a R ∧ ZFSet.pair a i ∈ D
 
 /-- The relation e is named by the table E, evaluated by the generic set G. -/
-def Evaluates (G : Set ZFSet.{u}) (E e : ZFSet.{u}) : Prop :=
-  e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
+def Evaluates (J : ZFSet.{u}) (G : Set ZFSet.{u}) (E e : ZFSet.{u}) : Prop :=
+  e ⊆ ZFSet.prod J ZFSet.omega ∧ ∀ m ∈ J, ∀ i ∈ ZFSet.omega,
     ZFSet.pair m i ∈ e ↔ ∃ c ∈ G, ZFSet.pair c (ZFSet.pair m i) ∈ E
 
 /-- Generic conditions for countable elementary submodels can be found which retain a given
 set meeting all members of the submodel that meet every row of the relation e. -/
-def RowPreservingFor (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V)
+def RowPreservingFor (J : ZFSet.{u}) (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V)
     (e : ZFSet.{u}) : Prop :=
   ∀ {θ N H T : ZFSet.{u}}, θ ∈ V → IsRegularCardinalIn V θ → aleph1In V ∈ θ →
     powersetIn V Q.P ∈ heredCardLtIn V θ →
-    IsCountableElemSubmodel V N (heredCardLtIn V θ) → Q.P ∈ N → Q.le ∈ N → e ∈ N →
-    MeetsSet e ZFSet.omega → H ∈ V → (∀ W ∈ N, MeetsSet e W → ∃ i ∈ W, i ∈ H) →
+    IsCountableElemSubmodel V N (heredCardLtIn V θ) → Q.P ∈ N → Q.le ∈ N → J ∈ N → e ∈ N →
+    MeetsSet J e ZFSet.omega → H ∈ V → (∀ W ∈ N, MeetsSet J e W → ∃ i ∈ W, i ∈ H) →
     T ∈ N → T ∈ Q.P →
     ∃ S, Q.Le S T ∧ IsNGenericIn V Q N S ∧
-      ∀ D ∈ N, SetTable Q e D → IsPredenseBelow Q (choices Q D H) S
+      ∀ D ∈ N, SetTable J Q e D → IsPredenseBelow Q (choices Q D H) S
 
 /-- The preservation property for every relation. -/
 def RowPreserving (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ e, RowPreservingFor V Q e
+  ∀ J e, RowPreservingFor J V Q e
 
-variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {θ N D E Z m i : ZFSet.{u}}
+variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {J θ N D E Z m i : ZFSet.{u}}
 
 private theorem table_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (hw : Z ∈ N)
     (hD : D ∈ N) :
@@ -130,13 +132,14 @@ private theorem table_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (hw : Z 
   exact (heq z).symm
 
 /-- The canonical name for the relation given by a table of rows. -/
-theorem row_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (ho : Q.one = ∅) (hE : E ∈ N)
+theorem row_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (ho : Q.one = ∅) (hj : J ∈ N)
+    (hE : E ∈ N)
     (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ Q.P) :
     ∃ ε ∈ N, IsName Q.P ε ∧ ∀ G : Set ZFSet.{u}, IsGeneric Q G →
-      Evaluates G E (val G ε) := by
+      Evaluates J G E (val G ε) := by
   have hw := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hP⟩
-  have hZ : ZFSet.prod ZFSet.omega ZFSet.omega ∈ N := by
-    have h := reflect_relation hm.mem hm.regular hm.omega hm.elem.2.2 hw hw
+  have hZ : ZFSet.prod J ZFSet.omega ∈ N := by
+    have h := reflect_relation hm.mem hm.regular hm.omega hm.elem.2.2 hj hw
       (P := fun a _ ↦ a = a) (Delta0Pred.eq nonempty 0 0).toDefinable
       (PureDelta0.eq 1 1).toPureFormula (ρ := fun _ ↦ E) (fun _ ↦ hE) fun _ _ _ _ ↦ Iff.rfl
     convert h using 1
@@ -164,8 +167,8 @@ theorem row_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (ho : Q.one = ∅)
     ZFSet.pair_mem_prod.mpr ⟨hm', hi⟩, hce, rfl⟩, hc, val_check hz _⟩
 
 /-- In a generic extension every row of the relation given by a full table is nonempty. -/
-theorem Full.meets (h : Full Q E) (hE : E ∈ M.carrier) {G : Set ZFSet.{u}}
-    (hg : IsGeneric Q G) (hm : m ∈ ZFSet.omega) :
+theorem Full.meets (h : Full J Q E) (hj : J ∈ M.carrier) (hE : E ∈ M.carrier) {G : Set ZFSet.{u}}
+    (hg : IsGeneric Q G) (hm : m ∈ J) :
     ∃ i ∈ ZFSet.omega, ∃ c ∈ G, ZFSet.pair c (ZFSet.pair m i) ∈ E := by
   let Z := ZFSet.sep (fun a ↦ ∃ i ∈ ZFSet.omega, InRow Q E a m i) Q.P
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -173,10 +176,10 @@ theorem Full.meets (h : Full Q E) (hE : E ∈ M.carrier) {G : Set ZFSet.{u}}
     have hf : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ i ∈ ρ 4, ∃ c ∈ ρ 1,
         ZFSet.pair (ρ 0) c ∈ ρ 2 ∧ ZFSet.pair c (ZFSet.pair (ρ 5) i) ∈ ρ 3) :=
       PureDelta0.bex 4 (PureDelta0.bex 2 ((PureDelta0.pair_mem 2 0 4).and
-        (pureDelta0_triple 0 7 1 5)))
+        (pair_pair_mem 0 7 1 5)))
     refine sep_mem_of_definable ((hf.toDefinable1 [Q.P, Q.le, E, ZFSet.omega, m] ?_).of_iff
       fun _ _ ↦ Iff.rfl) Q.P_mem
-    have hmM := M.model.trans hw hm
+    have hmM := M.model.trans hj hm
     simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro _ (rfl | rfl | rfl | rfl | rfl)
     all_goals first | assumption | exact Q.P_mem | exact Q.le_mem
@@ -185,5 +188,59 @@ theorem Full.meets (h : Full Q E) (hE : E ∈ M.carrier) {G : Set ZFSet.{u}}
     exact ⟨a, ZFSet.mem_sep.mpr ⟨ha.mem_left, i, hi, hrow⟩, ha⟩
   obtain ⟨-, i, hi, c, hc, hpc, he⟩ := ZFSet.mem_sep.mp hc
   exact ⟨i, hi, c, hg.upward hp hc hpc, he⟩
+
+end TopologyByExample.Forcing.IndexedRows
+
+namespace TopologyByExample.Forcing.RowHitting
+
+open TransitiveModel
+open LaverHitting (choices)
+
+/-! ### Relations between natural numbers -/
+
+/-- The set W of natural numbers meets every row of the relation e. -/
+def MeetsSet (e W : ZFSet.{u}) : Prop :=
+  W ⊆ ZFSet.omega ∧ ∀ m ∈ ZFSet.omega, ∃ i ∈ W, ZFSet.pair m i ∈ e
+
+/-- Below every condition some element of each row of e can be put into the set named by D. -/
+def SetTable {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+    (e D : ZFSet.{u}) : Prop :=
+  ∀ R ∈ Q.P, ∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ZFSet.pair m i ∈ e ∧
+    ∃ a ∈ Q.P, Q.Le a R ∧ ZFSet.pair a i ∈ D
+
+/-- The relation e is named by the table E, evaluated by the generic set G. -/
+def Evaluates (G : Set ZFSet.{u}) (E e : ZFSet.{u}) : Prop :=
+  e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
+    ZFSet.pair m i ∈ e ↔ ∃ c ∈ G, ZFSet.pair c (ZFSet.pair m i) ∈ E
+
+/-- Generic conditions for countable elementary submodels can be found which retain a given
+set meeting all members of the submodel that meet every row of the relation e. -/
+def RowPreservingFor (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V)
+    (e : ZFSet.{u}) : Prop :=
+  ∀ {θ N H T : ZFSet.{u}}, θ ∈ V → IsRegularCardinalIn V θ → aleph1In V ∈ θ →
+    powersetIn V Q.P ∈ heredCardLtIn V θ →
+    IsCountableElemSubmodel V N (heredCardLtIn V θ) → Q.P ∈ N → Q.le ∈ N → e ∈ N →
+    MeetsSet e ZFSet.omega → H ∈ V → (∀ W ∈ N, MeetsSet e W → ∃ i ∈ W, i ∈ H) →
+    T ∈ N → T ∈ Q.P →
+    ∃ S, Q.Le S T ∧ IsNGenericIn V Q N S ∧
+      ∀ D ∈ N, SetTable Q e D → IsPredenseBelow Q (choices Q D H) S
+
+/-- The preservation property for every relation. -/
+def RowPreserving (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
+  ∀ e, RowPreservingFor V Q e
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {e : ZFSet.{u}}
+
+/-- For relations between natural numbers the index set belongs to each elementary submodel. -/
+theorem rowPreservingFor_iff :
+    RowPreservingFor V Q e ↔ IndexedRows.RowPreservingFor ZFSet.omega V Q e := by
+  refine ⟨fun h θ N H T hθ hr h1 hs hn hP hl _ ↦ h hθ hr h1 hs hn hP hl,
+    fun h θ N H T hθ hr h1 hs hn hP hl ↦ h hθ hr h1 hs hn hP hl ?_⟩
+  exact elemSubmodel_omega_mem hθ hr (hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1) hn.2.2
+    ⟨_, hP⟩
+
+/-- Posets which preserve the rows of relations with every index set are row preserving. -/
+theorem RowPreserving.of_indexed (h : IndexedRows.RowPreserving V Q) : RowPreserving V Q :=
+  fun e ↦ rowPreservingFor_iff.mpr (h ZFSet.omega e)
 
 end TopologyByExample.Forcing.RowHitting

@@ -8,9 +8,12 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.Skeleton
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
+import TopologyByExample.Forcing.Names.Pools
 
 /-!
 # A Souslin tree in the extension by a coherent Souslin tree
@@ -43,57 +46,57 @@ section Code
 variable (S κ E s₀ : ZFSet.{u})
 
 /-- The node `s` decides the order on the ordinals up to `β`. -/
-private def Dec (s β : ZFSet.{u}) : Prop :=
+@[expose] def DecidesTo (s β : ZFSet.{u}) : Prop :=
   s₀ ⊆ s ∧ β ⊆ dom s ∧ ∀ α ∈ κ, ∀ γ ∈ κ, α ⊆ β → γ ⊆ β →
     ZFSet.pair s (ZFSet.pair α γ) ∈ E ∨ ∀ t ∈ S, s ⊆ t → ZFSet.pair t (ZFSet.pair α γ) ∉ E
 
 /-- Pairs of an ordinal and a minimal node deciding the order up to it. -/
-private def nodes : ZFSet.{u} :=
-  ZFSet.sep (fun x ↦ ∃ s ∈ S, ∃ β ∈ κ, x = ZFSet.pair s β ∧ Dec S κ E s₀ s β ∧
-    ∀ t ∈ S, t ⊆ s → Dec S κ E s₀ t β → t = s) (ZFSet.prod S κ)
+@[expose] def specialNodes : ZFSet.{u} :=
+  ZFSet.sep (fun x ↦ ∃ s ∈ S, ∃ β ∈ κ, x = ZFSet.pair s β ∧ DecidesTo S κ E s₀ s β ∧
+    ∀ t ∈ S, t ⊆ s → DecidesTo S κ E s₀ t β → t = s) (ZFSet.prod S κ)
 
 /-- The order of these pairs. -/
-private def order : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ s ∈ S, ∃ β ∈ κ, ∃ s' ∈ S, ∃ β' ∈ κ, ∃ x ∈ nodes S κ E s₀,
-    ∃ y ∈ nodes S κ E s₀, z = ZFSet.pair x y ∧ x = ZFSet.pair s β ∧ y = ZFSet.pair s' β' ∧
+@[expose] def specialOrder : ZFSet.{u} :=
+  ZFSet.sep (fun z ↦ ∃ s ∈ S, ∃ β ∈ κ, ∃ s' ∈ S, ∃ β' ∈ κ, ∃ x ∈ specialNodes S κ E s₀,
+    ∃ y ∈ specialNodes S κ E s₀, z = ZFSet.pair x y ∧ x = ZFSet.pair s β ∧ y = ZFSet.pair s' β' ∧
       β ∈ β' ∧ s ⊆ s' ∧ ZFSet.pair s' (ZFSet.pair β β') ∈ E)
-    (ZFSet.prod (nodes S κ E s₀) (nodes S κ E s₀))
+    (ZFSet.prod (specialNodes S κ E s₀) (specialNodes S κ E s₀))
 
 variable {S κ E s₀} {s t s' β β' x y : ZFSet.{u}}
 
-private theorem mem_nodes : ZFSet.pair s β ∈ nodes S κ E s₀ ↔ s ∈ S ∧ β ∈ κ ∧
-    Dec S κ E s₀ s β ∧ ∀ t ∈ S, t ⊆ s → Dec S κ E s₀ t β → t = s := by
+theorem mem_specialNodes : ZFSet.pair s β ∈ specialNodes S κ E s₀ ↔ s ∈ S ∧ β ∈ κ ∧
+    DecidesTo S κ E s₀ s β ∧ ∀ t ∈ S, t ⊆ s → DecidesTo S κ E s₀ t β → t = s := by
   refine ZFSet.mem_sep.trans ⟨fun ⟨_, a, ha, b, hb, he, h⟩ ↦ ?_, fun ⟨hs, hβ, h⟩ ↦
     ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hβ⟩, s, hs, β, hβ, rfl, h⟩⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨ha, hb, h⟩
 
-private theorem nodes_cases (h : x ∈ nodes S κ E s₀) : ∃ s β, x = ZFSet.pair s β :=
+theorem specialNodes_cases (h : x ∈ specialNodes S κ E s₀) : ∃ s β, x = ZFSet.pair s β :=
   let ⟨_, s, _, β, _, h, _⟩ := ZFSet.mem_sep.mp h
   ⟨s, β, h⟩
 
-private theorem mem_order : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ order S κ E s₀ ↔
-    ZFSet.pair s β ∈ nodes S κ E s₀ ∧ ZFSet.pair s' β' ∈ nodes S κ E s₀ ∧
+private theorem mem_order : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ specialOrder S κ E s₀ ↔
+    ZFSet.pair s β ∈ specialNodes S κ E s₀ ∧ ZFSet.pair s' β' ∈ specialNodes S κ E s₀ ∧
       β ∈ β' ∧ s ⊆ s' ∧ ZFSet.pair s' (ZFSet.pair β β') ∈ E := by
   refine ZFSet.mem_sep.trans ⟨fun ⟨_, a, ha, b, hb, a', ha', b', hb', x, hx, y, hy, he, hx', hy',
-    h⟩ ↦ ?_, fun ⟨h, h', hr⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨h, h'⟩, s, (mem_nodes.mp h).1, β,
-      (mem_nodes.mp h).2.1, s', (mem_nodes.mp h').1, β', (mem_nodes.mp h').2.1, _, h, _, h', rfl,
-      rfl, rfl, hr⟩⟩
+    h⟩ ↦ ?_, fun ⟨h, h', hr⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨h, h'⟩, s, (mem_specialNodes.mp h).1, β,
+      (mem_specialNodes.mp h).2.1, s', (mem_specialNodes.mp h').1, β', (mem_specialNodes.mp h').2.1,
+      _, h, _, h', rfl, rfl, rfl, hr⟩⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hx'
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hy'
   exact ⟨hx, hy, h⟩
 
-private theorem order_cases (h : ZFSet.pair x y ∈ order S κ E s₀) :
+private theorem order_cases (h : ZFSet.pair x y ∈ specialOrder S κ E s₀) :
     ∃ s β s' β', x = ZFSet.pair s β ∧ y = ZFSet.pair s' β' := by
   obtain ⟨hx, hy⟩ := ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp h).1
-  obtain ⟨s, β, h⟩ := nodes_cases hx
-  obtain ⟨s', β', h'⟩ := nodes_cases hy
+  obtain ⟨s, β, h⟩ := specialNodes_cases hx
+  obtain ⟨s', β', h'⟩ := specialNodes_cases hy
   exact ⟨s, β, s', β', h, h'⟩
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
+theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
     DefinablePred M (fun ρ ↦ ZFSet.pair (ρ i) (ZFSet.pair (ρ j) (ρ k)) ∈ E) := by
   refine (DefinablePred.bex_const trans (ran_mem hE)
     ((Delta0Pred.isPair trans nonempty (j + 1) (k + 1) 0).toDefinable.and
@@ -102,7 +105,7 @@ private theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
   exact (show z = ZFSet.pair (ρ j) (ρ k) from hz) ▸ h
 
 private theorem dec_def (hS : S ∈ M) (hκ : κ ∈ M) (hE : E ∈ M) (hs₀ : s₀ ∈ M) :
-    Definable2 M (Dec S κ E s₀) := by
+    Definable2 M (DecidesTo S κ E s₀) := by
   have hsub : DefinablePred M (fun ρ ↦ s₀ ⊆ ρ 0) :=
     ((PureDelta0.subset 1 0).toDefinable1 (M := M) [s₀] (by simp [hs₀])).of_iff fun _ _ ↦ Iff.rfl
   exact (hsub.and ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).toDefinablePred.and
@@ -113,7 +116,7 @@ private theorem dec_def (hS : S ∈ M) (hκ : κ ∈ M) (hE : E ∈ M) (hs₀ : 
             fun _ _ ↦ Iff.rfl
 
 private theorem nodes_mem (hS : S ∈ M) (hκ : κ ∈ M) (hE : E ∈ M) (hs₀ : s₀ ∈ M) :
-    nodes S κ E s₀ ∈ M := by
+    specialNodes S κ E s₀ ∈ M := by
   have hd := dec_def hS hκ hE hs₀
   exact sep_mem_of_definable ((DefinablePred.bex_const trans hS (DefinablePred.bex_const trans hκ
     ((Delta0Pred.isPair trans nonempty 1 0 2).toDefinable.and
@@ -122,7 +125,7 @@ private theorem nodes_mem (hS : S ∈ M) (hκ : κ ∈ M) (hE : E ∈ M) (hs₀ 
           (PureDelta0.eq 0 2).toDefinablePred))))))).of_iff fun _ _ ↦ Iff.rfl) (prod_mem hS hκ)
 
 private theorem order_mem (hS : S ∈ M) (hκ : κ ∈ M) (hE : E ∈ M) (hs₀ : s₀ ∈ M) :
-    order S κ E s₀ ∈ M := by
+    specialOrder S κ E s₀ ∈ M := by
   have hX := nodes_mem hS hκ hE hs₀
   exact sep_mem_of_definable ((DefinablePred.bex_const trans hS (DefinablePred.bex_const trans hκ
     (DefinablePred.bex_const trans hS (DefinablePred.bex_const trans hκ
@@ -143,27 +146,27 @@ structure Reading (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
   mem : E ∈ N.carrier
   node : s₀ ∈ S
   mono : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ z, ZFSet.pair s z ∈ E → ZFSet.pair t z ∈ E
-  val_mem : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
-  read : ∀ b, IsGeneric (b3SouslinTreePoset S hS hT) b → ∀ α ∈ aleph1In N.carrier,
+  val_mem : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
+  read : ∀ b, IsGeneric (souslinTreePoset S hS hT) b → ∀ α ∈ aleph1In N.carrier,
     ∀ β ∈ aleph1In N.carrier,
       (ZFSet.pair α β ∈ R b ↔ ∃ s ∈ b, ZFSet.pair s (ZFSet.pair α β) ∈ E)
-  tree : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), s₀ ∈ b →
+  tree : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), s₀ ∈ b →
     IndexTree (N.extend _ hb).carrier (aleph1In N.carrier) (R b)
 
 variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
   {hT : IsBinarySouslinTreeIn N.carrier S} {b : Set ZFSet.{u}}
 
-private theorem exists_reading (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_reading_of_isGeneric (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
     ∃ E s₀ R, Reading N hS hT E s₀ R ∧ s₀ ∈ b ∧ ∀ A ∈ (N.extend _ hb).carrier,
       A ⊆ aleph1In N.carrier → ¬ IsCountableIn (N.extend _ hb).carrier A →
         ∃ α ∈ A, ∃ β ∈ A, ZFSet.pair α β ∈ R b := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let κ := aleph1In N.carrier
   have hκ : κ ∈ N.carrier := aleph1In_mem
   have hκκ := prod_mem hκ hκ
   have h1 (b) (hb : IsGeneric P b) : aleph1In (N.extend _ hb).carrier = κ :=
-    ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+    ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   obtain ⟨T, hTm, hTs⟩ := hsou
   obtain ⟨_, ⟨σ, hσ, hσn, rfl⟩, htree, hanti⟩ := exists_indexTree hTm hTs
   rw [h1 b hb] at htree hanti
@@ -191,7 +194,7 @@ private theorem exists_reading (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
   refine ⟨_, s₀, fun b ↦ val b σ, ⟨pairSep_mem hR hS hκκ, hb.subset hs₀, fun s hs t ht h z hz ↦ ?_,
     fun b hb ↦ ⟨σ, hσ, hσn, rfl⟩, fun b hb α hα β hβ ↦ ?_, fun b hb h ↦ ?_⟩, hs₀, hanti⟩
   · obtain ⟨-, hz, h'⟩ := (hE s z).mp hz
-    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff N hS hT).mpr ⟨ht, hs, h⟩)⟩
+    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩)⟩
   · have hz := ZFSet.pair_mem_prod.mpr ⟨hα, hβ⟩
     have h := truth_mem hb (check_mem P.one_mem (N.model.trans hκκ hz)) hσ
       (isName_check P.one_mem_P _) hσn
@@ -208,14 +211,14 @@ variable {E s₀ : ZFSet.{u}} {R : Set ZFSet.{u} → ZFSet.{u}} (r : Reading N h
 include r
 
 /-- The nodes of the auxiliary order. -/
-private abbrev X (_ : Reading N hS hT E s₀ R) := nodes S (aleph1In N.carrier) E s₀
+abbrev X (_ : Reading N hS hT E s₀ R) := specialNodes S (aleph1In N.carrier) E s₀
 
 /-- The auxiliary order. -/
-private abbrev D (_ : Reading N hS hT E s₀ R) := order S (aleph1In N.carrier) E s₀
+abbrev D (_ : Reading N hS hT E s₀ R) := specialOrder S (aleph1In N.carrier) E s₀
 
 variable {s t s' β β' α γ : ZFSet.{u}}
 
-local notation "Decides" => Dec S (aleph1In N.carrier) E s₀
+local notation "Decides" => DecidesTo S (aleph1In N.carrier) E s₀
 
 private theorem dec_mono (hs : s ∈ S) (ht : t ∈ S) (h : s ⊆ t) (hβ : β' ⊆ β)
     (hd : Decides s β) : Decides t β' := by
@@ -226,7 +229,7 @@ private theorem dec_mono (hs : s ∈ S) (ht : t ∈ S) (h : s ⊆ t) (hβ : β' 
   refine (h₂ α hα γ hγ (fun _ h ↦ hβ (hαβ h)) fun _ h ↦ hβ (hγβ h)).imp (r.mono s hs t ht h _)
     fun h' w hw htw ↦ h' w hw fun _ hx ↦ htw (h hx)
 
-private theorem dec_read (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs : s ∈ b)
+private theorem dec_read (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs : s ∈ b)
     (hd : Decides s β) (hα : α ∈ aleph1In N.carrier) (hγ : γ ∈ aleph1In N.carrier)
     (hαβ : α ⊆ β) (hγβ : γ ⊆ β) :
     ZFSet.pair α γ ∈ R b ↔ ZFSet.pair s (ZFSet.pair α γ) ∈ E := by
@@ -237,20 +240,20 @@ private theorem dec_read (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs : s
   exact hn s (hb.subset hs) (fun _ h ↦ h) (r.mono t (hb.subset ht) s (hb.subset hs) h' _ h)
 
 omit r in
-private theorem ord (hβ : β ∈ aleph1In N.carrier) : ZFSet.IsOrdinal β := isOrdinal_aleph1In.mem hβ
+theorem ord (hβ : β ∈ aleph1In N.carrier) : ZFSet.IsOrdinal β := isOrdinal_aleph1In.mem hβ
 
 /-- Minimal deciding nodes increase with the ordinal. -/
-private theorem sub_of_le (hs : ZFSet.pair s β ∈ r.X) (hs' : s' ∈ S) (hd : Decides s' β')
+theorem sub_of_le (hs : ZFSet.pair s β ∈ r.X) (hs' : s' ∈ S) (hd : Decides s' β')
     (hβ : β ⊆ β') (h : s ⊆ s' ∨ s' ⊆ s) : s ⊆ s' := by
   rcases h with h | h
   · exact h
-  rw [(mem_nodes.mp hs).2.2.2 s' hs' h (r.dec_mono hs' hs' (fun _ h ↦ h) hβ hd)]
+  rw [(mem_specialNodes.mp hs).2.2.2 s' hs' h (r.dec_mono hs' hs' (fun _ h ↦ h) hβ hd)]
 
-private theorem order_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem order_iff (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hs : ZFSet.pair s β ∈ r.X) (hs' : ZFSet.pair s' β' ∈ r.X) (hsb : s ∈ b) (hsb' : s' ∈ b) :
     ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ r.D ↔ ZFSet.pair β β' ∈ R b := by
-  obtain ⟨-, hβ, hd, -⟩ := mem_nodes.mp hs
-  obtain ⟨hsS', hβ', hd', -⟩ := mem_nodes.mp hs'
+  obtain ⟨-, hβ, hd, -⟩ := mem_specialNodes.mp hs
+  obtain ⟨hsS', hβ', hd', -⟩ := mem_specialNodes.mp hs'
   have hr (h : β ∈ β') := r.dec_read hb hsb' hd' hβ hβ' ((ord hβ').isTransitive _ h) fun _ h ↦ h
   refine mem_order.trans ⟨fun ⟨_, _, h, _, h'⟩ ↦ (hr h).mpr h', fun h ↦ ?_⟩
   obtain ⟨a, -, c, -, he, hac⟩ := (r.tree b hb ((isBranch_of_isGeneric hS hT hb).down s hsb _
@@ -262,8 +265,8 @@ private theorem order_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
 omit r in
 /-- A generic filter through a given node. -/
 private theorem exists_filter (hs : s ∈ S) :
-    ∃ b, IsGeneric (b3SouslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
-  obtain ⟨b, hb, hsb⟩ := exists_generic N (b3SouslinTreePoset S hS hT) hs
+    ∃ b, IsGeneric (souslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
+  obtain ⟨b, hb, hsb⟩ := exists_generic N (souslinTreePoset S hS hT) hs
   exact ⟨b, hb, fun t ht h ↦ (isBranch_of_isGeneric hS hT hb).down s hsb t ht h⟩
 
 private theorem order_trans (x y z : ZFSet.{u}) (hxy : ZFSet.pair x y ∈ r.D)
@@ -273,9 +276,9 @@ private theorem order_trans (x y z : ZFSet.{u}) (hxy : ZFSet.pair x y ∈ r.D)
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   obtain ⟨hs, hs', -, h, -⟩ := mem_order.mp hxy
   obtain ⟨-, ht, -, h', -⟩ := mem_order.mp hyz
-  obtain ⟨hsS, hβ, hd, -⟩ := mem_nodes.mp hs
-  obtain ⟨hsS', hβ', -⟩ := mem_nodes.mp hs'
-  obtain ⟨htS, hγ, -⟩ := mem_nodes.mp ht
+  obtain ⟨hsS, hβ, hd, -⟩ := mem_specialNodes.mp hs
+  obtain ⟨hsS', hβ', -⟩ := mem_specialNodes.mp hs'
+  obtain ⟨htS, hγ, -⟩ := mem_specialNodes.mp ht
   obtain ⟨b, hb, hbt⟩ := exists_filter (hS := hS) (hT := hT) htS
   have hsb := hbt s hsS fun _ hx ↦ h' (h hx)
   have hsb' := hbt s' hsS' h'
@@ -292,9 +295,9 @@ private theorem order_tree (x y z : ZFSet.{u}) (hxz : ZFSet.pair x z ∈ r.D)
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   obtain ⟨hs, ht, -, h, -⟩ := mem_order.mp hxz
   obtain ⟨hs', -, -, h', -⟩ := mem_order.mp hyz
-  obtain ⟨hsS, hβ, hd, -⟩ := mem_nodes.mp hs
-  obtain ⟨hsS', hβ', hd', -⟩ := mem_nodes.mp hs'
-  obtain ⟨htS, hγ, -⟩ := mem_nodes.mp ht
+  obtain ⟨hsS, hβ, hd, -⟩ := mem_specialNodes.mp hs
+  obtain ⟨hsS', hβ', hd', -⟩ := mem_specialNodes.mp hs'
+  obtain ⟨htS, hγ, -⟩ := mem_specialNodes.mp ht
   obtain ⟨b, hb, hbt⟩ := exists_filter (hS := hS) (hT := hT) htS
   have hsb := hbt s hsS h
   have hsb' := hbt s' hsS' h'
@@ -309,22 +312,22 @@ private theorem order_tree (x y z : ZFSet.{u}) (hxz : ZFSet.pair x z ∈ r.D)
   · exact .inr (.inl ((r.order_iff hb hs hs' hsb hsb').mpr h))
   exact .inr (.inr ((r.order_iff hb hs' hs hsb' hsb).mpr h))
 
-private theorem X_mem : r.X ∈ N.carrier :=
+theorem X_mem : r.X ∈ N.carrier :=
   nodes_mem hS aleph1In_mem r.mem (N.model.trans hS r.node)
 
-private theorem D_mem : r.D ∈ N.carrier :=
+theorem D_mem : r.D ∈ N.carrier :=
   order_mem hS aleph1In_mem r.mem (N.model.trans hS r.node)
 
 /-- The auxiliary order has no uncountable chain in any extension by a branch. -/
 private theorem chain_countable (hc : Coherent S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {C : ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) {C : ZFSet.{u}}
     (hC : C ∈ (N.extend _ hb).carrier) (hCX : C ⊆ r.X)
     (hch : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → ZFSet.pair x y ∈ r.D ∨ ZFSet.pair y x ∈ r.D) :
     IsCountableIn (N.extend _ hb).carrier C := by
   let K := (N.extend _ hb).carrier
   let κ := aleph1In N.carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK aleph1In_mem
   have hSK : S ∈ K := hNK hS
   let C' := ZFSet.sep (fun β ↦ ∃ s ∈ S, ∃ x ∈ C, x = ZFSet.pair s β) κ
@@ -342,8 +345,8 @@ private theorem chain_countable (hc : Coherent S)
       (R := fun x β ↦ ∃ s ∈ S, x = ZFSet.pair s β) ((DefinablePred.bex_const trans hSK
         (Delta0Pred.isPair trans nonempty 0 2 1).toDefinable).of_iff fun _ _ ↦ Iff.rfl)
           (fun x hx ↦ ?_) ?_
-    · obtain ⟨s, β, rfl⟩ := nodes_cases (hCX hx)
-      obtain ⟨hs, hβ, -⟩ := mem_nodes.mp (hCX hx)
+    · obtain ⟨s, β, rfl⟩ := specialNodes_cases (hCX hx)
+      obtain ⟨hs, hβ, -⟩ := mem_specialNodes.mp (hCX hx)
       exact ⟨β, ZFSet.mem_sep.mpr ⟨hβ, s, hs, _, hx, rfl⟩, s, hs, rfl⟩
     rintro _ hx _ hy β - ⟨s, -, rfl⟩ ⟨s', -, rfl⟩
     by_contra hne
@@ -361,7 +364,7 @@ private theorem chain_countable (hc : Coherent S)
     (DefinablePred.bex_const trans hκ ((Delta0Pred.pair_mem_const trans nonempty hC 1 0).toDefinable
       |>.and (PureDelta0.subset 2 1).toDefinablePred))).of_iff fun _ _ ↦ Iff.rfl) hSK
   have hCs {s β} (h : ZFSet.pair s β ∈ C) : s ∈ S ∧ β ∈ κ ∧ Decides s β :=
-    let ⟨a, b, c, _⟩ := mem_nodes.mp (hCX h)
+    let ⟨a, b, c, _⟩ := mem_specialNodes.mp (hCX h)
     ⟨a, b, c⟩
   have hcmp {s β s' β'} (h : ZFSet.pair s β ∈ C) (h' : ZFSet.pair s' β' ∈ C) :
       s ⊆ s' ∨ s' ⊆ s := by
@@ -389,7 +392,7 @@ private theorem chain_countable (hc : Coherent S)
       hd.2.1 ((ord hβ).isTransitive _ hαβ hx)⟩
   have hg := hbr.isGeneric hS hT
   have hsub := extend_subset_of_branch N hS hT hc hb hg hB fun z ↦ Iff.rfl
-  have hgB : genericSet (b3SouslinTreePoset S hS hT) {t | t ∈ B} = B :=
+  have hgB : genericSet (souslinTreePoset S hS hT) {t | t ∈ B} = B :=
     ZFSet.ext fun z ↦ mem_genericSet hg.subset
   have hsub' : (N.extend _ hg).carrier ⊆ K :=
     genericExtension_subset_of_mem _ hg.subset hNK (hgB.symm ▸ hB : _ ∈ K)
@@ -406,7 +409,7 @@ private theorem chain_countable (hc : Coherent S)
   exact hu' ⟨f, hsub' hf, hfi⟩
 
 /-- The auxiliary order is thin in every extension by a branch. -/
-private theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+theorem thin (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ThinOrder (N.extend _ hb).carrier r.X r.D := by
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
@@ -414,8 +417,8 @@ private theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS 
     r.chain_countable hc hb hC hCX h⟩
   · obtain ⟨s, β, _, _, rfl, -⟩ := order_cases hx
     exact ZFSet.mem_irrefl _ (mem_order.mp hx).2.2.1
-  obtain ⟨t, γ, rfl⟩ := nodes_cases hy
-  obtain ⟨ht, hγ, -⟩ := mem_nodes.mp hy
+  obtain ⟨t, γ, rfl⟩ := specialNodes_cases hy
+  obtain ⟨ht, hγ, -⟩ := mem_specialNodes.mp hy
   have hyN := N.model.trans r.X_mem hy
   have hγN := N.model.trans aleph1In_mem hγ
   have hP : ZFSet.sep (fun x ↦ ZFSet.pair x (ZFSet.pair t γ) ∈ r.D) r.X ∈ N.carrier :=
@@ -428,8 +431,8 @@ private theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS 
         (Delta0Pred.isPair trans nonempty 0 2 1).toDefinable).of_iff fun _ _ ↦ Iff.rfl)
           (fun x hx ↦ ?_) ?_
     · obtain ⟨hx, h⟩ := ZFSet.mem_sep.mp hx
-      obtain ⟨s, β, rfl⟩ := nodes_cases hx
-      exact ⟨β, (mem_order.mp h).2.2.1, s, (mem_nodes.mp hx).1, rfl⟩
+      obtain ⟨s, β, rfl⟩ := specialNodes_cases hx
+      exact ⟨β, (mem_order.mp h).2.2.1, s, (mem_specialNodes.mp hx).1, rfl⟩
     rintro _ hx _ hx' β - ⟨s, -, rfl⟩ ⟨s', -, rfl⟩
     rcases r.order_tree _ _ _ (ZFSet.mem_sep.mp hx).2 (ZFSet.mem_sep.mp hx').2 with h | h | h
     · exact h
@@ -438,11 +441,11 @@ private theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS 
   exact ⟨f, hNK hf, hfi⟩
 
 /-- Every branch contains a minimal node deciding the order up to a given ordinal. -/
-private theorem exists_node (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
+theorem exists_node (hb : IsGeneric (souslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
     (hβ : β ∈ aleph1In N.carrier) : ∃ s ∈ b, ZFSet.pair s β ∈ r.X := by
   let κ := aleph1In N.carrier
   have ho : ZFSet.IsOrdinal κ := isOrdinal_aleph1In
-  have hle := @souslinTreePoset_le_iff N S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hβN := N.model.trans aleph1In_mem hβ
   have hs₀ := N.model.trans hS r.node
   obtain ⟨s, hs, hd, -⟩ := hb.meets_definable_denseBelow h₀ (Q := fun s ↦ Decides s β)
@@ -470,7 +473,7 @@ private theorem exists_node (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (h�
   -- take such a node of least length
   obtain ⟨m, ⟨hm, hmd⟩, hmin⟩ := (InvImage.wf (fun s : ZFSet.{u} ↦ dom s)
     ZFSet.mem_wf).has_min {s | s ∈ b ∧ Decides s β} ⟨s, hs, hd⟩
-  refine ⟨m, hm, mem_nodes.mpr ⟨hb.subset hm, hβ, hmd, fun t ht h htd ↦ ?_⟩⟩
+  refine ⟨m, hm, mem_specialNodes.mpr ⟨hb.subset hm, hβ, hmd, fun t ht h htd ↦ ?_⟩⟩
   have hbr := isBranch_of_isGeneric hS hT hb
   have hn := hmin t ⟨hbr.down m hm t ht h, htd⟩
   have hds : dom m ⊆ dom t := by
@@ -490,15 +493,15 @@ end Reading
 /-- **A Souslin tree in the extension by a coherent Souslin tree** gives a tree order in the ground
 model which is thin in every extension of this kind, and for which every ground model colouring with
 countably many colours has two comparable elements of one colour. -/
-theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
     ∃ X ∈ N.carrier, ∃ D ∈ N.carrier, HasInjectionIn N.carrier X (aleph1In N.carrier) ∧
-      (∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b),
+      (∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b),
         ThinOrder (N.extend _ hb).carrier X D) ∧
       ∀ c ∈ N.carrier, (∀ x ∈ X, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c) →
         ∃ x ∈ X, ∃ y ∈ X, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c ∧ ZFSet.pair y n ∈ c ∧
           ZFSet.pair x y ∈ D := by
-  obtain ⟨E, s₀, R, r, h₀, hanti⟩ := exists_reading hb hsou
+  obtain ⟨E, s₀, R, r, h₀, hanti⟩ := exists_reading_of_isGeneric hb hsou
   refine ⟨r.X, r.X_mem, r.D, r.D_mem, ?_, fun b hb ↦ r.thin hc hb, fun c hcN hcX ↦ ?_⟩
   · have h1 := aleph1In_mem (M := N.carrier)
     exact hasInjectionIn_trans r.X_mem (prod_mem h1 h1) h1 (hasInjectionIn_trans r.X_mem
@@ -509,13 +512,13 @@ theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S
   let K := (N.extend _ hb).carrier
   let κ := aleph1In N.carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK aleph1In_mem
-  have hg : genericSet (b3SouslinTreePoset S hS hT) b ∈ K :=
+  have hg : genericSet (souslinTreePoset S hS hT) b ∈ K :=
     genericSet_mem_genericExtension _ hb.toIsFilter
-  have hgm {z} : z ∈ genericSet (b3SouslinTreePoset S hS hT) b ↔ z ∈ b := mem_genericSet hb.subset
+  have hgm {z} : z ∈ genericSet (souslinTreePoset S hS hT) b ↔ z ∈ b := mem_genericSet hb.subset
   have hXK := hNK r.X_mem
-  have hR : Definable2 K (fun β n ↦ ∃ s ∈ genericSet (b3SouslinTreePoset S hS hT) b, ∃ x ∈ r.X,
+  have hR : Definable2 K (fun β n ↦ ∃ s ∈ genericSet (souslinTreePoset S hS hT) b, ∃ x ∈ r.X,
       x = ZFSet.pair s β ∧ ZFSet.pair x n ∈ c) :=
     (DefinablePred.bex_const trans hg (DefinablePred.bex_const trans hXK
       ((Delta0Pred.isPair trans nonempty 1 2 0).toDefinable.and

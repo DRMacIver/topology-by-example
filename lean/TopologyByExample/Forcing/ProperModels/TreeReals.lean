@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.Laver.DominatingReal
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
 

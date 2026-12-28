@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.ProperModels.HechlerPoset
-import TopologyByExample.Forcing.LaverHitting.Master
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Laver and Hechler forcing preserve splitting families
@@ -65,10 +63,10 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
     ¬ ∃ t ∈ Q.P, ZFSet.pair t ξ ∈ Q.le ∧ ZFSet.pair t a ∈ Q.le) ZFSet.omega Q.P
   have hNeg : Neg ∈ V := pairSep_mem (by zfdef) hω hP
   have hpos {j ξ : ZFSet.{u}} : ZFSet.pair j ξ ∈ Pos ↔ j ∈ ZFSet.omega ∧ ξ ∈ Q.P ∧
-      ∃ a ∈ Q.P, ZFSet.pair a j ∈ D ∧ ZFSet.pair ξ a ∈ Q.le := Filling.pair_mem_pairSep
+      ∃ a ∈ Q.P, ZFSet.pair a j ∈ D ∧ ZFSet.pair ξ a ∈ Q.le := pair_mem_pairSep
   have hneg {j ξ : ZFSet.{u}} : ZFSet.pair j ξ ∈ Neg ↔ j ∈ ZFSet.omega ∧ ξ ∈ Q.P ∧
       ∀ a ∈ Q.P, ZFSet.pair a j ∈ D → ¬ ∃ t ∈ Q.P, ZFSet.pair t ξ ∈ Q.le ∧
-        ZFSet.pair t a ∈ Q.le := Filling.pair_mem_pairSep
+        ZFSet.pair t a ∈ Q.le := pair_mem_pairSep
   have hl {ξ η : ZFSet.{u}} (h : ZFSet.pair ξ η ∈ Q.le) := ZFSet.pair_mem_prod.mp (Q.le_subset h)
   obtain ⟨A, hA, B, hB, hAB⟩ := exists_test_sets h hP he hNeg (Pos := Pos) (ξ₀ := Q.one)
     (fun j ξ η hξ hη ↦ hneg.mpr ⟨(hneg.mp hξ).1, (hl hη).1, fun a ha haj ⟨t, ht, h1, h2⟩ ↦
@@ -94,7 +92,7 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
       (hm : m ∈ ZFSet.omega.{u}) (hi : i ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair c (ZFSet.pair t m)) i ∈ U ↔ m ∈ i ∧
         (c = ∅ ∧ ZFSet.pair t i ∈ A ∨ c = zfNat 1 ∧ ZFSet.pair t i ∈ B) := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr
       ⟨hc, ZFSet.pair_mem_prod.mpr ⟨ht, hm⟩⟩, hi, c, hc, t, ht, m, hm, rfl, h⟩⟩
     rintro ⟨-, -, c', -, t', -, m', -, hq, h⟩
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hq
@@ -120,7 +118,7 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
   have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := empty_ne_zfNat_one
   obtain ⟨j, hj, -, hjN⟩ := hAB _
     (hmeets empty_mem_zfNat_two fun t i ↦ by simp [h01])
-    (hmeets one_mem_zfNat_two fun t i ↦ by simp [h01.symm]) ξ (Q.le_one ξ hξ) ∅ ZFSet.omega_zero
+    (hmeets zfNat_one_mem_two fun t i ↦ by simp [h01.symm]) ξ (Q.le_one ξ hξ) ∅ ZFSet.omega_zero
   obtain ⟨hjH, hjω⟩ := ZFSet.mem_inter.mp hj
   have hno : ¬ ∀ a ∈ Q.P, ZFSet.pair a j ∈ D → ¬ ∃ t ∈ Q.P, ZFSet.pair t ξ ∈ Q.le ∧
       ZFSet.pair t a ∈ Q.le := fun h ↦ hjN (hneg.mpr ⟨hjω, hξ, h⟩)

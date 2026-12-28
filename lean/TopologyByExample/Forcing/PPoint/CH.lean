@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.PPoint.Recursion
 
@@ -29,7 +32,7 @@ namespace PPointConstruction
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e α T X : ZFSet.{u}}
 
-private theorem decide_subset (hT : T ∈ M) (ht : IsInfiniteSubOmega T) (hx : X ∈ M) :
+theorem decide_subset (hT : T ∈ M) (ht : IsInfiniteSubOmega T) (hx : X ∈ M) :
     ∃ Y ∈ M, IsInfiniteSubOmega Y ∧ Y ⊆ T ∧ (Y ⊆ X ∨ ∀ k ∈ Y, k ∉ X) := by
   by_cases h : IsInfiniteSubOmega (T ∩ X)
   · exact ⟨_, TransitiveModel.inter_mem hT hx, h, fun _ h ↦ (ZFSet.mem_inter.mp h).1,
@@ -97,13 +100,8 @@ private theorem good_exists (he : e ∈ M)
   have hm : k ∈ A ∩ D := ZFSet.mem_inter.mpr ⟨hya (hsub k (hds hk) hnk), hk⟩
   exact ZFSet.notMem_empty k (hdis ▸ hm)
 
-private theorem restrict_function {A B f α : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
-    (hs : α ⊆ A) : ZFSet.IsFunc α B (restrict f α) := by
-  refine ⟨fun p hp ↦ ?_, fun x hx ↦ ?_⟩
-  · obtain ⟨hz, x, hx, y, rfl⟩ := mem_restrict.mp hp
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hf.1 hz)).2⟩
-  obtain ⟨y, hy, h⟩ := hf.2 x (hs hx)
-  exact ⟨y, pair_mem_restrict.mpr ⟨hy, hx⟩, fun z hz ↦ h z (pair_mem_restrict.mp hz).1⟩
+/-- A function restricts to every subset of its domain. -/
+alias restrict_function := isFunc_restrict_of_subset
 
 private theorem good_chain (he : e ∈ M)
     (hf : ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M ZFSet.omega) e)
@@ -123,7 +121,7 @@ private theorem good_chain (he : e ∈ M)
       apply_restrict (isFunction_of_isFunc hT) ((dom_eq_of_isFunc hT).symm ▸ htα hb) hb
     apply hrec _ ha
     apply good_exists he hf ha (restrict_mem ht (TransitiveModel.trans aleph1In_mem ha))
-      (restrict_function hT htα)
+      (isFunc_restrict_of_subset hT htα)
     · intro β hb
       rw [heq _ hb]
       exact (ih β hb (htα hb)).1

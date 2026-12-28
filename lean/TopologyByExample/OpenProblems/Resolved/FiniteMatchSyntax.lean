@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.InaccessibleSyntax
 public import TopologyByExample.OpenProblems.Resolved.FiniteMatchModel
 import all TopologyByExample.OpenProblems.Resolved.InaccessibleSyntax
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # A first-order sentence for the regular limit continuum with finite matches
@@ -78,7 +79,7 @@ private theorem isFamily_iff (N : Set ZFSet.{u}) [TransitiveModel N] {α R S : Z
     exact ((hf η hη).2.2 η' hη'.1 (he ▸ (hf η' hη').2.1)).symm
   · intro h
     refine ⟨fun ξ hξ k hk ↦ ?_, h.disjoint, h.consistent⟩
-    obtain ⟨u, -, ⟨n, f, hf, hfb⟩, hu⟩ := realise_finite (M := N) (h.finite ξ hξ k hk)
+    obtain ⟨u, -, ⟨n, f, hf, hfb⟩, hu⟩ := exists_isFiniteIn_of_finite (M := N) (h.finite ξ hξ k hk)
       fun η hη ↦ trans hα hη.1
     refine ⟨_, zfNat_mem_omega n, f, hf, fun η hη hb ↦ ?_⟩
     obtain ⟨m, hm, hmη⟩ := hfb.2.2 η ((hu η).mpr ⟨hη, hb⟩)

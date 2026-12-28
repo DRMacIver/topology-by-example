@@ -5,8 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.ResponseEval
+public import TopologyByExample.Forcing.Mathias.Spec
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Places
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Response
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ResponseEval
 
 /-!
 # Tables for arguments chosen after the table is constructed

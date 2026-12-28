@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sacks.Poset
+public import TopologyByExample.Forcing.Sequence.Nodes
 
 /-!
 # Finite binary sequences and the points they approximate
@@ -32,13 +33,6 @@ abbrev IsPoint (x : ZFSet.{u}) : Prop := ZFSet.IsFunc ZFSet.omega.{u} (zfNat 2) 
 theorem node_fin (ht : t ∈ rndBinSeqs.{u}) : t ∈ finSeqs ZFSet.omega.{u} :=
   rndBinSeqs_subset_finSeqs ht
 
-/-- A finite binary sequence is a function on a natural number. -/
-theorem node_isFunc (ht : t ∈ rndBinSeqs.{u}) :
-    ∃ n : ℕ, dom t = zfNat n ∧ ZFSet.IsFunc (zfNat n) (zfNat 2) t := by
-  obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp ht
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  exact ⟨n, dom_eq_of_isFunc hf, hf⟩
-
 /-- A function from a natural number to `2` is a finite binary sequence. -/
 theorem node_of_isFunc {n : ℕ} (h : ZFSet.IsFunc (zfNat n) (zfNat 2) t) : t ∈ rndBinSeqs.{u} :=
   mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, h⟩
@@ -54,8 +48,8 @@ theorem node_subset {f : ZFSet.{u}} (hf : IsFunction f) (ht : t ∈ rndBinSeqs.{
 /-- Two initial segments of a function are comparable. -/
 theorem node_comparable {f : ZFSet.{u}} (hf : IsFunction f) (ht : t ∈ rndBinSeqs.{u})
     (hs : s ∈ rndBinSeqs.{u}) (h : t ⊆ f) (h' : s ⊆ f) : t ⊆ s ∨ s ⊆ t := by
-  obtain ⟨m, hm, -⟩ := node_isFunc ht
-  obtain ⟨n, hn, -⟩ := node_isFunc hs
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   rcases le_total m n with hle | hle
   · exact .inl (node_subset hf ht h h' (hm ▸ hn ▸ zfNat_subset_iff.mpr hle))
   · exact .inr (node_subset hf hs h' h (hm ▸ hn ▸ zfNat_subset_iff.mpr hle))
@@ -83,7 +77,7 @@ theorem exists_node (hx : IsPoint x) (n : ℕ) : ∃ t ∈ rndBinSeqs.{u}, t ⊆
 /-- A point has an initial segment longer than a given node and a given number. -/
 theorem exists_node_above (hx : IsPoint x) (hs : s ∈ rndBinSeqs.{u}) (n : ℕ) :
     ∃ t ∈ rndBinSeqs.{u}, t ⊆ x ∧ zfNat n ⊆ dom t ∧ dom s ⊆ dom t := by
-  obtain ⟨m, hm, -⟩ := node_isFunc hs
+  obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   obtain ⟨t, ht, htx, hd⟩ := exists_node hx (max m n)
   exact ⟨t, ht, htx, hd ▸ zfNat_subset_iff.mpr (le_max_right _ _),
     hd ▸ hm ▸ zfNat_subset_iff.mpr (le_max_left _ _)⟩
@@ -94,7 +88,7 @@ theorem point_subset (hx : IsPoint x) (h : ∀ t ∈ rndBinSeqs.{u}, t ⊆ x →
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hx.1 hp)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp ha
   obtain ⟨t, ht, htx, hd⟩ := exists_node hx (n + 1)
-  obtain ⟨c, hc⟩ := mem_dom.mp (hd.symm ▸ (zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self)
+  obtain ⟨c, hc⟩ := mem_dom.mp (hd.symm ▸ zfNat_mem_iff.mpr n.lt_succ_self)
   exact h t ht htx ((isFunction_of_isFunc hx).2 _ _ _ (htx hc) hp ▸ hc)
 
 /-- Two points are equal if all initial segments of the first belong to the second. -/
@@ -116,12 +110,12 @@ theorem point_of_chain {t : ℕ → ZFSet.{u}} (ht : ∀ j, t j ∈ rndBinSeqs.{
     | step _ ih => exact fun _ h ↦ hinc _ (ih h)
   refine ⟨fun p hp ↦ ?_, fun a ha ↦ ?_⟩
   · obtain ⟨j, hj⟩ := (hy p).mp hp
-    obtain ⟨n, -, hf⟩ := node_isFunc (ht j)
+    obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (ht j)
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hj)
     exact ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha, hb⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp ha
-    obtain ⟨b, hb⟩ := mem_dom.mp (hd (n + 1) ((zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self))
+    obtain ⟨b, hb⟩ := mem_dom.mp (hd (n + 1) (zfNat_mem_iff.mpr n.lt_succ_self))
     refine ⟨b, (hy _).mpr ⟨_, hb⟩, fun c hc ↦ ?_⟩
     obtain ⟨j, hj⟩ := (hy _).mp hc
     exact (finSeqs_isFunction (node_fin (ht (max j (n + 1))))).2 _ _ _
@@ -134,7 +128,7 @@ theorem split_of_incomparable (hT : ∀ v ∈ T, ∀ w ∈ rndBinSeqs.{u}, w ⊆
     ∃ u ∈ T, t ⊆ u ∧ SacksSplit T u := by
   obtain ⟨u, hu, huv, huw, h⟩ := exists_branch_of_incomparable (hs hv) (hs hw) h₁ h₂
   have hu0 := snoc_mem_rndBinSeqs hu empty_mem_zfNat_two
-  have hu1 := snoc_mem_rndBinSeqs hu one_mem_zfNat_two
+  have hu1 := snoc_mem_rndBinSeqs hu zfNat_one_mem_two
   have hsplit : SacksSplit T u := by
     rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
     · exact ⟨hT _ hv _ hu0 h, hT _ hw _ hu1 h'⟩
@@ -167,7 +161,7 @@ theorem exists_long {V : Set ZFSet.{u}} (hT : IsSacksTree V T) (ht : t ∈ T)
     obtain ⟨w, hw, hvw, h, -⟩ := hT.exists_split hv
     refine ⟨_, h, fun _ h ↦ subset_snoc _ _ (hvw (htv h)), ?_⟩
     rw [dom_snoc (hT.subset_finSeqs hw) (show ∅ ∈ ZFSet.omega from zfNat_mem_omega 0)]
-    obtain ⟨m, hm, -⟩ := node_isFunc (hT.2.1 hw)
+    obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.2.1 hw)
     have h := hm ▸ (fun _ h ↦ finSeqs_subset_dom_of_subset hvw (hd h) : zfNat n ⊆ dom w)
     rw [hm]
     exact zfNat_subset_iff.mpr (Nat.succ_le_succ (zfNat_subset_iff.mp h))

@@ -48,7 +48,7 @@ theorem base_faithful : Satisfies (Set.univ : Set ZFSet.{0}) baseSentence ↔ Ba
 /-- The same extension may be used for additional statements. -/
 theorem satisfies_base (N : CTM.{0}) {S : ZFSet.{0}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{0}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (hc : ContinuumEqAleph2In (N.extend _ hG).carrier)
     (hp : PowerAleph1EqContinuumIn (N.extend _ hG).carrier) :
     Satisfies (N.extend _ hG).carrier baseSentence :=

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Frame
+public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 
 /-!

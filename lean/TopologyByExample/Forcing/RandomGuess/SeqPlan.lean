@@ -75,7 +75,7 @@ structure Plans (nd : ℕ → Seq) (V Pr : ℕ → ℕ → Prop) (S : Set Str) (
 variable {nd : ℕ → Seq} {cn : ℕ → Set Seq} {V Pr : ℕ → ℕ → Prop} {S : Set Str}
   {z z' : ℕ → ℕ → Bool} {f e e' : ℕ → Prop}
 
-private theorem ar_plans (h𝒲 : ArithClosed 𝒲) (hn : Ar 𝒲 fun p : ℕ × Seq ↦ nd p.1 = p.2)
+theorem ar_plans (h𝒲 : ArithClosed 𝒲) (hn : Ar 𝒲 fun p : ℕ × Seq ↦ nd p.1 = p.2)
     (hV : Ar 𝒲 fun p : ℕ × ℕ ↦ V p.1 p.2) (hP : Ar 𝒲 fun p : ℕ × ℕ ↦ Pr p.1 p.2)
     (hS : Ar 𝒲 fun s ↦ s ∈ S) (hz : Ar 𝒲 fun p : ℕ × ℕ ↦ z p.1 p.2 = true) (hf : Ar 𝒲 f)
     (hz' : Ar 𝒲 fun p : ℕ × ℕ ↦ z' p.1 p.2 = true) (he : Ar 𝒲 e) :

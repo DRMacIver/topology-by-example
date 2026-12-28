@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
-public import TopologyByExample.Forcing.PointKept.Lists
 public import TopologyByExample.Forcing.PointKept.Cuts
-import all TopologyByExample.Forcing.RandomGuess.Heavy
-import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
@@ -115,7 +112,7 @@ structure ReadsT (O : List ℕ → Finset ℕ) (dec : List ℕ → ℕ → Test 
   unique : ∀ {u m t t'}, dec u m t → dec u m t' → t = t'
   light : ∀ {u m t}, dec u m t → weight {s | s ∈ t.1} ≤ κ * 2⁻¹ ^ m
   level : ∀ {u m t q s v}, dec u m t → (q, s, v) ∈ t.2 → m ≤ q ∧ v < Num.P q
-  width : ∀ {u m t}, dec u m t → ∀ q ≥ E, ∀ w, (fib t q w).encard ≤ width E q
+  width : ∀ {u m t}, dec u m t → ∀ q ≥ E, ∀ w, (fib t q w).encard ≤ maxWidth E q
   total : ∀ m, ∃ e, ∀ u, e ≤ u.length → ∃ t, dec u m t
 
 /-- The tests with an index below `n` are decided at the nodes of length at least `e`. -/
@@ -348,7 +345,7 @@ theorem IsNext.exists_fits (h : ReadsT O dec κ E) {B : ℕ → ℕ → Finset �
 theorem IsNext.encard_le (h : ReadsT O dec κ E) {B : ℕ → ℕ → Finset ℕ → Prop}
     {c : List (ℕ × List ℕ)} (hc : IsNext B O dec e' i z u s c) (hs : s.length = i) (hi : E ≤ i)
     {p : ℕ × List ℕ} (hp : p ∈ c) :
-    {v | v ∈ p.2}.encard ≤ ((i + 1) * width E i : ℕ) := by
+    {v | v ∈ p.2}.encard ≤ ((i + 1) * maxWidth E i : ℕ) := by
   obtain ⟨w, hw⟩ := hc.exists_fits h hp
   have h2 : {v | v ∈ p.2} ⊆ ⋃ m ∈ Finset.range (i + 1), {v | ∃ t, dec w m t ∧ v ∈ fib t i z} := by
     intro v hv
@@ -357,7 +354,7 @@ theorem IsNext.encard_le (h : ReadsT O dec κ E) {B : ℕ → ℕ → Finset ℕ
       exact hv)
     exact Set.mem_biUnion (Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega))) ⟨t, ht, h'⟩
   refine (Set.encard_le_encard h2).trans ((Finset.set_encard_biUnion_le _ _).trans ?_)
-  refine (Finset.sum_le_card_nsmul _ _ (width E i : ℕ∞) fun m _ ↦ ?_).trans_eq (by simp)
+  refine (Finset.sum_le_card_nsmul _ _ (maxWidth E i : ℕ∞) fun m _ ↦ ?_).trans_eq (by simp)
   by_cases ht : ∃ t, dec w m t
   · obtain ⟨t, ht⟩ := ht
     refine (Set.encard_le_encard ?_).trans (h.width ht i hi z)
@@ -374,7 +371,7 @@ theorem IsNext.encard_le (h : ReadsT O dec κ E) {B : ℕ → ℕ → Finset ℕ
 def Meets (O : List ℕ → Finset ℕ) (dec : List ℕ → ℕ → Test → Prop) (e' i : ℕ) (z : Str) : Prop :=
   ∃ u, Full u ∧ u.length = i ∧ (1 : ℝ) ≤ 2 * gro i * mass O (New dec (bd i) (bd (i + 1)) z) e' u
 
-private theorem weight_level_eq {k : ℕ} {T : Finset Str} (hT : ∀ z ∈ T, z.length = k) :
+theorem weight_level_eq {k : ℕ} {T : Finset Str} (hT : ∀ z ∈ T, z.length = k) :
     weight {z | z ∈ T} = T.card * 2⁻¹ ^ k := by
   classical
   unfold weight

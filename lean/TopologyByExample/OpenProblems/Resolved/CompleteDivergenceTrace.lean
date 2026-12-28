@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceStems
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Following a branch through a merge

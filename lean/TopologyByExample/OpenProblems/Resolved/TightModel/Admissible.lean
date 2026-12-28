@@ -97,7 +97,7 @@ variable {D} (S : D.Filters)
 theorem some_table : ∃ p, p ∈ S.stock := by
   have h₀ := D.ht_level D.root
   have hr : Record D ∅ ∅ := by
-    refine ⟨(mem_powersetIn (prod_mem D.tree (b3FinSubsetsIn_mem D.partials_mem))).mpr
+    refine ⟨(mem_powersetIn (prod_mem D.tree (finSubsetsIn_mem D.partials_mem))).mpr
       ⟨empty_mem _, ZFSet.empty_subset _⟩, fun _ _ _ _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   obtain ⟨g, _, hg, _⟩ := S.chooses h₀ hr
   exact ⟨_, S.mem_stock.mpr ⟨∅, h₀, g, hg, rfl⟩⟩

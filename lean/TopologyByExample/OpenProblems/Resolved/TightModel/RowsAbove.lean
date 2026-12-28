@@ -57,7 +57,7 @@ theorem short (H : Model V θ K) (hp : p ∈ side B.table.forcing K)
     (hx : B.table.ticket b u f a ∈ p) : ∀ v ∈ u, dom v ⊆ Model.height V K := by
   obtain ⟨hk, hc⟩ := ZFSet.mem_inter.mp hp
   have hm := B.table.forcing.mem_conds.mp hc
-  have hu : u ∈ b3FinSubsetsIn V B.T := (B.table.issued.mp (hm.2.2.2 _ hx)).2.1
+  have hu : u ∈ finSubsetsIn V B.T := (B.table.issued.mp (hm.2.2.2 _ hx)).2.1
   have hxk := H.countable_subset hk hm.2.2.1 hx
   have huk : u ∈ K := (H.unpair (H.unpair (H.unpair
     (H.unpair (H.unpair hxk).2).2).1).1).2
@@ -70,7 +70,7 @@ theorem short (H : Model V θ K) (hp : p ∈ side B.table.forcing K)
 theorem prelive (C : Limits B.table.forcing θ K L h (B.masks (Model.height V K)))
     (hK : B.Extra K Y) (hL : B.Extra L Y)
     (hp : p ∈ side B.table.forcing K) (hx : B.table.ticket b u f a ∈ both h p) :
-    b ∈ B.T ∧ u ∈ b3FinSubsetsIn V B.T ∧ f ∈ B.table.families ∧
+    b ∈ B.T ∧ u ∈ finSubsetsIn V B.T ∧ f ∈ B.table.families ∧
       a ∈ powersetIn V B.X ∧ B.table.toScheme.Legal u f ∧
       (∀ v ∈ u, dom v ⊆ Model.height V K) ∧ B.table.Live b f a (both h p ∪ Y) := by
   obtain ⟨hk, hc⟩ := ZFSet.mem_inter.mp hp

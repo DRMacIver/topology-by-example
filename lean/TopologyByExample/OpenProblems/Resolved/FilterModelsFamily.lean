@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsPoset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Uncountable almost disjoint families are promises
@@ -45,7 +46,7 @@ theorem wide_fam (h𝒜 : 𝒜 ∈ V) (hc : ¬ IsCountableIn V 𝒜) (hi : ∀ a
   intro F hF hfin
   obtain ⟨a, ha, haF⟩ : ∃ a ∈ 𝒜, rd ℕ a ∉ F := by
     by_contra! h
-    refine hc (isCountableIn_of_isFiniteIn h𝒜 (PartitionPromise.isFiniteIn_of_finite h𝒜 ?_))
+    refine hc (isCountableIn_of_isFiniteIn h𝒜 (isFiniteIn_of_finite h𝒜 ?_))
     exact (hfin.image st).subset fun a ha ↦ ⟨_, h a ha, st_rd (hi a ha).1⟩
   have hd : (rd ℕ a ∩ ⋃₀ F).Finite := by
     rw [Set.sUnion_eq_biUnion, Set.inter_iUnion₂]

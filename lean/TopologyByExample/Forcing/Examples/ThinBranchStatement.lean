@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Truth
+public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A parameter-free sparse-family principle

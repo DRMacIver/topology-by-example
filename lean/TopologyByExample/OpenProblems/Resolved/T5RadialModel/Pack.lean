@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
-public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Reading an ordinal and a countable graph from a single sequence

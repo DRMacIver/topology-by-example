@@ -114,10 +114,6 @@ theorem Below.ext (h : Below s x) : Ext s (s ∪ x) :=
   ⟨Finset.subset_union_left, fun b hb hbs a ha ↦
     h a ha b ((Finset.mem_union.mp hb).resolve_left hbs)⟩
 
-/-- The new elements of an end extension are larger. -/
-theorem Ext.below (h : Ext s t) : Below s (t \ s) := fun a ha b hb ↦
-  h.2 b (Finset.mem_sdiff.mp hb).1 (Finset.mem_sdiff.mp hb).2 a ha
-
 /-- The sets with a given end extension are linearly ordered. -/
 theorem Ext.linear (h : Ext s u) (h' : Ext t u) : Ext s t ∨ Ext t s := by
   by_cases hst : s ⊆ t
@@ -136,9 +132,6 @@ theorem Ext.code_le (h : Ext s t) : code s ≤ code t := code_mono h.1
 /-- Proper end extensions have strictly larger codes. -/
 theorem Ext.code_lt (h : Ext s t) (hne : s ≠ t) : code s < code t :=
   FilterMiller.code_lt h.1 hne
-
-/-- A set above an end extension lies above the original set. -/
-theorem Below.trans_ext (hst : Ext s t) (h : Below t z) : Below s z := h.anti hst.1
 
 /-! ### Big families -/
 
@@ -167,14 +160,6 @@ theorem Refine.refl (Z : Set (Finset ℕ)) : Refine Z Z := .of_subset subset_rfl
 /-- A family with a big subfamily is big. -/
 theorem Big.mono {Z Z' : Set (Finset ℕ)} (h : Big Z) (hZ : Z ⊆ Z') : Big Z' :=
   fun k c hc m ↦ let ⟨z, hz, h⟩ := h k c hc m; ⟨z, hZ hz, h⟩
-
-/-- A family of nonempty sets refined by a big family is big. -/
-theorem Big.of_refine {Z Z' : Set (Finset ℕ)} (h : Big Z') (hZ : Refine Z' Z)
-    (hne : ∀ z ∈ Z, z.Nonempty) : Big Z :=
-  fun k c hc m ↦ by
-    obtain ⟨z', hz', -, h1, v, h2⟩ := h k c hc m
-    obtain ⟨z, hz, hs⟩ := hZ z' hz'
-    exact ⟨z, hz, hne z hz, fun a ha ↦ h1 a (hs ha), v, fun a ha ↦ h2 a (hs ha)⟩
 
 /-- The members of a big family beyond a bound form a big family. -/
 theorem Big.tail {Z : Set (Finset ℕ)} (h : Big Z) (m : ℕ) : Big {z ∈ Z | ∀ a ∈ z, m ≤ a} :=

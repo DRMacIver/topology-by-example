@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Terms
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Set operations on uniform terms
@@ -34,7 +33,6 @@ variable {t s : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u})
   {P Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
   {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
 
-open CohenSymmetry
 
 /-- A term can be specified by membership, tested only inside the model. -/
 theorem Term.of_mem (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
@@ -68,10 +66,10 @@ theorem Term.power (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ) := 
   rw [mem_powersetIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
 
 /-- Finite subsets computed in the model. -/
-theorem Term.fins (ht : Term t) : Term fun V _ ρ ↦ b3FinSubsetsIn V (t V ρ) := by
-  refine of_mem (fun V _ ρ h ↦ b3FinSubsetsIn_mem (ht.mem V ρ h)) ?_
+theorem Term.fins (ht : Term t) : Term fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
+  refine of_mem (fun V _ ρ h ↦ finSubsetsIn_mem (ht.mem V ρ h)) ?_
   refine (((Term.var 0).subset ht.shift).and (Term.var 0).finite).of_iff fun V _ ρ hρ ↦ ?_
-  rw [mem_b3FinSubsetsIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
+  rw [mem_finSubsetsIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
 
 /-- The empty set as a uniform term. -/
 theorem Term.empty : Term.{u} fun _ _ _ ↦ ∅ :=
@@ -90,7 +88,8 @@ theorem Term.func {r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFS
 /-- External infinitude of an internal set. -/
 theorem Term.infinite (ht : Term t) :
     Uniform fun V _ ρ ↦ Set.Infinite {x | x ∈ t V ρ} :=
-  ht.finite.not.of_iff fun V _ ρ hρ ↦ not_congr ⟨finite_out, finite_in (ht.mem V ρ hρ)⟩
+  ht.finite.not.of_iff fun V _ ρ hρ ↦ not_congr
+    ⟨IsFiniteIn.finite, isFiniteIn_of_finite (ht.mem V ρ hρ)⟩
 
 /-- Finiteness of a definable subset can be expressed by an internal finite bound. -/
 theorem finiteSep (ht : Term t) (h : Uniform fun V _ ρ ↦ R V (ρ 0) (fun i ↦ ρ (i + 1))) :
@@ -102,8 +101,9 @@ theorem finiteSep (ht : Term t) (h : Uniform fun V _ ρ ↦ R V (ρ 0) (fun i �
     exact implication (h.reindex (fun | 0 => 0 | i + 1 => i + 2)) (.bounded (.mem 0 1))
   refine hu.of_iff fun V _ ρ hρ ↦ ⟨?_, fun hh ↦ ?_⟩
   · rintro ⟨_, _, he, hs⟩
-    exact (finite_out he).subset fun x hx ↦ hs x hx.1 hx.2
-  obtain ⟨E, hm, he, hs⟩ := realise_finite (M := V) hh fun _ hx ↦ trans (ht.mem V ρ hρ) hx.1
+    exact (IsFiniteIn.finite he).subset fun x hx ↦ hs x hx.1 hx.2
+  obtain ⟨E, hm, he, hs⟩ := exists_isFiniteIn_of_finite (M := V) hh
+    fun _ hx ↦ trans (ht.mem V ρ hρ) hx.1
   exact ⟨E, hm, he, fun x hx hr ↦ (hs x).mpr ⟨hx, hr⟩⟩
 
 end TopologyByExample.Forcing.StageChoice

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Internal.PairSelector
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.PureBridges
 
 /-!
 # Internal transfinite recursion with a definable choice of witnesses

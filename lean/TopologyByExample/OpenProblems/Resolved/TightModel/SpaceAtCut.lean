@@ -82,7 +82,7 @@ theorem at_cut (c : Campaign hg T) (E : Reading (M.extend _ hg).carrier)
       hN (trans aleph2In_mem hd), h.mem, hT.symm ▸ h.tag, hread⟩
   refine ⟨δ, hd, x, d, d.valid hl.sub (by rw [hT]; exact hm) ?_ hall
     (hconv.1 hd) hconv.2, h⟩
-  unfold CohenSymmetry.Small
+  unfold CohenSymmetry.Small SmallIn
   rw [he]
   exact (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hd).in_larger_model hN
 

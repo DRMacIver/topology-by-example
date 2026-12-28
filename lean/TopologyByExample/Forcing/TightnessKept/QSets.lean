@@ -1,0 +1,141 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.QSetIteration.Ground
+public import TopologyByExample.Forcing.QSetIteration.Start
+public import TopologyByExample.Forcing.TightnessKept.Iterate
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.TightnessKept.Continuum
+import TopologyByExample.Forcing.Universe.Splitting
+
+/-!
+# Inseparable steps with an uncountable `Q`-set
+
+In the finite support iteration which makes the reals of a model of `GCH` a `Q`-set and keeps
+`non(ℳ) = ℵ₁`, each iterand is linked or is a Souslin tree. A linked poset is locally
+compatible: the countably many sets of conditions are given by a colour and a finite set which is
+disjoint from the label. So in the final model every increasing `ω₁`-tower has inseparable steps.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel UniverseProfile
+
+/-- The natural numbers inject into the pairs of a finite sequence and a finite set. -/
+theorem omega_injects_neighbourhoods {N : Set ZFSet.{u}} [TransitiveModel N] :
+    HasInjectionIn N ZFSet.omega
+      (ZFSet.prod rndBinSeqs (finSubsetsIn N ZFSet.omega)) := by
+  have hω : ZFSet.omega.{u} ∈ N := omega_mem
+  have hF := finSubsetsIn_mem hω
+  have hmF {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ finSubsetsIn N ZFSet.omega := by
+    refine (mem_finSubsetsIn_iff hω).mpr ⟨isOrdinal_omega.isTransitive _ hn, ?_⟩
+    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+    exact (Set.finite_range fun i : Fin k ↦ zfNat.{u} i).subset fun x hx ↦ by
+      obtain ⟨m, hm, rfl⟩ := mem_zfNat_nat_iff.mp hx
+      exact ⟨⟨m, hm⟩, rfl⟩
+  have h0 : (∅ : ZFSet.{u}) ∈ rndBinSeqs := empty_mem_rndBinSeqs
+  have h0N := empty_mem N
+  have hm {n j : ZFSet.{u}} : ZFSet.pair n j ∈ ZFSet.pairSep (fun n j ↦ j = ZFSet.pair ∅ n)
+      ZFSet.omega (ZFSet.prod rndBinSeqs (finSubsetsIn N ZFSet.omega)) ↔
+        n ∈ ZFSet.omega ∧ j = ZFSet.pair ∅ n := by
+    rw [ZFSet.mem_pairSep]
+    constructor
+    · rintro ⟨a, ha, b, -, he, rfl⟩
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact ⟨ha, rfl⟩
+    · rintro ⟨hn, rfl⟩
+      exact ⟨n, hn, _, ZFSet.pair_mem_prod.mpr ⟨h0, hmF hn⟩, rfl, rfl⟩
+  refine ⟨_, pairSep_mem (by zfdef) hω (prod_mem rndBinSeqs_mem hF), ⟨fun z hz ↦ ?_,
+    fun n hn ↦ ⟨_, hm.mpr ⟨hn, rfl⟩, fun j hj ↦ (hm.mp hj).2⟩⟩, fun n _ m _ j _ h h' ↦ ?_⟩
+  · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+  · exact (ZFSet.pair_inj.mp ((hm.mp h).2.symm.trans (hm.mp h').2)).2
+
+/-- Every iterand of a tame iteration is locally compatible or settles all questions. -/
+theorem Book.Tame.keepsSteps {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I : ZFSet.{u}}
+    (hB : B.Tame d I) (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
+    (hF : IsCountableIn M.carrier d.F) : B.KeepsSteps I := by
+  intro β hβ hg K hK
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  refine (hB β hβ hg K hK).imp (fun ⟨c, hc, e, he, h⟩ ↦ ?_) .inr
+  obtain ⟨J, hJ, V, hV, hJc, hL⟩ :=
+    h.exists_locallyCompatible (hd.mono hMK) hc he (hF.in_larger_model hMK)
+  exact ⟨J, hJ, V, hV, hJc, hW ▸ hL⟩
+
+/-- In the last model of the iteration increasing `ω₁`-towers have inseparable steps. -/
+theorem inseparableStepsIn_of_ready {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M}
+    {s : Prop} {G : Set ZFSet.{u}} {hG : IsGeneric (B.poset B.index_top) G}
+    (h : CohenStart M₀ M d ∧ B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧
+      B.Tame d (ZFSet.prod rndBinSeqs d.F)) : InseparableStepsIn (M.extend _ hG).carrier := by
+  obtain ⟨h, hr, hTame⟩ := h
+  refine (hTame.keepsSteps hr.data hr.index h.isCountableIn_finite).inseparableStepsIn
+    hr.questions ?_ (gchIn_implies_chIn h.gch) hG
+  rw [h.finite]
+  exact omega_injects_neighbourhoods.in_larger_model h.sub
+
+/-- The profile of a model with an uncountable `Q`-set in which `cov(ℳ) > ℵ₁ = non(ℳ)`. -/
+private theorem holds {N : CTM.{u}} {sh : Bool} (hc : ContinuumEqAleph2In N.carrier)
+    (hQ : ExistsQSetIn N.carrier) (hcov : ¬ MeagreCoveringEqAleph1In N.carrier)
+    (hn : MeagreUniformityEqAleph1In N.carrier)
+    (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) :
+    (withQSet true false true true false false false sh).Holds N.carrier := by
+  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
+  exact (InvariantValues.of_large
+    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
+    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
+    (iff_of_false Bool.false_ne_true (not_not_intro hn))
+    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
+    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+      (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT
+
+/-- **An uncountable `Q`-set and a Souslin tree with inseparable steps.** In one model
+`𝔰, 𝔟, non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with an uncountable `Q`-set and a Souslin tree, `𝔠 = ℵ₂`,
+and increasing `ω₁`-towers have inseparable steps. -/
+theorem realised_qset_tree_inseparableSteps : ∃ N : CTM.{u},
+    (withQSet true false true true false false false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
+  obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, B, G, hG, hd, hc, -, hQ, hcov, hn, -, h⟩ := exists_qset_iteration False M₀ hGCH
+  exact ⟨_, holds hc hQ hcov hn (iff_of_false Bool.false_ne_true (not_not_intro
+    ⟨T, subset_genericExtension _ hG.one_mem (hd.1.sub hT), h id T hT hST⟩)), hc,
+    inseparableStepsIn_of_ready hd⟩
+
+/-- **An uncountable `Q`-set without Souslin trees with inseparable steps.** In one model
+`𝔰, 𝔟, non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with an uncountable `Q`-set and no Souslin trees,
+`𝔠 = ℵ₂`, and increasing `ω₁`-towers have inseparable steps. -/
+theorem realised_qset_noTree_inseparableSteps : ∃ N : CTM.{u},
+    (withQSet true false true true false false false true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
+  obtain ⟨M₀, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, B, G, hG, hd, hc, -, hQ, hcov, hn, h, -⟩ := exists_qset_iteration True M₀ hGCH
+  exact ⟨_, holds hc hQ hcov hn (iff_of_true rfl (h trivial)), hc,
+    inseparableStepsIn_of_ready hd⟩
+
+assert_standard_axioms InseparableSteps.separableCompletelyNormalTightness
+assert_standard_axioms InseparableStepsIn.univ_iff
+assert_standard_axioms InseparableStepsIn.exists_sentence
+assert_standard_axioms inseparableStepsIn_of_chIn
+assert_standard_axioms Book.KeepsSteps.inseparableStepsIn
+assert_standard_axioms realised_qset_tree_inseparableSteps
+assert_standard_axioms realised_qset_noTree_inseparableSteps
+
+end TopologyByExample.Forcing

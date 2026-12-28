@@ -5,9 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Transfer
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
-import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.OpenProblems.Resolved.TightModel.OldClub
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Transfer
 
 /-!
 # A club in an ℵ₂-cc extension contains a ground club
@@ -41,11 +44,8 @@ namespace Guessing
 
 /-- Regularity in the convention used for diamond. -/
 theorem regular_two (V : Set ZFSet.{u}) [TransitiveModel V] :
-    IsRegularUncountableIn V (aleph2In V) := by
-  have hr := (isRegularCardinalIn_cardSuccIn (M := V) aleph1In_mem isCardinalIn_aleph1In
-    (omega_subset_alephNatIn 1)).1
-  exact ⟨hr.1, isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In,
-    hr.2.2⟩
+    IsRegularUncountableIn V (aleph2In V) :=
+  isRegularCardinalIn_alephNatIn 1
 
 variable (Q : ForcingPoset V)
 
@@ -73,7 +73,7 @@ theorem bounded_hits (hc : HasAleph2CC V Q) (hr : R ∈ V) (ha : a ∈ aleph2In 
   obtain ⟨E, he, heu, hem⟩ := exists_max_antichain_in_subset Q hu ZFSet.sep_subset
   obtain ⟨hm, hac⟩ := (mem_antichainsIn Q).mp he
   have hd : Definable2 V (Hit Q R a) := by zfdef [hit_def Q hr]
-  obtain ⟨b, hb, hh⟩ := MillerReflect.regular_bound hk (regular (regular_two V))
+  obtain ⟨b, hb, hh⟩ := MillerReflect.regular_bound hk (regular_two V).1
     aleph1In_mem_aleph2In hm (hc _ hm hac) hd (fun _ h ↦ (ZFSet.mem_sep.mp (heu h)).2)
   refine ⟨b, hb, fun p hp h ↦ ?_⟩
   obtain ⟨d, hd, q, hq, hqp, hqd⟩ := hem _ (ZFSet.mem_sep.mpr ⟨hp, h⟩)

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.CodeGood
-public import TopologyByExample.Forcing.RandomGuess.CodeProper
-public import TopologyByExample.Forcing.RandomGuess.Names
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.RandomGuess.CodeRead
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The names of a submodel
@@ -64,7 +64,7 @@ theorem subset_of_natSet {F G : Set ℕ} (h : natSet.{u} F ⊆ natSet G) : F ⊆
 /-- Tables of names give decisions. -/
 theorem decided_of_table (hP : IsCodes V W x Z Q.P)
     (hle : ∀ p q, Q.Le p q ↔ p ∈ Q.P ∧ q ∈ Q.P ∧ p ⊆ q)
-    (hB : Table Q grid (tests V y S d).A (wide (tests V y S d).A (tests V y S d).W) B) :
+    (hB : Table Q natPairs (tests V y S d).A (wide (tests V y S d).A (tests V y S d).W) B) :
     Decided Q.P (tabDc B) where
   down hF hFG h := hB.down ((hle _ _).mpr ⟨hF, (hB.mem h).1, natSet_mono hFG⟩) h
   unique h h' := zfNat_injective (hB.unique h h')
@@ -83,9 +83,9 @@ variable {T : TestSystem.{u}}
 
 /-- The names of a double sequence with the row `n` given by a name of a sequence. -/
 theorem exists_replaced (hm : Model W θ N) (hQN : Has N Q) (hA : T.A ∈ N)
-    (hBN : B ∈ N) (hB : Table Q grid T.A (wide T.A T.W) B) (hKN : K ∈ N)
+    (hBN : B ∈ N) (hB : Table Q natPairs T.A (wide T.A T.W) B) (hKN : K ∈ N)
     (hK : Table Q ZFSet.omega T.A T.W K) (n : ℕ) : ∃ B' ∈ N,
-      Table Q grid T.A (wide T.A T.W) B' ∧ ∀ p a, ∀ e m : ℕ,
+      Table Q natPairs T.A (wide T.A T.W) B' ∧ ∀ p a, ∀ e m : ℕ,
         ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ B' ↔
           (e ≠ n ∧ ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ B) ∨
             (e = n ∧ ZFSet.pair p (ZFSet.pair (zfNat m) a) ∈ K) := by
@@ -95,13 +95,13 @@ theorem exists_replaced (hm : Model W θ N) (hQN : Has N Q) (hA : T.A ∈ N)
   have hne : ∃ a, a ∈ N := ⟨_, hP⟩
   have hn : zfNat.{u} n ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
     hm.elem.2.2 hne (zfNat_mem_omega n)
-  have hgA := prod_in hm hgr hA
-  let B' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ grid,
-    s = ZFSet.pair e m ∧ ∃ a ∈ T.A, ∃ y ∈ ZFSet.prod grid T.A, y = ZFSet.pair s a ∧
+  have hgA := Model.prod_mem hm hgr hA
+  let B' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ natPairs,
+    s = ZFSet.pair e m ∧ ∃ a ∈ T.A, ∃ y ∈ ZFSet.prod natPairs T.A, y = ZFSet.pair s a ∧
       x = ZFSet.pair p y ∧ ((e ≠ zfNat n ∧ x ∈ B) ∨
         (e = zfNat n ∧ ZFSet.pair p (ZFSet.pair m a) ∈ K)))
-    (ZFSet.prod Q.P (ZFSet.prod grid T.A))
-  have hB'N : B' ∈ N := sep_mem_model hm (prod_in hm hP hgA) (by bdef hne)
+    (ZFSet.prod Q.P (ZFSet.prod natPairs T.A))
+  have hB'N : B' ∈ N := sep_mem_model hm (Model.prod_mem hm hP hgA) (by bdef hne)
   have hmem (p a : ZFSet.{u}) (e m : ℕ) :
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ B' ↔
         (e ≠ n ∧ ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ B) ∨
@@ -119,7 +119,7 @@ theorem exists_replaced (hm : Model W θ N) (hQN : Has N Q) (hA : T.A ∈ N)
         rcases hx with ⟨-, h1⟩ | ⟨-, h1⟩
         · exact ⟨(hB.mem h1).1, (hB.mem h1).2.2⟩
         · exact ⟨(hK.mem h1).1, (hK.mem h1).2.2⟩
-      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ grid :=
+      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩
       have h3 := ZFSet.pair_mem_prod.mpr ⟨h2, h1.2⟩
       refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1.1, h3⟩, p, h1.1, _, zfNat_mem_omega e,
@@ -164,7 +164,8 @@ theorem exists_replaced (hm : Model W θ N) (hQN : Has N Q) (hA : T.A ∈ N)
 whose other rows are the tables in the submodel for sequences of tests. Its finite parts belong to
 the submodel. -/
 theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hTI : T.IsIn W)
-    (hDN : D ∈ N) (hD : Table Q grid T.A (wide T.A T.W) D) (c : ℕ) {K₀ : ZFSet.{u}} (hK₀ : K₀ ∈ N)
+    (hDN : D ∈ N) (hD : Table Q natPairs T.A (wide T.A T.W) D) (c : ℕ) {K₀ : ZFSet.{u}}
+    (hK₀ : K₀ ∈ N)
     (hK₀t : Table Q ZFSet.omega T.A T.W K₀) : ∃ A ∈ W, ∃ R : ℕ → ZFSet.{u},
       (∀ K ∈ N, Table Q ZFSet.omega T.A T.W K → ∃ j, R j = K) ∧
       (∀ p a, ∀ e m : ℕ, e < c →
@@ -173,7 +174,7 @@ theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hT
       (∀ p a, ∀ j m : ℕ,
         ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat (c + j)) (zfNat m)) a) ∈ A ↔
           ZFSet.pair p (ZFSet.pair (zfNat m) a) ∈ R j) ∧
-      ∀ k, ∃ B ∈ N, Table Q grid T.A (wide T.A T.W) B ∧ ∀ p a, ∀ e m : ℕ, e < c + k →
+      ∀ k, ∃ B ∈ N, Table Q natPairs T.A (wide T.A T.W) B ∧ ∀ p a, ∀ e m : ℕ, e < c + k →
         (ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ B ↔
           ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ A) := by
   have hNW := hm.elem.1
@@ -182,7 +183,7 @@ theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hT
   have hAW := hTI.A
   have hWW := hTI.W
   have hω := omega_mem (M := W)
-  have hgW : grid ∈ W := prod_mem hω hω
+  have hgW : natPairs ∈ W := prod_mem hω hω
   have hJ := prod_mem hPW (prod_mem hω hAW)
   have hDW := hm.trans hDN
   let Tabs := ZFSet.sep (fun K ↦ TableB Q.P Q.le (ZFSet.prod Q.P (ZFSet.prod ZFSet.omega T.A))
@@ -194,12 +195,12 @@ theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hT
     (isCountableIn_of_subset hTabs hNW ZFSet.sep_subset hm.elem.2.1) ((hmT K₀).mpr ⟨hK₀, hK₀t⟩)
   choose R hRT hRl using hlT
   obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := W) Primrec.nat_add
-  have hc := nat_mem (V := W) c
-  let A := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ grid,
+  have hc := zfNat_mem (M := W) c
+  let A := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ natPairs,
     s = ZFSet.pair e m ∧ ∃ a ∈ T.A, x = ZFSet.pair p (ZFSet.pair s a) ∧
       ((e ∈ zfNat c ∧ x ∈ D) ∨ (e ∉ zfNat c ∧ ∃ j ∈ ZFSet.omega,
         ZFSet.pair (ZFSet.pair (zfNat c) j) e ∈ π ∧ ∃ K ∈ Tabs, ZFSet.pair j K ∈ l ∧
-          ZFSet.pair p (ZFSet.pair m a) ∈ K))) (ZFSet.prod Q.P (ZFSet.prod grid T.A))
+          ZFSet.pair p (ZFSet.pair m a) ∈ K))) (ZFSet.prod Q.P (ZFSet.prod natPairs T.A))
   have hA : A ∈ W := sep_mem_of_definable (by zfdef) (prod_mem hPW (prod_mem hgW hAW))
   have hmem (p a : ZFSet.{u}) (e m : ℕ) :
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ A ↔
@@ -223,7 +224,7 @@ theorem exists_all_names (hm : Model W θ N) (hQN : Has N Q) (hTm : T.Mem N) (hT
         · exact ⟨(hD.mem h1).1, (hD.mem h1).2.2⟩
         · have := ((hmT _).mp (hRT j)).2.mem h1
           exact ⟨this.1, this.2.2⟩
-      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ grid :=
+      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩
       refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1.1, ZFSet.pair_mem_prod.mpr ⟨h2, h1.2⟩⟩,
         p, h1.1, _, zfNat_mem_omega e, _, zfNat_mem_omega m, _, h2, rfl, a, h1.2, rfl, ?_⟩

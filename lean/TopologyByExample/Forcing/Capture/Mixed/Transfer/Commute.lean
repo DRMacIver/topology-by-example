@@ -1,0 +1,91 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Generic
+import TopologyByExample.Forcing.Boolean.Product.Extension
+
+/-!
+# Changing the order of a vertical forcing and a horizontal quotient
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureMixed
+
+open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
+
+open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
+  {M : CTM.{u}} {P : ForcingPoset V} {Q : ForcingPoset V} {G J : Set ZFSet.{u}}
+  {D K Z c u x z θ : ZFSet.{u}}
+
+variable {P Q : ForcingPoset M.carrier}
+
+/-- The lifted model contains the parameters of the remaining forcing. -/
+theorem Knows.quotient_data (hp : Knows P θ K) (hq : Knows Q θ K) (c : Cut P Q)
+    (hc : HasCCC M.carrier P) (hg : IsGeneric P G) :
+    (quotient c hg).P ∈ genericSubmodel P K G ∧
+      (quotient c hg).le ∈ genericSubmodel P K G := by
+  have hk := hp.lift hc hg
+  have hd : residual P Q G ∈ genericSubmodel P K G :=
+    hk.sep (hp.sub hg hq.points)
+      (PureDelta0.bex 1 (PureDelta0.ball 3 ((PureDelta0.pair_mem 0 1 5).imp
+        (PureDelta0.bex 6 ((PureDelta0.pair_mem 0 1 8).and (PureDelta0.pair_mem 0 3 8))))))
+      [genericSet P G, P.P, P.le, Q.P, Q.le]
+      (by simp [hp.filter hg, hp.sub hg hp.points, hp.sub hg hp.order,
+        hp.sub hg hq.points, hp.sub hg hq.order]) (fun _ _ ↦ Iff.rfl)
+  rw [← quotient_points c hg] at hd
+  refine ⟨hd, ?_⟩
+  have he : (quotient c hg).le = ZFSet.sep (fun x ↦ x ∈ Q.le)
+      (ZFSet.prod (quotient c hg).P (quotient c hg).P) :=
+    ZFSet.ext fun z ↦ ZFSet.mem_inter.trans ZFSet.mem_sep.symm
+  rw [he]
+  exact hk.sep (Model.prod_mem hk hd hd) (PureDelta0.mem 0 1) [Q.le]
+    (by simp [hp.sub hg hq.order]) (fun _ _ ↦ Iff.rfl)
+
+/-- The first forcing preserves the countable chain condition of the second. -/
+def Keeps (P Q : ForcingPoset M.carrier) :=
+  ∀ G, ∀ hg : IsGeneric P G, HasCCC (M.extend P hg).carrier
+    (Q.over (subset_genericExtension _ hg.one_mem))
+
+/-- Preservation of the first uncountable ordinal. -/
+def PreservesOne (P : ForcingPoset M.carrier) :=
+  ∀ G, ∀ hg : IsGeneric P G, aleph1In (M.extend P hg).carrier = aleph1In M.carrier
+
+/-- A generic over a larger universe is generic over the smaller one. -/
+theorem generic_down {P : ForcingPoset V} (hs : V ⊆ W) (hg : IsGeneric (P.over hs) G) :
+    IsGeneric P G :=
+  ⟨⟨hg.subset, hg.one_mem, hg.upward, hg.directed⟩, fun D hd hv ↦ hg.meets_dense D (hs hd) hv⟩
+
+/-- Commute the vertical extension through the horizontal quotient. -/
+theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
+    {R : ForcingPoset (M.extend P (c.generic hg)).carrier}
+    (hj : IsGeneric (R.over (W := (M.extend Q hg).carrier) (c.extension G)) J) :
+    ∃ h : IsGeneric R J,
+      IsGeneric (ForcingPoset.over (quotient c (c.generic hg))
+        (W := ((M.extend P (c.generic hg)).extend R h).carrier)
+        (subset_genericExtension R h.one_mem)) G := by
+  let U := M.extend P (c.generic hg)
+  let Z := quotient c (c.generic hg)
+  have hz := quotient_generic c hg
+  have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier :=
+    (congrArg CTM.carrier (extend_quotient c _ hz hg)).subset
+  let R' : ForcingPoset (U.extend Z hz).carrier :=
+    R.over (subset_genericExtension _ hz.one_mem)
+  have h : IsGeneric R' J :=
+    ⟨⟨hj.subset, hj.one_mem, hj.upward, hj.directed⟩, fun D hd hv ↦ hj.meets_dense D (hw hd) hv⟩
+  obtain ⟨hf, hh, -⟩ := Product.commute (Q := R) hz h
+  exact ⟨hf, hh⟩
+
+end TopologyByExample.Forcing.CaptureMixed

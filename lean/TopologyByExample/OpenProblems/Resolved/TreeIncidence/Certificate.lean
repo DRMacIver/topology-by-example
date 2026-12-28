@@ -45,8 +45,8 @@ extension by a merging tree over a model of the restricted Martin's axiom. -/
 noncomputable def ofExtension
     (h : ∀ (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
       (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set Z}
-      (hG : IsGeneric (b3SouslinTreePoset S hS hT) G),
-      Merging S → MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT) →
+      (hG : IsGeneric (souslinTreePoset S hS hT) G),
+      Merging S → MartinAxiomFor N.carrier (souslinTreePoset S hS hT) →
       In (N.extend _ hG).carrier) : ConsistentWithZFC Principle where
   sentence := jointSentence
   isSentence := joint_closed

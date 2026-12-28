@@ -6,9 +6,12 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniversalSentence
-import TopologyByExample.Forcing.Internal.HTheta
+import TopologyByExample.Forcing.Cardinals.AlephOne
+import TopologyByExample.Forcing.Cardinals.Hessenberg
+import TopologyByExample.Forcing.Cardinals.Powerset
+import TopologyByExample.Forcing.Cardinals.Unions
+import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Subsets of ω₁ as branches of a tree of size ℵ₁

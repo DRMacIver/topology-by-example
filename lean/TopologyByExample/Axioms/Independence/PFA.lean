@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Forcing.Examples.PFAModel
+public import TopologyByExample.Forcing.PreorderFilters
+public import TopologyByExample.Forcing.ProperForcingAxiom.Model
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -14,8 +15,8 @@ import Mathlib.Tactic.TypeStar
 
 The forcing library formalizes Baumgartner's Proper Forcing Axiom by the closed first-order
 sentence `pfaSentence`, equivalent in every transitive model `M` of ZFC to `PFAIn M`, and proves
-its relative consistency from a supercompact cardinal (`exists_ctm_model12_pfa_of_supercompact`
-in `TopologyByExample.Forcing.Examples.PFAModel`). Elsewhere in `TopologyByExample`, `PFA` is
+its relative consistency from a supercompact cardinal (`exists_ctm_pfa_of_supercompact`
+in `TopologyByExample.Forcing.ProperForcingAxiom.Model`). Elsewhere in `TopologyByExample`, `PFA` is
 stated via the Baumgartner–Shelah properness game as `TopologyByExample.SetTheory.PFA`
 (`TopologyByExample.Axioms.ProperForcingAxiom`).
 
@@ -35,7 +36,7 @@ and packages an explicit relative-consistency bundle `ConsistentRelativeToSuperc
 
 What these bundles certify is the relative consistency (and ZFC unprovability) of `pfaSentence`,
 not independence of Lean-level consequences of `SetTheory.PFA`
-(see `TopologyByExample.Forcing.Bridge.Basic`).
+(see `TopologyByExample.Forcing.Certificates.Basic`).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -73,11 +74,11 @@ sentence of a `ConsistentRelativeToSupercompact` bundle. -/
 theorem ConsistentRelativeToSupercompact.not_provable_not {H : Prop}
     (h : ConsistentRelativeToSupercompact H) (M : CTM.{0}) {κ : ZFSet.{0}}
     (hSC : IsSupercompactIn M.carrier κ) : ¬ Provable zfcTheory (.not h.sentence) :=
-  not_provable_not_of_exists_ctm (h.model M hSC)
+  not_provable_zfc_not_of_ctm (h.model M hSC)
 
 /-! ### Order transfers for `SetTheory.IsProper` -/
 
-private theorem isProper_of_orderIso {α β : Type*} [Preorder α] [Preorder β]
+theorem isProper_of_orderIso {α β : Type*} [Preorder α] [Preorder β]
     (e : α ≃o β) (h : IsProper α) : IsProper β := by
   intro b₀
   obtain ⟨σ, hσcnt, hσwin⟩ := h (e.symm b₀)
@@ -95,7 +96,7 @@ private theorem isProper_of_orderIso {α β : Type*} [Preorder α] [Preorder β]
   refine Set.mem_iUnion.mpr ⟨k, e.symm b, ?_, e.apply_symm_apply b⟩
   simpa [D', List.map_map, Function.comp_def] using hk
 
-private theorem isProper_withBot {P : Type*} [Preorder P] [Nonempty P] (h : IsProper P) :
+theorem isProper_withBot {P : Type*} [Preorder P] [Nonempty P] (h : IsProper P) :
     IsProper (WithBot P) := by
   intro x₀
   let p₀ : P := match x₀ with
@@ -521,138 +522,18 @@ theorem pfaIn_univ_iff : PFAIn (Set.univ : Set ZFSet.{0}) ↔ PFA := by
   rw [pfa_iff_cofinal]
   constructor
   · intro hPFA P _ hPne hPprop D hD hDκ
-    have ⟨p₀⟩ := hPne
-    by_cases hDempty : D = ∅
-    · refine ⟨{q | q ≤ p₀}, ⟨⟨p₀, le_rfl⟩, fun a ha b hb => ⟨p₀, le_rfl, ha, hb⟩,
-        fun a b hba ha => hba.trans ha⟩, fun d hd => (hDempty ▸ hd).elim⟩
-    · let D' : Set (Set (WithBot P)) := (fun d : Set P => ((↑) : P → WithBot P) '' d) '' D
-      have hD'cof : ∀ d' ∈ D', IsCofinal d' := by
-        rintro _ ⟨d, hdD, rfl⟩ x
-        cases x with
-        | bot =>
-          obtain ⟨q, hqd, _⟩ := hD d hdD p₀
-          exact ⟨(q : WithBot P), ⟨q, hqd, rfl⟩, bot_le⟩
-        | coe a =>
-          obtain ⟨q, hqd, haq⟩ := hD d hdD a
-          exact ⟨(q : WithBot P), ⟨q, hqd, rfl⟩, WithBot.coe_le_coe.mpr haq⟩
-      have hD'le : #D' ≤ Cardinal.aleph 1 := Cardinal.mk_image_le.trans hDκ
-      let poset := univPosetOfPreorder (WithBot P)
-      let eIso : WithBot P ≃o poset.Conditions :=
-        { toFun := fun a => ⟨preorderCode a, preorderCode_mem_preorderConditions a⟩
-          invFun := fun x => (mem_preorderConditions.mp x.property).choose
-          left_inv := fun a => preorderCode_injective
-            (mem_preorderConditions.mp (preorderCode_mem_preorderConditions a)).choose_spec
-          right_inv := fun x =>
-            Subtype.ext (mem_preorderConditions.mp x.property).choose_spec
-          map_rel_iff' := fun {a b} => univPosetOfPreorder_le_iff }
-      have hProper : IsProperIn (Set.univ : Set ZFSet.{0}) poset :=
-        (isProperIn_univ_iff_isProper poset).mpr
-          (isProper_of_orderIso eIso (isProper_withBot hPprop))
-      have hInj : HasInjectionIn (Set.univ : Set ZFSet.{0}) (codeFamily D')
-          (aleph1In (Set.univ : Set ZFSet.{0})) := by
-        rw [hasInjectionIn_univ_iff, card_aleph1In_univ]
-        exact (card_codeFamily_le D').trans hD'le
-      have hDense : ∀ X ∈ codeFamily D', poset.IsDense X := by
-        intro X hX
-        obtain ⟨d', hd', rfl⟩ := mem_codeFamily.mp hX
-        exact isDense_codeSet (hD'cof d' hd')
-      obtain ⟨H, -, hHP, _, hup, hdir, hmeet⟩ :=
-        hPFA poset hProper (codeFamily D') (Set.mem_univ _) hInj hDense
-      let G : Set P := {a | preorderCode (a : WithBot P) ∈ H}
-      refine ⟨G, ⟨?_, ?_, ?_⟩, fun d hdD => ?_⟩
-      · obtain ⟨d₀, hd₀D⟩ := Set.ne_empty_iff_nonempty.mp hDempty
-        obtain ⟨x, hxH, hxd₀⟩ := hmeet _ (mem_codeFamily.mpr ⟨_, ⟨d₀, hd₀D, rfl⟩, rfl⟩)
-        obtain ⟨_, ⟨a, _, rfl⟩, rfl⟩ := mem_codeSet.mp hxd₀
-        exact ⟨a, hxH⟩
-      · intro a ha b hb
-        obtain ⟨r, hrH, hra, hrb⟩ :=
-          hdir (preorderCode (a : WithBot P)) ha (preorderCode (b : WithBot P)) hb
-        obtain ⟨z, rfl⟩ := mem_preorderConditions.mp (hHP hrH)
-        cases z with
-        | bot =>
-          exact (WithBot.not_coe_le_bot a (univPosetOfPreorder_le_iff.mp hra)).elim
-        | coe c =>
-          exact ⟨c, hrH, WithBot.coe_le_coe.mp (univPosetOfPreorder_le_iff.mp hra),
-            WithBot.coe_le_coe.mp (univPosetOfPreorder_le_iff.mp hrb)⟩
-      · intro a b hba ha
-        exact hup _ ha _ (preorderCode_mem_preorderConditions (b : WithBot P))
-          (univPosetOfPreorder_le_iff.mpr (WithBot.coe_le_coe.mpr hba))
-      · obtain ⟨x, hxH, hxd⟩ := hmeet _ (mem_codeFamily.mpr ⟨_, ⟨d, hdD, rfl⟩, rfl⟩)
-        obtain ⟨_, ⟨a, had, rfl⟩, rfl⟩ := mem_codeSet.mp hxd
-        exact ⟨a, hxH, had⟩
+    let poset := univPosetOfPreorder (WithBot P)
+    have hProper : IsProperIn (Set.univ : Set ZFSet.{0}) poset :=
+      (isProperIn_univ_iff_isProper poset).mpr
+        (isProper_of_orderIso (codeIso _) (isProper_withBot hPprop))
+    exact exists_isGenericFilter_of_univ hD fun 𝒟 hc ↦ hPFA poset hProper 𝒟 (Set.mem_univ _)
+      (hasInjectionIn_univ_aleph1In (hc.trans hDκ))
   · intro hPFA poset hProper 𝒟 _ hInj hDense
     rw [hasInjectionIn_univ_iff, card_aleph1In_univ] at hInj
-    have hPprop : IsProper poset.Conditions := (isProperIn_univ_iff_isProper poset).mp hProper
-    let e : poset.Conditions ≃ Shrink.{0} poset.Conditions := equivShrink poset.Conditions
-    let : Preorder (Shrink.{0} poset.Conditions) := Preorder.lift e.symm
-    let eIso : poset.Conditions ≃o Shrink.{0} poset.Conditions :=
-      { toEquiv := e
-        map_rel_iff' := by
-          intro a b
-          change e.symm (e a) ≤ e.symm (e b) ↔ a ≤ b
-          rw [e.symm_apply_apply, e.symm_apply_apply] }
-    let mkC (x : ZFSet.{0}) (hx : x ∈ poset.P) : poset.Conditions := ⟨x, hx⟩
-    have : Nonempty (Shrink.{0} poset.Conditions) := ⟨e (mkC poset.one poset.one_mem_P)⟩
-    have hShrinkProp : IsProper (Shrink.{0} poset.Conditions) :=
-      isProper_of_orderIso eIso hPprop
-    let toSet (X : ZFSet.{0}) : Set (Shrink.{0} poset.Conditions) :=
-      {x | (e.symm x).val ∈ X}
-    let D : Set (Set (Shrink.{0} poset.Conditions)) := toSet '' (𝒟 : Set ZFSet.{0})
-    have hD_cof : ∀ d ∈ D, IsCofinal d := by
-      rintro _ ⟨X, hX𝒟, rfl⟩ x
-      obtain ⟨q, hqX, hqLe⟩ := hDense X hX𝒟 (e.symm x).val (e.symm x).property
-      refine ⟨e (mkC q hqLe.mem_left), ?_, ?_⟩
-      · change (e.symm (e (mkC q hqLe.mem_left))).val ∈ X
-        rw [e.symm_apply_apply]
-        exact hqX
-      · change e.symm x ≤ e.symm (e (mkC q hqLe.mem_left))
-        rw [e.symm_apply_apply]
-        exact hqLe
-    have hD_card : #D ≤ Cardinal.aleph 1 := by
-      have hle : Cardinal.lift.{1, 0} #D ≤ #((𝒟 : Set ZFSet.{0})) := by
-        simpa [D] using Cardinal.mk_image_le_lift (f := toSet) (s := (𝒟 : Set ZFSet.{0}))
-      have hcard : #((𝒟 : Set ZFSet.{0})) = Cardinal.lift.{1, 0} (ZFSet.card 𝒟) :=
-        ZFSet.cardinalMk_coe_sort
-      exact (Cardinal.lift_le.mp (hle.trans_eq hcard)).trans hInj
-    obtain ⟨G, ⟨⟨g, hg⟩, hdir, hlow⟩, hmeet⟩ :=
-      hPFA (Shrink.{0} poset.Conditions) hShrinkProp D hD_cof hD_card
-    have hone : e (mkC poset.one poset.one_mem_P) ∈ G := by
-      have hle : e (mkC poset.one poset.one_mem_P) ≤ g := by
-        change e.symm (e (mkC poset.one poset.one_mem_P)) ≤ e.symm g
-        rw [e.symm_apply_apply]
-        exact poset.le_one (e.symm g).val (e.symm g).property
-      exact hlow hle hg
-    refine ⟨ZFSet.sep (fun x => ∃ hx : x ∈ poset.P, e (mkC x hx) ∈ G) poset.P,
-      Set.mem_univ _, ZFSet.sep_subset, ZFSet.mem_sep.mpr ⟨poset.one_mem_P, _, hone⟩, ?_, ?_, ?_⟩
-    · intro p hp q hq hpq
-      obtain ⟨-, hpP, hpG⟩ := ZFSet.mem_sep.mp hp
-      have hle : e (mkC q hq) ≤ e (mkC p hpP) := by
-        change e.symm (e (mkC q hq)) ≤ e.symm (e (mkC p hpP))
-        rw [e.symm_apply_apply, e.symm_apply_apply]
-        exact hpq
-      exact ZFSet.mem_sep.mpr ⟨hq, hq, hlow hle hpG⟩
-    · intro p hp q hq
-      obtain ⟨-, hpP, hpG⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨-, hqP, hqG⟩ := ZFSet.mem_sep.mp hq
-      obtain ⟨z, hzG, hpz, hqz⟩ := hdir _ hpG _ hqG
-      refine ⟨(e.symm z).val, ZFSet.mem_sep.mpr ⟨(e.symm z).property, (e.symm z).property, ?_⟩,
-        ?_, ?_⟩
-      · have hmk : mkC (e.symm z).val (e.symm z).property = e.symm z := rfl
-        rw [hmk, e.apply_symm_apply]
-        exact hzG
-      · have h1 : e.symm (e (mkC p hpP)) ≤ e.symm z := hpz
-        rw [e.symm_apply_apply] at h1
-        exact h1
-      · have h2 : e.symm (e (mkC q hqP)) ≤ e.symm z := hqz
-        rw [e.symm_apply_apply] at h2
-        exact h2
-    · intro X hX
-      obtain ⟨x, hxG, hxX⟩ := hmeet (toSet X) ⟨X, hX, rfl⟩
-      have hmk : mkC (e.symm x).val (e.symm x).property = e.symm x := rfl
-      refine ⟨(e.symm x).val,
-        ZFSet.mem_sep.mpr ⟨(e.symm x).property, (e.symm x).property, ?_⟩, hxX⟩
-      rw [hmk, e.apply_symm_apply]
-      exact hxG
+    obtain ⟨S, _, _, ⟨E⟩⟩ := exists_small_orderIso poset
+    exact exists_filter_univ_of_orderIso E hDense fun D hD hc ↦ hPFA S
+      (isProper_of_orderIso E ((isProperIn_univ_iff_isProper poset).mp hProper)) D hD
+      (hc.trans hInj)
 
 /-- The sentence `pfaSentence`, read in the universe `ZFSet.{0}`, says
 `TopologyByExample.SetTheory.PFA`. -/
@@ -668,13 +549,13 @@ def pfaConsistentRelativeToSupercompact : ConsistentRelativeToSupercompact PFA w
   isSentence := isSentence_pfaSentence
   faithful := satisfies_pfaSentence_univ_iff
   model := fun M _ hSC =>
-    let ⟨M₁₂, _, hSat, _⟩ := exists_ctm_model12_pfa_of_supercompact M hSC
+    let ⟨M₁₂, _, hSat, _⟩ := exists_ctm_pfa_of_supercompact M hSC
     ⟨M₁₂, hSat⟩
 
 /-- **Unprovability of `PFA` in ZFC**: Model 1 (`L` / `CH`) refutes `pfaSentence` because `PFA`
 implies `MA(ℵ₁)`, which refutes `CH`. -/
 theorem exists_ctm_not_pfa : ∃ M : CTM.{0}, ¬ Satisfies M.carrier pfaSentence := by
-  obtain ⟨M, hCH, -⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, -⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, fun hSat => chIn_implies_not_martinAxiomAleph1In hCH
     (pfaIn_implies_martinAxiomAleph1In (satisfies_pfaSentence.mp hSat))⟩
 
@@ -693,7 +574,7 @@ def sequenceClosureModel : ConsistentRelativeToSupercompact
   model := by
     intro M κ hκ
     obtain ⟨N, _, hp, _, ho, _, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
+      exists_ctm_pfa_of_supercompact M hκ
     have : TransitiveModel N.carrier := N.model
     exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht,
       satisfies_ocaAleph1Sentence.mpr ho⟩
@@ -713,7 +594,7 @@ def weakSeparationModel : ConsistentRelativeToSupercompact
   model := by
     intro M κ hκ
     obtain ⟨N, _, hp, _, _, _, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
+      exists_ctm_pfa_of_supercompact M hκ
     have : TransitiveModel N.carrier := N.model
     exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht⟩
 

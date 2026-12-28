@@ -5,8 +5,32 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Combinatorics.ClosingChain
+public import TopologyByExample.Forcing.Definability.PureToDefinable
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
+public import TopologyByExample.Forcing.Iteration.CS.Cofinal
+public import TopologyByExample.Forcing.Iteration.CS.ExtensionProperty
+public import TopologyByExample.Forcing.Iteration.CS.KappaCC
+public import TopologyByExample.Forcing.Iteration.CS.LimitStep
+public import TopologyByExample.Forcing.Iteration.CS.Poset
+public import TopologyByExample.Forcing.Iteration.CS.Proper
+public import TopologyByExample.Forcing.Iteration.CS.Recursion
+public import TopologyByExample.Forcing.Iteration.CS.Reflect
+public import TopologyByExample.Forcing.Iteration.CS.Restrict
+public import TopologyByExample.Forcing.Iteration.CS.SubmodelNames
+public import TopologyByExample.Forcing.Iteration.CS.Successor
+public import TopologyByExample.Forcing.Iteration.MixNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.CanonicalNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.Generic
+public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
+public import TopologyByExample.Forcing.Iteration.TwoStep.Proper
+public import TopologyByExample.Forcing.Preservation.KappaCC
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
+public import TopologyByExample.Forcing.Proper.HThetaExtension
+public import TopologyByExample.Forcing.Proper.HThetaTruth
+public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
+public import TopologyByExample.Forcing.Proper.SkolemHullFamily
 import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
@@ -107,7 +131,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
   let Pα := csIterPoset M spec hα
   obtain ⟨hP₁N, hLe₁N, hPow₁H⟩ :=
     csIter_reflect_stage spec hθM hθReg hα hPowαH hEl hPαN hLeαN hβ₁In hβ₁α hβ₁I.1
-  -- 1. Build `p₀' ∈ N` evaluating to `restrict (val G p₀) β₁`, apply IH to `β₁`!
+  -- 1. Build `p₀' ∈ N` evaluating to `restrict (val G p₀) β₁`, apply IH to `β₁`.
   obtain ⟨p₀', hp₀'N, hp₀'Name, hp₀'Val⟩ := csIter_restrict_name_in_submodel spec hθM hθReg hWθ hα
     hPowαH hEl hPαN hLeαN hβ₀In hβ₀α hβ₀I.1 hβ₁I.1 hp₀N hp₀Name
   have hFM' : CSIterForcesMemP M spec hβ₀In hβ₁In r₀ p₀' := fun G hG hr₀G => by
@@ -116,7 +140,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
     exact ⟨csIterP_restrict_mem spec (hαOrd.mem hβ₁I.2) hβ₁M hαM hvP, hvR⟩
   obtain ⟨r₁, hr₁P, hr₁R, hr₁Gen, hW₁, hr₁CL⟩ := hIH1 hPow₁H hP₁N hLe₁N hβ₀In hβ₀β₁
     hβ₀I.1 hr₀P hr₀Gen hW₀ hp₀'N hp₀'Name hFM'
-  -- 2. `r₁` forces `restrict (val (G' ∩ P₀) p₀) β₁ ∈ G'` via `csIter_forces_mem_G_of_coord_le`!
+  -- 2. `r₁` forces `restrict (val (G' ∩ P₀) p₀) β₁ ∈ G'` via `csIter_forces_mem_G_of_coord_le`.
   have hr₁Force : ∀ (G' : Set ZFSet.{u}), IsGeneric P₁ G' → r₁ ∈ G' →
       let Gβ := { p | p ∈ P₀.P ∧ p ∈ G' }
       val Gβ p₀ ∈ Pα.P ∧ restrict (val Gβ p₀) β₁ ∈ G' := by
@@ -132,7 +156,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
       ((mem_heredCardLtIn hθM hθReg.1).mp (hEl.2.2.1 hp₀'N)).1 hp₀'Name
       (hr₁R.symm ▸ hFM') hr₁CL hG' hr₁G'
     rw [hp₀'Val Gβ hGβ hvP] at hv'G; exact ⟨hvP, hv'G⟩
-  -- 3. Build `p₁ ∈ N` via `csIter_dense_extension_name_in_submodel`!
+  -- 3. Build `p₁ ∈ N` via `csIter_dense_extension_name_in_submodel`.
   obtain ⟨p₁, hp₁N, hp₁Name, hp₁Spec⟩ := csIter_dense_extension_name_in_submodel spec hθM hθReg hWθ
     hα hPowαH hEl hPαN hLeαN hβ₀In hβ₁In hβ₀β₁ hβ₁α hβ₀I.1 hβ₁I.1 hDI.1 hDI.2.1 hDI.2.2
     hp₀N hp₀Name hr₁Force
@@ -145,7 +169,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
   have hp₀'M := ((mem_heredCardLtIn hθM hθReg.1).mp (hEl.2.2.1 hp₀'N)).1
   have hDM := ((mem_heredCardLtIn hθM hθReg.1).mp (hEl.2.2.1 hDI.1)).1
   have h0M : (∅ : ZFSet.{u}) ∈ M.carrier := TransitiveModel.empty_mem M.carrier
-  -- 4. Package into `CSIterLimitStep`!
+  -- 4. Package into `CSIterLimitStep`.
   have hGraph0 : ZFSet.pair β₀ (ZFSet.pair P₀.P P₀.le) ∈ csIterGraph M spec :=
     (pair_mem_wfRecGraph_csIter spec).mpr ⟨hβ₀In, rfl, rfl⟩
   have hGraph1 : ZFSet.pair β₁ (ZFSet.pair P₁.P P₁.le) ∈ csIterGraph M spec :=
@@ -199,7 +223,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
       hp₁M hp₁Name (hr₁R.symm ▸ hFM₀)).mp hFD
 
 /-- The limit step of the extension theorem. -/
-private theorem limit_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem limit_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N W α : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (h1θ : aleph1In M.carrier ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))

@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.RandomModel
-public import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.BorelConjecture.CodedFunctions
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # New reals and old closed sets in extensions without unbounded reals
@@ -30,7 +27,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -55,30 +52,30 @@ def Reads (H y x : ZFSet.{u}) : Prop :=
   ∀ s ∈ rndBinSeqs, s ⊆ y → ∀ t ∈ rndBinSeqs, ZFSet.pair s t ∈ H → t ⊆ x
 
 /-- Every function from `ω` to `ω` in `N` is everywhere below one in `M`. -/
-private def Bounds (M N : Set ZFSet.{u}) : Prop :=
+def Bounds (M N : Set ZFSet.{u}) : Prop :=
   ∀ a : ℕ → ℕ, BorelIn.code.{u} a ∈ N → ∃ b : ℕ → ℕ, BorelIn.code.{u} b ∈ M ∧ ∀ n, a n ≤ b n
 
-private theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
+theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ n : ℕ, dom s = zfNat n ∧ ZFSet.IsFunc (zfNat n) (zfNat 2) s := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   exact ⟨n, dom_eq_of_isFunc hf, hf⟩
 
-private theorem dom_str {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
-    (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (str x n) = zfNat n :=
+theorem dom_initSeg {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
+    (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (initSeg x n) = zfNat n :=
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp
     (restrict_mem_rndLevel_of_cantor (mem_cantorRealsIn.mp hx).2 n))
 
-private theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n : ℕ}
+theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n : ℕ}
     (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) (hd : dom s = zfNat n) :
-    s = str x n := by
-  rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h, hd, str]
+    s = initSeg x n := by
+  rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h, hd, initSeg]
 
 /-- A string is the restriction of each longer string. -/
-private theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
+theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
     (h : s ⊆ t) : s = restrict t (dom s) := by
-  obtain ⟨n, hn, hf⟩ := exists_dom hs
-  obtain ⟨m, hm, hg⟩ := exists_dom ht
+  obtain ⟨n, hn, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
+  obtain ⟨m, hm, hg⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   refine ZFSet.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ ?_⟩
   · obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     exact pair_mem_restrict.mpr ⟨h hp, hn ▸ hi⟩
@@ -86,28 +83,17 @@ private theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t �
     obtain ⟨c, hc⟩ := mem_dom.mp hi
     rwa [(isFunction_of_isFunc hg).2 _ _ _ hp (h hc)]
 
-private theorem restrict_mem {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs) (hm : m ∈ ZFSet.omega)
-    (h : m ⊆ dom t) : restrict t m ∈ rndBinSeqs := rndBinSeqs_isPrunedTree.1.2 t ht m hm h
-
-private theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
-  refine ⟨fun h ↦ ⟨h.1, fun s hs m hm hd ↦ h.2 s hs _ (restrict_mem (h.1 hs) hm hd)
+theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
+  refine ⟨fun h ↦ ⟨h.1, fun s hs m hm hd ↦ h.2 s hs _ (restrict_mem_rndBinSeqs (h.1 hs) hm hd)
     fun p hp ↦ (mem_restrict.mp hp).1⟩, fun h ↦ ⟨h.1, fun t ht s hs hst ↦ ?_⟩⟩
-  obtain ⟨n, hn, -⟩ := exists_dom hs
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   rw [eq_restrict hs (h.1 ht) hst]
   refine h.2 t ht _ (hn ▸ zfNat_mem_omega n) fun i hi ↦ ?_
   obtain ⟨b, hb⟩ := mem_dom.mp hi
   exact mem_dom.mpr ⟨b, hst hb⟩
 
-private theorem dom_restrict {t : ZFSet.{u}} {m n : ℕ} (hd : dom t = zfNat n) (h : m ≤ n) :
-    dom (restrict t (zfNat m)) = zfNat m := by
-  refine ZFSet.ext fun i ↦ ⟨fun hi ↦ ?_, fun hi ↦ ?_⟩
-  · obtain ⟨b, hb⟩ := mem_dom.mp hi
-    exact (pair_mem_restrict.mp hb).2
-  · obtain ⟨b, hb⟩ := mem_dom.mp (hd ▸ zfNat_subset_iff.mpr h hi)
-    exact mem_dom.mpr ⟨b, pair_mem_restrict.mpr ⟨hb, hi⟩⟩
-
-private theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
-    (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, str x n ∉ T := by
+theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
+    (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, initSeg x n ∉ T := by
   rw [inTreeBody_iff_restrict (mem_cantorRealsIn.mp hx).2, not_forall]
   exact Iff.rfl
 
@@ -126,7 +112,7 @@ section Models
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
 
-private theorem bounds_of_eventually
+theorem bounds_of_eventually
     (h : ∀ g ∈ omegaFunsIn N, ∃ f ∈ omegaFunsIn M, EventuallyLe g f) : Bounds M N := by
   intro a ha
   obtain ⟨f, hf, k, hk, hle⟩ := h _ (code_mem_iff.mpr ha)
@@ -144,7 +130,7 @@ private theorem bounds_of_eventually
     exact (h.toDefinable2 (M := M) [zfNat c, ZFSet.omega, BorelIn.code b]
       (by simp [omega_mem (M := M), hb, hcM])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (n m : ℕ) : P (zfNat n) (zfNat m) ↔ c ≤ m ∧ b n ≤ m := by
-    simp only [P, forall_omega, pair_code, zfNat_subset_iff]
+    simp only [P, forall_mem_omega, pair_code, zfNat_subset_iff]
     exact and_congr_right fun _ ↦ ⟨fun h ↦ h _ rfl, fun h _ he ↦ he ▸ h⟩
   obtain ⟨d, hd, hds⟩ := choose_fun hP fun n ↦
     ⟨max c (b n), (hPn _ _).mpr ⟨le_max_left _ _, le_max_right _ _⟩⟩
@@ -158,7 +144,7 @@ private theorem bounds_of_eventually
 
 /-- If a real avoids countably many old closed sets, some old closed set contains it and is
 disjoint from all of them. -/
-private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M)
+theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M)
     (hc : IsCountableIn M 𝒜) (hd : ∀ A ∈ 𝒜, Down A) (hx : x ∈ cantorRealsIn N)
     (hxA : ∀ A ∈ 𝒜, ¬ InTreeBody x A) :
     ∃ K ∈ M, Down K ∧ InTreeBody x K ∧ ∀ A ∈ 𝒜, Apart K A := by
@@ -172,7 +158,7 @@ private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ A ∈ ρ 2, ZFSet.pair A (ρ 0) ∈ ρ 3 →
         ∃ s ∈ ρ 4, s ⊆ ρ 5 ∧ dom s = ρ 1 ∧ s ∉ A) :=
       PureDelta0.ball 2 ((PureDelta0.pair_mem 0 1 4).imp (PureDelta0.bex 5
-        ((PureDelta0.subset 0 7).and ((rnd_pureDelta0_domEq 0 3).and (PureDelta0.mem 0 1).not))))
+        ((PureDelta0.subset 0 7).and ((pureDelta0_dom_eq 0 3).and (PureDelta0.mem 0 1).not))))
     exact (h.toDefinable2 (M := N) [𝒜, e, rndBinSeqs, x]
       (by simp [hs h𝒜, hs he, hs hB, hxN])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨a, ha, has⟩ := choose_fun hP fun k ↦ by
@@ -181,7 +167,7 @@ private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{
       obtain ⟨n, hn⟩ := (not_inTreeBody hx).mp (hxA A hA)
       refine ⟨n, fun A' hA' hk' ↦ ?_⟩
       rw [hri A' hA' A hA (((hr _ hA' _).mp hk').trans ((hr _ hA _).mp hk).symm)]
-      exact ⟨_, str_mem hx n, str_subset, dom_str hx n, hn⟩
+      exact ⟨_, initSeg_mem hx n, initSeg_subset, dom_initSeg hx n, hn⟩
     · exact ⟨0, fun A hA hk ↦ (h ⟨A, hA, hk⟩).elim⟩
   obtain ⟨b, hbM, hab⟩ := hb a ha
   let Q (t : ZFSet.{u}) := ∀ A ∈ 𝒜, ∀ k ∈ ZFSet.omega, ZFSet.pair A k ∈ e →
@@ -191,7 +177,7 @@ private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{
         ∀ l ∈ ρ 2, ZFSet.pair k l ∈ ρ 4 → ∀ s ∈ ρ 5, s ⊆ ρ 0 → dom s = l → s ∉ A) :=
       PureDelta0.ball 1 (PureDelta0.ball 3 ((PureDelta0.pair_mem 1 0 5).imp
         (PureDelta0.ball 4 ((PureDelta0.pair_mem 1 0 7).imp (PureDelta0.ball 8
-          ((PureDelta0.subset 0 4).imp ((rnd_pureDelta0_domEq 0 1).imp
+          ((PureDelta0.subset 0 4).imp ((pureDelta0_dom_eq 0 1).imp
             (PureDelta0.mem 0 3).not)))))))
     exact (h.toDefinable1 (M := M) [𝒜, ZFSet.omega, e, BorelIn.code b, rndBinSeqs]
       (by simp [omega_mem (M := M), h𝒜, he, hB, hbM])).of_iff fun _ _ ↦ Iff.rfl
@@ -208,20 +194,20 @@ private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{
   obtain ⟨s', hs', hsx', hd', hnA⟩ := has k A hA hAk
   refine hnA ((hd A hA).2 s hsA s' hs' ?_)
   rw [eq_str_dom hx hsB (fun p hp ↦ htx (hst hp)) hsl, eq_str_dom hx hs' hsx' hd']
-  exact str_mono (hab k)
+  exact initSeg_mono (hab k)
 
 /-- If the values of `x` are decided by the membership of `y` in countably many old closed sets,
 some old relation between strings reads `x` from `y`. -/
-private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
+theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn N) (hy : y ∈ cantorRealsIn N) (hZ : Z ∈ M)
     (h1 : ∀ n : ℕ, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (zfNat n) b ∈ x → ∃ k : ℕ, ∀ l : ℕ,
-      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l)) ∈ Z)
+      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l)) ∈ Z)
     (h2 : ∀ n : ℕ, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (zfNat n) b ∉ x → ∀ k : ℕ, ∃ l : ℕ, ∀ l' ≥ l,
-      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l')) ∉ Z) :
+      ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l')) ∉ Z) :
     ∃ H ∈ powersetIn M (ZFSet.prod rndBinSeqs rndBinSeqs), Reads H y x := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2M : zfNat.{u} 2 ∈ M := two_mem
+  have h2M : zfNat.{u} 2 ∈ M := zfNat_two_mem
   have hxN := (mem_cantorRealsIn.mp hx).1
   have hyN := (mem_cantorRealsIn.mp hy).1
   have hxf := (mem_cantorRealsIn.mp hx).2
@@ -238,7 +224,7 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
     obtain ⟨b, hbx, hbu⟩ := hxf.2 _ (zfNat_mem_omega n)
     obtain ⟨k, hk⟩ := h1 n b (ZFSet.pair_mem_prod.mp (hxf.1 hbx)).2 hbx
     refine ⟨k, fun b' _ hb' s hsB hsy ↦ ?_⟩
-    obtain ⟨l, rfl⟩ := eq_str hy hsB hsy
+    obtain ⟨l, rfl⟩ := eq_initSeg hy hsB hsy
     exact hbu b' hb' ▸ hk l
   obtain ⟨g, hg, hag⟩ := hb a ha
   let P' (n l : ZFSet.{u}) := ∀ b ∈ zfNat 2, ZFSet.pair n b ∉ x → ∀ k ∈ ZFSet.omega,
@@ -258,7 +244,8 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
       (by simp [hs h2M, hs hB, hxN, hyN, hs hZ, hs hW, hs hg])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨a', ha', has'⟩ := choose_fun hP' fun n ↦ by
     have h (b : ZFSet.{u}) : ∃ l : ℕ, b ∈ zfNat 2 → ZFSet.pair (zfNat n) b ∉ x → ∀ k ≤ g n,
-        ∀ l' ≥ l, ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l')) ∉ Z := by
+        ∀ l' ≥ l,
+          ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (initSeg y l')) ∉ Z := by
       by_cases hb : b ∈ zfNat 2 ∧ ZFSet.pair (zfNat n) b ∉ x
       · choose l hl using h2 n b hb.1 hb.2
         exact ⟨(Finset.range (g n + 1)).sup l, fun _ _ k hk l' hl' ↦ hl k l'
@@ -269,8 +256,8 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain rfl := pair_code.mp hnm
-    obtain ⟨l', rfl⟩ := eq_str hy hsB hsy
-    rw [dom_str hy, zfNat_subset_iff] at hls
+    obtain ⟨l', rfl⟩ := eq_initSeg hy hsB hsy
+    rw [dom_initSeg hy, zfNat_subset_iff] at hls
     refine hl b hb hbx k (zfNat_subset_iff.mp hkm) l' (le_trans ?_ hls)
     rcases eq_zero_or_one_of_mem_two hb with rfl | rfl
     · exact le_max_left _ _
@@ -299,22 +286,22 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hs', ht', h⟩
   refine ⟨ZFSet.pairSep Q rndBinSeqs rndBinSeqs, (mem_powersetIn (prod_mem hB hB)).mpr
-    ⟨pairSep_mem hQ hB hB, fun p hp ↦ ?_⟩, forall_omega.mpr fun n ↦ ?_, ?_⟩
+    ⟨pairSep_mem hQ hB hB, fun p hp ↦ ?_⟩, forall_mem_omega.mpr fun n ↦ ?_, ?_⟩
   · obtain ⟨s, hsB, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨hsB, ht⟩
   · let l := (Finset.range n).sup g'
-    refine ⟨str y l, str_mem hy l, str_subset, str x n, str_mem hx n, dom_str hx n,
-      hH.mpr ⟨str_mem hy l, str_mem hx n, fun i _ b hb hib ↦ ?_⟩⟩
+    refine ⟨initSeg y l, initSeg_mem hy l, initSeg_subset, initSeg x n, initSeg_mem hx n,
+      dom_initSeg hx n, hH.mpr ⟨initSeg_mem hy l, initSeg_mem hx n, fun i _ b hb hib ↦ ?_⟩⟩
     obtain ⟨hib, hin⟩ := pair_mem_restrict.mp hib
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hin)
     refine ⟨zfNat (a i), zfNat_mem_omega _, zfNat (g i), zfNat_mem_omega _, pair_code.mpr rfl,
       zfNat_subset_iff.mpr (hag i), zfNat (g' i), zfNat_mem_omega _, pair_code.mpr rfl, ?_,
-      has i b hb hib _ (str_mem hy l) str_subset⟩
-    rw [dom_str hy]
+      has i b hb hib _ (initSeg_mem hy l) initSeg_subset⟩
+    rw [dom_initSeg hy]
     exact zfNat_subset_iff.mpr
       (Finset.le_sup (f := g') (Finset.mem_range.mpr (zfNat_mem_iff.mp hin)))
   · intro s hsB hsy t htB hst p hp
-    obtain ⟨m, -, hf⟩ := exists_dom htB
+    obtain ⟨m, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs htB
     obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi)
     obtain ⟨k, hk, m', hm', hg1, hkm, l, hl, hg2, hls, hz⟩ :=

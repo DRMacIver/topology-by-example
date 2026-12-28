@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Fusion
+
+/-!
+# Testing a fused condition by its late projections
+
+One can recompute the projections in a larger universe without
+needing any new threads there. The old points still detect the order.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureThreads
+
+open TransitiveModel CaptureCuts
+
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q R : ForcingPoset V}
+  {D e l m n p r u v x y : ZFSet.{u}}
+
+/-- At a single cut inclusion of projections transfers compatibility
+with every condition belonging to that cut. -/
+theorem compat_of_subset (h : Cut Q R) (hp : p ∈ Q.P)
+    (hs : shadow Q R x ⊆ shadow Q R y) (hx : R.Compat p x) : R.Compat p y := by
+  obtain ⟨r, hr, hv⟩ := (over_shadow h hp).mpr hx
+  exact (over_shadow h hp).mp ⟨_, hs hr, hv⟩
+
+/-- Compare at any cofinal family of cuts. -/
+theorem Detected.compare (h : Detected P R) (hx : x ∈ R.P) (hy : y ∈ R.P)
+    (hs : ∀ p ∈ P.P, ∃ Q, Cut Q R ∧ p ∈ Q.P ∧ shadow Q R x ⊆ shadow Q R y) :
+    R.Le x y := by
+  refine h.test hx hy fun p hp hv ↦ ?_
+  obtain ⟨_, e, hq, he⟩ := hs _ hp
+  exact compat_of_subset e hq he hv
+
+/-- Each old condition occurs after every specified index of the schedule. -/
+theorem Schedule.eventually {U : ℕ → ForcingPoset V} {v : ℕ → ZFSet.{u}}
+    (h : Schedule P D U v) (s : System P D) (hp : p ∈ P.P) (m : ℕ) :
+    ∃ n, m ≤ n ∧ p ∈ (U n).P := by
+  obtain ⟨Q, he, hq⟩ := s.bounded _ hp
+  obtain ⟨l, e⟩ := h.cofinal _ he
+  exact ⟨max m l, le_max_left _ _, (h.mono (le_max_right _ _)).sub (e.sub hq)⟩
+
+end TopologyByExample.Forcing.CaptureThreads

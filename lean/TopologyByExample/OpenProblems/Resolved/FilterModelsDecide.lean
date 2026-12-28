@@ -45,10 +45,13 @@ theorem wide_split {𝒜 : Set (Set ℕ)} {Z X Y : Set (Finset ℕ)} (hw : Wide 
         fun ⟨x, hx, hxz⟩ ↦ ⟨x, ⟨hx, fun a ha ↦ hz.2 a (hxz ha)⟩, hxz⟩
     have hr (W : Set (Finset ℕ)) (hb : Big {z | (∃ y ∈ inside Z B, y ⊆ z) ∧
         ∃ x ∈ {x ∈ W | ∀ a ∈ x, a ∈ B}, x ⊆ z}) : Pos (meet Z W) B := by
-      refine Big.of_refine hb (fun z ⟨⟨y, hy, hyz⟩, x, hx, hxz⟩ ↦ ⟨z.filter (· ∈ B), ⟨⟨⟨y, hy.1,
-        fun a ha ↦ Finset.mem_filter.mpr ⟨hyz ha, hy.2 a ha⟩⟩, x, hx.1,
-        fun a ha ↦ Finset.mem_filter.mpr ⟨hxz ha, hx.2 a ha⟩⟩,
-        fun a ha ↦ (Finset.mem_filter.mp ha).2⟩, Finset.filter_subset _ _⟩) fun z hz ↦ ?_
+      have hZ : Refine {z | (∃ y ∈ inside Z B, y ⊆ z) ∧ ∃ x ∈ {x ∈ W | ∀ a ∈ x, a ∈ B}, x ⊆ z}
+          (inside (meet Z W) B) := fun z ⟨⟨y, hy, hyz⟩, x, hx, hxz⟩ ↦
+        ⟨z.filter (· ∈ B), ⟨⟨⟨y, hy.1,
+          fun a ha ↦ Finset.mem_filter.mpr ⟨hyz ha, hy.2 a ha⟩⟩, x, hx.1,
+          fun a ha ↦ Finset.mem_filter.mpr ⟨hxz ha, hx.2 a ha⟩⟩,
+          fun a ha ↦ (Finset.mem_filter.mp ha).2⟩, Finset.filter_subset _ _⟩
+      refine Big.of_refine hb hZ fun z hz ↦ ?_
       obtain ⟨⟨y, hy, hyz⟩, -⟩ := hz.1
       exact (hne y hy).mono hyz
     exact hs.imp (hr X) (hr Y)

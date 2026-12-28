@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Mix
 public import TopologyByExample.Forcing.NoNewReals.Base
-public import TopologyByExample.Forcing.PPoint.LimitReflect
-import all TopologyByExample.Forcing.Iteration.MixFunction
 
 /-!
 # Mixing conditions with control in both directions

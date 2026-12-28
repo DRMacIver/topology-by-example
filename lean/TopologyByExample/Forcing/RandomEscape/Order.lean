@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
+public import TopologyByExample.Forcing.RandomEscape.Total
 import TopologyByExample.Forcing.RandomEscape.Transfer
 
 /-!

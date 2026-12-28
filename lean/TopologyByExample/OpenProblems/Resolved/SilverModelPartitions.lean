@@ -8,8 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.SilverModelArithmetic
 public import TopologyByExample.OpenProblems.Resolved.SilverModelReals
 public import TopologyByExample.Forcing.PPoint.Basic
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # P-points and partitions by initial counts
@@ -52,7 +51,7 @@ def parts (r : Set ℕ) := triples.{u} fun n k a ↦ tally r k % modulus n = a
 /-- The sequence of partitions belongs to every transitive model containing the real. -/
 theorem parts_mem {r : Set ℕ} (hr : r ∈ reals M) : parts.{u} r ∈ M := by
   have h := arithClosed_reals (V := M)
-  have ht : Ar (reals M) (At (tally r)) := graph_tally h (MeasuredQSet.ar_mem hr)
+  have ht : Ar (reals M) (At (tally r)) := graph_tally h (RandomGuess.ar_mem hr)
   have ha : Ar (reals M) fun p : ℕ × ℕ × ℕ ↦ ∃ v : ℕ, At (tally r) (p.2.1, v) ∧
       v % modulus p.1 = p.2.2 := by arith h [ht, Primrec.nat_mod, prim_modulus]
   exact triples_mem (ha.of_iff fun p ↦ by simp [At])

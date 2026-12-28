@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.TreePoset.Poset
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -30,20 +30,6 @@ open TransitiveModel PPointLimit
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {T x y c s A B θ K : ZFSet.{u}}
 
-/-- The submodel is closed under products. -/
-theorem model_prod_mem (h : Model V θ K) (hA : A ∈ K) (hB : B ∈ K) : ZFSet.prod A B ∈ K := by
-  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ z ∈ ρ 0, ∃ x ∈ ρ 1, ∃ y ∈ ρ 2,
-      z = ZFSet.pair x y) ∧ ∀ x ∈ ρ 1, ∀ y ∈ ρ 2, ZFSet.pair x y ∈ ρ 0) :=
-    (PureDelta0.ball 0 (.bex 2 (.bex 4 (PureDelta0.isPair 1 0 2)))).and
-      (.ball 1 (.ball 3 (PureDelta0.pair_mem 1 0 2)))
-  refine h.of_unique (prod_mem_heredCardLtIn h.mem h.regular h.omega (h.hered hA) (h.hered hB))
-    hR [A, B] (by simp [hA, hB]) ⟨A, hA⟩ fun P _ ↦ ⟨fun ⟨h₁, h₂⟩ ↦ ?_, ?_⟩
-  · ext z
-    rw [ZFSet.mem_prod]
-    exact ⟨h₁ z, fun ⟨x, hx, y, hy, he⟩ ↦ he ▸ h₂ x hx y hy⟩
-  · rintro rfl
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩
-
 /-- The nodes are the elements of the members of the promises of the conditions. -/
 theorem mem_nodes_iff : c ∈ nodes V ↔ ∃ p ∈ conds V, ∃ a F, p = ZFSet.pair a F ∧
     ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s := by
@@ -65,17 +51,20 @@ theorem pureDelta0_nodes (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} �
     p = ZFSet.pair a F ∧ ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ ρ i ∈ s) :=
   .bex j (.bex_pair 0 (.bex 0 (.bex 0 (.bex_pair 0 (PureDelta0.mem (i + 7) 0)))))
 
-/-- A submodel containing the poset contains the set of nodes. -/
-theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K := by
+/-- A submodel which contains a set of conditions containing every node contains the set of
+nodes. -/
+theorem model_nodes_mem_of_iff {C : ZFSet.{u}} (h : Model V θ K) (hP : C ∈ K)
+    (hC : ∀ c, c ∈ nodes V ↔ ∃ p ∈ C, ∃ a F, p = ZFSet.pair a F ∧
+      ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s) : nodes V ∈ K := by
   let U (x : ZFSet.{u}) := ZFSet.sUnion x
   have hU {x} (hx : x ∈ K) : U x ∈ K := h.sUnion_mem hx
   have hm := h.sep (hU (hU (hU (hU (hU (hU (hU hP))))))) (P := (· ∈ nodes V)) (pureDelta0_nodes 0 1)
-    [conds V] (by simpa using hP) fun _ _ ↦ mem_nodes_iff.symm
+    [C] (by simpa using hP) fun c _ ↦ (hC c).symm
   convert hm using 1
   ext c
   rw [ZFSet.mem_sep]
   refine ⟨fun h ↦ ⟨?_, h⟩, fun h ↦ h.2⟩
-  obtain ⟨p, hp, a, F, rfl, Z, hF, z, hz, β, s, rfl, hc⟩ := mem_nodes_iff.mp h
+  obtain ⟨p, hp, a, F, rfl, Z, hF, z, hz, β, s, rfl, hc⟩ := (hC c).mp h
   have hr (a b : ZFSet.{u}) : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by
     rw [ZFSet.pair]; exact ZFSet.mem_pair.mpr (.inr rfl)
   have h2 (a b : ZFSet.{u}) : b ∈ ({a, b} : ZFSet.{u}) := ZFSet.mem_pair.mpr (.inr rfl)
@@ -83,8 +72,12 @@ theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K 
     ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_,
       ZFSet.mem_sUnion.mpr ⟨_, hp, hr _ _⟩, h2 _ _⟩, hF⟩, hz⟩, hr _ _⟩, h2 _ _⟩, hc⟩
 
+/-- A submodel containing the poset contains the set of nodes. -/
+theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K :=
+  model_nodes_mem_of_iff h hP fun _ ↦ mem_nodes_iff
+
 /-- A submodel containing a set contains the set of its finite subsets. -/
-theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn V A ∈ K := by
+theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : finSubsetsIn V A ∈ K := by
   have hAV := h.trans hA
   have hAH := h.hered hA
   have hH := heredCardLtIn_isTransitive h.mem h.regular.1
@@ -94,9 +87,9 @@ theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn 
     refine h.of_unique hS (pureDelta0_isFinSeqs 1 2 0) [ZFSet.omega, A] (by simp [hw, hA]) ⟨A, hA⟩
       fun x _ ↦ ?_
     exact isFinSeqs_iff
-  have hsur := hasSurjectionIn_finSeqs_nsvFinSubsetsIn hAV
-  have hFV : b3FinSubsetsIn V A ∈ V := b3FinSubsetsIn_mem hAV
-  have hmem {E} : E ∈ b3FinSubsetsIn V A ↔ ∃ t ∈ finSeqs A, E = ran t := by
+  have hsur := hasSurjectionIn_finSeqs_finSubsetsIn hAV
+  have hFV : finSubsetsIn V A ∈ V := finSubsetsIn_mem hAV
+  have hmem {E} : E ∈ finSubsetsIn V A ↔ ∃ t ∈ finSeqs A, E = ran t := by
     constructor
     · intro hE
       obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hAV).mp hE
@@ -108,7 +101,7 @@ theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn 
       obtain ⟨n, -, hf⟩ := mem_finSeqs.mp ht
       obtain ⟨i, hi⟩ := mem_ran.mp hx
       exact (ZFSet.pair_mem_prod.mp (hf.1 hi)).2
-  have hFH : b3FinSubsetsIn V A ∈ heredCardLtIn V θ := by
+  have hFH : finSubsetsIn V A ∈ heredCardLtIn V θ := by
     refine mem_heredCardLtIn_of_subset h.mem h.regular h.omega hFV (fun E hE ↦ ?_) ?_
     · exact subset_mem_heredCardLtIn_of_mem h.mem h.regular.1 (trans hFV hE) hAH
         ((mem_finSubsetsIn_iff hAV).mp hE).1

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
-public import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.TestSystems.Merge
 
 /-!
 # Merging lists of strings
@@ -31,32 +31,8 @@ open scoped ENNReal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- An arithmetical relation between natural numbers is a set of the model. -/
-private theorem exists_rel {R : ℕ → ℕ → Prop} (hR : Ar (reals V) fun p : ℕ × ℕ ↦ R p.1 p.2) :
-    ∃ O ∈ V, ∀ x y, ZFSet.pair x y ∈ O ↔ ∃ a b : ℕ, x = zfNat a ∧ y = zfNat b ∧ R a b := by
-  have hω := omega_mem (M := V)
-  have hA := arithClosed_reals (V := V)
-  have hS : natSet.{u} {n | R n.unpair.1 n.unpair.2} ∈ V := by
-    have h := hR.comp hA (f := Nat.unpair) (by arith hA [Primrec.unpair])
-    unfold Ar at h
-    have : {n : ℕ | R n.unpair.1 n.unpair.2} ∈ reals V := by simpa using h
-    exact this
-  obtain ⟨φ, hφ, hp⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
-  refine ⟨ZFSet.pairSep (fun a b ↦ ∃ q ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair a b) q ∈ φ ∧
-    q ∈ natSet {n | R n.unpair.1 n.unpair.2}) ZFSet.omega ZFSet.omega,
-    pairSep_mem (by zfdef) hω hω, fun x y ↦ pair_mem_pairSep.trans ⟨?_, ?_⟩⟩
-  · rintro ⟨hx, hy, q, hq, h1, h2⟩
-    obtain ⟨a, rfl⟩ := mem_omega_iff.mp hx
-    obtain ⟨b, rfl⟩ := mem_omega_iff.mp hy
-    obtain ⟨q, rfl⟩ := mem_omega_iff.mp hq
-    obtain rfl := (hp a b q).mp h1
-    exact ⟨a, b, rfl, rfl, by simpa using h2⟩
-  · rintro ⟨a, b, rfl, rfl, h⟩
-    exact ⟨zfNat_mem_omega _, zfNat_mem_omega _, _, zfNat_mem_omega _, (hp a b _).mpr rfl,
-      by simpa using h⟩
-
 /-- The pairs in the section with index `m`. -/
-private def InSection (m i n : ℕ) : Prop := i ≤ n ∧ 2 * m + 4 ≤ n ∧ n < 2 * m + 6
+@[expose] def InSection (m i n : ℕ) : Prop := i ≤ n ∧ 2 * m + 4 ≤ n ∧ n < 2 * m + 6
 
 /-- The sections form a set of the model. -/
 private theorem exists_index_sets : ∃ J ∈ V, ∀ m i n : ℕ,
@@ -83,28 +59,14 @@ private theorem exists_index_sets : ∃ J ∈ V, ∀ m i n : ℕ,
         by simpa [InSection] using h3⟩⟩
 
 /-- The members of a list with a code. -/
-private theorem listSet_encode (l : List Str) : listSet (encode l) = {s | s ∈ l} :=
+theorem listSet_encode (l : List Str) : listSet (encode l) = {s | s ∈ l} :=
   Set.ext fun _ ↦ ⟨fun ⟨_, h, hs⟩ ↦ encode_injective h ▸ hs, fun h ↦ ⟨l, rfl, h⟩⟩
 
-/-- The weight of a concatenation of lists. -/
-private theorem weight_flatMap_le {α : Type*} (f : α → List Str) {c : ℝ≥0∞} (l : List α)
-    (h : ∀ x ∈ l, weight {s | s ∈ f x} ≤ c) : weight {s | s ∈ l.flatMap f} ≤ l.length * c := by
-  induction l with
-  | nil => simp [weight]
-  | cons x l ih =>
-    have h1 : {s | s ∈ (x :: l).flatMap f} = {s | s ∈ f x} ∪ {s | s ∈ l.flatMap f} := by
-      ext s
-      simp
-    rw [h1]
-    refine (weight_union_le _ _).trans ((add_le_add (h x (.head _))
-      (ih fun y hy ↦ h y (.tail _ hy))).trans_eq ?_)
-    rw [List.length_cons, Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_comm]
-
 /-- The pairs in a section, as a list. -/
-private def pairs (m : ℕ) : List (ℕ × ℕ) :=
+@[expose] def pairs (m : ℕ) : List (ℕ × ℕ) :=
   (List.range (2 * m + 5)).map (·, 2 * m + 4) ++ (List.range (2 * m + 6)).map (·, 2 * m + 5)
 
-private theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n := by
+theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n := by
   simp only [pairs, InSection, List.mem_append, List.mem_map, List.mem_range, Prod.mk.injEq]
   constructor
   · rintro (⟨a, ha, rfl, rfl⟩ | ⟨a, ha, rfl, rfl⟩) <;> omega
@@ -113,7 +75,7 @@ private theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n
     · exact .inl ⟨i, by omega, rfl, rfl⟩
     · exact .inr ⟨i, by omega, rfl, rfl⟩
 
-private theorem length_le (m : ℕ) : 4 * m + 11 ≤ 2 ^ (m + 4) := by
+theorem length_le (m : ℕ) : 4 * m + 11 ≤ 2 ^ (m + 4) := by
   induction m with
   | zero => norm_num
   | succ m ih =>

@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BaseSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Definability.PureNotions
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # A sentence for the small-space discrete-subspace principle
@@ -26,8 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallCompact
 
-
-open PureDelta0 SparseAgreementIn
+open PureDelta0
 
 /-- Strict increase of a map on the natural numbers. -/
 def IncreasingAt (w r : ZFSet.{u}) : Prop :=
@@ -75,7 +74,7 @@ private theorem seq_def (w X B : ℕ) :
 theorem sentence_exists : ∃ σ : ZFFormula, σ.IsSentence ∧
     ∀ T : Set ZFSet.{0}, ∀ [TransitiveModel T], Satisfies T σ ↔ InModel T :=
   MillerSyntax.closed (E := fun T w κ _ _ _ _ ↦ Principle T w κ)
-    (PureFormula.all (PureFormula.all ((hasInjection_def 0 6).imp
+    (PureFormula.all (PureFormula.all ((PureFormula.hasInjectionIn 0 6).imp
       ((tests_def 1 0).toPureFormula.imp ((seq_def 7 1 0).imp
         ((thin_def 7 1 0).imp (compact_def 7 1 0)))))))
     InModel fun _ ↦ Iff.rfl

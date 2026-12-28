@@ -5,15 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.BorelIn
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 
 /-!
 # Thirteen properties of a universe
 
 The topological statements classified in `notes/forcing/universe-properties.md` have exact
-set-theoretic translations. This file states two which are not elsewhere, about `Q`-sets and
-partitions into closed sets, and collects the thirteen in `UniverseProfile`.
+set-theoretic translations. This file states three which are not elsewhere, about Borel's
+conjecture, `Q`-sets and partitions into closed sets, and collects the thirteen in
+`UniverseProfile`.
 
 Closed subsets of Cantor space are given by sets of finite binary sequences, through
 `InTreeBody`.
@@ -29,6 +31,19 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+
+/-- A nested family of at most ℵ₁ sequences bounded by the identity is countable
+if, after each reindexing, two predictors together hit each sequence infinitely often.
+The cardinal bounds, functions and predictors are internal to the model. -/
+def BorelIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∀ X ∈ M, X ⊆ omegaFunsIn M → HasInjectionIn M X (aleph1In M) →
+    (∀ x ∈ X, ∀ i ∈ ZFSet.omega, apply x i ⊆ i) →
+    (∀ x ∈ X, ∀ y ∈ X, ∀ i ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, i ⊆ j →
+      apply x j = apply y j → apply x i = apply y i) →
+    (∀ f ∈ omegaFunsIn M, ∃ g ∈ omegaFunsIn M, ∃ h ∈ omegaFunsIn M,
+      ∀ x ∈ X, ∀ N ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega,
+        N ⊆ n ∧ (apply x (apply f n) = apply g n ∨ apply x (apply f n) = apply h n)) →
+    IsCountableIn M X
 
 /-- A subset of `X` is relatively `F_σ` if it is the trace of a union of countably many closed
 sets. In a `Q`-set of reals every subset is relatively `F_σ`. -/

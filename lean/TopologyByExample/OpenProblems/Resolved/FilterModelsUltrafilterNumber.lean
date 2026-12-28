@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.FilterModelsSentence
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.SelectionAndReals
+public import TopologyByExample.Forcing.Certificates.Basic
 import TopologyByExample.OpenProblems.Resolved.FilterModelsModel
 import TopologyByExample.OpenProblems.Resolved.FilterModelsNumbers
 

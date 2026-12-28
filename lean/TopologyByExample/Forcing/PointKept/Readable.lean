@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Names
-public import TopologyByExample.Forcing.PointKept.System
-public import TopologyByExample.Forcing.CreatureQSet.Proper
+public import TopologyByExample.Forcing.CreatureQSet.Trees
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
-public import TopologyByExample.Forcing.RandomGuess.Selection
+public import TopologyByExample.Forcing.PointKept.Names
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -54,13 +54,13 @@ noncomputable def codeSet : ZFSet.{u} := natSet {a | ∃ t : List Str, encode t 
 
 /-- The value at `(i, j)` of the function with the table `H` is decided at the level `m` of `S`. -/
 def DecidesAt (S H : ZFSet.{u}) (i j m : ℕ) : Prop := ∀ v ∈ S, lh v = m →
-  ∃ a ∈ codeSet, ZFSet.pair (cone S v) (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) a) ∈ H
+  ∃ a ∈ codeSet, ZFSet.pair (subtreeAt S v) (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) a) ∈ H
 
 /-- The codes at the place `j` which are known at the node `v` of `S`. The set `F` consists of pairs
 of a threshold and a table. -/
 def codesAt (S F : ZFSet.{u}) (j : ℕ) (v : List ℕ) : Set ℕ :=
   {a | node v ∈ S ∧ ∃ L ≤ j, ∃ H, ZFSet.pair (zfNat L) H ∈ F ∧ ∃ i ≤ j,
-    ZFSet.pair (cone S (node v)) (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) (zfNat a)) ∈ H}
+    ZFSet.pair (subtreeAt S (node v)) (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) (zfNat a)) ∈ H}
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
   {D : Params M} {T Y S S' F H : ZFSet.{u}} {l : ℕ → ℕ} {e i j m : ℕ}
@@ -68,7 +68,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [Transitive
 /-- The set `H` is a table of names of a double sequence of codes of lists which are narrow with the
 exponent `e`. -/
 def IsTable (l : ℕ → ℕ) (e : ℕ) (P : ForcingPoset V) (H : ZFSet.{u}) : Prop :=
-  Table P grid codeSet (wide codeSet (rate l e)) H
+  Table P natPairs codeSet (wide codeSet (rate l e)) H
 
 /-- The condition `S` decides all values given by the finitely many tables in `F`. -/
 structure Readable (l : ℕ → ℕ) (e : ℕ) (P : ForcingPoset V) (S F : ZFSet.{u}) : Prop where
@@ -97,10 +97,10 @@ theorem Readable.mono_exp {P : ForcingPoset V} (h : Readable l e P S F) {e' : �
     exact ⟨L, H, h1, h2.mono he, h3⟩
 
 /-- Cones of longer nodes in smaller trees are smaller. -/
-theorem cone_sub_cone {s t : ZFSet.{u}} (hS : D.IsTree S) (h : S' ⊆ S) (ht : t ∈ Seqs.{u})
-    (hs : s ∈ Seqs.{u}) (hst : s ⊆ t) : cone S' t ⊆ cone S s := fun x hx ↦ by
-  obtain ⟨hx, hxt⟩ := mem_cone.mp hx
-  refine mem_cone.mpr ⟨h hx, ?_⟩
+theorem cone_sub_cone {s t : ZFSet.{u}} (hS : D.IsTree S) (h : S' ⊆ S) (ht : t ∈ natSeqs.{u})
+    (hs : s ∈ natSeqs.{u}) (hst : s ⊆ t) : subtreeAt S' t ⊆ subtreeAt S s := fun x hx ↦ by
+  obtain ⟨hx, hxt⟩ := mem_subtreeAt.mp hx
+  refine mem_subtreeAt.mpr ⟨h hx, ?_⟩
   rcases hxt with hxt | hxt
   · exact finSeqs_prefix_linear (hS.seq (h hx)) hs ht hxt hst
   · exact .inr fun _ h ↦ hxt (hst h)
@@ -117,17 +117,17 @@ theorem IsTable.exists_nat {P : ForcingPoset V} {p x a : ZFSet.{u}} (hH : IsTabl
 /-- Nodes of cones belong to conditions. -/
 theorem cone_mem_conds (hMV : M ⊆ V) (hv : D.Valid V) (hS : S ∈ D.conds V T Y) {v : ZFSet.{u}}
     (h : v ∈ S) :
-    cone S v ∈ D.conds V T Y := by
+    subtreeAt S v ∈ D.conds V T Y := by
   obtain ⟨hSV, hSc⟩ := (mem_conds_of_valid hMV hv).mp hS
-  exact (mem_conds_of_valid hMV hv).mpr ⟨cone_mem hSV (trans hSV h), hSc.isCond_cone h⟩
+  exact (mem_conds_of_valid hMV hv).mpr ⟨subtreeAt_mem hSV (trans hSV h), hSc.isCond_cone h⟩
 
 /-- **Values decided at some level are decided at all longer nodes of smaller conditions.** -/
 theorem DecidesAt.exists_value (h : DecidesAt S H i j m) (hv : D.Valid V)
     (hH : IsTable l e (D.poset hMV hT hY) H) (hS : S ∈ D.conds V T Y) (hS' : S' ∈ D.conds V T Y)
     (hSS : S' ⊆ S) {v : List ℕ} (hvS : node v ∈ S') (hm : m ≤ v.length) : ∃ a : ℕ,
-      ZFSet.pair (cone S' (node v))
+      ZFSet.pair (subtreeAt S' (node v))
         (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) (zfNat a)) ∈ H ∧
-      ZFSet.pair (cone S (node v))
+      ZFSet.pair (subtreeAt S (node v))
         (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) (zfNat a)) ∈ H := by
   have hSc := ((mem_conds_of_valid hMV hv).mp hS).2
   have hsub : node.{u} (v.take m) ⊆ node v := node_subset_iff.mpr (List.take_prefix m v)
@@ -256,7 +256,7 @@ theorem Readable.decides (h : Readable l e (D.poset hMV hT hY) S F) (hv : D.Vali
     obtain rfl := encode_injective ht
     exact hl σ hσ
   · let G (z : ZFSet.{u}) (i : ℕ) : Set Str := {σ | ∃ (L a : ℕ) (H : ZFSet.{u}),
-      z = ZFSet.pair (zfNat L) H ∧ ZFSet.pair (cone S (node v))
+      z = ZFSet.pair (zfNat L) H ∧ ZFSet.pair (subtreeAt S (node v))
         (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat j)) (zfNat a)) ∈ H ∧ σ ∈ listSet a}
     have h1 : strs (codesAt S F) j v ⊆ ⋃ z ∈ h.finite.toFinset, ⋃ i ∈ Finset.range (j + 1),
         G z i := by

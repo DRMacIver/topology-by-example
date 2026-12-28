@@ -1,0 +1,74 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Pairs
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
+public import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Boolean.Product.Extension
+
+/-!
+# Control of the vertical orders by the remaining patterns
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureMixed
+
+open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
+
+open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureLift
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
+  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P} {G J : Set ZFSet.{u}}
+  {A B N Z c u x : ZFSet.{u}}
+
+open CaptureMarks
+
+/-- Commuting a product test past the quotient. -/
+theorem keeps_after {N : CTM.{u}} {P Z B : ForcingPoset N.carrier}
+    (hc : Keeps P (prodPoset Z B)) (hg : IsGeneric Z G) :
+    Keeps (M := N.extend Z hg) (P.over (subset_genericExtension _ hg.one_mem))
+      (B.over (subset_genericExtension _ hg.one_mem)) := by
+  intro J hj A ha hd
+  obtain ⟨hj₀, hg', he⟩ := Product.commute (Q := P) hg hj
+  have hw : N.carrier ⊆ (N.extend P hj₀).carrier := subset_genericExtension _ hj₀.one_mem
+  have h : HasCCC (N.extend P hj₀).carrier
+    (prodPoset (Z.over hw) (B.over hw)) :=
+    fun x hx hh ↦ hc J hj₀ x hx hh
+  have h' := thinIn_of_prod_hasCCC ((ReflectsCompat.left _ _).ccc h)
+    (CoherentTree.prod_hasCCC_comm h) hg' A (he ▸ ha) hd.1 hd.2
+  rwa [← he] at h'
+
+/-- The same statement expressed in the given horizontal universe. -/
+theorem keeps_across (c : Cut P Q) (hg : IsGeneric Q G)
+    {R B : ForcingPoset (M.extend P (c.generic hg)).carrier}
+    (hc : Keeps R (prodPoset (quotient c (c.generic hg)) B)) :
+    Keeps (M := M.extend Q hg) (R.over (c.extension G))
+    (B.over (c.extension G)) := by
+  have he := extend_quotient c (c.generic hg) (quotient_generic c hg) hg
+  have ht {U W : CTM.{u}} (he : U = W)
+      {h₁ : (M.extend P (c.generic hg)).carrier ⊆ U.carrier}
+      {h₂ : (M.extend P (c.generic hg)).carrier ⊆ W.carrier}
+      (hv : Keeps (M := U) (R.over h₁) (B.over h₁)) :
+      Keeps (M := W) (R.over h₂) (B.over h₂) := by
+    subst W
+    exact hv
+  exact ht he (keeps_after hc (quotient_generic c hg))
+
+/-- Keeping a product ccc keeps its first factor ccc. -/
+theorem Keeps.left {B : ForcingPoset M.carrier} (h : Keeps P (prodPoset Q B)) : Keeps P Q :=
+  fun J hj ↦ (ReflectsCompat.left _ (B.over (W := (M.extend P hj).carrier)
+    (subset_genericExtension _ hj.one_mem))).ccc (fun A ha hd ↦ h J hj A ha hd)
+
+end TopologyByExample.Forcing.CaptureMixed

@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceDecoder
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # A finite-support model and diagonalization for bounded exit sets
@@ -81,7 +80,7 @@ extension, for all branches of length ω₁. -/
 theorem diagonalizes (hr : r ∈ W.N.carrier) (hrs : r ⊆ W.O) (hd : d ∈ W.O)
     (hy : Y ∈ W.N.carrier) (hys : Y ⊆ d) (hp : Promise.Positive W.N.carrier W.O (W.R r) Y) :
     ∃ Z ∈ W.N.carrier, Z ⊆ Y ∧ ¬IsFiniteIn W.N.carrier Z ∧
-      ∀ j ∈ W.O, ∃ s ∈ b3FinSubsetsIn W.N.carrier d,
+      ∀ j ∈ W.O, ∃ s ∈ finSubsetsIn W.N.carrier d,
         ∀ i ∈ Z, i ∉ s → ZFSet.pair i j ∈ W.R r := by
   apply W.runs.diagonalizes uniform W.generic hr hrs hd hy hys (agrees W.D W.generic) _ hp
   intro i hi

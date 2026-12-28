@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Copy
+import TopologyByExample.Forcing.Boolean.Trace
 
 /-!
 # Finite common extensions and meeting definable sets
@@ -80,18 +81,8 @@ theorem common_extension {s : Set ZFSet.{u}} (hs : s.Finite)
 meet the filter. This only requires density along the filter. -/
 theorem meets_of_cofinal {P : ForcingPoset M} {G : Set ZFSet.{u}}
     (hG : IsGeneric P G) {Q : ZFSet.{u} → Prop} (hd : Definable1 M Q)
-    (h : ∀ p ∈ G, ∃ r ∈ P.P, P.Le r p ∧ Q r) : ∃ r ∈ G, Q r := by
-  let A (p : ZFSet.{u}) := ∃ r ∈ P.P, P.Le r p ∧ Q r
-  have ha : Definable1 M A :=
-    DefinablePred.bex_const trans P.P_mem ((P.delta0_le 0 1).toDefinable.and hd)
-  have d : Definable1 M (fun p ↦ Q p ∨ ¬A p) := hd.or ha.not
-  obtain ⟨p, hp, hq, _⟩ := hG.meets_definable_denseBelow hG.one_mem d (by
-    intro s hs _
-    by_cases hx : A s
-    · obtain ⟨r, hr, hle, hq⟩ := hx
-      exact ⟨r, hr, hle, .inl hq⟩
-    exact ⟨s, hs, .refl hs, .inr hx⟩)
-  exact ⟨p, hp, hq.resolve_right (not_not.mpr (h p hp))⟩
+    (h : ∀ p ∈ G, ∃ r ∈ P.P, P.Le r p ∧ Q r) : ∃ r ∈ G, Q r :=
+  hG.meets_of_refinements hd h
 
 /-- A nonempty directed family of nonempty subsets of ω. -/
 def Proper (L : ZFSet.{u}) : Prop :=

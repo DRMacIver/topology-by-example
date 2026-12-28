@@ -5,10 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableSubsets
+public import TopologyByExample.Forcing.Cohen.Inclusion
+public import TopologyByExample.Forcing.MartinAxiom.Statement
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Diagonal
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Prepare
-import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Simultaneous bounds for earlier terms and scheduled sets
@@ -27,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Columns
 
-open TransitiveModel StageReflection CohenSymmetry
+open TransitiveModel StageReflection
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T H γ e F r : ZFSet.{u}}
 
@@ -41,8 +44,8 @@ theorem definable_covers (V : Set ZFSet.{u}) [TransitiveModel V] :
       ∀ x ∈ U, x ∈ γ → x ∉ B → x ∈ E := by zfdef [definable1_isFiniteIn (M := V)]
   refine hd.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨E, _, hf, he⟩
-    exact (finite_out hf).subset fun _ hx ↦ he _ hx.1 hx.2.1 hx.2.2
-  obtain ⟨E, he, hf, hE⟩ := realise_finite (M := V) h fun _ hx ↦ trans (hρ 1) hx.1
+    exact (IsFiniteIn.finite hf).subset fun _ hx ↦ he _ hx.1 hx.2.1 hx.2.2
+  obtain ⟨E, he, hf, hE⟩ := exists_isFiniteIn_of_finite (M := V) h fun _ hx ↦ trans (hρ 1) hx.1
   exact ⟨E, he, hf, fun x hx hy hz ↦ (hE _).mpr ⟨hx, hy, hz⟩⟩
 
 /-- Bound the traces below γ of an arbitrary countable family in the column ideal. -/
@@ -102,7 +105,7 @@ theorem exists_term (hd : Diagonal V (aleph1In V) T) (hh : H ∈ V)
     obtain ⟨hU, hs, hc', -⟩ := (hm U).mp (ZFSet.mem_sep.mp h).1
     exact (mem_cntSubsetsIn aleph1In_mem).mpr ⟨hU, hs, hc'⟩
   have hEc : IsCountableIn V E := hasInjectionIn_trans hE hγV omega_mem
-    (hasInjectionIn_of_uniqueCode hE hγV (R := fun U i ↦ ZFSet.pair U i ∈ e)
+    (hasInjectionIn_of_selector hE hγV (P := fun U i ↦ ZFSet.pair U i ∈ e)
       (by zfdef) (fun _ hu ↦ (ZFSet.mem_sep.mp hu).2) fun _ hu _ hv _ hx ↦
         hi.2 _ (hsub hu) _ (hsub hv) _ (isOrdinal_aleph1In.isTransitive _ hγ hx)) hc
   have hrc : IsCountableIn V (ran r) := hasInjectionIn_trans (ran_mem hr) hγV omega_mem

@@ -76,7 +76,7 @@ theorem local_upper (h : E.Valid) (ht : t ∈ E.T) (hl : L ∈ M.carrier)
     (hsub hl) ⟨f, hsub hf, hi⟩ (fun A hx ↦ (E.accepts_iff ht (hs hx)).mp (ha A hx) G hg htg)
   obtain ⟨hb, s, hsg, hy⟩ := mem_trace.mp hb
   obtain ⟨r, hr, hrt, hrs⟩ := hg.directed htg hsg
-  have hle := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have hle := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨r, hg.subset hr, (hle.mp hrt).2.2, B, hb, E.accept_mono (hle.mp hrs).2.2
     (E.accept_label (hg.subset hsg) hy), hu⟩
 

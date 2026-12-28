@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Switch
+public import TopologyByExample.Forcing.PartitionTight.Labels
 
 /-!
 # Trees of walks through states

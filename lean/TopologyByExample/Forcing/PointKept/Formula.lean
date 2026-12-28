@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Seq
-import all TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.PointKept.Readable
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Steps in the language of set theory
@@ -29,11 +29,12 @@ open TransitiveModel PartitionForcing PartitionForcing.Different CreatureQSet Cr
 open MeasuredQSet RandomGuess PartitionTight Encodable
 
 /-- The pairs of a finite sequence and its length. -/
-noncomputable def lengths : ZFSet.{u} := ZFSet.pairSep (fun t j ↦ j = dom t) Seqs.{u} ZFSet.omega
+noncomputable def lengths : ZFSet.{u} := ZFSet.pairSep (fun t j ↦ j = dom t) natSeqs.{u} ZFSet.omega
 
 /-- The triples of a finite sequence, a number, and the extension by this number. -/
 noncomputable def extensions : ZFSet.{u} := ZFSet.pairSep (fun t q ↦ ∃ d ∈ ZFSet.omega.{u},
-  ∃ s ∈ Seqs.{u}, q = ZFSet.pair d s ∧ s = snoc t d) Seqs.{u} (ZFSet.prod ZFSet.omega Seqs.{u})
+  ∃ s ∈ natSeqs.{u}, q = ZFSet.pair d s ∧ s = snoc t d) natSeqs.{u}
+  (ZFSet.prod ZFSet.omega natSeqs.{u})
 
 /-- The sets which are used in the formulas. -/
 structure Env where
@@ -100,11 +101,11 @@ def Dec (S G x m : ZFSet.{u}) : Prop := ∀ v ∈ S, ZFSet.pair v m ∈ lengths.
 /-- The values of the functions with tables in `F` are decided at the level `l` for all places below
 the number `L`. -/
 def DecBelow (S F L l : ZFSet.{u}) : Prop := ∀ j ∈ L, ∀ i ∈ ZFSet.omega.{u}, (∀ y ∈ i, y ∈ j) →
-  ∀ L' ∈ ZFSet.omega.{u}, ∀ G ∈ K.H, ZFSet.pair L' G ∈ F → ∀ x ∈ grid.{u}, x = ZFSet.pair i j →
+  ∀ L' ∈ ZFSet.omega.{u}, ∀ G ∈ K.H, ZFSet.pair L' G ∈ F → ∀ x ∈ natPairs.{u}, x = ZFSet.pair i j →
     K.Dec S G x l
 
 /-- All values of the function with the table `G` are decided at some levels. -/
-def DecAll (S G : ZFSet.{u}) : Prop := ∀ x ∈ grid.{u}, ∃ m ∈ ZFSet.omega.{u}, K.Dec S G x m
+def DecAll (S G : ZFSet.{u}) : Prop := ∀ x ∈ natPairs.{u}, ∃ m ∈ ZFSet.omega.{u}, K.Dec S G x m
 
 /-- The set `F'` arises from `F` by adding the table `G` with the threshold `L`. -/
 def Adds (F L G F' : ZFSet.{u}) : Prop :=
@@ -139,7 +140,7 @@ structure In (N : Set ZFSet.{u}) : Prop where
   lengths : lengths ∈ N
   extensions : extensions ∈ N
   code : codeSet ∈ N
-  grid : grid ∈ N
+  grid : natPairs ∈ N
   index : ZFSet.prod K.Ω ZFSet.omega ∈ N
   entry : ZFSet.prod K.C K.H ∈ N
 

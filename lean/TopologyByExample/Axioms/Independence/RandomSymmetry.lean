@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Bits
-public import TopologyByExample.Forcing.RandomEscape.Columns
 public import TopologyByExample.Forcing.RandomEscape.Order
 
 /-!

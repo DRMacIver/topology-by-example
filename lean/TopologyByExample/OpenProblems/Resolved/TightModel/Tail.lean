@@ -6,8 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
+import TopologyByExample.Forcing.Principles.Sentences
 import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # A partition principle for sequence tails

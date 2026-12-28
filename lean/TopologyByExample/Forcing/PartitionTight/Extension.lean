@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Submodel
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.PPoint.LimitMasterMap
-import TopologyByExample.Forcing.Iteration.Mix
-import TopologyByExample.Forcing.PPoint.LimitMixture
+public import TopologyByExample.Forcing.PartitionTight.Submodel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -133,7 +130,7 @@ theorem Ctx.proj_mem (H : Ctx S hβ C Ω θ N) (hl : l ∈ insert κ κ) (hlb : 
   have h3 := Hl.carrier
   have h4 := Hl.order
   have h5 := H.res_rel hlN h3
-  exact sep_mem_model H.arith.model (prod_mem_submodel H.arith.model h3 hω) (by bdef hne)
+  exact sep_mem_model H.arith.model (Model.prod_mem H.arith.model h3 hω) (by bdef hne)
 
 /-- The extension property for the restriction of a table, in terms of the conditions which force
 that trees meet the line. -/

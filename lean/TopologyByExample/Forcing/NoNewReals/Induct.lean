@@ -122,12 +122,12 @@ theorem exists_ctx (hS : TreeIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x
         exacts [(full S).P_mem, (full S).le_mem, hPw, hS.top.1, binPairs_mem]
       · exact hl x hx)
   have hKM := hK.elem.1
-  have hc : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  have hc : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
       (binPairs M.carrier)))) ∈ M.carrier :=
-    powersetIn_mem (prod_mem hKM (b3FinSubsetsIn_mem (prod_mem hKM binPairs_mem)))
+    powersetIn_mem (prod_mem hKM (finSubsetsIn_mem (prod_mem hKM binPairs_mem)))
   obtain ⟨θ, X, hX, hXl⟩ := exists_model_list (V := M.carrier) [(full S).P, (full S).le,
     powersetIn M.carrier (full S).P, o, K, binPairs M.carrier, powersetIn M.carrier K,
-      powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+      powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
         (binPairs M.carrier))))] (by
           simp [(full S).P_mem, (full S).le_mem, hPw, hS.top.1, hKM, binPairs_mem,
             powersetIn_mem hKM, hc])

@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Support
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.RandomEscape.Support
 import TopologyByExample.Forcing.CohenSymmetry.Rows
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Reserving columns of random stages
@@ -47,7 +49,8 @@ private theorem select_for_values {B C : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u}
     obtain ⟨y, hy, h⟩ := hex _ (apply_mem_codomain hff hr)
     refine ⟨y, hy, fun x _ hx ↦ ?_⟩
     rwa [← apply_eq_of_mem (isFunction_of_isFunc hff) hx])
-  exact ⟨g, hg, hgf, fun r hr ↦ hq r hr _ (mem_ran.mpr ⟨_, graph hff hr⟩) (graph hff hr)⟩
+  exact ⟨g, hg, hgf, fun r hr ↦ hq r hr _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hr⟩)
+    (pair_apply_mem_of_isFunc hff hr)⟩
 
 private theorem stage_family (he : e ∈ M)
     (hf : ZFSet.IsFunc (aleph2In M)
@@ -65,7 +68,7 @@ private theorem stage_family (he : e ∈ M)
     di.definable (fun _ hY ↦ ⟨_, stages_countable hY, rfl⟩)
   exact ⟨g, hg, hgf, fun r hr ↦ ⟨_, apply_mem_codomain h hr, hsel r hr, heq r hr⟩⟩
 
-private theorem reserve {U : ZFSet.{u}} (hu : U ∈ M) (hs : Small M U) :
+private theorem reserve {U : ZFSet.{u}} (hu : U ∈ M) (hs : SmallIn M U) :
     ∃ j ∈ M, IsInjection (ZFSet.prod (aleph1In M) (ZFSet.prod ZFSet.omega ZFSet.omega))
       (aleph2In M) j ∧
       ∀ a ∈ aleph1In M, ∀ n ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
@@ -79,12 +82,12 @@ private theorem reserve {U : ZFSet.{u}} (hu : U ∈ M) (hs : Small M U) :
     intro hc
     refine not_hasInjectionIn_aleph2In_aleph1In
       (hasInjectionIn_trans h₂ (union_mem hb hu) h₁ (hasInjectionIn_of_subset h₂ ?_)
-        (hasInjectionIn_union_aleph1 hb hu (small_of_countable hb hc) hs))
+        (hasInjectionIn_union_aleph1 hb hu (smallIn_of_isCountableIn hb hc) hs))
     intro x hx
     exact ZFSet.mem_union.mpr (or_iff_not_imp_right.mpr fun hn ↦ ZFSet.mem_sdiff.mpr ⟨hx, hn⟩)
   have hw₂ := prod_mem hw hw
   have hprod := hasInjectionIn_prod_of_bounds h₁ isCardinalIn_aleph1In omega_subset_aleph1In
-    h₁ hw₂ (hasInjectionIn_refl h₁) (small_of_countable hw₂ hasInjectionIn_omega_prod_omega)
+    h₁ hw₂ (hasInjectionIn_refl h₁) (smallIn_of_isCountableIn hw₂ hasInjectionIn_omega_prod_omega)
   obtain ⟨j, hj, hi⟩ := hasInjectionIn_trans (prod_mem h₁ hw₂) h₁ hb hprod
     (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hb hw hbig)
   refine ⟨j, hj, ⟨⟨?_, hi.1.2⟩, ?_⟩, fun _ ha _ hn _ hi' ↦
@@ -100,26 +103,26 @@ of all the given families of conditions. -/
 theorem exists_fresh_columns (he : e ∈ M)
     (hf : ZFSet.IsFunc (aleph2In M)
       (funsIn M (aleph1In M) (fsRndTreeNames M (aleph2In M))) e)
-    (hd : D ∈ M) (hs : Small M D)
+    (hd : D ∈ M) (hs : SmallIn M D)
     (hF : F ∈ funsIn M D (cntSubsetsIn M (fsDomain M (aleph2In M)))) :
     ∃ j ∈ M, IsInjection (ZFSet.prod (aleph1In M) (ZFSet.prod ZFSet.omega ZFSet.omega))
       (aleph2In M) j ∧ ∀ r ∈ D, ∃ Y ∈ cntSubsetsIn M (fsDomain M (aleph2In M)),
         Hereditary e (apply F r) Y ∧ ∀ a ∈ aleph1In M, ∀ n ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
           apply j (ZFSet.pair a (ZFSet.pair n i)) ∉ dom (ZFSet.sUnion Y) := by
   obtain ⟨g, hg, hgf, hsel⟩ := stage_family he hf hd hF
-  have hsmall : Small M (ZFSet.sUnion (ran g)) := by
-    refine hasInjectionIn_sUnion_of_aleph1 (ran_mem hg) (hs.range hd hg hgf) ?_
+  have hsmall : SmallIn M (ZFSet.sUnion (ran g)) := by
+    refine hasInjectionIn_sUnion_of_aleph1 (ran_mem hg) (smallIn_ran hs hd hg hgf) ?_
     intro X hx
     obtain ⟨r, hr, rfl⟩ := (range_iff hgf).mp hx
     obtain ⟨hm, _, hc⟩ := (mem_cntSubsetsIn aleph2In_mem).mp (apply_mem_codomain hgf hr)
-    exact small_of_countable hm hc
+    exact smallIn_of_isCountableIn hm hc
   obtain ⟨j, hj, hi, h⟩ := reserve (sUnion_mem (ran_mem hg)) hsmall
   refine ⟨j, hj, hi, fun r hr ↦ ?_⟩
   obtain ⟨Y, hy, hY, heq⟩ := hsel r hr
   refine ⟨Y, hy, hY, ?_⟩
   rw [← heq]
   exact fun a ha n hn i hi' ht ↦ h a ha n hn i hi'
-    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hgf hr⟩, ht⟩)
+    (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hgf hr⟩, ht⟩)
 
 /-- Some position in column `a` is assigned to stage `x`. -/
 private def InColumn (j a x : ZFSet.{u}) : Prop :=
@@ -185,7 +188,7 @@ theorem exists_column_bounds (he : e ∈ M)
   rw [← heq]
   intro a ha hna n hn i hi' hx
   have ht := ZFSet.pair_mem_prod.mpr ⟨hn, hi'⟩
-  have hp := graph hi.1 (ZFSet.pair_mem_prod.mpr ⟨ha, ht⟩)
+  have hp := pair_apply_mem_of_isFunc hi.1 (ZFSet.pair_mem_prod.mpr ⟨ha, ht⟩)
   exact hna (h r hr a ha _ hx ⟨_, ht, _, mem_dom.mpr ⟨_, hp⟩, rfl, hp⟩)
 
 end TopologyByExample.Forcing.RandomEscape

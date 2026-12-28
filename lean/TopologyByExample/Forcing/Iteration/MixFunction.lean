@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Iteration.MixPool
 public import TopologyByExample.Forcing.Iteration.Support
-public import TopologyByExample.Forcing.Layer026
 
 /-!
 # Countable support for a mixture with countably many possible continuations

@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Sequence
-public import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.TestSystems.Stages
 import TopologyByExample.Forcing.CreatureQSet.Fusion
-import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.RandomGuess.Stages
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Enumerations of the sequences of a submodel
@@ -38,14 +34,14 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [Transitive
   {D : Params M} {T Y H θ N s : ZFSet.{u}} {l : ℕ → ℕ} {n e : ℕ}
 
 /-- Tables of names, with bounded quantifiers. -/
-theorem table_iff {Q : ForcingPoset V} {C W G : ZFSet.{u}} : Table Q grid C W G ↔
-    (∀ z ∈ G, z ∈ ZFSet.prod Q.P (ZFSet.prod grid C)) ∧
-    (∀ p ∈ Q.P, ∀ q ∈ Q.P, ∀ y ∈ ZFSet.prod grid C, ZFSet.pair q p ∈ Q.le → ZFSet.pair p y ∈ G →
+theorem table_iff {Q : ForcingPoset V} {C W G : ZFSet.{u}} : Table Q natPairs C W G ↔
+    (∀ z ∈ G, z ∈ ZFSet.prod Q.P (ZFSet.prod natPairs C)) ∧
+    (∀ p ∈ Q.P, ∀ q ∈ Q.P, ∀ y ∈ ZFSet.prod natPairs C, ZFSet.pair q p ∈ Q.le → ZFSet.pair p y ∈ G →
       ZFSet.pair q y ∈ G) ∧
-    (∀ p ∈ Q.P, ∀ x ∈ grid, ∀ a ∈ C, ∀ b ∈ C, ZFSet.pair p (ZFSet.pair x a) ∈ G →
+    (∀ p ∈ Q.P, ∀ x ∈ natPairs, ∀ a ∈ C, ∀ b ∈ C, ZFSet.pair p (ZFSet.pair x a) ∈ G →
       ZFSet.pair p (ZFSet.pair x b) ∈ G → a = b) ∧
-    (∀ p ∈ Q.P, ∀ y ∈ ZFSet.prod grid C, ZFSet.pair p y ∈ G → y ∈ W) ∧
-    ∀ p ∈ Q.P, ∀ x ∈ grid, ∃ q ∈ Q.P, ∃ a ∈ C, ZFSet.pair q p ∈ Q.le ∧
+    (∀ p ∈ Q.P, ∀ y ∈ ZFSet.prod natPairs C, ZFSet.pair p y ∈ G → y ∈ W) ∧
+    ∀ p ∈ Q.P, ∀ x ∈ natPairs, ∃ q ∈ Q.P, ∃ a ∈ C, ZFSet.pair q p ∈ Q.le ∧
       ZFSet.pair q (ZFSet.pair x a) ∈ G := by
   constructor
   · intro h
@@ -69,13 +65,14 @@ theorem exists_tables {Q : ForcingPoset V} (hl : rates.{u} l ∈ V) (hN : N ∈ 
     ∃ 𝒯 ∈ V, ∀ G, G ∈ 𝒯 ↔ G ∈ N ∧ ∃ e, IsTable l e Q G := by
   have hC : codeSet.{u} ∈ V := codeSet_mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hg : grid.{u} ∈ V := prod_mem hω hω
+  have hg : natPairs.{u} ∈ V := prod_mem hω hω
   have hgC := prod_mem hg hC
   have hP := Q.P_mem
   have hle := Q.le_mem
   have hPg := prod_mem hP hgC
   have hWs : wides V codeSet (rates.{u} l) ∈ V := wides_mem hC hl
-  refine ⟨ZFSet.sep (fun G ↦ ∃ W ∈ wides V codeSet (rates.{u} l), Table Q grid codeSet W G) N, ?_,
+  refine ⟨ZFSet.sep (fun G ↦ ∃ W ∈ wides V codeSet (rates.{u} l), Table Q natPairs codeSet W G) N,
+    ?_,
     fun G ↦ ZFSet.mem_sep.trans (and_congr_right fun _ ↦ ?_)⟩
   · simp only [table_iff]
     exact sep_mem_of_definable (by zfdef) hN
@@ -210,7 +207,7 @@ theorem exists_larger {xs : List ZFSet.{u}} (hxs : ∀ x ∈ xs, x ∈ V) :
     exact h.model.model.trans this
   have hE := h.env_mem
   obtain ⟨θ', N', hm, hN'⟩ := exists_model (V := V) (xs := [primSet, D.conds V T Y, H, D.full, D.β,
-    D.E, aleph1In M, T, Y, ZFSet.omega, ∅, lengths, extensions, codeSet, grid,
+    D.E, aleph1In M, T, Y, ZFSet.omega, ∅, lengths, extensions, codeSet, natPairs,
     ZFSet.prod (aleph1In M) ZFSet.omega, ZFSet.prod (D.conds V T Y) H, D.x,
     natSet.{u} {n | ∃ p : ℕ × ℕ, encode p = n ∧ l p.1 = p.2}] ++ xs) (by
       simp only [List.cons_append, List.nil_append, List.forall_mem_cons]
@@ -223,7 +220,7 @@ theorem exists_larger {xs : List ZFSet.{u}} (hxs : ∀ x ∈ xs, x ∈ V) :
   have hN : ArithModel V θ' N' := ⟨hm, h0⟩
   refine ⟨θ', N', ⟨h.sub, h.T_mem, h.Y_mem, hN, h.valid, h.large, ⟨h1, h2, h3, h4, h5, h6, h7, h8,
     h9, h10, h11, h12, h13, h14, h15, h16⟩, h17, ?_, h.labels, h.thins, h.narrow⟩, h19⟩
-  refine ((MeasuredQSet.ar_mem (𝒩 := reals N') h18).comp hN.arithClosed Primrec.encode).of_iff
+  refine ((ar_mem (𝒩 := reals N') h18).comp hN.arithClosed Primrec.encode).of_iff
     fun p ↦ ?_
   constructor
   · rintro ⟨p', hp, h20⟩
