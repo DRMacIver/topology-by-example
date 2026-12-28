@@ -269,6 +269,36 @@ the same two finite sets are compatible. This proves the chain
 condition without an enumeration of individual triples or of their
 initial segments.
 
+## Preserving one coherent tree
+
+In the marking order, separate the properties needed to build
+masters from those needed to destroy a particular tree. For the
+former, the labels need only be Souslin trees in the ground
+model. Work with finite tuples of old nodes throughout. When
+pruning a promise, reflect a missing refinement by taking a
+countable model containing an old countable model as an element.
+The cut of the tuple at a prescribed earlier level lies in the
+old model and hence in the larger one. To
+[destroy a given tree](../../../lean/TopologyByExample/Forcing/Capture/Mixed/Marks/Destruction.lean)
+it suffices that it stay branchless. At each level the nodes
+that cannot be avoided lie in a single finite tuple. If the
+resulting finite levels were unbounded, pruning would give a
+cofinal branch.
+
+The [reduction for a coherent tree](../../../lean/TopologyByExample/Forcing/CoherentTree/Decisions/Reduction.lean)
+starts with a Souslin tree in some branch extension. Minimal
+decisions about an index tree give an order in the ground
+model. Its antichains are countable by bounding their projections
+in the extensions. Coherence precludes uncountable chains in any
+of these extensions. Split uncountable subsets of the order into
+successors and incomparable elements, discarding countably many
+points at a time. The binary tree of decisions that retain
+uncountably many points is Souslin. A cofinal branch would
+produce an uncountable chain of splitters. Thus the ground
+model already has a tree which stays branchless in every branch
+extension. This avoids having to represent the levels of a
+name by decisions at exactly the same height.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

@@ -90,7 +90,7 @@ theorem no_root (h : Sound P A) (hd : D ∈ M.carrier)
   intro hroot
   have hpv := trans (conditions_mem P h.mem) ((pack_mem h.mem).mpr hp)
   have ht := obstruction_subtree P hd hpv hα hs hw hl
-  have hh := ht.promise h
+  have hh := ht.promise h.ccc
   have h' := hp.record (hh.activate hq) hα hb (room_activate hh hroot hf)
   obtain ⟨d, hdD, hd⟩ := hd' _ (ZFSet.pair_mem_prod.mpr ⟨(pack_mem h.mem).mpr h', hq⟩)
   obtain ⟨r, hr, v, hv, rfl⟩ := ZFSet.mem_prod.mp hd.mem_left

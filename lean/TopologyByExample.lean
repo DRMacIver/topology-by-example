@@ -1148,6 +1148,8 @@ public import TopologyByExample.Forcing.CoherentNormality.Trace
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Book
 public import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.Forcing.CoherentTree.Decisions.Reduction
+public import TopologyByExample.Forcing.CoherentTree.FiniteLevels
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.CoherentTree.Models
