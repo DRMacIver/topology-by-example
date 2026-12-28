@@ -352,7 +352,7 @@ def main():
     sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
     sample.add_argument("--pool", type=Path, help="compiled pool for an unpacked release")
     sample.add_argument("--model-json", type=Path, help="fitted model for an unpacked release")
-    sample.add_argument("--holdout", type=Path, help="reject pilot closures on unpacked release replay")
+    sample.add_argument("--holdout", type=Path, help="reject excluded closures on unpacked release replay")
     sample.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     sample.add_argument("--seed", type=int, default=17732601)
     audit = modes.add_parser("audit")

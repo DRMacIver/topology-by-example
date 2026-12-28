@@ -41,27 +41,40 @@ fn number<T: std::str::FromStr>(args: &[String], flag: &str) -> Result<Option<T>
         .map_err(|_| format!("invalid {flag}"))
 }
 
+/// Both selection and release replay take a single combined list of exclusions.
+fn read_holdout(args: &[String]) -> Result<Option<Vec<Vec<u16>>>, String> {
+    let Some(i) = args.iter().position(|arg| arg == "--holdout") else {
+        return Ok(None);
+    };
+    if has_flag(&args[i + 1..], "--holdout") {
+        return Err("duplicate --holdout: combine the exclusions in one file".into());
+    }
+    let path = args
+        .get(i + 1)
+        .filter(|p| !p.is_empty() && !p.starts_with("--"))
+        .ok_or("missing --holdout path")?;
+    load_json(path).map(Some)
+}
+
 fn holdout_components(
     args: &[String],
     pool: &BuiltPool,
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
 ) -> Result<Option<Vec<u32>>, String> {
-    if !has_flag(args, "--holdout") {
+    let Some(queries) = read_holdout(args)? else {
         return Ok(None);
-    }
-    let path = get_arg(args, "--holdout").ok_or("missing --holdout path")?;
-    let queries: Vec<Vec<u16>> = load_json(&path)?;
+    };
     let components = hold_out(pool, reserve, dag, &queries)?;
     eprintln!(
-        "held out {} components for {} pilot items",
+        "held out {} components for {} excluded questions",
         components.len(),
         queries.len()
     );
     Ok(Some(components))
 }
 
-/// When supplied, replay the original signed pilots against the *whole* reserve.
+/// When supplied, replay the signed exclusions against the *whole* reserve.
 fn check_holdout(
     args: &[String],
     pool: &BuiltPool,
@@ -71,7 +84,7 @@ fn check_holdout(
 ) -> Result<(), String> {
     if let Some(components) = holdout_components(args, pool, reserve, dag)? {
         if components != pf.config.held_out_components {
-            return Err("portfolio does not match the supplied pilot holdout".into());
+            return Err("portfolio does not match the supplied holdout".into());
         }
     }
     Ok(())
@@ -845,10 +858,7 @@ fn run() -> Result<(), String> {
                 &pool.prop_ids,
                 &pool.kb_fingerprint,
             )?;
-            let holdout: Vec<Vec<u16>> = get_arg(rest, "--holdout")
-                .map(|path| load_json(&path))
-                .transpose()?
-                .unwrap_or_default();
+            let holdout = read_holdout(rest)?.unwrap_or_default();
             let items = score_release(Path::new(&dir), &pool, &scorer, &holdout)?;
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }

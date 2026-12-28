@@ -77,7 +77,9 @@ Keep the first attempts in `ratings.json`, a JSON array with one
 `blind_id`, `answer` and Boolean `immediate` per question. Use `false` for
 UNSOLVED. Make a separate copy `submissions.json` with the same identifiers
 and answers, adding a `lean_proof` string wherever there is a reviewed
-term. Run the following from the repository root with `private` set to
+term. Lean can execute code while elaborating a term. Review submissions
+before checking them and use an isolated environment for untrusted code.
+Run the following from the repository root with `private` set to
 the local audit directory and `release` to the archive path.
 
 ```sh

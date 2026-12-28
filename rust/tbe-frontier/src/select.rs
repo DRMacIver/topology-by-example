@@ -176,36 +176,36 @@ pub struct SelectedPortfolio {
     pub items: Vec<PortfolioItem>,
 }
 
-/// Compare the pilot and release by their consequences, even across different wordings.
-pub(crate) fn pilot_closures(
+/// Compare pilot and catalogue exclusions by their consequences, even across wordings.
+pub(crate) fn excluded_closures(
     pool: &BuiltPool,
     queries: &[Vec<u16>],
 ) -> Result<FxHashSet<LitBits>, String> {
     let n = pool.prop_ids.len();
     let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
-    let mut pilot = FxHashSet::default();
+    let mut excluded = FxHashSet::default();
     for q in queries {
         if q.is_empty() || q.iter().any(|&l| l as usize >= 2 * n) {
-            return Err("invalid pilot literal".into());
+            return Err("invalid holdout literal".into());
         }
-        pilot.insert(exact_closure(&mut solver, n, q).ok_or("inconsistent pilot question")?);
+        excluded.insert(exact_closure(&mut solver, n, q).ok_or("inconsistent holdout question")?);
     }
-    Ok(pilot)
+    Ok(excluded)
 }
 
-/// Withhold each pilot's entire exact closure and the other members of its SCC.
+/// Withhold each excluded closure and the other members of its SCC.
 pub fn hold_out(
     pool: &BuiltPool,
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     queries: &[Vec<u16>],
 ) -> Result<Vec<u32>, String> {
-    let pilot = pilot_closures(pool, queries)?;
+    let excluded = excluded_closures(pool, queries)?;
     let mut components: Vec<_> = reserve
         .triples
         .iter()
         .zip(&dag.comp_of)
-        .filter_map(|(t, &c)| pilot.contains(&t.closure).then_some(c))
+        .filter_map(|(t, &c)| excluded.contains(&t.closure).then_some(c))
         .collect();
     components.sort_unstable();
     components.dedup();

@@ -584,8 +584,8 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked["items"][0]["lits"] == preferred
     run("verify-portfolio", *graph, "--portfolio", scored)
     check_pilots = [*graph, "--portfolio", scored, "--holdout", holdout]
-    assert "pilot holdout" in run("verify-portfolio", *check_pilots, fail=True)
-    assert "pilot holdout" in run("deep-verify", *check_pilots, "--kb", kb_p,
+    assert "supplied holdout" in run("verify-portfolio", *check_pilots, fail=True)
+    assert "supplied holdout" in run("deep-verify", *check_pilots, "--kb", kb_p,
                                   "--out", deep, fail=True)
     ranked["items"][0]["p_strict_unsolved"] = 0.99
     tampered.write_text(json.dumps(ranked))
@@ -597,14 +597,18 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     export = ["export", *graph, "--portfolio", sel_p, "--prop-meta", pmeta_p,
               "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
     assert "missing --reserve" in run(*export[:3], *export[7:], fail=True)
-    assert "pilot holdout" in run(*export, "--holdout", holdout, fail=True)
+    assert "supplied holdout" in run(*export, "--holdout", holdout, fail=True)
     run(*export)
     run("verify", "--dir", exp_dir)
     assert "empty directory" in run(*export, fail=True)
     # Reconstruct the same scores from the archive, with no reserve or graph.
     replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
     scores = json.loads(subprocess.check_output([bin_path, *replay]))
-    assert "pilot overlap" in run(*replay, "--holdout", holdout, fail=True)
+    for command in (choose, replay):
+        assert "missing --holdout path" in run(*command, "--holdout", fail=True)
+        assert "missing --holdout path" in run(*command, "--holdout", "--seed", "5", fail=True)
+        assert "duplicate --holdout" in run(*command, "--holdout", holdout, "--holdout", holdout, fail=True)
+    assert "holdout overlap" in run(*replay, "--holdout", holdout, fail=True)
     disjoint = tmp_path / "other-pilots.json"
     disjoint.write_text("[[0,6]]")
     assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
