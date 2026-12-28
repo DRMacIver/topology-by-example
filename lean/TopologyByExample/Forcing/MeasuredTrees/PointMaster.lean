@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MeasuredTrees.Hits
 public import TopologyByExample.Forcing.MeasuredTrees.PointStep
-public import TopologyByExample.Forcing.MeasuredTrees.Tables
 
 /-!
 # A master condition for a random point
@@ -116,7 +116,7 @@ theorem clear (e : Numbering W (N ∩ (measured hw).P)) {r m : ℕ} {C : Set Str
 /-- Preserve a chosen starting threshold and all other names in the submodel. -/
 theorem master (h : ArithModel W θ N) (hQ : RandomGuess.Has N (measured hw))
     (hi : (tests V y S d).IsIn W) (hy' : Ar (reals W) fun i ↦ y i = true)
-    (hy : ∀ S : Set Str, (Ar (reals N) fun s ↦ s ∈ S) → weight S ≠ ⊤ → Passes y S)
+    (hT : (tests V y S d).Mem N) (hG : (tests V y S d).Good N)
     (hn : ∃ D ∈ N, Table (measured hw) ZFSet.omega (tests V y S d).A (tests V y S d).W D)
     (hp : p ∈ (measured hw).P) (hpN : p ∈ N) (hr : K.Reads p) {c i : ℕ}
     (hu : Ar (reals N) fun t : Str × Str ↦ K.guard p c i t.1 t.2)
@@ -124,6 +124,8 @@ theorem master (h : ArithModel W θ N) (hQ : RandomGuess.Has N (measured hw))
     ∃ q, (measured hw).Le q p ∧ IsNGenericIn W (measured hw) N q ∧
       (∀ r < c, ∀ m ≥ i, ∀ w, (measured hw).Le w q → ∀ a,
         K.K w (zfNat r) (zfNat m) a → a ∉ (tests V y S d).bad) ∧
+      (∀ t ∈ N, Table (measured hw) ZFSet.omega (tests V y S d).B (tests V y S d).U t →
+        ∀ r, (measured hw).Le r q → ∀ k, ∃ w, (measured hw).Le w r ∧ Hits (tests V y S d) t k w) ∧
       ∀ D ∈ N, Table (measured hw) ZFSet.omega (tests V y S d).A (tests V y S d).W D →
         ∃ k : ℕ, ∀ m ≥ k, ∀ w, (measured hw).Le w q → ∀ a,
           ZFSet.pair w (ZFSet.pair (zfNat m) a) ∈ D → a ∉ (tests V y S d).bad := by
@@ -133,22 +135,30 @@ theorem master (h : ArithModel W θ N) (hQ : RandomGuess.Has N (measured hw))
   obtain ⟨b⟩ := Numbering.exists_of_model h.model h.model.elem.1 (fun _ h ↦ h) hpN
   obtain ⟨f, hf⟩ := e.number_dense h.model hQ.carrier
   obtain ⟨D, hd, ht⟩ := hn
-  obtain ⟨g⟩ := number_tables h.model hi hd ht
+  obtain ⟨g⟩ := number_tables h.model hi.A hi.W hd ht
+  obtain ⟨a⟩ := number_hits h hQ.carrier hi
   let R (n : ℕ) := single h (ZFSet.mem_sep.mp (g.hit n)).1 (ZFSet.mem_sep.mp (g.hit n)).2
   have hpc := ((mem_measured hw).mp hp).2
-  obtain ⟨u, hm, h0, hs, hc, hf⟩ := b.point_fusion e h hy' hf (e.ar_good h hi g)
-    (fun n _ hm h0 _ hu hc hk ↦ (R n).step e h hQ.carrier hQ.order hy
-      (ZFSet.mem_sep.mp (f.hit n)).1 (ZFSet.mem_sep.mp (f.hit n)).2 (fun _ h ↦ h) hm h0 hu hc hk)
+  obtain ⟨u, hm, h0, hs, hc, hf⟩ := b.point_fusion e h hy'
+    (D := fun n j ↦ (∃ z ∈ f.x n, (measured hw).Le (e.x j) z) ∧
+      Hits (tests V y S d) (a.x n.unpair.1) n.unpair.2 (e.x j))
+    (Ar.and (arithClosed_reals (V := W)) hf (e.ar_hits a h.model.elem.1 hi)) (e.ar_good h hi g)
+    (fun n _ hm h0 _ hu hc hk ↦ (R n).step e h hQ.carrier hQ.order hT hG
+      (ZFSet.mem_sep.mp (a.hit n.unpair.1)).1 (ZFSet.mem_sep.mp (a.hit n.unpair.1)).2 n.unpair.2
+      (ZFSet.mem_sep.mp (f.hit n)).1 (ZFSet.mem_sep.mp (f.hit n)).2
+      (fun _ h h' ↦ ⟨h, h'⟩) hm h0 hu hc hk)
     (mass_mem_submodel h hpN hpc) hpc.pos hu (K.closed_guard _ _ _) hk
   have hq := cond_mem_measured hw hm h0
   have ht := tree_cond.{u} hm.1 h0
   rw [← ht] at hs hc
   refine ⟨_, (measured_le hw).mpr ⟨hq, hp, hs⟩, e.generic_of_front h hQ.order f hq ?_,
-    fun r hr' m hm' ↦ K.clear e hs hc ?_, fun A ha ha' ↦ ?_⟩
+    fun r hr' m hm' ↦ K.clear e hs hc ?_, e.hits_of_front a ?_, fun A ha ha' ↦ ?_⟩
   · rw [mass_cond hm.1 h0]
-    exact fun n ↦ (hf n).1
+    exact fun n ↦ (hf n).1.weaken (fun _ h ↦ h.1)
   · obtain ⟨L, hL⟩ := K.guard_front e (y := y) h hp hpN hr hr' hm'
     exact ⟨L, fun t hl h ↦ hL t h hl⟩
+  · rw [mass_cond hm.1 h0]
+    exact fun n ↦ (hf n).1.weaken (fun _ h ↦ h.2)
   obtain ⟨n, rfl⟩ := g.surj (ZFSet.mem_sep.mpr ⟨ha, ha'⟩)
   obtain ⟨k, hk⟩ := (hf n).2
   refine ⟨k, fun m hm' w hwq a hwa ↦ (R n).clear e (r := 0) (m := m)

@@ -108,8 +108,13 @@ theorem exists_guard (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     (fun i ↦ ((mem_measured hV).mp (hr i)).2.pos) (F := fun i ↦ K.guard (r i) c i)
     hf (fun _ ↦ K.closed_guard _ _ _) (e := fun i ↦ c * (2 * (2⁻¹ : ℝ) ^ i))
     (fun _ ↦ by positivity) (by
-      simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹)
-        (by norm_num)).const_mul 2).const_mul (c : ℝ))
+      intro ε hε
+      have h0 := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹)
+        (by norm_num)).const_mul 2).const_mul (c : ℝ)
+      obtain ⟨L, hL⟩ := (h0.eventually_lt_const (by simpa using hε)).exists
+      exact ⟨L, fun n ↦ by
+        simp only [pow_add, ← mul_assoc]
+        exact mul_le_mul_of_nonneg_right (by simpa [mul_assoc] using hL.le) (by positivity)⟩)
     (fun i ↦ K.light_guard (hr i) c i) hy k
   exact ⟨i, hf.comp hA (f := fun p : Str × Str ↦ (i, p)) (by arith hA), hi⟩
 

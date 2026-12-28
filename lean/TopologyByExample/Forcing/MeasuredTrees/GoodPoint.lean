@@ -13,8 +13,8 @@ import Mathlib.Tactic.Linarith
 # Keeping a large section at a random point
 
 When each horizontal section can fail only on a light set of strings, all
-but a small set of points have a large vertical section. As the weights tend
-to zero, some large section occurs at the given random point. The masses of
+but a small set of points have a large vertical section. As the weights decay
+geometrically, some large section occurs at the given random point. The masses of
 the first coordinate may change throughout the sequence.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -98,7 +98,8 @@ theorem exists_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → P
     (h : ArithClosed 𝒩) (ha : ArR 𝒩 fun p : ℕ × Str ↦ A p.1 p.2)
     (hm : ∀ i, IsMass (A i)) (h0 : ∀ i, 0 < A i [])
     (hf : Ar 𝒩 fun p : ℕ × Str × Str ↦ F p.1 p.2.1 p.2.2) (hc : ∀ i, Closed₂ (F i))
-    {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i) (hlim : Tendsto e atTop (𝓝 0))
+    {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i)
+    (hlim : ∀ ε > 0, ∃ L, ∀ n, e (L + n) ≤ ε * 2⁻¹ ^ n)
     (hl : ∀ i, Light (F i) (A i) (e i))
     (hy : ∀ S : Set Str, (Ar 𝒩 fun s ↦ s ∈ S) → weight S ≠ ⊤ → Passes y S) (k : ℕ) :
     ∃ i, ∀ n, A i [] ≤ seen (F i) (A i) (seg y n) + 2⁻¹ ^ k * A i [] := by
@@ -119,24 +120,17 @@ theorem exists_large_at {A : ℕ → Str → ℝ} {F : ℕ → Str → Str → P
       exact sumAt_congr fun _ _ _ ↦ by congr
     have h1 := ha.comp h (f := fun p : ℕ × Str ↦ (p.1, [])) (by arith h)
     exact ArR.le h h1 (ArR.add h hs (ArR.mul h ((ArR.halves h).comp h (.const k)) h1))
-  have hclosed (i) : TrivialMiller.Closed (T i) := by
-    intro s t hs ht
-    obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le hs.length_le
-    change A i [] ≤ seen (F i) (A i) t + ε * A i [] at ht
-    change A i [] ≤ seen (F i) (A i) s + ε * A i []
-    refine le_trans ht (add_le_add_left ?_ _)
-    unfold seen
-    rw [hj]
-    exact sec_anti (hc i).flip (hm i) hs (by simp)
-  refine exists_body_of_ae h ht hclosed ?_ hy
-  rw [ae_iff, show {x | ¬∃ i, x ∈ body (T i)} = (⋃ i, body (T i))ᶜ by ext; simp]
-  have h1 : 1 ≤ bits.real (⋃ i, body (T i)) := by
-    have h2 := (hlim.div_const ε).const_sub 1
-    rw [zero_div, sub_zero] at h2
-    exact le_of_tendsto' h2 fun i ↦ ((hl i).measure (hc i) (hm i) (h0 i) (he i) hε).trans
-      (measureReal_mono (Set.subset_iUnion (fun j ↦ body (T j)) i) (measure_ne_top _ _))
-  rw [← ofReal_measureReal (measure_ne_top _ _), probReal_compl_eq_one_sub
-    (MeasurableSet.iUnion fun i ↦ measurableSet_body _)]
-  exact ENNReal.ofReal_eq_zero.mpr (sub_nonpos.mpr h1)
+  obtain ⟨L, hL⟩ := hlim ε hε
+  have hsmall (n : ℕ) : bits (body (T (L + n)))ᶜ ≤ 2⁻¹ ^ n := by
+    have h1 := (hl (L + n)).measure (hc _) (hm _) (h0 _) (he _) hε
+    have h2 := (div_le_iff₀' hε).mpr (hL n)
+    rw [← ofReal_measureReal (measure_ne_top _ _),
+      probReal_compl_eq_one_sub (measurableSet_body (T (L + n)))]
+    change 1 - e (L + n) / ε ≤ bits.real (body (T (L + n))) at h1
+    refine (ENNReal.ofReal_le_ofReal (show _ ≤ (2⁻¹ : ℝ) ^ n by linarith)).trans ?_
+    rw [ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_inv_of_pos two_pos, ENNReal.ofReal_ofNat]
+  obtain ⟨i, hi⟩ := eventually_body h
+    (ht.comp h (f := fun p : ℕ × Str ↦ (L + p.1, p.2)) (by arith h)) hsmall hy
+  exact ⟨L + i, hi i le_rfl⟩
 
 end TopologyByExample.MeasuredTrees

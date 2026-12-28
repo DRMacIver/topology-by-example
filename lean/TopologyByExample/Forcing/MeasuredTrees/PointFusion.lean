@@ -109,8 +109,6 @@ private theorem ar_fitsAt (hy : Ar (reals V) fun i ↦ y i = true) :
 
 variable {D : ℕ → ℕ → Prop} {H : ℕ → ℕ → ℕ → Prop}
 
-set_option maxHeartbeats 650000 in
--- The arithmetic fusion relation quantifies over both conditions and closed tests.
 include b in
 /-- Fuse closed tests and dense sets in the model, retaining eventual control
 of every row of the given sequence. -/
@@ -160,7 +158,7 @@ theorem point_fusion (hm : ArithModel V θ N) (hy : Ar (reals V) fun i ↦ y i =
   have ht : Antitone T := antitone_nat_of_succ_le fun i _ hu ↦ (hf' i).2.1.2.1 _ _ hu
   have htc (n) : Closed (T n) := (hf' n).1.1.slice_closed y
   let C := {t : Str | t ∈ T t.length}
-  have hC : Closed C := fun t ht' s hs ↦ ht hs.length_le (htc _ _ ht' _ hs)
+  have hC : Closed C := fun t ht' s hs ↦ ht hs.length_le (htc t.length t ht' s hs)
   have hca : Ar (reals V) fun s ↦ s ∈ C := by
     obtain ⟨F, hF, eh⟩ : ∃ F, Ar (reals V) F ∧ ∀ i u, f i = u ↔ F (i, u) :=
       ⟨_, hfa, fun _ _ ↦ Iff.rfl⟩
@@ -168,16 +166,16 @@ theorem point_fusion (hm : ArithModel V θ N) (hy : Ar (reals V) fun i ↦ y i =
       (by arith h [hF, hX]) fun s ↦ ?_
     simp [← eh, ← hx, C, T]
   have h1 : 0 < restrict q C [] := by
-    refine (half_pos (show 0 < q [] from he.symm ▸ hp0)).trans_le
-      (le_restrict hq.1.toIsMass hC 0 fun n _ ↦ ?_)
+    have hpos : 0 < q [] := by rw [he]; exact hp0
+    refine (half_pos hpos).trans_le (le_restrict (s := []) hq.1.toIsMass hC 0 fun n _ ↦ ?_)
     have h2 := (hf' n).1.2 n
     rw [← sumAt_slice] at h2
-    refine le_trans ?_ (h2.trans_eq (sumAt_congr fun t _ ht ↦ ?_))
+    refine le_trans ?_ (h2.trans_eq (sumAt_congr (g := C.indicator q) fun t _ ht ↦ ?_))
     · rw [← (hf' n).2.2.2 [] (Nat.zero_le n)]
       unfold share
       have h3 := hq.1.nonneg []
       have : (0 : ℝ) ≤ 2⁻¹ ^ (n + 2) * q [] := by positivity
-      linarith
+      linarith only [this]
     · have h : t.length = n := by simpa using ht
       have e : t ∈ C ↔ t ∈ T n := by simp [C, h]
       classical
@@ -185,7 +183,7 @@ theorem point_fusion (hm : ArithModel V θ N) (hy : Ar (reals V) fun i ↦ y i =
   have hs' : supp (restrict q C) ⊆ supp q := fun _ h ↦ lt_of_lt_of_le h
     (restrict_le hq.1.toIsMass)
   have ht' : supp (restrict q C) ⊆ C := fun _ h ↦ mem_of_restrict hq.1.toIsMass h
-  refine ⟨_, restrict_mem h hq hC hca, h1, hs'.trans hs, fun t ht0 ↦ ?_,
+  refine ⟨restrict q C, restrict_mem h hq hC hca, h1, hs'.trans hs, fun t ht0 ↦ ?_,
     fun n ↦ ⟨(hf n).mono hs', ?_⟩⟩
   · have h1 : t ∈ T 0 := ht (Nat.zero_le t.length) (ht' ht0)
     simpa only [T, h0] using h1

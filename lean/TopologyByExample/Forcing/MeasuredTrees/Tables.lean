@@ -45,22 +45,51 @@ theorem ar_three {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hR : Defi
   exact ⟨fun ⟨_, _, rfl, rfl, h⟩ ↦ h, fun h ↦ ⟨_, _, rfl, rfl, h⟩⟩
 
 /-- Enumerate all tables for one system in the elementary submodel. -/
-theorem number_tables {T : TestSystem.{u}} (h : Model W θ N) (hi : T.IsIn W) (hd : D ∈ N)
-    (ht : Table Q ZFSet.omega T.A T.W D) :
-    Nonempty (Numbering W (ZFSet.sep (Table Q ZFSet.omega T.A T.W) N)) := by
+theorem number_tables {A R : ZFSet.{u}} (h : Model W θ N) (ha : A ∈ W) (hr : R ∈ W)
+    (hd : D ∈ N)
+    (ht : Table Q ZFSet.omega A R D) :
+    Nonempty (Numbering W (ZFSet.sep (Table Q ZFSet.omega A R) N)) := by
   have hp := Q.P_mem
   have hl := Q.le_mem
-  have ha := hi.A
-  have hw := hi.W
   have ho := omega_mem (M := W)
   have hj := prod_mem hp (prod_mem ho ha)
   refine Numbering.exists_of_model h (sep_mem_of_definable ?_ h.elem.1)
     ZFSet.sep_subset (ZFSet.mem_sep.mpr ⟨hd, ht⟩)
-  rw [show Table Q ZFSet.omega T.A T.W = TableB Q.P Q.le
-    (ZFSet.prod Q.P (ZFSet.prod ZFSet.omega T.A)) ZFSet.omega T.A T.W from
+  rw [show Table Q ZFSet.omega A R = TableB Q.P Q.le
+    (ZFSet.prod Q.P (ZFSet.prod ZFSet.omega A)) ZFSet.omega A R from
       funext fun _ ↦ propext tableB_iff.symm]
   unfold TableB
   zfdef
+
+/-- The constant empty relation supplies a table in every submodel. -/
+theorem number_hits (h : ArithModel W θ N) (hp : Q.P ∈ N) (hi : (tests V y S d).IsIn W) :
+    Nonempty (Numbering W (ZFSet.sep
+      (Table Q ZFSet.omega (tests V y S d).B (tests V y S d).U) N)) := by
+  have hm := h.model
+  have he : (∅ : ZFSet.{u}) ∈ N := h.nat 0
+  have hs : ({∅} : ZFSet.{u}) ∈ N := by
+    simpa using elemSubmodel_upair_mem hm.mem hm.regular hm.omega hm.elem.2.2 he he
+  have ha : (∅ : ZFSet.{u}) ∈ (tests V y S d).B :=
+    (mem_powersetIn omega_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  refine number_tables hm hi.B hi.U (hm.prod_mem hp (hm.prod_mem h.omega hs))
+    ⟨fun z hz ↦ ?_, fun {p q x} hq hx ↦ ?_, fun h h' ↦ ?_, fun {p i a} h ↦ ?_,
+      fun p hp i hi ↦ ?_⟩
+  · obtain ⟨p, hp, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
+    obtain ⟨i, hi, a, ha', rfl⟩ := ZFSet.mem_prod.mp hx
+    obtain rfl := ZFSet.mem_singleton.mp ha'
+    exact ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hi, ha⟩⟩
+  · exact ZFSet.pair_mem_prod.mpr ⟨hq.mem_left, (ZFSet.pair_mem_prod.mp hx).2⟩
+  · simp only [ZFSet.pair_mem_prod, ZFSet.mem_singleton] at h h'
+    exact h.2.2.trans h'.2.2.symm
+  · obtain ⟨hi, ha⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp h).2
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
+    obtain rfl := ZFSet.mem_singleton.mp ha
+    have h0 : natSet.{u} ∅ = ∅ := by ext; simp [natSet]
+    rw [← h0, mem_testsU]
+    exact ⟨show natSet.{u} ∅ ∈ V by rw [h0]; exact empty_mem V,
+      fun c ↦ by simp [valueAt, weight]⟩
+  exact ⟨_, _, Q.le_refl p hp, ZFSet.pair_mem_prod.mpr
+    ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mpr rfl⟩⟩⟩
 
 namespace Rows
 

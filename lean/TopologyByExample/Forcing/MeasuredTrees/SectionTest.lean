@@ -27,7 +27,7 @@ namespace TopologyByExample.MeasuredTrees
 open Forcing Forcing.TransitiveModel Forcing.PartitionTight Forcing.RandomGuess
 open SplittingTrees (str num str_num primrec_str)
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N D d : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N d : ZFSet.{u}}
   {M : CTM.{u}} {hV : M.carrier ⊆ V}
   {W : Str → Str → Prop} {m : Str → ℝ} {k : ℕ}
 
@@ -98,13 +98,14 @@ private theorem seen_iff (hd : d ∈ (measured hV).P) (hw : Ar (reals V)
 
 /-- Closed sets in the submodel on which one condition covers the prescribed
 fraction of every section, or which avoid the initial good set at a finite level. -/
-theorem exists_test (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
-    (hd : D ∈ N) (hs : D ⊆ (measured hV).P) (hk : 0 < rat k.unpair)
+theorem bounded_test (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
+    (hk : 0 < rat k.unpair)
     (hw : Ar (reals N) fun p : Str × Str ↦ W p.1 p.2)
     {C : Set Str} (hc : Ar (reals N) fun v ↦ v ∈ C) :
-    ∃ E ∈ N, E ⊆ (measured hV).P ∧ ∀ a ∈ (measured hV).P, a ∈ N → (a ∈ E ↔
+    ∃ R : ZFSet.{u} → ZFSet.{u} → Prop, (∀ i j, BDef N fun ρ ↦ R (ρ i) (ρ j)) ∧
+      ∀ a ∈ (measured hV).P, ∀ d ∈ (measured hV).P, R a d ↔
       (∃ i, ∀ v ∈ tree a, v.length = i → v ∉ C) ∨
-      ∃ d ∈ D, d ∈ N ∧ ∀ v ∈ tree a, rat k.unpair * mass d [] ≤ seen W (mass d) v) := by
+      ∀ v ∈ tree a, rat k.unpair * mass d [] ≤ seen W (mass d) v := by
   have ha := h.arithClosed
   have ho := h.omega
   have hne := h.nonempty
@@ -121,35 +122,18 @@ theorem exists_test (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
   let P := (measured hV).P
   let F (a d : ZFSet.{u}) := ∀ v ∈ ZFSet.omega, R a v → ∃ b ∈ P,
       (∃ j ∈ ZFSet.omega, j = zfNat k ∧ B b d j) ∧ ∀ s ∈ ZFSet.omega, R b s → Z s v
-  let E := ZFSet.sep (fun a ↦
-    (∃ i ∈ ZFSet.omega, ∀ v ∈ ZFSet.omega, R a v → L v i → ¬ G v v) ∨
-    ∃ d ∈ D, F a d) P
-  refine ⟨E, sep_mem_model h.model hp (by
-    unfold F
-    bdef hne [hL _ _, hG _ _, hZ _ _, hR _ _, hB _ _ _]),
-    ZFSet.sep_subset, fun a h' han ↦ ?_⟩
+  refine ⟨fun a d ↦ (∃ i ∈ ZFSet.omega, ∀ v ∈ ZFSet.omega, R a v → L v i → ¬ G v v) ∨
+    F a d, fun _ _ ↦ by
+      unfold F P
+      bdef hne [hL _ _, hG _ _, hZ _ _, hR _ _, hB _ _ _], fun a h' d hd ↦ ?_⟩
   have hstr {A : Str → Prop} : (∀ i, A (str i)) ↔ ∀ v, A v :=
     ⟨fun h v ↦ str_num v ▸ h (num v), fun h _ ↦ h _⟩
-  have hV' : a ∈ P := h'
-  simp only [E, ZFSet.mem_sep, and_iff_right hV', exists_mem_omega, forall_mem_omega, eL, eG,
-    eR _ ((mem_measured hV).mp h').2]
+  simp only [F, exists_mem_omega, forall_mem_omega, eL, eG, eR _ ((mem_measured hV).mp h').2]
   refine or_congr (exists_congr fun i ↦ hstr (A := fun v ↦ v ∈ tree a → v.length = i → v ∉ C)) ?_
-  have hsel : (∃ d ∈ D, F a d) ↔ ∃ d ∈ D, d ∈ N ∧ F a d := by
-    refine ⟨fun ⟨d, hd', hf⟩ ↦ ?_, fun ⟨d, hd, _, hf⟩ ↦ ⟨d, hd, hf⟩⟩
-    have hh : ZFSet.sep (fun d ↦ ∃ c ∈ P, c = a ∧ F c d) D ∈ N := by
-      refine sep_mem_model h.model hd ?_
-      unfold F
-      bdef hne [hZ _ _, hR _ _, hB _ _ _]
-    obtain ⟨d, hd, hh⟩ := h.model.pick hh ⟨d, ZFSet.mem_sep.mpr ⟨hd', a, hV', rfl, hf⟩⟩
-    obtain ⟨hd', c, -, ec, hf'⟩ := ZFSet.mem_sep.mp hh
-    exact ⟨d, hd', hd, ec ▸ hf'⟩
-  rw [hsel]
-  refine exists_congr fun d ↦ and_congr_right fun hD ↦ and_congr_right fun _ ↦ ?_
-  simp only [F, exists_mem_omega, forall_mem_omega, eR _ ((mem_measured hV).mp h').2]
-  have hdc := ((mem_measured hV).mp (hs hD)).2
+  have hdc := ((mem_measured hV).mp hd).2
   rw [← hstr (A := fun v ↦ v ∈ tree a → rat k.unpair * mass d [] ≤ seen W (mass d) v)]
   refine forall_congr' fun i ↦ imp_congr_right fun _ ↦ ?_
-  rw [seen_iff (hs hD) (h.model.trans hw) hk]
+  rw [seen_iff hd (h.model.trans hw) hk]
   refine exists_congr fun b ↦ and_congr_right fun hb ↦ ?_
   have hbc := ((mem_measured hV).mp hb).2
   simp only [zfNat_injective.eq_iff, exists_eq_left, eB b d hbc hdc, eR b hbc, eZ]

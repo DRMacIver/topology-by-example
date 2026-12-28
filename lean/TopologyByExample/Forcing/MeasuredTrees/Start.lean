@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredTrees.Guard
 public import TopologyByExample.Forcing.MeasuredTrees.PointFusion
 import Mathlib.Tactic.Linarith
+import TopologyByExample.Forcing.PartitionTight.Select
 
 /-!
 # Starting the fusion below an interpretation
@@ -40,13 +41,11 @@ theorem start (h : ArithModel V θ N) (hp : (measured hV).P ∈ N) (hl : (measur
   have hm := h.model
   have hne := h.nonempty
   have ho := h.omega
-  obtain ⟨E, he, hes, her⟩ := K.readers h hp
-  let B := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ p ∈ E, z = ZFSet.pair i p ∧
-    ∃ a ∈ (measured hV).P, ZFSet.pair i a ∈ r ∧ ZFSet.pair p a ∈ (measured hV).le)
-    (ZFSet.prod ZFSet.omega (measured hV).P)
-  have hb : B ∈ N := sep_mem_model hm (hm.prod_mem ho hp) (by bdef hne)
-  obtain ⟨f, hfn, hfs, hfc, hfu⟩ := exists_uniformization hm ho hp hb
-  have h1 (i : ℕ) : ∃ p ∈ N, p ∈ (measured hV).P ∧ ZFSet.pair (zfNat i) p ∈ f := by
+  obtain ⟨E, he, -, her⟩ := K.readers h hp
+  obtain ⟨f, hfn, p, hp', hf'⟩ := select_in_model hm ho hp zfNat
+    (fun i ↦ ⟨zfNat_mem_omega i, h.nat i⟩)
+    (R := fun i p ↦ p ∈ E ∧ ∃ a ∈ (measured hV).P, ZFSet.pair i a ∈ r ∧
+      ZFSet.pair p a ∈ (measured hV).le) (fun _ _ ↦ by bdef hne) (fun i ↦ by
     have hi := zfNat_mem_omega.{u} i
     have ha := apply_mem_codomain hf hi
     have ha' := pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hi)
@@ -54,19 +53,11 @@ theorem start (h : ArithModel V θ N) (hp : (measured hV).P ∈ N) (hl : (measur
       ⟨_, ZFSet.mem_sep.mpr ⟨ha, ha'⟩⟩
     obtain ⟨ha, ha'⟩ := ZFSet.mem_sep.mp ha
     obtain ⟨p, -, hpa, hpr⟩ := K.exists_reader h hp hl han ha
-    obtain ⟨q, hq, hq'⟩ := hfc _ hi _ hpa.mem_left (ZFSet.mem_sep.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hpa.mem_left⟩, _, hi, p, (her _ hpa.mem_left).mpr hpr,
-        rfl, _, ha, ha', hpa⟩)
-    obtain ⟨p, hn, hp⟩ := hm.pick (hm.section_mem hp hfn (h.nat i))
-      ⟨_, ZFSet.mem_sep.mpr ⟨hq, hq'⟩⟩
-    exact ⟨p, hn, ZFSet.mem_sep.mp hp⟩
-  choose p hn hp' hf' using h1
-  obtain ⟨i, hi, hi'⟩ := K.exists_guard h hp hp' (R := fun i p ↦ ZFSet.pair i p ∈ f)
-    (fun _ _ ↦ by bdef hne) (fun i q hq ↦ ⟨fun hq' ↦
-      hfu _ (zfNat_mem_omega i) _ hq _ (hp' i) hq' (hf' i), fun e ↦ e.symm ▸ hf' i⟩) hy c 2
-  obtain ⟨-, j, -, q, hq, e, a, -, ha, h'⟩ := ZFSet.mem_sep.mp (hfs _ (hf' i))
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e
-  refine ⟨i, p i, hn i, ?_, (her _ (hp' i)).mp hq, hi, fun n ↦ ?_⟩
+    exact ⟨p, hpa.mem_left, (her _ hpa.mem_left).mpr hpr, a, ha, ha', hpa⟩)
+  obtain ⟨i, hi, hi'⟩ := K.exists_guard h hp (fun i ↦ (hp' i).1)
+    (R := fun i p ↦ ZFSet.pair i p ∈ f) (fun _ _ ↦ by bdef hne) hf' hy c 2
+  obtain ⟨hp', hn, hq, a, -, ha, h'⟩ := hp' i
+  refine ⟨i, p i, hn, ?_, (her _ hp').mp hq, hi, fun n ↦ ?_⟩
   · rwa [apply_eq_of_mem (isFunction_of_isFunc hf) ha]
   unfold share
   norm_num

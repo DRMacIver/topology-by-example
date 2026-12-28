@@ -9,15 +9,17 @@ public import TopologyByExample.Forcing.Arithmetic.Submodel
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.MeasuredTrees.Bounded
 public import TopologyByExample.Forcing.MeasuredTrees.Cover
+public import TopologyByExample.Forcing.MeasuredTrees.Partition
 import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
-# Random points meet dense families of supports
+# Deciding a member of a dense family by a finite prefix
 
 Take finite unions of supports, each covering enough uniform mass to witness
-one of the possible rational lower bounds. They cover a random point, since
+one of the possible rational lower bounds. They exhaust the uniform measure, since
 otherwise a positive residual mass admits an extension of every finite union
-by the same positive amount.
+by the same positive amount. Refine to a partition at one level, with
+arbitrarily small loss.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -33,7 +35,7 @@ open Forcing.TrivialMiller Filter Topology
 open SplittingTrees (str num str_num primrec_str)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N E : ZFSet.{u}}
-  {M : CTM.{u}} {hV : M.carrier ⊆ V} {y : ℕ → Bool}
+  {M : CTM.{u}} {hV : M.carrier ⊆ V}
 
 theorem ar_two (h : ArithModel V θ N) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hR : BDef N fun ρ ↦ R (ρ 0) (ρ 1)) :
@@ -158,13 +160,15 @@ private theorem covering (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     exact ⟨_, zfNat_mem_iff.mpr k.lt_succ_self, _, hy, hyf, r, hry, hs⟩
 
 /-- If each arithmetic positive residual mass admits a positive part supported in
-some member of E, then a random point meets E in the elementary submodel. -/
-theorem exists_support (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
+some member of E, then on a closed set of arbitrarily large measure some
+level of the tree determines a covering member of E. -/
+theorem exists_partitioned_support (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     (he : E ∈ N) (hs : E ⊆ (measured hV).P)
     (hd : ∀ m ∈ masses (reals N), 0 < m [] → ∃ r ∈ masses (reals N), 0 < r [] ∧ r ≤ m ∧
       ∃ a ∈ E, supp r ⊆ tree a)
-    (hy : ∀ F : Set Str, (Ar (reals N) fun s ↦ s ∈ F) → weight F ≠ ⊤ → Passes y F) :
-    ∃ a ∈ E, a ∈ N ∧ y ∈ body (tree a) := by
+    {c : ℝ} (h0 : 0 ≤ c) (h1 : c < 1) :
+    ∃ p ∈ (measured hV).P, p ∈ N ∧ c < mass p [] ∧ mass p ≤ uniform ∧
+      ∃ L, ∀ t ∈ tree p, t.length = L → ∃ a ∈ E, a ∈ N ∧ BelowAt p t a := by
   classical
   have hev := h.model.trans he
   have hA := h.arithClosed
@@ -176,18 +180,30 @@ theorem exists_support (h : ArithModel V θ N) (hp : (measured hV).P ∈ N)
     rw [h]
     rintro t ⟨r, hr, ht⟩ s hs
     exact ⟨r, hr, (hrc hx hr).isSplitting.down _ ht _ hs⟩
-  by_cases hh : ∃ i, y ∈ body (T i)
-  · obtain ⟨i, hi⟩ := hh
+  obtain ⟨m, hm, hle, hlim⟩ := exists_residual hA ht hc hmono
+  rcases (hm.1.nonneg []).eq_or_lt with hm0 | hm0
+  · obtain ⟨i, hi⟩ := (hlim.eventually_const_lt (show c < 1 - m [] by simpa [← hm0])).exists
     obtain ⟨X, hx, hn, ht⟩ := hu i
-    rw [ht] at hi
-    choose a ha hm using hi
-    have hf : Finite {a | a ∈ X} := finite_of_mem_finSubsetsIn hev hx
-    obtain ⟨b, hb⟩ := Finite.exists_infinite_fiber fun n ↦ (⟨a n, ha n⟩ : {a | a ∈ X})
-    refine ⟨_, subset_of_mem_finSubsetsIn hev hx b.prop, hn b.prop, fun n ↦ ?_⟩
-    obtain ⟨k, hk, hl⟩ := (Set.infinite_coe_iff.mp hb).exists_gt n
-    have e : a k = b.val := congrArg Subtype.val hk
-    exact (hrc hx b.prop).isSplitting.down _ (e ▸ hm k) _ (seg_prefix y hl.le)
-  obtain ⟨m, hm, hm0, hle, hlim⟩ := exists_residual hA ht hc hmono hy (not_exists.mp hh)
+    let Y := tree '' {a | a ∈ X}
+    have hy : Y.Finite := (Set.finite_coe_iff.mp (finite_of_mem_finSubsetsIn hev hx)).image _
+    have he : T i = ⋃₀ Y := by
+      rw [ht]
+      ext t
+      exact ⟨fun ⟨a, ha, ht⟩ ↦ ⟨_, ⟨_, ha, rfl⟩, ht⟩, fun ⟨_, ⟨a, ha, e⟩, ht⟩ ↦
+        ⟨a, ha, e.symm ▸ ht⟩⟩
+    rw [he] at hi
+    obtain ⟨C, hc, ha, ⟨L, hL⟩, hk⟩ := exists_partition hA uniform_nearlyFair.toIsMass hy
+      (fun _ ⟨a, ha, e⟩ ↦ e ▸ ⟨(hrc hx ha).isSplitting.down,
+        (mass_mem_submodel h (hn ha) (hrc hx ha)).2.pos hA⟩) hi
+    have hC := restrict_mem hA (uniform_mem_masses hA) hc ha
+    have hpos := h0.trans_lt hk
+    refine ⟨_, cond_mem_measured hV (masses_submodel h hC) hpos, cond_mem_submodel h hC, ?_⟩
+    rw [mass_cond hC.1 hpos, tree_cond hC.1 hpos]
+    refine ⟨hk, fun _ ↦ restrict_le uniform_nearlyFair.toIsMass, L, fun t ht e ↦ ?_⟩
+    obtain ⟨_, ⟨a, ha, e⟩, h'⟩ := hL t (mem_of_restrict uniform_nearlyFair.toIsMass ht) e.ge
+    refine ⟨a, subset_of_mem_finSubsetsIn hev hx ha, hn ha, ?_⟩
+    rw [BelowAt, tree_cond hC.1 hpos, e]
+    exact fun _ hu hi ↦ h' _ (mem_of_restrict uniform_nearlyFair.toIsMass hi) hu
   obtain ⟨r, hr, hr0, hrm, a, ha, hra⟩ := hd m hm hm0
   obtain ⟨i, hi⟩ := (hlim.eventually_const_lt (sub_lt_self _ hr0)).exists
   let b := restrict uniform (T i)

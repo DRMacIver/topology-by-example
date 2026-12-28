@@ -39,6 +39,19 @@ structure Rows (N : ZFSet.{u}) (Q : ForcingPoset V) where
   uniq : ∀ ⦃p q e m a b⦄, Q.Compat p q → K p e m a → K q e m b → a = b
   small : ∀ ⦃p e m a⦄, K p (zfNat e) (zfNat m) (zfNat a) → weight (listSet a) ≤ 2⁻¹ ^ m
 
+/-- Inclusion of the support above a node is bounded on condition codes. -/
+theorem bounded_below (h : ArithModel V θ N) :
+    ∃ B : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
+      (∀ i j k, BDef N fun ρ ↦ B (ρ i) (ρ j) (ρ k)) ∧
+      ∀ p r, IsCond p → IsCond r → ∀ i, B p r (zfNat i) ↔ BelowAt p (str i) r := by
+  obtain ⟨B, hB, eB⟩ := bounded h (R := fun G U n ↦ ∀ t, str n <+: t →
+    ((∀ j, j ∉ G) ∨ Positive G t) → ((∀ j, j ∉ U) ∨ Positive U t))
+    (by unfold Positive Has; parith [primrec_str])
+  refine ⟨B, hB, fun p r hpc hrc i ↦ ?_⟩
+  rw [eB _ _ hpc.1 hrc.1]
+  simp only [BelowAt, tree, mass, mem_supp_massOf hpc.2, mem_supp_massOf hrc.2,
+    Set.eq_empty_iff_forall_notMem]
+
 namespace Rows
 
 variable (K : Rows N (measured hV))
@@ -81,17 +94,13 @@ theorem bounded_decides (h : ArithModel V θ N) (hp : (measured hV).P ∈ N) :
       ∀ p ∈ (measured hV).P, ∀ i e m a,
         R p (zfNat i) (zfNat e) (zfNat m) (zfNat a) ↔ K.Decides p (str i) e m a := by
   have hne := h.nonempty
-  obtain ⟨B, hB, eB⟩ := bounded h (R := fun G U n ↦ ∀ t, str n <+: t →
-    ((∀ j, j ∉ G) ∨ Positive G t) → ((∀ j, j ∉ U) ∨ Positive U t))
-    (by unfold Positive Has; parith [primrec_str])
+  obtain ⟨B, hB, eB⟩ := bounded_below h
   refine ⟨fun p s e m a ↦ ∃ r ∈ (measured hV).P, K.K r e m a ∧ B p r s,
     fun _ _ _ _ _ ↦ by bdef hne [K.form _ _ _ _, hB _ _ _], fun p h' i e m a ↦ ?_⟩
   have hpc := ((mem_measured hV).mp h').2
   refine exists_congr fun r ↦ and_congr_right fun hr ↦ and_congr_right fun _ ↦ ?_
   have hrc := ((mem_measured hV).mp hr).2
-  rw [eB _ _ hpc.1 hrc.1]
-  simp only [BelowAt, tree, mass, mem_supp_massOf hpc.2, mem_supp_massOf hrc.2,
-    Set.eq_empty_iff_forall_notMem]
+  exact eB _ _ hpc hrc i
 
 theorem readers (h : ArithModel V θ N) (hp : (measured hV).P ∈ N) :
     ∃ E ∈ N, E ⊆ (measured hV).P ∧ ∀ p ∈ (measured hV).P, p ∈ E ↔ K.Reads p := by

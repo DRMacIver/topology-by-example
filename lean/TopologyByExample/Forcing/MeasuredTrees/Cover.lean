@@ -12,9 +12,8 @@ public import TopologyByExample.Forcing.TrivialMiller.Counting
 /-!
 # Residual mass outside an increasing sequence of closed sets
 
-If a random point is outside the entire sequence, the residual mass is positive.
-Computing it as the limit of differences gives its code in the same model, without
-a choice of approximating open sets.
+Computing the residual mass as the limit of differences gives its code in the
+same model, without a choice of approximating open sets.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -26,7 +25,7 @@ namespace TopologyByExample.MeasuredTrees
 open Forcing Forcing.PartitionTight Forcing.RandomGuess Forcing.TrivialMiller FairBits
 open Filter Topology MeasureTheory
 
-variable {𝒩 : Set (Set ℕ)} {T : ℕ → Set Str} {U : Set Str} {y : ℕ → Bool}
+variable {𝒩 : Set (Set ℕ)} {T : ℕ → Set Str} {U : Set Str}
   {m r : Str → ℝ}
 
 /-- A mass bounded by `m` and supported on a closed set is bounded by the restriction. -/
@@ -102,10 +101,8 @@ theorem ArR.restrictions (h : ArithClosed 𝒩)
 
 /-- Residual mass can be added to any of the covered masses. -/
 theorem exists_residual (h : ArithClosed 𝒩) (ht : Ar 𝒩 fun p : ℕ × Str ↦ p.2 ∈ T p.1)
-    (hc : ∀ i, MeasuredTrees.Closed (T i)) (hmono : Monotone T)
-    (hy : ∀ F : Set Str, (Ar 𝒩 fun s ↦ s ∈ F) → weight F ≠ ⊤ → Passes y F)
-    (hout : ∀ i, y ∉ body (T i)) :
-    ∃ r ∈ masses 𝒩, 0 < r [] ∧
+    (hc : ∀ i, MeasuredTrees.Closed (T i)) (hmono : Monotone T) :
+    ∃ r ∈ masses 𝒩,
       (∀ i s, restrict uniform (T i) s + r s ≤ uniform s) ∧
       Tendsto (fun i ↦ restrict uniform (T i) []) atTop (𝓝 (1 - r [])) := by
   have hu := uniform_nearlyFair.toIsMass
@@ -142,17 +139,6 @@ theorem exists_residual (h : ArithClosed 𝒩) (ht : Ar 𝒩 fun p : ℕ × Str 
       ((ArR.restrictions h ht).comp h (f := fun p : Str × ℕ ↦ (p.2, p.1)) (by arith h))
     exact ArR.iInf h (g := fun s i ↦ a i s)
       (h1.congr fun p ↦ (abs_of_nonneg ((ha p.2).nonneg p.1)).symm)
-  refine ⟨r, ⟨hfair, har⟩, ?_, hup, hlim⟩
-  by_contra! hh
-  have hbody := measurableSet_body
-  have h1 := MeasurableSet.iUnion (fun i ↦ hbody (T i))
-  have h2 : 1 ≤ bits.real (⋃ i, body (T i)) := by
-    exact (show 1 ≤ 1 - r [] by linarith).trans (le_of_tendsto' hlim fun i ↦
-      (restrict_le_bits (hc i)).trans (measureReal_mono (fun x hx ↦ Set.mem_iUnion.mpr ⟨i, hx⟩)))
-  obtain ⟨i, hi⟩ := exists_body_of_ae h ht (fun i _ _ h ht ↦ hc i _ ht _ h) (by
-    rw [ae_iff, show {x | ¬∃ i, x ∈ body (T i)} = (⋃ i, body (T i))ᶜ by ext; simp]
-    rw [← ofReal_measureReal (measure_ne_top _ _), probReal_compl_eq_one_sub h1]
-    exact ENNReal.ofReal_eq_zero.mpr (sub_nonpos.mpr h2)) hy
-  exact hout i hi
+  exact ⟨r, ⟨hfair, har⟩, hup, hlim⟩
 
 end TopologyByExample.MeasuredTrees
