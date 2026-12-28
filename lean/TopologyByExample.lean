@@ -4251,6 +4251,7 @@ public import TopologyByExample.Cardinals.UnionsOfImages
 public import TopologyByExample.Cardinals.WeakCoverDegrees
 public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
+public import TopologyByExample.Forcing.FanGuides.Bridge
 public import TopologyByExample.Forcing.FanGuides.Concrete
 public import TopologyByExample.Forcing.FanGuides.Rows
 public import TopologyByExample.Forcing.FanGuides.Size
