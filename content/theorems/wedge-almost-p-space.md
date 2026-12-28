@@ -11,7 +11,6 @@ lean: TopologyByExample.ClosedPointWedge.almostP
 
 The [closed-point wedge](../operators/wedge.md) of two
 [almost P-spaces](../properties/almost-p-space.md) is an almost P-space.
-In fact the gluing points can be arbitrary.
 
 ## Proof
 
@@ -25,3 +24,5 @@ are nonempty and both interiors contain this point, so their union
 is a nonempty open subset of the wedge contained in $G$.
 The one-point convention when a closed point is unavailable also
 gives an almost P-space. $\blacksquare$
+
+The argument works for arbitrary gluing points.

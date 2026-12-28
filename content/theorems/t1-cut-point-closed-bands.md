@@ -18,7 +18,8 @@ member contains two disjoint members.
 Fix a root $r$. For each $p\ne r$ split $X\setminus\{p\}$ into
 nonempty disjoint open sets $U_p,V_p$ with $r\in U_p$. Write
 $D_p=V_p\cup\{p\}$ and $E_p=U_p\cup\{p\}$. These closed sets are
-[connected](cut-point-space-implies-not-compact.md).
+connected. Indeed, if one of them split into two nonempty closed parts,
+adjoining the other set to the part containing $p$ would separate $X$.
 Write $p\prec q$ when $q\in V_p$. Then $E_p\subseteq U_q$ by
 connectedness, so $D_q\subseteq V_p$. In particular $\prec$ is transitive.
 

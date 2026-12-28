@@ -138,7 +138,9 @@ The unconditional search covers all the stated questions. For the
 conditional follow-up we used earlier runs to select witnesses,
 exclusions and both branches of case splits, and checked them again
 on the final inputs. The conditional evidence is therefore a lower
-bound. In particular, `missing` records a gap in the search.
+bound. In particular, `missing` records a gap in the search, and `open`
+marks a conclusion without conditional evidence that has a linked open
+problem. The contexts listed in `single-open.csv` are a selection.
 
 From the repository root, after the usual catalogue checks, the
 following command searches all the available contexts. It may find

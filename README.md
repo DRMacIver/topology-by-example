@@ -9,8 +9,8 @@ SAT enumeration. The [verification guide](docs/verification.md) explains what ea
 establishes — and what it does not.
 
 What began as a formalised counterexample catalogue has grown into a library, toolset, and
-research programme spanning **4,326 topological spaces** and **135 parameterised families**,
-**394 properties**, **33 cardinal functions**, **16,741 theorems**,
+research programme spanning **4,342 topological spaces** and **135 parameterised families**,
+**394 properties**, **33 cardinal functions**, **16,804 theorems**,
 [Lean-backed LaTeX monographs](monographs/), an interactive
 browser-based **first-order query engine** (`Find & query`), a **Journal** of standalone
 human-readable mathematical papers (`journal/`), a **countable-transitive-model forcing library**
