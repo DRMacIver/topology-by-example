@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2663
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiQ.op2663
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a take an uncountable Q-set of labels. A disjoint union of principal
+  neighbourhoods maps openly and finite-to-one from a scattered metric space onto a normal
+  space with clopen convergent sequences. Collapsing the sequences is a second open map with
+  compact fibres. The Q-set property provides normality at both steps, while infinitely many
+  principal neighbourhoods in the range must meet at one collapsed point. The positive
+  consistency direction remains open.
