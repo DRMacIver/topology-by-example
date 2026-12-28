@@ -89577,8 +89577,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 3, p. 9",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every pseudocompact topological group is precompact and ccc, so this strengthens Question 2.",
+      "axioms_or_forcing_note": "The two-star bound holds in ZFC.",
+      "status_notes": "No. Every pseudocompact group is 2-starcompact. The proof uses finite covers by translates of arbitrary neighbourhoods of the identity, so it does not apply to spaces without a group structure. The general ccc question TBE-OP-4103 remains open.",
       "rank": 3052,
       "id": "TBE-OP-3052"
     },
@@ -96586,8 +96586,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 9.30, p. 322",
-      "axioms_or_forcing_note": "ZFC question; proved for countably compact abelian groups by Dikranjan-Trigos-Arrieta.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC counterexample. The result for countably compact abelian groups of Dikranjan and Trigos-Arrieta has a stronger hypothesis.",
+      "status_notes": "No. A nonmetrizable pseudocompact Boolean group can have a suitable set generating the whole group.",
       "rank": 3303,
       "id": "TBE-OP-3303"
     },
@@ -118880,7 +118880,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 2, p. 9",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every Tychonoff pseudocompact space is 3-starcompact, and non-ccc pseudocompact spaces failing 2-starcompactness are known.",
+      "status_notes": "Open. Every Tychonoff pseudocompact space is 3-starcompact, and non-ccc pseudocompact spaces failing 2-starcompactness are known. No topological group is an example, since every pseudocompact group is 2-starcompact (TBE-OP-3052).",
       "rank": 4097,
       "id": "TBE-OP-4103"
     },
