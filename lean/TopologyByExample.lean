@@ -1968,6 +1968,7 @@ public import TopologyByExample.Forcing.HitSystems.StemKeeps
 public import TopologyByExample.Forcing.HitSystems.StemPosets
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.HitSystems.Tree
+public import TopologyByExample.Forcing.HitSystems.Weighted.Rows
 public import TopologyByExample.Forcing.HittingRows.AvoidIteration
 public import TopologyByExample.Forcing.HittingRows.AvoidPoset
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
