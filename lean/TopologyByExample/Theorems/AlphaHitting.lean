@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.HittingPrinciples
+import Mathlib.Tactic.TypeStar
 import all TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.SparseTwin009
 
@@ -29,7 +30,7 @@ namespace TopologyByExample.Alpha
 
 open CardinalCharacteristics
 
-variable {X : Type} [TopologicalSpace X]
+variable {X : Type*} [TopologicalSpace X]
 
 private def admissible (x : X) (s : ℕ → Set X) : Set (Set X) :=
   {B | B.Infinite ∧ ∃ V, Converges x V ∧ ∀ n, ((s n ∩ B) \ V).Finite}
@@ -72,91 +73,60 @@ private theorem hitting_of_two (h : Space .two X) (x : X) (s : ℕ → Set X)
       exact ⟨hy.1, Or.inr (mem_iUnion.mpr ⟨i, hy.1, hi, fun n hn hny ↦
         hy.2 (mem_iUnion₂.mpr ⟨n, hn, hy.1, hny⟩)⟩)⟩
 
-private theorem one_of_small (u : TopologicalSpace ℕ) (hp : SmallHitting)
-    (hb : aleph 1 < boundingNumber) (h : @Space .two ℕ u) : @Space .one ℕ u := by
-  let : TopologicalSpace ℕ := u
-  classical
-  constructor
-  intro x s hs _
-  obtain ⟨G, hg, hc, ht⟩ := hp (admissible x s)
-    (fun _ hB ↦ hB.1) (hitting_of_two h x s hs)
-  choose V hv hfin using fun B : G ↦ (hg B.property).2
-  choose b hbnd using fun (B : G) (n : ℕ) ↦ (hfin B n).bddAbove
-  obtain ⟨g, hg'⟩ := isEventuallyBounded_of_cardinal_lt (F := range b)
-    (mk_range_le.trans_lt (hc.trans_lt hb))
-  let W := ⋃ n, s n \ Iic (g n)
-  have hall (n : ℕ) : (s n \ W).Finite := by
-    refine (finite_Iic (g n)).subset fun y hy ↦ ?_
-    exact by_contra fun he ↦ hy.2 (mem_iUnion.mpr ⟨n, hy.1, he⟩)
-  refine ⟨W, iUnion_mono fun _ ↦ sdiff_subset, to_countable _, ?_, ?_, hall⟩
-  · intro hf
-    apply (hs 0).2.1
-    refine ((hall 0).union hf).subset fun y hy ↦ ?_
-    by_cases hw : y ∈ W
-    · exact Or.inr hw
-    exact Or.inl ⟨hy, hw⟩
-  intro U hu
-  by_contra hinf
-  obtain ⟨B, hB, hit⟩ := ht (fun _ ↦ W \ U) (fun _ ↦ hinf)
-  let a : G := ⟨B, hB⟩
-  obtain ⟨N, hN⟩ := eventually_atTop.1 (hg' (b a) (mem_range_self a))
-  have hf := (finite_Iio N).biUnion (t := fun n ↦ s n \ U) fun n _ ↦ (hs n).2.2 _ hu
-  refine (hit 0) (((hv a U hu).union hf).subset ?_)
-  rintro y ⟨⟨hy, hyU⟩, hyB⟩
-  obtain ⟨n, hys, hy'⟩ := mem_iUnion.mp hy
-  by_cases hn : n < N
-  · exact Or.inr (mem_iUnion₂.mpr ⟨n, hn, hys, hyU⟩)
-  refine Or.inl ⟨?_, hyU⟩
-  by_contra he
-  exact hy' (show y ≤ g n from le_trans
-    (hbnd a n ⟨⟨hys, hyB⟩, he⟩) (hN n (le_of_not_gt hn)))
-
-/-- Under the small ω-hitting family principle and a large bounding number,
-every α₂ space is α₁. Only the union of the given sets and the limit point
-need to be enumerated. -/
-theorem one_of_two_of_smallHitting {Y : Type*} [t : TopologicalSpace Y]
-    (hp : SmallHitting) (hb : ¬ boundingNumber = aleph 1) (h : Space .two Y) :
+/-- Small hitting subfamilies and `ℵ₁ < 𝔟` suffice for Dow's implication. -/
+theorem one_of_two_of_smallHittingSubfamilies {Y : Type*} [TopologicalSpace Y]
+    (hp : SmallHittingSubfamilies) (hb : ℵ₁ < boundingNumber) (h : Space .two Y) :
     Space .one Y := by
   constructor
   intro x s hs _
-  let D := insert x (⋃ n, s n)
-  have : Countable D := ((countable_iUnion fun n ↦ (hs n).1).insert x).to_subtype
-  have : Infinite D := ((hs 0).2.1.mono
-    ((subset_iUnion s 0).trans (subset_insert x _))).to_subtype
+  let D := ⋃ n, s n
+  have hc : D.Countable := countable_iUnion fun n ↦ (hs n).1
+  have : Countable D := hc.to_subtype
+  have : Infinite D := ((hs 0).2.1.mono (subset_iUnion s 0)).to_subtype
   obtain ⟨e⟩ : Nonempty (ℕ ≃ D) := nonempty_equiv_of_countable
   let f : ℕ → Y := fun i ↦ (e i).val
-  let u : TopologicalSpace ℕ := TopologicalSpace.induced f t
-  have hf : IsEmbedding f := ⟨⟨rfl⟩, Subtype.val_injective.comp e.injective⟩
-  let y := e.symm ⟨x, mem_insert _ _⟩
-  have hy : f y = x := congrArg Subtype.val (e.apply_symm_apply _)
-  let v (n) := f ⁻¹' s n
-  have he (n) : f '' v n = s n := by
-    apply image_preimage_eq_of_subset
-    intro z hz
-    let w : D := ⟨z, Or.inr (mem_iUnion.mpr ⟨n, hz⟩)⟩
-    exact ⟨e.symm w, congrArg Subtype.val (e.apply_symm_apply _)⟩
-  have hv (n) : (v n).Countable ∧ (v n).Infinite ∧ Converges y (v n) := by
-    refine ⟨to_countable _, .of_image f (by rw [he]; exact (hs n).2.1), ?_⟩
-    intro U hu
-    rw [hf.isInducing.nhds_eq_comap, hy] at hu
-    obtain ⟨V, hv, hvu⟩ := mem_comap.mp hu
-    exact (((hs n).2.2 V hv).preimage hf.injective.injOn).subset fun z hz ↦
-      ⟨hz.1, fun h ↦ hz.2 (hvu h)⟩
-  have h1 := one_of_small u hp (lt_of_le_of_ne aleph_one_le_boundingNumber (Ne.symm hb))
-    (of_embedding (h := h) hf)
-  obtain ⟨A, ha, hc, hi, ht, hk⟩ := h1.out y v hv (by intro e; contradiction)
-  refine ⟨f '' A, ?_, hc.image f, hi.image hf.injective.injOn, ?_, ?_⟩
-  · rintro _ ⟨z, hz, rfl⟩
-    obtain ⟨n, hn⟩ := mem_iUnion.mp (ha hz)
-    exact mem_iUnion.mpr ⟨n, hn⟩
-  · intro U hu
-    rw [← hy] at hu
-    refine ((ht _ (hf.continuous.continuousAt.preimage_mem_nhds hu)).image f).subset ?_
-    rintro _ ⟨⟨z, hz, rfl⟩, hz'⟩
-    exact ⟨z, ⟨hz, hz'⟩, rfl⟩
-  intro n
-  rw [← he n, ← image_sdiff hf.injective]
-  exact (hk n).image f
+  have hf : Function.Injective f := Subtype.val_injective.comp e.injective
+  have hd : D ⊆ range f := fun y hy ↦
+    ⟨e.symm ⟨y, hy⟩, congrArg Subtype.val (e.apply_symm_apply _)⟩
+  let H : admissible x s → Set ℕ := fun B ↦ f ⁻¹' B.val
+  have hh : OmegaHitting (range H) := by
+    intro A hA
+    obtain ⟨B, hB, ha⟩ := hitting_of_two h x s hs (fun i ↦ f '' A i)
+      (fun i ↦ (hA i).image hf.injOn)
+    refine ⟨_, ⟨⟨B, hB⟩, rfl⟩, fun i ↦ Infinite.of_image f ?_⟩
+    simpa only [H, image_inter_preimage] using ha i
+  obtain ⟨I, hI, F, hF⟩ := hp.select hh
+  choose V hV hfin using fun i ↦ (F i).property.2
+  choose b hbound using fun i n ↦ ((hfin i n).preimage hf.injOn).bddAbove
+  obtain ⟨g, hg⟩ := isEventuallyBounded_of_cardinal_lt (F := range b)
+    (mk_range_le.trans_lt (hI.trans_lt hb))
+  let W := ⋃ n, s n \ f '' Iic (g n)
+  have hw : W ⊆ D := iUnion_mono fun _ ↦ sdiff_subset
+  have hall (n : ℕ) : (s n \ W).Finite :=
+    ((finite_Iic (g n)).image f).subset fun y hy ↦ by_contra fun h' ↦
+      hy.2 (mem_iUnion.mpr ⟨n, hy.1, h'⟩)
+  refine ⟨W, hw, hc.mono hw, ?_, ?_, hall⟩
+  · refine ((hs 0).2.1.sdiff (hall 0)).mono ?_
+    exact fun _ hy ↦ by_contra fun h' ↦ hy.2 ⟨hy.1, h'⟩
+  intro U hU
+  by_contra hbad
+  obtain ⟨i, hi⟩ := hF _ (Infinite.preimage hbad (sdiff_subset.trans (hw.trans hd)))
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (hg _ (mem_range_self i))
+  have he := (finite_Iio N).biUnion (t := fun n ↦ s n \ U) fun n _ ↦ (hs n).2.2 U hU
+  refine hi ((((hV i U hU).union he).preimage hf.injOn).subset ?_)
+  intro y hy
+  obtain ⟨n, hys, hyn⟩ := mem_iUnion.mp hy.1.1
+  by_cases hn : n < N
+  · exact Or.inr (mem_iUnion₂.mpr ⟨n, hn, hys, hy.1.2⟩)
+  refine Or.inl ⟨by_contra fun h' ↦ hyn ⟨y, ?_, rfl⟩, hy.1.2⟩
+  exact le_trans (hbound i n ⟨⟨hys, hy.2⟩, h'⟩) (hN n (not_lt.mp hn))
+
+/-- The stronger small `ω`-hitting principle also suffices. -/
+theorem one_of_two_of_smallHitting {Y : Type*} [TopologicalSpace Y]
+    (hp : SmallHitting) (hb : ¬ boundingNumber = aleph 1) (h : Space .two Y) :
+    Space .one Y :=
+  one_of_two_of_smallHittingSubfamilies hp.smallHittingSubfamilies
+    (lt_of_le_of_ne aleph_one_le_boundingNumber (Ne.symm hb)) h
 
 /-- Dow's implication under the two Laver principles. -/
 theorem one_of_two_of_laver {Y : Type*} [TopologicalSpace Y] (hp : LaverPrinciples)

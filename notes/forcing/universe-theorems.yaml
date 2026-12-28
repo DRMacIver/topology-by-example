@@ -305,6 +305,21 @@ rules:
 - {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}
 - {rule: 'SE => F', theorem: TopologyByExample.CoherentNormality.SeparationPrinciple.f}
 - {rule: 'LS => ~MG', theorem: TopologyByExample.SplittingCompacta.SupportedSplitting.not_millerGrouping}
+- {rule: 'PT => MR', theorem: TopologyByExample.UniversePrinciple.PT_imp_MR}
+- {rule: 'C2 => D2', theorem: TopologyByExample.UniverseProperty.C2_imp_D2}
+- {rule: '~Me => D2', theorem: TopologyByExample.UniverseProperty.not_Me_imp_D2}
+- {rule: 'D2, Mp => MR', theorem: TopologyByExample.UniversePrinciple.D2_and_Mp_imp_MR}
+- {rule: 'D2, Al => D', theorem: TopologyByExample.UniverseProperty.D2_and_Al_imp_D}
+- {rule: 'P2 => ~X', theorem: TopologyByExample.UniverseProperty.P2_imp_not_X}
+- {rule: 'NU => ~R', theorem: TopologyByExample.UniverseProperty.NU_imp_not_R}
+- {rule: 'NE, ~M => BN', theorem: TopologyByExample.UniverseProperty.NE_and_not_M_imp_BN}
+- {rule: 'CN => NU', theorem: TopologyByExample.UniversePrinciple.CN_imp_NU}
+- {rule: 'SU => Hu', theorem: TopologyByExample.UniversePrinciple.SU_imp_Hu}
+- {rule: 'HS => D', theorem: TopologyByExample.UniversePrinciple.HS_imp_D}
+- {rule: 'HS, NE => BN', theorem: TopologyByExample.UniversePrinciple.HS_and_NE_imp_BN}
+- {rule: 'HS, Hu => Al', theorem: TopologyByExample.UniversePrinciple.HS_and_Hu_imp_Al}
+- {rule: 'BN => PT', theorem: TopologyByExample.UniversePrinciple.BN_imp_PT}
+- {rule: 'BE, D2, ~BN => C2', theorem: TopologyByExample.UniverseProperty.BE_and_D2_and_not_BN_imp_C2}
 
 # By default a code names UniverseProperty.<code> for a topological
 # property and UniversePrinciple.<code> otherwise. Here are the exceptions.

@@ -6,17 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
+import TopologyByExample.Theorems.AlphaHitting
+import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
 
 /-!
 # Topological properties of universes: small hitting subfamilies
 
-The rules `SH => HS`, `C2, ~HS => ~Al` and `Al, C2 => HS`, for the lists in
-`notes/forcing/universe-principles.yaml`. Here `HS` says that every `ω`-hitting family of sets of
-naturals has a hitting subfamily of size at most `ℵ₁`.
+Small hitting subfamilies bound the splitting number and the covering number of the null ideal.
+If the bounding number exceeds `ℵ₁`, the same selection argument gives the implication
+from `α₂` to `α₁`. At continuum `ℵ₂` the converse also holds.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -26,6 +30,17 @@ open Cardinal
 namespace TopologyByExample.UniversePrinciple
 
 open CardinalCharacteristics UniverseProperty
+
+/-- Rule `HS ⇒ D`. -/
+theorem HS_imp_D (h : HS) : D := D_iff.mpr (Alpha.SmallHittingSubfamilies.splittingNumber_eq h)
+
+/-- If null covering equals the continuum, small hitting subfamilies imply CH. -/
+theorem HS_and_NE_imp_BN (h : HS) (hn : NE) : BN :=
+  BN_iff.mpr (hn.symm.trans (Alpha.SmallHittingSubfamilies.nullCoveringNumber_eq h))
+
+/-- Rule `HS, Hu ⇒ Al`. -/
+theorem HS_and_Hu_imp_Al (h : HS) (hb : Hu) : Al :=
+  fun _ _ ↦ Alpha.one_of_two_of_smallHittingSubfamilies h (Hu_iff.mp hb)
 
 /-- Rule `SH => HS`. -/
 theorem SH_imp_HS (h : SH) : HS := Alpha.SmallHitting.smallHittingSubfamilies h
