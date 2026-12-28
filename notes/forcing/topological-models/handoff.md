@@ -28,7 +28,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Eight have a single simultaneous model witness so
+total assignments. Twelve have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -55,7 +55,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,019 joint model claims. Each record must use the same existential
+rules and 1,023 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -191,5 +191,28 @@ give two complete assignments for `realised_continuumHypothesis_tree`.
 The former gives Hp and F and the latter gives ¬Hp and ¬F. All the other
 signs agree. In particular the latter gives J, ¬B and ¬F in one model,
 ruling out [two proposed equations](../universe-functions.md#two-predictions-refuted-by-the-same-ch-model).
+
+### Four complete assignments without Souslin trees
+
+The [ladder book](../../../lean/TopologyByExample/Forcing/LadderPoints/Interleave.lean)
+reserves the first five stages after a limit for the compact point construction.
+A [small copy](../../../lean/TopologyByExample/Forcing/LadderPoints/Copy.lean)
+transfers the isomorphism condition at the stationary set of heights where
+the ladder order satisfies it. This suffices for CH in each initial segment
+and the $\aleph_2$ chain condition at the end. The remaining stages include
+uniformisers for all colourings, destruction of Souslin trees and the chosen
+real-adding forcing, each cofinally often.
+
+* [Sacks forcing and forcing with promises](../../../lean/TopologyByExample/Forcing/LadderPoints/Rows.lean)
+  give complete assignments differing only in Pa. Both orders have the
+  slalom property. The first preserves the closed partition and the second
+  destroys it.
+* In the [Miller models](../../../lean/TopologyByExample/Forcing/LadderPoints/Miller.lean)
+  both MG and MB hold. At a limit reflecting the relevant functions, five
+  totally proper stages leave the reals and sequences of reals unchanged.
+  A Miller stage can therefore use the reflected data. Miller forcing alone
+  at the free stages preserves a small base for a P-point, giving MR.
+  Interleaving Silver forcing adds splitting reals cofinally often and
+  refutes MR. The two assignments differ only in Mp.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

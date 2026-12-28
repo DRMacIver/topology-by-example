@@ -494,7 +494,7 @@ def test_matrix_proofs(tables):
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
         "Y": 108, "N": 491, "±": 326, "±†": 2, "+": 96, "+†": 3, "−": 226, "?": 162,
     }
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 8
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 12
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -537,7 +537,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 8
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 12
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -770,10 +770,10 @@ def test_joint_families(tables):
             assert dict(A=False, N=False, CD=True, US=True).items() <= dense.items()
             if tree == "noTree":
                 assert joint["A"] and joint["B"]
-    assert len(free) == 27
+    assert len(free) == 31
     assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 27
     assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
-    assert sum("PointFamiliesFreeIn N.carrier" in c["target"] for c in free.values()) == 7
+    assert sum("PointFamiliesFreeIn N.carrier" in c["target"] for c in free.values()) == 11
     for key, check in free.items():
         if ".CompactPoints." in key:
             assert "SeqCompactPointsFullIn N.carrier" in check["target"]
@@ -783,7 +783,8 @@ def test_joint_families(tables):
         assert check["target"].count("∃") == 1
     ladders = [lean.realised[key] for key, c in checks.items() if "LadderUniformisationIn N.carrier" in c["target"]]
     assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 58
-    assert all(m["UL"] and m["CD"] and not m["F"] for m in ladders)
+    assert all(m["UL"] and not m["F"] for m in ladders)
+    assert Counter((m["CD"], m["PP"]) for m in ladders) == {(True, False): 58, (False, True): 4}
     assert sum(not m["O"] and not m["Hp"] for m in ladders) == 29
     assert {m["O"] for m in ladders if m["BN"] and not m["Hp"]} == {False, True}
     for check in checks.values():
@@ -828,8 +829,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1244,
-        ("refuted", "checked"): 24,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1247,
+        ("refuted", "checked"): 21,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -841,6 +842,8 @@ def test_signed_universe_table(tables):
     assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
+    for name in ("N", "A", "B"):
+        assert pairs[tuple(u.literals(f"{name}, Mp"))].level == "lean"
     # Pairs are the simultaneous signs of a countermodel to the corresponding clause.
     failure = pairs[tuple(u.literals("B, ~Tr"))]
     assert (failure.status, failure.level) == ("refuted", "lean")
@@ -859,12 +862,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16331, "checked": 728, "paper": 139,
-        "excluded": 3629, "undetermined": 2573,
+        "lean": 16432, "checked": 658, "paper": 138,
+        "excluded": 3629, "undetermined": 2543,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 842
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 512
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 812
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 504
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -913,6 +916,23 @@ def test_former_draft_witnesses_hold_jointly(tables):
 
 
 @pytest.mark.integration
+def test_ladder_points(tables):
+    lean = Universe("lean", tables)
+    prefix = "TopologyByExample.Forcing.CompactPoints.exists_"
+    sacks = lean.realised[prefix + "sacks_ladder_points (realised_sacks_noTree)"]
+    promise = lean.realised[prefix + "promise_ladder_points (realised_noPartition_noTree)"]
+    miller = lean.realised[prefix + "miller_ladder_points (realised_miller_noTree)"]
+    silver = lean.realised[prefix + "miller_silver_ladder_points (realised_miller_noTree)"]
+    assert {k for k in lean.properties if sacks[k] != promise[k]} == {"Pa"}
+    assert {k for k in lean.properties if miller[k] != silver[k]} == {"Mp"}
+    assert sacks["Pa"] and not promise["Pa"]
+    assert miller["Mp"] and not silver["Mp"]
+    for model in (sacks, promise, miller, silver):
+        assert all(model[k] for k in ("C2", "PP", "FP", "SQ", "SC", "UL", "O", "A", "B"))
+        assert not model["Hp"] and not model["F"]
+
+
+@pytest.mark.integration
 def test_diamond_with_ladder_uniformisation(tables):
     lean = Universe("lean", tables)
     key = "TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)"
@@ -930,9 +950,9 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 676}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 660}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 5, 3: 7}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 5, 3: 8}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     former = Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111")
@@ -973,7 +993,13 @@ def test_universe_functions(tables):
     assert together(guarded, other, third) == 17232
     assert search.compatible([guarded, other, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
-    assert [len(g) for g in groups] == [9]
+    assert [len(g) for g in groups] == [10]
+    candidate = Equation("K", ("E", "A", "Hp"), "01010001")
+    assert candidate in groups[0]
+    assert together(candidate) == 55216 - 22308
+    assert Counter(level for level, _, _ in search.evidence(candidate)) == {
+        "lean": 6, "checked": 1, "paper": 1,
+    }
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip

@@ -644,6 +644,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_coveredNodes, profile: realised_hechler_noTree, also: 'C2, CV, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_sacks_ladder_points, profile: realised_sacks_noTree, also: 'C2, PP, FP, SQ, SC, SP, UL'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_promise_ladder_points, profile: realised_noPartition_noTree, also: 'C2, PP, FP, SQ, SC, SP, UL'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points, profile: realised_miller_noTree, also: 'C2, PP, FP, SQ, SC, BL, UL, MG, MB, MR'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_miller_silver_ladder_points, profile: realised_miller_noTree, also: 'C2, PP, FP, SQ, SC, BL, UL, MG, MB, ~MR'}
 - {theorem: TopologyByExample.Forcing.exists_ch_tree_ladder_diamond, profile: realised_continuumHypothesis_tree, also: 'UL, CD, Dia'}
 - {theorem: TopologyByExample.Forcing.exists_ch_ladder, profile: realised_continuumHypothesis_souslinHypothesis, args: [O], also: 'UL, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_predictions_separation, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, WB, SE, ~UC'}

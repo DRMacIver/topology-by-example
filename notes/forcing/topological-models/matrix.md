@@ -106,21 +106,21 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_qSet_partition_uniformity` | `--+----+----+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_qSet_partition_noSouslin_uniformity` | `--+----+---++` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
 | `realised_miller_noTree_power` | `-++--+--+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | ± | N | ± | 96 | 0 |
-| `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | ± | N | ± | 192 | 0 |
+| `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | ± | N | ± | 192 | 2 |
 | `realised_qSet_coding` | `--+--+-------` | N | − | N | N | − | ? | + | ? | N | N | N | ± | N | ± | 112 | 0 |
 | `realised_qSet_coding_noSouslin` | `--+--+-----+-` | N | ± | N | N | ± | + | + | ? | N | N | N | ± | N | ± | 112 | 0 |
 | `realised_noPartition_power` | `-++-----+----` | N | N | N | Y | N | ? | Y | N | N | ± | ± | N | N | ± | 16 | 0 |
 | `realised_noPartition` | `--+-----+----` | N | − | N | N | − | ? | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
 | `realised_qSet_noPartition` | `--+----------` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_noPartition_noTree_power` | `-++-----+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
-| `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
 | `realised_qSet_noPartition_noSouslin` | `--+--------+-` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_sacks_power` | `-++-----+---+` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 1 |
 | `realised_sacks` | `--+-----+---+` | N | − | N | N | − | − | Y | ± | N | ± | ± | N | N | ± | 96 | 1 |
 | `realised_qSet_partition` | `--+---------+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_qSet_partition_noSouslin` | `--+--------++` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_sacks_noTree_power` | `-++-----+--++` | N | ± | N | Y | − | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
-| `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
 
 ## Complete assignments
 
@@ -136,7 +136,11 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 | `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |
 | `realised_miller_power` | `-++--+--+----` | − | − | − | + | − | − | + | − | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
 | `realised_miller` | `--+--+--+----` | − | − | − | − | − | − | + | + | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller)` |
+| `realised_miller_noTree` | `--+--+--+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_miller_silver_ladder_points (realised_miller_noTree)` |
+| `realised_miller_noTree` | `--+--+--+--+-` | − | + | − | − | + | + | + | + | − | − | − | + | − | − | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
+| `realised_noPartition_noTree` | `--+-----+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_promise_ladder_points (realised_noPartition_noTree)` |
 | `realised_sacks_power` | `-++-----+---+` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks_power)` |
 | `realised_sacks` | `--+-----+---+` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks)` |
+| `realised_sacks_noTree` | `--+-----+--++` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_sacks_ladder_points (realised_sacks_noTree)` |
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

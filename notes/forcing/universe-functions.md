@@ -113,6 +113,7 @@ equation alone would remove from 55,216. These counts overlap.
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Reviewed draft | 21,236 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
 | $K=Hp ∧ (C ∨ A)$ | 8/8 | Unreviewed draft | 21,412 |
+| $K=Hp ∧ (¬E ∨ A)$ | 8/8 | Unreviewed draft | 22,308 |
 | $K=Co ∨ (A ∧ Hp)$ | 6/6 | Unreviewed draft | 21,412 |
 | $N=B ∧ (¬E ∨ O)$ | 8/8 | Reviewed draft | 26,464 |
 | $N=A ∨ (¬E ∧ T)$ | 8/8 | Reviewed draft | 26,264 |
@@ -162,10 +163,10 @@ holds, $J=E ∨ B$ fails. If $¬B$ holds, five equations in the complete
 shortlist fail. These are both formulas for $K$ using $B$, the formula
 for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 
-Of the thirteen guesses in the table, at most **eleven** fit together even with
-just the Lean records. The unique group of eleven omits the $J$ and $T$
-equations. Including all the drafts, the maximum falls to **nine**.
-The unique group of nine also omits $B=A ∨ (¬X ∧ T)$ and $N=B ∧ (¬E ∨ O)$.
+Of the fourteen guesses in the table, at most **twelve** fit together even with
+just the Lean records. The unique group of twelve omits the $J$ and $T$
+equations. Including all the drafts, the maximum falls to **ten**.
+The unique group of ten also omits $B=A ∨ (¬X ∧ T)$ and $N=B ∧ (¬E ∨ O)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
 
@@ -215,9 +216,9 @@ The `large_cardinal` column in the CSV names it.
 |---|---:|---:|---:|
 | Lean only, all inputs witnessed | 8 | 22 | 3 |
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
-| All records, all inputs witnessed | 2 | 5 | 7 |
+| All records, all inputs witnessed | 2 | 5 | 8 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 116 |
-| All records, allowing guesses (`--include-partial`) | 2 | 25 | 676 |
+| All records, allowing guesses (`--include-partial`) | 2 | 25 | 660 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
