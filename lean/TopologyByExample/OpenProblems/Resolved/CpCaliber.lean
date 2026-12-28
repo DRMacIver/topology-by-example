@@ -16,6 +16,7 @@ import TopologyByExample.Theorems.CpCaliber
 Tkachuk's criterion identifies the caliber assumption for the pointwise
 function space of a compact Hausdorff space with Hušek's small diagonal
 condition on the domain. The two metrizability questions are equivalent.
+Evgenii Pavlov proved this equivalence earlier, in `Resolved/CpDiagonal`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
