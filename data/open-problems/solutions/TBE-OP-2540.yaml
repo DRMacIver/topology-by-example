@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2540
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParityLuzin.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Refine a Luzin subset of Cantor space under CH using symmetric clopen balls allowing
+  sufficiently late even first differences. The punctured balls of a cover are open in the
+  original topology, so countably many cover their union. At each fixed radius the remaining
+  points miss all sufficiently late even first differences and hence form a countable set.
+  This proves Lindelöfness. Points choosing the same network member inside their largest
+  ball avoid all odd differences, so no countable network suffices. The positive consistency
+  direction remains open.

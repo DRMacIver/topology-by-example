@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2541
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreSubspace.counterexample
+points: 60
+notes: >-
+  Moore’s uncountable regular Hausdorff L-space has only countable submetrizable subspaces.
+  In any such subspace a coarser metric topology is Lindelöf, so countably many open sets
+  separate the points. By the dependence and projection lemmas for Moore’s space a single
+  countable initial segment of coordinates separates them and has only countably many
+  possible values. Thus the proposed universal statement fails in ZFC.
