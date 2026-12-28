@@ -112,6 +112,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   open embedding into a quasi-H-closed space and compare the properties
   of the two spaces. `Spaces/GolombSheets` joins copies of the Golomb
   space along the even integers.
+* `Theorems/SmallDiagonalOCA`, `SmallDiagonalBetaNat`, `TightAlmostP` and
+  `FeebleDiagonalConsequences` treat the Open Coloring Axiom, copies of βℕ,
+  countable tightness and semiregularization.
+* `Theorems/PracompactCompression`, `PracompactImages`, `LocalCountableBases`
+  and `NodecConvergence` concern images, neighbourhoods and sequence
+  selection. `Spaces/CantorTraceSelections`, `DiscreteSierpinskiLevels`,
+  `StationaryLadders` and `FranklinDiscreteCovers` apply these tests or
+  separate the properties.
+* `Spaces/CofiniteRowLimits`, `CofiniteRowExamples`, `CofiniteRowProperties`,
+  `SequenceIncidence` and `ExclusionFamilies` give examples for star covers,
+  base multiplicity and compact-boundedness.
 
 ### Quadratic dynamics and plane continua
 
