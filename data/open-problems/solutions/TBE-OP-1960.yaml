@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1960
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DensityReduction.op1960
+points: 60
+notes: >-
+  Yes in ZFC. For each compact K in a countable cover of the group
+  take an irreducible compact lift of the closure of the interior
+  of its image. Each open test on this lift supplies countably many
+  control sets for translations y z⁻¹ x. Unions of families closed
+  under these unary rules admit finite reductions. Greedy selection
+  and finite tables give at most α points per lift, dense downstairs.
+  The interiors have dense union by the Baire theorem.
+  Source of the question, Comfort's Question 3H.1 (Tkachenko)
+  in Open Problems in Topology (1990), Ch. 21, p. 333.
