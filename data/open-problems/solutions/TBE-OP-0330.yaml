@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0330
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ResetShift.op0330
+points: 180
+notes: >-
+  Start with a compact contractible metrizable space and a fixed-point-free map f, using
+  TBE-OP-5386. A state x at each integer site changes to H(t,f(x)) at the next, where H
+  contracts to a point and successive controls t cannot both be nonzero. A constant
+  configuration would give a fixed point of f. The closed shift space contracts by changing
+  the controls from right to left to alternate between one and zero. Before the final time
+  there is an unchanged left tail from which to propagate the states. At the end each even
+  site resets the state, determining a unique orbit. These closed conditions and compactness
+  give continuity. The shift homeomorphism is fixed-point-free. No dimension or periodicity
+  bound is asserted.

@@ -12641,8 +12641,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 12, p. 272",
-      "axioms_or_forcing_note": "ZFC open; Kinoshita (1953) gave a contractible continuum with a fixed-point-free continuous self-map",
-      "status_notes": "Open in ZFC; open even for 2-dimensional contractible continua (Lysko and Manka).",
+      "axioms_or_forcing_note": "ZFC, using Kinoshita’s fixed-point-free continuous self-map as in TBE-OP-5386.",
+      "status_notes": "A two-sided shift on a contractible metric continuum gives a fixed-point-free homeomorphism. The construction does not settle the two-dimensional question (TBE-OP-1227) or the periodic case (TBE-OP-1598).",
       "rank": 330,
       "id": "TBE-OP-0330"
     },
