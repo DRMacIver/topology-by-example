@@ -47,6 +47,7 @@ uv sync
 (cd lean && lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems TopologyByExample.StudyCertificates)
 uv run python -m topology_by_example.catalogue universe-profiles universe-interpretations universe-rules universe-joint
 uv run python -m topology_by_example.universes matrix
+uv run python -m topology_by_example.universes matrix --summary
 uv run python -m topology_by_example.universes matrix --row realised_all_large_noTree --csv
 uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis

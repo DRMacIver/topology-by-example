@@ -370,6 +370,11 @@ def test_matrix(capsys):
     assert rows["C"]["negative"] == "negative (row)"
     assert rows["E"]["negative_supercompact"] == "true"
     assert rows["F"]["status"] == "unknown"
+    assert tool.main(["matrix", "--summary", "--csv"], tables) == 0
+    counts = {r.pop("property"): r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert all(sum(map(int, r.values())) == 1 for r in counts.values())
+    expected = ["implied", "refuted", "independent", "positive_only", "negative_only_supercompact", "unknown"]
+    assert all(counts[k][status] == "1" for k, status in zip("ABCDEF", expected, strict=True))
     assert tool.main(["matrix", "--row", "other"], tables) == 1
     assert "unknown exact profile other" in capsys.readouterr().err
 
@@ -404,6 +409,13 @@ def test_full_matrix(capsys):
     assert "`conditional (one)`†" in display
     assert "`plain (one)` |" in display
     assert "earlier" not in display
+    assert tool.main(["matrix", "--summary"], tables) == 0
+    assert "| Total | 2 (2†) | 0 | 2 | 0 |" in capsys.readouterr().out
+    assert tool.main(["matrix", "--summary", "--row", "two"], tables) == 0
+    assert "| Total | 0 | 0 | 2 | 0 |" in capsys.readouterr().out
+    with pytest.raises(SystemExit) as exc:
+        tool.main(["matrix", "--full", "--summary"], tables)
+    assert exc.value.code == 2
 
 
 def test_exact_profiles_cannot_supply_unchecked_signs():
@@ -503,6 +515,10 @@ def test_matrix_proofs(tables):
     full = StringIO()
     matrix.write_full_table(full)
     assert full.getvalue().strip() in text, "Refresh the assignments with universes matrix --full"
+    summary = StringIO()
+    matrix.write_summary(summary)
+    key = REPO_ROOT / "notes/forcing/universe-properties.md"
+    assert summary.getvalue().strip() in key.read_text(), "Refresh the totals with universes matrix --summary"
     rules = {}
     for item in tables.theorems:
         for clause in u.rule(item["rule"]):

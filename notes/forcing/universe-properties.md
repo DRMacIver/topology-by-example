@@ -394,9 +394,10 @@ each stopped.
 The implications proved in Lean allow 55216 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
-The table counts, for each of the other fourteen properties, the 101 assignments by what is proved in
-Lean: both values occur; only one value is possible; one value occurs and the other is not settled;
-neither is settled.
+For each further property, a profile can force a sign, admit witnesses of both
+signs, have a witness of one sign only, or have neither. The “Decided” column
+counts only profiles that force a sign. Run
+`uv run python -m topology_by_example.universes matrix --summary` to reproduce the table.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
@@ -404,16 +405,19 @@ neither is settled.
 | N | 51 | 26 | 18 | 6 |
 | K | 5 | 82 | 10 | 4 |
 | T | 3 | 86 | 6 | 6 |
-| A | 24 | 23 | 47 | 7 |
-| B | 15 | 0 | 58 | 28 |
-| J | 25 | 66 | 6 | 4 |
+| A | 24 | 23 | 47 (2†) | 7 |
+| B | 15 | 0 | 58 (1†) | 28 |
+| J | 25 (1†) | 66 | 6 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
 | Hp | 38 | 22 | 29 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 74 | 2 | 20 | 5 |
+| Tr | 74 (1†) | 2 | 20 | 5 |
+| Total | 336 (2†) | 599 | 319 (3†) | 160 |
+
+The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.

@@ -74,6 +74,10 @@ The `universes matrix --full --csv` export gives one witness for each
 distinct assignment to all 27 properties. Its replay starts with that
 claim alone and checks every sign using only the listed rules. If several
 claims suffice, an unconditional witness takes priority.
+The `universes matrix --summary` command counts answers by property and marks
+cases where a sign has only conditional witnesses. With `--csv` the columns
+are disjoint. Each question contributes exactly once, so each row sums to
+the number of profiles selected.
 
 [The award checker](../tools/check_awards.lean) compares the type of the
 actual solution with the catalogue statement, its recorded polarity, and

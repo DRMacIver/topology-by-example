@@ -5,6 +5,7 @@
     uv run python -m topology_by_example.universes coverage               # the exact combinations, all realised?
     uv run python -m topology_by_example.universes matrix [--csv]         # one question per profile and property
     uv run python -m topology_by_example.universes matrix --full [--csv]  # all signs witnessed in a single model
+    uv run python -m topology_by_example.universes matrix --summary [--csv]  # counts by property
     uv run python -m topology_by_example.universes basis [--further]      # clauses with no auxiliary principles
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
@@ -1147,6 +1148,9 @@ def matrix_command(universe: Universe, arguments: argparse.Namespace) -> int:
     if arguments.row is not None and arguments.row not in matrix.profiles:
         print(f"unknown exact profile {arguments.row}", file=sys.stderr)
         return 1
+    if arguments.summary:
+        matrix.write_summary(sys.stdout, arguments.row, as_csv=arguments.csv)
+        return 0
     if arguments.full:
         write = matrix.write_full_csv if arguments.csv else matrix.write_full_table
     else:
@@ -1314,9 +1318,11 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
     parsers["table"].set_defaults(level="ordinary")
     parsers["matrix"].set_defaults(level="lean")
     parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
-    parsers["matrix"].add_argument("--full", action="store_true",
-                                   help="only complete assignments witnessed by one model")
-    parsers["matrix"].add_argument("--csv", action="store_true", help="include proof references in CSV format")
+    view = parsers["matrix"].add_mutually_exclusive_group()
+    view.add_argument("--full", action="store_true", help="only complete assignments witnessed by one model")
+    view.add_argument("--summary", action="store_true", help="count the answers by further property")
+    parsers["matrix"].add_argument("--csv", action="store_true",
+                                   help="CSV with proof references or, for --summary, disjoint counts")
     parsers["basis"].set_defaults(level="lean")
     scope = parsers["basis"].add_mutually_exclusive_group()
     scope.add_argument("--exact", action="store_true", help="only the properties with exact translations")

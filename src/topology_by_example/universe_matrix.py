@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TextIO
@@ -134,6 +135,40 @@ class Matrix:
             yield from self.profiles.items()
         else:
             yield name, self.profiles[name]
+
+    def write_summary(self, output: TextIO, name: str | None = None, *, as_csv: bool = False) -> None:
+        """Count answers by property, preserving the hypothesis of each selected witness."""
+        counts: dict[str, Counter[tuple[str, bool]]] = {key: Counter() for key in self.further}
+        for _, profile in self.selected(name):
+            for key, answer in profile.answers.items():
+                counts[key][answer.status, answer.conditional] += 1
+        if as_csv:
+            # Disjoint columns so each row sums to the number of selected profiles.
+            columns = [(status, False) for status in ("implied", "refuted", "unknown")]
+            columns += [(status, conditional)
+                        for status in ("independent", "positive only", "negative only")
+                        for conditional in (False, True)]
+            writer = csv.writer(output, lineterminator="\n")
+            writer.writerow(["property", *(s.replace(" ", "_") + ("_supercompact" if c else "")
+                                           for s, c in columns)])
+            for key, row in counts.items():
+                writer.writerow([key, *(row[column] for column in columns)])
+            return
+
+        def cell(row: Counter[tuple[str, bool]], *statuses: str) -> str:
+            conditional = sum(row[s, True] for s in statuses)
+            total = conditional + sum(row[s, False] for s in statuses)
+            return f"{total} ({conditional}†)" if conditional else str(total)
+
+        print("| Property | Both occur | Decided | One occurs | Neither |", file=output)
+        print("|---|---:|---:|---:|---:|", file=output)
+        for key, row in [*counts.items(), ("Total", sum(counts.values(), Counter()))]:
+            cells = (cell(row, "independent"), cell(row, "implied", "refuted"),
+                     cell(row, "positive only", "negative only"), cell(row, "unknown"))
+            print(f"| {key} | " + " | ".join(cells) + " |", file=output)
+        print("\nThe counts in parentheses (†) are included in their entries. "
+              "In these cases every recorded witness to one sign assumes a supercompact cardinal.",
+              file=output)
 
     def complete_assignments(self, name: str | None = None) -> Iterator[tuple[str, Profile, Values, Witness]]:
         """One witness per distinct assignment, preferring unconditional constructions."""

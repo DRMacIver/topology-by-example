@@ -1,7 +1,8 @@
 # What each exact profile decides
 
 The [key to the properties](../universe-properties.md) gives the statements and
-the [summary by column](../universe-properties.md#the-state-of-the-calculation).
+the [summary by column](../universe-properties.md#the-state-of-the-calculation),
+reproduced by adding `--summary` to the command below.
 The 599 forced answers and 336 pairs of opposite witnesses settle 935 questions.
 Two of the latter use the extra hypothesis marked below. The other 479 questions
 remain unsettled. Signs in different columns can come from different extensions.
