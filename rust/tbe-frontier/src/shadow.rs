@@ -535,6 +535,7 @@ mod tests {
             construction_cardinal_laws: vec![],
             relational_cardinal_laws: vec![],
             operator_relations: vec![],
+            product_sum_comparisons: vec![],
             universal_relations: vec![],
             relational_transfers: vec![],
             concrete_relations: vec![],

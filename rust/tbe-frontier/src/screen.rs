@@ -1044,6 +1044,7 @@ mod tests {
             }],
             transfers: vec![
                 TransferDef {
+                    exchange: None,
                     id: "t1".into(),
                     name: "a -> quot c".into(),
                     operator: "quot".into(),
@@ -1075,6 +1076,7 @@ mod tests {
                     hypothetical: false,
                 },
                 TransferDef {
+                    exchange: None,
                     id: "t2".into(),
                     name: "b -> quot d".into(),
                     operator: "quot".into(),
@@ -1112,6 +1114,7 @@ mod tests {
             construction_cardinal_laws: vec![],
             relational_cardinal_laws: vec![],
             operator_relations: vec![],
+            product_sum_comparisons: vec![],
             universal_relations: vec![],
             relational_transfers: vec![],
             concrete_relations: vec![],
