@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3435
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchSelections.op3435
+points: 60
+notes: >-
+  Extend the Hrušák–Martínez-Ruiz space of TBE-OP-0906 by two copies of a space of finite
+  prefixes and branches, and a countable set of test points. Cross comparisons give compact
+  open neighbourhoods in the selection topology. This Hausdorff topology agrees with the
+  original topology on those compact sets, hence everywhere. A coarser linear order would
+  restrict to one on the original space.

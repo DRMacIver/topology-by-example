@@ -100287,7 +100287,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.31 (general case, Gutev–Nogura Q3), p. 561",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Proper continuity avoids the pathology of the Hrušák–Martínez-Ruiz counterexample; whether it forces weak orderability is open.",
+      "status_notes": "An extension of the Hrušák–Martínez-Ruiz example has a properly continuous weak selection and is still not weakly orderable.",
       "rank": 3435,
       "id": "TBE-OP-3435"
     },
@@ -108990,7 +108990,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.31 (separable first-countable locally compact case), p. 561",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Even for separable, first-countable, locally compact Hausdorff spaces, Problem 4.31 remains unresolved.",
+      "status_notes": "The counterexample to TBE-OP-3435 is separable, first-countable, locally compact and Hausdorff.",
       "rank": 3745,
       "id": "TBE-OP-3745"
     },
@@ -130497,7 +130497,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.22 (Gutev Q1), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Multi-selection generalization of the Artico–Marconi–Pelant theorem for compact spaces.",
+      "status_notes": "Two copies of [0,ω₁] with the last points identified admit an upper semicontinuous zero multiselection but are not homeomorphic to an ordinal. The continuity requirement in TBE-OP-4514 is stronger.",
       "rank": 4509,
       "id": "TBE-OP-4515"
     },
