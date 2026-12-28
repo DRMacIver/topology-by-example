@@ -5568,6 +5568,7 @@ public import TopologyByExample.Theorems.FixedPointGraphIsotopy
 public import TopologyByExample.Theorems.FixedPointMeagre
 public import TopologyByExample.Theorems.FixedPointPlacement
 public import TopologyByExample.Theorems.FixedSpecializations
+public import TopologyByExample.Theorems.FlatBundle.Euler
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FortSpaces
