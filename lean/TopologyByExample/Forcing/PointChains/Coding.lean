@@ -35,7 +35,9 @@ variable {K θ p q D : ZFSet.{u}}
 
 /-- The data of a copy presented by a listing of the transitive closure. -/
 structure Coding {V : Set ZFSet.{u}} [TransitiveModel V] (Q R : ForcingPoset V) where
+  /-- Index set for the listing. -/
   κ : ZFSet.{u}
+  /-- A listing with transitive range containing the code for `R`. -/
   s : ZFSet.{u}
   κ_mem : κ ∈ V
   s_mem : s ∈ V
