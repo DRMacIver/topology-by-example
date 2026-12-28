@@ -115,16 +115,16 @@ are needed in the [projection onto the fourteen properties](basis.md).
 Any counterexample to $F ⇒ Hp$ must have $\mathfrak b=\aleph_1$.
 
 Here is the argument. Failure of $Hp$ gives a stationary set of countable
-ordinals and a relation $Q$. For every subset of this stationary set there
-are functions $r,h$ on $\omega_1$ such that at each nonzero height $e$
-closed under $h$, membership is equivalent to
+ordinals and a relation $Q$. Denote the stationary set by $S$.
+For each $A⊆S$ there are functions $r,h$ on $\omega_1$ with the following
+property. If $e∈S$ is nonzero and closed under $h$, then $e∈A$ is equivalent to
 
 $$
 \exists n\ \forall m>n\ \exists a<e\quad Q(e,m,a,r(a)).
 $$
 
-At each nonzero height enumerate the ordinals below it. The word of length
-$n$ records the first $n$ entries and the finite table of $Q$ at that
+At every nonzero height in $S$, enumerate the ordinals below it.
+The word of length $n$ records the first $n$ entries and the finite table of $Q$ at that
 height for $m<n$ and arguments among those entries. Call a predicate
 readable if a function of the words eventually gives its correct truth
 value at each height.
