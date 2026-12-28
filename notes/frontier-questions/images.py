@@ -132,10 +132,50 @@ def conflicts(solver, queries):
             print(f"Checked {i + 1} questions.", flush=True)
 
 
+def grouped_conflicts(solver, queries, clauses):
+    """Reuse a model only when it explicitly contains every requested sign.
+
+    The inexpensive theory of the input alone suggests groups of questions
+    to try together. A failure for a group never rejects a member of it.
+    """
+    if not solver.solve():
+        raise ValueError("inconsistent background theory")
+    rows = [frozenset(map(dimacs, q)) for q in queries]
+    pending = list(range(len(rows)))
+    models = 0
+    theory = [list(map(dimacs, clause)) for clause in clauses]
+    with Minisat22(bootstrap_with=theory) as base:
+        while pending:
+            i = pending[0]
+            attempt = rows[i]
+            # A short look ahead usually finds several compatible questions.
+            for j in pending[1:65]:
+                combined = attempt | rows[j]
+                if base.solve(assumptions=sorted(combined)):
+                    attempt = combined
+            if not solver.solve(assumptions=sorted(attempt)):
+                if attempt == rows[i] or not solver.solve(assumptions=sorted(rows[i])):
+                    yield i
+                    pending.pop(0)
+                    continue
+            # Every image and fixed input in this assignment can be reused
+            # unchanged. Check membership against the actual model, even for
+            # the questions used to find it.
+            model = set(solver.get_model())
+            if not rows[i] <= model:
+                raise ValueError("solver returned an incomplete model")
+            pending = [j for j in pending if not rows[j] <= model]
+            models += 1
+            if models % 100 == 0:
+                print(f"Checked {len(rows) - len(pending)} questions.", flush=True)
+    print(f"Used {models} satisfying assignments for {len(rows)} questions.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path, help="directory containing the rebuilt inputs")
     parser.add_argument("--bundle", type=Path, required=True, help="unpacked archive")
+    parser.add_argument("--individual", action="store_true", help="solve each question separately")
     args = parser.parse_args()
     pool = json.loads((args.work / "pool.json").read_bytes())
     kb = json.loads((args.work / "kb.json").read_bytes())
@@ -153,7 +193,8 @@ def main():
         if (fixed, images) != (24, 626):
             raise ValueError("unexpected operator inventory")
         print(f"Checking {images} images with {fixed} fixed arguments.", flush=True)
-        rejected = list(conflicts(solver, queries))
+        rejected = list(conflicts(solver, queries) if args.individual
+                        else grouped_conflicts(solver, queries, pool["zfc_clauses"]))
     if rejected:
         raise ValueError(f"{len(rejected)} incompatible profiles")
     print("All questions passed the joint operator check.")
