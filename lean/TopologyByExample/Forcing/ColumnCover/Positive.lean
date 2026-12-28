@@ -51,11 +51,17 @@ theorem ColumnCover.positive_small (hc : ColumnCover N W) :
   obtain ⟨d, hd, h⟩ := hm j (hDX hj)
   exact ⟨d, hd, fun γ hγ ↦ (h γ hγ).mpr⟩
 
-/-- Trim the stationary set above the countably many seeds, so every intersection
-with a row is a strike. -/
-theorem ColumnCover.positive_dual (hc : ColumnCover N W) (hW : W ∈ N)
+/-- It suffices that a sequence of generated traces with no positive column can be
+recovered in a smaller model with the ultrafilter property. -/
+theorem ColumnCover.positive_dual_of (hc : ColumnCover N W) (hW : W ∈ N)
     (hgen : ∀ d ∈ aleph1In N, GeneratedTrace (aleph1In N) e h d {γ | ZFSet.pair d γ ∈ W})
-    (hu : IsUltraBase N U) (ha : HasAlternatives N e h U) :
+    (hu : IsUltraBase N' U) (hsub : N' ⊆ N) (h1 : aleph1In N' = aleph1In N)
+    (hstat : ∀ S ∈ N', IsStationaryIn N' S → IsStationaryIn N S)
+    (ha : ∀ ξ ∈ aleph1In N, ∀ Y ∈ N, Y ⊆ ZFSet.prod ZFSet.omega (aleph1In N) →
+      (∀ j ∈ ZFSet.omega.{u}, ∃ d ∈ ξ,
+        GeneratedTrace (aleph1In N) e h d {γ | ZFSet.pair j γ ∈ Y}) →
+      (¬∃ β ∈ aleph1In N, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ Y) →
+      Y ∈ N' ∧ HasAlternatives N' e h U) :
     PositiveColumns N W (dualIdeal N U) := by
   intro X hX hXω hXJ V hV hm
   have hw := omega_mem (M := N)
@@ -80,26 +86,46 @@ theorem ColumnCover.positive_dual (hc : ColumnCover N W) (hW : W ∈ N)
       ⟨fun hγ ↦ (h γ (pair_mem_pairSep.mp hγ).2.1).mp hγ, fun hγ ↦
         (h γ (ht.trace.subset hγ)).mpr hγ⟩
     exact ⟨d, hd, he.symm ▸ ht, h⟩
-  have hseq : IsTraceSeq N e h ZFSet.omega Y := by
-    refine ⟨fun j hj ↦ (hrow j hj).choose_spec.2.1.trace, fun j hj ↦ ?_⟩
+  have hseq : IsTraceSeq N' e h ZFSet.omega Y := by
+    refine ⟨fun j hj ↦ h1.symm ▸ (hrow j hj).choose_spec.2.1.trace, fun j hj ↦ ?_⟩
     obtain ⟨d, hd, ht, -⟩ := hrow j hj
     exact ⟨d, ht.self (mem_aleph1_trans hd hξ)⟩
-  obtain ⟨β, hβ, D, hD, hd⟩ := ha.exists_limit hu hY hseq fun S hS hSs ↦ by
+  have hlim : ∃ β ∈ aleph1In N, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ Y := by
+    by_contra hn
+    obtain ⟨hy, halt⟩ := ha ξ hξ Y hY Filling.pairSep_subset
+      (fun j hj ↦ (hrow j hj).imp fun d hd ↦ ⟨hd.1, hd.2.1⟩) hn
+    apply hn
+    rw [← h1]
+    refine halt.exists_limit hu hy hseq fun S hS hSs ↦ ?_
+    have hSs := hstat S hS hSs
+    have hS := hsub hS
+    -- Trim the stationary set above the seeds, so every intersection is a strike.
     have hξN := trans hO hξ
     obtain ⟨K, hK, hk⟩ := hc _ (sep_mem_of_definable (by tvdef) hS) (hSs.above hξ)
-    refine ⟨K, hK, fun j hj ↦ ?_⟩
+    have heq : finSubsetsIn N (aleph1In N) = finSubsetsIn N' (aleph1In N') := by
+      rw [← h1, finSubsetsIn_eq_of_subset hsub aleph1In_mem]
+    refine ⟨K, heq ▸ hK, fun j hj ↦ ?_⟩
     obtain ⟨d, hd, ht, hr⟩ := hrow j hj
     rcases hk d (mem_aleph1_trans hd hξ) with ⟨γ, hγ, hp⟩ | ⟨γ, hγ, hp⟩
     · exact .inl ⟨γ, hγ, (hr γ (subset_of_mem_finSubsetsIn hO hK hγ)).mpr hp⟩
     obtain ⟨hγS, hξγ⟩ := ZFSet.mem_sep.mp hγ
     exact .inr ⟨γ, hγS, ((ht γ).mp ((hr γ (hSs.1 hγS)).mpr hp)).2.resolve_left fun he ↦
       ZFSet.mem_asymm (he ▸ hd) hξγ⟩
+  obtain ⟨β, hβ, D, hD, hd⟩ := hlim
   refine ⟨β, hβ, fun h ↦ ?_⟩
   obtain ⟨-, D', hD', h'⟩ := mem_dualIdeal.mp h
   obtain ⟨A, hA, h₁, h₂⟩ := hu.directed D hD D' hD'
   refine hXJ (mem_dualIdeal.mpr ⟨⟨hX, hXω⟩, A, hA, fun j hj hjX ↦
     h' j (h₂ hj) (ZFSet.mem_sep.mpr ⟨hjX, ?_⟩)⟩)
   exact ((pair_mem_pairSep.mp (hd j (h₁ hj))).2.2.resolve_right (fun h ↦ h.1 hjX)).2
+
+/-- Use the ultrafilter property in the current model. -/
+theorem ColumnCover.positive_dual (hc : ColumnCover N W) (hW : W ∈ N)
+    (hgen : ∀ d ∈ aleph1In N, GeneratedTrace (aleph1In N) e h d {γ | ZFSet.pair d γ ∈ W})
+    (hu : IsUltraBase N U) (ha : HasAlternatives N e h U) :
+    PositiveColumns N W (dualIdeal N U) :=
+  hc.positive_dual_of hW hgen hu (fun _ h ↦ h) rfl (fun _ _ h ↦ h)
+    fun _ _ _ hY _ _ _ ↦ ⟨hY, ha⟩
 
 private theorem PositiveColumns.exists_limit (hc : PositiveColumns N W J) (hW : W ∈ N)
     (hl : LocalColumns (aleph1In N) W) (hF : IsAssignments N J F)

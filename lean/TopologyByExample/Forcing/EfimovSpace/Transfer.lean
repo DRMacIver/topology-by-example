@@ -87,24 +87,37 @@ theorem Sorted.withSort_over (hs : V ⊆ W) (ho : O ∈ V) (h1 : aleph1In W = O)
   obtain ⟨Y', hY', -, hc'⟩ := hsort.exists_sortCode
   exact ⟨Y', hY', ⟨hc.boundedPreorder, h.traces⟩, _, hz, rfl, hc'⟩
 
-/-- The side conditions of the avoiding forcing are coded by reals. -/
+/-- The side conditions of Laver-Prikry forcing are coded by reals. -/
+theorem souslinTree_assignments_eq (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
+    (ht : IsBinarySouslinTreeIn M.carrier S) {b : Set ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS ht) b) :
+    powersetIn (M.extend _ hb).carrier (ZFSet.prod Hechler.FS ZFSet.omega) =
+      powersetIn M.carrier (ZFSet.prod Hechler.FS ZFSet.omega) := by
+  have hw := prod_mem (M := M.carrier) Hechler.FS_mem omega_mem
+  have hc := isCountableIn_prod Hechler.FS_mem omega_mem
+    (isCountableIn_finSeqs_omega (M := M.carrier)) isCountableIn_omega
+  ext x
+  have hW : ZFSet.prod Hechler.FS ZFSet.omega ∈ (M.extend _ hb).carrier :=
+    subset_genericExtension _ hb.one_mem hw
+  rw [mem_powersetIn hW, mem_powersetIn hw]
+  exact ⟨fun ⟨hx, hs⟩ ↦ ⟨souslinTree_subset_mem M hS ht hb hx hw hc hs, hs⟩,
+    fun ⟨hx, hs⟩ ↦ ⟨subset_genericExtension _ hb.one_mem hx, hs⟩⟩
+
+/-- Avoiding forcing is unchanged in the extension. -/
 theorem Avoid.small_souslinTree (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (ht : IsBinarySouslinTreeIn M.carrier S) {b : Set ZFSet.{u}}
     (hb : IsGeneric (souslinTreePoset S hS ht) b) (D X : ZFSet.{u}) :
     Avoid.small (M.extend _ hb).carrier D X = Avoid.small M.carrier D X := by
-  have hw := prod_mem (M := M.carrier) Hechler.FS_mem omega_mem
-  have hc := isCountableIn_prod Hechler.FS_mem omega_mem
-    (isCountableIn_finSeqs_omega (M := M.carrier)) isCountableIn_omega
-  have he : powersetIn (M.extend _ hb).carrier (ZFSet.prod Hechler.FS ZFSet.omega) =
-      powersetIn M.carrier (ZFSet.prod Hechler.FS ZFSet.omega) := by
-    ext x
-    have hW : ZFSet.prod Hechler.FS ZFSet.omega ∈ (M.extend _ hb).carrier :=
-      subset_genericExtension _ hb.one_mem hw
-    rw [mem_powersetIn hW, mem_powersetIn hw]
-    exact ⟨fun ⟨hx, hs⟩ ↦ ⟨souslinTree_subset_mem M hS ht hb hx hw hc hs, hs⟩,
-      fun ⟨hx, hs⟩ ↦ ⟨subset_genericExtension _ hb.one_mem hx, hs⟩⟩
   unfold Avoid.small
-  rw [he, souslinTree_powersetIn_omega_eq M hS ht hb]
+  rw [souslinTree_assignments_eq M hS ht hb, souslinTree_powersetIn_omega_eq M hS ht hb]
+
+/-- The dual forcing of an old filter base is unchanged in the extension. -/
+theorem Tower.dual_souslinTree (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
+    (ht : IsBinarySouslinTreeIn M.carrier S) {b : Set ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS ht) b) (U : ZFSet.{u}) :
+    Tower.dual (M.extend _ hb).carrier U = Tower.dual M.carrier U := by
+  unfold Tower.dual
+  rw [souslinTree_assignments_eq M hS ht hb]
 
 end Forcing
 end TopologyByExample
