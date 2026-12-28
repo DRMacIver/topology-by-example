@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3586
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EssentialCC.op3586_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Project the countably compact abelian group constructed for TBE-OP-2449 under CH onto the
+  circle coordinates. Its Σ-product is proper and countably compact. For a closed subgroup
+  and a point in it, restrict its ambient closure to the support of the point. Outside a
+  countable exceptional set the projection onto the active coordinates is onto by Kronecker
+  approximation. Openness of the projection and compactness give countably supported lifts
+  matching any finite set of coordinates. Thus the Σ-product is totally dense. Positive
+  consistency remains open.

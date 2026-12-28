@@ -72567,8 +72567,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40, Question 5.10, p. 386",
-      "axioms_or_forcing_note": "Every compact abelian group has ed(G) = td(G); consistent pseudocompact examples with ed(G) < td(G) exist, while a ZFC countably compact (or pseudocompact) example remains open.",
-      "status_notes": "Open in ZFC; the pseudocompact variant (also in Question 5.10) is likewise open in ZFC.",
+      "axioms_or_forcing_note": "CH suffices for the countably compact example. For compact abelian groups the two densities agree.",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have essential density strictly below total density. Existence in ZFC remains open. The pseudocompact variant is TBE-OP-3265.",
       "rank": 2449,
       "id": "TBE-OP-2449"
     },
@@ -104494,7 +104494,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Remark 9.18, p. 319",
       "axioms_or_forcing_note": "ZFC question; proved for omega-bounded nilpotent groups via Theorem 9.16.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under CH an abelian counterexample is given by the first projection of the group in TBE-OP-2449. Positive consistency remains open.",
       "rank": 3586,
       "id": "TBE-OP-3586"
     },
