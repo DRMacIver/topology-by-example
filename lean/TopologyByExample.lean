@@ -4270,6 +4270,7 @@ public import TopologyByExample.Forcing.MartinPoints.Models
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
 public import TopologyByExample.Forcing.PointChains.Result
+public import TopologyByExample.Forcing.RandomAutomorphisms.Model
 public import TopologyByExample.Forcing.RandomFree.Models
 public import TopologyByExample.Forcing.RankedSplitting.Bridge
 public import TopologyByExample.Forcing.SelfTree.Model
