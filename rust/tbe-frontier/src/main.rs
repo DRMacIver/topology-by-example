@@ -96,6 +96,60 @@ fn check_mined(mined: &MinedGaps, pool: &BuiltPool) -> Result<(), String> {
     Ok(())
 }
 
+fn parse_lit(pool: &BuiltPool, raw: &str) -> Result<u16, String> {
+    let s = raw.trim();
+    let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
+        (false, r.trim())
+    } else {
+        (true, s)
+    };
+    let pi = pool
+        .prop_ids
+        .iter()
+        .position(|p| p == pid)
+        .ok_or_else(|| format!("unknown property id: {pid}"))?;
+    Ok(tbe_frontier::bitset::lit_code(pi, pos))
+}
+
+fn mine_filter(rest: &[String], pool: &BuiltPool) -> Result<MineFilter, String> {
+    let coverage = |flag: &str| {
+        get_arg(rest, flag)
+            .map(|s| s.parse::<u16>().map_err(|_| format!("invalid {flag}")))
+            .transpose()
+    };
+    let exclude_props: Vec<usize> = match get_arg(rest, "--exclude-props") {
+        Some(s) => s
+            .split(',')
+            .filter(|x| !x.trim().is_empty())
+            .map(|raw| {
+                let pid = raw.trim();
+                pool.prop_ids
+                    .iter()
+                    .position(|p| p == pid)
+                    .ok_or_else(|| format!("unknown property id in --exclude-props: {pid}"))
+            })
+            .collect::<Result<Vec<_>, String>>()?,
+        None => Vec::new(),
+    };
+    let exclude_lits: Vec<u16> = match get_arg(rest, "--exclude-lits") {
+        Some(s) => s
+            .split(',')
+            .filter(|x| !x.trim().is_empty())
+            .map(|raw| parse_lit(pool, raw))
+            .collect::<Result<Vec<_>, String>>()?,
+        None => Vec::new(),
+    };
+    Ok(MineFilter {
+        zero_compat_min_cov: coverage("--zero-compat-cov")?,
+        zero_compat_named_min_cov: coverage("--zero-compat-named-cov")?
+            .or_else(|| has_flag(rest, "--zero-compat").then_some(0)),
+        no_named_1miss: has_flag(rest, "--no-named-1miss"),
+        no_any_1miss: has_flag(rest, "--no-any-1miss"),
+        exclude_props,
+        exclude_lits,
+    })
+}
+
 fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
@@ -150,53 +204,8 @@ fn run() -> Result<(), String> {
                 .and_then(|s| s.parse().ok())
                 .unwrap_or(3);
             let pool: BuiltPool = load_bin(&pool_path)?;
-            let parse_lit = |raw: &str| -> Result<u16, String> {
-                let s = raw.trim();
-                let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
-                    (false, r.trim())
-                } else {
-                    (true, s)
-                };
-                let pi = pool
-                    .prop_ids
-                    .iter()
-                    .position(|p| p == pid)
-                    .ok_or_else(|| format!("unknown property id in anchor: {pid}"))?;
-                Ok(tbe_frontier::bitset::lit_code(pi, pos))
-            };
-            let exclude_props: Vec<usize> = match get_arg(rest, "--exclude-props") {
-                Some(s) => {
-                    s.split(',')
-                        .filter(|x| !x.trim().is_empty())
-                        .map(|raw| {
-                            let pid = raw.trim();
-                            pool.prop_ids.iter().position(|p| p == pid).ok_or_else(|| {
-                                format!("unknown property id in --exclude-props: {pid}")
-                            })
-                        })
-                        .collect::<Result<Vec<_>, String>>()?
-                }
-                None => Vec::new(),
-            };
-            let exclude_lits: Vec<u16> = match get_arg(rest, "--exclude-lits") {
-                Some(s) => s
-                    .split(',')
-                    .filter(|x| !x.trim().is_empty())
-                    .map(parse_lit)
-                    .collect::<Result<Vec<_>, String>>()?,
-                None => Vec::new(),
-            };
-            let filter = MineFilter {
-                zero_compat_min_cov: get_arg(rest, "--zero-compat-cov")
-                    .and_then(|s| s.parse().ok()),
-                zero_compat_named_min_cov: get_arg(rest, "--zero-compat-named-cov")
-                    .and_then(|s| s.parse().ok())
-                    .or_else(|| has_flag(rest, "--zero-compat").then_some(0)),
-                no_named_1miss: has_flag(rest, "--no-named-1miss"),
-                no_any_1miss: has_flag(rest, "--no-any-1miss"),
-                exclude_props,
-                exclude_lits,
-            };
+            let parse_lit = |raw: &str| parse_lit(&pool, raw);
+            let filter = mine_filter(rest, &pool)?;
             let anchors: Vec<u16> = match get_arg(rest, "--anchors") {
                 Some(s) => s
                     .split(',')
@@ -283,26 +292,12 @@ fn run() -> Result<(), String> {
                 (None, None) => None,
                 _ => return Err("filter-mined requires --model-json and --limit together".into()),
             };
-            let parse_lit = |raw: &str| -> Result<u16, String> {
-                let s = raw.trim();
-                let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
-                    (false, r.trim())
-                } else {
-                    (true, s)
-                };
-                let pi = pool
-                    .prop_ids
-                    .iter()
-                    .position(|p| p == pid)
-                    .ok_or_else(|| format!("unknown property id: {pid}"))?;
-                Ok(tbe_frontier::bitset::lit_code(pi, pos))
-            };
             let parse_list = |flag: &str| -> Result<Vec<u16>, String> {
                 match get_arg(rest, flag) {
                     Some(s) => s
                         .split(',')
                         .filter(|x| !x.trim().is_empty())
-                        .map(parse_lit)
+                        .map(|raw| parse_lit(&pool, raw))
                         .collect(),
                     None => Ok(Vec::new()),
                 }
@@ -316,6 +311,15 @@ fn run() -> Result<(), String> {
                 pair_cap: cap(rest, "--pair-cap")?,
             };
             let t0 = std::time::Instant::now();
+            let profiles = mine_filter(rest, &pool)?;
+            if !profiles.is_empty() {
+                let before = mined.queries.len();
+                profiles.retain_candidates(&pool, &mut mined.queries);
+                eprintln!(
+                    "filter-mined: profile filters {before} -> {}",
+                    mined.queries.len()
+                );
+            }
             let (stats, out) = filter_mined(&pool, &mined, &filter, ranking);
             eprintln!(
                 "filter-mined: in={} after_fast={} after_exact={} out={} in {:.1}s",

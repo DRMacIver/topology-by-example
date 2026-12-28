@@ -316,6 +316,23 @@ impl MineFilter {
             && self.exclude_props.is_empty()
             && self.exclude_lits.is_empty()
     }
+
+    /// Apply the same profile tests to a saved batch before computing exact closures.
+    /// This lets several screening policies share one enumeration and SAT pass.
+    pub fn retain_candidates(&self, pool: &BuiltPool, queries: &mut Vec<Vec<u16>>) {
+        if self.is_empty() {
+            return;
+        }
+        let filter = CompiledMineFilter::compile(pool, self);
+        let cols = ProfileColumns::from_bitsets(
+            2 * pool.prop_ids.len(),
+            pool.profiles.iter().map(|p| &p.bits),
+        );
+        *queries = std::mem::take(queries)
+            .into_par_iter()
+            .filter(|q| filter.passes(&cols, q))
+            .collect();
+    }
 }
 
 struct CompiledMineFilter {

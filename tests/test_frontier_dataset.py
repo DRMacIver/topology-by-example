@@ -381,6 +381,24 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     run("sample-mined", "--mined", remine, "--per-file", "2", "--seed", "1", "--out", sample)
     assert first == sample.read_bytes()
 
+    # Reusing a full enumeration must agree with filtering during mining.
+    # All cross-block pairs have a one-fact-away profile, whereas each
+    # positive triple has only witnesses that negate its missing sign.
+    profile_filters = ["--no-any-1miss", "--zero-compat-cov", "4",
+                       "--exclude-lits", "~p0,~p1,~p2,~p3,~p4,~p5,p5"]
+    early = tmp_path / "early.bin"
+    run("mine", "--pool", pool_p, *profile_filters, "--out", early)
+    late = tmp_path / "late.bin"
+    reuse = ["filter-mined", "--pool", pool_p, "--mined", mined_p, "--out", late]
+    run(*reuse, *profile_filters)
+    for batch in (early, late):
+        queries = tmp_path / "queries.json"
+        run("sample-mined", "--mined", batch, "--per-file", "100", "--out", sample,
+            "--queries-out", queries)
+        assert json.loads(queries.read_text()) == [[0, 2, 4]]
+    assert "after_exact=0" in run(*reuse, "--zero-compat-cov", "3")
+    assert "invalid --zero-compat-cov" in run(*reuse, "--zero-compat-cov", "-1", fail=True)
+
     # Exactly one minimal gap contains all of these signs. It should win both
     # the pre-screening limit and the probability threshold on the full DAG.
     preferred = sel["items"][1]["lits"]
