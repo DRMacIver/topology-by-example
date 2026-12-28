@@ -1,7 +1,7 @@
 //! Parallel bitset minimal-gap miner (arities 2, 3, and anchored 4–6).
 
 use crate::bitset::{lit_neg, lit_prop, LitBits, ProfileColumns};
-use crate::pool::{exact_closure, solver_from_clauses, unit_closure, BuiltPool};
+use crate::pool::{exact_closure, solver_from_clauses, unit_closure, BuiltPool, Holdout};
 use crate::score::CompiledScorer;
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -935,6 +935,9 @@ pub struct ClosureFilter {
     pub exclude_closure_any: Vec<u16>,
     /// Collapse ZFC-equivalent queries with identical exact closure to one canonical representative.
     pub dedup_closures: bool,
+    /// Exclude related questions before they can consume any ranking or diversity budget.
+    #[serde(default)]
+    pub holdout: Option<Holdout>,
     /// Limits applied before the expensive search. Zero disables a limit.
     #[serde(default)]
     pub property_cap: usize,
@@ -964,7 +967,7 @@ pub fn filter_mined(
     mined: &MinedGaps,
     filter: &ClosureFilter,
     ranking: Option<(&CompiledScorer, usize)>,
-) -> (FilterMinedStats, MinedGaps) {
+) -> Result<(FilterMinedStats, MinedGaps), String> {
     let n_props = pool.prop_ids.len();
     let input = mined.queries.len();
     let done = std::sync::atomic::AtomicUsize::new(0);
@@ -1050,7 +1053,6 @@ pub fn filter_mined(
         .collect();
 
     let mut after_fast = 0usize;
-    let mut after_exact = 0usize;
     let mut kept = Vec::new();
     for out in outcomes {
         match out {
@@ -1058,13 +1060,21 @@ pub fn filter_mined(
             Outcome::RejectedExact => after_fast += 1,
             Outcome::Kept(q, cl) => {
                 after_fast += 1;
-                after_exact += 1;
                 let score = ranking.map_or(0., |(model, _)| model.p_unsolved(&q, &cl));
                 kept.push((score, q, cl));
             }
         }
     }
 
+    if let Some(holdout) = &filter.holdout {
+        let excluded = holdout.mask(pool, kept.iter().map(|(_, q, cl)| (q.as_slice(), cl)))?;
+        kept = kept
+            .into_iter()
+            .zip(excluded)
+            .filter_map(|(entry, skip)| (!skip).then_some(entry))
+            .collect();
+    }
+    let after_exact = kept.len();
     kept.sort_unstable_by(|(s, q, _), (t, r, _)| {
         t.total_cmp(s)
             .then_with(|| (q.len(), neg_count(q), q).cmp(&(r.len(), neg_count(r), r)))
@@ -1114,7 +1124,7 @@ pub fn filter_mined(
         by_arity,
         queries,
     };
-    (stats, out)
+    Ok((stats, out))
 }
 
 #[cfg(test)]
@@ -1561,7 +1571,7 @@ mod tests {
             dedup_closures: true,
             ..Default::default()
         };
-        let (stats, out) = filter_mined(&pool, &mined, &filter, None);
+        let (stats, out) = filter_mined(&pool, &mined, &filter, None).unwrap();
         assert_eq!(stats.input, 4);
         assert_eq!(stats.after_exact, 2);
         assert_eq!(stats.output, 1);
@@ -1572,10 +1582,10 @@ mod tests {
             serde_json::from_str(r#"{"strict_solve":{"intercept":0,"weights":{"r:+p1":-1}}}"#)
                 .unwrap();
         let scorer = CompiledScorer::compile(&model, &pool.prop_ids).unwrap();
-        let (_, ranked) = filter_mined(&pool, &mined, &filter, Some((&scorer, 1)));
+        let (_, ranked) = filter_mined(&pool, &mined, &filter, Some((&scorer, 1))).unwrap();
         assert_eq!(ranked.queries, vec![mined.queries[2].clone()]);
         let (_, limited) =
-            filter_mined(&pool, &mined, &ClosureFilter::default(), Some((&scorer, 2)));
+            filter_mined(&pool, &mined, &ClosureFilter::default(), Some((&scorer, 2))).unwrap();
         assert_eq!(
             limited.queries,
             vec![mined.queries[0].clone(), mined.queries[2].clone()]
@@ -1597,14 +1607,29 @@ mod tests {
             dedup_closures: true,
             ..Default::default()
         };
-        let (_, out) = filter_mined(&pool, &batch, &caps, Some((&scorer, 2)));
-        assert_eq!(out.queries, vec![mined.queries[1].clone(), unrelated]);
+        let (_, out) = filter_mined(&pool, &batch, &caps, Some((&scorer, 2))).unwrap();
+        assert_eq!(
+            out.queries,
+            vec![mined.queries[1].clone(), unrelated.clone()]
+        );
+
+        // Removing the winner first frees both the p1 slot and the ranking
+        // budget for the higher-scoring of the two equivalent candidates.
+        let held = ClosureFilter {
+            holdout: Some(Holdout::Incomparable {
+                incomparable_to: vec![unrelated],
+            }),
+            ..caps
+        };
+        let (stats, out) = filter_mined(&pool, &batch, &held, Some((&scorer, 1))).unwrap();
+        assert_eq!(stats.after_exact, 2);
+        assert_eq!(out.queries, vec![mined.queries[2].clone()]);
 
         let caps = ClosureFilter {
             pair_cap: 1,
             ..Default::default()
         };
-        let (_, filtered) = filter_mined(&pool, &mined, &caps, Some((&scorer, 4)));
+        let (_, filtered) = filter_mined(&pool, &mined, &caps, Some((&scorer, 4))).unwrap();
         assert_eq!(filtered.queries, limited.queries);
     }
 }

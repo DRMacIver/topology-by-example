@@ -10,7 +10,7 @@ use tbe_frontier::export::{
 };
 use tbe_frontier::mine::{filter_mined, mine_combined, ClosureFilter, MineFilter, MinedGaps};
 use tbe_frontier::pool::{
-    build_pool, exact_closure, solver_from_clauses, BuiltPool, ExtraPoolInput,
+    build_pool, exact_closure, solver_from_clauses, BuiltPool, ExtraPoolInput, Holdout,
 };
 use tbe_frontier::score::CompiledScorer;
 use tbe_frontier::screen::{
@@ -18,7 +18,7 @@ use tbe_frontier::screen::{
 };
 use tbe_frontier::select::{
     deep_verify_and_backfill, hold_out, run_sweep, select_portfolio, shuffle_indices,
-    verify_portfolio, AntichainMode, Holdout, SelectConfig, SelectedPortfolio,
+    verify_portfolio, AntichainMode, SelectConfig, SelectedPortfolio,
 };
 use tbe_frontier::shadow::{validate_overlay, ShadowOverlay};
 use tbe_frontier::shadow_impact::compute_shadow_impact;
@@ -361,6 +361,7 @@ fn run() -> Result<(), String> {
                 require_closure_any: parse_list("--require-closure-any")?,
                 exclude_closure_any: parse_list("--exclude-closure-any")?,
                 dedup_closures: has_flag(rest, "--dedup-closures"),
+                holdout: read_holdout(rest)?,
                 property_cap: number(rest, "--property-cap")?.unwrap_or(0),
                 pair_cap: number(rest, "--pair-cap")?.unwrap_or(0),
             };
@@ -374,7 +375,7 @@ fn run() -> Result<(), String> {
                     mined.queries.len()
                 );
             }
-            let (stats, out) = filter_mined(&pool, &mined, &filter, ranking);
+            let (stats, out) = filter_mined(&pool, &mined, &filter, ranking)?;
             eprintln!(
                 "filter-mined: in={} after_fast={} after_exact={} out={} in {:.1}s",
                 stats.input,

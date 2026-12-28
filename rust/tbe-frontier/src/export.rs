@@ -6,10 +6,10 @@
 //!   properties.json, questions.jsonl, questions.csv
 
 use crate::bitset::ProfileColumns;
-use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool};
+use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool, Holdout};
 use crate::score::CompiledScorer;
 use crate::screen::format_lit;
-use crate::select::{Holdout, SelectedPortfolio};
+use crate::select::SelectedPortfolio;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

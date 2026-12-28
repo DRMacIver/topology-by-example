@@ -584,6 +584,9 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert json.loads(holdout.read_text()) == [preferred]
     run(*rank, "--exclude-mined", limited, "--out", sample)
     assert sample.read_bytes() != limited.read_bytes()
+    ranked_holdout = tmp_path / "ranked-holdout.bin"
+    run(*rank, "--holdout", holdout, "--out", ranked_holdout)
+    assert ranked_holdout.read_bytes() == sample.read_bytes()
     scored = tmp_path / "scored.json"
     choose = ["select", *graph, "--model-json", model, "--out", scored, "--target", "1"]
     for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap"):

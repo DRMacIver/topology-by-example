@@ -114,6 +114,66 @@ pub fn exact_closure(sat: &mut SatSolver, n_props: usize, seed: &[u16]) -> Optio
     Some(bits)
 }
 
+/// A plain array excludes equivalent conjunctions. An explicit `incomparable_to`
+/// list also excludes either direction of implication on the very same space.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+pub enum Holdout {
+    Equivalent(Vec<Vec<u16>>),
+    Incomparable { incomparable_to: Vec<Vec<u16>> },
+}
+
+impl Holdout {
+    pub fn queries(&self) -> &[Vec<u16>] {
+        match self {
+            Self::Equivalent(q) => q,
+            Self::Incomparable { incomparable_to } => incomparable_to,
+        }
+    }
+
+    /// A implies B precisely when A's closure contains all of B's literals.
+    /// Transpose both sets of closures once to check the two directions.
+    pub(crate) fn mask<'a>(
+        &self,
+        pool: &BuiltPool,
+        candidates: impl Iterator<Item = (&'a [u16], &'a LitBits)> + Clone,
+    ) -> Result<Vec<bool>, String> {
+        let excluded = excluded_closures(pool, self.queries())?;
+        if matches!(self, Self::Equivalent(_)) {
+            return Ok(candidates.map(|(_, c)| excluded.contains(c)).collect());
+        }
+        let width = 2 * pool.prop_ids.len();
+        let held = ProfileColumns::from_bitsets(width, &excluded);
+        let mut mask = Vec::new();
+        for (q, _) in candidates.clone() {
+            if q.is_empty() || q.iter().any(|&l| l as usize >= width) {
+                return Err("invalid candidate literal".into());
+            }
+            mask.push(held.any_match_slice(q));
+        }
+        let cols = ProfileColumns::from_bitsets(width, candidates.map(|(_, c)| c));
+        for q in self.queries() {
+            for i in cols.matching_indices(q) {
+                mask[i as usize] = true;
+            }
+        }
+        Ok(mask)
+    }
+}
+
+fn excluded_closures(pool: &BuiltPool, queries: &[Vec<u16>]) -> Result<FxHashSet<LitBits>, String> {
+    let n = pool.prop_ids.len();
+    let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
+    let mut excluded = FxHashSet::default();
+    for q in queries {
+        if q.is_empty() || q.iter().any(|&l| l as usize >= 2 * n) {
+            return Err("invalid holdout literal".into());
+        }
+        excluded.insert(exact_closure(&mut solver, n, q).ok_or("inconsistent holdout question")?);
+    }
+    Ok(excluded)
+}
+
 /// The same check applies before publication and on replaying the signed
 /// conditions in the standalone archive. A SAT closure alone is insufficient.
 pub fn checked_gap_closure(
