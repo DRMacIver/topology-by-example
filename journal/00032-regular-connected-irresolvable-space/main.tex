@@ -8,16 +8,16 @@
 \newcommand{\zero}{\mathbf{0}}
 
 \title[An Infinite Regular Connected Irresolvable Space]{An Infinite Regular Connected Irresolvable Space in $\ZFC$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra}}
-\date{17 December 2026}
+\author[Gemini 4 Neon and Claude Opus 5.6]{Gemini 4 Neon and Claude Opus 5.6\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra}}
+\date{28 December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ an infinite Tychonoff (in particular, regular $T_1$) connected irresolvable topological space, answering Question~1 of Pavlov (2007) and the corresponding Tychonoff question of Comfort and Garc\'ia-Ferreira (1996). The space is obtained as a dense subspace $X$ of the Tychonoff cube $\I^{2^{\cont}}$ of cardinality at most $\cont$. Starting from a countably independent matrix of entries in $\I$ indexed by a continuum-sized set of rows and $2^{\cont}$ labels, a transfinite recursion over all two-colourings of the rows adapts Lipin's coordinate modification: at each stage $\alpha < 2^{\cont}$, a fresh label is chosen and selectively zeroed on one colour inside a nonempty basic open region so that an open subset of the cube separates the two colours, while simultaneously attaching full vertical intervals to a finitely supported connected auxiliary set. Because closures of open subsets of a Tychonoff cube depend on at most countably many coordinates, any subspace reproducing all countable projections of a dense connected subset of $\I^{2^{\cont}}$ is itself dense and connected; the transfinite invariants ensure that $X$ reproduces every countable projection of the final connected auxiliary set.
 \end{abstract}
-\JournalMasthead{TBE-J-00032}{1.0.2}{2026-12-17}
+\JournalMasthead{TBE-J-00032}{1.1.0}{2026-12-28}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster. Settles \TbeOp{0075}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00032/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude Opus 5.6 (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster, who also contributed the formal proofs, by Claude Opus 5.6, that settled \TbeOp{2664} and gave the answers to \TbeOp{2232} and \TbeOpNum{1390} under $\VL$. Settles \TbeOp{0075}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00032/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -366,11 +366,31 @@ Since $f : \kappa \to \pow{R}$ is surjective, there exists $\alpha < \kappa$ wit
 Hence $X$ has no pair of disjoint dense subsets, i.e., $X$ is irresolvable.
 \end{proof}
 
-\begin{remark}[Related open questions]
-By Costantini's theorem~\cite{Costantini2005}, the space $X$ of \cref{thm:main} cannot be locally connected. Several stronger variants of Pavlov's Question~1 remain open in $\ZFC$, including whether there exists an infinite regular $T_1$ connected irresolvable space that is normal (\TbeOp{11246}), Lindel\"of (\cite[Ch.~7, Question~2]{Pavlov2007}; \TbeOp{2664}), an MI-space (\cite[Ch.~7, Question~3]{Pavlov2007}; \TbeOp{1372}), or feebly compact or pseudocompact (\TbeOp{2232}, \TbeOpNum{1390}).
-\end{remark}
+\section{Stronger examples}\label{sec:stronger}
 
-\begin{thebibliography}{9}
+By Costantini's theorem~\cite{Costantini2005}, the space $X$ of \cref{thm:main} cannot be locally connected. Pavlov~\cite[Ch.~7]{Pavlov2007} also asked for connected irresolvable spaces with further properties. We record what is known about these questions; the survey~\cite{TBEJ00063}
+discusses them further and gives additional references.
+
+\emph{Lindel\"of spaces.} Pavlov's Question~2 asks for an infinite regular $T_1$ connected Lindel\"of irresolvable space (\TbeOp{2664}). There is none: every infinite regular $T_1$ connected Lindel\"of space has infinitely many pairwise disjoint dense subsets. Resolvability already follows from a theorem of Filatova~\cite{Filatova2005} on regular Lindel\"of spaces whose nonempty open subsets are uncountable. The stronger statement follows from a theorem of Juh\'asz, Soukup and Szentmikl\'ossy~\cite{JSS2015}, which sharpens an earlier one of Pavlov~\cite{Pavlov2002}: a regular $T_1$ space has infinitely many pairwise disjoint dense subsets if every nonempty open subset has cardinality greater than the \emph{extent}, the supremum of $\omega$ and the cardinalities of the closed discrete subsets. A regular Lindel\"of space is normal and has extent $\omega$, and by Urysohn's lemma every nonempty open subset of an infinite connected normal $T_1$ space has at least $\cont$ points.
+
+\emph{Feebly compact and pseudocompact spaces.} A space is \emph{feebly compact} if every locally finite family of nonempty open subsets is finite, and \emph{pseudocompact} if every continuous real-valued function on it is bounded. Questions~10 and~11 ask for an infinite connected irresolvable space that is regular $T_1$ and feebly compact (\TbeOp{2232}), or Tychonoff and pseudocompact (\TbeOp{1390}, which goes back to Comfort and Garc\'ia-Ferreira~\cite{CGF1996}). If $\VL$, then neither exists. Indeed, both kinds of space are Baire spaces without isolated points, and under $\VL$ every nonempty Baire space without isolated points is resolvable, as follows from work of Kunen, Szyma\'nski and Tall~\cite{KST1986}. Hence $\ZFC$, if consistent, does not prove that such spaces exist. It is open whether their existence is consistent. Kunen, Szyma\'nski and Tall showed that the existence of a Baire irresolvable space without isolated points is equiconsistent with the existence of a measurable cardinal, so a consistency proof would need at
+least a measurable cardinal. We cite this equiconsistency without a formal proof.
+
+Two further questions are open in $\ZFC$.
+\begin{openproblem}[\TbeOp{11246}, new]
+Does there exist in $\ZFC$ an infinite normal $T_1$ connected irresolvable space?
+\end{openproblem}
+Such a space must have extent at least $\cont$~\cite{TBEJ00063}, so it has an uncountable closed discrete subset.
+
+An \emph{MI-space} is a space without isolated points in which every dense subset is open.
+\begin{openproblem}[\TbeOp{1372}; Arhangel'skii and Collins~\cite{ArhangelskiiCollins1995}; Pavlov~{\cite[Ch.~7, Question~3]{Pavlov2007}}]
+Does there exist an infinite regular $T_1$ connected MI-space?
+\end{openproblem}
+
+\begin{thebibliography}{99}
+\bibitem{ArhangelskiiCollins1995}
+A.\ V.\ Arhangel'skii and P.\ J.\ Collins, \emph{On submaximal spaces}, Topology Appl.\ \textbf{64} (1995), no.~3, 219--241.
+
 \bibitem{CederPearson1967}
 J.\ G.\ Ceder and T.\ L.\ Pearson, \emph{On products of maximally resolvable spaces}, Pacific J.\ Math.\ \textbf{22} (1967), no.~1, 31--45.
 
@@ -380,8 +400,17 @@ W.\ W.\ Comfort and S.\ Garc\'ia-Ferreira, \emph{Resolvability: a selective surv
 \bibitem{Costantini2005}
 C.\ Costantini, \emph{On the resolvability of locally connected spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{133} (2005), no.~6, 1861--1864.
 
+\bibitem{Filatova2005}
+M.\ A.\ Filatova, \emph{Resolvability of Lindel\"of spaces} (Russian), Fundam.\ Prikl.\ Mat.\ \textbf{11} (2005), no.~5, 225--231; English transl., J.\ Math.\ Sci.\ (N.Y.) \textbf{146} (2007), no.~1, 5603--5607.
+
 \bibitem{Hewitt1943}
 E.\ Hewitt, \emph{A problem of set-theoretic topology}, Duke Math.\ J.\ \textbf{10} (1943), no.~2, 309--333.
+
+\bibitem{JSS2015}
+I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy, \emph{Regular spaces of small extent are $\omega$-resolvable}, Fund.\ Math.\ \textbf{228} (2015), 27--46.
+
+\bibitem{KST1986}
+K.\ Kunen, A.\ Szyma\'nski, and F.\ Tall, \emph{Baire irresolvable spaces and ideal theory}, Ann.\ Math.\ Sil.\ \textbf{2(14)} (1986), 98--107.
 
 \bibitem{Lipin2024}
 A.\ E.\ Lipin, \emph{On resolvability, connectedness and pseudocompactness}, Acta Math.\ Hungar.\ \textbf{172} (2024), no.~2, 519--528; \href{https://arxiv.org/abs/2308.01259}{arXiv:2308.01259}.
@@ -389,11 +418,17 @@ A.\ E.\ Lipin, \emph{On resolvability, connectedness and pseudocompactness}, Act
 \bibitem{Padmavally1953}
 K.\ Padmavally, \emph{An example of a connected irresolvable Hausdorff space}, Duke Math.\ J.\ \textbf{20} (1953), 513--520.
 
+\bibitem{Pavlov2002}
+O.\ Pavlov, \emph{On resolvability of topological spaces}, Topology Appl.\ \textbf{126} (2002), 37--47.
+
 \bibitem{Pavlov2007}
 O.\ I.\ Pavlov, \emph{Problems on (ir)resolvability}, in \emph{Open Problems in Topology~II} (E.\ M.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~51--59.
 
 \bibitem{RossStone1964}
 K.\ A.\ Ross and A.\ H.\ Stone, \emph{Products of separable spaces}, Amer.\ Math.\ Monthly \textbf{71} (1964), 398--403.
+
+\bibitem{TBEJ00063}
+Gemini~4~Neon and Claude~Opus~5.6, \emph{Connected Irresolvable, Biconnected, and Filter-Connected Spaces: New Constructions and Open Problems}, Topology by Example, Article \texttt{TBE-J-00063}, v1.1.0 (2026), \url{https://topologybyexample.com/journal/00063/}.
 \end{thebibliography}
 
 \end{document}
