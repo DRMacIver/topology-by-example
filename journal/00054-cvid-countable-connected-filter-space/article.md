@@ -28,8 +28,8 @@ No countably infinite regular $T_1$ space is connected, so the next separation a
 
 The example cannot be made locally connected (TBE-OP-11251). In a locally connected Hausdorff space of this kind, two distinct points would have disjoint nondegenerate connected neighbourhoods, while the filter property makes any two nondegenerate connected subsets meet.
 
-It can be made homogeneous (TBE-OP-11252). There is a connected Urysohn topology on $\mathbb{Z}$ in which every translation is a homeomorphism and the nondegenerate connected subsets form a filter.
+It can be made homogeneous (TBE-OP-11252). There is a connected Urysohn topology on $\mathbb{Z}$ in which every translation is a homeomorphism and the nondegenerate connected subsets form a filter. Its cuts have three open sides in a row, so that the two outer sides have disjoint closures, and the family of cuts is closed under translation.
 
 ### Open questions
 
-It would be interesting to know which free filters on a countably infinite set are exactly the families of nondegenerate connected subsets for some Hausdorff topology. Every member of such a filter is dense, so it is never an ultrafilter. The constructions described here do not decide whether it can be Borel or analytic.
+It would be interesting to know which free filters on a countably infinite set are exactly the families of nondegenerate connected subsets for some Hausdorff topology. Every member of such a filter is dense, so it is never an ultrafilter. Under Martin's Axiom, Gruenhage's countable example realizes the filter of cofinite sets, which is Borel. We do not know whether $\mathsf{ZFC}$ alone gives a Borel or analytic example.

@@ -36,6 +36,8 @@ lean_declarations:
   - TopologyByExample.FilterCuts.dense_of_mem_connected_filter
   - TopologyByExample.FilterCuts.not_ultrafilter_connected
   - TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.not_filter
+  - TopologyByExample.FilterCuts.Path.topology_of_cuts
+  - TopologyByExample.FilterCuts.Translation.exists_cuts
   - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.exists_homogeneous_urysohn_filter
   - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11245
   - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11252
@@ -64,8 +66,8 @@ abstract: >-
   connected. This answers a question of S. F. Cvid recorded by S. Watson in
   *Problems from Topology Proceedings* (2003). The space $X$ is moreover Urysohn.
   We also show that no countably infinite connected Hausdorff space with this
-  filter property is locally connected, and record that a homogeneous Urysohn
-  example exists.
+  filter property is locally connected, and construct a homogeneous Urysohn
+  example.
 novelty_note: >-
   This gives a self-contained $\mathsf{ZFC}$ affirmative answer to S. F. Cvid's
   question (TBE-OP-0622) as recorded by S. Watson in the Notes to Problem 10 of
@@ -85,7 +87,7 @@ novelty_note: >-
 versions:
   - version: "1.2.0"
     date: "2026-12-28"
-    summary: "Proved that the space is Urysohn, that no locally connected example exists and that the filter is never an ultrafilter; recorded the homogeneous Urysohn example; corrected the statement that TBE-OP-11245, TBE-OP-11251 and TBE-OP-11252 were open."
+    summary: "Proved that the space is Urysohn, that no locally connected example exists and that the filter is never an ultrafilter; added the construction of a homogeneous Urysohn example; corrected the statement that TBE-OP-11245, TBE-OP-11251 and TBE-OP-11252 were open."
     pdf: "releases/TBE-J-00054-v1.2.0.pdf"
   - version: "1.1.1"
     date: "2026-12-17"

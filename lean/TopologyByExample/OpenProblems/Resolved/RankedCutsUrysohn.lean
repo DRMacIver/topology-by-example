@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Connected.Basic
+public import TopologyByExample.Theorems.DispersionPoint
 import all TopologyByExample.Theorems.SparseTwin004
 import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 
@@ -164,5 +165,28 @@ public theorem not_ultrafilter_connected {X : Type*} [TopologicalSpace X] [T2Spa
     exact Set.disjoint_left.mp hd hz hw
   · obtain ⟨z, hz, hw⟩ := (dense_of_mem_connected_filter (F := F) sets h).exists_mem_open hU ⟨x, hx⟩
     exact hz hw
+
+/-- A connected space whose nondegenerate connected subsets are the members of a filter is
+biconnected. -/
+public theorem biconnectedSpace_of_connected_filter {X : Type*} [TopologicalSpace X]
+    [ConnectedSpace X] {F : Filter X} (sets : ∀ S : Set X, S ∈ F ↔ IsConnected S ∧ S.Nontrivial) :
+    BiconnectedSpace X where
+  partition_subsingleton A B hA hB hd _ := by
+    by_contra! h
+    have ha := h.1
+    have hb := h.2
+    have := (sets _).mp (inter_mem ((sets A).mpr ⟨⟨ha.nonempty, hA⟩, ha⟩)
+      ((sets B).mpr ⟨⟨hb.nonempty, hB⟩, hb⟩))
+    exact this.2.nonempty.ne_empty hd.inter_eq
+
+/-- If the filter is free, deleting a finite set leaves a nondegenerate connected set. -/
+public theorem compl_finite_of_connected_filter {X : Type*} [TopologicalSpace X]
+    {F : Filter X} (sets : ∀ S : Set X, S ∈ F ↔ IsConnected S ∧ S.Nontrivial)
+    (free : ⋂₀ F.sets = ∅) {E : Set X} (hE : E.Finite) :
+    IsConnected Eᶜ ∧ Eᶜ.Nontrivial := by
+  refine (sets _).mp (le_cofinite_iff_compl_singleton_mem.mpr (fun x ↦ ?_) hE.compl_mem_cofinite)
+  have hx : x ∉ ⋂₀ F.sets := by simp [free]
+  obtain ⟨S, hS, hn⟩ : ∃ S ∈ F, x ∉ S := by simpa using hx
+  exact mem_of_superset hS fun y hy e ↦ hn (e ▸ hy)
 
 end TopologyByExample.FilterCuts

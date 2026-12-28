@@ -28,6 +28,11 @@ lean_declarations:
   - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
   - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
   - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+  - TopologyByExample.PolishBiconnectedVL.isConnected_compl_finite
+  - TopologyByExample.OpenProblems.Resolved.LiphamPolishBiconnectedVL.tbe_op_0169
+  - TopologyByExample.FilterCuts.biconnectedSpace_of_connected_filter
+  - TopologyByExample.FilterCuts.compl_finite_of_connected_filter
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.exists_dense_connected_irresolvable_cube
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.connected_dense_of_countable_projections
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
@@ -39,7 +44,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.not_filter
   - TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op0700
   - TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op1186
+  - TopologyByExample.MetricZFC.planar_no_dispersion
   - TopologyByExample.MetricZFC.planar_not_complete
+  - TopologyByExample.MetricZFC.amalgam_no_dispersion
   - TopologyByExample.MetricZFC.Complete.isConnected_compl_finite
   - TopologyByExample.MetricZFC.isTotallyDisconnected_of_isSeparable
 summary: >-
