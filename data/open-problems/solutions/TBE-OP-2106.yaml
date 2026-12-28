@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2106
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncreasingEntourages.proved
+points: 60
+notes: >-
+  Compare finite unions of graphs of partial bijections with finite unions of graphs of
+  increasing partial bijections. Any two infinite subsets of ℕ can be matched in increasing
+  order. On finite sets the two structures agree. A permutation reversing arbitrarily long
+  finite blocks distinguishes them.

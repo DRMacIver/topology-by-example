@@ -62933,8 +62933,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.11 & Remark 2.12, p. 8",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
+      "axioms_or_forcing_note": "The construction uses no extra set-theoretic assumptions.",
+      "status_notes": "Proved in ZFC by comparing increasing and arbitrary partial bijections. Surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
       "rank": 2106,
       "id": "TBE-OP-2106"
     },
@@ -99224,7 +99224,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.14, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
+      "status_notes": "Refuted by restricting bounded-distance entourages to respect cuts chosen by a recurrent ultrafilter. Surveyed in QAGT 40(2) (2022). Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
       "rank": 3398,
       "id": "TBE-OP-3398"
     },
@@ -99308,7 +99308,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.10, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Under CH every countable base admits an infinite discrete subset by diagonal selection, and the cellular construction in TBE-OP-1684 attains weight ℵ₁. Thus equality is consistent. Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Under CH every countable base admits an infinite discrete subset by diagonal selection, and the cellular construction in TBE-OP-1684 attains weight ℵ₁. Thus equality is consistent. The minimum is 𝔟 in ZFC by the construction with interval partitions. Surveyed in QAGT 40(2) (2022).",
       "rank": 3401,
       "id": "TBE-OP-3401"
     },
@@ -99335,8 +99335,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(1), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The reverse weak inequality is provable in ZFC.",
+      "status_notes": "The proposed strict inequality is impossible since ↑↓ = non(ℳ) ≤ Σ. Surveyed in QAGT 40(2) (2022).",
       "rank": 3402,
       "id": "TBE-OP-3402"
     },
@@ -99363,8 +99363,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(2), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "Equality is provable in ZFC.",
+      "status_notes": "The strict inequality is impossible since ↑↓ = non(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3403,
       "id": "TBE-OP-3403"
     },
