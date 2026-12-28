@@ -17023,12 +17023,12 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "QAGT Vol. 41, No. 1 (2023), pp. 29-46",
-      "axioms_or_forcing_note": "For countable groups, intermediate sequential orders are independent of ZFC (Shibakov under CH vs. PFA/IIA); existence of an arbitrary (possibly uncountable) ZFC sequential group of sequential order 2 remains open.",
-      "status_notes": "Open in ZFC for general (uncountable) groups; countable case is independent (Shibakov, Hrusak-Shibakov).",
+      "axioms_or_forcing_note": "Independent of ZFC according to the literature: such groups exist under CH, and none exists in a model of Shibakov.",
+      "status_notes": "Under CH there is a normal countably compact Hausdorff Boolean group of sequential order two. Shibakov (Fund. Math. 1998) already had groups of every sequential order under CH. There is no ZFC example: in the model of Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)), Theorem 2, every sequential group of sequential order below ω₁, countable or not, is Fréchet. That side is not yet formalised here.",
       "rank": 483,
       "id": "TBE-OP-0483",
       "difficulty": "D4",
-      "difficulty_reason": "Deep ZFC boundary problem (Shibakov) open in general while the countable case is independent of ZFC.",
+      "difficulty_reason": "The CH direction is formalised. The remaining direction needs a formalisation of Shibakov’s forcing model without groups of intermediate sequential order.",
       "bounty": 180
     },
     {
@@ -22552,8 +22552,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L9, p. 40",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L9, p. 40; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "CH suffices for a counterexample. The affirmative statement holds in a model of Shibakov.",
+      "status_notes": "Under CH a countably compact Fréchet–Urysohn Boolean group can have a square which is not Fréchet–Urysohn. The affirmative statement is consistent: it follows from that of TBE-OP-0858, because the square of a countably compact sequential group is countably compact and sequential, and TBE-OP-0858 holds in the model of Shibakov (Topology Appl. 228 (2017)). Not yet formalised here. The solution printed in Pearl (2003), Contributed Problems L9, p. 40, is a countable group under CH, which is not countably compact.",
       "rank": 678,
       "id": "TBE-OP-0678"
     },
@@ -27649,8 +27649,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.6 (general), Sec. 4.7, p. 282",
-      "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Independent according to the literature. Shibakov (Topology Appl. 228 (2017)) gives a model of the affirmative statement, and Shakhmatov and Shibakov (arXiv:1903.08041) give counterexamples under ♦. Not yet formalised here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
+      "axioms_or_forcing_note": "Independent of ZFC according to the literature. CH suffices for a counterexample.",
+      "status_notes": "Under CH the normal countably compact Boolean group of sequential order two in TBE-OP-0483 gives a counterexample. Shakhmatov and Shibakov (arXiv:1903.08041) already had counterexamples under ♦. The affirmative statement holds in the model of Shibakov (Topology Appl. 228 (2017)), not yet formalised here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
       "rank": 858,
       "id": "TBE-OP-0858"
     },
@@ -45855,8 +45855,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.6 (normal case), Sec. 4.7, p. 282",
-      "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "CH suffices for a counterexample. The affirmative statement holds in a model of Shibakov.",
+      "status_notes": "Under CH the example for TBE-OP-0858 is normal. The affirmative statement follows from that of TBE-OP-0858, which holds in the model of Shibakov (Topology Appl. 228 (2017)), not yet formalised here.",
       "rank": 1501,
       "id": "TBE-OP-1501"
     },
