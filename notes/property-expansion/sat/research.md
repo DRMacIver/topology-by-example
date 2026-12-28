@@ -131,5 +131,29 @@ catalogue notes now explain that adding countable tightness leaves
 the whole question. The signed catalogue comparison was unchanged,
 and the compiled catalogue checked 62,428 claims.
 
+## Star covers, diagonals and sequence selection
+
+The fourth calculation uses 72,663 profiles, including eight new spaces
+and 84 further constructions. The Sierpiński levels have a σ-discrete
+base and a σ-disjoint base, yet fail to be para-Lindelöf. These give
+the two new one-premise counterexamples. For countable pracompactness
+and a regular Gδ-diagonal together, 50 signed conclusions remain
+unanswered, down from 165. In particular the space must be separable.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,895 | 230 |
+| Two, positive conclusion | 96,494 | 1,150,629 | 18,253 |
+| Two, negative conclusion | 11,155 | 1,252,033 | 2,188 |
+
+Twelve positive pairs remain impossible. The compact Hausdorff
+projection now has 520 candidates, of which 47 are witnessed.
+For example the Franklin compactum is a Δ-space that fails the
+Fréchet–Urysohn property. Of the candidates, 176 would still give
+a nonmetrizable compact Hausdorff space with a small diagonal.
+The new OCA result rules out a sequentially compact example under
+that hypothesis. The signed catalogue comparison found no additional
+resolutions. The compiled catalogue checked 62,531 claims.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
