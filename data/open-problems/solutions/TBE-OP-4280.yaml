@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4280
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TournamentFilter.op4280
+points: 60
+notes: >-
+  The example for TBE-OP-4089 is Hausdorff. Each arm has a locally constant least member
+  whenever it is present. If just one arm is present, its least member wins against a
+  neighbourhood on the other arm. This gives a continuous zero-selection, while the
+  finite-support obstruction rules out a continuous injection into an ordinal space.

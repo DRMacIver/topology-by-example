@@ -17619,7 +17619,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 9, p. 166",
       "axioms_or_forcing_note": "ZFC characterization problem; holds for compact, connected, and locally connected spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Question 9, p. 166).",
+      "status_notes": "A normal Hausdorff space with a single nonisolated point has a continuous zero-selection but admits no weaker well-order. All countable sets are closed, ruling out a Sorgenfrey well-order as well. Surveyed in Open Problems in Topology II (Ch. 17, Gutev and Nogura, Question 9).",
       "rank": 504,
       "id": "TBE-OP-0504"
     },
@@ -40906,11 +40906,11 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Sec. 1 (Gutev–Nogura Question 5), p. 537",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Hrušák and Martínez-Ruiz constructed a Tychonoff separable space with a continuous weak selection that is not weakly orderable, leaving the normal case open.",
+      "status_notes": "Hrušák and Martínez-Ruiz constructed a separable Tychonoff counterexample. Attaching two filtered discrete sets to an endpoint of the unit interval gives a normal Hausdorff counterexample.",
       "rank": 1327,
       "id": "TBE-OP-1327",
       "difficulty": "D3",
-      "difficulty_reason": "Open ZFC problem for normal spaces after the Tychonoff counterexample."
+      "difficulty_reason": "The Tychonoff counterexample is not normal, so the normal case needed a different construction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part2.RepovsSemenovMinkowskiSumContinuousSplittingEuclidean",
@@ -64736,7 +64736,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 2.18 (Gutev–Nogura Q388), p. 545",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Generalizes the characterization of compact spaces with Vietoris selections to arbitrary Hausdorff spaces via Sorgenfrey-type well-order topologies.",
+      "status_notes": "Equivalent to TBE-OP-0504, which has a negative answer: a normal Hausdorff space with a single nonisolated point has a continuous zero-selection but is not Sorgenfrey well-orderable. The sequentially compact case is TBE-OP-2037.",
       "rank": 2170,
       "id": "TBE-OP-2170"
     },
@@ -118507,7 +118507,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.20 (Tychonoff case), p. 550",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Compact Hausdorff spaces with continuous zero-selections are homeomorphic to compact ordinal spaces; the noncompact Tychonoff case is open.",
+      "status_notes": "Compact Hausdorff spaces with continuous zero-selections are homeomorphic to compact ordinal spaces. A noncompact normal Hausdorff example with a single nonisolated point admits no continuous injection into any ordinal space.",
       "rank": 4083,
       "id": "TBE-OP-4089"
     },
@@ -123890,7 +123890,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.20 (Hausdorff case), p. 550",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "General Hausdorff version of Problem 3.20 on zero-selections.",
+      "status_notes": "The normal Hausdorff counterexample to TBE-OP-4089 also settles the general Hausdorff version of Problem 3.20.",
       "rank": 4274,
       "id": "TBE-OP-4280"
     },
