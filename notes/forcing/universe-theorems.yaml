@@ -1108,7 +1108,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_compactDenseSystem, profile: realised_hechler_qset_tree, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_qset_freeOrBounded, profile: realised_qset_narrow_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
-- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree, profile: realised_hechler_noTree, also: 'C2, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree_of_splitting, profiles: [realised_all_large_noTree, realised_hechler_noTree], args: [D], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_avoiding, profiles: [realised_tower_qset_tree, realised_tower_qset_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [D, O], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_traces, profile: realised_noSouslin_cohen, also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_narrow, profile: realised_noSouslin_narrow, also: 'C2, RS'}

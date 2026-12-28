@@ -84,6 +84,23 @@ theorem limitPairs : LimitPairs S B :=
   fun b hb hl ↦ ⟨hB.good hb, hB.cohenAt hb hl, hB.good (succ_mem_aleph2In hb),
     fun K hK ↦ (hB.next b hb hl K hK).of_succ_lim hl⟩
 
+/-- Apart from the reserved successors of limits, the orders have countable traces
+or are copies of avoiding orders, whichever bookkeeping request supplied the name. -/
+theorem pair_or_traces_or_avoiding (hβ : β ∈ aleph2In M.carrier) (hn : ¬ IsLim β)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
+    (∃ b ∈ aleph2In M.carrier, IsLim b ∧ β = insert b b) ∨
+      TracesOrAvoiding (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) S.fam := by
+  obtain ⟨b, hb, rfl⟩ := (isLim_or_succ (isOrdinal_aleph2In.mem hβ)).resolve_left hn
+  have hb' := isOrdinal_aleph2In.isTransitive _ hβ hb
+  rcases isLim_or_succ (isOrdinal_aleph2In.mem hb') with hl | ⟨a, -, rfl⟩
+  · exact .inl ⟨b, hb', hl, rfl⟩
+  right
+  rcases hB.traces_or_rule hβ hK with ht | ⟨F, hF, h | h⟩
+  · exact .inl ht
+  · obtain ⟨X, -, hX, hcp⟩ := (h _ hK).of_succ_succ
+    exact .inr ⟨_, B.listed_mem _ (ZFSet.pair_mem_prod.mp (S.raw_func.1 hX)).2 hK, hcp⟩
+  exact .inr ⟨_, B.listed_mem _ hF hK, h _ hK⟩
+
 variable (hG : IsGeneric (B.poset B.index_top) G)
 include hG
 
@@ -93,22 +110,13 @@ theorem sortedAt (hβ : β ∈ aleph2In M.carrier) : SortedAt hG hβ := by
   · exact .inl hs
   exact .inr (hc.exists_map (ground_subset hG _ aleph1In_mem))
 
-/-- At successors of successors both rules supply avoiding orders. -/
+/-- Both kinds of successors preserve covering of the separation matrices. -/
 theorem preservesGenerated (hCH : CHIn M.carrier) (hdia : DiamondIn M.carrier)
     (hβ : β ∈ aleph2In M.carrier) (hn : ¬ IsLim β) : PreservesGenerated S hG hβ := by
-  obtain ⟨b, hb, rfl⟩ := (isLim_or_succ (isOrdinal_aleph2In.mem hβ)).resolve_left hn
-  have hb' := isOrdinal_aleph2In.isTransitive _ hβ hb
-  rcases isLim_or_succ (isOrdinal_aleph2In.mem hb') with hl | ⟨a, -, rfl⟩
-  · exact hB.limitPairs.preservesGenerated hG hCH hdia hb' hl
-  suffices PreservesColumns (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) from
-    fun _ _ _ _ _ W _ ↦ this W
-  refine SortedSteps.preservesColumns_of hG hβ (hB.good hβ) S.codes.B_mem ?_
-  have hK := res_gen hG (B.index_lt hβ)
-  rcases hB.traces_or_rule hβ hK with ht | ⟨F, hF, h | h⟩
-  · exact .inl ht
-  · obtain ⟨X, -, hX, hcp⟩ := (h _ hK).of_succ_succ
-    exact .inr ⟨_, B.listed_mem _ (ZFSet.pair_mem_prod.mp (S.raw_func.1 hX)).2 hK, hcp⟩
-  exact .inr ⟨_, B.listed_mem _ hF hK, h _ hK⟩
+  rcases hB.pair_or_traces_or_avoiding hβ hn (res_gen hG _) with ⟨b, hb, hl, rfl⟩ | ht
+  · exact hB.limitPairs.preservesGenerated hG hCH hdia hb hl
+  exact fun _ _ _ _ _ W _ ↦ SortedSteps.preservesColumns_of hG hβ (hB.good hβ)
+    S.codes.B_mem ht W
 
 end PairedSteps
 

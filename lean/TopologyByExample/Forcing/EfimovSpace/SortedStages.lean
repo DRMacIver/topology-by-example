@@ -25,13 +25,19 @@ This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI mo
 under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
-namespace TopologyByExample.Forcing.EfimovSpace.SortedSteps
+namespace TopologyByExample.Forcing.EfimovSpace
 
 open TransitiveModel Book Hechler Sorted IndependentSplitting
+
+/-- The relation has countable traces or codes an avoiding order for the family `D`. -/
+abbrev TracesOrAvoiding (N : Set ZFSet.{u}) [TransitiveModel N] (O R D : ZFSet.{u}) : Prop :=
+  CountableTraces O R ∨ ∃ X ∈ N, ∃ e ∈ N, Avoid.IsCopy (Avoid.small N D X) R O e
+
+namespace SortedSteps
 
 variable {M : CTM.{u}} {S : Setup M} {B : Book M} {G : Set ZFSet.{u}} {s : Bool}
   {β : ZFSet.{u}} {L : Book.Rule M} (hG : IsGeneric (B.poset B.index_top) G)
@@ -71,10 +77,7 @@ include hB
 /-- The two kinds of stages which preserve the splitting family. -/
 theorem traces_or_avoiding (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
-    CountableTraces (aleph1In M.carrier) (B.rel hβ K) ∨
-      ∃ X ∈ (M.extend _ hK).carrier, ∃ e ∈ (M.extend _ hK).carrier,
-        Avoid.IsCopy (Avoid.small (M.extend _ hK).carrier S.fam X) (B.rel hβ K)
-          (aleph1In M.carrier) e :=
+    TracesOrAvoiding (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) S.fam :=
   (hB.traces_or_rule hβ hK).imp_right fun ⟨_, hF, hc⟩ ↦
     ⟨_, B.listed_mem _ hF hK, hc K hK⟩
 
@@ -91,10 +94,8 @@ omit hB in
 /-- Countable traces and copies of avoiding orders both preserve column covers. -/
 theorem preservesColumns_of (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
     {D : ZFSet.{u}} (hD : D ∈ M.carrier)
-    (h : CountableTraces (aleph1In M.carrier) (B.rel hβ (B.res G β)) ∨
-      ∃ X ∈ St hG (B.index_lt hβ), ∃ e ∈ St hG (B.index_lt hβ),
-        Avoid.IsCopy (Avoid.small (St hG (B.index_lt hβ)) D X) (B.rel hβ (B.res G β))
-          (aleph1In M.carrier) e) :
+    (h : TracesOrAvoiding (St hG (B.index_lt hβ)) (aleph1In M.carrier)
+      (B.rel hβ (B.res G β)) D) :
     PreservesColumns (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) := by
   have hi := B.index_lt hβ
   have hj := B.index_succ hβ
@@ -132,4 +133,6 @@ theorem refinedSplittingIn (hCH : CHIn M.carrier) :
   refinedSplittingIn_of_columns hG hCH S (fun _ ↦ hB.good) (fun _ ↦ hB.sortedAt hG)
     (fun _ ↦ hB.cohenAt) (fun _ hβ _ ↦ hB.preservesColumns hG hβ)
 
-end TopologyByExample.Forcing.EfimovSpace.SortedSteps
+end SortedSteps
+
+end TopologyByExample.Forcing.EfimovSpace

@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 309 | Two models of the same exact profile with opposite signs |
+| Independent | 310 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 338 | One model, including three conditional positive witnesses |
+| One sign known | 337 | One model, including three conditional positive witnesses |
 | Neither sign known | 166 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **910 of 1,414**,
-or **908** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 504 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **911 of 1,414**,
+or **909** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 503 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -54,7 +54,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,009 joint model claims. Each record must use the same existential
+rules and 1,010 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -90,16 +90,15 @@ completion of a partial record gives no new witness.
   including the separation, compact point, covering and uniformising tower
   arguments. Check the actual declarations before following older plans.
 
-## Two concrete next proofs
+## Constructions
 
 ### Refined splitting in 1S
 
-The [branch argument](branch-limits.md) gives a short list of lemmas
-to connect. Start by generalising `EfimovSpace/PairStage.lean` so that
-the old ultrafilter can live in a smaller model. Reuse the existing 5S
-construction. The desired row is `realised_all_large_noTree` with C2 and RS.
-RS implies TS and hence the missing negative sign for B. The model for
-1QS already exists. The 1S model is still a target.
+The [branch argument](branch-limits.md) proves refined splitting in
+1S and 5S. The same family of theorems supplies C2 and RS for
+`realised_all_large_noTree` and `realised_hechler_noTree`.
+RS implies TS and hence the negative sign for B. A different model
+with free sequences witnesses B in each profile.
 
 ### Trivial automorphisms in 6BQT and 6BQS
 

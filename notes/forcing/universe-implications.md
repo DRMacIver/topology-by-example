@@ -437,7 +437,7 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,009 [joint records](universe-theorems.yaml).
+The Lean level uses 101 exact profiles and 1,010 [joint records](universe-theorems.yaml).
 These 1,110 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on

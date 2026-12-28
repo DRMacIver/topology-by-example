@@ -502,15 +502,17 @@ also applies to the original splitting order.
 
 ## Refining splitting after a branch
 
-For 5S keep a coherent Souslin tree through the iteration and force
+For 1S and 5S keep a coherent Souslin tree through the iteration and force
 with it at the end. The colour orders needed to rule out a Souslin
 tree after the branch admit sorting witnesses and have ccc product
 with the preserved tree. The
 [filter argument](../../../lean/TopologyByExample/Forcing/Sorted/Filters.lean)
 accepts the extra product requirement, while the calculation of
-refined splitting uses only the individual stages. The resulting
-model has RS and hence refutes B. A different model with compact
-points witnesses B in this same profile.
+refined splitting uses only the individual stages. For 1S the extra
+Laver–Prikry stages need the [recovery argument](branch-limits.md)
+after moving the branch to the beginning. The resulting models
+have RS and hence refute B. A different construction with free
+sequences witnesses B in each of the two profiles.
 
 ## Organisation
 

@@ -18,7 +18,6 @@ import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UniverseSpectrum.Joint.MathiasPair
 
 /-!
 # Free or bounded sets and covered nodes with large splitting
@@ -82,7 +81,7 @@ private theorem recipe (mode : FreeScope) (large : Bool) (M : CTM.{u})
   let T := souslinTreePoset S hS ht
   obtain ⟨B, P, Q, h, hvalues⟩ := exists_iteration mode T hg large
   obtain ⟨hp, hl⟩ := h.lift
-  refine CTM.Recipe.prepend T (fun _ hb ↦ Signed.strict_souslin hS ht hb) ?_
+  refine CTM.Recipe.split T (souslinTreePoset_splits hS ht) ?_
   intro b hb
   obtain ⟨C, hC, hc'⟩ := hl b hb
   have hCH := (souslinTree_chIn_iff M hS ht hb).mpr (gchIn_implies_chIn hg)

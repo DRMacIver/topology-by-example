@@ -2,8 +2,8 @@
 
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation).
-The 599 forced answers and 311 pairs of opposite witnesses settle 910 questions.
-Two of the latter use the extra hypothesis marked below. The other 504 questions
+The 599 forced answers and 312 pairs of opposite witnesses settle 911 questions.
+Two of the latter use the extra hypothesis marked below. The other 503 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -25,7 +25,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ? | ? | ± | ± | − | − | N | − | N | − | 1568 | 0 |
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 96 | 0 |
 | `realised_all_large` | `----+++++----` | N | N | N | − | N | − | Y | ± | − | ± | ± | − | − | ± | 320 | 0 |
-| `realised_all_large_noTree` | `----+++++--+-` | ± | ± | − | − | − | + | Y | ± | − | + | ± | − | − | ± | 3840 | 0 |
+| `realised_all_large_noTree` | `----+++++--+-` | ± | ± | − | − | − | ± | Y | ± | − | + | ± | − | − | ± | 3840 | 0 |
 | `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | + | ? | − | N | N | − | − | + | 560 | 0 |
 | `realised_tower_qset_noTree` | `----++++---+-` | − | ± | ± | − | ± | ± | + | ? | ? | − | N | − | − | + | 4480 | 0 |
 | `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | ? | ± | − | Y | − | + | Y | N | ? | + | ± | − | − | + | 1152 | 0 |

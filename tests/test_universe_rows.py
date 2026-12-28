@@ -443,7 +443,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 309, "±†": 2, "+": 93, "+†": 3, "−": 242, "?": 166,
+        "Y": 108, "N": 491, "±": 310, "±†": 2, "+": 92, "+†": 3, "−": 242, "?": 166,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     report = StringIO()
@@ -629,6 +629,11 @@ def test_joint_families(tables):
     """The kernel gets the exact values and all extra principles in one existential claim."""
     lean = Universe("lean", tables)
     checks = {c["label"]: c for c in tool.joint_claims()}
+    for cell, small in (("all_large", False), ("hechler", True)):
+        key = ("TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree_of_splitting"
+               f" (realised_{cell}_noTree)")
+        assert dict(D=small, O=True, E=True, C2=True, RS=True, B=False).items() <= lean.realised[key].items()
+        assert checks[key]["target"].count("∃") == 1
     # On the non-Q-set rows prefer a single witness for free sequences and compact points
     # whenever available. Keep the general iteration for the remaining power choices.
     free = {
