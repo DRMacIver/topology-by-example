@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Third
 public import TopologyByExample.Forcing.ThinSets.Step
+import TopologyByExample.Forcing.PartitionForcing.SmallSets
 
 /-!
 # The thin set principle in the last model
@@ -31,12 +32,6 @@ open TransitiveModel CompactPoints ProperIteration StageReflect FarRelationRows
 variable {M : CTM.{u}} {B : FarRelationRows.Book M} {S : CSIterSpec M (aleph2In M.carrier)}
   {G : Set ZFSet.{u}}
 
-private theorem reals_mono {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V ⊆ W) : realsIn V ⊆ realsIn W := by
-  intro x hx
-  obtain ⟨hx, hs⟩ := (mem_powersetIn omega_mem).mp hx
-  exact (mem_powersetIn omega_mem).mpr ⟨h hx, hs⟩
-
 /-- If the third stage is chosen for the thin set formula, the final model
 satisfies the principle. -/
 theorem last (hAll : AllPic S) (hGCH : GCHIn M.carrier)
@@ -49,15 +44,15 @@ theorem last (hAll : AllPic S) (hGCH : GCHIn M.carrier)
   have h1 : aleph1In (finalModel hG).carrier = aleph1In M.carrier :=
     proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG
   have hXW := ground_subset hG hX
-  refine ⟨X, hXW, hs.trans (reals_mono (ground_subset hG)), ⟨e, ground_subset hG he,
-    by rw [h1]; exact hi⟩, fun R hR hr h ↦ ?_⟩
+  refine ⟨X, hXW, hs.trans (PartitionForcing.realsIn_mono (ground_subset hG)),
+    ⟨e, ground_subset hG he, by rw [h1]; exact hi⟩, fun R hR hr h ↦ ?_⟩
   obtain ⟨T, hT, ht, h⟩ := h.exists_guess hXW hR hr
   obtain ⟨β, hβ, hβ', C, hC, htrace, hm⟩ := exists_trace_at_third pure_codedWitness B hAll
     hGCH hSm hG hU hE hT ht
   have hN := ground_stage hG hβ
   have h1N := stage_aleph1In_eq hG hAll hβ
   have hXN := hN hX
-  have hsN := hs.trans (reals_mono hN)
+  have hsN := hs.trans (PartitionForcing.realsIn_mono hN)
   have hiN : HasBijectionIn (stage hG hβ).carrier (aleph1In (stage hG hβ).carrier) X :=
     ⟨e, hN he, by rw [← h1N, h1]; exact hi⟩
   obtain ⟨hrN, ha⟩ := h _ (stage_subset hG hβ) h1N hXN hsN hiN C hC htrace

@@ -57,6 +57,12 @@ theorem small_fin (hA : A ∈ Sm) : finSubsetsIn V A ∈ Sm := by
           (hasInjectionIn_trans hSV (tc_mem hSV) hμV
             (hasInjectionIn_of_subset hSV (subset_tc _)) hi)⟩
 
+/-- The set of reals increases on passing to a larger transitive model. -/
+theorem realsIn_mono {W : Set ZFSet.{u}} [TransitiveModel W] (h : V ⊆ W) :
+    realsIn V ⊆ realsIn W := fun _ hx ↦
+  let ⟨hxV, hs⟩ := (mem_powersetIn omega_mem).mp hx
+  (mem_powersetIn omega_mem).mpr ⟨h hxV, hs⟩
+
 /-- Under CH the set of all reals is small. -/
 theorem reals_small (hCH : CHIn V) : realsIn V ∈ Sm :=
   small_of_subset realsIn_mem (fun _ h ↦ small_subset
