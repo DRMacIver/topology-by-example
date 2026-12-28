@@ -677,5 +677,74 @@ confirm 23 further examples under separate hypotheses, recorded in
 [the conditional list](conditional-recipes.tsv). The list keeps
 each assumption with its own example.
 
+## Local networks, cut points and sums of partial examples
+
+A nodec space with a countable $k$-network is σ-compact. The
+Kolmogorov quotient inherits both hypotheses and is countable. In
+the local version one also obtains countable dimension. Two further
+ways of using countable spread give hereditary Lindelöfness with a
+point-countable base, and hereditary separability with a locally
+countable network. Hausdorff spaces with Lindelöf deleted square have
+countable closed pseudocharacter and cardinality at most the continuum.
+
+A star-compact nodec space cannot be a cut-point space. Neither can a
+compact-bounded nodec space. Refining the Khalimsky long line by
+deleting nowhere dense sets gives a submaximal cut-point space that is
+countably pracompact and selectively sequentially pseudocompact.
+
+The 72,977 unconditional examples and existence results leave 187
+positive and 30 negative single conclusions unanswered. Of the positive
+conclusions from compatible pairs, 98,740 follow, 1,156,476 have
+counterexamples and 10,160 remain open. For negative conclusions the
+figures are 11,444, 1,252,596 and 1,336. These counts precede any case
+splits. Comparing with the catalogue gave no further exact solutions.
+
+The projection has 584 prime, irredundant clauses. Direct counting on
+the full theory, projecting to the 83 chosen variables, agrees with
+counting after elimination. The next table also includes a lower
+bound from the 1,458 distinct complete examples and their extension
+by finite sums of nonempty examples, including partial ones.
+
+| Compact | Hausdorff | Admitted | Witnessed |
+| --- | --- | ---: | ---: |
+| Yes | Yes | 439 | 149 |
+| Yes | No | 211,757 | 6,765 |
+| No | Yes | 43,880,466 | 24,324 |
+| No | No | 412,176,849 | 382,729 |
+| Total | | 456,269,511 | 413,967 |
+
+For a sum of at least two nonempty spaces, check each rule using the
+transfer theory. On 71 coordinates the rule is conjunction, on three
+it is disjunction and two always fail. Seven have an additional
+hypothesis for positive conclusions. For example the countable power
+of the sum is Lindelöf if the first summand has that property and
+each further summand is compact.
+
+Reverse the three disjunctive signs. For a proposed list of positive
+signs keep all examples known to have them. Any further coordinate
+on which none of these examples is known negative must be positive
+for a complete answer by this test. Require it and restrict again.
+At a fixed point search for all other possible positive lists by
+branching on the first additional positive sign. A summand needed
+for a negative sign can be unknown on any of the other negative
+signs. Test the additional hypotheses on all but the first summand,
+omitting one if an independently secured sign already forces its
+conclusion. The first summand must witness every negative sign that
+the remaining pool cannot supply.
+
+This gives 413,795 different assignments by sums alone. Every
+assignment in the union satisfies every projected clause. An
+independent solver also checked the individual steps of 1,200
+sampled sums and all 147 compact Hausdorff assignments found by
+the sum search.
+
+The same search with conditional examples supplies four further
+compact Hausdorff assignments beyond the preceding list of 23. All
+four use a Mrówka compactum under Martin's axiom for σ-centred
+partial orders and the failure of CH. One uses a binary Souslin tree
+as well. Each sum was checked under its own joint assumptions. The
+additional examples involving a measurable cardinal in the
+[conditional list](conditional-recipes.tsv) carry no consistency claim.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
