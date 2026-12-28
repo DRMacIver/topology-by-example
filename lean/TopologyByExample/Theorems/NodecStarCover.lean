@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CutPointBands
 public import TopologyByExample.Theorems.NodecOrder
-public import TopologyByExample.Theorems.StarCovering
+public import TopologyByExample.Theorems.BandSelections
 
 /-!
 # Nodec cut-point spaces are not star-compact
@@ -33,8 +33,8 @@ theorem not_cutPointSpace_of_starCompact (h : NodecSpace X) (hs : StarCompact X)
     ¬ CutPointSpace X := by
   classical
   intro hcut
-  obtain ⟨c, M, hc, ⟨F₀, hf₀⟩, hf, he, hd, hm, hfar⟩ :=
-    CutPointSpace.marked_bands (X := X)
+  obtain ⟨s⟩ := CutPointSpace.nestedSides (X := X)
+  obtain ⟨M, hd, hm, hfar⟩ := CutPointSpace.marked_bands_of_chain s
   choose p hp hcl hi using fun U : M ↦ (hm _ U.property).2.2
   have unique {U V : M} {x : X} (hx : x ∈ U.val) (hy : x ∈ V.val) : U = V :=
     Subtype.ext (by_contra fun hn ↦ disjoint_left.mp (hd U.property V.property hn) hx hy)
@@ -46,42 +46,11 @@ theorem not_cutPointSpace_of_starCompact (h : NodecSpace X) (hs : StarCompact X)
     rintro _ ⟨hx, V, rfl⟩
     exact congrArg p (unique (hp V) hx)
   have closed := h.closed_discrete disc (forall_mem_range.mpr hcl) (forall_mem_range.mpr hi)
-  let U : M ⊕ c → Set X := Sum.elim Subtype.val fun F ↦ F.valᶜ \ range p
-  have ho : ∀ i, IsOpen (U i)
-    | .inl V => (hm _ V.property).1
-    | .inr F => (hf _ F.property).isOpen_compl.sdiff closed
-  have cov (x : X) : ∃ i, x ∈ U i := by
-    by_cases hx : x ∈ range p
-    · obtain ⟨V, rfl⟩ := hx
-      exact ⟨.inl V, hp V⟩
-    have hn : x ∉ ⋂₀ c := he ▸ notMem_empty _
-    rw [mem_sInter] at hn
-    push Not at hn
-    obtain ⟨F, hF, hxF⟩ := hn
-    exact ⟨.inr ⟨F, hF⟩, hxF, hx⟩
-  have bounded : ∀ i, ∃ F ∈ c, Disjoint (U i) F
-    | .inl V => (hm _ V.property).2.1
-    | .inr F => ⟨F.val, F.property, disjoint_compl_left.mono_left sdiff_subset⟩
-  obtain ⟨s, hfin, hstar⟩ := FamilyStar.elim hs U ho cov
-  obtain ⟨F, hF, hmiss⟩ : ∃ F ∈ c, ∀ i ∈ s, Disjoint (U i) F := by
-    have hsf : s.Finite := hfin
-    clear hfin hstar
-    induction s, hsf using Set.Finite.induction_on with
-    | empty => exact ⟨F₀, hf₀, by simp⟩
-    | @insert i S _ _ ih =>
-      obtain ⟨F, hF, hf⟩ := ih
-      obtain ⟨G, hg, hi⟩ := bounded i
-      rcases hc.total hF hg with h | h
-      · exact ⟨F, hF, forall_mem_insert.mpr ⟨hi.mono_right h, hf⟩⟩
-      exact ⟨G, hg, forall_mem_insert.mpr ⟨hi, fun j hj ↦ (hf j hj).mono_right h⟩⟩
+  refine s.not_starCompact hd (fun _ hu ↦ ⟨(hm _ hu).1, (hm _ hu).2.1⟩) closed ?_ ?_ hs
+  · rintro _ ⟨U, rfl⟩
+    exact mem_sUnion.mpr ⟨U.val, U.property, hp U⟩
+  intro F hF
   obtain ⟨V, hv, hVF⟩ := hfar F hF
-  let v : M := ⟨V, hv⟩
-  obtain ⟨i, hi, j, hj, x, hx, hx'⟩ := hstar (p v)
-  cases i with
-  | inl W =>
-    have he : W = v := unique hi (hp v)
-    subst W
-    exact disjoint_left.mp (hmiss j hj) hx' (hVF hx)
-  | inr G => exact hi.2 (mem_range_self v)
+  exact ⟨V, hv, hVF, _, mem_range_self ⟨V, hv⟩, hp ⟨V, hv⟩⟩
 
 end TopologyByExample.NodecSpace
