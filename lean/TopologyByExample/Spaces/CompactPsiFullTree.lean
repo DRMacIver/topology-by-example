@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.StrongFrechetCompactFibres
-public import TopologyByExample.Spaces.PsiExamples
+public import TopologyByExample.Spaces.PsiBranchMap
 import Mathlib.Topology.Baire.Lemmas
 
 /-!
 # Strong selection for the compactified Ψ-space of all binary branches
 
-Labelling each finite string by an infinite extension gives a continuous
-map into Cantor space with compact fibres. Strict selection fails by a
-Baire argument with antichains of finite strings.
+Strong selection follows from the branch map. Strict selection fails
+by a Baire argument with antichains of finite strings.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -37,86 +35,9 @@ abbrev Ground := tree.Space
 /-- The label of an infinite branch in the family of traces. -/
 def tip (x : Bits) : range tree.trace := ⟨range (prefixCode x), ⟨⟨x, trivial⟩, rfl⟩⟩
 
-/-- Choose a representation for each prefix code. For numbers which code
-no string, choose distinct labels. -/
-def repr (n : ℕ) : Bits × ℕ := by
-  classical
-  exact if h : ∃ p : Bits × ℕ, prefixCode p.1 p.2 = n then h.choose
-    else (fun i ↦ decide (i = n), 0)
-
-/-- A canonical representative reproduces the code it represents. -/
-theorem repr_code (x : Bits) (k : ℕ) :
-    prefixCode (repr (prefixCode x k)).1 (repr (prefixCode x k)).2 = prefixCode x k := by
-  have h : ∃ p : Bits × ℕ, prefixCode p.1 p.2 = prefixCode x k := ⟨(x, k), rfl⟩
-  simpa only [repr, dite_eq_left h] using h.choose_spec
-
-/-- The representative has the specified length. -/
-theorem repr_length (x : Bits) (k : ℕ) : (repr (prefixCode x k)).2 = k :=
-  prefixCode_length (repr_code x k)
-
-private def label : Ground → Bits
-  | nat n => (repr n).1
-  | point A => A.property.choose.val
-
-private theorem trace_label (A : range tree.trace) :
-    A.val = range (prefixCode (label (point A))) := A.property.choose_spec.symm
-
-private theorem continuous_label : Continuous label := by
-  rw [continuous_def]
-  intro U ho
-  refine isOpen_iff.mpr fun A ha ↦ ?_
-  obtain ⟨_, ⟨z, k, rfl⟩, hk, hs⟩ :=
-    (PiNat.isTopologicalBasis_cylinders (fun _ ↦ Bool)).exists_subset_of_mem_open
-      (show label (point A) ∈ U from ha) ho
-  rw [← PiNat.mem_cylinder_iff_eq.mp hk] at hs
-  refine ((finite_Iio k).image (prefixCode (label (point A)))).subset ?_
-  rintro n ⟨hn, hn'⟩
-  rw [trace_label] at hn
-  obtain ⟨m, rfl⟩ := hn
-  refine ⟨m, ?_, rfl⟩
-  change m < k
-  by_contra! hm
-  apply hn'
-  apply hs
-  refine PiNat.mem_cylinder_iff.mpr fun i hi ↦ ?_
-  apply prefixCode_agree (repr_code (label (point A)) m)
-  rw [repr_length]
-  exact hi.trans_le hm
-
-private theorem compact_label (x : Bits) : IsCompact (label ⁻¹' {x}) := by
-  let U := basic (tip x) ∅
-  have hsub : (label ⁻¹' {x} \ U).Subsingleton := by
-    have aux (p : Ground) (hp : p ∈ label ⁻¹' {x} \ U) :
-        ∃ n : ℕ, p = nat n ∧ (fun i ↦ decide (i = n)) = x := by
-      have hx : label p = x := hp.1
-      cases p with
-      | point A =>
-        have he : A = tip x := Subtype.ext ((trace_label A).trans (by rw [hx]; rfl))
-        exact (hp.2 (inr_mem_basic_iff.mpr he)).elim
-      | nat n =>
-        refine ⟨n, rfl, ?_⟩
-        have hn : ¬ ∃ p : Bits × ℕ, prefixCode p.1 p.2 = n := by
-          rintro ⟨⟨y, k⟩, rfl⟩
-          apply hp.2
-          refine inl_mem_basic_iff.mpr ⟨?_, Finset.notMem_empty _⟩
-          change prefixCode y k ∈ range (prefixCode x)
-          rw [← hx]
-          exact ⟨_, repr_code y k⟩
-        simpa only [label, repr, dite_eq_right hn] using hx
-    intro p hp q hq
-    obtain ⟨n, rfl, hn⟩ := aux p hp
-    obtain ⟨m, rfl, hm⟩ := aux q hq
-    have e : n = m := by simpa using congrFun (hn.trans hm.symm) n
-    rw [e]
-  exact ((isCompact_basic (tip x) ∅).union hsub.finite.isCompact).of_isClosed_subset
-    (isClosed_singleton.preimage continuous_label)
-    (fun _ hx ↦ or_iff_not_imp_left.mpr fun hu ↦ ⟨hx, hu⟩)
-
 /-- The one-point compactification of the full binary branch space is strongly Fréchet. -/
-theorem compact_stronglyFrechet : StronglyFrechetUrysohn (OnePoint Ground) := by
-  have : T2Space Ground := tree.t2Space
-  exact StrictlyFrechetUrysohn.of_firstCountable.strong.onePoint_of_compact_fibres
-    continuous_label compact_label
+theorem compact_stronglyFrechet : StronglyFrechetUrysohn (OnePoint Ground) :=
+  branches.compact_strong univ
 
 private def extend (n k : ℕ) : Bits := fun i ↦
   if i < (repr n).2 then (repr n).1 i else decide (i = (repr n).2 + k)
