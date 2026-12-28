@@ -66,6 +66,56 @@ Moreover, a [rationally acyclic example with at least two points must have nonze
 The [real projective plane](../spaces/real-projective-plane/index.md)
 illustrates this distinction.
 
+In the nonempty homogeneous case, the identity can be
+[deformed to a map without fixed points](../theorems/cw-manifold-euler-motion.md)
+exactly when the Euler characteristic vanishes. The map can even be
+[arbitrarily close to the identity](../theorems/cw-manifold-small-maps.md).
+Does vanishing Euler characteristic also guarantee the existence of
+some fixed-point-free homeomorphism, with no condition on its distance
+from the identity or its homotopy class?
+For a manifold admitting a real $C^1$ atlas the answer is yes.
+There is even an [arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)
+starting at the identity and moving every point at every positive time.
+
+For the [eighty-vertex order complex](../spaces/eighty-vertex-order-complex/index.md)
+a [permutation of the vertices](../spaces/eighty-vertex-order-complex/homeomorphism-fixed-point-property.md)
+suffices. This example is [aspherical](../spaces/eighty-vertex-order-complex/aspherical.md)
+and has [the integral homology of a three-sphere](../spaces/eighty-vertex-order-complex/torsion-free-homology.md).
+
+The [six-torus bundle over this complex](../spaces/seifert-torus-bundle/index.md)
+is also [aspherical](../spaces/seifert-torus-bundle/aspherical.md)
+and has [vanishing first integral homology](../spaces/seifert-torus-bundle/trivial-first-homology.md).
+This time [two commuting translations give a class of order two](../spaces/seifert-torus-bundle/results/second-homology.md)
+in degree two. A [translation along the fibres](../spaces/seifert-torus-bundle/homeomorphism-fixed-point-property.md)
+moves every point of the total space.
+
+## Fixed points on H-spaces
+
+A compact connected CW-complex admitting an H-space structure has the
+fixed-point property exactly when it is contractible. Indeed,
+[noncontractibility forces Euler characteristic zero](../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md),
+which [gives a fixed-point-free map](../theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md).
+Conversely, a contractible space is rationally acyclic, so the
+[Lefschetz fixed-point theorem](../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md)
+applies. This argument requires no homogeneity.
+
+## Homogeneous H-spaces
+
+Multiplication of unit octonions makes the [seven-sphere](../spaces/seven-sphere/index.md)
+and [real projective seven-space](../spaces/real-projective-seven-space/index.md)
+homogeneous H-spaces. Neither admits a compatible topological group
+structure. This obstruction persists on taking the product of
+[the sphere](../spaces/circle-cross-seven-sphere/index.md) or
+[the projective space](../spaces/circle-cross-real-projective-seven-space/index.md)
+with a circle.
+
+There is also a simply connected example with torsion in integral homology.
+The [product of the octonion automorphism group with four seven-spheres](../spaces/octonion-automorphism-group-cross-seven-sphere-fourth-power/index.md)
+has an element of order two in degree five. Its dimension and third homology
+[exclude a topological group structure](../spaces/octonion-automorphism-group-cross-seven-sphere-fourth-power/admits-topological-group-structure.md).
+Again the [product with a circle](../spaces/circle-cross-octonion-automorphism-group-cross-seven-sphere-fourth-power/index.md)
+is a homogeneous H-space admitting no topological group structure.
+
 ## Covering dimension at most one
 
 All eight candidate combinations in covering dimension at most one occur. Such complexes have [finitely many homeomorphism orbits](../theorems/cw-compact-dim1-implies-finitely-many-orbits.md). They include the

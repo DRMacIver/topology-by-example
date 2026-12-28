@@ -2907,9 +2907,45 @@ arc connectedness of indiscrete locally arc-connected spaces.
     connected cover using local incidence and one end. `OrderHomologyFree`
     and `Spaces/SeifertOrder/Integral` identify the positive integral homology.
     See the [finite order calculation](../docs/finite-t0-catalogue.md#fundamental-group-of-the-80-point-order).
+  - `Spaces/SeifertTorus/Bundle` constructs a six-torus bundle over the same
+    three-manifold. Its first homology vanishes and its second has an element
+    of order two. `Theorems/TwistedTorus` constructs the cells,
+    `SignedLattice` gives a sign cocycle, and `SwappedPair` detects torsion.
+  - `Theorems/AsphericalAmalgam` applies van Kampen to the overlap hypotheses
+    in Whitehead's union theorem. `Theorems/Kunneth` gives a natural integral
+    cross product and bases of products when the factors have free homology.
+    Its chain maps and comparison homotopies use `CWHopfProducts` over
+    commutative rings. `CWHopfProjection` and `CWHopfRetraction` split chains
+    with projective homology and tensor the retractions.
   - `TopologyByExample/Theorems/OrderRealizationOrbits.lean`: such a realization has finitely
     many homeomorphism orbits, each point reached from one of finitely many representatives by
     an isotopy starting at the identity.
+  - `Theorems/CWHomogeneousFixedPoints` excludes the fixed-point property for
+    homogeneous CW-complexes of Euler characteristic zero. `ManifoldFixedPoints`
+    characterises when the identity can be deformed to move every point.
+    `LefschetzLocality` and `LefschetzComparison` compare contributions from
+    matching germs, `FixedPointGraph` reads the degree of a radial germ, and
+    `HopfDegree` and `FixedPointRemoval` extend the displacement across a chart.
+    `FixedPointExterior` moves any proper compact set by an isotopy, while
+    `FixedPointBoxes` confines the fixed set of a small isotopy to disjoint cubes.
+    `FixedPointDense` moves any nowhere dense set by an arbitrarily small isotopy.
+    `CWManifoldIsotopy` uses a C¹ atlas to turn small fixed-point-free maps into
+    small isotopies moving every point at every positive time.
+  - `Theorems/CWHSpaceCover` passes the fixed-point property and vanishing Euler
+    characteristic of a compact connected CW H-space to a member of a finite
+    closed cover by path-connected CW pieces with finite intersections.
+    `CWWedgeSummands`, `CWWedgeHSpace` and `WedgeHSpaceSummand` handle one-point unions.
+    `CWFixedPoints/HSpace` proves that the fixed-point property on compact
+    connected CW H-spaces is equivalent to contractibility.
+  - `Spaces/SevenSphere/Products` gives the octonionic H-spaces and their circle
+    products. `Theorems/CompactGroup` supplies faithful representations, lifting
+    of group structures and a character splitting off a circle. `Theorems/SevenSphere`
+    rules out group structures by the Lie algebra dimension.
+    `Spaces/OctonionProducts/Products` handles the products built from four
+    seven-spheres and the octonion automorphism group. The obstruction uses
+    third homology of matrix groups (`Theorems/SpecialTwo` and
+    `Theorems/MaltsevCompact/Lie/Detector`) and the dimension bound in
+    `Theorems/RootCount/Dimension`.
   - `TopologyByExample/Theorems/CWSphereGadgets.lean`: finite isotopy representatives,
     stabilizer orbits of products `B × M`, homology of products with spheres, and the profile
     of a space homotopy equivalent to a product.

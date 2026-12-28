@@ -1496,6 +1496,38 @@
     {
       "recipe": "aspherical-zero-wedge",
       "pattern": "0000110001111000011"
+    },
+    {
+      "recipe": "circle-cross-real-projective-seven-space",
+      "pattern": "0010001000010001010"
+    },
+    {
+      "recipe": "circle-cross-seven-sphere",
+      "pattern": "0010101000110001010"
+    },
+    {
+      "recipe": "real-projective-seven-space",
+      "pattern": "0011001000010001010"
+    },
+    {
+      "recipe": "seven-sphere",
+      "pattern": "0111101001110001010"
+    },
+    {
+      "recipe": "eighty-vertex-order-complex",
+      "pattern": "0000110001110001010"
+    },
+    {
+      "recipe": "circle-cross-octonion-automorphism-group-cross-seven-sphere-fourth-power",
+      "pattern": "0010101000010001010"
+    },
+    {
+      "recipe": "octonion-automorphism-group-cross-seven-sphere-fourth-power",
+      "pattern": "0111101001010001010"
+    },
+    {
+      "recipe": "seifert-torus-bundle",
+      "pattern": "0000110001010001010"
     }
   ]
 }
