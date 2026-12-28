@@ -84,16 +84,6 @@ theorem exists_isFree {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
 
 /-! ### Earlier stages -/
 
-private theorem definable_sUnion {V : Set ZFSet.{u}} [TransitiveModel V] :
-    DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) := by
-  have h : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
-      (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h, h'⟩ ↦ ZFSet.ext fun x ↦ ?_, fun h ↦ ?_⟩
-  · exact ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h x hx), fun hx ↦
-      let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h' y hy x hxy⟩
-  · rw [h]
-    exact ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx, fun y hy x hx ↦ ZFSet.mem_sUnion.mpr ⟨y, hy, hx⟩⟩
-
 /-- The stage two steps earlier. -/
 def twoBack (β : ZFSet.{u}) : ZFSet.{u} := ZFSet.sUnion (ZFSet.sUnion β)
 
@@ -106,26 +96,13 @@ theorem twoBack_mem : ∀ β ∈ M.carrier, twoBack β ∈ M.carrier := fun _ h 
 theorem threeBack_mem : ∀ β ∈ M.carrier, threeBack β ∈ M.carrier := fun _ h ↦
   sUnion_mem (twoBack_mem _ h)
 
-private theorem definable_sUnion_comp {t : ZFSet.{u} → ZFSet.{u}}
-    (ht : ∀ β ∈ M.carrier, t β ∈ M.carrier)
-    (h : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = t (ρ 1)) :
-    DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (t (ρ 1)) := by
-  refine (DefinablePred.ex ((h.reindex (fun | 0 => 0 | _ => 2)).and
-    (definable_sUnion.reindex (fun | 0 => 1 | _ => 0)))).of_iff fun ρ hρ ↦ ?_
-  constructor
-  · rintro ⟨x, -, hx, h⟩
-    change x = t (ρ 1) at hx
-    change ρ 0 = ZFSet.sUnion x at h
-    rwa [hx] at h
-  · exact fun h ↦ ⟨_, ht _ (hρ 1), rfl, h⟩
-
 theorem definable_twoBack :
     DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = twoBack (ρ 1) :=
-  definable_sUnion_comp (t := ZFSet.sUnion) (fun _ h ↦ sUnion_mem h) definable_sUnion
+  by unfold twoBack; zfdef
 
 theorem definable_threeBack :
     DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = threeBack (ρ 1) :=
-  definable_sUnion_comp twoBack_mem definable_twoBack
+  by unfold threeBack twoBack; zfdef
 
 /-! ### The iteration -/
 

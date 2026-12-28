@@ -171,15 +171,8 @@ def guessChoice : Choice M (Pairs M) where
   empty_mem_X := ZFSet.mem_insert _ _
   aux_mem hβ hP _ := stageName_mem B (sUnion_mem hβ) hP
   definable_aux := by
-    have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) := by
-      have h : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦
-          (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by zfdef
-      refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h, h'⟩ ↦ ZFSet.ext fun x ↦ ?_, fun h ↦ ?_⟩
-      · exact ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h x hx), fun hx ↦
-          let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h' y hy x hxy⟩
-      · rw [h]
-        exact ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx, fun y hy x hx ↦
-          ZFSet.mem_sUnion.mpr ⟨y, hy, hx⟩⟩
+    have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) :=
+      (PureDelta0.isSUnion 1 0).toDefinablePred
     refine (DefinablePred.ex (h1.and ((definable_stageName B).reindex
       (fun | 0 => 0 | 1 => 2 | _ => 4)))).of_iff fun ρ hρ ↦ ?_
     constructor
