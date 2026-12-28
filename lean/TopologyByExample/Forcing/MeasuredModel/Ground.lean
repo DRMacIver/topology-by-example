@@ -90,9 +90,11 @@ theorem exists_isBase_of {R : Set ℕ → Set ℕ → Prop} (hCH : CHIn V)
   · obtain ⟨G, -, hG, hGe, -⟩ := hs α hα
     exact ⟨G, hG, hGe⟩
 
-/-- **The construction under the continuum hypothesis.** -/
-theorem exists_isBase (hCH : CHIn V) : ∃ ι r U, IsBase V ι r U := by
-  obtain ⟨ι, r, U, h, -⟩ := exists_isBase_of hCH definable_isStage
+/-- The ordinary construction also bounds each individual slalom, as required for
+uniformising towers. -/
+theorem exists_isBase_few (hCH : CHIn V) :
+    ∃ ι r U, IsBase V ι r U ∧ ∀ α ∈ aleph1In V, ∀ q, Few (slalom (U α) q) (Num.s q) := by
+  obtain ⟨ι, r, U, h, hs⟩ := exists_isBase_of hCH definable_isStage
     (fun _ hG ↦ exists_isStage hG) (fun h ↦ h.toStageData) (by
       intro G T G' T' hG hG' he
       obtain ⟨j, hj⟩ : ∃ j, ∀ q, goals G (row T 1) j q = slalom T' q := by
@@ -101,6 +103,13 @@ theorem exists_isBase (hCH : CHIn V) : ∃ ι r U, IsBase V ι r U := by
         · exact ⟨Nat.pair 1 n, fun q ↦ Set.ext fun _ ↦ by simp [goals, slalom, hn]⟩
       obtain ⟨m, hm⟩ := hG.avoid j 0 fun q _ ↦ hj q ▸ hG'.few q
       exact eventually_atTop.mpr ⟨m, fun q hq v hv hv' ↦ hm q hq v hv (hj q ▸ hv')⟩)
+  refine ⟨ι, r, U, h, fun α hα ↦ ?_⟩
+  obtain ⟨_, hG, -⟩ := hs α hα
+  exact hG.few
+
+/-- **The construction under the continuum hypothesis.** -/
+theorem exists_isBase (hCH : CHIn V) : ∃ ι r U, IsBase V ι r U := by
+  obtain ⟨ι, r, U, h, -⟩ := exists_isBase_few hCH
   exact ⟨ι, r, U, h⟩
 
 /-- The set of triples `(α, (q, v))` such that the function of the stage `α` has the value `v`
