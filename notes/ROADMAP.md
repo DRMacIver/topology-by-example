@@ -120,9 +120,9 @@ are settled without large cardinals.
 Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J, and fourteen models refute 166 others.
-The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,267
-refutations from the Lean results, leaving 53 gaps up to contraposition.
+topological properties the rules give F ⇒ J, and fifteen models refute 167 others.
+The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,268
+refutations from the Lean results, leaving 52 gaps up to contraposition.
 Of these, 46 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
 leaves 772 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean

@@ -60,7 +60,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 96 interpretation claims, 330 signed
-rules and 1,064 joint model claims. Each record must use the same existential
+rules and 1,066 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -192,6 +192,22 @@ fixed bound. The resulting LB gives ¬Tr. The two choices of splitting
 number and the two choices about Souslin trees all give US, hence J.
 When there are no Souslin trees, FP and SQ give A and, together with J, give B. In
 particular both signs of Tr occur **with J** in each 9Q profile.
+
+### Small hitting and supported splitting
+
+In the [Hechler models](../../../lean/TopologyByExample/Forcing/HechlerSplitting/HechlerModels.lean)
+supported splitting gives ¬B. The same iteration satisfies the small
+hitting principle and has large bounding number, hence gives Al.
+
+The [preservation argument](../../../lean/TopologyByExample/Forcing/FiniteHitting/Iteration.lean)
+uses countably many tests from an intermediate model. At a limit,
+approximate a new infinite set by the sets of integers still possible
+after each restriction of the generic filter. Every integer outside
+the set is excluded at some stage. A countable bound on the tests
+for these approximations suffices. Reflecting the choices of witnesses
+for an $\omega$-hitting family to an earlier stage then gives a
+subfamily of size at most $\aleph_1$ that still hits every countable
+sequence of infinite sets.
 
 ### Thin sets with a large tower number
 

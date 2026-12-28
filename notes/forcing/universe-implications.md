@@ -25,10 +25,10 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 332 | 4 | 26 | 364 |
-| All pairs | 84 | 1,267 | 7 | 46 | 1,404 |
+| Two of the fourteen further properties | 2 | 333 | 3 | 26 | 364 |
+| All pairs | 84 | 1,268 | 6 | 46 | 1,404 |
 
-There are **53 gaps using only the Lean results**, of which 7 have proposed
+There are **52 gaps using only the Lean results**, of which 6 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -78,14 +78,14 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,057 |
+| Witnessed in Lean | 17,085 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 151 |
+| Drafts checked by a second reader | 123 |
 | Drafts awaiting a second reading | 102 |
 | Unwitnessed, with at least one unwitnessed pair | 1,689 |
 | Unwitnessed, with every pair witnessed | 772 |
 
-The last line is where to look for questions specific to triples. In 648
+The last line is where to look for questions specific to triples. In 656
 of these cases all three pairs have Lean witnesses. Restricting the 772
 to the fourteen further properties leaves 221. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
@@ -400,16 +400,17 @@ thus has size at most the continuum and fails sequential compactness.
 
 [Induced automorphisms in a random extension](topological-models/handoff.md#tr-without-b)
 give a joint witness to $F,Tr,¬B$. This refutes both $Tr ⇒ B$ and $F ⇒ ¬Tr$.
+The [Hechler models](topological-models/handoff.md#small-hitting-and-supported-splitting)
+give $Al$ with $¬B$.
 
-## The 7 gaps with proposed countermodels
+## The 6 gaps with proposed countermodels
 
-Of these, three first have a countermodel at the level of drafts checked by a second reader.
+Of these, two first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
 | ~Me | ~L |
 | Pa | ~L |
-| ~B | ~Al |
 
 The final four depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
 is `laver-mathias-no-compact-l-space`. The proposed witness against $N ⇒ ¬F$,
@@ -446,8 +447,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,064 [joint records](universe-theorems.yaml).
-These 1,165 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,066 [joint records](universe-theorems.yaml).
+These 1,167 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -455,8 +456,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,202 records. The two draft levels
-bring it to 1,891 and 1,975 respectively. All are kept separate from
+for named models, bringing the total to 1,204 records. The two draft levels
+bring it to 1,893 and 1,977 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The
