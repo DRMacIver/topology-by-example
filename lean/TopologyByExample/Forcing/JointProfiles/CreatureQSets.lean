@@ -162,12 +162,7 @@ theorem exists_filler (hM : Forcing.IsGround M.carrier false) (hB : IsBookkeepin
         (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
   refine Forcing.exists_filler hM hb hB hR (fun _ hk ↦ companion_withTrees hb hk hR)
     (fun _ hT ↦ hT.allPic D.ground hb) (fun _ hT ↦ hT.small_conditions D.ground hb hM.ch)
-    (fun γ hγ K hK ↦ ?_) sh
-  have hc := catching hb hR (ZFSet.mem_insert_of_mem _ hγ) hK
-  by_cases hs : γ ∈ tasks M b
-  · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (supplies_code D.ground hb) hγ hs hK
-    exact (congrArg (PreservesSouslin _) he).mpr (preservesSouslin_codePoset D.ground hN hY hc)
-  · exact mix_of_notMem _ hS hγ hs hK
+    (preservesSouslin hb hR hS) sh
 
 variable {D} {G : Set ZFSet.{u}} {sh : Bool}
 

@@ -31,8 +31,8 @@ of the ground model. At the stages without a task we alternate their second iter
 poset which destroys all Souslin trees. This gives models with an uncountable `Q`-set and a
 countably compact dense system, but without Souslin trees, for three profiles.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -136,20 +136,11 @@ theorem exists_qSet_coding_noTree_compactDenseSystem :
     (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic D.ground hb
   have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH ht hG
-  have hfull : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-      (hK : IsGeneric (csIterPoset M (D.spec hb (alternate (millerIterSpec M) (smallTreeSpec M)))
-        (ZFSet.mem_insert_of_mem _ hγ)) K),
-      KeepsHit ⊤ (M.extend _ hK) ((csIterStageQ M (D.spec hb
-        (alternate (millerIterSpec M) (smallTreeSpec M))) hγ).eval hK) := by
-    intro γ hγ K hK
-    have hc := RandomGuess.CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
-    by_cases hs : γ ∈ tasks M b
-    · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (RandomGuess.supplies_code D.ground hb) hγ hs hK
-      refine (congrArg (KeepsHit ⊤ _) he).mpr fun T hT hd hf H hH ↦ isHitIn_top.mpr ?_
-      exact RandomGuess.codePoset_isFullIn D.ground hN hY hc hT hd (isHitIn_top.mp hf) hH
-    · exact mix_of_notMem _ (supplies_mix _
-        (supplies_miller_keepsFull.mono fun _ _ ↦ keepsHit_top.mpr) supplies_smallTree_keepsHit)
-        hγ hs hK
+  have hfull := RandomGuess.CodingGround.atStages hb hT
+    (supplies_mix _ (supplies_miller_keepsFull.mono fun _ _ ↦ keepsHit_top.mpr)
+      supplies_smallTree_keepsHit)
+    fun _ hN _ hY hc ↦ keepsHit_top.mpr fun _ hT hd hf _ hH ↦
+      RandomGuess.codePoset_isFullIn D.ground hN hY hc hT hd hf hH
   have hd := hAll.not_dominating hCH hG (hm _ supplies_miller_addsUnbounded)
   obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := RandomGuess.CodingGround.last_model hb hT (hM.gch rfl)
     hbf hbs hG fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)

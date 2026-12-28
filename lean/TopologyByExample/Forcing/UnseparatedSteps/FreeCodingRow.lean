@@ -50,14 +50,9 @@ open FarRelationRows hiding withTree
 open PartitionForcing hiding stagePoset
 open PartitionForcing.SmallTrees
 open CreatureQSet hiding Avoiding
-open RowHitting (RowPreservingFor)
+open TrivialInPowerRows
 
 variable {M : CTM.{u}}
-
-/-- Fillers keep all rows. -/
-theorem IsFiller.rows {J : CSIterSpec M (aleph2In M.carrier)} (hJ : IsFiller J)
-    (p : ZFSet.{u}) : Supplies J fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
-  hJ.total.mono fun _ _ h ↦ RowHitting.TotallyProper.rowPreserving h _
 
 /-- **Free sequences with an uncountable `Q`-set and `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡`.** The
 model has no Souslin trees, and in it every increasing `ω₁`-tower has two classes of steps with
@@ -74,10 +69,9 @@ theorem exists_qSet_coding_points :
   have hf := isFiller_reserved (B := F) isFiller_smallTree
   have hT : D.Companion T :=
     companion_mix (available_mem hb) (RandomGuess.companion_miller D) (hf.companion D)
-  obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
-  have hrow : Supplies T fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
-    supplies_mix (available_mem hb)
-      (supplies_miller.mono fun _ _ h ↦ h ▸ RowHitting.rowPreserving_miller _) (hf.rows p)
+  have hrow : Supplies T fun N Q ↦ KeepsEscape N.carrier Q :=
+    supplies_mix (available_mem hb) supplies_miller_escape
+      (hf.total.mono fun _ _ h ↦ (RowHitting.TotallyProper.rowPreserving h).keepsEscape)
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic D.ground hb
@@ -86,7 +80,7 @@ theorem exists_qSet_coding_points :
   obtain ⟨hc, h⟩ := RandomGuess.CodingGround.holds hb hT hGCH hBk hG
     (cofinally_scheduled hb hB supplies_miller_addsUnbounded) (iff_of_true rfl htree)
   exact ⟨_, h, hc, hfree, hpoints,
-    unseparatedStepsIn_finalModel hAll hCH hpM hp (atStages_pairs hb hp hrow) hG⟩
+    unseparatedStepsIn_of_keepsEscape hAll hCH (D.supplies_escape hb hrow) hG⟩
 
 assert_standard_axioms exists_qSet_coding_points
 
