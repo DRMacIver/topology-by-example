@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3056
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCompactTables.op3056
+points: 60
+notes: >-
+  The collapse map of TBE-OP-1814 is a continuous open surjection with compact fibres
+  between normal T₁ spaces. In the source each point lies in the basic neighbourhoods of at
+  most two principal points, which gives point-finite refinements. In the image a single
+  point can lie in infinitely many prescribed neighbourhoods of principal points. Neither
+  space is first countable, so this does not settle the MOBI₄ question.

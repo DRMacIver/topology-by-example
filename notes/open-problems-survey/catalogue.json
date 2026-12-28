@@ -54687,7 +54687,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 9 (?370), p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Distinct strengthening of the hypotheses compared to the general normal case already catalogued.",
+      "status_notes": "No. Collapsing clopen convergent sequences to points gives an open map with compact fibres from a metacompact perfectly normal space onto a perfectly normal space that is not metacompact. The image is submetacompact, so TBE-OP-3060 is unaffected.",
       "rank": 1814,
       "id": "TBE-OP-1814"
     },
@@ -89701,8 +89701,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12 (Bennett–Chaber), Problem 9, p. 227",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. A positive answer would immediately settle Problem 8 (metacompactness of MOBI_4). Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No, by the map in TBE-OP-1814. Its spaces are not first countable, so they are not in MOBI and the metacompactness of MOBI₄ (TBE-OP-2663) is not settled by it. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
       "rank": 3056,
       "id": "TBE-OP-3056"
     },
@@ -118982,11 +118982,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 10 discussion, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Bennett and Chaber proved preservation at height 2 and explicitly noted height 3 as the first unresolved boundary.",
+      "status_notes": "No. Bennett and Chaber proved preservation at height 2. The domain of the counterexample to TBE-OP-1814 is scattered of height at most 3.",
       "rank": 4100,
       "id": "TBE-OP-4106",
       "difficulty": "D3",
-      "difficulty_reason": "Open ZFC problem at scattered height 3, the first unresolved boundary beyond Bennett and Chaber's height-2 result."
+      "difficulty_reason": "Scattered height 3 was the first case left undecided by Bennett and Chaber’s theorem for height 2."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch01To17.BennettLutzerSouslinLineImpliesNonMLSouslinLine",
