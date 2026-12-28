@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 229, "±†": 1, "+": 102, "+†": 4, "−": 286, "?": 193,
+        "Y": 108, "N": 491, "±": 231, "±†": 1, "+": 102, "+†": 4, "−": 284, "?": 193,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -602,7 +602,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15775, "ordinary": 5, "checked": 1193, "paper": 153,
+        "lean": 15786, "ordinary": 5, "checked": 1184, "paper": 151,
         "excluded": 3629, "undetermined": 2645,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]

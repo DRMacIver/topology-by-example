@@ -243,6 +243,7 @@ rules:
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
+- {rule: 'PD => N', theorem: TopologyByExample.UniverseProperty.N_of_pointedFilled}
 - {rule: 'SF => N', theorem: TopologyByExample.UniverseProperty.N_of_sequentialFamiliesFilled}
 - {rule: 'BN => BL', theorem: TopologyByExample.UniverseRules.BN_imp_BL}
 - {rule: 'BN => LB', theorem: TopologyByExample.UniverseRules.BN_imp_LB}
@@ -327,6 +328,7 @@ statements:
   NA: TopologyByExample.SetTheory.NontrivialAutomorphism
   NP: TopologyByExample.CardinalCharacteristics.NoStrongPPoint
   P2: '2 ^ (Cardinal.aleph 2 : Cardinal.{0}) ≤ Cardinal.continuum'
+  PD: TopologyByExample.Forcing.MergeTree.PointedFilled
   PP: TopologyByExample.PointFamiliesFree
   PT: TopologyByExample.SetTheory.UltrafilterTower
   PW: TopologyByExample.SetTheory.ProperTreeAxiom
@@ -406,6 +408,7 @@ interpretations:
   O1: {predicate: OCAAleph1In, proof: TopologyByExample.Forcing.ocaAleph1In_univ_iff}
   OC: {predicate: OCAIn, proof: TopologyByExample.UniversePrinciple.oca_iff_OC}
   P2: {predicate: PowerAleph2LeContinuumIn, proof: TopologyByExample.Forcing.powerAleph2LeContinuumIn_univ_iff}
+  PD: {predicate: MergeTree.PointedFilledIn, proof: TopologyByExample.Forcing.MergeTree.PointedFilledIn.univ_iff}
   PF: {predicate: PFAIn, proof: TopologyByExample.Forcing.pfaIn_univ_iff}
   PP: {predicate: PointFamiliesFreeIn, proof: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
   PT: {predicate: UltrafilterTowerIn, proof: TopologyByExample.Forcing.UltrafilterTowerIn.univ_iff}
@@ -934,6 +937,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_splittingDiamond, profile: realised_random_keeping_power, also: '~C2, NE, NU, ~MG, ~SH, DP', project: largerExtra}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_noSouslin_cohen_towerFamily, profile: realised_noSouslin_cohen, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_qSet_towerFamily, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_splitting_noSouslin, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD'}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_tree_filled, profile: realised_tower_qset_tree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_noTree_filled, profile: realised_tower_qset_noTree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_splitting_qset_tree_filled, profile: realised_hechler_qset_tree, also: 'C2, SF, IP'}

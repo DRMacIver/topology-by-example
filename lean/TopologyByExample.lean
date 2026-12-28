@@ -2254,6 +2254,8 @@ public import TopologyByExample.Forcing.MeasuredQSet.Tree
 public import TopologyByExample.Forcing.MeasuredTrees.Fusion
 public import TopologyByExample.Forcing.MeasuredTrees.Mass
 public import TopologyByExample.Forcing.MeasuredTrees.Section
+public import TopologyByExample.Forcing.MergingFamilies.Models
+public import TopologyByExample.Forcing.MergingFamilies.Principle
 public import TopologyByExample.Forcing.Miller.Cardinals
 public import TopologyByExample.Forcing.Miller.CardinalsReaping
 public import TopologyByExample.Forcing.Miller.Category

@@ -225,6 +225,34 @@ compile. The two checked joint profiles contain UL and CD. The one
 with Souslin's hypothesis gives the missing negative witnesses for
 F and Hp under CH. Positive witnesses in this profile are still needed.
 
+## Pointed families
+
+In a perfectly normal countably compact noncompact space there is
+[a sequence and an increasing open cover](../../../lean/TopologyByExample/Theorems/SequentialFamilies/SeparableCover.lean)
+of its closure of length $\omega_1$ with no single member covering it.
+Use the points of the closure and the closed complements of these open
+sets for a [pointed family](../../../lean/TopologyByExample/Forcing/MergingFamilies/Principle.lean).
+An infinite set of indices almost contained in each of the prescribed
+neighbourhoods has a cluster point outside the cover. Thus the principle
+PD asserting that all such families can be filled suffices for N.
+
+The list of closed sets has length $\omega_1$ but the collection of
+points need not. Reflect the latter by its trace at a stage closed
+under the witnesses needed by the defining conditions. Guess the
+list and the trace at a limit stage and force with the merging trees.
+This uses the usual iteration with splitting or unsplitting reals on
+a cofinal set of successor stages. The
+[four resulting models](../../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
+give PD together with C2, LB and $\neg$MR in the Q-set variants of
+cells 4 and 9 with either value of Souslin's hypothesis. With a
+Souslin tree, these give the other side of two independence proofs.
+
+The same trace and guessing argument now also supplies the two
+filter Laver constructions. The iteration interface can use a
+name depending on earlier parameters without having to define a
+uniform choice function for them. This is useful when a collection
+of reals is itself the parameter for the order at a stage.
+
 ## Organisation
 
 The coordinator owns shared interfaces,
