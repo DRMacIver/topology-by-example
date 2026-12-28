@@ -39815,8 +39815,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 14, p. 11",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "The construction uses ZFC.",
+      "status_notes": "Yes in ZFC. Adjoin a remote point to countably many copies of the rationals. This answers Question 14 of Hrušák and Shibakov, QAGT 41(1) (2023). The group question is TBE-OP-1564.",
       "rank": 1289,
       "id": "TBE-OP-1289"
     },
@@ -88493,7 +88493,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 18",
       "axioms_or_forcing_note": "ZFC question related to van Douwen's transfer method via open maps.",
-      "status_notes": "Open in Hart–van Mill (2025). Lean statement corrected 2026-12-09 (reported in issue #46): the space F was taken as the closure of the boundaries of countable discrete subsets of N*, which is all of N*, so the identity map settled it; F_d is now, as in Hart-van Mill (arXiv:2205.11204, comments to Question 17), the set of free ultrafilters all of whose members have positive upper density, and the description was corrected accordingly.",
+      "status_notes": "There is no continuous open map from F_d into ℕ*. Lean statement corrected 2026-12-09 (reported in issue #46): the space F was taken as the closure of the boundaries of countable discrete subsets of N*, which is all of N*, so the identity map settled it; F_d is now, as in Hart-van Mill (arXiv:2205.11204, comments to Question 17), the set of free ultrafilters all of whose members have positive upper density, and the description was corrected accordingly.",
       "rank": 3013,
       "id": "TBE-OP-3013"
     },
