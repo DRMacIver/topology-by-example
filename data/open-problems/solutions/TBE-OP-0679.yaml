@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0679
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Masks.frechet_not_three
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH refine the topology on a countable Boolean group by adding characters. Preserve
+  sequences selected from sets accumulating at zero. Closed groups of characters which
+  annihilate the selected sequences can still detect vectors of bounded support outside a
+  set with only finitely many infinite rows. Thus the group is Fréchet, while the rows of
+  coordinate vectors witness failure of α₃. Existence in ZFC remains open.
