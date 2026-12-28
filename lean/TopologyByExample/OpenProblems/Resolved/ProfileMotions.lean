@@ -101,7 +101,7 @@ theorem table [Countable X] [Nonempty X] : Nonempty (Table X) := by
 
 variable {G : Type} [Group G] [MulAction G X]
 
-/-- The prescribed stabilizers need only be realized inside the kernel of the first
+/-- The prescribed stabilisers need only be realised inside the kernel of the first
 retraction. This allows the first finite group to act freely. -/
 structure Relative (G X : Type) [Group G] [MulAction G X] where
   /-- The finite subgroups. -/
