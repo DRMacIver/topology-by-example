@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3580
+resolution: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupRemainders.op3580
+points: 60
+notes: >-
+  Refine a cover of the remainder by traces of open sets whose closures
+  miss the identity. A countable subcover or the Burke–Davis recursion
+  in Blair, Topology Proceedings 11 (1986), Theorem 5.5, produces open
+  sets escaping the remainder. Take simultaneous compactification limits
+  of aₙ and aₙ y inside these sets. Their quotient supplies a cluster
+  point in the group. Shrink the resulting complete sequence to obtain
+  a compact subgroup with metrizable coset space.
