@@ -12656,8 +12656,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 12, p. 272",
-      "axioms_or_forcing_note": "ZFC open; Kinoshita (1953) gave a contractible continuum with a fixed-point-free continuous self-map",
-      "status_notes": "Open in ZFC; open even for 2-dimensional contractible continua (Lysko and Manka).",
+      "axioms_or_forcing_note": "ZFC. Kinoshita (1953) gave a contractible continuum with a fixed-point-free continuous self-map, and Łysko (1972) one with a fixed-point-free homeomorphism.",
+      "status_notes": "Answered negatively by J. M. Łysko in 1972 with a continuum of dimension 3, as the source records on p. 272. The Lean proof uses a two-sided shift on a contractible metric continuum. The two-dimensional question (TBE-OP-1227) and the periodic case (TBE-OP-1598) are separate.",
       "rank": 330,
       "id": "TBE-OP-0330"
     },
