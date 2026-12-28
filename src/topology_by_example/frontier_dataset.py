@@ -12,6 +12,7 @@ Provides composable steps for agent-in-the-loop dataset development:
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import gzip
 import hashlib
 import io
@@ -87,32 +88,36 @@ def export_property_metadata(content: Content) -> dict[str, dict[str, Any]]:
 
 def export_extra_pool(content: Content) -> dict[str, Any]:
     """Export supplemental ZFC profiles, solved catalogue facts, study recipes, and exclusions."""
+    from .profile_clauses import irredundant_prefix
+    from .profile_dag import extract_theory_cnf
+
     variables, base_rules = pc.canonical_rules(content)
     inv_var = {v: p for p, v in variables.items()}
     profiles = dict(pc.named_profiles(content))
 
-    guards: dict[str, list[tuple[str, list[int]]]] = {"": [], "ch": []}
-    extra_clauses: list[list[tuple[str, bool]]] = []
-    forbidden_dir = REPO_ROOT / "notes" / "forbidden-triples"
-    if forbidden_dir.is_dir():
-        guards = pc.supplemental_rules(variables, profiles, forbidden_dir)
-        for _label, clause in guards.get("", ()):
-            extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause])
+    guards = pc.supplemental_rules(variables, profiles, REPO_ROOT / "notes/forbidden-triples")
+    base_rules.extend(guards[""])
+    pc.catalogue_evidence(content, variables, profiles, base_rules)
+    # Use the same checked clauses as the profile bounds. The two tools have
+    # different variable orders, so translate through the property identifiers.
+    bounds = extract_theory_cnf(content)
+    for clause in irredundant_prefix(bounds.zfc_clauses):
+        base_rules.append(("bounds", [
+            variables[bounds.all_props[abs(l) - 1]] * (1 if l > 0 else -1) for l in clause
+        ]))
 
-    cat_rules: list[tuple[str, list[int]]] = []
-    pc.catalogue_evidence(content, variables, profiles, cat_rules)
-    for _label, clause in cat_rules:
-        extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause])
-
-    # Add unconditional study recipes evaluated through pair_coverage.
+    # Include the unconditional constructions used in the pair survey. A
+    # guarded recipe or a consistency witness cannot supply a missing face.
     study_recipes = pc.recipes(content).get((), set())
-    if study_recipes:
-        theory = pc._joint_theory(content, variables, base_rules + cat_rules, guards)
-        try:
-            recipe_profs = pc.constructions(content, theory, profiles, study_recipes)
-            profiles.update(recipe_profs)
-        finally:
-            theory.close()
+    for survey in ("pair-completion", "property-expansion"):
+        study_recipes.update((REPO_ROOT / "notes" / survey / "recipes.txt").read_text().splitlines())
+    with closing(pc._joint_theory(content, variables, base_rules, guards)) as theory:
+        profiles = {k: theory.consequences(v, k) for k, v in profiles.items()}
+        profiles.update(pc.constructions(content, theory, profiles, study_recipes))
+        # Keep side conditions for the constructions. Only whole clauses on
+        # property variables can be passed to the Rust propositional solver.
+        plain = (c for c in theory.rules if all(inv_var[abs(l)] in content.properties for l in c))
+        extra_clauses = [[(inv_var[abs(l)], l > 0) for l in clause] for clause in irredundant_prefix(plain)]
 
     named_ids = set(content.spaces)
     extra_profiles = []
@@ -120,7 +125,9 @@ def export_extra_pool(content: Content) -> dict[str, Any]:
         extra_profiles.append({
             "id": pid,
             "is_named": pid in named_ids,
-            "lits": sorted([(p, bool(v)) for p, v in facts]),
+            # The closed profiles share the theory's immutable (id, sign)
+            # pairs. Copying every pair here costs several gigabytes.
+            "lits": sorted(facts),
             "conds": [],
         })
 
@@ -152,7 +159,10 @@ def export_inputs(out_dir: Path) -> None:
     kb_json = compile_kb_json(content)
     (out_dir / "kb.json").write_text(kb_json, encoding="utf-8")
     extra = export_extra_pool(content)
-    (out_dir / "extra_pool.json").write_text(json.dumps(extra) + "\n", encoding="utf-8")
+    # Stream the profiles. The encoded file alone can approach a gigabyte.
+    with (out_dir / "extra_pool.json").open("w", encoding="utf-8") as output:
+        json.dump(extra, output)
+        output.write("\n")
     prop_meta = export_property_metadata(content)
     (out_dir / "property_metadata.json").write_text(
         json.dumps(prop_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
