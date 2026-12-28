@@ -311,6 +311,10 @@ noncomputable def measuredSpec : CSIterSpec M (aleph2In M.carrier) :=
 
 variable {M}
 
+/-- Names in the measured-tree iteration can be chosen hereditarily small. -/
+theorem measuredSpec_small : Iterand.HasSmallNames (measuredSpec M) :=
+  (measuredBounded M).spec_small
+
 /-- The iterand is the forcing with supports of nearly fair masses. -/
 theorem supplies_measured : Supplies (measuredSpec M) fun N Q ↦
     ∃ h : M.carrier ⊆ N.carrier, Q = measured h :=

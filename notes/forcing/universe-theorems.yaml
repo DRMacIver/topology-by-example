@@ -1022,6 +1022,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_qSet_towerFamily, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_unsplit], args: [D, O], also: 'C2, LB, ~MR, PD', project: five}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting_noSouslin, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD, FP, SQ', project: fiveConditional}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_coding_automorphismsInduced, profile: realised_qSet_coding, args: [O], also: 'C2, AI, US, ~MR', project: five}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_coding_automorphismsInduced, profile: realised_qSet_coding_noSouslin, args: [O], also: 'C2, AI, US, ~MR, FP, SQ', project: fiveConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_tree, realised_qset_narrow_tree], args: [D, O], also: 'C2, AI, PD, US', project: five}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_noTree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, AI, PD, US, FP, SQ', project: fiveConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallUniformity_automorphismsInduced, profile: realised_qset_tree, args: [O], also: 'C2, AI, PD, US', project: five}

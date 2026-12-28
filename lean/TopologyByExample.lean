@@ -296,6 +296,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.ReflectionFormulas
 public import TopologyByExample.Forcing.AutomorphismModels.Run
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.BigFamilyModels
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.BorelRows
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.CodingTrivial
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Collapse
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.CompactMathiasRows
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Conditions

@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-
-public import TopologyByExample.Forcing.FarRelationRows.Guess
-public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.CompactPoints.Disjoint
 public import TopologyByExample.Forcing.MergingFamilies.Filling
-public import TopologyByExample.Forcing.ReachingStages
-import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 import TopologyByExample.Forcing.FilterLaver.StepFilled
 import TopologyByExample.Forcing.JointProfiles.GroundChoice
 import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
-import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 
 /-!
 # Guessing compact points and pointed families
@@ -51,16 +46,11 @@ theorem MergeTree.exists_books (i j : ℕ) :
       ∃ (B : FarRelationRows.Book M) (b : ZFSet.{u}) (I : Iterand M),
         (∀ α ∈ aleph2In M.carrier, α ∉ U i → ZFSet.pair α ∅ ∈ B.g) ∧
           GuessesAtClosedStages M.carrier b (U j) ∧ IsMerger I b := by
-  obtain ⟨M, hL, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
-  have hd := diamondStatIn_of_satisfies_axL hL
-  obtain ⟨U, disj, hu⟩ := exists_disjoint_guesses hd
-  obtain ⟨F⟩ := FarRelationRows.exists_book M hd
-  obtain ⟨g, hg, hgg, hG⟩ := (hu i).2.2
-  let B : FarRelationRows.Book M := { F with g := g, g_mem := hg, guessing := hgg }
+  obtain ⟨M, hM, hL, U, disj, hu, B, hG⟩ := FarRelationRows.exists_disjoint_book.{u} i
   obtain ⟨g', hg', hgg', hG'⟩ := (hu j).2.2
-  obtain ⟨b, hb, -, hguess⟩ := FilterLaver.Iteration.exists_stationary_book_on hGCH hg' hgg' hG'
+  obtain ⟨b, hb, -, hguess⟩ :=
+    FilterLaver.Iteration.exists_stationary_book_on (hM.gch rfl) hg' hgg' hG'
   obtain ⟨I, hI⟩ := MergeTree.exists_isMerger (hasDefinableChoice_of_axL hL) hb
-  exact ⟨M, ⟨hD, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩,
-    U, disj, fun k ↦ ⟨(hu k).1, (hu k).2.1⟩, B, b, I, hG, hguess, hI⟩
+  exact ⟨M, hM, U, disj, fun k ↦ ⟨(hu k).1, (hu k).2.1⟩, B, b, I, hG, hguess, hI⟩
 
 end TopologyByExample.Forcing
