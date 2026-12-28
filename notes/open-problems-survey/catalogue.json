@@ -31481,7 +31481,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Hart), Problem 3, p. 157",
       "axioms_or_forcing_note": "Conditional on OCA (CH gives a Borel lifting; Shelah proved consistency of no lifting)",
-      "status_notes": "Open as of 2026. Asks whether OCA alone rules out a Borel lifting for the Lebesgue measure algebra. Originally posed conditionally on OCA; restated 2026-12-14 as the plain statement, for which a proof from OCA earns half credit as a consistency result.",
+      "status_notes": "Equivalent to the negation of TBE-OP-1985 by restriction and translation. A Borel lifting on the line exists under CH (von Neumann and Stone), which is formalised here. Shelah (Israel J. Math. 45, 1983) proved it consistent that there is none; that direction is not formalised here. The original conditional question under OCA is TBE-OP-11165.",
       "rank": 994,
       "id": "TBE-OP-0994"
     },
@@ -59554,7 +59554,7 @@
       "source_id": "monk-1989-handbook-boolean-algebras-vol1",
       "locator": "Ch. 22 (Fremlin), Sec. 4.8(c)(ii), p. 935",
       "axioms_or_forcing_note": "Conditional on MA + not-CH; Shelah's model without Borel liftings violates MA.",
-      "status_notes": "Surviving open problem. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0994 by restriction and translation. The plain interval lifting statement thus holds under CH, and by Shelah (Israel J. Math. 45, 1983) it is consistent that it fails; the latter is not formalised here. The original conditional question under MA with ¬CH is TBE-OP-11166.",
       "rank": 1985,
       "id": "TBE-OP-1985"
     },
