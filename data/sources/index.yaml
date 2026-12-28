@@ -4319,3 +4319,10 @@
   doi: 10.4064/fm191-1-5
   url: https://webpages.charlotte.edu/~adow/pfadiag.pdf
   notes: The numbering of results follows the authors’ version.
+
+- id: gruenhage-small-diagonal
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Spaces having a small diagonal
+  year: 1999
+  url: https://arxiv.org/abs/math/9910153
