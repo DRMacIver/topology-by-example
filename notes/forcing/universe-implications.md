@@ -74,9 +74,9 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,444 |
+| Witnessed in Lean | 16,448 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 656 |
+| Drafts checked by a second reader | 652 |
 | Drafts awaiting a second reading | 135 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
 | Unwitnessed, with every pair witnessed | 805 |

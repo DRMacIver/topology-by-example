@@ -30,6 +30,7 @@ rules:
 - {rule: '~NT => J', theorem: TopologyByExample.NSVTowers.tightness_of_no_tower}
 - {rule: 'MA, NT => ~J', theorem: TopologyByExample.UniverseProperty.MA1_and_NT_imp_not_J}
 - {rule: 'NS, TC, ~BN => ~J', theorem: TopologyByExample.UniverseRules.NS_and_TC_and_not_BN_imp_not_J}
+- {rule: 'WO, NS, Hu => ~J', theorem: TopologyByExample.UniverseRules.WO_and_NS_and_Hu_imp_not_J}
 - {rule: 'CT => V', theorem: TopologyByExample.UniverseProperty.CT_imp_V}
 - {rule: 'Dia => ~V', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_V}
 - {rule: 'DS => Hp', theorem: TopologyByExample.UniverseProperty.DS_imp_Hp}
@@ -366,6 +367,7 @@ statements:
   US: TopologyByExample.UnseparatedSteps
   UT: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower
   WB: TopologyByExample.BorelGuessesMissed
+  WO: TopologyByExample.WeakSeparation
 
 # The predicate is read in the universal model. Each proof identifies it with
 # the signed ordinary statement, or just implies that statement (forward).
@@ -457,6 +459,7 @@ interpretations:
   US: {predicate: UnseparatedStepsIn, proof: TopologyByExample.Forcing.UnseparatedStepsIn.univ_iff}
   UT: {predicate: ExistsUniformisingTowerIn, proof: TopologyByExample.Forcing.existsUniformisingTowerIn_univ_iff}
   WB: {predicate: BorelGuessesMissedIn, proof: TopologyByExample.Forcing.borelGuessesMissedIn_univ_iff}
+  WO: {predicate: WeakSeparationIn, proof: TopologyByExample.Forcing.WeakSeparationIn.univ_iff}
   WS: {predicate: WeakDiamondStationaryIn, proof: TopologyByExample.Forcing.weakDiamondStationaryIn_univ_iff}
   ~X: {predicate: PowerAleph1EqContinuumIn, proof: TopologyByExample.UniverseProperty.power_iff_not_X}
   Z: {predicate: BorelIn, proof: TopologyByExample.UniverseProperty.borel_iff_Z}
@@ -1252,8 +1255,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
-- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_tree_towerFamily, profile: realised_hechler_qset_tree, also: 'C2, TF'}
-- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_noTree_towerFamily, profile: realised_hechler_qset_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_weakSeparation, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, TF, NS, WO'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_noTree_towerFamily_separation, profile: realised_hechler_noTree, also: 'C2, TF, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_towerFamily, profile: realised_hechler, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_pointFamiliesFreeIn, profile: realised_qSet_measured_noSouslin, also: 'C2, PP'}

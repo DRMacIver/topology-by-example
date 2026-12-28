@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 334, "±†": 2, "+": 88, "+†": 3, "−": 228, "?": 160,
+        "Y": 108, "N": 491, "±": 336, "±†": 2, "+": 86, "+†": 3, "−": 228, "?": 160,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 13
     report = StringIO()
@@ -729,6 +729,12 @@ def test_joint_families(tables):
     """The kernel gets the exact values and all extra principles in one existential claim."""
     lean = Universe("lean", tables)
     checks = {c["label"]: c for c in tool.joint_claims()}
+    for sh, tree in ((False, "tree"), (True, "noTree")):
+        key = ("TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_weakSeparation"
+               f" (realised_hechler_qset_{tree})")
+        assert dict(O=sh, C2=True, TF=True, NS=True, WO=True, Hu=True,
+                    J=False).items() <= lean.realised[key].items()
+        assert checks[key]["target"].count("∃") == 1
     for cell, small in (("all_large", False), ("hechler", True)):
         key = ("TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree_of_splitting"
                f" (realised_{cell}_noTree)")
@@ -884,7 +890,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16444, "checked": 656, "paper": 135,
+        "lean": 16448, "checked": 652, "paper": 135,
         "excluded": 3629, "undetermined": 2536,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]

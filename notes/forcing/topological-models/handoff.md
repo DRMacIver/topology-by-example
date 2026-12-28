@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 334 | Two models of the same exact profile with opposite signs |
+| Independent | 336 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 319 | One model, including three conditional positive witnesses |
+| One sign known | 317 | One model, including three conditional positive witnesses |
 | Neither sign known | 160 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **935 of 1,414**,
-or **933** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 479 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **937 of 1,414**,
+or **935** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 477 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -55,7 +55,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 90 interpretation claims, 315 signed
+Expect 101 exact profile claims, 91 interpretation claims, 316 signed
 rules and 1,028 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
@@ -231,5 +231,27 @@ and Souslin's hypothesis. Thus ¬N, ¬A and ¬K hold together with J.
 The positive witnesses for N in all four profiles and for A and K in
 the two profiles without Souslin trees give eight pairs of opposite signs.
 In the other two profiles ¬A is the only known sign for A.
+
+### Weak separation in 5Q
+
+A family of at most $\aleph_1$ subsets of $\omega$ has some of its members
+marked. [Weak separation](../../../lean/TopologyByExample/Forcing/Orthogonal/Principle.lean)
+asks for a set almost disjoint from all the marked members that meets
+each infinite member almost disjoint from them in an infinite set.
+
+In [the two Hechler models](../../../lean/TopologyByExample/Forcing/LongMixedTower/MixedRows.lean)
+start with a $\sigma$-centred NSV tower. It survives the Cohen extension
+and the subsequent ccc iteration. To handle a family in the final model
+put its members on successor rows of a relation on $\omega_1$ and
+record the marking on row zero. One extra column outside $\omega$ ensures
+that the iteration reads those rows as the given family. At the
+corresponding stage the generic range weakly separates it.
+
+The Hechler stages give $\mathfrak b>\aleph_1$. This allows one function
+to bound the cutoffs used in countably many weak separations. The resulting
+[diagonal argument](../../../lean/TopologyByExample/Forcing/Orthogonal/Diagonal.lean)
+gives [complete normality](../../../lean/TopologyByExample/Forcing/Orthogonal/Normal.lean)
+for the tower compactification. Hence J fails both with a Souslin tree
+and under Souslin's hypothesis. Each profile already has a witness to J.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

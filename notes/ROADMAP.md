@@ -114,9 +114,9 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 935 of the 1,414 questions.
-Of these, 599 follow from the rules and 336 have models of both signs. Two of the latter
-use a supercompact cardinal. Including drafts checked by a second reader gives 984.
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 937 of the 1,414 questions.
+Of these, 599 follow from the rules and 338 have models of both signs. Two of the latter
+use a supercompact cardinal. Including drafts checked by a second reader gives 986.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,247
 refutations from the Lean results, leaving 73 gaps up to contraposition.
@@ -131,7 +131,9 @@ give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting
 Thirteen assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
-For 319 of the remaining questions one sign is witnessed. For 160 neither sign is known.
+[Weak separation](forcing/topological-models/handoff.md#weak-separation-in-5q) gives the missing
+negative witnesses for J in both Hechler $Q$-set profiles.
+For 317 of the remaining questions one sign is witnessed. For 160 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

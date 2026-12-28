@@ -46,6 +46,7 @@ principles:
 - {code: PF, name: Proper Forcing Axiom, lean: SetTheory.PFA, model: pfaSentence}
 - {code: NT, name: a Nyikos-Soukup-Velickovic tower, lean: ExistsNSVTower, model: existsNSVTowerSentence}
 - {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower, lean: ExistsSigmaCentredNSVTower, model: existsSigmaCentredNSVTowerSentence}
+- {code: WO, name: weak separation of orthogonal families, lean: WeakSeparation, model: WeakSeparationIn.exists_sentence}
 - {code: CT, name: the two-column principle, lean: CompactHausdorff.Cohen.Hypothesis, model: TwoColumnPrincipleIn.exists_sentence}
 - {code: MR, name: Miller reaping, lean: SelectionPrinciples.MillerReaping, exact: 'r = aleph_1', model: MillerReapingIn.exists_sentence}
 - {code: MG, name: Miller grouping, lean: SelectionPrinciples.MillerGrouping, exact: 'g > aleph_1', model: MillerGroupingIn.exists_sentence}
@@ -122,6 +123,7 @@ bundles:
 # values-*.yaml in universe-principles/ add to these lists.
 rules:
 - {rule: 'UT => ~J', kind: lean}
+- {rule: 'WO, NS, Hu => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
 - {rule: 'BN, ~O => ~SA', kind: lean}
 - {rule: 'LS => CD', kind: lean}

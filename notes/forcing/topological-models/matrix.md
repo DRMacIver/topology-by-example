@@ -3,8 +3,8 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 336 pairs of opposite witnesses settle 935 questions.
-Two of the latter use the extra hypothesis marked below. The other 479 questions
+The 599 forced answers and 338 pairs of opposite witnesses settle 937 questions.
+Two of the latter use the extra hypothesis marked below. The other 477 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -59,8 +59,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_hechler_power` | `-++-+++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | ± | ± | 48 | 0 |
 | `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 96 | 0 |
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | − | N | − | ± | Y | − | N | + | ± | − | ± | + | 1152 | 0 |
-| `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | + | − | N | N | N | − | ± | + | 168 | 0 |
-| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | + | − | N | − | N | − | ± | + | 1344 | 0 |
+| `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | ± | + | 168 | 0 |
+| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | + | 1344 | 0 |
 | `realised_hechler_noTree_power` | `-++-+++++--+-` | ? | ± | − | Y | − | + | Y | N | N | + | ± | − | ± | + | 576 | 0 |
 | `realised_random_bounding_power` | `-++-++-++----` | N | N | N | Y | N | − | Y | N | N | + | + | − | − | ? | 48 | 0 |
 | `realised_random_bounding` | `--+-++-++----` | N | N | N | N | N | − | Y | ± | N | + | + | − | − | ? | 96 | 0 |
