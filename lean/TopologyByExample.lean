@@ -4261,6 +4261,7 @@ public import TopologyByExample.Forcing.Orthogonal.Universe
 public import TopologyByExample.Forcing.ThinSets.Joint.Masters
 public import TopologyByExample.Forcing.ThinSets.Joint.Result
 public import TopologyByExample.Forcing.ThinSets.Joint.Stage
+public import TopologyByExample.Forcing.TowerPoints.Result
 public import TopologyByExample.Spaces.OrientationConnected
 public import TopologyByExample.Spaces.OrientationDegrees
 public import TopologyByExample.Spaces.OrientationLayers
