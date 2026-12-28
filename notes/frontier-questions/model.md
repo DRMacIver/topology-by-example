@@ -79,7 +79,7 @@ repository.
 
 ## Applying the model after the library expanded
 
-The release search uses fingerprint `ef36ca6a0689575f`. The library now
+The release search uses fingerprint `fe99f4c4868dff6c`. The library now
 has 394 predicates and their order has changed. We keep the original
 313 as the vocabulary for questions, since we have no pilot responses
 about the other 81. We use all 394 when deriving consequences, checking
@@ -97,8 +97,10 @@ the pool, run `python notes/frontier-questions/prepare.py WORK` with
 each signed pilot condition by identifier, and writes the projected
 model, the names to omit from mining and the exclusions for selection.
 On the first expanded library (`fa4eac76a372187d`), 15 pilots became
-inconsistent. Incorporating the next batch of theorems ruled out three
-more. The 18 inconsistent questions cannot pass the satisfiability test.
+inconsistent. The next batch of theorems (`ef36ca6a0689575f`) ruled
+out three more. Updating to the release library changed the consequences
+of 32 pilot questions without changing which ones are satisfiable.
+The 18 inconsistent questions cannot pass the satisfiability test.
 The other 966 have 963 distinct closures, all excluded. The independent
 [CaDiCaL check](crosscheck.py) covers both the conflicts and the closures.
 

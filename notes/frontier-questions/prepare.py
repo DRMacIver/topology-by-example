@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RELEASE_KB = "ef36ca6a0689575f"
+RELEASE_KB = "fe99f4c4868dff6c"
 
 
 def prepare(kb, vocabulary, model, pilots):
