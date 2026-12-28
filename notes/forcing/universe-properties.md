@@ -405,8 +405,8 @@ counts only profiles that force a sign. Run
 | N | 51 | 26 | 18 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 3 | 86 | 6 | 6 |
-| A | 42 | 23 | 29 (2†) | 7 |
-| B | 16 | 0 | 57 (1†) | 28 |
+| A | 42 | 23 | 30 (2†) | 6 |
+| B | 16 | 0 | 60 (1†) | 25 |
 | J | 27 (1†) | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
@@ -415,7 +415,7 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 74 (1†) | 2 | 20 | 5 |
-| Total | 365 (2†) | 599 | 290 (3†) | 160 |
+| Total | 365 (2†) | 599 | 294 (3†) | 156 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
@@ -425,20 +425,20 @@ For 363 further pairs there are witnesses on both sides without a large cardinal
 hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
 Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
 This gives **962 settled pairs without the extra hypothesis and 964 including it**.
-Of the remaining 450 pairs, 290 have a witness on one side and 160 have neither.
+Of the remaining 450 pairs, 294 have a witness on one side and 156 have neither.
 Three of the one-sided results also use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 986.
 
 A combination of all 27 properties needs all its values in one model.
-Thirteen of the 55,216 allowed assignments are realised in this sense in Lean.
+Fifteen of the 55,216 allowed assignments are realised in this sense in Lean.
 The [minimum clause basis](topological-models/basis.md) describes the current
 propositional constraints on these assignments.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
-leaves 73 implications undecided by the Lean results, counting a contrapositive only once.
+leaves 69 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 805 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 799 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

@@ -17,8 +17,8 @@ The unit of the first question is one exact profile and one further property.
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 363 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 290 | One model, including three conditional positive witnesses |
-| Neither sign known | 160 | No witness recorded for either sign |
+| One sign known | 294 | One model, including three conditional positive witnesses |
+| Neither sign known | 156 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
 `realised_largeTowerNumber_tree`. The total is **964 of 1,414**,
@@ -28,7 +28,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Thirteen have a single simultaneous model witness so
+total assignments. Fifteen have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -55,8 +55,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 91 interpretation claims, 316 signed
-rules and 1,039 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 92 interpretation claims, 319 signed
+rules and 1,042 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -284,5 +284,58 @@ to bound the cutoffs used in countably many weak separations. The resulting
 gives [complete normality](../../../lean/TopologyByExample/Forcing/Orthogonal/Normal.lean)
 for the tower compactification. Hence J fails both with a Souslin tree
 and under Souslin's hypothesis. Each profile already has a witness to J.
+
+For [refined splitting](../../../lean/TopologyByExample/Forcing/LongMixedTower/SortedSchedule.lean)
+use the same iteration. Sort the accepted orders on $\omega_1$ and
+project their padded versions back to those orders. For the remaining
+steps use the column bounds for the avoiding orders. To capture the nodes
+needed for splitting at an intermediate stage, choose names for them in
+the final model. By the countable chain condition, a ground set of at most
+$\aleph_1$ names covers them. Evaluate these names at the intermediate
+stage. This gives a small set of possible nodes there even when CH fails.
+The resulting witnesses to $¬B,¬J,¬F$ in a single model settle whether
+$¬B$ implies $J$.
+
+### Prediction in the absence of closed partitions
+
+In the [iteration with promises](../../../lean/TopologyByExample/Forcing/FanGuides/Rows.lean)
+one can predict finite readings of paths through the tree of finite words
+on $\omega_1$. The path must meet countably many dense sets. From some
+length on, each reading must lie in a prescribed finite list. Letters of
+the path can delay the growth of the list sizes. The preservation proof
+uses the perfect trees of the iteration, with successors indexed by
+countable ordinals. The final choice of power set size preserves these
+predictions since all the tests can be coded by sequences of length
+$\omega_1$.
+
+[Guided prediction](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/GuidedRules.lean)
+gives a completely normal compact Hausdorff space that fails sequential
+compactness. Both `realised_noPartition` and `realised_noPartition_power`
+thus admit $¬B$ together with $¬A$ and $J$.
+
+There is no need to change the generic extension to get the
+[separation and unpredictability principles](../../../lean/TopologyByExample/Forcing/PromiseSeparation/Rows.lean).
+Changing a late promise coordinate by an automorphism produces the
+unpredictability witness. For separation one needs a family of such
+changes under which every condition in the generic filter remains in
+all sufficiently late modified filters. Induct on the stages and use
+the countable support of each condition to take one bound on the
+exceptional indices. The two principles give F and Hp, completing
+both assignments.
+
+### Large tower number without Martin's axiom
+
+In [the model with large tower number](../../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
+combine the compact point and thin set stages with $\sigma$-centred
+orders adding pseudointersections. The latter tasks suffice to make
+$\mathfrak t>\aleph_1$. The iteration also adds Cohen reals and deals
+with Souslin trees. For the [failure of Martin's axiom](../../../lean/TopologyByExample/Forcing/TowerPoints/NoMartin.lean),
+take disjoint finite rows of size $n+2$ and the ground family of partial
+selectors. The iteration preserves the fact that any countable collection
+of selectors can be met by a single ground partial selector. Martin's
+axiom would give a selector eventually avoiding each member of the
+ground family. Apply the preserved property to its countably many finite
+modifications. For the partial selector meeting them all, change the finitely
+many agreements to obtain a disjoint modification, a contradiction.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

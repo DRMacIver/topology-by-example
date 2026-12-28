@@ -244,6 +244,9 @@ rules:
 - {rule: 'PW => C', theorem: TopologyByExample.UniverseRules.properTree_imp_C}
 - {rule: 'FG => ~M', theorem: TopologyByExample.UniverseRules.FG_imp_not_M}
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
+- {rule: 'GF => ~A', theorem: TopologyByExample.UniverseRules.GF_imp_not_A}
+- {rule: 'GF => ~B', theorem: TopologyByExample.UniverseRules.GF_imp_not_B}
+- {rule: 'GF => D', theorem: TopologyByExample.UniverseRules.GF_imp_D}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
 - {rule: 'PD => N', theorem: TopologyByExample.UniverseProperty.N_of_pointedFilled}
@@ -338,6 +341,7 @@ statements:
   FM: TopologyByExample.FillingAxiom.FillingMartinAxiom
   FP: TopologyByExample.SplittingFarHasFreeSequence
   FT: TopologyByExample.SetTheory.TracedFiltration
+  GF: TopologyByExample.Capturing.Guided.Principle
   GK: TopologyByExample.CoherentNormality.ColouringPrinciple
   IP: TopologyByExample.InseparableSteps
   LB: TopologyByExample.SetTheory.OneBoundLocalization
@@ -400,6 +404,7 @@ interpretations:
   FM: {predicate: FillingMartinAxiomIn, proof: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
   FP: {predicate: SplittingFarHasFreeSequenceIn, proof: TopologyByExample.Forcing.splittingFarHasFreeSequenceIn_univ_iff}
   FT: {predicate: TracedFiltrationIn, proof: TopologyByExample.Forcing.TracedFiltrationIn.univ_iff}
+  GF: {predicate: FanIteration.GuidedIn, proof: TopologyByExample.Forcing.FanIteration.GuidedIn.guided, forward: true}
   GK: {predicate: CoherentNormality.ColouringPrincipleIn, proof: TopologyByExample.Forcing.CoherentNormality.colouringPrincipleIn_univ}
   HS: {predicate: SmallHittingSubfamiliesIn, proof: TopologyByExample.Forcing.SmallHittingSubfamiliesIn.univ_iff}
   ~Hu: {predicate: BoundingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.bounding_iff_not_Hu}
@@ -504,6 +509,9 @@ projections:
   sacksColumns: 'fun _ ⟨v, a, b, c, d, e, k, t⟩ ↦ ⟨v, a, b, c, d, e, k.mpr rfl, t⟩'
   sacksNoColumns: >-
     fun _ ⟨v, a, b, c, d, e, k, t⟩ ↦ ⟨v, a, b, c, d, e, mt k.mp (by decide : true ≠ false), t⟩
+  guidedColumns: 'fun _ ⟨v, c, s, b, d, k, p, g, e, u⟩ ↦ ⟨v, c, s, b, d, k.mpr rfl, p, g, e, u⟩'
+  guidedNoColumns: >-
+    fun _ ⟨v, c, s, b, d, k, p, g, e, u⟩ ↦ ⟨v, c, s, b, d, mt k.mp (by decide : true ≠ false), p, g, e, u⟩
   dense: 'fun _ ⟨f, _, _, c, v⟩ ↦ ⟨v, c, f⟩'
   oca: 'fun _ ⟨v, c, o⟩ ↦ ⟨v, c, TopologyByExample.Forcing.satisfies_ocaAleph1Sentence.mp o⟩'
   small: 'fun _ ⟨v, _, s, _, _, t⟩ ↦ ⟨v, s, t⟩'
@@ -1075,6 +1083,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_readings, profile: realised_random_keeping, also: '~C2, NE, NU, CR', project: readings}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller, args: [X], also: 'C2, BL, MR, MG, MB, SE, ~UC, SC, DP, FG', project: millerColumns}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller_power, args: [X], also: 'C2, BL, MR, MG, MB, SE, ~UC, ~SC, DP, FG', project: millerNoColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_noPartition_guided, profile: realised_noPartition, args: [X], also: 'C2, SP, BL, CD, SC, DP, GF, SE, ~UC', project: guidedColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_noPartition_guided, profile: realised_noPartition_power, args: [X], also: 'C2, SP, BL, CD, ~SC, DP, GF, SE, ~UC', project: guidedNoColumns}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks, args: [X], also: 'C2, SP, BL, SE, ~UC, SC, DP, FG', project: sacksColumns}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks_power, args: [X], also: 'C2, SP, BL, SE, ~UC, ~SC, DP, FG', project: sacksNoColumns}
 - {theorem: TopologyByExample.Forcing.TraceIteration.realised_noPartition_splittingDiamond, profile: realised_noPartition, also: 'C2, SP, BL, SC, DP'}
@@ -1085,6 +1095,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_properTreeAxiom, profile: realised_largeTowerNumber_tree, also: 'C2, PW', project: treeAxiom, supercompact: true}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_points, profile: realised_largeTowerNumber_noTree, also: 'C2, TI, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_tree_smallHitting, profile: realised_hechler_qset_tree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}
@@ -1276,7 +1287,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
-- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_weakSeparation, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, TF, NS, WO'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_refined, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, TF, NS, WO, RS'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_noTree_towerFamily_separation, profile: realised_hechler_noTree, also: 'C2, TF, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_towerFamily, profile: realised_hechler, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_pointFamiliesFreeIn, profile: realised_qSet_measured_noSouslin, also: 'C2, PP'}

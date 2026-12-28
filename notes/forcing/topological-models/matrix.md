@@ -25,7 +25,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | ? | Y | N | Y | ± | ± | N | N | N | 24 | 0 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | +† | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ±† | ± | − | N | N | − | N | ±† | 196 | 0 |
-| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ? | ? | ± | ± | − | − | N | − | N | − | 1568 | 0 |
+| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | + | + | ± | ± | − | − | N | − | N | − | 1568 | 0 |
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 96 | 0 |
 | `realised_all_large` | `----+++++----` | N | N | N | − | N | − | Y | ± | − | ± | ± | − | − | ± | 320 | 0 |
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | − | ± | ± | Y | ± | − | + | ± | − | − | ± | 3840 | 0 |
@@ -110,8 +110,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_miller_noTree` | `--+--+--+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | ± | N | ± | 192 | 2 |
 | `realised_qSet_coding` | `--+--+-------` | N | − | N | N | − | ? | + | ? | N | N | N | ± | N | ± | 112 | 0 |
 | `realised_qSet_coding_noSouslin` | `--+--+-----+-` | N | ± | N | N | ± | + | + | ? | N | N | N | ± | N | ± | 112 | 0 |
-| `realised_noPartition_power` | `-++-----+----` | N | N | N | Y | N | ? | Y | N | N | ± | ± | N | N | ± | 16 | 0 |
-| `realised_noPartition` | `--+-----+----` | N | − | N | N | − | ? | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+| `realised_noPartition_power` | `-++-----+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 1 |
+| `realised_noPartition` | `--+-----+----` | N | − | N | N | − | − | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
 | `realised_qSet_noPartition` | `--+----------` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_noPartition_noTree_power` | `-++-----+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
 | `realised_noPartition_noTree` | `--+-----+--+-` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 1 |
@@ -140,6 +140,8 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 | `realised_miller` | `--+--+--+----` | − | − | − | − | − | − | + | + | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller)` |
 | `realised_miller_noTree` | `--+--+--+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_miller_silver_ladder_points (realised_miller_noTree)` |
 | `realised_miller_noTree` | `--+--+--+--+-` | − | + | − | − | + | + | + | + | − | − | − | + | − | − | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
+| `realised_noPartition_power` | `-++-----+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.FanIteration.exists_noPartition_guided (realised_noPartition_power)` |
+| `realised_noPartition` | `--+-----+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.FanIteration.exists_noPartition_guided (realised_noPartition)` |
 | `realised_noPartition_noTree` | `--+-----+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_promise_ladder_points (realised_noPartition_noTree)` |
 | `realised_sacks_power` | `-++-----+---+` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks_power)` |
 | `realised_sacks` | `--+-----+---+` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks)` |
