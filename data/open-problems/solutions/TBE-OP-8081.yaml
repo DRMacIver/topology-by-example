@@ -1,12 +1,30 @@
 problem_id: TBE-OP-8081
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8081"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `nyikos-diamond-dowker`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8081"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `nyikos-diamond-dowker`)."
+    points: 5
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-28'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.pfa_not_frontier8081
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    points: 5
+    notes: >-
+      The conditional implication audit found the opposite direction to the example
+      under diamond. A hereditarily separable zero-dimensional space is regular
+      and has countable spread. Under the Proper Forcing Axiom, Todorčević’s theorem
+      gives hereditary Lindelöfness. Such a space is perfectly normal and hence
+      countably paracompact, so it is countably metacompact. Consistency of this
+      negative answer is relative to a supercompact cardinal.
