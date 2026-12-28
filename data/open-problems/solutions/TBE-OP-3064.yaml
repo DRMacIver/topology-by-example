@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3064
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SorgenfreyCuts.sorgenfrey_irrationals
+points: 60
+notes: >-
+  Enumerate the rationals. At each irrational x, use record lows among the
+  rationals above x to place right endpoints of basic intervals. Each stage
+  uses a set of endpoints with irrational closure and no left-isolated point.
+  A rounded pairwise intersecting family contains the infimum of its right
+  endpoints. If this infimum were the kth rational, all its intervals would
+  come from the first k+1 stages, which is impossible by the closure condition.
+  The rounded upward families with a common point form a bounded-complete
+  continuous dcpo, with the required subspace as its maximal elements.

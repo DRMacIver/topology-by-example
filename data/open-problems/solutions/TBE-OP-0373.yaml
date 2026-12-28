@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0373
+resolution: literature_resolution
+side: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideDiscrete.op0373
+notes: >-
+  No, in ZFC. Y. Hirata and Y. Yajima, On the D-property of certain
+  products, Topology Appl. 195 (2015), 297–311, proved that the power of the
+  discrete naturals with ω₁ coordinates is not a D-space. This is reported
+  by H. A. Barriga-Acosta and P. M. Gartside, arXiv:2111.10482, p. 8, whose
+  proof of Proposition 17 is adapted here. The 2015 paper itself was not
+  read. That power is a closed subspace of the power of the real line, and
+  the D-property passes to closed subspaces.

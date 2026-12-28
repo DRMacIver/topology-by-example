@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3708
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NyikosExtensions.tzannes_of_ma_aleph_one
+side: consistent
+forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+points: 30
+notes: >-
+  A consistent positive answer. With ω₁ < 𝔟 = 𝔰 = 𝔠, a separable
+  first-countable regular space with only constant real-valued continuous
+  functions embeds densely in a first-countable regular countably compact
+  space. Density preserves both separability and constancy. See Bardyla,
+  Nyikos and Zdomskyy, Theorem 3.6, doi 10.1017/jsl.2025.13. The existing
+  certificate for MA(ℵ₁) and 𝔠 = ℵ₂ supplies the hypotheses. This leaves
+  the ZFC question open.

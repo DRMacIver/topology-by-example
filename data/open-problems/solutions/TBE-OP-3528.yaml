@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3528
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoolExtent.lindelof
+notes: >-
+  Yes in ZFC for the normal metacompact case of Tkachuk's Problem 4.5.19.
+  By the argument for TBE-OP-3106, every closed discrete subset of the normal
+  Boolean function space is countable. A metacompact T1 space of countable
+  extent is Lindelöf. This argument does not require compactness of the domain.

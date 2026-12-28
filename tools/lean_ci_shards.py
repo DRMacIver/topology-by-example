@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import heapq
@@ -102,8 +102,7 @@ EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 20.0
 WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
-# Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
-# for the smaller ones to finish within `max_waves`.
+# Baseline wave budgets. `_wave_budgets` scales the whole grid as the library grows.
 TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
@@ -984,6 +983,19 @@ def _compute_silo_set(
     if ext_deps:
         return set(), set(base_merge_set)
 
+    # The plane library reuses the original TauCeti homology and analysis
+    # modules. Waves own those sources and their dependencies. Lake also builds
+    # any of them missing after wave 0 on the Hilbert–Smith worker, so neither
+    # branch waits for the other and each artifact still has a single owner.
+    shared = {
+        m for m in silo_cand
+        if m.startswith("TauCeti.") and any(w.startswith("TauCetiPlane.") for w in rdeps[m])
+    }
+    if shared:
+        silo_cand -= _closure(shared, deps, silo_cand)
+        if len(silo_cand) < 20:
+            return set(), set(base_merge_set)
+
     consumers: set[str] = set()
     st = [w for m in silo_cand for w in rdeps[m] if w not in silo_cand]
     while st:
@@ -1043,6 +1055,7 @@ def _assign_silo_workers(
     rem_wave_cpu: float,
     deps: dict[str, set[str]],
     cpu: dict[str, float],
+    w0_done: set[str],
 ) -> list[tuple[str, set[str]]]:
     """Assign each barrier-free silo to the slowest remaining VM that finishes safely in time.
 
@@ -1066,7 +1079,7 @@ def _assign_silo_workers(
     # silos (e.g. HSFormal ~470s @ 1.0x) get the fastest VM and never block Merge.
     scored = []
     for idx, s in enumerate(non_empty):
-        _, _, s_1x = _sim_4cpu(s, deps, cpu)
+        _, _, s_1x = _sim_4cpu(_closure(s, deps) - w0_done, deps, cpu)
         scored.append((s_1x, idx, s))
     scored.sort(key=lambda item: (item[0], item[1]))
 
@@ -1180,10 +1193,12 @@ def _make_silo_record(
     deps: dict[str, set[str]],
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
+    w0_done: set[str],
 ) -> dict:
     """Build the shard record for a barrier-free silo worker."""
-    targets = _ordered_targets(silo_mods, deps, rdeps, cpu)
-    tot, mcp, wall = _sim_4cpu(silo_mods, deps, cpu)
+    built = _closure(silo_mods, deps) - w0_done
+    targets = _ordered_targets(built, deps, rdeps, cpu)
+    tot, mcp, wall = _sim_4cpu(built, deps, cpu)
     ups = sorted(silo_mods)
     return {
         "id": f"silo-{silo_worker}",
@@ -1191,7 +1206,8 @@ def _make_silo_record(
         "wave_index": -1,
         "worker": silo_worker,
         "targets": targets,
-        "build_count": len(silo_mods),
+        "build_count": len(built),
+        "shared_inputs": sorted(built - silo_mods),
         "upload_modules": ups,
         "upload_count": len(ups),
         "lint_modules": [],
@@ -1536,6 +1552,18 @@ def _apply_early_check_boost(
     return boosted
 
 
+def _wave_budgets(rem_cpu: float, speeds: list[float], rem_slots: int) -> tuple[list[float], float]:
+    """The wave budgets which the auto-tuner tries, and the budget of the fallback.
+
+    The number of budgets is fixed, and the largest allows at least 50% above an even split for
+    duplicated dependencies and uneven packing. Both planners take these values as they are.
+    """
+    workers = max(1, len(speeds))
+    even_split = rem_cpu / (EFF_CORES_PER_RUNNER * workers * rem_slots)
+    scale = max(1.0, 1.5 * even_split / TUNE_BUDGETS_S[-1]) * (sum(speeds) / workers)
+    return [round(b * scale, 1) for b in TUNE_BUDGETS_S], round(90.0 * scale, 1)
+
+
 def _plan_remaining_waves(
     rem0: set[str],
     done0: set[str],
@@ -1556,6 +1584,10 @@ def _plan_remaining_waves(
     if not rem0:
         return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
 
+    rem_slots = max(1, max_waves - start_wave)
+    # `fsum` does not depend on the order of the set, so all workers agree across hash seeds.
+    budgets, fallback_b = _wave_budgets(math.fsum(cpu[m] for m in rem0), speeds, rem_slots)
+
     if _NATIVE_PLAN_WAVES is not None:
         all_set = rem0 | done0 | base_merge_set
         if len(deps) >= len(all_set) and all_set <= deps.keys():
@@ -1571,10 +1603,6 @@ def _plan_remaining_waves(
         rem0_i = [idx_of[u] for u in rem0]
         done0_i = [idx_of[u] for u in done0]
         base_merge_i = [idx_of[u] for u in base_merge_set]
-        k = len(worker_ids)
-        avg_s = sum(speeds) / max(k, 1)
-        budgets = [round(b_base * avg_s, 1) for b_base in TUNE_BUDGETS_S]
-        fallback_b = round(90.0 * avg_s, 1)
         rejoin_cands = list(silo_rejoin_candidates or ())
         (
             raw_waves,
@@ -1619,10 +1647,7 @@ def _plan_remaining_waves(
             meta["_wave_rosters"] = wave_rosters
         return waves_out, extra_merge, meta
 
-    k = len(worker_ids)
-    avg_s = sum(speeds) / max(k, 1)
     _, _, base_mw = _sim_4cpu(base_merge_set, deps, cpu)
-    rem_slots = max(1, max_waves - start_wave)
 
     if len(rem0) <= 25 or rem_slots == 1:
         wn, wd = _pack_wave_cp_first(
@@ -1631,113 +1656,100 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast auto-tune grid, one packing for each budget.
-    best: tuple | None = None
-    for b_base in TUNE_BUDGETS_S:
-        budget = round(b_base * avg_s, 1)
-        for md1, md in ((24.0, 36.0),):
-            rem = set(rem0)
-            done = set(done0)
-            waves_out: list[tuple[list[set[str]], set[str]]] = []
-            wave_rosters: list[tuple[list[str], list[float]]] = []
-            rejoin_map: dict[str, int] = {}
-            tot_wall = 0.0
-            t_start = elapsed_before_start
-            extra_merge: set[str] = set()
+    def pack_budget(budget: float, *, fallback: bool = False) -> tuple | None:
+        # Even when no tuned budget fits, keep the clock and returning workers in sync.
+        md1, md = (80.0, 80.0) if fallback else (24.0, 36.0)
+        rem = set(rem0)
+        done = set(done0)
+        waves_out: list[tuple[list[set[str]], set[str]]] = []
+        wave_rosters: list[tuple[list[str], list[float]]] = []
+        rejoin_map: dict[str, int] = {}
+        tot_wall = 0.0
+        t_start = elapsed_before_start
+        extra_merge: set[str] = set()
 
-            for wi in range(start_wave, max_waves):
-                if not rem:
+        for wi in range(start_wave, max_waves):
+            if not rem:
+                break
+            # Fold a tiny residual tail (<= 25 modules, <= 14s on Merge) so a handful of
+            # small leaves never triggers an extra 22s+ wave sync barrier.
+            if not fallback and len(rem) <= 25:
+                _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
+                if mw_cand <= max(14.0, base_mw + 8.0):
+                    extra_merge = set(rem)
+                    rem = set()
                     break
-                # Fold a tiny residual tail (<= 25 modules, <= 14s on Merge) so a handful of
-                # small leaves never triggers an extra 22s+ wave sync barrier.
-                if len(rem) <= 25:
-                    _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(14.0, base_mw + 8.0):
-                        extra_merge = set(rem)
-                        rem = set()
-                        break
 
-                cur_workers = list(worker_ids)
-                cur_speeds = list(speeds)
-                if silo_rejoin_candidates and wi >= 6:
-                    for sw, sw_sp, est_fin in silo_rejoin_candidates:
-                        if sw in rejoin_map:
-                            cur_workers.append(sw)
-                            cur_speeds.append(sw_sp)
-                        elif wi == 6 and est_fin + 25.0 <= t_start:
-                            rejoin_map[sw] = wi
-                            cur_workers.append(sw)
-                            # Give a rejoining silo worker ~17% headroom on its first wave to
-                            # absorb catching up on earlier waves' artifacts cleanly.
-                            cur_speeds.append(round(sw_sp * 1.20, 4))
+            cur_workers = list(worker_ids)
+            cur_speeds = list(speeds)
+            if silo_rejoin_candidates and wi >= 6:
+                for sw, sw_sp, est_fin in silo_rejoin_candidates:
+                    if sw in rejoin_map:
+                        cur_workers.append(sw)
+                        cur_speeds.append(sw_sp)
+                    elif wi == 6 and est_fin + 25.0 <= t_start:
+                        rejoin_map[sw] = wi
+                        cur_workers.append(sw)
+                        # Give a rejoining silo worker ~17% headroom on its first wave to
+                        # absorb catching up on earlier waves' artifacts cleanly.
+                        cur_speeds.append(round(sw_sp * 1.20, 4))
 
-                wn, wd = _pack_wave_cp_first(
-                    rem,
-                    done,
-                    cur_speeds,
-                    deps,
-                    rdeps,
-                    cpu,
-                    rcp,
-                    budget=budget,
-                    max_dup=(md1 if wi == 1 else md),
-                )
-                walls = [
-                    cur_speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
-                    for i in range(len(cur_workers))
-                    if wn[i]
-                ]
-                w_wall = max(walls, default=0.0)
-                tot_wall += w_wall
-                t_start += w_wall + SYNC_OVERHEAD_S
-                waves_out.append((wn, wd))
-                wave_rosters.append((cur_workers, cur_speeds))
-                done |= wd
-                rem -= wd
+            wn, wd = _pack_wave_cp_first(
+                rem,
+                done,
+                cur_speeds,
+                deps,
+                rdeps,
+                cpu,
+                rcp,
+                budget=1e9 if fallback and wi == max_waves - 1 else budget,
+                max_dup=(md1 if wi == 1 else md),
+            )
+            walls = [
+                cur_speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
+                for i in range(len(cur_workers))
+                if wn[i]
+            ]
+            w_wall = max(walls, default=0.0)
+            tot_wall += w_wall
+            t_start += w_wall + SYNC_OVERHEAD_S
+            waves_out.append((wn, wd))
+            wave_rosters.append((cur_workers, cur_speeds))
+            done |= wd
+            rem -= wd
 
-            if rem:
-                continue
-
+        if rem and not fallback:
+            return None
+        if fallback:
+            score = 0.0  # No comparison is needed if the grid was exhausted.
+            extra_merge = rem
+            meta = {"mode": "cp_first_fallback", "budget_s": budget}
+        else:
             sync = len(waves_out) * SYNC_OVERHEAD_S
             _, _, mw_tot = _sim_4cpu(extra_merge | base_merge_set, deps, cpu)
-            extra_mw = max(0.0, mw_tot - base_mw)
-            score = tot_wall + sync + extra_mw
-            if best is None or score < best[0]:
-                meta_cand: dict = {
-                    "mode": "cp_first_autotune",
-                    "budget_s": budget,
-                    "md1": md1,
-                    "md": md,
-                    "est_rem_score_s": round(score, 1),
-                }
-                if rejoin_map:
-                    meta_cand["silo_rejoin"] = dict(rejoin_map)
-                    meta_cand["_wave_rosters"] = wave_rosters
-                best = (
-                    score,
-                    waves_out,
-                    extra_merge,
-                    meta_cand,
-                )
+            score = tot_wall + sync + max(0.0, mw_tot - base_mw)
+            meta = {
+                "mode": "cp_first_autotune",
+                "budget_s": budget,
+                "md1": md1,
+                "md": md,
+                "est_rem_score_s": round(score, 1),
+            }
+        if rejoin_map:
+            meta["silo_rejoin"] = rejoin_map
+            meta["_wave_rosters"] = wave_rosters
+        return score, waves_out, extra_merge, meta
 
-    if best is not None:
-        _, waves_out, extra_merge, meta = best
-        return waves_out, extra_merge, meta
-
-    rem = set(rem0)
-    done = set(done0)
-    waves_out = []
-    for wi in range(start_wave, max_waves):
-        if not rem:
-            break
-        b = 1e9 if wi == max_waves - 1 else round(90.0 * avg_s, 1)
-        wn, wd = _pack_wave_cp_first(
-            rem, done, speeds, deps, rdeps, cpu, rcp, budget=b, max_dup=80.0
-        )
-        waves_out.append((wn, wd))
-        done |= wd
-        rem -= wd
-    return waves_out, rem, {"mode": "cp_first_fallback", "budget_s": round(90.0 * avg_s, 1)}
+    best = None
+    for budget in budgets:
+        candidate = pack_budget(budget)
+        if candidate is not None and (best is None or candidate[0] < best[0]):
+            best = candidate
+    if best is None:
+        best = pack_budget(fallback_b, fallback=True)
+        assert best is not None
+    _, waves_out, extra_merge, meta = best
+    return waves_out, extra_merge, meta
 
 
 def _assemble_plan(
@@ -2011,12 +2023,12 @@ def compute_plan(
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
         rem_wave_cpu = math.fsum(cpu[m] for m in rem0)
         assigned = _assign_silo_workers(
-            worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
+            worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu, w0_done
         )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:
             silo_records.append(
-                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu, w0_done)
             )
             silo_worker_set.add(silo_w)
         rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
@@ -2256,12 +2268,13 @@ def rebalance_plan(
             ]
         else:
             assigned = _assign_silo_workers(
-                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu
+                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu,
+                w0_owned,
             )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:
             silo_records.append(
-                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu, w0_owned)
             )
             silo_worker_set.add(silo_w)
         rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
@@ -2368,8 +2381,14 @@ def verify_plan(
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
             this_silo.add(m)
-        silo_allowed = this_silo | w0_set
-        for m in this_silo:
+        shared = set(s.get("shared_inputs", ()))
+        if shared:
+            if (not all(m.startswith("TauCeti.") for m in shared)
+                    or not shared.issubset(set().union(*wave_mods))
+                    or shared != _closure(this_silo, deps) - this_silo - w0_set):
+                raise AssertionError(f"Invalid shared inputs for {sid}: {sorted(shared)[:5]}")
+        silo_allowed = this_silo | w0_set | shared
+        for m in this_silo | shared:
             if not deps[m].issubset(silo_allowed):
                 bad = deps[m] - silo_allowed
                 raise AssertionError(
@@ -2535,15 +2554,19 @@ def _github_api_json(
     retries: int = 5,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
     quota_wait_s: float = 1200.0,
+    network_wait_s: float = 300.0,
 ) -> tuple[dict, int | None]:
     """GET JSON from GitHub REST API with ETag (304 = 0 quota) and rate-limit backoff.
 
     All runs of the repository share one hourly quota. Once it is spent, wait for
-    it to reset, for up to ``quota_wait_s``, without using up the retries.
+    it to reset, for up to ``quota_wait_s``, without using up the retries. Connection
+    failures and timeouts are retried for up to ``network_wait_s`` in the same way, since
+    one worker giving up fails the whole build.
     """
     last_err: Exception | None = None
     attempt = 0
     quota_deadline = time.monotonic() + quota_wait_s
+    network_deadline = time.monotonic() + network_wait_s
     while attempt < retries:
         headers = _api_headers(token)
         if etag_cache is not None and url in etag_cache:
@@ -2588,6 +2611,10 @@ def _github_api_json(
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
         except Exception as exc:
             last_err = exc
+            if isinstance(exc, OSError) and time.monotonic() < network_deadline:
+                print(f"::warning::GitHub API request failed for {url}: {exc}; retrying", flush=True)
+                time.sleep(random.uniform(2.0, 5.0))
+                continue
             if attempt + 1 < retries:
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
         attempt += 1
@@ -2701,6 +2728,107 @@ def _check_worker_failures(
         page += 1
     if failed:
         raise RuntimeError(f"Sibling worker job(s) failed: {', '.join(failed)}")
+
+
+# Jobs of this account that GitHub runs at once, as observed, and the jobs a cold build needs together.
+RUNNER_LIMIT = 40
+COLD_BUILD_JOBS = 19
+
+
+def _run_order(run: dict) -> tuple[int, int]:
+    """Pushes to main go first, then the order in which the runs were created."""
+    main = run.get("event") == "push" and run.get("head_branch") == "main"
+    return (0 if main else 1, int(run["id"]))
+
+
+def _runner_demand(jobs: list[dict]) -> tuple[bool, int]:
+    """Whether a run has passed its plan, and how many runners it still needs."""
+    plan = next((j for j in jobs if j.get("name") == "Lean plan"), None)
+    if plan is None or plan.get("status") != "completed":
+        return False, COLD_BUILD_JOBS
+    if plan.get("conclusion") == "success" and not any(
+        str(j.get("name", "")).startswith("Lean worker") for j in jobs
+    ):
+        # GitHub has not yet created the jobs that follow the plan.
+        return True, COLD_BUILD_JOBS
+    return True, sum(j.get("status") != "completed" for j in jobs)
+
+
+def may_start_build(
+    run_id: int,
+    runs: list[dict],
+    jobs_of: Callable[[int], list[dict]],
+    limit: int = RUNNER_LIMIT,
+) -> bool:
+    """Whether the runners can hold this cold build beside those with an earlier turn.
+
+    ``runs`` are the unfinished runs of the workflow. ``jobs_of`` costs a request,
+    so it is asked only until the answer is known.
+    """
+    me = next((r for r in runs if int(r["id"]) == run_id), None)
+    if me is None:
+        return True
+    others = sorted((r for r in runs if int(r["id"]) != run_id), key=_run_order)
+    # Every other run may hold a runner for its plan or its Python tests.
+    room = limit - COLD_BUILD_JOBS - len(others)
+    needed = 0
+    for run in others:
+        ahead = _run_order(run) < _run_order(me)
+        if not ahead and _run_order(me)[0] != 0:
+            break
+        started, demand = _runner_demand(jobs_of(int(run["id"])))
+        if not ahead and not started:
+            continue  # it will wait for this build of main
+        needed += demand
+        if needed > max(room, 0):
+            return False
+    return True
+
+
+def wait_turn(*, timeout_s: float = 18000.0, poll_s: float = 60.0) -> float:
+    """Hold a cold build back until there are runners for all its workers.
+
+    A worker keeps its runner while it waits for its siblings, so several cold
+    builds that each have a few runners block one another until they time out.
+    Never fails: on an error or after ``timeout_s`` the build goes ahead.
+    """
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run_id = int(os.environ["GITHUB_RUN_ID"])
+    token = os.environ["GH_TOKEN"]
+    api = f"https://api.github.com/repos/{repo}/actions"
+    etag_cache: dict[str, tuple[str, dict]] = {}
+
+    def jobs_of(other: int) -> list[dict]:
+        data, _ = _github_api_json(
+            f"{api}/runs/{other}/jobs?per_page=100", token, etag_cache=etag_cache
+        )
+        return data.get("jobs", [])
+
+    t0 = time.monotonic()
+    while True:
+        try:
+            data, remaining = _github_api_json(
+                f"{api}/workflows/checks.yml/runs?per_page=100", token, etag_cache=etag_cache
+            )
+            runs = [r for r in data.get("workflow_runs", []) if r.get("status") != "completed"]
+            ready = may_start_build(run_id, runs, jobs_of)
+        except Exception as exc:  # noqa: BLE001
+            print(f"Could not read the build queue ({exc}); going ahead.", flush=True)
+            break
+        waited = time.monotonic() - t0
+        if ready or waited >= timeout_s:
+            break
+        me = next(r for r in runs if int(r["id"]) == run_id)
+        ahead = sum(_run_order(r) < _run_order(me) for r in runs)
+        print(f"Waiting for runners after {waited:.0f}s; {ahead} earlier runs.", flush=True)
+        # All waiting builds share one hourly quota, and those far back have longest to wait.
+        delay = poll_s * min(1 + ahead, 5)
+        if remaining is not None and remaining < 300:
+            delay = max(delay, 300.0)
+        time.sleep(delay + random.uniform(0.0, 5.0))
+    waited = time.monotonic() - t0
+    print(f"Starting the build after waiting {waited:.0f}s.", flush=True)
+    return waited
 
 
 def _expected_artifacts(
@@ -3197,6 +3325,9 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--timeout", type=int, default=1500)
     p_wait.add_argument("--poll", type=float, default=2.5)
 
+    p_turn = sub.add_parser("wait-turn", help="Wait until there are runners for a cold build")
+    p_turn.add_argument("--timeout", type=float, default=18000.0)
+
     p_unpack = sub.add_parser(
         "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"
     )
@@ -3390,6 +3521,10 @@ def main(argv: list[str] | None = None) -> int:
             timeout_s=args.timeout,
             poll_s=args.poll,
         )
+        return 0
+
+    if args.cmd == "wait-turn":
+        wait_turn(timeout_s=args.timeout)
         return 0
 
     if args.cmd == "unpack-wave":

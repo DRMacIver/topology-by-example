@@ -1,0 +1,27 @@
+problem_id: TBE-OP-2191
+resolution: consistent
+side: consistent
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesAdditive.op2191
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH there is an additive real function with connected,
+  countable dense homogeneous graph meeting every closed plane set
+  with uncountable horizontal projection. It is discontinuous. This
+  establishes the affirmative consistency direction of Heath's
+  question in Fitzpatrick and Zhou, Chapter 15, pp. 254–255 of Open
+  Problems in Topology. Preserve a solvable system of affine equations
+  for the function values, including additivity and invariance under
+  plane maps whose vertical slope is the derivative of the horizontal
+  map. Countability of analytic critical values leaves all but
+  countably many inputs free at each proper stage. Match a pair of
+  countable dense subsets by small successive analytic changes,
+  excluding finite linear obstructions and preserving earlier matches.
+  The final union has a solution by finite character. The matching
+  maps are homeomorphisms, with no requirement of additivity. The
+  ZFC question remains open here.

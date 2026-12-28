@@ -1,0 +1,77 @@
+\documentclass[10pt,oneside,openany]{memoir}
+\input{generated/meta}
+\input{../../preamble}
+% Expand the rows directly inside tabular, before the following booktabs rule.
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+
+\newcommand{\smallhead}[1]{\textsf{\small\bfseries\color{linknavy}#1}}
+\newcommand{\law}[2]{\href{https://topologybyexample.com/theorems/#1.html}{#2}}
+\newcommand{\spacepage}[2]{\href{https://topologybyexample.com/spaces/#1.html}{#2}}
+
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.6cm}
+{\large\sffamily\color{accentteal} Topology by Example \quad / \quad Work in Progress\par}
+\vspace{1.8cm}
+{\Huge\bfseries \MonographTitle\par}
+\vspace{.65cm}
+{\Large\itshape \MonographSubtitle\par}
+\vspace{2.3cm}
+
+\begin{tikzpicture}[x=1.65cm,y=1.25cm]
+\foreach \x/\lab in {0/p,1/q,2/r,3/s,4/t} {
+  \draw[linknavy,very thick] (\x,0) -- (\x,2.85);
+  \foreach \h in {0,.36,.72,1.08,1.44,1.8,2.16,2.52} {
+    \fill[linknavy] (\x,\h) circle (2.5pt);
+  }
+  \fill[accentteal] (\x,2.85) circle (4pt);
+  \node[linknavy] at (\x,-.34) {$\lab$};
+}
+\foreach \x/\h/\y in {0/.72/1,2/.72/1,2/1.44/3,4/1.44/3} {
+  \draw[amber,thick] (\x,\h) -- (\y,2.85);
+  \fill[amber] (\x,\h) circle (3pt);
+}
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large Twenty properties of arbitrary topological spaces\par}
+\vspace{.3cm}
+{\sffamily\color{accentteal} \TotalProfiles\ combinations realised in ZFC\par}
+\vfill
+Version \MonographVersion\quad\textbullet\quad\MonographDate
+\end{center}
+\end{titlingpage}
+\hypersetup{pageanchor=true}
+
+\settocdepth{section}
+\tableofcontents*
+\vfill
+\begingroup\small
+\noindent This unnumbered draft was written by Codex (OpenAI's AI model)
+under the direction of David R.\ MacIver. The project uses Lean~4 to check
+the mathematical claims underlying the constructions and implications.
+The tables are computed separately from these claims. The prose and
+the code have not been reviewed line by line by a human.
+
+\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+Prose licensed under CC BY 4.0. Code licensed under Apache 2.0.
+Material derived from $\pi$-Base is credited under CC BY 4.0.
+\par\endgroup
+
+\mainmatter
+\input{chapters/questions}
+\input{chapters/order}
+\input{chapters/examples}
+\appendix
+\input{chapters/atlas}
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+\end{document}

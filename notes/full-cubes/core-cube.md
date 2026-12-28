@@ -1,6 +1,11 @@
 # The 21 common properties form a full cube in ZFC
 
-Status: informal, 2026-12-22, not in Lean. A separate agent rederived it. It found one false step (the cut points) and some smaller gaps, and gave repairs, which are included here.
+The theorem is now proved by [CoreCube.full](../../lean/TopologyByExample/Theorems/CoreCube/Cube.lean).
+The [formal construction](../deferred-proofs/core-cube.md) even gives path-connected
+$T_0$ witnesses and allows an arbitrary integer Euler characteristic in place
+of the zero test. It takes a different route for several of the ingredients.
+
+The original argument below dates from 2026-12-22. A separate agent rederived it. It found one false step (the cut points) and some smaller gaps, and gave repairs, which are included here.
 The two larger repairs, the whisker in section 1 and the lemma on G*, were then checked from scratch by another agent and found correct.
 
 **Theorem (ZFC).** Every one of the 2²¹ sign patterns on the 21 properties common to the [saved 42-sets](bounds/projection42.json) has a space.
@@ -110,4 +115,4 @@ Homeomorphisms preserve ≤ and k, so h(g w) = h(g) w for w ∈ W, and by densit
 The space above is connected with a cut point. To have none, take its disjoint sum with a rigid space Y' from section 2, with J = [0,2], all topological properties true, and sets S_{d,i} different from all those of the first summand. A disconnected space has no cut point by definition.
 All the properties pass to the sum, or fail in it, as required: Y' is σ-compact and second countable, contractible (take F a point), and adds 1 to the Euler characteristic, which F in the first summand corrects. If S holds, points of Y' are fixed by the swaps; if it fails, 1 still has trivial stabiliser. ∎
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

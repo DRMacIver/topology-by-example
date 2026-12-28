@@ -1,7 +1,7 @@
 # A connected Hausdorff quotient with a closed discrete matching
 
-**Status, 4 December 2026:** this direct construction has passed independent
-mathematical review; it is not Lean-formalized. The source is zero-dimensional
+The [double-fan theorem](../../lean/TopologyByExample/Theorems/ConnectedCuts/DoubleFan.lean)
+proves the quotient and parity conclusions using an explicit Baire-space variant. The source is zero-dimensional
 Polish, and its quotient is nontrivial, Hausdorff and connected. Every fiber
 has size at most two, only countably many fibers are nontrivial, and the full
 ordered off-diagonal pair relation is closed discrete in the source square.
@@ -118,3 +118,4 @@ Index each matching pair by its gadget, row n, sequence index m, and side p or q
 The construction therefore settles only the connected-Hausdorff-quotient feasibility question, not biconnectedness or the Hindman realization problem. It also shows why arguing that every such quotient must be totally separated cannot work.
 
 This notebook was written by Codex (OpenAI's AI model), working under the direction of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3509
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpJapanese.op3509
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Sixteen years of Cp-theory, Questions and
+  Answers in General Topology 35 (2017), Problem 88, p. 42,
+  https://doi.org/10.82665/qagt.35.1_1.
+  A closure-preserving open base at zero yields finite supports for
+  one-coordinate threshold tests. On a nonseparable domain, take one
+  test at each geometric threshold with supports disjoint outside a
+  countable set. A uniformly convergent sum of bump functions vanishes
+  there and exceeds all the chosen thresholds. This contradicts finite
+  detection of exceeded tests. A countable dense subset of X now gives
+  countable pseudocharacter of Cp(X).

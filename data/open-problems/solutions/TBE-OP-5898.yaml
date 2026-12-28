@@ -1,18 +1,72 @@
 problem_id: TBE-OP-5898
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5898"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
-  TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable excludes
-  every such space, so the nonexistence is consistent (half award); whether such a space can exist
-  is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5898"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
+      TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable excludes
+      every such space, so the nonexistence is consistent (half award); whether such a space can exist
+      is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5898_of_cohen_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
+    points: 120
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      A space satisfies the countable chain condition (ccc) if every family of disjoint
+      nonempty open sets is countable. It has countable tightness if every point in the
+      closure of a set A is in the closure of a countable subset of A. A convergent sequence
+      is nontrivial if its terms are distinct.
+
+      Work in the model obtained by adding ℵ₂ Cohen reals to a model of V = L. It has a
+      Souslin tree, which gives a Suslin double arrow Z. This is a compact ordered space
+      that is zero-dimensional, first countable and ccc but not separable. The model also
+      has the space F of branches constructed by Deklan Webster for TBE-OP-5935. It is an
+      infinite compact, zero-dimensional and hereditarily separable space without nontrivial
+      convergent sequences. Both spaces have at most 𝔠 points.
+
+      The first step replaces every point p of Z by a copy of F, a construction called a
+      resolution. Choose decreasing clopen neighbourhoods U₀ ⊇ U₁ ⊇ … forming a base at p,
+      and distinct points t₀, t₁, … of F. A point q ≠ p gets the label tₙ at p, where n is
+      least with q outside Uₙ. A neighbourhood of (p, t) is given by a neighbourhood U of p
+      and a neighbourhood V of t. It consists of the points (p, s) with s in V and all
+      points over those q ≠ p in U whose label at p is in V. The resulting space is compact,
+      Hausdorff and zero-dimensional.
+
+      Suppose that a sequence converges to (p, t). Give a point (p, s) of the copy of F at p
+      the label s. The labels of the terms converge to t in F, so they are eventually equal
+      to t. But points over q ≠ p do not have label t once q is close enough to p. So the
+      sequence is eventually equal to (p, t).
+
+      The resolution has countable tightness. If (p, t) is in the closure of A, then for
+      each n countably many points of A over Uₙ have labels with t in their closure.
+      Together these points have (p, t) in their closure.
+
+      The resolution need not be ccc. By compactness it has a minimal closed subset K that
+      still maps onto Z. By minimality, every nonempty open subset of K contains all points
+      of K over some nonempty open subset of Z. Disjoint open subsets of K give disjoint
+      open subsets of Z in this way, so K is ccc. It is not separable because Z is not.
+
+      The example is K × F. It is ccc because F is separable, and not separable because it
+      maps onto K. A product of two compact Hausdorff spaces with countable tightness has
+      countable tightness. By a theorem of Katětov, if the product were completely normal
+      then F would be perfectly normal, hence first countable and sequentially compact. This
+      is impossible for an infinite space without nontrivial convergent sequences.

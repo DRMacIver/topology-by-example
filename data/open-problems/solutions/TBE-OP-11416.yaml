@@ -1,0 +1,40 @@
+problem_id: TBE-OP-11416
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiagonalSelections.doubled
+points: 10
+notes: >-
+  Yes, in ZFC. The line with doubled rationals has all three properties. It even fails
+  countable metacompactness.
+
+  A space has a Gδ-diagonal if the diagonal is a countable intersection of open subsets of
+  the square. A k-cover is a family of proper open sets such that every compact set lies in
+  one member. A space is k-Rothberger if from each sequence of k-covers one can choose one
+  member of each so that the chosen sets form a k-cover. A space is metacompact if every
+  open cover has an open refinement in which each point lies in only finitely many members,
+  and countably metacompact if this holds for countable open covers.
+
+  The space consists of the real line, with its usual topology as an open subspace, and a
+  second copy q′ of each rational q. The basic neighbourhoods of q′ consist of q′ and an
+  open interval about q with q itself removed.
+
+  For the Gδ-diagonal, send each point to its real coordinate. This map is continuous, so
+  the pairs of points with the same coordinate form a Gδ set in the square. Apart from the
+  diagonal it contains only the pairs (q, q′) and (q′, q). These are countably many closed
+  points of the square, and removing them leaves the diagonal.
+
+  For the k-Rothberger property, list the rationals as q₀, q₁, … and let Kₙ be the interval
+  [−n, n] together with q₀′, …, qₙ′. Each Kₙ is compact. The doubled points form a closed
+  discrete set, so a compact set contains only finitely many of them, and its coordinates
+  are bounded. It therefore lies in some Kₙ. Choosing from the n-th k-cover a member that
+  contains Kₙ gives a k-cover.
+
+  Suppose the space were countably metacompact. The closed sets Fₙ = {qₖ′ : k ≥ n} decrease
+  and have empty intersection, so there would be open sets Gₙ containing Fₙ whose
+  intersection is also empty. The set Gₙ contains a punctured interval about qₖ for every k
+  ≥ n, so its real points form a dense open subset of the line. By the Baire category
+  theorem some real number lies in every Gₙ, a contradiction.

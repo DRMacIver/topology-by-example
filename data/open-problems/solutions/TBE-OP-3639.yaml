@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3639
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.PearlTopologyProceedings2.sierpinskiCurve_openlyHomogeneous
+side: proved
+points: 60
+notes: >-
+  Continuous open self-surjections act transitively on the ternary
+  Sierpiński carpet. The proof uses back-and-forth matching of holes,
+  a limit of approximations on perforated squares and ternary folds.
+  Prajs, Fund. Math. 158 (1998), Theorem 23 and Corollary 24,
+  pp. 37–38, gives Seaquist's stronger monotone open homogeneity.
+  The maps constructed here are only claimed to be open surjections.

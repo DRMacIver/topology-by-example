@@ -57,7 +57,19 @@ and [Nice efficient presentations for all small simple groups and their covers](
 - The alternative 27-point candidate `749cf4fa210b` collapses to a two-dimensional
   simplicial complex with a small-cancellation presentation. Asphericity completes row
   `00000011000001000000100100100101`. The candidate has 101 comparable pairs, compared
-  with 103 for the previous 27-point witness.
+  with 103 for the previous 27-point witness. For the exact order,
+  `PresentationModel.Case749cf4fa.aspherical` checks this coordinate by deleting four
+  comparisons. The inclusion has contractible lower fibres. The smaller order
+  has 97 comparable pairs and 70 triangles, so its Euler characteristic is zero.
+  The two relators say that one generator commutes with each of the other two.
+  They satisfy C(4) and T(4), and `Case749cf4fa.product` identifies the original
+  fundamental group with the direct product of the integers and a free group of rank two.
+  In fact `Case749cf4fa.row` and `row_aux` prove the same 32 coordinates for both
+  orders. Principal ideal and filter sizes, followed by comparisons with the points
+  already distinguished, force every automorphism to be the identity. Both orders
+  admit the same fixed-point-free map onto a four-point crown. Each relator has
+  zero exponent sums, so the presentation calculation gives free integral homology
+  of ranks three and two in degrees one and two. Higher homology vanishes.
 - A second 27-point candidate `2e5e1768c625` also collapses to dimension two. Its
   simplified presentation has relators `abAB` and `AbaBcBC`, with uppercase letters
   denoting inverses. After attaching the first relation, the second attaching loop is
@@ -74,6 +86,9 @@ and [Nice efficient presentations for all small simple groups and their covers](
   Klein-bottle complex along an infinite cyclic subgroup. A Nielsen change exposes the
   two injective attaching maps. The replay resolves asphericity and torsion-freeness.
   Lean checks the presentation's isomorphism with the amalgam and its torsion-freeness.
+  `PresentationHomology.Examples.pending2f2da69a_aspherical` also checks asphericity
+  on the exact poset. Its 52 vertices, 212 edges and 160 triangles give the required
+  Euler characteristic zero.
 - The 69-point sample `2137f244` has a fundamental group that is the direct product of
   the binary icosahedral group and a cyclic group of order eighteen. Lean checks the
   changes of generators, order 2160, and the resulting failure of asphericity on the
@@ -88,7 +103,14 @@ and [Nice efficient presentations for all small simple groups and their covers](
   fixed-point-free map on core `02d4159672`. A dependency slice reduced the trace from
   5,066 to 4,815 probes. `FiniteT0ReductionPendingFPPWtw02d` checks the compressed
   trace in Lean and proves the fixed-point property on the same exact code.
-  The six other fixed-point certificates and five other Tietze certificates still need Lean replay.
+  A common proof now covers all forty choices of a contracted edge on the four
+  crowns in the first wing. It proves the [fixed-point property](../deferred-proofs/higman-fixed.md),
+  computes the [fundamental group](../deferred-proofs/higman-groups.md) and gives the
+  [Euler obstruction](../deferred-proofs/higman-obstruction.md) for each resulting order.
+  The tables for `816a326bc5` and `02d4159672` are isomorphic to contractions 11 and 28.
+  The other five historical codes have yet to be identified with particular contractions.
+  The five other fixed-point certificates and five other Tietze certificates still need
+  Lean replay, unless those codes are identified with members of this family.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
@@ -129,11 +151,12 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Inference from the complete list of allowed rows | `FiniteT0ReductionRowInference` proves that filtering by established literals retains the realised row, and that agreement of all filtered rows certifies a coordinate. |
 | Fixed-point-free maps | `FiniteT0ReductionFixedPointSAT` proves that the one-image, incomparable-image and cover constraints are satisfiable exactly when the poset fails the fixed-point property. This is the constraint system before SAT auxiliary variables. Individual solver answers still need certificates. |
 | Relator product | `FiniteT0ReductionRelatorProduct` checks equality of normal closures under multiplication by a conjugate of another relator or its inverse. The homotopy of presentation complexes and the sphere-summand inference remain proof obligations. |
+| Dropped relations | `Theorems.PresentationConsequences` proves the Euler inequality for any finite presentation of the group of an aspherical finite T₀ space of dimension at most two. A redundant relator at matching Euler characteristic rules out asphericity. When the Fox boundary is injective, higher group homology vanishes above degree two and the Euler equality characterises asphericity in this dimension. This also handles free groups and a trivial single relator. |
 | Homology and Euler obstructions | `FiniteT0ReductionAsphericalHomology` compares regular universal covers via group homology. It proves the homology obstruction and equality of Euler numbers for finite T₀ aspherical models with the same fundamental group. Individual comparisons still need the fundamental-group isomorphism and the known model's properties. |
 | Aspherical gluing | `FiniteT0ReductionAsphericalGluing` combines the union and wedge criteria with the formalized Hurewicz theorem. It also proves that a directed open cover by aspherical spaces gives an aspherical space. |
 | HNN torsion-freeness | `FiniteT0ReductionHNNTorsion` proves by cyclic reduction and Britton's lemma that an HNN extension of a torsion-free group is torsion-free. Its application to a concrete presentation needs the HNN identification. |
 | Infinitude from finite-cover data | `FiniteT0ReductionGroupCover` verifies permutation actions with integral weights for eight historical presentation-level decisions. The witness generator can be justified by checking its output. |
-| Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the exact historical presentation. The general one-relator test and the bridge back to the sampled poset remain obligations. |
+| Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the historical presentation. `PresentationHomology.Examples.gersten_torsionFree` proves torsion-freeness of that group. `gersten_aspherical` applies to a connected finite T₀ space of dimension at most two with that group and Euler characteristic zero. The original poset code is still needed to check these hypotheses on the sample. |
 | Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. `FiniteT0ReductionCyclicCosetTable` checks the finite-index premise, computes the exact index when supplied with a matching transitive action, and relates the index and generator order to the group order. `FiniteT0ReductionPendingDihedral` checks index two, infinitude, torsion, and failure of asphericity on the exact 37-point historical sample `6d1493be`. `FiniteT0ReductionPendingCyclicIndex` and `FiniteT0ReductionPendingCyclicIndex128` check the index and torsion argument for the historical presentations `c1dac3dc` and `5be7b4b2`. Their companion `Space` modules check the identifications with the exact 65- and 73-point posets and deduce failure of asphericity. |
 | Simplicial collapses | `FiniteT0ReductionCollapse` proves homotopy equivalence for a finite collapse sequence. The graph endpoint and the two examples from the earlier pilot are checked in `FiniteT0ReductionCollapseGraph` and `FiniteT0ReductionCollapseExamples`. |
 | Free abelian subgroup obstruction | `FiniteT0ReductionTorusObstruction` rules out asphericity when the specialization dimension is below the rank of a free abelian subgroup. `FiniteT0ReductionGroupHexagonalSpace` applies it to the exact 65-point sample. |
@@ -143,13 +166,17 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Pruning the fixed-point search domains | `FiniteT0ReductionFixedPointPruning` proves that arc propagation and exclusion of an image whose forced assignment produces an empty domain both preserve all fixed-point-free monotone maps. It deduces the fixed-point property when any resulting domain is empty. |
 | Cover contractions | `FiniteT0ReductionQuillen` and `FiniteT0ReductionQuillenCertificates` prove the fibre criterion for lower ideals or upper filters, with a checked 29-to-28-point contraction in `FiniteT0ReductionQuillenExample`. |
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
-| Second group homology | `PartialResolution` and `DeckHomology` prove the epimorphism, and `FiniteT0ReductionAsphericalHomology` applies it to two spaces with the same fundamental group when one is aspherical. The rank calculation from a presentation differential is checked over a field. The cellular comparison still has to identify the differential with the actual homology. |
-| Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality and its uniform face and vertex degree form. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
+| Second group homology | `Theorems.PresentationHomology` constructs the first two maps of a free resolution directly from a presentation. After taking coinvariants the exponent matrix has cokernel H₁ and its kernel surjects onto H₂. The resulting asphericity obstructions for finite T₀ spaces include the Betti bound over fields and the generator bound over ℤ, including torsion. |
+| Fox derivatives | `Theorems.PresentationAsphericity` proves stable finiteness of the integral group ring by an integer trace argument. Injectivity of the Fox boundary implies torsion-freeness. For a path-connected finite T₀ space of dimension at most two with the given fundamental group and Euler characteristic equal to that of the presentation, `Presents.aspherical` deduces asphericity by comparison with the universal cover. |
+| One-relator presentations | `Theorems.OneRelator` proves the Freiheitssatz, the order of a root, and injectivity of the Fox boundary for a nonpower relator. For a nontrivial relator the finite proper-power test decides torsion-freeness. It also decides asphericity for a connected finite T₀ space of dimension at most two with that group and the matching Euler characteristic. The exact word `BBAABabaa` and seven other single-word tests are checked. The example applies to any matching space, as the test supplies no poset code. |
+| Weight test | `Theorems.PresentationIdentities` turns an identity among relators into a closed spherical diagram and cancels opposite faces, so the Fox boundary is injective when there is no nonempty reduced diagram. `Theorems.PresentationWeights` deduces injectivity from the corner-weight test, with finite certificates by potentials or two-colourings, and checks the four-relator comparison presentation. The corner-weight Euler inequality is in `FiniteT0ReductionWeightCurvature`. |
+| Small cancellation | `Theorems.SmallCancellation` proves injectivity of the Fox boundary for nonempty cyclically reduced relators satisfying C(p) and T(q) with 2p + 2q ≤ pq. Pieces are compared at indexed positions, so proper powers and relators repeated up to cyclic permutation and inversion fail C(2). It applies to the two commutators used for `749cf4fa210b`. Asphericity of a given finite space of dimension at most two still needs its fundamental group and Euler number. |
+| Two-relator presentations | `Theorems.PresentationPeaks` gives a test by shifted leading occurrences for injectivity of the Fox boundary and applies it to six presentations. `Theorems.PresentationModel` computes the fundamental group and Euler characteristic of a finite model of any finite presentation with nonempty words. It identifies the exact 84-point sample `917c0b5b` with such a model and proves it aspherical. |
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 
-The next proof work includes small-cancellation and one-relator asphericity, geometric
-presentation changes, and the links from replay evidence to specific Lean declarations.
+The next proof work includes geometric presentation changes and the links
+from replay evidence to specific Lean declarations.
 Computationally resolved rows remain distinct from kernel-checked row certificates.
 
 [hatcher]: https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html

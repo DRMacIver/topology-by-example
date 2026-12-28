@@ -1,0 +1,18 @@
+id: 2026-12-27-drmaciver-powers-ordinal-patches-and-common-properties
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-0851-859ed9c8a
+head_snapshot: 2026-12-27-1157-4d80321ab
+delta_bits_mature: 0.016195
+points: 48
+commit: "4d80321ab"
+notes: >-
+  David R. MacIver directed all the work between the two measurements
+  (Codex), merged in #2015. It covers #2000, #2006, #2007 and #2010 to
+  #2013, including thresholds for uncountable powers, common properties
+  realised in ZFC, compact ordinal patches and weak powers of metrizable
+  groups. The counting method did not change.

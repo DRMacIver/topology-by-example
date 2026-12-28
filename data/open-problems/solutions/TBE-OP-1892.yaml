@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1892
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpProjective.op1892
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, A Cp-Theory Problem Book, vol. 1,
+  Problem 4.2.8, p. 449, after A. V. Arhangel'skii. Projective
+  completeness gives pseudocompleteness by the full countable
+  projection criterion proved here. Nest members of the successive
+  π-bases inside prescribed dense open sets to obtain Baireness.

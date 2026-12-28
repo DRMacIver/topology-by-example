@@ -1,5 +1,8 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.CountableDeletion.Moore.not_sigmaCompact
 ---
-Whether this space satisfies [σ-compact](../../properties/sigma-compact.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+Every [compact subset is countable](results/compact-subsets.md).
+Countably many such subsets cannot cover a space of
+[cardinality $\aleph_1$](cardinality-aleph-one.md). $\blacksquare$

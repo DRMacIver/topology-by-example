@@ -1,15 +1,36 @@
 problem_id: TBE-OP-4911
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op4911
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 30
-notes: >-
-  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
-  The one-point compactification is completely normal, satisfies the countable chain
-  condition and is not perfectly normal.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op4911
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 30
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      The one-point compactification is completely normal, satisfies the countable chain
+      condition and is not perfectly normal.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CccIncidence.op4911
+    forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+    notes: >-
+      A countable support iteration of length ω₂ combines Mathias forcing with two
+      simultaneous forcings adapted from Eisworth, Nyikos and Shelah's Gently killing
+      S-spaces. It gives a power gap, a large splitting number, a dichotomy for countable
+      columns and discrete sets for incidence tables with convergent neighbourhoods.
+      Projecting a right-separated sequence to a compact image of weight at most ℵ₁ then
+      shows that every ccc completely normal compact Hausdorff space is hereditarily
+      Lindelöf and hence perfectly normal. Todorčević (Forcing with a coherent Souslin tree,
+      Theorem 10.6) obtained the same conclusion from PFA(S), hence from a supercompact
+      cardinal, which is not needed here.
+    points: 30

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2030
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.kuperbergContractibleCurveHasUnstablePoint
+points: 60
+notes: >-
+  The contractible curve is a dendroid by the circle extension and
+  lifting argument. In any dendroid, use Deklan Webster's solution of
+  TBE-OP-0058 to retract onto a finite tree with small fibres. Trimming
+  the terminal arcs by a second small retraction leaves only points
+  lying strictly between two points on an arc, so the composite misses
+  all endpoints of the original dendroid simultaneously. Such endpoints
+  exist by the maximal-chain argument. This proves instability for
+  ordinary approximating maps. It does not assert a small homotopy.

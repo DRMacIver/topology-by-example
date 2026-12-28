@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2704
+resolution: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.compactPoint2704
+points: 60
+notes: >-
+  On a locally compact Hausdorff space, a winning k-Markov strategy for K in
+  Gruenhage's compact-point game forces σ-metacompactness and can be reduced
+  to a winning 1-Markov strategy. For a noncompact space use a fixed legal
+  play as a supply of fillers. After each designated point play k fillers.
+  The round, the visible filler list and the finite set of filler indices
+  excluded by all earlier replies give a countable set of codes. For each
+  code one compact-valued map of the next designated point bounds the
+  replies to the whole block. This gives both the memory reduction and a
+  neighbourhood condition trapping each point in a single such map. Choosing
+  centres in countable batches closed under finite covers of the compact
+  responses yields the required σ-point-finite open refinement. This proves
+  the Markov part of Clontz's Questions 1.6 and 1.7 in ZFC for Hausdorff
+  spaces. The tactical part (TBE-OP-2249) stays open.

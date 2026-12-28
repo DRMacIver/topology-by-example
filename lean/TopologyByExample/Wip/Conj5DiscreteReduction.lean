@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5PolishRefinement
-public import TopologyByExample.Wip.Conj5CounterexampleObstruction
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5CounterexampleObstruction
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 
 /-!

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2838
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OpenI0.proved
+points: 60
+notes: >-
+  Every I₀ set of integers admits absolutely summable interpolation on any nonempty
+  open part of the circle. See Graham and Hare, Colloq. Math. 127 (2012), §2.3,
+  p. 5, citing Graham, Hare and Ramsey (2009). The restatement and the abstracts
+  of the original article and corrigendum were checked. The proof here uses a
+  separate Baire argument, gluing finitely many character approximations and
+  iterating on the residual.

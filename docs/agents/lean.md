@@ -280,6 +280,15 @@ to avoid accidentally regressing either number.
      (excluding `.lake`, `Textbooks`, and `Wip`). The plan, worker outputs and download
      patterns share the planning job's attempt prefix. A full rerun can assign different
      modules to a worker, so the REST client also filters artifacts by this prefix.
+     Do not rerun a failed worker on its own (`gh run rerun --failed`): it measures its
+     speed again, so its rebalanced share can differ from what the other workers built.
+     Use a full rerun. If every worker passed, rerunning only the merge job is safe.
+   - **Turns (`wait-turn`, the last step of `lean-plan`)**: a worker holds its runner while it waits
+     for its siblings, so several cold builds at once can each get a few runners and time out together
+     (2026-12-27). A cold build therefore starts its workers only when the runners can hold them beside
+     the builds ahead of it: pushes to `main` first, then the oldest run. A pull request opened in a
+     burst can show "Lean plan" as running for a long time; it is waiting. If the queue cannot be read,
+     or after five hours, the build goes ahead.
    - **Wave 0 speed calibration & adaptive rebalancing**: workers boot once, mount the SquashFS
      deps image, and build Wave 0 (`20s` budget, zero duplication) to measure live per-VM speed
      ratios (GitHub runners vary ~0.72x–1.38x). After syncing Waves 0, 1, and 2, every worker and
@@ -351,6 +360,9 @@ etc.):
      `OpenProblems/Resolved/ExternalOAI.lean`, `OpenProblems/Resolved/ExternalVaught.lean`, and
      `Theorems/Consolidated/ExternalHilbertSmith.lean`) so the silos stay off the main wave barriers
      and `extra_merge` stays tiny.
+   - The libraries under `lean/ComplexDynamics` are not a silo: the main library imports them, so the
+     waves build them. `TauCetiPlane` also imports some `TauCeti` modules. The waves own and upload
+     those, and `silo-0` builds its own copy (`shared_inputs` in `tools/lean_ci_shards.py`).
 7. **Handle Lean 4 `module` visibility (`import all`) when splitting files.**
    This library uses Lean 4's `module` system. `import all Foo` exposes `private` declarations
    defined directly in `Foo`, **not** `private` declarations moved into a `public import`ed submodule
@@ -371,6 +383,8 @@ etc.):
    - After large Lean additions or refactors, refresh `tools/lean_ci_timings.json` from a clean CI
      log if shard balance drifts, and always run `uv run pytest -n 0 tests/test_lean_ci_shards.py`
      after changing any sharder or workflow logic.
+   - In a long proof, give a slow `nlinarith` the facts it needs with `nlinarith only [...]`. Without
+     `only` it tries the product of every pair of facts in scope, which can take ten seconds or more.
 
 ### Integrating solved open problems into the main theory
 

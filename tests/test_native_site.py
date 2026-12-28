@@ -1120,7 +1120,7 @@ def _assert_examples_match(site, theorems, root, *, include_studies=True, table=
         return 0
     compared = 0
     for tid in theorems:
-        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring).__html__())
+        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring[:views.EXAMPLE_LIMIT]).__html__())
                 for sid, occurring in site.theorem_witnessed(tid)]
         got = [(sid, count, items.__html__()) for sid, count, items in table.witnessed(tid, root)]
         assert got == want, tid
@@ -1199,8 +1199,9 @@ def test_cardinal_rows_match_macro(tmp_path):
     from dataclasses import replace
     from types import SimpleNamespace as Stand
 
-    from topology_by_example.cardinals import FUNCTIONS
+    from topology_by_example.cardinals import DOMAINS, FUNCTIONS
     from topology_by_example.site import views
+    from topology_by_example.site.cardinals import CardinalTables
 
     site = _conditional_site(tmp_path)
     sid = next(iter(site.c.spaces))
@@ -1214,18 +1215,25 @@ def test_cardinal_rows_match_macro(tmp_path):
                       results=tuple(rnd.sample(["Card.a_le_b", "Card.<odd>&name", "Other.thing"], rnd.randint(0, 3))))
         return Stand(label=lambda key, k=k: f"ℵ₀ ≤ {key} < 2^𝔠 & {k}", domain=rnd.choice(["", "t1"]), proof=trail)
 
-    keys = ["weight", "density", "odd<key>"]
+    keys = ["weight", "density", "odd<key>", *DOMAINS]
     site.cardinals = Stand(
-        functions={"weight": replace(FUNCTIONS["weight"], name="Weight & more"), "density": FUNCTIONS["density"]},
-        symbols={"weight": "w", "density": "d", "odd<key>": "<o>"}, ch=set(), witness={(sid, "density")},
-        used={(sid, "t1")}, explanations={"Card.a_le_b": "a ≤ b <c>"})
+        functions={**FUNCTIONS, "weight": replace(FUNCTIONS["weight"], name="Weight & more")},
+        symbols={**dict.fromkeys(DOMAINS, "f"), "weight": "w", "density": "d", "odd<key>": "<o>"},
+        ch=set(), witness={(sid, "density")}, domain_labels=CardinalTables.domain_labels,
+        used={(sid, p) for p in DOMAINS.values()}, explanations={"Card.a_le_b": "a ≤ b <c>"})
     for root in ("../", ""):
         macro = views.macros(site, "_cardinal_macros.html", root)
         for a in ("", f"m-{sid}-"):
             for raw in (None, Stand(values={"weight": None, "density": 3, "odd<key>": "x<y"})):
                 for k in keys * 4:
                     v = value(k)
-                    assert views._cardinal_row(site, sid, a, k, v, raw, root) == str(macro.value_row(sid, a, k, v, raw))
+                    html = views._cardinal_row(site, sid, a, k, v, raw, root)
+                    assert html == str(macro.value_row(sid, a, k, v, raw))
+                    if v.domain and k in DOMAINS:
+                        label = CardinalTables.domain_labels[DOMAINS[k]]
+                        assert f'href="#{a}p-{DOMAINS[k]}">Fails {label}</a>' in html
+                    else:
+                        assert ">Fails " not in html
 
 
 def test_axiom_uses_match_the_search_of_the_model(tmp_path):

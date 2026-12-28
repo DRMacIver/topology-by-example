@@ -1,4 +1,4 @@
-"""The certificates that no recorded property extends the sixty orbit 34-cubes."""
+"""The certificates that no formerly counted property extends the sixty orbit 34-cubes."""
 
 import json
 from pathlib import Path
@@ -19,7 +19,26 @@ def certificate():
 
 @pytest.mark.integration
 def test_no_property_extends_the_cubes(real_content, certificate):
+    scope = maximal_cubes.scope(real_content)
+    assert len(scope) == 312 and scope <= real_content.properties.keys()
+    assert len(scope - real_content.counted_properties.keys()) == 39
+    assert {"k-analytic", "nodec"}.isdisjoint(scope)
     assert maximal_cubes.check(real_content, certificate) == []
+
+
+@pytest.mark.integration
+def test_additional_coordinates(real_content):
+    # This supplement concerns properties that were never in the certificate's scope.
+    family = maximal_cubes.cubes() + maximal_cubes.weight_cubes() + maximal_cubes.tight_cubes(weight=True)
+    supplement = json.loads(maximal_cubes.EXPANSION.read_text())
+    rules = maximal_cubes.theorems(real_content)
+    assert all(set(entry["theorems"]) <= rules.keys() for entry in supplement)
+    extra = set(maximal_cubes.EXPANSION.with_name("properties.txt").read_text().split()) | {"k-analytic"}
+    assert extra.isdisjoint(maximal_cubes.scope(real_content))
+    left = maximal_cubes.check(real_content, supplement, family, coordinates=extra)
+    gaps = {"almost-p-space", "compact-sets-countable", "contains-cantor-set", "countable-type",
+            "pointwise-countable-type", "quasi-regular", "small-diagonal"}
+    assert set(left) == {(q, p) for q in family for p in gaps}
 
 
 @pytest.mark.integration

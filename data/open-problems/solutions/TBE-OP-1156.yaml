@@ -1,0 +1,31 @@
+problem_id: TBE-OP-1156
+resolution: literature_resolution
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ordinalTail1156
+points: 60
+notes: >-
+  In the Boolean group of subsets of ω₂ with an extra endpoint, use
+  countable membership tests and generate by final segments starting
+  strictly before the endpoint. The cover by the sets testing a positive
+  ordinary coordinate and the set testing a negative endpoint has no
+  countable subfamily with dense union. Each bounded set of cuts generates
+  a subgroup contained in a Lindelöf subgroup. If a continuous real map
+  detected changes beyond every cut, truncation would give ω₁ pairs
+  with disjoint disagreement intervals, all inside one such Lindelöf
+  subgroup. There the map depends on countably many coordinates, a
+  contradiction. Thus the map factors through a countable discrete
+  group of coordinate patterns. This disproves the implication in ZFC.
+  This is Pearl L24's second question on printed page 35 (PDF page 41).
+  For this family real factorisability does imply countability of locally
+  finite families of nonempty open sets. The argument does not decide
+  the first question in general. The negative answer is already in the
+  literature. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Example 8.6.16, pp. 557–558, give for every cardinal
+  τ > ℵ₁ an ℝ-factorizable P-group of size τ which is not weakly Lindelöf,
+  namely the elements of even support in a σ-product of two-point groups
+  with countable tests. The group and the argument formalised here are
+  different.

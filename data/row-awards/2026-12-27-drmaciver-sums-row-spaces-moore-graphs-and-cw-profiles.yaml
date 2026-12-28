@@ -1,0 +1,19 @@
+id: 2026-12-27-drmaciver-sums-row-spaces-moore-graphs-and-cw-profiles
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-2305-150eec6c6
+head_snapshot: 2026-12-27-0851-859ed9c8a
+delta_bits_mature: 0.197131
+points: 591
+commit: "859ed9c8a"
+notes: >-
+  David R. MacIver directed all the work between the two measurements
+  (Codex), merged in #1984 and #1993. It covers #1977 to #1983, #1985,
+  #1987 to #1991, #1994, #2003 and #2005, including new spaces, compact CW
+  profiles and implications between properties. The snapshot for #1984 was
+  not published, so one award covers both merges. The counting method did not
+  change.

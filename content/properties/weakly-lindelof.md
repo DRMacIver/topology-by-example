@@ -1,7 +1,7 @@
 ---
 name: Weakly Lindelöf
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000062
 lean: TopologyByExample.WeaklyLindelofSpace X

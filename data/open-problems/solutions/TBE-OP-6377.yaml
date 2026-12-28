@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6377
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitaryWords.op6377
+points: 120
+notes: >-
+  Use finitary permutations of a word and projective transformations over the algebraic
+  numbers. Points with equal projective coordinate whose words agree after merging letters
+  zero and one have intersecting neighbourhoods but are distinguished by regular opens.
+  The marked ultrafilter forces dense agreement of each homeomorphism with a single group
+  element. Every element fixes a point, and translation by one has infinite order. Inverse
+  images of a distinguished point escape a fixed neighbourhood along an ultrafilter on
+  transformations converging to the identity in the compact-open topology.

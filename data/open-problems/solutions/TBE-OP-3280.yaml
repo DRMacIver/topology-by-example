@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3280
+resolution: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.sigmaGroup3280
+points: 60
+notes: >-
+  Every topological group embedding as a space into a Σ-product of
+  first-countable spaces has a point-countable π-base. No separation
+  assumption on the factors or on the group is needed. Thin finite
+  tests at the identity to a Δ-system with constant root labels.
+  For each scale, reserve disjoint petals forcing an open mark reachable
+  at that scale. At singular local character combine smaller regular
+  blocks using disjoint coordinate sets and local intersection for
+  uncountable cofinality, or countably many disjoint open layers for
+  countable cofinality. Disjoint refinements of the marks give a
+  π-base. This answers the group clause of Problem 58 in ZFC.

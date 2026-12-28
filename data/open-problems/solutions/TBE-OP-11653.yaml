@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11653
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AffineProfile.op11653
+points: 120
+notes: >-
+  Give the affine line over the rationals a connected Hausdorff topology whose full
+  homeomorphism group is the doubly transitive affine group. This is the same witness as
+  TBE-OP-6383. The group is countable because two images determine an affine map, and infinite
+  because it contains every translation.

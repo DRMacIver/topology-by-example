@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2575
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnSequenceSolution.op2575
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+notes: >-
+  With 𝔡 = ℵ₁, take the collectionwise Hausdorff Moore space with
+  private sequences and compact columns obtained from a dominating
+  list. The columns and the individual tips constitute a discrete
+  family of compact sets. Disjoint open expansions would separate
+  the union of the columns from the tips, forcing an eventual bound
+  on all the heights. This gives the consistency direction only.
+  ZFC existence remains open.

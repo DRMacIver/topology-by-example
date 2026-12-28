@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11245
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11245
+notes: >-
+  Use a path with three vertices for each ranked cut of TBE-OP-0622.
+  Its extreme vertex opens have disjoint closures since no face contains
+  both extremes. If two opposite patches can only disagree at one
+  coordinate of minimal rank, prescribe a face meeting both labels to
+  rule out that possibility whenever such a face exists. Then prescribe
+  the middle vertex, which can be joined to every face. This removes
+  the coordinate from consideration, allowing the rank induction to
+  proceed. The same construction answers TBE-OP-11252.
+points: 60

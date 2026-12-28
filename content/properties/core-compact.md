@@ -1,7 +1,7 @@
 ---
 name: Core-compact
 aliases: [exponentiable]
-role: secondary
+role: main
 lean: TopologyByExample.CoreCompactSpace X
 lean_invariant: TopologyByExample.Homeomorph.coreCompactSpace_iff
 forms:

@@ -35,6 +35,26 @@ their text is not reproduced.
 
 ## Third-party material
 
+- **Quadratic complex dynamics** in [lean/ComplexDynamics/](lean/ComplexDynamics/).
+  The [port notes](lean/ComplexDynamics/README.md) record the source revisions,
+  licence files, proof dependencies, adaptations and the parts developed here.
+  All four code bases use Apache-2.0.
+  - [Kaarel Kurik](https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296)
+    supplied the local connectivity proof. The port splits large modules,
+    narrows imports, updates Lean and Mathlib proofs and exposes extra tuning
+    data. The extraction of estimates in
+    [LocalConnectivity.lean](lean/TopologyByExample/Spaces/Mandelbrot/LocalConnectivity.lean)
+    also adapts his code.
+  - [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c)
+    supplies analysis and plane topology. We share existing modules with the
+    Hilbert–Smith proof, change import paths, reconcile APIs and add lemmas.
+  - The analysis and quasiconformal files of
+    [Ziang Li and Yusheng Luo](https://github.com/will1491/no-wandering-domains/tree/0a6497b0cc9ed39a6a705bf013449635894b56d0)
+    and the [Carleson project](https://github.com/fpvandoorn/carleson/tree/v4.33.0)
+    come via Kurik's port. We adjust analysis, measure theory, imports and
+    elaboration for this repository's pin.
+  The port was made by Codex (OpenAI's AI model) under the direction of David R. MacIver.
+
 - [UltraconnectedSupports.lean](lean/TopologyByExample/Spaces/UltraconnectedSupports.lean)
   adapts the finite-point collapse argument from Evgenii Pavlov's
   [solution of TBE-OP-6956](lean/TopologyByExample/OpenProblems/Resolved/MultiCataloguePart04.lean)
@@ -279,3 +299,15 @@ Vinicius de Oliveira Rodrigues authorised use of the accompanying Lean developme
 under Apache-2.0. He obtained the original proof by prompting Astra 6.3.
 `lean/TopologyByExample/Theorems/Katowice.lean` combines the supplied modules,
 ports them to the pinned Mathlib, and adapts the discrete topology arguments.
+
+## Submetrizable para-Lindelöf Dowker space
+
+Zhongshu Li adapted his own [Lean development](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/90450c46ea960b17e85f564ebf727fd0f4b87ae4)
+(Apache-2.0, originally contributed to Our Goldbach, with Codex assistance).
+`OpenProblems/Resolved/DowkerConstruction.lean` combines the shared parts of
+`BookProblem492` and `BookProblem502` with the layered construction from
+`RealParaDowker`, omitting the separate examples and porting the proof to the
+pinned Mathlib. `DowkerWatson.lean` applies this project's product criterion
+and catalogue definitions. The [source notices](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/blob/90450c46ea960b17e85f564ebf727fd0f4b87ae4/NOTICE)
+credit The Formal Conjectures Authors for the earlier problem statements and
+David R. MacIver and contributors for the Balogh developments consulted.

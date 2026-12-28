@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0087
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.polCellLikeMapTwoDimOntoInfiniteDim
+side: proved
+points: 540
+notes: >-
+  The two inverse limits give a cell-like map with source dimension at most two and
+  arbitrarily large lower bounds on the target dimension. A compactified sum and
+  a square summand give exact dimension two and an infinite-dimensional target.
+  The proof includes the Hilbert cube contractions of the fibres. This reconstructs
+  the Dydak–Walsh result with the resolution step using Dranishnikov's survey
+  and Miller's papers. The full Dydak–Walsh paper was unavailable. See
+  notes/deferred-proofs/cell-like-map.md for the argument and sources.

@@ -194,6 +194,7 @@ _UNICODE_MAP = {
     "\U0001d51f": r"$\mathfrak{b}$",
     "\U0001d531": r"$\mathfrak{t}$",
     "\u25c7": r"$\diamondsuit$",
+    "\u21a5": r"$\uparrow$",
     "\u2113": r"$\ell$",
 }
 _TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _UNICODE_MAP.items()})

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1997
+resolution: disproved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp1997
+points: 60
+notes: >-
+  Every continuous action of a σ-compact Polish group, in particular of the
+  integers, on a Polish space satisfies the strong dichotomy. For locally
+  compact groups this is classical (Effros 1965; see Solecki, Theorem 2.8
+  and p. 494) and is proved here directly. Translation of the integers on
+  their one-point compactification has a dense open orbit and a fixed point.
+  This refutes the implication with the transitivity requirement printed by
+  Solecki and recorded here. In issue #46 Lucas Wiman suggested this example
+  and proved in Lean that the additive group of the reals fails the same
+  requirement, leaving the dichotomy unproved. No published answer to the
+  question was found. Solecki counts locally compact groups among the
+  Glimm–Effros groups, so the printed definition probably differs from the
+  one intended. Hjorth's original definition has not been checked, and this
+  proof concerns only the stated version.

@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 from random import Random
 
+import yaml
 from pysat.solvers import Glucose4
 
 from topology_by_example.content import load_content
@@ -26,8 +27,11 @@ TIGHT_CERTIFICATE = DIRECTORY / "tight-maximality.json"
 SWITCHES = frozenset({"homeomorphism-fixed-point-property", "euler-characteristic-zero"})
 CH = frozenset({"ch"})
 PFA = frozenset({"pfa", "continuum-aleph-two"})
-#: Never counted in the bounds, so not a candidate coordinate.
-OUTSIDE = frozenset({"k-analytic"})
+#: The certificate concerns the properties counted before the December 2026 retirement.
+HISTORY = DIRECTORY.parents[1] / "data/bounds-history"
+RETIRED = frozenset((HISTORY / "retired.txt").read_text().split())
+ORIGINAL = RETIRED | frozenset(yaml.safe_load((HISTORY / "properties.yaml").read_text())["initial"])
+EXPANSION = DIRECTORY.parent / "property-expansion/cube-exclusions.json"
 
 
 def cubes():
@@ -91,11 +95,16 @@ def refuted(clauses, row):
 
 def scope(content):
     """The possible coordinates, including those later dropped from the bounds."""
-    return content.properties.keys() - OUTSIDE
+    if missing := ORIGINAL - content.properties.keys():
+        raise ValueError(f"missing historical coordinates: {sorted(missing)}")
+    return ORIGINAL
 
 
-def check(content, certificate, family=None):
+def check(content, certificate, family=None, *, coordinates=None):
     """Return the additions, indexed by cube and property, left by the certificate."""
+    coordinates = scope(content) if coordinates is None else set(coordinates)
+    if missing := coordinates - content.properties.keys():
+        raise ValueError(f"unknown coordinates: {sorted(missing)}")
     contexts = [theorems(content, axioms) for axioms in (CH, PFA)]
     for entry in certificate:
         known = next((c for c in contexts if c.keys() >= set(entry["theorems"])), None)
@@ -112,7 +121,7 @@ def check(content, certificate, family=None):
                 raise ValueError(f"excluded signs inside a full cube: {entry['forbidden']}")
             if len(outside) == 1:
                 done |= outside
-        left.extend((q, p) for p in sorted(scope(content) - q - done))
+        left.extend((q, p) for p in sorted(coordinates - q - done))
     return left
 
 

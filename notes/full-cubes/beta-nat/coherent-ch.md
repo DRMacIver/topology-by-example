@@ -1,6 +1,6 @@
 # Under CH, a coherent space for the βℕ route, with infinitely many orbits
 
-Status: paper proof under CH, 2026-12-22, not in Lean. A separate agent rederived every claim and found the theorem correct after small repairs, which are included. This neither builds nor excludes [space (b)](README.md).
+Under CH, see the [Lean results](../../deferred-proofs/beta-cubes.md) for the construction and its marked product. A separate agent rederived every claim and found the theorem correct after small repairs, which are included. This neither builds nor excludes [space (b)](README.md).
 
 Conventions. ↑x is the intersection of all neighbourhoods of x. *Coherent*: the intersection of two compact saturated sets is compact.
 
@@ -83,3 +83,4 @@ Uncountable D makes α₄ fail at (n,D,s) when |D| ≥ 𝔟, and without CH coun
 - *Baire, countable π-character.* Λ ∪ {e} is a dense set of isolated points, and e is in every neighbourhood of every point that is not a leaf.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

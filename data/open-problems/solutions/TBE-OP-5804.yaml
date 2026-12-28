@@ -1,19 +1,57 @@
 problem_id: TBE-OP-5804
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5804"
-forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under diamond for stationary
-  systems, the theorem
-  TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5804"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under diamond for stationary
+      systems, the theorem
+      TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.LadderCones.op5804_of_ladderPrinciple
+    forcing_declaration: TopologyByExample.LadderCones.ladderPrincipleConsistentWithZFC
+    points: 120
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under diamond for stationary systems, the statement is
+      independent of ZFC.
+
+      An Eberlein compactum is a compact Hausdorff space that embeds in some c₀(Γ) with the
+      pointwise topology. A space is scattered if every nonempty subset has an isolated
+      point, and completely normal if every subspace is normal.
+
+      The ladder principle, a combinatorial statement that holds in a forcing extension,
+      yields a locally compact, completely normal space that is not paracompact. Deklan
+      Webster constructed it for TBE-OP-5800 and showed that its one-point compactification
+      K is a completely normal Eberlein compactum. The proof gives a family of clopen
+      subsets of K that separates points and is point-finite, meaning that each point lies
+      in only finitely many members.
+
+      Such a family makes a compact space scattered. Given a nonempty set S, compactness
+      gives a maximal subfamily whose intersection meets the closure of S. This subfamily is
+      finite, so its intersection is open. By maximality, all points of the closure of S in
+      this intersection lie in the same members of the family, so there is only one such
+      point. It belongs to S and is isolated in S.
+
+      To raise the weight, take the disjoint sum of K and the one-point compactification of
+      a discrete space of cardinality 2^𝔠. The second summand has 2^𝔠 isolated points, so
+      its weight is greater than 𝔠. It is scattered, Eberlein and hereditarily paracompact,
+      so the sum has all the required properties, and K supplies the nonparacompact
+      subspace.

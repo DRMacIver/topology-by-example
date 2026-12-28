@@ -80,3 +80,25 @@ name = "Glasner"
 srcDir = "Farhangi"
 globs = ["Glasner.+", "Katznelson.+", "NilBohr.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+# The parameter-plane libraries are built from source, with Mathlib pinned above.
+# Only the modules used by the catalogue and their dependencies are required.
+[[lean_lib]]
+name = "TauCetiPlane"
+srcDir = "ComplexDynamics"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "NoWanderingDomains"
+srcDir = "ComplexDynamics"
+leanOptions = { weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "Carleson"
+srcDir = "ComplexDynamics"
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "MLC"
+srcDir = "ComplexDynamics"
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }

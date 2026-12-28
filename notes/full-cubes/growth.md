@@ -1815,10 +1815,11 @@ using the circle tower. The count at that point was **6,708,789,280**
 assignments on the fixed projection. With the additional weak local
 simple connectivity signs, replaying the same family without the
 dyadic chain gave **6,708,789,312**. Adding the local and separation properties of
-the tower raises this to **6,710,099,968**. This counts each assignment once,
-even if several constructions work.
+the tower raised this to **6,710,099,968**. Knowing that the circle tower
+is $T_D$ increases the count to **6,714,425,344**. Each assignment counts
+once, even if several constructions work.
 
-To reproduce the 6,710,099,968 assignments, omit the dyadic supplier from a copy of
+To reproduce the 6,714,425,344 assignments, omit the dyadic supplier from a copy of
 the current input list.
 
 ~~~sh
@@ -3086,6 +3087,11 @@ With the six rounds of frontier results included at `3cc49d675`, the
 afterwards. The adaptive totals are **273,366,798,588** with Rust
 and **288,001,484,908** with C++ (72,000,371,227 before switches).
 
+The [product rules for $k$-networks](../../content/theorems/product-countable-k-network.md)
+settle further signs. The same 546 inputs give 517 terms. The fixed projection gives
+56,189,950,219 assignments before the switches, or **224,759,800,876** afterwards.
+Adaptive counting in Rust gives **274,400,585,684** including the switches.
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3178,10 +3184,68 @@ calculation gives 26,819,315,290 and 93,404,778,677 before switches,
 or **480,896,375,868** in total. The Rust adaptive total is
 **456,568,578,908**.
 
+With the $k$-network rules the split has 1,187 input signatures. There are
+305 terms on the negative side and 596 on the positive side. Adaptive counting
+in Rust gives **458,231,954,352** including the two switches.
+
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
 two earlier calculations with overlap in the doubled star test now gives
 12,076,670,976 and 18,559,775,488 respectively.
+
+### Replaying the closed extensions
+
+The [sequence properties of closed extensions](../../content/theorems/closed-extension-alpha-1.md)
+determine additional signs. In the [40-coordinate projection](covers/twin40.json)
+the changes come from the closed extensions of the Franklin compactum
+and of the open extension of Arens' space. There are now 1,730,224,128
+sets of changes and **6,920,896,512** outputs with both switches.
+
+Replaying the two doubled-star calculations gives the following totals.
+The overlap counts the outputs of the finer calculation after forgetting
+the extra cardinal bounds. In the second calculation, applying the
+[strong Choquet theorem](../../content/theorems/regular-countably-compact-implies-strongly-choquet.md)
+to the open extension of Novák's space raises the fine count by 688,128
+without changing the overlap.
+
+| Coarse | Fine | Overlap | Combined |
+| ---: | ---: | ---: | ---: |
+| 12,376,358,912 | 13,976,344,576 | 12,320,079,872 | 14,032,623,616 |
+| 19,353,612,288 | 22,350,839,296 | 19,319,696,128 | 22,384,755,456 |
+
+The [cardinality of an open extension](../../content/theorems/open-extension-cardinality-2-to-c.md)
+settles the strict bound $|X| < 2^{\mathfrak c}$ for seven more inputs.
+With the other signs above this adds 342,347,776 outputs to the first
+calculation after subtracting the overlap. The second calculation omits
+the strict bound and does not use these signs.
+
+The [101-coordinate calculation](covers/orbit101.json) now compresses
+546 inputs to 514 distinct terms. In the split by the H-space property,
+the 1,185 inputs give 303 terms on the negative side and 592 on the
+positive side.
+
+The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
+settles the signs of $\alpha_1$ and $\alpha_{1.5}$
+for $C_p([0,\omega_1])$ and several spaces built from it. Including
+these signs adds 2,342,912 outputs to each combined count above, which become
+14,034,966,528 and 22,387,098,368. In the
+[101-coordinate calculation](covers/orbit101.json) these two signs
+become neutral in three inputs, and the 546 inputs compress to
+512 distinct terms. In the split by the H-space property, seven inputs
+gain these signs. The 1,185 inputs give 301 terms on the negative side
+and 590 on the positive side.
+
+Combining the six rounds of frontier results with the library at
+`1d5a42e16b` gives 513 terms from 546 inputs. The fixed projection counts
+58,232,372,488 assignments before the switches and **232,929,489,952**
+afterwards. Adaptive counting gives **288,584,427,968** with Rust and
+**302,184,139,716** with C++.
+
+Splitting by the H-space property gives 302 negative and 591 positive
+terms from 1,185 inputs. The fixed projection counts 24,452,010,383
+and 77,610,520,463 assignments before switches, or **408,250,123,384**
+in total. Adaptive counting gives **484,288,731,496** with Rust and
+**505,686,484,344** with C++.
 
 ### A consistent obstruction found by growing another family
 

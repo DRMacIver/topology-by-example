@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8530
+resolution: proved
+side: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RankedTraces.op8530
+points: 10
+notes: >-
+  The space constructed in #2111 for TBE-OP-9558 is countable dense
+  homogeneous, hereditarily separable and not Lindelöf. This is a stronger
+  conclusion than the one needed for TBE-OP-9558.
+  The space is Hausdorff and fails regularity. Codex constructed it, and
+  Claude added the short deduction for this statement.

@@ -9,14 +9,14 @@ SAT enumeration. The [verification guide](docs/verification.md) explains what ea
 establishes — and what it does not.
 
 What began as a formalised counterexample catalogue has grown into a library, toolset, and
-research programme spanning **1,124 topological spaces** (plus **14 parameterised families**),
-**305 properties**, **5,482 theorems**, **13 Lean-backed LaTeX monographs**, an interactive
+research programme spanning **4,170 topological spaces** and **135 parameterised families**,
+**394 properties**, **33 cardinal functions**, **16,013 theorems**,
+[Lean-backed LaTeX monographs](monographs/), an interactive
 browser-based **first-order query engine** (`Find & query`), a **Journal** of standalone
 human-readable mathematical papers (`journal/`), a **countable-transitive-model forcing library**
 (15 models of ZFC, including Gödel's $L$, Laver, and Baumgartner's $\mathsf{PFA}$ model), a
-**cardinal-functions classification library**, a public **open-problems desk** (**11,188**
-formalised entries: **4,888** sourced from the topology literature and **6,289** classification-frontier
-conjectures, with **6,691** recorded resolutions), and **two experimental Tier-2 bulk textbook
+**cardinal-functions classification library**, a public **open-problems desk** with
+**11,693 formalised entries**, and **two experimental Tier-2 bulk textbook
 formalisations** (Engelking's *General Topology* Ch. 1–8 and 1,113 of Halbeisen's 1,898 items).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -153,6 +153,12 @@ deployment to the site (`monographs/README.md`):
   - ***[Homology and Networks](monographs/wip/homology-and-networks/)***: complete classification of
     20 homotopy, homology and countability properties, with ZFC examples for all 9,408 possible
     combinations.
+  - ***[Covers and Domains](monographs/wip/covers-and-domains/)***: complete classification of
+    20 covering, order and category properties of arbitrary spaces, with ZFC examples for all
+    3,336 possible combinations.
+  - ***[Sequences and Compact Covers](monographs/wip/sequences-and-k-covers/)***: complete classification of
+    20 sequence, covering-game, dimension and cozero-set properties of arbitrary spaces, with ZFC examples
+    for all 20,736 possible combinations.
 
 ### 2. The *Topology by Example* Journal (`journal/`)
 
@@ -168,10 +174,12 @@ can be read, checked, and built on without reading raw Lean code.
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **1,124 individual spaces** plus **14 parameterised families**, **305 properties**,
-  **5,482 theorems**, **24 constructions/operators**, **23 set-theoretic axioms** (with 16
-  certified joint-consistency regimes), **40 in-depth grid/monograph open questions**, and pinned
-  source differences against Steen & Seebach and π-Base.
+- The catalogue relates **394 properties** across **149 constructions**. The bounds use
+  **273 counted properties**. The others participate in deductions and queries before
+  projection onto the counted properties. See the [property and cardinal function guide](notes/property-expansion/research.md)
+  for examples and the [pair and triple audit](notes/property-expansion/coverage.md) for coverage.
+- The content also records set-theoretic axioms, joint consistency proofs, questions
+  about the classifications and pinned differences with Steen & Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);
   the published site shows **only Lean-verified formal results**. Derived values are never stored;
   the tooling deduces them with full derivations.
@@ -189,13 +197,12 @@ monograph-backed classifications (schema in [`content/README.md`](content/README
 A public, Lean-checked open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **11,188 formalised entries** across 10 domains, split across **4,888 literature-sourced open
-  problems** (4,807 literature + 81 literature-and-frontier), **6,289 classification-frontier
-  conjectures** generated from this project's own property tables, and **11 classification-study
+- The catalogue includes **4,933 literature-sourced problems** (4,852 literature + 81
+  literature-and-frontier), **6,289 classification-frontier conjectures**
+  generated from this project's own property tables, and **471 classification-study
   questions**, tracked in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **6,691 recorded resolutions** in `data/open-problems/solutions/` (**1,243** on
-  literature-sourced entries and **5,448** on frontier-mined/classification entries). Resolutions
+- The [solution records](data/open-problems/solutions/) distinguish partial and full answers. They
   include formalisations of known published results (`literature_resolution`), proofs and disproofs
   of the formalised statements, equivalences, and conditional/consistency certificates. Lean
   verifies the formal statement as written; it does not check novelty or guarantee that a

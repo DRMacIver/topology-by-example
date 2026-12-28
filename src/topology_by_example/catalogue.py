@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import subprocess
 from pathlib import Path
 import tempfile
@@ -162,8 +163,21 @@ def finite_sum_claims(c):
                     ["iff", c.properties[pid].lean, holds], "Iff.rfl")
     for name in ("realise_without_hfpp", "realise_with_hfpp",
                  "markedProfiles_eq_univ", "ncard_markedProfiles", "realise_marked_euler",
+                 "realise_euler_without_hfpp", "realise_unmarked_signed", "realise_marked_avoiding",
                  "realise_marked_signed", "realise_marked_euler_of_basis", "realise_group_profile"):
         yield declaration(namespace + name)
+    # The corrections in finite_sums._euler_cases are chosen by id.
+    carrier = {sid: f"({c.spaces[sid].lean['type']})"
+               for sid in ("one-point-space", "unit-interval", "sphere", "figure-eight")}
+    for label, space, value, name in (
+        ("one-point-space", carrier["one-point-space"], "1", "hasEuler_unit"),
+        ("unit-interval", carrier["unit-interval"], "1", "hasEuler_interval"),
+        ("figure-eight", carrier["figure-eight"], "(-1)", "hasEuler_figureEight"),
+        ("sphere-and-figure-eight", f"({carrier['sphere']} ⊕ {carrier['figure-eight']})", "1",
+         "hasEuler_sphere_figureEight"),
+    ):
+        yield claim(f"finite-sum/euler/{label}", [],
+                    f"{projection}HasEuler {space} {value}", projection + name)
     for pid, meaning in (
         ("empty-space-property", "IsEmpty X"),
         ("subsingleton", "Subsingleton X"),
@@ -390,7 +404,6 @@ def facts(c):
 
 
 def families(c):
-    import re
 
     for f in c.families.values():
         if not f.lean:
@@ -511,12 +524,16 @@ def crosswalk(cw):
 
 EXPRESSIONS = {
     "aleph2": "Cardinal.aleph 2",
+    "alephOmega": "Cardinal.aleph Ordinal.omega0",
+    "alephOmegaSucc": "Order.succ (Cardinal.aleph Ordinal.omega0)",
     "doublePower": "2 ^ ((2 : Cardinal) ^ 𝔠)",
     "doublePowerOne": "2 ^ ((2 : Cardinal) ^ ℵ₁)",
     "succC": "Order.succ 𝔠",
     "cofContinuum": "(𝔠 : Cardinal.{0}).ord.cof",
     "logPower": cf.STANDARD + "logPower",
     "sepCountable": cf.STANDARD + "countableSeparation ℝ",
+    "tower": "TopologyByExample.towerNumber",
+    "bounding": cf.CHARACTERISTICS + "boundingNumber",
     "boundingStar": cf.STANDARD + "boundingStar",
     "densityZeroCof": cf.STANDARD + "densityZeroCof",
     "ordinalFanCof": cf.STANDARD + "ordinalFanCof",
@@ -530,6 +547,11 @@ EXPRESSIONS = {
 
 
 def endpoint(key, subject="X"):
+    if key.startswith("2^"):
+        return ["apply", ["apply", "HPow.hPow", ["cardinal", "2"]], endpoint(key[2:], subject)]
+    if match := re.fullmatch(r"max\((\w+),(\w+)\)", key):
+        a, b = match.groups()
+        return ["apply", ["apply", "max", endpoint(a, subject)], endpoint(b, subject)]
     if key in cf.CONSTANTS:
         return ["cardinal", EXPRESSIONS.get(key, cf.CONSTANTS[key])]
     return ["apply", "Cardinal.mk" if key == "size" else cf.NS + key, subject]
@@ -542,16 +564,11 @@ def order(c):
             vs.append(["inst", "domain", c.properties[b.domain].lean])
         relation = [b.op, endpoint(b.left), endpoint(b.right)]
         yield claim(pid, vs, ["iff", relation, c.properties[pid].lean], b.proof)
-    for r in cf.RULES:
+    for r in (*cf.RULES, *cf.MAX_RULES, *cf.POWER_RULES):
         fixed = bool({r.left, r.right}.intersection(cf.FIXED))
         vs = spaces(level="Type" if fixed else "Type u")
-        if r.guard == "closed-discrete-continuum":
-            vs.append(["hyp", "h", c.properties[r.guard].lean])
-        else:
-            vs.extend(
-                ["inst", f"guard{i}", c.properties[g].lean]
-                for i, g in enumerate(r.guards)
-            )
+        vs.extend(premise(f"guard{i}", c.properties[g.removeprefix("~")].lean,
+                          value=not g.startswith("~")) for i, g in enumerate(r.guards))
         vs.extend(
             ["hyp", f"h{i}", ["≤", endpoint(a), endpoint(b)]]
             for i, (a, b) in enumerate(r.needs)
@@ -564,6 +581,8 @@ def order(c):
             cf.NS + r.theorem,
             args or ["X"],
         )
+    for lo, hi, theorem in cf.ALEPH_BOUNDS:
+        yield claim(f"{lo}/{hi}", [], ["<", endpoint(lo), endpoint(hi)], theorem)
     for k, (lo, hi, lower, upper) in cf.INTERVALS.items():
         yield claim(k, [], ["≤", endpoint(lo), endpoint(k)], lower)
         yield claim(
@@ -573,14 +592,21 @@ def order(c):
             upper,
             ["_"] if k == "cofContinuum" else [],
         )
+    yield from computation_claims(c)
+
+
+def computation_claims(c):
+    """Check the direct cardinal computations in each space's hypothesis context."""
     for sid, items in cf.read_computations(c).items():
         ty = c.spaces[sid].lean["type"]
+        assumptions = required(c, sid)
         for a, op, b, proof in items:
             yield claim(
                 f"{sid}/{a}/{b}",
-                required(c, sid),
+                assumptions,
                 [op, endpoint(a, ty), endpoint(b, ty)],
                 proof,
+                [v[1] for v in assumptions],
             )
     for sid, entry in cf.finite_profiles(c).items():
         goal = ["apply", cf.NS + "Unfloored.Profile", c.spaces[sid].lean["type"]]

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2793
+resolution: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.sigmaStability2793
+points: 60
+notes: >-
+  In the stated product every continuous map to a second countable
+  Tychonoff space is locally constant in the P-space variable uniformly
+  over the other factor. Lindelöfness gives countably many slices.
+  Each image of a slice has a countable network if it admits a
+  continuous injection into a second countable Hausdorff space,
+  by pairing the proper projection of its closed presentation with
+  that map. The countable union supplies a network for the whole
+  image, proving ω-stability without using the group operations.

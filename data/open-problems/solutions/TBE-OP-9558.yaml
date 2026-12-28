@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9558
+resolution: proved
+side: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RankedTraces.op9558
+points: 10
+notes: >-
+  Place a Cantor set in the real line so that distinct real analytic
+  diffeomorphic copies have finite intersection. Refine this set by
+  opening initial segments of a grading onto the countable ordinals.
+  Transport its closed sets to every analytic copy. The resulting
+  topology preserves density and analytic matching, and hereditary
+  separability lifts from the trace. The trace embeds as a closed
+  non-Lindelöf subspace. This answers the stated question in ZFC.
+  The resulting space is Hausdorff and fails regularity.

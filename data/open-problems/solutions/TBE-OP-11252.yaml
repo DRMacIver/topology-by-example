@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11252
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.op11252
+notes: >-
+  Extend the ranked cuts of TBE-OP-0622 to all integer translates.
+  Choose a maximal filter F preserving independence of the translated
+  coordinates taken together. A set is large when every translate of
+  it belongs to F. A nonlarge set has a translate cut by the old blocking
+  argument. For a large set the chosen face can be realized
+  in the frame of its own translate, using joint independence to prescribe
+  the other required vertices. Thus the nondegenerate connected sets form a
+  filter and all integer translations are homeomorphisms.
+points: 60

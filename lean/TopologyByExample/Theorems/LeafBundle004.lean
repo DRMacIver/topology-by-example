@@ -348,7 +348,9 @@ private theorem read_label (D : Set X) {f : X → X} (hf : IsEmbedding f) (p : D
 
 variable [TorontoSpace X] [Infinite X]
 
-private theorem count (D : Set X) (hd : #D < #X) (hc : #(D → X) ≤ #X) :
+/-- If there are fewer functions on the test set than subsets of the space,
+fewer than a full set of closure labels can occur. -/
+theorem few_of_function_bound (D : Set X) (hd : #D < #X) (hc : #(D → X) < 2 ^ #X) :
     #(range (label D)) < #X := by
   classical
   apply mk_range_le.lt_of_ne
@@ -406,9 +408,9 @@ private theorem count (D : Set X) (hd : #D < #X) (hc : #(D → X) ≤ #X) :
     ext z
     rw [mark s,mark t]
     simp_rw [read_label D (hf s) _ (hp s),read_label D (hf t) _ (hp t),he]
-  have h := (mk_le_of_injective hi).trans hc
+  have h := (mk_le_of_injective hi).trans_lt hc
   rw [mk_set] at h
-  exact (Cardinal.cantor _).not_ge h
+  exact h.false
 
 /-- Under GCH there are fewer labels over a small set than points. -/
 theorem few (h : Cardinals.GCH.{u}) {D : Set X} (hd : #D < #X) :
@@ -423,7 +425,8 @@ theorem few (h : Cardinals.GCH.{u}) {D : Set X} (hd : #D < #X) :
     rw [mk_set,mk_set] at hm
     exact hb hm
   have ht : 2 ^ #D ≤ #X := by rw [h _ hi]; exact Order.succ_le_of_lt hd
-  apply count D hd
+  apply few_of_function_bound D hd
+  apply lt_of_le_of_lt _ (Cardinal.cantor _)
   rw [mk_arrow,lift_id,lift_id]
   rcases ht.eq_or_lt with he|he
   · rw [← he,← Cardinal.power_mul,Cardinal.mul_eq_self hi]

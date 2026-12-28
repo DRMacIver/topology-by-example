@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3967
+resolution: consistent
+side: consistent_not
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.thinBranch3967
+forcing_declaration: TopologyByExample.Forcing.ThinBranch.consistent
+points: 30
+notes: >-
+  A countably closed forcing gives a sparse family of countable
+  subsets of an infinite alphabet I, with more members than letters.
+  Enumerate its members as branches and take the Boolean group generated
+  by finite and selected infinite initial chains with countable coordinate
+  tests. This is a Lindelöf Hausdorff P-group. It condenses onto a subspace
+  of a binary cube of weight |I|, whereas the discrete branch subspace
+  forces network weight greater than |I|. The identity homomorphism
+  therefore witnesses failure of |I|-stability. This supplies the negative
+  consistency direction. A resolution in ZFC remains open here.

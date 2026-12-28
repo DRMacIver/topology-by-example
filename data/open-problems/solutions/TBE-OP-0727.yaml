@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0727
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WeissCantor.op0727
+side: consistent_not
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 90
+notes: >-
+  Weiss's negative consistency direction for metrizable spaces. In the constructible
+  universe weak approachability at successors of singular cardinals of countable
+  cofinality gives a simultaneous two-colouring of all Cantor copies in any
+  Hausdorff space. This leaves the positive consistency direction unanswered.

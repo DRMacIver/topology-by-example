@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1822
+resolution: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.determiningCover1822
+points: 60
+notes: >-
+  The Michael line is paracompact, Hausdorff and first countable.
+  The rational points, the isolated irrational points and the irrational
+  points with each rational adjoined in turn form a countable determining
+  cover by metrizable subspaces. At each rational the traces on the
+  rationals and on the corresponding one-point enlargement of the
+  irrationals together test openness. The rationals form a closed
+  non-Gδ set, ruling out metrizability of the line.

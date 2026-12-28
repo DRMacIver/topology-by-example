@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0430
+resolution: disproved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealPoint.lindelof_counterexample
+notes: >-
+  Let I be the non-D Lindelöf ideal of ranked supports based on
+  Tsaban's construction (arXiv:2609.08039v4, section 4). Adjoin
+  a point to the discrete set of admitted labels, using complements
+  of members of I as neighbourhoods. This gives a Tychonoff space X.
+  The pointwise function space with any second countable target is
+  Lindelöf by countable selection of finite coordinate tests. For
+  the real target it is therefore normal and contains I as the closed
+  subspace of binary functions vanishing at the added point. This
+  refutes the Lindelöf version in ZFC with the same X as TBE-OP-2276.

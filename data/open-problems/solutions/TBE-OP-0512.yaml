@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0512
+resolution: disproved
+date: "2026-12-23"
+contributor: "Conrad Conrad"
+github: "dscmbblte"
+agent: "Claude Code"
+model: "Claude Fable 5.2"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KuratowskiComposants.disproved"
+notes: >-
+  An inverse limit of intervals whose bonding maps collapse the two outer quarters to a point and
+  walk outwards through nested maximal intervals on the middle half. The points marked at
+  infinitely many levels form a dense G_delta set meeting every proper subcontinuum in at most one
+  point, so the continuum is indecomposable and the saturation of the part of that set in an open
+  set is a Borel union of composants (by Lusin-Souslin) that is neither meagre nor comeagre.
+points: 180

@@ -44,7 +44,7 @@ failure means a dispersion point occurs. All such dispersion points
 for $e$ agree. Indeed the union of two thin sets is thin, so deleting
 both leaves a nondegenerate connected subset of both restorations.
 It must contain and be dispersed by both points, which coincide by
-[uniqueness](../../../lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean#L61).
+[uniqueness](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean#L61).
 This common $p$ is outside $A$, since otherwise it too could be
 deleted while retaining connectedness.
 

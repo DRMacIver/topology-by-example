@@ -5,7 +5,13 @@
 > out in full by the author; none has had an independent check or a Lean formalisation unless
 > it says so. See [the programme note](../vl-programme.md).
 
-Notebook, resumable. Brief: coordinator, 2026-12-18 (cell (c) of `remaining.md`). Writes only here.
+**Update, 2026-12-27.** The [seed construction](../../deferred-proofs/seed-diagonal.md)
+proves Lemma U, a version of Lemma V for monotone admissibility of whole
+cosets, and the corresponding reduction in ZFC. Separately, the
+[coordinate argument](../../deferred-proofs/boolean-lipham.md) gives a
+uniquely homogeneous Lipham space under $\operatorname{cov}(\mathcal M)=\mathfrak c$,
+in particular under CH. The ZFC existence question remains open here.
+The following is the earlier working notebook.
 
 **Status (stage 2, 2026-12-18): not settled.** The best informal results are two ZFC lemmas (U, V). Together
 they reduce the question to building a biconnected Boolean group by a recursion with one extra property,
@@ -194,5 +200,5 @@ lemma must use how π₀ interacts with translations of E itself.
 * Lean now (small model): Lemma U (60–80 lines). Lemma V (250–400) is worthwhile only once a
   construction exists.
 
-This notebook was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This notebook was written by Claude (Anthropic's AI model) and updated by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.

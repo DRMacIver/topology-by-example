@@ -861,6 +861,35 @@ def test_github_api_json_waits_for_a_spent_quota_to_reset(monkeypatch):
     assert now[0] < 1010
 
 
+def test_github_api_json_outlasts_a_short_network_outage(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    now = [1000.0]
+    monkeypatch.setattr(shards.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(shards.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    end = 1240
+
+    class _Resp(io.BytesIO):
+        headers: dict[str, str] = {}
+
+    def fake_open(req, timeout=30):
+        if now[0] >= end:
+            return _Resp(b"{}")
+        now[0] += timeout
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
+    assert shards._github_api_json("https://api.github.com/x", "tok")[0] == {}
+
+    # A longer outage still ends in an error.
+    now[0], end = 1000.0, 9000
+    with pytest.raises(RuntimeError, match="timed out"):
+        shards._github_api_json("https://api.github.com/x", "tok")
+    assert 1300 <= now[0] < 1600
+
+
 def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):
     shards = _load_shards_module()
     monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")
@@ -925,6 +954,104 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
     assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
     assert not dl_dir.exists()
+
+
+def test_shared_plane_inputs_have_one_owner_and_are_built_before_use():
+    shards = _load_shards_module()
+    base = "TauCeti.Foundation"
+    shared = "TauCeti.Homology"
+    plane = "TauCetiPlane.Disc"
+    hs = {f"HSFormal.Part{i}" for i in range(21)}
+    deps = {base: set(), shared: {base}, plane: {shared}}
+    deps.update({m: {shared} for m in hs})
+    deps.update({f"MLC.Part{i}": {plane} for i in range(12)})
+    mods = set(deps)
+    rdeps = {m: {n for n in mods if m in deps[n]} for m in mods}
+    cpu = dict.fromkeys(mods, 1.0)
+    groups, merge = shards._compute_silo_groups(mods, set(), deps, rdeps, cpu, 17)
+    assert groups == [hs]
+    assert not merge
+    for w0 in (set(), {base}, {base, shared}):
+        rec = shards._make_silo_record("00", hs, 1.0, deps, rdeps, cpu, w0)
+        assert set(rec["upload_modules"]) == hs
+        assert set(rec["shared_inputs"]) == {base, shared} - w0
+        assert rec["build_count"] == len(hs) + 2 - len(w0)
+        assert set(rec["targets"]) == hs
+        plan = {
+            "num_waves": 2,
+            "waves": [["w0"], ["w1"]],
+            "shards": {
+                "w0": {"wave_index": 0, "upload_modules": sorted(w0), "lint_modules": []},
+                "w1": {
+                    "wave_index": 1,
+                    "upload_modules": sorted(mods - hs - w0),
+                    "lint_modules": [],
+                },
+                rec["id"]: rec,
+            },
+            "silos": [{"shard_id": rec["id"]}],
+            "wave_lint": {},
+            "merge": {"modules": [], "lint_modules": []},
+        }
+        shards.verify_plan(plan, mods, deps)
+        rec["shared_inputs"].append(plane)
+        with pytest.raises(AssertionError, match="Invalid shared inputs"):
+            shards.verify_plan(plan, mods, deps)
+        if shared not in w0:
+            rec["shared_inputs"] = []
+            with pytest.raises(AssertionError, match="depends outside"):
+                shards.verify_plan(plan, mods, deps)
+
+
+def test_fallback_rejoins_finished_silo(monkeypatch):
+    """Force the grid to run out of waves even on a small graph, in both planners."""
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards, "_wave_budgets", lambda *_: ([1.0], 90.0))
+    deps = {f"m{i:02d}": set() for i in range(80)}
+    cpu = dict.fromkeys(deps, 20.0)
+
+    def plan():
+        return shards._plan_remaining_waves(
+            set(deps), set(), set(), ["00"], [1.0], deps, deps, cpu, cpu,
+            start_wave=5, max_waves=8,
+            silo_rejoin_candidates=[("01", 1.0, 55.0), ("02", 1.0, 150.0)],
+        )
+
+    native = plan()
+    monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+    waves, extra, params = plan()
+    assert native == (waves, extra, params)
+    assert params["mode"] == "cp_first_fallback"
+    assert params["silo_rejoin"] == {"01": 6}
+    assert params["_wave_rosters"] == [
+        (["00"], [1.0]),
+        (["00", "01"], [1.0, 1.2]),
+        (["00", "01"], [1.0, 1.0]),
+    ]
+    assert waves[1][0][1] and waves[2][0][1]
+    assert not extra
+    assert sorted(m for _, owned in waves for m in owned) == sorted(deps)
+
+
+@pytest.mark.parametrize("python_only", [False, True])
+def test_large_wave_pool_keeps_silo_rejoin(monkeypatch, python_only):
+    """Two workers cannot fit this load into eight 110s waves, even with a late helper."""
+    shards = _load_shards_module()
+    if python_only:
+        monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+        monkeypatch.setattr(shards, "_NATIVE_PACK_WAVE", None)
+    nodes = {f"M{i}" for i in range(900)}
+    deps = {m: set() for m in nodes}
+    cpu = dict.fromkeys(nodes, 8.0)
+    waves, merge, meta = shards._plan_remaining_waves(
+        nodes, set(), set(), ["00", "01"], [1.0, 1.0], deps, deps, cpu, cpu,
+        start_wave=1, max_waves=9, silo_rejoin_candidates=[("02", 1.0, 500.0)],
+    )
+    assert meta["mode"] == "cp_first_autotune"
+    assert meta["silo_rejoin"] == {"02": 6}
+    assert 6 <= len(waves) <= 8
+    assert len(waves[5][0]) == 3 and waves[5][0][2]
+    assert set.union(merge, *(done for _, done in waves)) == nodes
 
 
 @pytest.mark.parametrize("case", ["mixed", "fast"])
@@ -1436,3 +1563,67 @@ def test_live_plan_independent_of_pythonhashseed(_heavy_shard_runs):
     """Live compute_plan (workers=8, issue #1353) must not depend on PYTHONHASHSEED."""
     outputs = _heavy_shard_runs["live"]
     assert outputs["0"] == outputs["7"]
+
+
+def _queue_run(run_id: int, branch: str = "topic", event: str = "pull_request") -> dict:
+    return {"id": run_id, "head_branch": branch, "event": event, "status": "queued"}
+
+
+def _queue_jobs(plan: str, workers: int = 0, done: int = 0) -> list[dict]:
+    jobs = [{"name": "Lean plan", "status": plan, "conclusion": "success"}]
+    return jobs + [
+        {"name": f"Lean worker {i:02}", "status": "completed" if i < done else "in_progress"}
+        for i in range(workers)
+    ]
+
+
+def test_cold_builds_take_turns():
+    mod = _load_shards_module()
+    waiting = _queue_jobs("in_progress")
+    jobs = {1: _queue_jobs("completed", 18), 2: waiting, 3: waiting, 4: waiting}
+    runs = [_queue_run(i) for i in jobs]
+    can = lambda i: mod.may_start_build(i, runs, jobs.__getitem__)  # noqa: E731
+    # The two at the front fit together; the others wait, although they see the same runs.
+    assert [can(i) for i in jobs] == [True, True, False, False]
+    # As the first finishes, the next in line may start, and not the one after it.
+    jobs[1] = _queue_jobs("completed", 18, done=18)
+    jobs[2] = _queue_jobs("completed", 18)
+    assert [can(i) for i in (3, 4)] == [True, False]
+
+
+def test_waiting_builds_do_not_use_up_the_runners():
+    mod = _load_shards_module()
+    jobs = {i: _queue_jobs("in_progress") for i in range(1, 13)}
+    jobs[1] = _queue_jobs("completed", 18)
+    runs = [_queue_run(i) for i in jobs]
+    assert not mod.may_start_build(2, runs, jobs.__getitem__)
+    jobs[1] = _queue_jobs("completed", 18, done=10)
+    assert mod.may_start_build(2, runs, jobs.__getitem__)
+    # The first in line never waits, however many are behind it.
+    many = [_queue_run(i) for i in range(1, 60)]
+    assert mod.may_start_build(1, many, lambda _: pytest.fail("no request is needed"))
+
+
+def test_main_builds_before_pull_requests():
+    mod = _load_shards_module()
+    jobs = {i: _queue_jobs("in_progress") for i in (1, 2, 3, 9)}
+    runs = [_queue_run(i) for i in (1, 2, 3)] + [_queue_run(9, "main", "push")]
+    assert mod.may_start_build(9, runs, jobs.__getitem__)
+    assert not mod.may_start_build(2, runs, jobs.__getitem__)
+    # Builds that already have their runners are allowed to finish.
+    jobs[1] = jobs[2] = _queue_jobs("completed", 18)
+    assert not mod.may_start_build(9, runs, jobs.__getitem__)
+
+
+def test_wait_turn_never_blocks_on_an_api_error(monkeypatch):
+    mod = _load_shards_module()
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "7")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    def broken(*_args, **_kwargs):
+        raise RuntimeError("no network")
+
+    monkeypatch.setattr(mod, "_github_api_json", broken)
+    monkeypatch.setattr(mod.time, "sleep", lambda _: pytest.fail("should not wait"))
+    assert mod.wait_turn() < 5

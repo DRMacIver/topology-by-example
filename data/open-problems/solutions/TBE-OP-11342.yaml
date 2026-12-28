@@ -1,15 +1,30 @@
 problem_id: TBE-OP-11342
-resolution: consistent
-date: "2026-12-19"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.tsabanCone"
-side: consistent
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 5
-notes: >-
-  Under CH take the uniform cone over Tsaban’s hereditarily Lindelöf non-D-space. The cone
-  is regular and Lindelöf, hence paracompact. Total disconnectedness of the base gives the
-  fixed-point property, and the closed base obstructs the D-space property.
+awards:
+  - resolution: consistent
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.tsabanCone"
+    side: consistent
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 5
+    notes: >-
+      Under CH take the uniform cone over Tsaban’s hereditarily Lindelöf non-D-space. The cone
+      is regular and Lindelöf, hence paracompact. Total disconnectedness of the base gives the
+      fixed-point property, and the closed base obstructs the D-space property.
+  - resolution: proved
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OscillatingConeSolution.op11342
+    points: 5
+    notes: >-
+      Use the uniform cone over the space of oscillating supports in ZFC.
+      As in Deklan Webster’s proof under CH, the closed base obstructs the
+      D-space property and total disconnectedness gives the fixed-point
+      property. The cone is paracompact and hereditarily Lindelöf.
+      Every separable subspace has a countable network and is a D-space.

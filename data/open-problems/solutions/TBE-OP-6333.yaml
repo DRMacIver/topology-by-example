@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6333
+resolution: disproved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PeriodicProfiles.op6333
+notes: >-
+  Strong local homogeneity and periodicity rule out a locally finite
+  family of disjoint translates of one neighbourhood, by patching
+  homeomorphisms with arbitrarily long return times. Thus a compatible
+  group embeds in a compact group. Its translations have finite order,
+  so the traces of its finite-dimensional unitary representations
+  take algebraic values. By connectedness these traces are constant.
+  The Peter–Weyl separation theorem then forces the space to have at most
+  one point, contradicting noncompactness.
+points: 120

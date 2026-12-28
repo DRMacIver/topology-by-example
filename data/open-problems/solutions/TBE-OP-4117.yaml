@@ -1,0 +1,51 @@
+problem_id: TBE-OP-4117
+awards:
+  - resolution: consistent
+    side: consistent_not
+    points: 30
+    date: "2026-12-27"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSequenceSolution.op4117
+    forcing_declaration: TopologyByExample.Forcing.PsiCohen.independent
+    notes: >-
+      For every real x use a tip with row neighbourhoods containing whole
+      discrete cells (x,n) at sufficiently high levels. Every partial
+      sequence of cells with distinct rows and finite initial segments has
+      its own limit, approached along designated singletons in its cells.
+      The designated points are disjoint for distinct sequences. The fan
+      is Moore with cardinality and weight at most the continuum. Its
+      row and limit neighbourhoods, completed by uncovered singletons,
+      give open refinements of order at most two. The metacompactness
+      alternative in van Douwen’s E4 appears third in the unnumbered list
+      in Pearl (2003), p. 112.
+      For arbitrary shrunken row tails and any countable set of tips,
+      choose a direction hitting exactly these rows beyond their cutoffs.
+      Its limit and one marked point per cell give a countable compact
+      test. A separable regular first countable extension would then give
+      a λ-set of cardinality continuum. In the Cohen model every λ-set
+      has size at most ℵ₁ and the dominating number exceeds ℵ₁. This
+      proves the negative consistency direction. The positive
+      direction is the other award.
+  - resolution: literature_resolution
+    side: consistent
+    points: 30
+    date: "2026-12-27"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreTraceSolution.op4117
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Van Douwen and Przymusiński, Fundamenta Mathematicae 105 (1980),
+      147–158, Theorems 1.3 and 2.3 and §4. Represent all finite membership
+      patterns on a base of size at most ℵ₁ by traces on a dense set of
+      isolated integers. Trimming the traces to fit the first containing
+      members of earlier covers gives a direct proof of developability.
+      Under CH this gives a closed embedding into a separable Moore space
+      without assuming metacompactness.
+      Together with the earlier negative consistency result this gives
+      both certified consistency directions.

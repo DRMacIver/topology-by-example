@@ -60,8 +60,10 @@ sense. (The question is not in the repository's open-problems catalogue, so ther
 record to add.) Quantitative versions remain: the least number of points of a finite model with the
 FPP of a given space. We have not searched the literature for them. Section 6 records what we
 computed. Section 4 gives explicit models with the FPP of S¹ × RP² and of the torus. Section 6
-gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points); the 11-point
-model's FPP and fundamental group are proved in Lean, and its minimality is computed. Barmak's
+gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points).
+Both examples have Lean proofs of the FPP and of the indicated weak homotopy type.
+The lower bounds are also proved in Lean by a [direct argument](../deferred-proofs/small-fixed.md), without the
+census. Barmak's
 general construction gives no small models. It uses iterated barycentric subdivisions and long chains of mapping
 cylinders, sized by a Lebesgue-number argument.
 
@@ -186,10 +188,21 @@ connected CW complexes), so they are 10-point finite models of S² with the FPP.
 `work/finite-poset-study/M4-small-10.json`; one of them has covers
 0<3, 1<3, 0<4, 1<4, 0<5, 2<5, 1<6, 2<6, 3<7, 4<7, 3<8, 5<8, 6<8, 4<9, 5<9, 6<9.
 
-Consequences of the census, all **[computed]**:
+**[Lean]** For this order the [four edge subdivisions](../deferred-proofs/ten-points.md)
+give a homeomorphism of the order complex with the two-sphere. The proof also
+checks the fixed-point certificate, transfers simple connectivity along the
+McCord map and calculates the homology in every degree over any commutative
+ring. See [the model](../../lean/TopologyByExample/Spaces/TenSphere/Model.lean)
+and [the triangulation](../../lean/TopologyByExample/Spaces/TenSphere/Triangulation.lean).
+
+The following two bounds were first obtained by the census. They are now **[Lean]**
+by a [direct argument](../deferred-proofs/small-fixed.md). In
+[`FinitePoset.SmallFixed`](../../lean/TopologyByExample/Theorems/SmallFixed/Sharp.lean),
+`least_sphere` and `least_circle` give the exact minima, and `ten_le` and
+`eleven_le` apply to all finite spaces without separation assumptions.
 
 * A finite model of S² with the FPP has at least 10 points, and 10 are attained. (The minimal model
-  of S² has 6 points and lacks the FPP; the Baclawski–Björner model of Barmak's Example 10.1.8 has
+  of S² has 6 points and lacks the FPP. The Baclawski–Björner model of Barmak's Example 10.1.8 has
   18.) We have not searched the literature for this number and claim nothing about whether it is
   known.
 * A finite T₀ space with the FPP that is not simply connected, in particular a finite model of S¹
@@ -210,23 +223,25 @@ each maximal point lies above a run of three consecutive points: 8 above 4, 5, 6
 10 above 4, 6, 7. Only one of the four runs, 6, 7, 5, has no maximal point above it.
 
 * **[Lean]** It has the FPP and is not simply connected. Its fundamental group is presented by a
-  free group of rank one, so it is infinite and abelian. See `Wip/FiniteT0FullFPPModelsCircle.lean`
-  and `Wip/FiniteT0FullFPPModelsCirclePi1.lean`; the summary theorem is
+  free group of rank one, so it is infinite and abelian. See `Slices/FiniteT0/BundlePart11.lean`
+  and `Slices/FiniteT0/Pi1CertificatesPart01.lean`; the summary theorem is
   `exists_card_eleven_fixedPointProperty_not_simplyConnected`. The FPP is a search-tree
   certificate of `tools/finite_t0_certificates.py` with nine tokens. The fundamental group is a
   Tietze certificate of `tools/finite_t0_pi1_certificates.py`. Both are checked by
   `decide +kernel`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`.
-* **[standard + computed]** It is weakly equivalent to S¹. Its order complex is a connected
-  complex of dimension two (chains have at most three points) with fundamental group ℤ. A
-  connected 2-complex with free fundamental group is homotopy equivalent to a wedge of circles and
-  2-spheres. This is a standard fact, which we have not re-proved; the 2-spheres are counted by
-  H₂, which the evaluator finds to be zero. The homology computation is not formalised.
+* **[Lean]** Its order complex is homotopy equivalent to S¹, so the space is weakly equivalent
+  to S¹ by the McCord comparison. Delete point 1, whose strict upper set has contractible
+  realization, and dismantle the remainder to the four-point circle. See
+  [the reduction and coordinates](../deferred-proofs/eleven-points.md) and
+  `Spaces/ElevenCircle/Homotopy.lean`. The theorems `fixed_circle`, `low` and `higher` in
+  `FinitePoset.ElevenCircle` give the comparison and singular homology with coefficients
+  in any commutative ring. In particular H₂ vanishes.
 * **[computed]** Four independent tests agree that the poset has no fixed-point-free
   order-preserving map: the two SAT encodings, the evaluator's backtracking search, and the
   propagation search. Lean confirms this independently.
 
-So, with the census, **the least number of points of a finite model of S¹ with the FPP is 11**.
-That no model has 10 or fewer points is computed by the census and is not formalised. The smallest
+Thus **the least number of points of a finite model of S¹ with the FPP is 11**.
+The lower bound follows from simple connectivity through ten points. The smallest
 model we knew before had 14 points (`circle_model`, and Barmak's Lemma 10). We have not searched the
 literature for smaller models, and we claim nothing about whether an 11-point model is known. The
 30 rows do not need these models, so the witnesses above still use the 14-point circle model. A
@@ -249,11 +264,12 @@ uv run tools/finite_t0_fpp_models.py collect $W/M4-bases.json $W/M4-decorations.
 uv run tools/finite_t0_fpp_models.py verify $W/M4-witnesses.json   # about 45 minutes
 uv run tools/finite_t0_fpp_models.py small 10 -o $W/M4-small-10.json   # a few hours
 uv run tools/finite_t0_fpp_models.py random --seconds 2400 --seed 11 --points 11 11 -o $W/M4-random-11.json
-(cd lean && lake build --wfail TopologyByExample.Wip.FiniteT0FullFPPModelsCircle)
+(cd lean && lake build --wfail TopologyByExample.Spaces.TenSphere.Model TopologyByExample.Spaces.ElevenCircle.Homotopy)
 ```
 
 The decoration search is randomized and time-bounded, so a rerun may find different (equally
 valid) decorations; `verify` checks whatever was found.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R.
-MacIver, who reviews it and is responsible for it.
+MacIver, who reviews it and is responsible for it. The verifications of the ten- and eleven-point
+models were updated by Codex (OpenAI’s AI model) under the direction of David R. MacIver.
