@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0597
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileCdhSequence.op597
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The bound of Arhangel’skiĭ and van Mill for Hausdorff countable dense homogeneous spaces,
+  as formalized by Lucas Wiman for TBE-OP-4305, gives cardinality at most continuum. Under
+  CH the library bound for compact Hausdorff spaces failing sequential compactness therefore
+  gives sequential compactness. An injective sequence has an injective convergent
+  subsequence. The ZFC question remains open.
