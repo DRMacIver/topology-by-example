@@ -82,7 +82,8 @@ theorem seqCompactPointsFullIn_of_stages {S : CSIterSpec M (aleph2In M.carrier)}
           HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
     SeqCompactPointsFullIn (finalModel hG).carrier := by
   refine seqCompactPointsFullIn_of_counterexample fun R hR F hF z hz hc ↦ ?_
-  obtain ⟨α, hα, hαb, C, ⟨_, hC⟩, hCR, hc'⟩ := exists_stage_points_of hG hAll hCH hc
+  obtain ⟨α, hα, hαb, C, ⟨_, hC⟩, hCR, hc'⟩ :=
+    exists_stage_points_of hG (hAll.chStages hCH) hc
     (D := fun α C ↦ ∃ hα : α ∈ aleph2In M.carrier, C ∈ (stage hG hα).carrier)
     (fun Q hQ hQe hQm ↦ by
       obtain ⟨α, hα, hαb, hαc, C, hC, h⟩ := exists_stage_relation hG hAll hCH
