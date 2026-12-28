@@ -400,5 +400,282 @@ The 576 clauses still give 718,264,653 candidates. Witnesses now fill
 The catalogue scan on 347 outstanding existence questions and 15
 individual values found no further exact matches.
 
+## Cantor subspaces, countable layers and compact witnesses
+
+The [layered real lines](../../../content/spaces/layered-real-lines/index.md)
+are uniquely homogeneous and contain a Cantor set. The construction
+is not T₁, so this leaves the embedding question for Tychonoff spaces
+(TBE-OP-3452) untouched. A Toronto space containing a Cantor set
+[must exceed the continuum](../../../content/theorems/toronto-cardinality-at-most-c-imply-not-contains-cantor-set.md).
+[Under GCH](../../../content/theorems/gch-toronto-implies-not-contains-cantor-set.md)
+there is no such space. In ZFC the general question remains unresolved here.
+
+The [countable cofinite layer](../../../content/operators/countable-cofinite-layer.md)
+preserves both the Q-space and Δ conditions. Countable deletions
+preserve [γ selection](../../../content/theorems/cocountable-refinement-gamma.md)
+and the [Gerlits–Nagy δ property](../../../content/theorems/cocountable-refinement-delta-space.md).
+Countable networks and countable compact subspaces give criteria for
+[selecting convergent subsequences from open sets](../../../content/theorems/weakly-compact-bounded-countable-compacta-imply-selectively-sequentially-pseudocompact.md).
+The [Katětov extension](../../../content/theorems/katetov-extension-has-cut-point.md)
+gives examples with cut points.
+
+The ZFC search still finds 12 impossible pairs, 3,228 witnessed pairs,
+193 unanswered single implications and 42 unanswered single exclusions.
+For pairs the figures are
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,676 | 1,155,164 | 12,536 |
+| Negative | 11,364 | 1,252,388 | 1,624 |
+
+The projection now has 583 clauses and 550,563,874 candidates, 1,238
+witnessed. The compact Hausdorff counts are unchanged at 439 candidates
+and 84 witnesses. After updating the catalogue through #2186 neither
+the scan of 339 existence questions and 15 individual values nor the
+conditional search found further solutions.
+
+## Graphs, punctured copies and resolvability
+
+For a productively Lindelöf Hausdorff space, a Lindelöf deleted square
+forces every subspace to be Lindelöf. Give a copy of the subspace a
+second-countable topology using complements of a countable family of
+open sets separating ordered pairs. The graph in the product is closed
+and projects onto the original subspace.
+
+Under CH a Michael modification on a sparse tower with the finite
+supports has the γ property. Countably many copies, each punctured at
+one of the finite supports, still have this property. In the countable
+power the diagonal with a prescribed copy at each coordinate is closed
+and uncountable discrete. The example fails productive Lindelöfness
+and leaves TBE-OP-0186 open. Further examples use intersections of
+ideals, incidence topologies and common specializations. In particular
+the selector space has countably many pairwise disjoint dense sets.
+Its open extension no longer needs a free choice of the isolated-point
+sign in two Euler computations. The corresponding compressed term
+counts drop from 512 to 511 and from 590 to 588.
+
+The search over 72,873 profiles in ZFC finds 3,068 implications, 53,925
+counterexamples and 193 gaps for a single positive premise and positive
+conclusion, with 42 gaps for negative conclusions. Of the 3,240 positive
+pairs, 12 are impossible and 3,228 have examples.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,731 | 1,155,455 | 12,190 |
+| Negative | 11,366 | 1,252,425 | 1,585 |
+
+The 598 projected clauses admit 534,154,159 assignments, with 1,253
+complete witnesses. The compact Hausdorff slice still has 439 candidates
+and 84 witnesses. The checks of 339 existence questions, 15 individual
+values and the forcing frontier found no further catalogue solutions.
+
+## Limits of cylinders, extent and nodec spaces
+
+Use every sequence of branches with distinct first letters in the
+space of branches and limits of cylinders. This differs from the
+selection in S. W. Davis, *A nondevelopable Čech-complete space with a
+point-countable base*, Example 2.1. No Čech-completeness assertion is
+needed. The σ-disjoint base is σ-locally countable. A locally finite
+level of a putative σ-locally finite π-base must supply infinitely
+many different first letters at some common depth. The corresponding
+limit point contradicts local finiteness. Quasi-regularity and the
+Baire property exclude a σ-locally finite network as well.
+
+The Carvalho–Rodrigues Dowker space is a T₁ P-space of countable
+extent. Its continuous real functions have open fibres, so countable
+extent makes their ranges countable. In fact T₁⁄₂ suffices.
+This answers the six compatibility questions about Dowker spaces
+and functional countability or the five projective selection properties.
+The four questions concerning bases remain. For nodec spaces we obtain
+semilocal simple connectedness and free fundamental groups.
+The cocountable refinement of the sum of punctured Michael towers
+also separates $k$-Rothberger from powerfully Lindelöf under CH.
+
+Over 72,884 profiles the ZFC calculation gives 3,070 positive single
+implications, 53,927 counterexamples and 189 gaps. There are 30 single
+exclusion gaps, counting both orders. The 12 impossible and 3,228
+witnessed positive pairs are unchanged.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,887 | 1,155,649 | 11,840 |
+| Negative | 11,366 | 1,252,507 | 1,503 |
+
+The 598 projected clauses leave 525,122,925 candidates, 1,257 witnessed,
+including 84 of 439 compact Hausdorff candidates. No further catalogue
+solutions emerged from the existence, individual value or forcing scans.
+
+## Coordinates, real cuts and higher homotopy
+
+In a compact space with a small diagonal, locally countable families
+of pairs in the deleted square are countable. In a Corson compactum
+take a maximal family of pairs with disjoint sets of differing
+coordinates. Each pair uses countably many coordinates. Their union
+is a countable separating set, giving metrizability. Jump pairs in
+the Helly space and the fibres of an uncountable duplicate give
+other obstructions.
+
+For a space with only countably many clopens, a real image misses
+at most countably many points of its closure. Indeed each missing
+point cuts out a clopen, and a single cut accounts for at most the
+two ends of a gap. Projectively Rothberger now forces functional
+countability. Completely regular basically disconnected almost
+P-spaces are P-spaces.
+
+The homotopy and homology arguments for nodec spaces extend to
+asphericity and torsion-free homology. The orbit calculation for
+nodec spaces with countably many regular opens identifies a previously
+undetermined sign for the open extension of the prime ideal space.
+In the H-space split of the Euler calculation the product with
+the marked sign triples now duplicates another input. Replaying the
+two matrices gives 1,184 inputs and 300 and 588 compressed terms.
+
+Over 72,887 profiles the unconditional calculation gives 3,072 single
+implications, 53,927 counterexamples and 187 gaps. There are 30 exclusion
+gaps. Of the positive pairs, 12 are impossible and 3,228 witnessed.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,215 | 1,155,949 | 11,212 |
+| Negative | 11,366 | 1,252,514 | 1,496 |
+
+The 597 projected clauses leave 481,915,417 candidates. We witness
+1,301, including 91 of 439 compact Hausdorff candidates. The scans
+of the catalogue and forcing results found no further solutions.
+
+## Countable compactness, colour patterns and first hits
+
+A countably compact Δ-space is compact without any separation
+hypothesis. Compare [Theorem 2.3 of Juhász, van Mill, Soukup and
+Szentmiklóssy](https://arxiv.org/pdf/2510.04242v1), which assumes
+$T_3$. Countably compact σ-discrete spaces are also compact. In
+another direction, the countable-coordinate example is a submaximal
+P-space refuting submetacompactness even with a finite filtration
+by discrete layers and the Δ property.
+
+In an almost hereditarily Lindelöf space, countable closed
+pseudocharacter bounds size by the continuum. Code each ordered
+pair of distinct points by the index of a closed neighbourhood
+of the first that misses the second. A set closed under realising
+countable colour patterns cannot omit a point, since countably
+many of the corresponding closures would cover the set.
+New fans, intervals and real edge stars test further conjunctions.
+Every compatible positive pair now has an answer for the conclusion
+that there are finitely many homeomorphism orbits.
+
+Under CH the Michael modification of a sparse tower is a γ-space.
+Its real pointwise function space is strictly Fréchet–Urysohn.
+The functions detecting a first hit after a given threshold form
+disjoint sequences converging to zero. An amalgam almost containing
+infinitely many sequences fails to converge at a tower member
+missing infinitely many of the chosen gaps. This refutes both
+$\alpha_{1.5}$ and $\alpha_1$ under CH.
+
+The 72,893 unconditional profiles give 3,072 single implications,
+53,927 counterexamples, 187 positive gaps and 30 exclusion gaps.
+There are still 12 impossible and 3,228 witnessed positive pairs.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,429 | 1,156,086 | 10,861 |
+| Negative | 11,374 | 1,252,514 | 1,488 |
+
+The 592 clauses admit 478,031,473 assignments on the 83 properties.
+Of the 1,331 complete witnesses, 92 are among the 439 compact Hausdorff
+assignments. No further catalogue resolutions emerged.
+
+## Discrete covers, paths and the remaining single implications
+
+The previous checkpoint's search by cases supplied another 17 positive
+and four negative paired counterexamples. Among single implications
+and exclusions, five questions lacked even conditional evidence.
+One asks whether a productively Lindelöf space has Lindelöf countable
+power. Here both quantifiers for products range over arbitrary spaces.
+TBE-OP-0186 restricts the class of spaces. The other four concern Dowker
+spaces with point-countable, σ-disjoint, σ-point-finite or σ-locally
+countable bases. TBE-OP-0527 already asks the σ-disjoint question.
+See the [product](../../../content/problems/productive-lindelof-countable-power.md)
+and [base](../../../content/problems/dowker-point-countable-bases.md)
+questions, including the [local variant](../../../content/problems/dowker-sigma-locally-countable-base.md).
+
+Three compact Hausdorff questions track groups of assignments in the
+projection. They concern [small diagonals](../../../content/problems/compact-small-diagonal-metrization.md)
+(TBE-OP-0041), [discrete covers of Δ-spaces](../../../content/problems/compact-delta-discrete-cover.md)
+and [closed initial unions](../../../content/problems/compact-sigma-discrete-filtration.md).
+
+Compact nodec spaces are hereditarily paracompact. In the absence of
+infinite discrete subspaces, nodec spaces are weakly first countable
+and have finitely generated fundamental groups. In submaximal spaces
+countable extent or strong star-Lindelöfness gives σ-discreteness.
+On the example side, spaces with the same Kolmogorov quotient now
+share each sign of a property proved equivalent to that of the quotient.
+This uses both directions and the homeomorphism invariant.
+
+On 72,907 unconditional profiles there remain 187 single positive gaps
+and 30 exclusion gaps. The 12 impossible positive pairs are unchanged.
+Before taking cases the other 3,228 pairs give the following counts.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,612 | 1,156,295 | 10,469 |
+| Negative | 11,376 | 1,252,516 | 1,484 |
+
+The 581 projected clauses admit 462,937,270 assignments. There are
+1,385 complete witnesses, 94 among the 439 compact Hausdorff candidates.
+Both counters agree on each of the four slices by compactness and
+Hausdorffness. No additional catalogue resolutions emerged.
+
+The [conditional constructions](conditional-recipes.tsv) record one
+context per recipe. On the previous conditional evidence restricted to
+the remaining questions, these give examples for 288 further signed
+triples and one complete compact Hausdorff assignment. A measurable
+cardinal labels a hypothesis here, without a consistency claim.
+
+## Selections, cut points and disjoint sums
+
+In a KC space, each of σ-discreteness, the $\Delta$ property and
+the nodec property implies that countably compact subsets are closed.
+Under $\mathfrak p=\mathfrak c$, countably compact Hausdorff spaces of
+countable tightness and size less than the continuum are strictly
+Fréchet–Urysohn. This applies, for example, to the compactification
+of the Ψ-space on a Q-set of size $\aleph_1$ under Martin's Axiom for
+σ-centred partial orders and the negation of CH.
+
+In a weakly Lindelöf cut-point space there are descending closed
+sets with nonempty interiors, each containing the next in its interior,
+whose intersection is empty. This contradicts either feeble compactness
+or star-compactness. These obstructions account for 58 previous
+questions about cut points. The [two-sided Khalimsky long line](../../../content/spaces/khalimsky-long-line/index.md)
+is an ω-bounded cut-point space and refutes 50 other implications.
+The countable [tree of tails](../../../content/spaces/branch-tails/index.md)
+refutes 43 implications about $k$-covers and countable type.
+
+The 72,913 unconditional profiles before adding the sums below leave
+187 single implications and 30 single exclusions undecided. There are
+3,228 witnessed positive pairs and twelve impossible ones.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,668 | 1,156,391 | 10,317 |
+| Negative | 11,434 | 1,252,570 | 1,372 |
+
+The 581 projected clauses admit 461,981,329 assignments. Independent
+counts agree on all four pieces obtained by fixing compactness and
+Hausdorffness. The 1,401 complete profiles include 94 of the 439
+compact Hausdorff assignments. No further catalogue resolutions emerged.
+
+To look for sums among nonempty compact Hausdorff spaces, intersect
+the lists of positive properties except for containing a Cantor set,
+which uses union, and anti-Urysohn and superconnected, which are
+false on every such sum. This is only a search heuristic. For each
+proposed witness, check the actual recipe, including intermediate
+sums, using the transfer clauses and the implication theory. Two
+implementations agree on all 83 signs for 54 further unconditional
+examples, raising the totals to 1,455 and 148. These sums settle no
+further single or paired implications. Both implementations also
+confirm 23 further examples under separate hypotheses, recorded in
+[the conditional list](conditional-recipes.tsv). The list keeps
+each assumption with its own example.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

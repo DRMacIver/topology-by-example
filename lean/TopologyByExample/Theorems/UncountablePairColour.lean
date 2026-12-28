@@ -30,7 +30,9 @@ universe u
 
 variable {X : Type u}
 
-private theorem match_colours (c : X → X → ℕ) (hx : 𝔠 < #X) :
+/-- Close a set under representatives of countable prescribed colour patterns.
+The pattern of an outside point on any countable subset is realised inside. -/
+theorem match_colours (c : X → X → ℕ) (hx : 𝔠 < #X) :
     ∃ H : Set X, ∃ b ∉ H, ∀ A ⊆ H, A.Countable →
       ∃ y ∈ H, ∀ x ∈ A, x ≠ y ∧ c x y = c x b := by
   classical

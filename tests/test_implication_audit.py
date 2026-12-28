@@ -7,7 +7,7 @@ from itertools import combinations, product
 import pytest
 
 from topology_by_example.implication_audit import (
-    complete_profiles, implications, projection, report, slice_evidence, witness, write_index,
+    complete_profiles, conditional_recipes, implications, projection, report, slice_evidence, witness, write_index,
 )
 from topology_by_example.pair_coverage import Answer, Theory, _counting_rules, record
 from topology_by_example.profile_dag import TheoryCNF
@@ -16,6 +16,21 @@ from topology_by_example.profile_dag import TheoryCNF
 VARS = dict(a=1, b=2, c=3, d=4)
 A, B, C, D = [(p, True) for p in VARS]
 NA, NB, NC, ND = [(p, False) for p in VARS]
+
+
+def test_conditional_recipes_keep_conjunctions_and_distinct_contexts(tmp_path):
+    path = tmp_path / 'extras.tsv'
+    header = 'assumptions\trecipe\n'
+    path.write_text(header + 'a, ~b\tsum(x,y)\n~a\tsum(x,y)\n')
+    assert list(conditional_recipes(path)) == [
+        (('a', '~b'), 'sum(x,y)'), (('~a',), 'sum(x,y)')]
+    for bad in ['\tx', 'a,\tx', 'a', 'a\t', 'a\tx\ty']:
+        path.write_text(header + bad + '\n')
+        with pytest.raises(ValueError):
+            list(conditional_recipes(path))
+    path.write_text('ch\tx\n')
+    with pytest.raises(ValueError, match='columns'):
+        list(conditional_recipes(path))
 
 
 def test_both_directions_positive_pairs_and_genuine_ternary_consequences(tmp_path):

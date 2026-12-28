@@ -277,6 +277,21 @@ def witness(path: Path, literals: Sequence[str]) -> str | None:
     return data['examples'][(hits & -hits).bit_length() - 1] if hits else None
 
 
+def conditional_recipes(path: Path) -> Iterable[tuple[tuple[str, ...], str]]:
+    """Read one explicit, nonempty context per extra construction."""
+    with path.open(encoding='utf-8', newline='') as stream:
+        rows = csv.reader(stream, delimiter='\t')
+        if next(rows, None) != ['assumptions', 'recipe']:
+            raise ValueError(f'{path}: expected assumptions and recipe columns')
+        for i, row in enumerate(rows, 2):
+            if len(row) != 2 or not row[1].strip():
+                raise ValueError(f'{path}:{i}: expected assumptions and a recipe')
+            terms = tuple(s.strip() for s in row[0].split(','))
+            if not all(terms):
+                raise ValueError(f'{path}:{i}: empty assumption')
+            yield terms, row[1].strip()
+
+
 def main() -> None:
     from argparse import ArgumentParser
 
@@ -289,6 +304,8 @@ def main() -> None:
     mode.add_argument('--properties', type=Path, help='whitespace-separated property IDs')
     mode.add_argument('--example', nargs='+', help='query the existing index for one signed conjunction')
     parser.add_argument('--recipes', type=Path, action='append', help='add a list of construction recipes')
+    parser.add_argument('--conditional-recipes', type=Path,
+                        help='add a TSV of assumptions and recipes for the conditional search')
     parser.add_argument('--split', nargs='*', default=[], help='retain these properties and list the positive slice')
     parser.add_argument('--limit', type=int, default=10000, help='maximum slice size')
     parser.add_argument('--zfc-only', action='store_true', help='omit the follow-up on conditional evidence')
@@ -329,7 +346,8 @@ def main() -> None:
         for q, a in slice_rows.items():
             answers.setdefault(q, a)
 
-    answers = coverage(content, extra=extra, queries=queries, progress=print,
+    guarded = conditional_recipes(args.conditional_recipes) if args.conditional_recipes else ()
+    answers = coverage(content, extra=extra, conditional_extra=guarded, queries=queries, progress=print,
                        inspect_profiles=inspect, counting=counting, conditional=not args.zfc_only)
     pairs = {q: a for q, a in answers.items() if len(q) == 2}
     write_csv(args.out / 'signed-pairs.csv', pairs)
