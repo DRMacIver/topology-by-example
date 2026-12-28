@@ -24,8 +24,8 @@ down the finite part below `γ` of the support of `p_γ`, transported to `ω₁`
 finite set the conditions with the property for `γ` whose supports begin after `γ` still exist for
 stationarily many `γ`. Then the results on finite supports apply.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -213,10 +213,25 @@ def CentredAt (hβ : β ∈ aleph2In M.carrier) : Prop := ∃ c ∈ St hG (B.ind
       ZFSet.pair n p ∈ c → ZFSet.pair n q ∈ c → ∃ r ∈ aleph1In M.carrier,
         ZFSet.pair r p ∈ B.rel hβ (B.res G β) ∧ ZFSet.pair r q ∈ B.rel hβ (B.res G β)
 
-/-- If all iterands are `σ`-centred, then a set of countable ordinals whose initial segments belong
+/-- This step adds no subset of `ω₁` all of whose initial segments are old. -/
+def NoBranchAt (hβ : β ∈ aleph2In M.carrier) : Prop :=
+  ∀ x ⊆ aleph1In M.carrier, x ∈ St hG (B.index_succ hβ) →
+    (∀ δ ∈ aleph1In M.carrier, ∃ w ∈ St hG (B.index_lt hβ), ∀ η ∈ δ, η ∈ w ↔ η ∈ x) →
+    x ∈ St hG (B.index_lt hβ)
+
+/-- A `σ`-centred step adds no such branch. -/
+theorem CentredAt.noBranchAt (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
+    (hc : CentredAt hG hβ) : NoBranchAt hG hβ := by
+  intro x hx hxα hγ
+  obtain ⟨c, hcβ, hcP, hcc⟩ := hc
+  have h2 := aleph1_st hG (B.index_lt hβ)
+  exact (isGenExt_succ hG hβ hg).mem_of_centred hcβ hcP hcc (exists_filter_succ hG hβ) hxα
+    (h2 ▸ hx) fun γ h3 ↦ hγ γ (h2 ▸ h3)
+
+/-- If no iterand adds such a branch, then a set of countable ordinals whose initial segments belong
 to one stage belongs to this stage. -/
-theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
-    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → B.Good β ∧ CentredAt hG hβ)
+theorem mem_of_initial_of_noBranch (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → NoBranchAt hG hβ)
     (hx : x ⊆ aleph1In M.carrier) (hxα : x ∈ St hG (B.index_lt hα))
     (hγ : ∀ γ ∈ aleph1In M.carrier, ∃ w ∈ St hG hζ, ∀ η ∈ γ, η ∈ w ↔ η ∈ x) : x ∈ St hG hζ := by
   induction α using ZFSet.inductionOn with
@@ -273,7 +288,6 @@ theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs 
         · exact (ZFSet.mem_irrefl _ (h1 ▸ hβ)).elim
         · exact (ZFSet.mem_asymm h1 hβ).elim
     subst he
-    obtain ⟨hg, c, hcβ, hcP, hcc⟩ := hc β hβ2 hβ
     by_cases hne : ζ = insert β β
     · subst hne; exact hxα
     have hζβ : ζ ⊆ β := by
@@ -285,10 +299,17 @@ theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs 
         refine ⟨fun h ↦ hs h, fun h ↦ ?_⟩
         rcases ZFSet.mem_insert_iff.mp h with rfl | h
         exacts [h1, hoζ.isTransitive _ h1 h]
-    have h2 := aleph1_st hG hβ'
-    have hX := isGenExt_succ hG hβ2 hg
-    have hxβ := hX.mem_of_centred hcβ hcP hcc (exists_filter_succ hG hβ2) hxα (h2 ▸ hx)
-      fun γ h3 ↦ let ⟨w, hw, h4⟩ := hγ γ (h2 ▸ h3); ⟨w, st_mono hG hβ' hζ hζβ hw, h4⟩
+    have hxβ := hc β hβ2 hβ x hx hxα
+      fun γ h3 ↦ let ⟨w, hw, h4⟩ := hγ γ h3; ⟨w, st_mono hG hβ' hζ hζβ hw, h4⟩
     exact ih β hβ hβ2 hζβ (fun β' h h' ↦ hc β' h (ZFSet.mem_insert_of_mem _ h')) hxβ
+
+/-- If all iterands are `σ`-centred, then a set of countable ordinals whose initial segments belong
+to one stage belongs to this stage. -/
+theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → B.Good β ∧ CentredAt hG hβ)
+    (hx : x ⊆ aleph1In M.carrier) (hxα : x ∈ St hG (B.index_lt hα))
+    (hγ : ∀ γ ∈ aleph1In M.carrier, ∃ w ∈ St hG hζ, ∀ η ∈ γ, η ∈ w ↔ η ∈ x) : x ∈ St hG hζ :=
+  mem_of_initial_of_noBranch hG hα hζ hs
+    (fun β hβ h ↦ (hc β hβ h).2.noBranchAt hG hβ (hc β hβ h).1) hx hxα hγ
 
 end TopologyByExample.IndependentSplitting

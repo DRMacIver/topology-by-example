@@ -21,8 +21,8 @@ If all initial segments of the pair belong to earlier limit stages and the pair 
 levels are unbounded in `α`, and the covering property holds in `V_α`. If some initial segment does
 not belong to an earlier limit stage, then the data are given by the new reals from this point on.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -186,11 +186,11 @@ theorem isGenExt_cohen (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCod
       exact (hrel w hw w hw q hq q hq hwq hwq).mpr fun _ h ↦ h
 
 /-- The covering property after a stage which adds new reals. -/
-theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
+theorem cohenStep_stationaryCoveringIn_of_noBranch (hG : IsGeneric (B.poset B.index_top) G)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
     (hc : IsCohenCode M c) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
     (hC : CohenAt B c hα) (hC' : ∀ (a : ZFSet.{u}) (ha : a ∈ aleph2In M.carrier), a ∈ α →
-      B.Good a ∧ CentredAt hG ha ∧ (IsLim a → CohenAt B c ha))
+      B.Good a ∧ NoBranchAt hG ha ∧ (IsLim a → CohenAt B c ha))
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))
     (hrα : r ∈ St hG (B.index_lt hα))
     (hind : ∀ (a : ZFSet.{u}) (ha : a ∈ α), IsLim a →
@@ -256,7 +256,7 @@ theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
         exact ⟨h3 h2.2.1, h3 h2.2.2.1⟩
       have hinit {x : ZFSet.{u}} (hx : x ⊆ aleph1In M.carrier) (hxα : x ∈ St hG hα')
           (h : ∀ δ ∈ aleph1In M.carrier, x ∩ δ ∈ St hG hμ') : x ∈ St hG hμ' :=
-        mem_of_initial hG hα hμ' hμs (fun b hb hbα ↦ ⟨(hC' b hb hbα).1, (hC' b hb hbα).2.1⟩) hx hxα
+        mem_of_initial_of_noBranch hG hα hμ' hμs (fun b hb hbα ↦ (hC' b hb hbα).2.1) hx hxα
           fun δ hδ ↦ ⟨_, h δ hδ, fun η hη ↦ ZFSet.mem_inter.trans (and_iff_left hη)⟩
       exact hA ⟨μ, hμ, hμl, hinit hs hsα fun δ hδ ↦ (key hδ).1, hinit hr hrα fun δ hδ ↦ (key hδ).2⟩
   · push Not at hB
@@ -279,5 +279,23 @@ theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
         rw [he, he] at hla
         exact hno a ((ZFSet.mem_insert_iff.mp ha).elim (· ▸ hb) (B.subset_of_mem hα' hb ·)) hla
       rw [isDataSet_dataSet δ hδ n hn, dataAt_iff hG B.index_top hα hlev, hbit d hd δ hδ n hn]
+
+/-- The covering property after a stage which adds new reals. -/
+theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
+    (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
+    (hc : IsCohenCode M c) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
+    (hC : CohenAt B c hα) (hC' : ∀ (a : ZFSet.{u}) (ha : a ∈ aleph2In M.carrier), a ∈ α →
+      B.Good a ∧ CentredAt hG ha ∧ (IsLim a → CohenAt B c ha))
+    (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))
+    (hrα : r ∈ St hG (B.index_lt hα))
+    (hind : ∀ (a : ZFSet.{u}) (ha : a ∈ α), IsLim a →
+      s ∈ St hG (B.index_of_mem (B.index_lt hα) ha) →
+      r ∈ St hG (B.index_of_mem (B.index_lt hα) ha) → StationaryCoveringIn (St hG (B.index_lt hα)) e
+        (dataSet M d c (gs (G := G) B.index_top) s r)) :
+    StationaryCoveringIn (St hG (B.index_succ hα)) e
+      (dataSet M d c (gs (G := G) B.index_top) s r) :=
+  cohenStep_stationaryCoveringIn_of_noBranch hG hi he hd hc hα hl hg hC
+    (fun a ha h ↦ ⟨(hC' a ha h).1, (hC' a ha h).2.1.noBranchAt hG ha (hC' a ha h).1,
+      (hC' a ha h).2.2⟩) hs hr hsα hrα hind
 
 end TopologyByExample.IndependentSplitting
