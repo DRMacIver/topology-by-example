@@ -244,7 +244,7 @@ witnesses are computed and have no Lean certificates.
 
 ## Verification cadence
 
-One full finishing gate covers each substantial integrated batch: `uv run pytest` (which includes canonical content validation, generated-Lean freshness, monograph generated-file freshness, and strict/draft site builds), `lake build --wfail`, and `lake lint` when Lean inputs change. Use `uv run pytest -m 'not integration'` for fast development checks. After local verification and a push, open a PR with auto-merge and continue unrelated work while monitoring CI asynchronously.
+One full finishing gate covers each substantial integrated batch: `uv run pytest` (which includes canonical content validation, generated-Lean freshness, monograph generated-file freshness, and strict/draft site builds), `lake build --wfail`, and, when Lean inputs change, `lake lint -- --no-build` on the changed modules. Use `uv run pytest -m 'not integration'` for fast development checks. After local verification and a push, open a PR with auto-merge and continue unrelated work while monitoring CI asynchronously.
 
 ## Reference and historical records
 

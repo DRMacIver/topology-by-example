@@ -13,4 +13,5 @@ notes: >-
   linked families covered them, each coordinate could be coded by the set of families
   containing an event that forces the coordinate to be true. Events prescribing opposite
   bits distinguish every pair of coordinates, contradicting Cantor’s theorem. This disproves
-  the stated implication for m = 2.
+  the stated implication for m = 2. It does not concern the question printed in the Handbook,
+  about σ-finite and σ-bounded chain conditions, which E. Thümmel answered negatively in 2014.

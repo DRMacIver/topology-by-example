@@ -11,5 +11,5 @@ notes: >-
   The ambient space must be nonempty, since the empty space passes the weak dimension test.
   A singleton is a totally disconnected Gδ and all its subspaces have small inductive
   dimension at most zero. This uses the first alternative of the hereditary condition
-  throughout. It leaves open the stronger demand that the witness itself be strongly
+  throughout, which the printed definition allows. It leaves open the stronger demand that the witness itself be strongly
   infinite-dimensional.

@@ -12,7 +12,7 @@ Passes its arguments to `tools/lean_lint_guard.py`, which refuses lints of the w
 hands the others to Batteries' `runLinter`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver.
 -/
 
 /-- Run the guard from `lean/`, where `lake lint` starts its driver. -/

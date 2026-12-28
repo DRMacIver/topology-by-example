@@ -179,7 +179,7 @@ on a cold one, which happens at least weekly. A linter process maps the compiled
 module it imports, and each worktree has its own copy of them. On 2026-12-28 full lints running in several
 worktrees filled the macOS vnode table, which stopped `launchd` and panicked the kernel. `lake lint` therefore
 runs `tools/lean_lint_guard.py` first. It refuses a lint with no targets, or whose targets load more than 2500
-library modules counting imports. Any single module except the root is well within that. If your changed modules
+library modules counting imports. Vendored libraries are not counted. Any single module except the root is well within that. If your changed modules
 exceed it together, lint the ones most likely to fail and leave the rest to CI. Do not work through the library
 in smaller pieces or call `runLinter` directly.
 

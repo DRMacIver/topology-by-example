@@ -16,7 +16,8 @@ import re
 import sys
 
 # Library modules a lint may load, counting everything its targets import. On 2026-12-28 every module
-# but the root `TopologyByExample` (9257) loaded under 2000, and a batch of 600 solutions 4700.
+# but the root `TopologyByExample` (9257) loaded under 2000, and a batch of 600 solutions 4700. Vendored libraries, which have their own
+# source directories, are not counted.
 LIMIT = 2500
 IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.MULTILINE)
 ADVICE = """\

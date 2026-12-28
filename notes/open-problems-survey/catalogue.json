@@ -12951,7 +12951,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 24, p. 309",
       "axioms_or_forcing_note": "ZFC (known for inverse limits of finite solvable groups; open even for A_5)",
-      "status_notes": "Open in ZFC as of 2026. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems J2, p. 38).",
+      "status_notes": "Open in ZFC as of 2026. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems J2, p. 38). TBE-OP-1656, on Cantor groups, is equivalent to this problem.",
       "rank": 341,
       "id": "TBE-OP-0341"
     },
@@ -29412,7 +29412,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 189, p. 393",
       "axioms_or_forcing_note": "The stated hereditary condition admits a zero-dimensional witness in ZFC.",
-      "status_notes": "A singleton satisfies the stated condition, including the nonemptiness added on 2026-12-11 (issue #46). The zero-dimensional alternative applies even to the whole witness. Requiring the witness itself to be strongly infinite-dimensional would give a stronger question that this argument does not answer. The wording of Houston Problem 189 has not been checked here.",
+      "status_notes": "A singleton satisfies the stated condition, including the nonemptiness added on 2026-12-11 (issue #46). The zero-dimensional alternative applies even to the whole witness. Requiring the witness itself to be strongly infinite-dimensional would give a stronger question that this argument does not answer. Houston Problem 189 is printed with this definition, which allows zero-dimensional subsets, so the singleton answers the question as printed. Whether the stronger question is settled in the literature has not been established, so it is not yet listed as a follow-up.",
       "rank": 921,
       "id": "TBE-OP-0921"
     },
@@ -38638,9 +38638,9 @@
         "W. Weiss"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 19, p. 821",
+      "locator": "Ch. 19, p. 844",
       "axioms_or_forcing_note": "The stated implication fails in ZFC for m = 2.",
-      "status_notes": "Positive measurable events for more than continuum many independent fair coins disprove the implication. Formalization corrected on 2026-12-11 (issue #46). The poset is nonempty. Lean statement corrected 2026-12-18 (reported in issue #46): the antichain condition on the measure used compatibility in the sense of a common upper bound, while m-linkedness and the monotonicity of the measure treat smaller elements as stronger, so an uncountable discrete order with a top element adjoined carried the measure (its antichains are singletons) without being sigma-2-linked; antichains are now sets of elements that pairwise have no common lower bound. The exact question and locator in the Handbook have not been verified. The counterexample concerns the implication as stated here.",
+      "status_notes": "Positive measurable events for more than continuum many independent fair coins disprove the implication. Formalization corrected on 2026-12-11 (issue #46). The poset is nonempty. Lean statement corrected 2026-12-18 (reported in issue #46): the antichain condition on the measure used compatibility in the sense of a common upper bound, while m-linkedness and the monotonicity of the measure treat smaller elements as stronger, so an uncountable discrete order with a top element adjoined carried the measure (its antichains are singletons) without being sigma-2-linked; antichains are now sets of elements that pairwise have no common lower bound. The Handbook asks a different question: if P is a countable union of sets without infinite antichains, is P a countable union of sets P_m such that every antichain in P_m has at most m elements? It mentions neither a measure nor linked sets. E. Thümmel answered it negatively (The problem of Horn and Tarski, Proc. Amer. Math. Soc. 142 (2014), 1997-2000), so no follow-up problem is listed. The counterexample here concerns only the implication as stated in this entry.",
       "rank": 1248,
       "id": "TBE-OP-1248"
     },
