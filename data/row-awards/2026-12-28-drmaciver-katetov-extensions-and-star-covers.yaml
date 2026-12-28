@@ -1,0 +1,17 @@
+id: 2026-12-28-drmaciver-katetov-extensions-and-star-covers
+date: "2026-12-28"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-28-0512-abc22e43a
+head_snapshot: 2026-12-28-0634-a771b1cd8
+delta_bits_mature: 0.002516
+points: 7
+commit: "a771b1cd8"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements (Codex),
+  #2177, #2179 and #2180, merged in #2186: small diagonals and Katětov extensions, star
+  selections, compact covers and base multiplicities. The other pull requests merged in #2186
+  add Lean solutions to open problems and change no content. The counting method did not change.
