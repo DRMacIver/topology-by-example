@@ -25,10 +25,10 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 331 | 4 | 27 | 364 |
-| All pairs | 84 | 1,266 | 7 | 47 | 1,404 |
+| Two of the fourteen further properties | 2 | 332 | 4 | 26 | 364 |
+| All pairs | 84 | 1,267 | 7 | 46 | 1,404 |
 
-There are **54 gaps using only the Lean results**, of which 7 have proposed
+There are **53 gaps using only the Lean results**, of which 7 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -78,16 +78,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,033 |
+| Witnessed in Lean | 17,057 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 152 |
+| Drafts checked by a second reader | 151 |
 | Drafts awaiting a second reading | 102 |
-| Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 753 |
+| Unwitnessed, with at least one unwitnessed pair | 1,689 |
+| Unwitnessed, with every pair witnessed | 772 |
 
-The last line is where to look for questions specific to triples. In 629
-of these cases all three pairs have Lean witnesses. Restricting the 753
-to the fourteen further properties leaves 211. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 648
+of these cases all three pairs have Lean witnesses. Restricting the 772
+to the fourteen further properties leaves 221. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -191,7 +191,7 @@ with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
 
-## The 47 gaps even allowing informal arguments
+## The 46 gaps even allowing informal arguments
 
 Each entry is a proposed conclusion for the premise in the first column. Read each
 also in contrapositive form. For example, the entry $¬K$ in the $I$ row includes
@@ -209,7 +209,6 @@ $K ⇒ ¬I$. The last column counts how many of the proposals involve only the f
 | Co | B | 0 |
 | N | B | 1 |
 | T | ~V | 1 |
-| B | J | 1 |
 | Tr | J | 1 |
 | V | ~Al | 1 |
 | F | Hp | 1 |
@@ -259,15 +258,12 @@ That removes the familiar hereditarily separable examples
 in [the attempts at $K ⇒ B$](universe-principles/joint-values-3.md). I have less
 confidence in $K ⇒ B$ or $N ⇒ B$ alone.
 
-**I lean against $B ⇒ J$.** The [Model 6 theorem](../../lean/TopologyByExample/Forcing/NSVTower/Model.lean)
-gives Martin's axiom at $\aleph_1$ with an NSV tower. So $Co,C,K,N$ all hold
-and $J$ fails. If $B$ holds in this model, $B ⇒ J$ fails. If $B$ fails,
-all four implications from $Co,C,K,N$ to $B$ fail. The
-[analysis of the tower compactum](universe-principles/joint-values-4.md#4-b-with-not-j-undecided)
-explains why the space witnessing $¬J$ is itself sequentially compact. This leaves
-the value of $B$ in the model open. The [uniformising tower with the point construction](topological-models/handoff.md#a-without-j)
-similarly precludes accepting both $A ⇒ B$ and $B ⇒ J$. A counterexample to
-$A ⇒ B$ needs $¬J$, hence an uncountable $Q$-set.
+**A counterexample to $B ⇒ J$.** The [labelled crossing model](topological-models/handoff.md#b-without-j)
+has Martin's axiom at $\aleph_1$ and an NSV tower. The axiom and
+labelled crossing give $B$, while the tower gives $¬J$. The
+[uniformising tower with the point construction](topological-models/handoff.md#a-without-j)
+gives $A$ with $¬J$ but leaves $B$ undetermined. A counterexample to
+$A ⇒ B$ would require $¬J$ and hence an uncountable $Q$-set.
 
 **Much of the remaining uniformity is explained by the models we have.**
 
@@ -437,7 +433,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 753 cases, keep the gap entries in which none of
+To reproduce the 772 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -450,8 +446,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,063 [joint records](universe-theorems.yaml).
-These 1,164 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,064 [joint records](universe-theorems.yaml).
+These 1,165 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -459,8 +455,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,201 records. The two draft levels
-bring it to 1,890 and 1,974 respectively. All are kept separate from
+for named models, bringing the total to 1,202 records. The two draft levels
+bring it to 1,891 and 1,975 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

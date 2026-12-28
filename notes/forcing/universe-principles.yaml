@@ -18,6 +18,7 @@ principles:
 - {code: LB, name: localisation below one bound, lean: SetTheory.OneBoundLocalization, model: OneBoundLocalizationIn.exists_sentence}
 - {code: EG, name: guessing by escaping finite sets, lean: EscapingGuess, model: escapingGuessSentence}
 - {code: NP, name: no strong P-point, lean: NoStrongPPoint, model: NoStrongPPointIn.exists_sentence}
+- {code: LCross, name: labelled crossing of disjoint pairs, lean: LabelledCrossing, model: LabelledCrossingIn.exists_sentence}
 - {code: DW, name: a compact neighbourhood system, lean: DowCompacta.Principle, model: DowCompacta.PrincipleIn.exists_sentence}
 - {code: DC, name: chains meeting dense families of infinite sets, lean: DenseChains, model: DenseChain.PrincipleIn.exists_sentence}
 - {code: TF, name: a large tower family, lean: LargeTowerFamily, model: LargeTowerFamilyIn.exists_sentence}
@@ -171,6 +172,9 @@ rules:
 - {rule: 'TF, HS => X', kind: lean}
 - {rule: 'TF => ~V', kind: lean}
 - {rule: 'DW => ~A', kind: lean}
+- {rule: 'MA, LCross => B', kind: lean}
+- {rule: 'C, TI => K', kind: lean}
+- {rule: 'C, TI => FB', kind: lean}
 - {rule: 'DC => T', kind: lean}
 - {rule: 'C2, NP, ~X => ~T', kind: lean}
 - {rule: 'SP => CN', kind: lean}

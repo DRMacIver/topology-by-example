@@ -113,7 +113,7 @@ equation alone would remove from 55,216. These counts overlap.
 | $K=N ∧ Hp$ | 4/4 | Lean | 22,094 |
 | $K=L ∧ B$ | 4/4 | Lean | 21,924 |
 | $N=C ∨ A$ | 4/4 | Lean | 25,624 |
-| $J=E ∨ B$ | 4/4 | Lean | 11,232 |
+| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 20,944 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 21,236 |
 | $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 26,268 |
@@ -138,10 +138,12 @@ model each. The former gives $T$ and the latter gives $¬T$.
 
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
-behind many apparent regularities. The three formulas for $K$ using $A$ all
+behind many apparent regularities. The three formulas for $K$ using both $A$ and $Hp$
 need [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
 This is the sole witness to $K$ at the inputs $¬C,A,Hp$, $E,A,Hp$ and
-$¬Co,A,Hp$, respectively.
+$¬Co,A,Hp$, respectively. For $K=Co ∨ (A ∧ L)$ the witness at $¬Co,A,L$
+comes from the [thin set argument](topological-models/handoff.md#thin-sets-with-a-large-tower-number)
+in the large tower number model with induced automorphisms.
 
 ### One more candidate
 
@@ -172,16 +174,15 @@ $N,Hp$. This is the ambiguity between the short and long versions.
 
 ## Which guesses can coexist?
 
-**Model 6 separates two families.** It has $K,L,N,T,¬J,¬X,¬V$ by the
-[model analysis](universe-implications.md#which-would-i-try-to-prove). If $B$
-holds, $J=E ∨ B$ fails. If $¬B$ holds, eight equations in the complete
-shortlist fail. These are both formulas for $K$ using $B$, the three
-formulas for $N$ using $B$, and the displayed formulas for $B$ and $T$.
+The [labelled crossing model](topological-models/handoff.md#b-without-j)
+gives $K,L,N,T,B,¬J,¬X,¬V$. In particular $B$ holds while $J$ fails,
+refuting the earlier guess $J=E ∨ B$.
 
-Of the seventeen guesses in the table, at most **fifteen** fit together with
-the Lean records. The unique group of fifteen omits the $J$ and $T$ equations.
-Including all the drafts, the maximum falls to **twelve**.
-The unique group of twelve also omits $K=L ∧ B$, $N=C ∨ A$ and $N=A ∨ (¬E ∧ T)$.
+Of the seventeen guesses in the table, at most **sixteen** fit together with
+the Lean records. The unique group of sixteen omits $T=X ∨ (B ∧ ¬V)$.
+Including the drafts gives **two** largest groups, each with twelve equations.
+Both also omit $K=L ∧ B$, $N=C ∨ A$ and $N=A ∨ (¬E ∧ T)$.
+One drops $K=Co ∨ (A ∧ L)$, the other $B=A ∨ (¬X ∧ T)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
 
@@ -229,11 +230,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 13 | 10 |
-| Through reviewed drafts, all inputs witnessed | 2 | 9 | 9 |
-| All records, all inputs witnessed | 2 | 4 | 12 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 23 | 110 |
-| All records, allowing guesses (`--include-partial`) | 2 | 24 | 544 |
+| Lean only, all inputs witnessed | 2 | 12 | 11 |
+| Through reviewed drafts, all inputs witnessed | 2 | 8 | 10 |
+| All records, all inputs witnessed | 2 | 3 | 13 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 22 | 112 |
+| All records, allowing guesses (`--include-partial`) | 2 | 23 | 529 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

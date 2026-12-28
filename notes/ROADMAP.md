@@ -120,11 +120,11 @@ are settled without large cardinals.
 Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J, and fourteen models refute 165 others.
-The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,266
-refutations from the Lean results, leaving 54 gaps up to contraposition.
-Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 753 unwitnessed, allowed triples with every pair witnessed, including drafts.
+topological properties the rules give F ⇒ J, and fourteen models refute 166 others.
+The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,267
+refutations from the Lean results, leaving 53 gaps up to contraposition.
+Of these, 46 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 772 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
@@ -157,6 +157,8 @@ gives a complete assignment with CH and no Souslin trees, including a counterexa
 gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tree.
 [Induced automorphisms in a random extension](forcing/topological-models/handoff.md#tr-without-b)
 give a complete assignment with Tr, F and ¬B.
+[Labelled crossing with an NSV tower](forcing/topological-models/handoff.md#b-without-j)
+gives B with ¬J under Martin's axiom.
 For 277 of the remaining questions one sign is witnessed. For 154 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 

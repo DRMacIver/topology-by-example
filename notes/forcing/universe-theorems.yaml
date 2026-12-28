@@ -30,6 +30,7 @@ rules:
 - {rule: 'Dia => ~B', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_B}
 - {rule: 'OC => J', theorem: TopologyByExample.UniverseProperty.OC_imp_J}
 - {rule: '~NT => J', theorem: TopologyByExample.NSVTowers.tightness_of_no_tower}
+- {rule: 'MA, LCross => B', theorem: TopologyByExample.UniversePrinciple.B_of_labelledCrossing}
 - {rule: 'MA, NT => ~J', theorem: TopologyByExample.UniverseProperty.MA1_and_NT_imp_not_J}
 - {rule: 'NS, TC, ~BN => ~J', theorem: TopologyByExample.UniverseRules.NS_and_TC_and_not_BN_imp_not_J}
 - {rule: 'WO, NS, Hu => ~J', theorem: TopologyByExample.UniverseRules.WO_and_NS_and_Hu_imp_not_J}
@@ -179,6 +180,8 @@ rules:
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
 - {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
 - {rule: 'A, Hu, TI => K', theorem: TopologyByExample.UniverseRules.A_and_Hu_and_TI_imp_K}
+- {rule: 'C, TI => K', theorem: TopologyByExample.UniverseRules.C_and_TI_imp_K}
+- {rule: 'C, TI => FB', theorem: TopologyByExample.UniverseRules.C_and_TI_imp_FB}
 - {rule: 'CP, UF => K', theorem: TopologyByExample.UniverseProperty.K_of_families}
 - {rule: 'BN, ~O => ~N', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_N}
 - {rule: 'SO => ~K', theorem: TopologyByExample.UniverseRules.SO_imp_not_K}
@@ -358,6 +361,7 @@ statements:
   LB: TopologyByExample.SetTheory.OneBoundLocalization
   LP: TopologyByExample.ConeSpaces.StrongLindelofCones
   MA: TopologyByExample.UniversePrinciple.MA1
+  LCross: TopologyByExample.LabelledCrossing
   NA: TopologyByExample.SetTheory.NontrivialAutomorphism
   NP: TopologyByExample.CardinalCharacteristics.NoStrongPPoint
   P2: '2 ^ (Cardinal.aleph 2 : Cardinal.{0}) ≤ Cardinal.continuum'
@@ -429,6 +433,7 @@ interpretations:
   RK: {predicate: SplittingCompacta.RankedSplittingIn, proof: TopologyByExample.Forcing.SplittingCompacta.rankedSplittingIn_univ}
   LS: {predicate: SplittingCompacta.SupportedSplittingIn, proof: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}
   ~M: {predicate: MeagreUniformityEqAleph1In, proof: TopologyByExample.UniverseProperty.uniformity_iff_not_M}
+  LCross: {predicate: LabelledCrossingIn, proof: TopologyByExample.Forcing.labelledCrossingIn_univ_iff}
   MA: {predicate: MartinAxiomAleph1In, proof: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
   MB: {predicate: MillerApproximationIn, proof: TopologyByExample.Forcing.MillerApproximationIn.univ_iff}
   MF: {predicate: MonotoneFreeInjectionIn, proof: TopologyByExample.Forcing.monotoneFreeInjectionIn_univ_iff}
@@ -714,6 +719,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.Tall.exists_filling_columns, profile: realised_largeTowerNumber_noTree, also: '~C2, P2, S2, SC, RC, FM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling, profile: realised_largeTowerNumber_noTree, also: 'C2, NA, FM'}
 - {theorem: TopologyByExample.Forcing.MartinPoints.exists_martin_points, profile: realised_martinAxiom, also: 'C2, TI, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower, profile: realised_martinAxiom, also: 'C2, LCross, NM', project: skipThird}
 - {theorem: TopologyByExample.Forcing.DowCompacta.exists_martin, profile: realised_martinAxiom, also: 'C2, DW'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism, profile: realised_martinAxiom, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_localization, profile: realised_laver, also: 'C2, BL'}
