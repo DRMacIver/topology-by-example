@@ -3,7 +3,8 @@
 # Pass one or more stages, in order. Intermediates stay in the work directory.
 # To construct the graph, build the release binary and use the following stages.
 #   inputs prepare mine rank combine sweep shortlist screen
-#   wide-mine wide-rank wide-combine wide-sweep wide-shortlist wide-screen merge dag
+#   wide-mine wide-rank wide-combine wide-sweep wide-shortlist wide-screen
+#   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen merge dag
 # Insert first-width after screen to check the first graph separately.
 set -euo pipefail
 
@@ -139,12 +140,43 @@ for stage in "$@"; do
                 --deep-query --query-timeout-ms 0 --out "$work/wide-reserve.bin" \
                 --summary-out "$work/wide-screen.json"
             ;;
+        plus-mine)
+            mine_batch plus-five 5 --anchor-pairs "$A5_PLUS"
+            mine_batch plus-six 6 --anchor-triples "$A6_PLUS"
+            ;;
+        plus-rank)
+            for label in plus-five plus-six; do
+                echo "Ranking $label"
+                "$bin" filter-mined "${pool[@]}" --mined "$work/mined/$label.bin" \
+                    --exclude-mined "$work/combined.bin,$work/wide.bin" --zero-compat-cov 340 \
+                    --dedup-closures "${model[@]}" "${holdout[@]}" --limit 60000 \
+                    --property-cap 4000 --pair-cap 800 --out "$work/ranked/$label.bin"
+            done
+            ;;
+        plus-combine)
+            combine "$work/plus.bin" plus-five plus-six
+            ;;
+        plus-sweep)
+            "$bin" sweep-mined "${inputs[@]}" --mined "$work/plus.bin" \
+                --out-dir "$work/unhit-plus"
+            ;;
+        plus-shortlist)
+            "$bin" filter-mined "${pool[@]}" --mined "$work/unhit-plus/plus.bin" \
+                --dedup-closures "${model[@]}" "${holdout[@]}" --limit 18000 \
+                --property-cap 1500 --pair-cap 220 --out "$work/plus-short.bin"
+            ;;
+        plus-screen)
+            (cd "$work" && sha256sum --check -) < "$here/plus-shortlist.sha256"
+            "$bin" screen "${inputs[@]}" --mined "$work/plus-short.bin" --skip-op-sweep \
+                --deep-query --query-timeout-ms 0 --out "$work/plus-reserve.bin" \
+                --summary-out "$work/plus-screen.json"
+            ;;
         merge)
-            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin" \
-                --out "$work/joined.bin" --summary-out "$work/joined.json"
+            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin,$work/plus-reserve.bin" \
+                --out "$work/complete.bin" --summary-out "$work/complete.json"
             ;;
         dag)
-            "$bin" dag "${inputs[@]}" --reserve "$work/joined.bin" --out "$work/joined-dag.bin"
+            "$bin" dag "${inputs[@]}" --reserve "$work/complete.bin" --out "$work/complete-dag.bin"
             ;;
         *)
             echo "Unknown stage $stage" >&2

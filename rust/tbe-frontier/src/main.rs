@@ -656,6 +656,8 @@ fn run() -> Result<(), String> {
             cfg.bucket_cap = number(rest, "--bucket-cap")?.unwrap_or(cfg.bucket_cap);
             cfg.property_cap = number(rest, "--property-cap")?.unwrap_or(cfg.property_cap);
             cfg.pair_cap = number(rest, "--pair-cap")?.unwrap_or(cfg.pair_cap);
+            cfg.triple_cap = number(rest, "--triple-cap")?.unwrap_or(cfg.triple_cap);
+            cfg.face_cap = number(rest, "--face-cap")?.unwrap_or(cfg.face_cap);
             cfg.distinct_property_sets = has_flag(rest, "--distinct-property-sets");
             cfg.max_near_jaccard_pct = number(rest, "--max-near-jaccard-pct")?;
             cfg.tournament_k = number(rest, "--tournament-k")?.unwrap_or(cfg.tournament_k);

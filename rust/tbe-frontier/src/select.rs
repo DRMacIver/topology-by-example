@@ -53,12 +53,18 @@ pub struct SelectConfig {
     pub max_arity: Option<usize>,
     /// Hard cap per MinHash bucket (`0` = unlimited).
     pub bucket_cap: usize,
-    /// Limit concentrations around a property or pair of properties, ignoring signs.
-    /// Both limits are optional (`0` = unlimited).
+    /// Limit concentrations around individual properties, pairs and triples,
+    /// ignoring signs. Each limit is optional (`0` = unlimited).
     #[serde(default)]
     pub property_cap: usize,
     #[serde(default)]
     pub pair_cap: usize,
+    #[serde(default)]
+    pub triple_cap: usize,
+    /// Limit questions that become identical after removing a single signed
+    /// condition from each, whichever position it occupies (`0` = unlimited).
+    #[serde(default)]
+    pub face_cap: usize,
     /// Allow only one question on each set of properties, irrespective of signs.
     #[serde(default)]
     pub distinct_property_sets: bool,
@@ -109,6 +115,8 @@ impl Default for SelectConfig {
             bucket_cap: 10,
             property_cap: 0,
             pair_cap: 0,
+            triple_cap: 0,
+            face_cap: 0,
             distinct_property_sets: false,
             max_near_jaccard_pct: None,
             tournament_k: 3,
@@ -159,6 +167,10 @@ pub struct SelectionMetrics {
     pub property_set_count: usize,
     pub max_prop_freq: usize,
     pub max_pair_freq: usize,
+    #[serde(default)]
+    pub max_triple_freq: usize,
+    #[serde(default)]
+    pub max_face_freq: usize,
     pub pct_zero_1miss_named: f64,
     #[serde(default)]
     pub pct_zero_compat_any: f64,
@@ -210,12 +222,28 @@ pub fn hold_out(
     Ok(components)
 }
 
+// The literals in a screened question are in increasing property order.
+fn unsigned_triples(lits: &[u16]) -> impl Iterator<Item = [u16; 3]> + '_ {
+    lits.iter().enumerate().flat_map(move |(i, &a)| {
+        let rest = &lits[i + 1..];
+        rest.iter()
+            .enumerate()
+            .flat_map(move |(j, &b)| rest[j + 1..].iter().map(move |&c| [a / 2, b / 2, c / 2]))
+    })
+}
+
+fn signed_faces(lits: &[u16]) -> impl Iterator<Item = Vec<u16>> + '_ {
+    (0..lits.len()).map(|i| [&lits[..i], &lits[i + 1..]].concat())
+}
+
 /// Use the same limits during the tournament, backfill and final verification.
 /// Distinct near-witness sets can still share the same mining anchors.
 #[derive(Default)]
 struct Occupancy<'a> {
     bands: [FxHashMap<u32, usize>; 4],
     anchors: PropertyCounts,
+    triples: FxHashMap<[u16; 3], usize>,
+    faces: FxHashMap<Vec<u16>, usize>,
     property_sets: FxHashSet<Vec<u16>>,
     near_by_size: BTreeMap<usize, Vec<&'a [u32]>>,
 }
@@ -235,6 +263,12 @@ impl<'a> Occupancy<'a> {
                 .zip(buckets)
                 .all(|(counts, b)| counts.get(b).copied().unwrap_or(0) < cfg.bucket_cap))
             && self.anchors.fits(&t.lits, cfg.property_cap, cfg.pair_cap)
+            && (cfg.triple_cap == 0
+                || unsigned_triples(&t.lits)
+                    .all(|key| self.triples.get(&key).copied().unwrap_or(0) < cfg.triple_cap))
+            && (cfg.face_cap == 0
+                || signed_faces(&t.lits)
+                    .all(|key| self.faces.get(&key).copied().unwrap_or(0) < cfg.face_cap))
             && (!cfg.distinct_property_sets || !self.property_sets.contains(&property_set(&t.lits)))
             && cfg
                 .max_near_jaccard_pct
@@ -269,6 +303,12 @@ impl<'a> Occupancy<'a> {
             *counts.entry(b).or_default() += 1;
         }
         self.anchors.add(&t.lits);
+        for key in unsigned_triples(&t.lits) {
+            *self.triples.entry(key).or_default() += 1;
+        }
+        for key in signed_faces(&t.lits) {
+            *self.faces.entry(key).or_default() += 1;
+        }
         self.property_sets.insert(property_set(&t.lits));
         self.near_by_size
             .entry(t.narrow_near.len())
@@ -660,6 +700,8 @@ pub fn compute_metrics(
         .max()
         .unwrap_or(0);
     let max_pair_freq = counts.anchors.pairs.values().copied().max().unwrap_or(0);
+    let max_triple_freq = counts.triples.values().copied().max().unwrap_or(0);
+    let max_face_freq = counts.faces.values().copied().max().unwrap_or(0);
 
     // Sample up to 25,000 random pairs for near-witness Jaccard distribution.
     let mut jacc = Vec::new();
@@ -705,6 +747,8 @@ pub fn compute_metrics(
         property_set_count: counts.property_sets.len(),
         max_prop_freq,
         max_pair_freq,
+        max_triple_freq,
+        max_face_freq,
         pct_zero_1miss_named: 100.0 * zero_1miss as f64 / denom,
         pct_zero_compat_any: 100.0 * zero_compat_any as f64 / denom,
         pct_cov_ge_95: 100.0 * ge95 as f64 / denom,
@@ -1368,6 +1412,10 @@ pub struct SweepRow {
     pub property_cap: usize,
     pub pair_cap: usize,
     #[serde(default)]
+    pub triple_cap: usize,
+    #[serde(default)]
+    pub face_cap: usize,
+    #[serde(default)]
     pub distinct_property_sets: bool,
     #[serde(default)]
     pub max_near_jaccard_pct: Option<u8>,
@@ -1402,6 +1450,8 @@ pub fn run_sweep(
                 bucket_cap: cfg.bucket_cap,
                 property_cap: cfg.property_cap,
                 pair_cap: cfg.pair_cap,
+                triple_cap: cfg.triple_cap,
+                face_cap: cfg.face_cap,
                 distinct_property_sets: cfg.distinct_property_sets,
                 max_near_jaccard_pct: cfg.max_near_jaccard_pct,
                 w_cone: cfg.w_cone,
@@ -1636,6 +1686,49 @@ mod tests {
         let chosen = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
         assert_eq!(chosen.items.len(), 1);
         assert_eq!(chosen.metrics.max_prop_freq, 1);
+    }
+
+    #[test]
+    fn repeated_triples_ignore_signs_but_faces_retain_them() {
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(3, &[0; 3], &[]);
+        // Removing the first or the last literal gives the same signed face
+        // of the first two questions. All three share p1, p2, p4.
+        for (t, q) in reserve
+            .triples
+            .iter_mut()
+            .zip([[0, 2, 4, 8], [2, 4, 8, 10], [3, 5, 6, 9]])
+        {
+            t.lits = q.to_vec();
+        }
+        dag.reserve_digest = reserve.digest();
+        let mut cfg = SelectConfig {
+            target_n: 3,
+            tournament_k: 3,
+            ..Default::default()
+        };
+        let mut all = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(all.items.len(), 3);
+        assert_eq!(all.metrics.max_triple_freq, 3);
+        assert_eq!(all.metrics.max_face_freq, 2);
+        cfg.face_cap = 1;
+        let faces = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(faces.items.len(), 2);
+        assert_eq!(faces.metrics.max_face_freq, 1);
+        assert_eq!(faces.metrics.max_triple_freq, 2);
+        cfg.face_cap = 0;
+        cfg.triple_cap = 1;
+        let triples = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(triples.items.len(), 1);
+        assert_eq!(triples.metrics.max_triple_freq, 1);
+        // Verification must recalculate both counts, even with stale metrics.
+        all.metrics = triples.metrics;
+        for (face, triple) in [(1, 0), (0, 2)] {
+            all.config.face_cap = face;
+            all.config.triple_cap = triple;
+            assert!(verify_portfolio(&pool, &reserve, &dag, &all)
+                .unwrap_err()
+                .contains("diversity cap exceeded"));
+        }
     }
 
     #[test]

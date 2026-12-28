@@ -219,6 +219,42 @@ def test_joint_image_check_shares_the_input_but_separates_outputs():
     assert rejected(left, right) == []
 
 
+def test_grouped_image_failures_are_rechecked_individually():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    # The input theory permits all three properties. The image theory
+    # forbids A and B together and forces the third property to be false.
+    # Each of A and B is possible on its own.
+    rows = [[0], [2], [4], [0, 2], [1, 2], [3], [5], [5, 0], [0, 4]]
+    for clauses in ([], [[1, 3], [5]]):
+        with Minisat22(bootstrap_with=[[-1, -2], [-3]]) as solver:
+            assert list(check["grouped_conflicts"](solver, rows, clauses)) == [2, 3, 8]
+            assert list(check["conflicts"](solver, rows)) == [2, 3, 8]
+    with Minisat22(bootstrap_with=[[1], [-1]]) as solver:
+        with pytest.raises(ValueError, match="inconsistent background"):
+            list(check["grouped_conflicts"](solver, rows, []))
+
+
+def test_grouped_and_individual_image_checks_agree_on_signed_conjunctions():
+    from itertools import product
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    # Each property can be positive, negative or absent. The last variable
+    # belongs to the output space alone.
+    rows = [[2 * i + x for i, x in enumerate(signs) if x != 2]
+            for signs in product(range(3), repeat=6) if any(x != 2 for x in signs)]
+    theory = [[1, -2], [2, 3, 4], [4, -5, 6]]
+    full = [*theory, [-1, -5, 7], [-3, -7], [-4, 6, -7]]
+    clauses = [[2 * (abs(lit) - 1) + (lit < 0) for lit in row] for row in theory]
+    with Minisat22(bootstrap_with=full) as solver:
+        expected = list(check["conflicts"](solver, rows))
+    assert 0 < len(expected) < len(rows)
+    with Minisat22(bootstrap_with=full) as solver:
+        assert list(check["grouped_conflicts"](solver, rows, clauses)) == expected
+
+
 def test_joint_image_check_uses_self_pairs_and_both_fixed_orders():
     from pysat.solvers import Minisat22
 
@@ -668,7 +704,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked_holdout.read_bytes() == sample.read_bytes()
     scored = tmp_path / "scored.json"
     choose = ["select", *graph, "--model-json", model, "--out", scored, "--target", "1"]
-    for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap"):
+    for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap", "--triple-cap", "--face-cap"):
         assert f"invalid {option}" in run(*choose, option, "typo", fail=True)
         assert f"missing {option}" in run(*choose, option, fail=True)
     assert "non-finite" in run(*choose, "--w-cone", "NaN", fail=True)
