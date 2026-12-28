@@ -8,9 +8,10 @@ lean: TopologyByExample.IsLuzinSet.not_hurewicz
 ---
 ## Statement
 
-Let $X$ be a Polish space without isolated points. If $L\subseteq X$
+Let $X$ be a [Polish](../properties/polish.md) space with
+[no isolated points](../properties/has-isolated-point.md). If $L\subseteq X$
 is uncountable and meets every meagre subset of $X$ in a countable
-set, then $L$ does not have the Hurewicz property.
+set, then $L$ is not [Hurewicz](../properties/hurewicz.md).
 
 ## Proof
 

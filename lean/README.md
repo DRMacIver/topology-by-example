@@ -223,8 +223,9 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   and `CountableTracesDiagonal` complement `Operators/KatetovDiagonal`.
   `Spaces/FlaggedCube`, `FlaggedAlmostP` and `FlaggedSelections` study
   sequence selection in compact almost P-spaces.
-* `Operators/PrivateLoops`, `UncountableDuplicateGroups` and `SequenceWedge`
-  concern connectedness and homotopy. See `Spaces/SequenceWedgeExamples`,
+* `Operators/PrivateLoops` and `UncountableDuplicateGroups` concern
+  connectedness and homotopy. `Operators/SequenceWedge` attaches a convergent
+  sequence at a point, to give failures of cozero complementation. See `Spaces/SequenceWedgeExamples`,
   `CofiniteBranchTree`, `CofiniteRowsApexCut`, `PartialFunctionLine` and
   `TraceQColours` and the tests `Theorems/IsolatedCozero` and
   `SubmaximalPunctiform`.
