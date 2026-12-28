@@ -73,9 +73,9 @@ private theorem hitting_of_two (h : Space .two X) (x : X) (s : ℕ → Set X)
       exact ⟨hy.1, Or.inr (mem_iUnion.mpr ⟨i, hy.1, hi, fun n hn hny ↦
         hy.2 (mem_iUnion₂.mpr ⟨n, hn, hy.1, hny⟩)⟩)⟩
 
-/-- Small hitting subfamilies and `ℵ₁ < 𝔟` suffice for Dow's implication. -/
-theorem one_of_two_of_smallHittingSubfamilies {Y : Type*} [TopologicalSpace Y]
-    (hp : SmallHittingSubfamilies) (hb : ℵ₁ < boundingNumber) (h : Space .two Y) :
+/-- Dow’s implication from hitting subfamilies of size below the bounding number. -/
+theorem one_of_two_of_hittingBelowBounding {Y : Type*} [TopologicalSpace Y]
+    (hp : HittingBelowBounding) (h : Space .two Y) :
     Space .one Y := by
   constructor
   intro x s hs _
@@ -95,11 +95,12 @@ theorem one_of_two_of_smallHittingSubfamilies {Y : Type*} [TopologicalSpace Y]
       (fun i ↦ (hA i).image hf.injOn)
     refine ⟨_, ⟨⟨B, hB⟩, rfl⟩, fun i ↦ Infinite.of_image f ?_⟩
     simpa only [H, image_inter_preimage] using ha i
-  obtain ⟨I, hI, F, hF⟩ := hp.select hh
+  obtain ⟨I, hI, F, hF⟩ :=
+    selectHitting (p := fun c ↦ c < boundingNumber) hp hh
   choose V hV hfin using fun i ↦ (F i).property.2
   choose b hbound using fun i n ↦ ((hfin i n).preimage hf.injOn).bddAbove
   obtain ⟨g, hg⟩ := isEventuallyBounded_of_cardinal_lt (F := range b)
-    (mk_range_le.trans_lt (hI.trans_lt hb))
+    (mk_range_le.trans_lt hI)
   let W := ⋃ n, s n \ f '' Iic (g n)
   have hw : W ⊆ D := iUnion_mono fun _ ↦ sdiff_subset
   have hall (n : ℕ) : (s n \ W).Finite :=
@@ -120,6 +121,12 @@ theorem one_of_two_of_smallHittingSubfamilies {Y : Type*} [TopologicalSpace Y]
   · exact Or.inr (mem_iUnion₂.mpr ⟨n, hn, hys, hy.1.2⟩)
   refine Or.inl ⟨by_contra fun h' ↦ hyn ⟨y, ?_, rfl⟩, hy.1.2⟩
   exact le_trans (hbound i n ⟨⟨hys, hy.2⟩, h'⟩) (hN n (not_lt.mp hn))
+
+/-- Small hitting subfamilies and `ℵ₁ < 𝔟` suffice for Dow's implication. -/
+theorem one_of_two_of_smallHittingSubfamilies {Y : Type*} [TopologicalSpace Y]
+    (hp : SmallHittingSubfamilies) (hb : ℵ₁ < boundingNumber) (h : Space .two Y) :
+    Space .one Y :=
+  one_of_two_of_hittingBelowBounding (hp.hittingBelowBounding hb) h
 
 /-- The stronger small `ω`-hitting principle also suffices. -/
 theorem one_of_two_of_smallHitting {Y : Type*} [TopologicalSpace Y]

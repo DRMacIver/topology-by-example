@@ -86,36 +86,34 @@ theorem row_mem {N : Set ZFSet.{u}} [TransitiveModel N] {X C ξ : ZFSet.{u}}
     ZFSet.sep (fun b ↦ ZFSet.pair ξ b ∈ C) X ∈ N :=
   sep_mem_of_definable (by zfdef) hX
 
-/-- A family of at most `ℵ₁` subsets of a set of size at most `ℵ₁` of the first model belongs to an
-extension by an earlier stage. -/
-theorem exists_stage (hL : I.L = aleph2In M.carrier)
+/-- A family of at most `κ` subsets of a ground set of size at most `κ` is contained in a
+single earlier extension if the length has cofinality above `κ`. -/
+theorem exists_stage_of_bound {κ : ZFSet.{u}} (hO : κ ∈ M.carrier)
+    (hc : IsCardinalIn M.carrier κ) (hw : ZFSet.omega ⊆ κ)
+    (hlim : IsLimitOrdinal I.L)
+    (hbound : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ)
     (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _))) {G : Set ZFSet.{u}}
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) {X F : ZFSet.{u}}
-    (hX : X ∈ M.carrier) (hXi : HasInjectionIn M.carrier X (aleph1In M.carrier))
+    (hX : X ∈ M.carrier) (hXi : HasInjectionIn M.carrier X κ)
     (hF : F ∈ (M.extend _ hG).carrier) (hFX : ∀ x ∈ F, x ⊆ X)
-    (hFi : HasInjectionIn (M.extend _ hG).carrier F (aleph1In (M.extend _ hG).carrier)) :
+    (hFi : HasInjectionIn (M.extend _ hG).carrier F κ) :
     ∃ β, ∃ hβ : β ∈ I.L, ∀ x ∈ F, x ∈ (M.extend _ (I.isGeneric_stage hb hbf hβ hG)).carrier := by
-  have hlim : IsLimitOrdinal I.L := hL ▸ isLimitOrdinal_aleph2In
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
-  rw [h1] at hFi
-  have hO : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   by_cases hne : ∃ x₀, x₀ ∈ F
   swap
-  · have h0 : (∅ : ZFSet.{u}) ∈ I.L := hL ▸ omega_subset_alephNatIn 2 ZFSet.omega_zero
-    exact ⟨∅, h0, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩
+  · by_contra hn
+    exact hlim.2.1 ((ZFSet.eq_empty _).mpr fun β hβ ↦
+      hn ⟨β, hβ, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩)
   obtain ⟨x₀, hx₀⟩ := hne
   obtain ⟨f, hf, hff, hfs⟩ := hasSurjectionIn_of_hasInjectionIn hF (hsub hO) hx₀ hFi
-  let C := ZFSet.sep (fun z ↦ ∃ ξ ∈ aleph1In M.carrier, ∃ b ∈ X, z = ZFSet.pair ξ b ∧
-    ∃ x ∈ F, ZFSet.pair ξ x ∈ f ∧ b ∈ x) (ZFSet.prod (aleph1In M.carrier) X)
+  let C := ZFSet.sep (fun z ↦ ∃ ξ ∈ κ, ∃ b ∈ X, z = ZFSet.pair ξ b ∧
+    ∃ x ∈ F, ZFSet.pair ξ x ∈ f ∧ b ∈ x) (ZFSet.prod κ X)
   have hC : C ∈ (M.extend _ hG).carrier := family_mem (hsub hO) (hsub hX) hF hf
   obtain ⟨β, hβ, hK, h⟩ := I.no_new_limit (hb := hb) (hbf := hbf) (ZFSet.mem_insert _ _) hccc
-    hlim.2.1 hlim.2.2 hO omega_subset_aleph1In (fun K hK hKi hKs ↦ by
-      obtain ⟨γ, hγ, h⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hK (hL ▸ hKs) hKi
-      exact ⟨γ, hL ▸ hγ, h⟩) hG (prod_mem hO hX)
+    hlim.2.1 hlim.2.2 hO hw hbound hG (prod_mem hO hX)
     (hasInjectionIn_trans (prod_mem hO hX) (prod_mem hO hO) hO
       (hasInjectionIn_prod_map hO hX hO hO (hasInjectionIn_refl hO) hXi)
-      (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In omega_subset_aleph1In))
+      (hasInjectionIn_card_prod_self hO hc hw))
     hC ZFSet.sep_subset
   refine ⟨β, hβ, fun x hx ↦ ?_⟩
   obtain ⟨ξ, hξ, hξx⟩ := hfs x hx
@@ -133,6 +131,22 @@ theorem exists_stage (hL : I.L = aleph2In M.carrier)
     obtain ⟨-, ξ', -, b', -, he, x', -, hx', hbx⟩ := ZFSet.mem_sep.mp hbC
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rwa [(isFunction_of_isFunc hff).2 _ _ _ hx' hξx] at hbx
+
+/-- A family of at most `ℵ₁` subsets of a set of size at most `ℵ₁` of the first model belongs to an
+extension by an earlier stage. -/
+theorem exists_stage (hL : I.L = aleph2In M.carrier)
+    (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _))) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) {X F : ZFSet.{u}}
+    (hX : X ∈ M.carrier) (hXi : HasInjectionIn M.carrier X (aleph1In M.carrier))
+    (hF : F ∈ (M.extend _ hG).carrier) (hFX : ∀ x ∈ F, x ⊆ X)
+    (hFi : HasInjectionIn (M.extend _ hG).carrier F (aleph1In (M.extend _ hG).carrier)) :
+    ∃ β, ∃ hβ : β ∈ I.L, ∀ x ∈ F, x ∈ (M.extend _ (I.isGeneric_stage hb hbf hβ hG)).carrier := by
+  rw [ccc_aleph1In_eq M _ hccc hG] at hFi
+  refine I.exists_stage_of_bound hb hbf aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
+    (hL ▸ isLimitOrdinal_aleph2In) ?_ hccc hG hX hXi hF hFX hFi
+  intro K hK hKi hKs
+  obtain ⟨γ, hγ, h⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hK (hL ▸ hKs) hKi
+  exact ⟨γ, hL ▸ hγ, h⟩
 
 /-- The iterand at the stage `β` is always a copy of Hechler forcing. -/
 def IsHechlerStage {β : ZFSet.{u}} (hβ : β ∈ I.L) : Prop :=
@@ -195,20 +209,25 @@ theorem IsHechlerStage.exists_reals {β : ZFSet.{u}} {hβ : β ∈ I.L}
     (genericSet_mem_genericExtension _ hK'.toIsFilter)
   exact Hechler.exists_stems hc hR (hsub I.W_mem) he hNK hH
 
-/-- Cofinally adding dominating functions and Cohen reals raises both cardinal characteristics. -/
-theorem not_bounding_and_not_meagreCovering_of_reals (hL : I.L = aleph2In M.carrier)
+/-- No family of at most `κ` functions is unbounded, and no family of at most `κ` nowhere
+dense trees covers Cantor space, if sufficiently many stages add both kinds of reals. -/
+theorem no_small_unbounded_or_cover {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
+    (hc : IsCardinalIn M.carrier κ) (hwκ : ZFSet.omega ⊆ κ)
+    (hlim : IsLimitOrdinal I.L)
+    (hbound : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ)
     (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)))
     (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧
       I.AddsDominatingAndCohen hb hbf hα)
     {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
-    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
-      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+    (∀ F ∈ (M.extend _ hG).carrier, HasInjectionIn (M.extend _ hG).carrier F κ →
+      ¬ IsUnboundedIn (M.extend _ hG).carrier F) ∧
+    (∀ F ∈ (M.extend _ hG).carrier, HasInjectionIn (M.extend _ hG).carrier F κ →
+      (∀ T ∈ F, IsNowhereDenseTree T) →
+      ¬ ∀ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∃ T ∈ F, InTreeBody c T) := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hlim : IsLimitOrdinal I.L := hL ▸ isLimitOrdinal_aleph2In
   have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
-      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
-    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
+      HasInjectionIn M.carrier B κ :=
+    hasInjectionIn_trans hB hw hκ hc (hasInjectionIn_of_subset hw hwκ)
   -- the reals of a stage after the one which contains a given family
   have hlate (β : ZFSet.{u}) (hβ : β ∈ I.L) :
       (∃ h ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ omegaFunsIn
@@ -243,20 +262,43 @@ theorem not_bounding_and_not_meagreCovering_of_reals (hL : I.L = aleph2In M.carr
       ⟨hs1 (mem_omegaFunsIn.mp hf).1, (mem_omegaFunsIn.mp hf).2⟩)⟩,
       c, mem_cantorRealsIn.mpr ⟨hs2 hcN, hcf⟩, fun T hT ↦ h2 T (hs1 hT)⟩
   constructor
-  · rintro ⟨F, hF, hFi, hFs, hFu⟩
+  · rintro F hF hFi ⟨hFs, hFu⟩
     have hww := prod_mem hw hw
-    obtain ⟨β, hβ, hFβ⟩ := I.exists_stage hb hbf hL hccc hG hww (hwi hww
+    obtain ⟨β, hβ, hFβ⟩ := I.exists_stage_of_bound hb hbf hκ hc hwκ hlim hbound hccc hG
+      hww (hwi hww
       (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hF
       (fun f hf ↦ (mem_omegaFunsIn.mp (hFs hf)).2.1) hFi
     obtain ⟨⟨h, hh, hd⟩, -⟩ := hlate β hβ
     obtain ⟨f, hf, hn⟩ := hFu h hh
     exact hn (hd f (mem_omegaFunsIn.mpr ⟨hFβ f hf, (mem_omegaFunsIn.mp (hFs hf)).2⟩))
-  · rintro ⟨F, hF, hFi, hFn, hFc⟩
-    obtain ⟨β, hβ, hFβ⟩ := I.exists_stage hb hbf hL hccc hG rndBinSeqs_mem
+  · intro F hF hFi hFn hFc
+    obtain ⟨β, hβ, hFβ⟩ := I.exists_stage_of_bound hb hbf hκ hc hwκ hlim hbound hccc hG
+      rndBinSeqs_mem
       (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hF (fun T hT ↦ (hFn T hT).1) hFi
     obtain ⟨-, c, hcr, hd⟩ := hlate β hβ
     obtain ⟨T, hT, hcT⟩ := hFc c hcr
     exact hd T (hFβ T hT) (hFn T hT) hcT
+
+/-- Cofinally adding dominating functions and Cohen reals raises both cardinal characteristics. -/
+theorem not_bounding_and_not_meagreCovering_of_reals (hL : I.L = aleph2In M.carrier)
+    (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)))
+    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧
+      I.AddsDominatingAndCohen hb hbf hα)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
+    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+  have h1 := ccc_aleph1In_eq M _ hccc hG
+  have hbound (K) (hK : K ∈ M.carrier) (hKi : HasInjectionIn M.carrier K (aleph1In M.carrier))
+      (hKs : K ⊆ I.L) : ∃ γ ∈ I.L, K ⊆ γ := by
+    obtain ⟨γ, hγ, h⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hK (hL ▸ hKs) hKi
+    exact ⟨γ, hL ▸ hγ, h⟩
+  obtain ⟨hb, hc⟩ := no_small_unbounded_or_cover aleph1In_mem isCardinalIn_aleph1In
+    omega_subset_aleph1In (hL ▸ isLimitOrdinal_aleph2In) hbound hccc hcof hG
+  constructor
+  · rintro ⟨F, hF, hi, h⟩
+    exact hb F hF (h1 ▸ hi) h
+  · rintro ⟨F, hF, hi, h, hs⟩
+    exact hc F hF (h1 ▸ hi) h hs
 
 /-- If copies of Hechler forcing are used cofinally often in an iteration of length `ω₂`, then
 neither the bounding number nor the covering number of the meagre ideal is `ℵ₁`. -/

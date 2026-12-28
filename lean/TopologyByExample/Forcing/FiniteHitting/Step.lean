@@ -84,26 +84,37 @@ private theorem of_mem_filled (he : IsGenExt U V Q.P Q.le H)
     exact ⟨j, hi.1 hj, hmj, r, he.subset _ hr, hrp,
       ht.mono _ (he.subset _ hq) _ (he.subset _ hr) _ hrq hqj⟩
 
-/-- One step preserving the sets which meet countably many tail-row tests
-preserves the existence of tests from the fixed enumeration. -/
-theorem Tested.step (h : Tested U R F) (he : IsGenExt U V Q.P Q.le H)
-    (hq : HasTests U Q tailRows ∅) : Tested V R F := by
-  refine ⟨he.subset_model h.reals, he.subset_model h.enum, fun A hA hi ↦ ?_⟩
+/-- An infinite set in the extension has a countable family of ground tests. Every old set
+meeting all the infinite tests meets the new set. -/
+theorem one_step_tests (he : IsGenExt U V Q.P Q.le H)
+    (hq : HasTests U Q tailRows ∅) (hA : A ∈ V) (hi : IsInfiniteSubOmega A) :
+    ∃ I ∈ U, IsCountableIn U I ∧ ∃ T ∈ U, ∀ B ∈ U,
+      (∀ a ∈ I, IsInfiniteSubOmega (natSection T a) → ∃ i ∈ natSection T a, i ∈ B) →
+        ∃ i ∈ A, i ∈ B := by
   obtain ⟨D, hD, ht⟩ := he.exists_table hA
   have hd := filled_mem Q hD
   obtain ⟨I, hI, hc, T, hT, hu⟩ := hq _ hd (filled_table Q D)
-  obtain ⟨η, hη, hb⟩ := h.uniform hI hc (W := natSection T) (by unfold natSection sectionIn; zfdef)
-  rw [he.aleph1_eq]
-  refine ⟨η, hη, fun B hB hP ↦ ?_⟩
-  have hBU := trans h.reals hB
+  refine ⟨I, hI, hc, T, hT, fun B hBU hB ↦ ?_⟩
   by_contra hn
   obtain ⟨p, hp, hav⟩ := he.exists_avoiding
     (Φ := fun p ↦ ∃ i ∈ B, ZFSet.pair p i ∈ filled Q D) (by zfdef) fun p hp h' ↦ by
       obtain ⟨i, hiB, hpi⟩ := h'
       exact hn ⟨i, of_mem_filled he ht hi hp hpi, hiB⟩
   obtain ⟨q, hq, r, hr, hrp, hrq⟩ := hu B hBU (closedUnder_empty B)
-    (fun a ha hm ↦ hb a ha (meetsSet_tailRows.mp hm) B hB hP) _ (he.subset _ hp)
+    (fun a ha hm ↦ hB a ha (meetsSet_tailRows.mp hm)) _ (he.subset _ hp)
   obtain ⟨-, i, hiB, hqi⟩ := ZFSet.mem_sep.mp hq
   exact hav r hr hrp ⟨i, hiB, filled_mono ht hr hrq hqi⟩
+
+/-- One step preserving the sets which meet countably many tail-row tests
+preserves the existence of tests from the fixed enumeration. -/
+theorem Tested.step (h : Tested U R F) (he : IsGenExt U V Q.P Q.le H)
+    (hq : HasTests U Q tailRows ∅) : Tested V R F := by
+  refine ⟨he.subset_model h.reals, he.subset_model h.enum, fun A hA hi ↦ ?_⟩
+  obtain ⟨I, hI, hc, T, hT, hu⟩ := one_step_tests he hq hA hi
+  obtain ⟨η, hη, hb⟩ := h.uniform hI hc (W := natSection T) (by unfold natSection sectionIn; zfdef)
+  rw [he.aleph1_eq]
+  refine ⟨η, hη, fun B hB hP ↦ ?_⟩
+  have hBU := trans h.reals hB
+  exact hu _ hBU fun a ha hm ↦ hb a ha hm B hB hP
 
 end TopologyByExample.FiniteHitting

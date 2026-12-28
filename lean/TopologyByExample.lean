@@ -4268,6 +4268,7 @@ public import TopologyByExample.Forcing.IdealChains.Models
 public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.LabelledPairs.Model
 public import TopologyByExample.Forcing.LabelledPairs.Sentence
+public import TopologyByExample.Forcing.LongHitting.Model
 public import TopologyByExample.Forcing.MarkedTree.Bridge
 public import TopologyByExample.Forcing.MarkedTree.Model
 public import TopologyByExample.Forcing.MarkedTree.Sentence

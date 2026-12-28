@@ -53,10 +53,25 @@ theorem SmallHitting.smallHittingSubfamilies (h : SmallHitting) : SmallHittingSu
     let ⟨G, hG, hc, hh⟩ := h H hH hω
     ⟨G, hG, hc, hh.hitting⟩
 
+/-- Every `ω`-hitting family of infinite sets of naturals has a hitting subfamily of size
+strictly less than the bounding number. -/
+def HittingBelowBounding : Prop :=
+  ∀ H : Set (Set ℕ), (∀ B ∈ H, B.Infinite) → OmegaHitting H →
+    ∃ G ⊆ H, #G < CardinalCharacteristics.boundingNumber ∧ Hitting G
+
+/-- The small hitting principle gives a subfamily below `𝔟` when `𝔟` is large. -/
+theorem SmallHittingSubfamilies.hittingBelowBounding (h : SmallHittingSubfamilies)
+    (hb : ℵ₁ < CardinalCharacteristics.boundingNumber) : HittingBelowBounding := by
+  intro H hH hω
+  obtain ⟨G, hg, hc, hh⟩ := h H hH hω
+  exact ⟨G, hg, hc.trans_lt hb, hh⟩
+
 /-- Select a hitting subfamily by its indices. Finite members can be discarded. -/
-theorem SmallHittingSubfamilies.select (h : SmallHittingSubfamilies)
+theorem selectHitting {p : Cardinal.{0} → Prop}
+    (h : ∀ H : Set (Set ℕ), (∀ B ∈ H, B.Infinite) → OmegaHitting H →
+      ∃ G ⊆ H, p (#G) ∧ Hitting G)
     {ι : Type*} {H : ι → Set ℕ} (hh : OmegaHitting (range H)) :
-    ∃ (I : Type), #I ≤ ℵ₁ ∧ ∃ f : I → ι, ∀ A : Set ℕ, A.Infinite →
+    ∃ (I : Type), p (#I) ∧ ∃ f : I → ι, ∀ A : Set ℕ, A.Infinite →
       ∃ i, (A ∩ H (f i)).Infinite := by
   have hω : OmegaHitting {B ∈ range H | B.Infinite} := by
     intro Y hY
@@ -67,6 +82,13 @@ theorem SmallHittingSubfamilies.select (h : SmallHittingSubfamilies)
   refine ⟨G, hc, f, fun A hA ↦ ?_⟩
   obtain ⟨B, hB, hi⟩ := hg A hA
   exact ⟨⟨B, hB⟩, by simpa only [hf] using hi⟩
+
+/-- Select a small hitting subfamily by its indices. Finite members can be discarded. -/
+theorem SmallHittingSubfamilies.select (h : SmallHittingSubfamilies)
+    {ι : Type*} {H : ι → Set ℕ} (hh : OmegaHitting (range H)) :
+    ∃ (I : Type), #I ≤ ℵ₁ ∧ ∃ f : I → ι, ∀ A : Set ℕ, A.Infinite →
+      ∃ i, (A ∩ H (f i)).Infinite :=
+  selectHitting (p := fun c ↦ c ≤ ℵ₁) h hh
 
 /-- Bound a cardinal by producing an `ω`-hitting family whose subfamilies of cardinality below
 that cardinal admit an infinite set almost disjoint from all their members. -/

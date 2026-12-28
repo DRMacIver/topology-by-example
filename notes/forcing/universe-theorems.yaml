@@ -238,6 +238,8 @@ rules:
 - {rule: 'Fp => Hp', theorem: TopologyByExample.UniversePrinciple.Fp_imp_Hp}
 - {rule: 'C, J, KC => B', theorem: TopologyByExample.UniversePrinciple.C_and_J_and_KC_imp_B}
 - {rule: 'MG, MR => C2', theorem: TopologyByExample.UniversePrinciple.MG_and_MR_imp_C2}
+- {rule: 'HS, Hu => HB', theorem: TopologyByExample.UniversePrinciple.HS_and_Hu_imp_HB}
+- {rule: 'HB => Al', theorem: TopologyByExample.UniversePrinciple.HB_imp_Al}
 - {rule: 'SH => HS', theorem: TopologyByExample.UniversePrinciple.SH_imp_HS}
 - {rule: 'C2, ~HS => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_not_HS_imp_not_Al}
 - {rule: 'IP => J', theorem: TopologyByExample.UniversePrinciple.inseparableSteps_imp_J}
@@ -381,6 +383,7 @@ statements:
   SO: TopologyByExample.ExistsSubOstaszewskiSpace
   SP: TopologyByExample.ConeSpaces.SlalomProperty
   SQ: TopologyByExample.SeqCompactPointsFull
+  HB: TopologyByExample.Alpha.HittingBelowBounding
   MT: TopologyByExample.MarkedTreePrinciple
   TI: TopologyByExample.ThinSetPrinciple
   TS: TopologyByExample.EfimovTree.TreeSplitting
@@ -426,6 +429,7 @@ interpretations:
   FT: {predicate: TracedFiltrationIn, proof: TopologyByExample.Forcing.TracedFiltrationIn.univ_iff}
   GF: {predicate: FanIteration.GuidedIn, proof: TopologyByExample.Forcing.FanIteration.GuidedIn.guided, forward: true}
   GK: {predicate: CoherentNormality.ColouringPrincipleIn, proof: TopologyByExample.Forcing.CoherentNormality.colouringPrincipleIn_univ}
+  HB: {predicate: HittingBelowBoundingIn, proof: TopologyByExample.Forcing.HittingBelowBoundingIn.univ_iff}
   HS: {predicate: SmallHittingSubfamiliesIn, proof: TopologyByExample.Forcing.SmallHittingSubfamiliesIn.univ_iff}
   ~Hu: {predicate: BoundingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.bounding_iff_not_Hu}
   IP: {predicate: InseparableStepsIn, proof: TopologyByExample.Forcing.InseparableStepsIn.univ_iff}
@@ -654,6 +658,7 @@ families:
 # Boolean values of the exact properties, e.g. X for power and O for no tree.
 # Records without a profile claim just the explicit conjunction.
 joint:
+- {theorem: TopologyByExample.LongHitting.exists_hitting_tower, profile: realised_hechler_qset_tree, also: '~C2, P2, BE, S2, NS, WO, HB'}
 - {theorem: TopologyByExample.Forcing.MarkedTree.exists_model, also: 'MT, TI, C'}
 - theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint
   profiles: [realised_noSouslin_cohen, realised_noSouslin_cohen_power]

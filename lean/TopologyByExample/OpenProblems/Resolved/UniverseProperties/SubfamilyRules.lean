@@ -38,9 +38,17 @@ theorem HS_imp_D (h : HS) : D := D_iff.mpr (Alpha.SmallHittingSubfamilies.splitt
 theorem HS_and_NE_imp_BN (h : HS) (hn : NE) : BN :=
   BN_iff.mpr (hn.symm.trans (Alpha.SmallHittingSubfamilies.nullCoveringNumber_eq h))
 
+/-- When the bounding number exceeds ℵ₁, the small subfamilies are smaller than it. -/
+theorem HS_and_Hu_imp_HB (h : HS) (hb : Hu) : Alpha.HittingBelowBounding :=
+  Alpha.SmallHittingSubfamilies.hittingBelowBounding h (Hu_iff.mp hb)
+
+/-- It suffices to have hitting subfamilies smaller than the bounding number. -/
+theorem HB_imp_Al (h : Alpha.HittingBelowBounding) : Al :=
+  fun _ _ ↦ Alpha.one_of_two_of_hittingBelowBounding h
+
 /-- Rule `HS, Hu ⇒ Al`. -/
 theorem HS_and_Hu_imp_Al (h : HS) (hb : Hu) : Al :=
-  fun _ _ ↦ Alpha.one_of_two_of_smallHittingSubfamilies h (Hu_iff.mp hb)
+  HB_imp_Al (HS_and_Hu_imp_HB h hb)
 
 /-- Rule `SH => HS`. -/
 theorem SH_imp_HS (h : SH) : HS := Alpha.SmallHitting.smallHittingSubfamilies h

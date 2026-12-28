@@ -27,6 +27,7 @@ principles:
 - {code: DP, name: a splitting diamond for open sets, lean: SplittingDiamond, model: splittingDiamondSentence}
 - {code: SA, name: countably tight compacta are sequentially compact, lean: UniversePrinciple.SA}
 - {code: CD, name: a countably compact dense system, lean: ExistsCompactDenseSystem, model: ExistsCompactDenseSystemIn.exists_sentence}
+- {code: HB, name: hitting below the bounding number, lean: Alpha.HittingBelowBounding, model: HittingBelowBoundingIn.exists_sentence}
 - {code: HS, name: small hitting subfamilies, lean: UniversePrinciple.HS, model: SmallHittingSubfamiliesIn.exists_sentence}
 - {code: IP, name: inseparable steps, lean: TightnessKept.InseparableSteps, model: InseparableStepsIn.exists_sentence}
 - {code: UT, name: a uniformising tower, lean: OrdinalCombinatorics.ExistsUniformisingTower, model: ExistsUniformisingTowerIn.exists_sentence}
@@ -143,6 +144,8 @@ rules:
 - {rule: '~M => LC', kind: lean}
 - {rule: '~M => LP', kind: lean}
 - {rule: 'Hp, ~M => E', kind: lean}
+- {rule: 'HS, Hu => HB', kind: lean}
+- {rule: 'HB => Al', kind: lean}
 - {rule: 'SH => HS', kind: lean}
 - {rule: 'C2, ~HS => ~Al', kind: lean}
 - {rule: 'IP => J', kind: lean}

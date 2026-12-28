@@ -72,6 +72,122 @@ theorem below_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o H R : ZFSet.{u}} (h
     ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ R) o ∈ N :=
   sep_mem_of_definable (by zfdef) ho
 
+/-- The proposals coding sets of rows can all be answered by weak separators. -/
+@[expose] def RowSeparators (N : Set ZFSet.{u}) (o B : ZFSet.{u}) : Prop :=
+  ∀ S D : ZFSet.{u}, S ∈ N → S ⊆ ZFSet.prod o o → S ≠ ∅ →
+    (∃ i ∈ o, ZFSet.pair i i ∉ S) → proposalRows B S = D →
+    ∃ H ∈ N, H ⊆ ZFSet.omega ∧ WeaklySeparates o D
+      (ZFSet.sep (fun i ↦ ZFSet.pair ∅ i ∈ S) o) H
+
+namespace RowSeparators
+
+variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {B : ZFSet.{u}}
+
+/-- **Weak separation.** Put the rows of an arbitrary family on successor rows and list the
+successors of the indices to be avoided on row zero. The extra column `ω` makes the proposal
+nonempty even for a family of empty sets and has no effect on any subset of `ω`. -/
+theorem weakSeparationIn (h : RowSeparators N (aleph1In M) B)
+    (e1 : aleph1In N = aleph1In M) : WeakSeparationIn N := by
+  let o := aleph1In M
+  have ho : aleph1In M ∈ N := e1 ▸ (aleph1In_mem (M := N))
+  have hw : ZFSet.omega.{u} ∈ o := omega_mem_aleph1In
+  have h0 : (∅ : ZFSet.{u}) ∈ o := omega_subset_aleph1In ZFSet.omega_zero
+  have hn (i : ZFSet.{u}) : insert i i ≠ (∅ : ZFSet.{u}) :=
+    fun he ↦ ZFSet.notMem_empty i (he ▸ ZFSet.mem_insert i i)
+  unfold WeakSeparationIn
+  rw [e1]
+  intro D hD _ d hd hdo
+  let S := ZFSet.pairSep (fun z n ↦ (z = ∅ ∧ ∃ i ∈ d, n = insert i i) ∨
+    (z ≠ ∅ ∧ (n = ZFSet.omega ∨ ∃ i ∈ o, z = insert i i ∧ ZFSet.pair i n ∈ D))) o o
+  have hS : S ∈ N := pairSep_mem (by zfdef) ho ho
+  have htag : ZFSet.pair (insert ∅ ∅) ZFSet.omega ∈ S :=
+    pair_mem_pairSep.mpr ⟨succ_mem_aleph1 h0, hw, .inr ⟨hn _, .inl rfl⟩⟩
+  have hS0 : S ≠ ∅ := fun he ↦ ZFSet.notMem_empty _ (he ▸ htag)
+  have hnr : ZFSet.pair ∅ ∅ ∉ S := by
+    intro h
+    rcases (pair_mem_pairSep.mp h).2.2 with ⟨-, i, -, h⟩ | ⟨h, -⟩
+    exacts [hn i h.symm, h rfl]
+  have hrows : proposalRows B S = S :=
+    ite_eq_left (show ∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅ from ⟨_, _, htag, hn _⟩)
+  obtain ⟨H, hH, hHw, hneg, hpos⟩ := h _ _ hS
+    Filling.pairSep_subset hS0 ⟨_, h0, hnr⟩ hrows
+  have row {i k : ZFSet.{u}} (hi : i ∈ o) (hk : k ∈ ZFSet.omega) :
+      ZFSet.pair (insert i i) k ∈ S ↔ ZFSet.pair i k ∈ D := by
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨succ_mem_aleph1 hi, omega_subset_aleph1In hk,
+      .inr ⟨hn _, .inr ⟨i, hi, rfl, h⟩⟩⟩⟩
+    rintro ⟨-, -, ⟨he, -⟩ | ⟨-, rfl | ⟨j, -, he, h⟩⟩⟩
+    · exact (hn _ he).elim
+    · exact (ZFSet.mem_irrefl _ hk).elim
+    · rwa [insert_self_inj he]
+  refine ⟨H, hH, hHw, fun i hi hh ↦ ?_, fun i hi hiD horth ↦ ?_⟩
+  · have hi' := succ_mem_aleph1 (hdo hi)
+    exact hneg _ (ZFSet.mem_sep.mpr ⟨hi', pair_mem_pairSep.mpr ⟨h0, hi',
+      .inl ⟨rfl, i, hi, rfl⟩⟩⟩) (hh.mono fun _ hk h ↦ ⟨h.1, (row (hdo hi) hk).mpr h.2⟩)
+  · refine (hpos _ (succ_mem_aleph1 hi) (hiD.mono fun _ hk ↦ (row hi hk).mpr)
+      (fun j hj ho ↦ ?_)).mono fun _ hk h ↦ ⟨h.1, (row hi hk).mp h.2⟩
+    rcases (pair_mem_pairSep.mp (ZFSet.mem_sep.mp hj).2).2.2 with ⟨-, l, hl, rfl⟩ | ⟨h, -⟩
+    · exact horth l hl (ho.mono fun _ hk h ↦ ⟨(row hi hk).mp h.1, (row (hdo hl) hk).mp h.2⟩)
+    · exact h rfl
+
+/-- **An uncountable `Q`-set.** If `B` lists the codes of `ℵ₁` reals, then the set of these reals is
+a `Q`-set in the final model. -/
+theorem existsQSetIn (h : RowSeparators N (aleph1In M) B) (hsub : M ⊆ N)
+    (e1 : aleph1In N = aleph1In M) {x i : ZFSet.{u}} (hB : Avoid.Codes M x i B) :
+    ExistsQSetIn N := by
+  have h1M := aleph1In_mem (M := M)
+  have hw1 : ZFSet.omega.{u} ⊆ aleph1In M := omega_subset_aleph1In
+  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M := hw1 ZFSet.omega_zero
+  have hxN := hsub hB.x_mem
+  have hxF := isFunction_of_isFunc hB.func
+  refine ⟨ran x, ran_mem hxN, fun hc ↦ not_isCountableIn_aleph1In (M := N) ?_, fun y hy ↦ ?_,
+    fun A hA hAx ↦ ?_⟩
+  · rw [e1]
+    refine isCountableIn_of_hasInjectionIn (hsub h1M) (ran_mem hxN) ⟨x, hxN, ⟨fun z hz ↦ ?_,
+      hB.func.2⟩, fun a ha b hb y _ h h' ↦ hB.inj a ha b hb ?_⟩ hc
+    · obtain ⟨a, ha, y, -, rfl⟩ := ZFSet.mem_prod.mp (hB.func.1 hz)
+      exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩
+    · rw [apply_eq_of_mem hxF h, apply_eq_of_mem hxF h']
+  · obtain ⟨a, ha⟩ := mem_ran.mp hy
+    obtain ⟨hyM, hyf⟩ := mem_cantorRealsIn.mp (ZFSet.pair_mem_prod.mp (hB.func.1 ha)).2
+    exact mem_cantorRealsIn.mpr ⟨hsub hyM, hyf⟩
+  have hxa {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) : ZFSet.pair ξ (apply x ξ) ∈ x := by
+    obtain ⟨y, hy, -⟩ := hB.func.2 ξ hξ
+    rwa [apply_eq_of_mem hxF hy]
+  -- the relation which codes `A`
+  let S := ZFSet.pairSep (fun z ξ ↦ z = ∅ ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In M)
+    (aleph1In M)
+  have hS : S ∈ N := pairSep_mem ((((PureDelta0.isEmpty 0).and (PureDelta0.bex 2
+    (PureDelta0.pair_mem 2 0 4))).toDefinable2 (M := N) [A, x]
+      (by simpa using ⟨hA, hxN⟩)).of_iff fun _ _ ↦ Iff.rfl) (hsub h1M) (hsub h1M)
+  have hSm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) :
+      ZFSet.pair ∅ ξ ∈ S ↔ apply x ξ ∈ A := by
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, hxa hξ⟩⟩
+    rintro ⟨-, -, -, y, hy, hp⟩
+    rwa [apply_eq_of_mem hxF hp]
+  by_cases hS0 : S = ∅
+  · refine ⟨∅, empty_mem N, isCountableIn_empty, fun y hy ↦ iff_of_false (fun hyA ↦ ?_) ?_⟩
+    · obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
+      have hξ1 := (ZFSet.pair_mem_prod.mp (hB.func.1 hξ)).1
+      exact ZFSet.notMem_empty _ (hS0 ▸ (hSm hξ1).mpr (apply_eq_of_mem hxF hξ ▸ hyA))
+    · rintro ⟨T, hT, -⟩
+      exact ZFSet.notMem_empty _ hT
+  have hzero {z n : ZFSet.{u}} (hz : ZFSet.pair z n ∈ S) : z = ∅ :=
+    (pair_mem_pairSep.mp hz).2.2.1
+  have hrows : proposalRows B S = B := by
+    unfold proposalRows
+    exact ite_eq_right fun ⟨_, _, hz, hn⟩ ↦ hn (hzero hz)
+  obtain ⟨H, hH, -, hneg, hpos⟩ := h _ _ hS
+    Filling.pairSep_subset hS0
+    ⟨_, hw1 (zfNat_mem_omega 1), fun h ↦ empty_ne_zfNat_one (hzero h).symm⟩ hrows
+  refine hB.exists_family hsub hH fun ξ hξ ↦ ?_
+  rw [← hSm hξ]
+  refine ⟨fun h ↦ hneg ξ (ZFSet.mem_sep.mpr ⟨hξ, h⟩), fun hno ↦ ?_⟩
+  by_contra hξS
+  exact hno (hpos ξ hξ (hB.often hξ) fun η hη ↦ hB.almost_disjoint hξ (ZFSet.mem_sep.mp hη).1
+    fun he ↦ hξS (he ▸ (ZFSet.mem_sep.mp hη).2))
+
+end RowSeparators
+
 namespace IsMixed
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
@@ -146,113 +262,23 @@ private theorem exists_avoider {S D : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).car
   exact Avoid.often_values hc hDK hSK hW heK (hsK (trans aleph1In_mem hi)) hgen ho fun j hj ↦
     hd j (ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp (hSs hj)).2, hj⟩)
 
-/-- **Weak separation.** Put the rows of an arbitrary family on successor rows and list the
-successors of the indices to be avoided on row zero. The extra column `ω` makes the proposal
-nonempty even for a family of empty sets and has no effect on any subset of `ω`. -/
-theorem weakSeparationIn : WeakSeparationIn (M.extend _ hG).carrier := by
-  let N := (M.extend _ hG).carrier
-  let o := aleph1In M.carrier
-  have e1 : aleph1In N = o := ccc_aleph1In_eq M _ (h.ccc hrf hB hTP hTc hT _ _) hG
-  have ho : o ∈ N := e1 ▸ aleph1In_mem
-  have hw : ZFSet.omega.{u} ∈ o := omega_mem_aleph1In
-  have h0 : (∅ : ZFSet.{u}) ∈ o := omega_subset_aleph1In ZFSet.omega_zero
-  have hn (i : ZFSet.{u}) : insert i i ≠ (∅ : ZFSet.{u}) :=
-    fun he ↦ ZFSet.notMem_empty i (he ▸ ZFSet.mem_insert i i)
-  unfold WeakSeparationIn
-  rw [e1]
-  intro D hD _ d hd hdo
-  let S := ZFSet.pairSep (fun z n ↦ (z = ∅ ∧ ∃ i ∈ d, n = insert i i) ∨
-    (z ≠ ∅ ∧ (n = ZFSet.omega ∨ ∃ i ∈ o, z = insert i i ∧ ZFSet.pair i n ∈ D))) o o
-  have hS : S ∈ N := pairSep_mem (by zfdef) ho ho
-  have htag : ZFSet.pair (insert ∅ ∅) ZFSet.omega ∈ S :=
-    pair_mem_pairSep.mpr ⟨succ_mem_aleph1 h0, hw, .inr ⟨hn _, .inl rfl⟩⟩
-  have hS0 : S ≠ ∅ := fun he ↦ ZFSet.notMem_empty _ (he ▸ htag)
-  have hnr : ZFSet.pair ∅ ∅ ∉ S := by
-    intro h
-    rcases (pair_mem_pairSep.mp h).2.2 with ⟨-, i, -, h⟩ | ⟨h, -⟩
-    exacts [hn i h.symm, h rfl]
-  have hrows : proposalRows B S = S :=
-    ite_eq_left (show ∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅ from ⟨_, _, htag, hn _⟩)
-  obtain ⟨H, hH, hHw, hneg, hpos⟩ := h.exists_avoider hrf hB hTP hTc hT hhit hG hS
-    Filling.pairSep_subset hS0 ⟨_, h0, hnr⟩ hrows
-  have row {i k : ZFSet.{u}} (hi : i ∈ o) (hk : k ∈ ZFSet.omega) :
-      ZFSet.pair (insert i i) k ∈ S ↔ ZFSet.pair i k ∈ D := by
-    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨succ_mem_aleph1 hi, omega_subset_aleph1In hk,
-      .inr ⟨hn _, .inr ⟨i, hi, rfl, h⟩⟩⟩⟩
-    rintro ⟨-, -, ⟨he, -⟩ | ⟨-, rfl | ⟨j, -, he, h⟩⟩⟩
-    · exact (hn _ he).elim
-    · exact (ZFSet.mem_irrefl _ hk).elim
-    · rwa [insert_self_inj he]
-  refine ⟨H, hH, hHw, fun i hi hh ↦ ?_, fun i hi hiD horth ↦ ?_⟩
-  · have hi' := succ_mem_aleph1 (hdo hi)
-    exact hneg _ (ZFSet.mem_sep.mpr ⟨hi', pair_mem_pairSep.mpr ⟨h0, hi',
-      .inl ⟨rfl, i, hi, rfl⟩⟩⟩) (hh.mono fun _ hk h ↦ ⟨h.1, (row (hdo hi) hk).mpr h.2⟩)
-  · refine (hpos _ (succ_mem_aleph1 hi) (hiD.mono fun _ hk ↦ (row hi hk).mpr)
-      (fun j hj ho ↦ ?_)).mono fun _ hk h ↦ ⟨h.1, (row hi hk).mp h.2⟩
-    rcases (pair_mem_pairSep.mp (ZFSet.mem_sep.mp hj).2).2.2 with ⟨-, l, hl, rfl⟩ | ⟨h, -⟩
-    · exact horth l hl (ho.mono fun _ hk h ↦ ⟨(row hi hk).mp h.1, (row (hdo hl) hk).mp h.2⟩)
-    · exact h rfl
+private theorem rowSeparators :
+    RowSeparators (M.extend _ hG).carrier (aleph1In M.carrier) B :=
+  fun _ _ ↦ h.exists_avoider hrf hB hTP hTc hT hhit hG
+
+/-- The mixed iteration weakly separates orthogonal families. -/
+theorem weakSeparationIn : WeakSeparationIn (M.extend _ hG).carrier :=
+  (h.rowSeparators hrf hB hTP hTc hT hhit hG).weakSeparationIn
+    (ccc_aleph1In_eq M _ (h.ccc hrf hB hTP hTc hT _ _) hG)
 
 omit hB in
 /-- **An uncountable `Q`-set.** If `B` lists the codes of `ℵ₁` reals, then the set of these reals is
 a `Q`-set in the final model. -/
 theorem existsQSetIn {x i : ZFSet.{u}} (hB : Avoid.Codes M.carrier x i B) :
-    ExistsQSetIn (M.extend _ hG).carrier := by
-  let N := (M.extend _ hG).carrier
-  have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have e1 : aleph1In N = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (h.ccc hrf hB.B_mem hTP hTc hT _ _) hG
-  have h1M := aleph1In_mem (M := M.carrier)
-  have hw1 : ZFSet.omega.{u} ⊆ aleph1In M.carrier := omega_subset_aleph1In
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := hw1 ZFSet.omega_zero
-  have hxN := hsub hB.x_mem
-  have hxF := isFunction_of_isFunc hB.func
-  refine ⟨ran x, ran_mem hxN, fun hc ↦ not_isCountableIn_aleph1In (M := N) ?_, fun y hy ↦ ?_,
-    fun A hA hAx ↦ ?_⟩
-  · rw [e1]
-    refine isCountableIn_of_hasInjectionIn (hsub h1M) (ran_mem hxN) ⟨x, hxN, ⟨fun z hz ↦ ?_,
-      hB.func.2⟩, fun a ha b hb y _ h h' ↦ hB.inj a ha b hb ?_⟩ hc
-    · obtain ⟨a, ha, y, -, rfl⟩ := ZFSet.mem_prod.mp (hB.func.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩
-    · rw [apply_eq_of_mem hxF h, apply_eq_of_mem hxF h']
-  · obtain ⟨a, ha⟩ := mem_ran.mp hy
-    obtain ⟨hyM, hyf⟩ := mem_cantorRealsIn.mp (ZFSet.pair_mem_prod.mp (hB.func.1 ha)).2
-    exact mem_cantorRealsIn.mpr ⟨hsub hyM, hyf⟩
-  have hxa {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) : ZFSet.pair ξ (apply x ξ) ∈ x := by
-    obtain ⟨y, hy, -⟩ := hB.func.2 ξ hξ
-    rwa [apply_eq_of_mem hxF hy]
-  -- the relation which codes `A`
-  let S := ZFSet.pairSep (fun z ξ ↦ z = ∅ ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In M.carrier)
-    (aleph1In M.carrier)
-  have hS : S ∈ N := pairSep_mem ((((PureDelta0.isEmpty 0).and (PureDelta0.bex 2
-    (PureDelta0.pair_mem 2 0 4))).toDefinable2 (M := N) [A, x]
-      (by simpa using ⟨hA, hxN⟩)).of_iff fun _ _ ↦ Iff.rfl) (hsub h1M) (hsub h1M)
-  have hSm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) :
-      ZFSet.pair ∅ ξ ∈ S ↔ apply x ξ ∈ A := by
-    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, hxa hξ⟩⟩
-    rintro ⟨-, -, -, y, hy, hp⟩
-    rwa [apply_eq_of_mem hxF hp]
-  by_cases hS0 : S = ∅
-  · refine ⟨∅, empty_mem N, isCountableIn_empty, fun y hy ↦ iff_of_false (fun hyA ↦ ?_) ?_⟩
-    · obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
-      have hξ1 := (ZFSet.pair_mem_prod.mp (hB.func.1 hξ)).1
-      exact ZFSet.notMem_empty _ (hS0 ▸ (hSm hξ1).mpr (apply_eq_of_mem hxF hξ ▸ hyA))
-    · rintro ⟨T, hT, -⟩
-      exact ZFSet.notMem_empty _ hT
-  have hzero {z n : ZFSet.{u}} (hz : ZFSet.pair z n ∈ S) : z = ∅ :=
-    (pair_mem_pairSep.mp hz).2.2.1
-  have hrows : proposalRows B S = B := by
-    unfold proposalRows
-    exact ite_eq_right fun ⟨_, _, hz, hn⟩ ↦ hn (hzero hz)
-  obtain ⟨H, hH, -, hneg, hpos⟩ := h.exists_avoider hrf hB.B_mem hTP hTc hT hhit hG hS
-    Filling.pairSep_subset hS0
-    ⟨_, hw1 (zfNat_mem_omega 1), fun h ↦ empty_ne_zfNat_one (hzero h).symm⟩ hrows
-  refine hB.exists_family hsub hH fun ξ hξ ↦ ?_
-  rw [← hSm hξ]
-  refine ⟨fun h ↦ hneg ξ (ZFSet.mem_sep.mpr ⟨hξ, h⟩), fun hno ↦ ?_⟩
-  by_contra hξS
-  exact hno (hpos ξ hξ (hB.often hξ) fun η hη ↦ hB.almost_disjoint hξ (ZFSet.mem_sep.mp hη).1
-    fun he ↦ hξS (he ▸ (ZFSet.mem_sep.mp hη).2))
+    ExistsQSetIn (M.extend _ hG).carrier :=
+  (h.rowSeparators hrf hB.B_mem hTP hTc hT hhit hG).existsQSetIn
+    (subset_genericExtension _ hG.one_mem)
+    (ccc_aleph1In_eq M _ (h.ccc hrf hB.B_mem hTP hTc hT _ _) hG) hB
 
 /-- **Filters for accepted posets.** In the final model consider a poset of size at most `ℵ₁`
 whose copies on `ω₁` pass the chosen test. It has a filter which meets any `ℵ₁` given dense
