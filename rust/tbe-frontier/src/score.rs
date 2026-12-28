@@ -23,6 +23,10 @@ pub struct LinearHead {
 pub struct SolveProbabilityModel {
     #[serde(default)]
     pub kb_fingerprint: Option<String>,
+    /// After a vocabulary expansion, count consequences only on the
+    /// predicates used to fit the three numeric closure features.
+    #[serde(default)]
+    pub count_properties: Option<Vec<String>>,
     #[serde(default)]
     pub numeric_features: Vec<String>,
     #[serde(default)]
@@ -48,6 +52,7 @@ struct CompiledHead {
 /// Fast compiled scorer indexed directly by `tbe-frontier` literal codes.
 #[derive(Debug, Clone)]
 pub struct CompiledScorer {
+    count_mask: LitBits,
     mean_ar: f64,
     std_ar: f64,
     mean_cs: f64,
@@ -72,12 +77,13 @@ fn sigmoid(x: f64) -> f64 {
 }
 
 #[inline]
-fn count_pos_neg(bits: &LitBits) -> (u32, u32) {
+fn count_pos_neg(bits: &LitBits, mask: &LitBits) -> (u32, u32) {
     const EVEN_MASK: u64 = 0x5555_5555_5555_5555;
     const ODD_MASK: u64 = 0xaaaa_aaaa_aaaa_aaaa;
     let mut pos = 0u32;
     let mut neg = 0u32;
-    for &w in &bits.words {
+    for (&word, &keep) in bits.words.iter().zip(&mask.words) {
+        let w = word & keep;
         pos += (w & EVEN_MASK).count_ones();
         neg += (w & ODD_MASK).count_ones();
     }
@@ -167,6 +173,21 @@ impl CompiledScorer {
             .map(|(i, p)| (p.as_str(), i))
             .collect();
         let n_lits = 2 * prop_ids.len();
+        let mut count_mask = LitBits::new(n_lits);
+        let names = model.count_properties.as_deref().unwrap_or(prop_ids);
+        if names.is_empty() {
+            return Err("empty model count vocabulary".into());
+        }
+        for name in names {
+            let &i = prop_idx
+                .get(name.as_str())
+                .ok_or_else(|| format!("unknown count property {name}"))?;
+            if count_mask.has(2 * i) {
+                return Err(format!("duplicate count property {name}"));
+            }
+            count_mask.set(2 * i);
+            count_mask.set(2 * i + 1);
+        }
 
         let mut mean_ar = 0.0;
         let mut std_ar = 1.0;
@@ -212,6 +233,7 @@ impl CompiledScorer {
             .transpose()?;
 
         Ok(Self {
+            count_mask,
             mean_ar,
             std_ar,
             mean_cs,
@@ -239,7 +261,7 @@ impl CompiledScorer {
             }
         }
         let ar = lits.len() as f64;
-        let (cp_u, cn_u) = count_pos_neg(closure);
+        let (cp_u, cn_u) = count_pos_neg(closure, &self.count_mask);
         let cp = cp_u as f64;
         let cn = cn_u as f64;
         let cs = cp + cn;
@@ -305,6 +327,7 @@ mod tests {
         weights.insert("n:cn".to_string(), 0.3);
         let mut model = SolveProbabilityModel {
             kb_fingerprint: None,
+            count_properties: None,
             numeric_features: vec![
                 "n:ar".to_string(),
                 "n:cs".to_string(),
@@ -321,6 +344,21 @@ mod tests {
         };
         let scorer = CompiledScorer::compile(&model, &prop_ids).unwrap();
         assert!(CompiledScorer::compile(&model, &prop_ids[..2]).is_err());
+        // Add one positive and one negative consequence on new predicates,
+        // with the original three predicates now at different indices.
+        let expanded = ["d", "a", "b", "e", "c"].map(String::from);
+        model.count_properties = Some(prop_ids.clone());
+        let transferred = CompiledScorer::compile(&model, &expanded).unwrap();
+        let mut expanded_closure = LitBits::new(10);
+        for lit in [0, 2, 5, 7, 8] {
+            expanded_closure.set(lit);
+        }
+        let transferred_score = transferred.p_unsolved(&[2, 5], &expanded_closure);
+        model.count_properties = Some(vec!["a".into(), "a".into()]);
+        assert!(CompiledScorer::compile(&model, &expanded).is_err());
+        model.count_properties = Some(vec!["missing".into()]);
+        assert!(CompiledScorer::compile(&model, &expanded).is_err());
+        model.count_properties = None;
         model.numeric_stds.pop();
         assert!(CompiledScorer::compile(&model, &prop_ids).is_err());
         let mut closure = LitBits::new(6);
@@ -345,6 +383,7 @@ mod tests {
         // z = 1.0 - 0.5 + 0.25 - 1.0 + 0 = -0.25
         let expected_solve = 1.0 / (1.0 + (0.25f64).exp());
         let got_unsol = scorer.p_strict_unsolved(&triple);
+        assert_eq!(transferred_score, got_unsol);
         assert!((got_unsol - (1.0 - expected_solve)).abs() < 1e-12);
         assert!(scorer.p_ver_unres(&triple).is_none());
     }

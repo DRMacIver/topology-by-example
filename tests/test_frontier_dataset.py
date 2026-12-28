@@ -39,6 +39,42 @@ def _load_frontier_closure():
     return mod
 
 
+def test_release_reindexes_signed_pilots_and_preserves_model():
+    script = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))
+    kb = dict(fingerprint=script["RELEASE_KB"], properties=[
+        dict(id="b", lean="B X"), dict(id="c", lean="C X"), dict(id="a", lean="A X"),
+    ])
+    vocab = dict(kb_fingerprint="pilot", properties=["a", "b"],
+                 lean_sha256=hashlib.sha256(json.dumps(["A X", "B X"]).encode()).hexdigest())
+    model = dict(kb_fingerprint="pilot", strict_solve={"intercept": 0, "weights": {"r:-b": 1}})
+    prepare = script["prepare"]
+    scoring, pilots, excluded = prepare(kb, vocab, model, [[0, 3], [1, 2]])
+    assert scoring["kb_fingerprint"] == kb["fingerprint"]
+    assert scoring["training_kb_fingerprint"] == model["kb_fingerprint"] == "pilot"
+    assert scoring["strict_solve"] == model["strict_solve"]
+    assert scoring["count_properties"] == ["a", "b"]
+    assert pilots == [[1, 4], [0, 5]] and excluded == ["c"]
+    with pytest.raises(ValueError, match="library"):
+        prepare(dict(kb, fingerprint="other"), vocab, model, [[0, 3]])
+    for bad in ([[0, 1]], [[0, 4]], [[0, -1]], [[0, 3], [3, 0]]):
+        with pytest.raises(ValueError, match="pilot"):
+            prepare(kb, vocab, model, bad)
+    kb["properties"][2]["lean"] = "D X"
+    with pytest.raises(ValueError, match="predicate"):
+        prepare(kb, vocab, model, [[0, 3]])
+
+
+def test_release_holdout_skips_unsatisfiable_pilots_and_counts_equivalences():
+    script = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))
+    holdout = script["satisfiable_pilots"]
+    pilots = [[0, 2], [1, 2], [2, 4]]
+    assert holdout(pilots, [[0, 2, 4], None, [0, 2, 4]]) == ([[0, 2], [2, 4]], 1)
+    with pytest.raises(ValueError):
+        holdout(pilots, [[0, 2, 4], None])
+    with pytest.raises(ValueError, match="condition"):
+        holdout(pilots, [[0, 2, 4], [0, 2], None])
+
+
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
     src = tmp_path / "bundle"
     src.mkdir()

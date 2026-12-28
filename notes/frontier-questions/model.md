@@ -52,7 +52,7 @@ The five groups of 60 yielded 12, 27, 37, 39 and 41 UNSOLVED responses
 
 ## Frozen coefficients
 
-The release uses the later library with fingerprint `95d8da2a26dfa79e`.
+The fit used the later library with fingerprint `95d8da2a26dfa79e`.
 The predicates and their order were unchanged. The enlarged pool gave
 witnesses for two pilot questions. We omitted those two from fitting and
 excluded all 984 questions from selection. We recomputed all 984 closures
@@ -76,6 +76,30 @@ index zero. Selection removes the entire strongly connected component of
 any candidate with the same closure as a pilot question. Individual
 judgements and proof attempts are kept out of the release and the
 repository.
+
+## Applying the model after the library expanded
+
+The release search uses fingerprint `fa4eac76a372187d`. The library now
+has 394 predicates and their order has changed. We keep the original
+313 as the vocabulary for questions, since we have no pilot responses
+about the other 81. We use all 394 when deriving consequences, checking
+consistency and looking for witnesses. We project the resulting closure
+onto the 313 predicates before counting positive and negative literals
+for the model. This keeps the units of the fitted features. New
+implications between the original predicates can still change a score.
+No coefficient was refitted.
+
+[vocabulary.json](vocabulary.json) records the property identifiers in
+the order exported at `be84f56b1fa626ab32eba6b52304b66269cc307f` and
+the SHA-256 of the JSON array of their Lean expressions. After building
+the pool, run `python notes/frontier-questions/prepare.py WORK` with
+`kb.json` and `pool.bin` in `WORK`. It checks those expressions, maps
+each signed pilot condition by identifier, and writes the projected
+model, the names to omit from mining and the exclusions for selection.
+The new clauses make 15 pilots inconsistent. Such a question cannot
+pass the satisfiability check. The other 969 questions have 966 distinct
+closures, all excluded. We checked these closures and all 15 conflicts
+independently with CaDiCaL.
 
 ## Fitting on a separate set of attempts
 
