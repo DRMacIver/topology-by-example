@@ -66,7 +66,7 @@ theorem followable_constant {R : ZFSet.{u}} (hR : R ∈ M.carrier)
     ⟨R, subset_genericExtension _ hK.one_mem hR, hRs, rfl⟩
 
 /-- Interleave two rules and an optional test for retaining the proposed
-name. The test may refer to the ordinal or to the earlier order. -/
+name. Use `T` on the reserved stages and `L` on their immediate successors. -/
 theorem exists_keeping_reserved_pair (hpow : HasInjectionIn M.carrier
       (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier))
     {T : Rule M} (hT : T.Followable) {rst : ZFSet.{u}} (hr : rst ∈ M.carrier)
@@ -76,12 +76,14 @@ theorem exists_keeping_reserved_pair (hpow : HasInjectionIn M.carrier
     ∃ B : Book M, B.Visits L ∧ B.Visits R ∧ (s → B.Visits (U.keep L)) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
         T B (apply rst α) (apply B.f α) α hα) ∧
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
+        L B (apply rst α) (apply B.f (insert α α)) _ (isLimitOrdinal_aleph2In.2.2 α hα)) ∧
       ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) →
         ∃ F ∈ fsNicePreorders M.carrier,
           (s ∧ U B F (apply B.f α) α hα) ∨
             L B F (apply B.f α) α hα ∨ R B F (apply B.f α) α hα := by
   let K : Fin 3 → Rule M := fun i ↦
-    if i = 0 ∧ s then U.keep L else if i = 2 then R else L
+    if i = 1 ∧ s then U.keep L else if i = 2 then R else L
   have hK (i : Fin 3) : (K i).Followable := by
     unfold K
     split
@@ -89,14 +91,15 @@ theorem exists_keeping_reserved_pair (hpow : HasInjectionIn M.carrier
     split
     · exact hR
     · exact hL
-  obtain ⟨B, hl, hs, hv⟩ := exists_kinds_book_reserved hpow hK hT hr hrf
-  refine ⟨B, ?_, ?_, fun he ↦ ?_, hl, fun α hα hn ↦ ?_⟩
-  · have h : B.Visits (K 1) := hv 1
+  obtain ⟨B, hl, hn, hs, hv⟩ := exists_kinds_book_reserved_pair hpow hK hT hr hrf
+  refine ⟨B, ?_, ?_, fun he ↦ ?_, hl, ?_, fun α hα hn ↦ ?_⟩
+  · have h : B.Visits (K 0) := hv 0
     simpa [K] using h
   · have h : B.Visits (K 2) := hv 2
     simpa [K] using h
-  · have h : B.Visits (K 0) := hv 0
+  · have h : B.Visits (K 1) := hv 1
     simpa [K, he] using h
+  · simpa [K] using hn
   obtain ⟨i, F, hF, h⟩ := hs α hα hn
   refine ⟨F, hF, ?_⟩
   unfold K at h
@@ -120,7 +123,7 @@ theorem exists_keeping_reserved_rule (hpow : HasInjectionIn M.carrier
       ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) →
         ∃ F ∈ fsNicePreorders M.carrier,
           (s ∧ U B F (apply B.f α) α hα) ∨ L B F (apply B.f α) α hα := by
-  obtain ⟨B, hv, -, hu, hl, hs⟩ :=
+  obtain ⟨B, hv, -, hu, hl, -, hs⟩ :=
     exists_keeping_reserved_pair hpow hT hr hrf hL hL hU s
   refine ⟨B, hv, hu, hl, fun α hα hn ↦ ?_⟩
   obtain ⟨F, hF, h⟩ := hs α hα hn

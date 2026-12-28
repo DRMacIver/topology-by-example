@@ -82,7 +82,7 @@ theorem exists_labelSchedule (hstart : CohenStart M₀ M d) (S : Setup M) (sh : 
     exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem h1, empty_mem M.carrier, omega_mem,
       empty_mem M.carrier, prod_mem hd.W (empty_mem M.carrier)⟩)
   obtain ⟨P, hP, hPs, hp⟩ := exists_cohenOrder S.code.mem
-  obtain ⟨B, hu, hr, hsort, hl, hs⟩ := exists_keeping_reserved_pair hpow
+  obtain ⟨B, hu, hr, hsort, hl, -, hs⟩ := exists_keeping_reserved_pair hpow
     (followable_constant hP hPs) S.raw_mem S.raw_func (hR.keep hU) hR
     (isRule_has (Φ := SomeSet WithSort) pureFormula_withSort.ex omega_mem) sh
   refine ⟨B, ⟨⟨fun α hα h K hK ↦ ?_, fun α hα h ↦ ?_⟩, fun he ↦ .of_keep (hsort he)⟩,

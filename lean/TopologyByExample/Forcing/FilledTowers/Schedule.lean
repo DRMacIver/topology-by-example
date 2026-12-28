@@ -61,7 +61,7 @@ theorem exists_scheduled_pair (hGCH : GCHIn M.carrier)
         ∃ F ∈ fsNicePreorders M.carrier,
           U B F (apply B.f β) β hβ ∨ L B F (apply B.f β) β hβ ∨ R B F (apply B.f β) β hβ := by
   obtain ⟨raw, hr, hrf⟩ := Book.exists_list M
-  obtain ⟨B, hv, hw, ha, hl, hs⟩ := Book.exists_keeping_reserved_pair
+  obtain ⟨B, hv, hw, ha, hl, -, hs⟩ := Book.exists_keeping_reserved_pair
     (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
     (followable_tower ok) hr hrf hL hR hU true
   refine ⟨B, fun β ht hβ ↦ hl β hβ ?_, ha rfl, hv, hw, fun β hβ ht ↦ ?_⟩
