@@ -24,14 +24,14 @@ a space of dimension `r`, so that `n ≥ 2 * r`, and `n = 2` if `r = 1`. It foll
 is not `7`. By extension of scalars the same holds for real Lie algebras.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) adapted it under the direction of David R. MacIver.
 -/
 
 public section
 
 open Module LieAlgebra LieAlgebra.IsKilling LieModule TensorProduct
 
-namespace TopologyByExample.OpenProblems.Resolved.SevenSphere
+namespace TopologyByExample.SevenSphere
 
 section Finset
 
@@ -213,4 +213,4 @@ theorem finrank_ne_seven {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimen
   rw [← finrank_baseChange (R := ℂ) (S := ℝ) (M' := L)]
   exact finrank_ne_seven_complex
 
-end TopologyByExample.OpenProblems.Resolved.SevenSphere
+end TopologyByExample.SevenSphere

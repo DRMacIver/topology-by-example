@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -20,17 +19,17 @@ norm of `ℝ⁸`, by the identity of eight squares. It restricts to a multiplica
 unit sphere. A reflection takes any point of a sphere to any other.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) adapted it under the direction of David R. MacIver.
 -/
 
 public section
 
 open Set Function Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.SevenSphere
+namespace TopologyByExample.SevenSphere
 
 /-- The coordinates of a product of octonions. -/
-def octonionMul (x y : Fin 8 → ℝ) : Fin 8 → ℝ :=
+@[expose] def octonionMul (x y : Fin 8 → ℝ) : Fin 8 → ℝ :=
   ![x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3 -
       x 4 * y 4 - x 5 * y 5 - x 6 * y 6 - x 7 * y 7,
     x 0 * y 1 + x 1 * y 0 + x 2 * y 3 - x 3 * y 2 +
@@ -76,7 +75,7 @@ def unit : EuclSphere 7 :=
   ⟨WithLp.toLp 2 (Pi.single 0 1), (mem_sphere_iff _).2 (by simp [Fin.sum_univ_eight])⟩
 
 /-- The multiplication of octonions of norm one. -/
-def sphereMul (p : EuclSphere 7 × EuclSphere 7) : EuclSphere 7 :=
+@[expose] def sphereMul (p : EuclSphere 7 × EuclSphere 7) : EuclSphere 7 :=
   ⟨WithLp.toLp 2 (octonionMul (p.1.val.ofLp) (p.2.val.ofLp)), (mem_sphere_iff _).2 (by
     rw [octonionMul_sq, (mem_sphere_iff _).1 p.1.property, (mem_sphere_iff _).1 p.2.property,
       mul_one])⟩
@@ -122,4 +121,4 @@ theorem sphere_homogeneous (n : ℕ) : HomogeneousSpace (EuclSphere n) := by
   rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm]
   exact (iff_of_eq (congrArg (· = 1) (R.norm_map z))).symm
 
-end TopologyByExample.OpenProblems.Resolved.SevenSphere
+end TopologyByExample.SevenSphere
