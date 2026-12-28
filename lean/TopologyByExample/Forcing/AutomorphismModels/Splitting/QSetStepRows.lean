@@ -6,30 +6,33 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
-public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
+public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
+import TopologyByExample.Forcing.BoundedQSet.Fillers
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import TopologyByExample.Forcing.OneSidedCoding.WideRows
+import TopologyByExample.Forcing.OneSidedCoding.LargeCover
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.SilverModels.FreeStages
+import TopologyByExample.Forcing.SilverModels.Spec
+import TopologyByExample.Forcing.SplittingTrees.Branch
+import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 import TopologyByExample.Forcing.SplittingTrees.Lines
+import TopologyByExample.Forcing.SplittingTrees.Preserving
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
 import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 
 /-!
-# Trivial automorphisms, `Q`-sets, free sequences and steps of towers in one model
+# Trivial automorphisms, `Q`-sets, compact points and steps of towers in one model
 
 Over a model of the axiom of constructibility we iterate the forcings with one-sided codes. At the
 limit stages in two disjoint reaching sets we use forcing with splitting trees and Silver forcing.
-The other limit stages and their successors add free sequences for guessed relations. At the
+The other limit stages and the four successors of every limit stage provide free sequences
+for guessed relations and for compact families which omit a point. At the
 remaining free stages we use wide trees, if `non(ℳ)` is to be large, and the small poset which
 destroys Souslin trees. If a Souslin tree is to be kept, then we omit the free sequences and the
 small poset.
@@ -39,11 +42,10 @@ small poset.
   induced by relations with finite rows and every increasing `ω₁`-tower has two classes of steps
   which no set separates, with arbitrary answers to the questions whether `non(ℳ) > ℵ₁`, whether
   Cantor space has a partition into `ℵ₁` closed sets, and whether there are Souslin trees. In the
-  models without Souslin trees every splitting relation of being far has a free sequence of length
-  `ω₁`.
+  models without Souslin trees the principles on free sequences and compact points both hold.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -55,21 +57,11 @@ namespace TopologyByExample.SplittingTrees
 open Forcing Forcing.TransitiveModel Forcing.ProperIteration Forcing.PartitionForcing.Different
 open Forcing.BoundedQSet Forcing.TrivialInPowerRows Forcing.MillerReflect Forcing.Silver
 open Forcing.OneSidedCoding Forcing.PartitionTight Forcing.PPointLimit TrivialGluing
-open Forcing.RowHitting (RowPreserving RowPreservingFor)
+open Forcing.RowHitting (RowPreserving)
 open Forcing.PartitionForcing.SmallTrees (smallTreeSpec)
-open Forcing.FarRelationRows (UsesFree guessStages limits limits_mem nexts sameStage_limit
-  sameStage_next)
-open Forcing.FarQSetRows (twoIterands emptyStages emptyStages_mem IsClearBook IsFiller pairRows)
-open TopologyByExample.Forcing.FarQSetRows (isFiller_smallTree)
-
-/-- The rows given by two injections with disjoint ranges have two elements. -/
-private theorem rowsOfTwo_digits {c₀ c₁ : ZFSet.{u}} (h : Digits c₀ c₁) : RowsOfTwo (c₀ ∪ c₁) := by
-  intro m hm
-  obtain ⟨i, hi, hiu⟩ := h.zero.1.2 m hm
-  obtain ⟨j, hj, hju⟩ := h.one.1.2 m hm
-  exact ⟨i, (ZFSet.pair_mem_prod.mp (h.zero.1.1 hi)).2, j,
-    (ZFSet.pair_mem_prod.mp (h.one.1.1 hj)).2, ZFSet.mem_union.mpr (.inl hi),
-    ZFSet.mem_union.mpr (.inr hj), fun l _ hl ↦ (ZFSet.mem_union.mp hl).imp (hiu l) (hju l)⟩
+open Forcing.FarRelationRows (limits limits_mem)
+open Forcing.FarQSetRows (IsClearBook IsFiller isFiller_smallTree unseparatedStepsIn_of_keepsEscape)
+open Forcing.CompactPoints
 
 variable {M : CTM.{u}}
 
@@ -78,7 +70,7 @@ private structure IsGood (n : Bool) (C B X : ZFSet.{u}) (R : CSIterSpec M (aleph
     Prop where
   backdrop : IsBackdrop R
   lines : Supplies R fun N Q ↦ PreservesLines N.carrier Q C (Index M.carrier) B X
-  two : ∀ e, RowsOfTwo e → Supplies R fun N Q ↦ RowPreservingFor N.carrier Q e
+  escape : Supplies R fun N Q ↦ KeepsEscape N.carrier Q
   rows : n = false → Supplies R fun N Q ↦ RowPreserving N.carrier Q
 
 private theorem IsGood.mix {n : Bool} {C B X s : ZFSet.{u}}
@@ -86,13 +78,13 @@ private theorem IsGood.mix {n : Bool} {C B X s : ZFSet.{u}}
     (hs : s ∈ M.carrier) : IsGood n C B X (ProperIteration.mix R R' hs) :=
   ⟨FarQSetRows.isBackdrop_mix hs h.backdrop h'.backdrop,
     ProperIteration.supplies_mix hs h.lines h'.lines,
-    fun e he ↦ ProperIteration.supplies_mix hs (h.two e he) (h'.two e he),
+    ProperIteration.supplies_mix hs h.escape h'.escape,
     fun hn ↦ ProperIteration.supplies_mix hs (h.rows hn) (h'.rows hn)⟩
 
 private theorem isGood_filler {n : Bool} {C B X : ZFSet.{u}}
     {R : CSIterSpec M (aleph2In M.carrier)} (h : IsFiller R) : IsGood n C B X R :=
   have hr := h.total.mono fun _ _ ↦ Forcing.RowHitting.TotallyProper.rowPreserving
-  ⟨h.isBackdrop, h.preservesLines _ _ _ _, fun e _ ↦ hr.mono fun _ _ h ↦ h e, fun _ ↦ hr⟩
+  ⟨h.isBackdrop, h.preservesLines _ _ _ _, hr.mono fun _ _ h ↦ h.keepsEscape, fun _ ↦ hr⟩
 
 /-- There are a tower and a family of closed sets whose lines are preserved by splitting trees,
 Silver forcing and wide trees. -/
@@ -112,60 +104,34 @@ private theorem exists_lines_good (hCH : CHIn M.carrier) :
       PartitionPromise.rowPreserving_of_finitelyDecisive h
   exact ⟨C, B, A, e, X, L, fun _ ↦ ⟨⟨supplies_split.mono fun _ _ ⟨h, he⟩ ↦
       he ▸ isPicIn_split h, supplies_split.mono fun _ _ ⟨h, he⟩ ↦ he ▸ givesBounding_split h,
-      splitSpec_small⟩, supplies_split.mono fun W _ ⟨h, he⟩ ↦
+      (splitBounded M).spec_small⟩, supplies_split.mono fun W _ ⟨h, he⟩ ↦
         he ▸ preservesLines_split h fun θ N hm hN ↦ (hp W.carrier hm hN).1,
-      fun e _ ↦ hr1.mono fun _ _ h ↦ h e, fun _ ↦ hr1⟩,
+      hr1.mono fun _ _ h ↦ h.keepsEscape, fun _ ↦ hr1⟩,
     fun _ ↦ ⟨⟨supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h,
       supplies_silver_givesBounding, silverSpec_small⟩,
       supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h,
-      fun e _ ↦ hr2.mono fun _ _ h ↦ h e, fun _ ↦ hr2⟩,
+      hr2.mono fun _ _ h ↦ h.keepsEscape, fun _ ↦ hr2⟩,
     ⟨isBackdrop_wide M, supplies_wide_preservesLines M (C := C) (Ω := Index M.carrier) (B := B)
       aleph2In_mem isOrdinal_aleph2In fun W _ θ N hm hN ↦ (hp W hm hN).2,
-      fun e he ↦ supplies_wide_rowPreservingFor M aleph2In_mem isOrdinal_aleph2In he, nofun⟩⟩
+      fun β hβ P hP Q h₁ h₂ h₃ K hK _ _ hd ↦
+        supplies_wide_rowPreservingFor M _ _ hd.rowsOfTwo β hβ P hP Q h₁ h₂ h₃ K hK, nofun⟩⟩
 
 section Iteration
 
-variable {T T' s b : ZFSet.{u}} (hT : T ∈ M.carrier) (hT' : T' ∈ M.carrier)
-
-/-- Splitting trees at the limit stages in `T`, Silver forcing at those in `T'`, and the iterands of
-`R` at all other stages. -/
-private noncomputable def limitTrees (R : CSIterSpec M (aleph2In M.carrier)) :
-    CSIterSpec M (aleph2In M.carrier) :=
-  mix (splitSpec M) (mix (silverSpec M) R (inter_mem hT' limits_mem)) (inter_mem hT limits_mem)
-
-variable {R C : CSIterSpec M (aleph2In M.carrier)} (hs : s ∈ M.carrier)
-
-private theorem sameStage_limitTrees {β : ZFSet.{u}} (h : β ∉ s) (h' : β ∉ limits M) :
-    SameStage (mix C (limitTrees hT hT' R) hs) R β :=
-  (SameStage.mix_right hs h).trans <|
-    (SameStage.mix_right _ fun h ↦ h' (ZFSet.mem_inter.mp h).2).trans
-      (SameStage.mix_right _ fun h ↦ h' (ZFSet.mem_inter.mp h).2)
-
-/-- The iterands of the free stages occur at arbitrarily late stages. -/
-private theorem cofinally_limitTrees (hB : IsClearBook M b)
-    (hbs : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
-    {x : ZFSet.{u}} (hx : x ∈ PartitionForcing.Small M.carrier) (hx' : x = ∅ ∨ tag ∈ x)
-    {J : CSIterSpec M (aleph2In M.carrier)} (hJ : ∀ β ∈ aleph2In M.carrier, β ∉ limits M →
-      β ∉ nexts M → ZFSet.pair β x ∈ b → SameStage R J β)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies J Φ) :
-    Cofinally (mix C (limitTrees hT hT' R) hs) Φ := by
-  intro α hα
-  obtain ⟨β, hβ, hαβ, hfree, hb⟩ := hB.free.2 x hx α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_limitTrees hT hT' hs (hbs β hβ x hb hx')
-    hfree.1).trans (hJ β hβ hfree.1 hfree.2.1 hb)).stage h hβ hK⟩
-
+variable {T T' s b : ZFSet.{u}} {R : CSIterSpec M (aleph2In M.carrier)} (hs : s ∈ M.carrier)
 variable (D : BoundedQSet.Ground M.carrier) (hb : b ∈ M.carrier)
 
 /-- **The last model** with trivial automorphisms and unseparated steps. -/
-private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn M.carrier)
+private theorem last_model {n part sh : Bool} {C X : ZFSet.{u}} (hGCH : GCHIn M.carrier)
     (hB : IsClearBook M b) (L : PartitionQSet.Lines M.carrier C D.B D.A D.e X)
-    (hpM : p ∈ M.carrier) (hp : FarQSetRows.IsCoding p)
-    (h1 : Reaching M.carrier T) (h2 : Reaching M.carrier T') (h12 : ∀ α ∈ T, α ∉ T')
-    (hsl : ∀ β ∈ s, β ∉ limits M) (hR : IsGood n C D.B X (limitTrees hT hT' R))
-    (hcodes : CodesOccur D hb (mix (taskSpec D hb) (limitTrees hT hT' R) hs))
-    (hn : n = true → Cofinally (mix (taskSpec D hb) (limitTrees hT hT' R) hs) MakesMeagre)
+    (h1 : Reaching M.carrier T) (h2 : Reaching M.carrier T')
+    (ht : ∀ α ∈ T, α ∈ limits M → SameStage R (splitSpec M) α)
+    (ht' : ∀ α ∈ T', α ∈ limits M → SameStage R (silverSpec M) α)
+    (hsl : ∀ β ∈ s, β ∉ limits M) (hR : IsGood n C D.B X R)
+    (hcodes : CodesOccur D hb (mix (taskSpec D hb) R hs))
+    (hn : n = true → Cofinally (mix (taskSpec D hb) R hs) MakesMeagre)
     {G : Set ZFSet.{u}}
-    (hG : IsGeneric (last (mix (taskSpec D hb) (limitTrees hT hT' R) hs)) G)
+    (hG : IsGeneric (last (mix (taskSpec D hb) R hs)) G)
     (hP : part ↔ ClosedPartitionIn (M.extend _ hG).carrier)
     (hTr : sh ↔ ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
     letI := (M.extend _ hG).model
@@ -175,11 +141,11 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
       UnseparatedStepsIn (M.extend _ hG).carrier := by
   have := (M.extend _ hG).model
   have hCH := gchIn_implies_chIn hGCH
-  let S := mix (taskSpec D hb) (limitTrees hT hT' R) hs
+  let S := mix (taskSpec D hb) R hs
   have hAll : AllPic S := allPic_mix _ (supplies_task_isPicIn D hb) hR.backdrop.pic
   have hprop := hAll.proper
   have hstage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies (taskSpec D hb) Φ)
-      (h' : Supplies (limitTrees hT hT' R) Φ) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
+      (h' : Supplies R Φ) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
       {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K) :
       Φ (M.extend _ hK) ((csIterStageQ M S hγ).eval hK) :=
     (ProperIteration.supplies_mix hs h h').stage _ hγ _ hK
@@ -215,38 +181,21 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
     have hli := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
       (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
     exact ZFSet.mem_sep.mpr ⟨hξ, fun y hy ↦ ⟨_, hli.2.2 y hy, ZFSet.mem_insert _ _⟩⟩
-  have h2row (e : ZFSet.{u}) (he : RowsOfTwo e) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
-      {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K) :
-      RowPreservingFor (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e :=
-    hstage (Φ := fun N Q ↦ RowPreservingFor N.carrier Q e)
-      ((supplies_task_rowPreserving D hb).mono fun _ _ h ↦ h e) (hR.two e he) hγ hK
+  have he : Supplies S fun N Q ↦ KeepsEscape N.carrier Q :=
+    ProperIteration.supplies_mix _ ((supplies_task_rowPreserving D hb).mono fun _ _ h ↦
+      h.keepsEscape) hR.escape
   refine ⟨(InvariantValues.of_dominating hd hu hP).holds_withQSet hc hQ
     (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
       (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd)) hTr, hc,
-    automorphismsInducedIn_of_silver hAll hCH
-      (fun γ hγ K hK c₀ c₁ hc ↦ h2row _ (rowsOfTwo_digits hc) hγ hK) hG h2 h1
+    automorphismsInducedIn_of_silver hAll hCH he.stage hG h2 h1
       (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_,
-    FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp
-      (fun γ hγ K hK ↦ h2row _ (rowsOfTwo_pairRows hp) hγ hK) hG⟩
+    unseparatedStepsIn_of_keepsEscape hAll hCH he hG⟩
   · have hx := hl hξ h
-    exact (((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (SameStage.mix_right _ fun h ↦
-      h12 ξ (ZFSet.mem_inter.mp h).1 hξT)).trans (SameStage.mix_left _
-        (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_silver hξ _
+    exact ((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (ht' ξ hξT hx)).stage
+      supplies_silver hξ _
   · have hx := hl hξ h
-    exact ((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (SameStage.mix_left _
-      (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_split_catching hξ _
-
-/-- The iteration uses the posets which add free sequences at the stages outside `T` and `T'`. -/
-private theorem usesFree_limitTrees (F : FarRelationRows.Book M) {U : ZFSet.{u}}
-    (h0 : ∀ α ∈ aleph2In M.carrier, α ∉ U → ZFSet.pair α ∅ ∈ F.g)
-    (h1 : ∀ α ∈ T, α ∉ U) (h2 : ∀ α ∈ T', α ∉ U) (h : ∀ β ∈ s, β ∉ limits M ∧ β ∉ nexts M) :
-    UsesFree F U (mix C (limitTrees hT hT' (guessStages F R)) hs) where
-  empty := h0
-  limit β hβ hU := (SameStage.mix_right hs fun hs ↦ (h β hs).1 hβ).trans <|
-    (SameStage.mix_right _ fun h ↦ h1 β (ZFSet.mem_inter.mp h).1 hU).trans <|
-      (SameStage.mix_right _ fun h ↦ h2 β (ZFSet.mem_inter.mp h).1 hU).trans (sameStage_limit F hβ)
-  next β hl hβ := (sameStage_limitTrees hT hT' hs (fun hs ↦ (h β hs).2 hβ) hl).trans
-    (sameStage_next F hl hβ)
+    exact ((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (ht ξ hξT hx)).stage
+      supplies_split_catching hξ _
 
 end Iteration
 
@@ -255,19 +204,19 @@ end Iteration
 of `ω` modulo finite sets is induced by a relation with finite rows and every increasing `ω₁`-tower
 has two classes of steps which no set separates. The arguments say whether `non(ℳ) > ℵ₁`, whether
 Cantor space has a partition into `ℵ₁` nonempty closed sets, and whether there are no Souslin trees.
-In the last case every splitting relation of being far has a free sequence of length `ω₁`. -/
+In the last case the principles on free sequences and compact points both hold. -/
 theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.{u},
     letI := N.model
     (UniverseProfile.withQSet true false false false n false part sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
-      UnseparatedStepsIn N.carrier ∧ (sh = true → SplittingFarHasFreeSequenceIn N.carrier) := by
+      UnseparatedStepsIn N.carrier ∧
+      (sh = true → SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier) := by
   obtain ⟨M, hL, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   have hCH := gchIn_implies_chIn hGCH
   have hDS := diamondStatIn_of_satisfies_axL hL
-  obtain ⟨b, hb, hB⟩ := FarQSetRows.exists_isClearBook hGCH
-  have hBk := hB.isBookkeeping
+  obtain ⟨b, hb, hB⟩ := exists_isPointBook (M := M) hGCH
+  have hBk := hB.isClearBook.isBookkeeping
   obtain ⟨C, B, A, e, X, L, hsplit, hsilver, hwide⟩ := exists_lines_good hCH
-  obtain ⟨p, hpM, hp⟩ := FarQSetRows.exists_isCoding M.carrier
   obtain ⟨T, hT, T', hT', U, -, g, hg, h1, h2, hgg, hTd, hTd', hgU⟩ :=
     exists_guess_beside_reaching hDS
   obtain ⟨F₀⟩ := FarRelationRows.exists_book M hDS
@@ -285,89 +234,84 @@ theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.
   have hR₀n (hn : n = true) : Supplies R₀ MakesMeagre := by
     subst hn
     exact supplies_wide_makesMeagre M _ _
-  let R := if sh then guessStages F (twoIterands hb R₀ (smallTreeSpec M)) else R₀
-  have hR : IsGood n C B X R := by
+  let J := if sh then reserved F (smallTreeSpec M) else R₀
+  let Y := mix (splitSpec M) (mix (silverSpec M) J (inter_mem hT' limits_mem))
+    (inter_mem hT limits_mem)
+  let R := mix R₀ Y (available_mem hb)
+  have hJ : IsGood n C B X J := by
     cases sh
     · exact hR₀
-    · exact (isGood_filler FarQSetRows.isFiller_inf).mix ((isGood_filler
-        (FarQSetRows.isFiller_free F)).mix (hR₀.mix (isGood_filler isFiller_smallTree)
-          (emptyStages_mem hb)) FarRelationRows.nexts_mem) limits_mem
-  have hT0 : IsGood n C B X (limitTrees hT hT' R) := (hsplit n).mix ((hsilver n).mix hR _) _
+    · exact isGood_filler (isFiller_reserved isFiller_smallTree)
+  have hT0 : IsGood n C B X R := hR₀.mix ((hsplit n).mix ((hsilver n).mix hJ _) _) _
   have hf := isFunction_of_isFunc hBk.1
-  have hempty {β x : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hx : ZFSet.pair β x ∈ b) :
-      β ∈ emptyStages M b ↔ x = ∅ :=
-    ZFSet.mem_sep.trans ((and_iff_right hβ).trans
-      ⟨fun h ↦ hf.2 _ _ _ hx h, fun h ↦ h ▸ hx⟩)
-  have hRR₀ (β) (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M) (h' : β ∉ nexts M)
-      (hx : ZFSet.pair β ∅ ∈ b) : SameStage R R₀ β := by
-    cases sh
-    · exact ⟨rfl, rfl, rfl⟩
-    · exact ((SameStage.mix_right limits_mem h).trans (SameStage.mix_right _ h')).trans
-        (SameStage.mix_left _ ((hempty hβ hx).mpr rfl))
-  have hRS (hsh : sh = true) (β) (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M)
-      (h' : β ∉ nexts M) (hx : ZFSet.pair β (ZFSet.pair ∅ ∅) ∈ b) :
-      SameStage R (smallTreeSpec M) β := by
-    subst hsh
-    refine ((SameStage.mix_right limits_mem h).trans (SameStage.mix_right _ h')).trans
-      (SameStage.mix_right _ fun he ↦ ?_)
-    exact ZFSet.notMem_empty tag (((hempty hβ hx).mp he).subset (ZFSet.mem_pair.mpr (.inl rfl)))
+  have hy (β) (hu : β ∈ limits M → β ∈ U) : SameStage Y J β := by
+    refine (SameStage.mix_right _ fun h ↦ ?_).trans (.mix_right _ fun h ↦ ?_)
+    · exact (hTd β (ZFSet.mem_inter.mp h).1).2 (hu (ZFSet.mem_inter.mp h).2)
+    · exact hTd' β (ZFSet.mem_inter.mp h).1 (hu (ZFSet.mem_inter.mp h).2)
+  have hr (β) (hβ : ¬ IsFree M β) : SameStage R Y β :=
+    SameStage.mix_right _ fun hx ↦ hβ (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx).1).2
+  have ht (β) (h : β ∈ T) (hl : β ∈ limits M) : SameStage R (splitSpec M) β :=
+    (hr β fun hf ↦ hf.1.1 hl).trans (.mix_left _ (ZFSet.mem_inter.mpr ⟨h, hl⟩))
+  have ht' (β) (h : β ∈ T') (hl : β ∈ limits M) : SameStage R (silverSpec M) β :=
+    (hr β fun hf ↦ hf.1.1 hl).trans ((SameStage.mix_right _ fun hx ↦
+      (hTd β (ZFSet.mem_inter.mp hx).1).1 h).trans (.mix_left _ (ZFSet.mem_inter.mpr ⟨h, hl⟩)))
   -- The last model, for the two sets of stages with a task.
-  have key {s : ZFSet.{u}} (hs : s ∈ M.carrier) (hsf : ∀ β ∈ s, β ∉ limits M ∧ β ∉ nexts M)
+  have key {s : ZFSet.{u}} (hs : s ∈ M.carrier) (hsf : ∀ β ∈ s, IsFree M β)
       (hbs : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
-      (hcodes : CodesOccur D hb (mix (taskSpec D hb) (limitTrees hT hT' R) hs))
-      (hP : ∀ G (hG : IsGeneric (last (mix (taskSpec D hb) (limitTrees hT hT' R) hs)) G),
+      (hcodes : CodesOccur D hb (mix (taskSpec D hb) R hs))
+      (hP : ∀ G (hG : IsGeneric (last (mix (taskSpec D hb) R hs)) G),
         part ↔ ClosedPartitionIn (M.extend _ hG).carrier) : ∃ N : CTM.{u},
       letI := N.model
       (UniverseProfile.withQSet true false false false n false part sh).Holds N.carrier ∧
         ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
         UnseparatedStepsIn N.carrier ∧
-        (sh = true → SplittingFarHasFreeSequenceIn N.carrier) := by
+        (sh = true → SplittingFarHasFreeSequenceIn N.carrier ∧
+          SeqCompactPointsFullIn N.carrier) := by
     obtain ⟨G, hG, -⟩ := exists_generic M
-      (last (mix (taskSpec D hb) (limitTrees hT hT' R) hs)) (ForcingPoset.one_mem_P _)
-    have hAll : AllPic (mix (taskSpec D hb) (limitTrees hT hT' R) hs) :=
+      (last (mix (taskSpec D hb) R hs)) (ForcingPoset.one_mem_P _)
+    have hAll : AllPic (mix (taskSpec D hb) R hs) :=
       allPic_mix _ (supplies_task_isPicIn D hb) hT0.backdrop.pic
     have hTr : sh ↔ ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
       cases sh with
       | false =>
-        obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
-        have hS : Supplies (mix (taskSpec D hb) (limitTrees hT hT' R) hs) PreservesSouslin :=
+        have hM : IsGround M.carrier false :=
+          ⟨hD, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
+        have hS : Supplies (mix (taskSpec D hb) R hs) PreservesSouslin :=
           ProperIteration.supplies_mix hs (supplies_task_preservesSouslin D hb)
-            (ProperIteration.supplies_mix _
+            (ProperIteration.supplies_mix _ hR₀S (ProperIteration.supplies_mix _
               (supplies_split.mono fun _ _ ⟨h, he⟩ ↦ he ▸ preservesSouslin_split h)
-              (ProperIteration.supplies_mix _ supplies_silver_preservesSouslin hR₀S))
-        have hWG := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
-          hS.stage γ hγ K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _
-              (ZFSet.mem_insert _ _) G hG
-        exact iff_of_false Bool.false_ne_true (not_not_intro
-          ⟨W, subset_genericExtension _ hG.one_mem hW, hWG⟩)
+              (ProperIteration.supplies_mix _ supplies_silver_preservesSouslin hR₀S)))
+        exact iff_of_false Bool.false_ne_true
+          (not_not_intro (existsSouslinTree_of_stages hM hAll hS.stage hG))
       | true =>
         exact iff_of_true rfl (not_existsBinarySouslinTreeIn_of_smallTree
-          hAll hCH (fun _ h ↦ cofinally_limitTrees hT hT' hs hB hbs
-            (PartitionForcing.small_pair PartitionForcing.small_empty
-              PartitionForcing.small_empty) (.inr (ZFSet.mem_pair.mpr (.inl rfl)))
-              (hRS rfl) h) hG)
-    obtain ⟨hh, hc, ha, hu⟩ := last_model hT hT' hs D hb hGCH hB L hpM hp h1 h2
-      (fun α h ↦ (hTd α h).1) (fun β h ↦ (hsf β h).1) hT0 hcodes
-      (fun hn ↦ cofinally_limitTrees hT hT' hs hB hbs PartitionForcing.small_empty (.inl rfl)
-        hRR₀ (hR₀n hn))
+          hAll hCH (fun _ h ↦ hB.cofinally_mixed hb hs
+            (fun β hf ↦ (hy β fun h ↦ (hf.1.1 h).elim).trans (sameStage_reserved hf)) hbs
+            (.inr h)) hG)
+    obtain ⟨hh, hc, ha, hu⟩ := last_model hs D hb hGCH hB.isClearBook L h1 h2 ht ht'
+      (fun β h ↦ (hsf β h).1.1) hT0 hcodes
+      (fun hn ↦ hB.cofinally_mixed hb hs (fun β _ ↦ SameStage.refl Y β) hbs (.inl (hR₀n hn)))
       hG (hP G hG) hTr
     refine ⟨_, hh, hc, ha, hu, fun hsh ↦ ?_⟩
     subst hsh
-    exact (usesFree_limitTrees hT hT' hs F hgU (fun α h ↦ (hTd α h).2) hTd'
-      hsf).splittingFarHasFreeSequenceIn hAll hGCH
+    refine (usesPoints_of_reserved_on (B := F) isFiller_smallTree hgU ?_).last hAll hGCH
         (Iterand.small_conditions_of_stage _ (hAll.aleph2CC hCH)
           (.mix hs (fun _ _ hcc h ↦ taskData_small D hcc h) hT0.backdrop.small)
             _ _) hG
+    exact fun β hx hU ↦ (SameStage.mix_right hs fun h ↦ hx (hsf β h)).trans
+      ((hr β hx).trans (hy β hU))
   cases part with
   | false =>
-    have ho := tasksOccur_withOneSided D hb (T := limitTrees hT hT' R) hBk.1 hBk.2
+    have ho := tasksOccur_withOneSided D hb (T := R) hBk.1 hBk.2
     have hAll := allPic_withOneSided D hb hT0.backdrop
-    exact key (tasks_mem hb) hB.tasks_free hB.notMem_tasks (ho.codesOccur D hb) fun G hG ↦
+    exact key (tasks_mem hb) (fun _ ↦ hB.isFree_of_mem_tasks) hB.isClearBook.notMem_tasks
+      (ho.codesOccur D hb) fun G hG ↦
       iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         (avoiding_of_tasksOccur D hb hAll.proper (hAll.aleph2CC hCH)
           (small_withOneSided D hb hT0.backdrop hCH) hBk.1 ho hG))
   | true =>
-    exact key (PartitionQSet.codes_mem hb) hB.codes_free hB.notMem_codes
+    exact key (PartitionQSet.codes_mem hb) (fun _ ↦ hB.isFree_of_mem_codes)
+      hB.isClearBook.notMem_codes
       (codesOccur_withOneSidedCodes D hb hBk.1 hBk.2) fun G hG ↦
         iff_of_true rfl (L.closedPartitionIn (allPic_withOneSidedCodes D hb hT0.backdrop).proper
           (fun _ hγ _ hK ↦ withOneSidedCodes_preservesLines D hb L.params hf hT0.lines hγ hK) hG)

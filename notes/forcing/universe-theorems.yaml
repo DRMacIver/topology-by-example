@@ -1073,35 +1073,27 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_sorted, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_traces, profile: realised_noSouslin_cohen, also: 'C2, RS'}
-- {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP, SQ, US'}
-- {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points_uniformity, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_tree, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_qSet, profile: realised_tower_qset_tree, also: 'C2, IS, RS'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_hechler_qSet_points, profile: realised_hechler_qset_noTree, also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_mathias_qSet_points, profile: realised_tower_qset_noTree, also: 'C2, FP, SQ, US'}
-- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallInvariants_automorphismsInduced, profiles: [realised_qSet_noPartition, realised_qSet_noPartition_noSouslin], args: [O], also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.OneSidedCoding.exists_qSet_freeSequences, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP, US'}
-- {theorem: TopologyByExample.Forcing.OneSidedCoding.exists_qSet_freeSequences_uniformity, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP, US'}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition, args: [M, Pa, O], also: 'C2, AI, US', project: four}
-- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin, args: [M, Pa, O], also: 'C2, AI, US, FP', project: fourConditional}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition, args: [M, Pa, O], also: 'C2, AI, US', project: four}
-- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin, args: [M, Pa, O], also: 'C2, AI, US, FP', project: fourConditional}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_uniformity, args: [M, Pa, O], also: 'C2, AI, US', project: four}
-- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP', project: fourConditional}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_uniformity, args: [M, Pa, O], also: 'C2, AI, US', project: four}
-- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP', project: fourConditional}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin_uniformity, args: [M, Pa, O], also: 'C2, AI, US, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants, profiles: [realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profiles: [realised_noPartition, realised_noPartition_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_creature_points, profiles: [realised_qSet_splitting_noSouslin, realised_qSet_unsplit_noSouslin], args: [D], also: 'C2, LB, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_points, profile: realised_qSet_measured_noSouslin, also: 'C2, LB, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_points, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, SQ, US'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_points, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, FP, SQ'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_freeSequences, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, FP, US'}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profiles: [realised_sacks_noTree, realised_sacks_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profiles: [realised_sacks, realised_sacks_power], args: [X], also: 'C2, AI'}
-- {theorem: TopologyByExample.SplittingTrees.exists_qSet_partition_automorphismsInduced, profiles: [realised_qSet_partition, realised_qSet_partition_noSouslin], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_uniformity_automorphismsInduced, profiles: [realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.exists_qSet_mathias_compactDenseSystem, profiles: [realised_tower_qset_tree, realised_tower_qset_noTree], args: [O], also: 'C2, CD, NP'}
@@ -1175,8 +1167,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_hechler_qSet_freeSequences, profile: realised_hechler_qset_noTree, also: 'C2, FP, US, SH'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_splitting_free, profile: realised_qSet_splitting_noSouslin, also: 'C2, FP'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_unsplit_free, profile: realised_qSet_unsplit_noSouslin, also: 'C2, FP'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_noPartition_free, profiles: [realised_qSet_noPartition_noSouslin, realised_qSet_noPartition_noSouslin_uniformity], args: [M], also: 'C2, FP'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_free, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, FP'}
 - {theorem: TopologyByExample.Forcing.exists_holds_all_large_noTree_splittingNumberSmall, profile: realised_all_large_noTree, also: 'S2, SL'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_cohen_points, profile: realised_noSouslin_cohen, also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_miller_points, profile: realised_miller_noTree, also: 'C2, FP, SQ, US'}
