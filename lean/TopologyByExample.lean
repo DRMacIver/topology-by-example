@@ -6811,6 +6811,7 @@ public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
 public import TopologyByExample.Theorems.LayeredPairingExistence
 public import TopologyByExample.Theorems.KuleszaSpheres
 public import TopologyByExample.Theorems.Kunneth
+public import TopologyByExample.Theorems.Kunneth.IntegralSlant
 public import TopologyByExample.Theorems.LevelConeCountablyParacompact
 public import TopologyByExample.Theorems.LevelConeTransfers
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
