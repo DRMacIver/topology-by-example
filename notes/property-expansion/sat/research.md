@@ -631,5 +631,51 @@ the remaining questions, these give examples for 288 further signed
 triples and one complete compact Hausdorff assignment. A measurable
 cardinal labels a hypothesis here, without a consistency claim.
 
+## Selections, cut points and disjoint sums
+
+In a KC space, each of σ-discreteness, the $\Delta$ property and
+the nodec property implies that countably compact subsets are closed.
+Under $\mathfrak p=\mathfrak c$, countably compact Hausdorff spaces of
+countable tightness and size less than the continuum are strictly
+Fréchet–Urysohn. This applies, for example, to the compactification
+of the Ψ-space on a Q-set of size $\aleph_1$ under Martin's Axiom for
+σ-centred partial orders and the negation of CH.
+
+In a weakly Lindelöf cut-point space there are descending closed
+sets with nonempty interiors, each containing the next in its interior,
+whose intersection is empty. This contradicts either feeble compactness
+or star-compactness. These obstructions account for 58 previous
+questions about cut points. The [two-sided Khalimsky long line](../../../content/spaces/khalimsky-long-line/index.md)
+is an ω-bounded cut-point space and refutes 50 other implications.
+The countable [tree of tails](../../../content/spaces/branch-tails/index.md)
+refutes 43 implications about $k$-covers and countable type.
+
+The 72,913 unconditional profiles before adding the sums below leave
+187 single implications and 30 single exclusions undecided. There are
+3,228 witnessed positive pairs and twelve impossible ones.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,668 | 1,156,391 | 10,317 |
+| Negative | 11,434 | 1,252,570 | 1,372 |
+
+The 581 projected clauses admit 461,981,329 assignments. Independent
+counts agree on all four pieces obtained by fixing compactness and
+Hausdorffness. The 1,401 complete profiles include 94 of the 439
+compact Hausdorff assignments. No further catalogue resolutions emerged.
+
+To look for sums among nonempty compact Hausdorff spaces, intersect
+the lists of positive properties except for containing a Cantor set,
+which uses union, and anti-Urysohn and superconnected, which are
+false on every such sum. This is only a search heuristic. For each
+proposed witness, check the actual recipe, including intermediate
+sums, using the transfer clauses and the implication theory. Two
+implementations agree on all 83 signs for 54 further unconditional
+examples, raising the totals to 1,455 and 148. These sums settle no
+further single or paired implications. Both implementations also
+confirm 23 further examples under separate hypotheses, recorded in
+[the conditional list](conditional-recipes.tsv). The list keeps
+each assumption with its own example.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

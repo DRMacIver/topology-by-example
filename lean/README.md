@@ -336,6 +336,27 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/FiniteChainSum`, `CofiniteLeftRays`, `Theorems/CountableSaturations`
   and `FiniteDiscreteFan` study spaces without infinite discrete subspaces.
 
+* `Theorems/SmallStrict`, `StrongKCCovers` and `Spaces/MrowkaSize`
+  study selection principles, compact sets and cardinal bounds.
+  `Spaces/RemainderLevels` and `RemainderLevelCovers` refine the topology
+  of the Stone–Čech remainder. `Spaces/BranchTails` and `BranchTailsCover`
+  distinguish Lindelöf covering properties.
+* `Theorems/QuasiHClosedCutPoints` and `CutPointCovers` give obstructions
+  to cut-point spaces. `Operators/WedgeCuts` and `Spaces/KhalimskyLongLine`
+  construct ordered examples.
+* `Theorems/NodecDensePart`, `NodecFirst`, `NodecQuasiRegular`,
+  `NodecPunctiform`, `NodecDeletion`, `NodecKC`, `NodecSingletonNetwork`
+  and `Spaces/NodecLuzin` concern nowhere dense sets.
+  `Theorems/SubmaximalChoquet`, `SubmaximalComponents`,
+  `SubmaximalMeasurable` and `MeasurableUltrafilter` link submaximality
+  with games, connectedness and measurable cardinals.
+* `Theorems/FiniteDiscreteNetworks`, `FiniteDiscreteChain`,
+  `Operators/FiniteDiscreteTransfers`, `Spaces/CofiniteLeftRayBases`,
+  `UncountableLeftRays`, `UncountableLeftRayCharacter` and
+  `UncountableLeftRayCategory` study networks and chains of open sets.
+  `Theorems/CocountableSquares`, `Spaces/CofiniteCosmallTight` and
+  `CofinalRowsLocal` give further product and tightness tests.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
