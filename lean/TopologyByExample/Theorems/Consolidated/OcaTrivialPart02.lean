@@ -17,6 +17,8 @@ Consolidated from 7 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The extensions for indexed covers were written by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 -- Source: OcaTrivial/FinalCore.lean
@@ -61,10 +63,13 @@ open PN
 
 namespace FinalCore
 
-/-- The first alternative of the selector dichotomy for a family `F`. -/
-def SelAlt1 (F : Set ((ℕ → Set ℕ) × Set ℕ)) : Prop :=
-  ∃ C : ℕ → Set ((ℕ → Set ℕ) × Set ℕ), F ⊆ ⋃ n, C n ∧ ∀ n, ∃ N : ℕ, ∀ p ∈ C n, ∀ q ∈ C n,
+/-- A cover whose pieces each have a finite bound on the differences. -/
+def SelCover (ι : Type) (F : Set ((ℕ → Set ℕ) × Set ℕ)) : Prop :=
+  ∃ C : ι → Set ((ℕ → Set ℕ) × Set ℕ), F ⊆ ⋃ n, C n ∧ ∀ n, ∃ N : ℕ, ∀ p ∈ C n, ∀ q ∈ C n,
     ∀ S : Finset ℕ, (↑S : Set ℕ) ⊆ diffSet p q → S.card ≤ N
+
+/-- The first alternative of the selector dichotomy for a family `F`. -/
+def SelAlt1 (F : Set ((ℕ → Set ℕ) × Set ℕ)) : Prop := SelCover ℕ F
 
 /-- The second alternative of the selector dichotomy for a family `F`. -/
 def SelAlt2 (F : Set ((ℕ → Set ℕ) × Set ℕ)) : Prop :=
@@ -372,7 +377,9 @@ lemma restr_gw_self {A : Set ℕ} (hA : A ∈ Jca Φ) : restr A (gw Φ A, A) = (
 /-- DFV's uniformization step, replaced by a compactness argument of our own: from the first
 alternative of the dichotomy, a nonmeagre piece `Xn` and a single selector `h` on a tail
 `[k, ∞)` that is uniformly close to every local lifting in `Xn`. -/
-lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ)) :
+lemma exists_tail_selector_of_cover {ι : Type}
+    (hadd : ∀ A : ι → Set (Set ℕ), (∀ i, IsMeagre (A i)) → IsMeagre (⋃ i, A i))
+    (h1 : SelCover ι (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ)) :
     ∃ (Xn : Set (Set ℕ)) (N k : ℕ) (h : ℕ → Set ℕ), Xn ⊆ Jca Φ ∧ ¬ IsMeagre Xn ∧
       ∀ C ∈ Xn, ∀ S : Finset ℕ, (↑S : Set ℕ) ⊆ diffSet (h, Ici k) (gw Φ C, C) →
         S.card ≤ N := by
@@ -381,7 +388,7 @@ lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ))
   have hex : ∃ n, ¬ IsMeagre {A | A ∈ Jca Φ ∧ (gw Φ A, A) ∈ Cc n} := by
     by_contra hall
     push Not at hall
-    refine hnm ((isMeagre_iUnion hall).mono fun A hA => ?_)
+    refine hnm ((hadd _ hall).mono fun A hA => ?_)
     obtain ⟨n, hn⟩ := mem_iUnion.mp (hcov ⟨A, hA, rfl⟩)
     exact mem_iUnion.mpr ⟨n, hA, hn⟩
   obtain ⟨n, hXn⟩ := hex
@@ -433,6 +440,13 @@ lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ))
   rw [e] at hS
   exact this hS
 
+/-- The tail selector for a countable cover. -/
+lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ)) :
+    ∃ (Xn : Set (Set ℕ)) (N k : ℕ) (h : ℕ → Set ℕ), Xn ⊆ Jca Φ ∧ ¬ IsMeagre Xn ∧
+      ∀ C ∈ Xn, ∀ S : Finset ℕ, (↑S : Set ℕ) ⊆ diffSet (h, Ici k) (gw Φ C, C) →
+        S.card ≤ N := by
+  exact exists_tail_selector_of_cover (ι := ℕ) (fun _ => isMeagre_iUnion) h1 hnm
+
 lemma finite_of_card_le {S : Set ℕ} {N : ℕ} (h : ∀ T : Finset ℕ, (↑T : Set ℕ) ⊆ S → T.card ≤ N) :
     S.Finite := by
   by_contra hS
@@ -452,14 +466,15 @@ lemma symmDiff_addMap_subset (g₁ g₂ : ℕ → Set ℕ) (B : Set ℕ) :
 
 /-- **The final combinatorial step.** Under the stated ingredients, a lifted automorphism has a
 completely additive lifting with finite values on all of `P(ℕ)`. -/
-theorem exists_addMap_lift_of (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
+theorem exists_addMap_lift_of_cover {ι : Type} (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
     (hmeet : ∀ 𝒥 : PerfectTL, ∃ f, 𝒥.branch f ∈ Jca Φ) (hnm : ¬ IsMeagre (Jca Φ))
-    (hsel : SelAlt1 (selF Φ) ∨ SelAlt2 (selF Φ)) :
+    (hadd : ∀ A : ι → Set (Set ℕ), (∀ i, IsMeagre (A i)) → IsMeagre (⋃ i, A i))
+    (hsel : SelCover ι (selF Φ) ∨ SelAlt2 (selF Φ)) :
     ∃ g : ℕ → Set ℕ, (∀ m, (g m).Finite) ∧ ∀ X, addMap g X =* Φ X := by
   classical
   have hH : LiftedHom Φ := hΦ.toLiftedHom
   obtain ⟨Xn, N, k, h, hXJ, hXnm, hXb⟩ :=
-    exists_tail_selector (hsel.resolve_right (not_selAlt2 hmeet)) hnm
+    exists_tail_selector_of_cover hadd (hsel.resolve_right (not_selAlt2 hmeet)) hnm
   have hJh : ∀ X ∈ Jca Φ, ∀ Y ⊆ X, Y ∈ Jca Φ := fun X hX Y hY => jca_hered hX hY
   -- the selector agrees with every local lifting off a finite set
   have hD : ∀ A ∈ Jca Φ, {m | m ∈ A ∧ k ≤ m ∧ h m ≠ gw Φ A m}.Finite := by
@@ -568,6 +583,13 @@ theorem exists_addMap_lift_of (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
       · exact Or.inl (Or.inl ⟨hx, hxS⟩)
   exact ⟨h', hh'f, fun X => almostEq_iff.mpr ⟨hb X, ha X⟩⟩
 
+/-- The final step for the original countable selector dichotomy. -/
+theorem exists_addMap_lift_of (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
+    (hmeet : ∀ 𝒥 : PerfectTL, ∃ f, 𝒥.branch f ∈ Jca Φ) (hnm : ¬ IsMeagre (Jca Φ))
+    (hsel : SelAlt1 (selF Φ) ∨ SelAlt2 (selF Φ)) :
+    ∃ g : ℕ → Set ℕ, (∀ m, (g m).Finite) ∧ ∀ X, addMap g X =* Φ X := by
+  exact exists_addMap_lift_of_cover (ι := ℕ) hΦ hInf hmeet hnm (fun _ => isMeagre_iUnion) hsel
+
 end FinalCore
 
 end TopologyByExample.OpenProblems.Solutions.OcaTrivial
@@ -652,11 +674,13 @@ lemma isOpen_trunc_eq (m : ℕ) (x : XJ Φ 𝒥) :
 
 /-- `l` is a valid choice of `m⁺`: for every `n ≤ m` and every point of `C n` on the branch `ft`,
 some point of `D n` has the same pattern below `m` and its `B`-coordinate meets `At` below `l`. -/
-def MPlus (cd : CoverData Φ 𝒥) (ft : ℕ → Bool) (m l : ℕ) : Prop :=
+def MPlus (cd : FreeData Φ 𝒥) (ft : ℕ → Bool) (m l : ℕ) : Prop :=
   m < l ∧ ∀ n ≤ m, ∀ x ∈ cd.C n, pF x = ft → ∃ d ∈ cd.D n,
     pB d ∩ 𝒥.branch ft ⊆ Iio l ∧ trunc m (quad d) = trunc m (quad x)
 
-variable (cd : CoverData Φ 𝒥) {ft : ℕ → Bool}
+section Local
+
+variable (cd : FreeData Φ 𝒥) {ft : ℕ → Bool}
 
 /-- Valid choices of `m⁺` exist: there are finitely many patterns below `m`, each realised
 pattern is realised in `D n` by density, and the `B`-coordinate of a point of `D n` meets `At` in
@@ -742,7 +766,7 @@ variable (ft) in
 /-- The closed guessing set: pairs `(X, Y)` with `X ⊆ B` such that, at every stage `j ≥ n`, some
 point of `D n` has the pattern of `(X, B, Y, Φ B)` below `a (2 j + 1)` and its `B`-coordinate
 meets `At` below `a (2 j + 2)`. -/
-def Zset (Φ : Set ℕ → Set ℕ) (cd : CoverData Φ 𝒥) (a : ℕ → ℕ) (B : Set ℕ) (n : ℕ) :
+def Zset (Φ : Set ℕ → Set ℕ) (cd : FreeData Φ 𝒥) (a : ℕ → ℕ) (B : Set ℕ) (n : ℕ) :
     Set (Set ℕ × Set ℕ) :=
   {p | p.1 ⊆ B ∧ ∀ j, n ≤ j → ∃ d ∈ cd.D n, pB d ∩ 𝒥.branch ft ⊆ Iio (a (2 * j + 2)) ∧
     trunc (a (2 * j + 1)) (quad d) = trunc (a (2 * j + 1)) (p.1, B, p.2, Φ B)}
@@ -838,6 +862,18 @@ lemma finite_symmDiff_of_mem (hft : ∀ n, ∀ d ∈ cd.D n, pF d ≠ ft) {X Y :
   have := hbound S hS
   omega
 
+end Half
+end Local
+
+variable (cd : CoverData Φ 𝒥) {ft : ℕ → Bool}
+
+section Half
+
+variable {a : ℕ → ℕ} (ha : StrictMono a) (haP : ∀ j, MPlus cd.toFreeData ft (a j) (a (j + 1)))
+  {B : Set ℕ} (hB : B ⊆ 𝒥.branch ft)
+  (hgap : ∀ j, ∀ p ∈ B, p < a (2 * j + 1) ∨ a (2 * j + 2) ≤ p)
+include ha haP
+
 include hB hgap in
 /-- **The half-lemma.** If `B ⊆ At` misses every interval `[a (2 j + 1), a (2 j + 2))` of a
 strictly increasing sequence with the `m⁺` property, then `B ∈ Jsigma Φ` (given Step D(f)). -/
@@ -846,17 +882,19 @@ theorem half_mem_Jsigma (hΦ : LiftedHom Φ) (hft : ∀ n, ∀ d ∈ cd.D n, pF 
       (∀ k, ∀ V : Set (Set ℕ), IsOpen V → BaireMeasurableSet {x : Cyl A ∅ ∅ | Θ k x.val ∈ V}) →
       (∀ B ⊆ A, ∃ k, Θ k B =* Φ B) → A ∈ Jsigma Φ) :
     B ∈ Jsigma Φ := by
-  refine hDf (fun n X => lex (Zset ft Φ cd a B n) X ∩ Φ B) (fun n V hV => ?_) fun X hX => ?_
+  refine hDf (fun n X => lex (Zset ft Φ cd.toFreeData a B n) X ∩ Φ B)
+    (fun n V hV => ?_) fun X hX => ?_
   · refine baireMeasurableSet_preimage_of_mem (g := fun x : Cyl B ∅ ∅ =>
-      lex (Zset ft Φ cd a B n) x.val ∩ Φ B) (fun k => ?_) hV
-    exact (baireMeasurableSet_mem_lex (isClosed_Zset cd a B n) continuous_subtypeVal k).inter
+      lex (Zset ft Φ cd.toFreeData a B n) x.val ∩ Φ B) (fun k => ?_) hV
+    exact (baireMeasurableSet_mem_lex (isClosed_Zset cd.toFreeData a B n)
+      continuous_subtypeVal k).inter
       (baireMeasurableSet_const _)
   · obtain ⟨n, hn⟩ := cd.cover (mkPt Φ 𝒥 hB hX)
-    have hZ := mem_Zset_of_mem cd ha haP hB hX hn
-    have hlex := lex_mem (isClosed_Zset cd a B n) hZ
-    have hfin := finite_symmDiff_of_mem cd ha hB hgap hft hX hn hlex
+    have hZ := mem_Zset_of_mem cd.toFreeData ha haP hB hX hn
+    have hlex := lex_mem (isClosed_Zset cd.toFreeData a B n) hZ
+    have hfin := finite_symmDiff_of_mem cd.toFreeData ha hB hgap hft hX hn hlex
     refine ⟨n, ?_⟩
-    have h1 : lex (Zset ft Φ cd a B n) X ∩ Φ B =* Φ X ∩ Φ B := by
+    have h1 : lex (Zset ft Φ cd.toFreeData a B n) X ∩ Φ B =* Φ X ∩ Φ B := by
       rw [inter_comm]
       exact hfin
     have h2 : Φ X =* Φ X ∩ Φ B := by
@@ -875,9 +913,9 @@ theorem branch_mem_Jsigma_aux (hΦ : LiftedHom Φ)
       (∀ k, ∀ V : Set (Set ℕ), IsOpen V → BaireMeasurableSet {x : Cyl A ∅ ∅ | Θ k x.val ∈ V}) →
       (∀ B ⊆ A, ∃ k, Θ k B =* Φ B) → A ∈ Jsigma Φ)
     (hft : ∀ n, ∀ d ∈ cd.D n, pF d ≠ ft) : 𝒥.branch ft ∈ Jsigma Φ := by
-  set m := mseq cd ft with hm_def
-  have hm : StrictMono m := strictMono_mseq cd hft
-  have hmP : ∀ j, MPlus cd ft (m j) (m (j + 1)) := mseq_spec cd hft
+  set m := mseq cd.toFreeData ft with hm_def
+  have hm : StrictMono m := strictMono_mseq cd.toFreeData hft
+  have hmP : ∀ j, MPlus cd.toFreeData ft (m j) (m (j + 1)) := mseq_spec cd.toFreeData hft
   set At := 𝒥.branch ft
   set B₀ := At ∩ ⋃ i, Ico (m (2 * i)) (m (2 * i + 1)) with hB₀_def
   have hB₀ : B₀ ∈ Jsigma Φ := by
@@ -1641,14 +1679,12 @@ def TreeProp (Φ : Set ℕ → Set ℕ) : Prop :=
 def PartitionProp (Φ : Set ℕ → Set ℕ) : Prop :=
   ∀ A : ℕ → Set ℕ, Pairwise (Disjoint on A) → (⋃ n, A n) ∈ Jsigma Φ → {n | A n ∉ Jcont Φ}.Finite
 
-/-- DFV Proposition 4.3: `Jcont Φ` contains a branch of every perfect tree-like family. -/
-theorem Jcont_meets_perfect (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : PartitionProp Φ)
+/-- One branch in `Jsigma` per perfect family suffices for the partition argument. -/
+theorem Jcont_meets_perfect_of_branch (hΦ : LiftedHom Φ)
+    (hT : ∀ 𝒥 : PerfectTL, ∃ f, 𝒥.branch f ∈ Jsigma Φ) (hP : PartitionProp Φ)
     (𝒥 : PerfectTL) : ∃ f, 𝒥.branch f ∈ Jcont Φ := by
   classical
-  obtain ⟨f, hf⟩ : ∃ f, (oddFamily 𝒥).branch f ∈ Jsigma Φ := by
-    by_contra h
-    push Not at h
-    exact not_countable_univ_cantor ((hT (oddFamily 𝒥)).mono fun f _ => h f)
+  obtain ⟨f, hf⟩ := hT (oddFamily 𝒥)
   set g : ℕ → ℕ → Bool := fun k i => if i % 2 = 1 then f (i / 2) else decide (i = 2 * k)
   have hgo : ∀ k, oddD (g k) = f := fun k => by
     funext j
@@ -1682,6 +1718,14 @@ theorem Jcont_meets_perfect (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : Partit
     obtain ⟨i, hi, hxi⟩ := this
     exact ⟨i, hi, hx, hxi⟩
 
+/-- DFV Proposition 4.3: `Jcont Φ` contains a branch of every perfect tree-like family. -/
+theorem Jcont_meets_perfect (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : PartitionProp Φ)
+    (𝒥 : PerfectTL) : ∃ f, 𝒥.branch f ∈ Jcont Φ := by
+  refine Jcont_meets_perfect_of_branch hΦ (fun 𝒢 => ?_) hP 𝒥
+  by_contra h
+  push Not at h
+  exact not_countable_univ_cantor ((hT 𝒢).mono fun f _ => h f)
+
 /-- The perfect tree-like family `s ↦ F (idx s)` built from disjoint nonempty finite blocks. -/
 def blockFamily (F : ℕ → Set ℕ) (hF : ∀ j, (F j).Finite ∧ (F j).Nonempty)
     (hd : Pairwise (Function.onFun Disjoint F)) : PerfectTL where
@@ -1699,18 +1743,23 @@ def blockFamily (F : ℕ → Set ℕ) (hF : ∀ j, (F j).Finite ∧ (F j).Nonemp
     exact (infinite_range_of_injective hxinj) (hfin.subset (range_subset_iff.mpr fun n =>
       mem_iUnion.mpr ⟨n, hx n⟩))
 
-/-- `Jcont Φ` is not meagre. -/
-theorem not_isMeagre_Jcont (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : PartitionProp Φ) :
+/-- A hereditary `Jcont` meeting every perfect family is nonmeagre. -/
+theorem not_isMeagre_Jcont_of_meets (hmeet : ∀ 𝒥 : PerfectTL, ∃ f, 𝒥.branch f ∈ Jcont Φ) :
     ¬ IsMeagre (Jcont Φ) := by
   intro hm
   obtain ⟨F, hF, hd, hS⟩ := exists_blocks_of_isMeagre _ (fun X hX Y hY => jcont_hered hX hY) hm
-  obtain ⟨f, hf⟩ := Jcont_meets_perfect hΦ hT hP (blockFamily F hF hd)
+  obtain ⟨f, hf⟩ := hmeet (blockFamily F hF hd)
   have hinj : Injective fun n => idx (pref f n) := fun a b h => by
     simpa only [length_pref] using congrArg List.length (idx_injective h)
   refine hS (range fun n => idx (pref f n)) (infinite_range_of_injective hinj) ?_
   convert hf using 1
   ext x
   simp only [mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion, PerfectTL.branch, blockFamily]
+
+/-- `Jcont Φ` is not meagre. -/
+theorem not_isMeagre_Jcont (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : PartitionProp Φ) :
+    ¬ IsMeagre (Jcont Φ) := by
+  exact not_isMeagre_Jcont_of_meets (Jcont_meets_perfect hΦ hT hP)
 
 end StepI
 
