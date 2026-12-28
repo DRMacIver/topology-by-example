@@ -45,7 +45,7 @@ theorem eq_codedOrder (A : Coding Q P) : Q.le = codedOrder P A.s A.κ := by
     exact (h x y).mpr hz
 
 /-- Recover a coding for an order defined by a listing. -/
-def of_lists (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) (hκ : κ ∈ V) (hs : s ∈ V)
+def ofLists (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) (hκ : κ ∈ V) (hs : s ∈ V)
     (h : Lists κ s (code P)) (he : r = codedOrder P s κ) :
     Coding (orderPoset hX hr ho) P := by
   subst r
@@ -67,6 +67,6 @@ theorem nonempty_iff (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) :
     Nonempty (Coding (orderPoset hX hr ho) P) ↔
       ∃ κ ∈ V, ∃ s ∈ V, Lists κ s (code P) ∧ r = codedOrder P s κ :=
   ⟨fun ⟨A⟩ ↦ ⟨A.κ, A.κ_mem, A.s, A.s_mem, A.lists, A.eq_codedOrder⟩,
-    fun ⟨_, hκ, _, hs, h, he⟩ ↦ ⟨of_lists hX hr ho hκ hs h he⟩⟩
+    fun ⟨_, hκ, _, hs, h, he⟩ ↦ ⟨ofLists hX hr ho hκ hs h he⟩⟩
 
 end TopologyByExample.Forcing.NoNewReals.Coding

@@ -51,7 +51,7 @@ theorem exists_coding (Q : ForcingPoset V) (hQ : Q.P ⊆ PartitionForcing.Small 
     (subset_mem_heredCardLtIn_of_mem hl hr.1 Q.P_mem hSm hQ)
   obtain ⟨s, hs, L⟩ := exists_lists_of_size hκ (code_mem Q) h
   have hm := codedOrder_mem (Q := Q) hκ hs
-  exact ⟨_, hm, L.isOrderOn, ⟨Coding.of_lists (pairs_mem hκ) hm L.isOrderOn hκ hs L rfl⟩⟩
+  exact ⟨_, hm, L.isOrderOn, ⟨Coding.ofLists (pairs_mem hκ) hm L.isOrderOn hκ hs L rfl⟩⟩
 
 theorem Initial.exists_order (E : Initial V R k z) :
     ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs κ) r),

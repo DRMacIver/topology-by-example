@@ -72,7 +72,7 @@ theorem selected_iff (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) :
     Selected V r T ↔ ∃ A : Diagram (orderPoset hX hr ho), A.points = T := by
   constructor
   · rintro ⟨τ, _, φ, _, J, _, κ, hκ, s, hs, he, S, h, rfl⟩
-    let A := NoNewReals.Coding.of_lists hX hr ho hκ hs h rfl
+    let A := NoNewReals.Coding.ofLists hX hr ho hκ hs h rfl
     exact ⟨⟨τ, φ, J, A.κ, A.s, S, A.κ_mem, A.s_mem, A.lists, A.carrier, A.copy⟩, he⟩
   · rintro ⟨A, he⟩
     exact ⟨A.τ, A.single.fams.points_mem, A.φ, A.single.fams.cover_mem,
