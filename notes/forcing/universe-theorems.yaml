@@ -981,6 +981,16 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_not_hitting, profiles: [realised_qSet_measured, realised_qSet_measured_noSouslin], args: [O], also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_not_hitting, profile: realised_qSet_measured, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_noSouslin_not_hitting, profile: realised_qSet_measured_noSouslin, also: 'C2, ~HS'}
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points
+  profiles: [realised_qSet_noPartition_noSouslin, realised_qSet_partition_noSouslin]
+  args: [M, Pa]
+  also: 'C2, UT, PP, FP, SQ, SP, BL'
+  project: sixConditional
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points
+  profiles: [realised_qSet_noPartition_noSouslin_uniformity, realised_qSet_partition_noSouslin_uniformity]
+  args: [M, Pa]
+  also: 'C2, UT, PP, FP, SQ'
+  project: six
 - theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_compact
   profiles: [realised_qSet_noPartition, realised_qSet_noPartition_noSouslin, realised_qSet_partition, realised_qSet_partition_noSouslin]
   args: [M, Pa, O]

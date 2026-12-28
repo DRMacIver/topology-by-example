@@ -608,8 +608,8 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 163, "undetermined": 18}
-    assert len(pair_table.models) == 13
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 164, "undetermined": 17}
+    assert len(pair_table.models) == 14
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
         p, q = r["premise"], r["conclusion"]
@@ -986,8 +986,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1263,
-        ("refuted", "checked"): 5,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1264,
+        ("refuted", "checked"): 4,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -997,12 +997,16 @@ def test_signed_universe_table(tables):
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
     for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A", "~O, B",
-                    "~N, B", "~A, B", "K, ~A", "N, ~A", "N, I", "A, I", "B, I"):
+                    "~N, B", "~A, B", "K, ~A", "N, ~A", "A, ~J", "N, I", "A, I", "B, I"):
         witness = pairs[tuple(u.literals(pattern))]
         assert witness.level == "lean" and not witness.large_cardinal
     assert {tool.show(p) for p, f in pairs.items() if f.level == "lean" and f.large_cardinal} == {
         "~O, A",
     }
+    point_towers = [m for k, m in u.realised.items() if "exists_qSet_uniformisingTower_points" in k]
+    assert len(point_towers) == 4
+    for m in point_towers:
+        assert dict(A=True, N=True, J=False, UT=True, O=True).items() <= m.items()
     dow = "TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)"
     assert dict(Co=True, C=True, K=True, N=True, A=False, DW=True).items() <= u.realised[dow].items()
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
@@ -1027,12 +1031,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16933, "checked": 203, "paper": 129,
-        "excluded": 3629, "undetermined": 2506,
+        "lean": 16966, "checked": 180, "paper": 129,
+        "excluded": 3629, "undetermined": 2496,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 775
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 608
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 765
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 614
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1171,7 +1175,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 24, 3: 551}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 24, 3: 550}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 4, 3: 12}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

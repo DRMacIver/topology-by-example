@@ -25,10 +25,10 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 328 | 7 | 27 | 364 |
-| All pairs | 84 | 1,263 | 10 | 47 | 1,404 |
+| Two of the fourteen further properties | 2 | 329 | 6 | 27 | 364 |
+| All pairs | 84 | 1,264 | 9 | 47 | 1,404 |
 
-There are **57 gaps using only the Lean results**, of which 10 have proposed
+There are **56 gaps using only the Lean results**, of which 9 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -78,16 +78,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,933 |
+| Witnessed in Lean | 16,966 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 203 |
+| Drafts checked by a second reader | 180 |
 | Drafts awaiting a second reading | 129 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 775 |
+| Unwitnessed, with every pair witnessed | 765 |
 
-The last line is where to look for questions specific to triples. In 608
-of these cases all three pairs have Lean witnesses. Restricting the 775
-to the fourteen further properties leaves 221. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 614
+of these cases all three pairs have Lean witnesses. Restricting the 765
+to the fourteen further properties leaves 219. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -265,7 +265,7 @@ and $J$ fails. If $B$ holds in this model, $B ⇒ J$ fails. If $B$ fails,
 all four implications from $Co,C,K,N$ to $B$ fail. The
 [analysis of the tower compactum](universe-principles/joint-values-4.md#4-b-with-not-j-undecided)
 explains why the space witnessing $¬J$ is itself sequentially compact. This leaves
-the value of $B$ in the model open. The reviewed draft `uniformised-tower-12-noTree-A`
+the value of $B$ in the model open. The [uniformising tower with the point construction](topological-models/handoff.md#a-without-j)
 similarly precludes accepting both $A ⇒ B$ and $B ⇒ J$. A counterexample to
 $A ⇒ B$ needs $¬J$, hence an uncountable $Q$-set.
 
@@ -402,15 +402,14 @@ $2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
 already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
 thus has size at most the continuum and fails sequential compactness.
 
-## The 10 gaps with proposed countermodels
+## The 9 gaps with proposed countermodels
 
-Of these, five first have a countermodel at the level of drafts checked by a second reader.
+Of these, four first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
 | ~Me | ~L |
 | Pa | ~L |
-| A | J |
 | ~B | ~Al, ~Tr |
 
 The final five depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
@@ -436,7 +435,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 775 cases, keep the gap entries in which none of
+To reproduce the 765 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -449,8 +448,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,058 [joint records](universe-theorems.yaml).
-These 1,159 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,062 [joint records](universe-theorems.yaml).
+These 1,163 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -458,8 +457,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,196 records. The two draft levels
-bring it to 1,885 and 1,969 respectively. All are kept separate from
+for named models, bringing the total to 1,200 records. The two draft levels
+bring it to 1,889 and 1,973 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

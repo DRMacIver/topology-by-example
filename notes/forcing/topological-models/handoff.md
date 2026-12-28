@@ -60,7 +60,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 95 interpretation claims, 327 signed
-rules and 1,058 joint model claims. Each record must use the same existential
+rules and 1,062 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -190,8 +190,20 @@ together in both profiles. The pointed families below give ¬Tr with J.
 use the same separated ground. Here the iteration localizes below a
 fixed bound. The resulting LB gives ¬Tr. The two choices of splitting
 number and the two choices about Souslin trees all give US, hence J.
-When there are no Souslin trees, FP and SQ also give A and B. In
+When there are no Souslin trees, FP and SQ give A and, together with J, give B. In
 particular both signs of Tr occur **with J** in each 9Q profile.
+
+### A without J
+
+[The point construction with a uniformising tower](../../../lean/TopologyByExample/Forcing/CompactTowers/Result.lean)
+gives A and N with ¬J in four profiles with a Q-set and no Souslin
+trees. The two coordinates of the bookkeeping list handle the partition
+of Cantor space and the line coding for the tower. Both coordinates
+are empty at the reserved stages for the point construction. Thus the
+same model satisfies FP and SQ, which give A, and PP, which gives N.
+The uniformising tower gives ¬J. The two choices for the uniformity
+of the meagre ideal are independent of the partition choice. All
+four models have continuum $\aleph_2$.
 
 ### Simultaneous Cohen witnesses
 
