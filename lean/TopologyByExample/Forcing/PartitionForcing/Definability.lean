@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.Recursion
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # Definability of composite terms
@@ -15,8 +16,8 @@ A term is definable over a transitive model when its value lies in the model and
 definable. Substituting definable terms into definable predicates gives definable predicates,
 and the tactic `zfdef` uses this to derive definability from the shape of a formula.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -64,6 +65,16 @@ theorem DefTerm.shift (ht : DefTerm V t) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ
   ⟨fun _ hρ ↦ ht.mem _ fun i ↦ hρ (i + 1),
     (ht.graph.reindex (fun | 0 => 0 | n + 1 => n + 2)).of_iff fun _ _ ↦ Iff.rfl⟩
 
+/-- A definable term stays definable when `k` new variables are added in front. -/
+theorem DefTerm.lift (ht : DefTerm V t) (k : ℕ) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ (n + k))) :=
+  ⟨fun _ hρ ↦ ht.mem _ fun i ↦ hρ (i + k),
+    (ht.graph.reindex (fun | 0 => 0 | n + 1 => n + k + 1)).of_iff fun _ _ ↦ Iff.rfl⟩
+
+/-- A definable term stays definable when its variables are renamed. -/
+theorem DefTerm.reindex (ht : DefTerm V t) (f : ℕ → ℕ) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ (f n))) :=
+  ⟨fun _ hρ ↦ ht.mem _ fun i ↦ hρ (f i),
+    (ht.graph.reindex (fun | 0 => 0 | n + 1 => f n + 1)).of_iff fun _ _ ↦ Iff.rfl⟩
+
 /-- A definable binary relation can be applied to definable terms. -/
 theorem Definable2.app {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P)
     (ht : DefTerm V t) (hs : DefTerm V s) : DefinablePred V (fun ρ ↦ P (t ρ) (s ρ)) := by
@@ -106,6 +117,10 @@ omit [TransitiveModel V] in
 /-- Members of the model are definable terms. -/
 theorem DefTerm.const {c : ZFSet.{u}} (hc : c ∈ V) : DefTerm V (fun _ ↦ c) :=
   ⟨fun _ _ ↦ hc, DefinablePred.eq_const hc 0⟩
+
+/-- A natural number is a definable term. -/
+theorem DefTerm.zfNat (n : ℕ) : DefTerm V fun _ ↦ Forcing.zfNat.{u} n :=
+  .const (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega n))
 
 /-- A definable function of one variable can be applied to a definable term. -/
 theorem DefTerm.app1 {F : ZFSet.{u} → ZFSet.{u}} (hF : Definable2 V fun y x ↦ y = F x)
@@ -178,6 +193,11 @@ theorem isFunc' (ht : DefTerm V t) (hs : DefTerm V s) (hr : DefTerm V r) :
   Definable3.app (P := fun a b f ↦ ZFSet.IsFunc a b f)
     (Delta0Pred.isFunc TransitiveModel.trans TransitiveModel.nonempty 0 1 2).toDefinable ht hs hr
 
+/-- Being an ordinal is definable. -/
+theorem isOrdinal' (ht : DefTerm V t) : DefinablePred V (fun ρ ↦ ZFSet.IsOrdinal (t ρ)) :=
+  Definable1.app (P := ZFSet.IsOrdinal) (Delta0Pred.isOrdinal TransitiveModel.trans
+    TransitiveModel.nonempty 0).toDefinable ht
+
 /-- A predicate not depending on the environment. -/
 theorem prop' (p : Prop) : DefinablePred V (fun _ ↦ p) := by
   by_cases h : p
@@ -190,7 +210,124 @@ end DefinablePred
 theorem definable_le (Q : ForcingPoset V) : Definable2 V Q.Le :=
   ((Q.delta0_le 1 0).toDefinable.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
 
+namespace DefTerm
+
+open TransitiveModel
+
+/-- An internal set with a definable membership test is a definable term. -/
+theorem of_mem (hm : ∀ ρ, (∀ i, ρ i ∈ V) → t ρ ∈ V)
+    (hd : DefinablePred V fun ρ ↦ ρ 0 ∈ t fun i ↦ ρ (i + 1)) : DefTerm V t := by
+  have he : DefinablePred V fun ρ ↦
+      ∀ x ∈ V, x ∈ ρ 0 ↔ x ∈ t (fun i ↦ ρ (i + 1)) :=
+    DefinablePred.all' ((DefinablePred.mem' (.var 0) (.var 1)).iff
+      (hd.reindex (fun | 0 => 0 | i + 1 => i + 2)))
+  refine ⟨hm, he.of_iff fun ρ hρ ↦ ⟨fun h ↦ ?_, fun e _ _ ↦ e ▸ Iff.rfl⟩⟩
+  exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 0) hx)).mp hx,
+    fun hx ↦ (h x (trans (hm _ fun i ↦ hρ (i + 1)) hx)).mpr hx⟩
+
+/-- Set union of an internal family. -/
+theorem sUnion (ht : DefTerm V t) : DefTerm V (fun ρ ↦ ZFSet.sUnion (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ sUnion_mem (ht.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ y ∈ t (fun i ↦ ρ (i + 1)), ρ 0 ∈ y :=
+    .bex' ht.shift (.mem' (.var 1) (.var 0))
+  exact h.of_iff fun _ _ ↦ ZFSet.mem_sUnion.symm
+
+/-- Range of a relation, without a functionality assumption. -/
+theorem ran (ht : DefTerm V t) : DefTerm V (fun ρ ↦ Forcing.ran (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ ran_mem (ht.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ x ∈ Forcing.dom (t fun i ↦ ρ (i + 1)),
+      ZFSet.pair x (ρ 0) ∈ t (fun i ↦ ρ (i + 1)) :=
+    .bex' ht.shift.dom (.mem' (.pair (.var 0) (.var 1)) ht.shift.shift)
+  exact h.of_iff fun _ _ ↦ ⟨fun ⟨x, _, hx⟩ ↦ mem_ran.mpr ⟨x, hx⟩, fun hy ↦
+    let ⟨x, hx⟩ := mem_ran.mp hy
+    ⟨x, mem_dom.mpr ⟨_, hx⟩, hx⟩⟩
+
+/-- Insert a term into a definable set. -/
+theorem insert (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ Insert.insert (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ insert_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  exact ((DefinablePred.eq' (.var 0) ht.shift).or
+    (.mem' (.var 0) hs.shift)).of_iff fun _ _ ↦ ZFSet.mem_insert_iff.symm
+
+/-- The union of two definable terms is a definable term. -/
+theorem union (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ ∪ s ρ) :=
+  of_mem (fun ρ hρ ↦ union_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
+    (((DefinablePred.mem' (.var 0) ht.shift).or (.mem' (.var 0) hs.shift)).of_iff
+      fun _ _ ↦ ZFSet.mem_union.symm)
+
+/-- The intersection of two definable terms is a definable term. -/
+theorem inter (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ ∩ s ρ) :=
+  of_mem (fun ρ hρ ↦ inter_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
+    (((DefinablePred.mem' (.var 0) ht.shift).and (.mem' (.var 0) hs.shift)).of_iff
+      fun _ _ ↦ ZFSet.mem_inter.symm)
+
+/-- The singleton of a definable term is a definable term. -/
+theorem singleton (ht : DefTerm V t) : DefTerm V (fun ρ ↦ ({t ρ} : ZFSet.{u})) :=
+  of_mem (fun ρ hρ ↦ singleton_mem (ht.mem ρ hρ))
+    ((DefinablePred.eq' (.var 0) ht.shift).of_iff fun _ _ ↦ ZFSet.mem_singleton.symm)
+
+/-- The product of two definable terms is a definable term. -/
+theorem prod (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ ZFSet.prod (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ prod_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ x ∈ t (fun i ↦ ρ (i + 1)), ∃ y ∈ s (fun i ↦ ρ (i + 1)),
+      ρ 0 = ZFSet.pair x y :=
+    .bex' ht.shift (.bex' hs.shift.shift (.eq' (.var 2) (.pair (.var 1) (.var 0))))
+  exact h.of_iff fun _ _ ↦ ZFSet.mem_prod.symm
+
+/-- The value of a definable term at a definable term is a definable term. -/
+theorem apply (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ Forcing.apply (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ apply_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ y ∈ Forcing.ran (t fun i ↦ ρ (i + 1)),
+      ZFSet.pair (s fun i ↦ ρ (i + 1)) y ∈ t (fun i ↦ ρ (i + 1)) ∧ ρ 0 ∈ y :=
+    .bex' ht.shift.ran (.and (.mem' (.pair hs.shift.shift (.var 0)) ht.shift.shift)
+      (.mem' (.var 1) (.var 0)))
+  exact h.of_iff fun _ _ ↦ by simp [Forcing.apply, and_assoc]
+
+/-- The power set in the model of a definable term is a definable term. -/
+theorem powersetIn (ht : DefTerm V t) :
+    DefTerm V (fun ρ ↦ TransitiveModel.powersetIn V (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ powersetIn_mem (ht.mem ρ hρ)) ?_
+  refine (DefinablePred.subset' (.var 0) ht.shift).of_iff fun ρ hρ ↦ ?_
+  rw [mem_powersetIn (ht.mem _ fun i ↦ hρ (i + 1))]
+  exact (and_iff_right (hρ 0)).symm
+
+/-- The set of functions in the model between two definable terms is a definable term. -/
+theorem funsIn (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ TransitiveModel.funsIn V (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ funsIn_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  refine (DefinablePred.isFunc' ht.shift hs.shift (.var 0)).of_iff fun ρ hρ ↦ ?_
+  rw [mem_funsIn (ht.mem _ fun i ↦ hρ (i + 1)) (hs.mem _ fun i ↦ hρ (i + 1))]
+  exact (and_iff_right (hρ 0)).symm
+
+open ZFFormula in
+/-- Separation with the other variables of the environment held fixed. -/
+theorem sep {P : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (ht : DefTerm V t)
+    (hp : DefinablePred V fun ρ ↦ P (ρ 0) (fun i ↦ ρ (i + 1))) :
+    DefTerm V fun ρ ↦ ZFSet.sep (fun x ↦ P x ρ) (t ρ) := by
+  refine of_mem (fun ρ hρ ↦ ?_) (((DefinablePred.mem' (.var 0) ht.shift).and hp).of_iff
+    fun _ _ ↦ by rw [ZFSet.mem_sep])
+  obtain ⟨φ, σ, hσ, he⟩ := hp
+  have hm := TransitiveModel.sep_mem (φ := φ.reindex consInterleaveMap)
+    (interleave_mem hρ hσ) (ht.mem ρ hρ)
+  refine Eq.mpr (congrArg (· ∈ V) (ZFSet.ext fun x ↦ ?_)) hm
+  simp only [ZFSet.mem_sep, realize_reindex, envCons_interleave_comp]
+  refine and_congr_right fun hx ↦ ?_
+  exact he (envCons x ρ) fun i ↦ by cases i <;> [exact trans (ht.mem ρ hρ) hx; exact hρ _]
+
+end DefTerm
+
 end Terms
+
+/-- Closes the goal that a standard constant of the model is a definable term. Modules which define
+such constants add them by further macro rules. A module can also add a rule for a function, which
+leaves the goals that its arguments are definable terms. -/
+syntax (name := zfdefConst) "zfdef_const" : tactic
+
+macro_rules
+| `(tactic| zfdef_const) =>
+  `(tactic| with_reducible exact DefTerm.const TransitiveModel.omega_mem)
 
 /-- Derive definability over a transitive model from the shape of a formula. The optional list
 gives definability results for the relations occurring in it. -/
@@ -224,11 +361,21 @@ macro_rules
       | with_reducible refine DefTerm.succ ?_
       | with_reducible refine DefTerm.dom ?_
       | with_reducible refine DefTerm.restrict ?_ ?_
+      | with_reducible refine DefTerm.ran ?_
+      | with_reducible refine DefTerm.sUnion ?_
+      | with_reducible refine DefTerm.insert ?_ ?_
+      | with_reducible refine DefTerm.sep ?_ ?_
+      | with_reducible refine DefTerm.union ?_ ?_
+      | with_reducible refine DefTerm.inter ?_ ?_
+      | with_reducible refine DefTerm.singleton ?_
+      | with_reducible refine DefTerm.apply ?_ ?_
+      | with_reducible refine DefTerm.prod ?_ ?_
       | with_reducible exact DefinablePred.prop' _
       | with_reducible refine DefinablePred.mem' ?_ ?_
       | with_reducible refine DefinablePred.eq' ?_ ?_
       | with_reducible refine DefinablePred.subset' ?_ ?_
       | with_reducible refine DefinablePred.isFunc' ?_ ?_ ?_
+      | with_reducible refine DefinablePred.isOrdinal' ?_
       | with_reducible refine DefinablePred.not ?_
       | with_reducible refine DefinablePred.and ?_ ?_
       | with_reducible refine DefinablePred.or ?_ ?_
@@ -238,7 +385,9 @@ macro_rules
       | with_reducible refine DefinablePred.bex' ?_ ?_
       | with_reducible refine DefinablePred.ball' ?_ ?_
       | with_reducible refine DefinablePred.imp ?_ ?_
-      | with_reducible exact DefTerm.const (TransitiveModel.trans TransitiveModel.omega_mem
-          (zfNat_mem_omega _)))))
+      | zfdef_const
+      | with_reducible refine DefTerm.powersetIn ?_
+      | with_reducible refine DefTerm.funsIn ?_ ?_
+      | with_reducible exact DefTerm.zfNat _)))
 
 end TopologyByExample.Forcing

@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.PartitionTight.Pieces
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
@@ -21,7 +23,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -37,10 +39,10 @@ def bit (b : Bool) : ZFSet.{u} := zfNat (encode b)
 private theorem bit_injective : Function.Injective bit.{u} :=
   fun _ _ h ↦ encode_injective (zfNat_injective h)
 
-private theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
+theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
   zfNat_mem_iff.mpr (by cases b <;> decide)
 
-private theorem exists_bit {c : ZFSet.{u}} (hc : c ∈ zfNat.{u} 2) : ∃ b, c = bit b := by
+theorem exists_bit {c : ZFSet.{u}} (hc : c ∈ zfNat.{u} 2) : ∃ b, c = bit b := by
   obtain ⟨c, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hc)
   have h := zfNat_mem_iff.mp hc
   match c, h with
@@ -62,11 +64,11 @@ theorem pair_mem_toSet {s : Str} {i : ℕ} {b : Bool} :
     rwa [zfNat_injective h₁, bit_injective h₂]
   · exact fun h ↦ ⟨i, b, h, rfl⟩
 
-private theorem exists_of_mem_toSet {s : Str} {z : ZFSet.{u}} (h : z ∈ toSet s) :
+theorem exists_of_mem_toSet {s : Str} {z : ZFSet.{u}} (h : z ∈ toSet s) :
     ∃ (i : ℕ) (b : Bool), s[i]? = some b ∧ z = ZFSet.pair (zfNat i) (bit b) :=
   (ZFSet.mem_sep.mp h).2
 
-private theorem isFunc_toSet (s : Str) : ZFSet.IsFunc (zfNat.{u} s.length) (zfNat 2) (toSet s) := by
+theorem isFunc_toSet (s : Str) : ZFSet.IsFunc (zfNat.{u} s.length) (zfNat 2) (toSet s) := by
   refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨i, b, h, rfl⟩ := exists_of_mem_toSet hz
     exact ZFSet.pair_mem_prod.mpr

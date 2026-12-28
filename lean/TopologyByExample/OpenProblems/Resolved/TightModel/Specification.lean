@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Lookup
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ResponseEval
 
 /-!
 # Countable support iteration with selected parameters

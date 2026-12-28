@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Miller.Graft
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-public import TopologyByExample.Forcing.Miller.Fusion
-public import TopologyByExample.Forcing.Miller.Select
-import all TopologyByExample.Forcing.LaverHitting.Fusion
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Miller forcing is row preserving
@@ -43,7 +42,7 @@ private theorem definable_conesMeet (hN : N ∈ V) : Definable1 V (ConesMeet V N
       (PureDelta0.ball 0 ((PureDelta0.subset 0 2).or (PureDelta0.subset 2 0))).toDefinablePred))
 
 private theorem ConesMeet.le (h : ConesMeet V N T) (hT : IsMillerTree V T) {v : ZFSet.{u}}
-    (hv : v ∈ T) : ∃ W ∈ N, (millerPoset V).Le W (millerSubtree T v) := by
+    (hv : v ∈ T) : ∃ W ∈ N, (millerPoset V).Le W (subtreeAt T v) := by
   obtain ⟨W, hW, hWT, hc⟩ := h v hv
   obtain ⟨hWt, -, hs⟩ := millerPoset_le_iff.mp hWT
   exact ⟨W, hW, millerPoset_le_iff.mpr ⟨hWt, hT.subtree hv,
@@ -52,7 +51,7 @@ private theorem ConesMeet.le (h : ConesMeet V N T) (hT : IsMillerTree V T) {v : 
 /-- One step of the fusion: graft members of N below which E is predense. -/
 private theorem refine_level (hT : IsMillerTree V T) {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega)
     (hN : N ∈ V) (hE : E ∈ V)
-    (hcone : ∀ W ∈ N, IsMillerTree V W → ∀ v ∈ W, millerSubtree W v ∈ N)
+    (hcone : ∀ W ∈ N, IsMillerTree V W → ∀ v ∈ W, subtreeAt W v ∈ N)
     (hd : ∀ W ∈ N, W ∈ (millerPoset V).P → ∃ X ∈ N, X ∈ E ∧ (millerPoset V).Le X W)
     (h : ConesMeet V N T) :
     ∃ S, MillerLeAt V n S T ∧ ConesMeet V N S ∧ IsPredenseBelow (millerPoset V) E S := by
@@ -81,7 +80,7 @@ theorem meetsTraces_miller : MeetsTraces V (millerPoset V) := by
   have hNV := hn.1
   rcases (isCountableIn_iff_empty_or_surj ha).mp hc with rfl | ⟨g, hg, hfunc, hsur⟩
   · exact ⟨T, .refl hTP, fun E hE ↦ (ZFSet.notMem_empty E hE).elim⟩
-  have hcone : ∀ W ∈ N, IsMillerTree V W → ∀ v ∈ W, millerSubtree W v ∈ N := by
+  have hcone : ∀ W ∈ N, IsMillerTree V W → ∀ v ∈ W, subtreeAt W v ∈ N := by
     intro W hW hWT v hv
     have hvN := elemSubmodel_countable_subset hθ hr hw hn.2.2 hW
       (isCountableIn_of_subset hWT.1 (finSeqs_mem_of_mem omega_mem) hWT.2.1

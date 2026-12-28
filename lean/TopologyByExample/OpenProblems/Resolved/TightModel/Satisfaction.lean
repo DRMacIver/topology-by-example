@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Uniform
-public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.Constructible.Condensation
 
 /-!
 # Elementary submodels in uniform stage specifications
@@ -25,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TightIteration
 
-open TransitiveModel TreePoset StageChoice ProperIteration
+open TransitiveModel TreePoset StageChoice
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H K N α β θ x y z A B f : ZFSet.{u}}
   {t s r w : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}

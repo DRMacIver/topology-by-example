@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.SouslinFreeWide

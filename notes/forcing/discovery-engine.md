@@ -5,7 +5,7 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
-**Update on 22 December.** The matrix now covers 27 models and 30 hypotheses.
+**Update on 22 December.** The matrix now covers 28 models and 30 hypotheses.
 Models 9a to 9e add ℵ₂ random reals to other library models. They are described in
 [Which combinations of the thirteen properties occur?](universe-combinations.md#adding-many-random-reals)
 Models A and B are the finite-support random iteration and the countable-support
@@ -141,7 +141,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
 ## 3. Discovered and Lean-Verified Open-Problem Certificates
 
 1. **`TBE-OP-2175` (`SelectionAndReals.RealConvergenceNumberEqualsTowerNumber`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp2175.lean`:
+   `lean/TopologyByExample/OpenProblems/Resolved/TbeOp2175.lean`:
    * Tier B (score 82), Type A (ZFC), Blass (2003, Sec. 3, p. 13).
    * `realConvNumber_eq_splittingNumber` (ZFC): identifies the real-valued convergence cardinal
      with the splitting number $\mathfrak{s}$ (via indicator functions of a splitting family and
@@ -154,7 +154,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
    * `split : SplitByConsistentHypotheses RealConvergenceNumberEqualsTowerNumber` certified by Models 1 and 7b.
 
 2. **The finite-clique restriction of Martin’s axiom**
-   (`lean/TopologyByExample/OpenProblems/Solutions/TbeOp3393.lean`).
+   (`lean/TopologyByExample/OpenProblems/Resolved/PorterWoodsMonkSetTheory.lean`).
    This was the earlier formulation of TBE-OP-3393. Todorčević’s question concerns reflection
    from a forcing extension, so the split below applies to the earlier principle.
    * `of_maAlephOne`: holds under $\mathsf{MA}(\aleph_1)$ (every ccc finite-clique poset is a
@@ -165,7 +165,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
    * `split : SplitByConsistentHypotheses FiniteCliqueForcingAxiom` certified by Models 4 and 1.
 
 3. **`TBE-OP-4521` (`FrontierMined.ChFrontier01CccAndNotCountTightAndT5`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp4521.lean`:
+   `lean/TopologyByExample/OpenProblems/Resolved/FrontierMinedCompactHausdorff.lean`:
    * Compact Hausdorff Frontier Triple #1 (ccc, completely normal, not countably tight — covering
      50 Compact Hausdorff study candidates).
    * `of_maAlephOne_and_nsv`: holds under $\mathsf{MA}(\aleph_1) \land \mathsf{NSV}$ via
@@ -178,7 +178,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
      6 and 1.
 
 4. **`TBE-OP-4633` (`FrontierMined.PolytopeChStrictPicharLtTightnessCcc`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp4633.lean`,
+   `lean/TopologyByExample/OpenProblems/Resolved/FrontierMinedCompactHausdorff.lean`,
    `data/open-problems/solutions/TBE-OP-4633.yaml`:
    * Tier C (score 74), Type A (ZFC) — **complete ZFC resolution** (`proved`, registered as
      `literature_resolution`).
@@ -187,7 +187,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
      $\pi\chi(\beta\mathbb{N}) \le \aleph_0$, while `not_countablyTight_ultrafilter_nat` gives
      $\aleph_0 < t(\beta\mathbb{N})$.
 
-*(Following `TopologyByExample.Forcing.Bridge.Basic`, all `SplitByConsistentHypotheses`
+*(Following `TopologyByExample.Forcing.Certificates.Basic`, all `SplitByConsistentHypotheses`
 certificates honestly document that Lean-level implications from consistent hypotheses are not
 syntactic ZFC derivations, and therefore do not claim `resolution: independent` in
 `data/open-problems/solutions/`.)*
@@ -210,7 +210,7 @@ shifts from faithfulness bridges to new forcing models and deep topological impl
   1. Balogh's theorem ($\mathsf{PFA} \to$ every compact Hausdorff countably tight space is
      sequential), which immediately splits `TBE-OP-1340`–`1343`, `TBE-OP-4832`, and `TBE-OP-4870`
      (relative to a supercompact cardinal) against `ConnectedFedorchukCompactum` under $\diamondsuit$.
-  2. Full $\mathsf{OCA}$ (beyond $\mathsf{OCA}(\aleph_1)$) in Model 8 or via $\mathsf{PFA} \to \mathsf{OCA}$.
+  2. Full $\mathsf{OCA}$ (beyond $\mathsf{OCA}(\aleph_1)$): done, in Model 8a from ZFC and via $\mathsf{PFA} \to \mathsf{OCA}$.
 
 ---
 

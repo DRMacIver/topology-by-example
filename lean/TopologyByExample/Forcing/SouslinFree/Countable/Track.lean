@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.LimitFusion
 public import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.LimitFusion
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
 # Following the continuations of a hitting master
@@ -28,12 +27,12 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
-variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
-  {β k l r s t p q₀ e τ E X : ZFSet.{u}}
+variable {M : CTM.{u}} {J κ : ZFSet.{u}} {S : CSIterSpec M κ}
+  {β k l r s t p q₀ e c τ E X : ZFSet.{u}}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
-  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Plan S hβ θ N w e τ E X}
+  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Plan J S hβ θ N w e c τ E X}
 
 open PPointLimit PPointLimit.Setup TransitiveModel
 open LaverHitting (reflect_relation)
@@ -51,7 +50,7 @@ theorem labelled : Labelled (S := S) (hβ := hβ) (θ := θ) (N := N) (w := w)
 
 /-- Each row table has witnesses in the elementary submodel,
 and the common extension also certifies the corresponding hit in X. -/
-theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable (P S hβ) E D)
+theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable J (P S hβ) E D)
     (hv : (P S hβ).Le v r) :
     ∃ z, (P S hβ).Le z v ∧ ∃ s ∈ N, ∃ b ∈ (P S hβ).P, ∃ i ∈ ZFSet.omega,
       (P S hβ).Le z s ∧ (P S hβ).Le z b ∧ ZFSet.pair s i ∈ D ∧ ZFSet.pair b i ∈ X := by
@@ -69,7 +68,7 @@ theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable (P S hβ) E 
   obtain ⟨b, hb, j, hj, hab, hsi, hbi⟩ := L.recorded i a hza.mem_right s hs has hu
   exact ⟨_, hzv, s, hsN, b, hb, j, hj, hzs, hza.trans hab, hsi, hbi⟩
 
-theorem guard : Guard (P S hβ) N E X r := by
+theorem guard : Guard J (P S hβ) N E X r := by
   intro D hd hu v _ hv
   obtain ⟨z, hz, s, -, b, hb, i, hi, hzs, h⟩ := L.joint_witness hd hu hv
   exact ⟨z, hz.mem_left, hz, s, hzs.mem_right, b, hb, i, hi, hzs, h⟩
@@ -87,7 +86,7 @@ theorem generic : IsNGenericIn M.carrier (P S hβ) N r := by
     (Delta0Pred.bex_const M.model.trans (H.model.trans hd) (Q.delta0_le 1 0)).toDefinable
     (PureDelta0.bex 2 (PureDelta0.pair_mem 2 0 4)).toPureFormula hρ (fun _ _ _ _ ↦ Iff.rfl)
   have hE := H.rows β hβ (H.sub 0)
-  have hu : RowTable Q E Z := by
+  have hu : RowTable J Q E Z := by
     intro t ht m hm
     obtain ⟨a, ha, hat⟩ := hden t ht
     obtain ⟨i, hi, b, hb, hrow⟩ := hE.full a hat.mem_left m hm
@@ -114,4 +113,4 @@ theorem master (hp : p ∈ (P S hβ).P) : Master (P S hβ) N (stage w 0) q₀ p 
 
 end Run
 
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

@@ -6,14 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.Limit
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 
 /-!
 # Reading a table in the generic submodel
 
-A table from the elementary submodel gives a name there by taking checked
-indices paired with the witnessing conditions. Unbounded tables are read
-as infinite sets of indices.
+A table from the elementary submodel gives a name there by taking checked indices paired with the
+witnessing conditions. The positive table of a name for an initial stage of an iteration decides
+the name at all later stages.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -29,7 +30,8 @@ open TransitiveModel ZFFormula PPointLimit
 
 variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {θ N D : ZFSet.{u}}
 
-private theorem table_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N)
+/-- A table in the elementary submodel gives a name for the set of its indices. -/
+theorem table_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N)
     (hD : D ∈ N) :
     ∃ σ ∈ N, ∀ z, z ∈ σ ↔
       ∃ p ∈ Q.P, ∃ i ∈ ZFSet.omega, ZFSet.pair p i ∈ D ∧ z = ZFSet.pair (check ∅ i) p := by
@@ -92,50 +94,11 @@ private theorem table_name (hm : Model M.carrier θ N) (hP : Q.P ∈ N)
   rintro rfl z _
   exact (heq z).symm
 
-theorem table_read (hm : Model M.carrier θ N) (hP : Q.P ∈ N) (ho : Q.one = ∅)
-    (hD : D ∈ N) (hu : UnboundedTable Q D) {G : Set ZFSet.{u}} (hg : IsGeneric Q G) :
-    ∃ A ∈ genericSubmodel Q N G, IsInfiniteSubOmega A ∧
-      ∀ i ∈ A, ∃ p ∈ G, ZFSet.pair p i ∈ D := by
-  obtain ⟨σ, hσ, he⟩ := table_name (Q := Q) hm hP hD
-  have hz : (∅ : ZFSet.{u}) ∈ G := ho ▸ hg.one_mem
-  have hn : IsName Q.P σ := by
-    refine isName_iff.mpr fun z h ↦ ?_
-    obtain ⟨p, hp, i, _, _, rfl⟩ := (he _).mp h
-    exact ⟨_, p, rfl, hp, isName_check (ho ▸ Q.one_mem_P) _⟩
-  have hread (i) (hi : i ∈ val G σ) :
-      i ∈ ZFSet.omega ∧ ∃ p ∈ G, ZFSet.pair p i ∈ D := by
-    obtain ⟨c, p, hc, hp, rfl⟩ := mem_val.mp hi
-    obtain ⟨r, _, j, hj, hd, heq⟩ := (he _).mp hc
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-    rw [val_check hz]
-    exact ⟨hj, _, hp, hd⟩
-  refine ⟨_, (mem_genericSubmodel_iff Q hg.one_mem).mpr ⟨σ, hσ, hn, rfl⟩,
-    ⟨fun _ hi ↦ (hread _ hi).1, fun m hm' ↦ ?_⟩, fun _ hi ↦ (hread _ hi).2⟩
-  let W := ZFSet.sep (fun i ↦ m ∈ i) ZFSet.omega
-  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hW : W ∈ M.carrier := sep_mem_of_definable
-    (((Delta0Pred.mem nonempty 0 1).spec (M.model.trans hw hm')).toDefinable.of_iff
-      fun _ _ ↦ Iff.rfl) hw
-  have hd : Q.IsDense (choices Q D W) := by
-    intro r hr
-    obtain ⟨i, hi, hmi, p, hp, hpr, hpi⟩ := hu r hr m hm'
-    exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, i, ZFSet.mem_sep.mpr ⟨hi, hmi⟩, hpi⟩, hpr⟩
-  obtain ⟨p, hp, hc⟩ := hg.meets_dense _ (choices_mem Q (hm.trans hD) hW) hd
-  obtain ⟨hp', i, hi, hpi⟩ := ZFSet.mem_sep.mp hc
-  obtain ⟨hi', hmi⟩ := ZFSet.mem_sep.mp hi
-  exact ⟨i, mem_val.mpr ⟨_, p, (he _).mpr ⟨p, hp', i, hi', hpi, rfl⟩, hp, val_check hz _⟩, hmi⟩
-
 /-- Witnesses for two tables at the same index. -/
 @[expose] def Joint {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V)
     (D X v : ZFSet.{u}) : Prop :=
   ∃ a ∈ P.P, ∃ b ∈ P.P, ∃ i ∈ ZFSet.omega, P.Le v a ∧ P.Le v b ∧
     ZFSet.pair a i ∈ D ∧ ZFSet.pair b i ∈ X
-
-/-- All unbounded tables in N can be met together with X densely below q. -/
-@[expose] def Guard {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V)
-    (N X q : ZFSet.{u}) : Prop :=
-  ∀ D ∈ N, UnboundedTable P D → ∀ r ∈ P.P, P.Le r q →
-    ∃ v ∈ P.P, P.Le v r ∧ Joint P D X v
 
 variable {X τ q : ZFSet.{u}}
 
@@ -144,19 +107,7 @@ variable {X τ q : ZFSet.{u}}
   ∀ G : Set ZFSet.{u}, IsGeneric Q G → ∀ i ∈ ZFSet.omega,
     i ∈ val G τ ↔ ∃ b ∈ G, ZFSet.pair b i ∈ X
 
-theorem HitAt.guard (h : HitAt M Q N τ q) (hm : Model M.carrier θ N)
-    (hP : Q.P ∈ N) (ho : Q.one = ∅) (hx : Reads Q X τ) : Guard Q N X q := by
-  intro D hd hu r hr hrq
-  obtain ⟨G, hg, hrg⟩ := exists_generic M Q hr
-  obtain ⟨A, ha, hai, hread⟩ := table_read hm hP ho hd hu hg
-  obtain ⟨i, hi, hi'⟩ := h G hg (hg.upward hrg hrq.mem_right hrq) A ha hai
-  obtain ⟨a, hag, hda⟩ := hread i hi
-  obtain ⟨b, hbg, hxb⟩ := (hx G hg i (hai.1 hi)).mp hi'
-  obtain ⟨w, hw, hwa, hwb⟩ := hg.directed hag hbg
-  obtain ⟨v, hv, hvw, hvr⟩ := hg.directed hw hrg
-  exact ⟨v, hg.subset hv, hvr, a, hg.subset hag, b, hg.subset hbg, i, hai.1 hi,
-    hvw.trans hwa, hvw.trans hwb, hda, hxb⟩
-
+/-- The conditions which are witnesses for two tables form a definable class. -/
 theorem definable_joint {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V)
     (hd : D ∈ V) (hx : X ∈ V) : Definable1 V (Joint P D X) := by
   have ht := trans (M := V)
@@ -166,17 +117,31 @@ theorem definable_joint {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPose
       ((Delta0Pred.pair_mem_const ht he hd 2 0).and
         (Delta0Pred.pair_mem_const ht he hx 1 0))))))).toDefinable
 
-theorem Guard.hitAt (h : Guard Q N X q) (hm : Model M.carrier θ N)
-    (hpow : powersetIn M.carrier Q.P ∈ heredCardLtIn M.carrier θ)
-    (hP : Q.P ∈ N) (hl : Q.le ∈ N) (ho : Q.one = ∅)
-    (hX : X ∈ M.carrier) (hx : Reads Q X τ) : HitAt M Q N τ q := by
-  have ho' : Q.one ∈ N := ho.symm ▸
-    elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hP⟩
-  intro G hg hq
-  refine hits_of_tables hg hm.mem hm.regular hm.omega hm.elem.2.2 hpow hP hl ho'
-    (fun D hd hu ↦ ?_)
-  obtain ⟨v, hv, ⟨a, ha, b, hb, i, hi, hva, hvb, hda, hxb⟩, -⟩ :=
-    hg.meets_definable_denseBelow hq (definable_joint Q (hm.trans hd) hX) (h D hd hu)
-  exact ⟨a, hg.upward hv ha hva, i, (hx G hg i hi).mpr ⟨b, hg.upward hv hb hvb, hxb⟩, hda⟩
+section Later
+
+variable {κ k l : ZFSet.{u}} {S : CSIterSpec M κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
+
+/-- The positive table of a name for an initial stage decides the name at the later stages. -/
+theorem reads_later (hkl : k ⊆ l) (ht : τ ∈ M.carrier) (hn : IsName (P S hk).P τ) :
+    Reads (P S hl) (positive (P S hk) τ) τ := by
+  intro G hg i hi
+  let K := {p | p ∈ (P S hk).P ∧ p ∈ G}
+  have hg' := csIter_generic_restrict S hk hl hkl hg
+  have he : {p | p ∈ G ∧ p ∈ (P S hk).P} = K := by ext; exact and_comm
+  rw [val_eq_of_inter_eq he hn, truth_positive hg' ht hn hi]
+  exact exists_congr fun b ↦ ⟨fun h ↦ ⟨h.1.2, h.2⟩, fun h ↦
+    ⟨⟨(pair_positive.mp h.2).1, h.1⟩, h.2⟩⟩
+
+/-- A name for an initial stage is a name for the later stages. -/
+theorem name_later (hkl : k ⊆ l) {τ : ZFSet.{u}} (hn : IsName (P S hk).P τ) :
+    IsName (P S hl).P τ := by
+  rw [isName_iff]
+  intro z hz
+  obtain ⟨σ, p, rfl, hp, hs⟩ := isName_iff.mp hn z hz
+  exact ⟨σ, p, rfl, (lift_le hl hkl ((P S hk).le_refl _ hp)).mem_left, name_later hkl hs⟩
+termination_by τ.rank
+decreasing_by exact rank_lt_of_mem_dom (mem_dom.mpr ⟨_, hz⟩)
+
+end Later
 
 end TopologyByExample.Forcing.LaverHitting

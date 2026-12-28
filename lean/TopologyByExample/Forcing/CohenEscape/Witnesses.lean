@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CohenEscape.Meeting
 public import TopologyByExample.Forcing.CohenEscape.Records
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.Model.FunctionValues
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -46,7 +47,8 @@ theorem func : ZFSet.IsFunc D (antichainsIn M (Add M)) F :=
 
 /-- A condition containing a witness records the corresponding positive answer. -/
 theorem seen (hd : d ∈ D) (hp : p ∈ apply F d) (hs : p ⊆ q) : Seen F d q :=
-  ⟨_, mem_ran.mpr ⟨_, graph h.func hd⟩, graph h.func hd, p, hp, hs⟩
+  ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc h.func hd⟩, pair_apply_mem_of_isFunc h.func hd, p,
+    hp, hs⟩
 
 /-- When the condition is generic, every positive answer it records is true. -/
 theorem holds (hG : IsGeneric (Add M) G) (hd : d ∈ D) (hq : q ∈ G) (hs : Seen F d q) :
@@ -68,7 +70,7 @@ theorem free_column (hp : p ∈ (CohenSymmetry.Add M).P)
   let R (x : ZFSet.{u}) (m : ℕ) :=
     ∃ k ∈ ZFSet.omega, x = ZFSet.pair ξ (apply π (ZFSet.pair (zfNat m) k))
   have hf : Set.Finite {m | ∃ x ∈ dom p, R x m} := by
-    refine finite_relation (finite_out ((mem_cohenPoset_P aleph2In_mem).mp hp).2.2.2) R ?_
+    refine finite_of_relation (IsFiniteIn.finite ((mem_cohenPoset_P aleph2In_mem).mp hp).2.2.2) R ?_
       (fun _ h ↦ h)
     rintro x _ m l ⟨k, hk, rfl⟩ ⟨r, hr, he⟩
     have h := hπ.apply_inj (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, hk⟩)

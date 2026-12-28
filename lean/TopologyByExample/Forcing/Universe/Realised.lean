@@ -6,18 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Cell
-import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Principles.BorelConjecture
 import TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
@@ -75,7 +72,7 @@ are given as in `withTree`. The last argument says whether there are no Souslin 
 variable {s b d c n B P : Bool}
 
 /-- If `𝔱 > ℵ₁` there is an uncountable `Q`-set. -/
-private theorem tower {M : Set ZFSet.{u}} [TransitiveModel M] (h : ¬ ExistsQSetIn M) :
+theorem tower {M : Set ZFSet.{u}} [TransitiveModel M] (h : ¬ ExistsQSetIn M) :
     TowerNumberEqAleph1In M := by
   by_contra ht
   exact h (existsQSetIn_of_not_towerNumberEqAleph1In ht)
@@ -100,7 +97,7 @@ theorem realised_of_pair (M : CTM.{u}) (h : (withTree false s b d c n B P).Cell 
     h.largeDominating.mp (hP hv) (hN.dominating.mp hd)
 
 /-- A cell only concerns the cardinal conditions, Borel's conjecture and the partition. -/
-private theorem holds_of_cell {v : UniverseProfile} {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem holds_of_cell {v : UniverseProfile} {M : Set ZFSet.{u}} [TransitiveModel M]
     (h : v.Cell M) (hT : v.souslinHypothesis ↔ ¬ ExistsBinarySouslinTreeIn M)
     (hQ : v.noQSet ↔ ¬ ExistsQSetIn M) (ht : TowerNumberEqAleph1In M)
     (h1 : v.largeTower = false) (h2 : v.martin = false) : v.Holds M where
@@ -169,8 +166,8 @@ theorem realised_random_bounding :
 /-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟` and Borel's conjecture fails, with `2^ℵ₁ > 𝔠`. -/
 theorem realised_random_bounding_power :
     (withTree true true true true false true false false).Realised.{u} := by
-  obtain ⟨N, hR, hb, hd, hp, hB⟩ :=
-    exists_ctm_random_over_large_bounding_large_power_not_borelIn.{u}
+  obtain ⟨N, hR, hb, hd, hp, hB, -⟩ :=
+    SplittingCompacta.exists_ctm_random_over_large_bounding_large_power_not_borelIn_splitting.{u}
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   have h0 := continuumEqAleph2In_implies_not_chIn hR.continuum
   have h1 := hR.splitting
@@ -425,7 +422,7 @@ theorem holds_largeTowerNumber {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- `𝔱 > ℵ₁` with a Souslin tree is realised. -/
 theorem realised_largeTowerNumber_tree : (largeTowerNumber false).Realised.{u} := by
   obtain ⟨M, hT, hMA, hCH, -, -, -, -, -, ht, -, hM, -⟩ :=
-    exists_ctm_model7a_st_ma_sigma_centred.{u}
+    exists_ctm_st_ma_sigma_centred.{u}
   exact ⟨M, holds_largeTowerNumber ht
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH) hM false
       (by simp [hT])⟩

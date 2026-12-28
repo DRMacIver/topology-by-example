@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.OneStep
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Totally proper posets have the Laver property
@@ -89,6 +90,33 @@ theorem hasLaverProperty_of_totallyProper (h : TotallyProper V Q) : HasLaverProp
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
   · have : (slice S n).Subsingleton := fun x hx y hy ↦ hD.uniq _ _ _ _ (hi.mp hx) (hi.mp hy)
     exact (Set.encard_le_one_iff_subsingleton.mpr this).trans (by exact_mod_cast h1 n)
+  · obtain ⟨x, hx⟩ := hd n hn
+    exact ⟨s, .refl hs.mem_left, x, hD.down _ _ _ _ hx hs, hi.mpr hx⟩
+
+/-- A totally proper poset has the slalom property. -/
+theorem slalom_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
+    (h : TotallyProper N.carrier Q) {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
+    Slalom N.carrier (N.extend Q hH).carrier := by
+  refine slalom_of_hit hH fun c γ _ _ h1 X p D hD hp ↦ ?_
+  obtain ⟨q, hq, hd⟩ := exists_decides h hD hp
+  let S := ZFSet.pairSep (fun n x ↦ ZFSet.pair q (ZFSet.pair n x) ∈ D) ZFSet.omega X
+  have hDm := hD.mem
+  have hqV : q ∈ N.carrier := trans Q.P_mem hq.mem_left
+  have hi {n x} : ZFSet.pair n x ∈ S ↔ ZFSet.pair q (ZFSet.pair n x) ∈ D := by
+    constructor
+    · intro h
+      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+      exact h
+    · intro h
+      exact ZFSet.mem_pairSep.mpr ⟨_, (hD.sub _ _ _ h).2.1, _, (hD.sub _ _ _ h).2.2, rfl, h⟩
+  refine ⟨q, hq, S, ⟨pairSep_mem (by zfdef) omega_mem hD.set, fun z hz ↦ ?_, fun n ↦ ?_⟩,
+    fun n hn s hs ↦ ?_⟩
+  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+  · have hs : (slice S n).Subsingleton := fun x hx y hy ↦
+      hD.uniq _ _ _ _ (hi.mp hx) (hi.mp hy)
+    exact (Set.encard_le_one_iff_subsingleton.mpr hs).trans (by exact_mod_cast h1 n)
   · obtain ⟨x, hx⟩ := hd n hn
     exact ⟨s, .refl hs.mem_left, x, hD.down _ _ _ _ hx hs, hi.mpr hx⟩
 

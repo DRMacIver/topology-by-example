@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Fixed
-public import TopologyByExample.Forcing.RandomEscape.Total
 
 /-!
 # Singleton conditions prescribing a random bit

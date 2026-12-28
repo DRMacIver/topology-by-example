@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Tail
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.QSetIteration.Class
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Miller.Uniform
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!
 # Bookkeeping for a class of relations given by a formula
 
-Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+If `ω₁` has at most `ℵ₂` subsets, then there is a bookkeeping function whose stages use only
 relations of the class `Nice`, and which returns cofinally often to every name that is forced to
-belong to the class at all late stages.
+belong to the class at all late stages (`Book.exists_nice_of_pow`). This holds under the generalised
+continuum hypothesis (`Book.exists_nice`). The continuum hypothesis may fail.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -30,41 +30,15 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- All but the first `k` variables of a definable predicate may be replaced by constants. -/
-private theorem DefinablePred.spec_tail {M : Set ZFSet.{u}} {Q : (ℕ → ZFSet.{u}) → Prop}
-    (hQ : DefinablePred M Q) (k : ℕ) {ν : ℕ → ZFSet.{u}} (hν : ∀ i, ν i ∈ M) :
-    DefinablePred M (fun ρ ↦ Q (fun i ↦ if i < k then ρ i else ν (i - k))) := by
-  obtain ⟨ψ, σ, hσ, hψ⟩ := hQ
-  let f (n : ℕ) : ℕ := if n % 2 = 1 then 2 * (2 * (n / 2) + 1) + 1 else
-    if n / 2 < k then n else 2 * (2 * (n / 2 - k)) + 1
-  refine ⟨ψ.reindex f, interleave ν σ, interleave_mem hν hσ, fun η hη ↦ ?_⟩
-  rw [realize_reindex]
-  have he : interleave η (interleave ν σ) ∘ f =
-      interleave (fun i ↦ if i < k then η i else ν (i - k)) σ := by
-    funext n
-    rcases Nat.even_or_odd' n with ⟨i, rfl | rfl⟩
-    · by_cases hi : i < k
-      · have h : f (2 * i) = 2 * i := by simp only [f]; split_ifs <;> omega
-        rw [Function.comp_apply, h, interleave_even, interleave_even, ite_eq_left hi]
-      · have h : f (2 * i) = 2 * (2 * (i - k)) + 1 := by simp only [f]; split_ifs <;> omega
-        rw [Function.comp_apply, h, interleave_odd, interleave_even, interleave_even,
-          ite_eq_right hi]
-    · have h : f (2 * i + 1) = 2 * (2 * i + 1) + 1 := by
-        simp only [f]; split_ifs <;> omega
-      rw [Function.comp_apply, h, interleave_odd, interleave_odd, interleave_odd]
-  rw [he, ← hψ _ fun i ↦ ?_]
-  split_ifs
-  exacts [hη i, hν _]
-
 variable {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop}
 
 /-- The parameters of the stage test. -/
-private noncomputable def testParams (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
+@[expose] noncomputable def testParams (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
     (Fn I : ZFSet.{u}) : List ZFSet.{u} :=
   ZFSet.prod (aleph1In M) (aleph1In M) :: niceParams d Fn I
 
 /-- One formula says that the relation given by a name belongs to the class. -/
-private theorem exists_test_formula (s : Prop) :
+theorem exists_test_formula (s : Prop) :
     ∃ T : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula T ∧
       ∀ (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u}) (Fn I : ZFSet.{u})
         (N : Set ZFSet.{u}) [TransitiveModel N] (F g : ZFSet.{u}), F ∈ fsNicePreorders M →
@@ -119,7 +93,7 @@ private theorem exists_test_formula (s : Prop) :
     · exact (hmem a ha).mp h
 
 /-- The names used in the stage test. -/
-private noncomputable def testNames (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
+@[expose] noncomputable def testNames (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
     (Fn I F P : ZFSet.{u}) : ℕ → ZFSet.{u} :=
   envCons (check ∅ F) (envCons (gDot P ∅) (envOfList ((testParams M d Fn I).map (check ∅))))
 
@@ -167,7 +141,7 @@ private theorem val_testNames {M : CTM.{u}} {F : ZFSet.{u}} (P : ForcingPoset M.
       | succ i => exact ih i
 
 /-- The stage test is definable. -/
-private theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
     (hl : ∀ x ∈ testParams M d Fn I, x ∈ M) (φ : ZFFormula) :
     Definable3 M (fun α leα F ↦ α ∈ aleph2In M ∧
       UniformForces M (fsDomain M α) leα φ ∅ (testNames M d Fn I F (fsDomain M α))) := by
@@ -273,7 +247,7 @@ private theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
 namespace Book
 
 /-- The stage test for a bookkeeping function which has already been built. -/
-private theorem test_iff {M : CTM.{u}} (B : Book M)
+theorem test_iff {M : CTM.{u}} (B : Book M)
     (hl : ∀ x ∈ testParams M.carrier d Fn I, x ∈ M.carrier) {φ : ZFFormula}
     {T : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hφ : ∀ N, IsTransitiveClass N → ∀ ρ, (∀ i, ρ i ∈ N) → (Realize N φ ρ ↔ T N ρ))
@@ -305,29 +279,35 @@ private theorem test_iff {M : CTM.{u}} (B : Book M)
     exact (hT (M.extend _ hK).carrier F _ hF (subset_genericExtension _ hK.one_mem)
       (genericSet_mem_genericExtension _ hK.toIsFilter)).mpr (h hK)
 
-/-- Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+/-- The bookkeeping function takes cofinally often each name which is forced to belong to the class
+at all late stages. -/
+@[expose] def Returns {M : CTM.{u}} (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u})
+    (s : Prop) : Prop :=
+  ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
+    (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
+      ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+        Nice d Fn I s (M.extend _ hK).carrier
+          (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
+    ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F
+
+/-- If `ω₁` has at most `ℵ₂` subsets, then there is a bookkeeping function whose stages use only
 relations of the class, and which returns to every name that is forced to be in the class at all
 late stages. -/
-theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
+theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (s : Prop)
     (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier) :
     ∃ B : Book M,
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧
-      ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
-        (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
-          ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-            Nice d Fn I s (M.extend _ hK).carrier
-              (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
-        ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F := by
+          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧ B.Returns d Fn I s := by
   obtain ⟨T, ⟨φ, hφ⟩, hT⟩ := exists_test_formula.{u} s
   replace hl : ∀ x ∈ testParams M.carrier d Fn I, x ∈ M.carrier := by
     intro x hx
     rcases List.mem_cons.mp hx with rfl | hx
     exacts [prod_mem aleph1In_mem aleph1In_mem, hl x hx]
-  obtain ⟨raw, hraw, hrawf, hhit⟩ := exists_fsBookkeeping_of_gch hGCH
+  obtain ⟨raw, hraw, hrawf, hhit⟩ := exists_fsBookkeeping_of_pow1To2 hpow
   have hrf := isFunction_of_isFunc hrawf
-  have hbad := b3FBad_mem_fsNicePreorders (M := M.carrier)
+  have hbad := emptyRelationName_mem (M := M.carrier)
   have hNM := fsNicePreorders_mem (M := M.carrier)
   let Good (α leα F : ZFSet.{u}) : Prop := ZFSet.pair α F ∈ raw ∧ α ∈ aleph2In M.carrier ∧
     UniformForces M.carrier (fsDomain M.carrier α) leα φ ∅
@@ -337,9 +317,9 @@ theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
       fun _ _ ↦ Iff.rfl).and (definable3_test hl φ)
   have hex : DefinablePred M.carrier (fun ρ ↦ ∃ F ∈ M.carrier, Good (ρ 0) (ρ 1) F) :=
     (hGd.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).ex
-  obtain ⟨f, hf, hff, hspec⟩ := b3_exists_dynamic_fsBook
+  obtain ⟨f, hf, hff, hspec⟩ := exists_dynamic_fsBook
     (Choose := fun α leα F ↦ Good α leα F ∨
-      (¬ (∃ F' ∈ M.carrier, Good α leα F') ∧ F = b3FBad M.carrier))
+      (¬ (∃ F' ∈ M.carrier, Good α leα F') ∧ F = emptyRelationName M.carrier))
     (hGd.or (hex.not.and (DefinablePred.eq_const (i := 2) (trans hNM hbad)))) fun α _ leα _ ↦ by
       by_cases h : ∃ F' ∈ M.carrier, Good α leα F'
       · obtain ⟨F, hF, hG⟩ := h
@@ -357,7 +337,7 @@ theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
     · exact (htest (B.index_lt hβ) (name_mem hβ)).mp h.2.2 K hK
     · have h' : FSIsPreorder M.carrier β (fsIterLe M.carrier f β) (apply f β) := hgood.1
       rw [h] at h'
-      exact (b3_not_fsIsPreorder_fBad (B.poset (B.index_lt hβ)).one_mem_P
+      exact (not_fsIsPreorder_emptyRelationName (B.poset (B.index_lt hβ)).one_mem_P
         ((B.poset (B.index_lt hβ)).le_refl ∅ (B.poset (B.index_lt hβ)).one_mem_P) h').elim
   · obtain ⟨α, hα, hγα, hFα⟩ := hhit F hF γ hγ
     have hp : ZFSet.pair α F ∈ raw :=
@@ -367,6 +347,17 @@ theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
     · exact hrf.2 _ _ _ h.1 hp
     · exact (h ⟨F, trans hNM hF, hp, hα,
         (htest (B.index_lt hα) hF).mpr (hall α hα hγα)⟩).elim
+
+/-- Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+relations of the class, and which returns to every name that is forced to be in the class at all
+late stages. -/
+theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
+    (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier) :
+    ∃ B : Book M,
+      (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
+        ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧ B.Returns d Fn I s :=
+  exists_nice_of_pow M (hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1)) s hl
 
 end Book
 

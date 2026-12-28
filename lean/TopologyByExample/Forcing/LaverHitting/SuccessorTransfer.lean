@@ -5,15 +5,40 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.SuccessorQuotient
-public import TopologyByExample.Forcing.LaverHitting.SuccessorMix
+public import TopologyByExample.Forcing.Combinatorics.ClosingChain
+public import TopologyByExample.Forcing.Definability.PureToDefinable
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
+public import TopologyByExample.Forcing.Iteration.CS.Cofinal
+public import TopologyByExample.Forcing.Iteration.CS.ExtensionProperty
+public import TopologyByExample.Forcing.Iteration.CS.KappaCC
+public import TopologyByExample.Forcing.Iteration.CS.LimitStep
+public import TopologyByExample.Forcing.Iteration.CS.Poset
+public import TopologyByExample.Forcing.Iteration.CS.Proper
+public import TopologyByExample.Forcing.Iteration.CS.Recursion
+public import TopologyByExample.Forcing.Iteration.CS.Reflect
+public import TopologyByExample.Forcing.Iteration.CS.Restrict
+public import TopologyByExample.Forcing.Iteration.CS.SubmodelNames
+public import TopologyByExample.Forcing.Iteration.CS.Successor
+public import TopologyByExample.Forcing.Iteration.MixNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.CanonicalNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.Generic
+public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
+public import TopologyByExample.Forcing.Iteration.TwoStep.Proper
+public import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
+public import TopologyByExample.Forcing.Preservation.KappaCC
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
+public import TopologyByExample.Forcing.Proper.HThetaExtension
+public import TopologyByExample.Forcing.Proper.HThetaTruth
+public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
+public import TopologyByExample.Forcing.Proper.SkolemHullFamily
 
 /-!
 # Pulling a hit back to the two-step order
 
-Predensity gives compatible conditions in the iterand and a table index
-belonging to the hitting set. Strengthen the first coordinate to witness all
-three facts together, including membership of the index in the hitting set.
+Suppose that the second coordinates of two conditions of a two-step iteration are compatible in the
+extension, and that an index belongs to the value of a name there. Strengthen the first coordinate
+to witness both facts together.
 
 The comparison with a common extension adapts the countable support proof
 written by Gemini (Google's AI model) under the direction of David R. MacIver.
@@ -31,9 +56,10 @@ namespace TopologyByExample.Forcing.LaverHitting.Successor
 open TransitiveModel PPointLimit
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
-  {θ N q S T H F u d a b i : ZFSet.{u}} {K : Set ZFSet.{u}}
+  {H u d a b i : ZFSet.{u}} {K : Set ZFSet.{u}}
 
-private theorem common (hk : IsGeneric P K) (hu : u ∈ K) (ha : a ∈ K)
+/-- A common extension of two conditions which forces the index into the set. -/
+theorem common (hk : IsGeneric P K) (hu : u ∈ K) (ha : a ∈ K)
     (hud : ZFSet.pair u d ∈ twoStepP M P Q) (hab : ZFSet.pair a b ∈ twoStepP M P Q)
     (hc : (Q.eval hk).Compat (val K d) (val K b))
     (hh : H ∈ M.carrier) (hn : IsName P.P H) (hi : i ∈ ZFSet.omega) (hiv : i ∈ val K H) :
@@ -68,35 +94,5 @@ private theorem common (hk : IsGeneric P K) (hu : u ∈ K) (ha : a ∈ K)
     hsd.mono (hpl.trans (hly.trans hys))⟩,
     twoStepPoset_le_iff.mpr ⟨hps, hab, hpl.trans (hlx.trans hxa),
       htb.mono (hpl.trans (hly.trans hyt))⟩, hf.mono (hpz.trans hzj)⟩
-
-/-- Densely below the chosen two-step condition one can witness a hit. -/
-theorem transfer (h : Model M.carrier θ N) (ho : P.one ∈ N) (ha : twoStepP M P Q ∈ N)
-    (hf : F ∈ N) (hs : F ⊆ ZFSet.prod (twoStepP M P Q) ZFSet.omega)
-    (hu : UnboundedTable (twoStepPoset M P Q) F) (hh : H ∈ M.carrier) (hn : IsName P.P H)
-    (hg : ∀ K (hk : IsGeneric P K), q ∈ K →
-      Good (Q.eval hk) (genericSubmodel P N K) (val K S) (val K T) (val K H))
-    (hle : (twoStepPoset M P Q).Le (ZFSet.pair u d) (ZFSet.pair q S)) :
-    ∃ p σ a b i, (twoStepPoset M P Q).Le (ZFSet.pair p σ) (ZFSet.pair u d) ∧
-      (twoStepPoset M P Q).Le (ZFSet.pair p σ) (ZFSet.pair a b) ∧
-      ZFSet.pair (ZFSet.pair a b) i ∈ F ∧ ZFSet.pair p i ∈ positive P H := by
-  obtain ⟨hud, hqs, huq, hds⟩ := twoStepPoset_le_iff.mp hle
-  obtain ⟨K, hk, huk⟩ := exists_generic M P huq.mem_left
-  have hqk := hk.upward huk huq.mem_right huq
-  have hd := (mem_twoStepP.mp hud).2.1
-  have hS := (mem_twoStepP.mp hqs).2.1
-  have hval : (Q.eval hk).Le (val K d) (val K S) := by
-    change ZFSet.pair _ _ ∈ (Q.eval hk).le
-    rw [Q.eval_le hk, ← val_opairName hk.one_mem]
-    exact (truth_mem hk (opairName_mem P.one_mem (trans Q.B_mem hd) (trans Q.B_mem hS))
-      Q.Q_le_mem (isName_opairName P.one_mem_P (Q.B_names _ hd) (Q.B_names _ hS))
-      Q.Q_le_name).mpr ⟨u, huk, hds⟩
-  obtain ⟨E, he, heu, heq⟩ := quotient Q h ho ha hf hs hu hk
-  obtain ⟨x, hx, hc⟩ := (hg K hk hqk).2.2 E he heu _ hval
-  obtain ⟨-, i, hi, hxi⟩ := ZFSet.mem_sep.mp hx
-  obtain ⟨a, hak, b, hfi, rfl⟩ := heq x i hxi
-  obtain ⟨hab, hi'⟩ := ZFSet.pair_mem_prod.mp (hs hfi)
-  obtain ⟨p, σ, hp, hpa, hpos⟩ := common Q hk huk hak hud hab hc hh hn hi' hi
-  exact ⟨p, σ, a, b, i, hp, hpa, hfi,
-    pair_positive.mpr ⟨(mem_twoStepP.mp hp.mem_left).1, hi', hpos⟩⟩
 
 end TopologyByExample.Forcing.LaverHitting.Successor

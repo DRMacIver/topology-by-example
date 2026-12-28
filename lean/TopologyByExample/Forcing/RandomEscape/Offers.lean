@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.CohenEscape.Meeting
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Poset.Basic
+import TopologyByExample.Forcing.CohenEscape.Meeting
 
 /-!
 # A dense relation of answers to finite positive tests
@@ -33,7 +35,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The condition witnesses a record and every positive bit in its finite observation. -/
 def Offer (P : ForcingPoset M) (F H a m k q : ZFSet.{u}) : Prop :=
-  ∃ s ∈ b3FinSubsetsIn M (aleph1In M), s ⊆ a ∧
+  ∃ s ∈ finSubsetsIn M (aleph1In M), s ⊆ a ∧
     (∃ r ∈ apply F (ZFSet.pair a (ZFSet.pair m (ZFSet.pair k s))), ZFSet.pair q r ∈ P.le) ∧
     ∀ i ∈ s, ∃ r ∈ apply H i, ZFSet.pair q r ∈ P.le
 
@@ -76,7 +78,7 @@ private theorem below_value_iff {f d l : ZFSet.{u}} :
 
 private theorem definable_offer (P : ForcingPoset M) (hf : F ∈ M) (hh : H ∈ M) (ha : a ∈ M) :
     Definable3 M (Offer P F H a) := by
-  have hs : b3FinSubsetsIn M (aleph1In M) ∈ M := b3FinSubsetsIn_mem aleph1In_mem
+  have hs : finSubsetsIn M (aleph1In M) ∈ M := finSubsetsIn_mem aleph1In_mem
   have hl := P.le_mem
   -- After choosing the observation the environment is [s,m,k,q,S,F,H,a,le].
   have record := PureDelta0.bex_ran 5 ((CohenEscape.record_pair_mem.{u} 8 2 3 1 0 6).and
@@ -84,7 +86,7 @@ private theorem definable_offer (P : ForcingPoset M) (hf : F ∈ M) (hh : H ∈ 
   have bits := PureDelta0.ball 0 (PureDelta0.bex_ran 7
     ((PureDelta0.pair_mem.{u} 1 0 8).and (PureDelta0.bex 0 (PureDelta0.pair_mem 6 0 11))))
   have d := (PureDelta0.bex 3 ((PureDelta0.subset 0 7).and (record.and bits))).toDefinable3
-    (M := M) [b3FinSubsetsIn M (aleph1In M), F, H, a, P.le] (by
+    (M := M) [finSubsetsIn M (aleph1In M), F, H, a, P.le] (by
       intro x hx
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl <;> assumption)

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.Independence.PFA
-public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Axioms.OCAReduction
 
 /-!
 # Lean-level consequences of the Proper Forcing Axiom
@@ -87,7 +86,7 @@ def ocaConsistentRelativeToSupercompact : ConsistentRelativeToSupercompact SetTh
   isSentence := isSentence_ocaSentence
   faithful := satisfies_ocaSentence_univ_iff.trans SetTheory.ocaBaire_iff_oca
   model := fun M _ hSC =>
-    let ⟨M₁₂, hPFA, _⟩ := exists_ctm_model12_pfa_of_supercompact M hSC
+    let ⟨M₁₂, hPFA, _⟩ := exists_ctm_pfa_of_supercompact M hSC
     haveI : TransitiveModel M₁₂.carrier := M₁₂.model
     ⟨M₁₂, satisfies_ocaSentence.mpr (pfaIn_implies_ocaIn M₁₂ hPFA)⟩
 
@@ -107,7 +106,7 @@ def pfaTowerAleph2ConsistentRelativeToSupercompact : ConsistentRelativeToSuperco
   model := by
     intro M κ hκ
     obtain ⟨N, _, hp, _, _, hc, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
+      exists_ctm_pfa_of_supercompact M hκ
     have : TransitiveModel N.carrier := N.model
     exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht,
       satisfies_continuumEqAleph2Sentence_iff.mpr hc⟩

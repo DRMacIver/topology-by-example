@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Effects
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadIdeal
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Truth
 import all TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 
@@ -48,7 +51,7 @@ theorem tall_of_failure (hs : IsStationaryIn V S) (hj : J ∈ V)
   refine ⟨hs, hi, fun D hd hsub hst ↦ ?_⟩
   by_contra! h
   exact hn (.inr ⟨_, hd, hsub, hst, fun A ha has haj ↦ (finite_iff _ _).mpr
-    (CohenSymmetry.finite_in (trans hj haj) (h A haj has))⟩)
+    (isFiniteIn_of_finite (trans hj haj) (h A haj has))⟩)
 
 /-- The underlying formula can be used on both sides of the truth lemma. -/
 theorem uniform : Uniform.{u} fun V _ ρ ↦ Tall V (ρ 0) (ρ 1) := by
@@ -67,7 +70,7 @@ theorem uniform : Uniform.{u} fun V _ ρ ↦ Tall V (ρ 0) (ρ 1) := by
   apply exists_congr
   intro A
   refine and_congr_right fun ha ↦ and_congr_right fun _ ↦ ?_
-  exact not_congr ⟨CohenSymmetry.finite_out, CohenSymmetry.finite_in (trans (hm 1) ha)⟩
+  exact not_congr ⟨IsFiniteIn.finite, isFiniteIn_of_finite (trans (hm 1) ha)⟩
 
 /-- Ground trace representation for an arbitrary subset of an old set. -/
 theorem labels (hh : IsGeneric P H) (hx : X ∈ M.carrier)
@@ -78,7 +81,7 @@ theorem labels (hh : IsGeneric P H) (hx : X ∈ M.carrier)
 
 /-- A countable set of countable ordinals in the branch extension was already present. -/
 theorem old {ht : T ∈ M.carrier} {hs : IsBinarySouslinTreeIn M.carrier T}
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H)
     (ha : A ∈ (M.extend _ hh).carrier) (hc : IsCountableIn (M.extend _ hh).carrier A)
     (hsu : A ⊆ aleph1In M.carrier) : A ∈ IdealRead.pool M.carrier := by
   obtain ⟨hm, hi⟩ := souslinTree_countable_mem M ht hs hh aleph1In_mem ha hc hsu

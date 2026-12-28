@@ -5,9 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+public import TopologyByExample.Forcing.Cichon.FourModels
 public import TopologyByExample.Forcing.FSRandom.Model
-public import TopologyByExample.Forcing.Sacks.Sierpinski
+public import TopologyByExample.Forcing.Random.AvoidanceDense
+public import TopologyByExample.Forcing.Random.AvoidanceMeasure
+public import TopologyByExample.Forcing.Random.Complement
+public import TopologyByExample.Forcing.Random.ExhaustionSequence
+public import TopologyByExample.Forcing.Random.NullAvoidance
+public import TopologyByExample.Forcing.Random.Predense
+public import TopologyByExample.Forcing.Random.Sierpinski
+public import TopologyByExample.Forcing.Random.Uniformity
+public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Souslin
 
 /-!
@@ -20,7 +28,7 @@ iterated random) models to prove the four-model diagonal regrouping theorem.
 
 ## Main results
 
-- `exists_ctm_modelB_sacks`: existence of a countable transitive model `M ⊨ ZFC` satisfying
+- `exists_ctm_sacks`: existence of a countable transitive model `M ⊨ ZFC` satisfying
   `¬ CH`, `𝔠 = 2^{ℵ₁} = ℵ₂`, `¬ (ℵ_ω ≤ 2^𝔠)`, `𝔡 = 𝔟 = 𝔰 = 𝔱 = cov(ℳ) = non(ℳ) = ℵ₁`,
   `ExistsLuzinSet`, `ExistsSierpinskiSet`, and `ExistsBinarySouslinTree`.
 - `four_models_diagonal_regrouping`: four countable transitive models of `ZFC` sharing the
@@ -53,7 +61,7 @@ diagonal corner `(cov(ℳ) = ℵ₁, non(ℳ) = ℵ₁)` while preserving the fu
   `cov(ℳ) = ℵ₁`, `non(ℳ) = ℵ₁`.
 * **Luzin and Sierpiński sets**: `ExistsLuzinSet` and `ExistsSierpinskiSet` simultaneously.
 * **Souslin tree**: `ExistsBinarySouslinTree`. -/
-theorem exists_ctm_modelB_sacks :
+theorem exists_ctm_sacks :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -132,18 +140,18 @@ theorem four_models_diagonal_regrouping :
       ExistsLuzinSetIn M.carrier ∧ ExistsSierpinskiSetIn M.carrier) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · obtain ⟨M, hn, hc, hp, hu, hs, hST, hb, hd, hcov, hnon, hLuz, hSier⟩ :=
-      exists_ctm_model2_cohen_cichon_profile.{u}
+      exists_ctm_cohen_cichon_profile.{u}
     exact ⟨M, hn, hc, hp, hu, hs, hb, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb,
       hST, hd, hcov, hnon, hLuz, hSier⟩
   · obtain ⟨M, hn, hc, hp, hu, hs, hST, hb, hd, hcov, hnon, hLuz, hSier⟩ :=
-      exists_ctm_model9_random_cichon_profile.{u}
+      exists_ctm_random_cichon_profile.{u}
     exact ⟨M, hn, hc, hp, hu, hs, hb, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb,
       hST, hd, hcov, hnon, hLuz, hSier⟩
   · obtain ⟨M, hn, hc, hp, hu, hcov, hd, hSier, hnon, hLuz, hb, hs, ht, hST⟩ :=
-      exists_ctm_modelA_fsRandom.{u}
+      exists_ctm_finiteSupportRandom.{u}
     exact ⟨M, hn, hc, hp, hu, hs, hb, ht, hST, hd, hcov, hnon, hLuz, hSier⟩
   · obtain ⟨M, hn, hc, hp, hu, hd, hb, hs, ht, hcov, hnon, hLuz, hSier, hST⟩ :=
-      exists_ctm_modelB_sacks.{u}
+      exists_ctm_sacks.{u}
     exact ⟨M, hn, hc, hp, hu, hs, hb, ht, hST, hd, hcov, hnon, hLuz, hSier⟩
 
 end TopologyByExample.Forcing

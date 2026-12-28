@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -29,76 +29,74 @@ open TransitiveModel
 
 variable {s t v w x T : ZFSet.{u}} {m n : ℕ}
 
-/-- The finite sequences of natural numbers. -/
-abbrev Seqs : ZFSet.{u} := finSeqs ZFSet.omega.{u}
-
 /-- The length of a finite sequence. -/
 noncomputable def lh (s : ZFSet.{u}) : ℕ :=
   open Classical in if h : ∃ n : ℕ, dom s = zfNat n then h.choose else 0
 
 /-- The domain of a finite sequence is its length. -/
-theorem dom_eq (hs : s ∈ Seqs.{u}) : dom s = zfNat (lh s) := by
+theorem dom_eq (hs : s ∈ natSeqs.{u}) : dom s = zfNat (lh s) := by
   have h : ∃ n : ℕ, dom s = zfNat n := mem_omega_iff.mp (finSeqs_dom_mem_omega hs)
   rw [lh, dite_eq_left h]
   exact h.choose_spec
 
 /-- The length is determined by the domain. -/
-theorem lh_eq (hs : s ∈ Seqs.{u}) (h : dom s = zfNat n) : lh s = n :=
+theorem lh_eq (hs : s ∈ natSeqs.{u}) (h : dom s = zfNat n) : lh s = n :=
   zfNat_injective ((dom_eq hs).symm.trans h)
 
 /-- Comparison of a number with a length. -/
-theorem le_lh (hs : s ∈ Seqs.{u}) : zfNat n ⊆ dom s ↔ n ≤ lh s := by
+theorem le_lh (hs : s ∈ natSeqs.{u}) : zfNat n ⊆ dom s ↔ n ≤ lh s := by
   rw [dom_eq hs, zfNat_subset_iff]
 
 /-- Longer sequences have larger length. -/
-theorem lh_mono (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) (h : s ⊆ t) : lh s ≤ lh t := by
+theorem lh_mono (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (h : s ⊆ t) : lh s ≤ lh t := by
   have := finSeqs_subset_dom_of_subset h
   rwa [dom_eq hs, dom_eq ht, zfNat_subset_iff] at this
 
 /-- An initial segment of the same length is the whole sequence. -/
-theorem eq_of_lh (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) (h : s ⊆ t) (hl : lh t ≤ lh s) :
+theorem eq_of_lh (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (h : s ⊆ t) (hl : lh t ≤ lh s) :
     s = t :=
   finSeqs_eq_of_subset_dom_eq hs ht h
     (by rw [dom_eq hs, dom_eq ht, le_antisymm (lh_mono hs ht h) hl])
 
 /-- Of two initial segments the shorter one is contained in the longer one. -/
-theorem sub_of_lh (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) (hx : x ∈ Seqs.{u}) (h : s ⊆ x)
+theorem sub_of_lh (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (hx : x ∈ natSeqs.{u}) (h : s ⊆ x)
     (h' : t ⊆ x) (hl : lh s ≤ lh t) : s ⊆ t := by
   rcases finSeqs_prefix_linear hs ht hx h h' with h | h
   · exact h
   · exact (eq_of_lh ht hs h hl) ▸ fun _ h ↦ h
 
 /-- Of two comparable sequences the shorter one is contained in the longer one. -/
-theorem sub_of_comparable (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) (h : s ⊆ t ∨ t ⊆ s)
+theorem sub_of_comparable (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (h : s ⊆ t ∨ t ⊆ s)
     (hl : lh s ≤ lh t) : s ⊆ t :=
   h.elim id fun h ↦ (eq_of_lh ht hs h hl) ▸ fun _ h ↦ h
 
 /-- A sequence has initial segments of all smaller lengths. -/
-theorem exists_cut (hs : s ∈ Seqs.{u}) (h : n ≤ lh s) : ∃ t ∈ Seqs.{u}, t ⊆ s ∧ lh t = n := by
+theorem exists_cut (hs : s ∈ natSeqs.{u}) (h : n ≤ lh s) : ∃ t ∈ natSeqs.{u}, t ⊆ s ∧ lh t = n := by
   have hn := (le_lh hs).mpr h
   have ht := restrict_mem_finSeqs hs hn (zfNat_mem_omega n)
   exact ⟨_, ht, fun _ h ↦ (mem_restrict.mp h).1, lh_eq ht (dom_restrict_of_subset hn)⟩
 
 /-- Between two sequences there is an immediate successor of the smaller one. -/
-theorem exists_between (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) (h : s ⊆ t) (hl : lh s < lh t) :
-    ∃ v ∈ Seqs.{u}, s ⊆ v ∧ v ⊆ t ∧ lh v = lh s + 1 := by
+theorem exists_between (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (h : s ⊆ t)
+    (hl : lh s < lh t) :
+    ∃ v ∈ natSeqs.{u}, s ⊆ v ∧ v ⊆ t ∧ lh v = lh s + 1 := by
   obtain ⟨v, hv, hvt, hl'⟩ := exists_cut ht hl
   exact ⟨v, hv, sub_of_lh hs hv ht h hvt (by omega), hvt, hl'⟩
 
 /-- The sequences whose value at `n` is at most `n`. -/
 noncomputable def full : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair n v ∈ s → v ⊆ n)
-    Seqs.{u}
+    natSeqs.{u}
 
 /-- The set of nodes belongs to every model. -/
 theorem full_mem {V : Set ZFSet.{u}} [TransitiveModel V] : full.{u} ∈ V :=
   sep_mem_of_definable (by zfdef) (finSeqs_mem_of_mem omega_mem)
 
 /-- Nodes are finite sequences. -/
-theorem full_sub (h : s ∈ full.{u}) : s ∈ Seqs.{u} := (ZFSet.mem_sep.mp h).1
+theorem full_sub (h : s ∈ full.{u}) : s ∈ natSeqs.{u} := (ZFSet.mem_sep.mp h).1
 
 /-- Initial segments of nodes are nodes. -/
-theorem full_down (ht : t ∈ full.{u}) (hs : s ∈ Seqs.{u}) (h : s ⊆ t) : s ∈ full.{u} :=
+theorem full_down (ht : t ∈ full.{u}) (hs : s ∈ natSeqs.{u}) (h : s ⊆ t) : s ∈ full.{u} :=
   ZFSet.mem_sep.mpr ⟨hs, fun n hn v hv hp ↦ (ZFSet.mem_sep.mp ht).2 n hn v hv (h hp)⟩
 
 /-- The immediate successors of `s` in `T`. -/
@@ -106,7 +104,7 @@ noncomputable def succs (T s : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun t ↦ s ⊆ t ∧ dom t = insert (dom s) (dom s)) T
 
 /-- Immediate successors are longer by one. -/
-theorem mem_succs (hT : T ⊆ full.{u}) (hs : s ∈ Seqs.{u}) :
+theorem mem_succs (hT : T ⊆ full.{u}) (hs : s ∈ natSeqs.{u}) :
     t ∈ succs T s ↔ t ∈ T ∧ s ⊆ t ∧ lh t = lh s + 1 := by
   rw [succs, ZFSet.mem_sep]
   refine and_congr_right fun ht ↦ and_congr_right fun _ ↦ ?_
@@ -156,7 +154,7 @@ theorem finite_level (n : ℕ) : {s | s ∈ full.{u} ∧ lh s = n}.Finite := by
   induction n with
   | zero =>
     refine (Set.finite_singleton (∅ : ZFSet.{u})).subset fun s ⟨hs, h⟩ ↦ ?_
-    have he : (∅ : ZFSet.{u}) ∈ Seqs.{u} := empty_mem_finSeqs_omega
+    have he : (∅ : ZFSet.{u}) ∈ natSeqs.{u} := empty_mem_finSeqs_omega
     exact (eq_of_lh he (full_sub hs) (ZFSet.empty_subset _) (h ▸ Nat.zero_le _)).symm
   | succ n ih =>
     refine (ih.biUnion fun s hs ↦ finite_succs (fun _ h ↦ h) hs.1).subset fun t ⟨ht, hl⟩ ↦ ?_

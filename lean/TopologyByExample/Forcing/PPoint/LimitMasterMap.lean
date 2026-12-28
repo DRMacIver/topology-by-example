@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Proper.CountableCover
+import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!
 # A countable range of conditional master conditions

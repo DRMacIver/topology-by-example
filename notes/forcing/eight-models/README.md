@@ -1,12 +1,11 @@
 # Eight models with a small category cover and an uncountable strong measure zero set
 
-23 December 2026
-
 These notes give forcing constructions for the eight assignments
-in [the table of universes](../universe-combinations.md) left over
-after the first 93. They are informal mathematical proofs. The first
-93 assignments have Lean proofs. These eight have not been verified in
-Lean, so everything asserted below rests on the written arguments alone.
+in [the table of universes](../universe-combinations.md) not realised by
+the countable-support iterations of the library. All eight have [Lean proofs](lean.md). For 6 $Q$ T the
+formal proof uses one random real. The Lean statements concern the thirteen
+Boolean properties. The exact cardinal values below give further information
+about the constructions.
 
 ## Result
 
@@ -100,6 +99,10 @@ here. We use the usual forcing convention that stronger conditions are
 smaller. All arguments can be carried out over a countable transitive
 ground model, or as forcing arguments in ZFC starting in the constructible
 universe for the relative consistency assertions.
+
+* [Details](details.md) has the arguments which these notes use without writing them out, and
+  the general theorem behind the mixed iteration. [The note on a single countable-support
+  iteration](short-iteration.md) shows why the usual method does not give these models.
 
 ### What is available at a cut
 

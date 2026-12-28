@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.PPoint.Basic
 
 /-!
 # Adding one promise
@@ -133,7 +135,7 @@ private theorem eventually_all {ℱ : Filter ZFSet.{u}} (n : ℕ) {P : ZFSet.{u}
   exact hx k (Finset.mem_range.mpr (zfNat_mem_iff.mp hk))
 
 /-- A sequence of functions from ω to a natural number converges along a P-point. -/
-private theorem exists_limit (hV : IsPPointIn N V) (n : ℕ) {H : ZFSet.{u}} (hH : H ∈ N)
+theorem exists_limit (hV : IsPPointIn N V) (n : ℕ) {H : ZFSet.{u}} (hH : H ∈ N)
     (hHf : ZFSet.IsFunc ZFSet.omega (funsIn N ZFSet.omega (zfNat n)) H) :
     ∃ h ∈ N, ZFSet.IsFunc ZFSet.omega (zfNat n) h ∧ ∀ b : ℕ, ∃ l : ℕ,
       b ≤ l ∧ ∀ k ∈ zfNat b, ∀ j : ZFSet.{u}, ZFSet.pair k j ∈ h →
@@ -156,13 +158,13 @@ private theorem exists_limit (hV : IsPPointIn N V) (n : ℕ) {H : ZFSet.{u}} (hH
     have hk := trans hωN hk
     have hj := trans hn hj
     refine sep_mem' omega_mem ?_
-    definable_terms
+    zfdef
   let h := ZFSet.sep (fun p ↦ ∃ k ∈ ZFSet.omega, ∃ j ∈ zfNat n, p = ZFSet.pair k j ∧
     ∃ Y ∈ V, ∀ l ∈ Y, ∃ g ∈ funsIn N ZFSet.omega (zfNat n), ZFSet.pair l g ∈ H ∧
       ZFSet.pair k j ∈ g) (ZFSet.prod ZFSet.omega (zfNat n))
   have hh : h ∈ N := by
     refine sep_mem' (prod_mem omega_mem hn) ?_
-    definable_terms
+    zfdef
   have hhp {k j} : ZFSet.pair k j ∈ h ↔ k ∈ ZFSet.omega ∧ j ∈ zfNat n ∧
       ∀ᶠ l in outer hV, l ∈ ZFSet.omega ∧ ZFSet.pair k j ∈ apply H l := by
     constructor
@@ -255,7 +257,7 @@ theorem exists_covers (hst : Stems N S L E r) (hO : O ∈ N) (hB : B ∈ N) (hC 
       A ⊆ ZFSet.omega ∧ (∀ x ∈ ZFSet.omega, x ∈ A ↔ ZFSet.pair x k ∈ h) ∧
         Strong O S L E B C F i j γ (zfNat n) l A) hωN hFN (by
       unfold Definable2 Strong Keeps Reach
-      definable_terms) (by
+      zfdef) (by
       intro l hl
       have := hno l hl
       unfold Covers at this
@@ -304,7 +306,7 @@ theorem exists_promise (hst : Stems N S L E r) (hO : O ∈ N) (hB : B ∈ N) (hC
   obtain ⟨f, hf, hff, hfc⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := ZFSet.omega)
     (P := fun n l ↦ Covers N O S L E B C F i j γ n l) hωN hωN (by
       unfold Definable2 Covers Strong Keeps Reach
-      definable_terms) (by
+      zfdef) (by
       intro n hn
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact hcov n)

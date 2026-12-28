@@ -65,13 +65,13 @@ theorem all_branches {N : CTM.{u}} (l : M.carrier ⊆ N.carrier)
     (hs' : IsBinarySouslinTreeIn N.carrier T)
     (hf : Uniform fun V _ ρ ↦ F V (ρ 0) (ρ 1))
     (ha : σ ∈ M.carrier) (hb : τ ∈ M.carrier) (hn : IsName T σ) (hn' : IsName T τ)
-    (h : ∀ K, ∀ hk : IsGeneric (b3SouslinTreePoset T (l ht) hs') K,
+    (h : ∀ K, ∀ hk : IsGeneric (souslinTreePoset T (l ht) hs') K,
       F (M.extend _ (restrict_generic l ht hs hk)).carrier (val K σ) (val K τ))
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H) :
+    (hh : IsGeneric (souslinTreePoset T ht hs) H) :
     F (M.extend _ hh).carrier (val H σ) (val H τ) := by
   by_contra hc
   obtain ⟨v, hv, hneg⟩ := cone (F := fun V _ a b ↦ ¬ F V a b) hf.not ha hb hn hn' hh hc
-  obtain ⟨K, hk, hvk⟩ := exists_generic N (b3SouslinTreePoset T (l ht) hs') (hh.subset hv)
+  obtain ⟨K, hk, hvk⟩ := exists_generic N (souslinTreePoset T (l ht) hs') (hh.subset hv)
   exact hneg K (restrict_generic l ht hs hk) hvk (h K hk)
 
 end Through

@@ -55,8 +55,8 @@ def Acceptable (V : Set ZFSet.{u}) [TransitiveModel V] (I C R u : ZFSet.{u}) : P
 
 /-- A maximal safe set of labels for these tables. -/
 def Maximal (V : Set ZFSet.{u}) [TransitiveModel V] (I C R J : ZFSet.{u}) : Prop :=
-  J ⊆ I ∧ (∀ u ∈ b3FinSubsetsIn V I, u ⊆ J → Acceptable V I C R u) ∧
-    ∀ i ∈ I, i ∉ J → ∃ v ∈ b3FinSubsetsIn V I, i ∈ v ∧ v ⊆ insert i J ∧ ¬ Acceptable V I C R v
+  J ⊆ I ∧ (∀ u ∈ finSubsetsIn V I, u ⊆ J → Acceptable V I C R u) ∧
+    ∀ i ∈ I, i ∉ J → ∃ v ∈ finSubsetsIn V I, i ∈ v ∧ v ⊆ insert i J ∧ ¬ Acceptable V I C R v
 
 /-- The maximality predicate is uniform. -/
 theorem uniform_maximal (a b d e : ℕ) : Uniform.{u} fun V _ ρ ↦
@@ -69,7 +69,7 @@ theorem uniform_maximal (a b d e : ℕ) : Uniform.{u} fun V _ ρ ↦
 
 /-- The selected poset, using the retained records with unchanged tables. -/
 def Order (V : Set ZFSet.{u}) [TransitiveModel V] (J C E R L P Q : ZFSet.{u}) : Prop :=
-  Describes V (ZFSet.prod J (aleph1In V)) (b3FinSubsetsIn V J) R
+  Describes V (ZFSet.prod J (aleph1In V)) (finSubsetsIn V J) R
     (ZFSet.pair (powersetIn V (ZFSet.prod J (aleph1In V))) (ZFSet.pair J (ZFSet.pair R
       (ZFSet.pair L (ZFSet.pair C E)))))
     (fun t p ↦ ∃ i ∈ J, ∃ x ∈ aleph1In V, t = ZFSet.pair i x ∧

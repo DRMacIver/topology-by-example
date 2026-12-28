@@ -6,10 +6,9 @@ Authors: Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.NoNewReals.Induct
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.TreePoset.Nodes
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
 
 /-!
 # Capturing countable sets in the generic union
@@ -43,8 +42,8 @@ master hypothesis for the no-new-sequences theorem. -/
 theorem masters (ht : TotallyProper M.carrier P) : NoNewReals.HasMasters P := by
   have := M.model
   intro q hq l hl
-  obtain ⟨B, hb, hf, he⟩ := CohenSymmetry.realise_finite (M := M.carrier)
-    (s := {x | x ∈ l}) (List.finite_toSet l) hl
+  obtain ⟨B, hb, hf, he⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
+    (K := {x | x ∈ l}) (List.finite_toSet l) hl
   obtain ⟨θ, hθ, hr, h1, hp, K, hk, hpk, hlk, hbk, hqk⟩ := RowHitting.exists_submodel P hb hq
   have H : Model M.carrier θ K := ⟨hθ, hr, h1, hk⟩
   obtain ⟨r, hle, hd⟩ := ht θ hθ hr h1 hp K hk hpk hlk q hq hqk

@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Submodels.CountableModel
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Heights
 
 /-!

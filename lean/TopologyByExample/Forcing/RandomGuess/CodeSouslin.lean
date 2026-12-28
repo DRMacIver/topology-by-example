@@ -8,12 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
-import TopologyByExample.Forcing.CreatureQSet.Souslin
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.RandomGuess.CodeBranch
-import all TopologyByExample.Forcing.RandomGuess.MergeTests
 
 /-!
 # Souslin trees and the forcing which codes a set of ordinals
@@ -57,7 +52,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {Q : ForcingPoset
   {κ : Type*} {x : κ → ℕ → Bool} {Y : Set κ} {S E p : ZFSet.{u}}
 
 /-- Conditions are codes of trees. -/
-private theorem exists_tree (hP : IsCodes V M.carrier x Y Q.P) (hp : p ∈ Q.P) :
+theorem exists_tree (hP : IsCodes V M.carrier x Y Q.P) (hp : p ∈ Q.P) :
     ∃ T, p = codeT T ∧ IsCond (reals V) x Y T := by
   obtain ⟨G, rfl⟩ := exists_natSet (hP.omega p hp)
   obtain ⟨-, h1, h2⟩ := (hP.mem G).mp hp
@@ -68,7 +63,7 @@ private theorem exists_tree (hP : IsCodes V M.carrier x Y Q.P) (hp : p ∈ Q.P) 
     exact hs
 
 /-- Restrictions of conditions are conditions. -/
-private theorem restrict_cond (hP : IsCodes V M.carrier x Y Q.P) {T : Set Seq}
+theorem restrict_cond (hP : IsCodes V M.carrier x Y Q.P) {T : Set Seq}
     (hT : codeT T ∈ Q.P) {t : Seq} (ht : t ∈ T) : codeT (restrict T t) ∈ Q.P := by
   obtain ⟨T', he, h⟩ := exists_tree hP hT
   obtain rfl := codeT_injective he
@@ -78,7 +73,7 @@ private theorem restrict_cond (hP : IsCodes V M.carrier x Y Q.P) {T : Set Seq}
   exact h.restrict ht
 
 /-- Comparability of finite sequences is a relation in the model. -/
-private theorem exists_comparable (W : Set ZFSet.{u}) [TransitiveModel W] : ∃ O ∈ W,
+theorem exists_comparable (W : Set ZFSet.{u}) [TransitiveModel W] : ∃ O ∈ W,
     ∀ s t : Seq, ZFSet.pair (zfNat (encode s)) (zfNat (encode t)) ∈ O ↔ t <+: s ∨ s <+: t := by
   have hA := arithClosed_reals (V := W)
   obtain ⟨O, hO, h⟩ := exists_rel (V := W) (R := fun a b ↦ ∃ s t : Seq, encode s = a ∧

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Join
-public import TopologyByExample.Forcing.PartitionTight.Uniform
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -53,7 +54,7 @@ theorem ArithModel.nodeRel_mem (h : ArithModel V θ N)
   obtain ⟨F, hF, hFd⟩ := h.exists_rel (E := fun a b _ _ _ ↦ E a b)
     (hE.comp h.arithClosed (f := fun p : Node5 ↦ (p.1, p.2.1))
       (Primrec.pair .fst (Primrec.fst.comp .snd)))
-  have := sep_mem_model h.model (prod_mem_submodel h.model hω hω)
+  have := sep_mem_model h.model (Model.prod_mem h.model hω hω)
     (R := fun z ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u}, z = ZFSet.pair a b ∧ F a b b b b)
     (by bdef hne [hFd _ _ _ _ _ (.var hne 1) (.var hne 0) (.var hne 0) (.var hne 0) (.var hne 0)])
   convert this using 1
@@ -75,8 +76,8 @@ theorem nodeRel_mem (hE : Ar (reals V) (fun p : Node × Node ↦ E p.1 p.2)) :
   obtain ⟨c₂, h2⟩ := hf Prod.snd .snd
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hp : primSet.{u} ∈ V := primSet_mem
-  have hc₁ : zfNat.{u} c₁ ∈ V := nat_mem _
-  have hc₂ : zfNat.{u} c₂ ∈ V := nat_mem _
+  have hc₁ : zfNat.{u} c₁ ∈ V := zfNat_mem _
+  have hc₂ : zfNat.{u} c₂ ∈ V := zfNat_mem _
   have hA : natSet _ ∈ V := hE
   have h3 := pairSep_mem (P := fun a b ↦ ∃ q ∈ ZFSet.omega.{u}, q ∈ natSet {n | ∃ p : Node × Node,
       decode n = some p ∧ E p.1 p.2} ∧ ZFSet.pair (zfNat c₁) (ZFSet.pair q a) ∈ primSet ∧
@@ -87,7 +88,7 @@ theorem nodeRel_mem (hE : Ar (reals V) (fun p : Node × Node ↦ E p.1 p.2)) :
   have key (a b : Node) : (∃ q ∈ ZFSet.omega.{u}, q ∈ natSet {n | ∃ p : Node × Node,
       decode n = some p ∧ E p.1 p.2} ∧ ZFSet.pair (zfNat c₁) (ZFSet.pair q (nd a)) ∈ primSet ∧
       ZFSet.pair (zfNat c₂) (ZFSet.pair q (nd b)) ∈ primSet) ↔ E a b := by
-    rw [exists_nat]
+    rw [exists_mem_omega]
     constructor
     · rintro ⟨n, hn, e1, e2⟩
       obtain ⟨p, hp, hE⟩ := zfNat_mem_natSet.mp hn
@@ -139,13 +140,13 @@ theorem ArithModel.stepSet_mem (h : ArithModel V θ N) (hC : C ∈ N) (hΩ : Ω 
   have hne := h.nonempty
   have hω := h.omega
   have h𝒩 := h.arithClosed
-  have hZ := prod_mem_submodel h.model hΩ hω
-  have hW := prod_mem_submodel h.model hω hω
+  have hZ := Model.prod_mem h.model hΩ hω
+  have hW := Model.prod_mem h.model hω hω
   obtain ⟨F, hF, hFd⟩ := h.exists_rel (E := fun m w u _ _ ↦ ∃ x, mark x = encode m ∧ u = w ++ [x])
     (by arith h𝒩 [primrec_mark])
   obtain ⟨K, hK, hKd⟩ := h.exists_rel (E := fun u s _ _ _ ↦ ∃ (w : Node) (x : ℕ), u = w ++ [x] ∧
     encode s ∈ strs x) (by arith h𝒩 [primrec_strs])
-  have := sep_mem_model h.model (prod_mem_submodel h.model hZ hW) (R := fun z ↦
+  have := sep_mem_model h.model (Model.prod_mem h.model hZ hW) (R := fun z ↦
     ∃ z₁ ∈ ZFSet.prod Ω ZFSet.omega, ∃ z₂ ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
       z = ZFSet.pair z₁ z₂ ∧ ∃ b ∈ Ω, ∃ m ∈ ZFSet.omega.{u}, z₁ = ZFSet.pair b m ∧
         ∃ w ∈ ZFSet.omega.{u}, ∃ u ∈ ZFSet.omega.{u}, z₂ = ZFSet.pair w u ∧ F m w u u u ∧

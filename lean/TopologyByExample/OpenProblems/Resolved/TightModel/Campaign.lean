@@ -61,8 +61,8 @@ structure ResponseAt (hg : FinalGeneric I G) (T B δ x : ZFSet.{u})
   /-- The consequence of a valid reading on every final branch. -/
   effect : ValidAt (stage hg hd) x → ∀ {ht : T ∈ (M.extend _ hg).carrier}
       {hs : IsBinarySouslinTreeIn (M.extend _ hg).carrier T} {H : Set ZFSet.{u}}
-      (hh : IsGeneric (b3SouslinTreePoset T ht hs) H),
-    Effect ((M.extend _ hg).extend _ hh).carrier (genericSet (b3SouslinTreePoset T ht hs) H) x
+      (hh : IsGeneric (souslinTreePoset T ht hs) H),
+    Effect ((M.extend _ hg).extend _ hh).carrier (genericSet (souslinTreePoset T ht hs) H) x
 
 /-- Properties of the iteration used for reflection. -/
 structure Campaign (hg : FinalGeneric I G) (T : ZFSet.{u}) : Prop where

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Approachability.Selectors
 public import TopologyByExample.Theorems.Approachability.Size
-public import TopologyByExample.Forcing.Layer001
+public import TopologyByExample.Forcing.Logic.Formula
 
 /-!
 # Tags for queries with set-theoretic interpretations

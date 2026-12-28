@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 

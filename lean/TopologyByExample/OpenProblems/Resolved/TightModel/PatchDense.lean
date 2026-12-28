@@ -47,15 +47,15 @@ theorem longer (hs : s ∈ D.T) (hδ : δ ∈ aleph1In V) :
 
 /-- Apply centredness with the bound on the finite family given by H itself. -/
 theorem full_frequent (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
-    (hj : J ∈ b3FinSubsetsIn V H) : D.Frequent W b J := by
+    (hj : J ∈ finSubsetsIn V H) : D.Frequent W b J := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hh.mem).mp hj
   exact hh.safe J ((mem_finSubsetsIn_iff (D.tests_mem hw hb)).mpr
     ⟨fun _ h ↦ hh.sub (hs h), hf⟩) hs
 
 /-- Any finite part can be met together with the new requirement. -/
 theorem patch_joint (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
-    (hδ : δ ∈ aleph1In V) (hF : ZFSet.IsFunc (level D.T δ) (b3FinSubsetsIn V H) f)
-    (hj : J ∈ b3FinSubsetsIn V H) (ht : t ∈ D.T) (hbt : b ⊆ t) :
+    (hδ : δ ∈ aleph1In V) (hF : ZFSet.IsFunc (level D.T δ) (finSubsetsIn V H) f)
+    (hj : J ∈ finSubsetsIn V H) (ht : t ∈ D.T) (hbt : b ⊆ t) :
     ∃ d ∈ D.T, t ⊆ d ∧ ∃ z ∈ D.tuples W, Passes J d z ∧ D.Patch W H A δ f d z := by
   obtain ⟨r, hr, htr, s, hs, hsr⟩ := D.longer ht hδ
   by_cases hp : D.Positive W H A s
@@ -67,7 +67,7 @@ theorem patch_joint (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
       fun _ ↦ hh, fun h ↦ (h hp).elim⟩
   obtain ⟨hj', hjf⟩ := (mem_finSubsetsIn_iff hh.mem).mp hj
   obtain ⟨hi, hif⟩ := (mem_finSubsetsIn_iff hh.mem).mp (apply_mem_codomain hF hs)
-  have hu : J ∪ apply f s ∈ b3FinSubsetsIn V H := by
+  have hu : J ∪ apply f s ∈ finSubsetsIn V H := by
     refine (mem_finSubsetsIn_iff hh.mem).mpr ⟨fun _ h ↦ ?_,
       (hjf.union hif).subset fun _ h ↦ ZFSet.mem_union.mp h⟩
     exact (ZFSet.mem_union.mp h).elim (fun h ↦ hj' h) (fun h ↦ hi h)
@@ -79,7 +79,7 @@ theorem patch_joint (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
 /-- Maximality forces the pasted test into the family. -/
 theorem patch_in (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
     (ha : A ∈ V) (hi : D.Increasing W b A) (hδ : δ ∈ aleph1In V)
-    (hf : f ∈ V) (hF : ZFSet.IsFunc (level D.T δ) (b3FinSubsetsIn V H) f) :
+    (hf : f ∈ V) (hF : ZFSet.IsFunc (level D.T δ) (finSubsetsIn V H) f) :
     D.patch W H A δ f ∈ H := by
   have hm := D.patch_mem hw hh.mem ha hδ hf
   have ht := prod_mem D.tree (funsIn_mem hw D.names)
@@ -88,7 +88,7 @@ theorem patch_in (hw : W ∈ V) (hb : b ∈ V) (hh : D.Full W b H)
       ⟨hm, by unfold patch relation; exact ZFSet.sep_subset⟩,
       D.patch_up hh hi hF, D.patch_sealed hh hF⟩
   intro J hj hsub t ht hbt
-  have hu : J ∩ H ∈ b3FinSubsetsIn V H := by
+  have hu : J ∩ H ∈ finSubsetsIn V H := by
     have hfin := ((mem_finSubsetsIn_iff (D.tests_mem hw hb)).mp hj).2
     exact (mem_finSubsetsIn_iff hh.mem).mpr ⟨fun _ h ↦ (ZFSet.mem_inter.mp h).2,
       hfin.subset fun _ h ↦ (ZFSet.mem_inter.mp h).1⟩

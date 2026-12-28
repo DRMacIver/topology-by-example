@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BranchLadder
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Level
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
 
 /-!
 # Finite patterns of translated nodes
@@ -109,8 +109,8 @@ theorem mem_targets (hu : u ⊆ B.T) (hd : d ∈ B.T) (hle : Fits u d) :
   exact ZFSet.mem_sep.mpr ⟨ht, v, hv, (B.change_iff (hu hv) hd ht (hle _ hv)).mpr rfl⟩
 
 /-- A finite pattern yields only finitely many targets. -/
-theorem finite_targets (hu : u ∈ b3FinSubsetsIn V B.T) (hd : d ∈ B.T) (hle : Fits u d) :
-    B.targets u d ∈ b3FinSubsetsIn V (level B.T (dom d)) := by
+theorem finite_targets (hu : u ∈ finSubsetsIn V B.T) (hd : d ∈ B.T) (hle : Fits u d) :
+    B.targets u d ∈ finSubsetsIn V (level B.T (dom d)) := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff B.tree).mp hu
   apply (mem_finSubsetsIn_iff (level_mem B.tree (B.souslin.isOrdinal_dom hd))).mpr
   constructor

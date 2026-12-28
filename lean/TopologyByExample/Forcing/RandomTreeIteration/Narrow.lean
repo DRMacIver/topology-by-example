@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import Mathlib.Data.Set.Card
-import TopologyByExample.Forcing.MixedIteration.Basic
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.HechlerIteration.Poset
+public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Narrow sets
@@ -171,7 +170,7 @@ theorem IsUltra.thin_lim {N : Set ZFSet.{u}} [TransitiveModel N] {U T : ZFSet.{u
 /-- The level of a code. -/
 theorem mem_levels {J t i : ZFSet.{u}} (hJ : ZFSet.IsFunc rndBinSeqs ZFSet.omega J)
     (ht : t ∈ rndBinSeqs.{u}) (hi : ZFSet.pair t i ∈ J) : ZFSet.pair i (dom t) ∈ levels J :=
-  Filling.pair_mem_pairSep.mpr ⟨(ZFSet.pair_mem_prod.mp (hJ.1 hi)).2,
+  pair_mem_pairSep.mpr ⟨(ZFSet.pair_mem_prod.mp (hJ.1 hi)).2,
     finSeqs_dom_mem_omega (rndBinSeqs_subset_finSeqs ht), t, ht, hi, fun _ h ↦ h, fun _ h ↦ h⟩
 
 /-- A binary sequence has arbitrarily many extensions of the same length. -/
@@ -191,7 +190,7 @@ private theorem exists_many {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) (k : ℕ
       ?_, ?_⟩
     · rintro t (rfl | ⟨t, ht, rfl⟩)
       · obtain ⟨h2, h3, h4⟩ := hA t₀ ht₀
-        exact ⟨snoc_mem_rndBinSeqs h2 one_mem_zfNat_two, fun _ h ↦ subset_snoc _ _ (h3 h),
+        exact ⟨snoc_mem_rndBinSeqs h2 zfNat_one_mem_two, fun _ h ↦ subset_snoc _ _ (h3 h),
           by rw [dom_snoc (hF ht₀) h1, h4]⟩
       · obtain ⟨h2, h3, h4⟩ := hA t ht
         exact ⟨snoc_mem_rndBinSeqs h2 empty_mem_zfNat_two, fun _ h ↦ subset_snoc _ _ (h3 h),

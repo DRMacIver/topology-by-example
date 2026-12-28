@@ -7,8 +7,10 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
+public import TopologyByExample.Forcing.Forces.Basic
+public import TopologyByExample.Forcing.Names.Check
+public import TopologyByExample.Forcing.Sentences.Blocks
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Theorems.IdealForcing.Basic
 
 /-!

@@ -5,18 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Proper.LaverDecision
-import all TopologyByExample.Forcing.Layer010
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Uncountable `Q`-sets when the tower number is large
@@ -49,18 +47,6 @@ open TransitiveModel
 open scoped Filter
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {X Y a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R X Y ↔ a ∈ X ∧ b ∈ Y ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨a', ha, b', hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
 /-! ### Rothberger's argument -/
 
@@ -120,9 +106,10 @@ private theorem exists_positive_below (hb : ¬ BoundingNumberEqAleph1In M) (hI :
       (by simp [hW, hαM, hg, hB, hr])).of_iff fun _ _ ↦ Iff.rfl) hW hW
   have hDm {n x : ZFSet.{u}} (h : ZFSet.pair n x ∈ D) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega)
       (hkn : k ⊆ n) : x ∈ apply r (apply g k) :=
-    (pair_mem_pairSep.mp h).2.2 k hk hkn _ (apply_mem_codomain hgf hk) (pair_apply hgf hk) _
+    (pair_mem_pairSep.mp h).2.2 k hk hkn _ (apply_mem_codomain hgf hk)
+      (pair_apply_mem_of_isFunc hgf hk) _
       (apply_mem_codomain hrf (apply_mem_codomain hgf hk))
-      (pair_apply hrf (apply_mem_codomain hgf hk))
+      (pair_apply_mem_of_isFunc hrf (apply_mem_codomain hgf hk))
   -- Some term of the sequence is almost contained in each finite intersection.
   have hfirst (n : ℕ) : ∃ β ∈ α, ∃ N ∈ ZFSet.omega, ∀ x ∈ apply r β, N ∈ x →
       ∀ k ≤ n, x ∈ apply r (apply g (zfNat k)) := by
@@ -203,15 +190,15 @@ private theorem exists_positive_below (hb : ¬ BoundingNumberEqAleph1In M) (hI :
     exact sep_mem_of_definable ((h.toDefinable1 (M := M) [ZFSet.omega, D, b]
       (by simp [hW, hD, hbM])).of_iff fun _ _ ↦ Iff.rfl) hW
   refine ⟨A, (mem_powersetIn hW).mpr ⟨hA, ZFSet.sep_subset⟩, fun J hJ N hN ↦ ?_, fun β hβ ↦ ?_⟩
-  · obtain ⟨N₀, hN₀, hle⟩ := hbd _ (mem_ran.mpr ⟨J, pair_apply hGf hJ⟩)
+  · obtain ⟨N₀, hN₀, hle⟩ := hbd _ (mem_ran.mpr ⟨J, pair_apply_mem_of_isFunc hGf hJ⟩)
     have hfω := (mem_omegaFunsIn.mp (apply_mem_codomain hGf hJ)).2
     obtain ⟨p, rfl⟩ := mem_omega_iff.mp hN
     obtain ⟨q, rfl⟩ := mem_omega_iff.mp hN₀
     have hn : zfNat.{u} (max p q) ∈ ZFSet.omega.{u} := zfNat_mem_omega _
     have hxω := apply_mem_codomain hfω hn
-    obtain ⟨hnx, hxZ, hxD⟩ := hGR J hJ _ hn _ hxω (pair_apply hfω hn)
+    obtain ⟨hnx, hxZ, hxD⟩ := hGR J hJ _ hn _ hxω (pair_apply_mem_of_isFunc hfω hn)
     refine ⟨_, ZFSet.mem_sep.mpr ⟨hxω, _, hn, hxD, _, apply_mem_codomain hbf hn,
-      pair_apply hbf hn, hle _ hn (zfNat_subset_iff.mpr (le_max_right _ _))⟩, ?_, hxZ⟩
+      pair_apply_mem_of_isFunc hbf hn, hle _ hn (zfNat_subset_iff.mpr (le_max_right _ _))⟩, ?_, hxZ⟩
     obtain ⟨x, hx⟩ := mem_omega_iff.mp hxω
     rw [hx] at hnx ⊢
     exact zfNat_mem_iff.mpr ((le_max_left _ _).trans_lt (zfNat_mem_iff.mp hnx))
@@ -297,7 +284,7 @@ theorem exists_pseudoIntersection_of_not_towerNumberEqAleph1In
       have hd : ∀ β ∈ α, ∀ γ ∈ β, AlmostSubset (apply r β) (apply r γ) := fun β hβ γ hγ ↦
         have hγα := hαo.isTransitive _ hβ hγ
         ((hprev β hβ).2.2 γ hγ _ (apply_mem_codomain hrf hγα)
-          (mem_restrict.mpr ⟨pair_apply hrf hγα, γ, hγ, _, rfl⟩)).1
+          (mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hrf hγα, γ, hγ, _, rfl⟩)).1
       obtain ⟨A, hA, hAp, hAr⟩ := exists_positive_below
         (fun h ↦ ht (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In h)) hI hIc hZ hω hα hr
         hrf (fun β hβ ↦ (hprev β hβ).1) hd
@@ -308,7 +295,8 @@ theorem exists_pseudoIntersection_of_not_towerNumberEqAleph1In
       let A₂ := ZFSet.sep (fun k ↦ ZFSet.pair (apply e α) k ∈ Z) A₁
       have h₂₁ : A₂ ⊆ A := fun k hk ↦ (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hk).1).1
       refine ⟨A₂, (mem_powersetIn hW).mpr ⟨hrow (hrow hAM hJ) hK, fun k hk ↦ hAω (h₂₁ hk)⟩,
-        hrowp (hrowp hAp hJ) hK, ⟨_, hK, pair_apply hef hα, fun k hk ↦ (ZFSet.mem_sep.mp hk).2⟩,
+        hrowp (hrowp hAp hJ) hK, ⟨_, hK, pair_apply_mem_of_isFunc hef hα, fun k hk ↦
+        (ZFSet.mem_sep.mp hk).2⟩,
         fun β hβ a _ ha ↦ ?_⟩
       obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hrf) ha
       refine ⟨AlmostSubset.trans (.of_subset h₂₁) (hAr β hβ) fun k hk ↦ hAω (h₂₁ hk), fun h ↦ ?_⟩
@@ -320,7 +308,7 @@ theorem exists_pseudoIntersection_of_not_towerNumberEqAleph1In
     ((mem_powersetIn hW).mp (apply_mem_codomain hTf hα)).2
   refine ht ⟨T, hTM, ho, hTf, fun α hα ↦ (hstep α hα).1.infinite ⟨J₀, hJ₀⟩ (hTω α hα),
     fun α hα β hβ hαβ ↦ (hstep β hβ).2.2 α hαβ _ (apply_mem_codomain hTf hα)
-      (mem_restrict.mpr ⟨pair_apply hTf hα, α, hαβ, _, rfl⟩), fun S hS hSi ↦ ?_⟩
+      (mem_restrict.mpr ⟨pair_apply_mem_of_isFunc hTf hα, α, hαβ, _, rfl⟩), fun S hS hSi ↦ ?_⟩
   obtain ⟨J, hJ, h⟩ := hno S hS hSi
   obtain ⟨α, hα, hαJ⟩ := hes J hJ
   refine ⟨α, hα, fun ⟨N, hN, h'⟩ ↦ ?_⟩
@@ -355,12 +343,12 @@ private theorem eq_of_isFunc_of_subset {x s t m : ZFSet.{u}}
     exact (isFunction_of_isFunc hx).2 n b c (hsx hp) (htx hc) ▸ hc
   exact ZFSet.ext fun p ↦ ⟨fun h ↦ key hs ht hsx htx h, fun h ↦ key ht hs htx hsx h⟩
 
-private theorem isFunc_restrict {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x)
+theorem isFunc_restrict {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x)
     (n : ℕ) : ZFSet.IsFunc (zfNat n) (zfNat 2) (restrict x (zfNat n)) :=
   (mem_rndLevel (zfNat_mem_omega n)).mp (restrict_mem_rndLevel_of_cantor hx n)
 
 /-- Two different points have different restrictions to all large numbers. -/
-private theorem eventually_separated {x y : ZFSet.{u}}
+theorem eventually_separated {x y : ZFSet.{u}}
     (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x) (hy : ZFSet.IsFunc ZFSet.omega (zfNat 2) y) :
     ∀ᶠ m : ℕ in Filter.atTop, ∀ s, ZFSet.IsFunc (zfNat m) (zfNat 2) s → s ⊆ x → s ⊆ y → x = y := by
   by_cases h : x ⊆ y
@@ -436,7 +424,8 @@ private theorem exists_agrees {A i j J : ZFSet.{u}} (hJ : J.toSet.Finite)
     have hsx : restrict x (zfNat m) ⊆ x := fun _ h ↦ (mem_restrict.mp h).1
     constructor
     · exact fun hxA ↦ ⟨_, hs, hsx, isFunc_restrict (hJC x hx) m, _, apply_mem_codomain hi.1 hs,
-        pair_apply hi.1 hs, (hwC _).mpr ⟨hl x hx, x, hx, hxA, pair_apply hi.1 hs⟩⟩
+        pair_apply_mem_of_isFunc hi.1 hs,
+        (hwC _).mpr ⟨hl x hx, x, hx, hxA, pair_apply_mem_of_isFunc hi.1 hs⟩⟩
     · rintro ⟨s, hsB, hsx, hsf, c, hc, hsc, hcw⟩
       obtain ⟨-, y, hy, hyA, hyc⟩ := (hwC c).mp hcw
       obtain rfl := hi.2 s hsB _ (restrict_mem_rndBinSeqs_of_cantor (hJC y hy) m) c hc hsc hyc
@@ -446,7 +435,7 @@ private theorem exists_agrees {A i j J : ZFSet.{u}} (hJ : J.toSet.Finite)
     ZFSet.pair_mem_prod.mpr ⟨hwB m, zfNat_mem_omega _⟩
   choose κ hκ using fun m ↦ mem_omega_iff.mp (apply_mem_codomain hj.1 (hp m))
   have hκj (m : ℕ) : ZFSet.pair (ZFSet.pair (w m) (zfNat (m₀ + m))) (zfNat (κ m)) ∈ j :=
-    hκ m ▸ pair_apply hj.1 (hp m)
+    hκ m ▸ pair_apply_mem_of_isFunc hj.1 (hp m)
   have hinj : Function.Injective κ := fun a b h ↦ by
     have := hj.2 _ (hp a) _ (hp b) _ (zfNat_mem_omega (κ a)) (hκj a) (h ▸ hκj b)
     exact Nat.add_left_cancel (zfNat_injective (ZFSet.pair_inj.mp this).2)
@@ -476,11 +465,11 @@ theorem isQSetIn_of_not_towerNumberEqAleph1In (ht : ¬ TowerNumberEqAleph1In M)
     (mem_cantorRealsIn.mp (hXC hx)).2
   obtain ⟨i, hi, hii⟩ := isCountableIn_rndBinSeqs (M := M)
   obtain ⟨j, hj, hji⟩ := isCountableIn_prod hB hW isCountableIn_rndBinSeqs isCountableIn_omega
-  let I := nsvFinSubsetsIn M X
-  have hI : I ∈ M := nsvFinSubsetsIn_mem hX
-  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ M ∧ J ⊆ X ∧ IsFiniteIn M J := mem_nsvFinSubsetsIn hX
+  let I := finSubsetsIn M X
+  have hI : I ∈ M := finSubsetsIn_mem hX
+  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ M ∧ J ⊆ X ∧ IsFiniteIn M J := mem_finSubsetsIn hX
   have hIc : HasInjectionIn M I (aleph1In M) :=
-    hasInjectionIn_nsvFinSubsetsIn hX aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hXc
+    hasInjectionIn_finSubsetsIn hX aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hXc
   let Z := ZFSet.pairSep (fun J k ↦ ∀ x ∈ J, Agrees A i j x k) I ZFSet.omega
   have hZ : Z ∈ M := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ x ∈ ρ 0, ∃ w ∈ ρ 2, ∃ m ∈ ρ 3,
@@ -551,7 +540,8 @@ theorem isQSetIn_of_not_towerNumberEqAleph1In (ht : ¬ TowerNumberEqAleph1In M)
   obtain ⟨N, hN, hNx⟩ := hSx x hx
   constructor
   · intro hxA
-    refine ⟨_, mem_ran.mpr ⟨N, pair_apply hFf hN⟩, fun s hs hsx ↦ (hFQ N hN s hs).mpr ?_⟩
+    refine ⟨_, mem_ran.mpr ⟨N, pair_apply_mem_of_isFunc hFf hN⟩, fun s hs hsx ↦
+      (hFQ N hN s hs).mpr ?_⟩
     intro k hk hNk w hw m hm hwk hsf
     obtain ⟨w', hw', m', hm', hwk', hiff⟩ := hNx k hk hNk
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hji.2 _ (ZFSet.pair_mem_prod.mpr ⟨hw, hm⟩) _
@@ -577,7 +567,7 @@ theorem isQSetIn_of_not_towerNumberEqAleph1In (ht : ¬ TowerNumberEqAleph1In M)
 /-! ### Existence -/
 
 /-- Cantor space is uncountable in `M`. -/
-private theorem not_isCountableIn_cantorRealsIn : ¬ IsCountableIn M (cantorRealsIn M) := by
+theorem not_isCountableIn_cantorRealsIn : ¬ IsCountableIn M (cantorRealsIn M) := by
   intro hc
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : zfNat.{u} 1 ∈ M := trans hW (zfNat_mem_omega 1)
@@ -605,7 +595,7 @@ private theorem not_isCountableIn_cantorRealsIn : ¬ IsCountableIn M (cantorReal
       · exact ⟨_, h02, by simp [S, h, h01.symm]⟩
     refine ⟨x, mem_cantorRealsIn.mpr ⟨hx, hxf⟩, fun n hn ↦
       (hxS n hn).trans ⟨fun h ↦ ?_, fun h ↦ ?_⟩⟩
-    · exact h ▸ pair_apply hxf hn
+    · exact h ▸ pair_apply_mem_of_isFunc hxf hn
     · exact apply_eq_of_mem (isFunction_of_isFunc hxf) h
   refine not_isCountableIn_powersetIn_omega (M := M)
     (isCountableIn_of_hasInjectionIn hP cantorRealsIn_mem ⟨F, hF, hFf, ?_⟩ hc)

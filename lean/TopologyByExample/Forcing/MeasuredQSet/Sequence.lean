@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.StageArith
 public import TopologyByExample.Forcing.MeasuredQSet.Fuse
-import TopologyByExample.Forcing.PartitionTight.Row
-import TopologyByExample.Forcing.RandomGuess.PureArith
+public import TopologyByExample.Forcing.MeasuredQSet.StageArith
 
 /-!
 # A sequence of stages without bad tests

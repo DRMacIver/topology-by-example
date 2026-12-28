@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitDiagonal
+public import TopologyByExample.Forcing.PPoint.LimitRelations
 
 /-!
 # Cofinal choices over a prefix

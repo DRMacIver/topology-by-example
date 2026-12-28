@@ -7,7 +7,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Posets represented by sets of positive measure
@@ -286,6 +286,22 @@ theorem exists_approx_perp {S : ZFSet.{u} → Prop} (hS : IsRegularSet P S) {p :
   obtain ⟨r, hrp, hr, h⟩ := m.exists_approx hS.perp hp (by
     simpa using h0.trans_le (by simpa using hle ∅)) hε
   exact ⟨r, hrp, hr, (hle _).trans_lt h⟩
+
+/-- The largest condition has measure one. -/
+theorem measure_one : m.μ.real (m.c P.one) = 1 := by
+  refine le_antisymm measureReal_le_one
+    (le_of_forall_pos_lt_add fun ε hε ↦ ?_)
+  obtain ⟨Q, hQ, h⟩ := m.exhaust {P.one} (singleton_mem P.one_mem)
+    (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P)
+    ⟨fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P, fun p hp q hq hne ↦
+      (hne ((ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm)).elim⟩
+    (fun p hp ↦ ⟨_, ZFSet.mem_singleton.mpr rfl, p, hp, .refl hp, P.le_one p hp⟩) ε hε
+  have h1 : (⋃ q ∈ Q, m.c q) ⊆ m.c P.one :=
+    Set.iUnion₂_subset fun q hq ↦ (ZFSet.mem_singleton.mp (hQ q hq) ▸ subset_rfl)
+  have h2 := (measureReal_mono (μ := m.μ) (Set.compl_subset_compl.mpr h1)).trans_lt h
+  rw [measureReal_compl (m.meas _ P.one_mem_P)] at h2
+  simp only [probReal_univ] at h2
+  linarith
 
 end Countable
 

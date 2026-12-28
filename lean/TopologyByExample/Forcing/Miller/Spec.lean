@@ -5,19 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Eval
+public import TopologyByExample.Forcing.Iteration.Iterand.Described
+public import TopologyByExample.Forcing.Miller.Tree
 
 /-!
-# The countable-support iteration of Miller forcing
+# The countable support iteration of Miller forcing
 
-Reuse the nice names for subsets of the finite sequences from the
-Laver iteration. A tree in an extension is a subset of the full tree,
-so that passing to a nice name preserves it.
+The order of Miller forcing is given by a bounded formula, so there is a countable support
+iteration of length `ω₂` whose iterand at each stage is Miller forcing of the extension by that
+stage (`millerIterSpec`, `millerIterStageQ_eval`).
 
-The specification adapts the Laver iteration by Gemini (Google's AI model)
-and Codex (OpenAI's AI model).
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -28,80 +27,51 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
+/-- The order of Miller forcing, as a bounded formula with the parameters `∅`, `ω^{<ω}` and `ω`. -/
+def MillerOrderOn (S T e F w : ZFSet.{u}) : Prop :=
+  (S ⊆ F ∧ MillerShapeOn S e F w) ∧ (T ⊆ F ∧ MillerShapeOn T e F w) ∧ S ⊆ T
+
+/-- The order of Miller forcing is given by a bounded formula. -/
+theorem PureDelta0.millerOrder : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+    MillerOrderOn (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) :=
+  ((subset 0 3).and (millerShape.reindex (fun | 0 => 0 | i + 1 => i + 2))).and
+    (((subset 1 3).and (millerShape.reindex (· + 1))).and (subset 0 1))
+
+/-- Miller forcing in all transitive models, with the formula for its order. -/
+def millerDescribed (M : Set ZFSet.{u}) [TransitiveModel M] : Iterand.Described M where
+  form _ ρ := MillerOrderOn (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)
+  par := fun | 2 => ∅ | 3 => finSeqs ZFSet.omega | _ => ZFSet.omega
+  X := finSeqs ZFSet.omega
+  one := finSeqs ZFSet.omega
+  pure := PureDelta0.millerOrder.toPureFormula
+  par_mem i := by
+    split
+    exacts [empty_mem M, finSeqs_mem_of_mem omega_mem, omega_mem]
+  X_mem := finSeqs_mem_of_mem omega_mem
+  one_mem := finSeqs_mem_of_mem omega_mem
+  one_subset _ := id
+  poset N _ _ _ _ _ _ := millerPoset N
+  poset_one _ _ _ _ _ _ _ := rfl
+  poset_subset _ _ _ _ _ _ _ _ hp := (mem_millerP.mp hp).2.1
+  form_iff _ _ _ _ _ _ _ _ hσ _ hτ := Iff.trans
+    ⟨fun ⟨hs, ht, h⟩ ↦ ⟨⟨hσ, hs⟩, ⟨hτ, ht⟩, h⟩, fun ⟨hs, ht, h⟩ ↦ ⟨hs.2, ht.2, h⟩⟩
+    millerPoset_le_iff.symm
+
 variable (M : CTM.{u})
 
-/-- The Miller iterand over a forcing whose top is the empty set. -/
-def millerStageForced (P : ForcingPoset M.carrier) (ho : P.one = ∅) : ForcedPosetData M P where
-  B := laverNiceB M.carrier P.P P.le
-  qP := millerStageQP M.carrier P.P P.le
-  qLe := millerStageQle M.carrier P.P P.le
-  qOne := check ∅ (finSeqs ZFSet.omega)
-  B_mem := laverNiceB_mem P.P_mem P.le_mem
-  Q_P_mem := millerStageQP_mem P.P_mem P.le_mem
-  Q_le_mem := millerStageQle_mem P.P_mem P.le_mem
-  Q_one_mem := check_mem (empty_mem _) (finSeqs_mem_of_mem omega_mem)
-  B_names := fun _ ht ↦ isName_of_mem_laverNiceB P ho ht
-  Q_P_name := isName_millerStageQP M P ho
-  Q_le_name := isName_millerStageQle M P ho
-  Q_one_name := isName_check (ho ▸ P.one_mem_P) _
-  Q_one_mem_B := check_finSeqs_mem_laverNiceB P ho
-  evalPoset := fun {G} hG ↦ ⟨millerPoset (M.extend P hG).carrier,
-    (val_millerStageQP M P ho hG).symm, (val_millerStageQle M P ho hG).symm,
-    (val_check (ho ▸ hG.one_mem) _).symm⟩
-  B_full := by
-    intro r hr σ hs hsn hf
-    obtain ⟨τ, ht, hval⟩ := exists_laverNiceB_equiv M P ho hs hsn
-    refine ⟨τ, ht, (forcesEq_iff_forall_generic M P hr ((mem_laverNiceB P.P_mem).mp ht).1 hs
-      (isName_of_mem_laverNiceB P ho ht) hsn).mpr fun G hG hg ↦ ?_⟩
-    have hm := (truth_mem hG hs (millerStageQP_mem P.P_mem P.le_mem) hsn
-      (isName_millerStageQP M P ho)).mpr ⟨r, hg, hf⟩
-    rw [val_millerStageQP M P ho hG, mem_millerP] at hm
-    rw [hval G hG]
-    ext x
-    rw [ZFSet.mem_inter]
-    exact ⟨And.left, fun hx ↦ ⟨hx, hm.2.1 hx⟩⟩
+/-- The countable support iteration of Miller forcing of length `ω₂`. -/
+def millerIterSpec : CSIterSpec M (aleph2In M.carrier) :=
+  (millerDescribed M.carrier).spec (empty_mem _)
 
-/-- The specification of the length-`ω₂` Miller iteration. -/
-def millerIterSpec : CSIterSpec M (aleph2In M.carrier) where
-  κ_mem := aleph2In_mem
-  κ_ord := isOrdinal_aleph2In
-  stageB := fun _ ↦ laverNiceB M.carrier
-  stageQP := fun _ ↦ millerStageQP M.carrier
-  stageQle := fun _ ↦ millerStageQle M.carrier
-  stageQone := fun _ _ _ ↦ check ∅ (finSeqs ZFSet.omega)
-  stageB_mem := fun _ _ _ _ ↦ laverNiceB_mem
-  stageQP_mem := fun _ _ _ _ ↦ millerStageQP_mem
-  stageQle_mem := fun _ _ _ _ ↦ millerStageQle_mem
-  stageQone_mem := fun _ _ _ _ _ _ ↦ check_mem (empty_mem _) (finSeqs_mem_of_mem omega_mem)
-  stageB_def := (definable_laverNiceB M.carrier).reindex (· + 1)
-  stageQP_def := (definable_millerStageQP M.carrier).reindex (· + 1)
-  stageQle_def := (definable_millerStageQle M.carrier).reindex (· + 1)
-  stage_forced := fun _ _ P ho ↦ ⟨millerStageForced M P ho, rfl, rfl, rfl, rfl⟩
-
-/-- The length-`ω₂` countable-support Miller iteration. -/
+/-- The poset of the countable support iteration of Miller forcing of length `ω₂`. -/
 def millerIterPoset : ForcingPoset M.carrier :=
   csIterPoset M (millerIterSpec M) (ZFSet.mem_insert _ _)
 
-/-- Every iterand evaluates to Miller forcing in the preceding extension. -/
+/-- Every iterand is Miller forcing of the preceding extension. -/
 theorem millerIterStageQ_eval {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (millerIterSpec M) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    (csIterStageQ M (millerIterSpec M) hγ).eval hK = millerPoset (M.extend _ hK).carrier := by
-  let P := csIterPoset M (millerIterSpec M) (ZFSet.mem_insert_of_mem _ hγ)
-  let Q := csIterStageQ M (millerIterSpec M) hγ
-  have hp : (Q.eval hK).P = millerP (M.extend P hK).carrier := by
-    rw [Q.eval_P hK, csIterStageQ_QP]
-    exact val_millerStageQP M P rfl hK
-  have hl : (Q.eval hK).le = millerLe (M.extend P hK).carrier := by
-    rw [Q.eval_le hK, csIterStageQ_Qle]
-    exact val_millerStageQle M P rfl hK
-  have ho : (Q.eval hK).one = finSeqs ZFSet.omega := by
-    rw [Q.eval_one hK, csIterStageQ_Qone]
-    exact val_check (show (∅ : ZFSet.{u}) ∈ K from hK.one_mem) _
-  change Q.eval hK = _
-  cases h : Q.eval hK
-  simp only [h] at hp hl ho
-  subst hp hl ho
-  rfl
+    (csIterStageQ M (millerIterSpec M) hγ).eval hK = millerPoset (M.extend _ hK).carrier :=
+  (millerDescribed M.carrier).stage_eval_eq _ hγ hK
 
 end TopologyByExample.Forcing

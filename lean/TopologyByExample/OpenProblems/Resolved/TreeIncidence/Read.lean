@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-import TopologyByExample.Forcing.SouslinExtension.Basic
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
+public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
 
 /-!
 # Reading the lifted relation in every generic through the root
@@ -28,7 +29,7 @@ open CoherentTree
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "P" => b3SouslinTreePoset S hS hT
+local notation "P" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
 /-- Ground data for a column name. Along any branch through the root a
@@ -117,6 +118,6 @@ theorem exists_system {G : Set Z} (hg : IsGeneric P G)
   obtain ⟨p, hp, hpe⟩ := (hread _ hh _ hmem).mp hA
   obtain ⟨q, hq, hqt, hqp⟩ := hh.directed ht hp
   exact ⟨hsa, htb, _, _, rfl, _, _, rfl, hcomp, q, hh.subset hq,
-    ((souslinTreePoset_le_iff N hS hT).mp hqt).2.2, A, hac, hmono p q _ hqp hpe, haA⟩
+    ((souslinTreePoset_le_iff hS hT).mp hqt).2.2, A, hac, hmono p q _ hqp hpe, haA⟩
 
 end TopologyByExample.Forcing.Incidence

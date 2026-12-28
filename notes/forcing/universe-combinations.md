@@ -1,37 +1,31 @@
 # Which combinations of the thirteen properties occur?
 
-23 December 2026
-
 This continues [Topological properties of a universe](universe-properties.md). Thirteen of
 the properties chosen there have exact set-theoretic translations, and the known implications
-leave 101 assignments. The task is to find universes realising them.
+leave 101 assignments. This note gives a universe for each of them.
 
-**Lean proves that 93 of the 101 occur.** The table also gives informal arguments,
-not verified by Lean, for the other eight.
-The [eight further constructions](eight-models/README.md) are informal forcing
-arguments for the six assignments of cell 2 and the two of cell 6 with an
-uncountable $Q$-set.
+**Lean proves that all 101 occur.**
 
-Nine of the library models were added for this note. Models 9a to 9e add
+Among the library models, 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
 [raise the power of $\aleph_1$](#raising-the-power-of-aleph_1).
 
-**Lean proves complete assignments, with all thirteen values, for the entries with a `lean` field in the
-[data file](universe-combinations.yaml).** The theorems are called
-`realised_…`, most of them in the files `Realised*.lean` of
-[`Forcing/Universe`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean), and
-`tools/universe_properties.py coverage` checks that they match the table. Everything else new here is an
-ordinary mathematical argument or a citation, not a Lean proof. The
+**The theorem for each entry is named in the [data file](universe-combinations.yaml).** The theorems are called
+`realised_…`, and many of them are in the files `Realised*.lean` of
+[`Forcing/Universe`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean).
+`uv run python -m topology_by_example.universes coverage` checks that they match the table. One theorem,
+`UniverseProfile.realised_iff` in
+[`Rows/Table`](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Rows/Table.lean), says that the realised
+assignments are exactly the 101 of its list. The arguments below are the mathematics behind these theorems. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
 **What these theorems say.** Each states, without any hypothesis, that some countable transitive
 model of ZFC has all thirteen given values
 ([definitions](../../lean/TopologyByExample/Forcing/Universe/Properties.lean)). Two points need care.
 
-* The values are those of the set-theoretic translations, read inside the model. Not every
-  translation is itself proved in Lean. The parts of X, Z, Co, O and Pa which rest on ordinary arguments
-  or citations are listed in the [previous note](universe-properties.md#thirteen-properties-with-exact-translations).
-  In Lean the property for Pa is about closed partitions of Cantor space, not of $[0,1]$. The two are equivalent by a
+* The values are those of the set-theoretic translations, read inside the model. The translations are
+  [proved in Lean](universe-properties.md#thirteen-properties-with-exact-translations) as well, except for part of
+  the one for Pa. In Lean the property for Pa is about closed partitions of Cantor space, not of $[0,1]$. The two are equivalent by a
   theorem of Miller, which the library
   [cites but does not prove](../../content/axioms/interval-aleph-one-closed-partition.md).
 * Lean's logic proves that countable transitive models of ZFC exist, which ZFC does not prove if it is consistent. So
@@ -59,17 +53,17 @@ three possible rows for cardinal arithmetic:
 * **$Q$**, where there is an uncountable $Q$-set, and hence $2^{\aleph_1}=\mathfrak c$.
 
 Each may come with a Souslin tree (T) or without one (S, for Souslin's hypothesis).
-An entry names a model. A dagger marks an [informal construction](eight-models/README.md).
+An entry names a model.
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
-| 2 | > | > | > | 1 | > | not Borel | capture † | capture, mixed † | collapse of power T † | collapse of power S † | capture, coding † | capture, coding, trees † |
+| 2 | > | > | > | 1 | > | not Borel | capture | capture, mixed | collapse of power T | collapse of power S | capture, coding | capture, coding, trees |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
-| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | capture, coding, signs † | capture, coding, trees, signs † |
+| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | one random real over 2 $Q$ T | capture, coding, trees, signs |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | measured, Laver | the same, trees |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
@@ -698,7 +692,11 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## Eight models for cells 2 and 6
 
-Nothing in this section is verified by Lean.
+The Lean proofs cover the [four models with a Souslin tree](../../lean/TopologyByExample/Forcing/Capture/Models/Trees.lean),
+[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/Capture/Mixed/Final/Models.lean),
+[2 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/QSetNoTree.lean)
+and [6 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/SignedNoTree.lean).
+The [formalisation notes](eight-models/lean.md) say where each written argument is in Lean.
 The [constructions and arguments](eight-models/README.md) give an uncountable
 strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 One can have an uncountable $Q$-set at the same time, even with
@@ -786,9 +784,9 @@ powers of $U$.
   Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
 
-The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
+The [data file](universe-combinations.yaml) lists every entry. `uv run python -m topology_by_example.universes
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
-is counted twice, computes how many more the partial results must add, and that all library models are placed consistently with their known values.
+is counted twice, and that all library models are placed consistently with their known values.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-public import TopologyByExample.Forcing.CohenSymmetry.Traces
+public import TopologyByExample.Forcing.CohenSymmetry.Matrix
 
 /-!
 # Finite tests of a matrix of nice names
@@ -47,7 +46,7 @@ def Decides (P F : ZFSet.{u}) (T : Set (ZFSet.{u} × ZFSet.{u})) (r : ZFSet.{u})
 /-- A finite selection of ground entries can be coded in the ground model. -/
 theorem Test.code (h : Test J C T) (hj : J ∈ M) (hc : C ∈ M) :
     ∃ t ∈ M, ∀ i c, ZFSet.pair i c ∈ t ↔ (i, c) ∈ T := by
-  obtain ⟨t, ht, _, hm⟩ := realise_finite (M := M)
+  obtain ⟨t, ht, _, hm⟩ := exists_isFiniteIn_of_finite (M := M)
     (h.finite.image (fun x ↦ ZFSet.pair x.1 x.2)) (by
       rintro _ ⟨x, hx, rfl⟩
       exact pair_mem (trans hj (h.valid _ hx).1) (trans hc (h.valid _ hx).2))

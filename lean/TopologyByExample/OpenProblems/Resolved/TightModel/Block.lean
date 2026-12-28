@@ -72,19 +72,19 @@ theorem mem_changes (hv : v ∈ B.T) (hd : d ∈ B.T) (hy : y ∈ B.T) (hle : do
   exact h
 
 /-- Pairs of a pattern and a label long enough to distinguish its translations. -/
-def lengths := ZFSet.sep (fun x ↦ ∃ u ∈ b3FinSubsetsIn V B.T, ∃ s ∈ B.T, x = ZFSet.pair u s ∧
+def lengths := ZFSet.sep (fun x ↦ ∃ u ∈ finSubsetsIn V B.T, ∃ s ∈ B.T, x = ZFSet.pair u s ∧
   ∀ v ∈ u, ∀ j ∈ aleph1In V, j ∈ dom v → j ∈ dom s)
-    (ZFSet.prod (b3FinSubsetsIn V B.T) B.T)
+    (ZFSet.prod (finSubsetsIn V B.T) B.T)
 
 /-- The length comparison table belongs to the ground model. -/
 theorem lengths_mem : B.lengths ∈ V := by
   have ht := B.tree
-  have hu := b3FinSubsetsIn_mem ht
+  have hu := finSubsetsIn_mem ht
   have ho : aleph1In V ∈ V := aleph1In_mem
   exact sep_mem_of_definable (by zfdef) (prod_mem hu ht)
 
 /-- Reading the length comparison table. -/
-theorem mem_lengths (hu : u ∈ b3FinSubsetsIn V B.T) (hs : s ∈ B.T) :
+theorem mem_lengths (hu : u ∈ finSubsetsIn V B.T) (hs : s ∈ B.T) :
     ZFSet.pair u s ∈ B.lengths ↔ Fits u s := by
   refine ⟨fun h ↦ ?_, fun h ↦ ZFSet.mem_sep.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨hu, hs⟩, u, hu, s, hs, rfl, fun v hv _ _ ↦ @h v hv _⟩⟩

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Tower
-public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.Mathias.Pieces
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Mathias.Fusion
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -30,6 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias TreePoset
+open Iterand (checkN mem_checkN checkN_mem)
 
 /-- The graph of the function which gives the canonical names of finite sequences. -/
 def checkGraph : ZFSet.{u} :=
@@ -127,12 +129,7 @@ theorem pure_stageOn : PureFormula (StageOn.{u}) := by
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {E g ξ n A T H : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}}
 
-private theorem right_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ N) :
-    b ∈ N := by
-  have h2 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact trans (trans h h2) (by simp)
-
-private theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4 : ρ 4 = checkGraph)
+theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4 : ρ 4 = checkGraph)
     (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) : ValueOn N ρ ξ n ↔ Value g ξ n := by
   unfold ValueOn Value
   rw [h2, h4, h7, h10]
@@ -151,7 +148,7 @@ private theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4
   · rintro ⟨σ, -, h, h'⟩
     exact ⟨σ, h, (key σ).mp h'⟩
   · rintro ⟨σ, h, h'⟩
-    exact ⟨σ, right_mem (trans (trans hg hp) h), h, (key σ).mpr h'⟩
+    exact ⟨σ, oca_snd_mem_of_pair_mem (trans (trans hg hp) h), h, (key σ).mpr h'⟩
 
 private theorem towerOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
     (h4 : ρ 4 = checkGraph) (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) :
@@ -161,7 +158,7 @@ private theorem towerOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3
   rw [h3, h7, h10]
   refine or_congr Iff.rfl (exists_congr fun ξ ↦ and_congr_right fun _ ↦ and_congr ?_ ?_)
   · exact exists_congr fun p ↦ and_congr_right fun hp ↦ ⟨fun ⟨σ, _, h⟩ ↦ ⟨σ, h⟩, fun ⟨σ, h⟩ ↦
-      ⟨σ, right_mem (trans (trans hg hp) h), h⟩⟩
+      ⟨σ, oca_snd_mem_of_pair_mem (trans (trans hg hp) h), h⟩⟩
   · constructor
     · rintro ⟨h1, h2, h3⟩
       exact ZFSet.ext fun n ↦ ⟨fun hn ↦ ZFSet.mem_sep.mpr ⟨h1 hn, h2 n hn⟩, fun hn ↦
@@ -223,7 +220,7 @@ theorem definable_coordSet (hg : g ∈ N) : Definable2 N fun ξ T ↦ T = coordS
     exact ⟨ZFSet.sep_subset, fun n hn ↦ (ZFSet.mem_sep.mp hn).2, fun n hn h ↦
       ZFSet.mem_sep.mpr ⟨hn, h⟩⟩
 
-private theorem posOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
+theorem posOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
     (h4 : ρ 4 = checkGraph) (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) (hA : A ∈ N) :
     PosOn N ρ A ↔ A ∈ positive N (tower N E g) := by
   unfold PosOn
@@ -251,7 +248,7 @@ private theorem succ_iff {n : ℕ} {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) :
     obtain ⟨y, hy, rfl⟩ := mem_zfNat_nat_iff.mp hy
     exact zfNat_subset_iff.mpr (by omega)
 
-private theorem selOn_iff (hH : H ∈ N) : SelOn N ZFSet.omega H ↔ Coideal N H := by
+theorem selOn_iff (hH : H ∈ N) : SelOn N ZFSet.omega H ↔ Coideal N H := by
   constructor
   · rintro ⟨h1, h2, h3, h4, h5⟩
     refine ⟨hH, h1, h2, h3, fun A hA B hB ↦ ?_, fun f hf hff hd ↦ ?_⟩
@@ -299,25 +296,24 @@ open Classical in
 /-- Mathias forcing relative to the coideal of a family if this is selective, and Mathias forcing
 otherwise. -/
 def stepPoset (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : ForcingPoset N :=
-  if h : Coideal N (positive N T) then towerPoset h else mathiasPoset N
+  if h : Coideal N (positive N T) then coidealPoset h else mathiasPoset N
 
 /-- The forcing for a selective coideal. -/
-theorem stepPoset_pos (h : Coideal N (positive N T)) : stepPoset N T = towerPoset h :=
+theorem stepPoset_pos (h : Coideal N (positive N T)) : stepPoset N T = coidealPoset h :=
   dite_eq_left h
 
 /-- The forcing for a coideal which is not selective. -/
 theorem stepPoset_neg (h : ¬ Coideal N (positive N T)) : stepPoset N T = mathiasPoset N :=
   dite_eq_right h
 
-/-- A property of both kinds of forcings holds for the forcing of a stage. -/
+/-- A property of the forcings for all selective coideals holds for the forcing of a stage. -/
 theorem stepPoset_cases {Φ : ForcingPoset N → Prop}
-    (h1 : ∀ H (h : Coideal N H), Φ (towerPoset h)) (h2 : Φ (mathiasPoset N)) :
-    Φ (stepPoset N T) := by
+    (h1 : ∀ H (h : Coideal N H), Φ (coidealPoset h)) : Φ (stepPoset N T) := by
   by_cases h : Coideal N (positive N T)
   · exact stepPoset_pos h ▸ h1 _ h
-  · exact stepPoset_neg h ▸ h2
+  · exact (stepPoset_neg h).trans coidealPoset_parts.symm ▸ h1 _ coideal_parts
 
-private theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
+theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
     (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E) (h4 : ρ 4 = checkGraph)
     (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) :
     StageOn N ρ ↔ (stepPoset N (tower N E g)).Le (ρ 0) (ρ 1) := by
@@ -359,11 +355,11 @@ private theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
       rwa [show SelOn N (ρ 7) _ ↔ _ from h7 ▸ selOn_iff hpos]
   rw [hst]
   by_cases h : Coideal N (positive N (tower N E g))
-  · rw [stepPoset_pos h, towerPoset_le, h2, h7]
+  · rw [stepPoset_pos h, coidealPoset_le, h2, h7]
     have ho : ∀ A ∈ positive N (tower N E g), A ⊆ ZFSet.omega := fun A hA ↦ (h.inf A hA).1
     simp only [h, true_imp_iff, hCodeOn_iff ho (hρ 0), hCodeOn_iff ho (hρ 1)]
     rw [and_assoc]
-    exact and_congr (mem_towerP h).symm (and_congr (mem_towerP h).symm Iff.rfl)
+    exact and_congr (mem_coidealP h).symm (and_congr (mem_coidealP h).symm Iff.rfl)
   · rw [stepPoset_neg h]
     simp only [h, false_imp_iff, true_and]
 
@@ -382,15 +378,12 @@ theorem consts_mem (hE : E ∈ N) (i : ℕ) : consts E i ∈ N := by
 
 /-- The conditions are sets of finite sequences. -/
 theorem stepPoset_subset : ∀ p ∈ (stepPoset N T).P, p ⊆ finSeqs ZFSet.omega :=
-  stepPoset_cases (Φ := fun Q ↦ ∀ p ∈ Q.P, p ⊆ finSeqs ZFSet.omega)
-    (fun H h p hp ↦ by
-      obtain ⟨s, A, -, rfl⟩ := (mem_towerP h).mp hp
-      exact ZFSet.sep_subset) fun p hp ↦ by
-      obtain ⟨s, A, -, rfl⟩ := mem_mathiasP.mp hp
-      exact ZFSet.sep_subset
+  stepPoset_cases (Φ := fun Q ↦ ∀ p ∈ Q.P, p ⊆ finSeqs ZFSet.omega) fun H h p hp ↦ by
+    obtain ⟨s, A, -, rfl⟩ := (mem_coidealP h).mp hp
+    exact ZFSet.sep_subset
 
 /-- The forcings which prolong the tower, as posets given by a formula. -/
-def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQSet.Described M where
+def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : Iterand.Described M where
   form := StageOn
   par := consts E
   X := finSeqs ZFSet.omega
@@ -402,14 +395,14 @@ def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQS
   one_subset := ZFSet.sep_subset
   poset := fun N _ _ _ g _ _ ↦ stepPoset N (tower N E g)
   poset_one := fun N _ _ _ _ _ _ ↦
-    stepPoset_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) (fun _ _ ↦ rfl) rfl
+    stepPoset_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) fun _ _ ↦ rfl
   poset_subset := fun _ _ _ _ _ _ _ ↦ stepPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
-    refine stageOn_iff (ρ := BoundedQSet.assign (consts E) c g σ τ) (fun i ↦ ?_) hg rfl rfl
+    refine stageOn_iff (ρ := Iterand.assign (consts E) c g σ τ) (fun i ↦ ?_) hg rfl rfl
       rfl rfl rfl
     have h (i) : consts E i ∈ N := consts_mem (hN hE) i
-    unfold BoundedQSet.assign
+    unfold Iterand.assign
     split
-    exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+    exacts [hσ, hτ, hc, hg, h _]
 
 end TopologyByExample.Forcing.CreatureTower

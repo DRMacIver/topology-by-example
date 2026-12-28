@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Sentence
-public import TopologyByExample.Forcing.Layer014
 
 /-!
 # Generic extensions satisfy the ladder principle

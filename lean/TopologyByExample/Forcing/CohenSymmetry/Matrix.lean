@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Numbering
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # The incidence and bit tables of a nice matrix name
@@ -55,7 +56,7 @@ theorem hit_iff {B : ZFSet.{u}} (hf : ZFSet.IsFunc (ZFSet.prod κ D) B F) (hi : 
   constructor
   · rintro ⟨A, _, h, ha⟩
     rwa [apply_eq_of_mem (isFunction_of_isFunc hf) h]
-  have hg := graph hf (ZFSet.pair_mem_prod.mpr ⟨hi, hd⟩)
+  have hg := pair_apply_mem_of_isFunc hf (ZFSet.pair_mem_prod.mpr ⟨hi, hd⟩)
   exact fun h ↦ ⟨_, mem_ran.mpr ⟨_, hg⟩, hg, h⟩
 
 /-- A witness for an entry occurs among the witnesses of its row. -/

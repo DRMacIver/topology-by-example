@@ -49,29 +49,26 @@ theorem bound_mem (ht : t ∈ B.T) : B.bound t ∈ V := by
 
 /-- The witness of a bound can be read on a generic branch. -/
 theorem branch_cover (hp : p ∈ B.poset.P) {H : Set ZFSet.{u}}
-    (hh : IsGeneric (b3SouslinTreePoset B.T B.tree B.souslin) H) :
-    ∃ d ∈ H, ∃ e ∈ b3FinSubsetsIn V (aleph1In V), B.Covered p d e := by
+    (hh : IsGeneric (souslinTreePoset B.T B.tree B.souslin) H) :
+    ∃ d ∈ H, ∃ e ∈ finSubsetsIn V (aleph1In V), B.Covered p d e := by
   have ht := B.tree
   have ho : aleph1In V ∈ V := aleph1In_mem
-  have hf := b3FinSubsetsIn_mem ho
+  have hf := finSubsetsIn_mem ho
   have ha := B.graph
   have hx := B.points
   have hv := trans B.poset.P_mem hp
-  let P (d : ZFSet.{u}) := ∃ e ∈ b3FinSubsetsIn V (aleph1In V), B.Covered p d e
+  let P (d : ZFSet.{u}) := ∃ e ∈ finSubsetsIn V (aleph1In V), B.Covered p d e
   have hd : Definable1 V P := by unfold P Covered Match; zfdef
   obtain ⟨d, hg, h, -⟩ := hh.meets_definable_denseBelow hh.one_mem hd (by
     intro s hs _
     obtain ⟨d, hd, hsd, h⟩ := B.small hp _ hs
-    refine ⟨d, hd, ?_, h⟩
-    change ZFSet.pair d s ∈ ZFSet.sep (fun pr ↦ ∃ x ∈ B.T, ∃ y ∈ B.T,
-      pr = ZFSet.pair x y ∧ y ⊆ x) (ZFSet.prod B.T B.T)
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hd, hs⟩, d, hd, s, hs, rfl, hsd⟩)
+    exact ⟨d, hd, (souslinTreePoset_le_iff _ _).mpr ⟨hd, hs, hsd⟩, h⟩)
   exact ⟨d, hg, h⟩
 
 variable {M : CTM.{u}} (C : BranchLadder M.carrier) {G : Set ZFSet.{u}}
   (hg : IsGeneric C.poset G)
   {H : Set ZFSet.{u}}
-  (hh : IsGeneric (b3SouslinTreePoset C.T (C.tree_mem hg) (C.souslin_extension hg)) H)
+  (hh : IsGeneric (souslinTreePoset C.T (C.tree_mem hg) (C.souslin_extension hg)) H)
 
 include hh
 
@@ -108,7 +105,7 @@ theorem initial (hδ : δ ∈ aleph1In M.carrier) :
     fun _ h ↦ subset_genericExtension _ hh.one_mem (subset_genericExtension C.poset hg.one_mem h)
   have hδ' : δ ∈ aleph1In N.carrier := by
     unfold N
-    rw [ccc_aleph1In_eq _ _ (b3SouslinTreePoset_hasCCC _ _ _) hh,
+    rw [ccc_aleph1In_eq _ _ (souslinTreePoset_hasCCC _ _ _) hh,
       proper_preserves_aleph1 M C.poset C.proper hg]
     exact hδ
   have ht := trace_mem hh (hle aleph1In_mem)

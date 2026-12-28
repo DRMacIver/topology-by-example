@@ -13,12 +13,31 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   once. The output is a search result relative to known hypotheses and witnesses.
   `--format json` includes the SAT cores, source pages, all matching spaces and bounds on
   the number of examples needed. See [the comparison](../../notes/forcing/topological-extremes.md).
-- `universe_properties.py` handles the candidate topological properties of universes. `check` compares
-  the [classification](../../notes/forcing/universe-properties.yaml) with the undecided ledger entries that
-  have a consistency result, `table` evaluates the properties in the forcing models, and `count` gives the
-  assignments to the exactly translated ones that the recorded implications allow. `coverage` checks which of these are
-  [realised by known models](../../notes/forcing/universe-combinations.md). See
-  [the note](../../notes/forcing/universe-properties.md).
+- `python -m topology_by_example.universes` counts and compares combinations of properties of
+  universes of set theory, from the [classification](../../notes/forcing/universe-properties.yaml), the
+  [principles](../../notes/forcing/universe-principles.yaml) and the
+  [Lean theorems behind the rules](../../notes/forcing/universe-theorems.yaml). It never lists the
+  combinations: exact numbers come from the projected model counter and single questions from a SAT
+  solver. `--level lean` keeps to rules and models with a Lean theorem.
+  - `count`, `remaining`, `undecided`, `targets`, `models`, `unproved` and `definitions` say what the rules
+    allow, what the models realise and what is missing. See [the note](../../notes/forcing/universe-properties.md).
+  - `coverage` checks that every allowed combination of the exact properties is
+    [realised by a named theorem](../../notes/forcing/universe-combinations.md). After a Lean build,
+    `python -m topology_by_example.catalogue universe-profiles` has the kernel compare each theorem with its
+    combination. `table` shows the registered forcing models.
+  - `check` compares the classification with the undecided ledger entries that have a consistency result,
+    lists the entries which still wait for a class with the date on which they were listed, and compares the
+    `kind` of each rule with the theorems. A rule is `lean` exactly if it follows from the named theorems,
+    which the tests also check.
+  - `implications` checks all [signed implications](../../notes/forcing/universe-implications.md) between
+    the 27 properties. Use `--level lean` for single-model witnesses, `--further` to restrict both ends to
+    the fourteen further properties, `--csv` for rule sets and witnesses in both directions of
+    contraposition, and `--triples`, `--triple-table` or `--triple-gaps` for three properties.
+  - `functions` searches for [Boolean equations](../../notes/forcing/universe-functions.md) between these
+    properties. It requires a joint witness for each permitted input by default. Use `--csv` for individual
+    witnesses, `--informative` to allow gaps with forced answers, `--include-partial` to enumerate possible
+    answers in the gaps, and `--joint lean` or `--joint paper` to find the largest groups that fit the same
+    model records together.
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.

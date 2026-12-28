@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import Mathlib.Data.Finset.Card
-import TopologyByExample.Forcing.PartitionTight.Row
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import Mathlib.Data.Finset.Dedup
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Numbers of elements in arithmetical definitions
@@ -143,7 +143,7 @@ theorem exists_finRel {R : ℕ → ℕ → Set ℕ → Prop} (hf : ∀ {j n S}, 
     have hl : {d : ℕ | zfNat.{u} d ∈ O} = {d | d ∈ hfin.toFinset.toList} := Set.ext fun d ↦ by simp
     have hO : O ∈ M := by
       have h2 := hfin.image zfNat.{u}
-      obtain ⟨y, hy, h3⟩ := finite_mem (V := M) h2 (Set.image_subset_iff.mpr fun n _ ↦ nat_mem n)
+      obtain ⟨y, hy, h3⟩ := finite_mem (V := M) h2 (Set.image_subset_iff.mpr fun n _ ↦ zfNat_mem n)
       convert hy using 1
       refine ZFSet.ext fun z ↦ (Iff.trans ?_ (h3 z).symm)
       refine ⟨fun hz ↦ ?_, fun ⟨d, hd, he⟩ ↦ he ▸ hd⟩

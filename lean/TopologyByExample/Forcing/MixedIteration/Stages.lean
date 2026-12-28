@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Filling families in finite-support iterations
@@ -42,19 +43,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
       ∀ v ∈ n, ∃ ξ ∈ aleph1In M, ∃ p ∈ fsDomain M α, ∃ η ∈ aleph1In M,
         ZFSet.pair ξ (ZFSet.pair p η) ∈ W ∧ Val f ξ n v ∧ ZFSet.pair r p ∈ l ∧
           FSNameMem (fsDomain M α) l F r ζ η
-
-/-- An uncountable set of countable ordinals is unbounded. -/
-theorem exists_mem_of_not_countable {U : ZFSet.{u}} (hU : U ∈ M) (hs : U ⊆ aleph1In M)
-    (hu : ¬ IsCountableIn M U) {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) : ∃ ξ ∈ U, γ ∈ ξ := by
-  by_contra! h
-  have hs1 : insert γ γ ∈ aleph1In M := isLimitOrdinal_aleph1In.2.2 γ hγ
-  refine hu (isCountableIn_of_subset hU (trans aleph1In_mem hs1) (fun ξ hξ ↦ ?_)
-    (isCountableIn_of_mem_aleph1In hs1))
-  rcases (isOrdinal_aleph1In.mem (hs hξ)).mem_trichotomous (isOrdinal_aleph1In.mem hγ) with
-    h1 | rfl | h1
-  · exact ZFSet.mem_insert_of_mem _ h1
-  · exact ZFSet.mem_insert _ _
-  · exact (h ξ hξ h1).elim
 
 variable {book α β f : ZFSet.{u}}
 
@@ -205,7 +193,7 @@ private theorem definable_eq_restrict (hβ : β ∈ M) (i j : ℕ) :
 
 include hb hbf in
 /-- The initial stage is filling. -/
-private theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (aleph2In M))
+theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (aleph2In M))
     (h : Fills M (aleph1In M) f) :
     FillsRel M (aleph1In M) f (fsDomain M ∅) (fsIterLe M book ∅) := by
   intro W hW hWs hu k hk
@@ -229,9 +217,8 @@ private theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (a
   rw [hp0]
   exact (fsIterPoset M book hb hbf ∅ h0).le_refl ∅ (fsIterPoset M book hb hbf ∅ h0).one_mem_P
 
-include hb hbf in
 /-- A successor stage is filling if the two-step iteration with an admissible iterand is. -/
-private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
+theorem fillsRel_succ (hβ : β ∈ aleph2In M)
     (ih : FillsRel M (aleph1In M) f (fsDomain M β) (fsIterLe M book β))
     (hs : FSStageGood M β (fsIterLe M book β) (apply book β) →
       StageFills M f β (fsIterLe M book β) (apply book β)) :
@@ -241,11 +228,6 @@ private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
   have hαM : insert β β ∈ M := insert_mem hβM hβM
   have hα2 : insert β β ∈ aleph2In M := succ_mem_aleph2In hβ
   have hsub : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hle : ∀ {q p}, q ∈ fsDomain M (insert β β) → p ∈ fsDomain M (insert β β) →
-      ZFSet.pair q p ∈ fsIterLe M book (aleph2In M) →
-      ZFSet.pair q p ∈ fsIterLe M book (insert β β) := fun hq hp h ↦
-    (fsIter_le_iff_of_mem (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hα2)
-      (isOrdinal_aleph2In.isTransitive _ hα2) hq hp).mp h
   have hPβ := fsDomain_mem (M := M) hβM
   have hPα := fsDomain_mem (M := M) hαM
   have h1 := aleph1In_mem (M := M)
@@ -275,13 +257,13 @@ private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
         · exact ⟨ξ, hξ, _, hq, ∅, h01, hγξ, pair_mem_pairSep.mpr ⟨hξ,
             ZFSet.pair_mem_prod.mpr ⟨hq, h01⟩, p, hp, hpW, _, hq, ∅, h01, rfl, rfl,
             fun y _ hy ↦ (hd (mem_dom.mpr ⟨y, hy⟩)).elim⟩⟩) k hk
-    obtain ⟨hq, hql⟩ := fsIter_succ_extend_le (book := book) hβ hr hζ
+    obtain ⟨hq, -, hql⟩ := fsIter_insert_spec (book := book) hβ hr hζ
     refine ⟨n, hn, hkn, _, hq, fun v hvn ↦ ?_⟩
     obtain ⟨ξ, hξ, _, -, η, -, hW', hval, hrp, hname⟩ := hv v hvn
     obtain ⟨-, -, p, hp, hpW, q, -, η', -, he, hqp, hη⟩ := pair_mem_pairSep.mp hW'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     subst hqp
-    refine ⟨ξ, hξ, p, hp, hpW, hval, hle hq hp (hql p hp hrp fun hd ↦ ?_)⟩
+    refine ⟨ξ, hξ, p, hp, hpW, hval, hql p hp hrp fun _ hd ↦ ?_⟩
     have hpf := ((mem_fsDomain hαM).mp hp).2.2.1
     have hpa := pair_apply_mem hpf hd
     rw [hη _ (ZFSet.pair_mem_prod.mp (((mem_fsDomain hαM).mp hp).2.1 hpa)).2 hpa]
@@ -296,52 +278,15 @@ private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
         obtain ⟨ξ, hξ, p, hp, hγξ, hpW⟩ := hu γ hγ
         have hq := restrict_mem_fsDomain hαM hβM hsub hp
         exact ⟨ξ, hξ, _, hq, hγξ, pair_mem_pairSep.mpr ⟨hξ, hq, p, hp, hpW, rfl⟩⟩) k hk
-    let q := insert (ZFSet.pair β ∅) r
-    obtain ⟨hq, -⟩ := fsIter_succ_extend_le (book := book) hβ hr h01
-    have hαs := isOrdinal_aleph2In.isTransitive _ hα2
-    have hrq : ZFSet.pair (restrict q β) r ∈ fsIterLe M book β := by
-      have : restrict q β = r := by
-        ext z
-        rw [mem_restrict]
-        refine ⟨fun ⟨hz, γ, hγ, y, he⟩ ↦ (ZFSet.mem_insert_iff.mp hz).resolve_left fun h ↦ ?_,
-          fun hz ↦ ⟨ZFSet.mem_insert_of_mem _ hz, ?_⟩⟩
-        · exact ZFSet.mem_irrefl β ((ZFSet.pair_inj.mp (he.symm.trans h)).1 ▸ hγ)
-        · obtain ⟨γ, hγ, y, -, he⟩ := ZFSet.mem_prod.mp (((mem_fsDomain hβM).mp hr).2.1 hz)
-          exact ⟨γ, hγ, y, he⟩
-      rw [this]
-      exact (fsIterPoset M book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)).le_refl r hr
-    refine ⟨n, hn, hkn, q, hq, fun v hvn ↦ ?_⟩
+    obtain ⟨hq, -, hql⟩ := fsIter_insert_spec (book := book) hβ hr h01
+    refine ⟨n, hn, hkn, _, hq, fun v hvn ↦ ?_⟩
     obtain ⟨ξ, hξ, _, -, hW', hval, hrp⟩ := hv v hvn
     obtain ⟨-, -, p, hp, hpW, rfl⟩ := pair_mem_pairSep.mp hW'
-    refine ⟨ξ, hξ, p, hp, hpW, hval, ?_⟩
-    have hqp := (fsIterPoset M book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)).le_trans hrq hrp
-    obtain ⟨-, -, hd, hc⟩ := (mem_fsIterLe_iff (isOrdinal_aleph2In.isTransitive _ hβ) hβM).mp hqp
-    have hqf := ((mem_fsDomain hαM).mp hq).2.2.1
-    have hpf := ((mem_fsDomain hαM).mp hp).2.2.1
-    refine (mem_fsIterLe_iff hαs hαM).mpr ⟨hq, hp, fun γ hγ ↦ ?_, fun γ hγ hgood ↦ ?_⟩
-    · obtain ⟨y, hy⟩ := mem_dom.mp hγ
-      rcases ZFSet.mem_insert_iff.mp (ZFSet.pair_mem_prod.mp
-        (((mem_fsDomain hαM).mp hp).2.1 hy)).1 with rfl | hγβ
-      · exact mem_dom.mpr ⟨∅, ZFSet.mem_insert _ _⟩
-      · obtain ⟨z, hz⟩ := mem_dom.mp (hd (mem_dom.mpr
-          ⟨y, mem_restrict.mpr ⟨hy, γ, hγβ, y, rfl⟩⟩))
-        exact mem_dom.mpr ⟨z, (mem_restrict.mp hz).1⟩
-    · obtain ⟨y, hy⟩ := mem_dom.mp hγ
-      rcases ZFSet.mem_insert_iff.mp (ZFSet.pair_mem_prod.mp
-        (((mem_fsDomain hαM).mp hp).2.1 hy)).1 with rfl | hγβ
-      · exact (hg hgood).elim
-      · have hy' := mem_restrict.mpr ⟨hy, γ, hγβ, y, rfl⟩
-        have hγd := mem_dom.mpr ⟨y, hy'⟩
-        obtain ⟨z, hz⟩ := mem_dom.mp (hd hγd)
-        have h1 := hc γ hγd hgood
-        rwa [restrict_restrict_of_subset ((isOrdinal_aleph2In.mem hβ).isTransitive _ hγβ),
-          apply_eq_of_mem (isFunction_restrict hqf) hz,
-          apply_eq_of_mem (isFunction_restrict hpf) hy',
-          ← apply_eq_of_mem hqf (mem_restrict.mp hz).1, ← apply_eq_of_mem hpf hy] at h1
+    exact ⟨ξ, hξ, p, hp, hpW, hval, hql p hp hrp fun h ↦ (hg h).elim⟩
 
 include hb hbf in
 /-- A limit stage is filling if all earlier stages are. -/
-private theorem fillsRel_limit (hf : IsFunction f)
+theorem fillsRel_limit (hf : IsFunction f)
     (hα : α ∈ insert (aleph2In M) (aleph2In M)) (h0 : α ≠ ∅) (hl : ∀ β ∈ α, insert β β ∈ α)
     (ih : ∀ β ∈ α, FillsRel M (aleph1In M) f (fsDomain M β) (fsIterLe M book β)) :
     FillsRel M (aleph1In M) f (fsDomain M α) (fsIterLe M book α) := by
@@ -358,7 +303,7 @@ private theorem fillsRel_limit (hf : IsFunction f)
       obtain ⟨ξ, hξ, p, hp, hγξ, h⟩ := hu γ hγ
       exact ⟨_, h, ξ, hξ, p, hp, rfl, hγξ⟩
   have hgi := isFunction_of_isFunc hgf
-  obtain ⟨d, hdM, hdf, hds⟩ := Singular.select_rel h1 (nsvFinSubsetsIn_mem hαM)
+  obtain ⟨d, hdM, hdf, hds⟩ := Singular.select_rel h1 (finSubsetsIn_mem hαM)
     (R := fun γ s ↦ ∃ x ∈ W, ZFSet.pair γ x ∈ g ∧ ∃ ξ ∈ aleph1In M, ∃ p ∈ fsDomain M α,
       x = ZFSet.pair ξ p ∧ dom p = s)
     ((DefinablePred.bex_const trans hW
@@ -369,7 +314,7 @@ private theorem fillsRel_limit (hf : IsFunction f)
       obtain ⟨x, hx, -⟩ := hgf.2 γ hγ
       obtain ⟨ξ, hξ, p, hp, rfl, -⟩ := hgs _ _ hx
       obtain ⟨hpM, hps, -, hpn⟩ := (mem_fsDomain hαM).mp hp
-      exact ⟨dom p, (mem_nsvFinSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
+      exact ⟨dom p, (mem_finSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hδ
         exact (ZFSet.pair_mem_prod.mp (hps hy)).1, hpn⟩, _,
         (ZFSet.pair_mem_prod.mp (hgf.1 hx)).2, hx, ξ, hξ, p, hp, rfl, rfl⟩
@@ -382,7 +327,7 @@ private theorem fillsRel_limit (hf : IsFunction f)
     exact he.symm
   obtain ⟨U, hU, hUs, hUc, r₀, hr₀, hr₀f, hr₀s, hΔ⟩ :=
     exists_uncountable_delta_subset h1 hαM hdM not_isCountableIn_aleph1In hdf
-  obtain ⟨β, hβ, hrβ⟩ := b3_exists_bound_fin_limit hαo h0 hl hr₀ hr₀s hr₀f
+  obtain ⟨β, hβ, hrβ⟩ := exists_bound_finite_subset_limit hαo h0 hl hr₀s hr₀f
   have hβM := trans hαM hβ
   have hβs : β ⊆ α := hαo.isTransitive _ hβ
   let R (ξ q : ZFSet.{u}) := ∃ γ ∈ U, ∃ x ∈ W, ZFSet.pair γ x ∈ g ∧ ∃ p ∈ fsDomain M α,
@@ -394,7 +339,7 @@ private theorem fillsRel_limit (hf : IsFunction f)
         (definable_eq_restrict hβM 4 0)))))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨n, hn, hkn, r, hr, hv⟩ := ih β hβ _ (pairSep_mem hR h1 (fsDomain_mem hβM))
     pairSep_subset (fun γ hγ ↦ by
-      obtain ⟨δ, hδ, hγδ⟩ := exists_mem_of_not_countable hU hUs hUc hγ
+      obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable_aleph1 hU hUs hUc _ hγ
       obtain ⟨x, hx, -⟩ := hgf.2 δ (hUs hδ)
       obtain ⟨ξ, hξ, p, hp, rfl, hδξ⟩ := hgs _ _ hx
       have hq := restrict_mem_fsDomain hαM hβM hβs hp
@@ -452,7 +397,7 @@ theorem fillsRel_fsIter (hf : IsFunction f) (h : Fills M (aleph1In M) f)
         · exact (ZFSet.mem_irrefl β (h ▸ hβ)).elim
         · exact (ZFSet.mem_irrefl α (hαo.isTransitive _ hβ h)).elim
     subst he
-    exact fillsRel_succ hb hbf hβ2 (ih β hβ (stage_mem hα hβ)) (hs β hβ2)
+    exact fillsRel_succ hβ2 (ih β hβ (stage_mem hα hβ)) (hs β hβ2)
 
 end Filling
 

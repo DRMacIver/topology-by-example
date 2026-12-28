@@ -5,10 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.RandomModel
-public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.Distributions.Uniform
-import all TopologyByExample.Forcing.Examples.RandomModel
+public import Mathlib.Probability.ProductMeasure
+public import TopologyByExample.Forcing.Random.Bounding
+public import TopologyByExample.Forcing.Random.BoundingTree
+public import TopologyByExample.Forcing.Random.ChainCondition
+public import TopologyByExample.Forcing.Random.Counting
+public import TopologyByExample.Forcing.Random.Definable
+public import TopologyByExample.Forcing.Random.Exhaustion
+public import TopologyByExample.Forcing.Random.FairCoin
+public import TopologyByExample.Forcing.Random.Levels
+public import TopologyByExample.Forcing.Random.Merge
+public import TopologyByExample.Forcing.Random.Model
+public import TopologyByExample.Forcing.Random.Poset
+public import TopologyByExample.Forcing.Random.Pullback
+public import TopologyByExample.Forcing.Random.Reals
+public import TopologyByExample.Forcing.Random.Supports
+public import TopologyByExample.Forcing.Random.TreeMeasure
 
 /-!
 # The product measure and binary trees
@@ -22,24 +35,13 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory Filter Topology
-
-/-- A fair coin. -/
-noncomputable def fairCoin : Measure Bool := Measure.uniformOfFinset Finset.univ
-
-instance : IsProbabilityMeasure fairCoin := ⟨by
-  rw [fairCoin, Measure.uniformOfFinset_apply]
-  simp [ENNReal.div_self]⟩
-
-private theorem fairCoin_singleton (b : Bool) : fairCoin {b} = 2⁻¹ := by
-  rw [fairCoin, Measure.uniformOfFinset_apply_singleton]
-  simp
 
 /-- Independent fair coins, one for each set. -/
 noncomputable def coinMeasure : Measure (ZFSet.{u} → Bool) :=
@@ -49,7 +51,7 @@ instance : IsProbabilityMeasure coinMeasure.{u} := by
   unfold coinMeasure
   infer_instance
 
-private theorem coinMeasure_word {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Function.Injective a)
+theorem coinMeasure_word {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Function.Injective a)
     (v : Fin n → Bool) : coinMeasure {x | (fun i ↦ x (a i)) = v} = 2⁻¹ ^ n := by
   classical
   have he : {x : ZFSet.{u} → Bool | (fun i ↦ x (a i)) = v} =
@@ -65,11 +67,11 @@ private theorem coinMeasure_word {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Funct
     exact ⟨fun h ↦ h i rfl, fun h j hj ↦ (ha hj).symm ▸ h⟩
   simp only [this, fairCoin_singleton, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-private theorem measurable_word {n : ℕ} (a : Fin n → ZFSet.{u}) :
+theorem measurable_word {n : ℕ} (a : Fin n → ZFSet.{u}) :
     Measurable fun (x : ZFSet.{u} → Bool) i ↦ x (a i) :=
   Measurable.of_eval fun i ↦ measurable_pi_apply (a i)
 
-private theorem coinMeasure_level {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Function.Injective a)
+theorem coinMeasure_level {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Function.Injective a)
     (S : Finset (Fin n → Bool)) :
     coinMeasure.real {x | (fun i ↦ x (a i)) ∈ S} = S.card / 2 ^ n := by
   have he : {x : ZFSet.{u} → Bool | (fun i ↦ x (a i)) ∈ S} =
@@ -85,24 +87,24 @@ private theorem coinMeasure_level {n : ℕ} {a : Fin n → ZFSet.{u}} (ha : Func
   · exact fun v _ ↦ measurable_word a (measurableSet_singleton v)
 
 /-- The points all of whose initial segments along the indices `a` lie in `T`. -/
-private def branches (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Set (ZFSet.{u} → Bool) :=
+def branches (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Set (ZFSet.{u} → Bool) :=
   {x | ∀ n, rndOfFinBool (fun i : Fin n ↦ x (a i)) ∈ T}
 
-private theorem branches_eq (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) :
+theorem branches_eq (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) :
     branches a T = ⋂ n, {x | (fun i : Fin n ↦ x (a i)) ∈ rndLevelSet T n} := by
   ext x
   simp [branches, mem_rndLevelSet]
 
-private theorem measurableSet_level (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) (n : ℕ) :
+theorem measurableSet_level (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) (n : ℕ) :
     MeasurableSet {x : ZFSet.{u} → Bool | (fun i : Fin n ↦ x (a i)) ∈ rndLevelSet T n} :=
   measurable_word (fun i : Fin n ↦ a i) (rndLevelSet T n).measurableSet
 
-private theorem measurableSet_branches (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) :
+theorem measurableSet_branches (a : ℕ → ZFSet.{u}) (T : ZFSet.{u}) :
     MeasurableSet (branches a T) :=
   branches_eq a T ▸ MeasurableSet.iInter (measurableSet_level a T)
 
 /-- Initial segments of a word in a tree lie in the tree. -/
-private theorem rndIsTree.word_mem {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ} (hmn : m ≤ n)
+theorem rndIsTree.word_mem {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ} (hmn : m ≤ n)
     {y : ℕ → Bool} (h : rndOfFinBool (fun i : Fin n ↦ y i) ∈ T) :
     rndOfFinBool (fun i : Fin m ↦ y i) ∈ T := by
   have := hT.2 _ h (zfNat m) (zfNat_mem_omega m) (by
@@ -113,7 +115,7 @@ private theorem rndIsTree.word_mem {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ
   rwa [rndOfFinBool_restrict hmn] at this
 
 /-- The probability of the branches of a tree is the measure of the tree. -/
-private theorem coinMeasure_branches {a : ℕ → ZFSet.{u}} (ha : Function.Injective a)
+theorem coinMeasure_branches {a : ℕ → ZFSet.{u}} (ha : Function.Injective a)
     {T : ZFSet.{u}} (hT : rndIsTree T) : coinMeasure.real (branches a T) = rndMeas T := by
   have h1 (n : ℕ) : coinMeasure.real {x | (fun i : Fin n ↦ x (a i)) ∈ rndLevelSet T n} =
       rndDensity T n :=
@@ -129,17 +131,17 @@ private theorem coinMeasure_branches {a : ℕ → ZFSet.{u}} (ha : Function.Inje
   exact tendsto_atTop_ciInf (fun m n hmn ↦ rndDensity_antitone hT hmn)
     ⟨0, fun _ ⟨n, hn⟩ ↦ hn ▸ rndDensity_nonneg T n⟩
 
-private theorem branches_mono (a : ℕ → ZFSet.{u}) {S T : ZFSet.{u}} (h : S ⊆ T) :
+theorem branches_mono (a : ℕ → ZFSet.{u}) {S T : ZFSet.{u}} (h : S ⊆ T) :
     branches a S ⊆ branches a T := fun _ hx n ↦ h (hx n)
 
-private theorem branches_inter (a : ℕ → ZFSet.{u}) (S T : ZFSet.{u}) :
+theorem branches_inter (a : ℕ → ZFSet.{u}) (S T : ZFSet.{u}) :
     branches a (S ∩ T) = branches a S ∩ branches a T := by
   ext x
   simp only [branches, Set.mem_ofPred, Set.mem_inter_iff, ZFSet.mem_inter]
   exact forall_and
 
 /-- If finitely many trees cover a set, their branches cover its branches. -/
-private theorem branches_subset_biUnion (a : ℕ → ZFSet.{u}) {T : ZFSet.{u}} {ι : Type*}
+theorem branches_subset_biUnion (a : ℕ → ZFSet.{u}) {T : ZFSet.{u}} {ι : Type*}
     (F : Finset ι) (R : ι → ZFSet.{u}) (hR : ∀ i ∈ F, rndIsTree (R i))
     (h : ∀ s ∈ T, ∃ i ∈ F, s ∈ R i) : branches a T ⊆ ⋃ i ∈ F, branches a (R i) := by
   intro x hx
@@ -154,7 +156,7 @@ private theorem branches_subset_biUnion (a : ℕ → ZFSet.{u}) {T : ZFSet.{u}} 
   obtain ⟨i, hi, hiR⟩ := h _ (hx (F.sup n))
   exact hn i hi ((hR i hi).word_mem (y := fun i ↦ x (a i)) (Finset.le_sup hi) hiR)
 
-private theorem branches_prune (a : ℕ → ZFSet.{u}) (A : ZFSet.{u}) :
+theorem branches_prune (a : ℕ → ZFSet.{u}) (A : ZFSet.{u}) :
     branches a (rndPrune A) = branches a A := by
   refine (branches_mono a ZFSet.sep_subset).antisymm fun x hx n ↦
     ZFSet.mem_sep.mpr ⟨hx n, fun N hN ↦ ?_⟩
@@ -169,18 +171,18 @@ private theorem branches_prune (a : ℕ → ZFSet.{u}) (A : ZFSet.{u}) :
     exact (mem_restrict.mp hz).1
 
 /-- The index at place `i` of a support. -/
-private noncomputable def place (e : ZFSet.{u}) (i : ℕ) : ZFSet.{u} := apply e (zfNat i)
+noncomputable def place (e : ZFSet.{u}) (i : ℕ) : ZFSet.{u} := apply e (zfNat i)
 
-private theorem place_injective {κ e : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e) :
+theorem place_injective {κ e : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e) :
     Function.Injective (place e) := fun i j h ↦
   zfNat_injective (he.apply_inj (zfNat_mem_omega i) (zfNat_mem_omega j) h)
 
-private theorem pair_place {κ e : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e) (i : ℕ) :
+theorem pair_place {κ e : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e) (i : ℕ) :
     ZFSet.pair (zfNat i) (place e i) ∈ e :=
   pair_apply_mem (isFunction_of_isFunc he.1) ((dom_eq_of_isFunc he.1).symm ▸ zfNat_mem_omega i)
 
 /-- The branches of the pullback of a set are the branches of the set. -/
-private theorem branches_pullback {κ e₁ e₂ T : ZFSet.{u}} (he₁ : IsInjection ZFSet.omega κ e₁)
+theorem branches_pullback {κ e₁ e₂ T : ZFSet.{u}} (he₁ : IsInjection ZFSet.omega κ e₁)
     (he₂ : IsInjection ZFSet.omega κ e₂) (hr : ran e₁ ⊆ ran e₂) (hT : T ⊆ rndBinSeqs) :
     branches (place e₂) (rndPullbackTree e₁ e₂ T) = branches (place e₁) T := by
   have hf₁ := isFunction_of_isFunc he₁.1

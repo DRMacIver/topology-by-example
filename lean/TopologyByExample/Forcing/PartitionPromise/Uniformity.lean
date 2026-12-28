@@ -7,16 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # No partition into `ℵ₁` closed sets with a large uniformity
@@ -64,12 +59,38 @@ and a third iterand at the odd stages, all promises are met. -/
 theorem promiseStages_limitMix (B C : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate (limitMix (promiseSpec M hκ ho) B) C)
       (limits (aleph2In M.carrier)) := by
-  refine .of_eq (limits_mem hκ) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  refine .of_eq (supplies_promise M hκ ho) (limits_mem hκ) (fun α hα ↦ ?_) fun β hβ ↦ ?_
   · obtain ⟨β, hβ, hαβ, hl⟩ := exists_limit_stage hα
     exact ⟨β, hβ, ZFSet.mem_sep.mpr ⟨hβ, hl⟩, hαβ⟩
   · obtain ⟨hβ', hl⟩ := ZFSet.mem_sep.mp hβ
     have he := mem_evens_of_isLimitOrdinal hβ' hl
-    simp only [alternate, limitMix, mix, ite_eq_left hβ, ite_eq_left he, and_self]
+    exact .trans (.mix_left _ he) (.mix_left _ hβ)
+
+/-- When the iterands at the even stages which are not limits are the forcing with promises, all
+promises are met. -/
+theorem promiseStages_nonlimit_of_supplies {B : CSIterSpec M (aleph2In M.carrier)}
+    (hB : Supplies B fun N Q ↦ Q = promisePoset N.carrier)
+    (A C : CSIterSpec M (aleph2In M.carrier)) : PromiseStages (alternate (limitMix A B) C)
+      (evens (aleph2In M.carrier) \ limits (aleph2In M.carrier)) := by
+  refine .of_eq hB (sdiff_mem (evens_mem aleph2In_mem) (limits_mem aleph2In_mem)) (fun α hα ↦ ?_)
+    fun β hβ ↦ ?_
+  · obtain ⟨γ, hγ, hαγ, hl⟩ := exists_limit_stage hα
+    have hsucc := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2
+    have h1 := hsucc γ hγ
+    have h2 := hsucc _ h1
+    refine ⟨_, h2, ZFSet.mem_sdiff.mpr ⟨(succ_mem_evens h1 h2).mpr fun h ↦
+      (succ_mem_evens hγ h1).mp h (mem_evens_of_isLimitOrdinal hγ hl), fun h ↦
+        ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))⟩,
+      fun x hx ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (hαγ hx))⟩
+  · obtain ⟨he, hl⟩ := ZFSet.mem_sdiff.mp hβ
+    exact .trans (.mix_left _ he) (.mix_right _ hl)
+
+/-- When the forcing with promises is used at the even stages which are not limits, all promises are
+met. -/
+theorem promiseStages_nonlimit (A C : CSIterSpec M (aleph2In M.carrier)) :
+    PromiseStages (alternate (limitMix A (promiseSpec M hκ ho)) C)
+      (evens (aleph2In M.carrier) \ limits (aleph2In M.carrier)) :=
+  promiseStages_nonlimit_of_supplies (supplies_promise M hκ ho) A C
 
 /-- A model with a Souslin tree in which `𝔡 = ℵ₁ < non(ℳ)`, `𝔠 = ℵ₂ < 2^ℵ₁`, and Cantor space has no
 partition into `ℵ₁` closed sets. -/
@@ -97,7 +118,8 @@ theorem exists_ctm_noPartition_uniformity_large_power :
     alternate_dominatingNumberEqAleph1In hCH hAll (supplies_promise_givesBounding M hκ ho)
       (supplies_wide_givesBounding M hκ ho) hG,
     hAll.not_meagreUniformity hCH hG (supplies_wide_makesMeagre M hκ ho).cofinally_right,
-    not_closedPartitionIn_of_avoiding ((promiseStages_alternate hκ ho B).avoiding hCH hAll hG)⟩
+    BoundedQSet.not_closedPartitionIn_of_avoiding ((promiseStages_alternate hκ ho B).avoiding hCH
+    hAll hG)⟩
 
 end PartitionPromise
 
@@ -135,7 +157,7 @@ theorem realised_noSouslin_noPartition_uniformity (power : Bool) :
     (supplies_limitMix (supplies_promise_givesBounding M hκ ho)
       (supplies_wide_givesBounding M hκ ho)) (supplies_treePoset_givesBounding _ _) hG
   have hn := hAll.not_meagreUniformity hCH hG hw.cofinally_nonlimit
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_limitMix hκ ho _ _).avoiding hCH hAll hG)
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd

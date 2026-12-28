@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Slalom
+public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.BoundedQSet.QSet
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # The generic function separates
@@ -45,11 +45,6 @@ theorem IsTower.extend_of_dominated {V W : Set ZFSet.{u}} [TransitiveModel V] [T
   rw [apply_eq_of_mem (isFunction_of_isFunc hff) hxz] at hz
   exact (isOrdinal_omega.mem hy).isTransitive _ this hz
 
-/-- The set `P` almost contains the rows with index in `Y` and is almost disjoint from the other
-rows with index in `I`. -/
-def Separates (I A Y P : ZFSet.{u}) : Prop :=
-  ∀ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A → (zfNat k ∈ P ↔ i ∈ Y)
-
 /-- The generic object of the coding forcing gives a separating set. -/
 theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     (S : Setting M.carrier B A e Y) {I : ZFSet.{u}} (hI : I = aleph1In M.carrier)
@@ -74,7 +69,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
   obtain ⟨q, hqH, hq⟩ := hH.meets_dense (ZFSet.sep (fun q ↦ ∃ m ∈ ZFSet.omega.{u},
     ∀ k ∈ ZFSet.omega.{u}, m ⊆ k → ZFSet.pair i k ∈ A → ¬Free e q k) (Cnd M.carrier B A e Y))
     (sep_mem_of_definable (by zfdef [hfr]) hC) fun p hp ↦ by
-      obtain ⟨q, hq, hqp, -, h⟩ := S.exists_decide hp (empty_mem _) hi (m := 0)
+      obtain ⟨q, hq, hqp, -, h⟩ := S.coding.exists_decide hp (empty_mem _) hi (m := 0)
         fun _ h ↦ (ZFSet.notMem_empty _ h).elim
       exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, ev_iff.mpr h⟩, codePoset_le.mpr ⟨hq, hp, hqp⟩⟩
   obtain ⟨hqC, hq⟩ := ZFSet.mem_sep.mp hq
@@ -87,7 +82,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     by_contra hiY
     rcases not_free.mp (h₁ hkA) with h | h
     · obtain ⟨r, hr, hrp, hrq⟩ := hH.directed (hgH.mp hp) hqH
-      exact S.single (hH.subset hr) hk (h.mono (codePoset_le.mp hrq).2.2)
+      exact S.coding.single (hH.subset hr) hk (h.mono (codePoset_le.mp hrq).2.2)
         (hhp.mono (codePoset_le.mp hrp).2.2)
     · exact (h₂ hkA).2 hiY h
   · intro hiY
@@ -96,7 +91,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     · exact ZFSet.mem_sep.mpr ⟨hk, q, hgH.mpr hqH, h⟩
 
 /-- A small set remains small if a small set is added as an element. -/
-private theorem small_insert {V : Set ZFSet.{u}} [TransitiveModel V] {x E : ZFSet.{u}}
+theorem small_insert {V : Set ZFSet.{u}} [TransitiveModel V] {x E : ZFSet.{u}}
     (hx : x ∈ PartitionForcing.Small V) (hE : E ∈ PartitionForcing.Small V) :
     insert x E ∈ PartitionForcing.Small V := by
   have h2 := aleph2In_mem (M := V)

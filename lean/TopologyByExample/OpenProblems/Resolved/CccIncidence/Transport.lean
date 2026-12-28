@@ -35,8 +35,8 @@ variable {θ K L h I v : ZFSet.{u}}
 
 /-- Choose an internal finite support containing every relevant left label,
 including the preimages of the relevant right labels. -/
-theorem support (H : IsoPair V θ K L h) (hi : I ∈ K) (hv : v ∈ b3FinSubsetsIn V I) :
-    ∃ u ∈ b3FinSubsetsIn V I, u ∈ K ∧
+theorem support (H : IsoPair V θ K L h) (hi : I ∈ K) (hv : v ∈ finSubsetsIn V I) :
+    ∃ u ∈ finSubsetsIn V I, u ∈ K ∧
       ∀ i ∈ I, i ∈ K → (i ∈ v ∨ apply h i ∈ v) → i ∈ u := by
   have hm := H.model₁
   have hvf := ((mem_finSubsetsIn_iff (hm.trans hi)).mp hv).2
@@ -46,7 +46,7 @@ theorem support (H : IsoPair V θ K L h) (hi : I ∈ K) (hv : v ∈ b3FinSubsets
   let s := {i | i ∈ I ∧ i ∈ K ∧ (i ∈ v ∨ apply h i ∈ v)}
   have hf : s.Finite := (hvf.union hs).subset fun _ h ↦
     h.2.2.imp_right fun h' ↦ ⟨h.2.1, h'⟩
-  obtain ⟨u, -, -, he⟩ := CohenSymmetry.realise_finite (M := V) hf (fun _ h ↦ hm.trans h.2.1)
+  obtain ⟨u, -, -, he⟩ := exists_isFiniteIn_of_finite (M := V) hf (fun _ h ↦ hm.trans h.2.1)
   have huf : {x | x ∈ u}.Finite := hf.subset fun _ h ↦ (he _).mp h
   exact ⟨u, (mem_finSubsetsIn_iff (hm.trans hi)).mpr
     ⟨fun _ h ↦ ((he _).mp h).1, huf⟩, hm.finite_mem hi huf (fun _ h ↦ ((he _).mp h).2.1),
@@ -81,7 +81,7 @@ theorem map_has (hi : i ∈ K) (ha : α ∈ Model.height V K) (hx : x ∈ Model.
 
 /-- A test computed from data in the first submodel belongs to it. -/
 theorem internal_ban (hu : u ∈ T.supports) (huk : u ∈ K)
-    (hb : β ∈ Model.height V K) (hf : f ∈ b3FinSubsetsIn V (Model.height V K)) :
+    (hb : β ∈ Model.height V K) (hf : f ∈ finSubsetsIn V (Model.height V K)) :
     T.ban u β f ∈ K := by
   have hm := H.iso.model₁
   obtain ⟨hs, -, ⟨hi, -⟩, hg, -⟩ := T.parameters H

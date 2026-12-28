@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import all TopologyByExample.Forcing.CoherentTree.Poset
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # The specialising poset has countable traces
@@ -20,6 +18,10 @@ set of pairwise incomparable elements is countable. Then for each countable set 
 countably many sets of the form `{c ∈ C : c is comparable with x}`: outside the countable set of
 predecessors of elements of `C`, comparable elements give the same set. It follows that the poset of
 finite partial colourings of `X` without comparable elements of one colour has countable traces.
+
+`hasCountableTraces_of_types` has the more general hypothesis that for each countable subset `C` of
+`X` countably many elements of `X` represent all the ways in which an element of `X` is related to
+the members of `C`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -34,13 +36,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel CoherentTree
 
 variable {K : Set ZFSet.{u}} [TransitiveModel K]
-
-/-- For each countable set `A` of conditions there are countably many conditions which represent
-all the traces on `A`, that is all sets of the members of `A` compatible with some condition. -/
-@[expose] def HasCountableTraces (K : Set ZFSet.{u}) [TransitiveModel K] (Q : ForcingPoset K) :
-    Prop :=
-  ∀ A ∈ K, A ⊆ Q.P → IsCountableIn K A → ∃ L ∈ K, L ⊆ Q.P ∧ IsCountableIn K L ∧
-    ∀ p ∈ Q.P, ∃ q ∈ L, ∀ k ∈ A, Q.Compat k p ↔ Q.Compat k q
 
 /-- The order induced on `ω₁` by a map onto a poset with countable traces has countable traces. -/
 theorem HasCountableTraces.pullback {Q : ForcingPoset K} (h : HasCountableTraces K Q)
@@ -88,11 +83,11 @@ namespace HechlerSouslin
 
 variable {X D : ZFSet.{u}}
 
-/-- Comparability in the order `D`. -/
-private def Comp (D x y : ZFSet.{u}) : Prop := ZFSet.pair x y ∈ D ∨ ZFSet.pair y x ∈ D
+/-- One of the pairs `(x, y)` and `(y, x)` belongs to `D`. -/
+@[expose] def Joined (D x y : ZFSet.{u}) : Prop := ZFSet.pair x y ∈ D ∨ ZFSet.pair y x ∈ D
 
-private theorem comp_def (d x y : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Comp (ρ d) (ρ x) (ρ y)) :=
+private theorem joined_def (d x y : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Joined (ρ d) (ρ x) (ρ y)) :=
   (PureDelta0.pair_mem x y d).or (PureDelta0.pair_mem y x d)
 
 /-- Countably many elements represent all the ways to be comparable with members of `C`. -/
@@ -105,7 +100,7 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
     (hanti : ∀ A ∈ K, A ⊆ X → (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D) → IsCountableIn K A)
     {C : ZFSet.{u}} (hC : C ∈ K) (hCX : C ⊆ X) (hCc : IsCountableIn K C) :
     ∃ Y ∈ K, Y ⊆ X ∧ IsCountableIn K Y ∧
-      ∀ x ∈ X, ∃ y ∈ Y, ∀ c ∈ C, Comp D x c ↔ Comp D y c := by
+      ∀ x ∈ X, ∃ y ∈ Y, ∀ c ∈ C, Joined D x c ↔ Joined D y c := by
   obtain ⟨i, hi, hif, hii⟩ := hXi
   have h1 := aleph1In_mem (M := K)
   have hin := isFunction_of_isFunc hif
@@ -114,13 +109,13 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
   have hi1 {x : ZFSet.{u}} (hx : x ∈ X) := apply_mem_codomain hif hx
   -- the elements of least index with their type
   let A := ZFSet.sep (fun x ↦ ∀ y ∈ X, (∃ ξ ∈ aleph1In K, ∃ η ∈ ξ, ZFSet.pair x ξ ∈ i ∧
-    ZFSet.pair y η ∈ i) → ∃ c ∈ C, ¬ (Comp D x c ↔ Comp D y c)) X
+    ZFSet.pair y η ∈ i) → ∃ c ∈ C, ¬ (Joined D x c ↔ Joined D y c)) X
   have hA : A ∈ K := sep_mem_of_definable (((PureDelta0.ball 1 ((PureDelta0.bex 3
     (PureDelta0.bex 0 ((PureDelta0.pair_mem 3 1 6).and (PureDelta0.pair_mem 2 0 6)))).imp
-      (PureDelta0.bex 5 ((comp_def 7 2 0).iff (comp_def 7 1 0)).not))).toDefinable1 (M := K)
+      (PureDelta0.bex 5 ((joined_def 7 2 0).iff (joined_def 7 1 0)).not))).toDefinable1 (M := K)
         [X, aleph1In K, i, C, D] (by simp [hX, h1, hi, hC, hD])).of_iff fun _ _ ↦ Iff.rfl) hX
   have hAlt {x y : ZFSet.{u}} (hx : x ∈ A) (hy : y ∈ X) (h : apply i y ∈ apply i x) :
-      ∃ c ∈ C, ¬ (Comp D x c ↔ Comp D y c) :=
+      ∃ c ∈ C, ¬ (Joined D x c ↔ Joined D y c) :=
     (ZFSet.mem_sep.mp hx).2 y hy ⟨_, hi1 (ZFSet.mem_sep.mp hx).1, _, h,
       hia (ZFSet.mem_sep.mp hx).1, hia hy⟩
   let A₁ := ZFSet.sep (fun x ↦ ∃ c ∈ C, ZFSet.pair x c ∈ D) X
@@ -161,7 +156,7 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
     obtain ⟨hyA, hyC, hyD⟩ := hA₂m hy
     have hxX := (ZFSet.mem_sep.mp hxA).1
     have hyX := (ZFSet.mem_sep.mp hyA).1
-    have hsame (c : ZFSet.{u}) (hc : c ∈ C) : Comp D x c ↔ Comp D y c := by
+    have hsame (c : ZFSet.{u}) (hc : c ∈ C) : Joined D x c ↔ Joined D y c := by
       constructor
       · rintro (h | h)
         · exact (hxD c hc h).elim
@@ -185,7 +180,7 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
     · exact ZFSet.mem_union.mpr (.inr h)
     · exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_sdiff.mpr ⟨hx, h⟩))
   · obtain ⟨y, ⟨hy, hyx⟩, hmin⟩ := (InvImage.wf (fun y : ZFSet.{u} ↦ apply i y)
-      ZFSet.mem_wf).has_min {y | y ∈ X ∧ ∀ c ∈ C, Comp D x c ↔ Comp D y c}
+      ZFSet.mem_wf).has_min {y | y ∈ X ∧ ∀ c ∈ C, Joined D x c ↔ Joined D y c}
         ⟨x, hx, fun _ _ ↦ Iff.rfl⟩
     refine ⟨y, ZFSet.mem_sep.mpr ⟨hy, fun z hz ⟨ξ, _, η, hη, h, h'⟩ ↦ ?_⟩, hyx⟩
     by_contra hno
@@ -195,10 +190,10 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
     rwa [apply_eq_of_mem hin h, apply_eq_of_mem hin h']
 
 /-- No member of `k` is comparable with `b` and has its colour. -/
-private def Free (O k b : ZFSet.{u}) : Prop :=
+@[expose] def Free (O k b : ZFSet.{u}) : Prop :=
   ∀ a ∈ k, ZFSet.pair a b ∉ O ∧ ZFSet.pair b a ∉ O
 
-private theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
+theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
     (hp : p ∈ colourConditions K X D) (hq : q ∈ colourConditions K X D) :
     (colourPoset K X D hX hD).Compat p q ↔ ∀ b ∈ q, Free (colourOrder X D) p b := by
   constructor
@@ -219,7 +214,7 @@ private theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
     exact ⟨p ∪ q, hu, colourPoset_le_iff.mpr ⟨hu, hp, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
       colourPoset_le_iff.mpr ⟨hu, hq, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
 
-private theorem mem_colourOrder_pair {x y n m : ZFSet.{u}} (hx : x ∈ X) (hy : y ∈ X)
+theorem mem_colourOrder_pair {x y n m : ZFSet.{u}} (hx : x ∈ X) (hy : y ∈ X)
     (hn : n ∈ ZFSet.omega) : ZFSet.pair (ZFSet.pair x n) (ZFSet.pair y m) ∈ colourOrder X D ↔
       n = m ∧ ZFSet.pair x y ∈ D := by
   refine mem_colourOrder.trans ⟨fun ⟨a, _, b, _, k, _, h, h', h''⟩ ↦ ?_, fun ⟨h, h'⟩ ↦
@@ -228,14 +223,11 @@ private theorem mem_colourOrder_pair {x y n m : ZFSet.{u}} (hx : x ∈ X) (hy : 
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
   exact ⟨rfl, h''⟩
 
-/-- **The specialising poset has countable traces.** -/
-theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
-    (hXi : HasInjectionIn K X (aleph1In K)) (hirr : ∀ x, ZFSet.pair x x ∉ D)
-    (htr : ∀ x y z, ZFSet.pair x y ∈ D → ZFSet.pair y z ∈ D → ZFSet.pair x z ∈ D)
-    (htree : ∀ x y z, ZFSet.pair x z ∈ D → ZFSet.pair y z ∈ D →
-      x = y ∨ ZFSet.pair x y ∈ D ∨ ZFSet.pair y x ∈ D)
-    (hpred : ∀ y ∈ X, IsCountableIn K (ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ D) X))
-    (hanti : ∀ A ∈ K, A ⊆ X → (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D) → IsCountableIn K A) :
+/-- If countably many elements represent all the ways of being related to a countable set, then the
+colouring poset has countable traces. -/
+theorem hasCountableTraces_of_types {hX : X ∈ K} {hD : D ∈ K}
+    (htypes : ∀ C ∈ K, C ⊆ X → IsCountableIn K C → ∃ Y ∈ K, Y ⊆ X ∧ IsCountableIn K Y ∧
+      ∀ x ∈ X, ∃ y ∈ Y, ∀ c ∈ C, Joined D x c ↔ Joined D y c) :
     HasCountableTraces K (colourPoset K X D hX hD) := by
   intro 𝒦 h𝒦 h𝒦P h𝒦c
   have hw : ZFSet.omega.{u} ∈ K := omega_mem
@@ -261,12 +253,11 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
       exact ⟨_, h, n, hn, rfl⟩
     rintro x - y - _ - ⟨n, -, rfl⟩ ⟨m, -, h⟩
     exact (ZFSet.pair_inj.mp h).1
-  obtain ⟨Y, hY, hYX, hYc, hYt⟩ := exists_types hX hD hXi hirr htr htree hpred hanti hC
-    ZFSet.sep_subset hCc
+  obtain ⟨Y, hY, hYX, hYc, hYt⟩ := htypes C hC ZFSet.sep_subset hCc
   have hZ := prod_mem hY hw
-  let F := b3FinSubsetsIn K (ZFSet.prod Y ZFSet.omega)
-  have hF : F ∈ K := b3FinSubsetsIn_mem hZ
-  have hFc : IsCountableIn K F := b3_hasInjectionIn_finSubsetsIn hZ hw (isCardinalIn_alephNatIn 0)
+  let F := finSubsetsIn K (ZFSet.prod Y ZFSet.omega)
+  have hF : F ∈ K := finSubsetsIn_mem hZ
+  have hFc : IsCountableIn K F := hasInjectionIn_finSubsetsIn hZ hw (isCardinalIn_alephNatIn 0)
     (fun _ h ↦ h) (isCountableIn_prod hY hw hYc isCountableIn_omega)
   let R (t p : ZFSet.{u}) := ∀ k ∈ 𝒦, (∀ b ∈ p, Free O k b) ↔ ∀ b ∈ t, Free O k b
   have hfree (k b o : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Free (ρ o) (ρ k) (ρ b)) :=
@@ -284,17 +275,17 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
       have he : p = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
         obtain ⟨i, hi, _⟩ := hf.2.2 z hz
         exact ZFSet.notMem_empty _ hi
-      exact ⟨∅, (mem_b3FinSubsetsIn hZ).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty⟩,
+      exact ⟨∅, (mem_finSubsetsIn hZ).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty⟩,
         fun k _ ↦ he ▸ Iff.rfl⟩
     | succ n ih =>
       intro p hp hpX f hf hfb
-      obtain ⟨a, ha, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hp hf hfb
+      obtain ⟨a, ha, h1, h2, h3⟩ := isBijection_sdiff_singleton hp hf hfb
       obtain ⟨t, ht, hRt⟩ := ih _ h1 (fun z hz ↦ hpX (ZFSet.mem_sdiff.mp hz).1) _ h2 h3
       obtain ⟨x, hx, m, hmω, rfl⟩ := ZFSet.mem_prod.mp (hpX ha)
       obtain ⟨y, hy, hxy⟩ := hYt x hx
-      obtain ⟨htK, htZ, htf⟩ := (mem_b3FinSubsetsIn hZ).mp ht
+      obtain ⟨htK, htZ, htf⟩ := (mem_finSubsetsIn hZ).mp ht
       have hz := ZFSet.pair_mem_prod.mpr ⟨hy, hmω⟩
-      refine ⟨insert (ZFSet.pair y m) t, (mem_b3FinSubsetsIn hZ).mpr
+      refine ⟨insert (ZFSet.pair y m) t, (mem_finSubsetsIn hZ).mpr
         ⟨insert_mem (trans hZ hz) htK, fun z h ↦ ?_, isFiniteIn_insert (trans hZ hz) htK htf⟩,
           fun k hk ↦ ?_⟩
       · rcases ZFSet.mem_insert_iff.mp h with rfl | h
@@ -306,7 +297,7 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
         have h := hxy c hcC
         rw [mem_colourOrder_pair hc hx hn, mem_colourOrder_pair hx hc hmω,
           mem_colourOrder_pair hc (hYX hy) hn, mem_colourOrder_pair (hYX hy) hc hmω]
-        unfold Comp at h
+        unfold Joined at h
         by_cases hnm : n = m
         · subst hnm
           tauto
@@ -345,6 +336,18 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
       fun k hk ↦ ?_⟩
     rw [compat_iff (h𝒦P hk) hp, compat_iff (h𝒦P hk) hq]
     exact (hRt k hk).trans (hgs t ht' k hk).symm
+
+/-- **The specialising poset has countable traces.** -/
+theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
+    (hXi : HasInjectionIn K X (aleph1In K)) (hirr : ∀ x, ZFSet.pair x x ∉ D)
+    (htr : ∀ x y z, ZFSet.pair x y ∈ D → ZFSet.pair y z ∈ D → ZFSet.pair x z ∈ D)
+    (htree : ∀ x y z, ZFSet.pair x z ∈ D → ZFSet.pair y z ∈ D →
+      x = y ∨ ZFSet.pair x y ∈ D ∨ ZFSet.pair y x ∈ D)
+    (hpred : ∀ y ∈ X, IsCountableIn K (ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ D) X))
+    (hanti : ∀ A ∈ K, A ⊆ X → (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D) → IsCountableIn K A) :
+    HasCountableTraces K (colourPoset K X D hX hD) :=
+  hasCountableTraces_of_types fun _ hC hCX hCc ↦
+    exists_types hX hD hXi hirr htr htree hpred hanti hC hCX hCc
 
 end HechlerSouslin
 

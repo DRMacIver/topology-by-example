@@ -8,6 +8,13 @@ module
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Forcing.Cardinals.Continuum
+public import TopologyByExample.Forcing.Cardinals.TowerLength
+public import TopologyByExample.Forcing.Cohen.BoundingNumber
+public import TopologyByExample.Forcing.Cohen.Profiles
+public import TopologyByExample.Forcing.MartinAxiom.AlephOneModel
+public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
+public import TopologyByExample.Forcing.Preservation.PowerBounds
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 
 /-!
@@ -204,7 +211,7 @@ section _Consolidated_002
 # Joint consistency certificates
 
 The forcing library decides many of its internal axioms simultaneously in single countable
-transitive models (`exists_ctm_model1_L_profile`, `exists_ctm_model4_ma_aleph1_profile`). Combined
+transitive models (`exists_ctm_constructible_profile`, `exists_ctm_ma_aleph1_profile`). Combined
 with the faithfulness bridges for the continuum hypothesis, diamond and club-guessing-star, this
 file certifies two combinations of the Lean propositions as consistent with ZFC, in the sense of
 `ConsistentWithZFC`: a conjunction of sentences, each faithful to its proposition in the universe
@@ -238,7 +245,7 @@ club-guessing-star. -/
 theorem exists_ctm_ch_diamond_clubGuessingStar :
     ∃ M : CTM.{0}, Satisfies M.carrier chSentence ∧ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier clubGuessingStarSentence := by
-  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, _⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, _⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, satisfies_chSentence_iff.mpr hCH, satisfies_diamondSentence_iff.mpr hD,
     satisfies_clubGuessingStarSentence_iff.mpr hC⟩
 
@@ -248,7 +255,7 @@ theorem exists_ctm_not_ch_not_diamond_not_clubGuessingStar :
     ∃ M : CTM.{0}, ¬ Satisfies M.carrier chSentence ∧ ¬ Satisfies M.carrier diamondSentence ∧
       ¬ Satisfies M.carrier clubGuessingStarSentence := by
   obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, _⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{0}
+    exists_ctm_ma_aleph1_profile.{0}
   exact ⟨M, fun hs => hCH (satisfies_chSentence_iff.mp hs),
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
     fun hs => hC (satisfies_clubGuessingStarSentence_iff.mp hs)⟩

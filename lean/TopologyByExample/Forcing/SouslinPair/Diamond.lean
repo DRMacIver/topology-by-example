@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Poset.Product
+public import TopologyByExample.Forcing.Souslin.Poset
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinPair.Doubling
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Two Souslin trees with a ccc product
@@ -93,7 +92,7 @@ private theorem lies_def {h} (H : Track M h) : Definable2 M (Lies M h) := by
       (DefinablePred.bex_const ht h1 ((Delta0Pred.pair_mem_const ht hn (doubleGraph_mem (M := M))
         2 0).toDefinable.and ((bin_def 0 4).and ((bin_def 1 3).and
           (DefinablePred.ball ht 3 (DefinablePred.bex_const ht h1 (DefinablePred.bex_const ht
-            two_mem (DefinablePred.bex_const ht h1 ((Delta0Pred.isPair ht hn 2 1 3).and
+            zfNat_two_mem (DefinablePred.bex_const ht h1 ((Delta0Pred.isPair ht hn 2 1 3).and
               ((Delta0Pred.pair_mem_const ht hn hg 2 0).and
                 (Delta0Pred.pair_mem ht hn 0 1 8))).toDefinable))))))))))).of_iff fun ρ _ ↦ ?_
   change (∃ γ ∈ aleph1In M, ∃ α ∈ aleph1In M, (∀ ξ ∈ α, ξ ∈ γ) ∧ ∃ δ ∈ aleph1In M,
@@ -128,7 +127,7 @@ private theorem exists_half {h} (H : Track M h) (hα : α ∈ aleph1In M) (hw : 
   have hs : s ∈ M := pairSep_mem ((DefinablePred.bex_const ht h1
     ((Delta0Pred.pair_mem_const ht hn hg 1 0).and
       (Delta0Pred.pair_mem_const ht hn hw 0 2)).toDefinable).of_iff fun _ _ ↦ Iff.rfl)
-    (ht h1 hα) two_mem
+    (ht h1 hα) zfNat_two_mem
   have hm {ξ b} (hz : ZFSet.pair ξ b ∈ s) : ZFSet.pair (h ξ) b ∈ w := by
     obtain ⟨ξ', hξ, b', -, he, η, -, hη, hz⟩ := ZFSet.mem_pairSep.mp hz
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -232,7 +231,7 @@ private theorem halves_normal {h} (H : Track M h) (hW : W ∈ M)
     rw [← double_succ hα] at hb₂
     rw [hsb.dom_eq]
     have hs1 := isLimitOrdinal_aleph1In.2.2 α hα
-    refine mem_halves.mpr ⟨insert_mem (pair_mem (ht aleph1In_mem hα) (ht two_mem hb))
+    refine mem_halves.mpr ⟨insert_mem (pair_mem (ht aleph1In_mem hα) (ht zfNat_two_mem hb))
       (mem_halves.mp hs).1, _, hw₂, _, hs1, _, hs1, fun _ h ↦ h, hb₂,
       insert_bin_isFunc (ho.mem hα) hsb hb, fun ξ c hz ↦ ?_⟩
     rcases ZFSet.mem_insert_iff.mp hz with hz | hz
@@ -281,7 +280,7 @@ private theorem exists_code (hW : W ∈ M) (hT : NormalTree (aleph1In M) W)
   let E := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In M, ∃ δ ∈ aleph1In M, ∃ b ∈ zfNat.{u} 2,
     ZFSet.pair ξ δ ∈ doubleGraph M ∧ p = ZFSet.pair δ b) (x ∪ y)
   have hE : E ∈ M := sep_mem_of_definable ((DefinablePred.bex_const htr h1
-    (DefinablePred.bex_const htr h1 (DefinablePred.bex_const htr two_mem
+    (DefinablePred.bex_const htr h1 (DefinablePred.bex_const htr zfNat_two_mem
       ((Delta0Pred.pair_mem_const htr hn doubleGraph_mem 2 1).and
         (Delta0Pred.isPair htr hn 1 0 3)).toDefinable))).of_iff fun _ _ ↦ Iff.rfl)
     (union_mem (htr hW hx) (htr hW hy))
@@ -413,7 +412,7 @@ theorem diamondIn_exists_souslin_pair {M : Set ZFSet.{u}} [TransitiveModel M]
         IsBinarySouslinTreeIn N W →
         ∃ (hS : S ∈ N) (hT : T ∈ N) (hSS : IsBinarySouslinTreeIn N S)
           (hTT : IsBinarySouslinTreeIn N T),
-          HasCCC N (b3ProdPoset (b3SouslinTreePoset S hS hSS) (b3SouslinTreePoset T hT hTT)) := by
+          HasCCC N (prodPoset (souslinTreePoset S hS hSS) (souslinTreePoset T hT hTT)) := by
   have htr := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   obtain ⟨W, hW, hWS, hm⟩ := diamondIn_exists_merging_souslin hD
@@ -449,10 +448,10 @@ theorem diamondIn_exists_souslin_pair {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨u, hu, hsu, hsu'⟩ := lies_common track_even hW hx hwx hsw hsx
   obtain ⟨v, hv, htv, htv'⟩ := lies_common track_odd hW hx hwx htw htx
   by_contra hne
-  exact hAa.2 _ hp _ hq hne ((b3ProdPoset_compat_iff hs ht hs' ht').mpr
-    ⟨⟨u, hu, (b3SouslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs, hsu⟩,
-      (b3SouslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs', hsu'⟩⟩,
-    ⟨v, hv, (b3SouslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht, htv⟩,
-      (b3SouslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht', htv'⟩⟩⟩)
+  exact hAa.2 _ hp _ hq hne ((prodPoset_compat_iff hs ht hs' ht').mpr
+    ⟨⟨u, hu, (souslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs, hsu⟩,
+      (souslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs', hsu'⟩⟩,
+    ⟨v, hv, (souslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht, htv⟩,
+      (souslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht', htv'⟩⟩⟩)
 
 end TopologyByExample.Forcing

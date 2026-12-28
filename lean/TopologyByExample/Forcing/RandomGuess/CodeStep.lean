@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.RealChoice
+public import TopologyByExample.Forcing.RandomGuess.Stage
 public import TopologyByExample.Forcing.RandomGuess.Walk
 
 /-!
@@ -61,10 +62,6 @@ theorem ar_strings (h𝒩 : ArithClosed 𝒩) {G : Set ℕ} (hG : G ∈ 𝒩) :
     Ar 𝒩 fun p : ℕ × Str ↦ p.2 ∈ strings (row G p.1) :=
   (ar_row h𝒩 hG).comp h𝒩 (f := fun p : ℕ × Str ↦ (p.1, encode p.2))
     (Primrec.pair .fst (Primrec.encode.comp .snd))
-
-/-- The levels of nodes are primitive recursive. -/
-theorem primrec_len : Primrec len :=
-  Primrec.nat_mul.comp (Primrec.succ.comp .id) (Primrec.succ.comp .id)
 
 /-- Codes of light sets which contain the exceptions of the conditions. -/
 private theorem par_light : PAr.{u} fun F U (n : ℕ) ↦ weight (strings U) ≠ ∞ ∧
@@ -321,20 +318,6 @@ missing strings. -/
 def piece (t u : Seq) (E : Set Str) : Set Str :=
   {v | ∃ m : ℕ, t.length ≤ m ∧ u[m]? = some v} ∪ tail (plus E) u.length
 
-/-- Terms of nodes of a condition have the required length. -/
-theorem IsCond.length_term {𝒱 : Set (Set ℕ)} {T : Set Seq} (h : IsCond 𝒱 x Y T) {u : Seq}
-    (hu : u ∈ T) {m : ℕ} {v : Str} (hv : u[m]? = some v) : v.length = len m := by
-  induction u using List.reverseRecOn with
-  | nil => simp at hv
-  | append_singleton r w ih =>
-    obtain ⟨h1, h2⟩ := h.tree r w hu
-    rcases lt_trichotomy m r.length with hm | rfl | hm
-    · exact ih h1 (by rwa [List.getElem?_append_left hm] at hv)
-    · obtain rfl : w = v := by simpa using hv
-      exact h2
-    · rw [List.getElem?_eq_none (by simp; omega)] at hv
-      cases hv
-
 /-- The terms above a long node have a small weight. -/
 theorem weight_path_le {𝒱 : Set (Set ℕ)} {T : Set Seq} (h : IsCond 𝒱 x Y T) {t u : Seq}
     (hu : u ∈ T) {i : ℕ} (hi : i ≤ t.length) :
@@ -350,7 +333,7 @@ theorem weight_path_le {𝒱 : Set (Set ℕ)} {T : Set Seq} (h : IsCond 𝒱 x Y
       rw [Set.mem_ofPred_eq, hv] at hw
       exact (Option.some.inj hw).symm
     refine (weight_mono h2).trans ?_
-    rw [weight_singleton, h.length_term hu hv]
+    rw [weight_singleton, h.length_get hu hv]
     exact pow_le_pow_of_le_one (zero_le) (by simp) (le_len (k + i))
   · have h2 : {w | u[k + i]? = some w} ⊆ ∅ := fun w hw ↦ hv ⟨w, hw⟩
     exact (weight_mono h2).trans (by simp [weight])

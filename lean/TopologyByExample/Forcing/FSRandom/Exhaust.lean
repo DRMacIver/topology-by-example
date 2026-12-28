@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Real
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Finite Exhaustion and Syntactic Cylinder Covering for FS-Iterated Random Forcing
@@ -50,11 +49,11 @@ theorem fsRndMeas_nonneg (T : ZFSet.{u}) : 0 ≤ fsRndMeas T := by
 theorem fsRndMeas_mono {A B : ZFSet.{u}} (hSub : A ⊆ B) : fsRndMeas A ≤ fsRndMeas B := by
   rw [fsRndMeas_eq_rndMeas, fsRndMeas_eq_rndMeas]; exact rndMeas_mono hSub
 
-private theorem rndOfFinBool_mem_binSeqs {n : ℕ} (v : Fin n → Bool) :
+theorem rndOfFinBool_mem_binSeqs {n : ℕ} (v : Fin n → Bool) :
     rndOfFinBool.{u} v ∈ rndBinSeqs.{u} :=
   mem_finSeqs.mpr ⟨zfNat n, zfNat_mem_omega n, rndOfFinBool_isFunc v⟩
 
-private theorem mem_rndLevel_mem_binSeqs {n : ℕ} {s : ZFSet.{u}}
+theorem mem_rndLevel_mem_binSeqs {n : ℕ} {s : ZFSet.{u}}
     (hs : s ∈ rndLevel (zfNat.{u} n)) : s ∈ rndBinSeqs.{u} :=
   mem_finSeqs.mpr ⟨zfNat n, zfNat_mem_omega n, (mem_rndLevel (zfNat_mem_omega n)).mp hs⟩
 
@@ -62,7 +61,7 @@ private theorem mem_rndLevel_dom {n : ℕ} {s : ZFSet.{u}}
     (hs : s ∈ rndLevel (zfNat.{u} n)) : dom s = zfNat.{u} n :=
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp hs)
 
-private theorem rnd_bool_eq_of_zf {b₁ b₂ : Bool}
+theorem rnd_bool_eq_of_zf {b₁ b₂ : Bool}
     (h : (if b₁ then zfNat.{u} 1 else ∅) = (if b₂ then zfNat.{u} 1 else ∅)) : b₁ = b₂ := by
   cases b₁ <;> cases b₂
   · rfl
@@ -366,12 +365,12 @@ private theorem exists_level_inj_in_model {N : Set ZFSet.{u}} [TransitiveModel N
       ⟨rndOfFinBool_mem_binSeqs p.1, rndOfFinBool_mem_binSeqs p.2⟩,
       rndOfFinBool_mem_binSeqs (embed p)⟩
   let g := ZFSet.sep (fun z => ∃ p ∈ Dom, z = pairOf p) B
-  have hgFin : g ∈ b3FinSubsetsIn N B :=
-    finset_image_mem_b3FinSubsetsIn (M := N) hBM Dom pairOf hPairInB (fun z => by
+  have hgFin : g ∈ finSubsetsIn N B :=
+    finset_image_mem_finSubsetsIn (M := N) hBM Dom pairOf hPairInB (fun z => by
       simp only [g, ZFSet.mem_sep]
       exact ⟨fun ⟨_, p, hp, h⟩ => ⟨p, hp, h.symm⟩,
         fun ⟨p, hp, h⟩ => ⟨h ▸ hPairInB p hp, p, hp, h.symm⟩⟩)
-  have hgM : g ∈ N := TransitiveModel.trans (b3FinSubsetsIn_mem hBM) hgFin
+  have hgM : g ∈ N := TransitiveModel.trans (finSubsetsIn_mem hBM) hgFin
   refine ⟨g, hgM, ?_, ?_⟩
   · intro a ha f hfA
     obtain ⟨q, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega d)).mp ha)
@@ -554,7 +553,7 @@ private theorem definablePred_exhaustGoodLevel {N : Set ZFSet.{u}} [TransitiveMo
         (∃ p ∈ ZFSet.prod rndBinSeqs.{u} rndBinSeqs.{u},
           p = ZFSet.pair a₂ t₁' ∧ ZFSet.pair p t₂ ∈ σ 1) →
         a₁ = a₂ ∧ t₁ = t₁')) := by
-    have hD0 := b3_pureDelta0_toDefinablePred (M := N) (hP1.and hP2)
+    have hD0 := PureDelta0.toDefinablePred (M := N) (hP1.and hP2)
     have hRe := hD0.reindex (fun
       | 0 => 5 | 1 => 6 | 2 => 7 | 3 => 8 | 4 => 9
       | 5 => 0 | 6 => 1 | 7 => 2 | 8 => 3 | _ => 4)
@@ -1081,7 +1080,7 @@ theorem rnd_predense_exhaust_cyl {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- Ground-model container for finite partial injections `(3 × 2^{<ω}) ⇀ (4 × 2^{<ω})`. -/
 noncomputable def fsRndCylInjSet (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  b3FinSubsetsIn M (ZFSet.prod
+  finSubsetsIn M (ZFSet.prod
     (ZFSet.prod (zfNat.{u} 3) rndBinSeqs.{u})
     (ZFSet.prod (zfNat.{u} 4) rndBinSeqs.{u}))
 
@@ -1090,7 +1089,7 @@ theorem fsRndCylInjSet_mem : fsRndCylInjSet M ∈ M := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h3M : zfNat.{u} 3 ∈ M := hTrans hW (zfNat_mem_omega 3)
   have h4M : zfNat.{u} 4 ∈ M := hTrans hW (zfNat_mem_omega 4)
-  exact b3FinSubsetsIn_mem (TransitiveModel.prod_mem
+  exact finSubsetsIn_mem (TransitiveModel.prod_mem
     (TransitiveModel.prod_mem h3M rndBinSeqs_mem)
     (TransitiveModel.prod_mem h4M rndBinSeqs_mem))
 
@@ -1244,7 +1243,7 @@ theorem definablePred_fsRndIsCylInj :
     let c4 := PureDelta0.ball 6 (PureDelta0.ball 7 (PureDelta0.ball 9
       ((PureDelta0.pair_mem 2 0 5).imp ((PureDelta0.pair_mem 1 0 5).imp (PureDelta0.eq 2 1)))))
     exact c1.and (c2.and (c3.and c4))
-  have hD0 := b3_pureDelta0_toDefinablePred (M := M) hRaw
+  have hD0 := PureDelta0.toDefinablePred (M := M) hRaw
   have hRe := hD0.reindex (fun
     | 0 => 5 | 1 => 6 | 2 => 7 | 3 => 0 | 4 => 1 | 5 => 2 | 6 => 3 | _ => 4)
   exact (((((hRe.spec h3M).spec h4M).spec hB).spec hD).spec hC).of_iff fun ρ _ => by
@@ -1338,7 +1337,7 @@ theorem definablePred_fsRndUnionCovers {le₂ eBook : ZFSet.{u}}
     (definablePred_pair_mem_const hle₂M).reindex (fun | 0 => 0 | _ => 4)
   have hAllQ := (hQMem.imp (hQLeW.imp hExU)).all
   have hDomSubL : DefinablePred M (fun σ => dom (σ 4) ⊆ σ 0) :=
-    b3_pureDelta0_toDefinablePred (M := M) (PureDelta0.ball_dom 4 (PureDelta0.mem 0 1))
+    PureDelta0.toDefinablePred (M := M) (PureDelta0.ball_dom 4 (PureDelta0.mem 0 1))
   have hAllL := ((DefinablePred.mem_const hW 0).imp (hDomSubL.imp hAllQ)).all
   have hIsApp : DefinablePred M (fun σ => σ 0 = apply eBook (σ 1)) := by
     have hRaw : PureDelta0 (fun τ : ℕ → ZFSet.{u} =>
@@ -1347,7 +1346,7 @@ theorem definablePred_fsRndUnionCovers {le₂ eBook : ZFSet.{u}}
       (PureDelta0.ball 0 (PureDelta0.bex 3
         ((PureDelta0.pair_mem 3 0 5).and (PureDelta0.mem 1 0)))).and
         (PureDelta0.ball 2 ((PureDelta0.pair_mem 2 0 4).imp (PureDelta0.subset 0 1)))
-    have hD0 := b3_pureDelta0_toDefinablePred (M := M) hRaw
+    have hD0 := PureDelta0.toDefinablePred (M := M) hRaw
     have hRe := hD0.reindex (fun | 0 => 2 | 1 => 3 | 2 => 0 | _ => 1)
     exact ((hRe.spec hRanE).spec heBookM).of_iff fun σ _ => by
       simp only [Function.comp_apply, envCons_zero, envCons_succ]
@@ -1658,7 +1657,7 @@ private theorem exists_cyl_inj_in_model {n L : ℕ} {s U : ZFSet.{u}}
       ⟨zfNat_mem_iff.mpr (embed p).1.isLt, rndOfFinBool_mem_binSeqs (embed p).2⟩⟩
   let f := ZFSet.sep (fun z => ∃ p ∈ Dom, z = pairOf p) Cont
   have hfM : f ∈ fsRndCylInjSet M :=
-    finset_image_mem_b3FinSubsetsIn hContM Dom pairOf hPairInC (fun z => by
+    finset_image_mem_finSubsetsIn hContM Dom pairOf hPairInC (fun z => by
       simp only [f, ZFSet.mem_sep]
       exact ⟨fun ⟨_, p, hp, h⟩ => ⟨p, hp, h.symm⟩,
         fun ⟨p, hp, h⟩ => ⟨h ▸ hPairInC p hp, p, hp, h.symm⟩⟩)

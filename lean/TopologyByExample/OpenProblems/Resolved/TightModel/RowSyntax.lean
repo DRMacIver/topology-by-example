@@ -44,13 +44,13 @@ theorem equal_ground (hx : X ∈ V) (hy : Y ∈ V) :
     fun hz ↦ (h _ (trans hy hz)).mpr hz⟩, by rintro rfl _ _; rfl⟩
 
 /-- The graph of the finite-subset operation. -/
-theorem def_fin : Definable2 V (fun y x ↦ y = b3FinSubsetsIn V x) := by
+theorem def_fin : Definable2 V (fun y x ↦ y = finSubsetsIn V x) := by
   have h : DefinablePred V (fun ρ ↦ ∀ w ∈ V, w ∈ ρ 0 ↔ w ⊆ ρ 1 ∧ IsFiniteIn V w) := by
     zfdef [definable1_isFiniteIn (M := V)]
   refine h.of_iff fun ρ hv ↦ ?_
   beta_reduce
-  rw [← equal_ground (hv 0) (b3FinSubsetsIn_mem (hv 1))]
-  exact forall_congr' fun w ↦ forall_congr' fun hw ↦ by rw [mem_b3FinSubsetsIn (hv 1),
+  rw [← equal_ground (hv 0) (finSubsetsIn_mem (hv 1))]
+  exact forall_congr' fun w ↦ forall_congr' fun hw ↦ by rw [mem_finSubsetsIn (hv 1),
     and_iff_right hw]
 
 /-- The graph of the function-space operation. -/

@@ -64,7 +64,7 @@ def maContinuumEqAleph2ConsistentWithZFC :
       (MartinsAxiomKappa (Cardinal.aleph 1) ∧ Cardinal.continuum.{0} = Cardinal.aleph 2) :=
   martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC.and
     continuumEqAleph2IndependentOfZFC.toConsistentWithZFC
-    (let ⟨M, _, hc2, _, _, _, _, _, _, _, _, _, _, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{0};
+    (let ⟨M, _, hc2, _, _, _, _, _, _, _, _, _, _, hMA⟩ := exists_ctm_ma_aleph1_profile.{0};
       ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
         satisfies_continuumEqAleph2Sentence_iff.mpr hc2⟩)
 

@@ -7,6 +7,7 @@ module
 
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.SuccPred
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Spaces.DowVanMillEDDowker

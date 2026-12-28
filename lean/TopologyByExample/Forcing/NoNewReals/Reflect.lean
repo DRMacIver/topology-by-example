@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Local
+public import TopologyByExample.Forcing.NoNewReals.Mix
 public import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!

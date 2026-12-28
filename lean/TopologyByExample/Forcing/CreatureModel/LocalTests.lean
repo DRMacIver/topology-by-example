@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.ProperPreservation.Intervals
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import Mathlib.Order.Bounds.Basic
+public import TopologyByExample.Forcing.ProperPreservation.Intervals
 import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.Bounds.Basic
+import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Proper bounding posets and intervals

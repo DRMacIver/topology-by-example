@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.EscapeTruth
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Patterns
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Threat
 
 /-!
 # Capturing the diagonal sequence below a single level
@@ -26,11 +27,11 @@ open CoherentTree
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "P" => b3SouslinTreePoset S hS hT
+local notation "P" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
-variable {G : Set Z} (hg : IsGeneric (b3SouslinTreePoset S hS hT) G)
-local notation "K" => CTM.carrier (N.extend (b3SouslinTreePoset S hS hT) hg)
+variable {G : Set Z} (hg : IsGeneric (souslinTreePoset S hS hT) G)
+local notation "K" => CTM.carrier (N.extend (souslinTreePoset S hS hT) hg)
 
 variable {σ r f R B A u v : Z} {k : ℕ} {g : ℕ → Z}
 local notation "X" => Sites S (aleph1In N.carrier) f r
@@ -117,7 +118,7 @@ theorem capture_sequence (hm : Merging S) (d : System N hS hT σ r f R)
       exact ⟨heq ▸ (show val (Splice S B s) σ ∈ (N.extend _ hh).carrier from
         ⟨σ, d.name_mem, d.name, rfl⟩), heq ▸ d.adm _ hh hr'⟩)
   have hx := sites_mem hS aleph1In_mem d.levels_mem (trans hS d.root)
-  have hu := (mem_b3FinSubsetsIn (prod_mem hx omega_mem)).mp
+  have hu := (mem_finSubsetsIn (prod_mem hx omega_mem)).mp
     (ground_finite (prod_mem hx omega_mem) c.root_tokens c.root_fin)
   exact ⟨z, hz, hzf, hzr, capture_level N hS hT hg hm d hB hb hd hr hv H hu.1
     (Packet.sequence_mem N hS hT hg d c hz hzf) (fun s hs ↦ he _ ⟨s, hs, rfl⟩)⟩

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import Mathlib.Computability.Primrec.List
 public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Computability.Primrec.List
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Labelled trees which meet a requirement at every step

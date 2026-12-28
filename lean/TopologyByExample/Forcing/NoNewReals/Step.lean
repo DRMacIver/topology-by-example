@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Tower
-public import TopologyByExample.Forcing.NoNewReals.Reflect
 public import TopologyByExample.Forcing.NoNewReals.Single
+public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!
 # Uniform extension of filters
@@ -22,7 +21,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
@@ -45,27 +44,27 @@ structure Ctx (S : CSIterSpec M κ) (o θ₀ θ K X n : ZFSet.{u}) : Prop where
   K_mem : K ∈ X
   pairs_mem : binPairs M.carrier ∈ X
   powK_mem : powersetIn M.carrier K ∈ X
-  codes_mem : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  codes_mem : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
     (binPairs M.carrier)))) ∈ X
 
 /-- The condition is generic for the members of the tower with index in `[b, a)`. -/
-@[expose] def Gens (S : CSIterSpec M κ) (n b a q : ZFSet.{u}) : Prop :=
+def Gens (S : CSIterSpec M κ) (n b a q : ZFSet.{u}) : Prop :=
   ∀ ξ N, ZFSet.pair ξ N ∈ n → b ⊆ ξ → ξ ∈ a → GenAt S b N q
 
 /-- The condition of the stage `b` is a lower bound of `g`, generic for the tower in `[b, a)`. -/
-@[expose] def Suit (S : CSIterSpec M κ) (n b a g q : ZFSet.{u}) : Prop :=
+def Suit (S : CSIterSpec M κ) (n b a g q : ZFSet.{u}) : Prop :=
   q ∈ (full S).P ∧ dom q ⊆ b ∧ LB S q g ∧ Gens S n b a q
 
 /-- Suitable lower bounds of `g` extend to lower bounds of `g'`. -/
-@[expose] def Unif (S : CSIterSpec M κ) (n b a g g' : ZFSet.{u}) : Prop :=
+def Unif (S : CSIterSpec M κ) (n b a g g' : ZFSet.{u}) : Prop :=
   ∀ q ∈ (full S).P, Suit S n b a g q →
     ∃ r ∈ (full S).P, dom r ⊆ a ∧ restrict r b = q ∧ LB S r g'
 
 /-- The filter `g` belongs to the member of the tower with index `b`. -/
-@[expose] def InTower (n b g : ZFSet.{u}) : Prop := ∀ N, ZFSet.pair b N ∈ n → g ∈ N
+def InTower (n b g : ZFSet.{u}) : Prop := ∀ N, ZFSet.pair b N ∈ n → g ∈ N
 
 /-- Filters for the stage `b` have uniform extensions to the stage `a`. -/
-@[expose] def Step (S : CSIterSpec M κ) (K n b a : ZFSet.{u}) : Prop :=
+def Step (S : CSIterSpec M κ) (K n b a : ZFSet.{u}) : Prop :=
   ∀ g, Filt S K b g → InTower n b g → ∀ p ∈ K, p ∈ (full S).P → dom p ⊆ a → restrict p b ∈ g →
     (∃ q, Suit S n b a g q) → ∃ g' ∈ M.carrier, Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g'
 
@@ -307,7 +306,7 @@ theorem Ctx.comp (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (hcκ
     (hbc : b ⊆ c) (haκ : a ∈ insert κ κ) (hca : c ⊆ a) (h₁ : Step S K n b c)
     (h₂ : Step S K n c a) : Step S K n b a := by
   intro g hg hgt p hpK hp hpa hpg ⟨q, hq⟩
-  have hpc : restrict (restrict p c) b = restrict p b := restrict_two hbc
+  have hpc : restrict (restrict p c) b = restrict p b := restrict_restrict_of_subset hbc
   obtain ⟨g₁, hg₁t, hg₁, hpg₁, hu₁⟩ := h.pick h₁ hb hbκ hc hcκ hbc hg hgt
     (h.base.model.restrict_mem hpK hc) (restrict_mem_P hcκ hp) dom_restrict_subset (by rwa [hpc])
       ⟨q, hq.mono hca⟩
@@ -316,7 +315,7 @@ theorem Ctx.comp (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (hcκ
   refine ⟨g₂, hg₂M, hg₂, hpg₂, fun q _ hq ↦ ?_⟩
   obtain ⟨r, hr, hrb⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
   obtain ⟨s, hs, hsa, hsr, hsl⟩ := hu₂ r hr.1 hr
-  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_two hbc], hsl⟩
+  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_restrict_of_subset hbc], hsl⟩
 
 /-- The empty extension. -/
 theorem Ctx.step_self (ha : a ∈ K) (haκ : a ∈ insert κ κ) : Step S K n a a := by

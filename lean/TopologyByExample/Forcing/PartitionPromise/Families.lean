@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Ray
+public import TopologyByExample.Forcing.PartitionForcing.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Point-countable families of closed sets
@@ -146,7 +146,7 @@ theorem IsCut.sparse_iff (h : IsCut b a T) (hS : S ⊆ T) (hT : T ⊆ rndBinSeqs
     fun hs ↦ hs.mono fun t ht htb ↦ ((h t (hT (hS ht))).mp htb).1⟩
 
 /-- The cone of a thin tree is thin. -/
-theorem Thin.subtree (h : Thin V F T) (ht : t ∈ T) : Thin V F (sacksSubtree T t) := by
+theorem Thin.subtree (h : Thin V F T) (ht : t ∈ T) : Thin V F (subtreeAt T t) := by
   refine ⟨h.1.subtree ht, fun a ha v hv ↦ ?_⟩
   obtain ⟨hvT, hvt | htv⟩ := ZFSet.mem_sep.mp hv
   · obtain ⟨s, hs, hts, hn⟩ := h.2 a ha t ht

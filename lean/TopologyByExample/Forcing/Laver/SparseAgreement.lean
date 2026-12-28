@@ -5,14 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Laver.Stage
-public import TopologyByExample.Forcing.Laver.TailLocalization
+public import TopologyByExample.Forcing.Laver.Iteration
+public import TopologyByExample.Forcing.Principles.SparseAgreement
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!
 # Sparse agreement in the Laver model
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+Laver forcing has the Laver property and adds a function which avoids the functions of the ground
+model. So sparse agreement holds in the Laver model over a model of CH.
+
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -21,12 +26,16 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-- The length-ω₂ countable support iteration of Laver forcing over a model of CH
-satisfies sparse agreement for families of size at most ℵ₁. -/
+open ProperIteration ProperPreservation
+
+/-- The countable support iteration of Laver forcing of length `ω₂` over a model of CH satisfies
+sparse agreement for families of size at most `ℵ₁`. -/
 theorem sparseAgreementIn_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G) :
     SparseAgreementIn (M.extend (laverIterPoset M) hG).carrier :=
-  laver_sparseAgreementIn M hCH hG (laverIter_localization M hG)
+  AllLaver.sparseAgreementIn (S := laverIterSpec M) supplies_laver_hasLaverProperty.stage
+    (allPic_laver.chStages hCH) (fun β hβ ↦ ⟨β, hβ, fun _ h ↦ h, fun h K hK ↦
+      supplies_laver_addsAvoiding.stage _ h K hK⟩) hG
 
 /-- A countable transitive model of sparse agreement. -/
 theorem exists_ctm_sparseAgreement : ∃ M : CTM.{u}, SparseAgreementIn M.carrier := by

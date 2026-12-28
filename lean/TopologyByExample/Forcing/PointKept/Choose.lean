@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Recursion
-import TopologyByExample.Forcing.MeasuredModel.Family
+public import TopologyByExample.Forcing.PointKept.Run
 import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 
 /-!

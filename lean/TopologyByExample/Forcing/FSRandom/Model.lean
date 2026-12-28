@@ -7,27 +7,20 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.Cichon
 public import TopologyByExample.Forcing.FSRandom.Splitting
-public import TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Spec
-import all TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.FSRandom.Cichon
-import all TopologyByExample.Forcing.FSRandom.Bounding
 
 /-!
 # Model A: Finite-Support Iteration of Single-Real Random Forcing over `L`
 
 This module proves productive ccc and binary Souslin-tree preservation for the length-`ω₂`
 finite-support iteration of single-real random forcing, and assembles the complete **Model A**
-existence theorem (`exists_ctm_modelA_fsRandom`):
+existence theorem (`exists_ctm_finiteSupportRandom`):
 
 1. `fsRandom_prod_hasCCC`: for any ccc forcing poset `Tpos` in `M`, the product
    `P_α × Tpos` is ccc in `M` for every `α ≤ ω₂^M` (base `0` via `σ`-centredness, limits via
-   `b3_fsIter_prod_hasCCC_limit`, successors via `fsRnd_tree_antichain_countable`).
+   `fsIter_prod_hasCCC_limit`, successors via `fsRnd_tree_antichain_countable`).
 2. `fsRandom_preserves_binarySouslinTree`: every ground-model normal binary Souslin tree remains
    a normal binary Souslin tree in `M[G]`.
-3. `exists_ctm_modelA_fsRandom`: over `L`, the length-`ω₂` FS iteration of single-real random
+3. `exists_ctm_finiteSupportRandom`: over `L`, the length-`ω₂` FS iteration of single-real random
    forcing produces a CTM `M` realizing the upper-right / high-meagre diagonal corner
    `(cov(ℳ) > ℵ₁, non(ℳ) > ℵ₁)` while retaining the shared Cohen+Random core:
    * `¬ CH`, `𝔠 = 2^{ℵ₁} = ℵ₂`, `¬ (ℵ_ω ≤ 2^𝔠)`,
@@ -61,7 +54,7 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
     (hβIns : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (Tpos : ForcingPoset M.carrier)
     (heβFunc : ZFSet.IsFunc (aleph1In M.carrier) (fsRndTreeNames M.carrier β) eβ)
-    (hAnti : (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns)
+    (hAnti : (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns)
       Tpos).IsAntichain A)
     (hA₁Def : A₁ = ZFSet.sep (fun x =>
       ∃ p ∈ (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns).P,
@@ -72,7 +65,7 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
       ∃ t ∈ Tpos.P, apply e ξ = ZFSet.pair p t ∧ ZFSet.pair p t ∈ A₁ ∧
         ∀ y, ZFSet.pair ξ y ∈ f ↔ y = ZFSet.pair (restrict p β) t)
     {H : Set ZFSet.{u}}
-    (hH : IsGeneric (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc β
+    (hH : IsGeneric (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc β
       (ZFSet.mem_insert_of_mem _ hβ2)) Tpos) H)
     (hEvalAt :
       (∀ ξ ∈ aleph1In M.carrier, ∀ η ∈ aleph1In M.carrier,
@@ -84,7 +77,7 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
           fsRndEffTree eβ (genericSet (fsIterPoset M.carrier book hBookM hBookFunc β
             (ZFSet.mem_insert_of_mem _ hβ2)) { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }) η) ∧
       (∀ Q ∈ (M.extend (fsIterPoset M.carrier book hBookM hBookFunc β
-            (ZFSet.mem_insert_of_mem _ hβ2)) (b3ProdPoset_fst_generic hH).1).carrier,
+            (ZFSet.mem_insert_of_mem _ hβ2)) (prodPoset_fst_generic hH).1).carrier,
         rndIsPrunedTree Q → 0 < fsRndMeas Q →
         ∃ ξ ∈ aleph1In M.carrier,
           fsRndEffTree eβ (genericSet (fsIterPoset M.carrier book hBookM hBookFunc β
@@ -103,12 +96,12 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
     let GSet := genericSet Pβ { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }
     fsRndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) = 0 := by
   let Pβ := fsIterPoset M.carrier book hBookM hBookFunc β (ZFSet.mem_insert_of_mem _ hβ2)
-  let Prodβ := b3ProdPoset Pβ Tpos
+  let Prodβ := prodPoset Pβ Tpos
   have : TransitiveModel M.carrier := M.model
   have hβM : β ∈ M.carrier := TransitiveModel.trans aleph2In_mem hβ2
   have hInsM : insert β β ∈ M.carrier := TransitiveModel.insert_mem hβM hβM
   let Gβ : Set ZFSet.{u} := { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }
-  have hGβ : IsGeneric Pβ Gβ := (b3ProdPoset_fst_generic hH).1
+  have hGβ : IsGeneric Pβ Gβ := (prodPoset_fst_generic hH).1
   let GSet := genericSet Pβ Gβ
   by_contra hne0
   let MK := (M.extend Pβ hGβ).carrier
@@ -155,12 +148,12 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
   have hwy₁ := Prodβ.le_trans hww₁ hw₁y₁; rw [hy₁Eq] at hwy₁
   have hwy₂ := Prodβ.le_trans hww₁ hw₁y₂; rw [hy₂Eq] at hwy₂
   have hwu₁ := Prodβ.le_trans hww₂ hw₂u₁; have hwu₂ := Prodβ.le_trans hww₂ hw₂u₂
-  have hup₁ := (b3ProdPoset_le_iff.mp hwy₁).2.2.2.2.1
-  have hup₂ := (b3ProdPoset_le_iff.mp hwy₂).2.2.2.2.1
-  have hst₁ := (b3ProdPoset_le_iff.mp hwy₁).2.2.2.2.2
-  have hst₂ := (b3ProdPoset_le_iff.mp hwy₂).2.2.2.2.2
-  have huu₁ := (b3ProdPoset_le_iff.mp hwu₁).2.2.2.2.1
-  have huu₂ := (b3ProdPoset_le_iff.mp hwu₂).2.2.2.2.1
+  have hup₁ := (prodPoset_le_iff_mem.mp hwy₁).2.2.2.2.1
+  have hup₂ := (prodPoset_le_iff_mem.mp hwy₂).2.2.2.2.1
+  have hst₁ := (prodPoset_le_iff_mem.mp hwy₁).2.2.2.2.2
+  have hst₂ := (prodPoset_le_iff_mem.mp hwy₂).2.2.2.2.2
+  have huu₁ := (prodPoset_le_iff_mem.mp hwu₁).2.2.2.2.1
+  have huu₂ := (prodPoset_le_iff_mem.mp hwu₂).2.2.2.2.1
   have hApp1 : apply p₁ β = η₁ := apply_eq_of_mem ((mem_fsDomain hInsM).mp hp₁P).2.2.1 hβη₁
   have hApp2 : apply p₂ β = η₂ := apply_eq_of_mem ((mem_fsDomain hInsM).mp hp₂P).2.2.1 hβη₂
   have hF1Mem : FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier book β) (apply book β)
@@ -173,13 +166,13 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
     rw [hApp2]; intro q hq hqu
     exact ⟨q, hq, Pβ.le_refl q hq, u₂, hu₂F,
       hGβ.subset ⟨s₂, (ZFSet.pair_mem_prod.mp (hH.subset hU2H)).2, hU2H⟩, Pβ.le_trans hqu huu₂⟩
-  have hP1Comp := b3_fsIter_succ_amalgamate hBookM hBookFunc hβ2 hβIns hp₁P hp₂P huPβ
+  have hP1Comp := fsIter_succ_amalgamate hBookM hBookFunc hβ2 hβIns hp₁P hp₂P huPβ
     hup₁ hup₂ hζ1 (fun _ => ⟨fun _ => hF1Mem, fun _ => hF2Mem⟩)
   have hnePt : ZFSet.pair p₁ t₁ ≠ ZFSet.pair p₂ t₂ := fun h =>
     hne (heInj.2 ξ₁ hξ₁1 ξ₂ hξ₂1 (ZFSet.pair p₁ t₁) hA1' hξ₁e (h ▸ hξ₂e))
   exact hAnti.2 _ (ZFSet.mem_sep.mp (hA₁Def ▸ hA1')).1 _ (ZFSet.mem_sep.mp (hA₁Def ▸
     hA2')).1 hnePt
-    ((b3ProdPoset_compat_iff hp₁P ht₁T hp₂P ht₂T).mpr ⟨hP1Comp, ⟨s, hsT, hst₁, hst₂⟩⟩)
+    ((prodPoset_compat_iff hp₁P ht₁T hp₂P ht₂T).mpr ⟨hP1Comp, ⟨s, hsT, hst₁, hst₂⟩⟩)
 
 /-- Successor-step generic boundedness for productive ccc of FS-iterated random forcing:
 in any generic extension `M[H]` for `P_β × Tpos`, the set of indices `ξ < ω₁^M` with `f(ξ) ∈ H`
@@ -193,9 +186,9 @@ private theorem fsRandom_prod_succ_bounded (M : CTM.{u}) {book β A A₁ e f : Z
     (Tpos : ForcingPoset M.carrier)
     (hStage : FSRandomStage M.carrier β (fsIterLe M.carrier book β) (apply book β))
     (hIH : HasCCC M.carrier
-      (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc β
+      (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc β
         (ZFSet.mem_insert_of_mem _ hβ2)) Tpos))
-    (hAnti : (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns)
+    (hAnti : (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns)
       Tpos).IsAntichain A)
     (hA₁M : A₁ ∈ M.carrier)
     (hA₁Def : A₁ = ZFSet.sep (fun x =>
@@ -208,14 +201,14 @@ private theorem fsRandom_prod_succ_bounded (M : CTM.{u}) {book β A A₁ e f : Z
       ∃ t ∈ Tpos.P, apply e ξ = ZFSet.pair p t ∧ ZFSet.pair p t ∈ A₁ ∧
         ∀ y, ZFSet.pair ξ y ∈ f ↔ y = ZFSet.pair (restrict p β) t)
     {H : Set ZFSet.{u}}
-    (hH : IsGeneric (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc β
+    (hH : IsGeneric (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc β
       (ZFSet.mem_insert_of_mem _ hβ2)) Tpos) H) :
     ∃ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, γ ∈ ξ →
-      ∀ y ∈ (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc β
+      ∀ y ∈ (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc β
         (ZFSet.mem_insert_of_mem _ hβ2)) Tpos).P, ZFSet.pair ξ y ∈ f → y ∉ H := by
   let Pβ := fsIterPoset M.carrier book hBookM hBookFunc β (ZFSet.mem_insert_of_mem _ hβ2)
   let Pβ1 := fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns
-  let Prodβ := b3ProdPoset Pβ Tpos
+  let Prodβ := prodPoset Pβ Tpos
   have : TransitiveModel M.carrier := M.model
   have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
@@ -227,7 +220,7 @@ private theorem fsRandom_prod_succ_bounded (M : CTM.{u}) {book β A A₁ e f : Z
   have h1EqH : aleph1In MH = aleph1In M.carrier := ccc_aleph1In_eq M Prodβ hIH hH
   have hHSetMH : genericSet Prodβ H ∈ MH := genericSet_mem_genericExtension Prodβ hH.toIsFilter
   let Gβ : Set ZFSet.{u} := { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }
-  have hGβ : IsGeneric Pβ Gβ := (b3ProdPoset_fst_generic hH).1
+  have hGβ : IsGeneric Pβ Gβ := (prodPoset_fst_generic hH).1
   let GSet := genericSet Pβ Gβ
   have hGSetEq : GSet = ZFSet.sep (fun p => ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ genericSet Prodβ H)
       Pβ.P := by
@@ -367,13 +360,13 @@ private theorem fsRandom_prod_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
     (hβIns : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (hStage : FSRandomStage M.carrier β (fsIterLe M.carrier book β) (apply book β))
     (hIH : HasCCC M.carrier
-      (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc β
+      (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc β
         (ZFSet.mem_insert_of_mem _ hβ2)) Tpos)) :
     HasCCC M.carrier
-      (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns) Tpos) := by
+      (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns) Tpos) := by
   let Pβ := fsIterPoset M.carrier book hBookM hBookFunc β (ZFSet.mem_insert_of_mem _ hβ2)
   let Pβ1 := fsIterPoset M.carrier book hBookM hBookFunc (insert β β) hβIns
-  let Prodβ := b3ProdPoset Pβ Tpos
+  let Prodβ := prodPoset Pβ Tpos
   have : TransitiveModel M.carrier := M.model
   have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hβM : β ∈ M.carrier := TransitiveModel.trans aleph2In_mem hβ2
@@ -435,8 +428,8 @@ private theorem fsRandom_prod_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
           (mem_dom.mp hγ).choose_spec)).1 with rfl | h
         · exact (h2Not hγ).elim
         · exact h⟩
-      obtain ⟨⟨u, huβ, hu1, hu2⟩, hTComp⟩ := (b3ProdPoset_compat_iff hp₁β ht₁ hp₂β ht₂).mp hComp
-      exact hAnti.2 _ hx₁A _ hx₂A hne ((b3ProdPoset_compat_iff hp₁ ht₁ hp₂ ht₂).mpr
+      obtain ⟨⟨u, huβ, hu1, hu2⟩, hTComp⟩ := (prodPoset_compat_iff hp₁β ht₁ hp₂β ht₂).mp hComp
+      exact hAnti.2 _ hx₁A _ hx₂A hne ((prodPoset_compat_iff hp₁ ht₁ hp₂ ht₂).mpr
         ⟨⟨u, fsDomain_mono hβM hInsM hβSubIns huβ,
           (fsIter_le_iff_of_mem hβIns (ZFSet.mem_insert_of_mem _ hβ2) hβSubIns huβ hp₁β).mpr hu1,
           (fsIter_le_iff_of_mem hβIns (ZFSet.mem_insert_of_mem _ hβ2) hβSubIns huβ hp₂β).mpr hu2⟩,
@@ -520,7 +513,7 @@ private theorem fsRandom_prod_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
           ⟨hwp, γ, hγβ, η,
             (ZFSet.pair_mem_prod.mp (((mem_fsDomain hInsM).mp hpP).2.1 (hE ▸ hwp))).2, hE⟩,
         fun w hwp ⟨γ, hγβ, η, _, hE⟩ => mem_restrict.mpr ⟨hwp, γ, hγβ, η, hE⟩⟩
-  exact b3_fsIter_prod_succ_contra M Prodβ hIH hfM
+  exact HasCCC.false_of_bounded M Prodβ hIH hfM
     (fun ξ hξ1 => by
       obtain ⟨p, hpP, t, htT, _, _, hfγ⟩ := hfSpec ξ hξ1
       exact ⟨ZFSet.pair (restrict p β) t,
@@ -530,7 +523,7 @@ private theorem fsRandom_prod_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
       hA₁M rfl heM heInj hfM hfSpec hH)
 
 /-- **Productive CCC for FS-Iterated Random Forcing**: for any ccc poset `Tpos` in `M` and every
-`α ≤ ω₂^M`, `b3ProdPoset (fsIterPoset M book α) Tpos` is ccc in `M`. -/
+`α ≤ ω₂^M`, `prodPoset (fsIterPoset M book α) Tpos` is ccc in `M`. -/
 theorem fsRandom_prod_hasCCC (M : CTM.{u}) {book : ZFSet.{u}}
     (Tpos : ForcingPoset M.carrier) (hTCCC : HasCCC M.carrier Tpos)
     (hBookM : book ∈ M.carrier)
@@ -538,11 +531,11 @@ theorem fsRandom_prod_hasCCC (M : CTM.{u}) {book : ZFSet.{u}}
     (hAllStage : ∀ β ∈ aleph2In M.carrier,
       FSRandomStage M.carrier β (fsIterLe M.carrier book β) (apply book β)) :
     ∀ (α : ZFSet.{u}) (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
-      HasCCC M.carrier (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc α hα) Tpos) := by
+      HasCCC M.carrier (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc α hα) Tpos) := by
   intro α hα
   refine ZFSet.mem_wf.induction
     (C := fun γ => ∀ hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier),
-      HasCCC M.carrier (b3ProdPoset (fsIterPoset M.carrier book hBookM hBookFunc γ hγ) Tpos))
+      HasCCC M.carrier (prodPoset (fsIterPoset M.carrier book hBookM hBookFunc γ hγ) Tpos))
     α (fun γ ih hγ => ?_) hα
   have hω2Ord := isOrdinal_aleph2In (M := M.carrier)
   have hγOrd : ZFSet.IsOrdinal γ := by
@@ -567,9 +560,9 @@ theorem fsRandom_prod_hasCCC (M : CTM.{u}) {book : ZFSet.{u}}
           obtain ⟨γ', hγ', _, _, rfl⟩ := ZFSet.mem_prod.mp (hpSub hz)
           exact (ZFSet.notMem_empty _ hγ').elim, fun h => (ZFSet.notMem_empty _ h).elim⟩
       exact hp0 ▸ P0.le_refl ∅ P0.one_mem_P
-    exact b3_prod_hasCCC_of_sigmaCentred P0 Tpos hP0SC hTCCC
+    exact prod_hasCCC_of_sigmaCentred P0 Tpos hP0SC hTCCC
   · by_cases hLim : ∀ β ∈ γ, insert β β ∈ γ
-    · exact b3_fsIter_prod_hasCCC_limit Tpos hBookM hBookFunc hγ hZero hLim fun β hβ => ih β hβ _
+    · exact fsIter_prod_hasCCC_limit Tpos hBookM hBookFunc hγ hZero hLim fun β hβ => ih β hβ _
     · push Not at hLim
       obtain ⟨β, hβγ, hInsNot⟩ := hLim
       have hγEq : γ = insert β β := by
@@ -607,9 +600,9 @@ theorem fsRandom_preserves_binarySouslinTree (M : CTM.{u}) {book T : ZFSet.{u}}
     (hTM : T ∈ M.carrier) (hST : IsBinarySouslinTreeIn M.carrier T) :
     IsBinarySouslinTreeIn (M.extend
       (fsIterPoset M.carrier book hBookM hBookFunc α hα) hG).carrier T :=
-  b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M
+  prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M
     (fsIterPoset M.carrier book hBookM hBookFunc α hα) hTM hST
-    (fsRandom_prod_hasCCC M (b3SouslinTreePoset T hTM hST) (b3SouslinTreePoset_hasCCC T hTM hST)
+    (fsRandom_prod_hasCCC M (souslinTreePoset T hTM hST) (souslinTreePoset_hasCCC T hTM hST)
       hBookM hBookFunc hAllStage α hα) hG
 
 /-! ## Section 2: Model A Complete Consistency Theorem -/
@@ -623,7 +616,7 @@ diagonal corner `(cov(ℳ) > ℵ₁, non(ℳ) > ℵ₁)` while preserving the fu
   `¬ (non(ℳ) = ℵ₁)`, `¬ ExistsLuzinSet`.
 * **Low bounding, splitting and tower invariants**: `𝔟 = 𝔰 = 𝔱 = ℵ₁`.
 * **Souslin tree**: `ExistsBinarySouslinTree`. -/
-theorem exists_ctm_modelA_fsRandom :
+theorem exists_ctm_finiteSupportRandom :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧

@@ -5,8 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Random.Bounding
+public import TopologyByExample.Forcing.Random.BoundingTree
+public import TopologyByExample.Forcing.Random.ChainCondition
+public import TopologyByExample.Forcing.Random.Counting
+public import TopologyByExample.Forcing.Random.Definable
+public import TopologyByExample.Forcing.Random.Exhaustion
+public import TopologyByExample.Forcing.Random.Levels
+public import TopologyByExample.Forcing.Random.Merge
+public import TopologyByExample.Forcing.Random.Model
+public import TopologyByExample.Forcing.Random.Poset
+public import TopologyByExample.Forcing.Random.Pullback
+public import TopologyByExample.Forcing.Random.Reals
+public import TopologyByExample.Forcing.Random.Supports
+public import TopologyByExample.Forcing.Random.TreeMeasure
+import TopologyByExample.Forcing.Combinatorics.Scales
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Bounding and dominating families in a random extension
@@ -31,23 +45,12 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- Eventual domination is transitive on functions from `ω` to `ω`. -/
-theorem EventuallyLe.trans_of {f g h : ZFSet.{u}} (h1 : EventuallyLe f g)
-    (h2 : EventuallyLe g h) : EventuallyLe f h := by
-  obtain ⟨a, ha, ha'⟩ := h1
-  obtain ⟨b, hb, hb'⟩ := h2
-  obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
-  obtain ⟨b, rfl⟩ := mem_omega_iff.mp hb
-  exact ⟨_, zfNat_mem_omega (max a b), fun n hn hle x hx ↦
-    hb' n hn (fun _ h ↦ hle (zfNat_subset_iff.mpr (le_max_right a b) h))
-      (ha' n hn (fun _ h ↦ hle (zfNat_subset_iff.mpr (le_max_left a b) h)) hx)⟩
-
 /-- Eventual domination, stated through the graphs of the two functions. -/
-private def GraphLe (f g : ZFSet.{u}) : Prop :=
+@[expose] def GraphLe (f g : ZFSet.{u}) : Prop :=
   ∃ N ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, N ⊆ n → ∀ a ∈ ZFSet.omega, ∀ b ∈ ZFSet.omega,
     ZFSet.pair n a ∈ f → ZFSet.pair n b ∈ g → a ⊆ b
 
-private theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
+theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
     (hg : ZFSet.IsFunc ZFSet.omega ZFSet.omega g) : GraphLe f g ↔ EventuallyLe f g := by
   refine exists_congr fun N ↦ and_congr_right fun _ ↦ forall_congr' fun n ↦
     imp_congr_right fun hn ↦ imp_congr_right fun _ ↦ ?_
@@ -59,7 +62,7 @@ private theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFS
     rwa [apply_eq_of_mem (isFunction_of_isFunc hf) ha,
       apply_eq_of_mem (isFunction_of_isFunc hg) hb] at h
 
-private theorem definable2_graphLe {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem definable2_graphLe {M : Set ZFSet.{u}} [TransitiveModel M] :
     Definable2 M GraphLe := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ N ∈ ρ 2, ∀ n ∈ ρ 2, N ⊆ n →
       ∀ a ∈ ρ 2, ∀ b ∈ ρ 2, ZFSet.pair n a ∈ ρ 0 → ZFSet.pair n b ∈ ρ 1 → a ⊆ b) :=

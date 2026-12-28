@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionPromise.Poset
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Definable
 
 /-!
@@ -26,12 +28,6 @@ namespace TopologyByExample.Forcing.PartitionPromise
 
 open TransitiveModel PartitionForcing TreePoset
 
-private theorem num_mem {V : Set ZFSet.{u}} [TransitiveModel V] (n : ℕ) : zfNat.{u} n ∈ V :=
-  trans omega_mem (zfNat_mem_omega n)
-
-private theorem fin_mem {V : Set ZFSet.{u}} [TransitiveModel V] :
-    finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
-
 private theorem uniform_nat (n : ℕ) : Uniform.{u} fun _ _ ρ ↦ ρ 0 = zfNat n :=
   .bounded (PureDelta0.isNat n 0)
 
@@ -42,13 +38,13 @@ private theorem uniform_omega : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.omega :=
 theorem uniform_rndBinSeqs : Uniform.{u} fun _ _ ρ ↦ ρ 0 = rndBinSeqs.{u} := by
   refine .eq_value (F := fun _ _ ↦ rndBinSeqs.{u}) (fun _ ↦ rndBinSeqs_mem)
     ((Uniform.subst (F := fun _ _ ↦ ZFSet.omega.{u}) (fun _ ↦ omega_mem) uniform_omega
-      (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 2) (fun _ ↦ num_mem 2) (uniform_nat 2)
+      (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 2) (fun _ ↦ zfNat_mem 2) (uniform_nat 2)
         (.bounded (.bex 1 (PureDelta0.isFunc 0 1 3))))).of_iff fun V _ ρ _ ↦ ?_)
   exact mem_finSeqs.symm
 
 /-- The set of finite sequences of natural numbers is uniformly definable. -/
 theorem uniform_finSeqs : Uniform.{u} fun _ _ ρ ↦ ρ 0 = finSeqs ZFSet.omega.{u} := by
-  refine .eq_value (F := fun _ _ ↦ finSeqs ZFSet.omega.{u}) (fun _ ↦ fin_mem)
+  refine .eq_value (F := fun _ _ ↦ finSeqs ZFSet.omega.{u}) (fun _ ↦ natSeqs_mem)
     ((Uniform.subst (F := fun _ _ ↦ ZFSet.omega.{u}) (fun _ ↦ omega_mem) uniform_omega
       (.bounded (.bex 0 (PureDelta0.isFunc 0 1 2)))).of_iff fun V _ ρ _ ↦ ?_)
   exact mem_finSeqs.symm
@@ -74,9 +70,9 @@ theorem uniform_thin : Uniform.{u} fun V _ ρ ↦ Thin V (ρ 0) (ρ 1) := by
       (fun | 0 => 5 | 1 => 0 | 2 => 1 | _ => 2))).and (.ball 4 (.ball 6 (.bex 7
         ((PureDelta0.subset 1 0).and (PureDelta0.mem 0 2).not))))
   refine (Uniform.subst (F := fun _ _ ↦ rndBinSeqs.{u}) (fun _ ↦ rndBinSeqs_mem)
-    uniform_rndBinSeqs (Uniform.subst (F := fun _ _ ↦ finSeqs ZFSet.omega.{u}) (fun _ ↦ fin_mem)
-      uniform_finSeqs (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 1) (fun _ ↦ num_mem 1)
-        (uniform_nat 1) (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 0) (fun _ ↦ num_mem 0)
+    uniform_rndBinSeqs (Uniform.subst (F := fun _ _ ↦ finSeqs ZFSet.omega.{u}) (fun _ ↦ natSeqs_mem)
+      uniform_finSeqs (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 1) (fun _ ↦ zfNat_mem 1)
+        (uniform_nat 1) (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 0) (fun _ ↦ zfNat_mem 0)
           (uniform_nat 0) (.bounded hs))))).of_iff fun V _ ρ hρ ↦ ?_
   exact ⟨fun h ↦ ⟨⟨hρ 1, h.1⟩, h.2⟩, fun h ↦ ⟨h.1.2, h.2⟩⟩
 
@@ -95,7 +91,7 @@ theorem uniform_rows : Uniform.{u} fun V _ ρ ↦ Rows V (ρ 0) := by
         ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp (PureDelta0.eq 1 0))))))
   have h := (Uniform.bounded h₁).and
     (((Uniform.bounded (PureDelta0.isFunc 2 3 0)).and (Uniform.bounded h₂).ex.not).ex.not)
-  refine (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 2) (fun _ ↦ num_mem 2)
+  refine (Uniform.subst (F := fun _ _ ↦ zfNat.{u} 2) (fun _ ↦ zfNat_mem 2)
     (uniform_nat 2) (Uniform.subst (F := fun _ _ ↦ ZFSet.omega.{u}) (fun _ ↦ omega_mem)
       uniform_omega (Uniform.subst (F := fun _ _ ↦ rndBinSeqs.{u}) (fun _ ↦ rndBinSeqs_mem)
         uniform_rndBinSeqs h))).of_iff fun V _ ρ hρ ↦ ?_

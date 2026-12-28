@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Layer028
 import Mathlib.Data.Fintype.Pi
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A universe with a Souslin tree, large cardinal characteristics and large `2^ℵ₁`
@@ -49,20 +46,20 @@ open BorelIn
 /-! ### Binary strings -/
 
 /-- The first `L` bits of `x`, as a finite binary sequence. -/
-private noncomputable def str (x : ℕ → Bool) (L : ℕ) : ZFSet.{u} :=
+@[expose] noncomputable def str (x : ℕ → Bool) (L : ℕ) : ZFSet.{u} :=
   rndOfFinBool fun i : Fin L ↦ x i
 
 /-- The bit `b` as a set. -/
-private noncomputable def bit (b : Bool) : ZFSet.{u} := zfNat (if b then 1 else 0)
+@[expose] noncomputable def bit (b : Bool) : ZFSet.{u} := zfNat (if b then 1 else 0)
 
 private theorem bit_injective {a b : Bool} (h : bit.{u} a = bit b) : a = b := by
   have := zfNat_injective h
   cases a <;> cases b <;> simp_all
 
-private theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
+theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
   zfNat_mem_iff.mpr (by cases b <;> simp)
 
-private theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
+theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
     ZFSet.pair (zfNat i) c ∈ str x L ↔ i < L ∧ c = bit (x i) := by
   have hb (b : Bool) : bit.{u} b = if b then zfNat 1 else ∅ := by cases b <;> rfl
   rw [str, pair_mem_rndOfFinBool_iff, hb]
@@ -73,7 +70,7 @@ private theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
   · rintro ⟨h, rfl⟩
     exact ⟨⟨i, h⟩, rfl, rfl⟩
 
-private theorem str_mem (x : ℕ → Bool) (L : ℕ) : str.{u} x L ∈ rndBinSeqs :=
+theorem str_mem (x : ℕ → Bool) (L : ℕ) : str.{u} x L ∈ rndBinSeqs :=
   mem_finSeqs.mpr ⟨_, zfNat_mem_omega L, rndOfFinBool_isFunc _⟩
 
 private theorem exists_pair_of_mem_str {x : ℕ → Bool} {L : ℕ} {p : ZFSet.{u}}
@@ -83,7 +80,7 @@ private theorem exists_pair_of_mem_str {x : ℕ → Bool} {L : ℕ} {p : ZFSet.{
   obtain ⟨h, rfl⟩ := pair_mem_str.mp hp
   exact ⟨i, h, rfl⟩
 
-private theorem exists_str {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
+theorem exists_str {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ (x : ℕ → Bool) (L : ℕ), s = str x L := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨L, rfl⟩ := mem_omega_iff.mp hm
@@ -115,7 +112,7 @@ private theorem str_subset {x y : ℕ → Bool} {K L : ℕ} (hKL : K ≤ L)
 /-! ### Leaving a nowhere dense tree -/
 
 /-- A string which agrees with `w` from `m` onwards, and is at least as long, leaves `T`. -/
-private def Avoids (T m w : ZFSet.{u}) : Prop :=
+@[expose] def Avoids (T m w : ZFSet.{u}) : Prop :=
   ∀ v ∈ rndBinSeqs.{u}, (∀ i ∈ ZFSet.omega, ∀ c ∈ zfNat 2, ZFSet.pair i c ∈ w →
     ∃ c' ∈ zfNat 2, ZFSet.pair i c' ∈ v ∧ (m ⊆ i → c' = c)) →
       ∃ t ∈ rndBinSeqs.{u}, t ⊆ v ∧ t ∉ T
@@ -129,7 +126,7 @@ private theorem pureDelta0_avoids (T m w B o l : ℕ) : PureDelta0 (fun ρ : ℕ
         (PureDelta0.eq 0 1))))))).imp
           (PureDelta0.bex (B + 1) ((PureDelta0.subset 0 1).and (PureDelta0.mem 0 (T + 2)).not)))
 
-private theorem exists_avoids {T : ZFSet.{u}} (hT : IsNowhereDenseTree T) (m : ℕ) :
+theorem exists_avoids {T : ZFSet.{u}} (hT : IsNowhereDenseTree T) (m : ℕ) :
     ∃ w ∈ rndBinSeqs.{u}, Avoids T (zfNat m) w := by
   have key (S : Finset (Fin m → Bool)) : ∃ (x : ℕ → Bool) (L : ℕ), m ≤ L ∧ ∀ p ∈ S,
       ∀ y : ℕ → Bool, (∀ i : Fin m, y i = p i) → (∀ i, m ≤ i → i < L → y i = x i) →
@@ -232,7 +229,7 @@ private theorem code_iterate {B : ℕ → ℕ} (hB : BorelIn.code.{u} B ∈ M) :
 
 /-- If `𝔟 > ℵ₁` and every family of `ℵ₁` functions is predicted along every function, then
 `cov(ℳ) > ℵ₁`. -/
-private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
+theorem not_meagreCoveringEqAleph1In_of_exists_predicts
     (hb : ¬ BoundingNumberEqAleph1In M)
     (hp : ∀ X ∈ M, X ⊆ omegaFunsIn M → HasInjectionIn M X (aleph1In M) →
       ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M → ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M ∧ Predicts X f g) :
@@ -263,7 +260,8 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       obtain ⟨a, ha, has⟩ := choose_fun hD fun m ↦
         let ⟨w, hw, h⟩ := exists_avoids (hFn T hT) m
         ⟨r w, w, hw, (hr w hw _).mpr rfl, h⟩
-      refine ⟨_, code_mem_iff.mpr ha, forall_omega.mpr fun m ↦ forall_omega.mpr fun k hk ↦ ?_⟩
+      refine ⟨_, code_mem_iff.mpr ha, forall_mem_omega.mpr fun m ↦ forall_mem_omega.mpr fun k hk ↦
+        ?_⟩
       exact pair_code.mp hk ▸ has m
   have hX : ran S ∈ M := ran_mem hS
   have hXs : ran S ⊆ omegaFunsIn M := fun x hx ↦
@@ -307,7 +305,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
   obtain ⟨B, hBM, hBs⟩ := choose_fun hL fun m ↦ by
     obtain ⟨k, hk⟩ := hlen (b m)
     refine ⟨max k (m + 1), zfNat_mem_iff.mpr (by omega), fun w hw ↦ ?_⟩
-    simp only [forall_omega, pair_code, zfNat_subset_iff, zfNat_mem_iff, hr w hw]
+    simp only [forall_mem_omega, pair_code, zfNat_subset_iff, zfNat_mem_iff, hr w hw]
     rintro j l rfl rfl hjl i c - hi
     exact (hk w hw hjl i c hi).trans_le (le_max_left _ _)
   have hBlt (m : ℕ) : m < B m := zfNat_mem_iff.mp (hBs m).1
@@ -327,7 +325,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       ZFSet.pair m l ∈ code b ∧ ZFSet.pair w j ∈ e ∧ j ⊆ l ∧ m ⊆ i ∧ ZFSet.pair i (zfNat 1) ∈ w
   have hR (i : ℕ) : R (zfNat i) ↔ ∃ n, ∃ w ∈ rndBinSeqs.{u}, r w = g n ∧ g n ≤ b (ℓ n) ∧
       ℓ n ≤ i ∧ ZFSet.pair (zfNat i) (bit true) ∈ w := by
-    simp only [R, exists_omega, pair_code, zfNat_subset_iff]
+    simp only [R, exists_mem_omega, pair_code, zfNat_subset_iff]
     constructor
     · rintro ⟨n, _, _, _, w, hw, rfl, rfl, rfl, hwj, hjl, hmi, hi⟩
       exact ⟨n, w, hw, (hr w hw _).mp hwj, hjl, hmi, hi⟩
@@ -387,7 +385,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       exact (bit_injective (pair_mem_str.mp (hri _ hv _ hw (hvm.trans hwr.symm) ▸ hiv)).2).symm
     · intro h
       exact ⟨n, _, hw, hwr, hle, hin, pair_mem_str.mpr ⟨hi, h ▸ rfl⟩⟩
-  obtain ⟨t, ht, hty, htT⟩ := hwT _ (str_mem y L) (forall_omega.mpr fun i c _ hc ↦ by
+  obtain ⟨t, ht, hty, htT⟩ := hwT _ (str_mem y L) (forall_mem_omega.mpr fun i c _ hc ↦ by
     obtain ⟨hi, rfl⟩ := pair_mem_str.mp hc
     exact ⟨_, bit_mem _, pair_mem_str.mpr ⟨hi, rfl⟩, fun h ↦
       congrArg bit (hxy i hi (zfNat_subset_iff.mp h))⟩)
@@ -402,7 +400,7 @@ theorem exists_ctm_all_large_power :
     ∃ N : CTM.{u}, ExistsBinarySouslinTreeIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       ¬ PowerAleph1EqContinuumIn N.carrier ∧ ¬ SplittingNumberEqAleph1In N.carrier ∧
       ¬ BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier := by
-  obtain ⟨N, hT, hs, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
+  obtain ⟨N, hT, hs, hb, hc, hp, hX⟩ := exists_ctm_souslin_predicts.{u}
   exact ⟨N, hT, hc, hp, hs, hb, Covering.not_meagreCoveringEqAleph1In_of_exists_predicts hb hX⟩
 
 namespace UniverseProfile

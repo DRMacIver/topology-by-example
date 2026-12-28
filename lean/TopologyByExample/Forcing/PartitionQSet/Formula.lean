@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Stage
+public import TopologyByExample.Forcing.PartitionQSet.Lists
 public import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PPoint.LimitReflect
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -96,8 +96,8 @@ theorem famSet_mem (h : ArithModel V θ N) {G : Set (Node × St)} (hG : Ar (real
     (hG.comp h.arithClosed (f := fun p : Node5 ↦ (p.1, (encode p.2.1, p.2.2.1)))
       (Primrec.pair .fst (Primrec.pair (Primrec.encode.comp (Primrec.fst.comp .snd))
         (Primrec.fst.comp (Primrec.snd.comp .snd)))))
-  have h1 := prod_mem_submodel h.model hω hω
-  have := sep_mem_model h.model (prod_mem_submodel h.model hω h1) (R := fun z ↦
+  have h1 := h.model.prod_mem hω hω
+  have := sep_mem_model h.model (h.model.prod_mem hω h1) (R := fun z ↦
     ∃ u ∈ ZFSet.omega.{u}, ∃ y ∈ ZFSet.prod ZFSet.omega ZFSet.omega, z = ZFSet.pair u y ∧
       ∃ a ∈ ZFSet.omega.{u}, ∃ F ∈ ZFSet.omega.{u}, y = ZFSet.pair a F ∧ R u a F F F)
     (by bdef hne [hRd _ _ _ _ _ (.var hne 3) (.var hne 1) (.var hne 0) (.var hne 0) (.var hne 0)])
@@ -232,20 +232,6 @@ def FamF (C Ω P e O p w U g H : ZFSet.{u}) : Prop :=
   ∀ n ∈ ZFSet.omega.{u}, ∃ u ∈ ZFSet.omega.{u}, (∃ a ∈ ZFSet.omega.{u}, ∃ F ∈ ZFSet.omega.{u},
     ZFSet.pair u (ZFSet.pair a F) ∈ H) ∧ ZFSet.pair n u ∈ longRel ∧ ZFSet.pair w u ∈ O
 
-/-- Quantification over the numbers of the model. -/
-theorem forall_num {Q : ZFSet.{u} → Prop} :
-    (∀ k ∈ ZFSet.omega.{u}, Q k) ↔ ∀ k : ℕ, Q (zfNat k) :=
-  ⟨fun h k ↦ h _ (zfNat_mem_omega k), fun h k hk ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    exact h k⟩
-
-/-- Quantification over the numbers of the model. -/
-theorem exists_num {Q : ZFSet.{u} → Prop} :
-    (∃ k ∈ ZFSet.omega.{u}, Q k) ↔ ∃ k : ℕ, Q (zfNat k) :=
-  ⟨fun ⟨k, hk, h⟩ ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    exact ⟨k, h⟩, fun ⟨k, h⟩ ↦ ⟨_, zfNat_mem_omega k, h⟩⟩
-
 /-- The formula is definable. -/
 theorem definable_fam (hP : P ∈ V) (he : e ∈ V) (hs : stepSet C Ω ∈ V) (hΩ : Ω ∈ V) (hO : O ∈ V) :
     DefinablePred V fun ρ ↦ FamF C Ω P e O (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
@@ -278,7 +264,7 @@ theorem famF_iff (hP : ∀ r ∈ P, r ⊆ rndBinSeqs) (hg : ∀ a, cond g a ∈ 
     · exact fun h ↦ ⟨_, hg a, (isCond_iff (hP _ (hg a))).mpr rfl, h⟩
   have hs (u : Node) : (∃ a ∈ ZFSet.omega.{u}, ∃ F ∈ ZFSet.omega.{u},
       ZFSet.pair (nd u) (ZFSet.pair a F) ∈ H) ↔ ∃ s, (u, s) ∈ famOf H := by
-    rw [exists_num]
+    rw [exists_mem_omega]
     simp only [PartitionTight.exists_node]
     exact ⟨fun ⟨a, F, h⟩ ↦ ⟨(a, F), h⟩, fun ⟨⟨a, F⟩, h⟩ ↦ ⟨a, F, h⟩⟩
   constructor
@@ -300,8 +286,8 @@ theorem famF_iff (hP : ∀ r ∈ P, r ⊆ rndBinSeqs) (hg : ∀ a, cond g a ∈ 
       obtain ⟨h6, h7⟩ := mem_nodeRel.mp h6
       exact ⟨u, (hs u).mp h4, h6, by simpa using mem_nodeRel.mp h5, h7⟩
   · rintro ⟨h1, h2, h3, h4⟩
-    refine ⟨forall_node.mpr fun u ↦ forall_num.mpr fun a ↦ forall_node.mpr fun F hu hw ↦ ?_,
-      forall_node.mpr fun u ↦ forall_node.mpr fun u' hu' ↦ forall_num.mpr fun a ↦
+    refine ⟨forall_node.mpr fun u ↦ forall_mem_omega.mpr fun a ↦ forall_node.mpr fun F hu hw ↦ ?_,
+      forall_node.mpr fun u ↦ forall_node.mpr fun u' hu' ↦ forall_mem_omega.mpr fun a ↦
         forall_node.mpr fun F hu hw ↦ ?_, forall_node.mpr fun n ↦ ?_⟩
     · have hw := mem_nodeRel.mp hw
       obtain ⟨h5, h6, h7⟩ := h1 u (a, F) hu hw

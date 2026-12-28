@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Reading
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PartitionTight.Switch
+public import TopologyByExample.Forcing.PartitionTight.Sets
+public import TopologyByExample.Forcing.PartitionTight.Uniform
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -31,7 +33,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {C Ω L K I T J S θ N p q r a : ZFSet.{u}} {u v w w₀ : Node} {n m : ℕ}
@@ -81,14 +82,10 @@ theorem ord_mem (A : ArithModel V θ N) (hl : Q.le ∈ N) (hL : L ∈ N) (n : �
   have hn : zfNat n ∈ N := A.nat n
   exact sep_mem_model A.model hl (by bdef hne)
 
-private theorem fst_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V := by
-  have h1 : ({a} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact trans (trans h h1) (ZFSet.mem_singleton.mpr rfl)
-
 /-- Nodes above `w₀` whose labels are parts of the labels of another node. -/
 def below (w₀ : Node) : ZFSet.{u} := nodeRel fun v u ↦ w₀ <+: v ∧ Under w₀.length v u
 
-private theorem ar_below {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) (w₀ : Node) :
+theorem ar_below {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) (w₀ : Node) :
     Ar 𝒩 fun p : Node × Node ↦ w₀ <+: p.1 ∧ Under w₀.length p.1 p.2 := by
   refine .and h𝒩 (by arith h𝒩) (Ar.of_iff (R := fun p : Node × Node ↦ p.1.length = p.2.length ∧
     ∀ j x y, w₀.length ≤ j → p.1[j]? = some x → p.2[j]? = some y → Part x y) ?_ fun _ ↦ Iff.rfl)
@@ -128,7 +125,7 @@ theorem forced_mem (A : ArithModel V θ N) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (h
   have hne := A.nonempty
   have hω := A.omega
   have h1 : below w₀ ∈ N := A.nodeRel_mem (ar_below A.arithClosed w₀)
-  exact sep_mem_model A.model (prod_mem_submodel A.model hP hω) (by bdef hne)
+  exact sep_mem_model A.model (Model.prod_mem A.model hP hω) (by bdef hne)
 
 /-- The table is contained in the forced table. -/
 theorem subset_forced (hT : PosTable C Ω Q.P Q.le T p w₀) (hr : Q.Le r p) (hw : w₀ <+: w)
@@ -218,12 +215,12 @@ theorem strong_forced (h : Fusing V Q L K I) (hst : stepSet C Ω ∈ V) (hTV : T
       have hP := Q.P_mem
       have hl := Q.le_mem
       have hrV := trans hP hr
-      have hwV : nd.{u} w ∈ V := nat_mem _
+      have hwV : nd.{u} w ∈ V := zfNat_mem _
       have hkV : ZFSet.pair b (zfNat k) ∈ V := by
         obtain ⟨x, hx⟩ := exists_good C b k
         have h2 : ZFSet.pair (ZFSet.pair b (zfNat k)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
             stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
-        exact fst_mem (trans hst h2)
+        exact oca_fst_mem_of_pair_mem (trans hst h2)
       have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
       exact sep_mem_of_definable (by zfdef) hP
     have hDi {d : ZFSet.{u}} : d ∈ D ↔ Q.Le d r ∧ ∃ v x, w₀ <+: v ∧ Under w₀.length v w ∧
@@ -272,7 +269,7 @@ theorem exists_mem_genTree {G : Set ZFSet.{u}} (hG : IsGeneric Q G) (hT : T ∈ 
     (h : ZFSet.pair q (nd u) ∈ forced Q T w₀) :
     ∃ v ∈ genTree G T, w₀ <+: v ∧ Under w₀.length v u := by
   have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
-  have huV : nd.{u} u ∈ V := nat_mem _
+  have huV : nd.{u} u ∈ V := zfNat_mem _
   obtain ⟨-, h1⟩ := mem_forced.mp h
   obtain ⟨r, hr, ⟨v, hv, h3, h4⟩, -⟩ := hG.meets_definable_denseBelow hq
     (Q := fun r ↦ ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair v (nd u) ∈ below w₀ ∧ ZFSet.pair r v ∈ T)

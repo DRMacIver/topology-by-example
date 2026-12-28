@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CH
-public import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Iteration.CHStages
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Iteration.SmallFamilies
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # The continuum after a countable-support iteration over CH
@@ -35,12 +35,12 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- `x` is read, using `g`, from a sequence of sets of conditions with domains inside `α`. -/
-private def ReadBelow (S C g α x : ZFSet.{u}) : Prop :=
+@[expose] def ReadBelow (S C g α x : ZFSet.{u}) : Prop :=
   ∃ F ∈ S, (∀ n ∈ ZFSet.omega, ∀ A ∈ C, ZFSet.pair n A ∈ F → ∀ p ∈ A, ∀ γ ∈ dom p, γ ∈ α) ∧
     ∀ n ∈ ZFSet.omega, (n ∈ x → ∃ A ∈ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ g) ∧
       ((∃ A ∈ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ g) → n ∈ x)
 
-private theorem pureDelta0_readBelow (x α w S C g : ℕ) :
+theorem pureDelta0_readBelow (x α w S C g : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ F ∈ ρ S, (∀ n ∈ ρ w, ∀ A ∈ ρ C,
         ZFSet.pair n A ∈ F → ∀ p ∈ A, ∀ γ ∈ dom p, γ ∈ ρ α) ∧
       ∀ n ∈ ρ w, (n ∈ ρ x → ∃ A ∈ ρ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ ρ g) ∧
@@ -102,20 +102,20 @@ theorem csIter_exists_stage_containing (spec : CSIterSpec M (aleph2In M.carrier)
       ⟨hz, γ, hb γ (hran h (mem_dom.mpr ⟨v, e ▸ hz⟩)), v, e⟩⟩
   exact he ▸ csIterP_restrict_mem spec (isOrdinal_aleph2In.mem hα) (trans h2 hα) h2 (hs h)
 
-variable (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHIn M.carrier)
-  (hp : CSIterAllProper M spec) (hi : CSIterStageIsoFixed M spec) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+section CHStages
 
-include hCH hp hi
+variable {spec : CSIterSpec M (aleph2In M.carrier)} (h : ProperIteration.CHStages spec)
+  {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
 
-/-- Alephs are preserved by a proper countable-support iteration of length `ω₂` over CH. -/
-theorem csIter_alephNatIn_eq (n : ℕ) :
+include h
+
+/-- The iteration preserves alephs. -/
+theorem ProperIteration.CHStages.alephNatIn_eq (n : ℕ) :
     alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
-  proper_and_aleph2CC_preserves_alephNat M _ (csIter_isProper spec hp)
-    ((hasKappaCC_aleph2In_iff _).mp (csIter_hasAleph2CC_of_ch spec hCH hp hi)) hG n
+  proper_and_aleph2CC_preserves_alephNat M _ (csIter_isProper spec h.proper) h.aleph2CC hG n
 
-/-- A proper countable-support iteration of length `ω₂` over CH gives `𝔠 ≤ ℵ₂`. -/
-theorem csIter_continuum_le :
+/-- The iteration gives `𝔠 ≤ ℵ₂`. -/
+theorem ProperIteration.CHStages.continuum_le :
     HasInjectionIn (M.extend _ hG).carrier (powersetIn (M.extend _ hG).carrier ZFSet.omega)
       (aleph2In (M.extend _ hG).carrier) := by
   let P := csIterPoset M spec (ZFSet.mem_insert _ _)
@@ -125,10 +125,9 @@ theorem csIter_continuum_le :
   have hwN : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have e1 : aleph1In N = aleph1In M.carrier := csIter_alephNatIn_eq spec hCH hp hi hG 1
-  have e2 : aleph2In N = aleph2In M.carrier := csIter_alephNatIn_eq spec hCH hp hi hG 2
-  have hcc : HasAleph2CC M.carrier P :=
-    (hasKappaCC_aleph2In_iff _).mp (csIter_hasAleph2CC_of_ch spec hCH hp hi)
+  have e1 : aleph1In N = aleph1In M.carrier := h.alephNatIn_eq hG 1
+  have e2 : aleph2In N = aleph2In M.carrier := h.alephNatIn_eq hG 2
+  have hcc : HasAleph2CC M.carrier P := h.aleph2CC
   let C := antichainsIn M.carrier P
   have hC : C ∈ M.carrier := antichainsIn_mem P
   let S := funsIn M.carrier ZFSet.omega C
@@ -153,9 +152,9 @@ theorem csIter_continuum_le :
       rw [csIterInclEmbedding_preimage] at h
       exact h
     have he : aleph1In A = aleph1In N := (proper_preserves_aleph1 M Q
-      (csIter_isProper_of_shelahIH spec hα' (csIter_shelah_extension spec hp hα')) hk).trans
+      (h.isProper_stage hα') hk).trans
       e1.symm
-    obtain ⟨e, hem, hei⟩ := csIter_ch spec hCH hp hi hα hk
+    obtain ⟨e, hem, hei⟩ := h.ch hα hk
     have hsub : B ⊆ powersetIn A ZFSet.omega := fun x hx ↦ by
       obtain ⟨hxw, F, hF, hd, hx⟩ := hr x hx
       obtain ⟨hFm, hFf⟩ := (mem_funsIn hw hC).mp hF
@@ -243,5 +242,28 @@ theorem csIter_continuum_le :
         (hRs α hα x (hB.2 hx)).1 hx⟩)
       (hasInjectionIn_of_subset aleph1In_mem
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
+
+end CHStages
+
+section StageIso
+
+variable (spec : CSIterSpec M (aleph2In M.carrier)) (hCH : CHIn M.carrier)
+  (hp : CSIterAllProper M spec) (hi : CSIterStageIsoFixed M spec) {G : Set ZFSet.{u}}
+  (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+
+include hCH hp hi
+
+/-- Alephs are preserved by a proper countable-support iteration of length `ω₂` over CH. -/
+theorem csIter_alephNatIn_eq (n : ℕ) :
+    alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
+  (csIter_chStages spec hCH hp hi).alephNatIn_eq hG n
+
+/-- A proper countable-support iteration of length `ω₂` over CH gives `𝔠 ≤ ℵ₂`. -/
+theorem csIter_continuum_le :
+    HasInjectionIn (M.extend _ hG).carrier (powersetIn (M.extend _ hG).carrier ZFSet.omega)
+      (aleph2In (M.extend _ hG).carrier) :=
+  (csIter_chStages spec hCH hp hi).continuum_le hG
+
+end StageIso
 
 end TopologyByExample.Forcing

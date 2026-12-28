@@ -1,0 +1,123 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
+public import TopologyByExample.Forcing.Model.Elements
+
+/-!
+# Isomorphic models with separated indices
+
+Choose the models and the two indices in the original universe by
+the continuum hypothesis. Each index is a limit of uncountable
+cofinality since a countable cofinal set in a model would fix the
+index under the isomorphism.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CapturePairing
+
+open TransitiveModel PPointLimit TreePoset
+open CaptureCuts CaptureThreads CaptureMixed
+
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {K N X : ZFSet.{u}} {h i j k u x y z θ : ZFSet.{u}}
+
+open CaptureStages CaptureIteration ProperIteration
+
+/-- The two isomorphic models and the corresponding separated indices. -/
+structure Pair (V : Set ZFSet.{u}) [TransitiveModel V] (θ K N h i j : ZFSet.{u}) : Prop where
+  iso : IsoPair V θ K N h
+  fixed : ∀ x ∈ K, x ∈ N → apply h x = x
+  first : i ∈ aleph2In V
+  second : j ∈ aleph2In V
+  lt : i ∈ j
+  left : i ∈ K
+  right : j ∈ N
+  map : apply h i = j
+  init : ∀ x, (x ∈ K ∧ x ∈ i) ↔ (x ∈ N ∧ x ∈ j)
+  below : ∀ x ∈ K, x ∈ aleph2In V → x ∈ j
+
+/-- All countably many parameters may be included in both models. -/
+theorem exists_pair (hc : CHIn V) (hx : X ∈ V) (hs : IsCountableIn V X) :
+    ∃ θ K N h i j, Pair V θ K N h i j ∧ X ⊆ K ∧ X ⊆ N ∧
+      aleph2In V ∈ K ∧ aleph2In V ∈ N := by
+  have hm := aleph2In_mem (M := V)
+  have hb := insert_mem hm hx
+  obtain ⟨θ, ht, hr, hh, hv⟩ := exists_regular_uncountable_cardinal_with hb
+  have hu := heredCardLtIn_isTransitive ht hr.1
+  have hv' := hu _ hv (ZFSet.mem_insert _ _)
+  obtain ⟨i, hi, j, hj, hij, K, -, N, -, h, hm', hk, hn, h₁, h₂, hi', hj', he,
+    h₃, hf, hin, hl⟩ := exists_isomorphic_submodels_of_ch hc ht hb
+      (fun _ hy ↦ hu _ hv hy) (isCountableIn_insert hm hx hs)
+      ⟨_, ZFSet.mem_insert _ _⟩ (fun _ hy ↦ hu _ hv' hy)
+  exact ⟨_, _, _, _, _, _, ⟨⟨ht, hr, hh, hk, hn, hm', he⟩, hf, hi, hj, hij, hi', hj',
+    h₃, hin, hl⟩, fun _ hy ↦ h₁ (ZFSet.mem_insert_of_mem _ hy),
+    fun _ hy ↦ h₂ (ZFSet.mem_insert_of_mem _ hy), h₁ (ZFSet.mem_insert _ _),
+    h₂ (ZFSet.mem_insert _ _)⟩
+
+namespace Pair
+
+variable (H₀ : Pair V θ K N h i j)
+include H₀
+
+/-- Every ordinal of the first model below its index belongs to both models. -/
+theorem same (hx : x ∈ K) (hi : x ∈ i) : x ∈ N := ((H₀.init x).mp ⟨hx, hi⟩).1
+
+/-- Any common cut below the second uncountable cardinal precedes the first index. -/
+theorem common (hx : x ∈ K) (hy : x ∈ N) (hκ : x ∈ aleph2In V) : x ∈ i :=
+  ((H₀.init x).mpr ⟨hy, H₀.below x hx hκ⟩).2
+
+/-- A countable element of the first model below the index is fixed pointwise. -/
+theorem fixed_set (hx : x ∈ K) (hc : IsCountableIn V x) (hs : x ⊆ i) : apply h x = x := by
+  have hK := H₀.iso.model₁.countable_subset hx hc
+  have he (y) (hy : y ∈ x) := H₀.fixed y (hK hy) (H₀.same (hK hy) (hs hy))
+  ext y
+  rw [H₀.iso.mem_image hx hc]
+  exact ⟨fun ⟨z, hz, he'⟩ ↦ he'.symm ▸ (he z hz).symm ▸ hz, fun hy ↦ ⟨y, hy, he _ hy⟩⟩
+
+/-- The first index has no countable cofinal subset. -/
+theorem long : ¬Short V i := by
+  intro hs
+  obtain ⟨x, hx, hi, hc, he⟩ :=
+    short_in H₀.iso.model₁ H₀.left hs
+  have h' : apply h i = ZFSet.sUnion (apply h x) :=
+    (H₀.iso.transfer_list (PureDelta0.isSUnion 1 0) [i, x]
+      (by simp [H₀.left, hx]) hx).mp he
+  rw [H₀.map, H₀.fixed_set hx hc hi, ← he] at h'
+  exact ZFSet.mem_irrefl _ (h' ▸ H₀.lt)
+
+/-- The first index is a nonzero limit. -/
+theorem limit : Limit i := by
+  rcases CaptureStages.split (isOrdinal_aleph2In.mem H₀.first) with he | ⟨k, he, -⟩ | hl
+  · have hv : ∅ ∈ N := elemSubmodel_empty_mem H₀.iso.mem H₀.iso.regular H₀.iso.omega
+      H₀.iso.right.2.2 ⟨_, H₀.right⟩
+    have hi := H₀.fixed i H₀.left (he.symm ▸ hv)
+    exact (ZFSet.mem_irrefl _ (hi ▸ H₀.map ▸ H₀.lt)).elim
+  · have hk := (isOrdinal_aleph2In.mem H₀.first).mem
+      (show k ∈ i by rw [he]; exact ZFSet.mem_insert _ _)
+    have hki : k ∈ i := by rw [he]; exact ZFSet.mem_insert _ _
+    have hkm : k ∈ K := by
+      rw [← sUnion_insert_self hk, ← he]
+      exact H₀.iso.model₁.sUnion_mem H₀.left
+    have hv : apply h i = insert (apply h k) (apply h k) :=
+      (H₀.iso.transfer_list (PureDelta0.isSucc 1 0) [i, k]
+        (by simp [H₀.left, hkm]) hkm).mp he
+    rw [H₀.map, H₀.fixed _ hkm (H₀.same hkm hki), ← he] at hv
+    exact (ZFSet.mem_irrefl _ (hv ▸ H₀.lt)).elim
+  exact hl
+
+end Pair
+
+end TopologyByExample.Forcing.CapturePairing

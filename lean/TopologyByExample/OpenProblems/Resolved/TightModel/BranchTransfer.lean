@@ -65,7 +65,7 @@ theorem countable (l : Lift V W) (ha : A ∈ V) (h : IsCountableIn W A) : IsCoun
 
 /-- An old club remains a club when ω₁ is preserved. -/
 theorem club (he : aleph1In W = aleph1In V) (hc : IsClubIn V C) : IsClubIn W C := by
-  unfold IsClubIn
+  unfold IsClubIn IsClubInAt
   rw [he]
   exact hc
 
@@ -76,11 +76,11 @@ theorem stationary_down (hs : V ⊆ W) (he : aleph1In W = aleph1In V)
 
 /-- Extract a cone forcing stationarity from one stationary evaluation. -/
 theorem cone_of_branch (ht : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
-    (hh : IsGeneric (b3SouslinTreePoset T ht hT) H) (hr : R ∈ M.carrier)
+    (hh : IsGeneric (souslinTreePoset T ht hT) H) (hr : R ∈ M.carrier)
     (hs : IsStationaryIn (M.extend _ hh).carrier (traceOf (aleph1In M.carrier) R H)) :
     ∃ b ∈ H, Frequent M.carrier T R b := by
   have he := souslinTree_aleph1In_eq M ht hT hh
-  have hle := @souslinTreePoset_le_iff M T ht hT
+  have hle := @souslinTreePoset_le_iff _ _ T ht hT
   have hn : ∀ r ∈ H, ¬ Bad M.carrier T R r := by
     rintro r hrg ⟨C, hc, ha⟩
     obtain ⟨hcm, hcl⟩ := mem_clubsIn.mp hc
@@ -96,8 +96,8 @@ theorem cone_of_branch (ht : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carr
 theorem branch (l : Lift M.carrier N.carrier)
     {ht : T ∈ M.carrier} {hT : IsBinarySouslinTreeIn M.carrier T}
     {ht' : T ∈ N.carrier} {hT' : IsBinarySouslinTreeIn N.carrier T}
-    (hg : IsGeneric (b3SouslinTreePoset T ht hT) H)
-    (hh : IsGeneric (b3SouslinTreePoset T ht' hT') H) :
+    (hg : IsGeneric (souslinTreePoset T ht hT) H)
+    (hh : IsGeneric (souslinTreePoset T ht' hT') H) :
     Lift (M.extend _ hg).carrier (N.extend _ hh).carrier := by
   have h₁ := souslinTree_aleph1In_eq M ht hT hg
   have h₂ := souslinTree_aleph1In_eq N ht' hT' hh

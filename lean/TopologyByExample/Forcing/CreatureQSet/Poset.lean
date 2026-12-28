@@ -6,10 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.FilterMiller.Coding
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # The poset of trees with big sets of labels
@@ -40,15 +42,10 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- The labels of the immediate successors of the node `t` in `p`. -/
 def lab (p t : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun d ↦ snoc t d ∈ p) ZFSet.omega
 
-/-- Extensions of sequences are definable. -/
-theorem definable_snoc {V : Set ZFSet.{u}} [TransitiveModel V] :
-    Definable3 V fun y t d ↦ y = snoc t d :=
-  (PureDelta0.isSnoc 1 2 0).toDefinablePred
-
 /-- Extensions of sequences belong to the model. -/
 theorem snoc_mem_model {V : Set ZFSet.{u}} [TransitiveModel V] :
     ∀ t ∈ V, ∀ d ∈ V, snoc t d ∈ V := fun _ ht _ hd ↦
-  (DefTerm.snoc (N := V) (.const ht) (.const hd)).mem (fun _ ↦ ∅) fun _ ↦ empty_mem V
+  (DefTerm.snoc (V := V) (.const ht) (.const hd)).mem (fun _ ↦ ∅) fun _ ↦ empty_mem V
 
 /-- The set of labels is a definable term. -/
 theorem _root_.TopologyByExample.Forcing.DefTerm.lab {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -87,7 +84,7 @@ variable (D : Params M)
 /-- All finite sequences of labels. -/
 def full : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair n v ∈ s →
-    ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ D.ν ∧ v ∈ b) Seqs.{u}
+    ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ D.ν ∧ v ∈ b) natSeqs.{u}
 
 /-- The set of labels is big at the place `j`, with the exponent `n`. -/
 def BigAt (j n : ℕ) (O : Set ℕ) : Prop := D.sys.Big j n O
@@ -129,7 +126,7 @@ def Right (Y l : ZFSet.{u}) (j d : ℕ) : Prop :=
 structure IsCond (T Y p : ZFSet.{u}) : Prop where
   sub : p ⊆ D.full
   ne : ∅ ∈ p
-  down : ∀ t ∈ p, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ p
+  down : ∀ t ∈ p, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ p
   next : ∀ t ∈ p, ∃ d : ℕ, snoc t (zfNat d) ∈ p
   big : ∀ n : ℕ, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n (nums (lab p t))
   right : ∀ l ∈ aleph1In M, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T →
@@ -175,10 +172,10 @@ theorem full_mem : D.full ∈ M := by
   exact sep_mem_of_definable (by zfdef) (finSeqs_mem_of_mem hω)
 
 /-- Nodes are finite sequences. -/
-theorem full_sub : D.full ⊆ Seqs.{u} := ZFSet.sep_subset
+theorem full_sub : D.full ⊆ natSeqs.{u} := ZFSet.sep_subset
 
 /-- Initial segments of nodes are nodes. -/
-theorem full_down (ht : t ∈ D.full) {s : ZFSet.{u}} (hs : s ∈ Seqs.{u}) (h : s ⊆ t) :
+theorem full_down (ht : t ∈ D.full) {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (h : s ⊆ t) :
     s ∈ D.full :=
   ZFSet.mem_sep.mpr ⟨hs, fun n hn v hv hp ↦ (ZFSet.mem_sep.mp ht).2 n hn v hv (h hp)⟩
 
@@ -205,7 +202,7 @@ theorem snoc_mem_full (ht : t ∈ D.full) {d : ℕ} : snoc t (zfNat d) ∈ D.ful
     · exact (ZFSet.mem_sep.mp ht).2 a ha v hv hp
 
 /-- The length of an immediate successor. -/
-theorem lh_snoc (ht : t ∈ Seqs.{u}) (d : ℕ) : lh (snoc t (zfNat d)) = lh t + 1 :=
+theorem lh_snoc (ht : t ∈ natSeqs.{u}) (d : ℕ) : lh (snoc t (zfNat d)) = lh t + 1 :=
   lh_eq (snoc_mem_finSeqs ht (zfNat_mem_omega d))
     (by rw [dom_snoc ht (zfNat_mem_omega d), dom_eq ht]; rfl)
 
@@ -273,7 +270,7 @@ theorem isCond_full : D.IsCond T Y D.full where
     exact ⟨d, mem_nums_lab.mp hd, h⟩⟩
 
 /-- The formula for domains. -/
-theorem domOn_iff (ht : t ∈ Seqs.{u}) {j : ℕ} :
+theorem domOn_iff (ht : t ∈ natSeqs.{u}) {j : ℕ} :
     DomOn ZFSet.omega.{u} t (zfNat j) ↔ j = lh t := by
   have hf {i : ℕ} : (∃ v ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat i) v ∈ t) ↔ i < lh t := by
     rw [← zfNat_mem_iff, ← dom_eq ht]
@@ -295,7 +292,7 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
     (hy : ∀ l ∈ aleph1In M, y l ↔ l ∈ Y) :
     CondOn V D.full ∅ D.E (aleph1In M) ZFSet.omega D.β T y p ↔ D.IsCond T Y p := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hsub {k t : ZFSet.{u}} {Q : ZFSet.{u} → Prop} (ht : t ∈ Seqs.{u}) (hk : k ∈ ZFSet.omega) :
+  have hsub {k t : ZFSet.{u}} {Q : ZFSet.{u} → Prop} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega) :
       (∀ j ∈ ZFSet.omega.{u}, k ⊆ j → DomOn ZFSet.omega t j → j ∈ T → Q j) ↔
         (k ⊆ zfNat (lh t) → zfNat (lh t) ∈ T → Q (zfNat (lh t))) := by
     constructor
@@ -308,8 +305,8 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
   · rintro ⟨h1, h2, h3, h4, h5, h6⟩
     have hs {t} (ht : t ∈ p) := full_sub (h1 ht)
     refine ⟨h1, h2, fun t ht s hs' hst ↦ h3 t ht s (full_down (h1 ht) hs' hst) hst,
-      fun t ht ↦ exists_nat.mp (h4 t ht), fun n ↦ ?_, fun l hl ↦ ?_⟩
-    · obtain ⟨k, hk, h⟩ := exists_nat.mp (h5 _ (zfNat_mem_omega n)) |>.imp fun k h ↦
+      fun t ht ↦ exists_mem_omega.mp (h4 t ht), fun n ↦ ?_, fun l hl ↦ ?_⟩
+    · obtain ⟨k, hk, h⟩ := exists_mem_omega.mp (h5 _ (zfNat_mem_omega n)) |>.imp fun k h ↦
         And.intro trivial h
       refine ⟨k, fun t ht hkt hT ↦ ?_⟩
       obtain ⟨O, -, _, -, rfl, hO, hOω, hOi⟩ := (hsub (hs ht) (zfNat_mem_omega k)).mp (h t ht)
@@ -317,21 +314,21 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
       have he : nums (lab p t) = nums O :=
         Set.ext fun d ↦ mem_nums_lab.trans (hOi _ (zfNat_mem_omega d)).symm
       exact he ▸ ((D.mem_β _ _ _).mp hO).2
-    · obtain ⟨k, h⟩ := exists_nat.mp (h6 l hl)
+    · obtain ⟨k, h⟩ := exists_mem_omega.mp (h6 l hl)
       refine ⟨k, fun t ht hkt hT ↦ ?_⟩
-      obtain ⟨d, hd, _, -, rfl, h⟩ := exists_nat.mp
+      obtain ⟨d, hd, _, -, rfl, h⟩ := exists_mem_omega.mp
         ((hsub (hs ht) (zfNat_mem_omega k)).mp (h t ht) (zfNat_subset_iff.mpr hkt) hT)
       exact ⟨d, hd, h.trans (hy l hl)⟩
   · intro h
     have hs {t} (ht : t ∈ p) := full_sub (h.sub ht)
     refine ⟨h.sub, h.ne, fun t ht s hs hst ↦ h.down t ht s (full_sub hs) hst,
-      fun t ht ↦ exists_nat.mpr (h.next t ht), fun n hn ↦ ?_, fun l hl ↦ ?_⟩
+      fun t ht ↦ exists_mem_omega.mpr (h.next t ht), fun n hn ↦ ?_, fun l hl ↦ ?_⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨k, hk⟩ := h.big n
       refine ⟨_, zfNat_mem_omega k, fun t ht ↦
         (hsub (hs ht) (zfNat_mem_omega k)).mpr fun hkt hT ↦ ?_⟩
       have hO : lab p t ∈ V := lab_mem hp (trans hp ht)
-      refine ⟨lab p t, hO, _, pair_mem (nat_mem n) hO, rfl, (D.mem_β _ _ _).mpr ⟨fun z hz ↦ ?_,
+      refine ⟨lab p t, hO, _, pair_mem (zfNat_mem n) hO, rfl, (D.mem_β _ _ _).mpr ⟨fun z hz ↦ ?_,
         hk t ht (zfNat_subset_iff.mp hkt) hT⟩, ZFSet.sep_subset,
         fun d hd ↦ ZFSet.mem_sep.trans (and_iff_right hd)⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hz).1
@@ -340,7 +337,7 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
       refine ⟨_, zfNat_mem_omega k, fun t ht ↦
         (hsub (hs ht) (zfNat_mem_omega k)).mpr fun hkt hT ↦ ?_⟩
       obtain ⟨d, hd, h⟩ := hk t ht (zfNat_subset_iff.mp hkt) hT
-      exact ⟨_, zfNat_mem_omega d, hd, _, pair_mem (hMV (trans aleph1In_mem hl)) (nat_mem _), rfl,
+      exact ⟨_, zfNat_mem_omega d, hd, _, pair_mem (hMV (trans aleph1In_mem hl)) (zfNat_mem _), rfl,
         h.trans (hy l hl).symm⟩
 
 /-- The formula describes the validity of the parameters. -/
@@ -364,7 +361,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
         (hyi : ∀ a ∈ ZFSet.omega.{u}, a ∈ y ↔ ZFSet.pair (zfNat n) a ∈ S)
         (hS : ∀ a, ZFSet.pair (zfNat n) a ∈ S → a ∈ ZFSet.omega) :
         (∃ f ∈ V, IsInjection y (zfNat (Num.s' n)) f) ↔ (slice S n).encard ≤ Num.s' n := by
-      refine (hasInjectionIn_iff_size hy (nat_mem _)
+      refine (hasInjectionIn_iff_size hy (zfNat_mem _)
         (size_zfNat (Num.s' n) ▸ ENat.natCast_ne_top _)).trans ?_
       rw [size_zfNat]
       refine iff_of_eq (congrArg (· ≤ _) (congrArg Set.encard (Set.ext fun a ↦ ?_)))
@@ -381,7 +378,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
       refine ⟨fun q hq ↦ ZFSet.mem_prod.mp (h.sub hq), fun n hn c _ hc ↦ ?_⟩
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain rfl := hσ.eq hc
-      have hn := nat_mem (V := V) n
+      have hn := zfNat_mem (M := V) n
       have hy : ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega ∈ V :=
         sep_mem_of_definable (by zfdef) hω
       have hyω : ∀ a ∈ ZFSet.sep (fun a ↦ ZFSet.pair (zfNat n) a ∈ S) ZFSet.omega,
@@ -396,7 +393,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
         ZFSet.pair l (ZFSet.pair j a) ∈ D.x → ZFSet.pair j a ∉ S) ↔
       ∀ l ∈ aleph1In M, ξ ⊆ l → ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l S (zfNat j) := by
     refine forall₃_congr fun l hl _ ↦ ?_
-    rw [exists_nat, Filter.eventually_atTop]
+    rw [exists_mem_omega, Filter.eventually_atTop]
     refine exists_congr fun k ↦ ⟨fun h j hj a ha ↦ ?_, fun h j hj hkj a _ ha ↦ ?_⟩
     · exact h _ (zfNat_mem_omega j) (zfNat_subset_iff.mpr hj) a
         (by rw [(pair_mem_x hl).mp ha]; exact zfNat_mem_omega _) ha

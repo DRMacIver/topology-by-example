@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LargePower.Models
-public import TopologyByExample.Forcing.ShortIteration.Fusion
-public import TopologyByExample.Forcing.ShortIteration.Trees
-public import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
+public import TopologyByExample.Forcing.LargePower.Ground
+public import TopologyByExample.Forcing.Sacks.Cardinals
+public import TopologyByExample.Forcing.Sacks.Souslin
+public import TopologyByExample.Forcing.SouslinExtension.Profile
+import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionTight.Sacks
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # A partition of Cantor space into `ℵ₁` closed sets
@@ -22,10 +22,8 @@ closed sets. The dominating number and the uniformity of the meagre ideal are `�
 Souslin trees from the ground model survive. Depending on the ground model, `2^ℵ₁` is equal to `𝔠`
 or larger.
 
-The closed sets are defined in the ground model, from guesses given by the diamond sequence. A real
-of the extension in none of them would yield a strategy in the ground model. The diamond
-sequence guesses this strategy at some countable ordinal `δ`, and a fusion along
-the guess gives a condition forcing the real into the closed set with index `δ`.
+The closed sets are constructed in the ground model from the continuum hypothesis, in such a way
+that Sacks forcing and its countable support iterations add no point outside them.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -37,61 +35,17 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel
+open TransitiveModel ProperIteration PartitionTight
 
 /-- Over a model of the diamond principle, iterated Sacks forcing gives a partition of Cantor space
 into `ℵ₁` closed sets. -/
 theorem sacksIter_closedPartitionIn (M : CTM.{u}) (hD : DiamondIn M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (sacksIterPoset M) G) :
     ClosedPartitionIn (M.extend (sacksIterPoset M) hG).carrier := by
-  let N := (M.extend (sacksIterPoset M) hG).carrier
-  have hCH := diamondIn_implies_chIn hD
-  have hs : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have h1 : aleph1In N = aleph1In M.carrier :=
-    csIter_alephNatIn_eq _ hCH (sacksIterSpec_allProper M) (sacksIterSpec_isoFixed M) hG 1
-  have hκ := aleph1In_mem (M := M.carrier)
-  have ho := isOrdinal_aleph1In (M := M.carrier)
-  obtain ⟨K, hK, -, hguess⟩ := exists_guess hD
-  obtain ⟨τ, hτ, hT⟩ := exists_treeSequence hK hκ ho
-  refine IsTreeSequence.closedPartitionIn (K := K) (τ := τ) (h1.symm ▸ hT) (hs hτ)
-    (sacksIter_meagreUniformityEqAleph1In M hCH hG) fun x hx ↦ ?_
-  rw [h1]
-  by_contra! hno
-  obtain ⟨g, hg, hgf, hgx⟩ := hT.exists_passBound (hs hκ) (hs hτ) hx hno
-  obtain ⟨hxN, hxf⟩ := mem_cantorRealsIn.mp hx
-  obtain ⟨Q, hQ, hQi⟩ := hT.exists_pureDelta0
-  obtain ⟨W, hW, hWf, hWs⟩ := sacksIter_bounding_strategy M hG hκ hg hxN hgf hQ
-    (treeConstants_mem hκ hτ) ((hQi x g).mpr ⟨hxf, hno, hgx⟩)
-  obtain ⟨δ, hδ, s, hsM, hsδ, hsK⟩ := hguess W hW hWf
-  have hsf : ZFSet.IsFunc ZFSet.omega (aleph1In M.carrier) s := by
-    refine ⟨fun p hp ↦ ?_, hsδ.1.2⟩
-    obtain ⟨n, hn, β, hβ, rfl⟩ := ZFSet.mem_prod.mp (hsδ.1.1 hp)
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, ho.isTransitive.mem_trans hβ hδ⟩
-  obtain ⟨H, hH, y, -, f, -, hff, hy, hle⟩ := hWs s hsM hsf
-  obtain ⟨-, hno', hfy⟩ := (hQi y f).mp hy
-  have hval (n : ℕ) : apply s (zfNat n) ∈ δ ∧ apply W (restrict s (zfNat (n + 1))) ∈ ZFSet.omega ∧
-      zfNat n ∈ apply W (restrict s (zfNat (n + 1))) ∧
-        Passes (zfNat n) (apply W (restrict s (zfNat (n + 1)))) y
-          (apply τ (apply s (zfNat n))) := by
-    have hβ := apply_mem_codomain hsδ.1 (zfNat_mem_omega n)
-    have hβκ := apply_mem_codomain hsf (zfNat_mem_omega n)
-    have hb := apply_mem_codomain hWf (prefix_mem_finSeqs hsf (n + 1)).2
-    have hp := ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hβκ⟩
-    obtain ⟨hn, hpass⟩ := hfy _ hβκ _ (zfNat_mem_omega n) _ (apply_mem_codomain hff hp)
-      (pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hp))
-    exact ⟨hβ, hb, hle n hn, hpass _ hb (hle n)⟩
-  refine hno' δ hδ ((hT.body_iff hδ).mpr ⟨⟨fun β hβ ↦ ?_, fun n hn ↦ ?_⟩,
-    fun n hn β _ b _ hG ↦ ?_⟩)
-  · obtain ⟨n, hn, hnβ⟩ := hsδ.2 β hβ
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    exact ⟨_, hn, _, (hval n).2.1, (hsK n _ _).mpr
-      ⟨(apply_eq_of_mem (isFunction_of_isFunc hsf) hnβ).symm, rfl⟩⟩
-  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨hβ, hb, hnb, -⟩ := hval n
-    exact ⟨_, hβ, _, hb, hnb, (hsK n _ _).mpr ⟨rfl, rfl⟩⟩
-  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨rfl, rfl⟩ := (hsK n _ _).mp hG
-    exact (hval n).2.2.2
+  obtain ⟨C, B, A, e, X, h⟩ := PartitionQSet.exists_lines (diamondIn_implies_chIn hD)
+  exact h.closedPartitionIn (S := sacksIterSpec M) (sacksIterSpec_allProper M) (supplies_sacks.mono
+    fun N _ hQ ↦ hQ ▸ preservesLines_sacksPoset
+      fun θ N' hN hX ↦ (h.params N.carrier θ N' hN hX).2.2).stage hG
 
 /-- The values of cardinal invariants after iterating Sacks forcing over a model of the
 diamond principle, with the partition into closed sets and the preservation of Souslin trees. -/
@@ -135,7 +89,7 @@ theorem exists_ctm_closedPartition_large_power :
       ContinuumEqAleph2In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
       DominatingNumberEqAleph1In N.carrier ∧ MeagreUniformityEqAleph1In N.carrier ∧
       ClosedPartitionIn N.carrier := by
-  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_model5a_full.{u}
+  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_ch_largePower_profile.{u}
   obtain ⟨W, hW, hWT, hN⟩ := diamondIn_exists_souslinPair_code hD
   obtain ⟨G, hG, -⟩ := exists_generic M (sacksIterPoset M) (sacksIterPoset M).one_mem_P
   obtain ⟨hs, h1, hc, hd, hu, hp, ht⟩ := sacksIter_closedPartition_profile M hD hG

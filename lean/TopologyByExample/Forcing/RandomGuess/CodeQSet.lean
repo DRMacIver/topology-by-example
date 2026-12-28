@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Tree
-public import TopologyByExample.Forcing.CreatureTower.QSet
 import TopologyByExample.Forcing.RandomGuess.CodePoset
-import all TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!
 # An uncountable `Q`-set from the points of the stages
@@ -29,8 +28,9 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomGuess.IsGround
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet CreatureModel CreatureTower
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet
 open Encodable
+open BoundedQSet (IsAlmostDisjoint)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {ι r : ZFSet.{u}}
   {U : ZFSet.{u} → Set ℕ}
@@ -114,10 +114,13 @@ theorem existsQSetIn (h : IsGround V ι r U) (hVW : V ⊆ W) (h1 : aleph1In W = 
       omega
     refine hm ?_
     simpa [lab, seg, hlt] using congrArg (fun s ↦ s[m]?) he
-  refine existsQSetIn_of_disjoint hS fun Z hZ _ ↦ ?_
+  refine hS.existsQSetIn_of_codes fun Z hZ _ ↦ ?_
   have hY : ZFSet.sep (· ∉ Z) (aleph1In V) ∈ W := sep_mem_of_definable (by zfdef) (hVW hw)
   obtain ⟨B, hB, hBc⟩ := hc _ hY
-  refine ⟨natSet B, hB, fun l hl ↦ ?_⟩
+  have hP {k : ℕ} : zfNat.{u} k ∈ ZFSet.omega \ natSet B ↔ k ∉ B := by
+    rw [ZFSet.mem_sdiff, zfNat_mem_natSet, and_iff_right (zfNat_mem_omega k)]
+  refine ⟨ZFSet.omega \ natSet B, sdiff_mem omega_mem hB, fun l hl ↦ ?_⟩
+  simp only [hP]
   rw [h1] at hl
   have h2 := hBc l hl
   rw [ZFSet.mem_sep, and_iff_right hl] at h2
@@ -126,8 +129,7 @@ theorem existsQSetIn (h : IsGround V ι r U) (hVW : V ⊆ W) (h1 : aleph1In W = 
   · intro h3 h4
     obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp h4
     obtain ⟨j, hj, hjB⟩ := h3 a
-    exact ha (f l j) (hj.trans (le_code _ _)) ((key hl _).mpr ⟨j, rfl⟩)
-      (zfNat_mem_natSet.mpr hjB)
+    exact ha (f l j) (hj.trans (le_code _ _)) ((key hl _).mpr ⟨j, rfl⟩) hjB
   · intro h3
     by_contra h4
     push Not at h4
@@ -135,6 +137,6 @@ theorem existsQSetIn (h : IsGround V ι r U) (hVW : V ⊆ W) (h1 : aleph1In W = 
     refine h3 ?_
     filter_upwards [eventually_index (f l) n] with k hk hkA hkB
     obtain ⟨j, rfl⟩ := (key hl k).mp hkA
-    exact hn j (hk j rfl) (zfNat_mem_natSet.mp hkB)
+    exact hn j (hk j rfl) hkB
 
 end TopologyByExample.Forcing.RandomGuess.IsGround

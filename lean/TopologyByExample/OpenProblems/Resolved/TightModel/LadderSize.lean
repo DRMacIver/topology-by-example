@@ -37,20 +37,20 @@ namespace LadderSize
 variable (D : BranchLadder V) {u d w e z : ZFSet.{u}}
 
 /-- The set of masks with finite data. -/
-def masks := ZFSet.sep (fun z ↦ ∃ w ∈ b3FinSubsetsIn V D.T,
-  ∃ e ∈ b3FinSubsetsIn V (aleph1In V), D.IsMask w e z) (powersetIn V D.X)
+def masks := ZFSet.sep (fun z ↦ ∃ w ∈ finSubsetsIn V D.T,
+  ∃ e ∈ finSubsetsIn V (aleph1In V), D.IsMask w e z) (powersetIn V D.X)
 
 /-- The tree and the mask entries admit small indices. -/
 theorem tree : Sized V 1 D.T := ⟨D.tree, (souslinTree_empty_and_inj D.tree D.souslin).2⟩
 
 /-- All possible masks together have size at most ℵ₁. -/
 theorem small : Sized V 1 (masks D) := by
-  have ht := b3FinSubsetsIn_mem D.tree
-  have ho := b3FinSubsetsIn_mem (M := V) aleph1In_mem
+  have ht := finSubsetsIn_mem D.tree
+  have ho := finSubsetsIn_mem (M := V) aleph1In_mem
   have hm : masks D ∈ V :=
     sep_mem_of_definable (by zfdef [D.mask_def]) (powersetIn_mem D.points)
-  let R (z x : ZFSet.{u}) := ∃ w ∈ b3FinSubsetsIn V D.T,
-    ∃ e ∈ b3FinSubsetsIn V (aleph1In V), x = ZFSet.pair w e ∧ D.IsMask w e z
+  let R (z x : ZFSet.{u}) := ∃ w ∈ finSubsetsIn V D.T,
+    ∃ e ∈ finSubsetsIn V (aleph1In V), x = ZFSet.pair w e ∧ D.IsMask w e z
   refine ((tree D).fin.prod (Sized.initial V 1).fin).code hm (R := R)
     (by unfold R; zfdef [D.mask_def]) ?_ ?_
   · intro z hz
@@ -69,10 +69,10 @@ theorem narrow (hf : f ∈ D.table.families) (hl : D.table.toScheme.Legal u f) :
   obtain ⟨d, hd, z, hz, rfl⟩ := ZFSet.mem_prod.mp (hs hp)
   have hsub := (D.table.toScheme.mem_sets.mp hz).2
   obtain ⟨hu, _, h, e, he, hze⟩ := D.read_rule hsub (hl _ hp)
-  obtain ⟨hw, hws, hwf⟩ := (mem_b3FinSubsetsIn
+  obtain ⟨hw, hws, hwf⟩ := (mem_finSubsetsIn
     (level_mem D.tree (D.souslin.isOrdinal_dom hd))).mp (D.finite_targets hu hd h)
   exact ZFSet.pair_mem_prod.mpr ⟨hd, ZFSet.mem_sep.mpr ⟨hz, _,
-    (mem_b3FinSubsetsIn D.tree).mpr ⟨hw, fun _ hv ↦ (ZFSet.mem_sep.mp (hws hv)).1, hwf⟩,
+    (mem_finSubsetsIn D.tree).mpr ⟨hw, fun _ hv ↦ (ZFSet.mem_sep.mp (hws hv)).1, hwf⟩,
     e, he, (D.mask_iff hsub).mpr hze⟩⟩
 
 /-- The entire order fits in the length of the iteration. -/

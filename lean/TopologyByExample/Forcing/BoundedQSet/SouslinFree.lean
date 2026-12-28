@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.QSet
-public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.Iterate
+public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # An uncountable `Q`-set, Souslin's hypothesis and no partition with small `𝔡`
@@ -36,13 +37,6 @@ universe u
 namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
-
-/-- The trees can be used at the stages without a task. -/
-private theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
-  pic := supplies_tree_isPicIn M hk hb
-  bounding := supplies_tree_givesBounding M hk hb
-  small := treeSpec_small M hk hb
 
 /-- A model with an uncountable `Q`-set and without Souslin trees in which point-countable families
 of closed sets omit points, with `𝔡 = non(ℳ) = ℵ₁` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
@@ -98,13 +92,8 @@ theorem exists_ctm_qSet_noSouslin_uniformity :
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
   have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
   have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-  refine supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht))
+    (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) hβ hK
 
 end BoundedQSet
 

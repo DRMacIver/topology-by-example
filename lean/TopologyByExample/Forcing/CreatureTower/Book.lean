@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Spec
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-public import TopologyByExample.Forcing.PartitionForcing.Names
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Bookkeeping at odd stages
@@ -31,14 +32,6 @@ namespace TopologyByExample.Forcing.CreatureTower
 open TransitiveModel PartitionForcing ProperIteration
 
 local notation "𝒮" => PartitionForcing.Small
-
-private theorem succ_inj {a b : ZFSet.{u}} (h : insert a a = (insert b b : ZFSet.{u})) :
-    a = b := by
-  rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert a a : a ∈ insert b b) with h₁ | h₁
-  · exact h₁
-  rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert b b : b ∈ insert a a) with h₂ | h₂
-  · exact h₂.symm
-  · exact (ZFSet.mem_asymm h₁ h₂).elim
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {b : ZFSet.{u}}
 
@@ -117,7 +110,7 @@ theorem exists_oddBook {M : CTM.{u}} (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carr
     · obtain ⟨z, hz, δ, hδ, rfl, x, hx, y, hy, rfl, hv⟩ := h
       refine ⟨z, ⟨hz, .inl ⟨δ, hδ, rfl, x, hx, _, hy, rfl, hv⟩⟩, ?_⟩
       rintro z' ⟨-, ⟨δ', -, he, x', -, _, -, rfl, hv'⟩ | ⟨-, h⟩⟩
-      · obtain rfl : δ = δ' := succ_inj he
+      · obtain rfl : δ = δ' := eq_of_insert_self_eq he
         exact (ZFSet.pair_inj.mp (hbF.2 _ _ _ hv' hv)).2
       · exact (h ⟨z, hz, δ, hδ, rfl, x, hx, _, hy, rfl, hv⟩).elim
     · refine ⟨∅, ⟨small_empty, .inr ⟨rfl, h⟩⟩, ?_⟩
@@ -196,7 +189,7 @@ theorem entry_predBook {κ δ c : ZFSet.{u}} (hf : IsFunction b) (hδ : δ ∈ �
     exact ⟨γ, y, rfl⟩
   · obtain ⟨δ, c, rfl, hc, rfl⟩ := hi hy
     obtain ⟨δ', c', he, hc', rfl⟩ := hi hy'
-    obtain rfl : δ = δ' := succ_inj he
+    obtain rfl : δ = δ' := eq_of_insert_self_eq he
     rw [hf.2 _ _ _ hc hc']
 
 end TopologyByExample.Forcing.CreatureTower

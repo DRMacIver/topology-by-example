@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Iteration
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.LimitOrder
 
 /-!
 # The order on conditions with an active last coordinate

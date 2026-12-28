@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.Creature
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.MeasuredQSet.Family
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -147,10 +146,6 @@ theorem prod_le_nodes (j : ℕ) : ∏ i ∈ Finset.range (j + 1), labels i ≤ n
   rw [nodes, mul_assoc]
   exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))
 
-/-- The bound is positive. -/
-theorem one_le_nodes (j : ℕ) : 1 ≤ nodes j :=
-  (Finset.prod_pos fun i _ ↦ labels_pos i).trans_le (prod_le_nodes j)
-
 /-- The number of nodes at the previous level is at most the number of colours. -/
 theorem prod_labels_le_C (j : ℕ) : ∏ i ∈ Finset.range j, labels i ≤ Num.C j := by
   induction j with
@@ -251,38 +246,7 @@ theorem mul_C_lt_P (j : ℕ) : j * Num.C j < Num.P j := by
   have h4 : j * Num.C j < patt j := by unfold patt; omega
   omega
 
-/-- The points avoided in the ground model may be chosen with a given behaviour at the previous
-place: the slaloms are small even in comparison with the number of extensions of a number below
-the previous number of points. -/
-theorem two_pow_prev_mul_lt (j : ℕ) : 2 ^ Num.prev j * ((j + 1) * Num.s j) < Num.P j := by
-  have hC := Num.add_two_le_C j
-  have h1 : 2 ^ Num.prev j * (j + 1) ≤ Num.s' j := by
-    calc _ ≤ 2 ^ Num.C j * 2 ^ Num.C j :=
-          Nat.mul_le_mul ((Num.two_pow_prev_le j).trans Nat.lt_two_pow_self.le)
-            ((by omega : j + 1 ≤ Num.C j).trans Nat.lt_two_pow_self.le)
-      _ = 2 ^ (Num.C j + Num.C j) := (pow_add ..).symm
-      _ ≤ _ := by
-          refine Nat.pow_le_pow_right two_pos ((Nat.le_div_iff_mul_le (by norm_num)).mpr ?_)
-          rw [Num.k_eq]
-          refine le_trans (by omega)
-            (Nat.lt_two_pow_self (n := 8 * (Num.C j + Num.m j) + 16)).le |>.trans
-              Nat.lt_two_pow_self.le
-  have h2 : 1 < Num.s' j := (Nat.lt_of_lt_of_le (by omega) (Num.mul_s_lt j) |> fun _ : 0 < _ ↦ by
-    have := Num.lt_s' j
-    by_contra h
-    have h0 : Num.s' j = 1 := by omega
-    have h3 := Num.mul_s_lt j
-    rw [← Num.s'_mul, ← Num.s'_pow, h0] at h3
-    omega)
-  have hpos : 0 < Num.s' j * Num.s j := Nat.mul_pos (by omega) (Nat.two_pow_pos _)
-  calc _ = 2 ^ Num.prev j * (j + 1) * Num.s j := (mul_assoc ..).symm
-    _ ≤ Num.s' j * Num.s j := Nat.mul_le_mul_right _ h1
-    _ < Num.s' j * (Num.s' j * Num.s j) := lt_mul_of_one_lt_left hpos h2
-    _ = _ := by rw [← Num.s'_mul, ← Num.s'_pow]; ring
-
 section Primrec
-
-private theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
 
 /-- The size of the controlled patterns is primitive recursive. -/
 theorem primrec_patt : Nat.Primrec patt := Primrec.nat_iff.mp <|
@@ -292,9 +256,10 @@ theorem primrec_patt : Nat.Primrec patt := Primrec.nat_iff.mp <|
 theorem primrec_labels : Nat.Primrec labels := Primrec.nat_iff.mp <| by
   have hp := Primrec.nat_iff.mpr primrec_patt
   have h2 {f : ℕ → ℕ} (hf : Primrec f) (a : ℕ) : Primrec fun j ↦ a ^ f j :=
-    primrec_pow.comp (.const a) hf
+    CreatureQSet.Num.primrec_pow.comp (.const a) hf
   refine Primrec.nat_mul.comp Num.primrec_k' (h2 (h2 ?_ 16) 2)
-  exact Primrec.nat_mul.comp (Primrec.nat_mul.comp (h2 hp 2) (primrec_pow.comp hp (.const 2)))
+  exact Primrec.nat_mul.comp (Primrec.nat_mul.comp (h2 hp 2) (CreatureQSet.Num.primrec_pow.comp hp
+    (.const 2)))
     (h2 (Primrec.nat_add.comp .id (.const 6)) 2)
 
 end Primrec

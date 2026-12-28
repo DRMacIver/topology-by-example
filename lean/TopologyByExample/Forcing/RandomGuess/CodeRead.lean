@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
@@ -134,7 +136,7 @@ theorem TabledIn.ar (hm : ArithModel W θ N) (hPN : P ∈ N) (hPω : ∀ p ∈ P
     Ar (reals N) fun p : ℕ × ℕ × ℕ × ℕ ↦ Dc (row H p.1) p.2.1 p.2.2.1 p.2.2.2 := by
   have hne := hm.nonempty
   have hω := hm.omega
-  have hg := prod_in hm.model hω hω
+  have hg := Model.prod_mem hm.model hω hω
   have hA := hm.arithClosed
   obtain ⟨A, hAN, hAD⟩ := hD
   obtain ⟨K, hK, hKR⟩ := PAr.bdef hm (R := fun H U n ↦ ∀ m : ℕ, m ∈ U ↔ Nat.pair n m ∈ H)
@@ -161,7 +163,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
       ∀ F, natSet F ∈ P → (K (natSet F) ↔ ReadsC Dc F d) := by
   have hne := hm.nonempty
   have hω := hm.omega
-  have hg := prod_in hm.model hω hω
+  have hg := Model.prod_mem hm.model hω hω
   have hA := hm.arithClosed
   have hd := hm.nat d
   obtain ⟨A, hAN, hAD⟩ := hD
@@ -182,7 +184,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
         s ∈ natSet S)) ↔ S = cut F t := by
     have h1 (n : ℕ) : (∃ o ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat n) (ZFSet.pair (zfNat (encode t)) o)
         ∈ C) ↔ ∃ s : Seq, encode s = n ∧ (s <+: t ∨ t <+: s) := by
-      simp only [exists_nat, hCm]
+      simp only [exists_mem_omega, hCm]
       constructor
       · rintro ⟨-, s, t', rfl, he, h2⟩
         exact ⟨s, rfl, encode_injective he ▸ h2⟩
@@ -218,7 +220,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
     exact ⟨a, (hc t).mp h1 ▸ (hAD _ _ _ _).mpr h2⟩
   · intro h e he m hm
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨e, hed, rfl⟩ := mem_zfNat.mp he
+    obtain ⟨e, hed, rfl⟩ := mem_zfNat_nat_iff.mp he
     obtain ⟨n, h⟩ := h e hed m
     refine ⟨_, zfNat_mem_omega n, fun t ht htF hl ↦ ?_⟩
     obtain ⟨t, rfl⟩ := mem_omega_iff.mp ht
@@ -245,7 +247,7 @@ theorem ar_decided {A : ZFSet.{u}} (hAW : A ∈ W) (hA : ∀ F e m a, Dc F e m a
   refine (h1.comp hAr (f := fun p : (ℕ × ℕ × ℕ) × ℕ ↦
     (Nat.pair p.1.1 (Nat.pair p.1.2.1 p.1.2.2), p.2)) (by arith hAr [Primrec₂.natPair])).of_iff
     fun ⟨⟨e, m, a⟩, n⟩ ↦ ?_
-  simp only [exists_nat, hpi, ← hA]
+  simp only [exists_mem_omega, hpi, ← hA]
   constructor
   · rintro ⟨e', m', a', c, h1, h2, h⟩
     obtain ⟨rfl, h3⟩ := Nat.pair_eq_pair.mp h2
@@ -274,7 +276,7 @@ theorem exists_readsC (h : IsGround V ι r U) (hc : Catching V W U) (hY : Y ∈ 
   have h1 : aleph1In V ∈ N := hN _ (by simp)
   have hPV : powersetIn V ZFSet.omega ∈ N := hN _ (by simp)
   have hFN : natSet F ∈ N := hN _ (by simp)
-  have hg := prod_in hm hω hω
+  have hg := Model.prod_mem hm hω hω
   have hAr := arithClosed_reals (V := W)
   obtain ⟨G, -, hG, hGG, hGk⟩ := exists_fusion h hc hm' hr h1 hPV hY hP hPN
     (R := fun k F ↦ ∃ a, Dc F k.unpair.1 k.unpair.2 a) (fun b hb ↦ by

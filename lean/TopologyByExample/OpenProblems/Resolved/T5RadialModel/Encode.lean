@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Pack
 
 /-!

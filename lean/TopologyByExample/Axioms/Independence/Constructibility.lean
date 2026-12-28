@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Constructible.CountableModel
 public import TopologyByExample.Theorems.DescriptiveSetTheory.VidnyanszkyFromL
 
 /-!
@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.DescriptiveSetTheory.VidnyanszkyFromL
 This file packages the consistency of Gödel's axiom of constructibility
 `Satisfies (Set.univ : Set ZFSet.{0}) axL.{0}` as a `ConsistentWithZFC` certificate
 (`axLConsistentWithZFC`), proved directly from `exists_ctm_axL` in
-`TopologyByExample.Forcing.Constructible.Condensation`.
+`TopologyByExample.Forcing.Constructible.CountableModel`.
 
 Combined with `vidnyanszkyCoanalyticInduction_of_satisfies_axL` from
 `TopologyByExample.Theorems.DescriptiveSetTheory.VidnyanszkyFromL`, this yields
@@ -30,7 +30,7 @@ direction of David R. MacIver.
 namespace TopologyByExample.Forcing
 
 /-- Consistency certificate for Gödel's axiom of constructibility `V = L`, expressed by the closed
-first-order sentence `axL.{0}` from `TopologyByExample.Forcing.Constructible.Condensation`. -/
+first-order sentence `axL.{0}` from `TopologyByExample.Forcing.Constructible.CountableModel`. -/
 def axLConsistentWithZFC : ConsistentWithZFC (Satisfies (Set.univ : Set ZFSet.{0}) axL.{0}) where
   sentence := axL.{0}
   isSentence := isSentence_axL.{0}

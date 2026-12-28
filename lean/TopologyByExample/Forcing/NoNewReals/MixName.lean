@@ -5,9 +5,35 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.ClosingChain
+public import TopologyByExample.Forcing.Definability.PureToDefinable
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
+public import TopologyByExample.Forcing.Iteration.CS.Cofinal
+public import TopologyByExample.Forcing.Iteration.CS.ExtensionProperty
+public import TopologyByExample.Forcing.Iteration.CS.KappaCC
+public import TopologyByExample.Forcing.Iteration.CS.LimitStep
+public import TopologyByExample.Forcing.Iteration.CS.Poset
+public import TopologyByExample.Forcing.Iteration.CS.Proper
+public import TopologyByExample.Forcing.Iteration.CS.Recursion
+public import TopologyByExample.Forcing.Iteration.CS.Reflect
+public import TopologyByExample.Forcing.Iteration.CS.Restrict
+public import TopologyByExample.Forcing.Iteration.CS.SubmodelNames
+public import TopologyByExample.Forcing.Iteration.CS.Successor
+public import TopologyByExample.Forcing.Iteration.MixNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.CanonicalNames
+public import TopologyByExample.Forcing.Iteration.TwoStep.Generic
+public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
+public import TopologyByExample.Forcing.Iteration.TwoStep.Proper
+public import TopologyByExample.Forcing.Logic.Assignments
+public import TopologyByExample.Forcing.Preservation.KappaCC
+public import TopologyByExample.Forcing.Proper.GenericSubmodel
+public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
+public import TopologyByExample.Forcing.Proper.HThetaExtension
+public import TopologyByExample.Forcing.Proper.HThetaTruth
+public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
+public import TopologyByExample.Forcing.Proper.SkolemHullFamily
 import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.QSetIteration.Truth
-public import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Names for elements with a bounded property
@@ -29,22 +55,6 @@ open TransitiveModel
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {q : ZFSet.{u}}
 
-private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
-    (hl : ∀ x ∈ l, R x) (h0 : R ∅) (i : ℕ) : R (envOfList l i) := by
-  unfold envOfList
-  by_cases hi : i < l.length
-  · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
-  · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
-
-private theorem val_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
-    val G ∘ envOfList l = envOfList (l.map (val G)) := by
-  funext i
-  have h0 : val G (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-  simp only [Function.comp_apply, envOfList, List.getD, List.getElem?_map]
-  cases l[i]? <;> simp [h0]
-
 /-- **Mixing.** A name for an element of the iterand with a bounded property. -/
 theorem exists_mix_name (Q : ForcedPosetData M P) {R : (ℕ → ZFSet.{u}) → Prop}
     (hR : PureDelta0 R) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier)
@@ -64,7 +74,7 @@ theorem exists_mix_name (Q : ForcedPosetData M P) {R : (ℕ → ZFSet.{u}) → P
     have h₂ (i) : IsName P.P (envCons σ (envOfList l) i) := by
       cases i <;> [exact hσn; exact hlN _]
     rw [← truth_lemma hG φ h₁ h₂, hφ (genericExtension M.carrier P.P G)
-      (M.extend P hG).model.trans (val G ∘ _) (fun i ↦ ⟨_, h₁ i, h₂ i, rfl⟩), ← val_envOfList]
+      (M.extend P hG).model.trans (val G ∘ _) (fun i ↦ ⟨_, h₁ i, h₂ i, rfl⟩), ← val_comp_envOfList]
     refine iff_of_eq (congrArg R ?_)
     funext i
     cases i <;> rfl

@@ -23,7 +23,7 @@ namespace TopologyByExample.Forcing.PPointLimit
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {τ D E U i q : ZFSet.{u}}
 
-private theorem decisions_of_name (Q : ForcingPoset V) (hτ : τ ∈ V) :
+theorem decisions_of_name (Q : ForcingPoset V) (hτ : τ ∈ V) :
     ∃ D E, Decisions Q D E ∧ ∀ p i, ZFSet.pair p i ∈ D ↔
       i ∈ ZFSet.omega ∧ ForcesMem Q p (check Q.one i) τ := by
   have ht := TransitiveModel.trans (M := V)

@@ -41,7 +41,7 @@ structure BasicSpace (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) : P
   shrink : ∀ x ∈ aleph1In V, ∃ U ∈ D, x ∈ U ∧ ∃ W ∈ D,
     ∀ y ∈ aleph1In V, y ∉ W → ∃ B ∈ D, y ∈ B ∧ ∀ z ∈ B, z ∉ U
   /-- No finite subfamily covers the space. -/
-  noncompact : ∀ a ∈ b3FinSubsetsIn V D, ∃ y ∈ aleph1In V, ∀ U ∈ a, y ∉ U
+  noncompact : ∀ a ∈ finSubsetsIn V D, ∃ y ∈ aleph1In V, ∀ U ∈ a, y ∉ U
   /-- Sequential compactness with convergent neighbourhoods. -/
   selection : Selection V D
 

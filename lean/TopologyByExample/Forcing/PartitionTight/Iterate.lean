@@ -5,20 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.PartitionTight.Force
 import TopologyByExample.Forcing.PartitionTight.Limit
 import TopologyByExample.Forcing.PartitionTight.Successor
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.PartitionTight.Force
-import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
 # Iterations which preserve lines
@@ -40,7 +36,6 @@ namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
 open LaverHitting.Successor (stage)
-open ProperIteration (prod_mem_submodel)
 
 variable {M : CTM.{u}} {κ α C Ω B X : ZFSet.{u}} {S : CSIterSpec M κ}
 
@@ -281,7 +276,7 @@ theorem covered_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, i
   have E : Ctx S hα C Ω θ N := ⟨A, hproper, hpow, hPN, hLN, hCN, hΩN, hne⟩
   obtain ⟨w, hw⟩ := exists_meets_univ A.arithClosed hF
   obtain ⟨y, hyp, hgen, hy⟩ := preservesLines_iterate hproper hlim hne hrow hα θ N ℓ A hpow hPN hLN
-    hCN hΩN hBN hXN hℓ hF p hpN hpP _ (prod_mem_submodel hm hPN A.omega) w
+    hCN hΩN hBN hXN hℓ hF p hpN hpP _ (Model.prod_mem hm hPN A.omega) w
     (posTable_full (P S hα).le_refl fun _ h ↦ h) fun l ↦ by
       obtain ⟨v, -, h2⟩ := hw l
       exact ⟨v, ⟨p, hpP, (P S hα).le_refl p hpP, ZFSet.pair_mem_prod.mpr ⟨hpP, nd_mem_omega v⟩⟩, h2⟩

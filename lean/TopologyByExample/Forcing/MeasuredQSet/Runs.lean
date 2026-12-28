@@ -215,7 +215,7 @@ def IsTst (B : ℕ → ℕ → Finset ℕ → Prop) (F : ℕ → Finset ℕ → 
       ∃ u s, u.length = i ∧ D.Kept z u s ∧ Pts B F i (D.succ z u s) v
 
 /-- A bound for the number of points in the tests. -/
-def ptsWidth (E i : ℕ) : ℕ := nodes i * ((i + 2) * width E i)
+def ptsWidth (E i : ℕ) : ℕ := nodes i * ((i + 2) * maxWidth E i)
 
 /-- The bound for the number of points is narrow. -/
 theorem narrow_ptsWidth (E : ℕ) : Narrow (ptsWidth E) :=
@@ -243,7 +243,7 @@ private theorem encard_iUnion_le' {ι : Type*} {T : Set ι} {a b : ℕ} (hT : T.
 theorem Valid.encard_pts_le (h : D.Valid B κ E) (hF : Fixes B F) (hu : D.l ≤ u.length)
     (hE : E ≤ u.length) (hs : s.length = u.length) :
     {v | Pts B F u.length (D.succ z u s) v}.encard ≤
-      (patt u.length + labels u.length * ((u.length + 1) * width E u.length) : ℕ) := by
+      (patt u.length + labels u.length * ((u.length + 1) * maxWidth E u.length) : ℕ) := by
   rcases h.succ_cases (z := z) (s := s) hu with hc | hc
   swap
   · have : {v | Pts B F u.length (D.succ z u s) v} = ∅ :=
@@ -320,7 +320,7 @@ theorem exists_rate (E : ℕ) : ∃ E', ∀ {B : ℕ → ℕ → Finset ℕ → 
       obtain rfl : z' = z := by rw [List.prefix_iff_eq_take.mp hw, hl]
       exact Set.mem_biUnion (x := u) ⟨(h.kept_full hk).1, hu⟩ ⟨s, hk, hp⟩
     refine (Set.encard_le_encard h1).trans ((encard_iUnion_le' (encard_full_le q)
-      (b := patt q + labels q * ((q + 1) * width E q)) fun u hu ↦ ?_).trans (Nat.cast_le.mpr ?_))
+      (b := patt q + labels q * ((q + 1) * maxWidth E q)) fun u hu ↦ ?_).trans (Nat.cast_le.mpr ?_))
     · obtain ⟨-, rfl⟩ := hu
       by_cases hk : ∃ s, D.Kept z u s
       · obtain ⟨s, hk⟩ := hk
@@ -333,13 +333,13 @@ theorem exists_rate (E : ℕ) : ∃ E', ∀ {B : ℕ → ℕ → Finset ℕ → 
         rw [this, Set.encard_empty]
         exact zero_le
     · have hp1 : 1 ≤ patt q := by unfold patt; omega
-      have hw1 : 1 ≤ width E q := Nat.two_pow_pos _
+      have hw1 : 1 ≤ maxWidth E q := Nat.two_pow_pos _
       have hl1 := labels_pos q
       rw [ptsWidth, nodes, Finset.prod_range_succ]
       generalize (∏ j ∈ Finset.range q, labels j) = a
       generalize labels q = b at hl1
       generalize patt q = c at hp1
-      generalize width E q = d at hw1
+      generalize maxWidth E q = d at hw1
       have h2 : c + b * ((q + 1) * d) ≤ b * c * (q + 1) * ((q + 2) * d) := by
         have h3 : c ≤ b * c * (q + 1) * d := by
           calc c = 1 * c * 1 * 1 := by ring

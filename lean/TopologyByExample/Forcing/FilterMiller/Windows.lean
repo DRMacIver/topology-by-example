@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import Mathlib.Order.Lattice.Nat
+public import TopologyByExample.Forcing.FilterMiller.Coding
 
 /-!
 # Intervals in big families

@@ -68,7 +68,7 @@ theorem finite_requests {ι : Type (u + 1)} [Finite ι] (hm : Merging D.T) (hy :
     intro x hx
     obtain ⟨i, rfl⟩ := ZFSet.mem_range.mp hx
     exact ⟨i, Set.mem_univ _, rfl⟩
-  have hj : ZFSet.range G ∈ b3FinSubsetsIn V (apply S.f β) := by
+  have hj : ZFSet.range G ∈ finSubsetsIn V (apply S.f β) := by
     refine (mem_finSubsetsIn_iff (S.full hβ).mem).mpr ⟨?_, hfin⟩
     intro x hx
     obtain ⟨i, rfl⟩ := ZFSet.mem_range.mp hx

@@ -2,7 +2,7 @@
 name: Finite-support iterated random forcing model
 kind: general
 status: lean
-lean: TopologyByExample.Forcing.exists_ctm_modelA_fsRandom
+lean: TopologyByExample.Forcing.exists_ctm_finiteSupportRandom
 references:
   - source: blass-2003-combinatorial-cardinal
     locator: '§11.1 and §11.4, pp. 80–81 and 84–85'

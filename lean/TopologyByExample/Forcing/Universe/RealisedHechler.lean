@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerIteration.Model
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!
@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel
 
-private theorem hechler_cell {N : CTM.{u}} (h : ContinuumEqAleph2In N.carrier)
+theorem hechler_cell {N : CTM.{u}} (h : ContinuumEqAleph2In N.carrier)
     (h1 : SplittingNumberEqAleph1In N.carrier) (hb : ¬ BoundingNumberEqAleph1In N.carrier)
     (hc : ¬ MeagreCoveringEqAleph1In N.carrier) (hn : ¬ MeagreUniformityEqAleph1In N.carrier)
     (p : Bool) (hp : p ↔ ¬ PowerAleph1EqContinuumIn N.carrier) :

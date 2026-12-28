@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.HitName
-public import TopologyByExample.Forcing.PartitionForcing.Approx
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Iteration.Splice
-import all TopologyByExample.Forcing.PartitionForcing.Approx
 
 /-!
 # Named approximations to a function at a stage of an iteration
@@ -18,12 +14,7 @@ import all TopologyByExample.Forcing.PartitionForcing.Approx
 Fix a stage `δ` of an iteration. A name for a slalom of the extension at stage `δ` approximates a
 function given by a table, relative to a later stage `k`, when in the extension at stage `k` any
 finite number of values of the function can be put into the slalom by extending the given
-condition inside the quotient. If the extension at stage `k` has the Laver property over that at
-stage `δ` then such approximations of any width exist for functions with values in finite sets
-from stage `δ`.
-
-The arguments adapt those for slaloms in the ground model in
-`TopologyByExample.Forcing.PartitionForcing.Approx`.
+condition inside the quotient.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -51,13 +42,6 @@ theorem definable_appName {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPo
   have hle := definable_le Q
   unfold AppName
   zfdef [hh, hle]
-
-/-- The Laver property of the extension at stage `k` over the extension at the earlier
-stage `d`. -/
-@[expose] def LaverBetween {M : CTM.{u}} {κ : ZFSet.{u}} (S : CSIterSpec M κ) {d k : ZFSet.{u}}
-    (hd : d ∈ insert κ κ) (hk : k ∈ insert κ κ) (hdk : d ⊆ k) : Prop :=
-  ∀ K (hK : IsGeneric (P S hk) K), Localizes M.carrier
-    (M.extend _ (csIter_generic_restrict S hd hk hdk hK)).carrier (M.extend _ hK).carrier
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {β d k l s p q v X D B Z T ρ : ZFSet.{u}} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
@@ -137,7 +121,7 @@ theorem exists_appName_of_generic (hb : k ⊆ β) (hX : X ∈ M.carrier) (hD : D
   rw [he']
   exact hv.trans htu
 
-private theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
     (hG : IsGeneric Q G) {R : ℕ → ZFSet.{u} → Prop} {g : ZFSet.{u}} (hg : g ∈ G) (m : ℕ)
     (h : ∀ n < m, ∃ v ∈ G, R n v) :
     ∃ w ∈ G, Q.Le w g ∧ ∀ n < m, ∃ v ∈ G, R n v ∧ Q.Le w v := by
@@ -152,59 +136,6 @@ private theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : Forci
     · obtain ⟨v, hv, hR, hwv⟩ := hh n hn
       exact ⟨v, hv, hR, huw.trans hwv⟩
     · exact ⟨v, hv, hR, huv⟩
-
-/-- If the extension at stage `k` has the Laver property over that at stage `d`, there are named
-approximations of any width. -/
-theorem LaverBetween.exists_app (hdk : d ⊆ k) (hb : k ⊆ β) (hD : Table (P S hβ) p X D)
-    (hB : Small (P S hd) X (FinIn M.carrier) B) (hDB : Bounded (P S hβ) D B)
-    (hs : (P S hβ).Le s p) (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G)
-    (hL : LaverBetween S hd hk hdk) {c : ℕ → ℕ} (hc : Width M.carrier c ρ) (hcg : Grows c)
-    (h1 : ∀ n, 1 ≤ c n) :
-    ∃ r, (P S hβ).Le r s ∧ restrict r k ∈ G ∧ ∃ Z, Named (P S hd) X ρ B Z ∧
-      AppName (P S hβ) X D k r Z := by
-  have hX := hD.set
-  let H := {p | p ∈ (P S hd).P ∧ p ∈ G}
-  have hH : IsGeneric (P S hd) H := csIter_generic_restrict S hd hk hdk hG
-  have hBH {n x} : Reads H B n x ↔ Reads G B n x := reads_restrict hB.sub
-  obtain ⟨f, hf, hfun, h⟩ := exists_run hb hD hs hG hg
-  have hent {m n : ℕ} {q x} (hqG : restrict q k ∈ G)
-      (hx : ZFSet.pair q (ZFSet.pair (zfNat n) x) ∈ D) : Reads G B (zfNat n) x := by
-    obtain ⟨v, -, hvB, hqv⟩ := hDB _ _ _ hx
-    have hvd := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hB.sub hvB)).2).1
-    have hvk := (lift_le hk hdk (.refl hvd)).mem_left
-    exact ⟨v, hG.upward hqG hvk (proj_le hk hqv hvk), hvB⟩
-  have hfB : f ⊆ read H X B := fun z hz ↦ by
-    obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨q, -, hqG, hh⟩ := h (n+1)
-    obtain ⟨x', hx', hq⟩ := hh n (by omega)
-    obtain rfl := (isFunction_of_isFunc hfun).2 _ _ _ hz hx'
-    exact (mem_read hB.sub).mpr (hBH.mpr (hent (m := n) hqG hq))
-  obtain ⟨T, hT, hfT⟩ := hL G hG c ρ hc hcg h1 X hX _ (read_mem hH hX hB.mem) read_sub
-    (hB.finite hX hH) f hf hfun hfB
-  obtain ⟨Z₀, hZ₀, hZT⟩ := exists_slim hc hX hH hT
-  obtain ⟨Z, hZ, hZZ⟩ := exists_named hZ₀ hX hB.mem hH
-  have hread {n x} (hx : ZFSet.pair n x ∈ f) : Reads G Z n x :=
-    (reads_restrict hZ.1.sub).mp (hZZ n x ((hZT n x).mpr (hfT hx))
-      ((mem_read hB.sub).mp (hfB hx)))
-  obtain ⟨r, hr, hrG, ha⟩ := exists_appName_of_generic hb hX hD.mem hZ.1.mem hs.mem_left hG hg
-    (fun m hm ↦ by
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-      obtain ⟨q, hqs, hq, h⟩ := h m
-      obtain ⟨w, hw, hwq, hh⟩ := exists_common hG (R := fun n v ↦ ∃ x, ZFSet.pair q
-        (ZFSet.pair (zfNat n) x) ∈ D ∧ ZFSet.pair (zfNat n) (ZFSet.pair v x) ∈ Z) hq m
-        (fun n hn ↦ by
-          obtain ⟨x, hxf, hx⟩ := h n hn
-          obtain ⟨v, hv, hvZ⟩ := hread hxf
-          exact ⟨v, hv, x, hx, hvZ⟩)
-      obtain ⟨-, he, hcq, hcw⟩ := csIterConcat_props S hk hβ hb hwq.mem_left hqs.mem_left hwq
-      refine ⟨_, hcq.trans hqs, he.symm ▸ hw, fun n hn t ht htc ↦ ?_⟩
-      obtain ⟨n, hnm, rfl⟩ := mem_zfNat_nat_iff.mp hn
-      obtain ⟨v, hv, ⟨x, hx, hvZ⟩, hwv⟩ := hh n hnm
-      have hwv' := lift_le hβ hb hwv
-      exact ⟨t, ht, .refl ht, x, (hD.sub _ _ _ hx).2.2, hD.down _ _ _ _ hx (htc.trans hcq), v,
-        hwv'.mem_right, hvZ, htc.trans (hcw.trans hwv')⟩)
-  exact ⟨r, hr, hrG, Z, hZ, ha⟩
 
 /-- A covering relation forced at stage `k` is forced in the whole iteration. -/
 theorem Covers.lift (hkb : k ⊆ β) (hdk : d ⊆ k)

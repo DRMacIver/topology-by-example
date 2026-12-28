@@ -53,7 +53,7 @@ theorem cofinal (ha : A ∈ E.ideal G) (hr : r ∈ G) :
   have := M.model
   obtain ⟨ha, s, hs, hsa⟩ := mem_trace.mp ha
   obtain ⟨a, ha', has, har⟩ := hg.directed hs hr
-  have hle := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have hle := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   obtain ⟨hav, hsub, hc⟩ := (mem_cntSubsetsIn aleph1In_mem).mp ha
   obtain ⟨δ, hδ, had⟩ := countable_cut hav hc hsub
   have hi := apply_mem_codomain h.inj.1 ha
@@ -77,15 +77,15 @@ theorem rich (hv : E.Valid) : h.ladder.Rich := by
   intro r hr
   obtain ⟨G, hg, hrg⟩ := exists_generic M E.treePoset hr
   refine ⟨ZFSet.sep_subset, fun D hd hcl ↦ ?_⟩
-  have he := ccc_aleph1In_eq M _ (b3SouslinTreePoset_hasCCC _ E.tree E.souslin) hg
+  have he := ccc_aleph1In_eq M _ (souslinTreePoset_hasCCC _ E.tree E.souslin) hg
   have hcl' : IsClubIn (M.extend _ hg).carrier D := by
-    unfold IsClubIn
+    unfold IsClubIn IsClubInAt
     rw [he]
     exact hcl
   obtain ⟨i, hi, hid⟩ := (hv _ hg).1.2 D (subset_genericExtension _ hg.one_mem hd) hcl'
   obtain ⟨hi, s, hs, hsi⟩ := mem_trace.mp hi
   obtain ⟨a, ha, has, har⟩ := hg.directed hs hrg
-  have hle := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have hle := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   obtain ⟨t, ht, he, hat⟩ := E.souslin.2.2.2.2.1 _ (hg.subset ha) _
     (union_mem_of_isOrdinal isOrdinal_aleph1In (E.souslin.isOrdinal_dom (hg.subset ha)) hi)
     (fun _ h ↦ ZFSet.mem_union.mpr (.inl h))
@@ -104,7 +104,7 @@ theorem thick (hv : E.Valid) : h.ladder.Thick := by
   have hm : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
   have htr := trace_mem hg (W := (M.extend _ hg).carrier) (hm aleph1In_mem)
     (hm hr) (genericSet_mem_genericExtension _ hg.toIsFilter)
-  have hle := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have hle := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   obtain ⟨A, ha, hs, hinf⟩ := (hv G hg).2.2 _ htr (by
     intro i hi
     obtain ⟨hi, y, hy, hyi⟩ := mem_trace.mp hi

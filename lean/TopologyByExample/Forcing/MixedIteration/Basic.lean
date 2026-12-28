@@ -64,14 +64,6 @@ theorem pureDelta0_val (f ξ n v : ℕ) :
         simp only [envCons_zero, envCons_succ] at hq hw; rw [hq, hw] at hqw; exact hqw,
        fun h ↦ ⟨ZFSet.pair (ρ ξ) (ρ n), ρ v, h, rfl, rfl⟩⟩
 
-/-- Membership of a pair in a separated product. -/
-theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-
 /-- A separated product is contained in the product. -/
 theorem pairSep_subset {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B : ZFSet.{u}} :
     ZFSet.pairSep R A B ⊆ ZFSet.prod A B := fun z hz ↦ by

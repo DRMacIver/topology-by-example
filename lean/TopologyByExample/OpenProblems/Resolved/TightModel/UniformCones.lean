@@ -58,7 +58,7 @@ theorem pos_def : Definable3 V S.Pos := by
   unfold Pos Positive Negative Blocks Passes Reached hull Spans fibre
   simp only [ZFSet.mem_sep]
   change Definable3 V (fun α A t ↦
-    ∀ s ∈ D.T, t ⊆ s → ¬ ∃ J ∈ b3FinSubsetsIn V (apply S.f α),
+    ∀ s ∈ D.T, t ⊆ s → ¬ ∃ J ∈ finSubsetsIn V (apply S.f α),
       ∀ d ∈ D.T, s ⊆ d → ∀ x ∈ D.rows α, (∀ F ∈ J, ZFSet.pair d x ∈ F) →
         ¬ (x ∈ D.rows α ∧ ∀ C ∈ powersetIn V (D.rows α), D.Closed (level D.T α) (D.rows α) C →
           (∀ y ∈ D.rows α, y ∈ D.rows α ∧ ZFSet.pair d y ∈ A → y ∈ C) → x ∈ C))
@@ -68,7 +68,7 @@ theorem pos_def : Definable3 V S.Pos := by
     | exact fun _ ha ↦ D.level_at ha
     | exact fun _ ha ↦ D.rows_at ha
     | exact fun _ ha ↦ powersetIn_mem ha
-    | exact fun _ ha ↦ b3FinSubsetsIn_mem ha
+    | exact fun _ ha ↦ finSubsetsIn_mem ha
     | exact fun _ ha _ hb ↦ apply_mem ha hb
 
 /-- The specification of a decision is also uniform. -/

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Reflect
-public import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!
@@ -45,10 +44,6 @@ theorem loc_splice (hN : Model M.carrier θ N) (hb : b ∈ insert κ κ) (hba : 
     exact ⟨u, .refl hu.mem_left, hub, p, hpN, hp, hpa, hu.trans ht, fun w hw _ ↦ hw.trans hsp,
       fun w hw hwu _ ↦ le_splice hb ht htb hw (hwu.trans hu)⟩
 
-/-- Restricting a restriction to an earlier stage. -/
-theorem restrict_two (hbb : b ⊆ b') : restrict (restrict p b') b = restrict p b :=
-  restrict_restrict_of_subset hbb
-
 /-- Restrictions of local conditions are local. -/
 theorem loc_restrict (ho : TopName S o) (hN : Model M.carrier θ N)
     (hb' : b' ∈ insert κ κ) (hbb : b ⊆ b') (hbN : b' ∈ N) (h : Loc S a q N b) :
@@ -57,13 +52,14 @@ theorem loc_restrict (ho : TopName S o) (hN : Model M.carrier θ N)
   have hqs := spec_of hq
   refine ⟨restrict_mem_P hb' hq, dom_restrict_subset, fun x hx ↦ hqd (dom_restrict_subset' hx),
     fun t ht htb ↦ ?_⟩
-  rw [restrict_two hbb] at ht
+  rw [restrict_restrict_of_subset hbb] at ht
   obtain ⟨t', ht', ht'b, p, hpN, hp, hpa, ht'p, hn₁, hn₂⟩ := hl t ht htb
   refine ⟨t', ht', ht'b, _, hN.restrict_mem hpN hbN, restrict_mem_P hb' hp, dom_restrict_subset,
-    by rwa [restrict_two hbb], fun w hw hwt ↦ ?_, fun w hw hwt hd ↦ ?_⟩
+    by rwa [restrict_restrict_of_subset hbb], fun w hw hwt ↦ ?_, fun w hw hwt hd ↦ ?_⟩
   · have hw' := restrict_le_of_dom hb' hw dom_restrict_subset
     obtain ⟨-, hr, hvq, -⟩ := splice_spec hb' hq dom_restrict_subset hw'
-    have := restrict_le hb' (hn₁ _ hvq (by rwa [← restrict_two hbb, hr, restrict_two hbb]))
+    have := restrict_le hb'
+      (hn₁ _ hvq (by rwa [← restrict_restrict_of_subset hbb, hr, restrict_restrict_of_subset hbb]))
     rw [hr] at this
     exact (le_restrict hb' hw.mem_left).trans this
   · have hw' := restrict_le_of_dom hb' hw dom_restrict_subset
@@ -72,7 +68,8 @@ theorem loc_restrict (ho : TopName S o) (hN : Model M.carrier θ N)
     have hr' : restrict (pad o (dom q) b' (splice (restrict w b') b' p)) b' = restrict w b' := by
       rw [restrict_pad, hr]
     have := restrict_le hb' (hn₂ _ (hpad.trans hvp)
-      (by rwa [← restrict_two hbb, hr', restrict_two hbb]) fun x hx ↦ by
+      (by rwa [← restrict_restrict_of_subset hbb, hr', restrict_restrict_of_subset hbb])
+      fun x hx ↦ by
         by_cases hxb : x ∈ b'
         · refine mem_dom_pad.mpr (.inl (mem_dom_splice.mpr (.inl ?_)))
           rw [dom_restrict]
@@ -98,7 +95,7 @@ theorem loc_extend (hb : b ∈ insert κ κ) (hb' : b' ∈ insert κ κ) (hbb : 
   rw [hr] at ht
   have htq := ht.trans hs
   have htb' := restrict_le hb htq
-  rw [restrict_two hbb] at htb'
+  rw [restrict_restrict_of_subset hbb] at htb'
   obtain ⟨t₁, ht₁, ht₁b, p, hpN, hp, hpa, ht₁p, hn₁, hn₂⟩ := hl _ htb' dom_restrict_subset
   obtain ⟨-, hr', ht't, -⟩ := splice_spec hb ht.mem_left ht₁b ht₁
   have ht'b : dom (splice t₁ b t) ⊆ b' := fun x hx ↦ by
@@ -106,13 +103,13 @@ theorem loc_extend (hb : b ∈ insert κ κ) (hb' : b' ∈ insert κ κ) (hbb : 
     exacts [hbb (ht₁b h), htb h.1]
   obtain ⟨-, hr'', hvq, -⟩ := splice_spec hb' hq ht'b (ht't.trans htq)
   have hvp := restrict_le hb' (hn₁ _ hvq (by
-    rw [← restrict_two hbb, hr'', hr']
+    rw [← restrict_restrict_of_subset hbb, hr'', hr']
     exact .refl ht₁.mem_left))
   rw [hr''] at hvp
   have hwb {w} (hw : w ∈ (full S).P) (hwt : (full S).Le (restrict w b') (splice t₁ b t)) :
       (full S).Le (restrict w b) t₁ := by
     have := restrict_le hb hwt
-    rwa [restrict_two hbb, hr'] at this
+    rwa [restrict_restrict_of_subset hbb, hr'] at this
   refine ⟨_, ht't, ht'b, p, hpN, hp, hpa, hvp, fun w hw hwt ↦ hn₁ w (hw.trans huq)
     (hwb hw.mem_left hwt), fun w hw hwt hd ↦ le_splice hb' hs hsb (hn₂ w hw
       (hwb hw.mem_left hwt) fun x hx ↦ hd (mem_dom_splice.mpr ?_)) (hwt.trans (ht't.trans ht))⟩

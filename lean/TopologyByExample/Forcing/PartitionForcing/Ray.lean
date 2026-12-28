@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Nodes
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Trees thin for a family of closed sets
@@ -50,7 +53,7 @@ structure Pool (V : Set ZFSet.{u}) [TransitiveModel V] (I R E D : ZFSet.{u}) : P
   mem : E ∈ V
   req_mem : D ∈ V
   thin : ∀ r ∈ E, IsThin V I R r
-  cone : ∀ r ∈ E, ∀ t ∈ r, sacksSubtree r t ∈ E
+  cone : ∀ r ∈ E, ∀ t ∈ r, subtreeAt r t ∈ E
   dense : ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ E, ∃ a, ZFSet.pair n a ∈ D ∧ a ⊆ r
   req : ∀ n a, ZFSet.pair n a ∈ D → a ∈ E
 
@@ -89,7 +92,7 @@ private theorem exists_next (hE : Pool V I R E D) (he : ZFSet.IsFunc ZFSet.omega
   obtain ⟨a, haD, har⟩ := hE.dense j hj _ hc
   have haE := hE.req _ _ haD
   have haT := (hE.thin a haE).1
-  obtain ⟨n, hn, -⟩ := node_isFunc (hrB h1)
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (hrB h1)
   obtain ⟨v, hv, -, hd⟩ := exists_long haT haT.2.2.1 n
   have hsv : snoc s (zfNat 1) ⊆ v := subset_of_comparable (hrB h1) (haT.2.1 hv)
     (ZFSet.mem_sep.mp (har hv)).2.symm (hn ▸ hd)
@@ -155,8 +158,8 @@ theorem exists_ray (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V) (he : e �
     induction j with
     | zero => exact fun _ h ↦ (ZFSet.notMem_empty _ h).elim
     | succ j ih =>
-      obtain ⟨m, hm, -⟩ := node_isFunc (htB j)
-      obtain ⟨n, hn, -⟩ := node_isFunc (htB (j+1))
+      obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs (htB j)
+      obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs (htB (j+1))
       rw [hn]
       rw [hm] at ih
       refine zfNat_subset_iff.mpr (Nat.succ_le_of_lt (lt_of_le_of_lt (zfNat_subset_iff.mp ih) ?_))
@@ -190,7 +193,7 @@ theorem exists_ray (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V) (he : e �
       _, zfNat_mem_omega j, _, hq j, _, htB j, hpair j, hp⟩⟩
     · obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       exact ⟨j, (huniq hab).2 ▸ hp⟩
-    · obtain ⟨n, -, hn⟩ := node_isFunc (htB j)
+    · obtain ⟨n, -, hn⟩ := exists_isFunc_of_mem_rndBinSeqs (htB j)
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hn.1 hp)
       exact ZFSet.pair_mem_prod.mpr
         ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha, hb⟩
@@ -198,7 +201,7 @@ theorem exists_ray (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V) (he : e �
   have hyf := isFunction_of_isFunc hyp
   have hty (j : ℕ) : t j ⊆ y := fun p hp ↦ (hy p).mpr ⟨j, hp⟩
   have hinit {u} (hu : u ∈ rndBinSeqs.{u}) (h : u ⊆ y) : ∃ j, u ⊆ t j := by
-    obtain ⟨n, hn, -⟩ := node_isFunc hu
+    obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs hu
     exact ⟨n, node_subset hyf hu h (hty n) (hn ▸ hlen n)⟩
   have hbranch (u) (hu : u ∈ rndBinSeqs.{u}) (h : u ⊆ y) : u ∈ T := by
     obtain ⟨n, hn⟩ := hinit hu h
@@ -218,9 +221,9 @@ theorem exists_ray (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V) (he : e �
     have hex : ∃ k, ¬t k ⊆ u := by
       by_contra h
       push Not at h
-      obtain ⟨n, hn, -⟩ := node_isFunc huB
+      obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs huB
       obtain ⟨j, hj⟩ := mem_dom.mp (finSeqs_subset_dom_of_subset (h (n+1))
-        (hlen (n+1) ((zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self)))
+        (hlen (n+1) (zfNat_mem_iff.mpr n.lt_succ_self)))
       exact ZFSet.mem_irrefl _ (hn ▸ mem_dom.mpr ⟨j, hj⟩)
     classical
     let k := Nat.find hex

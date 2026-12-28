@@ -5,10 +5,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
-public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The first-order property of a growth stage
@@ -90,7 +90,7 @@ theorem good (hβ : β ∈ aleph2In M.carrier)
     (fsIter_hasCCC M b.mem b.func β hi)).mpr fun K hK ↦ ?_⟩
   obtain ⟨_, hB, e, he, hc⟩ := h K hK
   have ho := subset_genericExtension _ hK.one_mem (aleph1In_mem (M := M.carrier))
-  exact isSigmaCentredIn_implies_hasCCC _ (Tower.isSigmaCentredIn_of_copy hc
+  exact isSigmaCentredIn_implies_hasCCC _ (hc.isSigmaCentredIn_of_union
     (blocks_mem ho hB) empty_blocks (fun _ h _ h' ↦ union_blocks h h') rfl rfl he)
 
 end TopologyByExample.Forcing.Dow

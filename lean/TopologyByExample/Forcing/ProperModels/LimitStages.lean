@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Assembly
 public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Alternating three iterands
@@ -23,7 +19,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -106,13 +102,7 @@ noncomputable def limitMix (A B : CSIterSpec M (aleph2In M.carrier)) :
 
 /-- What both iterands supply is supplied by the combined one. -/
 theorem supplies_limitMix (hA : Supplies A Φ) (hB : Supplies B Φ) :
-    Supplies (limitMix A B) Φ := by
-  intro β hβ Q hQB N h₁ h₂ h₃
-  by_cases hs : β ∈ limits (aleph2In M.carrier)
-  · simp only [limitMix, mix, ite_eq_left hs] at hQB h₁ h₂ h₃
-    exact hA β hβ Q hQB N h₁ h₂ h₃
-  · simp only [limitMix, mix, ite_eq_right hs] at hQB h₁ h₂ h₃
-    exact hB β hβ Q hQB N h₁ h₂ h₃
+    Supplies (limitMix A B) Φ := supplies_mix _ hA hB
 
 /-- What the first iterand supplies occurs cofinally when the combined one alternates with `C`. -/
 theorem Supplies.cofinally_limit (h : Supplies A Φ) : Cofinally (alternate (limitMix A B) C) Φ := by
@@ -121,13 +111,7 @@ theorem Supplies.cofinally_limit (h : Supplies A Φ) : Cofinally (alternate (lim
   refine ⟨β, hβ, hαβ, fun hβ _ hK ↦ ?_⟩
   have hs : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hl⟩
   have he := mem_evens_of_isLimitOrdinal hβ hl
-  refine h β hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
+  exact SameStage.stage (.trans (.mix_left _ he) (.mix_left _ hs)) h hβ hK
 
 /-- What the second iterand supplies occurs cofinally when the combined one alternates with
 `C`. -/
@@ -144,12 +128,14 @@ theorem Supplies.cofinally_nonlimit (h : Supplies B Φ) :
     (succ_mem_evens hγ h1).mp h (mem_evens_of_isLimitOrdinal hγ hl)
   have hs : insert (insert γ γ) (insert γ γ) ∉ limits (aleph2In M.carrier) := fun h ↦
     ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
-  refine h _ hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]; rfl)
+  exact SameStage.stage (.trans (.mix_left _ he) (.mix_right _ hs)) h hβ hK
+
+/-- What the second iterand supplies occurs cofinally in the combined iteration. -/
+theorem cofinally_limitMix (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
+  have hβ := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 α hα
+  refine ⟨_, hβ, fun _ ↦ ZFSet.mem_insert_of_mem _, fun hβ _ hK ↦ ?_⟩
+  have hs : insert α α ∉ limits (aleph2In M.carrier) := fun h ↦
+    ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
+  exact SameStage.stage (.mix_right _ hs) h hβ hK
 
 end TopologyByExample.Forcing.ProperIteration

@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Decide
-public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.FilterMiller.Windows
-public import TopologyByExample.Forcing.Layer028
-public import TopologyByExample.Forcing.PPoint.LimitGenerate
-public import TopologyByExample.Forcing.PPoint.Proper
+public import TopologyByExample.Forcing.PPoint.Basic
 
 /-!
 # The forcing with big families preserves P-points
@@ -31,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterMiller
 
-open TransitiveModel PPointLimit
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B : ℕ → Pre → Prop} {p q r : Pre}
   {o s t : Finset ℕ} {i : ℕ} {U : ZFSet.{u}}

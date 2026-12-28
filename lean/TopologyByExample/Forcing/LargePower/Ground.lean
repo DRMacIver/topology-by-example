@@ -5,7 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
+public import TopologyByExample.Forcing.Cohen.ChainCondition
+public import TopologyByExample.Forcing.Cohen.ClubGuessing
+public import TopologyByExample.Forcing.Cohen.NSVTower
+public import TopologyByExample.Forcing.CountablyClosed.Diamond
+public import TopologyByExample.Forcing.CountablyClosed.DiamondNames
+public import TopologyByExample.Forcing.CountablyClosed.Models
 
 /-!
 # A model of CH with many subsets of ω₁
@@ -68,7 +73,7 @@ theorem exists_ctm_ch_large_power :
     ∃ M : CTM.{u}, CHIn M.carrier ∧ ExistsBinarySouslinTreeIn M.carrier ∧
       ¬ HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
         (aleph2In M.carrier) := by
-  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, -, hS, -⟩ := exists_ctm_model5a_full.{u}
+  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, -, hS, -⟩ := exists_ctm_ch_largePower_profile.{u}
   have hP := powersetIn_mem (M := M.carrier) omega_mem
   have h1 := aleph1In_mem (M := M.carrier)
   refine ⟨M, hCH, hS, fun h ↦ not_hasInjectionIn_cardSuccIn (aleph2In_mem (M := M.carrier)) ?_⟩

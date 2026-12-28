@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ListMove
 
 /-!
@@ -36,7 +38,7 @@ variable (A : Copies D)
 /-- Each finite condition is countable internally. -/
 theorem countable_list (hp : p ∈ D.lists) : IsCountableIn V p := by
   have h := trans D.lists_mem hp
-  exact isCountableIn_of_isFiniteIn h (CohenSymmetry.finite_in h (D.mem_lists.mp hp).2.1)
+  exact isCountableIn_of_isFiniteIn h (isFiniteIn_of_finite h (D.mem_lists.mp hp).2.1)
 
 /-- A list in a countable model has its entries in that model. -/
 theorem subset_model (H : PPointLimit.Model V θ K) (hp : p ∈ D.lists) (hk : p ∈ K) :

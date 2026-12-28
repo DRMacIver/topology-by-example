@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.Proper.CountableWitnesses
+import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Finite antichains of a tree without uncountable chains
@@ -223,47 +224,7 @@ private theorem exists_family (T : ThinOrder K Y D) (hY : Y ∈ K) (hD : D ∈ K
     exact ZFSet.mem_inter.mpr ⟨wide_mono hY hD (hF i).1 (hF' i).1 (hg j) (hF' i).2.1 hx,
       wide_mono hY hD (hF i').1 (hF' i').1 (hg j') (hF' i').2.1 hx'⟩
 
-/-- An uncountable set sorted by a definable relation into countably many classes has an
-uncountable class. -/
-theorem exists_uncountable_class {I : ZFSet.{u}} (hA : A ∈ K) (hI : I ∈ K)
-    (hc : IsCountableIn K I) (hu : ¬ IsCountableIn K A) {R : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hR : Definable2 K R) (h : ∀ a ∈ A, ∃ i ∈ I, R a i) :
-    ∃ i ∈ I, ¬ IsCountableIn K (ZFSet.sep (fun a ↦ R a i) A) := by
-  by_contra hn
-  push Not at hn
-  let S := ZFSet.sep (fun s ↦ ∃ i ∈ I, (∀ a ∈ s, a ∈ A ∧ R a i) ∧ ∀ a ∈ A, R a i → a ∈ s)
-    (powersetIn K A)
-  have hS : S ∈ K := sep_mem_of_definable ((DefinablePred.bex_const TransitiveModel.trans hI
-    ((DefinablePred.ball TransitiveModel.trans 1 ((DefinablePred.mem_const hA 0).and
-      (hR.reindex (fun | 0 => 0 | _ => 1)))).and
-      (DefinablePred.ball_const TransitiveModel.trans hA ((hR.reindex (fun | 0 => 0 | _ => 1)).imp
-        (DefinablePred.mem TransitiveModel.nonempty 0 2))))).of_iff fun _ _ ↦ Iff.rfl)
-    (powersetIn_mem hA)
-  have hcl {i} (hi : i ∈ I) : ZFSet.sep (fun a ↦ R a i) A ∈ K := sep_mem_of_definable
-    ((((hR.reindex (fun | 0 => 1 | _ => 0)).spec (TransitiveModel.trans hI hi))).of_iff
-      fun _ _ ↦ Iff.rfl) hA
-  have he {s i} (h₁ : ∀ a ∈ s, a ∈ A ∧ R a i) (h₂ : ∀ a ∈ A, R a i → a ∈ s) :
-      s = ZFSet.sep (fun a ↦ R a i) A :=
-    ZFSet.ext fun a ↦ ⟨fun h ↦ ZFSet.mem_sep.mpr (h₁ a h), fun h ↦
-      h₂ a (ZFSet.mem_sep.mp h).1 (ZFSet.mem_sep.mp h).2⟩
-  have hSc : IsCountableIn K S := by
-    refine SouslinPair.countable_of_relation hS hI hc
-      (R := fun s i ↦ (∀ a ∈ s, a ∈ A ∧ R a i) ∧ ∀ a ∈ A, R a i → a ∈ s) ?_ (fun s hs ↦
-        (ZFSet.mem_sep.mp hs).2) fun s _ s' _ i _ h h' ↦ (he h.1 h.2).trans (he h'.1 h'.2).symm
-    exact ((DefinablePred.ball TransitiveModel.trans 0 ((DefinablePred.mem_const hA 0).and
-      (hR.reindex (fun | 0 => 0 | _ => 2)))).and
-      (DefinablePred.ball_const TransitiveModel.trans hA ((hR.reindex (fun | 0 => 0 | _ => 2)).imp
-        (DefinablePred.mem TransitiveModel.nonempty 0 1)))).of_iff fun _ _ ↦ Iff.rfl
-  refine hu (isCountableIn_of_subset hA (sUnion_mem hS) (fun a ha ↦ ?_)
-    (isCountableIn_sUnion_of_isCountableIn hS hSc fun s hs ↦ ?_))
-  · obtain ⟨i, hi, h⟩ := h a ha
-    refine ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hA).mpr
-      ⟨hcl hi, ZFSet.sep_subset⟩, i, hi, fun _ ↦ ZFSet.mem_sep.mp,
-        fun b hb h ↦ ZFSet.mem_sep.mpr ⟨hb, h⟩⟩, ZFSet.mem_sep.mpr ⟨ha, h⟩⟩
-  obtain ⟨-, i, hi, h₁, h₂⟩ := ZFSet.mem_sep.mp hs
-  exact he h₁ h₂ ▸ hn i hi
-
-private theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZFSet.{u}}
+theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZFSet.{u}}
     (h : ∀ a ∈ L, s a ∈ K ∧ IsCountableIn K (s a)) :
     ∃ U ∈ K, IsCountableIn K U ∧ ∀ a ∈ L, s a ⊆ U := by
   induction L with
@@ -277,7 +238,7 @@ private theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZF
     exact ZFSet.mem_union.mpr (.inr (hL a ha hx))
 
 /-- Number the elements outside the root of the members of an uncountable subfamily. -/
-private theorem exists_numbering {r : ZFSet.{u}} (hY : Y ∈ K) (hB : B ∈ K) (hr : r ∈ K)
+theorem exists_numbering {r : ZFSet.{u}} (hY : Y ∈ K) (hB : B ∈ K) (hr : r ∈ K)
     (hu : ¬ IsCountableIn K B) (hfin : ∀ p ∈ B, IsFiniteIn K p) (hsub : ∀ p ∈ B, p ⊆ Y) :
     ∃ k : ℕ, ∃ g : ℕ → ZFSet.{u}, ∃ C ∈ K, C ⊆ B ∧ ¬ IsCountableIn K C ∧ (∀ j, g j ∈ K) ∧
       (∀ j q y z, ZFSet.pair q y ∈ g j → ZFSet.pair q z ∈ g j → y = z) ∧

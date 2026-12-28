@@ -28,7 +28,7 @@ def maOneContinuumTwoConsistentWithZFC :
     ConsistentWithZFC (MartinsAxiomKappa (aleph 1) ∧ continuum.{0} = aleph 2) := by
   refine martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC.and
     continuumEqAleph2IndependentOfZFC.toConsistentWithZFC ?_
-  obtain ⟨M, _, hma, hc, _⟩ := exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+  obtain ⟨M, _, hma, hc, _⟩ := exists_ctm_oca_aleph1_ma_aleph1.{0}
   exact ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hma,
     satisfies_continuumEqAleph2Sentence_iff.mpr hc⟩
 

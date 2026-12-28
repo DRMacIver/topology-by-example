@@ -5,14 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
+import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # Properties of the traces of countable elementary submodels
@@ -24,7 +28,7 @@ submodel which contains `A` also contains a closure relation with this property.
 the generic conditions which preserve the sets meeting the rows of a relation.
 
 The closure relation is adapted from the characterisation of proper posets in
-`Forcing/Examples/PFADefs`, which was written by Gemini and Antigravity (Google's AI models).
+`Forcing/Proper/ClubWitness`, which was written by Gemini and Antigravity (Google's AI models).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -39,19 +43,6 @@ namespace TopologyByExample.Forcing.ProperIteration
 open TransitiveModel PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N A c : ZFSet.{u}}
-
-private theorem mem_of_pair {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V ∧ b ∈ V := by
-  have h1 : ({a, b} : ZFSet.{u}) ∈ V := TransitiveModel.trans h (ZFSet.mem_pair.mpr (.inr rfl))
-  exact ⟨TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inl rfl)),
-    TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨x, hx, y, hy, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hx, hy, h⟩
 
 /-- The countable subsets of `A` closed under a suitable relation are traces of submodels. -/
 private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
@@ -76,21 +67,21 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
         ZFSet.pair i z ∈ ρ 0) ∨ z = c) ∧ ∃ K ∈ V, K = skolemHull H R U ∧ ρ 1 ∈ K) := by
       zfdef [h1]
     refine h2.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ⟨_, hsub _ (hρ 0), fun z hz ↦ ?_, _,
-      skolemHull_mem_general hH hR (hsub _ (hρ 0)), rfl, h⟩⟩
+      skolemHull_mem hH hR (hsub _ (hρ 0)), rfl, h⟩⟩
     · rintro ⟨U, hU, h, _, -, rfl, h'⟩
       convert h' using 2
       ext z
       rw [ZFSet.mem_union, ZFSet.mem_singleton, mem_ran]
       constructor
       · intro hz
-        have hzV : z ∈ V := hz.elim (fun ⟨i, hi⟩ ↦ (mem_of_pair (trans (hρ 0) hi)).2)
+        have hzV : z ∈ V := hz.elim (fun ⟨i, hi⟩ ↦ (of_pair_mem (trans (hρ 0) hi)).2)
           fun h ↦ h ▸ hc
         exact (h z hzV).mpr (hz.imp_left fun ⟨i, hi⟩ ↦
-          ⟨i, (mem_of_pair (trans (hρ 0) hi)).1, hi⟩)
+          ⟨i, (of_pair_mem (trans (hρ 0) hi)).1, hi⟩)
       · intro hz
         exact ((h z (trans hU hz)).mp hz).imp_left fun ⟨i, _, hi⟩ ↦ ⟨i, hi⟩
     · rw [ZFSet.mem_union, ZFSet.mem_singleton, mem_ran]
-      exact or_congr_left ⟨fun ⟨i, hi⟩ ↦ ⟨i, (mem_of_pair (trans (hρ 0) hi)).1, hi⟩,
+      exact or_congr_left ⟨fun ⟨i, hi⟩ ↦ ⟨i, (of_pair_mem (trans (hρ 0) hi)).1, hi⟩,
         fun ⟨i, _, hi⟩ ↦ ⟨i, hi⟩⟩
   let g := ZFSet.pairSep (fun s y ↦ y ∈ skolemHull H R (ran s ∪ {c})) (finSeqs A) A
   have hg {s y : ZFSet.{u}} : ZFSet.pair s y ∈ g ↔ s ∈ finSeqs A ∧ y ∈ A ∧
@@ -109,7 +100,7 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
         hasInjectionIn_of_subset (trans omega_mem hn) (isOrdinal_omega.isTransitive _ hn))
     refine isCountableIn_of_subset
       (sep_mem_of_definable (by zfdef) hA)
-      (skolemHull_mem_general hH hR (hsub _ hsV)) (fun y hy ↦ (hg.mp (ZFSet.mem_sep.mp hy).2).2.2)
+      (skolemHull_mem hH hR (hsub _ hsV)) (fun y hy ↦ (hg.mp (ZFSet.mem_sep.mp hy).2).2.2)
       (isCountableIn_skolemHull hH hR (hsub _ hsV) (fun y hy ↦ ?_) hwo
         (isCountableIn_union (ran_mem hsV) hB hrc (isCountableIn_singleton hc)))
     exact (ZFSet.mem_union.mp hy).elim (hrs ·) (hBH ·)
@@ -117,7 +108,7 @@ private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
     have hXB : X ∪ {c} ∈ V := union_mem hX hB
     have hXBH : X ∪ {c} ⊆ H := fun y hy ↦ (ZFSet.mem_union.mp hy).elim (hXH ·) (hBH ·)
     have hsk := skolemHull_subset_base (R := R) hXBH
-    refine ⟨θ, skolemHull H R (X ∪ {c}), ⟨hθ, hr, h1, skolemHull_mem_general hH hR hXB,
+    refine ⟨θ, skolemHull H R (X ∪ {c}), ⟨hθ, hr, h1, skolemHull_mem hH hR hXB,
       isCountableIn_skolemHull hH hR hXB hXBH hwo
         (isCountableIn_union hX hB hXc (isCountableIn_singleton hc)),
       skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hwo φ ρ hρ⟩,
@@ -249,63 +240,13 @@ private theorem pure_rows : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
   unfold Rows
   open CanjarIteration in pure_terms
 
-private theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
+theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
     (hpow : powersetIn V P ∈ heredCardLtIn V θ) (hB : B ∈ N) (hi : HasInjectionIn V B P) :
     powersetIn V B ∈ N := by
   have hBV := hm.trans hB
   have hBH := hm.elem.2.2.1 hB
-  refine elemSubmodel_powersetIn_mem hm.mem hm.regular hm.elem.2.2 hBV hB
-    (mem_heredCardLtIn_of_subset hm.mem hm.regular hm.omega (powersetIn_mem hBV)
-      (fun x hx ↦ ?_) ?_)
-  · obtain ⟨hx, hxB⟩ := (mem_powersetIn hBV).mp hx
-    exact subset_mem_heredCardLtIn_of_mem hm.mem hm.regular.1 hx hBH hxB
-  · obtain ⟨h1, k, hk, hki⟩ := (mem_heredCardLtIn hm.mem hm.regular.1).mp hpow
-    refine ⟨k, hk, hasInjectionIn_trans (powersetIn_mem hBV) h1 (trans hm.mem hk)
-      (hasInjectionIn_powersetIn_of_hasInjectionIn hBV hP hi)
-      (hasInjectionIn_trans h1 (tc_mem h1) (trans hm.mem hk)
-        (hasInjectionIn_of_subset h1 (subset_tc _)) hki)⟩
-
-private theorem prod_omega {P : ZFSet.{u}} (hP : P ∈ V) (hω : HasInjectionIn V ZFSet.omega P) :
-    HasInjectionIn V (ZFSet.prod P ZFSet.omega) P := by
-  have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  have hk := cardIn_mem (M := V) hP
-  have hc := isCardinalIn_cardIn (M := V) hP
-  have h1 := hasInjectionIn_cardIn (M := V) hP
-  have h2 := hasInjectionIn_trans hw hP hk hω h1
-  have hsub : ZFSet.omega ⊆ cardIn V P := by
-    rcases isOrdinal_omega.mem_trichotomous hc.1 with h | h | h
-    · exact hc.1.isTransitive _ h
-    · exact h.subset
-    · exact ((isCardinalIn_alephNatIn (M := V) 0).2 _ h h2).elim
-  have h3 : HasInjectionIn V (cardIn V P) P := by
-    by_contra h
-    obtain ⟨a, ha, h⟩ := exists_mem_hasInjectionIn_of_not_hasInjectionIn hk hc.1 hP h
-    exact ZFSet.mem_irrefl a (cardIn_le_of_hasInjectionIn hP (trans hk ha) (hc.1.mem ha) h ha)
-  exact hasInjectionIn_trans (prod_mem hP hw) hk hP
-    (hasInjectionIn_prod_of_bounds hk hc hsub hP hw h1 (hasInjectionIn_of_subset hw hsub))
-    h3
-
-/-- Submodels are closed under products. -/
-theorem prod_mem_submodel {a b : ZFSet.{u}} (hm : Model V θ N) (ha : a ∈ N) (hb : b ∈ N) :
-    ZFSet.prod a b ∈ N := by
-  have htr := heredCardLtIn_isTransitive hm.mem hm.regular.1
-  have hel := hm.elem.2.2
-  obtain ⟨φ, hφ⟩ := ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.bex 4
-    (PureDelta0.isPair 1 0 2)))).and (PureDelta0.ball 1 (PureDelta0.ball 3
-      (PureDelta0.pair_mem 1 0 2)))).toPureFormula
-  refine elemSubmodel_mem_of_unique_def hel (φ := φ) (ρ := fun | 0 => a | _ => b)
-    (fun i ↦ by cases i <;> assumption)
-    (prod_mem_heredCardLtIn hm.mem hm.regular hm.omega (hel.1 ha) (hel.1 hb)) fun z hz ↦ ?_
-  rw [hφ {z | z ∈ heredCardLtIn V θ} (fun _ _ hu hv ↦ htr _ hu hv) _ (fun i ↦ by
-    rcases i with _ | _ | _ <;> [exact hz; exact hel.1 ha; exact hel.1 hb])]
-  change ((∀ p ∈ z, ∃ x ∈ a, ∃ y ∈ b, p = ZFSet.pair x y) ∧ ∀ x ∈ a, ∀ y ∈ b,
-    ZFSet.pair x y ∈ z) ↔ z = ZFSet.prod a b
-  constructor
-  · refine fun ⟨h1, h2⟩ ↦ ZFSet.ext fun p ↦ ZFSet.mem_prod.trans ⟨?_, h1 p⟩ |>.symm
-    rintro ⟨x, hx, y, hy, rfl⟩
-    exact h2 x hx y hy
-  · rintro rfl
-    exact ⟨fun p hp ↦ ZFSet.mem_prod.mp hp, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩
+  exact elemSubmodel_powersetIn_mem hm.mem hm.regular hm.elem.2.2 hBV hB
+    (powersetIn_mem_heredCardLtIn_of_injection hm.mem hm.regular hm.omega hBH hP hi hpow)
 
 /-- **Preservation with a parameter.** For an infinite poset, the preservation property for the
 closed sets follows from its case for the submodels which contain a given parameter. -/
@@ -323,8 +264,9 @@ theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
   have hω' : ZFSet.omega.{u} ∈ V := omega_mem
   have hPV := Q.P_mem
   have hpr := prod_mem hPV hω'
-  have hprod := prod_omega Q.P_mem hω
-  have hprN : ZFSet.prod Q.P ZFSet.omega ∈ N := prod_mem_submodel hm hP hωN
+  have hprod := hasInjectionIn_prod_of_infinite hPV hω hPV hω'
+    (hasInjectionIn_refl hPV) hω
+  have hprN : ZFSet.prod Q.P ZFSet.omega ∈ N := Model.prod_mem hm hP hωN
   let A := Q.P ∪ (powersetIn V Q.P ∪ (powersetIn V ZFSet.omega ∪
     powersetIn V (ZFSet.prod Q.P ZFSet.omega)))
   have hu {x y : ZFSet.{u}} (hx : x ∈ N) (hy : y ∈ N) : x ∪ y ∈ N :=

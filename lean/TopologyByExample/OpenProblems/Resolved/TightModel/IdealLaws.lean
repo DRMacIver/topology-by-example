@@ -44,9 +44,9 @@ theorem laws (l : Lift V W) (hm : L ∈ V) (hi : IdealAt W ZFSet.omega S J)
     fun A ha B hb ↦ ?_, hd⟩
   · obtain ⟨hs, hc⟩ := hi.1 _ ((he _).mp ha).2
     exact ⟨hs, l.countable (trans hm ha) hc⟩
-  · have hf' := CohenSymmetry.finite_out ((finite_iff V _).mp hf)
+  · have hf' := IsFiniteIn.finite ((finite_iff V _).mp hf)
     exact (he _).mpr ⟨ha, hi.2.1 _ (l.sub ha) hs
-      ((finite_iff W _).mpr (CohenSymmetry.finite_in (l.sub ha) hf'))⟩
+      ((finite_iff W _).mpr (isFiniteIn_of_finite (l.sub ha) hf'))⟩
   · exact (he _).mpr ⟨hb, hi.2.2.1 _ ((he _).mp ha).2 B (l.sub hb) hs⟩
   obtain ⟨C, hc, hA, hB⟩ := hi.2.2.2.1 _ ((he _).mp ha).2 _ ((he _).mp hb).2
   have hu := union_mem (trans hm ha) (trans hm hb)

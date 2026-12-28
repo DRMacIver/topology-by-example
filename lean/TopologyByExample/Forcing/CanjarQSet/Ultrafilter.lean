@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Promise
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # An ultrafilter that keeps a family unbounded with labels
@@ -243,7 +241,7 @@ private theorem exists_maximal (hd : d.In N) (hs : HasSurjectionIn N (aleph1In N
     (R := fun α r b ↦ (b = zfNat 1 ∧ Q α r) ∨ (b = ∅ ∧ ¬ Q α r)) h1 isOrdinal_aleph1In h2
     (zfNat_mem_iff.mpr zero_lt_two) (by
       unfold Definable3 Q φ Consistent Fails Meets Rel Cap
-      definable_terms)
+      zfdef)
   have hTf' := isFunction_of_isFunc hTf
   have key (α : ZFSet.{u}) (hα : α ∈ aleph1In N) := hTs α hα (by
     by_cases h : Q α (restrict T α)
@@ -259,7 +257,7 @@ private theorem exists_maximal (hd : d.In N) (hs : HasSurjectionIn N (aleph1In N
   have hΨ : Ψ ∈ N := by
     refine sep_mem' hX ?_
     unfold φ
-    definable_terms
+    zfdef
   have ho := isOrdinal_aleph1In (M := N)
   have hsub {α β : ZFSet.{u}} (hβ : β ∈ aleph1In N) (hαβ : α ∈ insert β β) : G α ⊆ G β := by
     intro e he
@@ -304,7 +302,7 @@ private theorem exists_maximal (hd : d.In N) (hs : HasSurjectionIn N (aleph1In N
       have hΨ' : Ψ' ∈ N := by
         refine sep_mem' hX ?_
         unfold φ
-        definable_terms
+        zfdef
       refine ⟨Ψ', (mem_powersetIn hX).mpr ⟨hΨ', ZFSet.sep_subset⟩, hcon.anti fun e he ↦ ?_,
         fun e he ↦ ZFSet.mem_sep.trans (and_iff_right he)⟩
       obtain ⟨heX, he | ⟨y', -, hy', rfl⟩ | ⟨β, hβ, hβT, h⟩⟩ := ZFSet.mem_sep.mp he
@@ -351,7 +349,7 @@ private theorem exists_good (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V)
     ZFSet.pair (ZFSet.pair γ y) d.O ∈ Φ₁) (reqs d)
   have hΨ : Ψ ∈ N := by
     refine sep_mem' hX ?_
-    definable_terms
+    zfdef
   have hΨX : Ψ ⊆ reqs d := ZFSet.sep_subset
   have hu : Φ ∪ Ψ ∈ N := union_mem hΦ hΨ
   refine ⟨Ψ, (mem_powersetIn hX).mpr ⟨hΨ, hΨX⟩, ⟨ρ, hρ, fun e he ↦
@@ -391,7 +389,7 @@ private theorem below_mem (hd : d.In N) {T γ : ZFSet.{u}} (hT : T ∈ N) (hγ :
   have hX := reqs_mem hd
   have hP := powersetIn_mem hX
   refine sep_mem' hX ?_
-  definable_terms
+  zfdef
 
 /-- There is a sequence of sets of promises of length `ω₁` which are good over the earlier ones. -/
 private theorem exists_promises (hd : d.In N) (hch : CHIn N)
@@ -413,7 +411,7 @@ private theorem exists_promises (hd : d.In N) (hch : CHIn N)
         ZFSet.pair γ' Ψ ∈ r ∧ e ∈ Ψ) ∧ Good d N γ Φ Ψ) h1 ho hPX
     ((mem_powersetIn hX).mpr ⟨empty_mem N, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩) (by
       unfold Definable3 Good Consistent Fails Meets Rel Cap
-      definable_terms)
+      zfdef)
   have hTf' := isFunction_of_isFunc hTf
   have hval {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In N) : ZFSet.pair γ (apply T γ) ∈ T :=
     pair_apply_mem hTf' ((dom_eq_of_isFunc hTf).symm ▸ hγ)
@@ -462,7 +460,7 @@ private theorem exists_promises (hd : d.In N) (hch : CHIn N)
         (R := fun γ' ρ ↦ ∀ Ψ ∈ powersetIn N (reqs d), ZFSet.pair γ' Ψ ∈ T → ∀ e ∈ Ψ,
           ∃ y ∈ d.Z, e = ZFSet.pair (ZFSet.pair γ' y) ρ) (by
           unfold Definable2
-          definable_terms) fun γ' hγ' ↦ by
+          zfdef) fun γ' hγ' ↦ by
           obtain ⟨⟨ρ, hρ, h⟩, -⟩ := hgood γ' hγ'
           exact ⟨ρ, hd.index ▸ hρ, fun Ψ _ hΨ ↦ apply_eq_of_mem hTf' hΨ ▸ h⟩
       obtain ⟨Ψ, hΨ, hg⟩ := exists_good hd hV hs hbN (hd.index.symm ▸ hγ) (hcons hγs hgood) hδ
@@ -556,7 +554,7 @@ theorem In.exists_preserving (hd : d.In N) (hch : CHIn N)
   have h0N := empty_mem N
   have hUN : U ∈ N := by
     refine sep_mem' hP ?_
-    definable_terms
+    zfdef
   have hU {A : ZFSet.{u}} : A ∈ U ↔ A ∈ N ∧ A ⊆ ZFSet.omega ∧ {x | x ∈ A} ∈ W := by
     refine ZFSet.mem_sep.trans ?_
     rw [mem_powersetIn hω, and_assoc]
@@ -576,7 +574,7 @@ theorem In.exists_preserving (hd : d.In N) (hch : CHIn N)
           (ZFSet.prod d.S (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega d.F)))
       have hD : D ∈ N := by
         refine sep_mem' (prod_mem hS (prod_mem hω (prod_mem hω hF))) ?_
-        definable_terms
+        zfdef
       obtain ⟨γ, hγ, hγD⟩ := hd.codes D hD ZFSet.sep_subset
       have hγ : γ ∈ aleph1In N := hd.index ▸ hγ
       obtain ⟨o, ho, hp⟩ := hprom hγ hd.zero_label fun A' hA' hA'ω hA'W m hm ↦ by

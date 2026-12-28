@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Forcing.Sacks.Luzin
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.OpenProblems.Resolved.ElementarySets
 

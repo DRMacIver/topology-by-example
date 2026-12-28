@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Mixed
-public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 
 /-!
 # The iteration with two kinds of tasks
@@ -54,7 +54,7 @@ theorem consts_mem (i : ℕ) : consts D i ∈ M := by
   exacts [D.memB, D.memA, D.meme, constants_mem aleph1In_mem i]
 
 /-- The forcings for the tasks, as posets given by a formula. -/
-def mixData (D : Ground M) : Described M where
+def mixData (D : Ground M) : Iterand.Described M where
   form := MixOn
   par := consts D
   X := rndBinSeqs
@@ -69,13 +69,13 @@ def mixData (D : Ground M) : Described M where
   poset_one := fun _ _ _ _ _ _ _ ↦ mixPoset_one
   poset_subset := fun _ _ _ _ _ _ _ _ ↦ mixPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
-    refine mixOn_iff (I := aleph1In M) (ρ := assign (consts D) c g σ τ) (fun i ↦ ?_)
+    refine mixOn_iff (I := aleph1In M) (ρ := Iterand.assign (consts D) c g σ τ) (fun i ↦ ?_)
       (hI := hN aleph1In_mem) (hB := hN D.memB) (hA := hN D.memA) (he := hN D.meme) (hc := hc)
       (hg := hg) fun i h2 h8 ↦ ?_
     · have h (i) : consts D i ∈ N := hN (consts_mem D i)
-      unfold assign
+      unfold Iterand.assign
       split
-      exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+      exacts [hσ, hτ, hc, hg, h _]
     · rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | omega | rfl
 
 variable (M : CTM.{u}) (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
@@ -107,11 +107,16 @@ theorem mixData_small {P : ForcingPoset M.carrier} (hcc : HasAleph2CC M.carrier 
       (hasInjectionIn_trans hBf omega_mem h1 isCountableIn_finSeqs_omega
         (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1))))
 
-/-- The first uncountable ordinal of the ground model is an index set in every extension. -/
-theorem isIndex_extend {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
-    IsIndex (M.extend P hG).carrier (aleph1In M.carrier) := by
+/-- The ordinal `ω₁` of `M` can be used as set of indices in larger models. -/
+theorem isIndex_of_subset {M : CTM.{u}} {N : Set ZFSet.{u}} (hN : M.carrier ⊆ N) :
+    IsIndex N (aleph1In M.carrier) := by
   refine ⟨isOrdinal_aleph1In, fun i hi ↦ ?_⟩
   obtain ⟨f, hf, h⟩ := isCountableIn_of_mem_aleph1In hi
-  exact ⟨f, subset_genericExtension P hG.one_mem hf, h⟩
+  exact ⟨f, hN hf, h⟩
+
+/-- The first uncountable ordinal of the ground model is an index set in every extension. -/
+theorem isIndex_extend {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
+    IsIndex (M.extend P hG).carrier (aleph1In M.carrier) :=
+  isIndex_of_subset (subset_genericExtension P hG.one_mem)
 
 end TopologyByExample.Forcing.BoundedQSet

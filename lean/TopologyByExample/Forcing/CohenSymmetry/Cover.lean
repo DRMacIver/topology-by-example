@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Statement
+public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Covering the reals by small initial segments
@@ -56,7 +58,6 @@ theorem ordOrder_linear (h : I.IsOrdinal) : OrderOn I (ordOrder I) := by
   rw [mem_ordOrder hi hj, mem_ordOrder hj hk, mem_ordOrder hi hk]
   exact fun h₁ h₂ _ hx ↦ h₂ (h₁ hx)
 
-
 /-- Enumerate the reals by ω₂ and take initial segments. Each has size at
 most ℵ₁, so its power set injects into the reals under the second hypothesis. -/
 theorem initial_segments (hc : ContinuumEqAleph2In N) (hp : PowerAleph1EqContinuumIn N) :
@@ -77,13 +78,14 @@ theorem initial_segments (hc : ContinuumEqAleph2In N) (hp : PowerAleph1EqContinu
   refine ⟨D, hd, hc.1, fun i hi ↦ ?_, fun E hE ↦ ?_⟩
   · have hiN := trans hk hi
     have hri := hr.mem i hiN
-    have hsm := Small.range (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hi)
-      hiN (restrict_mem hf hiN) (restrict_func hff (isOrdinal_aleph2In.subset_of_mem hi))
+    have hsm := smallIn_ran (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hi)
+      hiN (restrict_mem hf hiN)
+      (isFunc_restrict_of_subset hff (isOrdinal_aleph2In.subset_of_mem hi))
     refine ⟨_, hri, ?_, hsub i, hasInjectionIn_trans (powersetIn_mem hri)
       (powersetIn_mem aleph1In_mem) hv (hasInjectionIn_powersetIn_of_hasInjectionIn hri
         aleph1In_mem hsm) hp⟩
     rw [← hd' i hi]
-    exact graph hdf hi
+    exact pair_apply_mem_of_isFunc hdf hi
   obtain ⟨i, hi, hie⟩ := hs E hE
   have hi' := isLimitOrdinal_aleph2In.2.2 _ hi
   refine ⟨_, hi', fun j hj hij U _ hu ↦ ?_⟩

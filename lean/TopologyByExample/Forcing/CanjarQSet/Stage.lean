@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Book
+public import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # A stage that keeps a family unbounded with labels
@@ -56,7 +57,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B Z F S U : ZFSet.{u}}
 
 /-- The set `e` enumerates the pairs of a finite set and a member of `U` in type `ω₁`, and `R` is
 the order of the poset. -/
-private structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet.{u}) : Prop where
+structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet.{u}) : Prop where
   enum : e ∈ N
   rel : R ∈ N
   sub : R ⊆ ZFSet.prod (aleph1In N) (aleph1In N)
@@ -65,7 +66,7 @@ private structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet
   iff : ∀ η ξ t A' s A, ZFSet.pair η (ZFSet.pair t A') ∈ e → ZFSet.pair ξ (ZFSet.pair s A) ∈ e →
     (ZFSet.pair η ξ ∈ R ↔ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A)
 
-private theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : CHIn N)
+theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : CHIn N)
     (hS : S ∈ N) (hSc : IsCountableIn N S) (hS0 : ∅ ∈ S) : ∃ e R, Order N S U e R := by
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
   have hUN := hU.mem
@@ -73,65 +74,39 @@ private theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : C
   have hP := powersetIn_mem hωN
   have hUP : U ⊆ powersetIn N ZFSet.omega := fun A hA ↦
     (mem_powersetIn hωN).mpr ⟨TransitiveModel.trans hUN hA, hU.subset A hA⟩
-  have hSU := prod_mem hS hUN
-  have hinj : HasInjectionIn N (ZFSet.prod S U) (aleph1In N) :=
-    hasInjectionIn_trans hSU (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hS hUN h1 h1
-      (hasInjectionIn_trans hS hωN h1 hSc (hasInjectionIn_of_subset hωN omega_subset_aleph1In))
-      (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
-        (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch))))
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, ⟨hef, hes⟩, he0⟩ := exists_pointed_enumeration hSU
-    (ZFSet.pair_mem_prod.mpr ⟨hS0, hU.omega⟩) hinj
-  let R := ZFSet.sep (fun p ↦ ∃ η ∈ aleph1In N, ∃ ξ ∈ aleph1In N, p = ZFSet.pair η ξ ∧
-    ∃ t ∈ S, ∃ A' ∈ U, ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair η (ZFSet.pair t A') ∈ e ∧
-      ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A)
-    (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem h1 h1) ?_
-    definable_terms
-  have hO {ξ s A} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) : ξ ∈ aleph1In N ∧ s ∈ S ∧ A ∈ U := by
-    obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp (hef.1 h)
-    exact ⟨h₁, ZFSet.pair_mem_prod.mp h₂⟩
-  have huniq {ξ s A t A'} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e)
-      (h' : ZFSet.pair ξ (ZFSet.pair t A') ∈ e) : s = t ∧ A = A' :=
-    ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h')
-  refine ⟨e, R, he, hR, fun _ h ↦ (ZFSet.mem_sep.mp h).1, ⟨hef, hes⟩, he0,
-    fun η ξ t A' s A hη hξ ↦ ?_⟩
-  constructor
-  · intro h
-    obtain ⟨-, η', _, ξ', _, hp, t', _, B', _, s', _, B, _, h₁, h₂, h⟩ := ZFSet.mem_sep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    obtain ⟨rfl, rfl⟩ := huniq hη h₁
-    obtain ⟨rfl, rfl⟩ := huniq hξ h₂
-    exact h
-  · intro h
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(hO hη).1, (hO hξ).1⟩, η, (hO hη).1, ξ,
-      (hO hξ).1, rfl, t, (hO hη).2.1, A', (hO hη).2.2, s, (hO hξ).2.1, A, (hO hξ).2.2, hη, hξ, h⟩
+  obtain ⟨R, hR, hRs, e, he, hes, -, -, he0, hRe⟩ := exists_relation_copy_prod
+    (L := fun t A' s A ↦ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A) h1 hS hUN
+    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
+    (hasInjectionIn_trans hS hωN h1 hSc (hasInjectionIn_of_subset hωN omega_subset_aleph1In))
+    (hasInjectionIn_trans hUN hP h1 (hasInjectionIn_of_subset hUN hUP)
+      (hasInjectionIn_of_hasSurjectionIn hP h1 (chIn_iff_hasSurjectionIn.mp hch)))
+    (omega_subset_aleph1In ZFSet.omega_zero) hS0 hU.omega (by zfdef)
+  exact ⟨e, R, he, hR, hRs, hes, he0, fun _ _ _ _ _ _ ↦ hRe _ _ _ _ _ _⟩
 
 section Order
 
 variable {e R η ξ s A A' : ZFSet.{u}}
 
-private theorem Order.get (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
+theorem Order.get (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
     ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair ξ (ZFSet.pair s A) ∈ e := by
   obtain ⟨p, hp, -⟩ := h.surj.1.2 ξ hξ
   obtain ⟨s, hs, A, hA, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (h.surj.1.1 hp)).2
   exact ⟨s, hs, A, hA, hp⟩
 
-private theorem Order.put (h : Order N S U e R) (hs : s ∈ S) (hA : A ∈ U) :
+theorem Order.put (h : Order N S U e R) (hs : s ∈ S) (hA : A ∈ U) :
     ∃ ξ ∈ aleph1In N, ZFSet.pair ξ (ZFSet.pair s A) ∈ e :=
   h.surj.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hA⟩)
 
-private theorem Order.same (h : Order N S U e R) (hη : ZFSet.pair η (ZFSet.pair s A') ∈ e)
+theorem Order.same (h : Order N S U e R) (hη : ZFSet.pair η (ZFSet.pair s A') ∈ e)
     (hξ : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) (hA : A' ⊆ A) : ZFSet.pair η ξ ∈ R :=
   (h.iff _ _ _ _ _ _ hη hξ).mpr ⟨fun _ h ↦ h, fun _ h ↦ .inl h, hA⟩
 
-private theorem Order.refl (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
+theorem Order.refl (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
     ZFSet.pair ξ ξ ∈ R := by
   obtain ⟨s, hs, A, hA, hξ⟩ := h.get ξ hξ
   exact h.same hξ hξ fun _ h ↦ h
 
-private theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
+theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
     ∀ ζ ∈ aleph1In N, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R := by
   intro ξ hξ η hη ζ hζ h1 h2
   obtain ⟨s, hs, A, hA, hs'⟩ := h.get ξ hξ
@@ -145,14 +120,14 @@ private theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ �
 end Order
 
 omit [TransitiveModel N] in
-private theorem finite_union (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t})
+theorem finite_union (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t})
     {s t : ZFSet.{u}} (hs : s ∈ S) (ht : t ∈ S) : s ∪ t ∈ S := by
   obtain ⟨hs, hs'⟩ := (hSf s).mp hs
   obtain ⟨ht, ht'⟩ := (hSf t).mp ht
   exact (hSf _).mpr ⟨fun x hx ↦ (ZFSet.mem_union.mp hx).elim (hs ·) (ht ·),
     (hs'.union ht').subset fun x hx ↦ ZFSet.mem_union.mp hx⟩
 
-private theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
+theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
     {e R : ZFSet.{u}} (h : Order N S U e R) (hinc : Increasing (aleph1In N) B) (hB : B ∈ N)
     (hZ : Z ∈ N) (hF : F ∈ N) (hS : S ∈ N) (hSc : IsCountableIn N S)
     (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t}) :
@@ -183,7 +158,7 @@ private theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
       ∀ A ∈ U, ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ t ∈ S, t ⊆ A ∧
         ∃ v ∈ ZFSet.omega.{u}, P b y t n v ∧ ZFSet.pair ρ (ZFSet.pair n v) ∈ B) (by
       unfold Definable2 P
-      definable_terms) fun b hb ↦ by
+      zfdef) fun b hb ↦ by
     have hbN := TransitiveModel.trans hS hb
     let C := ZFSet.sep (fun x ↦ ∃ t ∈ S, ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ∃ V ∈ F,
       x = ZFSet.pair t (ZFSet.pair n (ZFSet.pair v V)) ∧ ∃ θ ∈ aleph1In N, ∃ A' ∈ U,
@@ -192,7 +167,7 @@ private theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
       (ZFSet.prod S (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F)))
     have hC : C ∈ N := by
       refine sep_mem' (prod_mem hS (prod_mem hωN (prod_mem hωN hF))) ?_
-      definable_terms
+      zfdef
     have hCm {y t n v : ZFSet.{u}} (ht : t ∈ S) (hn : n ∈ ZFSet.omega.{u})
         (hv : v ∈ ZFSet.omega.{u}) : (∃ V ∈ F, (∀ k ∈ V, k ∉ y) ∧
           ZFSet.pair t (ZFSet.pair n (ZFSet.pair v V)) ∈ C) ↔ P b y t n v := by
@@ -246,15 +221,13 @@ private theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
     ζ, hζ, hsame hζe hθe hsubI, (hRiff hζe hηe).mpr ⟨fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
       fun x hx ↦ (ZFSet.mem_union.mp hx).imp_right (htA ·), hsubI'⟩⟩
 
-/-- An ultrafilter that keeps the family unbounded with labels gives a stage. -/
-theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch : CHIn N)
+/-- The order of pairs of a stem and a member of the ultrafilter is a stage. -/
+theorem Order.labelledStage {e R : ZFSet.{u}} (h : Order N S U e R)
+    (hU : Preserving N (aleph1In N) B Z F S U)
     (hinc : Increasing (aleph1In N) B) (hB : B ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (hS : S ∈ N)
     (hSc : IsCountableIn N S) (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t}) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
+    LabelledStage N (aleph1In N)
       (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B Z F R := by
-  have hS0 : (∅ : ZFSet.{u}) ∈ S := (hSf ∅).mpr ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-    Set.finite_empty.subset fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  obtain ⟨e, R, h⟩ := hU.exists_order hch hS hSc hS0
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
@@ -278,7 +251,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch 
   have huniq {ξ s A t A' : ZFSet.{u}} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e)
       (h' : ZFSet.pair ξ (ZFSet.pair t A') ∈ e) : s = t ∧ A = A' :=
     ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h')
-  refine ⟨R, hR, h.sub, ⟨hrefl, ?_, htrans, ?_, ?_, ?_, ?_⟩,
+  refine ⟨⟨hrefl, ?_, htrans, ?_, ?_, ?_, ?_⟩,
     hU.keep_order h hinc hB hZ hF hS hSc hSf⟩
   · rintro ξ hξ _ - rfl
     obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ
@@ -289,7 +262,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch 
       ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ ZFSet.pair s k ∈ j)
       (ZFSet.prod (aleph1In N) ZFSet.omega), ?_, fun ξ hξ ↦ ?_, fun k hk ξ hξ η hη h h' ↦ ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ
       obtain ⟨k, hk, -⟩ := hjf.2 s hs
       have hkω := (ZFSet.pair_mem_prod.mp (hjf.1 hk)).2
@@ -323,7 +296,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch 
           ha, rfl, s, (hO h).2.1, A, (hO h).2.2, h, he⟩
     refine ⟨f, ?_, ?_, ?_, ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · intro ξ hξ η hη h a ha hξa
       obtain ⟨s, hs, A, hA, hs'⟩ := hget ξ hξ
       obtain ⟨t, ht, A', hA', ht'⟩ := hget η hη

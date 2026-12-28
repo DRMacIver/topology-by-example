@@ -71,7 +71,7 @@ def Preferred (V : Set ZFSet.{u}) [TransitiveModel V] (C L A B : ZFSet.{u}) :=
 theorem preferred_def : DefinablePred V fun ρ ↦ Preferred V (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h₂ : aleph2In V ∈ V := aleph2In_mem
   unfold Preferred
-  zfdef [envelope_def (V := V), PartitionForcing.definable_hasInjectionIn (V := V)]
+  zfdef [envelope_def (V := V), definable_hasInjectionIn (V := V)]
   exact envelope_def.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)
 
 /-- Every named set has a preferred pool. -/

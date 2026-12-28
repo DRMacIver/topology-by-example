@@ -1,12 +1,13 @@
 /-
-Copyright (c) 2026 Lucas Wiman. All rights reserved.
+Copyright (c) 2026 Lucas Wiman and David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Lucas Wiman
+Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.Joint
+public import TopologyByExample.Forcing.Ambient.Tree
 
 /-!
 # Normal binary Souslin trees: faithfulness and independence
@@ -23,7 +24,7 @@ The two sides code the nodes of a tree differently. Internally a node is a `ZFSe
 Externally a node is a function `TopologyByExample.OmegaOne → ℤ` (the type `(ω₁ : Ordinal).ToType`,
 not `OrdinalCombinatorics.OmegaOne`) taking the values `-1` and `1` below its height and
 `0` from its height on, and extension is agreement below the shorter height. The translation
-`binaryCode` of `TopologyByExample.Forcing.Bridge.Tree` matches the two codings, with inclusion
+`binaryCode` of `TopologyByExample.Forcing.Ambient.Tree` matches the two codings, with inclusion
 corresponding to extension, and the clauses of the two definitions then correspond one by one:
 binary sequences of countable length, nonemptiness, closure under initial segments, both
 one-letter extensions, normality and countable antichains.
@@ -41,6 +42,9 @@ proof is a theorem of Lean's type theory, not a derivation from ZFC.
 
 ## Main results
 
+* `IsTreeCode`: an isomorphism between a tree of integer sequences and a tree of sets.
+  `exists_isTreeCode_of_isBinarySouslinTreeIn` and `exists_isTreeCode` give an isomorphic tree of
+  the other kind for each Souslin tree.
 * `existsBinarySouslinTreeIn_univ_iff`, `satisfies_existsBinarySouslinTreeSentence_univ_iff`,
   `binarySouslinTreeIndependentOfZFC`.
 * Joint consistency certificates, from the library's model profiles:
@@ -51,7 +55,7 @@ proof is a theorem of Lean's type theory, not a derivation from ZFC.
   normal binary Souslin tree, in a Cohen extension of the constructible model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-Lucas Wiman (lucaswiman).
+Lucas Wiman (lucaswiman) and David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -78,12 +82,24 @@ private theorem heightOf_binaryCode {h : TopologyByExample.OmegaOne} {t : ZFSet.
   unfold heightOf
   rw [hset, csInf_Ici]
 
-/-! ### From the internal tree to the external one -/
+/-! ### Isomorphisms between the two kinds of trees -/
 
-private theorem existsBinarySouslinTree_of_existsBinarySouslinTreeIn
-    (hT : ExistsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0})) : ExistsBinarySouslinTree := by
+/-- The function `f` is an isomorphism of the tree `B` onto the tree of sets `T`. -/
+structure IsTreeCode (B : BinarySouslinTree) (T : ZFSet.{0}) (f : B.Node → ZFSet.{0}) : Prop where
+  /-- The values are nodes. -/
+  mem : ∀ n, f n ∈ T
+  /-- All nodes are values. -/
+  surj : ∀ t ∈ T, ∃ n, f n = t
+  /-- Different nodes have different values. -/
+  inj : ∀ n m, f n = f m → n = m
+  /-- The orders correspond. -/
+  prefix_iff : ∀ n m, B.Prefix n m ↔ f n ⊆ f m
+
+/-- Every Souslin tree of sets is isomorphic to a tree of integer sequences. -/
+theorem exists_isTreeCode_of_isBinarySouslinTreeIn {T : ZFSet.{0}}
+    (hT : IsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0}) T) : ∃ B f, IsTreeCode B T f := by
   classical
-  obtain ⟨T, -, hfun, hne, hinit, hsplit, hnorm, hanti⟩ := hT
+  obtain ⟨hfun, hne, hinit, hsplit, hnorm, hanti⟩ := hT
   rw [aleph1In_univ] at hfun hnorm
   have hseq : ∀ t ∈ T, ∃ h : TopologyByExample.OmegaOne,
       ZFSet.IsFunc (toZFSetOrderIso (Ordinal.omega.{0} 1) h : ZFSet.{0}) (zfNat 2) t := by
@@ -109,7 +125,25 @@ private theorem existsBinarySouslinTree_of_existsBinarySouslinTreeIn
     intro t s h k ht hs htf hsf
     rw [subset_iff_binaryCode htf hsf, IsPrefix, height_mk ht htf, height_mk hs hsf]
     rfl
-  refine ⟨⟨nodes, ?_, height, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  have hinj : ∀ {t s : ZFSet.{0}} (ht : t ∈ T) (hs : s ∈ T), mk t ht = mk s hs → t = s := by
+    intro t s ht hs he
+    obtain ⟨h, htf⟩ := hseq t ht
+    obtain ⟨k, hsf⟩ := hseq s hs
+    exact eq_of_binaryCode_eq htf hsf (toLex.injective (congrArg Subtype.val he))
+  suffices H : ∃ B : BinarySouslinTree, ∃ e : B.Node ≃ nodes, ∀ n m,
+      B.Prefix n m ↔ IsPrefix height (e n) (e m) by
+    obtain ⟨B, e, hB⟩ := H
+    choose f hf hfm using hmk
+    refine ⟨B, fun n ↦ f (e n), fun n ↦ hf (e n), fun t ht ↦ ⟨e.symm (mk t ht), ?_⟩,
+      fun n m he ↦ e.injective ?_, fun n m ↦ ?_⟩
+    · rw [e.apply_symm_apply]
+      exact (hinj ht (hf _) (hfm (mk t ht))).symm
+    · rw [hfm (e n), hfm (e m)]
+      exact Subtype.ext (congrArg (fun t ↦ toLex (binaryCode _ t)) he)
+    · obtain ⟨h, hn⟩ := hseq _ (hf (e n))
+      obtain ⟨k, hm⟩ := hseq _ (hf (e m))
+      rw [hB, ← prefix_mk (hf (e n)) (hf (e m)) hn hm, ← hfm, ← hfm]
+  refine ⟨⟨nodes, ?_, height, ?_, ?_, ?_, ?_, ?_, ?_⟩, Equiv.refl _, fun _ _ ↦ Iff.rfl⟩
   · obtain ⟨t, ht⟩ : ∃ t, t ∈ T := by
       by_contra hc
       exact hne ((ZFSet.eq_empty T).2 fun y hy => hc ⟨y, hy⟩)
@@ -183,12 +217,12 @@ private theorem existsBinarySouslinTree_of_existsBinarySouslinTreeIn
     obtain ⟨t, ht, rfl⟩ := hmk n
     exact ⟨t, ZFSet.mem_sep.2 ⟨ht, ht, hn⟩, rfl⟩
 
-/-! ### From the external tree to the internal one -/
-
-private theorem existsBinarySouslinTreeIn_of_existsBinarySouslinTree
-    (hB : ExistsBinarySouslinTree) : ExistsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0}) := by
+/-- Every Souslin tree of integer sequences is isomorphic to a tree of sets. -/
+theorem exists_isTreeCode (B : BinarySouslinTree) :
+    ∃ T f, IsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0}) T ∧ IsTreeCode B T f := by
   classical
-  obtain ⟨B⟩ := hB
+  suffices H : ∃ T, IsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0}) T ∧ ∃ f, IsTreeCode B T f from
+    let ⟨T, hT, f, hf⟩ := H; ⟨T, f, hT, hf⟩
   let D : B.nodes → ZFSet.{0} := fun n =>
     binaryDecode (Ordinal.omega.{0} 1) (B.height n) (ofLex n.val)
   have hD : ∀ n, ZFSet.IsFunc
@@ -206,7 +240,8 @@ private theorem existsBinarySouslinTreeIn_of_existsBinarySouslinTree
     rw [hcode, hcode] at this
     exact Subtype.ext (ofLex.injective this)
   have hmemT : ∀ {t}, t ∈ ZFSet.range D ↔ ∃ n, D n = t := ZFSet.mem_range
-  refine ⟨ZFSet.range D, Set.mem_univ _, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨ZFSet.range D, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, D, fun n ↦ hmemT.2 ⟨n, rfl⟩,
+    fun t ht ↦ hmemT.1 ht, fun n m ↦ hinj n m, fun n m ↦ (hsub n m).symm⟩
   · intro t ht
     obtain ⟨n, rfl⟩ := hmemT.1 ht
     exact ⟨_, by rw [aleph1In_univ]; exact (toZFSetOrderIso _ (B.height n)).property, hD n⟩
@@ -276,8 +311,8 @@ private theorem existsBinarySouslinTreeIn_of_existsBinarySouslinTree
 `SuslinLine.ExistsBinarySouslinTree`. -/
 theorem existsBinarySouslinTreeIn_univ_iff :
     ExistsBinarySouslinTreeIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBinarySouslinTree :=
-  ⟨existsBinarySouslinTree_of_existsBinarySouslinTreeIn,
-    existsBinarySouslinTreeIn_of_existsBinarySouslinTree⟩
+  ⟨fun ⟨_, _, hT⟩ ↦ let ⟨B, _⟩ := exists_isTreeCode_of_isBinarySouslinTreeIn hT; ⟨B⟩,
+    fun ⟨B⟩ ↦ let ⟨T, _, hT, _⟩ := exists_isTreeCode B; ⟨T, Set.mem_univ _, hT⟩⟩
 
 /-- The sentence `existsBinarySouslinTreeSentence`, read in the universe `ZFSet.{0}`, says
 `SuslinLine.ExistsBinarySouslinTree`. -/
@@ -306,7 +341,7 @@ theorem exists_ctm_ch_diamond_clubGuessingStar_binarySouslinTree :
     ∃ M : CTM.{0}, Satisfies M.carrier chSentence ∧ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier clubGuessingStarSentence ∧
       Satisfies M.carrier existsBinarySouslinTreeSentence := by
-  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, satisfies_chSentence_iff.mpr hCH, satisfies_diamondSentence_iff.mpr hD,
     satisfies_clubGuessingStarSentence_iff.mpr hC,
     satisfies_existsBinarySouslinTreeSentence_iff.mpr hST⟩
@@ -318,7 +353,7 @@ theorem exists_ctm_not_ch_not_diamond_not_clubGuessingStar_not_binarySouslinTree
       ¬ Satisfies M.carrier clubGuessingStarSentence ∧
       ¬ Satisfies M.carrier existsBinarySouslinTreeSentence := by
   obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{0}
+    exists_ctm_ma_aleph1_profile.{0}
   exact ⟨M, fun hs => hCH (satisfies_chSentence_iff.mp hs),
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
     fun hs => hC (satisfies_clubGuessingStarSentence_iff.mp hs),
@@ -330,7 +365,7 @@ theorem exists_ctm_continuumEqAleph2_not_diamond_binarySouslinTree :
     ∃ M : CTM.{0}, Satisfies M.carrier continuumEqAleph2Sentence ∧
       ¬ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier existsBinarySouslinTreeSentence := by
-  obtain ⟨M, -, hC2, _, _, _, _, _, _, _, hD, hST⟩ := exists_ctm_model2_cohen_aleph2_profile.{0}
+  obtain ⟨M, -, hC2, _, _, _, _, _, _, _, hD, hST⟩ := exists_ctm_cohen_aleph2_profile.{0}
   exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
     satisfies_existsBinarySouslinTreeSentence_iff.mpr hST⟩

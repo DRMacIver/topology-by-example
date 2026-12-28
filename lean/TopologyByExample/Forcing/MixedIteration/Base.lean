@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.MixedIteration.Basic
-public import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Cardinals.Dominating
+import TopologyByExample.Forcing.Cardinals.DominatingSentence
+import TopologyByExample.Forcing.Cohen.Dominating
+import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
 # A filling family under the continuum hypothesis

@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import Mathlib.Order.Filter.Ultrafilter.Basic
+public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Combinatorics.IncreasingFamilies
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Promises to an ultrafilter
@@ -30,12 +33,6 @@ universe u
 namespace TopologyByExample.Forcing.CanjarIteration
 
 open TransitiveModel
-
-/-- No single relation of the model eventually escapes all the sections of `B`. -/
-def Unbounded (N : Set ZFSet.{u}) (O B : ZFSet.{u}) : Prop :=
-  ∀ D ∈ N, (∀ n ∈ ZFSet.omega, ∃ v ∈ ZFSet.omega, ZFSet.pair n v ∈ D) →
-    ∃ ξ ∈ O, ∀ m ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, m ⊆ n ∧ ∃ v ∈ ZFSet.omega,
-      ZFSet.pair n v ∈ D ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B
 
 /-- A countable set `S` of stems with extension relation `L`, where `E` lists the natural numbers
 added by an extension, and with root `r`. -/
@@ -110,7 +107,7 @@ theorem exists_common_bound {P : ℕ → ℕ → Prop} (hP : ∀ i b c, b ≤ c 
 theorem fibre_mem {h j : ZFSet.{u}} (hh : h ∈ N) (hj : j ∈ N) :
     ZFSet.sep (fun x ↦ ZFSet.pair x j ∈ h) ZFSet.omega ∈ N := by
   refine sep_mem' omega_mem ?_
-  definable_terms
+  zfdef
 
 /-- Finitely many failing sets have a partition of their union in the model. -/
 private theorem exists_partition (T : Finset ZFSet.{u})

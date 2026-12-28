@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 import TopologyByExample.Forcing.RandomExtension.PartitionStage
-import all TopologyByExample.Forcing.RandomExtension.PartitionReading
-import all TopologyByExample.Forcing.RandomExtension.PartitionGeneric
-import all TopologyByExample.Forcing.RandomExtension.PartitionStage
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 
 /-!
 # Closed partitions after adding random reals to a model of CH
@@ -57,18 +52,10 @@ private theorem isCountableIn_ran_of_func {f A X : ZFSet.{u}} (hf : f ∈ M) (hA
     (hff : ZFSet.IsFunc A X f) (hc : IsCountableIn M A) : IsCountableIn M (ran f) :=
   isCountableIn_of_hasInjectionIn (ran_mem hf) hA (hasInjectionIn_ran_of_func hA hf hff) hc
 
-private theorem restrict_func {f A B C : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hC : C ⊆ A) :
-    ZFSet.IsFunc C B (restrict f C) := by
-  refine ⟨fun p hp ↦ ?_, fun i hi ↦ ?_⟩
-  · obtain ⟨hp, i, hi, b, rfl⟩ := mem_restrict.mp hp
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (hf.1 hp)).2⟩
-  · obtain ⟨b, hb, hu⟩ := hf.2 i (hC hi)
-    exact ⟨b, pair_mem_restrict.mpr ⟨hb, hi⟩, fun c hc ↦ hu c (pair_mem_restrict.mp hc).1⟩
-
 private theorem exists_real {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ x ∈ cantorRealsIn M, s ⊆ x := by
   have hsM : s ∈ M := TransitiveModel.trans rndBinSeqs_mem hs
-  obtain ⟨n, -, hf⟩ := exists_dom hs
+  obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
   let P (i b : ZFSet.{u}) := ZFSet.pair i b ∈ s ∨ i ∉ dom s ∧ b = ∅
   have hP : Definable2 M P := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2 ∨
@@ -76,7 +63,7 @@ private theorem exists_real {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
       (PureDelta0.pair_mem 0 1 2).or ((PureDelta0.mem_dom 0 2).not.and (PureDelta0.isEmpty 1))
     exact (h.toDefinable2 (M := M) [s] (by simp [hsM])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨x, hx, hxf, hxs⟩ := exists_selector_of_definable (omega_mem (M := M))
-    (two_mem (M := M)) hP fun i _ ↦ by
+    (zfNat_two_mem (M := M)) hP fun i _ ↦ by
       by_cases h : i ∈ dom s
       · obtain ⟨b, hb⟩ := mem_dom.mp h
         exact ⟨b, (ZFSet.pair_mem_prod.mp (hf.1 hb)).2, .inl hb⟩
@@ -100,7 +87,7 @@ private theorem eq_of_inTreeBody_singletonTree {x y : ZFSet.{u}} (hx : x ∈ can
   have hxy : x ⊆ y := fun p hp ↦ by
     obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hxf.1 hp)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
-    exact (ZFSet.mem_sep.mp (h _ (str_mem hx (n + 1)) str_subset)).2
+    exact (ZFSet.mem_sep.mp (h _ (initSeg_mem hx (n + 1)) initSeg_subset)).2
       (pair_mem_restrict.mpr ⟨hp, zfNat_mem_iff.mpr n.lt_succ_self⟩)
   refine ZFSet.ext fun p ↦ ⟨fun hp ↦ hxy hp, fun hp ↦ ?_⟩
   obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hyf.1 hp)
@@ -174,10 +161,10 @@ private theorem exists_thin (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}
   obtain ⟨z, hz, hsz, hzD⟩ := h𝒟s s hs
   obtain ⟨n, hn, h⟩ := hKA _ (ZFSet.mem_union.mpr (.inr hzD))
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨m, rfl⟩ := eq_str hz hs hsz
-  refine ⟨str z (max m n), str_mem hz _, str_mono (le_max_left m n), fun ht ↦ ?_⟩
-  exact h _ (hKd.2 _ ht _ (str_mem hz n) (str_mono (le_max_right m n))) (dom_str hz n)
-    (ZFSet.mem_sep.mpr ⟨str_mem hz n, str_subset⟩)
+  obtain ⟨m, rfl⟩ := eq_initSeg hz hs hsz
+  refine ⟨initSeg z (max m n), initSeg_mem hz _, initSeg_mono (le_max_left m n), fun ht ↦ ?_⟩
+  exact h _ (hKd.2 _ ht _ (initSeg_mem hz n) (initSeg_mono (le_max_right m n))) (dom_initSeg hz n)
+    (ZFSet.mem_sep.mpr ⟨initSeg_mem hz n, initSeg_subset⟩)
 
 end Thin
 
@@ -196,11 +183,11 @@ private def Escape (ρ : ℕ → ZFSet.{u}) : Prop :=
 
 private theorem pureDelta0_escape : PureDelta0 (Escape.{u}) := by
   refine PureDelta0.and ((PureDelta0.isFunc 4 5 0).and (PureDelta0.ball 3 (PureDelta0.ball_pair 0
-    (PureDelta0.ball 9 (PureDelta0.bex 1 ((rnd_pureDelta0_domEq 0 1).and
+    (PureDelta0.ball 9 (PureDelta0.bex 1 ((pureDelta0_dom_eq 0 1).and
       (pureDelta0_follows 5 3 0))))))) (((PureDelta0.isFunc 6 5 1).and
     (pureDelta0_follows 0 8 1)).and ((PureDelta0.isFunc 6 5 2).and (PureDelta0.and ?_ ?_)))
   · exact (PureDelta0.ball 6 (PureDelta0.bex 8 ((PureDelta0.subset 0 3).and (PureDelta0.bex 9
-      ((rnd_pureDelta0_domEq 0 2).and (PureDelta0.pair_mem 1 0 12)))))).and
+      ((pureDelta0_dom_eq 0 2).and (PureDelta0.pair_mem 1 0 12)))))).and
       (PureDelta0.ball 7 ((PureDelta0.subset 0 2).imp (PureDelta0.ball 8
         ((PureDelta0.pair_mem 1 0 11).imp (PureDelta0.subset 0 4)))))
   · exact PureDelta0.ball_ran 10 (PureDelta0.ball 8 ((PureDelta0.subset 0 4).imp
@@ -243,7 +230,7 @@ private theorem exists_forcing {G : Set ZFSet.{u}}
     · exact hυ
     · exact gDot_mem P
     · exact check_mem h1 hκ
-    · exact check_mem h1 two_mem
+    · exact check_mem h1 zfNat_two_mem
     · exact check_mem h1 omega_mem
     · exact check_mem h1 rndBinSeqs_mem
     · exact check_mem h1 he
@@ -316,17 +303,17 @@ private theorem reads_transfer {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : Reads H y x) : Reads H₂ z x := by
   refine ⟨fun n hn ↦ ?_, fun s₂ hs₂ hsz t ht hst ↦ ?_⟩
   · obtain ⟨s, hs, hsy, t, ht, hdt, hst⟩ := h.1 n hn
-    obtain ⟨m, rfl⟩ := eq_str hy.1 hs hsy
+    obtain ⟨m, rfl⟩ := eq_initSeg hy.1 hs hsy
     obtain ⟨L, hL⟩ := exists_cover hef hdf hed m
-    refine ⟨str z L, str_mem hz.1 L, str_subset, t, ht, hdt,
-      (hH₂ _ (str_mem hz.1 L) t ht).mpr ⟨_, hs, hst, fun i hi ξ _ hiξ ↦ ?_⟩⟩
-    obtain ⟨l, hl, hlξ⟩ := hL i (dom_str hy.1 m ▸ hi) ξ hiξ
-    refine ⟨l, (dom_str hz.1 L).symm ▸ hl, hlξ, fun b _ hb ↦ pair_mem_restrict.mpr ⟨?_, hl⟩⟩
+    refine ⟨initSeg z L, initSeg_mem hz.1 L, initSeg_subset, t, ht, hdt,
+      (hH₂ _ (initSeg_mem hz.1 L) t ht).mpr ⟨_, hs, hst, fun i hi ξ _ hiξ ↦ ?_⟩⟩
+    obtain ⟨l, hl, hlξ⟩ := hL i (dom_initSeg hy.1 m ▸ hi) ξ hiξ
+    refine ⟨l, (dom_initSeg hz.1 L).symm ▸ hl, hlξ, fun b _ hb ↦ pair_mem_restrict.mpr ⟨?_, hl⟩⟩
     exact hz.mem hgf (isOrdinal_omega.isTransitive _ (zfNat_mem_omega L) hl) hlξ
       ((hy.follows m).apply hiξ hb)
   · obtain ⟨s, hs, hst, hc⟩ := (hH₂ s₂ hs₂ t ht).mp hst
     refine h.2 s hs (fun p hp ↦ ?_) t ht hst
-    obtain ⟨m, -, hf⟩ := exists_dom hs
+    obtain ⟨m, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs hs
     obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
     have hi := isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi
     obtain ⟨ξ, hξ, -⟩ := hef.2 i hi
@@ -422,7 +409,7 @@ private theorem exists_maps {G : Set ZFSet.{u}}
   obtain ⟨S, hS, hSP, -⟩ := exists_shrink hκ hω (hG.subset hT) hSM hSt ZFSet.sep_subset
     (pos_of_branch M hκ hω hG hg hdM hdi hy hSM hSt fun n ↦ ZFSet.mem_sep.mpr
       ⟨str_mem_of_generic M hκ hω hG hg hT hy n, fun t ht hst ↦
-        hxK t ht (hr.2 _ (str_mem hy.1 n) str_subset t ht hst)⟩)
+        hxK t ht (hr.2 _ (initSeg_mem hy.1 n) initSeg_subset t ht hst)⟩)
   exact ⟨K, hK, hKt, ⟨S, h𝒜 S hSP, fun s hs ↦ ZFSet.sep_subset (hS hs), fun s hs ↦
     (ZFSet.mem_sep.mp (hS hs)).2⟩, hKA⟩
 
@@ -438,7 +425,7 @@ private theorem inTreeBody_of_maps {G : Set ZFSet.{u}}
   refine (inTreeBody_iff_restrict (mem_cantorRealsIn.mp hx).2).mpr fun n ↦ ?_
   obtain ⟨s, hs, hsy, t, ht, hdt, hst⟩ := hr.1 _ (zfNat_mem_omega n)
   have htx := hr.2 s hs hsy t ht hst
-  obtain ⟨m, rfl⟩ := eq_str hy.1 hs hsy
+  obtain ⟨m, rfl⟩ := eq_initSeg hy.1 hs hsy
   have := hK _ (str_mem_of_generic M hκ hω hG hg hS hy m) t ht hst
   rwa [eq_str_dom hx ht htx hdt] at this
 
@@ -468,7 +455,7 @@ private theorem exists_covering (hCH : CHIn M.carrier) :
   obtain ⟨g₁, y₁, x₁, h₁⟩ := hesc G₁ hG₁ hT₁
   have hrM : restrict F α ∈ M.carrier := Forcing.restrict_mem hF hαM
   have hrf : ZFSet.IsFunc α (powersetIn M.carrier rndBinSeqs) (restrict F α) :=
-    restrict_func hFf (isOrdinal_aleph1In.isTransitive _ hα)
+    isFunc_restrict_of_subset hFf (isOrdinal_aleph1In.isTransitive _ hα)
   obtain ⟨K, hK, hKt, hKm, hKa⟩ := exists_maps M hκ hω hG₁ (fun S hS ↦ (h𝒜 d T S hT).mpr hS) hT₁
     hHM hup (ran_mem hrM) (isCountableIn_ran_of_func hrM hαM hrf (isCountableIn_of_mem_aleph1In hα))
     (fun A hA ↦ by
@@ -495,8 +482,8 @@ private theorem Apart.not_both {N : Set ZFSet.{u}} [TransitiveModel N] {S T x : 
     (h : Apart S T) (hx : x ∈ cantorRealsIn N) (hS : InTreeBody x S) : ¬ InTreeBody x T := by
   obtain ⟨n, hn, h⟩ := h
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  exact fun hT ↦ h _ (hS _ (str_mem hx n) str_subset) (dom_str hx n)
-    (hT _ (str_mem hx n) str_subset)
+  exact fun hT ↦ h _ (hS _ (initSeg_mem hx n) initSeg_subset) (dom_initSeg hx n)
+    (hT _ (initSeg_mem hx n) initSeg_subset)
 
 end RandomPartition
 

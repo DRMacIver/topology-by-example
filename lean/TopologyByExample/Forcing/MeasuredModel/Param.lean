@@ -6,12 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Coded
-public import TopologyByExample.Forcing.MeasuredModel.Bounded
-public import TopologyByExample.Forcing.RandomGuess.Submodel
+public import TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Point
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import all TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Parameters of the one-step property
@@ -34,7 +33,6 @@ namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing ProperPreservation RandomGuess
 open PointKept Encodable MeasuredQSet
-open ProperIteration (prod_mem_submodel)
 
 /-! ### Sets of numbers in a submodel -/
 
@@ -52,8 +50,8 @@ theorem triples_mem_submodel (hm : ArithModel W θ N) {P : ℕ → ℕ → ℕ �
     (f := fun p : ℕ × ℕ × ℕ × ℕ × ℕ ↦ (p.1, p.2.1, p.2.2.1)) (by arith h𝒩))
   have hF' : BDef N fun ρ ↦ F (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := bdef_reindex hF
     fun | 0 => 4 | 1 => 3 | 2 => 2 | 3 => 1 | _ => 0
-  have hωω := prod_mem_submodel hm.model hω hω
-  have h1 := sep_mem_model hm.model (prod_mem_submodel hm.model hωω hω)
+  have hωω := Model.prod_mem hm.model hω hω
+  have h1 := sep_mem_model hm.model (Model.prod_mem hm.model hωω hω)
     (R := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       (∃ y ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}, y = ZFSet.pair i j ∧ q = ZFSet.pair y k) ∧
       ∃ c ∈ ZFSet.omega.{u}, ∃ d ∈ ZFSet.omega.{u},
@@ -83,8 +81,8 @@ theorem family_mem_submodel (hm : ArithModel W θ N) {P : ℕ → ℕ → ℕ �
   have hne := hm.nonempty
   have hω := hm.omega
   have hT := triples_mem_submodel hm h
-  have hωω := prod_mem_submodel hm.model hω hω
-  have hωωω := prod_mem_submodel hm.model hωω hω
+  have hωω := Model.prod_mem hm.model hω hω
+  have hωωω := Model.prod_mem hm.model hωω hω
   have hsec (e : ℕ) : pairs.{u} (P e) ∈ W := by
     have he := hm.nat e
     have h1 := sep_mem_model hm.model hωω (R := fun z ↦ ∃ m ∈ ZFSet.omega.{u},
@@ -201,7 +199,7 @@ theorem powerset_prod_mem (hm : Model M.carrier θ N) (hl : l' ∈ M.carrier)
     elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hA⟩
   have hωl : ZFSet.omega ∈ l' := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   have hωH : ZFSet.omega ∈ heredCardLtIn M.carrier l' := omega_mem_heredCardLtIn hl hr.1 hωl
-  exact powerset_mem hm hl hr hH (prod_in hm hω hA) (prod_mem_heredCardLtIn hl hr hωl hωH
+  exact powerset_mem hm hl hr hH (Model.prod_mem hm hω hA) (prod_mem_heredCardLtIn hl hr hωl hωH
     (subset_mem_heredCardLtIn_of_mem hl hr.1 (hm.trans hA) hωH hAω))
 
 /-- **The one-step property of posets with the Laver property for a point**, if the parameter

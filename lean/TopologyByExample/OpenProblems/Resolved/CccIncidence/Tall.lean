@@ -7,7 +7,6 @@ module
 
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ideal
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Adding a positive point to a tall coordinate
@@ -47,7 +46,7 @@ variable (T : Ladder V) {i j x y a b t u v α β γ δ e f p q z r : ZFSet.{u}}
 /-- Every unbounded set has infinite intersection with some term on the coordinate. -/
 def Tall (i : ZFSet.{u}) : Prop :=
   ∀ B ∈ V, B ⊆ aleph1In V → (∀ γ ∈ aleph1In V, ∃ x ∈ B, γ ∈ x) →
-    ∃ δ ∈ aleph1In V, ∀ e ∈ b3FinSubsetsIn V (aleph1In V), ∃ x ∈ B, T.Has i δ x ∧ x ∉ e
+    ∃ δ ∈ aleph1In V, ∀ e ∈ finSubsetsIn V (aleph1In V), ∃ x ∈ B, T.Has i δ x ∧ x ∉ e
 
 /-- A promise bars a new point above a given stage. -/
 def Bar (p i f a x α : ZFSet.{u}) : Prop :=

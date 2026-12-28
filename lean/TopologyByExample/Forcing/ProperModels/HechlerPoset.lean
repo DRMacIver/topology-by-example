@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Cohen
-import all TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Hechler forcing as an iterand
@@ -46,11 +46,6 @@ def Reads (J x s φ : ZFSet.{u}) : Prop :=
     (∀ c ∈ ZFSet.omega.{u}, c ∈ x → ∃ u ∈ FS.{u}, ∃ l ∈ ZFSet.omega.{u}, Codes J u l c) ∧
       ∀ u ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ → ∀ l ∈ ZFSet.omega.{u},
         ∀ c ∈ ZFSet.omega.{u}, Codes J u l c → (c ∈ x ↔ l ∈ m)
-
-private theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
-    ZFSet.pair x y ∈ f ↔ y = apply f x :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩
 
 /-- The codes in `x` are given by the values of `φ`. -/
 theorem Reads.code_mem_iff (h : Reads J x s φ) (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
@@ -101,7 +96,7 @@ theorem readFun_mem {V : Set ZFSet.{u}} [TransitiveModel V] (hJ : J ∈ V) (hx :
   have hF : FS.{u} ∈ V := FS_mem
   exact pairSep_mem (by
     unfold Definable2 Codes
-    definable_terms) hF omega_mem
+    zfdef) hF omega_mem
 
 section Coding
 
@@ -119,12 +114,12 @@ theorem HechlerCond.exists_reads (h : HechlerCond x ZFSet.omega FS J) :
     ZFSet.IsFunc FS ZFSet.omega (readFun J x) ∧ ∃ s ∈ FS.{u}, Reads J x s (readFun J x) := by
   obtain ⟨s, hs, hst, hc, hm⟩ := h
   refine ⟨⟨fun z hz ↦ ?_, fun u hu ↦ ?_⟩, s, hs, hst, hc, fun u _ m _ hum ↦
-    (Filling.pair_mem_pairSep.mp hum).2.2⟩
+    (pair_mem_pairSep.mp hum).2.2⟩
   · obtain ⟨u, hu, m, hm, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hu, hm⟩
   · obtain ⟨m, hmw, h⟩ := hm u hu
-    refine ⟨m, Filling.pair_mem_pairSep.mpr ⟨hu, hmw, h⟩, fun n hn ↦ ?_⟩
-    obtain ⟨-, hnw, h'⟩ := Filling.pair_mem_pairSep.mp hn
+    refine ⟨m, pair_mem_pairSep.mpr ⟨hu, hmw, h⟩, fun n hn ↦ ?_⟩
+    obtain ⟨-, hnw, h'⟩ := pair_mem_pairSep.mp hn
     ext l
     constructor <;> intro hl
     · obtain ⟨c, hc, hj⟩ := exists_code hJ hu (isOrdinal_omega.isTransitive _ hnw hl)
@@ -175,7 +170,7 @@ theorem exists_reads {V : Set ZFSet.{u}} [TransitiveModel V] (hJV : J ∈ V) (hs
     ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ ∧ l ∈ m) ZFSet.omega
   have hY : Y ∈ V := sep_mem' omega_mem (by
     unfold Codes
-    definable_terms)
+    zfdef)
   have hYw : Y ⊆ ZFSet.omega := ZFSet.sep_subset
   have hc {c : ZFSet.{u}} (hc : c ∈ ZFSet.omega.{u}) : c ∈ s ∪ Y ↔ c ∈ Y :=
     ZFSet.mem_union.trans (or_iff_right fun h ↦ notMem_omega_of_mem hs h hc)
@@ -295,10 +290,10 @@ theorem exists_isCopy_hechler : ∃ e ∈ V, Hechler.IsCopy V
     q = ZFSet.pair s φ ∧ Reads J x s φ) Q.P (ZFSet.prod FS (funsIn V FS ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2 Reads HasStem Codes
-    definable_terms) hP (prod_mem hF hf)
+    zfdef) hP (prod_mem hF hf)
   have hm {x s φ : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s φ) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ φ ∈ funsIn V FS.{u} ZFSet.omega.{u} ∧ Reads J x s φ := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, φ', hφ, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hφ, hx⟩

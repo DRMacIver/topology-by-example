@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchFrame
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Preservation.Closed
 
 /-!
 # Countable closure and countable alphabets in the extension

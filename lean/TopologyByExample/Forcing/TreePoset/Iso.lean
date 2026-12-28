@@ -5,16 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Main
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.TreePoset.Params
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Isomorphisms of submodels acting on nodes and conditions
 
-Let `h : K₁ ≅ K₂` be an isomorphism of countable elementary submodels fixing the set of
-conditions. A node `(T, x)` in `K₁` is mapped to the node `(h T, x)`. If `T` and `h S` are the
-same tree, for `T` and `S` in `K₁`, then `S = T`, because `S` and `h S` have the same elements in
-`K₁`.
+Let `h : K₁ ≅ K₂` be an isomorphism of countable elementary submodels fixing the set of nodes, for
+instance because it fixes the set of conditions. A node `(T, x)` in `K₁` is mapped to the node
+`(h T, x)`. If `T` and `h S` are the same tree, for `T` and `S` in `K₁`, then `S = T`, because `S`
+and `h S` have the same elements in `K₁`. Promises and conditions in `K₁` are mapped to promises
+and conditions.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -153,7 +155,7 @@ namespace TopologyByExample.Forcing.TreePoset
 open TransitiveModel PPointLimit ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {θ K₁ K₂ h T S x c d a F p Z : ZFSet.{u}}
+variable {θ K₁ K₂ h T S x c d s a A B C F p Z : ZFSet.{u}}
 
 /-- Nodes are hereditarily countable functions. -/
 theorem node_hered (hT : T ∈ trees V) (hx : x ∈ T) : x ∈ heredCardLtIn V (aleph1In V) := by
@@ -168,15 +170,51 @@ theorem node_hered (hT : T ∈ trees V) (hx : x ∈ T) : x ∈ heredCardLtIn V (
       (ordinal_mem_heredCardLtIn h1 hc hα) (ordinal_mem_heredCardLtIn h1 hc h2)) hf.1
 
 section
-variable (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁) (hh : apply h (conds V) = conds V)
-include H hP hh
+variable (H : IsoPair V θ K₁ K₂ h)
+include H
+
+/-- An isomorphism which fixes a set of conditions containing every node fixes the set of nodes. -/
+theorem map_nodes_of_iff (hC : ∀ c, c ∈ nodes V ↔ ∃ p ∈ C, ∃ a F, p = ZFSet.pair a F ∧
+    ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s) (hCK : C ∈ K₁) (hh : apply h C = C) :
+    apply h (nodes V) = nodes V := by
+  have hn := model_nodes_mem_of_iff H.model₁ hCK hC
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image hn)
+    (model_nodes_mem_of_iff H.model₂ (hh ▸ H.image hCK) hC)
+    fun y hy ↦ ?_
+  obtain ⟨x, hx, rfl⟩ := H.preimage hy
+  rw [← H.mem_iff hx hn, hC, hC]
+  have ht := H.transfer_list (pureDelta0_nodes 0 1) [x, C] (by simp [hx, hCK]) hx
+  simp only [List.map_cons, List.map_nil, hh] at ht
+  exact ht
+
+/-- An isomorphism which fixes the set of conditions fixes the set of nodes. -/
+theorem map_nodes (hP : conds V ∈ K₁) (hh : apply h (conds V) = conds V) :
+    apply h (nodes V) = nodes V :=
+  map_nodes_of_iff H (fun _ ↦ mem_nodes_iff) hP hh
+
+/-- The isomorphism fixes `ω₁`. -/
+theorem map_aleph1 (hx : x ∈ K₁) : apply h (aleph1In V) = aleph1In V := by
+  have h1 := H.model₁.aleph1 hx
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image h1) (H.model₂.aleph1 (H.image hx)) fun y hy ↦
+    ?_
+  have hh {ξ} (h : ξ ∈ aleph1In V) :=
+    ordinal_mem_heredCardLtIn (M := V) aleph1In_mem isCardinalIn_aleph1In h
+  constructor
+  · intro h
+    obtain ⟨ξ, hξ, rfl⟩ := H.preimage hy
+    have hξ1 := (H.mem_iff hξ h1).mpr h
+    rwa [H.fix hξ (hh hξ1)]
+  · intro h
+    have hy1 := H.mem_left hy (hh h)
+    exact H.fix hy1 (hh h) ▸ (H.mem_iff hy1 h1).mp h
+
+variable (hP : nodes V ∈ K₁) (hh : apply h (nodes V) = nodes V)
+include hP hh
 
 /-- The isomorphism preserves being a node, in both directions. -/
 theorem map_nodes_iff (hc : c ∈ K₁) : c ∈ nodes V ↔ apply h c ∈ nodes V := by
-  rw [mem_nodes_iff, mem_nodes_iff]
-  have ht := H.transfer_list (pureDelta0_nodes 0 1) [c, conds V] (by simp [hc, hP]) hc
-  simp only [List.map_cons, List.map_nil, hh] at ht
-  exact ht
+  have := H.mem_iff hc hP
+  rwa [hh] at this
 
 /-- The isomorphism moves the tree of a node and keeps its sequence. -/
 theorem map_node (hc : ZFSet.pair T x ∈ nodes V) (hcK : ZFSet.pair T x ∈ K₁) :
@@ -196,37 +234,92 @@ theorem exists_node_preimage (hc : ZFSet.pair S x ∈ nodes V) (hcK : ZFSet.pair
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((map_node H hP hh hc' hcK').2.symm.trans he)
   exact ⟨T, hc', hcK', rfl⟩
 
-/-- The isomorphism maps Souslin trees to Souslin trees. -/
-theorem map_tree (hT : T ∈ trees V) (hTK : T ∈ K₁) : apply h T ∈ trees V := by
-  obtain ⟨x, hxK, hx⟩ := H.model₁.pick hTK
-    ((ZFSet.eq_empty_or_nonempty T).resolve_left (mem_trees.mp hT).2.2.1)
-  exact (pair_mem_nodes.mp (map_node H hP hh (pair_mem_nodes.mpr ⟨hT, hx⟩)
-    (H.model₁.pair hTK hxK)).1).1
+/-- Finite sets of nodes are mapped to finite sets of nodes. -/
+private theorem map_fin (hs : s ∈ fins V) (hsK : s ∈ K₁) : apply h s ∈ fins V := by
+  obtain ⟨hn, hf⟩ := mem_fins.mp hs
+  have hsc := isCountableIn_of_isFiniteIn (trans fins_mem hs)
+    (isFiniteIn_of_finite (trans fins_mem hs) hf)
+  have hsub := H.model₁.countable_subset hsK hsc
+  refine mem_fins.mpr ⟨fun c hc ↦ ?_, (hf.image (apply h)).subset fun c hc ↦ ?_⟩ <;>
+    obtain ⟨d, hd, rfl⟩ := (H.mem_image hsK hsc).mp hc
+  · exact (map_nodes_iff H hP hh (hsub hd)).mp (hn hd)
+  · exact ⟨d, hd, rfl⟩
+
+/-- The isomorphism fixes the set of finite sets of nodes. -/
+theorem map_fins : apply h (fins V) = fins V := by
+  have hfK := model_finSubsets_mem H.model₁ hP
+  have hP₂ : nodes V ∈ K₂ := hh ▸ H.image hP
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image hfK) (model_finSubsets_mem H.model₂ hP₂)
+    fun y hy ↦ ?_
+  constructor
+  · intro hs
+    obtain ⟨s, hs', rfl⟩ := H.preimage hy
+    exact map_fin H hP hh ((H.mem_iff hs' hfK).mpr hs) hs'
+  · intro hs
+    obtain ⟨i, I, hi⟩ := H.symm
+    have hsy := map_fin I hP₂ (by have := hi _ hP; rwa [hh] at this) hs hy
+    have h' := (H.mem_iff (I.image hy) hfK).mp hsy
+    obtain ⟨s, hs', rfl⟩ := H.preimage hy
+    rwa [hi s hs'] at h'
 
 omit hP hh in
 /-- A tree of the first submodel which is the image of a tree of the first submodel is fixed. -/
 theorem tree_eq (hT : T ∈ trees V) (hTK : T ∈ K₁) (hS : S ∈ trees V) (hSK : S ∈ K₁)
-    (he : T = apply h S) : S = T := by
-  have hsub {A B : ZFSet.{u}} (hA : A ∈ K₁) (hB : B ∈ K₁) (hAB : ∀ x ∈ K₁, x ∈ A → x ∈ B) :
-      A ⊆ B := fun x hx ↦ by
-    by_contra hn
-    obtain ⟨y, hy, hyA, hyB⟩ := H.model₁.witness hA (P := fun x ↦ x ∉ B)
-      (PureDelta0.mem 0 1).not [B] (by simpa using hB) (fun _ _ ↦ Iff.rfl) ⟨x, hx, hn⟩
-    exact hyB (hAB y hy hyA)
-  refine ZFSet.ext fun x ↦ ⟨fun hx ↦ hsub hSK hTK (fun y hy hyS ↦ ?_) hx,
-    fun hx ↦ hsub hTK hSK (fun y hy hyT ↦ ?_) hx⟩
-  · exact he ▸ H.fix hy (node_hered hS hyS) ▸ (H.mem_iff hy hSK).mp hyS
-  · refine (H.mem_iff hy hSK).mpr ?_
-    rw [H.fix hy (node_hered hT hyT), ← he]
-    exact hyT
+    (he : T = apply h S) : S = T :=
+  Model.eq_of_forall_mem_iff H.model₁ hSK hTK fun y hy ↦
+    ⟨fun hyS ↦ he ▸ H.fix hy (node_hered hS hyS) ▸ (H.mem_iff hy hSK).mp hyS,
+      fun hyT ↦ (H.mem_iff hy hSK).mpr (by rwa [H.fix hy (node_hered hT hyT), ← he])⟩
+
+/-- Promises are mapped to promises. -/
+theorem map_promise (hZ : Z ∈ proms V) (hZK : Z ∈ K₁) : apply h Z ∈ proms V := by
+  have hK := H.model₁
+  have h1K := hK.aleph1 hZK
+  have hfK := model_finSubsets_mem hK hP
+  have h1 := map_aleph1 H hZK
+  have hf := map_fins H hP hh
+  obtain ⟨-, hZW, hZp⟩ := mem_proms.mp hZ
+  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ z ∈ ρ 0, ∃ β ∈ ρ 1, ∃ s ∈ ρ 2,
+      z = ZFSet.pair β s) := .ball 0 (.bex 2 (.bex 4 (PureDelta0.isPair 1 0 2)))
+  have hW := (H.transfer_list hR [Z, aleph1In V, fins V] (by simp [hZK, h1K, hfK]) hZK).mp
+    fun z hz ↦ ZFSet.mem_prod.mp (hZW hz)
+  have hp := (H.transfer_list (pureDelta0_isPromise 1 2 0) [Z, aleph1In V, fins V]
+    (by simp [hZK, h1K, hfK]) hZK).mp hZp
+  simp only [List.map_cons, List.map_nil, h1, hf] at hW hp
+  exact mem_proms.mpr ⟨H.model₂.trans (H.image hZK), fun z hz ↦ ZFSet.mem_prod.mpr (hW z hz), hp⟩
 
 /-- The isomorphism maps conditions to conditions, component by component. -/
 theorem map_cond (hp : ZFSet.pair a F ∈ conds V) (hpK : ZFSet.pair a F ∈ K₁) :
     apply h (ZFSet.pair a F) = ZFSet.pair (apply h a) (apply h F) ∧
-      ZFSet.pair (apply h a) (apply h F) ∈ conds V ∧ ZFSet.pair (apply h a) (apply h F) ∈ K₂ := by
-  obtain ⟨ha, hF⟩ := H.model₁.unpair hpK
+      ZFSet.pair (apply h a) (apply h F) ∈ conds V ∧
+        ZFSet.pair (apply h a) (apply h F) ∈ K₂ := by
+  have hK := H.model₁
+  have hK' := H.model₂
+  obtain ⟨ha, hF⟩ := hK.unpair hpK
   have he := H.map_pair ha hF
-  exact ⟨he, he ▸ hh ▸ (H.mem_iff hpK hP).mp hp, he ▸ H.image hpK⟩
+  have h1K := hK.aleph1 ha
+  have hfK := model_finSubsets_mem hK hP
+  have h1 := map_aleph1 H ha
+  have hf := map_fins H hP hh
+  obtain ⟨⟨haV, han, hac⟩, ⟨hFV, hFp, hFc⟩, hg⟩ := pair_mem_conds.mp hp
+  have haK := hK.countable_subset ha hac
+  have hFK := hK.countable_subset hF hFc
+  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      (∀ c ∈ ρ 0, ∀ d ∈ ρ 0, NodeLe c d → c = d) ∧ (∀ c ∈ ρ 0, ∃ Z ∈ ρ 1, Watches Z c) ∧
+      ∃ α ∈ ρ 2, (∀ c ∈ ρ 0, LevLe c α) ∧ ∀ Z ∈ ρ 1, ∀ E ∈ ρ 3, ∃ s ∈ ρ 3,
+        ZFSet.pair α s ∈ Z ∧ (∀ c ∈ s, c ∉ E) ∧ Free s (ρ 0)) :=
+    (PureDelta0.ball 0 (PureDelta0.ball 1 ((pureDelta0_nodeLe 1 0).imp
+      (PureDelta0.eq 1 0)))).and ((PureDelta0.ball 0 (PureDelta0.bex 2
+        (pureDelta0_watches 0 1))).and (PureDelta0.bex 2 ((PureDelta0.ball 1
+          (pureDelta0_levLe 0 1)).and (pureDelta0_spread 4 1 2 0))))
+  have ht := (H.transfer_list hR [a, F, aleph1In V, fins V] (by simp [ha, hF, h1K, hfK]) ha).mp hg
+  simp only [List.map_cons, List.map_nil, h1, hf] at ht
+  refine ⟨he, pair_mem_conds.mpr ⟨⟨hK'.trans (H.image ha), fun c hc ↦ ?_,
+    H.countable_image ha hac⟩, ⟨hK'.trans (H.image hF), fun Z hZ ↦ ?_,
+      H.countable_image hF hFc⟩, ht⟩, he ▸ H.image hpK⟩
+  · obtain ⟨d, hd, rfl⟩ := (H.mem_image ha hac).mp hc
+    exact (map_nodes_iff H hP hh (haK hd)).mp (han hd)
+  · obtain ⟨Y, hY, rfl⟩ := (H.mem_image hF hFc).mp hZ
+    exact map_promise H hP hh (hFp hY) (hFK hY)
 
 end
 

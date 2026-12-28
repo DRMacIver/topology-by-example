@@ -191,15 +191,6 @@ private structure Good (o : Finset ℕ) (p : Pre) (n : ℕ) : Prop where
   ext : ∀ s ∈ p.S, Ext o s
   step : ∀ s ∈ p.S, n ≤ code s → ∀ z ∈ p.Z, Below s z → ∃ x ⊆ z, x.Nonempty ∧ s ∪ x ∈ p.S
 
-private theorem Good.cond (h : Good o p n) (ht : t ∈ p.S) (hn : n ≤ code t) :
-    Cond (above t p) t where
-  big := h.big.above t
-  stem := ⟨ht, .refl t⟩
-  ext _ ht := ht.2
-  step s hs z hz hsz := by
-    obtain ⟨x, hx, h0, hS⟩ := h.step s hs.1 (hn.trans hs.2.code_le) z hz.1 hsz
-    exact ⟨x, hx, h0, hS, hs.2.trans (hsz.mono hx).ext⟩
-
 private theorem code_lt_union (hx : x.Nonempty) (h : Below s x) : code s < code (s ∪ x) := by
   refine h.ext.code_lt fun he ↦ ?_
   obtain ⟨a, ha⟩ := hx

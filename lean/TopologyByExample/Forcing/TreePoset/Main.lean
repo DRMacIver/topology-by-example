@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Params
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Meeting a dense set while keeping finitely many branches free
@@ -16,6 +15,9 @@ be a finite set of cofinal branches of trees `T` restricted to `δ`, with `T ∈
 passes through a node of the antichain of `p`. The branches need not have an upper bound in `T`.
 Then every dense set in `K` contains a condition of `K` below `p` with the same property.
 
+This is proved for each poset of conditions which is closed under the operations of the fusion,
+for instance the poset of all conditions.
+
 Otherwise the finite sets of nodes which are not free for any small enough condition of the dense
 set include all restrictions of `B`, so the hereditarily extendible ones among them form a
 nonempty promise. Adding this promise to `p` gives a contradiction.
@@ -24,16 +26,43 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
 namespace TopologyByExample.Forcing.TreePoset
 
-open TransitiveModel PPointLimit
+open TransitiveModel PPointLimit ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {T x c d e s t a b α β γ δ X Z θ K F G D B p q : ZFSet.{u}}
+variable {T x c d e s t a b α β γ δ X Z θ K F G D B p q : ZFSet.{u}} {P : ForcingPoset V}
+
+/-- The poset `P` consists of conditions with the usual order and is closed under the operations
+used in the fusion. -/
+structure Fusable (P : ForcingPoset V) : Prop where
+  /-- The elements of `P` are conditions. -/
+  subset : P.P ⊆ conds V
+  /-- The order of `P` is the order of conditions. -/
+  le_iff : ∀ {p q : ZFSet.{u}}, P.Le p q ↔ p ∈ P.P ∧ q ∈ P.P ∧ CondLe p q
+  /-- If a promise can be added to an element of `P`, then a part of it can be added in `P`. -/
+  insert : ∀ {a F Z : ZFSet.{u}}, ZFSet.pair a F ∈ P.P → ZFSet.pair a (insert Z F) ∈ conds V →
+    ∃ G, ZFSet.pair a G ∈ P.P ∧ F ⊆ G ∧ ∃ Y ∈ G, Y ⊆ Z
+  /-- Isomorphisms of submodels which fix the set of nodes map elements of `P` to elements. -/
+  map : ∀ {θ K₁ K₂ h a F : ZFSet.{u}}, IsoPair V θ K₁ K₂ h → nodes V ∈ K₁ →
+    apply h (nodes V) = nodes V → ZFSet.pair a F ∈ P.P → ZFSet.pair a F ∈ K₁ →
+      ZFSet.pair (apply h a) (apply h F) ∈ P.P
+  /-- A condition is in `P` if each of its promises occurs in an element of `P`. -/
+  closed : ∀ {a F : ZFSet.{u}}, ZFSet.pair a F ∈ conds V →
+    (∀ Z ∈ F, ∃ b G, ZFSet.pair b G ∈ P.P ∧ Z ∈ G) → ZFSet.pair a F ∈ P.P
+
+/-- The poset of all conditions is closed under the operations of the fusion. -/
+theorem fusable_treePoset : Fusable (treePoset V) where
+  subset := fun _ h ↦ h
+  le_iff := le_iff
+  insert := fun _ h ↦ ⟨_, h, fun _ h ↦ ZFSet.mem_insert_of_mem _ h, _, ZFSet.mem_insert _ _,
+    fun _ h ↦ h⟩
+  map := fun H hP hh hp hpK ↦ (map_cond H hP hh hp hpK).2.1
+  closed := fun h _ ↦ h
 
 /-- Cuts of a set of branches at higher levels are above the cuts at lower levels. -/
 theorem above_cut (hX : ∀ d ∈ X, IsBranch V δ d) (hβ : β ∈ δ) (h : β ⊆ γ) :
@@ -67,7 +96,7 @@ theorem mem_hull : ZFSet.pair β t ∈ hull V Z ↔ ZFSet.pair β t ∈ Z ∧
   exact h
 
 /-- If all restrictions of `X` belong to `Z`, they are refined at all heights. -/
-theorem cut_mem_hull (hK : Model V θ K) (hP : conds V ∈ K) (hZ : Z ∈ K)
+theorem cut_mem_hull (hK : Model V θ K) (hP : nodes V ∈ K) (hZ : Z ∈ K)
     (hX : ∀ d ∈ X, IsBranch V (Model.height V K) d) (hf : Set.Finite {x | x ∈ X})
     (hT : ∀ T x, ZFSet.pair T x ∈ X → T ∈ K) (hβ : β ∈ Model.height V K)
     (h : ∀ γ ∈ Model.height V K, β ⊆ γ → ZFSet.pair γ (cut V X γ) ∈ Z) :
@@ -82,7 +111,7 @@ theorem cut_mem_hull (hK : Model V θ K) (hP : conds V ∈ K) (hZ : Z ∈ K)
     (PureDelta0.subset 1 0).and (.ball 2 ((PureDelta0.pair_mem 1 0 4).imp
       (pureDelta0_above 0 5).not))
   obtain ⟨γ, hγK, hγ, hβγ, hγs⟩ := hK.witness (hK.aleph1 hβK) hR [β, fins V, Z, cut V X β]
-    (by simp [hβK, hcK, hZ, model_fins_mem hK hP]) (fun _ _ ↦ Iff.rfl) hn
+    (by simp [hβK, hcK, hZ, model_finSubsets_mem hK hP]) (fun _ _ ↦ Iff.rfl) hn
   exact hγs _ (cut_mem_fins (funs_of_branch hX) hf) (h γ (mem_height hγK hγ) hβγ)
     (above_cut hX hβ hβγ)
 
@@ -100,8 +129,8 @@ theorem hull_mem_proms (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fin
     fun _ h ↦ hZs (ZFSet.sep_subset h), fun β hβ t ht hz ↦ ?_⟩
   obtain ⟨htZ, hex⟩ := mem_hull.mp hz
   refine ⟨hl β t htZ, fun γ hγ hβγ ↦ ?_⟩
-  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [conds V, Z, γ, β, t] (by
-    simp [conds_mem, hZV, trans aleph1In_mem hγ, trans aleph1In_mem hβ, trans fins_mem ht])
+  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [nodes V, Z, γ, β, t] (by
+    simp [nodes_mem, hZV, trans aleph1In_mem hγ, trans aleph1In_mem hβ, trans fins_mem ht])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
   obtain ⟨hPK, hZK, hγK, hβK, htK⟩ := hk
   have hδ := hK.height_mem
@@ -126,11 +155,11 @@ theorem hull_mem_proms (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fin
 
 /-- The finite sets of nodes at height `β` refining `s` which are not free for any condition in
 `D` below `p` with nodes of height at most `β`. -/
-private def Bad (D p α s β t : ZFSet.{u}) : Prop :=
+def Bad (D p α s β t : ZFSet.{u}) : Prop :=
   α ⊆ β ∧ (∀ c ∈ t, Lev c β) ∧ Above t s ∧ ¬ ∃ q ∈ D, CondLe q p ∧ ∃ b G, q = ZFSet.pair b G ∧
     (∀ e ∈ b, LevLe e β) ∧ Free t b
 
-private theorem pureDelta0_bad : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ β t, ρ 0 = ZFSet.pair β t ∧
+theorem pureDelta0_bad : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ β t, ρ 0 = ZFSet.pair β t ∧
     Bad (ρ 1) (ρ 2) (ρ 3) (ρ 4) β t) :=
   (PureDelta0.bex_pair 0 ((PureDelta0.subset 5 1).and ((PureDelta0.ball 0
     (pureDelta0_lev 0 2)).and ((pureDelta0_above 0 6).and (PureDelta0.bex 3
@@ -139,15 +168,16 @@ private theorem pureDelta0_bad : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ 
 
 /-- **The main lemma.** A dense set of the submodel is met below `p` by a condition of the
 submodel for which finitely many given branches remain free. -/
-theorem exists_free_extension (hK : Model V θ K) (hP : conds V ∈ K) (hp : p ∈ conds V)
-    (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V) (hD : (treePoset V).IsDense D)
+theorem Fusable.exists_free_extension (hfu : Fusable P) (hK : Model V θ K) (hP : nodes V ∈ K)
+    (hpP : p ∈ P.P) (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ P.P) (hD : P.IsDense D)
     (hBf : Set.Finite {x | x ∈ B}) (hB : ∀ d ∈ B, IsBranch V (Model.height V K) d)
     (hBT : ∀ T x, ZFSet.pair T x ∈ B → T ∈ K) (hfree : ∀ a F, p = ZFSet.pair a F → Free B a) :
-    ∃ q ∈ D, q ∈ K ∧ (treePoset V).Le q p ∧ ∀ b G, q = ZFSet.pair b G → Free B b := by
+    ∃ q ∈ D, q ∈ K ∧ P.Le q p ∧ ∀ b G, q = ZFSet.pair b G → Free B b := by
+  have hp := hfu.subset hpP
   obtain ⟨a, F, rfl⟩ := exists_of_mem_conds hp
   have haK := (hK.unpair hpK).1
   have h1K := hK.aleph1 hP
-  have hFK := model_fins_mem hK hP
+  have hFK := model_finSubsets_mem hK hP
   have hFs := funs_of_branch hB
   have ha := hfree a F rfl
   obtain ⟨-, -, -, -, α₀, hα₀, hl₀, -⟩ := pair_mem_conds.mp hp
@@ -160,7 +190,7 @@ theorem exists_free_extension (hK : Model V θ K) (hP : conds V ∈ K) (hp : p �
   have hsK : s ∈ K := model_cut_mem hK hFs hBf hBT hαK
   let Z := ZFSet.sep (fun z ↦ ∃ β t, z = ZFSet.pair β t ∧ Bad D (ZFSet.pair a F) α s β t)
     (ZFSet.prod (aleph1In V) (fins V))
-  have hZK : Z ∈ K := hK.sep (model_prod_mem hK h1K hFK) pureDelta0_bad
+  have hZK : Z ∈ K := hK.sep (Model.prod_mem hK h1K hFK) pureDelta0_bad
     [D, ZFSet.pair a F, α, s] (by simp [hDK, hpK, hαK, hsK]) fun _ _ ↦ Iff.rfl
   have hZ {β t} : ZFSet.pair β t ∈ Z ↔ (β ∈ aleph1In V ∧ t ∈ fins V) ∧
       Bad D (ZFSet.pair a F) α s β t := by
@@ -186,7 +216,7 @@ theorem exists_free_extension (hK : Model V θ K) (hP : conds V ∈ K) (hp : p �
     obtain ⟨q, hqK, hqD, hqp, b, G, rfl, hbl, hbf⟩ := hK.witness hDK hR
       [ZFSet.pair a F, γ, cut V B γ]
       (by simp [hpK, hγK, model_cut_mem hK hFs hBf hBT hγK]) (fun _ _ ↦ Iff.rfl) hex
-    obtain ⟨b', G', he, hnf⟩ := hno _ hqD hqK (le_iff.mpr ⟨hDs hqD, hp, hqp⟩)
+    obtain ⟨b', G', he, hnf⟩ := hno _ hqD hqK (hfu.le_iff.mpr ⟨hDs hqD, hpP, hqp⟩)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     refine hnf fun d hd e he hed ↦ ?_
     obtain ⟨c, hc, hcd⟩ := (hB d hd).exists_cut hd hγ
@@ -217,13 +247,23 @@ theorem exists_free_extension (hK : Model V θ K) (hP : conds V ∈ K) (hp : p �
   have hp' := insert_promise hp hhull ⟨_, hne⟩ hα fun β hβ hαβ r hr hrZ ↦
     hsa.above hl (fun c hc ↦ (mem_cut.mp hc).2.1) (mem_fins.mp hr).1
       (hZ.mp (mem_hull.mp hrZ).1).2.2.2.1
-  obtain ⟨q, hqD, hqp⟩ := hD _ hp'
-  obtain ⟨hq, -, hqp⟩ := le_iff.mp hqp
-  obtain ⟨b, G, rfl⟩ := exists_of_mem_conds hq
-  obtain ⟨-, -, -, -, β, hβ, hbl, hbs⟩ := pair_mem_conds.mp hq
+  obtain ⟨F', hF', hFF', Y, hY, hYh⟩ := hfu.insert hpP hp'
+  obtain ⟨q, hqD, hqp⟩ := hD _ hF'
+  obtain ⟨hq, -, hqp⟩ := hfu.le_iff.mp hqp
+  obtain ⟨b, G, rfl⟩ := exists_of_mem_conds (hfu.subset hq)
+  obtain ⟨-, -, -, -, β, hβ, hbl, hbs⟩ := pair_mem_conds.mp (hfu.subset hq)
   obtain ⟨hab, hFG⟩ := condLe_pair.mp hqp
-  obtain ⟨r, -, hrZ, -, hrf⟩ := hbs _ (hFG (ZFSet.mem_insert _ _)) ∅ empty_mem_fins
-  exact (hZ.mp (mem_hull.mp hrZ).1).2.2.2.2 ⟨_, hqD, condLe_pair.mpr ⟨hab, fun _ h ↦
-    hFG (ZFSet.mem_insert_of_mem _ h)⟩, b, G, rfl, hbl, hrf⟩
+  obtain ⟨r, -, hrZ, -, hrf⟩ := hbs _ (hFG hY) ∅ empty_mem_fins
+  exact (hZ.mp (mem_hull.mp (hYh hrZ)).1).2.2.2.2 ⟨_, hqD, condLe_pair.mpr ⟨hab, fun _ h ↦
+    hFG (hFF' h)⟩, b, G, rfl, hbl, hrf⟩
+
+/-- The main lemma for the poset of all conditions. -/
+theorem exists_free_extension (hK : Model V θ K) (hP : conds V ∈ K) (hp : p ∈ conds V)
+    (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V) (hD : (treePoset V).IsDense D)
+    (hBf : Set.Finite {x | x ∈ B}) (hB : ∀ d ∈ B, IsBranch V (Model.height V K) d)
+    (hBT : ∀ T x, ZFSet.pair T x ∈ B → T ∈ K) (hfree : ∀ a F, p = ZFSet.pair a F → Free B a) :
+    ∃ q ∈ D, q ∈ K ∧ (treePoset V).Le q p ∧ ∀ b G, q = ZFSet.pair b G → Free B b :=
+  fusable_treePoset.exists_free_extension hK (model_nodes_mem hK hP) hp hpK hDK hDs hD hBf hB hBT
+    hfree
 
 end TopologyByExample.Forcing.TreePoset

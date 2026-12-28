@@ -7,9 +7,19 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.PiLex
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Cardinals.Continuum
+public import TopologyByExample.Forcing.Cardinals.SplittingTower
+public import TopologyByExample.Forcing.Cardinals.TowerLength
+public import TopologyByExample.Forcing.Cardinals.UnderCH
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Cohen.BoundingNumber
+public import TopologyByExample.Forcing.Cohen.Profiles
+public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
+public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Preservation.PowerBounds
+public import TopologyByExample.Forcing.Sentences.Blocks
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod
@@ -4087,7 +4097,7 @@ The extra hypotheses are retained to allow reuse of this model for other exclusi
 theorem model4_refutes_4864 :
     ∃ N : CTM.{0}, MartinAxiomAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       ¬ Satisfies N.carrier sentence4864 := by
-  obtain ⟨N, hn, h2, _, _, _, _, _, _, _, _, _, _, hma⟩ := exists_ctm_model4_ma_aleph1_profile.{0}
+  obtain ⟨N, hn, h2, _, _, _, _, _, _, _, _, _, _, hma⟩ := exists_ctm_ma_aleph1_profile.{0}
   have hs := martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCentredIn hma h2
   have hp := martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hs
   exact ⟨N, hma, h2, not_sentence4864 hp hn⟩
@@ -4095,7 +4105,7 @@ theorem model4_refutes_4864 :
 /-- The calculus of the forcing library cannot prove this existence sentence from ZFC. -/
 theorem not_provable_4864 : ¬ Provable zfcTheory sentence4864 := by
   obtain ⟨N, _, _, hn⟩ := model4_refutes_4864
-  exact not_provable_of_exists_ctm_not ⟨N, hn⟩
+  exact not_provable_zfc_of_ctm ⟨N, hn⟩
 
 end TopologyByExample.OpenProblems.Solutions.PerfectNormal
 

@@ -5,18 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Luzin
+public import TopologyByExample.Forcing.CantorSpace.NullCodes
+public import TopologyByExample.Forcing.CantorSpace.Rothberger
+public import TopologyByExample.Forcing.CantorSpace.Sierpinski
+public import TopologyByExample.Forcing.Cohen.Covering
+public import TopologyByExample.Forcing.Cohen.Luzin
+public import TopologyByExample.Forcing.Cohen.Reals
 public import TopologyByExample.Forcing.HechlerIteration.Step
-public import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # An eventually splitting sequence
 
 Under the continuum hypothesis there is a sequence of `ω₁` sets of natural numbers such that
 every infinite set of natural numbers is split by all members of the sequence from some point on.
-For countably many infinite sets one point suffices.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -41,33 +45,24 @@ on. -/
 @[expose] def EventuallySplits (N : Set ZFSet.{u}) (A O : ZFSet.{u}) : Prop :=
   ∀ x ∈ N, Often (· ∈ x) → ∃ ξ ∈ O, ∀ η ∈ O, ξ ∈ η → Cuts A η (· ∈ x)
 
-/-- A property implied by a frequent property is frequent. -/
-theorem Often.mono {P Q : ZFSet.{u} → Prop} (h : Often P)
-    (hPQ : ∀ j ∈ ZFSet.omega.{u}, P j → Q j) : Often Q := fun m hm ↦ by
-  obtain ⟨j, hj, hmj, hP⟩ := h m hm
-  exact ⟨j, hj, hmj, hPQ j hj hP⟩
-
 /-- Splitting depends only on the natural numbers with the property. -/
 theorem Cuts.congr {A η : ZFSet.{u}} {P Q : ZFSet.{u} → Prop} (h : Cuts A η P)
     (hPQ : ∀ j ∈ ZFSet.omega.{u}, P j ↔ Q j) : Cuts A η Q :=
   ⟨h.1.mono fun j hj h ↦ ⟨h.1, (hPQ j hj).mp h.2⟩, h.2.mono fun j hj h ↦ ⟨h.1, (hPQ j hj).mp h.2⟩⟩
 
-private theorem delta0_often (w : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
-    PureDelta0 (fun ρ ↦ ∀ m ∈ ρ w, ∃ j ∈ ρ w, m ∈ j ∧ P (envCons j (envCons m ρ))) :=
-  PureDelta0.ball w (PureDelta0.bex (w + 1) ((PureDelta0.mem 1 0).and hP))
-
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-private noncomputable def sec (W B i : ZFSet.{u}) : ZFSet.{u} :=
+/-- The row `i` of the relation `W` in `B`. -/
+@[expose] noncomputable def sec (W B i : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun j ↦ ZFSet.pair i j ∈ W) B
 
-private theorem sec_mem {W B i : ZFSet.{u}} (hW : W ∈ N) (hB : B ∈ N) (hi : i ∈ N) :
+theorem sec_mem {W B i : ZFSet.{u}} (hW : W ∈ N) (hB : B ∈ N) (hi : i ∈ N) :
     sec W B i ∈ N :=
   sep_mem_of_definable (((PureDelta0.pair_mem 2 0 1).toDefinable1 (M := N) [W, i] (by
     simp [hW, hi])).of_iff fun _ _ ↦ Iff.rfl) hB
 
 /-- The sections of a set form a set of the model, which is no larger than the index set. -/
-private theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B ∈ N) :
+theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B ∈ N) :
     ∃ F ∈ N, HasInjectionIn N F I ∧ (∀ i ∈ I, sec W B i ∈ F) ∧ ∀ T ∈ F, ∃ i ∈ I, T = sec W B i := by
   have hQ := powersetIn_mem hB
   have hC {i : ZFSet.{u}} (hi : i ∈ I) : sec W B i ∈ powersetIn N B :=
@@ -194,7 +189,7 @@ private theorem exists_splits {D I : ZFSet.{u}} (hD : D ∈ N) (hI : I ∈ N) (h
       simp [hxf.1, empty_mem N])).of_iff fun _ _ ↦ Iff.rfl) hw
   · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm empty_mem_zfNat_two
     exact ⟨j, hj, hmj, ZFSet.mem_sep.mpr ⟨hj, hjx⟩, hjD⟩
-  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm one_mem_zfNat_two
+  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm zfNat_one_mem_two
     refine ⟨j, hj, hmj, fun h ↦ empty_ne_zfNat_one ?_, hjD⟩
     exact (isFunction_of_isFunc hxf.2).2 _ _ _ (ZFSet.mem_sep.mp h).2 hjx
 
@@ -252,56 +247,6 @@ theorem exists_eventuallySplits (hCH : CHIn N) :
   obtain ⟨h3, h4⟩ := hfs η hη ξ hlt (ho.mono fun j hj ↦ (hrow j hj).mpr)
   exact ⟨h3.mono fun j hj h ↦ ⟨(hAm η j).mpr ⟨hη, hj, h.1⟩, (hrow j hj).mp h.2⟩,
     h4.mono fun j hj h ↦ ⟨fun h' ↦ h.1 ((hAm η j).mp h').2.2, (hrow j hj).mp h.2⟩⟩
-
-/-- One index serves for countably many sets. -/
-theorem exists_uniform_index {A I W : ZFSet.{u}}
-    (hA : A ∈ N) (hI : I ∈ N) (hc : IsCountableIn N I) (hW : W ∈ N)
-    (h : ∀ i ∈ I, Often (fun j ↦ ZFSet.pair i j ∈ W) → ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
-      ξ ∈ η → Cuts A η fun j ↦ ZFSet.pair i j ∈ W) :
-    ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → ∀ i ∈ I,
-      Often (fun j ↦ ZFSet.pair i j ∈ W) → Cuts A η fun j ↦ ZFSet.pair i j ∈ W := by
-  have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hraw := (delta0_often 2 (PureDelta0.pair_mem.{u} 2 0 7)).imp (PureDelta0.ball 3
-    ((PureDelta0.mem 2 0).imp ((delta0_often 3 ((PureDelta0.pair_mem 2 0 7).and
-      (PureDelta0.pair_mem 3 0 8))).and (delta0_often 3 ((PureDelta0.pair_mem 2 0 7).not.and
-        (PureDelta0.pair_mem 3 0 8))))))
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (P := fun i ξ ↦
-      Often (fun j ↦ ZFSet.pair i j ∈ W) → ∀ η ∈ aleph1In N, ξ ∈ η →
-        Cuts A η fun j ↦ ZFSet.pair i j ∈ W) hI h1
-    ((hraw.toDefinable2 (M := N) [ZFSet.omega, aleph1In N, A, W] (by
-      simp [hw, h1, hA, hW])).of_iff fun _ _ ↦ Iff.rfl) fun i hi ↦ by
-      by_cases ho : Often fun j ↦ ZFSet.pair i j ∈ W
-      · obtain ⟨ξ, hξ, hs⟩ := h i hi ho
-        exact ⟨ξ, hξ, fun _ ↦ hs⟩
-      · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun h ↦ (ho h).elim⟩
-  have hr : ran f ∈ N := ran_mem hf
-  have hfr : ran f ⊆ aleph1In N := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hff.1 hx)).2
-  obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hr hfr
-    (hasInjectionIn_trans hr hI hw (hasInjectionIn_of_hasSurjectionIn hr hI ⟨f, hf,
-      ⟨fun p hp ↦ by
-        obtain ⟨s, hs, X, hX, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hp)
-        exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hp⟩⟩, hff.2⟩, fun X hX ↦ by
-        obtain ⟨s, hs⟩ := mem_ran.mp hX
-        exact ⟨s, (ZFSet.pair_mem_prod.mp (hff.1 hs)).1, hs⟩⟩) hc)
-  refine ⟨β, hβ, fun η hη hlt i hi ho ↦ hfs i hi ho η hη ?_⟩
-  exact (isOrdinal_aleph1In.mem hη).isTransitive _ hlt (hb _ (mem_ran.mpr ⟨i,
-    pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hi)⟩))
-
-/-- An eventually splitting sequence splits countably many sets of the model from one index on. -/
-theorem EventuallySplits.sections {A I W : ZFSet.{u}} (h : EventuallySplits N A (aleph1In N))
-    (hA : A ∈ N) (hI : I ∈ N) (hc : IsCountableIn N I) (hW : W ∈ N) :
-    ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → ∀ i ∈ I,
-      Often (fun j ↦ ZFSet.pair i j ∈ W) → Cuts A η fun j ↦ ZFSet.pair i j ∈ W := by
-  refine exists_uniform_index hA hI hc hW fun i hi ho ↦ ?_
-  have hr {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) :
-      j ∈ sec W ZFSet.omega i ↔ ZFSet.pair i j ∈ W :=
-    ZFSet.mem_sep.trans (and_iff_right hj)
-  obtain ⟨ξ, hξ, hs⟩ := h _ (sec_mem hW omega_mem (trans hI hi))
-    (ho.mono fun j hj ↦ (hr hj).mpr)
-  exact ⟨ξ, hξ, fun η hη hlt ↦ (hs η hη hlt).congr fun j hj ↦ hr hj⟩
 
 end Hechler
 

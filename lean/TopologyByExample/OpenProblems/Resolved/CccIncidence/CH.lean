@@ -7,10 +7,10 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Chain
 public import TopologyByExample.Forcing.Iteration.CH
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Chain
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Master
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The continuum hypothesis at bounded stages with common labels

@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Cardinals
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ListOrder
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadOpen
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Shorten
 
 /-!

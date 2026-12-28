@@ -106,7 +106,7 @@ theorem nonempty_consistent_codedLadder :
     Nonempty (ConsistentWithZFC CodedLadderPrinciple) := by
   obtain ⟨φ, hφ, h⟩ := exists_sentence_of_def codedLadder_def
   obtain ⟨ψ, hψ, h'⟩ := exists_sentence_of_def codedForcing_def
-  obtain ⟨M, hM⟩ := exists_elementary_ctm
+  obtain ⟨M, hM⟩ := exists_ctm_equiv (univ : Set ZFSet.{0})
   have : TransitiveModel M.carrier := M.model
   obtain ⟨N, hN⟩ := exists_coded_ladder_model M
     ((h' _).1 ((hM ψ hψ).2 ((h' _).2 codedForcing_univ)))

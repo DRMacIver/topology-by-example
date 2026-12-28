@@ -5,11 +5,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Gaps
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.TowerQSet.Narrow
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.HechlerQSet.Separate
 
 /-!
 # Hitting tests in the generic extension

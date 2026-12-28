@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Principles.Miller
+public import TopologyByExample.Forcing.Sequence.BinaryAll
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Internal cardinal consequences of Miller approximation
@@ -66,7 +69,7 @@ theorem not_chIn (h : MillerApproximationIn M) : ¬ CHIn M := by
   obtain ⟨n, -, hn⟩ := ht d hd
   exact ZFSet.mem_irrefl _ hn
 
-private theorem upper {k z : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hz : z ∈ ZFSet.omega) :
+theorem upper {k z : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hz : z ∈ ZFSet.omega) :
     ∃ m ∈ ZFSet.omega, k ⊆ m ∧ z ⊆ m := by
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hk
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp hz
@@ -130,7 +133,7 @@ private theorem exists_table {D : ZFSet.{u}} (hD : D ∈ M) (hs : D ⊆ omegaFun
   exact ⟨hb.1, hb.2 _ (apply_mem_codomain hf' h)
     (pair_apply_mem (isFunction_of_isFunc hf') ((dom_eq_of_isFunc hf').symm ▸ h))⟩
 
-private theorem prefix_bound {d : ZFSet.{u}} (hd : d ∈ omegaFunsIn M) {N : ZFSet.{u}}
+theorem prefix_bound {d : ZFSet.{u}} (hd : d ∈ omegaFunsIn M) {N : ZFSet.{u}}
     (hN : N ∈ ZFSet.omega) : ∃ k ∈ ZFSet.omega, ∀ n ∈ N, apply d n ⊆ k := by
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hN
   clear hN

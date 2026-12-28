@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Bounded
-public import TopologyByExample.Forcing.ProperModels.Reals
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.CanjarIteration.Definable
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 
 /-!
 # Cohen forcing as an iterand
@@ -127,7 +127,7 @@ theorem addsCohen_cohenBounded {M N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) :
       exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hm hi, hb⟩
     · have hnN : n ∈ N.carrier := TransitiveModel.trans omega_mem hn
       have hD : ZFSet.sep (fun s ↦ n ∈ dom s) rndBinSeqs ∈ N.carrier :=
-        sep_mem' hBN (by definable_terms)
+        sep_mem' hBN (by zfdef)
       obtain ⟨s, hs, hsD⟩ := hH.meets_dense _ hD fun s hs ↦ by
         have hs' : s ∈ rndBinSeqs.{u} := cohenBounded_P hN ▸ hs
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
@@ -143,7 +143,7 @@ theorem addsCohen_cohenBounded {M N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) :
         (((cohenBounded_le hN).mp hrs).2.2 hb)
   refine ⟨ZFSet.sUnion S, mem_cantorRealsIn.mpr ⟨sUnion_mem hSK, hc⟩, fun T hT hTn hbody ↦ ?_⟩
   have hD : ZFSet.sep (fun s ↦ s ∉ T) rndBinSeqs ∈ N.carrier :=
-    sep_mem' hBN (by definable_terms)
+    sep_mem' hBN (by zfdef)
   obtain ⟨s, hs, hsD⟩ := hH.meets_dense _ hD fun s hs ↦ by
     have hs' : s ∈ rndBinSeqs.{u} := cohenBounded_P hN ▸ hs
     obtain ⟨t, ht, hst, htT⟩ := hTn.2 s hs'
@@ -162,7 +162,7 @@ theorem AddsCohen.addsReal {N : CTM.{u}} {Q : ForcingPoset N.carrier} (h : AddsC
     exact ZFSet.pair_mem_prod.mpr ⟨hi, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb⟩
   -- The initial segments of a real form a nowhere dense tree.
   · have hBN : rndBinSeqs.{u} ∈ N.carrier := rndBinSeqs_mem
-    refine hT (ZFSet.sep (fun s ↦ s ⊆ c) rndBinSeqs) (sep_mem' hBN (by definable_terms))
+    refine hT (ZFSet.sep (fun s ↦ s ⊆ c) rndBinSeqs) (sep_mem' hBN (by zfdef))
       ⟨ZFSet.sep_subset, fun s hs ↦ ?_⟩ fun s hs hsc ↦ ZFSet.mem_sep.mpr ⟨hs, hsc⟩
     obtain ⟨n, hn, hsf⟩ := mem_finSeqs.mp hs
     have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (show 0 < 2 by omega)

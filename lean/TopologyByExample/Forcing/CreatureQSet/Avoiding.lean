@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.ProperPreservation.Localize
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Width
-import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Families of functions which avoid small slaloms
@@ -32,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing ProperPreservation
+open TransitiveModel PartitionForcing
 
 /-- The function with index `l` in the family `x` avoids the relation `S` at the place `j`. -/
 def Misses (x l S j : ZFSet.{u}) : Prop :=

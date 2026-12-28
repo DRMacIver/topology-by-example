@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # An uncountable set of points and slaloms for all countable submodels
@@ -189,7 +191,7 @@ theorem good (h : IsGround V ι r U) (hm : ArithModel V θ N) (hι : ι ∈ N)
   have hA := hm.arithClosed
   have hne := hm.nonempty
   have hω := hm.omega
-  refine ⟨fun g hg hD ↦ ?_, fun t ht hS k ↦ ?_, fun x hx ↦ ?_⟩
+  refine .of_double (fun g hg hD ↦ ?_) (fun t ht hS k ↦ ?_) fun x hx ↦ ?_
   · -- all lists after the diagonal together have finite weight
     have hval (i m : ℕ) : ∃ a : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat a ∧
         (∃ l : List Str, encode l = a) ∧ weight (listSet a) ≤ 2⁻¹ ^ m := by
@@ -224,7 +226,7 @@ theorem good (h : IsGround V ι r U) (hm : ArithModel V θ N) (hι : ι ∈ N)
       · rintro ⟨_, hv, c, -, _, -, rfl, rfl⟩
         exact hv
       · exact fun h ↦ ⟨_, h, {p}, by simp [ZFSet.pair], p, by simp, rfl, rfl⟩
-    simp only [exists_nat, hπ, hπ', hv, hgm] at hgr
+    simp only [exists_mem_omega, hπ, hπ', hv, hgm] at hgr
     have hga := ar_mem hgr
     let E : Set Str := {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ listSet (a i m)}
     have hE : Ar (reals N) fun s ↦ s ∈ E := by
@@ -324,7 +326,7 @@ theorem good (h : IsGround V ι r U) (hm : ArithModel V θ N) (hι : ι ∈ N)
       ZFSet.pair (zfNat π) (ZFSet.pair q n) ∈ primSet ∧
       ZFSet.pair (zfNat π') (ZFSet.pair q b) ∈ primSet ∧
       ∃ v ∈ t, ∃ c ∈ v, ∃ w ∈ c, v = ZFSet.pair n w ∧ b ∈ w) (by bdef hne)
-    simp only [exists_nat, hπ, hπ', htm] at hgr
+    simp only [exists_mem_omega, hπ, hπ', htm] at hgr
     obtain ⟨a, ha⟩ := hrow hgr
     have hr : row (row G a) (Nat.pair a k) = T (Nat.pair a k) := by
       ext b

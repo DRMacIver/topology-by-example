@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Formulas for a small basis and its covers
@@ -26,8 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallCompact
 
-
-open PureDelta0 SparseAgreementIn StationaryIdeal
+open PureDelta0 StationaryIdeal
 
 /-- A cover of X. -/
 def CoversAt (X B : ZFSet.{u}) : Prop := ∀ x ∈ X, ∃ U ∈ B, x ∈ U
@@ -79,7 +78,7 @@ theorem thin_def (w x b : ℕ) :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦ ThinAt T (ρ w) (ρ x) (ρ b)) :=
   PureFormula.all ((subset 0 (x+1)).toPureFormula.imp
     ((ball 0 (bex (b+2) ((mem 1 0).and (ball 2 ((mem 0 1).imp (eq 0 2)))))).toPureFormula.imp
-      (hasInjection_def 0 (w+1))))
+      (PureFormula.hasInjectionIn 0 (w+1))))
 
 /-- Definability of compactness for a basis. -/
 theorem compact_def (w x b : ℕ) :

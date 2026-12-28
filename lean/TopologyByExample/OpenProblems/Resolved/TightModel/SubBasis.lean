@@ -109,8 +109,8 @@ theorem convergence (ha : a ∈ D₀.X) (h : ConvergesAt ZFSet.omega E.X (E.basi
 /-- Failure of finite coverage descends if the smaller point set contains witnesses. -/
 theorem misses (h : Misses E H D₀.X) : Misses D₀ H D₀.X := by
   intro F hf
-  obtain ⟨_, hs, hi⟩ := (mem_b3FinSubsetsIn D₀.opens).mp hf
-  obtain ⟨a, ha, hu⟩ := h _ (fin_mem E.opens (d.indices ▸ hs) (finite_out hi))
+  obtain ⟨_, hs, hi⟩ := (mem_finSubsetsIn D₀.opens).mp hf
+  obtain ⟨a, ha, hu⟩ := h _ (fin_mem E.opens (d.indices ▸ hs) (IsFiniteIn.finite hi))
   exact ⟨_, ha, fun i hi h ↦ hu _ hi ((d.opens a ha i (hs hi)).mp h)⟩
 
 /-- Agreement supplies exactly the trace condition used by the iterand. -/

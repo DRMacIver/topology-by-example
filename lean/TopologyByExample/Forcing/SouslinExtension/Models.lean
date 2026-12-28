@@ -5,14 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LargePower.Models
+public import TopologyByExample.Forcing.FSRandom.Model
+public import TopologyByExample.Forcing.Laver.Souslin
+public import TopologyByExample.Forcing.Laver.SparseAgreement
+public import TopologyByExample.Forcing.LaverHitting.Model
+public import TopologyByExample.Forcing.Miller.Model
+public import TopologyByExample.Forcing.Miller.Souslin
 public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.Sacks.Cardinals
+public import TopologyByExample.Forcing.Sacks.Souslin
 public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Laver.Model
 
 /-!
 # The usual models with a suitable pair of Souslin trees
@@ -147,6 +152,32 @@ theorem exists_ctm_cohen_souslinPair :
     cohenPoset_meagreUniformityEqAleph1In M aleph2In_mem
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In) hG⟩
 
+/-- Over a model of GCH some ccc poset preserves all Souslin trees and forces Martin's axiom for
+σ-centred posets with `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_forces_sigmaCentred (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ P : ForcingPoset M.carrier, HasCCC M.carrier P ∧ ∀ G (hG : IsGeneric P G),
+      let N := (M.extend P hG).carrier
+      (∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → IsBinarySouslinTreeIn N W) ∧
+        ContinuumEqAleph2In N ∧ PowerAleph1EqContinuumIn N ∧ MartinAxiomSigmaCentredIn N ∧
+        ¬ CHIn N ∧ ¬ TowerNumberEqAleph1In N ∧ ¬ BoundingNumberEqAleph1In N := by
+  obtain ⟨P, hccc, hPi, h⟩ := exists_forces_martinAxiomAleph1SigmaCentredIn M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
+  refine ⟨P, hccc, fun G hG ↦ ?_⟩
+  intro N
+  obtain ⟨hMA, hT⟩ := h G hG
+  have hB : ¬ BoundingNumberEqAleph1In N :=
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
+  have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
+  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
+    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
+  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hPi hGCH hG
+  have hSCN := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
+  refine ⟨hT, ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
+      (powersetIn_mem omega_mem) h1 h2, hSCN, hCH, fun ht ↦ ?_, hB⟩
+  exact not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH ht
+    (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
+      (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSCN))
+
 /-- A model of Martin's axiom for σ-centred posets with a Souslin tree coding a pair. -/
 theorem exists_ctm_sigmaCentred_souslinPair :
     ∃ N : CTM.{u}, (∃ W ∈ N.carrier, IsBinarySouslinTreeIn N.carrier W ∧
@@ -156,34 +187,12 @@ theorem exists_ctm_sigmaCentred_souslinPair :
       MartinAxiomSigmaCentredIn N.carrier ∧ ¬ CHIn N.carrier ∧
       ¬ TowerNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier := by
   obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hP⟩ := exists_forces_sigmaCentred M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hMA : b3MAaleph1SigmaCentred N :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
-  have hB : ¬ BoundingNumberEqAleph1In N :=
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
-  have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hSCN := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  refine ⟨M.extend P hG, ⟨W, hs hW, fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT,
-      fun K _ hK h1 hT ↦ hN K (hs.trans hK) (h1.trans (ccc_aleph1In_eq M P hccc hG)) hT⟩,
-    ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-      (powersetIn_mem omega_mem) h1 h2, hSCN, hCH, fun ht ↦ ?_, hB⟩
-  exact not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH ht
-    (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-      (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSCN))
+  obtain ⟨hT, h⟩ := hP G hG
+  have hs := subset_genericExtension P hG.one_mem
+  exact ⟨M.extend P hG, ⟨W, hs hW, hT W hW hWT, fun K _ hK h1 ↦
+    hN K (hs.trans hK) (h1.trans (ccc_aleph1In_eq M P hccc hG))⟩, h⟩
 
 /-- Adding random reals to a model with a Souslin tree coding a pair. -/
 theorem exists_random_souslinPair (M : CTM.{u})

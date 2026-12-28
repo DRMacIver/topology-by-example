@@ -6,14 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
+import TopologyByExample.Forcing.Cichon.FourModels
 import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.RandomExtension.PartitionReading
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Random.AvoidanceDense
+import TopologyByExample.Forcing.Random.AvoidanceMeasure
+import TopologyByExample.Forcing.Random.Complement
+import TopologyByExample.Forcing.Random.ExhaustionSequence
+import TopologyByExample.Forcing.Random.NullAvoidance
+import TopologyByExample.Forcing.Random.Predense
+import TopologyByExample.Forcing.Random.Sierpinski
+import TopologyByExample.Forcing.Random.Uniformity
 
 /-!
 # A sequence of disjoint closed sets chosen by recursion
@@ -27,7 +29,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -114,7 +116,7 @@ theorem exists_stages (hCH : CHIn M) {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M) :
         (PureDelta0.bex 7 ((PureDelta0.subset 0 2).and (PureDelta0.ball 0 (PureDelta0.ball 10
           ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.mem 0 8))))))))).and
       (PureDelta0.ball_ran 1 (PureDelta0.bex 7 (PureDelta0.ball 4
-        ((rnd_pureDelta0_domEq 0 1).imp (PureDelta0.mem 0 2).not))))
+        ((pureDelta0_dom_eq 0 1).imp (PureDelta0.mem 0 2).not))))
     exact (h.toDefinable3 (M := M) [E, 𝒜, rndBinSeqs, ZFSet.omega]
       (by simp [hE, h𝒜, hB, hW])).of_iff fun _ _ ↦ Iff.rfl
   let R (α f K : ZFSet.{u}) := Q α f K ∨ K = ∅ ∧ ¬ ∃ K' ∈ W, Q α f K'

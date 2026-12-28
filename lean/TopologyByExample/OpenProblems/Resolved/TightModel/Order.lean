@@ -5,9 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Finite
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Restrictions
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Rows
 public import TopologyByExample.OpenProblems.Resolved.TightModel.RuleTable
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # The forcing for one family of branch bounds
@@ -45,11 +47,11 @@ def table : Table V where
   T := B.T
   tree := B.tree
   X := B.X
-  U := b3FinSubsetsIn V B.T
+  U := finSubsetsIn V B.T
   rules := B.rules
   tag := B.tag
   points := B.points
-  supports := b3FinSubsetsIn_mem B.tree
+  supports := finSubsetsIn_mem B.tree
   tests := B.rules_mem
   data := pair_mem B.tree (pair_mem (powersetIn_mem B.points) (pair_mem B.rules_mem B.graph))
   small := fun _ p ↦ B.Small p
@@ -61,38 +63,38 @@ abbrev poset := B.table.forcing.poset
 
 /-- The restrictions used during fusion at height δ. -/
 def masks (δ : ZFSet.{u}) :=
-  ZFSet.sep (fun z ↦ ∃ w ∈ b3FinSubsetsIn V (level B.T δ),
-    ∃ e ∈ b3FinSubsetsIn V δ, B.IsMask w e z) (powersetIn V B.X)
+  ZFSet.sep (fun z ↦ ∃ w ∈ finSubsetsIn V (level B.T δ),
+    ∃ e ∈ finSubsetsIn V δ, B.IsMask w e z) (powersetIn V B.X)
 
 /-- The family of restrictions is internal. -/
 theorem masks_mem (hδ : δ ∈ aleph1In V) : B.masks δ ∈ V := by
-  have h₁ := b3FinSubsetsIn_mem (level_mem B.tree hδ)
-  have h₂ := b3FinSubsetsIn_mem (trans aleph1In_mem hδ)
+  have h₁ := finSubsetsIn_mem (level_mem B.tree hδ)
+  have h₂ := finSubsetsIn_mem (trans aleph1In_mem hδ)
   exact sep_mem_of_definable (by zfdef [B.mask_def]) (powersetIn_mem B.points)
 
 /-- Every restriction has a finite representation. -/
 theorem of_masks (hz : z ∈ B.masks δ) :
-    ∃ w ∈ b3FinSubsetsIn V (level B.T δ), ∃ e ∈ b3FinSubsetsIn V δ, z = B.mask w e := by
+    ∃ w ∈ finSubsetsIn V (level B.T δ), ∃ e ∈ finSubsetsIn V δ, z = B.mask w e := by
   obtain ⟨hs, w, hw, e, he, hm⟩ := ZFSet.mem_sep.mp hz
   exact ⟨w, hw, e, he, (B.mask_iff ((mem_powersetIn B.points).mp hs).2).mp hm⟩
 
 /-- Every finite restriction is available. -/
-theorem mask_in (hδ : δ ∈ aleph1In V) (hw : w ∈ b3FinSubsetsIn V (level B.T δ))
-    (he : e ∈ b3FinSubsetsIn V δ) : B.mask w e ∈ B.masks δ := by
-  have hm := B.mask_mem (trans (b3FinSubsetsIn_mem (level_mem B.tree hδ)) hw)
-    (trans (b3FinSubsetsIn_mem (trans aleph1In_mem hδ)) he)
+theorem mask_in (hδ : δ ∈ aleph1In V) (hw : w ∈ finSubsetsIn V (level B.T δ))
+    (he : e ∈ finSubsetsIn V δ) : B.mask w e ∈ B.masks δ := by
+  have hm := B.mask_mem (trans (finSubsetsIn_mem (level_mem B.tree hδ)) hw)
+    (trans (finSubsetsIn_mem (trans aleph1In_mem hδ)) he)
   exact ZFSet.mem_sep.mpr ⟨(mem_powersetIn B.points).mpr ⟨hm, B.mask_sub⟩,
     _, hw, _, he, (B.mask_iff B.mask_sub).mpr rfl⟩
 
 /-- Only countably many restrictions occur at one height. -/
 theorem masks_count (hδ : δ ∈ aleph1In V) : IsCountableIn V (B.masks δ) := by
-  let W := b3FinSubsetsIn V (level B.T δ)
-  let F := b3FinSubsetsIn V δ
-  have hw : W ∈ V := b3FinSubsetsIn_mem (level_mem B.tree hδ)
-  have hf : F ∈ V := b3FinSubsetsIn_mem (trans aleph1In_mem hδ)
-  have hc : IsCountableIn V W := isCountableIn_nsvFinSubsetsIn (level_mem B.tree hδ)
+  let W := finSubsetsIn V (level B.T δ)
+  let F := finSubsetsIn V δ
+  have hw : W ∈ V := finSubsetsIn_mem (level_mem B.tree hδ)
+  have hf : F ∈ V := finSubsetsIn_mem (trans aleph1In_mem hδ)
+  have hc : IsCountableIn V W := isCountableIn_finSubsetsIn (level_mem B.tree hδ)
     (level_count B.tree B.souslin hδ)
-  have hd : IsCountableIn V F := isCountableIn_nsvFinSubsetsIn (trans aleph1In_mem hδ)
+  have hd : IsCountableIn V F := isCountableIn_finSubsetsIn (trans aleph1In_mem hδ)
     (isCountableIn_of_mem_aleph1In hδ)
   let P (x z : ZFSet.{u}) := ∃ w ∈ W, ∃ e ∈ F, x = ZFSet.pair w e ∧
     z ∈ powersetIn V B.X ∧ B.IsMask w e z
@@ -115,7 +117,7 @@ theorem masks_count (hδ : δ ∈ aleph1In V) : IsCountableIn V (B.masks δ) := 
     w, h₁, e, h₂, rfl, hs, h⟩
 
 /-- The empty restriction is admissible. -/
-theorem empty_fin {A : ZFSet.{u}} (hA : A ∈ V) : ∅ ∈ b3FinSubsetsIn V A :=
+theorem empty_fin {A : ZFSet.{u}} (hA : A ∈ V) : ∅ ∈ finSubsetsIn V A :=
   (mem_finSubsetsIn_iff hA).mpr ⟨ZFSet.empty_subset _,
     Set.finite_empty.subset fun x hx ↦ (ZFSet.notMem_empty x hx).elim⟩
 

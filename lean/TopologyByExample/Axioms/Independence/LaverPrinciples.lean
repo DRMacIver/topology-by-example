@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.LaverPrinciplesSentence
 public import TopologyByExample.Forcing.LaverHitting.Model
+public import TopologyByExample.Forcing.Principles.SmallHitting
 
 /-!
 # Independence of the joint Laver principles

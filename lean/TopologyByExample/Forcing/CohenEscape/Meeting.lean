@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Definability.PurePairs
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # A definable set of successful Cohen conditions
@@ -42,7 +44,7 @@ def Success (w z o U F H a N π ξ q : ZFSet.{u}) : Prop :=
     (∀ i ∈ s, Seen H i q) ∧ ∃ l ∈ w, k ∈ l ∧
       Written w π ξ n l o q ∧ ∀ r ∈ l, Written w π ξ n r z q
 
-private theorem record_pair_mem (a n k s A F : ℕ) :
+theorem record_pair_mem (a n k s A F : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       ZFSet.pair (ZFSet.pair (ρ a) (ZFSet.pair (ρ n) (ZFSet.pair (ρ k) (ρ s)))) (ρ A) ∈ ρ F) := by
   refine (PureDelta0.bex_pair_mem F ((PureDelta0.eq 0 (A + 2)).and

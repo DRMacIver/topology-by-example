@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Pic
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Evaluate
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Lookup
 
 /-!

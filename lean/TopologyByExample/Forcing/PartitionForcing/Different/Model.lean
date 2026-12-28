@@ -5,22 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Different.PowerSet
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 public import TopologyByExample.Forcing.PartitionForcing.Model
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.ProperIteration.Continuum
+import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ProperModels.Bounded
-import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # A model with `𝔡 = ℵ₁ < non(ℳ)` in which Cantor space has no partition into `ℵ₁` closed sets
@@ -36,7 +28,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -48,31 +40,17 @@ namespace PartitionForcing.Different
 
 variable {M : CTM.{u}} {b : ZFSet.{u}} (hb : b ∈ M.carrier)
 
-/-- Over every poset, the iterand of the iteration `spec` is the forcing for the family given by
-the bookkeeping. -/
-theorem eval_eq_stagePoset {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
-    (ho : P.one = ∅) (Q : ForcedPosetData M P) (h₁ : Q.qP = (spec M hb).stageQP β P.P P.le)
-    (h₂ : Q.qLe = (spec M hb).stageQle β P.P P.le)
-    (h₃ : Q.qOne = (spec M hb).stageQone β P.P P.le) {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
-    Q.eval hK = stagePoset M P hK hb hβ := by
-  refine BoundedPoset.poset_ext ?_ ?_ ?_
-  · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK hb hβ)
-  · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK hb hβ)
-  · exact (Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _)
-
 /-- The iterands with thin trees are finitely decisive. -/
 theorem supplies_thin_finitelyDecisive :
-    Supplies (spec M hb) fun N Q ↦ FinitelyDecisive N.carrier Q := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [eval_eq_stagePoset hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact thinPoset_finitelyDecisive _ _
+    Supplies (spec M hb) fun N Q ↦ FinitelyDecisive N.carrier Q :=
+  (thinDescribed M.carrier).supplies_spec hb fun _ hN _ _ hc hg ↦
+    thinPoset_finitelyDecisive (hN aleph1In_mem) (decode_mem (hN aleph1In_mem) hc hg)
 
 /-- The iterands with thin trees satisfy the isomorphism condition. -/
-theorem supplies_thin_isPicIn : Supplies (spec M hb) fun N Q ↦ IsPicIn N.carrier Q := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [eval_eq_stagePoset hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact isPicIn_of_finSeqs (thinPoset_finitelyDecisive _ _).isProper
-    fun T hT _ hx ↦ rndBinSeqs_subset_finSeqs ((thinPoset_mem.mp hT).subset hx)
+theorem supplies_thin_isPicIn : Supplies (spec M hb) fun N Q ↦ IsPicIn N.carrier Q :=
+  (thinDescribed M.carrier).supplies_spec hb fun _ hN _ _ hc hg ↦ isPicIn_of_finSeqs
+    (thinPoset_finitelyDecisive (hN aleph1In_mem) (decode_mem (hN aleph1In_mem) hc hg)).isProper
+      ((thinDescribed M.carrier).poset_subset _ hN hc hg)
 
 /-- The stages at which the bookkeeping gives a nonempty set. -/
 noncomputable def busy (M : CTM.{u}) (b : ZFSet.{u}) : ZFSet.{u} :=
@@ -108,19 +86,14 @@ theorem mixed_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : Supplies (spec M hb) Φ) (h' : Supplies (wideSpec M aleph2In_mem isOrdinal_aleph2In) Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (mixed hb) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (mixed hb) hγ).eval hK) := by
-  by_cases hs : γ ∈ busy M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (mixed hb) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- The conditions of the mixed iteration are small. -/
 theorem small_mixed (hCH : CHIn M.carrier) :
-    (csIterPoset M (mixed hb) (ZFSet.mem_insert _ _)).P ⊆ Small M.carrier := by
-  refine small_conditions_of_stage _ ((allPic_mixed hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ busy M b
-  · simp only [mixed, mix, ite_eq_left h]
-    exact fun _ ↦ small_niceName hcc hs
-  · simp only [mixed, mix, ite_eq_right h]
-    exact niceN_small hcc hs (checkN_mem base_mem) checkN_base_small.1 checkN_base_small.2
+    (csIterPoset M (mixed hb) (ZFSet.mem_insert _ _)).P ⊆ Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((allPic_mixed hb).aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ Iterand.small_niceName) (wideBounded M _).spec_small) _ _
 
 /-- **The mixed iteration.** Over a model of GCH, the last model has the same `ω₁` and satisfies
 `𝔡 = ℵ₁ < non(ℳ)` and `2^ℵ₁ = 𝔠 = ℵ₂`, point-countable families of closed sets omit points, and all
@@ -151,10 +124,7 @@ theorem mixed_spec (hGCH : GCHIn M.carrier)
   have ha : Avoiding (M.extend _ hG).carrier := by
     refine avoiding_of_stages hb hprop hcc hPs (fun β hβ he K hK ↦ ?_) hbf hbs hG
     have hs : β ∈ busy M b := mem_busy.mpr ⟨hβ, he⟩
-    refine eval_eq_stagePoset hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by simp only [mixed, mix, ite_eq_left hs]; rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by simp only [mixed, mix, ite_eq_left hs]; rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by simp only [mixed, mix, ite_eq_left hs]; rfl)
+    exact (thinDescribed M.carrier).eval_of_sameStage hb (.mix_left _ hs) hβ hK
   have h2 := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
     aleph1In_mem ha.not_ch
   refine ⟨h1, fun T hT hTS ↦ ?_, ha, ⟨h2, hAll.continuum_le hCH hG⟩,

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Prune
 public import TopologyByExample.Forcing.PointKept.Cover
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.PointKept.Prune
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
@@ -174,9 +173,6 @@ structure ReadsSeq (𝒩 : Set (Set ℕ)) (l : ℕ → ℕ) (O : ℕ → List �
 variable {𝒩 : Set (Set ℕ)} {l : ℕ → ℕ} {Os : ℕ → List ℕ → Finset ℕ}
   {Rs : ℕ → ℕ → List ℕ → Set Str} {es ws : ℕ → ℕ → ℕ}
 
-/-- Powers are primitive recursive. -/
-theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 /-- Sequences of possible labels are arithmetical. -/
 theorem ar_full (h𝒩 : ArithClosed 𝒩) : Ar 𝒩 Full := by
   have h : Primrec labels := Primrec.nat_iff.mpr primrec_labels
@@ -202,7 +198,7 @@ theorem ReadsSeq.ar_heavy (h : ReadsSeq 𝒩 l Os Rs es ws) (h𝒩 : ArithClosed
   have : Ar 𝒩 fun p : ℕ × ℕ × ℕ × Str ↦ ∃ (u : List ℕ) (v : ℕ), Full u ∧ u.length ≤ p.2.1 + 1 ∧
       E ((p.1, p.2.2.1), v) ∧
         M ((p.1, p.2.2.1, p.2.2.2), (1, 2 ^ (Num.k p.2.1).sqrt), v - u.length, u) := by
-    arith h𝒩 [hE, hM, hF, primrec_pow, hk, Primrec.nat_sqrt]
+    arith h𝒩 [hE, hM, hF, CreatureQSet.Num.primrec_pow, hk, Primrec.nat_sqrt]
   refine this.of_iff fun p ↦ exists_congr fun u ↦ ?_
   simp only [← hEe, ← hMm, mass]
   constructor

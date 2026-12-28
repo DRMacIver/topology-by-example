@@ -6,9 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Continuum
 public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Continuum
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Stages
 
 /-!
 # Late dominating and unsplit reals with common labels

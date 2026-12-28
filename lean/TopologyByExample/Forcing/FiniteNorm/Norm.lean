@@ -124,7 +124,7 @@ theorem Nor.test {α β : Type*} [DecidableEq α] [DecidableEq β] (h : Nor (m +
     code_inj (hsub hx) (hsub hy) hxy
   rw [he, Finset.card_image_of_injOn hinj]
 
-private theorem card_image_pi_le {ι : Type*} [Fintype ι] [DecidableEq (ι → ℕ)]
+theorem card_image_pi_le {ι : Type*} [Fintype ι] [DecidableEq (ι → ℕ)]
     (N : Finset (Finset ℕ)) {X : ℕ} (g : Finset ℕ → ι → ℕ) (hg : ∀ z i, g z i < X) :
     (N.image g).card ≤ X ^ Fintype.card ι := by
   classical

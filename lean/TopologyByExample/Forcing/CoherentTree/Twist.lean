@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
@@ -24,7 +23,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -32,23 +31,8 @@ namespace TopologyByExample.Forcing.CoherentTree
 
 open TransitiveModel
 
-/-- A poset of a model, considered in a larger model. -/
-@[expose] def _root_.TopologyByExample.Forcing.ForcingPoset.lift {M N : Set ZFSet.{u}}
-    [TransitiveModel M] [TransitiveModel N] (T : ForcingPoset M) (h : M ⊆ N) : ForcingPoset N where
-  P := T.P
-  le := T.le
-  one := T.one
-  P_mem := h T.P_mem
-  le_mem := h T.le_mem
-  one_mem := h T.one_mem
-  one_mem_P := T.one_mem_P
-  le_subset := T.le_subset
-  le_refl := T.le_refl
-  le_trans := T.le_trans
-  le_one := T.le_one
-
 /-- The relation `R` on `W` has no uncountable antichain in `N`. -/
-@[expose] def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
+def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
   ∀ A ∈ N, A ⊆ W → (∀ ξ ∈ A, ∀ η ∈ A, ξ ≠ η → ∀ ζ ∈ W,
     ¬ (ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)) → IsCountableIn N A
 
@@ -166,8 +150,8 @@ theorem exists_isCode (T : ForcingPoset M) (hT : HasInjectionIn M T.P (aleph1In 
     ∃ θ Λ f g, IsCode T θ Λ f g := by
   have h1 := aleph1In_mem (M := M)
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M := omega_subset_aleph1In ZFSet.omega_zero
-  let P := b3ProdPoset (fullPoset (aleph1In M) h1 h0) T
-  obtain ⟨θ, hθ, hf, he, hs⟩ := b3_transfer_sc_surj P (hasInjectionIn_trans
+  let P := prodPoset (fullPoset (aleph1In M) h1 h0) T
+  obtain ⟨θ, hθ, hf, he, hs⟩ := transfer_sc_surj P (hasInjectionIn_trans
     (prod_mem h1 T.P_mem) (prod_mem h1 h1) h1
     (hasInjectionIn_prod_map h1 T.P_mem h1 h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h) hT)
     (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In))
@@ -266,7 +250,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N) {Q : ForcingPos
   {R φ : ZFSet.{u}}
 
 private theorem exists_map (hφ : φ ∈ N) (hf : ZFSet.IsFunc (aleph1In M) Q.P φ) :
-    ∃ Φ ∈ N, ZFSet.IsFunc (aleph1In M) (b3ProdPoset Q (T.lift hMN)).P Φ ∧
+    ∃ Φ ∈ N, ZFSet.IsFunc (aleph1In M) (prodPoset Q (T.lift hMN)).P Φ ∧
       ∀ ξ ∈ aleph1In M, ∀ x, ZFSet.pair ξ x ∈ Φ ↔ x = ZFSet.pair (apply φ (f ξ)) (g ξ) := by
   have h1 := hMN (aleph1In_mem (M := M))
   have hT := hMN T.P_mem
@@ -310,14 +294,14 @@ include hφ hf hs hR
 
 /-- If the product of `Q` and `T` is ccc, and `R` is isomorphic to `Q`, then the twist of `R` has
 no uncountable antichain. -/
-theorem relThin_twistRel (h : HasCCC N (b3ProdPoset Q (T.lift hMN))) :
+theorem relThin_twistRel (h : HasCCC N (prodPoset Q (T.lift hMN))) :
     RelThin N (aleph1In M) (twistRel (aleph1In M) Λ R) := by
   obtain ⟨Φ, hΦ, hΦf, hv⟩ := hC.exists_map hMN hφ hf
   refine relThin_of_thinIn (fun A hA hAP ha ↦ h A hA ⟨hAP, ha⟩) (ForcingPoset.P_mem _) hΦ hΦf ?_
   intro ξ hξ η hη p q hp hq hc
   obtain rfl := (hv ξ hξ p).mp hp
   obtain rfl := (hv η hη q).mp hq
-  obtain ⟨⟨r, hr, h1, h2⟩, t, ht, h3, h4⟩ := (b3ProdPoset_compat_iff
+  obtain ⟨⟨r, hr, h1, h2⟩, t, ht, h3, h4⟩ := (prodPoset_compat_iff
     (apply_mem_codomain hf (hC.fst ξ hξ)) (hC.snd ξ hξ) (apply_mem_codomain hf (hC.fst η hη))
       (hC.snd η hη)).mp hc
   obtain ⟨a, ha, rfl⟩ := hs r hr
@@ -328,9 +312,9 @@ theorem relThin_twistRel (h : HasCCC N (b3ProdPoset Q (T.lift hMN))) :
 /-- If the twist of `R` has no uncountable antichain, and `R` is isomorphic to `Q`, then the
 product of `Q` and `T` is ccc. -/
 theorem prod_hasCCC (h : RelThin N (aleph1In M) (twistRel (aleph1In M) Λ R)) :
-    HasCCC N (b3ProdPoset Q (T.lift hMN)) := by
+    HasCCC N (prodPoset Q (T.lift hMN)) := by
   obtain ⟨Φ, hΦ, hΦf, hv⟩ := hC.exists_map hMN hφ hf
-  have := thinIn_of_relThin (Q := b3ProdPoset Q (T.lift hMN)) h (hMN aleph1In_mem) hΦ hΦf
+  have := thinIn_of_relThin (Q := prodPoset Q (T.lift hMN)) h (hMN aleph1In_mem) hΦ hΦf
     (fun x hx ↦ ?_) fun ζ hζ ξ hξ η hη p q hp hq h1 h2 ↦ ?_
   · exact fun A hA ha ↦ this A hA ha.1 ha.2
   · obtain ⟨q, hq, s, hs', rfl⟩ := ZFSet.mem_prod.mp hx
@@ -342,7 +326,7 @@ theorem prod_hasCCC (h : RelThin N (aleph1In M) (twistRel (aleph1In M) Λ R)) :
     have h1 := (hC.mem_twistRel hζ hξ).mp h1
     have h2 := (hC.mem_twistRel hζ hη).mp h2
     have ha := hC.fst ζ hζ
-    exact (b3ProdPoset_compat_iff (apply_mem_codomain hf (hC.fst ξ hξ)) (hC.snd ξ hξ)
+    exact (prodPoset_compat_iff (apply_mem_codomain hf (hC.fst ξ hξ)) (hC.snd ξ hξ)
       (apply_mem_codomain hf (hC.fst η hη)) (hC.snd η hη)).mpr
       ⟨⟨_, apply_mem_codomain hf ha, (hR _ ha _ (hC.fst ξ hξ)).mp h1.1,
         (hR _ ha _ (hC.fst η hη)).mp h2.1⟩, g ζ, hC.snd ζ hζ, h1.2, h2.2⟩

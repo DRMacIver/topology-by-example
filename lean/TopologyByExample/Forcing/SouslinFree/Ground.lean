@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Catching sequences under the continuum hypothesis
@@ -143,13 +141,19 @@ theorem exists_catches_cones (hCH : CHIn N) :
   obtain ⟨ξ, hξ, hβξ⟩ := hu β hβ
   exact ZFSet.mem_asymm hβξ (hb ξ hξ)
 
+/-- The stages do not change the first uncountable cardinal. -/
+theorem Book.aleph1_stage {M : CTM.{u}} (B : Book M) {α : ZFSet.{u}} (hα : B.Index α)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset hα) K) :
+    aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
+  ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hK
+
 /-- The continuum hypothesis holds in the extensions by all stages before `ω₂`. -/
 theorem Book.chIn_stage {M : CTM.{u}} (B : Book M) (hCH : CHIn M.carrier) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K) : CHIn (M.extend _ hK).carrier := by
   have hccc := fsIter_hasCCC M B.mem B.func β (B.index_lt hβ)
-  have h := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hβ) hK
+  have h := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hβ) hK
   unfold CHIn
   rwa [ccc_aleph1In_eq M _ hccc hK]
 

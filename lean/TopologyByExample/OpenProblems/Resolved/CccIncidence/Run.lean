@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 
+public import TopologyByExample.Forcing.TreePoset.Fusion
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Caps
 
 /-!

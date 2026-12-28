@@ -6,8 +6,9 @@ Authors: Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Pic
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Pic
 
 /-!
 # Forcings with a test attached to each entry

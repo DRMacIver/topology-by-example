@@ -5,16 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.PartitionQSet.Limit
 public import TopologyByExample.Forcing.PartitionQSet.Start
 public import TopologyByExample.Forcing.PartitionTight.Submodel
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The coding forcing preserves the lines
 
-This is the one-step preservation theorem for the forcing which codes a set by a tower.
+Consider a forcing whose conditions are partial functions with a requirement on each row of an
+almost disjoint family. This is the one-step preservation theorem for such a forcing. It applies to
+the forcing which codes a set by a tower.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +29,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
-  ProperIteration
 open LaverHitting (positive truth_positive positive_submodel)
 
 variable {M : CTM.{u}} {θ N C Ω B A e Y X : ZFSet.{u}} {G : Set ZFSet.{u}} {ℓ : Line.{u}}
@@ -86,38 +87,38 @@ theorem exists_common {u : ℕ → Node} {n₀ m c : ℕ} (h : ∀ k, n₀ ≤ k
 section Generic
 
 variable {q : ZFSet.{u}} {D T l r : ℕ → ZFSet.{u}} {v : ℕ → Node} {K a H : ℕ → ZFSet.{u}}
-  {E : ℕ → List ℕ} {hA : A ∈ M.carrier} {hB : B ∈ M.carrier} {he : e ∈ M.carrier}
-  {hY : Y ∈ M.carrier}
+  {E : ℕ → List ℕ} {Q : ForcingPoset M.carrier} {W : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Generic sets containing a condition have members below it which are defined on a given finite
 set. -/
-theorem exists_full_mem (S : Setting M.carrier B A e Y)
-    (hG : IsGeneric (codePoset M.carrier aleph1In_mem hB hA he hY) G) (hq : q ∈ G) (F : List ℕ) :
-    ∃ s ∈ G, s ∈ Cnd M.carrier B A e Y ∧ s ⊆ q ∧ Full e s F := by
+theorem exists_full_mem (S : RowCoding M.carrier B A e Q.P W)
+    (hle : ∀ a ∈ Q.P, ∀ b ∈ Q.P, Q.Le a b ↔ a ⊆ b) (hG : IsGeneric Q G) (hq : q ∈ G) (F : List ℕ) :
+    ∃ s ∈ G, s ∈ Q.P ∧ s ⊆ q ∧ Full e s F := by
   have h1 := definable_free S.meme
   have h2 : setOf.{u} F ∈ M.carrier := setOf_mem F
   obtain ⟨s, hs, h3, h4⟩ := hG.meets_definable_denseBelow hq
     (Q := fun s ↦ ∀ k ∈ setOf.{u} F, ¬ Free e s k) (by zfdef [h1]) fun s hs _ ↦ by
       obtain ⟨t, ht, hts, h⟩ := exists_full S hs F
-      exact ⟨t, ht, codePoset_le.mpr ⟨ht, hs, hts⟩, forall_setOf.mpr h⟩
-  exact ⟨s, hs, hG.subset hs, (codePoset_le.mp h4).2.2, forall_setOf.mp h3⟩
+      exact ⟨t, ht, (hle t ht s hs).mpr hts, forall_setOf.mpr h⟩
+  exact ⟨s, hs, hG.subset hs, (hle s (hG.subset hs) q (hG.subset hq)).mp h4, forall_setOf.mp h3⟩
 
 namespace Run
 
-variable (R : Run M.carrier C Ω B A e Y N ℓ D T l r v K a H E q)
-  (hG : IsGeneric (codePoset M.carrier aleph1In_mem hB hA he hY) G) (hqG : q ∈ G)
+variable (R : Run M.carrier C Ω Q.P Q.le A e N ℓ D T l r v K a H E q)
+  (hG : IsGeneric Q G) (hqG : q ∈ G)
 
 include R hG hqG
 
 /-- The tables of the tasks give trees which meet the line. -/
-theorem meets_task (S : Setting M.carrier B A e Y) (n : ℕ) :
+theorem meets_task (S : RowCoding M.carrier B A e Q.P W)
+    (hle : ∀ a ∈ Q.P, ∀ b ∈ Q.P, Q.Le a b ↔ a ⊆ b) (n : ℕ) :
     ∃ t, Meets C ℓ (genTree G (T n)) t := by
   obtain ⟨c, hc⟩ := (R.next n).treat.root
   have h1 (k : ℕ) : ∃ u, n + 1 ≤ k → Under (v (n + 1)).length u (v k) ∧
       encode (u.take (v (n + 1)).length) ≤ c ∧ u ∈ genTree G (T n) := by
     by_cases hk : n + 1 ≤ k
     · obtain ⟨k, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-      obtain ⟨s, hs, hsP, hsq, hf⟩ := exists_full_mem S hG hqG (E (k + 1))
+      obtain ⟨s, hs, hsP, hsq, hf⟩ := exists_full_mem S hle hG hqG (E (k + 1))
       obtain ⟨u, h2, h3, h4⟩ := hc s hsP _ (R.table_anti hk (R.pair_mem hsP hsq hf))
       exact ⟨u, fun _ ↦ ⟨h2, h3, s, hs, h4⟩⟩
     · exact ⟨[], fun h ↦ (hk h).elim⟩
@@ -135,11 +136,12 @@ theorem meets_task (S : Setting M.carrier B A e Y) (n : ℕ) :
   exact h5.under h2 le_rfl
 
 /-- The tree of the first table meets the line. -/
-theorem meets_start (S : Setting M.carrier B A e Y) {T₀ : ZFSet.{u}} {w : Node} {c : ℕ}
-    (hw : v 0 = w) (hK : K 0 = shade (Cnd M.carrier B A e Y) T₀ w w.length c) :
+theorem meets_start (S : RowCoding M.carrier B A e Q.P W)
+    (hle : ∀ a ∈ Q.P, ∀ b ∈ Q.P, Q.Le a b ↔ a ⊆ b) {T₀ : ZFSet.{u}} {w : Node} {c : ℕ}
+    (hw : v 0 = w) (hK : K 0 = shade Q.P T₀ w w.length c) :
     Meets C ℓ (genTree G T₀) w := by
   intro j
-  obtain ⟨s, hs, hsP, hsq, hf⟩ := exists_full_mem S hG hqG (E (j + 1))
+  obtain ⟨s, hs, hsP, hsq, hf⟩ := exists_full_mem S hle hG hqG (E (j + 1))
   have h1 := R.table_anti (Nat.zero_le (j + 1)) (R.pair_mem hsP hsq hf)
   rw [hK] at h1
   obtain ⟨-, u, h2, h3, -, h4⟩ := mem_shade.mp h1
@@ -180,6 +182,54 @@ theorem preservesLines_of_single {Q : ForcingPoset M.carrier} (h : ∀ p ∈ Q.P
   · rw [h p hpP] at hm
     exact htree hG T ▸ hm
 
+/-- **One-step preservation.** Suppose that the conditions are partial functions with a requirement
+on each row of `A`, ordered by inclusion. Then the forcing preserves the lines, for submodels which
+contain a parameter for `A`. The requirements need not be parameters. -/
+theorem preservesLines_of_rowCoding {Q : ForcingPoset M.carrier}
+    {W : ZFSet.{u} → ZFSet.{u} → Prop} (S : RowCoding M.carrier B A e Q.P W)
+    (hle : ∀ a ∈ Q.P, ∀ b ∈ Q.P, Q.Le a b ↔ a ⊆ b) (hone : Q.one = rndBinSeqs)
+    (hX : ∀ θ N, ArithModel M.carrier θ N → X ∈ N → A ∈ N ∧ e ∈ N ∧ rndBinSeqs.{u} ∈ N) :
+    PreservesLines M.carrier Q C Ω B X := by
+  intro θ N ℓ h hpow hPN hl hC hΩ hBN hXN hℓ hF p hp hpP T hT w hTt hm
+  obtain ⟨hAN, heN, hr⟩ := hX θ N h hXN
+  have hP : Params N Q.P A e := ⟨hPN, hAN, heN, hr, fun r hr ↦ S.sub_one hr⟩
+  have hmod := h.model
+  have hne := h.nonempty
+  obtain ⟨g, H, hH, hs⟩ := exists_start h hP hle hl hp hpP hT hTt hm
+  obtain ⟨τ, hτ, D, U, l, htask, hτi, hall⟩ := exists_tasks hle h hPN hl hC hΩ
+  obtain ⟨r, v, K, a, G₀, E, hr0, hv0, hK0, hst, hnext, q, hq, hlim⟩ :=
+    exists_run S hle h hP hBN hC hΩ hℓ hF hτ htask hτi hs hH
+  have R : Run M.carrier C Ω Q.P Q.le A e N ℓ D U l r v K a G₀ E q := ⟨htask, hst, hnext, hq, hlim⟩
+  have t₀ := htask 0
+  have hqP : q ∈ Q.P := R.limit_mem S h hℓ fun i hi hi1 ↦ by
+    obtain ⟨n, -, -, hn⟩ := hall _ _ i ⟨t₀.memD, t₀.dense, t₀.memT, t₀.table, t₀.root, hi, hi1⟩
+    exact ⟨n, hn⟩
+  have hqp : q ⊆ p := hr0 ▸ R.sub 0
+  refine ⟨q, (hle q hqP p hpP).mpr hqp, ⟨hqP, fun D' hD' hsub hdense s hs ↦ ?_⟩,
+    fun G hG hqG ↦ ⟨?_, R.meets_start hG hqG S hle hv0 hK0⟩⟩
+  · have hsP := hs.mem_left
+    have hsq := (hle s hsP q hqP).mp hs
+    let D₁ := ZFSet.sep (fun s ↦ ∃ d ∈ D', ∀ z ∈ s, z ∈ d) Q.P
+    have hD₁ : D₁ ∈ N := sep_mem_model hmod hPN (by bdef hne)
+    obtain ⟨n, hn, -, -⟩ := hall D₁ _ _ ⟨hD₁, ⟨ZFSet.sep_subset, fun r hr s hs hsr ↦ by
+      obtain ⟨-, d, hd, h1⟩ := ZFSet.mem_sep.mp hr
+      exact ZFSet.mem_sep.mpr ⟨hs, d, hd, fun z hz ↦ h1 z (hsr hz)⟩, fun r hr _ ↦ by
+        obtain ⟨d, hd, hdr⟩ := hdense r hr
+        exact ⟨d, ZFSet.mem_sep.mpr ⟨hsub hd, d, hd, fun _ h ↦ h⟩, (hle d (hsub hd) r hr).mp hdr⟩⟩,
+          t₀.memT, t₀.table, t₀.root, t₀.meml, t₀.index⟩
+    obtain ⟨d, hd, hdN, s', hs', hss, hsd⟩ := R.generic S h hP ⟨n, hn⟩ hsP hsq
+    obtain ⟨-, d', hd', h1⟩ := ZFSet.mem_sep.mp hd
+    obtain ⟨d', hd'N, h2⟩ := hmod.pick (sep_mem_model hmod hD' (R := fun x ↦ ∀ z ∈ d, z ∈ x)
+      (by bdef hne)) ⟨d', ZFSet.mem_sep.mpr ⟨hd', h1⟩⟩
+    obtain ⟨hd', h2⟩ := ZFSet.mem_sep.mp h2
+    exact ⟨d', ZFSet.mem_inter.mpr ⟨hd', hd'N⟩, s', hs', (hle s' hs' s hsP).mpr hss,
+      (hle s' hs' d' (hsub hd')).mpr fun z hz ↦ h2 z (hsd hz)⟩
+  · refine fast_of_tables h hpow hPN hl (hone ▸ hr) hC hΩ hG fun T hT hfull ↦ ?_
+    obtain ⟨n, -, rfl, -⟩ := hall _ T _ ⟨t₀.memD, t₀.dense, hT, hone ▸ hfull.table, fun s hs ↦ by
+      obtain ⟨s', h1, h2⟩ := hfull.root s hs
+      exact ⟨s', h1.mem_left, (hle s' h1.mem_left s hs).mp h1, h2⟩, t₀.meml, t₀.index⟩
+    exact R.meets_task hG hqG S hle n
+
 /-- **One-step preservation.** The forcing which codes a set by a tower preserves the lines, for
 submodels which contain a parameter for the tower. The coded set need not be a parameter. -/
 theorem preservesLines_codePoset {hB : B ∈ M.carrier} {hA : A ∈ M.carrier} {he : e ∈ M.carrier}
@@ -187,48 +237,9 @@ theorem preservesLines_codePoset {hB : B ∈ M.carrier} {hA : A ∈ M.carrier} {
       A ∈ N ∧ e ∈ N ∧ rndBinSeqs.{u} ∈ N) :
     PreservesLines M.carrier (codePoset M.carrier aleph1In_mem hB hA he hY) C Ω B X := by
   by_cases hset : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A
-  swap
+  · exact preservesLines_of_rowCoding (Setting.coding ⟨hB, hA, he, hY, hset.1, hset.2⟩)
+      (fun a ha b hb ↦ codePoset_le.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨ha, hb, h⟩⟩) rfl hX
   · exact preservesLines_of_single (fun p hp ↦ (mem_codeP.mp hp).2.resolve_right fun h ↦ hset h.1)
       C Ω B X
-  have S : Setting M.carrier B A e Y := ⟨hB, hA, he, hY, hset.1, hset.2⟩
-  intro θ N ℓ h hpow hPN hl hC hΩ hBN hXN hℓ hF p hp hpP T hT w hTt hm
-  obtain ⟨hAN, heN, hr⟩ := hX θ N h hXN
-  have hP : Params N (Cnd M.carrier B A e Y) A e := ⟨hPN, hAN, heN, hr, fun r hr ↦ codeP_subset hr⟩
-  have hmod := h.model
-  have hne := h.nonempty
-  obtain ⟨g, H, hH, hs⟩ := exists_start h hP hl hp hpP hT hTt hm
-  obtain ⟨τ, hτ, D, U, l, htask, hτi, hall⟩ := exists_tasks S h hPN hC hΩ
-  obtain ⟨r, v, K, a, G₀, E, hr0, hv0, hK0, hst, hnext, q, hq, hlim⟩ :=
-    exists_run S h hP hBN hC hΩ hℓ hF hτ htask hτi hs hH
-  have R : Run M.carrier C Ω B A e Y N ℓ D U l r v K a G₀ E q := ⟨htask, hst, hnext, hq, hlim⟩
-  have t₀ := htask 0
-  have hqP : q ∈ Cnd M.carrier B A e Y := R.limit_mem S h hℓ fun i hi hi1 ↦ by
-    obtain ⟨n, -, -, hn⟩ := hall _ _ i ⟨t₀.memD, t₀.dense, t₀.memT, t₀.table, t₀.root, hi, hi1⟩
-    exact ⟨n, hn⟩
-  have hqp : q ⊆ p := hr0 ▸ R.sub 0
-  refine ⟨q, codePoset_le.mpr ⟨hqP, hpP, hqp⟩, ⟨hqP, fun D' hD' hsub hdense s hs ↦ ?_⟩,
-    fun G hG hqG ↦ ⟨?_, R.meets_start hG hqG S hv0 hK0⟩⟩
-  · obtain ⟨hsP, -, hsq⟩ := codePoset_le.mp hs
-    let D₁ := ZFSet.sep (fun s ↦ ∃ d ∈ D', ∀ z ∈ s, z ∈ d) (Cnd M.carrier B A e Y)
-    have hD₁ : D₁ ∈ N := sep_mem_model hmod hPN (by bdef hne)
-    obtain ⟨n, hn, -, -⟩ := hall D₁ _ _ ⟨hD₁, ⟨ZFSet.sep_subset, fun r hr s hs hsr ↦ by
-      obtain ⟨-, d, hd, h1⟩ := ZFSet.mem_sep.mp hr
-      exact ZFSet.mem_sep.mpr ⟨hs, d, hd, fun z hz ↦ h1 z (hsr hz)⟩, fun r hr _ ↦ by
-        obtain ⟨d, hd, hdr⟩ := hdense r hr
-        exact ⟨d, ZFSet.mem_sep.mpr ⟨hsub hd, d, hd, fun _ h ↦ h⟩, (codePoset_le.mp hdr).2.2⟩⟩,
-          t₀.memT, t₀.table, t₀.root, t₀.meml, t₀.index⟩
-    obtain ⟨d, hd, hdN, s', hs', hss, hsd⟩ := R.generic S h hP ⟨n, hn⟩ hsP hsq
-    obtain ⟨-, d', hd', h1⟩ := ZFSet.mem_sep.mp hd
-    obtain ⟨d', hd'N, h2⟩ := hmod.pick (sep_mem_model hmod hD' (R := fun x ↦ ∀ z ∈ d, z ∈ x)
-      (by bdef hne)) ⟨d', ZFSet.mem_sep.mpr ⟨hd', h1⟩⟩
-    obtain ⟨hd', h2⟩ := ZFSet.mem_sep.mp h2
-    exact ⟨d', ZFSet.mem_inter.mpr ⟨hd', hd'N⟩, s', hs', codePoset_le.mpr ⟨hs', hsP, hss⟩,
-      codePoset_le.mpr ⟨hs', hsub hd', fun z hz ↦ h2 z (hsd hz)⟩⟩
-  · refine fast_of_tables h hpow hPN hl hr hC hΩ hG fun T hT hfull ↦ ?_
-    obtain ⟨n, -, rfl, -⟩ := hall _ T _ ⟨t₀.memD, t₀.dense, hT, hfull.table, fun s hs ↦ by
-      obtain ⟨s', h1, h2⟩ := hfull.root s hs
-      obtain ⟨h3, -, h4⟩ := codePoset_le.mp h1
-      exact ⟨s', h3, h4, h2⟩, t₀.meml, t₀.index⟩
-    exact R.meets_task hG hqG S n
 
 end TopologyByExample.Forcing.PartitionQSet

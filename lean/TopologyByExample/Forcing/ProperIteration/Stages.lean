@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.ProperIteration.CH
-import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.Iteration.Succ
 
 /-!
 # Small sets appear at earlier stages
@@ -128,24 +127,14 @@ theorem exists_stage_of_subset
   rw [mem_genericSet hK.subset]
   exact ⟨fun h ↦ ⟨csIterP_mono spec (trans h2 hα) (trans h2 hβ) hαβ (hαs hp), h⟩, And.right⟩
 
-variable (hAll : AllPic spec) (hCH : CHIn M.carrier)
+section CHStages
 
-include hAll hCH
+variable (hAll : CHStages spec) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
 
-/-- The `ℵ₂`-chain condition in terms of antichains of size at most `ℵ₁`. -/
-theorem AllPic.aleph2CC : HasAleph2CC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)) :=
-  (hasKappaCC_aleph2In_iff _).mp (csIter_hasAleph2CC spec hCH hAll)
-
-variable (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
-
-/-- The iteration preserves alephs. -/
-theorem AllPic.alephNatIn_eq (n : ℕ) :
-    alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
-  proper_and_aleph2CC_preserves_alephNat M _ (hAll.isProper_stage (ZFSet.mem_insert _ _))
-    (hAll.aleph2CC hCH) hG n
+include hAll
 
 /-- If `2^ℵ₁ > ℵ₂` in the ground model, then this holds in the last model. -/
-theorem AllPic.not_powerset_aleph1_le (h : ¬ HasInjectionIn M.carrier
+theorem CHStages.not_powerset_aleph1_le (h : ¬ HasInjectionIn M.carrier
       (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) :
     ¬ HasInjectionIn (M.extend _ hG).carrier
       (powersetIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier))
@@ -156,8 +145,8 @@ theorem AllPic.not_powerset_aleph1_le (h : ¬ HasInjectionIn M.carrier
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h1N : aleph1In N ∈ N := aleph1In_mem
   have h2N : aleph2In N ∈ N := aleph2In_mem
-  have e1 : aleph1In N = aleph1In M.carrier := hAll.alephNatIn_eq hCH hG 1
-  have e3 : alephNatIn N 3 = alephNatIn M.carrier 3 := hAll.alephNatIn_eq hCH hG 3
+  have e1 : aleph1In N = aleph1In M.carrier := hAll.alephNatIn_eq hG 1
+  have e3 : alephNatIn N 3 = alephNatIn M.carrier 3 := hAll.alephNatIn_eq hG 3
   have hP : powersetIn M.carrier (aleph1In M.carrier) ∈ M.carrier := powersetIn_mem h1
   obtain ⟨f, hf, hfi⟩ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP
     (aleph2In_mem (M := M.carrier)) h
@@ -174,7 +163,7 @@ theorem AllPic.not_powerset_aleph1_le (h : ¬ HasInjectionIn M.carrier
 
 /-- If cofinally many iterands add reals, then the continuum hypothesis fails in the last
 model. -/
-theorem AllPic.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧
+theorem CHStages.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧
       AddsRealAt spec β) : ¬ CHIn (M.extend _ hG).carrier := by
   let N := (M.extend _ hG).carrier
   rintro ⟨e, he, hei⟩
@@ -183,7 +172,7 @@ theorem AllPic.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hwN : ZFSet.omega.{u} ∈ N := omega_mem
   have hs : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have e1 : aleph1In N = aleph1In M.carrier := hAll.alephNatIn_eq hCH hG 1
+  have e1 : aleph1In N = aleph1In M.carrier := hAll.alephNatIn_eq hG 1
   have ha := prod_mem h1 hw
   have hPw : powersetIn N ZFSet.omega ∈ N := powersetIn_mem hwN
   let X := ZFSet.sep (fun z ↦ ∃ ξ ∈ aleph1In M.carrier, ∃ n ∈ ZFSet.omega, z = ZFSet.pair ξ n ∧
@@ -197,7 +186,7 @@ theorem AllPic.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In
     exact sep_mem_of_definable ((hR.toDefinable1 (M := N)
       [aleph1In M.carrier, ZFSet.omega, powersetIn N ZFSet.omega, e]
       (by simp [hs h1, hwN, hPw, he])).of_iff fun _ _ ↦ Iff.rfl) (hs ha)
-  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG ha
+  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset hAll.aleph2CC hG ha
     (hasInjectionIn_trans ha (prod_mem h1 h1) h1
       (hasInjectionIn_prod_map h1 hw h1 h1 (hasInjectionIn_refl h1)
         (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1)))
@@ -229,5 +218,40 @@ theorem AllPic.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In
   rw [hxe]
   exact sep_mem_of_definable (((PureDelta0.pair_mem 1 0 2).toDefinable1 [ξ, X]
     (by simp [hMK (trans h1 hξ1), hXβ])).of_iff fun _ _ ↦ Iff.rfl) omega_mem
+
+end CHStages
+
+section AllPic
+
+variable (hAll : AllPic spec) (hCH : CHIn M.carrier)
+
+include hAll hCH
+
+/-- The `ℵ₂`-chain condition in terms of antichains of size at most `ℵ₁`. -/
+theorem AllPic.aleph2CC : HasAleph2CC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)) :=
+  (hAll.chStages hCH).aleph2CC
+
+variable (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+
+/-- The iteration preserves alephs. -/
+theorem AllPic.alephNatIn_eq (n : ℕ) :
+    alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
+  (hAll.chStages hCH).alephNatIn_eq hG n
+
+/-- If `2^ℵ₁ > ℵ₂` in the ground model, then this holds in the last model. -/
+theorem AllPic.not_powerset_aleph1_le (h : ¬ HasInjectionIn M.carrier
+      (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) :
+    ¬ HasInjectionIn (M.extend _ hG).carrier
+      (powersetIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier))
+      (aleph2In (M.extend _ hG).carrier) :=
+  (hAll.chStages hCH).not_powerset_aleph1_le hG h
+
+/-- If cofinally many iterands add reals, then the continuum hypothesis fails in the last
+model. -/
+theorem AllPic.not_chIn (hr : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧
+      AddsRealAt spec β) : ¬ CHIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).not_chIn hG hr
+
+end AllPic
 
 end TopologyByExample.Forcing.ProperIteration

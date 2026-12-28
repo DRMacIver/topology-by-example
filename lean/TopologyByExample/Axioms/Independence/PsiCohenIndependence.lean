@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Forcing.PsiCohen.Matrix
+public import TopologyByExample.Forcing.PsiCohen.Principle
 public import TopologyByExample.Spaces.PsiBounds
-public import TopologyByExample.Forcing.PsiCohenBridge
-public import TopologyByExample.Forcing.PsiCohenMatrix
-public import TopologyByExample.Forcing.PsiCohenSyntax
 
 /-!
 # Small λ-sets with a large dominating number

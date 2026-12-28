@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Width
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import TopologyByExample.Forcing.Poset.Inclusion
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Coding a subset of a sparse almost disjoint family
@@ -32,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.BoundedQSet
 
-open TransitiveModel PartitionForcing
+open TransitiveModel
 
 /-- The predicate holds for all but finitely many natural numbers. -/
 def Ev (P : ZFSet.{u} → Prop) : Prop :=
@@ -87,28 +89,6 @@ def IsCoding (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) : Pr
   ∀ i ∈ I, Ev fun k ↦ ZFSet.pair i k ∈ A →
     (y i → ¬Has e T k ∅) ∧ (¬y i → ¬Has e T k (zfNat 1))
 
-/-- The elements of `2`. -/
-theorem mem_two {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b = zfNat 1 := by
-  rw [mem_zfNat_nat_iff]
-  constructor
-  · rintro ⟨m, hm, rfl⟩
-    obtain rfl | rfl : m = 0 ∨ m = 1 := by omega
-    · exact .inl rfl
-    · exact .inr rfl
-  · rintro (rfl | rfl)
-    · exact ⟨0, by omega, rfl⟩
-    · exact ⟨1, by omega, rfl⟩
-
-/-- Zero is an element of `2`. -/
-theorem empty_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := mem_two.mpr (.inl rfl)
-
-/-- One is an element of `2`. -/
-theorem one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 := mem_two.mpr (.inr rfl)
-
-/-- One is not zero. -/
-theorem one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦ absurd (zfNat_injective (a₁ := 1) (a₂ := 0) h)
-  (by omega)
-
 /-- The set representing the partial function whose graph is `h`. -/
 def tree (e : ZFSet.{u}) (h : ZFSet.{u} → ZFSet.{u} → Prop) : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ¬∃ k ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
@@ -159,24 +139,6 @@ theorem subset_of_has (hS : S ⊆ rndBinSeqs) (hT : ∀ s ∈ rndBinSeqs.{u}, s 
   obtain ⟨r, -, -, hr⟩ := he.1 k hk b hb
   exact htS ((hr t ht hte).trans (hr s (hS hs) hse).symm ▸ hs)
 
-/-- A tree is a coding condition if its function is one. -/
-theorem isCoding_tree (he : IsCode e) (h1 : ∀ k ∈ ZFSet.omega, ¬(h k ∅ ∧ h k (zfNat 1)))
-    (h2 : ∃ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ B →
-      ∀ b ∈ zfNat.{u} 2, ¬h (zfNat k) b)
-    (h3 : ∀ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A →
-      (y i → ¬h (zfNat k) ∅) ∧ (¬y i → ¬h (zfNat k) (zfNat 1))) :
-    IsCoding I B A e y (tree e h) := by
-  refine ⟨ZFSet.sep_subset, fun s hs hn ↦ ?_, fun k hk ⟨h₀, h₁⟩ ↦ ?_, ?_, fun i hi ↦ ?_⟩
-  · by_contra h'
-    exact hn (ZFSet.mem_sep.mpr ⟨hs, fun ⟨k, hk, b, hb, hse, _⟩ ↦ h' ⟨k, hk, b, hb, hse⟩⟩)
-  · exact h1 k hk ⟨(has_tree he hk empty_mem_two).mp h₀, (has_tree he hk one_mem_two).mp h₁⟩
-  · obtain ⟨i, hi, h⟩ := h2
-    refine ⟨i, hi, ev_iff.mpr (h.mono fun k hk hkB b hb hh ↦ hk hkB b hb ?_)⟩
-    exact (has_tree he (zfNat_mem_omega k) hb).mp hh
-  · refine ev_iff.mpr ((h3 i hi).mono fun k hk hkA ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) empty_mem_two, has_tree he (zfNat_mem_omega k) one_mem_two]
-    exact hk hkA
-
 /-- The values of the function represented by a tree are definable. -/
 theorem definable_has (he : e ∈ V) : Definable3 V (Has e) := by
   have hB := rndBinSeqs_mem (M := V)
@@ -212,10 +174,6 @@ def IsCond (V : Set ZFSet.{u}) (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T
 def codeP (V : Set ZFSet.{u}) [TransitiveModel V] (I B A e Y : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (IsCond V I B A e (· ∈ Y)) (powersetIn V rndBinSeqs.{u})
 
-/-- The order of the forcing is inclusion. -/
-def codeLe (V : Set ZFSet.{u}) [TransitiveModel V] (I B A e Y : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun S T ↦ S ⊆ T) (codeP V I B A e Y) (codeP V I B A e Y)
-
 section Poset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {I B A e Y S T : ZFSet.{u}}
@@ -237,41 +195,21 @@ theorem codeP_mem (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e ∈ V) (h
   unfold IsCond
   zfdef [h]
 
-/-- The members of the order relation. -/
-theorem pair_mem_codeLe : ZFSet.pair S T ∈ codeLe V I B A e Y ↔
-    S ∈ codeP V I B A e Y ∧ T ∈ codeP V I B A e Y ∧ S ⊆ T := by
-  constructor
-  · intro h
-    obtain ⟨_, h₁, _, h₂, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨h₁, h₂, h⟩
-  · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, h₁, _, h₂, rfl, h⟩
-
 /-- Conditions consist of finite binary sequences. -/
 theorem codeP_subset (h : T ∈ codeP V I B A e Y) : T ⊆ rndBinSeqs.{u} :=
   ((mem_powersetIn rndBinSeqs_mem).mp (ZFSet.mem_sep.mp h).1).2
 
 /-- The forcing which codes the set `Y`. -/
 def codePoset (V : Set ZFSet.{u}) [TransitiveModel V] (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V)
-    (he : e ∈ V) (hY : Y ∈ V) : ForcingPoset V where
-  P := codeP V I B A e Y
-  le := codeLe V I B A e Y
-  one := rndBinSeqs.{u}
-  P_mem := codeP_mem hI hB hA he hY
-  le_mem := pairSep_mem (by zfdef) (codeP_mem hI hB hA he hY) (codeP_mem hI hB hA he hY)
-  one_mem := rndBinSeqs_mem
-  one_mem_P := mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun _ h ↦ pair_mem_codeLe.mpr ⟨h, h, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h k ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_codeLe.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_codeLe.mp k
-    exact pair_mem_codeLe.mpr ⟨hp, hr, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun _ h ↦ pair_mem_codeLe.mpr ⟨h, mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩,
-    codeP_subset h⟩
+    (he : e ∈ V) (hY : Y ∈ V) : ForcingPoset V :=
+  .ofInclusion (codeP_mem hI hB hA he hY) (mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩)
+    fun _ ↦ codeP_subset
+
+/-- The order of the coding forcing. -/
+theorem codePoset_le {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
+    {s t : ZFSet.{u}} : (codePoset V hI hB hA he hY).Le s t ↔
+      s ∈ codeP V I B A e Y ∧ t ∈ codeP V I B A e Y ∧ s ⊆ t :=
+  ForcingPoset.ofInclusion_le
 
 end Poset
 

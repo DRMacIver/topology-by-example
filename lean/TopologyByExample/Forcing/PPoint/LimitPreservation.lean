@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitGenerate
-public import TopologyByExample.Forcing.PPoint.Proper
 import TopologyByExample.Forcing.PPoint.LimitCompare
 import TopologyByExample.Forcing.PPoint.LimitParameters
 

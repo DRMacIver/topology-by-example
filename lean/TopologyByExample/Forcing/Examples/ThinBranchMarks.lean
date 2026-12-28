@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchClosure
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # The generic union of marked sets

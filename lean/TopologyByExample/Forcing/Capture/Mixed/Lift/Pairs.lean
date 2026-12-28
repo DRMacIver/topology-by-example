@@ -1,0 +1,78 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
+
+/-!
+# Projections at a tagged successor
+
+The first coordinate of a pair is a reduction to the preceding cut.
+All representatives with a fixed second coordinate may be strengthened
+at the first coordinate without further requirements.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureLift
+
+open TransitiveModel PPointLimit TreePoset
+open CaptureCuts CaptureThreads CaptureStages
+
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {i p q t u σ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
+
+/-- The tagged presentation of a two-step order. -/
+abbrev Presented {M : CTM.{u}} {P : ForcingPoset M.carrier} (R : ForcedPosetData M P)
+    (i : ZFSet.{u}) := Tags P (target R) i (first R)
+
+/-- The new presentation contains the old order as a complete suborder. -/
+theorem cut (t : Presented R i) (hn : Normal P) : Cut P t.poset :=
+  CaptureStages.cut R t.mem t.fresh hn
+
+/-- In a prefix generic, a pair with first coordinate in the filter has
+a valid second value. -/
+theorem eval_mem (hg : IsGeneric P G) (hp : p ∈ G) (h : ZFSet.pair p σ ∈ twoStepP M P R) :
+    val G σ ∈ (R.eval hg).P := by
+  obtain ⟨-, hs, he⟩ := mem_twoStepP.mp h
+  rw [R.eval_P hg]
+  exact (truth_mem hg (trans R.B_mem hs) R.Q_P_mem (R.B_names _ hs) R.Q_P_name).mpr
+    ⟨_, hp, he⟩
+
+/-- The pair extends the embedding of its first coordinate. -/
+theorem below_first (h : ZFSet.pair p σ ∈ twoStepP M P R) :
+    (twoStepPoset M P R).Le (ZFSet.pair p σ) (first R p) := by
+  obtain ⟨hp, hs, -⟩ := mem_twoStepP.mp h
+  refine twoStepPoset_le_iff.mpr ⟨h, pair_one_mem_twoStepP hp, .refl hp, ?_⟩
+  rw [forcesMem_iff_forall_generic M P hp (opairName_mem P.one_mem
+    (trans R.B_mem hs) R.Q_one_mem) R.Q_le_mem
+    (isName_opairName P.one_mem_P (R.B_names _ hs) R.Q_one_name) R.Q_le_name]
+  intro G hg hp
+  rw [val_opairName hg.one_mem, ← R.eval_le hg, ← R.eval_one hg]
+  exact (R.eval hg).le_one _ (eval_mem hg hp h)
+
+/-- A tagged point is below its first coordinate. -/
+theorem tag_below (t : Presented R i) (h : ZFSet.pair p σ ∈ twoStepP M P R) :
+    t.poset.Le (ZFSet.pair i (ZFSet.pair p σ)) p := by
+  have hp := (mem_twoStepP.mp h).1
+  exact t.tag_le (t.old hp) (by rw [t.read_old hp]; exact sat_le.mpr (below (below_first h)))
+
+/-- The first coordinate is a reduction of the tagged pair. -/
+theorem reduction (t : Presented R i) (h : ZFSet.pair p σ ∈ twoStepP M P R) :
+    p ∈ shadow P t.poset (ZFSet.pair i (ZFSet.pair p σ)) := by
+  refine mem_shadow.mpr ⟨(mem_twoStepP.mp h).1, fun q hq hl ↦ ?_⟩
+  have he := TwoStep.strengthen h hl
+  exact ⟨_, t.tag he.mem_left, tag_below t he.mem_left,
+    t.tag_le (t.tag h) (by rw [t.read_new h]; exact sat_le.mpr (below he))⟩
+
+end TopologyByExample.Forcing.CaptureLift

@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Packet
-import TopologyByExample.Forcing.Layer020
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
 
 /-!
 # Countably many labels exclude only countably many petals
@@ -26,11 +27,11 @@ open CoherentTree
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "P" => b3SouslinTreePoset S hS hT
+local notation "P" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
-variable {G : Set Z} (hg : IsGeneric (b3SouslinTreePoset S hS hT) G)
-local notation "K" => CTM.carrier (N.extend (b3SouslinTreePoset S hS hT) hg)
+variable {G : Set Z} (hg : IsGeneric (souslinTreePoset S hS hT) G)
+local notation "K" => CTM.carrier (N.extend (souslinTreePoset S hS hT) hg)
 
 variable {σ r f R B A u v : Z} {k : ℕ} {g : ℕ → Z}
 local notation "X" => Sites S κ f r

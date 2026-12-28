@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 
 /-!
 # Internal P-points on the natural numbers

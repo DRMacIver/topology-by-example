@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.Square.Closure
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Select
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Syntax
-public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer025
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -31,7 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.SmallSplitting
 
 open TransitiveModel
-open CohenSymmetry (graph compatible_union finite_out meets_of_cofinal)
+open CohenSymmetry (graph compatible_union meets_of_cofinal)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
   {κ i n b m F J L D R p : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -89,7 +88,7 @@ private theorem fresh (hp : p ∈ (cohenPoset M κ hk).P) (hm : m ∈ ZFSet.omeg
     {T : ZFSet.{u} → Prop} (h : ∀ a ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, a ∈ n ∧ T n)
     (i : ZFSet.{u}) : ∃ n ∈ ZFSet.omega, m ∈ n ∧ T n ∧ ZFSet.pair i n ∉ dom p := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hm
-  have hf := finite_out ((mem_cohenPoset_P hk).mp hp).2.2.2
+  have hf := IsFiniteIn.finite ((mem_cohenPoset_P hk).mp hp).2.2.2
   have he : Function.Injective (fun t : ℕ ↦ ZFSet.pair i (zfNat t)) :=
     fun _ _ h ↦ zfNat_injective (ZFSet.pair_inj.mp h).2
   obtain ⟨s, hs⟩ := (hf.preimage he.injOn).bddAbove

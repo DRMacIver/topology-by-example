@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterMiller.Param
 public import TopologyByExample.Forcing.FilterMiller.Submodel
 
 /-!

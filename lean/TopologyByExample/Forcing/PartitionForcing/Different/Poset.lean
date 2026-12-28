@@ -5,10 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import all TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Forcing with wide trees
@@ -91,19 +98,19 @@ theorem node_mem (hm : Model V θ N) (hT : IsWide V T) (hTN : T ∈ N) (ht : t �
 
 /-- The cones of a wide tree in a submodel belong to the submodel. -/
 theorem cone_mem_model (hm : Model V θ N) (hT : IsWide V T) (hTN : T ∈ N) (ht : t ∈ T) :
-    cone T t ∈ N :=
+    subtreeAt T t ∈ N :=
   elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega hm.elem hTN
     ((PureDelta0.subset 0 1).or (PureDelta0.subset 1 0)) [t]
     (by simpa using node_mem hm hT hTN ht) fun _ _ ↦ Iff.rfl
 
 /-- The function `f` lists different immediate successors of `t` in `U`, with indices in `k`. -/
-private def Lists (U k w t f : ZFSet.{u}) : Prop :=
+def Lists (U k w t f : ZFSet.{u}) : Prop :=
   (∀ i ∈ k, ∃ v ∈ U, ZFSet.pair i v ∈ f ∧ t ⊆ v ∧
     ∃ d ∈ w, ∃ d' ∈ w, d' = insert d d ∧ dom t = d ∧ dom v = d') ∧
   ∀ i ∈ k, ∀ j ∈ k, ∀ v ∈ U, ZFSet.pair i v ∈ f → ZFSet.pair j v ∈ f → i = j
 
-private theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
-    (∃ f ∈ finSeqs Seqs.{u}, Lists T (zfNat k) ZFSet.omega t f) ↔ Splits k T t := by
+theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
+    (∃ f ∈ finSeqs natSeqs.{u}, Lists T (zfNat k) ZFSet.omega t f) ↔ Splits k T t := by
   have hωV (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
   have hs := succs_mem hT.mem (trans hT.mem ht)
   have hd := finSeqs_dom_mem_omega (hT.seq ht)
@@ -138,7 +145,7 @@ private theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
       obtain ⟨hvT, htv, hdv⟩ := ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (hf.1 hv)).2
       exact ⟨v, hvT, hv, htv, _, hd, _, ZFSet.omega_succ hd, rfl, rfl, hdv⟩
 
-private theorem pureDelta0_lists (U k w t f : ℕ) :
+theorem pureDelta0_lists (U k w t f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Lists (ρ U) (ρ k) (ρ w) (ρ t) (ρ f)) :=
   ((PureDelta0.ball k (PureDelta0.bex (U + 1) ((PureDelta0.pair_mem 1 0 (f + 2)).and
     ((PureDelta0.subset (t + 2) 0).and (PureDelta0.bex (w + 2) (PureDelta0.bex (w + 3)
@@ -149,16 +156,17 @@ private theorem pureDelta0_lists (U k w t f : ℕ) :
         (PureDelta0.eq 2 1))))))).of_iff fun _ ↦ Iff.rfl
 
 /-- The part of `U` above `t` belongs to `D`. -/
-private def ConeIn (U D t : ZFSet.{u}) : Prop :=
+def ConeIn (U D t : ZFSet.{u}) : Prop :=
   ∃ c ∈ D, (∀ x ∈ c, x ∈ U ∧ (x ⊆ t ∨ t ⊆ x)) ∧ ∀ x ∈ U, (x ⊆ t ∨ t ⊆ x) → x ∈ c
 
-private theorem coneIn_iff : ConeIn U D t ↔ cone U t ∈ D := by
+private theorem coneIn_iff : ConeIn U D t ↔ subtreeAt U t ∈ D := by
   constructor
   · rintro ⟨c, hc, h₁, h₂⟩
-    obtain rfl : c = cone U t := ZFSet.ext fun x ↦
-      ⟨fun h ↦ mem_cone.mpr (h₁ x h), fun h ↦ h₂ x (mem_cone.mp h).1 (mem_cone.mp h).2⟩
+    obtain rfl : c = subtreeAt U t := ZFSet.ext fun x ↦
+      ⟨fun h ↦ mem_subtreeAt.mpr (h₁ x h), fun h ↦
+        h₂ x (mem_subtreeAt.mp h).1 (mem_subtreeAt.mp h).2⟩
     exact hc
-  · exact fun h ↦ ⟨_, h, fun x hx ↦ mem_cone.mp hx, fun x hx h' ↦ mem_cone.mpr ⟨hx, h'⟩⟩
+  · exact fun h ↦ ⟨_, h, fun x hx ↦ mem_subtreeAt.mp hx, fun x hx h' ↦ mem_subtreeAt.mpr ⟨hx, h'⟩⟩
 
 private theorem pureDelta0_coneIn (U D t : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ConeIn (ρ U) (ρ D) (ρ t)) :=
@@ -168,7 +176,7 @@ private theorem pureDelta0_coneIn (U D t : ℕ) :
         (PureDelta0.subset (t + 2) 0)).imp (PureDelta0.mem 0 1))))).of_iff fun _ ↦ Iff.rfl
 
 /-- Being a reduction, as a bounded relation. -/
-private def Red (U D T m k F w : ZFSet.{u}) : Prop :=
+def Red (U D T m k F w : ZFSet.{u}) : Prop :=
   U ⊆ T ∧ (∀ t ∈ T, (∀ i ∈ dom t, i ∈ m) → t ∈ U) ∧
     (∀ t ∈ U, (∀ i ∈ m, i ∈ dom t) → ∃ f ∈ F, Lists U k w t f) ∧
     ∃ h ∈ w, ∀ t ∈ U, (∀ i ∈ h, i ∈ dom t) → ConeIn U D t
@@ -182,8 +190,9 @@ private theorem pureDelta0_red : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
           ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).imp (pureDelta0_coneIn 2 3 0)))))
     )).of_iff fun _ ↦ Iff.rfl
 
-private theorem red_iff (hT : IsWide V T) (hU : IsWide V U) :
-    Red U D T (zfNat m) (zfNat k) (finSeqs Seqs.{u}) ZFSet.omega ↔ ∃ h, Reduced V D T m k U h := by
+theorem red_iff (hT : IsWide V T) (hU : IsWide V U) :
+    Red U D T (zfNat m) (zfNat k) (finSeqs natSeqs.{u}) ZFSet.omega ↔ ∃ h,
+    Reduced V D T m k U h := by
   have hlow {U t} (hU : IsWide V U) (ht : t ∈ U) (n : ℕ) : (∀ i ∈ zfNat.{u} n, i ∈ dom t) ↔
     n ≤ lh t := le_lh (n := n) (hU.seq ht)
   have hhigh {t} (ht : t ∈ T) : (∀ i ∈ dom t, i ∈ zfNat m) ↔ lh t ≤ m := by
@@ -208,13 +217,13 @@ theorem exists_reduced_model (hm : Model V θ N) (hPN : (widePoset V).P ∈ N) (
     elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
   have hω (n : ℕ) : zfNat.{u} n ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
     hm.elem.2.2 ⟨_, hPN⟩ (zfNat_mem_omega n)
-  have hF : finSeqs Seqs.{u} ∈ N :=
+  have hF : finSeqs natSeqs.{u} ∈ N :=
     elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2
       (elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hωN hωN) hωN
-  have hS : ZFSet.sep (fun U ↦ Red U D T (zfNat m) (zfNat k) (finSeqs Seqs.{u}) ZFSet.omega)
+  have hS : ZFSet.sep (fun U ↦ Red U D T (zfNat m) (zfNat k) (finSeqs natSeqs.{u}) ZFSet.omega)
       (widePoset V).P ∈ N :=
     elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega hm.elem hPN pureDelta0_red
-      [D, T, zfNat m, zfNat k, finSeqs Seqs.{u}, ZFSet.omega] (by simp [hDN, hTN, hω, hF, hωN])
+      [D, T, zfNat m, zfNat k, finSeqs natSeqs.{u}, ZFSet.omega] (by simp [hDN, hTN, hω, hF, hωN])
       fun _ _ ↦ Iff.rfl
   obtain ⟨U, e, hU⟩ := h
   obtain ⟨U', hUN, hU'⟩ := hm.pick hS
@@ -227,7 +236,7 @@ submodel, then one wide tree meets all of them by finite sets of trees of the su
 theorem exists_model_fusion (hm : Model V θ N) (hpN : p ∈ N) (hp : IsWide V p) (hD : D ∈ V)
     (hstep : ∀ (n : ℕ), ∀ T ∈ N, IsWide V T → T ⊆ p → ∀ m k, 1 ≤ k →
       (∀ t ∈ T, m ≤ lh t → Splits (2 * k) T t) →
-      ∃ U ∈ N, ∃ h, Reduced V (sec D (zfNat n)) T m k U h) :
+      ∃ U ∈ N, ∃ h, Reduced V (sectionOf D (zfNat n)) T m k U h) :
     ∃ q, (widePoset V).Le q p ∧ ∃ A ∈ V, A ⊆ D ∧ (∀ n a, ZFSet.pair n a ∈ A → a ∈ N) ∧
       ∀ n : ℕ, {a | ZFSet.pair (zfNat n) a ∈ A}.Finite ∧ ∀ r, (widePoset V).Le r q →
         ∃ a, ZFSet.pair (zfNat n) a ∈ A ∧ (widePoset V).Compat r a := by
@@ -262,8 +271,8 @@ theorem widePoset_reflecting (V : Set ZFSet.{u}) [TransitiveModel V] :
     (exists_reduced (hm.trans (hDN n)) hT hk hth fun S hS hST l ↦ ?_)
   obtain ⟨a, ha, haS⟩ := hdense n S (widePoset_mem.mpr hS)
   obtain ⟨haw, -, haS⟩ := widePoset_le.mp haS
-  obtain ⟨t, ht, h⟩ := good_of_mem haw (D := sec D (zfNat n)) (fun _ h ↦ hST (haS h))
-    (fun b hb hba ↦ mem_sec.mpr (hopen _ a b ha (widePoset_le.mpr ⟨hb, haw, hba⟩))) k l
+  obtain ⟨t, ht, h⟩ := good_of_mem haw (D := sectionOf D (zfNat n)) (fun _ h ↦ hST (haS h))
+    (fun b hb hba ↦ mem_sectionOf.mpr (hopen _ a b ha (widePoset_le.mpr ⟨hb, haw, hba⟩))) k l
   exact ⟨t, haS ht, h⟩
 
 /-- Forcing with wide trees is proper. -/
@@ -274,7 +283,7 @@ theorem widePoset_isProper (V : Set ZFSet.{u}) [TransitiveModel V] : IsProperIn 
 private def GoodAt (V : Set ZFSet.{u}) (E x T k s : ZFSet.{u}) : Prop :=
   ∃ U ∈ V, IsWide V U ∧ U ⊆ T ∧ s ∈ U ∧ (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧
     (∀ t ∈ U, s ⊆ t → HasInjectionIn V k (succs U t)) ∧
-    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ZFSet.pair (cone U t) x ∈ E
+    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ZFSet.pair (subtreeAt U t) x ∈ E
 
 /-- The trees forcing `x` into the set named by `E`. -/
 private def at_ (V : Set ZFSet.{u}) [TransitiveModel V] (E x : ZFSet.{u}) : ZFSet.{u} :=
@@ -307,7 +316,7 @@ private theorem exists_settled_level {Q : ForcingPoset V} (hS : S ∈ V)
     have hw := definable_isWide (V := V)
     have hi := definable_hasInjectionIn (V := V)
     unfold GoodAt
-    zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _)]
+    zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _)]
   have hup {x y t} (hy : y ∈ S) (hxy : x ⊆ y) (h : GoodAt V E x T (zfNat k) t) :
       GoodAt V E y T (zfNat k) t := by
     obtain ⟨U, hUm, hU, h₁, h₂, h₃, h₄, h, hh, h₅⟩ := h
@@ -338,7 +347,7 @@ theorem widePoset_exists_bounded (M : CTM.{u}) (hS : S ∈ M.carrier)
       have hw := definable_isWide (V := M.carrier)
       have hi := definable_hasInjectionIn (V := M.carrier)
       unfold Settled GoodAt
-      zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _)])
+      zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _)])
   obtain ⟨B, hB, hcB⟩ := code_sections (V := M.carrier) (domains := [S]) hP
     (by simp [hS]) (R := fun ν ↦ ZFSet.pair (ν 0) (ν 1) ∈ E) (by zfdef)
   obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier)
@@ -386,7 +395,7 @@ theorem widePoset_exists_bounded (M : CTM.{u}) (hS : S ∈ M.carrier)
               hE.down _ _ _ hry (widePoset_le.mpr ⟨hb, hrw, hbr⟩)⟩) k l
           refine ⟨t, hrR ht, hl, goodAt_iff.mp ((hγ t (hRT (hrR ht))).resolve_right fun h ↦ ?_)⟩
           exact h y hy hay (goodAt_iff.mpr hg))
-      exact ⟨U, hUN, h, { hU with hit := fun t ht hl ↦ mem_sec.mpr (hDi.mpr (hE.up _ _ _
+      exact ⟨U, hUN, h, { hU with hit := fun t ht hl ↦ mem_sectionOf.mpr (hDi.mpr (hE.up _ _ _
         (apply_mem_codomain hL.func (zfNat_mem_omega i))
         (ZFSet.mem_sep.mp (hU.hit t ht hl)).2 hae)) }⟩)
   refine ⟨q, hqp, δ, hL.level, hL.bounded hE fun i s hs ↦ ?_⟩

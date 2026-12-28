@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchGround
 public import TopologyByExample.Forcing.Examples.ThinBranchExtension
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Certificates.Basic
 
 /-!
 # A model with a large sparse family

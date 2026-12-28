@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.BoundedQSet.Realised
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set and a partition with `𝔡 = non(ℳ) = ℵ₁`
@@ -40,7 +41,7 @@ open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 
 /-- There is a bookkeeping function which gives the set `{∅}` at each stage. -/
-private theorem exists_constant (M : CTM.{u}) :
+theorem exists_constant (M : CTM.{u}) :
     ∃ b ∈ M.carrier, ∀ β ∈ aleph2In M.carrier, ∅ ∈ entry b β := by
   have h0 : ({∅} : ZFSet.{u}) ∈ M.carrier := singleton_mem (empty_mem M.carrier)
   refine ⟨ZFSet.prod (aleph2In M.carrier) {{∅}}, prod_mem aleph2In_mem (singleton_mem h0),
@@ -53,20 +54,6 @@ private theorem exists_constant (M : CTM.{u}) :
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2]⟩
   rw [entry_eq hf (ZFSet.pair_mem_prod.mpr ⟨hβ, ZFSet.mem_singleton.mpr rfl⟩)]
   exact ZFSet.mem_singleton.mpr rfl
-
-/-- The coding forcings can also be used at the other stages. -/
-private theorem isBackdrop_spec {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}}
-    (hb : b ∈ M.carrier) : IsBackdrop (spec M D hb) where
-  pic := supplies_task_isPicIn D hb
-  bounding := supplies_task_givesBounding D hb
-  small := fun _ _ ↦ mixData_small M D
-
-/-- The trees can be used at the stages without a code. -/
-private theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
-  pic := supplies_tree_isPicIn M hk hb
-  bounding := supplies_tree_givesBounding M hk hb
-  small := treeSpec_small M hk hb
 
 /-- A model with an uncountable `Q`-set and a Souslin tree in which the Cantor space is a union of
 `ℵ₁` disjoint nonempty closed sets, with `𝔡 = non(ℳ) = ℵ₁` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/

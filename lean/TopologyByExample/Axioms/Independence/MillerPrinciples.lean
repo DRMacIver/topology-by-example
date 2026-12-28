@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MeagreCovering
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
-public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Forcing.Miller.Model
+public import TopologyByExample.Forcing.Principles.Meagre
+public import TopologyByExample.Forcing.Principles.Miller
 
 /-!
 # Independence of the joint Miller principles

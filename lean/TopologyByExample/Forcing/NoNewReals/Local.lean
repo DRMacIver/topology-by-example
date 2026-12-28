@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.Base
 public import TopologyByExample.Forcing.NoNewReals.Mix
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Conditions which are locally in a submodel

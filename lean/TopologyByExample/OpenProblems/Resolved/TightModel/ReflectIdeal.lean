@@ -101,11 +101,11 @@ theorem infinite (hb : B ∈ ((stage hg hd).extend _ hk).carrier)
   have hn := n.lt hp
   rw [d.two] at hn
   obtain ⟨a, had, C, hc, he, htc, hs', hi'⟩ := d.closed.2.2 f hat t (hh.subset ht)
-    ⟨_, hn, _, hp, rfl, hta, hf'.range_eq.symm ▸ hab, fun h ↦ hi (CohenSymmetry.finite_out h)⟩
+    ⟨_, hn, _, hp, rfl, hta, hf'.range_eq.symm ▸ hab, fun h ↦ hi (IsFiniteIn.finite h)⟩
   have hc' := d.toRestriction.retained hc (he.symm ▸ had)
   refine ⟨C, (d.toRestriction.mem_ideal (fun _ h ↦ hh.subset h)).mpr
     ⟨hc', mem_trace.mpr ⟨hc, t, ht, htc⟩⟩, hf'.range_eq ▸ hs', ?_⟩
-  exact fun h ↦ hi' (CohenSymmetry.finite_in (trans pool_mem hc) h)
+  exact fun h ↦ hi' (isFiniteIn_of_finite (trans pool_mem hc) h)
 
 end Ready
 

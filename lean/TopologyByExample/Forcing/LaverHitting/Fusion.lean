@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Laver.LevelFusion
+public import TopologyByExample.Forcing.Laver.Slalom
 public import TopologyByExample.Forcing.LaverHitting.Support
-public import TopologyByExample.Forcing.Proper.LaverSlalom
-public import TopologyByExample.Forcing.Proper.LaverSlalomRequirements
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Preserving a hitting set through Laver fusion
@@ -34,7 +35,7 @@ variable {N E A : ZFSet.{u}}
 
 /-- Closure of N under restrictions at finite nodes. -/
 @[expose] def ConeClosed (M : Set ZFSet.{u}) (N : ZFSet.{u}) : Prop :=
-  ∀ W ∈ N, IsLaverTree M W → ∀ v ∈ W, laverSubtree W v ∈ N
+  ∀ W ∈ N, IsLaverTree M W → ∀ v ∈ W, subtreeAt W v ∈ N
 
 /-- A supported tree admits a supported refinement preserving a prescribed
 fusion level, provided pure refinements exist on each member of N. -/
@@ -46,7 +47,7 @@ theorem refine_level (hT : IsLaverTree M T) (n : ℕ) (hN : ConeClosed M N) (hA 
     (fun s hs t ht hst ↦ by
       obtain ⟨hU, hut⟩ := isLaverTree_laverSubtree hT hs ht hst
       obtain ⟨V, hv, hv', hh⟩ := Good.of_support hU hut hA (h.cone hT hs ht hst hN) hgood
-      exact ⟨V, hv.trans (laverPoset_le_iff.mpr ⟨hU, hT, laverSubtree_subset _ _⟩), hv', hh⟩)
+      exact ⟨V, hv.trans (laverPoset_le_iff.mpr ⟨hU, hT, subtreeAt_subset⟩), hv', hh⟩)
   exact ⟨S, hs, Supported.of_cover hc (fun i ↦ (hF i).1) fun i ↦ (hF i).2⟩
 
 theorem definable2_predense (Q : ForcingPoset M) : Definable2 M (IsPredenseBelow Q) := by

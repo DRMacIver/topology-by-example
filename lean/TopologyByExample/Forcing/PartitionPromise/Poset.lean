@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Families
+public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -167,7 +169,7 @@ theorem le_of_subset (h : ZFSet.pair T F ∈ (promisePoset V).P) (hr : Rows V F'
 
 /-- The cone of a condition at a node is a stronger condition. -/
 theorem cone_le (h : ZFSet.pair T F ∈ (promisePoset V).P) (ht : t ∈ T) :
-    (promisePoset V).Le (ZFSet.pair (sacksSubtree T t) F) (ZFSet.pair T F) :=
+    (promisePoset V).Le (ZFSet.pair (subtreeAt T t) F) (ZFSet.pair T F) :=
   le_of_subset h (mem_iff.mp h).1 ((mem_iff.mp h).2.subtree ht) ZFSet.sep_subset fun _ h ↦ h
 
 /-- A condition is compatible with every condition whose tree contains its tree and whose family is
@@ -186,7 +188,7 @@ omit [TransitiveModel V] in
 /-- A perfect tree inside a cone contains the node of the cone. -/
 theorem node_mem_of_subtree (hS : IsSacksTree V S) (ht : t ∈ rndBinSeqs.{u})
     (h : ∀ v ∈ S, v ⊆ t ∨ t ⊆ v) : t ∈ S ∧ ∀ v ∈ S, ∃ w ∈ S, v ⊆ w ∧ t ⊆ w := by
-  obtain ⟨n, hn, -⟩ := node_isFunc ht
+  obtain ⟨n, hn, -⟩ := exists_isFunc_of_mem_rndBinSeqs ht
   have key (v) (hv : v ∈ S) : ∃ w ∈ S, v ⊆ w ∧ t ⊆ w := by
     obtain ⟨w, hw, hvw, hd⟩ := exists_long hS hv n
     exact ⟨w, hw, hvw, subset_of_comparable ht (hS.2.1 hw) (h w hw).symm (hn ▸ hd)⟩

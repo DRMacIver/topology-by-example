@@ -12,28 +12,31 @@ public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardPlank
-public import TopologyByExample.Forcing.Examples.JointBucketD
-public import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Spaces.CountableCoreProfile
-import all TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Forcing.HigherSouslin.ApproximateNames
+public import TopologyByExample.Forcing.HigherSouslin.CofinalChains
+public import TopologyByExample.Forcing.HigherSouslin.DenseChains
+public import TopologyByExample.Forcing.HigherSouslin.Iterate
+public import TopologyByExample.Forcing.LeftSeparated.HigherSouslin
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.NoetherianMAD
-import all TopologyByExample.Spaces.NoetherianMAD
-import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScaleDcpo
-import all TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SparseGapGrid
-import all TopologyByExample.Spaces.SparseGapGrid
-import all TopologyByExample.Spaces.SparseTwin023
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 import TopologyByExample.Theorems.MediumCluster9MainClosures
+import all TopologyByExample.Operators.DuplicateTransfers
+import all TopologyByExample.Spaces.CountableCoreProfile
+import all TopologyByExample.Spaces.DomainTheorySpaces
+import all TopologyByExample.Spaces.NoetherianMAD
+import all TopologyByExample.Spaces.NovakCofiniteExtension
+import all TopologyByExample.Spaces.ScaleDcpo
+import all TopologyByExample.Spaces.SparseGapGrid
+import all TopologyByExample.Spaces.SparseTwin023
 
 /-!
 # `TopologyByExample.Cardinals.LeafBundle001`
@@ -154,18 +157,18 @@ open ZFFormula
 /-- The four hypotheses hold in one countable transitive model of ZFC. -/
 theorem exists_ctm_gch_higherSouslinTrees123_bucketD :
     ∃ M : CTM.{u}, GCHIn M.carrier ∧ ExistsHigherSouslinTrees123In M.carrier ∧
-      ExistsBucketD1WitnessIn M.carrier ∧ ExistsBucketD2WitnessIn M.carrier := by
-  obtain ⟨M, hg, hd⟩ := exists_ctm_gch_bucketD.{u}
+      ExistsSmallLindelofBaseIn M.carrier ∧ ExistsClosedDiscreteBaseIn M.carrier := by
+  obtain ⟨M, hg, hd⟩ := exists_ctm_gch_leftSepBase.{u}
   have hpres : PreservedByHigherSouslin fun N : CTM.{u} ↦
-      ExistsBucketD1WitnessIn N.carrier ∧ ExistsBucketD2WitnessIn N.carrier := by
+      ExistsSmallLindelofBaseIn N.carrier ∧ ExistsClosedDiscreteBaseIn N.carrier := by
     intro N hGCH κ hκM hκReg hω G P hG hD
-    exact higherSouslinPoset_preserves_bucketD N hGCH hκM hκReg hω hG hD.1 hD.2
+    exact higherSouslinPoset_preserves_leftSepBase N hGCH hκM hκReg hω hG hD.1 hD.2
   exact hpres.add_trees123 M hg hd
 
 /-- One closed sentence expressing the joint hypotheses. -/
 def gchHigherSouslinBucketDSentence : ZFFormula :=
   gchSentence.and (existsHigherSouslinTrees123Sentence.and
-    (existsBucketD1Sentence.and existsBucketD2Sentence))
+    (existsSmallLindelofBaseSentence.and existsClosedDiscreteBaseSentence))
 
 theorem isSentence_gchHigherSouslinBucketDSentence :
     gchHigherSouslinBucketDSentence.IsSentence := rfl
@@ -174,12 +177,12 @@ theorem isSentence_gchHigherSouslinBucketDSentence :
 theorem satisfies_gchHigherSouslinBucketDSentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
     Satisfies M gchHigherSouslinBucketDSentence ↔
       GCHIn M ∧ ExistsHigherSouslinTrees123In M ∧
-        ExistsBucketD1WitnessIn M ∧ ExistsBucketD2WitnessIn M := by
+        ExistsSmallLindelofBaseIn M ∧ ExistsClosedDiscreteBaseIn M := by
   simp only [gchHigherSouslinBucketDSentence, Satisfies, Realize]
   exact and_congr satisfies_gchSentence_iff
     (and_congr satisfies_existsHigherSouslinTrees123Sentence_iff
-      (and_congr (satisfies_existsBucketD1Sentence_iff M)
-        (satisfies_existsBucketD2Sentence_iff M)))
+      (and_congr (satisfies_existsSmallLindelofBaseSentence_iff M)
+        (satisfies_existsClosedDiscreteBaseSentence_iff M)))
 
 /-- A simultaneous realisation of all four closed sentences. -/
 theorem exists_ctm_satisfies_gchHigherSouslinBucketDSentence :
@@ -190,7 +193,7 @@ theorem exists_ctm_satisfies_gchHigherSouslinBucketDSentence :
 /-- The ZFC calculus does not refute the conjunction of the four hypotheses. -/
 theorem not_provable_not_gchHigherSouslinBucketDSentence :
     ¬ Provable zfcTheory (.not gchHigherSouslinBucketDSentence) :=
-  not_provable_not_of_exists_ctm exists_ctm_satisfies_gchHigherSouslinBucketDSentence.{0}
+  not_provable_zfc_not_of_ctm exists_ctm_satisfies_gchHigherSouslinBucketDSentence.{0}
 
 assert_standard_axioms not_provable_not_gchHigherSouslinBucketDSentence
 assert_standard_axioms exists_ctm_gch_higherSouslinTrees123_bucketD

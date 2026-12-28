@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Reaping
+public import TopologyByExample.Forcing.PPoint.CH
+public import TopologyByExample.Forcing.PPoint.Iteration
 public import TopologyByExample.Forcing.ProperModels.Assembly
 
 /-!
@@ -28,11 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperIteration
 
-open TransitiveModel PPointLimit PartitionForcing RowHitting
-
-/-- Each P-point of the ground model generates an ultrafilter in all generic extensions. -/
-@[expose] def PreservesPPoints (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
-  ∀ U, IsPPointIn N.carrier U → ∀ H (hH : IsGeneric Q H), Generates (N.extend Q hH).carrier U
+open TransitiveModel PPointLimit RowHitting
 
 /-- Totally proper posets preserve P-points. -/
 theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoints {N : CTM.{u}}
@@ -58,51 +55,7 @@ theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoin
       · exact (h w hw.mem_left (hw.trans hv) h').elim
     · exact ⟨w, hw, h'⟩
 
-/-- A poset with only one condition is totally proper. -/
-theorem totallyProper_of_subsingleton {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (h : ∀ p ∈ Q.P, ∀ q ∈ Q.P, p = q) : TotallyProper V Q := by
-  intro θ _ _ _ _ N _ _ _ T hT hTN
-  refine ⟨T, .refl hT, fun D _ hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, -⟩ := hd T hT
-  obtain rfl := h d (hs hdD) T hT
-  exact ⟨d, hdD, hTN, .refl hT⟩
-
 variable {M : CTM.{u}}
-
-/-- The iterand which destroys all Souslin trees is totally proper. -/
-theorem supplies_treePoset_totallyProper {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (ho : ZFSet.IsOrdinal κ) :
-    Supplies (TreePoset.iterSpec M hκ ho) fun N Q ↦ TotallyProper N.carrier Q := by
-  refine (supplies_treePoset hκ ho).mono fun N _ h ↦ ?_
-  subst h
-  by_cases hw : aleph1In M.carrier = aleph1In N.carrier
-  · rw [hw, TreePoset.orderPoset_aleph1]
-    exact totallyProper_treePoset
-  · have key : ∀ p ∈ (TreePoset.orderPoset N.carrier (aleph1In M.carrier)).P,
-        p = ZFSet.pair ∅ ∅ := fun p hp ↦ by
-      rcases TreePoset.orderPoset_le_iff.mp (ForcingPoset.le_refl _ _ hp) with h | h
-      exacts [(hw h.1).elim, h.2.1]
-    exact totallyProper_of_subsingleton fun p hp q hq ↦ (key p hp).trans (key q hq).symm
-
-/-- **P-points in iterations.** If all iterands of a countable support iteration are proper and
-preserve P-points, then every P-point of the ground model generates an ultrafilter in the models of
-all stages. -/
-theorem csIter_generates {κ U : ZFSet.{u}} {S : CSIterSpec M κ} (hprop : CSIterAllProper M S)
-    (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
-      PreservesPPoints (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
-    (hu : IsPPointIn M.carrier U) :
-    ∀ β (hβ : β ∈ insert κ κ) (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M S hβ) G),
-      Generates (M.extend _ hG).carrier U := by
-  refine stage_induction (fun h _ hG ↦ csIter_pPoint_zero S hu h hG)
-    (fun γ hγ h ih J hJ ↦ ?_) (fun β hβ hne hl ih G hG ↦ csIter_pPoint_limit S
-      hprop hu hβ hne hl (fun k hk _ hK ↦ ih k hk _ _ hK) hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have hp := csIter_isProper_of_shelahIH S (ZFSet.mem_insert_of_mem _ hγ)
-    (csIter_shelah_extension S hprop (ZFSet.mem_insert_of_mem _ hγ))
-  have hk := hu.extend hp hK (ih K hK)
-  exact (hk.extend (hprop γ hγ K hK) hH (hS γ hγ K hK _ hk H hH)).generates_of_generated
-
 variable {A : CSIterSpec M (aleph2In M.carrier)}
 
 /-- If the given iterand preserves P-points, then over a model of the continuum hypothesis the

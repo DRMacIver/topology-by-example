@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Flipping a fresh bit in a Souslin extension
@@ -54,12 +53,12 @@ theorem IsBranch.persist {b' : Set ZFSet.{u}} (hb : IsBranch K S b)
   ∃ t ∈ B, ZFSet.pair α i ∈ t
 
 variable (hS : S ∈ K) (hT : IsBinarySouslinTreeIn K S)
-  (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+  (hb : IsGeneric (souslinTreePoset S hS hT) b)
 
 include hb in
 /-- Each node of the generic filter gives all the bits below its height. -/
 theorem bit_iff_of_node (ht : t ∈ b) (hα : α ∈ dom t) (i : ZFSet.{u}) :
-    Bit (genericSet (b3SouslinTreePoset S hS hT) b) α i ↔ ZFSet.pair α i ∈ t := by
+    Bit (genericSet (souslinTreePoset S hS hT) b) α i ↔ ZFSet.pair α i ∈ t := by
   refine ⟨?_, fun h ↦ ⟨t, (mem_genericSet hb.subset).mpr ht, h⟩⟩
   rintro ⟨s, hs, h⟩
   have hs' := (mem_genericSet hb.subset).mp hs
@@ -72,8 +71,8 @@ theorem bit_iff_of_node (ht : t ∈ b) (hα : α ∈ dom t) (i : ZFSet.{u}) :
 realised by a generic filter containing that node. -/
 theorem exists_generic_bit (N : CTM.{u}) (hs : S ∈ N.carrier)
     (htree : IsBinarySouslinTreeIn N.carrier S) (ht : t ∈ S) (p : Prop) :
-    ∃ G, IsGeneric (b3SouslinTreePoset S hs htree) G ∧ t ∈ G ∧
-      (Bit (genericSet (b3SouslinTreePoset S hs htree) G) (dom t) (zfNat 1) ↔ p) := by
+    ∃ G, IsGeneric (souslinTreePoset S hs htree) G ∧ t ∈ G ∧
+      (Bit (genericSet (souslinTreePoset S hs htree) G) (dom t) (zfNat 1) ↔ p) := by
   obtain ⟨i, hi, hp⟩ : ∃ i ∈ zfNat.{u} 2, zfNat 1 = i ↔ p := by
     by_cases h : p
     · exact ⟨zfNat 1, zfNat_mem_iff.mpr (by decide), iff_of_true rfl h⟩
@@ -81,7 +80,7 @@ theorem exists_generic_bit (N : CTM.{u}) (hs : S ∈ N.carrier)
       iff_of_false (fun e ↦ Nat.one_ne_zero (zfNat_injective e)) h⟩
   let u := insert (ZFSet.pair (dom t) i) t
   have hu : u ∈ S := htree.2.2.2.1 t ht i hi
-  obtain ⟨G, hG, huG⟩ := exists_generic N (b3SouslinTreePoset S hs htree) hu
+  obtain ⟨G, hG, huG⟩ := exists_generic N (souslinTreePoset S hs htree) hu
   have hd : ZFSet.pair (dom t) i ∈ u := ZFSet.mem_insert _ _
   refine ⟨G, hG, (isBranch_of_isGeneric hs htree hG).down u huG t ht
     (fun _ hz ↦ ZFSet.mem_insert_iff.mpr (.inr hz)), ?_⟩

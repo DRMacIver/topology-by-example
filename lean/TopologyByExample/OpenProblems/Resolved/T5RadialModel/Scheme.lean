@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Definable
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Promises
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Coding
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Names
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Places
 
 /-!

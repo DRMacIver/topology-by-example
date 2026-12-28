@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Step
-import all TopologyByExample.Forcing.NoNewReals.Step
-public import TopologyByExample.Forcing.NoNewReals.Glue
 
 /-!
 # Uniform extension of filters at limit stages
@@ -161,7 +159,7 @@ theorem Ctx.exists_succ (h : Ctx S o θ₀ θ K X n) (haκ : a ∈ insert κ κ)
     · exact ⟨p, hpK, hp, hpa, .refl hp, hpg, fun h ↦ (hd h).elim⟩
   obtain ⟨g', hg't, hg', hpg', hu⟩ := h.pick (hs c hcK c' hc'K hca hcc hc'a) hcK (haI hca) hc'K
     (haI hc'a) hcc hgF hgt (hKm.restrict_mem hp'K hc'K) (restrict_mem_P (haI hc'a) hp'P)
-      dom_restrict_subset (by rwa [restrict_two hcc]) ⟨q, hqs.mono hc'a'⟩
+      dom_restrict_subset (by rwa [restrict_restrict_of_subset hcc]) ⟨q, hqs.mono hc'a'⟩
   obtain ⟨r, hr, -⟩ := h.restore hcK (haI hca) hc'K (haI hc'a) hcc haκ hc'a' hg' hg't hu hqs
   exact ⟨c', p', g', ⟨hc'K, hc'a, hp'K, hp'P, hp'a, hg', hg't, hpg', r, hr.1, hr⟩, hcc, hp'p, hu,
     hwc, hp'w⟩
@@ -420,10 +418,10 @@ theorem Ctx.step_limit (h : Ctx S o θ₀ θ K X n) (haκ : a ∈ insert κ κ)
   have h₁ (i) : (full S).Le (Q (i + 1)) (Q i) := by
     refine le_splice (haI (hG i).2.1) ((hts i).2.2.1 _ (hG i).2.2.2.2.2.2.2.1) (hts i).2.1
       ((hsp (i + 1)).2.2.1.trans (hsucc i).2.1) ?_
-    rw [← restrict_two (hsucc i).1, (hsp (i + 1)).2.1, htt]
+    rw [← restrict_restrict_of_subset (hsucc i).1, (hsp (i + 1)).2.1, htt]
     exact .refl (hts i).1
   have h₂ (i) : restrict (Q (i + 1)) (cs i) = restrict (Q i) (cs i) := by
-    rw [← restrict_two (hsucc i).1, (hsp (i + 1)).2.1, htt, (hsp i).2.1]
+    rw [← restrict_restrict_of_subset (hsucc i).1, (hsp (i + 1)).2.1, htt, (hsp i).2.1]
   have h₃ (i) (x) (hx : x ∈ dom (Q i)) : ∃ m, x ∈ cs m := by
     rcases mem_dom_splice.mp hx with h' | h'
     · exact ⟨i, (hts i).2.1 h'⟩

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Width
 public import Mathlib.Computability.Primrec.Basic
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Primitive recursive functions in transitive models
@@ -30,14 +30,11 @@ open TransitiveModel PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- Natural numbers belong to the model. -/
-theorem nat_mem (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
-
 /-- A natural number has as many elements as a finite set if there are injections both ways. -/
 private theorem size_eq_iff {E : ZFSet.{u}} (hE : E ∈ V) {e : ℕ} (h : size E = e) (c : ℕ) :
     HasInjectionIn V E (zfNat c) ∧ HasInjectionIn V (zfNat c) E ↔ c = e := by
-  rw [hasInjectionIn_iff_size hE (nat_mem c) (size_zfNat c ▸ ENat.natCast_ne_top c),
-    hasInjectionIn_iff_size (nat_mem c) hE (h ▸ ENat.natCast_ne_top _), h, size_zfNat]
+  rw [hasInjectionIn_iff_size hE (zfNat_mem c) (size_zfNat c ▸ ENat.natCast_ne_top c),
+    hasInjectionIn_iff_size (zfNat_mem c) hE (h ▸ ENat.natCast_ne_top _), h, size_zfNat]
   norm_cast
   omega
 
@@ -67,19 +64,19 @@ private theorem size_sum {t : ℕ → ZFSet.{u}} (ht : ∀ i, t i = {zfNat i}) (
   · exact Set.disjoint_left.mpr fun z hz hz' ↦ hz'.elim (hdis (by decide) hz) (hdis (by decide) hz)
 
 /-- The pairing function of the natural numbers belongs to the model. -/
-private theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
+theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
     ZFSet.pair (ZFSet.pair (zfNat a) (zfNat b)) (zfNat c) ∈ π ↔ c = Nat.pair a b := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   let t (i : ℕ) : ZFSet.{u} := {zfNat i}
   have ht (i : ℕ) : t i ∈ V := by
     obtain ⟨A, hA, h⟩ := finite_mem (V := V) (Set.finite_singleton (zfNat.{u} i))
-      (Set.singleton_subset_iff.mpr (nat_mem i))
+      (Set.singleton_subset_iff.mpr (zfNat_mem i))
     convert hA
     exact ZFSet.ext fun x ↦ ZFSet.mem_singleton.trans (h x).symm
   have ht0 := ht 0
   have ht1 := ht 1
   have ht2 := ht 2
-  have h0 : zfNat.{u} 0 ∈ V := nat_mem 0
+  have h0 : zfNat.{u} 0 ∈ V := zfNat_mem 0
   have hi := definable_hasInjectionIn (V := V)
   let D (a q E : ZFSet.{u}) := ∃ b ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u}, q = ZFSet.pair b c ∧
     ∀ z ∈ V, z ∈ E ↔ z ∈ ZFSet.prod (t 0) (ZFSet.prod a a) ∨ z ∈ ZFSet.prod (t 1) b ∨
@@ -88,14 +85,12 @@ private theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
   have hD : Definable3 V D := by
     unfold D
     zfdef
-    exacts [.prod (.const ht0) (.prod (.var _) (.var _)), .prod (.const ht1) (.var _),
-      .prod (.const ht2) (.var _)]
   have hSd : Definable3 V S := by unfold S; zfdef [hD, hi]
   have hS (a b c e : ℕ) : S (zfNat a) (ZFSet.pair (zfNat b) (zfNat c)) (zfNat e) ↔
       e = a * a + b + c := by
-    have hp1 := prod_mem ht0 (prod_mem (nat_mem (V := V) a) (nat_mem a))
-    have hp2 := prod_mem ht1 (nat_mem (V := V) b)
-    have hp3 := prod_mem ht2 (nat_mem (V := V) c)
+    have hp1 := prod_mem ht0 (prod_mem (zfNat_mem (M := V) a) (zfNat_mem a))
+    have hp2 := prod_mem ht1 (zfNat_mem (M := V) b)
+    have hp3 := prod_mem ht2 (zfNat_mem (M := V) c)
     constructor
     · rintro ⟨E, hE, ⟨b', -, c', -, he, hD⟩, h⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -137,12 +132,6 @@ private theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega a, zfNat_mem_omega b⟩, _, zfNat_mem_omega c,
       rfl, _, zfNat_mem_omega a, _, zfNat_mem_omega b, rfl, h⟩
 
-/-- Quantifying over the set of natural numbers. -/
-theorem exists_nat {P : ZFSet.{u} → Prop} :
-    (∃ x ∈ ZFSet.omega.{u}, P x) ↔ ∃ n : ℕ, P (zfNat n) :=
-  ⟨fun ⟨x, hx, h⟩ ↦ by obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx; exact ⟨n, h⟩,
-    fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
-
 omit [TransitiveModel V] in
 /-- The pairs in the set representing a function. -/
 theorem Width.pair_iff {f : ℕ → ℕ} {φ : ZFSet.{u}} (h : Width V f φ) {n m : ℕ} :
@@ -154,7 +143,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     ∃ φ : ZFSet.{u}, Width V f φ := by
   obtain ⟨π, hπ, hpi⟩ := exists_pairing (V := V)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hnat (n : ℕ) : zfNat.{u} n ∈ V := nat_mem n
+  have hnat (n : ℕ) : zfNat.{u} n ∈ V := zfNat_mem n
   have hn0 := hnat 0
   induction hf with
   | zero => exact exists_width (R := fun _ m ↦ m = zfNat 0) (by zfdef) fun n m ↦
@@ -164,12 +153,12 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
   | left =>
     refine exists_width (R := fun n m ↦ ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair m b) n ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     exact ⟨fun ⟨b, h⟩ ↦ by simp [h], fun h ↦ ⟨n.unpair.2, by simp [h]⟩⟩
   | right =>
     refine exists_width (R := fun n m ↦ ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair b m) n ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     exact ⟨fun ⟨b, h⟩ ↦ by simp [h], fun h ↦ ⟨n.unpair.1, by simp [h]⟩⟩
   | pair _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -179,7 +168,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u},
       ZFSet.pair n a ∈ φ ∧ ZFSet.pair n b ∈ γ ∧ ZFSet.pair (ZFSet.pair a b) m ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi, Width.pair_iff hφ, Width.pair_iff hγ]
+    simp only [exists_mem_omega, hpi, Width.pair_iff hφ, Width.pair_iff hγ]
     grind
   | comp _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -188,7 +177,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     have := hγ.mem
     refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair n a ∈ γ ∧
       ZFSet.pair a m ∈ φ) (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+    simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
     grind
   | @prec f g _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -199,7 +188,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
       ZFSet.pair (ZFSet.pair y i) a ∈ π ∧ ZFSet.pair (ZFSet.pair z a) b ∈ π ∧ ZFSet.pair b j ∈ γ
     have hT (z y i j : ℕ) : T (zfNat z) (zfNat y) (zfNat i) (zfNat j) ↔
         j = g (Nat.pair z (Nat.pair y i)) := by
-      simp only [T, exists_nat, hpi, Width.pair_iff hγ]
+      simp only [T, exists_mem_omega, hpi, Width.pair_iff hγ]
       grind
     let F (z s : ZFSet.{u}) := ZFSet.IsFunc ZFSet.omega ZFSet.omega s ∧
       (∃ v ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat 0) v ∈ s ∧ ZFSet.pair z v ∈ φ) ∧
@@ -235,7 +224,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     refine exists_width (R := fun n m ↦ ∃ z ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair z k) n ∈ π ∧ ∃ s ∈ V, F z s ∧ ZFSet.pair k m ∈ s)
       (by zfdef [hFd]) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     change _ ↔ m = r n.unpair.1 n.unpair.2
     constructor
     · rintro ⟨z, k, rfl, s, -, hs, hm⟩
@@ -258,7 +247,7 @@ theorem exists_graph_of_primrec {f : ℕ → ℕ → ℕ} (hf : Primrec₂ f) :
     ZFSet.pair z c ∈ γ) (by zfdef) (prod_mem hω hω) hω, fun a b c ↦ ?_⟩
   have key : (∃ z ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat a) (zfNat b)) z ∈ π ∧
       ZFSet.pair z (zfNat c) ∈ γ) ↔ c = f a b := by
-    simp only [exists_nat, hpi, Width.pair_iff hγ]
+    simp only [exists_mem_omega, hpi, Width.pair_iff hγ]
     simp
   rw [← key, ZFSet.mem_pairSep]
   exact ⟨fun ⟨q, _, c', _, he, h⟩ ↦ by obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he; exact h,

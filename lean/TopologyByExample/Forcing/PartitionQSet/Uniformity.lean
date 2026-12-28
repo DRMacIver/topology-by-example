@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set and a partition with `𝔡 = ℵ₁ < non(ℳ)`
@@ -114,13 +114,8 @@ theorem exists_ctm_noSouslin_uniformity :
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
   have hs : β ∉ codes M b := fun h ↦ ZFSet.notMem_empty _ ((mem_codes hf hβ hβb).mp h).1
   have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-  refine supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht))
+    (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) hβ hK
 
 end PartitionQSet
 

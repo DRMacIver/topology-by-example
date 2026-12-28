@@ -5,12 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.PPIModel
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Assembly
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.OpenProblems.Resolved.TightModel.P22Model
+public import TopologyByExample.OpenProblems.Resolved.TightModel.PPIModel
 
 /-!
 # Joint consistency of the principles for the partition induction
@@ -46,14 +43,14 @@ private theorem power_of_arithmetic {V : Set ZFSet.{0}} [TransitiveModel V]
 
 private theorem power_after_branch {N : CTM.{0}} {T : ZFSet.{0}}
     (ht : T ∈ N.carrier) (hs : IsBinarySouslinTreeIn N.carrier T) {H : Set ZFSet.{0}}
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H)
     (hc : ContinuumEqAleph2In N.carrier) (hp : PowerAleph1EqContinuumIn N.carrier) :
     PowBound (N.extend _ hh).carrier := by
   have h := (souslinTree_powerAleph1EqContinuumIn_iff N ht hs hh).mpr hp
   refine hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
     aleph2In_mem h ?_
   rw [souslinTree_powersetIn_omega_eq N ht hs hh,
-    ccc_aleph2In_eq N _ (b3SouslinTreePoset_hasCCC T ht hs) hh]
+    ccc_aleph2In_eq N _ (souslinTreePoset_hasCCC T ht hs) hh]
   exact hc.2.in_larger_model (subset_genericExtension _ hh.one_mem)
 
 /-- The same countable transitive model realizes every hypothesis. -/
@@ -66,7 +63,7 @@ theorem iteration_model : ∃ N : CTM.{0}, JointModel N := by
   obtain ⟨G, hg, _⟩ := exists_generic M P P.one_mem_P
   obtain ⟨c, hb, hsplit, hc', hp, hD⟩ := hi G hg
   let N := M.extend P hg
-  let Q := b3SouslinTreePoset T c.last c.souslin
+  let Q := souslinTreePoset T c.last c.souslin
   obtain ⟨H, hh, _⟩ := exists_generic N Q Q.one_mem_P
   exact ⟨_, joint_of_tree N c.last c.souslin hh hb hsplit hc' hp hD
     (c.p22 hm' (power_of_arithmetic hc' hp) hh)

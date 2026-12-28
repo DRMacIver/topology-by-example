@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # From `2^ℵ₁ > 𝔠` to `2^ℵ₁ = 𝔠`
@@ -31,12 +30,11 @@ open TransitiveModel
 
 variable {v : UniverseProfile}
 
-/-- If a model of `𝔠 = ℵ₂` and `2^ℵ₁ > 𝔠` has the profile `v`, the profile which differs from `v`
-only in that `2^ℵ₁ = 𝔠` is realised. -/
-theorem realised_of_collapse (W : CTM.{u}) (hv : v.largePower = true) (h : v.Holds W.carrier)
-    (hc : ContinuumEqAleph2In W.carrier) :
-    ({v with largePower := false} : UniverseProfile).Realised.{u} := by
-  obtain ⟨N, hN, hp⟩ := exists_extension_powerAleph1EqContinuumIn W hc
+/-- An extension with no new `ω₁`-sequences in which `2^ℵ₁` has dropped to `𝔠` keeps every other
+entry of the profile. -/
+theorem Holds.lowerPower {W N : CTM.{u}} (h : v.Holds W.carrier) (hv : v.largePower = true)
+    (hN : NoNewAleph1Sequences W.carrier N.carrier) (hp : PowerAleph1EqContinuumIn N.carrier) :
+    ({v with largePower := false} : UniverseProfile).Holds N.carrier := by
   have hQW : ¬ ExistsQSetIn W.carrier := fun hQ ↦ h.largePower.mp hv hQ.powerAleph1EqContinuumIn
   have hQ : ¬ ExistsQSetIn N.carrier := fun hQ ↦ hQW (hN.existsQSetIn hQ)
   have ht {M : CTM.{u}} (hQ : ¬ ExistsQSetIn M.carrier) : TowerNumberEqAleph1In M.carrier := by
@@ -44,7 +42,7 @@ theorem realised_of_collapse (W : CTM.{u}) (hv : v.largePower = true) (h : v.Hol
     exact hQ (existsQSetIn_of_not_towerNumberEqAleph1In ht)
   have hM {M : CTM.{u}} (hQ : ¬ ExistsQSetIn M.carrier) : ¬ MartinAxiomAleph1In M.carrier :=
     fun h ↦ hQ (existsQSetIn_of_martinAxiomAleph1In h)
-  exact ⟨N, {
+  exact {
     ch := h.ch.trans hN.chIn_iff.symm
     largePower := by simp [hp]
     smallSplitting := h.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
@@ -58,7 +56,24 @@ theorem realised_of_collapse (W : CTM.{u}) (hv : v.largePower = true) (h : v.Hol
     martin := h.martin.trans (iff_of_false (hM hQW) (hM hQ))
     souslinHypothesis :=
       h.souslinHypothesis.trans (not_congr hN.existsBinarySouslinTreeIn_iff.symm)
-    closedPartition := h.closedPartition.trans hN.closedPartitionIn_iff.symm }⟩
+    closedPartition := h.closedPartition.trans hN.closedPartitionIn_iff.symm }
+
+/-- If a model of `𝔠 = ℵ₂` and `2^ℵ₁ > 𝔠` has the profile `v`, every generic collapse of the power
+set of `ω₁` gives the profile which differs from `v` only in that `2^ℵ₁ = 𝔠`. -/
+theorem Holds.powerCollapse {W : CTM.{u}} {G : Set ZFSet.{u}} (h : v.Holds W.carrier)
+    (hv : v.largePower = true) (hc : ContinuumEqAleph2In W.carrier)
+    (hG : IsGeneric (powerCollapsePoset W.carrier) G) :
+    ({v with largePower := false} : UniverseProfile).Holds (W.extend _ hG).carrier :=
+  h.lowerPower hv (collapseAleph2_noNewAleph1Sequences W _ hG)
+    (powerCollapse_powerAleph1EqContinuumIn hc hG)
+
+/-- If a model of `𝔠 = ℵ₂` and `2^ℵ₁ > 𝔠` has the profile `v`, the profile which differs from `v`
+only in that `2^ℵ₁ = 𝔠` is realised. -/
+theorem realised_of_collapse (W : CTM.{u}) (hv : v.largePower = true) (h : v.Holds W.carrier)
+    (hc : ContinuumEqAleph2In W.carrier) :
+    ({v with largePower := false} : UniverseProfile).Realised.{u} := by
+  obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
+  exact ⟨_, h.powerCollapse hv hc hG⟩
 
 variable {s b d c n B P : Bool}
 

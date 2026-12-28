@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # An uncountable `Q`-set with `𝔡 = ℵ₁ < non(ℳ)`
@@ -29,15 +30,14 @@ universe u
 
 namespace TopologyByExample.Forcing.BoundedQSet
 
-open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different TreePoset
+open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
 
 /-- The iteration with wide trees can be used at the stages without a task. -/
 theorem isBackdrop_wide (M : CTM.{u}) :
     IsBackdrop (wideSpec M aleph2In_mem isOrdinal_aleph2In) where
   pic := supplies_wide_isPicIn M _ _
   bounding := supplies_wide_givesBounding M _ _
-  small := fun _ _ hcc hs ↦ niceN_small hcc hs (checkN_mem base_mem)
-    checkN_base_small.1 checkN_base_small.2
+  small := (wideBounded M _).spec_small
 
 /-- A model with an uncountable `Q`-set and a Souslin tree in which point-countable families of
 closed sets omit points, with `𝔡 = ℵ₁ < non(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/

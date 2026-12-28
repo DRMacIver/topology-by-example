@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitChoice
+public import TopologyByExample.Forcing.PPoint.LimitCofinal
 
 /-!
 # States in the countable support construction

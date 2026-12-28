@@ -1,6 +1,6 @@
 # Classic $M[G]$ Forcing in Lean 4: Architecture and Build Plan
 
-Status: Approved architecture and Milestone 1–3 plan (6 December 2026); ready for Milestone 1 implementation. Working note; branch/worktree merges only after Milestone 3 is complete.
+This is the plan from which the forcing library was built. The [README of the library](../../lean/TopologyByExample/Forcing/README.md) describes it as it is now.
 
 ## 1. Aim and Scope
 

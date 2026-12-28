@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.CohenSymmetry.Names
 
 /-!
@@ -71,7 +71,7 @@ theorem exists_bit (hp : p ∈ (cohenPoset M κ hk).P)
 /-- The condition itself is finite as an external set of assignments. -/
 theorem finite_bits (hp : p ∈ (cohenPoset M κ hk).P) : Set.Finite {x | x ∈ p} := by
   obtain ⟨_, _, hf, hfin⟩ := (mem_cohenPoset_P hk).mp hp
-  refine (Set.Finite.image (fun x ↦ ZFSet.pair x (apply p x)) (finite_out hfin)).subset ?_
+  refine (Set.Finite.image (fun x ↦ ZFSet.pair x (apply p x)) (IsFiniteIn.finite hfin)).subset ?_
   intro x hx
   obtain ⟨u, b, rfl⟩ := hf.1 x hx
   exact ⟨u, mem_dom.mpr ⟨b, hx⟩, congrArg (ZFSet.pair u) (apply_eq_of_mem hf hx)⟩
@@ -83,7 +83,7 @@ theorem Renaming.image (hr : Renaming κ R) (hp : p ∈ (cohenPoset M κ hk).P) 
     x = ZFSet.pair (ZFSet.pair i m) b ∧ y = ZFSet.pair (ZFSet.pair j m) b
   let s := {y | ∃ x ∈ p, T x y}
   have hs : s.Finite := by
-    refine finite_relation (finite_bits hk hp) T ?_ (fun _ h ↦ h)
+    refine finite_of_relation (finite_bits hk hp) T ?_ (fun _ h ↦ h)
     rintro _ _ _ _ ⟨i, j, m, b, hij, rfl, rfl⟩ ⟨a, k, n, c, hak, he, rfl⟩
     obtain ⟨he', rfl⟩ := ZFSet.pair_inj.mp he
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
@@ -94,7 +94,7 @@ theorem Renaming.image (hr : Renaming κ R) (hp : p ∈ (cohenPoset M κ hk).P) 
     obtain ⟨⟨_, hm⟩, hb⟩ := bit_bounds hk hp hx
     exact pair_mem (pair_mem (trans hk (hr.valid hij).2) (trans hw hm))
       (trans (trans hw (zfNat_mem_omega 2)) hb)
-  obtain ⟨q, hqm, hqf, hq⟩ := realise_finite hs hs'
+  obtain ⟨q, hqm, hqf, hq⟩ := exists_isFiniteIn_of_finite hs hs'
   have bit (j m b : ZFSet.{u}) : Bit q j m b ↔ ∃ i, R i j ∧ Bit p i m b := by
     rw [Bit, hq]
     constructor
@@ -110,7 +110,7 @@ theorem Renaming.image (hr : Renaming κ R) (hp : p ∈ (cohenPoset M κ hk).P) 
     obtain ⟨⟨_, hm⟩, hb⟩ := bit_bounds hk hp h
     exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(hr.valid hij).2, hm⟩, hb⟩
   refine ⟨q, (mem_cohenPoset_P hk).mpr ⟨hqm, sub, ⟨?_, ?_⟩,
-    finite_in (dom_mem hqm) (finite_domain (finite_out hqf))⟩, bit⟩
+    isFiniteIn_of_finite (dom_mem hqm) (finite_dom (IsFiniteIn.finite hqf))⟩, bit⟩
   · intro x hx
     obtain ⟨u, _, v, _, he⟩ := ZFSet.mem_prod.mp (sub hx)
     exact ⟨u, v, he⟩

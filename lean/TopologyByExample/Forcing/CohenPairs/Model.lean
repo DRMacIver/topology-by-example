@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenPairs.Meeting
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # An array of ω₁ Cohen reals meeting dense relations on pairs

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.MeagreCovering
-public import TopologyByExample.Forcing.Bridge.MeagreUniformity
-public import TopologyByExample.Forcing.Bridge.MeagreUniformitySyntax
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.Principles.Meagre
+import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.Sacks.Model
 
 /-!
@@ -66,10 +66,10 @@ def meagreUniformityEqAleph1IndependentOfZFC :
   faithful := satisfies_meagreUniformityEqAleph1Sentence_iff.trans
     meagreUniformityEqAleph1In_univ_iff
   model := by
-    obtain ⟨N, -, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_modelB_sacks.{0}
+    obtain ⟨N, -, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_sacks.{0}
     exact ⟨N, satisfies_meagreUniformityEqAleph1Sentence_iff.mpr h⟩
   model_not := by
-    obtain ⟨N, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_modelA_fsRandom.{0}
+    obtain ⟨N, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_finiteSupportRandom.{0}
     exact ⟨N, fun hs ↦ h (satisfies_meagreUniformityEqAleph1Sentence_iff.mp hs)⟩
 
 /-- The sentence asserting that Baire space has a Luzin set is independent of ZFC. -/
@@ -78,10 +78,10 @@ def existsLuzinSetIndependentOfZFC : IndependentOfZFC ExistsLuzinSet where
   isSentence := ExistsLuzinSetIn.exists_sentence.choose_spec.1
   faithful := satisfies_existsLuzinSetSentence_iff.trans existsLuzinSetIn_univ_iff
   model := by
-    obtain ⟨N, -, -, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_modelB_sacks.{0}
+    obtain ⟨N, -, -, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_sacks.{0}
     exact ⟨N, satisfies_existsLuzinSetSentence_iff.mpr h⟩
   model_not := by
-    obtain ⟨N, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_modelA_fsRandom.{0}
+    obtain ⟨N, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_finiteSupportRandom.{0}
     exact ⟨N, fun hs ↦ h (satisfies_existsLuzinSetSentence_iff.mp hs)⟩
 
 end TopologyByExample.Forcing

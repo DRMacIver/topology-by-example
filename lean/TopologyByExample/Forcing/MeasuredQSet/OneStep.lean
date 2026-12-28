@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Limit
-import TopologyByExample.Forcing.MeasuredModel.Largest
-import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
+import TopologyByExample.Forcing.TestSystems.Names
 
 /-!
 # The one-step property of the poset of trees with measured creatures
@@ -46,7 +47,7 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
     (hRN : rates ∈ N) (hON : O ∈ N) (hJN : J ∈ N)
     (hJ : MergesR (valueTests V.carrier y W δ) rates O J)
     (hg : GoodR (valueTests V.carrier y W δ) rates N)
-    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) grid
+    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) natPairs
       (valueTests V.carrier y W δ).A Λ Γ) (hΓN : Γ ∈ N) (hR : Rated rates Λ) (hr : r ∈ N)
     (hi : InterpretsR (valueTests V.carrier y W δ) rates (D.poset h.sub h.T_mem h.Y_mem) Γ c r g)
     (hf : ∀ e < c, (valueTests V.carrier y W δ).Free g e (n e)) :
@@ -64,9 +65,8 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
   have hsr : P.Le s (apply r (zfNat j)) := hle.mpr ⟨hs, hrC j, hsr⟩
   have hPN : Has N P := ⟨h.env.C, le_mem_model h⟩
   have hgood : GoodAt (valueTests V.carrier y W δ) rates P N q := by
-    refine goodAt_iff.mpr (Relative.goodAt_of_rows h.model.model hPN hTN hRN hON hJN hJ.relative
-      (fun _ a b hab ha ↦ by_contra fun hb ↦ hJ.up a b hab hb ha) (fun _ _ _ _ h ↦ h)
-      (fun ρ hρ K hK hKt u hu ↦ ?_) fun t _ ht u hu k ↦ ?_)
+    refine goodAt_of_rows h.model.model hPN hTN hRN hON hJN hJ
+      (fun ρ hρ K hK hKt u hu ↦ ?_) fun t _ ht u hu k ↦ ?_
     · obtain ⟨e, rfl⟩ := mem_rates.mp hρ
       obtain ⟨k, hk⟩ := hrow K hK e hKt
       refine ⟨u, .refl hu.mem_left, k, fun m hm w hw a ha ↦ ?_⟩
@@ -76,7 +76,7 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
     · obtain ⟨_, _, -, h⟩ := ht.dense u hu.mem_left _ (zfNat_mem_omega 0)
       exact (ZFSet.notMem_empty _ (ht.small h)).elim
   refine ⟨q, hsP.trans (hsr.trans (hi.below j)), hq, fun G hG hqG ↦
-    ⟨MeasuredModel.goodR_of_goodAt' h.model.model hpow hPN hTN hT hRN hg.trace hq hgood hG hqG,
+    ⟨goodR_of_goodAt h.model.model hpow hPN hTN hT hRN hg.trace hq hgood hG hqG,
       fun e he m hmn p hpG a ha ↦ ?_⟩⟩
   obtain ⟨t, -, htp, htq⟩ := hG.directed hpG hqG
   rcases Nat.lt_or_ge m j with hmj | hmj
@@ -99,9 +99,9 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
   obtain ⟨ts, hts, rfl⟩ := (mem_combRow (P := P) hcs).mp hx
   have hb := hdec u m (comb ts) hvq (.inr ⟨hmj, hvs, hx⟩)
   have he' : ts[e]? = some (ts[e]'(hts.1 ▸ he)) := List.getElem?_eq_getElem _
-  have h1 := hΓ.down (hle.mpr ⟨hct, hcs, fun z hz ↦ mem_cone.mpr
-    ⟨hqs ((hle.mp htq).2.2 (mem_cone.mp hz).1), (mem_cone.mp hz).2⟩⟩) (hts.2 e _ he')
-  have h2 := hΓ.down ((hle.mpr ⟨hct, htC, cone_sub⟩).trans htp) ha
+  have h1 := hΓ.down (hle.mpr ⟨hct, hcs, fun z hz ↦ mem_subtreeAt.mpr
+    ⟨hqs ((hle.mp htq).2.2 (mem_subtreeAt.mp hz).1), (mem_subtreeAt.mp hz).2⟩⟩) (hts.2 e _ he')
+  have h2 := hΓ.down ((hle.mpr ⟨hct, htC, subtreeAt_subset⟩).trans htp) ha
   obtain rfl := encode_injective (zfNat_injective (hΓ.unique h2 h1))
   have hm := List.mem_of_getElem? he'
   exact fun h ↦ hb (h.mono (fun z hz ↦ List.mem_flatMap.mpr ⟨_, hm, hz⟩)

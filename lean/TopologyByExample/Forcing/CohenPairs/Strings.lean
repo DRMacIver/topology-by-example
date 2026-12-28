@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CohenPairs.Pairs
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.CohenSymmetry.Names
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import all TopologyByExample.Forcing.Cohen.Covering
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -40,7 +40,7 @@ def Covers (p i s : ZFSet.{u}) : Prop :=
 theorem exists_covering_string (N : CTM.{u}) (hk : κ ∈ N.carrier) (hi : i ∈ κ)
     {G : Set ZFSet.{u}} (hG : IsGeneric (cohenPoset N.carrier κ hk) G) (hp : p ∈ G) :
     ∃ s ∈ rndBinSeqs, Covers p i s := by
-  have hfin := finite_out ((mem_cohenPoset_P hk).mp (hG.subset hp)).2.2.2
+  have hfin := IsFiniteIn.finite ((mem_cohenPoset_P hk).mp (hG.subset hp)).2.2.2
   have h : Set.Finite {n : ℕ | ZFSet.pair i (zfNat n) ∈ dom p} :=
     hfin.preimage (f := fun n ↦ ZFSet.pair i (zfNat n))
       (fun _ _ _ _ he ↦ zfNat_injective (ZFSet.pair_inj.mp he).2)

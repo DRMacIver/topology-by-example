@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Table
 public import TopologyByExample.Forcing.PointKept.Meaning
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of good steps
@@ -82,9 +81,9 @@ theorem IsTable.exists_flat {Q : ForcingPoset V} (h : IsTable l e Q G) (hG : G �
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hP := Q.P_mem
   have hC : codeSet.{u} ∈ V := codeSet_mem
-  have hg : grid.{u} ∈ V := prod_mem hω hω
+  have hg : natPairs.{u} ∈ V := prod_mem hω hω
   let E := ZFSet.pairSep (fun s y ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ x ∈ codeSet.{u},
-    y = ZFSet.pair n x ∧ ∃ z ∈ grid.{u}, ZFSet.pair z n ∈ π ∧ ZFSet.pair s (ZFSet.pair z x) ∈ G)
+    y = ZFSet.pair n x ∧ ∃ z ∈ natPairs.{u}, ZFSet.pair z n ∈ π ∧ ZFSet.pair s (ZFSet.pair z x) ∈ G)
       Q.P (ZFSet.prod ZFSet.omega codeSet)
   have hE : E ∈ V := pairSep_mem (by zfdef) hP (prod_mem hω hC)
   have hiff (i j : ℕ) (s x : ZFSet.{u}) : ZFSet.pair s (ZFSet.pair (zfNat (Nat.pair i j)) x) ∈ E ↔

@@ -5,7 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Mathias.Spec
+public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Evaluate
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Names
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Schedule
 
 /-!

@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Souslin.Levels
+public import TopologyByExample.Forcing.Souslin.Submodel
 public import TopologyByExample.Forcing.TreePoset.Nodes
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Promises
@@ -55,7 +58,7 @@ theorem dom_subset_height (h : Model V θ K) (hT : IsBinarySouslinTreeIn V T) (h
 /-- The set of parameters used in most reflection arguments is countable. -/
 theorem exists_model_list (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
     ∃ θ K, Model V θ K ∧ ∀ x ∈ l, x ∈ K := by
-  obtain ⟨a, ha, hf, he⟩ := CohenSymmetry.realise_finite (M := V) (s := {x | x ∈ l})
+  obtain ⟨a, ha, hf, he⟩ := exists_isFiniteIn_of_finite (M := V) (K := {x | x ∈ l})
     (List.finite_toSet l) hl
   obtain ⟨θ, K, hK, hs⟩ := exists_model ha (isCountableIn_of_isFiniteIn ha hf)
   exact ⟨θ, K, hK, fun x hx ↦ hs ((he x).mpr hx)⟩
@@ -63,7 +66,7 @@ theorem exists_model_list (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
 /-- The elements of a finite set of nodes of the submodel belong to the submodel. -/
 theorem fins_subset (h : Model V θ K) (hs : s ∈ K) (hf : s ∈ fins V) : s ⊆ K :=
   h.countable_subset hs (isCountableIn_of_isFiniteIn (trans fins_mem hf)
-    (CohenSymmetry.finite_in (trans fins_mem hf) (mem_fins.mp hf).2))
+    (isFiniteIn_of_finite (trans fins_mem hf) (mem_fins.mp hf).2))
 
 /-- Every node of a Souslin tree has infinitely many extensions at some height. -/
 theorem exists_infinite_level (hT : T ∈ trees V) (hx : x ∈ T) (hβ : β ∈ aleph1In V) :
@@ -75,8 +78,8 @@ theorem exists_infinite_level (hT : T ∈ trees V) (hx : x ∈ T) (hβ : β ∈ 
     exacts [hTV, trans hTV hx, trans aleph1In_mem hβ, empty_mem V, zfNat_mem 1])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hl
   obtain ⟨hTK, hxK, hβK, h0K, h1K⟩ := hl
-  have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := (zfNat_mem_zfNat_iff 0 2).mpr (by lia)
-  have h1 : zfNat.{u} 1 ∈ zfNat.{u} 2 := (zfNat_mem_zfNat_iff 1 2).mpr (by lia)
+  have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := (zfNat_mem_iff (m := 0) (n := 2)).mpr (by lia)
+  have h1 : zfNat.{u} 1 ∈ zfNat.{u} 2 := (zfNat_mem_iff (m := 1) (n := 2)).mpr (by lia)
   have hne : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := zfNat_ne_of_ne (m := 0) (n := 1) (by lia)
   let step (b z : ZFSet.{u}) := insert (ZFSet.pair (dom z) b) z
   have hstep {b z} (hb : b ∈ zfNat.{u} 2) (hbK : b ∈ K) (hz : z ∈ T) (hzK : z ∈ K) :
@@ -146,7 +149,7 @@ theorem exists_avoids (hZV : Z ∈ V) (hZ : IsPromise V Z) (hT : T ∈ trees V)
     · have hl := (hZ β' hβ' w hw hwZ).1 c hc
       obtain ⟨S, x, rfl, _, _, h', rfl, hxz⟩ := hcz
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
-      exact nodeLe_pair.mpr ⟨rfl, subset_of_dom (tree_isFunction hS hz) hxz hyz
+      exact nodeLe_pair.mpr ⟨rfl, subset_of_dom_subset (tree_isFunction hS hz) hxz hyz
         ((lev_pair.mp hl).symm ▸ hβy)⟩
   · obtain ⟨γ, hγ, hβγ, -, hinf⟩ := exists_infinite_level hT hx hβ
     obtain ⟨w, hw, hwZ, hwv⟩ := (hZ β hβ v hv hvZ).2 γ hγ hβγ
@@ -242,7 +245,7 @@ theorem exists_spread (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fins
       · have hl := (hZ β₁ hβ₁' w₁ hw₁F hzZ).1 c hc
         obtain ⟨S, z, rfl, _, _, h', rfl, hzx⟩ := hce
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
-        exact hw₁ _ hc (nodeLe_pair.mpr ⟨rfl, subset_of_dom (tree_isFunction hTS hx) hzx hyx
+        exact hw₁ _ hc (nodeLe_pair.mpr ⟨rfl, subset_of_dom_subset (tree_isFunction hTS hx) hzx hyx
           ((lev_pair.mp hl).symm ▸ hβ₁)⟩)
       · obtain ⟨b, hb, hbc⟩ := hw₁v c hc
         exact ha e he b hb (hbc.trans hce)

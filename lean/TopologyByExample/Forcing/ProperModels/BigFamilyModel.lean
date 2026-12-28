@@ -6,19 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.FilterMiller.Real
-import TopologyByExample.Forcing.FilterMiller.Spec
-import TopologyByExample.Forcing.Mathias.Real
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.ProperModels.Subgraphs
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Examples.CountablyClosedPart1
 
 /-!
 # A model of Souslin's hypothesis with `𝔟 = ℵ₁ < 𝔰, cov(ℳ)`
@@ -41,51 +35,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing
 
-namespace FilterMiller
-
-variable {M : CTM.{u}}
-
-/-- The iterand is the forcing with big families. -/
-private theorem supplies_fmPoset : Supplies (iterSpec M) fun N Q ↦ Q = fmPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  have hp : (Q.eval hK).P = (fmPoset (M.extend P hK).carrier).P :=
-    (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
-  have hl : (Q.eval hK).le = (fmPoset (M.extend P hK).carrier).le :=
-    (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
-  have h1 : (Q.eval hK).one = (fmPoset (M.extend P hK).carrier).one :=
-    (Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _)
-  cases h : Q.eval hK
-  cases h' : fmPoset (M.extend P hK).carrier
-  simp only [h, h'] at hp hl h1
-  subst hp hl h1
-  rfl
-
-private theorem isPicIn_fmPoset {V : Set ZFSet.{u}} [TransitiveModel V] : IsPicIn V (fmPoset V) :=
-  isPicIn_of_finSeqs fmPoset_isProper fun p hp ↦ by
-    obtain ⟨q, o, -, -, rfl⟩ := mem_P_iff.mp hp
-    exact cd_subset q
-
-/-- The generic set is not split by a set of the ground model. -/
-private theorem addsUnsplit_fmPoset (N : CTM.{u}) : AddsUnsplit N (fmPoset N.carrier) := by
-  intro H hH
-  have hinf : IsInfiniteSubOmega (st.{u} (realSet H)) := by
-    refine ⟨st_subset _, fun m hm ↦ ?_⟩
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨a, ha, hma⟩ := realSet_infinite hH (m + 1)
-    exact ⟨zfNat a, mem_st.mpr ⟨a, ha, rfl⟩, zfNat_mem_iff.mpr hma⟩
-  refine ⟨st (realSet H), realSet_mem hH, hinf, fun Z hZ ⟨h2, h3⟩ ↦ ?_⟩
-  obtain ⟨m, h | h⟩ := realSet_unsplit hH (real_rd (α := ℕ) hZ)
-  · obtain ⟨x, hx, hmx⟩ := h3.2 _ (zfNat_mem_omega m)
-    obtain ⟨hx, hxZ⟩ := ZFSet.mem_sdiff.mp hx
-    obtain ⟨a, ha, rfl⟩ := mem_st.mp hx
-    exact hxZ (h a ha (zfNat_mem_iff.mp hmx).le)
-  · obtain ⟨x, hx, hmx⟩ := h2.2 _ (zfNat_mem_omega m)
-    obtain ⟨hx, hxZ⟩ := ZFSet.mem_inter.mp hx
-    obtain ⟨a, ha, rfl⟩ := mem_st.mp hx
-    exact h a ha (zfNat_mem_iff.mp hmx).le hxZ
-
-end FilterMiller
-
 open FilterMiller
 
 /-- **Souslin's hypothesis with `𝔟 = ℵ₁ < 𝔰, cov(ℳ)`** is realised, with `2^ℵ₁ > 𝔠` and with
@@ -97,22 +46,15 @@ theorem UniverseProfile.realised_noSouslin_bigFamilies_cohen (power : Bool) :
   have ho := (FilterMiller.iterSpec M).κ_ord
   let C := cohenSpec M hκ ho
   have hA : Supplies (limitMix (FilterMiller.iterSpec M) C) fun N Q ↦ IsPicIn N.carrier Q :=
-    supplies_limitMix (supplies_fmPoset.mono fun _ _ h ↦ h ▸ isPicIn_fmPoset)
-      (supplies_cohen_isPicIn M _ _)
+    supplies_limitMix supplies_isPicIn (supplies_cohen_isPicIn M _ _)
   have hAr : Supplies (limitMix (FilterMiller.iterSpec M) C) fun N Q ↦
       RowPreservingOn N.carrier Q columnRows lowerRight :=
     supplies_limitMix (supplies_fmPoset.mono fun _ _ h ↦ h ▸
         fmPoset_rowPreservingOn directedRows lowerRight_mem)
       ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ RowHitting.RowPreservingFor.on (h _))
-  have hu : Supplies (FilterMiller.iterSpec M) AddsUnsplit :=
-    supplies_fmPoset.mono fun N _ h ↦ h ▸ addsUnsplit_fmPoset N
-  refine ⟨limitMix (FilterMiller.iterSpec M) C, hA, supplies_limitMix (hu.mono fun N Q h H hH ↦ ?_)
-    (supplies_cohen_addsReal M _ _), fun G hG ↦ ?_⟩
-  · obtain ⟨A, hAN, hAi, h⟩ := h H hH
-    refine ⟨A, hAN, hAi.1, fun hn ↦ ?_⟩
-    obtain ⟨S, hS, hSA, h1, h2⟩ := exists_split_of_isInfiniteSubOmega hn hAi
-    exact h S ((mem_powersetIn omega_mem).mp hS).1
-      ⟨by rwa [ZFSet.ext fun x ↦ ZFSet.mem_inter.trans (and_iff_right_of_imp (hSA ·))], h2⟩
+  have hu : Supplies (FilterMiller.iterSpec M) AddsUnsplit := supplies_addsUnsplit
+  refine ⟨limitMix (FilterMiller.iterSpec M) C, hA, supplies_limitMix (hu.mono fun _ _ h ↦
+    h.addsReal) (supplies_cohen_addsReal M _ _), fun G hG ↦ ?_⟩
   have hAll := allPic_souslinFree hA
   have hs := hAll.not_splitting hCH hG hu.cofinally_limit
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_nonlimit

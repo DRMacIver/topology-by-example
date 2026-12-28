@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Definability.PurePairs
 
 /-!
 # Recovering families from small sets of conditions

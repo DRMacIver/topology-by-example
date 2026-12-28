@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Coding
 public import Mathlib.Order.Filter.Basic
+public import TopologyByExample.Forcing.CohenSymmetry.Coding
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 
 /-!
 # Coding proper filters on the integers

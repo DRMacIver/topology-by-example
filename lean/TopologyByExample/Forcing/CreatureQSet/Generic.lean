@@ -5,10 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.LaverHitting.Support
+public import TopologyByExample.Forcing.PartitionForcing.Different.Real
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureTower.QSet
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
+public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.Sequence.Subtrees
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -96,12 +102,9 @@ theorem IsCond.exists_differs (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
   exact ⟨q, hq, hqc, hqp, l, fun t ht hlt htT d hd ↦
     (h t ht hlt).1 _ htT (dom_eq (hqc.tree.seq ht)).symm _ hd⟩
 
-/-- All nodes of `p` whose length is more than `n` take the value `i` at `n`. -/
-def Decides (p n i : ZFSet.{u}) : Prop := ∀ s ∈ p, n ∈ dom s → ZFSet.pair n i ∈ s
-
 /-- Every condition contains one which decides the label at a place. -/
 theorem IsCond.exists_decides (hp : D.IsCond T Y p) (hpV : p ∈ V) (n : ℕ) :
-    ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ ∃ i ∈ ZFSet.omega.{u}, Decides q (zfNat n) i := by
+    ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ ∃ i ∈ ZFSet.omega.{u}, Different.Decides q (zfNat n) i := by
   have ht := hp.tree
   obtain ⟨s, hs, -, hl⟩ := ht.exists_above ht.ne (n := n + 1) (by rw [lh_empty]; omega)
   have hs' := ht.seq hs
@@ -109,10 +112,11 @@ theorem IsCond.exists_decides (hp : D.IsCond T Y p) (hpV : p ∈ V) (n : ℕ) :
     rw [dom_eq hs', hl]
     exact zfNat_mem_iff.mpr (Nat.lt_succ_self n)
   obtain ⟨i, hi⟩ := mem_dom.mp hns
-  refine ⟨cone p s, cone_mem hpV (trans hpV hs), hp.isCond_cone hs, cone_sub, i, ?_,
+  refine ⟨subtreeAt p s, subtreeAt_mem hpV (trans hpV hs), hp.isCond_cone hs, subtreeAt_subset, i,
+    ?_,
     fun t ht hnt ↦ ?_⟩
   · exact apply_eq_of_mem (finSeqs_isFunction hs') hi ▸ finSeqs_apply_mem_omega hs' hns
-  · obtain ⟨ht, h | h⟩ := mem_cone.mp ht
+  · obtain ⟨ht, h | h⟩ := mem_subtreeAt.mp ht
     · obtain ⟨j, hj⟩ := mem_dom.mp hnt
       exact (finSeqs_isFunction hs').2 _ _ _ hi (h hj) ▸ hj
     · exact h hi
@@ -120,7 +124,7 @@ theorem IsCond.exists_decides (hp : D.IsCond T Y p) (hpV : p ∈ V) (n : ℕ) :
 /-! ### The generic sequence of labels -/
 
 /-- The label at `n` is decided to be `i` by the filter. -/
-def IsLabel (G : Set ZFSet.{u}) (n i : ZFSet.{u}) : Prop := ∃ p ∈ G, Decides p n i
+def IsLabel (G : Set ZFSet.{u}) (n i : ZFSet.{u}) : Prop := ∃ p ∈ G, Different.Decides p n i
 
 section Generic
 
@@ -129,7 +133,7 @@ variable {G : Set ZFSet.{u}} (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hv :
 
 include hv hG
 
-private theorem cond_of_mem (hp : p ∈ G) : p ∈ V ∧ D.IsCond T Y p :=
+theorem cond_of_mem (hp : p ∈ G) : p ∈ V ∧ D.IsCond T Y p :=
   (mem_conds_of_valid hMV hv).mp (hG.subset hp)
 
 /-- Conditions with a definable property which are dense belong to the filter. -/
@@ -165,7 +169,8 @@ theorem exists_isLabel (n : ℕ) : ∃ i < D.N n, IsLabel G (zfNat n) (zfNat i) 
   have hn : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨q, hq, i, -, h⟩ := exists_mem hMV hT hY hv hG
-    (Q := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, Decides q (zfNat n) i) (by unfold Decides; zfdef)
+    (Q := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, Different.Decides q (zfNat n) i)
+    (by unfold Different.Decides; zfdef)
     fun p hpV hp ↦ hp.exists_decides hpV n
   have hl : IsLabel G (zfNat n) i := ⟨q, hq, h⟩
   obtain ⟨t, ht, hlt, d, hd, rfl⟩ := hl.exists_node hMV hT hY hv hG hq
@@ -228,7 +233,7 @@ end Generic
 /-! ### The extension -/
 
 /-- The sequence of labels belongs to the extension. -/
-private theorem exists_labels (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)
+theorem exists_labels (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)
     (hY : Y ∈ N.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric (D.poset hMN hT hY) G) :
     ∃ g ∈ (N.extend _ hG).carrier, ∀ n i, ZFSet.pair n i ∈ g ↔
       n ∈ ZFSet.omega.{u} ∧ i ∈ ZFSet.omega.{u} ∧ IsLabel G n i := by
@@ -236,8 +241,8 @@ private theorem exists_labels (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ 
   have hH : H ∈ (N.extend _ hG).carrier := genericSet_mem_genericExtension _ hG.toIsFilter
   have hHi {p} : p ∈ H ↔ p ∈ G := mem_genericSet hG.subset
   have hω : ZFSet.omega.{u} ∈ (N.extend _ hG).carrier := omega_mem
-  refine ⟨ZFSet.pairSep (fun n i ↦ ∃ p ∈ H, Decides p n i) ZFSet.omega ZFSet.omega,
-    pairSep_mem (by unfold Decides; zfdef) hω hω, fun n i ↦ ⟨fun h ↦ ?_, ?_⟩⟩
+  refine ⟨ZFSet.pairSep (fun n i ↦ ∃ p ∈ H, Different.Decides p n i) ZFSet.omega ZFSet.omega,
+    pairSep_mem (by unfold Different.Decides; zfdef) hω hω, fun n i ↦ ⟨fun h ↦ ?_, ?_⟩⟩
   · obtain ⟨_, h₁, _, h₂, he, p, hp, h⟩ := ZFSet.mem_pairSep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h₁, h₂, p, hHi.mp hp, h⟩

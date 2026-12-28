@@ -5,11 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.RandomGuess.CodeGood
 public import TopologyByExample.Forcing.RandomGuess.CodeNames
-import all TopologyByExample.Forcing.RandomGuess.MillerStep
-import TopologyByExample.Forcing.RandomGuess.Limit
-import TopologyByExample.Forcing.RandomGuess.MergeTests
+public import TopologyByExample.Forcing.RandomGuess.CodeProper
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.TestSystems.Names
 import Mathlib.Analysis.SpecificLimits.Basic
+import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.RandomGuess.MergeTests
+import TopologyByExample.Forcing.RandomGuess.MillerStep
 
 /-!
 # The forcing which codes a set has the one-step property
@@ -145,7 +150,7 @@ private noncomputable def zeroTable (P : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.prod P (ZFSet.prod ZFSet.omega (zfNat 1))
 
 private theorem mem_one {a : ZFSet.{u}} : a ∈ zfNat 1 ↔ a = zfNat 0 := by
-  rw [mem_zfNat]
+  rw [mem_zfNat_nat_iff]
   exact ⟨fun ⟨m, hm, h⟩ ↦ by obtain rfl : m = 0 := by omega
                              exact h, fun h ↦ ⟨0, by omega, h⟩⟩
 
@@ -156,7 +161,7 @@ private theorem natSet_empty : natSet.{u} ∅ = zfNat 0 := by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp (natSet_subset _ h)
     exact (zfNat_mem_natSet.mp h).elim
   · intro h
-    obtain ⟨m, hm, -⟩ := mem_zfNat.mp h
+    obtain ⟨m, hm, -⟩ := mem_zfNat_nat_iff.mp h
     exact absurd hm (Nat.not_lt_zero m)
 
 /-- A name of a sequence of empty lists. -/
@@ -195,7 +200,7 @@ private theorem relNames_zero : RelNames V Q.P (zeroTable Q.P) := by
       (hmem.mp h).2.2.trans natSet_empty.symm, fun c ↦ ?_⟩, fun F hF i ↦
         ⟨F, subset_rfl, hF, _, hmem.mpr ⟨hF, zfNat_mem_omega i, rfl⟩⟩⟩
   · change natSet ∅ ∈ V
-    exact natSet_empty ▸ nat_mem 0
+    exact natSet_empty ▸ zfNat_mem 0
   · have : valueAt ∅ c = ∅ := by
       ext s
       exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ h.elim⟩
@@ -277,7 +282,7 @@ private theorem exists_req (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr 
       (Table Q ZFSet.omega (tests V y S d).B (tests V y S d).U X → q = X) := by
     by_cases hXt : Table Q ZFSet.omega (tests V y S d).B (tests V y S d).U X
     · exact ⟨X, hX, relNames_of_table hP hle hXt, fun _ ↦ rfl⟩
-    · exact ⟨_, prod_in hm.model hPN (prod_in hm.model hω (hm.nat 1)), relNames_zero,
+    · exact ⟨_, Model.prod_mem hm.model hPN (Model.prod_mem hm.model hω (hm.nat 1)), relNames_zero,
         fun h ↦ (hXt h).elim⟩
   refine ⟨fun F ↦ K₁ F ∧ K₂ F, by bdef hne [hK₁, hK₂], fun F F' hF hFF h ↦
     ⟨hK₁o F F' hF hFF h.1, hK₂o F F' hF hFF h.2⟩, fun F hF ↦ ?_, q, hq, hqr,
@@ -307,7 +312,7 @@ private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V 
     (hP : IsCodes V W (points V U) (indices V Y) Q.P)
     (hle : ∀ p q, Q.Le p q ↔ p ∈ Q.P ∧ q ∈ Q.P ∧ p ⊆ q) (hQN : Has N Q) (hδ : δ ∈ aleph1In V)
     (hT : (sys V U δ).Mem N) (hG : (sys V U δ).Good N) {D R : ZFSet.{u}} (hDN : D ∈ N)
-    (hD : Table Q grid (sys V U δ).A (wide (sys V U δ).A (sys V U δ).W) D) (hRN : R ∈ N)
+    (hD : Table Q natPairs (sys V U δ).A (wide (sys V U δ).A (sys V U δ).W) D) (hRN : R ∈ N)
     (hRf : ZFSet.IsFunc ZFSet.omega Q.P R) {c : ℕ} {g : ℕ → ℕ → ℕ} {n : ℕ → ℕ}
     (hgi : ∀ i, ∀ e < c, ∀ m < i, ZFSet.pair (apply R (zfNat i))
       (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) (zfNat (g e m))) ∈ D)
@@ -347,7 +352,7 @@ private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V 
   obtain rfl : f = fun _ ↦ False := funext fun j ↦ propext ⟨hf z f hfN j, False.elim⟩
   obtain ⟨l, hl, hlf, hlN, hlX⟩ := exists_listing hm
   obtain ⟨A, hA, K, hK, hAlow, hAhigh, hAB⟩ := exists_all_names hm.model hQN hT hTI hDN hD c
-    (prod_in hm.model hPN (prod_in hm.model hω (hm.nat 1))) table_zero
+    (Model.prod_mem hm.model hPN (Model.prod_mem hm.model hω (hm.nat 1))) table_zero
   -- the tables
   have htab (k : ℕ) : ∃ Dc', Decided Q.P Dc' ∧ TabledIn N Dc' ∧
       ∀ F e m a, e < c + k → (Dc' F e m a ↔ tabDc A F e m a) := by
@@ -429,23 +434,13 @@ section
 
 variable {M : CTM.{u}} {O J D g q r₀ : ZFSet.{u}}
 
-/-- The weakest condition belongs to the submodels. -/
-private theorem one_mem_submodel (hm : ArithModel W θ N) : codeT.{u} fullTree ∈ N := by
-  have hA := hm.arithClosed
-  have : Ar (reals N) fun n : ℕ ↦ ∃ s : Seq, (∀ (i : ℕ) (v : Str), s[i]? = some v →
-      v.length = len i) ∧ encode s = n := by arith hA [primrec_len]
-  unfold Ar at this
-  have h : {n | ∃ s ∈ fullTree, encode s = n} ∈ reals N := by
-    simpa [fullTree] using this
-  exact h
-
 /-- **The one-step property for a good submodel.** -/
 private theorem oneStep_of_param (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) (hY : Y ∈ M.carrier)
     (hc : Catching V M.carrier U) (hδ : δ ∈ aleph1In V) (hJ : (sys V U δ).Merges O J)
     {z : ZFSet.{u}} (hz : ∀ θ N, Model M.carrier θ N → z ∈ N → ArithModel M.carrier θ N ∧
       r ∈ N ∧ powersetIn V ZFSet.omega ∈ N ∧ O ∈ N ∧ J ∈ N) :
     OneStep M (sys V U δ) (codePoset h hVM hY) z := by
-  intro θ N D r₀ g c n hθ hθr hθ1 hpow hNe hPN hlN hzN hT hG hDN hD hrN hgN hint hfree
+  intro θ N W₀ D r₀ g c n hθ hθr hθ1 hpow hNe hPN hlN hzN hT hR hG hDN _ hD hW₀ hrN hgN hint hfree
   obtain ⟨hm, hr, hPV, hO, hJN⟩ := hz θ N ⟨hθ, hθr, hθ1, hNe⟩ hzN
   let Q := codePoset h hVM hY
   have hP : IsCodes V M.carrier (points V U) (indices V Y) Q.P := isCodes_codePoset h hVM hY hc
@@ -455,7 +450,7 @@ private theorem oneStep_of_param (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
     have := h.isIn ⟨δ, hδ, rfl⟩
     exact ⟨hVM this.A, hVM this.W, hVM this.bad, hVM this.B, hVM this.U, hVM this.hit,
       hVM this.X, hVM this.K⟩
-  obtain ⟨D₀, hD₀, h1, h2, -, -⟩ := exists_start_table hm.model hQN hT hDN hD hgN hint
+  obtain ⟨D₀, hD₀, h1, h2, -, -⟩ := exists_start_table hm.model hQN hT hDN (hD.widen hW₀) hgN hint
   -- the given values
   have hga (e m : ℕ) : ∃ a : ℕ, apply g (ZFSet.pair (zfNat e) (zfNat m)) = zfNat a := by
     have := apply_mem_codomain hint.double.func
@@ -497,14 +492,9 @@ private theorem oneStep_of_param (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
     obtain ⟨hdX, hFd⟩ := ZFSet.mem_sep.mp hd
     obtain ⟨F', rfl⟩ := exists_natSet (hP.omega d (hXP hdX))
     exact ⟨F', hdN, hdX, fun s hs ↦ subset_of_natSet (fun n hn ↦ hFd n hn) (h4 hs)⟩
-  have hR : ({(sys V U δ).W} : ZFSet.{u}) ∈ N := by
-    have := elemSubmodel_upair_mem hm.model.mem hm.model.regular hm.model.omega
-      hm.model.elem.2.2 hT.W hT.W
-    simpa using this
   have hgood : GoodAt (sys V U δ) {(sys V U δ).W} Q N (natSet G) := by
-    refine goodAt_iff.mpr (Relative.goodAt_of_rows hm.model hQN hT hR hO hJN hJ.relative
-      (fun _ a b hab hb ↦ by_contra fun hb' ↦ hJ.up a b hab hb' hb) (fun _ _ _ _ h ↦ h)
-      (fun ρ hρ K hK hKt u hu ↦ ?_) fun X hX hXt u hu k ↦ ?_)
+    refine goodAt_of_rows hm.model hQN hT hR hO hJN hJ
+      (fun ρ hρ K hK hKt u hu ↦ ?_) fun X hX hXt u hu k ↦ ?_
     · obtain rfl := ZFSet.mem_singleton.mp hρ
       obtain ⟨R, rfl, hRP, hRG⟩ := hbel hu
       obtain ⟨m, h3⟩ := hrow K hK hKt
@@ -532,9 +522,8 @@ private theorem oneStep_of_param (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
       obtain ⟨F, hFP, h4, n', hn, b, hb, h5⟩ := h3 t (hRG ht) hl
       exact ⟨_, hcutR hRP ht, n', hn, b, hb, hXt.down (hcutF hRP hRG ht hFP h4) h5⟩
   refine ⟨natSet G, ((hle _ _).mpr ⟨hGP, (hint.below i).mem_left, hGi⟩ : Q.Le _ _).trans
-    (hint.below i), hNg, fun 𝒢 h𝒢 hG𝒢 ↦ ⟨goodR_singleton.mp (goodR_of_goodAt hm.model hpow hQN
-      (one_mem_submodel hm) hT hTI hR hG.trace hNg hgood h𝒢 hG𝒢),
-        fun e he m' hm' p hp b hb hbad ↦ ?_⟩⟩
+    (hint.below i), hNg, fun 𝒢 h𝒢 hG𝒢 ↦ ⟨goodR_of_goodAt hm.model hpow hQN hT hTI hR
+      hG.trace hNg hgood h𝒢 hG𝒢, fun e he m' hm' p hp b hb hbad ↦ ?_⟩⟩
   obtain ⟨w, hw, hwp, hwG⟩ := h𝒢.directed hp hG𝒢
   obtain ⟨R, rfl, hRP, hRG⟩ := hbel hwG
   obtain ⟨m, h3⟩ := hlow e he

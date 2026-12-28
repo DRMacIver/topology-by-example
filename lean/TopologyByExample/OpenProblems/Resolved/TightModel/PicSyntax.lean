@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.OpenProblems.Resolved.TightModel.MasterSyntax
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Satisfaction
 
 /-!
 # The isomorphism condition as a uniform test

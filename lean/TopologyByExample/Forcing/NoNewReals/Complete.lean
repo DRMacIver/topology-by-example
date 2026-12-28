@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.NoNewReals.Agree
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import Mathlib.Data.Set.Finite.Range
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # A lower bound for a sequence of names
@@ -53,20 +55,20 @@ theorem Suits.agree (h : Suits P K N g G) (h' : Suits P K N g G') (hg : MeetsDen
 section Common
 
 variable (hS : Setting P C) (hK : Base P C θ K) (hN : Base P C θ' N) (hKN : K ∈ N)
-  (hU : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  (hU : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
     (binPairs M.carrier)))) ∈ N) (hg : MeetsDense P K g) (hG' : Suits P K N g G')
 
 /-- The sets of branches described by codes in `N` belong to the extension of `N`. -/
 theorem branches_mem (hS : Setting P C) (hN : Base P C θ' N) (hKN : K ∈ N)
     (hKc : IsCountableIn M.carrier K) (hG : IsGeneric P G) (hqN : GenFor P N G) (h𝒴 : 𝒴 ∈ N)
     (hζ : ζ ∈ names P K) (hs : ∀ ζ B, ZFSet.pair ζ B ∈ 𝒴 →
-      B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier))) :
+      B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier))) :
     branches (M.extend P hG).carrier G (binPairs M.carrier) ζ 𝒴 ∈ genericSubmodel P N G := by
   have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
   have hNG := hN.extend hS hG hqN
   have hCG := hN.conds_mem hS hG
   have hA := names_mem hN hKN
-  have hpA := hN.model.trans (model_prod_mem hN.model hA hN.pairs)
+  have hpA := hN.model.trans (Model.prod_mem hN.model hA hN.pairs)
   obtain ⟨E, hE, hEn, hEv⟩ := exists_evalName hN.model hN.one_mem hA fun x hx ↦ (mem_names.mp hx).2
   have heG : val G E ∈ genericSubmodel P N G :=
     (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨E, hE, hEn, rfl⟩
@@ -83,7 +85,7 @@ theorem branches_mem (hS : Setting P C) (hN : Base P C θ' N) (hKN : K ∈ N)
       EvR (ρ 3) B (ρ 0) :=
     (PureDelta0.bex_pair_mem 2 ((PureDelta0.eq 1 3).and (pureDelta0_evR 5 0 2))).of_iff
       fun _ ↦ Iff.rfl
-  refine hNG.sep (model_finSubsets_mem hNG (model_prod_mem hNG hT (hN.sub hG hN.pairs))) hR
+  refine hNG.sep (model_finSubsets_mem hNG (Model.prod_mem hNG hT (hN.sub hG hN.pairs))) hR
     [ζ, 𝒴, val G E] (by simp [heG, hN.sub hG h𝒴, hN.sub hG (hN.model.countable_subset hKN hKc
       (mem_names.mp hζ).1)]) fun t _ ↦ ?_
   have hB {B} (h : ZFSet.pair ζ B ∈ 𝒴) : EvR (val G E) B t ↔ Ev G B t :=
@@ -213,7 +215,7 @@ private theorem exists_lower_bound {S : ZFSet.{u}} (hSM : S ∈ M.carrier) (hSK 
       subset_genericExtension P hG₁.one_mem hz
     have hbp : binPairs M.carrier ⊆ binPairs (M.extend P hG₁).carrier := fun x hx ↦ by
       have hA {V : Set ZFSet.{u}} [TransitiveModel V] :
-          ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+          ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (zfNat_mem 2)
       obtain ⟨h, h'⟩ := (mem_powersetIn hA).mp hx
       refine (mem_powersetIn hA).mpr ⟨hMV h, ?_⟩
       rwa [hS.aleph1 G' hG₁]
@@ -230,7 +232,7 @@ private theorem exists_lower_bound {S : ZFSet.{u}} (hSM : S ∈ M.carrier) (hSK 
     have hfin : Finite {c // c ∈ E ∧ ∃ τ ∈ names P K, ∃ x, c = ZFSet.pair (val G τ) x} :=
       Set.Finite.to_subtype (s := {c | c ∈ E ∧ ∃ τ ∈ names P K, ∃ x, c = ZFSet.pair (val G τ) x})
         ((mem_fins.mp hE).2.subset fun _ h ↦ h.1)
-    obtain ⟨E', -, -, hE'⟩ := CohenSymmetry.realise_finite (M := (M.extend P hG₁).carrier)
+    obtain ⟨E', -, -, hE'⟩ := exists_isFiniteIn_of_finite (M := (M.extend P hG₁).carrier)
       (Set.finite_range fun c ↦ ZFSet.pair (val G' (τ c)) (x c)) (by
         rintro _ ⟨c, rfl⟩
         have hcn := pair_mem_nodes.mp (hx c ▸ (mem_fins.mp hE).1 c.property.1)

@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.ProperPreservation.Localize
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Internal.Selector
+import Mathlib.Data.Set.Finite.Range
 import Mathlib.Tactic.Linarith
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The Laver property and coverings of Cantor space by nowhere dense sets
@@ -30,10 +31,10 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperPreservation
 
-open TransitiveModel PartitionForcing MillerUniformity
+open TransitiveModel PartitionForcing BinarySequence
 
 /-- A finite binary sequence with prescribed values. -/
-private theorem exists_seq (N : ℕ) (g : ℕ → ℕ) (hg : ∀ i, g i < 2) :
+theorem exists_seq (N : ℕ) (g : ℕ → ℕ) (hg : ∀ i, g i < 2) :
     ∃ t ∈ rndBinSeqs.{u}, dom t = zfNat N ∧ ∀ z, z ∈ t ↔ ∃ i < N,
       z = ZFSet.pair (zfNat i) (zfNat (g i)) := by
   obtain ⟨t, -, ht⟩ := finite_mem (V := (Set.univ : Set ZFSet.{u}))

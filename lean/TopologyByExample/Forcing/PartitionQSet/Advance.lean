@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionQSet.Walk
+public import TopologyByExample.Forcing.PartitionTight.Switch
 
 /-!
 # Entering a tree of walks

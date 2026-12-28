@@ -125,7 +125,7 @@ deployment to the site (`monographs/README.md`):
   first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences**,
   and certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
   joint PFA and tower-number regime relative to a supercompact cardinal (see
-  `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
+  `Forcing/Certificates/Basic.lean` for the exact scope of these certificates).
 - **Work-in-progress monographs (`monographs/wip/`):**
   - ***[Non-Hausdorff Topology and Domain Theory](monographs/wip/non-hausdorff-domain-theory/)***:
     23 properties of $T_0$ spaces, formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's
@@ -251,7 +251,7 @@ informal source or that surrounding expository prose is free of errors. For stan
 human-readable proofs of flagship results, see the [Journal](https://topologybyexample.com/journal/).
 For exact details of what the Lean and Python checks do and do not establish, see
 [`docs/verification.md`](docs/verification.md) and
-[`lean/TopologyByExample/Forcing/Bridge/Basic.lean`](lean/TopologyByExample/Forcing/Bridge/Basic.lean).
+[`lean/TopologyByExample/Forcing/Certificates/Basic.lean`](lean/TopologyByExample/Forcing/Certificates/Basic.lean).
 
 ## Layout
 

@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Real
-public import TopologyByExample.Forcing.CreatureTower.Tower
-public import TopologyByExample.Forcing.CreatureTower.Proper
+public import TopologyByExample.Forcing.Mathias.CoidealReal
+public import TopologyByExample.Forcing.Mathias.Positive
+public import TopologyByExample.Forcing.Mathias.CoidealProper
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperModels.Reals
 
@@ -81,32 +82,32 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {G : Set ZFSet.{u}} {H T Z f : 
 /-- The range of the generic real. -/
 @[expose] noncomputable def towerSet (N G : Set ZFSet.{u}) : ZFSet.{u} := ran (real N G)
 
-private theorem enum (hG : IsGeneric (towerPoset hH) G) :
+private theorem enum (hG : IsGeneric (coidealPoset hH) G) :
     IsInfiniteSubOmega (towerSet N G) ∧ ∀ (m : ℕ) (R : ZFSet.{u} → Prop),
       (∀ n : ℕ, m ≤ n → R (apply (real N G) (zfNat n))) →
         ∀ k ∈ towerSet N G, apply (real N G) (zfNat m) ∈ k → R k :=
-  exists_enum (isFunc_real hG) fun _ j hij ↦
-    real_strictMono hG (zfNat_mem_omega j) (zfNat_mem_iff.mpr hij)
+  exists_enum (Coideal.isFunc_real hG) fun _ j hij ↦
+    Coideal.real_strictMono hG (zfNat_mem_omega j) (zfNat_mem_iff.mpr hij)
 
 /-- The generic set is infinite. -/
-theorem towerSet_inf (hG : IsGeneric (towerPoset hH) G) :
+theorem towerSet_inf (hG : IsGeneric (coidealPoset hH) G) :
     IsInfiniteSubOmega (towerSet N G) := (enum hG).1
 
 /-- A property which holds for almost all values of the generic real holds for all large members of
 the generic set. -/
-theorem towerSet_almost (hG : IsGeneric (towerPoset hH) G) {R : ZFSet.{u} → Prop}
+theorem towerSet_almost (hG : IsGeneric (coidealPoset hH) G) {R : ZFSet.{u} → Prop}
     {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega)
     (h : ∀ n ∈ ZFSet.omega, m ⊆ n → R (apply (real N G) n)) :
     ∃ a ∈ ZFSet.omega, ∀ k ∈ towerSet N G, a ∈ k → R k := by
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-  exact ⟨_, apply_mem_codomain (isFunc_real hG) hm, (enum hG).2 m R fun n hn ↦
+  exact ⟨_, apply_mem_codomain (Coideal.isFunc_real hG) hm, (enum hG).2 m R fun n hn ↦
     h _ (zfNat_mem_omega n) (zfNat_subset_iff.mpr hn)⟩
 
 /-- No set of the ground model splits the generic set. -/
-theorem towerSet_unsplit (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N) :
+theorem towerSet_unsplit (hG : IsGeneric (coidealPoset hH) G) (hZ : Z ∈ N) :
     ¬ (IsInfiniteSubOmega (towerSet N G ∩ Z) ∧ IsInfiniteSubOmega (towerSet N G \ Z)) := by
   rintro ⟨h1, h2⟩
-  obtain ⟨m, hm, h | h⟩ := real_homogeneous hG hZ
+  obtain ⟨m, hm, h | h⟩ := Coideal.real_homogeneous hG hZ
   · obtain ⟨a, ha, h⟩ := towerSet_almost hG hm h
     obtain ⟨k, hk, hak⟩ := h2.2 a ha
     exact (ZFSet.mem_sdiff.mp hk).2 (h k (ZFSet.mem_sdiff.mp hk).1 hak)
@@ -116,14 +117,14 @@ theorem towerSet_unsplit (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N) :
 
 /-- The generic set is almost contained in each set which meets the members of the coideal in
 members of the coideal. -/
-theorem towerSet_almostSubset (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N)
+theorem towerSet_almostSubset (hG : IsGeneric (coidealPoset hH) G) (hZ : Z ∈ N)
     (h : ∀ X ∈ H, X ∩ Z ∈ H) : AlmostSubset (towerSet N G) Z := by
-  obtain ⟨m, hm, h⟩ := real_almost_mem hG hZ h
+  obtain ⟨m, hm, h⟩ := Coideal.real_almost_mem hG hZ h
   exact towerSet_almost hG hm h
 
 /-- The generic set is a diagonal intersection of a decreasing sequence of the ground model, or
 has a finite intersection with a member of the sequence. -/
-theorem towerSet_decides (hG : IsGeneric (towerPoset hH) G) (hf : f ∈ N)
+theorem towerSet_decides (hG : IsGeneric (coidealPoset hH) G) (hf : f ∈ N)
     (hff : ZFSet.IsFunc ZFSet.omega (powersetIn N ZFSet.omega) f)
     (hdec : ∀ n : ℕ, apply f (zfNat (n + 1)) ⊆ apply f (zfNat n)) :
     (∃ n : ℕ, ¬ IsInfiniteSubOmega (apply f (zfNat n) ∩ towerSet N G)) ∨
@@ -138,7 +139,7 @@ theorem towerSet_decides (hG : IsGeneric (towerPoset hH) G) (hf : f ∈ N)
   let R (Y : ZFSet.{u}) := (∃ n ∈ ZFSet.omega, ∀ X ∈ ran f, ZFSet.pair n X ∈ f →
       ∀ k ∈ Y, k ∉ X) ∨ (∀ X ∈ ran f, ZFSet.pair ∅ X ∈ f → Y ⊆ X) ∧
       ∀ a ∈ Y, ∀ k ∈ Y, a ∈ k → ∀ X ∈ ran f, ZFSet.pair (insert a a) X ∈ f → k ∈ X
-  obtain ⟨m, hm, Y, hY, hR, h⟩ := real_almost hG (R := R) (by unfold R; zfdef) fun X hX ↦ by
+  obtain ⟨m, hm, Y, hY, hR, h⟩ := Coideal.real_almost hG (R := R) (by unfold R; zfdef) fun X hX ↦ by
     by_cases hall : ∀ n : ℕ, X ∩ apply f (zfNat n) ∈ H
     · have hXN := hH.trans_mem hX
       have hHN := hH.mem
@@ -193,7 +194,7 @@ theorem towerSet_decides (hG : IsGeneric (towerPoset hH) G) (hf : f ∈ N)
       (h k hk hak), fun b hb hab k hk hbk ↦ ?_⟩
     have hko := (towerSet_inf hG).1 hk
     obtain ⟨b, rfl⟩ := mem_omega_iff.mp ((towerSet_inf hG).1 hb)
-    exact hR _ (h _ hb hab) k (h k hk (mem_trans_omega hko hab hbk)) hbk _
+    exact hR _ (h _ hb hab) k (h k hk (mem_trans_of_mem_omega hko hab hbk)) hbk _
       (mem_ran.mpr ⟨_, hp (n := b + 1)⟩) (hp (n := b + 1))
 
 end Filter
@@ -202,53 +203,27 @@ section Extension
 
 variable (M : CTM.{u}) {H : ZFSet.{u}} (hH : Coideal M.carrier H)
 
-/-- The generic real belongs to the extension. -/
-theorem real_mem_extend {G : Set ZFSet.{u}} (hG : IsGeneric (towerPoset hH) G) :
-    real M.carrier G ∈ omegaFunsIn (M.extend _ hG).carrier := by
-  refine mem_omegaFunsIn.mpr ⟨?_, isFunc_real hG⟩
-  have : TransitiveModel (genericExtension M.carrier (towerPoset hH).P G) :=
-    (M.extend _ hG).model
-  have hGs := genericSet_mem_genericExtension (towerPoset hH) hG.toIsFilter
-  have he : real M.carrier G = ZFSet.sep (fun x ↦ ∃ p ∈ genericSet (towerPoset hH) G,
-      ∃ s ∈ finSeqs ZFSet.omega, CodeOn p s ZFSet.omega ∧ x ∈ s)
-        (ZFSet.prod ZFSet.omega ZFSet.omega) := by
-    ext x
-    rw [real, ZFSet.mem_sep, ZFSet.mem_sep]
-    refine and_congr_right fun _ ↦ ⟨?_, ?_⟩
-    · rintro ⟨s, A, h, hs, hx⟩
-      exact ⟨_, (mem_genericSet hG.subset).mpr hs, s, h.seq,
-        (codeOn_iff (trans (towerPoset hH).P_mem (hG.subset hs)) h.seq).mpr ⟨A, h, rfl⟩, hx⟩
-    · rintro ⟨p, hp, s, hs, hc, hx⟩
-      have hp := (mem_genericSet hG.subset).mp hp
-      obtain ⟨A, h, rfl⟩ := (codeOn_iff (trans (towerPoset hH).P_mem (hG.subset hp)) hs).mp hc
-      exact ⟨s, A, h, hp, hx⟩
-  rw [he]
-  exact sep_mem_of_definable ((((PureDelta0.bex 2 (PureDelta0.bex 1
-    ((delta0_codeOn 1 0 3).and (PureDelta0.mem 5 0)))).toDefinablePred.spec
-      (finSeqs_mem_of_mem omega_mem) |>.spec omega_mem).spec hGs).of_iff
-        fun _ _ ↦ by simp only [envCons_zero, envCons_succ]) (prod_mem omega_mem omega_mem)
-
 /-- The generic set belongs to the extension. -/
-theorem towerSet_mem {G : Set ZFSet.{u}} (hG : IsGeneric (towerPoset hH) G) :
+theorem towerSet_mem {G : Set ZFSet.{u}} (hG : IsGeneric (coidealPoset hH) G) :
     towerSet M.carrier G ∈ (M.extend _ hG).carrier :=
-  ran_mem (mem_omegaFunsIn.mp (real_mem_extend M hH hG)).1
+  ran_mem (mem_omegaFunsIn.mp (Coideal.real_mem_omegaFunsIn M hH hG)).1
 
 /-- The poset adds a dominating function. -/
-theorem addsDominating_towerPoset : AddsDominating M (towerPoset hH) := fun G hG ↦
-  ⟨_, real_mem_extend M hH hG, fun f hf ↦ by
-    obtain ⟨m, hm, h⟩ := real_dominates hG hf
-    exact ⟨m, hm, fun n hn hmn ↦ (isOrdinal_omega.mem (apply_mem_codomain (isFunc_real hG)
+theorem addsDominating_coidealPoset : AddsDominating M (coidealPoset hH) := fun G hG ↦
+  ⟨_, Coideal.real_mem_omegaFunsIn M hH hG, fun f hf ↦ by
+    obtain ⟨m, hm, h⟩ := Coideal.real_dominates hG hf
+    exact ⟨m, hm, fun n hn hmn ↦ (isOrdinal_omega.mem (apply_mem_codomain (Coideal.isFunc_real hG)
       hn)).isTransitive _ (h n hn hmn)⟩⟩
 
 /-- The poset adds an unsplit set. -/
-theorem addsUnsplit_towerPoset : AddsUnsplit M (towerPoset hH) := fun _ hG ↦
+theorem addsUnsplit_coidealPoset : AddsUnsplit M (coidealPoset hH) := fun _ hG ↦
   ⟨_, towerSet_mem M hH hG, towerSet_inf hG, fun _ hS ↦ towerSet_unsplit hG hS⟩
 
 /-- The poset satisfies the isomorphism condition. -/
-theorem towerPoset_isPicIn {V : Set ZFSet.{u}} [TransitiveModel V] (hH : Coideal V H) :
-    IsPicIn V (towerPoset hH) :=
-  isPicIn_of_finSeqs (towerPoset_isProper hH) fun p hp ↦ by
-    obtain ⟨s, A, -, rfl⟩ := (mem_towerP hH).mp hp
+theorem coidealPoset_isPicIn {V : Set ZFSet.{u}} [TransitiveModel V] (hH : Coideal V H) :
+    IsPicIn V (coidealPoset hH) :=
+  isPicIn_of_finSeqs (coidealPoset_isProper hH) fun p hp ↦ by
+    obtain ⟨s, A, -, rfl⟩ := (mem_coidealP hH).mp hp
     exact ZFSet.sep_subset
 
 end Extension

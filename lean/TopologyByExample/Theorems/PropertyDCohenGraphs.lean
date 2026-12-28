@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenPrinciple
+public import TopologyByExample.Forcing.CountableTests.Principle
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.Filter.AtTopBot.Finite

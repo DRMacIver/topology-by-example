@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 public import TopologyByExample.Forcing.MeasuredModel.Transfer
-public import TopologyByExample.Forcing.RandomGuess.Merge
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.TestSystems.Merge
 
 /-!
 # Tests of strings of arbitrary lengths
@@ -62,7 +61,7 @@ open MeasuredQSet Encodable Filter
 /-- The indices of the tests which are merged: the test at the place `m` bounds the tests in the
 rows `i ≤ m` at the place `m`. -/
 @[expose] def codedIndices : ZFSet.{u} := ZFSet.sep (fun z ↦ ∃ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega,
-    (i ∈ m ∨ i = m) ∧ z = ZFSet.pair m (ZFSet.pair i m)) (ZFSet.prod ZFSet.omega grid)
+    (i ∈ m ∨ i = m) ∧ z = ZFSet.pair m (ZFSet.pair i m)) (ZFSet.prod ZFSet.omega natPairs)
 
 variable {l : ℕ → ℕ} {x : ℕ → Bool} {e m a b : ℕ} {V : Set ZFSet.{u}} [TransitiveModel V]
 
@@ -157,13 +156,6 @@ theorem HitsAt.mono {t t' : List Str} (h : HitsAt l x (encode (m, t))) (ht : t �
   obtain ⟨q, hq, h⟩ := h
   obtain rfl := encode_injective hq
   exact ⟨_, rfl, ht h⟩
-
-/-- A test which is contained in a test which is not bad is not bad. -/
-theorem coded_up {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ codedInclusions)
-    (hb : b ∉ (codedSystem.{u} l x).bad) : a ∉ (codedSystem.{u} l x).bad := by
-  obtain ⟨i, j, he, m, t, t', rfl, rfl, ht⟩ := mem_pairs.mp h
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact fun ha ↦ hb (mem_bad_coded.mpr ((mem_bad_coded.mp ha).mono ht))
 
 /-- The empty test has every rate. -/
 theorem exists_coded_test {ρ : ZFSet.{u}} (hρ : ρ ∈ codedRates) (m : ℕ) :
