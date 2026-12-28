@@ -72,7 +72,10 @@ namespace UniverseProfile
 
 /-- The extension of a ground model by `ℵ₂` Cohen reals. -/
 private theorem exists_cohen (power : Bool) :
-    ∃ (M N : CTM.{u}), M.carrier ⊆ N.carrier ∧ aleph1In N.carrier = aleph1In M.carrier ∧
+    ∃ (M : CTM.{u}) (G : Set ZFSet.{u})
+      (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+      let N := M.extend _ hG
+      IsGround M.carrier power ∧ M.carrier ⊆ N.carrier ∧ aleph1In N.carrier = aleph1In M.carrier ∧
       PairOver M.carrier N.carrier ∧ SplittingOver M.carrier N.carrier ∧ PairCode N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ (power ↔ ¬ PowerAleph1EqContinuumIn N.carrier) ∧
       SplittingNumberEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
@@ -90,7 +93,7 @@ private theorem exists_cohen (power : Bool) :
   have hpres (W : ZFSet.{u}) (hW : W ∈ M.carrier) (hWT : IsBinarySouslinTreeIn M.carrier W) :
       IsBinarySouslinTreeIn (M.extend P hG).carrier W :=
     cohenPoset_preserves_binarySouslinTree M aleph2In_mem hG hW hWT
-  exact ⟨M, M.extend P hG, hs, h1, hW.pairOver hs h1 hpres,
+  exact ⟨M, G, hG, hM, hs, h1, hW.pairOver hs h1 hpres,
     cohenPoset_aleph2_splittingOver M hCH hG, hW.mono hs h1 hpres, hc,
     power_of_ccc hM hccc (hasInjectionIn_cohenPoset_card aleph2In_mem isCardinalIn_aleph2In
       (omega_subset_alephNatIn 2)) hG hc,
@@ -102,6 +105,25 @@ private theorem exists_cohen (power : Bool) :
     cohenPoset_meagreUniformityEqAleph1In M aleph2In_mem
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In) hG⟩
 
+/-- Add `ℵ₂` Cohen reals and then force with a Souslin tree, keeping splitting reals with
+supports. The intermediate extension is recorded to transfer further properties to `N`. -/
+theorem exists_cohen_treeExtension (power : Bool) :
+    ∃ (M : CTM.{u}) (G : Set ZFSet.{u})
+      (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G) (N : CTM.{u}),
+      IsGround M.carrier power ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      TreeExtension (M.extend _ hG) N ∧
+      (withTree power true false true true false false false).Holds N.carrier ∧
+      SupportedSplittingIn N.carrier := by
+  obtain ⟨M, G, hG, hM, hsub, h1, hT, hS, -, hc, hp, hs, hb, hd, hcov, hn⟩ :=
+    exists_cohen.{u} power
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  obtain ⟨N, hN, h, hL⟩ := exists_treeExtension_of_pairOver (power := power) (s := true)
+    (b := false) (d := true) (c := true) (n := false) (B := false) (P := false) (M.extend _ hG)
+    (by constructor <;> simp [withTree, *]) hT hsub h1 hS (by simp) (by simp)
+  exact ⟨M, G, hG, N, hM, hc, hN, h, hL⟩
+
 /-- **The Cohen model followed by a Souslin tree.** `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`,
 splitting reals with supports and the separation and unpredictability principles, with `𝔠 = ℵ₂`. -/
 theorem exists_cohen_separation (power : Bool) :
@@ -109,13 +131,7 @@ theorem exists_cohen_separation (power : Bool) :
       ContinuumEqAleph2In N.carrier ∧ SupportedSplittingIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧
       UnpredictabilityPrincipleIn N.carrier := by
-  obtain ⟨M₀, M, hsub, h1, hT, hS, -, hc, hp, hs, hb, hd, hcov, hn⟩ := exists_cohen.{u} power
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  obtain ⟨N, hN, h, hL⟩ := exists_treeExtension_of_pairOver (power := power) (s := true)
-    (b := false) (d := true) (c := true) (n := false) (B := false) (P := false) M
-    (by constructor <;> simp [withTree, *]) hT hsub h1 hS (by simp) (by simp)
+  obtain ⟨_, _, _, N, -, hc, hN, h, hL⟩ := exists_cohen_treeExtension.{u} power
   exact ⟨N, h, hN.continuumEqAleph2In hc, hL, hN.separationPrincipleIn,
     hN.unpredictabilityPrincipleIn⟩
 
@@ -184,8 +200,9 @@ theorem exists_random_cohen_separation (power : Bool) :
       ContinuumEqAleph2In N.carrier ∧ SupportedSplittingIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧
       UnpredictabilityPrincipleIn N.carrier := by
-  obtain ⟨-, V, -, -, -, -, hW, hc, hp, -, hb, hd, -⟩ := exists_cohen.{u} power
-  exact exists_of_random V hW hc.2 (hp.trans (not_congr (power_iff_of_continuum hc).symm))
+  obtain ⟨M, _, hG, -, -, -, -, -, hW, hc, hp, -, hb, hd, -⟩ := exists_cohen.{u} power
+  exact exists_of_random (M.extend _ hG) hW hc.2
+    (hp.trans (not_congr (power_iff_of_continuum hc).symm))
     (by simp [hb]) (by simp [hd]) (by simp) (by simp) (by simp)
 
 /-- With either power of `ℵ₁`, one can have `𝔰 = cov(ℳ) = ℵ₁ < 𝔟 = 𝔠 = ℵ₂`, a Souslin
