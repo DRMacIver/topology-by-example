@@ -403,10 +403,10 @@ counts only profiles that force a sign. Run
 |---|---:|---:|---:|---:|
 | L | 7 | 64 | 6 | 24 |
 | N | 51 | 26 | 18 | 6 |
-| K | 5 | 82 | 10 | 4 |
+| K | 13 | 82 | 2 | 4 |
 | T | 3 | 86 | 6 | 6 |
-| A | 24 | 23 | 47 (2†) | 7 |
-| B | 15 | 0 | 58 (1†) | 28 |
+| A | 42 | 23 | 29 (2†) | 7 |
+| B | 16 | 0 | 57 (1†) | 28 |
 | J | 27 (1†) | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
@@ -415,17 +415,17 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 74 (1†) | 2 | 20 | 5 |
-| Total | 338 (2†) | 599 | 317 (3†) | 160 |
+| Total | 365 (2†) | 599 | 290 (3†) | 160 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 336 further pairs there are witnesses on both sides without a large cardinal
+For 363 further pairs there are witnesses on both sides without a large cardinal
 hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
 Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
-This gives **935 settled pairs without the extra hypothesis and 937 including it**.
-Of the remaining 477 pairs, 317 have a witness on one side and 160 have neither.
+This gives **962 settled pairs without the extra hypothesis and 964 including it**.
+Of the remaining 450 pairs, 290 have a witness on one side and 160 have neither.
 Three of the one-sided results also use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 986.
 

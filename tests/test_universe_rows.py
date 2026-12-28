@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 336, "±†": 2, "+": 86, "+†": 3, "−": 228, "?": 160,
+        "Y": 108, "N": 491, "±": 363, "±†": 2, "+": 86, "+†": 3, "−": 201, "?": 160,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 13
     report = StringIO()
@@ -777,11 +777,11 @@ def test_joint_families(tables):
             assert dict(LB=True, PD=True, US=True, J=True, MR=False).items() <= model.items()
             if suffix:
                 assert all(model[k] for k in ("FP", "SQ", "A", "B"))
-    # On the non-Q-set rows prefer a single witness for free sequences and compact points
-    # whenever available. Keep the general iteration for the remaining power choices.
+    # The four simultaneous principles cover both power choices in fourteen profiles.
+    # Additional compact point models also carry other information, such as uniformisation.
     free = {
         key: c for key, c in checks.items()
-        if (".FarRelationRows." in key and "_joint (" in key)
+        if (".FarRelationRows." in key and "_joint" in key)
         or (".CompactPoints." in key and lean.realised[key]["E"] and "FP" in lean.realised[key])
     }
     # On the same six Q-set profiles one iteration joins the positive principles
@@ -798,15 +798,21 @@ def test_joint_families(tables):
             assert dict(A=False, N=False, CD=True, US=True).items() <= dense.items()
             if tree == "noTree":
                 assert joint["A"] and joint["B"]
-    assert len(free) == 32
-    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 27
+    simultaneous = {k: c for k, c in free.items() if ".FarRelationRows." in k}
+    assert len(simultaneous) == 28
+    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in simultaneous}) == 28
+    for key, check in simultaneous.items():
+        model = lean.realised[key]
+        assert all(model[p] for p in ("E", "O", "C2", "FP", "SQ", "TI", "PP", "A", "B", "N", "J"))
+        assert model["K"] == model["Hu"]
+        assert "hasJointIterands_points" in check["proof"]
+        assert "ThinSetPrincipleIn N.carrier" in check["target"]
+    assert len(free) == 43
+    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 28
     assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
-    assert sum("PointFamiliesFreeIn N.carrier" in c["target"] for c in free.values()) == 12
+    assert sum("PointFamiliesFreeIn N.carrier" in c["target"] for c in free.values()) == 40
     for key, check in free.items():
-        if ".CompactPoints." in key:
-            assert "SeqCompactPointsFullIn N.carrier" in check["target"]
-        else:
-            assert "hasJointIterands_splittingFar" in check["proof"]
+        assert "SeqCompactPointsFullIn N.carrier" in check["target"]
         assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
         assert check["target"].count("∃") == 1
     ladders = [lean.realised[key] for key, c in checks.items() if "LadderUniformisationIn N.carrier" in c["target"]]
@@ -857,8 +863,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1247,
-        ("refuted", "checked"): 21,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1250,
+        ("refuted", "checked"): 18,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -867,7 +873,10 @@ def test_signed_universe_table(tables):
             if all(n not in u.exact for n, _ in p)} == {
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
-    assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
+    for pattern in ("~Co, K", "X, K", "X, A", "E, K"):
+        witness = pairs[tuple(u.literals(pattern))]
+        assert witness.level == "lean" and not witness.large_cardinal
+    assert pairs[tuple(u.literals("C, A"))].large_cardinal == "supercompact cardinal"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     for name in ("N", "A", "B"):
@@ -890,13 +899,14 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16448, "checked": 652, "paper": 135,
-        "excluded": 3629, "undetermined": 2536,
+        "lean": 16605, "checked": 497, "paper": 134,
+        "excluded": 3629, "undetermined": 2535,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 805
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 497
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 804
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 509
     by_pattern = {tool.show(t.pattern): t for t in table}
+    assert by_pattern["X, K, ~Al"].witness.level == "lean"
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
         assert all(p.level == "lean" for p in by_pattern[pattern].pairs)

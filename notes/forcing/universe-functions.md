@@ -218,7 +218,7 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 8 | 22 | 3 |
+| Lean only, all inputs witnessed | 8 | 20 | 3 |
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
 | All records, all inputs witnessed | 2 | 5 | 8 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 116 |

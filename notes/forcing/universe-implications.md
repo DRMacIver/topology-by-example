@@ -20,11 +20,11 @@ of letters gives four questions. Both signs of every single letter are witnessed
 | Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
-| One of each | 36 | 661 | 11 | 20 | 728 |
+| One of each | 36 | 664 | 8 | 20 | 728 |
 | Two of the fourteen further properties | 2 | 320 | 15 | 27 | 364 |
-| All pairs | 84 | 1,247 | 26 | 47 | 1,404 |
+| All pairs | 84 | 1,250 | 23 | 47 | 1,404 |
 
-There are **73 gaps using only the Lean results**, of which 26 have proposed
+There are **70 gaps using only the Lean results**, of which 23 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -53,7 +53,7 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Al | Hu, ~Mp |
 
 There are 83 exclusions of three signed properties for which no pair is already
-excluded. In 21 of these every pair is actually witnessed using Lean, rising to
+excluded. In 22 of these every pair is actually witnessed using Lean, rising to
 24 with drafts. Four exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
 We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
@@ -74,15 +74,15 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,448 |
+| Witnessed in Lean | 16,605 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 652 |
-| Drafts awaiting a second reading | 135 |
+| Drafts checked by a second reader | 497 |
+| Drafts awaiting a second reading | 134 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 805 |
+| Unwitnessed, with every pair witnessed | 804 |
 
-The last line is where to look for questions specific to triples. In 497
-of these cases all three pairs have Lean witnesses. Restricting the 805
+The last line is where to look for questions specific to triples. In 509
+of these cases all three pairs have Lean witnesses. Restricting the 804
 to the fourteen further properties leaves 238. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
@@ -393,17 +393,15 @@ $2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
 already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
 thus has size at most the continuum and fails sequential compactness.
 
-## The 26 gaps with proposed countermodels
+## The 23 gaps with proposed countermodels
 
-Of these, 21 first have a countermodel at the level of drafts checked by a second reader.
+Of these, 18 first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
 | BN | ~N, ~A, ~B |
-| X | ~K, ~A |
 | C | A |
 | ~Me | ~L |
-| E | ~K |
 | Co | A |
 | Pa | ~L |
 | N | A, ~I |
@@ -447,8 +445,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,028 [joint records](universe-theorems.yaml).
-These 1,129 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,039 [joint records](universe-theorems.yaml).
+These 1,140 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -456,8 +454,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,166 records. The two draft levels
-bring it to 1,855 and 1,939 respectively. All are kept separate from
+for named models, bringing the total to 1,177 records. The two draft levels
+bring it to 1,866 and 1,950 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

@@ -468,6 +468,9 @@ interpretations:
 # conjunction in the cited theorem. The kernel checks the output in that same
 # witness. The signs of the individual conclusions are specified separately.
 projections:
+  jointPrinciples: 'fun _ ⟨v, c, ⟨f, s, t, p⟩, u⟩ ↦ ⟨v, c, f, s, t, p, u⟩'
+  jointMillerPlain: 'fun _ ⟨v, c, b, r, g, a, h, u, s, q⟩ ↦ ⟨v, c, b, r, g, a, h, u, s rfl, q⟩'
+  jointMillerPower: 'fun _ ⟨v, c, b, r, g, a, h, u, _, q⟩ ↦ ⟨v, c, b, r, g, a, h, u, q⟩'
   diamondStat: 'fun _ ⟨_, d, _⟩ ↦ d'
   martinTower: 'fun _ ⟨m, c, x, h, b, t, e, o, _, n⟩ ↦ ⟨m, c, x, h, b, t, e, o, n⟩'
   centredTower: >-
@@ -567,30 +570,20 @@ families:
 - rows: [plain, power]
   trees: [false]
   args:
-  - TopologyByExample.Forcing.FarRelationRows.hasJointIterands_splittingFar
+  - TopologyByExample.Forcing.ThinSets.Joint.hasJointIterands_points
   - power
-  - (Or.inr TopologyByExample.Forcing.FarRelationRows.keptByLastStep_splittingFar)
+  - (Or.inr TopologyByExample.Forcing.ThinSets.Joint.keptByLastStep)
   cases:
-  - {cell: '1', theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_cohen_joint, also: 'C2, FP'}
-  - {cell: '2B', theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_joint, also: 'C2, FP'}
-  - {cell: '5', theorem: TopologyByExample.Forcing.FarRelationRows.exists_hechler_joint, also: 'C2, FP, US'}
-  - {cell: '6B', theorem: TopologyByExample.Forcing.FarRelationRows.exists_laver_joint, also: 'C2, FP'}
-- rows: [power]
-  trees: [false]
-  args:
-  - TopologyByExample.Forcing.FarRelationRows.hasJointIterands_splittingFar
-  - power
-  - (Or.inr TopologyByExample.Forcing.FarRelationRows.keptByLastStep_splittingFar)
-  cases:
-  - {cell: '3', theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_cohen_joint, also: 'C2, FP'}
-  - {cell: '4', theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_joint, also: 'C2, FP'}
-  - {cell: '7', theorem: TopologyByExample.Forcing.FarRelationRows.exists_narrow_joint, also: 'C2, FP'}
-  - {cell: '8', theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint, also: 'C2, FP, US'}
-  - {cell: '10', theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint, also: 'C2, FP, US'}
-  - {cell: '11', theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_wide_joint, also: 'C2, FP'}
-  - {cell: '11P', theorem: TopologyByExample.Forcing.FarRelationRows.exists_wide_joint, also: 'C2, FP'}
-  - {cell: '12', theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_joint, also: 'C2, FP, US'}
-  - {cell: '12P', theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_joint, also: 'C2, FP, US'}
+  - {cell: '1', theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_cohen_joint, also: 'C2, FP, SQ, TI, PP'}
+  - {cell: '2B', theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_joint_localization, also: 'C2, BL, MG, FP, SQ, TI, PP'}
+  - {cell: '3', theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_cohen_joint, also: 'C2, FP, SQ, TI, PP'}
+  - {cell: '4', theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_joint, also: 'C2, FP, SQ, TI, PP'}
+  - {cell: '5', theorem: TopologyByExample.Forcing.FarRelationRows.exists_hechler_joint_hitting, also: 'C2, SH, US, FP, SQ, TI, PP'}
+  - {cell: '6B', theorem: TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting, also: 'C2, BL, SH, MG, FP, SQ, TI, PP'}
+  - {cell: '7', theorem: TopologyByExample.Forcing.FarRelationRows.exists_narrow_joint, also: 'C2, FP, SQ, TI, PP'}
+  - {cell: '9', theorem: TopologyByExample.Forcing.FarRelationRows.exists_splitting_miller_joint, also: 'C2, LB, FP, SQ, TI, PP'}
+  - {cell: '11', theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_wide_joint, also: 'C2, FP, SQ, TI, PP'}
+  - {cell: '11P', theorem: TopologyByExample.Forcing.FarRelationRows.exists_wide_joint, also: 'C2, FP, SQ, TI, PP'}
 - rows: [plain]
   trees: [false]
   args: []
@@ -627,6 +620,34 @@ families:
 # Boolean values of the exact properties, e.g. X for power and O for no tree.
 # Records without a profile claim just the explicit conjunction.
 joint:
+- theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint
+  profiles: [realised_noSouslin_cohen, realised_noSouslin_cohen_power]
+  args: &jointArgs
+  - TopologyByExample.Forcing.ThinSets.Joint.hasJointIterands_points
+  - X
+  - (Or.inr TopologyByExample.Forcing.ThinSets.Joint.keptByLastStep)
+  also: 'C2, FP, SQ, TI, PP, US'
+  project: jointPrinciples
+- theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint_principles
+  profile: realised_miller_noTree
+  args: *jointArgs
+  also: 'C2, BL, MR, MG, MB, SH, US, SC, FP, SQ, TI, PP'
+  project: jointMillerPlain
+- theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint_principles
+  profile: realised_miller_noTree_power
+  args: *jointArgs
+  also: 'C2, BL, MR, MG, MB, SH, US, FP, SQ, TI, PP'
+  project: jointMillerPower
+- theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_joint
+  profiles: [realised_noPartition_noTree, realised_noPartition_noTree_power]
+  args: *jointArgs
+  also: 'C2, FP, SQ, TI, PP, US'
+  project: jointPrinciples
+- theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_joint
+  profiles: [realised_sacks_noTree, realised_sacks_noTree_power]
+  args: *jointArgs
+  also: 'C2, FP, SQ, TI, PP, US'
+  project: jointPrinciples
 - {theorem: TopologyByExample.Forcing.exists_ctm_nsv_ma_aleph1, also: 'MA, C2, ~X, ~BN, Hu, C, TC, O, NT', project: martinTower}
 - {theorem: TopologyByExample.Forcing.exists_ctm_st_ma_sigma_centred_nsv, also: '~O, TC, ~BN, C2, ~X, NS', project: centredTower}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_dominating_principles, profiles: [realised_sacks_noTree, realised_sacks_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X, Pa], also: 'C2, DP, WB, SE, ~UC'}

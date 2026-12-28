@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 336 | Two models of the same exact profile with opposite signs |
+| Independent | 363 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 317 | One model, including three conditional positive witnesses |
+| One sign known | 290 | One model, including three conditional positive witnesses |
 | Neither sign known | 160 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **937 of 1,414**,
-or **935** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 477 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **964 of 1,414**,
+or **962** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 450 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -56,7 +56,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 91 interpretation claims, 316 signed
-rules and 1,028 joint model claims. Each record must use the same existential
+rules and 1,039 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -93,6 +93,37 @@ completion of a partial record gives no new witness.
   arguments. Check the actual declarations before following older plans.
 
 ## Constructions
+
+### Four principles in one iteration
+
+The [joint iteration](../../../lean/TopologyByExample/Forcing/ThinSets/Joint/Result.lean)
+gives FP, SQ, TI and PP simultaneously. All four hold for both power choices
+in 1, 2B, 3, 4, 5, 6B, 7, 8, 9, 10, 11, 11P, 12 and 12P without Souslin
+trees or uncountable $Q$-sets. The four principles give N and A. These
+profiles have J, so B follows as well. In 1, 2B, 5 and 6B we have Hu, and
+A with TI then gives K. In particular, the Mathias and Cohen iteration with
+large $2^{\aleph_1}$ witnesses X, K and ¬Al together.
+
+The ground model can have more than $\aleph_2$ subsets of $\omega_1$.
+Consequently it would not suffice to assign a separate stage to each
+relation. Instead each limit starts a block handling the whole current
+collection. The [thin-set order](../../../lean/TopologyByExample/Forcing/ThinSets/Joint/Stage.lean)
+uses countable sets of pairs, with a thin projection at each relation.
+The [omitted-point order](../../../lean/TopologyByExample/Forcing/JointPoints/Stage.lean)
+uses tuples of representatives. A countable family of basic open sets
+depends on countably many coordinates. On these coordinates a diagonal
+subsequence argument supplies a cluster point. This is what makes the
+maximal family of small open sets closed under countable covers of
+basic opens. The omitted-point step works without CH.
+
+[Reflection and the last collapse](../../../lean/TopologyByExample/Forcing/ThinSets/Joint/Iteration.lean)
+give the principles in the final model. In the
+[Miller case](../../../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean)
+the same model also supplies the grouping, approximation, hitting and
+reaping properties. The [splitting Miller iteration](../../../lean/TopologyByExample/Forcing/JointFar/Miller.lean)
+handles $\mathfrak s=\mathfrak b=\aleph_1 < \mathfrak d$ and
+$\operatorname{non}(\mathcal M)>\aleph_1$ in 9.
+The two choices of the power set are checked separately.
 
 ### Refined splitting in 1S
 
