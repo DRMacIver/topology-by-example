@@ -46,18 +46,25 @@ theorem hasFiltersFor (hhit : B.SchedulesNames (SomeSet WithSort) ZFSet.omega)
     exact fun A hA ha ↦ hs.countable A hA ha.1 ha.2
   exact fun _ hπ _ ↦ withSort_of_poset hcc ht hs hπ
 
-/-- The specialising poset of a Souslin tree is sorted and has countable traces. -/
-theorem not_existsBinarySouslinTreeIn (hhit : B.SchedulesNames (SomeSet WithSort) ZFSet.omega)
-    (hG : IsGeneric (B.poset B.index_top) G) :
-    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
+/-- Filters for sorted ccc orders with countable traces rule out Souslin trees. -/
+theorem not_existsBinarySouslinTreeIn_of_filters {N : Set ZFSet.{u}} [TransitiveModel N]
+    (hF : ∀ Q : ForcingPoset N, HasCCC N Q → HasInjectionIn N Q.P (aleph1In N) →
+      HasCountableTraces N Q → (∃ C Cl Bd, IsSorted N Q.P Q.le C Cl Bd) →
+      HasFiltersFor N Q (aleph1In N)) : ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨T, hT, h⟩
   have hi := (souslinTree_empty_and_inj hT h).2
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := exists_not_filter_specialisingPoset hT h
-  obtain ⟨H, hH, hHP, -, -, hd, hm⟩ := hasFiltersFor hhit hG
+  obtain ⟨H, hH, hHP, -, -, hd, hm⟩ := hF _ (hasCCC_specialisingPoset hT h)
     (CoherentTree.hasInjectionIn_colourPoset hi) (hasCountableTraces_specialisingPoset hT h)
     (exists_isSorted_colourPoset hT (strictInclusionOn_mem hT) (thinOrder_strictIncl hT h) hi)
     𝒟 h𝒟 h𝒟i h𝒟d
   exact hno H hH hHP hd hm
+
+/-- The specialising poset of a Souslin tree is sorted and has countable traces. -/
+theorem not_existsBinarySouslinTreeIn (hhit : B.SchedulesNames (SomeSet WithSort) ZFSet.omega)
+    (hG : IsGeneric (B.poset B.index_top) G) :
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  not_existsBinarySouslinTreeIn_of_filters fun _ _ ↦ hasFiltersFor hhit hG
 
 end Sorted
 

@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {I d c γ δ κ a b s s' t w τ 𝒦 S i n q x φ ρ F A : ZFSet.{u}}
 
 /-- A generic filter for finite partial functions contains the parts of its conditions. -/
@@ -81,7 +81,7 @@ theorem exists_club_cohen {T : Set ZFSet.{u}} [TransitiveModel T] {Hs Z : ZFSet.
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A definable rule deciding membership by conditions off the block suffices to split. -/
-theorem splits_of_rule (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
+theorem splits_of_rule [Book.Ccc B] (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
     {H : Set ZFSet.{u}} (hX : IsGenExt (St hG (B.index_lt hκ)) (St hG (B.index_succ hκ))
       (cohen (St hG (B.index_lt hκ))) (cohenLe (St hG (B.index_lt hκ))) H)
     (hbit : ∀ δ ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u},
@@ -127,7 +127,7 @@ def Puts (Y K p w t : ZFSet.{u}) : Prop :=
 
 /-- On a stationary set the conditions which put the members of the family into `F` have their
 places below the indices in one finite set. -/
-theorem Reduct.exists_finite_part (hκ : κ ∈ aleph2In M.carrier)
+theorem Reduct.exists_finite_part [Book.Ccc B] (hκ : κ ∈ aleph2In M.carrier)
     {hκ' : insert κ κ ∈ aleph2In M.carrier}
     (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A (insert κ κ) hκ') (he : S ∈ St hG (B.index_lt hκ))
     {H : Set ZFSet.{u}} {Hs Y : ZFSet.{u}} (hHs : Hs ∈ St hG (B.index_succ hκ))
@@ -185,7 +185,8 @@ theorem Reduct.exists_finite_part (hκ : κ ∈ aleph2In M.carrier)
     exact ⟨p, hp, t, ht, hc, hpt⟩
 
 /-- **Refinements for a constant level.** -/
-theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
+theorem Reduct.exists_isRefinement_succ [Book.Ccc B]
+    (hM : IsNodeModel hG I d c) (hκ : κ ∈ aleph2In M.carrier)
     {hκ' : insert κ κ ∈ aleph2In M.carrier}
     (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A (insert κ κ) hκ') (hl : IsLim κ)
     (hlev : ∀ x ∈ A, ∀ s a, Member φ x s a → HasLevel hG κ s)

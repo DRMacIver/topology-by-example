@@ -103,7 +103,8 @@ theorem TreeSteps.cohenAt_lift (hα : α ∈ aleph2In (M.extend _ hb).carrier) (
     CohenAt C E.c hα := by
   intro K hK
   obtain ⟨hK', -, -, hr⟩ := hl.stage hα hK
-  rw [hr, hl.one, cohen_eq hl.one]
+  have hw : (BookFrame.standard (M.extend _ hb)).frame.W = aleph1In M.carrier := hl.one
+  rw [hr, hw, cohen_eq hl.one]
   exact h.elim (fun hs ↦ hs.2.cohenAt _ ha K hK') (fun hp ↦ hp.2.cohenAt _ ha K hK')
 
 include hC
@@ -117,9 +118,9 @@ theorem TreeSteps.sortedAt_lift (hα : α ∈ aleph2In (M.extend _ hb).carrier) 
   · refine .inl fun K hK ↦ ?_
     obtain ⟨hK₀, hb₀, he₀, hr₀⟩ := hl.stage hα hK
     have hcc := (C.good_iff hα).mp hg K hK
-    change SomeSet WithSort ((M.extend _ hb).extend _ hK).carrier
+    change SomeSet WithSort ((M.extend _ hb).extend (C.poset (C.index_lt hα)) hK).carrier
       (FSBook.env (C.rel hα K) (aleph1In (M.extend _ hb).carrier) _)
-    have h1 := ccc_aleph1In_eq _ _ (fsIter_hasCCC _ C.mem C.func _ (C.index_lt hα)) hK
+    have h1 := ccc_aleph1In_eq _ _ (C.hasCCC (C.index_lt hα)) hK
     rw [he₀, hl.one] at h1
     rw [he₀, hr₀, hl.one] at hcc ⊢
     exact withSort_over (subset_genericExtension _ hb₀.one_mem)

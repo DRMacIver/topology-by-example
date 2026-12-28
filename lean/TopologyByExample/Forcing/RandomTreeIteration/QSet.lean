@@ -81,8 +81,7 @@ theorem CohenExtension.small_of_catching {M₀ M : CTM.{u}} {d : EscapeData.{u}}
       SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
   have hd := h.data
   have hm : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hw := (ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG).trans
-    h.index.symm
+  have hw := (ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG).trans h.index.symm
   have hruns : HasRuns (M.extend _ hG).carrier d.l := hasRuns_of_catches (N₀ := M.carrier)
     fun k hk b hb ↦ by
       have hbM : b ∈ M.carrier := trans (trans omega_mem (zfNat_mem_omega 2)) hb

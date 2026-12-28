@@ -182,8 +182,7 @@ theorem CentredChoice.exists_book (h : CentredChoice M P) (hd : d.In M.carrier)
           refine (he (M.extend _ hK).carrier (subset_genericExtension _ hK.one_mem) _ _).mpr
             ⟨?_, (B'.good_iff hα).mp h2 K hK, fun _ ↦ h3 K hK hqK,
               fun h' ↦ (not_nice hw hs h').elim, fun h ↦ (h hs).elim⟩
-          unfold Book.rel fsEvalRel
-          exact ZFSet.sep_subset
+          exact B'.rel_subset hα K
         · refine ⟨p', hp', exists_next_centred B hα hP hΨ hF₀ hcp fun K hK hpK ↦ ?_⟩
           obtain ⟨e1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hα hK
           have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

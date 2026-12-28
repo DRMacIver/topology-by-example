@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {I d c γ δ κ a b s τ 𝒦 S i n q x φ ρ F A X : ZFSet.{u}}
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
@@ -42,7 +42,7 @@ def Cofinal (φ κ : ZFSet.{u}) : Prop :=
 
 /-- The part below `x` of a set of the stage `κ` belongs to each stage above the levels of the
 members with indices below `x`, for almost all `x`. -/
-theorem exists_club_initial (hφ : IsFamily (St hG B.index_top) δ γ φ)
+theorem exists_club_initial [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ φ)
     (hκ : κ ∈ aleph2In M.carrier) (hl : IsLim κ) (hne : ∃ ζ, ζ ∈ κ) (hcof : Cofinal hG φ κ)
     {D : ZFSet.{u} → ZFSet.{u}} (hD : CountableFiltration M.carrier D)
     (hX : X ∈ St hG (B.index_lt hκ)) :
@@ -59,6 +59,7 @@ theorem exists_club_initial (hφ : IsFamily (St hG B.index_top) δ γ φ)
   have hPT := powersetIn_mem hOT
   obtain ⟨Y, hY, -, hYm⟩ := exists_decisions M _ (res_gen hG hκi) hX hD.top
   have hYT := hN hY
+  have hWT := hN U.frame.W_mem
   have hκT := hN (B.index_mem hκi)
   have hgT := st_mono hG B.index_top hκi (B.index_subset hκi) (gs_mem hG hκi)
   have hXT := st_mono hG B.index_top hκi (B.index_subset hκi) hX
@@ -66,11 +67,11 @@ theorem exists_club_initial (hφ : IsFamily (St hG B.index_top) δ γ φ)
   obtain ⟨C, hC, hCc, hCm⟩ := hD.exists_club hN hT (Q := fun p v ↦
     p ∈ X → ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
       Member φ v s a ∧ ∃ ρ' ∈ κ, HasLevel hG ρ' s ∧
-        ∃ q ∈ gs (G := G) hκi, ZFSet.pair q p ∈ Y ∧ ∀ β ∈ κ, ∀ ξ ∈ aleph1In M.carrier,
+        ∃ q ∈ gs (G := G) hκi, ZFSet.pair q p ∈ Y ∧ ∀ β ∈ κ, ∀ ξ ∈ U.frame.W,
           ZFSet.pair β ξ ∈ q → β ∈ ρ') (by
       unfold Member
       generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O,
-        gs (G := G) hκi = g at *
+        gs (G := G) hκi = g, U.frame.W = W at *
       tvdef [hlev]) fun p hp ↦ by
     by_cases hpX : p ∈ X
     · obtain ⟨q, hq, hqY⟩ := (hYm _ hp).mp hpX
@@ -98,18 +99,18 @@ theorem exists_club_initial (hφ : IsFamily (St hG B.index_top) δ γ φ)
       obtain ⟨hqG, hqd⟩ := (mem_gs hG hκi).mp hq
       refine ⟨q, (mem_gs hG hρ).mpr ⟨hqG, mem_domain_of_dom hκi hρ hρκ hqd fun β ξ h ↦ ?_⟩, hqY⟩
       have h₁ := dom_subset hκi hqd (mem_dom.mpr ⟨ξ, h⟩)
-      have h₂ := (dom_apply hκi hqd (mem_dom.mpr ⟨ξ, h⟩)).1
+      have h₂ := (dom_apply_label hκi hqd (mem_dom.mpr ⟨ξ, h⟩)).1
       rw [apply_eq hκi hqd h] at h₂
       exact hlow v hv s a hm ρ' hρ' hlv (hd β h₁ ξ h₂ h)
     · rintro ⟨q, hq, hqY⟩
       obtain ⟨hqG, hqd⟩ := (mem_gs hG hρ).mp hq
       exact (hYm _ ((hD.stage x hxO).2.2 hp)).mpr
-        ⟨q, ⟨hqG, domain_mono hκi hρ hρκ hqd⟩, hqY⟩
+        ⟨q, ⟨hqG, domain_mono_label hκi hρ hρκ hqd⟩, hqY⟩
   rw [he]
   exact sep_mem_of_definable (by tvdef) (hNρ (hD.stage x hxO).1)
 
 /-- A family defined before the next Cohen real automatically splits there. -/
-theorem splits_of_definable (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M.carrier)
+theorem splits_of_definable [Book.Ccc B] (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M.carrier)
     (hb : b ∈ aleph1In M.carrier) (hs : s ⊆ b) (hl : HasLevel hG ρ s)
     {Q : ZFSet.{u} → Prop} (hQ : Definable1 (St hG (B.index_lt hρ)) Q)
     (hfin : ∀ L, Q L → L ∈ finSubsetsIn M.carrier b) :
@@ -135,7 +136,7 @@ theorem splits_of_definable (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M
     fun ⟨_, _, h⟩ ↦ (pair_mem_pairSep.mp h).2.2⟩
 
 /-- **Refinements for levels cofinal in a limit.** -/
-theorem Reduct.exists_isRefinement_limit (hM : IsNodeModel hG I d c)
+theorem Reduct.exists_isRefinement_limit [Book.Ccc B] (hM : IsNodeModel hG I d c)
     {hκ : κ ∈ aleph2In M.carrier} (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A κ hκ)
     (hl : IsLim κ) (hne : ∃ ζ, ζ ∈ κ) (hcof : Cofinal hG φ κ) (hS : S ∈ St hG (B.index_lt hκ)) :
     ∃ A₁ H, A₁ ⊆ A ∧ IsRefinement hG I d c δ τ 𝒦 n i φ A₁ H := by

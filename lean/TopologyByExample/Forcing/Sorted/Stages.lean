@@ -47,7 +47,8 @@ theorem exists_isSorted_of_linked (hc : c ∈ N)
       hanti p hp q hq h (hcc n hn p (hAP hp) q (hAP hq) h₁ h₂)
   · exact ⟨0, one_pos, hcc ξ hξ.1 _ (hchain.mem 0 one_pos) q hq (h 0 one_pos).2.1.2 hξ.2⟩
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {α β ζ A F I f : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {α β ζ A F I f : ZFSet.{u}}
 
 /-- The successor extension admits a sorted presentation. -/
 def SortedAt (hG : IsGeneric (B.poset B.index_top) G) (hβ : β ∈ aleph2In M.carrier) : Prop :=
@@ -57,33 +58,33 @@ def SortedAt (hG : IsGeneric (B.poset B.index_top) G) (hβ : β ∈ aleph2In M.c
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
-theorem sortedAt_of_centredAt (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
+theorem sortedAt_of_centredAt [Book.Ccc B] (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
     (hc : CentredAt hG hβ) : SortedAt hG hβ := by
   obtain ⟨c, hc, h₁, h₂⟩ := hc
-  exact ⟨_, _, _, isGenExt_succ hG hβ hg, exists_filter_succ hG hβ,
+  exact ⟨_, _, _, isGenExt_step hG hβ hg, exists_filter_step hG hβ,
     exists_isSorted_of_linked hc h₁ h₂⟩
 
 /-- A table of membership decisions works in every quotient ending at this stage. -/
 theorem exists_stage_table (hα : B.Index α) (hF : F ∈ St hG hα) (hI : I ∈ M.carrier) :
     ∃ Y ∈ M.carrier, ∀ P,
-      IsTable P (fsIterLe M.carrier B.f α) (B.res G α) I F Y := by
+      IsTable P (U.frame.le B.f α) (B.res G α) I F Y := by
   obtain ⟨Y, hY, hmono, hmem⟩ := exists_decisions M _ (res_gen hG hα) hF hI
   exact ⟨Y, hY, fun _ ↦ ⟨fun p _ q _ i ↦ hmono p q i, hmem⟩⟩
 
 /-- At a limit stage, witnesses to the graph and any additional downward closed requirement
 can simultaneously be chosen with late supports. -/
-theorem late_follows (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α)
+theorem late_follows [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α)
     (hF : F ∈ St hG (B.index_lt hα))
     (hFs : F ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
     (hf : f ∈ St hG B.index_top) (hA : A ∈ St hG B.index_top)
     (hAs : IsStationaryIn (St hG B.index_top) A) (hFA : Follows F f A)
     {Φ : ZFSet.{u} → ZFSet.{u} → Prop} (hΦ : Definable2 (St hG B.index_top) Φ)
-    (hmono : ∀ p ∈ B.res G α, ∀ q ∈ B.res G α, ZFSet.pair q p ∈ fsIterLe M.carrier B.f α →
+    (hmono : ∀ p ∈ B.res G α, ∀ q ∈ B.res G α, ZFSet.pair q p ∈ U.frame.le B.f α →
       ∀ u, Φ p u → Φ q u) (hex : ∀ u ∈ A, ∃ p ∈ B.res G α, Φ p u) :
     ∃ ξ, ∃ hξ : ξ ∈ α, ζ ∈ ξ ∧ ∃ Y ∈ M.carrier, ∃ σ,
       let hξ' := B.index_of_mem (B.index_lt hα) hξ
-      HasSupports (St hG hξ') (quot G hξ' α) (fsIterLe M.carrier B.f α) σ ∧
-      IsTable (quot G hξ' α) (fsIterLe M.carrier B.f α) (B.res G α)
+      HasSupports (St hG hξ') (quot G hξ' α) (U.frame.le B.f α) σ ∧
+      IsTable (quot G hξ' α) (U.frame.le B.f α) (B.res G α)
         (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F Y ∧
       ∃ A' ∈ St hG B.index_top, A' ⊆ A ∧ IsStationaryIn (St hG B.index_top) A' ∧
         ∀ u ∈ A', ∃ p ∈ quot G hξ' α, (∀ η ∈ u, ZFSet.pair p η ∉ σ) ∧

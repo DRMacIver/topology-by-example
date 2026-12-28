@@ -116,19 +116,19 @@ def LimRaw (a : ZFSet.{u}) : Prop :=
 
 private def LivesRaw (P O A g a s δ : ZFSet.{u}) : Prop :=
   ∃ τ ∈ P, ∀ η ∈ O, (η ∈ s ∧ η ∈ δ) ↔ ∃ p ∈ g,
-    (∀ b ∈ A, ∀ w ∈ O, ZFSet.pair b w ∈ p → b ∈ a) ∧ ZFSet.pair p η ∈ τ
+    (∀ b ∈ A, ∀ w ∈ A, ZFSet.pair b w ∈ p → b ∈ a) ∧ ZFSet.pair p η ∈ τ
 
 private def LevelRaw (P O A g a s r δ : ZFSet.{u}) : Prop :=
   LimRaw a ∧ LivesRaw P O A g a s δ ∧ LivesRaw P O A g a r δ ∧
     ∀ b ∈ a, LimRaw b → ¬(LivesRaw P O A g b s δ ∧ LivesRaw P O A g b r δ)
 
-private def BitRaw (O Q o d c g a δ n : ZFSet.{u}) : Prop :=
-  ∃ p ∈ g, ∃ w ∈ O, ∃ q ∈ Q, ZFSet.pair a w ∈ p ∧ ZFSet.pair w q ∈ c ∧
+private def BitRaw (O A Q o d c g a δ n : ZFSet.{u}) : Prop :=
+  ∃ p ∈ g, ∃ w ∈ A, ∃ q ∈ Q, ZFSet.pair a w ∈ p ∧ ZFSet.pair w q ∈ c ∧
     ∃ ξ ∈ O, ZFSet.pair (ZFSet.pair δ n) ξ ∈ d ∧ ZFSet.pair ξ o ∈ q
 
 private def DataRaw (P O A Q o d c w g s r h : ZFSet.{u}) : Prop :=
   ∀ δ ∈ O, ∀ n ∈ w, ZFSet.pair δ n ∈ h ↔
-    ¬((∃ a ∈ A, LevelRaw P O A g a s r δ ∧ BitRaw O Q o d c g a δ n) ↔ δ ∈ s)
+    ¬((∃ a ∈ A, LevelRaw P O A g a s r δ ∧ BitRaw O A Q o d c g a δ n) ↔ δ ∈ s)
 
 private def StrikeRaw (O w e h V j γ : ZFSet.{u}) : Prop :=
   ∃ η ∈ O, ZFSet.pair j η ∈ V ∧ η ∈ γ ∧ ∃ n ∈ w, ZFSet.pair (ZFSet.pair γ η) n ∈ e ∧
@@ -192,8 +192,8 @@ private theorem levelRaw_def (P O A g a s r δ : ℕ) : PureFormula (fun (_ : Se
   unfold LevelRaw
   raw_terms [limRaw_def .., livesRaw_def ..]
 
-private theorem bitRaw_def (O Q o d c g a δ n : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
-    BitRaw (ρ O) (ρ Q) (ρ o) (ρ d) (ρ c) (ρ g) (ρ a) (ρ δ) (ρ n)) := by
+private theorem bitRaw_def (O A Q o d c g a δ n : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
+    BitRaw (ρ O) (ρ A) (ρ Q) (ρ o) (ρ d) (ρ c) (ρ g) (ρ a) (ρ δ) (ρ n)) := by
   unfold BitRaw
   raw_terms []
 

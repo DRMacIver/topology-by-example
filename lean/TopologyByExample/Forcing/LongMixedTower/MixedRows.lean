@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
+public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
 public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.Orthogonal.Defs
@@ -17,7 +18,7 @@ import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.LongMixedTower.WideMartin
+import TopologyByExample.Forcing.LongMixedTower.SortedMartin
 import TopologyByExample.Forcing.NSVTower.CentredModel
 import TopologyByExample.Forcing.NSVTower.Extension
 import TopologyByExample.Forcing.Universe.Partition
@@ -30,8 +31,9 @@ Add `ω₁` Cohen reals to a model of `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂`, and the
 `ω₂`. The tower families of the first model remain. This gives the values `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`
 together with a large tower family in three further cases: with an uncountable `Q`-set and a Souslin
 tree, with an uncountable `Q`-set and no Souslin tree, and with neither. In the first two cases we
-start with a `σ`-centred NSV tower and keep it, obtaining weak separation of orthogonal families
-from the mixed iteration. In the last case we finish by forcing with a coherent Souslin tree.
+start with a `σ`-centred NSV tower and keep it. A sorted mixed iteration gives both weak
+separation of orthogonal families and refined splitting. In the last case we finish by forcing
+with a coherent Souslin tree.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
 under the direction of David R. MacIver.
@@ -79,12 +81,13 @@ private theorem holds_qset {sh : Bool} (N : CTM.{u}) (hc : ContinuumEqAleph2In N
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) rfl rfl
   constructor <;> simp [withQSet, withTree, *]
 
-/-- Both choices of Souslin's hypothesis with an uncountable `Q`-set, a large tower family, a
-`σ`-centred NSV tower and weak separation of orthogonal families. -/
-theorem realised_hechler_qset_weakSeparation (sh : Bool) :
+/-- With either choice of Souslin's hypothesis we can also have refined splitting in
+the model with weak separation of orthogonal families. -/
+theorem realised_hechler_qset_refined (sh : Bool) :
     ∃ N : CTM.{u}, (withQSet true true true true true false false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier ∧
-      ExistsSigmaCentredNSVTowerIn N.carrier ∧ WeakSeparationIn N.carrier := by
+      ExistsSigmaCentredNSVTowerIn N.carrier ∧ WeakSeparationIn N.carrier ∧
+      EfimovSpace.RefinedSplittingIn N.carrier := by
   obtain ⟨M₀, ⟨S, hS, hST⟩, hMA, hCH, hc₀, hp₀, hNS₀⟩ := exists_ctm_st_ma_sigma_centred_nsv.{u}
   obtain ⟨C, K, hK, hC, hc, hp, ⟨A, hA, hs⟩, hT⟩ := exists_splitting_extension M₀ hc₀ hp₀
   let M := M₀.extend C hK
@@ -93,18 +96,35 @@ theorem realised_hechler_qset_weakSeparation (sh : Bool) :
   suffices ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
       HasCCC M.carrier P ∧
       (withQSet true true true true true false false sh).Holds (M.extend P hG).carrier ∧
-      ContinuumEqAleph2In (M.extend P hG).carrier ∧ WeakSeparationIn (M.extend P hG).carrier by
-    obtain ⟨P, G, hG, hP, h, hc', hWO⟩ := this
+      ContinuumEqAleph2In (M.extend P hG).carrier ∧ WeakSeparationIn (M.extend P hG).carrier ∧
+      EfimovSpace.RefinedSplittingIn (M.extend P hG).carrier by
+    obtain ⟨P, G, hG, hP, h, hc', hWO, hRS⟩ := this
     exact ⟨_, h, hc', (hM.trans (keepsCardinals_of_ccc M P hP hG)).largeTowerFamilyIn
-      (towerNumberEqContinuumIn_of_martin hMA) hCH hc'.2, hNS.extend M P hP hG, hWO⟩
+      (towerNumberEqContinuumIn_of_martin hMA) hCH hc'.2, hNS.extend M P hP hG, hWO, hRS⟩
   cases sh
-  · obtain ⟨P, G, hG, hP, hc', -, hs', hb, hcov, hQ, hWO, hSN, hT', -⟩ :=
-      exists_long_mixed_souslin_separation M hc hp hA hs (hM.subset hS) (hT S hS hST)
+  · have hS' := hM.subset hS
+    have hST' := hT S hS hST
+    obtain ⟨P, G, hG, hP, hPT, hc', -, hs', hb, hcov, hQ, hWO, hRS, -⟩ :=
+      exists_long_mixed_sorted M hc hp hA hs (souslinTreePoset S hS' hST')
+        (souslinTreePoset_hasCCC S hS' hST') fun _ h _ h' ↦ tree_compat h h'
+    have hSN := subset_genericExtension P hG.one_mem hS'
+    have hT' := prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS' hST' hPT hG
     exact ⟨P, G, hG, hP, holds_qset _ hc' hs' hb hcov hQ (by simpa using ⟨S, hSN, hT'⟩),
-      hc', hWO⟩
-  · obtain ⟨P, G, hG, hP, hc', hs', hb, hcov, hQ, hWO, hT'⟩ :=
-      exists_long_mixed_noSouslin_separation M hc hp hA hs
-    exact ⟨P, G, hG, hP, holds_qset _ hc' hs' hb hcov hQ (by simpa using hT'), hc', hWO⟩
+      hc', hWO, hRS⟩
+  · obtain ⟨P, G, hG, hP, -, hc', -, hs', hb, hcov, hQ, hWO, hRS, hMA⟩ :=
+      exists_long_mixed_sorted M hc hp hA hs (pointPoset M.carrier) pointPoset_hasCCC
+        fun _ h _ h' ↦ point_compat h h'
+    have hT' := not_existsBinarySouslinTreeIn_of_sorted hMA
+    exact ⟨P, G, hG, hP, holds_qset _ hc' hs' hb hcov hQ (by simpa using hT'), hc', hWO, hRS⟩
+
+/-- Both choices of Souslin's hypothesis with an uncountable `Q`-set, a large tower family, a
+`σ`-centred NSV tower and weak separation of orthogonal families. -/
+theorem realised_hechler_qset_weakSeparation (sh : Bool) :
+    ∃ N : CTM.{u}, (withQSet true true true true true false false sh).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier ∧
+      ExistsSigmaCentredNSVTowerIn N.carrier ∧ WeakSeparationIn N.carrier := by
+  obtain ⟨N, h, hc, hF, hNS, hWO, -⟩ := realised_hechler_qset_refined.{u} sh
+  exact ⟨N, h, hc, hF, hNS, hWO⟩
 
 /-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, an uncountable `Q`-set, a Souslin tree and
 a large tower family. -/
@@ -150,6 +170,7 @@ theorem realised_hechler_noTree_towerFamily :
 
 assert_standard_axioms realised_hechler_noTree_towerFamily_separation
 assert_standard_axioms realised_hechler_towerFamily
+assert_standard_axioms realised_hechler_qset_refined
 assert_standard_axioms realised_hechler_qset_weakSeparation
 assert_standard_axioms realised_hechler_qset_tree_towerFamily
 assert_standard_axioms realised_hechler_qset_noTree_towerFamily

@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 open Filling (pairSep_subset)
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {α a b c d e g i k n s t x ρ C C' H' I K : ZFSet.{u}}
 
 /-! ### The reals along a branch -/
@@ -105,7 +105,7 @@ theorem empty_inter_mem {N : Set ZFSet.{u}} [TransitiveModel N] : (∅ ∩ b : Z
 
 /-- A new real simultaneously splits finite sets of places with unbounded minimum levels,
 given at the same stage by conditions which do not mention the block of the node. -/
-theorem exists_split {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d)
+theorem exists_split [Book.Ccc B] {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d)
     (hI : IsNumbering (aleph1In M.carrier) I) (hIM : I ∈ M.carrier) (hcM : c ∈ M.carrier)
     (hρ : ρ ∈ aleph2In M.carrier)
     (hX : IsGenExt (St hG (B.index_lt hρ)) (St hG (B.index_succ hρ))

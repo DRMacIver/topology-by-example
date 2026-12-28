@@ -117,7 +117,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
-      rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
+      rw [B.aleph1_stage (B.index_lt hα) hK] at hRs h
       exact ⟨R, hR, hRs, (hspec _ _ _ _ (hMK hL)).mpr h⟩
   have hcopy {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
       (h : FSBook.Always M B.mem B.func Θ (ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))

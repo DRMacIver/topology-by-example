@@ -188,7 +188,8 @@ end Rows
 
 section Last
 
-variable {B : Book M} {G : Set ZFSet.{u}} {I d c Z Y A f δ γ τ 𝒦 n i : ZFSet.{u}}
+variable {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {I d c Z Y A f δ γ τ 𝒦 n i : ZFSet.{u}}
 
 /-- The stages of the nodes. -/
 @[expose] noncomputable def stages (hG : IsGeneric (B.poset B.index_top) G) : ZFSet.{u} :=
@@ -214,7 +215,8 @@ theorem stages_unique {s ρ σ : ZFSet.{u}} (h : ZFSet.pair s ρ ∈ stages hG)
   let ⟨_, h₃, h₄⟩ := (mem_stages hG).mp h'
   h₂.unique hG (B.index_lt h₁) (B.index_lt h₃) h₄
 
-theorem exists_refines (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In (St hG B.index_top) ∨
+theorem exists_refines [Book.Ccc B]
+    (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In (St hG B.index_top) ∨
       δ ∈ aleph1In (St hG B.index_top))
     (hγ : γ ∈ aleph1In (St hG B.index_top)) (hn : n ∈ ZFSet.omega.{u})
     (hA : A ∈ St hG B.index_top) (hZ : Z ∈ St hG B.index_top) (hf : f ∈ St hG B.index_top)
@@ -345,7 +347,7 @@ theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet.{u}} (h
   exacts [(h₃ (h₁ _ h)).elim, h, (hd' (h₄ _ h)).elim]
 
 /-- The stationary refinements and separation of sequences give a system of nodes. -/
-theorem refinedSplittingIn_of_separates (hM : IsNodeModel hG I d c)
+theorem refinedSplittingIn_of_separates [Book.Ccc B] (hM : IsNodeModel hG I d c)
     (hsep : Separates d c hG I) : RefinedSplittingIn (M.extend _ hG).carrier := by
   rw [← st_top hG]
   have hN := ground_subset hG B.index_top
@@ -394,7 +396,8 @@ theorem refinedSplittingIn_of_separates (hM : IsNodeModel hG I d c)
 
 /-- **The last model of the iteration for the independent splitting principle has a system of nodes
 with refinements.** -/
-theorem _root_.TopologyByExample.IndependentSplitting.IsBook.refinedSplittingIn {S : Setup M}
+theorem _root_.TopologyByExample.IndependentSplitting.IsBook.refinedSplittingIn
+    {B : Book M} {S : Setup M}
     (hB : IsBook S B) (hCH : CHIn M.carrier) (hdia : DiamondIn M.carrier)
     (hG : IsGeneric (B.poset B.index_top) G) : RefinedSplittingIn (M.extend _ hG).carrier := by
   obtain ⟨I, hM, hIe⟩ := hB.exists_isNodeModel hCH hG

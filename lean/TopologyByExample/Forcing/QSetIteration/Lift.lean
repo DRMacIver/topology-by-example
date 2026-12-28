@@ -74,7 +74,8 @@ private theorem stage_eq (hb : IsGeneric T b) {C : Book (M.extend T hb)}
       (M.extend _ hb).extend _ hK = (M.extend _ hK₀).extend _ hb' ∧ C.rel hα' K = B.rel hα K := by
   obtain ⟨hK₀, hb', he'⟩ := Product.commute_eq hb he hK
   refine ⟨hK₀, hb', he', ?_⟩
-  unfold rel fsEvalRel
+  rw [C.rel_standard, B.rel_standard]
+  unfold fsEvalRel
   rw [he, hf, h1]
   rfl
 
@@ -143,7 +144,7 @@ theorem exists_lift (hg : ∀ α ∈ aleph2In M.carrier, B.Good α)
     have heq : fsIterLe N.carrier C.f β = fsIterLe M.carrier B.f β :=
       congrArg ForcingPoset.le he
     have ho := hg β hm
-    unfold Good at hc ho
+    rw [good_standard] at hc ho
     rw [iff_true_intro hc, iff_true_intro ho, true_implies, true_implies, heq,
       fsDomain_eq_of_subset hs h1 (trans aleph2In_mem hm)]
   ext z

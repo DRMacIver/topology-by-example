@@ -59,8 +59,7 @@ theorem Book.LabelledSteps.smallUniformity (hB : B.LabelledSteps d false)
     MeagreUniformityEqAleph1In (M.extend _ hG).carrier := by
   have hd := h.data
   have hm : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hw := (ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG).trans
-    h.index.symm
+  have hw := (ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG).trans h.index.symm
   obtain ⟨E, hE, hEc, hc⟩ := h.escapes.exists_labelled_cones hd
   have hk := hB.catches h hG rndBinSeqs_mem
     (h.isCountableIn_prod_finite rndBinSeqs_mem isCountableIn_rndBinSeqs)

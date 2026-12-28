@@ -64,7 +64,7 @@ theorem SchedulesNames.hasFiltersFor (hhit : B.SchedulesNames (SomeSet Ψ) p)
   have hY := prod_mem (prod_mem hO hO) hO
   have hYi := hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In
     (prod_mem hO hO) hO Sorted.hasInjectionIn_square (hasInjectionIn_of_subset hO fun _ h ↦ h)
-  have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
+  have h1 := ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG
   rw [h1] at hQ h𝒟i hwit
   refine FSFrame.cccPreorders_exists_filter B.mem aleph2In_mem isOrdinal_aleph2In B.func
     long_fsFrame hΨ hσ hY hYi (fun _ _ _ _ h ↦ hpre _ _ _ h)
@@ -72,7 +72,7 @@ theorem SchedulesNames.hasFiltersFor (hhit : B.SchedulesNames (SomeSet Ψ) p)
   · intro α hα K hK
     have hf := hfull α hα K hK
     dsimp only at hf
-    rwa [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hf
+    rwa [ccc_aleph1In_eq M _ (B.hasCCC (B.index_lt hα)) hK] at hf
   intro π hπ hπf hπ0 hπs
   refine hwit π hπ _ hπf hπ0 hπs fun ξ hξ η hη ↦ ?_
   rw [pair_mem_pairSep]

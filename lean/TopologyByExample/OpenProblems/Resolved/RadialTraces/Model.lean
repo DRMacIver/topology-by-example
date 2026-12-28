@@ -91,7 +91,7 @@ theorem model : ∃ N : CTM.{u}, PrincipleIn N.carrier := by
   obtain ⟨G, hG, -⟩ := exists_generic M (b.poset b.index_top) (b.poset b.index_top).one_mem_P
   refine ⟨M.extend _ hG, ?_⟩
   unfold PrincipleIn
-  rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M b.mem b.func _ b.index_top) hG]
+  rw [ccc_aleph1In_eq M _ (b.hasCCC b.index_top) hG]
   intro O B hB A hA ho ht
   let Q := ZFSet.prod O O
   have hO : O ∈ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem aleph1In_mem

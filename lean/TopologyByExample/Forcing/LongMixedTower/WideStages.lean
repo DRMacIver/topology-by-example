@@ -22,8 +22,8 @@ continuum of the first model may be `ℵ₂`.
 The proofs are adapted from `TopologyByExample.Forcing.FSRandom.Cichon` and
 `TopologyByExample.Forcing.HechlerSouslin.Model`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -143,6 +143,40 @@ def IsHechlerStage {β : ZFSet.{u}} (hβ : β ∈ I.L) : Prop :=
 
 variable {I hb hbf}
 
+/-- At the given stage a new function dominates the old ones and a new real avoids every
+old nowhere dense tree. -/
+def AddsReals (I : FSFrame M.carrier) (hb : book ∈ M.carrier)
+    (hbf : ZFSet.IsFunc I.L I.names book) {α : ZFSet.{u}} (hα : α ∈ I.L) : Prop :=
+  ∀ (hα' : insert α α ∈ insert I.L I.L) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf (insert α α) hα') G)
+    (hK : IsGeneric (I.before hb hbf hα) (I.res G α)),
+      (∃ h ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
+        EventuallyLe f h) ∧
+      ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
+        IsNowhereDenseTree T → ¬ InTreeBody c T
+
+/-- Generic stems of the same type as those for Hechler forcing give both kinds of reals.
+This applies also when the iterand avoids finite sets of values at each node. -/
+theorem addsReals_of_stems {β : ZFSet.{u}} {hβ : β ∈ I.L}
+    (hgood : I.Good β (I.le book β) (apply book β))
+    (hst : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
+      let R := I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)
+      let N := (M.extend _ hK).carrier
+      ∀ (X : Set ZFSet.{u}) [TransitiveModel X], N ⊆ X → ∀ H ∈ X, H ⊆ I.W →
+      (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) →
+      (∀ D ∈ N, (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) →
+      ∃ S ∈ X, Hechler.IsStems N S) : I.AddsReals hb hbf hβ := by
+  intro hβ' G hG hK
+  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.stage_generic (hβ := hβ) (hα := hβ') hgood hG hK
+  have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hNK : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
+    I.extend_subset hb hbf hβ' (ZFSet.mem_insert_of_mem _ hβ)
+      (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hK hG rfl
+  obtain ⟨S, hS, h⟩ := hst _ hK _ hNK H hH hHO hdir hgen
+  obtain ⟨E, hEM, hE, hE'⟩ := Hechler.exists_often (N := M.carrier)
+  exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
+    h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
+
 /-- The real added by a copy of Hechler forcing dominates the functions of the earlier stage, and
 its parities avoid the nowhere dense trees of the earlier stage. -/
 theorem IsHechlerStage.exists_reals {β : ZFSet.{u}} {hβ : β ∈ I.L}
@@ -153,25 +187,18 @@ theorem IsHechlerStage.exists_reals {β : ZFSet.{u}} {hβ : β ∈ I.L}
       EventuallyLe f h) ∧
     ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
       IsNowhereDenseTree T → ¬ InTreeBody c T := by
-  obtain ⟨hgood, hcopy⟩ := h
-  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.stage_generic (hβ := hβ) (hα := hβ') hgood hG hK
-  obtain ⟨e, he, hc⟩ := hcopy _ hK
-  have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have hR := I.eval_mem_ext (N := (M.extend _ hK).carrier) hsub (apply_mem_codomain hbf hβ)
-    (genericSet_mem_genericExtension _ hK.toIsFilter)
-  have hNK : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
-    I.extend_subset hb hbf hβ' (ZFSet.mem_insert_of_mem _ hβ)
-      (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hK hG rfl
-  obtain ⟨S, hS, h⟩ := Hechler.exists_stems hc hR (hsub I.W_mem) he hNK hH hHO hdir hgen
-  obtain ⟨E, hEM, hE, hE'⟩ := Hechler.exists_often (N := M.carrier)
-  exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
-    h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
+  refine addsReals_of_stems h.1 ?_ hβ' hG hK
+  intro K hK' R N X _ hNK H hH
+  obtain ⟨e, he, hc⟩ := h.2 _ hK'
+  have hsub : M.carrier ⊆ (M.extend _ hK').carrier := subset_genericExtension _ hK'.one_mem
+  have hR := I.eval_mem_ext (N := (M.extend _ hK').carrier) hsub (apply_mem_codomain hbf hβ)
+    (genericSet_mem_genericExtension _ hK'.toIsFilter)
+  exact Hechler.exists_stems hc hR (hsub I.W_mem) he hNK hH
 
-/-- If copies of Hechler forcing are used cofinally often in an iteration of length `ω₂`, then
-neither the bounding number nor the covering number of the meagre ideal is `ℵ₁`. -/
-theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
+/-- Cofinally adding dominating functions and Cohen reals raises both cardinal characteristics. -/
+theorem not_bounding_and_not_meagreCovering_of_reals (hL : I.L = aleph2In M.carrier)
     (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)))
-    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧ I.IsHechlerStage hb hbf hα)
+    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧ I.AddsReals hb hbf hα)
     {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
@@ -181,7 +208,7 @@ theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
   have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
       HasInjectionIn M.carrier B (aleph1In M.carrier) :=
     hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
-  -- the reals of a Hechler stage after the one which contains a given family
+  -- the reals of a stage after the one which contains a given family
   have hlate (β : ZFSet.{u}) (hβ : β ∈ I.L) :
       (∃ h ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ omegaFunsIn
         (M.extend _ (I.isGeneric_stage hb hbf hβ hG)).carrier, EventuallyLe f h) ∧
@@ -208,7 +235,7 @@ theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
             (trans I.L_mem hα) hs h.2⟩, h.2⟩⟩)
     have hs2 : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
       I.extend_subset hb hbf (ZFSet.mem_insert _ _) hαi (I.stage_subset hαi) hK hG rfl
-    obtain ⟨⟨g, hg, h1⟩, c, hc, h2⟩ := hc.exists_reals hαi hK hK'
+    obtain ⟨⟨g, hg, h1⟩, c, hc, h2⟩ := hc hαi hK hK'
     obtain ⟨hgN, hgf⟩ := mem_omegaFunsIn.mp hg
     obtain ⟨hcN, hcf⟩ := mem_cantorRealsIn.mp hc
     exact ⟨⟨g, mem_omegaFunsIn.mpr ⟨hs2 hgN, hgf⟩, fun f hf ↦ h1 f (mem_omegaFunsIn.mpr
@@ -229,6 +256,18 @@ theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
     obtain ⟨-, c, hcr, hd⟩ := hlate β hβ
     obtain ⟨T, hT, hcT⟩ := hFc c hcr
     exact hd T (hFβ T hT) (hFn T hT) hcT
+
+/-- If copies of Hechler forcing are used cofinally often in an iteration of length `ω₂`, then
+neither the bounding number nor the covering number of the meagre ideal is `ℵ₁`. -/
+theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
+    (hccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)))
+    (hcof : ∀ α₀ ∈ I.L, ∃ (α : ZFSet.{u}) (hα : α ∈ I.L), α₀ ∈ α ∧ I.IsHechlerStage hb hbf hα)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
+    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier :=
+  not_bounding_and_not_meagreCovering_of_reals hL hccc (fun β hβ ↦
+    let ⟨α, hα, hβα, h⟩ := hcof β hβ
+    ⟨α, hα, hβα, fun hα' _ hG hK ↦ h.exists_reals hα' hG hK⟩) hG
 
 end FSFrame
 

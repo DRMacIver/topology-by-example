@@ -309,8 +309,7 @@ theorem exists_next_of_dense {Ch : ZFSet.{u} → ZFSet.{u} → Prop} (hCh : Defi
     obtain ⟨B', h1, h2, h3, h4, h5⟩ := hup hga
     obtain ⟨⟨-, h6⟩, h7⟩ := hgs a ha
     refine ⟨B', h1, h2, h3, h4, h5, ?_, (hChP _).mp ((hIB B' α hα).mp ?_)⟩
-    · unfold Book.Good
-      rw [h2, h4]
+    · rw [Book.good_standard, h2, h4]
       exact (hRG α hα _ _ hga).mp h6
     · rwa [h2, h4]
   obtain ⟨B₁, hB, hB₁F, hPe, hle₁, hrel⟩ := hup hF

@@ -79,28 +79,33 @@ theorem restrict_insert (B : Book M) (hβ : β ∈ aleph2In M.carrier) {u η : Z
   rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
   exacts [.inr ⟨η, hη, rfl⟩, .inl hz]
 
+section
+
+variable {U : BookFrame M} {B : Book M U}
+
 /-- The values at `β` of the members of the generic filter are their last coordinates. -/
 private theorem mem_coord_iff (hβ : β ∈ aleph2In M.carrier)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G) {ξ : ZFSet.{u}} :
-    ξ ∈ (fsFrame M.carrier).coord (genericSet (B.poset (B.index_succ hβ)) G) β ↔
+    ξ ∈ U.frame.coord (genericSet (B.poset (B.index_succ hβ)) G) β ↔
       ∃ q ∈ G, β ∈ dom q ∧ apply q β = ξ := by
-  refine ((fsFrame M.carrier).mem_coord hG.subset).trans
+  refine (U.frame.mem_coord hG.subset).trans
     ⟨fun ⟨_, q, hq, h⟩ ↦ ⟨q, hq, mem_dom.mpr ⟨_, h⟩, ?_⟩, ?_⟩
   · exact apply_eq_of_mem
-      ((mem_fsDomain (B.index_mem (B.index_succ hβ))).mp (hG.subset hq)).2.2.1 h
+      ((U.frame.mem_conds (B.index_mem (B.index_succ hβ))).mp (hG.subset hq)).2.2.1 h
   · rintro ⟨q, hq, hqd, rfl⟩
-    exact ⟨(dom_apply (B.index_succ hβ) (hG.subset hq) hqd).1, q, hq,
-      (dom_apply (B.index_succ hβ) (hG.subset hq) hqd).2⟩
+    exact ⟨(dom_apply_label (B.index_succ hβ) (hG.subset hq) hqd).1, q, hq,
+      (dom_apply_label (B.index_succ hβ) (hG.subset hq) hqd).2⟩
 
 /-- The last coordinates of a generic filter meet every dense set of the previous extension. -/
-theorem exists_top_mem (hβ : β ∈ aleph2In M.carrier)
+theorem exists_top_mem_label (hβ : β ∈ aleph2In M.carrier)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
     (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {D : ZFSet.{u}}
     (hD : D ∈ (M.extend _ hK).carrier)
-    (hdense : ∀ ζ ∈ aleph1In M.carrier, ∃ η ∈ D, η ∈ aleph1In M.carrier ∧
+    (hdense : ∀ ζ ∈ U.frame.W, ∃ η ∈ D, η ∈ U.frame.W ∧
       ZFSet.pair η ζ ∈ B.rel hβ (B.res G β)) :
     ∃ q ∈ G, β ∈ dom q ∧ apply q β ∈ D := by
-  obtain ⟨ξ, hξ, hξD⟩ := (fsFrame M.carrier).coord_meets (hb := B.mem) (hbf := B.func) (hβ := hβ)
+  simp only [rel_eq] at hdense
+  obtain ⟨ξ, hξ, hξD⟩ := U.frame.coord_meets (hb := B.mem) (hbf := B.func) (hβ := hβ)
     (hα := B.index_succ hβ) hG hK hD hdense
   obtain ⟨q, hq, hqd, rfl⟩ := (mem_coord_iff hβ hG).mp hξ
   exact ⟨q, hq, hqd, hξD⟩
@@ -115,12 +120,25 @@ theorem exists_succ_table (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
       (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ B.rel hβ (B.res G β) → ZFSet.pair ζ i ∈ Y →
         ZFSet.pair ζ' i ∈ Y) ∧
       ∀ i ∈ I, i ∈ C ↔ ∃ q ∈ G, β ∈ dom q ∧ ZFSet.pair (apply q β) i ∈ Y := by
-  obtain ⟨Y, hY, hd, h⟩ := (fsFrame M.carrier).exists_succ_table (hb := B.mem) (hbf := B.func)
+  simp only [rel_eq]
+  obtain ⟨Y, hY, hd, h⟩ := U.frame.exists_succ_table (hb := B.mem) (hbf := B.func)
     (hβ := hβ) (hα := B.index_succ hβ) hgood hG hK hI hC
   refine ⟨Y, hY, hd, fun i hi ↦ (h i hi).trans ⟨fun ⟨ζ, hζ, h⟩ ↦ ?_, fun ⟨q, hq, hqd, h⟩ ↦
     ⟨_, (mem_coord_iff hβ hG).mpr ⟨q, hq, hqd, rfl⟩, h⟩⟩⟩
   obtain ⟨q, hq, hqd, rfl⟩ := (mem_coord_iff hβ hG).mp hζ
   exact ⟨q, hq, hqd, h⟩
+
+end
+
+/-- The last coordinates meet every dense set, in the standard frame. -/
+theorem exists_top_mem (hβ : β ∈ aleph2In M.carrier)
+    (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {D : ZFSet.{u}}
+    (hD : D ∈ (M.extend _ hK).carrier)
+    (hdense : ∀ ζ ∈ aleph1In M.carrier, ∃ η ∈ D, η ∈ aleph1In M.carrier ∧
+      ZFSet.pair η ζ ∈ B.rel hβ (B.res G β)) :
+    ∃ q ∈ G, β ∈ dom q ∧ apply q β ∈ D :=
+  exists_top_mem_label hβ hG hK hD hdense
 
 /-- A stage whose relation settles all relations between `ω₁` and `I` adds no subset of `I`. -/
 theorem no_new_settles (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)

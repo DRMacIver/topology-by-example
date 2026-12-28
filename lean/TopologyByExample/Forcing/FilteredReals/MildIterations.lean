@@ -602,7 +602,7 @@ theorem tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.Mild ZFSet.omega)
       exact ⟨hxm.1, _, hω, hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1), hxm.2⟩
     exact ⟨γ, hγ, (hAm hγ hx).mpr (h (hstage hγ) x (List.mem_singleton.mpr rfl))⟩
   · have hch := B.chIn_stage hCH hα (hstage hα)
-    have h3 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) (hstage hα)
+    have h3 := B.aleph1_stage (B.index_lt hα) (hstage hα)
     unfold CHIn at hch
     rw [h3] at hch
     exact ⟨Z α hα, hmono hα (powersetIn_mem omega_mem), hch.in_larger_model (hmono hα),

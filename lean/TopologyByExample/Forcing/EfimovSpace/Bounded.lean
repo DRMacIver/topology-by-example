@@ -36,7 +36,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs EfimovTree
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {I d c s C α S : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} [Book.Ccc B] {G : Set ZFSet.{u}}
+  {I d c s C α S : ZFSet.{u}}
   (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A stationary set at any stage of the book remains stationary in the final model. -/
@@ -46,7 +47,7 @@ theorem Book.stationary_top (hα : B.Index α) (hS : IsStationaryIn (St hG hα) 
   have h2 := aleph1_st hG B.index_top
   refine ⟨(h1.trans h2.symm) ▸ hS.1, fun D hD hDc ↦ ?_⟩
   obtain ⟨K, hK, hKc, hKD⟩ := ccc_club_contains_ground_club M (B.poset B.index_top)
-    (fsIter_hasCCC M B.mem B.func _ B.index_top) (res_gen hG B.index_top) hD hDc
+    (B.hasCCC B.index_top) (res_gen hG B.index_top) hD hDc
   obtain ⟨x, hx, hxK⟩ := hS.2 K (ground_subset hG hα hK) ((isClubIn_congr h1).mpr hKc)
   exact ⟨x, hx, hKD hxK⟩
 

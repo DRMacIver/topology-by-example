@@ -31,7 +31,7 @@ open TransitiveModel Book CccPrecaliber IndependentSplitting
 namespace EfimovTree
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-  {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+  {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {δ τ 𝒦 S F E A S' F' 𝒦' x s s' t w b q L ζ α : ZFSet.{u}}
 
 /-- A cut on first differences, or an unbounded family of finite subsets. -/
@@ -104,7 +104,7 @@ theorem test_congr (hd : IsTests N δ τ 𝒦) (hx : x ∈ aleph1In N) (hb : b �
     (forall₂_congr fun z hz ↦ iff_congr Iff.rfl (hS t ht z (mem_aleph1In_trans hx hz hqx)))
 
 /-- Reflect the two possible kinds of tests to the same stage as the tables. -/
-theorem reflect_tests (hG : IsGeneric (B.poset B.index_top) G)
+theorem reflect_tests [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hsort : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, Sorted.SortedAt hG hβ)
     (hζ : ζ ∈ aleph2In M.carrier) (hS : S ∈ St hG (B.index_lt hζ)) (hE : E ∈ St hG (B.index_lt hζ))
     (hd : IsTests M.carrier δ τ 𝒦) (hK : 𝒦 ∈ St hG B.index_top)

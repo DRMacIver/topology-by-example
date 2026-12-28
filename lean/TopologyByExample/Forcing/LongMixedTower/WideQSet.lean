@@ -76,7 +76,7 @@ namespace IsMixed
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book}
-  {raw B t : ZFSet.{u}} (h : IsMixed hb hbf raw B t)
+  {raw B t : ZFSet.{u}} {J : Admission.{u}} (h : IsMixed hb hbf raw B t J)
   (hrf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names raw) (hB : B ∈ M.carrier)
   {T : ForcingPoset M.carrier} (hTP : T.P = t)
   (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') (hT : HasCCC M.carrier T)
@@ -94,7 +94,7 @@ private theorem exists_stage_of_relation {S : ZFSet.{u}} (hS : S ∈ (M.extend _
       Mixed (M.extend _ ((wide M.carrier).isGeneric_stage hb hbf hα hG)).carrier
         (aleph1In M.carrier) B t S (wide M.carrier).W
         ((wide M.carrier).eval (apply book α) (genericSet ((wide M.carrier).before hb hbf hα)
-          ((wide M.carrier).res G α))) ∧
+          ((wide M.carrier).res G α))) J ∧
       S ∈ (M.extend _ ((wide M.carrier).isGeneric_stage hb hbf hα hG)).carrier := by
   let I := wide M.carrier
   obtain ⟨F, hF, β', hβ', he⟩ := exists_smallName hb hbf (h.ccc hrf hB hTP hTc hT) hG hS hSs
@@ -126,9 +126,9 @@ private theorem exists_avoider {S D : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).car
   obtain ⟨α, hα, -, hm, hSK⟩ := h.exists_stage_of_relation hrf hB hTP hTc hT hhit hG hS hSs I.zero
   have hK := I.isGeneric_stage hb hbf hα hG
   rcases hm with ⟨h', -⟩ | ⟨-, hA, -⟩ | ⟨-, -, e, heK, hc⟩
-  · exact (hS0 h').elim
+  · exact (hS0 (Admission.eq_empty h')).elim
   · obtain ⟨i, hi, hn⟩ := hnr
-    exact (hn (hA.refl _ hi)).elim
+    exact (hn ((J.admissible hA).refl _ hi)).elim
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hKN := I.stage_subset_final hb hbf hα hG
   obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf hα (h.good hα) hG rfl
@@ -254,8 +254,8 @@ theorem existsQSetIn {x i : ZFSet.{u}} (hB : Avoid.Codes M.carrier x i B) :
   exact hno (hpos ξ hξ (hB.often hξ) fun η hη ↦ hB.almost_disjoint hξ (ZFSet.mem_sep.mp hη).1
     fun he ↦ hξS (he ▸ (ZFSet.mem_sep.mp hη).2))
 
-/-- **Filters for admissible posets.** In the final model consider a poset of size at most `ℵ₁`
-whose copies on `ω₁` are admissible for the tree. It has a filter which meets any `ℵ₁` given dense
+/-- **Filters for accepted posets.** In the final model consider a poset of size at most `ℵ₁`
+whose copies on `ω₁` pass the chosen test. It has a filter which meets any `ℵ₁` given dense
 sets. -/
 theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
@@ -264,7 +264,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
       (∀ p ∈ Q.P, ∃ ξ ∈ aleph1In (M.extend _ hG).carrier, apply π ξ = p) →
       (∀ ξ ∈ aleph1In (M.extend _ hG).carrier, ∀ η ∈ aleph1In (M.extend _ hG).carrier,
         ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) →
-      Admissible (M.extend _ hG).carrier t (aleph1In (M.extend _ hG).carrier) l)
+      J.accepts (M.extend _ hG).carrier t (aleph1In (M.extend _ hG).carrier) l)
     {𝒟 : ZFSet.{u}} (h𝒟 : 𝒟 ∈ (M.extend _ hG).carrier)
     (h𝒟i : HasInjectionIn (M.extend _ hG).carrier 𝒟 (aleph1In (M.extend _ hG).carrier))
     (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) :
@@ -293,32 +293,44 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
         · exact h𝒟d D hD
         · rw [ZFSet.mem_singleton.mp hD]
           exact fun p hp ↦ ⟨p, hp, Q.le_refl p hp⟩
-  have hA : Admissible N t (aleph1In N) l := hadm π hπ l hπf hπ0 hπs hlπ
-  rw [h1N] at hπf hπs hls hlπ hEs hEd hED hA
-  -- the stage which contains `E`
-  obtain ⟨β, hβ, hEβ⟩ := I.exists_stage hb hbf rfl (hcc _ _) hG h11
-    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-    (F := {E}) (singleton_mem hE) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hEs)
-    (hasInjectionIn_trans (singleton_mem hE) omega_mem aleph1In_mem (isCountableIn_singleton hE)
+  have hak : J.accepts N t (aleph1In N) l := hadm π hπ l hπf hπ0 hπs hlπ
+  have hA := J.admissible hak
+  obtain ⟨Y, hY, hYs, hkeep⟩ := J.witness hak
+  rw [h1N] at hπf hπs hls hlπ hEs hEd hED hA hYs hkeep
+  -- Capture both the dense sets and the witness for the test.
+  have hi11 := hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In
+  have hi111 := hasInjectionIn_prod_of_bounds h1 isCardinalIn_aleph1In omega_subset_aleph1In
+    h11 h1 hi11 (hasInjectionIn_refl h1)
+  have hF := insert_mem hE (singleton_mem hY)
+  obtain ⟨β, hβ, hβK⟩ := I.exists_stage hb hbf rfl (hcc _ _) hG
+    (union_mem h11 (prod_mem h11 h1))
+    (hasInjectionIn_union_aleph1 h11 (prod_mem h11 h1) hi11 hi111) hF (fun x hx ↦ by
+      rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+      · exact fun _ h ↦ ZFSet.mem_union.mpr (.inl (hEs h))
+      rw [ZFSet.mem_singleton.mp hx]
+      exact fun _ h ↦ ZFSet.mem_union.mpr (.inr (hYs h)))
+    (hasInjectionIn_trans hF omega_mem aleph1In_mem
+      (isCountableIn_insert hE (singleton_mem hY) (isCountableIn_singleton hY))
       (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
-  have hEβ := hEβ E (ZFSet.mem_singleton.mpr rfl)
   obtain ⟨α, hα, hβα, hm, hlK⟩ := h.exists_stage_of_relation hrf hB hTP hTc hT hhit hG hl hls hβ
   have hK := I.isGeneric_stage hb hbf hα hG
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hKN : (M.extend _ hK).carrier ⊆ N := I.stage_subset_final hb hbf hα hG
   have hs := (I.L_ord.mem hα).isTransitive _ hβα
-  have hEK : E ∈ (M.extend _ hK).carrier := I.extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  have hβK' := I.extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (ZFSet.mem_insert_of_mem _ hβ) hs (I.isGeneric_stage hb hbf hβ hG) hK (by
       ext p
       exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hβ)
-        (trans I.L_mem hα) hs h.2⟩, h.2⟩⟩) hEβ
+        (trans I.L_mem hα) hs h.2⟩, h.2⟩⟩)
+  have hEK := hβK' (hβK E (ZFSet.mem_insert _ _))
+  have hYK := hβK' (hβK Y (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))
   have hl0 : l ≠ ∅ := by
     rintro rfl
     exact ZFSet.notMem_empty _ (hA.refl ∅ h0)
   have hR : I.eval (apply book α) (genericSet (I.before hb hbf hα) (I.res G α)) =
       pad (aleph1In M.carrier) l I.W := by
     rcases hm with ⟨h', -⟩ | ⟨-, -, h'⟩ | ⟨-, h', -⟩
-    exacts [(hl0 h').elim, h', (h' (hA.anti hKN)).elim]
+    exacts [(hl0 (Admission.eq_empty h')).elim, h', (h' (hkeep _ hKN hYK)).elim]
   obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf hα
     (h.good hα) hG hR.symm
   have hoW : aleph1In M.carrier ⊆ I.W := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In

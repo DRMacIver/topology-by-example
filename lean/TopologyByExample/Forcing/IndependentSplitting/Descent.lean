@@ -31,18 +31,18 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing TransitiveModel Book CccPrecaliber
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {α β ζ A : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}} {α β ζ A : ZFSet.{u}}
 
 /-- Extract a stationary family of witnesses with late supports in the quotient.
 The ground stage `ξ` of the quotient may be required to exceed any given `ζ < α`. -/
-theorem exists_late_quot (hG : IsGeneric (B.poset B.index_top) G)
+theorem exists_late_quot [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α)
     (hA : A ∈ St hG B.index_top) (hAs : IsStationaryIn (St hG B.index_top) A)
     {Φ : ZFSet.{u} → ZFSet.{u} → Prop} (hΦ : Definable2 (St hG B.index_top) Φ)
     (h : ∀ u ∈ A, ∃ p ∈ B.res G α, Φ p u) :
     ∃ ξ, ∃ hξ : ξ ∈ α, ζ ∈ ξ ∧ ∃ σ,
       let hξ' := B.index_of_mem (B.index_lt hα) hξ
-      HasSupports (St hG hξ') (quot G hξ' α) (fsIterLe M.carrier B.f α) σ ∧
+      HasSupports (St hG hξ') (quot G hξ' α) (U.frame.le B.f α) σ ∧
       ∃ A' ∈ St hG B.index_top, A' ⊆ A ∧ IsStationaryIn (St hG B.index_top) A' ∧
         ∀ u ∈ A', ∃ p ∈ quot G hξ' α, (∀ η ∈ u, ZFSet.pair p η ∉ σ) ∧ Φ p u := by
   have hα' := B.index_lt hα
@@ -51,11 +51,11 @@ theorem exists_late_quot (hG : IsGeneric (B.poset B.index_top) G)
   obtain ⟨i, hi, hif, hii⟩ := exists_stage_injection hα
   have hi' := hN hi
   have hαN := hN (B.index_mem hα')
-  have hO := hN (aleph1In_mem (M := M.carrier))
+  have hO := hN U.frame.W_mem
   have hg := st_mono hG ht hα' (B.index_subset hα') (gs_mem hG hα')
   have hiF := isFunction_of_isFunc hif
   let Ψ (K p u : ZFSet.{u}) : Prop := Φ p u ∧
-    ∀ β ∈ α, ∀ η ∈ u, ZFSet.pair β η ∈ i → (∃ ξ ∈ aleph1In M.carrier, ZFSet.pair β ξ ∈ p) → η ∈ K
+    ∀ β ∈ α, ∀ η ∈ u, ZFSet.pair β η ∈ i → (∃ ξ ∈ U.frame.W, ZFSet.pair β ξ ∈ p) → η ∈ K
   have hΨ : Definable3 (St hG ht) Ψ := by
     unfold Ψ
     tvdef [hΦ]
@@ -89,7 +89,7 @@ theorem exists_late_quot (hG : IsGeneric (B.poset B.index_top) G)
     (restrict_mem_res hα' hξ' hsub (res_gen hG hα') ⟨hpG, hpd⟩).1.1⟩, fun η hη hsup ↦ ?_, hΦp⟩
   obtain ⟨-, -, β, hβ, h4, h5⟩ := pair_mem_pairSep.mp hsup
   have hβα := dom_subset hα' hpd h5
-  have h6 := dom_apply hα' hpd h5
+  have h6 := dom_apply_label hα' hpd h5
   exact hβ (hb β ⟨hβα, η, h3 β hβα η hη h4 ⟨_, h6.1, h6.2⟩, h4⟩)
 
 /-- A stage property descends if it descends at successors and reflects cofinally at limits. -/

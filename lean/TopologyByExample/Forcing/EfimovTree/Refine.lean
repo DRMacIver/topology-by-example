@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {I d c γ δ τ 𝒦 lam a b s i n x φ ρ F F' S A A' K : ZFSet.{u}}
   (hG : IsGeneric (B.poset B.index_top) G)
 
@@ -56,7 +56,7 @@ structure IsRefinement (I d c δ τ 𝒦 n i φ A H : ZFSet.{u}) : Prop where
 
 /-- Restricting the reflected graph to a subrelation is harmless when it still reads the
 actual branches on a stationary set. -/
-theorem Reduct.exists_isRefinement {hlam : lam ∈ aleph2In M.carrier}
+theorem Reduct.exists_isRefinement [Book.Ccc B] {hlam : lam ∈ aleph2In M.carrier}
     (hR : Reduct hG I d c δ γ τ 𝒦 n i φ S F A lam hlam) (hS : S ∈ St hG B.index_top)
     (hF' : F' ∈ St hG B.index_top) (hFF : F' ⊆ F) (hA' : A' ∈ St hG B.index_top)
     (hAA : A' ⊆ A) (hst : IsStationaryIn (St hG B.index_top) A')
@@ -124,7 +124,7 @@ theorem Reduct.exists_isRefinement {hlam : lam ∈ aleph2In M.carrier}
 
 /-- A new real simultaneously splits finite sets given by a table at the stage of the real,
 if the table does not mention the block of the node. -/
-theorem splits_of_table (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M.carrier)
+theorem splits_of_table [Book.Ccc B] (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M.carrier)
     {H : Set ZFSet.{u}} (hX : IsGenExt (St hG (B.index_lt hρ)) (St hG (B.index_succ hρ))
       (cohen (St hG (B.index_lt hρ))) (cohenLe (St hG (B.index_lt hρ))) H)
     (hbit : ∀ δ ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u},

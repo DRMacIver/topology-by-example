@@ -31,11 +31,13 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {I d c γ δ τ 𝒦 i n φ : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {I d c γ δ τ 𝒦 i n φ : ZFSet.{u}}
 
 /-- **The clause for stationary families.** In the last model each family of nodes whose drops
 avoid one side has a refinement. -/
-theorem exists_isRefinement (hG : IsGeneric (B.poset B.index_top) G) (hM : IsNodeModel hG I d c)
+theorem exists_isRefinement [Book.Ccc B]
+    (hG : IsGeneric (B.poset B.index_top) G) (hM : IsNodeModel hG I d c)
     (hφ : IsFamily (St hG B.index_top) δ γ φ)
     (hs : IsStationaryIn (St hG B.index_top) (dom φ)) (hn : n ∈ ZFSet.omega.{u})
     (hbad : Bad I d c δ τ 𝒦 n i φ hG) : ∃ A K H,
@@ -94,19 +96,32 @@ theorem exists_isNumbering {N : Set ZFSet.{u}} [TransitiveModel N] {O e : ZFSet.
 
 /-- Sorted presentations at successors and Cohen reals at limit stages suffice for the
 refinement of stationary families. -/
-theorem exists_isNodeModel_of_sorted {e : ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
-    (hCH : CHIn M.carrier) (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier)
-    (hd : IsBlocks M.carrier d) (hc : IsCohenCode M c) (hg : ∀ β ∈ aleph2In M.carrier, B.Good β)
+theorem exists_isNodeModel [Book.Ccc B] {e : ZFSet.{u}}
+    (hG : IsGeneric (B.poset B.index_top) G)
+    (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier)
+    (hd : IsBlocks M.carrier d) (hc : IsCohenCode M c U.frame.W)
+    (hg : ∀ β ∈ aleph2In M.carrier, B.Good β)
     (hs : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, Sorted.SortedAt hG hβ)
     (hC : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, IsLim β → CohenAt B c hβ) :
     ∃ I, IsNodeModel hG I d c ∧ ∀ b ∈ aleph1In M.carrier, ∀ c ∈ b, ∀ n ∈ ZFSet.omega.{u},
       Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ e := by
   obtain ⟨I, hI, hIn, hIe⟩ := exists_isNumbering hi aleph1In_mem he
     fun _ hb _ hf ↦ mem_aleph1_trans hf hb
-  exact ⟨I, ⟨hd, hIn, hI, hc.mem, hs, fun _ hβ ↦
-    chIn_stage hCH B hβ (res_gen hG (B.index_lt hβ)), fun β hβ hl ↦
+  exact ⟨I, ⟨hd, hIn, hI, hc.mem, hs, fun β hβ hl ↦
       let ⟨H, h₁, h₂, h₃⟩ := isGenExt_cohen hG hc hβ (hg β hβ) (hC β hβ hl)
       ⟨H, h₁, h₂, h₃ d hd⟩⟩, hIe⟩
+
+variable {B : Book M}
+
+/-- Specialization to a standard book over a model of CH. -/
+theorem exists_isNodeModel_of_sorted {e : ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
+    (_hCH : CHIn M.carrier) (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier)
+    (hd : IsBlocks M.carrier d) (hc : IsCohenCode M c) (hg : ∀ β ∈ aleph2In M.carrier, B.Good β)
+    (hs : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, Sorted.SortedAt hG hβ)
+    (hC : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, IsLim β → CohenAt B c hβ) :
+    ∃ I, IsNodeModel hG I d c ∧ ∀ b ∈ aleph1In M.carrier, ∀ c ∈ b, ∀ n ∈ ZFSet.omega.{u},
+      Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ e :=
+  exists_isNodeModel hG hi he hd hc hg hs hC
 
 /-- The iteration for the independent splitting principle has the properties which are used for the
 system of nodes. The numbering is the indexing of the iteration. -/

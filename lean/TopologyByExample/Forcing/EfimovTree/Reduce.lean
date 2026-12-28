@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Forcing.EfimovTree.SmallCodes
 public import TopologyByExample.Forcing.EfimovTree.Tests
 import TopologyByExample.Forcing.MixedIteration.Basic
 
@@ -32,7 +33,7 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {I d c γ δ τ 𝒦 κ lam a b s s' t t' e i n q w x φ C ρ F A E S O : ZFSet.{u}}
 
 /-- The properties of the iteration which are used for the system of nodes. -/
@@ -42,7 +43,6 @@ structure IsNodeModel (hG : IsGeneric (B.poset B.index_top) G) (I d c : ZFSet.{u
   num_mem : I ∈ M.carrier
   code_mem : c ∈ M.carrier
   step : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), Sorted.SortedAt hG hβ
-  ch : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), CHIn (St hG (B.index_lt hβ))
   cohen : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), IsLim β → ∃ H,
     IsGenExt (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) (cohen (St hG (B.index_lt hβ)))
       (cohenLe (St hG (B.index_lt hβ))) H ∧
@@ -109,7 +109,7 @@ theorem Reads.first (h : Reads (aleph1In N) S t s) (hq : q ∈ aleph1In N) :
     rw [h z (mem_aleph1_trans hz hq)]
     exact iff_comm
 
-theorem IsCoding.rows (he : IsCoding N e) (h1 : aleph1In N = O) :
+theorem IsCoding.rows {Z : Set ZFSet.{u}} (he : IsCoding N e Z) (h1 : aleph1In N = O) :
     ∃ S ∈ N, ∀ {s a t}, t ∈ O → CodeOf e s a t → Reads O S t s := by
   subst O
   have hO := aleph1In_mem (M := N)
@@ -125,7 +125,7 @@ theorem IsCoding.rows (he : IsCoding N e) (h1 : aleph1In N = O) :
     exact pair_mem_pairSep.trans ⟨fun ⟨_, _, _, _, _, _, h, h'⟩ ↦ (he.inj hc h).1 ▸ h',
       fun h ↦ ⟨ht, hz, s, (mem_powersetIn hO).mpr ⟨hs, hsub⟩, a, ha, hc, h⟩⟩
 
-theorem IsCoding.allowed {T : Set ZFSet.{u}} [TransitiveModel T] (he : IsCoding T e)
+theorem IsCoding.allowed {T Z : Set ZFSet.{u}} [TransitiveModel T] (he : IsCoding T e Z)
     (hT : T ⊆ N) (h1T : aleph1In T = aleph1In M.carrier) (hN : M.carrier ⊆ N)
     (h1 : aleph1In N = aleph1In M.carrier) (hI : IsNumbering (aleph1In M.carrier) I)
     (hIN : I ∈ N) (hg : g ∈ N) (hd : d ∈ N) (hc : c ∈ N) (hn : n ∈ N) :
@@ -206,7 +206,8 @@ structure Reduct (I d c δ γ τ 𝒦 n i φ S F A lam : ZFSet.{u}) (hlam : lam 
   obeys : ∀ x ∈ A, ∀ s a, Member φ x s a → ∀ L, Test S F τ 𝒦 x s L →
     ∃ q ∈ L, Avoids M I d c (gs (G := G) B.index_top) s a n i q
 
-theorem exists_reduct (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index_top) δ γ φ)
+theorem exists_reduct [Book.Ccc B]
+    (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index_top) δ γ φ)
     (hn : n ∈ ZFSet.omega.{u}) (hbad : Bad I d c δ τ 𝒦 n i φ hG)
     (hκ : κ ∈ aleph2In M.carrier) (hlam : lam ∈ aleph2In M.carrier) (hκl : κ ⊆ lam)
     (hA : A ∈ St hG B.index_top) (hAs : A ⊆ dom φ) (hAst : IsStationaryIn (St hG B.index_top) A)
@@ -219,7 +220,7 @@ theorem exists_reduct (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index
   have hj := B.index_lt hlam
   have hN := ground_subset hG hj
   have hκl' := st_mono hG hj hi hκl
-  obtain ⟨e, he⟩ := exists_code (hM.ch κ hκ)
+  obtain ⟨e, he⟩ := exists_code_at hG hφ hi hA hAs hs
   obtain ⟨S, hS, hSm⟩ := he.rows (aleph1_st hG hi)
   obtain ⟨E, hE, hEm⟩ := he.allowed (M := M) (i := i) hκl' (aleph1_st hG hi) hN
     (aleph1_st hG hj) hM.num (hN hM.num_mem) (gs_mem hG hj) (hN hM.blocks.mem)
@@ -230,7 +231,7 @@ theorem exists_reduct (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index
     obtain ⟨s, a, hm⟩ := hφ.exists_member (hAs hx)
     obtain ⟨-, ha, hsa, -⟩ := hφ.at_top hG hm
     have h1 := aleph1_st hG hi
-    obtain ⟨t, ht, hc⟩ := he.total _ (hs x hx s a hm) a (h1 ▸ ha) hsa
+    obtain ⟨t, ht, hc⟩ := he.total _ ⟨x, hx, a, hm⟩ a (h1 ▸ ha) hsa
     exact ⟨t, hfm.mpr ⟨hx, h1 ▸ ht, s, a, hm, hc⟩⟩
   have hav {x s a t} (hx : x ∈ A) (hm : Member φ x s a) (ht : t ∈ aleph1In M.carrier)
       (hc : CodeOf e s a t) {q} (hqx : q ∈ x) (hqδ : q ∈ δ) :

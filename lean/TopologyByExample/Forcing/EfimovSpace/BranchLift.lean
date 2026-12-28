@@ -51,8 +51,8 @@ theorem stage_res (hα : α ∈ aleph2In M.carrier) :
   have hα' : α ∈ aleph2In (M.extend _ hb).carrier := hl.two.symm ▸ hα
   have hr : C.res G α = B.res G α := by
     have hs : M.carrier ⊆ (M.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
-    unfold res
-    rw [fsDomain_eq_of_subset hs hl.one (trans aleph2In_mem hα)]
+    exact congrArg (fun F : ZFSet.{u} ↦ {p | p ∈ G ∧ p ∈ F})
+      (fsDomain_eq_of_subset hs hl.one (trans aleph2In_mem hα))
   have hK : IsGeneric (C.poset (C.index_lt hα')) (B.res G α) := hr ▸ res_gen hC _
   obtain ⟨hK', hb', he, hrel⟩ := hl.stage hα' hK
   exact ⟨hb', (extend_eq _ hK hr).trans he, (congrArg _ hr).trans hrel⟩
@@ -84,7 +84,9 @@ theorem dataSet_eq (d c s r : ZFSet.{u}) :
   have hsub : M.carrier ⊆ (M.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
   have hgs : gs (G := G) C.index_top = gs (G := G) B.index_top := by
     ext p
-    rw [mem_gs hC, mem_gs hG, hl.two, fsDomain_eq_of_subset hsub hl.one aleph2In_mem]
+    rw [mem_gs hC, mem_gs hG, hl.two]
+    exact and_congr_right fun _ ↦ iff_of_eq (congrArg (fun F : ZFSet.{u} ↦ p ∈ F)
+      (fsDomain_eq_of_subset hsub hl.one aleph2In_mem))
   unfold dataSet
   rw [hl.one]
   ext z
@@ -110,6 +112,6 @@ theorem dataSet_eq (d c s r : ZFSet.{u}) :
     have hβ' := isOrdinal_aleph2In.isTransitive _ ha hβ
     exact and_congr (eq s _ hβ') (eq r _ hβ')
   unfold BitAt
-  rw [hl.one, cohen_eq hl.one, hgs]
+  rw [hgs, hl.two, hl.one, cohen_eq hl.one]
 
 end TopologyByExample.Forcing.Book.IsLift

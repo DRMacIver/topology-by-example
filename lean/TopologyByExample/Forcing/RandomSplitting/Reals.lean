@@ -190,7 +190,7 @@ theorem existsQSetIn {x i fam s : ZFSet.{u}} (hs : IsCodingList V s)
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
   have hVN : V ⊆ N := S.ground.trans hsub
   have e1 : aleph1In N = aleph1In V :=
-    (ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ _) hG).trans S.aleph1
+    (ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG).trans S.aleph1
   have h1V := aleph1In_mem (M := V)
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In V := omega_subset_aleph1In ZFSet.omega_zero
   have hxN := hVN hY.x_mem

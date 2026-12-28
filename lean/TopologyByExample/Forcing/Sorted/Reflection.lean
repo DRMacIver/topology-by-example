@@ -28,7 +28,8 @@ namespace TopologyByExample.Forcing.Sorted
 open TransitiveModel Book CccPrecaliber IndependentSplitting
 
 variable {N T : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel T]
-  {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {α β ζ A F E S δ f 𝒦 : ZFSet.{u}}
+  {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {α β ζ A F E S δ f 𝒦 : ZFSet.{u}}
 
 /-- Unboundedness of a family of finite sets is absolute when `ω₁` is preserved.
 The family itself need not belong to the smaller model. -/
@@ -46,7 +47,7 @@ include hsort
 
 /-- The graph can be enlarged in an earlier model on a stationary subfamily without changing
 the allowed first differences. -/
-theorem reflect_drops_to (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+theorem reflect_drops_to [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
     (hS : S ∈ St hG hζ) (hE : E ∈ St hG hζ) (hδ : δ ∈ St hG hζ)
     (hF : F ∈ St hG (B.index_lt hα))
     (hFs : F ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) (hFE : Allows S E δ F)
@@ -92,7 +93,7 @@ theorem reflect_drops_to (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (h
 
 /-- Reflect an unbounded family of finite tests together with a stationary subgraph.
 The allowed places are fixed, but the reflecting tests may be larger. -/
-theorem reflect_places_to (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+theorem reflect_places_to [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
     (hE : E ∈ St hG hζ) (hF : F ∈ St hG (B.index_lt hα))
     (hFs : F ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
     (h𝒦 : 𝒦 ∈ St hG (B.index_lt hα)) (hU : IsUnbounded M.carrier 𝒦) (hFE : Meets E 𝒦 F)

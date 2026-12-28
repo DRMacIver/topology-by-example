@@ -102,7 +102,8 @@ theorem IsSorted.mem_of_initial (h : IsSorted N P R C Cl Bd)
     exact hn s hs (hX.le_trans s hs r hr p hpP hsr hrp) hsy
 
 /-- A sorted step adds no branch through a ground model tree of countable sequences. -/
-theorem SortedAt.noBranchAt {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {β : ZFSet.{u}}
+theorem SortedAt.noBranchAt {M : CTM.{u}} {U : BookFrame M} {B : Book M U} [Book.Ccc B]
+    {G : Set ZFSet.{u}} {β : ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) (hβ : β ∈ aleph2In M.carrier)
     (hs : SortedAt hG hβ) : NoBranchAt hG hβ := by
   intro x hx hxN hγ

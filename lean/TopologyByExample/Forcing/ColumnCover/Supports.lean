@@ -117,11 +117,11 @@ theorem ColumnCover.cohen (hc : ColumnCover N W) (hW : W ∈ N) (hb : BoundedMis
     (hasSupports_cohen (hX.subset r hr)) hY (hX.isTable_below hr hT) hS hs).cover
       hc hX.subset_model hX.aleph1_eq hm
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {ζ : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}} {ζ : ZFSet.{u}}
   (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- At a finite support limit, reflect the columns into a sufficiently late stage. -/
-theorem ReflectsColumns.limit (hα : α ∈ aleph2In M.carrier)
+theorem ReflectsColumns.limit [Book.Ccc B] (hα : α ∈ aleph2In M.carrier)
     (hl : IsLim α) (hζ : ζ ∈ α) (hW : W ∈ St hG (B.index_of_mem (B.index_lt hα) hζ))
     (hδ : δ ∈ aleph1In (St hG (B.index_lt hα))) (hS : S ∈ St hG (B.index_lt hα))
     (hSs : IsStationaryIn (St hG (B.index_lt hα)) S) :
@@ -145,7 +145,7 @@ theorem ReflectsColumns.limit (hα : α ∈ aleph2In M.carrier)
       (ground_subset hG hξ' hE) hT' hS (h2 ▸ hs)⟩
 
 /-- A finite support limit of stages preserving the covering property. -/
-theorem ColumnCover.limit (hα : α ∈ aleph2In M.carrier)
+theorem ColumnCover.limit [Book.Ccc B] (hα : α ∈ aleph2In M.carrier)
     (hl : IsLim α) (hζ : ζ ∈ α) (hW : W ∈ St hG (B.index_of_mem (B.index_lt hα) hζ))
     (hb : BoundedMisses (St hG (B.index_lt hα)) W)
     (hc : ∀ (ξ : ZFSet.{u}) (hξ : ξ ∈ α), ζ ∈ ξ →

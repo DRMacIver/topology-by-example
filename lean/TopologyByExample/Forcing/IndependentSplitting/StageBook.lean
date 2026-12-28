@@ -169,7 +169,7 @@ theorem exists_stage (S : Setup M) (B : Book M) (hα : α ∈ aleph2In M.carrier
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) : ∃ R ∈ (M.extend _ hK).carrier,
       R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
       IsStage S (M.extend _ hK).carrier (genericSet (B.poset (B.index_lt hα)) K) α R := by
-  have hO := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func α (B.index_lt hα)) hK
+  have hO := ccc_aleph1In_eq M _ (B.hasCCC (B.index_lt hα)) hK
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hCH := chIn_stage hCH B hα hK
   have hg : genericSet (B.poset (B.index_lt hα)) K ∈ (M.extend _ hK).carrier :=

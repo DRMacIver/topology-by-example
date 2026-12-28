@@ -91,7 +91,8 @@ theorem generatedTrace_sep {O e h : ZFSet.{u}} (hO : ZFSet.IsOrdinal O) (he : Is
 
 /-- If `D` gives for each natural number `n` a place at which a branch leaves the branch `s`, then
 some restriction of `s` separates `s` from infinitely many of these branches. -/
-@[expose] def Separates (d c : ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G)
+@[expose] def Separates {U : BookFrame M} {B : Book M U} (d c : ZFSet.{u})
+    (hG : IsGeneric (B.poset B.index_top) G)
     (I : ZFSet.{u}) : Prop :=
   ∀ s ∈ St hG B.index_top, s ⊆ aleph1In M.carrier → ∀ C ∈ St hG B.index_top,
     Along M (aleph1In M.carrier) I d c (gs (G := G) B.index_top) s C →
@@ -206,7 +207,7 @@ theorem columnCover_of_stationaryCovering (h1 : aleph1In N = O) (he : IsIndexing
   · exact .inl ⟨γ, hγ, mem_sepMatrix.mpr ⟨hd, hw⟩⟩
   exact .inr ⟨γ, hTS hγ, mem_sepMatrix.mpr ⟨hd, ht.mem_of_hits γ (hs.1 (hTS hγ)) hhit⟩⟩
 
-variable {B : Book M} {G : Set ZFSet.{u}} {S : Setup M}
+variable {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}} {S : Setup M}
 
 /-- Every separation matrix along a branch has the covering property. -/
 @[expose] def BranchCovers (d c : ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G)
@@ -216,7 +217,7 @@ variable {B : Book M} {G : Set ZFSet.{u}} {S : Setup M}
       ColumnCover (St hG B.index_top) (sepMatrix (aleph1In M.carrier) C s)
 
 /-- It suffices that every separation matrix along a branch has the covering property. -/
-theorem separates_of_columnCover (hG : IsGeneric (B.poset B.index_top) G)
+theorem separates_of_columnCover [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hc : BranchCovers d c hG I) : Separates d c hG I := by
   intro s hs hsO C hCN hC D hD hD₁
   have hT := aleph1_st hG B.index_top
@@ -238,7 +239,8 @@ theorem separates_of_columnCover (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- Stationary covering along all branches suffices for separation,
 independently of the bookkeeping used to obtain it. -/
-theorem separates_of_stationaryCovering (hG : IsGeneric (B.poset B.index_top) G)
+theorem separates_of_stationaryCovering [Book.Ccc B]
+    (hG : IsGeneric (B.poset B.index_top) G)
     (he : IsIndexing (aleph1In M.carrier) e)
     (hIe : ∀ b ∈ aleph1In M.carrier, ∀ a ∈ b, ∀ n ∈ ZFSet.omega.{u},
       Tr I b a n ↔ ZFSet.pair (ZFSet.pair b a) n ∈ e)
@@ -251,7 +253,8 @@ theorem separates_of_stationaryCovering (hG : IsGeneric (B.poset B.index_top) G)
       (hc s hs hsO)
 
 /-- The stationary covering property suffices for separation of sequences. -/
-theorem Covers.separates (hG : IsGeneric (B.poset B.index_top) G) (hc : Covers S hG)
+theorem Covers.separates {B : Book M} (hG : IsGeneric (B.poset B.index_top) G)
+    (hc : Covers S hG)
     (hIe : ∀ b ∈ aleph1In M.carrier, ∀ c ∈ b, ∀ n ∈ ZFSet.omega.{u},
       Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ S.e) : Separates S.d S.c hG I :=
   separates_of_stationaryCovering hG S.indexing hIe hc

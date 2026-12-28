@@ -230,8 +230,8 @@ theorem hasPositiveLimits_small (hc : StationaryCoveringIn N e h)
 
 /-- Transport the generic filter and extension to the actual Laver-Prikry poset. -/
 theorem IsGenExt.laver_copy {J F : ZFSet.{u}}
-    (hX : IsGenExt N N' (aleph1In N) R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
-    (hF : IsAssignments N J F) (hcp : IsCopy F R (aleph1In N) c) (hc : c ∈ N) :
+    (hX : IsGenExt N N' O R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hF : IsAssignments N J F) (hcp : IsCopy F R O c) (hc : c ∈ N) :
     ∃ H', IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H' ∧ ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H' := by
   have hQ := prod_mem (FS_mem (N := N)) hF.mem
   have hX' : IsGenExt N N' (ZFSet.prod FS F) (laverLe F)

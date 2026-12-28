@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.EfimovTree.Nodes
-import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
 public import TopologyByExample.Forcing.IndependentSplitting.LastModel
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 
@@ -35,7 +34,8 @@ namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {T : Set ZFSet.{u}} [TransitiveModel T]
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {T : Set ZFSet.{u}} [TransitiveModel T]
   {O I d c g α β γ δ κ lam a b s s' t t' e i n u' w x φ C ρ : ZFSet.{u}}
 
 /-! ### Families -/
@@ -95,55 +95,59 @@ def Splits (M : CTM.{u}) (I d c g s b : ZFSet.{u}) (K : ZFSet.{u} → Prop) : Pr
 /-- The ordinal `t` is a code for `(s, a)`. -/
 def CodeOf (e s a t : ZFSet.{u}) : Prop := ZFSet.pair (ZFSet.pair s a) t ∈ e
 
-/-- An injection coding nodes in a model of CH. -/
-structure IsCoding (T : Set ZFSet.{u}) [TransitiveModel T] (e : ZFSet.{u}) : Prop where
+/-- An injection coding nodes, total on the designated family of first coordinates. -/
+structure IsCoding (T : Set ZFSet.{u}) [TransitiveModel T] (e : ZFSet.{u})
+    (Z : Set ZFSet.{u} := T) : Prop where
   mem : e ∈ T
-  total : ∀ s ∈ T, ∀ a ∈ aleph1In T, s ⊆ a → ∃ t ∈ aleph1In T, CodeOf e s a t
+  total : ∀ s ∈ Z, ∀ a ∈ aleph1In T, s ⊆ a → ∃ t ∈ aleph1In T, CodeOf e s a t
   inj : ∀ {s a s' a' t}, CodeOf e s a t → CodeOf e s' a' t → s = s' ∧ a = a'
   range : ∀ {s a t}, CodeOf e s a t → s ∈ T ∧ s ⊆ aleph1In T ∧ a ∈ aleph1In T
 
-/-- Under the continuum hypothesis the nodes have countable ordinals as codes. -/
-theorem exists_code (hCH : CHIn T) : ∃ e, IsCoding T e := by
+/-- Any small family of first coordinates admits a coding, with no hypothesis on the continuum. -/
+theorem exists_code_for {X : ZFSet.{u}} {Z : Set ZFSet.{u}} (hX : X ∈ T)
+    (hXS : SmallIn T X) (hXO : ∀ s ∈ X, s ⊆ aleph1In T)
+    (hZ : ∀ s ∈ Z, ∀ a ∈ aleph1In T, s ⊆ a → s ∈ X) :
+    ∃ e, IsCoding T e Z := by
   have hO := aleph1In_mem (M := T)
-  have hP := cntSubsetsIn_mem hO
-  have h₁ := CohenSymmetry.smallIn_countable_subsets (M := T) (hasInjectionIn_refl hO) hO hCH
-  obtain ⟨e, he, hef, hei⟩ : HasInjectionIn T
-      (ZFSet.prod (cntSubsetsIn T (aleph1In T)) (aleph1In T)) (aleph1In T) :=
-    hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In hP hO h₁
+  obtain ⟨e, he, hef, hei⟩ : HasInjectionIn T (ZFSet.prod X (aleph1In T)) (aleph1In T) :=
+    hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In hX hO hXS
       (hasInjectionIn_refl hO)
   refine ⟨e, he, fun s hs a ha hsa ↦ ?_, fun h h' ↦ ZFSet.pair_inj.mp
     (hei _ (ZFSet.pair_mem_prod.mp (hef.1 h)).1 _ (ZFSet.pair_mem_prod.mp (hef.1 h')).1 _
       (ZFSet.pair_mem_prod.mp (hef.1 h)).2 h h'), fun h ↦ ?_⟩
-  · have hp : ZFSet.pair s a ∈ ZFSet.prod (cntSubsetsIn T (aleph1In T)) (aleph1In T) :=
-    ZFSet.pair_mem_prod.mpr ⟨(mem_cntSubsetsIn hO).mpr ⟨hs, fun z hz ↦
-      mem_aleph1_trans (hsa hz) ha, isCountableIn_of_subset hs (trans hO ha) hsa
-        (isCountableIn_of_mem_aleph1In ha)⟩, ha⟩
+  · have hp : ZFSet.pair s a ∈ ZFSet.prod X (aleph1In T) :=
+      ZFSet.pair_mem_prod.mpr ⟨hZ s hs a ha hsa, ha⟩
     exact ⟨_, apply_mem_codomain hef hp, pair_apply_mem (isFunction_of_isFunc hef)
       ((dom_eq_of_isFunc hef).symm ▸ hp)⟩
   · obtain ⟨hs, ha⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 h)).1
-    obtain ⟨hs, hsub, -⟩ := (mem_cntSubsetsIn hO).mp hs
-    exact ⟨hs, hsub, ha⟩
+    exact ⟨trans hX hs, hXO _ hs, ha⟩
+
+/-- Under the continuum hypothesis all nodes have countable ordinals as codes. -/
+theorem exists_code (hCH : CHIn T) : ∃ e, IsCoding T e := by
+  have hO := aleph1In_mem (M := T)
+  exact exists_code_for (cntSubsetsIn_mem hO)
+    (CohenSymmetry.smallIn_countable_subsets (M := T) (hasInjectionIn_refl hO) hO hCH)
+    (fun _ hs ↦ ((mem_cntSubsetsIn hO).mp hs).2.1) fun _ hs _ ha hsa ↦
+      (mem_cntSubsetsIn hO).mpr ⟨hs, fun _ hz ↦ mem_aleph1_trans (hsa hz) ha,
+        isCountableIn_of_subset hs (trans hO ha) hsa (isCountableIn_of_mem_aleph1In ha)⟩
 
 /-! ### Stages -/
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A subset of a small ground-model set appears in some stage above any prescribed one. -/
-theorem exists_later_subset (hα : α ∈ aleph2In M.carrier) (hO : O ∈ M.carrier)
+theorem exists_later_subset [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hO : O ∈ M.carrier)
     (hi : HasInjectionIn M.carrier O (aleph1In M.carrier))
     (hx : x ∈ St hG B.index_top) (hxs : x ⊆ O) :
     ∃ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), α ⊆ β ∧ x ∈ St hG (B.index_lt hβ) := by
-  unfold St at hx
-  rw [st_top hG] at hx
-  obtain ⟨β, hβ, h⟩ := (fsFrame M.carrier).exists_stage_mem (hb := B.mem) (hbf := B.func)
-    aleph1In_mem omega_subset_aleph1In long_fsFrame hO hi
-    (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hx hxs
-  have hγ := union_mem_of_isOrdinal isOrdinal_aleph2In hα (succ_mem_aleph2In hβ)
+  obtain ⟨β, hβ, hb⟩ := exists_stage_of_subset hG hO hi hx hxs
+  have hγ := union_mem_of_isOrdinal isOrdinal_aleph2In hα hβ
   exact ⟨_, hγ, fun _ hz ↦ ZFSet.mem_union.mpr (.inl hz),
-    h _ hγ (ZFSet.mem_union.mpr (.inr (ZFSet.mem_insert _ _))) (res_gen hG (B.index_lt hγ))⟩
+    st_mono hG (B.index_lt hγ) (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hb⟩
 
 /-- Node bounds in terms of the countable ordinals of the ground model. -/
-theorem IsFamily.at_top (h : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
+theorem IsFamily.at_top [Book.Ccc B]
+    (h : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
     x ∈ aleph1In M.carrier ∧ a ∈ aleph1In M.carrier ∧ s ⊆ a ∧
     s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier) ∧
     (∀ e ∈ x, e ∈ δ → e ∈ a) ∧ (δ = aleph1In M.carrier ∨ a ⊆ γ) := by
@@ -174,7 +178,8 @@ theorem exists_hasLevel (hs : s ⊆ aleph1In M.carrier) (hρ : B.Index ρ) (hl :
   exists_isLevel hG hρ hl hs empty_subset_aleph1 h (empty_mem _)
 
 /-- Each countable set of the last model has a level. -/
-theorem exists_hasLevel_top (hs : s ∈ St hG B.index_top) (hsO : s ⊆ aleph1In M.carrier) :
+theorem exists_hasLevel_top [Book.Ccc B]
+    (hs : s ∈ St hG B.index_top) (hsO : s ⊆ aleph1In M.carrier) :
     ∃ ρ ∈ aleph2In M.carrier, HasLevel hG ρ s := by
   obtain ⟨β, hβ, hl, h, -, -⟩ := exists_limit_stage_mem hG hs (empty_mem _) (empty_mem _) hsO
     empty_subset_aleph1 empty_subset_aleph1
@@ -227,7 +232,7 @@ theorem early_mem (hφ : φ ∈ St hG B.index_top) (hβ : β ∈ St hG B.index_t
   generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
   tvdef [h₁]
 
-theorem mem_early (hφ : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
+theorem mem_early [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
     x ∈ early hG φ β ↔ ∃ ρ ∈ β, HasLevel hG ρ s := by
   have hO := aleph1_st hG B.index_top
   constructor
@@ -253,7 +258,7 @@ theorem isStationaryIn_diff {A A' : ZFSet.{u}} (hA : IsStationaryIn T A)
 
 /-- The least stage of a family: on a stationary set either all levels are equal, or they are
 cofinal in a limit. -/
-theorem exists_threshold (hφ : IsFamily (St hG B.index_top) δ γ φ)
+theorem exists_threshold [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ φ)
     (hs : IsStationaryIn (St hG B.index_top) (dom φ)) :
     ∃ A ∈ St hG B.index_top, A ⊆ dom φ ∧ IsStationaryIn (St hG B.index_top) A ∧
       ∃ κ ∈ aleph2In M.carrier, IsLim κ ∧

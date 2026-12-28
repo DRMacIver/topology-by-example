@@ -34,7 +34,7 @@ namespace TopologyByExample.IndependentSplitting
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
 open TopologyByExample.Forcing (mem_aleph1In_trans)
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {α β a s r d c e h h' δ n g : ZFSet.{u}}
 
 /-! ### The set of data -/
@@ -117,7 +117,7 @@ theorem exists_isLevel_inter (hG : IsGeneric (B.poset B.index_top) G) (ha : B.In
 
 /-- The data along a pair from a limit stage belong to the next stage. -/
 theorem dataSet_mem_succ (hG : IsGeneric (B.poset B.index_top) G) (hd : IsBlocks M.carrier d)
-    (hc : IsCohenCode M c) (ha : a ∈ aleph2In M.carrier) (hl : IsLim a)
+    (hc : IsCohenCode M c U.frame.W) (ha : a ∈ aleph2In M.carrier) (hl : IsLim a)
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier)
     (hsa : s ∈ St hG (B.index_lt ha)) (hra : r ∈ St hG (B.index_lt ha)) :
     dataSet M d c (gs (G := G) B.index_top) s r ∈ St hG (B.index_succ ha) := by
@@ -141,7 +141,8 @@ theorem cohen_eq {N : Set ZFSet.{u}} [TransitiveModel N] (h : aleph1In N = aleph
   rw [mem_cohen, mem_cohen, h]
 
 /-- The next stage as an extension by finite partial functions. -/
-theorem isGenExt_cohen (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCode M c)
+theorem isGenExt_cohen [Book.Ccc B]
+    (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCode M c U.frame.W)
     (hα : α ∈ aleph2In M.carrier) (hg : B.Good α) (hC : CohenAt B c hα) :
     ∃ H, IsGenExt (St hG (B.index_lt hα)) (St hG (B.index_succ hα))
       (cohen (St hG (B.index_lt hα))) (cohenLe (St hG (B.index_lt hα))) H ∧
@@ -151,7 +152,7 @@ theorem isGenExt_cohen (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCod
   have hl := B.index_lt hα
   have hi := B.index_succ hα
   have ht := B.index_top
-  have hX := isGenExt_succ hG hα hg
+  have hX := isGenExt_step hG hα hg
   have hN := ground_subset hG hl
   have he := cohen_eq (M := M) (aleph1_st hG hl)
   have hK := res_gen hG hl
@@ -162,7 +163,7 @@ theorem isGenExt_cohen (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCod
       ?_, fun d hd δ hδ n hn ↦ ?_⟩
   · rw [hrel ξ hξ η hη p (he ▸ hp) q (he ▸ hq) h1 h2, pair_mem_cohenLe]
     exact ⟨fun h ↦ ⟨hp, hq, h⟩, fun h ↦ h.2.2⟩
-  · obtain ⟨X, hX', hXm⟩ := exists_filter_succ hG hα
+  · obtain ⟨X, hX', hXm⟩ := exists_filter_step hG hα
     have hQ' := hX.subset_model hQ
     have hc' := hX.subset_model (hN hc.mem)
     refine ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ X, ZFSet.pair ξ q ∈ c) (cohen (St hG hl)),
@@ -172,22 +173,24 @@ theorem isGenExt_cohen (hG : IsGeneric (B.poset B.index_top) G) (hc : IsCohenCod
     have hpm := hd.place_mem hδ (natural_mem_slot hn)
     constructor
     · rintro ⟨q, ⟨hq, w, ⟨hw, p, hp, hpd, hαp, hrw⟩, hwq⟩, hj⟩
-      obtain ⟨h1, h2⟩ := dom_apply hi hpd hαp
+      obtain ⟨h1, h2⟩ := dom_apply_label hi hpd hαp
       obtain ⟨q', hq', h3⟩ := hc.total _ h1
-      exact ⟨p, (mem_gs hG ht).mpr ⟨hp, hG.subset hp⟩, _, h1, q', hq', h2, h3, _, hpm, hpl,
+      exact ⟨p, (mem_gs hG ht).mpr ⟨hp, hG.subset hp⟩, _, U.upper h1, q', hq', h2, h3, _, hpm, hpl,
         (hrel _ h1 w hw q' hq' q (he ▸ hq) h3 hwq).mp hrw hj⟩
-    · rintro ⟨p, hp, w, hw, q, hq, h1, hwq, ξ, -, h2, hj⟩
+    · rintro ⟨p, hp, w, -, q, hq, h1, hwq, ξ, -, h2, hj⟩
       obtain rfl := (hd.pair_iff hδ (natural_mem_slot hn)).mp h2
       have hp' := restrict_mem_res ht hi (B.index_subset hi) hG ((mem_gs hG ht).mp hp).1
       have h3 : ZFSet.pair α w ∈ restrict p (insert α α) :=
         mem_restrict.mpr ⟨h1, α, ZFSet.mem_insert _ _, w, rfl⟩
+      have hw : w ∈ U.frame.W :=
+        (ZFSet.pair_mem_prod.mp (((U.frame.mem_conds (B.index_mem hi)).mp hp'.2).2.1 h3)).2
       refine ⟨q, ⟨he.symm ▸ hq, w, ⟨hw, _, hp'.1, hp'.2, mem_dom.mpr ⟨w, h3⟩, ?_⟩, hwq⟩, hj⟩
       rw [apply_eq hi hp'.2 h3]
       exact (hrel w hw w hw q hq q hq hwq hwq).mpr fun _ h ↦ h
 
 /-- At the first limit stage containing a pair of branches the levels of their initial
 segments are either cofinal below the stage or eventually constant at the stage. -/
-theorem initial_levels (hG : IsGeneric (B.poset B.index_top) G)
+theorem initial_levels [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hα : α ∈ aleph2In M.carrier) (hl : IsLim α)
     (hnb : ∀ a, ∀ ha : a ∈ aleph2In M.carrier, a ∈ α → NoBranchAt hG ha)
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier)
@@ -262,9 +265,10 @@ theorem initial_levels (hG : IsGeneric (B.poset B.index_top) G)
     exact hno a ((ZFSet.mem_insert_iff.mp ha).elim (· ▸ hb) (B.subset_of_mem hα' hb ·)) hla
 
 /-- The covering property after a stage which adds new reals. -/
-theorem cohenStep_stationaryCoveringIn_of_noBranch (hG : IsGeneric (B.poset B.index_top) G)
+theorem cohenStep_stationaryCoveringIn_of_noBranch [Book.Ccc B]
+    (hG : IsGeneric (B.poset B.index_top) G)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
-    (hc : IsCohenCode M c) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
+    (hc : IsCohenCode M c U.frame.W) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
     (hC : CohenAt B c hα) (hC' : ∀ (a : ZFSet.{u}) (ha : a ∈ aleph2In M.carrier), a ∈ α →
       B.Good a ∧ NoBranchAt hG ha ∧ (IsLim a → CohenAt B c ha))
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))
@@ -304,9 +308,9 @@ theorem cohenStep_stationaryCoveringIn_of_noBranch (hG : IsGeneric (B.poset B.in
       rw [isDataSet_dataSet δ hδ n hn, dataAt_iff hG B.index_top hα hlev, hbit d hd δ hδ n hn]
 
 /-- The covering property after a stage which adds new reals. -/
-theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
+theorem cohenStep_stationaryCoveringIn [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
-    (hc : IsCohenCode M c) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
+    (hc : IsCohenCode M c U.frame.W) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hg : B.Good α)
     (hC : CohenAt B c hα) (hC' : ∀ (a : ZFSet.{u}) (ha : a ∈ aleph2In M.carrier), a ∈ α →
       B.Good a ∧ CentredAt hG ha ∧ (IsLim a → CohenAt B c ha))
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))

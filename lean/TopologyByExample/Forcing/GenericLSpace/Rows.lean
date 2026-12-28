@@ -68,7 +68,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
-      rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
+      rw [B.aleph1_stage (B.index_lt hα) hK] at hRs h
       exact ⟨R, hR, hRs, (hspec _ _ _ _ (hMK hL)).mpr h⟩
   have hcopy {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
       (h : B.Uses Φ (ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels j))) hβ) (K : Set ZFSet.{u})

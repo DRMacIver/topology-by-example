@@ -114,7 +114,7 @@ private theorem good_of_forall {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier
       le_mem := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs hF
         (genericSet_mem_genericExtension _ hK.toIsFilter)
       one_mem := empty_mem _
-      le_subset := by unfold Book.rel fsEvalRel; exact ZFSet.sep_subset
+      le_subset := B.rel_subset hβ K
       one_mem_P := omega_subset_aleph1In ZFSet.omega_zero
       le_refl := (h K hK).1
       le_trans := fun {ξ η ζ} h1 h2 ↦ htr K hK ξ η ζ h1 h2
@@ -143,7 +143,7 @@ private theorem exists_antichain (hEM : E ∈ M.carrier)
   have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
     Book.extend_mono B.index_top (B.index_lt hβ) (isOrdinal_aleph2In.isTransitive _ hβ) hG hK
-  have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
+  have h1 := B.aleph1_stage (B.index_lt hβ) hK
   obtain ⟨H, hH, hHW, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M B.mem B.func hβ hgood hG
   have hW : aleph1In M.carrier ∈ (M.extend _ hK).carrier := hs aleph1In_mem
   have htab := by
@@ -163,6 +163,7 @@ private theorem exists_antichain (hEM : E ∈ M.carrier)
   have hX : X ∈ (M.extend _ hG).carrier := by
     have hSG := hKG hS
     have hTG := hKG hT₁
+    change H ∈ (M.extend _ hG).carrier at hH
     have hWG := hKG hW
     exact CanjarIteration.sep_mem' hWG (by zfdef)
   refine ⟨X, hX, ZFSet.sep_subset, fun x hx ↦ (ZFSet.mem_sep.mp hx).2.1, fun x hx y hy hxy ↦ ?_,
@@ -282,7 +283,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     (pair_mem hw (pair_mem FS_mem hL))
   obtain ⟨B, hB, hlate⟩ := Book.exists_companions M hGCH hΘ hpq fun B α hα K hK S hS _ ↦ by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK
+    have h1 := B.aleph1_stage (B.index_lt hα) hK
     simp only [hiff hMK]
     by_cases hT : IsTree (M.extend _ hK).carrier (aleph1In M.carrier) S
     · have hΦi : HasInjectionIn (M.extend _ hK).carrier Φ (aleph1In M.carrier) := by
@@ -304,7 +305,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     obtain ⟨F₀, hF₀, hβΘ⟩ := hB β hβ
     refine good_of_forall hβ fun K hK ↦ ?_
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
+    have h1 := B.aleph1_stage (B.index_lt hβ) hK
     have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hMK hF₀
       (genericSet_mem_genericExtension _ hK.toIsFilter)

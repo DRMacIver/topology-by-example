@@ -92,7 +92,6 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
     MartinAxiomSigmaCentredIn (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
         PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  have h1 := aleph1In_mem (M := M.carrier)
   have h2o := isOrdinal_aleph2In (M := M.carrier)
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
   let P := B.poset B.index_top
@@ -161,20 +160,8 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
       have hζ := (ZFSet.pair_mem_prod.mp (hls h')).2
       exact (hlπ ξ hξ ζ hζ).mpr
         (Q.le_trans ((hlπ ξ hξ η hη).mp h) ((hlπ η hη ζ hζ).mp h'))
-    obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-      fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
-    rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-    obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
-      hH0 hHd fun γ hγ ↦ by
-        have hγK := hsK (trans h1 hγ)
-        have h1M := hsK h1
-        have hEγ : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ val G τ) (aleph1In M.carrier) ∈
-            (M.extend _ hK).carrier := sep_mem_of_definable (by zfdef) h1M
-        obtain ⟨η, hη, hηE⟩ := hHm _ hEγ fun ξ hξ ↦ by
-          obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
-          exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩
-        exact ⟨η, hη, (ZFSet.mem_sep.mp hηE).2⟩
-    exact ⟨H', hH', h3, h4, h5, h6, fun D hD ↦ h7 D (ZFSet.mem_union.mpr (.inl hD))⟩
+    exact FilteredBook.filter_of_transfer B.mem B.func hα (hgood α hα) hG hrel hEK Q hπ hπf hπ0
+      hlπ hEd (fun D hD ↦ hED D (ZFSet.mem_union.mpr (.inl hD)))
   have hCH := hsc.not_chIn
   obtain ⟨hc, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hCH
   exact ⟨ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc,
