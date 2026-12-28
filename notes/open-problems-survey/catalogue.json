@@ -42686,7 +42686,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 11, p. 53",
       "axioms_or_forcing_note": "Consistency / ZFC existence problem combining connectedness with Comfort-Garcia-Ferreira's question.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 11, p. 53).",
+      "status_notes": "The answer is no if V = L (see the solution record); whether such a space can consistently exist is not settled here. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 11, p. 53).",
       "rank": 1390,
       "id": "TBE-OP-1390"
     },
@@ -66462,7 +66462,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 10, p. 53",
       "axioms_or_forcing_note": "Consistency / ZFC existence problem combining connectedness, feeble compactness, and irresolvability.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 10, p. 53).",
+      "status_notes": "The answer is no if V = L (see the solution record); whether such a space can consistently exist is not settled here. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 10, p. 53).",
       "rank": 2232,
       "id": "TBE-OP-2232"
     },
@@ -78651,7 +78651,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 2, p. 52",
-      "axioms_or_forcing_note": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
       "status_notes": "Settled; the solution record describes the answer. Strengthens Question 1 by adding the Lindelof property (and hence normality).",
       "rank": 2664,
       "id": "TBE-OP-2664"
@@ -321682,7 +321682,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson), Problem 10 Notes, p. 104 (Urysohn strengthening; follow-up to TBE-OP-0622 / TBE-J-00054)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Follow-up to TBE-OP-0622 (resolved in TBE-J-00054 for Hausdorff spaces). Because every countable regular space is zero-dimensional and hence disconnected, Urysohn (T_{2.5}) is the sharp strengthening; literature searches through 2026 located no ZFC resolution.",
+      "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054 for Hausdorff spaces). Every countable regular space is zero-dimensional and hence disconnected, so Urysohn (T_{2.5}) is the sharp strengthening.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 100,
@@ -321716,7 +321716,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7, Question 1, p. 52 (normal strengthening; follow-up to TBE-OP-0075 / TBE-J-00032)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Follow-up to TBE-OP-0075 (resolved in TBE-J-00032 by a Tychonoff connected irresolvable subspace of [0, 1]^{2^c}). Achieving normality (and likewise Lindelofness, TBE-OP-2664) in ZFC remains open; literature searches through 2026 located no ZFC construction.",
+      "status_notes": "Follow-up to TBE-OP-0075 (resolved in TBE-J-00032 by a Tychonoff connected irresolvable subspace of [0, 1]^{2^c}). No Lindelöf space can serve as an example, by the solution of TBE-OP-2664; whether a normal example exists in ZFC is not settled here.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 111,
@@ -321865,7 +321865,7 @@
         "Hausdorff"
       ],
       "locator": "New Classic Problems (Watson), Problem 10 Notes, p. 104 (locally connected variant; follow-up to TBE-OP-0622 / TBE-J-00054)",
-      "status_notes": "Follow-up to TBE-OP-0622 (resolved in TBE-J-00054). Literature searches through 2026 located no countable locally connected Hausdorff filter space.",
+      "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 174,
@@ -321899,7 +321899,7 @@
         "Hausdorff"
       ],
       "locator": "New Classic Problems (Watson), Problem 10 Notes, p. 104 (homogeneous variant; follow-up to TBE-OP-0622 / TBE-J-00054)",
-      "status_notes": "Follow-up to TBE-OP-0622 (resolved in TBE-J-00054). Literature searches through 2026 located no homogeneous countable connected Hausdorff filter space.",
+      "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
       "lean_line": 185,
