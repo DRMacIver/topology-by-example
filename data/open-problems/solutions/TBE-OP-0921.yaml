@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0921
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HereditaryDimension.op0921
+points: 180
+notes: >-
+  The ambient space must be nonempty, since the empty space passes the weak dimension test.
+  A singleton is a totally disconnected Gδ and all its subspaces have small inductive
+  dimension at most zero. This uses the first alternative of the hereditary condition
+  throughout. It leaves open the stronger demand that the witness itself be strongly
+  infinite-dimensional.
