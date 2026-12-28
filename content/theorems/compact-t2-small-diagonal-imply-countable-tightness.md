@@ -26,11 +26,17 @@ would give it countable $\pi$-weight. But from any countable family
 of nonempty open sets, choose a basic cylinder inside each one. The union
 of the finite supports is countable. Fixing a coordinate outside that
 union gives a nonempty open set containing none of the cylinders.
+By Šapirovskiĭ's mapping theorem, every nonempty closed subspace $F$
+therefore has a point with a countable local $\pi$-base in $F$.
 
-If tightness were uncountable, the convergent free sequence theorem
-would now give a convergent free sequence
-of length $\omega_1$. Its points are distinct, since at every cut the
-closures of the initial segment and remaining tail are disjoint.
+Suppose the tightness were uncountable. A compact Hausdorff space of
+uncountable tightness contains a *free sequence* of length $\omega_1$:
+points $x_\alpha$ for $\alpha<\omega_1$ such that the closures of
+$\{x_\beta:\beta<\alpha\}$ and $\{x_\beta:\beta\geq\alpha\}$ are
+disjoint for every $\alpha$. When every nonempty closed subspace of a
+compact Hausdorff space has a point with a countable local $\pi$-base,
+such a sequence yields a convergent free sequence of length $\omega_1$.
+Its points are distinct, since the two closures at every cut are disjoint.
 Every neighbourhood of the limit contains all but countably many
 terms, contradicting the [convergence criterion](small-diagonal-cocountable-limits.md).
 $\blacksquare$

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4416
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-27'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KTranslate.op4416
+notes: >-
+  Yes in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related Structures,
+  Problem 6.4.7, p. 365. Arhangel'skii, Moscow spaces and topological groups, Topology
+  Proceedings 25, Theorem 3.19, pp. 410–411, already states this conclusion, since a groupy
+  space there is a dense subspace of a paratopological group. The printed proof cites a
+  cellularity theorem for topological groups only, and the 2008 book still lists the
+  question as open. The direct argument here only uses joint continuity of multiplication.
+  On compact pieces of a dense σ-compact set, choose countably many sample points in the
+  open set and continuous functions separating them from its complement. Their left
+  translates can be tested in countably many metrizable function spaces. Compactness gives a
+  limit of sample points matching each prescribed point on the selected tests. Fibres of
+  these tests witness the Moscow property.

@@ -237,6 +237,12 @@ theorem discrete_remainder : IsDiscrete (range (base : X → KatetovExtension X)
   simp only [mem_inter_iff, mem_insert_iff, mem_compl_iff, mem_singleton_iff] at *
   grind
 
+/-- The remainder is closed and discrete. -/
+theorem closed_discrete_remainder :
+    IsClosed (range (base : X → KatetovExtension X))ᶜ ∧
+      IsDiscrete (range (base : X → KatetovExtension X))ᶜ :=
+  ⟨embedding.isOpen_range.isClosed_compl, discrete_remainder⟩
+
 /-- No points are added to the empty space. -/
 theorem empty_iff : IsEmpty (KatetovExtension X) ↔ IsEmpty X := by
   refine ⟨fun h ↦ ⟨fun x ↦ h.false (base x)⟩, fun h ↦ ⟨fun y ↦ ?_⟩⟩
