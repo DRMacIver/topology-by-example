@@ -53,7 +53,7 @@ theorem IsCoded.copy' (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
 @[expose] noncomputable def relAt (B : Book M) (β : ZFSet.{u}) (K : Set ZFSet.{u}) : ZFSet.{u} :=
   fsEvalRel M.carrier (apply B.f β) (B.gset β K)
 
-theorem rel_eq (hβ : β ∈ aleph2In M.carrier) : B.rel hβ K = B.relAt β K := rfl
+theorem rel_eq_relAt (hβ : β ∈ aleph2In M.carrier) : B.rel hβ K = B.relAt β K := rfl
 
 /-- The coordinates of two filters at the stage `β` contain the codes of the same conditions. -/
 @[expose] def SameAt (B : Book M) (C β : ZFSet.{u}) (G G' : Set ZFSet.{u}) : Prop :=

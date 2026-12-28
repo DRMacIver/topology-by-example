@@ -130,7 +130,8 @@ theorem prod_hasCCC_of_free (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier 
         · exact (ZFSet.mem_irrefl _ (hγβ h)).elim
       · have hc := ih β (ZFSet.mem_insert _ _) hβi
         exact (fsFrame N.carrier).prod_ccc_succ B.mem B.func T hβ hα (hs β hβ hβT hc) hc
-    · exact fsIter_prod_hasCCC_limit T B.mem B.func hα h0 hlim fun β hβ ↦ ih β hβ _
+    · exact fsIter_prod_hasCCC_limit T B.mem B.func hα h0 hlim
+        fun β hβ ↦ ih β hβ (B.index_of_mem hα hβ)
 
 /-- σ-centred orders at free stages give a ccc product with every ccc poset. -/
 theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok : D.Ok N.carrier)
