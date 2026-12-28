@@ -253,6 +253,22 @@ name depending on earlier parameters without having to define a
 uniform choice function for them. This is useful when a collection
 of reals is itself the parameter for the order at a stage.
 
+## Countable tightness and NSV towers
+
+The [necessity argument](../../../lean/TopologyByExample/Theorems/OpenColouring/Necessity.lean)
+proves $¬$NT $⇒$ J, and the equivalence under Martin's axiom for $ℵ_1$
+dense sets. Given an uncountable family of conditions, take a Δ-system
+of the finite sets of club gaps. It suffices to fix the first coordinates
+in the root. An intersection with an interval of the opposite colour
+would then occur inside one condition. Thus the two families of
+ordinal intervals give separated sets in the tower space. Choose
+disjoint open neighbourhoods by complete normality. By compactness,
+each condition contributes only finitely many integers outside the
+corresponding neighbourhood on either side. Two conditions recording
+the same two finite sets are compatible. This proves the chain
+condition without an enumeration of individual triples or of their
+initial segments.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

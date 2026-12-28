@@ -27,6 +27,7 @@ rules:
 - {rule: 'PF, TC => B', theorem: TopologyByExample.UniverseProperty.PF_and_TC_imp_B}
 - {rule: 'Dia => ~B', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_B}
 - {rule: 'OC => J', theorem: TopologyByExample.UniverseProperty.OC_imp_J}
+- {rule: '~NT => J', theorem: TopologyByExample.NSVTowers.tightness_of_no_tower}
 - {rule: 'MA, NT => ~J', theorem: TopologyByExample.UniverseProperty.MA1_and_NT_imp_not_J}
 - {rule: 'NS, TC, ~BN => ~J', theorem: TopologyByExample.UniverseRules.NS_and_TC_and_not_BN_imp_not_J}
 - {rule: 'CT => V', theorem: TopologyByExample.UniverseProperty.CT_imp_V}

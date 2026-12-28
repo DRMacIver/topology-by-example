@@ -367,8 +367,8 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   `universe-rules` and `universe-joint`
   sections of `python -m topology_by_example.catalogue`.
 * `unproved` lists the implications which do not follow from the named Lean theorems. A rule carries the
-  label `lean` in the tables if it does follow from them. Three rules on principles are left, namely
-  `PF => C2`, then `C2, ~X, T => SU`, and `~NT => J`. `definitions` lists the principles without
+  label `lean` in the tables if it does follow from them. Two rules on principles are left,
+  `PF => C2` and `C2, ~X, T => SU`. `definitions` lists the principles without
   a definition in Lean or a form for models of ZFC.
 
 A combination counts as realised only if a single Lean theorem gives one model with the whole of it.

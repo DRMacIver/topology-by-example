@@ -8231,6 +8231,7 @@ public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouring.BoundingNumber
 public import TopologyByExample.Theorems.OpenColouring.ContinuumTowers
 public import TopologyByExample.Theorems.OpenColouring.Monotone
+public import TopologyByExample.Theorems.OpenColouring.Necessity
 public import TopologyByExample.Theorems.OpenColouring.SigmaCentred
 public import TopologyByExample.Theorems.OpenColouring.TowerNumber
 public import TopologyByExample.Theorems.OpenColouringFibres
