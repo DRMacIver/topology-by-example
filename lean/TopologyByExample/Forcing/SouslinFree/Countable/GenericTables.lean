@@ -58,4 +58,3 @@ theorem generic_of_tables {Q : ForcingPoset V} (hm : Model V θ N) (hP : Q.P ∈
     exact ⟨b, ZFSet.mem_sep.mpr ⟨hb, i, hi, (ZFSet.mem_inter.mp hbi).1⟩, hbr⟩
 
 end TopologyByExample.Forcing.RowHitting
-

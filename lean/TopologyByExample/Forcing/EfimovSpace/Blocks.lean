@@ -183,4 +183,3 @@ theorem thickFamily_of_cofinal (h : ∀ ξ < e, ∃ L ∈ J, ∀ q ∈ L, ξ < q
   exact ⟨q, hqH, hl q hq⟩
 
 end TopologyByExample.EfimovSpace
-

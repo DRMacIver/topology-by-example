@@ -65,4 +65,3 @@ theorem ProperIteration.AllPic.uniformity_and_columns (hAll : AllPic S) (hCH : C
       fun hp ↦ step.last.splittingColumnsIn hc ht (step.small hc hp)⟩⟩
 
 end TopologyByExample.Forcing
-
