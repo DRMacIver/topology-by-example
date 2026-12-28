@@ -97,6 +97,89 @@ def test_independent_frontier_check_finds_nonunit_consequences():
     assert check["probability"]([3], [0, 3, 5], ["a", "b", "c"], model) == 0.5
 
 
+def test_joint_image_check_shares_the_input_but_separates_outputs():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    # The same input has two images. The first forces b, the second
+    # forces its negation, in each case given a. Neither alone rules out a.
+    pool = dict(kb_fingerprint="f", zero_shadow=True, prop_ids=["a", "b", "c"],
+                cond_ids=["nonempty", "nontrivial"], zfc_clauses=[[5]],
+                cond_triggers=[[0, 0]], op_cond_transfers=[("right", 0, 1)])
+    ops = [dict(id=name, arity=1, stub=False) for name in ("left", "right")]
+
+    def lit(role, pid, pos):
+        return dict(role=role, property=pid, positive=pos)
+
+    def law(name, pos, role):
+        return dict(operator=name, axioms=[], clauses=[dict(
+            conditions=[[role, "nonempty"]], literals=[
+                lit("arg1", "a", False), lit("arg1", "b", pos), lit("result", "c", True),
+            ])])
+
+    left, right = law("left", True, "arg1"), law("right", False, "result")
+
+    def rejected(*laws):
+        kb = dict(fingerprint="f", implications=[], operators=ops, transfers=laws)
+        with Minisat22() as solver:
+            check["setup"](solver, kb, pool, bases=[])
+            return list(check["conflicts"](solver, [[0], [1], [2], [3]]))
+
+    assert rejected(left) == rejected(right) == []
+    assert rejected(left, right) == [0]
+    assert rejected(left, dict(right, axioms=["extra"])) == []
+    assert rejected(left, dict(right, hypothetical=True)) == []
+    pool["op_cond_transfers"] = []
+    assert rejected(left, right) == []
+    # Unrestricted result signs are allowed to differ on distinct images.
+    for tr, sign in ((left, True), (right, False)):
+        tr["clauses"] = [dict(conditions=[], literals=[lit("result", "b", sign)])]
+    assert rejected(left, right) == []
+
+
+def test_joint_image_check_uses_self_pairs_and_both_fixed_orders():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    pool = dict(kb_fingerprint="f", zero_shadow=True, prop_ids=["a", "b"],
+                cond_ids=["nonempty", "nontrivial"], zfc_clauses=[],
+                cond_triggers=[], op_cond_transfers=[], named_indices={"x": 0},
+                profiles=[dict(bits=dict(words=[1]), cond_bits=0)])
+    op = dict(id="sum", arity=2, stub=False)
+
+    def rejected(first, second, bases):
+        # Rule out the combination of first on the left and second on the right.
+        clause = dict(conditions=[], literals=[
+            dict(role="arg1", property=first, positive=False),
+            dict(role="arg2", property=second, positive=False),
+        ])
+        transfer = dict(operator="sum", axioms=[], clauses=[clause])
+        kb = dict(fingerprint="f", implications=[], operators=[op], transfers=[transfer])
+        with Minisat22() as solver:
+            counts = check["setup"](solver, kb, pool, bases)
+            assert counts == (len(bases), 1 + 2 * len(bases))
+            return list(check["conflicts"](solver, [[0], [2]]))
+
+    assert rejected("a", "a", []) == [0]
+    assert rejected("a", "b", []) == []
+    assert rejected("b", "a", ["x"]) == rejected("a", "b", ["x"]) == [1]
+
+
+def test_joint_image_check_applies_a_guarded_implication_only_under_its_guard():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    pool = dict(kb_fingerprint="f", zero_shadow=True, prop_ids=["empty-space-property", "a"],
+                cond_ids=["nonempty", "nontrivial"], zfc_clauses=[],
+                cond_triggers=[], op_cond_transfers=[])
+    implication = dict(conditions=["nonempty"], hypotheses=[("a", True)], conclusion=None, axioms=[])
+    kb = dict(fingerprint="f", implications=[implication], operators=[], transfers=[])
+    with Minisat22() as solver:
+        assert check["setup"](solver, kb, pool, bases=[]) == (0, 0)
+        # a by itself still admits the empty space.
+        assert list(check["conflicts"](solver, [[2], [0, 2], [1, 2], [1, 3]])) == [2]
+
+
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
     src = tmp_path / "bundle"
     src.mkdir()
