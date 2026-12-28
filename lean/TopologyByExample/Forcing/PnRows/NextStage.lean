@@ -39,7 +39,8 @@ variable {M : CTM.{u}} {Nice : CTM.{u} → Prop} {α U : ZFSet.{u}}
 
 /-- The restrictions and the last coordinates of a family of conditions of the next stage. The last
 coordinate is the empty set if there is none. -/
-private theorem exists_coordinates (B : Book M) (hα : α ∈ aleph2In M.carrier) {f : ZFSet.{u}}
+theorem _root_.TopologyByExample.Forcing.Book.exists_family_coordinates (B : Book M)
+    (hα : α ∈ aleph2In M.carrier) {f : ZFSet.{u}}
     (hf : f ∈ M.carrier)
     (hff : ZFSet.IsFunc (aleph1In M.carrier) (B.poset (B.index_succ hα)).P f) :
     ∃ q ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (B.poset (B.index_lt hα)).P q ∧
@@ -103,7 +104,7 @@ theorem hasCentred_next (B : Book M) (hα : α ∈ aleph2In M.carrier)
   have hle := P.le_mem
   have hO := aleph1In_mem (M := M.carrier)
   have h0 : ∅ ∈ aleph1In M.carrier := omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
-  obtain ⟨q, hq, hqf, s, hs, hsf, he⟩ := exists_coordinates B hα hf hff
+  obtain ⟨q, hq, hqf, s, hs, hsf, he⟩ := B.exists_family_coordinates hα hf hff
   have hqi := isFunction_of_isFunc hqf
   have hsi := isFunction_of_isFunc hsf
   have hqp {i} (h : i ∈ aleph1In M.carrier) : ZFSet.pair i (apply q i) ∈ q :=
