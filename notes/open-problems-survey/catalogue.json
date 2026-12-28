@@ -22678,8 +22678,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 18, p. 12",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "The equivalence holds in ZFC.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0323. Every countable sequential Hausdorff topological group which is not Fréchet–Urysohn contains a closed copy of the fan. The precompact existence question remains open.",
       "rank": 683,
       "id": "TBE-OP-0683"
     },
@@ -55406,7 +55406,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 1, p. 4",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "False for Hausdorff factors by two quotients of Vaughan’s space. This uses the standing assumption on p. 30 of Hrušák and Shibakov, QAGT 41(1), 2023. Even the countably compact case mentioned before Question 1 cannot hold at this generality.",
       "rank": 1840,
       "id": "TBE-OP-1840"
     },
@@ -172249,7 +172249,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000001110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Impossible by the finiteness theorem for compact Hausdorff spaces with finitely many orbits and abelian periodic homeomorphism group. Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
       "rank": 6031,
       "id": "TBE-OP-6078",
       "difficulty": "D3"
@@ -172305,7 +172305,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00011100001000101110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "Impossible by the same finiteness theorem as TBE-OP-6078, which does not require separability. Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A fixed-point-free map must move every point of each orbit at once. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
       "rank": 6033,
       "id": "TBE-OP-6080",
       "difficulty": "D3"
