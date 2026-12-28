@@ -21,8 +21,9 @@ then so is $X$.
 Suppose a sequence in $X$ has no cluster point in $X$. Its range $S$
 is locally finite, since each point has a neighbourhood containing only
 finitely many terms. Thus $S$ is closed in $X$ because finite sets are
-closed. It has empty interior since any nonempty finite open set in a
-$T_1$ space contains an isolated point. Hence $X\setminus S$ is dense
+closed. It has empty interior. Otherwise some interior point has an open
+neighbourhood contained in $S$ and containing only finitely many terms, hence
+a finite one. In a $T_1$ space each point of a finite open set is isolated. Hence $X\setminus S$ is dense
 open and belongs to every added trace. This makes $S$ closed in
 $\kappa(X)$ as well, so the sequence has no cluster point there either.
 

@@ -10,24 +10,32 @@ Never merge a pull request, your own included, unless the owner explicitly asks 
 the middle of a batch changes `main` under work that has already been tested, so the combination on `main` may
 never have been checked.
 
-## Draft until it passes, then mark it ready yourself
+## Draft while you work, ready when you have finished
 
-1. **Open it as a draft** (`gh pr create --draft`, or `-F draft=true` with the REST API). Drafts get the same full
-   Checks run as any other pull request.
-2. **Watch it.** The agent that opened the draft owns it until it is ready. Subscribe to its activity or schedule
-   a check if your tools allow it, and otherwise look at Checks at natural points in your work. Never wait in a
-   blocking or polling loop: carry on with other work meanwhile.
-3. **Fix what fails**, along with any review comments and conflicts, and push again. Finish adding to the work now.
-4. **Mark it ready** as soon as Checks are green on the current head and nothing is left to fix:
+A draft says "do not merge this yet". A ready pull request says "I have finished, merge it when you like". Neither
+says anything about CI: **do not wait for green Checks before marking a pull request ready.**
+
+1. **Open it as a draft** if you still mean to add to it or change it. If the work is already finished and checked,
+   open it ready.
+2. **Check it locally** in proportion to the change (the validation matrix in
+   [`working-method.md`](working-method.md)), and write in the description what ran on which commit and what you
+   left to CI. Never leave out a failure that you know about.
+3. **Mark it ready** as soon as you have nothing more to add and know of nothing that is wrong:
    ```sh
    gh pr ready <PR>
    # where gh pr is refused in a cloud session
    gh api -X POST repos/{owner}/{repo}/pulls/<PR>/ccr/ready_for_review
    ```
    Then confirm that the pull request is no longer a draft.
+4. **Look at Checks later**, at a natural point in your work and never in a blocking or polling loop. If something
+   failed and the pull request is still open, push the fix. The coordinator also fixes small failures in the
+   merge batch, and only the batch has to be green before it reaches `main`.
+
+**In a stack, mark each part ready from the bottom up.** A ready pull request declares everything it is stacked on
+finished too. If a lower part must not be merged yet, keep the parts above it in draft.
 
 **The task is not finished while its pull request is a draft.** Drafts are left out of merge batches, so a forgotten
-draft is lost work. If you must stop before it is ready, tell the owner that it is still a draft, what is
+draft is lost work. If you must stop before the work is finished, tell the owner that it is still a draft, what is
 missing and who should finish it, and put the same in the description. A draft that is abandoned on purpose should
 be closed with a reason, if the owner agrees.
 
@@ -53,8 +61,8 @@ The Python tests do not compile claims, so these faults pass locally and fail on
   uv run python monographs/build.py --check-versions-against origin/main
   ```
 - **Claims against the compiled library.** With the whole library built, check each space you added or changed. Leave
-  out the arguments to check every claim, theorem pages included. Without a full build, rely on the Lean job of
-  the draft and fix what it reports:
+  out the arguments to check every claim, theorem pages included. Without a full build, leave this to the Lean job
+  and say so in the description:
   ```sh
   uv run python -m topology_by_example.catalogue spaces --only <space-id>
   ```
