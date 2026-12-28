@@ -1,19 +1,36 @@
 problem_id: TBE-OP-5880
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5880"
-forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under diamond for stationary
-  systems, the theorem
-  TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5880"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under diamond for stationary
+      systems, the theorem
+      TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.LadderCones.op5880
+    forcing_declaration: TopologyByExample.LadderCones.listingLadderConsistentWithZFC
+    points: 120
+    notes: >-
+      Take the disjoint sum of the space from TBE-OP-5883 and a unit interval. This compactum is
+      disconnected and fails zero-dimensionality. It retains first countability, complete
+      normality, an Eberlein embedding and a nonparacompact subspace. The coded ladder model
+      with CH thus gives existence. The earlier exclusion under diamond for stationary systems
+      supplies the other direction of independence.
