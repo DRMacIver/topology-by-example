@@ -16,13 +16,13 @@ The unit of the first question is one exact profile and one further property.
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 377 | Two models of the same exact profile with opposite signs |
-| One sign known | 282 | One model, including three conditional positive witnesses |
+| One sign known | 282 | One model, including two conditional positive witnesses |
 | Neither sign known | 156 | No witness recorded for either sign |
 
 All **976 of 1,414** settled questions have answers without a large
-cardinal assumption. Only three one-sided witnesses still need a
+cardinal assumption. Only two one-sided witnesses still need a
 supercompact cardinal. These give A and B with a Souslin tree and
-large tower number, and A with Martin's axiom. The
+large tower number. The
 [column counts](../universe-properties.md#the-state-of-the-calculation)
 show where the 438 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
@@ -57,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 94 interpretation claims, 326 signed
-rules and 1,050 joint model claims. Each record must use the same existential
+rules and 1,051 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -438,6 +438,29 @@ At these heights, descending sequences meeting the dense sets of the
 countable model have lower bounds in the ladder order. Every active
 ladder below the height has already been handled. This permits the finite
 readings of a guide to be preserved through the ladder stages.
+
+### Martin's axiom and compact points
+
+The [iteration for Martin's axiom](../../../lean/TopologyByExample/Forcing/MartinPoints/Models.lean)
+gives A with continuum $\aleph_2$ without a large cardinal. Keep the
+reserved stages yielding TI, FP and SQ. On the free stages use the
+[bookkeeping for all small ccc orders](../../../lean/TopologyByExample/Forcing/MartinPoints/Iterand.lean).
+FP gives SA, so SQ gives A.
+
+Write $W=\omega_1$. A surjection from $W$ sending zero to the greatest
+element of the order gives a preorder $R$ on $W$. A second relation
+$E$ on $W$ codes the dense sets by its sections. Both have small names
+[read correctly at every sufficiently late stage](../../../lean/TopologyByExample/Forcing/MartinPoints/Read.lean).
+Schedule just the name for $R$. Test whether the reading is a preorder
+with bounded antichains and greatest element zero. Use the full relation
+if the test fails. Both choices are ccc and meet the isomorphism
+condition since the conditions are countable ordinals.
+
+For a ccc order in the final model, every antichain in a stage reading
+$R$ correctly is already bounded there. Indeed it remains an antichain
+in the final model and the bound there is a ground ordinal. Thus the
+test succeeds at a stage where $E$ is also available. The step generic
+meets all the sections, and its image generates the required filter.
 
 ### Large tower number without Martin's axiom
 

@@ -4259,6 +4259,7 @@ public import TopologyByExample.Forcing.FanGuides.Rows
 public import TopologyByExample.Forcing.FanGuides.Size
 public import TopologyByExample.Forcing.FillingAxiom.Colouring
 public import TopologyByExample.Forcing.JointFar.Miller
+public import TopologyByExample.Forcing.MartinPoints.Models
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
 public import TopologyByExample.Forcing.RandomFree.Models

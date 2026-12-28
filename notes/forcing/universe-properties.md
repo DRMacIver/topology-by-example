@@ -405,7 +405,7 @@ counts only profiles that force a sign. Run
 | N | 51 | 26 | 18 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
-| A | 42 | 23 | 30 (2†) | 6 |
+| A | 42 | 23 | 30 (1†) | 6 |
 | B | 22 | 0 | 54 (1†) | 25 |
 | J | 27 | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
@@ -415,7 +415,7 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 75 | 2 | 19 | 5 |
-| Total | 377 | 599 | 282 (3†) | 156 |
+| Total | 377 | 599 | 282 (2†) | 156 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
@@ -430,7 +430,8 @@ gives L in both random models with a small bounding number and no Souslin tree.
 gives counterexamples to B in six more random extensions.
 This gives **976 settled pairs without a large cardinal hypothesis**.
 Of the remaining 438 pairs, 282 have a witness on one side and 156 have neither.
-Three of the one-sided results use a supercompact cardinal.
+The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
+gives A without a large cardinal. Only two one-sided results still use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 992.
 
 A combination of all 27 properties needs all its values in one model.

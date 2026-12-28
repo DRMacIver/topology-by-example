@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 377, "+": 82, "+†": 3, "−": 197, "?": 156,
+        "Y": 108, "N": 491, "±": 377, "+": 83, "+†": 2, "−": 197, "?": 156,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 19
     report = StringIO()
@@ -540,8 +540,7 @@ def test_matrix_proofs(tables):
     claims = {tool.joint_label(item): item for item in tables.joint}
     conditional = {(r["profile"].split(".")[-1], r["property"]) for r in rows
                    if "true" in (r["positive_supercompact"], r["negative_supercompact"])}
-    assert conditional == {("realised_largeTowerNumber_tree", p) for p in ("A", "B")} | {
-        ("realised_martinAxiom", "A")}
+    assert conditional == {("realised_largeTowerNumber_tree", p) for p in ("A", "B")}
     for r in rows:
         exact = dict(u.literals(r["exact"]))
         assert exact == matrix.direct[r["profile"]]
@@ -919,10 +918,12 @@ def test_signed_universe_table(tables):
             if all(n not in u.exact for n, _ in p)} == {
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
-    for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B"):
+    for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A"):
         witness = pairs[tuple(u.literals(pattern))]
         assert witness.level == "lean" and not witness.large_cardinal
-    assert pairs[tuple(u.literals("Co, A"))].large_cardinal == "supercompact cardinal"
+    assert {tool.show(p) for p, f in pairs.items() if f.level == "lean" and f.large_cardinal} == {
+        "~O, A", "~O, B",
+    }
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     for name in ("N", "A", "B"):
@@ -1021,6 +1022,15 @@ def test_ladder_points(tables):
     for model in (sacks, promise, miller, silver, cohen):
         assert all(model[k] for k in ("C2", "PP", "FP", "SQ", "SC", "UL", "O", "A", "B", "E", "J"))
         assert not model["Hp"] and not model["F"]
+
+
+@pytest.mark.integration
+def test_martin_axiom_with_compact_points(tables):
+    lean = Universe("lean", tables)
+    label = "TopologyByExample.Forcing.MartinPoints.exists_martin_points (realised_martinAxiom)"
+    signs = dict(C2=True, TI=True, FP=True, SQ=True, SA=True, A=True, K=True)
+    assert signs.items() <= lean.realised[label].items()
+    assert label not in lean.large_cardinals
 
 
 @pytest.mark.integration

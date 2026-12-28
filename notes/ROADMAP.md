@@ -117,7 +117,7 @@ which are independent of ZFC. All 101 assignments to the thirteen exact properti
 fourteen, the [matrix](forcing/topological-models/matrix.md) settles 976 of the 1,414 questions.
 Of these, 599 follow from the rules and 377 have models of both signs. All 976
 are settled without large cardinals.
-Including drafts checked by a second reader gives 986.
+Including drafts checked by a second reader gives 992.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,251
 refutations from the Lean results, leaving 69 gaps up to contraposition.
@@ -147,6 +147,8 @@ The [free set argument](forcing/topological-models/handoff.md#free-sets-with-a-s
 gives L for both powers of the first uncountable cardinal in 9S and 9XS.
 [Ranked splitting](forcing/topological-models/handoff.md#splitting-with-countably-supported-codes)
 gives counterexamples to B in six profiles using just $\aleph_1$ random reals.
+[Martin's axiom with compact points](forcing/topological-models/handoff.md#martins-axiom-and-compact-points)
+gives A without a supercompact cardinal.
 For 282 of the remaining questions one sign is witnessed. For 156 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 

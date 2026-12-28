@@ -707,6 +707,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_largeTowerNumber_tree_nontrivialAutomorphism, profile: realised_largeTowerNumber_tree, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.Tall.exists_filling_columns, profile: realised_largeTowerNumber_noTree, also: '~C2, P2, S2, SC, RC, FM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling, profile: realised_largeTowerNumber_noTree, also: 'C2, NA, FM'}
+- {theorem: TopologyByExample.Forcing.MartinPoints.exists_martin_points, profile: realised_martinAxiom, also: 'C2, TI, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism, profile: realised_martinAxiom, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_localization, profile: realised_laver, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_localization, profile: realised_laver_power, also: 'C2, BL'}
