@@ -63,7 +63,7 @@ private theorem obstruct (ha : a ∈ W.κ) (hb : b ∈ W.κ) (hd : d ∈ W.O)
     (hj : J ⊆ W.O) (hf : J.toSet.Finite)
     (hn : ¬∃ i ∈ d, i ∈ W.r b ∧ ∀ j ∈ J, W.passes a i j) :
     W.Secures Set.univ (fun U ↦ ¬∃ i ∈ d, i ∈ U.r b ∧ ∀ j ∈ J, U.passes a i j) := by
-  have hm : J ∈ W.M.carrier := trans (b3FinSubsetsIn_mem aleph1In_mem)
+  have hm : J ∈ W.M.carrier := trans (finSubsetsIn_mem aleph1In_mem)
     ((mem_finSubsetsIn_iff aleph1In_mem).mpr ⟨hj, hf⟩)
   apply W.secure (T := fun U ↦ ¬∃ i ∈ d, i ∈ U.r b ∧ ∀ j ∈ J, U.passes a i j)
     (pair_mem (trans aleph2In_mem ha) (trans aleph2In_mem hb))

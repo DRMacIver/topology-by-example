@@ -49,7 +49,7 @@ theorem assign (hp : p ∈ fsDomain M.carrier (aleph2In M.carrier))
     · obtain ⟨a, ha⟩ := mem_dom.mp h
       exact (ZFSet.pair_mem_prod.mp (hqs ha)).1
   have hfin := isFiniteIn_union (dom_mem hpm) (dom_mem hqm) hpf hqf
-  have hI := (CohenSymmetry.finite_out hfin).image (fun i ↦ ZFSet.pair i (f i))
+  have hI := (CohenSymmetry.IsFiniteIn.finite hfin).image (fun i ↦ ZFSet.pair i (f i))
   obtain ⟨u, hum, -, hu⟩ := CohenSymmetry.realise_finite (M := M.carrier) hI (by
     rintro _ ⟨i, hi, rfl⟩
     exact pair_mem (trans ho (hD hi)) (trans aleph1In_mem (hf i hi)))

@@ -149,7 +149,7 @@ theorem exists_good {I lam p₀ S x p : ZFSet.{u}} (hD : Deciding M hk D I lam p
   let s : Set ZFSet.{u} := {i | i ∈ S ∧ ∃ ξ, Slot Λ S i ξ ∧
     ∃ b, ZFSet.pair (ZFSet.pair ξ (zfNat 0)) b ∈ B}
   have hs : s.Finite := by
-    refine finite_relation B.finite_toSet (fun z i ↦ ∃ ξ, Slot Λ S i ξ ∧
+    refine finite_of_relation B.finite_toSet (fun z i ↦ ∃ ξ, Slot Λ S i ξ ∧
       ∃ b, z = ZFSet.pair (ZFSet.pair ξ (zfNat 0)) b) ?_ ?_
     · rintro _ _ i j ⟨ξ, hi, b, rfl⟩ ⟨ξ', hj, b', he⟩
       obtain ⟨h1, _⟩ := ZFSet.pair_inj.mp he

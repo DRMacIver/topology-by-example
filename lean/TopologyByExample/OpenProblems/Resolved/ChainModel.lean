@@ -45,7 +45,7 @@ def HypothesisIn (M : Set ZFSet.{0}) [TransitiveModel M] : Prop :=
 /-! ### The model -/
 
 theorem exists_model : ∃ M : CTM.{0}, HypothesisIn M.carrier := by
-  obtain ⟨M, -⟩ := exists_ctm_CH.{0}
+  obtain ⟨M, -⟩ := exists_ctm_ch_constructible.{0}
   let κ := alephOmegaIn M.carrier
   have hκ : κ ∈ M.carrier := alephOmegaIn_mem
   let P := poset hκ isOrdinal_alephOmegaIn

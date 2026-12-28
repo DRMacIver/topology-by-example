@@ -97,7 +97,7 @@ theorem exists_tree_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
 
 /-- The generic tree over a model of the continuum hypothesis has the required properties. -/
 theorem exists_tree_model : ∃ N : CTM.{u}, TreeIn N.carrier := by
-  obtain ⟨N, hCH⟩ := exists_ctm_CH.{u}
+  obtain ⟨N, hCH⟩ := exists_ctm_ch_constructible.{u}
   have hκ : aleph2In N.carrier ∈ N.carrier := aleph2In_mem
   have h1 : aleph1In N.carrier ∈ N.carrier := aleph1In_mem
   have hκ1 : aleph1In N.carrier ⊆ aleph2In N.carrier :=

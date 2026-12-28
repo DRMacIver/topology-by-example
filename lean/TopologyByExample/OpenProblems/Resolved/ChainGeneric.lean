@@ -117,7 +117,7 @@ theorem exists_ext (hp : p ∈ conds M κ hκ) (hα : α ∈ κ) (hβ : β ∈ �
   have hβκ : β ∈ κ := ho.isTransitive.mem_trans hβ hα
   let F₀ : Set ZFSet.{u} := {ξ | ξ ∈ κ ∧ D p ξ 0}
   have hF₀ : F₀.Finite := by
-    refine (finite_domain (finite_out ((mem_cohenPoset_P _).mp hpC).2.2.2)).subset ?_
+    refine (finite_dom (IsFiniteIn.finite ((mem_cohenPoset_P _).mp hpC).2.2.2)).subset ?_
     rintro ξ ⟨-, h | h⟩ <;> exact mem_dom.mpr ⟨_, mem_dom.mpr ⟨_, h⟩⟩
   let N := max k n
   obtain ⟨q, hq, -, hv⟩ := exists_cond (hκ := hκ) (F := F₀ ∪ {β, α})

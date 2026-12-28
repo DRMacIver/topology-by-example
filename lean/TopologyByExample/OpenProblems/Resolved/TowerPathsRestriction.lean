@@ -69,7 +69,7 @@ private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
     have hbn := he n hnw
     rw [apply_eq_of_mem hfn hn] at hbn
     refine ⟨hbs, fun F hF hfb hfin ↦ ?_⟩
-    obtain ⟨q, hq, hl⟩ := h n hnw F ((mem_nsvFinSubsetsIn P.P_mem).mpr
+    obtain ⟨q, hq, hl⟩ := h n hnw F ((mem_finSubsetsIn P.P_mem).mpr
       ⟨hF, (hfb.trans hbs).trans hs, hfin⟩) fun p hp ↦ (hbn p (hbs (hfb hp))).mp (hfb hp)
     obtain ⟨r, hsr, hrl⟩ := hr q hq
     exact ⟨r, hsr, fun p hp ↦ ZFSet.mem_inter.mpr
@@ -87,23 +87,23 @@ private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
 theorem restrict_order (ha : A ∈ N) (hc : C ∈ N) (hx : X ∈ N) (hy : Y ∈ N)
     (hsc : nsvIsSigmaCentredIn N (nsvPoset N A C ha hc)) :
     ∃ Q : ForcingPoset N, IsSigmaCentredIn N Q ∧
-      (∀ p, p ∈ Q.P ↔ ∃ F ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-        ∃ G ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
+      (∀ p, p ∈ Q.P ↔ ∃ F ∈ finSubsetsIn N (nsvTriplesIn N C),
+        ∃ G ∈ finSubsetsIn N (nsvTriplesIn N C),
           p = ZFSet.pair F G ∧ NSVDisjoint A F G ∧ Allowed X F ∧ Allowed Y G) ∧
       ∀ F G H J, ZFSet.pair F G ∈ Q.P → ZFSet.pair H J ∈ Q.P →
         (Q.Le (ZFSet.pair F G) (ZFSet.pair H J) ↔ H ⊆ F ∧ J ⊆ G) := by
   let P := nsvPoset N A C ha hc
-  let L := nsvFinSubsetsIn N (nsvTriplesIn N C)
+  let L := finSubsetsIn N (nsvTriplesIn N C)
   let S := ZFSet.sep (fun p ↦ ∃ F ∈ L, ∃ G ∈ L, p = ZFSet.pair F G ∧
     Allowed X F ∧ Allowed Y G) P.P
   have hT := nsvTriplesIn_mem hc
-  have hL : L ∈ N := nsvFinSubsetsIn_mem hT
+  have hL : L ∈ N := finSubsetsIn_mem hT
   have hx' := prod_mem hx omega_mem
   have hy' := prod_mem hy omega_mem
   have hm : S ∈ N := sep_mem_of_definable (by unfold Allowed; zfdef) P.P_mem
   have hs : S ⊆ P.P := ZFSet.sep_subset
   have ht : P.one ∈ S := by
-    have hz : ∅ ∈ L := (mem_nsvFinSubsetsIn hT).mpr
+    have hz : ∅ ∈ L := (mem_finSubsetsIn hT).mpr
       ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩
     exact ZFSet.mem_sep.mpr ⟨P.one_mem_P, ∅, hz, ∅, hz, rfl, ZFSet.empty_subset _,
       ZFSet.empty_subset _⟩
@@ -112,9 +112,9 @@ theorem restrict_order (ha : A ∈ N) (hc : C ∈ N) (hx : X ∈ N) (hy : Y ∈ 
   · intro q hq
     obtain ⟨F, hf, G, hg, rfl, hd⟩ := (mem_nsvPoset_P ha hc).mp hq
     have aux {Z U : ZFSet.{u}} (hz : Z ∈ N) (hu : U ∈ L) : U ∩ Z ∈ L := by
-      obtain ⟨hu, hs, hf⟩ := (mem_nsvFinSubsetsIn hT).mp hu
+      obtain ⟨hu, hs, hf⟩ := (mem_finSubsetsIn hT).mp hu
       have hi : U ∩ Z ⊆ U := fun _ h ↦ (ZFSet.mem_inter.mp h).1
-      exact (mem_nsvFinSubsetsIn hT).mpr ⟨inter_mem hu hz, hi.trans hs,
+      exact (mem_finSubsetsIn hT).mpr ⟨inter_mem hu hz, hi.trans hs,
         isFiniteIn_of_subset (inter_mem hu hz) hu hi hf⟩
     have h1 := aux hx' hf
     have h2 := aux hy' hg

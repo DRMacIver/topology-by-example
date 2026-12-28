@@ -108,19 +108,19 @@ private theorem cutoff {i : ZFSet.{u}} (h : Compatible K X Y) (hi : i ∈ X)
 
 /-- Add i to the first list if requested, leaving the second alone. -/
 theorem add (hc : C ∈ N) (h : Codes N A C I K) (hx : X ⊆ I)
-    (hd : Compatible K X Y) (hf : F ∈ nsvFinSubsetsIn N (nsvTriplesIn N C))
-    (hg : G ∈ nsvFinSubsetsIn N (nsvTriplesIn N C))
+    (hd : Compatible K X Y) (hf : F ∈ finSubsetsIn N (nsvTriplesIn N C))
+    (hg : G ∈ finSubsetsIn N (nsvTriplesIn N C))
     (hF : Allowed X F) (hG : Allowed Y G) (ha : Apart K I F G) (i : ZFSet.{u}) :
-    ∃ U ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
+    ∃ U ∈ finSubsetsIn N (nsvTriplesIn N C),
       F ⊆ U ∧ Allowed X U ∧ Apart K I U G ∧ (i ∈ X → Has i U) := by
   by_cases hi : i ∈ X
   · have ht := nsvTriplesIn_mem hc
-    obtain ⟨hm, hs, hfin⟩ := (mem_nsvFinSubsetsIn ht).mp hf
+    obtain ⟨hm, hs, hfin⟩ := (mem_finSubsetsIn ht).mp hf
     obtain ⟨b, hb, hcut⟩ := cutoff (I := I) hd hi
-      ((mem_nsvFinSubsetsIn ht).mp hg).2.2.finite hG
+      ((mem_finSubsetsIn ht).mp hg).2.2.finite hG
     have hv := h.valid i (hx hi) b hb
     have hp := trans ht hv
-    refine ⟨insert (ZFSet.pair i b) F, (mem_nsvFinSubsetsIn ht).mpr
+    refine ⟨insert (ZFSet.pair i b) F, (mem_finSubsetsIn ht).mpr
       ⟨insert_mem hp hm, ?_, isFiniteIn_insert hp hm hfin⟩, fun _ h ↦
         ZFSet.mem_insert_of_mem _ h, ?_, ?_, fun _ ↦ ⟨b, hb, ZFSet.mem_insert _ _⟩⟩
     · intro z hz

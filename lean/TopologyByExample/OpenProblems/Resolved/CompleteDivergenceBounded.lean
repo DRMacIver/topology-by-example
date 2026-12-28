@@ -57,7 +57,7 @@ theorem Runs.diagonalizes (h : D.Runs P B) (hP : Uniform P)
     (ha : D.Agrees P B G r R) (hf : ∀ i ∈ d, ZFSet.pair i i ∉ R)
     (hp : Promise.Positive (M.extend _ hG).carrier (aleph1In M.carrier) R Y) :
     ∃ Z ∈ (M.extend _ hG).carrier, Z ⊆ Y ∧ ¬IsFiniteIn (M.extend _ hG).carrier Z ∧
-      ∀ j ∈ aleph1In M.carrier, ∃ s ∈ b3FinSubsetsIn (M.extend _ hG).carrier d,
+      ∀ j ∈ aleph1In M.carrier, ∃ s ∈ finSubsetsIn (M.extend _ hG).carrier d,
         ∀ i ∈ Z, i ∉ s → ZFSet.pair i j ∈ R := by
   have hs := isOrdinal_aleph1In.isTransitive _ hd
   obtain ⟨b, hb, -, he, hh, hY⟩ := D.S.branch_often B hG hr hrs hd hy

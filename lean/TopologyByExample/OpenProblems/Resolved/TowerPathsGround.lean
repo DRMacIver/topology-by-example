@@ -78,8 +78,8 @@ theorem separate (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
     obtain ⟨b, hb, h⟩ := hd i hi j hj
     exact ⟨b, hb, fun n h₁ h₂ ↦ h n h₂ h₁⟩
   obtain ⟨Q, hQ, hmem, hle⟩ := restrict_order ha hc hx hy hsc
-  let L := nsvFinSubsetsIn N (nsvTriplesIn N C)
-  have hL : L ∈ N := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hc)
+  let L := finSubsetsIn N (nsvTriplesIn N C)
+  have hL : L ∈ N := finSubsetsIn_mem (nsvTriplesIn_mem hc)
   let D i p := ∃ F ∈ L, ∃ G ∈ L, p = ZFSet.pair F G ∧
     (i ∈ X → Has i F) ∧ (i ∈ Y → Has i G)
   have hdef : Definable2 N D := by unfold D Has; zfdef

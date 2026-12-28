@@ -46,6 +46,7 @@ in [`universe-theorems.yaml`](../universe-theorems.yaml). The tables are read by
 
 *Unfinished Lean files.* Paths which begin with `Wip/` lead to files which are no longer in the library.
 [Unfinished Lean work](../universe-unfinished.md) says what they prove, what is missing, and at which commit they are.
+Other Lean paths in the manuscripts are those of the time of writing, and some files have since been renamed.
 
 ## The manuscripts
 

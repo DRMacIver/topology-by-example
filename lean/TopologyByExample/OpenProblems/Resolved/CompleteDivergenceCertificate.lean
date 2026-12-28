@@ -100,7 +100,7 @@ theorem chart_local (hr : W.Branch r) : W.chart.Local r := by
   obtain ⟨F, hm, hf, ha⟩ := CohenSymmetry.realise_finite E.finite_toSet (M := W.N.carrier)
     (fun l hl ↦ trans (trans W.height_mem hi') (he l hl))
   have hs : F ⊆ i := fun l hl ↦ he l ((ha l).mp hl)
-  refine ⟨F, (mem_b3FinSubsetsIn W.height_mem).mpr
+  refine ⟨F, (mem_finSubsetsIn W.height_mem).mpr
     ⟨hm, fun _ h ↦ isOrdinal_aleph1In.isTransitive _ hi' (hs h), hf⟩, hs,
     _, zfNat_mem_omega n, fun k hk hnk h1 h2 ↦ ?_⟩
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -113,7 +113,7 @@ theorem chart_local (hr : W.Branch r) : W.chart.Local r := by
 /-- The extension satisfies the entire internal principle. -/
 theorem principle : Principle W.N.carrier := by
   have hs : W.M.carrier ⊆ W.N.carrier := subset_genericExtension _ W.generic.one_mem
-  refine ⟨_, omega_mem, _, W.height_mem, _, b3FinSubsetsIn_mem W.height_mem,
+  refine ⟨_, omega_mem, _, W.height_mem, _, finSubsetsIn_mem W.height_mem,
     _, hs W.D.S.mem, _, hs W.D.layout_mem, _, hs W.D.list_mem, _, hs W.D.extra_mem,
     _, genericSet_mem_genericExtension _ W.generic.toIsFilter, W.base, ?_⟩
   intro r hm hr

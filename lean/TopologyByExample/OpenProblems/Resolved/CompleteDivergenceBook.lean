@@ -202,7 +202,7 @@ theorem exists_book (hGCH : GCHIn M.carrier) (hc : c ∈ M.carrier) (hΦ : PureF
   have hdd := prod_mem hd hd
   obtain ⟨D, hh, hu, hm⟩ := total aleph2In_mem (powersetIn_mem hdd) fsNicePreorders_mem
     (apply_mem_codomain hf h0) (definable hc φ)
-  obtain ⟨book, hb, hbook, hD⟩ := b3_exists_dynamic_fsBook hh hu
+  obtain ⟨book, hb, hbook, hD⟩ := exists_dynamic_fsBook hh hu
   let B : Book M := ⟨book, hb, hbook⟩
   refine ⟨B, ?_⟩
   intro α hα K hK z hz

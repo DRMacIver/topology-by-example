@@ -33,29 +33,29 @@ open Filling
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T W i : ZFSet.{u}}
 
 private theorem finite_in (S : Set ZFSet.{u}) (hs : S.Finite) (h : ∀ n ∈ S, n ∈ ZFSet.omega.{u}) :
-    ∃ F ∈ nsvFinSubsetsIn N ZFSet.omega, ∀ n, n ∈ F ↔ n ∈ S := by
+    ∃ F ∈ finSubsetsIn N ZFSet.omega, ∀ n, n ∈ F ↔ n ∈ S := by
   induction S, hs using Set.Finite.induction_on with
   | empty =>
-    exact ⟨∅, (mem_nsvFinSubsetsIn omega_mem).mpr
+    exact ⟨∅, (mem_finSubsetsIn omega_mem).mpr
       ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩, fun n ↦ by simp⟩
   | @insert n S _ _ ih =>
     obtain ⟨F, hf, he⟩ := ih fun k hk ↦ h k (Set.mem_insert_of_mem _ hk)
-    obtain ⟨hf, hs, hfin⟩ := (mem_nsvFinSubsetsIn omega_mem).mp hf
+    obtain ⟨hf, hs, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hf
     have hn := h n (Set.mem_insert _ _)
     have hm := trans (M := N) omega_mem hn
     have he' (k) : k ∈ insert n F ↔ k ∈ insert n S := by
       rw [ZFSet.mem_insert_iff, Set.mem_insert_iff, he]
-    exact ⟨_, (mem_nsvFinSubsetsIn omega_mem).mpr ⟨insert_mem hm hf,
+    exact ⟨_, (mem_finSubsetsIn omega_mem).mpr ⟨insert_mem hm hf,
       fun k hk ↦ h k ((he' k).mp hk), isFiniteIn_insert hm hf hfin⟩, he'⟩
 
 /-- An internal enumeration of all finite lists, in increasing order. -/
 theorem lists (N : Set ZFSet.{u}) [TransitiveModel N] : ∃ W ∈ N, Lists W := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hL := nsvFinSubsetsIn_mem hw
+  have hL := finSubsetsIn_mem hw
   obtain ⟨f, hf, hff, hfs⟩ := hasSurjectionIn_of_hasInjectionIn hL hw
-    ((mem_nsvFinSubsetsIn hw).mpr ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩)
-    (isCountableIn_nsvFinSubsetsIn hw (hasInjectionIn_refl hw))
-  let W := ZFSet.pairSep (fun k n ↦ ∃ F ∈ nsvFinSubsetsIn N ZFSet.omega,
+    ((mem_finSubsetsIn hw).mpr ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩)
+    (isCountableIn_finSubsetsIn hw (hasInjectionIn_refl hw))
+  let W := ZFSet.pairSep (fun k n ↦ ∃ F ∈ finSubsetsIn N ZFSet.omega,
     ZFSet.pair k F ∈ f ∧ n ∈ F) ZFSet.omega ZFSet.omega
   have hm : W ∈ N := pairSep_mem (by zfdef) hw hw
   have he {k F : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (ha : ZFSet.pair k F ∈ f)
@@ -66,7 +66,7 @@ theorem lists (N : Set ZFSet.{u}) [TransitiveModel N] : ∃ W ∈ N, Lists W := 
       fun h ↦ ⟨_, (ZFSet.pair_mem_prod.mp (hff.1 ha)).2, ha, h⟩⟩
   refine ⟨W, hm, fun k hk ↦ ?_, fun S hs hh ↦ ?_⟩
   · obtain ⟨F, ha, -⟩ := hff.2 _ hk
-    have hF := (mem_nsvFinSubsetsIn hw).mp (ZFSet.pair_mem_prod.mp (hff.1 ha)).2
+    have hF := (mem_finSubsetsIn hw).mp (ZFSet.pair_mem_prod.mp (hff.1 ha)).2
     exact hF.2.2.finite.subset fun n hn ↦ (he hk ha n hn.1).mp hn.2
   obtain ⟨F, hF, hh⟩ := finite_in (N := N) S hs hh
   obtain ⟨k, hk, ha⟩ := hfs _ hF

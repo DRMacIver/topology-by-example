@@ -39,23 +39,23 @@ structure Generic (V : Set ZFSet.{u}) (O L G : ZFSet.{u}) : Prop where
 
 /-- All finite systems of tests admit a simultaneous witness. -/
 def Positive (V : Set ZFSet.{u}) [TransitiveModel V] (O R Y : ZFSet.{u}) : Prop :=
-  ∀ J ∈ b3FinSubsetsIn V O, ∃ i ∈ Y, ∀ j ∈ J, ZFSet.pair i j ∈ R
+  ∀ J ∈ finSubsetsIn V O, ∃ i ∈ Y, ∀ j ∈ J, ZFSet.pair i j ∈ R
 
 /-- A generic filter contains a condition protecting any given test. -/
 theorem protect (h : Codes V O d e) (ho : O ∈ V) (hd : d ∈ V) (hl : Order e L R)
     (hg : Generic V O L G) {j : ZFSet.{u}} (hj : j ∈ O) :
-    ∃ p ∈ G, ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O, At e p s H ∧ j ∈ H := by
-  have hs := b3FinSubsetsIn_mem hd
-  have ht := b3FinSubsetsIn_mem ho
+    ∃ p ∈ G, ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O, At e p s H ∧ j ∈ H := by
+  have hs := finSubsetsIn_mem hd
+  have ht := finSubsetsIn_mem ho
   have he := h.mem
   have hm := trans ho hj
-  let D := ZFSet.sep (fun p ↦ ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O,
+  let D := ZFSet.sep (fun p ↦ ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O,
     At e p s H ∧ j ∈ H) O
   have hD : D ∈ V := sep_mem_of_definable (by unfold At; zfdef) ho
   have dense (p) (hp : p ∈ O) : ∃ q ∈ D, q ∈ O ∧ ZFSet.pair q p ∈ L := by
     obtain ⟨s, ha, H, hb, hc⟩ := h.decode hp
     obtain ⟨hH, fH⟩ := (mem_finSubsetsIn_iff ho).mp hb
-    have hi : insert j H ∈ b3FinSubsetsIn V O := (mem_finSubsetsIn_iff ho).mpr
+    have hi : insert j H ∈ finSubsetsIn V O := (mem_finSubsetsIn_iff ho).mpr
       ⟨fun _ hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (fun h' ↦ h' ▸ hj) (hH ·), finite_insert fH⟩
     obtain ⟨q, hq, hk⟩ := h.code ha hi
     exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, s, ha, _, hi, hk, ZFSet.mem_insert _ _⟩, hq,
@@ -67,26 +67,26 @@ theorem protect (h : Codes V O d e) (ho : O ∈ V) (hd : d ∈ V) (hl : Order e 
 theorem hit (h : Codes V O d e) (ho : O ∈ V) (hd : d ∈ V) (hsd : d ⊆ O)
     (hl : Order e L R) (hf : ∀ i ∈ d, ZFSet.pair i i ∉ R) (hg : Generic V O L G)
     (hy : Y ∈ V) (hys : Y ⊆ d) (hpos : Positive V O R Y)
-    {F : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn V d) :
-    ∃ p ∈ G, ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O,
+    {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn V d) :
+    ∃ p ∈ G, ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O,
       At e p s H ∧ ∃ i ∈ s, i ∈ Y ∧ i ∉ F := by
-  have hs := b3FinSubsetsIn_mem hd
-  have ht := b3FinSubsetsIn_mem ho
+  have hs := finSubsetsIn_mem hd
+  have ht := finSubsetsIn_mem ho
   have he := h.mem
   have hm := trans hs hF
-  let D := ZFSet.sep (fun p ↦ ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O,
+  let D := ZFSet.sep (fun p ↦ ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O,
     At e p s H ∧ ∃ i ∈ s, i ∈ Y ∧ i ∉ F) O
   have hD : D ∈ V := sep_mem_of_definable (by unfold At; zfdef) ho
   have dense (p) (hp : p ∈ O) : ∃ q ∈ D, q ∈ O ∧ ZFSet.pair q p ∈ L := by
     obtain ⟨s, ha, H, hb, hc⟩ := h.decode hp
     obtain ⟨hH, fH⟩ := (mem_finSubsetsIn_iff ho).mp hb
     obtain ⟨hF', fF⟩ := (mem_finSubsetsIn_iff hd).mp hF
-    have hu : H ∪ F ∈ b3FinSubsetsIn V O := (mem_finSubsetsIn_iff ho).mpr
+    have hu : H ∪ F ∈ finSubsetsIn V O := (mem_finSubsetsIn_iff ho).mpr
       ⟨fun _ hx ↦ (ZFSet.mem_union.mp hx).elim (hH ·) (fun a ↦ hsd (hF' a)), finite_union fH fF⟩
     obtain ⟨i, hi, hi'⟩ := hpos _ hu
     have hn : i ∉ F := fun h' ↦ hf i (hys hi) (hi' i (ZFSet.mem_union.mpr (.inr h')))
     obtain ⟨ha', fa⟩ := (mem_finSubsetsIn_iff hd).mp ha
-    have hi'' : insert i s ∈ b3FinSubsetsIn V d := (mem_finSubsetsIn_iff hd).mpr
+    have hi'' : insert i s ∈ finSubsetsIn V d := (mem_finSubsetsIn_iff hd).mpr
       ⟨fun _ hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (fun h' ↦ h' ▸ hys hi) (ha' ·),
         finite_insert fa⟩
     obtain ⟨q, hq, hk⟩ := h.code hi'' hb
@@ -105,15 +105,15 @@ theorem select (h : Codes V O d e) (ho : O ∈ V) (hd : d ∈ V) (hsd : d ⊆ O)
     (hl : Order e L R) (hf : ∀ i ∈ d, ZFSet.pair i i ∉ R) (hg : Generic V O L G)
     (hy : Y ∈ V) (hys : Y ⊆ d) (hpos : Positive V O R Y) (hw : V ⊆ W) (hG : G ∈ W) :
     ∃ Z ∈ W, Z ⊆ Y ∧ ¬IsFiniteIn W Z ∧
-      ∀ j ∈ O, ∃ s ∈ b3FinSubsetsIn W d, ∀ i ∈ Z, i ∉ s → ZFSet.pair i j ∈ R := by
-  have hs := hw (b3FinSubsetsIn_mem hd)
-  have ht := hw (b3FinSubsetsIn_mem ho)
+      ∀ j ∈ O, ∃ s ∈ finSubsetsIn W d, ∀ i ∈ Z, i ∉ s → ZFSet.pair i j ∈ R := by
+  have hs := hw (finSubsetsIn_mem hd)
+  have ht := hw (finSubsetsIn_mem ho)
   have he := hw h.mem
-  let Z := ZFSet.sep (fun i ↦ ∃ p ∈ G, ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O,
+  let Z := ZFSet.sep (fun i ↦ ∃ p ∈ G, ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O,
     At e p s H ∧ i ∈ s) Y
   have hZ : Z ∈ W := sep_mem_of_definable (by unfold At; zfdef) (hw hy)
   refine ⟨Z, hZ, ZFSet.sep_subset, fun hz ↦ ?_, fun j hj ↦ ?_⟩
-  · have hfZ : Z ∈ b3FinSubsetsIn W d := (mem_b3FinSubsetsIn (hw hd)).mpr
+  · have hfZ : Z ∈ finSubsetsIn W d := (mem_finSubsetsIn (hw hd)).mpr
       ⟨hZ, fun _ hi ↦ hys (ZFSet.mem_sep.mp hi).1, hz⟩
     rw [mem_finSubsetsIn_iff (hw hd), ← mem_finSubsetsIn_iff hd] at hfZ
     obtain ⟨p, hp, s, ha, H, hb, hc, i, hi, hi', hn⟩ :=

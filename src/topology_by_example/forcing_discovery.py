@@ -680,7 +680,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         ]),
     ),
     ForcingModelSpec(
-        # The theorem does not give the size of 2^c. The other values follow from MA(ℵ₁),
+        # The theorem gives 2^c < ℵ_ω. The other values follow from MA(ℵ₁),
         # c = 2^ℵ₁ = ℵ₂ and the absence of an NSV tower, as in Model 8.
         id="model8a-oca-ma-aleph1",
         number="8a",
@@ -690,7 +690,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         lean_theorem="exists_ctm_oca_ma_aleph1",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
+            "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
             "F", "F", "F", "F",
         ]),

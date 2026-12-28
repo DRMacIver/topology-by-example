@@ -89,7 +89,7 @@ private theorem realize (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le 
 /-- The tower with paths and the Souslin tree coexist in a single model. -/
 theorem model : ∃ V : CTM.{u}, Routed V.carrier ∧ ExistsBinarySouslinTreeIn V.carrier := by
   obtain ⟨M, ⟨S, hs, hst⟩, hma, hch, hsize, -, A, ha, hA, hsc⟩ :=
-    exists_ctm_model6b_st_ma_sigma_centred_nsv.{u}
+    exists_ctm_st_ma_sigma_centred_nsv.{u}
   obtain ⟨_, -, T, ht, -, -, -, hm, -⟩ := Crossing.differences ha hA
   have h := IntervalOrder.strict hA hm
   obtain ⟨W, hw, hl⟩ := lists M.carrier

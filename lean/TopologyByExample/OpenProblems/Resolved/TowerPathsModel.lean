@@ -65,7 +65,7 @@ private theorem escape {N : Set ZFSet.{u}} [TransitiveModel N] {A T : ZFSet.{u}}
 /-- One extension has all three properties of the tower and a binary Souslin tree. -/
 theorem model : ∃ V : CTM.{u}, Joint V.carrier ∧ ExistsBinarySouslinTreeIn V.carrier := by
   obtain ⟨M, ⟨S, hs, hst⟩, hma, hch, hsize, -, A, ha, hA, hsc⟩ :=
-    exists_ctm_model6b_st_ma_sigma_centred_nsv.{u}
+    exists_ctm_st_ma_sigma_centred_nsv.{u}
   obtain ⟨B, hb, T, ht, hrow, ho, hx, hm, htr⟩ := Crossing.differences ha hA
   obtain ⟨P, hp, hσ, e, he, hc⟩ := Crossing.growth hsize hb
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P

@@ -136,7 +136,7 @@ theorem Copies.mono {u : ZFSet.{u}} (h : W.Copies p β q) (hq : q ∈ W.G)
 previously reflected request. -/
 theorem Ready.copy (h : W.Ready N) (hp : p ∈ W.G) (hq : q ∈ W.G) (hn : q ∈ N) :
     ∃ u ∈ W.G, u ∈ N ∧ W.Q.Le u q ∧ ∀ β ∈ dom p, β ∈ N → W.Copies p β u := by
-  have hf := CohenSymmetry.finite_out
+  have hf := CohenSymmetry.IsFiniteIn.finite
     ((mem_fsDomain aleph2In_mem).mp (W.generic.subset hp)).2.2.2
   let F := {β | β ∈ dom p ∧ β ∈ N}
   have hr (β) (hx : β ∈ F) : ∃ u ∈ W.G, u ∈ N.toSet ∧ W.Copies p β u := by

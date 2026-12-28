@@ -281,7 +281,7 @@ theorem exists_cond {F : Set ZFSet.{u}} (hF : F.Finite) (hFκ : ∀ α ∈ F, α
       hv.mpr ⟨.inr ⟨rfl, le_refl k⟩, by simp⟩, fun α hα m h ↦ ((hd hα).mp h).2,
       fun α hα m h j hj ↦ (hd hα).mpr ⟨((hd hα).mp h).1, hj⟩⟩
   refine ⟨p, (mem_conds hκ).mpr ⟨(mem_cohenPoset_P _).mpr ⟨hpM, fun z hz ↦ ?_, ⟨fun z hz ↦ ?_,
-    fun a b c h₁ h₂ ↦ ?_⟩, finite_in (dom_mem hpM) (finite_domain hfin)⟩, k, hcond⟩, hcond,
+    fun a b c h₁ h₂ ↦ ?_⟩, finite_in (dom_mem hpM) (finite_dom hfin)⟩, k, hcond⟩, hcond,
     fun α hα m ↦ ⟨?_, ?_⟩⟩
   · obtain ⟨x, hx, rfl⟩ := (hp z).mp hz
     exact hcell x hx

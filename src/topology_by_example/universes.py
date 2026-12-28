@@ -884,7 +884,7 @@ def remaining_command(universe: Universe, arguments: argparse.Namespace) -> int:
     questions = []
     for item in universe.tables.open:
         values = tuple(universe.literals(item["values"]))
-        if min(item["realise"], item["exclude"]) < 30 or not item["log"] or not item["stops"]:
+        if not item.get("log") or not item.get("stops"):
             raise ValueError(f"the attempts on {item['values']} are not recorded in full")
         if not universe.allows(values):
             raise ValueError(f"{item['values']} is excluded")

@@ -257,7 +257,7 @@ theorem controlledIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting
         exists_stable hk h hkl hDec hΛ hΛM n hx hq (hle.mp hqp).2.2
       exact ⟨r, hr, hle.mpr ⟨hr, hq, hqr⟩, E, (mem_finSets hl).mpr ⟨hE, hEl, hEf⟩, m, hm, hs⟩)
     have hEN := hsub (ht hW hE)
-    exact ⟨E, hEN, m, hm, finite_in hEN (finite_out ((mem_finSets hl).mp hE).2.2),
+    exact ⟨E, hEN, m, hm, finite_in hEN (IsFiniteIn.finite ((mem_finSets hl).mp hE).2.2),
       hR.mpr ⟨⟨hx, hkω, hE, hm⟩, r, hr, hs⟩⟩
   -- two points
   intro x hx y hy k hkω l hlω E _ E' _ m hm m' hm' h1 h2 hml t htN' htl hti htk a haN hat

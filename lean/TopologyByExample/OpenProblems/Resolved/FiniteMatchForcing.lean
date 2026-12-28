@@ -92,7 +92,7 @@ theorem exists_condition {κ : ZFSet.{u}} (hκ : κ ∈ M) {A B : Set ZFSet.{u}}
   obtain ⟨e, he, _, hmem⟩ := realise_finite (M := M) hfin fun x hx ↦ trans hprod (hTP hx)
   refine ⟨e, (mem_cohenPoset_P hκ).mpr ⟨he, fun x hx ↦ hTP ((hmem x).mp hx),
     ⟨fun x hx ↦ ?_, fun x y z hy hz ↦ ?_⟩,
-    finite_in (dom_mem he) (finite_domain (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
+    finite_in (dom_mem he) (finite_dom (hfin.subset fun x hx ↦ (hmem x).mp hx))⟩,
     fun i n b ↦ (hmem _).trans hT⟩
   · rcases (hmem x).mp hx with ⟨a, _, rfl⟩ | ⟨a, _, rfl⟩
     · exact ⟨_, _, rfl⟩

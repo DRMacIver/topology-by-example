@@ -36,19 +36,19 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {O d e L R p q r s t H J : ZFSe
 The first code denotes the weakest condition. -/
 structure Codes (V : Set ZFSet.{u}) [TransitiveModel V] (O d e : ZFSet.{u}) : Prop where
   mem : e ∈ V
-  onto : IsSurjection O (ZFSet.prod (b3FinSubsetsIn V d) (b3FinSubsetsIn V O)) e
+  onto : IsSurjection O (ZFSet.prod (finSubsetsIn V d) (finSubsetsIn V O)) e
   zero : ZFSet.pair ∅ (ZFSet.pair ∅ ∅) ∈ e
 
 /-- Choose the codes in the ground model. -/
 theorem exists_codes (hd : d ∈ aleph1In V) : ∃ e, Codes V (aleph1In V) d e := by
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hm := trans ho hd
-  have h1 := b3FinSubsetsIn_mem hm
-  have h2 := b3FinSubsetsIn_mem ho
+  have h1 := finSubsetsIn_mem hm
+  have h2 := finSubsetsIn_mem ho
   have h3 := prod_mem h1 h2
-  have h4 := hasInjectionIn_nsvFinSubsetsIn hm ho isCardinalIn_aleph1In
+  have h4 := hasInjectionIn_finSubsetsIn hm ho isCardinalIn_aleph1In
     omega_subset_aleph1In (hasInjectionIn_of_subset hm (isOrdinal_aleph1In.isTransitive _ hd))
-  have h5 := hasInjectionIn_nsvFinSubsetsIn ho ho isCardinalIn_aleph1In
+  have h5 := hasInjectionIn_finSubsetsIn ho ho isCardinalIn_aleph1In
     omega_subset_aleph1In (hasInjectionIn_refl ho)
   have hi := hasInjectionIn_trans h3 (prod_mem ho ho) ho
     (hasInjectionIn_prod_map h1 h2 ho ho h4 h5)
@@ -60,7 +60,7 @@ theorem exists_codes (hd : d ∈ aleph1In V) : ∃ e, Codes V (aleph1In V) d e :
 /-- The same enumeration still works in a larger transitive model. -/
 theorem Codes.lift {W : Set ZFSet.{u}} [TransitiveModel W] (h : Codes V O d e)
     (ho : O ∈ V) (hd : d ∈ V) (hs : V ⊆ W) : Codes W O d e := by
-  have he (a : ZFSet.{u}) (ha : a ∈ V) : b3FinSubsetsIn W a = b3FinSubsetsIn V a := by
+  have he (a : ZFSet.{u}) (ha : a ∈ V) : finSubsetsIn W a = finSubsetsIn V a := by
     ext x
     rw [mem_finSubsetsIn_iff (hs ha), mem_finSubsetsIn_iff ha]
   exact ⟨hs h.mem, by rw [he _ hd, he _ ho]; exact h.onto, h.zero⟩
@@ -70,18 +70,18 @@ def At (e p s H : ZFSet.{u}) : Prop := ZFSet.pair p (ZFSet.pair s H) ∈ e
 
 /-- Every code has a decoding. -/
 theorem Codes.decode (h : Codes V O d e) (hp : p ∈ O) :
-    ∃ s ∈ b3FinSubsetsIn V d, ∃ H ∈ b3FinSubsetsIn V O, At e p s H := by
+    ∃ s ∈ finSubsetsIn V d, ∃ H ∈ finSubsetsIn V O, At e p s H := by
   obtain ⟨a, ha, -⟩ := h.onto.1.2 p hp
   obtain ⟨s, hs, H, hH, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (h.onto.1.1 ha)).2
   exact ⟨s, hs, H, hH, ha⟩
 
 /-- A decoded condition has a finite stem and a finite set of tests. -/
 theorem Codes.parts (h : Codes V O d e) (hp : At e p s H) :
-    s ∈ b3FinSubsetsIn V d ∧ H ∈ b3FinSubsetsIn V O :=
+    s ∈ finSubsetsIn V d ∧ H ∈ finSubsetsIn V O :=
   ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (h.onto.1.1 hp)).2
 
 /-- Every possible pair has a code. -/
-theorem Codes.code (h : Codes V O d e) (hs : s ∈ b3FinSubsetsIn V d) (hH : H ∈ b3FinSubsetsIn V O) :
+theorem Codes.code (h : Codes V O d e) (hs : s ∈ finSubsetsIn V d) (hH : H ∈ finSubsetsIn V O) :
     ∃ p ∈ O, At e p s H :=
   h.onto.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hH⟩)
 
@@ -129,7 +129,7 @@ theorem compatible (h : Codes V O d e) (ho : O ∈ V) (hl : Order e L R)
     ∃ r ∈ O, ZFSet.pair r p ∈ L ∧ ZFSet.pair r q ∈ L := by
   obtain ⟨hH, fH⟩ := (mem_finSubsetsIn_iff ho).mp (h.parts hp).2
   obtain ⟨hJ, fJ⟩ := (mem_finSubsetsIn_iff ho).mp (h.parts hq).2
-  have hu : H ∪ J ∈ b3FinSubsetsIn V O :=
+  have hu : H ∪ J ∈ finSubsetsIn V O :=
     (mem_finSubsetsIn_iff ho).mpr ⟨fun _ hi ↦ (ZFSet.mem_union.mp hi).elim (hH ·) (hJ ·),
       finite_union fH fJ⟩
   obtain ⟨r, hr, ha⟩ := h.code (h.parts hp).1 hu
@@ -142,11 +142,11 @@ which the computed order is used. -/
 theorem ccc (Q : ForcingPoset V) (h : Codes V Q.P d e) (hc : IsCountableIn V d)
     (hd : d ∈ V) (hl : Order e Q.le R) : HasCCC V Q := by
   intro A hA ha
-  have hs := b3FinSubsetsIn_mem hd
-  have ht := b3FinSubsetsIn_mem Q.P_mem
+  have hs := finSubsetsIn_mem hd
+  have ht := finSubsetsIn_mem Q.P_mem
   have he := h.mem
-  let f := ZFSet.pairSep (fun p s ↦ ∃ H ∈ b3FinSubsetsIn V Q.P, At e p s H)
-    A (b3FinSubsetsIn V d)
+  let f := ZFSet.pairSep (fun p s ↦ ∃ H ∈ finSubsetsIn V Q.P, At e p s H)
+    A (finSubsetsIn V d)
   have hf : f ∈ V := pairSep_mem (by unfold At; zfdef) hA hs
   have hm {p s : ZFSet.{u}} (hp : p ∈ A) :
       ZFSet.pair p s ∈ f ↔ ∃ H, At e p s H := by
@@ -158,7 +158,7 @@ theorem ccc (Q : ForcingPoset V) (h : Codes V Q.P d e) (hc : IsCountableIn V d)
     · rintro ⟨H, hH⟩
       exact ZFSet.mem_pairSep.mpr ⟨p, hp, s, (h.parts hH).1, rfl, H, (h.parts hH).2, hH⟩
   refine isCountableIn_of_hasInjectionIn hA hs ⟨f, hf, ⟨?_, ?_⟩, ?_⟩
-    (isCountableIn_nsvFinSubsetsIn hd hc)
+    (isCountableIn_finSubsetsIn hd hc)
   · intro z hz
     obtain ⟨p, hp, s, h', rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hp, h'⟩
