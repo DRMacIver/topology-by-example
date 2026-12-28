@@ -54687,7 +54687,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 9 (?370), p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Distinct strengthening of the hypotheses compared to the general normal case already catalogued.",
+      "status_notes": "Collapsing the clopen convergent sequences in the table construction gives a counterexample with both spaces perfectly normal.",
       "rank": 1814,
       "id": "TBE-OP-1814"
     },
@@ -89701,8 +89701,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12 (Bennett–Chaber), Problem 9, p. 227",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. A positive answer would immediately settle Problem 8 (metacompactness of MOBI_4). Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The open compact-fibre map in TBE-OP-1814 disproves preservation. This leaves the metacompactness of MOBI₄ undecided by this argument. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
       "rank": 3056,
       "id": "TBE-OP-3056"
     },
@@ -118982,7 +118982,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 10 discussion, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Bennett and Chaber proved preservation at height 2 and explicitly noted height 3 as the first unresolved boundary.",
+      "status_notes": "Bennett and Chaber proved preservation at height 2. The domain of the counterexample to TBE-OP-1814 has height at most 3.",
       "rank": 4100,
       "id": "TBE-OP-4106",
       "difficulty": "D3",

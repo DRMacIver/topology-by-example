@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3056
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCompactTables.op3056
+points: 60
+notes: >-
+  The collapse map of TBE-OP-1814 is a continuous open surjection with compact fibres
+  between normal T₁ spaces. In the source the neighbourhoods of principal points meet each
+  row in only finitely many labels, allowing a point-finite refinement. In the image a
+  single table can meet infinitely many prescribed principal neighbourhoods. This does not
+  settle the MOBI₄ question.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1814
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCompactTables.op1814
+points: 60
+notes: >-
+  Collapse each clopen convergent sequence in the table construction to a point. The map is
+  open with compact fibres. A query encoding a partition of the principal points and their
+  neighbourhood demands gives normality in both spaces. Sorting the tables by a finite bound
+  on row sizes gives perfect normality. A Δ-system of demands guarantees failure of
+  metacompactness in the range.
