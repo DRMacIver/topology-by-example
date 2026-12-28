@@ -506,7 +506,7 @@ def test_matrix_proofs(tables):
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
         "Y": 108, "N": 491, "±": 369, "+": 88, "+†": 3, "−": 199, "?": 156,
     }
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 15
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 19
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -557,7 +557,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 15
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 19
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -759,6 +759,19 @@ def test_joint_families(tables):
                     F=True, Hp=True).items() <= model.items()
         assert set(lean.properties) <= model.keys()
         assert checks[key]["target"].count("∃") == 1
+        for order, profile, other in (
+            ("promise", "noPartition", "FanIteration.exists_noPartition_guided"),
+            ("sacks", "sacks", "Capturing.exists_sacks_tree_fanGuessing"),
+        ):
+            suffix = f" (realised_{profile}{power})"
+            prefix = "TopologyByExample.Forcing."
+            key = f"{prefix}FanIteration.exists_{order}_ladder_guided{suffix}"
+            alternative = lean.realised[prefix + other + suffix]
+            ladder = lean.realised[key]
+            assert dict(UL=True, CD=True, GF=True, SP=True, SC=not power, Pa=order == "sacks",
+                        A=False, B=False, F=False, Hp=False).items() <= ladder.items()
+            assert {k for k in lean.properties if ladder[k] != alternative[k]} == {"Hp", "F"}
+            assert checks[key]["target"].count("∃") == 1
     for sh, tree in ((False, "tree"), (True, "noTree")):
         key = ("TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced"
                f" (realised_largeTowerNumber_{tree})")
@@ -851,8 +864,8 @@ def test_joint_families(tables):
     ladders = [lean.realised[key] for key, c in checks.items() if "LadderUniformisationIn N.carrier" in c["target"]]
     assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 58
     assert all(m["UL"] and not m["F"] for m in ladders)
-    assert Counter((m["CD"], m["PP"]) for m in ladders) == {(True, False): 58, (False, True): 5}
-    assert sum(not m["O"] and not m["Hp"] for m in ladders) == 29
+    assert Counter((m["CD"], m["PP"]) for m in ladders) == {(True, False): 62, (False, True): 5}
+    assert sum(not m["O"] and not m["Hp"] for m in ladders) == 33
     assert {m["O"] for m in ladders if m["BN"] and not m["Hp"]} == {False, True}
     for check in checks.values():
         if "UnpredictabilityPrincipleIn" in check["target"]:
@@ -932,12 +945,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16653, "checked": 461, "paper": 129,
-        "excluded": 3629, "undetermined": 2528,
+        "lean": 16659, "checked": 461, "paper": 129,
+        "excluded": 3629, "undetermined": 2522,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 797
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 515
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 791
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 509
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1028,7 +1041,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 652}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 25, 3: 637}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 5, 3: 8}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
@@ -1070,7 +1083,17 @@ def test_universe_functions(tables):
     assert together(guarded, third) == together(other, third) == 19400
     assert together(guarded, other, third) == 17232
     assert search.compatible([guarded, other, third])
-    groups = search.largest([eq for eq in full if eq.output != "BN"])
+    candidates = [eq for eq in full if eq.output != "BN"]
+    checked = Search(verified)
+    assert [len(g) for g in checked.largest(candidates)] == [11, 11]
+    for name in ("BN", "X"):
+        eq = Equation("J", (name, "B", "F"), "01111111")
+        assert not checked.fits([eq], "TopologyByExample.Forcing.FanIteration."
+                                "exists_promise_ladder_guided (realised_noPartition)")
+    assert not checked.fits([Equation("Co", ("I", "Hp", "F"), "00100000")],
+                            "TopologyByExample.Forcing.Tall.exists_filling_columns "
+                            "(realised_largeTowerNumber_noTree)")
+    groups = search.largest(candidates)
     assert [len(g) for g in groups] == [10]
     candidate = Equation("K", ("E", "A", "Hp"), "01010001")
     assert candidate in groups[0]

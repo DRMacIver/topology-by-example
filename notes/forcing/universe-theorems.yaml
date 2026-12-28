@@ -514,6 +514,9 @@ projections:
   sacksColumns: 'fun _ ⟨v, a, b, c, d, e, k, t⟩ ↦ ⟨v, a, b, c, d, e, k.mpr rfl, t⟩'
   sacksNoColumns: >-
     fun _ ⟨v, a, b, c, d, e, k, t⟩ ↦ ⟨v, a, b, c, d, e, mt k.mp (by decide : true ≠ false), t⟩
+  ladderGuidedColumns: 'fun _ ⟨v, c, u, d, p, k, g⟩ ↦ ⟨v, c, u, d, p, k.mpr rfl, g⟩'
+  ladderGuidedNoColumns: >-
+    fun _ ⟨v, c, u, d, p, k, g⟩ ↦ ⟨v, c, u, d, p, mt k.mp (by decide : true ≠ false), g⟩
   guidedColumns: 'fun _ ⟨v, c, s, b, d, k, p, g, e, u⟩ ↦ ⟨v, c, s, b, d, k.mpr rfl, p, g, e, u⟩'
   guidedNoColumns: >-
     fun _ ⟨v, c, s, b, d, k, p, g, e, u⟩ ↦ ⟨v, c, s, b, d, mt k.mp (by decide : true ≠ false), p, g, e, u⟩
@@ -1088,6 +1091,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_readings, profile: realised_random_keeping, also: '~C2, NE, NU, CR', project: readings}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller, args: [X], also: 'C2, BL, MR, MG, MB, SE, ~UC, SC, DP, FG', project: millerColumns}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller_power, args: [X], also: 'C2, BL, MR, MG, MB, SE, ~UC, ~SC, DP, FG', project: millerNoColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_promise_ladder_guided, profile: realised_noPartition, args: [X], also: 'C2, UL, CD, SP, SC, GF', project: ladderGuidedColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_promise_ladder_guided, profile: realised_noPartition_power, args: [X], also: 'C2, UL, CD, SP, ~SC, GF', project: ladderGuidedNoColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_sacks_ladder_guided, profile: realised_sacks, args: [X], also: 'C2, UL, CD, SP, SC, GF', project: ladderGuidedColumns}
+- {theorem: TopologyByExample.Forcing.FanIteration.exists_sacks_ladder_guided, profile: realised_sacks_power, args: [X], also: 'C2, UL, CD, SP, ~SC, GF', project: ladderGuidedNoColumns}
 - {theorem: TopologyByExample.Forcing.FanIteration.exists_noPartition_guided, profile: realised_noPartition, args: [X], also: 'C2, SP, BL, CD, SC, DP, GF, SE, ~UC', project: guidedColumns}
 - {theorem: TopologyByExample.Forcing.FanIteration.exists_noPartition_guided, profile: realised_noPartition_power, args: [X], also: 'C2, SP, BL, CD, ~SC, DP, GF, SE, ~UC', project: guidedNoColumns}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks, args: [X], also: 'C2, SP, BL, SE, ~UC, SC, DP, FG', project: sacksColumns}

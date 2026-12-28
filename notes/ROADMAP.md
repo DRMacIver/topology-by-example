@@ -116,12 +116,13 @@ which are independent of ZFC. All 101 assignments to the thirteen exact properti
 [models in Lean](forcing/universe-combinations.md). For the other
 fourteen, the [matrix](forcing/topological-models/matrix.md) settles 968 of the 1,414 questions.
 Of these, 599 follow from the rules and 369 have models of both signs. All 968
-are settled without large cardinals. Including drafts checked by a second reader gives 986.
+are settled without large cardinals. Nineteen complete assignments have a single model each.
+Including drafts checked by a second reader gives 986.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,251
 refutations from the Lean results, leaving 69 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 797 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 791 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)

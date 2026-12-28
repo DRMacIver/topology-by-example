@@ -134,11 +134,11 @@ need [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
 This is the sole witness to $K$ at the inputs $¬C,A,Hp$, $E,A,Hp$ and
 $¬Co,A,Hp$, respectively.
 
-### Four more worth distinguishing
+### One more candidate
 
 Allow a missing input when the rules already determine the output. Require
 also that for each variable there are two *witnessed* inputs differing just
-in that bit with different outputs. This adds four equations.
+in that bit with different outputs. This adds just one equation.
 
 * **$K=Hu ∧ O ∧ B$.** We know that $K ⇒ Hu ∧ O$.
   Under $Hu,O$, ask whether perfect normality of all hereditarily
@@ -146,11 +146,11 @@ in that bit with different outputs. This adds four equations.
   of all completely normal compact Hausdorff spaces. Both answers for $B$
   have Lean witnesses there. The only missing input of eight is $¬Hu,¬O,B$.
   The equation would remove 19,684 assignments.
-* $J=BN ∨ B ∨ F$ and $J=X ∨ B ∨ F$ would remove 16,228 and 14,904 assignments
-  respectively. Both accommodate the CH example. The missing inputs in
-  each case have $B$ together with the first disjunct, which implies J.
-* $Co=¬I ∧ Hp ∧ ¬F$ would remove 11,802. I would give this little weight.
-  The prediction at $I,Hp,¬F$ still relies on the unreviewed draft `varying-CH-T`.
+
+The [guided ladder models](topological-models/handoff.md#combining-prediction-with-ladder-uniformisation)
+at $¬X$ have $J,¬BN,¬X,¬B,¬F$. They refute both $J=BN ∨ B ∨ F$ and
+$J=X ∨ B ∨ F$. The [filling model](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallFilling.lean)
+with large tower number has $¬I,Hp,¬F,¬Co$, refuting $Co=¬I ∧ Hp ∧ ¬F$.
 
 One former candidate, $E=F ∨ (J ∧ ¬B)$, fails even as a functional
 dependence. The [ladder models](topological-models/handoff.md#five-complete-assignments-without-souslin-trees)
@@ -169,9 +169,10 @@ holds, $J=E ∨ B$ fails. If $¬B$ holds, five equations in the complete
 shortlist fail. These are both formulas for $K$ using $B$, the formula
 for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 
-Of the fourteen guesses in the table, at most **twelve** fit together even with
-just the Lean records. The unique group of twelve omits the $J$ and $T$
-equations. Including all the drafts, the maximum falls to **ten**.
+Of the fourteen guesses in the table, at most **eleven** fit together with
+the Lean records. Both groups of eleven omit the $J$ and $T$ equations.
+One also omits $K=B ∧ Hp$, the other $B=A ∨ (¬X ∧ T)$.
+Including all the drafts, the maximum falls to **ten**.
 The unique group of ten also omits $B=A ∨ (¬X ∧ T)$ and $N=B ∧ (¬E ∨ O)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
@@ -223,8 +224,8 @@ The `large_cardinal` column in the CSV names it.
 | Lean only, all inputs witnessed | 8 | 14 | 2 |
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
 | All records, all inputs witnessed | 2 | 5 | 8 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 115 |
-| All records, allowing guesses (`--include-partial`) | 2 | 25 | 652 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 113 |
+| All records, allowing guesses (`--include-partial`) | 2 | 25 | 637 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

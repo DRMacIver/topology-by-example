@@ -57,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 93 interpretation claims, 322 signed
-rules and 1,043 joint model claims. Each record must use the same existential
+rules and 1,047 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -323,6 +323,23 @@ all sufficiently late modified filters. Induct on the stages and use
 the countable support of each condition to take one bound on the
 exceptional indices. The two principles give F and Hp, completing
 both assignments.
+
+### Combining prediction with ladder uniformisation
+
+[Alternating ladder stages](../../../lean/TopologyByExample/Forcing/FanGuides/LadderRows.lean)
+with either Sacks forcing or the perfect tree order with promises gives four
+more complete assignments. In the presence of a Souslin tree, for either
+choice of power set size, these differ from the previous assignments
+for the same profile in exactly Hp and F. Both now fail.
+
+Use one diamond sequence. Index the ladder system by limit ordinals at
+which the guess is the entire ordinal. A correct guess for a guide must
+omit at least the bit representing a member of the empty table. Hence
+the heights used for preserving guides are outside the ladder index set.
+At these heights, descending sequences meeting the dense sets of the
+countable model have lower bounds in the ladder order. Every active
+ladder below the height has already been handled. This permits the finite
+readings of a guide to be preserved through the ladder stages.
 
 ### Large tower number without Martin's axiom
 
