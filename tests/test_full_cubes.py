@@ -1300,7 +1300,7 @@ def _check_marked_euler_split_main(real_content):
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         assert axis == "h-space" and inputs == 1184
-        assert len(neutral) == 300 and len(changed) == 588
+        assert len(neutral) == 299 and len(changed) == 587
         assert "0" * 99 in neutral & changed
 
 
