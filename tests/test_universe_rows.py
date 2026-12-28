@@ -6,6 +6,7 @@ import random
 import re
 from collections import Counter
 from dataclasses import replace
+from io import StringIO
 
 import pytest
 from pysat.solvers import Solver
@@ -13,6 +14,7 @@ from pysat.solvers import Solver
 from topology_by_example import REPO_ROOT
 from topology_by_example import universes as tool
 from topology_by_example.lean_index import parse_lean_file
+from topology_by_example.universe_matrix import Matrix
 from topology_by_example.universes import Equation, Search, Tables, Universe, negate
 
 LEAN = REPO_ROOT / "lean" / "TopologyByExample"
@@ -178,11 +180,8 @@ def test_open_questions(capsys):
 def test_signed_implications(capsys):
     tables = replace(
         TABLES,
-        variants=[
-            {"id": "one", "kind": "lean", "values": "P, ~Q"},
-            {"id": "two", "kind": "lean", "values": "P, S"},
-            {"id": "three", "kind": "paper", "checked": True, "values": "~P, S"},
-        ],
+        joint=[{"theorem": "one", "also": "P, ~Q"}, {"theorem": "two", "also": "P, S"}],
+        variants=[{"id": "three", "kind": "paper", "checked": True, "values": "~P, S"}],
         recorded=[{"property": "S", "holds": ["one"], "kind": "lean"}],
     )
     lean = Universe("lean", tables)
@@ -211,12 +210,13 @@ def test_minimal_triples():
 
 
 def test_triple_gaps(capsys):
-    tables = replace(TABLES, variants=[
-        {"id": "first", "kind": "lean", "values": "P, Q"},
-        {"id": "second", "kind": "lean", "values": "P, S"},
-        {"id": "third", "kind": "lean", "values": "Q, S"},
-        {"id": "full", "kind": "paper", "values": "P, Q, S"},
-    ])
+    tables = replace(
+        TABLES,
+        joint=[{"theorem": "first", "also": "P, Q"},
+               {"theorem": "second", "also": "P, S"},
+               {"theorem": "third", "also": "Q, S"}],
+        variants=[{"id": "full", "kind": "paper", "values": "P, Q, S"}],
+    )
     u = Universe("lean", tables)
     table = tool.triple_table(u)
     assert len(table) == 8
@@ -274,12 +274,102 @@ def test_functions_preserve_auxiliary_constraints():
     assert not tool.essential("0011")
 
 
+def test_matrix(capsys):
+    tables = Tables(
+        classes=[{"code": "P", "tier": "exact"},
+                 *({"code": s, "tier": "further"} for s in "ABCDEF")],
+        principles=[{"code": "U"}, {"code": "W"}],
+        combinations=special(row={"P": True}),
+        theorems=[{"rule": rule, "theorem": name} for name, rule in (
+            ("forced", "P => A, ~B"), ("both", "U, W => F"), ("one", "U => C, D"))],
+        joint=[
+            {"theorem": "strong", "profile": "row", "also": "C, ~E", "supercompact": True},
+            {"theorem": "positive", "profile": "row", "also": "U"},
+            {"theorem": "negative", "profile": "row", "also": "W, ~C"},
+            {"theorem": "partial", "also": "~D, F"},
+        ],
+        variants=[{"kind": "lean", "id": "summary", "values": "P, ~D, E, F"}],
+    )
+    # The two witnesses to U and W do not imply that F is realised, even though
+    # an incomplete model and an unchecked summary both mention F.
+    with pytest.raises(ValueError, match="Lean evidence"):
+        Matrix(Universe("paper", tables))
+    lean = Universe("lean", tables)
+    assert "summary" not in lean.realised
+    p = Matrix(lean).profiles["row"]
+    assert [a.symbol for a in p.answers.values()] == ["Y", "N", "±", "+", "−†", "?"]
+    assert not p.complete
+    assert tool.main(["matrix", "--row", "row", "--csv"], tables) == 0
+    rows = {r["property"]: r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert rows["A"]["deduction"] == "forced"
+    assert rows["C"]["positive"] == "positive (row)"
+    assert rows["C"]["positive_rules"] == "one"
+    assert rows["C"]["negative"] == "negative (row)"
+    assert rows["E"]["negative_supercompact"] == "true"
+    assert rows["F"]["status"] == "unknown"
+    assert tool.main(["matrix", "--row", "other"], tables) == 1
+    assert "unknown exact profile other" in capsys.readouterr().err
+
+
+def test_matrix_exact_theorem_alone():
+    tables = replace(TABLES, combinations=special(known={"P": False}),
+                     theorems=TABLES.theorems + [{"rule": "Q => S", "theorem": "second"}])
+    m = Matrix(Universe("lean", tables))
+    assert m.profiles["known"].complete == {(True,)}
+    out = StringIO()
+    m.write_table(out)
+    assert "| `known` | `-+` | Y | 1 | 1 |" in out.getvalue()
+    with pytest.raises(ValueError, match="duplicate exact profile"):
+        Matrix(Universe("lean", replace(tables, combinations=special(x={"P": False}, y={"P": False}))))
+
+
 # --- the recorded data --------------------------------------------------------------------------
 
 
 @pytest.fixture(scope="module")
 def tables():
     return tool.load_tables()
+
+
+@pytest.mark.integration
+def test_matrix_proofs(tables):
+    """Replay the exported answers using only the particular named rules cited on each line."""
+    u = Universe("lean", tables)
+    matrix = Matrix(u)
+    assert len(matrix.profiles) == 101
+    assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
+        "Y": 108, "N": 491, "±": 225, "±†": 1, "+": 101, "+†": 4, "−": 287, "?": 197,
+    }
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
+    rules = {}
+    for item in tables.theorems:
+        for clause in u.rule(item["rule"]):
+            rules.setdefault(item["theorem"], []).append(list(map(u.number, clause)))
+
+    def replay(facts, names, conclusions):
+        cnf = [c for name in names.split(" | ") if name for c in rules[name]]
+        with Solver(bootstrap_with=cnf) as solver:
+            assumed = list(map(u.number, facts.items()))
+            assert solver.solve(assumptions=assumed)
+            for lit in conclusions.items():
+                assert not solver.solve(assumptions=[*assumed, -u.number(lit)])
+
+    out = StringIO()
+    matrix.write_csv(out)
+    out.seek(0)
+    rows = list(csv.DictReader(out))
+    assert len({(r["profile"], r["property"]) for r in rows}) == len(rows) == 1414
+    claims = {tool.joint_label(item): item for item in tables.joint}
+    for r in rows:
+        exact = dict(u.literals(r["exact"]))
+        assert exact == matrix.direct[r["profile"]]
+        name = r["property"]
+        if r["status"] in ("implied", "refuted"):
+            replay(exact, r["deduction"], {name: r["status"] == "implied"})
+        for col, sign in (("positive", True), ("negative", False)):
+            if label := r[col]:
+                assert (r[col + "_supercompact"] == "true") == claims[label].get("supercompact", False)
+                replay(matrix.direct[label], r[col + "_rules"], exact | {name: sign})
 
 
 @pytest.mark.integration

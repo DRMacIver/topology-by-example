@@ -3,6 +3,7 @@
     uv run python -m topology_by_example.universes count                  # allowed combinations
     uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
     uv run python -m topology_by_example.universes coverage               # the exact combinations, all realised?
+    uv run python -m topology_by_example.universes matrix [--csv]         # one question per profile and property
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
@@ -373,8 +374,17 @@ class Universe:
 
     @cached_property
     def realised(self) -> dict[str, Values]:
-        """The values which count as realised together."""
-        return self.models if self.level else self.closed(self.profiles)
+        """Use only claims sent to the kernel for Lean witnesses.
+
+        The numbered library models and the manuscripts' summaries can help
+        find a proof. Even a summary labelled 'lean' needs its own joint
+        statement before it can supply a witness at this level.
+        """
+        if self.level:
+            return self.models
+        keys = [item["lean"].rsplit(".", 1)[-1] for item, _ in self.tables.realised() if "lean" in item]
+        keys.extend(map(joint_label, self.tables.joint))
+        return self.closed({k: self.profiles[k] for k in keys})
 
     @cached_property
     def seen(self) -> dict[Literal, int]:
@@ -397,8 +407,8 @@ class Universe:
         common = self.witnesses(pattern)
         return list(self.realised)[(common & -common).bit_length() - 1] if common else None
 
-    def core(self, pattern: Pattern) -> str:
-        """A deletion-minimal set of rules excluding the pattern, in the table's notation."""
+    def exclusion(self, pattern: Pattern) -> tuple[Clause, ...]:
+        """A deletion-minimal set of clauses excluding the pattern."""
         clauses = sorted(self.clauses, key=lambda c: (len(c), sorted(c)))
         first = len(self.names) + 1
         with Solver(name="g4") as solver:
@@ -413,7 +423,11 @@ class Universe:
                 trial = [n for n in core if n != switch]
                 if not solver.solve(assumptions=trial):
                     core = trial
-        return " | ".join(implication(clauses[n - first]) for n in core)
+        return tuple(clauses[n - first] for n in core)
+
+    def core(self, pattern: Pattern) -> str:
+        """A deletion-minimal set of rules excluding the pattern, in the table's notation."""
+        return " | ".join(map(implication, self.exclusion(pattern)))
 
 
 # --- checks of the tables ---------------------------------------------------------------------
@@ -919,7 +933,8 @@ def table_command(universe: Universe, arguments: argparse.Namespace) -> int:
     print("| Model | " + " | ".join(universe.properties) + " |")
     print("|---|" + ":-:|" * len(universe.properties))
     for key in library:
-        proved, known = lean.close(lean.profiles[key]), universe.realised[key]
+        proved = lean.close(lean.profiles[key])
+        known = universe.models[key] if universe.level else proved
         marks = ("" if name not in known else ("✓" if known[name] else "–") + ("" if name in proved else "\\*")
                  for name in universe.properties)
         print(f"| {key} | " + " | ".join(marks) + " |")
@@ -1000,6 +1015,21 @@ def undecided_command(universe: Universe, arguments: argparse.Namespace) -> int:
     print("| | forced | both values | one value | neither |\n|---|--:|--:|--:|--:|")
     for name, numbers in undecided(universe).items():
         print(f"| {name} | " + " | ".join(map(str, numbers)) + " |")
+    return 0
+
+
+def matrix_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """show the Lean evidence for each further property in each exact profile"""
+    from .universe_matrix import Matrix
+
+    matrix = Matrix(universe)
+    if arguments.row is not None and arguments.row not in matrix.profiles:
+        print(f"unknown exact profile {arguments.row}", file=sys.stderr)
+        return 1
+    if arguments.csv:
+        matrix.write_csv(sys.stdout, arguments.row)
+    else:
+        matrix.write_table(sys.stdout, arguments.row)
     return 0
 
 
@@ -1107,11 +1137,12 @@ COMMANDS = {
     function.__name__.removesuffix("_command"): function
     for function in (
         count_command, coverage_command, table_command, models_command, remaining_command, undecided_command,
+        matrix_command,
         targets_command, unproved_command, definitions_command, implications_command, functions_command, check_command,
     )
 }
 #: the commands about the tables themselves, which have no level
-UNLEVELLED = ("coverage", "definitions", "check")
+UNLEVELLED = ("coverage", "definitions", "check", "matrix")
 
 
 def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int:
@@ -1125,6 +1156,9 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
             parsers[name].add_argument("--level", choices=LEVELS, default="paper",
                                        help="the weakest evidence used (default: %(default)s)")
     parsers["table"].set_defaults(level="ordinary")
+    parsers["matrix"].set_defaults(level="lean")
+    parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
+    parsers["matrix"].add_argument("--csv", action="store_true", help="one line per question with proof references")
     parsers["count"].add_argument("--assume", help="a comma-separated conjunction such as 'S2, ~P2'")
     parsers["targets"].add_argument("--size", type=int, default=2, help="the most literals in a target")
     parsers["targets"].add_argument("--limit", type=int, default=30)

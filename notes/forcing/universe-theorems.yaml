@@ -406,6 +406,10 @@ predicates:
 # witness. The signs of the individual conclusions are specified separately.
 projections:
   diamondStat: 'fun _ ⟨_, d, _⟩ ↦ d'
+  martinTower: 'fun _ ⟨m, c, x, h, b, t, e, o, _, n⟩ ↦ ⟨m, c, x, h, b, t, e, o, n⟩'
+  centredTower: >-
+    fun _ ⟨s, m, h, c, x, n⟩ ↦
+      ⟨s, TopologyByExample.Forcing.TowerFamily.towerNumberEqContinuumIn_of_martin m, h, c, x, n⟩
   openMartin: 'fun _ ⟨o, m, c, x, _⟩ ↦ ⟨o, m, c, x⟩'
   proper: 'fun _ ⟨p, _, m, o, c, x, _, _, _, _, _, _, t, _⟩ ↦ ⟨p, m, o, c, x, t⟩'
   random: 'fun _ ⟨v, c, m⟩ ↦ ⟨v, c, m.grouping, m.approximation, m.hitting⟩'
@@ -513,6 +517,8 @@ families:
 # Boolean values of the exact properties, e.g. X for power and O for no tree.
 # Records without a profile claim just the explicit conjunction.
 joint:
+- {theorem: TopologyByExample.Forcing.exists_ctm_nsv_ma_aleph1, also: 'MA, C2, ~X, ~BN, Hu, C, TC, O, NT', project: martinTower}
+- {theorem: TopologyByExample.Forcing.exists_ctm_st_ma_sigma_centred_nsv, also: '~O, TC, ~BN, C2, ~X, NS', project: centredTower}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_dominating_principles, profiles: [realised_sacks_noTree, realised_sacks_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X, Pa], also: 'C2, DP, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_miller_principles, profiles: [realised_miller_noTree, realised_miller_noTree_power], args: [X], also: 'C2, DP, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph2_dominating_principles, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power, realised_noPartition_uniformity_noTree, realised_noPartition_uniformity_noTree_power], args: [X, Pa], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB, SE, ~UC'}

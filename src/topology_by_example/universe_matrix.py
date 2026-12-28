@@ -1,0 +1,174 @@
+"""Single-property questions over exact profiles, with references to the checked inputs."""
+
+from __future__ import annotations
+
+import csv
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import TextIO
+
+from .universes import Clause, Literal, Universe, Values, joint_label, show, studied
+
+
+@dataclass(frozen=True)
+class Witness:
+    label: str
+    supercompact: bool = False
+
+
+@dataclass(frozen=True)
+class Answer:
+    """Either a deduction, or the two *separate* searches for simultaneous witnesses."""
+
+    forced: bool | None = None
+    positive: Witness | None = None
+    negative: Witness | None = None
+
+    @property
+    def status(self) -> str:
+        if self.forced is not None:
+            return "implied" if self.forced else "refuted"
+        if self.positive and self.negative:
+            return "independent"
+        if self.positive or self.negative:
+            return "positive only" if self.positive else "negative only"
+        return "unknown"
+
+    @property
+    def conditional(self) -> bool:
+        return any(w and w.supercompact for w in (self.positive, self.negative))
+
+    @property
+    def symbol(self) -> str:
+        code = {"implied": "Y", "refuted": "N", "independent": "±",
+                "positive only": "+", "negative only": "−", "unknown": "?"}
+        return code[self.status] + ("†" if self.conditional else "")
+
+
+@dataclass
+class Profile:
+    theorem: str
+    exact: Values
+    answers: dict[str, Answer]
+    complete: set[tuple[bool, ...]]
+
+
+class Matrix:
+    """Use only named profile and joint claims submitted to the kernel checker.
+
+    A rule may force a value on the entire row. Otherwise the same existential
+    claim must supply all exact values and the further sign, after deduction.
+    Do not mix library summaries, separate claims or possible SAT completions.
+    """
+
+    def __init__(self, universe: Universe):
+        if universe.level:
+            raise ValueError("the profile matrix requires Lean evidence")
+        self.universe = u = universe
+        self.further = studied(u, further=True)
+        # A named profile is checked with all exact values, even if the YAML
+        # uses a shorter description from which the others follow.
+        self.profiles: dict[str, Profile] = {}
+        self.direct: dict[str, Values] = {}
+        by_row = {}
+        for item, values in u.tables.realised():
+            if "lean" not in item:
+                continue
+            name = item["lean"].rsplit(".", 1)[-1]
+            exact = u.assignment(values)
+            signs = tuple(exact.values())
+            if name in self.profiles or signs in by_row:
+                raise ValueError(f"duplicate exact profile {name}")
+            self.profiles[name] = by_row[signs] = Profile(item["lean"], exact, {}, set())
+            self.direct[item["lean"]] = exact
+        self.sources: dict[Clause, str] = {}
+        for item in u.tables.theorems:
+            for clause in u.rule(item["rule"]):
+                self.sources.setdefault(clause, item["theorem"])
+
+        witnesses = [Witness(label) for label in self.direct]
+        for item in u.tables.joint:
+            label = joint_label(item)
+            if label in self.direct:
+                raise ValueError(f"duplicate claim {label}")
+            values = u.profiles[label]
+            if "profile" in item:
+                values = self.profiles[item["profile"]].exact | values
+            self.direct[label] = values
+            witnesses.append(Witness(label, item.get("supercompact", False)))
+        # A conditional construction counts only when no unconditional one suffices.
+        witnesses.sort(key=lambda w: w.supercompact)
+        closed = u.closed(self.direct)
+        found: dict[tuple[str, Literal], Witness] = {}
+        for witness in witnesses:
+            known = closed[witness.label]
+            if not all(k in known for k in u.exact):
+                continue
+            profile = by_row[tuple(known[k] for k in u.exact)]
+            for k in self.further:
+                if k in known:
+                    found.setdefault((profile.theorem, (k, known[k])), witness)
+            if all(k in known for k in self.further):
+                profile.complete.add(tuple(known[k] for k in self.further))
+
+        for profile in self.profiles.values():
+            forced = closed[profile.theorem]
+            for k in self.further:
+                if k in forced:
+                    profile.answers[k] = Answer(forced[k])
+                else:
+                    profile.answers[k] = Answer(
+                        positive=found.get((profile.theorem, (k, True))),
+                        negative=found.get((profile.theorem, (k, False))),
+                    )
+
+    def rules(self, facts: Values, conclusions: Values) -> list[str]:
+        """Named rules which, with the recorded facts, imply all the conclusions."""
+        names = {}
+        for key, sign in conclusions.items():
+            if facts.get(key) == sign:
+                continue
+            core = self.universe.exclusion((*facts.items(), (key, not sign)))
+            for clause in core:
+                names[self.sources[clause]] = None
+        return list(names)
+
+    def selected(self, name: str | None) -> Iterator[tuple[str, Profile]]:
+        if name is None:
+            yield from self.profiles.items()
+        else:
+            yield name, self.profiles[name]
+
+    def write_table(self, output: TextIO, name: str | None = None) -> None:
+        """One compact row per profile. The exact pattern uses the order in the legend."""
+        print("The exact signs are in the order " + ", ".join(self.universe.exact) + ".", file=output)
+        print("Y and N mean implied and refuted. ± means both signs have witnesses. "
+              "+ and − give the only witnessed sign. ? means neither sign has a witness. "
+              "† marks a witness requiring a supercompact cardinal.\n", file=output)
+        print("Allowed counts the assignments to all further properties consistent with the rules. "
+              "Full counts those witnessed by a single model.\n", file=output)
+        print("| Profile | Exact | " + " | ".join(self.further) + " | Allowed | Full |", file=output)
+        print("|---|---|" + ":---:|" * len(self.further) + "---:|---:|", file=output)
+        for key, p in self.selected(name):
+            signs = "".join("+" if v else "-" for v in p.exact.values())
+            answers = " | ".join(a.symbol for a in p.answers.values())
+            allowed = self.universe.count(p.exact.items(), self.further)
+            print(f"| `{key}` | `{signs}` | {answers} | {allowed} | {len(p.complete)} |", file=output)
+
+    def write_csv(self, output: TextIO, name: str | None = None) -> None:
+        """List the input proofs for all deductions, including those within witnesses."""
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(["profile", "exact", "property", "status", "deduction",
+                         "positive", "positive_supercompact", "positive_rules",
+                         "negative", "negative_supercompact", "negative_rules"])
+        for _, p in self.selected(name):
+            for key, a in p.answers.items():
+                deduction = self.rules(p.exact, {key: a.forced}) if a.forced is not None else []
+                row = [p.theorem, show(p.exact.items()), key, a.status, " | ".join(deduction)]
+                for sign, w in ((True, a.positive), (False, a.negative)):
+                    if w:
+                        rules = self.rules(self.direct[w.label], p.exact | {key: sign})
+                        row.extend([w.label, str(w.supercompact).lower(), " | ".join(rules)])
+                    else:
+                        row.extend(["", "", ""])
+                writer.writerow(row)

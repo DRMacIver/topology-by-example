@@ -355,6 +355,14 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   exact properties for which a value of another property is unknown.
 * `remaining` compares the allowed combinations with those realised by one Lean theorem and with the
   questions listed as open.
+* `matrix` gives one row per exact profile and a column for each further property.
+  Use `matrix --csv` for the full list of proof references, or add
+  `--row realised_hechler_noTree` to inspect a particular profile.
+  An implication applies throughout a profile. A witness to a sign
+  requires one simultaneous model claim, closed under the implications.
+  A dagger identifies a witness that starts with a supercompact cardinal.
+  The report uses the inputs of the `universe-profiles` and `universe-joint`
+  sections of `python -m topology_by_example.catalogue`.
 * `unproved` lists the implications which do not follow from the named Lean theorems. A rule carries the
   label `lean` in the tables if it does follow from them. Three rules on principles are left, namely
   `PF => C2`, then `C2, ~X, T => SU`, and `~NT => J`. `definitions` lists the principles without
@@ -375,30 +383,36 @@ neither is settled.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 3 | 64 | 4 | 30 |
+| L | 3 | 64 | 5 | 29 |
 | N | 37 | 26 | 27 | 11 |
 | K | 1 | 82 | 12 | 6 |
 | T | 2 | 86 | 7 | 6 |
 | A | 7 | 23 | 55 | 16 |
-| B | 0 | 0 | 49 | 52 |
+| B | 6 | 0 | 59 | 36 |
 | J | 15 | 66 | 16 | 4 |
 | V | 15 | 34 | 15 | 37 |
 | I | 0 | 68 | 6 | 27 |
-| Hp | 8 | 22 | 50 | 21 |
-| F | 1 | 35 | 54 | 11 |
-| Mp | 10 | 26 | 57 | 8 |
-| Al | 10 | 65 | 18 | 8 |
-| Tr | 38 | 2 | 47 | 14 |
+| Hp | 37 | 22 | 29 | 13 |
+| F | 45 | 35 | 18 | 3 |
+| Mp | 10 | 26 | 65 | 0 |
+| Al | 10 | 65 | 24 | 2 |
+| Tr | 38 | 2 | 54 | 7 |
 
-So 746 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
-proofs which a second reader has confirmed brings the total to 963. A combination of all 27 properties
+For 108 pairs the profile implies the property and for 491 it implies its negation.
+There are 225 pairs with witnesses on both sides without a large cardinal hypothesis.
+For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
+the positive witness uses a supercompact cardinal. That gives 824 of the 1414
+answers without this extra hypothesis and 825 including it. The table includes
+four other positive witnesses using this hypothesis for which the opposite
+witness is missing. Including draft
+proofs which a second reader has confirmed brings the total to 969. A combination of all 27 properties
 needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 104 implications
+both sides. The [audit of signed implications](universe-implications.md) lists the 98 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 939 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 931 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).
