@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.EfimovSpace.Separate
 public import TopologyByExample.Forcing.ColumnCover.Supports
+public import TopologyByExample.Forcing.EfimovSpace.Separate
 public import TopologyByExample.Forcing.EfimovTree.Refl
 import TopologyByExample.Forcing.EfimovTree.CofinalTests
 import TopologyByExample.Forcing.EfimovTree.Initials

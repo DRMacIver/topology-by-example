@@ -87,21 +87,33 @@ theorem sortedAt (hβ : β ∈ aleph2In M.carrier) : SortedAt hG hβ := by
   · exact .inl hs
   exact .inr (hc.exists_map (ground_subset hG _ aleph1In_mem))
 
-/-- All steps preserve covering of the separation matrices. -/
-theorem preservesColumns (hβ : β ∈ aleph2In M.carrier) :
+omit hB in
+/-- Countable traces and copies of avoiding orders both preserve column covers. -/
+theorem preservesColumns_of (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
+    {D : ZFSet.{u}} (hD : D ∈ M.carrier)
+    (h : CountableTraces (aleph1In M.carrier) (B.rel hβ (B.res G β)) ∨
+      ∃ X ∈ St hG (B.index_lt hβ), ∃ e ∈ St hG (B.index_lt hβ),
+        Avoid.IsCopy (Avoid.small (St hG (B.index_lt hβ)) D X) (B.rel hβ (B.res G β))
+          (aleph1In M.carrier) e) :
     PreservesColumns (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) := by
   have hi := B.index_lt hβ
   have hj := B.index_succ hβ
   have h1 := aleph1_st hG hi
-  have hX := isGenExt_succ hG hβ (hB.good hβ)
-  rcases hB.traces_or_avoiding hβ (res_gen hG hi) with ht | ⟨X, hXN, k, hk, hcp⟩
-  · exact (ordinalTraceCovers hG hβ (hB.good hβ) ht).preservesColumns
+  have hX := isGenExt_succ hG hβ hg
+  rcases h with ht | ⟨X, hXN, k, hk, hcp⟩
+  · exact (ordinalTraceCovers hG hβ hg ht).preservesColumns
       hX.subset_model ((aleph1_st hG hj).trans h1.symm)
   have hH := exists_filter_succ hG hβ
-  have hF := isAssignments_small (ground_subset hG hi S.codes.B_mem) hXN
+  have hF := isAssignments_small (ground_subset hG hi hD) hXN
   rw [← h1] at hX hH hcp
   obtain ⟨_, hX', hH'⟩ := hX.laver_copy hH hF hcp hk
   exact preservesColumns_laver hF hX' hH'
+
+/-- All steps preserve covering of the separation matrices. -/
+theorem preservesColumns (hβ : β ∈ aleph2In M.carrier) :
+    PreservesColumns (St hG (B.index_lt hβ)) (St hG (B.index_succ hβ)) :=
+  preservesColumns_of hG hβ (hB.good hβ) S.codes.B_mem
+    (hB.traces_or_avoiding hβ (res_gen hG _))
 
 /-- A ground-model eventually splitting family survives the whole iteration. -/
 theorem splittingNumberEqAleph1In (hCH : CHIn M.carrier) :

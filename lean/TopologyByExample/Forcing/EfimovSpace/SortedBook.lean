@@ -125,21 +125,35 @@ theorem cohenCentring (hB : SortedSteps S s B L Φ p) (hα : α ∈ aleph2In M.c
     (hB.lim α hα hl K hK)
   exact ⟨I, W, hc.up (subset_genericExtension _ hK.one_mem)⟩
 
+/-- The only centring to supply is that of the additional rule. -/
+theorem sort_or_centring_of (hB : SortedSteps S s B L Φ p)
+    (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (B.poset (B.index_lt hα)) K)
+    (hc : ∀ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα → ∃ I W,
+      IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W) :
+    (s ∧ FSBook.Always M B.mem B.func Φ p (apply B.f α) hα) ∨ ∃ I W,
+      IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
+  by_cases hl : IsLim α
+  · exact .inr (hB.cohenCentring hα hl hK)
+  exact (hB.succ α hα hl).imp_right fun ⟨F, hF, h⟩ ↦ hc F hF h
+
+theorem centring_avoiding (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (B.poset (B.index_lt hα)) K)
+    (hF : F ∈ fsNicePreorders M.carrier) (hc : avoiding S B F (apply B.f α) α hα) :
+    ∃ I W, IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
+  have hN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  obtain ⟨k, hk, h⟩ := hc K hK
+  exact ⟨_, _, h.isCentring (Avoid.small_mem (hN S.codes.B_mem)
+    (B.listed_mem _ hF hK)) Avoid.empty_small (fun _ h _ h' ↦ Avoid.union_small h h')
+      (hN aleph1In_mem) hk⟩
+
 /-- The stages other than the optional ones come with countable covers by directed sets. -/
 theorem sort_or_centring
     (hB : SortedSteps S s B (avoiding S) Φ p) (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
     (s ∧ FSBook.Always M B.mem B.func Φ p (apply B.f α) hα) ∨ ∃ I W,
-      IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W := by
-  have hN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  by_cases hl : IsLim α
-  · exact .inr (hB.cohenCentring hα hl hK)
-  rcases hB.succ α hα hl with hs | ⟨F, hF, hc⟩
-  · exact .inl hs
-  obtain ⟨k, hk, h⟩ := hc K hK
-  exact .inr ⟨_, _, h.isCentring (Avoid.small_mem (hN S.codes.B_mem)
-    (B.listed_mem _ hF hK)) Avoid.empty_small (fun _ h _ h' ↦ Avoid.union_small h h')
-      (hN aleph1In_mem) hk⟩
+      IsCentring (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) I W :=
+  hB.sort_or_centring_of hα hK fun _ ↦ centring_avoiding hα hK
 
 end SortedSteps
 
