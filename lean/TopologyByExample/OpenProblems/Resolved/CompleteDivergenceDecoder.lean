@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceStable
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Cardinals.Unions
 
 /-!
 # Ground coding of the tests at each countable height

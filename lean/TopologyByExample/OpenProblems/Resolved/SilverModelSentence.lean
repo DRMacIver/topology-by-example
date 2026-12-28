@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.Principles.SparseAgreement
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A sentence excluding P-points
@@ -41,7 +42,7 @@ private theorem point_def :
   have h₄ := PureFormula.all
     ((subset 0 2).imp ((mem 0 1).or (bex 1 (ball 0 (mem 0 2).not)))).toPureFormula
   have h₅ := PureFormula.all ((subset 0 1).toPureFormula.imp
-    ((SparseAgreementIn.hasInjection_def 0 2).imp
+    ((PureFormula.hasInjectionIn 0 2).imp
       (bex 1 (ball 1 (bex 4 (ball 2 ((mem 1 0).imp (mem 0 2)))))).toPureFormula))
   exact h₁.and (h₂.and (h₃.and (h₄.and h₅)))
 

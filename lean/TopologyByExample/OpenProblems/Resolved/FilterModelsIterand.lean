@@ -9,8 +9,10 @@ public import TopologyByExample.OpenProblems.Resolved.FilterModelsPreserve
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Boolean.Label.Choice
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
 import all TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Cardinals.FiniteSequences
 
 /-!
 # The forcing with big families and promises as an iterand
@@ -30,7 +32,7 @@ universe u
 
 namespace TopologyByExample.OpenProblems.Resolved.AlmostDisjointness
 
-open Forcing Forcing.FilterMiller Forcing.TransitiveModel Forcing.TreePoset
+open Forcing Forcing.FilterMiller Forcing.TransitiveModel Forcing.TreePoset Forcing.Iterand
   Forcing.ProperIteration
 
 /-- The formula of the order gives the order of the forcing in each model. -/
@@ -55,7 +57,8 @@ def condN (P : ZFSet.{u}) : ZFSet.{u} :=
 variable {M} {P le τ z : ZFSet.{u}}
 
 /-- The set of names for codes of pairs is in the model. -/
-theorem pairsN_mem (hP : P ∈ M) : pairsN M P ∈ M := powN_mem hP (checkN_mem finSeqs_omega_mem)
+theorem pairsN_mem (hP : P ∈ M) : pairsN M P ∈ M :=
+  powN_mem hP (checkN_mem (finSeqs_mem_of_mem omega_mem))
 
 /-- The set of names for families is in the model. -/
 theorem familiesN_mem (hP : P ∈ M) : familiesN M P ∈ M :=
@@ -68,7 +71,7 @@ theorem condN_mem (hP : P ∈ M) : condN M P ∈ M :=
 /-- The set of names for conditions is definable from the forcing. -/
 theorem definable_condN : Definable2 M (fun P y ↦ y = condN M P) := by
   have hP : DefTerm M (fun ρ ↦ ρ 0) := .var 0
-  have h1 := defTerm_powN hP (.const (checkN_mem (M := M) finSeqs_omega_mem))
+  have h1 := defTerm_powN hP (.const (checkN_mem (M := M) (finSeqs_mem_of_mem omega_mem)))
   have h2 := defTerm_powN hP (defTerm_powN hP (.const (checkN_mem (M := M) omega_mem)))
   have h3 := defTerm_pairN h1 (defTerm_pairN
     (.const (checkN_mem (M := M) (singleton_mem con_mem))) h2)
@@ -81,7 +84,8 @@ theorem isName_familiesN (hP : P ∈ M) (h0 : ∅ ∈ P) (hτ : τ ∈ familiesN
 
 /-- The elements of `condN` are names. -/
 theorem isName_condN (hP : P ∈ M) (h0 : ∅ ∈ P) (hτ : τ ∈ condN M P) : IsName P τ :=
-  isName_pairN h0 (fun _ ↦ isName_powN hP (checkN_mem finSeqs_omega_mem) fun _ ↦ isName_checkN h0)
+  isName_pairN h0 (fun _ ↦ isName_powN hP (checkN_mem (finSeqs_mem_of_mem omega_mem))
+    fun _ ↦ isName_checkN h0)
     (fun _ ↦ isName_pairN h0 (fun _ ↦ isName_checkN h0) fun _ ↦ isName_familiesN hP h0) hτ
 
 /-- The names occurring in the statement `σ ≤ τ`. -/
@@ -203,7 +207,7 @@ theorem exists_condN {σ : ZFSet.{u}} (hσ : σ ∈ M.carrier) (hσn : IsName P.
   have hsnd : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ a u, ρ 1 = ZFSet.pair a u ∧
       ∃ c F, u = ZFSet.pair c F ∧ ρ 0 ∈ F) :=
     .bex_pair 1 (.bex_pair 0 (PureDelta0.mem 4 0))
-  have hS := checkN_mem (M := M.carrier) finSeqs_omega_mem
+  have hS := checkN_mem (M := M.carrier) (finSeqs_mem_of_mem omega_mem)
   have hW := checkN_mem (M := M.carrier) omega_mem
   have hR := powN_mem (M := M.carrier) P.P_mem hW
   have hRn := fun τ ↦ isName_powN (M := M.carrier) (τ := τ) P.P_mem hW fun _ ↦ isName_checkN h0P
@@ -328,7 +332,7 @@ theorem stageOne_mem {M : Set ZFSet.{u}} [TransitiveModel M] : stageOne.{u} ∈ 
 /-- The name of the largest condition is in the set of names. -/
 theorem stageOne_mem_condN {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}} (hP : P ∈ M)
     (h0 : ∅ ∈ P) : stageOne.{u} ∈ condN M P := by
-  refine mem_pairN.mpr ⟨_, (mem_powN hP (checkN_mem finSeqs_omega_mem)).mpr
+  refine mem_pairN.mpr ⟨_, (mem_powN hP (checkN_mem (finSeqs_mem_of_mem omega_mem))).mpr
     ⟨check_mem (empty_mem M) realP_top.cd, fun z hz ↦ ?_⟩, _, mem_pairN.mpr ⟨_, mem_checkN.mpr
       ⟨con, ZFSet.mem_singleton.mpr rfl, rfl⟩, ∅, (mem_powN hP (powN_mem hP
         (checkN_mem omega_mem))).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩, rfl⟩, rfl⟩

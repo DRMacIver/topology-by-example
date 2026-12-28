@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.NoNewReals.Chain
+import TopologyByExample.Forcing.Cardinals.Unions
 
 /-!
 # Antichains of approximations

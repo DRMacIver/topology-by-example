@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceRows
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Splitting every infinite set of natural rows
@@ -118,7 +119,7 @@ theorem rejects (hr : W.Branch r) (hy : Y ∈ W.N.carrier) (hs : Y ⊆ ZFSet.ome
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨E, hen, -, hef, he⟩ := W.low_set h hp
   have heo : E ⊆ W.O := fun j hj ↦ (ZFSet.mem_inter.mp ((he j).mp hj).1).2
-  have he' := CohenSymmetry.IsFiniteIn.finite hef
+  have he' := IsFiniteIn.finite hef
   obtain ⟨n, hn⟩ := W.together (a := a) (b := b) ht he' heo
   obtain ⟨t, ht'⟩ := bound_list (W.list p (W.L a (W.cut N)) (W.cut N))
   let s := max l (max t n)

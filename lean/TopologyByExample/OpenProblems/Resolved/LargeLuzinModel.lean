@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CohenPairs.Pairs
 public import TopologyByExample.Forcing.Certificates.Basic
-public import TopologyByExample.Forcing.Principles.SparseAgreement
 import TopologyByExample.Forcing.CohenPairs.Meeting
-import all TopologyByExample.Forcing.CohenPairs.Syntax
+import TopologyByExample.Forcing.FormulaMeta.Lib
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # More than ℵ₁ Cohen reals meeting dense relations on pairs
@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CohenPairs
 
-open PureDelta0 SparseAgreementIn CichonSyntax TransitiveModel CohenSymmetry
+open TransitiveModel FormulaMeta CohenSymmetry
 
 /-- An array of binary sequences whose index set does not inject into ω₁, such that every dense
 relation on pairs of finite strings is met by all pairs of distinct rows outside a countable
@@ -39,21 +39,12 @@ def LargeIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
     ∀ R ∈ M, DenseRelation rndBinSeqs R →
       ∃ C ∈ M, HasInjectionIn M C ZFSet.omega ∧ AllPairs ZFSet.omega I rndBinSeqs R E C
 
-private def LargeStatement : Body := fun M w κ _ S ↦
-  ∃ I ∈ M, ¬HasInjectionIn M I κ ∧ ∃ E ∈ M, Valid w I E ∧ ∀ R ∈ M, DenseRelation S R →
-    ∃ C ∈ M, HasInjectionIn M C w ∧ AllPairs w I S R E C
-
-private theorem largeStatement_def : Expressible LargeStatement :=
-  PureFormula.ex ((hasInjection_def 0 4).not.and
-    (PureFormula.ex ((valid_def 6 1 0).toPureFormula.and
-      (PureFormula.all ((dense_def 3 0).toPureFormula.imp
-        (PureFormula.ex ((hasInjection_def 0 8).and
-          (allPairs_def 8 3 4 1 2 0).toPureFormula)))))))
-
 /-- A sentence expressing the existence of the large array in every transitive model. -/
 theorem exists_large_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ LargeIn M) :=
-  closed largeStatement_def LargeIn (fun _ ↦ Iff.rfl)
+  HasSentence.of_uniform (by
+    unfold LargeIn Valid DenseRelation AllPairs Hit Writes Bit
+    uform_auto)
 
 /-- Adding ℵ₂ Cohen reals gives an array with more than ℵ₁ rows. -/
 theorem exists_large_model : ∃ N : CTM.{u}, LargeIn N.carrier := by

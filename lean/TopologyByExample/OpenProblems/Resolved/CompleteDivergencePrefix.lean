@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceDecide
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceReflect
 import TopologyByExample.Forcing.Submodels.Elementary
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Simultaneous prefix decisions in a reflected condition
@@ -46,7 +47,7 @@ theorem in_hull (h : Hull (B.poset B.index_top) N) (hp : p ∈ (B.poset B.index_
     rw [apply_eq_of_mem hf ha] at hy
     exact elemSubmodel_pair_mem ht hr hw he.2.2 hx (ZFSet.mem_inter.mp hy).1
   · have hfin : Set.Finite {x | x ∈ p} := by
-      refine ((CohenSymmetry.IsFiniteIn.finite hd).image (fun x ↦ ZFSet.pair x (apply p x))).subset ?_
+      refine ((IsFiniteIn.finite hd).image (fun x ↦ ZFSet.pair x (apply p x))).subset ?_
       intro y hy
       obtain ⟨x, -, z, -, rfl⟩ := ZFSet.mem_prod.mp (hs hy)
       exact ⟨x, mem_dom.mpr ⟨z, hy⟩, congrArg (ZFSet.pair x) (apply_eq_of_mem hf hy)⟩

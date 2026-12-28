@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.TreePoset.Stage
+import TopologyByExample.Forcing.Cardinals.FiniteSequences
 
 /-!
 # Meeting all almost disjoint families in the iteration
@@ -35,7 +36,7 @@ universe u
 
 namespace TopologyByExample.OpenProblems.Resolved.AlmostDisjointness
 
-open Forcing Forcing.FilterMiller Forcing.TransitiveModel Forcing.TreePoset
+open Forcing Forcing.FilterMiller Forcing.TransitiveModel Forcing.TreePoset Forcing.Iterand
   Forcing.ProperIteration
 
 /-! ### Conditions with an almost disjoint promise -/
@@ -89,7 +90,7 @@ theorem condN_mono {M : Set ZFSet.{u}} [TransitiveModel M] {P P' τ : ZFSet.{u}}
     refine (mem_powN hP' hC').mpr ⟨hx, fun z hz ↦ ?_⟩
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hx' hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hs ha, h hb⟩
-  have h1 := checkN_mem (M := M) finSeqs_omega_mem
+  have h1 := checkN_mem (M := M) (finSeqs_mem_of_mem omega_mem)
   have h2 := checkN_mem (M := M) omega_mem
   obtain ⟨σ, hσ, ρ, hρ, rfl⟩ := mem_pairN.mp hτ
   obtain ⟨σ', hσ', ρ', hρ', rfl⟩ := mem_pairN.mp hρ

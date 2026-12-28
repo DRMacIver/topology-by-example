@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.ProductMeasuresSlots
 public import TopologyByExample.OpenProblems.Resolved.FanReflect
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Finite control in a Cohen extension
@@ -257,7 +258,7 @@ theorem controlledIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting
         exists_stable hk h hkl hDec hΛ hΛM n hx hq (hle.mp hqp).2.2
       exact ⟨r, hr, hle.mpr ⟨hr, hq, hqr⟩, E, (mem_finSets hl).mpr ⟨hE, hEl, hEf⟩, m, hm, hs⟩)
     have hEN := hsub (ht hW hE)
-    exact ⟨E, hEN, m, hm, finite_in hEN (IsFiniteIn.finite ((mem_finSets hl).mp hE).2.2),
+    exact ⟨E, hEN, m, hm, isFiniteIn_of_finite hEN (IsFiniteIn.finite ((mem_finSets hl).mp hE).2.2),
       hR.mpr ⟨⟨hx, hkω, hE, hm⟩, r, hr, hs⟩⟩
   -- two points
   intro x hx y hy k hkω l hlω E _ E' _ m hm m' hm' h1 h2 hml t htN' htl hti htk a haN hat
@@ -269,10 +270,10 @@ theorem controlledIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting
   obtain ⟨m', rfl⟩ := mem_omega_iff.mp hm'
   obtain ⟨hfin, hcard⟩ := (hasInjectionIn_zfNat htN').mp hti
   have hmt {i : ZFSet.{u}} : i ∈ hfin.toFinset ↔ i ∈ t := hfin.mem_toFinset
-  obtain ⟨t₁, ht₁, _, ht₁s⟩ := realise_finite (M := M.carrier) (s := {i | i ∈ t ∧ i ∈ a})
-    (hfin.subset fun i hi ↦ hi.1) fun i hi ↦ ht hl (htl hi.1)
-  obtain ⟨t₀, ht₀, _, ht₀s⟩ := realise_finite (M := M.carrier) (s := {i | i ∈ t ∧ i ∉ a})
-    (hfin.subset fun i hi ↦ hi.1) fun i hi ↦ ht hl (htl hi.1)
+  obtain ⟨t₁, ht₁, _, ht₁s⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
+    (K := {i | i ∈ t ∧ i ∈ a}) (hfin.subset fun i hi ↦ hi.1) fun i hi ↦ ht hl (htl hi.1)
+  obtain ⟨t₀, ht₀, _, ht₀s⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
+    (K := {i | i ∈ t ∧ i ∉ a}) (hfin.subset fun i hi ↦ hi.1) fun i hi ↦ ht hl (htl hi.1)
   let b (i : ZFSet.{u}) : ZFSet.{u} := if i ∈ a then zfNat 1 else zfNat 0
   let V (t' : ZFSet.{u}) (c : ℕ) (q S : ZFSet.{u}) : Prop := ∀ i ∈ t', i ∈ S ∧ ∃ ξ ∈ κ,
     Slot Λ S i ξ ∧ ZFSet.pair (ZFSet.pair ξ (zfNat 0)) (zfNat c) ∈ q
@@ -307,7 +308,7 @@ theorem controlledIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting
       (hG.subset hgG') (hgs' (by simp)) (hgs' (by simp)) (zfNat_subset_iff.mp hml)
       (t := hfin.toFinset) (fun i hi ↦ htl (hmt.mp hi))
       (by rwa [← Set.ncard_eq_toFinset_card _ hfin]) (fun c hct hcE ↦ by
-        obtain ⟨c', hc', _, hcs⟩ := realise_finite (M := N) (s := (c : Set ZFSet.{u}))
+        obtain ⟨c', hc', _, hcs⟩ := exists_isFiniteIn_of_finite (M := N) (K := (c : Set ZFSet.{u}))
           c.finite_toSet fun i hi ↦ htN htN' (hmt.mp (hct hi))
         have hsame : Same c' c := hcs
         exact (hsame.inj hc').mp (htk c' hc' (fun i hi ↦ hmt.mp (hct ((hsame i).mp hi)))

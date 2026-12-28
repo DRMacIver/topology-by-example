@@ -7,6 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsFamilies
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.Preservation.SouslinProduct
+import TopologyByExample.Forcing.Preservation.SigmaCentred
+import TopologyByExample.Forcing.Souslin.Poset
 
 /-!
 # A common model for maximal traces, separation and a Souslin tree
@@ -74,8 +78,8 @@ theorem model : ∃ V : CTM.{u}, Joint V.carrier ∧ ExistsBinarySouslinTreeIn V
   let : TransitiveModel (genericExtension M.carrier P.P G) := V.model
   have h1 := ccc_aleph1In_eq M P hccc hG
   obtain ⟨hw, hmax⟩ := Crossing.create hG hc he hb ht hp hrow ho hx hm htr h1
-  have hst' := b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hs hst
-    (b3_prod_hasCCC_of_sigmaCentred P _ hσ (b3SouslinTreePoset_hasCCC S hs hst)) hG
+  have hst' := prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hs hst
+    (prod_hasCCC_of_sigmaCentred P _ hσ (souslinTreePoset_hasCCC S hs hst)) hG
   refine ⟨V, ⟨T, subset_genericExtension P hG.one_mem ht, ?_, ?_,
     split hG hccc hc he hb hw hma hch ha hA ht hsc hm⟩, S,
     subset_genericExtension P hG.one_mem hs, hst'⟩

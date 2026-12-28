@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.ProductMeasuresFinite
 public import TopologyByExample.OpenProblems.Resolved.FanChain
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Bounded decisions off a small set
@@ -157,7 +158,7 @@ theorem exists_good {I lam p₀ S x p : ZFSet.{u}} (hD : Deciding M hk D I lam p
       exact hΛ.inj hi hj
     · rintro i ⟨_, ξ, hi, b, hb⟩
       exact ⟨_, hb, ξ, hi, b, rfl⟩
-  obtain ⟨E, hE, hEf, hEs⟩ := realise_finite (M := M) hs
+  obtain ⟨E, hE, hEf, hEs⟩ := exists_isFiniteIn_of_finite (M := M) hs
     (fun i hi ↦ trans (trans hI hS) hi.1)
   refine ⟨r.val, r.mem, r.le, r.on, E, hE, hEf, fun i hi ↦ ((hEs i).mp hi).1,
     _, zfNat_mem_omega (max v B.card), fun t ht ho c₁ hc₁ c₂ hc₂ h₁ h₂ hcov ↦ ?_⟩

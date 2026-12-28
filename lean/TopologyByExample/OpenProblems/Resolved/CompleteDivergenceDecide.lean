@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Square.Bound
 import Mathlib.Data.Finset.Max
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Making finitely supported conditions decide their earlier data
@@ -106,7 +107,7 @@ theorem describe (hg : IsGeneric (B.poset B.index_top) G) {E : Set ZFSet.{u}}
     induction α using ZFSet.inductionOn generalizing p with
     | h α ih =>
       by_cases hn : (bad p).Nonempty
-      · have hf : (bad p).Finite := (CohenSymmetry.IsFiniteIn.finite
+      · have hf : (bad p).Finite := (IsFiniteIn.finite
           ((mem_fsDomain aleph2In_mem).mp (hg.subset hp)).2.2.2).subset (fun _ h ↦ h.1)
         obtain ⟨i, hi, hmax⟩ := Finset.exists_max_image hf.toFinset ZFSet.rank
           (by simpa using hn)

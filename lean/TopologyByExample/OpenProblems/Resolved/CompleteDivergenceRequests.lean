@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceAmalgamate
 public import TopologyByExample.Forcing.Square.Bound
+import TopologyByExample.Forcing.Cardinals.Unions
 
 /-!
 # Finitely many decisions and sufficiently large hulls

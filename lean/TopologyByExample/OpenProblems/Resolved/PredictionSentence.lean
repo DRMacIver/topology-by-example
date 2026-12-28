@@ -7,8 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.PredictionModel
 public import TopologyByExample.Forcing.Boolean.Label.Choice
-public import TopologyByExample.Forcing.Principles.SparseAgreement
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.FormulaMeta.Lib
+import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Consistency of few predictors of binary sequences
@@ -27,35 +29,15 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallPrediction
 
-open PureDelta0 SparseAgreementIn MillerSyntax
-
-private theorem one_def (w x i : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ OneAt (ρ w) (ρ x) (ρ i)) :=
-  bex w ((pair_mem (i + 1) 0 (x + 1)).and (bex (w + 1) (mem 0 1)))
-
-private theorem binary_def (w x : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ BinaryAt (ρ w) (ρ x)) :=
-  ball w (ball (w + 1) ((pair_mem 1 0 (x + 2)).imp (ball 0 (ball (w + 3) (mem 0 1).not))))
-
-private theorem predicts_def (w D P x : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ PredictsAt (ρ w) (ρ D) (ρ P) (ρ x)) :=
-  ball D ((one_def (w + 1) (x + 1) 0).iff
-    (bex (P + 1) ((isFunc 1 (w + 2) 0).and (subset 0 (x + 2)))))
-
-private def Few : Body.{0} := fun T w κ _ W _ _ ↦
-  ∃ A ∈ T, ∃ B ∈ T, HasInjectionIn T A κ ∧ HasInjectionIn T B κ ∧ (∀ D ∈ A, InfiniteAt w D) ∧
-    ∀ x ∈ W, BinaryAt w x → ∃ D ∈ A, ∃ P ∈ B, PredictsAt w D P x
-
-private theorem few_def : Expressible Few :=
-  PureFormula.ex (PureFormula.ex ((hasInjection_def 1 6).and ((hasInjection_def 0 6).and
-    ((ball 1 (infinite_def 8 0)).toPureFormula.and
-      (ball 4 ((binary_def 8 0).imp (bex 2 (bex 2 (predicts_def 10 1 0 2))))).toPureFormula))))
+open FormulaMeta TransitiveModel
 
 /-- A closed sentence saying in any transitive model that there are few predictors of binary
 sequences. -/
 public theorem exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ FewPredictorsIn M) :=
-  MillerSyntax.closed few_def FewPredictorsIn (fun _ ↦ Iff.rfl)
+  HasSentence.of_uniform (by
+    unfold FewPredictorsIn BinaryAt PredictsAt OneAt
+    uform_auto)
 
 /-- There are few predictors of binary sequences, and the bounding number is not `ℵ₁`. -/
 @[expose] public def FewBinaryPredictors : Prop :=

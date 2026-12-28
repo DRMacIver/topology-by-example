@@ -16,6 +16,10 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.OpenProblems.Resolved.ChainSpace
 import TopologyByExample.OpenProblems.Resolved.ChainGeneric
 import TopologyByExample.OpenProblems.Resolved.CohenCovering
+import TopologyByExample.Forcing.FormulaMeta.Tactic
+import TopologyByExample.Forcing.FormulaMeta.Lib
+import TopologyByExample.Forcing.Principles.Sentences
+import TopologyByExample.Forcing.Principles.Meagre
 
 /-!
 # A long increasing sequence modulo finite sets and a large covering number
@@ -36,7 +40,7 @@ open Cardinal
 
 namespace TopologyByExample.Forcing.LongChain
 
-open TransitiveModel PureDelta0 CichonSyntax SparseAgreementIn CardinalCharacteristics
+open TransitiveModel FormulaMeta CardinalCharacteristics
 
 /-- The hypothesis in a model. -/
 def HypothesisIn (M : Set ZFSet.{0}) [TransitiveModel M] : Prop :=
@@ -69,72 +73,16 @@ theorem exists_model : ∃ M : CTM.{0}, HypothesisIn M.carrier := by
 
 private abbrev Z := ZFSet.{0}
 
-private def Inner (M : Set Z) (w κ : Z) : Prop :=
-  ∃ b ∈ M, b = zfNat 2 ∧ ∃ C ∈ M, (∀ f ∈ M, f ∈ C ↔ ZFSet.IsFunc w b f) ∧
-    ∃ S ∈ M, (∀ s ∈ M, s ∈ S ↔ ∃ n ∈ w, ZFSet.IsFunc n b s) ∧
-      (∃ X ∈ M, ∀ α ∈ κ, ∀ β ∈ α, (∃ n ∈ w, ∀ m ∈ w, m ∉ n → ZFSet.pair β m ∈ X →
-        ZFSet.pair α m ∈ X) ∧ ∀ n ∈ w, ∃ m ∈ w, m ∉ n ∧ ZFSet.pair α m ∈ X ∧ ZFSet.pair β m ∉ X) ∧
-      ¬Covering M w κ C S
-
-private theorem inner_def : PureFormula fun M ρ ↦ Inner M (ρ 1) (ρ 0) := by
-  have hX : PureFormula fun (M : Set Z) ρ ↦ ∃ X ∈ M, ∀ α ∈ ρ 3, ∀ β ∈ α,
-      (∃ n ∈ ρ 4, ∀ m ∈ ρ 4, m ∉ n → ZFSet.pair β m ∈ X → ZFSet.pair α m ∈ X) ∧
-        ∀ n ∈ ρ 4, ∃ m ∈ ρ 4, m ∉ n ∧ ZFSet.pair α m ∈ X ∧ ZFSet.pair β m ∉ X :=
-    PureFormula.ex (ball 4 (ball 0 ((bex 7 (ball 8 ((mem 0 1).not.imp
-      ((pair_mem 2 0 4).imp (pair_mem 3 0 4))))).and (ball 7 (bex 8 ((mem 0 1).not.and
-        ((pair_mem 3 0 4).and (pair_mem 2 0 4).not))))))).toPureFormula
-  have hS := (PureFormula.all ((mem 0 1).iff (bex 5 (isFunc 0 4 1))).toPureFormula).and
-    (hX.and (show PureFormula _ from covering_def).not)
-  have hC := (PureFormula.all ((mem 0 1).iff (isFunc 4 2 0)).toPureFormula).and (PureFormula.ex hS)
-  exact PureFormula.ex ((isNat 2 0).toPureFormula.and (PureFormula.ex hC))
-
-private theorem inner_iff (M : Set Z) [TransitiveModel M] :
-    Inner M ZFSet.omega (alephOmegaIn M) ↔ HypothesisIn M := by
-  have hw : ZFSet.omega ∈ M := omega_mem
-  constructor
-  · rintro ⟨_, _, rfl, C, hc, ec, S, hs, es, h⟩
-    have eC : C = cantorRealsIn M := by
-      ext x
-      rw [mem_cantorRealsIn]
-      exact ⟨fun hx ↦ ⟨trans hc hx, (ec _ (trans hc hx)).mp hx⟩,
-        fun ⟨hx, hf⟩ ↦ (ec _ hx).mpr hf⟩
-    have eS : S = rndBinSeqs := by
-      ext x
-      exact ⟨fun hx ↦ mem_finSeqs.mpr ((es _ (trans hs hx)).mp hx),
-        fun hx ↦ (es _ (trans rndBinSeqs_mem hx)).mpr (mem_finSeqs.mp hx)⟩
-    rw [eC, eS] at h
-    exact h
-  · intro h
-    exact ⟨_, trans hw (zfNat_mem_omega 2), rfl, _, cantorRealsIn_mem,
-      fun _ hx ↦ by rw [mem_cantorRealsIn, and_iff_right hx],
-      _, rndBinSeqs_mem, fun _ _ ↦ mem_finSeqs, h⟩
+/-- The set of points of the Cantor space is a uniform term. -/
+private theorem term_cantorRealsIn : CaptureFormula.Term.{0} fun V _ _ ↦ cantorRealsIn V := by
+  unfold cantorRealsIn
+  uform_auto
 
 theorem exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ HypothesisIn M) := by
-  obtain ⟨φ, hφ⟩ := inner_def.exists_formula
-  let ψ : ZFFormula := .ex (.and (.isOmega 0) (.ex (.and (.isAlephOmegaF 1 0) φ)))
-  refine ⟨_, isSentence_closeAll ψ, fun M _ ↦ ?_⟩
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega ∈ M := omega_mem
-  refine realize_closeAll (nonempty (M := M)) ψ.freeBound ψ (HypothesisIn M) (fun ρ hρ ↦ ?_)
-    (fun _ ↦ ∅) (fun _ ↦ empty_mem M)
-  have hcons {ρ : ℕ → Z} (hρ : ∀ i, ρ i ∈ M) {x : Z} (hx : x ∈ M) (i : ℕ) : envCons x ρ i ∈ M := by
-    cases i
-    · exact hx
-    · exact hρ _
-  constructor
-  · rintro ⟨w, hwM, hΩ, a, haM, ha, h⟩
-    rw [realize_isOmega_iff hT hwM] at hΩ
-    simp only [envCons_zero] at hΩ
-    subst hΩ
-    rw [realize_isAlephOmegaF rfl haM] at ha
-    simp only [envCons_zero] at ha
-    subst ha
-    exact (inner_iff M).mp ((hφ M trans _ (hcons (hcons hρ hwM) haM)).mp h)
-  · intro h
-    exact ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl, alephOmegaIn M, alephOmegaIn_mem,
-      (realize_isAlephOmegaF rfl alephOmegaIn_mem).mpr rfl,
-      (hφ M trans _ (hcons (hcons hρ hW) alephOmegaIn_mem)).mpr ((inner_iff M).mpr h)⟩
+    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ HypothesisIn M) :=
+  HasSentence.of_uniform (by
+    unfold HypothesisIn IsChainOn CoveredBy IsNowhereDenseTree InTreeBody
+    uform_auto [term_cantorRealsIn])
 
 /-! ### The meaning of the sentence -/
 

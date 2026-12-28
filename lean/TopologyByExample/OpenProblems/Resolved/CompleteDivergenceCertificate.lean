@@ -6,6 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceInterpret
+public import TopologyByExample.Forcing.Certificates.Basic
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Consistency of the internal principle
@@ -97,7 +99,7 @@ theorem chart_local (hr : W.Branch r) : W.chart.Local r := by
   intro j hj i hi
   have hi' := isOrdinal_aleph1In.isTransitive _ hj hi
   obtain ⟨E, he, n, hn⟩ := W.near hr hj hi
-  obtain ⟨F, hm, hf, ha⟩ := CohenSymmetry.realise_finite E.finite_toSet (M := W.N.carrier)
+  obtain ⟨F, hm, hf, ha⟩ := exists_isFiniteIn_of_finite E.finite_toSet (M := W.N.carrier)
     (fun l hl ↦ trans (trans W.height_mem hi') (he l hl))
   have hs : F ⊆ i := fun l hl ↦ he l ((ha l).mp hl)
   refine ⟨F, (mem_finSubsetsIn W.height_mem).mpr

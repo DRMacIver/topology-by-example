@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Proper.GenericSubmodel
 public import TopologyByExample.Forcing.Submodels.BoundedSeparation
 public import TopologyByExample.Forcing.Submodels.Elementary
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Reflecting finite requests inside the generic filter
@@ -164,11 +165,11 @@ theorem Hull.support (h : Hull P N) {p α β : ZFSet.{u}} (ha : α ∈ V)
     β ∈ N ∧ apply p β ∈ N ∩ aleph1In V := by
   obtain ⟨hm, hs, hf, hd⟩ := (mem_fsDomain ha).mp hp
   have hfin : Set.Finite {x | x ∈ p} := by
-    refine ((CohenSymmetry.IsFiniteIn.finite hd).image (fun x ↦ ZFSet.pair x (apply p x))).subset ?_
+    refine ((IsFiniteIn.finite hd).image (fun x ↦ ZFSet.pair x (apply p x))).subset ?_
     intro y hy
     obtain ⟨x, -, z, -, rfl⟩ := ZFSet.mem_prod.mp (hs hy)
     exact ⟨x, mem_dom.mpr ⟨z, hy⟩, congrArg (ZFSet.pair x) (apply_eq_of_mem hf hy)⟩
-  have hsub := h.small hn (isCountableIn_of_isFiniteIn hm (CohenSymmetry.finite_in hm hfin))
+  have hsub := h.small hn (isCountableIn_of_isFiniteIn hm (isFiniteIn_of_finite hm hfin))
   obtain ⟨θ, ht, hr, -, he⟩ := h.model
   have hpair := pair_apply_mem hf hb
   obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem ht hr he.2.2 (hsub hpair)

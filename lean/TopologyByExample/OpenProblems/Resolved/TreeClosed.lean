@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TreePoset
 public import TopologyByExample.Forcing.Boolean.Label.Choice
 public import TopologyByExample.Forcing.Preservation.Closed
+import TopologyByExample.Forcing.Cardinals.Unions
 import TopologyByExample.Forcing.NoNewReals.Chain
 
 /-!
@@ -34,15 +35,17 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 /-- The union of a countable set of countable ordinals is a countable ordinal. -/
 theorem sUnion_mem_aleph1In {S : ZFSet.{u}} (hS : S ∈ M) (hs : S ⊆ aleph1In M)
     (hc : IsCountableIn M S) : ZFSet.sUnion S ∈ aleph1In M := by
-  obtain ⟨γ, hγ, hb⟩ := exists_mem_aleph1In_forall_mem_of_isCountableIn hS hs hc
+  have h1 := aleph1In_mem (M := M)
+  have hu := TransitiveModel.sUnion_mem hS
   have ho : ZFSet.IsOrdinal (ZFSet.sUnion S) :=
     isOrdinal_sUnion fun α hα ↦ isOrdinal_aleph1In.mem (hs hα)
-  have hγo := isOrdinal_aleph1In.mem hγ
-  rcases ZFSet.IsOrdinal.mem_trichotomous ho hγo with h | h | h
-  · exact isOrdinal_aleph1In.isTransitive _ hγ h
-  · exact h ▸ hγ
-  · obtain ⟨α, hα, hγα⟩ := ZFSet.mem_sUnion.mp h
-    exact (ZFSet.mem_asymm hγα (hb α hα)).elim
+  have huc : IsCountableIn M (ZFSet.sUnion S) :=
+    isCountableIn_sUnion_of_isCountableIn hS hc fun α hα ↦ isCountableIn_of_mem_aleph1In (hs hα)
+  rcases ZFSet.IsOrdinal.mem_trichotomous ho (isOrdinal_aleph1In (M := M)) with h | h | h
+  · exact h
+  · exact (not_isCountableIn_aleph1In (h ▸ huc)).elim
+  · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset h1 hu
+      (fun _ hz ↦ ho.isTransitive.mem_trans hz h) huc)).elim
 
 /-- A descending sequence of conditions has a lower bound without new indices. -/
 theorem exists_limit (hκ : κ ∈ M) (h0 : ∅ ∈ κ) {f : ZFSet.{u}} (hf : f ∈ M)

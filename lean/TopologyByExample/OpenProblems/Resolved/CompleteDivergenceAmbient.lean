@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergencePrinciple
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceCompact
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Interpreting the table in the universe
@@ -95,7 +96,7 @@ theorem of_nat (hx : x ∈ U.D.w) : ∃ n, zfNat n = x := by
 theorem finite_iff (hs : s ⊆ U.D.O) : s ∈ U.D.F ↔ s.toSet.Finite := by
   have h := U.laws.1.2.2.2.2 s (U.inside s)
   rw [U.laws.1.1, U.full, Dow.finite_iff, and_iff_right hs] at h
-  exact h.trans ⟨CohenSymmetry.IsFiniteIn.finite, CohenSymmetry.finite_in (Set.mem_univ _)⟩
+  exact h.trans ⟨IsFiniteIn.finite, isFiniteIn_of_finite (Set.mem_univ _)⟩
 
 /-- The set of true bits of a branch. -/
 def code (r : Branch) := ZFSet.sep (fun x ↦ ∃ i, level i = x ∧ r.bit i = true)

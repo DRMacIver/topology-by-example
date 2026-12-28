@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.ProductMeasuresDecide
 public import TopologyByExample.OpenProblems.Resolved.FanStable
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Stable bounds on a normal ultrafilter
@@ -158,7 +159,7 @@ theorem exists_stable (h : Setting M κ lam U) (hkl : κ ⊆ lam)
     obtain ⟨r, hr, hpr, hro, E, hE, hf, hES, hc⟩ :=
       exists_good hk hD hΛ hS h.small_mem hx hp hp₀ hSp k
     have hrM := ht hP hr
-    exact ⟨r, hrM, finite_in hrM (finite_bits hk hr),
+    exact ⟨r, hrM, isFiniteIn_of_finite hrM (finite_bits hk hr),
       fun z hz ↦ ⟨bits_lam hk hkl hr hz, hro z hz⟩, ⟨hr, hpr⟩,
       E, hE, hf, fun i hi ↦ ⟨hSl (hES i hi), hES i hi⟩, hc⟩)
   obtain ⟨_, _, _, hrP, _⟩ := h.exists_mem hr'

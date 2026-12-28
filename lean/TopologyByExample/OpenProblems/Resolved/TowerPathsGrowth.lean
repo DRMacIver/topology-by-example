@@ -7,11 +7,16 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Tests
 public import TopologyByExample.Forcing.TowerQSet.Poset
+public import TopologyByExample.Forcing.Square.Poset
+public import TopologyByExample.Forcing.HechlerQSet.Poset
 import all TopologyByExample.Forcing.HechlerQSet.Separate
 import all TopologyByExample.Forcing.HechlerIteration.Poset
 import all TopologyByExample.Forcing.HechlerIteration.Preserve
 import all TopologyByExample.Forcing.HechlerQSet.Poset
 import all TopologyByExample.OpenProblems.Resolved.RadialTraces.Tests
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
+import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Definability.Operations
 
 /-!
 # Growth forcing after the continuum has reached ℵ₂
@@ -65,25 +70,18 @@ private theorem copy_two (hCH : ContinuumEqAleph2In N) (hFM : F ∈ N)
       (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
         (hasInjectionIn_of_subset hW omega_subset_aleph2In)) hFi)
       (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph2In omega_subset_aleph2In)
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hC (omega_subset_aleph2In ZFSet.omega_zero)
-    hz0 (hasSurjectionIn_of_hasInjectionIn hC h1 hz0 hCi)
+  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed_surjection h1 hC
+    (omega_subset_aleph2In ZFSet.omega_zero) hz0 (hasSurjectionIn_of_hasInjectionIn hC h1 hz0 hCi)
   let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph2In N, ∃ η ∈ aleph2In N, p = ZFSet.pair ξ η ∧
     ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
       ZFSet.pair η (ZFSet.pair t ψ) ∈ e ∧ ALe s φ t ψ) (ZFSet.prod (aleph2In N) (aleph2In N))
   have hR : R ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((code 5 3 1 10).and ((code 4 2 0 10).and (delta0_ale 11 8 2 3 1 0)))))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph2In N, FS, F, e, ZFSet.omega]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption
-    · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun ξ ↦ and_congr_right fun _ ↦ exists_congr fun η ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦ exists_congr fun s ↦
-        and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun _ ↦
-        exists_congr fun φ ↦ and_congr_right fun _ ↦ exists_congr fun ψ ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ale_iff
+    refine CanjarIteration.sep_mem' (prod_mem h1 h1) ?_
+    unfold ALe
+    have hsn : ∀ a ∈ N, ∀ b ∈ N, snoc a b ∈ N := fun a ha b hb ↦ by
+      unfold snoc
+      exact insert_mem (pair_mem (dom_mem ha) hb) ha
+    zfdef [definable_snoc, hsn]
   refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs φ hφ ↦ ?_, ⟨∅,
     omega_subset_aleph2In ZFSet.omega_zero, rfl, he0⟩, ⟨∅, hz, rfl⟩, ?_⟩⟩
   · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
@@ -121,7 +119,7 @@ theorem growth (hC : ContinuumEqAleph2In N) (hB : B ∈ N) :
       le_trans := fun _ _ _ h h' ↦ hc.trans (ZFSet.pair_mem_prod.mp (hs h)).1
         (ZFSet.pair_mem_prod.mp (hs h)).2 (ZFSet.pair_mem_prod.mp (hs h')).2 h h'
       le_one := fun _ h ↦ hc.le_zero h }
-  exact ⟨Q, rfl, isSigmaCentredIn_of_copy hc hm empty_blocks
+  exact ⟨Q, rfl, hc.isSigmaCentredIn_of_union hm empty_blocks
     (fun _ h _ h' ↦ union_blocks h h') rfl rfl he, e, he, hc⟩
 
 /-- The hitting tests need only the nonempty growth rows to be indexed below ω₁. -/

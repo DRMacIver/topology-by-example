@@ -9,7 +9,9 @@ public import TopologyByExample.OpenProblems.Resolved.TreeDense
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.NiceNames
-public import TopologyByExample.Forcing.Principles.SparseAgreement
+public import TopologyByExample.Forcing.Cardinals.Injection
+import TopologyByExample.Forcing.FormulaMeta.Lib
+import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
 # The existence of a Luzin tree with more than `ℵ₁` branches
@@ -34,7 +36,7 @@ universe u
 
 namespace TopologyByExample.OpenProblems.Resolved.LuzinTree
 
-open Forcing PureDelta0 SparseAgreementIn CichonSyntax TransitiveModel
+open Forcing FormulaMeta TransitiveModel
 
 /-- The matrix `E` with rows indexed by `K` and columns indexed by `ω` is a Luzin tree. -/
 def IsLuzinTree (M : Set ZFSet.{u}) (ω K E : ZFSet.{u}) : Prop :=
@@ -51,49 +53,12 @@ def TreeIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   CHIn M ∧ ∃ K ∈ M, ¬ HasInjectionIn M K (aleph1In M) ∧ aleph1In M ⊆ K ∧
     ∃ E ∈ M, IsLuzinTree M (aleph1In M) K E
 
-private def TreeStatement : Body := fun M w κ _ _ ↦
-  (∃ P ∈ M, (∀ x ∈ M, x ∈ P ↔ x ⊆ w) ∧ HasInjectionIn M P κ) ∧
-    ∃ K ∈ M, ¬ HasInjectionIn M K κ ∧ κ ⊆ K ∧ ∃ E ∈ M, IsLuzinTree M κ K E
-
-private theorem agr_def (E δ a b : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{0} ↦ Agr (ρ E) (ρ δ) (ρ a) (ρ b)) :=
-  ball δ ((PureDelta0.pair_mem (a + 1) 0 (E + 1)).iff (PureDelta0.pair_mem (b + 1) 0 (E + 1)))
-
-private theorem isLuzinTree_def :
-    PureFormula fun M (ρ : ℕ → ZFSet.{0}) ↦ IsLuzinTree M (ρ 5) (ρ 1) (ρ 0) :=
-  (ball 1 (ball 2 ((PureDelta0.eq 1 0).not.imp (bex 7 ((PureDelta0.pair_mem 2 0 3).iff
-    (PureDelta0.pair_mem 1 0 3)).not)))).toPureFormula.and
-  ((ball 1 (ball 6 (bex 7 (agr_def 3 1 0 2)))).toPureFormula.and
-  ((PureFormula.all ((ball 2 (bex 7 (PureDelta0.pair_mem 1 0 2))).imp
-    (bex 6 (ball 3 (bex 4 (bex 2 ((PureDelta0.pair_mem 1 0 4).and
-      (agr_def 5 3 1 2))))))).toPureFormula).and
-  (PureFormula.all ((ball 6 (ball 7 (bex 8 (bex 9 ((PureDelta0.pair_mem 1 0 4).and
-    ((PureDelta0.subset 2 0).and (agr_def 5 2 3 1))))))).toPureFormula.imp
-    (PureFormula.ex ((hasInjection_def 0 7).and (ball 3 ((PureDelta0.mem 0 1).or
-      (bex 8 (bex 9 ((PureDelta0.pair_mem 1 0 4).and
-        (agr_def 5 0 1 2)))))).toPureFormula))))))
-
-private theorem treeStatement_def : Expressible TreeStatement :=
-  (PureFormula.ex ((PureFormula.all ((PureDelta0.mem 0 1).iff
-    (PureDelta0.subset 0 6)).toPureFormula).and (hasInjection_def 0 4))).and
-  (PureFormula.ex ((hasInjection_def 0 4).not.and
-    ((PureDelta0.subset 4 0).toPureFormula.and (PureFormula.ex isLuzinTree_def))))
-
 /-- A sentence expressing the principle in every transitive model. -/
 theorem exists_tree_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ TreeIn M) :=
-  closed treeStatement_def TreeIn fun M _ ↦ by
-    refine and_congr_left fun _ ↦ ?_
-    have hw : ZFSet.omega.{0} ∈ M := omega_mem
-    constructor
-    · rintro ⟨P, hP, hm, hi⟩
-      have he : P = powersetIn M ZFSet.omega := by
-        ext x
-        rw [mem_powersetIn hw]
-        exact ⟨fun hx ↦ ⟨trans hP hx, (hm x (trans hP hx)).mp hx⟩, fun hx ↦ (hm x hx.1).mpr hx.2⟩
-      exact show HasInjectionIn M (powersetIn M ZFSet.omega) (aleph1In M) from he ▸ hi
-    · exact fun h ↦ ⟨_, powersetIn_mem hw, fun x hx ↦ by
-        rw [mem_powersetIn hw]; exact and_iff_right hx, h⟩
+  HasSentence.of_uniform (by
+    unfold TreeIn CHIn IsLuzinTree Agr
+    uform_auto)
 
 /-- The generic tree over a model of the continuum hypothesis has the required properties. -/
 theorem exists_tree_model : ∃ N : CTM.{u}, TreeIn N.carrier := by
@@ -117,7 +82,7 @@ theorem exists_tree_model : ∃ N : CTM.{u}, TreeIn N.carrier := by
   · have e2 : aleph2In (N.extend P hG).carrier = aleph2In N.carrier := by
       change cardSuccIn _ (aleph1In _) = _
       rw [e1]
-      exact aleph2CC_and_countablyClosed_preserves_cardSuccIn N P hcl hcc hG h1
+      exact aleph2CC_preserves_cardSuccIn_ge_aleph1 N P hcc hG h1
         isCardinalIn_aleph1In fun _ h ↦ h
     rw [← e2]
     exact not_hasInjectionIn_aleph2In_aleph1In

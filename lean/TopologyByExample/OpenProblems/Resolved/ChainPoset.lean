@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cohen.Poset
 public import TopologyByExample.Forcing.Logic.Realize
 public import TopologyByExample.Forcing.Model.Naturals
 public import TopologyByExample.Forcing.Square.Bound
+public import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # A poset that adds long increasing sequences modulo finite sets
@@ -35,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LongChain
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ p q r α : ZFSet.{u}} {k l m : ℕ}
 
@@ -252,7 +253,7 @@ theorem exists_cond {F : Set ZFSet.{u}} (hF : F.Finite) (hFκ : ∀ α ∈ F, α
     ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hS₁ x hx, zfNat_mem_omega _⟩, hb' x⟩
   have hAll : ZFSet.prod (ZFSet.prod (insert κ κ) ZFSet.omega) (zfNat 2) ∈ M :=
     prod_mem (prod_mem (insert_mem hκ hκ) omega_mem) (trans omega_mem (zfNat_mem_omega 2))
-  obtain ⟨p, hpM, -, hp⟩ := realise_finite (M := M) (hS.image g) (by
+  obtain ⟨p, hpM, -, hp⟩ := exists_isFiniteIn_of_finite (M := M) (hS.image g) (by
     rintro _ ⟨x, hx, rfl⟩
     exact trans hAll (hcell x hx))
   have hfin : Set.Finite {x | x ∈ p} := (hS.image g).subset fun x hx ↦ (hp x).mp hx
@@ -281,7 +282,7 @@ theorem exists_cond {F : Set ZFSet.{u}} (hF : F.Finite) (hFκ : ∀ α ∈ F, α
       hv.mpr ⟨.inr ⟨rfl, le_refl k⟩, by simp⟩, fun α hα m h ↦ ((hd hα).mp h).2,
       fun α hα m h j hj ↦ (hd hα).mpr ⟨((hd hα).mp h).1, hj⟩⟩
   refine ⟨p, (mem_conds hκ).mpr ⟨(mem_cohenPoset_P _).mpr ⟨hpM, fun z hz ↦ ?_, ⟨fun z hz ↦ ?_,
-    fun a b c h₁ h₂ ↦ ?_⟩, finite_in (dom_mem hpM) (finite_dom hfin)⟩, k, hcond⟩, hcond,
+    fun a b c h₁ h₂ ↦ ?_⟩, isFiniteIn_of_finite (dom_mem hpM) (finite_dom hfin)⟩, k, hcond⟩, hcond,
     fun α hα m ↦ ⟨?_, ?_⟩⟩
   · obtain ⟨x, hx, rfl⟩ := (hp z).mp hz
     exact hcell x hx

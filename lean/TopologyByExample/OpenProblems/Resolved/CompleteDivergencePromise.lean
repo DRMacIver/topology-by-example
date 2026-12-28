@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.CanjarIteration.Stage
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 
 /-!
 # The order at a promise stage
@@ -53,9 +54,10 @@ theorem exists_codes (hd : d ∈ aleph1In V) : ∃ e, Codes V (aleph1In V) d e :
   have hi := hasInjectionIn_trans h3 (prod_mem ho ho) ho
     (hasInjectionIn_prod_map h1 h2 ho ho h4 h5)
     (hasInjectionIn_card_prod_self ho isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, hf, hz⟩ := CanjarIteration.exists_pointed_enumeration h3
-    (ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSubsetsIn hm, empty_mem_finSubsetsIn ho⟩) hi
-  exact ⟨e, he, hf, hz⟩
+  have hz := ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSubsetsIn (M := V) hm, empty_mem_finSubsetsIn ho⟩
+  obtain ⟨e, he, hf, hs, h0⟩ := exists_pointed_surjection ho h3
+    (omega_subset_aleph1In ZFSet.omega_zero) hz (hasSurjectionIn_of_hasInjectionIn h3 ho hz hi)
+  exact ⟨e, he, ⟨hf, hs⟩, h0⟩
 
 /-- The same enumeration still works in a larger transitive model. -/
 theorem Codes.lift {W : Set ZFSet.{u}} [TransitiveModel W] (h : Codes V O d e)

@@ -79,7 +79,7 @@ private theorem definable (hc : c ∈ V) (φ : ZFFormula) :
     funext i
     rcases i with _ | _ | _ | _ | _ | i <;> rfl
   have hP := (Delta0Pred.isDom (trans (M := V)) nonempty 2 0).toDefinable
-  have hg := PartitionForcing.definable_gDot (M := V)
+  have hg := Iterand.definable_gDot (M := V)
   have hb := (definable2_check h0).reindex (fun | 0 => 3 | _ => 0)
   have ha := (definable2_check h0).reindex (fun | 0 => 6 | _ => 0)
   exact (DefinablePred.ex (hP.and (DefinablePred.ex (hg.and

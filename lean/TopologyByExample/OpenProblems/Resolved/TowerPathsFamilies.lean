@@ -43,7 +43,7 @@ theorem split (hG : IsGeneric P G) (hccc : HasCCC M.carrier P)
     (hma : MartinAxiomSigmaCentredIn M.carrier) (hch : ¬ CHIn M.carrier)
     (ha : A ∈ M.carrier) (hA : IsIncOmega1TowerIn M.carrier A) (ht : T ∈ M.carrier)
     (hsc : ∀ C, ∀ hC : C ∈ M.carrier, IsClubIn M.carrier C →
-      nsvIsSigmaCentredIn M.carrier (nsvPoset M.carrier A C ha hC))
+      IsSigmaCentredIn M.carrier (nsvPoset M.carrier A C ha hC))
     (htm : ∀ i ∈ aleph1In M.carrier, ∀ k ∈ ZFSet.omega, ZFSet.pair i k ∈ T ↔ k ∈ apply A i) :
     Split (M.extend P hG).carrier ZFSet.omega (aleph1In (M.extend P hG).carrier) T := by
   let N := M.carrier

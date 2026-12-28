@@ -67,7 +67,7 @@ private theorem filter (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
 /-- Separation of all ground families with almost disjoint opposite traces. -/
 theorem separate (hma : MartinAxiomSigmaCentredIn N) (hch : ¬ CHIn N)
     (ha : A ∈ N) (hc : C ∈ N) (hi : I ∈ N) (hk : K ∈ N)
-    (hsc : nsvIsSigmaCentredIn N (nsvPoset N A C ha hc))
+    (hsc : IsSigmaCentredIn N (nsvPoset N A C ha hc))
     (hsub : I ⊆ ZFSet.prod (aleph1In N) (aleph1In N)) (h : Codes N A C I K)
     (hr : ∀ i j, ZFSet.pair i j ∈ R →
       ∃ b ∈ ZFSet.omega, ∀ n, ZFSet.pair i n ∈ K → ZFSet.pair j n ∈ K → n ∈ b) :

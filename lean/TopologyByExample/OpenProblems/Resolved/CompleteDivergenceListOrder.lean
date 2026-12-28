@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.CanjarIteration.Stage
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 
 /-!
 # The order at a split
@@ -41,10 +42,12 @@ structure Codes (O e : ZFSet.{u}) : Prop where
 theorem exists_codes (V : Set ZFSet.{u}) [TransitiveModel V] :
     ∃ e ∈ V, Codes (aleph1In V) e := by
   have hs := finSeqs_mem_of_mem (M := V) omega_mem
-  obtain ⟨e, he, hf, hz⟩ := CanjarIteration.exists_pointed_enumeration hs empty_mem_finSeqs_omega
-    (hasInjectionIn_trans hs omega_mem aleph1In_mem isCountableIn_finSeqs_omega
-      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
-  exact ⟨e, he, hf, hz⟩
+  obtain ⟨e, he, hf, hsurj, h0⟩ := exists_pointed_surjection aleph1In_mem hs
+    (omega_subset_aleph1In ZFSet.omega_zero) empty_mem_finSeqs_omega
+    (hasSurjectionIn_of_hasInjectionIn hs aleph1In_mem empty_mem_finSeqs_omega
+      (hasInjectionIn_trans hs omega_mem aleph1In_mem isCountableIn_finSeqs_omega
+        (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)))
+  exact ⟨e, he, ⟨hf, hsurj⟩, h0⟩
 
 /-- End extension as a bounded predicate on codes. -/
 def Longer (e p q : ZFSet.{u}) : Prop :=

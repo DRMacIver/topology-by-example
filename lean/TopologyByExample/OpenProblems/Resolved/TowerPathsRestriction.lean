@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TowerPathsNames
+public import TopologyByExample.Forcing.MartinAxiom.Centred
 
 /-!
 # Restricting a σ-centred order
@@ -51,8 +52,8 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {P : ForcingPoset N} {S A C X Y
 
 private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
     (hr : ∀ q ∈ P.P, ∃ r ∈ S, ∀ p ∈ S, P.Le q p → P.Le r p)
-    (hc : nsvIsSigmaCentredIn N P) : IsSigmaCentredIn N (suborder P S hm hs ht) := by
-  obtain ⟨c, hcm, hcf, h⟩ := hc
+    (hc : IsSigmaCentredIn N P) : IsSigmaCentredIn N (suborder P S hm hs ht) := by
+  obtain ⟨c, hcm, hcf, h⟩ := isSigmaCentredIn_iff_exists_colouring.mp hc
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hd : Definable2 N (fun n B ↦ ∀ p ∈ S, p ∈ B ↔ ZFSet.pair p n ∈ c) := by zfdef
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable hw (powersetIn_mem hm) hd
@@ -85,7 +86,7 @@ private theorem centres (hm : S ∈ N) (hs : S ⊆ P.P) (ht : P.one ∈ S)
 
 /-- The restricted order, with the description used for density and filter arguments. -/
 theorem restrict_order (ha : A ∈ N) (hc : C ∈ N) (hx : X ∈ N) (hy : Y ∈ N)
-    (hsc : nsvIsSigmaCentredIn N (nsvPoset N A C ha hc)) :
+    (hsc : IsSigmaCentredIn N (nsvPoset N A C ha hc)) :
     ∃ Q : ForcingPoset N, IsSigmaCentredIn N Q ∧
       (∀ p, p ∈ Q.P ↔ ∃ F ∈ finSubsetsIn N (nsvTriplesIn N C),
         ∃ G ∈ finSubsetsIn N (nsvTriplesIn N C),

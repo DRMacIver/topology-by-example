@@ -8,9 +8,9 @@ module
 public import TopologyByExample.OpenProblems.Resolved.ChainPoset
 import TopologyByExample.Forcing.Cohen.CCC
 import TopologyByExample.Forcing.Cohen.Poset
-import TopologyByExample.Forcing.Names.Valuation
-import TopologyByExample.Forcing.Poset.Generic
-import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.Names.Valuation
+public import TopologyByExample.Forcing.Poset.Generic
+public import TopologyByExample.Forcing.Preservation.CCC
 import TopologyByExample.Forcing.Square.Bound
 
 /-!
@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LongChain
 
-open TransitiveModel CohenSymmetry
+open TransitiveModel
 
 /-- The set `X` codes a sequence of subsets of `ω`, indexed by `κ`, that increases strictly modulo
 finite sets. -/

@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceImages
+import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Deciding the low tests in the hull
@@ -34,7 +35,7 @@ def small (N p : ZFSet.{u}) := {j | j ∈ W.cut N ∧ W.Used p j}
 
 /-- The support is finite externally. -/
 theorem finite_dom (hp : p ∈ W.G) : (dom p).toSet.Finite :=
-  CohenSymmetry.IsFiniteIn.finite ((mem_fsDomain aleph2In_mem).mp (W.generic.subset hp)).2.2.2
+  IsFiniteIn.finite ((mem_fsDomain aleph2In_mem).mp (W.generic.subset hp)).2.2.2
 
 /-- Only finitely many small heights are used. -/
 theorem finite_small (N : ZFSet.{u}) (hp : p ∈ W.G) : (W.small N p).Finite := by
@@ -49,9 +50,9 @@ theorem finite_small (N : ZFSet.{u}) (hp : p ∈ W.G) : (W.small N p).Finite := 
 /-- A set of parameters in the hull representing exactly the small heights. -/
 theorem low_set (h : Hull W.Q N) (hp : p ∈ W.G) :
     ∃ E ∈ N, E ∈ W.M.carrier ∧ IsFiniteIn W.M.carrier E ∧ ∀ j, j ∈ E ↔ j ∈ W.small N p := by
-  obtain ⟨E, hm, hf, he⟩ := CohenSymmetry.realise_finite (W.finite_small N hp)
+  obtain ⟨E, hm, hf, he⟩ := exists_isFiniteIn_of_finite (W.finite_small N hp)
     (M := W.M.carrier) (fun _ hj ↦ trans aleph1In_mem (ZFSet.mem_inter.mp hj.1).2)
-  exact ⟨_, h.finite (CohenSymmetry.IsFiniteIn.finite hf)
+  exact ⟨_, h.finite (IsFiniteIn.finite hf)
     (fun _ hj ↦ (ZFSet.mem_inter.mp ((he _).mp hj).1).1), hm, hf, he⟩
 
 private def lowJob (N p β v t : ZFSet.{u}) :=

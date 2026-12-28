@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Cohen.Reals
+public import TopologyByExample.Forcing.Cohen.Covering
 
 /-!
 # Many Cohen reals and covers by nowhere dense trees
