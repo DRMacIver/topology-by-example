@@ -77,6 +77,12 @@ For a manifold admitting a real $C^1$ atlas the answer is yes.
 There is even an [arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)
 starting at the identity and moving every point at every positive time.
 
+In positive dimension one can still prescribe a
+[meagre set of points to be moved](../theorems/manifold-small-isotopy-meagre.md)
+at the end of an arbitrarily small isotopy, even if that set is dense.
+This follows from a [theorem on coincidences](../theorems/manifold-generic-coincidences.md)
+that requires neither differentiability nor a condition on the Euler characteristic.
+
 For the [eighty-vertex order complex](../spaces/eighty-vertex-order-complex/index.md)
 a [permutation of the vertices](../spaces/eighty-vertex-order-complex/homeomorphism-fixed-point-property.md)
 suffices. This example is [aspherical](../spaces/eighty-vertex-order-complex/aspherical.md)
