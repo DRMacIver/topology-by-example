@@ -34,14 +34,15 @@ open WedgeAt
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   [CWComplexSpace X] [CWComplexSpace Y] [CompactSpace X] [CompactSpace Y]
 
-/-- Additivity of Euler characteristic for a one-point union of compact
-CW-complexes, with arbitrary choices of the two points. -/
-theorem hasEuler_wedge {m n : ℤ} (hX : HasEuler X m) (hY : HasEuler Y n) (x : X) (y : Y) :
+omit [CWComplexSpace X] [CWComplexSpace Y] [CompactSpace X] [CompactSpace Y] in
+/-- Additivity of Euler characteristic when the two identified points admit
+open neighbourhoods contracting relative to their centres. -/
+theorem hasEuler_wedge_of_contractions [T2Space X] [T2Space Y] {m n : ℤ}
+    (hX : HasEuler X m) (hY : HasEuler Y n) {x : X} {y : Y}
+    {A : Set X} {B : Set Y} (hA : IsOpen A) (hB : IsOpen B)
+    (hx : x ∈ A) (hy : y ∈ B) (cA : PointedContraction (⟨x, hx⟩ : A))
+    (cB : PointedContraction (⟨y, hy⟩ : B)) :
     HasEuler (WedgeAt X Y x y) (m + n - 1) := by
-  have : T2Space X := CWComplexSpace.t2
-  have : T2Space Y := CWComplexSpace.t2
-  obtain ⟨A, hA, hx, ⟨cA⟩⟩ := exists_pointedContraction X x
-  obtain ⟨B, hB, hy, ⟨cB⟩⟩ := exists_pointedContraction Y y
   have hU : IsOpen (wedgeRegion x y univ B) :=
     isOpen_univ.inter (hB.preimage continuous_retractRight)
   have hV : IsOpen (wedgeRegion x y A univ) :=
@@ -58,6 +59,16 @@ theorem hasEuler_wedge {m n : ℤ} (hX : HasEuler X m) (hY : HasEuler Y n) (x : 
         (wedgeRegion x y univ B ∩ wedgeRegion x y A univ : Set (WedgeAt X Y x y)) :=
       contractible_rationallyAcyclic
     exact HasEulerOver.of_acyclic
+
+/-- Additivity of Euler characteristic for a one-point union of compact
+CW-complexes, with arbitrary choices of the two points. -/
+theorem hasEuler_wedge {m n : ℤ} (hX : HasEuler X m) (hY : HasEuler Y n) (x : X) (y : Y) :
+    HasEuler (WedgeAt X Y x y) (m + n - 1) := by
+  have : T2Space X := CWComplexSpace.t2
+  have : T2Space Y := CWComplexSpace.t2
+  obtain ⟨A, hA, hx, ⟨cA⟩⟩ := exists_pointedContraction X x
+  obtain ⟨B, hB, hy, ⟨cB⟩⟩ := exists_pointedContraction Y y
+  exact hasEuler_wedge_of_contractions hX hY hA hB hx hy cA cB
 
 private theorem hSpace_cases [PreconnectedSpace X] [AdmitsHSpaceStructure X] :
     (ContractibleSpace X ∧ HasEuler X 1) ∨
