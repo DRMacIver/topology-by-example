@@ -63386,8 +63386,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 15, p. 42",
-      "axioms_or_forcing_note": "Reed and Zenor (1976) proved metrizability when locally compact replaces Cech-complete; Cech-complete case is open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Reed and Zenor (1976) proved metrizability in ZFC when locally compact replaces Cech-complete. The Cech-complete statement fails under MA(sigma-centred) and not-CH, and holds under PMEA, which is consistent relative to a strongly compact cardinal.",
+      "status_notes": "Model 7a supplies a nonmetrizable example by restricting the boundary of the Niemytzki plane to a Q-set. The positive side follows from PMEA, under which every normal Moore space is metrizable (Nyikos), but is not formalised here.",
       "rank": 2121,
       "id": "TBE-OP-2121"
     },
@@ -118135,8 +118135,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 7.2, p. 175",
-      "axioms_or_forcing_note": "Refuted under MA + not-CH (Reed 1980, Tall 1969); consistency is open.",
-      "status_notes": "Open consistency question.",
+      "axioms_or_forcing_note": "Refuted under MA + not-CH (Reed 1980, Tall 1969). Under PMEA countably paracompact Moore spaces are metrizable (Burke 1984), and sr-paracompact Moore spaces are countably paracompact. The source asks for consistency without large cardinals.",
+      "status_notes": "Model 7a gives a counterexample using a separable normal nonmetrizable Moore space. The positive side holds under PMEA, which needs large cardinals, but is not formalised here. No proof of its consistency without large cardinals is recorded here.",
       "rank": 4070,
       "id": "TBE-OP-4076"
     },
@@ -118534,7 +118534,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 5.28, p. 575",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Known for compatible complete metrics in certain settings, but open for arbitrary compatible metrics on zero-dimensional Polish spaces.",
+      "status_notes": "No. A compatible metric on a zero-dimensional Polish space can have no continuous selection for the ball topology. The argument uses a projection onto the real line that sends closed balls onto closed balls.",
       "rank": 4084,
       "id": "TBE-OP-4090"
     },
