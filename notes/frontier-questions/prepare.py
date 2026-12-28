@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RELEASE_KB = "fa4eac76a372187d"
+RELEASE_KB = "ef36ca6a0689575f"
 
 
 def prepare(kb, vocabulary, model, pilots):
@@ -69,8 +69,9 @@ def main():
         "--queries", work / "pilots.json", "--fingerprint", RELEASE_KB, "--out", closures,
     ], check=True)
     holdout, distinct = satisfiable_pilots(pilots, json.loads(closures.read_bytes()))
-    if (len(pilots), len(holdout), distinct) != (984, 969, 966):
-        raise ValueError("unexpected pilot questions or closures on the release pool")
+    counts = len(pilots), len(holdout), distinct
+    if counts != (984, 966, 963):
+        raise ValueError(f"unexpected pilot, satisfiable and distinct closure counts {counts}")
     (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
     print(f"Remapped {len(pilots)} pilot questions and excluded {len(excluded)} new predicates from mining.")
     print(f"Holding out {len(holdout)} satisfiable questions with {distinct} distinct closures.")

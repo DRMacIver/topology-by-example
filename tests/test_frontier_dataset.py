@@ -75,6 +75,28 @@ def test_release_holdout_skips_unsatisfiable_pilots_and_counts_equivalences():
         holdout(pilots, [[0, 2, 4], [0, 2], None])
 
 
+def test_independent_frontier_check_finds_nonunit_consequences():
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    # Either value of the third variable forces the first when the second is false.
+    with Cadical195(bootstrap_with=[[1, 2, 3], [1, 2, -3]]) as solver:
+        assert check["closure"](solver, [3]) == (0, 3)
+        assert check["closure"](solver, [1, 3]) is None
+        assert check["closure"](solver, [2]) == (2,)
+    check["check_antichain"]([[3], [2]], [(0, 3), (2,)], 3)
+    with pytest.raises(ValueError, match="implication"):
+        check["check_antichain"]([[3], [0]], [(0, 3), (0,)], 3)
+    # The raw negative sign and inferred positive sign cancel. Counting
+    # a third, post-training property in the closure would spoil the tie.
+    model = dict(
+        count_properties=["a", "b"], numeric_features=["n:cs", "n:cn"],
+        numeric_means=[2, 1], numeric_stds=[1, 1],
+        strict_solve=dict(intercept=0, weights={"r:-b": -1, "c:+a": 1, "n:cs": 1, "n:cn": 1}),
+    )
+    assert check["probability"]([3], [0, 3, 5], ["a", "b", "c"], model) == 0.5
+
+
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
     src = tmp_path / "bundle"
     src.mkdir()
@@ -320,7 +342,21 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         for i in range(6)
     }), encoding="utf-8")
 
-    subprocess.run([str(bin_path), "build-pool", "--kb", str(kb_p), "--out", str(pool_p)], check=True)
+    pool_json = tmp_path / "pool.json"
+    subprocess.run([bin_path, "build-pool", "--kb", kb_p, "--out", pool_p,
+                    "--json-out", pool_json], check=True)
+    pool_data = json.loads(pool_json.read_text())
+    assert pool_data["prop_ids"] == [p["id"] for p in props]
+    assert pool_data["zero_shadow"] and not pool_data["inconsistent_skipped"]
+    assert len(pool_data["profiles"]) == 6
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    cols, high = check["profile_columns"](pool_data, 4)
+    check["check_faces"]([0, 2, 4], cols, high)
+    with pytest.raises(ValueError, match="high-coverage"):
+        check["check_faces"]([0, 2, 4], *check["profile_columns"](pool_data, 3))
+    cols[5] = 0  # A missing sign is weaker than a known negative sign.
+    with pytest.raises(ValueError, match="witnessed face"):
+        check["check_faces"]([0, 2, 4], cols, high)
     subprocess.run([str(bin_path), "mine", "--pool", str(pool_p), "--out", str(mined_p)], check=True)
     subprocess.run([str(bin_path), "screen", "--kb", str(kb_p), "--pool", str(pool_p), "--mined", str(mined_p), "--out", str(res_p), "--skip-query"], check=True)
     subprocess.run([str(bin_path), "dag", "--kb", str(kb_p), "--pool", str(pool_p), "--reserve", str(res_p), "--out", str(dag_p)], check=True)

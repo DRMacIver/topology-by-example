@@ -154,11 +154,12 @@ def export_extra_pool(content: Content) -> dict[str, Any]:
             variables[bounds.all_props[abs(l) - 1]] * (1 if l > 0 else -1) for l in clause
         ]))
 
-    # Include the unconditional constructions used in the pair survey. A
+    # Include the unconditional constructions used in the pair and implication surveys. A
     # guarded recipe or a consistency witness cannot supply a missing face.
     study_recipes = pc.recipes(content).get((), set())
-    for survey in ("pair-completion", "property-expansion"):
-        study_recipes.update((REPO_ROOT / "notes" / survey / "recipes.txt").read_text().splitlines())
+    for survey in ("pair-completion", "property-expansion", "property-expansion/sat"):
+        recipes = (REPO_ROOT / "notes" / survey / "recipes.txt").read_text().splitlines()
+        study_recipes.update(recipe for recipe in recipes if recipe)
     with closing(pc._joint_theory(content, variables, base_rules, guards)) as theory:
         profiles = {k: theory.consequences(v, k) for k, v in profiles.items()}
         profiles.update(pc.constructions(content, theory, profiles, study_recipes))

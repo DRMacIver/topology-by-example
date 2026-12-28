@@ -192,6 +192,14 @@ fn run() -> Result<(), String> {
                     &pool.inconsistent_skipped[..pool.inconsistent_skipped.len().min(10)]
                 );
             }
+            // Let a second solver replay the clauses and witnesses without
+            // depending on bincode's representation of Rust structs.
+            if let Some(path) = get_arg(rest, "--json-out") {
+                if path == out_path {
+                    return Err("--json-out and --out need different files".into());
+                }
+                save_json(&path, &pool)?;
+            }
             save_bin(&out_path, &pool)?;
         }
         "mine" => {
