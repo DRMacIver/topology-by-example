@@ -1,4 +1,4 @@
-"""Replay the pilot and release checks with CaDiCaL and Python integer bitsets."""
+"""Replay the pilot, catalogue and release checks with CaDiCaL and Python integer bitsets."""
 
 import argparse
 from collections import Counter
@@ -106,13 +106,32 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def check_pilot_inputs(work, ids, frozen):
+    """Translate the new inputs back to the signed names used during training."""
+    original = read(frozen / "vocabulary.json")["properties"]
+    model = read(frozen / "model.json")
+    projected = read(work / "scoring.json")
+    if (projected.pop("count_properties") != original
+            or projected.pop("training_kb_fingerprint") != model["kb_fingerprint"]):
+        raise ValueError("training vocabulary mismatch")
+    projected["kb_fingerprint"] = model["kb_fingerprint"]
+    if projected != model:
+        raise ValueError("fitted model mismatch")
+
+    def names(rows, vocab):
+        return [sorted((vocab[lit // 2], lit % 2) for lit in row) for row in rows]
+
+    if names(read(work / "pilots.json"), ids) != names(read(frozen / "holdout.json"), original):
+        raise ValueError("signed pilot mismatch")
+
+
 def check_release(work, bundle, binary, pool, solver, held_out):
     """Use the unpacked archive and rebuilt pool, without any screening files."""
     ids = pool["prop_ids"]
     model = read(work / "scoring.json")
     scores = json.loads(subprocess.check_output([
         binary, "score-release", "--dir", bundle, "--pool", work / "pool.bin",
-        "--model-json", work / "scoring.json", "--holdout", work / "holdout.json",
+        "--model-json", work / "scoring.json", "--holdout", work / "exclusions.json",
     ]))
     codes = {prefix + pid: 2 * i + sign for i, pid in enumerate(ids)
              for sign, prefix in enumerate(("", "~"))}
@@ -141,7 +160,7 @@ def check_release(work, bundle, binary, pool, solver, held_out):
         check_faces(q, cols, high)
         cl = closure(solver, q)
         if cl is None or cl in held_out or list(cl) != result:
-            raise ValueError(f"closure mismatch, contradiction or pilot overlap at rank {i}")
+            raise ValueError(f"closure mismatch, contradiction or held-out overlap at rank {i}")
         if not math.isclose(probability(q, cl, ids, model), row["p_strict_unsolved"],
                             rel_tol=0, abs_tol=1e-12):
             raise ValueError(f"score mismatch at rank {i}")
@@ -153,6 +172,27 @@ def check_release(work, bundle, binary, pool, solver, held_out):
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
           f"maximum pair frequency {max(pairs.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
+
+
+def check_exclusions(work, pool, solver):
+    """Recover all withheld equivalence classes without trusting the selection file."""
+    signed = []
+    valid = set()
+    for name, queries in (("pilots", read(work / "pilots.json")), ("catalogue", pool["excluded_queries"])):
+        results = [closure(solver, q) for q in queries]
+        if [None if cl is None else list(cl) for cl in results] != read(work / f"{name}-closures.json"):
+            raise ValueError(f"{name} replay mismatch")
+        keep = [q for q, cl in zip(queries, results, strict=True) if cl is not None]
+        if name == "pilots" and keep != read(work / "holdout.json"):
+            raise ValueError("pilot holdout mismatch")
+        signed.extend(keep)
+        classes = {cl for cl in results if cl is not None}
+        valid.update(classes)
+        print(f"Checked {len(queries)} entries from {name}, {results.count(None)} inconsistent, "
+              f"{len(classes)} distinct satisfiable closures.", flush=True)
+    if signed != read(work / "exclusions.json"):
+        raise ValueError("combined exclusions mismatch")
+    return valid
 
 
 def main():
@@ -167,19 +207,12 @@ def main():
             or pool["inconsistent_skipped"]
             or pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]):
         raise ValueError("wrong pool or inconsistent inputs")
+    check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
     clauses = [[dimacs(lit) for lit in clause] for clause in pool["zfc_clauses"]]
     width = len(pool["prop_ids"])
     clauses.append([width, -width])  # Declare even variables missing from every clause.
     with Cadical195(bootstrap_with=clauses) as solver:
-        pilots = read(work / "pilots.json")
-        results = [closure(solver, q) for q in pilots]
-        valid = {cl for cl in results if cl is not None}
-        if ([None if cl is None else list(cl) for cl in results] != read(work / "pilot-closures.json")
-                or [q for q, cl in zip(pilots, results, strict=True) if cl is not None]
-                != read(work / "holdout.json")):
-            raise ValueError("pilot replay mismatch")
-        print(f"Checked {len(pilots)} pilots, {results.count(None)} inconsistent, "
-              f"{len(valid)} distinct satisfiable closures.", flush=True)
+        valid = check_exclusions(work, pool, solver)
         if args.bundle:
             check_release(work, args.bundle, args.binary, pool, solver, valid)
 

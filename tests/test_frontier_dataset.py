@@ -39,7 +39,7 @@ def _load_frontier_closure():
     return mod
 
 
-def test_release_reindexes_signed_pilots_and_preserves_model():
+def test_release_reindexes_signed_pilots_and_preserves_model(tmp_path):
     script = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))
     kb = dict(fingerprint=script["RELEASE_KB"], properties=[
         dict(id="b", lean="B X"), dict(id="c", lean="C X"), dict(id="a", lean="A X"),
@@ -54,6 +54,18 @@ def test_release_reindexes_signed_pilots_and_preserves_model():
     assert scoring["strict_solve"] == model["strict_solve"]
     assert scoring["count_properties"] == ["a", "b"]
     assert pilots == [[1, 4], [0, 5]] and excluded == ["c"]
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    for name, data in {
+        "vocabulary": vocab, "model": model, "scoring": scoring,
+        "holdout": [[0, 3], [1, 2]], "pilots": pilots,
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    check["check_pilot_inputs"](tmp_path, ["b", "c", "a"], tmp_path)
+    with pytest.raises(ValueError, match="signed pilot"):
+        check["check_pilot_inputs"](tmp_path, ["a", "c", "b"], tmp_path)
+    (tmp_path / "scoring.json").write_text(json.dumps(dict(scoring, strict_solve={})))
+    with pytest.raises(ValueError, match="fitted model"):
+        check["check_pilot_inputs"](tmp_path, ["b", "c", "a"], tmp_path)
     with pytest.raises(ValueError, match="library"):
         prepare(dict(kb, fingerprint="other"), vocab, model, [[0, 3]])
     for bad in ([[0, 1]], [[0, 4]], [[0, -1]], [[0, 3], [3, 0]]):
@@ -66,13 +78,32 @@ def test_release_reindexes_signed_pilots_and_preserves_model():
 
 def test_release_holdout_skips_unsatisfiable_pilots_and_counts_equivalences():
     script = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))
-    holdout = script["satisfiable_pilots"]
+    holdout = script["satisfiable_targets"]
     pilots = [[0, 2], [1, 2], [2, 4]]
     assert holdout(pilots, [[0, 2, 4], None, [0, 2, 4]]) == ([[0, 2], [2, 4]], 1)
     with pytest.raises(ValueError):
         holdout(pilots, [[0, 2, 4], None])
     with pytest.raises(ValueError, match="condition"):
         holdout(pilots, [[0, 2, 4], [0, 2], None])
+
+
+def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    # The pilot requires a. Catalogue targets request b or the impossible a and not a.
+    # Since b and c are equivalent, withholding b must also withhold c.
+    pool = {"excluded_queries": [[2], [0, 1]]}
+    for name, data in {
+        "pilots": [[0]], "pilots-closures": [[0]], "holdout": [[0]],
+        "catalogue-closures": [[2, 4], None], "exclusions": [[0], [2]],
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    with Cadical195(bootstrap_with=[[1, -1], [-2, 3], [2, -3]]) as solver:
+        assert check["closure"](solver, [4]) in check["check_exclusions"](tmp_path, pool, solver)
+        (tmp_path / "exclusions.json").write_text("[[0]]")
+        with pytest.raises(ValueError, match="combined exclusions"):
+            check["check_exclusions"](tmp_path, pool, solver)
 
 
 def test_independent_frontier_check_finds_nonunit_consequences():

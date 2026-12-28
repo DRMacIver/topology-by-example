@@ -93,7 +93,7 @@ No coefficient was refitted.
 the order exported at `be84f56b1fa626ab32eba6b52304b66269cc307f` and
 the SHA-256 of the JSON array of their Lean expressions. After building
 the pool, run `python notes/frontier-questions/prepare.py WORK` with
-`kb.json` and `pool.bin` in `WORK`. It checks those expressions, maps
+`kb.json`, `pool.bin` and `pool.json` in `WORK`. It checks those expressions, maps
 each signed pilot condition by identifier, and writes the projected
 model, the names to omit from mining and the exclusions for selection.
 On the first expanded library (`fa4eac76a372187d`), 15 pilots became
@@ -101,6 +101,12 @@ inconsistent. Incorporating the next batch of theorems ruled out three
 more. The 18 inconsistent questions cannot pass the satisfiability test.
 The other 966 have 963 distinct closures, all excluded. The independent
 [CaDiCaL check](crosscheck.py) covers both the conflicts and the closures.
+
+The selection file `exclusions.json` adds the satisfiable catalogue
+targets to the pilot holdout. Of 5,507 distinct signed targets, 4,863
+are satisfiable with 4,639 distinct closures. This also excludes a
+candidate whose conditions are equivalent to a catalogue question under
+the propositional theory. No catalogue target contributes a training label.
 
 ## Fitting on a separate set of attempts
 

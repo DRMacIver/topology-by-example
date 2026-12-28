@@ -1,4 +1,4 @@
-"""Project the frozen pilot model and exclusions onto the release library."""
+"""Project the frozen model and exclude both pilot and catalogue equivalents."""
 
 import argparse
 import hashlib
@@ -36,22 +36,38 @@ def prepare(kb, vocabulary, model, pilots):
     return scoring, mapped, sorted(current.keys() - set(names))
 
 
-def satisfiable_pilots(pilots, closures):
+def satisfiable_targets(queries, closures):
     """Only satisfiable questions can appear in a reserve or have equivalents."""
     keep = []
     distinct = set()
-    for question, closure in zip(pilots, closures, strict=True):
+    for question, closure in zip(queries, closures, strict=True):
         if closure is not None:
             if not set(question) <= set(closure):
-                raise ValueError("pilot closure is missing a condition")
+                raise ValueError("closure is missing a condition")
             keep.append(question)
             distinct.add(tuple(sorted(closure)))
     return keep, len(distinct)
 
 
+def exclusions(work, binary, name, queries, expected):
+    """Keep a separate record of conflicts and closures for the second solver."""
+    source, dest = work / f"{name}.json", work / f"{name}-closures.json"
+    source.write_text(json.dumps(queries) + "\n")
+    subprocess.run([
+        binary, "dump-closures", "--pool", work / "pool.bin",
+        "--queries", source, "--fingerprint", RELEASE_KB, "--out", dest,
+    ], check=True)
+    keep, distinct = satisfiable_targets(queries, json.loads(dest.read_bytes()))
+    counts = len(queries), len(keep), distinct
+    if counts != expected:
+        raise ValueError(f"unexpected {name} total, satisfiable and distinct closure counts {counts}")
+    print(f"Holding out {len(keep)} of {len(queries)} entries from {name} with {distinct} distinct closures.")
+    return keep
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("work", type=Path, help="directory containing kb.json and pool.bin")
+    parser.add_argument("work", type=Path, help="directory containing kb.json, pool.bin and pool.json")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
     work = args.work
@@ -61,20 +77,15 @@ def main():
           for name in ("vocabulary.json", "model.json", "holdout.json")),
     )
     (work / "scoring.json").write_text(json.dumps(model, indent=2) + "\n")
-    (work / "pilots.json").write_text(json.dumps(pilots) + "\n")
     (work / "exclude-props.txt").write_text(",".join(excluded) + "\n")
-    closures = work / "pilot-closures.json"
-    subprocess.run([
-        args.binary, "dump-closures", "--pool", work / "pool.bin",
-        "--queries", work / "pilots.json", "--fingerprint", RELEASE_KB, "--out", closures,
-    ], check=True)
-    holdout, distinct = satisfiable_pilots(pilots, json.loads(closures.read_bytes()))
-    counts = len(pilots), len(holdout), distinct
-    if counts != (984, 966, 963):
-        raise ValueError(f"unexpected pilot, satisfiable and distinct closure counts {counts}")
-    (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
     print(f"Remapped {len(pilots)} pilot questions and excluded {len(excluded)} new predicates from mining.")
-    print(f"Holding out {len(holdout)} satisfiable questions with {distinct} distinct closures.")
+    pool = json.loads((work / "pool.json").read_bytes())
+    if pool["kb_fingerprint"] != RELEASE_KB or not pool["zero_shadow"]:
+        raise ValueError("expected the release pool")
+    holdout = exclusions(work, args.binary, "pilots", pilots, (984, 966, 963))
+    catalogue = exclusions(work, args.binary, "catalogue", pool["excluded_queries"], (5507, 4863, 4639))
+    (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
+    (work / "exclusions.json").write_text(json.dumps(holdout + catalogue) + "\n")
 
 
 if __name__ == "__main__":
