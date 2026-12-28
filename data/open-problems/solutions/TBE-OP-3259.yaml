@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3259
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfilePSequential.op3259
+points: 60
+notes: >-
+  The square in TBE-OP-2390 is a retract of the countable power of the same group. Since
+  p-sequentiality passes to retracts, this countable family works against every free
+  ultrafilter p.

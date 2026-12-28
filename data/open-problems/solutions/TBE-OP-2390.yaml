@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2390
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfilePSequential.op2390
+points: 60
+notes: >-
+  Every Fréchet–Urysohn space is p-sequential for every free ultrafilter p. Conversely
+  p-sequentiality implies countable tightness because the union of closures of countable
+  subsets of a set is closed under p-limits. The Fréchet–Urysohn group from TBE-OP-0473 has
+  a square of uncountable tightness, giving one counterexample for all p.
