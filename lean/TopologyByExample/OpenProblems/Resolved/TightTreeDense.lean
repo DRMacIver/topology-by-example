@@ -48,7 +48,8 @@ private theorem opposite {b : B} {V : Set B} (ho : IsOpen V) (hb : b ∈ V)
     exact hj (he (show j ∈ {j | a j = b j} from congrFun hab j))
   exact ⟨a, ha.1, fun h' ↦ ha.2 ⟨h', ha'⟩, F.finite_toSet.subset he⟩
 
-/-- Every dense subspace has uncountable tightness at each of its points. -/
+/-- No dense subspace is countably tight. The argument applies at any point of
+the subspace; the statement records only the global failure. -/
 public theorem no_tight {D : Set X} (hd : Dense D) : ¬CountablyTightSpace D := by
   intro ht
   have : Uncountable J := many

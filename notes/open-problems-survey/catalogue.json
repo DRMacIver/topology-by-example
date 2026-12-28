@@ -44657,7 +44657,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.2, p. 462",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1992b). Motivated by the fact that realcompactness of C_p(X) implies countable minitightness t_m(X) = omega.",
+      "status_notes": "Settled; the solution record describes the answer.",
       "rank": 1459,
       "id": "TBE-OP-1459"
     },

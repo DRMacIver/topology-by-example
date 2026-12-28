@@ -8,13 +8,13 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TightTree.op1459
 points: 60
 notes: >-
-  A ZFC counterexample. Put a copy of the Cantor cube of weight continuum
-  at each node of the tree of finite sequences of cube points. Attach a
-  clopen child subtree at each label. A neighbourhood of a base point
-  contains all but finitely many of the subtrees attached in some
-  neighbourhood of its label. In each dense subspace the points whose
-  visible labels agree with the given label in only finitely many
-  coordinates witness failure of countable tightness. Countable
-  interpolability forces continuity on each base cube by separability
-  and bounds excursions into attached subtrees by compactness. Thus the
-  pointwise function space is realcompact.
+  A ZFC counterexample. Put a copy of the Cantor cube of weight continuum at each node of
+  the tree of finite sequences of cube points. Attach a clopen child subtree at each label.
+  A neighbourhood of a base point contains all but finitely many of the subtrees attached in
+  some neighbourhood of its label. In each dense subspace the points whose visible labels
+  agree with the given label in only finitely many coordinates witness failure of countable
+  tightness. Countable interpolability forces continuity on each base cube by separability
+  and bounds excursions into attached subtrees by compactness. Thus the pointwise function
+  space is realcompact. This answers Problem 4.10.2 of Tkachuk, A Cp-Theory Problem Book,
+  vol. 1, p. 462, in the negative as printed. It does not address Problem 4.10.1 on
+  condensing a realcompact Cp(X) onto a Lindelöf space (TBE-OP-1894).
