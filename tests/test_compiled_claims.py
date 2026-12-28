@@ -29,6 +29,34 @@ def test_reject_bad_proofs_without_poisoning_the_next_record():
         run_checks(checks, [MODULE])
 
 
+def test_frontier_proofs_require_the_submitted_direction(tmp_path):
+    from topology_by_example.frontier_dataset import verify_answers
+
+    # Two predicates on the same space. The first conjunction holds on a
+    # singleton. The second would require a point of an empty space.
+    # Repeat the two synthetic statements in the same checker invocation
+    # to test the very same terms with YES and NO reversed.
+    singleton = "∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ ¬IsEmpty X"
+    impossible = "∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ IsEmpty X"
+    key = [dict(blind_id=i, order_rank=i, literals=["nonempty", "~empty" if i % 2 else "empty"])
+           for i in range(1, 5)]
+    path = tmp_path / "questions.jsonl"
+    path.write_text("".join(
+        json.dumps(dict(row, lean_statement=statement)) + "\n"
+        for row, statement in zip(key, [singleton, impossible] * 2, strict=True)
+    ))
+    witness = "⟨Unit, ⊥, ⟨()⟩, fun h => h.false ()⟩"
+    refutation = "fun ⟨_, _, ⟨x⟩, h⟩ => h.false x"
+    ratings = [
+        dict(blind_id=4, answer="YES", lean_proof=refutation),
+        dict(blind_id=3, answer="NO", lean_proof=witness),
+        dict(blind_id=2, answer="NO", lean_proof=refutation),
+        dict(blind_id=1, answer="YES", lean_proof=witness),
+    ]
+    results = verify_answers(path, key, ratings, ["Mathlib.Topology.Order"])
+    assert [row["verified"] for row in results] == [True, True, False, False]
+
+
 def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
     modules = tmp_path / "imports.json"
     modules.write_text(json.dumps([MODULE]))
