@@ -1296,7 +1296,7 @@ section _Consolidated_007
 
 We disprove `QagtPartQ3.BanakhProtasovStrictInequalitiesDeltaSigma` (Banakh–Protasov,
 *Questions and Answers in General Topology* 40(2), Problem 2.3) by formalizing the ZFC inequality
-`non(ℳ) ≤ ∆` of Brech, Brendle, and Telles (*The coarse weight of indiscrete coarse structures*,
+`non(ℳ) ≤ ∆` of Brech, Brendle, and Telles (*Density cardinals*, arXiv:2410.21102,
 Theorem 13).
 
 The proof proceeds in three steps:

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4397
+resolution: equivalent
+equivalent_to: TBE-OP-3109
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquareCovers.op4397_iff_op3109
+points: 60
+notes: >-
+  Orthocompactness and metacompactness coincide for pointwise function spaces. The square of
+  Cₚ(X) is homeomorphic to Cₚ(X ⊕ X), so the two square questions are equivalent.
+  Preservation by squaring remains open.
+  This applies the theorem of TBE-OP-3534, proved by Lucas Wiman, to X and to X ⊕ X.
+  The source prints the conclusion as hereditarily orthocompact in both versions of the
+  question. This entry takes the plain version to ask for orthocompactness of the square, in
+  parallel with the hereditary version TBE-OP-4565.

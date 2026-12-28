@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6360
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Reserve.op6360
+points: 60
+notes: >-
+  Extend the construction for TBE-OP-11501 with a reserve E on which each motion fixes all
+  but finitely many points. Every homeomorphism still has a fixed point. Make the small
+  subsets of the reserve closed, using the filter common to the translates of a free
+  ultrafilter by the initial finite group. Each infinite subset of the reserve contains an
+  infinite small set, so compact sets meet the reserve finitely. A motion arbitrarily close
+  to the identity can take a fresh point of a fixed small set into the compact complement of
+  the reserve. This makes inversion discontinuous.

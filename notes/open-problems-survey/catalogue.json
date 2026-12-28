@@ -3,31 +3,31 @@
   "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11702,
+  "total_problems": 11707,
   "total_modules": 80,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5564,
-      "C": 5072
+      "B": 5568,
+      "C": 5073
     },
     "by_logical_type": {
-      "Type C (Consistency)": 895,
-      "Type A (ZFC)": 10692,
+      "Type C (Consistency)": 896,
+      "Type A (ZFC)": 10696,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4861,
+      "literature": 4866,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
     },
     "by_wave": {
       "Core": 7478,
-      "Wave 4 (Recent Progress/EGT/HSTT)": 634,
-      "Wave 1 (OPIT I & II)": 1175,
+      "Wave 4 (Recent Progress/EGT/HSTT)": 637,
+      "Wave 1 (OPIT I & II)": 1177,
       "Wave 3 (Monographs)": 1027,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
     },
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2629
+        "count": 2631
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1381
+        "count": 1384
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 9
+        "count": 14
       }
     }
   },
@@ -6024,7 +6024,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, Conjecture 5, p. 187",
       "axioms_or_forcing_note": "ZFC (equivalent to non-existence of a Dowker space with a sigma-disjoint base)",
-      "status_notes": "Open in ZFC as of 2026. Also Problem 14 of pearl-2007-open-problems-ii (Ch. 27, p. 236). Since every space with a sigma-disjoint base is screenable and collectionwise normal screenable spaces are paracompact, this is equivalent to asking whether a normal space with a sigma-disjoint base can be non-collectionwise normal or Dowker.",
+      "status_notes": "Open in ZFC as of 2026. Also Problem 14 of pearl-2007-open-problems-ii (Ch. 27, p. 236). A normal countably paracompact screenable space is paracompact. Since a σ-disjoint basis gives screenability, the negation is equivalent to TBE-OP-0527.",
       "rank": 100,
       "id": "TBE-OP-0100"
     },
@@ -7246,7 +7246,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 1, p. 78",
       "axioms_or_forcing_note": "ZFC conjecture; consistent relative to a proper class of measurable cardinals (Magidor).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 1, p. 78).",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 1, p. 78). TBE-OP-0528, the form asking only that every box power of X be Baire, is equivalent.",
       "rank": 142,
       "id": "TBE-OP-0142"
     },
@@ -10467,8 +10467,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §13, p. 48; also encyclopedia-general-topology, a-3 §6, p. 16",
-      "axioms_or_forcing_note": "De Groot's stronger question o(X) = 2^κ is independent of ZFC (Roitman), whereas whether o(X)^{ℵ_0} = o(X) holds for every infinite Hausdorff space remains open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Holds under GCH; reported to fail consistently for Hausdorff spaces (Juhász 1980, p. 97). Holds in ZFC for compact Hausdorff spaces (Shelah). De Groot's stronger question o(X) = 2^κ is independent of ZFC (Roitman).",
+      "status_notes": "The identity holds under GCH. Its failure for some Hausdorff space is also reported to be consistent (Juhász 1980, 4.6 and the remark after it, p. 97). That half is not yet formalised here.",
       "rank": 254,
       "id": "TBE-OP-0254"
     },
@@ -14280,8 +14280,8 @@
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 4AH, p. 339; Notes, p. 769",
-      "axioms_or_forcing_note": "Known when pi-weight is countable (van Douwen, Chae-Smith); open for separable spaces of uncountable pi-weight.",
-      "status_notes": "Classic surviving remote-point problem.",
+      "axioms_or_forcing_note": "Known when pi-weight is countable (van Douwen, Chae-Smith); separable spaces of uncountable pi-weight are reported to depend on additional axioms.",
+      "status_notes": "Equivalent to TBE-OP-1743. Dow (Trans. Amer. Math. Soc. 312, 1989) is reported to have a model with a separable non-pseudocompact space without remote points, and CH is reported to give remote points for non-pseudocompact ccc spaces of weight at most aleph_2, which covers the separable case. Neither direction is formalised here.",
       "rank": 387,
       "id": "TBE-OP-0387"
     },
@@ -18251,7 +18251,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 17, p. 752",
       "axioms_or_forcing_note": "Open even consistently; Rudin noted there is no known example under any set-theoretic assumption.",
-      "status_notes": "Open as of 2026. Classic problem of M. E. Rudin on Dowker spaces with strong base properties.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0100. A normal countably paracompact screenable space is paracompact, and a σ-disjoint basis implies screenability. M. E. Rudin asked this question about Dowker spaces with strong base properties.",
       "rank": 527,
       "id": "TBE-OP-0527"
     },
@@ -18278,7 +18278,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section j-6, p. 422",
       "axioms_or_forcing_note": "Open in ZFC; consistent relative to a proper class of measurable cardinals, with no known consistency proof of its negation.",
-      "status_notes": "Open as of 2026. One of the central conjectures in topological game theory.",
+      "status_notes": "Equivalent to TBE-OP-0142. The uniform exponent can be obtained by classifying spaces by their patterns of membership in a π-base. The conjecture remains open.",
       "rank": 528,
       "id": "TBE-OP-0528"
     },
@@ -31246,7 +31246,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 3, p. 99",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 3, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 3, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. TBE-OP-2996 is equivalent to this problem.",
       "rank": 986,
       "id": "TBE-OP-0986"
     },
@@ -48388,8 +48388,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 18, p. 169",
-      "axioms_or_forcing_note": "ZFC open; holds for locally compact and pseudocompact topological groups (Gutev-Nogura)",
-      "status_notes": "Open in ZFC; locally compact groups with a selection on 2^G are totally disconnected and orderable.",
+      "axioms_or_forcing_note": "Proved in ZFC. The source credits the locally compact case to Gutev and the pseudocompact case to Artico, Marconi, Pelant, Rotter and Tkachenko.",
+      "status_notes": "A Vietoris selection yields a clopen basis by testing finite translates and varying a single point. This answers the zero-dimensionality question for every Hausdorff topological group. The source also asks for a characterisation of the groups that admit such a selection, which is not addressed.",
       "rank": 1591,
       "id": "TBE-OP-1591"
     },
@@ -49000,8 +49000,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167",
-      "axioms_or_forcing_note": "ZFC problem; Questions 12 and 13 are equivalent by Gutev (2006).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167).",
+      "axioms_or_forcing_note": "Refuted in ZFC. The recorded equivalence of Questions 12 and 13 is due to Gutev (2006).",
+      "status_notes": "A refinement of the double arrow topology has a Vietoris selection but no clopen π-base. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167). The example is totally separated, as the source requires, but not regular. The metrizable case is not addressed and is TBE-OP-11756.",
       "rank": 1613,
       "id": "TBE-OP-1613"
     },
@@ -50477,7 +50477,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 3, pp. 11-12",
       "axioms_or_forcing_note": "h <= par_GP <= min(b, s) in ZFC; whether par_GP < min(b, s) is consistent remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Equality holds under CH. The consistency of strict inequality remains open.",
       "rank": 1666,
       "id": "TBE-OP-1666"
     },
@@ -50798,8 +50798,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §12, p. 49",
-      "axioms_or_forcing_note": "Holds for strongly Hausdorff / regular spaces (Juhász Theorem 12.5), for κ > c in ZFC, and for κ ≤ c under MA (Theorem 12.6); open in ZFC for arbitrary Hausdorff spaces with κ ≤ c.",
-      "status_notes": "Open in ZFC for Hausdorff spaces when κ ≤ c.",
+      "axioms_or_forcing_note": "Holds for strongly Hausdorff / regular spaces (Juhász Theorem 12.5), for κ > c in ZFC, and for κ ≤ c under MA (Theorem 12.6); reported to fail consistently for Hausdorff spaces with κ ≤ c (Juhász 1980, p. 96).",
+      "status_notes": "Attainment holds under GCH. It is reported to fail for some Hausdorff space after adding κ Cohen reals, for κ singular of countable cofinality (Juhász 1980, remarks after 4.4, p. 96). That half is not yet formalised here.",
       "rank": 1677,
       "id": "TBE-OP-1677"
     },
@@ -50825,8 +50825,8 @@
       ],
       "source_id": "juhasz-1980-cardinal",
       "locator": "Ch. 4, p. 102",
-      "axioms_or_forcing_note": "Open in ZFC; Juhasz resolved the corresponding sup = max problem for hL and (with Kunen-Roitman above c) for s at countable cofinality, leaving hd in T2 spaces open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Holds at strong limits (Juhász 1980, corollary to 4.2, p. 86); reported to fail consistently in T2 spaces at countable cofinality (pp. 96-97).",
+      "status_notes": "Under GCH the space itself attains its hereditary density. Attainment is reported to fail for some Hausdorff space after adding μ Cohen reals (Juhász 1980, pp. 96-97). That half is not yet formalised here.",
       "rank": 1678,
       "id": "TBE-OP-1678"
     },
@@ -52681,8 +52681,8 @@
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 4AH, p. 339; Notes, p. 769",
-      "axioms_or_forcing_note": "Every realcompact non-compact space is non-pseudocompact; open in ZFC.",
-      "status_notes": "Remains open; stronger hypothesis than general separable non-pseudocompact.",
+      "axioms_or_forcing_note": "Every realcompact non-compact space is non-pseudocompact; the general question is reported to depend on additional axioms.",
+      "status_notes": "Equivalent to TBE-OP-0387 by passage to the Hewitt realcompactification. The common question is not settled in this repository. Dow (Trans. Amer. Math. Soc. 312, 1989) is reported to have a model with a separable non-pseudocompact space without remote points, and CH is reported to give remote points for non-pseudocompact ccc spaces of weight at most aleph_2, which covers the separable case. Neither direction is formalised here.",
       "rank": 1743,
       "id": "TBE-OP-1743"
     },
@@ -62702,7 +62702,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 1 (Hodel), §12, p. 48; Ch. 2 (Juhász), §8, p. 108",
       "axioms_or_forcing_note": "Holds at every singular strong limit cardinal (Juhász Theorem 12.3) and at countable cofinality (Theorem 12.5); Roitman's counterexample at ℵ_{ω_1} is zero-dimensional T_2 but noncompact, leaving the compact T_2 case open.",
-      "status_notes": "Open in ZFC when κ is a non-strong-limit singular cardinal of uncountable cofinality.",
+      "status_notes": "The strong limit case gives a positive answer under GCH. The ZFC question remains open at non-strong-limit singular cardinals of uncountable cofinality.",
       "rank": 2098,
       "id": "TBE-OP-2098",
       "difficulty": "D4",
@@ -62789,8 +62789,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2, p. 108",
-      "axioms_or_forcing_note": "Open in ZFC; Roitman showed failure is consistent when c >= aleph_{omega_1}, while the regime 2^{aleph_0} < mu remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Holds at strong limits; reported to fail consistently above the continuum at cofinality ω₂ (Juhász 1980, 7.4). Roitman showed that failure is consistent when c >= aleph_{omega_1}. Cofinality ω₁ above the continuum remains open in the source.",
+      "status_notes": "Attainment holds under GCH. It is reported to fail for some Hausdorff space when CH holds and 2^ℵ₁ ≥ ℵ_{ω₂} (Juhász 1980, 7.4, pp. 145-146, with κ = ω₁). That half is not yet formalised here. The case of cofinality ω₁ above the continuum is the one the Handbook leaves open (p. 108).",
       "rank": 2101,
       "id": "TBE-OP-2101"
     },
@@ -62933,8 +62933,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.11 & Remark 2.12, p. 8",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
+      "axioms_or_forcing_note": "The construction uses no extra set-theoretic assumptions.",
+      "status_notes": "Proved in ZFC by comparing increasing and arbitrary partial bijections. Surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
       "rank": 2106,
       "id": "TBE-OP-2106"
     },
@@ -62962,7 +62962,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.5, p. 6",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 2107,
       "id": "TBE-OP-2107"
     },
@@ -86515,7 +86515,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 11B, p. 409",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; even for Delistathis-Watson's CH cosmic example it was unknown whether it is a quotient of a separable metrizable space.",
+      "status_notes": "Equivalent to the negation of TBE-OP-1221 by the dimension inequalities for Lindelöf spaces. Even for Delistathis-Watson's CH cosmic example it was unknown whether it is a quotient of a separable metrizable space.",
       "rank": 2943,
       "id": "TBE-OP-2943"
     },
@@ -86790,7 +86790,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, §1.3 Problem 2, p. 124",
       "axioms_or_forcing_note": "ZFC (cardinal inequality for compact radial spaces)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether density is always bounded by the successor of cellularity in compact radial spaces.",
+      "status_notes": "Under GCH the density of a compact radial Hausdorff space is at most the successor of its cellularity. The ZFC question remains open.",
       "rank": 2953,
       "id": "TBE-OP-2953"
     },
@@ -88020,7 +88020,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 3, p. 7",
       "axioms_or_forcing_note": "If kappa is sufficiently large relative to X, Dow asked whether kappa x X must always acquire a remote point; open in ZFC.",
-      "status_notes": "Open (Dow Question 3).",
+      "status_notes": "Equivalent to TBE-OP-0986 by passage to the Stone–Čech compactification of the second factor. Dow’s question remains open in ZFC.",
       "rank": 2996,
       "id": "TBE-OP-2996"
     },
@@ -91191,7 +91191,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 5, p. 596",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6.",
+      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent.",
       "rank": 3109,
       "id": "TBE-OP-3109"
     },
@@ -96976,8 +96976,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 87, p. 380",
-      "axioms_or_forcing_note": "ZFC open problem in Moore space theory.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "There is a regularly submetrizable Moore space in which a point cannot be separated from a closed set by a continuous real function. Formalization corrected on 2026-12-11 (issue #46). Both neighborhoods are open in the original topology.",
       "rank": 3317,
       "id": "TBE-OP-3317"
     },
@@ -99168,7 +99168,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(3), p. 9",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3396,
       "id": "TBE-OP-3396"
     },
@@ -99224,7 +99224,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.14, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
+      "status_notes": "Refuted by restricting bounded-distance entourages to respect cuts chosen by a recurrent ultrafilter. Surveyed in QAGT 40(2) (2022). Formalization corrected on 2026-12-11 (issue #46). Delta-equivalence compares pairs of close sets.",
       "rank": 3398,
       "id": "TBE-OP-3398"
     },
@@ -99251,8 +99251,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.16, p. 9",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "ZFC. A positive answer is reported in the literature.",
+      "status_notes": "Reported resolved (yes, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3399,
       "id": "TBE-OP-3399"
     },
@@ -99280,7 +99280,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(4), p. 9",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3400,
       "id": "TBE-OP-3400"
     },
@@ -99308,7 +99308,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.10, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Under CH every countable base admits an infinite discrete subset by diagonal selection, and the cellular construction in TBE-OP-1684 attains weight ℵ₁. Thus equality is consistent. Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "The minimum is 𝔟 in ZFC by a construction with interval partitions. Equality under CH was proved earlier, using the cellular construction in TBE-OP-1684. Surveyed in QAGT 40(2) (2022).",
       "rank": 3401,
       "id": "TBE-OP-3401"
     },
@@ -99335,8 +99335,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(1), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The reverse weak inequality is provable in ZFC.",
+      "status_notes": "The proposed strict inequality is impossible since ↑↓ = non(ℳ) ≤ Σ. This follows from T. Banakh, Small uncountable cardinals in large-scale topology, Theorem 8.1, and C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14. Surveyed in QAGT 40(2) (2022).",
       "rank": 3402,
       "id": "TBE-OP-3402"
     },
@@ -99363,8 +99363,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(2), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "Equality is provable in ZFC.",
+      "status_notes": "The strict inequality is impossible since ↑↓ = non(ℳ). This follows from T. Banakh, Small uncountable cardinals in large-scale topology, Theorem 8.1, and C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14. Surveyed in QAGT 40(2) (2022).",
       "rank": 3403,
       "id": "TBE-OP-3403"
     },
@@ -100941,7 +100941,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 9 discussion, p. 227",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Bennett and Chaber note that an affirmative answer already forces submetacompactness and implies developability of the second generation of MOBI_4.",
+      "status_notes": "Equivalent to TBE-OP-3060 because on perfectly normal spaces weak submetacompactness implies submetacompactness. Bennett and Chaber note that an affirmative answer already forces submetacompactness and implies developability of the second generation of MOBI_4.",
       "rank": 3459,
       "id": "TBE-OP-3459"
     },
@@ -105705,8 +105705,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 7 remark, p. 628",
-      "axioms_or_forcing_note": "Consistency / ZFC (known CH examples with dim > n also have dim < Ind).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The universal assertion fails in ZFC. The known CH examples cited in the original note have dim < Ind.",
+      "status_notes": "Refuted at n = 1, where every normal connected manifold is orderable or a circle and so has covering dimension at most one. The source asks for such a manifold for each n and states no lower bound on n, but its remark concerns dimensions two and above. Those cases are not addressed and are TBE-OP-11757.",
       "rank": 3630,
       "id": "TBE-OP-3630"
     },
@@ -110635,8 +110635,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
-      "axioms_or_forcing_note": "Open in ZFC; higher-cardinal counterpart of Ceder's M3 = M1 problem.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "A κ-stratification gives a clopen basis in κ closure-preserving families, hence the M₁ property. The source asks this also without additivity, which is TBE-OP-11754, and for κ = ω, which is TBE-OP-0002. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 3803,
       "id": "TBE-OP-3809"
     },
@@ -113305,7 +113305,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.9 (general case), p. 548",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. TBE-OP-4565, the same question for hereditary orthocompactness, is equivalent.",
       "rank": 3899,
       "id": "TBE-OP-3905"
     },
@@ -117378,7 +117378,7 @@
       "source_id": "qagt-v28n1-p27-fedorchuk",
       "locator": "Question 4.1, p. 19",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; by Borst's example of a wid-compactum without property C, at least one of Questions 4.1 and 4.2 has a negative answer. Lean statement corrected 2026-12-09 (reported in issue #46): the order of the refining families was bounded with a cardinality that is 0 for infinite sets, so every normal T1 space was an (m, n)-C-space (in particular an m-C-space); the number of members containing a point is now bounded as an extended cardinality.",
+      "status_notes": "Equivalent to TBE-OP-1644 by converting bounded multiplicity into binary choices for closed pairs. The source asks this for all normal T1 spaces, using finite subfamilies in the definition, whereas the equivalence concerns compact metrizable spaces only. By Borst's example of a wid-compactum without property C, at least one of Questions 4.1 and 4.2 has a negative answer. Lean statement corrected 2026-12-09 (reported in issue #46): the order of the refining families was bounded with a cardinality that is 0 for infinite sets, so every normal T1 space was an (m, n)-C-space (in particular an m-C-space); the number of members containing a point is now bounded as an extended cardinality.",
       "rank": 4044,
       "id": "TBE-OP-4050",
       "difficulty": "D3",
@@ -117913,8 +117913,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A15, p. 8",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems A15, p. 8; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Yes when 2^κ = κ⁺ (note in the source); open in ZFC.",
+      "status_notes": "Yes under GCH, as the source notes for each κ with 2^κ = κ⁺. The initial segment topology on the binary branches gives an example. The ZFC question remains open.",
       "rank": 4063,
       "id": "TBE-OP-4069"
     },
@@ -118852,8 +118852,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
-      "axioms_or_forcing_note": "Open in ZFC; for kappa = omega, Gruenhage and Junnila proved M3 = M2, whereas the uncountable regular cardinal analogue remains open.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The clopen basis constructed from the stratification is also a closed quasi-base. The source already states this case, with additivity assumed, as a theorem. Its open question drops additivity, and is TBE-OP-11753. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4096,
       "id": "TBE-OP-4102"
     },
@@ -127191,7 +127191,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3109 since the square is a pointwise function space on a disjoint sum and TBE-OP-3534 applies to both. Preservation by squaring remains open. The source prints the conclusion as hereditarily orthocompact in both versions of the question. This entry takes the plain version to ask for orthocompactness of the square, in parallel with the hereditary version TBE-OP-4565.",
       "rank": 4391,
       "id": "TBE-OP-4397"
     },
@@ -130757,8 +130757,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
-      "axioms_or_forcing_note": "Open in ZFC; relates higher-cardinal stratifiability to clopen closure-preserving bases.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The clopen basis follows from the stratification and κ-additivity alone, and the strong zero-dimensionality assumed here is automatic by TBE-OP-4436. The source asks this for every infinite cardinal and without additivity. TBE-OP-11755 is the question without additivity for uncountable κ. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4519,
       "id": "TBE-OP-4542"
     },
@@ -130785,8 +130785,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 274",
-      "axioms_or_forcing_note": "Open in ZFC; open even though omega_mu-Nagata spaces are first-order generalizations of omega_mu-metric spaces.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "axioms_or_forcing_note": "Proved in ZFC for uncountable regular κ with the stated κ-additivity assumption.",
+      "status_notes": "The smaller neighbourhoods in a Nagata assignment yield a clopen basis in κ closure-preserving families. The argument is the one used for TBE-OP-3809, TBE-OP-4102 and TBE-OP-4542. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
       "rank": 4520,
       "id": "TBE-OP-4543"
     },
@@ -131412,7 +131412,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (hereditarily orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-3905. The argument identifying metacompactness and orthocompactness in pointwise function spaces also works for the hereditary properties. Preservation by squaring remains open.",
       "rank": 4542,
       "id": "TBE-OP-4565"
     },
@@ -171997,7 +171997,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001111101101001110000",
       "axioms_or_forcing_note": "",
-      "status_notes": "One can move a point by a homeomorphism supported in a small open set. Combining such moves at infinitely many scales requires control of continuity at accumulation points without a compatible metric. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
+      "status_notes": "One can move a point by a homeomorphism supported in a small open set. Combining such moves at infinitely many scales requires control of continuity at accumulation points without a compatible metric. Failure of countable dense homogeneity requires a separable example despite nonmetrizability. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty. Equivalent to TBE-OP-6330, the corresponding question for noncompact spaces.",
       "rank": 6022,
       "id": "TBE-OP-6069",
       "difficulty": "D4"
@@ -179277,7 +179277,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001111101101001001000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Two-point transitivity makes the failure of Hausdorff separation uniform over distinct pairs. Thus every two nonempty open sets meet. The cofinite topology has this property, but all permutations are continuous there and a shift on a countable subset has infinite order. A fixed-point-free homeomorphism would have to partition the space into finite cycles of uniformly bounded length, each of size at least two. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty.",
+      "status_notes": "Two-point transitivity makes the failure of Hausdorff separation uniform over distinct pairs. Thus every two nonempty open sets meet. The cofinite topology has this property, but all permutations are continuous there and a shift on a countable subset has infinite order. A fixed-point-free homeomorphism would have to partition the space into finite cycles of uniformly bounded length, each of size at least two. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty. Such a space exists in ZFC. Infinite products of commuting involutions give uncountably many homeomorphisms, and one involution has no fixed point.",
       "rank": 6282,
       "id": "TBE-OP-6329",
       "difficulty": "D3"
@@ -179305,7 +179305,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001111101101001100000",
       "axioms_or_forcing_note": "",
-      "status_notes": "The space cannot be first countable. Otherwise local perturbations on disjoint sets shrinking to a point could delay returns by arbitrarily many steps, producing a single homeomorphism of infinite order. A countable space would also admit a locally finite family of such perturbations. A fixed-point-free homeomorphism would have to partition the space into finite cycles of uniformly bounded length, each of size at least two. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty.",
+      "status_notes": "The space cannot be first countable. Otherwise local perturbations on disjoint sets shrinking to a point could delay returns by arbitrarily many steps, producing a single homeomorphism of infinite order. A countable space would also admit a locally finite family of such perturbations. A fixed-point-free homeomorphism would have to partition the space into finite cycles of uniformly bounded length, each of size at least two. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty. Equivalent to TBE-OP-6069. Puncturing the two halves of a compact double gives a noncompact example, and a noncompact example contains a compact open set whose double is a compact one.",
       "rank": 6283,
       "id": "TBE-OP-6330",
       "difficulty": "D4"
@@ -179837,7 +179837,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001111101111001001000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Two-point transitivity makes the failure of Hausdorff separation uniform over distinct pairs. Thus every two nonempty open sets meet. The cofinite topology has this property, but all permutations are continuous there and a shift on a countable subset has infinite order. An action by translations cannot supply this example, since every nonidentity translation is fixed-point-free. Interchanging two specified points still permits fixed points elsewhere. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty.",
+      "status_notes": "Two-point transitivity makes the failure of Hausdorff separation uniform over distinct pairs. Thus every two nonempty open sets meet. The cofinite topology has this property, but all permutations are continuous there and a shift on a countable subset has infinite order. An action by translations cannot supply this example, since every nonidentity translation is fixed-point-free. Interchanging two specified points still permits fixed points elsewhere. Failure of countable dense homogeneity requires a countable dense subset. Checked the catalogue, recorded implications, named spaces, unary constructions and pairs of named spaces. Literature search limited to work on homogeneous spaces, periodic transformation groups and infinite permutation groups. No claim of novelty. Such a space exists in ZFC. It uses the construction for TBE-OP-6329, restricted to the kernel of the first retraction.",
       "rank": 6302,
       "id": "TBE-OP-6349",
       "difficulty": "D3"
@@ -187174,7 +187174,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001100001101001000000",
       "axioms_or_forcing_note": "",
-      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Translations on the incidence components cannot supply strong local homogeneity. A nonidentity translation fixes no point of its component, whereas a move supported in a proper open subset must fix the complement. A fixed-point-free action is needed on every orbit. Permuting three isolated points can break commutativity but cannot remove a fixed point on another orbit. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion.",
+      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Translations on the incidence components cannot supply strong local homogeneity. A nonidentity translation fixes no point of its component, whereas a move supported in a proper open subset must fix the complement. A fixed-point-free action is needed on every orbit. Permuting three isolated points can break commutativity but cannot remove a fixed point on another orbit. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion. Equivalent to TBE-OP-6619, the corresponding question with the homeomorphism fixed-point property. Such a space exists in ZFC, namely the sum of the space for TBE-OP-6329 and a discrete pair.",
       "rank": 6564,
       "id": "TBE-OP-6611",
       "difficulty": "D4"
@@ -187202,7 +187202,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001100001101001100000",
       "axioms_or_forcing_note": "",
-      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Every orbit must itself be Hausdorff, ruling out the infinite hyperconnected incidence components. A discrete infinite orbit would admit a permutation of infinite order. A fixed-point-free action is needed on every orbit. Permuting three isolated points can break commutativity but cannot remove a fixed point on another orbit. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion.",
+      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Every orbit must itself be Hausdorff, ruling out the infinite hyperconnected incidence components. A discrete infinite orbit would admit a permutation of infinite order. A fixed-point-free action is needed on every orbit. Permuting three isolated points can break commutativity but cannot remove a fixed point on another orbit. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion. Equivalent to TBE-OP-6620, the corresponding question with the homeomorphism fixed-point property.",
       "rank": 6565,
       "id": "TBE-OP-6612",
       "difficulty": "D4"
@@ -187398,7 +187398,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001100001111001000000",
       "axioms_or_forcing_note": "",
-      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Translations on the incidence components cannot supply strong local homogeneity. A nonidentity translation fixes no point of its component, whereas a move supported in a proper open subset must fix the complement. At least one orbit must force a fixed point, since independent fixed-point-free choices would combine. A lone isolated point can provide this if the other orbits are crowded. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion.",
+      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Translations on the incidence components cannot supply strong local homogeneity. A nonidentity translation fixes no point of its component, whereas a move supported in a proper open subset must fix the complement. At least one orbit must force a fixed point, since independent fixed-point-free choices would combine. A lone isolated point can provide this if the other orbits are crowded. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion. Equivalent to TBE-OP-6611. After suitable summands are adjoined, a single isolated point forces a fixed point and an isolated pair allows a homeomorphism without fixed points. Such a space therefore exists in ZFC, by the solution of TBE-OP-6611.",
       "rank": 6572,
       "id": "TBE-OP-6619",
       "difficulty": "D4"
@@ -187426,7 +187426,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00001100001111001100000",
       "axioms_or_forcing_note": "",
-      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Every orbit must itself be Hausdorff, ruling out the infinite hyperconnected incidence components. A discrete infinite orbit would admit a permutation of infinite order. At least one orbit must force a fixed point, since independent fixed-point-free choices would combine. A lone isolated point can provide this if the other orbits are crowded. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion.",
+      "status_notes": "The orbits form a finite clopen partition. Some homogeneous summand must have uncountably many homeomorphisms, since independent actions of finitely many countable groups give only countably many choices. Neither incidence sum achieves this with finitely many orbits. Every orbit must itself be Hausdorff, ruling out the infinite hyperconnected incidence components. A discrete infinite orbit would admit a permutation of infinite order. At least one orbit must force a fixed point, since independent fixed-point-free choices would combine. A lone isolated point can provide this if the other orbits are crowded. Failure of countable dense homogeneity forces separability, so only countably many open orbits are possible. The Boolean incidence sum has too many. Checked the recorded implications, catalogue resolutions, named spaces and unary and binary constructions, including the new incidence sums. Literature search limited to the homeomorphism group study and its frontier discussion. Equivalent to TBE-OP-6612. A noncompact orbit yields a noncompact space with a homeomorphism without fixed points, to which one adds an isolated point or an isolated pair.",
       "rank": 6573,
       "id": "TBE-OP-6620",
       "difficulty": "D4"
@@ -335725,7 +335725,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.CpCantorCubeOmegaOneCondensesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 37,
+      "lean_line": 39,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Condensation of C_p of the Cantor cube of weight omega_1 onto a compact Hausdorff space",
       "domain": "cp-theory-function-spaces",
@@ -335758,7 +335758,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 46,
+      "lean_line": 48,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Manifolds of weight < c under not CH: developable or containing omega_1",
       "domain": "set-theoretic-topology",
@@ -335790,7 +335790,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.VaughanReduceTwoPowCInFamilyProductCountableCompactness",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 57,
+      "lean_line": 59,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
       "title": "Reducing 2^c in the countable-compactness test for products of families",
       "domain": "set-theoretic-topology",
@@ -335824,7 +335824,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalCountablyParacompactDowkerSquareZfc",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 67,
+      "lean_line": 69,
       "wave": "Core",
       "title": "Countably paracompact normal space with a Dowker square in ZFC",
       "domain": "general-ordered-topology",
@@ -335857,7 +335857,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.ProductTwoLinearlyLindelofPSpacesLinearlyLindelof",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 74,
+      "lean_line": 76,
       "wave": "Wave 1 (OPIT I & II)",
       "title": "Linear Lindelöfness of the product of two linearly Lindelöf p-spaces",
       "domain": "set-theoretic-topology",
@@ -335888,7 +335888,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.QuasiFSpaceProjectiveInZIrreducibleCategory",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 102,
+      "lean_line": 104,
       "wave": "Wave 3 (Monographs)",
       "title": "Projectivity of quasi-F-spaces in the category of z-irreducible maps",
       "domain": "set-theoretic-topology",
@@ -335924,7 +335924,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 114,
+      "lean_line": 116,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Invariance of trdim under multiplication by the Cantor set, for normal products",
       "domain": "continua-dimension",
@@ -335956,7 +335956,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableTrdimNoCompactificationWithTrind",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 124,
+      "lean_line": 126,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Metrizable spaces with trdim having no compactification with trind",
       "domain": "continua-dimension",
@@ -335987,7 +335987,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.AllPowersAlphaNormalImpliesCompact",
       "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
       "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
-      "lean_line": 140,
+      "lean_line": 142,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Compactness from alpha-normality of all powers",
       "domain": "general-ordered-topology",
@@ -336006,14 +336006,179 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Ludwig), Question 6, p. 158",
-      "axioms_or_forcing_note": "X must be countably compact, by a theorem of D. K. Burke and L. D. Ludwig on alpha-normal products.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "All powers are normal by applying α-normality with additional binary coordinates. Compactness follows from the β-normal case. Follow-up to TBE-OP-3081, which was settled in a form that differs from this question.",
       "rank": 11705,
       "id": "TBE-OP-11752",
       "follow_up_to": "TBE-OP-3081",
       "literature_search": "The source was read and one web search was made when the original entry was reviewed; it found no answer to this form.",
       "difficulty": "D3",
-      "difficulty_reason": "Only countably compact spaces remain, and the argument for beta-normality does not apply directly."
+      "difficulty_reason": "The β-normal argument requires disjoint closures. A sufficiently large extra Cantor cube turns α-normality of the product into normality of the factor."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMTwo",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 195,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Quasi-bases of linearly stratifiable spaces without additivity",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "If an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving quasi-base with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index"
+      ],
+      "origin_authors": [
+        "P. Nyikos",
+        "H.-C. Reichel",
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-4102.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4102, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source.",
+      "rank": 11706,
+      "id": "TBE-OP-11753",
+      "follow_up_to": "TBE-OP-4102",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "The argument for additive spaces uses open intersections of fewer than kappa open sets, which are not available here."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LinearlyStratifiableImpliesMOne",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 202,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Bases of linearly stratifiable spaces without additivity",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "If an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving base with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index"
+      ],
+      "origin_authors": [
+        "J. G. Ceder",
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-3809.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3809, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source. A positive answer implies one for TBE-OP-11753.",
+      "rank": 11707,
+      "id": "TBE-OP-11754",
+      "follow_up_to": "TBE-OP-3809",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "A positive answer also settles the question for quasi-bases, which is itself open without additivity."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.StronglyZeroDimLinearlyStratifiableImpliesMZero",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 210,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Clopen bases of strongly zero-dimensional linearly stratifiable spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 75,
+      "tier": "C",
+      "statement_prose": "If X is strongly zero-dimensional and an uncountable regular cardinal kappa is the least infinite cardinal over which X is stratifiable, must X have a linearly closure-preserving base of clopen sets with a cofinal set of order type kappa?",
+      "standing_assumptions": [
+        "Uncountable regular cardinal kappa",
+        "kappa is the least infinite cardinal over which X is stratifiable, with a stratification that increases with its index",
+        "X is strongly zero-dimensional"
+      ],
+      "origin_authors": [
+        "Y. Yasui"
+      ],
+      "source_id": "encyclopedia-general-topology",
+      "locator": "Section e-13, p. 282",
+      "axioms_or_forcing_note": "ZFC. For κ-additive spaces the answer is yes, by TBE-OP-4542.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-4542, which assumes that intersections of fewer than kappa open sets are open. The families are linearly closure-preserving with a cofinal set of order type kappa, as in the source. The source asks this for every infinite cardinal, including the first.",
+      "rank": 11708,
+      "id": "TBE-OP-11755",
+      "follow_up_to": "TBE-OP-4542",
+      "literature_search": "The source, published in 2004, calls the question open. One web search in December 2026 found no answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "Strong zero-dimensionality separates zero sets by clopen sets but does not give closure-preserving families without additivity."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.MetrizableVietorisSelectionClopenPiBase",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 219,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Clopen π-bases of metrizable spaces with a Vietoris selection",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Must every infinite metrizable space with a continuous Vietoris selection, in which each point is an intersection of clopen sets, have a clopen π-base?",
+      "standing_assumptions": [
+        "Infinite metrizable space in which each point is an intersection of clopen sets",
+        "A continuous Vietoris selection on the nonempty closed subsets"
+      ],
+      "origin_authors": [
+        "V. Gutev",
+        "T. Nogura"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 17 (Gutev-Nogura), Questions 12 & 13, p. 167",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-1613, which was settled by a space that is not regular.",
+      "rank": 11709,
+      "id": "TBE-OP-11756",
+      "difficulty": "D3",
+      "difficulty_reason": "The Hausdorff counterexample to the original statement is not regular, so it gives nothing here.",
+      "literature_search": "V. Gutev (arXiv:2606.01431v3, November 2026) states the question as open even for separable metrizable spaces.",
+      "follow_up_to": "TBE-OP-1613"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalManifoldEqualDimLargeIndGtNFromTwo",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 229,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Normal n-manifold with dim(M) = Ind(M) > n for n at least 2",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "For every integer n >= 2, does there exist a normal connected topological n-manifold M with dim(M) = Ind(M) finite and greater than n?",
+      "standing_assumptions": [
+        "Normal connected Hausdorff topological n-manifold",
+        "n >= 2"
+      ],
+      "origin_authors": [
+        "V. A. Chatyrko"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 57 (Chatyrko), Question 7 remark, p. 628",
+      "axioms_or_forcing_note": "The known examples under CH have dim < Ind.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3630, which fails only at n = 1.",
+      "rank": 11710,
+      "id": "TBE-OP-11757",
+      "difficulty": "D4",
+      "difficulty_reason": "The case n = 2 contains TBE-OP-1642 and the case n = 3 contains TBE-OP-2059.",
+      "literature_search": "One web search in December 2026 found only examples under CH with dim < Ind.",
+      "follow_up_to": "TBE-OP-3630"
     }
   ],
   "legacy_points": {

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2943
+resolution: equivalent
+equivalent_to: TBE-OP-1221
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QuotientDimension.op2943_iff_not_op1221
+points: 60
+notes: >-
+  A quotient of a separable metrizable space is Lindelöf. For a regular Hausdorff quotient
+  the inequalities dim ≤ ind ≤ Ind hold, and the covering dimension agrees with that of its
+  Stone–Čech compactification. Thus failure of equality is equivalent to the existence of a
+  quotient with dim ≤ n < Ind. The existence question remains open.

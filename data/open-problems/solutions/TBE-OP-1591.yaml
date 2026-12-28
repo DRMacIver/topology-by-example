@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1591
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VietorisGroups.op1591
+points: 60
+notes: >-
+  For a non-discrete Hausdorff group, continuity at the whole group gives finite tests
+  stable under deletion of a single point. Translating finite sets and translating the
+  selected points back gives continuous finite-valued maps separating points. Varying a
+  single member of a finite test then gives clopen neighbourhoods inside any prescribed
+  neighbourhood. The discrete case is immediate. The source also
+  asks for a characterisation of the groups with such a selection, which is not addressed.
