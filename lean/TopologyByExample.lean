@@ -4268,6 +4268,9 @@ public import TopologyByExample.Forcing.IdealChains.Models
 public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.LabelledPairs.Model
 public import TopologyByExample.Forcing.LabelledPairs.Sentence
+public import TopologyByExample.Forcing.MarkedTree.Bridge
+public import TopologyByExample.Forcing.MarkedTree.Model
+public import TopologyByExample.Forcing.MarkedTree.Sentence
 public import TopologyByExample.Forcing.MartinPoints.Models
 public import TopologyByExample.Forcing.Orthogonal.Normal
 public import TopologyByExample.Forcing.Orthogonal.Universe
@@ -9611,6 +9614,8 @@ public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.DowCompacta.Space
 public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
 public import TopologyByExample.Theorems.LabelledAutomorphisms.Lift
+public import TopologyByExample.Theorems.MarkedTree.Normal
+public import TopologyByExample.Theorems.MarkedTree.Selection
 public import TopologyByExample.Theorems.SequentialB.LabelledCrossing
 public import TopologyByExample.Theorems.ThinSets.Free
 public import TopologyByExample.Theorems.ThinSets.Perfect

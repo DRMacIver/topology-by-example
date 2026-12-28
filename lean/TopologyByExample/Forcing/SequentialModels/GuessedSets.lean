@@ -8,13 +8,14 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.OCAZFC.Stages
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 
 /-!
 # Guessing subsets of the last model at intermediate stages
 
-Consider a countable support iteration of proper posets of length `ω₂` over a model with diamond
-for stationary systems. Assume CH at every proper initial stage and the `ℵ₂`-chain condition for
-the full iteration, which has at most `ℵ₂` conditions. Let `Z` be a set in the ground model with
+Consider a countable support iteration of length `ω₂` over a model with diamond
+for stationary systems. Assume the full iteration preserves `ω₁`, satisfies the
+`ℵ₂`-chain condition and has at most `ℵ₂` conditions. Let `Z` be a set in the ground model with
 an injection `i` into `ω₂`. We construct in the ground model a sequence of names `ν(α)` such that
 `ν(α)` is a name for the forcing of the first `α` stages and the following holds. For each subset
 `X` of `Z` in the last model and each increasing definable test on `ω₂` there is a stage `α`
@@ -170,15 +171,10 @@ is in the guessed set. Only the part of `c` below `α` is used. -/
     ∃ w ∈ α, ZFSet.pair w p ∈ c ∧ ∃ n ∈ aleph2In M.carrier, ZFSet.pair (ZFSet.pair ξ w) n ∈ e ∧
       ∃ h ∈ ran g, ZFSet.pair α h ∈ g ∧ ZFSet.pair n ZFSet.omega ∈ h
 
-/-- **Guessing subsets of the last model.** The sequence `g` and the pairing function `e` do not
-depend on the iteration. -/
-theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
-    (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
-    (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
-    (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
-    (hcs : ∀ p ∈ (full S).P, ∃ w ∈ aleph2In M.carrier, ZFSet.pair w p ∈ c)
-    (hZ : Z ∈ M.carrier) (hi : i ∈ M.carrier)
-    (hii : ∀ z ∈ Z, ∀ z' ∈ Z, ∀ ξ, ZFSet.pair z ξ ∈ i → ZFSet.pair z' ξ ∈ i → z = z') :
+/-- A sequence of names anticipating every subset of the indexed ground set
+at stages closed under any given increasing test. -/
+@[expose] def HasGuessingNames (S : CSIterSpec M (aleph2In M.carrier))
+    (Z i e g c : ZFSet.{u}) : Prop :=
     ∃ ν ∈ M.carrier, ZFSet.IsFunc (aleph2In M.carrier) (codes (full S) Z) ν ∧
       (∀ α (hα : α ∈ aleph2In M.carrier), apply ν α ∈ codes (poset (S := S) hα) Z ∧
         ∀ t ∈ dom (check (full S).one Z), ∀ p ∈ (full S).P,
@@ -190,7 +186,20 @@ theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
             y ⊆ z → Q x y → Q x z) →
           ∃ α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
             (∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ Q γ α) ∧
-            ∀ z, z ∈ val (upTo (S := S) α G) (apply ν α) ↔ z ∈ X ∧ ∃ ξ ∈ α, ZFSet.pair z ξ ∈ i := by
+            ∀ z, z ∈ val (upTo (S := S) α G) (apply ν α) ↔ z ∈ X ∧ ∃ ξ ∈ α, ZFSet.pair z ξ ∈ i
+
+/-- **Guessing subsets of the last model.** The sequence `g` and the pairing function `e` do not
+depend on the iteration. -/
+theorem exists_guessing_names_of_preserves (hcc : HasAleph2CC M.carrier (full S))
+    (hp₁ : ∀ G (hG : IsGeneric (full S) G),
+      aleph1In (finalModel hG).carrier = aleph1In M.carrier) {Z i e g c : ZFSet.{u}}
+    (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
+    (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
+    (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
+    (hcs : ∀ p ∈ (full S).P, ∃ w ∈ aleph2In M.carrier, ZFSet.pair w p ∈ c)
+    (hZ : Z ∈ M.carrier) (hi : i ∈ M.carrier)
+    (hii : ∀ z ∈ Z, ∀ z' ∈ Z, ∀ ξ, ZFSet.pair z ξ ∈ i → ZFSet.pair z' ξ ∈ i → z = z') :
+    HasGuessingNames S Z i e g c := by
   let κ := aleph2In M.carrier
   have hκ : κ ∈ M.carrier := aleph2In_mem
   have hκo : ZFSet.IsOrdinal κ := isOrdinal_aleph2In
@@ -249,9 +258,13 @@ theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
   let N := (finalModel hG).carrier
   have hsub : M.carrier ⊆ N := ground_subset hG
   have hκN := hsub hκ
-  have hreg : IsRegularCardinalIn N κ := regular_of_chStages hG hAll
+  have h1 := hp₁ G hG
+  have h2 : aleph2In N = κ := aleph2CC_preserves_alephNat M _ hcc hG h1 2
+  have hreg : IsRegularCardinalIn N κ := by
+    rw [← h2]
+    exact (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In
+      (omega_subset_alephNatIn 1)).1
   have h1N : aleph1In M.carrier ∈ κ := aleph1In_mem_aleph2In
-  have hP : IsProperIn M.carrier (full S) := hAll.isProper_stage (ZFSet.mem_insert _ _)
   have hGN : genericSet (full S) G ∈ N := genericSet_mem_genericExtension _ hG.toIsFilter
   have hlift {A B : ZFSet.{u}} (h : HasInjectionIn M.carrier A B) : HasInjectionIn N A B :=
     let ⟨f, hf, h⟩ := h; ⟨f, hsub hf, h⟩
@@ -306,7 +319,7 @@ theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
         (h₁ ρ hρ) (h₂ ρ hρ))
       (exists_and_of_mono hκo (fun y _ y' _ ↦ hT₃m ρ y y') (hQm ρ hρ) (h₃ ρ hρ) (hQe ρ hρ))
   -- The guess.
-  obtain ⟨m, hm, hmf, hmH⟩ := exists_ground_bound (full S) hAll.aleph2CC hG hH hHe
+  obtain ⟨m, hm, hmf, hmH⟩ := exists_ground_bound (full S) hcc hG hH hHe
   obtain ⟨α, hα, hαb, hαc, hαg⟩ := hguess f hf hff
     (fun ρ y ↦ ∀ v ∈ κ, ZFSet.pair ρ v ∈ m → v ⊆ y) (by zfdef) (exists_above hmf)
     fun x _ y _ z hz hyz h v hv hxv ↦ (h v hv hxv).trans ((hκo.mem hz).isTransitive _ hyz)
@@ -319,7 +332,7 @@ theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
     have hya : y ∈ α := h _ hv (pair_apply_mem (isFunction_of_isFunc hmf)
       ((dom_eq_of_isFunc hmf).symm ▸ hακ hγ)) hy
     exact ⟨γ, hγ, hβγ, hHm γ (hακ hγ) y (hακ hya) α hα (hαo.isTransitive _ hya) hyH⟩
-  refine ⟨α, hα, hαb.extend (full S) hP hG (trans hκ hα), fun β hβ ↦ ?_, fun z ↦ ?_⟩
+  refine ⟨α, hα, hαb.of_preserves hα hsub h1, fun β hβ ↦ ?_, fun z ↦ ?_⟩
   · obtain ⟨γ, hγ, hβγ, h⟩ := hclosed β hβ
     exact ⟨γ, hγ, hβγ, h.2.2⟩
   have hsame : apply g α = restrict f α := hαg
@@ -376,5 +389,18 @@ theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
     rw [hsame, ← hfn]
     exact pair_mem_restrict.mpr ⟨pair_apply_mem (isFunction_of_isFunc hff)
       ((dom_eq_of_isFunc hff).symm ▸ hn), hnα⟩
+
+@[inherit_doc exists_guessing_names_of_preserves]
+theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
+    (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
+    (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
+    (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
+    (hcs : ∀ p ∈ (full S).P, ∃ w ∈ aleph2In M.carrier, ZFSet.pair w p ∈ c)
+    (hZ : Z ∈ M.carrier) (hi : i ∈ M.carrier)
+    (hii : ∀ z ∈ Z, ∀ z' ∈ Z, ∀ ξ, ZFSet.pair z ξ ∈ i → ZFSet.pair z' ξ ∈ i → z = z') :
+    HasGuessingNames S Z i e g c :=
+  exists_guessing_names_of_preserves hAll.aleph2CC (fun _ hG ↦
+    proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG)
+    hg hgg he hee hc hcf hcs hZ hi hii
 
 end TopologyByExample.Forcing.StageReflect

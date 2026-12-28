@@ -102,15 +102,17 @@ private theorem hits_def (p b a f l q : ℕ) :
   .and (.pair_mem q p l) (.bex_pair q (.ball 1 (.imp (.not (.mem 0 (b + 3)))
     (.and (.mem 0 (a + 3)) (.not (.mem 0 (f + 3)))))))
 
-/-- **Meeting a dense set in an elementary submodel.** If `c` almost contains
-the members of the ideal in the model, we can add points only from `c`. -/
-theorem exists_dense_step (hK : Model V θ K) (hl : S.poset.le ∈ K)
-    (hp : p ∈ conds V X I) (hpK : p ∈ K) (hD : D ∈ K) (hd : S.poset.IsDense D)
+/-- A target attainable on every tail of some member of the ideal can be
+met in the submodel using only points from the common bound. -/
+theorem step_of_catch (hK : Model V θ K) (hl : S.poset.le ∈ K)
+    (hp : p ∈ conds V X I) (hpK : p ∈ K) (hD : D ∈ K)
+    (hd : ∃ a ∈ I, ∀ f ∈ 𝒯, ∃ q ∈ D, S.poset.Le q p ∧
+      ∀ x ∈ fst q, x ∉ fst p → x ∈ a ∧ x ∉ f)
     (hc : Bounds I 𝒯 K c) :
     ∃ q ∈ D, q ∈ K ∧ S.poset.Le q p ∧ ∀ x ∈ fst q, x ∉ fst p → x ∈ c := by
   obtain ⟨hb, -, hI, ht⟩ := components hK hp hpK
   have hh : ∃ a ∈ I, ∀ f ∈ 𝒯, ∃ q ∈ D, Hits p (fst p) a f S.poset.le q := by
-    obtain ⟨a, ha, h⟩ := S.exists_catch hp (hK.trans hD) hd
+    obtain ⟨a, ha, h⟩ := hd
     refine ⟨a, ha, fun f hf ↦ ?_⟩
     obtain ⟨q, hq, hqp, hfit⟩ := h f hf
     exact ⟨q, hq, hqp, _, _, eq_cond (S.le_iff.mp hqp).1, hfit⟩
@@ -132,6 +134,14 @@ theorem exists_dense_step (hK : Model V θ K) (hl : S.poset.le ∈ K)
   rw [he, fst_pair] at hx
   obtain ⟨ha, hf⟩ := hfit x hx hn
   exact by_contra fun hc ↦ hf (ZFSet.mem_sdiff.mpr ⟨ha, hc⟩)
+
+/-- **Meeting a dense set in an elementary submodel.** If `c` almost contains
+the members of the ideal in the model, we can add points only from `c`. -/
+theorem exists_dense_step (hK : Model V θ K) (hl : S.poset.le ∈ K)
+    (hp : p ∈ conds V X I) (hpK : p ∈ K) (hD : D ∈ K) (hd : S.poset.IsDense D)
+    (hc : Bounds I 𝒯 K c) :
+    ∃ q ∈ D, q ∈ K ∧ S.poset.Le q p ∧ ∀ x ∈ fst q, x ∉ fst p → x ∈ c :=
+  S.step_of_catch hK hl hp hpK hD (S.exists_catch hp (hK.trans hD) hd) hc
 
 end IsPIdeal
 

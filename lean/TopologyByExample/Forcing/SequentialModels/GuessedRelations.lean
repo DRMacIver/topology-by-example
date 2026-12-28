@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.GuessedSets
 import TopologyByExample.Forcing.ProperIteration.Continuum
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 
 /-!
 # Guessing relations between sets of natural numbers
@@ -104,9 +105,33 @@ theorem exists_triple_bound {N : Set ZFSet.{u}} [TransitiveModel N] {i ρ : ZFSe
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)}
 
+/-- Cardinal bounds for anticipating relations on the reals. -/
+structure GuessingBounds (S : CSIterSpec M (aleph2In M.carrier)) : Prop where
+  /-- The full iteration has small antichains. -/
+  cc : HasAleph2CC M.carrier (full S)
+  /-- The full iteration preserves the first uncountable ordinal. -/
+  preserves : ∀ G (hG : IsGeneric (full S) G),
+    aleph1In (finalModel hG).carrier = aleph1In M.carrier
+  /-- The reals in an intermediate model have size at most `ℵ₁`. -/
+  small : ∀ {G} (hG : IsGeneric (full S) G) {α} (hα : α ∈ aleph2In M.carrier),
+    HasInjectionIn (finalModel hG).carrier (powersetIn (stage hG hα).carrier ZFSet.omega)
+      (aleph1In (finalModel hG).carrier)
+  /-- The final reals have size at most `ℵ₂`. -/
+  continuum : ∀ {G} (hG : IsGeneric (full S) G),
+    HasInjectionIn (finalModel hG).carrier (powersetIn (finalModel hG).carrier ZFSet.omega)
+      (aleph2In M.carrier)
+
+theorem GuessingBounds.of_chStages (h : CHStages S) : GuessingBounds S where
+  cc := h.aleph2CC
+  preserves _ hG := proper_preserves_aleph1 M _ (h.isProper_stage (ZFSet.mem_insert _ _)) hG
+  small := fun {_} hG {_} hα ↦ small_of_chStages hG h hα omega_mem (hasInjectionIn_refl omega_mem)
+  continuum hG := by
+    have hc := h.continuum_le hG
+    rwa [length_eq_of_chStages hG h] at hc
+
 /-- In a list of the sets of natural numbers in the last model, those of an intermediate model have
 bounded indices. -/
-theorem exists_list_bound (hAll : CHStages S) {G : Set ZFSet.{u}}
+theorem GuessingBounds.exists_list_bound (hAll : GuessingBounds S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (full S) G) {r ρ : ZFSet.{u}} (hr : r ∈ (finalModel hG).carrier)
     (hrs : ∀ a ∈ powersetIn (finalModel hG).carrier ZFSet.omega,
       ∃ x ∈ aleph2In M.carrier, ZFSet.pair x a ∈ r) (hρ : ρ ∈ aleph2In M.carrier) :
@@ -116,9 +141,14 @@ theorem exists_list_bound (hAll : CHStages S) {G : Set ZFSet.{u}}
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hA : powersetIn (stage hG hρ).carrier ZFSet.omega ∈ N :=
     stage_subset hG hρ (powersetIn_mem omega_mem)
+  have he : aleph2In N = aleph2In M.carrier :=
+    aleph2CC_preserves_alephNat M _ hAll.cc hG (hAll.preserves _ hG) 2
+  have hr' : IsRegularCardinalIn N (aleph2In M.carrier) := by
+    rw [← he]
+    exact (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In
+      (omega_subset_alephNatIn 1)).1
   obtain ⟨y, hy, h⟩ := exists_common_of_mono (ground_subset hG aleph2In_mem)
-    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hA
-    (small_of_chStages hG hAll hρ hω (hasInjectionIn_refl hω))
+    hr' (by rw [← he]; exact aleph1In_mem_aleph2In) hA (hAll.small hG hρ)
     (T := fun a y ↦ ∃ x ∈ y, ZFSet.pair x a ∈ r) (by zfdef)
     (fun q _ y _ y' _ hyy ⟨ξ, hξ, h⟩ ↦ ⟨ξ, hyy hξ, h⟩) fun a ha ↦ by
       obtain ⟨ha, hs⟩ := (mem_powersetIn omega_mem).mp ha
@@ -127,6 +157,15 @@ theorem exists_list_bound (hAll : CHStages S) {G : Set ZFSet.{u}}
   refine ⟨y, hy, fun a ha h' ↦ h a ?_⟩
   have hs := ((mem_powersetIn omega_mem).mp ha).2
   exact (mem_powersetIn omega_mem).mpr ⟨(appears_iff hG hρ hω hs).mp h', hs⟩
+
+@[inherit_doc GuessingBounds.exists_list_bound]
+theorem exists_list_bound (hAll : CHStages S) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (full S) G) {r ρ : ZFSet.{u}} (hr : r ∈ (finalModel hG).carrier)
+    (hrs : ∀ a ∈ powersetIn (finalModel hG).carrier ZFSet.omega,
+      ∃ x ∈ aleph2In M.carrier, ZFSet.pair x a ∈ r) (hρ : ρ ∈ aleph2In M.carrier) :
+    ∃ y ∈ aleph2In M.carrier, ∀ a ∈ powersetIn (finalModel hG).carrier ZFSet.omega,
+      Appears S G ZFSet.omega a ρ → ∃ x ∈ y, ZFSet.pair x a ∈ r :=
+  (GuessingBounds.of_chStages hAll).exists_list_bound hG hr hrs hρ
 
 /-- The names `ν(α)` anticipate all relations between sets of natural numbers in the last model at
 stages closed under any given increasing test. -/
@@ -144,7 +183,7 @@ stages closed under any given increasing test. -/
           z ∈ R ∧ z ∈ (stage hG hα).carrier
 
 /-- **Guessing relations between sets of natural numbers.** -/
-theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFSet.{u}}
+theorem GuessingBounds.exists_guessing_relations (hAll : GuessingBounds S) {i e g c : ZFSet.{u}}
     (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
     (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
     (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
@@ -167,7 +206,8 @@ theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFS
   let Z := triples M.carrier
   have hZ : Z ∈ M.carrier := prod_mem hκ hκκ
   obtain ⟨hif, hii⟩ := hii
-  obtain ⟨ν, hν, hνf, hνc, hguess⟩ := exists_guessing_names hAll hg hgg he hee hc hcf hcs hZ hi
+  obtain ⟨ν, hν, hνf, hνc, hguess⟩ := exists_guessing_names_of_preserves hAll.cc hAll.preserves
+    hg hgg he hee hc hcf hcs hZ hi
     fun z hz z' hz' ξ h h' ↦ hii z hz z' hz' ξ (ZFSet.pair_mem_prod.mp (hif.1 h)).2 h h'
   refine ⟨ν, hν, hνf, hνc, fun G hG R hR hRs Q hQ hQe hQm ↦ ?_⟩
   let N := (finalModel hG).carrier
@@ -176,8 +216,7 @@ theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFS
   have hωN := hsub hω
   have hPN : powersetIn N ZFSet.omega ∈ N := powersetIn_mem hωN
   have h0N := empty_mem N
-  have hcont := hAll.continuum_le hG
-  rw [length_eq_of_chStages hG hAll] at hcont
+  have hcont := hAll.continuum hG
   obtain ⟨r, hr, hrf, hrs⟩ := hasSurjectionIn_of_hasInjectionIn hPN hκN
     ((mem_powersetIn hωN).mpr ⟨h0N, ZFSet.empty_subset _⟩) hcont
   have hrfn := isFunction_of_isFunc hrf
@@ -232,7 +271,7 @@ theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFS
       (fun y _ y' _ h h' ↦ ⟨hm₁ ρ y y' h h'.1, hm₂ ρ y y' h h'.2⟩)
       (fun y hy y' hy' h h' ↦ ⟨h h'.1, hQm ρ hρ y hy y' hy' h h'.2⟩)
       (exists_and_of_mono hκo (fun y _ y' _ ↦ hm₁ ρ y y') (fun y _ y' _ ↦ hm₂ ρ y y')
-        (exists_triple_bound hi hif hρ) (exists_list_bound hAll hG hr hrs hρ))
+        (exists_triple_bound hi hif hρ) (hAll.exists_list_bound hG hr hrs hρ))
       (exists_and_of_mono hκo (fun y _ y' _ h h' ↦ h h') (hQm ρ hρ)
         ⟨_, isLimitOrdinal_aleph2In.2.2 _ hωκ, ZFSet.mem_insert _ _⟩ (hQe ρ hρ)))
     fun ρ hρ y hy y' hy' h h' ↦ ⟨⟨hm₁ ρ y y' h h'.1.1, hm₂ ρ y y' h h'.1.2⟩, h h'.2.1,
@@ -308,6 +347,22 @@ theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFS
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ha', hb'⟩, a, ha', b, hb', rfl, x, hx, y, hy,
       (hY hx hy hωα).mpr ((hX1 hxa hyb).mpr hzR), fun k hk ↦ (hread hx hxa k hk).symm,
       fun k hk ↦ (hread hy hyb k hk).symm⟩
+
+@[inherit_doc GuessingBounds.exists_guessing_relations]
+theorem exists_guessing_relations_of_chStages (hAll : CHStages S) {i e g c : ZFSet.{u}}
+    (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
+    (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
+    (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
+    (hcs : ∀ p ∈ (full S).P, ∃ w ∈ aleph2In M.carrier, ZFSet.pair w p ∈ c)
+    (hi : i ∈ M.carrier) (hii : IsTripling M.carrier i) :
+    ∃ ν ∈ M.carrier, ZFSet.IsFunc (aleph2In M.carrier) (codes (full S) (triples M.carrier)) ν ∧
+      (∀ α (hα : α ∈ aleph2In M.carrier), apply ν α ∈ codes (poset (S := S) hα)
+          (triples M.carrier) ∧
+        ∀ t ∈ dom (check (full S).one (triples M.carrier)), ∀ p ∈ (full S).P,
+          ZFSet.pair t p ∈ apply ν α ↔
+            InGuess M (full S).one (triples M.carrier) i e g c α t p) ∧
+      ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (full S) G), Anticipates hG ν :=
+  (GuessingBounds.of_chStages hAll).exists_guessing_relations hg hgg he hee hc hcf hcs hi hii
 
 @[inherit_doc exists_guessing_relations_of_chStages]
 theorem exists_guessing_relations (hAll : AllPic S) (hCH : CHIn M.carrier) {i e g c : ZFSet.{u}}

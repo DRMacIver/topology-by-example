@@ -181,6 +181,7 @@ rules:
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
 - {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
 - {rule: 'A, Hu, TI => K', theorem: TopologyByExample.UniverseRules.A_and_Hu_and_TI_imp_K}
+- {rule: 'MT, C => ~Hp', theorem: TopologyByExample.UniversePrinciple.not_Hp_of_markedTree}
 - {rule: 'C, TI => K', theorem: TopologyByExample.UniverseRules.C_and_TI_imp_K}
 - {rule: 'C, TI => FB', theorem: TopologyByExample.UniverseRules.C_and_TI_imp_FB}
 - {rule: 'CP, UF => K', theorem: TopologyByExample.UniverseProperty.K_of_families}
@@ -380,6 +381,7 @@ statements:
   SO: TopologyByExample.ExistsSubOstaszewskiSpace
   SP: TopologyByExample.ConeSpaces.SlalomProperty
   SQ: TopologyByExample.SeqCompactPointsFull
+  MT: TopologyByExample.MarkedTreePrinciple
   TI: TopologyByExample.ThinSetPrinciple
   TS: TopologyByExample.EfimovTree.TreeSplitting
   UF: TopologyByExample.UncoveredFamiliesSeparated
@@ -476,6 +478,7 @@ interpretations:
   SU: {predicate: SelectivePseudointersectionsIn, proof: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
   TC: {predicate: TowerNumberEqContinuumIn, proof: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
   TF: {predicate: TowerFamily.LargeTowerFamilyIn, proof: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
+  MT: {predicate: MarkedTreeIn, proof: TopologyByExample.Forcing.markedTreeIn_univ_iff}
   TI: {predicate: ThinSetPrincipleIn, proof: TopologyByExample.Forcing.ThinSetPrincipleIn.univ_iff}
   TT: {predicate: ExistsTowerTreeIn, proof: TopologyByExample.Forcing.existsTowerTreeIn_univ_iff}
   ~UC: {predicate: CoherentNormality.UnpredictabilityPrincipleIn, proof: TopologyByExample.UniversePrinciple.unpredictable_iff_not_UC}
@@ -651,6 +654,7 @@ families:
 # Boolean values of the exact properties, e.g. X for power and O for no tree.
 # Records without a profile claim just the explicit conjunction.
 joint:
+- {theorem: TopologyByExample.Forcing.MarkedTree.exists_model, also: 'MT, TI, C'}
 - theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint
   profiles: [realised_noSouslin_cohen, realised_noSouslin_cohen_power]
   args: &jointArgs

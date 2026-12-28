@@ -98,24 +98,57 @@ private theorem exists_step (H : IsoPair V θ K L h) (hi : apply h I = I) (hl : 
   simp only [Step, fst_pair, snd_pair]
   exact ⟨hqp, hdc, hnew, hd, hkeep⟩
 
-/-- **Fusion over isomorphic submodels.** The limit contains the points of
-all stages and their images, and keeps every promise in `W` which is kept
-on the union of the two sets of points at all sufficiently late stages. -/
-theorem pairedFusion (H : IsoPair V θ K L h) (hi : apply h I = I)
+/-- **Fusion with extra requirements.** Before the usual step, one may refine
+the condition and shrink the bound to attain a specified requirement. At the
+limit we retain, for each requirement, the condition and the bound at which
+it was attained, and all subsequent new points are in that bound. -/
+theorem pairedFusionWith (H : IsoPair V θ K L h) (hi : apply h I = I)
     (hl : S.poset.le ∈ K) (hp : p ∈ conds V X I) (hpK : p ∈ K)
-    (hW : W ∈ V) (hw : K ⊆ W) (hw' : L ⊆ W) (hcnt : IsCountableIn V W) :
+    (hW : W ∈ V) (hw : K ⊆ W) (hw' : L ⊆ W) (hcnt : IsCountableIn V W)
+    {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hg : Definable3 V G)
+    (hnext : ∀ z ∈ W, ∀ p ∈ conds V X I, p ∈ K → ∀ c ∈ I, Bounds I 𝒯 W c →
+      ∃ q ∈ K, ∃ d ∈ I, S.poset.Le q p ∧ Bounds I 𝒯 W d ∧ d ⊆ c ∧
+        (∀ i ∈ joined h q, i ∉ joined h p → i ∈ c) ∧ G z q d) :
     ∃ a ∈ I, ∃ P : ℕ → ZFSet.{u}, (∀ n, P n ∈ conds V X I ∧ P n ∈ K) ∧ P 0 = p ∧
       (∀ n m, n ≤ m → S.poset.Le (P m) (P n)) ∧
       (∀ D ∈ K, S.poset.IsDense D → ∃ n, P n ∈ D) ∧ (∀ n, joined h (P n) ⊆ a) ∧
-      ∀ z ∈ W, (∃ n, ∀ m ≥ n, Keeps I 𝒯 z (joined h (P m)) ∅) → Keeps I 𝒯 z a ∅ := by
+      (∀ z ∈ W, (∃ n, ∀ m ≥ n, Keeps I 𝒯 z (joined h (P m)) ∅) → Keeps I 𝒯 z a ∅) ∧
+      ∀ z ∈ W, ∃ n, ∃ q ∈ K, ∃ d ∈ I, S.poset.Le (P n) q ∧
+        (∀ i ∈ a, i ∉ joined h q → i ∈ d) ∧ G z q d := by
   have hIW := inter_mem S.mem hW
   obtain ⟨c, hc, hb⟩ := S.upper hIW zfInter_subset_left
     (isCountableIn_of_subset hIW hW zfInter_subset_right hcnt)
   have hb' : Bounds I 𝒯 W c := fun _ h h' ↦ hb _ (ZFSet.mem_inter.mpr ⟨h, h'⟩)
-  obtain ⟨f, hf, -, s, v, hran, hs, hs0, hstep, hv⟩ :=
+  let R (z x y : ZFSet.{u}) := Step S.poset K I 𝒯 h z x y ∧
+    ∃ q ∈ K, ∃ d ∈ I, S.poset.Le (fst y) q ∧ snd y ⊆ d ∧
+      (∀ i ∈ joined h (fst y), i ∉ joined h q → i ∈ d) ∧ G z q d
+  have hr : Definable3 V R := by
+    have hst := S.step_def H.left.1 H.map_mem
+    have hk := H.left.1
+    have hh := H.map_mem
+    have hl := S.poset.le_mem
+    have hi := S.mem
+    unfold R ForcingPoset.Le joined
+    zfdef [hst, hg, definable_fst, definable_snd] <;>
+      first | exact fun _ ↦ fst_mem | exact fun _ ↦ snd_mem
+  have hR (z) (hz : z ∈ W) (x) (hx : x ∈ stages V X I K W) :
+      ∃ y ∈ stages V X I K W, R z x y := by
+    obtain ⟨p, hp, c, hc, rfl, hb⟩ := ZFSet.mem_pairSep.mp hx
+    obtain ⟨hp, hpk⟩ := ZFSet.mem_inter.mp hp
+    obtain ⟨q, hqk, d, hd, hqp, hd', hdc, hnew, hqg⟩ := hnext z hz p hp hpk c hc hb
+    obtain ⟨y, hy, hstep⟩ := S.exists_step H hi hl hw hw' (trans hW hz)
+      (stage_mem (S.le_iff.mp hqp).1 hqk hd hd')
+    simp only [Step, fst_pair, snd_pair] at hstep
+    obtain ⟨hyq, hys, hym, hdy, hky⟩ := hstep
+    refine ⟨y, hy, ?_, q, hqk, d, hd, hyq, hys, hym, hqg⟩
+    simp only [Step, fst_pair, snd_pair]
+    refine ⟨hyq.trans hqp, fun _ h ↦ hdc (hys h), fun i hiy hip ↦ ?_, hdy, hky⟩
+    by_cases hq : i ∈ joined h q
+    exacts [hnew i hq hip, hdc (hym i hiy hq)]
+  obtain ⟨f, hf, -, s, v, hran, hs, hs0, hrun, hv⟩ :=
     TreePoset.exists_run (S.stages_mem H.left.1 hW) (stage_mem hp hpK hc hb') hW hcnt (hw hpK)
-      (S.step_def H.left.1 H.map_mem) fun z hz _ hx ↦
-        S.exists_step H hi hl hw hw' (trans hW hz) hx
+      hr hR
+  have hstep := fun n ↦ (hrun n).1
   have hparts (n) : ∃ q d, s n = ZFSet.pair q d ∧ q ∈ conds V X I ∧ q ∈ K := by
     obtain ⟨q, hq, d, -, he, -⟩ := ZFSet.mem_pairSep.mp (hs n)
     exact ⟨q, d, he, ZFSet.mem_inter.mp hq⟩
@@ -156,7 +189,7 @@ theorem pairedFusion (H : IsoPair V θ K L h) (hi : apply h I = I)
     have hm' := S.joined_mono H (hP m).2 (hP _).2 (hle m _ (le_max_left m n)).1 hm
     exact (hle n _ (le_max_right m n)).2.2 i hm' hn
   refine ⟨a, S.mono haV ?_ (S.add (S.joined_mem H hi (hP 0).1 (hP 0).2) hc), P, hP, hP0,
-    fun n m h ↦ (hle n m h).1, ?_, fun n i hi ↦ (ha i).mpr ⟨n, hi⟩, ?_⟩
+    fun n m h ↦ (hle n m h).1, ?_, fun n i hi ↦ (ha i).mpr ⟨n, hi⟩, ?_, ?_⟩
   · intro i hi
     by_cases hm : i ∈ joined h (P 0)
     exacts [ZFSet.mem_union.mpr (.inl hm), ZFSet.mem_union.mpr (.inr (hC0 ▸ hnew 0 i hi hm))]
@@ -170,6 +203,29 @@ theorem pairedFusion (H : IsoPair V θ K L h) (hi : apply h I = I)
     have h := (hstep m).2.2.2.2
     rw [he] at h
     exact (h (hn _ (by omega))).mono (hnew _) (ZFSet.empty_subset _)
+  · intro z hz
+    obtain ⟨n, -, hn⟩ := hv z hz 0
+    have hrun' := (hrun n).2
+    simp only [he, fst_pair, snd_pair, hn] at hrun'
+    obtain ⟨q, hq, d, hd, hle, hs, ht, hg⟩ := hrun'
+    refine ⟨_, q, hq, d, hd, hle, fun i hi hq ↦ ?_, hg⟩
+    by_cases hy : i ∈ joined h (P (n + 1))
+    exacts [ht i hy hq, hs (hnew _ i hi hy)]
+
+/-- **Fusion over isomorphic submodels.** The limit contains the points of
+all stages and their images, and keeps every promise in `W` which is kept
+on the union of the two sets of points at all sufficiently late stages. -/
+theorem pairedFusion (H : IsoPair V θ K L h) (hi : apply h I = I)
+    (hl : S.poset.le ∈ K) (hp : p ∈ conds V X I) (hpK : p ∈ K)
+    (hW : W ∈ V) (hw : K ⊆ W) (hw' : L ⊆ W) (hcnt : IsCountableIn V W) :
+    ∃ a ∈ I, ∃ P : ℕ → ZFSet.{u}, (∀ n, P n ∈ conds V X I ∧ P n ∈ K) ∧ P 0 = p ∧
+      (∀ n m, n ≤ m → S.poset.Le (P m) (P n)) ∧
+      (∀ D ∈ K, S.poset.IsDense D → ∃ n, P n ∈ D) ∧ (∀ n, joined h (P n) ⊆ a) ∧
+      ∀ z ∈ W, (∃ n, ∀ m ≥ n, Keeps I 𝒯 z (joined h (P m)) ∅) → Keeps I 𝒯 z a ∅ := by
+  obtain ⟨a, ha, P, hP, h0, hle, hd, hs, hk, -⟩ := S.pairedFusionWith H hi hl hp hpK hW
+    hw hw' hcnt (G := fun _ _ _ ↦ True) (by zfdef) fun _ _ p hp hpk c hc hb ↦
+      ⟨p, hpk, c, hc, .refl hp, hb, subset_rfl, fun _ h hn ↦ (hn h).elim, trivial⟩
+  exact ⟨a, ha, P, hP, h0, hle, hd, hs, hk⟩
 
 /-- **Fusion.** The limit support can keep all promises in a countable
 set `W` which are kept at all sufficiently late stages. -/
