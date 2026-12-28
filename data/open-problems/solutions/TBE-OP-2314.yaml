@@ -1,0 +1,33 @@
+problem_id: TBE-OP-2314
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectCp.op2314
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under PFA, Reznichenko’s finite block argument and countable tightness of the
+      compactum’s finite powers yield a countable set of evaluations separating its points.
+      The compactum is therefore second countable and hereditarily separable. Consistency
+      here is relative to a supercompact cardinal. This follows O. Okunev and E.
+      Reznichenko, Topology Proceedings 31 (2007), Theorem 1.8.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitCp.op2314
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH, two simultaneous refinements in the style of Todorčević give compactifications
+      whose finite powers are hereditarily separable. Their product is separable and contains an
+      uncountable discrete diagonal. It embeds by evaluation in the pointwise function space
+      over the hereditarily Lindelöf sum of the two function spaces.
+    points: 30

@@ -75,12 +75,12 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
   have hΛp : (0 : ℝ) < Λ := hJp.trans_le hΛJ
   have hrm : r' * Λ ≤ m := by
     rcases max_choice m J with h | h <;> rw [hΛ, h]
-    · nlinarith
+    · nlinarith only [hmJ, hJm]
     · exact hmJ
   have hrJ : r' * Λ ≤ J := by
     rcases max_choice m J with h | h <;> rw [hΛ, h]
     · exact hJm
-    · nlinarith
+    · nlinarith only [hΛm, hΛp, hrm]
   have hJne : (J : ℂ) ≠ 0 := by exact_mod_cast hJp.ne'
   have hvn : ∀ (a : ℕ) (v : ℂ), ‖(a : ℂ) * v‖ = a * ‖v‖ := fun a v => by rw [norm_mul, Complex.norm_natCast]
   have hgood : ∀ v : ℂ, Λ * ‖v‖ < 2 * π - ε / 2 → ‖v‖ < r ∧ (S i).e J v ≠ 0 := by
@@ -91,8 +91,8 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
       rw [div_lt_iff₀ H.r_pos] at h6
       by_contra h7
       push Not at h7
-      nlinarith
-    · exact h1 i hi1 J hJ.1 v (by rw [hvn]; nlinarith)
+      nlinarith only [hε, hv, h6, h7]
+    · exact h1 i hi1 J hJ.1 v (by rw [hvn]; nlinarith only [hΛJ, hv, h5])
   -- the circle
   have hcirc : ∀ v : ℂ, Λ * ‖v‖ = A → ‖(S i).e m v / (S i).e J v - 1‖ ≤ δ ∧
       ‖((S i).u m v - (S i).u J v) / (S i).e J v - posU (m / J) (J * v)‖ ≤ δ := by
@@ -128,7 +128,7 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
       have := norm_le_norm_add_norm_sub' 1 ρJ
       rw [norm_one, norm_sub_rev] at this; linarith
     have hdiv : ∀ z : ℂ, ‖z / ρJ‖ ≤ 2 * ‖z‖ := fun z => by
-      rw [norm_div, div_le_iff₀ (by linarith)]; nlinarith [norm_nonneg z]
+      rw [norm_div, div_le_iff₀ (by linarith)]; nlinarith only [hρ1, norm_nonneg z]
     constructor
     · have e : (S i).e m v / (S i).e J v - 1 = ((ρm - 1) - (ρJ - 1)) / ρJ := by
         have : (S i).e m v / (S i).e J v = ρm / ρJ := (div_div_div_cancel_right₀ hd0 _ _).symm
@@ -136,7 +136,7 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
       rw [e]
       refine (hdiv _).trans ?_
       have := norm_sub_le (ρm - 1) (ρJ - 1)
-      nlinarith
+      nlinarith only [hM0, hδ₁0, hδ₁2, m1, J1, this]
     · have e1 : posU (m / J) (J * v) = X (s + Real.log m) - X (s + Real.log J) := by
         have h5 : ((m / J : ℝ) : ℂ) * (J * v) = m * v := by push_cast; field_simp
         rw [posU, X, X, m4, J4, h5, Real.log_div hmp.ne' hJp.ne']; push_cast; ring
@@ -155,7 +155,7 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
         exact mul_le_mul (h6.trans (by linarith [hM _ m3, hM _ J3])) J1 (norm_nonneg _) (by positivity)
       have h8 := norm_add_le ((xm - X (s + Real.log m)) - (xJ - X (s + Real.log J)))
         ((X (s + Real.log m) - X (s + Real.log J)) * -(ρJ - 1))
-      nlinarith
+      linarith only [hδ₁2, m2, J2, h5, h7, h8]
   intro v hv hv'
   have hvΛ : Λ * ‖v‖ ≤ A := by
     rw [hvn] at hv hv'
@@ -187,7 +187,7 @@ theorem prop_16_5d (H : PassageHyp S r) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2
     have hw' : w ∈ ball (0 : ℂ) r := by simpa using h5
     have hl : ∀ j : ℕ, (j : ℝ) ≤ Λ → DifferentiableAt ℂ (fun w => ell (j * w)) w := fun j hj => by
       have h8 : (j : ℂ) * w ∈ ball (0 : ℂ) (2 * π) := by
-        rw [mem_ball_zero_iff, hvn]; nlinarith [norm_nonneg w]
+        rw [mem_ball_zero_iff, hvn]; nlinarith only [hε, h7, hj, norm_nonneg w]
       exact DifferentiableAt.comp (g := ell) w (Passage.ell_diff.differentiableAt (isOpen_ball.mem_nhds h8))
         (by fun_prop)
     have h9 : (fun w : ℂ => posU (m / J) (J * w))

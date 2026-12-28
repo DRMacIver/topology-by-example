@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1932
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaTight.op1932
+notes: >-
+  By recursion one chooses symmetric neighbourhoods of the identity and points of the union
+  in them, so that the intersection of the neighbourhoods is a subgroup N and the union
+  contains the translates of N by the chosen points. The points have a cluster point, which
+  belongs to N. Their quotients by the cluster point belong to the union, and the identity
+  is in the closure of the set of these quotients.
+points: 60

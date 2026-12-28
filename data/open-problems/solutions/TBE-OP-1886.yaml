@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1886
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaCp.op1886
+notes: >-
+  The space βℕ maps onto the binary cube indexed by Cantor space. A point-separating family
+  therefore admits an uncountable subfamily on which arbitrary subsets can be detected by
+  evaluations with a uniform gap. Compactness applied to tests for finite binary prefixes
+  rules out a complete accumulation point, contradicting Lindelöfness.
+points: 60

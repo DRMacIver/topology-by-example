@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2467
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DisjointCountableBase.op2467
+notes: >-
+  Let the space have a base that is a union of disjoint families D(m) and a base that is a
+  union of locally countable families C(n). For d in D(m) take the union of the members of
+  C(n) contained in d. For fixed m and n the nonempty sets obtained in this way form a
+  disjoint and locally countable family, and all these families together form a base.
+points: 60

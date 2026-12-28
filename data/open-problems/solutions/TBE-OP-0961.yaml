@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0961
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncomparablePoints.op0961
+notes: >-
+  Yes, in ZFC. There are 2^𝔠 weak P-points u_i of ω*, none of which is an image of another
+  one under a map of ω. (This is credited to P. Simon, Applications of independent linked
+  families, 1985; the proof given here is a separate one. If CH fails, it is a recursion of
+  length 𝔠 with Kunen's independent linked matrix, in which the sets chosen at each stage
+  serve all 2^𝔠 ultrafilters at the same time; under CH selective ultrafilters are used.)
+  Let B_i be the set of the limits along u_i of sequences in βω whose terms have pairwise
+  disjoint clopen neighbourhoods. Points outside B_i never converge to a point of B_i along
+  u_j with j ≠ i. For a fixed index o let X_o be the union of ω and all B_i with i ≠ o, and
+  for the other indices let X_i be the complement of B_i in βω. These subspaces of βω have
+  only the points of ω in common, so the diagonal sequence of ω has no cluster point in the
+  full product. If the factor with index i is left out, every sequence in the product of the
+  others has a subsequence which converges along u_i, so every proper subproduct is
+  countably compact. Hence 2^𝔠 cannot be lowered in the theorem that a product is countably
+  compact if all its subproducts of at most 2^𝔠 factors are.
+points: 60

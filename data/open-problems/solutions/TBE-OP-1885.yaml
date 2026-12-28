@@ -1,0 +1,29 @@
+problem_id: TBE-OP-1885
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectCp.op1885
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under PFA, Todorčević’s theorem gives hereditary Lindelöfness of the domain. Reznichenko’s
+      finite block argument then gives a countable base for the compactum, hence separability.
+      Consistency here is relative to a supercompact cardinal.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitCp.op1885
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH the compact product construction gives a failure of separability for compact
+      subspaces over a hereditarily Lindelöf domain. Every such domain has countable spread.
+    points: 30

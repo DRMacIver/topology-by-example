@@ -200,16 +200,15 @@ lemma pf_isBigO {ι : Type} [Fintype ι] {b a β : ι → ℂ} (h1 : ∑ i, β i
       rw [norm_div, norm_mul, norm_mul, norm_pow, ← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
       have : (‖z‖ / 2) ^ 2 ≤ ‖z - b i‖ ^ 2 := by gcongr
       simp only [Complex.norm_ofNat]
-      nlinarith [mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ 8 * ‖b i‖ * ‖z‖)]
+      linarith only [mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ 8 * ‖b i‖ * ‖z‖)]
     have i2 : ‖b i ^ 2 / (z ^ 2 * (z - b i) ^ 2)‖ ≤ 4 * ‖b i‖ ^ 2 * (‖z‖ ^ 3)⁻¹ := by
       rw [norm_div, norm_mul, norm_pow, norm_pow, norm_pow, ← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
       have : (‖z‖ / 2) ^ 2 ≤ ‖z - b i‖ ^ 2 := by gcongr
       have h3 : ‖z‖ ^ 3 ≤ ‖z‖ ^ 4 := pow_le_pow_right₀ hz1 (by norm_num)
-      nlinarith [mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ 4 * ‖b i‖ ^ 2 * ‖z‖ ^ 2),
-        mul_le_mul_of_nonneg_left h3 (by positivity : 0 ≤ ‖b i‖ ^ 2)]
+      nlinarith only [h3, mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ 4 * ‖b i‖ ^ 2 * ‖z‖ ^ 2)]
     have i3 : ‖a i * b i ^ 2 / (z ^ 2 * (z - b i))‖ ≤ 2 * ‖a i‖ * ‖b i‖ ^ 2 * (‖z‖ ^ 3)⁻¹ := by
       rw [norm_div, norm_mul, norm_mul, norm_pow, norm_pow, ← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_left hd (by positivity : 0 ≤ 2 * ‖a i‖ * ‖b i‖ ^ 2 * ‖z‖ ^ 2)]
+      linarith only [mul_le_mul_of_nonneg_left hd (by positivity : 0 ≤ 2 * ‖a i‖ * ‖b i‖ ^ 2 * ‖z‖ ^ 2)]
     calc _ ≤ _ := norm_add_le _ _
       _ ≤ _ := add_le_add (norm_sub_le _ _) le_rfl
       _ ≤ _ := add_le_add (add_le_add i1 i2) i3

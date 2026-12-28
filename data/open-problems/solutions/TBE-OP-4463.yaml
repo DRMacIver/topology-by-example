@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4463
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4463
+notes: >-
+  A compact metrizable space built from finite graphs over six glued products of triangles
+  admits binary cuts down to finite dimension in two steps. Two ternary covers have
+  essential extensions of every finite length. A bound of ω + 1 on Ind∞ would exhaust the
+  remaining rank after finitely many more refinements, a contradiction.
+points: 60

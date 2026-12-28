@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2651
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CorsonPseudocomplete.op2651
+notes: >-
+  Let K be a compact subspace of a Σ-product of lines. By Zorn's lemma every nonempty closed
+  subset Z of K has a point y such that no other point of Z agrees with y on the support of
+  y; if Z is a G_δ-set, then y is a G_δ-point of K. K also has a point-countable π-base (a
+  theorem of Shapirovskiĭ for all countably tight compacta), which can be written down here:
+  boxes given by finitely many conditions x_γ ≈ a_γ ≠ 0 and finitely many conditions x_γ ≈
+  0, where the coordinates of the second kind lie in a countable set determined by those of
+  the first kind. Going through this π-base along a well-order one shrinks its members to
+  regular open sets such that every proper inclusion between two of them is strong, that is,
+  the closure of the smaller set lies in the larger set. The traces of these sets on the
+  G_δ-points witness pseudocompleteness: a sequence of them with strong inclusions is
+  eventually constant or has the same intersection as the sequence of the closures, which is
+  a nonempty closed G_δ-set.
+points: 60

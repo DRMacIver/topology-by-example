@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1818
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RectangleCover.op1818
+notes: >-
+  Take a Bernstein set A of reals and replace every point of A by a copy of the integers,
+  with the lexicographic order. The resulting ordered space is Lindelöf because every closed
+  subset of A is countable, and it is not metrizable because it has uncountably many
+  isolated points. The rectangles given by disjoint rational intervals, together with those
+  separating two integer heights, form a countable open cover of the complement of the
+  diagonal.
+points: 60

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2227
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparatingFamily.op2227
+notes: >-
+  By Lutzer's theorem it is enough to find a G_δ diagonal. For a jump, that is a pair of
+  points with nothing in between, the continuity of the separating function holds with a
+  given error up to two points of one of the closed discrete sets. Then a convex component
+  of the complement of this closed discrete set contains at most one such jump and can be
+  cut there. The cut components together with shrinking disjoint neighbourhoods of the
+  points of the closed discrete sets give countably many open covers that separate all pairs
+  of points.
+points: 60

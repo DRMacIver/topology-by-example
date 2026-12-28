@@ -1949,7 +1949,7 @@ lemma ups_transfer (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (h�
       rw [norm_div, norm_V_zero hB S.par hκ.1, hwy, div_le_iff₀ (by positivity)]; linarith
     set x := ‖Y w (ψp 0) / V ψp nm 0‖ with hx
     have hx0 : 0 < x := by
-      by_contra! h; nlinarith
+      by_contra! h; nlinarith only [hC1, p0, h]
     have h2 : Real.log x ≤ 6 := (Real.log_le_sub_one_of_pos hx0).trans (by linarith)
     have h3 : 0 ≤ Real.log C + Real.log x := by rw [← Real.log_mul (by linarith) hx0.ne']; exact Real.log_nonneg p0
     unfold U
@@ -2002,7 +2002,7 @@ lemma ups_transfer (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (h�
     rw [norm_div, norm_V_zero hB S.comp hκ.1]; field_simp
   rw [sub_zero, h2] at h1
   have hx0 : 0 < ‖Y w (ψ 0) / V ψ (k * nm) 0‖ := by
-    have := H.rad_pos; by_contra! h; nlinarith
+    have := H.rad_pos; by_contra! h; nlinarith only [hr, h1, this, h]
   have h3 : ups (ψ 0) ((τ : ℝ) * nm) ≤ 1 + Real.log ‖Y w (ψ 0) / V ψ (k * nm) 0‖ := by
     have h4 : rad (Om (ψ 0) ((τ : ℝ) * nm)) 0 / rad (basin (ψ 0) 0) 0 ≤ 2 * ‖Y w (ψ 0) / V ψ (k * nm) 0‖ := by
       rw [div_le_iff₀ hr]; linarith
@@ -2016,7 +2016,7 @@ lemma ups_transfer (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (h�
   calc _ ≤ C * (C * (7 + Real.log C) + C₈) * J ^ 2 * (1 + Real.log k) := h3.trans (h4.trans hfin)
     _ ≤ _ := by
       have : 0 ≤ J ^ 2 * (1 + Real.log k) := by positivity
-      nlinarith
+      linarith only [this]
 
 lemma log_le_eps {ε : ℝ} (hε : 0 < ε) {x : ℝ} (hx : 0 < x) : Real.log x ≤ ε * x + |Real.log ε| := by
   have h1 := Real.log_le_sub_one_of_pos (mul_pos hε hx)
@@ -2072,7 +2072,7 @@ theorem delay_step (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (h�
     push_cast
     have h5 : (τ : ℝ) * nm ≤ a * k * nm := by gcongr
     have h6 : (0 : ℝ) ≤ 4 * (k * nm) := by positivity
-    nlinarith
+    nlinarith only [h5]
   have h5 := delay_le (c := ψ 0) (n := k * nm) (t := a + m + 4) (by omega) h4
   have h6 : (delay (ψ 0) (k * nm) : ℝ) ≤ a + m + 4 := by exact_mod_cast h5
   have h7 : max 0 (D * (Real.log X - Real.log (Real.log 2))) ≤
@@ -2081,9 +2081,9 @@ theorem delay_step (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (h�
     gcongr
     rw [hlX]; linarith [neg_abs_le (Real.log (Real.log 2))]
   have h8 : (delay (ψ 0) (k * nm) : ℝ) ≤ τ / k + A + D * E * Real.log ((τ : ℝ) + 2) + D * Real.log L := by
-    rw [hA]; nlinarith
+    rw [hA]; linarith only [hm2, ha2, h6, h7]
   have hE0 : (0 : ℝ) ≤ D * E := by positivity
-  nlinarith [mul_nonneg hA0.le hlτ, mul_nonneg hA0.le hlL, mul_nonneg hE0 hlL, mul_nonneg hD0.le hlτ]
+  nlinarith only [hD0, hA0, h8, hE0, mul_nonneg hA0.le hlτ, mul_nonneg hA0.le hlL]
 
 /-- `τ_H ≤ 3 τ₋/4 + C log L`, with `C` independent of the component -/
 theorem delay_step' (hS : Schottky) (hBl : BlaschkeModel) (hB : CenterBasins) (hΩ : OmegaRiemann) (hBm : BoettcherMotion)

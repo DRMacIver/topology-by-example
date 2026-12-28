@@ -1,13 +1,27 @@
 problem_id: TBE-OP-9561
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op9561
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH the free Boolean group from TBE-OP-7527 is hereditarily separable and fails Lindelöfness. Translations witness homogeneity. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op9561
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH the free Boolean group from TBE-OP-7527 is hereditarily separable and fails Lindelöfness. Translations witness homogeneity. Consistency of nonexistence remains open.
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RayTopology.op9561
+    notes: >-
+      The lexicographic product of ω₁ and the rational numbers, with the initial segments as
+      open sets. It is homogeneous by Cantor's theorem on countable dense orders, every subset
+      has a countable coinitial part and so is separable, and the cover by bounded initial
+      segments has no countable subcover. The space is T₀ but not T₁.
+    points: 5

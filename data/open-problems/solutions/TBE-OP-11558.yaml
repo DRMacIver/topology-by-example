@@ -1,0 +1,21 @@
+problem_id: TBE-OP-11558
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DihedralSpace.op11558
+notes: >-
+  The space is the set of integers with a compact T1 topology whose homeomorphisms are
+  exactly the maps x -> k + x and x -> k - x. The integers are embedded in the 2-adic
+  integers M, and a recursion of length continuum gives an equivariant function phi from the
+  points m of M with 2m not an integer to the integers. A proper subset Y of the space is
+  closed if its accumulation points in M are finitely many points m of this kind and phi(m)
+  lies in Y for each of them. The recursion ensures that every other permutation of the
+  integers fails to be a homeomorphism and that the fibres of phi are dense, so that compact
+  sets other than the whole space are nowhere dense in M. By Baire's theorem the
+  translations by n converge, along the filter of complements of nowhere dense sets, to
+  every homeomorphism in the compact-open topology. That topology is T1, so the
+  homeomorphism group is not a topological group.
+points: 10

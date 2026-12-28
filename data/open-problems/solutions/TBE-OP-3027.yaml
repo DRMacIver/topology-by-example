@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3027
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedCovering.op3027
+notes: >-
+  A twisted three-sheeted covering has a continuous weak selection. For a continuous map
+  into a linearly ordered space, a non-constant value pattern on a three-point fibre has a
+  unique least or greatest value, which would choose a sheet continuously along the attached
+  chain; the diagonal choice of the chains excludes this, so every such map is constant on
+  some three-point fibre. The question is due to Hrusak and Martinez-Ruiz.
+points: 60

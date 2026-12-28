@@ -104,7 +104,7 @@ theorem lemma_10_5_a (hQ : QSmall) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (h : ℂ ≃�
       have := hd0' _ (hav' (t i)); change _ < 3 / 4 * infDist (h a) (h '' E); have : 0 < infDist (h a) (h '' E) := this; linarith
     · rw [mem_ball] at hw
       have h5 := infDist_le_infDist_add_dist (s := E) (x := w) (y := a)
-      have h6 : infDist w E ≤ 2 * d := by nlinarith
+      have h6 : infDist w E ≤ 2 * d := by nlinarith only [hδ1, hdp, hw, h5]
       have h7 := infDist_le_infDist_add_dist (s := E) (x := a) (y := w)
       rw [dist_comm] at h7
       rw [ed, inv_eq_one_div]
@@ -396,7 +396,8 @@ lemma chi_zn {q : ℝ} (h0 : 0 < q) (hq1 : q ≤ 1 / 400) {e : ℂ} (h2 : ‖e�
     Real.norm_of_nonneg h0.le, Real.norm_of_nonneg (by linarith : 0 ≤ D), Complex.norm_ofNat]
   have h7 : 4 * q * ‖e‖ / (‖(1 - (β + e)) + q * (1 + (β + e))‖ * D) ≤ 4 * q * (q / 50) / (3 * q * (4 * q)) := by gcongr
   have h8 : 4 * q * (q / 50) / (3 * q * (4 * q)) = 1 / 150 := by field_simp; norm_num
-  have h9 : 4 * q ^ 2 / (3 * (3 + q ^ 2)) ≤ 1 / 100 := by rw [div_le_iff₀ (by positivity)]; nlinarith
+  have h9 : 4 * q ^ 2 / (3 * (3 + q ^ 2)) ≤ 1 / 100 := by rw [div_le_iff₀ (by positivity)]; nlinarith only [h0,
+      hq1]
   linarith
 
 theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveRoot ξ k) {q : ℝ} (h0 : 0 < q)
@@ -417,12 +418,12 @@ theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveR
   have hb01 : 0 ≤ b0 q := by rw [b0]; exact div_nonneg (by linarith) (by linarith)
   have hβ1 : 1 - β = 4 * q / (1 + q) ^ 2 := by rw [hβ, b0]; field_simp; ring
   have hβ2 : 1 + β = 2 * (1 + q ^ 2) / (1 + q) ^ 2 := by rw [hβ, b0]; field_simp; ring
-  have hβ3 : 1 - β ≤ 4 * q := by rw [hβ1]; exact div_le_self (by positivity) (by nlinarith)
+  have hβ3 : 1 - β ≤ 4 * q := by rw [hβ1]; exact div_le_self (by positivity) (by nlinarith only [h0])
   have hβ4 : 0 ≤ 1 - β := by rw [hβ1]; positivity
   have hr1 : 1 - rs q = 2 * q ^ 2 / (1 + q ^ 2) := by rw [rs]; field_simp; ring
-  have hr2 : 1 - rs q ≤ 2 * q ^ 2 := by rw [hr1]; exact div_le_self (by positivity) (by nlinarith)
+  have hr2 : 1 - rs q ≤ 2 * q ^ 2 := by rw [hr1]; exact div_le_self (by positivity) (by nlinarith only [])
   have hr3 : 0 ≤ 1 - rs q := by rw [hr1]; positivity
-  have hr4 : 0 ≤ rs q := by nlinarith
+  have hr4 : 0 ≤ rs q := by nlinarith only [hq1, hβ3, hβ4, hr2]
   have hle : ∀ j, ‖b j‖ ≤ 1 := fun j => by
     induction j with
     | zero =>
@@ -442,8 +443,8 @@ theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveR
       have hj : (j : ℝ) - 1 ≤ k := by have : (j : ℝ) ≤ k := by exact_mod_cast h2
                                       linarith
       have h6 : 2 * k * ((j : ℝ) - 1) * q ^ 2 ≤ 2 * k * k * q ^ 2 := by gcongr
-      have h7 : 2 * k * k * q ^ 2 ≤ q / 50 := by nlinarith
-      nlinarith
+      have h7 : 2 * k * k * q ^ 2 ≤ q / 50 := by nlinarith only [h0, hqk]
+      nlinarith only [hqk1, hβ3, h3, h6, h7]
     exact h5
   have hfar : ∀ j : ℕ, 1 ≤ j → j < k → ‖b j - ξ ^ j‖ ≤ 1 / k → 3 / (k : ℝ) ≤ ‖1 - b j‖ := fun j h1 h2 h3 => by
     have h4 := hroot j h1 h2
@@ -472,7 +473,7 @@ theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveR
         have h9 : (1 - rs q) * ‖b j‖ ≤ 1 / k := by
           rw [le_div_iff₀ hkp]
           have : (1 - rs q) * ‖b j‖ ≤ 2 * q ^ 2 * 2 := by gcongr; linarith
-          nlinarith
+          nlinarith only [h0, hq1, hqk1, this]
         have : 3 / (k : ℝ) = 2 / k + 1 / k := by ring
         linarith
       have hne : 1 - rs q * b j ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le (by positivity) h7)
@@ -488,7 +489,7 @@ theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveR
         calc ‖b j‖ * (1 - rs q) * ‖1 + b j‖ / ‖1 - rs q * b j‖ ≤ 1 * (2 * q ^ 2) * 2 / (2 / k) := by gcongr
           _ = 2 * k * q ^ 2 := by field_simp
       push_cast; linarith
-  refine ⟨hest, ?_, fun j h1 h2 => ?_, ?_, by nlinarith⟩
+  refine ⟨hest, ?_, fun j h1 h2 => ?_, ?_, by linarith only [hqk1]⟩
   · -- `χ(z_n)`
     have h1 := hest k (by omega) le_rfl
     rw [hξ.pow_eq_one, inv_one, one_mul] at h1
@@ -496,7 +497,7 @@ theorem lemma_10_4_a_neg {k : ℕ} (hk : 2 ≤ k) {ξ : ℂ} (hξ : IsPrimitiveR
     have h2 : ‖e‖ ≤ q / 50 := by
       refine h1.trans ?_
       have : 2 * k * ((k : ℝ) - 1) * q ^ 2 ≤ 2 * k * k * q ^ 2 := by gcongr; linarith
-      nlinarith
+      nlinarith only [h0, hqk]
     have hb' : b k = β + e := by rw [he]; ring
     rw [hb']
     exact chi_zn h0 hq1 h2

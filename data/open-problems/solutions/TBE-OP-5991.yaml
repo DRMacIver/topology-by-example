@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5991
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KnasterFan.op5991
+notes: >-
+  The group operations are continuous for the homeomorphism group of the Knaster-Kuratowski
+  fan. Compact sets which meet every leg in one point exist between any two heights. By the
+  lemma of Knaster and Kuratowski, applied to parts of the legs, a homeomorphism maps the
+  part of a leg above such a section to one side of the image of the section. If two
+  sections are mapped close to themselves, then points between them are mapped to points
+  between the images, and conversely; this controls a homeomorphism close to the identity
+  and its inverse near each point. The apex is fixed by every homeomorphism, because it is
+  the only point whose complement is totally disconnected.
+points: 20

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1382
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofAronszajn.op1382
+notes: >-
+  The line consists of the nodes of an Aronszajn tree of sequences of positive integers,
+  namely the restrictions of a coherent sequence of finite-to-one functions, in the
+  lexicographic order in which each node precedes its extensions. An uncountable set of
+  nodes has uncountably many pairwise incomparable nodes with uncountably many extensions in
+  the set, so no uncountable subset has countable cellularity, and neither ω₁, its reverse
+  nor an uncountable set of reals embeds. The line is Lindelöf: if a cover had no countable
+  subcover, there would be a node t of limit height without a countable subcover above it
+  that is approached from the left by other such nodes, and a neighbourhood of t would
+  contain a whole cone above one of them.
+points: 60

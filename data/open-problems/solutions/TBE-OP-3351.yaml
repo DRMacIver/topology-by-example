@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3351
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GapProduct.op3351
+notes: >-
+  A compact metrizable space built over the reduced words of length at most two on the
+  two-sphere has binary covering rank at most ω + 1. A signed cochain calculation modulo
+  three gives three fixed binary covers of its cylinder with arbitrarily long essential
+  extensions. The cylinder therefore has rank greater than ω + 2.
+points: 60

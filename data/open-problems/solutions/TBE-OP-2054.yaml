@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2054
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AmpleRetract.op2054
+notes: >-
+  The statement holds. Let mu be a continuous strictly increasing function on the hyperspace
+  of a homogeneous metric continuum X. For a subcontinuum K and t >= 0 let G(K,t) be the
+  union of all subcontinua L that meet K and satisfy mu(K u L) <= mu(K)+t, and let c(K) be
+  the least value of mu(K u L)-mu(K) over the ample subcontinua L that meet K. The map (K,s)
+  -> G(K, s c(K)) is a strong deformation retraction of the hyperspace onto the set of ample
+  subcontinua. Its continuity follows from the theorem of Effros, which gives homeomorphisms
+  near the identity that move a point to a given nearby point. The same theorem shows that
+  the ample subcontinua form a closed set and that each subcontinuum containing an ample one
+  is ample, two facts due to Prajs and Whittington.
+points: 60

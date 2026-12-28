@@ -920,7 +920,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
     exact (ite_eq_left hd.2).symm
   obtain ⟨j, hj, hcap⟩ := H124 O Dm N B hN1 ζ δ ϵ Bδ (LoopLength.Lp p) T (N * (H.k * H.nm)) (fun μ => ϖ μ s) Is u hζ hδ hδ1 hζδ hϵ hϵ1 hϵc subset_rfl
     (((le_max_left _ _).trans n1).trans hTB) (by linarith) (by rw [hT]; linarith) (by rw [hT, hBδ, LoopLength.Bd]; linarith) n4 (n2.trans hTB) hlog (Nat.le_mul_of_pos_left _ hN1)
-    (by rw [hOn]; nlinarith) h71 (fun h => hDA h) (fun h => obj_eq74 L hDD hD hrs0 hrs (by linarith) (fun φ s₁ g1 g2 => (H73' h).2.1 φ s₁ g1 (hPi7 g2)) fun μ hμ => hϖ μ (hDD hμ)) h112
+    (by rw [hOn]; nlinarith only [hN1, hOn]) h71 (fun h => hDA h) (fun h => obj_eq74 L hDD hD hrs0 hrs (by linarith) (fun φ s₁ g1 g2 => (H73' h).2.1 φ s₁ g1 (hPi7 g2)) fun μ hμ => hϖ μ (hDD hμ)) h112
     ((hϖ 0 h0E).based s).diff (by show ϖ 0 s 0 = H.V (0 + s) 0; rw [zero_add]; exact ((hϖ 0 h0E).based s).zero) CL.inj
     (fun v hv l _ _ e => ((hϖ 0 h0E).based s).maps v (ball_subset_ball (by rw [div_le_one (by positivity)]; linarith) hv) (by rw [e]; show (f (H.ψ 0))^[l] 0 ∈ _; rw [hcrit, ← L.range 0 h0D]; exact ⟨_, rfl⟩))
     (by rw [hIs0]; exact CL.I_cont.mono hρs) (by rw [hIs0]; exact CL.I_maps.mono_left hρs) (by rw [hIs0]; exact CL.I_zero) (fun v hv => by rw [hIs0]; exact CL.I_eq v (hρs hv)) hz0 hlift CL.disk CL.small (fun σ d _ => by rw [hIs0]; exact CL.step σ d) hmarks hTN
@@ -939,13 +939,14 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
     calc _ ≤ ‖-(((ϵ / 16 : ℝ) : ℂ) * ζ)‖ + ‖((ϵ / 2 : ℝ) : ℂ) * s'‖ := norm_add_le _ _
       _ < c₈ * δ ^ 2 := by
         rw [norm_neg, norm_mul, norm_mul, hζ, norm_real, norm_real, Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
-        nlinarith
+        nlinarith only [hϵ, hϵc, hs']
   have hq0 : 0 < c₈ * δ ^ 2 / (O.k : ℝ) := by
     have : (0 : ℝ) < O.k := by exact_mod_cast (by have := B.two_le; omega : 0 < O.k)
     positivity
-  obtain ⟨m, hm, q, hq, Y', hh⟩ := H123 O Dm N B hN1 _ _ Bo l (by rw [hOn]; nlinarith) ζ ϵ ρ₃ hζ hϵ hϵ1 subset_rfl hin (hz0 1 le_rfl (by rw [hOn]; exact hn)) hρ₃ (min_le_left _ _) Φ hΦ hΦ0
+  obtain ⟨m, hm, q, hq, Y', hh⟩ := H123 O Dm N B hN1 _ _ Bo l (by rw [hOn]; nlinarith only [hOn, hlN]) ζ ϵ ρ₃ hζ hϵ hϵ1 subset_rfl hin (hz0 1 le_rfl (by rw [hOn]; exact hn)) hρ₃ (min_le_left _ _) Φ hΦ hΦ0
     (fun s' hs' => (h71 _ (hsPi s' hs')).trans_lt (sub_lt_self _ hq0))
-    (N * (H.k * H.nm)) j (by rw [hOn]; exact Nat.mul_le_mul_right _ (by omega)) (by rw [hOn]; nlinarith) hj' hcap
+    (N * (H.k * H.nm)) j (by rw [hOn]; exact Nat.mul_le_mul_right _ (by omega)) (by rw [hOn]; nlinarith only [hOn,
+        hlN]) hj' hcap
   -- the parameter
   have hϵc' : ((ϵ / 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : ϵ / 2 ≠ 0)
   obtain ⟨t, ht, rfl⟩ : ∃ t : ℂ, ‖t‖ ≤ 1 / 4 ∧ lastStep ζ ϵ t = μ := by
