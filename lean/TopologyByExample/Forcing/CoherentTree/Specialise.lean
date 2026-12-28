@@ -76,7 +76,7 @@ theorem specialNodes_cases (h : x ∈ specialNodes S κ E s₀) : ∃ s β, x = 
   ⟨s, β, h⟩
 
 /-- Membership in the specialisation order, on pairs of nodes and ordinals. -/
-theorem mem_order : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ specialOrder S κ E s₀ ↔
+theorem mem_specialOrder : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ specialOrder S κ E s₀ ↔
     ZFSet.pair s β ∈ specialNodes S κ E s₀ ∧ ZFSet.pair s' β' ∈ specialNodes S κ E s₀ ∧
       β ∈ β' ∧ s ⊆ s' ∧ ZFSet.pair s' (ZFSet.pair β β') ∈ E := by
   refine ZFSet.mem_sep.trans ⟨fun ⟨_, a, ha, b, hb, a', ha', b', hb', x, hx, y, hy, he, hx', hy',
@@ -256,7 +256,7 @@ theorem order_iff (hb : IsGeneric (souslinTreePoset S hS hT) b)
   obtain ⟨-, hβ, hd, -⟩ := mem_specialNodes.mp hs
   obtain ⟨hsS', hβ', hd', -⟩ := mem_specialNodes.mp hs'
   have hr (h : β ∈ β') := r.dec_read hb hsb' hd' hβ hβ' ((ord hβ').isTransitive _ h) fun _ h ↦ h
-  refine mem_order.trans ⟨fun ⟨_, _, h, _, h'⟩ ↦ (hr h).mpr h', fun h ↦ ?_⟩
+  refine mem_specialOrder.trans ⟨fun ⟨_, _, h, _, h'⟩ ↦ (hr h).mpr h', fun h ↦ ?_⟩
   obtain ⟨a, -, c, -, he, hac⟩ := (r.tree b hb ((isBranch_of_isGeneric hS hT hb).down s hsb _
     r.node hd.1)).lt _ h
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -275,8 +275,8 @@ private theorem order_trans (x y z : ZFSet.{u}) (hxy : ZFSet.pair x y ∈ r.D)
   obtain ⟨s, β, s', β', rfl, rfl⟩ := order_cases hxy
   obtain ⟨_, _, t, γ, he, rfl⟩ := order_cases hyz
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨hs, hs', -, h, -⟩ := mem_order.mp hxy
-  obtain ⟨-, ht, -, h', -⟩ := mem_order.mp hyz
+  obtain ⟨hs, hs', -, h, -⟩ := mem_specialOrder.mp hxy
+  obtain ⟨-, ht, -, h', -⟩ := mem_specialOrder.mp hyz
   obtain ⟨hsS, hβ, hd, -⟩ := mem_specialNodes.mp hs
   obtain ⟨hsS', hβ', -⟩ := mem_specialNodes.mp hs'
   obtain ⟨htS, hγ, -⟩ := mem_specialNodes.mp ht
@@ -294,8 +294,8 @@ private theorem order_tree (x y z : ZFSet.{u}) (hxz : ZFSet.pair x z ∈ r.D)
   obtain ⟨s, β, t, γ, rfl, rfl⟩ := order_cases hxz
   obtain ⟨s', β', _, _, rfl, he⟩ := order_cases hyz
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨hs, ht, -, h, -⟩ := mem_order.mp hxz
-  obtain ⟨hs', -, -, h', -⟩ := mem_order.mp hyz
+  obtain ⟨hs, ht, -, h, -⟩ := mem_specialOrder.mp hxz
+  obtain ⟨hs', -, -, h', -⟩ := mem_specialOrder.mp hyz
   obtain ⟨hsS, hβ, hd, -⟩ := mem_specialNodes.mp hs
   obtain ⟨hsS', hβ', hd', -⟩ := mem_specialNodes.mp hs'
   obtain ⟨htS, hγ, -⟩ := mem_specialNodes.mp ht
@@ -340,7 +340,7 @@ private theorem chain_countable (hc : Coherent S)
     rcases hch _ h _ h' fun he ↦ ZFSet.mem_irrefl β' (by
       rw [(ZFSet.pair_inj.mp he).2] at hβ; exact hβ) with h'' | h''
     · exact h''
-    exact (ZFSet.mem_asymm hβ (mem_order.mp h'').2.2.1).elim
+    exact (ZFSet.mem_asymm hβ (mem_specialOrder.mp h'').2.2.1).elim
   have hinj : IsCountableIn K C' → IsCountableIn K C := fun h ↦ by
     refine SouslinPair.countable_of_relation hC hC' h
       (R := fun x β ↦ ∃ s ∈ S, x = ZFSet.pair s β) ((DefinablePred.bex_const trans hSK
@@ -351,8 +351,8 @@ private theorem chain_countable (hc : Coherent S)
       exact ⟨β, ZFSet.mem_sep.mpr ⟨hβ, s, hs, _, hx, rfl⟩, s, hs, rfl⟩
     rintro _ hx _ hy β - ⟨s, -, rfl⟩ ⟨s', -, rfl⟩
     by_contra hne
-    exact (hch _ hx _ hy hne).elim (fun h ↦ ZFSet.mem_irrefl _ (mem_order.mp h).2.2.1)
-      fun h ↦ ZFSet.mem_irrefl _ (mem_order.mp h).2.2.1
+    exact (hch _ hx _ hy hne).elim (fun h ↦ ZFSet.mem_irrefl _ (mem_specialOrder.mp h).2.2.1)
+      fun h ↦ ZFSet.mem_irrefl _ (mem_specialOrder.mp h).2.2.1
   by_contra hu
   have hu' : ¬ IsCountableIn K C' := fun h ↦ hu (hinj h)
   have hcof (α) (hα : α ∈ κ) : ∃ s β, ZFSet.pair s β ∈ C ∧ α ∈ β := by
@@ -371,8 +371,8 @@ private theorem chain_countable (hc : Coherent S)
       s ⊆ s' ∨ s' ⊆ s := by
     by_cases he : ZFSet.pair s β = ZFSet.pair s' β'
     · exact .inl ((ZFSet.pair_inj.mp he).1 ▸ fun _ h ↦ h)
-    exact (hch _ h _ h' he).imp (fun h ↦ (mem_order.mp h).2.2.2.1)
-      fun h ↦ (mem_order.mp h).2.2.2.1
+    exact (hch _ h _ h' he).imp (fun h ↦ (mem_specialOrder.mp h).2.2.2.1)
+      fun h ↦ (mem_specialOrder.mp h).2.2.2.1
   have hbelow {t t' s} (ht : t ∈ S) (ht' : t' ∈ S) (hs : s ∈ S) (h : t ⊆ s) (h' : t' ⊆ s) :
       t ⊆ t' ∨ t' ⊆ t := by
     obtain ⟨b, hb, hbt⟩ := exists_filter (hS := hS) (hT := hT) hs
@@ -417,7 +417,7 @@ theorem thin (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
   refine ⟨fun x hx ↦ ?_, r.order_trans, r.order_tree, fun y hy ↦ ?_, fun C hC hCX h ↦
     r.chain_countable hc hb hC hCX h⟩
   · obtain ⟨s, β, _, _, rfl, -⟩ := order_cases hx
-    exact ZFSet.mem_irrefl _ (mem_order.mp hx).2.2.1
+    exact ZFSet.mem_irrefl _ (mem_specialOrder.mp hx).2.2.1
   obtain ⟨t, γ, rfl⟩ := specialNodes_cases hy
   obtain ⟨ht, hγ, -⟩ := mem_specialNodes.mp hy
   have hyN := N.model.trans r.X_mem hy
@@ -433,12 +433,12 @@ theorem thin (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
           (fun x hx ↦ ?_) ?_
     · obtain ⟨hx, h⟩ := ZFSet.mem_sep.mp hx
       obtain ⟨s, β, rfl⟩ := specialNodes_cases hx
-      exact ⟨β, (mem_order.mp h).2.2.1, s, (mem_specialNodes.mp hx).1, rfl⟩
+      exact ⟨β, (mem_specialOrder.mp h).2.2.1, s, (mem_specialNodes.mp hx).1, rfl⟩
     rintro _ hx _ hx' β - ⟨s, -, rfl⟩ ⟨s', -, rfl⟩
     rcases r.order_tree _ _ _ (ZFSet.mem_sep.mp hx).2 (ZFSet.mem_sep.mp hx').2 with h | h | h
     · exact h
-    · exact (ZFSet.mem_irrefl _ (mem_order.mp h).2.2.1).elim
-    exact (ZFSet.mem_irrefl _ (mem_order.mp h).2.2.1).elim
+    · exact (ZFSet.mem_irrefl _ (mem_specialOrder.mp h).2.2.1).elim
+    exact (ZFSet.mem_irrefl _ (mem_specialOrder.mp h).2.2.1).elim
   exact ⟨f, hNK hf, hfi⟩
 
 /-- Every branch contains a minimal node deciding the order up to a given ordinal. -/
