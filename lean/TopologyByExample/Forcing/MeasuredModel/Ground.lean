@@ -27,8 +27,8 @@ Cantor space, slaloms `S δ` and functions `x δ` such that
   for the system of tests given by `a δ` and `S δ`: the point avoids all small sets in `N`, and the
   slalom contains almost all values at the point of the sequences in `N`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -43,6 +43,9 @@ open scoped ENNReal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N ι r l δ : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
 
+/-- The slalom of a stage. -/
+@[expose] def slalom (U : Set ℕ) (q : ℕ) : Set ℕ := row (row U 1) q
+
 /-- The sequence `r` of codes of stages, in which all earlier stages and all sets of natural numbers
 with an earlier number are taken into account. -/
 structure IsBase (V : Set ZFSet.{u}) [TransitiveModel V] (ι r : ZFSet.{u})
@@ -52,15 +55,53 @@ structure IsBase (V : Set ZFSet.{u}) [TransitiveModel V] (ι r : ZFSet.{u})
   mem : r ∈ V
   func : ZFSet.IsFunc (aleph1In V) (powersetIn V ZFSet.omega) r
   real : ∀ α ∈ aleph1In V, U α ∈ reals V ∧ apply r α = natSet (U α)
-  stage : ∀ α ∈ aleph1In V, ∃ G ∈ reals V, IsStage G (U α) ∧ (∀ β ∈ α, ∃ n, row G n = U β) ∧
+  stage : ∀ α ∈ aleph1In V, ∃ G ∈ reals V, StageData G (U α) ∧ (∀ β ∈ α, ∃ n, row G n = U β) ∧
     ∀ S ∈ reals V, ∀ ξ ∈ α, ZFSet.pair (natSet S) ξ ∈ ι → ∃ n, row G n = S
+  /-- Late functions avoid all earlier slaloms and the slalom of their own stage. -/
+  misses_slalom : ∀ {δ l}, δ ∈ aleph1In V → l ∈ aleph1In V → l ∉ δ →
+    ∀ᶠ q in atTop, ∀ v ∈ row (row (U l) 2) q, v ∉ slalom (U δ) q
+
+/-- Run the common recursion with any definable stage condition. It suffices to prove
+avoidance locally, for a pair of records. Retain the condition and the earlier records
+so that a stronger construction can extract further properties. -/
+theorem exists_isBase_of {R : Set ℕ → Set ℕ → Prop} (hCH : CHIn V)
+    (hdef : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 V P ∧
+      ∀ G U : Set ℕ, G ∈ reals V → U ∈ reals V → (P (natSet G) (natSet U) ↔ R G U))
+    (hex : ∀ G ∈ reals V, ∃ U ∈ reals V, R G U)
+    (hdata : ∀ {G T}, R G T → StageData G T)
+    (hmiss : ∀ {G T G' T'}, R G T → R G' T' → (T' = T ∨ ∃ n, row G n = T') →
+      ∀ᶠ q in atTop, ∀ v ∈ row (row T 2) q, v ∉ slalom T' q) :
+    ∃ ι r U, IsBase V ι r U ∧
+      ∀ α ∈ aleph1In V, ∃ G, R G (U α) ∧ ∀ β ∈ α, ∃ n, row G n = U β := by
+  obtain ⟨P, hP, hPi⟩ := hdef
+  obtain ⟨ι, hι, hi, r, hr, hf, U, hU, hs⟩ := exists_recursion hCH hP hPi hex
+  refine ⟨ι, r, U, ⟨hι, hi, hr, hf, hU, fun α hα ↦ ?_, ?_⟩, fun α hα ↦ ?_⟩
+  · obtain ⟨G, hG, h, h'⟩ := hs α hα
+    exact ⟨G, hG, hdata h, h'⟩
+  · intro δ l hδ hl hδl
+    obtain ⟨G, -, hG, hGe, -⟩ := hs l hl
+    obtain ⟨G', -, hG', -⟩ := hs δ hδ
+    refine hmiss hG hG' ?_
+    have ho := isOrdinal_aleph1In (M := V)
+    rcases (ho.mem hl).mem_trichotomous (ho.mem hδ) with h | rfl | h
+    · exact (hδl h).elim
+    · exact .inl rfl
+    · exact .inr (hGe δ h)
+  · obtain ⟨G, -, hG, hGe, -⟩ := hs α hα
+    exact ⟨G, hG, hGe⟩
 
 /-- **The construction under the continuum hypothesis.** -/
 theorem exists_isBase (hCH : CHIn V) : ∃ ι r U, IsBase V ι r U := by
-  obtain ⟨P, hP, hPi⟩ := definable_isStage (V := V)
-  obtain ⟨ι, hι, hi, r, hr, hf, U, hU, hs⟩ := exists_recursion hCH hP hPi
-    fun G hG ↦ exists_isStage hG
-  exact ⟨ι, r, U, hι, hi, hr, hf, hU, hs⟩
+  obtain ⟨ι, r, U, h, -⟩ := exists_isBase_of hCH definable_isStage
+    (fun _ hG ↦ exists_isStage hG) (fun h ↦ h.toStageData) (by
+      intro G T G' T' hG hG' he
+      obtain ⟨j, hj⟩ : ∃ j, ∀ q, goals G (row T 1) j q = slalom T' q := by
+        rcases he with rfl | ⟨n, hn⟩
+        · exact ⟨Nat.pair 3 0, fun q ↦ Set.ext fun _ ↦ by simp [goals, slalom]⟩
+        · exact ⟨Nat.pair 1 n, fun q ↦ Set.ext fun _ ↦ by simp [goals, slalom, hn]⟩
+      obtain ⟨m, hm⟩ := hG.avoid j 0 fun q _ ↦ hj q ▸ hG'.few q
+      exact eventually_atTop.mpr ⟨m, fun q hq v hv hv' ↦ hm q hq v hv (hj q ▸ hv')⟩)
+  exact ⟨ι, r, U, h⟩
 
 /-- The set of triples `(α, (q, v))` such that the function of the stage `α` has the value `v`
 at `q`. -/
@@ -69,9 +110,6 @@ at `q`. -/
   ZFSet.sep (fun z ↦ ∃ (α : ZFSet.{u}) (q v : ℕ),
     z = ZFSet.pair α (ZFSet.pair (zfNat q) (zfNat v)) ∧ v ∈ row (row (U α) 2) q)
     (ZFSet.prod (aleph1In V) (ZFSet.prod ZFSet.omega ZFSet.omega))
-
-/-- The slalom of a stage. -/
-@[expose] def slalom (U : Set ℕ) (q : ℕ) : Set ℕ := row (row U 1) q
 
 /-- The system of tests at a countable ordinal. -/
 @[expose] def baseSystem (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ)
@@ -174,26 +212,6 @@ theorem isFamily (h : IsBase V ι r U) : IsFamily V Num.P (functions V U) where
     obtain ⟨-, w, hw, he⟩ := mem_functions.mp ha'
     obtain rfl := zfNat_injective he
     exact hm q hq v hv (hg q ▸ hw)
-
-/-- **Late functions avoid the slaloms of all earlier stages**, and the slalom of their stage. -/
-theorem misses_slalom (h : IsBase V ι r U) (hδ : δ ∈ aleph1In V) (hl : l ∈ aleph1In V)
-    (hδl : l ∉ δ) : ∀ᶠ q : ℕ in atTop, ∀ v ∈ row (row (U l) 2) q, v ∉ slalom (U δ) q := by
-  have ho := isOrdinal_aleph1In (M := V)
-  obtain ⟨G, -, hG, hGe, -⟩ := h.stage l hl
-  rcases (ho.mem hl).mem_trichotomous (ho.mem hδ) with hlt | rfl | hlt
-  · exact (hδl hlt).elim
-  · have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 3 0) q = slalom (U l) q := by
-      ext v
-      simp [goals, slalom]
-    obtain ⟨m, hm⟩ := hG.avoid (Nat.pair 3 0) 0 fun q _ ↦ hg q ▸ hG.few q
-    exact eventually_atTop.mpr ⟨m, fun q hq v hv hv' ↦ hm q hq v hv (hg q ▸ hv')⟩
-  · obtain ⟨n, hn⟩ := hGe δ hlt
-    obtain ⟨G', -, hG', -⟩ := h.stage δ hδ
-    have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 1 n) q = slalom (U δ) q := by
-      ext v
-      simp [goals, slalom, hn]
-    obtain ⟨m, hm⟩ := hG.avoid (Nat.pair 1 n) 0 fun q _ ↦ hg q ▸ hG'.few q
-    exact eventually_atTop.mpr ⟨m, fun q hq v hv hv' ↦ hm q hq v hv (hg q ▸ hv')⟩
 
 /-- **The family avoids all slaloms** of the width for the ground model. -/
 theorem avoiding (h : IsBase V ι r U) : Avoiding V Num.s (functions V U) := by
