@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Pairs of conditions splitting in a named tree
 
-For an uncountable family of conditions forcing a tree to be Souslin, choose
-uncountably many pairs as in `IsSouslinOrder.exists_split`, now with conditions
+For an uncountable family of conditions forcing a tree to be Aronszajn, choose
+uncountably many pairs as in `IsAronszajnOrder.exists_split`, now with conditions
 forcing the required comparisons. A single generic filter supplies all these
 witnesses. Each individual assertion concerns only finitely many nodes, so we
 can make the choices in the ground model.
@@ -33,8 +33,8 @@ namespace TopologyByExample.Forcing.PnRows
 open TransitiveModel
 
 /-- A family of conditions, each of which forces the relation named by `A`
-to be a Souslin order. -/
-structure SouslinFamily (M : CTM.{u}) (P : ForcingPoset M.carrier) (A q I : ZFSet.{u}) :
+to be an Aronszajn order. -/
+structure AronszajnFamily (M : CTM.{u}) (P : ForcingPoset M.carrier) (A q I : ZFSet.{u}) :
     Prop where
   mem : I ∈ M.carrier
   sub : I ⊆ aleph1In M.carrier
@@ -43,7 +43,7 @@ structure SouslinFamily (M : CTM.{u}) (P : ForcingPoset M.carrier) (A q I : ZFSe
   func : ZFSet.IsFunc (aleph1In M.carrier) P.P q
   name : A ∈ M.carrier
   tree : ∀ G, ∀ hG : IsGeneric P G, ∀ i ∈ I, apply q i ∈ G →
-    ∃ S ∈ (M.extend P hG).carrier, IsSouslinOrder (M.extend P hG).carrier (aleph1In M.carrier) S ∧
+    ∃ S ∈ (M.extend P hG).carrier, IsAronszajnOrder (M.extend P hG).carrier (aleph1In M.carrier) S ∧
       ∀ x ∈ aleph1In M.carrier, ∀ y ∈ aleph1In M.carrier, ZFSet.pair x y ∈ S ↔ Reads A G x y
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {A q I : ZFSet.{u}}
@@ -88,7 +88,7 @@ private theorem Yes.mono {p r x y : ZFSet.{u}} (h : Yes P A p x y) (hr : P.Le r 
 private def Common (P : ForcingPoset M.carrier) (A β p x y w : ZFSet.{u}) : Prop :=
   β ∈ w ∧ Yes P A p w x ∧ Yes P A p w y
 
-private theorem SouslinFamily.pair (h : SouslinFamily M P A q I)
+private theorem AronszajnFamily.pair (h : AronszajnFamily M P A q I)
     (hp : HasCCC M.carrier P) (hg : ∀ k ≤ m, Rising M.carrier I (g k))
     {β} (hb : β ∈ aleph1In M.carrier) :
     ∃ p ∈ P.P, ∃ i ∈ I, ∃ j ∈ I, P.Le p (apply q i) ∧ P.Le p (apply q j) ∧
@@ -109,7 +109,7 @@ private theorem SouslinFamily.pair (h : SouslinFamily M P A q I)
       exact hv.high
   have hju : IsCofinalAleph1In (M.extend _ hG).carrier J := fun γ hγ ↦ hu γ (h1 ▸ hγ)
   obtain ⟨i, hi, j, hj', hbi, hbj, hij, hno, hc⟩ :=
-    IsSouslinOrder.exists_split (h1.symm ▸ ht) hS hj (h1.symm ▸ hjo) hju hr (h1.symm ▸ hb)
+    IsAronszajnOrder.exists_split (h1.symm ▸ ht) hS hj (h1.symm ▸ hjo) hju hr (h1.symm ▸ hb)
   have hxi k hk := apply_mem_codomain (hg k hk).func (hjo hi)
   have hyj k hk := apply_mem_codomain (hg k hk).func (hjo hj')
   obtain ⟨p, hpg, hpi, hpj⟩ := hG.directed (hq _ hi) (hq _ hj')
@@ -164,9 +164,9 @@ local notation "O" => aleph1In M.carrier
 /-- Select pairs of indices above each countable ordinal, together with common
 extensions of the corresponding conditions and high common predecessors.
 Their last two nodes are forced to split. -/
-theorem SouslinFamily.pairs (h : SouslinFamily M P A q I)
+theorem AronszajnFamily.pairs (h : AronszajnFamily M P A q I)
     (hp : HasCCC M.carrier P) (hg : ∀ k ≤ m, Rising M.carrier I (g k)) :
-    ∃ r i j : ZFSet.{u}, ∃ w : ℕ → ZFSet.{u}, SouslinFamily M P A r O ∧
+    ∃ r i j : ZFSet.{u}, ∃ w : ℕ → ZFSet.{u}, AronszajnFamily M P A r O ∧
       i ∈ M.carrier ∧ j ∈ M.carrier ∧ ZFSet.IsFunc O I i ∧ ZFSet.IsFunc O I j ∧
       (∀ k ≤ m, Rising M.carrier O (w k)) ∧ ∀ β ∈ O, β ∈ apply i β ∧ β ∈ apply j β ∧
         ∀ G, IsGeneric P G → apply r β ∈ G →
@@ -250,6 +250,6 @@ theorem SouslinFamily.pairs (h : SouslinFamily M P A q I)
         exact ⟨t, hG.upward hrG ht hrt, h⟩
       exact ⟨hw, read a, read b⟩
 
-assert_standard_axioms SouslinFamily.pairs
+assert_standard_axioms AronszajnFamily.pairs
 
 end TopologyByExample.Forcing.PnRows

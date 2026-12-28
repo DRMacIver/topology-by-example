@@ -163,6 +163,15 @@ private theorem souslinOrder (hc : Coherent S)
 
 end Reading
 
+/-- Read a Souslin tree in a coherent tree extension as a Souslin order on pairs
+in the ground model. The reading retains the relation decided by each node. -/
+theorem exists_souslin_reading (hc : Coherent S)
+    (hb : IsGeneric (souslinTreePoset S hS hT) b)
+    (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
+    ∃ E q R, ∃ r : Reading N hS hT E q R, SouslinOrder N.carrier r.X r.D := by
+  obtain ⟨E, q, R, r, ha⟩ := exists_ccc_reading hb hsou
+  exact ⟨E, q, R, r, r.souslinOrder hc ha⟩
+
 /-- A Souslin tree after forcing with a coherent Souslin tree S gives a ground
 Souslin tree which acquires no cofinal branch in any extension by S. -/
 theorem exists_branchless_of_extension (hc : Coherent S)
@@ -171,8 +180,8 @@ theorem exists_branchless_of_extension (hc : Coherent S)
     ∃ U ∈ N.carrier, IsBinarySouslinTreeIn N.carrier U ∧
       ∀ G (hg : IsGeneric (souslinTreePoset S hS hT) G),
         Branchless (N.extend _ hg).carrier U := by
-  obtain ⟨E, q, R, r, ha⟩ := exists_ccc_reading hb hsou
-  obtain ⟨_, _, H⟩ := (r.souslinOrder hc ha).exists_history
+  obtain ⟨_, _, _, r, h⟩ := exists_souslin_reading hc hb hsou
+  obtain ⟨_, _, H⟩ := h.exists_history
   exact ⟨_, H.tree_mem, H.souslin, fun G hg ↦ H.branchless
     (subset_genericExtension _ hg.one_mem)
     (ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hg) (r.thin hc hg)⟩

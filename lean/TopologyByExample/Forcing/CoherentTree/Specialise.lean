@@ -75,7 +75,8 @@ theorem specialNodes_cases (h : x ∈ specialNodes S κ E s₀) : ∃ s β, x = 
   let ⟨_, s, _, β, _, h, _⟩ := ZFSet.mem_sep.mp h
   ⟨s, β, h⟩
 
-private theorem mem_order : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ specialOrder S κ E s₀ ↔
+/-- Membership in the specialisation order, on pairs of nodes and ordinals. -/
+theorem mem_order : ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ specialOrder S κ E s₀ ↔
     ZFSet.pair s β ∈ specialNodes S κ E s₀ ∧ ZFSet.pair s' β' ∈ specialNodes S κ E s₀ ∧
       β ∈ β' ∧ s ⊆ s' ∧ ZFSet.pair s' (ZFSet.pair β β') ∈ E := by
   refine ZFSet.mem_sep.trans ⟨fun ⟨_, a, ha, b, hb, a', ha', b', hb', x, hx, y, hy, he, hx', hy',

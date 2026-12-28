@@ -6,13 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PnRows.Blocks
-public import TopologyByExample.Forcing.PnRows.SouslinOrder
+public import TopologyByExample.Forcing.TreeCentred.Levels
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
-# Simultaneous cones in a Souslin order
+# Simultaneous cones in an Aronszajn order
 
 Consider finitely many families of nodes tending to the first uncountable ordinal.
 After restricting to an unbounded set of indices each family lies above a single
@@ -64,54 +66,35 @@ theorem Rising.range (h : Rising V I g) (hI : I ∈ V) (hio : I ⊆ aleph1In V)
   obtain ⟨i, hi, hγi⟩ := hu _ hγ
   exact ⟨_, ZFSet.mem_sep.mpr ⟨apply_mem_codomain h.func (hio hi), _, hi, rfl⟩, hh i hi hγi⟩
 
-/-- If the values lie in a Souslin order, unboundedly many have a common high predecessor. -/
+/-- If the values lie in an Aronszajn order, unboundedly many have a common high predecessor. -/
 theorem Rising.exists_cone (h : Rising V I g) (hI : I ∈ V) (hio : I ⊆ aleph1In V)
-    (hu : IsCofinalAleph1In V I) (hs : S ∈ V) (ht : IsSouslinOrder V (aleph1In V) S)
+    (hu : IsCofinalAleph1In V I) (hs : S ∈ V) (ht : IsAronszajnOrder V (aleph1In V) S)
     (hb : β ∈ aleph1In V) :
     ∃ w ∈ aleph1In V, β ∈ w ∧ ∃ J ∈ V, J ⊆ I ∧ IsCofinalAleph1In V J ∧
       ∀ i ∈ J, ZFSet.pair w (apply g i) ∈ S := by
   have hg := h.mem
   have ho := isOrdinal_aleph1In (M := V)
   have hval {i} (hi : i ∈ I) := apply_mem_codomain h.func (hio hi)
-  obtain ⟨γ, hγ, hgγ⟩ := h.high _ hb
+  obtain ⟨δ, hδ, hd⟩ := ht.2 _ hb
+  obtain ⟨γ, hγ, hgγ⟩ := h.high _ hδ
   let L := ZFSet.sep (fun i ↦ γ ∈ i) I
   have hL : L ∈ V := sep_mem_of_definable (by have := trans aleph1In_mem hγ; zfdef) hI
   have hli : L ⊆ I := ZFSet.sep_subset
   have hlu := hu.above hio hγ
-  by_contra hn
-  let Bad (i j : ZFSet.{u}) := apply g i ∉ apply g j ∨ ZFSet.pair (apply g i) (apply g j) ∈ S
-  obtain ⟨J, hJ, hjl, hju, hgood⟩ := exists_sparse (Bad := Bad) hL
-    (fun _ hi ↦ hio (hli hi)) hlu (by unfold Bad; zfdef) fun i hi ↦ by
-      have hv := hval (hli hi)
-      let K := ZFSet.sep (fun j ↦ ZFSet.pair (apply g i) (apply g j) ∈ S) I
-      have hk : K ∈ V := sep_mem_of_definable (by have := trans hL hi; zfdef) hI
-      have hnu : ¬ IsCofinalAleph1In V K := fun h' ↦ hn ⟨_, hv,
-        hgγ i (hli hi) (ZFSet.mem_sep.mp hi).2, K, hk, ZFSet.sep_subset, h',
-        fun _ h ↦ (ZFSet.mem_sep.mp h).2⟩
-      obtain ⟨θ, hθ, hθk⟩ := not_forall₂.mp hnu
-      obtain ⟨δ, hδ, hδg⟩ := h.high _ hv
-      obtain ⟨z, hz, h1, h2⟩ := exists_mem_aleph1In_above hθ hδ
-      refine ⟨z, hz, fun j hj hij ↦ ?_⟩
-      by_contra hjz
-      have hw {x} (hx : x ∈ z) : x ∈ j := by
-        rcases (ho.mem (hio (hli hj))).mem_trichotomous (ho.mem hz) with h | rfl | h
-        exacts [(hjz h).elim, hx, (ho.mem (hio (hli hj))).isTransitive.mem_trans hx h]
-      exact hij.elim (fun h' ↦ h' (hδg j (hli hj) (hw h2))) fun h' ↦
-        hθk ⟨_, ZFSet.mem_sep.mpr ⟨hli hj, h'⟩, hw h1⟩
-  have hji := hjl.trans hli
-  obtain ⟨X, hx, hxo, hxu, he⟩ := (h.mono hji).range hJ (fun _ hi ↦ hio (hji hi)) hju
-  obtain ⟨x, h1, y, h2, hxy⟩ := ht.antichain X hx hxo hxu
-  obtain ⟨i, hi, rfl⟩ := he _ h1
-  obtain ⟨j, hj, rfl⟩ := he _ h2
-  have hlt := (ht.isTreeOrder.lt _ _ hxy).1
-  rcases (ho.mem (hio (hji hi))).mem_trichotomous (ho.mem (hio (hji hj))) with h | rfl | h
-  exacts [hgood i hi j hj h (.inr hxy), ZFSet.mem_irrefl _ hlt,
-    hgood j hj i hi h (.inl (ZFSet.mem_asymm hlt))]
+  have := trans aleph1In_mem hb
+  obtain ⟨w, hw, hu⟩ := hlu.exists_fibre hL (hli.trans hio) (trans aleph1In_mem hδ)
+    (isCountableIn_of_mem_aleph1In hδ) (K := fun i x ↦ β ∈ x ∧ ZFSet.pair x (apply g i) ∈ S)
+    (by zfdef) fun i hi ↦ hd _ (hval (hli hi)) (hgγ _ (hli hi) (ZFSet.mem_sep.mp hi).2)
+  have hw' := ho.isTransitive _ hδ hw
+  obtain ⟨i, hi, -⟩ := hu _ hb
+  have := trans aleph1In_mem hw'
+  exact ⟨_, hw', (ZFSet.mem_sep.mp hi).2.1, _, sep_mem_of_definable (by zfdef) hL,
+    fun _ h ↦ hli (ZFSet.sep_subset h), hu, fun _ h ↦ (ZFSet.mem_sep.mp h).2.2⟩
 
 assert_standard_axioms Rising.exists_cone
 
 /-- Split the last coordinate over a common high predecessor in every coordinate. -/
-theorem IsSouslinOrder.exists_split (ht : IsSouslinOrder V (aleph1In V) S)
+theorem IsAronszajnOrder.exists_split (ht : IsAronszajnOrder V (aleph1In V) S)
     (hs : S ∈ V) (hI : I ∈ V) (hio : I ⊆ aleph1In V) (hu : IsCofinalAleph1In V I)
     {m : ℕ} {g : ℕ → ZFSet.{u}} (hg : ∀ k ≤ m, Rising V I (g k)) (hb : β ∈ aleph1In V) :
     ∃ i ∈ I, ∃ j ∈ I, β ∈ i ∧ β ∈ j ∧ apply (g m) i ∈ apply (g m) j ∧
@@ -137,13 +120,15 @@ theorem IsSouslinOrder.exists_split (ht : IsSouslinOrder V (aleph1In V) S)
   obtain ⟨L, hL, hli, hlu, hβl, hc⟩ := cones (m+1) le_rfl
   obtain ⟨X, hx, hxo, hxu, he⟩ :=
     ((hg _ le_rfl).mono hli).range hL (hli.trans hio) hlu
-  obtain ⟨x, h1, y, h2, hxy, hn⟩ := ht.chain X hx hxo hxu
+  obtain ⟨x, h1, y, h2, hxy, hn⟩ : ∃ x ∈ X, ∃ y ∈ X, x ∈ y ∧ ZFSet.pair x y ∉ S := by
+    by_contra! h
+    exact not_isCountableIn_of_cofinal hx hxo hxu (ht.1.chain X hx (fun _ h ↦ hxo h) h)
   obtain ⟨i, hi, rfl⟩ := he _ h1
   obtain ⟨j, hj, rfl⟩ := he _ h2
   refine ⟨i, hli hi, j, hli hj, hβl i hi, hβl j hj, hxy, hn, fun k hk ↦ ?_⟩
   obtain ⟨w, hw, hβw, h⟩ := hc k (by omega)
   exact ⟨_, hw, hβw, h i hi, h j hj⟩
 
-assert_standard_axioms IsSouslinOrder.exists_split
+assert_standard_axioms IsAronszajnOrder.exists_split
 
 end TopologyByExample.Forcing.PnRows

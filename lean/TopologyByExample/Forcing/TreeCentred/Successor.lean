@@ -20,7 +20,7 @@ import TopologyByExample.Forcing.Precaliber.Toolkit
 Consider a finite support iteration which has the property of centred families,
 for a class of extensions admitting thinning. The property passes to the next
 stage when the iterand is either σ-centred or the free set forcing on a thin
-subrelation of a Souslin order. The choice can depend on the generic filter.
+subrelation of an Aronszajn order. The choice can depend on the generic filter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -49,13 +49,13 @@ private theorem joint_tree (hP : HasCCC M.carrier P) (hc : HasCentred M Nice P)
     (hvf : ZFSet.IsFunc O O v) (hi : I ∈ M.carrier) (hio : I ⊆ O)
     (hG : IsGeneric P G) (hji : J ⊆ I) (hju : IsCofinalAleph1In M.carrier J)
     (hqG : ∀ j ∈ J, apply q j ∈ G) {S Z : P.Name}
-    (ht : IsSouslinOrder (M.extend P hG).carrier O (S.eval hG))
+    (ht : IsAronszajnOrder (M.extend P hG).carrier O (S.eval hG))
     (hz : TreeCopy (M.extend P hG).carrier (S.eval hG) (Q.eval hG) (Z.eval hG)) :
     Joint M Nice Q q v I := by
   have ho := aleph1In_mem (M := M.carrier)
-  have hu : Uniform.{u} fun V _ ρ ↦ IsSouslinOrder V (ρ 3) (ρ 0) ∧
+  have hu : Uniform.{u} fun V _ ρ ↦ IsAronszajnOrder V (ρ 3) (ρ 0) ∧
       TreeCopy V (ρ 0) (ρ 1) (ρ 2) :=
-    (FormulaMeta.pureFormula_toUniform (pureFormula_isSouslinOrder 3 0)).and uniform_treeCopy
+    (uniform_aronszajn.reindex (fun | 0 => 3 | _ => 0)).and uniform_treeCopy
   have he₀ := P.on_cone (ForcingPoset.Name.env [S, Q, Z, P.checkName ho]) _ hu hG
   simp only [forcing_simps] at he₀
   obtain ⟨p, hp, he⟩ := he₀ ⟨ht, hz⟩
@@ -172,12 +172,12 @@ theorem _root_.TopologyByExample.Forcing.Book.exists_rel_name (B : Book M)
     ⟨p, hp, hG.subset hp, h, ht⟩⟩
 
 /-- Either a σ-centred order or a free set order for a thin subrelation of
-a Souslin order preserves the property of centred families. -/
+an Aronszajn order preserves the property of centred families. -/
 theorem HasCentred.next_of_tree (B : Book M) (hα : α ∈ aleph2In M.carrier)
     (hc : HasCentred M Nice (B.poset (B.index_lt hα))) (hn : IsThinning M Nice)
     (hstage : ∀ G, ∀ hG : IsGeneric (B.poset (B.index_lt hα)) G,
       IsCentredOrder (M.extend _ hG).carrier O (B.rel hα G) ∨
-      ∃ S ∈ (M.extend _ hG).carrier, IsSouslinOrder (M.extend _ hG).carrier O S ∧
+      ∃ S ∈ (M.extend _ hG).carrier, IsAronszajnOrder (M.extend _ hG).carrier O S ∧
         ∃ z ∈ (M.extend _ hG).carrier, TreeCopy (M.extend _ hG).carrier S (B.rel hα G) z) :
     HasCentred M Nice (B.poset (B.index_succ hα)) := by
   classical

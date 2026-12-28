@@ -12,16 +12,16 @@ import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Incomparable coordinates in a limit of Souslin orders
+# Incomparable coordinates in a limit of Aronszajn orders
 
 Suppose a forcing order has the property of centred families for a class of
-extensions admitting thinning. For a named Souslin order and finitely many
+extensions admitting thinning. For a named Aronszajn order and finitely many
 families of nodes tending to the first uncountable ordinal, we can choose a
 limit in one of the extensions in which, at an unbounded set of indices, each
 coordinate forms an antichain.
 
 Induct on the number of coordinates. Pair the indices using
-`SouslinFamily.pairs`, then apply the induction hypothesis to the common
+`AronszajnFamily.pairs`, then apply the induction hypothesis to the common
 predecessors in all but the last coordinate. Choose one of the two alternatives
 by `IsThinning.offshoots`. The same limit works for this subfamily of the
 original indices, including for any additional named relation.
@@ -43,8 +43,8 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {A B q I J R H : ZFSet.{u}}
 local notation "O" => aleph1In M.carrier
 
 private theorem RelationLimits.tree (h : RelationLimits M P q J A B R H)
-    (hs : SouslinFamily M P A q I) (hr : R ⊆ ZFSet.prod O O) (hj : J ⊆ I)
-    (hu : IsCofinalAleph1In M.carrier J) : IsTreeOrder M.carrier R := by
+    (hp : HasCCC M.carrier P) (hs : AronszajnFamily M P A q I) (hr : R ⊆ ZFSet.prod O O)
+    (hj : J ⊆ I) (hu : IsCofinalAleph1In M.carrier J) : IsTreeOrder M.carrier R := by
   classical
   obtain ⟨i, hi, -⟩ := hu _ (omega_subset_aleph1In ZFSet.omega_zero)
   have extend (E : Finset ZFSet.{u}) (he : ∀ x ∈ E, x ∈ O) :
@@ -52,12 +52,10 @@ private theorem RelationLimits.tree (h : RelationLimits M P q J A B R H)
         ∀ x ∈ E, ∀ y ∈ E, ZFSet.pair x y ∈ R ↔ ZFSet.pair x y ∈ T := by
     obtain ⟨G, hG, hq, hd⟩ := h {i} (by simpa) E he
     obtain ⟨T, -, ht, hv⟩ := hs.tree G hG i (hj hi) (hq i (by simp))
-    refine ⟨T, ⟨fun x y h ↦ ?_, fun x y z h1 h2 ↦ ?_, fun x y z h1 h2 hxy ↦ ?_⟩,
+    have h1 := ccc_aleph1In_eq M P hp hG
+    rw [← h1] at ht
+    exact ⟨T, (ht.anti (subset_genericExtension _ hG.one_mem) h1).1.isTreeOrder,
       fun x hx y hy ↦ (hd x hx y hy).1.trans (hv x (he _ hx) y (he _ hy)).symm⟩
-    · obtain ⟨-, hy, h⟩ := ht.mem h
-      exact ⟨h, hy⟩
-    · exact ht.trans _ (ht.mem h1).1 _ (ht.mem h1).2.1 _ (ht.mem h2).2.1 h1 h2
-    · exact ht.pred _ (ht.mem h1).1 _ (ht.mem h2).1 _ (ht.mem h1).2.1 h1 h2 hxy
   have hxy {x y} (h : ZFSet.pair x y ∈ R) := ZFSet.pair_mem_prod.mp (hr h)
   constructor
   · intro x y hx
@@ -73,7 +71,7 @@ private theorem RelationLimits.tree (h : RelationLimits M P q J A B R H)
       ((h x (by simp) z (by simp)).mp hx) ((h y (by simp) z (by simp)).mp hy) hxy')
 
 /-- A simultaneous limit with an antichain at each of finitely many coordinates. -/
-theorem SouslinFamily.incomparable (h : SouslinFamily M P A q I)
+theorem AronszajnFamily.incomparable (h : AronszajnFamily M P A q I)
     (hp : HasCCC M.carrier P) (hc : HasCentred M Nice P) (hn : IsThinning M Nice)
     (hb : B ∈ M.carrier) (hg : ∀ k < m, Rising M.carrier I (g k)) :
     ∃ N, Nice N ∧ ∃ J ∈ N.carrier, J ⊆ I ∧ IsCofinalAleph1In N.carrier J ∧
@@ -87,7 +85,7 @@ theorem SouslinFamily.incomparable (h : SouslinFamily M P A q I)
     have h1 := hn.aleph1 N hN
     obtain ⟨U, hU, hlim⟩ := exists_genericLimit hmn h.cond h.func hJ (hji.trans h.sub) hj
     obtain ⟨R, hR, H, hH, hr, hd⟩ := hlim.relations hmn hU h.name hb
-    have ht := hd.tree h hr hji fun γ hγ ↦ hju γ (h1.symm ▸ hγ)
+    have ht := hd.tree hp h hr hji fun γ hγ ↦ hju γ (h1.symm ▸ hγ)
     refine ⟨N, hN, _, hJ, hji, hju, _, hR, _, hH, ⟨?_, ht.trans, ht.pred⟩, hd, by simp⟩
     exact fun x y hxy ↦ h1.symm ▸ ht.lt x y hxy
   | succ m ih =>
@@ -169,6 +167,6 @@ theorem SouslinFamily.incomparable (h : SouslinFamily M P A q I)
       · rw [← he' i (hlo hi), ← he' j (hlo hj)]
         exact hz' _ hi _ hj hij
 
-assert_standard_axioms SouslinFamily.incomparable
+assert_standard_axioms AronszajnFamily.incomparable
 
 end TopologyByExample.Forcing.PnRows

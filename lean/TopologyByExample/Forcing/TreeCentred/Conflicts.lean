@@ -42,7 +42,7 @@ structure Labelled (M : CTM.{u}) (P : ForcingPoset M.carrier) (Q S Z : P.Name)
     (Reads A G x y ↔ ZFSet.pair x y ∈ S.eval hG) ∧
       (Reads B G x y ↔ Conflict (M.extend P hG).carrier (Z.eval hG) x y)
   active : ∀ G, ∀ hG : IsGeneric P G, ∀ i ∈ I, apply q i ∈ G →
-    IsSouslinOrder (M.extend P hG).carrier (aleph1In M.carrier) (S.eval hG) ∧
+    IsAronszajnOrder (M.extend P hG).carrier (aleph1In M.carrier) (S.eval hG) ∧
     TreeCopy (M.extend P hG).carrier (S.eval hG) (Q.eval hG) (Z.eval hG) ∧
     Label (M.extend P hG).carrier (Z.eval hG) (apply v i) (ZFSet.pair (s i) (n i))
 
@@ -82,7 +82,7 @@ theorem Labelled.finite_conflicts (h : Labelled M P Q S Z A B q v I s n)
   have h1 := ccc_aleph1In_eq M P hp hG
   obtain ⟨ht, hc, hi'⟩ := h.active G hG i hii (hq _ (Finset.mem_insert_self _ _))
   have ht' : IsTreeOrder (M.extend P hG).carrier (S.eval hG) :=
-    IsSouslinOrder.isTreeOrder (h1.symm ▸ ht)
+    CoherentTree.IndexTree.isTreeOrder (h1.symm ▸ ht.1)
   obtain ⟨C, hC, hits⟩ := hc.chains ht' (h1.symm ▸ hvi) hi'
   have blocked (j : F) : ∃ a : Y, apply (g a.1) j ∈ C a.2 := by
     have hj' := hji (hj j.property)
@@ -132,7 +132,7 @@ theorem Labelled.centred {Nice : CTM.{u} → Prop} (h : Labelled M P Q S Z A B q
         ∃ ζ ∈ O, ∀ i ∈ F, apply q i ∈ G ∧ ZFSet.pair ζ (apply v i) ∈ Q.eval hG := by
   classical
   obtain ⟨L, hL, hli, hlu, m, g, hg, ge⟩ := exists_rising_rows hI h.sub hu hm he h.stem
-  have ht : SouslinFamily M P A q L := by
+  have ht : AronszajnFamily M P A q L := by
     refine ⟨hL, hli.trans h.sub, hlu, hq, hf, ha, fun G hG i hi hq ↦
       ⟨_, S.mem_extend hG, (h.active G hG i (hli hi) hq).1, fun x hx y hy ↦
         (h.reads G hG x hx y hy).1.symm⟩⟩

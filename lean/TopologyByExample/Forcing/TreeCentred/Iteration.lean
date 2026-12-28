@@ -96,14 +96,14 @@ theorem exists_tree_iteration (hU : IsGroundNodes M.carrier U) (hGCH : GCHIn M.c
       Book.IsCccOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) ∧
       (IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) ∨
         ∃ S ∈ (M.extend _ hK).carrier,
-          IsSouslinOrder (M.extend _ hK).carrier (aleph1In M.carrier) S ∧
+          IsAronszajnOrder (M.extend _ hK).carrier (aleph1In M.carrier) S ∧
           ∃ z ∈ (M.extend _ hK).carrier, TreeCopy (M.extend _ hK).carrier S (B.rel hα K) z) := by
     have he := B.aleph1_stage (B.index_lt hα) hK
     have hs := B.listed_subset (B.index_lt hα) (apply B.f α) K
     rw [← he] at hs ⊢
     obtain ⟨S, hS, h⟩ := each α hα K hK
     by_cases ht : IsSouslinOrder (M.extend _ hK).carrier (aleph1In (M.extend _ hK).carrier) S
-    · exact ⟨(h.1 ht).ccc hs, .inr ⟨S, hS, ht, (h.1 ht).presentation⟩⟩
+    · exact ⟨(h.1 ht).ccc hs, .inr ⟨S, hS, ht.isAronszajnOrder hS, (h.1 ht).presentation⟩⟩
     have hc := check (B.listed_mem _ (B.name_mem hα) hK) hs (h.2 ht)
     exact ⟨hc.isCccOrder, .inl hc⟩
   have hg (α) (hα : α ∈ aleph2In M.carrier) : B.Good α :=
