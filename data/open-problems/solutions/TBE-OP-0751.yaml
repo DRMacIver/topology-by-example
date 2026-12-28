@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0751
+resolution: equivalent
+equivalent_to: TBE-OP-0416
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Symmetric.lindelof
+points: 180
+notes: >-
+  The two symmetric distance conditions coincide. A Lindelöf symmetrizable space has
+  countable extent and so is hereditarily Lindelöf, by a known theorem already in the
+  library (Handbook of Set-Theoretic Topology, Lemma 9.12, p. 487). The two separability
+  assertions therefore have the same counterexamples. TBE-OP-0416 remains open.
