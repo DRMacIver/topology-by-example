@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0830
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiDouble.op0830
+points: 180
+notes: >-
+  A ZFC counterexample to Tkachuk’s Problem 8. Transpose the countable
+  matrix coloring from Deklan Webster’s solution of TBE-OP-0838 and put
+  diagonal markers before zero tails. Take X to be the row set. A member
+  of Cₚ(Cₚ(X)) can be encoded by a real and an ordered list of rows. For
+  every column i choose a member fᵢ of the putative dense family that
+  distinguishes column i from zero. Countable pseudocharacter gives
+  countably many tests recognizing fᵢ. At its listed rows, all test values
+  are fixed by countably many columns. The coloring gives i < j such
+  that fⱼ reproduces the code and test values of fᵢ, so fⱼ = fᵢ. But every
+  row in the code of fᵢ precedes j and hence vanishes on column j.

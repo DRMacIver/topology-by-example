@@ -12,14 +12,15 @@ import Mathlib.Topology.UrysohnsLemma
 /-!
 # Networks of function sets for Gul'ko compact spaces
 
-Let `X` be a Gul'ko compact space, so the space of continuous functions on `X` with the topology of
+Suppose the space of continuous functions on a Tychonoff space `X` with the topology of
 pointwise convergence is a Lindelöf `Σ`-space. There are countably many sets `N m` of functions such
 that a family of functions has continuous limits along ultrafilters as soon as it is eventually in
 each set `N m` which contains some fixed continuous function `f`. By choosing dense sequences in the
 restrictions of these sets to finite subsets of `X` one gets a system of functions on `X`, and hence
 retractions of `X`. The idea is due to S. P. Gul'ko.
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The generalization beyond compact domains for TBE-OP-3138 was written by
+Codex (OpenAI's GPT-6 model) working under the direction of Evgenii Pavlov.
 -/
 
 
@@ -35,10 +36,10 @@ namespace TopologyByExample.OpenProblems.Resolved.Retractions
     (∀ m, f ∈ N m → ∀ᶠ i in 𝒲, g i ∈ N m) →
       ∃ h, Continuous h ∧ ∀ x, Tendsto (fun i ↦ g i x) 𝒲 (𝓝 (h x))
 
-/-- A Gul'ko compact space has a network. -/
-theorem exists_network {X : Type} [TopologicalSpace X] (hX : IsGulkoCompact X) :
-    ∃ N : ℕ → Set (X → ℝ), Network N := by
-  obtain ⟨-, -, -, K, M, _, _, F, φ, hK, -, hs, hm, hF, hφ, hsurj⟩ := hX
+/-- The countable network only requires the Lindelöf Σ property of the function space. -/
+theorem exists_network_of_cp {X : Type} [TopologicalSpace X]
+    (hX : IsLindelofSigmaSpace (CpSpace X)) : ∃ N : ℕ → Set (X → ℝ), Network N := by
+  obtain ⟨-, K, M, _, _, F, φ, hK, -, hs, hm, hF, hφ, hsurj⟩ := hX
   let := TopologicalSpace.metrizableSpaceMetric M
   have : SecondCountableTopology M := UniformSpace.secondCountable_of_separable M
   have hb := TopologicalSpace.isBasis_countableBasis M
@@ -78,6 +79,11 @@ theorem exists_network {X : Type} [TopologicalSpace X] (hX : IsGulkoCompact X) :
   have h9 : (𝒱.map Prod.fst : Ultrafilter ι) = 𝒲 := Ultrafilter.coe_le_coe.1 h1
   rw [← h9]
   exact h8
+
+/-- A Gul'ko compact space has a network. -/
+theorem exists_network {X : Type} [TopologicalSpace X] (hX : IsGulkoCompact X) :
+    ∃ N : ℕ → Set (X → ℝ), Network N := by
+  exact exists_network_of_cp hX.2.2
 
 variable {X : Type} [TopologicalSpace X] {N : ℕ → Set (X → ℝ)}
 
@@ -146,8 +152,8 @@ private theorem exists_limit (hN : Network N) {a : Finset X → Finset ℕ → �
     exact fun x hx ↦ closure_minimal hA (isClosed_eq hh hs) hx
   · exact tendsto_nhds_unique (hpt x) ((hpt y).congr fun p ↦ (hxy _ _ _ (hQ p)).symm)
 
-/-- A compact Hausdorff space with a network has a system of functions. -/
-theorem Network.nonempty_system [CompactSpace X] [T2Space X] (hN : Network N) :
+/-- A network gives a system on any Tychonoff domain. -/
+theorem Network.system_of_t35 [T35Space X] (hN : Network N) :
     Nonempty (System X) := by
   choose a haS ha using fun (P : Finset X) (E : Finset ℕ) ↦ exists_seq N P E
   exact ⟨{
@@ -162,12 +168,21 @@ theorem Network.nonempty_system [CompactSpace X] [T2Space X] (hN : Network N) :
       exact ⟨Finset.mem_coe.2 (Finset.mem_powerset.2 ht), mem_univ _⟩
     separates := fun A x y hx hy h ↦ by
       by_contra hne
-      obtain ⟨s, h0, h1, hs⟩ := exists_continuous_zero_one_of_isClosed
-        (isClosed_singleton (x := x)) (isClosed_singleton (x := y)) (disjoint_singleton.2 hne)
-      obtain ⟨g, hg, hg'⟩ := exists_limit hN ha A s.continuous
-        fun z ↦ abs_le.2 ⟨by linarith [(hs z).1], (hs z).2⟩
+      obtain ⟨s, hs, h0, h1⟩ := CompletelyRegularSpace.completely_regular_isOpen x
+        {y}ᶜ isClosed_singleton.isOpen_compl hne
+      have h0' : (s x : ℝ) = 0 := by rw [h0]; rfl
+      have h1' : (s y : ℝ) = 1 := by rw [h1 (by simp)]; rfl
+      obtain ⟨g, hg, hg'⟩ := exists_limit hN ha A (continuous_subtypeVal.comp hs)
+        (fun z ↦ by simpa only [Function.comp_apply, abs_of_nonneg (s z).property.1]
+          using (s z).property.2)
       have h2 := hg' x y fun P E n hP ↦ h (P, E, n) hP
-      rw [hg x hx, hg y hy, h0 rfl, h1 rfl] at h2
+      simp only [hg x hx, hg y hy, Function.comp_apply, h0', h1'] at h2
       exact zero_ne_one h2 }⟩
+
+/-- A compact Hausdorff space with a network has a system of functions. -/
+theorem Network.nonempty_system [CompactSpace X] [T2Space X] (hN : Network N) :
+    Nonempty (System X) := by
+  have : T35Space X := {}
+  exact hN.system_of_t35
 
 end TopologyByExample.OpenProblems.Resolved.Retractions

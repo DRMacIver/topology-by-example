@@ -6,6 +6,13 @@ properties, and from each pair of additions to every other property.
 The [projected CNF](audit/projection.cnf) describes the surviving assignments
 to the 81 properties, compactness and Hausdorffness. The empty space is allowed.
 
+These files are a snapshot of the mathematical inputs at `b6a2cdd958`. No
+automatic check compares them with later content. Later results can settle
+entries listed here as open, so [rerun the audit](#checking-and-reproducing-the-results)
+before working on one. TBE-OP-8976 and TBE-OP-10104, for example, already answer
+`weight-at-most-c` for `almost-lindelof` and `almost-hereditarily-lindelof` with
+`regular-gdelta-diagonal`.
+
 ## Reading the table
 
 Find a premise in the first column. For a pair use alphabetical order.
@@ -60,7 +67,7 @@ comment line beside its variable number. A positive integer asserts the
 property, a negative integer denies it, and zero ends the disjunction.
 All 536 clauses must hold. The listed clauses are prime implicates,
 and removing any one enlarges the set of models. Their conjunction
-captures every consequence on these coordinates.
+captures every consequence of the counting theory on these coordinates.
 
 | Compact | Hausdorff | Admitted by the clauses |
 | --- | --- | ---: |
@@ -146,7 +153,6 @@ uv run python -m topology_by_example.sat_projection \
   --split compact t2 --out work/recent-audit/projection.cnf
 ```
 
-The figures are a snapshot on the mathematical inputs of `b6a2cdd958`.
 The [research log](research.md) gives earlier counts on the pair theory
 alone. Relative to its fourth calculation, the counting theory adds the
 incompatibility of quasi-H-closedness, a Cantor set and a real vector

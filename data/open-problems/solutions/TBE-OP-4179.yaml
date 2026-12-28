@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4179
+resolution: disproved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IsolatedArrows.op4179
+points: 60
+notes: >-
+  No in ZFC. For Banakh, Bokalo, Guran, Radul and Zarichnyi, Open Problems in Topology II
+  (2007), Chapter 60, Question 3.1(a), pp. 658–659, use the symmetric inverse monoid on each
+  of continuum many pairs. Take all partial identities and all maps supported within one
+  pair. This compact inverse semigroup has a separable Clifford part, namely the cube of all
+  partial identities. Each singleton arrow between distinct points is isolated, giving
+  uncountable cellularity and hence nonseparability. The Clifford part here is the
+  centralizer of the idempotents, the convention of Banakh and Bokalo (2003), On cardinal
+  invariants and metrizability of topological inverse semigroups, pp. 4–5. The union of all
+  maximal subgroups of this example is larger and not ccc, because the swap on a single pair
+  is isolated. Leaving out these swaps gives an example for which both sets consist of the
+  idempotents (this variant is not formalised).

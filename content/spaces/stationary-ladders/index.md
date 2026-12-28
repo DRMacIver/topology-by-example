@@ -35,3 +35,5 @@ The space is [locally compact](locally-compact.md),
 A colouring of the ladder suprema by stationary sets
 [prevents countable metacompactness](countably-metacompact.md),
 even though the [second Cantor–Bendixson derivative is empty](finite-cantor-bendixson-rank.md).
+It is one of the [maximal ladder systems on uncountably many nodes](../ladder-system-maximal/index.md),
+with every ladder strictly increasing.

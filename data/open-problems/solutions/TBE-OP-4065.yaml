@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4065
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Galway.op4065
+points: 60
+notes: >-
+  Yes in ZFC. Adapt the opposite cones of Fairey, Gartside and Marsh,
+  Cardinal invariants of universals (2005), Example 10, replacing
+  their assumption on the bounding number by a scale of length μ⁺
+  at a singular cardinal μ. Use Deklan Webster's Lean construction
+  of the scale. Bounding representatives of finite prefixes shows
+  that every open set in the downward topology is a union of at most μ
+  cylinders and cones. The upward topology makes membership jointly
+  open. The same bound applied to finite tuples rules out right-separated
+  sequences of length μ⁺ in the parameter space. The downward cones
+  have no subcover of size at most μ.
