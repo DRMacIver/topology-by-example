@@ -5559,6 +5559,7 @@ public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FixedMore
+public import TopologyByExample.Theorems.FixedPointAmbientApprox
 public import TopologyByExample.Theorems.FixedPointBoxes
 public import TopologyByExample.Theorems.FixedPointDense
 public import TopologyByExample.Theorems.FixedPointExterior
